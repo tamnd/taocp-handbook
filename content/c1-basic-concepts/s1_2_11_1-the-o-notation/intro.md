@@ -1,0 +1,3 @@
+# The O-notation
+
+Section 1.2.11.1 of TAOCP gives a short way to write an approximation together with the size of its error. The statement $H_n = \ln n + \gamma + O(1/n)$ says that the error is at most a fixed multiple of $1/n$ for all large $n$, and it does so without any value for the multiple. The section defines the notation, lists the rules that let a reader compute with it, applies it to power series and to the powers of Section 1.2.6, and ends with the lower bound $\Omega$ and the exact order $\Theta$. This chapter of C1 explains each item of the section, proves each rule, and checks each formula on numbers.
