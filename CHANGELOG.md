@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- C1: the draft of Section 1.2.10, the analysis of an algorithm: Algorithm M and its step counts, the probabilities of the count $A$ and their generating function, the mean and the variance by derivatives at 1, the sum rule of Theorem 1.2.10A, the binomial and the uniform distributions, the cumulants and the two tail bounds, with complete proofs.
 - C1: the draft of Section 1.2.7, harmonic numbers: the asymptotic series of $H_n$, the zeta values at even arguments with a proof by Fourier series, the sums with $H_k$ and Theorem 1.2.7A, with complete proofs and the table of the 25 exercises.
 
 ## v0.0.2 - 2026-12-01
