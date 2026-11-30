@@ -1,7 +1,7 @@
 ---
 title: Proof by induction and proofs of algorithms
 follows: "1.2.1"
-nodes: [1.2.1-thm-induction, 1.2.1-eq2, 1.2.1-eq3, 1.2.1-eq4, 1.2.1-eq5, 1.2.1-eq6, 1.2.1-eq7, 1.2.1-thm-assertions, 1.2.1-thm-well-order, 1.2.1-algI, 1.2.1-algE]
+nodes: [1.2.1-thm-induction, TADCCDXQPR, TAV92J4EQX, TAY3BR964P, TAH47VRQWJ, TA3K7PC743, TA93Q8DJED, TAE9RB7VFA, 1.2.1-thm-assertions, 1.2.1-thm-well-order, TAJS0SHNZM, TAEDPXG0VB]
 sources: []
 reads_with: []
 requires: [P1, P7, C1.1.1]
@@ -47,13 +47,15 @@ Node: 1.2.1-thm-induction · Lean: not yet stated
 
 $$1 = 1^2, \quad 1 + 3 = 4 = 2^2, \quad 1 + 3 + 5 = 9 = 3^2, \quad 1 + 3 + 5 + 7 = 16 = 4^2, \quad 1 + 3 + 5 + 7 + 9 = 25 = 5^2.$$
 
+Node: TADCCDXQPR · Lean: not yet stated
+
 The next one is $25 + 11 = 36 = 6^2$. Each line is a fact that a person can check. The five lines together suggest the general rule of eq. 1.2.1(2), but they do not prove it. The proof is the next theorem.
 
 **Theorem C1.1.2.1.3 (the sum of the odd numbers, TAOCP eq. 1.2.1(2)).** For each positive integer $n$,
 
 $$1 + 3 + 5 + \cdots + (2n - 1) = \sum_{k=1}^{n} (2k - 1) = n^2.$$
 
-Node: 1.2.1-eq2 · Lean: not yet stated
+Node: TAV92J4EQX · Lean: not yet stated
 
 *Explanation.* The sum of the first $n$ odd numbers is a square. A picture explains it: an $n \times n$ square of cells is a $1 \times 1$ square with $n - 1$ L-shaped layers around it, and the layer that makes the $k \times k$ square from the $(k-1) \times (k-1)$ square has $2k - 1$ cells. The picture is a proof only when it is drawn for each $n$, and that is the induction below. The theorem is the first example of the simple form of induction, where the step uses only $P(n)$.
 
@@ -67,7 +69,7 @@ A second proof: write the sum $S$ forwards and backwards and add the two. The te
 
 $$F_n \le \phi^{n-1} \qquad \text{for each integer } n \ge 1.$$
 
-Node: 1.2.1-eq3 · Lean: not yet stated
+Node: TAY3BR964P · Lean: not yet stated
 
 *Explanation.* The Fibonacci numbers grow, but not faster than the powers of the golden ratio $\phi \approx 1.618$. The bound is the first of many facts of the book about $F_n$ and $\phi$. Section 1.2.8 proves the exact formula $F_n = (\phi^n - \hat\phi^n)/\sqrt5$, and Section 4.5.3 uses the bound to find the worst case of Euclid's algorithm. The proof needs the strong form of induction, since $F_{n+1}$ depends on two earlier values.
 
@@ -86,7 +88,7 @@ The bound is an equality only at $n = 1$, and the ratio $F_n/\phi^{n-1}$ tends t
 
 $$F_{n+1} = F_{n-1} + F_n \le \phi^{n-2} + \phi^{n-1} = \phi^{n-2}(1 + \phi).$$
 
-Node: 1.2.1-eq4 · Lean: not yet stated
+Node: TAH47VRQWJ · Lean: not yet stated
 
 *Explanation.* This is the core of the step of the proof of eq. 1.2.1(3). It uses two earlier cases, and it is the reason why the proof needs two base cases, $n = 1$ and $n = 2$. With only the case $n = 1$, the step from $1$ to $2$ would need $F_0 \le \phi^{-1}$, which is true but is not part of the statement.
 
@@ -98,7 +100,7 @@ Node: 1.2.1-eq4 · Lean: not yet stated
 
 $$\phi^2 = \phi + 1.$$
 
-Node: 1.2.1-eq5 · Lean: not yet stated
+Node: TA3K7PC743 · Lean: not yet stated
 
 *Explanation.* The golden ratio is the positive root of $x^2 = x + 1$. The other root is $\hat\phi = (1 - \sqrt5)/2 \approx -0.618$. The equation is the reason why the powers of $\phi$ behave like the Fibonacci numbers: multiply it by $\phi^{n-1}$ to get $\phi^{n+1} = \phi^n + \phi^{n-1}$, the rule of the Fibonacci sequence. In Mathlib the number is `Real.goldenRatio` and the equation is `Real.goldenRatio_sq`.
 
@@ -120,7 +122,7 @@ The point of the example is the difference between a guess and a proof. Five cor
 
 $$x m + y n = u, \qquad s m + t n = v.$$
 
-Node: 1.2.1-eq6 · Lean: not yet stated
+Node: TA93Q8DJED · Lean: not yet stated
 
 *Explanation.* The algorithm keeps two numbers $u$ and $v$, which are the pair of Euclid's algorithm: they start as $m$ and $n$, and each pass replaces $(u, v)$ by $(v, u \bmod v)$. With each of them it keeps two integer coefficients that write it as a combination of $m$ and $n$. At the end, $v = \gcd(m, n)$, and the coefficients $s$ and $t$ of $v$ are the integers $a$ and $b$ that the algorithm must find. In the notation of the book, $u$ and $v$ are $c$ and $d$, $(x, y)$ is $(a', b')$, and $(s, t)$ is $(a, b)$, so the two equations are eq. 1.2.1(6) of the book.
 
@@ -136,7 +138,7 @@ The proof is exercise 1.2.1-6 in the notation of this chapter. It uses only that
 
 **Definition C1.1.2.1.9 (the condition on a box of a flow chart, TAOCP eq. 1.2.1(7)).** Let a flow chart have an assertion $A_e$, a property of the state, on each arrow $e$. A box of the flow chart *satisfies the condition* when, for each arrow $e$ into the box and each state $\sigma$ for which $A_e$ is true, the box, run on $\sigma$, gives a state $\sigma'$ and leaves along an arrow $e'$ for which $A_{e'}(\sigma')$ is true.
 
-Node: 1.2.1-eq7 · Lean: not yet stated
+Node: TAE9RB7VFA · Lean: not yet stated
 
 *Explanation.* The condition is local: it is about one box and its arrows, not about the whole run. So it can be checked one box at a time, by algebra on the operation of the box. The arrows out of a test box have different assertions, and the condition asks for the assertion of the arrow that the test takes. The condition must hold for each arrow into the box, so a box with two arrows in has two checks, or one check with the weaker of the two assertions.
 
@@ -186,7 +188,7 @@ Node: 1.2.1-thm-well-order · Lean: not yet stated
 
 **Algorithm C1.1.2.1.13 (induction as a procedure, TAOCP Algorithm 1.2.1I).** The input is a positive integer $n$, a proof of $P(1)$, and a method that turns proofs of $P(1), \ldots, P(k)$ into a proof of $P(k + 1)$. The output is a proof of $P(n)$.
 
-Node: 1.2.1-algI · Lean: not yet stated
+Node: TAJS0SHNZM · Lean: not yet stated
 
 *The idea.* The principle of induction is a promise: for each $n$, a proof of $P(n)$ exists. The algorithm makes the promise concrete. It writes the proof of $P(1)$, then uses the step to write the proofs of $P(2), P(3), \ldots$, and stops at $P(n)$.
 
@@ -221,7 +223,7 @@ In Lean the procedure is the recursor `Nat.rec`: given the base and the step, `N
 
 **Algorithm C1.1.2.1.14 (the extended Euclid algorithm, TAOCP Algorithm 1.2.1E).** The input is two positive integers $m$ and $n$. The output is $d = \gcd(m, n)$ and two integers $a$ and $b$ with $am + bn = d$.
 
-Node: 1.2.1-algE · Lean: not yet stated
+Node: TAEDPXG0VB · Lean: not yet stated
 
 *The idea.* Run Euclid's algorithm on the pair $(u, v)$, which starts as $(m, n)$. With each of $u$ and $v$, keep integers that write it as a combination of $m$ and $n$. Each new number of Euclid's algorithm is $r = u - qv$, so its coefficients are the coefficients of $u$ minus $q$ times the coefficients of $v$. At the end, $v = \gcd(m, n)$, and its coefficients are the answer.
 

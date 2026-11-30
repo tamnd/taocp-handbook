@@ -163,11 +163,25 @@ The forms of a Node line:
 |---|---|
 | ``Node: TA8XQ2V0CD · Lean: `TAOCP.S1_2_6.eq9` `` | The node has a tag and a Lean name. |
 | `Node: TA8XQ2V0CD · Lean: not yet stated` | The Lean code has no declaration for the item yet. The builder writes the name when the map gets one. |
-| `Node: 1.2.6-eq9 · Lean: not yet stated` | The map has no tag for the item yet. Name it by its book reference: the section, a hyphen, and `eqN`, `algX`, `progX`, `thmX` or `lawX`. The builder finds the tag through the `ref` of the map. |
-| `Node: 1.2.6-eq9 · see 1.2.5` | Another section explains the node in full. This line counts for the coverage. |
+| `Node: 1.2.6-(9) · Lean: not yet stated` | The map has no node for the item yet. Name it by its book reference in the form of the map (see below). The builder finds the tag through the `ref` of the map. |
+| `Node: TA8XQ2V0CD · see 1.2.5` | Another section explains the node in full. This line counts for the coverage. |
 | ``Node: none · Lean: `Nat.gcd`, from Mathlib `` | The block has no node in the map, for example a definition of Mathlib. |
 
 In the parts Definitions, results and proofs and Algorithms and programs, each Node line has `· Lean:` or `· see <section>`. A tag must be a node of the map. A book reference of a section that has nodes in the map must be the `ref` of one of them.
+
+**Book references.** The map is the source of truth for the form of a reference. When the map has a node for the item, write its tag. Write a book reference only when the map has no node for the item yet, and use the form of the `ref` key of the map:
+
+| Item | Reference |
+|---|---|
+| eq. 1.2.6(9) | `1.2.6-(9)` |
+| Algorithm 1.2.1E | `Algorithm 1.2.1E` |
+| Program 1.3.2M | `Program 1.3.2M` |
+| Theorem 1.2.4F | `Theorem 1.2.4F` |
+| Lemma, Corollary, Law, Definition with a letter | `Lemma 2.3.4.4A`, and so on in the same form |
+| exercise 1.2.6-42 | `1.2.6-42` |
+| an item with no number in the book | the section, a hyphen, a short kind and a name: `1.1-def-algorithm`, `1.2.1-thm-induction` |
+
+The same forms apply to the list `nodes` of the front matter. The old forms of the handbook (`1.2.6-eq9`, `1.2.1-algE`, `1.3.2-progM`, `1.2.4-thmF`, `1.2.4-lawA`, `1.2.6-ex42`) are a fault in each section, also in a draft. The message of `thb check` gives the form of the map and the tag, when the map has the node.
 
 **Coverage.** The handbook explains every item of the book, not only the exercises. `thb check` reads the nodes of the section of each companion chapter (its `follows`) from the map of tamnd/taocp at the commit of `EDITION`. Each node of kind definition, theorem, algorithm, program or analysis must have exactly one Node line in the chapter, by tag or by book reference. A node with no Node line, or with more than one, is a fault in a section with the status checked or reviewed, and a warning in a section with the status drafted. A block with no Node line follows the same rule. When the map has no node for the section yet, `thb check` warns that it cannot check the coverage, and it does not fail.
 

@@ -67,8 +67,44 @@ def commit(path: str) -> str:
 # The kinds of node that a companion section must explain, each with exactly one Node line (spec 11.3, Coverage).
 COVER_KINDS = ("definition", "theorem", "algorithm", "program", "analysis")
 TAG = re.compile(r"^TA[0-9A-Z]{8}$")
-# A book reference: the section, a hyphen and the item, for example 1.2.6-eq21, 1.1-algE, 1.3.2-progM.
-REF = re.compile(r"^([0-9]+(?:\.[0-9]+)*'?)-([A-Za-z][A-Za-z0-9-]*)$")
+# A book reference in the forms of the map (spec 08): an equation 1.2.1-(5), an exercise 1.2.1-4, and an item with
+# a letter, Algorithm 1.2.1E, Program 1.3.2M or Theorem 1.2.4F. An item that the book does not number has a name:
+# the section, a hyphen, a short kind and a name, 1.1-def-algorithm.
+SEC = r"[0-9]+(?:\.[0-9]+)*'?"
+REF_KINDS = ("Algorithm", "Program", "Theorem", "Lemma", "Corollary", "Law", "Definition")
+_REF = re.compile(rf"^(?:(?:{'|'.join(REF_KINDS)}) ({SEC})[A-Z][0-9]*|({SEC})-(?:\([0-9]+[a-z']*\)|[0-9]+|"
+                  rf"[a-z][a-z0-9]*(?:-[A-Za-z0-9]+)+))$")
+# The id of a Node line: a tag, a book reference or "none". Only an item with a letter has a space in its id.
+IDENT = rf"(?:(?:{'|'.join(REF_KINDS)}) )?[^\s·,;]+"
+# The old forms of a reference, which the handbook used before the map had its forms: 1.2.1-eq5, 1.2.1-algE,
+# 1.3.2-progM, 1.2.4-thmF, 1.2.6-ex42. A Node line with one of them is a fault, with the form of the map as a hint.
+_OLD_EQ = re.compile(rf"^({SEC})-eq([0-9]+[a-z']*)$")
+_OLD_EX = re.compile(rf"^({SEC})-ex([0-9]+)$")
+_OLD_ITEM = re.compile(rf"^({SEC})-(alg|prog|thm|lemma|lem|cor|law|def)([A-Z][0-9]*)$")
+_OLD_KIND = {"alg": "Algorithm", "prog": "Program", "thm": "Theorem", "lemma": "Lemma", "lem": "Lemma",
+             "cor": "Corollary", "law": "Law", "def": "Definition"}
+
+
+def ref_section(ref: str) -> str:
+    """The section of a book reference in the forms of the map: 1.2.1 for Algorithm 1.2.1E and for 1.2.1-(5).
+    "" when the string is not a reference of the map."""
+    m = _REF.match(ref)
+    return (m.group(1) or m.group(2)) if m else ""
+
+
+def old_ref(ref: str) -> str:
+    """The form of the map of an old reference: Algorithm 1.2.1E for 1.2.1-algE, 1.2.1-(5) for 1.2.1-eq5. ""
+    when the string is not an old reference."""
+    m = _OLD_EQ.match(ref)
+    if m:
+        return f"{m.group(1)}-({m.group(2)})"
+    m = _OLD_EX.match(ref)
+    if m:
+        return f"{m.group(1)}-{m.group(2)}"
+    m = _OLD_ITEM.match(ref)
+    if m:
+        return f"{_OLD_KIND[m.group(2)]} {m.group(1)}{m.group(3)}"
+    return ""
 
 
 @dataclass
@@ -80,7 +116,7 @@ class Node:
     proof: str        # the Lean name of the proof, "" if none
     hypotheses: list = field(default_factory=list)   # the tags of the named hypotheses that the proof takes
     literature: str = ""   # the key `literature` of the node, if any
-    ref: str = ""     # the book reference, 1.2.6-eq21
+    ref: str = ""     # the book reference, Algorithm 1.2.1E or 1.2.6-(21)
     section: str = ""   # the section of TAOCP, 1.2.6
 
 
@@ -142,8 +178,8 @@ class Map:
             tag = str(y.get("tag") or base[:-5])
             ref = str(y.get("ref") or "")
             sec = str(y.get("section") or "")
-            if not sec and REF.match(ref):
-                sec = REF.match(ref).group(1)
+            if not sec:
+                sec = ref_section(ref)
             m.nodes[tag] = Node(tag, str(y.get("kind") or ""), str(y.get("title") or ""),
                                 str(lean.get("statement") or ""), str(lean.get("proof") or ""),
                                 [str(h) for h in y.get("hypotheses") or []], str(y.get("literature") or ""),

@@ -1,7 +1,7 @@
 ---
 title: The start
 follows: "1.1"
-nodes: [TA0000000A, 1.1-algE]
+nodes: [TA0000000A, Algorithm 1.1E]
 sources: [Knu97]
 reads_with: [GKP94:4.1]
 requires: [P0.5, C1.1.2]
@@ -37,7 +37,7 @@ Node: none · Lean: `Nat.gcd`, from Mathlib; the map has no node for this defini
 
 **Algorithm (Euclid).** For positive integers $m$ and $n$, the algorithm computes $\gcd(m, n)$.
 
-Node: 1.1-algE · Lean: not yet stated
+Node: Algorithm 1.1E · Lean: not yet stated
 
 The algorithm divides, keeps the remainder and stops when the remainder is $0$.
 

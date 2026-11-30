@@ -1,5 +1,5 @@
 tag: TA0000000C
-ref: "1.2-thmC"
+ref: "Theorem 1.2C"
 kind: theorem
 section: "1.2"
 title: A theorem with no Lean statement yet
