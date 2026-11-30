@@ -1,7 +1,7 @@
 ---
 title: Algorithms and Euclid's algorithm
 follows: "1.1"
-nodes: [1.1-def-algorithm, 1.1-def-method, 1.1-eq1, 1.1-eq2, 1.1-eq3, 1.1-algE, 1.1-anal-tn]
+nodes: [1.1-def-algorithm, 1.1-def-method, TA98JDNJDF, TA4VC7CXEV, TAF1HD6GRG, TAAY27CDTK, 1.1-anal-tn]
 sources: []
 reads_with: []
 requires: [P1, P7]
@@ -59,7 +59,7 @@ Node: 1.1-def-method · Lean: `TAOCP.CompMethod`, `TAOCP.CompMethod.IsAlgorithm`
 
 $$x_0 = x, \qquad x_{k+1} = f(x_k) \quad (k \ge 0).$$
 
-Node: 1.1-eq1 · Lean: `TAOCP.CompMethod.run`, `TAOCP.CompMethod.Terminates`, `TAOCP.CompMethod.steps`, `TAOCP.CompMethod.output`
+Node: TA98JDNJDF · Lean: `TAOCP.CompMethod.run`, `TAOCP.CompMethod.Terminates`, `TAOCP.CompMethod.steps`, `TAOCP.CompMethod.output`
 
 *Explanation.* The sequence is the list of states that the method goes through. The number $k$ is the number of steps, and the output is the first state in $\Omega$. After that state the sequence does not change: if $x_k \in \Omega$, then $x_{k+1} = f(x_k) = x_k$, and by induction $x_j = x_k$ for each $j \ge k$. So it does not matter which state of $\Omega$ in the sequence one calls "the output": all of them are the same state. This is the fact `TAOCP.CompMethod.run_eq_of_le` of the Lean code. The number of steps $k$ is the time of the computation, and Section 1.2.10 and all the analyses of the book count parts of it.
 
@@ -71,7 +71,7 @@ Node: 1.1-eq1 · Lean: `TAOCP.CompMethod.run`, `TAOCP.CompMethod.Terminates`, `T
 
 $$f\langle m, n\rangle = \langle m, n, m \bmod n\rangle, \qquad f\langle m, n, r\rangle = \begin{cases} \langle n\rangle & \text{if } r = 0,\\ \langle n, r\rangle & \text{if } r > 0,\end{cases} \qquad f\langle d\rangle = \langle d\rangle.$$
 
-Node: 1.1-eq2 · Lean: `TAOCP.S1_1.algorithmE`
+Node: TA4VC7CXEV · Lean: `TAOCP.S1_1.algorithmE`
 
 *Explanation.* This puts Algorithm 1.1E into the form of the definition above. A pair $\langle m, n\rangle$ is the state before a division. A triple $\langle m, n, r\rangle$ is the state after the division, before the test of $r$. A one-tuple $\langle d\rangle$ is the answer. The function $f$ maps $Q$ into $Q$: the remainder $m \bmod n$ is less than $n$, and when $r > 0$ the pair $\langle n, r\rangle$ has two positive members. The book uses four kinds of tuples, with a step number as the last member of each long tuple. The form here joins the test and the copy into one step, so it has three kinds of tuples. The two forms make the same divisions in the same order. The Lean code `TAOCP.S1_1.algorithmE` uses a third form: a state is a step label and a store with the variables $m$, $n$, $r$.
 
@@ -87,7 +87,7 @@ It stops in $6$ steps with the output $\langle 21\rangle$, and indeed $\gcd(1071
 
 $$f(\sigma, j) = \begin{cases} (\sigma, a_j) & \text{if } \theta_j \text{ is not a part of } \sigma,\\ (\alpha\varphi_j\omega, b_j) & \text{if } \sigma = \alpha\theta_j\omega \text{ and } \alpha \text{ is as short as possible},\\ (\sigma, N) & \text{if } j = N.\end{cases}$$
 
-Node: 1.1-eq3 · Lean: not yet stated
+Node: TAF1HD6GRG · Lean: not yet stated
 
 *Explanation.* At the rule $j$, the method looks for the first place where the string $\theta_j$ occurs in $\sigma$. If there is none, it goes to the rule $a_j$ and does not change $\sigma$. If there is one, it puts $\varphi_j$ in place of that first copy of $\theta_j$ and goes to the rule $b_j$. Each step is a search and a replacement in a string, which a person can do with pencil and paper, so a method of this kind has the fifth property, effectiveness. These methods are the normal algorithms of A. A. Markov. They can compute each function that a Turing machine can compute, so by the thesis of Church and Turing (see the notes) the definition does not lose any algorithm: an algorithm in the sense of the book is a method of this kind that stops on every input.
 
@@ -103,7 +103,7 @@ so the output is the string $aa$ after $3$ steps. In general the method removes 
 
 **Algorithm C1.1.1.6 (Euclid, TAOCP Algorithm 1.1E).** The input is two positive integers $m$ and $n$. The output is $\gcd(m, n)$, the largest positive integer that divides both $m$ and $n$.
 
-Node: 1.1-algE · Lean: `TAOCP.S1_1.algorithmE`, `TAOCP.S1_1.terminates`, `TAOCP.S1_1.correct`
+Node: TAAY27CDTK · Lean: `TAOCP.S1_1.algorithmE`, `TAOCP.S1_1.terminates`, `TAOCP.S1_1.correct`
 
 *The idea.* Divide $m$ by $n$. If the remainder is $0$, then $n$ divides $m$, and $n$ is the answer. If not, the pair $(n, r)$ has the same greatest common divisor as $(m, n)$ and a smaller second member, so do the same thing again with $(n, r)$.
 

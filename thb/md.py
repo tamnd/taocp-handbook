@@ -13,7 +13,7 @@ from __future__ import annotations
 import re
 
 from .content import anchor
-from .map import SITE, Map, node_url
+from .map import IDENT, SITE, Map, node_url
 
 KINDS = ("Definition|Theorem|Proposition|Lemma|Corollary|Algorithm|Program|Analysis|Example|Counterexample|Remark|"
          "Conjecture|Hypothesis")
@@ -22,8 +22,8 @@ _FENCE = re.compile(r"^(`{3,}|~{3,})")
 _MATH = re.compile(r"\$\$.*?\$\$|(?<![\\$])\$[^$\n]+\$", re.S)
 _LINK = re.compile(r"(?<!!)\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)\s]+)\)")
 _STMT = re.compile(r"^\*\*(" + KINDS + r")((?: [a-z]+)?)(?: [PCX]?[0-9]+(?:\.[0-9]+)*)?((?: \((?:[^()]|\([^()]*\))*\))?)\.\*\*")
-# Node: TA0000000A · Lean: `TAOCP.foo` · status: proved · literature: theorem
-NODE = re.compile(r"^Node:\s*(\S+?)(?:\s*·\s*(.*?))?(?:\s*\(status: [a-z-]+\))?\s*$")
+# Node: TA0000000A · Lean: `TAOCP.foo` · status: proved · literature: theorem (or Node: Algorithm 1.2.1E · ...)
+NODE = re.compile(rf"^Node:\s*({IDENT}?)(?:\s*·\s*(.*?))?(?:\s*\(status: [a-z-]+\))?\s*$")
 _FILLED = re.compile(r"\s*·?\s*\b(?:status|literature):\s*[a-z-]+")
 
 
@@ -60,7 +60,7 @@ class Converter:
 
     def node_line(self, ident: str, rest: str | None) -> str:
         """The Node line as the book prints it: a link to the node, the Lean name, the computed status and the
-        literature state. A Node line can name the node by its book reference (1.2.6-eq21); the builder prints
+        literature state. A Node line can name the node by its book reference (Algorithm 1.2.1E, 1.2.6-(21)); the builder prints
         the tag when the map has it. "Lean: not yet stated" becomes the Lean name of the statement when the map
         has one."""
         if ident == "none":

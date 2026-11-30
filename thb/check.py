@@ -30,7 +30,10 @@ A fault fails the check:
   status reviewed with an empty reviewed_by;
 - a section does not open with a ## heading;
 - a tag in `nodes` or on a Node line is not a node of the map, or the id of a Node line is neither a tag
-  (TA and eight characters) nor a book reference (1.2.6-eq21, 1.1-algE) nor `none`;
+  (TA and eight characters) nor a book reference in the forms of the map (Algorithm 1.2.1E, 1.2.1-(5),
+  Theorem 1.2.4F, 1.1-def-algorithm) nor `none`;
+- a tag in `nodes` or the id of a Node line is a reference in an old form (1.2.1-algE, 1.2.1-eq5); the message
+  names the form of the map;
 - in the parts Definitions, results and proofs and Algorithms and programs, a Node line of a block (a bold
   Definition, Theorem, Proposition, Lemma, Corollary, Algorithm, Program or Analysis) is not directly after its
   statement, or it has neither `· Lean:` nor `· see <section>`;
@@ -64,13 +67,13 @@ import os
 import re
 
 from .content import C_VOLUMES, EXKINDS, KINDS, LEVELS, P_CHAPTERS, STATUSES, X_VOLUMES, Volume, front, read
-from .map import COVER_KINDS, REF, TAG, Map
+from .map import COVER_KINDS, IDENT, TAG, Map, old_ref, ref_section
 from .md import _FENCE, _STMT, NODE
 
 BANNED = (r"\b(leverag(?:e|es|ed|ing)|showcas(?:e|es|ed|ing)|powerful|elegant(?:ly)?|seamless(?:ly)?|crucial(?:ly)?|"
           r"delv(?:e|es|ed|ing)|journey|landscape|tapestry|realm|intricate|pivotal|robust|underscores?|"
           r"notably|furthermore|moreover)\b")
-_ANY_NODE = re.compile(r"^(?:>\s*)?Node:\s*([^\s·,;]+)")
+_ANY_NODE = re.compile(rf"^(?:>\s*)?Node:\s*({IDENT})")
 
 
 def _prose(t: str) -> str:
@@ -107,21 +110,37 @@ def _flag(strict: bool, faults: list[str], warns: list[str], msg: str):
     (faults if strict else warns).append(msg)
 
 
-def _ident(rel: str, i: int, ident: str, smap: Map, strict: bool, faults: list[str], warns: list[str]) -> str:
-    """The tag of the id of a Node line. A Node line names a node by its tag or by its book reference
-    (1.2.6-eq21). A reference of a section that has no node in the map yet is accepted, with no message: the
-    coverage check reports the section as one that it cannot check."""
+def _old(where: str, ident: str, smap: Map) -> str:
+    """The fault for a reference in an old form, with the form of the map and the tag when the map has one."""
+    new = old_ref(ident)
+    tag = smap.resolve(new)
+    hint = f"'{tag}' (the tag of {new} in the map) or '{new}'" if tag else f"'{new}'"
+    return f"{where} '{ident}', a book reference in an old form; write {hint}"
+
+
+def _ref(where: str, ident: str, smap: Map, strict: bool, faults: list[str], warns: list[str]) -> str:
+    """The tag of a tag or a book reference of a section. A reference in an old form is a fault. A reference of
+    a section that has no node in the map yet is accepted, with no message: the coverage check reports the
+    section as one that it cannot check. `where` begins the messages, as in "file:12: the Node line names"."""
     tag = smap.resolve(ident)
     if tag:
         return tag
-    m = REF.match(ident)
-    if TAG.match(ident) or not m:
-        faults.append(f"{rel}:{i}: the node {ident} is not in the map" if TAG.match(ident) else
-                      f"{rel}:{i}: the Node line names '{ident}', which is neither a tag nor a book reference")
-    elif any(n.section == m.group(1) for n in smap.nodes.values()):
-        _flag(strict, faults, warns, f"{rel}:{i}: the map has nodes for Section {m.group(1)}, and none has the "
-                                     f"reference {ident}")
+    sec = ref_section(ident)
+    if old_ref(ident):
+        faults.append(_old(where, ident, smap))
+    elif TAG.match(ident) or not sec:
+        faults.append(f"{where} '{ident}', which is not in the map" if TAG.match(ident) else
+                      f"{where} '{ident}', which is neither a tag nor a book reference in the forms of the map")
+    elif any(n.section == sec for n in smap.nodes.values()):
+        _flag(strict, faults, warns, f"{where} '{ident}': the map has nodes for Section {sec}, and none has this "
+                                     f"reference")
     return ""
+
+
+def _ident(rel: str, i: int, ident: str, smap: Map, strict: bool, faults: list[str], warns: list[str]) -> str:
+    """The tag of the id of a Node line. A Node line names a node by its tag or by its book reference in the
+    forms of the map (Algorithm 1.2.1E, 1.2.1-(5))."""
+    return _ref(f"{rel}:{i}: the Node line names", ident, smap, strict, faults, warns)
 
 
 def _body(rel: str, body: str, offset: int, fm_nodes: set, smap: Map, faults: list[str], warns: list[str],
@@ -485,14 +504,9 @@ def check(volumes: list[Volume], smap: Map, root: str) -> tuple[list[str], list[
                 for t in sorted(fm_nodes):
                     if not smap.exists:
                         continue
-                    tag = smap.resolve(t)
+                    tag = _ref(f"{rel}: the front matter names", t, smap, strict, faults, warns)
                     if tag:
                         fm_tags.add(tag)
-                    elif TAG.match(t) or not REF.match(t):
-                        faults.append(f"{rel}: the node {t} of the front matter is not in the map")
-                    elif any(n.section == REF.match(t).group(1) for n in smap.nodes.values()):
-                        _flag(strict, faults, warns, f"{rel}: the map has nodes for Section {REF.match(t).group(1)}, "
-                                                     f"and none has the reference {t}")
                 for k in fm.get("sources") or []:
                     if smap.exists and str(k) not in smap.papers:
                         faults.append(f"{rel}: the source {k} is not a source of the map")
@@ -534,7 +548,7 @@ def _explained(ch, smap: Map) -> tuple[dict[str, int], int]:
             tag = smap.resolve(ident)
             if tag:
                 count[tag] = count.get(tag, 0) + 1
-            elif REF.match(ident):
+            elif ref_section(ident) and not old_ref(ident):
                 pending += 1
     return count, pending
 
