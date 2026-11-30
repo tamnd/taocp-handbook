@@ -1,0 +1,6 @@
+number: C1
+title: Basic concepts
+subtitle: A companion to Chapter 1 of Volume 1
+level: core
+requires: [P1, P2, P7]
+follows: "Volume 1, third edition, 1997; the printing is still to be read (spec 07, Q-10)"
