@@ -9,13 +9,13 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The coefficients and their identities
 
 ### Overview
 
-Section 1.2.6 of TAOCP starts from a count: how many ways are there to choose $k$ objects out of $n$, when the order of the chosen objects does not matter. The answer is the binomial coefficient $\binom{n}{k}$, and the section turns it into a tool. It extends the coefficient to every real upper index $r$, so that $\binom{r}{k}$ is a polynomial in $r$ of degree $k$. It lists the basic operations on the coefficients, in the order of the letters A to I of the book: the factorial form, the symmetry, the moving of a factor in and out of the coefficient, the addition formula, the sums along a row, a column and a diagonal of Pascal's triangle, the binomial theorem, the negation of the upper index, the products of two coefficients and the sums of such products. Five worked problems then show how the operations combine. This first file of the chapter covers eqs. (1) to (30), that is, the definitions, the basic operations, Vandermonde's convolution and its relatives, Rothe's convolution (26), and the first three model problems with eqs. (27) to (30). The second file covers the inversion method, the partial sums, the generalizations and the Stirling numbers. The section uses the factorial and the falling power of Section 1.2.5, the sums of Section 1.2.3 and induction from Section 1.2.1.
+Section 1.2.6 of TAOCP starts from a count: how many ways are there to choose $k$ objects out of $n$, when the order of the chosen objects does not matter. The answer is the binomial coefficient $\binom{n}{k}$, and the section turns it into a tool. It extends the coefficient to every real upper index $r$, so that $\binom{r}{k}$ is a polynomial in $r$ of degree $k$. It lists the basic operations on the coefficients, in the order of the letters A to I of the book: the factorial form, the symmetry, the moving of a factor in and out of the coefficient, the addition formula, the sums along a row, a column and a diagonal of Pascal's triangle, the binomial theorem, the negation of the upper index, the products of two coefficients and the sums of such products. Five worked problems then show how the operations combine. This first file of the chapter covers eqs. (1) to (30), that is, the definitions, the basic operations, Vandermonde's convolution and its relatives, Rothe's convolution (26), and the model problems that lead to eqs. (27) to (30). The second file covers the inversion method, the partial sums, the generalizations and the Stirling numbers. The section uses the factorial and the falling power of Section 1.2.5, the sums of Section 1.2.3 and induction from Section 1.2.1.
 
 ### The ideas
 
@@ -70,7 +70,7 @@ $$\binom{r}{0} = 1, \qquad \binom{r}{1} = r, \qquad \binom{r}{2} = \frac{r(r-1)}
 
 Node: TARSX7SBQQ · Lean: not yet stated
 
-*Explanation.* These are the definition (3) read with $k = 0, 1, 2$. The first is the empty product. For $k = 1$ the numerator is $r$ and the denominator is $1$. For $k = 2$ the numerator is $r(r-1)$ and the denominator is $2 \cdot 1$. The book asks the reader to memorize the rows of Pascal's triangle for $0 \le r \le 4$, which are the values of these three formulas and of the next two at $r = 0, \ldots, 4$. The Lean lemma `TAOCP.binom_zero_right` gives the first of the three, and Mathlib has `Nat.choose_zero_right`, `Nat.choose_one_right` and `Nat.choose_two_right` for natural arguments.
+*Explanation.* These are the definition (3) read with $k = 0, 1, 2$. The first is the empty product. For $k = 1$ the numerator is $r$ and the denominator is $1$. For $k = 2$ the numerator is $r(r-1)$ and the denominator is $2 \cdot 1$.  The Lean lemma `TAOCP.binom_zero_right` gives the first of the three, and Mathlib has `Nat.choose_zero_right`, `Nat.choose_one_right` and `Nat.choose_two_right` for natural arguments.
 
 *Example.* For $r = 10$ the three values are $1$, $10$ and $\frac{10 \cdot 9}{2} = 45$. For $r = 1/2$ they are $1$, $1/2$ and $\frac{(1/2)(-1/2)}{2} = -1/8$. For $r = -3$ they are $1$, $-3$ and $\frac{(-3)(-4)}{2} = 6$.
 
@@ -161,7 +161,7 @@ $$1^2 + 2^2 + \cdots + n^2 = 2\binom{n+1}{3} + \binom{n+1}{2} = \frac{n(n+1)(2n+
 
 Node: TAVKZESWFB · Lean: not yet stated
 
-*Explanation.* The method of the book is to write the summand as a combination of binomial coefficients with the index $k$ in the upper place, and then to apply (11) to each term. Here $k^2 = 2\binom{k}{2} + \binom{k}{1}$. The method works for every polynomial in $k$, since the polynomials $\binom{k}{0}, \binom{k}{1}, \ldots, \binom{k}{m}$ have degrees $0, 1, \ldots, m$ and so form a basis of the polynomials of degree at most $m$.  In Lean the sum of the first powers is `Finset.sum_range_id_mul_two`, which has the sum over `range n`, so the index is shifted by one.
+*Explanation.* The method of the book is to write the summand as a combination of binomial coefficients with the index $k$ in the upper place, and then to apply (11) to each term. Here $k^2 = 2\binom{k}{2} + \binom{k}{1}$. The method works for every polynomial in $k$, since the polynomials $\binom{k}{0}, \binom{k}{1}, \ldots, \binom{k}{m}$ have degrees $0, 1, \ldots, m$ and so form a basis of the polynomials of degree at most $m$. In Lean the sum of the first powers is `Finset.sum_range_id_mul_two`, which has the sum over `range n`, so the index is shifted by one.
 
 *Example.* For $n = 10$: $2\binom{11}{3} + \binom{11}{2} = 2 \cdot 165 + 55 = 385$, and $1 + 4 + 9 + \cdots + 100 = 385$. The closed form gives $\frac{10 \cdot 11 \cdot 21}{6} = 385$ too.
 
@@ -174,7 +174,7 @@ Node: TAER5MY5KP · Lean: `add_pow`, from Mathlib
 
 *Explanation.* The sum runs over all integers $k$, and the terms with $k < 0$ or $k > r$ are zero, so it is the same as $\sum_{k=0}^{r}$. The book prefers the form with no limits, since manipulations of sums are simpler when the range of the index is the set of all integers. The numbers $x$ and $y$ can be in any commutative ring. Mathlib states it as `add_pow : (x + y) ^ n = ∑ m ∈ range (n + 1), x ^ m * y ^ (n - m) * n.choose m` for a commutative semiring, and `Commute.add_pow` when $x$ and $y$ only commute. The name of the coefficient comes from this theorem.
 
-*Example.* $(x+y)^4 = x^4 + 4x^3y + 6x^2y^2 + 4xy^3 + y^4$, the row $1, 4, 6, 4, 1$ of Pascal's triangle. With $x = 2$, $y = 3$ and $r = 5$ the sum is $\sum_k\binom{5}{k}2^k3^{5-k} = 243 + 810 + 1080 + 720 + 240 + 32 = 3125 = 5^5$.
+*Example.* With $x = 2$, $y = 3$ and $r = 5$ the sum is $\sum_k\binom{5}{k}2^k3^{5-k} = 243 + 810 + 1080 + 720 + 240 + 32 = 3125 = 5^5$.
 
 *Proof.* Induct on $r$. For $r = 0$ both sides are $1$, with $x^0y^0 = 1$ as in (14). Suppose that the formula holds for $r - 1$ with $r \ge 1$. Then $(x+y)^r = (x+y)\sum_k\binom{r-1}{k}x^ky^{r-1-k} = \sum_k\binom{r-1}{k}x^{k+1}y^{r-1-k} + \sum_k\binom{r-1}{k}x^ky^{r-k}$. Replace $k$ by $k - 1$ in the first sum, which gives $\sum_k\binom{r-1}{k-1}x^ky^{r-k}$. The two sums combine to $\sum_k\left(\binom{r-1}{k-1} + \binom{r-1}{k}\right)x^ky^{r-k}$, and (9) turns the bracket into $\binom{r}{k}$. $\square$
 
@@ -193,7 +193,7 @@ $$\sum_k\binom{r}{k}x^k = (1+x)^r.$$
 
 Node: TA8N294CZG · Lean: `binomialSeries`, from Mathlib
 
-*Explanation.* This is (13) with $y = 1$. For a non-integer $r$ the sum is an infinite series, since no coefficient $\binom{r}{k}$ with $k \ge 0$ is zero, and it converges for $|x| < 1$. At $x = \pm1$ it can converge or not, depending on $r$. Mathlib has the series as `binomialSeries` in `Mathlib/Analysis/Analytic/Binomial.lean`, with the coefficients `Ring.choose a n`, and states that its sum is $(1+x)^a$ within the radius of convergence. Newton announced the result in 1676, but his argument had no proof. The first full proof is due to Gauss in 1812.
+*Explanation.* This is (13) with $y = 1$. For a non-integer $r$ the sum is an infinite series, since no coefficient $\binom{r}{k}$ with $k \ge 0$ is zero, and it converges for $|x| < 1$. At $x = \pm1$ it can converge or not, depending on $r$. Mathlib has the series as `binomialSeries` in `Mathlib/Analysis/Analytic/Binomial.lean`, with the coefficients `Ring.choose a n`, and `Real.one_add_rpow_hasFPowerSeriesOnBall_zero` states that its sum is $(1+x)^a$ for $|x| < 1$. Newton announced the result in letters of 1676 and gave no proof. Euler tried a proof in 1774, and the first complete proof is due to Gauss in 1812.
 
 *Example.* For $r = -2$ and $x = 1/2$ the coefficients are $\binom{-2}{k} = (-1)^k(k+1)$, and the series is $\sum_k(-1)^k(k+1)2^{-k} = 1 - 1 + \frac{3}{4} - \frac{4}{8} + \cdots$. It converges to $\left(1 + \frac{1}{2}\right)^{-2} = \frac{4}{9} = 0.4444\ldots$. Two hundred terms in Python give $0.4444444444444444$.
 
@@ -206,7 +206,7 @@ $$(x+y)^n = \sum_k\binom{n}{k}x\,(x-kz)^{k-1}(y+kz)^{n-k}.$$
 
 Node: TAC6E39R6A · Lean: not yet stated
 
-*Explanation.* When $z = 0$ this is the binomial theorem (13), since $x\,x^{k-1} = x^k$. The identity holds for three variables, and the factor $x(x-kz)^{k-1}$ at $k = 0$ is read as $1$, since $x\,x^{-1} = 1$. The formula is due to N. H. Abel, 1826. The book states that it fails when $n$ is not a non-negative integer (exercise 52): it is a theorem about polynomials.
+*Explanation.* When $z = 0$ this is the binomial theorem (13), since $x\,x^{k-1} = x^k$. The identity holds for three variables, and the factor $x(x-kz)^{k-1}$ at $k = 0$ is read as $1$, since $x\,x^{-1} = 1$. The formula is due to N. H. Abel, 1826. For a negative $n$ the two sides can differ, as exercise 52 shows, so it is a theorem about polynomials.
 
 *Example.* With $n = 3$, $x = 2$, $y = 1$, $z = 1$ the left side is $3^3 = 27$. The right side has the four terms $k = 0$: $1 \cdot 1^3 = 1$; $k = 1$: $3 \cdot 2 \cdot 1^0 \cdot 2^2 = 24$; $k = 2$: $3 \cdot 2 \cdot 0^1 \cdot 3 = 0$; $k = 3$: $1 \cdot 2 \cdot (-1)^2 \cdot 4^0 = 2$. The sum is $1 + 24 + 0 + 2 = 27$. For the rational values $x = 1/2$, $y = 5/3$, $z = -2/7$ and $n = 3$ the exact fractions in Python agree on both sides.
 
@@ -219,7 +219,7 @@ $$\binom{r}{k} = (-1)^k\binom{k-r-1}{k}.$$
 
 Node: TAZZRHBKEZ · Lean: `Ring.choose_neg`, from Mathlib
 
-*Explanation.* It turns a negative upper index into a positive one, and the reverse. In the code of the project this is a statement about `TAOCP.binom`. Mathlib has `Ring.choose_neg` in `Mathlib/RingTheory/Binomial.lean`, which is (17) with $r$ replaced by $-r$ and a natural lower index, and for the alternating sum of a row it has `Int.alternating_sum_range_choose`.
+*Explanation.* It turns a negative upper index into a positive one, and the reverse. The project has no statement of (17) for `TAOCP.binom` yet. Mathlib has `Ring.choose_neg` in `Mathlib/RingTheory/Binomial.lean`, which is (17) with $r$ replaced by $-r$ and a natural lower index, and for the alternating sum of a row it has `Int.alternating_sum_range_choose`.
 
 *Example.* $\binom{-3}{4} = \frac{(-3)(-4)(-5)(-6)}{24} = 15$, and $(-1)^4\binom{4+3-1}{4} = \binom{6}{4} = 15$. Also $\binom{-1}{k} = (-1)^k\binom{k}{k} = (-1)^k$ for all $k \ge 0$.
 
@@ -265,11 +265,11 @@ $$\sum_k\binom{r}{k}\binom{s}{n-k} = \binom{r+s}{n}.$$
 
 Node: TAK5XM05A4 · Lean: `Nat.add_choose_eq`, from Mathlib
 
-*Explanation.* The book says that this is by far the most important of the identities and that it should be memorized. For natural $r$ and $s$ it counts the ways to pick $n$ people from $r$ men and $s$ women: each term is the number of ways with $k$ men and $n - k$ women. It is named for A. Vandermonde (1772), but the Chinese treatise of Chu Shih-Chieh (1303) already has it. Mathlib has two versions. `Nat.add_choose_eq` is for natural numbers, with a sum over the antidiagonal of $k$, and `Ring.add_choose_eq` is for a binomial ring, and so for the integers and the rationals, with a natural lower index. The form with real upper indices is the one proved here, and the form with a negative upper index is the one of exercise 17 and of the proof of (28).
+*Explanation.* It is the identity of the section that is used most often. For natural $r$ and $s$ both sides count the $n$-element subsets of a set with $r$ red and $s$ blue elements, and the term for $k$ counts the subsets with $k$ red elements. It is named for A. Vandermonde (1772), but the Chinese treatise of Chu Shih-Chieh (1303) already has it. Mathlib has two versions. `Nat.add_choose_eq` is for natural numbers, with a sum over the antidiagonal of $k$, and `Ring.add_choose_eq` is for a binomial ring, and so for the integers and the rationals, with a natural lower index. The form with real upper indices is the one proved here. Exercise 17 derives it from (15) by comparing the coefficients of $(1+x)^{r+s} = (1+x)^r(1+x)^s$, and the proof of (28) uses it with a negative upper index.
 
 *Example.* For $r = 3$, $s = 4$ and $n = 3$: $\binom{3}{0}\binom{4}{3} + \binom{3}{1}\binom{4}{2} + \binom{3}{2}\binom{4}{1} + \binom{3}{3}\binom{4}{0} = 4 + 18 + 12 + 1 = 35 = \binom{7}{3}$. For the real values $r = 7/3$, $s = 5/2$ and $n = 4$ the exact fractions give $\binom{29/6}{4} = \frac{124729}{31104}$ on both sides.
 
-*Proof.* If $n < 0$ both sides are $0$. For $n \ge 0$ the left side has only the terms $0 \le k \le n$. First take natural numbers $r$ and $s$. Choose $n$ people from $r$ men and $s$ women, a set of $r + s$ people. Sort the choices by the number $k$ of men: there are $\binom{r}{k}\binom{s}{n-k}$ choices with $k$ men, so the sum over $k$ is the number $\binom{r+s}{n}$ of all choices. Now fix a natural $s$ and $n$. Both sides are polynomials in $r$ of degree at most $n$, and they agree at $r = 0, 1, 2, \ldots$, so they are equal for all real $r$. Fix a real $r$ and a natural $n$. Both sides are now polynomials in $s$ of degree at most $n$ and they agree at $s = 0, 1, 2, \ldots$, hence for all real $s$. $\square$
+*Proof.* If $n < 0$ both sides are $0$. For $n \ge 0$ the left side has only the terms $0 \le k \le n$. First take natural numbers $r$ and $s$. Take a set of $r$ red and $s$ blue elements and its $n$-element subsets. Sort them by the number $k$ of red elements: there are $\binom{r}{k}\binom{s}{n-k}$ subsets with $k$ red elements, so the sum over $k$ is the number $\binom{r+s}{n}$ of all of them. Now fix a natural $s$ and $n$. Both sides are polynomials in $r$ of degree at most $n$, and they agree at $r = 0, 1, 2, \ldots$, so they are equal for all real $r$. Fix a real $r$ and a natural $n$. Both sides are now polynomials in $s$ of degree at most $n$ and they agree at $s = 0, 1, 2, \ldots$, hence for all real $s$. $\square$
 
 **Theorem (a convolution with shifted lower indices, TAOCP eq. 1.2.6(22)).** For integers $m$, $n$ and $r \ge 0$ and every real $s$,
 $$\sum_k\binom{r}{m+k}\binom{s}{n+k} = \binom{r+s}{r-m+n}.$$
@@ -278,11 +278,11 @@ Node: TAP8HSPY9S · Lean: not yet stated
 
 *Explanation.* The running index $k$ now appears in both lower places with a plus sign. Reflect the first coefficient by (6) and the sum becomes the convolution (21). The condition that $r$ is a non-negative integer is needed for (6).
 
-*Example.* For $r = 6$, $s = 7/5$, $m = 2$ and $n = 1$ the sum runs over the terms $k = -1, \ldots, 4$ with $\binom{6}{2+k}$ and $\binom{7/5}{1+k}$. The right side is $\binom{37/5}{5}$, and Python gives $\frac{498168}{15625}$ for both. The book uses (22) in its first model problem: $\sum_k\binom{r}{k}\binom{s}{k}k = s\binom{r+s-1}{r-1}$. Take $r = 3$ and $s = 4$. The left side is $3 \cdot 4 \cdot 1 + 3 \cdot 6 \cdot 2 + 1 \cdot 4 \cdot 3 = 12 + 36 + 12 = 60$, and the right side is $4\binom{6}{2} = 60$.
+*Example.* For $r = 6$, $s = 7/5$, $m = 2$ and $n = 1$ the sum runs over the terms $k = -1, \ldots, 4$ with $\binom{6}{2+k}$ and $\binom{7/5}{1+k}$. The right side is $\binom{37/5}{5}$, and Python gives $\frac{498168}{15625}$ for both. A use of (22) with a loose factor: for an integer $r \ge 0$ and real $s$, $\sum_k\binom{r}{k}\binom{s}{k}(s-k) = s\binom{r+s-1}{r}$. Take $r = 3$ and $s = 4$. The left side is $1 \cdot 1 \cdot 4 + 3 \cdot 4 \cdot 3 + 3 \cdot 6 \cdot 2 + 1 \cdot 4 \cdot 1 = 4 + 36 + 36 + 4 = 80$, and the right side is $4\binom{6}{3} = 80$.
 
 *Proof.* By (6), $\binom{r}{m+k} = \binom{r}{r-m-k}$ for $r \ge 0$. Put $j = r - m - k$. The sum is $\sum_j\binom{r}{j}\binom{s}{n+r-m-j}$ and (21) with $n$ replaced by $r - m + n$ gives $\binom{r+s}{r-m+n}$. $\square$
 
-*Proof of the model problem (the first example of the section).* By (7), $k\binom{s}{k} = s\binom{s-1}{k-1}$. Then $\sum_k\binom{r}{k}\binom{s}{k}k = s\sum_k\binom{r}{k}\binom{s-1}{k-1}$, and (22) with $m = 0$ and $n = -1$ and $s - 1$ in place of $s$ gives $s\binom{r+s-1}{r-1}$. $\square$
+*Proof of the use.* By (8) in the form $(s-k)\binom{s}{k} = s\binom{s-1}{k}$, the sum is $s\sum_k\binom{r}{k}\binom{s-1}{k}$, and (22) with $m = n = 0$ and $s - 1$ in place of $s$ gives $s\binom{r+s-1}{r}$. $\square$
 
 **Theorem (an alternating convolution with an upper index that moves, TAOCP eq. 1.2.6(23)).** For integers $n$ and $r \ge 0$ and every real $s$,
 $$\sum_k\binom{r}{k}\binom{s+k}{n}(-1)^{r-k} = \binom{s}{n-r}.$$
@@ -322,7 +322,7 @@ $$\sum_{k=0}^{n}\binom{r-tk}{k}\binom{s-t(n-k)}{n-k}\frac{r}{r-tk} = \binom{r+s-
 
 Node: TA60MA975H · Lean: not yet stated
 
-*Explanation.* For $n < 0$ both sides are $0$. When $r = tk$ the quotient $\binom{r-tk}{k}\frac{r}{r-tk}$ is read as the polynomial $\frac{r}{k}\binom{r-tk-1}{k-1}$ for $k \ge 1$ and as $1$ for $k = 0$, so the identity is a polynomial identity in $r$, $s$ and $t$. The case $t = 0$ is Vandermonde's convolution (21), since the factor $r/(r - tk)$ is then $1$. For general $t$ the upper indices drift with the running index $k$, and the extra factor repairs the drift. The book states the result and leaves the proof to Exercises 22 to 24 and to the generating functions of Exercises 25 to 27. The proof below follows the plan of Exercises 22 to 24 with one choice of the starting value. It does not use the book's own proof.
+*Explanation.* For $n < 0$ both sides are $0$. When $r = tk$ the quotient $\binom{r-tk}{k}\frac{r}{r-tk}$ is read as the polynomial $\frac{r}{k}\binom{r-tk-1}{k-1}$ for $k \ge 1$ and as $1$ for $k = 0$, so the identity is a polynomial identity in $r$, $s$ and $t$. The case $t = 0$ is Vandermonde's convolution (21), since the factor $r/(r - tk)$ is then $1$. For general $t$ the upper indices drift with the running index $k$, and the extra factor repairs the drift. The book states the result and leaves the proof to Exercises 22 to 24 and to the generating functions of Exercises 25 to 27. The proof below follows the plan of Exercises 22 to 24, with its own choice of the starting value.
 
 *Example.* Take $r = 7/2$, $s = 5/3$, $t = 2$ and $n = 4$. The five terms, for $k = 0, \ldots, 4$, are $\frac{36575}{243}$, $-\frac{6916}{81}$, $-\frac{245}{24}$, $-\frac{49}{16}$ and $-\frac{5005}{128}$, and their sum is $\frac{396865}{31104}$. The right side is $\binom{7/2 + 5/3 - 8}{4} = \binom{-17/6}{4} = \frac{396865}{31104}$. An integer case: $r = 7$, $s = 3$, $t = 3$, $n = 5$ gives $-126$ on both sides.
 
@@ -352,18 +352,18 @@ $$\sum_{k}\binom{n+k}{2k}\binom{2k}{k}\frac{(-1)^k}{k+1} = \delta_{n0}.$$
 
 Node: TA530FJH9J · Lean: not yet stated
 
-*Explanation.* The sum is $1$ for $n = 0$ and $0$ for every other $n$. It is the building block of the next example, where it is used as a way to cut a sum down to a single term. The book gives two derivations from (27). One uses (23), the other uses (17) and (22). The proof below is the second and it is complete.
+*Explanation.* The sum is $1$ for $n = 0$ and $0$ for every other $n$. It is the building block of the next example, where it is used as a way to cut a sum down to a single term. The book gives two derivations from (27). One uses (23), the other uses (17) and (22). The proof below is the second, with (22) written out as (6) and (21).
 
 *Example.* The sums for $n = 0, 1, 2, 3, 4, 5$ are $1, 0, 0, 0, 0, 0$. For $n = 2$, the form of (27) is $\frac{1}{3}\left[\binom{2}{0}\binom{3}{1} - \binom{3}{1}\binom{3}{2} + \binom{4}{2}\binom{3}{3}\right] = \frac{1}{3}[3 - 9 + 6] = 0$.
 
-*Proof.* By (27) it is enough to show that $\frac{1}{n+1}\sum_k\binom{n+k}{k}\binom{n+1}{k+1}(-1)^k = \delta_{n0}$. By (17), $\binom{n+k}{k} = (-1)^k\binom{-n-1}{k}$, so the signs cancel and the sum is $\frac{1}{n+1}\sum_k\binom{-n-1}{k}\binom{n+1}{k+1}$. By the symmetry (6), $\binom{n+1}{k+1} = \binom{n+1}{n-k}$. Vandermonde's convolution (21) with the upper indices $-n-1$ and $n+1$ and the total $n$ gives $\sum_k\binom{-n-1}{k}\binom{n+1}{n-k} = \binom{0}{n}$. The term $k = -1$, which enters here and not in the original sum, is $0$ because $\binom{-n-1}{-1} = 0$. And $\binom{0}{n}$ is $1$ for $n = 0$ and $0$ for $n > 0$. Dividing by $n + 1$ keeps $\delta_{n0}$. $\square$
+*Proof.* By (27) it is enough to show that $\frac{1}{n+1}\sum_k\binom{n+k}{k}\binom{n+1}{k+1}(-1)^k = \delta_{n0}$. By (17), $\binom{n+k}{k} = (-1)^k\binom{-n-1}{k}$, so the signs cancel and the sum is $\frac{1}{n+1}\sum_k\binom{-n-1}{k}\binom{n+1}{k+1}$. By the symmetry (6), $\binom{n+1}{k+1} = \binom{n+1}{n-k}$. Vandermonde's convolution (21) with the upper indices $-n-1$ and $n+1$ and the total $n$ gives $\sum_k\binom{-n-1}{k}\binom{n+1}{n-k} = \binom{0}{n}$. And $\binom{0}{n}$ is $1$ for $n = 0$ and $0$ for $n > 0$. Dividing by $n + 1$ keeps $\delta_{n0}$. $\square$
 
-**Theorem (the value of Example 3, TAOCP eq. 1.2.6(29)).** For integers $m \ge 1$ and $n \ge 1$,
-$$\sum_{k}\binom{n+k}{m+2k}\binom{2k}{k}\frac{(-1)^k}{k+1} = \binom{n-1}{m-1}.$$
+**Theorem (the double sum of Example 3 and its value, TAOCP eq. 1.2.6(29)).** For integers $m \ge 1$ and $n \ge 1$, the sum $\sum_{k}\binom{n+k}{m+2k}\binom{2k}{k}\frac{(-1)^k}{k+1}$ equals the double sum
+$$\sum_k\sum_{0 \le j \le n+k-1}\binom{n+k-1-j}{2k}\binom{2k}{k}\binom{j}{m-1}\frac{(-1)^k}{k+1} = \binom{n-1}{m-1}.$$
 
 Node: TA9A3TR0GA · Lean: not yet stated
 
-*Explanation.* The equation numbered (29) in the book is the intermediate double sum $\sum_k\sum_{0 \le j \le n+k-1}\binom{n+k-1-j}{2k}\binom{2k}{k}\binom{j}{m-1}\frac{(-1)^k}{k+1}$, which equals the sum above by (25). The proof below derives it and evaluates it. When $m > 0$ the product rule (20) no longer applies to the first coefficient. The remedy is to replace $\binom{n+k}{m+2k}$ by a sum of coefficients of the form $\binom{x+k}{2k}$, which (28) can handle. This is a step in the wrong direction at first sight, because it adds a summation, and it pays because the new inner sum has the known value $\delta$. The delicate point is the range of $j$ and $k$ when the sums are interchanged.
+*Explanation.* The double sum (29) is the step that turns the single sum of Example 3 into a sum that (28) can evaluate. The proof below derives it by (25) and evaluates it. When $m > 0$ the product rule (20) no longer applies to the first coefficient. The remedy is to replace $\binom{n+k}{m+2k}$ by a sum of coefficients of the form $\binom{x+k}{2k}$, which (28) can handle. This is a step in the wrong direction at first sight, because it adds a summation, and it pays because the new inner sum has the known value $\delta$. The delicate point is the range of $j$ and $k$ when the sums are interchanged.
 
 *Example.* For $n = 5$ and $m = 2$ the terms with $k = 0, 1, 2, 3$ are $10$, $-15$, $14$, $-5$, with sum $4 = \binom{4}{1}$. The terms with $k \ge 4$ vanish, since $m + 2k > n + k$.
 
@@ -374,7 +374,7 @@ $$\sum_{k}A_k(r, t)A_{n-k}(s, t) = A_n(r+s, t).$$
 
 Node: TA7WNB4E05 · Lean: not yet stated
 
-*Explanation.* This is a version of (26) with the product $\frac{r}{r-kt}\frac{s}{s-(n-k)t}$ in place of one factor. The identity says that the polynomials $A_n(x,t)$ add their arguments in the way the coefficients $\binom{x}{n}$ do by (21), which is the case $t = 0$. The book and Exercise 27 give a generating-function proof. The proof below reduces to (26) by partial fractions, as in the text.
+*Explanation.* This is a version of (26) with the product $\frac{r}{r-kt}\frac{s}{s-(n-k)t}$ in place of one factor. The identity says that the polynomials $A_n(x,t)$ add their arguments in the way the coefficients $\binom{x}{n}$ do by (21), which is the case $t = 0$. The book reduces (30) to (26) by partial fractions, and Exercise 27 gives a second proof by generating functions. The proof below is the reduction by partial fractions, written with the values of this file.
 
 *Example.* For $r = 7/3$, $s = 11/5$, $t = 3$ and $n = 4$, the five products $A_k(r,t)A_{4-k}(s,t)$ are $-\frac{93456}{625}$, $\frac{22022}{375}$, $\frac{2156}{75}$, $\frac{23023}{405}$ and $-\frac{37240}{243}$. Their sum is $-\frac{24066373}{151875}$, and $A_4(\frac{7}{3} + \frac{11}{5}, 3)$ has the same value.
 
@@ -423,11 +423,11 @@ The table has the exercises 1 to 30 of Section 1.2.6, which belong to the materi
 | 1.2.6-29 | 20 | M | K1 | not yet stated | X1, 1.2.6-29 |
 | 1.2.6-30 | 24 | M | K1 | not yet stated | X1, 1.2.6-30 |
 
-The order to do them: start with 1.2.6-1 to 4, 6, 8 and 9, which are counts and the edge values of the triangle, and 1.2.6-5 and 7 for its shape. Exercises 1.2.6-10, 11 and 12 are the divisibility facts, with Kummer's carry rule as the main one, and they use eq. (13) over a field of prime characteristic. Exercises 1.2.6-13, 14, 15, 16 and 19 are the sums and the binomial theorem of eqs. (10) to (13), (18) and (23). Exercises 1.2.6-17, 18, 20, 21 and 29 belong to Vandermonde's family, eqs. (21) to (25). The group 1.2.6-22, 23, 24, 25, 26, 27 and 28 is about Rothe's convolution and its generating functions: 22 to 24 are the proof sketched in the book and written out above, and 25 to 27 are the proof from the series $\sum_kA_k(r,t)z^k$. Exercise 1.2.6-30 asks for the better way to solve Example 3, with (26) in place of the (28) route.
+The order to do them: start with 1.2.6-1 to 4, 6, 8 and 9, which are counts and the edge values of the triangle, and 1.2.6-5 and 7 for its shape. Exercises 1.2.6-10, 11 and 12 are the facts about divisibility by a prime, with Kummer's carry rule in 1.2.6-11. Exercises 1.2.6-13, 14, 15, 16 and 19 are the sums and the binomial theorem of eqs. (10) to (13), (18) and (23). Exercises 1.2.6-17, 18, 20 and 21 belong to Vandermonde's family, eqs. (21) to (25), and 1.2.6-29 links the polynomial rule (34) of the second file to exercise 1.2.3-33. The group 1.2.6-22, 23, 24, 25, 26, 27 and 28 is about Rothe's convolution and its generating functions: 22 to 24 are the proof sketched in the book and written out above, and 25 to 27 are the proof from the series $\sum_kA_k(r,t)z^k$. Exercise 1.2.6-30 asks for the better way to solve Example 3, with (26) in place of the (28) route.
 
 ### Lean
 
-The Lean repository tamnd/taocp-lean at main has one declaration for this part, `TAOCP.binom` for eq. (3), with the aliases of the Stirling numbers that belong to the second file. Every other Node line of this file that has no Mathlib name says "not yet stated". The Mathlib names the statements use are listed here, each found in the source of Mathlib.
+The Lean repository tamnd/taocp-lean at main has the definition `TAOCP.binom` for eq. (3), over a field and with an integer lower index, and the lemmas `TAOCP.binom_natCast_right`, `TAOCP.binom_of_neg`, `TAOCP.binom_zero_right` (the first value of eq. (4)), `TAOCP.binom_natCast`, `TAOCP.binom_eq_ringChoose` and `TAOCP.binom_eq_fallingPow_div`. The Stirling numbers of the second file are there too. Every other Node line of this file that has no Mathlib name says "not yet stated". The Mathlib names the statements use are listed here, each found in the source of Mathlib.
 
 - The coefficient: `Nat.choose`, with `Nat.choose_eq_factorial_div_factorial`, `Nat.choose_symm`, `Nat.choose_succ_succ` and `Nat.choose_eq_descFactorial_div_factorial`. The set of the combinations is `Finset.powersetCard`, with `Finset.card_powersetCard`.
 - The sums: `Nat.sum_range_add_choose` (eq. (10)) and `Nat.sum_Icc_choose` (eq. (11)).
@@ -440,7 +440,7 @@ Rothe's convolution (26) and its consequences (27) to (30) have no counterpart i
 
 ### Notes and history
 
-Pascal's treatise on the arithmetical triangle (written in 1654 and printed in 1665) made the triangle famous in Europe, but it is much older. The Chinese mathematician Chu Shih-Chieh drew it in 1303 in a book that already presents the triangle as an old tool, and Yang Hui showed it in 1261, quoting an earlier source. In India Halayudha gave the triangle as a commentary on a rule for the number of metres in the tenth century, and Mahavira (about 850) and Bhaskara (1150) have rules for the number of combinations. The symbol $\binom{n}{k}$ is from Andreas von Ettingshausen (1826).
+Pascal's treatise on the arithmetical triangle, written in the 1650s and printed in 1665, made the triangle famous in Europe, but it is much older. The Chinese mathematician Chu Shih-Chieh drew it in 1303 in a book that already presents the triangle as an old tool, and Yang Hui showed it in 1261, quoting an earlier source. In India Halayudha gave the triangle as a commentary on a rule for the number of metres in the tenth century, and Mahavira (about 850) and Bhaskara (1150) have rules for the number of combinations. The symbol $\binom{n}{k}$ is from Andreas von Ettingshausen (1826).
 
 Newton described the binomial series for an arbitrary exponent in letters of 1676, and Gauss studied the convergence of such series in 1812. Niels Henrik Abel proved his extension of the theorem in 1826, which is eq. (16). The convolution (21) was published by Alexandre Vandermonde in 1772. It is often named after him alone, but the book points out that Chu Shih-Chieh had it in 1303.
 
