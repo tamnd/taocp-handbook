@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- P2, Concrete mathematics, Chapters 7 and 8 in draft: Vandermonde's convolution, binomial inversion, Abel's identity and other convolutions, multinomials, the Stirling numbers of both kinds, their inversion and identities, and the Eulerian numbers, with complete proofs, 62 exercises and their full solutions.
 - P2, Concrete mathematics, Chapters 3 and 4 in draft: differences and falling powers, summation by parts, Newton series, powers and logarithms, floors and ceilings, the operation mod and sums of floors, with complete proofs, 73 exercises and their full solutions.
 - P2, Concrete mathematics, Chapters 5 and 6 in draft: divisibility and the gcd, primes, congruences, the theorems of Fermat and Euler, permutations and factorials, the definition of the binomial coefficients, their basic identities and their real upper arguments, with complete proofs, 60 exercises and their full solutions.
 - P2, Concrete mathematics, Chapters 1 and 2 in draft: the notation and the laws of sums, multiple sums, sums and recurrences, the perturbation method and linear recurrences, with complete proofs, two examples after each definition, 61 exercises and their full solutions in the chapter Solutions at the end of the volume.
