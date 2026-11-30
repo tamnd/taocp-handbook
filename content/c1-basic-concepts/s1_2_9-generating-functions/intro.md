@@ -1,0 +1,3 @@
+# Generating functions
+
+Section 1.2.9 of TAOCP turns a sequence of numbers into one power series, so that the algebra and the calculus of series act on the whole sequence at once. The section lists the operations (sum, shift, product, change of the variable, derivative, integral), the table of the series that every reader must know, the extraction of a coefficient by a contour integral, and one long application: the formulas for the complete symmetric functions in terms of power sums. This chapter of C1 explains each of the 39 numbered equations of the section, proves each one in full, and checks it on numbers.
