@@ -39,7 +39,7 @@ C1 follows the order of the section. Each numbered equation of the section has i
 
 $$P(n) = \sum_{k=0}^{n} \frac{(n-k)^k\, (n-k)!}{n!} = 1 + \frac{n-1}{n} + \frac{(n-2)^2}{n(n-1)} + \cdots.$$
 
-Node: TACDQGD0S2 · Lean: not yet stated
+Node: TACDQGD0S2 · Lean: `TAOCP.S1_2_11.P`
 
 *Explanation.* The term $k = 0$ is $1$. The term $k = n$ is $0^n \cdot 0!/n! = 0$ for $n \ge 1$. The sum has $n$ nonzero terms. The terms are positive and they first fall slowly and then fast.
 
@@ -51,7 +51,7 @@ Node: TACDQGD0S2 · Lean: not yet stated
 
 $$Q(n) = \sum_{k=1}^{n} \frac{n!}{(n-k)!\, n^k} = 1 + \frac{n-1}{n} + \frac{n-2}{n}\cdot\frac{n-1}{n} + \cdots.$$
 
-Node: TAWARCR6R7 · Lean: not yet stated
+Node: TAWARCR6R7 · Lean: `TAOCP.S1_2_11.Q`
 
 *Explanation.* The $k$-th term is $\frac nn \cdot \frac{n-1}{n} \cdots \frac{n-k+1}{n}$, a product of $k$ factors. The first factor is $1$. The last term has $k = n$ and equals $n!/n^n$.
 
@@ -63,7 +63,7 @@ Node: TAWARCR6R7 · Lean: not yet stated
 
 $$R(n) = \sum_{k \ge 0} \frac{n!\, n^k}{(n+k)!} = 1 + \frac{n}{n+1} + \frac{n}{n+1}\cdot\frac{n}{n+2} + \cdots.$$
 
-Node: TARR5ZVXYG · Lean: not yet stated
+Node: TARR5ZVXYG · Lean: `TAOCP.S1_2_11.R`
 
 *Explanation.* The $k$-th term is a product of $k$ factors $\frac{n}{n+j}$ with $1 \le j \le k$. Each factor is below $1$, so the terms decrease. The ratio of the term $k+1$ to the term $k$ is $n/(n+k+1)$, so the series converges.
 
@@ -75,7 +75,7 @@ Node: TARR5ZVXYG · Lean: not yet stated
 
 $$Q(n) + R(n) = \frac{n!\, e^n}{n^n}.$$
 
-Node: TA49N7ZT9R · Lean: not yet stated
+Node: TA49N7ZT9R · Lean: `TAOCP.S1_2_11.eq4_QR`
 
 *Explanation.* The right side is about $\sqrt{2\pi n}$ by Stirling's formula, since $n! \approx \sqrt{2\pi n}\,(n/e)^n$. If $Q$ and $R$ have the same size, each is about $\sqrt{2\pi n}/2 = \sqrt{\pi n/2}$. The proof shows that the two sums are two parts of the series of $e^n$.
 
@@ -494,13 +494,13 @@ For $p > 1$ the ratio is $1 - c_x \frac{p}{p-1}\bigl(1 - \frac1{12x} - \frac1{(p
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main has no declaration for Section 1.2.11.3. The Node lines say `not yet stated` for all items. Mathlib has these related results.
+The Lean code of tamnd/taocp-lean at main has the file `TAOCP/V1/S1_2_11.lean`, in the namespace `TAOCP.S1_2_11`. It defines the three sums and states one identity. The Node lines name the declarations.
 
-- `Real.Gamma` with `Real.Gamma_eq_integral`, `Real.Gamma_add_one` and `Real.Gamma_nat_eq_factorial`. These give $\Gamma(a) = \int_0^\infty e^{-t} t^{a-1}\, dt$, $\Gamma(a+1) = a\,\Gamma(a)$ and $\Gamma(n+1) = n!$. They are the facts about the complete gamma function that Definition C1.1.2.11.3.6 and Theorem C1.1.2.11.3.15 use.
-- `Real.GammaIntegral_convergent`, which says that the integral of $e^{-t} t^{a-1}$ over $(0, \infty)$ converges for $a > 0$.
-- `Stirling.tendsto_stirlingSeq_sqrt_pi`, the leading term of Stirling's formula, which fixes the size $\sqrt{2\pi n}$ of $n!\, e^n/n^n$.
+- `TAOCP.S1_2_11.P`, `TAOCP.S1_2_11.Q` and `TAOCP.S1_2_11.R` are the sums of eqs. (1), (2) and (3). In `Q` the quotient $n!/(n-k)!$ is `Nat.descFactorial`, which is exact. `R` is a `tsum`.
+- `TAOCP.S1_2_11.P_two` and `TAOCP.S1_2_11.Q_two` check that $P(2) = Q(2) = 3/2$.
+- `TAOCP.S1_2_11.eq4_QR` is eq. (4), $Q(n) + R(n) = n!\,e^n/n^n$ for $n \ge 1$.
 
-Mathlib has no incomplete gamma function. A statement of Theorem A needs the definition $\gamma(a, x) = \int_0^x e^{-t} t^{a-1}\, dt$ as an interval integral, the $O$ notation of `TAOCP.BigOWith`, and the series of Lemma C1.1.2.11.3.13 as a statement about analytic functions. Watson's lemma is also not in Mathlib.
+Not yet stated: the Node lines that say "Lean: not yet stated". They include the incomplete gamma function, Theorem A and the asymptotic series for $P$, $Q$ and $R$.
 
 ### Notes and history
 

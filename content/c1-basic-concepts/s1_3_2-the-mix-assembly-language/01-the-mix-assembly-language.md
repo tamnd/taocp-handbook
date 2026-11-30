@@ -37,7 +37,7 @@ The chapter uses the machine of Section 1.3.1, the notation of Section 1.1 and t
 
 **Definition (a MIXAL program and its lines, TAOCP Section 1.3.2).** A MIXAL program is a finite list of lines that ends with a line of the operation END. A line is either a comment, which has the sign $*$ in its first column, or it has the fields LOC, OP and ADDRESS, followed by remarks. The field LOC is empty or has a symbol. The field OP has the name of a MIX operation or one of the pseudo-operations EQU, ORIG, CON, ALF, END. The field ADDRESS has the address part of the line. In the card form, LOC is in the columns 1 to 10, OP is in the columns 12 to 15, and ADDRESS starts in the column 17 and ends at the first blank, and the text after it is a remark. In the free form of a terminal, the fields are separated by blanks. The assembler goes through the lines in order, keeps a location counter that starts at $0$, and puts the word of each instruction line, CON line and ALF line at the location counter, which it then increases by $1$.
 
-Node: 1.3.2-def-mixal · Lean: not yet stated
+Node: 1.3.2-def-mixal · Lean: `TAOCP.MIX.Asm.Source`, `TAOCP.MIX.Asm.Line`, `TAOCP.MIX.Asm.assemble`
 
 *Explanation.* The result of assembly is a set of memory words and a start address. The lines EQU, ORIG and END and the comments make no word. The remarks are for the reader and the assembler ignores them. The assembler is the only reader that needs the exact rules, and the rules of the next blocks say how each field is read.
 
@@ -84,7 +84,7 @@ The start address is $3000$. Let the words at $1001, \ldots, 1005$ be $4, 9, 1, 
 
 **Definition (symbols and numbers, TAOCP Section 1.3.2).** A number is written with one to ten decimal digits. A symbol is written with one to ten characters, each a letter or a digit, and at least one of them is a letter. A symbol has exactly one value, a full word of MIX. The value comes from the line where the symbol is in the field LOC: it is the location counter if the line is an instruction, CON or ALF line, and it is the value of the address part if the line is an EQU line. A symbol that is never in the field LOC gets a word with the content $0$ after the program, and its value is the address of that word. A symbol is a defined symbol after the line of its definition, and it is a future reference before that line.
 
-Node: 1.3.2-def-symbol · Lean: not yet stated
+Node: 1.3.2-def-symbol · Lean: `TAOCP.MIX.Asm.Syms`, `TAOCP.MIX.Asm.Atom` (partial)
 
 *Explanation.* The condition that a symbol has a letter makes it different from every number, so the assembler can tell a symbol from a number by its characters. A line EQU is a note to the assembler. It does not set a variable of the program. If a program must have a word with the value $1000$ at run time, the word is made with CON or by instructions. The rule of one value means that a symbol can be in the field LOC of at most one line. The forms nH, nF and nB are the local symbols and belong to a separate block.
 
@@ -94,7 +94,7 @@ Node: 1.3.2-def-symbol · Lean: not yet stated
 
 **Definition (expressions, TAOCP Section 1.3.2).** An atomic expression is a number, a defined symbol, or the sign $*$, which stands for the value of the location counter at the line. An expression is an atomic expression, perhaps with a sign $+$ or $-$ before it, followed by any number of pairs of a binary operator and an atomic expression. The operators are $+$, $-$, $*$, $/$, the double slash and the colon. The value is computed from left to right with no precedence. The operator $/$ gives the integer part of the quotient of nonnegative operands. The double slash gives $\lfloor (a\,b^5) / c \rfloor$ for the operands $a$ and $c$ with $0 \le a < c$, where $b$ is the byte size. The colon gives $8a + c$.
 
-Node: 1.3.2-def-expression · Lean: not yet stated
+Node: 1.3.2-def-expression · Lean: `TAOCP.MIX.Asm.Expr`, `TAOCP.MIX.Asm.Ctx.expr`, `TAOCP.MIX.Asm.Ctx.atom`, `TAOCP.MIX.Asm.Ctx.apply`
 
 *Explanation.* A chain such as $2 + 3 * 4$ is not $14$ but $20$, because $2 + 3$ is done first. A programmer who needs the other order puts the factors first: $3 * 4 + 2$. The double slash gives the fraction $a/c$ as a word: the point is at the left of the word, so $1//4$ is the word with the value one fourth of $b^5$. The colon makes a field code from two numbers, which is the way that an F-part is written.
 
@@ -115,7 +115,7 @@ Node: 1.3.2-def-expression · Lean: not yet stated
 
 **Definition (the instruction line, TAOCP Section 1.3.2).** The address field of an instruction line has the form $A,I(F)$. The part $A$ is empty, which means $0$, or an expression, or a future reference, or a literal constant. The part $I$ is empty, which means $0$, or it is a comma followed by an expression. The part $F$ is empty, which means the normal field of the operation, or it is an expression in parentheses. The assembler gives the word $\pm\,A_1\,A_2\,I\,F\,C$, where $\pm A_1 A_2$ is the value of $A$ written as two bytes and a sign, $I$ and $F$ are the values of the other parts, and $C$ is the operation code of the name in the field OP.
 
-Node: 1.3.2-def-instruction-line · Lean: not yet stated
+Node: 1.3.2-def-instruction-line · Lean: `TAOCP.MIX.Asm.Item`, `TAOCP.MIX.Asm.Ctx.instr`
 
 *Explanation.* The normal field of an operation is the field of its table in Section 1.3.1: it is $5$ for the loads, the stores and the arithmetic, $2$ for STJ, ENT and HLT, and $0$ for the jumps with no condition. The comma and the parentheses make the address part easy to read by eye: the part before the comma is the address, the part after it is the index register, and the part in the parentheses is the field. A value that is not in the range of its place, for example an index above $6$, is an error of the program.
 
@@ -135,7 +135,7 @@ Node: 1.3.2-def-instruction-line · Lean: not yet stated
 
 **Definition (W-values, TAOCP Section 1.3.2).** A W-value is a list $E_1(F_1), E_2(F_2), \ldots, E_k(F_k)$, in which each $E_j$ is an expression and each $F_j$ is a field in parentheses, with the default $(0:5)$ if it is absent. Its value is the word that results when the values of the parts are stored, from the first to the last, into a word that starts as $+\,0\;0\;0\;0\;0$, in the way of the instruction STA: for the field $F_j$, the sign and the low bytes of $E_j$ go into the positions of the field, and the other positions are not changed.
 
-Node: 1.3.2-def-wvalue · Lean: not yet stated
+Node: 1.3.2-def-wvalue · Lean: `TAOCP.MIX.Asm.Ctx.wvalue`
 
 *Explanation.* The W-value is the way that a program writes a word with the sign and the bytes set separately, for example a word that holds an address in the two left bytes and a small number in the right byte. The order matters: a later part may change what an earlier part stored, and a part with the default field replaces the whole word.
 
@@ -153,7 +153,7 @@ Node: 1.3.2-def-wvalue · Lean: not yet stated
 
 **Definition (the location counter, ORIG and EQU, TAOCP Section 1.3.2).** The location counter is a nonnegative number that the assembler keeps while it reads the lines, and it must fit in two bytes. The sign $*$ in an expression has the value of the counter at the line. A line ORIG with the W-value $w$ in its address sets the counter to $w$ and makes no word. A line EQU with the W-value $w$ in its address gives the symbol of its field LOC the value $w$, and it changes neither the counter nor memory. The address of an ORIG line and of an EQU line may use only defined symbols.
 
-Node: 1.3.2-def-location · Lean: not yet stated
+Node: 1.3.2-def-location · Lean: `TAOCP.MIX.Asm.pass1`, `TAOCP.MIX.Asm.pass1Step`
 
 *Explanation.* The line ORIG with an expression of the form $*+k$ keeps $k$ words free at that place, which is the usual way to reserve an area. The line ORIG with a new number moves the program to another place, for example to put a table at a fixed address. A symbol of an EQU line is a name for a number, and it may be a constant, an address or a size. The text of the program may use the name at any later line, and one change of the EQU line changes the program in all places.
 
@@ -187,7 +187,7 @@ The symbol V has the value $107$ and W has the value $108$. The word at $108$ ho
 
 **Definition (CON and ALF, TAOCP Section 1.3.2).** A line CON with the W-value $w$ in its address makes the word $w$ at the location counter. A line ALF makes a word of five characters. Its address field holds the five characters, which start after one blank that follows OP, or after two blanks if the first character is a blank. The word has the character codes of Section 1.3.1 in the five bytes and the sign $+$. In both lines, the symbol of the field LOC has the value of the counter before the line, and the counter increases by $1$.
 
-Node: 1.3.2-def-con-alf · Lean: not yet stated
+Node: 1.3.2-def-con-alf · Lean: `TAOCP.MIX.Asm.alfWord`, `TAOCP.MIX.Asm.Opnd`
 
 *Explanation.* A line CON puts a number in the program as a word of data: a counter that starts at a given value, a constant for a comparison, an address. A line ALF puts a word of text, for example a title that the program prints. Both lines produce a word of data and are not instructions, so control must not run into them.
 
@@ -197,7 +197,7 @@ Node: 1.3.2-def-con-alf · Lean: not yet stated
 
 **Definition (literal constants, TAOCP Section 1.3.2).** A literal constant is a W-value of fewer than ten characters, between two equal signs, that is used as the $A$-part of an instruction. For each literal constant, the assembler makes a new symbol and adds a line CON with the W-value after the lines of the program and before END. The address part of the instruction is the value of the new symbol, which is the location of that word. Each occurrence of a literal constant makes its own word. The language does not fix the order of these words, and a program must not depend on it.
 
-Node: 1.3.2-def-literal · Lean: not yet stated
+Node: 1.3.2-def-literal · Lean: `TAOCP.MIX.Asm.Opnd`
 
 *Explanation.* A literal constant saves the programmer from inventing a name and a CON line for a number that the program uses once. The instruction SUB =10= subtracts the number $10$, since the instruction takes the word at the address of the new symbol, and that word holds $10$. The value of a literal is a constant of the program, so the program must not store into it. The literal is a future reference, so it follows the rules of the block on future references.
 
@@ -207,7 +207,7 @@ Node: 1.3.2-def-literal · Lean: not yet stated
 
 **Definition (local symbols, TAOCP Section 1.3.2).** A local symbol is a digit $d$ from $0$ to $9$ followed by H, F or B. A line with $d$H in the field LOC defines a new symbol that has the value of the location counter at that line. Many lines may have the same $d$H. In the address part, $d$B is the symbol defined by the nearest line $d$H above the line that uses it, and $d$F is the symbol defined by the nearest line $d$H below it. The form $d$F is a future reference. The forms $d$B and $d$F are not allowed in the field LOC, and $d$H is not allowed in an address part. The form $d$B must have a line $d$H above it, and the form $d$F must have one below it. The form $d$F is allowed only where a future reference is allowed.
 
-Node: 1.3.2-def-local · Lean: not yet stated
+Node: 1.3.2-def-local · Lean: `TAOCP.MIX.Asm.localKind`, `TAOCP.MIX.Asm.Syms.lookup`, `TAOCP.MIX.Asm.Syms.define`
 
 *Explanation.* Most labels of a program are used in one place a few lines away, for a short jump or a loop. A local symbol lets the programmer reuse the same short name in many places and so avoid inventing a name for each one. The letters B and F stand for backward and forward, and they say which of the lines $d$H is meant. A line that defines $d$H and that also uses $d$F, as the first line of the fragment below does, refers to the next line $d$H and not to itself.
 
@@ -217,7 +217,7 @@ Node: 1.3.2-def-local · Lean: not yet stated
 
 **Definition (future references, TAOCP Section 1.3.2).** A symbol or a literal constant that is used before the line of its definition is a future reference. A future reference may be only the whole $A$-part of an instruction. It must not be an operand of an operator in an expression, it must not be in the $I$-part or the $F$-part, and it must not be in the address of an EQU, ORIG or CON line. The address of an ALF line is text and has no symbols.
 
-Node: 1.3.2-def-future · Lean: not yet stated
+Node: 1.3.2-def-future · Lean: `TAOCP.MIX.Asm.pass1`, `TAOCP.MIX.Asm.slotWord` (partial)
 
 *Explanation.* The rule is a limit that the assembler needs. When the assembler reads the lines from the first to the last, a future reference has no value yet. If the symbol were an operand, the value of the expression would have to wait, and if it were in an ORIG line, the counter would not be known and the values of all the next symbols would have to wait. The rule makes the next theorem true.
 
@@ -253,7 +253,7 @@ Node: 1.3.2-thm-one-pass · Lean: not yet stated
 
 **Definition (the line END, TAOCP Section 1.3.2).** The line END has a W-value in the address. The assembler first adds, before the end of the program, a word for each literal constant and a word with the content $0$ for each symbol that is used and never defined, in an order that the language does not fix. The symbol of the field LOC of the END line, if there is one, has the value of the first location after these words. The program starts at the location in the $(4:5)$ field of the W-value of the END line.
 
-Node: 1.3.2-def-end · Lean: not yet stated
+Node: 1.3.2-def-end · Lean: `TAOCP.MIX.Asm.assemble`, `TAOCP.MIX.Asm.Source.program` (partial)
 
 *Explanation.* The line END does two things. It says where the loader must start the program, and it tells the assembler that no more lines follow, so the assembler may make the words that it owes. The start is often the first instruction, but it need not be: the first example has its words of data after the code, and the start is the label BEG.
 
@@ -475,9 +475,17 @@ The exercises fall into four groups. Exercises 1 and 2 ask what an EQU line does
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main has no declaration for MIXAL or for a MIX program. The directory `TAOCP/` has no MIX module, so each Node line of this chapter says "not yet stated". A formal statement of the results here needs a model of the assembler, which maps a list of lines to a memory and a start address, and the model of the machine that Section 1.3.1 asks for. The statements of the programs would then be of the form: if the memory holds the input, the machine started at the start address stops with the output, after a number of units of time that is given by the formula. The theorem on the mean of the time reduces to the known result on the number of left-to-right maxima in a random order, which is also not yet stated.
+The Lean code of tamnd/taocp-lean at main has a model of MIXAL in `TAOCP/MIX/Assembler/`, in the namespace `TAOCP.MIX.Asm`. A program is `TAOCP.MIX.Asm.Source`, a list of `TAOCP.MIX.Asm.Line`. The function `TAOCP.MIX.Asm.assemble` gives a program of the machine of Section 1.3.1, and `TAOCP.MIX.Asm.Source.program` gives the memory and the start address. The Node lines name the declarations. Where the Lean statement differs from the handbook, the Node line says "partial".
 
-The choices of fidelity are these. The assembler must reject a future reference in an expression, and a value that does not fit in two bytes. The statement of the time of a program must say that it excludes the time that an input or output instruction spends while it waits for the device, since the model of the devices has no durations in this chapter.
+- Expressions are `TAOCP.MIX.Asm.Expr`, evaluated by `TAOCP.MIX.Asm.Ctx.expr` from left to right, with no precedence. The symbol table is `TAOCP.MIX.Asm.Syms`, and the local symbols are read by `TAOCP.MIX.Asm.localKind`.
+- W-values are `TAOCP.MIX.Asm.Ctx.wvalue`, and an instruction line is `TAOCP.MIX.Asm.Ctx.instr`. An ALF line is `TAOCP.MIX.Asm.alfWord`.
+- The assembler has two passes, `TAOCP.MIX.Asm.pass1` and the pass that makes the words. An error carries the index of its line, as `TAOCP.MIX.Asm.ErrKind`.
+
+The Lean statement differs from the handbook in these places. The model reads the lines twice. The handbook assembler reads them once, and the theorem that one pass is enough is not stated. The model gives an error for a symbol that is used and never defined, where the handbook END line adds a word with the content $0$. The model checks that a value fits in $b^5$, but it has no theorem about future references.
+
+The Lean code has a worked program of its own, `TAOCP.MIX.MaxExample`, with the theorems `TAOCP.MIX.MaxExample.maxSpec` and `TAOCP.MIX.MaxExample.maxHalts`. It is not Program 1.3.2M. It runs in $6n + 3A$ units of time, and Program 1.3.2M runs in $5n + 4A + 3$. The file `TAOCP/MIX/Logic/Simulation.lean` has `TAOCP.MIX.simulation`, which links a program to the algorithm that it implements.
+
+Not yet stated: the theorem that one pass is enough, the running times of Programs 1.3.2M and 1.3.2P, the mean and variance of the time of Program 1.3.2M, and the two programs themselves.
 
 ### Notes and history
 

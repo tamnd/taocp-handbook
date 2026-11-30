@@ -37,7 +37,7 @@ C1 follows the order of the section. It adds three results that later parts of C
 
 $$\{x\} = x - \lfloor x \rfloor.$$
 
-Node: TA4YMH1RQQ · Lean: not yet stated
+Node: TA4YMH1RQQ · Lean: `TAOCP.S1_2_11.fract_eq`
 
 *Explanation.* The value $\{x\}$ lies in the interval $[0, 1)$. The function has period $1$, and it rises with slope $1$ from $0$ up to $1$ on each interval $[k, k+1)$. For a negative $x$ the value is still non-negative, so $\{-0.25\} = 0.75$ and not $0.25$. The graph is a sawtooth with jumps at the integers.
 
@@ -49,7 +49,7 @@ Node: TA4YMH1RQQ · Lean: not yet stated
 
 $$\int_k^{k+1} \Bigl(\{x\} - \tfrac12\Bigr) f'(x)\, dx = \tfrac12\bigl(f(k) + f(k+1)\bigr) - \int_k^{k+1} f(x)\, dx.$$
 
-Node: TAJZCN62RC · Lean: not yet stated
+Node: TAJZCN62RC · Lean: `TAOCP.S1_2_11.eq2_euler` (partial)
 
 *Explanation.* The left side measures how far the trapezoid rule on one interval is from the exact integral. The weight $\{x\} - \frac12$ runs from $-\frac12$ to $+\frac12$ and has mean $0$ on the interval. The proof is one integration by parts.
 
@@ -65,7 +65,7 @@ The bracket is $\frac12 f(k+1) + \frac12 f(k)$. $\square$
 
 $$\sum_{1 \le k < n} f(k) = \int_1^n f(x)\, dx - \tfrac12\bigl(f(n) - f(1)\bigr) + \int_1^n \Bigl(\{x\} - \tfrac12\Bigr) f'(x)\, dx.$$
 
-Node: TAVWN7C9JT · Lean: not yet stated
+Node: TAVWN7C9JT · Lean: `TAOCP.S1_2_11.eq3_euler` (partial)
 
 *Explanation.* The sum has $n - 1$ terms and omits $f(n)$. The first two terms on the right are the integral and half the jump of $f$ across the interval. They are the first two terms of the series that Theorem C1.1.2.11.2.10 builds. The last integral is the error of this two-term approximation. It is small when $f'$ is small.
 
@@ -77,7 +77,7 @@ Node: TAVWN7C9JT · Lean: not yet stated
 
 $$\frac{z}{e^z - 1} = \sum_{k \ge 0} B_k\, \frac{z^k}{k!}.$$
 
-Node: TAZDCDM2GZ · Lean: not yet stated
+Node: TAZDCDM2GZ · Lean: `TAOCP.S1_2_11.eq4_bernoulli`
 
 *Explanation.* The function $z/(e^z - 1)$ is analytic near $0$. Its only singularities are the points $\pm 2\pi i, \pm 4\pi i, \ldots$ where $e^z = 1$ and $z \ne 0$. So the series converges for $|z| < 2\pi$. This gives $|B_k|/k! \approx 2/(2\pi)^k$ for large even $k$, so the numbers $B_k$ grow faster than any geometric sequence (Theorem C1.1.2.11.2.12 gives the exact form). The numbers are rational, as the example shows.
 
@@ -89,7 +89,7 @@ Node: TAZDCDM2GZ · Lean: not yet stated
 
 $$B_0 = 1,\ B_1 = -\tfrac12,\ B_2 = \tfrac16,\ B_4 = -\tfrac1{30},\ B_6 = \tfrac1{42},\ B_8 = -\tfrac1{30},\ B_{10} = \tfrac5{66},\ B_{12} = -\tfrac{691}{2730}.$$
 
-Node: TA81DXSQMW · Lean: not yet stated
+Node: TA81DXSQMW · Lean: `TAOCP.S1_2_11.eq5_bernoulli` (partial)
 
 *Explanation.* The signs of the non-zero numbers $B_{2i}$ alternate, and their size first falls and then grows without bound. The values come from the recursion of Theorem C1.1.2.11.2.7 and the vanishing of Theorem C1.1.2.11.2.6. Each new number needs the earlier ones.
 
@@ -99,7 +99,7 @@ Node: TA81DXSQMW · Lean: not yet stated
 
 **Theorem C1.1.2.11.2.6 (the odd Bernoulli numbers, TAOCP eq. 1.2.11.2(6)).** For every odd $k \ge 3$, $B_k = 0$.
 
-Node: TA0NZSEGE3 · Lean: not yet stated
+Node: TA0NZSEGE3 · Lean: `TAOCP.S1_2_11.eq6_bernoulli`
 
 *Explanation.* Apart from $B_1$ there are no odd Bernoulli numbers to compute. The proof shows that the function $z/(e^z - 1) + z/2$ is even. This is why the formulas of this section have only even powers of $1/n$ after the first term.
 
@@ -115,7 +115,7 @@ The factor $(e^{z/2} + e^{-z/2})/(e^{z/2} - e^{-z/2})$ is odd in $z$, and the fa
 
 $$\sum_{k=0}^{n} \binom nk B_k = B_n + \delta_{n1}, \qquad\text{so that}\qquad \sum_{k=0}^{n-1} \binom nk B_k = 0 \quad (n \ge 2).$$
 
-Node: TAJ8XDASNC · Lean: not yet stated
+Node: TAJ8XDASNC · Lean: `TAOCP.S1_2_11.eq7_bernoulli`
 
 *Explanation.* The relation gives $B_{n-1}$ from $B_0, \ldots, B_{n-2}$, because the coefficient of $B_{n-1}$ is $\binom n{n-1} = n$. For $n = 1$ the sum over $k < n$ is $B_0 = 1$ and not $0$. The term $\delta_{n1}$ records this one exception.
 
@@ -131,7 +131,7 @@ The coefficient of $z^n/n!$ in the Cauchy product is $\sum_{j+k = n,\, j \ge 1} 
 
 $$B_m(x) = \sum_{k=0}^{m} \binom mk B_k\, x^{m-k}, \qquad \frac{z\, e^{xz}}{e^z - 1} = \sum_{m \ge 0} B_m(x)\, \frac{z^m}{m!}.$$
 
-Node: TA995SXDS1 · Lean: not yet stated
+Node: TA995SXDS1 · Lean: `TAOCP.S1_2_11.eq8_bernoulli`
 
 *Explanation.* The polynomial $B_m(x)$ is the "umbral" power $(x + B)^m$, where after expansion the power $B^k$ is replaced by the number $B_k$. The polynomial has degree $m$, leading coefficient $1$, and constant term $B_m$. The second form is the generating function. It is the tool for Theorem C1.1.2.11.2.9.
 
@@ -146,7 +146,7 @@ Node: TA995SXDS1 · Lean: not yet stated
 - $B_m(x + 1) - B_m(x) = m\, x^{m-1}$ for $m \ge 1$;
 - $B_m(1) = B_m(0) = B_m$ for $m \ge 2$.
 
-Node: TAWQZ5D7S0 · Lean: not yet stated
+Node: TAWQZ5D7S0 · Lean: `TAOCP.S1_2_11.eq9_bernoulli`, `TAOCP.S1_2_11.bernoulli_poly_zero_one` (partial)
 
 *Explanation.* The second property says that the polynomials form an Appell sequence: each one is the integral of the one before, with constant of integration chosen so that the mean on $[0, 1]$ is $0$. The fourth property says that $B_m(\{x\})$ is continuous for $m \ge 2$. Both properties are all that Theorem C1.1.2.11.2.10 uses. The third property gives the sums of powers (exercise 4 below).
 
@@ -330,7 +330,7 @@ Step 4: the sign. For even $m$ apply Theorem C1.1.2.11.2.13 with $f = \ln x$, wh
 
 $$n! = \sqrt{2\pi n}\,\Bigl(\frac ne\Bigr)^n \Bigl(1 + \frac1{12 n} + \frac1{288 n^2} - \frac{139}{51840\, n^3} - \frac{571}{2488320\, n^4} + O\bigl(n^{-5}\bigr)\Bigr).$$
 
-Node: TA7RWZC321 · Lean: not yet stated
+Node: TA7RWZC321 · Lean: `TAOCP.S1_2_11.eq19_stirling` (partial)
 
 *Explanation.* This is the exponential of eq. (18) with $\sigma = \frac12 \ln 2\pi$. The coefficients are the coefficients of $\exp\bigl(\frac t{12} - \frac{t^3}{360} + \cdots\bigr)$ with $t = 1/n$. The next coefficient is $\frac{163879}{209018880} \approx 0.00078$, and the proof below can be pushed one step further with one more term of the exponent.
 
@@ -451,19 +451,22 @@ Notes on the exercises. Each note uses only results proved above.
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main has these declarations for Section 1.2.11.2, in `TAOCP/Notation/Bernoulli.lean` and `TAOCP/Notation/Harmonic.lean`.
+The Lean code of tamnd/taocp-lean at main has the file `TAOCP/V1/S1_2_11.lean`, in the namespace `TAOCP.S1_2_11`. It states eqs. (1) to (9) and the leading term of eq. (19). The Node lines name the declarations. Where the Lean statement differs from the handbook, the Node line says "partial".
 
-- `TAOCP.bernoulli_zero_eq`, `TAOCP.bernoulli_one_eq` and `TAOCP.bernoulli_two_eq`: the values $B_0 = 1$, $B_1 = -\frac12$ and $B_2 = \frac16$, with the sign convention of this section. They are about Mathlib's `bernoulli`.
-- `TAOCP.harmonicPow` and `TAOCP.harmonicPow_one`, which relate $H_n$ to Mathlib's `harmonic`.
+- Eq. (1) is `TAOCP.S1_2_11.fract_eq`, with `TAOCP.S1_2_11.fract_eq_sub_nat` for the open interval. Eqs. (2) and (3) are `TAOCP.S1_2_11.eq2_euler` and `TAOCP.S1_2_11.eq3_euler`.
+- Eqs. (4) to (8) are `TAOCP.S1_2_11.eq4_bernoulli` to `TAOCP.S1_2_11.eq8_bernoulli`. Eq. (9) is `TAOCP.S1_2_11.eq9_bernoulli`, with `TAOCP.S1_2_11.bernoulli_poly_zero_one`.
+- Eq. (19) is `TAOCP.S1_2_11.eq19_stirling`.
+- The files `TAOCP/Notation/Bernoulli.lean` and `TAOCP/Notation/Harmonic.lean` have `TAOCP.bernoulli_zero_eq`, `TAOCP.bernoulli_one_eq`, `TAOCP.bernoulli_two_eq` and `TAOCP.harmonicPow`.
 
-The Node lines say `not yet stated` for all items, since the project has not stated the theorems of this section. Mathlib has these related results.
+The Lean statement differs from the handbook in these places.
 
-- `bernoulli`, with $B_1 = -\frac12$; `bernoulli_eq_zero_of_odd` for Theorem C1.1.2.11.2.6 and `sum_bernoulli` for Theorem C1.1.2.11.2.7 (the sum over $k < n$, equal to $0$ for $n \ne 1$).
-- `Polynomial.bernoulli`, `Polynomial.derivative_bernoulli_add_one` for the second property of Theorem C1.1.2.11.2.9, and `Polynomial.sum_range_pow_eq_bernoulli_sub` for exercise 4.
-- `Real.eulerMascheroniConstant` and `Real.tendsto_harmonic_sub_log` for the existence of $\gamma$ in Theorem C1.1.2.11.2.15.
-- `Real.convexOn_log_Gamma` for the convexity used in Theorem C1.1.2.11.2.21, and `Stirling.tendsto_stirlingSeq_sqrt_pi`, which says that $n!/(\sqrt{2n}(n/e)^n) \to \sqrt\pi$. This is the leading term of Theorem C1.1.2.11.2.19.
+- Eqs. (2) and (3) assume `ContDiff ℝ 1 f`, so $f$ has a continuous derivative on the whole real line. Eq. (3) is stated for $n \ge 1$ with the sum over `Finset.Ico 1 n`.
+- Eq. (4) is stated without division: the series of $B_k/k!$ times $e^z - 1$ is $z$.
+- Eq. (5) states $B_0$ to $B_4$ only. The handbook lists the numbers up to $B_{12}$.
+- Eq. (9) states $B_{m+1}'(x) = (m+1) B_m(x)$ and $B_m(1) = B_m(0)$ for $m \ge 2$. The other rules of the theorem are not stated.
+- Eq. (19) states the leading term only: the ratio of $n!$ to $\sqrt{2\pi n}\,(n/e)^n$ tends to $1$.
 
-Euler's summation formula with a remainder, the bound (12) and the asymptotic series are not in Mathlib. A statement will need the periodic function $B_m(\{x\})$ and an integral over each unit interval. Two choices of fidelity: the book's $B_1 = -\frac12$ is `bernoulli 1`, not `bernoulli' 1`, and the statement "the error lies between $0$ and the next term" becomes an existence of $\theta \in [0, 1]$.
+Not yet stated: the Node lines that say "Lean: not yet stated", which include Euler's formula with the remainder, the bounds on the remainder and the series for $\ln n!$.
 
 ### Notes and history
 

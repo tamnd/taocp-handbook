@@ -55,7 +55,7 @@ Node: TAVBEJT77H · Lean: not yet stated
 $$t_k \le x < t_k + \frac{1}{10^k} \qquad \text{for each } k \ge 0.$$
 
 
-Node: TA6FMM8TYB · Lean: not yet stated
+Node: TA6FMM8TYB · Lean: `TAOCP.S1_2_2.eq2` (partial)
 
 *Explanation.* The bounds say that $t_k$ is $x$ cut off after $k$ places, always rounded down. The pair of bounds is the real meaning of the infinite string of digits, since an infinite sum cannot be written out. The uniqueness is the reason to have the rule about the tail of nines, and it is what lets the book compare two real numbers by comparing digits from the left (exercise 1.2.2-6). The bounds are used in eq. 1.2.2(7) with the exponent in the place of $x$.
 
@@ -77,7 +77,7 @@ Uniqueness. Let $n + 0.d_1 d_2 \ldots$ be any expansion of $x$ with the bounds o
 
 **Definition C1.1.2.2.4 (the absolute value of a complex number, TAOCP eq. 1.2.2(3)).** For $z = x + iy$ with real $x$ and $y$, the absolute value is $|z| = \sqrt{x^2 + y^2}$. The conjugate of $z$ is $\bar z = x - iy$.
 
-Node: TAKY3A91VT · Lean: not yet stated
+Node: TAKY3A91VT · Lean: `TAOCP.S1_2_2.eq3`
 
 *Explanation.* The absolute value is the distance of the point $(x, y)$ from the origin of the plane. For real $z$ it is the usual absolute value. The conjugate satisfies $z \bar z = x^2 + y^2 = |z|^2$, since $(x + iy)(x - iy) = x^2 - i^2 y^2 = x^2 + y^2$. This identity gives the main property of the absolute value: $|zw| = |z|\,|w|$ for all complex $z$ and $w$. The book does not use complex numbers much, but the product rule is the base of many bounds later.
 
@@ -87,7 +87,7 @@ Node: TAKY3A91VT · Lean: not yet stated
 
 **Definition C1.1.2.2.5 (integer powers, TAOCP eq. 1.2.2(4)).** Let $b$ be a positive real number. The power $b^n$ for an integer $n$ is given by $b^0 = 1$, then $b^n = b^{n-1} b$ for $n > 0$, and $b^n = b^{n+1}/b$ for $n < 0$.
 
-Node: TAQFZ535TS · Lean: not yet stated
+Node: TAQFZ535TS · Lean: `TAOCP.S1_2_2.eq4`, `TAOCP.S1_2_2.ipow`
 
 *Explanation.* The rule has two parts. Upward, it builds each positive power from the one before it by one multiplication. Downward, it builds each negative power from the one after it by one division. The downward rule is forced if the rule $b^{n} = b^{n-1}b$ is to hold for all $n$: solve for $b^{n-1}$ and put $n = 0$ to get $b^{-1} = 1/b$. So the definition is the only one that keeps the upward rule true everywhere. The base $b$ may be any nonzero number in this definition; the book fixes $b > 0$ for the later use of roots. In Lean the power with an integer exponent is `zpow`, written `b ^ n` with `n : ℤ`.
 
@@ -96,7 +96,7 @@ Node: TAQFZ535TS · Lean: not yet stated
 **Theorem C1.1.2.2.6 (the laws of exponents for integers, TAOCP eq. 1.2.2(5)).** Let $b > 0$ and let $x$ and $y$ be integers. Then
 $$b^{x+y} = b^x b^y, \qquad (b^x)^y = b^{xy}.$$
 
-Node: TAHES3Y1A1 · Lean: not yet stated
+Node: TAHES3Y1A1 · Lean: `TAOCP.S1_2_2.eq5_int`
 
 *Explanation.* The two laws are the reason that the notation $b^n$ is useful. The first turns a sum of exponents into a product of powers, and the second turns the power of a power into a product of exponents. Section 1.2.2 first proves them for integers, and extends them to fractions and then to all real $x$ and $y$. The logarithm rules below are the same laws read in the other direction.
 
@@ -110,7 +110,7 @@ The law $(b^x)^y = b^{xy}$, for a fixed $x$. Let $c = b^x$. For $y \ge 0$ use in
 
 **Definition C1.1.2.2.7 (rational powers, TAOCP eq. 1.2.2(6)).** Let $b > 0$ and let $p/q$ be a rational number with $q > 0$. Then $b^{p/q}$ is the positive number $v$ with $v^q = b^p$, that is, the $q$th root of $b^p$.
 
-Node: TA6T2TS35A · Lean: not yet stated
+Node: TA6T2TS35A · Lean: `TAOCP.S1_2_2.eq6`, `TAOCP.S1_2_2.eq6_pow`, `TAOCP.S1_2_2.eq6_root`
 
 *Explanation.* The definition is only good if three things hold. First, the root $v$ must exist and be unique. Second, the value must not depend on the way that the rational number is written, since $p/q = ap/aq$. Third, the laws of exponents must still hold. The three claims are proved below. The root of a positive number is the first place where a real number is needed that is not rational, since $2^{1/2}$ is not rational. The idea of the definition is due to Oresme, and it is the basis of the later definition for real exponents.
 
@@ -126,7 +126,7 @@ Node: TA6T2TS35A · Lean: not yet stated
 $$b^{t_k} \le b^x < b^{t_k + 10^{-k}} \qquad \text{for each } k \ge 0.$$
 
 
-Node: TA5VGG8ZP8 · Lean: not yet stated
+Node: TA5VGG8ZP8 · Lean: `TAOCP.S1_2_2.eq7`, `TAOCP.S1_2_2.eq7_digits`, `TAOCP.S1_2_2.rpow_eq_one_div_rpow_neg` (partial)
 
 *Explanation.* The numbers $t_k$ and $t_k + 10^{-k}$ are rational, so the two bounds are rational powers, which are defined. The lower bounds rise with $k$ and the upper bounds fall with $k$. The definition claims that exactly one real number lies in all these intervals, and that this number is the right value of $b^x$. The claim has two parts: the width of the $k$th interval goes to zero, and the nested intervals have one common point. The second part is the completeness of the real numbers. The first part needs a bound on the width.
 
@@ -166,7 +166,7 @@ Node: TAJFAWPZ3F · Lean: not yet stated
 **Definition C1.1.2.2.10 (the logarithm, TAOCP eq. 1.2.2(9)).** Let $b > 0$, $b \ne 1$, and $y > 0$. The logarithm of $y$ to the base $b$, written $\log_b y$, is the real number $x$ with $b^x = y$. It exists, and it is unique. By the definition,
 $$y = b^{\log_b y}, \qquad x = \log_b(b^x).$$
 
-Node: TAGZ83HEKX · Lean: not yet stated
+Node: TAGZ83HEKX · Lean: `TAOCP.S1_2_2.eq9_rpow_logb`, `TAOCP.S1_2_2.eq9_logb_rpow`
 
 *Explanation.* The two equations say that $x \mapsto b^x$ and $y \mapsto \log_b y$ are inverse to each other. The base $1$ is excluded, since $1^x = 1$ takes only one value. The proof of existence reads eq. 1.2.2(7) from right to left: given the value, find the exponent digit by digit. The proof is a method, and Section 1.2.2 uses the same method later as a way to compute a logarithm.
 
@@ -190,7 +190,7 @@ Node: TAT7EWGNPG · Lean: not yet stated
 **Theorem C1.1.2.2.12 (the logarithm of a product, TAOCP eq. 1.2.2(11)).** Let $b > 0$, $b \ne 1$, $x > 0$ and $y > 0$. Then
 $$\log_b(xy) = \log_b x + \log_b y.$$
 
-Node: TAVXQEFH0N · Lean: not yet stated
+Node: TAVXQEFH0N · Lean: `TAOCP.S1_2_2.eq11`
 
 *Explanation.* The logarithm turns a product into a sum. This was the reason for the invention of logarithm tables: a table of $\log_{10}$ makes a multiplication into an addition and two lookups. The rule also gives $\log_b(x/y) = \log_b x - \log_b y$ (exercise 1.2.2-15), since $\log_b(1/y) = -\log_b y$.
 
@@ -201,7 +201,7 @@ Node: TAVXQEFH0N · Lean: not yet stated
 **Theorem C1.1.2.2.13 (the logarithm of a power, TAOCP eq. 1.2.2(12)).** Let $b > 0$, $b \ne 1$, $c > 0$ and let $y$ be real. Then
 $$\log_b(c^y) = y \log_b c.$$
 
-Node: TAD8ZTHRVQ · Lean: not yet stated
+Node: TAD8ZTHRVQ · Lean: `TAOCP.S1_2_2.eq12`
 
 *Explanation.* The exponent comes down in front of the logarithm. This rule is what makes a logarithm a tool for big powers: the logarithm of $2^{1000}$ is $1000$ times the logarithm of $2$. It also gives the number of digits of a large integer: the positive integer $N$ has $\lfloor \log_{10} N \rfloor + 1$ decimal digits.
 
@@ -211,7 +211,7 @@ Node: TAD8ZTHRVQ · Lean: not yet stated
 
 **Definition C1.1.2.2.14 (the binary logarithm, TAOCP eq. 1.2.2(13)).** The binary logarithm of $x > 0$ is $\lg x = \log_2 x$.
 
-Node: TAR1FK2HA8 · Lean: not yet stated
+Node: TAR1FK2HA8 · Lean: `TAOCP.S1_2_2.eq13`
 
 *Explanation.* Binary logarithms count halvings. A number of size $n$ that is halved at each step reaches $1$ in about $\lg n$ steps. For this reason the binary logarithm measures the depth of a binary tree, the number of comparisons in a binary search, and the number of bits of an integer. The book uses the short symbol $\lg$ for it from this section on. A $\log$ with no base is rare in the book. It appears mostly where the base changes only a constant factor, as inside the $O$-notation. In Lean, `Real.logb 2` is the binary logarithm.
 
@@ -220,7 +220,7 @@ Node: TAR1FK2HA8 · Lean: not yet stated
 **Theorem C1.1.2.2.15 (the change of the base, TAOCP eq. 1.2.2(14)).** Let $b, c > 0$ with $b \ne 1$ and $c \ne 1$, and let $x > 0$. Then
 $$\log_c x = \frac{\log_b x}{\log_b c}.$$
 
-Node: TAV0DK3C55 · Lean: not yet stated
+Node: TAV0DK3C55 · Lean: `TAOCP.S1_2_2.eq14`
 
 *Explanation.* Two logarithms of the same number differ by a constant factor that depends only on the two bases. So a table of logarithms to one base gives the logarithms to every base, by one multiplication. The special cases are $\lg x = \log_{10} x / \log_{10} 2$ and $\log_{10} x = \ln x/\ln 10$. With $x = b$ the rule gives $\log_c b = 1/\log_b c$ (exercise 1.2.2-20).
 
@@ -230,7 +230,7 @@ Node: TAV0DK3C55 · Lean: not yet stated
 
 **Definition C1.1.2.2.16 (the natural logarithm, TAOCP eq. 1.2.2(15)).** The natural logarithm is $\ln x = \log_e x$, where $e = 2.718281828459045\ldots$ is the base of natural logarithms.
 
-Node: TA0T0P4C7M · Lean: not yet stated
+Node: TA0T0P4C7M · Lean: `TAOCP.S1_2_2.eq15`
 
 *Explanation.* The book does not define $e$ at this point. A standard definition is $e = \lim_{n \to \infty} (1 + 1/n)^n$, and with this base the area under the curve $y = 1/t$ from $t = 1$ to $t = x$ equals $\ln x$ for each $x > 1$. These two facts are proofs of calculus, and C1 does not repeat them. For the use here, $\ln$ is a logarithm like the other ones, and each rule above holds for it. In analysis and in the later sections of the book, $\ln$ is the logarithm with the simplest derivative and series. In Lean, `Real.log` is the natural logarithm, and `Real.logb b x` equals `Real.log x / Real.log b`, which is the rule of the change of base.
 
@@ -240,7 +240,7 @@ Node: TA0T0P4C7M · Lean: not yet stated
 $$b^m \le y^{10^k} < b^{m+1}.$$
 
 
-Node: TA34KYJZZN · Lean: not yet stated
+Node: TA34KYJZZN · Lean: `TAOCP.S1_2_2.eq16` (partial)
 
 *Explanation.* This is the simplest method to find a logarithm, and it needs only exact powers. Raise $y$ to the power $10^k$ and see between which two powers of $b$ the result lies. The method is impractical, since $y^{10^k}$ is a huge number, but it is exact and it explains the next method.
 
@@ -252,7 +252,7 @@ Node: TA34KYJZZN · Lean: not yet stated
 $$\log_{10} x = n + \frac{b_1}{2} + \frac{b_2}{4} + \frac{b_3}{8} + \cdots,$$
 
 
-Node: TA3K5VA1YD · Lean: not yet stated
+Node: TA3K5VA1YD · Lean: `TAOCP.S1_2_2.eq17` (partial)
 
 *Explanation.* This is eq. 1.2.2(1) in base $2$ instead of base $10$, applied to a logarithm. The integer part $n$ is the exponent of the power of $10$ in the scientific form of $x$: it is the integer with $1 \le x / 10^n < 10$. The fractional part is $\log_{10}(x/10^n)$, a number in $[0, 1)$, and the bits $b_k$ are its binary digits. The rule on the tail is the same as for decimal digits: the bits are not all $1$ from some place on (exercise 1.2.2-5 asks for the matching definition of the real numbers).
 
@@ -261,7 +261,7 @@ Node: TA3K5VA1YD · Lean: not yet stated
 **Theorem C1.1.2.2.19 (the invariant of the squaring method, TAOCP eq. 1.2.2(19)).** Let $x > 0$, let $n$ be the integer with $1 \le x/10^n < 10$, and let $x_0 = x/10^n$. Define $b_k$ and $x_k$ for $k \ge 1$ by the rule of eq. 1.2.2(18) (see the algorithm below). Then for each $k \ge 0$,
 $$1 \le x_k = \frac{x^{2^k}}{10^{2^k (n + b_1/2 + \cdots + b_k/2^k)}} < 10.$$
 
-Node: TA73S9TGH1 · Lean: not yet stated
+Node: TA73S9TGH1 · Lean: `TAOCP.S1_2_2.eq19`, `TAOCP.S1_2_2.eq19_book`
 
 *Explanation.* The statement is a loop invariant, in the sense of Section 1.2.1. It says that at each step the number $x_k$ is the original $x$ raised to the $2^k$th power and divided by the power of $10$ that is just enough to bring it back into $[1, 10)$. The exponent of $10$ is $2^k$ times the part of the logarithm found so far. The invariant gives the correctness of the method.
 
@@ -273,7 +273,7 @@ Node: TA73S9TGH1 · Lean: not yet stated
 
 **Algorithm C1.1.2.2.20 (the bits of a common logarithm, TAOCP eq. 1.2.2(18)).** The input is a real number $x > 0$ and a number $K \ge 0$ of bits. The output is the integer $n$ and the bits $b_1, \ldots, b_K$ of eq. 1.2.2(17), the first $K$ places of the binary expansion of $\log_{10} x$.
 
-Node: TAZ9CREP22 · Lean: not yet stated
+Node: TAZ9CREP22 · Lean: `TAOCP.S1_2_2.xSeq`, `TAOCP.S1_2_2.bBit`, `TAOCP.S1_2_2.eSeq` (partial)
 
 *The idea.* If $1 \le z < 10$, then $\log_{10} z \in [0, 1)$ and $\log_{10}(z^2) = 2 \log_{10} z \in [0, 2)$. Doubling a binary fraction moves its first bit to the integer place. So the first bit of $\log_{10} z$ is $1$ exactly when $z^2 \ge 10$. In that case divide $z^2$ by $10$ to take away the integer part, and the new number lies again in $[1, 10)$. Its logarithm is the fraction that remains after the first bit. The step repeats on the new number.
 
@@ -306,7 +306,7 @@ The book writes the same rule as two equations with two cases. The loop above ke
 | 7 | 11.7901845777386 | 1 | 1.17901845777386 | 0.4765625 | 0.00056 |
 | 8 | 1.39008452377145 | 0 | 1.39008452377145 | 0.4765625 | 0.00056 |
 
-The first eight bits of $\log_{10} 3$ are $0\,1\,1\,1\,1\,0\,1\,0$. The gap in the last column is always at least $0$ and less than $2^{-k}$, as the proof below shows. The pass $k = 3$ checks the invariant: $x_3 = 3^8/10^3 = 6.561$. There is no Lean definition of the algorithm yet, so there is no `#eval` to compare.
+The first eight bits of $\log_{10} 3$ are $0\,1\,1\,1\,1\,0\,1\,0$. The gap in the last column is always at least $0$ and less than $2^{-k}$, as the proof below shows. The pass $k = 3$ checks the invariant: $x_3 = 3^8/10^3 = 6.561$. The Lean definition of the algorithm works on real numbers, so this chapter shows no `#eval` to compare.
 
 *Proof of correctness.* The invariant is the statement of eq. 1.2.2(19): after pass $k$, $1 \le z = x^{2^k}/10^{2^k s_k} < 10$, where $s_k = n + b_1/2 + \cdots + b_k/2^k$. The theorem above proves that the invariant holds at the start ($k = 0$) and is kept by each pass. Now take the logarithm to the base $10$ of the invariant: $0 \le 2^k (\log_{10} x - s_k) < 1$. So
 $$s_k \le \log_{10} x < s_k + \frac{1}{2^k}.$$
@@ -320,55 +320,64 @@ The computed bits give $\log_{10} x$ with an error below $2^{-K} + 2c$. Exercise
 
 ### The exercises
 
-The table has the exercises of Section 1.2.2. The kind is the class of spec 06.3 that C1 proposes, and the Lean column names the statement of tamnd/taocp-lean at main, when one exists. The marker ▶ is the book's mark of a recommended exercise.
+The table has the exercises of Section 1.2.2. The kind is the class of spec 06.3 that C1 proposes, and the Lean column names the solved theorem of tamnd/taocp-lean at main, when one exists. The marker ▶ is the book's mark of a recommended exercise.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 1.2.2-1 | 00 |  | K2 | `TAOCP.S1_2_2.Ex1.statement` | X1, 1.2.2-1 |
-| 1.2.2-2 | 00 |  | K2 | `TAOCP.S1_2_2.Ex2.statement` | X1, 1.2.2-2 |
-| 1.2.2-3 | 02 |  | K3 | `TAOCP.S1_2_2.Ex3.statement` | X1, 1.2.2-3 |
-| 1.2.2-4 | 05 | ▶ | K3 | `TAOCP.S1_2_2.Ex4.statement` | X1, 1.2.2-4 |
+| 1.2.2-1 | 00 |  | K2 | `TAOCP.S1_2_2.Ex1.solved` | X1, 1.2.2-1 |
+| 1.2.2-2 | 00 |  | K2 | `TAOCP.S1_2_2.Ex2.solved` | X1, 1.2.2-2 |
+| 1.2.2-3 | 02 |  | K3 | `TAOCP.S1_2_2.Ex3.solved` | X1, 1.2.2-3 |
+| 1.2.2-4 | 05 | ▶ | K3 | `TAOCP.S1_2_2.Ex4.solved` | X1, 1.2.2-4 |
 | 1.2.2-5 | 05 |  | informal | not yet stated | X1, 1.2.2-5 |
 | 1.2.2-6 | 10 |  | informal | not yet stated | X1, 1.2.2-6 |
-| 1.2.2-7 | 23 | M | K1 | `TAOCP.S1_2_2.Ex7.statement` | X1, 1.2.2-7 |
-| 1.2.2-8 | 25 |  | K1 | `TAOCP.S1_2_2.Ex8.statement` | X1, 1.2.2-8 |
-| 1.2.2-9 | 23 | M | K1 | `TAOCP.S1_2_2.Ex9.statement` | X1, 1.2.2-9 |
-| 1.2.2-10 | 18 |  | K1 | `TAOCP.S1_2_2.Ex10.statement` | X1, 1.2.2-10 |
-| 1.2.2-11 | 10 | ▶ | K2 | `TAOCP.S1_2_2.Ex11.statement` | X1, 1.2.2-11 |
-| 1.2.2-12 | 02 |  | K1 | `TAOCP.S1_2_2.Ex12.statement` | X1, 1.2.2-12 |
-| 1.2.2-13 | 23 | ▶ M | K1 | `TAOCP.S1_2_2.Ex13.statement` | X1, 1.2.2-13 |
-| 1.2.2-14 | 15 |  | K1 | `TAOCP.S1_2_2.Ex14.statement` | X1, 1.2.2-14 |
-| 1.2.2-15 | 10 |  | K2 | `TAOCP.S1_2_2.Ex15.statement` | X1, 1.2.2-15 |
-| 1.2.2-16 | 00 |  | K3 | `TAOCP.S1_2_2.Ex16.statement` | X1, 1.2.2-16 |
-| 1.2.2-17 | 05 | ▶ | informal | `TAOCP.S1_2_2.Ex17.statement` | X1, 1.2.2-17 |
-| 1.2.2-18 | 10 |  | K2 | `TAOCP.S1_2_2.Ex18.statement` | X1, 1.2.2-18 |
-| 1.2.2-19 | 20 | ▶ | K2 | `TAOCP.S1_2_2.Ex19.statement` | X1, 1.2.2-19 |
-| 1.2.2-20 | 10 |  | K3 | `TAOCP.S1_2_2.Ex20.statement` | X1, 1.2.2-20 |
-| 1.2.2-21 | 15 |  | K3 | `TAOCP.S1_2_2.Ex21.statement` | X1, 1.2.2-21 |
-| 1.2.2-22 | 20 | ▶ | K1 | `TAOCP.S1_2_2.Ex22.statement` | X1, 1.2.2-22 |
-| 1.2.2-23 | 25 | M | K1 | `TAOCP.S1_2_2.Ex23.statement` | X1, 1.2.2-23 |
+| 1.2.2-7 | 23 | M | K1 | `TAOCP.S1_2_2.Ex7.solved` | X1, 1.2.2-7 |
+| 1.2.2-8 | 25 |  | K1 | `TAOCP.S1_2_2.Ex8.solved` | X1, 1.2.2-8 |
+| 1.2.2-9 | 23 | M | K1 | `TAOCP.S1_2_2.Ex9.solved` | X1, 1.2.2-9 |
+| 1.2.2-10 | 18 |  | K1 | `TAOCP.S1_2_2.Ex10.solved` | X1, 1.2.2-10 |
+| 1.2.2-11 | 10 | ▶ | K2 | `TAOCP.S1_2_2.Ex11.solved` | X1, 1.2.2-11 |
+| 1.2.2-12 | 02 |  | K1 | `TAOCP.S1_2_2.Ex12.solved` | X1, 1.2.2-12 |
+| 1.2.2-13 | 23 | ▶ M | K1 | `TAOCP.S1_2_2.Ex13.solved` | X1, 1.2.2-13 |
+| 1.2.2-14 | 15 |  | K1 | `TAOCP.S1_2_2.Ex14.solved` | X1, 1.2.2-14 |
+| 1.2.2-15 | 10 |  | K2 | `TAOCP.S1_2_2.Ex15.solved` | X1, 1.2.2-15 |
+| 1.2.2-16 | 00 |  | K3 | `TAOCP.S1_2_2.Ex16.solved` | X1, 1.2.2-16 |
+| 1.2.2-17 | 05 | ▶ | informal | `TAOCP.S1_2_2.Ex17.solved` | X1, 1.2.2-17 |
+| 1.2.2-18 | 10 |  | K2 | `TAOCP.S1_2_2.Ex18.solved` | X1, 1.2.2-18 |
+| 1.2.2-19 | 20 | ▶ | K2 | `TAOCP.S1_2_2.Ex19.solved` | X1, 1.2.2-19 |
+| 1.2.2-20 | 10 |  | K3 | `TAOCP.S1_2_2.Ex20.solved` | X1, 1.2.2-20 |
+| 1.2.2-21 | 15 |  | K3 | `TAOCP.S1_2_2.Ex21.solved` | X1, 1.2.2-21 |
+| 1.2.2-22 | 20 | ▶ | K1 | `TAOCP.S1_2_2.Ex22.solved` | X1, 1.2.2-22 |
+| 1.2.2-23 | 25 | M | K1 | `TAOCP.S1_2_2.Ex23.solved` | X1, 1.2.2-23 |
 | 1.2.2-24 | 15 |  | informal | not yet stated | X1, 1.2.2-24 |
 | 1.2.2-25 | 22 |  | informal | not yet stated | X1, 1.2.2-25 |
 | 1.2.2-26 | 27 | M | informal | not yet stated | X1, 1.2.2-26 |
 | 1.2.2-27 | 25 | ▶ M | informal | not yet stated | X1, 1.2.2-27 |
 | 1.2.2-28 | 30 | M | informal | not yet stated | X1, 1.2.2-28 |
-| 1.2.2-29 | 20 | HM | K3 | `TAOCP.S1_2_2.Ex29.statement` | X1, 1.2.2-29 |
-| 1.2.2-30 | 12 |  | K3 | `TAOCP.S1_2_2.Ex30.statement` | X1, 1.2.2-30 |
+| 1.2.2-29 | 20 | HM | K3 | `TAOCP.S1_2_2.Ex29.solved` | X1, 1.2.2-29 |
+| 1.2.2-30 | 12 |  | K3 | `TAOCP.S1_2_2.Ex30.solved` | X1, 1.2.2-30 |
 
 The order to do them. First do 1.2.2-1, 2, 3 and 4. They are quick checks of the definitions of the section: the smallest positive rational, a tail of nines, a negative power and a negative fractional power. Then do 1.2.2-12, 14, 15, 16, 17, 18, 20 and 21, which are short exercises on the rules of the logarithm; exercise 1.2.2-14 is the proof of eq. 1.2.2(12) that C1 gives above. Exercises 1.2.2-7, 9, 13 and 8 are the proofs that the book leaves out: the laws for integer exponents, the laws for rational exponents, the bound of Bernoulli that squeezes a real power, and the existence of the root. C1 proves each of these in the text, in its own form, so a reader can compare. Exercises 1.2.2-10 and 11 are about $\log_{10} 2$: it is irrational, and so no finite number of digits of the exponent decides the digits of the power. Exercises 1.2.2-19, 22 and 30 apply the logarithm to the size of a number, to the approximation $\lg x \approx \ln x + \log_{10} x$ and to a simplification. Exercise 1.2.2-29 is a calculus exercise about the best base. Exercises 1.2.2-24 to 28 belong to the computation of logarithms: 24 changes the method of eq. 1.2.2(18) to base $2$, 25 and 26 give a second method with shifts and additions and its error, 27 is the error bound of the squaring method, whose first form is proved in this chapter, and 28 is the matching method for the power $b^x$.
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main has no file `TAOCP/V1/S1_2_2.lean` yet, so each Node line of this chapter says "not yet stated". The exercises 1.2.2-1 to 4, 7 to 23, 29 and 30 have statements in `TAOCP/Problems/S1_2_2/`, and the table above gives their names. They are statements, and they have no proofs in the repository yet. The solution files of `TAOCP/Solutions/S1_2_2/` do not exist yet.
+The Lean code of tamnd/taocp-lean at main has the file `TAOCP/V1/S1_2_2.lean`, in the namespace `TAOCP.S1_2_2`. It states eqs. (2) to (9) and (11) to (17) and (19), and it defines the loop of eq. (18). The Node lines name the declarations. Where the Lean statement is weaker than the handbook, the Node line says "partial".
 
-The Mathlib names that the statements of this section will use are these. The fidelity choices are the points where Lean differs from the book.
+Not yet stated: the number systems and the intervals (the first definition), the expansion of eq. (1) with its uniqueness, and the two numerical examples of eqs. (8) and (10). The definition of the loop of eq. (18) works on real numbers, so it has no run with `#eval`.
 
-- The power with a real exponent is `Real.rpow`, written `x ^ y` for `x y : ℝ`. In Mathlib, `x ^ y` is defined for each real `x` by a formula with `Real.exp` and `Real.log`, not by the squeeze of eq. 1.2.2(7). For $x > 0$ the two definitions give the same value. The laws of eq. 1.2.2(5) are `Real.rpow_add` and `Real.rpow_mul`, and each needs the hypothesis $0 < x$ or $0 \le x$.
-- The logarithm is `Real.log`, the natural logarithm, and `Real.logb b x` is the logarithm to the base `b`. Mathlib defines it as `Real.log x / Real.log b`, so eq. 1.2.2(14) is the definition, and the book's proof is a proof about the definition in the book. Mathlib's `Real.log` is defined on all nonzero reals as the logarithm of the absolute value, and $\log 0 = 0$. The book's logarithm is defined only for $x > 0$. A faithful statement needs the hypothesis $0 < x$.
-- The rules of eq. 1.2.2(11) and eq. 1.2.2(12) are `Real.logb_mul` and `Real.logb_rpow_eq_mul_logb_of_pos`, or `Real.log_mul` and `Real.log_rpow` for the natural logarithm. The lemma `Real.logb_mul` asks only for $x \ne 0$ and $y \ne 0$, because Mathlib's logarithm uses the absolute value. The inverse pair of eq. 1.2.2(9) is `Real.rpow_logb` and `Real.logb_rpow`.
-- The binary logarithm $\lg$ is `Real.logb 2`.
-- The absolute value of a complex number is the norm `‖z‖`, and the product rule is `Complex.norm_mul`.
-- Eq. 1.2.2(18) is a loop with a real state. A Lean definition would be a function of $n$ steps on `ℚ` (an exact run) or on `ℝ`. The exact version on `ℚ` can be evaluated with `#eval`, and the invariant of eq. 1.2.2(19) is a statement by induction on the number of steps, in the manner of the method of assertions of Section 1.2.1.
+The points where Lean differs from the book are these.
+
+- Eq. (2) is stated as the two bounds with $\lfloor 10^k x \rfloor / 10^k$. The uniqueness of the expansion is not stated.
+- Eqs. (4) and (5): `TAOCP.S1_2_2.ipow` follows the recursion of the book, and `TAOCP.S1_2_2.eq4` shows that it agrees with the integer power of Mathlib. `TAOCP.S1_2_2.eq5_int` is the law for integer exponents, and `TAOCP.S1_2_2.eq5_add` and `TAOCP.S1_2_2.eq5_mul` are the same laws for real exponents.
+- Eq. (7): `x ^ y` for real $y$ is the power of Mathlib, which `Real.rpow` defines with `Real.exp` and `Real.log`, not by the squeeze of the book. The statements `TAOCP.S1_2_2.eq7` and `TAOCP.S1_2_2.eq7_digits` show that this power lies between the two bounds of the squeeze. They do not say that only one number lies between all the bounds, so they do not state the definition of the book in full.
+- Eq. (9): the logarithm is `Real.logb`, which Mathlib defines as `Real.log x / Real.log b`. The two statements say that the power and the logarithm are inverse. The existence and the uniqueness of the logarithm are not stated as such.
+- Eqs. (11) and (12) in Lean need only $x, y > 0$ and $c > 0$, and they hold for each base $b$. The handbook asks for $b > 0$ and $b \ne 1$, so the Lean statements are more general.
+- Eq. (16): the statement gives the integer $m = \lfloor 10^k x \rfloor$ with the two bounds, and it does not say that $m$ is the only such integer.
+- Eq. (17): the statement is the bound that eq. (19) gives, $0 \le \log_{10} x - s_k < 2^{-k}$ for the sum $s_k$ of $n$ and the first $k$ bits. It does not define the infinite expansion.
+- Eq. (18): the numbers are `TAOCP.S1_2_2.xSeq`, the bits are `TAOCP.S1_2_2.bBit` and the exponent sum is `TAOCP.S1_2_2.eSeq`. They work on `ℝ`, so they are not computable.
+- Eq. (19): `TAOCP.S1_2_2.eq19` starts from $x_0$ with $1 \le x_0 < 10$, and `TAOCP.S1_2_2.eq19_book` has the form of the book with $x_0 = x / 10^n$.
+
+The other Mathlib names that the statements use are `Real.logb`, `Real.log`, `Real.exp`, `Int.floor` and the norm `‖z‖` on `ℂ`. Mathlib's `Real.log` is defined on all nonzero reals as the logarithm of the absolute value, and $\log 0 = 0$. The book's logarithm is defined only for $x > 0$, so each statement keeps the hypothesis $0 < x$ where it matters. The binary logarithm $\lg$ is `Real.logb 2`, by `TAOCP.S1_2_2.eq13`.
+
+The exercises 1.2.2-1 to 4, 7 to 23, 29 and 30 have statements in `TAOCP/Problems/S1_2_2/` and solutions in `TAOCP/Solutions/S1_2_2/`. The name in the table is the theorem `solved` of the solution file. The exercises 5, 6 and 24 to 28 are not yet stated.
 
 ### Notes and history
 

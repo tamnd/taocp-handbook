@@ -60,7 +60,7 @@ Fourth, for integers $m$ and $n$ with $n > 0$ and for real $x$, $\lfloor (x + m)
 **Definition C1.1.2.4.2 (the remainder, TAOCP eq. 1.2.4(1)).** For real numbers $x$ and $y$,
 $$x \bmod y = x - y\lfloor x/y \rfloor \quad (y \ne 0), \qquad x \bmod 0 = x.$$
 
-Node: TAJTHY87JS · Lean: not yet stated
+Node: TAJTHY87JS · Lean: `TAOCP.kmod`, `TAOCP.S1_2_4.eq1_ne`, `TAOCP.S1_2_4.eq1_zero`
 
 *Explanation.* The number $\lfloor x/y \rfloor$ is the quotient, and $x \bmod y$ is the remainder. The case $y = 0$ is defined separately, so that $x \bmod y$ exists for every pair, and so that $x - (x \bmod y)$ is a multiple of $y$ in all cases (the multiple $0$ when $y = 0$). For a negative $y$ the remainder is zero or negative. This differs from the remainder of the `%` operator of C, which has the sign of $x$. In Lean, the book's rule for integers is `Int.fmod`, and `Int.emod` is another rule: it returns a result that is never negative. For real numbers and $y > 0$, the book's $x \bmod y$ is `toIcoMod hy 0 x`, the reduction of $x$ into the interval $[0, y)$, where `hy` is a proof of $0 < y$.
 
@@ -73,7 +73,7 @@ $$0 \le \frac{x}{y} - \Bigl\lfloor \frac{x}{y} \Bigr\rfloor = \frac{x \bmod y}{y
 - If $y < 0$, then $0 \ge x \bmod y > y$.
 - For each $y$, the quantity $x - (x \bmod y)$ is an integral multiple of $y$.
 
-Node: TAW3XVE528 · Lean: not yet stated
+Node: TAW3XVE528 · Lean: `TAOCP.S1_2_4.eq2`, `TAOCP.S1_2_4.eq2a`, `TAOCP.S1_2_4.eq2b`, `TAOCP.S1_2_4.eq2c`
 
 *Explanation.* The first inequality is the statement $\lfloor t \rfloor \le t$ with $t = x/y$, and the last is $t < \lfloor t \rfloor + 1$. The middle equality is the definition of the remainder divided by $y$. Multiplication by $y$ gives the bounds of the remainder, and for a negative $y$ the inequalities turn around. The remainder with a given sign of $y$ is unique: exercise 16 shows that if $y > 0$, $0 \le z < y$ and $(x - z)/y$ is an integer, then $z = x \bmod y$.
 
@@ -83,7 +83,7 @@ Node: TAW3XVE528 · Lean: not yet stated
 
 **Example C1.1.2.4.4 (three values of the remainder, TAOCP eq. 1.2.4(3)).** $5 \bmod 3 = 2$, $18 \bmod 3 = 0$ and $-2 \bmod 3 = 1$.
 
-Node: TAMJAQRHM4 · Lean: not yet stated
+Node: TAMJAQRHM4 · Lean: `TAOCP.S1_2_4.eq3_a`, `TAOCP.S1_2_4.eq3_b`, `TAOCP.S1_2_4.eq3_c`
 
 *Explanation.* The first two values are the usual remainders of the integers. The third is the point of the example: for a negative dividend the remainder is still in $[0, 3)$, and the quotient is $\lfloor -2/3 \rfloor = -1$, not $0$. A language that has the quotient $0$ here gives the remainder $-2$, and that is not the definition of the book. For integers, $x \bmod y = 0$ if and only if $y$ divides $x$. The book writes $y \mid x$ for "$y$ is a positive integer and $x \bmod y = 0$".
 
@@ -91,7 +91,7 @@ Node: TAMJAQRHM4 · Lean: not yet stated
 
 **Theorem C1.1.2.4.5 (a number is its floor plus its fractional part, TAOCP eq. 1.2.4(4)).** For each real number $x$, the quantity $x \bmod 1$ is the fractional part of $x$, it lies in $[0, 1)$, and $x = \lfloor x \rfloor + (x \bmod 1)$.
 
-Node: TASAKWKRBA · Lean: not yet stated
+Node: TASAKWKRBA · Lean: `TAOCP.S1_2_4.eq4`
 
 *Explanation.* The identity is the definition (1) with $y = 1$: $x \bmod 1 = x - \lfloor x \rfloor$. The fractional part of a negative number is not the digits after the point of its decimal form: for $x = -7.25$ the floor is $-8$ and the fractional part is $0.75$. In Lean, the fractional part is `Int.fract x`, and the lemma is `Int.floor_add_fract`.
 
@@ -115,7 +115,7 @@ Node: 1.2.4-def-coprime · Lean: not yet stated
 
 **Definition C1.1.2.4.7 (congruence, TAOCP eq. 1.2.4(5)).** For numbers $x$, $y$ and $z$, the statement $x \equiv y \pmod z$ means $x \bmod z = y \bmod z$.
 
-Node: TA5WVCFA8D · Lean: not yet stated
+Node: TA5WVCFA8D · Lean: `TAOCP.S1_2_4.Congr`, `TAOCP.S1_2_4.eq5`
 
 *Explanation.* For integers $x$ and $y$ and an integer $z \ne 0$, the statement is the same as: $z$ divides $x - y$. For $z = 0$, the convention $x \bmod 0 = x$ makes it mean $x = y$, and exercise 11 asks for this. A congruence is an equivalence relation, since it is an equality of remainders. In Lean, the relation is `Int.ModEq z x y`, written `x ≡ y [ZMOD z]`, and it is defined as equality of `Int.emod`. For integers it is the same as the book's relation, because both are the relation that $z$ divides $x - y$.
 
@@ -125,7 +125,7 @@ Node: TA5WVCFA8D · Lean: not yet stated
 
 **Law A (sums, differences and products, TAOCP Section 1.2.4).** If $a \equiv b$ and $x \equiv y \pmod m$, then $a \pm x \equiv b \pm y$ and $ax \equiv by \pmod m$.
 
-Node: Law 1.2.4A · Lean: not yet stated
+Node: Law 1.2.4A · Lean: `TAOCP.S1_2_4.lawA`
 
 *Explanation.* In a sum, a difference or a product, a number can be replaced by any number that is congruent to it modulo $m$. The new result is congruent to the old one. A power follows by induction on the exponent: $a \equiv b$ implies $a^k \equiv b^k$. In Lean, the lemmas are `Int.ModEq.add`, `Int.ModEq.sub` and `Int.ModEq.mul`, and `Int.ModEq.pow`.
 
@@ -135,7 +135,7 @@ Node: Law 1.2.4A · Lean: not yet stated
 
 **Law B (cancelling a factor, TAOCP Section 1.2.4).** If $ax \equiv by$ and $a \equiv b \pmod m$ and $a \perp m$, then $x \equiv y \pmod m$. In particular, if $ax \equiv ay \pmod m$ and $a \perp m$, then $x \equiv y \pmod m$.
 
-Node: Law 1.2.4B · Lean: not yet stated
+Node: Law 1.2.4B · Lean: `TAOCP.S1_2_4.lawB`
 
 *Explanation.* A common factor can be cancelled modulo $m$ if its gcd with $m$ is $1$. The condition is needed: modulo $6$, $2 \cdot 1 \equiv 2 \cdot 4$ but $1 \not\equiv 4$, since $\gcd(2, 6) = 2$. The proof uses the law of inverses. In Lean, `Int.ModEq.cancel_left_div_gcd` cancels $c$ from $ca \equiv cb \pmod m$ for $m > 0$ and gives the modulus $m/\gcd(m, c)$, which is $m$ when $c \perp m$. For natural numbers, `Nat.ModEq.cancel_left_of_coprime` states the law with the coprime condition.
 
@@ -145,7 +145,7 @@ Node: Law 1.2.4B · Lean: not yet stated
 
 **Law C (changing the modulus by a factor, TAOCP Section 1.2.4).** If $n \ne 0$, then $a \equiv b \pmod m$ if and only if $an \equiv bn \pmod{mn}$.
 
-Node: Law 1.2.4C · Lean: not yet stated
+Node: Law 1.2.4C · Lean: `TAOCP.S1_2_4.lawC`
 
 *Explanation.* A common factor can enter the modulus and both sides together. It follows at once from the distributive law $z(x \bmod y) = (zx) \bmod (zy)$ of exercise 15, so Law C needs no coprime condition. In Lean, `Int.ModEq.mul_left'` gives the direction from $a \equiv b \pmod m$ to $na \equiv nb \pmod{nm}$.
 
@@ -155,7 +155,7 @@ Node: Law 1.2.4C · Lean: not yet stated
 
 **Law D (a product of relatively prime moduli, TAOCP Section 1.2.4).** If $r \perp s$, then $a \equiv b \pmod{rs}$ if and only if $a \equiv b \pmod r$ and $a \equiv b \pmod s$.
 
-Node: Law 1.2.4D · Lean: not yet stated
+Node: Law 1.2.4D · Lean: `TAOCP.S1_2_4.lawD`
 
 *Explanation.* A congruence modulo a composite number splits into congruences modulo its coprime factors, and the pieces can be put back together. This is the base of the Chinese remainder theorem. The condition $r \perp s$ is needed: modulo $4$ and $6$, the number $12$ is congruent to $0$ on both, but not modulo $24$. Exercise 23 asks for such an example. In Lean, the law is `Int.modEq_and_modEq_iff_modEq_mul`, with the condition that the absolute values of the two moduli are coprime.
 
@@ -165,7 +165,7 @@ Node: Law 1.2.4D · Lean: not yet stated
 
 **Theorem F (Fermat's theorem, TAOCP Section 1.2.4).** If $p$ is a prime number, then $a^p \equiv a \pmod p$ for all integers $a$.
 
-Node: Theorem 1.2.4F · Lean: not yet stated
+Node: Theorem 1.2.4F · Lean: `TAOCP.S1_2_4.theoremF`
 
 *Explanation.* The statement is true for each $a$, even if $p$ divides $a$. A common form is $a^{p-1} \equiv 1 \pmod p$ for $a \perp p$, which follows by Law B, and exercise 25 gives the form $a^{p-1} \bmod p = [a \text{ is not a multiple of } p]$. The converse is false: a number $n$ with $a^n \equiv a \pmod n$ for each $a$ need not be a prime. The smallest example is $561 = 3 \cdot 11 \cdot 17$. In Lean, the lemmas are `ZMod.pow_card` and `Int.ModEq.pow_card_sub_one_eq_one`.
 
@@ -174,7 +174,7 @@ Node: Theorem 1.2.4F · Lean: not yet stated
 **Equation (the multiples of $a$, TAOCP eq. 1.2.4(6)).** Let $p$ be a prime and let $a$ be an integer with $a \perp p$. The $p$ numbers below are all different, so they are the numbers $0, 1, \ldots, p - 1$ in some order:
 $$0 \bmod p,\ a \bmod p,\ 2a \bmod p,\ \ldots,\ (p-1)a \bmod p.$$
 
-Node: TAKTP5X6RW · Lean: not yet stated
+Node: TAKTP5X6RW · Lean: `TAOCP.S1_2_4.eq6` (partial)
 
 *Explanation.* The remainders are $p$ numbers of the set $\{0, \ldots, p-1\}$, and this set has $p$ elements. If they are all different, they use up the whole set. The first remainder is $0$, so the others are $1, \ldots, p - 1$. The map $k \mapsto ka \bmod p$ is a permutation of the set of the remainders. It is the multiplication by $a$ in the integers modulo $p$.
 
@@ -184,7 +184,7 @@ Node: TAKTP5X6RW · Lean: not yet stated
 
 **Equation (the product of the multiples, TAOCP eq. 1.2.4(7)).** Under the same hypotheses, $(a)(2a)\cdots((p-1)a) \equiv 1 \cdot 2 \cdots (p-1) \pmod p$.
 
-Node: TAEYQ8RNSG · Lean: not yet stated
+Node: TAEYQ8RNSG · Lean: `TAOCP.S1_2_4.eq7`
 
 *Explanation.* The left side is the product of the numbers $ka$ for $k = 1, \ldots, p-1$. By eq. 1.2.4(6), the numbers $ka \bmod p$ for these $k$ are $1, \ldots, p - 1$ in another order, and the product does not depend on the order. By Law A, each factor can be replaced by its remainder. The right side is $(p-1)!$ in the notation of Section 1.2.5.
 
@@ -194,7 +194,7 @@ Node: TAEYQ8RNSG · Lean: not yet stated
 
 **Equation (the last step before the cancellation, TAOCP eq. 1.2.4(8)).** Under the same hypotheses, $a^p(1 \cdot 2 \cdots (p-1)) \equiv a(1 \cdot 2 \cdots (p-1)) \pmod p$.
 
-Node: TA5PWP5H4B · Lean: not yet stated
+Node: TA5PWP5H4B · Lean: `TAOCP.S1_2_4.eq8`
 
 *Explanation.* The left side of eq. 1.2.4(7) is $a^{p-1}(1 \cdot 2 \cdots (p-1))$, since each of the $p - 1$ factors has one factor $a$. Multiply both sides of eq. 1.2.4(7) by $a$ (Law A) to get eq. 1.2.4(8). The prime $p$ divides none of $1, \ldots, p-1$. So Law B removes these numbers from both sides one at a time, and Theorem F follows for $a \perp p$. For $a$ a multiple of $p$ the theorem is trivial: $a^p \equiv 0 \equiv a$.
 
@@ -204,7 +204,7 @@ Node: TA5PWP5H4B · Lean: not yet stated
 
 **Definition C1.1.2.4.8 (a prime and the factorization, TAOCP Section 1.2.4).** A prime number is an integer $p > 1$ whose only positive divisors are $1$ and $p$. Every integer $n > 1$ is a product $n = p_1 p_2 \cdots p_k$ of primes with $p_1 \le p_2 \le \cdots \le p_k$, and this representation is unique.
 
-Node: 1.2.4-def-prime · Lean: not yet stated
+Node: 1.2.4-def-prime · Lean: `TAOCP.S1_2_4.prime_def`, `TAOCP.S1_2_4.fundamental_theorem`
 
 *Explanation.* The number $1$ is not a prime, and that makes the uniqueness true. The factorization of a prime is the prime itself, with $k = 1$. Existence follows from exercise 1.2.1-5 and uniqueness is exercise 21. In Lean, `Nat.Prime` is the definition, `Nat.primeFactorsList` is the sorted list, and `Nat.prod_primeFactorsList` and `Nat.primeFactorsList_unique` state the two parts of the theorem.
 
@@ -220,7 +220,7 @@ Section 1.2.4 has no algorithm and no program. The extension of Euclid's algorit
 
 ### The exercises
 
-The table has the exercises of Section 1.2.4. The kind is the class of spec 06.3 that C1 proposes, and the Lean column names the statement of tamnd/taocp-lean at main, when one exists. The marker ▶ is the book's mark of a recommended exercise.
+The table has the exercises of Section 1.2.4. The kind is the class of spec 06.3 that C1 proposes, and the Lean column names the solved theorem of tamnd/taocp-lean at main, when one exists. The marker ▶ is the book's mark of a recommended exercise.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
@@ -275,16 +275,21 @@ The order to do them. Start with exercises 1 to 13. They fix the meaning of the 
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main has no file `TAOCP/V1/S1_2_4.lean` yet, so each Node line of this chapter says "not yet stated". The exercises of the table with a name in the Lean column have statements in `TAOCP/Problems/S1_2_4/`. Each of them also has a solution in `TAOCP/Solutions/S1_2_4/`, and the name in the table is the theorem `solved` of that file.
+The Lean code of tamnd/taocp-lean at main has the file `TAOCP/V1/S1_2_4.lean`, in the namespace `TAOCP.S1_2_4`. It states eqs. (1) to (8), Laws A to D, Theorem F and the facts about the prime numbers. The Node lines name the declarations. Where the Lean statement is weaker, the Node line says "partial".
 
-The Mathlib names that the statements will use, and the fidelity choices, are these.
+Not yet stated: the definition of the floor and the ceiling as such, and the definition of the greatest common divisor and of relatively prime integers. The file has facts about the floor and the ceiling that are not numbered items: `TAOCP.S1_2_4.floor_neg`, `TAOCP.S1_2_4.floor_ceil_chain`, `TAOCP.S1_2_4.ceil_eq_floor_iff` and `TAOCP.S1_2_4.ceil_eq_floor_add_one_iff`. It also has the values of the floor and the ceiling of $\sqrt2$, $1/2$ and $-1/2$.
 
-- The floor and the ceiling are `Int.floor` and `Int.ceil`, and the fractional part is `Int.fract`. The two equivalences of the first block are `Int.le_floor` and `Int.ceil_le`, and `Int.floor_neg` is the identity $\lfloor -x \rfloor = -\lceil x \rceil$.
-- The book's remainder for integers is `Int.fmod`, since its sign follows the divisor. The function `Int.emod` has a result that is never negative, and `Int.tmod` truncates toward zero as the `%` of C does. For real numbers, `toIcoMod` and `toIocMod` give the remainder on a half-open interval, and they need a positive period. For integers, `Int.fmod`, `Int.emod` and `Int.tmod` all return $x$ for the divisor $0$, as the book's rule $x \bmod 0 = x$ does. Each statement must say which function it uses.
-- The congruence is `Int.ModEq`, with the notation `a ≡ b [ZMOD n]`. It is defined by `Int.emod`, so for integers it is the same as the book's relation. Law A is `Int.ModEq.add`, `Int.ModEq.sub` and `Int.ModEq.mul`, with `Int.ModEq.pow` for powers. Law B is `Int.ModEq.cancel_left_div_gcd`, Law C in one direction is `Int.ModEq.mul_left'`, and Law D is `Int.modEq_and_modEq_iff_modEq_mul`.
-- The relatively prime integers are `IsCoprime` or `Int.gcd a b = 1`. The law of inverses is `Int.gcd_eq_gcd_ab` (Bezout).
-- Fermat's theorem is `ZMod.pow_card` and `Int.ModEq.pow_card_sub_one_eq_one`. Euler's theorem (exercise 28) is `Nat.ModEq.pow_totient`. The function $\varphi$ is `Nat.totient`.
-- The prime numbers are `Nat.Prime`, and the factorization is `Nat.primeFactorsList`. Mathlib proves the existence and the uniqueness in the form of `Nat.primeFactorsList_unique` and `Nat.prod_primeFactorsList`.
+The points where Lean differs from the book are these.
+
+- The floor and the ceiling are `Int.floor` and `Int.ceil`, and the remainder of the book is `TAOCP.kmod`, with `TAOCP.kmod x y = x - y * ⌊x / y⌋`. It follows the sign of the divisor, as the book says, and `TAOCP.kmod x 0 = x`. It is not `Int.emod`, which is never negative, and it is not `Int.tmod`, which truncates toward zero. For a positive modulus, `Int.emod` and `TAOCP.kmod` agree.
+- The congruence is `TAOCP.S1_2_4.Congr x y z`, for real numbers, defined by `TAOCP.kmod`. `TAOCP.S1_2_4.eq5` shows that it means $x - y = kz$ for an integer $k$. `TAOCP.S1_2_4.congr_intCast` shows that for integers it is `Int.ModEq`. Laws A to D are stated for integers with `Int.ModEq`,, with the notation `a ≡ b [ZMOD m]`.
+- Law B has the hypothesis `Int.gcd a m = 1` for the relatively prime pair $a \perp m$.
+- Eq. (6) in Lean says that the $p$ numbers $ka \bmod p$ for $0 \le k < p$ are distinct (`Set.InjOn`). It does not state that they are the numbers $0, \ldots, p - 1$ in some order. The remainder here is `Int.emod`.
+- `TAOCP.S1_2_4.fundamental_theorem` states that each $n > 1$ has exactly one list of primes in nondecreasing order with the product $n$, and `TAOCP.S1_2_4.prime_def` is the definition of a prime of the book. The exercise 1.2.4-19, the law of inverses, is `TAOCP.S1_2_4.law_of_inverses`.
+
+The Mathlib names that the statements use are these. For real numbers, `toIcoMod` and `toIocMod` give the remainder on a half-open interval, and they need a positive period. Euler's theorem (exercise 28) is `Nat.ModEq.pow_totient`, and the function $\varphi$ is `Nat.totient`. The factorization is `Nat.primeFactorsList`, with `Nat.prod_primeFactorsList` and `Nat.primeFactorsList_unique`.
+
+Each exercise of the table with a name in the Lean column has a statement in `TAOCP/Problems/S1_2_4/` and a solution in `TAOCP/Solutions/S1_2_4/`. The name in the table is the theorem `solved` of the solution file.
 
 ### Notes and history
 

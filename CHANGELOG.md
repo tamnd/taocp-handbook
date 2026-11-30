@@ -4,6 +4,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Changed
+
+- Volume C1: the Node lines and the Lean sections of Sections 1.2.2 to 1.2.5, 1.2.9 to 1.2.11, 1.3.1 and 1.3.2 now name the declarations of taocp-lean, and note where a Lean statement is weaker.
+
 ## v0.0.4 - 2026-12-01
 
 ### Added

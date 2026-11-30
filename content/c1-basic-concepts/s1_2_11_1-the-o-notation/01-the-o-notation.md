@@ -67,7 +67,7 @@ Node: none
 
 $$0 < H_n - \ln n - \gamma < \frac{1}{n}, \qquad\text{so}\qquad H_n = \ln n + \gamma + O\!\left(\frac{1}{n}\right).$$
 
-Node: TAHEVEXMDH · Lean: not yet stated
+Node: TAHEVEXMDH · Lean: `TAOCP.S1_2_11.eq1` (partial)
 
 *Explanation.* The sum $H_n = 1 + 1/2 + \cdots + 1/n$ grows like $\ln n$, and the difference tends to a constant. The statement says how fast the difference approaches its limit: the error is positive and it is less than $1/n$. The true size of the error is close to $1/(2n)$, but the bound with $1/n$ is easy to prove and it is enough for the form $O(1/n)$ with $M = 1$ and $n_0 = 1$.
 
@@ -90,7 +90,7 @@ The sequence $d_n$ decreases, and it is bounded below, since the sum of the diff
 
 **Theorem C1.1.2.11.1.4 (a polynomial is $O$ of its top power, TAOCP Section 1.2.11.1).** If $P(n) = a_0 + a_1 n + \cdots + a_m n^m$ is a polynomial of degree at most $m$, then $P(n) = O(n^m)$. In detail, $|P(n)| \le (|a_0| + \cdots + |a_m|)\, n^m$ for all $n \ge 1$.
 
-Node: none
+Node: none · Lean: `TAOCP.S1_2_11.poly_isBigO`
 
 *Explanation.* The top power of $n$ dominates all lower powers, once $n \ge 1$. The constant $M$ is the sum of the sizes of the coefficients, and $n_0 = 1$.
 
@@ -102,7 +102,7 @@ Node: none
 
 $$1^2 + 2^2 + \cdots + n^2 = O(n^4).$$
 
-Node: TA543H17GK · Lean: not yet stated
+Node: TA543H17GK · Lean: `TAOCP.S1_2_11.eq2`
 
 *Explanation.* The sum of squares is $S(n) = \frac13 n (n + \frac12)(n + 1) = \frac13 n^3 + \frac12 n^2 + \frac16 n$ (Section 1.2.3). It is a polynomial of degree $3$, so it is $O(n^3)$ by Theorem C1.1.2.11.1.4, and it is also $O(n^4)$, since $n^3 \le n^4$. The statement is true, but it is weak: it gives an upper bound that is larger than the truth by a factor of $n$. An $O$ bound never says that the bound is close to the truth.
 
@@ -114,7 +114,7 @@ Node: TA543H17GK · Lean: not yet stated
 
 $$1^2 + 2^2 + \cdots + n^2 = O(n^3).$$
 
-Node: TA5DHAEJHJ · Lean: not yet stated
+Node: TA5DHAEJHJ · Lean: `TAOCP.S1_2_11.eq3`
 
 *Explanation.* This is the sharp order of growth. The sum is a polynomial of degree $3$, so the exponent $3$ cannot be lowered.
 
@@ -126,7 +126,7 @@ Node: TA5DHAEJHJ · Lean: not yet stated
 
 $$1^2 + 2^2 + \cdots + n^2 = \frac13 n^3 + O(n^2).$$
 
-Node: TAM5S69K8G · Lean: not yet stated
+Node: TAM5S69K8G · Lean: `TAOCP.S1_2_11.eq4`
 
 *Explanation.* This is the strongest of the three statements. It gives the main term $\frac13 n^3$ exactly and bounds the rest. The rest is $\frac12 n^2 + \frac16 n$, which is $O(n^2)$ by Theorem C1.1.2.11.1.4.
 
@@ -138,7 +138,7 @@ Node: TAM5S69K8G · Lean: not yet stated
 
 $$f(n) = O(f(n)).$$
 
-Node: TAPPCTBPSY · Lean: not yet stated
+Node: TAPPCTBPSY · Lean: `TAOCP.S1_2_11.eq5`
 
 *Explanation.* This is the equation that lets a plain function enter a formula with $O$.
 
@@ -150,7 +150,7 @@ Node: TAPPCTBPSY · Lean: not yet stated
 
 $$c \cdot O(f(n)) = O(f(n)).$$
 
-Node: TASP3P3WPA · Lean: not yet stated
+Node: TASP3P3WPA · Lean: `TAOCP.S1_2_11.eq6`
 
 *Explanation.* A constant factor is absorbed into the hidden constant $M$. The statement holds also for $c = 0$. For $c \ne 0$ the reverse inclusion is true too, since $g = c \cdot (g/c)$.
 
@@ -162,7 +162,7 @@ Node: TASP3P3WPA · Lean: not yet stated
 
 $$O(f(n)) + O(f(n)) = O(f(n)).$$
 
-Node: TAZEJMRFX0 · Lean: not yet stated
+Node: TAZEJMRFX0 · Lean: `TAOCP.S1_2_11.eq7`
 
 *Explanation.* The two hidden functions may differ and they have different constants. The sum has the larger $n_0$ and the sum of the two constants $M$.
 
@@ -174,7 +174,7 @@ Node: TAZEJMRFX0 · Lean: not yet stated
 
 $$O(O(f(n))) = O(f(n)).$$
 
-Node: TAQD01BT8E · Lean: not yet stated
+Node: TAQD01BT8E · Lean: `TAOCP.S1_2_11.eq8`
 
 *Explanation.* The left side is the set of all $g$ for which some $h \in O(f)$ has $g \in O(h)$. A chain of two bounds is a bound by the product of the two constants.
 
@@ -186,7 +186,7 @@ Node: TAQD01BT8E · Lean: not yet stated
 
 $$O(f(n))\,O(g(n)) = O(f(n)\,g(n)).$$
 
-Node: TAEMBJPWG8 · Lean: not yet stated
+Node: TAEMBJPWG8 · Lean: `TAOCP.S1_2_11.eq9`
 
 *Explanation.* The product of two bounded errors is bounded by the product of the bounds. This is the tool for the product of two formulas with errors.
 
@@ -198,7 +198,7 @@ Node: TAEMBJPWG8 · Lean: not yet stated
 
 $$O(f(n)\,g(n)) = f(n)\,O(g(n)).$$
 
-Node: TAXVEXFG67 · Lean: not yet stated
+Node: TAXVEXFG67 · Lean: `TAOCP.S1_2_11.eq10`, `TAOCP.S1_2_11.eq10_rev`
 
 *Explanation.* Here $f(n)$ is a fixed function, not an $O$ symbol, and both inclusions hold. The proof needs a convention for the places where $f(n) = 0$: there every element of the left set is $0$ for $n \ge n_0$.
 
@@ -220,7 +220,7 @@ Node: none
 
 $$g(z) = a_0 + a_1 z + \cdots + a_m z^m + O(z^{m+1}).$$
 
-Node: TAXX69HR0S · Lean: not yet stated
+Node: TAXX69HR0S · Lean: `TAOCP.S1_2_11.eq11`
 
 *Explanation.* The tail of the series is small. Convergence at one point $z_0$ makes the terms $a_k z_0^k$ bounded, and the bound controls the tail inside the disc of radius $|z_0|/2$. If the series converges at a point far from $0$, then $r$ can be large.
 
@@ -236,7 +236,7 @@ $$\left|\sum_{k > m} a_k z^k\right| \le \sum_{k > m} |a_k z_0^k|\, q^k \le B \su
 
 $$e^z = 1 + z + \frac{z^2}{2!} + \cdots + \frac{z^m}{m!} + O(z^{m+1}).$$
 
-Node: TAJ9YJDR17 · Lean: not yet stated
+Node: TAJ9YJDR17 · Lean: `TAOCP.S1_2_11.eq12`, `TAOCP.S1_2_11.eq12_real`
 
 *Explanation.* The exponential series converges for all $z$, so Theorem C1.1.2.11.1.15 applies with any $z_0$. For real $z \ge 0$ there is a sharper bound: $0 \le e^z - \sum_{k \le m} z^k/k! \le z^{m+1} e^z/(m+1)!$, since $(m+1+j)! \ge (m+1)!\,j!$.
 
@@ -248,7 +248,7 @@ Node: TAJ9YJDR17 · Lean: not yet stated
 
 $$\ln(1 + z) = z - \frac{z^2}{2} + \cdots + \frac{(-1)^{m+1}}{m}\, z^m + O(z^{m+1}).$$
 
-Node: TA92HN8ZFR · Lean: not yet stated
+Node: TA92HN8ZFR · Lean: `TAOCP.S1_2_11.eq13`, `TAOCP.S1_2_11.eq13_real`
 
 *Explanation.* The series of $\ln(1 + z)$ converges for $|z| < 1$ and it converges also at $z = 1$. The point $z_0 = 1/2$ is used, where the terms are easy to bound. The statement is about $z$ in a disc around $0$, so $1 + z$ stays near $1$ and the logarithm is the principal one.
 
@@ -260,7 +260,7 @@ Node: TA92HN8ZFR · Lean: not yet stated
 
 $$(1 + z)^{\alpha} = 1 + \alpha z + \binom{\alpha}{2} z^2 + \cdots + \binom{\alpha}{m} z^m + O(z^{m+1}).$$
 
-Node: TA9RPN3V4M · Lean: not yet stated
+Node: TA9RPN3V4M · Lean: `TAOCP.S1_2_11.eq14` (partial)
 
 *Explanation.* The binomial series is the Taylor series of $(1+z)^\alpha$, and it converges for $|z| < 1$. The coefficients $\binom{\alpha}{k} = \alpha(\alpha - 1) \cdots (\alpha - k + 1)/k!$ are defined for each $\alpha$ (Section 1.2.6). When $\alpha$ is a nonnegative integer, the series stops at $k = \alpha$ and the error is $0$ for $m \ge \alpha$.
 
@@ -380,7 +380,7 @@ with $w_j(r) = \sum_{k+i=j} (-1)^i \tau_k(r)\, \sigma_i(r-k)$, a polynomial in $
 
 $$\sqrt[n]{n} = e^{x} = 1 + \frac{\ln n}{n} + O\!\left(\left(\frac{\ln n}{n}\right)^{2}\right), \qquad 0 \le \sqrt[n]{n} - 1 - \frac{\ln n}{n} \le \left(\frac{\ln n}{n}\right)^{2}.$$
 
-Node: TAC0KQZM1W · Lean: not yet stated
+Node: TAC0KQZM1W · Lean: `TAOCP.S1_2_11.eq18`
 
 *Explanation.* Taking the $n$th root pushes a number toward $1$, but the number $n$ grows, and it is not clear at first which effect wins. The theorem shows that $\sqrt[n]{n}$ tends to $1$ and tells how fast. Write the root as $e^x$ with $x = \ln n/n$ and use eq. (12) with $m = 1$. The only fact needed about $x$ is that it is small: $x \le 1/e$ for all $n$.
 
@@ -398,7 +398,7 @@ The sequence has its maximum at $n = 3$ and decreases to $1$ from there on. At $
 
 $$n\left(\sqrt[n]{n} - 1\right) = \ln n + O\!\left(\frac{(\ln n)^2}{n}\right), \qquad 0 \le n\left(\sqrt[n]{n} - 1\right) - \ln n \le \frac{(\ln n)^2}{n}.$$
 
-Node: TAMV62YZHH · Lean: not yet stated
+Node: TAMV62YZHH · Lean: `TAOCP.S1_2_11.eq19`
 
 *Explanation.* The quantity $n(\sqrt[n]{n} - 1)$ is the difference quotient of $t \mapsto n^t$ at $t = 0$ with step $1/n$, and the derivative of this function at $t = 0$ is $\ln n$. So $\ln n$ is the natural guess, and the theorem bounds the error of the guess. The proof multiplies eq. (18) by $n$: $n\,\bigl(\ln n/n + O((\ln n/n)^2)\bigr) = \ln n + O((\ln n)^2/n)$ by eqs. (6) and (10).
 
@@ -408,7 +408,7 @@ Node: TAMV62YZHH · Lean: not yet stated
 
 **Definition C1.1.2.11.1.26 (lower bound and exact order, TAOCP Section 1.2.11.1).** Let $f$ and $g$ be functions of $n$. Write $g(n) = \Omega(f(n))$ when two positive numbers $L$ and $n_0$ exist with the lower bound $L\,|f(n)| \le |g(n)|$ at every $n \ge n_0$. Write $g(n) = \Theta(f(n))$ if both $g(n) = O(f(n))$ and $g(n) = \Omega(f(n))$.
 
-Node: TAKKBTFWYX · Lean: `TAOCP.BigOmegaWith`
+Node: TAKKBTFWYX · Lean: `TAOCP.BigOmegaWith`, `TAOCP.S1_2_11.IsOmega`
 
 *Explanation.* The symbol $O$ gives an upper bound only. A reader who sees $g = O(f)$ may think that $f$ is the true order of $g$, but $g$ can be much smaller, for example $n = O(n^2)$. The symbol $\Omega$ is the lower bound: the function $g$ is at least a fixed multiple of $f$ for large $n$. The symbol $\Theta$ states both bounds at once, so that $g$ and $f$ have the same order of growth up to constant factors. In Lean the three are `TAOCP.BigOWith`, `TAOCP.BigOmegaWith` and `TAOCP.ThetaWith`, each with the constants written out.
 
@@ -420,7 +420,7 @@ Node: TAKKBTFWYX · Lean: `TAOCP.BigOmegaWith`
 
 $$g(n) = \Omega(f(n)). \tag{20}$$
 
-Node: TAP9PXM23T · Lean: `TAOCP.BigOmegaWith`
+Node: TAP9PXM23T · Lean: `TAOCP.BigOmegaWith`, `TAOCP.S1_2_11.IsOmega`
 
 *Explanation.* This is the equation that names the lower bound. The condition has the shape of the definition of $O$ with the inequality turned around. The Lean predicate `TAOCP.BigOmegaWith L n₀ f g` says $L|g(n)| \le |f(n)|$ for $n \ge n_0$, so its first function is the larger one. The condition of eq. (20) is therefore `TAOCP.BigOmegaWith L n₀ g f`, with $g$ first, and for $L > 0$ the bridge `TAOCP.BigOmegaWith.isBigO` turns it into `f =O[atTop] g` of Mathlib.
 
@@ -432,7 +432,7 @@ Node: TAP9PXM23T · Lean: `TAOCP.BigOmegaWith`
 
 $$g(n) = \Theta(f(n)) \iff g(n) = O(f(n)) \text{ and } g(n) = \Omega(f(n)). \tag{21}$$
 
-Node: TAE0Z4VBP3 · Lean: `TAOCP.ThetaWith`
+Node: TAE0Z4VBP3 · Lean: `TAOCP.ThetaWith`, `TAOCP.S1_2_11.eq21`
 
 *Explanation.* The equivalence is the definition of $\Theta$ as a conjunction. The second form uses one common $n_0$, the larger of the two. In Lean, `TAOCP.ThetaWith L M n₀ g f` is the conjunction of `TAOCP.BigOmegaWith L n₀ g f` and `TAOCP.BigOWith M n₀ g f` with a common $n_0$, and for $L > 0$ the bridge `TAOCP.ThetaWith.isTheta` gives `g =Θ[atTop] f`, which is `Asymptotics.IsTheta` of Mathlib.
 
@@ -442,7 +442,7 @@ Node: TAE0Z4VBP3 · Lean: `TAOCP.ThetaWith`
 
 **Theorem C1.1.2.11.1.29 (the lower bound and the upper bound are dual, TAOCP exercise 1.2.11.1-13).** The statements $g = \Omega(f)$ and $f = O(g)$ are equivalent. As a consequence, $g = \Theta(f)$ holds exactly when both $g = O(f)$ and $f = O(g)$ hold.
 
-Node: none
+Node: none · Lean: `TAOCP.S1_2_11.isOmega_iff`
 
 *Explanation.* A lower bound on $g$ by $f$ is the same as an upper bound on $f$ by $g$. The constant changes from $L$ to $1/L$. The proof uses that the constants of the definitions are positive; if $L = 0$ were allowed, then each function would be $\Omega$ of every other function, and the equivalence would fail, for example for $g = n$ and $f = n^2$.
 
@@ -480,16 +480,17 @@ Check for exercise 1.2.11.1-4 with $a = 3$: the value of $n(\sqrt[n]{a} - 1)$ at
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main has these declarations for Section 1.2.11.1, in `TAOCP/Notation/BigO.lean`.
+The Lean code of tamnd/taocp-lean at main has the file `TAOCP/V1/S1_2_11.lean`, in the namespace `TAOCP.S1_2_11`, and the definitions in `TAOCP/Notation/BigO.lean`. The Node lines name the declarations. Where the Lean statement differs from the handbook, the Node line says "partial".
 
-- `TAOCP.BigOWith M n₀ f g`: the bound $|f(n)| \le M|g(n)|$ for $n \ge n_0$, for functions from the natural numbers to the reals. This is $f = O(g)$ with the constants written out.
-- `TAOCP.BigOmegaWith L n₀ f g` and `TAOCP.ThetaWith L M n₀ f g`: the lower bound and the pair of bounds.
-- The bridges `TAOCP.BigOWith.isBigO`, `TAOCP.BigOmegaWith.isBigO` and `TAOCP.ThetaWith.isTheta`, which give `f =O[atTop] g`, `g =O[atTop] f` and `f =Θ[atTop] g` of Mathlib.
-- `TAOCP.stirling1` and `TAOCP.stirling2`, the Stirling numbers for natural arguments. The polynomials $\sigma_k$ and $\tau_k$ of Lemma C1.1.2.11.1.20 are not stated yet, so eqs. (16) and (17) are `not yet stated`.
+- `TAOCP.BigOWith`, `TAOCP.BigOmegaWith` and `TAOCP.ThetaWith` give the bounds with the constants written out. The bridges `TAOCP.BigOWith.isBigO`, `TAOCP.BigOmegaWith.isBigO` and `TAOCP.ThetaWith.isTheta` connect them to `=O[atTop]` and `=Θ[atTop]` of Mathlib.
+- Eqs. (1) to (4) are `TAOCP.S1_2_11.eq1`, `eq2`, `eq3` and `eq4`, with the closed form `TAOCP.S1_2_11.sum_squares`. The polynomial rule is `TAOCP.S1_2_11.poly_isBigO`.
+- Eqs. (5) to (10) are `TAOCP.S1_2_11.eq5` to `eq10`, and `TAOCP.S1_2_11.eq10_rev` is the reverse inclusion of eq. (10).
+- Eqs. (11) to (14) are `TAOCP.S1_2_11.eq11` to `eq14`. Eqs. (12) and (13) also have the real forms `TAOCP.S1_2_11.eq12_real` and `eq13_real`. Eqs. (18) and (19) are `TAOCP.S1_2_11.eq18` and `eq19`.
+- Eq. (20) is `TAOCP.S1_2_11.IsOmega`, the duality of $\Omega$ and $O$ is `TAOCP.S1_2_11.isOmega_iff`, and eq. (21) is `TAOCP.S1_2_11.eq21`.
 
-The rules of eqs. (5) to (10) have counterparts in Mathlib: `Asymptotics.isBigO_refl` for eq. (5), `Asymptotics.IsBigO.const_mul_left` for eq. (6), `Asymptotics.IsBigO.add` for eq. (7), `Asymptotics.IsBigO.trans` for eq. (8) and `Asymptotics.IsBigO.mul` for eqs. (9) and (10). The Node lines say `not yet stated` for them, since the project has not stated them about `BigOWith`. Eq. (1) needs the limit of $H_n - \ln n$, which is `Real.eulerMascheroniConstant` in Mathlib, with the harmonic numbers `harmonic`.
+The Lean statement differs from the handbook in two places. Eq. (1) states $H_n = \ln n + \gamma + O(1/n)$ only. The strict bounds $0 < H_n - \ln n - \gamma < 1/n$ are not stated. Eq. (14) states real $\alpha$ and real $z$ only.
 
-Two choices of fidelity. First, a statement with $O$ in the book has hidden constants. The Lean statement says that some constants exist, and it gives them when the book does. Second, the formula $f = g + O(h)$ becomes `(f - g) =O[atTop] h`.
+Not yet stated: the Node lines that say "Lean: not yet stated", which include the asymptotic series with the coefficients $\sigma_k$ and $\tau_k$ and the results on the gamma function.
 
 ### Notes and history
 

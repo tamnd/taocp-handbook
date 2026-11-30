@@ -35,7 +35,7 @@ The section uses only the notation of Section 1.1 and the integers of Section 1.
 
 **Definition (the word and the byte, TAOCP Section 1.3.1).** A byte is an integer from $0$ to $b - 1$, where the byte size $b$ is a fixed number with $64 \le b \le 100$. A word is a sign, $+$ or $-$, and five bytes $b_1 b_2 b_3 b_4 b_5$. The value of the word is $\pm (b_1 b^4 + b_2 b^3 + b_3 b^2 + b_4 b + b_5)$. The words with value zero have two forms, $+0$ and $-0$. A program is correct when it gives the right result for each $b$ in that range.
 
-Node: 1.3.1-(1) · Lean: not yet stated
+Node: 1.3.1-(1) · Lean: `TAOCP.MIX.Word`, `TAOCP.MIX.Word.value`, `TAOCP.MIX.Word.mag`, `TAOCP.MIX.Byte`, `TAOCP.MIX.ByteSize`
 
 *Explanation.* The sign and the magnitude are separate parts, as on a machine with signed magnitude. The two zeros are different patterns of the same value. Every test of the machine that compares values treats them as equal. The pattern matters in two places: the sign that is kept when a result is zero, which the rules below fix case by case, and a store of a field with $L = 0$, which copies the sign.
 
@@ -45,7 +45,7 @@ Node: 1.3.1-(1) · Lean: not yet stated
 
 **Theorem (the capacity of bytes).** For each allowed $b$, two bytes hold every integer from $0$ to $4095$, so every memory address from $0$ to $3999$ fits in two bytes. Five bytes hold every integer from $0$ to $2^{30} - 1 = 1073741823$, so a word holds every signed integer of at most nine decimal digits. Each magnitude of a word is less than $b^5 \le 10^{10}$.
 
-Node: 1.3.1-thm-capacity · Lean: not yet stated
+Node: 1.3.1-thm-capacity · Lean: `TAOCP.MIX.Half.mag_lt`, `TAOCP.MIX.Word.abs_value_lt` (partial)
 
 *Explanation.* This is the reason for the lower limit $64$ on $b$. It is also the reason why a program may compute with decimal numbers of nine digits and may use two bytes for an address. The upper limit $100$ keeps the conversion of Section 1.3.1 between a word and ten decimal digits exact (see the theorem on NUM and CHAR below).
 
@@ -55,7 +55,7 @@ Node: 1.3.1-thm-capacity · Lean: not yet stated
 
 **Definition (the registers and the indicators, TAOCP Section 1.3.1).** MIX has a memory of 4000 words with addresses $0, \ldots, 3999$, and the registers rA and rX of one word each, rI1 to rI6 of two bytes and a sign each, and rJ of two bytes with the sign $+$. Besides these there are the overflow toggle, which is on or off, and the comparison indicator, which has the values less, equal and greater. A register that holds a word is read and written as a word. A value that does not fit in two bytes may not be put in an index register or in the jump register.
 
-Node: 1.3.1-def-machine · Lean: not yet stated
+Node: 1.3.1-def-machine · Lean: `TAOCP.MIX.State`, `TAOCP.MIX.memSize`, `TAOCP.MIX.Mem`, `TAOCP.MIX.Program.init`
 
 The table has the data of the definition.
 
@@ -74,7 +74,7 @@ The table has the data of the definition.
 
 **Definition (the field of a word, TAOCP Section 1.3.1).** Number the positions of a word $0, 1, \ldots, 5$, with the sign at position $0$ and the bytes at the positions $1, \ldots, 5$. A field is a pair $(L:R)$ of integers with $0 \le L \le R \le 5$. The field $(L:R)$ of a word is the part at the positions $L$ to $R$. When the field is used as a number, its value is the integer given by the bytes of the field, read as base-$b$ digits, with the sign of the word if $L = 0$ and with the sign $+$ if $L \ge 1$. The field $(0:0)$ is the sign alone and has the value $\pm 0$. The full word is the field $(0:5)$.
 
-Node: 1.3.1-def-field · Lean: not yet stated
+Node: 1.3.1-def-field · Lean: `TAOCP.MIX.Field`, `TAOCP.MIX.Field.of`, `TAOCP.MIX.Word.fieldValue`
 
 *Explanation.* A field lets an instruction use a part of a word as a small number, such as one letter in a word of text. The fields that matter most are $(0:5)$, the whole word, $(1:5)$, the magnitude, and, for a word that is an instruction, $(0:2)$, the sign with the address part, $(3:3)$, the index part, $(4:4)$, the F part and $(5:5)$, the C part.
 
@@ -93,7 +93,7 @@ Node: 1.3.1-def-field · Lean: not yet stated
 
 **Theorem (the code of a field).** The field $(L:R)$ is written in an instruction as the single number $F = 8L + R$. The map $(L, R) \mapsto 8L + R$ is injective on the pairs with $0 \le L \le R \le 5$, its values are at most $45$, and $L = \lfloor F / 8 \rfloor$ and $R = F \bmod 8$. So $F$ is a byte for every $b \ge 64$.
 
-Node: 1.3.1-thm-field-code · Lean: not yet stated
+Node: 1.3.1-thm-field-code · Lean: `TAOCP.MIX.Field.code`, `TAOCP.MIX.Field.decode_code`, `TAOCP.MIX.Field.code_lt`
 
 *Explanation.* The code puts the pair in one byte of the instruction. The value $F = 5 = 8 \cdot 0 + 5$ is the whole word, $(0:5)$, and it is the value that the assembler of Section 1.3.2 supplies when no field is written, for most instructions. For an instruction where F is not a field, such as a shift or a jump, F has the other meaning of that instruction.
 
@@ -103,7 +103,7 @@ Node: 1.3.1-thm-field-code · Lean: not yet stated
 
 **Definition (an instruction and its effective address, TAOCP Section 1.3.1).** An instruction is a word with the sign $s$ and the bytes $A_1 A_2 I F C$, which are written $\pm AA$, I, F, C: the pair $A_1 A_2$ is the address part $AA = A_1 b + A_2$, the byte I is the index (from $0$ to $6$), the byte F is the modification, and the byte C is the operation code. The effective address is $M = \pm AA + \mathrm{rI}_I$ where $\mathrm{rI}_0 = 0$ and the sign of $AA$ is $s$. The contents of the memory at $M$, written $\mathrm{CONTENTS}(M)$, is the word at address $M$, and $V$ is the field of it that F selects, when F is a field. If the sum $\pm AA + \mathrm{rI}_I$ does not fit in two bytes and a sign, $M$ is undefined. An instruction that uses an address needs $0 \le M \le 3999$.
 
-Node: 1.3.1-(3) · Lean: not yet stated
+Node: 1.3.1-(3) · Lean: `TAOCP.MIX.Instr`, `TAOCP.MIX.Instr.addr`, `TAOCP.MIX.Word.decode`, `TAOCP.MIX.Instr.encode`, `TAOCP.MIX.Instr.decode_encode`, `TAOCP.MIX.Word.encode_decode`, `TAOCP.MIX.State.effAddr`
 
 *Explanation.* The instruction is a number like any other word, so a program can change its own instructions, and the instruction of the program is stored in the memory. The effective address makes an array accessible: the address part points to the start and the index register selects the element. The sign of the instruction is the sign of $AA$, so a negative address part is allowed, and it is useful when the index register is large.
 
@@ -113,7 +113,7 @@ Node: 1.3.1-(3) · Lean: not yet stated
 
 **Definition (the symbolic form of an instruction, TAOCP Section 1.3.1).** An instruction is written in text as OP ADDRESS,I(F). Here OP is the symbolic name of the operation, ADDRESS is the signed value $\pm AA$, I is the index and F is the field or the other modification. The part ",I" is left out when $I = 0$, and the part "(F)" is left out when F has the normal value of the operation. The name OP fixes the code C, and for some operations it fixes F as well.
 
-Node: 1.3.1-(4) · Lean: not yet stated
+Node: 1.3.1-(4) · Lean: `TAOCP.MIX.Instr.mk'`
 
 *Explanation.* The text form and the word are two views of one instruction. For the operations that share a code, such as the jumps on a condition, the name stands for both C and F. The assembler of Section 1.3.2 reads this form.
 
@@ -133,7 +133,7 @@ Node: 1.3.1-thm-indexing · Lean: not yet stated
 
 **Definition (the load operations LDA, LDX, LD1 to LD6, and the negated forms, TAOCP Section 1.3.1).** The instruction LDr with the field $(L:R)$ puts the value of the field of $\mathrm{CONTENTS}(M)$ in the register r, as a number with the sign of the word if $L = 0$ and with the sign $+$ otherwise, shifted to the right end of the register, with zeros at the left. The instruction LDrN does the same with the opposite sign. The default field is $(0:5)$. If r is an index register, the value must fit in two bytes, or the result is undefined. A load takes $2$ u.
 
-Node: 1.3.1-def-load · Lean: not yet stated
+Node: 1.3.1-def-load · Lean: `TAOCP.MIX.Word.load`, `TAOCP.MIX.Word.value_load`, `TAOCP.MIX.State.execLoad`
 
 *Explanation.* The load is the way to bring data from the memory, and it is a copy, not a move: the memory word does not change. A load of a field that has the sign gives a negative register when the word is negative. A load of a field that has no sign always gives a positive register, since the sign belongs to $(0:\cdot)$ fields only. The N form is a load followed by a change of sign, in one instruction.
 
@@ -156,7 +156,7 @@ Node: 1.3.1-def-load · Lean: not yet stated
 
 **Definition (the store operations STA, STX, ST1 to ST6, STJ, STZ, TAOCP Section 1.3.1).** The instruction STr with the field $(L:R)$ takes the rightmost $R - L + 1$ bytes of the register r (or the rightmost $R - L$ bytes and the sign when $L = 0$) and puts them in the field $(L:R)$ of $\mathrm{CONTENTS}(M)$. The other parts of the memory word do not change. The sign of the memory word changes only when $L = 0$, and then it becomes the sign of the register. STJ is the store of rJ, with the default field $(0:2)$, and STZ stores zeros, with the sign $+$. The default field is $(0:5)$ for the others. A store takes $2$ u.
 
-Node: 1.3.1-def-store · Lean: not yet stated
+Node: 1.3.1-def-store · Lean: `TAOCP.MIX.Word.store`, `TAOCP.MIX.Word.load_store`, `TAOCP.MIX.State.execStore`
 
 *Explanation.* The store is the inverse of the load. The load takes a field to the right end of a register and the store puts the right end of a register in a field. A register that is shorter than the field is taken as if the missing left bytes were zero, as is true of an index register. The default field of STJ gives the address part and the sign of an instruction, and this is how a subroutine records where to return.
 
@@ -177,7 +177,7 @@ If rJ is $3456 = 54 \cdot 64 + 0$, STJ 1500 gives $+\,54\;0\;7\;6\;5$.
 
 **Definition (ADD and SUB, TAOCP Section 1.3.1).** ADD with field F adds the value $V$ of the field of $\mathrm{CONTENTS}(M)$ to rA, and SUB subtracts it. The sum $s = \mathrm{rA} + V$ is formed as an exact integer. If $|s| < b^5$, rA becomes $s$, and if $|s| \ge b^5$ then the overflow toggle is set on and rA holds the low five bytes of $|s|$ with the sign of $s$. If $s = 0$ the sign of rA does not change. The toggle is never set off by these instructions. Each takes $2$ u.
 
-Node: 1.3.1-def-add · Lean: not yet stated
+Node: 1.3.1-def-add · Lean: `TAOCP.MIX.Word.addInt`, `TAOCP.MIX.State.execAdd`
 
 *Explanation.* The addition is exact until the result does not fit a word. Then the machine keeps the bytes that fit and remembers the fact in the toggle, so a program can test it later with the jumps JOV and JNOV. Because the sign of a zero result is the old sign of rA, the machine has no operation that produces a zero of the other sign from an addition.
 
@@ -195,7 +195,7 @@ Node: 1.3.1-def-add · Lean: not yet stated
 
 **Theorem (the product, MUL).** The instruction MUL forms the product $p = \mathrm{rA} \cdot V$ where $V$ is the field of $\mathrm{CONTENTS}(M)$, and the ten bytes of $|p|$ are put in rA (the five high bytes) and rX (the five low bytes), both with the sign $+$ if the sign of rA and the sign of $V$ agree, and with the sign $-$ otherwise. In symbols, $|\mathrm{rA}_{\text{new}}| b^5 + |\mathrm{rX}_{\text{new}}| = |\mathrm{rA}_{\text{old}}| \cdot |V|$. The product never overflows, and the instruction takes $10$ u.
 
-Node: 1.3.1-thm-mul · Lean: not yet stated
+Node: 1.3.1-thm-mul · Lean: `TAOCP.MIX.Word.mul`, `TAOCP.MIX.State.execMul`
 
 *Explanation.* The product of two words has at most ten bytes, so it fits exactly in the pair rA, rX. This is why the toggle is not used. The sign is set in both registers, including when the product is zero, where it is the product of the two signs.
 
@@ -205,7 +205,7 @@ Node: 1.3.1-thm-mul · Lean: not yet stated
 
 **Theorem (the quotient and the remainder, DIV, and its overflow).** Let $n = |\mathrm{rA}| b^5 + |\mathrm{rX}|$ and let $v = |V|$ be the magnitude of the divisor. The instruction DIV is defined when $|\mathrm{rA}| < v$. Then it sets rA to the quotient $q = \lfloor n / v \rfloor$ and rX to the remainder $r = n - q v$, so that $n = q v + r$ and $0 \le r < v$. The sign of rA is $+$ if the old rA and $V$ have the same sign and $-$ otherwise, and the sign of rX is the old sign of rA. If $|\mathrm{rA}| \ge v$ (this includes $v = 0$), the toggle goes on, and rA and rX become undefined. The instruction takes $12$ u.
 
-Node: 1.3.1-thm-div · Lean: not yet stated
+Node: 1.3.1-thm-div · Lean: `TAOCP.MIX.Word.div`, `TAOCP.MIX.State.execDiv`
 
 *Explanation.* The dividend has ten bytes and the divisor has five. The quotient must fit one word, and the theorem says exactly when it does: the condition $|\mathrm{rA}| < v$, which is easy to test. The quotient and remainder obey the usual relation, and the remainder takes the sign of the dividend.
 
@@ -215,7 +215,7 @@ Node: 1.3.1-thm-div · Lean: not yet stated
 
 **Definition (the address transfer operations, TAOCP Section 1.3.1).** For the register r, ENTr puts the number $M$ in r, ENNr puts $-M$ in r, INCr adds $M$ to r and DECr subtracts $M$ from r. The value $M$ is the effective address, an integer with a sign, and the address part is not used as a memory address, so no memory access takes place. If the new value is zero, the sign is the sign of the address part of the instruction for ENT, the opposite sign for ENN, and the old sign of r for INC and DEC. For rA and rX an INC or DEC that gives a result of $b^5$ or more in magnitude sets the overflow toggle on and keeps the low five bytes. For an index register, a result that does not fit two bytes is undefined. Each takes $1$ u.
 
-Node: 1.3.1-def-enter · Lean: not yet stated
+Node: 1.3.1-def-enter · Lean: `TAOCP.MIX.State.execEnter`, `TAOCP.MIX.State.addReg`, `TAOCP.MIX.State.enterReg`
 
 *Explanation.* These are the instructions that put a constant or the content of an index register, plus a constant, into a register, and the instructions that count. They run in one unit since they do not touch the memory. The sign rule for zero is why ENNA 0 gives the zero with sign $-$, while ENTA 0 gives the zero with sign $+$.
 
@@ -236,7 +236,7 @@ Node: 1.3.1-def-enter · Lean: not yet stated
 
 **Definition (comparison, TAOCP Section 1.3.1).** The instruction CMPr with the field $(L:R)$ compares the field $(L:R)$ of the register r with the field $(L:R)$ of $\mathrm{CONTENTS}(M)$ as numbers (in the sense of the definition of a field) and sets the comparison indicator to less, equal or greater by the order of the value of the register field and the value of the memory field. The values $+0$ and $-0$ are equal. The registers and the memory are unchanged. The default field is $(0:5)$, and the instruction takes $2$ u. The indicator is changed by no other instruction.
 
-Node: 1.3.1-def-compare · Lean: not yet stated
+Node: 1.3.1-def-compare · Lean: `TAOCP.MIX.State.execCmp`
 
 *Explanation.* The result is stored in the indicator so that later jumps can test it. Comparing a field of an index register compares a part of its two bytes, as the register is read as a word with leading zero bytes. When $L \ge 1$ the signs are not used, so the comparison is on magnitudes.
 
@@ -254,7 +254,7 @@ The first two lines come out less since the register is negative. The third igno
 
 **Definition (the jumps and the jump register, TAOCP Section 1.3.1).** A jump instruction either goes on to the next instruction or sets the location counter to $M$. When the jump is taken, rJ is set to the address of the instruction that follows the jump, except for JSJ, which does not change rJ. The conditions are in the table below. Each jump takes $1$ u. A register is tested by its value, so $-0$ is zero.
 
-Node: 1.3.1-def-jump · Lean: not yet stated
+Node: 1.3.1-def-jump · Lean: `TAOCP.MIX.State.execJump`, `TAOCP.MIX.State.execRegJump`, `TAOCP.MIX.State.jump`
 
 The table has the data of the definition.
 
@@ -286,7 +286,7 @@ The run takes $1 + 2 + 1 + 1 + 1 + 1 = 7$ u including the HLT, and ends with rA 
 
 **Definition (the shifts, TAOCP Section 1.3.1).** The shift instructions move the bytes of rA, or of rA and rX as ten bytes, with the count $M \ge 0$. SLA, SRA shift rA left and right and bring in zero bytes. SLAX, SRAX do the same with the ten bytes of rA and rX. SLC and SRC rotate the ten bytes to the left and to the right, so that a byte that leaves one end comes in at the other. The signs of rA and rX do not change. Each takes $2$ u.
 
-Node: 1.3.1-def-shift · Lean: not yet stated
+Node: 1.3.1-def-shift · Lean: `TAOCP.MIX.State.execShift`, `TAOCP.MIX.Word.shiftLeftA`, `TAOCP.MIX.Word.shiftRightA`, `TAOCP.MIX.Word.shiftLeftAX`, `TAOCP.MIX.Word.shiftRightAX`, `TAOCP.MIX.Word.rotateLeftAX`, `TAOCP.MIX.Word.rotateRightAX`
 
 *Explanation.* A shift of one byte to the left multiplies by $b$, and to the right it divides by $b$ and drops the remainder. The rotation keeps all bytes. With rotations a program can look at each byte in turn.
 
@@ -318,7 +318,7 @@ Node: 1.3.1-thm-shift · Lean: not yet stated
 
 **Definition (MOVE, TAOCP Section 1.3.1).** The instruction MOVE with $F = c$ copies $c$ words, one at a time and in this order, from the addresses $M, M + 1, \ldots, M + c - 1$ to the addresses $\mathrm{rI}_1, \mathrm{rI}_1 + 1, \ldots$, and at each copy rI1 is increased by $1$. After the instruction rI1 has increased by $c$. If $c = 0$ nothing happens. The instruction takes $1 + 2c$ u.
 
-Node: 1.3.1-def-move · Lean: not yet stated
+Node: 1.3.1-def-move · Lean: `TAOCP.MIX.State.execMove`, `TAOCP.MIX.State.moveWords`
 
 *Explanation.* The block move replaces a loop that loads and stores, and it is cheaper: such a loop takes more than $4$ u per word and the move takes $2$ u. The copy is made word by word, so the result when the two blocks overlap depends on the order.
 
@@ -338,7 +338,7 @@ Node: 1.3.1-thm-move · Lean: not yet stated
 
 **Definition (NUM, CHAR and the miscellaneous operations, TAOCP Section 1.3.1).** NUM reads the ten bytes of rA and rX as ten decimal digits, the digit being the byte value modulo $10$, and puts the number so formed, $\sum d_i 10^{9 - i}$, in rA, with the sign of rA. If the number is $b^5$ or larger, the toggle is set on and rA holds the number modulo $b^5$. CHAR puts in rA and rX the ten character codes of the decimal digits of $|\mathrm{rA}|$, with leading zeros, each code being $30 + d$. The signs of rA and rX do not change. NOP does nothing and takes $1$ u. HLT stops the machine and takes $1$ u. NUM and CHAR take $10$ u.
 
-Node: 1.3.1-def-conversion · Lean: not yet stated
+Node: 1.3.1-def-conversion · Lean: `TAOCP.MIX.Word.num`, `TAOCP.MIX.Word.char`, `TAOCP.MIX.State.execSpecial`
 
 *Explanation.* The character code puts the digit $d$ at the code $30 + d$, and $30 \equiv 0 \bmod 10$, so NUM reads the digits of a text written with that code. A program that reads a number from a card has the characters in memory words, and it makes the number with NUM. To print a number, it makes the digits with CHAR.
 
@@ -358,7 +358,7 @@ Node: 1.3.1-thm-conversion · Lean: not yet stated
 
 **Definition (the character code, TAOCP Section 1.3.1).** The text on the devices is a string of characters, and each character has a code in a byte, as in the table below. Codes $56$ and above are not used.
 
-Node: 1.3.1-def-char · Lean: not yet stated
+Node: 1.3.1-def-char · Lean: `TAOCP.MIX.charOf` (partial)
 
 The table has the data of the definition.
 
@@ -396,7 +396,7 @@ The table has the data of the definition.
 
 **Definition (the table of times, TAOCP Section 1.3.1).** The unit of time is the u. The time of an instruction does not depend on the operands, with the values of the table below. The time of a program run is the sum of the times of the instructions that are run.
 
-Node: 1.3.1-def-timing · Lean: not yet stated
+Node: 1.3.1-def-timing · Lean: `TAOCP.MIX.Instr.time`, `TAOCP.MIX.Instr.time_load`, `TAOCP.MIX.Instr.time_store`, `TAOCP.MIX.Instr.time_cmp`, `TAOCP.MIX.Instr.time_jump`, `TAOCP.MIX.Instr.time_move` (partial)
 
 The table has the data of the definition.
 
@@ -503,9 +503,22 @@ The exercises fall into groups. Exercises 1 to 4 test the word, the byte and the
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main has no declaration for MIX. The directory `TAOCP/` has no MIX module, so each Node line of this chapter says "not yet stated". The plan of spec 06.5 in tamnd/taocp is to quantify every MIX statement over the byte size $b$ with $64 \le b \le 100$, and to model a state with rA, rX, rI1 to rI6, rJ, the two indicators and the 4000 words of memory. The semantics of each instruction adds its time from the table of this chapter to a counter in the state. Programs are proved in a Hoare logic over these states, so a program proof gives a precondition, a postcondition and the exact time as a function of the input. The input and output units are streams of words, and their timing is a parameter.
+The Lean code of tamnd/taocp-lean at main has a model of MIX in the directory `TAOCP/MIX/`, in the namespace `TAOCP.MIX`. Each statement is for a byte size `b` with the instance `TAOCP.MIX.ByteSize b`, which holds for $64 \le b \le 100$. The Node lines name the declarations. Where the Lean statement is weaker, the Node line says "partial".
 
-The fidelity choices that a formal statement must make are these. A word is a pair of a sign and five bytes, not an integer, since $+0$ and $-0$ are different patterns. An index register has two bytes and a sign. The comparison treats the two zeros as equal. A statement about an instruction that may be undefined must say "if the instruction is defined".
+- A word is `TAOCP.MIX.Word`, a sign and five bytes, and a two byte register is `TAOCP.MIX.Half`. The value of a word is `TAOCP.MIX.Word.value`. The bounds are `TAOCP.MIX.Word.abs_value_lt` and `TAOCP.MIX.Half.mag_lt`.
+- The state is `TAOCP.MIX.State`, with 4000 cells (`TAOCP.MIX.memSize`) and the start state `TAOCP.MIX.Program.init`. One step is `TAOCP.MIX.State.step`, and `TAOCP.MIX.State.run` runs a number of steps. The cases that the book leaves undefined are the constructors of `TAOCP.MIX.Fault`, and the machine stops with one of them.
+- The fields are `TAOCP.MIX.Field`, with `TAOCP.MIX.Field.code` and `TAOCP.MIX.Field.decode_code`. The load and the store of a field are `TAOCP.MIX.Word.load` and `TAOCP.MIX.Word.store`.
+- The instructions are in `TAOCP/MIX/Semantics.lean`, with one function for each family, such as `TAOCP.MIX.State.execLoad` and `TAOCP.MIX.State.execDiv`. The operations on words are in `TAOCP/MIX/Ops.lean`.
+- The time of an instruction is `TAOCP.MIX.Instr.time`. The time of a program is carried by the Hoare triples `TAOCP.MIX.Triple` of `TAOCP/MIX/Logic/Hoare.lean`, and `TAOCP.MIX.Triple.seq` and `TAOCP.MIX.Triple.loop` combine them.
+
+The Lean statement differs from the handbook in these places.
+
+- The capacity of two bytes is stated as `Half.mag_lt`, a magnitude below $b^2$. The bound $b^2 \ge 4096$ is not stated.
+- The character code is only `TAOCP.MIX.charOf`, the code of a decimal digit. The table of the other characters is not stated.
+- The times are stated for loads, stores, comparisons, jumps and MOVE. The other times are in the definition of `TAOCP.MIX.Instr.time`, and the input and output times are not stated.
+- A word is a sign and five bytes, so $+0$ and $-0$ are different words. The registers are read with `TAOCP.MIX.State.rA` and the others, which give integers.
+
+Not yet stated: the range of the address with indexing, the algebra of the shifts, the overlap of MOVE, the inverse of NUM and CHAR, the input and output operations, and the formula for the time of a program as a sum over the instructions. The Node lines for them say "not yet stated".
 
 ### Notes and history
 

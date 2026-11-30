@@ -33,7 +33,7 @@ Section 1.2.9 of TAOCP puts a sequence $a_0, a_1, a_2, \ldots$ into one power se
 
 $$G(z) = a_0 + a_1 z + a_2 z^2 + \cdots = \sum_{n \ge 0} a_n z^n.$$
 
-Node: TA07MBSY30 · Lean: not yet stated
+Node: TA07MBSY30 · Lean: `TAOCP.ogf`, `TAOCP.S1_2_9.eq1`
 
 *Explanation.* Two series are equal when all their coefficients are equal, so $G$ holds the sequence and nothing else. Series are added and multiplied by the rules of polynomials, so they form a ring, and a series with constant term $1$ has an inverse.
 
@@ -45,7 +45,7 @@ Node: TA07MBSY30 · Lean: not yet stated
 
 $$\alpha \sum_{n \ge 0} a_n z^n + \beta \sum_{n \ge 0} b_n z^n = \sum_{n \ge 0} (\alpha a_n + \beta b_n) z^n.$$
 
-Node: TANA9671WF · Lean: not yet stated
+Node: TANA9671WF · Lean: `TAOCP.S1_2_9.eq2`
 
 *Explanation.* The map from sequences to series is linear. A sequence that is a combination of simpler sequences has a series that is the same combination of their series.
 
@@ -57,7 +57,7 @@ Node: TANA9671WF · Lean: not yet stated
 
 $$z^m \sum_{n \ge 0} a_n z^n = \sum_{n \ge m} a_{n-m} z^n.$$
 
-Node: TAEPGHJ1Y5 · Lean: not yet stated
+Node: TAEPGHJ1Y5 · Lean: `TAOCP.S1_2_9.eq3`
 
 *Explanation.* A product with $z^m$ puts $m$ zeros in front of the sequence. If $a_n$ is read as $0$ for $n < 0$, the right side is a sum over all $n \ge 0$. In Mathlib this is the rule for the coefficient of a product with $X^m$, `PowerSeries.coeff_X_pow_mul'`.
 
@@ -69,7 +69,7 @@ Node: TAEPGHJ1Y5 · Lean: not yet stated
 
 $$z^{-m} \sum_{n \ge m} a_n z^n = \sum_{n \ge 0} a_{n+m} z^n.$$
 
-Node: TA059AA1H6 · Lean: not yet stated
+Node: TA059AA1H6 · Lean: `TAOCP.S1_2_9.eq4` (partial)
 
 *Explanation.* The left shift drops the first $m$ terms. It turns a recurrence into an equation for $G$.
 
@@ -81,7 +81,7 @@ Node: TA059AA1H6 · Lean: not yet stated
 
 $$\frac1{1-z} = 1 + z + z^2 + \cdots.$$
 
-Node: TAT7S423VY · Lean: not yet stated
+Node: TAT7S423VY · Lean: `TAOCP.S1_2_9.eq5`
 
 *Explanation.* This is the series of the constant sequence $1, 1, 1, \ldots$ and the most used series of the table. The proof shows the method of A and B together: shift, subtract and solve. In Mathlib, `PowerSeries.invUnitsSub` is the series $1/(u - z)$, and `PowerSeries.invUnitsSub_mul_sub` is the equation that it is the inverse of $u - z$. The change $z \to cz$ gives the series of $1, c, c^2, \ldots$ as $1/(1 - cz)$.
 
@@ -93,7 +93,7 @@ Node: TAT7S423VY · Lean: not yet stated
 
 $$c_n = \sum_{k=0}^n a_k b_{n-k}.$$
 
-Node: TAJBVBEXFN · Lean: not yet stated
+Node: TAJBVBEXFN · Lean: `TAOCP.S1_2_9.eq6`
 
 *Explanation.* The sequence $c$ is the convolution of $a$ and $b$. The rule is the definition of the product of polynomials. Eq. (3) is the case where $b$ is $0, \ldots, 0, 1, 0, \ldots$. Lean: `TAOCP.coeff_ogf_mul`, `PowerSeries.coeff_mul`.
 
@@ -105,7 +105,7 @@ Node: TAJBVBEXFN · Lean: not yet stated
 
 $$\frac1{1-z} G(z) = a_0 + (a_0 + a_1) z + (a_0 + a_1 + a_2) z^2 + \cdots.$$
 
-Node: TAQ6GWNMKX · Lean: not yet stated
+Node: TAQ6GWNMKX · Lean: `TAOCP.S1_2_9.eq7`
 
 *Explanation.* A division by $1 - z$ is a running total. This is eq. (6) with $b_n = 1$ for all $n$.
 
@@ -117,7 +117,7 @@ Node: TAQ6GWNMKX · Lean: not yet stated
 
 $$d_n = \sum_{\substack{i, j, k \ge 0 \\ i + j + k = n}} a_i b_j c_k.$$
 
-Node: TA8DWZ3VPQ · Lean: not yet stated
+Node: TA8DWZ3VPQ · Lean: `TAOCP.S1_2_9.eq8`
 
 *Explanation.* The product of three series is the product of two, and one more use of eq. (6) gives a sum over triples.
 
@@ -129,7 +129,7 @@ Node: TA8DWZ3VPQ · Lean: not yet stated
 
 $$\prod_{j \ge 0} \sum_{k \ge 0} a_{jk} z^k = \sum_{n \ge 0} z^n \sum_{\substack{k_0, k_1, \ldots \ge 0 \\ k_0 + k_1 + \cdots = n}} a_{0 k_0} a_{1 k_1} \cdots.$$
 
-Node: TA54TKPC2N · Lean: not yet stated
+Node: TA54TKPC2N · Lean: `TAOCP.S1_2_9.eq9` (partial)
 
 *Explanation.* The rule is the same as for three factors: pick a term from each factor, with total degree $n$. The condition makes each coefficient a finite sum, since the factor $j$ changes the series only from degree $j$ on.
 
@@ -141,7 +141,7 @@ Node: TA54TKPC2N · Lean: not yet stated
 
 $$c_n = \sum_k \binom nk a_k b_{n-k}.$$
 
-Node: TA6JYSV9R7 · Lean: not yet stated
+Node: TA6JYSV9R7 · Lean: `TAOCP.S1_2_9.eq11` (partial)
 
 *Explanation.* It arises when a recurrence has binomial coefficients. The next theorem gives the series to use.
 
@@ -153,7 +153,7 @@ Node: TA6JYSV9R7 · Lean: not yet stated
 
 $$\Bigl( \sum_n \frac{a_n}{n!} z^n \Bigr) \Bigl( \sum_n \frac{b_n}{n!} z^n \Bigr) = \sum_n \frac{c_n}{n!} z^n.$$
 
-Node: TARXNJTW3G · Lean: not yet stated
+Node: TARXNJTW3G · Lean: `TAOCP.S1_2_9.eq11`
 
 *Explanation.* The series $\sum a_n z^n / n!$ is the exponential generating function of $\langle a_n \rangle$. The product of two exponential generating functions is the exponential generating function of the binomial convolution. The project defines the exponential generating function as `TAOCP.egf`, with its coefficients in `TAOCP.coeff_egf`, and `TAOCP.egf_one` says that the series of the sequence of ones is `PowerSeries.exp`. The project has no statement of eq. (11) yet. This is exercise 1.2.9-2.
 
@@ -165,7 +165,7 @@ Node: TARXNJTW3G · Lean: not yet stated
 
 $$\tfrac12 (G(z) + G(-z)) = a_0 + a_2 z^2 + a_4 z^4 + \cdots, \qquad \tfrac12 (G(z) - G(-z)) = a_1 z + a_3 z^3 + a_5 z^5 + \cdots.$$
 
-Node: TA5Q2B1361 · Lean: not yet stated
+Node: TA5Q2B1361 · Lean: `TAOCP.S1_2_9.eq12_even`, `TAOCP.S1_2_9.eq12_odd`
 
 *Explanation.* The change $z \to -z$ multiplies the term of degree $n$ by $(-1)^n$, so the odd terms change sign and the even terms do not. The half sum keeps the even terms and the half difference keeps the odd terms. This is part D of the section.
 
@@ -177,7 +177,7 @@ Node: TA5Q2B1361 · Lean: not yet stated
 
 $$\sum_{\substack{n \ge 0 \\ n \bmod m = r}} a_n z^n = \frac1m \sum_{0 \le k < m} \omega^{-kr} G(\omega^k z).$$
 
-Node: TA8FPN2QPA · Lean: not yet stated
+Node: TA8FPN2QPA · Lean: `TAOCP.S1_2_9.eq13`
 
 *Explanation.* This extends eq. (12), the case $m = 2$. The sum over the $m$-th roots of unity of a power is $m$ for a multiple of $m$ and $0$ otherwise, so the sum keeps the terms with $n \equiv r$. For $m = 3$ and $r = 1$ with $\omega = -\frac12 + \frac{\sqrt3}2 i$, the series $a_1 z + a_4 z^4 + a_7 z^7 + \cdots$ equals $\frac13 (G(z) + \omega^{-1} G(\omega z) + \omega^{-2} G(\omega^2 z))$. This is exercise 1.2.9-14.
 
@@ -189,7 +189,7 @@ Node: TA8FPN2QPA · Lean: not yet stated
 
 $$G'(z) = a_1 + 2a_2 z + 3a_3 z^2 + \cdots = \sum_{k \ge 0} (k+1) a_{k+1} z^k.$$
 
-Node: TA2DNG0JNM · Lean: not yet stated
+Node: TA2DNG0JNM · Lean: `TAOCP.S1_2_9.eq14`, `TAOCP.S1_2_9.eq14_mul_X`
 
 *Explanation.* The derivative is taken term by term, and it obeys $(GH)' = G'H + GH'$. The series $z G'(z)$ generates $\langle n a_n \rangle$, so a multiplication of a term by a polynomial in $n$ is a differential operator on $G$. In Mathlib the derivative is `PowerSeries.derivative`.
 
@@ -201,7 +201,7 @@ Node: TA2DNG0JNM · Lean: not yet stated
 
 $$\int_0^z G(t)\,dt = a_0 z + \tfrac12 a_1 z^2 + \tfrac13 a_2 z^3 + \cdots = \sum_{k \ge 1} \frac1k a_{k-1} z^k.$$
 
-Node: TATED5YGAF · Lean: not yet stated
+Node: TATED5YGAF · Lean: `TAOCP.S1_2_9.eq15`, `TAOCP.S1_2_9.integral`, `TAOCP.S1_2_9.derivative_integral`
 
 *Explanation.* The integral is defined term by term and has the constant term $0$. It divides the coefficient of $z^k$ by $k$. The derivative of the integral of $G$ is $G$, and the integral of $G'$ is $G - a_0$. So the integral undoes the derivative on the series with constant term $0$.
 
@@ -213,7 +213,7 @@ Node: TATED5YGAF · Lean: not yet stated
 
 $$\frac1{(1-z)^2} = 1 + 2z + 3z^2 + \cdots = \sum_{k \ge 0} (k+1) z^k.$$
 
-Node: TACR2S4P0N · Lean: not yet stated
+Node: TACR2S4P0N · Lean: `TAOCP.S1_2_9.eq16`, `TAOCP.S1_2_9.eq16_derivative`
 
 *Explanation.* It is the derivative of eq. (5). It is also the square of eq. (5): the number of pairs $(i, j)$ with $i + j = k$ is $k + 1$.
 
@@ -225,7 +225,7 @@ Node: TACR2S4P0N · Lean: not yet stated
 
 $$\ln \frac1{1-z} = z + \tfrac12 z^2 + \tfrac13 z^3 + \cdots = \sum_{k \ge 1} \frac1k z^k.$$
 
-Node: TAXVG6PSGJ · Lean: not yet stated
+Node: TAXVG6PSGJ · Lean: `TAOCP.S1_2_9.lnInvOneSub`, `TAOCP.S1_2_9.eq17`, `TAOCP.S1_2_9.eq17_real`
 
 *Explanation.* The logarithm of a series with constant term $1$ is defined as the series with constant term $0$ whose derivative is $G'/G$. For $G = 1/(1-z)$ this derivative is $1/(1-z)$. So the series is the integral of eq. (5).
 
@@ -237,7 +237,7 @@ Node: TAXVG6PSGJ · Lean: not yet stated
 
 $$\frac1{1-z} \ln \frac1{1-z} = z + \tfrac32 z^2 + \tfrac{11}6 z^3 + \cdots = \sum_{k \ge 0} H_k z^k.$$
 
-Node: TANVNW1BVM · Lean: not yet stated
+Node: TANVNW1BVM · Lean: `TAOCP.S1_2_9.eq18`
 
 *Explanation.* The coefficients of the logarithm are $1/k$, and a division by $1 - z$ gives the partial sums, which are the harmonic numbers of Section 1.2.7. Mathlib has the sequence as `harmonic`.
 
@@ -249,7 +249,7 @@ Node: TANVNW1BVM · Lean: not yet stated
 
 $$(1 + z)^r = 1 + rz + \frac{r(r-1)}2 z^2 + \cdots = \sum_{k \ge 0} \binom rk z^k.$$
 
-Node: TARVM5FZ9C · Lean: not yet stated
+Node: TARVM5FZ9C · Lean: `TAOCP.S1_2_9.eq19`, `TAOCP.S1_2_9.eq19_real` (partial)
 
 *Explanation.* For a nonnegative integer $r$ the series is the polynomial of the binomial theorem. For other $r$ it is infinite and defines $(1+z)^r$ as a series, with $\binom rk = r(r-1) \cdots (r-k+1)/k!$ (Section 1.2.6). The series converges for $|z| < 1$. The project has the binomial coefficient of a general number as `TAOCP.binom`.
 
@@ -261,7 +261,7 @@ Node: TARVM5FZ9C · Lean: not yet stated
 
 $$\frac1{(1-z)^{n+1}} = \sum_{k \ge 0} \binom{-n-1}k (-z)^k = \sum_{k \ge 0} \binom{n+k}n z^k.$$
 
-Node: TAZ98BYBEG · Lean: not yet stated
+Node: TAZ98BYBEG · Lean: `TAOCP.S1_2_9.eq20`
 
 *Explanation.* This is eq. (19) with $r = -n - 1$ and $z$ replaced by $-z$. The rule of negation of the upper index (Section 1.2.6) turns the coefficient into a binomial coefficient with positive entries. For $n = 0$ it is eq. (5), and for $n = 1$ it is eq. (16). The coefficient $\binom{n+k}n$ counts the ways to write $k$ as an ordered sum of $n + 1$ nonnegative integers.
 
@@ -287,7 +287,7 @@ Node: TA4DCTDG01 · Lean: not yet stated
 
 $$e^z = 1 + z + \frac1{2!} z^2 + \cdots = \sum_{k \ge 0} \frac{z^k}{k!}.$$
 
-Node: TARSKE6CZN · Lean: not yet stated
+Node: TARSKE6CZN · Lean: `TAOCP.S1_2_9.eq22`, `TAOCP.S1_2_9.eq22_real`
 
 *Explanation.* It is the exponential generating function of $1, 1, 1, \ldots$, equal to its own derivative, and $e^{a z} e^{b z} = e^{(a+b)z}$ is eq. (11) for powers. Mathlib has the series as `PowerSeries.exp`, with `PowerSeries.coeff_exp`, `PowerSeries.derivative_exp` and `PowerSeries.exp_mul_exp_eq_exp_add`.
 
@@ -299,7 +299,7 @@ Node: TARSKE6CZN · Lean: not yet stated
 
 $$(e^z - 1)^n = z^n + \frac1{n+1} \Bigl\{ {n+1 \atop n} \Bigr\} z^{n+1} + \cdots = n! \sum_k \Bigl\{ {k \atop n} \Bigr\} \frac{z^k}{k!}.$$
 
-Node: TAZVKN94SN · Lean: not yet stated
+Node: TAZVKN94SN · Lean: `TAOCP.S1_2_9.eq23`, `TAOCP.S1_2_9.coeff_exp_sub_one_pow`
 
 *Explanation.* The numbers $\{k, n\}$ are the Stirling numbers of the second kind, the number of partitions of a $k$-element set into $n$ nonempty subsets. The theorem says that $(e^z-1)^n / n!$ is their exponential generating function in $k$. The second form of the left side is the first two terms. This is exercise 1.2.9-5. The project has the numbers as `TAOCP.stirling2`, with the recurrence `TAOCP.stirling2_succ_succ`.
 
@@ -311,7 +311,7 @@ Node: TAZVKN94SN · Lean: not yet stated
 
 $$\ln (1 + z) = z - \tfrac12 z^2 + \tfrac13 z^3 - \cdots = \sum_{k \ge 1} \frac{(-1)^{k+1}}k z^k.$$
 
-Node: TA93N0K6KQ · Lean: not yet stated
+Node: TA93N0K6KQ · Lean: `TAOCP.S1_2_9.eq24`, `TAOCP.S1_2_9.eq24_real`
 
 *Explanation.* It is eq. (17) with $z$ replaced by $-z$ and a change of sign: $\ln (1+z) = -\ln \frac1{1+z}$. The series is the integral of $1/(1+z) = 1 - z + z^2 - \cdots$.
 
@@ -323,7 +323,7 @@ Node: TA93N0K6KQ · Lean: not yet stated
 
 $$\frac1{(1-z)^{m+1}} \ln \frac1{1-z} = \sum_{k \ge 1} (H_{m+k} - H_m) \binom{m+k}k z^k.$$
 
-Node: TAXQBKD1NT · Lean: not yet stated
+Node: TAXQBKD1NT · Lean: `TAOCP.S1_2_9.eq25`
 
 *Explanation.* For $m = 0$ this is eq. (18). The coefficient is a binomial coefficient times a difference of harmonic numbers.
 
@@ -335,7 +335,7 @@ Node: TAXQBKD1NT · Lean: not yet stated
 
 $$\Bigl( \ln \frac1{1-z} \Bigr)^n = z^n + \frac1{n+1} \Bigl[ {n+1 \atop n} \Bigr] z^{n+1} + \cdots = n! \sum_k \Bigl[ {k \atop n} \Bigr] \frac{z^k}{k!}.$$
 
-Node: TAGPCNSJ3Z · Lean: not yet stated
+Node: TAGPCNSJ3Z · Lean: `TAOCP.S1_2_9.eq26`, `TAOCP.S1_2_9.coeff_lnInvOneSub_pow`
 
 *Explanation.* The numbers $[k, n]$ are the Stirling numbers of the first kind, the number of permutations of $k$ objects with $n$ cycles. The theorem is the analogue of eq. (23). The project has them as `TAOCP.stirling1`, with `TAOCP.stirling1_succ_succ`.
 
@@ -347,7 +347,7 @@ Node: TAGPCNSJ3Z · Lean: not yet stated
 
 $$z (z + 1) \cdots (z + n - 1) = \sum_k \Bigl[ {n \atop k} \Bigr] z^k.$$
 
-Node: TAHV8R3EM0 · Lean: not yet stated
+Node: TAHV8R3EM0 · Lean: `TAOCP.S1_2_9.eq27`
 
 *Explanation.* This is a polynomial identity. It says that the Stirling numbers of the first kind are the coefficients of the rising power $z^{\overline n}$. In the project, `TAOCP.risingPow` is the rising power.
 
@@ -359,7 +359,7 @@ Node: TAHV8R3EM0 · Lean: not yet stated
 
 $$\frac{z^n}{(1 - z)(1 - 2z) \cdots (1 - nz)} = \sum_k \Bigl\{ {k \atop n} \Bigr\} z^k.$$
 
-Node: TAYPTWYHRJ · Lean: not yet stated
+Node: TAYPTWYHRJ · Lean: `TAOCP.S1_2_9.eq28`
 
 *Explanation.* Here the ordinary generating function of the numbers $\{k, n\}$ in $k$, with $n$ fixed, is a rational function. It is the version of eq. (23) with $z^k$ in place of $z^k/k!$.
 
@@ -371,7 +371,7 @@ Node: TAYPTWYHRJ · Lean: not yet stated
 
 $$\frac z{e^z - 1} = 1 - \tfrac12 z + \tfrac1{12} z^2 + \cdots = \sum_{k \ge 0} \frac{B_k z^k}{k!}.$$
 
-Node: TA03QCETCT · Lean: not yet stated
+Node: TA03QCETCT · Lean: `TAOCP.S1_2_9.eq29` (partial)
 
 *Explanation.* The series $(e^z - 1)/z = 1 + z/2 + z^2/6 + \cdots$ has constant term $1$, so it has an inverse, and the coefficients of the inverse define $B_k$. The recurrence gives them one by one. The numbers are studied in Section 1.2.11.2. In Mathlib the series is `bernoulliPowerSeries`, with `bernoulliPowerSeries_mul_exp_sub_one`, and the numbers `bernoulli`, with $B_1 = -\frac12$ as in the book.
 
@@ -417,7 +417,7 @@ Node: TA5HXMXEAY · Lean: not yet stated
 
 $$h_m = \sum_{1 \le j_1 \le \cdots \le j_m \le n} x_{j_1} \cdots x_{j_m}.$$
 
-Node: TAN3JGMDYC · Lean: not yet stated
+Node: TAN3JGMDYC · Lean: `TAOCP.S1_2_9.eq33`
 
 *Explanation.* In the sum each monomial of degree $m$ in the $x$'s occurs once. For $m = 0$ the sum has one term, the empty product $1$, so $h_0 = 1$. For $m = 1$ it is $x_1 + \cdots + x_n$. For $m = 2$ and $m = 3$ it is the sum $\sum_{i \le j} x_i x_j$ of eq. 1.2.3(13) and the sum $\sum_{i \le j \le k} x_i x_j x_k$ of exercise 1.2.3-29.
 
@@ -429,7 +429,7 @@ Node: TAN3JGMDYC · Lean: not yet stated
 
 $$S_j = \sum_{k=1}^n x_k^j.$$
 
-Node: TAT8F54AWF · Lean: not yet stated
+Node: TAT8F54AWF · Lean: `TAOCP.S1_2_9.powSum`
 
 *Explanation.* The notation makes the formulas short. In terms of it, $h_2 = \frac12 S_1^2 + \frac12 S_2$ and $h_3 = \frac16 S_1^3 + \frac12 S_1 S_2 + \frac13 S_3$. The aim of the rest of the section is a formula for $h_m$ in terms of $S_1, \ldots, S_m$ which does not depend on $n$.
 
@@ -441,7 +441,7 @@ Node: TAT8F54AWF · Lean: not yet stated
 
 $$G(z) = 1 + h_1 z + h_2 z^2 + \cdots = \sum_{k \ge 0} h_k z^k.$$
 
-Node: TAZJA16JA6 · Lean: not yet stated
+Node: TAZJA16JA6 · Lean: `TAOCP.S1_2_9.hSeries`, `TAOCP.S1_2_9.hh` (partial)
 
 *Explanation.* This is the series of the sequence $h_0, h_1, h_2, \ldots$, with the numbers $x_1, \ldots, x_n$ as parameters. It has constant term $1$, so its logarithm exists.
 
@@ -453,7 +453,7 @@ Node: TAZJA16JA6 · Lean: not yet stated
 
 $$G(z) = \frac1{(1 - x_1 z)(1 - x_2 z) \cdots (1 - x_n z)}.$$
 
-Node: TAZRSZ59NG · Lean: not yet stated
+Node: TAZRSZ59NG · Lean: `TAOCP.S1_2_9.eq36`
 
 *Explanation.* The product form shows that $G$ is $1$ over a polynomial in $z$ of degree at most $n$. By eq. (5) with the change $z \to x_k z$, each factor $1/(1 - x_k z)$ generates the powers of $x_k$, and the product of the $n$ series collects, for each monomial, one term of the sum.
 
@@ -465,7 +465,7 @@ Node: TAZRSZ59NG · Lean: not yet stated
 
 $$\ln G(z) = \ln \frac1{1 - x_1 z} + \cdots + \ln \frac1{1 - x_n z} = \sum_{k \ge 1} \frac{S_k z^k}k.$$
 
-Node: TAWHSX3VCR · Lean: not yet stated
+Node: TAWHSX3VCR · Lean: `TAOCP.S1_2_9.derivative_hSeries` (partial)
 
 *Explanation.* The logarithm turns a product into a sum. Each logarithm is a series by eq. (17), with $x_j z$ in place of $z$. The sum over $j$ of the coefficient $x_j^k/k$ is $S_k / k$. The logarithm is now written with the power sums alone.
 
@@ -489,7 +489,7 @@ Node: TAYSX7K3S7 · Lean: not yet stated
 
 $$h_n = \frac1n (S_1 h_{n-1} + S_2 h_{n-2} + \cdots + S_n h_0).$$
 
-Node: TA27DQ7W0M · Lean: not yet stated
+Node: TA27DQ7W0M · Lean: `TAOCP.S1_2_9.eq39`
 
 *Explanation.* This is a recurrence that computes $h_n$ from the earlier values, and it is cheaper than the sum over the partitions. It also solves the problem in reverse: it gives $S_n$ from the $h$'s, as $S_1 = h_1$, $S_2 = 2h_2 - h_1^2$, $S_3 = 3h_3 - 3h_1 h_2 + h_1^3$ (exercise 1.2.9-11). It is one form of Newton's identities between power sums and symmetric functions.
 
@@ -538,14 +538,28 @@ The order to do them: 1.2.9-4, 9, 1 and 2 first, since each is a direct use of a
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main (commit 6a92ed9) has no declaration for an equation of Section 1.2.9 as such, so each Node line of this chapter says "not yet stated". It has the building blocks in `TAOCP/Notation/GenFun.lean`: `TAOCP.ogf` for eq. (1), `TAOCP.egf` for the exponential generating function, `TAOCP.coeff_ogf` and `TAOCP.coeff_egf` for the coefficients, `TAOCP.coeff_ogf_mul` for the product rule eq. (6), and `TAOCP.egf_one`. It has `TAOCP.stirling1` and `TAOCP.stirling2` with their recurrences `TAOCP.stirling1_succ_succ` and `TAOCP.stirling2_succ_succ`, which are the key steps of eqs. (23), (26), (27) and (28). It has `TAOCP.binom`, `TAOCP.risingPow` and `TAOCP.fallingPow`, and `TAOCP.bernoulli_zero_eq`, `TAOCP.bernoulli_one_eq` and `TAOCP.bernoulli_two_eq`. The Mathlib names below were checked in the source of Mathlib at the commit that taocp-lean pins.
+The Lean code of tamnd/taocp-lean at main has the file `TAOCP/V1/S1_2_9.lean`, in the namespace `TAOCP.S1_2_9`. It states eqs. (1) to (9), (11) to (20), (22) to (29), (33) to (36) and (39), and it has the building blocks in `TAOCP/Notation/GenFun.lean`: `TAOCP.ogf` for eq. (1), `TAOCP.egf` for the exponential generating function, `TAOCP.coeff_ogf` and `TAOCP.coeff_egf` for the coefficients and `TAOCP.coeff_ogf_mul` for the product rule. The Stirling numbers are `TAOCP.stirling1` and `TAOCP.stirling2`. The Node lines name the declarations. Where the Lean statement is weaker, the Node line says "partial".
 
-- Series: `PowerSeries.mk`, `PowerSeries.coeff_mk`, `PowerSeries.coeff_mul`, `PowerSeries.coeff_X_pow_mul'` and `PowerSeries.invUnitsSub_mul_sub` for eqs. (1), (3), (5) and (6).
-- Calculus and exponential: `PowerSeries.derivative`, `PowerSeries.exp`, `PowerSeries.coeff_exp`, `PowerSeries.derivative_exp` and `PowerSeries.exp_mul_exp_eq_exp_add` for eqs. (11), (14) and (22).
-- Bernoulli and harmonic: `bernoulliPowerSeries`, `bernoulliPowerSeries_mul_exp_sub_one`, `bernoulli` and `harmonic` for eqs. (29) and (18).
-- The filter of eq. (13), the logarithm series, Lagrange's theorem and eq. (32) have no counterpart in Mathlib in the form of the book.
+Not yet stated: the generalized binomial series (eq. (21)), the series with $x = e^{zx^t}$ (eq. (30)), the notation $[z^n]G(z)$ (eq. (31)), Cauchy's formula (eq. (32)) and the symmetric functions by power sums (eq. (38)). The declaration `TAOCP.S1_2_9.eq31` states a use of the notation, that $[z^n]\, G(z)/(1-z)$ is the partial sum $a_0 + \cdots + a_n$, and it is not the definition of the notation, so this chapter does not name it for eq. (31).
 
-The fidelity choice for Lean is formal power series over a field of characteristic $0$, so that the identities need no condition of convergence. The analytic items, eqs. (19), (21), (30) as functions and eq. (32), are to be stated apart for complex $z$.
+The fidelity choice of Lean is formal power series, `PowerSeries`, over a ring, or over `ℚ` where the statement needs division, so that the identities need no condition of convergence. The points where Lean differs from the book are these.
+
+- Eq. (4) is stated without division: $G(z)$ is its first $m$ terms plus $z^m$ times the series of $a_{n+m}$. The handbook divides by $z^m$.
+- Eqs. (5), (16), (20) and (28) are stated as a product that equals $1$ or $z^n$, so they have no division. For example, `TAOCP.S1_2_9.eq5` says that the series of ones times $1 - z$ is $1$.
+- Eq. (9) is stated for a finite product, over a `Finset`. The handbook has the infinite product with the condition on the sequences.
+- Eq. (10) has no declaration of its own. The binomial convolution is written inside `TAOCP.S1_2_9.eq11`.
+- Eq. (12) is stated over `ℚ`, and eq. (13) is stated over `ℂ` with $\omega = e^{2\pi i/m}$.
+- Eqs. (14) to (16) and (18) to (26) and (28) are formal series over `ℚ`, and eq. (27) is stated in a commutative ring. Where the analytic form for real $x$ with $|x| < 1$ is also stated, the name ends in `_real`.
+- Eq. (19) is stated for a natural exponent as a formal series (`TAOCP.S1_2_9.eq19`) and for a real exponent as a convergent sum for $|x| < 1$ (`TAOCP.S1_2_9.eq19_real`). The formal series with a real exponent is not stated.
+- Eq. (29) states that the series of $B_k/k!$ times $e^z - 1$ is $z$. The recursion $\sum_k \binom{m+1}{k} B_k = 0$ is not stated here.
+- Eq. (33) is stated with the number $l_i$ of times that each index occurs. Eq. (35) and eq. (36) are in the other order in Lean: `TAOCP.S1_2_9.hSeries` is the product of eq. (36), and `TAOCP.S1_2_9.hh` takes its coefficients. `TAOCP.S1_2_9.eq36` says that the product of $1 - x_i z$ times the series is $1$. For eq. (37) the declaration `TAOCP.S1_2_9.derivative_hSeries` states the derivative of the series, which is eq. (37) after the differentiation.
+- The operation of the change $z \mapsto cz$ is `TAOCP.S1_2_9.opD`. The values of the first symmetric functions are `TAOCP.S1_2_9.hh_zero`, `TAOCP.S1_2_9.hh_one`, `TAOCP.S1_2_9.hh_two` and `TAOCP.S1_2_9.hh_three`.
+
+The Mathlib names that the statements use are these.
+
+- Series: `PowerSeries.mk`, `PowerSeries.coeff`, `PowerSeries.coeff_mul`, `PowerSeries.derivative` and `PowerSeries.exp`.
+- Bernoulli and harmonic numbers: `bernoulli` and `harmonic`, with the power series `bernoulliPowerSeries`.
+- Lagrange's theorem and Cauchy's formula have no counterpart in Mathlib in the form of the book.
 
 ### Notes and history
 
