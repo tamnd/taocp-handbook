@@ -1,0 +1,3 @@
+# Sums and products
+
+Section 1.2.3 of TAOCP gives the notation for sums and products that the rest of the book uses in each analysis. It defines the sum over all integers that satisfy a relation, states four rules for changing a sum (distributing, changing the index, interchanging two sums and splitting the domain), and shows how to derive the sum of a geometric and of an arithmetic progression with these rules and not by induction. It adds the bracket notation of Iverson, the Kronecker delta and the product notation. This chapter of C1 explains each item of the section, proves each rule in full for finite sums, states exactly when the rules hold for infinite sums, and checks the examples by computation.
