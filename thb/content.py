@@ -1,10 +1,19 @@
-"""The content of the handbook: content/<id>-<slug>/<NN-chapter>/ with an intro.md, one file NN-<slug>.md per
-section and an optional problems.md.
+"""The content of the handbook (spec 11.3).
 
-The id of a volume is p0 to p8 for the prerequisites and 00 to 17 for the program. The label of a volume is P0 to
-P8 or 0 to 17. A volume folder has a volume.yaml with number, title, subtitle, level, requires and spine. A section
-file has YAML front matter (title, nodes, sources, reads_with, requires, level, kind, status, drafted_by,
-reviewed_by), and its text starts with a ## heading.
+The id of a volume is p0 to p8 for the prerequisite volumes, c1 to c9 for the companion volumes and x1 to x5 for
+the Solutions volumes. The label of a volume is P0, C1 or X1. A volume folder content/<id>-<slug>/ has a
+volume.yaml with number, title, subtitle, level, requires, and spine (P volumes) or follows (C and X volumes).
+
+- In a P volume, a chapter is a folder NN-<slug>/ with an optional intro.md, one file NN-<slug>.md per section
+  and an optional problems.md. The number of the chapter is NN.
+- In a C volume, a chapter is a section of TAOCP, in a folder s1_2_6-<slug>/. The number of the chapter is the
+  number of the TAOCP section, 1.2.6. The files of the chapter are as in a P volume.
+- In an X volume, a chapter is a section of TAOCP, in a folder s1_2_6/ or s1_2_6-<slug>/. It has one file
+  <n>.md per exercise of the section, for example 42.md, and an optional intro.md.
+
+A section file has YAML front matter (title, follows, nodes, sources, reads_with, requires, level, kind, status,
+drafted_by, reviewed_by), and its text starts with a ## heading. A solution file has the keys ref, node, rating,
+markers, exkind, status, hints and drafted_by, and its title is "Exercise <ref>" when it has no title.
 """
 
 from __future__ import annotations
@@ -17,12 +26,15 @@ from dataclasses import dataclass, field
 import yaml
 
 STATUSES = ("drafted", "checked", "reviewed")
-LEVELS = ("guide", "prereq", "background", "core", "advanced", "research")
-KINDS = ("theorem", "background", "survey")
+LEVELS = ("guide", "prereq", "core", "advanced", "research")
+KINDS = ("prereq", "companion", "solutions", "survey")
+EXKINDS = ("K1", "K2", "K3", "K4", "K5", "K6", "K7", "K8", "K9", "informal")
 
-# The chapters of each volume in the plan of spec 11.1 and 11.2. `requires` keys are checked against it.
-P_CHAPTERS = {"P0": 8, "P1": 13, "P2": 8, "P3": 13, "P4": 9, "P5": 12, "P6": 8, "P7": 11, "P8": 13}
-M_VOLUMES = range(0, 18)
+# The chapters of each P volume in the plan of spec 11.1. `requires` keys are checked against it.
+P_CHAPTERS = {"P0": 6, "P1": 9, "P2": 12, "P3": 11, "P4": 9, "P5": 12, "P6": 11, "P7": 12, "P8": 10}
+C_VOLUMES = range(1, 10)
+X_VOLUMES = range(1, 6)
+SERIES = "pcx"
 
 
 def read(path: str) -> str:
@@ -57,10 +69,13 @@ def as_list(x) -> list[str]:
 
 
 def label_of(vid: str) -> str:
-    """The label of a volume id: p3 is P3, 08 is 8."""
-    if vid[:1] in "pP":
-        return "P" + vid[1:]
-    return str(int(vid))
+    """The label of a volume id: p3 is P3, c1 is C1, x4 is X4."""
+    return vid[:1].upper() + vid[1:]
+
+
+def section_key(num: str) -> tuple[int, ...]:
+    """The sort key of a chapter number: "1.2.10" comes after "1.2.9"."""
+    return tuple(int(x) for x in num.split("."))
 
 
 @dataclass
@@ -76,7 +91,11 @@ class Section:
 
     @property
     def title(self) -> str:
-        return str(self.fm.get("title") or "")
+        if self.fm.get("title"):
+            return str(self.fm["title"])
+        if self.fm.get("ref"):
+            return f"Exercise {self.fm['ref']}"
+        return ""
 
     @property
     def level(self) -> str:
@@ -98,7 +117,7 @@ class Section:
 
 @dataclass
 class Chapter:
-    num: int          # the NN of the folder
+    num: str          # the NN of the folder without its zero ("3"), or the TAOCP section ("1.2.6")
     slug: str
     dir: str
     title: str
@@ -125,8 +144,8 @@ class Chapter:
 
 @dataclass
 class Volume:
-    id: str           # p0 or 00
-    dirname: str      # p0-classical
+    id: str           # p0, c1 or x1
+    dirname: str      # p0-guide
     dir: str
     title: str
     subtitle: str
@@ -136,7 +155,7 @@ class Volume:
 
     @property
     def label(self) -> str:
-        """P0 to P8, or 0 to 17."""
+        """P0 to P8, C1 to C9 or X1 to X5."""
         return label_of(self.id)
 
     @property
@@ -145,22 +164,33 @@ class Volume:
 
     @property
     def index(self) -> int:
-        """P0 to P8 are 0 to 8 and Volumes 0 to 17 are 9 to 26: the place of the volume in the series."""
+        """The place of the volume in the series: P0 to P8 are 0 to 8, C1 to C9 are 10 to 18, X1 to X5 are 21
+        to 25."""
         k, n = self.sort_key
-        return n + 9 * k
+        return n + 10 * k
+
+    @property
+    def series(self) -> str:
+        """p, c or x."""
+        return self.id[:1].lower()
 
     @property
     def prereq(self) -> bool:
-        return self.id[:1] in "pP"
+        return self.series == "p"
+
+    @property
+    def follows_book(self) -> bool:
+        """A C or X volume: its chapters are the sections of TAOCP."""
+        return self.series in "cx"
 
     @property
     def item_prefix(self) -> str:
-        """The start of the number of an item: Theorem P5.7.2 in P5, Theorem 8.3.4 in Volume 8."""
+        """The start of the number of an item: Theorem P5.7.2 in P5, Theorem C1.1.2.6.3 in C1."""
         return self.label + "."
 
     @property
     def sort_key(self) -> tuple[int, int]:
-        return (0 if self.prereq else 1, int(self.id[1:] if self.prereq else self.id))
+        return (SERIES.index(self.series), int(self.id[1:]))
 
     @property
     def slug(self) -> str:
@@ -177,6 +207,11 @@ class Volume:
     @property
     def spine(self) -> list[str]:
         return as_list(self.meta.get("spine"))
+
+    @property
+    def follows(self) -> str:
+        """The volume of TAOCP, with its edition and printing, that a C or X volume follows."""
+        return str(self.meta.get("follows") or "")
 
     @property
     def squares(self) -> list[float]:
@@ -196,7 +231,37 @@ def _intro(path: str) -> tuple[str, str]:
     return "", body.strip("\n")
 
 
-_VDIR = re.compile(r"^(p[0-9]|[0-9][0-9])-")
+_VDIR = re.compile(r"^(p[0-8]|c[1-9]|x[1-5])-")
+_PDIR = re.compile(r"^([0-9][0-9])-(.+)$")
+_SDIR = re.compile(r"^s([0-9]+(?:_[0-9]+)*)(?:-(.+))?$")
+_EXFILE = re.compile(r"^([0-9]+)\.md$")
+
+
+def chapter_dirs(vol: "Volume") -> list[tuple[str, str, str]]:
+    """The chapter folders of a volume, in order: (number, slug, path)."""
+    out = []
+    for cdir in glob.glob(os.path.join(vol.dir, "*")):
+        if not os.path.isdir(cdir):
+            continue
+        base = os.path.basename(cdir)
+        if vol.follows_book:
+            m = _SDIR.match(base)
+            if m:
+                out.append((m.group(1).replace("_", "."), m.group(2) or "", cdir))
+        else:
+            m = _PDIR.match(base)
+            if m:
+                out.append((str(int(m.group(1))), m.group(2), cdir))
+    return sorted(out, key=lambda t: section_key(t[0]))
+
+
+def section_files(vol: "Volume", cdir: str) -> list[str]:
+    """The section files of a chapter: NN-<slug>.md, or <n>.md in an X volume, in order."""
+    if vol.series == "x":
+        found = [(int(m.group(1)), p) for p in glob.glob(os.path.join(cdir, "*.md"))
+                 if (m := _EXFILE.match(os.path.basename(p)))]
+        return [p for _, p in sorted(found)]
+    return sorted(glob.glob(os.path.join(cdir, "[0-9][0-9]-*.md")))
 
 
 def load_volume(d: str) -> Volume:
@@ -207,13 +272,10 @@ def load_volume(d: str) -> Volume:
     _, vintro = _intro(os.path.join(d, "intro.md"))
     slug = base.split("-", 1)[1] if "-" in base else base
     vol = Volume(vid, base, d, str(v.get("title") or slug.title()), str(v.get("subtitle") or ""), vintro, v)
-    for cdir in sorted(glob.glob(os.path.join(d, "[0-9][0-9]-*"))):
-        if not os.path.isdir(cdir):
-            continue
-        cbase = os.path.basename(cdir)
+    for num, cslug, cdir in chapter_dirs(vol):
         title, intro = _intro(os.path.join(cdir, "intro.md"))
         secs = []
-        for sp in sorted(glob.glob(os.path.join(cdir, "[0-9][0-9]-*.md"))):
+        for sp in section_files(vol, cdir):
             fm, body = front(read(sp))
             secs.append(Section(sp, fm, body, vol.level))
         pp = os.path.join(cdir, "problems.md")
@@ -221,8 +283,8 @@ def load_volume(d: str) -> Volume:
         if not secs and not intro and not title:   # a chapter of the plan with nothing written yet
             continue
         if not title:
-            title = cbase[3:].replace("-", " ").capitalize()
-        vol.chapters.append(Chapter(int(cbase[:2]), cbase[3:], cdir, title, intro, secs, problems))
+            title = cslug.replace("-", " ").capitalize() if cslug else f"Section {num}"
+        vol.chapters.append(Chapter(num, cslug, cdir, title, intro, secs, problems))
     return vol
 
 

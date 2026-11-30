@@ -46,6 +46,10 @@ Each solution gives the task in the words of the handbook, one to three hints, a
 
 The handbook started on 2026-11-30. No volume is written yet. The plan and the order of writing are in spec 11 of [tamnd/taocp](https://github.com/tamnd/taocp). The work follows the milestones of tamnd/taocp. Only a chapter with the status `reviewed` goes into a numbered release, and each draft chapter has a Draft mark.
 
+## Writing a section
+
+The writer's guide `docs/guide.md` tells how to write a section of each kind, the parts and their order, the rule of own words, the writing rules and how to check a change.
+
 ## The build
 
 The builder `thb` is written in Python. It reads `content/`, numbers the items, checks them against the map of [tamnd/taocp](https://github.com/tamnd/taocp), fills in the Lean status from [tamnd/taocp-lean](https://github.com/tamnd/taocp-lean), and writes the books. The file `EDITION` pins the commits of the two repositories.

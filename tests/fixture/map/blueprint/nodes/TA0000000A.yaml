@@ -1,6 +1,6 @@
 tag: TA0000000A
 kind: theorem
-title: Castelnuovo's contraction theorem
+title: The algorithm of Euclid stops with the greatest common divisor
 lean:
-  statement: TAOCP.Castelnuovo
-  proof: TAOCP.castelnuovo
+  statement: TAOCP.Euclid
+  proof: TAOCP.euclid

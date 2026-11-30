@@ -9,6 +9,6 @@ reviewed_by: []
 ---
 ## The only section
 
-**Lemma.** A smooth curve of genus 0 over an algebraically closed field is isomorphic to $\mathbb{P}^1$.
+**Lemma.** Every integer greater than $1$ has a prime divisor.
 
 Node: TA0000000C

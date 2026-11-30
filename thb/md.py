@@ -1,8 +1,8 @@
 """The conversion of the Markdown of a chapter into the Markdown of a volume.
 
 Each ## heading of a chapter gets a number (2.3). Each bold statement head gets the number of its volume, its
-chapter and its place in the chapter (spec 11.3): in P5, **Theorem (Moh).** becomes Theorem P5.7.2 (Moh) when it
-is item 2 of chapter 7; in Volume 8 it becomes Theorem 8.3.4. A line `Node: TA... · Lean: `Name`` under a
+chapter and its place in the chapter (spec 11.3): in P5, **Theorem (Name).** becomes Theorem P5.7.2 (Name) when
+it is item 2 of chapter 7; in C1 it becomes Theorem C1.1.2.6.3 when it is item 3 of the chapter on Section 1.2.6. A line `Node: TA... · Lean: `Name`` under a
 statement gets a link to the node on the site, the Lean status of the node and its literature state:
 "· status: proved · literature: theorem". The writer never types the last two; if they are there, the builder
 replaces them. A link to a path of the site (/node/TA.../) becomes a link to https://taocp.tamnd.com.
@@ -15,12 +15,13 @@ import re
 from .content import anchor
 from .map import SITE, Map, node_url
 
-KINDS = "Definition|Theorem|Proposition|Lemma|Corollary|Example|Counterexample|Remark|Conjecture|Hypothesis"
+KINDS = ("Definition|Theorem|Proposition|Lemma|Corollary|Algorithm|Program|Example|Counterexample|Remark|Conjecture|"
+         "Hypothesis")
 
 _FENCE = re.compile(r"^(`{3,}|~{3,})")
 _MATH = re.compile(r"\$\$.*?\$\$|(?<![\\$])\$[^$\n]+\$", re.S)
 _LINK = re.compile(r"(?<!!)\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)\s]+)\)")
-_STMT = re.compile(r"^\*\*(" + KINDS + r")((?: [a-z]+)?)(?: P?[0-9]+(?:\.[0-9]+)*)?((?: \((?:[^()]|\([^()]*\))*\))?)\.\*\*")
+_STMT = re.compile(r"^\*\*(" + KINDS + r")((?: [a-z]+)?)(?: [PCX]?[0-9]+(?:\.[0-9]+)*)?((?: \((?:[^()]|\([^()]*\))*\))?)\.\*\*")
 # Node: TA0000000A · Lean: `TAOCP.foo` · status: proved · literature: theorem
 NODE = re.compile(r"^Node:\s*(\S+?)(?:\s*·\s*(.*?))?(?:\s*\(status: [a-z-]+\))?\s*$")
 _FILLED = re.compile(r"\s*·?\s*\b(?:status|literature):\s*[a-z-]+")
@@ -72,11 +73,13 @@ class Converter:
             parts.append(f"literature: {lit}")
         return f"[{' · '.join(parts)}]{{.node latex-cmd=\"hblean\"}}"
 
-    def page(self, md: str, *, shift: int, prefix: str, numbering: str | None = None, items: str = "") -> str:
+    def page(self, md: str, *, shift: int, prefix: str, numbering: str | None = None, items: str = "",
+             head_nums: list[str] | None = None) -> str:
         """Convert a page. `shift` moves every heading down (## becomes ### for shift 1). Headings get the
         identifier `prefix-<anchor>`. With `numbering` ("3"), each ## heading gets a number 3.1, 3.2, and each
         bold statement head the number `items` + chapter + its place in the chapter: with items "P0.",
-        Definition P0.3.5 is item 5 of chapter 3."""
+        Definition P0.3.5 is item 5 of chapter 3. With `head_nums`, the ## headings get these numbers in place
+        of 3.1, 3.2: a Solutions volume numbers each exercise as the book does, 1.2.6-42."""
         out, fence = [], None
         sec = stmt = 0
         for ln in md.split("\n"):
@@ -98,7 +101,8 @@ class Converter:
                 head = "#" * min(6, level + shift)
                 if numbering and level == 2:
                     sec += 1
-                    out.append(f"{head} {self.inline(title)} {{#{lab} num=\"{numbering}.{sec}\"}}")
+                    num = head_nums[sec - 1] if head_nums and sec <= len(head_nums) else f"{numbering}.{sec}"
+                    out.append(f"{head} {self.inline(title)} {{#{lab} num=\"{num}\"}}")
                 else:
                     out.append(f"{head} {self.inline(title)} {{#{lab}}}")
                 continue

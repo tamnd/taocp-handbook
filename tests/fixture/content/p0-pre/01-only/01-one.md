@@ -1,9 +1,9 @@
 ---
 title: One
 nodes: []
-sources: [Har77]
+sources: [Knu97]
 level: prereq
-kind: background
+kind: prereq
 status: drafted
 drafted_by: writer
 reviewed_by: []
@@ -12,21 +12,21 @@ reviewed_by: []
 
 ### Statement
 
-**Definition.** An affine variety is the zero set of a prime ideal of $k[x_1, \dots, x_n]$.
+**Definition.** A sum $\sum_{k=1}^n a_k$ adds the terms $a_1$ to $a_n$.
 
-Lean: not in Lean.
+Lean: `Finset.sum`.
 
-**Proposition.** A point is an affine variety.
+**Proposition.** The sum of the first $n$ odd numbers is $n^2$.
 
 Lean: not in Lean.
 
 ### Examples
 
-The origin of $\mathbb{A}^2$.
+The sum $1 + 3 + 5$ is $9$.
 
 ### Exercises
 
-1. (A) Show that a line is an affine variety.
+1. [10] Compute the sum of the first four odd numbers.
 
 ### Lean
 

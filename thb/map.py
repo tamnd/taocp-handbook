@@ -40,7 +40,8 @@ from .content import read
 SITE = "https://taocp.tamnd.com"
 
 LITERATURE = ("theorem", "claimed", "conjecture", "refuted")
-_KIND_LITERATURE = {"conjecture": "conjecture", "claim": "claimed", "theorem": "theorem", "lemma": "theorem",
+_KIND_LITERATURE = {"conjecture": "conjecture", "open": "conjecture", "claim": "claimed", "theorem": "theorem",
+                     "lemma": "theorem",
                      "reduction": "theorem", "example": "theorem", "counterexample": "theorem"}
 
 
@@ -169,7 +170,7 @@ class Map:
             prec = self.records[n.proof]
             if not (isinstance(prec, dict) and prec.get("sorry")):
                 return "proved-mod" if n.hypotheses else "proved"
-        if n.kind == "conjecture":
+        if n.kind in ("conjecture", "open"):
             return "open"
         return "claimed" if n.kind == "claim" else "stated"
 

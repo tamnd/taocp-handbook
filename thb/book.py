@@ -49,14 +49,18 @@ class Book:
 
     def _chapter(self, v: Volume, ch: Chapter, conv: Converter) -> str:
         n = str(ch.num)
-        prefix = f"v{v.id}-c{ch.num}"
+        prefix = f"v{v.id}-c{n.replace('.', '-')}"
         out = [f"# {conv.inline(ch.title)} {{#{prefix} num=\"{n}\"}}\n"]
         if ch.draft:
             out.append(draft_mark(ch.status))
         if ch.intro.strip():
             out.append(conv.page(ch.intro, shift=0, prefix=prefix))
         if ch.sections:
-            out.append(conv.page(ch.text, shift=0, prefix=prefix, numbering=n, items=v.item_prefix))
+            heads = None
+            if v.series == "x":   # each exercise keeps the number of the book: 1.2.6-42
+                heads = [f"{n}-{os.path.basename(s.path)[:-3]}" for s in ch.sections]
+            out.append(conv.page(ch.text, shift=0, prefix=prefix, numbering=n, items=v.item_prefix,
+                                 head_nums=heads))
         if ch.problems.strip():
             out.append(conv.page(ch.problems, shift=0, prefix=f"{prefix}-problems"))
         refs = self._references(ch)

@@ -1,0 +1,6 @@
+number: C1
+title: Test
+subtitle: A small companion volume for the tests
+level: core
+requires: [P0.2, P5.12]
+follows: "Volume 1, third edition, the printing of the tests"
