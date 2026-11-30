@@ -4,6 +4,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Added
+
+- The draft of P0, the Guide: six chapters on TAOCP and its three series, the exercises and their ratings, the handbook and its numbers, Lean for readers with the `#print axioms` output of Lean v4.36.0, the map and the site with the nodes, statuses and edges of the map at EDITION, and the tables of black boxes and errata. The `books/` records of the works that P0 cites.
+
 ### Fixed
 
 - Node lines and the list `nodes` of the front matter use the forms of reference of the map of tamnd/taocp: `Algorithm 1.2.1E`, `Theorem 1.2.4F`, `1.2.1-(5)` and `1.2.1-4`. `thb check` reports the old forms, such as `1.2.1-algE` and `1.2.1-eq5`, as a fault and names the form of the map and the tag. Sections 1.1 and 1.2.1 name their nodes by the tags of the map, and EDITION pins tamnd/taocp at 4b8e3d4, which has the nodes of Section 1.1.

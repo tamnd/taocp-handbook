@@ -1,0 +1,135 @@
+---
+title: From the book to a Lean statement
+sources: [Knu97, ADKU24]
+requires: []
+level: guide
+status: drafted
+drafted_by: writer@claude-opus-5-5
+reviewed_by: []
+---
+## From the book to a Lean statement
+
+Each item of TAOCP that claims something gets a Lean statement. The statement has a name that comes from the number of the item in the book, so you can find it from the number alone. This section gives the naming rules and three worked examples.
+
+### The names
+
+The Lean files of the project are in the repository `tamnd/taocp-lean`, under the root `TAOCP` (spec 06.8). The names follow the numbers of the book:
+
+| Item in the book | Lean name |
+|---|---|
+| Section 1.2.6 | the namespace `TAOCP.S1_2_6` |
+| equation (21) of Section 1.2.6 | `TAOCP.S1_2_6.eq21` |
+| Theorem A of Section 5.1.4 | `TAOCP.S5_1_4.theoremA` |
+| Algorithm E of Section 1.1 | `TAOCP.S1_1.algorithmE` |
+| Program M of Section 1.3.2 | `TAOCP.S1_3_2.programM` |
+| exercise 42 of Section 1.2.6 | the namespace `TAOCP.S1_2_6.Ex42` |
+| part (a) of that exercise | `TAOCP.S1_2_6.Ex42.a` |
+
+A section number such as 1.2.6 becomes `S1_2_6` in a name, because a dot in a Lean name has another meaning.
+
+The problem and its solution are in two files. The file `TAOCP/Problems/S1_2_6/Ex42.lean` has the docstring, the `answer` (when there is one) and the `statement`. The file `TAOCP/Solutions/S1_2_6/Ex42.lean` has the proof, `theorem solved : statement`. So you can read a problem without seeing its proof, and the statement is fixed before anybody writes a proof.
+
+The docstring gives the exercise in the project's own words, with its number and its rating. It never copies the sentence of the book.
+
+The functions of Knuth's notation that Mathlib does not have are in `TAOCP/Notation`. The most common ones are these:
+
+| Lean | Knuth's notation | Book |
+|---|---|---|
+| `TAOCP.kmod x y` | $x \bmod y$ for real $x$ and $y$ | 1.2.4 |
+| `TAOCP.binom r k` | $\binom{r}{k}$ for any $r$ and integer $k$ | 1.2.6 |
+| `TAOCP.iverson P` | $[P]$, which is 1 when $P$ is true and 0 otherwise | 1.2.3 |
+| `TAOCP.harmonicPow r n` | $H_n^{(r)}$ | 1.2.7 |
+| `TAOCP.fibInt n` | $F_n$ for integer $n$ | 1.2.8 |
+| `TAOCP.stirling1 n k`, `TAOCP.stirling2 n k` | the Stirling numbers | 1.2.6 |
+| `TAOCP.eulerian n k` | the Eulerian numbers | 5.1.3 |
+
+**Example.** Mathlib's `Nat.choose n k` takes two natural numbers. For $n = 5$ and $k = 7$ it gives 0, as the book does. But Knuth also writes $\binom{-1}{3}$ and $\binom{1/2}{2}$. These need `TAOCP.binom`. The value of `TAOCP.binom (-1 : ℚ) 3` is $(-1)(-2)(-3)/3! = -1$. The value of `TAOCP.binom (1/2 : ℚ) 2` is $\frac12 \cdot (-\frac12)/2 = -\frac18$.
+
+**Example.** For a negative lower index, `TAOCP.binom r k` is 0, whatever $r$ is. The lemma `TAOCP.binom_of_neg` says this. The bridge lemma `TAOCP.binom_natCast` says that `TAOCP.binom` and `Nat.choose` agree on natural numbers.
+
+### First worked example: an identity of Section 1.2.6
+
+Equation 1.2.6(21) is Vandermonde's convolution. In the book it holds for all real $r$ and $s$ and every integer $n$. The spec sketches its statement like this (spec 06.10):
+
+```lean
+/-- Vandermonde's convolution, 1.2.6-(21), for real upper indices. -/
+theorem TAOCP.S1_2_6.eq21 (r s : ℝ) (n : ℤ) :
+    ∑ᶠ k : ℤ, binom r k * binom s (n - k) = binom (r + s) n
+```
+
+Read it part by part.
+
+1. `(r s : ℝ)`: the upper indices are real numbers, not only natural numbers. A statement over `ℕ` would be weaker than the book. A fidelity check (F1, Section 5.4) looks for this kind of weakening.
+2. `(n : ℤ)`: the lower index is any integer. For $n < 0$, both sides are 0.
+3. `∑ᶠ k : ℤ`: a sum over all integers $k$. This is Mathlib's `finsum`. It is the sum of the terms that are not zero, when there are only finitely many of them. Here the term is 0 when $k < 0$ (the first factor) and when $k > n$ (the second factor). So only $k$ from 0 to $n$ count. This matches Knuth's convention that a sum over $k$ with no range is over all integers.
+
+Mathlib proves the special case for natural numbers as `Nat.add_choose_eq`. The general statement is a separate theorem of the project, and a bridge lemma links the two.
+
+**Example.** Take $r = \frac12$, $s = 3$ and $n = 2$. The left side is $\binom{1/2}{0}\binom{3}{2} + \binom{1/2}{1}\binom{3}{1} + \binom{1/2}{2}\binom{3}{0} = 3 + \frac32 - \frac18 = \frac{35}{8}$. The right side is $\binom{7/2}{2} = \frac{(7/2)(5/2)}{2} = \frac{35}{8}$.
+
+**Example.** Take $r = 2$, $s = 3$ and $n = -1$. Every term of the left side has a factor $\binom{2}{k}$ with $k < 0$ or a factor $\binom{3}{-1-k}$ with $-1-k < 0$. So the left side is 0. The right side is $\binom{5}{-1} = 0$.
+
+### Second worked example: Algorithm 1.1E
+
+Algorithm 1.1E is Euclid's algorithm. The file `TAOCP/V1/S1_1.lean` gives it in the step format of the book. A state is a step label and a store with the variables $m$, $n$ and $r$:
+
+```lean
+inductive LabelE | E1 | E2 | E3 | done
+
+structure StoreE where
+  m : ℕ
+  n : ℕ
+  r : ℕ
+
+def stepE : LabelE × StoreE → LabelE × StoreE
+  | (.E1, s) => (.E2, { s with r := s.m % s.n })
+  | (.E2, s) => if s.r = 0 then (.done, s) else (.E3, s)
+  | (.E3, s) => (.E1, { s with m := s.n, n := s.r })
+  | (.done, s) => (.done, s)
+```
+
+Each line of `stepE` is one step of the book. The label `done` marks the end. The function `startE m n` gives the first state, at label E1 with $r = 0$. The notation `stepE^[k]` means `stepE` applied $k$ times.
+
+The correctness of the algorithm is the proposition `TAOCP.S1_1.correct`:
+
+```lean
+def correct : Prop :=
+  ∀ m n : ℕ, 0 < m → 0 < n → ∀ k : ℕ,
+    (stepE^[k] (startE m n)).1 = .done →
+      (stepE^[k] (startE m n)).2.n = Nat.gcd m n
+```
+
+Read it: for all positive $m$ and $n$ and every number of steps $k$, if the state after $k$ steps is at `done`, then the variable $n$ of that state is $\gcd(m, n)$. The termination is a separate proposition, `TAOCP.S1_1.terminates`. It says that from each input the computation reaches `done`. At the time of writing, both are stated and neither is proved yet. That is why they are `def ... : Prop` and not `theorem`.
+
+**Example.** Start with $m = 255$ and $n = 105$. The steps are E1 ($r = 45$), E2, E3 ($m = 105$, $n = 45$), E1 ($r = 15$), E2, E3 ($m = 45$, $n = 15$), E1 ($r = 0$), E2. After 8 steps the state is at `done` with store $m = 45$, $n = 15$, $r = 0$. And $\gcd(255, 105) = 15$.
+
+**Example.** The statement asks for $0 < m$ and $0 < n$, as the book does. Without $0 < n$, step E1 would compute $m \bmod 0$. In Lean `m % 0 = m`, so the step does not fail. But the book does not define the algorithm for that input, and the statement must not claim anything about it.
+
+### Third worked example: a problem file
+
+Here is a problem file of the K3 kind, which asks for a value. It is an illustration for this guide, not a node of the map.
+
+```lean
+import TAOCP.Notation
+
+/-!
+# Illustration (K3)
+Find a closed form for the sum of `k * C(n, k)` over `k` from 0 to `n`.
+-/
+namespace TAOCP.Demo.SumKChoose
+
+/-- The closed form `n 2^(n-1)`, written as `n 2^n / 2` to avoid
+truncated subtraction. -/
+def answer (n : ℕ) : ℚ := n * 2 ^ n / 2
+
+def statement : Prop :=
+  ∀ n : ℕ, (∑ k ∈ Finset.range (n + 1), (k : ℚ) * n.choose k) = answer n
+
+end TAOCP.Demo.SumKChoose
+```
+
+The file has no proof. The proof goes to `TAOCP/Solutions/...` as `theorem solved : statement`. Note three details. The sum is over `range (n + 1)`, so $k$ goes from 0 to $n$. The terms are cast to `ℚ`, so no subtraction is truncated. And the answer is written as $n2^n/2$ in `ℚ`, which is $n2^{n-1}$ for $n \ge 1$ and 0 for $n = 0$.
+
+**Example.** For $n = 3$, the sum is $0 + 3 + 6 + 3 = 12$, and `answer 3` is $3 \cdot 8 / 2 = 12$.
+
+**Example.** If `answer` were written as `n * 2 ^ (n - 1)` over `ℕ`, then `answer 0` would be $0 \cdot 2^0 = 0$, which is also right. But a reader must check this by hand. The form over `ℚ` needs no check. This is the kind of detail that the fidelity battery examines (Section 5.4).

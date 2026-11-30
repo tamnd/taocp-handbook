@@ -1,0 +1,6 @@
+number: P0
+title: Guide
+subtitle: How to read TAOCP, the handbook and Lean
+level: guide
+requires: []
+spine: ["Knuth, the prefaces and the notes on the exercises of each volume of TAOCP (Knu97)", "Avigad, de Moura, Kong and Ullrich, Theorem Proving in Lean 4 (ADKU24)", "Avigad and Massot, Mathematics in Lean (AvMa24)"]
