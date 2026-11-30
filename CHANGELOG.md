@@ -10,6 +10,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C1: the draft of Section 1.2.2, numbers, powers and logarithms.
 - C1: the draft of Section 1.2.10, the analysis of an algorithm: Algorithm M and its step counts, the probabilities of the count $A$ and their generating function, the mean and the variance by derivatives at 1, the sum rule of Theorem 1.2.10A, the binomial and the uniform distributions, the cumulants and the two tail bounds, with complete proofs.
 - C1: the draft of Section 1.2.7, harmonic numbers: the asymptotic series of $H_n$, the zeta values at even arguments with a proof by Fourier series, the sums with $H_k$ and Theorem 1.2.7A, with complete proofs and the table of the 25 exercises.
+- C1: the draft of Section 1.2.8, Fibonacci numbers: Cassini, the matrix form, Lucas gcd theorem 1.2.8A, the generating function, Binet formula and the convolution sum, with complete proofs and the table of the 42 exercises.
 
 ## v0.0.2 - 2026-12-01
 
