@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Harmonic numbers and sums that contain them
 
@@ -21,7 +21,7 @@ Section 1.2.7 of TAOCP names one sum, the harmonic number $H_n = 1 + \frac12 + \
 
 **The sum grows like a logarithm.** Each new term of $H_n$ is smaller than the one before, so it is easy to believe that the sum levels off. It does not. The terms from $1/(2^m + 1)$ to $1/2^{m+1}$ are $2^m$ numbers, and each is at least $1/2^{m+1}$, so the block adds at least $\frac12$. The sum grows by $\frac12$ each time the index doubles. This is the behavior of a logarithm. The exact statement is eq. 1.2.7(3): $H_n$ is $\ln n$ plus a constant $\gamma$ plus a small correction that has an inverse power of $n$ in each term.
 
-**Raising the exponent makes the sum converge.** If each term is $1/k^r$ with $r > 1$, then the sum stays below a fixed bound. The comparison with an integral shows this: the sum is less than $r/(r-1)$. The limit is the zeta function. At even $r$ the limit is a rational multiple of $\pi^r$, and the multiple comes from a Bernoulli number. The C1 chapter proves this with the Fourier series of the Bernoulli polynomials, which is a different route from the one of the book.
+**Raising the exponent makes the sum converge.** If each term is $1/k^r$ with $r > 1$, then the sum stays below a fixed bound. The comparison with an integral shows this: the sum is less than $r/(r-1)$. The limit is the zeta function. At even $r$ the limit is a rational multiple of $\pi^r$, and the multiple comes from a Bernoulli number. The book quotes these values without proof. The C1 chapter proves them with the Fourier series of the Bernoulli polynomials.
 
 **A sum with $H_k$ as a factor is done in two ways.** One way is to write $H_k$ as a sum, and to exchange the order of the two sums. This gives $\sum_{k \le n} H_k = (n+1)H_n - n$. The other way is summation by parts, the discrete form of integration by parts. It works when one factor of the term has a simple sum and the other has a simple difference. For $\binom km H_k$, the sum of $\binom km$ is a binomial coefficient, and the difference of $H_k$ is $1/(k+1)$. The result is eq. 1.2.7(9).
 
@@ -77,7 +77,7 @@ $$H_{2^{m+1}} - H_{2^m} = \sum_{j = 2^m + 1}^{2^{m+1}} \frac1j.$$
 
 This sum has $2^{m+1} - 2^m = 2^m$ terms. Each term has $j \le 2^{m+1}$, so $1/j \ge 1/2^{m+1}$. Hence the sum is at least $2^m / 2^{m+1} = \frac12$. So $H_{2^{m+1}} \ge H_{2^m} + \frac12 \ge 1 + (m+1)/2$. This is the claim for $m + 1$.
 
-For the second part, let $N$ be real. Choose an integer $m \ge 2N$. Then $H_{2^m} \ge 1 + m/2 > N$. $\square$
+For the second part, let $N$ be real. Choose an integer $m \ge 0$ with $m \ge 2N$. Then $H_{2^m} \ge 1 + m/2 > N$. $\square$
 
 **Theorem C1.1.2.7.3 (the asymptotic series of $H_n$, TAOCP eq. 1.2.7(3)).** Let $\gamma = \lim_{n \to \infty} (H_n - \ln n) = 0.5772156649\ldots$ be Euler's constant. For each integer $n \ge 1$,
 
@@ -91,7 +91,7 @@ Node: TA3ZGC66Y9 · Lean: not yet stated
 
 $$\ln 10 + \gamma + \frac1{20} - \frac1{1200} + \frac1{1200000} = 2.928968257\,89\ldots$$
 
-The exact value is $H_{10} = 2.928968253\,97\ldots$. The difference is $\epsilon = 3.9273 \times 10^{-9}$, and the bound is $1/(252 \cdot 10^6) = 3.9683 \times 10^{-9}$. So $0 < \epsilon < 1/(252 n^6)$ holds, and the bound is sharp to $1\%$. For $n = 100$, $H_{100} = 5.187377517\,64\ldots$, $\epsilon = 3.96784 \times 10^{-15}$ and the bound is $3.96825 \times 10^{-15}$. For $n = 1$ the series gives $1.0022157 - \epsilon$ with $\epsilon = 0.0022157 < 1/252 = 0.0039683$, so the theorem is true even for $n = 1$.
+The exact value is $H_{10} = 2.928968253\,96\ldots$. The difference is $\epsilon = 3.9273 \times 10^{-9}$, and the bound is $1/(252 \cdot 10^6) = 3.9683 \times 10^{-9}$. So $0 < \epsilon < 1/(252 n^6)$ holds, and the bound is sharp to $1\%$. For $n = 100$, $H_{100} = 5.187377517\,64\ldots$, $\epsilon = 3.96784 \times 10^{-15}$ and the bound is $3.96825 \times 10^{-15}$. For $n = 1$ the series gives $1.0022157 - \epsilon$ with $\epsilon = 0.0022157 < 1/252 = 0.0039683$, so the theorem is true even for $n = 1$.
 
 *Proof.* First, the constant exists. Let $a_n = H_n - \ln n$. Then
 
@@ -111,9 +111,9 @@ With $B_2 = \frac16$, $B_4 = -\frac1{30}$ and $B_6 = \frac1{42}$, the three term
 
 $$H_n = \ln n + C + \frac1{2n} - \frac1{12n^2} + \frac1{120n^4} - \frac1{252n^6} - R_6(n, \infty).$$
 
-Since $R_6(n, \infty) \to 0$, $C = \lim (H_n - \ln n) = \gamma$. So the theorem holds with $\epsilon = \frac1{252n^6} + R_6(n, \infty)$. The remainder lemma of Section 1.2.11.2 (eq. 1.2.11.2(13)) applies, since $f^{(6)}$ and $f^{(8)}$ have the same sign on $[n, \infty)$. It says that the remainder has the sign of the first term left out and is smaller than this term in absolute value. The first term left out is $-B_8/(8 n^8) = +1/(240 n^8)$ in the series for $H_n$. So $0 < -R_6(n, \infty) < 1/(240 n^8)$, which gives $0 < \epsilon < 1/(252 n^6)$ for each $n$ with $1/(240 n^8) \le 1/(252 n^6)$, that is for $n \ge 2$. For $n = 1$ the check is by arithmetic: $\gamma + \frac12 - \frac1{12} + \frac1{120} - H_1 = 0.5772157 + 0.5 - 0.0833333 + 0.0083333 - 1 = 0.0022157$, which lies between $0$ and $1/252 = 0.0039683$. $\square$
+Since $R_6(n, \infty) \to 0$, $C = \lim (H_n - \ln n) = \gamma$. So the theorem holds with $\epsilon = \frac1{252n^6} + R_6(n, \infty)$. The remainder lemma of Section 1.2.11.2 (eq. 1.2.11.2(13)) applies with $m = 6$. Its condition is that $f^{(8)}$ and $f^{(10)}$ have the same sign, and $f^{(8)}(x) = 8!/x^9$ and $f^{(10)}(x) = 10!/x^{11}$ are both positive on $[n, \infty)$. It says that the remainder has the sign of the first term left out and is smaller than this term in absolute value. The first term left out is $-B_8/(8 n^8) = +1/(240 n^8)$ in the series for $H_n$. So $0 < -R_6(n, \infty) < 1/(240 n^8)$, which gives $0 < \epsilon < 1/(252 n^6)$ for each $n$ with $1/(240 n^8) \le 1/(252 n^6)$, that is for $n \ge 2$. For $n = 1$ the check is by arithmetic: $\gamma + \frac12 - \frac1{12} + \frac1{120} - H_1 = 0.5772157 + 0.5 - 0.0833333 + 0.0083333 - 1 = 0.0022157$, which lies between $0$ and $1/252 = 0.0039683$. $\square$
 
-The error at $n = 10$ is a test of this proof. The series for $\epsilon$ is $\frac1{252n^6} - \frac1{240n^8} + \frac1{132n^{10}} - \cdots$, which at $n = 10$ is $3.9683 \times 10^{-9} - 0.0417 \times 10^{-9} + 0.0008 \times 10^{-9} = 3.9274 \times 10^{-9}$. The true error is $3.9273 \times 10^{-9}$.
+The error at $n = 10$ is a test of this proof. The series for $\epsilon$ is $\frac1{252n^6} - \frac1{240n^8} + \frac1{132n^{10}} - \cdots$, which at $n = 10$ is $3.96825 \times 10^{-9} - 0.04167 \times 10^{-9} + 0.00076 \times 10^{-9} = 3.92734 \times 10^{-9}$. The true error is $3.92732 \times 10^{-9}$.
 
 **Definition C1.1.2.7.4 (the harmonic numbers of order $r$, TAOCP eq. 1.2.7(4)).** For $r > 0$ and $n \ge 0$,
 
@@ -121,7 +121,7 @@ $$H_n^{(r)} = \sum_{k=1}^{n} \frac1{k^r} = 1 + \frac1{2^r} + \cdots + \frac1{n^r
 
 Node: TAAAPCGY2W · Lean: not yet stated
 
-*Explanation.* The number $H_n^{(1)}$ is $H_n$. The new numbers change the exponent of the denominator. They come up in the analysis of sorting and hashing, and in the evaluation of sums like $\sum H_k/k$ (eq. in exercise 1.2.7-14). The statement of the section is that these numbers are bounded when $r > 1$. The theorem below proves this and gives a bound. The project has `TAOCP.harmonicPow r n` for natural $r$. The book also uses real $r$, and a definition for these has not been made yet.
+*Explanation.* The number $H_n^{(1)}$ is $H_n$. The new numbers change the exponent of the denominator. They come up in the analysis of sorting and hashing, and in the evaluation of sums like $\sum H_k/k$ (exercise 1.2.7-14). The statement of the section is that these numbers are bounded when $r > 1$. The theorem below proves this and gives a bound. The project has `TAOCP.harmonicPow r n` for natural $r$. The book also uses real $r$, and a definition for these has not been made yet.
 
 *Example.* With $r = 2$: $H_1^{(2)} = 1$, $H_2^{(2)} = \frac54$, $H_3^{(2)} = \frac{49}{36} \approx 1.3611$, $H_4^{(2)} = \frac{205}{144} \approx 1.4236$, and $H_{10}^{(2)} \approx 1.549768$. With $r = 3$: $H_{10}^{(3)} \approx 1.197532$. For $r = 2$ the sum after ten terms is already within $0.1$ of its limit.
 
@@ -131,7 +131,7 @@ $$H_n^{(r)} < \frac r{r-1}.$$
 
 Node: none · Lean: not yet stated
 
-*Explanation.* The theorem is the contrast to eq. 1.2.7(2): for $r = 1$ there is no bound, and for each $r > 1$ there is a bound that depends only on $r$. The bound is poor when $r$ is near $1$ and small when $r$ is large. It tends to $1$ as $r \to \infty$, which is right, since $H_n^{(r)} \to 1$ then. The argument of eq. 1.2.7(2), with blocks of $2^j$ terms, also gives a bound (exercise 1.2.7-3). The proof here uses an integral and gives another bound.
+*Explanation.* The theorem is the contrast to eq. 1.2.7(2): for $r = 1$ there is no bound, and for each $r > 1$ there is a bound that depends only on $r$. Near $r = 1$ the bound is good in ratio: $\zeta(r)$ is about $\frac1{r-1} + \gamma$, so the bound $1 + \frac1{r-1}$ exceeds the limit by about $1 - \gamma = 0.42$. For large $r$ the bound tends to $1$, as $H_n^{(r)}$ does, but its excess $\frac1{r-1}$ is much larger than $\zeta(r) - 1$, which is about $2^{-r}$. The argument of eq. 1.2.7(2), with blocks of $2^j$ terms, also gives a bound (exercise 1.2.7-3). The proof here uses an integral and gives another bound.
 
 *Example.* For $r = 2$ the bound is $2$, and $H_{10}^{(2)} = 1.5498$. For $r = 3$ the bound is $\frac32$, and $H_{10}^{(3)} = 1.1975$. For $r = 1.1$ the bound is $11$. The real limit is $\zeta(1.1) \approx 10.58$, so near $r = 1$ the bound is close to the truth.
 
@@ -169,7 +169,7 @@ Node: TARHF9ZQ4W · Lean: not yet stated
 
 *Proof.* The proof uses the Bernoulli polynomials and their Fourier series. This is not the proof of the book, which quotes the result.
 
-Define the polynomials $B_n(x)$ by $B_0(x) = 1$, $B_n'(x) = n B_{n-1}(x)$ and $\int_0^1 B_n(x)\,dx = 0$ for $n \ge 1$. These conditions fix each $B_n(x)$, since the first fixes it up to a constant and the second fixes the constant. So $B_1(x) = x - \frac12$ and $B_2(x) = x^2 - x + \frac16$. For $n \ge 2$ we have $B_n(1) - B_n(0) = \int_0^1 n B_{n-1}(x)\,dx = 0$, so $B_n(1) = B_n(0)$. Let $B_n = B_n(0)$. The derivative rule gives the Taylor expansion $B_n(x) = \sum_{j=0}^{n} \binom nj B_j x^{n-j}$. Put $x = 1$ and use $B_n(1) = B_n(0)$ for $n \ge 2$ to get $\sum_{j=0}^{n-1} \binom nj B_j = 0$. This is the recursion of the book, with $m = n - 1$. So the numbers $B_n$ here are the Bernoulli numbers of the book.
+Define the polynomials $B_n(x)$ by $B_0(x) = 1$, $B_n'(x) = n B_{n-1}(x)$ and $\int_0^1 B_n(x)\,dx = 0$ for $n \ge 1$. These conditions fix each $B_n(x)$, since the first fixes it up to a constant and the second fixes the constant. So $B_1(x) = x - \frac12$ and $B_2(x) = x^2 - x + \frac16$. For $n \ge 2$, $B_n(1) - B_n(0) = \int_0^1 n B_{n-1}(x)\,dx = 0$, so $B_n(1) = B_n(0)$. Let $B_n = B_n(0)$. The derivative rule gives the Taylor expansion $B_n(x) = \sum_{j=0}^{n} \binom nj B_j x^{n-j}$. Put $x = 1$ and use $B_n(1) = B_n(0)$ for $n \ge 2$ to get $\sum_{j=0}^{n-1} \binom nj B_j = 0$. This is the recursion of the book, with $m = n - 1$. So the numbers $B_n$ here are the Bernoulli numbers of the book.
 
 Now let $m \ge 2$ and let $f_m$ be the function $B_m(x)$ on $[0, 1]$, extended to the real line with period $1$. Since $B_m(1) = B_m(0)$, $f_m$ is continuous, and it is smooth except at the integers. For an integer $q \ne 0$, let $c_q^{(m)} = \int_0^1 B_m(x) e^{-2\pi i q x}\,dx$. Integrate by parts. For $m \ge 2$ the boundary term is $B_m(1) - B_m(0) = 0$, and the rest is
 
@@ -179,7 +179,7 @@ where $c^{(1)}_q$ is defined by the same integral with $m = 1$. For $m = 1$ the 
 
 $$B_m(x) = -m! \sum_{q \ne 0} \frac{e^{2\pi i q x}}{(2\pi i q)^m}, \qquad 0 \le x \le 1.$$
 
-Let $m = 2k$. Then $(2\pi i q)^{2k} = (-1)^k (2\pi q)^{2k}$, and the terms $q$ and $-q$ are equal. Hence
+Let $m = 2k$. Then $(2\pi i q)^{2k} = (-1)^k (2\pi q)^{2k}$ for $q$ and for $-q$. The terms for $q$ and $-q$ are complex conjugates, and their sum has $e^{2\pi i q x} + e^{-2\pi i q x} = 2 \cos 2\pi q x$. Hence
 
 $$B_{2k}(x) = (-1)^{k+1} \frac{2\,(2k)!}{(2\pi)^{2k}} \sum_{q \ge 1} \frac{\cos 2\pi q x}{q^{2k}}.$$
 
@@ -253,7 +253,7 @@ The first sum is $S_n$. In the second, replace $H_k$ by $H_{k-1} + \frac1k$ and 
 
 $$\frac{S_{n+1}}{(x+1)^{n+1}} = \frac{S_n}{(x+1)^n} + \frac1{n+1} - \frac1{(n+1)(x+1)^{n+1}}.$$
 
-The two sides differ by terms of the form $\frac1{k} - \frac1{k(x+1)^k}$. Let $T_n = S_n/(x+1)^n$. By the last equation, $T_n - T_{n-1} = \frac1n - \frac1{n (x+1)^n}$ for $n \ge 2$, and $T_1 = x/(x+1) = 1 - \frac1{x+1}$, which is the same formula for $n = 1$. So $T_0 = 0$ in the sum, and adding up gives $T_n = H_n - \sum_{k=1}^{n}\frac1{k(x+1)^k}$. $\square$
+Let $T_n = S_n/(x+1)^n$. By the last equation, $T_k - T_{k-1} = \frac1k - \frac1{k (x+1)^k}$ for each $k \ge 1$. Also $T_0 = S_0 = H_0 = 0$, and the case $k = 1$ agrees with $T_1 = x/(x+1) = 1 - \frac1{x+1}$. Add the differences for $k = 1, \ldots, n$ to get $T_n = H_n - \sum_{k=1}^{n}\frac1{k(x+1)^k}$. $\square$
 
 **Theorem C1.1.2.7.12 (a sum of binomial terms with $H_k$, TAOCP Theorem 1.2.7A).** Let $x > 0$ and $n \ge 1$. Then
 
@@ -261,15 +261,15 @@ $$\sum_{k=1}^{n} \binom nk x^k H_k = (x+1)^n \Bigl(H_n - \ln\Bigl(1 + \frac1x\Bi
 
 Node: TA179D7MH2 · Lean: not yet stated
 
-*Explanation.* For large $n$ and fixed $x$, the sum is $(x+1)^n$ times $H_n - \ln(1 + 1/x)$, and the error is small compared with this: it is bounded by $1/(x(n+1))$, which is a bound that does not grow with $n$, while the main term grows like $(x+1)^n \ln n$. So $S_n / (x+1)^n = H_n - \ln(1 + 1/x) + o(1)$. The case $x = 1$ gives $\sum_k \binom nk H_k \approx 2^n (H_n - \ln 2)$. The condition $x > 0$ is needed: the proof uses a series with positive terms, and for $x = -1$ the sum is a different kind of object (exercise 1.2.7-9).
+*Explanation.* For large $n$ and fixed $x$, the sum is $(x+1)^n$ times $H_n - \ln(1 + 1/x)$, and the error is small compared with this: it is bounded by $1/(x(n+1))$, which is a bound that does not grow with $n$, while the main term grows like $(x+1)^n \ln n$. So $S_n / (x+1)^n = H_n - \ln(1 + 1/x) + o(1)$. The case $x = 1$ gives $\sum_k \binom nk H_k \approx 2^n (H_n - \ln 2)$. The condition $x > 0$ is needed: the proof uses a convergent series with positive terms. For $x = -1$ the logarithm $\ln(1 + 1/x)$ is not defined, and exercise 1.2.7-9 asks for the exact value of the sum in that case.
 
 *Example.* Take $x = 1$ and $n = 10$. The exact sum is $S_{10} = \frac{721213}{315} = 2289.56508$. The main term is $2^{10}(H_{10} - \ln 2) = 1024 \cdot (2.928968 - 0.693147) = 2289.48078$. So $\epsilon = 0.08430$, and the bound is $\frac1{1 \cdot 11} = 0.0909$. Another case: $x = 2$ and $n = 5$ gives $S_5 = \frac{2282}5 = 456.4$, the main term $3^5(H_5 - \ln\frac32) = 456.3220$, $\epsilon = 0.0780$, and the bound is $\frac1{2 \cdot 6} = 0.0833$.
 
-*Proof.* By eq. 1.2.7(10), $S_n = (x+1)^n(H_n - \sum_{k=1}^{n} \frac1{k(x+1)^k})$. Let $y = 1/(x+1)$, so $0 < y < 1$. The series $\sum_{k \ge 1} y^k/k$ converges to $-\ln(1 - y)$ (Section 1.2.9, eq. 1.2.9(17)). Since $1 - y = x/(x+1)$, we have $-\ln(1 - y) = \ln\frac{x+1}x = \ln(1 + 1/x)$. So
+*Proof.* By eq. 1.2.7(10), $S_n = (x+1)^n(H_n - \sum_{k=1}^{n} \frac1{k(x+1)^k})$. Let $y = 1/(x+1)$, so $0 < y < 1$. The series $\sum_{k \ge 1} y^k/k$ converges to $-\ln(1 - y)$ (Section 1.2.9, eq. 1.2.9(17)). Since $1 - y = x/(x+1)$, $-\ln(1 - y) = \ln\frac{x+1}x = \ln(1 + 1/x)$. So
 
 $$\sum_{k=1}^{n}\frac{y^k}k = \ln\Bigl(1 + \frac1x\Bigr) - \sum_{k > n}\frac{y^k}k.$$
 
-Let $\delta_n = \sum_{k > n} y^k/k$. It is positive. For $k > n$ we have $\frac1k \le \frac1{n+1}$, so $\delta_n < \frac1{n+1} \sum_{k \ge n+1} y^k = \frac{y^{n+1}}{(n+1)(1 - y)}$. With $y/(1-y) = 1/x$ this is $\frac{y^n}{(n+1)x}$. Hence $S_n = (x+1)^n(H_n - \ln(1 + 1/x) + \delta_n)$, and $\epsilon = (x+1)^n \delta_n$ satisfies $0 < \epsilon < (x+1)^n \frac{y^n}{(n+1) x} = \frac1{x(n+1)}$. $\square$
+Let $\delta_n = \sum_{k > n} y^k/k$. It is positive. For $k > n$, $\frac1k \le \frac1{n+1}$, so $\delta_n < \frac1{n+1} \sum_{k \ge n+1} y^k = \frac{y^{n+1}}{(n+1)(1 - y)}$. With $y/(1-y) = 1/x$ this is $\frac{y^n}{(n+1)x}$. Hence $S_n = (x+1)^n(H_n - \ln(1 + 1/x) + \delta_n)$, and $\epsilon = (x+1)^n \delta_n$ satisfies $0 < \epsilon < (x+1)^n \frac{y^n}{(n+1) x} = \frac1{x(n+1)}$. $\square$
 
 ### Algorithms and programs
 
@@ -318,15 +318,15 @@ The Lean code of tamnd/taocp-lean at main (commit 6a92ed9) has no declaration fo
 - The zeta function and the Bernoulli numbers: `riemannZeta`, `bernoulli`, `riemannZeta_two`, `riemannZeta_four` and `riemannZeta_two_mul_nat`. Mathlib's `bernoulli` follows the convention $B_1 = -\frac12$, as the book does, so a statement of eq. 1.2.7(6) in Lean needs no change of sign. The zeta function of Mathlib is a function on the complex numbers, and the book's $H_\infty^{(r)}$ for natural $r$ is the real number `(riemannZeta r).re`, or the sum `∑' k, 1 / (k + 1) ^ r`.
 - The binomial coefficient: `Nat.choose`, with `Nat.choose_succ_succ'` for the rule of Pascal and `Nat.add_one_mul_choose_eq` for absorption.
 
-Eq. 1.2.7(8) and (9) are identities of rational numbers and can be proved in Lean by induction on $n$, as in the proof above. For eq. 1.2.7(9) the statement is a sum over `Finset.Icc 1 n` of `(n.choose m : ℚ) * harmonic k`. Theorem 1.2.7A has a real logarithm, so it is a statement in `ℝ` with the cast of `harmonic n`. Theorem 1.2.7A has an error term $\epsilon$ that the book defines by the equation, so in Lean it is a statement of the two inequalities on the difference.
+Eq. 1.2.7(8) and (9) are identities of rational numbers and can be proved in Lean by induction on $n$, as in the proof above. For eq. 1.2.7(9) the statement is a sum over `k ∈ Finset.Icc 1 n` of `(k.choose m : ℚ) * harmonic k`. Theorem 1.2.7A has a real logarithm, so it is a statement in `ℝ` with the cast of `harmonic n`. Theorem 1.2.7A has an error term $\epsilon$ that the book defines by the equation, so in Lean it is a statement of the two inequalities on the difference.
 
 ### Notes and history
 
-The divergence of the harmonic series was known to Nicole Oresme in the 14th century, and it was proved again by Pietro Mengoli in 1650 and by Jakob Bernoulli in 1689. The proof by blocks of $2^m$ terms is the proof of Oresme. Leonhard Euler studied the partial sums in 1734 and 1735. He found the asymptotic series and the constant, and in 1736 he computed the constant to 15 digits. In the same years he found $\zeta(2) = \pi^2/6$ and then the values at all even integers, which solved the problem of Mengoli of 1650 that Jakob and Johann Bernoulli had tried in vain. The series of Euler for $H_n$ is divergent. The theory of such series, with a bound by the first term that is left out, is in the chapters of Section 1.2.11.
+The divergence of the harmonic series was known to Nicole Oresme in the 14th century, and it was proved again by Pietro Mengoli in 1650 and by Jakob Bernoulli in 1689. The proof by blocks of $2^m$ terms is the proof of Oresme. Leonhard Euler studied the partial sums in 1734 and 1735. He found the asymptotic series and the constant, and he soon computed the constant to 15 decimal places. In the same years he found $\zeta(2) = \pi^2/6$ and then the values at all even integers, which solved the problem of Mengoli of 1650 that Jakob and Johann Bernoulli had tried in vain. The series of Euler for $H_n$ is divergent. The theory of such series, with a bound by the first term that is left out, is in the chapters of Section 1.2.11.
 
 The Bernoulli numbers come from the formula for the sum of the powers $1^p + \cdots + n^p$. They appear in the posthumous book of Jakob Bernoulli, *Ars Conjectandi* (1713). The proof in this chapter by the Fourier series of the Bernoulli polynomials is classical. C1 prefers it, since it needs only the formula for Fourier coefficients. The letter $H$ for the numbers is the choice of the book. Mathlib uses `harmonic`.
 
-The numerator of $H_{p-1}$ is divisible by $p$ for an odd prime $p$ (exercise 1.2.7-17). This is the theorem of E. Waring of 1782, and J. Wolstenholme proved in 1862 that for $p \ge 5$ the numerator is divisible by $p^2$. The number $H_n$ is an integer only for $n = 0$ and $n = 1$ (exercise 1.2.7-19). J. Kürschák proved in 1918 that $H_n$ is not an integer for $n \ge 2$. The function $\psi(x) + \gamma$ extends $H_n$ to non-integers (exercise 1.2.7-23).
+The numerator of $H_{p-1}$ is divisible by $p$ for an odd prime $p$ (exercise 1.2.7-17). This is the theorem of E. Waring of 1782, and J. Wolstenholme proved in 1862 that for $p \ge 5$ the numerator is divisible by $p^2$. The number $H_n$ is an integer only for $n = 0$ and $n = 1$ (exercise 1.2.7-19). L. Theisinger proved in 1915 that $H_n$ is not an integer for $n \ge 2$, and J. Kürschák proved in 1918 that no sum $\frac1m + \frac1{m+1} + \cdots + \frac1n$ with $n > m \ge 1$ is an integer. Mathlib has the first result as `harmonic_not_int`. The function $\psi(x + 1) + \gamma$ extends $H_x$ to non-integers $x$ (exercise 1.2.7-23).
 
 The sums of this section are a first example of the method of the next two sections: use a recursion or a generating function to find a closed form, and then find an approximation for it. Section 1.2.9 gives the series of $\ln(1/(1-z))$ that Theorem 1.2.7A uses.
 
