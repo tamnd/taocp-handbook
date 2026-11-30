@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.1 - 2026-11-30
+
 ### Added
 
 - The outline `outlines/p2.md`: the twelve chapters of P2, Concrete mathematics, with their sections, their pages (550 in all) and, for each chapter, the numbered equations of TAOCP 1.2 that use its results.
