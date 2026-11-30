@@ -23,3 +23,4 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Changed
 
 - The third part of a companion section is now "Definitions, results and proofs". In this part and in "Algorithms and programs", each item is a block, and its Node line comes directly after its statement.
+- The writer's guide describes the blocks of the parts Definitions, results and proofs and Algorithms and programs, the forms of a Node line, the coverage rule and `thb coverage`.

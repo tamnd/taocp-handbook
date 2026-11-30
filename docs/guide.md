@@ -99,7 +99,7 @@ A section opens with a `##` heading. Its parts are `###` headings in a fixed ord
 | Kind | Parts | May be left out |
 |---|---|---|
 | prereq | Statement, Proof, Examples, Exercises, Lean, Notes and history | Proof, Lean |
-| companion | Overview, The ideas, Results and proofs, Algorithms and programs, The exercises, Lean, Notes and history | none |
+| companion | Overview, The ideas, Definitions, results and proofs, Algorithms and programs, The exercises, Lean, Notes and history | none |
 | survey | the parts of a companion section | all but Overview and Notes and history |
 | solutions | The task, Hints, Solution, Check, Lean, Remarks | none |
 | solutions, exkind informal | The task, Hints, Discussion, Remarks | Hints |
@@ -111,11 +111,30 @@ What each part of a companion section does:
 
 1. **Overview.** What the section of TAOCP does, in one paragraph, and which earlier sections it uses.
 2. **The ideas.** The key ideas in your own words, with small examples that a reader can do by hand. If you use a different order or a different proof from the book, say so.
-3. **Results and proofs.** Each numbered result of the section that has a node: the statement in your own words, a full proof, and a `Node:` line.
-4. **Algorithms and programs.** For each algorithm: what it computes, the idea, the steps in the pseudocode of the handbook, a run on a small input, the proof of correctness with the invariant, and the cost analysis with each step. For each MIX or MMIX program: the use of the registers, the invariant at each label, and the running time.
+3. **Definitions, results and proofs.** Every definition, theorem, lemma, corollary and numbered equation of the section that the map has as a node, in the order of the section. Each item is a block (see the list below).
+4. **Algorithms and programs.** Every algorithm, MIX or MMIX program and cost analysis of the section that the map has as a node. Each item is a block (see the list below).
 5. **The exercises.** A table with the number, the rating, the kind and the Lean status of each exercise, and a short guide to the order in which to do them. The table has no text of the exercises.
 6. **Lean.** The Lean statements of the main results, with the choices of fidelity that the reader must know.
 7. **Notes and history.** Where the results come from, other proofs, later work, open questions and errata.
+
+A block of the part Definitions, results and proofs has these parts, in this order:
+
+1. The statement in your own words and notation, with a bold head (see section 5) that has the reference to the book: `**Theorem (the addition formula, TAOCP eq. 1.2.6(9)).**`
+2. The Node line, directly after the statement. A display or a list that continues the statement may come between them, but no other paragraph.
+3. The explanation: what the item says, why it is true or why the definition is made this way, and where the book uses it later.
+4. At least one worked example with numbers, done in full.
+5. For a theorem, lemma, corollary or equation: a full proof with each step of the calculation. If your proof is not the proof of the book, say so.
+
+A block of the part Algorithms and programs has these parts, in this order:
+
+1. What the algorithm computes, its input and its output, with a bold head such as `**Algorithm (Euclid, TAOCP Algorithm 1.1E).**`, `**Program (...).**` or `**Analysis (...).**`.
+2. The Node line, directly after the statement, with the Lean definition of the algorithm and the Lean statements of its correctness and its cost.
+3. The idea, in a few sentences.
+4. The steps in the pseudocode of the handbook, never the step text of the book. When the Lean definition exists, show it next to the pseudocode, so that the reader can compare the two step by step.
+5. A worked run on a small input, as a table of the state after each step, and the result of `#eval` on the same input when the Lean definition exists. Do not use the input of the book's own example.
+6. The proof of correctness: name the invariant, check it at each step, and prove that the algorithm stops.
+7. The cost analysis: the frequency of each step, with each step of the calculation.
+8. For a program: the use of each register, the invariant at each label, and the derivation of the running time.
 
 What each part of a solution does:
 
@@ -137,6 +156,22 @@ Node: TA8XQ2V0CD · Lean: `TAOCP.S1_2_6.eq9`
 ```
 
 Do not write the status. The builder writes it from the records of tamnd/taocp and tamnd/taocp-lean at the commits of `EDITION`.
+
+The forms of a Node line:
+
+| Form | Use |
+|---|---|
+| ``Node: TA8XQ2V0CD · Lean: `TAOCP.S1_2_6.eq9` `` | The node has a tag and a Lean name. |
+| `Node: TA8XQ2V0CD · Lean: not yet stated` | The Lean code has no declaration for the item yet. The builder writes the name when the map gets one. |
+| `Node: 1.2.6-eq9 · Lean: not yet stated` | The map has no tag for the item yet. Name it by its book reference: the section, a hyphen, and `eqN`, `algX`, `progX`, `thmX` or `lawX`. The builder finds the tag through the `ref` of the map. |
+| `Node: 1.2.6-eq9 · see 1.2.5` | Another section explains the node in full. This line counts for the coverage. |
+| ``Node: none · Lean: `Nat.gcd`, from Mathlib `` | The block has no node in the map, for example a definition of Mathlib. |
+
+In the parts Definitions, results and proofs and Algorithms and programs, each Node line has `· Lean:` or `· see <section>`. A tag must be a node of the map. A book reference of a section that has nodes in the map must be the `ref` of one of them.
+
+**Coverage.** The handbook explains every item of the book, not only the exercises. `thb check` reads the nodes of the section of each companion chapter (its `follows`) from the map of tamnd/taocp at the commit of `EDITION`. Each node of kind definition, theorem, algorithm, program or analysis must have exactly one Node line in the chapter, by tag or by book reference. A node with no Node line, or with more than one, is a fault in a section with the status checked or reviewed, and a warning in a section with the status drafted. A block with no Node line follows the same rule. When the map has no node for the section yet, `thb check` warns that it cannot check the coverage, and it does not fail.
+
+`python -m thb coverage` prints, for each companion volume, the number of these nodes that the text explains and the number that it does not explain yet. With `--volume C1` it prints one volume, and with `--json` it prints the numbers as JSON.
 
 The text never claims more than the status. If a node is open, say "open". If it is refuted, say "refuted". If it is proved-mod, name the hypothesis. If it is proved-native, say "proved with compiled evaluation". `thb check` looks for these words.
 
@@ -167,6 +202,7 @@ pip install .
 git clone https://github.com/tamnd/taocp ../taocp
 python scripts/style.py
 python -m thb check
+python -m thb coverage
 python -m thb number --write
 python -m unittest discover -s tests
 python -m thb build --volume c1 --formats html,pdf,epub
