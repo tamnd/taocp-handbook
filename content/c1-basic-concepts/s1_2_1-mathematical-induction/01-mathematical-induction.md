@@ -122,7 +122,7 @@ The point of the example is the difference between a guess and a proof. Five cor
 
 $$x m + y n = u, \qquad s m + t n = v.$$
 
-Node: TA93Q8DJED · Lean: not yet stated
+Node: TA93Q8DJED · Lean: `TAOCP.S1_2_1.Eq6` (partial)
 
 *Explanation.* The algorithm keeps two numbers $u$ and $v$, which are the pair of Euclid's algorithm: they start as $m$ and $n$, and each pass replaces $(u, v)$ by $(v, u \bmod v)$. With each of them it keeps two integer coefficients that write it as a combination of $m$ and $n$. At the end, $v = \gcd(m, n)$, and the coefficients $s$ and $t$ of $v$ are the integers $a$ and $b$ that the algorithm must find. In the notation of the book, $u$ and $v$ are $c$ and $d$, $(x, y)$ is $(a', b')$, and $(s, t)$ is $(a, b)$, so the two equations are eq. 1.2.1(6) of the book.
 
@@ -223,7 +223,7 @@ In Lean the procedure is the recursor `Nat.rec`: given the base and the step, `N
 
 **Algorithm C1.1.2.1.14 (the extended Euclid algorithm, TAOCP Algorithm 1.2.1E).** The input is two positive integers $m$ and $n$. The output is $d = \gcd(m, n)$ and two integers $a$ and $b$ with $am + bn = d$.
 
-Node: TAEDPXG0VB · Lean: not yet stated
+Node: TAEDPXG0VB · Lean: `TAOCP.S1_2_1.algorithmE`
 
 *The idea.* Run Euclid's algorithm on the pair $(u, v)$, which starts as $(m, n)$. With each of $u$ and $v$, keep integers that write it as a combination of $m$ and $n$. Each new number of Euclid's algorithm is $r = u - qv$, so its coefficients are the coefficients of $u$ minus $q$ times the coefficients of $v$. At the end, $v = \gcd(m, n)$, and its coefficients are the answer.
 
@@ -270,34 +270,34 @@ The table has the exercises of Section 1.2.1. The kind is the class of spec 06.3
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 1.2.1-1 | 05 | | informal | not yet stated | X1, 1.2.1-1 |
-| 1.2.1-2 | 15 | ▶ | informal | not yet stated | X1, 1.2.1-2 |
-| 1.2.1-3 | 18 | | informal | not yet stated | X1, 1.2.1-3 |
-| 1.2.1-4 | 20 | | K1 | not yet stated | X1, 1.2.1-4 |
-| 1.2.1-5 | 21 | | K1 | not yet stated | X1, 1.2.1-5 |
-| 1.2.1-6 | 20 | | K1 | not yet stated | X1, 1.2.1-6 |
-| 1.2.1-7 | 23 | | K3 | not yet stated | X1, 1.2.1-7 |
-| 1.2.1-8 | 25 | ▶ | K1 | not yet stated | X1, 1.2.1-8 |
-| 1.2.1-9 | 20 | | K1 | not yet stated | X1, 1.2.1-9 |
-| 1.2.1-10 | 22 | M | K1 | not yet stated | X1, 1.2.1-10 |
-| 1.2.1-11 | 30 | M | K3 | not yet stated | X1, 1.2.1-11 |
-| 1.2.1-12 | 25 | M | K5 | not yet stated | X1, 1.2.1-12 |
-| 1.2.1-13 | 23 | ▶ M | K1 | not yet stated | X1, 1.2.1-13 |
+| 1.2.1-1 | 05 | | informal | `TAOCP.S1_2_1.Ex1.solved` | X1, 1.2.1-1 |
+| 1.2.1-2 | 15 | ▶ | informal | `TAOCP.S1_2_1.Ex2.solved` | X1, 1.2.1-2 |
+| 1.2.1-3 | 18 | | informal | `TAOCP.S1_2_1.Ex3.solved` | X1, 1.2.1-3 |
+| 1.2.1-4 | 20 | | K1 | `TAOCP.S1_2_1.Ex4.solved` | X1, 1.2.1-4 |
+| 1.2.1-5 | 21 | | K1 | `TAOCP.S1_2_1.Ex5.solved` | X1, 1.2.1-5 |
+| 1.2.1-6 | 20 | | K1 | `TAOCP.S1_2_1.Ex6.solved` | X1, 1.2.1-6 |
+| 1.2.1-7 | 23 | | K3 | `TAOCP.S1_2_1.Ex7.solved` | X1, 1.2.1-7 |
+| 1.2.1-8 | 25 | ▶ | K1 | `TAOCP.S1_2_1.Ex8.a.solved`, `TAOCP.S1_2_1.Ex8.b.solved` | X1, 1.2.1-8 |
+| 1.2.1-9 | 20 | | K1 | `TAOCP.S1_2_1.Ex9.solved` | X1, 1.2.1-9 |
+| 1.2.1-10 | 22 | M | K1 | `TAOCP.S1_2_1.Ex10.solved` | X1, 1.2.1-10 |
+| 1.2.1-11 | 30 | M | K3 | `TAOCP.S1_2_1.Ex11.solved` | X1, 1.2.1-11 |
+| 1.2.1-12 | 25 | M | K5 | `TAOCP.S1_2_1.Ex12.solved` | X1, 1.2.1-12 |
+| 1.2.1-13 | 23 | ▶ M | K1 | `TAOCP.S1_2_1.Ex13.solved` | X1, 1.2.1-13 |
 | 1.2.1-14 | 50 | | K9 | not yet stated | X1, 1.2.1-14 |
-| 1.2.1-15 | 28 | ▶ HM | K1 | not yet stated | X1, 1.2.1-15 |
+| 1.2.1-15 | 28 | ▶ HM | K1 | `TAOCP.S1_2_1.Ex15.a.statement`, `TAOCP.S1_2_1.Ex15.b.statement`, `TAOCP.S1_2_1.Ex15.c.statement`, `TAOCP.S1_2_1.Ex15.d.statement`, `TAOCP.S1_2_1.Ex15.e.statement`, `TAOCP.S1_2_1.Ex15.f.statement`, `TAOCP.S1_2_1.Ex15.g.statement` | X1, 1.2.1-15 |
 
 The order to do them: 1.2.1-1, 2 and 3 first. They are about the form of a proof by induction, and 2 and 3 ask where a wrong proof fails. Then 1.2.1-9 and 10, which are short inductions on inequalities, and 1.2.1-4, the lower bound that goes with eq. 1.2.1(3). Exercise 1.2.1-6 is the step of the proof of eq. 1.2.1(6) in this chapter, in the notation of the book. Exercises 1.2.1-12 and 13 go with the example of a run that does not stop: 12 is the case of numbers $u + v\sqrt2$, and 13 adds a clock to the assertions so that they also prove the stop. Exercise 1.2.1-15 studies well-ordered sets in general and extends the last theorem of this chapter. Exercise 1.2.1-14 has the rating 50 and is a research project.
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main (commit 765dae3) has no declaration for Section 1.2.1 yet, so each Node line of this chapter says "not yet stated". The Mathlib names that the statements will use are these. Each name was checked with `#check` against a local build of Mathlib.
+The Lean code of tamnd/taocp-lean at main (commit b48ef97) has the file `TAOCP/V1/S1_2_1.lean`. It has the extended Algorithm 1.2.1E as `TAOCP.S1_2_1.algorithmE`, with the example run of the book as a checked example, and the two equations of eq. 1.2.1(6) as the predicate `TAOCP.S1_2_1.Eq6`. That predicate only states the two equations. The file has no theorem that they hold at each pass, so the Node line of eq. 1.2.1(6) says "partial". The other Node lines of this chapter say "not yet stated". The exercises 1.2.1-1 to 13 have solutions in `TAOCP/Solutions/S1_2_1/`, and the exercise 1.2.1-15 has statements in `TAOCP/Problems/S1_2_1/`. The Mathlib names that the other statements will use are these. Each name was checked with `#check` against a local build of Mathlib.
 
 - The principle of induction: `Nat.rec` (the simple form, from $0$) and `Nat.strong_induction_on` (the strong form). Both are in the list of spec 05.1 for Section 1.2.1, and `TAOCP/Base/Check.lean` checks them.
 - The well-ordering: `Nat.find`, `Nat.find_spec` and `Nat.find_min'`, and `WellFounded` for a general well-founded relation. `TAOCP.CompMethod.steps` of Section 1.1 is `Nat.find` of the stop.
 - The Fibonacci numbers: `Nat.fib`, with `Nat.fib_add_two` for the rule $F_{n+2} = F_n + F_{n+1}$, and `TAOCP.fibInt` of the project for negative indices. The golden ratio is `Real.goldenRatio`, and eq. 1.2.1(5) is `Real.goldenRatio_sq`.
 - The extended Euclid algorithm: Mathlib's `Nat.xgcd`, `Nat.gcdA` and `Nat.gcdB`, with `Nat.gcd_eq_gcd_ab` for the equation $\gcd(m, n) = am + bn$ in the integers. These are a reference for the project's Algorithm 1.2.1E, not the algorithm itself. Mathlib does not say that its coefficients are the ones that Algorithm 1.2.1E returns, and a Lean statement that they agree is not yet stated.
 
-When the project states Algorithm 1.2.1E, it will be a `TAOCP.CompMethod` in step format, as `TAOCP.S1_1.algorithmE` is for Algorithm 1.1E, and eq. 1.2.1(6) will be an invariant of its step function. The method of assertions is then a theorem about `TAOCP.CompMethod.run`: if a property holds at the input and the step function keeps it, it holds at each state of the run. Its proof is the proof of Theorem C1.1.2.1.10 above.
+The project states Algorithm 1.2.1E as a `TAOCP.CompMethod` in step format, which is `TAOCP.S1_2_1.algorithmE`, as `TAOCP.S1_1.E.method` is for Algorithm 1.1E. Eq. 1.2.1(6) will be an invariant of its step function. The method of assertions is then a theorem about `TAOCP.CompMethod.run`: if a property holds at the input and the step function keeps it, it holds at each state of the run. Its proof is the proof of Theorem C1.1.2.1.10 above.
 
 ### Notes and history
 

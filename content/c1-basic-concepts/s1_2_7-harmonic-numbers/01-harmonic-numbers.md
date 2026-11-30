@@ -35,7 +35,7 @@ C1 proves eq. 1.2.7(9) by induction on $n$ and gives the book's derivation by pa
 
 $$H_n = \sum_{k=1}^{n} \frac1k = 1 + \frac12 + \frac13 + \cdots + \frac1n.$$
 
-Node: TAJ5CTXKS5 · Lean: not yet stated
+Node: TAJ5CTXKS5 · Lean: `TAOCP.S1_2_7.eq1`
 
 *Explanation.* The number $H_n$ is rational. It is the partial sum of the harmonic series, and this is the reason for the name. It has the recursion $H_n = H_{n-1} + 1/n$ for $n \ge 1$, so the differences of $H_n$ are the simple numbers $1/n$. This is what makes the sums of Sections 1.2.7 and 1.2.9 work: $H_n$ is to $1/n$ what $n^2$ is to $2n - 1$. In the literature the number also appears as $\psi(n+1) + \gamma$, where $\psi$ is the logarithmic derivative of the gamma function. In Mathlib the number is `harmonic n`, of type `ℚ`, with `harmonic_zero` and `harmonic_succ`. The project defines $H_n^{(r)}$ as `TAOCP.harmonicPow r n`, and `TAOCP.harmonicPow_one` shows that it agrees with `harmonic n` at $r = 1$.
 
@@ -53,7 +53,7 @@ For $n = 10$ the value is $H_{10} = 7381/2520 \approx 2.928968$. Note that the d
 
 $$H_{2^m} \ge 1 + \frac m2.$$
 
-Node: TA4XT2XDNS · Lean: not yet stated
+Node: TA4XT2XDNS · Lean: `TAOCP.S1_2_7.eq2`
 
 *Explanation.* The theorem says that the harmonic series diverges, and it gives a number: after $2^m$ terms the sum is at least $1 + m/2$. The bound is weak. The true value of $H_{2^m}$ is about $m \ln 2 + 0.577$, which is $0.69 m$ and not $0.5 m$. The bound has the right kind of growth, and this is why it is the first estimate of the section. The argument of the proof also gives an upper bound $H_{2^m} \le 1 + m$ (exercise 1.2.7-2), so $H_{2^m}$ lies between $1 + m/2$ and $1 + m$.
 
@@ -83,7 +83,7 @@ For the second part, let $N$ be real. Choose an integer $m \ge 0$ with $m \ge 2N
 
 $$H_n = \ln n + \gamma + \frac1{2n} - \frac1{12n^2} + \frac1{120n^4} - \epsilon, \qquad 0 < \epsilon < \frac1{252n^6}.$$
 
-Node: TA3ZGC66Y9 · Lean: not yet stated
+Node: TA3ZGC66Y9 · Lean: `TAOCP.S1_2_7.eq3_tendsto`, `TAOCP.S1_2_7.eq3_lower`, `TAOCP.S1_2_7.eq3_upper` (partial)
 
 *Explanation.* This is the main tool for the size of $H_n$. The first two terms, $\ln n + \gamma$, are the main part. The next terms are corrections that get small fast. The series is asymptotic and does not converge as an infinite series: the terms $B_{2k}/(2k\, n^{2k})$ have Bernoulli numbers in the numerator, and these grow faster than any geometric sequence. For a fixed $n$, the error of the finite sum is less than the first term that is left out, and this is the reason for the bound on $\epsilon$. The statement in the book is the case of three correction terms. The book proves the series in Section 1.2.11.2, where Euler's summation formula gives the general form (eq. 1.2.11.2(16)). The existence of $\gamma$ is a theorem in its own right, and C1 proves it first. In Mathlib the constant is `Real.eulerMascheroniConstant`, and `Real.tendsto_harmonic_sub_log` is the statement that $H_n - \ln n$ tends to it.
 
@@ -119,7 +119,7 @@ The error at $n = 10$ is a test of this proof. The series for $\epsilon$ is $\fr
 
 $$H_n^{(r)} = \sum_{k=1}^{n} \frac1{k^r} = 1 + \frac1{2^r} + \cdots + \frac1{n^r}.$$
 
-Node: TAAAPCGY2W · Lean: not yet stated
+Node: TAAAPCGY2W · Lean: `TAOCP.S1_2_7.eq4` (partial)
 
 *Explanation.* The number $H_n^{(1)}$ is $H_n$. The new numbers change the exponent of the denominator. They come up in the analysis of sorting and hashing, and in the evaluation of sums like $\sum H_k/k$ (exercise 1.2.7-14). The statement of the section is that these numbers are bounded when $r > 1$. The theorem below proves this and gives a bound. The project has `TAOCP.harmonicPow r n` for natural $r$. The book also uses real $r$, and a definition for these has not been made yet.
 
@@ -129,7 +129,7 @@ Node: TAAAPCGY2W · Lean: not yet stated
 
 $$H_n^{(r)} < \frac r{r-1}.$$
 
-Node: none · Lean: not yet stated
+Node: none · Lean: `TAOCP.S1_2_7.harmonicPow_lt_two` (partial)
 
 *Explanation.* The theorem is the contrast to eq. 1.2.7(2): for $r = 1$ there is no bound, and for each $r > 1$ there is a bound that depends only on $r$. Near $r = 1$ the bound is good in ratio: $\zeta(r)$ is about $\frac1{r-1} + \gamma$, so the bound $1 + \frac1{r-1}$ exceeds the limit by about $1 - \gamma = 0.42$. For large $r$ the bound tends to $1$, as $H_n^{(r)}$ does, but its excess $\frac1{r-1}$ is much larger than $\zeta(r) - 1$, which is about $2^{-r}$. The argument of eq. 1.2.7(2), with blocks of $2^j$ terms, also gives a bound (exercise 1.2.7-3). The proof here uses an integral and gives another bound.
 
@@ -145,7 +145,7 @@ Add the term $k = 1$, which is $1$, to get $H_n^{(r)} < 1 + \frac1{r-1} = \frac 
 
 $$H_\infty^{(r)} = \zeta(r) = \sum_{k \ge 1} \frac1{k^r} = \lim_{n \to \infty} H_n^{(r)}.$$
 
-Node: TASEC18JZ4 · Lean: not yet stated
+Node: TASEC18JZ4 · Lean: `TAOCP.S1_2_7.eq5`, `TAOCP.S1_2_7.eq5_zeta` (partial)
 
 *Explanation.* The sequence $H_n^{(r)}$ is increasing and, by the theorem above, bounded, so it has a limit. The limit is Riemann's zeta function at $r$. The speed of the approach is given by a comparison with an integral: the tail is about $n^{1-r}/(r-1)$. For $r \ge 2$ the limit is close to the sum of a few terms. In Mathlib, `riemannZeta` is the function for complex arguments, and `riemannZeta_two`, `riemannZeta_four` and `riemannZeta_two_mul_nat` are the values of eq. 1.2.7(6) and (7).
 
@@ -161,7 +161,7 @@ For $r = 2$ and $n = 10$ these are $\frac1{11}$ and $\frac1{10}$. $\square$
 
 $$\zeta(2k) = \frac12 |B_{2k}| \frac{(2\pi)^{2k}}{(2k)!}.$$
 
-Node: TARHF9ZQ4W · Lean: not yet stated
+Node: TARHF9ZQ4W · Lean: `TAOCP.S1_2_7.eq6`
 
 *Explanation.* The theorem expresses $\zeta(2k)$ as a rational number times $\pi^{2k}$. The rational number comes from the Bernoulli number $B_{2k}$. The Bernoulli numbers of the book are defined in Section 1.2.11.2 by $B_0 = 1$ and $\sum_{j=0}^{m} \binom{m+1}{j} B_j = 0$ for $m \ge 1$, and the first values are $B_1 = -\frac12$, $B_2 = \frac16$, $B_4 = -\frac1{30}$, $B_6 = \frac1{42}$, $B_8 = -\frac1{30}$. They have alternating signs at even index: $B_{2k}$ has the sign $(-1)^{k+1}$, so the absolute value in the theorem is the same as $(-1)^{k+1} B_{2k}$. The values at odd arguments, $\zeta(3), \zeta(5), \ldots$, have no such formula. The theorem is due to Euler. In Mathlib it is `riemannZeta_two_mul_nat`, in a form with `bernoulli (2 * k)` and a power of $-1$.
 
@@ -189,7 +189,7 @@ Put $x = 0$: $B_{2k} = (-1)^{k+1} \dfrac{2\,(2k)!}{(2\pi)^{2k}}\, \zeta(2k)$. Si
 
 $$H_\infty^{(2)} = \frac{\pi^2}6, \qquad H_\infty^{(4)} = \frac{\pi^4}{90}, \qquad H_\infty^{(6)} = \frac{\pi^6}{945}, \qquad H_\infty^{(8)} = \frac{\pi^8}{9450}.$$
 
-Node: TABN8N7259 · Lean: not yet stated
+Node: TABN8N7259 · Lean: `TAOCP.S1_2_7.eq7` (partial)
 
 *Explanation.* The first of these, $\zeta(2) = \pi^2/6$, was the famous problem that Euler solved in 1735. The values give sharp bounds for the sums that use $H_n^{(2)}$, which appear in the average cost of several searching methods. All four are the instances $k = 1, 2, 3, 4$ of the theorem above, and the check of the arithmetic is in its example. The numerical values are given below.
 
@@ -201,7 +201,7 @@ Node: TABN8N7259 · Lean: not yet stated
 
 $$\sum_{k=1}^{n} H_k = (n+1) H_n - n.$$
 
-Node: TA398RK35R · Lean: not yet stated
+Node: TA398RK35R · Lean: `TAOCP.S1_2_7.eq8`
 
 *Explanation.* The sum of the first $n$ values of $H_k$ is almost $(n+1)$ times the last one. The correction $-n$ has the same form as in the integral $\int_1^n \ln x\,dx = n \ln n - n + 1$, since $H_n$ is close to $\ln n$. Exercise 1.2.7-8 asks to compare the sum with $\sum \ln k = \ln n!$. The result is the case $m = 0$ of eq. 1.2.7(9).
 
@@ -217,7 +217,7 @@ The set of pairs $(j, k)$ with $1 \le j \le k \le n$ is the same in both orders.
 
 $$\sum_{k=1}^{n} \binom km H_k = \binom{n+1}{m+1} \Bigl(H_{n+1} - \frac1{m+1}\Bigr).$$
 
-Node: TAF82ZCVZC · Lean: not yet stated
+Node: TAF82ZCVZC · Lean: `TAOCP.S1_2_7.eq9`
 
 *Explanation.* The formula adds the harmonic numbers with the weights $\binom km$, which are polynomials of degree $m$ in $k$. For $m = 0$ it is eq. 1.2.7(8): $(n+1)(H_{n+1} - 1) = (n+1) H_n + 1 - (n+1) = (n+1) H_n - n$. The right side is the product of the sum $\sum_k \binom km = \binom{n+1}{m+1}$ with $H_{n+1}$, minus a correction. This is the pattern of the discrete integration by parts: the book compares it with the integral $\int_1^n x^m \ln x\,dx = \frac{n^{m+1}}{m+1}(\ln n - \frac1{m+1}) + \frac1{(m+1)^2}$, which has the same shape. The derivation of the book uses summation by parts, a rule that is proved in exercise 1.2.7-10. C1 proves the formula by induction on $n$, and then it shows the summation by parts.
 
@@ -239,7 +239,7 @@ where $R(n-1) = \binom n{m+1}(H_n - \frac1{m+1})$ was written in the same form. 
 
 $$\frac{S_n}{(x+1)^n} = H_n - \sum_{k=1}^{n} \frac1{k(x+1)^k}.$$
 
-Node: TAYWT10542 · Lean: not yet stated
+Node: TAYWT10542 · Lean: `TAOCP.S1_2_7.eq10`, `TAOCP.S1_2_7.S_succ`
 
 *Explanation.* This is an exact formula for $S_n$. The sum with $H_k$ has been turned into $H_n$ minus a partial sum of a series. The series is the one of $\ln(1/(1-z))$ in Section 1.2.9, at $z = 1/(x+1)$. So the closed form is the exact form behind Theorem 1.2.7A, and the theorem is the statement that the partial sum is close to the logarithm.
 
@@ -259,7 +259,7 @@ Let $T_n = S_n/(x+1)^n$. By the last equation, $T_k - T_{k-1} = \frac1k - \frac1
 
 $$\sum_{k=1}^{n} \binom nk x^k H_k = (x+1)^n \Bigl(H_n - \ln\Bigl(1 + \frac1x\Bigr)\Bigr) + \epsilon, \qquad 0 < \epsilon < \frac1{x(n+1)}.$$
 
-Node: TA179D7MH2 · Lean: not yet stated
+Node: TA179D7MH2 · Lean: `TAOCP.S1_2_7.theoremA`
 
 *Explanation.* For large $n$ and fixed $x$, the sum is $(x+1)^n$ times $H_n - \ln(1 + 1/x)$, and the error is small compared with this: it is bounded by $1/(x(n+1))$, which is a bound that does not grow with $n$, while the main term grows like $(x+1)^n \ln n$. So $S_n / (x+1)^n = H_n - \ln(1 + 1/x) + o(1)$. The case $x = 1$ gives $\sum_k \binom nk H_k \approx 2^n (H_n - \ln 2)$. The condition $x > 0$ is needed: the proof uses a convergent series with positive terms. For $x = -1$ the logarithm $\ln(1 + 1/x)$ is not defined, and exercise 1.2.7-9 asks for the exact value of the sum in that case.
 
@@ -311,7 +311,7 @@ The order to do them: 1.2.7-1 and 4 first, to get a feel for the size of $H_n$. 
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main (commit 6a92ed9) has no declaration for an item of Section 1.2.7 yet, so each Node line of this chapter says "not yet stated". It has the file `TAOCP/Notation/Harmonic.lean` with the definition $H_n^{(r)}$ for a natural $r$ as `TAOCP.harmonicPow`, and the lemmas `TAOCP.harmonicPow_zero_right`, `TAOCP.harmonicPow_succ` and `TAOCP.harmonicPow_one`. The Mathlib names that the statements will use are these. Each name was found in the source of Mathlib at the time of writing.
+The Lean code of tamnd/taocp-lean at main (commit b48ef97) has the file `TAOCP/V1/S1_2_7.lean`. It states eqs. (1) to (10) and Theorem 1.2.7A as `TAOCP.S1_2_7.eq1` to `TAOCP.S1_2_7.eq10` and `TAOCP.S1_2_7.theoremA`. Some of them are weaker than the book, and their Node lines say "partial". Eq. (3) is stated as the limit with Euler's constant and two one-sided bounds, not as the asymptotic series. The harmonic numbers of order $r$, the zeta function and the bound of the theorem for $r > 1$ are stated for a natural $r \ge 2$ only. Eq. (7) has the values of $\zeta(2)$ and $\zeta(4)$ only. The Node lines of this chapter that have no Lean name say "not yet stated". The chapter also uses the file `TAOCP/Notation/Harmonic.lean` with the definition $H_n^{(r)}$ for a natural $r$ as `TAOCP.harmonicPow`, and the lemmas `TAOCP.harmonicPow_zero_right`, `TAOCP.harmonicPow_succ` and `TAOCP.harmonicPow_one`. The Mathlib names that the statements will use are these. Each name was found in the source of Mathlib at the time of writing.
 
 - The harmonic number: `harmonic : ℕ → ℚ`, with `harmonic_zero`, `harmonic_succ`, `harmonic_eq_sum_Icc` and `harmonic_pos`. Mathlib also has the bounds `log_add_one_le_harmonic` and `harmonic_le_one_add_log`, which are weaker than eq. 1.2.7(3).
 - Euler's constant: `Real.eulerMascheroniConstant`, with `Real.tendsto_harmonic_sub_log`. The asymptotic series of eq. 1.2.7(3) is not in Mathlib. The statement will use `Asymptotics` and a remainder with an explicit bound.

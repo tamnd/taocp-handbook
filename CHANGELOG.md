@@ -8,6 +8,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 - C1: the draft of Section 1.3.3, applications to permutations: cycle form and products, Algorithms A and B with Programs A and B and their running times, inverse in place (Algorithms I and J), and the statistics of cycles and fixed points.
 
+### Changed
+
+- C1: the Lean part of the Node lines of Sections 1.1, 1.2.1, 1.2.6 and 1.2.7 now names the declarations that exist on tamnd/taocp-lean main (with "partial" where the Lean statement is weaker), the exercise tables of Sections 1.2.1 and 1.2.4 name the solved theorems, and the names for Algorithm 1.1E are corrected to `TAOCP.S1_1.E.method`, `TAOCP.S1_1.E.terminates` and `TAOCP.S1_1.E.correct`.
+
 ### Fixed
 
 - C1 Section 1.3.3: eqs. (7) to (17) now use the frequency letters of Program A with each number on its own relation, the tail time of Program A is $57u$, the product in the example of eq. (19) is $(a\,e\,d\,c\,b)$, the variance for $n = 3$ is $17/36$, and the Programs I and J, the exercise guide and the examples are corrected.

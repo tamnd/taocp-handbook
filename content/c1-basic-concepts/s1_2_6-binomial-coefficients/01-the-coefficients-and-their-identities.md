@@ -57,7 +57,7 @@ Node: TAGVB6EYV8 · Lean: not yet stated
 **Definition (the binomial coefficient for a real upper index, TAOCP eq. 1.2.6(3)).** For every real number $r$ and every integer $k$,
 $$\binom{r}{k} = \frac{r(r-1)\cdots(r-k+1)}{k(k-1)\cdots 1} = \frac{r^{\underline{k}}}{k!} = \prod_{j=1}^{k}\frac{r+1-j}{j} \quad (k \ge 0), \qquad \binom{r}{k} = 0 \quad (k < 0).$$
 
-Node: TAR88GD350 · Lean: `TAOCP.binom`
+Node: TAR88GD350 · Lean: `TAOCP.binom`, `TAOCP.S1_2_6.eq3`, `TAOCP.S1_2_6.eq3_neg`
 
 *Explanation.* The quotient (2) makes sense for every real $r$, since it only multiplies and divides by non-zero integers. The upper index may be negative, a fraction or irrational, and the lower index is an integer. For a fixed $k \ge 0$ the value is a polynomial in $r$ of degree $k$ with leading coefficient $1/k!$. The convention of zero for negative $k$ makes many sums run over all integers. The empty product for $k = 0$ gives $1$. In the code of the project, `TAOCP.binom r k` takes `r` in a field and `k` an integer and it is defined by this rule. Mathlib has `Ring.choose r k` for a natural $k$ and `Nat.choose n k` for natural $n$ and $k$, and the project proves that they agree: `TAOCP.binom_natCast` and `TAOCP.binom_eq_ringChoose`.
 
@@ -68,7 +68,7 @@ Node: TAR88GD350 · Lean: `TAOCP.binom`
 **Theorem (the values for lower index 0, 1 and 2, TAOCP eq. 1.2.6(4)).** For every real $r$,
 $$\binom{r}{0} = 1, \qquad \binom{r}{1} = r, \qquad \binom{r}{2} = \frac{r(r-1)}{2}.$$
 
-Node: TARSX7SBQQ · Lean: not yet stated
+Node: TARSX7SBQQ · Lean: `TAOCP.S1_2_6.eq4`
 
 *Explanation.* These are the definition (3) read with $k = 0, 1, 2$. The first is the empty product. For $k = 1$ the numerator is $r$ and the denominator is $1$. For $k = 2$ the numerator is $r(r-1)$ and the denominator is $2 \cdot 1$.  The Lean lemma `TAOCP.binom_zero_right` gives the first of the three, and Mathlib has `Nat.choose_zero_right`, `Nat.choose_one_right` and `Nat.choose_two_right` for natural arguments.
 
@@ -79,7 +79,7 @@ Node: TARSX7SBQQ · Lean: not yet stated
 **Theorem (the form with three factorials, TAOCP eq. 1.2.6(5)).** For integers $n \ge k \ge 0$,
 $$\binom{n}{k} = \frac{n!}{k!\,(n-k)!}.$$
 
-Node: TASM3DCEB1 · Lean: `Nat.choose_eq_factorial_div_factorial`, from Mathlib
+Node: TASM3DCEB1 · Lean: `TAOCP.S1_2_6.eq5`
 
 *Explanation.* This form lets one trade a quotient of factorials for a binomial coefficient and back. It needs $n$ and $k$ to be natural numbers with $k \le n$, since the factorial of a negative integer or of a number larger than the upper index has no meaning here. The Lean lemma `Nat.choose_eq_factorial_div_factorial` states it with a hypothesis `k ≤ n`, and `Nat.choose_mul_factorial_mul_factorial` states it without a division as $\binom{n}{k}\,k!\,(n-k)! = n!$.
 
@@ -90,7 +90,7 @@ Node: TASM3DCEB1 · Lean: `Nat.choose_eq_factorial_div_factorial`, from Mathlib
 **Theorem (the symmetry of the coefficients, TAOCP eq. 1.2.6(6)).** For an integer $n \ge 0$ and every integer $k$,
 $$\binom{n}{k} = \binom{n}{n-k}.$$
 
-Node: TA7P7ECNEB · Lean: `Nat.choose_symm`, from Mathlib
+Node: TA7P7ECNEB · Lean: `TAOCP.S1_2_6.eq6`
 
 *Explanation.* In Pascal's triangle each row reads the same from the left and from the right. The statement holds for all integers $k$: when $k < 0$ or $k > n$ both sides are $0$ by the definition (3), since one of $k$ and $n - k$ is negative. The condition that $n$ is a non-negative integer is needed; for $n = -1$ the value $\binom{-1}{1} = -1$ differs from $\binom{-1}{-2} = 0$. In Lean, `Nat.choose_symm` takes the hypothesis `k ≤ n`, and `Nat.choose_symm_add` is a variant.
 
@@ -101,7 +101,7 @@ Node: TA7P7ECNEB · Lean: `Nat.choose_symm`, from Mathlib
 **Theorem (moving a factor in and out, when $k \ne 0$, TAOCP eq. 1.2.6(7)).** For every real $r$ and every integer $k \ne 0$,
 $$\binom{r}{k} = \frac{r}{k}\binom{r-1}{k-1}.$$
 
-Node: TAPSHK05AG · Lean: not yet stated
+Node: TAPSHK05AG · Lean: `TAOCP.S1_2_6.eq7`
 
 *Explanation.* The identity pulls a factor $r$ out of the numerator of the coefficient and lowers both indices. It is most used in the equivalent forms $k\binom{r}{k} = r\binom{r-1}{k-1}$, valid for all integers $k$, and $\frac{1}{r}\binom{r}{k} = \frac{1}{k}\binom{r-1}{k-1}$, valid when no division by zero occurs. These forms let one absorb a loose factor $k$ or $r$ in a sum into a coefficient. The Mathlib lemma for natural arguments is `Nat.add_one_mul_choose_eq`.
 
@@ -112,7 +112,7 @@ Node: TAPSHK05AG · Lean: not yet stated
 **Theorem (moving a factor in and out, when $k \ne r$, TAOCP eq. 1.2.6(8)).** For every real $r$ and every integer $k \ne r$,
 $$\binom{r}{k} = \frac{r}{r-k}\binom{r-1}{k}.$$
 
-Node: TAH0TQCS7T · Lean: not yet stated
+Node: TAH0TQCS7T · Lean: `TAOCP.S1_2_6.eq8`
 
 *Explanation.* This is the companion of (7), which lowers both indices, and it lowers only the upper one. It is the same as $(r-k)\binom{r}{k} = r\binom{r-1}{k}$, which needs no condition on $k$ and $r$. The book proves it by the symmetry (6) and (7) when $r$ is a positive integer different from $k$, and then extends it to all real $r$ by the fact that both sides of $r\binom{r-1}{k} = (r-k)\binom{r}{k}$ are polynomials in $r$. C1 gives a direct proof.
 
@@ -123,7 +123,7 @@ Node: TAH0TQCS7T · Lean: not yet stated
 **Theorem (the addition formula, TAOCP eq. 1.2.6(9)).** For every real $r$ and every integer $k$,
 $$\binom{r}{k} = \binom{r-1}{k} + \binom{r-1}{k-1}.$$
 
-Node: TA32KRG1YP · Lean: `Nat.choose_succ_succ`, from Mathlib
+Node: TA32KRG1YP · Lean: `TAOCP.S1_2_6.eq9`
 
 *Explanation.* In Pascal's triangle each entry is the sum of the entry above it and the entry above and to the left. The identity holds for real $r$ and for all integers $k$, which is what lets one extend the triangle upward to negative rows. The book gives a proof from (7) and (8) when $r \ne 0$. For natural numbers, Lean states it as `Nat.choose_succ_succ`: $\binom{n+1}{k+1} = \binom{n}{k} + \binom{n}{k+1}$. For a general ring, `Ring.choose_succ_succ` states it for `Ring.choose`.
 
@@ -134,7 +134,7 @@ Node: TA32KRG1YP · Lean: `Nat.choose_succ_succ`, from Mathlib
 **Theorem (a sum along a diagonal, TAOCP eq. 1.2.6(10)).** For every real $r$ and every integer $n \ge 0$,
 $$\sum_{k=0}^{n}\binom{r+k}{k} = \binom{r}{0} + \binom{r+1}{1} + \cdots + \binom{r+n}{n} = \binom{r+n+1}{n}.$$
 
-Node: TAVXNSS0N6 · Lean: `Nat.sum_range_add_choose`, from Mathlib
+Node: TAVXNSS0N6 · Lean: `TAOCP.S1_2_6.eq10`
 
 *Explanation.* The terms lie on a diagonal of Pascal's triangle, each one step down and one step to the right of the one before, and the sum is the entry below the last term and to the right. For natural $r$ Mathlib states the sum as `Nat.sum_range_add_choose`. The general real $r$ is the form that the book proves, and it is used in the proof of (18) below.
 
@@ -146,7 +146,7 @@ $$\sum_{k=0}^{n}\binom{r+k}{k} = \binom{r+n}{n-1} + \binom{r+n}{n} = \binom{r+n+
 **Theorem (a sum down a column, TAOCP eq. 1.2.6(11)).** For integers $m \ge 0$ and $n \ge 0$,
 $$\sum_{k=0}^{n}\binom{k}{m} = \binom{0}{m} + \binom{1}{m} + \cdots + \binom{n}{m} = \binom{n+1}{m+1}.$$
 
-Node: TA9Y0JGGN3 · Lean: `Nat.sum_Icc_choose`, from Mathlib
+Node: TA9Y0JGGN3 · Lean: `TAOCP.S1_2_6.eq11`
 
 *Explanation.* The terms lie in one column of Pascal's triangle, and the sum is the entry that is one step down and to the right of the last. For $m = 1$ it is the sum of an arithmetic progression, $0 + 1 + \cdots + n = \binom{n+1}{2}$. The Lean lemma `Nat.sum_Icc_choose` states the sum over $k$ from $m$ to $n$, which is the same, since the terms with $k < m$ are zero. The proof below is an induction. The book derives it also from (10) with two uses of (6).
 
@@ -159,7 +159,7 @@ where the sum up to $n - 1$ is $\binom{n}{m+1}$ by the hypothesis, and the last 
 **Example (the sum of squares by (11), TAOCP eq. 1.2.6(12)).** For every integer $n \ge 0$,
 $$1^2 + 2^2 + \cdots + n^2 = 2\binom{n+1}{3} + \binom{n+1}{2} = \frac{n(n+1)(2n+1)}{6}.$$
 
-Node: TAVKZESWFB · Lean: not yet stated
+Node: TAVKZESWFB · Lean: `TAOCP.S1_2_6.eq12` (partial)
 
 *Explanation.* The method of the book is to write the summand as a combination of binomial coefficients with the index $k$ in the upper place, and then to apply (11) to each term. Here $k^2 = 2\binom{k}{2} + \binom{k}{1}$. The method works for every polynomial in $k$, since the polynomials $\binom{k}{0}, \binom{k}{1}, \ldots, \binom{k}{m}$ have degrees $0, 1, \ldots, m$ and so form a basis of the polynomials of degree at most $m$. In Lean the sum of the first powers is `Finset.sum_range_id_mul_two`, which has the sum over `range n`, so the index is shifted by one.
 
@@ -170,7 +170,7 @@ Node: TAVKZESWFB · Lean: not yet stated
 **Theorem (the binomial theorem, TAOCP eq. 1.2.6(13)).** For an integer $r \ge 0$ and any numbers $x$ and $y$,
 $$(x+y)^r = \sum_k \binom{r}{k}x^k y^{r-k}.$$
 
-Node: TAER5MY5KP · Lean: `add_pow`, from Mathlib
+Node: TAER5MY5KP · Lean: `TAOCP.S1_2_6.eq13`
 
 *Explanation.* The sum runs over all integers $k$, and the terms with $k < 0$ or $k > r$ are zero, so it is the same as $\sum_{k=0}^{r}$. The book prefers the form with no limits, since manipulations of sums are simpler when the range of the index is the set of all integers. The numbers $x$ and $y$ can be in any commutative ring. Mathlib states it as `add_pow : (x + y) ^ n = ∑ m ∈ range (n + 1), x ^ m * y ^ (n - m) * n.choose m` for a commutative semiring, and `Commute.add_pow` when $x$ and $y$ only commute. The name of the coefficient comes from this theorem.
 
@@ -180,7 +180,7 @@ Node: TAER5MY5KP · Lean: `add_pow`, from Mathlib
 
 **Definition (the convention $0^0 = 1$, TAOCP eq. 1.2.6(14)).** The symbol $0^0$ means $1$.
 
-Node: TAH396BRK7 · Lean: not yet stated
+Node: TAH396BRK7 · Lean: `TAOCP.S1_2_6.eq14`
 
 *Explanation.* The theorem (13) is wrong at $x = 0$ or $y = 0$ unless $0^0 = 1$, as the proof of (13) just showed: with $y = 0$, $(x+0)^r = x^r$ and the sum has the single term $k = r$, $\binom{r}{r}x^r0^0$. The same convention makes $x^0 = 1$ for all $x$, makes the polynomial $\sum_k a_kx^k$ equal to $a_0$ at $x = 0$, and is the one that Lean and Python use: `0 ^ 0 = 1` in Mathlib (`pow_zero`) and `0 ** 0 == 1` in Python. For real functions the limit of $x^y$ at $(0,0)$ does not exist, so the convention is a choice made for algebra and not a result of analysis.
 
@@ -191,7 +191,7 @@ Node: TAH396BRK7 · Lean: not yet stated
 **Theorem (the binomial theorem with one variable, TAOCP eq. 1.2.6(15)).** For every real $r$ and every real $x$ with $|x| < 1$, and also for every integer $r \ge 0$ and every $x$,
 $$\sum_k\binom{r}{k}x^k = (1+x)^r.$$
 
-Node: TA8N294CZG · Lean: `binomialSeries`, from Mathlib
+Node: TA8N294CZG · Lean: `TAOCP.S1_2_6.eq15` (partial), `binomialSeries`, from Mathlib
 
 *Explanation.* This is (13) with $y = 1$. For a non-integer $r$ the sum is an infinite series, since no coefficient $\binom{r}{k}$ with $k \ge 0$ is zero, and it converges for $|x| < 1$. At $x = \pm1$ it can converge or not, depending on $r$. Mathlib has the series as `binomialSeries` in `Mathlib/Analysis/Analytic/Binomial.lean`, with the coefficients `Ring.choose a n`, and `Real.one_add_rpow_hasFPowerSeriesOnBall_zero` states that its sum is $(1+x)^a$ for $|x| < 1$. Newton announced the result in letters of 1676 and gave no proof. Euler tried a proof in 1774, and the first complete proof is due to Gauss in 1812.
 
@@ -217,7 +217,7 @@ By (20), $\binom{n}{k}\binom{n-k}{j} = \binom{n}{j}\binom{n-j}{k}$. Put $N = n -
 **Theorem (negation of the upper index, TAOCP eq. 1.2.6(17)).** For every real $r$ and every integer $k$,
 $$\binom{r}{k} = (-1)^k\binom{k-r-1}{k}.$$
 
-Node: TAZZRHBKEZ · Lean: `Ring.choose_neg`, from Mathlib
+Node: TAZZRHBKEZ · Lean: `TAOCP.S1_2_6.eq17`
 
 *Explanation.* It turns a negative upper index into a positive one, and the reverse. The project has no statement of (17) for `TAOCP.binom` yet. Mathlib has `Ring.choose_neg` in `Mathlib/RingTheory/Binomial.lean`, which is (17) with $r$ replaced by $-r$ and a natural lower index, and for the alternating sum of a row it has `Int.alternating_sum_range_choose`.
 
@@ -228,7 +228,7 @@ Node: TAZZRHBKEZ · Lean: `Ring.choose_neg`, from Mathlib
 **Theorem (an alternating partial sum of a row, TAOCP eq. 1.2.6(18)).** For every real $r$ and every integer $n$,
 $$\sum_{k \le n}\binom{r}{k}(-1)^k = (-1)^n\binom{r-1}{n}.$$
 
-Node: TAZFT7NKQS · Lean: `Int.alternating_sum_range_choose_eq_choose`, from Mathlib
+Node: TAZFT7NKQS · Lean: `TAOCP.S1_2_6.eq18` (partial)
 
 *Explanation.* The sum of the whole row with alternating signs has no closed form for general $r$, but the partial sum up to $n$ has one. The Lean lemma states it for natural $r - 1$ in the form $\sum_{k \le m}(-1)^k\binom{n+1}{k} = (-1)^m\binom{n}{m}$. For $n < 0$ both sides are $0$.
 
@@ -239,7 +239,7 @@ Node: TAZFT7NKQS · Lean: `Int.alternating_sum_range_choose_eq_choose`, from Mat
 **Theorem (negation of the upper index for an integer upper index, TAOCP eq. 1.2.6(19)).** For integers $n \ge 0$ and $m$,
 $$\binom{n}{m} = (-1)^{n-m}\binom{-(m+1)}{n-m}.$$
 
-Node: TA89F6D5F9 · Lean: not yet stated
+Node: TA89F6D5F9 · Lean: `TAOCP.S1_2_6.eq19`
 
 *Explanation.* The upper index $n$ becomes a lower index $n - m$, and the new upper index $-(m+1)$ is negative and fixed when $m$ is fixed. This lets one sum over $n$ instead of over $m$, as in the proof of (24).
 
@@ -250,7 +250,7 @@ Node: TA89F6D5F9 · Lean: not yet stated
 **Theorem (the product of two coefficients with a shared index, TAOCP eq. 1.2.6(20)).** For every real $r$ and all integers $m$ and $k$,
 $$\binom{r}{m}\binom{m}{k} = \binom{r}{k}\binom{r-k}{m-k}.$$
 
-Node: TAJNS2M4G8 · Lean: not yet stated
+Node: TAJNS2M4G8 · Lean: `TAOCP.S1_2_6.eq20`
 
 *Explanation.* The index $m$ stands in the lower place of the first coefficient and in the upper place of the second. The formula moves it to one place only. Both sides count the ways to choose a set of $m$ objects out of $r$ and then a subset of $k$ objects out of those $m$, and the right side first chooses the $k$ objects and then the $m - k$ others. The case $k = 1$ is (7). In Mathlib, the lemma `Nat.choose_mul` states it for natural numbers: $\binom{n}{k}\binom{k}{s} = \binom{n}{s}\binom{n-s}{k-s}$.
 
@@ -263,7 +263,7 @@ For fixed $m$ and $k$ both sides are polynomials in $r$ of degree $m$, and they 
 **Theorem (Vandermonde's convolution, TAOCP eq. 1.2.6(21)).** For all real $r$ and $s$ and every integer $n$,
 $$\sum_k\binom{r}{k}\binom{s}{n-k} = \binom{r+s}{n}.$$
 
-Node: TAK5XM05A4 · Lean: `Nat.add_choose_eq`, from Mathlib
+Node: TAK5XM05A4 · Lean: `TAOCP.S1_2_6.eq21` (partial)
 
 *Explanation.* It is the identity of the section that is used most often. For natural $r$ and $s$ both sides count the $n$-element subsets of a set with $r$ red and $s$ blue elements, and the term for $k$ counts the subsets with $k$ red elements. It is named for A. Vandermonde (1772), but the Chinese treatise of Chu Shih-Chieh (1303) already has it. Mathlib has two versions. `Nat.add_choose_eq` is for natural numbers, with a sum over the antidiagonal of $k$, and `Ring.add_choose_eq` is for a binomial ring, and so for the integers and the rationals, with a natural lower index. The form with real upper indices is the one proved here. Exercise 17 derives it from (15) by comparing the coefficients of $(1+x)^{r+s} = (1+x)^r(1+x)^s$, and the proof of (28) uses it with a negative upper index.
 
@@ -427,7 +427,7 @@ The order to do them: start with 1.2.6-1 to 4, 6, 8 and 9, which are counts and 
 
 ### Lean
 
-The Lean repository tamnd/taocp-lean at main has the definition `TAOCP.binom` for eq. (3), over a field and with an integer lower index, and the lemmas `TAOCP.binom_natCast_right`, `TAOCP.binom_of_neg`, `TAOCP.binom_zero_right` (the first value of eq. (4)), `TAOCP.binom_natCast`, `TAOCP.binom_eq_ringChoose` and `TAOCP.binom_eq_fallingPow_div`. The Stirling numbers of the second file are there too. Every other Node line of this file that has no Mathlib name says "not yet stated". The Mathlib names the statements use are listed here, each found in the source of Mathlib.
+The Lean repository tamnd/taocp-lean at main (commit b48ef97) has the file `TAOCP/V1/S1_2_6.lean`. It states eqs. (3) to (15) and (17) to (21) as `TAOCP.S1_2_6.eq3` to `TAOCP.S1_2_6.eq21`, over a field of characteristic zero, with natural numbers where the book needs them. Four of them are weaker than the book, and their Node lines say "partial". Eq. (12) states the closed form of the sum of squares only. Eq. (15) is the case of a natural exponent. Eqs. (18) and (21) take a natural $n$. It has the definition `TAOCP.binom` for eq. (3), over a field and with an integer lower index, and the lemmas `TAOCP.binom_natCast_right`, `TAOCP.binom_of_neg`, `TAOCP.binom_zero_right` (the first value of eq. (4)), `TAOCP.binom_natCast`, `TAOCP.binom_eq_ringChoose` and `TAOCP.binom_eq_fallingPow_div`. The Stirling numbers of the second file are there too. Every other Node line of this file that has no Lean name says "not yet stated". The Mathlib names the statements use are listed here, each found in the source of Mathlib.
 
 - The coefficient: `Nat.choose`, with `Nat.choose_eq_factorial_div_factorial`, `Nat.choose_symm`, `Nat.choose_succ_succ` and `Nat.choose_eq_descFactorial_div_factorial`. The set of the combinations is `Finset.powersetCard`, with `Finset.card_powersetCard`.
 - The sums: `Nat.sum_range_add_choose` (eq. (10)) and `Nat.sum_Icc_choose` (eq. (11)).
