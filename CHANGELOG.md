@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- C1: the draft of Section 1.3.2, the MIX assembly language: the line, the symbol, the expression, the instruction line, the W-value, the location counter and the pseudo-operations, the literal constant, the local symbol and the future reference, the largest of n words with the time and its mean and variance, and the table of the first 500 primes with its algorithm, its proof and its running time.
 - C1: the draft of Section 1.3.1, description of MIX: the word and the byte, the registers, the fields, the instruction format and the effective address, every group of instructions with its rules and its time, the comparison indicator, the overflow toggle and the input and output devices, with worked examples and complete proofs, and a traced program with its running time.
 - C1: the draft of Section 1.2.11.3, some asymptotic calculations: the sums $P(n)$, $Q(n)$ and $R(n)$, the incomplete gamma function, Theorem A with a complete proof, Watson's lemma, and the asymptotic forms of all three sums.
 - C1: the draft of Section 1.3, why a machine language: the reasons for an invented machine and an assembly language, and how to study Sections 1.3.1 and 1.3.2.
