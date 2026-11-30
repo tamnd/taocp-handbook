@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The MIX assembly language
 
@@ -19,7 +19,7 @@ Section 1.3.2 turns the machine of Section 1.3.1 into a language that a person c
 
 The section has two programs. The first finds the largest of $n$ numbers and is the program whose time is analyzed with the quantity $A$ of Section 1.2.10. The second finds the first 500 primes by trial division and prints them, and it shows features of the language, among them the literal constant and the pseudo-operations. In both programs the time is the sum over the lines of the time of the instruction times the number of runs of the line, so the work of an analysis is to find the number of runs of each line.
 
-The chapter uses the machine of Section 1.3.1, the notation of Section 1.1 and the integers of Section 1.2.4. Its programs are not the listings of the book. They solve the same two problems and have the same structure, and each count of the chapter was found by running the program on a simulator of MIX with the byte size $64$ and also checked by hand.
+The chapter uses the machine of Section 1.3.1, the notation of Section 1.1 and the integers of Section 1.2.4. Its programs are not the listings of the book. They solve the same two problems by the same methods, and each count of the chapter was checked by a run of the listing for the byte size $64$ and also by hand.
 
 ### The ideas
 
@@ -82,13 +82,13 @@ The start address is $3000$. Let the words at $1001, \ldots, 1005$ be $4, 9, 1, 
 
 *Proof.* The definition has nothing to prove, and the example is checked word by word. The line ORIG 3000 puts the location counter at $3000$, and ENT1 N is the first word. Its address part is $N = 5$, which is the bytes $0\;5$, its index is $0$, and the pair $(F, C)$ is $(2, 48 + 1)$, since ENT1 is the operation code $48 + 1$ with the field $2$. The line ADD T,1 has $\pm AA = 1000 = 15 \cdot 64 + 40$, the index $1$, the field $5$ and the code $1$. The line J1P 1B jumps to the nearest line above that has the name 1H, which is $3002 = 46 \cdot 64 + 58$, with the field $2$ of J1P and the code $41$. The line STA RES has the address $3008 = 47 \cdot 64 + 0$, which is the place of the CON line, and the line JMP DONE has $3010 = 47 \cdot 64 + 2$. The word of the literal is at $3011$, because the lines that follow the program end at $3010$, so the first free location is $3011$, and the line SUB has $3011 = 47 \cdot 64 + 3$. The line ALF HELLO has the codes $H = 8$, $E = 5$, $L = 13$, $L = 13$, $O = 16$ of the table of Section 1.3.1. In the run, ENT1 sets $\mathrm{rI}_1 = 5$, and the loop adds the words at $1005, 1004, \ldots, 1001$, which are $3, 7, 1, 9, 4$, so rA takes the values $3, 10, 11, 20, 24$. The instruction J1P falls through when $\mathrm{rI}_1$ is $0$. Then STA puts $24$ in RES, SUB gives $24 - 10 = 14$, and JMP goes to the line HLT. $\square$
 
-**Definition (symbols and numbers, TAOCP Section 1.3.2).** A number is a string of one to ten decimal digits. A symbol is a string of one to ten letters and digits that has at least one letter. A symbol has exactly one value, a full word of MIX. The value comes from the line where the symbol is in the field LOC: it is the location counter if the line is an instruction, CON or ALF line, and it is the value of the address part if the line is an EQU line. A symbol that is never in the field LOC gets a word with the content $0$ after the program, and its value is the address of that word. A symbol is a defined symbol after the line of its definition, and it is a future reference before that line.
+**Definition (symbols and numbers, TAOCP Section 1.3.2).** A number is written with one to ten decimal digits. A symbol is written with one to ten characters, each a letter or a digit, and at least one of them is a letter. A symbol has exactly one value, a full word of MIX. The value comes from the line where the symbol is in the field LOC: it is the location counter if the line is an instruction, CON or ALF line, and it is the value of the address part if the line is an EQU line. A symbol that is never in the field LOC gets a word with the content $0$ after the program, and its value is the address of that word. A symbol is a defined symbol after the line of its definition, and it is a future reference before that line.
 
 Node: 1.3.2-def-symbol · Lean: not yet stated
 
 *Explanation.* The condition that a symbol has a letter makes it different from every number, so the assembler can tell a symbol from a number by its characters. A line EQU is a note to the assembler. It does not set a variable of the program. If a program must have a word with the value $1000$ at run time, the word is made with CON or by instructions. The rule of one value means that a symbol can be in the field LOC of at most one line. The forms nH, nF and nB are the local symbols and belong to a separate block.
 
-*Example.* The strings PRIME, TEMP and 20BY20 are symbols, and 00052 is a number with the value $52$. The string 12345 is a number, since it has no letter, and the string ELEVENCHARS has eleven letters and is too long, so it is not a symbol. In the program of the first example, N is $5$, T is $1000$, BEG is $3000$, RES is $3008$, MSG is $3009$ and DONE is $3010$.
+*Example.* The strings SUM, LOOP2 and 3RD are symbols, and 00072 is a number with the value $72$. The string 12345 is a number, since it has no letter, and the string ELEVENCHARS has eleven letters and is too long, so it is not a symbol. In the program of the first example, N is $5$, T is $1000$, BEG is $3000$, RES is $3008$, MSG is $3009$ and DONE is $3010$.
 
 *Proof.* The definition has nothing to prove. For the example, the symbols N and T have the values of their EQU lines. The location counter is $3000$ after ORIG 3000. It increases by one at each of the lines ENT1, ENTA, ADD, DEC1, J1P, STA, SUB and JMP, so after eight lines it is $3008$ and the CON line RES gets $3008$. The ALF line then has $3009$, and the line HLT has $3010$, which is the value of DONE. $\square$
 
@@ -107,7 +107,7 @@ Node: 1.3.2-def-expression · Lean: not yet stated
 | $20-3:2$ | 138 | $17$, then $8 \cdot 17 + 2$ |
 | $-2*3$ | $-6$ | $-2$, then $-2 \cdot 3$ |
 | $T+N*2$ | 2010 | $1005$, then $1005 \cdot 2$ |
-| $*-3$ | 3002 | $3005 - 3$ |
+| $*+7$ | 3012 | $3005 + 7$ |
 | $3000:5$ | 24005 | $8 \cdot 3000 + 5$ |
 | $1//4$ | $16\;0\;0\;0\;0$ | $\lfloor 64^5 / 4 \rfloor = 268435456 = 16 \cdot 64^4$, for $b = 64$ |
 
@@ -143,13 +143,13 @@ Node: 1.3.2-def-wvalue · Lean: not yet stated
 
 | W-value | Word |
 |---|---|
-| $1,-1000(0:2)$ | $-\,15\;40\;0\;0\;1$ |
-| $-1000(0:2),1$ | $+\,0\;0\;0\;0\;1$ |
+| $-1(0:0),300(4:5)$ | $-\,0\;0\;0\;4\;44$ |
+| $300(4:5),-1$ | $-\,0\;0\;0\;0\;1$ |
 | $2000(0:2),9(3:3)$ | $+\,31\;16\;9\;0\;0$ |
 | $N(4:4),T(2:3)$ | $+\,0\;15\;40\;5\;0$ |
 | $-5$ | $-\,0\;0\;0\;0\;5$ |
 
-*Proof.* In $1,-1000(0:2)$, the first part gives $+\,0\;0\;0\;0\;1$. The second part stores the value $-1000$ in the field $(0:2)$, which has the sign and the first byte. The sign $-$ goes to the position $0$. The value $1000 = 15 \cdot 64 + 40$ gives the bytes $15\;40$, which go to the positions $1$ and $2$, so the word is $-\,15\;40\;0\;0\;1$. In the second line the order is reversed: the part $1$ replaces the whole word, sign included, so the result is $+\,0\;0\;0\;0\;1$. The third line stores $2000 = 31 \cdot 64 + 16$ in $(0:2)$ and the byte $9$ at the position $3$. In the fourth line the byte $5$ goes to the position $4$ and the number $1000$ takes the positions $2$ and $3$. $\square$
+*Proof.* In $-1(0:0),300(4:5)$, the first part stores only the sign of $-1$, so the word becomes $-\,0\;0\;0\;0\;0$. The second part stores $300 = 4 \cdot 64 + 44$ in the bytes $4$ and $5$, and the field $(4:5)$ does not hold the sign, so the sign stays $-$ and the word is $-\,0\;0\;0\;4\;44$. In the second line the order is reversed: the part $300(4:5)$ gives $+\,0\;0\;0\;4\;44$, and then the part $-1$ with the default field replaces the whole word, sign included, so the result is $-\,0\;0\;0\;0\;1$. The third line stores $2000 = 31 \cdot 64 + 16$ in $(0:2)$ and the byte $9$ at the position $3$. In the fourth line the byte $5$ goes to the position $4$ and the number $1000$ takes the positions $2$ and $3$. $\square$
 
 **Definition (the location counter, ORIG and EQU, TAOCP Section 1.3.2).** The location counter is a nonnegative number that the assembler keeps while it reads the lines, and it must fit in two bytes. The sign $*$ in an expression has the value of the counter at the line. A line ORIG with the W-value $w$ in its address sets the counter to $w$ and makes no word. A line EQU with the W-value $w$ in its address gives the symbol of its field LOC the value $w$, and it changes neither the counter nor memory. The address of an ORIG line and of an EQU line may use only defined symbols.
 
@@ -221,7 +221,7 @@ Node: 1.3.2-def-future · Lean: not yet stated
 
 *Explanation.* The rule is a limit that the assembler needs. When the assembler reads the lines from the first to the last, a future reference has no value yet. If the symbol were an operand, the value of the expression would have to wait, and if it were in an ORIG line, the counter would not be known and the values of all the next symbols would have to wait. The rule makes the next theorem true.
 
-*Example.* The line JMP DONE, which comes before the line DONE, is correct. The lines LDA DONE+1 and CON 3F are not correct if the symbol is not yet defined, because the symbol is an operand in the first one and the address of a CON line in the second one. The line ORIG DONE before the definition of DONE is not correct. The line ORIG DONE after the definition of DONE is correct.
+*Example.* The line JMP DONE, which comes before the line DONE, is correct. The lines ENT1 DONE-2 and CON DONE are not correct if DONE is not yet defined, because the symbol is an operand in the first one and the address of a CON line in the second one. The line ORIG DONE before the definition of DONE is not correct. The line ORIG DONE after the definition of DONE is correct.
 
 *Proof.* The definition has nothing to prove. The examples follow from the rule: a lone future symbol in the $A$-part of JMP is allowed, and in an expression, a CON address or an ORIG address it is not. $\square$
 
@@ -323,7 +323,7 @@ The answer is rA $= 9$ and $\mathrm{rI}_2 = 3$, which is the place of the number
 
 Node: 1.3.2-anal-progM · Lean: not yet stated
 
-*Explanation.* The count $A$ is the number of times that the largest value changes in the scan, and it is the quantity $A$ of Section 1.2.10 for the numbers read from $X[n]$ down to $X[1]$. The terms $5n$ and $3$ do not depend on the data. The term $4A$ is the cost of the changes, with $4$ u for the three lines of the update and the jump that goes back.
+*Explanation.* The count $A$ is the number of times that the largest value changes in the scan, and it is the quantity $A$ of Section 1.2.10 for the numbers read from $X[n]$ down to $X[1]$. The terms $5n$ and $3$ do not depend on the data. The term $4A$ is the cost of the changes, with $4$ u for the three lines of the update and the jump that goes back. The listing of TAOCP for the same task orders its lines in another way and takes $(5n + 3A + 5)$ u. The count $A$ is the same for both listings, and only the constants differ.
 
 *Example.* For $n = 5$ the data $1,2,3,4,5$ has $A = 0$ and takes $28$ u, the data $5,4,3,2,1$ has $A = 4$ and takes $44$ u, and the data $31,27,64,11,45$ has $A = 1$ and takes $5 \cdot 5 + 4 + 3 = 32$ u. The case $n = 1$ takes $8$ u. These times are those of a run of the program.
 
@@ -333,58 +333,78 @@ Node: 1.3.2-anal-progM · Lean: not yet stated
 
 Node: 1.3.2-thm-progM-mean · Lean: not yet stated
 
-*Explanation.* The statement uses the result of Section 1.2.10 for the number of changes of the largest value, and it applies the rule that a constant factor multiplies the variance by its square. The mean grows like $\ln n$, so for large $n$ the time is $5n$ plus a small term.
+*Explanation.* The statement uses the result of Section 1.2.10 for the number of changes of the largest value, and it applies the rule that a constant factor multiplies the variance by its square. The mean grows like $\ln n$, so for large $n$ the time is $5n$ plus a small term. The proof below uses the ranks of the numbers, which is a different route from the generating function of Section 1.2.10.
 
 *Example.* For $n = 5$, the $120$ orders have $A = 0, 1, 2, 3, 4$ with the counts $24, 50, 35, 10, 1$, and the mean is $(50 + 70 + 30 + 4)/120 = 77/60$, which equals $H_5 - 1$ since $H_5 = 137/60$. The mean time is $5 \cdot 5 + 4 \cdot 77/60 + 3 = 497/15$, which is the value of the formula $5n + 4H_n - 1$, and a run of the program on all $120$ orders gives the same value. The variance of $A$ is $H_5 - H_5^{(2)} = 137/60 - 5269/3600 = 2951/3600$, so the variance of the time is $16 \cdot 2951/3600 = 2951/225$, which is the value that the run gives.
 
 *Proof.* For $1 \le k < n$, let $a_k = 1$ if $X[k]$ is larger than each of $X[k+1], \ldots, X[n]$ and $a_k = 0$ otherwise, so $A = \sum a_k$. Among the $n - k + 1$ numbers $X[k], \ldots, X[n]$, each is equally likely to be the largest, so $a_k = 1$ with the probability $1/(n - k + 1)$. The variables $a_k$ are independent. To see this, let $r_k$ be the rank of $X[k]$ among $X[k], \ldots, X[n]$, a number from $1$ to $n - k + 1$. An order determines the list $(r_1, \ldots, r_n)$, and from the list the order is rebuilt by placing the numbers from the right to the left. So the map is a bijection from the $n!$ orders to the lists with $1 \le r_k \le n - k + 1$, whose number is $n!$. Hence every list is equally likely, the $r_k$ are independent, and each is uniform. Since $a_k$ depends on $r_k$ only, the $a_k$ are independent. With $j = n - k + 1$, which runs from $2$ to $n$, the mean is $\sum_{j=2}^{n} 1/j = H_n - 1$. The variance of a sum of independent variables is the sum of the variances, and $a_k$ has the variance $(1/j)(1 - 1/j)$, so the variance of $A$ is $\sum_{j=2}^{n} (1/j - 1/j^2) = (H_n - 1) - (H_n^{(2)} - 1) = H_n - H_n^{(2)}$. The time is $5n + 3 + 4A$, so its mean is $5n + 3 + 4(H_n - 1) = 5n + 4H_n - 1$, and its variance is $16$ times that of $A$. $\square$
 
-**Algorithm (the first 500 primes by trial division, TAOCP Section 1.3.2, Algorithm 1.3.2P).** The steps use the number $J$ of primes found, the candidate $N$, an index $K$ and the table $\mathrm{PRIME}[1], \mathrm{PRIME}[2], \ldots$. P1. Set $\mathrm{PRIME}[1] \leftarrow 2$, $N \leftarrow 3$ and $J \leftarrow 1$. P2. Set $J \leftarrow J + 1$ and $\mathrm{PRIME}[J] \leftarrow N$. P3. If $J = 500$, go to P9. P4. Set $N \leftarrow N + 2$. P5. Set $K \leftarrow 2$. P6. Divide $N$ by $\mathrm{PRIME}[K]$, with the quotient $q$ and the remainder $r$. If $r = 0$, go to P4. P7. If $q \le \mathrm{PRIME}[K]$, go to P2. P8. Set $K \leftarrow K + 1$ and go to P6. P9. Print the table of $\mathrm{PRIME}[1], \ldots, \mathrm{PRIME}[500]$.
+**Algorithm (the first 500 primes by trial division, TAOCP Section 1.3.2, Algorithm 1.3.2P).** The input is the number $L \ge 2$ of primes wanted, and the section uses $L = 500$. The output is the table $P[1], \ldots, P[L]$ of the first $L$ primes in increasing order. The table is built in place, and each odd candidate $n$ is tested only by the odd primes that are already in it.
 
 Node: Algorithm 1.3.2P · Lean: not yet stated
 
-*Explanation.* The algorithm tests each odd number $N$ for division by the odd primes already found, in order. It stops with "composite" when a prime divides $N$. It stops with "prime" when the quotient is not larger than the divisor, since a larger divisor would not give a new factor. It never divides by an even number, and it never needs a square root.
+*The steps.*
 
-*Example.* The first values are as follows. $N = 3$ is entered at P1 and P2 with $J = 2$. For $N = 5$, $K = 2$ and the divisor is $3$ with $q = 1$, $r = 2$, so $q \le 3$ and $5$ is a prime. For $N = 9$, $q = 3$ and $r = 0$, so $9$ is not a prime. For $N = 13$, the divisor $3$ gives $q = 4 > 3$ and $r = 1$, so $K$ becomes $3$, and the divisor $5$ gives $q = 2 \le 5$, so $13$ is a prime. The 500th prime found is $3571$.
+```text
+FirstPrimes(L):                          -- L >= 2
+  P[1] := 2;  P[2] := 3;  j := 2;  n := 3
+  while j < L:
+    n := n + 2                           -- the next odd candidate
+    if IsPrime(n, P):
+      j := j + 1;  P[j] := n
+  return P[1..L]
+
+IsPrime(n, P):                           -- n >= 5 odd, P holds the primes < n
+  k := 2
+  loop:
+    q := n div P[k];  r := n mod P[k]
+    if r = 0: return false               -- P[k] divides n
+    if q <= P[k]: return true            -- then n < (P[k] + 1)^2
+    k := k + 1
+```
+
+*Explanation.* The algorithm tests each odd number $n$ for division by the odd primes already found, in order. It answers "composite" when a prime divides $n$. It answers "prime" when the quotient is not larger than the divisor $p$, since then $n < (p + 1)^2$, and a composite $n$ would have a prime factor not larger than $p$. It never divides by an even number, and it never needs a square root.
+
+*Example.* The table starts as $2, 3$. For $n = 5$, the divisor $P[2] = 3$ gives $q = 1$ and $r = 2$, so $q \le 3$ and $5$ is prime. For $n = 9$, $q = 3$ and $r = 0$, so $9$ is not prime. For $n = 13$, the divisor $3$ gives $q = 4 > 3$ and $r = 1$, so $k$ becomes $3$, and the divisor $5$ gives $q = 2 \le 5$, so $13$ is prime. For $L = 500$ the last entry is $P[500] = 3571$.
 
 *Proof.* The proof has four parts. Let $\pi(x)$ be the number of primes $\le x$.
 
-(1) The invariant. When control arrives at P4, the number $N$ is odd with $N \ge 3$, the table holds the primes $\le N$ in increasing order, and $J = \pi(N)$. This holds at the first arrival, with $N = 3$ and the table $2, 3$. Let it hold for $N$. The number $N + 1$ is even and larger than $2$, so it is not prime. Hence the primes $\le N + 2$ are those $\le N$, with $N + 2$ added if $N + 2$ is prime. By parts (2) and (3) below, the candidate $N + 2$ reaches P2 if and only if it is prime, and P2 then appends it to the table. So the invariant holds at the next arrival at P4, whether the candidate was prime or composite.
+(1) The invariant. At each test of the condition $j < L$, the number $n$ is odd with $n \ge 3$, the table $P[1], \ldots, P[j]$ holds the primes $\le n$ in increasing order, and $j = \pi(n)$. This holds at the first test, with $n = 3$ and the table $2, 3$. Let it hold for $n$, with $j < L$. The number $n + 1$ is even and larger than $2$, so it is not prime. Hence the primes $\le n + 2$ are those $\le n$, with $n + 2$ added if $n + 2$ is prime. By parts (2) and (3) below, IsPrime$(n + 2, P)$ returns true if and only if $n + 2$ is prime, and then the loop body appends it. So the invariant holds at the next test.
 
-(2) A zero remainder. Let $N \ge 5$ be odd, with all primes below $N$ in the table. If $r = 0$ at P6 for the divisor $p = \mathrm{PRIME}[K]$, then $p$ divides $N$ and $1 < p < N$, since $p$ is in the table and $N$ is not. So $N$ is composite, and the program goes to P4.
+(2) A zero remainder. Let $n \ge 5$ be odd, with all primes below $n$ in the table. If $r = 0$ for the divisor $p = P[k]$, then $p$ divides $n$ and $1 < p < n$, since $p$ is in the table and $n$ is not. So $n$ is composite, and the answer false is right.
 
-(3) The exit at P7. Suppose that the program goes from P7 to P2 with the divisor $p$. No earlier divisor divided $N$, the divisor $p$ does not divide $N$, and the number $2$ does not divide the odd number $N$. So no prime that is $\le p$ divides $N$. Since $r \ne 0$ and $q = \lfloor N/p \rfloor \le p$, the number satisfies $N = qp + r < (q + 1)p \le p(p + 1) < (p + 1)^2$. Suppose that $N$ is composite. Its smallest prime factor $\ell$ satisfies $\ell^2 \le N$, and $\ell > p$ since no prime $\le p$ divides $N$, so $\ell \ge p + 1$ and $N \ge (p + 1)^2$. This contradicts $N < (p + 1)^2$, so $N$ is prime. Now let $N$ be composite, with the smallest prime factor $\ell$, which is odd and less than $N$, so $\ell$ is in the table. The program cannot leave the loop at P7 for a divisor $p < \ell$, because that would prove $N$ prime. It cannot leave at P6 for such a divisor either, since $p < \ell$ does not divide $N$. So it tries every divisor up to $\ell$, and at $\ell$ it finds $r = 0$ and goes to P4. By (2) and (3), the candidate reaches P2 if and only if it is prime.
+(3) The test $q \le P[k]$. Suppose that IsPrime returns true at the divisor $p$. No earlier divisor divided $n$, the divisor $p$ does not divide $n$, and $2$ does not divide the odd number $n$. So no prime $\le p$ divides $n$. Since $r \ne 0$ and $q = \lfloor n/p \rfloor \le p$, the number satisfies $n = qp + r < (q + 1)p \le p(p + 1) < (p + 1)^2$. Suppose that $n$ is composite. Its smallest prime factor $\ell$ satisfies $\ell^2 \le n$, and $\ell > p$ since no prime $\le p$ divides $n$, so $\ell \ge p + 1$ and $n \ge (p + 1)^2$. This contradicts $n < (p + 1)^2$, so $n$ is prime. Now let $n$ be composite, with the smallest prime factor $\ell$, which is odd and less than $n$, so $\ell$ is in the table. The loop cannot return true at a divisor $p < \ell$, because that would prove $n$ prime. It cannot return false at such a divisor either, since $p < \ell$ does not divide $n$. So it reaches $\ell$, finds $r = 0$ and returns false. Hence IsPrime returns true if and only if $n$ is prime.
 
-(4) The program stops and never goes past the table. For a composite $N$, the loop ends at $\ell$ by part (3). For a prime $N \ge 5$, Bertrand's postulate with $m = (N - 1)/2 \ge 2$ gives a prime $p$ with $m < p < 2m = N - 1$. This $p$ is in the table, it is odd, and $2p > N - 1$, so $2p \ge N$ and $q = \lfloor N/p \rfloor \le 2 < p$. So the loop stops at $p$ at the latest, and the divisor never goes past the entries of the table. Since there are infinitely many primes, $J$ reaches $500$, and the table then holds the first $500$ primes, since the invariant says that the table is the list of the primes $\le N$ in order. $\square$
+(4) The loop stops and $k$ never goes past the table. For a composite $n$, the loop ends at $\ell$ by part (3). For a prime $n \ge 5$, Bertrand's postulate with $m = (n - 1)/2 \ge 2$ gives a prime $p$ with $m < p < 2m = n - 1$. This $p$ is in the table, it is odd, and $2p > n - 1$, so $2p \ge n$ and $q = \lfloor n/p \rfloor \le 2 < p$. So the loop stops at $p$ at the latest. Since there are infinitely many primes, $j$ reaches $L$, and by the invariant the table then holds the first $L$ primes. $\square$
 
-**Program (the table of primes in MIX, TAOCP Section 1.3.2, Program 1.3.2P).** The program builds the table in the words $1001, \ldots, 1500$, so $\mathrm{PRIME}[j]$ is at $1000 + j$, and it prints the table on the line printer, unit $18$, in $25$ lines of $20$ numbers each. Each number has four digits, and a blank follows it. It requires that byte $5$ of the words $2000, \ldots, 2019$ be $0$ when the program starts, which is true after the memory is cleared.
+**Program (the table of primes in MIX, TAOCP Section 1.3.2, Program 1.3.2P).** The program builds the table in the words $1001, \ldots, 1500$, so $P[j]$ is at $1000 + j$, and it prints the table on the line printer, unit $18$, in $25$ lines of $20$ numbers each. Each number has four digits, and a blank follows it. A printed line is the $24$ words $2000, \ldots, 2023$. The program writes only the bytes $1$ to $4$ of the words $2000, \ldots, 2019$, so it requires that byte $5$ of these words and all of the words $2020, \ldots, 2023$ be $0$ when it starts, which is true after the memory is cleared.
 
 Node: Program 1.3.2P · Lean: not yet stated
 
-*Idea.* The register $\mathrm{rI}_1$ is $J$, $\mathrm{rI}_2$ is $N$ and $\mathrm{rI}_3$ is $K$. The division is done on the pair rA, rX, with $\mathrm{rA} = 0$ and $\mathrm{rX} = N$, which gives the quotient in rA and the remainder in rX. The test of P7 is a comparison of the quotient with the divisor. For the output, the program turns each number into ten characters with CHAR, stores the last four digits in the first four bytes of one word of the buffer, and prints a line of $24$ words.
+*Idea.* The register $\mathrm{rI}_1$ is $j$, $\mathrm{rI}_2$ is $n$ and $\mathrm{rI}_3$ is $k$. The division is done on the pair rA, rX, with $\mathrm{rA} = 0$ and $\mathrm{rX} = n$, which gives the quotient in rA and the remainder in rX. The test $q \le P[k]$ is a comparison of the quotient with the divisor. The loop of IsPrime is rotated: its first line increases $k$, so ENT3 sets $k = 1$ and the first division uses $P[2] = 3$. A prime candidate falls through the last test of the loop into the lines that store it, and a composite one jumps back to the next candidate. For the output, the program turns each number into ten characters with CHAR, stores the last four digits in the first four bytes of one word of the buffer, and prints a line of $24$ words.
 
 *The program.* The symbols are $\mathrm{TAB} = 1000$, $\mathrm{BUF} = 2000$, $\mathrm{PL} = 500$ and $\mathrm{PRN} = 18$. The table has the listing, with the time of each line, the frequency of each line in a run to the table of $PL$ primes, and the words for $b = 64$. The numbers $E$, $D$ and $c$ are defined below.
 
 | Location | Line | Time | Frequency | Word |
 |---|---|---|---|---|
-| 3000 | BEGIN ENT1 1 | 1 | 1 | $+\,0\;1\;0\;2\;49$ |
-| 3001 | ENTA 2 | 1 | 1 | $+\,0\;2\;0\;2\;48$ |
-| 3002 | STA TAB+1 | 2 | 1 | $+\,15\;41\;0\;5\;24$ |
+| 3000 | BEGIN ENTA 2 | 1 | 1 | $+\,0\;2\;0\;2\;48$ |
+| 3001 | STA TAB+1 | 2 | 1 | $+\,15\;41\;0\;5\;24$ |
+| 3002 | ENT1 1 | 1 | 1 | $+\,0\;1\;0\;2\;49$ |
 | 3003 | ENT2 3 | 1 | 1 | $+\,0\;3\;0\;2\;50$ |
-| 3004 | FOUND INC1 1 | 1 | $PL - 1$ | $+\,0\;1\;0\;0\;49$ |
-| 3005 | ST2 TAB,1 | 2 | $PL - 1$ | $+\,15\;40\;1\;5\;26$ |
-| 3006 | CMP1 =PL= | 2 | $PL - 1$ | $+\,47\;24\;0\;5\;57$ |
-| 3007 | JE PRINT | 1 | $PL - 1$ | $+\,47\;10\;0\;5\;39$ |
-| 3008 | NEXT INC2 2 | 1 | $E$ | $+\,0\;2\;0\;0\;50$ |
-| 3009 | ENT3 2 | 1 | $E$ | $+\,0\;2\;0\;2\;51$ |
-| 3010 | TRY ENTA 0 | 1 | $D$ | $+\,0\;0\;0\;2\;48$ |
-| 3011 | ENTX 0,2 | 1 | $D$ | $+\,0\;0\;2\;2\;55$ |
-| 3012 | DIV TAB,3 | 12 | $D$ | $+\,15\;40\;3\;5\;4$ |
-| 3013 | JXZ NEXT | 1 | $D$ | $+\,47\;0\;0\;1\;47$ |
-| 3014 | CMPA TAB,3 | 2 | $D - c$ | $+\,15\;40\;3\;5\;56$ |
-| 3015 | INC3 1 | 1 | $D - c$ | $+\,0\;1\;0\;0\;51$ |
-| 3016 | JG TRY | 1 | $D - c$ | $+\,47\;2\;0\;6\;39$ |
-| 3017 | JMP FOUND | 1 | $PL - 2$ | $+\,46\;60\;0\;0\;39$ |
+| 3004 | JMP FOUND | 1 | 1 | $+\,47\;6\;0\;0\;39$ |
+| 3005 | NEXT INC2 2 | 1 | $E$ | $+\,0\;2\;0\;0\;50$ |
+| 3006 | ENT3 1 | 1 | $E$ | $+\,0\;1\;0\;2\;51$ |
+| 3007 | TRY INC3 1 | 1 | $D$ | $+\,0\;1\;0\;0\;51$ |
+| 3008 | ENTA 0 | 1 | $D$ | $+\,0\;0\;0\;2\;48$ |
+| 3009 | ENTX 0,2 | 1 | $D$ | $+\,0\;0\;2\;2\;55$ |
+| 3010 | DIV TAB,3 | 12 | $D$ | $+\,15\;40\;3\;5\;4$ |
+| 3011 | JXZ NEXT | 1 | $D$ | $+\,46\;61\;0\;1\;47$ |
+| 3012 | CMPA TAB,3 | 2 | $D - c$ | $+\,15\;40\;3\;5\;56$ |
+| 3013 | JG TRY | 1 | $D - c$ | $+\,46\;63\;0\;6\;39$ |
+| 3014 | FOUND INC1 1 | 1 | $PL - 1$ | $+\,0\;1\;0\;0\;49$ |
+| 3015 | ST2 TAB,1 | 2 | $PL - 1$ | $+\,15\;40\;1\;5\;26$ |
+| 3016 | CMP1 =PL= | 2 | $PL - 1$ | $+\,47\;24\;0\;5\;57$ |
+| 3017 | JL NEXT | 1 | $PL - 1$ | $+\,46\;61\;0\;4\;39$ |
 | 3018 | PRINT ENT1 1 | 1 | 1 | $+\,0\;1\;0\;2\;49$ |
 | 3019 | LINE JBUS *(PRN) | 1 | 25 | $+\,47\;11\;0\;18\;34$ |
 | 3020 | ENT5 0 | 1 | 25 | $+\,0\;0\;0\;2\;53$ |
@@ -403,11 +423,11 @@ Node: Program 1.3.2P · Lean: not yet stated
 | 3033 | the literal $20$ | | | $+\,0\;0\;0\;0\;20$ |
 | 3034 | the literal $PL$ | | | $+\,0\;0\;0\;7\;52$ |
 
-The frequencies of the lines of the printing part are those for $PL = 500$. The line with the frequency $PL - 1$ at FOUND is the part that records a prime. The line 3017 runs once for each prime that is found by the test of P7, which does not include the first prime $3$, so $PL - 2$ times.
+The frequencies of the lines of the printing part are those for $PL = 500$. The four lines at FOUND record a prime, and they run once for each prime except $2$. The line JL NEXT jumps after each of these runs except the last, so $PL - 2$ times, and after the last one control falls into PRINT.
 
 *A run.* A small table shows the idea. Let $PL = 8$, so the program stops after the primes $2, 3, 5, 7, 11, 13, 17, 19$. The table lists each execution of DIV: the register $\mathrm{rI}_1$ is the number of primes in the table, and the results are the quotient in rA and the remainder in rX. The last column gives the next step.
 
-| $N$ | $\mathrm{rI}_1$ | $\mathrm{rI}_3$ | Divisor | rA | rX | Next step |
+| $n$ | $\mathrm{rI}_1$ | $\mathrm{rI}_3$ | Divisor | rA | rX | Next step |
 |---|---|---|---|---|---|---|
 | 5 | 2 | 2 | 3 | 1 | 2 | prime (JG does not jump) |
 | 7 | 3 | 2 | 3 | 2 | 1 | prime |
@@ -421,19 +441,19 @@ The frequencies of the lines of the printing part are those for $PL = 500$. The 
 | 19 | 7 | 2 | 3 | 6 | 1 | divisor 5 |
 | 19 | 7 | 3 | 5 | 3 | 4 | prime |
 
-The values are $E = 8$ (the odd numbers $5, 7, \ldots, 19$), $D = 11$ (the lines of the table) and $c = 2$ (the numbers $9$ and $15$). The frequencies of the lines are $1, 1, 1, 1$ for the lines to $3003$, $7$ for the four lines of FOUND, $8$ for NEXT and ENT3, $11$ for the four lines at TRY, $9$ for the three lines CMPA, INC3 and JG, and $6$ for JMP FOUND. The time to the jump to PRINT is $5 + 7 \cdot 6 + 6 + 8 \cdot 2 + 11 \cdot 15 + 9 \cdot 4 = 270$ u, which is also the time of the run up to the jump to PRINT. The table at the end is $2, 3, 5, 7, 11, 13, 17, 19$.
+The values are $E = 8$ (the odd numbers $5, 7, \ldots, 19$), $D = 11$ (the lines of the table) and $c = 2$ (the numbers $9$ and $15$). The frequencies of the lines are $1$ for the five lines to $3004$, $8$ for NEXT and ENT3, $11$ for the five lines at TRY, $9$ for CMPA and JG, and $7$ for the four lines of FOUND. The time up to the fall into PRINT is $6 + 8 \cdot 2 + 11 \cdot 16 + 9 \cdot 3 + 7 \cdot 6 = 267$ u. The table at the end is $2, 3, 5, 7, 11, 13, 17, 19$.
 
-*Correctness.* The program follows Algorithm 1.3.2P. The first four lines do P1: they put $2$ in $\mathrm{TAB}[1]$, $N = 3$ in $\mathrm{rI}_2$ and $J = 1$ in $\mathrm{rI}_1$. The line FOUND is P2: it adds one to $\mathrm{rI}_1$ and stores $\mathrm{rI}_2$ at $\mathrm{TAB} + \mathrm{rI}_1$. The line CMP1 and the line JE do P3. The line NEXT is P4 and ENT3 is P5, with $K = 2$. The lines at TRY are P6: with $\mathrm{rA} = 0$ and $\mathrm{rX} = N$, the division by $\mathrm{TAB}[K]$ cannot overflow since $0 < \mathrm{TAB}[K]$, and it gives $q$ in rA and $r$ in rX. The line JXZ goes to P4 if $r = 0$. The lines CMPA and JG do P7: the comparison of $q$ with the divisor, and the jump back to TRY if $q$ is larger. INC3 is in P8 and is done before the jump, which is harmless: the comparison indicator does not change in INC3, and when $q \le \mathrm{PRIME}[K]$ the register $\mathrm{rI}_3$ is not used again before it is set at P5. The line JMP FOUND takes the program back to P2. For the print, the register $\mathrm{rI}_1$ goes from $1$ to $501$, and in each line the register $\mathrm{rI}_5$ counts $20$ columns. For each column, the line LDA brings $\mathrm{TAB}[\mathrm{rI}_1]$ into rA, CHAR puts its ten decimal digits in rA and rX with the digit $d$ as the code $30 + d$, and STX with the field $(1:4)$ puts the last four bytes of rX, which are the last four digits, in the bytes $1$ to $4$ of the word $\mathrm{BUF} + \mathrm{rI}_5$. The byte $5$ is a blank by the requirement of the program. All the primes are below $10000$, so four digits are enough, and the largest is $3571$. After $20$ columns, OUT sends the $24$ words, and the four words that the program does not fill give blanks. The line JBUS at LINE waits until the printer has finished the last line, so the buffer is not changed while it is printed. After a line, CMP1 compares $\mathrm{rI}_1$ with $500$, and JLE goes back if $\mathrm{rI}_1 \le 500$, so the program prints $25$ lines. The first line is `0002 0003 0005 0007 0011 0013 0017 0019 0023 0029 0031 0037 0041 0043 0047 0053 0059 0061 0067 0071` and the last is `3433 3449 3457 3461 3463 3467 3469 3491 3499 3511 3517 3527 3529 3533 3539 3541 3547 3557 3559 3571`. $\square$
+*Correctness.* The program follows Algorithm 1.3.2P. The first four lines put $2$ in $\mathrm{TAB}[1]$, $j = 1$ in $\mathrm{rI}_1$ and $n = 3$ in $\mathrm{rI}_2$, and JMP FOUND then stores $3$ as $\mathrm{TAB}[2]$ with $j = 2$, which completes the first line of FirstPrimes. The four lines at FOUND add one to $\mathrm{rI}_1$, store $\mathrm{rI}_2$ at $\mathrm{TAB} + \mathrm{rI}_1$ and test $j < L$: JL NEXT goes on to the next candidate, and otherwise control falls into PRINT. The line NEXT adds $2$ to $n$, and ENT3 sets $k = 1$. The lines at TRY are the loop of IsPrime. INC3 increases $k$, so the first divisor is $\mathrm{TAB}[2] = 3$. With $\mathrm{rA} = 0$ and $\mathrm{rX} = n$, the division by $\mathrm{TAB}[k]$ cannot overflow since $0 < \mathrm{TAB}[k]$, and it gives $q$ in rA and $r$ in rX. The line JXZ goes to NEXT if $r = 0$, which is the answer false. The lines CMPA and JG compare $q$ with the divisor. If $q$ is larger, JG goes back to TRY for the next divisor, and otherwise control falls into FOUND, which is the answer true. For the print, the register $\mathrm{rI}_1$ goes from $1$ to $501$, and in each line the register $\mathrm{rI}_5$ counts $20$ columns. For each column, the line LDA brings $\mathrm{TAB}[\mathrm{rI}_1]$ into rA, CHAR puts its ten decimal digits in rA and rX with the digit $d$ as the code $30 + d$, and STX with the field $(1:4)$ puts the last four bytes of rX, which are the last four digits, in the bytes $1$ to $4$ of the word $\mathrm{BUF} + \mathrm{rI}_5$. The byte $5$ is a blank by the requirement of the program. All the primes are below $10000$, so four digits are enough, and the largest is $3571$. After $20$ columns, OUT sends the $24$ words, and the four words that the program does not fill give blanks. The line JBUS at LINE waits until the printer has finished the last line, so the buffer is not changed while it is printed. After a line, CMP1 compares $\mathrm{rI}_1$ with $500$, and JLE goes back if $\mathrm{rI}_1 \le 500$, so the program prints $25$ lines. The first line is `0002 0003 0005 0007 0011 0013 0017 0019 0023 0029 0031 0037 0041 0043 0047 0053 0059 0061 0067 0071` and the last is `3433 3449 3457 3461 3463 3467 3469 3491 3499 3511 3517 3527 3529 3533 3539 3541 3547 3557 3559 3571`. $\square$
 
-**Theorem (the running time of Program 1.3.2P, TAOCP Section 1.3.2).** Let $E$ be the number of odd candidates $N \ge 5$ that go through P4, let $D$ be the number of divisions, and let $c$ be the number of candidates that are composite. The time of the program from the start to the jump to PRINT is $7\,PL - 3 + 2E + 19D - 4c$ u. For $PL = 500$, $E = 1784$, $c = 1286$ and $D = 9538$, and the time is $183143$ u. The printing part takes $9652$ u without the time that JBUS spends while it waits for the printer, so the whole run takes $192795$ u plus the waiting.
+**Theorem (the running time of Program 1.3.2P, TAOCP Section 1.3.2).** Let $E$ be the number of odd candidates $n \ge 5$ that are tested, let $D$ be the number of divisions, and let $c$ be the number of candidates that are composite. The time of the program from the start to the fall into PRINT is $6\,PL + 2E + 19D - 3c$ u. For $PL = 500$, $E = 1784$, $c = 1286$ and $D = 9538$, and the time is $183932$ u. The printing part takes $9652$ u without the time that JBUS spends while it waits for the printer, so the whole run takes $193584$ u plus the waiting.
 
 Node: 1.3.2-anal-progP · Lean: not yet stated
 
-*Explanation.* The division is the main cost: $12 \cdot 9538 = 114456$ u of the $183143$ u, which is about $62$ percent. The quantities $E$ and $c$ follow from the primes, and the count $D$ is found by running the algorithm. The count $D$ has no simple formula: the number of divisions for a prime $N$ is the number of odd primes up to the first one with $q \le p$, and for a composite it is the place of its smallest prime factor among the odd primes.
+*Explanation.* The division is the main cost: $12 \cdot 9538 = 114456$ u of the $183932$ u, which is about $62$ percent. The quantities $E$ and $c$ follow from the primes, and the count $D$ is found by running the algorithm. The count $D$ has no simple formula: the number of divisions for a prime $n$ is the number of odd primes up to the first one with $q \le p$, and for a composite it is the place of its smallest prime factor among the odd primes.
 
-*Example.* For $PL = 8$, the formula gives $7 \cdot 8 - 3 + 2 \cdot 8 + 19 \cdot 11 - 4 \cdot 2 = 56 - 3 + 16 + 209 - 8 = 270$, which agrees with the run above. For $PL = 500$, the formula gives $3500 - 3 + 3568 + 181222 - 5144 = 183143$.
+*Example.* For $PL = 8$, the formula gives $6 \cdot 8 + 2 \cdot 8 + 19 \cdot 11 - 3 \cdot 2 = 48 + 16 + 209 - 6 = 267$, which agrees with the run above. For $PL = 500$, the formula gives $3000 + 3568 + 181222 - 3858 = 183932$.
 
-*Proof.* The counts of the lines come from the structure. The lines FOUND run once for each prime that is entered in the table, except $2$, which BEGIN stores: that is $PL - 1$ times. At the end of the loop, the line JE does not jump $PL - 2$ times and goes on to NEXT, so NEXT and ENT3 run once for each candidate, and that number is $E$. The lines at TRY run once for each division, which is $D$ times. The line JXZ jumps when the remainder is $0$, which happens once for each composite candidate: that is $c$ times. The other $D - c$ divisions go on to CMPA, INC3 and JG. The line JG jumps back to TRY or does not jump. It does not jump when a candidate is a prime. A prime candidate other than $3$ is entered in the table through the jump JMP FOUND, so JMP FOUND runs $PL - 2$ times. So the lines CMPA, INC3 and JG run $D - c$ times. The balance of the entries to TRY gives the check $D = E + (D - c) - (PL - 2)$, which says $E = c + PL - 2$. The time of the part to PRINT is the sum of the times of the lines times their frequencies: $(1 + 1 + 2 + 1) + (PL - 1)(1 + 2 + 2 + 1) + E(1 + 1) + D(1 + 1 + 12 + 1) + (D - c)(2 + 1 + 1) + (PL - 2) \cdot 1$. This is $5 + 6PL - 6 + 2E + 15D + 4D - 4c + PL - 2 = 7PL - 3 + 2E + 19D - 4c$. The values are found as follows. The candidates are the odd numbers from $5$ to $3571$, so $E = (3571 - 5)/2 + 1 = 1784$. The number $3571$ is the 500th prime, so the primes among the candidates are $498$ (without $2$ and $3$), and $c = 1784 - 498 = 1286$. The count $D$ is the sum, over the candidates, of the number of the divisions of the candidate: the $498$ primes give $5812$ and the $1286$ composites give $3726$, which sum to $9538$. The largest divisor used is $61$, since $61 \cdot 62 > 3571$. The printing part has the time $1$ for the first ENT1, $25$ times $(1 + 1 + 20 \cdot 19 + 1 + 2 + 1) = 25 \cdot 386 = 9650$ for the lines, where $19 = 2 + 10 + 2 + 1 + 1 + 2 + 1$ is the time of one column, and $1$ for HLT, which is $9652$ in all. The sum $183143 + 9652 = 192795$ is the time that a simulator of MIX gives for the whole program when it does not count the waiting of JBUS. $\square$
+*Proof.* The counts of the lines come from the structure. The five lines from BEGIN to JMP FOUND run once. The lines at FOUND run once for each prime that is entered in the table, except $2$, which BEGIN stores: that is $PL - 1$ times. The line JL NEXT jumps each of these times except the last, so it enters NEXT $PL - 2$ times. The line JXZ also enters NEXT, when the remainder is $0$, which happens once for each composite candidate: that is $c$ times. So NEXT and ENT3 run once for each candidate, and $E = PL - 2 + c$. The lines at TRY run once for each division, which is $D$ times. The other $D - c$ divisions go on to CMPA and JG, so these lines run $D - c$ times. The line JG does not jump exactly when the candidate is prime, and these are the $PL - 2$ entries into FOUND after the first one. The balance of the entries to TRY gives the check $D = E + (D - c) - (PL - 2)$, which is again $E = c + PL - 2$. The time of the part to PRINT is the sum of the times of the lines times their frequencies: $(1 + 2 + 1 + 1 + 1) + E(1 + 1) + D(1 + 1 + 1 + 12 + 1) + (D - c)(2 + 1) + (PL - 1)(1 + 2 + 2 + 1)$. This is $6 + 2E + 16D + 3D - 3c + 6PL - 6 = 6PL + 2E + 19D - 3c$. The values are found as follows. The candidates are the odd numbers from $5$ to $3571$, so $E = (3571 - 5)/2 + 1 = 1784$. The number $3571$ is the 500th prime, so the primes among the candidates are $498$ (without $2$ and $3$), and $c = 1784 - 498 = 1286$. The count $D$ is the sum, over the candidates, of the number of the divisions of the candidate: the $498$ primes give $5812$ and the $1286$ composites give $3726$, which sum to $9538$. The largest divisor used is $61$. It is reached in the test of $3571$: the divisor $59$ gives $q = 60 > 59$, since $3571 = 60 \cdot 59 + 31$, and the divisor $61$ gives $q = 58 \le 61$, since $3571 = 58 \cdot 61 + 33$. No candidate goes further, since each candidate $n \le 3571$ has $\lfloor n/61 \rfloor \le 58$. The printing part has the time $1$ for the first ENT1, $25$ times $(1 + 1 + 20 \cdot 19 + 1 + 2 + 1) = 25 \cdot 386 = 9650$ for the lines, where $19 = 2 + 10 + 2 + 1 + 1 + 2 + 1$ is the time of one column, and $1$ for HLT, which is $9652$ in all. The sum $183932 + 9652 = 193584$ is the time of the whole program when the waiting of JBUS is not counted. $\square$
 
 ### The exercises
 
@@ -446,12 +466,12 @@ The table has the exercises of Section 1.3.2. The kind is the class of spec 06.3
 | 1.3.2-3 | 23 | ▶ | informal | not yet stated | not yet written |
 | 1.3.2-4 | 25 | ▶ | informal | not yet stated | not yet written |
 | 1.3.2-5 | 11 |  | K3 | not yet stated | not yet written |
-| 1.3.2-6 | 20 | M | K1 | not yet stated | not yet written |
+| 1.3.2-6 | 20 | HM | K1 | not yet stated | not yet written |
 | 1.3.2-7 | 10 |  | K3 | not yet stated | not yet written |
 | 1.3.2-8 | 24 | ▶ | informal | not yet stated | not yet written |
 | 1.3.2-9 | 25 | ▶ | informal | not yet stated | not yet written |
 
-The exercises fall into four groups. Exercises 1 and 2 ask what an EQU line does and why the last line of Program 1.3.2M does not loop, and the answers are in the definition of symbols and in the description of the return. Exercises 3 and 8 ask for the effect of a given program, and they are solved by tracing it with the rules of the language. Exercises 4, 5 and 7 are about the assembly of a program by hand, the output instructions and the local symbols, and the tables of this chapter are models for them. Exercise 6 is the proof of the test of step P7, and block (3) of the proof of Algorithm 1.3.2P gives the argument. Exercise 9 asks for a program that checks the fields of an instruction word, and the good method is a table that has one entry for each operation code.
+The exercises fall into four groups. Exercises 1 and 2 ask what an EQU line does and why the last line of Program 1.3.2M does not loop, and the answers are in the definition of symbols and in the description of the return. Exercises 3 and 8 ask for the effect of a given program, and they are solved by tracing it with the rules of the language. Exercises 4, 5 and 7 are about the assembly of a program by hand, the output instructions and the local symbols, and the tables of this chapter are models for them. Exercise 6 is the proof of the test $q \le P[k]$, and block (3) of the proof of Algorithm 1.3.2P gives the argument. Exercise 9 asks for a program that checks the fields of an instruction word, and the good method is a table that has one entry for each operation code.
 
 ### Lean
 
