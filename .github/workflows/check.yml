@@ -31,14 +31,21 @@ jobs:
       # The style check runs before the checkout of the map, so it reads only the files of this repository.
       - name: style
         run: python scripts/style.py
+      # The coverage check reads the nodes of the map at the commit that EDITION pins.
+      - name: edition
+        id: ed
+        run: echo "taocp=$(awk '/^taocp /{print $2}' EDITION)" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: tamnd/taocp
+          ref: ${{ steps.ed.outputs.taocp }}
           path: taocp-map
           persist-credentials: false
       - name: install
         run: pip install .
       - name: thb check
         run: python -m thb check --map taocp-map
+      - name: thb coverage
+        run: python -m thb coverage --map taocp-map
       - name: tests
         run: python -m unittest discover -s tests

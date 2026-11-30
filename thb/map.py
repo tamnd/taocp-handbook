@@ -1,6 +1,6 @@
 """The map of tamnd/taocp: the nodes of the blueprint, the paper records and the Lean records.
 
-    blueprint/nodes/TA*.yaml   tag, kind, title, lean.statement, lean.proof, hypotheses, literature
+    blueprint/nodes/TA*.yaml   tag, ref, kind, section, title, lean.statement, lean.proof, hypotheses, literature
     papers/<Key>.yaml          key, title, authors, year, arxiv
     records/status.json        the status and the literature state of each node (optional, written by taocp status)
     records/lean.json          the Lean declarations that exist (optional)
@@ -23,14 +23,21 @@ status string or an object with "status" and "literature".
 
 The literature state of a node (theorem, claimed, conjecture or refuted) is independent of its Lean status. It
 comes from records/status.json, then from the key `literature` of the node, then from its kind.
+
+The map is read at a pinned commit (the commit of tamnd/taocp in EDITION) when the map folder is the top of a git
+checkout that has the commit and its HEAD is another commit. Otherwise the files of the folder are read as they
+are, and `pinned` says which of the two happened.
 """
 
 from __future__ import annotations
 
 import glob
+import io
 import json
 import os
 import subprocess
+import tarfile
+import re
 from dataclasses import dataclass, field
 
 import yaml
@@ -57,6 +64,13 @@ def commit(path: str) -> str:
         return ""
 
 
+# The kinds of node that a companion section must explain, each with exactly one Node line (spec 11.3, Coverage).
+COVER_KINDS = ("definition", "theorem", "algorithm", "program", "analysis")
+TAG = re.compile(r"^TA[0-9A-Z]{8}$")
+# A book reference: the section, a hyphen and the item, for example 1.2.6-eq21, 1.1-algE, 1.3.2-progM.
+REF = re.compile(r"^([0-9]+(?:\.[0-9]+)*'?)-([A-Za-z][A-Za-z0-9-]*)$")
+
+
 @dataclass
 class Node:
     tag: str
@@ -66,6 +80,8 @@ class Node:
     proof: str        # the Lean name of the proof, "" if none
     hypotheses: list = field(default_factory=list)   # the tags of the named hypotheses that the proof takes
     literature: str = ""   # the key `literature` of the node, if any
+    ref: str = ""     # the book reference, 1.2.6-eq21
+    section: str = ""   # the section of TAOCP, 1.2.6
 
 
 @dataclass
@@ -97,46 +113,75 @@ class Map:
     papers: dict[str, Paper] = field(default_factory=dict)
     records: dict[str, object] | None = None   # None: no records/lean.json
     status_records: dict[str, object] = field(default_factory=dict)   # records/status.json
+    pinned: str = ""   # the commit that the map was read at, "" when the files of the folder were read
+    found: bool = False   # the folder blueprint/nodes exists (at the commit or in the folder)
+    refs: dict[str, str] = field(default_factory=dict)   # book reference -> tag
 
     @property
     def exists(self) -> bool:
-        return os.path.isdir(os.path.join(self.root, "blueprint", "nodes"))
+        return self.found or os.path.isdir(os.path.join(self.root, "blueprint", "nodes"))
 
     @classmethod
-    def load(cls, root: str, books: str = "") -> "Map":
-        """Read the map at `root`. The records of `books` (a folder of paper records) fill the keys that the map lacks."""
+    def load(cls, root: str, books: str = "", at: str = "") -> "Map":
+        """Read the map at `root`, at the commit `at` when it can (see the module notes). The records of `books`
+        (a folder of paper records) fill the keys that the map lacks."""
         m = cls(root)
-        for p in sorted(glob.glob(os.path.join(root, "blueprint", "nodes", "TA*.yaml"))):
-            y = yaml.safe_load(read(p)) or {}
+        files = _at_commit(root, at) if at else None
+        if files is not None:
+            m.pinned = at
+        else:
+            files = _folder(root)
+        m.found = any(p == "blueprint/nodes" or p.startswith("blueprint/nodes/") for p in files) or \
+            os.path.isdir(os.path.join(root, "blueprint", "nodes"))
+        for p in sorted(files):
+            base = os.path.basename(p)
+            if not (p.startswith("blueprint/nodes/") and base.startswith("TA") and base.endswith(".yaml")):
+                continue
+            y = yaml.safe_load(files[p]) or {}
             lean = y.get("lean") or {}
-            tag = str(y.get("tag") or os.path.basename(p)[:-5])
+            tag = str(y.get("tag") or base[:-5])
+            ref = str(y.get("ref") or "")
+            sec = str(y.get("section") or "")
+            if not sec and REF.match(ref):
+                sec = REF.match(ref).group(1)
             m.nodes[tag] = Node(tag, str(y.get("kind") or ""), str(y.get("title") or ""),
                                 str(lean.get("statement") or ""), str(lean.get("proof") or ""),
-                                [str(h) for h in y.get("hypotheses") or []], str(y.get("literature") or ""))
-        paths = sorted(glob.glob(os.path.join(root, "papers", "*.yaml")))
+                                [str(h) for h in y.get("hypotheses") or []], str(y.get("literature") or ""),
+                                ref, sec)
+            if ref:
+                m.refs[ref] = tag
+        texts = [files[p] for p in sorted(files) if p.startswith("papers/") and p.endswith(".yaml")]
         if books:
-            paths += sorted(glob.glob(os.path.join(books, "*.yaml")))
-        for p in paths:
-            y = yaml.safe_load(read(p)) or {}
-            key = str(y.get("key") or os.path.basename(p)[:-5])
-            if key in m.papers:
+            texts += [read(p) for p in sorted(glob.glob(os.path.join(books, "*.yaml")))]
+        for text in texts:
+            y = yaml.safe_load(text) or {}
+            key = str(y.get("key") or "")
+            if not key or key in m.papers:
                 continue
             arxiv = y.get("arxiv") or []
             m.papers[key] = Paper(key, str(y.get("title") or key), list(y.get("authors") or []),
                                   str(y.get("year") or ""), [str(a) for a in (arxiv if isinstance(arxiv, list) else [arxiv])])
-        rp = os.path.join(root, "records", "lean.json")
-        if os.path.exists(rp):
-            m.records = _records(json.loads(read(rp)))
-        sp = os.path.join(root, "records", "status.json")
-        if os.path.exists(sp):
-            data = json.loads(read(sp))
+        if "records/lean.json" in files:
+            m.records = _records(json.loads(files["records/lean.json"]))
+        if "records/status.json" in files:
+            data = json.loads(files["records/status.json"])
             if isinstance(data, dict) and isinstance(data.get("nodes"), dict):
                 data = data["nodes"]
             m.status_records = data if isinstance(data, dict) else {}
         return m
 
     def commit(self) -> str:
-        return commit(self.root)
+        return self.pinned or commit(self.root)
+
+    def resolve(self, ident: str) -> str:
+        """The tag of a Node line id: a tag, or a book reference that the map has. "" when the map has neither."""
+        if ident in self.nodes:
+            return ident
+        return self.refs.get(ident, "")
+
+    def section_nodes(self, section: str) -> list[Node]:
+        """The nodes of a section of TAOCP whose kind a companion section must explain."""
+        return [n for n in self.nodes.values() if n.section == section and n.kind in COVER_KINDS]
 
     def literature(self, tag: str) -> str:
         """The literature state: theorem, claimed, conjecture or refuted; "" for a definition."""
@@ -173,6 +218,47 @@ class Map:
         if n.kind in ("conjecture", "open"):
             return "open"
         return "claimed" if n.kind == "claim" else "stated"
+
+
+_MAP_PATHS = ("blueprint/nodes", "papers", "records")
+
+
+def _folder(root: str) -> dict[str, str]:
+    """The files of the map that thb reads, from the folder: relative path -> text."""
+    out = {}
+    for sub in _MAP_PATHS:
+        for p in glob.glob(os.path.join(root, sub, "*")):
+            if os.path.isfile(p) and p.endswith((".yaml", ".json")):
+                out[os.path.relpath(p, root).replace(os.sep, "/")] = read(p)
+    return out
+
+
+def _at_commit(root: str, at: str) -> dict[str, str] | None:
+    """The files of the map at the commit `at`, or None when the folder is not the top of a git checkout that has
+    the commit, or when its HEAD is already the commit (then the folder is read)."""
+    def git(*a, text=True):
+        return subprocess.run(["git", "-C", root, *a], capture_output=True, text=text, check=True).stdout
+
+    try:
+        top = git("rev-parse", "--show-toplevel").strip()
+        if os.path.realpath(top) != os.path.realpath(root):
+            return None
+        full = git("rev-parse", "--verify", "--quiet", f"{at}^{{commit}}").strip()
+        if not full or full == git("rev-parse", "HEAD").strip():
+            return None
+        have = [p for p in _MAP_PATHS if git("ls-tree", "--name-only", full, p).strip()]
+        out = {}
+        if have:
+            data = git("archive", "--format=tar", full, *have, text=False)
+            with tarfile.open(fileobj=io.BytesIO(data)) as tf:
+                for ti in tf.getmembers():
+                    if ti.isfile() and ti.name.endswith((".yaml", ".json")):
+                        out[ti.name] = tf.extractfile(ti).read().decode("utf-8")
+            if "blueprint/nodes" in have and not any(k.startswith("blueprint/nodes/") for k in out):
+                out["blueprint/nodes"] = ""
+        return out
+    except (subprocess.CalledProcessError, OSError, tarfile.TarError):
+        return None
 
 
 def _records(data) -> dict:

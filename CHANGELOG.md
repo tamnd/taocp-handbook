@@ -6,6 +6,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- `thb coverage`, which prints for each companion volume the number of nodes of kind definition, theorem, algorithm, program and analysis that its sections explain, and the number that they do not explain.
+- The coverage check of spec 11.3: each node of these five kinds of the section of a companion chapter must have exactly one Node line. It is a fault in a section with the status checked or reviewed and a warning in a draft. If the map has no nodes for the section yet, the check says that it cannot check the section.
+- A Node line can name a node by its book reference, for example `Node: 1.1-algE · Lean: not yet stated`, until the map has a tag for it. `Node: none` marks a block that has no node, and `Node: <id> · see <section>` marks a node that another section explains.
+- `thb` reads the map at the commit of tamnd/taocp that EDITION pins, and the workflow `check` checks out this commit.
 - The outlines `outlines/p0.md` and `outlines/x1.md`: the six chapters of P0, the Guide, with their sections and pages, and the 40 sections of Volume 1 with their 861 exercises, the page plan of X1, its order of writing and its two print books.
 - The writer's guide `docs/guide.md`: the rule of own words, the folders, the front matter, the parts of each kind of section, the Node lines, the writing rules, the check and the build.
 - `thb` knows the three series of volumes: P0 to P8, the companion volumes C1 to C9, whose chapters are the sections of TAOCP, and the Solutions volumes X1 to X5, with one file per exercise.
@@ -15,3 +19,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - The workflows `check` and `build`. The build makes the PDF, EPUB and HTML books on the runner, and attaches them to the release of a tag.
 - The file `EDITION`, which pins the commits of tamnd/taocp and tamnd/taocp-lean.
 - README, CONTRIBUTING, SECURITY and the licences: MIT for the builder and CC BY-SA 4.0 for the text.
+
+### Changed
+
+- The third part of a companion section is now "Definitions, results and proofs". In this part and in "Algorithms and programs", each item is a block, and its Node line comes directly after its statement.

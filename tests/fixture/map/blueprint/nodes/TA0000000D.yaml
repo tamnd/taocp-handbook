@@ -1,0 +1,7 @@
+tag: TA0000000D
+ref: "1.1-algE"
+kind: algorithm
+section: "1.1"
+title: An algorithm for the tests, named on its Node line by its book reference
+lean:
+  statement: TAOCP.euclidAlg

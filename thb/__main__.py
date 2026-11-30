@@ -1,6 +1,7 @@
 """thb: build The TAOCP Handbook from content/ and the map of tamnd/taocp.
 
-    python -m thb check   [--volume ID,...|all]
+    python -m thb check    [--volume ID,...|all]
+    python -m thb coverage [--volume ID,...|all] [--json]
     python -m thb number  [--write]
     python -m thb build   [--volume ID,...|all] [--formats html,tex,pdf,epub] [--out build]
 
@@ -36,7 +37,8 @@ def edition() -> dict:
 def load(args) -> Book:
     book = Book(os.path.abspath(args.content), os.path.abspath(args.map), edition().get("taocp", ""))
     m = book.map
-    print(f"map {m.root}: {len(m.nodes)} nodes, {len(m.papers)} papers, "
+    where = f"at {m.pinned[:12]}" if m.pinned else "as checked out"
+    print(f"map {m.root} {where}: {len(m.nodes)} nodes, {len(m.papers)} papers, "
           f"{'no records/lean.json' if m.records is None else f'{len(m.records)} Lean records'}; "
           f"{len(book.volumes)} volumes", file=sys.stderr)
     return book
@@ -69,6 +71,28 @@ def cmd_check(args):
         print(f)
     print(f"{len(faults)} faults, {len(warns)} warnings", file=sys.stderr)
     return 1 if faults else 0
+
+
+def cmd_coverage(args):
+    """For each companion volume: the nodes that the text explains and the nodes that it does not explain yet
+    (spec 11.3, Coverage)."""
+    from .check import coverage
+    book = load(args)
+    rows = coverage(pick(book, args.volume), book.map)
+    if args.json:
+        print(json.dumps(rows, indent=1))
+        return 0
+    for r in rows:
+        line = (f"{r['volume']}: {r['explained']} explained, {r['not_explained']} not explained; "
+                f"{r['sections']} sections written")
+        if r["unchecked"]:
+            line += f"; no nodes in the map yet for {len(r['unchecked'])}: {', '.join(r['unchecked'])}"
+        if r["pending_refs"]:
+            line += f"; {r['pending_refs']} Node lines name a book reference that the map does not have yet"
+        print(line)
+    if not rows:
+        print("no companion volume")
+    return 0
 
 
 def cmd_number(args):
@@ -127,6 +151,9 @@ def main(argv=None):
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check", parents=[common])
     c.add_argument("--volume", default="all")
+    cv = sub.add_parser("coverage", parents=[common])
+    cv.add_argument("--volume", default="all")
+    cv.add_argument("--json", action="store_true")
     nb = sub.add_parser("number", parents=[common])
     nb.add_argument("--write", action="store_true")
     b = sub.add_parser("build", parents=[common])
@@ -139,7 +166,7 @@ def main(argv=None):
         args.map = os.environ.get("THB_MAP") or os.path.join(ROOT, "..", "taocp")
     if not hasattr(args, "content"):
         args.content = os.path.join(ROOT, "content")
-    return {"check": cmd_check, "build": cmd_build, "number": cmd_number}[args.cmd](args)
+    return {"check": cmd_check, "coverage": cmd_coverage, "build": cmd_build, "number": cmd_number}[args.cmd](args)
 
 
 if __name__ == "__main__":
