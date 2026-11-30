@@ -1,0 +1,3 @@
+# The MIX assembly language
+
+Section 1.3.2 gives MIXAL, the symbolic notation in which the programs of the book are written, and the first two complete programs. This chapter states the rules of the language as blocks with examples and proofs: the line, the symbol, the expression, the parts of an instruction, the W-value, the pseudo-operations, the literal constant, the local symbol and the future reference. It then gives a program that finds the largest of n words with the analysis of its running time, and a program that prints a table of the first 500 primes with the analysis of its running time. The listings are the handbook's own, and their counts were checked by running them.
