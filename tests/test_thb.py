@@ -10,6 +10,7 @@ from __future__ import annotations
 import io
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -21,7 +22,7 @@ sys.path.insert(0, os.path.dirname(HERE))
 from thb import number  # noqa: E402
 from thb.__main__ import main  # noqa: E402
 from thb.book import Book, out_name  # noqa: E402
-from thb.check import check  # noqa: E402
+from thb.check import check, coverage, in_scope  # noqa: E402
 from thb.content import load, read  # noqa: E402
 from thb.map import Map  # noqa: E402
 
@@ -71,7 +72,7 @@ class TestParse(unittest.TestCase):
         self.assertEqual(second.title, "Second")
         self.assertEqual(len(first.sections), 2)
         s = first.sections[0]
-        self.assertEqual(s.fm["nodes"], ["TA0000000A"])
+        self.assertEqual(s.fm["nodes"], ["TA0000000A", "1.1-algE"])
         self.assertEqual((s.level, s.kind, s.reads_with, s.requires),
                          ("core", "companion", ["GKP94:4.1"], ["P0.5", "C1.1.2"]))
         self.assertEqual(second.sections[0].level, "guide")
@@ -151,7 +152,7 @@ class TestMarkdown(unittest.TestCase):
         self.assertIn('## More {#vc1-c1-1-more num="1.1.2"}', self.md)
         self.assertIn("[Theorem C1.1.1.1 (Euclid).]", self.md)
         self.assertIn("[Definition C1.1.1.2.]", self.md)
-        self.assertIn("[Conjecture C1.1.1.3 (the test problem).]", self.md)
+        self.assertIn("[Conjecture C1.1.1.4 (the test problem).]", self.md)
         self.assertIn("[Lemma C1.1.2.1.]", self.md)
         self.assertIn("[Definition P0.1.1.]", self.pmd)
         self.assertIn("[Proposition P0.1.2.]", self.pmd)
@@ -172,8 +173,16 @@ class TestMarkdown(unittest.TestCase):
         self.assertNotIn("status: proved · literature: theorem · status", self.md)
         self.assertIn("[Node: [TA0000000C](https://taocp.tamnd.com/node/TA0000000C/) · status: unstated · "
                       "literature: theorem]", self.md)
-        self.assertEqual(self.stats["nodes"], 3)
-        self.assertEqual([x["lean"] for x in self.stats["lean"]], ["TAOCP.Euclid", "TAOCP.Open", ""])
+        self.assertEqual(self.stats["nodes"], 4)
+        self.assertEqual([x["lean"] for x in self.stats["lean"]], ["TAOCP.Euclid", "TAOCP.euclidAlg", "TAOCP.Open", ""])
+
+    def test_node_line_by_ref(self):
+        # a Node line can name its node by the book reference; the builder prints the tag, and the Lean name of
+        # the map in place of "not yet stated"
+        self.assertIn("[Node: [TA0000000D](https://taocp.tamnd.com/node/TA0000000D/) · Lean: `TAOCP.euclidAlg` · "
+                      "status: unstated]", self.md)
+        conv_md = self.book.markdown(self.book.volume("C1"))[0]
+        self.assertNotIn("not yet stated", conv_md)
 
     def test_draft_mark(self):
         self.assertEqual(self.md.count('::: {.draft latex-env="hbdraft"}'), 1)
@@ -201,7 +210,7 @@ class TestNumber(Tmp):
         self.assertIn("**Definition C1.1.1.2.**", t)
         self.assertTrue(t.startswith("---\ntitle: The start\n"))
         t = read(os.path.join(self.content, "c1-test", "s1_1-first", "02-more.md"))
-        self.assertIn("**Conjecture C1.1.1.3 (the test problem).**", t)
+        self.assertIn("**Conjecture C1.1.1.4 (the test problem).**", t)
         t = read(os.path.join(self.content, "p0-pre", "01-only", "01-one.md"))
         self.assertIn("**Definition P0.1.1.**", t)
         self.assertIn("**Proposition P0.1.2.**", t)
@@ -218,6 +227,129 @@ class TestNumber(Tmp):
 class TestCheck(Tmp):
     def faults(self):
         return check(load(self.content), Map.load(self.map), self.tmp)
+
+    START = os.path.join("c1-test", "s1_1-first", "01-start.md")
+
+    def edit(self, rel, old, new):
+        t = read(os.path.join(self.content, rel))
+        self.assertIn(old, t)
+        self.write(rel, t.replace(old, new))
+
+    def test_old_part_name(self):
+        self.edit(self.START, "### Definitions, results and proofs", "### Results and proofs")
+        faults, _ = self.faults()
+        self.assertIn("01-start.md: a companion section has no part '### Definitions, results and proofs'",
+                      "\n".join(faults))
+
+    def test_block_node_line_directly_after(self):
+        self.edit(self.START, "computes $\\gcd(m, n)$.\n\nNode: 1.1-algE",
+                  "computes $\\gcd(m, n)$.\n\nThe idea comes first.\n\nNode: 1.1-algE")
+        faults, _ = self.faults()
+        self.assertIn("01-start.md:42: the Node line of the Algorithm of line 38 is not directly after its statement",
+                      "\n".join(faults))
+
+    def test_block_display_and_list_continue_the_statement(self):
+        self.edit(self.START, "computes $\\gcd(m, n)$.\n\nNode: 1.1-algE",
+                  "computes $\\gcd(m, n)$:\n\n$$\nd = \\gcd(m, n).\n$$\n\n- input: $m, n$;\n- output: $d$.\n\n"
+                  "Node: 1.1-algE")
+        faults, _ = self.faults()
+        self.assertEqual(faults, [])
+
+    def test_block_without_node_line(self):
+        self.edit(self.START, "Node: 1.1-algE · Lean: not yet stated\n", "")
+        faults, _ = self.faults()
+        text = "\n".join(faults)
+        self.assertIn("01-start.md:38: the Algorithm has no Node line directly after its statement", text)
+        # the chapter is reviewed, so the node of the map with no Node line is a fault too
+        self.assertIn("s1_1-first: the node TA0000000D (1.1-algE, algorithm) of Section 1.1 has no Node line", text)
+
+    def test_block_in_a_draft_is_a_warning(self):
+        self.edit(self.START, "Node: 1.1-algE · Lean: not yet stated\n", "")
+        self.edit(self.START, "status: reviewed", "status: drafted")
+        faults, warns = self.faults()
+        self.assertEqual(faults, [])
+        text = "\n".join(warns)
+        self.assertIn("01-start.md:38: the Algorithm has no Node line directly after its statement", text)
+        self.assertIn("the node TA0000000D (1.1-algE, algorithm) of Section 1.1 has no Node line", text)
+
+    def test_block_node_line_needs_lean(self):
+        self.edit(self.START, "Node: 1.1-algE · Lean: not yet stated", "Node: 1.1-algE")
+        faults, _ = self.faults()
+        self.assertIn("01-start.md:40: a Node line of part 3 or 4 without 'Lean: `Name`'", "\n".join(faults))
+
+    def test_coverage_twice_and_see(self):
+        rel = os.path.join("c1-test", "s1_1-first", "02-more.md")
+        self.edit(rel, "### Notes and history", "**Theorem (again).** The same.\n\nNode: TA0000000A · Lean: "
+                  "`TAOCP.Euclid`\n\n### Notes and history")
+        faults, _ = self.faults()
+        self.assertIn("the node TA0000000A (1.1-thmA, theorem) of Section 1.1 has 2 Node lines, not one",
+                      "\n".join(faults))
+        # a see line in place of the block counts
+        self.edit(self.START, "Node: 1.1-algE · Lean: not yet stated", "Node: 1.1-algE · see Section 1.2")
+        self.edit(rel, "Node: TA0000000A · Lean: `TAOCP.Euclid`\n\n### Notes", "Node: 1.2-thmC · see C1.1.2\n\n"
+                  "### Notes")
+        faults, _ = self.faults()
+        self.assertEqual(faults, [])
+
+    def test_unknown_ref(self):
+        self.edit(self.START, "Node: 1.1-algE", "Node: 1.1-algZ")
+        faults, _ = self.faults()
+        text = "\n".join(faults)
+        self.assertIn("01-start.md:40: the map has nodes for Section 1.1, and none has the reference 1.1-algZ", text)
+        self.assertIn("Node: 1.1-algE", read(os.path.join(FIXTURE, "content", self.START)))
+
+    def test_cannot_check_coverage(self):
+        self.write("c1-test/s1_4-later/01-later.md", "---\ntitle: Later\nfollows: \"1.4\"\nnodes: [1.4-algQ]\n"
+                   "level: core\nkind: companion\nstatus: reviewed\ndrafted_by: writer\nreviewed_by: [reviewer]\n---\n"
+                   "## Later\n\n### Overview\n\nText.\n\n### The ideas\n\nText.\n\n### Definitions, results and proofs\n\n"
+                   "None.\n\n### Algorithms and programs\n\n**Algorithm (Q).** It sorts.\n\nNode: 1.4-algQ · Lean: "
+                   "not yet stated\n\n### The exercises\n\nNone.\n\n### Lean\n\nNone.\n\n### Notes and history\n\n"
+                   "None.\n")
+        faults, warns = self.faults()
+        self.assertEqual(faults, [])
+        self.assertIn("s1_4-later: cannot check the coverage of Section 1.4: the map has no node", "\n".join(warns))
+        rows = coverage(load(self.content), Map.load(self.map))
+        self.assertEqual(rows, [{"volume": "C1", "explained": 3, "not_explained": 0, "sections": 3,
+                                 "unchecked": ["1.4"], "pending_refs": 1}])
+
+    def test_coverage_counts(self):
+        self.edit(self.START, "Node: 1.1-algE · Lean: not yet stated\n", "")
+        rows = coverage(load(self.content), Map.load(self.map))
+        self.assertEqual((rows[0]["explained"], rows[0]["not_explained"]), (2, 1))
+
+    def test_scope(self):
+        self.assertTrue(in_scope("C1", "1.2.6"))
+        self.assertTrue(in_scope("C1", "1.3.1'"))
+        self.assertFalse(in_scope("C1", "2.3"))
+        self.assertTrue(in_scope("C7", "7"))
+        self.assertTrue(in_scope("C7", "7.2.1.3"))
+        self.assertFalse(in_scope("C7", "7.2.2"))
+        self.assertTrue(in_scope("C8", "7.2.2.1"))
+
+    def test_map_at_commit(self):
+        if not shutil.which("git"):
+            self.skipTest("no git")
+        root = self.map
+
+        def git(*a):
+            subprocess.run(["git", "-C", root, *a], check=True, capture_output=True)
+
+        git("init", "-q")
+        git("add", "-A")
+        git("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "one")
+        first = subprocess.run(["git", "-C", root, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip()
+        with open(os.path.join(root, "blueprint", "nodes", "TA0000000E.yaml"), "w") as f:
+            f.write("tag: TA0000000E\nkind: theorem\nsection: \"1.1\"\n")
+        git("add", "-A")
+        git("-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit", "-q", "-m", "two")
+        m = Map.load(root, at=first)
+        self.assertEqual((m.pinned, sorted(m.nodes)), (first, ["TA0000000A", "TA0000000B", "TA0000000C",
+                                                                "TA0000000D"]))
+        self.assertEqual(m.resolve("1.1-algE"), "TA0000000D")
+        self.assertIn("Knu97", m.papers)
+        self.assertIsNotNone(m.records)
+        head = Map.load(root, at="0" * 40)   # a commit that the checkout does not have: the folder is read
+        self.assertEqual((head.pinned, len(head.nodes)), ("", 5))
 
     def test_clean(self):
         faults, warns = self.faults()
@@ -392,6 +524,11 @@ class TestCli(unittest.TestCase):
         self.assertEqual(self.run_cli(["--map", MAP, "--content", CONTENT, "check"])[0], 0)
         self.assertEqual(self.run_cli(["check", "--map", MAP, "--content", CONTENT, "--volume", "C1"])[0], 0)
         self.assertEqual(self.run_cli(["check", "--map", MAP, "--content", CONTENT, "--volume", "p0,c1,x1"])[0], 0)
+
+    def test_coverage(self):
+        code, out = self.run_cli(["coverage", "--map", MAP, "--content", CONTENT])
+        self.assertEqual(code, 0)
+        self.assertEqual(out.strip(), "C1: 3 explained, 0 not explained; 2 sections written")
 
     def test_check_bad_map(self):
         code, out = self.run_cli(["check", "--map", os.path.join(HERE, "nowhere"), "--content", CONTENT])

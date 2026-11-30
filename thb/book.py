@@ -20,7 +20,8 @@ from .md import Converter
 class Book:
     def __init__(self, content_dir: str, map_dir: str, pin: str = ""):
         self.content = content_dir
-        self.map = Map.load(map_dir, os.path.join(os.path.dirname(os.path.abspath(content_dir)), "books"))
+        at = pin if re.fullmatch(r"[0-9a-f]{7,40}", pin or "") else ""
+        self.map = Map.load(map_dir, os.path.join(os.path.dirname(os.path.abspath(content_dir)), "books"), at)
         self.volumes = content.load(content_dir)
         self.map_commit = self.map.commit() or pin or "unknown"
 

@@ -1,5 +1,7 @@
 tag: TA0000000A
+ref: "1.1-thmA"
 kind: theorem
+section: "1.1"
 title: The algorithm of Euclid stops with the greatest common divisor
 lean:
   statement: TAOCP.Euclid

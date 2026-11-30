@@ -15,8 +15,8 @@ import re
 from .content import anchor
 from .map import SITE, Map, node_url
 
-KINDS = ("Definition|Theorem|Proposition|Lemma|Corollary|Algorithm|Program|Example|Counterexample|Remark|Conjecture|"
-         "Hypothesis")
+KINDS = ("Definition|Theorem|Proposition|Lemma|Corollary|Algorithm|Program|Analysis|Example|Counterexample|Remark|"
+         "Conjecture|Hypothesis")
 
 _FENCE = re.compile(r"^(`{3,}|~{3,})")
 _MATH = re.compile(r"\$\$.*?\$\$|(?<![\\$])\$[^$\n]+\$", re.S)
@@ -58,13 +58,27 @@ class Converter:
             s = re.sub(r"\x00(\d+)\x00", lambda m: keep[int(m[1])], s)
         return s
 
-    def node_line(self, tag: str, rest: str | None) -> str:
+    def node_line(self, ident: str, rest: str | None) -> str:
         """The Node line as the book prints it: a link to the node, the Lean name, the computed status and the
-        literature state."""
+        literature state. A Node line can name the node by its book reference (1.2.6-eq21); the builder prints
+        the tag when the map has it. "Lean: not yet stated" becomes the Lean name of the statement when the map
+        has one."""
+        if ident == "none":
+            return f"[Node: none{' · ' + self.inline(rest) if rest else ''}]{{.node latex-cmd=\"hblean\"}}"
+        tag = self.map.resolve(ident)
+        if not tag:
+            parts = [f"Node: {ident}"]
+            if rest:
+                parts.append(self.inline(_FILLED.sub("", rest).strip(" ·")))
+            parts.append("not in the map yet")
+            return f"[{' · '.join(p for p in parts if p)}]{{.node latex-cmd=\"hblean\"}}"
         self.nodes.append(tag)
         parts = [f"Node: [{tag}]({node_url(tag)})"]
         if rest:
             rest = _FILLED.sub("", rest).strip(" ·")
+            st = self.map.nodes[tag].statement
+            if st:
+                rest = re.sub(r"Lean:\s*not yet stated", f"Lean: `{st}`", rest)
         if rest:
             parts.append(self.inline(rest))
         parts.append(f"status: {self.map.status(tag)}")
