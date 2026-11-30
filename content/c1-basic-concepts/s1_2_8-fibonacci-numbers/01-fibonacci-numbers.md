@@ -9,13 +9,13 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Fibonacci numbers, their identities and their closed form
 
 ### Overview
 
-Section 1.2.8 of TAOCP introduces the Fibonacci numbers $F_n$ by the rule that each number is the sum of the two before it. It tells their history, and it proves the main facts that the rest of the book uses: Cassini's identity, the addition formula, the matrix form, and Lucas's theorem that $\gcd(F_m, F_n) = F_{\gcd(m,n)}$. The proof of Lucas's theorem copies Euclid's algorithm. Then the section builds the generating function $G(z) = z/(1 - z - z^2)$ of the sequence, expands it in partial fractions, and reads off the closed form $F_n = (\phi^n - \hat\phi^n)/\sqrt5$ with the golden ratio $\phi$ and its conjugate $\hat\phi$. Two more results come from the same function: $F_n$ is the integer nearest to $\phi^n/\sqrt5$, and the sum $\sum_k F_k F_{n-k}$ has a closed form. The section uses induction (Section 1.2.1), the greatest common divisor (Section 1.1) and the binomial coefficients (Section 1.2.6). It looks forward to Section 1.2.9, which treats generating functions in general.
+Section 1.2.8 of TAOCP introduces the Fibonacci numbers $F_n$ by the rule that each number is the sum of the two before it. It tells their history, and it proves the main facts that the rest of the book uses: Cassini's identity, the addition formula, the matrix form, and Lucas's theorem that $\gcd(F_m, F_n) = F_{\gcd(m,n)}$. The proof of Lucas's theorem follows the steps of Euclid's algorithm. Then the section builds the generating function $G(z) = z/(1 - z - z^2)$ of the sequence, expands it in partial fractions, and reads off the closed form $F_n = (\phi^n - \hat\phi^n)/\sqrt5$ with the golden ratio $\phi$ and its conjugate $\hat\phi$. Two more results come from the same function: $F_n$ is the integer nearest to $\phi^n/\sqrt5$, and the sum $\sum_k F_k F_{n-k}$ has a closed form. The section uses induction (Section 1.2.1), the greatest common divisor (Section 1.1) and the binomial coefficients (Section 1.2.6). It looks forward to Section 1.2.9, which treats generating functions in general.
 
 ### The ideas
 
@@ -49,11 +49,11 @@ $$F_0 = 0, \qquad F_1 = 1, \qquad F_{n+2} = F_{n+1} + F_n \quad (n \ge 0).$$
 
 Node: TA3CRES79K · Lean: not yet stated
 
-*Explanation.* This is a recursion of order two, so it needs two starting values. It defines one integer for each $n \ge 0$. The numbers get the name of Leonardo of Pisa, called Fibonacci, who put them in a problem on the growth of a population of rabbits in 1202. In the problem, a pair gives birth to a pair each month from the age of one month, and no rabbit dies. The number of pairs after $n$ months is $F_{n+2}$, because each month's total is the previous total (the old pairs) plus the pairs that are at least one month old, which are as many as the total two months back. In the language of Section 1.2.8, the recursion is also the rule for the number of ways to write $n$ as an ordered sum of $1$s and $2$s, which is $F_{n+1}$ (exercise 1.2.8-16 is the related sum of binomial coefficients). The rule $F_{n+2} = F_{n+1} + F_n$ can be run backwards, as $F_n = F_{n+2} - F_{n+1}$, and this defines $F_n$ for negative $n$: $F_{-1} = 1$, $F_{-2} = -1$, and in general $F_{-n} = (-1)^{n+1} F_n$ (exercise 1.2.8-8). In Lean, `Nat.fib` is the sequence on the natural numbers, `Int.fib` of Mathlib is the extension to all integers, and `TAOCP.fibInt` of the project is the same extension. The recursion is `Nat.fib_add_two`.
+*Explanation.* This is a recursion of order two, so it needs two starting values. It defines one integer for each $n \ge 0$. The numbers get the name of Leonardo of Pisa, called Fibonacci, who put them in a problem on the growth of a population of rabbits in 1202. In the problem, a pair gives birth to a pair each month from the age of one month, and no rabbit dies. Start with one newborn pair. The number of pairs after $n$ months is $F_{n+2}$, because each month's total is the previous total plus one new pair for each pair that was alive two months before. The same recursion counts the ways to write $n$ as an ordered sum of $1$s and $2$s, which is $F_{n+1}$ (exercise 1.2.8-16 is the related sum of binomial coefficients). The rule $F_{n+2} = F_{n+1} + F_n$ can be run backwards, as $F_n = F_{n+2} - F_{n+1}$, and this defines $F_n$ for negative $n$: $F_{-1} = 1$, $F_{-2} = -1$, and in general $F_{-n} = (-1)^{n+1} F_n$ (exercise 1.2.8-8). In Lean, `Nat.fib` is the sequence on the natural numbers, `Int.fib` of Mathlib is the extension to all integers, and `TAOCP.fibInt` of the project is the same extension. The recursion is `Nat.fib_add_two`.
 
-*Example.* Start with one pair of rabbits that is just born. The count of pairs at the end of month $n$ is $1, 1, 2, 3, 5, 8, \ldots$ for $n = 0, 1, 2, \ldots$ if the new pairs are counted as non-adults. Counting the pairs of all ages, the number after $12$ months is $F_{14} = 377$. For the rule run backwards: $F_1 = F_3 - F_2 = 2 - 1 = 1$, $F_0 = F_2 - F_1 = 0$, $F_{-1} = F_1 - F_0 = 1$, $F_{-2} = F_0 - F_{-1} = -1$, $F_{-3} = F_{-1} - F_{-2} = 2$.
+*Example.* In the rabbit problem the count of pairs at the end of month $n$ is $F_{n+2}$, that is $1, 2, 3, 5, 8, \ldots$ for $n = 0, 1, 2, 3, 4, \ldots$. After $12$ months the count is $F_{14} = 377$. For the rule run backwards: $F_1 = F_3 - F_2 = 2 - 1 = 1$, $F_0 = F_2 - F_1 = 0$, $F_{-1} = F_1 - F_0 = 1$, $F_{-2} = F_0 - F_{-1} = -1$, $F_{-3} = F_{-1} - F_{-2} = 2$.
 
-*Proof that the rule has one solution.* The two starting values and the rule fix $F_n$ for $n = 2, 3, \ldots$ in turn, so there is at most one sequence. A sequence exists, since the rule gives the next value from the two before it. By induction on $n$, each $F_n$ is a nonnegative integer, and $F_n \ge 1$ for $n \ge 1$. For $F_{n+2} = F_{n+1} + F_n \ge 1 + 0$ when $n \ge 0$. $\square$
+*Proof that the rule has one solution.* The two starting values and the rule fix $F_n$ for $n = 2, 3, \ldots$ in turn, so there is at most one sequence. A sequence exists, since the rule gives the next value from the two before it. By induction on $n$, each $F_n$ is a nonnegative integer, and $F_n \ge 1$ for $n \ge 1$, since $F_{n+2} = F_{n+1} + F_n \ge 1 + 0$ when $n \ge 0$. $\square$
 
 **Definition (the golden ratio, TAOCP eq. 1.2.8(3)).** The golden ratio is the number
 
@@ -61,7 +61,7 @@ $$\phi = \frac{1 + \sqrt5}{2} = 1.6180339887\ldots$$
 
 Node: TAPK7STDZ5 · Lean: not yet stated
 
-*Explanation.* The number $\phi$ is the positive root of $x^2 = x + 1$ (Theorem 1.2.1(5) of Section 1.2.1). Dividing by $x$ gives $x = 1 + 1/x$, so $1/\phi = \phi - 1 = 0.6180339887\ldots$. The old Greek name is the "extreme and mean ratio": a segment is cut in two parts $A$ and $B$ with $A > B$, so that the ratio of the whole to the larger part is the ratio of the larger part to the smaller part. This ratio is $\phi$. The reason that $\phi$ is in a section on the Fibonacci numbers is that the ratios $F_{n+1}/F_n$ tend to $\phi$ and that $F_n$ is close to $\phi^n/\sqrt5$. In Mathlib, `Real.goldenRatio` is this number and `Real.goldenRatio_sq` is the equation $\phi^2 = \phi + 1$.
+*Explanation.* The number $\phi$ is the positive root of $x^2 = x + 1$ (eq. 1.2.1(5)). Dividing by $x$ gives $x = 1 + 1/x$, so $1/\phi = \phi - 1 = 0.6180339887\ldots$. The old Greek name is the "extreme and mean ratio": a segment is cut in two parts $A$ and $B$ with $A > B$, so that the ratio of the whole to the larger part is the ratio of the larger part to the smaller part. This ratio is $\phi$. The reason that $\phi$ is in a section on the Fibonacci numbers is that the ratios $F_{n+1}/F_n$ tend to $\phi$ and that $F_n$ is close to $\phi^n/\sqrt5$. In Mathlib, `Real.goldenRatio` is this number and `Real.goldenRatio_sq` is the equation $\phi^2 = \phi + 1$.
 
 *Example.* The ratios $F_{n+1}/F_n$ for $n = 1, \ldots, 10$ are $1, 2, 1.5, 1.667, 1.6, 1.625, 1.615, 1.619, 1.6176, 1.6181$. The last is $89/55 = 1.61818$, and $\phi = 1.61803$. The ratios are alternately above and below $\phi$. As a check of the equation, $\phi^2 = 2.6180340$ and $\phi + 1 = 2.6180340$.
 
@@ -109,7 +109,7 @@ $$F_{n+m} = F_m F_{n+1} + F_{m-1} F_n.$$
 
 Node: TAV7KXZ6R3 · Lean: not yet stated
 
-*Explanation.* The formula says that a Fibonacci number with a large index is a combination of two with smaller indices, and the coefficients are Fibonacci numbers again. It is the sequence's version of the addition formula for the sine. The first cases are $F_{n+3} = 2F_{n+1} + F_n$ and $F_{n+4} = 3F_{n+1} + 2F_n$. With $m$ a multiple of $n$, it shows that $F_{kn}$ is a multiple of $F_n$: every third Fibonacci number is even, every fourth is a multiple of $3$, every fifth is a multiple of $5$. This is the start of the theory of the divisibility of the sequence. In Mathlib the formula is `Nat.fib_add`, which has the form $F_{m+n+1} = F_m F_n + F_{m+1} F_{n+1}$, and the version for integer indices is `Int.fib_add`.
+*Explanation.* The formula says that a Fibonacci number with a large index is a combination of two with smaller indices, and the coefficients are Fibonacci numbers again. It is the sequence's version of the addition formula for the sine. The first cases are $F_{n+3} = 2F_{n+1} + F_n$ and $F_{n+4} = 3F_{n+1} + 2F_n$. An induction on $k$ with $m = kn$ gives $F_n \mid F_{kn}$. For example, $F_3 = 2$ divides $F_6 = 8$ and $F_9 = 34$, $F_4 = 3$ divides $F_8 = 21$ and $F_{12} = 144$, and $F_5 = 5$ divides $F_{10} = 55$ and $F_{15} = 610$. This is the start of the theory of the divisibility of the sequence. In Mathlib the formula is `Nat.fib_add`, which has the form $F_{m+n+1} = F_m F_n + F_{m+1} F_{n+1}$, and the version for integer indices is `Int.fib_add`.
 
 *Example.* With $n = 5$ and $m = 7$: $F_{12} = F_7 F_6 + F_6 F_5 = 13 \cdot 8 + 8 \cdot 5 = 104 + 40 = 144$. With $m = 3$: $F_{n+3} = F_3 F_{n+1} + F_2 F_n = 2F_{n+1} + F_n$, and for $n = 6$ this is $2 \cdot 13 + 8 = 34 = F_9$.
 
@@ -127,7 +127,7 @@ $$\gcd(F_m, F_n) = F_{\gcd(m, n)}.$$
 
 Node: TATXFT35X5 · Lean: not yet stated
 
-*Explanation.* The greatest common divisor of two Fibonacci numbers is a Fibonacci number, and the index is the gcd of the indices. The case $\gcd(m, n) = 1$ shows that $F_m$ and $F_n$ have no common factor when $m$ and $n$ have none. Another case: $F_m$ divides $F_n$ when $m$ divides $n$, as in the explanation of the addition formula, and for $m \ge 3$ the converse is true, since $F_m \mid F_n$ gives $F_m = \gcd(F_m, F_n) = F_{\gcd(m,n)}$, and for $m \ge 3$ the value $F_m$ is larger than $F_k$ for each $k < m$ except that $F_1 = F_2$. In Mathlib this is `Nat.fib_gcd`, and the version on the integers is `Int.gcd_fib`. The equation is stated here with the proof of Theorem 1.2.8A, which is the stronger statement of the book: the set of the common divisors is the set of the divisors of $F_{\gcd(m,n)}$.
+*Explanation.* The greatest common divisor of two Fibonacci numbers is a Fibonacci number, and the index is the gcd of the indices. The case $\gcd(m, n) = 1$ shows that $F_m$ and $F_n$ have no common factor when $m$ and $n$ have none. Another case: $F_m$ divides $F_n$ when $m$ divides $n$, as in the explanation of the addition formula, and for $m \ge 3$ the converse is true. Indeed $F_m \mid F_n$ gives $F_m = \gcd(F_m, F_n) = F_g$ with $g = \gcd(m, n) \le m$. For $m \ge 3$ and $g < m$ the value $F_g \le F_{m-1}$ is less than $F_m$, so $g = m$ and $m \mid n$. The condition $m \ge 3$ is needed: $F_2 = 1$ divides every $F_n$. In Mathlib this is `Nat.fib_gcd`, and the version on the integers is `Int.gcd_fib`. The equation is stated here with the proof of Theorem 1.2.8A, which is the stronger statement of the book: the set of the common divisors is the set of the divisors of $F_{\gcd(m,n)}$.
 
 *Example.* $\gcd(F_{12}, F_{18}) = \gcd(144, 2584) = 8 = F_6$, and $\gcd(12, 18) = 6$. Also $\gcd(F_{15}, F_{20}) = \gcd(610, 6765) = 5 = F_5$. For coprime indices, $\gcd(F_8, F_9) = \gcd(21, 34) = 1 = F_1$.
 
@@ -141,7 +141,7 @@ Node: TA1TWRTPFK · Lean: not yet stated
 
 *Example.* Take $m = 12$ and $n = 18$. The common divisors of $144$ and $2584$ are $1, 2, 4, 8$, which are the divisors of $F_6 = 8$. The steps of Euclid's algorithm on the indices are $(12, 18) \to (18, 12) \to (12, 6) \to (6, 0)$. At each step the pair of Fibonacci numbers has the same common divisors: $(F_{12}, F_{18}) = (144, 2584)$, then $(F_{18}, F_{12}) = (2584, 144)$, then $(F_{12}, F_6) = (144, 8)$, then $(F_6, F_0) = (8, 0)$. The common divisors of $(144, 8)$ are again $1, 2, 4, 8$.
 
-*Proof.* For a pair $(m, n)$ of nonnegative integers, let $D(m, n)$ be the set of the positive integers that divide both $F_m$ and $F_n$. By eq. 1.2.8(9), if $n \ge 1$ then $D(m, n) = D(m \bmod n, n)$. We prove $D(m, n) = D(\gcd(m, n), 0)$ by strong induction on $n$ (the smaller of the pair after one step). If $n = 0$, then $\gcd(m, 0) = m$, and the claim is trivial. If $n \ge 1$, then $D(m, n) = D(n, m \bmod n)$ by the lemma and the symmetry of $D$, and $\gcd(m, n) = \gcd(n, m \bmod n)$ by the lemma of Algorithm 1.1E. Since $m \bmod n < n$, the hypothesis gives $D(n, m \bmod n) = D(\gcd(n, m \bmod n), 0)$. So $D(m, n) = D(g, 0)$.
+*Proof.* For a pair $(m, n)$ of nonnegative integers, let $D(m, n)$ be the set of the positive integers that divide both $F_m$ and $F_n$. By eq. 1.2.8(9), if $n \ge 1$ then $D(m, n) = D(m \bmod n, n)$. The claim is $D(m, n) = D(\gcd(m, n), 0)$. The proof is by strong induction on $n$ (the smaller of the pair after one step). If $n = 0$, then $\gcd(m, 0) = m$, and the claim is trivial. If $n \ge 1$, then $D(m, n) = D(n, m \bmod n)$ by the lemma and the symmetry of $D$, and $\gcd(m, n) = \gcd(n, m \bmod n)$ by the lemma of Algorithm 1.1E. Since $m \bmod n < n$, the hypothesis gives $D(n, m \bmod n) = D(\gcd(n, m \bmod n), 0)$. So $D(m, n) = D(g, 0)$.
 
 Now $D(g, 0)$ is the set of the positive divisors of $F_g$, since each integer divides $F_0 = 0$. This is the first statement. For the second, $F_g$ is one of the common divisors. If $g \ge 1$, then $F_g \ge 1$, and every positive divisor of $F_g$ is at most $F_g$. So the greatest common divisor is $F_g$. If $g = 0$ then $m = n = 0$, and $\gcd(0, 0) = 0 = F_0$. $\square$
 
@@ -169,7 +169,7 @@ Node: TA1FRXMQ74 · Lean: not yet stated
 
 *Explanation.* This is the version of the first lemma that corresponds to a whole run of subtractions. Write $m = kn + r$ with $r = m \bmod n$. The first lemma says that the common divisors with $F_n$ are the same for the indices $r$, $r + n$, $r + 2n$, and so on up to $r + kn = m$. The lemma is the reason why the proof of Theorem 1.2.8A can use the remainder, as Euclid's algorithm does.
 
-*Example.* Take $m = 17$ and $n = 5$, so $r = 2$. We have $F_{17} = 1597$, $F_5 = 5$, $F_2 = 1$. The common divisors of $(1597, 5)$ are $\{1\}$, and of $(1, 5)$ also $\{1\}$. With $m = 20$ and $n = 5$: $r = 0$, $F_{20} = 6765$ and $F_5 = 5$. The common divisors of $(6765, 5)$ are $1, 5$, and of $(F_0, F_5) = (0, 5)$ also $1, 5$.
+*Example.* Take $m = 17$ and $n = 5$, so $r = 2$. The values are $F_{17} = 1597$, $F_5 = 5$, $F_2 = 1$. The common divisors of $(1597, 5)$ are $\{1\}$, and of $(1, 5)$ also $\{1\}$. With $m = 20$ and $n = 5$: $r = 0$, $F_{20} = 6765$ and $F_5 = 5$. The common divisors of $(6765, 5)$ are $1, 5$, and of $(F_0, F_5) = (0, 5)$ also $1, 5$.
 
 *Proof.* For an integer $j \ge 0$ let $P(j)$ be the statement "$d \mid F_j$ and $d \mid F_n$". The first lemma, with $m$ replaced by $j$, says that $P(j) \iff P(j + n)$. By induction on $k$, $P(r) \iff P(r + kn)$ for each $k \ge 0$. With $m = r + kn$ this is the claim. $\square$
 
@@ -179,7 +179,7 @@ $$G(z) = F_0 + F_1 z + F_2 z^2 + F_3 z^3 + \cdots = z + z^2 + 2z^3 + 3z^4 + 5z^5
 
 Node: TAJ026XQAQ · Lean: not yet stated
 
-*Explanation.* A generating function holds a whole sequence in one object. The coefficient of $z^n$ is the $n$-th term, and algebra on the function is algebra on the sequence. A formal power series is an infinite sum that is never evaluated: two such series are equal if they have the same coefficients, and they are added and multiplied by the rules of polynomials. This is the setting where the question "does $G(z)$ exist?" of the book has the answer yes at once. For the real or complex value of $z$ the series converges when $|z| < 1/\phi = 0.618\ldots$, since $F_n \le \phi^{n-1}$ (Theorem 1.2.1(3)) and a geometric series with ratio $\phi |z| < 1$ converges. Section 1.2.9 builds a theory of the formal series. The project has `TAOCP.ogf`, with `TAOCP.coeff_ogf` for the coefficient, in `PowerSeries` of Mathlib.
+*Explanation.* A generating function holds a whole sequence in one object. The coefficient of $z^n$ is the $n$-th term, and algebra on the function is algebra on the sequence. A formal power series is an infinite sum that is never evaluated: two such series are equal if they have the same coefficients, and they are added and multiplied by the rules of polynomials. This is the setting where the question "does $G(z)$ exist?" of the book has the answer yes at once. For the real or complex value of $z$ the series converges when $|z| < 1/\phi = 0.618\ldots$, since $F_n \le \phi^{n-1}$ (eq. 1.2.1(3)) and a geometric series with ratio $\phi |z| < 1$ converges. Section 1.2.9 builds a theory of the formal series. The project has `TAOCP.ogf`, with `TAOCP.coeff_ogf` for the coefficient, in `PowerSeries` of Mathlib.
 
 *Example.* The first six terms are $0 + z + z^2 + 2z^3 + 3z^4 + 5z^5$. At $z = \frac13$ the sum is $\sum F_n 3^{-n} = 0.6$ to the precision of the first 80 terms. This is the value that the closed form of the next theorem gives, $\frac13 / (1 - \frac13 - \frac19) = \frac13 \cdot \frac95 = \frac35$.
 
@@ -259,7 +259,7 @@ Node: TAQBM3B4M9 · Lean: not yet stated
 
 For $n = 0$ the rounding gives $0$, since $0.447 < \frac12$.
 
-*Proof.* By Binet's formula, $\phi^n/\sqrt5 - F_n = \hat\phi^n/\sqrt5$. For $n \ge 0$ we have $0 < |\hat\phi|^n \le 1$, so $|\hat\phi^n/\sqrt5| \le 1/\sqrt5 < \frac12$, since $\sqrt5 > 2$. An integer that differs from a real number $x$ by less than $\frac12$ is the integer nearest to $x$. The sign of $\hat\phi^n$ is the sign of $\hat\phi$ to the $n$, which is $(-1)^n$ since $\hat\phi < 0$. $\square$
+*Proof.* By Binet's formula, $\phi^n/\sqrt5 - F_n = \hat\phi^n/\sqrt5$. For $n \ge 0$ the bound $0 < |\hat\phi|^n \le 1$ holds, so $|\hat\phi^n/\sqrt5| \le 1/\sqrt5 < \frac12$, since $\sqrt5 > 2$. An integer that differs from a real number $x$ by less than $\frac12$ is the integer nearest to $x$. The sign of $\hat\phi^n$ is the sign of $\hat\phi$ to the $n$, which is $(-1)^n$ since $\hat\phi < 0$. $\square$
 
 **Theorem (the square of the generating function, TAOCP eq. 1.2.8(16)).** In the ring of formal power series,
 
@@ -269,9 +269,9 @@ Node: TAXSMB21MZ · Lean: not yet stated
 
 *Explanation.* The square of a sum of two terms has the two squares and the cross term, and the cross term here has the product of the two fractions, which is $1/(1 - z - z^2)$. The right side has three terms, each with a simple series, so the coefficients of $G(z)^2$ can be read off. This is the use of the closed form: a product of two sequences, in the sense of convolution, is turned into a sum of three simple sequences. The convolution of two series is explained in Section 1.2.9.
 
-*Example.* At $z = \frac13$: $G(z)^2 = 0.36$. On the right: $\frac1{(1 - \phi/3)^2} = 4.7125$, $\frac1{(1 - \hat\phi/3)^2} = 0.6876$, $\frac2{1 - z - z^2} = 3.6$. The sum of the first two minus the third is $4.7125 + 0.6876 - 3.6 = 1.8001$, and $\frac15 \cdot 1.8001 = 0.3600$.
+*Example.* At $z = \frac13$: $G(z)^2 = 0.36$. On the right: $\frac1{(1 - \phi/3)^2} = 4.7125$, $\frac1{(1 - \hat\phi/3)^2} = 0.6875$, $\frac2{1 - z - z^2} = 3.6$. The sum of the first two minus the third is $4.7125 + 0.6875 - 3.6 = 1.8000$, and $\frac15 \cdot 1.8 = 0.36$.
 
-*Proof.* Square the partial fractions of eq. 1.2.8(12): with $a = 1/(1 - \phi z)$ and $b = 1/(1 - \hat\phi z)$, we have $G^2 = \frac15 (a - b)^2 = \frac15 (a^2 + b^2 - 2ab)$. The product is $ab = 1/((1 - \phi z)(1 - \hat\phi z)) = 1/(1 - z - z^2)$, as in the proof of the partial fractions. $\square$
+*Proof.* Square the partial fractions of eq. 1.2.8(12): with $a = 1/(1 - \phi z)$ and $b = 1/(1 - \hat\phi z)$, the square is $G^2 = \frac15 (a - b)^2 = \frac15 (a^2 + b^2 - 2ab)$. The product is $ab = 1/((1 - \phi z)(1 - \hat\phi z)) = 1/(1 - z - z^2)$, as in the proof of the partial fractions. $\square$
 
 **Lemma (a power of $\phi$ in the basis $\phi$, $1$).** For each integer $n \ge 1$, $\phi^n = F_n \phi + F_{n-1}$, and the same holds for $\hat\phi$. Consequently $\phi^n + \hat\phi^n = F_n + 2F_{n-1}$.
 
@@ -293,7 +293,7 @@ Node: TAF9PG9N45 · Lean: not yet stated
 
 *Example.* For $n = 6$: $F_0F_6 + F_1F_5 + F_2F_4 + F_3F_3 + F_4F_2 + F_5F_1 + F_6F_0 = 0 + 5 + 3 + 4 + 3 + 5 + 0 = 20$. The formula gives $\frac15(5 \cdot 8 + 12 \cdot 5) = \frac15(40 + 60) = 20$. The first values of the sum for $n = 1, \ldots, 8$ are $0, 1, 2, 5, 10, 20, 38, 71$.
 
-*Proof.* The coefficient of $z^n$ in $G(z)^2$ is the convolution $\sum_{k=0}^n F_kF_{n-k}$ by the product rule for series (Section 1.2.9). We read the coefficient from eq. 1.2.8(16). The series $1/(1 - \phi z)^2$ is the square of $\sum \phi^n z^n$, so the coefficient of $z^n$ in it is $\sum_{k=0}^n \phi^k\phi^{n-k} = (n+1)\phi^n$. The same holds for $\hat\phi$. The coefficient of $z^n$ in $1/(1 - z - z^2)$ is $F_{n+1}$, since $z/(1 - z - z^2) = G(z)$ and the shift by one place moves the coefficient. Hence the coefficient of $z^n$ in $G^2$ is $\frac15((n+1)\phi^n + (n+1)\hat\phi^n - 2F_{n+1})$. By the lemma, $\phi^n + \hat\phi^n = F_n + 2F_{n-1}$ for $n \ge 1$. This gives the second form. For the third form use $F_{n+1} = F_n + F_{n-1}$:
+*Proof.* The coefficient of $z^n$ in $G(z)^2$ is the convolution $\sum_{k=0}^n F_kF_{n-k}$ by the product rule for series (Section 1.2.9). Read the coefficient from eq. 1.2.8(16). The series $1/(1 - \phi z)^2$ is the square of $\sum \phi^n z^n$, so the coefficient of $z^n$ in it is $\sum_{k=0}^n \phi^k\phi^{n-k} = (n+1)\phi^n$. The same holds for $\hat\phi$. The coefficient of $z^n$ in $1/(1 - z - z^2)$ is $F_{n+1}$, since $z/(1 - z - z^2) = G(z)$ and the shift by one place moves the coefficient. Hence the coefficient of $z^n$ in $G^2$ is $\frac15((n+1)\phi^n + (n+1)\hat\phi^n - 2F_{n+1})$. By the lemma, $\phi^n + \hat\phi^n = F_n + 2F_{n-1}$ for $n \ge 1$. This gives the second form. For the third form use $F_{n+1} = F_n + F_{n-1}$:
 
 $$(n+1)(F_n + 2F_{n-1}) - 2(F_n + F_{n-1}) = (n-1) F_n + 2n F_{n-1}.$$
 
@@ -301,7 +301,7 @@ Divide by $5$. $\square$
 
 ### Algorithms and programs
 
-Section 1.2.8 has no algorithm and no program. It mentions Algorithm 1.1E twice. Its proof of Lucas's theorem follows the steps of Euclid's algorithm on the indices, and a remark of the section says that E. Leger (1837) used the Fibonacci numbers to bound the number of its steps: if $m$ and $n$ are at most $F_k$, the loop of the algorithm is run at most $k - 1$ times. The full statement and its proof are Theorem 4.5.3F of the book. The fast way to compute $F_n$ with the matrix of eq. 1.2.8(5), by repeated squaring, is not an algorithm of the book, but it is a good use of the theorem.
+Section 1.2.8 has no algorithm and no program. It mentions Algorithm 1.1E twice. Its proof of Lucas's theorem follows the steps of Euclid's algorithm on the indices, and the history of the section names the bound of E. Leger (1837) on the work of the algorithm: for inputs $m, n \le F_k$, the division step of Algorithm 1.1E is done no more than $k - 1$ times. The full statement and its proof are Theorem 4.5.3F of the book. The fast way to compute $F_n$ with the matrix of eq. 1.2.8(5), by repeated squaring, is not an algorithm of the book, but it is a good use of the theorem.
 
 ### The exercises
 
@@ -360,7 +360,7 @@ The Lean code of tamnd/taocp-lean at main (commit 6a92ed9) has no declaration fo
 
 - The sequence: `Nat.fib`, with `Nat.fib_zero`, `Nat.fib_one` and `Nat.fib_add_two` for eq. 1.2.8(2). For all integer indices there is `Int.fib`, with `Int.fib_add_two`, `Int.fib_neg_natCast` for $F_{-n} = (-1)^{n+1}F_n$ and `Int.fib_neg`.
 - The golden ratio and its conjugate: `Real.goldenRatio` and `Real.goldenConj`, with `Real.goldenRatio_sq` and `Real.goldenConj_sq` for the equation $x^2 = x + 1$, `Real.goldenRatio_add_goldenConj` and `Real.goldenRatio_mul_goldenConj` for the sum $1$ and the product $-1$, and `Real.goldenConj_neg` for the sign.
-- Binet's formula, eq. 1.2.8(14): `Real.coe_fib_eq`, with `Real.coe_fib_eq'` as the form of the induction.
+- Binet's formula, eq. 1.2.8(14): `Real.coe_fib_eq`, with `Real.coe_fib_eq'` as the same formula for the functions of $n$, and `Real.coe_intFib_eq` for all integer indices.
 - Cassini's identity and the addition formula: `Int.fib_succ_mul_fib_pred_sub_fib_sq` for the integer-indexed sequence, `Nat.fib_add` and `Int.fib_add` for the addition formula, and `Nat.fib_coprime_fib_succ` for the consequence on common factors.
 - The gcd theorem: `Nat.fib_gcd` for $\gcd(F_m, F_n) = F_{\gcd(m,n)}$ and `Int.gcd_fib`. The divisibility `Int.fib_dvd` is the statement that $m \mid n$ gives $F_m \mid F_n$. Mathlib has no statement of the form "the set of common divisors is the set of divisors of $F_g$", so a Lean form of Theorem 1.2.8A is stated with `Nat.fib_gcd` and the divisibility of a common divisor.
 - Mathlib has no theorem for the matrix form of eq. 1.2.8(5) and for the generating function $z/(1 - z - z^2)$ of the sequence. They are stated in `PowerSeries` and in `Matrix` of Mathlib. The nearest integer, eq. 1.2.8(15), is a statement with `round` and `Real.coe_fib_eq`.
@@ -369,10 +369,10 @@ Theorem 1.2.8A has the divisors as a set, and this is a statement about all comm
 
 ### Notes and history
 
-The sequence is older than Leonardo of Pisa. Indian writers on poetic meter, among them Gopala (before 1135) and Hemacandra (about 1150), counted the rhythms made of short and long beats, and the number of rhythms of $n$ beats is $F_{n+1}$. Johannes Kepler (1611) wrote about the numbers, and he noticed that the ratios of the neighbors tend to a limit. Simon Jacob, a German reckoning master who died in 1564, knew that the ratios approach the golden ratio.
+The sequence is older than Leonardo of Pisa. Indian writers on poetic meter knew it first. A meter of total length $n$ made of short syllables (one beat) and long syllables (two beats) can be built in $F_{n+1}$ ways, and Gopala (before 1135) and Hemacandra (about 1150) list these counts. Johannes Kepler (1611) wrote about the numbers, and he noticed that the ratios of the neighbors tend to a limit. The limit $\phi$ of the ratios $F_{n+1}/F_n$ was already known to Simon Jacob (died 1564), a German teacher of arithmetic.
 
 The name "Fibonacci numbers" is due to Édouard Lucas, who found the great theorems of the sequence in the 1870s, including Theorem 1.2.8A (1876) and the proof that the number $2^{127} - 1$ is prime (1876), which used the related sequence $L_n = \phi^n + \hat\phi^n$. Binet's name is attached to eq. 1.2.8(14), but the formula was known to Daniel Bernoulli and Leonhard Euler about a century before Jacques Binet (1843). The method by generating functions goes back to Abraham de Moivre. Cassini's identity was found by Johannes Kepler before J. D. Cassini published it in 1680. The golden ratio has a long literature: Euclid has the extreme and mean ratio in the Elements, and H. S. M. Coxeter gives a survey. The identity of exercise 1.2.8-41 is from Yuri Matiyasevich (1990).
 
-The book gives the first practical use of the sequence in the analysis of Euclid's algorithm (E. Leger, 1837, Theorem 4.5.3F). Later chapters use the numbers for the Fibonacci search (Section 6.2.1), for the merge sort with polyphase merging (Section 5.4.2) and for the Fibonacci heaps of the literature. The numbers also come up in the exercises on the Zeckendorf representation (exercise 1.2.8-34), which writes each positive integer as a sum of non-adjacent Fibonacci numbers in exactly one way.
+The bound of E. Leger (1837) on the steps of Euclid's algorithm was the first application of the sequence to an algorithm, and Theorem 4.5.3F gives it in full. Later chapters use the numbers for the Fibonacci search (Section 6.2.1), for the merge sort with polyphase merging (Section 5.4.2) and for the Fibonacci heaps of the literature. The numbers also come up in the exercises on the Zeckendorf representation (exercise 1.2.8-34), which writes each positive integer as a sum of non-adjacent Fibonacci numbers in exactly one way.
 
 The project has no errata of Section 1.2.8 to report.
