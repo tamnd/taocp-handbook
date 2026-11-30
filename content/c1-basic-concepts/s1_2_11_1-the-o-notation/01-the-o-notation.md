@@ -47,7 +47,7 @@ Node: TAEGH4HAH4 · Lean: `TAOCP.BigOWith`
 
 In Lean the definition is `TAOCP.BigOWith M n₀ f g`, which says $|f(n)| \le M|g(n)|$ for $n \ge n_0$, with the constants written out. The bridge `TAOCP.BigOWith.isBigO` gives the statement `f =O[atTop] g` of Mathlib.
 
-*Example.* Let $g(n) = 3n + 5$ and $f(n) = n$. For $n \ge 5$ we have $5 \le n$, so $|g(n)| = 3n + 5 \le 4n$. Hence $g \in O(n)$ with $M = 4$ and $n_0 = 5$. The constants are not unique: $M = 8$ and $n_0 = 1$ also work, since $3n + 5 \le 8n$ for $n \ge 1$. The smallest $M$ for which some $n_0$ exists is the limit of $|g(n)/f(n)|$, which is $3$ here. For $n_0 = 1$ the smallest $M$ is $8$, the value at $n = 1$. A function that is not in $O(n)$ is $n \ln n$: for each $M$ the bound $n \ln n \le M n$ fails when $\ln n > M$.
+*Example.* Let $g(n) = 3n + 5$ and $f(n) = n$. For $n \ge 5$ it holds that $5 \le n$, so $|g(n)| = 3n + 5 \le 4n$. Hence $g \in O(n)$ with $M = 4$ and $n_0 = 5$. The constants are not unique: $M = 8$ and $n_0 = 1$ also work, since $3n + 5 \le 8n$ for $n \ge 1$. The smallest $M$ for which some $n_0$ exists is the limit of $|g(n)/f(n)|$, which is $3$ here. For $n_0 = 1$ the smallest $M$ is $8$, the value at $n = 1$. A function that is not in $O(n)$ is $n \ln n$: for each $M$ the bound $n \ln n \le M n$ fails when $\ln n > M$.
 
 *Proof that the definition is consistent.* A formula is built from sets by sums, products and similar operations, so each formula is a set. The sign $=$ between two formulas is then the relation $\subseteq$, which is reflexive and transitive. So a chain $A = B = C$ gives $A \subseteq C$, which is the statement that one expects from a chain. If $A$ has no $O$ symbol, then $A$ is a set with one element, and $A = B$ is the membership of this element. $\square$
 
@@ -82,7 +82,7 @@ Node: TAHEVEXMDH · Lean: not yet stated
 
 The product $n\,e_n$ stays below $1$, as the theorem says, and it tends to $1/2$.
 
-*Proof.* Let $d_n = H_n - \ln n$. Then $d_n - d_{n+1} = \ln(1 + 1/n) - 1/(n+1)$. We use two facts about the logarithm. First, $\ln(1 + x) \le x$ for $x > -1$, so $\ln(1 + 1/n) \le 1/n$. Second, $\ln(1 + 1/n) = \int_n^{n+1} dt/t > 1/(n+1)$, since the integrand is larger than $1/(n+1)$ on the interval. So
+*Proof.* Let $d_n = H_n - \ln n$. Then $d_n - d_{n+1} = \ln(1 + 1/n) - 1/(n+1)$. Two facts about the logarithm are used. First, $\ln(1 + x) \le x$ for $x > -1$, so $\ln(1 + 1/n) \le 1/n$. Second, $\ln(1 + 1/n) = \int_n^{n+1} dt/t > 1/(n+1)$, since the integrand is larger than $1/(n+1)$ on the interval. So
 
 $$0 < d_n - d_{n+1} \le \frac{1}{n} - \frac{1}{n+1} = \frac{1}{n(n+1)}.$$
 
@@ -94,9 +94,9 @@ Node: none
 
 *Explanation.* The top power of $n$ dominates all lower powers, once $n \ge 1$. The constant $M$ is the sum of the sizes of the coefficients, and $n_0 = 1$.
 
-*Example.* Take $P(n) = 4 - 7n + 3n^2$ and $m = 2$. Then $M = 4 + 7 + 3 = 14$. At $n = 3$ we have $P(3) = 4 - 21 + 27 = 10$, and the bound is $14 \cdot 9 = 126$. The bound is far from tight, but it holds.
+*Example.* Take $P(n) = 4 - 7n + 3n^2$ and $m = 2$. Then $M = 4 + 7 + 3 = 14$. At $n = 3$ it holds that $P(3) = 4 - 21 + 27 = 10$, and the bound is $14 \cdot 9 = 126$. The bound is far from tight, but it holds.
 
-*Proof.* For $n \ge 1$ and $0 \le k \le m$ we have $n^k \le n^m$. So $|P(n)| \le \sum_k |a_k| n^k \le \sum_k |a_k| n^m$. $\square$
+*Proof.* For $n \ge 1$ and $0 \le k \le m$ it holds that $n^k \le n^m$. So $|P(n)| \le \sum_k |a_k| n^k \le \sum_k |a_k| n^m$. $\square$
 
 **Example C1.1.2.11.1.5 (a true bound that is weak, TAOCP eq. 1.2.11.1(2)).** For the sum of squares,
 
@@ -108,7 +108,7 @@ Node: TA543H17GK · Lean: not yet stated
 
 *Example.* For $n = 10$ the sum is $385$ and $n^4 = 10000$. For $n = 100$ the sum is $338350$ and $n^4 = 10^8$. The ratio $S(n)/n^4$ is $0.0385$ and $0.0034$ at these two points and it tends to $0$. So the constant $M = 1$ is far larger than needed for large $n$.
 
-*Proof.* By Theorem C1.1.2.11.1.4 with $m = 4$ and the coefficients $0, 1/6, 1/2, 1/3, 0$, we have $S(n) \le (1/6 + 1/2 + 1/3) n^4 = n^4$ for $n \ge 1$. So $M = 1$ and $n_0 = 1$. $\square$
+*Proof.* By Theorem C1.1.2.11.1.4 with $m = 4$ and the coefficients $0, 1/6, 1/2, 1/3, 0$, it holds that $S(n) \le (1/6 + 1/2 + 1/3) n^4 = n^4$ for $n \ge 1$. So $M = 1$ and $n_0 = 1$. $\square$
 
 **Example C1.1.2.11.1.6 (a stronger bound, TAOCP eq. 1.2.11.1(3)).** For the same sum,
 
@@ -120,7 +120,7 @@ Node: TA5DHAEJHJ · Lean: not yet stated
 
 *Example.* At $n = 10$ the ratio $S(n)/n^3$ is $0.385$. At $n = 100$ it is $0.33835$. It tends to $1/3$. A constant that works is $M = 1$, and it is tight at $n = 1$ where $S(1) = 1 = 1^3$.
 
-*Proof.* We need $\frac13(n + \frac12)(n+1) \le n^2$ for $n \ge 1$. The left side is $\frac13 n^2 + \frac12 n + \frac16$, and $n^2 - (\frac13 n^2 + \frac12 n + \frac16) = \frac23 n^2 - \frac12 n - \frac16 = \frac16(4n^2 - 3n - 1) = \frac16(4n+1)(n-1) \ge 0$ for $n \ge 1$. Hence $S(n) \le n^3$ with $M = 1$ and $n_0 = 1$. $\square$
+*Proof.* The proof needs $\frac13(n + \frac12)(n+1) \le n^2$ for $n \ge 1$. The left side is $\frac13 n^2 + \frac12 n + \frac16$, and $n^2 - (\frac13 n^2 + \frac12 n + \frac16) = \frac23 n^2 - \frac12 n - \frac16 = \frac16(4n^2 - 3n - 1) = \frac16(4n+1)(n-1) \ge 0$ for $n \ge 1$. Hence $S(n) \le n^3$ with $M = 1$ and $n_0 = 1$. $\square$
 
 **Example C1.1.2.11.1.7 (the leading term and an error, TAOCP eq. 1.2.11.1(4)).** For the same sum,
 
@@ -132,7 +132,7 @@ Node: TAM5S69K8G · Lean: not yet stated
 
 *Example.* At $n = 10$ the difference $S(n) - n^3/3$ is $385 - 333.33 = 51.67$, and $n^2 = 100$, so the ratio is $0.5167$. At $n = 100$ the ratio is $5016.67/10000 = 0.5017$. It tends to $1/2$, so the best constant for large $n$ is a little over $1/2$.
 
-*Proof.* We have $S(n) - \frac13 n^3 = \frac12 n^2 + \frac16 n \le (\frac12 + \frac16) n^2 = \frac23 n^2$ for $n \ge 1$. So $M = 2/3$ and $n_0 = 1$. $\square$
+*Proof.* It holds that $S(n) - \frac13 n^3 = \frac12 n^2 + \frac16 n \le (\frac12 + \frac16) n^2 = \frac23 n^2$ for $n \ge 1$. So $M = 2/3$ and $n_0 = 1$. $\square$
 
 **Theorem C1.1.2.11.1.8 (a function is $O$ of itself, TAOCP eq. 1.2.11.1(5)).** For each function $f$,
 
@@ -168,7 +168,7 @@ Node: TAZEJMRFX0 · Lean: not yet stated
 
 *Example.* Let $u(n) = 3n - 2$ and $v(n) = -7n + 4$, both in $O(n)$. The first has $|3n - 2| \le 3n + 2 \le 5n$, so $M_u = 5$. The second has $|-7n + 4| \le 7n + 4 \le 11n$, so $M_v = 11$. The sum is $-4n + 2$, and $|-4n + 2| \le 4n + 2 \le 6n$ for $n \ge 1$. So the sum lies in $O(n)$ with $M = 6$. The proof below gives the larger constant $M_u + M_v = 16$, which is valid but not the best.
 
-*Proof.* Let $u$ have the constants $(M_1, n_1)$ and $v$ the constants $(M_2, n_2)$. For $n \ge \max(n_1, n_2)$ we have $|u + v| \le |u| + |v| \le (M_1 + M_2)|f|$. $\square$
+*Proof.* Let $u$ have the constants $(M_1, n_1)$ and $v$ the constants $(M_2, n_2)$. For $n \ge \max(n_1, n_2)$ it holds that $|u + v| \le |u| + |v| \le (M_1 + M_2)|f|$. $\square$
 
 **Theorem C1.1.2.11.1.11 (an $O$ of an $O$, TAOCP eq. 1.2.11.1(8)).**
 
@@ -180,7 +180,7 @@ Node: TAQD01BT8E · Lean: not yet stated
 
 *Example.* Let $h(n) = 2n^2 + 1$, which lies in $O(n^2)$ with $M = 3$ and $n_0 = 1$. Let $g(n) = 5(-1)^n(2n^2 + 1)$. Then $|g| = 5|h|$, so $g \in O(h)$ with $M = 5$. Also $|h| \le 3n^2$, so $|g| \le 15 n^2$, and $g \in O(n^2)$ with the product of the constants, $5 \cdot 3 = 15$.
 
-*Proof.* Let $h \in O(f)$ with the constants $(M_1, n_1)$, and let $g \in O(h)$ with the constants $(M_2, n_2)$. For $n \ge \max(n_1, n_2)$ we have $|g(n)| \le M_2 |h(n)| \le M_2 M_1 |f(n)|$. So $g \in O(f)$. $\square$
+*Proof.* Let $h \in O(f)$ with the constants $(M_1, n_1)$, and let $g \in O(h)$ with the constants $(M_2, n_2)$. For $n \ge \max(n_1, n_2)$ it holds that $|g(n)| \le M_2 |h(n)| \le M_2 M_1 |f(n)|$. So $g \in O(f)$. $\square$
 
 **Theorem C1.1.2.11.1.12 (a product, TAOCP eq. 1.2.11.1(9)).**
 
@@ -192,7 +192,7 @@ Node: TAEMBJPWG8 · Lean: not yet stated
 
 *Example.* Let $u(n) = 3n + 1 \in O(n)$ with $M = 4$ and $n_0 = 1$, and let $v(n) = 2n^2 - 5 \in O(n^2)$ with $M = 7$ and $n_0 = 1$. The product $uv = 6n^3 + 2n^2 - 15n - 5$ satisfies $|uv| \le 28 n^3$. At $n = 2$: $uv = 7 \cdot 3 = 21$ and $28 \cdot 8 = 224$.
 
-*Proof.* Let $u \in O(f)$ with $(M_1, n_1)$ and $v \in O(g)$ with $(M_2, n_2)$. For $n \ge \max(n_1, n_2)$ we have $|uv| = |u||v| \le M_1 |f| \, M_2 |g| = M_1 M_2 |fg|$. $\square$
+*Proof.* Let $u \in O(f)$ with $(M_1, n_1)$ and $v \in O(g)$ with $(M_2, n_2)$. For $n \ge \max(n_1, n_2)$ it holds that $|uv| = |u||v| \le M_1 |f| \, M_2 |g| = M_1 M_2 |fg|$. $\square$
 
 **Theorem C1.1.2.11.1.13 (a factor comes out, TAOCP eq. 1.2.11.1(10)).**
 
@@ -250,11 +250,11 @@ $$\ln(1 + z) = z - \frac{z^2}{2} + \cdots + \frac{(-1)^{m+1}}{m}\, z^m + O(z^{m+
 
 Node: TA92HN8ZFR · Lean: not yet stated
 
-*Explanation.* The series of $\ln(1 + z)$ converges for $|z| < 1$ and it converges also at $z = 1$. We use the point $z_0 = 1/2$, where the terms are easy to bound. The statement is about $z$ in a disc around $0$, so $1 + z$ stays near $1$ and the logarithm is the principal one.
+*Explanation.* The series of $\ln(1 + z)$ converges for $|z| < 1$ and it converges also at $z = 1$. The point $z_0 = 1/2$ is used, where the terms are easy to bound. The statement is about $z$ in a disc around $0$, so $1 + z$ stays near $1$ and the logarithm is the principal one.
 
 *Example.* Let $m = 3$ and $z = 0.1$. The partial sum is $0.1 - 0.005 + 0.000333333 = 0.095333333$ and $\ln 1.1 = 0.0953101798$. The error is $-2.315 \cdot 10^{-5}$, which is close to the next term $-z^4/4 = -2.5 \cdot 10^{-5}$.
 
-*Proof.* We have $\ln(1 + z) = \sum_{k \ge 1} (-1)^{k+1} z^k/k$ for $|z| < 1$, as the integral of $1/(1+t) = \sum (-t)^k$ from $0$ to $z$ (Section 1.2.9). The series converges at $z_0 = 1/2$. Theorem C1.1.2.11.1.15 gives the claim. $\square$
+*Proof.* It holds that $\ln(1 + z) = \sum_{k \ge 1} (-1)^{k+1} z^k/k$ for $|z| < 1$, as the integral of $1/(1+t) = \sum (-t)^k$ from $0$ to $z$ (Section 1.2.9). The series converges at $z_0 = 1/2$. Theorem C1.1.2.11.1.15 gives the claim. $\square$
 
 **Theorem C1.1.2.11.1.18 (the binomial series, TAOCP eq. 1.2.11.1(14)).** For each real or complex $\alpha$ and each $m \ge 0$,
 
@@ -326,7 +326,7 @@ $$n^{\overline{r}} = \sum_{k=0}^{m} \left[{r \atop r-k}\right] n^{r-k} + O\!\lef
 
 Node: TAY1623TM5 · Lean: not yet stated
 
-*Explanation.* For a nonnegative integer $r$ the rising power $n(n+1)\cdots(n+r-1)$ is a polynomial, and its coefficients are the Stirling numbers of the first kind. The formula says that the same coefficients, extended to real $r$ by Lemma C1.1.2.11.1.20, give the correct expansion of $n^{\overline{r}}$ in powers of $n$, even when $r$ is not an integer. If $r$ is an integer, the sum stops at $k = r$, and the error is $0$ for $m \ge r$. If $r$ is a negative integer and $n > |r|$, the infinite series converges. For $r = -1$ we have $n^{\overline{-1}} = 1/(n-1) = n^{-1} + n^{-2} + n^{-3} + \cdots$, and $\sigma_k(-1) = 1$ for all $k$.
+*Explanation.* For a nonnegative integer $r$ the rising power $n(n+1)\cdots(n+r-1)$ is a polynomial, and its coefficients are the Stirling numbers of the first kind. The formula says that the same coefficients, extended to real $r$ by Lemma C1.1.2.11.1.20, give the correct expansion of $n^{\overline{r}}$ in powers of $n$, even when $r$ is not an integer. If $r$ is an integer, the sum stops at $k = r$, and the error is $0$ for $m \ge r$. If $r$ is a negative integer and $n > |r|$, the infinite series converges. For $r = -1$ it holds that $n^{\overline{-1}} = 1/(n-1) = n^{-1} + n^{-2} + n^{-3} + \cdots$, and $\sigma_k(-1) = 1$ for all $k$.
 
 The sum is not a convergent series in general. For $r = 1/2$ the coefficients $\sigma_k(1/2)$ become large. Exact fractions give the terms $|\sigma_k(1/2)|\,2^{-k}$ at $n = 2$: $0.0625$ for $k = 1$, $0.00061$ for $k = 3$, $2.1 \cdot 10^{-7}$ for $k = 10$ and $9.9 \cdot 10^{-8}$ for $k = 14$, which is the smallest. After that the terms rise: $303$ for $k = 44$ and $47620$ for $k = 48$. So the series diverges, as the book says for each $n$, and exercise 1.2.11.1-12 proves it. Each truncation is still right.
 
@@ -353,13 +353,13 @@ Node: TAGS7CH2PT · Lean: not yet stated
 
 *Example.* Take $r = 3$ and $n = 4$: $4^3 = 64 = 4 \cdot 3 \cdot 2 + 3 \cdot 4 \cdot 3 + 1 \cdot 4 = 24 + 36 + 4$, with $\tau_1(3) = 3$ and $\tau_2(3) = 1$. Take $r = 1/2$ and $n = 100$, where $n^r = 10$. The partial sums with the falling powers $n^{\underline{1/2-k}} = \Gamma(101)/\Gamma(100.5 + k)$ are $10.0125078$ for $m = 0$, $10.0000544$ for $m = 1$, $10.00000072$ for $m = 2$ and $10.0000000161$ for $m = 3$. The errors $10 - \text{sum}$ divided by $n^{r-m-1}$ are $-0.1251$, $-0.0544$ and $-0.0717$ for $m = 0, 1, 2$. They tend to $\tau_{m+1}(1/2)$, which is $-1/8$, $-7/128 = -0.0547$ and $-75/1024 = -0.0732$.
 
-*Proof.* Step A: the falling power. Put $x = n + 1 - s$. Then $n^{\underline{s}} = \Gamma(x + s)/\Gamma(x)$, and Lemma C1.1.2.11.1.21 gives $n^{\underline{s}} = \sum_{k \le m} \sigma_k(s)\, x^{s-k} + O(x^{s-m-1})$. Write $x^{s-k} = n^{s-k}(1 + (1-s)/n)^{s-k}$ and expand by eq. (14): $x^{s-k} = n^{s-k} \sum_{l \le m-k} \binom{s-k}{l}(1-s)^l n^{-l} + O(n^{s-m-1})$. Collect powers of $n$. We get $n^{\underline{s}} = \sum_{i \le m} d_i(s)\, n^{s-i} + O(n^{s-m-1})$ with $d_i(s) = \sum_{k+l=i} \sigma_k(s) \binom{s-k}{l}(1-s)^l$, a polynomial in $s$. For an integer $s \ge 0$ the falling power is the polynomial $\sum_i (-1)^i \sigma_i(s)\, n^{s-i}$ (Section 1.2.6), so $d_i(s) = (-1)^i \sigma_i(s)$ at all integers $s \ge 0$ by the uniqueness of the coefficients (see the proof of Lemma C1.1.2.11.1.21). Two polynomials that agree at all nonnegative integers are equal. So $d_i = (-1)^i \sigma_i$ for all real $s$.
+*Proof.* Step A: the falling power. Put $x = n + 1 - s$. Then $n^{\underline{s}} = \Gamma(x + s)/\Gamma(x)$, and Lemma C1.1.2.11.1.21 gives $n^{\underline{s}} = \sum_{k \le m} \sigma_k(s)\, x^{s-k} + O(x^{s-m-1})$. Write $x^{s-k} = n^{s-k}(1 + (1-s)/n)^{s-k}$ and expand by eq. (14): $x^{s-k} = n^{s-k} \sum_{l \le m-k} \binom{s-k}{l}(1-s)^l n^{-l} + O(n^{s-m-1})$. Collect powers of $n$. This gives $n^{\underline{s}} = \sum_{i \le m} d_i(s)\, n^{s-i} + O(n^{s-m-1})$ with $d_i(s) = \sum_{k+l=i} \sigma_k(s) \binom{s-k}{l}(1-s)^l$, a polynomial in $s$. For an integer $s \ge 0$ the falling power is the polynomial $\sum_i (-1)^i \sigma_i(s)\, n^{s-i}$ (Section 1.2.6), so $d_i(s) = (-1)^i \sigma_i(s)$ at all integers $s \ge 0$ by the uniqueness of the coefficients (see the proof of Lemma C1.1.2.11.1.21). Two polynomials that agree at all nonnegative integers are equal. So $d_i = (-1)^i \sigma_i$ for all real $s$.
 
 Step B: the sum. Insert Step A with $s = r - k$ into the right side of the theorem:
 
 $$\sum_{k \le m} \tau_k(r)\, n^{\underline{r-k}} = \sum_{k \le m} \tau_k(r) \sum_{i \le m-k} (-1)^i \sigma_i(r-k)\, n^{r-k-i} + O(n^{r-m-1}) = \sum_{j \le m} w_j(r)\, n^{r-j} + O(n^{r-m-1}),$$
 
-with $w_j(r) = \sum_{k+i=j} (-1)^i \tau_k(r)\, \sigma_i(r-k)$, a polynomial in $r$. We claim $w_0 = 1$ and $w_j = 0$ for $j \ge 1$. We have $w_0 = \tau_0 \sigma_0 = 1$. Let $r \ge j \ge 1$ be an integer. Then $n^r = \sum_{k=0}^{r} \left\{{r \atop r-k}\right\} n^{\underline{r-k}}$ exactly, and each falling power is the polynomial $\sum_i (-1)^i \left[{r-k \atop r-k-i}\right] n^{r-k-i}$ of Section 1.2.6. The coefficient of $n^{r-j}$ on the right is $w_j(r)$, and on the left it is $0$ for $j \ge 1$. So $w_j$ vanishes at all integers $r \ge j$, and it is the zero polynomial. Therefore the sum is $n^r + O(n^{r-m-1})$. $\square$
+with $w_j(r) = \sum_{k+i=j} (-1)^i \tau_k(r)\, \sigma_i(r-k)$, a polynomial in $r$. Claim: $w_0 = 1$ and $w_j = 0$ for $j \ge 1$. It holds that $w_0 = \tau_0 \sigma_0 = 1$. Let $r \ge j \ge 1$ be an integer. Then $n^r = \sum_{k=0}^{r} \left\{{r \atop r-k}\right\} n^{\underline{r-k}}$ exactly, and each falling power is the polynomial $\sum_i (-1)^i \left[{r-k \atop r-k-i}\right] n^{r-k-i}$ of Section 1.2.6. The coefficient of $n^{r-j}$ on the right is $w_j(r)$, and on the left it is $0$ for $j \ge 1$. So $w_j$ vanishes at all integers $r \ge j$, and it is the zero polynomial. Therefore the sum is $n^r + O(n^{r-m-1})$. $\square$
 
 **Theorem C1.1.2.11.1.24 (the $n$th root of $n$, TAOCP eq. 1.2.11.1(18)).** For all integers $n \ge 1$, with $x = \ln n / n$,
 
@@ -375,7 +375,7 @@ Node: TAC0KQZM1W · Lean: not yet stated
 |---|---|---|---|---|---|---|---|
 | $\sqrt[n]{n}$ | 1 | 1.41421 | 1.44225 | 1.41421 | 1.37973 | 1.25893 | 1.04713 |
 
-The sequence has its maximum at $n = 3$ and decreases to $1$ from there on. At $n = 1000$ we have $x = 0.006907755$, $e^x = 1.006931669$, $1 + x = 1.006907755$ and the error is $2.391 \cdot 10^{-5}$, below $x^2 = 4.772 \cdot 10^{-5}$. The ratio of the error to $x^2$ is $0.501$, so the best constant for large $n$ is close to $1/2$.
+The sequence has its maximum at $n = 3$ and decreases to $1$ from there on. At $n = 1000$ it holds that $x = 0.006907755$, $e^x = 1.006931669$, $1 + x = 1.006907755$ and the error is $2.391 \cdot 10^{-5}$, below $x^2 = 4.772 \cdot 10^{-5}$. The ratio of the error to $x^2$ is $0.501$, so the best constant for large $n$ is close to $1/2$.
 
 *Proof.* Let $0 \le x \le 1$. The series gives $e^x - 1 - x = \sum_{k \ge 2} x^k/k! \le x^2 \sum_{k \ge 2} 1/k! = x^2 (e - 2) < x^2$, because $x^k \le x^2$ for $k \ge 2$ and $0 \le x \le 1$. The function $\ln t/t$ has the derivative $(1 - \ln t)/t^2$, so it has its maximum $1/e$ at $t = e$. Hence $0 \le \ln n/n \le 1/e < 1$ for $n \ge 1$, and the bound applies with $x = \ln n / n$. So $M = 1$ and $n_0 = 1$. The same derivative is negative for $t > e$, so $\ln n/n$ decreases for $n \ge 3$, and so does $\sqrt[n]{n} = e^{\ln n/n}$. It tends to $e^0 = 1$ because $\ln n/n \to 0$ (exercise 1.2.11.1-8). $\square$
 
@@ -391,15 +391,15 @@ Node: TAMV62YZHH · Lean: not yet stated
 
 *Proof.* Multiply the inequality of Theorem C1.1.2.11.1.24 by $n$: $0 \le n(\sqrt[n]{n} - 1) - \ln n \le n (\ln n/n)^2 = (\ln n)^2/n$. $\square$
 
-**Definition C1.1.2.11.1.26 (lower bound and exact order, TAOCP Section 1.2.11.1).** Let $f$ and $g$ be functions of $n$. We write $g(n) = \Omega(f(n))$ if there are positive constants $L$ and $n_0$ with $|g(n)| \ge L\,|f(n)|$ for all $n \ge n_0$. We write $g(n) = \Theta(f(n))$ if both $g(n) = O(f(n))$ and $g(n) = \Omega(f(n))$.
+**Definition C1.1.2.11.1.26 (lower bound and exact order, TAOCP Section 1.2.11.1).** Let $f$ and $g$ be functions of $n$. Write $g(n) = \Omega(f(n))$ if there are positive constants $L$ and $n_0$ with $|g(n)| \ge L\,|f(n)|$ for all $n \ge n_0$. Write $g(n) = \Theta(f(n))$ if both $g(n) = O(f(n))$ and $g(n) = \Omega(f(n))$.
 
 Node: TAKKBTFWYX · Lean: `TAOCP.BigOmegaWith`
 
 *Explanation.* The symbol $O$ gives an upper bound only. A reader who sees $g = O(f)$ may think that $f$ is the true order of $g$, but $g$ can be much smaller, for example $n = O(n^2)$. The symbol $\Omega$ is the lower bound: the function $g$ is at least a fixed multiple of $f$ for large $n$. The symbol $\Theta$ states both bounds at once, so that $g$ and $f$ have the same order of growth up to constant factors. In Lean the three are `TAOCP.BigOWith`, `TAOCP.BigOmegaWith` and `TAOCP.ThetaWith`, each with the constants written out.
 
-*Example.* The function $g(n) = (n^2 + n)/2$ is $\Omega(n^2)$ with $L = 1/2$ and $n_0 = 1$, since $(n^2 + n)/2 \ge n^2/2$. It is also $O(n^2)$ with $M = 1$, since $n \le n^2$. So it is $\Theta(n^2)$. It is not $\Omega(n^3)$, since the ratio $g(n)/n^3$ tends to $0$. For the function $\ln n$ and the harmonic numbers we have $H_n = \Theta(\ln n)$ with $L = 1$, $M = 1 + 1/\ln 2 = 2.4427$ and $n_0 = 2$: at $n = 2$ the ratio $H_n/\ln n$ is $1.5/0.6931 = 2.164$, and at $n = 1000$ it is $7.4855/6.9078 = 1.084$.
+*Example.* The function $g(n) = (n^2 + n)/2$ is $\Omega(n^2)$ with $L = 1/2$ and $n_0 = 1$, since $(n^2 + n)/2 \ge n^2/2$. It is also $O(n^2)$ with $M = 1$, since $n \le n^2$. So it is $\Theta(n^2)$. It is not $\Omega(n^3)$, since the ratio $g(n)/n^3$ tends to $0$. For the function $\ln n$ and the harmonic numbers it holds that $H_n = \Theta(\ln n)$ with $L = 1$, $M = 1 + 1/\ln 2 = 2.4427$ and $n_0 = 2$: at $n = 2$ the ratio $H_n/\ln n$ is $1.5/0.6931 = 2.164$, and at $n = 1000$ it is $7.4855/6.9078 = 1.084$.
 
-*Proof that the example is correct.* For $n \ge 2$ we have $H_n \ge \ln(n+1) > \ln n$, since $H_n = \sum_{k \le n} 1/k \ge \sum_{k \le n} \int_k^{k+1} dt/t = \ln(n+1)$. Also $H_n \le 1 + \ln n$ (Theorem C1.1.2.11.1.3 with $\gamma < 1$), and $1 \le \ln n/\ln 2$ for $n \ge 2$, so $H_n \le (1/\ln 2 + 1) \ln n$. $\square$
+*Proof that the example is correct.* For $n \ge 2$ it holds that $H_n \ge \ln(n+1) > \ln n$, since $H_n = \sum_{k \le n} 1/k \ge \sum_{k \le n} \int_k^{k+1} dt/t = \ln(n+1)$. Also $H_n \le 1 + \ln n$ (Theorem C1.1.2.11.1.3 with $\gamma < 1$), and $1 \le \ln n/\ln 2$ for $n \ge 2$, so $H_n \le (1/\ln 2 + 1) \ln n$. $\square$
 
 **Theorem C1.1.2.11.1.27 (the lower bound, TAOCP eq. 1.2.11.1(20)).** Let $f$ and $g$ be functions of $n$. The statement below holds if and only if there are positive constants $L$ and $n_0$ with $|g(n)| \ge L|f(n)|$ for all $n \ge n_0$:
 
@@ -409,7 +409,7 @@ Node: TAP9PXM23T · Lean: `TAOCP.BigOmegaWith`
 
 *Explanation.* This is the equation that names the lower bound. The condition has the shape of the definition of $O$ with the inequality turned around. The Lean predicate `TAOCP.BigOmegaWith L n₀ f g` is the condition with $L$ and $n_0$ visible, and `TAOCP.BigOmegaWith.isBigO` turns it into `g =O[atTop] f` of Mathlib.
 
-*Example.* Let $g(n) = n^2 - 10n$. Then $g(n) \ge n^2/2$ when $n \ge 20$, since $n^2/2 \ge 10n$ iff $n \ge 20$. So $g = \Omega(n^2)$ with $L = 1/2$ and $n_0 = 20$. For $n < 20$ the bound can fail: at $n = 10$ we have $g(10) = 0$, while $n^2/2 = 50$. This is why the definition has $n_0$.
+*Example.* Let $g(n) = n^2 - 10n$. Then $g(n) \ge n^2/2$ when $n \ge 20$, since $n^2/2 \ge 10n$ iff $n \ge 20$. So $g = \Omega(n^2)$ with $L = 1/2$ and $n_0 = 20$. For $n < 20$ the bound can fail: at $n = 10$ it holds that $g(10) = 0$, while $n^2/2 = 50$. This is why the definition has $n_0$.
 
 *Proof.* The statement is the definition of $\Omega$ in Definition C1.1.2.11.1.26, so the "if and only if" is immediate. $\square$
 

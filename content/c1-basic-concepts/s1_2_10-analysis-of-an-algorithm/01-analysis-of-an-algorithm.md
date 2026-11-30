@@ -31,7 +31,7 @@ Section 1.2.10 of TAOCP studies one small algorithm, Algorithm M, which scans a 
 
 **Tail inequalities bound the chance of a large deviation.** The generating function also bounds $\Pr(X \le r)$ and $\Pr(X \ge r)$ by $x^{-r} G(x)$, for a free parameter $x$. The idea is the same as in Chebyshev's inequality: a rare event must have a small share of a sum of nonnegative terms.
 
-C1 follows the order of the section. It proves the equations by the shortest route, and it checks each result against an exact count of all permutations of $n \le 7$ elements. Where the book says "we will prove this later" (Theorem A), C1 gives the proof at the place of the theorem. For eq. 1.2.10(13) and (21) C1 gives both the algebraic proof and the check by a small case.
+C1 follows the order of the section. It proves the equations by the shortest route, and it checks each result against an exact count of all permutations of $n \le 7$ elements. Where the section defers a proof (Theorem A), C1 gives the proof at the place of the theorem. For eq. 1.2.10(13) and (21) C1 gives both the algebraic proof and the check by a small case.
 
 ### Definitions, results and proofs
 
@@ -203,7 +203,7 @@ Node: TA89E5J489 · Lean: not yet stated
 
 *Example.* $A_3 = H_3 - 1 = 11/6 - 1 = 5/6$, $A_4 = 25/12 - 1 = 13/12$, $H_{12} = 86021/27720$, so $A_{12} = 58301/27720 \approx 2.1032$. For $n = 1000$, $A_n = H_{1000} - 1 \approx 6.4855$, so the current maximum changes about $6.5$ times in $1000$ entries.
 
-*Proof.* Differentiate eq. 1.2.10(7) with the product rule: $G_n'(z) = \frac{1}{n} G_{n-1}(z) + \frac{z+n-1}{n} G_{n-1}'(z)$. Put $z = 1$. Since $G_{n-1}(1) = 1$ and $\frac{z + n - 1}{n} = 1$ at $z = 1$, we get $G_n'(1) = \frac{1}{n} + G_{n-1}'(1)$. With $G_1'(1) = 0$, induction on $n$ gives $G_n'(1) = \frac{1}{2} + \cdots + \frac{1}{n} = H_n - 1$. $\square$
+*Proof.* Differentiate eq. 1.2.10(7) with the product rule: $G_n'(z) = \frac{1}{n} G_{n-1}(z) + \frac{z+n-1}{n} G_{n-1}'(z)$. Put $z = 1$. Since $G_{n-1}(1) = 1$ and $\frac{z + n - 1}{n} = 1$ at $z = 1$, the result is $G_n'(1) = \frac{1}{n} + G_{n-1}'(1)$. With $G_1'(1) = 0$, induction on $n$ gives $G_n'(1) = \frac{1}{2} + \cdots + \frac{1}{n} = H_n - 1$. $\square$
 
 **Theorem C1.1.2.10.17 (mean and variance of a product, TAOCP Theorem 1.2.10A).** Let $G$ and $H$ be generating functions with $G(1) = H(1) = 1$ and with two derivatives at $1$. Then $\mathrm{mean}(GH) = \mathrm{mean}(G) + \mathrm{mean}(H)$ and $\mathrm{var}(GH) = \mathrm{var}(G) + \mathrm{var}(H)$. The variance is the one of eq. 1.2.10(13).
 
