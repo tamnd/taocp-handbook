@@ -31,7 +31,7 @@ C1 proves the identities of the section in the order of the book, but it adds a 
 
 ### Definitions, results and proofs
 
-**Example (the first Fibonacci numbers, TAOCP eq. 1.2.8(1)).** The sequence of the Fibonacci numbers begins
+**Example C1.1.2.8.1 (the first Fibonacci numbers, TAOCP eq. 1.2.8(1)).** The sequence of the Fibonacci numbers begins
 
 $$0, 1, 1, 2, 3, 5, 8, 13, 21, 34, \ldots$$
 
@@ -43,7 +43,7 @@ Node: TA1E5QGY2H · Lean: not yet stated
 
 *Proof.* The statement is a list of values, and the next definition gives the rule that produces them. Check the list with the rule: $F_2 = 1 + 0 = 1$, $F_3 = 1 + 1 = 2$, $F_4 = 2 + 1 = 3$, $F_5 = 3 + 2 = 5$, $F_6 = 5 + 3 = 8$, $F_7 = 13$, $F_8 = 21$, $F_9 = 34$. $\square$
 
-**Definition (the Fibonacci numbers, TAOCP eq. 1.2.8(2)).** The Fibonacci numbers are the integers given by
+**Definition C1.1.2.8.2 (the Fibonacci numbers, TAOCP eq. 1.2.8(2)).** The Fibonacci numbers are the integers given by
 
 $$F_0 = 0, \qquad F_1 = 1, \qquad F_{n+2} = F_{n+1} + F_n \quad (n \ge 0).$$
 
@@ -55,7 +55,7 @@ Node: TA3CRES79K · Lean: not yet stated
 
 *Proof that the rule has one solution.* The two starting values and the rule fix $F_n$ for $n = 2, 3, \ldots$ in turn, so there is at most one sequence. A sequence exists, since the rule gives the next value from the two before it. By induction on $n$, each $F_n$ is a nonnegative integer, and $F_n \ge 1$ for $n \ge 1$. For $F_{n+2} = F_{n+1} + F_n \ge 1 + 0$ when $n \ge 0$. $\square$
 
-**Definition (the golden ratio, TAOCP eq. 1.2.8(3)).** The golden ratio is the number
+**Definition C1.1.2.8.3 (the golden ratio, TAOCP eq. 1.2.8(3)).** The golden ratio is the number
 
 $$\phi = \frac{1 + \sqrt5}{2} = 1.6180339887\ldots$$
 
@@ -67,7 +67,7 @@ Node: TAPK7STDZ5 · Lean: not yet stated
 
 *Proof that $\phi^2 = \phi + 1$.* By the square, $\phi^2 = (1 + 2\sqrt5 + 5)/4 = (3 + \sqrt5)/2 = 1 + (1 + \sqrt5)/2$. $\square$
 
-**Theorem (Cassini's identity, TAOCP eq. 1.2.8(4)).** For each integer $n \ge 1$,
+**Theorem C1.1.2.8.4 (Cassini's identity, TAOCP eq. 1.2.8(4)).** For each integer $n \ge 1$,
 
 $$F_{n+1} F_{n-1} - F_n^2 = (-1)^n.$$
 
@@ -85,7 +85,7 @@ Since $F_n - F_{n+1} = -F_{n-1}$, this is $-F_{n+1}F_{n-1} + F_n^2 = -D_n$. By t
 
 *Proof of the consequence.* Let $d$ be a positive common divisor of $F_n$ and $F_{n+1}$. It divides $F_{n+1}F_{n-1} - F_n^2 = (-1)^n$, so $d = 1$. $\square$
 
-**Theorem (the matrix form, TAOCP eq. 1.2.8(5)).** For each integer $n \ge 1$,
+**Theorem C1.1.2.8.5 (the matrix form, TAOCP eq. 1.2.8(5)).** For each integer $n \ge 1$,
 
 $$\begin{pmatrix} F_{n+1} & F_n \\ F_n & F_{n-1} \end{pmatrix} = \begin{pmatrix} 1 & 1 \\ 1 & 0 \end{pmatrix}^n.$$
 
@@ -103,7 +103,7 @@ by the rule of the sequence. $\square$
 
 *Second proof of eq. 1.2.8(4).* The determinant of a product of square matrices is the product of the determinants. So $\det A^n = (\det A)^n = (-1)^n$. The determinant of the matrix of the theorem is $F_{n+1}F_{n-1} - F_n^2$. $\square$
 
-**Theorem (the addition formula, TAOCP eq. 1.2.8(6)).** For each integer $m \ge 1$ and each integer $n \ge 0$,
+**Theorem C1.1.2.8.6 (the addition formula, TAOCP eq. 1.2.8(6)).** For each integer $m \ge 1$ and each integer $n \ge 0$,
 
 $$F_{n+m} = F_m F_{n+1} + F_{m-1} F_n.$$
 
@@ -121,7 +121,7 @@ This is the formula for $m + 1$. $\square$
 
 *Second proof, by the matrix.* For $n \ge 1$ and $m \ge 1$, the entry at the top right of $A^{m+n} = A^m A^n$ is $F_{m+n} = F_{m+1} F_n + F_m F_{n-1}$ (the top row of $A^m$ times the right column of $A^n$). Exchange the names $m$ and $n$ to get the formula of the theorem. For $n = 0$ the formula is trivial. $\square$
 
-**Theorem (the gcd of two Fibonacci numbers, TAOCP eq. 1.2.8(7)).** For all integers $m, n \ge 0$,
+**Theorem C1.1.2.8.7 (the gcd of two Fibonacci numbers, TAOCP eq. 1.2.8(7)).** For all integers $m, n \ge 0$,
 
 $$\gcd(F_m, F_n) = F_{\gcd(m, n)}.$$
 
@@ -133,7 +133,7 @@ Node: TATXFT35X5 · Lean: not yet stated
 
 *Proof.* See the proof of Theorem 1.2.8A below. The equation is its last sentence. $\square$
 
-**Theorem (Lucas, TAOCP Theorem 1.2.8A).** Let $m, n \ge 0$ and $g = \gcd(m, n)$. A positive integer $d$ divides both $F_m$ and $F_n$ if and only if $d$ divides $F_g$. In particular $\gcd(F_m, F_n) = F_g$.
+**Theorem C1.1.2.8.8 (Lucas, TAOCP Theorem 1.2.8A).** Let $m, n \ge 0$ and $g = \gcd(m, n)$. A positive integer $d$ divides both $F_m$ and $F_n$ if and only if $d$ divides $F_g$. In particular $\gcd(F_m, F_n) = F_g$.
 
 Node: TA1TWRTPFK · Lean: not yet stated
 
@@ -145,7 +145,7 @@ Node: TA1TWRTPFK · Lean: not yet stated
 
 Now $D(g, 0)$ is the set of the positive divisors of $F_g$, since each integer divides $F_0 = 0$. This is the first statement. For the second, $F_g$ is one of the common divisors. If $g \ge 1$, then $F_g \ge 1$, and every positive divisor of $F_g$ is at most $F_g$. So the greatest common divisor is $F_g$. If $g = 0$ then $m = n = 0$, and $\gcd(0, 0) = 0 = F_0$. $\square$
 
-**Lemma (the first step of Theorem 1.2.8A, TAOCP eq. 1.2.8(8)).** For all integers $m, n \ge 0$ and each positive integer $d$,
+**Lemma C1.1.2.8.9 (the first step of Theorem 1.2.8A, TAOCP eq. 1.2.8(8)).** For all integers $m, n \ge 0$ and each positive integer $d$,
 
 $$d \mid F_m \text{ and } d \mid F_n \iff d \mid F_{m+n} \text{ and } d \mid F_n.$$
 
@@ -161,7 +161,7 @@ $$F_{m+n} = F_m F_{n+1} + F_{m-1} F_n.$$
 
 ($\Rightarrow$) If $d \mid F_m$ and $d \mid F_n$, then $d$ divides each of the two products on the right, so $d \mid F_{m+n}$. ($\Leftarrow$) Let $d \mid F_{m+n}$ and $d \mid F_n$. Then $d$ divides $F_{m+n} - F_{m-1}F_n = F_m F_{n+1}$. By Cassini's identity, $\gcd(F_n, F_{n+1}) = 1$. Since $d \mid F_n$, $\gcd(d, F_{n+1})$ divides $\gcd(F_n, F_{n+1}) = 1$. A number that divides a product and has no factor in common with one of the factors divides the other factor, so $d \mid F_m$. $\square$
 
-**Lemma (the second step of Theorem 1.2.8A, TAOCP eq. 1.2.8(9)).** For integers $m \ge 0$ and $n \ge 1$ and each positive integer $d$,
+**Lemma C1.1.2.8.10 (the second step of Theorem 1.2.8A, TAOCP eq. 1.2.8(9)).** For integers $m \ge 0$ and $n \ge 1$ and each positive integer $d$,
 
 $$d \mid F_m \text{ and } d \mid F_n \iff d \mid F_{m \bmod n} \text{ and } d \mid F_n.$$
 
@@ -173,7 +173,7 @@ Node: TA1FRXMQ74 · Lean: not yet stated
 
 *Proof.* For an integer $j \ge 0$ let $P(j)$ be the statement "$d \mid F_j$ and $d \mid F_n$". The first lemma, with $m$ replaced by $j$, says that $P(j) \iff P(j + n)$. By induction on $k$, $P(r) \iff P(r + kn)$ for each $k \ge 0$. With $m = r + kn$ this is the claim. $\square$
 
-**Definition (the generating function of the Fibonacci numbers, TAOCP eq. 1.2.8(10)).** The generating function of the Fibonacci numbers is the formal power series
+**Definition C1.1.2.8.11 (the generating function of the Fibonacci numbers, TAOCP eq. 1.2.8(10)).** The generating function of the Fibonacci numbers is the formal power series
 
 $$G(z) = F_0 + F_1 z + F_2 z^2 + F_3 z^3 + \cdots = z + z^2 + 2z^3 + 3z^4 + 5z^5 + \cdots$$
 
@@ -185,7 +185,7 @@ Node: TAJ026XQAQ · Lean: not yet stated
 
 *Proof.* The statement is a definition, so there is no proof. The only fact to check is that the series makes sense, and for this it is enough that the coefficients $F_n$ are integers, which holds by the definition of the sequence. $\square$
 
-**Theorem (the closed form of the generating function, TAOCP eq. 1.2.8(11)).** The generating function satisfies
+**Theorem C1.1.2.8.12 (the closed form of the generating function, TAOCP eq. 1.2.8(11)).** The generating function satisfies
 
 $$G(z) = \frac{z}{1 - z - z^2}.$$
 
@@ -197,7 +197,7 @@ Node: TAG6CC9W9B · Lean: not yet stated
 
 *Proof.* Compute the product of $G(z)$ with $1 - z - z^2$ in the ring of formal power series. The coefficient of $z^n$ in $(1 - z - z^2)G(z)$ is $F_n - F_{n-1} - F_{n-2}$, where terms with a negative index are $0$. For $n = 0$ it is $F_0 = 0$. For $n = 1$ it is $F_1 - F_0 = 1$. For $n \ge 2$ it is $F_n - F_{n-1} - F_{n-2} = 0$. So $(1 - z - z^2)G(z) = z$. The polynomial $1 - z - z^2$ has constant term $1$, so it has an inverse in the ring of formal power series, and $G(z) = z/(1 - z - z^2)$. $\square$
 
-**Theorem (the partial fractions of the generating function, TAOCP eq. 1.2.8(12)).** With $\hat\phi = (1 - \sqrt5)/2$,
+**Theorem C1.1.2.8.13 (the partial fractions of the generating function, TAOCP eq. 1.2.8(12)).** With $\hat\phi = (1 - \sqrt5)/2$,
 
 $$G(z) = \frac1{\sqrt5} \Bigl( \frac1{1 - \phi z} - \frac1{1 - \hat\phi z} \Bigr).$$
 
@@ -213,7 +213,7 @@ $$\frac1{1 - \phi z} - \frac1{1 - \hat\phi z} = \frac{(1 - \hat\phi z) - (1 - \p
 
 Since $\phi - \hat\phi = \sqrt5$, the factor $1/\sqrt5$ cancels it, and the result is $z/(1 - z - z^2) = G(z)$. $\square$
 
-**Definition (the conjugate of the golden ratio, TAOCP eq. 1.2.8(13)).** The conjugate of $\phi$ is the number
+**Definition C1.1.2.8.14 (the conjugate of the golden ratio, TAOCP eq. 1.2.8(13)).** The conjugate of $\phi$ is the number
 
 $$\hat\phi = 1 - \phi = \frac{1 - \sqrt5}{2} = -0.6180339887\ldots$$
 
@@ -225,7 +225,7 @@ Node: TAQ5FQ0YDD · Lean: not yet stated
 
 *Proof of the sum and the product.* $\phi + \hat\phi = (1 + \sqrt5 + 1 - \sqrt5)/2 = 1$. $\phi\hat\phi = (1 - 5)/4 = -1$. For the equation, $\hat\phi^2 = \hat\phi \cdot \hat\phi = \hat\phi (1 - \phi) = \hat\phi - \hat\phi\phi = \hat\phi + 1$. $\square$
 
-**Theorem (Binet's formula, TAOCP eq. 1.2.8(14)).** For each integer $n \ge 0$,
+**Theorem C1.1.2.8.15 (Binet's formula, TAOCP eq. 1.2.8(14)).** For each integer $n \ge 0$,
 
 $$F_n = \frac{1}{\sqrt5} (\phi^n - \hat\phi^n).$$
 
@@ -239,7 +239,7 @@ Node: TA1S39F0N4 · Lean: not yet stated
 
 *Second proof, by induction.* The formula holds for $n = 0$: $(1 - 1)/\sqrt5 = 0$. It holds for $n = 1$: $(\phi - \hat\phi)/\sqrt5 = 1$. Let $n \ge 0$ and suppose that it holds for $n$ and $n + 1$. Both $\phi$ and $\hat\phi$ satisfy $x^2 = x + 1$, so $x^{n+2} = x^{n+1} + x^n$ for $x = \phi$ and $x = \hat\phi$. Subtracting the two equations and dividing by $\sqrt5$ shows that the sequence of the right sides satisfies the rule of the Fibonacci numbers. So it equals $F_{n+2}$. $\square$
 
-**Theorem (the nearest integer, TAOCP eq. 1.2.8(15)).** For each integer $n \ge 0$, $F_n$ is the integer nearest to $\phi^n/\sqrt5$. More exactly, $\phi^n/\sqrt5 - F_n = \hat\phi^n/\sqrt5$, which has absolute value less than $\frac12$, and the sign $(-1)^n$.
+**Theorem C1.1.2.8.16 (the nearest integer, TAOCP eq. 1.2.8(15)).** For each integer $n \ge 0$, $F_n$ is the integer nearest to $\phi^n/\sqrt5$. More exactly, $\phi^n/\sqrt5 - F_n = \hat\phi^n/\sqrt5$, which has absolute value less than $\frac12$, and the sign $(-1)^n$.
 
 Node: TAQBM3B4M9 · Lean: not yet stated
 
@@ -261,7 +261,7 @@ For $n = 0$ the rounding gives $0$, since $0.447 < \frac12$.
 
 *Proof.* By Binet's formula, $\phi^n/\sqrt5 - F_n = \hat\phi^n/\sqrt5$. For $n \ge 0$ we have $0 < |\hat\phi|^n \le 1$, so $|\hat\phi^n/\sqrt5| \le 1/\sqrt5 < \frac12$, since $\sqrt5 > 2$. An integer that differs from a real number $x$ by less than $\frac12$ is the integer nearest to $x$. The sign of $\hat\phi^n$ is the sign of $\hat\phi$ to the $n$, which is $(-1)^n$ since $\hat\phi < 0$. $\square$
 
-**Theorem (the square of the generating function, TAOCP eq. 1.2.8(16)).** In the ring of formal power series,
+**Theorem C1.1.2.8.17 (the square of the generating function, TAOCP eq. 1.2.8(16)).** In the ring of formal power series,
 
 $$G(z)^2 = \frac15 \Bigl( \frac1{(1 - \phi z)^2} + \frac1{(1 - \hat\phi z)^2} - \frac2{1 - z - z^2} \Bigr).$$
 
@@ -273,7 +273,7 @@ Node: TAXSMB21MZ · Lean: not yet stated
 
 *Proof.* Square the partial fractions of eq. 1.2.8(12): with $a = 1/(1 - \phi z)$ and $b = 1/(1 - \hat\phi z)$, we have $G^2 = \frac15 (a - b)^2 = \frac15 (a^2 + b^2 - 2ab)$. The product is $ab = 1/((1 - \phi z)(1 - \hat\phi z)) = 1/(1 - z - z^2)$, as in the proof of the partial fractions. $\square$
 
-**Lemma (a power of $\phi$ in the basis $\phi$, $1$).** For each integer $n \ge 1$, $\phi^n = F_n \phi + F_{n-1}$, and the same holds for $\hat\phi$. Consequently $\phi^n + \hat\phi^n = F_n + 2F_{n-1}$.
+**Lemma C1.1.2.8.18 (a power of $\phi$ in the basis $\phi$, $1$).** For each integer $n \ge 1$, $\phi^n = F_n \phi + F_{n-1}$, and the same holds for $\hat\phi$. Consequently $\phi^n + \hat\phi^n = F_n + 2F_{n-1}$.
 
 Node: none · Lean: not yet stated
 
@@ -283,7 +283,7 @@ Node: none · Lean: not yet stated
 
 *Proof.* For $n = 1$: $\phi = F_1 \phi + F_0$. Let $n \ge 1$ and suppose that $\phi^n = F_n\phi + F_{n-1}$. Multiply by $\phi$ and use $\phi^2 = \phi + 1$: $\phi^{n+1} = F_n(\phi + 1) + F_{n-1}\phi = (F_n + F_{n-1})\phi + F_n = F_{n+1}\phi + F_n$. The proof for $\hat\phi$ is the same, since $\hat\phi^2 = \hat\phi + 1$. Add the two equations and use $\phi + \hat\phi = 1$: $\phi^n + \hat\phi^n = F_n \cdot 1 + 2F_{n-1}$. $\square$
 
-**Theorem (the convolution of the Fibonacci numbers, TAOCP eq. 1.2.8(17)).** For each integer $n \ge 1$,
+**Theorem C1.1.2.8.19 (the convolution of the Fibonacci numbers, TAOCP eq. 1.2.8(17)).** For each integer $n \ge 1$,
 
 $$\sum_{k=0}^{n} F_k F_{n-k} = \frac15 \bigl( (n+1)(\phi^n + \hat\phi^n) - 2F_{n+1} \bigr) = \frac15 (n+1)(F_n + 2F_{n-1}) - \frac25 F_{n+1} = \frac15 (n-1) F_n + \frac25 n F_{n-1}.$$
 
