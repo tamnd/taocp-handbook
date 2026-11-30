@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Inversion, generalizations and Stirling numbers
 
@@ -33,7 +33,7 @@ and it is $a_m = \sum_{0 \le j \le m}(-1)^j/j!$.
 
 Node: TATGXMVC19 · Lean: not yet stated
 
-*Explanation.* The sum on the right ends at $k = n$, because $n^{\underline k} = 0$ for $k > n$. So the equation for $n$ involves $a_0, \ldots, a_n$ and the coefficient of $a_n$ is $n^{\underline n} = n! \ne 0$. This is a triangular system and it has a unique solution. The point of the example is to find the solution by a method that does not need a guess. The book remarks that the answer is eq. 1.2.5(11), the number of derangements divided by $m!$.
+*Explanation.* The sum on the right ends at $k = n$, because $n^{\underline k} = 0$ for $k > n$. So the equation for $n$ involves $a_0, \ldots, a_n$ and the coefficient of $a_n$ is $n^{\underline n} = n! \ne 0$. This is a triangular system and it has a unique solution. The point of the example is to find the solution by a method that does not need a guess. The answer was stated without proof as eq. 1.2.5(11), and $m!\,a_m$ is the number of derangements of $m$ objects.
 
 *Example.* The first values are $a_0, \ldots, a_5 = 1, 0, \frac12, \frac13, \frac38, \frac{11}{30}$. For $n = 3$ the right side is $a_0 + 3a_1 + 6a_2 + 6a_3 = 1 + 0 + 3 + 2 = 6 = 3!$.
 
@@ -77,7 +77,7 @@ $$\sum_k\binom{r}{k}\binom{s-kt}{r}(-1)^k = t^r.$$
 
 Node: TA1K1VBZZA · Lean: not yet stated
 
-*Explanation.* The book says that eq. (34) yields at once many relations that look hard and are sometimes given long proofs. This is the model case. The coefficient $\binom{s-kt}{r}$ is a polynomial in $k$ of degree $r$, so (34) applies and only the leading coefficient matters.
+*Explanation.* Rule (34) settles many sums of this shape in one line. This is the model case. The coefficient $\binom{s-kt}{r}$ is a polynomial in $k$ of degree $r$, so (34) applies and only the leading coefficient matters.
 
 *Example.* For $r = 3$, $s = 10$, $t = 2$: the terms $(-1)^k\binom{3}{k}\binom{10-2k}{3}$ are $120$, $-3 \cdot 56 = -168$, $3 \cdot 20 = 60$, $-\binom{4}{3} = -4$, and the sum is $8 = 2^3$.
 
@@ -87,11 +87,11 @@ Node: TA1K1VBZZA · Lean: not yet stated
 
 Node: TA0Z00TTE3 · Lean: not yet stated
 
-*Explanation.* The sum of the whole row is $2^m$ by (10) and the alternating sum of a row is given by (18), but the partial sum is not a known simple expression. The book does not prove its impossibility either. It points to the algorithm of Gosper and Zeilberger, which decides whether a sum of this type has a closed form in the class of hypergeometric terms and which gives a negative answer here. C1 does not prove that statement. What it proves is the exact recurrence that the sum satisfies, which shows that the sum is simple only in the sense of a recurrence.
+*Explanation.* The sum of the whole row is $2^m$ by (13) with $x = y = 1$ and the alternating sum of a row is given by (18), but the partial sum is not a known simple expression. The book does not prove its impossibility either. It points to the algorithm of Gosper and Zeilberger, which decides whether a sum of this type has a closed form in the class of hypergeometric terms and which gives a negative answer here. C1 does not prove that statement. What it proves is the exact recurrence that the sum satisfies, which shows that the sum is simple only in the sense of a recurrence.
 
 *Example.* For $m = 6$ the partial sums for $n = 0, \ldots, 6$ are $1, 7, 22, 42, 57, 63, 64$. The last one is $2^6$. The recurrence below gives $S(7, 2) = 2 \cdot 22 - 15 = 29$, which is $1 + 7 + 21$.
 
-*Proof.* Write $S(m, n) = \sum_{k=0}^{n}\binom{m}{k}$. By the addition formula (9), $S(m+1, n) = \sum_{k=0}^{n}\binom{m}{k} + \sum_{k=0}^{n}\binom{m}{k-1} = S(m, n) + S(m, n-1) = 2S(m, n) - \binom{m}{n}$. This is a correct statement. It does not give a closed form, because the term $\binom{m}{n}$ is added in each step. The nonexistence of a closed form is the theorem of the Gosper and Zeilberger method, which is cited and not proved here. $\square$
+*Proof.* Write $S(m, n) = \sum_{k=0}^{n}\binom{m}{k}$. By the addition formula (9), $S(m+1, n) = \sum_{k=0}^{n}\binom{m}{k} + \sum_{k=0}^{n}\binom{m}{k-1} = S(m, n) + S(m, n-1) = 2S(m, n) - \binom{m}{n}$. It does not give a closed form, because the term $\binom{m}{n}$ is added in each step. The nonexistence of a closed form is the theorem of the Gosper and Zeilberger method, which is cited and not proved here. $\square$
 
 **Theorem (a partial sum for a negative upper index, TAOCP eq. 1.2.6(37)).** For an integer $n \ge 0$,
 $$\sum_{k=0}^{n}\binom{-2}{k} = (-1)^n\left\lceil\frac{n+1}{2}\right\rceil.$$
@@ -109,7 +109,7 @@ $$\sum_{k=0}^{n}\binom{m}{k}\left(k - \frac m2\right) = -\frac m2\binom{m-1}{n}.
 
 Node: TAH8VPQ8EZ · Lean: not yet stated
 
-*Explanation.* This is a partial sum that looks as hard as (36) and is easy, because the weight $k - m/2$ is the one that makes the sum telescope. The two partial sums of the row that occur cancel except for a boundary term.
+*Explanation.* This partial sum has the same shape as (36), but it has a closed form, because the weight $k - m/2$ is the one that makes the sum telescope. The two partial sums of the row that occur cancel except for a boundary term.
 
 *Example.* For $m = 6$ and $n = 2$ the terms are $-3$, $6 \cdot (-2) = -12$ and $15 \cdot (-1) = -15$, with sum $-30$. The right side is $-3\binom{5}{2} = -30$.
 
@@ -177,7 +177,7 @@ Node: TAM0WWAGGJ · Lean: `TAOCP.stirling1`
 
 *Explanation.* The numbers are the absolute values of the coefficients of the polynomial $x^{\underline n}$ in the powers of $x$, so that the sign $(-1)^{n-k}$ is taken out. They count the permutations of $n$ objects that have $k$ cycles (Exercise 64 for the second kind has the analogous meaning). The table of the book has them for $n \le 8$, with $\left[{5 \atop k}\right] = 0, 24, 50, 35, 10, 1$ for $k = 0, \ldots, 5$. In Lean, `TAOCP.stirling1` is an alias of the unsigned `Nat.stirlingFirst` of Mathlib.
 
-*Example.* From the row $n = 5$ of the table, $\binom{x}{5} = \frac{x^{\underline 5}}{5!} = \frac{1}{120}(x^5 - 10x^4 + 35x^3 - 50x^2 + 24x)$. The numbers for $n = 3$ are $0, 2, 3, 1$ and $x(x-1)(x-2) = x^3 - 3x^2 + 2x$.
+*Example.* From the row $n = 4$ of the table, $\binom{x}{4} = \frac{x^{\underline 4}}{4!} = \frac{1}{24}(x^4 - 6x^3 + 11x^2 - 6x)$. The numbers for $n = 3$ are $0, 2, 3, 1$ and $x(x-1)(x-2) = x^3 - 3x^2 + 2x$.
 
 *Proof.* The product $x^{\underline n}$ is a monic polynomial of degree $n$ with integer coefficients, so the numbers exist, are integers, and $\left[{n \atop n}\right] = 1$. The coefficient of $x^0$ is $0$ for $n \ge 1$, as $x$ is a factor. The sign $(-1)^{n-k}$ and the nonnegativity follow from the recurrence $\left[{n+1 \atop m}\right] = n\left[{n \atop m}\right] + \left[{n \atop m-1}\right]$, which is derived in the proof of (46) from the identity $x^{\underline{n+1}} = x^{\underline n}(x-n)$ alone and which gives the claim by induction on $n$. $\square$
 
@@ -188,7 +188,7 @@ Node: TA8J6AGPPG · Lean: `TAOCP.stirling2`
 
 *Explanation.* The numbers convert the ordinary powers into the falling powers. Stirling introduced them in 1730 for this use. They count the partitions of an $n$-element set into $k$ nonempty blocks (Exercise 64), and `TAOCP.stirling2` is an alias of `Nat.stirlingSecond`, with the statement of (45) in Mathlib as `Nat.pow_eq_sum_stirlingSecond_mul_descFactorial` for natural $x$.
 
-*Example.* $x^5 = x^{\underline 5} + 10x^{\underline 4} + 25x^{\underline 3} + 15x^{\underline 2} + x^{\underline 1}$, from the row $\left\{{5 \atop k}\right\} = 0, 1, 15, 25, 10, 1$. In the binomial basis, $x^5 = 120\binom{x}{5} + 240\binom{x}{4} + 150\binom{x}{3} + 30\binom{x}{2} + \binom{x}{1}$, as $x^{\underline k} = k!\binom{x}{k}$. At $x = 2$ only $x^{\underline 1} = x^{\underline 2} = 2$ survive, so $1 \cdot 2 + 15 \cdot 2 = 32 = 2^5$.
+*Example.* $x^4 = x^{\underline 4} + 6x^{\underline 3} + 7x^{\underline 2} + x^{\underline 1}$, from the row $\left\{{4 \atop k}\right\} = 0, 1, 7, 6, 1$. In the binomial basis, $x^4 = 24\binom{x}{4} + 36\binom{x}{3} + 14\binom{x}{2} + \binom{x}{1}$, as $x^{\underline k} = k!\binom{x}{k}$. At $x = 3$ the term $x^{\underline 4}$ is $0$, and $6 \cdot 6 + 7 \cdot 6 + 3 = 81 = 3^4$.
 
 *Proof.* The polynomials $x^{\underline 0}, x^{\underline 1}, \ldots, x^{\underline n}$ are monic of degrees $0, \ldots, n$, so they are a basis of the polynomials of degree at most $n$, over the integers, by the same reduction as in (34). The monic $x^n$ has unique coefficients, and the coefficient of $x^{\underline n}$ is $1$. Nonnegativity is proved with the recurrence of (46). $\square$
 
@@ -358,7 +358,7 @@ $$z^{\underline r} = \sum_{k=0}^{m}\left[{r \atop r-k}\right](-1)^kz^{r-k} + O(z
 
 Node: TA7NQT3SKN · Lean: not yet stated
 
-*Explanation.* It is (44) for a real exponent, with the sum cut at $m$, and the series does not converge in general. The proof takes as an input the asymptotic series of the logarithm of the gamma function with a shift. That series is a standard result of analysis (Stirling's series with Bernoulli polynomials) and it is cited here and not proved. Eq. 1.2.5(12) is its case for the shift $0$. Mathlib has the Bernoulli polynomials as `Polynomial.bernoulli`, but not this expansion.
+*Explanation.* It is (44) for a real exponent, with the sum cut at $m$, and the series does not converge in general. The proof takes as an input the asymptotic series of the logarithm of the gamma function with a shift. That series is a standard result of analysis (Stirling's series with Bernoulli polynomials) and it is cited here and not proved. For $a = 1$ the asymptotic input is the series behind Stirling's approximation, eq. 1.2.5(7). Mathlib has the Bernoulli polynomials as `Polynomial.bernoulli`, but not this expansion.
 
 *Example.* For $r = \frac12$ and $z = 100$ the coefficients $(-1)^k\left[{1/2 \atop 1/2-k}\right]$ are $1, \frac18, \frac{1}{128}, -\frac{5}{1024}$, and the sums $\sum_{k \le m}$ for $m = 0, 1, 2, 3$ are $10$, $10.0125$, $10.0125078125$ and $10.01250776367$. The exact value $\Gamma(101)/\Gamma(100.5)$ is $10.01250776361$.
 
@@ -413,7 +413,7 @@ The table has the exercises 31 to 68 of Section 1.2.6. The exercises 1 to 30 are
 | 1.2.6-67 | 20 | M | K1 | not yet stated | X1, 1.2.6-67 |
 | 1.2.6-68 | 25 | M | K1 | not yet stated | X1, 1.2.6-68 |
 
-The order to do them: start with 1.2.6-36, 37 and 39, which are the sums of a row of each triangle, and 1.2.6-31 to 33, which use the inversion rule (33) and the rising powers. Exercises 1.2.6-34 and 35 carry Abel's formula and the addition formulas to the new setting. Exercises 1.2.6-38 and 1.2.6-47 to 52 are extensions of the binomial theorem and of the sums of this file. The group 1.2.6-40 to 45 defines the beta function and uses it to give the binomial coefficient a real lower index. Exercise 1.2.6-46 is the large-argument estimate by Stirling's formula, and 1.2.6-67 and 68 give bounds of $\binom{n}{k}$. Exercises 1.2.6-53 to 55 and 1.2.6-61 to 64 are about the two triangles, with 1.2.6-64 the proof that $\left\{{n \atop m}\right\}$ counts partitions, 1.2.6-56 is the combinatorial number system, 1.2.6-57 the original generalization of the factorial by Stirling and 1.2.6-58 the $q$-nomial theorem of eq. (40). Exercise 1.2.6-59 is about the sequences with a binomial recurrence, 1.2.6-60 counts the combinations with repetition, and 1.2.6-65 is the proof of (59) and (60) that is left open in this chapter. Exercise 1.2.6-66 is an inequality on real numbers. Do 1.2.6-65 last.
+The order to do them: start with 1.2.6-36, 37 and 39, which are the sums of a row of each triangle. Exercise 1.2.6-31 is a triple sum of binomial coefficients, and 1.2.6-32 and 33 carry the binomial theorem to the rising and the falling powers. Exercise 1.2.6-34 does the same for Abel's formula, and 1.2.6-35 proves the addition formulas (46) from the definitions. Exercises 1.2.6-38 and 1.2.6-47 to 52 are extensions of the binomial theorem and of the sums of this file. The group 1.2.6-40 to 45 defines the beta function and uses it to give the binomial coefficient a real lower index. Exercise 1.2.6-46 is the large-argument estimate by Stirling's formula, 1.2.6-67 is an upper bound of $\binom{n}{k}$, and 1.2.6-68 is de Moivre's mean absolute deviation of the binomial distribution. Exercise 1.2.6-53 is a sum proved by induction, 1.2.6-54 inverts Pascal's triangle as a matrix and 1.2.6-55 inverts the two Stirling triangles. Exercise 1.2.6-61 is a sum of Stirling numbers in the spirit of (55), 1.2.6-62 and 63 are sums of products of binomial coefficients, 1.2.6-64 is the proof that $\left\{{n \atop m}\right\}$ counts partitions, 1.2.6-56 is the combinatorial number system, 1.2.6-57 the original generalization of the factorial by Stirling and 1.2.6-58 the $q$-nomial theorem of eq. (40). Exercise 1.2.6-59 is about the sequences with a binomial recurrence, 1.2.6-60 counts the combinations with repetition, and 1.2.6-65 is the proof of (59) and (60) that is left open in this chapter. Exercise 1.2.6-66 is an inequality on real numbers. Do 1.2.6-65 last.
 
 ### Lean
 
@@ -424,13 +424,13 @@ The Lean repository tamnd/taocp-lean at main has these declarations for this fil
 - The falling power: `Nat.descFactorial`, `descPochhammer` and `descPochhammer_eval_eq_descFactorial`.
 - Bernoulli polynomials, for the input of the proof of (60): `Polynomial.bernoulli`. The gamma function: `Real.Gamma`, `Real.Gamma_add_one` and `Complex.Gamma_nat_eq_factorial`.
 
-Mathlib has no theorem for the inversion formulas (47), the polynomial behavior (57) or the duality (58), and no $q$-nomial coefficient and no hypergeometric series of the form of (39). The project will state them for the Mathlib functions, and (59) and (60) will wait until the expansion of $\ln\Gamma$ is in Mathlib.
+Mathlib has no theorem for the inversion formulas (47), the polynomial behavior (57) or the duality (58), and no $q$-nomial coefficient. Its hypergeometric function `ordinaryHypergeometric` covers only the case of (39) with two upper and one lower parameter. The project will state them for the Mathlib functions, and (59) and (60) will wait until the expansion of $\ln\Gamma$ is in Mathlib.
 
 ### Notes and history
 
 The inversion of Example 5 is an instance of what later literature calls binomial inversion: the relations $b_n = \sum_k\binom{n}{k}a_k$ and $a_n = \sum_k\binom{n}{k}(-1)^{n-k}b_k$ are equivalent, and eq. (33) is the identity behind it. The Stirling inversion (47) is its analogue for the two triangles.
 
-The multinomial theorem (42) was found by Abraham de Moivre in a paper of 1697 that answered a question of Leibniz. The name $q$-nomial coefficient in (40) is the book's, and the same numbers are called Gaussian binomial coefficients, after Gauss, who studied them in 1811. Hypergeometric series (39) go back to Euler and to Gauss, who gave them the notation $F$ in 1812. The method of Gosper (1978) and of Zeilberger (1990) for sums of hypergeometric terms is explained in the book of Petkovsek, Wilf and Zeilberger, *A = B*, of 1996.
+The multinomial theorem (42) was found by Abraham de Moivre in a paper of 1697. The name $q$-nomial coefficient in (40) is the book's, and the same numbers are called Gaussian binomial coefficients, after Gauss. Hypergeometric series (39) go back to Euler and to Gauss, who gave them the notation $F$ in 1812. The method of Gosper (1978) and of Zeilberger (1990) for sums of hypergeometric terms is explained in the book of Petkovsek, Wilf and Zeilberger, *A = B*, of 1996.
 
 The two kinds of Stirling numbers are named after James Stirling, who introduced the second kind in the *Methodus Differentialis* of 1730 for the expansion (45). The notation with brackets and braces is that of Jovan Karamata (1935). The asymptotic behavior of the numbers for large $n$ was studied by L. Moser and M. Wyman (1958) and later by N. M. Temme, H. S. Wilf and H.-K. Hwang. The duality (58) is hidden in Stirling's own treatment.
 
