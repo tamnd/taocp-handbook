@@ -1,0 +1,5 @@
+tag: TA0000000B
+kind: conjecture
+title: Abundance
+lean:
+  statement: TAOCP.Abundance

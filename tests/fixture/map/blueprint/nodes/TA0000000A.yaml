@@ -1,0 +1,6 @@
+tag: TA0000000A
+kind: theorem
+title: Castelnuovo's contraction theorem
+lean:
+  statement: TAOCP.Castelnuovo
+  proof: TAOCP.castelnuovo
