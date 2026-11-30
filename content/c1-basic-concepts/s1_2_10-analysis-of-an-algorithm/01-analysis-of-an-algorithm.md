@@ -49,7 +49,7 @@ Node: TA0BFM039A · Lean: not yet stated
 
 $$p_{nk} = \frac{\text{the number of permutations of } n \text{ objects for which } A = k}{n!}.$$
 
-Node: TA3YXY6HR1 · Lean: not yet stated
+Node: TA3YXY6HR1 · Lean: `TAOCP.S1_2_10.prob`, `TAOCP.S1_2_10.permutations'_range`
 
 *Explanation.* Algorithm M uses the entries only by comparing them. So only the relative order of the entries matters, and the entries can be taken to be $1, 2, \ldots, n$ in some order. The probability of an event is then the share of the permutations that belong to the event. The model assumes distinct entries and a uniform order. Exercises 1.2.10-7 to 10 and 18 change the model.
 
@@ -59,7 +59,7 @@ Node: TA3YXY6HR1 · Lean: not yet stated
 
 $$A_n = \sum_k k\, p_{nk}.$$
 
-Node: TA6Q6S7X2X · Lean: not yet stated
+Node: TA6Q6S7X2X · Lean: `TAOCP.S1_2_10.eq2_M`
 
 *Explanation.* It is the sum of the values weighted by their probabilities. Since $0 \le A \le n - 1$, the average lies between $0$ and $n - 1$. The sum has finitely many nonzero terms for each $n$.
 
@@ -69,7 +69,7 @@ Node: TA6Q6S7X2X · Lean: not yet stated
 
 $$V_n = \sum_k (k - A_n)^2 p_{nk} = \sum_k k^2 p_{nk} - A_n^2.$$
 
-Node: TAWKTCXWTM · Lean: not yet stated
+Node: TAWKTCXWTM · Lean: `TAOCP.S1_2_10.eq3`, `TAOCP.S1_2_10.eq3_M`
 
 *Explanation.* The variance measures the spread around the average. The second form is the one for calculation, since it needs only the sum of $k^2 p_{nk}$.
 
@@ -91,7 +91,7 @@ Node: none · Lean: `ProbabilityTheory.meas_ge_le_variance_div_sq`, from Mathlib
 
 $$p_{nk} = \frac{1}{n} p_{n-1,k-1} + \frac{n-1}{n} p_{n-1,k}.$$
 
-Node: TAS16HR5JE · Lean: not yet stated
+Node: TAS16HR5JE · Lean: `TAOCP.S1_2_10.eq4_succ`, `TAOCP.S1_2_10.eq4_zero`, `TAOCP.S1_2_10.N_cons_succ`, `TAOCP.S1_2_10.N_cons_zero` (partial)
 
 *Explanation.* Look at the first entry $x_1$ of the order. With probability $1/n$ it is the largest entry. In this case it is a new maximum when the scan reaches it, so $A$ is one more than it is on the other $n - 1$ entries. With probability $(n-1)/n$ it is not the largest. Then some later entry is larger and the scan never changes $m$ at $x_1$, so $A$ equals its value on the other $n - 1$ entries. The other $n - 1$ entries are in random order again, so their $A$ has the probabilities $p_{n-1,\cdot}$.
 
@@ -101,7 +101,7 @@ Node: TAS16HR5JE · Lean: not yet stated
 
 **Theorem C1.1.2.10.7 (the start of the recursion, TAOCP eq. 1.2.10(5)).** $p_{1k} = \delta_{0k}$, and $p_{nk} = 0$ for $k < 0$.
 
-Node: TA17B4ZV4M · Lean: not yet stated
+Node: TA17B4ZV4M · Lean: `TAOCP.S1_2_10.eq5` (partial)
 
 *Explanation.* With one entry the algorithm never changes $m$ in step M4, so $A = 0$ with probability $1$. The count $A$ is never negative. These two facts and the recursion of eq. 1.2.10(4) fix all $p_{nk}$, by induction on $n$. The recursion gives, for example, $p_{n0} = \frac{n-1}{n} p_{n-1,0}$ (since $p_{n-1,-1} = 0$), so $p_{n0} = 1/n$, which is exercise 1.2.10-1: $A = 0$ exactly when the last entry is the largest, and this has probability $1/n$.
 
@@ -113,7 +113,7 @@ Node: TA17B4ZV4M · Lean: not yet stated
 
 $$G_n(z) = p_{n0} + p_{n1} z + p_{n2} z^2 + \cdots = \sum_k p_{nk} z^k.$$
 
-Node: TAMMRQ99SY · Lean: not yet stated
+Node: TAMMRQ99SY · Lean: `TAOCP.S1_2_10.pgf`, `TAOCP.S1_2_10.coeff_pgf`
 
 *Explanation.* This is the ordinary generating function of Section 1.2.9, with the probabilities as coefficients. Since $p_{nk} = 0$ for $k \ge n$, $G_n$ is a polynomial of degree at most $n - 1$, and the infinite sum is only a convenient way to write it.
 
@@ -123,7 +123,7 @@ Node: TAMMRQ99SY · Lean: not yet stated
 
 $$G_n(z) = \frac{z + n - 1}{n} G_{n-1}(z), \qquad G_1(z) = 1.$$
 
-Node: TAH26XMEDX · Lean: not yet stated
+Node: TAH26XMEDX · Lean: `TAOCP.S1_2_10.eq7`
 
 *Explanation.* The recursion of eq. 1.2.10(4) has a shift in the index $k$ in one term. A shift is a multiplication by $z$ in the generating function. This turns the two-term recursion of numbers into a product with a linear factor.
 
@@ -135,7 +135,7 @@ Node: TAH26XMEDX · Lean: not yet stated
 
 $$G_n(z) = \frac{(z+1)(z+2)\cdots(z+n-1)}{n!} = \frac{1}{z+n} \binom{z+n}{n}.$$
 
-Node: TAYW2YGGYP · Lean: not yet stated
+Node: TAYW2YGGYP · Lean: `TAOCP.S1_2_10.eq8`
 
 *Explanation.* The generating function of $A$ is, up to the factor $n!$, a rising power. It is also a binomial coefficient with a real upper index (Section 1.2.6), divided by $z + n$. The form as a product is the useful one: a product of the linear polynomials $Q_k(z) = (z + k - 1)/k$ for $k = 2, \ldots, n$. Each $Q_k$ is the generating function of a quantity that is $1$ with probability $1/k$ and $0$ otherwise.
 
@@ -147,7 +147,7 @@ Node: TAYW2YGGYP · Lean: not yet stated
 
 $$p_{nk} = \left[{n \atop k+1}\right] \Big/ n!.$$
 
-Node: TAT2XETC9Z · Lean: not yet stated
+Node: TAT2XETC9Z · Lean: `TAOCP.S1_2_10.eq9`
 
 *Explanation.* The number of permutations of $n$ objects with exactly $k + 1$ cycles is the Stirling number of the first kind $\left[{n \atop k+1}\right]$ (Section 1.2.6). The theorem says that the permutations with $A = k$ are equinumerous with the permutations with $k + 1$ cycles. This is a hint for a bijection. In fact the number of records of a permutation has the same distribution as the number of cycles, by a standard bijection between the two (see Section 1.3.3 on the cycle form). It also explains why the scan from the right counts $k + 1$ records: one record is the entry $X[n]$ at the start, and $k$ records are the changes.
 
@@ -159,7 +159,7 @@ Node: TAT2XETC9Z · Lean: not yet stated
 
 $$\mathrm{mean}(G) = \sum_k k\, p_k, \qquad \mathrm{var}(G) = \sum_k k^2 p_k - \mathrm{mean}(G)^2.$$
 
-Node: TAGZ4M2YDD · Lean: not yet stated
+Node: TAGZ4M2YDD · Lean: `TAOCP.S1_2_10.mean`, `TAOCP.S1_2_10.var`, `TAOCP.S1_2_10.eq10_mean` (partial)
 
 *Explanation.* This is eq. 1.2.10(2) and (3) with a general table of probabilities $p_k$ in place of $p_{nk}$. The sums are finite for a polynomial. For an infinite series they can be infinite, and then the mean or the variance does not exist.
 
@@ -167,7 +167,7 @@ Node: TAGZ4M2YDD · Lean: not yet stated
 
 **Theorem C1.1.2.10.13 (the value at $1$, TAOCP eq. 1.2.10(11)).** If $G(z) = \sum_k p_k z^k$ is a generating function of probabilities, then $G(1) = 1$.
 
-Node: TAAYG65D26 · Lean: not yet stated
+Node: TAAYG65D26 · Lean: `TAOCP.S1_2_10.eq11`, `TAOCP.S1_2_10.eval_one_sum` (partial)
 
 *Explanation.* All outcomes together have probability $1$. This is the test that a guess of a generating function must pass, and it is the one fact that Theorem A needs.
 
@@ -177,7 +177,7 @@ Node: TAAYG65D26 · Lean: not yet stated
 
 **Theorem C1.1.2.10.14 (the mean is the derivative at $1$, TAOCP eq. 1.2.10(12)).** $\mathrm{mean}(G) = G'(1)$.
 
-Node: TAD1TRG25A · Lean: not yet stated
+Node: TAD1TRG25A · Lean: `TAOCP.S1_2_10.mean`, `TAOCP.S1_2_10.eq10_mean` (partial)
 
 *Explanation.* Differentiation brings down the exponent. When the series is infinite, the derivative at $1$ is read as the limit from the left, and it exists exactly when the mean exists.
 
@@ -187,7 +187,7 @@ Node: TAD1TRG25A · Lean: not yet stated
 
 **Theorem C1.1.2.10.15 (the variance by the first two derivatives, TAOCP eq. 1.2.10(13)).** $\mathrm{var}(G) = G''(1) + G'(1) - G'(1)^2$.
 
-Node: TAGKJ1H01A · Lean: not yet stated
+Node: TAGKJ1H01A · Lean: `TAOCP.S1_2_10.var`, `TAOCP.S1_2_10.eq13` (partial)
 
 *Explanation.* The second derivative at $1$ is the average of $k(k-1)$, a factorial moment. Adding $G'(1)$ gives the average of $k^2$.
 
@@ -197,7 +197,7 @@ Node: TAGKJ1H01A · Lean: not yet stated
 
 **Theorem C1.1.2.10.16 (the average of $A$, TAOCP eq. 1.2.10(14)).** $A_n = G_n'(1) = H_n - 1$, where $H_n = 1 + \frac{1}{2} + \cdots + \frac{1}{n}$.
 
-Node: TA89E5J489 · Lean: not yet stated
+Node: TA89E5J489 · Lean: `TAOCP.S1_2_10.eq14`, `TAOCP.S1_2_10.eq2_M`
 
 *Explanation.* The current maximum changes about $\ln n$ times on a random input of $n$ entries, not about $n/2$ or $\sqrt{n}$ times. So on the average the work of step M4 is small next to the $n - 1$ comparisons of step M3. Since $H_n = \ln n + \gamma + O(1/n)$ (Section 1.2.11.2), $A_n = \ln n + \gamma - 1 + O(1/n)$, with $\gamma - 1 \approx -0.4228$.
 
@@ -207,7 +207,7 @@ Node: TA89E5J489 · Lean: not yet stated
 
 **Theorem C1.1.2.10.17 (mean and variance of a product, TAOCP Theorem 1.2.10A).** Let $G$ and $H$ be generating functions with $G(1) = H(1) = 1$ and with two derivatives at $1$. Then $\mathrm{mean}(GH) = \mathrm{mean}(G) + \mathrm{mean}(H)$ and $\mathrm{var}(GH) = \mathrm{var}(G) + \mathrm{var}(H)$. The variance is the one of eq. 1.2.10(13).
 
-Node: TAZGCK2RXE · Lean: not yet stated
+Node: TAZGCK2RXE · Lean: `TAOCP.S1_2_10.theoremA_mean`, `TAOCP.S1_2_10.theoremA_var` (partial)
 
 *Explanation.* If two independent random quantities have the generating functions $G$ and $H$, then their sum has the generating function $GH$. The theorem says that the mean and the variance of the sum are the sums of the means and of the variances, which is the familiar fact about independent quantities. The proof here works with the formulas alone: it needs only $G(1) = H(1) = 1$.
 
@@ -217,7 +217,7 @@ Node: TAZGCK2RXE · Lean: not yet stated
 
 **Theorem C1.1.2.10.18 (the variance of a product, TAOCP eq. 1.2.10(15)).** Under the assumptions of Theorem 1.2.10A, $\mathrm{var}(GH) = \mathrm{var}(G) + \mathrm{var}(H)$.
 
-Node: TAVHTPH4AY · Lean: not yet stated
+Node: TAVHTPH4AY · Lean: `TAOCP.S1_2_10.theoremA_var` (partial)
 
 *Explanation.* The proof of C1 differentiates the product twice and uses eq. 1.2.10(13). The book gives the same result through the logarithm, as shown under eq. 1.2.10(23): the variance is the second derivative of $\ln G(e^t)$ at $0$, and the logarithm of a product is a sum, so both the mean and the variance, and all the cumulants, add.
 
@@ -229,7 +229,7 @@ Node: TAVHTPH4AY · Lean: not yet stated
 
 $$A = \left(\min 0,\ \mathrm{ave}\ H_n - 1,\ \max n - 1,\ \mathrm{dev}\ \sqrt{H_n - H_n^{(2)}}\right).$$
 
-Node: TAFP8Q7YC6 · Lean: not yet stated
+Node: TAFP8Q7YC6 · Lean: `TAOCP.S1_2_10.eq14`, `TAOCP.S1_2_10.eq16_var`, `TAOCP.S1_2_10.eq3_M`, `TAOCP.S1_2_10.changes_eq_zero_iff`, `TAOCP.S1_2_10.changes_lt`, `TAOCP.S1_2_10.changes_of_pairwise` (partial)
 
 *Explanation.* The least value $0$ happens when $X[n]$ is the largest entry. The greatest value $n - 1$ happens when $X[1] > X[2] > \cdots > X[n]$: then each step finds a larger entry than the last. The mean is eq. 1.2.10(14). The variance is a sum over the factors $Q_k$: $\mathrm{var}(G_n) = \sum_{k=2}^{n} (1/k - 1/k^2)$, and the term $k = 1$ is zero, so the sum from $2$ can be written from $1$: $\sum_{k=1}^{n}(1/k - 1/k^2) = H_n - H_n^{(2)}$, with $H_n^{(2)} = 1 + 1/4 + \cdots + 1/n^2$ of Section 1.2.7. For large $n$, $H_n^{(2)} \to \pi^2/6$, so the variance is $\ln n + \gamma - \pi^2/6 + o(1)$. The deviation grows like $\sqrt{\ln n}$, so $A$ is concentrated near its mean.
 
@@ -239,7 +239,7 @@ Node: TAFP8Q7YC6 · Lean: not yet stated
 
 **Theorem C1.1.2.10.20 (the recursion of the binomial distribution, TAOCP eq. 1.2.10(17)).** Let a coin show heads with probability $p$, let $q = 1 - p$, and let $p_{nk}$ be the probability of $k$ heads in $n$ independent tosses. Then $p_{nk} = p\, p_{n-1,k-1} + q\, p_{n-1,k}$.
 
-Node: TAP1SR9VC2 · Lean: not yet stated
+Node: TAP1SR9VC2 · Lean: `TAOCP.S1_2_10.eq17`, `TAOCP.S1_2_10.eq17_zero`
 
 *Explanation.* Look at the last toss. With probability $p$ it is a head, and then the first $n - 1$ tosses have $k - 1$ heads. With probability $q$ it is a tail, and they have $k$ heads. The tosses are independent, so the probabilities multiply. The form is the same as that of eq. 1.2.10(4), where $1/n$ and $(n-1)/n$ take the place of $p$ and $q$.
 
@@ -249,7 +249,7 @@ Node: TAP1SR9VC2 · Lean: not yet stated
 
 **Theorem C1.1.2.10.21 (the generating function of the binomial distribution, TAOCP eq. 1.2.10(18)).** $G_n(z) = (q + pz)^n$.
 
-Node: TA9C24E238 · Lean: not yet stated
+Node: TA9C24E238 · Lean: `TAOCP.S1_2_10.coin`, `TAOCP.S1_2_10.eval_coin`
 
 *Explanation.* This is the binomial theorem in the form of a generating function, and it shows that $p_{nk} = \binom{n}{k} p^k q^{n-k}$ (exercise 1.2.10-4). The number of heads is the sum of $n$ independent counts, each $0$ or $1$ with the generating function $q + pz$.
 
@@ -259,7 +259,7 @@ Node: TA9C24E238 · Lean: not yet stated
 
 **Theorem C1.1.2.10.22 (the statistics of the number of heads, TAOCP eq. 1.2.10(19)).** The number of heads in $n$ tosses has $(\min 0, \mathrm{ave}\ pn, \max n, \mathrm{dev}\ \sqrt{pqn})$.
 
-Node: TAB875092J · Lean: not yet stated
+Node: TAB875092J · Lean: `TAOCP.S1_2_10.eq19` (partial)
 
 *Explanation.* The mean is $n$ times the chance of a head. The deviation grows like $\sqrt{n}$ while the mean grows like $n$, so the relative spread $\sqrt{q/(pn)}$ shrinks: the number of heads is concentrated near $pn$, which is the law of large numbers in its elementary form. The least value $0$ and the greatest value $n$ are reached (they have the probabilities $q^n$ and $p^n$) when $0 < p < 1$.
 
@@ -271,7 +271,7 @@ Node: TAB875092J · Lean: not yet stated
 
 $$G(z) = \frac{1}{n}(z + z^2 + \cdots + z^n) = \frac{1}{n} \cdot \frac{z^{n+1} - z}{z - 1}.$$
 
-Node: TA25H78F6R · Lean: not yet stated
+Node: TA25H78F6R · Lean: `TAOCP.S1_2_10.unif`, `TAOCP.S1_2_10.eq20` (partial)
 
 *Explanation.* The second form is the sum of a finite geometric series. It has the factor $z - 1$ in the denominator, so $G(1)$, $G'(1)$ and $G''(1)$ come out as the ratio $0/0$ and need a limit. The next theorem avoids this.
 
@@ -295,7 +295,7 @@ Node: TA48NMJNPG · Lean: not yet stated
 
 $$\left(\min 1,\ \mathrm{ave}\ \frac{n+1}{2},\ \max n,\ \mathrm{dev}\ \sqrt{\frac{(n+1)(n-1)}{12}}\right).$$
 
-Node: TA65GVJ49X · Lean: not yet stated
+Node: TA65GVJ49X · Lean: `TAOCP.S1_2_10.eq22_derivs`, `TAOCP.S1_2_10.eq22` (partial)
 
 *Explanation.* The mean is the middle of the range. The deviation is about $0.289 n$ for large $n$, since $1/\sqrt{12} \approx 0.2887$. The spread is a fixed share of the range, so a single sample says little about the next. The book calls this an unstable situation.
 
@@ -319,7 +319,7 @@ Node: TARFKMZAQD · Lean: not yet stated
 
 $$\Pr(X \le r) \le x^{-r}\, G(x).$$
 
-Node: TAGHCHPQPW · Lean: not yet stated
+Node: TAGHCHPQPW · Lean: `TAOCP.S1_2_10.eq24` (partial)
 
 *Explanation.* The inequality holds for each $x$ in the range, so the best bound is the smallest value of the right side. An exact minimum is often hard to find, and a value of $x$ near the minimum gives a good bound. The idea is that for $x \le 1$, the power $x^k$ is large for small $k$, so the terms $k \le r$ have a big share of the sum $G(x)$.
 
@@ -331,7 +331,7 @@ Node: TAGHCHPQPW · Lean: not yet stated
 
 $$\Pr(X \ge r) \le x^{-r}\, G(x).$$
 
-Node: TAHY3MSH7A · Lean: not yet stated
+Node: TAHY3MSH7A · Lean: `TAOCP.S1_2_10.eq25` (partial)
 
 *Explanation.* This is the mirror of eq. 1.2.10(24). For $x \ge 1$ the power $x^k$ is large for large $k$. The method is the one that gives the Chernoff bounds. Exercise 1.2.10-21 uses it to prove $\Pr(X \ge n(p + \epsilon)) \le e^{-\epsilon^2 n/(2q)}$ for the binomial distribution.
 
@@ -343,7 +343,7 @@ Node: TAHY3MSH7A · Lean: not yet stated
 
 **Algorithm C1.1.2.10.29 (find the maximum, TAOCP Algorithm 1.2.10M).** The input is a table $X[1], \ldots, X[n]$ with $n \ge 1$. The output is a pair $(m, j)$ with $m = X[j] = \max_i X[i]$. When the maximum occurs more than once, $j$ is its last position.
 
-Node: TA2D92P953 · Lean: not yet stated
+Node: TA2D92P953 · Lean: `TAOCP.S1_2_10.runM`, `TAOCP.S1_2_10.runM_eq`, `TAOCP.S1_2_10.changes`, `TAOCP.S1_2_10.chgAux` (partial)
 
 *The idea.* Scan the table from the end. Keep the largest entry seen so far and its index. Replace them only when a strictly larger entry comes. Because the scan goes from the end and the test is strict, the kept index is the largest among the positions of the maximum.
 
@@ -421,17 +421,24 @@ The order to do them: start with 1.2.10-1 and 3, which use the formulas of the s
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main has no declaration for Section 1.2.10 yet, so each Node line of this chapter says "not yet stated". These are the names that a statement will use. Each is a declaration of the project or of Mathlib.
+The Lean code of tamnd/taocp-lean at main has the file `TAOCP/V1/S1_2_10.lean`, in the namespace `TAOCP.S1_2_10`. It states eqs. (1) to (20), (22), (24) and (25), Theorem A, the statistics of Algorithm M and a model of the algorithm. The Node lines name the declarations. Where the Lean statement is weaker, the Node line says "partial". Chebyshev's inequality is `ProbabilityTheory.meas_ge_le_variance_div_sq` of Mathlib, and its statement bounds the chance with a weak inequality, so it is a little weaker than the strict form of the section.
 
-- The average over all permutations: `TAOCP.avg`, which is the sum of a function over a finite type divided by its size, and `TAOCP.avg_perm` for the type of permutations of `Fin n`. The model of the section is the uniform measure on permutations, so $A_n$ is the `avg` of the count of changes.
-- The harmonic numbers: `harmonic` of Mathlib, a rational number, and `TAOCP.harmonicPow` for $H_n^{(2)}$. Eq. 1.2.10(14) is `avg A = harmonic n - 1`.
-- The Stirling numbers of the first kind: `TAOCP.stirling1`, which is `Nat.stirlingFirst`, with the recursion `TAOCP.stirling1_succ_succ` of eq. 1.2.10(4) in its counting form.
-- The generating function: `TAOCP.ogf`, with the product of power series, for eqs. 1.2.10(6) to (8), and `Polynomial.derivative` for the derivatives at $1$.
-- The variance: `ProbabilityTheory.variance` of Mathlib is the variance of a real random variable for a measure. The statements of the section use the finite uniform model, so a statement of eq. 1.2.10(13) will be in terms of `TAOCP.avg`, and a bridge to `ProbabilityTheory.variance` is a separate lemma.
+Not yet stated: the notation for a random quantity, the Taylor series at $1$ (eq. (21)), the cumulants (eq. (23)) and the running time of Algorithm M with its step counts.
 
-Two choices of fidelity. First, the probabilities of eq. 1.2.10(1) are rational numbers, and the statements are about exact rational values: no limit and no approximation. Second, Algorithm M is a `TAOCP.CompMethod` of the step format of Section 1.1, with the table as the state. The count $A$ is then the number of visits of the run to the states of step M4.
+The model of Lean is a finite exact model, so the points where it differs from the book are these.
 
-Chebyshev's inequality of the section is `ProbabilityTheory.meas_ge_le_variance_div_sq` of Mathlib. That statement bounds $\Pr(|X - \mu| \ge c)$ by $\sigma^2/c^2$ with a weak inequality, so it is a little weaker than the strict form of the section.
+- The probabilities are rational numbers. `TAOCP.S1_2_10.prob n k` is the number of permutations of $0, \ldots, n - 1$ with $A = k$, divided by $n!$. The generating functions are polynomials over `ℚ`, `TAOCP.S1_2_10.pgf`, not power series, and the sum of `pgf n` stops at $k = n - 1$.
+- Eq. (4) is stated for $n \ge 1$ with $n + 1$ in place of $n$, in two parts: `TAOCP.S1_2_10.eq4_zero` for $A = 0$ and `TAOCP.S1_2_10.eq4_succ` for $A = k + 1$. The case of a negative $k$ is not stated. `TAOCP.S1_2_10.N_cons_zero` and `TAOCP.S1_2_10.N_cons_succ` are the same step as a count of permutations.
+- Eq. (5) is stated for natural $k$, and it does not say that $p_{nk} = 0$ for $k < 0$. `TAOCP.S1_2_10.prob_eq_zero` says that $p_{nk} = 0$ for $k \ge n$.
+- Eq. (7) is `TAOCP.S1_2_10.eq7`, with the factor `TAOCP.S1_2_10.Q`.
+- Eqs. (10) to (13) are for polynomials over `ℚ`: `TAOCP.S1_2_10.mean` is $G'(1)$ and `TAOCP.S1_2_10.var` is $G''(1) + G'(1) - G'(1)^2$. Eq. (11) is stated for `pgf n`, and `TAOCP.S1_2_10.eval_one_sum` states it for a polynomial with the coefficients $p_k$.
+- Theorem A and eq. (15) are for two polynomials with $G(1) = H(1) = 1$. The book allows each function that has two derivatives at $1$.
+- Eq. (16): the mean is `TAOCP.S1_2_10.eq14` and the variance is `TAOCP.S1_2_10.eq16_var`, with $H_n - H_n^{(2)}$. The minimum $0$ and the maximum $n - 1$ are `TAOCP.S1_2_10.changes_eq_zero_iff`, `TAOCP.S1_2_10.changes_lt` and `TAOCP.S1_2_10.changes_of_pairwise`. The deviation as a square root is not stated.
+- Eqs. (19) and (22) state the mean and the variance only. Eq. (20) has no division: $(z - 1) G(z) = (z^{n+1} - z)/n$.
+- Eqs. (24) and (25) are for $p_k \ge 0$ with $k < N$ and a natural bound $r$. The book has a real $r$.
+- Algorithm M is `TAOCP.S1_2_10.runM`, on a list of natural numbers. The list is $X[n], X[n-1], \ldots, X[1]$ in the order of the scan. It returns the maximum and the count $A$, and not the position $j$. `TAOCP.S1_2_10.runM_eq` shows that the result is the fold of `max` and `TAOCP.S1_2_10.chgAux`.
+
+The Mathlib names that the statements use are `harmonic` for $H_n$, `Polynomial.derivative` for the derivatives at $1$ and `TAOCP.stirling1` for the Stirling numbers of the first kind. The statements of `TAOCP.S1_2_10.eq3_M` and `TAOCP.S1_2_10.eq2_M` use the finite uniform model, and a bridge to `ProbabilityTheory.variance` is not stated.
 
 ### Notes and history
 
