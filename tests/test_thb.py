@@ -52,34 +52,46 @@ class Tmp(unittest.TestCase):
 class TestParse(unittest.TestCase):
     def test_books(self):
         m = Map.load(MAP)
-        self.assertNotIn("Rei88", m.papers)
+        self.assertNotIn("Vel06", m.papers)
         b = Book(CONTENT, MAP)    # the folder books/ next to content/ fills the keys that the map lacks
-        self.assertEqual(b.map.papers["Rei88"].title, "Undergraduate algebraic geometry")
-        self.assertNotEqual(b.map.papers["Kol87"].title, "A record that the map record replaces")
+        self.assertEqual(b.map.papers["Vel06"].title, "How to prove it")
+        self.assertNotEqual(b.map.papers["Knu97"].title, "A record that the map record replaces")
 
     def test_volumes(self):
-        p0, v0 = load(CONTENT)    # the P volumes come first
+        p0, c1, x1 = load(CONTENT)    # the P volumes come first, then C, then X
         self.assertEqual((p0.id, p0.label, p0.dirname, p0.prereq, p0.item_prefix), ("p0", "P0", "p0-pre", True, "P0."))
-        self.assertEqual((v0.id, v0.label, v0.dirname, v0.title, v0.subtitle),
-                         ("00", "0", "00-test", "Test", "A small volume for the tests"))
-        self.assertEqual((v0.level, v0.requires, v0.spine), ("guide", ["P0.2", "P5.12"], ["Kol87"]))
-        self.assertEqual([c.num for c in v0.chapters], [1, 2])
-        first, second = v0.chapters
+        self.assertEqual((c1.id, c1.label, c1.dirname, c1.title, c1.subtitle, c1.item_prefix),
+                         ("c1", "C1", "c1-test", "Test", "A small companion volume for the tests", "C1."))
+        self.assertEqual((c1.level, c1.requires, c1.follows_book), ("core", ["P0.2", "P5.12"], True))
+        self.assertTrue(c1.follows.startswith("Volume 1"))
+        self.assertEqual([p0.index, c1.index, x1.index], [0, 11, 21])
+        self.assertEqual([c.num for c in c1.chapters], ["1.1", "1.2"])
+        first, second = c1.chapters
         self.assertEqual(first.title, "The first chapter")
         self.assertEqual(second.title, "Second")
         self.assertEqual(len(first.sections), 2)
         s = first.sections[0]
         self.assertEqual(s.fm["nodes"], ["TA0000000A"])
-        self.assertEqual((s.level, s.kind, s.reads_with, s.requires), ("core", "theorem", ["Har77:V.5"], ["P0.5", "2"]))
+        self.assertEqual((s.level, s.kind, s.reads_with, s.requires),
+                         ("core", "companion", ["GKP94:4.1"], ["P0.5", "C1.1.2"]))
         self.assertEqual(second.sections[0].level, "guide")
         self.assertEqual((first.status, first.draft), ("reviewed", False))
         self.assertEqual((second.status, second.draft), ("drafted", True))
-        self.assertIn("(B) Show that a plane conic", p0.chapters[0].problems)
+        self.assertIn("[M20] Show by induction", p0.chapters[0].problems)
         self.assertEqual(p0.chapters[0].sections[0].level, "prereq")   # from volume.yaml
+        self.assertEqual([c.num for c in p0.chapters], ["1"])
+
+    def test_solutions(self):
+        x1 = load(CONTENT)[2]
+        (ch,) = x1.chapters
+        self.assertEqual((ch.num, ch.title), ("1.1", "Section 1.1"))
+        # the exercise files are in the order of their numbers: 10 comes after 2
+        self.assertEqual([os.path.basename(s.path) for s in ch.sections], ["1.md", "2.md", "10.md"])
+        self.assertEqual(ch.sections[0].title, "Exercise 1.1-1")
 
     def test_out_name(self):
-        p0, v0 = load(CONTENT)
-        self.assertEqual(out_name(v0, "0.1.0"), "taocp-handbook-00-test-0.1.0")
+        p0, c1, _ = load(CONTENT)
+        self.assertEqual(out_name(c1, "0.1.0"), "taocp-handbook-c1-test-0.1.0")
         self.assertEqual(out_name(p0, "0.1.0"), "taocp-handbook-p0-pre-0.1.0")
 
 
@@ -98,12 +110,11 @@ class TestStatus(unittest.TestCase):
             root = os.path.join(d, "map")
             shutil.copytree(MAP, root)
             with open(os.path.join(root, "records", "lean.json"), "w") as f:
-                f.write('{"commit": "x", "decls": {"TAOCP.Castelnuovo": {"axioms": []}, '
-                        '"TAOCP.castelnuovo": {}}}')
+                f.write('{"commit": "x", "decls": {"TAOCP.Euclid": {"axioms": []}, "TAOCP.euclid": {}}}')
             with open(os.path.join(root, "blueprint", "nodes", "TA0000000A.yaml"), "a") as f:
                 f.write("hypotheses:\n- TA0000000B\n")
             m = Map.load(root)
-            self.assertEqual(set(m.records), {"TAOCP.Castelnuovo", "TAOCP.castelnuovo"})
+            self.assertEqual(set(m.records), {"TAOCP.Euclid", "TAOCP.euclid"})
             self.assertEqual(m.status("TA0000000A"), "proved-mod")
 
     def test_status_json(self):
@@ -113,10 +124,10 @@ class TestStatus(unittest.TestCase):
             shutil.copytree(MAP, root)
             with open(os.path.join(root, "records", "status.json"), "w") as f:
                 f.write('{"nodes": {"TA0000000C": {"status": "stated", "literature": "claimed"}, '
-                        '"TA0000000A": "proved-ext"}}')
+                        '"TA0000000A": "proved-native"}}')
             m = Map.load(root)
             self.assertEqual((m.status("TA0000000C"), m.literature("TA0000000C")), ("stated", "claimed"))
-            self.assertEqual(m.status("TA0000000A"), "proved-ext")
+            self.assertEqual(m.status("TA0000000A"), "proved-native")
 
     def test_without_records(self):
         with tempfile.TemporaryDirectory() as d:
@@ -129,48 +140,55 @@ class TestStatus(unittest.TestCase):
 class TestMarkdown(unittest.TestCase):
     def setUp(self):
         self.book = Book(CONTENT, MAP)
-        self.md, self.stats = self.book.markdown(self.book.volume(0))
+        self.md, self.stats = self.book.markdown(self.book.volume("C1"))
         self.pmd, _ = self.book.markdown(self.book.volume("P0"))
+        self.xmd, _ = self.book.markdown(self.book.volume("x1"))
 
     def test_numbers(self):
         # items are numbered by volume, chapter and place in the chapter (spec 11.3)
-        self.assertIn('# The first chapter {#v00-c1 num="1"}', self.md)
-        self.assertIn('## The start {#v00-c1-the-start num="1.1"}', self.md)
-        self.assertIn('## More {#v00-c1-more num="1.2"}', self.md)
-        self.assertIn("[Theorem 0.1.1 (Castelnuovo).]", self.md)
-        self.assertIn("[Definition 0.1.2.]", self.md)
-        self.assertIn("[Conjecture 0.1.3 (abundance).]", self.md)
-        self.assertIn("[Lemma 0.2.1.]", self.md)
+        self.assertIn('# The first chapter {#vc1-c1-1 num="1.1"}', self.md)
+        self.assertIn('## The start {#vc1-c1-1-the-start num="1.1.1"}', self.md)
+        self.assertIn('## More {#vc1-c1-1-more num="1.1.2"}', self.md)
+        self.assertIn("[Theorem C1.1.1.1 (Euclid).]", self.md)
+        self.assertIn("[Definition C1.1.1.2.]", self.md)
+        self.assertIn("[Conjecture C1.1.1.3 (the test problem).]", self.md)
+        self.assertIn("[Lemma C1.1.2.1.]", self.md)
         self.assertIn("[Definition P0.1.1.]", self.pmd)
         self.assertIn("[Proposition P0.1.2.]", self.pmd)
         self.assertIn("## Problems", self.pmd)
 
+    def test_exercise_numbers(self):
+        # a Solutions volume numbers each exercise as the book does
+        self.assertIn('## The algorithm stops {#vx1-c1-1-the-algorithm-stops num="1.1-1"}', self.xmd)
+        self.assertIn('num="1.1-10"}', self.xmd)
+        self.assertLess(self.xmd.index('num="1.1-2"'), self.xmd.index('num="1.1-10"'))
+
     def test_node_lines(self):
         self.assertIn("[Node: [TA0000000A](https://taocp.tamnd.com/node/TA0000000A/) · Lean: "
-                      "`TAOCP.Castelnuovo` · status: proved · literature: theorem]{.node latex-cmd=\"hblean\"}",
+                      "`TAOCP.Euclid` · status: proved · literature: theorem]{.node latex-cmd=\"hblean\"}",
                       self.md)
         # a status written in the source is replaced by the computed one
-        self.assertIn("`TAOCP.Abundance` · status: open · literature: conjecture]", self.md)
+        self.assertIn("`TAOCP.Open` · status: open · literature: conjecture]", self.md)
         self.assertNotIn("status: proved · literature: theorem · status", self.md)
         self.assertIn("[Node: [TA0000000C](https://taocp.tamnd.com/node/TA0000000C/) · status: unstated · "
                       "literature: theorem]", self.md)
         self.assertEqual(self.stats["nodes"], 3)
-        self.assertEqual([x["lean"] for x in self.stats["lean"]], ["TAOCP.Castelnuovo",
-                                                                  "TAOCP.Abundance", ""])
+        self.assertEqual([x["lean"] for x in self.stats["lean"]], ["TAOCP.Euclid", "TAOCP.Open", ""])
 
     def test_draft_mark(self):
         self.assertEqual(self.md.count('::: {.draft latex-env="hbdraft"}'), 1)
         self.assertLess(self.md.index("# Second"), self.md.index(".draft"))
 
     def test_references(self):
-        self.assertIn("- **Har77**. Robin Hartshorne. Algebraic geometry", self.md)
-        self.assertIn("<https://arxiv.org/abs/math/0610203>", self.md)
+        self.assertIn("- **Knu97**. Donald E. Knuth. The Art of Computer Programming", self.md)
+        self.assertIn("<https://arxiv.org/abs/cs/0011047>", self.md)
 
     def test_pick(self):
         self.assertEqual(self.book.volume("p0").label, "P0")
-        self.assertEqual(self.book.volume("00").label, "0")
+        self.assertEqual(self.book.volume("c1").label, "C1")
+        self.assertEqual(self.book.volume("X1").label, "X1")
         with self.assertRaises(KeyError):
-            self.book.volume("7")
+            self.book.volume("C7")
 
 
 class TestNumber(Tmp):
@@ -178,12 +196,12 @@ class TestNumber(Tmp):
         with redirect_stdout(io.StringIO()):
             changed = number.run(load(self.content), write=True)
         self.assertEqual(len(changed), 4)
-        t = read(os.path.join(self.content, "00-test", "01-first", "01-start.md"))
-        self.assertIn("**Theorem 0.1.1 (Castelnuovo).**", t)
-        self.assertIn("**Definition 0.1.2.**", t)
+        t = read(os.path.join(self.content, "c1-test", "s1_1-first", "01-start.md"))
+        self.assertIn("**Theorem C1.1.1.1 (Euclid).**", t)
+        self.assertIn("**Definition C1.1.1.2.**", t)
         self.assertTrue(t.startswith("---\ntitle: The start\n"))
-        t = read(os.path.join(self.content, "00-test", "01-first", "02-more.md"))
-        self.assertIn("**Conjecture 0.1.3 (abundance).**", t)
+        t = read(os.path.join(self.content, "c1-test", "s1_1-first", "02-more.md"))
+        self.assertIn("**Conjecture C1.1.1.3 (the test problem).**", t)
         t = read(os.path.join(self.content, "p0-pre", "01-only", "01-one.md"))
         self.assertIn("**Definition P0.1.1.**", t)
         self.assertIn("**Proposition P0.1.2.**", t)
@@ -207,81 +225,132 @@ class TestCheck(Tmp):
         self.assertEqual(warns, [])
 
     def test_faults(self):
-        self.write("00-test/02-second/02-bad.md", "---\ntitle: Bad\nnodes: [TA0000000Y]\nsources: [Nope99]\n"
+        self.write("c1-test/s1_2-second/02-bad.md", "---\ntitle: Bad\nnodes: [TA0000000Y]\nsources: [Nope99]\n"
                    "status: done\ndrafted_by: writer\nlevel: guide\n---\n## Bad\n\n**Theorem.** A claim.\n\n"
                    "Node: TA0000000Z · Lean: `TAOCP.nothing`\n\nNode:\n")
         faults, _ = self.faults()
         text = "\n".join(faults)
         self.assertIn("02-bad.md:13: the node TA0000000Z is not in the map", text)
         self.assertIn("the node TA0000000Y of the front matter is not in the map", text)
-        self.assertIn("the source Nope99 is not a paper of the map", text)
+        self.assertIn("the source Nope99 is not a source of the map", text)
         self.assertIn("the status 'done' is not one of drafted, checked, reviewed", text)
         self.assertIn("02-bad.md:15: a Node line without a tag", text)
 
     def test_new_keys(self):
-        self.write("00-test/02-second/02-keys.md", "---\ntitle: Keys\nnodes: []\nstatus: drafted\ndrafted_by: w\n"
-                   "level: expert\nkind: lemma\nrequires: [P9.1, P0.9, P3.13, 17, 18, 3.4, x]\n"
-                   "reads_with: [Har77:II.6, Nope99:1.2, Har77]\n---\n## Keys\n")
-        self.write("00-test/02-second/03-nokind.md", "---\ntitle: No kind\nnodes: []\nstatus: drafted\n"
+        self.write("c1-test/s1_2-second/02-keys.md", "---\ntitle: Keys\nnodes: []\nstatus: drafted\ndrafted_by: w\n"
+                   "level: expert\nkind: lemma\nrequires: [P9.1, P0.7, P2.12, C1, C1.1.2.6, X5.7.2, C0, X6, 3.4, x]\n"
+                   "reads_with: [GKP94:5.1, Nope99:1.2, GKP94]\n---\n## Keys\n")
+        self.write("c1-test/s1_2-second/03-nokind.md", "---\ntitle: No kind\nnodes: []\nstatus: drafted\n"
                    "drafted_by: w\nlevel: core\n---\n## No kind\n")
         faults, _ = self.faults()
         text = "\n".join(faults)
-        self.assertIn("the level 'expert' is not one of guide, prereq, background, core, advanced, research", text)
-        self.assertIn("the kind 'lemma' is not one of theorem, background, survey", text)
-        for bad in ("P9.1", "P0.9", "18", "x"):
+        self.assertIn("the level 'expert' is not one of guide, prereq, core, advanced, research", text)
+        self.assertIn("the kind 'lemma' is not one of prereq, companion, solutions, survey", text)
+        for bad in ("P9.1", "P0.7", "C0", "X6", "3.4", "x"):
             self.assertIn(f"the requires key '{bad}' does not resolve", text)
-        for good in ("P3.13", "'17'", "3.4"):
+        for good in ("P2.12", "'C1'", "C1.1.2.6", "X5.7.2"):
             self.assertNotIn(f"requires key {good}", text)
-        self.assertIn("the reads_with paper Nope99 is not a paper of the map", text)
-        self.assertIn("the reads_with key 'Har77' is not of the form paper:place", text)
-        self.assertNotIn("Har77:II.6", text)
+        self.assertIn("the reads_with source Nope99 is not a source of the map", text)
+        self.assertIn("the reads_with key 'GKP94' is not of the form source:place", text)
+        self.assertNotIn("GKP94:5.1", text)
         self.assertIn("03-nokind.md: the front matter has no kind", text)
 
     def test_volume_yaml(self):
-        with open(os.path.join(self.content, "00-test", "volume.yaml"), "w") as f:
-            f.write("number: 0\ntitle: Test\nlevel: middle\nrequires: [P1.20]\n")
+        with open(os.path.join(self.content, "c1-test", "volume.yaml"), "w") as f:
+            f.write("number: C1\ntitle: Test\nlevel: middle\nrequires: [P1.20]\n")
         faults, warns = self.faults()
-        self.assertIn("00-test/volume.yaml: the level 'middle' is not one of", "\n".join(faults))
-        self.assertIn("00-test/volume.yaml: the requires key 'P1.20' does not resolve", "\n".join(faults))
-        self.assertIn("00-test/volume.yaml: no spine", "\n".join(warns))
+        text = "\n".join(faults)
+        self.assertIn("c1-test/volume.yaml: the level 'middle' is not one of", text)
+        self.assertIn("c1-test/volume.yaml: the requires key 'P1.20' does not resolve", text)
+        self.assertIn("c1-test/volume.yaml: no follows", text)
+        self.assertNotIn("c1-test/volume.yaml: no spine", "\n".join(warns))
 
-    def test_six_parts(self):
-        t = read(os.path.join(self.content, "00-test", "01-first", "01-start.md"))
-        self.write("00-test/01-first/01-start.md", t.replace("### Proof in words", "### Proofs"))
+    def test_seven_parts(self):
+        rel = os.path.join("c1-test", "s1_1-first", "01-start.md")
+        t = read(os.path.join(self.content, rel))
+        self.write(rel, t.replace("### The ideas", "### Ideas"))
         faults, _ = self.faults()
-        self.assertIn("01-start.md: a theorem section has no part '### Proof in words'", "\n".join(faults))
+        self.assertIn("01-start.md: a companion section has no part '### The ideas'", "\n".join(faults))
         a, b = t.index("### Lean"), t.index("### Notes and history")
-        swapped = t[:a] + t[b:] + "\n" + t[a:b]
-        self.write("00-test/01-first/01-start.md", swapped)
-        faults, _ = self.faults()
-        self.assertIn("01-start.md: the parts are not in the order", "\n".join(faults))
-        # a survey may leave out Exercises (02-more.md has none) and a background section Proof in words
-        self.assertNotIn("02-more.md: a survey", "\n".join(faults))
-        self.assertNotIn("01-one.md", "\n".join(faults))
-
-    def test_grades(self):
-        t = read(os.path.join(self.content, "00-test", "01-first", "01-start.md"))
-        self.write("00-test/01-first/01-start.md", t.replace("2. (B) Show", "2. Show").replace("3. (B) (M)", "3. (D)"))
-        with open(os.path.join(self.content, "p0-pre", "01-only", "problems.md"), "a") as f:
-            f.write("2. A problem with no grade.\n")
+        self.write(rel, t[:a] + t[b:] + "\n" + t[a:b])
         faults, _ = self.faults()
         text = "\n".join(faults)
-        self.assertIn("01-start.md:40: an exercise with no grade", text)
-        self.assertIn("01-start.md:41: an exercise with no grade", text)
-        self.assertNotIn("01-start.md:39:", text)
-        self.assertIn("problems.md:4: an exercise with no grade", text)
+        self.assertIn("01-start.md: the parts are not in the order Overview, The ideas", text)
+        # a survey may leave out the middle parts (02-more.md), and a prereq section Proof (01-one.md)
+        self.assertNotIn("02-more.md", text)
+        self.assertNotIn("01-one.md", text)
+
+    def test_solution_parts(self):
+        rel = os.path.join("x1-test", "s1_1", "1.md")
+        t = read(os.path.join(self.content, rel))
+        self.write(rel, t.replace("### Check", "### Test").replace("ref: 1.1-1", "ref: 1.1-3")
+                   .replace("exkind: K1", "exkind: K10").replace("rating: 10\n", "")
+                   + "\n## A second heading\n")
+        faults, _ = self.faults()
+        text = "\n".join(faults)
+        self.assertIn("1.md: a solutions section has no part '### Check'", text)
+        self.assertIn("1.md: the ref '1.1-3' is not 1.1-1, the folder and the file name", text)
+        self.assertIn("1.md: the exkind 'K10' is not one of", text)
+        self.assertIn("1.md: the front matter has no rating", text)
+        self.assertIn("1.md: a solution file has more than one ## heading", text)
+        # a K9 exercise and an informal exercise have parts of their own
+        self.assertNotIn("2.md", text)
+        self.assertNotIn("10.md", text)
+        rel = os.path.join("x1-test", "s1_1", "10.md")
+        self.write(rel, read(os.path.join(self.content, rel)).replace("### Discussion", "### Solution"))
+        faults, _ = self.faults()
+        self.assertIn("10.md: a informal section has no part '### Discussion'", "\n".join(faults))
+
+    def test_kind_of_series(self):
+        rel = os.path.join("x1-test", "s1_1", "1.md")
+        self.write(rel, read(os.path.join(self.content, rel)).replace("kind: solutions", "kind: companion"))
+        rel = os.path.join("c1-test", "s1_1-first", "01-start.md")
+        self.write(rel, read(os.path.join(self.content, rel)).replace('follows: "1.1"', 'follows: "1.2.6"'))
+        faults, _ = self.faults()
+        text = "\n".join(faults)
+        self.assertIn("1.md: a section of a X volume has the kind companion, not solutions", text)
+        self.assertIn("01-start.md: follows '1.2.6' is not 1.1, the section of its chapter", text)
+
+    def test_quote_place(self):
+        rel = os.path.join("c1-test", "s1_1-first", "01-start.md")
+        t = read(os.path.join(self.content, rel))
+        self.write(rel, t.replace("### The ideas\n", "### The ideas\n\n::: {.quote page=\"5\"}\nA quotation.\n:::\n"))
+        faults, _ = self.faults()
+        self.assertIn("01-start.md:22: a quotation of the book outside the part Notes and history", "\n".join(faults))
+
+    def test_quote_cap(self):
+        rel = os.path.join("c1-test", "s1_1-first", "01-start.md")
+        t = read(os.path.join(self.content, rel))
+        self.write(rel, t + "\n" + "::: quote\nOne more.\n:::\n\n" * 20)
+        faults, _ = self.faults()
+        self.assertIn("c1-test: 21 quotations of the book, more than the cap of 20", "\n".join(faults))
+
+    def test_ratings(self):
+        rel = os.path.join("p0-pre", "01-only", "01-one.md")
+        t = read(os.path.join(self.content, rel))
+        self.write(rel, t.replace("1. [10] Compute", "1. Compute") + "\n### Exercises\n\n1. (A) Old.\n2. [HM45] New.\n")
+        with open(os.path.join(self.content, "p0-pre", "01-only", "problems.md"), "a") as f:
+            f.write("2. A problem with no rating.\n")
+        faults, _ = self.faults()
+        text = "\n".join(faults)
+        self.assertIn("01-one.md:29: an exercise with no rating", text)
+        self.assertIn("01-one.md:41: an exercise with no rating", text)
+        self.assertNotIn("01-one.md:42:", text)
+        self.assertIn("problems.md:4: an exercise with no rating", text)
 
     def test_claims_no_more_than_status(self):
-        t = read(os.path.join(self.content, "00-test", "01-first", "02-more.md"))
-        self.write("00-test/01-first/02-more.md", t.replace("The conjecture is open in dimension 4.",
-                                                            "It holds.").replace("It is a conjecture.", "Known.")
-                   .replace("Conjecture (abundance)", "Theorem (abundance)"))
+        rel = os.path.join("c1-test", "s1_1-first", "02-more.md")
+        self.write(rel, read(os.path.join(self.content, rel)).replace("The problem is open.", "It holds."))
+        rel = os.path.join("x1-test", "s1_1", "2.md")
+        self.write(rel, read(os.path.join(self.content, rel)).replace("is open on", "was solved on"))
         faults, _ = self.faults()
-        self.assertIn("02-more.md: the node TA0000000B is conjecture, and the text does not say 'open' or "
-                      "'conjecture'", "\n".join(faults))
+        text = "\n".join(faults)
+        # the head "Conjecture" is not enough: the node is open, so the text must say "open"
+        self.assertIn("02-more.md: the node TA0000000B is open, and the text does not say 'open'", text)
+        self.assertIn("2.md: the node TA0000000B is open, and the text does not say 'open'", text)
 
     def test_statement_not_in_records(self):
-        self.write("00-test/02-second/02-planned.md", "---\ntitle: Planned\nnodes: [TA0000000C]\nstatus: drafted\n"
+        self.write("c1-test/s1_2-second/02-planned.md", "---\ntitle: Planned\nnodes: [TA0000000C]\nstatus: drafted\n"
                    "drafted_by: writer\nlevel: guide\n---\n## Planned\n\n**Theorem.** A claim.\n\n"
                    "Node: TA0000000C · Lean: `TAOCP.missing` (the statement only)\n")
         faults, _ = self.faults()
@@ -289,7 +358,7 @@ class TestCheck(Tmp):
                       "not in records/lean.json", "\n".join(faults))
 
     def test_section_rules(self):
-        self.write("00-test/02-second/02-bad.md", "---\ntitle: Bad\nstatus: reviewed\ndrafted_by: writer\n"
+        self.write("c1-test/s1_2-second/02-bad.md", "---\ntitle: Bad\nstatus: reviewed\ndrafted_by: writer\n"
                    "level: guide\nreviewed_by: []\n---\nNo heading here, and a dash — here.\n")
         faults, _ = self.faults()
         text = "\n".join(faults)
@@ -298,7 +367,7 @@ class TestCheck(Tmp):
         self.assertIn("an en dash or an em dash", text)
 
     def test_warnings(self):
-        self.write("00-test/02-second/02-warn.md", "---\ntitle: Warn\nnodes: []\nstatus: drafted\ndrafted_by: writer\n"
+        self.write("c1-test/s1_2-second/02-warn.md", "---\ntitle: Warn\nnodes: []\nstatus: drafted\ndrafted_by: writer\n"
                    "level: guide\n---\n## Warn\n\n**Theorem.** A claim.\n\n**Lemma.** Another claim.\n\n"
                    "Node: TA0000000A · Lean: `TAOCP.other`\n")
         faults, warns = self.faults()
@@ -321,8 +390,8 @@ class TestCli(unittest.TestCase):
 
     def test_check(self):
         self.assertEqual(self.run_cli(["--map", MAP, "--content", CONTENT, "check"])[0], 0)
-        self.assertEqual(self.run_cli(["check", "--map", MAP, "--content", CONTENT, "--volume", "0"])[0], 0)
-        self.assertEqual(self.run_cli(["check", "--map", MAP, "--content", CONTENT, "--volume", "p0,00"])[0], 0)
+        self.assertEqual(self.run_cli(["check", "--map", MAP, "--content", CONTENT, "--volume", "C1"])[0], 0)
+        self.assertEqual(self.run_cli(["check", "--map", MAP, "--content", CONTENT, "--volume", "p0,c1,x1"])[0], 0)
 
     def test_check_bad_map(self):
         code, out = self.run_cli(["check", "--map", os.path.join(HERE, "nowhere"), "--content", CONTENT])
@@ -339,17 +408,17 @@ class TestHtml(unittest.TestCase):
     def test_html(self):
         from thb import html
         book = Book(CONTENT, MAP)
-        v = book.volume(0)
+        v = book.volume("C1")
         md, _ = book.markdown(v)
         with tempfile.TemporaryDirectory() as d:
-            info = html.build(book, v, md, os.path.join(d, v.dirname), "0.1.0", "2026-11-26")
+            info = html.build(book, v, md, os.path.join(d, v.dirname), "0.1.0", "2026-11-30")
             self.assertTrue(info["html_ok"], info.get("error"))
             page = read(info["html"])
             self.assertIn("https://taocp.tamnd.com/node/TA0000000A/", page)
-            self.assertIn("Theorem 0.1.1", page)
-            self.assertIn("1.1 The start", page)
-            idx = read(html.index(book, d, "0.1.0", "2026-11-26"))
-            self.assertIn("00-test/index.html", idx)
+            self.assertIn("Theorem C1.1.1.1", page)
+            self.assertIn("1.1.1 The start", page)
+            idx = read(html.index(book, d, "0.1.0", "2026-11-30"))
+            self.assertIn("c1-test/index.html", idx)
 
 
 @unittest.skipUnless(shutil.which("pandoc"), "pandoc is not installed")
@@ -357,10 +426,10 @@ class TestLatex(unittest.TestCase):
     def test_pandoc(self):
         from thb.latex import pandoc_latex
         book = Book(CONTENT, MAP)
-        md, _ = book.markdown(book.volume(0))
+        md, _ = book.markdown(book.volume("C1"))
         tex = pandoc_latex(md)
-        self.assertIn(r"\hbchapter{1}{The first chapter}{v00-c1}", tex)
-        self.assertIn(r"\hbsection{1.1}{The start}{v00-c1-the-start}", tex)
+        self.assertIn(r"\hbchapter{1.1}{The first chapter}{vc1-c1-1}", tex)
+        self.assertIn(r"\hbsection{1.1.1}{The start}{vc1-c1-1-the-start}", tex)
         self.assertIn(r"\href{https://taocp.tamnd.com/node/TA0000000A/}{TA0000000A}", tex)
         self.assertIn(r"\hblean{", tex)
         self.assertEqual(tex.count(r"\begin{hbdraft}"), 1)

@@ -1,3 +1,3 @@
 ## Problems
 
-1. (B) Show that a plane conic with a point is rational.
+1. [M20] Show by induction that the sum of the first $n$ odd numbers is $n^2$.

@@ -1,5 +1,5 @@
 tag: TA0000000B
-kind: conjecture
-title: Abundance
+kind: open
+title: An open problem for the tests
 lean:
-  statement: TAOCP.Abundance
+  statement: TAOCP.Open

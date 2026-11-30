@@ -5,8 +5,9 @@ Thank you for your help. This file tells how to send a change.
 ## Before you start
 
 1. Read `README.md`. It gives the volumes, the content format and the build.
-2. Read the plan of the handbook, spec 11 of [tamnd/taocp](https://github.com/tamnd/taocp) in `docs/spec/11-taocp-handbook.md`.
-3. For a large change, open an issue first.
+2. Read the writer's guide `docs/guide.md`.
+3. Read the plan of the handbook, spec 11 of [tamnd/taocp](https://github.com/tamnd/taocp) in `docs/spec/11-taocp-handbook.md`.
+4. For a large change, open an issue first.
 
 ## A pull request
 

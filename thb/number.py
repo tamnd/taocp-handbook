@@ -16,7 +16,7 @@ import re
 from .content import read
 from .md import _FENCE, _STMT, KINDS
 
-_HEAD = re.compile(r"^(\*\*(?:" + KINDS + r")(?: [a-z]+)?)(?: P?[0-9]+(?:\.[0-9]+)*)?")
+_HEAD = re.compile(r"^(\*\*(?:" + KINDS + r")(?: [a-z]+)?)(?: [PCX]?[0-9]+(?:\.[0-9]+)*)?")
 
 
 def stamp(text: str, prefix: str, item: int) -> tuple[str, int]:

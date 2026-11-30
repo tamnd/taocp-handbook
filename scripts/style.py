@@ -17,7 +17,7 @@ import sys
 
 DASHES = {"\u2014": "em dash", "\u2013": "en dash"}
 PAGEBREAK = re.compile(r"\\(newpage|clearpage|pagebreak)\b|\f")
-BLOCK = re.compile(r"^\s*(#|[-*+] |\d+\. |\||>|<|```|~~~|\$\$|---$|- \[|!\[)")
+BLOCK = re.compile(r"^\s*(#|[-*+] |\d+\. |\||>|<|```|~~~|\$\$|---$|- \[|!\[|:::)")
 
 
 def check(path: pathlib.Path) -> list[str]:
