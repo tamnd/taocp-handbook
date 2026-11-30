@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Analysis of an algorithm
 
@@ -79,11 +79,11 @@ Node: TAWKTCXWTM · Lean: not yet stated
 
 **Lemma C1.1.2.10.5 (Chebyshev's inequality, a fact that TAOCP Section 1.2.10 states in the text).** Let $X$ have mean $\mu$ and standard deviation $\sigma > 0$. For each real $r \ge 1$, the probability that $|X - \mu| > r\sigma$ is less than $1/r^2$.
 
-Node: none
+Node: none · Lean: `ProbabilityTheory.meas_ge_le_variance_div_sq`, from Mathlib
 
 *Explanation.* The standard deviation is a true unit of distance for a random quantity: more than $r$ units from the mean has a chance below $1/r^2$, for each distribution. It is crude. For the normal distribution the chance of more than two units is $4.55\%$, but the inequality says only less than $25\%$. Its value is that it holds for each distribution with a variance.
 
-*Example.* For $n = 12$ the count $A$ of Algorithm M has $\mu = 58301/27720 \approx 2.103$ and $\sigma \approx 1.240$. Take $r = 2$. The inequality says $\Pr(|A - \mu| > 2.480) < 1/4$. In fact $A$ must be $5$ or more (since $\mu + 2.48 = 4.58$, and $A$ is an integer), and by eq. 1.2.10(9) the chance of this is $(\left[{12 \atop 6}\right] + \cdots + \left[{12 \atop 12}\right])/12!$, which is $16369178/479001600 \approx 0.0342$.
+*Example.* For $n = 10$ the count $A$ of Algorithm M has $\mu = 4861/2520 \approx 1.929$ and $\sigma \approx 1.174$. Take $r = 2$. The inequality says $\Pr(|A - \mu| > 2.349) < 1/4$. Since $\mu - 2.349 < 0$ and $\mu + 2.349 \approx 4.28$, the event is $A \ge 5$. By eq. 1.2.10(9) its chance is $(\left[{10 \atop 6}\right] + \cdots + \left[{10 \atop 10}\right])/10! = (63273 + 9450 + 870 + 45 + 1)/3628800 = 73639/3628800 \approx 0.0203$.
 
 *Proof.* Let $p$ be the probability that $|X - \mu| > r\sigma$. If $p = 0$, there is nothing to prove. If $p > 0$, then the variance, which is the average of $(X - \mu)^2$, is at least the part of the average that comes from the outcomes with $|X - \mu| > r\sigma$. On these outcomes $(X - \mu)^2 > r^2\sigma^2$, so the part is more than $p\, r^2 \sigma^2$. Hence $\sigma^2 > p\, r^2 \sigma^2$, and $p < 1/r^2$. $\square$
 
@@ -153,7 +153,7 @@ Node: TAT2XETC9Z · Lean: not yet stated
 
 *Example.* For $n = 5$: $\left[{5 \atop 1}\right] = 24$, $\left[{5 \atop 2}\right] = 50$, $\left[{5 \atop 3}\right] = 35$, $\left[{5 \atop 4}\right] = 10$, $\left[{5 \atop 5}\right] = 1$, and the sum is $120 = 5!$. So $p_{5k} = 24/120, 50/120, 35/120, 10/120, 1/120$ for $k = 0, \ldots, 4$. A direct count of all $120$ permutations by a program gives the same five numbers.
 
-*Proof.* By the definition of the rising power in Section 1.2.5, $z(z+1)\cdots(z+n-1) = \sum_k \left[{n \atop k}\right] z^k$. Divide by $z\, n!$. By eq. 1.2.10(8), $G_n(z) = \frac{1}{n!} \sum_{k} \left[{n \atop k}\right] z^{k-1}$, and the term with $k = 0$ is zero for $n \ge 1$. Compare the coefficient of $z^k$: it is $\left[{n \atop k+1}\right]/n!$. $\square$
+*Proof.* Put $x = -z$ in eq. 1.2.6(44), the expansion of $x^{\underline{n}}$ by Stirling numbers, and multiply by $(-1)^n$. This gives $z(z+1)\cdots(z+n-1) = \sum_k \left[{n \atop k}\right] z^k$. Divide by $z\, n!$. By eq. 1.2.10(8), $G_n(z) = \frac{1}{n!} \sum_{k} \left[{n \atop k}\right] z^{k-1}$, and the term with $k = 0$ is zero for $n \ge 1$. Compare the coefficient of $z^k$: it is $\left[{n \atop k+1}\right]/n!$. $\square$
 
 **Definition C1.1.2.10.12 (the mean and the variance of a generating function, TAOCP eq. 1.2.10(10)).** For $G(z) = p_0 + p_1 z + p_2 z^2 + \cdots$ with $p_k \ge 0$ and $\sum p_k = 1$,
 
@@ -199,9 +199,9 @@ Node: TAGKJ1H01A · Lean: not yet stated
 
 Node: TA89E5J489 · Lean: not yet stated
 
-*Explanation.* The current maximum changes about $\ln n$ times on a random input of $n$ entries, not about $n/2$ or $\sqrt{n}$ times. The algorithm is almost always at its best case in the sense that the work of step M4 is small next to the $n$ comparisons. Since $H_n = \ln n + \gamma + O(1/n)$ (Section 1.2.11.2), $A_n = \ln n + \gamma - 1 + O(1/n)$, with $\gamma - 1 \approx -0.4228$.
+*Explanation.* The current maximum changes about $\ln n$ times on a random input of $n$ entries, not about $n/2$ or $\sqrt{n}$ times. So on the average the work of step M4 is small next to the $n - 1$ comparisons of step M3. Since $H_n = \ln n + \gamma + O(1/n)$ (Section 1.2.11.2), $A_n = \ln n + \gamma - 1 + O(1/n)$, with $\gamma - 1 \approx -0.4228$.
 
-*Example.* $A_3 = H_3 - 1 = 11/6 - 1 = 5/6$, $A_4 = 25/12 - 1 = 13/12$, $H_{12} = 86021/27720$, so $A_{12} = 58301/27720 \approx 2.1032$. For $n = 1000$, $A_n = H_{1000} - 1 \approx 6.4855$, so the current maximum changes about $6.5$ times in $1000$ entries.
+*Example.* $A_3 = H_3 - 1 = 11/6 - 1 = 5/6$, $A_4 = 25/12 - 1 = 13/12$, $H_{10} = 7381/2520$, so $A_{10} = 4861/2520 \approx 1.9290$. For $n = 1000$, $A_n = H_{1000} - 1 \approx 6.4855$, so the current maximum changes about $6.5$ times in $1000$ entries.
 
 *Proof.* Differentiate eq. 1.2.10(7) with the product rule: $G_n'(z) = \frac{1}{n} G_{n-1}(z) + \frac{z+n-1}{n} G_{n-1}'(z)$. Put $z = 1$. Since $G_{n-1}(1) = 1$ and $\frac{z + n - 1}{n} = 1$ at $z = 1$, the result is $G_n'(1) = \frac{1}{n} + G_{n-1}'(1)$. With $G_1'(1) = 0$, induction on $n$ gives $G_n'(1) = \frac{1}{2} + \cdots + \frac{1}{n} = H_n - 1$. $\square$
 
@@ -233,7 +233,7 @@ Node: TAFP8Q7YC6 · Lean: not yet stated
 
 *Explanation.* The least value $0$ happens when $X[n]$ is the largest entry. The greatest value $n - 1$ happens when $X[1] > X[2] > \cdots > X[n]$: then each step finds a larger entry than the last. The mean is eq. 1.2.10(14). The variance is a sum over the factors $Q_k$: $\mathrm{var}(G_n) = \sum_{k=2}^{n} (1/k - 1/k^2)$, and the term $k = 1$ is zero, so the sum from $2$ can be written from $1$: $\sum_{k=1}^{n}(1/k - 1/k^2) = H_n - H_n^{(2)}$, with $H_n^{(2)} = 1 + 1/4 + \cdots + 1/n^2$ of Section 1.2.7. For large $n$, $H_n^{(2)} \to \pi^2/6$, so the variance is $\ln n + \gamma - \pi^2/6 + o(1)$. The deviation grows like $\sqrt{\ln n}$, so $A$ is concentrated near its mean.
 
-*Example.* For $n = 4$: $(\min 0, \mathrm{ave}\ 13/12, \max 3, \mathrm{dev}\ \sqrt{95}/12)$, and $\sqrt{95}/12 \approx 0.812$. For $n = 1000$: $H_{1000} \approx 7.485471$ and $H_{1000}^{(2)} \approx 1.643935$, so the deviation is $\sqrt{5.841536} \approx 2.417$. For $n = 12$ the mean is $2.1032$ and the variance is $1.5382$, so the deviation is $1.2403$. Exact counts over all permutations for $n = 1, \ldots, 7$ agree with $H_n - 1$ and $H_n - H_n^{(2)}$, for example $n = 7$ gives the mean $223/140$ and the variance $190699/176400$.
+*Example.* For $n = 4$: $(\min 0, \mathrm{ave}\ 13/12, \max 3, \mathrm{dev}\ \sqrt{95}/12)$, and $\sqrt{95}/12 \approx 0.812$. For $n = 1000$: $H_{1000} \approx 7.485471$ and $H_{1000}^{(2)} \approx 1.643935$, so the deviation is $\sqrt{5.841536} \approx 2.417$. For $n = 10$ the mean is $4861/2520 \approx 1.9290$, the variance is $H_{10} - H_{10}^{(2)} = 350339/254016 \approx 1.3792$, and the deviation is $1.1744$. Exact counts over all permutations for $n = 1, \ldots, 7$ agree with $H_n - 1$ and $H_n - H_n^{(2)}$, for example $n = 7$ gives the mean $223/140$ and the variance $190699/176400$.
 
 *Proof.* The mean is eq. 1.2.10(14). For the variance, apply eq. 1.2.10(15) to the product $G_n = \prod_{k=2}^n Q_k$ with $Q_k(z) = (z + k - 1)/k$, which satisfies $Q_k(1) = 1$, $Q_k' = 1/k$ and $Q_k'' = 0$. Then $\mathrm{var}(Q_k) = 0 + 1/k - 1/k^2$ by eq. 1.2.10(13). Sum over $k = 2, \ldots, n$, add the zero term for $k = 1$, and split the sum. The extreme values were shown above. $\square$
 
@@ -243,7 +243,7 @@ Node: TAP1SR9VC2 · Lean: not yet stated
 
 *Explanation.* Look at the last toss. With probability $p$ it is a head, and then the first $n - 1$ tosses have $k - 1$ heads. With probability $q$ it is a tail, and they have $k$ heads. The tosses are independent, so the probabilities multiply. The form is the same as that of eq. 1.2.10(4), where $1/n$ and $(n-1)/n$ take the place of $p$ and $q$.
 
-*Example.* Take $p = 3/5$ and $n = 2$. $p_{20} = q^2 = 4/25$, $p_{21} = 2pq = 12/25$, $p_{22} = p^2 = 9/25$. By the recursion, $p_{21} = p \cdot p_{10} + q \cdot p_{11} = \frac{3}{5} \cdot \frac{2}{5} + \frac{2}{5} \cdot \frac{3}{5} = \frac{12}{25}$.
+*Example.* Take $p = 1/4$ and $n = 2$. $p_{20} = q^2 = 9/16$, $p_{21} = 2pq = 6/16$, $p_{22} = p^2 = 1/16$. By the recursion, $p_{21} = p \cdot p_{10} + q \cdot p_{11} = \frac{1}{4} \cdot \frac{3}{4} + \frac{3}{4} \cdot \frac{1}{4} = \frac{6}{16}$.
 
 *Proof.* The event "$k$ heads in $n$ tosses" is the disjoint union of "head at toss $n$ and $k - 1$ heads in the first $n - 1$" and "tail at toss $n$ and $k$ heads in the first $n - 1$". By independence, the probabilities of the two parts are $p\, p_{n-1,k-1}$ and $q\, p_{n-1,k}$. $\square$
 
@@ -253,7 +253,7 @@ Node: TA9C24E238 · Lean: not yet stated
 
 *Explanation.* This is the binomial theorem in the form of a generating function, and it shows that $p_{nk} = \binom{n}{k} p^k q^{n-k}$ (exercise 1.2.10-4). The number of heads is the sum of $n$ independent counts, each $0$ or $1$ with the generating function $q + pz$.
 
-*Example.* For $n = 12$ and $p = 3/5$ (the case of the second figure of the section), $p_{12,7} = \binom{12}{7} (3/5)^7 (2/5)^5 = 55427328/244140625 \approx 0.22703$. This is the most likely value, since the mean is $7.2$.
+*Example.* For $n = 20$ and $p = 1/4$, $p_{20,5} = \binom{20}{5} (1/4)^5 (3/4)^{15} = 15504 \cdot 3^{15}/4^{20} = 13904090883/68719476736 \approx 0.20233$. This is the most likely value, and $5$ is also the mean $np$.
 
 *Proof.* As in the proof of eq. 1.2.10(7), multiply eq. 1.2.10(17) by $z^k$ and sum over $k$: $G_n(z) = pz\, G_{n-1}(z) + q\, G_{n-1}(z) = (q + pz)\, G_{n-1}(z)$. With $G_1(z) = q + pz$ (from $p_{10} = q$, $p_{11} = p$), induction gives $G_n(z) = (q + pz)^n$. $\square$
 
@@ -263,7 +263,7 @@ Node: TAB875092J · Lean: not yet stated
 
 *Explanation.* The mean is $n$ times the chance of a head. The deviation grows like $\sqrt{n}$ while the mean grows like $n$, so the relative spread $\sqrt{q/(pn)}$ shrinks: the number of heads is concentrated near $pn$, which is the law of large numbers in its elementary form. The least value $0$ and the greatest value $n$ are reached (they have the probabilities $q^n$ and $p^n$) when $0 < p < 1$.
 
-*Example.* For $n = 12$ and $p = 3/5$: mean $36/5 = 7.2$, variance $12 \cdot \frac{3}{5} \cdot \frac{2}{5} = 72/25 = 2.88$, deviation $\approx 1.697$. These are the answers to exercise 1.2.10-5 for the distribution of the second figure of the section.
+*Example.* For $n = 20$ and $p = 1/4$: mean $5$, variance $20 \cdot \frac{1}{4} \cdot \frac{3}{4} = 15/4 = 3.75$, deviation $\sqrt{15}/2 \approx 1.936$. The relative spread is $\sqrt{q/(pn)} = \sqrt{3/20} \approx 0.387$.
 
 *Proof.* The generating function $G_1(z) = q + pz$ has $G_1'(1) = p$ and $G_1''(1) = 0$, so $\mathrm{mean}(G_1) = p$ and $\mathrm{var}(G_1) = p - p^2 = pq$. By Theorem 1.2.10A applied $n - 1$ times to $G_n = G_1^n$, $\mathrm{mean}(G_n) = np$ and $\mathrm{var}(G_n) = npq$. $\square$
 
@@ -323,7 +323,7 @@ Node: TAGHCHPQPW · Lean: not yet stated
 
 *Explanation.* The inequality holds for each $x$ in the range, so the best bound is the smallest value of the right side. An exact minimum is often hard to find, and a value of $x$ near the minimum gives a good bound. The idea is that for $x \le 1$, the power $x^k$ is large for small $k$, so the terms $k \le r$ have a big share of the sum $G(x)$.
 
-*Example.* Let $X$ be the number of heads in $12$ tosses with $p = 3/5$, so $G(x) = (0.4 + 0.6x)^{12}$. The true value of $\Pr(X \le 3)$ is $0.015267$. The bound $x^{-3}(0.4 + 0.6x)^{12}$ equals $0.0489$ at $x = 0.2$, $0.0537$ at $x = 0.3$, and $0.0738$ at $x = 0.4$. The bound is loose by a factor $3$ at best, but it is simple and it is valid for each $r$.
+*Example.* Let $X$ be the number of heads in $20$ tosses with $p = 1/4$, so $G(x) = (0.75 + 0.25x)^{20}$. The true value of $\Pr(X \le 1)$ is $0.024313$. The bound $x^{-1}(0.75 + 0.25x)^{20}$ equals $0.0611$ at $x = 0.1$, $0.0576$ at $x = 0.2$, and $0.0711$ at $x = 0.3$. The derivative of its logarithm, $-r/x + np/(q + px)$, is zero at $x = rq/(p(n - r)) = 3/19 \approx 0.158$, where the bound is $0.0560$. The best bound is about $2.3$ times the true value, but it is simple and it is valid for each $r$.
 
 *Proof.* For $k \le r$ and $0 < x \le 1$, $x^{k - r} \ge 1$. So $\Pr(X \le r) = \sum_{k \le r} p_k \le \sum_{k \le r} p_k x^{k-r}$. The terms with $k > r$ are nonnegative, so $\sum_{k \le r} p_k x^{k - r} \le \sum_{k} p_k x^{k - r} = x^{-r} G(x)$. $\square$
 
@@ -335,13 +335,13 @@ Node: TAHY3MSH7A · Lean: not yet stated
 
 *Explanation.* This is the mirror of eq. 1.2.10(24). For $x \ge 1$ the power $x^k$ is large for large $k$. The method is the one that gives the Chernoff bounds. Exercise 1.2.10-21 uses it to prove $\Pr(X \ge n(p + \epsilon)) \le e^{-\epsilon^2 n/(2q)}$ for the binomial distribution.
 
-*Example.* Take the same $X$ and $r = 10$. The true value of $\Pr(X \ge 10)$ is $0.083443$. The bound $x^{-10}(0.4 + 0.6x)^{12}$ is $0.2749$ at $x = 2$, $0.2321$ at $x = 2.5$, $0.2177$ at $x = 3$, and $0.2215$ at $x = 4$. So the best bound among these is near $0.218$, about $2.6$ times the true value.
+*Example.* Take the same $X$ and $r = 10$. The true value of $\Pr(X \ge 10)$ is $0.013864$. The bound $x^{-10}(0.75 + 0.25x)^{20}$ is $0.0847$ at $x = 2$, $0.0612$ at $x = 2.5$, $0.0563$ at $x = 3$, and $0.0692$ at $x = 4$. The best $x$ is $rq/(p(n - r)) = 3$, so the best bound is $0.0563$, about $4.1$ times the true value.
 
 *Proof.* For $k \ge r$ and $x \ge 1$, $x^{k - r} \ge 1$. So $\Pr(X \ge r) = \sum_{k \ge r} p_k \le \sum_{k \ge r} p_k x^{k-r} \le \sum_k p_k x^{k-r} = x^{-r} G(x)$, since the added terms are nonnegative. $\square$
 
 ### Algorithms and programs
 
-**Algorithm C1.1.2.10.29 (find the maximum, TAOCP Algorithm 1.2.10M).** The input is a table $X[1], \ldots, X[n]$ with $n \ge 1$. The output is a pair $(m, j)$ with $m = X[j] = \max_i X[i]$, where $j$ is the largest index with this property.
+**Algorithm C1.1.2.10.29 (find the maximum, TAOCP Algorithm 1.2.10M).** The input is a table $X[1], \ldots, X[n]$ with $n \ge 1$. The output is a pair $(m, j)$ with $m = X[j] = \max_i X[i]$. When the maximum occurs more than once, $j$ is its last position.
 
 Node: TA2D92P953 · Lean: not yet stated
 
@@ -386,7 +386,7 @@ Node: TAV36Q7KCT · Lean: not yet stated
 
 *Proof of the counts.* The five steps of Algorithm M, in order, are the set-up (M1), the test for the end (M2), the comparison (M3), the change of $m$ (M4) and the decrement of $k$ (M5). Step M2 is reached once from M1, and once from M5 after each pass, and the loop makes $n - 1$ passes (the termination argument above, with $k$ from $n - 1$ to $1$). So M2 runs $n$ times, M3 runs $n - 1$ times, M5 runs $n - 1$ times (it follows each M3 either directly or after M4), and M4 runs $A$ times by the definition of $A$. Kirchhoff: the flow out of M3 is $(n - 1) = A + (n - 1 - A)$ (to M4, and past it to M5); the flow into M5 is the same $(n - 1 - A) + A$.
 
-*Cost.* The total time is $T = t_1 + n t_2 + (n - 1) t_3 + A t_4 + (n - 1) t_5$. For a machine where each step takes one unit, $T = 3n - 1 + A$. The minimum is $3n - 1$ at $A = 0$, the maximum is $4n - 2$ at $A = n - 1$, and the average is $3n - 2 + H_n$ by eq. 1.2.10(14). The deviation of $T$ is the deviation of $A$, since $T - A$ is fixed, and so the time of the algorithm is $(\min 3n - 1, \mathrm{ave}\ 3n - 2 + H_n, \max 4n - 2, \mathrm{dev}\ \sqrt{H_n - H_n^{(2)}})$. In the worked run above ($n = 6$, $A = 1$), the counts are $1, 6, 5, 1, 5$ and the total is $18 = 3 \cdot 6 - 1 + 1$. For $n = 1000$ the average is $3000 - 2 + 7.485 \approx 3005.5$ units, and the deviation is $2.417$: nearly all of the time is the fixed part. Program 1.3.2M of the next section of the book is this analysis for MIX, with the times of the MIX instructions.
+*Cost.* The total time is $T = t_1 + n t_2 + (n - 1) t_3 + A t_4 + (n - 1) t_5$. For a machine where each step takes one unit, $T = 3n - 1 + A$. The minimum is $3n - 1$ at $A = 0$, the maximum is $4n - 2$ at $A = n - 1$, and the average is $3n - 2 + H_n$ by eq. 1.2.10(14). The deviation of $T$ is the deviation of $A$, since $T - A$ is fixed, and so the time of the algorithm is $(\min 3n - 1, \mathrm{ave}\ 3n - 2 + H_n, \max 4n - 2, \mathrm{dev}\ \sqrt{H_n - H_n^{(2)}})$. In the worked run above ($n = 6$, $A = 1$), the counts are $1, 6, 5, 1, 5$ and the total is $18 = 3 \cdot 6 - 1 + 1$. For $n = 1000$ the average is $3000 - 2 + 7.485 \approx 3005.5$ units, and the deviation is $2.417$: nearly all of the time is the fixed part. Program 1.3.2M is Algorithm M in MIX, and Section 1.3.2 repeats this analysis with the times of the MIX instructions.
 
 ### The exercises
 
@@ -429,7 +429,9 @@ The Lean code of tamnd/taocp-lean at main has no declaration for Section 1.2.10 
 - The generating function: `TAOCP.ogf`, with the product of power series, for eqs. 1.2.10(6) to (8), and `Polynomial.derivative` for the derivatives at $1$.
 - The variance: `ProbabilityTheory.variance` of Mathlib is the variance of a real random variable for a measure. The statements of the section use the finite uniform model, so a statement of eq. 1.2.10(13) will be in terms of `TAOCP.avg`, and a bridge to `ProbabilityTheory.variance` is a separate lemma.
 
-Two choices of fidelity. First, the probabilities of eq. 1.2.10(1) are rational numbers, and the statements are about exact rational values: no limit and no approximation. Second, Algorithm M is a `TAOCP.CompMethod` of the step format of Section 1.1, with the table as the state. The count $A$ is then a function of the run, and eq. 1.2.10(9) can be checked by `decide` for $n \le 8$.
+Two choices of fidelity. First, the probabilities of eq. 1.2.10(1) are rational numbers, and the statements are about exact rational values: no limit and no approximation. Second, Algorithm M is a `TAOCP.CompMethod` of the step format of Section 1.1, with the table as the state. The count $A$ is then the number of visits of the run to the states of step M4.
+
+Chebyshev's inequality of the section is `ProbabilityTheory.meas_ge_le_variance_div_sq` of Mathlib. That statement bounds $\Pr(|X - \mu| \ge c)$ by $\sigma^2/c^2$ with a weak inequality, so it is a little weaker than the strict form of the section.
 
 ### Notes and history
 
