@@ -14,6 +14,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Fixed
 
+- P0 and P2: the passages on Algorithm 1.1E name the Lean declarations that exist, `TAOCP.S1_1.E.method`, `TAOCP.S1_1.E.terminates` and `TAOCP.S1_1.E.correct`, and the P0 example shows the `knuth_algorithm` source and the proved theorem of correctness.
 - C1 Section 1.3.3: eqs. (7) to (17) now use the frequency letters of Program A with each number on its own relation, the tail time of Program A is $57u$, the product in the example of eq. (19) is $(a\,e\,d\,c\,b)$, the variance for $n = 3$ is $17/36$, and the Programs I and J, the exercise guide and the examples are corrected.
 
 ## v0.0.3 - 2026-12-01

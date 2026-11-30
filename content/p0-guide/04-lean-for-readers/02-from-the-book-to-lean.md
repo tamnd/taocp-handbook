@@ -20,7 +20,7 @@ The Lean files of the project are in the repository `tamnd/taocp-lean`, under th
 | Section 1.2.6 | the namespace `TAOCP.S1_2_6` |
 | equation (21) of Section 1.2.6 | `TAOCP.S1_2_6.eq21` |
 | Theorem A of Section 5.1.4 | `TAOCP.S5_1_4.theoremA` |
-| Algorithm E of Section 1.1 | `TAOCP.S1_1.algorithmE` |
+| Algorithm E of Section 1.1 | the namespace `TAOCP.S1_1.E`, with the method `TAOCP.S1_1.E.method` |
 | Program M of Section 1.3.2 | `TAOCP.S1_3_2.programM` |
 | exercise 42 of Section 1.2.6 | the namespace `TAOCP.S1_2_6.Ex42` |
 | part (a) of that exercise | `TAOCP.S1_2_6.Ex42.a` |
@@ -71,39 +71,30 @@ Mathlib proves the special case for natural numbers as `Nat.add_choose_eq`. The 
 
 ### Second worked example: Algorithm 1.1E
 
-Algorithm 1.1E is Euclid's algorithm. The file `TAOCP/V1/S1_1.lean` gives it in the step format of the book. A state is a step label and a store with the variables $m$, $n$ and $r$:
+Algorithm 1.1E is Euclid's algorithm. The file `TAOCP/V1/S1_1.lean` writes it with the command `knuth_algorithm`, in the step format of the book:
 
 ```lean
-inductive LabelE | E1 | E2 | E3 | done
-
-structure StoreE where
-  m : ℕ
-  n : ℕ
-  r : ℕ
-
-def stepE : LabelE × StoreE → LabelE × StoreE
-  | (.E1, s) => (.E2, { s with r := s.m % s.n })
-  | (.E2, s) => if s.r = 0 then (.done, s) else (.E3, s)
-  | (.E3, s) => (.E1, { s with m := s.n, n := s.r })
-  | (.done, s) => (.done, s)
+knuth_algorithm E (m n : ℕ) : ℕ requires 0 < m ∧ 0 < n where
+  var r : ℕ := 0
+  E1 "Divide." r := m % n
+  E2 "Test the remainder." if r = 0 then halt n
+  E3 "Shift." m := n; n := r; goto E1
 ```
 
-Each line of `stepE` is one step of the book. The label `done` marks the end. The function `startE m n` gives the first state, at label E1 with $r = 0$. The notation `stepE^[k]` means `stepE` applied $k$ times.
+Each line after `var` is one step of the book. The command makes the namespace `TAOCP.S1_1.E`. A state is a pair of a step label (`E1`, `E2`, `E3` or `done`) and a store with the variables $m$, $n$ and $r$ and the output `result`. The computational method is `TAOCP.S1_1.E.method`. The first state for the inputs $m$ and $n$ is `TAOCP.S1_1.E.start m n`, and `TAOCP.S1_1.E.run x k` is the state after $k$ steps from the state `x`.
 
-The correctness of the algorithm is the proposition `TAOCP.S1_1.correct`:
+The correctness of the algorithm is the theorem `TAOCP.S1_1.E.correct`:
 
 ```lean
-def correct : Prop :=
-  ∀ m n : ℕ, 0 < m → 0 < n → ∀ k : ℕ,
-    (stepE^[k] (startE m n)).1 = .done →
-      (stepE^[k] (startE m n)).2.n = Nat.gcd m n
+theorem correct (m n : ℕ) (hn : 0 < n) (h : method.Terminates (start m n)) :
+    output (start m n) h = Nat.gcd m n
 ```
 
-Read it: for all positive $m$ and $n$ and every number of steps $k$, if the state after $k$ steps is at `done`, then the variable $n$ of that state is $\gcd(m, n)$. The termination is a separate proposition, `TAOCP.S1_1.terminates`. It says that from each input the computation reaches `done`. At the time of writing, both are stated and neither is proved yet. That is why they are `def ... : Prop` and not `theorem`.
+Read it: for natural numbers $m$ and $n$ with $0 < n$, if the computation from $m$ and $n$ stops, then its output is $\gcd(m, n)$. The proof `h` that the computation stops is an argument, because the output is defined only for a computation that stops. The termination is a separate theorem, `TAOCP.S1_1.E.terminates`. It says that `E.method` is an algorithm: from each input that satisfies the requirement, the computation reaches `done`. The theorem `TAOCP.S1_1.E.steps_start` also gives the number of steps, $3T - 1$, where $T$ is the number of times step E1 runs.
 
-**Example.** Start with $m = 255$ and $n = 105$. The steps are E1 ($r = 45$), E2, E3 ($m = 105$, $n = 45$), E1 ($r = 15$), E2, E3 ($m = 45$, $n = 15$), E1 ($r = 0$), E2. After 8 steps the state is at `done` with store $m = 45$, $n = 15$, $r = 0$. And $\gcd(255, 105) = 15$.
+**Example.** Start with $m = 255$ and $n = 105$. The steps are E1 ($r = 45$), E2, E3 ($m = 105$, $n = 45$), E1 ($r = 15$), E2, E3 ($m = 45$, $n = 15$), E1 ($r = 0$), E2. After 8 steps the state is at `done` with store $m = 45$, $n = 15$, $r = 0$ and `result` $= 15$. Here $T = 3$, so $3T - 1 = 8$. And $\gcd(255, 105) = 15$. In Lean, `#eval TAOCP.S1_1.E.run (TAOCP.S1_1.E.start 255 105) 8` prints this state.
 
-**Example.** The statement asks for $0 < m$ and $0 < n$, as the book does. Without $0 < n$, step E1 would compute $m \bmod 0$. In Lean `m % 0 = m`, so the step does not fail. But the book does not define the algorithm for that input, and the statement must not claim anything about it.
+**Example.** The command asks for $0 < m$ and $0 < n$, as the book does, so the inputs of the method are only those states. The theorem `correct` needs only $0 < n$. Without it, step E1 would compute $m \bmod 0$. In Lean `m % 0 = m`, so the step does not fail. But the book does not define the algorithm for that input, and no theorem may claim anything about it.
 
 ### Third worked example: a problem file
 
