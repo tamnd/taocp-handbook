@@ -118,7 +118,7 @@ Node: TAH0TQCS7T · Lean: not yet stated
 
 *Example.* $\binom{10}{4} = \frac{10}{6}\binom{9}{4} = \frac{10}{6} \cdot 126 = 210$. For $r = 5/2$ and $k = 2$: $\binom{5/2}{2} = \frac{15}{8}$, and $\frac{5/2}{1/2}\binom{3/2}{2} = 5 \cdot \frac{3}{8} = \frac{15}{8}$.
 
-*Proof.* We show $(r - k)\binom{r}{k} = r\binom{r-1}{k}$ for all real $r$ and integers $k$. For $k < 0$ both sides are $0$. For $k \ge 0$ the left side is $\frac{r(r-1)\cdots(r-k+1)(r-k)}{k!}$. The right side is $r\,\frac{(r-1)(r-2)\cdots(r-k)}{k!}$. The two numerators have the same $k + 1$ factors $r, r-1, \ldots, r-k$. If $k \ne r$, division by $r - k$ gives (8). $\square$
+*Proof.* The claim is $(r - k)\binom{r}{k} = r\binom{r-1}{k}$ for all real $r$ and integers $k$. For $k < 0$ both sides are $0$. For $k \ge 0$ the left side is $\frac{r(r-1)\cdots(r-k+1)(r-k)}{k!}$. The right side is $r\,\frac{(r-1)(r-2)\cdots(r-k)}{k!}$. The two numerators have the same $k + 1$ factors $r, r-1, \ldots, r-k$. If $k \ne r$, division by $r - k$ gives (8). $\square$
 
 **Theorem (the addition formula, TAOCP eq. 1.2.6(9)).** For every real $r$ and every integer $k$,
 $$\binom{r}{k} = \binom{r-1}{k} + \binom{r-1}{k-1}.$$
@@ -165,7 +165,7 @@ Node: TAVKZESWFB · Lean: not yet stated
 
 *Example.* For $n = 10$: $2\binom{11}{3} + \binom{11}{2} = 2 \cdot 165 + 55 = 385$, and $1 + 4 + 9 + \cdots + 100 = 385$. The closed form gives $\frac{10 \cdot 11 \cdot 21}{6} = 385$ too.
 
-*Proof.* Since $\binom{k}{2} = \frac{k(k-1)}{2}$, we get $2\binom{k}{2} + \binom{k}{1} = k(k-1) + k = k^2$. Sum over $k$ from $0$ to $n$ and apply (11) with $m = 2$ and $m = 1$: $\sum_{k=0}^{n}k^2 = 2\binom{n+1}{3} + \binom{n+1}{2} = \frac{(n+1)n(n-1)}{3} + \frac{(n+1)n}{2} = \frac{(n+1)n(2(n-1) + 3)}{6} = \frac{n(n+1)(2n+1)}{6}$. $\square$
+*Proof.* Since $\binom{k}{2} = \frac{k(k-1)}{2}$, one gets $2\binom{k}{2} + \binom{k}{1} = k(k-1) + k = k^2$. Sum over $k$ from $0$ to $n$ and apply (11) with $m = 2$ and $m = 1$: $\sum_{k=0}^{n}k^2 = 2\binom{n+1}{3} + \binom{n+1}{2} = \frac{(n+1)n(n-1)}{3} + \frac{(n+1)n}{2} = \frac{(n+1)n(2(n-1) + 3)}{6} = \frac{n(n+1)(2n+1)}{6}$. $\square$
 
 **Theorem (the binomial theorem, TAOCP eq. 1.2.6(13)).** For an integer $r \ge 0$ and any numbers $x$ and $y$,
 $$(x+y)^r = \sum_k \binom{r}{k}x^k y^{r-k}.$$
@@ -315,7 +315,7 @@ Node: TAP4T67P0P · Lean: not yet stated
 
 *Example.* For $r = 5$, $s = 2$, $m = 1$ and $n = 3$ the terms $(5-k)\binom{2+k}{3}$ for $k = 0, \ldots, 5$ are $0, 4, 12, 20, 20, 0$. Their sum is $56 = \binom{8}{5}$. If $n < s$ the identity can fail: for $r = 3$, $s = 2$, $m = 0$, $n = 0$ the left side is $\sum_{k=0}^{3}\binom{2+k}{0} = 4$ and the right side is $\binom{6}{1} = 6$. The two missing terms are the values $j = 0, 1$ of the full sum, which the condition $n \ge s$ removes.
 
-*Proof.* Put $N = r + s$ and $j = s + k$. The sum is $\sum_{j=s}^{N}\binom{N-j}{m}\binom{j}{n}$. Since $n \ge s$, we have $\binom{j}{n} = 0$ for $j < s$, so we can start at $j = 0$. Now $\binom{N+1}{m+n+1}$ counts the subsets of $\{0, 1, \ldots, N\}$ of size $m + n + 1$. Sort them by the $(n+1)$st smallest element $j$. There are $\binom{j}{n}$ ways to choose the $n$ smaller elements from $\{0, \ldots, j-1\}$ and $\binom{N-j}{m}$ ways to choose the $m$ larger elements from $\{j+1, \ldots, N\}$. Sum over $j$. $\square$
+*Proof.* Put $N = r + s$ and $j = s + k$. The sum is $\sum_{j=s}^{N}\binom{N-j}{m}\binom{j}{n}$. Since $n \ge s$, $\binom{j}{n} = 0$ for $j < s$, so the sum can start at $j = 0$. Now $\binom{N+1}{m+n+1}$ counts the subsets of $\{0, 1, \ldots, N\}$ of size $m + n + 1$. Sort them by the $(n+1)$st smallest element $j$. There are $\binom{j}{n}$ ways to choose the $n$ smaller elements from $\{0, \ldots, j-1\}$ and $\binom{N-j}{m}$ ways to choose the $m$ larger elements from $\{j+1, \ldots, N\}$. Sum over $j$. $\square$
 
 **Theorem (Rothe's convolution, TAOCP eq. 1.2.6(26)).** For an integer $n \ge 0$ and real $r$, $s$, $t$,
 $$\sum_{k=0}^{n}\binom{r-tk}{k}\binom{s-t(n-k)}{n-k}\frac{r}{r-tk} = \binom{r+s-tn}{n}.$$
@@ -367,7 +367,7 @@ Node: TA9A3TR0GA · Lean: not yet stated
 
 *Example.* For $n = 5$ and $m = 2$ the terms with $k = 0, 1, 2, 3$ are $10$, $-15$, $14$, $-5$, with sum $4 = \binom{4}{1}$. The terms with $k \ge 4$ vanish, since $m + 2k > n + k$.
 
-*Proof.* Fix $k \ge 0$. By (25) with $r = n + k - 1 \ge 0$, $s = 0$, the pair $(m, n)$ of that equation replaced by $(2k, m - 1)$, and the condition $m - 1 \ge s = 0$ fulfilled, $\binom{n+k}{m+2k} = \sum_{j=0}^{n+k-1}\binom{n+k-1-j}{2k}\binom{j}{m-1}$. Put this in the sum and we get the double sum of (29). Terms with $n \le j \le n + k - 1$ (which occur only for $k \ge 1$) have $0 \le n + k - 1 - j \le k - 1 < 2k$, hence $\binom{n+k-1-j}{2k} = 0$. So the range of $j$ can be cut to $0 \le j < n$ without changing the sum, and for these $j$ every $k \ge 0$ is allowed, so the two sums can be interchanged. The inner sum over $k$ is $\sum_k\binom{(n-1-j)+k}{2k}\binom{2k}{k}\frac{(-1)^k}{k+1} = \delta_{n-1-j,0}$ by (28), with $n - 1 - j \ge 0$. Therefore the total is $\sum_{0 \le j < n}\binom{j}{m-1}\delta_{n-1-j,0}$, and only $j = n - 1$ survives, with value $\binom{n-1}{m-1}$. $\square$
+*Proof.* Fix $k \ge 0$. By (25) with $r = n + k - 1 \ge 0$, $s = 0$, the pair $(m, n)$ of that equation replaced by $(2k, m - 1)$, and the condition $m - 1 \ge s = 0$ fulfilled, $\binom{n+k}{m+2k} = \sum_{j=0}^{n+k-1}\binom{n+k-1-j}{2k}\binom{j}{m-1}$. Put this in the sum to get the double sum of (29). Terms with $n \le j \le n + k - 1$ (which occur only for $k \ge 1$) have $0 \le n + k - 1 - j \le k - 1 < 2k$, hence $\binom{n+k-1-j}{2k} = 0$. So the range of $j$ can be cut to $0 \le j < n$ without changing the sum, and for these $j$ every $k \ge 0$ is allowed, so the two sums can be interchanged. The inner sum over $k$ is $\sum_k\binom{(n-1-j)+k}{2k}\binom{2k}{k}\frac{(-1)^k}{k+1} = \delta_{n-1-j,0}$ by (28), with $n - 1 - j \ge 0$. Therefore the total is $\sum_{0 \le j < n}\binom{j}{m-1}\delta_{n-1-j,0}$, and only $j = n - 1$ survives, with value $\binom{n-1}{m-1}$. $\square$
 
 **Theorem (the addition rule for the polynomials $A_n$, TAOCP eq. 1.2.6(30)).** Let $A_n(x, t) = \binom{x-nt}{n}\frac{x}{x-nt}$ for $x \ne nt$, extended to a polynomial in $x$ and $t$. For an integer $n \ge 0$,
 $$\sum_{k}A_k(r, t)A_{n-k}(s, t) = A_n(r+s, t).$$
@@ -378,7 +378,7 @@ Node: TA7WNB4E05 · Lean: not yet stated
 
 *Example.* For $r = 7/3$, $s = 11/5$, $t = 3$ and $n = 4$, the five products $A_k(r,t)A_{4-k}(s,t)$ are $-\frac{93456}{625}$, $\frac{22022}{375}$, $\frac{2156}{75}$, $\frac{23023}{405}$ and $-\frac{37240}{243}$. Their sum is $-\frac{24066373}{151875}$, and $A_4(\frac{7}{3} + \frac{11}{5}, 3)$ has the same value.
 
-*Proof.* Both sides are polynomials in $r$, $s$ and $t$, so we may assume $r \ne kt$, $s \ne kt$ for $0 \le k \le n$ and $r + s \ne nt$. Put $a = r - kt$ and $b = s - (n-k)t$, so that $a + b = r + s - nt$. From $\frac{1}{ab} = \frac{1}{a+b}\left(\frac{1}{a} + \frac{1}{b}\right)$ the product is
+*Proof.* Both sides are polynomials in $r$, $s$ and $t$, so it may be assumed that $r \ne kt$, $s \ne kt$ for $0 \le k \le n$ and $r + s \ne nt$. Put $a = r - kt$ and $b = s - (n-k)t$, so that $a + b = r + s - nt$. From $\frac{1}{ab} = \frac{1}{a+b}\left(\frac{1}{a} + \frac{1}{b}\right)$ the product is
 $$A_k(r,t)A_{n-k}(s,t) = \frac{rs}{r+s-nt}\binom{a}{k}\binom{b}{n-k}\left(\frac{1}{a} + \frac{1}{b}\right).$$
 Sum over $k$. The part with $1/a$ is $\frac{s}{r+s-nt}$ times $\sum_k\binom{r-kt}{k}\binom{s-(n-k)t}{n-k}\frac{r}{r-kt}$, and this is $\binom{r+s-tn}{n}$ by (26). For the part with $1/b$ replace $k$ by $n - k$: it becomes $\frac{r}{r+s-nt}$ times $\sum_k\binom{s-kt}{k}\binom{r-(n-k)t}{n-k}\frac{s}{s-kt}$, which is $\binom{r+s-tn}{n}$ by (26) with $r$ and $s$ exchanged. The total is $\frac{r+s}{r+s-nt}\binom{r+s-nt}{n} = A_n(r+s, t)$. $\square$
 
@@ -442,7 +442,7 @@ Rothe's convolution (26) and its consequences (27) to (30) have no counterpart i
 
 Pascal's treatise on the arithmetical triangle (written in 1654 and printed in 1665) made the triangle famous in Europe, but it is much older. The Chinese mathematician Chu Shih-Chieh drew it in 1303 in a book that already presents the triangle as an old tool, and Yang Hui showed it in 1261, quoting an earlier source. In India Halayudha gave the triangle as a commentary on a rule for the number of metres in the tenth century, and Mahavira (about 850) and Bhaskara (1150) have rules for the number of combinations. The symbol $\binom{n}{k}$ is from Andreas von Ettingshausen (1826).
 
-Newton described the binomial series for an arbitrary exponent in letters of 1676, and Euler and Gauss gave the first rigorous treatment of the convergence, with Gauss in 1812. Niels Henrik Abel proved his extension of the theorem in 1826, which is eq. (16). The convolution (21) was published by Alexandre Vandermonde in 1772. It is often named after him alone, but the book points out that Chu Shih-Chieh had it in 1303.
+Newton described the binomial series for an arbitrary exponent in letters of 1676, and Gauss studied the convergence of such series in 1812. Niels Henrik Abel proved his extension of the theorem in 1826, which is eq. (16). The convolution (21) was published by Alexandre Vandermonde in 1772. It is often named after him alone, but the book points out that Chu Shih-Chieh had it in 1303.
 
 Heinrich August Rothe published (26) and (30) in 1793 in the book on the reversion of series. The history of these identities, which are rediscovered often, and their generalizations are collected in the paper of H. W. Gould and J. Kaucky in the Journal of Combinatorial Theory, volume 1 (1966). The identity (28) and the technique of Examples 2 and 3 show the advice of the book: complicate the sum on purpose when this lets a known identity apply.
 
