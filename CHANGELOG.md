@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- C1: the draft of Section 1.2, the mathematical preliminaries: the plan of Sections 1.2.1 to 1.2.11.3, their dependencies, and how to study them.
 - C1: the draft of Section 1.2.6, binomial coefficients, part one: the definition and the basic operations, Vandermonde's convolution and its relatives, Rothe's convolution with a complete proof, and the model sums of eqs. (27) to (30).
 - C1: the draft of Section 1.2.5, permutations and factorials.
 - C1: the draft of Section 1.2.2, numbers, powers and logarithms.
