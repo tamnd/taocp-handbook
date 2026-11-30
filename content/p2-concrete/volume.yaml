@@ -1,0 +1,6 @@
+number: P2
+title: Concrete mathematics
+subtitle: Sums, integer functions, binomial coefficients and special numbers, for the reader of TAOCP Section 1.2
+level: prereq
+requires: [P1]
+spine: ["Graham, Knuth and Patashnik, Concrete Mathematics, second edition (GKP94), Chapters 1 to 6"]
