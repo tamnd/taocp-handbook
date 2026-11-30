@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Generating functions, their operations and the table of series
 
@@ -37,7 +37,7 @@ Node: TA07MBSY30 · Lean: not yet stated
 
 *Explanation.* Two series are equal when all their coefficients are equal, so $G$ holds the sequence and nothing else. Series are added and multiplied by the rules of polynomials, so they form a ring, and a series with constant term $1$ has an inverse.
 
-*Example.* The sequence $1, 1, 2, 3, 5, \ldots$ of Fibonacci numbers has the series $z + z^2 + 2z^3 + 3z^4 + \cdots$ in Section 1.2.8. 
+*Example.* The Fibonacci numbers $F_0, F_1, F_2, \ldots = 0, 1, 1, 2, 3, 5, \ldots$ have the series $z + z^2 + 2z^3 + 3z^4 + 5z^5 + \cdots = z/(1 - z - z^2)$ of Section 1.2.8.
 
 *Proof.* A definition has no proof. The one fact to check is that the map is one to one, and it is, since $[z^n]G = a_n$ by the definition of equality. $\square$
 
@@ -155,7 +155,7 @@ $$\Bigl( \sum_n \frac{a_n}{n!} z^n \Bigr) \Bigl( \sum_n \frac{b_n}{n!} z^n \Bigr
 
 Node: TARXNJTW3G · Lean: not yet stated
 
-*Explanation.* The series $\sum a_n z^n / n!$ is the exponential generating function of $\langle a_n \rangle$. The product of two exponential generating functions is the exponential generating function of the binomial convolution. The project states this as `TAOCP.egf`, with `TAOCP.coeff_egf`, and `TAOCP.egf_one` for the sequence of ones, whose series is `PowerSeries.exp`. This is exercise 1.2.9-2.
+*Explanation.* The series $\sum a_n z^n / n!$ is the exponential generating function of $\langle a_n \rangle$. The product of two exponential generating functions is the exponential generating function of the binomial convolution. The project defines the exponential generating function as `TAOCP.egf`, with its coefficients in `TAOCP.coeff_egf`, and `TAOCP.egf_one` says that the series of the sequence of ones is `PowerSeries.exp`. The project has no statement of eq. (11) yet. This is exercise 1.2.9-2.
 
 *Example.* With $a_n = b_n = 1$ the series are $e^z$ each, and $e^z e^z = e^{2z} = \sum 2^n z^n / n!$, so $c_n = 2^n$ as in the example above.
 
@@ -203,7 +203,7 @@ $$\int_0^z G(t)\,dt = a_0 z + \tfrac12 a_1 z^2 + \tfrac13 a_2 z^3 + \cdots = \su
 
 Node: TATED5YGAF · Lean: not yet stated
 
-*Explanation.* The integral is defined term by term and has the constant term $0$. It divides the coefficient of $z^k$ by $k$. It is the inverse of the derivative on series without a constant term: the derivative of the integral is $G$.
+*Explanation.* The integral is defined term by term and has the constant term $0$. It divides the coefficient of $z^k$ by $k$. The derivative of the integral of $G$ is $G$, and the integral of $G'$ is $G - a_0$. So the integral undoes the derivative on the series with constant term $0$.
 
 *Example.* The integral of $1/(1-z)$ has the terms $z + \frac12 z^2 + \frac13 z^3 + \cdots$, which is eq. (17).
 
@@ -269,13 +269,13 @@ Node: TAZ98BYBEG · Lean: not yet stated
 
 *Proof.* Put $r = -n - 1$ and $z \to -z$ in eq. (19). The coefficient is $\binom{-n-1}k (-1)^k$. The rule of negation says $\binom{-n-1}k = (-1)^k \binom{n+k}k$, and $\binom{n+k}k = \binom{n+k}n$ by symmetry. $\square$
 
-**Theorem (the generalized binomial series, TAOCP eq. 1.2.9(21)).** Let $t$ be an integer and $x$ the continuous function of $z$ with $x^{t+1} = x^t + z$ and $x = 1$ at $z = 0$. Then for each number $r$,
+**Theorem (the generalized binomial series, TAOCP eq. 1.2.9(21)).** Let $t$ be a number and $x$ the continuous function of $z$ with $x^{t+1} = x^t + z$ and $x = 1$ at $z = 0$. Then for each number $r$,
 
 $$x^r = 1 + rz + \frac{r(r - 2t - 1)}2 z^2 + \cdots = \sum_{k \ge 0} \binom{r - kt}k \frac r{r - kt} z^k.$$
 
 Node: TA4DCTDG01 · Lean: not yet stated
 
-*Explanation.* For $t = 0$ it is eq. (19). For $k \ge 1$ the coefficient is read as $\frac rk \binom{r - kt - 1}{k - 1}$, which is the same number when $r \ne kt$ and the right value when $r = kt$. The proof uses Lagrange's theorem, which follows from eq. (32). See exercise 1.2.6-25.
+*Explanation.* For $t = 0$ it is eq. (19). For $k \ge 1$ the coefficient is read as $\frac rk \binom{r - kt - 1}{k - 1}$, which is the same number when $r \ne kt$ and the right value when $r = kt$. The book proves the identity in exercise 1.2.6-25. The proof below is a different one: it uses Lagrange's theorem, which follows from eq. (32).
 
 *Example.* Take $t = 1$, so $x^2 = x + z$, and $x = \frac12 (1 + \sqrt{1 + 4z})$. For $r = 3$: $x^3 = x \cdot x^2 = x^2 + zx = x + z + zx$, and the series is $1 + 3z + 0 z^2 + z^3 - 3z^4 + 9z^5 - \cdots$. The formula gives the coefficients $\frac3k \binom{2 - k}{k-1}$: $k = 1$ gives $3 \binom 10 = 3$; $k = 2$ gives $\frac32 \binom 01 = 0$; $k = 3$ gives $1 \cdot \binom{-1}2 = 1$; $k = 4$ gives $\frac34 \binom{-2}3 = \frac34 \cdot (-4) = -3$.
 
@@ -419,7 +419,7 @@ $$h_m = \sum_{1 \le j_1 \le \cdots \le j_m \le n} x_{j_1} \cdots x_{j_m}.$$
 
 Node: TAN3JGMDYC · Lean: not yet stated
 
-*Explanation.* In the sum each monomial of degree $m$ in the $x$'s occurs once. For $m = 0$ the sum has one term, the empty product $1$, so $h_0 = 1$. For $m = 1$ it is $x_1 + \cdots + x_n$. The functions are the sums $\sum_{i \le j} x_i x_j$ and $\sum_{i \le j \le k} x_i x_j x_k$ of Section 1.2.3.
+*Explanation.* In the sum each monomial of degree $m$ in the $x$'s occurs once. For $m = 0$ the sum has one term, the empty product $1$, so $h_0 = 1$. For $m = 1$ it is $x_1 + \cdots + x_n$. For $m = 2$ and $m = 3$ it is the sum $\sum_{i \le j} x_i x_j$ of eq. 1.2.3(13) and the sum $\sum_{i \le j \le k} x_i x_j x_k$ of exercise 1.2.3-29.
 
 *Example.* For $x = (1, 2, 3)$: $h_1 = 6$, $h_2 = 1 + 4 + 9 + 2 + 3 + 6 = 25$, $h_3 = 90$, $h_4 = 301$.
 
@@ -455,7 +455,7 @@ $$G(z) = \frac1{(1 - x_1 z)(1 - x_2 z) \cdots (1 - x_n z)}.$$
 
 Node: TAZRSZ59NG · Lean: not yet stated
 
-*Explanation.* The series is the reciprocal of a polynomial of degree $n$. By eq. (5) with the change $z \to x_k z$, each factor $1/(1 - x_k z)$ generates the powers of $x_k$, and the product of the $n$ series collects, for each monomial, one term of the sum.
+*Explanation.* The product form shows that $G$ is $1$ over a polynomial in $z$ of degree at most $n$. By eq. (5) with the change $z \to x_k z$, each factor $1/(1 - x_k z)$ generates the powers of $x_k$, and the product of the $n$ series collects, for each monomial, one term of the sum.
 
 *Example.* For $x = (1, 2, 3)$: $1/((1-z)(1-2z)(1-3z)) = 1 + 6z + 25z^2 + 90z^3 + \cdots$, which agrees with the series of the previous example, and $[z^2]$ is $h_2 = 25$.
 
@@ -481,17 +481,17 @@ Node: TAYSX7K3S7 · Lean: not yet stated
 
 *Explanation.* This is the answer to the problem of the section. There is one term for each partition of $m$ (a way to write $m$ as a sum of positive integers, without order), with $k_j$ the number of parts equal to $j$. So the number of terms is $p(m)$. The formula does not depend on the number $n$ of variables.
 
-*Example.* For the partition $12 = 5 + 2 + 2 + 2 + 1$: $k_1 = 1$, $k_2 = 3$, $k_5 = 1$. The term is $\frac{S_1}{1} \cdot \frac{S_2^3}{2^3 \cdot 3!} \cdot \frac{S_5}5 = \frac1{240} S_1 S_2^3 S_5$. The number of partitions of $12$ is $77$, and of $5$ is $7$. For $m = 4$ the five terms give $h_4 = \frac1{24} S_1^4 + \frac14 S_1^2 S_2 + \frac18 S_2^2 + \frac13 S_1 S_3 + \frac14 S_4$, and for $x = (1, 2, 3)$, with $S = 6, 14, 36, 98$, the five terms are $54$, $126$, $24.5$, $72$ and $24.5$, and their sum is $301 = h_4$.
+*Example.* For the partition $10 = 3 + 3 + 2 + 1 + 1$: $k_1 = 2$, $k_2 = 1$, $k_3 = 2$, and the other $k_j$ are $0$. The term of $h_{10}$ is $\frac{S_1^2}{1^2 \cdot 2!} \cdot \frac{S_2}{2 \cdot 1!} \cdot \frac{S_3^2}{3^2 \cdot 2!} = \frac1{72} S_1^2 S_2 S_3^2$. The number of partitions of $10$ is $42$, so $h_{10}$ has $42$ terms. For $m = 4$ the five terms give $h_4 = \frac1{24} S_1^4 + \frac14 S_1^2 S_2 + \frac18 S_2^2 + \frac13 S_1 S_3 + \frac14 S_4$, and for $x = (1, 2, 3)$, with $S = 6, 14, 36, 98$, the five terms are $54$, $126$, $24.5$, $72$ and $24.5$, and their sum is $301 = h_4$.
 
-*Proof.* By eq. (37), $G(z) = e^{\ln G(z)} = \exp \bigl( \sum_{k \ge 1} S_k z^k / k \bigr)$. The exponential of a sum is the product of the exponentials, so $G = \prod_{k \ge 1} e^{S_k z^k/k}$. By eq. (22), $e^{S_k z^k / k} = \sum_{k_j \ge 0} \frac{S_k^{k_j} z^{k k_j}}{k^{k_j} k_j!}$ (with the exponent named $k_j$ for the factor $k$). By eq. (9), the coefficient of $z^m$ in the product is the sum, over all sequences $k_1, k_2, \ldots$ with $k_1 + 2k_2 + 3k_3 + \cdots = m$, of the product of the coefficients. Such a sequence has $k_j = 0$ for $j > m$. This is the formula. $\square$
+*Proof.* By eq. (37), $G(z) = e^{\ln G(z)} = \exp \bigl( \sum_{k \ge 1} S_k z^k / k \bigr)$. The exponential of a sum is the product of the exponentials, so $G = \prod_{k \ge 1} e^{S_k z^k/k}$. By eq. (22), the factor with index $j$ is $e^{S_j z^j / j} = \sum_{k_j \ge 0} \frac{S_j^{k_j} z^{j k_j}}{j^{k_j} k_j!}$. By eq. (9), the coefficient of $z^m$ in the product is the sum, over all sequences $k_1, k_2, \ldots$ with $k_1 + 2k_2 + 3k_3 + \cdots = m$, of the product of the coefficients. Such a sequence has $k_j = 0$ for $j > m$. This is the formula. $\square$
 
-**Theorem (the recursion for the symmetric functions, TAOCP eq. 1.2.9(39)).** For each integer $n \ge 1$ (the count of the $x$'s is not used here),
+**Theorem (the recursion for the symmetric functions, TAOCP eq. 1.2.9(39)).** For each integer $n \ge 1$, where $n$ is now an index and the count of the numbers $x_k$ is arbitrary,
 
 $$h_n = \frac1n (S_1 h_{n-1} + S_2 h_{n-2} + \cdots + S_n h_0).$$
 
 Node: TA27DQ7W0M · Lean: not yet stated
 
-*Explanation.* This is a recurrence that computes $h_n$ from the earlier values, and it is cheaper than the sum over the partitions. It also solves the problem in reverse: it gives $S_n$ from the $h$'s, as $S_1 = h_1$, $S_2 = 2h_2 - h_1^2$, $S_3 = 3h_3 - 3h_1 h_2 + h_1^3$ (exercise 1.2.9-11). It is the case of the Newton identities.
+*Explanation.* This is a recurrence that computes $h_n$ from the earlier values, and it is cheaper than the sum over the partitions. It also solves the problem in reverse: it gives $S_n$ from the $h$'s, as $S_1 = h_1$, $S_2 = 2h_2 - h_1^2$, $S_3 = 3h_3 - 3h_1 h_2 + h_1^3$ (exercise 1.2.9-11). It is one form of Newton's identities between power sums and symmetric functions.
 
 *Example.* For $x = (1, 2, 3)$ with $S = 6, 14, 36, 98$: $h_1 = 6$, $h_2 = \frac12 (6 \cdot 6 + 14) = 25$, $h_3 = \frac13 (6 \cdot 25 + 14 \cdot 6 + 36) = \frac{270}3 = 90$, $h_4 = \frac14 (6 \cdot 90 + 14 \cdot 25 + 36 \cdot 6 + 98) = \frac{1204}4 = 301$, $h_5 = 966$.
 
@@ -534,21 +534,21 @@ The table has the 26 exercises of Section 1.2.9. The kind is the class of spec 0
 | 1.2.9-25 | 23 | M | K3 | not yet stated | X1, 1.2.9-25 |
 | 1.2.9-26 | 40 | M | informal | not yet stated | X1, 1.2.9-26 |
 
-The order to do them: 1.2.9-4, 9, 1 and 2 first, since each is a direct use of an equation. Then 1.2.9-5, 7 and 14, which prove eqs. (23), (38) and (13). Exercises 1.2.9-3, 6, 12 and 13 use the derivative, the integral, two variables and the Laplace transform. Exercises 1.2.9-8, 10, 11 and 18 are about partitions and symmetric functions, and they follow 1.2.9-9. Exercises 1.2.9-15, 16, 17, 20 and 22 ask for a closed form built with the rules of the section, and 1.2.9-24 and 25 use the coefficient notation. Exercise 1.2.9-19 (Gauss) and 1.2.9-23 are the hardest proofs, and 1.2.9-21 and 26 are open and come last.
+The order to do them: 1.2.9-4, 9, 1 and 2 first, since each is a direct use of an equation. Then 1.2.9-5, 7 and 14, which prove eqs. (23), (38) and (13). Exercises 1.2.9-3 and 6 use the derivative, 1.2.9-12 uses a series in two variables, and 1.2.9-13 uses the Laplace transform. Exercises 1.2.9-8, 10, 11 and 18 are about partitions and symmetric functions, and they follow 1.2.9-9. Exercises 1.2.9-15, 16, 17, 20 and 22 ask for a closed form built with the rules of the section, and 1.2.9-24 and 25 use the coefficient notation. Exercise 1.2.9-19 (Gauss) and 1.2.9-23 are the hardest proofs, and 1.2.9-21 and 26 ask for an exploration with no fixed answer, so they come last.
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main (commit 6a92ed9) has no declaration for an equation of Section 1.2.9 as such, so each Node line of this chapter says "not yet stated". It has the building blocks in `TAOCP/Notation/GenFun.lean`: `TAOCP.ogf` for eq. (1), `TAOCP.egf` for the exponential generating function, `TAOCP.coeff_ogf` and `TAOCP.coeff_egf` for the coefficients, `TAOCP.coeff_ogf_mul` for the product rule eq. (6), and `TAOCP.egf_one`. It has `TAOCP.stirling1` and `TAOCP.stirling2` with their recurrences `TAOCP.stirling1_succ_succ` and `TAOCP.stirling2_succ_succ`, which are the key steps of eqs. (23), (26), (27) and (28). It has `TAOCP.binom`, `TAOCP.risingPow` and `TAOCP.fallingPow`, and `TAOCP.bernoulli_zero_eq`, `TAOCP.bernoulli_one_eq` and `TAOCP.bernoulli_two_eq`. The Mathlib names that the statements will use were found in the source of Mathlib at the time of writing.
+The Lean code of tamnd/taocp-lean at main (commit 6a92ed9) has no declaration for an equation of Section 1.2.9 as such, so each Node line of this chapter says "not yet stated". It has the building blocks in `TAOCP/Notation/GenFun.lean`: `TAOCP.ogf` for eq. (1), `TAOCP.egf` for the exponential generating function, `TAOCP.coeff_ogf` and `TAOCP.coeff_egf` for the coefficients, `TAOCP.coeff_ogf_mul` for the product rule eq. (6), and `TAOCP.egf_one`. It has `TAOCP.stirling1` and `TAOCP.stirling2` with their recurrences `TAOCP.stirling1_succ_succ` and `TAOCP.stirling2_succ_succ`, which are the key steps of eqs. (23), (26), (27) and (28). It has `TAOCP.binom`, `TAOCP.risingPow` and `TAOCP.fallingPow`, and `TAOCP.bernoulli_zero_eq`, `TAOCP.bernoulli_one_eq` and `TAOCP.bernoulli_two_eq`. The Mathlib names below were checked in the source of Mathlib at the commit that taocp-lean pins.
 
 - Series: `PowerSeries.mk`, `PowerSeries.coeff_mk`, `PowerSeries.coeff_mul`, `PowerSeries.coeff_X_pow_mul'` and `PowerSeries.invUnitsSub_mul_sub` for eqs. (1), (3), (5) and (6).
 - Calculus and exponential: `PowerSeries.derivative`, `PowerSeries.exp`, `PowerSeries.coeff_exp`, `PowerSeries.derivative_exp` and `PowerSeries.exp_mul_exp_eq_exp_add` for eqs. (11), (14) and (22).
 - Bernoulli and harmonic: `bernoulliPowerSeries`, `bernoulliPowerSeries_mul_exp_sub_one`, `bernoulli` and `harmonic` for eqs. (29) and (18).
 - The filter of eq. (13), the logarithm series, Lagrange's theorem and eq. (32) have no counterpart in Mathlib in the form of the book.
 
-The fidelity choice for Lean is formal power series over a field of characteristic $0$, so that the identities need no condition of convergence. The analytic items, eqs. (19), (21), (30) as functions and eq. (32), are stated apart for complex $z$.
+The fidelity choice for Lean is formal power series over a field of characteristic $0$, so that the identities need no condition of convergence. The analytic items, eqs. (19), (21), (30) as functions and eq. (32), are to be stated apart for complex $z$.
 
 ### Notes and history
 
-Abraham de Moivre introduced generating functions to solve linear recurrences (1718, 1722). James Stirling (1730) added the derivative and the integral. Leonhard Euler used them from 1740 on for partitions, and the product of eq. (9) for $p(n)$ is exercise 1.2.9-8. Pierre Simon Laplace gave the method its form in 1812. Augustin Louis Cauchy gave the integral of eq. (32) in 1826, and Joseph Louis Lagrange gave his theorem in 1770. The treatment of series without convergence is by E. T. Bell (1923) and Ivan Niven (1969). The section ends with a saying of H. S. Wilf: a generating function is a clothesline on which one hangs a sequence of numbers for display.
+Abraham de Moivre introduced generating functions to solve linear recurrences, in a paper of 1722. James Stirling (1730) added the derivative and the integral. Leonhard Euler used them for partitions in papers of 1741 and 1750, and the product of eq. (9) for $p(n)$ is exercise 1.2.9-8. Pierre Simon Laplace gave the method its form in 1812. Augustin Louis Cauchy gave the integral of eq. (32) in 1826, and Joseph Louis Lagrange gave his theorem in 1770. The treatment of series without convergence is by E. T. Bell (1923) and Ivan Niven (1969). For a gentle start, the section points to G. Pólya, "On picture writing" (1956), to Chapter 7 of *Concrete Mathematics* and to the book *generatingfunctionology* of H. S. Wilf (second edition, 1994). Its last words are a remark of Wilf (1989), who compares a generating function to a line on which a sequence is put up to be seen. Sums of harmonic numbers that extend eqs. (25) and (26) are in papers of D. A. Zave (1976) and J. Spiess (1990).
 
 The project has no errata of Section 1.2.9 to report.
