@@ -8,6 +8,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 - C1: the draft of Section 1.3, why a machine language: the reasons for an invented machine and an assembly language, and how to study Sections 1.3.1 and 1.3.2.
 - C1: the draft of Section 1.2, the mathematical preliminaries: the plan of Sections 1.2.1 to 1.2.11.3, their dependencies, and how to study them.
+- C1: the draft of Section 1.2.6, binomial coefficients, part two: the inversion method and the polynomial rule, the multinomial and $q$-nomial coefficients, both kinds of Stirling numbers with their identities, the polynomial diagonals and their duality, and the asymptotic forms of eqs. (59) and (60).
 - C1: the draft of Section 1.2.6, binomial coefficients, part one: the definition and the basic operations, Vandermonde's convolution and its relatives, Rothe's convolution with a complete proof, and the model sums of eqs. (27) to (30).
 - C1: the draft of Section 1.2.5, permutations and factorials.
 - C1: the draft of Section 1.2.2, numbers, powers and logarithms.
