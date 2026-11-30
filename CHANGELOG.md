@@ -8,6 +8,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 - C1: the draft of Section 1.3.3, applications to permutations: cycle form and products, Algorithms A and B with Programs A and B and their running times, inverse in place (Algorithms I and J), and the statistics of cycles and fixed points.
 
+### Fixed
+
+- C1 Section 1.3.3: eqs. (7) to (17) now use the frequency letters of Program A with each number on its own relation, the tail time of Program A is $57u$, the product in the example of eq. (19) is $(a\,e\,d\,c\,b)$, the variance for $n = 3$ is $17/36$, and the Programs I and J, the exercise guide and the examples are corrected.
+
 ## v0.0.3 - 2026-12-01
 
 ### Added

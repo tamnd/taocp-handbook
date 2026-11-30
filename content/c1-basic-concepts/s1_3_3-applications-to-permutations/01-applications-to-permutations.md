@@ -9,13 +9,13 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Applications to permutations, cycle products and inverses in place
 
 ### Overview
 
-Section 1.3.3 of TAOCP has two aims. It gives three programs for MIX that are longer than those of Section 1.3.2, and it uses them to teach the structure of a permutation. A permutation can be seen as a rearrangement of objects, and then it falls apart into disjoint cycles. The section writes down this notation, defines the product of two permutations, and builds two algorithms that multiply a list of cycles. Algorithm A works like a person: it scans the input again and again, once for each step of each output cycle. Algorithm B works like a machine: it scans the input once from right to left and keeps the whole current permutation in a table. Then the section shows two ways to replace a permutation of $\{1, \ldots, n\}$ by its inverse inside the same array, Algorithm I (by cycles, with signs as marks) and Algorithm J (by a chain of positive links). The last third of the section analyses the programs. It counts the cycles of a random permutation with the Stirling numbers of the first kind, and it counts the fixed points with derangement numbers and with the principle of inclusion and exclusion.
+Section 1.3.3 of TAOCP has two aims. It gives four programs for MIX that are longer than those of Section 1.3.2, and it uses them to teach the structure of a permutation. A permutation can be seen as a rearrangement of objects, and then it falls apart into disjoint cycles. The section writes down this notation, defines the product of two permutations, and builds two algorithms that multiply a list of cycles. Algorithm A works like a person: it scans the input again and again, once for each step of each output cycle. Algorithm B works like a machine: it scans the input once from right to left and keeps the whole current permutation in a table. Then the section shows two ways to replace a permutation of $\{1, \ldots, n\}$ by its inverse inside the same array, Algorithm I (by cycles, with signs as marks) and Algorithm J (by a chain of positive links). The programs are analysed along the way. The last part of the section turns to random permutations. It counts the cycles of a random permutation with the Stirling numbers of the first kind, and it counts the fixed points with derangement numbers and with the principle of inclusion and exclusion.
 
 The section uses Section 1.2.5 for permutations, Section 1.2.6 for binomial coefficients and for the Stirling numbers, Section 1.2.7 for the harmonic numbers, Section 1.2.10 for the mean and the deviation of a count with a generating function, and Section 1.3.2 for MIX programs with frequency counts. C1 proves every statement of the section on its own, with examples that C1 made and ran, and it fixes the meaning of each count by running the MIX programs of this chapter on a MIX simulator. The listings themselves are not printed here. The reader has them in the book, and the chapter describes the structure of each program and the work of each group of lines.
 
@@ -25,11 +25,11 @@ The section uses Section 1.2.5 for permutations, Section 1.2.6 for binomial coef
 
 **The product of permutations means one after the other, read from left to right.** The text writes $\pi_1\pi_2$ for the permutation that applies $\pi_1$ first. The product of a list of cycles is therefore found by following an object through the cycles from the left. The list does not have to be disjoint. The answer is a permutation, and the work of Algorithms A and B is to write the answer as disjoint cycles.
 
-**Algorithm A tags symbols. Algorithm B keeps a table.** In Algorithm A, each symbol of the input formula that has been used is marked, and the algorithm builds each output cycle by repeated scans of the formula. In Algorithm B, the algorithm reads the formula from the right and keeps, for each name, its image under the part of the formula that it has read. The table needs one exchange for each symbol. A search for the name in a list of names is the cost of this method when the names are not numbers. This is why the two programs differ in time by a large factor.
+**Algorithm A tags symbols. Algorithm B keeps a table.** In Algorithm A, each symbol of the input formula that has been used is marked, and the algorithm builds each output cycle by repeated scans of the formula. In Algorithm B, the algorithm reads the formula from the right and keeps, for each name, its image under the part of the formula that it has read. The table needs one exchange for each symbol, plus a search for the name in a list when the names are not numbers. Algorithm A makes a pass over the whole formula for each name, while Algorithm B reads the formula once. This is why the two programs differ in time by a large factor.
 
 **A MIX analysis is a puzzle about counts.** For each group of lines, name the number of executions. Kirchhoff's first law (flow in equals flow out) links the numbers. The remaining numbers have a meaning in the data, such as the number of cycles in the input. A few counts link in a way that only the structure of the problem shows, and one of them (the sum of the three scan steps) needs a special argument.
 
-**Inverting in place is a rewiring of cycles.** To invert a permutation, point each arrow backwards. When the array may not grow, each cycle is rewired one entry at a time, and the algorithm needs a mark for the entries that it has already treated. Algorithm I marks with a minus sign. Algorithm J puts a minus sign on every entry first, and then it uses chains of positive entries as a stack of links. Algorithm I does a fixed amount of work per entry, and Algorithm J does work that grows like $n \ln n$.
+**Inverting in place is a rewiring of cycles.** To invert a permutation, point each arrow backwards. When the array may not grow, each cycle is rewired one entry at a time, and the algorithm needs a mark for the entries that it has already treated. Algorithm I marks with a minus sign. Algorithm J puts a minus sign on every entry first, and then it uses chains of positive entries as a stack of links. Algorithm I does a fixed amount of work per entry, and Algorithm J does work that grows like $n \ln n$ on average.
 
 **Random permutations: cycles are left-to-right minima, and fixed points have the same statistics for all $n \ge 2$.** If the cycles are written in a fixed canonical order, the parentheses can be dropped without loss, and the cycles become the left-to-right minima of a linear arrangement. This turns the number of cycles into a quantity that Section 1.2.10 has already studied. The number of fixed points is a different problem. The answer is the sum of terms $(z - 1)^j / j!$, whose derivative is the same sum with one term less. This gives the mean $1$ and the variance $1$, for every $n \ge 2$.
 
@@ -181,7 +181,7 @@ A5. Append ")" to the output. If the cycle just written has the form "(START)",
 A6. Stop. The output is the answer. If it is empty, the answer is ().
 ```
 
-*A worked run.* Let the formula be $E = (a\,b\,c)(a\,b)(d\,e)$. After A1 the cells are (with $*$ for a closing copy) `( a b c a* ( a b a* ( d e d*`. Thirteen cells are in use. By the numbering of eq. 1.3.3(19), $X = 1$, $Y = 13$, $M = 3$, $N = 5$. The run is:
+*A worked run.* Let the formula be $\Phi = (a\,b\,c)(a\,b)(d\,e)$. After A1 the cells are (with $*$ for a closing copy) `( a b c a* ( a b a* ( d e d*`. Thirteen cells are in use. By the numbering of eq. 1.3.3(19), $X = 1$, $Y = 13$, $M = 3$, $N = 5$. The run is:
 
 | Step | START | Cells tagged in this step | $v$ at the end of the pass | Output after the step |
 |---|---|---|---|---|
@@ -211,194 +211,198 @@ The passes of A3 and A4 follow $s, \pi(s), \pi^2(s), \ldots$ by fact 2 until $v$
 
 *Cost.* Let $N$ be the number of distinct names. There are $N$ passes in A3 (one for each output element, including the singleton cycles) and $U + 1$ searches in A2, where $U$ is the number of output cycles with the singletons counted. Each pass costs a number of steps that is linear in the number $16X - 1$ of cells. So the work is of the order $N \cdot X$. Program A below makes this exact.
 
-**Program (MIX program for Algorithm A, TAOCP Program 1.3.3A).** The program reads $X$ cards of 16 fields into a table of $16X$ cells, each field one MIX word (a name of up to five characters, a parenthesis or blank) and runs Algorithm A. The last cell of the table holds an equals sign that ends the input. The program writes the answer into an output area and prints it.
+**Program (MIX program for Algorithm A, TAOCP Program 1.3.3A).** The program reads $X$ cards of 16 fields into a table of $16X$ cells, one MIX word for each field. A field holds a name of up to five characters, a parenthesis or blanks. The last cell holds an equals sign that ends the input. The program runs Algorithm A on the first $16X - 1$ cells, removes the cycles of one name, writes the answer into an output area and prints it.
 
 Node: Program 1.3.3A · Lean: not yet stated
 
-*The structure.* The program has five parts. The registers have fixed jobs. Register I3 is the cell pointer. Register I1 is the output pointer. Register X holds the value $v$. Register A holds the word `(` while the program works, and register I2 holds the size of the table. Cell tags are signs: after step A1 an untagged proper cell holds its name as a positive number, and a tagged cell has its sign changed by a store of a value that was loaded with the sign reversed.
+*The structure.* The registers have fixed jobs. Register I3 is the cell pointer. Register I1 is the output pointer. Register X holds the value $v$ (the book calls it CURRENT) as a negative number. Register A holds the word "(" during the main work. The cell count $16X - 1$ is kept in a memory word. Cell tags are signs: after step A1 an untagged name cell holds its name as a positive number, and a tagged cell holds it as a negative number. The comparisons of the pass look only at bytes 1 to 5 of a cell, so a tagged cell still matches its name. The program has five parts.
 
-1. Setup and tagging (step A1). A loop walks over all cells once. For a "(" cell it records the first symbol of the cycle (which follows the parenthesis, with blank cells skipped) in register X, tags the parenthesis, and moves on past the first symbol. For a ")" cell it stores the recorded first symbol in its place (the closing copy). Other cells pass unchanged.
-2. The search of step A2 (the open scan). Register I3 is reset to the start of the table, and the loop reads cells one at a time, looking for a cell that is untagged and not blank. If I3 reaches the end of the table, the program leaves the loop for the output.
+1. Setup and tagging (step A1). A loop walks over all cells once. For a "(" cell it tags the parenthesis, steps to the first symbol of the cycle (blank cells are skipped) and keeps that symbol, tagged, in register X. For a ")" cell it stores the kept symbol in its place (the closing copy). Other cells pass unchanged.
+2. The search of step A2. Register I3 is reset to the first cell, and the loop reads cells one at a time, looking for a cell that is untagged and not blank. If I3 reaches the end of the table, the program leaves the loop for the output.
 3. The start of an output cycle. The program writes "(" and the first name, saves the name as START, and tags the cell. It then reads the symbol after it into register X. The pass continues from that point. This part runs once for each output cycle.
-4. The pass (steps A3 and A4). A loop compares register X with the name in the current cell. A match tags the cell and loads the next cell into X, and the loop goes on two cells further. A mismatch moves on one cell. At the end of the table, X holds the new element. If X differs from START, the program writes it to the output, resets I3 to the start of the table, and starts a new pass.
-5. The closing (step A5). The program writes ")" and checks the words in the output. If the cycle is a singleton, it moves I1 back three places. Then control goes back to the search.
+4. The pass (steps A3 and A4). A loop compares register X with the name in the current cell. A match tags the cell and loads the next cell into X, and the loop goes on two cells further. A mismatch moves on one cell. At the end of the table, X holds the new element. If X differs from START, the program writes it to the output, resets I3 to the first cell, and starts a new pass.
+5. The closing (step A5). The program writes ")" and compares the word three places back in the output with "(". If they are equal, the cycle has one name, and the program moves I1 back three places. Then control goes back to the search.
 
-After the end of the search, a short tail code writes `()` if the output is empty, pads the output area with blanks and halts. The tail costs a fixed time of $52u$ (it contains a block move of 22 words, which takes $1 + 2 \cdot 22 = 45u$), plus $5u$ more when the answer is the identity. The formula (18) below leaves this tail out, as the book does for input and output.
+After the end of the search, a short tail writes `()` if the output is empty, pads the output area with blanks, prints it and halts. When the answer fits on one printed line, the tail takes $57u$ before the halt, and $45u$ of this is a block move of 22 words ($1 + 2 \cdot 22 = 45$). Each further printed line adds $5u$, and an empty answer adds $5u$ for the move of `()`. The time formulas below leave this tail out, as they leave out input and output.
 
-*The groups of lines.* Group the instructions into 13 groups, each with a single frequency. Write $f_1, \ldots, f_{13}$ for the numbers of times that the groups run, and write the time of one execution of a group in $u$. A group is a set of consecutive instructions that always run the same number of times. The table gives each group, the part of the algorithm that it implements, and its time.
+*The frequencies.* The book names the number of runs of each part of the program by a letter, and C1 uses the same letters. The table gives each letter, the work of one run and its time in $u$. The times use the standard MIX values: a load, a store or a comparison takes $2u$, a MOVE of $m$ words takes $(1 + 2m)u$, and the other instructions here take $1u$.
 
-| Group | Work | Time per run | Frequency |
-|---|---|---|---|
-| fixed | setup before the tagging loop and the instructions before the search | 7 | 1 |
-| $f_1$ | one iteration of the tagging loop (one cell, or a "(" together with the symbol after it) | 12 | $f_1$ |
-| $f_2$ | the extra work of one cycle in the tagging loop: reading the first symbol at its "(" and storing the closing copy at its ")" | 8 | $f_2$ |
-| $f_3$ | reset of I3 before a search | 1 | $f_3$ |
-| $f_4$ | one read of a cell in the search | 3 | $f_4$ |
-| $f_5$ | one cell passed in the search | 4 | $f_5$ |
-| $f_6$ | the start of an output cycle | 8 | $f_6$ |
-| $f_7$ | the tag of a matched cell and the load of the next symbol | 6 | $f_7$ |
-| $f_8$ | writing a new element and resetting I3 | 4 | $f_8$ |
-| $f_9$ | the comparison of X with a cell | 3 | $f_9$ |
-| $f_{10}$ | one step of the pass (counter, comparison with the table size) | 4 | $f_{10}$ |
-| $f_{11}$ | the end of a pass (comparison with START) | 3 | $f_{11}$ |
-| $f_{12}$ | the close of a cycle (write ")", test for a singleton) | 6 | $f_{12}$ |
-| $f_{13}$ | the removal of a singleton | 2 | $f_{13}$ |
+| Letter | Work of one run | Time |
+|---|---|---|
+| (once) | finish the cell count and store it, reset I3 before A1, load "(" into rA, point I1 at the output area | 7 |
+| $A$ | A1: read a cell with its sign reversed and test it for "(" | 5 |
+| $B$ | A1 at a "(": tag it, step to the next cell, load that symbol with its sign reversed into rX, test it for blank | 6 |
+| $C$ | A1: test the cell for ")", step I3, test for the end of the table | 7 |
+| $D$ | A1 at a ")": store the tagged first symbol in its place | 2 |
+| $E$ | A2: reset I3 to the first cell | 1 |
+| $F$ | A2: read a cell with its sign reversed and test for an untagged name | 3 |
+| $G$ | A2: step I3, test for the end of the table | 4 |
+| $H$ | open an output cycle: write "(" and the name, save START | 8 |
+| $J$ | tag a cell, step I3, load the next symbol into rX as a negative magnitude, test it for blank | 6 |
+| $K$ | A3: compare the magnitudes of rX and the cell, branch on a match | 3 |
+| $L$ | A3: step I3, test for the end of the table | 4 |
+| $P$ | end of a pass: compare rX with START | 3 |
+| $Q$ | write the new element, step I1, reset I3 | 4 |
+| $R$ | close a cycle: write ")" and test for a cycle of one name | 6 |
+| $S$ | remove a cycle of one name from the output | 2 |
 
-The time of the instructions has the standard MIX values (load and store and compare 2u, other instructions 1u, a MOVE of $m$ words $1 + 2m$u). Adding gives the formula
+The jump after the blank test of $B$ and the jump that skips a blank cell after a match run only when blank cells stand inside the formula. As in the book, the analysis assumes that the blank cells are all at the right end, after the last ")".
 
-$$T = 7 + 12 f_1 + 8 f_2 + f_3 + 3 f_4 + 4 f_5 + 8 f_6 + 6 f_7 + 4 f_8 + 3 f_9 + 4 f_{10} + 3 f_{11} + 6 f_{12} + 2 f_{13}, \tag{7}$$
+*Correctness.* Each part does one step of Algorithm A on the table. The one point that needs care is the sign. The search of part 2 sees a cell as untagged when the cell is positive, and the tagging of A1 makes every "(" and every closing copy negative, so the search finds only name cells. The pass of part 4 ignores the sign, as the step A3 of the algorithm requires. By the correctness of Algorithm A, the output is the cycle form of the product. $\square$
 
-and the time of the whole run (tail left out) is $T$ in units of $u$. (The setup constant 7 is the time of the five instructions that start the run: 1u, 2u, 1u, 2u and 1u.)
+**Analysis (the time of Program A by its frequencies, TAOCP eq. 1.3.3(7)).** Leaving out input, output and the tail, Program A runs for
+
+$$(7 + 5A + 6B + 7C + 2D + E + 3F + 4G + 8H + 6J + 3K + 4L + 3P + 4Q + 6R + 2S)u.$$
 
 Node: 1.3.3-(7) · Lean: not yet stated
 
-*Explanation.* Formula (7) is a weighted sum of 13 unknown counts. To use it, the counts must be tied to the data of the problem: the number of cards, the number of cycles in the input, and so on. Equations (8) to (17) do this tie. They use two tools. Kirchhoff's first law says that the number of times that control enters a group equals the number of times that control leaves it. The other tool is a direct reading of what the program does: a line that runs once for each "(" has a frequency equal to the number of cycles in the input.
+*Explanation.* Formula (7) is a weighted sum of 15 unknown counts. To use it, the counts must be tied to the data: the number of cards, the number of cycles in the input, and so on. Equations (8) to (17) make this tie with two tools. Kirchhoff's first law says that the number of times that control enters a part equals the number of times that control leaves it. The other tool is a direct reading of what a part does: a part that runs once for each "(" has a frequency equal to the number of cycles in the input. The constant 7 is the time of the five instructions that run once: $1u$, $2u$, $1u$, $2u$ and $1u$.
 
-*Example.* The program was run on $E = (a\,b\,c)(a\,b)(d\,e)$ (13 fields, so $X = 1$, and the table has $16X - 1 = 15$ cells after the last card is padded with blanks, and one more cell with "="). The measured frequencies are
+*Example.* C1 ran the program on the formula $\Phi = (a\,b\,c)(a\,b)(d\,e)$ (13 fields on one card, so $X = 1$, and the table has $16X - 1 = 15$ cells, the last two blank, and one more cell with "="). The measured frequencies are
 
-| $f_1$ | $f_2$ | $f_3$ | $f_4$ | $f_5$ | $f_6$ | $f_7$ | $f_8$ | $f_9$ | $f_{10}$ | $f_{11}$ | $f_{12}$ | $f_{13}$ |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 12 | 3 | 4 | 31 | 28 | 3 | 7 | 2 | 52 | 55 | 5 | 3 | 1 |
+| $A$ | $B$ | $C$ | $D$ | $E$ | $F$ | $G$ | $H$ | $J$ | $K$ | $L$ | $P$ | $Q$ | $R$ | $S$ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 12 | 3 | 12 | 3 | 4 | 31 | 28 | 3 | 7 | 52 | 55 | 5 | 2 | 3 | 1 |
 
-and (7) gives $7 + 144 + 24 + 4 + 93 + 112 + 24 + 42 + 8 + 156 + 220 + 15 + 18 + 2 = 869$. The run on the simulator took $921u$, and $921 - 869 = 52$, which is the tail. The output was `(BC)(DE)` (the names are upper case letters on the cards).
+and (7) gives $7 + 60 + 18 + 84 + 6 + 4 + 93 + 112 + 24 + 42 + 156 + 220 + 15 + 8 + 18 + 2 = 869$. The run on the simulator took $869u$ before the tail and $926u$ before the halt, and $926 - 869 = 57$ is the tail. The output was `(BC)(DE)` (the names are upper case letters on the cards).
 
-*Proof of the counts.* Each count is given by a statement in the list of eqs. (8) to (17). The sum of the weights in (7) applied to the example needs no proof beyond the addition above. $\square$
+*Proof.* Each letter in the table counts the runs of a group of instructions that always run together, so the time of the group is its frequency times the time of one run. The sum of the 16 rows of the table is (7). $\square$
 
-**Equation (8), the relations by Kirchhoff's law.** The frequencies satisfy
+**Analysis (the relations of Kirchhoff's law, TAOCP eq. 1.3.3(8)).** The frequencies of Program A satisfy
 
-$$f_3 = f_6 + 1,\quad f_4 = f_5 + f_6,\quad f_9 = f_{10} - f_6,\quad f_{11} = f_8 + f_{12},\quad f_{12} = f_6.$$
+$$A = C, \qquad E = R + 1, \qquad F = R + G, \qquad H = R, \qquad K = L - R, \qquad Q = P - R.$$
 
 Node: 1.3.3-(8) · Lean: not yet stated
 
-*Explanation.* Each relation says that the flow into a group equals the flow out of it. The search group is entered once at the start and once after every closed cycle. A search read ends either by passing the cell (group $f_5$) or by finding a start (group $f_6$). A pass step is entered either from a match (group $f_7$) or from a failed comparison, and so on. The last relation says that every cycle that starts is closed once.
+*Explanation.* Each relation balances the flow of control into a part of the program against the flow out of it. The six relations remove six of the fifteen unknowns of (7).
 
-*Example.* In the run, $f_3 = 4 = 3 + 1$, $f_4 = 31 = 28 + 3$, $f_9 = 52 = 55 - 3$, $f_{11} = 5 = 2 + 3$ and $f_{12} = 3 = f_6$.
+*Example.* In the run on $\Phi$: $A = 12 = C$, $E = 4 = 3 + 1$, $F = 31 = 3 + 28$, $H = 3 = R$, $K = 52 = 55 - 3$ and $Q = 2 = 5 - 3$.
 
-*Proof.* A cycle ends in the closing group, so the closing group runs once for each started cycle: $f_{12} = f_6$. The search starts once after the tagging loop and once after each closing, so $f_3 = 1 + f_{12} = f_6 + 1$. Each read of the search either passes the cell (group $f_5$) or finds a start (group $f_6$), so $f_4 = f_5 + f_6$. The step group $f_{10}$ is entered after each failed comparison, which is $f_9 - (f_7 - f_6)$ times, because $f_7 - f_6$ comparisons end in a match, and it is entered after each tag, which is $f_7$ times. So $f_{10} = f_9 - f_7 + f_6 + f_7 = f_9 + f_6$. A pass ends in group $f_{11}$, and then the program writes a new element (group $f_8$) or closes the cycle (group $f_{12}$), so $f_{11} = f_8 + f_{12}$. $\square$
+*Proof.* The loop of A1 enters part $A$ at its head and leaves through part $C$ at its end, with no other exit, so $A = C$. The search is entered once after A1 and once after each closing, so $E = 1 + R$. Each read $F$ of the search either finds an untagged name, which opens a cycle ($H$ times), or passes on to the step $G$. So $F = H + G$. A cycle that opens is closed once, and only an open cycle is closed, so $H = R$, and then $F = R + G$. The step $L$ of the pass is entered after each failed comparison, that is $K - (J - H)$ times (each match leads to $J$, and $J - H$ of the runs of $J$ come from a match, since $H$ of them come from the start of a cycle), and after each run of $J$. So $L = K - J + H + J = K + H$, which is $K = L - R$. A pass ends in $P$ and goes on either to $Q$ (a new element) or to $R$ (the closing), so $P = Q + R$. $\square$
 
-**Equation (9), the size of the table.** The tagging loop passes over every cell of the table exactly once, so
+**Analysis (the number of cells, TAOCP eq. 1.3.3(9)).** The loop of A1 steps over every cell of the table once, so
 
-$$f_1 + f_2 = 16X - 1.$$
+$$B + C = 16X - 1.$$
 
 Node: 1.3.3-(9) · Lean: not yet stated
 
-*Explanation.* Each iteration of the loop (group $f_1$) moves the cell pointer by one. The handling of a "(" moves it by one more, and this happens once for each cycle. The table has $16X - 1$ cells before the final equals sign.
+*Explanation.* Each run of $C$ moves the cell pointer by one. A "(" moves it by one more in $B$, to step over the first symbol of the cycle. The table has $16X - 1$ cells before the final equals sign.
 
-*Example.* $12 + 3 = 15 = 16 \cdot 1 - 1$.
+*Example.* $3 + 12 = 15 = 16 \cdot 1 - 1$.
 
-*Proof.* In the tagging loop, the pointer I3 starts at $0$ and the loop stops when it reaches the table size $16X - 1$. Each iteration (group $f_1$) adds one to the pointer. The handler of a "(" adds one more, to move past the first symbol of the cycle, and it runs once for each cycle, which is $f_2$ times in all (the store of the closing copy at the ")" does not move the pointer). So the pointer moves $f_1 + f_2$ cells, and it moves exactly $16X - 1$ cells. $\square$
+*Proof.* In the loop of A1, the pointer I3 starts at $0$, and the loop stops when the pointer reaches the cell count $16X - 1$. The pointer grows only in $B$ and in $C$, by one each time, and $C$ compares it with the count after each step. Part $B$ never moves the pointer past the end, because the first symbol of a cycle lies before its ")". So the pointer moves $B + C$ cells in all, and this number is $16X - 1$. $\square$
 
-**Equation (10), the number of "(" cells.** $f_2 = M$, the number of cycles in the input.
+**Analysis (the number of "(" cells, TAOCP eq. 1.3.3(10)).** $B$ is the number of "(" cells, which is $M$, the number of cycles of the input.
 
 Node: 1.3.3-(10) · Lean: not yet stated
 
-*Explanation.* Group $f_2$ runs once for each opening parenthesis, and the number of opening parentheses is the number of cycles of the input.
+*Explanation.* Part $B$ runs once for each opening parenthesis that the loop of A1 meets, and each cycle of the input has one opening parenthesis.
 
-*Example.* The formula $E$ has $M = 3$ cycles, and $f_2 = 3$.
+*Example.* The formula $\Phi$ has $M = 3$ cycles, and $B = 3$.
 
-*Proof.* The test that selects group $f_2$ is true for exactly the cells that hold "(". Every cycle of the input has one such cell, and no other cell has the word "(". $\square$
+*Proof.* The test before $B$ is true for exactly the cells that hold "(". The loop of A1 meets every "(" cell, because $B$ steps over the cell after a "(", and that cell is a name. Every cycle of the input has one such cell, and no other cell has the word "(". $\square$
 
-**Equation (11), the number of iterations of the tagging loop.** The tagging loop makes $f_1 = 16X - 1 - M$ iterations.
+**Analysis (the number of ")" cells, TAOCP eq. 1.3.3(11)).** $D$ is the number of ")" cells, which is also $M$.
 
 Node: 1.3.3-(11) · Lean: not yet stated
 
-*Explanation.* Each cycle ends with one ")". An iteration that meets a "(" also consumes the first symbol of the cycle, so the number of iterations is smaller than the number of cells by $M$.
+*Explanation.* Part $D$ stores a closing copy in place of a ")", once for each cycle of the input.
 
-*Example.* $f_1 = 15 - 3 = 12$.
+*Example.* $D = 3 = M$ in the run on $\Phi$.
 
-*Proof.* By eq. (9), $f_1 = 16X - 1 - f_2$, and by eq. (10), $f_2 = M$. Each cycle has exactly one ")", so the closing copies number $M$ as well. $\square$
+*Proof.* The test before $D$ is true for exactly the cells that hold ")". The loop of A1 meets every such cell, and each cycle of the input ends with one ")". $\square$
 
-**Equation (12), the number of letters.** The number $L$ of proper cells (the names) is $Y - 2M$.
+**Analysis (the two counts of parentheses are equal, TAOCP eq. 1.3.3(12)).** $B = D$.
 
 Node: 1.3.3-(12) · Lean: not yet stated
 
-*Explanation.* The quantity $Y$ counts the nonblank fields of the input, the parentheses included. Each cycle has two parentheses and no other non-name field.
+*Explanation.* This relation does not follow from Kirchhoff's law, which sees only the flow of control. It comes from the data: each cycle has one "(" and one ")".
 
-*Example.* $Y = 13$ and $M = 3$, so $L = 13 - 6 = 7$. Indeed the formula $E$ has seven names ($a, b, c, a, b, d, e$).
+*Example.* $B = 3 = D$ in the run on $\Phi$.
 
-*Proof.* The nonblank fields are the names, the "(" fields and the ")" fields. There are $M$ of each kind of parenthesis (eqs. (10) and (11)), so the names number $Y - 2M$. The equals sign at the end is not a field of the input, and it is not counted. $\square$
+*Proof.* Both sides equal $M$ by eqs. (10) and (11). $\square$
 
-**Equation (13), the number of tags.** $f_7 = Y - 2M$.
+**Analysis (the number of output cycles, TAOCP eq. 1.3.3(13)).** $H = U$, the number of cycles of the output, with the cycles of one name counted.
 
 Node: 1.3.3-(13) · Lean: not yet stated
 
-*Explanation.* Group $f_7$ tags one cell each time. By the correctness proof of Algorithm A, every proper cell is tagged exactly once, and no other cell is tagged by this group.
+*Explanation.* Part $H$ opens one output cycle each time it runs. By eq. (8), $R = H$, so the closing part runs $U$ times as well.
 
-*Example.* $f_7 = 7$ in the run.
+*Example.* $H = 3$, and the product of $\Phi$ has the three cycles $(a)(b\,c)(d\,e)$.
 
-*Proof.* Every proper cell lies on the path of exactly one name (fact 3 of the correctness proof) and is tagged when this path is followed, once. A cell that is a closing copy is never tagged by the pass (fact 1). So the number of tags is the number of proper cells, $Y - 2M$. $\square$
+*Proof.* The algorithm writes one cycle for each orbit of the product, the fixed names included, before it removes the cycles of one name. There are $U$ orbits, and each one is opened once. $\square$
 
-**Equation (14), the number of cycle starts.** $f_6 = U$, where $U$ is the number of cycles in the output (the singletons are counted).
+**Analysis (the number of tags in the passes, TAOCP eq. 1.3.3(14)).** $J = Y - 2M$, the number of name cells of the input.
 
 Node: 1.3.3-(14) · Lean: not yet stated
 
-*Explanation.* Each output cycle starts once, and the closing group runs once for each of them.
+*Explanation.* The quantity $Y$ counts the nonblank fields of the input, the parentheses included. Each cycle has two parentheses, so the name cells number $Y - 2M$. Part $J$ tags one name cell each time it runs.
 
-*Example.* $f_6 = 3$ and the cycles of the product $(a)(b\,c)(d\,e)$ number $3$.
+*Example.* $Y = 13$ and $M = 3$, so $J = 13 - 6 = 7$. Indeed $\Phi$ has seven name cells ($a, b, c, a, b, d, e$), and the run had $J = 7$.
 
-*Proof.* Group $f_6$ runs once at each start of an output cycle. The algorithm writes one cycle for each orbit of the product (the fixed points included), and there are $U$ orbits. $\square$
+*Proof.* The nonblank cells are the name cells and the $M + M$ parentheses (eqs. (10) and (11)), so there are $Y - 2M$ name cells. Part $J$ runs once at the start of each output cycle, to tag the first name, and once after each match of the pass. Every name cell lies on the path of exactly one name (fact 3 of the correctness proof of Algorithm A), and it is tagged once, when the pass of that name meets it. A closing copy is never matched (fact 1), and a "(" never equals a name. So $J$ is the number of name cells. $\square$
 
-**Equation (15), the number of passes.** $f_{11} = N$ and $f_8 = N - U$, where $N$ is the number of distinct names.
+**Analysis (the number of distinct names, TAOCP eq. 1.3.3(15)).** $P = H + Q = N$, the number of distinct names of the input.
 
 Node: 1.3.3-(15) · Lean: not yet stated
 
-*Explanation.* Each name of the input is written to the output once, as a start (in group $f_6$) or as a later element (in group $f_8$). Each pass ends in group $f_{11}$ with one new element or with the closing of a cycle. The number of passes is the number of names.
+*Explanation.* Each name is written to the output once, either as the first name of a cycle (in $H$) or as a later element (in $Q$). A pass ends in $P$ after each of these writes.
 
-*Example.* $f_{11} = 5 = N$ and $f_8 = 2 = 5 - 3$.
+*Example.* $P = 5 = 3 + 2 = N$.
 
-*Proof.* The names of the input are the elements moved or fixed by the formula. Each is in exactly one orbit, so each is written once in the output (the singletons included, before they are deleted). The $U$ starts write $U$ names, and the group $f_8$ writes the others, so $f_8 = N - U$. A pass ends after each of the $N$ writes: the pass that follows the write of an element ends with the next element. By (8), $f_{11} = f_8 + f_{12} = N - U + U = N$. $\square$
+*Proof.* Each name of the input lies in exactly one orbit of the product, so it is written once, the fixed names included. The $H$ starts write $H$ names and $Q$ writes the others, so $H + Q = N$. By eq. (8), $Q = P - R$ and $R = H$, so $P = H + Q = N$. $\square$
 
-**Equation (16), the singletons.** $f_{13} = V$, the number of singleton cycles of the output.
+**Analysis (the cycles of one name, TAOCP eq. 1.3.3(16)).** $S = V$, the number of cycles of one name in the output.
 
 Node: 1.3.3-(16) · Lean: not yet stated
 
-*Explanation.* The removal group runs once for each cycle of one element.
+*Explanation.* Part $S$ removes each cycle of one name from the output, once.
 
-*Example.* $V = 1$ for $E$ ($a$ is fixed).
+*Example.* $S = 1 = V$ for $\Phi$, because $a$ is fixed.
 
-*Proof.* The test of group $f_{12}$ compares the word three places before the output pointer with "(". It is true exactly when the cycle just closed has one element. The test runs once per closed cycle and is true for the $V$ singletons. $\square$
+*Proof.* The test before $S$ compares the word three places before the output pointer with "(". After a ")" is written, this word is "(" exactly when the cycle just closed has one name. The test runs once for each closed cycle, and it is true for the $V$ cycles of one name. $\square$
 
-**Equation (17), the total number of pointer steps.** The scan pointer moves $(N + 1)(16X - 1)$ cells in total:
+**Analysis (the total number of steps of the pointer, TAOCP eq. 1.3.3(17)).** The cell pointer moves $(B + C)(P + 1)$ cells in the search and the passes:
 
-$$f_5 + f_7 + f_{10} = (N + 1)(16X - 1).$$
+$$G + J + L = (B + C)(P + 1).$$
 
 Node: 1.3.3-(17) · Lean: not yet stated
 
-*Explanation.* The three groups $f_5$, $f_7$ and $f_{10}$ are the only places where the cell pointer I3 increases. Each run of a group adds one to the pointer. A match runs two of the groups, $f_7$ and $f_{10}$, and so it skips two cells. Kirchhoff's law cannot give this relation, because it does not see where the pointer is. The reasoning uses the meaning of the pointer.
+*Explanation.* After A1, the three parts $G$, $J$ and $L$ are the only places where the pointer I3 grows. Each run of a part adds one to the pointer. Kirchhoff's law cannot give this relation, because it does not see where the pointer is, and the proof uses the meaning of the pointer. By eqs. (9) and (15), the right side is $(16X - 1)(N + 1)$.
 
-*Example.* $28 + 7 + 55 = 90 = 6 \cdot 15$.
+*Example.* $28 + 7 + 55 = 90 = 15 \cdot 6$.
 
-*Proof.* Each time that the pointer is reset to zero, it later travels to the table size $16X - 1$ without another reset: the loops of the search and the pass compare it with the size after each step, and neither loop leaves before the size is reached, except through a match (the program goes to the start of a cycle and then continues the same travel) or at the final search (which stops at the size). A match moves the pointer by two (once in group $f_7$ and once in group $f_{10}$), and the match cell and the cell after it are both inside the table because the last cell of every cycle is a closing copy, which never starts a match (fact 1 above), so the pointer never moves beyond the size. A reset happens at the start of every search ($f_3 = U + 1$ times) and at the start of every later pass ($f_8 = N - U$ times). The total number of resets is $N + 1$. Each reset is followed by exactly $16X - 1$ unit steps of the pointer, so the total number of steps is $(N + 1)(16X - 1)$. $\square$
+*Proof.* The pointer is reset to the first cell in $E$ (at each search) and in $Q$ (at each new pass). After a reset, the pointer travels to the cell count $B + C$ before the next reset. The search and the pass compare it with the count after each step, and neither loop leaves early, except at a match. A search that finds a name goes on as a pass from the same place, and a match in a pass moves the pointer twice (once in $J$ and once in $L$). A match never moves the pointer past the end, because the last cell of each cycle is a closing copy, which a pass never matches (fact 1 of the correctness proof of Algorithm A). So each reset is followed by exactly $B + C$ unit steps. The number of resets is $E + Q = (R + 1) + (P - R) = P + 1$ by eq. (8). $\square$
 
-**Equation (18), the running time of Program A.** With the data quantities of eq. (19), the time of Program A, exclusive of input and output, is
+**Analysis (the running time of Program A, TAOCP eq. 1.3.3(18)).** With the data quantities of eq. (19), the time of Program A, exclusive of input and output, is
 
 $$\bigl(112NX + 304X - 2M - Y + 11U + 2V - 11\bigr)u.$$
 
 Node: 1.3.3-(18) · Lean: not yet stated
 
-*Explanation.* The formula is linear in $X$, $M$, $Y$, $U$, $V$ and has one term in the product $NX$. This term dominates when the number of names and the number of cards both grow: the program does a full pass over the table for each of the $N$ names, and the table has $16X$ cells. Doubling the number of cards doubles the cost per name.
+*Explanation.* The formula is linear in $X$, $M$, $Y$, $U$ and $V$, and it has one term in the product $NX$. This term dominates when the number of names and the number of cards both grow: the program makes a full pass over the table for each of the $N$ names, and the table has $16X - 1$ cells.
 
-*Example.* For $E$: $X = 1$, $N = 5$, $M = 3$, $Y = 13$, $U = 3$, $V = 1$. The formula gives $112 \cdot 5 + 304 - 6 - 13 + 33 + 2 - 11 = 869$, and the simulator measured $921 - 52 = 869$.
+*Example.* For $\Phi$: $X = 1$, $N = 5$, $M = 3$, $Y = 13$, $U = 3$, $V = 1$. The formula gives $560 + 304 - 6 - 13 + 33 + 2 - 11 = 869$, the measured time. C1 also checked the formula against the simulator on 150 random formulas with up to 4 cards, with no difference.
 
-*Proof.* Replace $f_4$ by $f_5 + f_6$ and $f_9$ by $f_{10} - f_6$ (eq. 8), and use eqs. (10), (11), (13), (14), (15) and (16) for the other counts. Then (7) becomes
+*Proof.* Eqs. (8) to (16) give $A = C = 16X - 1 - M$, $B = D = M$, $H = R = U$, $E = U + 1$, $F = U + G$, $K = L - U$, $P = N$, $Q = N - U$, $S = V$ and $J = Y - 2M$. Put them into (7):
 
-$$T = 7 + 12(16X - 1 - M) + 8M + (U + 1) + 3(f_5 + U) + 4f_5 + 8U + 6(Y - 2M) + 4(N - U) + 3(f_{10} - U) + 4f_{10} + 3N + 6U + 2V.$$
+$$7 + 12(16X - 1 - M) + 8M + (U + 1) + 3(U + G) + 4G + 8U + 6J + 3(L - U) + 4L + 3N + 4(N - U) + 6U + 2V.$$
 
-Collect the terms: $T = 8 + 12(16X - 1) - 4M + 11U + 2V + 7N + 7(f_5 + f_{10}) + 6(Y - 2M)$. By (17) and (13), $f_5 + f_{10} = (N + 1)(16X - 1) - (Y - 2M)$. Hence
+The terms in $U$ are $U + 3U + 8U - 3U - 4U + 6U = 11U$. So the time is $8 + 12(16X - 1) - 4M + 11U + 2V + 7N + 7(G + L) + 6J$. By eq. (17), $G + L = (16X - 1)(N + 1) - J$, so $7(G + L) + 6J = 7(16X - 1)(N + 1) - J$, and $-J = -Y + 2M$. The time becomes
 
-$$T = 8 + 19(16X - 1) + 7N(16X - 1) + 7N - 4M + 11U + 2V - (Y - 2M).$$
+$$8 + 12(16X - 1) + 7(16X - 1)(N + 1) + 7N - 2M - Y + 11U + 2V.$$
 
-Now $7N(16X - 1) + 7N = 112NX$, and $8 + 19(16X - 1) = 304X - 11$. So $T = 112NX + 304X - 11 - 2M - Y + 11U + 2V$. $\square$
+Now $7(16X - 1)(N + 1) + 7N = 112NX + 112X - 7$ and $8 + 12(16X - 1) = 192X - 4$. The sum is $112NX + 304X - 11 - 2M - Y + 11U + 2V$. $\square$
 
-**Definition (the data quantities, TAOCP eq. 1.3.3(19)).** For an input formula, $X$ is the number of cards, $Y$ is the number of nonblank fields (the final equals sign is not counted), $M$ is the number of cycles of the input, $N$ is the number of distinct names, $U$ is the number of cycles of the output with the singletons counted, and $V$ is the number of singleton cycles of the output.
+**Definition (the data quantities, TAOCP eq. 1.3.3(19)).** For an input formula, $X$ is the number of cards, $Y$ is the number of nonblank fields (the final equals sign is not counted), $M$ is the number of cycles of the input, $N$ is the number of distinct names, $U$ is the number of cycles of the output with the cycles of one name counted, and $V$ is the number of cycles of one name in the output.
 
 Node: 1.3.3-(19) · Lean: not yet stated
 
 *Explanation.* These six numbers carry all the dependence of the running time on the data. The first four describe the input, and the last two describe the answer. The numbers $U$ and $V$ are known only after the work. A bound on the time uses the facts $U \le N$ and $V \le U$.
 
-*Example.* Take the formula $(a\,b)(b\,c)(c\,d)(d\,e)$. It has 16 nonblank fields and with the final equals sign needs 17 fields, so $X = 2$, $Y = 16$, $M = 4$ and $N = 5$. The product is the single cycle $(a\,b\,c\,d\,e)$, so $U = 1$ and $V = 0$. Eq. (18) gives $1120 + 608 - 8 - 16 + 11 + 0 - 11 = 1704$. The simulator gives $1756 - 52 = 1704$.
+*Example.* Take the formula $(a\,b)(b\,c)(c\,d)(d\,e)$. It has 16 nonblank fields, and with the final equals sign it needs 17 fields, so $X = 2$, $Y = 16$, $M = 4$ and $N = 5$. Follow $a$: the first factor sends it to $b$, the second sends $b$ to $c$, the third sends $c$ to $d$, and the fourth sends $d$ to $e$. In the same way $e \mapsto d$, $d \mapsto c$, $c \mapsto b$ and $b \mapsto a$. The product is the single cycle $(a\,e\,d\,c\,b)$, so $U = 1$ and $V = 0$. Eq. (18) gives $1120 + 608 - 8 - 16 + 11 + 0 - 11 = 1704$. The simulator measured $1704u$ before the tail and printed `(AEDCB)`.
 
-*Proof.* The definition is a list of names for counts. The consistency of the example is checked by the run. The bounds $U \le N$ and $V \le U$ hold because the orbits of the product partition the $N$ names and each singleton is an orbit. $\square$
+*Proof.* The definition is a list of names for counts. The bounds $U \le N$ and $V \le U$ hold because the orbits of the product partition the $N$ names and each cycle of one name is an orbit. $\square$
 
 **Algorithm (multiplication of permutations in cycle form with a table, TAOCP Algorithm 1.3.3B).** Input and output are those of Algorithm A. The algorithm reads the formula once from right to left. It keeps a list of the names that it has met, and for each name $j$ in the list a table entry $T[j]$. After the algorithm has read a suffix of the formula, $T[j]$ is the image of the name $j$ under the product of that suffix. A register $Z$ carries a value from one symbol to the next inside a cycle. When the whole formula has been read, $T$ is the product, and the algorithm writes its cycles.
 
@@ -424,7 +428,7 @@ B6. For m = s, s-1, ..., 1: if m is unmarked and T[m] != m, write a cycle
     each, until the start returns. Write "(" before and ")" after.
 ```
 
-*A worked run.* The formula is $E = (a\,b\,c)(a\,b)(d\,e)$ again. The algorithm reads from the right. The list $L$ grows as $e, d, b, a, c$ (so the names have the numbers $e = 1$, $d = 2$, $b = 3$, $a = 4$, $c = 5$). The rows show $T[1..5]$ (a `0` is a hole, and a blank is a name not yet in the list) and $Z$ after each symbol.
+*A worked run.* The formula is $\Phi = (a\,b\,c)(a\,b)(d\,e)$ again. The algorithm reads from the right. The list $L$ grows as $e, d, b, a, c$ (so the names have the numbers $e = 1$, $d = 2$, $b = 3$, $a = 4$, $c = 5$). The rows show $T[1..5]$ (a `0` is a hole, and a blank is a name not yet in the list) and $Z$ after each symbol.
 
 | Symbol read | $Z$ after | $T$ after |
 |---|---|---|
@@ -442,7 +446,7 @@ B6. For m = s, s-1, ..., 1: if m is unmarked and T[m] != m, write a cycle
 | $a$ | 3 | 2, 1, 5, 4, 0 |
 | `(` | 3 | 2, 1, 5, 4, 3 |
 
-Let me check the row of the last cycle $(a\,b\,c)$. After `)`, the register is $Z = 0$. The name $c$ has number $5$. It is new, so $T[5] = 5$. The swap gives $Z = 5$ and $T[5] = 0$, and the hole is $5$. The name $b$ has number $3$ with $T[3] = 4$ (before this row, $T[3]$ held the image of $b$ under the suffix $(a\,b)(d\,e)$, which is $a$, number $4$). The swap puts $Z = 5$ into $T[3]$ and takes $4$ into $Z$. The name $a$ (number $4$) has $T[4] = 3$ before the swap (under the suffix, $a \mapsto b$, number $3$), and the swap puts $4$ into $T[4]$ and takes $3$ into $Z$. At `(`, $T[5] \leftarrow 3$. The final table is $T = [2, 1, 5, 4, 3]$. Its cycles, by the list $e, d, b, a, c$, are: $1 \leftrightarrow 2$ (that is $e \leftrightarrow d$), $3 \to 5 \to 3$ (that is $b \to c \to b$), and $4$ is fixed ($a$). The product is $(b\,c)(d\,e)$, the same as the answer of Algorithm A. The output step starts from $m = 5$ (the name $c$) and writes $(c\,b)$, skips $m = 4$ (fixed) and $m = 3$ (marked), starts at $m = 2$ and writes $(d\,e)$, and skips $m = 1$. The written form is $(c\,b)(d\,e)$.
+Check the rows of the last cycle $(a\,b\,c)$. After `)`, the register is $Z = 0$. The name $c$ has number $5$. It is new, so $T[5] = 5$. The swap gives $Z = 5$ and $T[5] = 0$, and the hole is $5$. The name $b$ has number $3$ with $T[3] = 4$ (before this row, $T[3]$ held the image of $b$ under the suffix $(a\,b)(d\,e)$, which is $a$, number $4$). The swap puts $Z = 5$ into $T[3]$ and takes $4$ into $Z$. The name $a$ (number $4$) has $T[4] = 3$ before the swap (under the suffix, $a \mapsto b$, number $3$), and the swap puts $4$ into $T[4]$ and takes $3$ into $Z$. At `(`, $T[5] \leftarrow 3$. The final table is $T = [2, 1, 5, 4, 3]$. Its cycles, by the list $e, d, b, a, c$, are: $1 \leftrightarrow 2$ (that is $e \leftrightarrow d$), $3 \to 5 \to 3$ (that is $b \to c \to b$), and $4$ is fixed ($a$). The product is $(b\,c)(d\,e)$, the same as the answer of Algorithm A. The output step starts from $m = 5$ (the name $c$) and writes $(c\,b)$, skips $m = 4$ (fixed) and $m = 3$ (marked), starts at $m = 2$ and writes $(d\,e)$, and skips $m = 1$. The written form is $(c\,b)(d\,e)$.
 
 *Correctness.* Claim: after B4 or B5 has handled all symbols of a suffix $S$, $T[j]$ is the image of $L[j]$ under the product of $S$ for every name $j$ in the list, except for the entries in the cycle that is being read, where the claim holds after B5. The proof is by induction on the number of symbols read. For a name not yet in the list, the product of the suffix is the identity on it, and B3 sets $T[s] = s$, which is the identity. For a cycle $(x_1 \ldots x_k)$ read from the right, the symbols are met in the order $x_k, x_{k-1}, \ldots, x_1$. Let $T_0$ be the table before the cycle. When $x_k$ is read, $Z = 0$, so B4 sets $T[x_k] = 0$, takes $Z = T_0[x_k]$ and records the hole $x_k$. When $x_i$ is read for $i < k$, B4 sets $T[x_i] = Z = T_0[x_{i+1}]$ (by induction on $i$ from $k - 1$ down) and takes $Z = T_0[x_i]$. At the "(", $Z = T_0[x_1]$, and B5 sets $T[x_k] = T_0[x_1]$. Hence the new table is $T'[x_i] = T_0[x_{i+1}]$ and $T'[x_k] = T_0[x_1]$, as the idea requires. Names outside the cycle are not touched. A name that is read for the first time inside the cycle gets $T_0[x] = x$ (the identity) in B3, which is the correct image under the empty suffix. One check is the case $k = 1$: $T[x_1] \leftarrow 0$, $Z \leftarrow T_0[x_1]$, then B5 sets $T[x_1] \leftarrow T_0[x_1]$, and nothing changes. At the end of the formula $T$ is the product of the whole formula, and the cycle writing of B6 is the construction of the proof of the cycle form from the table. $\square$
 
@@ -486,7 +490,7 @@ Node: Program 1.3.3B · Lean: not yet stated
 | cycle body | one name written and marked | 10 | $N - V$ |
 | step down | decrease $m$ and test | 2 | $N$ |
 
-The first column of the example below shows the measured frequencies for $E = (a\,b\,c)(a\,b)(d\,e)$: $X = 1$, $W = 15$, $Y = 13$, $M = 3$, $N = 5$, $U = 3$, $V = 1$, and the search made $F = 20$ steps. The program wrote `(CB)(DE)` and ran for $428u$ including the halt, so $427u$ without it. The sum of the table is $2 + 4 + 60 + 39 + 30 + 21 + 80 + 7 + 30 + 49 + 6 + 6 + 5 + 2 + 15 + 9 + 12 + 40 + 10 = 427$, as measured.
+C1 ran the program on $\Phi = (a\,b\,c)(a\,b)(d\,e)$: $X = 1$, $W = 15$, $Y = 13$, $M = 3$, $N = 5$, $U = 3$, $V = 1$, and the search made $F = 20$ steps. The program wrote `(CB)(DE)`. It ran for $427u$ up to the end of the output loop, and for $485u$ up to and including the halt, since the output tail is the one of Program A ($57u$, then the halt). The sum of the table is $2 + 4 + 60 + 39 + 30 + 21 + 80 + 7 + 30 + 49 + 6 + 6 + 5 + 2 + 15 + 9 + 12 + 40 + 10 = 427$, as measured.
 
 *Correctness.* The program follows the steps of Algorithm B. The sentinel makes the search loop safe: the name is stored at the head of the list before the loop, so the loop ends at the latest at the head, and a match at the head means "not found". The operations on registers do what the steps say, with the one instruction that swaps rA and rX. The output loop visits $m = s, s - 1, \ldots, 1$. It skips a name whose mark is set and a fixed name ($T[m] = m$). For a name that is neither, it writes the whole cycle that follows $m$ and marks each of its names, so a cycle is written once. By the correctness of Algorithm B, the output is the cycle form of the product. $\square$
 
@@ -498,7 +502,7 @@ Node: 1.3.3-anal-progB · Lean: not yet stated
 
 *Explanation.* The first part of the time is the fetch of every cell of the table and is proportional to the number of cards. The second part is the work for every name, and the term with $F$ is the cost of the search. If a program uses an index $j$ directly (the names are numbers), then $F$ is not needed. The $NX$ term is at most $64NX$, because $F \le NE \le N(16X - 1)$ gives $4F \le 64NX$. Program A has exactly $112NX$ as its leading term, so for large $N$ and $X$ Program B is faster by a factor of at least $112/64 = 1.75$ in the worst case, and the factor is much larger when the average search is short.
 
-*Example.* On $E$: $X = 1$, $Y = 13$, $M = 3$, $F = 20$, $N = 5$, $U = 3$, $V = 1$. The formula gives $80 + 208 - 57 + 80 + 105 + 27 - 16 = 427$, as measured. For the same formula, Program A takes $869u$. The relation $E \le F \le NE$ reads $7 \le 20 \le 35$.
+*Example.* On $\Phi$: $X = 1$, $Y = 13$, $M = 3$, $F = 20$, $N = 5$, $U = 3$, $V = 1$. The formula gives $80 + 208 - 57 + 80 + 105 + 27 - 16 = 427$, as measured. For the same formula, Program A takes $869u$. The relation $E \le F \le NE$ reads $7 \le 20 \le 35$.
 
 *Proof.* The frequencies follow from the structure. Each of the $W = 16X - 1$ cells is fetched once. A cell is blank, ")" , "(" or a name. The nonblank cells number $Y$ and the test for ")" runs for each of them. The ")" cells number $M$, so the test for "(" runs $Y - M$ times. The "(" cells number $M$, so the names number $E = Y - 2M$. The search runs once for each name. A name is new once for each distinct name, which is $N$ times. The rotate group runs once for each name. The hole is recorded once for each cycle (the first name that is read after a ")" finds $Z = 0$), so it runs $M$ times, and the "(" group runs $M$ times. The continue group is reached from a blank cell ($W - Y$ times) and from a "(" ($M$ times). The output loop tests each of the $N$ names once (the loop on $m$ has one entry for each name). The test for a fixed name runs for each unmarked name, which is once for each cycle of $T$ (the number $U$ of cycles, singletons included). Of these, $V$ are fixed, so $U - V$ cycles are written. Each of the $N - V$ names in a written cycle is written once. Add the group times:
 
@@ -506,11 +510,11 @@ $$2 + (M + 1) + 4W + 3Y + 3(Y - M) + 3E + 4F + E + 6N + 7E + 2M + 2M + (W - Y + 
 
 The constants are $2 + 1 + 2 = 5$. The terms in $M$: $M - 3M + 2M + 2M + M = 3M$. The terms in $W$: $4W + W = 5W$. The terms in $Y$: $3Y + 3Y - Y = 5Y$. The terms in $E$ are $3E + E + 7E = 11E = 11Y - 22M$. The terms in $N$: $6N + 3N + 10N + 2N = 21N$. The terms in $U$ and $V$: $3U + 6U = 9U$ and $-6V - 10V = -16V$. So the total is $5 + 5W + 16Y - 19M + 4F + 21N + 9U - 16V$. With $W = 16X - 1$, $5 + 5W = 80X$. For the bounds on $F$: a search for a name that sits at place $p$ of a list of length $s$ takes $s - p + 1$ steps, and a search for a new name takes $s + 1$ steps with $s \le N - 1$. Every search takes at least one step and at most $N$ steps, so $E \le F \le NE$. $\square$
 
-**Definition (the inverse of a permutation, TAOCP Section 1.3.3).** The inverse $\pi^{-}$ of a permutation $\pi$ is the permutation with $\pi^{-}(\pi(x)) = x$ for all $x$. In the two-line form, exchange the two rows. In the cycle form, reverse the order of the names in each cycle.
+**Definition (the inverse of a permutation, TAOCP Section 1.3.3).** For a permutation $\pi$, its inverse $\pi^{-}$ is the unique permutation with $\pi^{-}(\pi(x)) = x$ for all $x$. In the two-line form, exchange the two rows. In the cycle form, reverse the order of the names in each cycle.
 
 Node: 1.3.3-def-inverse · Lean: not yet stated
 
-*Explanation.* The inverse undoes the permutation, so $\pi\pi^{-}$ (first $\pi$, then $\pi^{-}$) is the identity, and so is $\pi^{-}\pi$. The map $\pi \mapsto \pi^{-}$ is its own inverse. The inverse of a product reverses the order: $(\pi_1\pi_2)^{-} = \pi_2^{-}\pi_1^{-}$. The other books and Mathlib write `Equiv.Perm.inv_def` for the inverse and mean the same map as here.
+*Explanation.* The inverse undoes the permutation, so $\pi\pi^{-}$ (first $\pi$, then $\pi^{-}$) is the identity, and so is $\pi^{-}\pi$. The map $\pi \mapsto \pi^{-}$ is its own inverse. The inverse of a product reverses the order: $(\pi_1\pi_2)^{-} = \pi_2^{-}\pi_1^{-}$. In Mathlib the inverse of `σ : Equiv.Perm α` is `σ⁻¹`, and `Equiv.Perm.inv_def` says that it is the inverse equivalence `σ.symm`.
 
 *Example.* The permutation $\rho = (a\,d\,f)(b\,c\,e)$ has the inverse $(f\,d\,a)(e\,c\,b)$, which is the same as $(a\,f\,d)(b\,e\,c)$. Check: $\rho(a) = d$ and the inverse sends $d$ to $a$. Also $\rho(b) = c$ and the inverse sends $c$ to $b$. For the array form on $\{1, \ldots, 4\}$, take the arrangement $[3, 1, 4, 2]$ (that is $X[1] = 3$, $X[2] = 1$, $X[3] = 4$, $X[4] = 2$). The inverse has $X^{-}[3] = 1$, $X^{-}[1] = 2$, $X^{-}[4] = 3$, $X^{-}[2] = 4$, which is $[2, 4, 1, 3]$. In cycle form, $[3, 1, 4, 2] = (1\,3\,4\,2)$ and $[2, 4, 1, 3] = (1\,2\,4\,3)$, the reversed cycle.
 
@@ -545,7 +549,7 @@ I6. m <- m - 1. If m > 0, go to I2.
 | 2 | $[-4, 5, 3, 1, 6, 7, 2]$ | flip |
 | 1 | $[4, 5, 3, 1, 6, 7, 2]$ | flip |
 
-Let me trace the first row in the variables. For $m = 7$: $i = X[7] = 6 > 0$. I3: $X[7] \leftarrow -1$, $j \leftarrow -7$, $m \leftarrow 6$, $i \leftarrow X[6] = 5$. I4: $i > 0$, so I3 again: $X[6] \leftarrow -7$, $j \leftarrow -6$, $m \leftarrow 5$, $i \leftarrow X[5] = 2$. Again: $X[5] \leftarrow -6$, $j \leftarrow -5$, $m \leftarrow 2$, $i \leftarrow X[2] = 7$. Again: $X[2] \leftarrow -5$, $j \leftarrow -2$, $m \leftarrow 7$, $i \leftarrow X[7] = -1$. I4: $i < 0$, so $i \leftarrow j = -2$. I5: $X[7] \leftarrow 2$. The array is $[4, -5, 3, 1, -6, -7, 2]$.
+The first row in detail: For $m = 7$: $i = X[7] = 6 > 0$. I3: $X[7] \leftarrow -1$, $j \leftarrow -7$, $m \leftarrow 6$, $i \leftarrow X[6] = 5$. I4: $i > 0$, so I3 again: $X[6] \leftarrow -7$, $j \leftarrow -6$, $m \leftarrow 5$, $i \leftarrow X[5] = 2$. Again: $X[5] \leftarrow -6$, $j \leftarrow -5$, $m \leftarrow 2$, $i \leftarrow X[2] = 7$. Again: $X[2] \leftarrow -5$, $j \leftarrow -2$, $m \leftarrow 7$, $i \leftarrow X[7] = -1$. I4: $i < 0$, so $i \leftarrow j = -2$. I5: $X[7] \leftarrow 2$. The array is $[4, -5, 3, 1, -6, -7, 2]$.
 
 *Correctness.* Take the moment when the algorithm treats a cycle at its largest name $m_0$ (all names larger than $m_0$ belong to treated cycles and have final values with a plus sign, and the entries of the names smaller than $m_0$ in treated cycles have minus signs, or have been flipped to plus). Since $X[m_0] > 0$, the algorithm enters I3. In the pass through I3, the variables are as follows. At the first run, $X[m_0] \leftarrow j_0$ where $j_0$ is some negative value, $j \leftarrow -m_0$, $m \leftarrow m_1 = \pi(m_0)$, and $i \leftarrow X[m_1] = \pi(m_1) = m_2$. At the $t$-th run, $X[m_t] \leftarrow -m_{t-1}$, $j \leftarrow -m_t$, $m \leftarrow m_{t+1}$, $i \leftarrow m_{t+2}$. The run continues while $i > 0$. The entries $X[m_t]$ for $t \ge 1$ are positive until they are overwritten (names of the cycle that is not yet treated, never touched), and the entry of $m_0$ is the negative value $j_0$ after the first run, so the test $i > 0$ fails exactly when $m$ has come back to $m_0$ (the cycle is closed) and $i = X[m_0] = j_0 < 0$. At that point $j = -m_{k-1}$. So $i \leftarrow -m_{k-1}$, and I5 sets $X[m_0] \leftarrow m_{k-1} = \pi^{-}(m_0)$. The entries of $m_1, \ldots, m_{k-1}$ are $-m_0, \ldots, -m_{k-2}$, which are the negatives of their inverse values. The loop on $m$ meets each of them later (they are smaller than $m_0$) with $X[m] < 0$, and I5 sets $X[m] \leftarrow -X[m]$, the final value. For a fixed point $m_0$: I3 sets $X[m_0] \leftarrow j$, $j \leftarrow -m_0$, $m \leftarrow m_0$, $i \leftarrow X[m_0] = j_{\text{old}} < 0$; then $i \leftarrow j = -m_0$ and I5 gives $X[m_0] = m_0$. A name larger than all the others of the cycle is $m_0$ because the loop meets the names in decreasing order and every name of the cycle is untreated until its cycle is reached. At the end every cycle has been treated, so $X = \pi^{-}$. $\square$
 
@@ -553,7 +557,7 @@ Let me trace the first row in the variables. For $m = 7$: $i = X[7] = 6 > 0$. I3
 
 *Cost.* The loop of I2 runs $n$ times. The run of I3 happens once for each name: each name is visited once on its cycle. I5 runs $n$ times. The algorithm does a constant amount of work for each name, plus a constant amount for each cycle (the step $i \leftarrow j$). The time is of the form $a n + b C$, where $C$ is the number of cycles.
 
-**Program (MIX program for Algorithm I, TAOCP Program 1.3.3I).** The program holds $m$ in rI1, $i$ in rI2 and $j$ in rI3, with the sign of $i$ stored as the negative of the loaded value, so that the MIX instructions that test the sign of a register do the test of $i$ without a comparison. The array is at `X` with $X[1]$ at `X+1`. The program has a handful of instructions: a loop head that loads and tests, the body of I3 with two stores and two loads, the test of I4, and the tail of I5 and I6.
+**Program (MIX program for Algorithm I, TAOCP Program 1.3.3I).** The program holds $m$ in rI1 and $j$ in rI3. Register I2 holds $-i$, not $i$: the program loads $X[m]$ with its sign reversed. Then the test $i < 0$ of I2 is a jump on a positive rI2, the test $i > 0$ of I4 is a jump on a negative rI2, and the store of I5 writes $-i$ with no extra work. The array is at `X` with $X[1]$ at `X+1`. The program has four parts: a loop head that loads $-X[m]$ and tests its sign; the body of I3 and I4 (one store, two enter instructions, one load with the sign reversed, and the jump of I4); the change $i \leftarrow j$, which is one enter instruction; and the store of I5 with the loop control of I6.
 
 Node: Program 1.3.3I · Lean: not yet stated
 
@@ -563,7 +567,7 @@ $$T_I = (14n + C + 2)u.$$
 
 *Explanation.* The constant $14 = 3 + 7 + 2 + 2$ is the sum of the four groups that run $n$ times. The halt is not counted.
 
-*Example.* For $\pi = [4, 7, 3, 1, 2, 5, 6]$, $n = 7$ and $C = 3$, so $T_I = 98 + 3 + 2 = 103u$. The simulator gave 103 (without the halt). For 300 random permutations of up to 9 names, the array was the inverse and the time was $14n + C + 2$ in each case.
+*Example.* For $\pi = [4, 7, 3, 1, 2, 5, 6]$, $n = 7$ and $C = 3$, so $T_I = 98 + 3 + 2 = 103u$. A MIX simulator gave $103u$ before the halt. C1 also ran the program on 300 random permutations of 1 to 9 names. In each case the array became the inverse and the time was exactly $14n + C + 2$.
 
 *Proof.* The load-and-test group is the head of the loop, entered for each $m$, so $n$ times. The body of I3 runs once for each name of each cycle, which is $n$ times in all, because the cycles partition the names. The step $i \leftarrow j$ is made at I4 when the cycle closes, once for each cycle. The group of I5 and the loop control run once for each value of $m$. Add: $2 + 3n + 7n + C + 2n + 2n = 14n + C + 2$. $\square$
 
@@ -613,9 +617,9 @@ Node: Program 1.3.3J · Lean: not yet stated
 
 $$T_J = (13n + 4A + 2)u.$$
 
-*Example.* For $\pi = [4, 7, 3, 1, 2, 5, 6]$, $n = 7$ and $A = 14$, so $T_J = 91 + 56 + 2 = 149u$. The simulator gave 149 (without the halt). For 300 random permutations the array was the inverse and $T_J - 2 - 13n$ was divisible by 4.
+*Example.* For $\pi = [4, 7, 3, 1, 2, 5, 6]$, $n = 7$ and $A = 14$, so $T_J = 91 + 56 + 2 = 149u$. A MIX simulator gave $149u$ before the halt. On the same 300 random permutations as for Program I, the array became the inverse and the time was exactly $13n + 4A + 2$, with $A$ counted by the simulator.
 
-*Proof.* The negation loop is $1 + 4n$ ($1u$ to set the index and $4u$ for the three instructions and one increment, once for each entry). The main loop adds $1 + n \cdot (1 + 6 + 2) + 4A$. The sum is $13n + 4A + 2$. $\square$
+*Proof.* The negation loop takes $(1 + 4n)u$: $1u$ to set the index, and for each entry $4u$ for its three instructions (a store of the sign, $2u$, an increment and a jump, $1u$ each). The main loop adds $1 + n \cdot (1 + 6 + 2) + 4A$. The sum is $13n + 4A + 2$. $\square$
 
 **Analysis (the running time of Programs I and J, TAOCP exercise 1.3.3-14 and the text).** With $C$ the number of cycles, the time of Program I is $(14n + C + 2)u$, and the time of Program J is $(13n + 4A + 2)u$. For a random permutation, the average of $C$ is $H_n$, and the average of $A$ is $(n + 1)H_n - n$. So the average times are
 
@@ -638,7 +642,7 @@ For $n = 4$ the exact average of $A$ is $77/12$, found by running Algorithm J on
 
 *Proof.* The count for Program I is proved above, and the mean of $C$ is $H_n$ by eq. (21) below. For $A$: the name $m$ costs $t_m$ runs of J3, and $t_m = \min\{t \ge 1 : \psi^t(m) \le m\}$ (the chain stops at the first $j = \psi^{t-1}(m)$ with $\psi(j) \le m$, because $\psi(j) \in D$ means $\psi(j) > m$). For a uniform random $\pi$, $\psi$ is uniform. The event $t_m > r$ means that $\psi(m), \psi^2(m), \ldots, \psi^r(m)$ all exceed $m$. These values are distinct (a repeat would need $\psi^s(m) = m$, which is not greater than $m$), and they are $r$ names among the $n - m$ names above $m$. The number of such $\psi$ is $(n - m)^{\underline r}(n - r)!$: choose the ordered values, then complete the partial injection. So $P(t_m > r) = (n - m)^{\underline r}/n^{\underline r}$, which equals $\binom{n-m}{r}/\binom{n}{r}$. Put $q = n - m$. Then
 $$E[t_m] = \sum_{r \ge 0} P(t_m > r) = \sum_{r=0}^{q} \frac{\binom{q}{r}}{\binom{n}{r}}.$$
-Use $\binom{q}{r}\binom{n}{q} = \binom{n}{r}\binom{n-r}{q-r}$ (both sides equal $n!/(r!\,(q-r)!\,(n-q)!)$). The sum becomes $\binom{n}{q}^{-1}\sum_{r=0}^{q}\binom{n-r}{q-r}$. With $s = q - r$ the sum is $\sum_{s=0}^{q}\binom{n-q+s}{s} = \binom{n+1}{q}$ (the hockey-stick identity). So $E[t_m] = \binom{n+1}{q}/\binom{n}{q} = (n+1)/(n+1-q) = (n+1)/(m+1)$. Then $E[A] = (n+1)\sum_{m=1}^{n} 1/(m+1) = (n+1)(H_{n+1} - 1) = (n+1)H_n - n$. Insert in $T_J$: $13n + 4(n+1)H_n - 4n + 2 = 9n + 4(n+1)H_n + 2$. $\square$
+Use $\binom{q}{r}\binom{n}{q} = \binom{n}{r}\binom{n-r}{q-r}$ (both sides equal $n!/(r!\,(q-r)!\,(n-q)!)$). The sum becomes $\binom{n}{q}^{-1}\sum_{r=0}^{q}\binom{n-r}{q-r}$. With $s = q - r$ the sum is $\sum_{s=0}^{q}\binom{n-q+s}{s} = \binom{n+1}{q}$ (parallel summation, eq. 1.2.6(10)). So $E[t_m] = \binom{n+1}{q}/\binom{n}{q} = (n+1)/(n+1-q) = (n+1)/(m+1)$. Then $E[A] = (n+1)\sum_{m=1}^{n} 1/(m+1) = (n+1)(H_{n+1} - 1) = (n+1)H_n - n$. Insert in $T_J$: $13n + 4(n+1)H_n - 4n + 2 = 9n + 4(n+1)H_n + 2$. $\square$
 
 **Definition (canonical cycle form, TAOCP eq. 1.3.3(20)).** The canonical cycle form of a permutation lists all cycles, the singletons included. Inside each cycle, the smallest name is written first. The cycles are written in decreasing order of their first names. Write a permutation of $\{1, \ldots, n\}$ in this form and delete the parentheses. The result is a linear arrangement of $\{1, \ldots, n\}$, and the map from permutations in cycle form to arrangements is a bijection. The cycles of the permutation correspond to the left-to-right minima of the arrangement.
 
@@ -660,7 +664,7 @@ Node: 1.3.3-(21) · Lean: not yet stated
 
 | $n$ | $k = 1$ | $2$ | $3$ | $4$ | $5$ | $6$ | mean | variance |
 |---|---|---|---|---|---|---|---|---|
-| 3 | 2 | 3 | 1 | | | | $11/6$ | $23/36$ |
+| 3 | 2 | 3 | 1 | | | | $11/6$ | $17/36$ |
 | 4 | 6 | 11 | 6 | 1 | | | $25/12$ | $95/144$ |
 | 5 | 24 | 50 | 35 | 10 | 1 | | $137/60$ | $2951/3600$ |
 | 6 | 120 | 274 | 225 | 85 | 15 | 1 | $49/20$ | $3451/3600$ |
@@ -669,7 +673,7 @@ For $n = 4$, $H_4 = 25/12$ and $H_4 - H_4^{(2)} = 25/12 - 205/144 = 95/144$. The
 
 *Proof.* Let $c(n, k)$ be the number of arrangements of $\{1, \ldots, n\}$ with $k$ left-to-right minima. Build an arrangement of $n$ names from one of $n - 1$ names by putting the name $n$ in one of the $n$ places. The name $n$ is a minimum only at the front, because it exceeds every other name. A name that is not $n$ keeps its status (it is a minimum or not) when $n$ is inserted, because $n$ is larger than all names and does not change any running minimum. So the front insertion gives $k + 1$ minima from $k$, and each of the other $n - 1$ insertions keeps $k$. Hence $c(n, k) = c(n - 1, k - 1) + (n - 1)c(n - 1, k)$, with $c(1, 1) = 1$. By the bijection of (20) the number of permutations with $k$ cycles obeys the same recurrence, which is the recurrence of the Stirling numbers of the first kind. For the generating function $g_n(z) = \sum_k c(n, k)z^k$ the recurrence says $g_n = (z + n - 1)g_{n-1}$ and $g_1 = z$, so $g_n(z) = z(z + 1)\cdots(z + n - 1)$. Dividing by $n!$, the probability generating function is $\prod_{r=1}^{n} \frac{z + r - 1}{r}$. The factor $\frac{r - 1}{r} + \frac{1}{r}z$ is the generating function of a variable that is $1$ with probability $1/r$ and $0$ otherwise. The mean of such a variable is $1/r$ and its variance is $\frac{1}{r}\left(1 - \frac{1}{r}\right)$. The product of generating functions is the generating function of the sum of independent variables, and means and variances add. So the mean is $\sum_{r \le n} 1/r = H_n$ and the variance is $\sum_{r \le n}(1/r - 1/r^2) = H_n - H_n^{(2)}$. The minimum is $1$ (the arrangement $1\,2 \ldots n$ has the one minimum $1$, and every arrangement has at least the first entry as a minimum) and the maximum is $n$ (the arrangement $n \ldots 2\,1$). $\square$
 
-**Definition (permutations with exactly $k$ fixed names, TAOCP eq. 1.3.3(22)).** Let $P_{nk}$ be the number of permutations of $n$ names that have exactly $k$ singleton cycles (fixed names). The number $P_{m0}$ is the number of derangements of $m$ names. Then
+**Definition (permutations with exactly $k$ fixed names, TAOCP eq. 1.3.3(22)).** For $0 \le k \le n$, the symbol $P_{nk}$ counts the permutations of $n$ names with exactly $k$ singleton cycles, that is, $k$ fixed names. The number $P_{m0}$ is the number of derangements of $m$ names. Then
 
 $$P_{nk} = \binom{n}{k} P_{n-k,0}.$$
 
@@ -677,11 +681,11 @@ Node: 1.3.3-(22) · Lean: not yet stated
 
 *Explanation.* A permutation with exactly $k$ fixed names is made in two steps. Choose the $k$ names that stay fixed. Then permute the other $n - k$ names with no fixed name.
 
-*Example.* The counts $P_{nk}$ for $k = 0, \ldots, n$ are (by exhaustive enumeration) $n = 4$: $9, 8, 6, 0, 1$; $n = 5$: $44, 45, 20, 10, 0, 1$; $n = 6$: $265, 264, 135, 40, 15, 0, 1$. Check $P_{51} = \binom{5}{1}P_{40} = 5 \cdot 9 = 45$ and $P_{62} = \binom{6}{2}P_{40} = 15 \cdot 9 = 135$.
+*Example.* The counts $P_{nk}$ for $k = 0, \ldots, n$ are (by exhaustive enumeration) $n = 5$: $44, 45, 20, 10, 0, 1$; $n = 6$: $265, 264, 135, 40, 15, 0, 1$. Check $P_{51} = \binom{5}{1}P_{40} = 5 \cdot 9 = 45$ and $P_{62} = \binom{6}{2}P_{40} = 15 \cdot 9 = 135$.
 
 *Proof.* A permutation with exactly the fixed set $K$ ($|K| = k$) is the identity on $K$ and a permutation with no fixed name on the rest. The map that restricts the permutation to the rest is a bijection from the permutations with fixed set $K$ to the permutations of the $n - k$ other names with no fixed name. There are $\binom{n}{k}$ sets $K$ and each gives $P_{n-k,0}$ permutations. The sets $K$ are different, so the permutations that they give are different. $\square$
 
-**Equation (23), the sum rule.** Every permutation has some number of fixed names, so
+**Equation (the sum rule, TAOCP eq. 1.3.3(23)).** Every permutation has some number of fixed names, so
 
 $$n! = P_{nn} + P_{n,n-1} + P_{n,n-2} + \cdots + P_{n0}.$$
 
@@ -689,11 +693,11 @@ Node: 1.3.3-(23) · Lean: not yet stated
 
 *Explanation.* The $n!$ permutations are sorted by their number of fixed names. Note that $P_{n,n-1} = 0$ for $n \ge 1$, because $n - 1$ fixed names force the last name to be fixed too.
 
-*Example.* For $n = 4$: $1 + 0 + 6 + 8 + 9 = 24$. For $n = 5$: $1 + 0 + 10 + 20 + 45 + 44 = 120$.
+*Example.* For $n = 5$: $1 + 0 + 10 + 20 + 45 + 44 = 120$. For $n = 6$: $1 + 0 + 15 + 40 + 135 + 264 + 265 = 720$.
 
 *Proof.* Each permutation has exactly one number $k$ of fixed names, so it is counted in exactly one $P_{nk}$. $\square$
 
-**Equation (24), the derangement identity.** Put $D_m = P_{m0}$. Then for every $n \ge 0$,
+**Equation (the derangement identity, TAOCP eq. 1.3.3(24)).** Put $D_m = P_{m0}$. Then for every $n \ge 0$,
 
 $$n! = \sum_{m=0}^{n} \binom{n}{m} D_m = D_0 + nD_1 + \frac{n(n-1)}{2!}D_2 + \cdots + D_n.$$
 
@@ -705,7 +709,7 @@ Node: 1.3.3-(24) · Lean: not yet stated
 
 *Proof.* In (23), put $m = n - k$ and use $P_{n,n-m} = \binom{n}{n-m}D_m = \binom{n}{m}D_m$. $\square$
 
-**Equation (25), the number of derangements.** For every $m \ge 0$,
+**Equation (the number of derangements, TAOCP eq. 1.3.3(25)).** For every $m \ge 0$,
 
 $$\frac{D_m}{m!} = 1 - \frac{1}{1!} + \frac{1}{2!} - \cdots + \frac{(-1)^m}{m!}.$$
 
@@ -717,7 +721,7 @@ Node: 1.3.3-(25) · Lean: not yet stated
 
 *Proof.* Identity (24) determines the numbers $D_n$ one after the other: the term $m = n$ is $D_n$ and the other terms involve only $D_m$ with $m < n$. So there is at most one sequence that satisfies (24) for all $n$, and it is enough to check that $d_m = m!\sum_{l \le m}(-1)^l/l!$ satisfies it. Compute $\sum_{m=0}^{n}\binom{n}{m}d_m = n!\sum_{m=0}^{n}\frac{1}{(n-m)!}\sum_{l=0}^{m}\frac{(-1)^l}{l!}$, because $\binom{n}{m}m! = n!/(n-m)!$. Put $s = n - m$. The double sum runs over pairs $(s, l)$ with $s + l \le n$ and has the terms $\frac{(-1)^l}{s!\,l!}$. Group by $t = s + l$: $\frac{1}{s!\,l!} = \frac{1}{t!}\binom{t}{l}$. So the sum is $\sum_{t=0}^{n}\frac{1}{t!}\sum_{l=0}^{t}(-1)^l\binom{t}{l}$. The inner sum is $(1 - 1)^t$, which is $1$ for $t = 0$ and $0$ for $t \ge 1$. So the double sum is $1$ and the whole is $n!$. Hence $d_m = D_m$. $\square$
 
-**Equation (26), the distribution of the fixed names.** The probability that a random permutation of $n$ names has exactly $k$ fixed names is
+**Equation (the distribution of the fixed names, TAOCP eq. 1.3.3(26)).** The probability that a random permutation of $n$ names has exactly $k$ fixed names is
 
 $$p_{nk} = \frac{P_{nk}}{n!} = \frac{1}{k!}\left(1 - \frac{1}{1!} + \cdots + \frac{(-1)^{n-k}}{(n-k)!}\right).$$
 
@@ -725,11 +729,11 @@ Node: 1.3.3-(26) · Lean: not yet stated
 
 *Explanation.* For fixed $k$ and large $n$, $p_{nk} \to e^{-1}/k!$, the Poisson distribution with mean $1$.
 
-*Example.* For $n = 4$: $p_{40} = 9/24 = 3/8$, $p_{41} = 8/24 = 1/3$, $p_{42} = 6/24 = 1/4$, $p_{43} = 0$, $p_{44} = 1/24$. The formula gives for $k = 1$: $1 - 1 + 1/2 - 1/6 = 1/3$, and for $k = 2$: $\frac{1}{2}(1 - 1 + 1/2) = 1/4$.
+*Example.* For $n = 5$: $p_{50} = 44/120 = 11/30$, $p_{51} = 45/120 = 3/8$, $p_{52} = 20/120 = 1/6$, $p_{53} = 10/120 = 1/12$, $p_{54} = 0$, $p_{55} = 1/120$. The formula gives for $k = 1$: $1 - 1 + 1/2 - 1/6 + 1/24 = 3/8$, and for $k = 2$: $\frac{1}{2}(1 - 1 + 1/2 - 1/6) = 1/6$.
 
 *Proof.* By (22), $p_{nk} = \binom{n}{k}D_{n-k}/n! = \frac{1}{k!}\frac{D_{n-k}}{(n-k)!}$, and by (25) the last fraction is the partial sum. $\square$
 
-**Equation (27), the generating function of the fixed names.** The generating function $G_n(z) = \sum_k p_{nk}z^k$ is
+**Equation (the generating function of the fixed names, TAOCP eq. 1.3.3(27)).** The generating function $G_n(z) = \sum_k p_{nk}z^k$ is
 
 $$G_n(z) = \sum_{j=0}^{n}\frac{(z - 1)^j}{j!}.$$
 
@@ -741,13 +745,13 @@ Node: 1.3.3-(27) · Lean: not yet stated
 
 *Proof.* Expand $(z - 1)^j/j! = \sum_{k \le j}\frac{z^k}{k!}\frac{(-1)^{j-k}}{(j-k)!}$ (the binomial theorem and $\binom{j}{k}/j! = 1/(k!(j-k)!)$). Sum over $j \le n$. The coefficient of $z^k$ is $\frac{1}{k!}\sum_{j=k}^{n}\frac{(-1)^{j-k}}{(j-k)!}$. With $l = j - k$ it is $\frac{1}{k!}\sum_{l=0}^{n-k}\frac{(-1)^l}{l!}$, which is $p_{nk}$ by (26). $\square$
 
-**Equation (28), the statistics of the fixed names.** For $n \ge 2$, the number of fixed names has the minimum $0$, the mean $1$, the maximum $n$ and the variance $1$ (deviation $1$). For $n = 1$ the mean is $1$ and the variance is $0$.
+**Equation (the statistics of the fixed names, TAOCP eq. 1.3.3(28)).** For $n \ge 2$, the number of fixed names has the minimum $0$, the mean $1$, the maximum $n$ and the variance $1$ (deviation $1$). For $n = 1$ the mean is $1$ and the variance is $0$.
 
 Node: 1.3.3-(28) · Lean: not yet stated
 
 *Explanation.* The mean and the variance do not depend on $n$ for $n \ge 2$. A random permutation has one fixed name on average, whatever its size.
 
-*Example.* For $n = 4$: the counts are $9, 8, 6, 0, 1$ for $k = 0, \ldots, 4$. The mean is $(8 + 12 + 0 + 4)/24 = 1$. The second moment is $(8 + 24 + 0 + 16)/24 = 2$, so the variance is $2 - 1 = 1$. For $n = 5$ and $n = 6$ the same computation from the counts of eq. (22) gives mean $1$ and variance $1$.
+*Example.* For $n = 5$: the counts are $44, 45, 20, 10, 0, 1$ for $k = 0, \ldots, 5$. The mean is $(45 + 40 + 30 + 0 + 5)/120 = 1$. The second moment is $(45 + 80 + 90 + 0 + 25)/120 = 2$, so the variance is $2 - 1 = 1$. For $n = 6$ the same computation from the counts of eq. (22) gives mean $1$ and variance $1$.
 
 *Proof.* From (27), $G_n'(z) = \sum_{j=1}^{n}\frac{(z-1)^{j-1}}{(j-1)!} = G_{n-1}(z)$. The generating function of a probability distribution has $G(1) = 1$, $G'(1) = $ the mean and $G''(1) = E[K(K-1)]$. Hence $G_n(1) = 1$, the mean is $G_n'(1) = G_{n-1}(1) = 1$ for $n \ge 1$, and $G_n''(1) = G_{n-1}'(1) = G_{n-2}(1) = 1$ for $n \ge 2$. So $E[K^2] = G_n''(1) + G_n'(1) = 2$ and the variance is $2 - 1 = 1$. For $n = 1$, $G_1''(1) = G_0'(1) = 0$, since $G_0 = 1$, so $E[K^2] = 1$ and the variance is $0$. The minimum is $0$ for $n \ge 2$, because $D_n > 0$ (by (25), $D_n/n! > 0$, as the partial sums of the alternating series with decreasing terms are positive for $n \ge 2$; the example $(1\,2 \ldots n)$ is a derangement). The maximum is $n$ (the identity). $\square$
 
@@ -807,7 +811,7 @@ The table has the exercises of Section 1.3.3. The kind is the class of spec 06.3
 | 1.3.3-36 | 27 |  | K6 | not yet stated | X1, 1.3.3-36 |
 | 1.3.3-37 | 26 | M | K1 | not yet stated | X1, 1.3.3-37 |
 
-The order to do them: 1.3.3-1, 3, 4 and 5 first, to get used to cycle form and the product. Then 1.3.3-8, 9 and 10, which ask what changes if Algorithm B reads from the left and compare its output with that of Algorithm A. Exercises 1.3.3-6 and 7 train the cost analysis of Program A. Exercise 1.3.3-13 is the proof of Algorithm J, which the chapter gives in full, and 1.3.3-14 is the average case of J. Exercises 1.3.3-15 to 17 use the canonical form. Exercises 1.3.3-18 to 24 go further into the statistics of cycles and fixed names. Exercises 1.3.3-25 to 27 treat inclusion and exclusion, and 1.3.3-28 to 35 apply permutations to the Josephus problem and to block transposition.
+The order to do them: 1.3.3-1 to 5 first, to get used to cycle form and the product (exercise 2 does a rearrangement with exchanges instead of assignments). Exercises 1.3.3-6 and 7 train the cost analysis of Program A, and 1.3.3-10 does the same for Program B; the analysis of Program B above gives its formula. Exercises 1.3.3-8 and 9 compare Algorithms A and B: whether B can read from the left, and whether the two outputs agree exactly. Exercise 1.3.3-11 asks for the rule that inverts a permutation in cycle form, and 1.3.3-12 transposes a rectangular matrix in place. Exercise 1.3.3-13 is the proof of Algorithm J, which the chapter gives in full, 1.3.3-14 is the average of $A$, and 1.3.3-24 asks for its variance. Exercises 1.3.3-15 and 16 use the canonical form. Exercises 1.3.3-17 to 23 go further into the statistics of cycles and fixed names. Exercises 1.3.3-25 to 27 treat inclusion and exclusion. Exercises 1.3.3-28 to 31 study the Josephus permutation in cycle form, 1.3.3-32 and 33 build permutations from products of transpositions and of fixed sequences, 1.3.3-34 to 36 move blocks of data in place, and 1.3.3-37 is about even permutations.
 
 ### Lean
 
