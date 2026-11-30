@@ -22,6 +22,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C1, Section 1.2.8: the example of the rabbit count, the converse of $F_m \mid F_n$, the rounding of a check of eq. 1.2.8(16), the references to eq. 1.2.1(3) and (5), the description of `Real.coe_fib_eq'`, and passages that followed the wording of the book too closely.
 - C1, Section 1.2.2: two sentences close to the text of the book rewritten, a wrong claim that the book never writes $\log$ without a base, the Mathlib name `Complex.abs` that no longer exists, the history of CORDIC, and smaller faults of wording and precision.
 - C1, Section 1.2.7: audit fixes: the bound of Theorem C1.1.2.7.5 near $r = 1$, the Fourier step of the proof of eq. 1.2.7(6), the condition of the remainder lemma, the Lean form of eq. 1.2.7(9), the extension $\psi(x+1) + \gamma$ of $H_x$, the credit for the non-integrality of $H_n$, two digits and the wording of the proof of eq. 1.2.7(10).
+- C1, Section 1.2.3: the audit fixes the example of eq. 1.2.3(9), which needs positive divisors, the scope and the proof of the distributive law for infinite sums, the proof of the interchange for absolutely convergent double sums, a bracket example, three passages too close to the book and the statement fragments after the Node lines.
 
 ## v0.0.2 - 2026-12-01
 
