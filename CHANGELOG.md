@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.4 - 2026-12-01
+
 ### Added
 
 - C1: the draft of Section 1.3.3, applications to permutations: cycle form and products, Algorithms A and B with Programs A and B and their running times, inverse in place (Algorithms I and J), and the statistics of cycles and fixed points.
