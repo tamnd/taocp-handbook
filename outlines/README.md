@@ -5,4 +5,5 @@ The outlines of volumes that have no drafted chapter yet. `thb` does not build t
 An outline holds only titles and plans in the project's own words. It holds no text of TAOCP, no text of Knuth's answers and no wording of an exercise. An exercise is named by its number only.
 
 - `p0.md`: P0, the Guide: how to read TAOCP, the handbook and Lean.
+- `p2.md`: P2, Concrete mathematics: sums, integer functions, binomials and special numbers.
 - `x1.md`: X1, Solutions to Volume 1.

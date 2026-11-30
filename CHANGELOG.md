@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- The outline `outlines/p2.md`: the twelve chapters of P2, Concrete mathematics, with their sections, their pages (550 in all) and, for each chapter, the numbered equations of TAOCP 1.2 that use its results.
 - `thb coverage`, which prints for each companion volume the number of nodes of kind definition, theorem, algorithm, program and analysis that its sections explain, and the number that they do not explain.
 - The coverage check of spec 11.3: each node of these five kinds of the section of a companion chapter must have exactly one Node line. It is a fault in a section with the status checked or reviewed and a warning in a draft. If the map has no nodes for the section yet, the check says that it cannot check the section.
 - A Node line can name a node by its book reference, for example `Node: 1.1-algE · Lean: not yet stated`, until the map has a tag for it. `Node: none` marks a block that has no node, and `Node: <id> · see <section>` marks a node that another section explains.
