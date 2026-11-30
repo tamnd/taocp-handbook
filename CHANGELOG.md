@@ -16,6 +16,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C1: the draft of Section 1.2.8, Fibonacci numbers: Cassini, the matrix form, Lucas gcd theorem 1.2.8A, the generating function, Binet formula and the convolution sum, with complete proofs and the table of the 42 exercises.
 - C1: the draft of Section 1.2.9, generating functions: the operations on series, the table of the standard series with the Stirling and Bernoulli numbers, Lagrange's theorem, Cauchy's coefficient formula and the symmetric functions by power sums, with complete proofs and the table of the 26 exercises.
 
+### Fixed
+
+- C1, Section 1.2.8: the example of the rabbit count, the converse of $F_m \mid F_n$, the rounding of a check of eq. 1.2.8(16), the references to eq. 1.2.1(3) and (5), the description of `Real.coe_fib_eq'`, and passages that followed the wording of the book too closely.
+
 ## v0.0.2 - 2026-12-01
 
 ### Added
