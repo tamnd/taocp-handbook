@@ -2,8 +2,9 @@
 
 The outlines of volumes that have no drafted chapter yet. `thb` does not build these files. Each outline lists the chapters or sections of a volume, the page estimate of each, and the place where other volumes use it. The writer of the volume starts from it. A change to an outline is a pull request to its file.
 
-An outline holds only titles and plans in the project's own words. It holds no text of TAOCP, no text of Knuth's answers and no wording of an exercise. An exercise is named by its number only.
+An outline holds only titles and plans in the project's own words. It holds no text of TAOCP, no text of Knuth's answers and no wording of an exercise. An exercise or an item of the book is named by its number only.
 
+- `c1.md`: C1, Basic Concepts: the sections of Volume 1 Chapter 1 and the MMIX sections 1.3´, with the items of each section by number and kind.
 - `p0.md`: P0, the Guide: how to read TAOCP, the handbook and Lean.
 - `p2.md`: P2, Concrete mathematics: sums, integer functions, binomials and special numbers.
 - `x1.md`: X1, Solutions to Volume 1.
