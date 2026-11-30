@@ -1,0 +1,11 @@
+# Floors, ceilings, logarithms and mod
+
+The analysis of an algorithm mixes two kinds of numbers. The input sizes, the counts of steps and the addresses in memory are integers. The formulas that describe them contain square roots, logarithms and quotients, and these are real numbers. This chapter gives the tools that move between the two kinds: the floor $\lfloor x \rfloor$ and the ceiling $\lceil x \rceil$, which round a real number down or up to an integer, and the operation $x \bmod y$, which gives the remainder of a division.
+
+Section 4.1 starts from the other end. It builds the power $b^x$ for real $x$ in three steps, from integer to rational to real exponents, and checks at each step that the laws of exponents stay true. The logarithm is then the inverse of the power. The section ends with the rule that a positive integer $n$ has $\lfloor \log_b n \rfloor + 1$ digits in radix $b$, which is the first place where a floor and a logarithm meet.
+
+Section 4.2 defines the floor and the ceiling and proves their basic laws. Its main tool is a rule for a continuous increasing function $f$ that takes integer values only at integers: then $\lfloor f(x) \rfloor = \lfloor f(\lfloor x \rfloor) \rfloor$. The rule gives the laws for floors of quotients and of roots in one step. The section ends with exact counts of the integers in an interval.
+
+Section 4.3 defines $x \bmod y$ for all real $x$ and $y$, with the convention $x \bmod 0 = x$. It finds the range of the remainder for positive and negative $y$, proves the distributive law $c(x \bmod y) = (cx) \bmod (cy)$, and relates the definition to the integer remainders of Lean and Mathlib, which differ from it for negative divisors. Section 4.4 evaluates sums of floors: Hermite's identity, the rule that splits an integer into nearly equal parts, the sum of $\lfloor \sqrt{k} \rfloor$, and the sum of $\lfloor (nk + x)/m \rfloor$, whose value depends on the greatest common divisor of $m$ and $n$.
+
+Concrete Mathematics treats the same subjects in Sections 3.1 to 3.5, and the growth of the logarithm in Section 9.1. The results of TAOCP Sections 1.2.2 and 1.2.4 that this chapter proves are listed by number in the table at the end of Section 4.4.
