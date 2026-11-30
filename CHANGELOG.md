@@ -19,6 +19,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Fixed
 
 - C1, Section 1.2.8: the example of the rabbit count, the converse of $F_m \mid F_n$, the rounding of a check of eq. 1.2.8(16), the references to eq. 1.2.1(3) and (5), the description of `Real.coe_fib_eq'`, and passages that followed the wording of the book too closely.
+- C1, Section 1.2.2: two sentences close to the text of the book rewritten, a wrong claim that the book never writes $\log$ without a base, the Mathlib name `Complex.abs` that no longer exists, the history of CORDIC, and smaller faults of wording and precision.
 
 ## v0.0.2 - 2026-12-01
 
