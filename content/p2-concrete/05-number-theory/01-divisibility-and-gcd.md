@@ -191,7 +191,7 @@ The Lean core defines `Nat.gcd` by Euclid's algorithm. The step of Euclid is `Na
 
 These names are about natural numbers. The integer versions are `Int.gcd`, `Int.gcd_eq_gcd_ab` and `Int.lcm`. Division with remainder on the integers uses `Int.ediv` and `Int.emod`. Their values agree with the floor and the $\bmod$ of Chapter 4 when the divisor is positive. TAOCP's $x \bmod y$ for real arguments and for $y < 0$ is `TAOCP.kmod` in TAOCP/Notation (tamnd/taocp-lean main). The theorem `TAOCP.floor_mul_add_kmod` is the equation $y \lfloor x/y \rfloor + x \bmod y = x$, and `TAOCP.kmod_intCast_natCast` says that `TAOCP.kmod` agrees with `Int.emod` for an integer $x$ and a natural divisor $y$.
 
-The Lean code of TAOCP also states Algorithm 1.1E in its step format as `TAOCP.S1_1.algorithmE`, with the propositions `TAOCP.S1_1.terminates` and `TAOCP.S1_1.correct`. Their proofs are not yet done there. The proof of correctness in the Proof part above is the argument that they need.
+The Lean code of TAOCP also writes Algorithm 1.1E in its step format, with the command `knuth_algorithm`, as `TAOCP.S1_1.E.method`, and proves it. The theorem `TAOCP.S1_1.E.terminates` says that the method is an algorithm, and `TAOCP.S1_1.E.correct` says that its output from $m$ and $n$ is `Nat.gcd m n`. The proof of correctness in the Proof part above is the argument that the Lean proof follows.
 
 ### Notes and history
 
