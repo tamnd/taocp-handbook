@@ -71,9 +71,9 @@ Node: TA98JDNJDF · Lean: `TAOCP.CompMethod.run`, `TAOCP.CompMethod.Terminates`,
 
 $$f\langle m, n\rangle = \langle m, n, m \bmod n\rangle, \qquad f\langle m, n, r\rangle = \begin{cases} \langle n\rangle & \text{if } r = 0,\\ \langle n, r\rangle & \text{if } r > 0,\end{cases} \qquad f\langle d\rangle = \langle d\rangle.$$
 
-Node: TA4VC7CXEV · Lean: `TAOCP.S1_1.algorithmE`
+Node: TA4VC7CXEV · Lean: `TAOCP.S1_1.E.method` (partial)
 
-*Explanation.* This puts Algorithm 1.1E into the form of the definition above. A pair $\langle m, n\rangle$ is the state before a division. A triple $\langle m, n, r\rangle$ is the state after the division, before the test of $r$. A one-tuple $\langle d\rangle$ is the answer. The function $f$ maps $Q$ into $Q$: the remainder $m \bmod n$ is less than $n$, and when $r > 0$ the pair $\langle n, r\rangle$ has two positive members. The book uses four kinds of tuples, with a step number as the last member of each long tuple. The form here joins the test and the copy into one step, so it has three kinds of tuples. The two forms make the same divisions in the same order. The Lean code `TAOCP.S1_1.algorithmE` uses a third form: a state is a step label and a store with the variables $m$, $n$, $r$.
+*Explanation.* This puts Algorithm 1.1E into the form of the definition above. A pair $\langle m, n\rangle$ is the state before a division. A triple $\langle m, n, r\rangle$ is the state after the division, before the test of $r$. A one-tuple $\langle d\rangle$ is the answer. The function $f$ maps $Q$ into $Q$: the remainder $m \bmod n$ is less than $n$, and when $r > 0$ the pair $\langle n, r\rangle$ has two positive members. The book uses four kinds of tuples, with a step number as the last member of each long tuple. The form here joins the test and the copy into one step, so it has three kinds of tuples. The two forms make the same divisions in the same order. The Lean code `TAOCP.S1_1.E.method` uses a third form: a state is a step label and a store with the variables $m$, $n$, $r$.
 
 *Example.* From the input $\langle 1071, 462\rangle$ the computation is
 
@@ -103,11 +103,11 @@ so the output is the string $aa$ after $3$ steps. In general the method removes 
 
 **Algorithm C1.1.1.6 (Euclid, TAOCP Algorithm 1.1E).** The input is two positive integers $m$ and $n$. The output is $\gcd(m, n)$, the largest positive integer that divides both $m$ and $n$.
 
-Node: TAAY27CDTK · Lean: `TAOCP.S1_1.algorithmE`, `TAOCP.S1_1.terminates`, `TAOCP.S1_1.correct`
+Node: TAAY27CDTK · Lean: `TAOCP.S1_1.E.method`, `TAOCP.S1_1.E.terminates`, `TAOCP.S1_1.E.correct`, `TAOCP.S1_1.E.count_E1`
 
 *The idea.* Divide $m$ by $n$. If the remainder is $0$, then $n$ divides $m$, and $n$ is the answer. If not, the pair $(n, r)$ has the same greatest common divisor as $(m, n)$ and a smaller second member, so do the same thing again with $(n, r)$.
 
-*The steps.* The pseudocode of C1, with the Lean definition `TAOCP.S1_1.stepE` of tamnd/taocp-lean next to it. Each line of the pseudocode is one label of the Lean code.
+*The steps.* The pseudocode of C1, with the Lean definition `TAOCP.S1_1.E.step` of tamnd/taocp-lean next to it, in the source form of the command `knuth_algorithm`. Each line of the pseudocode is one label of the Lean code.
 
 ```text
 Euclid(m, n):                  -- m >= 1, n >= 1
@@ -118,14 +118,14 @@ Euclid(m, n):                  -- m >= 1, n >= 1
 ```
 
 ```lean
-def stepE : LabelE × StoreE → LabelE × StoreE
-  | (.E1, s) => (.E2, { s with r := s.m % s.n })
-  | (.E2, s) => if s.r = 0 then (.done, s) else (.E3, s)
-  | (.E3, s) => (.E1, { s with m := s.n, n := s.r })
-  | (.done, s) => (.done, s)
+knuth_algorithm E (m n : ℕ) : ℕ requires 0 < m ∧ 0 < n where
+  var r : ℕ := 0
+  E1 "Divide." r := m % n
+  E2 "Test the remainder." if r = 0 then halt n
+  E3 "Shift." m := n; n := r; goto E1
 ```
 
-The Lean state is a label and a store $(m, n, r)$, and the label `done` marks the output. The answer is the value of $n$ in the output state.
+The Lean state is a label and a store $(m, n, r)$ with a field `result`, and the label `done` marks the output. The answer is the field `result` of the output state.
 
 *A worked run.* Take $m = 1071$ and $n = 462$. Each row is one pass through the loop.
 
@@ -135,11 +135,11 @@ The Lean state is a label and a store $(m, n, r)$, and the label `done` marks th
 | 2 | 462 | 147 | 21 | $(m, n) := (147, 21)$ |
 | 3 | 147 | 21 | 0 | return $21$ |
 
-The same input in Lean, at the eight steps of `stepE` (three divisions, three tests and two shifts):
+The same input in Lean, at the eight steps of `TAOCP.S1_1.E.step` (three divisions, three tests and two shifts):
 
 ```lean
-#eval TAOCP.S1_1.stepE^[8] (TAOCP.S1_1.startE 1071 462)
--- (TAOCP.S1_1.LabelE.done, { m := 147, n := 21, r := 0 })
+#eval TAOCP.S1_1.E.run (TAOCP.S1_1.E.start 1071 462) 8
+-- (TAOCP.S1_1.E.Label.done, { m := 147, n := 21, r := 0, result := 21 })
 #eval Nat.gcd 1071 462
 -- 21
 ```
@@ -156,7 +156,7 @@ $$m \ge 1, \quad n \ge 1, \quad \gcd(m, n) = \gcd(m_0, n_0) \qquad \text{at the 
 
 It is true at the first pass, since then $m = m_0$ and $n = n_0$. Suppose it is true at the start of a pass, and the pass does not return. Then $r \ne 0$, the new pair is $(n, r)$, and $n \ge 1$, $r \ge 1$, and $\gcd(n, r) = \gcd(m, n) = \gcd(m_0, n_0)$ by the lemma. So the invariant is true at the start of the next pass. When a pass returns, $r = 0$, so $n$ divides $m$, and then $\gcd(m, n) = n$. By the invariant, the value $n$ that the algorithm returns is $\gcd(m_0, n_0)$.
 
-*Termination.* At each pass that does not return, the new value of $n$ is $r$, and $0 < r < n$. So $n$ is a positive integer that gets smaller at each pass. A strictly decreasing sequence of positive integers that starts at $n_0$ has at most $n_0$ members, so the algorithm stops after at most $n_0$ passes. In the Lean code the two facts are the propositions `TAOCP.S1_1.terminates` and `TAOCP.S1_1.correct`.
+*Termination.* At each pass that does not return, the new value of $n$ is $r$, and $0 < r < n$. So $n$ is a positive integer that gets smaller at each pass. A strictly decreasing sequence of positive integers that starts at $n_0$ has at most $n_0$ members, so the algorithm stops after at most $n_0$ passes. In the Lean code the two facts are the theorems `TAOCP.S1_1.E.terminates` and `TAOCP.S1_1.E.correct`.
 
 *Cost.* Let $k$ be the number of passes, that is, the number of divisions. Then the division and the test each run $k$ times, and the shift runs $k - 1$ times. The bound $k \le n_0$ of the proof above is weak. A better bound comes from a second look at the remainders. Write $r_{-1} = m_0$, $r_0 = n_0$, and let $r_1, r_2, \ldots, r_k$ be the remainders, so that $r_{j+1} = r_{j-1} \bmod r_j$ and $r_k = 0$.
 
@@ -214,15 +214,15 @@ The order to do them: 1.1-4 first, as a check of the worked run, then 1.1-1, 1.1
 
 ### Lean
 
-The Lean code of Section 1.1 is in tamnd/taocp-lean, at main (commit 765dae3). The file `TAOCP/Algorithm/CompMethod.lean` has the model of computation, and the file `TAOCP/V1/S1_1.lean` has Algorithm 1.1E.
+The Lean code of Section 1.1 is in tamnd/taocp-lean, at main (commit b48ef97). The file `TAOCP/Algorithm/CompMethod.lean` has the model of computation, and the file `TAOCP/V1/S1_1.lean` has Algorithm 1.1E.
 
 - `TAOCP.CompMethod` is the quadruple $(Q, I, \Omega, f)$, with the field `fixes` for the condition $f(q) = q$ on $\Omega$. `TAOCP.CompMethod.IsAlgorithm` says that each computation from an input reaches $\Omega$.
 - `TAOCP.CompMethod.run x k` is the state $x_k$ of eq. 1.1(1). `Terminates`, `steps` and `output` are the stop, the number $k$ and the output. `steps` is `Nat.find` of the stop, so it is the least $k$, as in the book.
-- `TAOCP.CompMethod.count L x h` is the number of steps before the output at which the state is in the set `L`. With `L` the states at one label, it is the frequency of that step. A Lean form of $T_n$ is the average of `count` for the label `E1` over the inputs `startE m n` with $1 \le m \le n$. It is not yet stated.
-- `TAOCP.S1_1.algorithmE` is Algorithm 1.1E in step format, with the labels `E1`, `E2`, `E3` and `done`. Its inputs are the states at `E1` with $m > 0$ and $n > 0$. The swap step E0 is not part of it.
-- `TAOCP.S1_1.terminates` and `TAOCP.S1_1.correct` are definitions of propositions: the stop on each input and the output $\gcd(m, n)$. They are statements only. Their proofs are not yet written, and the proofs of this chapter are the plan for them.
+- `TAOCP.CompMethod.count L x h` is the number of steps before the output at which the state is in the set `L`. With `L` the states at one label, it is the frequency of that step. A Lean form of $T_n$ is the average of `count` for the label `E1` over the inputs `TAOCP.S1_1.E.start m n` with $1 \le m \le n$. It is not yet stated.
+- `TAOCP.S1_1.E.method` is Algorithm 1.1E in step format, with the labels `E1`, `E2`, `E3` and `done`. Its inputs are the states at `E1` with $m > 0$ and $n > 0$. The swap step E0 is not part of it. The command `knuth_algorithm` also makes `TAOCP.S1_1.E.step`, `TAOCP.S1_1.E.start`, `TAOCP.S1_1.E.run` and `TAOCP.S1_1.E.count`.
+- `TAOCP.S1_1.E.terminates` and `TAOCP.S1_1.E.correct` are theorems with proofs: the stop on each input and the output $\gcd(m, n)$. The theorem `TAOCP.S1_1.E.count_E1` says that step E1 runs `TAOCP.S1_1.E.euclidSteps m n` times, and `TAOCP.S1_1.E.euclidSteps_le` bounds this number by $n$. The computation takes $3T - 1$ steps for $T$ runs of step E1.
 
-Two choices of fidelity matter. First, the Lean model does not have effectiveness: the step function is any Lean function. When the step function is a computable Lean function, as `stepE` is, `#eval` runs it, and this is the form of effectiveness that the project uses. Second, the inputs of `algorithmE` are states, not pairs of numbers, so the input $(m, n)$ is the state `startE m n`. The Mathlib facts that the proofs use are `Nat.gcd_rec` (the lemma of the correctness proof), `Nat.gcd_zero_right`, `Nat.gcd_dvd_left` and `Nat.dvd_gcd`.
+Two choices of fidelity matter. First, the Lean model does not have effectiveness: the step function is any Lean function. When the step function is a computable Lean function, as `TAOCP.S1_1.E.step` is, `#eval` runs it, and this is the form of effectiveness that the project uses. Second, the inputs of `TAOCP.S1_1.E.method` are states, not pairs of numbers, so the input $(m, n)$ is the state `TAOCP.S1_1.E.start m n`. The Mathlib facts that the proofs use are `Nat.gcd_rec` (the lemma of the correctness proof), `Nat.gcd_zero_right`, `Nat.gcd_dvd_left` and `Nat.dvd_gcd`.
 
 ### Notes and history
 

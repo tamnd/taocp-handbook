@@ -224,40 +224,40 @@ The table has the exercises of Section 1.2.4. The kind is the class of spec 06.3
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 1.2.4-1 | 00 |  | K3 | `TAOCP.S1_2_4.Ex1.statement` | X1, 1.2.4-1 |
-| 1.2.4-2 | 01 | ▶ | K3 | `TAOCP.S1_2_4.Ex2.statement` | X1, 1.2.4-2 |
-| 1.2.4-3 | 10 | M | K1 | `TAOCP.S1_2_4.Ex3.statement` | X1, 1.2.4-3 |
-| 1.2.4-4 | 10 | ▶ M | K1 | `TAOCP.S1_2_4.Ex4.statement` | X1, 1.2.4-4 |
-| 1.2.4-5 | 16 |  | K3 | `TAOCP.S1_2_4.Ex5.statement` | X1, 1.2.4-5 |
-| 1.2.4-6 | 20 | ▶ | K2 | `TAOCP.S1_2_4.Ex6.statement` | X1, 1.2.4-6 |
-| 1.2.4-7 | 15 | M | K1 | `TAOCP.S1_2_4.Ex7.statement` | X1, 1.2.4-7 |
-| 1.2.4-8 | 00 |  | K3 | `TAOCP.S1_2_4.Ex8.statement` | X1, 1.2.4-8 |
-| 1.2.4-9 | 05 |  | K3 | `TAOCP.S1_2_4.Ex9.statement` | X1, 1.2.4-9 |
-| 1.2.4-10 | 10 | ▶ | K3 | `TAOCP.S1_2_4.Ex10.statement` | X1, 1.2.4-10 |
-| 1.2.4-11 | 00 |  | K3 | `TAOCP.S1_2_4.Ex11.statement` | X1, 1.2.4-11 |
-| 1.2.4-12 | 00 |  | K3 | `TAOCP.S1_2_4.Ex12.statement` | X1, 1.2.4-12 |
-| 1.2.4-13 | 00 | M | K3 | `TAOCP.S1_2_4.Ex13.statement` | X1, 1.2.4-13 |
-| 1.2.4-14 | 12 | ▶ | K3 | `TAOCP.S1_2_4.Ex14.statement` | X1, 1.2.4-14 |
-| 1.2.4-15 | 10 |  | K1 | `TAOCP.S1_2_4.Ex15.statement` | X1, 1.2.4-15 |
-| 1.2.4-16 | 10 | M | K1 | `TAOCP.S1_2_4.Ex16.statement` | X1, 1.2.4-16 |
-| 1.2.4-17 | 15 | M | K1 | `TAOCP.S1_2_4.Ex17.statement` | X1, 1.2.4-17 |
-| 1.2.4-18 | 15 | M | K1 | `TAOCP.S1_2_4.Ex18.statement` | X1, 1.2.4-18 |
-| 1.2.4-19 | 10 | ▶ M | K1 | `TAOCP.S1_2_4.Ex19.statement` | X1, 1.2.4-19 |
-| 1.2.4-20 | 15 | M | K1 | `TAOCP.S1_2_4.Ex20.statement` | X1, 1.2.4-20 |
-| 1.2.4-21 | 22 | M | K1 | `TAOCP.S1_2_4.Ex21.statement` | X1, 1.2.4-21 |
-| 1.2.4-22 | 10 | ▶ M | K1 | `TAOCP.S1_2_4.Ex22.statement` | X1, 1.2.4-22 |
-| 1.2.4-23 | 10 | M | K1 | `TAOCP.S1_2_4.Ex23.statement` | X1, 1.2.4-23 |
+| 1.2.4-1 | 00 |  | K3 | `TAOCP.S1_2_4.Ex1.solved` | X1, 1.2.4-1 |
+| 1.2.4-2 | 01 | ▶ | K3 | `TAOCP.S1_2_4.Ex2.solved` | X1, 1.2.4-2 |
+| 1.2.4-3 | 10 | M | K1 | `TAOCP.S1_2_4.Ex3.solved` | X1, 1.2.4-3 |
+| 1.2.4-4 | 10 | ▶ M | K1 | `TAOCP.S1_2_4.Ex4.solved` | X1, 1.2.4-4 |
+| 1.2.4-5 | 16 |  | K3 | `TAOCP.S1_2_4.Ex5.solved` | X1, 1.2.4-5 |
+| 1.2.4-6 | 20 | ▶ | K2 | `TAOCP.S1_2_4.Ex6.solved` | X1, 1.2.4-6 |
+| 1.2.4-7 | 15 | M | K1 | `TAOCP.S1_2_4.Ex7.solved` | X1, 1.2.4-7 |
+| 1.2.4-8 | 00 |  | K3 | `TAOCP.S1_2_4.Ex8.solved` | X1, 1.2.4-8 |
+| 1.2.4-9 | 05 |  | K3 | `TAOCP.S1_2_4.Ex9.solved` | X1, 1.2.4-9 |
+| 1.2.4-10 | 10 | ▶ | K3 | `TAOCP.S1_2_4.Ex10.solved` | X1, 1.2.4-10 |
+| 1.2.4-11 | 00 |  | K3 | `TAOCP.S1_2_4.Ex11.solved` | X1, 1.2.4-11 |
+| 1.2.4-12 | 00 |  | K3 | `TAOCP.S1_2_4.Ex12.solved` | X1, 1.2.4-12 |
+| 1.2.4-13 | 00 | M | K3 | `TAOCP.S1_2_4.Ex13.solved` | X1, 1.2.4-13 |
+| 1.2.4-14 | 12 | ▶ | K3 | `TAOCP.S1_2_4.Ex14.solved` | X1, 1.2.4-14 |
+| 1.2.4-15 | 10 |  | K1 | `TAOCP.S1_2_4.Ex15.solved` | X1, 1.2.4-15 |
+| 1.2.4-16 | 10 | M | K1 | `TAOCP.S1_2_4.Ex16.solved` | X1, 1.2.4-16 |
+| 1.2.4-17 | 15 | M | K1 | `TAOCP.S1_2_4.Ex17.solved` | X1, 1.2.4-17 |
+| 1.2.4-18 | 15 | M | K1 | `TAOCP.S1_2_4.Ex18.solved` | X1, 1.2.4-18 |
+| 1.2.4-19 | 10 | ▶ M | K1 | `TAOCP.S1_2_4.Ex19.solved` | X1, 1.2.4-19 |
+| 1.2.4-20 | 15 | M | K1 | `TAOCP.S1_2_4.Ex20.solved` | X1, 1.2.4-20 |
+| 1.2.4-21 | 22 | M | K1 | `TAOCP.S1_2_4.Ex21.solved` | X1, 1.2.4-21 |
+| 1.2.4-22 | 10 | ▶ M | K1 | `TAOCP.S1_2_4.Ex22.solved` | X1, 1.2.4-22 |
+| 1.2.4-23 | 10 | M | K1 | `TAOCP.S1_2_4.Ex23.solved` | X1, 1.2.4-23 |
 | 1.2.4-24 | 20 | ▶ M | informal | not yet stated | X1, 1.2.4-24 |
-| 1.2.4-25 | 02 | M | K1 | `TAOCP.S1_2_4.Ex25.statement` | X1, 1.2.4-25 |
-| 1.2.4-26 | 15 | M | K1 | `TAOCP.S1_2_4.Ex26.statement` | X1, 1.2.4-26 |
-| 1.2.4-27 | 15 | M | K1 | `TAOCP.S1_2_4.Ex27.statement` | X1, 1.2.4-27 |
-| 1.2.4-28 | 25 | ▶ M | K1 | `TAOCP.S1_2_4.Ex28.statement` | X1, 1.2.4-28 |
-| 1.2.4-29 | 22 | M | K1 | `TAOCP.S1_2_4.Ex29.statement` | X1, 1.2.4-29 |
-| 1.2.4-30 | 30 | M | informal | `TAOCP.S1_2_4.Ex30.statement` | X1, 1.2.4-30 |
-| 1.2.4-31 | 22 | M | K1 | `TAOCP.S1_2_4.Ex31.statement` | X1, 1.2.4-31 |
-| 1.2.4-32 | 18 | M | K1 | `TAOCP.S1_2_4.Ex32.statement` | X1, 1.2.4-32 |
-| 1.2.4-33 | 18 | M | K3 | `TAOCP.S1_2_4.Ex33.statement` | X1, 1.2.4-33 |
-| 1.2.4-34 | 21 | ▶ M | K3 | `TAOCP.S1_2_4.Ex34.statement` | X1, 1.2.4-34 |
+| 1.2.4-25 | 02 | M | K1 | `TAOCP.S1_2_4.Ex25.solved` | X1, 1.2.4-25 |
+| 1.2.4-26 | 15 | M | K1 | `TAOCP.S1_2_4.Ex26.solved` | X1, 1.2.4-26 |
+| 1.2.4-27 | 15 | M | K1 | `TAOCP.S1_2_4.Ex27.solved` | X1, 1.2.4-27 |
+| 1.2.4-28 | 25 | ▶ M | K1 | `TAOCP.S1_2_4.Ex28.solved` | X1, 1.2.4-28 |
+| 1.2.4-29 | 22 | M | K1 | `TAOCP.S1_2_4.Ex29.solved` | X1, 1.2.4-29 |
+| 1.2.4-30 | 30 | M | informal | `TAOCP.S1_2_4.Ex30.solved` | X1, 1.2.4-30 |
+| 1.2.4-31 | 22 | M | K1 | `TAOCP.S1_2_4.Ex31.solved` | X1, 1.2.4-31 |
+| 1.2.4-32 | 18 | M | K1 | `TAOCP.S1_2_4.Ex32.solved` | X1, 1.2.4-32 |
+| 1.2.4-33 | 18 | M | K3 | `TAOCP.S1_2_4.Ex33.solved` | X1, 1.2.4-33 |
+| 1.2.4-34 | 21 | ▶ M | K3 | `TAOCP.S1_2_4.Ex34.solved` | X1, 1.2.4-34 |
 | 1.2.4-35 | 20 | ▶ M | informal | not yet stated | X1, 1.2.4-35 |
 | 1.2.4-36 | 23 | M | informal | not yet stated | X1, 1.2.4-36 |
 | 1.2.4-37 | 30 | ▶ M | informal | not yet stated | X1, 1.2.4-37 |
@@ -275,7 +275,7 @@ The order to do them. Start with exercises 1 to 13. They fix the meaning of the 
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main has no file `TAOCP/V1/S1_2_4.lean` yet, so each Node line of this chapter says "not yet stated". The exercises of the table with a name in the Lean column have statements in `TAOCP/Problems/S1_2_4/`. They have no proofs in the repository yet.
+The Lean code of tamnd/taocp-lean at main has no file `TAOCP/V1/S1_2_4.lean` yet, so each Node line of this chapter says "not yet stated". The exercises of the table with a name in the Lean column have statements in `TAOCP/Problems/S1_2_4/`. Each of them also has a solution in `TAOCP/Solutions/S1_2_4/`, and the name in the table is the theorem `solved` of that file.
 
 The Mathlib names that the statements will use, and the fidelity choices, are these.
 
