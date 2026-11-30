@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.2 - 2026-12-01
+
 ### Added
 
 - P2, Concrete mathematics, Chapters 7 and 8 in draft: Vandermonde's convolution, binomial inversion, Abel's identity and other convolutions, multinomials, the Stirling numbers of both kinds, their inversion and identities, and the Eulerian numbers, with complete proofs, 62 exercises and their full solutions.
