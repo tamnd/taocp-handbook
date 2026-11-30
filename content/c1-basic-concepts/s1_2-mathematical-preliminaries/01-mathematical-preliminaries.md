@@ -9,15 +9,15 @@ level: guide
 kind: survey
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Mathematical preliminaries
 
 ### Overview
 
-Section 1.2 of TAOCP is the door to a long run of mathematical sections, 1.2.1 to 1.2.11.3. The page says that mathematics has two jobs in the book. It describes the steps of an algorithm, and it measures how fast the algorithm runs. The first job needs only the simple notation of Section 1.1. The second job needs more: sums, recurrences, factorials, binomial coefficients, generating functions and asymptotic estimates. The page says that most of the calculations of the book need college algebra, and that a reader who knows a little calculus can follow nearly all of them. Deeper tools, such as complex variables, group theory or probability, come in when needed, with an elementary explanation or a reference.
+Section 1.2 of TAOCP is a one-page introduction to the mathematical sections 1.2.1 to 1.2.11.3. Mathematics serves the book in two ways: it states what an algorithm does, and it counts how long the algorithm runs. The first use needs only the notation of Section 1.1. The second use needs sums, recurrences, factorials, binomial coefficients, generating functions and asymptotic estimates, and these are the topics of the subsections. Most of the work uses algebra and a little calculus, and a more advanced tool is explained or cited where it appears.
 
-The page also gives advice. It warns that the subsections look far from programming, except Section 1.2.1, and that a reader who studies them for too long may never reach the programs. It tells the reader to skim them on a first pass, to learn the meaning of each formula, to try a few exercises, and to come back with more care after the later chapters have shown the formulas at work. It asks for special attention to Section 1.2.10, which is where the analysis of an algorithm starts.
+The introduction suggests a first pass that skims the subsections for the meaning of the formulas and returns to the proofs later. Section 1.2.1 is the exception, since it is about programs, and Section 1.2.10 deserves care, since the analysis of algorithms starts there.
 
 The section has no numbered item, so this chapter has no Node line. It uses nothing before it. It sets the order of the other chapters of C1 that follow Section 1.2.
 
@@ -48,7 +48,7 @@ The table gives, for each section, its main tool and a use of the tool later in 
 | 1.2.10 | mean, variance, $G'(1)$ | each later average-case analysis |
 | 1.2.11 | $O$, Euler's formula, Stirling's series | each approximate value of a sum or a product |
 
-**How the sections depend on each other.** Section 1.2.1 comes first for all of them. Sections 1.2.2 to 1.2.4 need only school algebra and Section 1.2.1. Section 1.2.5 needs the sums of 1.2.3 and the floor of 1.2.4, and its proof of Stirling's formula looks ahead to 1.2.6 and 1.2.11. Section 1.2.6 needs 1.2.3 and 1.2.5. Section 1.2.7 needs 1.2.3 and 1.2.6. Section 1.2.8 needs 1.2.1, 1.2.4 and 1.2.6. Section 1.2.9 needs 1.2.6 to 1.2.8. Section 1.2.10 needs 1.2.3, 1.2.5, 1.2.7 and 1.2.9. Section 1.2.11.1 needs only the sums and the logarithms. Section 1.2.11.2 needs 1.2.7 and the integral calculus. Section 1.2.11.3 needs 1.2.11.1, 1.2.11.2 and the gamma function of 1.2.5. If a reader skips a section, the list shows which later sections still stand.
+**How the sections depend on each other.** Section 1.2.1 comes first for all of them. Sections 1.2.2 to 1.2.4 need only school algebra and Section 1.2.1. Section 1.2.5 needs the sums of 1.2.3 and the floor of 1.2.4, and it states Stirling's formula, which Section 1.2.11.2 proves. Section 1.2.6 needs 1.2.3 and 1.2.5. Section 1.2.7 needs 1.2.3 and 1.2.6. Section 1.2.8 needs 1.2.1, 1.2.4 and 1.2.6. Section 1.2.9 needs 1.2.6 to 1.2.8. Section 1.2.10 needs 1.2.3, 1.2.5, 1.2.7 and 1.2.9. Section 1.2.11.1 needs only the sums and the logarithms. Section 1.2.11.2 needs 1.2.7 and the integral calculus. Section 1.2.11.3 needs 1.2.11.1, 1.2.11.2 and the gamma function of 1.2.5. If a reader skips a section, the list shows which later sections still stand.
 
 **How to study the plan.** A reader has a few choices, and the chapters of C1 are written so that each one works.
 
@@ -58,7 +58,7 @@ The table gives, for each section, its main tool and a use of the tool later in 
 
 **Which parts are used all the time.** Four items come back on almost every page of the later chapters: the sigma notation and the four rules of Section 1.2.3, the floor and the remainder of Section 1.2.4, the binomial coefficients of Section 1.2.6, and the harmonic numbers of Section 1.2.7. The $O$-notation of Section 1.2.11.1 is used in every statement about a running time. Generating functions (Section 1.2.9) are a method more than a table, and the reader should be able to use them, not only read them.
 
-**A small check of the plan.** The reader can test whether a section is needed by a question about the algorithm of Section 1.3.2 for the largest of $n$ numbers. Its time is $5n + 3A + 5$ units. To state this formula, a reader needs the sums of 1.2.3 and the induction of 1.2.1. To find the average of $A$ for random input, the reader needs the permutations of 1.2.5, the harmonic numbers of 1.2.7 and the generating function of 1.2.9, and Section 1.2.10 puts them together: the average is $H_n - 1$. For $n = 5$ the average is $137/60 - 1 = 77/60$, and the average time is $25 + 3 \cdot 77/60 + 5 = 33.85$ units. A run of all $120$ orders of five distinct numbers on a MIX simulator gives the same total, $4062$ units, so the average time is $4062/120 = 33.85$ units. The question uses five of the eleven sections, so the plan has a reason.
+**A small check of the plan.** The reader can test whether a section is needed by a question about the algorithm of Section 1.3.2 for the largest of $n$ numbers. The listing of TAOCP takes $5n + 3A + 5$ units, and the chapter of C1 for Section 1.3.2 has its own listing, which takes $5n + 4A + 3$ units. To state such a formula, a reader needs the sums of 1.2.3 and the induction of 1.2.1. To find the average of $A$ for random input, the reader needs the permutations of 1.2.5, the harmonic numbers of 1.2.7 and the generating function of 1.2.9, and Section 1.2.10 puts them together: the average is $H_n - 1$. For $n = 5$ the average is $137/60 - 1 = 77/60$, and the average time of the TAOCP listing is $25 + 3 \cdot 77/60 + 5 = 33.85$ units. Over all $120$ orders of five distinct numbers, $A$ takes the values $0, 1, 2, 3, 4$ for $24, 50, 35, 10, 1$ orders, so the total time is $120 \cdot 30 + 3 \cdot 154 = 4062$ units, and the average is $4062/120 = 33.85$ units. The question uses five of the eleven sections, so the plan has a reason.
 
 ### Definitions, results and proofs
 
@@ -66,7 +66,7 @@ Section 1.2 has no definition, theorem or numbered equation. The sections that f
 
 ### Algorithms and programs
 
-Section 1.2 has no algorithm and no program. The later sections of the group have two. Section 1.2.1 has Algorithm 1.2.1I and Algorithm 1.2.1E. Section 1.2.10 has Algorithm 1.2.10M, which Program 1.3.2M of Section 1.3.2 turns into MIX code.
+Section 1.2 has no algorithm and no program. The later sections of the group have three algorithms. Section 1.2.1 has Algorithm 1.2.1I and Algorithm 1.2.1E. Section 1.2.10 has Algorithm 1.2.10M, which Program 1.3.2M of Section 1.3.2 turns into MIX code.
 
 ### The exercises
 
@@ -80,4 +80,4 @@ Section 1.2 has no statement, so there is nothing to state in Lean. Each later c
 
 The page is written to calm a reader who fears that the book is a book of mathematics. It says the opposite of what a reader may expect: the mathematics is a means, and the reader may skim it. The same advice is good for a student of the handbook. The handbook proves each result in full, so that a reader who wants the proof has it, and a reader who does not can read only the statements and the worked examples.
 
-The plan of this page follows the tradition of the lecture course on discrete mathematics. For the same set of tools, with more worked examples and exercises, see Graham, Knuth and Patashnik, Concrete Mathematics, which grew from a course on this material.
+For the same set of tools, with more worked examples and exercises, see Graham, Knuth and Patashnik, Concrete Mathematics, which grew from a course on this material.
