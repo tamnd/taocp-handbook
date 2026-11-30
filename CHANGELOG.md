@@ -24,6 +24,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Fixed
 
+- C1, Section 1.2.5: the bound on the relative error of Stirling's approximation, the statement of `Nat.add_descFactorial_eq_ascFactorial`, the use of `Real.GammaSeq` for eq. (13), the count that the rising power gives, the task of exercise 1.2.5-10, the Lean names of eqs. (18) to (21), the worked examples that the book uses, statements split around their Node lines, and uncertain dates in the notes.
 - C1, Section 1.2.8: the example of the rabbit count, the converse of $F_m \mid F_n$, the rounding of a check of eq. 1.2.8(16), the references to eq. 1.2.1(3) and (5), the description of `Real.coe_fib_eq'`, and passages that followed the wording of the book too closely.
 - C1, Section 1.2.2: two sentences close to the text of the book rewritten, a wrong claim that the book never writes $\log$ without a base, the Mathlib name `Complex.abs` that no longer exists, the history of CORDIC, and smaller faults of wording and precision.
 - C1, Section 1.2.7: audit fixes: the bound of Theorem C1.1.2.7.5 near $r = 1$, the Fourier step of the proof of eq. 1.2.7(6), the condition of the remainder lemma, the Lean form of eq. 1.2.7(9), the extension $\psi(x+1) + \gamma$ of $H_x$, the credit for the non-integrality of $H_n$, two digits and the wording of the proof of eq. 1.2.7(10).
