@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.3 - 2026-12-01
+
 ### Added
 
 - C1: the draft of Section 1.3.2, the MIX assembly language: the line, the symbol, the expression, the instruction line, the W-value, the location counter and the pseudo-operations, the literal constant, the local symbol and the future reference, the largest of n words with the time and its mean and variance, and the table of the first 500 primes with its algorithm, its proof and its running time.
