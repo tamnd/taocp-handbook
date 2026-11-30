@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Numbers, powers and logarithms
 
@@ -19,7 +19,7 @@ Section 1.2.2 of TAOCP lists the kinds of number that the book uses: integers, r
 
 ### The ideas
 
-**A real number is a decimal expansion.** The book does not build the real numbers from the rational numbers by cuts or by Cauchy sequences. It takes an expansion $n + 0.d_1 d_2 d_3 \ldots$ as the definition and reads it as a sequence of bounds that squeeze the number. Each new digit cuts the interval of width $10^{-k}$ into ten parts and picks one. C1 follows this plan and adds one fact that the book leaves out: each number has exactly one such expansion, so no two expansions mean the same number.
+**A real number is a decimal expansion.** The book does not build the real numbers from the rational numbers by cuts or by Cauchy sequences. It takes an expansion $n + 0.d_1 d_2 d_3 \ldots$ as the definition and reads it as a sequence of bounds that squeeze the number. Each new digit cuts the interval of width $10^{-k}$ into ten parts and picks one. C1 follows this plan and proves one fact that the book takes for granted: each number has exactly one such expansion, so no two expansions mean the same number.
 
 **Every power is a squeeze.** For an integer exponent, $b^n$ is a product, and the laws of exponents come from induction. For a fraction $p/q$, the power is the $q$th root of $b^p$. For a real exponent, take the decimal truncations $t_k$ of the exponent. Then $b^{t_k}$ is a known number that rises with $k$, and $b^{t_k + 10^{-k}}$ is a known number that falls with $k$. The gap between the two shrinks to zero, so exactly one number lies between all the pairs. That number is $b^x$.
 
@@ -33,7 +33,7 @@ The order of C1 differs a little from the order of the book. C1 proves first tha
 
 ### Definitions, results and proofs
 
-**Definition C1.1.2.2.1 (the number systems, TAOCP Section 1.2.2).** The integers are $\ldots, -2, -1, 0, 1, 2, \ldots$. A rational number is a quotient $p/q$ of two integers with $q > 0$. A real number is a quantity that has a decimal expansion (see eq. 1.2.2(1) below). A complex number is $z = x + iy$ with $x$ and $y$ real and $i^2 = -1$. For real $u \le v$, the closed interval $[u \ldotp\ldotp v]$ is the set of $x$ with $u \le x \le v$, the open interval $(u \ldotp\ldotp v)$ is the set with $u < x < v$, and the two half-open intervals $[u \ldotp\ldotp v)$ and $(u \ldotp\ldotp v]$ keep one end point. The end point $-\infty$ or $\infty$ is allowed on an open end.
+**Definition C1.1.2.2.1 (the number systems, TAOCP Section 1.2.2).** The integers are $\ldots, -2, -1, 0, 1, 2, \ldots$. A rational number is a quotient $p/q$ of two integers with $q > 0$. A real number is a number that a decimal expansion names (see eq. 1.2.2(1) below). A complex number is $z = x + iy$ with $x$ and $y$ real and $i^2 = -1$. For real $u \le v$, the closed interval $[u \ldotp\ldotp v]$ is the set of $x$ with $u \le x \le v$, the open interval $(u \ldotp\ldotp v)$ is the set with $u < x < v$, and the two half-open intervals $[u \ldotp\ldotp v)$ and $(u \ldotp\ldotp v]$ keep one end point. The end point $-\infty$ or $\infty$ is allowed on an open end.
 
 Node: 1.2.2-def-numbers · Lean: not yet stated
 
@@ -91,7 +91,7 @@ Node: TAQFZ535TS · Lean: not yet stated
 
 *Explanation.* The rule has two parts. Upward, it builds each positive power from the one before it by one multiplication. Downward, it builds each negative power from the one after it by one division. The downward rule is forced if the rule $b^{n} = b^{n-1}b$ is to hold for all $n$: solve for $b^{n-1}$ and put $n = 0$ to get $b^{-1} = 1/b$. So the definition is the only one that keeps the upward rule true everywhere. The base $b$ may be any nonzero number in this definition; the book fixes $b > 0$ for the later use of roots. In Lean the power with an integer exponent is `zpow`, written `b ^ n` with `n : ℤ`.
 
-*Example.* With $b = 2$ the upward rule gives $2^1 = 2$, $2^2 = 4$, $2^3 = 8$. The downward rule gives $2^{-1} = 2^0/2 = 1/2$, $2^{-2} = 2^{-1}/2 = 1/4$, $2^{-3} = 1/8 = 0.125$. For $b = 3/2$ and $n = 4$: $81/16 = 5.0625$. For the nonpositive base $-3$, the same rules give $(-3)^{-3} = -1/27$, because $(-3)^3 = -27$ and the downward rule gives $(-3)^{-3} = ((-3)^{-2})/(-3) = (1/9)/(-3) = -1/27$.
+*Example.* With $b = 2$ the upward rule gives $2^1 = 2$, $2^2 = 4$, $2^3 = 8$. The downward rule gives $2^{-1} = 2^0/2 = 1/2$, $2^{-2} = 2^{-1}/2 = 1/4$, $2^{-3} = 1/8 = 0.125$. For $b = 3/2$ and $n = 4$: $81/16 = 5.0625$. For the negative base $-3$, the same rules give $(-3)^{-3} = -1/27$, because $(-3)^3 = -27$ and the downward rule gives $(-3)^{-3} = ((-3)^{-2})/(-3) = (1/9)/(-3) = -1/27$.
 
 **Theorem C1.1.2.2.6 (the laws of exponents for integers, TAOCP eq. 1.2.2(5)).** Let $b > 0$ and let $x$ and $y$ be integers. Then
 $$b^{x+y} = b^x b^y, \qquad (b^x)^y = b^{xy}.$$
@@ -181,7 +181,7 @@ $$\log_{10} 2 = 0.30102999\ldots$$
 
 Node: TAT7EWGNPG · Lean: not yet stated
 
-*Explanation.* The exponent $x$ with $10^x = 2$ is greater than $0.30102999$ and less than $0.30103000$, since the two powers in eq. 1.2.2(8) lie on the two sides of $2$ and $10^x$ is strictly increasing. By eq. 1.2.2(2), these two bounds fix the first eight digits after the point: $0.30102999$. The next digits are $56\ldots$, so the full value is $0.3010299956\ldots$. This number is irrational, which is exercise 1.2.2-10 and is proved below. The number also shows why the digits of a power cannot be fixed from a few digits of the exponent: the interval for the exponent is entered in the interval for $2$ in such a way that a person cannot tell, from any finite number of digits of $\log_{10} 2$, whether $10^x$ is $1.99999\ldots$ or $2.00000\ldots$ (exercise 1.2.2-11).
+*Explanation.* The exponent $x$ with $10^x = 2$ is greater than $0.30102999$ and less than $0.30103000$, since the two powers in eq. 1.2.2(8) lie on the two sides of $2$ and $10^x$ is strictly increasing. By eq. 1.2.2(2), these two bounds fix the first eight digits after the point: $0.30102999$. The next digits are $56\ldots$, so the full value is $0.3010299956\ldots$. This number is irrational, which is exercise 1.2.2-10 and is proved below. The number also shows that a few digits of an exponent do not always fix the digits of the power. If $x$ agrees with $\log_{10} 2$ in its first $k$ places, then $10^x$ can be just below $2$ or at least $2$, for each $k$. So no finite number of digits of $x$ tells whether the expansion of $10^x$ starts with $1.999$ or with $2.000$ (exercise 1.2.2-11).
 
 *Example.* The value gives quick estimates. Since $10^{0.30103} \approx 2$, we get $2^{10} = 1024$ and $\log_{10} 1024 = 3.0103$. Also $\log_{10} 5 = 1 - \log_{10} 2 = 0.69897$.
 
@@ -196,24 +196,24 @@ Node: TAVXQEFH0N · Lean: not yet stated
 
 *Example.* $\log_{10} 6 = \log_{10} 2 + \log_{10} 3 = 0.30103 + 0.47712 = 0.77815$. A direct computation gives $\log_{10} 6 = 0.778151\ldots$. Also $\log_2 12 = \log_2 3 + \log_2 4 = 1.58496 + 2 = 3.58496$.
 
-*Proof.* Let $u = \log_b x$ and $v = \log_b y$, so that $b^u = x$ and $b^v = y$. By the first law of exponents, $xy = b^u b^v = b^{u+v}$. So $u + v$ is a real number whose $b$th power is $xy$. By uniqueness of the logarithm, $\log_b(xy) = u + v$. $\square$
+*Proof.* Let $u = \log_b x$ and $v = \log_b y$, so that $b^u = x$ and $b^v = y$. By the first law of exponents, $xy = b^u b^v = b^{u+v}$. So $b$ to the power $u + v$ is $xy$. By uniqueness of the logarithm, $\log_b(xy) = u + v$. $\square$
 
 **Theorem C1.1.2.2.13 (the logarithm of a power, TAOCP eq. 1.2.2(12)).** Let $b > 0$, $b \ne 1$, $c > 0$ and let $y$ be real. Then
 $$\log_b(c^y) = y \log_b c.$$
 
 Node: TAD8ZTHRVQ · Lean: not yet stated
 
-*Explanation.* The exponent comes down in front of the logarithm. This rule is what makes a logarithm a tool for big powers: the logarithm of $2^{1000}$ is $1000$ times the logarithm of $2$. It also gives the number of digits of a large integer: the integer $N$ has $\lfloor \log_{10} N \rfloor + 1$ decimal digits.
+*Explanation.* The exponent comes down in front of the logarithm. This rule is what makes a logarithm a tool for big powers: the logarithm of $2^{1000}$ is $1000$ times the logarithm of $2$. It also gives the number of digits of a large integer: the positive integer $N$ has $\lfloor \log_{10} N \rfloor + 1$ decimal digits.
 
 *Example.* $\log_{10}(2^{10}) = 10 \times 0.30103 = 3.0103$, and $2^{10} = 1024$ has $4$ digits. $\log_{10}(3^{1000}) = 1000 \times 0.4771212547\ldots = 477.12\ldots$, so $3^{1000}$ has $478$ digits.
 
-*Proof.* Let $L = \log_b c$, so $c = b^L$. By the second law of exponents, $c^y = (b^L)^y = b^{Ly}$. So $Ly$ is a real number whose $b$th power is $c^y$, and by uniqueness $\log_b(c^y) = Ly = y \log_b c$. $\square$
+*Proof.* Let $L = \log_b c$, so $c = b^L$. By the second law of exponents, $c^y = (b^L)^y = b^{Ly}$. So $b$ to the power $Ly$ is $c^y$, and by uniqueness $\log_b(c^y) = Ly = y \log_b c$. $\square$
 
 **Definition C1.1.2.2.14 (the binary logarithm, TAOCP eq. 1.2.2(13)).** The binary logarithm of $x > 0$ is $\lg x = \log_2 x$.
 
 Node: TAR1FK2HA8 · Lean: not yet stated
 
-*Explanation.* Binary logarithms count halvings. A number of size $n$ that is halved at each step reaches $1$ in about $\lg n$ steps. For this reason the binary logarithm measures the depth of a binary tree, the number of comparisons in a binary search, and the number of bits of an integer. The short symbol $\lg$ is used for it in the whole book, and the symbol $\log$ with no base is never used. In Lean, `Real.logb 2` is the binary logarithm.
+*Explanation.* Binary logarithms count halvings. A number of size $n$ that is halved at each step reaches $1$ in about $\lg n$ steps. For this reason the binary logarithm measures the depth of a binary tree, the number of comparisons in a binary search, and the number of bits of an integer. The book uses the short symbol $\lg$ for it from this section on. A $\log$ with no base is rare in the book. It appears mostly where the base changes only a constant factor, as inside the $O$-notation. In Lean, `Real.logb 2` is the binary logarithm.
 
 *Example.* $\lg 32 = 5$, $\lg 1024 = 10$, $\lg(1/8) = -3$, $\lg 1000 = 9.9658\ldots$ (since $2^{10} = 1024$ is a little above $1000$). A positive integer $N$ has $\lfloor \lg N \rfloor + 1$ bits: $N = 1000$ has $10$ bits, since $2^9 = 512 \le 1000 < 1024 = 2^{10}$.
 
@@ -232,7 +232,7 @@ Node: TAV0DK3C55 · Lean: not yet stated
 
 Node: TA0T0P4C7M · Lean: not yet stated
 
-*Explanation.* The book does not define $e$ at this point. A standard definition is $e = \lim_{n \to \infty} (1 + 1/n)^n$, and it is the unique number for which the area under the curve $y = 1/t$ from $t = 1$ to $t = x$ equals $\ln x$. These two facts are proofs of calculus, and C1 does not repeat them. For the use here, $\ln$ is a logarithm like the other ones, and each rule above holds for it. In analysis and in the later sections of the book, $\ln$ is the logarithm with the simplest derivative and series. In Lean, `Real.log` is the natural logarithm, and `Real.logb b x` equals `Real.log x / Real.log b`, which is the rule of the change of base.
+*Explanation.* The book does not define $e$ at this point. A standard definition is $e = \lim_{n \to \infty} (1 + 1/n)^n$, and with this base the area under the curve $y = 1/t$ from $t = 1$ to $t = x$ equals $\ln x$ for each $x > 1$. These two facts are proofs of calculus, and C1 does not repeat them. For the use here, $\ln$ is a logarithm like the other ones, and each rule above holds for it. In analysis and in the later sections of the book, $\ln$ is the logarithm with the simplest derivative and series. In Lean, `Real.log` is the natural logarithm, and `Real.logb b x` equals `Real.log x / Real.log b`, which is the rule of the change of base.
 
 *Example.* The compound interest of one unit of money at the rate $r = 1$ (one hundred percent) per year, with $n$ payments, is $(1 + 1/n)^n$. For $n = 1, 2, 4, 12, 365, 10000$ the values are $2$, $2.25$, $2.4414$, $2.6130$, $2.7146$ and $2.7181$. They approach $e$. The value $\ln 10 = 2.302585\ldots$ gives $\log_{10} 7 = \ln 7/\ln 10 = 1.945910/2.302585 = 0.845098$.
 
@@ -292,7 +292,7 @@ Log10Bits(x, K):                       -- x > 0, K >= 0
 
 The book writes the same rule as two equations with two cases. The loop above keeps one variable $z$ in the place of the sequence $x_0, x_1, \ldots$, so that $z = x_k$ after pass $k$.
 
-*A worked run.* Take $x = 3$, so $n = 0$ and $z = 3$. The table lists $x_k$ (exactly), the bit, and the partial sum $s_k = b_1/2 + \cdots + b_k/2^k$. The true value is $\log_{10} 3 = 0.4771212547\ldots$
+*A worked run.* Take $x = 3$, so $n = 0$ and $z = 3$. The table lists $x_k$ (exact up to $k = 5$, then rounded to 15 significant digits), the bit, and the partial sum $s_k = b_1/2 + \cdots + b_k/2^k$. The true value is $\log_{10} 3 = 0.4771212547\ldots$
 
 | $k$ | $x_{k-1}^2$ | $b_k$ | $x_k$ | $s_k$ | $\log_{10} 3 - s_k$ |
 |---|---|---|---|---|---|
@@ -355,7 +355,7 @@ The table has the exercises of Section 1.2.2. The kind is the class of spec 06.3
 | 1.2.2-29 | 20 | HM | K3 | `TAOCP.S1_2_2.Ex29.statement` | X1, 1.2.2-29 |
 | 1.2.2-30 | 12 |  | K3 | `TAOCP.S1_2_2.Ex30.statement` | X1, 1.2.2-30 |
 
-The order to do them. First do 1.2.2-1, 2, 3 and 4. They are quick checks of the definitions of the section: the smallest positive rational, a tail of nines, a negative power and a negative fractional power. Then do 1.2.2-12, 14, 15, 16, 17, 18, 20 and 21, which are short exercises on the rules of the logarithm; exercise 1.2.2-14 is the proof of eq. 1.2.2(12) that C1 gives above. Exercises 1.2.2-7, 9, 13 and 8 are the proofs that the book leaves out: the laws for integer exponents, the laws for rational exponents, the bound of Bernoulli that squeezes a real power, and the existence of the root. C1 proves each of these in the text, in its own form, so a reader can compare. Exercise 1.2.2-10 and 11 are about $\log_{10} 2$: it is irrational, and so no finite number of digits of the exponent decides the digits of the power. Exercises 1.2.2-19, 22 and 30 apply the logarithm to the size of a number, to the approximation $\lg x \approx \ln x + \log_{10} x$ and to a simplification. Exercise 1.2.2-29 is a calculus exercise about the best base. Exercises 1.2.2-24 to 28 belong to the computation of logarithms: 24 changes the method of eq. 1.2.2(18) to base $2$, 25 and 26 give a second method with shifts and additions and its error, 27 is the error bound of the squaring method, whose first form is proved in this chapter, and 28 is the matching method for the power $b^x$.
+The order to do them. First do 1.2.2-1, 2, 3 and 4. They are quick checks of the definitions of the section: the smallest positive rational, a tail of nines, a negative power and a negative fractional power. Then do 1.2.2-12, 14, 15, 16, 17, 18, 20 and 21, which are short exercises on the rules of the logarithm; exercise 1.2.2-14 is the proof of eq. 1.2.2(12) that C1 gives above. Exercises 1.2.2-7, 9, 13 and 8 are the proofs that the book leaves out: the laws for integer exponents, the laws for rational exponents, the bound of Bernoulli that squeezes a real power, and the existence of the root. C1 proves each of these in the text, in its own form, so a reader can compare. Exercises 1.2.2-10 and 11 are about $\log_{10} 2$: it is irrational, and so no finite number of digits of the exponent decides the digits of the power. Exercises 1.2.2-19, 22 and 30 apply the logarithm to the size of a number, to the approximation $\lg x \approx \ln x + \log_{10} x$ and to a simplification. Exercise 1.2.2-29 is a calculus exercise about the best base. Exercises 1.2.2-24 to 28 belong to the computation of logarithms: 24 changes the method of eq. 1.2.2(18) to base $2$, 25 and 26 give a second method with shifts and additions and its error, 27 is the error bound of the squaring method, whose first form is proved in this chapter, and 28 is the matching method for the power $b^x$.
 
 ### Lean
 
@@ -365,17 +365,17 @@ The Mathlib names that the statements of this section will use are these. The fi
 
 - The power with a real exponent is `Real.rpow`, written `x ^ y` for `x y : ℝ`. In Mathlib, `x ^ y` is defined for each real `x` by a formula with `Real.exp` and `Real.log`, not by the squeeze of eq. 1.2.2(7). For $x > 0$ the two definitions give the same value. The laws of eq. 1.2.2(5) are `Real.rpow_add` and `Real.rpow_mul`, and each needs the hypothesis $0 < x$ or $0 \le x$.
 - The logarithm is `Real.log`, the natural logarithm, and `Real.logb b x` is the logarithm to the base `b`. Mathlib defines it as `Real.log x / Real.log b`, so eq. 1.2.2(14) is the definition, and the book's proof is a proof about the definition in the book. Mathlib's `Real.log` is defined on all nonzero reals as the logarithm of the absolute value, and $\log 0 = 0$. The book's logarithm is defined only for $x > 0$. A faithful statement needs the hypothesis $0 < x$.
-- The rules of eq. 1.2.2(11) and eq. 1.2.2(12) are `Real.logb_mul` and a lemma of the form `Real.logb_rpow_eq_mul_logb_of_pos`, or `Real.log_mul` and `Real.log_rpow` for the natural logarithm. The exact names must be checked when the statements are written. The inverse pair of eq. 1.2.2(9) is `Real.rpow_logb` and `Real.logb_rpow`.
+- The rules of eq. 1.2.2(11) and eq. 1.2.2(12) are `Real.logb_mul` and `Real.logb_rpow_eq_mul_logb_of_pos`, or `Real.log_mul` and `Real.log_rpow` for the natural logarithm. The lemma `Real.logb_mul` asks only for $x \ne 0$ and $y \ne 0$, because Mathlib's logarithm uses the absolute value. The inverse pair of eq. 1.2.2(9) is `Real.rpow_logb` and `Real.logb_rpow`.
 - The binary logarithm $\lg$ is `Real.logb 2`.
-- The absolute value of a complex number is `Complex.abs` (or the norm `‖z‖`), and the product rule is the lemma that the norm is multiplicative.
+- The absolute value of a complex number is the norm `‖z‖`, and the product rule is `Complex.norm_mul`.
 - Eq. 1.2.2(18) is a loop with a real state. A Lean definition would be a function of $n$ steps on `ℚ` (an exact run) or on `ℝ`. The exact version on `ℚ` can be evaluated with `#eval`, and the invariant of eq. 1.2.2(19) is a statement by induction on the number of steps, in the manner of the method of assertions of Section 1.2.1.
 
 ### Notes and history
 
-The definition of $b^{p/q}$ as a root is due to Nicole Oresme (about 1360). John Wallis (1655) and Isaac Newton (1669) gave the way to define $b^x$ for a real exponent by a sequence of rational exponents. Logarithms were first printed by John Napier in 1614, after he worked out the natural logarithm, in a slightly changed form, around 1590. Henry Briggs published tables of base $10$ in 1624, and the method of Briggs, with a series of root extractions, is the ancestor of the shift-and-add method of exercise 1.2.2-25. The history of the concept is told in a series of articles by F. Cajori in the American Mathematical Monthly of 1913. The short symbol $\lg$ for the binary logarithm was suggested by E. M. Reingold.
+The definition of $b^{p/q}$ as a root is due to Nicole Oresme (about 1360). John Wallis (1655) and Isaac Newton (1669) gave the way to define $b^x$ for a real exponent by a sequence of rational exponents. Logarithms were first printed by John Napier in 1614, after he worked out the natural logarithm, in a slightly changed form, around 1590. Henry Briggs published tables of base $10$ in 1624, and the method of Briggs, with a series of root extractions, is the ancestor of the shift-and-add method of exercise 1.2.2-25. F. Cajori traced the history of the logarithm and the exponential in seven papers in volume 20 (1913) of the American Mathematical Monthly. The short symbol $\lg$ for the binary logarithm was suggested by E. M. Reingold.
 
 The definition of the real numbers by decimal expansions is for teaching. Modern analysis defines them by Dedekind cuts (1872) or by Cauchy sequences (G. Cantor, 1872), and proves that each real number has a decimal expansion with the uniqueness rule of this chapter. The proof of the existence of the logarithm in this chapter is the proof for the uniqueness and the existence of an inverse function from the order and the completeness of the real numbers. In a modern text it is shorter: $b^x$ is continuous and strictly increasing with range $(0, \infty)$, so it has an inverse. The account here follows the digit method of the book, because the same digit method is the algorithm of eq. 1.2.2(16) and eq. 1.2.2(18).
 
-The squaring method of eq. 1.2.2(18) is a form of the old method of finding the digits of a logarithm by repeated squaring. It is also the method with which a computer without a library finds a logarithm to a few bits. Methods that use shifts and additions only, in the style of Briggs, are in exercises 1.2.2-25 and 28, and have become the basis of the CORDIC method for trigonometric functions (J. E. Meggitt, 1962, and later authors).
+The squaring method of eq. 1.2.2(18) is a form of the old method of finding the digits of a logarithm by repeated squaring. Methods that use shifts and additions only, in the style of Briggs, are in exercises 1.2.2-25 and 28. Methods of the same kind compute the trigonometric functions: the CORDIC method of J. E. Volder (1959) and the pseudo-division of J. E. Meggitt (1962).
 
-The project has no errata of Section 1.2.2 to report for the statements of the text. The value of $10^{0.30102999}$ in eq. 1.2.2(8), to eleven digits, is $1.99999997392\ldots$, as given in the example of that block.
+The project has no errata of Section 1.2.2 to report for the statements of the text. The value of $10^{0.30102999}$ in eq. 1.2.2(8), to twelve significant digits, is $1.99999997392\ldots$, as given in the example of that block.
