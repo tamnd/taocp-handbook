@@ -4,11 +4,14 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Added
+
+- C1: the draft of Section 1.2.7, harmonic numbers: the asymptotic series of $H_n$, the zeta values at even arguments with a proof by Fourier series, the sums with $H_k$ and Theorem 1.2.7A, with complete proofs and the table of the 25 exercises.
+
 ## v0.0.2 - 2026-12-01
 
 ### Added
 
-- C1: the draft of Section 1.2.7, harmonic numbers: the asymptotic series of $H_n$, the zeta values at even arguments with a proof by Fourier series, the sums with $H_k$ and Theorem 1.2.7A, with complete proofs and the table of the 25 exercises.
 - P2, Concrete mathematics, Chapters 7 and 8 in draft: Vandermonde's convolution, binomial inversion, Abel's identity and other convolutions, multinomials, the Stirling numbers of both kinds, their inversion and identities, and the Eulerian numbers, with complete proofs, 62 exercises and their full solutions.
 - P2, Concrete mathematics, Chapters 3 and 4 in draft: differences and falling powers, summation by parts, Newton series, powers and logarithms, floors and ceilings, the operation mod and sums of floors, with complete proofs, 73 exercises and their full solutions.
 - P2, Concrete mathematics, Chapters 5 and 6 in draft: divisibility and the gcd, primes, congruences, the theorems of Fermat and Euler, permutations and factorials, the definition of the binomial coefficients, their basic identities and their real upper arguments, with complete proofs, 60 exercises and their full solutions.
