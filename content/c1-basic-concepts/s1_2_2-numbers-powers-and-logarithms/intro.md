@@ -1,0 +1,3 @@
+# Numbers, powers and logarithms
+
+Section 1.2.2 of TAOCP fixes the number systems of the book and builds the exponential and the logarithm on them. It defines a real number by its decimal expansion, a power $b^x$ first for integers, then for fractions, then for all real $x$, and the logarithm as the inverse of the power. It derives the three rules for logarithms, introduces the binary logarithm $\lg$ and the natural logarithm $\ln$, and ends with a method that computes a logarithm one binary digit at a time. This chapter of C1 explains each item of the section, proves each claim in full, and checks the numbers by computation.
