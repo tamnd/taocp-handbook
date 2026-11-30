@@ -8,6 +8,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- The first chapters of C1, Basic concepts, as the samples of the depth of the companion volumes: Section 1.1 (the five properties, the computational method $(Q, I, \Omega, f)$, Euclid's algorithm with its proofs of correctness and termination, its cost and the average $T_n$) and Section 1.2.1 (induction, the Fibonacci bound, Algorithm 1.2.1I, the extended Euclid algorithm 1.2.1E with its invariants, the method of assertions and the well-ordering). Each item of the two sections has a block with its Node line.
 - The outline `outlines/p2.md`: the twelve chapters of P2, Concrete mathematics, with their sections, their pages (550 in all) and, for each chapter, the numbered equations of TAOCP 1.2 that use its results.
 - `thb coverage`, which prints for each companion volume the number of nodes of kind definition, theorem, algorithm, program and analysis that its sections explain, and the number that they do not explain.
 - The coverage check of spec 11.3: each node of these five kinds of the section of a companion chapter must have exactly one Node line. It is a fault in a section with the status checked or reviewed and a warning in a draft. If the map has no nodes for the section yet, the check says that it cannot check the section.
