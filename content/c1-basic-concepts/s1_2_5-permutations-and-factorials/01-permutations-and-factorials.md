@@ -45,7 +45,7 @@ Node: 1.2.5-def-permutation · Lean: `Equiv.Perm`, from Mathlib
 
 **Example (the six orders of three letters, TAOCP eq. 1.2.5(1)).** The permutations of $\{a, b, c\}$ are $abc, acb, bac, bca, cab, cba$.
 
-Node: TADVJN5M00 · Lean: not yet stated
+Node: TADVJN5M00 · Lean: `TAOCP.S1_2_5.eq1`
 
 *Explanation.* The list is the whole set, in the order of the alphabet. It has six terms. A reader can see why: $a$, $b$ or $c$ leads, and the other two letters can follow in two orders. The list is the smallest case where the structure of the count shows. For $n = 2$ the two orders $ab$ and $ba$ do not tell much, and for $n = 4$ the list has $24$ terms and it is easy to lose one.
 
@@ -54,7 +54,7 @@ Node: TADVJN5M00 · Lean: not yet stated
 **Theorem (the number of $k$-permutations, TAOCP eq. 1.2.5(2)).** Let $p_{nk}$ be the number of $k$-permutations of $n$ objects. For each $k \ge 0$ the count is the product below. For $k = n$ it counts the permutations of $n$ objects, and for $k > n$ the product is $0$, which is also the right count:
 $$p_{nk} = n(n-1)\cdots(n-k+1) = \prod_{j=0}^{k-1}(n - j).$$
 
-Node: TA5084B8HM · Lean: `Nat.descFactorial`, from Mathlib
+Node: TA5084B8HM · Lean: `TAOCP.S1_2_5.eq2`, `TAOCP.S1_2_5.card_perm`
 
 *Explanation.* A $k$-permutation is made place by place. The first place gets any of the $n$ objects. The second place gets any object that is not in the first, so $n - 1$ are left. After $j$ places are full, $n - j$ objects are left for the next place. The count of the choices is the product of these numbers. The formula is a polynomial of degree $k$ in $n$, and Section 1.2.5 gives this polynomial a name in eq. (18). In Lean, `Nat.descFactorial n k` is this product, and for `k > n` it is $0$ since a factor $n - j$ is $0$ for $j = n$. Mathlib states the count of injective functions as `Fintype.card_embedding_eq`, and the count of permutations as `Fintype.card_perm`.
 
@@ -64,7 +64,7 @@ Node: TA5084B8HM · Lean: `Nat.descFactorial`, from Mathlib
 
 **Example (the six orders of three numbers, and two ways to go up one size, TAOCP eq. 1.2.5(3)).** The permutations of $\{1, 2, 3\}$ are $123, 132, 213, 231, 312, 321$. There are two methods that build the permutations of $\{1, \ldots, n\}$ from those of $\{1, \ldots, n-1\}$.
 
-Node: TA2BNR00CJ · Lean: not yet stated
+Node: TA2BNR00CJ · Lean: `TAOCP.S1_2_5.eq3`, `TAOCP.S1_2_5.card_perm_succ`
 
 *Explanation.* The relabeling to numbers is only to make the constructions work with order. The two methods make $n$ new permutations from each old one.
 
@@ -99,7 +99,7 @@ Each method gives four permutations of $\{1, 2, 3, 4\}$. The list of Method 2 fo
 **Definition (the factorial, TAOCP eq. 1.2.5(4)).** For a positive integer $n$,
 $$n! = 1 \cdot 2 \cdots n = \prod_{k=1}^{n} k.$$
 
-Node: TAE960YGFQ · Lean: `Nat.factorial`, from Mathlib
+Node: TAE960YGFQ · Lean: `TAOCP.S1_2_5.eq4`
 
 *Explanation.* The number $n!$, read "$n$ factorial", counts the orders of $n$ objects, so it equals $p_{nn}$. The two products $n(n-1)\cdots 1$ and $1 \cdot 2 \cdots n$ are the same by the commutative law of multiplication. In Lean, `Nat.factorial n`, written `n !`, is defined by `0! = 1` and `(n+1)! = (n+1) * n!`. The product form of eq. (4) is a theorem there (`Finset.prod_range_add_one_eq_factorial`).
 
@@ -109,7 +109,7 @@ Node: TAE960YGFQ · Lean: `Nat.factorial`, from Mathlib
 
 **Definition (the factorial of zero, TAOCP eq. 1.2.5(5)).** $0! = 1$.
 
-Node: TA2HWE9VM8 · Lean: `Nat.factorial_zero`, from Mathlib
+Node: TA2HWE9VM8 · Lean: `TAOCP.S1_2_5.eq5`
 
 *Explanation.* The product of zero factors is $1$ by the convention for empty products (Section 1.2.3). The convention is also the right count: a set with no objects has exactly one arrangement, the empty row. The value $0! = 1$ keeps the formula $n! = (n-1)!\,n$ true for $n = 1$, and the formula of eq. (21), $x^{\underline{k}} = x!/(x-k)!$, true for $k = x$. The same convention gives $\binom{n}{0} = 1$ in Section 1.2.6.
 
@@ -118,7 +118,7 @@ Node: TA2HWE9VM8 · Lean: `Nat.factorial_zero`, from Mathlib
 **Theorem (the recursion of the factorial, TAOCP eq. 1.2.5(6)).** For each positive integer $n$,
 $$n! = (n-1)!\,n.$$
 
-Node: TA2MWKDW86 · Lean: `Nat.factorial_succ`, from Mathlib
+Node: TA2MWKDW86 · Lean: `TAOCP.S1_2_5.eq6`
 
 *Explanation.* This is the rule behind both methods of building permutations: each permutation of $n - 1$ objects makes $n$ permutations of $n$ objects. It is also the single rule that, with $0! = 1$, fixes the factorials of all nonnegative integers. Later in the section the same rule, $\Gamma(x+1) = x\,\Gamma(x)$ of eq. (14), is the one that the extension to real numbers must keep. In Lean it is `Nat.factorial_succ n : (n + 1)! = (n + 1) * n !`, with the index shifted by one.
 
@@ -129,7 +129,7 @@ Node: TA2MWKDW86 · Lean: `Nat.factorial_succ`, from Mathlib
 **Theorem (Stirling's approximation, TAOCP eq. 1.2.5(7)).** For each $n \ge 1$,
 $$1 < \frac{n!}{\sqrt{2\pi n}\,(n/e)^n} < e^{1/(12n)}.$$
 
-Node: TAX5X8WQPJ · Lean: `Stirling.tendsto_stirlingSeq_sqrt_pi`, from Mathlib
+Node: TAX5X8WQPJ · Lean: `TAOCP.S1_2_5.eq7` (partial)
 
 *Explanation.* The bound says that the ratio of $n!$ to $\sqrt{2\pi n}\,(n/e)^n$ tends to $1$ as $n \to \infty$. This limit is the meaning of the sign $\approx$ in the formula $n! \approx \sqrt{2\pi n}\,(n/e)^n$ of eq. (7). The formula says that $n!$ is about $\sqrt{2\pi n}$ times $(n/e)^n$. The factor $(n/e)^n$ is the main growth. The factor $\sqrt{2\pi n}$ is a correction of lower order. The sharper bound shows that the ratio exceeds $1$ by less than $e^{1/(12n)} - 1$, which is a little more than $1/(12n)$: the bound is $8.7\%$ for $n = 1$ and $0.42\%$ for $n = 20$, and the true excess is $8.4\%$ and $0.42\%$. In practice the formula is used in the form $\ln n! = n \ln n - n + \tfrac12 \ln(2\pi n) + O(1/n)$, which turns a product into a sum that can be added. The book proves (7) in Section 1.2.11.2 and gives a cruder bound in exercise 24. In Lean, Mathlib has the statement as a limit: `Stirling.stirlingSeq n` is $n!/(\sqrt{2n}\,(n/e)^n)$ and `Stirling.tendsto_stirlingSeq_sqrt_pi` says that it tends to $\sqrt\pi$, which is the same claim, since $\sqrt{2n}\sqrt\pi = \sqrt{2\pi n}$.
 
@@ -164,7 +164,7 @@ Now $\binom{2n}{n} = \frac{(2n)!}{(n!)^2}$, and in terms of $s_n$ this is $\frac
 **Theorem (the exponent of a prime in $n!$, Legendre's rule, TAOCP eq. 1.2.5(8)).** Let $p$ be a prime and $n \ge 0$. The largest $\mu$ with $p^\mu \mid n!$ is
 $$\mu = \left\lfloor \frac{n}{p} \right\rfloor + \left\lfloor \frac{n}{p^2} \right\rfloor + \left\lfloor \frac{n}{p^3} \right\rfloor + \cdots = \sum_{k \ge 1}\left\lfloor \frac{n}{p^k} \right\rfloor.$$
 
-Node: TABMAWKDEM · Lean: `Nat.Prime.emultiplicity_factorial`, from Mathlib
+Node: TABMAWKDEM · Lean: `TAOCP.S1_2_5.eq8`, `TAOCP.S1_2_5.eq8_padic`
 
 *Explanation.* The sum is written as an infinite sum, but it has finitely many nonzero terms, since $\lfloor n/p^k \rfloor = 0$ as soon as $p^k > n$. Each term can come from the one before it by an integer division, since $\lfloor n/p^{k+1} \rfloor = \lfloor \lfloor n/p^k \rfloor / p \rfloor$ (Section 1.2.4). This gives a fast way to find $\mu$: divide $n$ by $p$, throw away the remainder, add the quotient to a sum, and repeat with the quotient. Mathlib states the rule as `Nat.Prime.emultiplicity_factorial`, with the sum on a finite range `Finset.Ico 1 b` for any $b$ larger than $\log_p n$.
 
@@ -185,7 +185,7 @@ The exponent of $p$ in the product $n! = \prod_{m=1}^n m$ is the sum of the expo
 **Definition (the termial, TAOCP eq. 1.2.5(9)).** For a positive integer $n$ the *termial* of $n$ is
 $$n? = 1 + 2 + \cdots + n = \sum_{k=1}^{n} k.$$
 
-Node: TAV952E1A7 · Lean: `Finset.sum_range_id_mul_two`, from Mathlib
+Node: TAV952E1A7 · Lean: `TAOCP.S1_2_5.termial`
 
 *Explanation.* The name is the book's own, and it is a game: the termial is to the sum what the factorial is to the product. It is useful as a laboratory. The sum has a closed form, which extends to all real $n$ at once, and the question of what $n!$ should mean for non-integers is easier to see with this model first. Mathlib does not name the termial, but `Finset.sum_range_id_mul_two n : (∑ i ∈ range n, i) * 2 = n * (n - 1)` is its closed form, with the sum over $0, \ldots, n-1$ (use $n + 1$ for $n$).
 
@@ -193,7 +193,7 @@ Node: TAV952E1A7 · Lean: `Finset.sum_range_id_mul_two`, from Mathlib
 
 **Theorem (the closed form of the termial, TAOCP eq. 1.2.5(10)).** For each positive integer $n$, $$n? = \tfrac12\,n(n+1).$$ The right side defines $x?$ for each real $x$, and then $x? = x + (x-1)?$ for all real $x$.
 
-Node: TA3MNK0ZC3 · Lean: `Finset.sum_range_id_mul_two`, from Mathlib
+Node: TA3MNK0ZC3 · Lean: `TAOCP.S1_2_5.eq10`, `TAOCP.S1_2_5.termialReal` (partial)
 
 *Explanation.* The formula is the arithmetic series of Section 1.2.3 (that section's eq. (15)). The book uses it to show how an extension of a function from the integers to the reals can be found: pick a formula that holds for integers and that makes sense for real arguments. For the termial this is easy and the extension is polynomial. The identity $x? = x + (x-1)?$ is the analogue of $n! = n\,(n-1)!$, and it is the rule that the extension keeps.
 
@@ -232,7 +232,7 @@ Node: TAKJDAFN4G · Lean: not yet stated
 **Definition (the factorial as Euler's limit, TAOCP eq. 1.2.5(13)).** For each real or complex number $n$ that is not a negative integer, the limit below exists, and it is the value of $n!$. For a negative integer $n$ the denominator contains the factor $0$ for large $m$, and the value is taken to be infinite.
 $$n! = \lim_{m\to\infty}\frac{m^n\,m!}{(n+1)(n+2)\cdots(n+m)}.$$
 
-Node: TAXD28BRRQ · Lean: `Real.GammaSeq_tendsto_Gamma`, from Mathlib
+Node: TAXD28BRRQ · Lean: `TAOCP.S1_2_5.eq13` (partial)
 
 *Explanation.* This is the extension that works. It is built from one idea: the ratio $(n+m)!/m!$ is a product of $n$ factors that are each about $m$ when $m$ is large, so $(n+m)!/m! \approx m^n$ for integer $n$. Solving for $n!$ gives the form of the limit. For an integer $n \ge 0$ the product $(n+1)\cdots(n+m)$ is $(n+m)!/n!$ and the limit reduces to $n!$ by an exact calculation. For a non-integer $n$ the same formula is used as a definition, and the convergence has to be proved. Mathlib states the limit in the form of eq. (15): `Real.GammaSeq s m` is the quotient of (15) with $x = s$, and `Real.GammaSeq_tendsto_Gamma` says that it tends to `Real.Gamma s`. At $s = n + 1$ that quotient is the quotient of (13) times $m/(n+m+1)$, a factor that tends to $1$. Exercises 8 and 22 of the book explain why (13) is a reasonable choice.
 
@@ -248,7 +248,7 @@ The first factor tends to $1$. The factors of the product are $1 + \varepsilon_k
 
 **Theorem (the gamma function and the factorial, TAOCP eq. 1.2.5(14)).** For each $x$ that is not a negative integer, $$x! = \Gamma(x+1), \qquad\text{and}\qquad \Gamma(x+1) = x\,\Gamma(x)\ \text{ for each } x \notin \{0, -1, -2, \ldots\}.$$
 
-Node: TAT6P5YAK2 · Lean: `Real.Gamma_add_one`, from Mathlib
+Node: TAT6P5YAK2 · Lean: `TAOCP.S1_2_5.eq14`, `TAOCP.S1_2_5.eq14_factorial` (partial)
 
 *Explanation.* This is a change of notation due to Legendre. The function $\Gamma(x) = (x-1)!$ is the factorial moved one step to the left. It is neater in many formulas, for instance in those with $\Gamma(x)\Gamma(1-x)$ and in the integral $\int_0^\infty e^{-t}t^{x-1}\,dt$. The identity $\Gamma(x+1) = x\Gamma(x)$ is the rule $n! = n\,(n-1)!$ for real $x$. In Mathlib, `Real.Gamma_add_one` says `Real.Gamma (s + 1) = s * Real.Gamma s` for `s ≠ 0`, and `Real.Gamma_nat_eq_factorial` says `Real.Gamma (n + 1) = n !`.
 
@@ -259,7 +259,7 @@ Node: TAT6P5YAK2 · Lean: `Real.Gamma_add_one`, from Mathlib
 **Definition (the gamma function as a limit, TAOCP eq. 1.2.5(15)).** For $x$ not zero and not a negative integer,
 $$\Gamma(x) = \frac{x!}{x} = \lim_{m\to\infty}\frac{m^x\,m!}{x(x+1)(x+2)\cdots(x+m)}.$$
 
-Node: TAN3FDZEVK · Lean: `Real.GammaSeq_tendsto_Gamma`, from Mathlib
+Node: TAN3FDZEVK · Lean: `TAOCP.S1_2_5.eq15` (partial)
 
 *Explanation.* This is (13) with a different bookkeeping: the factor $x$ moves from the numerator to the denominator, so that the quotient has a pole at $x = 0$ and at each negative integer, where one denominator factor is $0$. The graph of $\Gamma$ on the real line has a pole at each of $0, -1, -2, \ldots$ and a single minimum for $x > 0$, at $x \approx 1.46163$ where $\Gamma \approx 0.88560$ (the book's Fig. 7). In Mathlib, `Real.Gamma` is defined by the integral for $x > 0$ and by the functional equation for the rest, and it agrees with the limit by `Real.GammaSeq_tendsto_Gamma`.
 
@@ -272,7 +272,7 @@ Node: TAN3FDZEVK · Lean: `Real.GammaSeq_tendsto_Gamma`, from Mathlib
 **Theorem (the reflection formula, TAOCP eq. 1.2.5(16)).** For each $z$ that is not an integer,
 $$(-z)!\,\Gamma(z) = \frac{\pi}{\sin\pi z}.$$
 
-Node: TAAPFX3WDA · Lean: `Complex.Gamma_mul_Gamma_one_sub`, from Mathlib
+Node: TAAPFX3WDA · Lean: `TAOCP.S1_2_5.eq16` (partial)
 
 *Explanation.* Since $(-z)! = \Gamma(1-z)$, the formula says $\Gamma(z)\Gamma(1-z) = \pi/\sin\pi z$. It links the values at $z$ and at $1 - z$. It shows that $\Gamma$ never takes the value $0$ (the right side is never $0$), and it gives the value $\Gamma(\tfrac12) = \sqrt\pi$ at once. It is the tool that makes $1/\Gamma(z)$ an entire function (exercise 1.2.7-24 of the book). In Mathlib it is `Complex.Gamma_mul_Gamma_one_sub (z : ℂ) : Gamma z * Gamma (1 - z) = π / sin (π * z)`.
 
@@ -296,7 +296,7 @@ Node: TAZDRQAGCW · Lean: not yet stated
 **Definition (the falling power, TAOCP eq. 1.2.5(18)).** For a positive integer $k$ and any $x$, the falling power $x^{\underline{k}}$, read "$x$ to the $k$ falling", is the product below. By the convention for empty products $x^{\underline 0} = 1$.
 $$x^{\underline{k}} = x(x-1)\cdots(x-k+1) = \prod_{j=0}^{k-1}(x - j).$$
 
-Node: TAYMSEK4R4 · Lean: `TAOCP.fallingPow`
+Node: TAYMSEK4R4 · Lean: `TAOCP.fallingPow`, `TAOCP.S1_2_5.eq18`
 
 *Explanation.* The falling power is the product of $k$ factors that start at $x$ and fall by $1$ each time. It is a polynomial in $x$ of degree $k$. The number $p_{nk}$ of eq. (2) is $n^{\underline k}$, and $n^{\underline n} = n!$. In Lean, `TAOCP.fallingPow x k` is the value of `descPochhammer R k` at $x$, for $x$ in any ring. For natural numbers it agrees with `Nat.descFactorial n k` of Mathlib, by `TAOCP.fallingPow_natCast`.
 
@@ -305,7 +305,7 @@ Node: TAYMSEK4R4 · Lean: `TAOCP.fallingPow`
 **Definition (the rising power, TAOCP eq. 1.2.5(19)).** For a positive integer $k$ and any $x$, the rising power $x^{\overline{k}}$, read "$x$ to the $k$ rising", is the product below, and $x^{\overline 0} = 1$.
 $$x^{\overline{k}} = x(x+1)\cdots(x+k-1) = \prod_{j=0}^{k-1}(x + j).$$
 
-Node: TAHQZSJ0KG · Lean: `TAOCP.risingPow`
+Node: TAHQZSJ0KG · Lean: `TAOCP.risingPow`, `TAOCP.S1_2_5.eq19`
 
 *Explanation.* The rising power has the same $k$ factors but they grow. Like the falling power, it is a polynomial of degree $k$ in $x$. It also counts: for a positive integer $x$, the number $x^{\overline k}/k!$ is the number of multisets of size $k$ whose elements come from $x$ kinds. In Lean, `TAOCP.risingPow x k` is the value of `ascPochhammer R k` at $x$. In Mathlib, `Nat.ascFactorial n k` equals $n(n+1)\cdots(n+k-1)$ in the current convention (earlier versions started at $n+1$), and `TAOCP.risingPow_natCast` links the two.
 
@@ -314,7 +314,7 @@ Node: TAHQZSJ0KG · Lean: `TAOCP.risingPow`
 **Theorem (falling and rising powers are related, TAOCP eq. 1.2.5(20)).** For each integer $k \ge 0$ and each $x$,
 $$x^{\overline k} = (x + k - 1)^{\underline k} = (-1)^k\,(-x)^{\underline k}.$$
 
-Node: TAEYMGYQSX · Lean: `TAOCP.fallingPow_eq_risingPow`
+Node: TAEYMGYQSX · Lean: `TAOCP.fallingPow_eq_risingPow`, `TAOCP.S1_2_5.eq20_left`, `TAOCP.S1_2_5.eq20_right`
 
 *Explanation.* Two reductions follow. A rising power is a falling power that starts at the other end, and it is a falling power of $-x$ with a sign. So each result about one kind gives a result about the other. In Lean, `TAOCP.fallingPow_eq_risingPow x k : fallingPow x k = risingPow (x - k + 1) k` is the first equality with $x$ replaced by $x - k + 1$, and `TAOCP.risingPow_neg x k : risingPow (-x) k = (-1) ^ k * fallingPow x k` is the second with $x$ replaced by $-x$. For natural numbers Mathlib has `Nat.add_descFactorial_eq_ascFactorial' (n k : ℕ) : (n + k - 1).descFactorial k = n.ascFactorial k`.
 
@@ -325,7 +325,7 @@ Node: TAEYMGYQSX · Lean: `TAOCP.fallingPow_eq_risingPow`
 **Theorem (falling and rising powers by factorials and gamma, TAOCP eq. 1.2.5(21)).** Whenever the quotients are defined,
 $$x^{\underline{k}} = \frac{x!}{(x-k)!} = \frac{\Gamma(x+1)}{\Gamma(x-k+1)}, \qquad x^{\overline{k}} = \frac{\Gamma(x+k)}{\Gamma(x)}.$$
 
-Node: TA2Z3K9STM · Lean: `TAOCP.risingPow_eq_Gamma_div`
+Node: TA2Z3K9STM · Lean: `TAOCP.risingPow_eq_Gamma_div`, `TAOCP.S1_2_5.eq21_falling`, `TAOCP.S1_2_5.eq21_rising`
 
 *Explanation.* The right sides make sense for each $k$ for which the two gamma values exist, so they define $x^{\underline k}$ and $x^{\overline k}$ for non-integer $k$ too. This is the use that the book suggests. The conditions are that $x + 1$ and $x - k + 1$ are not poles (are not nonpositive integers) for the first formula, and the same for $x$ and $x + k$ in the second. In Lean, `TAOCP.risingPow_eq_Gamma_div` states the second formula for real $x$ that is not $0$ or a negative integer. For natural numbers, `Nat.descFactorial_eq_div (h : k ≤ n) : n.descFactorial k = n ! / (n - k)!` is the first formula, and `Nat.ascFactorial_eq_div (n k : ℕ) : (n + 1).ascFactorial k = (n + k)! / n !` is the second with $x = n + 1$.
 
@@ -375,16 +375,22 @@ The order to do them: start with 1.2.5-1, 2 and 3, which fix the counts of eq. (
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main solves no exercise of Section 1.2.5 yet (the file `TAOCP/Solutions/S1_2_5.lean` imports no exercise). Its file `TAOCP/Notation/Pochhammer.lean` has the falling and rising powers of eqs. (18) to (21): `TAOCP.fallingPow`, `TAOCP.risingPow`, `TAOCP.fallingPow_eq_risingPow`, `TAOCP.risingPow_neg` and `TAOCP.risingPow_eq_Gamma_div`. The other Node lines of this chapter name Mathlib or say "not yet stated". The Mathlib names that the statements will use are these. Each name was found in the source of Mathlib.
+The Lean code of tamnd/taocp-lean at main has the file `TAOCP/V1/S1_2_5.lean`, in the namespace `TAOCP.S1_2_5`. It states eqs. (1) to (8), (10) and (13) to (16) and (18) to (21). The falling and rising powers are defined in `TAOCP/Notation/Pochhammer.lean` as `TAOCP.fallingPow` and `TAOCP.risingPow`. The file `TAOCP/Solutions/S1_2_5.lean` imports no exercise yet. The Node lines name the declarations. Where the Lean statement is weaker, the Node line says "partial". The block on the permutations as a definition names `Equiv.Perm` of Mathlib.
 
-- The factorial: `Nat.factorial` (written `n !`), with `Nat.factorial_zero` and `Nat.factorial_succ`. The number of permutations is `Fintype.card_perm`, and the number of injective functions is `Fintype.card_embedding_eq`. The type of permutations is `Equiv.Perm`.
-- The falling and rising powers: `Nat.descFactorial` and `Nat.ascFactorial`, with `Nat.descFactorial_eq_div`, `Nat.ascFactorial_eq_div` and `Nat.add_descFactorial_eq_ascFactorial'`. For real arguments, `descPochhammer` and `ascPochhammer`. Note that `Nat.ascFactorial n k` is $n(n+1)\cdots(n+k-1)$ in the present Mathlib, which is the rising power of the book.
-- Legendre's rule: `Nat.Prime.emultiplicity_factorial`, with the sum on `Finset.Ico 1 b`. `Nat.factorization_factorial` gives the same exponent as a value of the factorization of $n!$.
-- The gamma function: `Real.Gamma` and `Complex.Gamma`, `Real.Gamma_add_one`, `Real.Gamma_nat_eq_factorial`, `Real.GammaSeq_tendsto_Gamma` (Euler's limit, eq. (13) and (15)), `Complex.Gamma_mul_Gamma_one_sub` (eq. (16)) and `Real.Gamma_one_half_eq`. The integral form is `Real.Gamma_eq_integral`. The log-convexity route to uniqueness of $\Gamma$, `Real.eq_Gamma_of_log_convex` (Bohr and Mollerup), is the theorem that fixes the extension among all functions that obey the recursion.
-- Stirling's formula: `Stirling.tendsto_stirlingSeq_sqrt_pi`. The sharper bound of this chapter is not in Mathlib.
-- Derangements, for the proof of eq. (11): `numDerangements` and `card_derangements_eq_numDerangements`.
+Not yet stated: the series of eqs. (11) and (12) and Hankel's integral of eq. (17).
 
-The statements that the project will add are: eq. (2) as `Nat.descFactorial` and the count of injections, eq. (8) as a statement about `Nat.factorization`, and eq. (11) for natural $n$. The reflection formula for real $z$ is already `Real.Gamma_mul_Gamma_one_sub` in Mathlib. Hankel's integral (17) needs contour integrals, which Mathlib does not yet have in this form, so it will be stated and left open as a hypothesis until it does.
+The points where Lean differs from the book are these.
+
+- Eqs. (1) and (3) list the permutations of `['a', 'b', 'c']` and of `[1, 2, 3]` as a set. `TAOCP.S1_2_5.card_perm` and `TAOCP.S1_2_5.card_perm_succ` give the count $n!$ and the recurrence of the two construction methods.
+- Eq. (2) counts the injections of `Fin k` into `Fin n`, and the result is the falling power.
+- Eq. (7) states Stirling's approximation as an asymptotic equivalence (the ratio tends to 1). The two-sided bound $1 < n!/(\sqrt{2\pi n}(n/e)^n) < e^{1/(12n)}$ of the handbook is not stated.
+- Eq. (8) is stated with a bound $b$ above $\log_p n$ on the sum, and `TAOCP.S1_2_5.eq8_padic` states it with `padicValNat`. Division on `ℕ` rounds down, so `n / p ^ k` is $\lfloor n/p^k \rfloor$.
+- Eq. (10) is stated for natural $n$. The termial of a real number is `TAOCP.S1_2_5.termialReal`, and the rule $x? = x + (x-1)?$ for real $x$ is not stated.
+- Eqs. (13), (15) and (16) are stated for real numbers, not for complex numbers. Mathlib gives $\Gamma(x) = 0$ at the poles, so `TAOCP.S1_2_5.eq15` and `TAOCP.S1_2_5.eq16` hold there but say nothing. `TAOCP.S1_2_5.eq13` asks that $x$ is not a negative integer.
+- Eq. (14): `TAOCP.S1_2_5.eq14` is the recursion $\Gamma(x + 1) = x\,\Gamma(x)$ for real $x \ne 0$, and `TAOCP.S1_2_5.eq14_factorial` is $n! = \Gamma(n + 1)$ for natural $n$ only. The statement $x! = \Gamma(x + 1)$ for real $x$ is the definition by eq. (13), and it is not a separate declaration.
+- Eq. (21): the Gamma forms are stated for real $x$ with the hypothesis that the Gamma arguments are not poles.
+
+The Mathlib names that the statements use are these. The factorial is `Nat.factorial`. The falling and rising powers have the bridges `Nat.descFactorial` and `Nat.ascFactorial`, and `Nat.ascFactorial n k` is $n(n+1)\cdots(n+k-1)$. The gamma function is `Real.Gamma` and `Complex.Gamma`, with `Real.Gamma_nat_eq_factorial`, `Real.GammaSeq_tendsto_Gamma` for the limit of eq. (13), `Complex.Gamma_mul_Gamma_one_sub` and `Real.Gamma_mul_Gamma_one_sub` for the reflection formula, and `Real.eq_Gamma_of_log_convex` (Bohr and Mollerup) for the uniqueness of the extension. Stirling's formula is `Stirling.tendsto_stirlingSeq_sqrt_pi`. Derangements, for the proof of eq. (11), are `numDerangements` and `card_derangements_eq_numDerangements`.
 
 ### Notes and history
 

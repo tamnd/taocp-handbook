@@ -63,7 +63,7 @@ Node: TA6XKFMSAA · Lean: not yet stated
 **Theorem C1.1.2.3.4 (the distributive law, TAOCP eq. 1.2.3(4)).** For finite sets $R$ and $S$ of integers,
 $$\Bigl(\sum_{R(i)} a_i\Bigr)\Bigl(\sum_{S(j)} b_j\Bigr) = \sum_{R(i)} \Bigl(\sum_{S(j)} a_i b_j\Bigr).$$
 
-Node: TAT0EPRN7R · Lean: not yet stated
+Node: TAT0EPRN7R · Lean: `TAOCP.S1_2_3.eq4`
 
 Scope. The same holds for infinite sums when both sums on the left are convergent (exercise 1.2.3-5). Absolute convergence is not needed.
 
@@ -78,7 +78,7 @@ Infinite case. Let $A = \sum_R a_i$ and $B = \sum_S b_j$ be convergent in the se
 **Theorem C1.1.2.3.5 (the change of the index, TAOCP eq. 1.2.3(5)).** Let $R(i)$ be a relation and let $p$ be a function from the integers to the integers. Suppose that $p$ maps the set $\{j : R(p(j))\}$ one to one onto the set $\{i : R(i)\}$. Then
 $$\sum_{R(i)} a_i = \sum_{R(j)} a_j = \sum_{R(p(j))} a_{p(j)}.$$
 
-Node: TARPT5ZEHK · Lean: not yet stated
+Node: TARPT5ZEHK · Lean: `TAOCP.S1_2_3.eq5`, `TAOCP.S1_2_3.eq5_book`
 
 Scope. The first equality only renames the index. The second one is a change of the index by the function $p$. For a finite set it always holds. For an infinite sum it holds for $p(j) = c + j$ and $p(j) = c - j$ with any integer $c$, and for each $p$ when $\sum_{R(i)} |a_i|$ is finite.
 
@@ -95,7 +95,7 @@ The absolutely convergent case. Let $\sum_{R(i)} |a_i|$ be convergent and let $T
 **Example C1.1.2.3.6 (a shift of the index, TAOCP eq. 1.2.3(6)).** For integers $n \ge 1$:
 $$\sum_{1 \le j \le n} a_j = \sum_{1 \le j - 1 \le n} a_{j-1} = \sum_{2 \le j \le n + 1} a_{j-1}.$$
 
-Node: TABDYK947N · Lean: not yet stated
+Node: TABDYK947N · Lean: `TAOCP.S1_2_3.eq6`
 
 *Explanation.* This is eq. 1.2.3(5) with $p(j) = j - 1$. The relation $1 \le j - 1 \le n$ is the same as $2 \le j \le n + 1$, by adding $1$ to each part. The index moves up by one, and the term moves down by one. Both of these shifts are needed to get a sum into a form where it can be combined with another sum: the derivation of eq. 1.2.3(14) below uses exactly this shift.
 
@@ -104,7 +104,7 @@ Node: TABDYK947N · Lean: not yet stated
 **Theorem C1.1.2.3.7 (the interchange of two sums, TAOCP eq. 1.2.3(7)).** For finite sets $R$ and $S$,
 $$\sum_{R(i)} \sum_{S(j)} a_{ij} = \sum_{S(j)} \sum_{R(i)} a_{ij}.$$
 
-Node: TA09P1QYVS · Lean: not yet stated
+Node: TA09P1QYVS · Lean: `TAOCP.S1_2_3.eq7`
 
 Scope. For infinite sets, the interchange is valid when $\sum_{R(i)} \sum_{S(j)} |a_{ij}|$ exists, and also when one of $R$ and $S$ is finite and each infinite sum that occurs is convergent.
 
@@ -119,7 +119,7 @@ Scope. For infinite sets, the interchange is valid when $\sum_{R(i)} \sum_{S(j)}
 **Theorem C1.1.2.3.8 (the sum of a sum, TAOCP eq. 1.2.3(8)).** For a finite set $R$ and numbers $b_i$ and $c_i$,
 $$\sum_{R(i)} (b_i + c_i) = \sum_{R(i)} b_i + \sum_{R(i)} c_i.$$
 
-Node: TAS2J49EG5 · Lean: not yet stated
+Node: TAS2J49EG5 · Lean: `TAOCP.S1_2_3.eq8`
 
 Scope. The same holds for infinite sums when the two sums on the right are convergent.
 
@@ -132,7 +132,7 @@ Scope. The same holds for infinite sums when the two sums on the right are conve
 **Theorem C1.1.2.3.9 (the interchange when the inner range depends on the outer index, TAOCP eq. 1.2.3(9)).** Let $R(i)$ and $S(i, j)$ be relations, with finitely many pairs $(i, j)$ for which both hold. Define $R'(i, j)$ as the relation "$R(i)$ and $S(i, j)$", and define $S'(j)$ as the relation "$R'(i, j)$ holds for at least one integer $i$". Then
 $$\sum_{R(i)} \sum_{S(i,j)} a_{ij} = \sum_{S'(j)} \sum_{R'(i,j)} a_{ij}.$$
 
-Node: TAP3JGY2XE · Lean: not yet stated
+Node: TAP3JGY2XE · Lean: `TAOCP.S1_2_3.eq9`
 
 *Explanation.* Both sides add the number $a_{ij}$ once for each pair $(i, j)$ that satisfies $R(i)$ and $S(i, j)$. The left side groups the pairs by $i$. The right side groups them by $j$. The relations $S'$ and $R'$ are the correct new limits: $S'(j)$ keeps only the columns $j$ that have a term, and $R'(i, j)$ keeps in column $j$ the rows $i$ that have a term. The relation $S'$ can be hard to write in a simple form, and the example of eq. 1.2.3(10) shows a case where it is easy. Eq. 1.2.3(7) is the special case where $S(i, j)$ does not depend on $i$.
 
@@ -143,7 +143,7 @@ Node: TAP3JGY2XE · Lean: not yet stated
 **Example C1.1.2.3.10 (a triangle of indices, TAOCP eq. 1.2.3(10)).** For $n \ge 1$,
 $$\sum_{i=1}^n \sum_{j=1}^i a_{ij} = \sum_{j=1}^n \sum_{i=j}^n a_{ij}.$$
 
-Node: TA05RYNQEA · Lean: not yet stated
+Node: TA05RYNQEA · Lean: `TAOCP.S1_2_3.eq10`
 
 *Explanation.* Here $R(i)$ is $1 \le i \le n$ and $S(i, j)$ is $1 \le j \le i$. The relation $S'(j)$ is "there is an $i$ with $1 \le i \le n$ and $1 \le j \le i$", which means $1 \le j \le n$: such an $i$ needs $1 \le j \le i \le n$, and for $1 \le j \le n$ the choice $i = n$ works. The relation $R'(i, j)$ is $1 \le i \le n$ and $1 \le j \le i$, that is $j \le i \le n$ together with $1 \le j$. The picture is a triangle of cells: the left side adds it by rows, the right side by columns.
 
@@ -152,7 +152,7 @@ Node: TA05RYNQEA · Lean: not yet stated
 **Theorem C1.1.2.3.11 (the sum over a union and an intersection, TAOCP eq. 1.2.3(11)).** Let $R(j)$ and $S(j)$ be relations with finite sums. Then
 $$\sum_{R(j)} a_j + \sum_{S(j)} a_j = \sum_{R(j) \text{ or } S(j)} a_j + \sum_{R(j) \text{ and } S(j)} a_j.$$
 
-Node: TAK6H7XXM8 · Lean: not yet stated
+Node: TAK6H7XXM8 · Lean: `TAOCP.S1_2_3.eq11`
 
 Scope. For infinite sums the same holds when three of the four sums are convergent, and then the fourth is too.
 
@@ -165,7 +165,7 @@ Scope. For infinite sums the same holds when three of the four sums are converge
 **Example C1.1.2.3.12 (two ranges that share one index, TAOCP eq. 1.2.3(12)).** For integers $1 \le m \le n$,
 $$\sum_{1 \le j \le m} a_j + \sum_{m \le j \le n} a_j = \sum_{1 \le j \le n} a_j + a_m.$$
 
-Node: TA745K9V0X · Lean: not yet stated
+Node: TA745K9V0X · Lean: `TAOCP.S1_2_3.eq12`
 
 *Explanation.* This is eq. 1.2.3(11) with $R(j)$ equal to $1 \le j \le m$ and $S(j)$ equal to $m \le j \le n$. The union is $1 \le j \le n$. The intersection is $j = m$ only, so its sum is the single term $a_m$. A person who sums the first $m$ terms and then the terms from $m$ to $n$ counts $a_m$ twice, and the formula takes it away once.
 
@@ -174,7 +174,7 @@ Node: TA745K9V0X · Lean: not yet stated
 **Theorem C1.1.2.3.13 (the sum over a triangle of products, TAOCP eq. 1.2.3(13)).** For numbers $a_0, \ldots, a_n$,
 $$\sum_{i=0}^n \sum_{j=0}^i a_i a_j = \frac12 \Bigl(\Bigl(\sum_{i=0}^n a_i\Bigr)^2 + \sum_{i=0}^n a_i^2\Bigr).$$
 
-Node: TAQS8MZ2E4 · Lean: not yet stated
+Node: TAQS8MZ2E4 · Lean: `TAOCP.S1_2_3.eq13`, `TAOCP.S1_2_3.eq13_div`
 
 *Explanation.* The left side is the sum of the products $a_i a_j$ for all pairs with $j \le i$. The full square sum $\sum_i \sum_j a_i a_j$ is the square of the sum, and it has each product with $i \ne j$ twice (as $a_i a_j$ and as $a_j a_i$) and each square $a_i^2$ once. So the triangle (which has each product once, with the diagonal) is half of the square plus half of the diagonal. This is the first example of how the four rules together give a formula. The generalization to three indices is exercise 1.2.3-29.
 
@@ -185,7 +185,7 @@ Node: TAQS8MZ2E4 · Lean: not yet stated
 **Theorem C1.1.2.3.14 (the sum of a geometric progression, TAOCP eq. 1.2.3(14)).** Let $x \ne 1$ and $n \ge 0$. Then
 $$\sum_{0 \le j \le n} a x^j = a \, \frac{1 - x^{n+1}}{1 - x}.$$
 
-Node: TA1ZHGJJ22 · Lean: not yet stated
+Node: TA1ZHGJJ22 · Lean: `TAOCP.S1_2_3.eq14`
 
 *Explanation.* The terms $a, ax, ax^2, \ldots$ each get the factor $x$ from the one before. The derivation of the book does not guess the answer. It writes the sum $S$ in two ways, one by splitting off the first term and one by pulling out the factor $x$ and shifting, and it solves the equation for $S$. For $x = 1$ the formula has the form $0/0$, and the sum is $(n + 1)a$ (exercise 1.2.3-11). The case $n = -1$ also works if the sum is empty: the formula gives $a(1 - x^0)/(1 - x) = 0$ (exercise 1.2.3-9).
 
@@ -198,7 +198,7 @@ Node: TA1ZHGJJ22 · Lean: not yet stated
 **Theorem C1.1.2.3.15 (the sum of an arithmetic progression, TAOCP eq. 1.2.3(15)).** For $n \ge 0$,
 $$\sum_{0 \le j \le n} (a + bj) = a(n + 1) + \tfrac12 b n (n + 1).$$
 
-Node: TA002PWA11 · Lean: not yet stated
+Node: TA002PWA11 · Lean: `TAOCP.S1_2_3.eq15`
 
 *Explanation.* The terms $a, a + b, a + 2b, \ldots$ increase by the same step $b$. The first term is $a$ and the last term is $a + bn$, so their mean is $a + \tfrac12 bn$. The terms are placed symmetrically about this mean, and the sum is $n + 1$ copies of it. The proof of the book reverses the order of the terms with the reflection $j \to n - j$ and adds the sum to itself, so that the terms of the sum cancel their dependence on $j$.
 
@@ -208,7 +208,7 @@ Node: TA002PWA11 · Lean: not yet stated
 
 **Definition C1.1.2.3.16 (the bracket of a statement, TAOCP eq. 1.2.3(16)).** For a statement $P$, the bracket is $[P] = 1$ if $P$ is true and $[P] = 0$ if $P$ is false.
 
-Node: TA4DR5SCA3 · Lean: not yet stated
+Node: TA4DR5SCA3 · Lean: `TAOCP.S1_2_3.eq16`
 
 *Explanation.* The bracket turns a logical value into a number, so that it can be added and multiplied. Then $[P \text{ and } Q] = [P][Q]$, $[\text{not } P] = 1 - [P]$, and $[P \text{ or } Q] = [P] + [Q] - [P][Q]$. The convention is due to K. E. Iverson. In Lean, it is `if P then 1 else 0`, and Mathlib has the same convention as `Set.indicator`.
 
@@ -217,7 +217,7 @@ Node: TA4DR5SCA3 · Lean: not yet stated
 **Theorem C1.1.2.3.17 (a sum over a relation as a sum over all integers, TAOCP eq. 1.2.3(17)).** Let $a_j$ be defined for each integer $j$, and let only finitely many $j$ satisfy $R(j)$. Then the sum over $R(j)$ equals a sum with no relation, in which $j$ takes every integer value:
 $$\sum_{R(j)} a_j = \sum_j a_j [R(j)].$$
 
-Node: TATAK9SZM9 · Lean: not yet stated
+Node: TATAK9SZM9 · Lean: `TAOCP.S1_2_3.eq17`, `TAOCP.S1_2_3.eq17_all`
 
 *Explanation.* On the right, a term with $R(j)$ false is $a_j \cdot 0 = 0$, and a term with $R(j)$ true is $a_j \cdot 1 = a_j$. So the sum over all integers has only finitely many terms that are not zero, and it is a sum in the sense of the definition. The relation has moved from below the $\sum$ sign into the term, and it can be handled with algebra.
 
@@ -228,7 +228,7 @@ Node: TATAK9SZM9 · Lean: not yet stated
 **Theorem C1.1.2.3.18 (the bracket form of the change of index, TAOCP eq. 1.2.3(18)).** Let $p$ be a function on the integers, and let finitely many integers $j$ satisfy $R(p(j))$. Then
 $$\sum_{R(p(j))} a_{p(j)} = \sum_i a_i \, [R(i)] \sum_j [i = p(j)].$$
 
-Node: TADNS4HBGD · Lean: not yet stated
+Node: TADNS4HBGD · Lean: `TAOCP.S1_2_3.eq18`
 
 Scope. In particular, if $p$ matches the $j$ with $R(p(j))$ one to one with the $i$ with $R(i)$, the inner sum is $1$ whenever $R(i)$ holds, and the right side is $\sum_{R(i)} a_i$.
 
@@ -240,7 +240,7 @@ Scope. In particular, if $p$ matches the $j$ with $R(p(j))$ one to one with the 
 
 **Definition C1.1.2.3.19 (the Kronecker delta, TAOCP eq. 1.2.3(19)).** The Kronecker delta of two integers $i$ and $j$ is $\delta_{ij} = [i = j]$, that is $1$ if $i = j$ and $0$ if $i \ne j$.
 
-Node: TAX4BE9YWF · Lean: not yet stated
+Node: TAX4BE9YWF · Lean: `TAOCP.S1_2_3.eq19` (partial)
 
 *Explanation.* The delta is the bracket of the equality. Its most useful property is that it picks one term out of a sum: $\sum_j \delta_{ij} a_j = a_i$ when the range of $j$ contains $i$, since all the terms except one are zero. It is the entry $(i, j)$ of the identity matrix. The notation is due to L. Kronecker (1868), and the general bracket is due to Iverson (1962).
 
@@ -248,7 +248,7 @@ Node: TAX4BE9YWF · Lean: not yet stated
 
 **Definition C1.1.2.3.20 (the product over a relation, TAOCP eq. 1.2.3(20)).** For a relation $R(j)$ that is true for finitely many integers $j$, the product $\prod_{R(j)} a_j$ is the product of the numbers $a_j$ over all $j$ with $R(j)$. If no integer satisfies $R(j)$, the product is $1$.
 
-Node: TA1PQTX9YZ · Lean: not yet stated
+Node: TA1PQTX9YZ · Lean: `TAOCP.S1_2_3.eq20` (partial)
 
 *Explanation.* The empty product is $1$, not $0$, for the same reason that the empty sum is $0$: $1$ is the neutral element of the multiplication, and with this choice the product of the concatenation of two ranges is still the product of the two products. The rules for sums have the same form for products, with multiplication in the place of addition: the change of the index (eq. 1.2.3(5)), the interchange of two products and the rule for the union and the intersection. For the last rule, $\prod_{R} a_j \cdot \prod_{S} a_j = \prod_{R \text{ or } S} a_j \cdot \prod_{R \text{ and } S} a_j$, and the proof is the proof of eq. 1.2.3(11) with products. For positive terms, the logarithm turns the product into a sum: $\log_b \prod_{R(j)} a_j = \sum_{R(j)} \log_b a_j$ (exercise 1.2.3-24), by eq. 1.2.2(11). In Lean, this is `Finset.prod`.
 
@@ -257,7 +257,7 @@ Node: TA1PQTX9YZ · Lean: not yet stated
 **Theorem C1.1.2.3.21 (the bracket form of the change of the order of two sums, TAOCP eq. 1.2.3(21)).** Let $R(i)$ and $S(i, j)$ be relations, and let $S'(j)$ and $R'(i, j)$ be as in eq. 1.2.3(9). Then, for all integers $i$ and $j$,
 $$[R(i)] \, [S(i, j)] = [R(i) \text{ and } S(i, j)] = [S'(j)] \, [R'(i, j)].$$
 
-Node: TA542PET6X · Lean: not yet stated
+Node: TA542PET6X · Lean: `TAOCP.S1_2_3.eq21`
 
 *Explanation.* The identity is an equality of numbers that are $0$ or $1$. It says that "row $i$ is in the range and the cell is in the row's range" is the same condition as "column $j$ is in the range and the cell is in the column's range". With it, eq. 1.2.3(9) follows by an interchange over all integers: $\sum_i \sum_j a_{ij} [R(i)] [S(i, j)] = \sum_j \sum_i a_{ij} [S'(j)] [R'(i, j)]$, where only finitely many terms are nonzero. This is the proof that the book gives for the triangle of eq. 1.2.3(10).
 
@@ -282,52 +282,52 @@ Section 1.2.3 has no algorithm, no program and no cost analysis. The manipulatio
 
 ### The exercises
 
-The table has the exercises of Section 1.2.3. The kind is the class of spec 06.3 that C1 proposes, and the Lean column names the statement of tamnd/taocp-lean at main, when one exists. The marker ▶ is the book's mark of a recommended exercise.
+The table has the exercises of Section 1.2.3. The kind is the class of spec 06.3 that C1 proposes, and the Lean column names the solved theorem of tamnd/taocp-lean at main, when one exists. The marker ▶ is the book's mark of a recommended exercise.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 1.2.3-1 | 10 | ▶ | K3 | `TAOCP.S1_2_3.Ex1.statement` | X1, 1.2.3-1 |
-| 1.2.3-2 | 01 |  | K3 | `TAOCP.S1_2_3.Ex2.statement` | X1, 1.2.3-2 |
+| 1.2.3-1 | 10 | ▶ | K3 | `TAOCP.S1_2_3.Ex1.solved` | X1, 1.2.3-1 |
+| 1.2.3-2 | 01 |  | K3 | `TAOCP.S1_2_3.Ex2.solved` | X1, 1.2.3-2 |
 | 1.2.3-3 | 13 | ▶ | informal | not yet stated | X1, 1.2.3-3 |
-| 1.2.3-4 | 10 |  | K1 | `TAOCP.S1_2_3.Ex4.statement` | X1, 1.2.3-4 |
-| 1.2.3-5 | 20 | ▶ HM | K1 | `TAOCP.S1_2_3.Ex5.statement` | X1, 1.2.3-5 |
-| 1.2.3-6 | 20 | HM | K1 | `TAOCP.S1_2_3.Ex6.statement` | X1, 1.2.3-6 |
-| 1.2.3-7 | 23 | HM | K1 | `TAOCP.S1_2_3.Ex7.statement` | X1, 1.2.3-7 |
-| 1.2.3-8 | 25 | HM | K1 | `TAOCP.S1_2_3.Ex8.statement` | X1, 1.2.3-8 |
+| 1.2.3-4 | 10 |  | K1 | `TAOCP.S1_2_3.Ex4.solved` | X1, 1.2.3-4 |
+| 1.2.3-5 | 20 | ▶ HM | K1 | `TAOCP.S1_2_3.Ex5.solved` | X1, 1.2.3-5 |
+| 1.2.3-6 | 20 | HM | K1 | `TAOCP.S1_2_3.Ex6.solved` | X1, 1.2.3-6 |
+| 1.2.3-7 | 23 | HM | K1 | `TAOCP.S1_2_3.Ex7.solved` | X1, 1.2.3-7 |
+| 1.2.3-8 | 25 | HM | K1 | `TAOCP.S1_2_3.Ex8.solved` | X1, 1.2.3-8 |
 | 1.2.3-9 | 05 | ▶ | informal | not yet stated | X1, 1.2.3-9 |
 | 1.2.3-10 | 05 |  | informal | not yet stated | X1, 1.2.3-10 |
-| 1.2.3-11 | 03 |  | K3 | `TAOCP.S1_2_3.Ex11.statement` | X1, 1.2.3-11 |
-| 1.2.3-12 | 10 |  | K3 | `TAOCP.S1_2_3.Ex12.statement` | X1, 1.2.3-12 |
-| 1.2.3-13 | 10 |  | K3 | `TAOCP.S1_2_3.Ex13.statement` | X1, 1.2.3-13 |
-| 1.2.3-14 | 11 |  | K3 | `TAOCP.S1_2_3.Ex14.statement` | X1, 1.2.3-14 |
-| 1.2.3-15 | 22 | ▶ M | K3 | `TAOCP.S1_2_3.Ex15.statement` | X1, 1.2.3-15 |
-| 1.2.3-16 | 22 | M | K1 | `TAOCP.S1_2_3.Ex16.statement` | X1, 1.2.3-16 |
-| 1.2.3-17 | 00 | ▶ M | K3 | `TAOCP.S1_2_3.Ex17.statement` | X1, 1.2.3-17 |
+| 1.2.3-11 | 03 |  | K3 | `TAOCP.S1_2_3.Ex11.solved` | X1, 1.2.3-11 |
+| 1.2.3-12 | 10 |  | K3 | `TAOCP.S1_2_3.Ex12.solved` | X1, 1.2.3-12 |
+| 1.2.3-13 | 10 |  | K3 | `TAOCP.S1_2_3.Ex13.solved` | X1, 1.2.3-13 |
+| 1.2.3-14 | 11 |  | K3 | `TAOCP.S1_2_3.Ex14.solved` | X1, 1.2.3-14 |
+| 1.2.3-15 | 22 | ▶ M | K3 | `TAOCP.S1_2_3.Ex15.solved` | X1, 1.2.3-15 |
+| 1.2.3-16 | 22 | M | K1 | `TAOCP.S1_2_3.Ex16.solved` | X1, 1.2.3-16 |
+| 1.2.3-17 | 00 | ▶ M | K3 | `TAOCP.S1_2_3.Ex17.solved` | X1, 1.2.3-17 |
 | 1.2.3-18 | 20 | M | informal | not yet stated | X1, 1.2.3-18 |
-| 1.2.3-19 | 20 |  | K3 | `TAOCP.S1_2_3.Ex19.statement` | X1, 1.2.3-19 |
-| 1.2.3-20 | 25 | ▶ | K1 | `TAOCP.S1_2_3.Ex20.statement` | X1, 1.2.3-20 |
+| 1.2.3-19 | 20 |  | K3 | `TAOCP.S1_2_3.Ex19.solved` | X1, 1.2.3-19 |
+| 1.2.3-20 | 25 | ▶ | K1 | `TAOCP.S1_2_3.Ex20.solved` | X1, 1.2.3-20 |
 | 1.2.3-21 | 25 | ▶ M | informal | not yet stated | X1, 1.2.3-21 |
 | 1.2.3-22 | 20 | ▶ | informal | not yet stated | X1, 1.2.3-22 |
 | 1.2.3-23 | 10 |  | informal | not yet stated | X1, 1.2.3-23 |
-| 1.2.3-24 | 20 |  | K1 | `TAOCP.S1_2_3.Ex24.statement` | X1, 1.2.3-24 |
-| 1.2.3-25 | 15 | ▶ | K2 | `TAOCP.S1_2_3.Ex25.statement` | X1, 1.2.3-25 |
+| 1.2.3-24 | 20 |  | K1 | `TAOCP.S1_2_3.Ex24.solved` | X1, 1.2.3-24 |
+| 1.2.3-25 | 15 | ▶ | K2 | `TAOCP.S1_2_3.Ex25.solved` | X1, 1.2.3-25 |
 | 1.2.3-26 | 25 |  | informal | not yet stated | X1, 1.2.3-26 |
-| 1.2.3-27 | 20 | M | K1 | `TAOCP.S1_2_3.Ex27.statement` | X1, 1.2.3-27 |
-| 1.2.3-28 | 22 | M | K3 | `TAOCP.S1_2_3.Ex28.statement` | X1, 1.2.3-28 |
+| 1.2.3-27 | 20 | M | K1 | `TAOCP.S1_2_3.Ex27.solved` | X1, 1.2.3-27 |
+| 1.2.3-28 | 22 | M | K3 | `TAOCP.S1_2_3.Ex28.solved` | X1, 1.2.3-28 |
 | 1.2.3-29 | 30 | ▶ M | informal | not yet stated | X1, 1.2.3-29 |
-| 1.2.3-30 | 23 | ▶ M | K1 | `TAOCP.S1_2_3.Ex30.statement` | X1, 1.2.3-30 |
-| 1.2.3-31 | 20 | M | K3 | `TAOCP.S1_2_3.Ex31.statement` | X1, 1.2.3-31 |
-| 1.2.3-32 | 20 | M | K1 | `TAOCP.S1_2_3.Ex32.statement` | X1, 1.2.3-32 |
-| 1.2.3-33 | 30 | ▶ M | K1 | `TAOCP.S1_2_3.Ex33.statement` | X1, 1.2.3-33 |
-| 1.2.3-34 | 25 | M | K1 | `TAOCP.S1_2_3.Ex34.statement` | X1, 1.2.3-34 |
+| 1.2.3-30 | 23 | ▶ M | K1 | `TAOCP.S1_2_3.Ex30.solved` | X1, 1.2.3-30 |
+| 1.2.3-31 | 20 | M | K3 | `TAOCP.S1_2_3.Ex31.solved` | X1, 1.2.3-31 |
+| 1.2.3-32 | 20 | M | K1 | `TAOCP.S1_2_3.Ex32.solved` | X1, 1.2.3-32 |
+| 1.2.3-33 | 30 | ▶ M | K1 | `TAOCP.S1_2_3.Ex33.solved` | X1, 1.2.3-33 |
+| 1.2.3-34 | 25 | M | K1 | `TAOCP.S1_2_3.Ex34.solved` | X1, 1.2.3-34 |
 | 1.2.3-35 | 20 | HM | informal | not yet stated | X1, 1.2.3-35 |
-| 1.2.3-36 | 23 | M | K1 | `TAOCP.S1_2_3.Ex36.statement` | X1, 1.2.3-36 |
-| 1.2.3-37 | 24 | ▶ M | K1 | `TAOCP.S1_2_3.Ex37.statement` | X1, 1.2.3-37 |
-| 1.2.3-38 | 25 | ▶ M | K1 | `TAOCP.S1_2_3.Ex38.statement` | X1, 1.2.3-38 |
-| 1.2.3-39 | 23 | M | K1 | `TAOCP.S1_2_3.Ex39.statement` | X1, 1.2.3-39 |
+| 1.2.3-36 | 23 | M | K1 | `TAOCP.S1_2_3.Ex36.solved` | X1, 1.2.3-36 |
+| 1.2.3-37 | 24 | ▶ M | K1 | `TAOCP.S1_2_3.Ex37.solved` | X1, 1.2.3-37 |
+| 1.2.3-38 | 25 | ▶ M | K1 | `TAOCP.S1_2_3.Ex38.solved` | X1, 1.2.3-38 |
+| 1.2.3-39 | 23 | M | K1 | `TAOCP.S1_2_3.Ex39.solved` | X1, 1.2.3-39 |
 | 1.2.3-40 | 24 | M | informal | not yet stated | X1, 1.2.3-40 |
 | 1.2.3-41 | 26 | M | informal | not yet stated | X1, 1.2.3-41 |
-| 1.2.3-42 | 18 | M | K3 | `TAOCP.S1_2_3.Ex42.statement` | X1, 1.2.3-42 |
+| 1.2.3-42 | 18 | M | K3 | `TAOCP.S1_2_3.Ex42.solved` | X1, 1.2.3-42 |
 | 1.2.3-43 | 24 | M | informal | not yet stated | X1, 1.2.3-43 |
 | 1.2.3-44 | 26 | ▶ M | informal | not yet stated | X1, 1.2.3-44 |
 | 1.2.3-45 | 25 | ▶ M | informal | not yet stated | X1, 1.2.3-45 |
@@ -337,14 +337,26 @@ The order to do them. Start with the exercises of rating 10 or lower, which test
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main has no file `TAOCP/V1/S1_2_3.lean` yet, so each Node line of this chapter says "not yet stated". The exercises of the table with a name in the Lean column have statements in `TAOCP/Problems/S1_2_3/`. They are statements, and they have no proofs in the repository yet. The solution files of `TAOCP/Solutions/S1_2_3/` do not exist yet.
+The Lean code of tamnd/taocp-lean at main has the file `TAOCP/V1/S1_2_3.lean`, in the namespace `TAOCP.S1_2_3`. It states eqs. (4) to (21) and the product forms of rules (b), (c) and (d). The Node lines name the declarations. Where the Lean statement is weaker, the Node line says "partial".
 
-The Mathlib names that the statements of this section will use are these, and the fidelity choices are the points where Lean differs from the book.
+Not yet stated: the sum with an index from 1 to $n$ (eq. (1)), the sum over a relation (eq. (2)), the infinite sum (eq. (3)) and the sum over the partitions of an integer (eq. (22)). The infinite sums of eq. (3) have no Lean statement of the rules of the section.
 
-- A finite sum over a range or a relation is `Finset.sum`, with `Finset.Icc 1 n` or `Finset.filter R s`, and the empty sum is `0` (`Finset.sum_empty`). The book's sum over an integer relation with finitely many solutions is `Finset.sum` over the finite set of the solutions. A relation with infinitely many solutions needs `tsum`, with the hypothesis `Summable`.
-- The rules of the section have these Mathlib forms: the distributive law is `Finset.sum_mul_sum` and `Finset.mul_sum`; the change of the index is `Finset.sum_bij`, `Finset.sum_nbij` and the shifts `Finset.sum_Ico_add'` and `Finset.sum_range_reflect`; the interchange is `Finset.sum_comm` and, for a dependent range, `Finset.sum_sigma'`; the additivity is `Finset.sum_add_distrib`; the union and the intersection are `Finset.sum_union_inter`. Each of these names exists in Mathlib; the `sum` forms come from the `prod` lemmas by `to_additive`.
-- Mathlib's `tsum` is defined by unconditional convergence (limits over all finite sets). It agrees with the book's sum, defined with the order of the index, exactly for absolutely convergent series. For a series that converges but not absolutely, `HasSum` can be false while the book's sum exists. A faithful Lean statement of a rule of this section for an infinite series needs `Summable` of the absolute values, or a direct definition of the limit of eq. 1.2.3(3).
-- The geometric sum is `geom_sum_eq`, and `Finset.sum_range_id_mul_two` or `Finset.sum_range_id` is the sum of the first integers. The bracket is `if P then 1 else 0`, and `Set.indicator` is the form with a set. The Kronecker delta is `if i = j then 1 else 0`. A product is `Finset.prod`, and `Finset.prod_empty` says that the empty product is `1`. The number of partitions is `Nat.Partition`, and the exact count of eq. 1.2.3(22) is a statement about the finite type of the weakly decreasing tuples.
+The points where Lean differs from the book are these.
+
+- The statements sum over a `Finset ℤ`, and the relation $R(j)$ of the book becomes the finite set of its solutions. Eq. (9) writes the relation $S(i, j)$ as `j ∈ t i`. The values are in an additive commutative monoid, a semiring or a field, as each statement needs, and not only in the real numbers.
+- Eq. (5): `TAOCP.S1_2_3.eq5` takes a finite set `t` that `p` maps one to one onto `s`. `TAOCP.S1_2_3.eq5_book` has the condition of the book, that each `i` in `s` has exactly one `j` with `p j = i`, and it sums over the set of all such `j` with a `finsum`.
+- Eq. (10) is stated for natural numbers, so it includes $n = 0$, which the handbook leaves out.
+- Eq. (13): `TAOCP.S1_2_3.eq13` has no division, and says that twice the triangle sum is the square of the sum plus the sum of the squares. `TAOCP.S1_2_3.eq13_div` has the factor $1/2$ in a field of characteristic zero, which is the form of the handbook.
+- Eqs. (14) and (15) sum over `Finset.range (n + 1)` in a field. Eq. (14) has the hypothesis $x \ne 1$, as the book does.
+- Eq. (17): `TAOCP.S1_2_3.eq17` sums the brackets over the finite set `s`, and `TAOCP.S1_2_3.eq17_all` sums over all integers, as the book does.
+- Eq. (18) in Lean needs no condition on $p$. It holds for each finite set of indices, and it gives eq. (5) when $p$ takes each value of `s` once.
+- Eq. (19) is stated by its main use, a sum against $\delta_{ij}$ picks out one term. It is not a definition of $\delta_{ij}$. The bracket is `TAOCP.iverson`.
+- Eq. (20) states only that the empty product is $1$. It does not define the product over a relation.
+- The Lean file has also `TAOCP.S1_2_3.example1`, which splits a sum into the even and the odd indices, and the products of rules (b), (c) and (d): `TAOCP.S1_2_3.eq5_prod`, `TAOCP.S1_2_3.eq7_prod` and `TAOCP.S1_2_3.eq11_prod`.
+
+A sum of Mathlib is `Finset.sum`, and `tsum` is the sum of an infinite series. Mathlib's `tsum` is defined by unconditional convergence. It agrees with the book's sum, defined with the order of the index, exactly for absolutely convergent series. For a series that converges but not absolutely, `HasSum` can be false while the book's sum exists. A faithful Lean statement of a rule of this section for an infinite series needs `Summable` of the absolute values, or a direct definition of the limit of eq. (3).
+
+The exercises of the table with a name in the Lean column have statements in `TAOCP/Problems/S1_2_3/` and solutions in `TAOCP/Solutions/S1_2_3/`. The name in the table is the theorem `solved` of the solution file. The other exercises are not yet stated.
 
 ### Notes and history
 
