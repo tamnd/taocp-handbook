@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Euler's summation formula
 
@@ -111,13 +111,13 @@ $$g(z) = \frac z2 \cdot \frac{e^z + 1}{e^z - 1} = \frac z2 \cdot \frac{e^{z/2} +
 
 The factor $(e^{z/2} + e^{-z/2})/(e^{z/2} - e^{-z/2})$ is odd in $z$, and the factor $z/2$ is odd, so $g$ is even. The series of $g$ is $\sum_k B_k z^k/k!$ with the term $B_1 z = -z/2$ replaced by $0$. An even function has no odd powers, so $B_k = 0$ for odd $k \ge 3$. $\square$
 
-**Theorem C1.1.2.11.2.7 (the recursion, TAOCP eq. 1.2.11.2(7)).** For every integer $n \ge 2$,
+**Theorem C1.1.2.11.2.7 (the recursion, TAOCP eq. 1.2.11.2(7)).** For every integer $n \ge 0$, with $\delta_{n1} = 1$ for $n = 1$ and $\delta_{n1} = 0$ otherwise,
 
-$$\sum_{k=0}^{n} \binom nk B_k = B_n, \qquad\text{that is}\qquad \sum_{k=0}^{n-1} \binom nk B_k = 0.$$
+$$\sum_{k=0}^{n} \binom nk B_k = B_n + \delta_{n1}, \qquad\text{so that}\qquad \sum_{k=0}^{n-1} \binom nk B_k = 0 \quad (n \ge 2).$$
 
 Node: TAJ8XDASNC · Lean: not yet stated
 
-*Explanation.* The relation gives $B_{n-1}$ from $B_0, \ldots, B_{n-2}$, because the coefficient of $B_{n-1}$ is $\binom n{n-1} = n$. For $n = 1$ the sum equals $B_0 = 1$ and the relation fails. The relation fails at $n = 1$ because the left sum is $B_0 = 1$ and not $0$. This is why the statement starts at $n = 2$.
+*Explanation.* The relation gives $B_{n-1}$ from $B_0, \ldots, B_{n-2}$, because the coefficient of $B_{n-1}$ is $\binom n{n-1} = n$. For $n = 1$ the sum over $k < n$ is $B_0 = 1$ and not $0$. The term $\delta_{n1}$ records this one exception.
 
 *Example.* For $n = 6$: $\binom60 B_0 + \binom61 B_1 + \binom62 B_2 + \binom64 B_4 = 1 - 3 + \frac{15}6 - \frac{15}{30} = 0$. The terms for $k = 3$ and $k = 5$ vanish. For $n = 7$ the sum is $1 - \frac72 + \frac{21}6 - \frac{35}{30} + 7 B_6 = -\frac16 + 7 B_6$, which is $0$ for $B_6 = \frac1{42}$.
 
@@ -125,7 +125,7 @@ Node: TAJ8XDASNC · Lean: not yet stated
 
 $$z = (e^z - 1) \sum_{k \ge 0} B_k \frac{z^k}{k!} = \sum_{n \ge 1} \frac{z^n}{n!} \sum_{k=0}^{n-1} \binom nk B_k.$$
 
-The coefficient of $z^n/n!$ in the Cauchy product is $\sum_{j+k = n,\, j \ge 1} \frac{n!}{j!\,k!} B_k = \sum_{k=0}^{n-1} \binom nk B_k$. The left side $z$ has the coefficient $1$ for $n = 1$ and $0$ for $n \ge 2$. So $\sum_{k=0}^{n-1} \binom nk B_k = 0$ for $n \ge 2$. Add $B_n$ to both sides for the first form. $\square$
+The coefficient of $z^n/n!$ in the Cauchy product is $\sum_{j+k = n,\, j \ge 1} \frac{n!}{j!\,k!} B_k = \sum_{k=0}^{n-1} \binom nk B_k$. The left side $z$ has the coefficient $1$ for $n = 1$ and $0$ for $n \ge 2$. So $\sum_{k=0}^{n-1} \binom nk B_k = \delta_{n1}$ for $n \ge 1$. Add $B_n$ to both sides for the first form. For $n = 0$ both sides of the first form are $B_0$. $\square$
 
 **Definition C1.1.2.11.2.8 (the Bernoulli polynomials, TAOCP eq. 1.2.11.2(8)).** For an integer $m \ge 0$ the Bernoulli polynomial of degree $m$ is the first display below. It has the generating function of the second display.
 
@@ -211,7 +211,7 @@ Node: TAQ1B81939 · Lean: not yet stated
 
 *Explanation.* The bound shows that the remainder is of the size of the correction term with the same index. It follows that a truncated series has an error of the order of its last term. The closed form for even $m$ says how the Bernoulli numbers grow: $|B_{2j}|/(2j)! \approx 2/(2\pi)^{2j}$. The numbers $B_{2j}$ themselves grow like $(2j)!/(2\pi)^{2j}$ and no geometric bound holds.
 
-*Example.* The largest value of $|B_m(x)|/m!$ on $[0, 1]$ is $0.083333$ for $m = 2$ (it equals $|B_2|/2! = \frac1{12}$), $0.0013889$ for $m = 4$ and $3.3069 \cdot 10^{-5}$ for $m = 6$. The bound $4/(2\pi)^m$ is $0.10132$, $0.0025665$ and $6.5010 \cdot 10^{-5}$. For odd $m$ the largest values are $0.0080186$ for $m = 3$ and $0.00020382$ for $m = 5$, below $0.016126$ and $0.00040847$. The closed form gives $B_6 = 2 \cdot 720 \cdot \zeta(6)/(2\pi)^6 = 0.0238095 = \frac1{42}$.
+*Example.* The largest value of $|B_m(x)|/m!$ on $[0, 1]$ is $0.083333$ for $m = 2$ (it equals $|B_2|/2! = \frac1{12}$), $0.0013889$ for $m = 4$ and $3.3069 \cdot 10^{-5}$ for $m = 6$. The bound $4/(2\pi)^m$ is $0.10132$, $0.0025665$ and $6.5010 \cdot 10^{-5}$. For odd $m$ the largest values are $0.0080188$ for $m = 3$ and $0.00020382$ for $m = 5$, below $0.016126$ and $0.00040847$. The closed form gives $B_6 = 2 \cdot 720 \cdot \zeta(6)/(2\pi)^6 = 0.0238095 = \frac1{42}$.
 
 *Proof.* Step 1: the Fourier series. Let $m \ge 2$. The function $x \mapsto B_m(\{x\})$ has period $1$. It is continuous, because $B_m(1) = B_m(0)$ by Theorem C1.1.2.11.2.9. It is also piecewise smooth. So its Fourier series $\sum_k c_k e^{2\pi i k x}$ converges to it at every point. The coefficients are $c_k^{(m)} = \int_0^1 B_m(x)\, e^{-2\pi i k x}\, dx$. For $k = 0$: $\int_0^1 B_m = \frac1{m+1} (B_{m+1}(1) - B_{m+1}(0)) = 0$. For $k \ne 0$ and $m \ge 2$ integrate by parts. The boundary term vanishes, since $B_m(1) = B_m(0)$ and the exponential is $1$ at both ends. Then
 
@@ -223,7 +223,7 @@ $$B_m(\{x\}) = -m! \sum_{k \ne 0} \frac{e^{2\pi i k x}}{(2\pi i k)^m}.$$
 
 Step 2: the bounds. Take absolute values: $|B_m(\{x\})| \le m! \cdot 2 \sum_{k \ge 1} (2\pi k)^{-m} = 2\, m!\, \zeta(m)/(2\pi)^m$. Since $\zeta(m) \le \zeta(2) = \pi^2/6 < 2$, this is less than $4\, m!/(2\pi)^m$.
 
-Step 3: even $m$. Pair $k$ with $-k$. Since $(\pm 2\pi i k)^m = (-1)^{m/2} (2\pi k)^m$, so that
+Step 3: even $m$. Pair $k$ with $-k$. Since $(\pm 2\pi i k)^m = (-1)^{m/2} (2\pi k)^m$, the two terms add to a cosine:
 
 $$B_m(\{x\}) = (-1)^{m/2+1}\, 2\, m! \sum_{k \ge 1} \frac{\cos 2\pi k x}{(2\pi k)^m}.$$
 
@@ -238,7 +238,7 @@ Step 4: the bounds for $R_m$ follow from the definition and the bounds on $B_m(\
 
 Node: TAXBHY0X7D · Lean: not yet stated
 
-*Explanation.* The error of the formula after the correction with index $m$ is between $0$ and the next correction. So the best place to stop a series of this kind is just before its smallest term, and the error is then at most that term. The condition holds for $1/x$, for $\ln x$ and for any function whose derivatives of order $m + 2$ and $m + 4$ do not change sign.
+*Explanation.* The error of the formula after the correction with index $m$ is between $0$ and the next correction. So the best place to stop a series of this kind is just before its smallest term, and the error is then at most that term. The condition holds for $1/x$, for $\ln x$ and for any function whose derivatives of order $m + 2$ and $m + 4$ have one common sign on the interval.
 
 *Example.* For $f(x) = 1/x$ and $n = 10$ the derivatives have the signs $(-1)^k$, so the condition holds for even $m$. The ratio $R_{m,10}/C_{m+2}$ is $0.734$ for $m = 2$, $0.558$ for $m = 4$ and $0.421$ for $m = 6$. All lie in $[0, 1]$.
 
@@ -366,7 +366,7 @@ $$\ln \Gamma(y) = \bigl(y - \tfrac12\bigr) \ln y - y + \tfrac12 \ln 2\pi + \sum_
 
 Node: none
 
-*Explanation.* This is Theorem C1.1.2.11.2.18 with $n$ replaced by $y - 1$ and $n!$ by $\Gamma(y)$. The integer case cannot reach non-integer $y$ by itself. The proof adds two steps: the difference $\Gamma(y+1)/\Gamma(y) = y$ and the behaviour of $\Gamma(x + s)/\Gamma(x)$ for $0 < s < 1$.
+*Explanation.* At an integer $y = n$ the left side is $\ln (n-1)! = \ln n! - \ln n$, and the right side is the series of Theorem C1.1.2.11.2.18 minus $\ln n$. So the theorem extends that series from the integers to all large real $y$. The integer case cannot reach non-integer $y$ by itself. The proof adds two steps: the difference $\Gamma(y+1)/\Gamma(y) = y$ and the behaviour of $\Gamma(x + s)/\Gamma(x)$ for $0 < s < 1$.
 
 *Example.* For $y = 5.5$ the value is $\ln \Gamma(5.5) = 3.9578139676$. The series with $M = 2$ gives $3.9578305095$, with $M = 4$ it gives $3.9578138137$, and with $M = 6$ it gives $3.9578139714$, with error $-3.7 \cdot 10^{-9}$. The first omitted term for $M = 6$ is $-\frac1{1680\, y^7} = -3.9 \cdot 10^{-9}$.
 
@@ -446,7 +446,7 @@ Notes on the exercises. Each note uses only results proved above.
 - Exercise 4: Theorem C1.1.2.11.2.9 gives $B_{m+1}(k + 1) - B_{m+1}(k) = (m+1) k^m$. Add this over $0 \le k < n$. Then $S_m(n) = \sum_{0 \le k < n} k^m = \frac{B_{m+1}(n) - B_{m+1}}{m+1}$. For $m = 3$ and $n = 10$ the value is $(B_4(10) - B_4)/4 = 2025 = 0^3 + 1^3 + \cdots + 9^3$.
 - Exercise 5 is Theorem C1.1.2.11.2.20, and exercise 6 is Theorem C1.1.2.11.2.21.
 - Exercise 7: apply Theorem C1.1.2.11.2.10 with $f(x) = x \ln x$ and add $f(n)$. The result is $\ln \prod_{k \le n} k^k = (\frac{n^2}2 + \frac n2 + \frac1{12}) \ln n - \frac{n^2}4 + \ln \mathcal A + O(n^{-2})$, where $\mathcal A = 1.2824271291\ldots$ is a constant (the constant of Glaisher and Kinkelin). For $n = 10, 100, 1000$ the error times $n^2$ is $0.0013869$, $0.0013889$ and $0.0013889$, close to $\frac1{720}$, which is the next correction term.
-- Exercise 8: put $N = an^2 + bn$ in Theorem C1.1.2.11.2.18 and expand $\ln N = \ln a + 2 \ln n + \ln(1 + \frac b{an})$. The result is $\ln\bigl((an^2+bn)!\bigr) = (an^2 + bn + \frac12)(\ln a + 2 \ln n) - an^2 + \frac{b^2}{2a} + \frac12 \ln 2\pi + \bigl(\frac b{2a} - \frac{b^3}{6a^2}\bigr) \frac1n + O(n^{-2})$. For $a = 2$, $b = 3$ the residual times $n^2$ is $-0.0026$ at $n = 100$ before the $n^{-2}$ term is added, so that coefficient is small but not zero.
+- Exercise 8: put $N = an^2 + bn$ in Theorem C1.1.2.11.2.18 and expand $\ln N = \ln a + 2 \ln n + \ln(1 + \frac b{an})$. The result is $\ln\bigl((an^2+bn)!\bigr) = (an^2 + bn + \frac12)(\ln a + 2 \ln n) - an^2 + \frac{b^2}{2a} + \frac12 \ln 2\pi + \bigl(\frac b{2a} - \frac{b^3}{6a^2}\bigr) \frac1n + O(n^{-2})$. The same expansion carried one step further gives the coefficient $\frac1{12a} - \frac{b^2}{4a^2} + \frac{b^4}{12a^3}$ of $n^{-2}$. For $a = 2$, $b = 3$ this is $\frac{31}{96} = 0.32292$, and the residual times $n^2$ is $0.2990$, $0.3203$ and $0.3227$ for $n = 10, 100, 1000$.
 - Exercise 9: apply Theorem C1.1.2.11.2.19 to $(2n)!$ and to $n!^2$. The result is $\binom{2n}n = \frac{4^n}{\sqrt{\pi n}} \bigl(1 - \frac1{8n} + \frac1{128 n^2} + \frac5{1024 n^3} + O(n^{-4})\bigr)$. For $n = 10$ and $n = 100$ the relative error times $n^4$ is $-0.0008$ and $-0.00066$.
 
 ### Lean
@@ -467,11 +467,11 @@ Euler's summation formula with a remainder, the bound (12) and the asymptotic se
 
 ### Notes and history
 
-The formula was found by Euler and, independently, by Maclaurin in the eighteenth century. The Bernoulli numbers appear in the work of Jakob Bernoulli on sums of powers, printed in 1713 after his death. Exercise 4 gives the form of that result in the notation of this section.
+The formula was found by L. Euler, in papers of 1732 to 1736, and independently by C. Maclaurin, who printed it in his *Treatise of Fluxions* of 1742. The Bernoulli numbers appear in the work of Jakob Bernoulli on sums of powers, printed in 1713 after his death. Exercise 4 gives the form of that result in the notation of this section.
 
-The constant $\sqrt{2\pi}$ in Theorem C1.1.2.11.2.19 is due to J. Stirling. The series with an unknown constant was found earlier by A. de Moivre. Wallis' product dates from 1655.
+A. de Moivre found the series for $\ln n!$ with an unknown constant, and J. Stirling found that the constant is $\frac12 \ln 2\pi$. Both results were printed in 1730. Wallis' product was printed in 1656.
 
-The series of Theorems C1.1.2.11.2.16 and C1.1.2.11.2.18 are asymptotic series in the sense of Poincare. For fixed $n$ they diverge, since the closed form of Theorem C1.1.2.11.2.12 shows that $|B_{2j}|$ grows like $(2j)!/(2\pi)^{2j}$. The bound "between $0$ and the next term" is the reason that they are still useful.
+The series of Theorems C1.1.2.11.2.16 and C1.1.2.11.2.18 are asymptotic series in the sense that H. Poincaré defined in 1886. For fixed $n$ they diverge, since the closed form of Theorem C1.1.2.11.2.12 shows that $|B_{2j}|$ grows like $(2j)!/(2\pi)^{2j}$. The bound "between $0$ and the next term" is the reason that they are still useful.
 
 Theorem C1.1.2.11.2.22 is not a separate result of the book. It is the form of Stirling's series that Section 1.2.11.1 uses to expand $\Gamma(x + s)/\Gamma(x)$, and this chapter proves it for that reason.
 
