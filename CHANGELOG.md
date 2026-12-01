@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.12 - 2026-12-02
+
 ### Added
 - C6 Searching: Section 6.2.2 second part (the optimum binary search tree: weights, the cost recurrence, the dynamic program with the monotone roots, a worked table for five keys).
 - C6 Searching: Section 6.2.2 first part (the binary search tree, search and insertion, tree sort, the mean cost of a random tree with a table for N up to 30, deletion and the theorem of Hibbard), with the 49 exercises listed.
