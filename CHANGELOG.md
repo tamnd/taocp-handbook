@@ -11,6 +11,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 15 to 30 of Section 2.2.3.
 
 ### Changed
+- X1: audit of Section 1.3.3, exercises 20 to 37 (full proofs in Exercises 23 and 31, a derivation of the variance in Exercise 24, a timing count by hand in Exercise 36, own permutations in Exercise 33, exact Checks in place of program runs, exkind of Exercise 24, intro).
 - X1: audit of Sections 2.1 and 2.2.1: ▶ marks, own algorithms and MIX code for 2.1-4, 5 and 8, exact checks in place of claimed runs, and corrected figures.
 
 ## v0.0.8 - 2026-12-01
