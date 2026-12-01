@@ -19,6 +19,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X3: solutions of the exercises 34 to 44 of Section 5.1.4.
 
 ### Fixed
+- C5 Section 5.1: audit: the notes credit Cramer (1750) with the concept of an inversion, not the term.
 - C5 Chapter 5 opening: audit: the rock, paper and scissors example no longer claims that no sorted list exists (three of the six orders satisfy (1)).
 - The style check now reports merge conflict markers, which twice reached CHANGELOG.md on main.
 - X2 and X3: links to other exercises written as links to `N.md` files in Sections 4.5.3 and 5.1.4 are plain exercise references again, so the site builds.
