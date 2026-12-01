@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.8 - 2026-12-01
+
 ### Added
 - C2: Section 2.3.4.1, Free trees: the five conditions of Theorem A, the fundamental cycles and the law of Kirchhoff on a flow chart, checked by program.
 - C2: Section 2.4, Multilinked structures: the data table of a compiler with five links, the three algorithms that build it, check a qualified reference and find corresponding pairs, each run by hand, and the two-link table.
