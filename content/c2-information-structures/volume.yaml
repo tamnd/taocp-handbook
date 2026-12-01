@@ -1,0 +1,6 @@
+number: C2
+title: Information structures
+subtitle: A companion to Chapter 2 of Volume 1
+level: core
+requires: [C1, P3, P7]
+follows: "Volume 1, third edition, 1997; the printing is still to be read (spec 07, Q-10)"
