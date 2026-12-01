@@ -1,0 +1,3 @@
+# Choice of modulus
+
+Section 3.2.1.1 of TAOCP asks how to pick the modulus $m$ of a linear congruential generator. A large $m$ is needed, because the period cannot exceed $m$. A modulus that suits the machine is needed too, so that $aX+c \bmod m$ costs few instructions. The word size $w$ is the easy choice, and the numbers $w+1$ and $w-1$ are the clever ones, with short MIX programs that avoid a division. The section also shows the price of $m=w$: the low-order digits of the sequence are much less random than the high-order digits. This chapter of C3 gives programs of its own for the three moduli, proves each one, shows the effect of a divisor of $m$ on the sequence, and rebuilds a table of the prime factors of $w\pm1$ with a program.
