@@ -9,13 +9,13 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Sequential forms, equivalence classes and polynomial trees
 
 ### Overview
 
-The binary tree of Section 2.3.2 stores a forest with two links in each node, LLINK to the first child and RLINK to the next sibling. Section 2.3.3 of TAOCP asks what else a program can do. It lists the nodes of the forest in one of five orders, so that the order replaces some of the links. It moves the information to the terminal nodes, it adds a link to the parent, and it uses circular links in both directions. It then gives three algorithms: Algorithm F evaluates a function on all nodes from a list in postorder, Algorithm E keeps equivalence classes in a forest of parent links, and Algorithm A adds polynomials in several variables that are stored as trees with four links in each node. The section uses the definitions of forest, preorder and postorder of Sections 2.3 and 2.3.1, the binary tree of Section 2.3.2 and the circular lists of Section 2.2.4.
+The binary tree of Section 2.3.2 stores a forest with two links in each node, LLINK to the first child and RLINK to the next sibling. Section 2.3.3 of TAOCP asks what else a program can do. It lists the nodes of the forest in one of four orders, so that the order replaces some of the links. It moves the information to the terminal nodes, it adds a link to the parent, and it uses circular links in both directions. It then gives three algorithms: Algorithm F evaluates a function on all nodes from a list in postorder, Algorithm E keeps equivalence classes in a forest of parent links, and Algorithm A adds polynomials in several variables that are stored as trees with four links in each node. The section uses the definitions of forest, preorder and postorder of Sections 2.3 and 2.3.1, the binary tree of Section 2.3.2 and the circular lists of Section 2.2.4.
 
 ### The ideas
 
@@ -157,7 +157,7 @@ Node: 2.3.3-(12) · Lean: not yet stated
 
 *Explanation.* The class of $x$ is the set of $y$ that a chain $x = x_0, x_1, \ldots, x_r = y$ reaches, where each step is a given pair in one direction or the other. The classes are the connected parts of the graph with the given pairs as edges.
 
-*Example.* Let $S = \{1, \ldots, 8\}$ and let the pairs be $3 \equiv 6$, $1 \equiv 4$, $8 \equiv 3$, $2 \equiv 5$, $5 \equiv 4$, $6 \equiv 8$, $7 \equiv 2$. The chain $3, 6, 8$ proves $3 \equiv 8$ and the pair $6 \equiv 8$ is redundant. The classes are $\{1, 2, 4, 5, 7\}$ and $\{3, 6, 8\}$.
+*Example.* Let $S = \{1, \ldots, 8\}$ and let the pairs be $3 \equiv 6$, $1 \equiv 4$, $8 \equiv 3$, $2 \equiv 5$, $5 \equiv 4$, $6 \equiv 8$, $7 \equiv 2$. The pairs $3 \equiv 6$ and $8 \equiv 3$ already give $6 \equiv 8$, so the pair $6 \equiv 8$ is redundant. The classes are $\{1, 2, 4, 5, 7\}$ and $\{3, 6, 8\}$.
 
 **Definition C2.2.3.3.11 (the PARENT table of a forest, TAOCP eq. 2.3.3(15)).** For a set $\{1, \ldots, n\}$ the table PARENT$[1..n]$ holds, for each $k$, the parent of $k$ in an oriented forest, or $0$ for a root.
 
@@ -268,7 +268,7 @@ The classes are $\{1, 2, 4, 5, 7\}$ and $\{3, 6, 8\}$, as the example of the def
 
 Node: Algorithm 2.3.3A · Lean: not yet stated
 
-*The representation.* A polynomial is $\sum_j g_j x^{e_j}$ with $0 = e_0 < e_1 < \cdots < e_r$, where $x$ is a variable, and the $g_j$ are polynomials in variables that come earlier in the alphabet, with $g_1, \ldots, g_r \ne 0$. A constant is a polynomial of its own kind. A node has the fields EXP, CV, UP, DOWN, LEFT and RIGHT. The nodes of one row, the terms $g_j x^{e_j}$ of one polynomial, form a circular list through LEFT and RIGHT, with the term of exponent $0$ as the head and the exponents growing to the right. The node of a term $g_j x^{e_j}$ holds EXP $= e_j$. If $g_j$ is a constant, then DOWN $= \Lambda$ and CV is the constant. If not, CV is the name of the main variable of $g_j$ and DOWN is the head of the row of $g_j$. The UP link of each node in a row points to the node that owns the row, and the UP link of a root is $\Lambda$. A single root node, with EXP $= 0$ and LEFT $=$ RIGHT $=$ itself, stands for the whole polynomial. The directions of LEFT and RIGHT in this chapter are the handbook's own choice.
+*The representation.* A polynomial is $\sum_j g_j x^{e_j}$ with $0 = e_0 < e_1 < \cdots < e_r$, where $x$ is a variable, and the $g_j$ are polynomials in variables that come earlier in the alphabet, with $g_1, \ldots, g_r \ne 0$. A constant is a polynomial of its own kind. A node has the fields EXP, CV, UP, DOWN, LEFT and RIGHT. The nodes of one row, the terms $g_j x^{e_j}$ of one polynomial, form a circular list through LEFT and RIGHT, with the term of exponent $0$ as the head and the exponents growing to the right. The node of a term $g_j x^{e_j}$ holds EXP $= e_j$. If $g_j$ is a constant, then DOWN $= \Lambda$ and CV is the constant. If not, CV is the name of the main variable of $g_j$ and DOWN is the head of the row of $g_j$. The UP link of each node in a row points to the node that owns the row, and the UP link of a root is $\Lambda$. A single root node, with EXP $= 0$ and LEFT $=$ RIGHT $=$ itself, stands for the whole polynomial. The directions agree with the book: from the head, RIGHT goes to the smallest positive exponent and LEFT to the largest. The procedure below walks a row to the right, in increasing order of the exponents, and the book walks it to the left.
 
 ```text
 Q = (x^2 + 1) + 2y z         root: CV = z, DOWN -> row of z
@@ -300,7 +300,7 @@ ADD(p, q):
       CV(q) := v;  DOWN(q) := r
   c := DOWN(q)                              head of the row of q
   for each term t of the row of p, in order of EXP, head first:
-      move c to the right until the next EXP is not less than EXP(t)
+      while RIGHT(c) != DOWN(q) and EXP(RIGHT(c)) <= EXP(t): c := RIGHT(c)
       if EXP(c) != EXP(t): insert a new node, EXP(t), constant 0, after c; c := it
       ADD(t, c)
       if DOWN(c) = null and CV(c) = 0 and EXP(c) > 0:
@@ -326,35 +326,35 @@ The sum is $5 + 5z^2$. The table shows $Q$ after each term of the row of $z$ in 
 
 The result is $5 + 5z^2$. Check by hand: $4 - x^2 + 1 + x^2 = 5$, $-2yz + 2yz = 0$ and $5z^2$ stays. The three kinds of work of the algorithm all occurred: a deletion, a collapse and an insertion. A second run shows the push down. Add $R = 1 + y$ to the result. The polynomial $R$ has the main variable $y$ and the node $Q$ has the main variable $z$, which is greater. The walk goes down to the term of exponent $0$ of $Q$, the constant $5$. This is a constant, so it is pushed down: it becomes the exponent $0$ term of a new row in $y$. The row of $R$ is then merged: $y^0$ gives $5 + 1 = 6$, and a new term $y^1$ is inserted with the value $1$. The result is $(6 + y) + 5z^2$.
 
-*Cost.* Each node of $P$ is visited once. In $Q$, each row is walked at most once from its head to the right, since the cursor does not move left. So the time is at most proportional to the number of nodes of $P$, plus the number of nodes of $Q$ in the rows that $P$ touches, plus the length of the walks down. It does not depend on the rows of $Q$ that $P$ does not reach. The algorithm is faster than the addition of circular lists of Section 2.2.4 when $P$ has few terms and $Q$ has many. A test of this version on $30000$ pairs of random polynomials in $x, y, z$ gives the same sum as the addition of the monomials, with the normal form kept, and $P$ unchanged.
+*Cost.* Each node of $P$ is visited once. In $Q$, each row is walked at most once from its head to the right, since the cursor does not move left. So the time is at most proportional to the number of nodes of $P$, plus the number of nodes of $Q$ in the rows that $P$ touches, plus the length of the walks down. It does not depend on the rows of $Q$ that $P$ does not reach. The algorithm is faster than the addition of circular lists of Section 2.2.4 when $P$ has few terms and $Q$ has many. A test of this procedure on $30000$ pairs of random polynomials in $x, y, z$, each exponent at most $2$, gives the same sum as the addition of the monomials, with the normal form kept, and $P$ unchanged.
 
 ### The exercises
 
-The table has the 19 exercises of Section 2.3.3. The Kind column is the kind that X1 gives to its solution.
+The table has the 19 exercises of Section 2.3.3. The Markers column has the symbols of the book: M for mathematics and ▶ for a recommended exercise. The Kind column is the kind that X1 gives to its solution.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 2.3.3-1 | 20 |  | K2 | not yet stated | X1, Exercise 2.3.3-1 |
+| 2.3.3-1 | 20 | ▶ | K2 | not yet stated | X1, Exercise 2.3.3-1 |
 | 2.3.3-2 | 22 |  | K5 | not yet stated | X1, Exercise 2.3.3-2 |
-| 2.3.3-3 | 24 |  | K5 | not yet stated | X1, Exercise 2.3.3-3 |
-| 2.3.3-4 | 18 |  | K8 | not yet stated | X1, Exercise 2.3.3-4 |
+| 2.3.3-3 | 24 | ▶ | K5 | not yet stated | X1, Exercise 2.3.3-3 |
+| 2.3.3-4 | 18 |  | K3 | not yet stated | X1, Exercise 2.3.3-4 |
 | 2.3.3-5 | 16 |  | informal | not yet stated | X1, Exercise 2.3.3-5 |
-| 2.3.3-6 | 24 |  | K5 | not yet stated | X1, Exercise 2.3.3-6 |
-| 2.3.3-7 | 15 |  | K8 | not yet stated | X1, Exercise 2.3.3-7 |
+| 2.3.3-6 | 24 | ▶ | K5 | not yet stated | X1, Exercise 2.3.3-6 |
+| 2.3.3-7 | 15 |  | K3 | not yet stated | X1, Exercise 2.3.3-7 |
 | 2.3.3-8 | 15 |  | K5 | not yet stated | X1, Exercise 2.3.3-8 |
-| 2.3.3-9 | 20 |  | K8 | not yet stated | X1, Exercise 2.3.3-9 |
+| 2.3.3-9 | 20 |  | K3 | not yet stated | X1, Exercise 2.3.3-9 |
 | 2.3.3-10 | 28 |  | K5 | not yet stated | X1, Exercise 2.3.3-10 |
-| 2.3.3-11 | 24 |  | K5 | not yet stated | X1, Exercise 2.3.3-11 |
+| 2.3.3-11 | 24 | ▶ | K5 | not yet stated | X1, Exercise 2.3.3-11 |
 | 2.3.3-12 | 21 |  | K2 | not yet stated | X1, Exercise 2.3.3-12 |
-| 2.3.3-13 | 29 | M | K1 | not yet stated | X1, Exercise 2.3.3-13 |
+| 2.3.3-13 | 29 | M ▶ | K1 | not yet stated | X1, Exercise 2.3.3-13 |
 | 2.3.3-14 | 40 |  | K1 | not yet stated | X1, Exercise 2.3.3-14 |
 | 2.3.3-15 | 40 |  | K5 | not yet stated | X1, Exercise 2.3.3-15 |
 | 2.3.3-16 | 24 | M | K1 | not yet stated | X1, Exercise 2.3.3-16 |
-| 2.3.3-17 | 25 |  | K5 | not yet stated | X1, Exercise 2.3.3-17 |
-| 2.3.3-18 | 28 |  | K5 | not yet stated | X1, Exercise 2.3.3-18 |
+| 2.3.3-17 | 25 | ▶ | K5 | not yet stated | X1, Exercise 2.3.3-17 |
+| 2.3.3-18 | 28 | ▶ | K5 | not yet stated | X1, Exercise 2.3.3-18 |
 | 2.3.3-19 | 27 | M | K1 | not yet stated | X1, Exercise 2.3.3-19 |
 
-Exercises 1 to 4 and 17 to 19 are on the sequential forms: the redundancy of links, the preorder with degrees, the counting of links and the top-down functions. Do exercises 1 and 4 first, with the tables of this chapter. Exercise 3 turns the differentiation of Section 2.3.2 into a stack method, as Algorithm F does. Exercises 5 and 6 are on the triply linked tree. Exercises 7 to 11 are on Algorithm E: the classes without a pair, the test, the full run, the worst case and the equivalence declarations of a compiler. Do 7, 8 and 9 before 10 and 11. Exercises 12 to 15 are on Algorithm A, and exercise 16 proves Algorithm F.
+Exercises 1, 2, 4 and 17 to 19 are on the sequential forms: the redundancy of links, the preorder with degrees, the counting of links, the top-down functions, the change from preorder to postorder with degrees and the descendant numbers. Do exercises 1 and 4 first, with the tables of this chapter. Exercise 3 turns the differentiation of Section 2.3.2 into a stack method, as Algorithm F does. Exercises 5 and 6 are on the triply linked tree. Exercises 7 to 11 are on Algorithm E: the classes without a pair, the test, the full run, the worst case and the equivalence declarations of a compiler. Do 7, 8 and 9 before 10 and 11. Exercises 12 to 15 are on Algorithm A, and exercise 16 proves Algorithm F.
 
 ### Lean
 
