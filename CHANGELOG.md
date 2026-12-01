@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X2: solutions of the exercises 1 to 14 of Section 3.2.1.2.
 - C3: Section 3.2.1.1 (choice of modulus: programs mod w and w+1, mod w-1, residues mod a divisor, factor table)
 - C3: Section 3.2.1, the Node line of the jump formula is directly after its statement.
 - C3: Section 3.2.1 (the four parameters, the jump formula, the reduction to c=1, pure periodicity and a jump-ahead algorithm).
