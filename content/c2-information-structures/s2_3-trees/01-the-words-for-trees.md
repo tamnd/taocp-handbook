@@ -21,7 +21,7 @@ A tree is a set of nodes with one root, where the nodes other than the root fall
 
 **One recursive definition.** A tree is a root and a row of trees. Each statement about trees is proved by induction on the number of nodes. The proof removes the root and looks at the subtrees, which have fewer nodes.
 
-**The running example.** This chapter uses one tree with eleven nodes. Its root is $P$. The root has three children $Q$, $R$, $S$ in this order. The node $Q$ has the children $T$ and $U$, and $U$ has one child $X$. The node $R$ has no child. The node $S$ has the children $V$ and $W$, and $W$ has the children $Y$ and $Z$. The diagram has the root on top and the leaves below. The book chose this direction because most hand-drawn charts grow downward, and the words "subtree" and "deep" assume it.
+**The running example.** This chapter uses one tree with eleven nodes. Its root is $P$. The root has three children $Q$, $R$, $S$ in this order. The node $Q$ has the children $T$ and $U$, and $U$ has one child $X$. The node $R$ has no child. The node $S$ has the children $V$ and $W$, and $W$ has the children $Y$ and $Z$. The diagram has the root on top and the leaves below. Most charts drawn by hand grow downward, and the words "subtree" and "deep" fit this direction.
 
 ```text
                  P
@@ -148,7 +148,7 @@ The trees (b) and (c) are different ordered trees: in (b) the leaf comes first, 
 
 Node: 2.3-def-dewey · Lean: not yet stated
 
-*Explanation.* The number of a node is the list of child numbers on the way from the root. Four facts follow, each by induction on the level. First, the number of the parent of $\alpha.k$ is $\alpha$. Second, the numbers of the ancestors of a node are the prefixes of its number. Third, the level of a node is the number of its parts minus one in a tree, where the root has the number $1$. Fourth, sort the numbers by comparing their first parts, then their second parts, and so on, with a shorter number before every longer number that starts with it. This order lists the nodes in preorder: first the root, then the first subtree in preorder, then the second subtree, and so on. Proof of the fourth fact by induction on the size: the root $1$ comes first because it is a prefix of all other numbers. Any other number starts with $1.k$ for one $k$, and the numbers that start with $1.k$ are exactly the nodes of the subtree $T_k$, with $1.k$ in place of the root number. Those blocks for $k = 1, 2, \ldots, m$ come in this order, and inside each block the order is preorder by induction. $\square$ A set of numbers is the Dewey notation of a tree when it is finite, nonempty, and holds with each number $\alpha.m$ also $\alpha.(m-1)$ for $m > 1$ and $\alpha$ for $m = 1$. Exercise 14 asks to prove this.
+*Explanation.* The number of a node is the list of child numbers on the way from the root. Four facts follow, each by induction on the level. First, the number of the parent of $\alpha.k$ is $\alpha$. Second, the numbers of the ancestors of a node are the prefixes of its number. Third, the level of a node is the number of its parts minus one in a tree, where the root has the number $1$. Fourth, sort the numbers by comparing their first parts, then their second parts, and so on, with a shorter number before every longer number that starts with it. This order lists the nodes in preorder: first the root, then the first subtree in preorder, then the second subtree, and so on. Proof of the fourth fact by induction on the size: the root $1$ comes first because it is a prefix of all other numbers. Any other number starts with $1.k$ for one $k$, and the numbers that start with $1.k$ are exactly the nodes of the subtree $T_k$, with $1.k$ in place of the root number. Those blocks for $k = 1, 2, \ldots, m$ come in this order, and inside each block the order is preorder by induction. $\square$ A finite nonempty set of numbers of the form $1.a_1.\cdots.a_k$, with $k \ge 0$ and positive parts, is the Dewey notation of a tree when it holds with each number $\alpha.m$ also $\alpha.(m-1)$ for $m > 1$ and $\alpha$ for $m = 1$. Exercise 14 asks to prove this.
 
 *Example 1.* The numbers of the running example are in the table above. Listed in sorted order they are $1$, $1.1$, $1.1.1$, $1.1.2$, $1.1.2.1$, $1.2$, $1.3$, $1.3.1$, $1.3.2$, $1.3.2.1$, $1.3.2.2$. This is the order $P, Q, T, U, X, R, S, V, W, Y, Z$, which is the order of the indented list and of the nodes in the parenthesis string. A program sorted the numbers and found this order. The proper ancestors of $1.3.2.1$ are the prefixes $1.3.2$, $1.3$ and $1$, which are $W$, $S$ and $P$.
 
@@ -237,30 +237,30 @@ The table has the 22 exercises of Section 2.3. The Kind column is the kind that 
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 2.3-1 | 18 |  | K3 | not yet stated | X1, Exercise 2.3-1 |
-| 2.3-2 | 20 |  | K3 | not yet stated | X1, Exercise 2.3-2 |
+| 2.3-1 | 18 | | K3 | not yet stated | X1, Exercise 2.3-1 |
+| 2.3-2 | 20 | | K3 | not yet stated | X1, Exercise 2.3-2 |
 | 2.3-3 | 20 | M | K1 | not yet stated | X1, Exercise 2.3-3 |
-| 2.3-4 | 1 |  | K2 | not yet stated | X1, Exercise 2.3-4 |
-| 2.3-5 | 2 |  | K3 | not yet stated | X1, Exercise 2.3-5 |
-| 2.3-6 | 21 |  | K1 | not yet stated | X1, Exercise 2.3-6 |
-| 2.3-7 | 23 |  | K1 | not yet stated | X1, Exercise 2.3-7 |
-| 2.3-8 | 3 |  | K3 | not yet stated | X1, Exercise 2.3-8 |
-| 2.3-9 | 0 |  | K3 | not yet stated | X1, Exercise 2.3-9 |
+| 2.3-4 | 01 | | K2 | not yet stated | X1, Exercise 2.3-4 |
+| 2.3-5 | 02 | | K3 | not yet stated | X1, Exercise 2.3-5 |
+| 2.3-6 | 21 | ▶ | K3 | not yet stated | X1, Exercise 2.3-6 |
+| 2.3-7 | 23 | | K1 | not yet stated | X1, Exercise 2.3-7 |
+| 2.3-8 | 03 | ▶ | K3 | not yet stated | X1, Exercise 2.3-8 |
+| 2.3-9 | 00 | | K3 | not yet stated | X1, Exercise 2.3-9 |
 | 2.3-10 | 20 | M | K2 | not yet stated | X1, Exercise 2.3-10 |
-| 2.3-11 | 32 | HM | K1 | not yet stated | X1, Exercise 2.3-11 |
+| 2.3-11 | 32 | ▶ HM | K1 | not yet stated | X1, Exercise 2.3-11 |
 | 2.3-12 | 23 | M | K1 | not yet stated | X1, Exercise 2.3-12 |
-| 2.3-13 | 10 |  | K3 | not yet stated | X1, Exercise 2.3-13 |
+| 2.3-13 | 10 | | K3 | not yet stated | X1, Exercise 2.3-13 |
 | 2.3-14 | 22 | M | K1 | not yet stated | X1, Exercise 2.3-14 |
-| 2.3-15 | 20 |  | K1 | not yet stated | X1, Exercise 2.3-15 |
-| 2.3-16 | 20 |  | K8 | not yet stated | X1, Exercise 2.3-16 |
-| 2.3-17 | 1 |  | K3 | not yet stated | X1, Exercise 2.3-17 |
-| 2.3-18 | 8 |  | K3 | not yet stated | X1, Exercise 2.3-18 |
-| 2.3-19 | 15 |  | K8 | not yet stated | X1, Exercise 2.3-19 |
-| 2.3-20 | 21 | M | K1 | not yet stated | X1, Exercise 2.3-20 |
+| 2.3-15 | 20 | ▶ | K1 | not yet stated | X1, Exercise 2.3-15 |
+| 2.3-16 | 20 | | K3 | not yet stated | X1, Exercise 2.3-16 |
+| 2.3-17 | 01 | | K3 | not yet stated | X1, Exercise 2.3-17 |
+| 2.3-18 | 08 | | K3 | not yet stated | X1, Exercise 2.3-18 |
+| 2.3-19 | 15 | | K3 | not yet stated | X1, Exercise 2.3-19 |
+| 2.3-20 | 21 | ▶ M | K1 | not yet stated | X1, Exercise 2.3-20 |
 | 2.3-21 | 22 | M | K3 | not yet stated | X1, Exercise 2.3-21 |
-| 2.3-22 | 21 |  | informal | not yet stated | X1, Exercise 2.3-22 |
+| 2.3-22 | 21 | ▶ | informal | not yet stated | X1, Exercise 2.3-22 |
 
-Exercises 1 and 2 count the trees on three labeled nodes, ordered and unordered, and they are the first test of the definitions. Exercise 3 proves the unique path to the root, the model of the later proofs. Exercises 4, 5, 6, 7, 13 and 17 are on the words and the Dewey numbers: levels, siblings, cousins, the path of a node and the parent of a node. Exercises 8 and 9 are one-line tests of the definition of the binary tree. Exercises 10, 11 and 12 are on nested sets and partial orders, and exercise 11 extends trees to infinite sets. Exercise 14 proves the closed-set form of Dewey notation. Exercise 15 gives names to the nodes of a binary tree. Exercise 16 draws two formulas. Exercises 18 and 19 are on the index notation of Lists. Exercise 20 counts the 0-2-trees and links them to binary trees, a step toward Section 2.3.2. Exercise 21 counts the leaves from the degrees. Exercise 22 draws a binary tree by a split of a rectangle.
+Exercises 1 and 2 count the trees on three labeled nodes, ordered and unordered, and they are the first test of the definitions. Exercise 3 proves the unique path to the root, the model of the later proofs. Exercises 4, 5, 6, 7, 13 and 17 are on the words and the Dewey numbers: levels, siblings, cousins, the path of a node and the parent of a node. Exercises 8 and 9 are one-line tests of the definition of the binary tree. Exercises 10, 11 and 12 are on nested sets and partial orders, and exercise 11 extends trees to infinite sets. Exercise 14 proves the closed-set form of Dewey notation. Exercise 15 gives names to the nodes of a binary tree. Exercise 16 draws two formulas. Exercises 18 and 19 are on the index notation of Lists. Exercise 20 shows that a 0-2-tree has an odd number of nodes and links the 0-2-trees to binary trees, a step toward Section 2.3.2. Exercise 21 counts the leaves from the degrees. Exercise 22 draws a binary tree by a split of a rectangle.
 
 ### Lean
 
