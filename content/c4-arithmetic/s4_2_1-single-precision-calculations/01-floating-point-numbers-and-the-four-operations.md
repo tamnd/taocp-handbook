@@ -1,7 +1,7 @@
 ---
 title: Floating point numbers, normalization and the four operations
 follows: "4.2.1"
-nodes: [4.2.1-def-notation, 4.2.1-def-range, 4.2.1-def-normalized, 4.2.1-def-rounding, 4.2.1-alg-fadd, 4.2.1-alg-normalize, Program 4.2.1A, 4.2.1-alg-fmul, Program 4.2.1M, 4.2.1-thm-mul-shift, 4.2.1-thm-add-cases, 4.2.1-ex-toy-format, 4.2.1-ex-hand-add, 4.2.1-note-hardware, 4.2.1-note-history]
+nodes: [4.2.1-(1), 4.2.1-def-range, 4.2.1-(5), 4.2.1-thm-order, 4.2.1-def-rounding, 4.2.1-ex-toy-format, 4.2.1-thm-add-cases, 4.2.1-thm-sub-cases, 4.2.1-thm-mul-shift, Algorithm 4.2.1N, Algorithm 4.2.1A, Algorithm 4.2.1M, 4.2.1-ex-hand-add, Program 4.2.1A, Program 4.2.1M, 4.2.1-note-hardware, 4.2.1-note-history]
 sources: [Knu97]
 reads_with: []
 requires: [P2]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Floating point numbers, normalization and the four operations
 
@@ -17,15 +17,15 @@ reviewed_by: []
 
 A fixed point number has its radix point in a place that the programmer knows. A floating point number carries the place of the radix point with it. The pair $(e,f)$ of an exponent $e$ and a fraction $f$ stands for the value $f\,b^{e-q}$, and the whole of Section 4.2.1 is about computing with such pairs. The section fixes the notation, defines a normalized pair, and then gives three algorithms: addition, which is the long one, multiplication and division, which are short, and normalization, which both of them call at the end and which does the rounding.
 
-This chapter has one result for each algorithm. For addition it is that the algorithm returns the exact sum rounded once, as if the sum had been computed with unlimited digits. For multiplication and division it is that at most one shift to the left is needed, and none to the right. For the sum of two numbers with the same sign it is that no shift to the left is needed at all. Each result has a proof, and each algorithm is run by hand with the base $b=10$, the excess $q=50$ and $p=4$ digits. A python3 simulator in exact rational arithmetic ran the addition algorithm on every pair of normalized numbers in five small formats (the pairs $(b,p)=(2,3),(2,4),(3,2),(4,2),(10,2)$), and the result was the correctly rounded sum each time.
+This chapter has one result for each algorithm. For addition it is that the algorithm returns the exact sum rounded once, as if the sum had been computed with unlimited digits. For multiplication and division it is that at most one shift to the left is needed before the rounding, and that only a product can need a shift to the right, after a rounding overflow. For the sum of two numbers with the same sign it is that no shift to the left is needed at all, and at most one to the right. Each result has a proof, and each algorithm is run by hand with the base $b=10$, the excess $q=50$ and $p=4$ digits. A python3 simulator in exact rational arithmetic ran the addition algorithm on every pair of normalized numbers in five small formats (the pairs $(b,p)=(2,3),(2,4),(3,2),(4,2),(10,2)$), and the result was the correctly rounded sum each time.
 
-The MIX subroutines of the section are described in words only. The book lists them in full and this chapter does not repeat the listings. Exercise 4.2.1-1 to Exercise 4.2.1-19 belong to this section.
+The MIX subroutines of the section are described in words, with the memory they assume, a short trace and their cost, but without the listings. Exercise 4.2.1-1 to Exercise 4.2.1-19 belong to this section.
 
 ### The ideas
 
-**The exponent and the fraction are separate numbers.** The fraction holds the digits and the exponent holds the scale. Doubling a value changes the exponent or the fraction, never both in a way that cannot be undone. All operations act on the two parts separately, and a final step puts the pair back in standard form.
+**The exponent and the fraction are separate numbers.** The fraction holds the digits and the exponent holds the scale. All operations act on the two parts separately, and a final step puts the pair back in standard form.
 
-**Normalization removes the choice.** Without a rule a value has many pairs: $(50,.1234)$ and $(51,.01234)$ are the same value. A normalized pair has a nonzero leading digit, so each value has one pair, the order of two numbers is the order of their pairs read as (exponent, fraction), and the relative error of every rounding is bounded.
+**Normalization removes the choice.** Without a rule a value has many pairs: $(50,.1234)$ and $(51,.01234)$ are the same value. A normalized pair has a nonzero leading digit, so each value has one pair, the order of the magnitudes of two nonzero numbers is the order of their pairs read as (exponent, absolute value of the fraction), and the relative error of every rounding is bounded.
 
 **Addition is alignment, add, renormalize.** The number with the smaller exponent is shifted to the right until the exponents agree. The fractions are added and the result is renormalized. If the exponents differ by $p+2$ or more, the smaller number is too small to change the rounded sum.
 
@@ -35,11 +35,11 @@ The MIX subroutines of the section are described in words only. The book lists t
 
 ### Definitions, results and proofs
 
-**Definition C4.4.2.1.1 (floating point number, TAOCP eq. 4.2.1-(1) and (2)).** Fix a base $b\ge2$, an excess $q$ and a number $p$ of digits. A floating point number is a pair $(e,f)$ with an integer exponent $e$ and a fraction $f$ with $|f|<1$ such that $b^pf$ is an integer. Its value is $f\,b^{e-q}$.
+**Definition C4.4.2.1.1 (floating point number, TAOCP eq. 4.2.1(1) and (2)).** Fix a base $b\ge2$, an excess $q$ and a number $p$ of digits. A floating point number is a pair $(e,f)$ with an integer exponent $e$ and a fraction $f$ with $|f|<1$ such that $b^pf$ is an integer. Its value is $f\,b^{e-q}$.
 
-Node: 4.2.1-def-notation · Lean: not yet stated
+Node: 4.2.1-(1) · Lean: not yet stated
 
-*Explanation.* The condition on $f$ says that the fraction is a signed string of $p$ digits after the radix point, so $-b^p<b^pf<b^p$. The name "floating binary" means $b=2$ and "floating decimal" means $b=10$. The exponent has an excess $q$ so that it can be stored as a non-negative number even when the value is small.
+*Explanation.* The condition on $f$ says that the fraction is a signed string of $p$ digits after the radix point, so $-b^p<b^pf<b^p$. The name "floating binary" means $b=2$ and "floating decimal" means $b=10$. The exponent has an excess $q$ so that it can be stored as a non-negative number even when the value is small. MIX packs such a number into one word, a sign, one byte for $e$ and four bytes for $f$, so that $b$ is the byte size, $p=4$ and $q=\lfloor b/2\rfloor$ (TAOCP eq. 4.2.1(4)).
 
 *Example.* Take $b=10$, $q=50$, $p=8$. The speed of light $299\,792\,458$ m/s is $0.299792458\cdot10^9$. Rounded to $8$ digits, the fraction is $.29979246$ and $e-q=9$, so the pair is $(59,+.29979246)$. The mass of the electron, $9.1093837\cdot10^{-31}$ kg, is $.91093837\cdot10^{-30}$ and the pair is $(20,+.91093837)$.
 
@@ -51,9 +51,9 @@ Node: 4.2.1-def-range · Lean: not yet stated
 
 *Example.* Let $b=10$, $q=50$, $E=99$. The product of $(99,+.5000)$ and $(99,+.5000)$ has the raw exponent $99+99-50=148$ and the fraction $.25$, so no shift can bring $148$ into $0\le e\le99$ and an exponent overflow is signalled. The product of $(1,+.1000)$ and $(1,+.1000)$ has the raw exponent $1+1-50=-48$ and an exponent underflow is signalled.
 
-**Definition C4.4.2.1.3 (normalized number, TAOCP eq. 4.2.1-(5)).** A floating point number $(e,f)$ is normalized if $1/b\le|f|<1$, that is, if the leading digit of $f$ is not zero. The number $0$ is normalized if its exponent is the smallest possible, $e=0$.
+**Definition C4.4.2.1.3 (normalized number, TAOCP eq. 4.2.1(5)).** A pair $(e,f)$ is called normalized when $1/b\le|f|<1$, that is, if the leading digit of $f$ is not zero. The number $0$ is normalized if its exponent is the smallest possible, $e=0$.
 
-Node: 4.2.1-def-normalized · Lean: not yet stated
+Node: 4.2.1-(5) · Lean: not yet stated
 
 *Explanation.* The value $0$ needs an exception because no nonzero digit can lead the fraction $0$. With the smallest exponent, the number $0$ sits below every nonzero normalized number in the order of the next theorem.
 
@@ -61,17 +61,17 @@ Node: 4.2.1-def-normalized · Lean: not yet stated
 
 **Theorem C4.4.2.1.4 (order of normalized numbers).** Let $u=(e_u,f_u)$ and $v=(e_v,f_v)$ be normalized and nonzero. If $e_u>e_v$ then $|u|>|v|$. If $e_u=e_v$ then $|u|>|v|$ exactly when $|f_u|>|f_v|$.
 
-Node: 4.2.1-def-normalized · Lean: not yet stated
+Node: 4.2.1-thm-order · Lean: not yet stated
 
 *Proof.* If $e_u>e_v$, then $|u|\ge b^{-1}b^{e_u-q}\ge b^{-1}b^{e_v+1-q}=b^{e_v-q}$, using $|f_u|\ge1/b$ and $e_u\ge e_v+1$. And $|v|=|f_v|b^{e_v-q}<b^{e_v-q}$ because $|f_v|<1$. So $|u|\ge b^{e_v-q}>|v|$. For equal exponents the values are the fractions times the same positive factor. $\square$
 
 *Example.* $(51,+.1000)$ is greater than $(50,+.9999)$: with $q=50$ the values are $1$ and $0.9999$.
 
-**Definition C4.4.2.1.5 (rounding to $p$ digits, TAOCP Algorithm N step N5).** To round a real fraction $f$ to $p$ digits is to replace it by the nearest multiple of $b^{-p}$. If $f$ is exactly halfway between two multiples, and $b$ is even, the multiple $f'$ chosen is the one for which $b^pf'+b/2$ is odd.
+**Definition C4.4.2.1.5 (rounding to $p$ digits, the rounding step of TAOCP Algorithm 4.2.1N).** To round a real fraction $f$ to $p$ digits is to replace it by the nearest multiple of $b^{-p}$. If $f$ is exactly halfway between two multiples, and $b$ is even, the multiple $f'$ chosen is the one for which $b^pf'+b/2$ is odd.
 
 Node: 4.2.1-def-rounding · Lean: not yet stated
 
-*Explanation.* The rule on the tie depends on the base. For $b=2$ and $b=10$ the number $b/2$ is odd, so the rule chooses the multiple whose last digit is even. For $b=4$ or $b=100$ the number $b/2$ is even and the rule chooses the multiple whose last digit is odd. The section states the tie rule for even $b$ only. For odd $b$ no tie occurs in a sum, a product or a quotient of the numbers of the format when the result is a rational number with a power of $b$ in the denominator, as for a sum. Rounding may give $|f'|=1$: this is called a rounding overflow, and the algorithm of normalization handles it.
+*Explanation.* The rule on the tie depends on the base. For $b=2$ and $b=10$ the number $b/2$ is odd, so the rule chooses the multiple whose last digit is even. For $b=4$ or $b=100$ the number $b/2$ is even and the rule chooses the multiple whose last digit is odd. The section states the tie rule for even $b$ only. For odd $b$ a sum or a product has no tie: its exact value has a power of $b$ as denominator, and $b^pf$ cannot then end in exactly one half. A quotient can tie. With $b=3$, $p=2$, $f_u=\tfrac59$ and $f_v=\tfrac69$ the scaled quotient $\tfrac5{18}$ becomes $\tfrac56$ after one shift to the left, and $9\cdot\tfrac56=7.5$ lies halfway between $7$ and $8$, so an odd base needs a tie rule too. Rounding may give $|f'|=1$: this is called a rounding overflow, and the algorithm of normalization handles it.
 
 *Example.* In base $10$ with $p=4$, the fraction $.12345$ is halfway between $.1234$ and $.1235$. The multiple $.1234$ has the last digit $4$, which is even, so $.12345$ rounds to $.1234$. The fraction $.12355$ rounds to $.1236$. The fraction $.12346$ rounds to $.1235$ with no tie. In base $100$ with $p=1$ the fraction $0.015$ is halfway between $0.01$ and $0.02$, and the rule chooses $0.01$ because $1+50$ is odd.
 
@@ -79,7 +79,7 @@ Node: 4.2.1-def-rounding · Lean: not yet stated
 
 Node: 4.2.1-ex-toy-format · Lean: not yet stated
 
-*A worked check.* A program lists the $16$ values and the $15$ gaps. The gaps $\tfrac1{32},\tfrac1{16},\tfrac18,\tfrac14$ occur $4,4,4,3$ times. The relative gap of a pair with the same exponent is $\tfrac1{8f}$ which is $\tfrac14$ at $f=\tfrac12$ and $\tfrac17$ at $f=\tfrac78$ (the last pair of each exponent, from $f=\tfrac78$ to the next exponent, has the same gap as the others of its exponent, so its relative gap is also $\tfrac17$). The first positive value is $\tfrac12\cdot2^{-2}=\tfrac18$ and the gap above it is $\tfrac1{32}$. 
+*A worked check.* A program lists the $16$ values and the $15$ gaps. The gaps $\tfrac1{32},\tfrac1{16},\tfrac18,\tfrac14$ occur $4,4,4,3$ times. The relative gap of a pair with the same exponent is $\tfrac1{8f}$ which is $\tfrac14$ at $f=\tfrac12$ and $\tfrac17$ at $f=\tfrac78$ (the last pair of each exponent, from $f=\tfrac78$ to the next exponent, has the same gap as the others of its exponent, so its relative gap is also $\tfrac17$). The first positive value is $\tfrac12\cdot2^{-2}=\tfrac18$ and the gap above it is $\tfrac1{32}$.
 
 *Explanation.* The relative gap is at most $b^{1-p}=\tfrac14$ and at least $\tfrac1{b^p-1}=\tfrac17$, so rounding to the nearest number makes a relative error of at most $\tfrac18$. The hole between $0$ and $\tfrac18$ is the effect of normalization, which loses the numbers below the smallest normalized one.
 
@@ -87,31 +87,31 @@ Node: 4.2.1-ex-toy-format · Lean: not yet stated
 
 Node: 4.2.1-thm-add-cases · Lean: not yet stated
 
-*Proof.* $|f_w|=|f_u|+|f_v|b^{-d}\ge|f_u|\ge1/b$, and $|f_w|<1+1$. If $|f_w|\ge1$ one shift to the right gives $|f_w|/b<2/b\le1$, and then $|f_w|/b\ge1/b$. $\square$
+*Proof.* $|f_w|=|f_u|+|f_v|b^{-d}\ge|f_u|\ge1/b$, and $|f_w|<1+1$. If $|f_w|\ge1$ one shift to the right gives $|f_w|/b<2/b\le1$, and then $|f_w|/b\ge1/b$. A rounding overflow adds no second shift. If $|f_w|\ge1$, then $|f_w|\le|f_u|+|f_v|\le2(1-b^{-p})$, so the shifted fraction is at most $2(1-b^{-p})/b\le1-b^{-p}$, a multiple of $b^{-p}$, and it rounds to at most $1-b^{-p}$. If $|f_w|<1$, the only shift to the right is the one after a rounding overflow. $\square$
 
 *Explanation.* This is why the addition of numbers of the same sign is quick: the loop of left shifts in the normalization does not run. For numbers of opposite signs it can run up to $p$ times, as the next theorem and the second worked run of the addition show.
 
 **Theorem C4.4.2.1.8 (difference of two numbers of opposite signs).** Let $u$ and $v$ be normalized with opposite signs and $e_u\ge e_v$, $d=e_u-e_v$ and $f_w=f_u+f_vb^{-d}$. (a) If $d\ge2$ then $|f_w|\ge1/b^2$, so at most one shift to the left is needed. (b) If $d\le1$ and $|f_w|<1/b$, then $f_w$ is a multiple of $b^{-p-1}$ and the shifted fraction needs no rounding: the result is exact.
 
-Node: 4.2.1-thm-add-cases · Lean: not yet stated
+Node: 4.2.1-thm-sub-cases · Lean: not yet stated
 
 *Proof.* (a) $|f_w|\ge|f_u|-|f_v|b^{-d}>1/b-b^{-2}=(b-1)/b^2\ge1/b^2$. (b) The number $f_u$ is a multiple of $b^{-p}$ and $f_vb^{-d}$ with $d\le1$ is a multiple of $b^{-p-1}$, so $f_w$ is a multiple of $b^{-p-1}$. If $|f_w|<1/b$ then one shift to the left multiplies it by $b$, which makes it a multiple of $b^{-p}$ with $|f|<1$. That is a $p$-digit fraction. Further shifts keep it so. $\square$
 
 *Example.* $(50,+.1000)\oplus(49,-.9990)$: $d=1$, and $.1000-.09990=.00010$. The result is below $.1$, so it is exact: $.0001=(\,.1000\,)\cdot10^{-3}$ and the pair is $(47,+.1000)$.
 
-**Theorem C4.4.2.1.9 (shifts in multiplication and division, TAOCP step M2).** Let $u$ and $v$ be normalized and nonzero. The product fraction $f_uf_v$ satisfies $1/b^2\le|f_uf_v|<1$. The quotient fraction $(b^{-1}f_u)/f_v$ satisfies $1/b^2<|(b^{-1}f_u)/f_v|<1$. So normalizing a product needs at most one shift to the left, and normalizing a quotient needs at most one shift to the left and no shift to the right.
+**Theorem C4.4.2.1.9 (shifts in multiplication and division, TAOCP eq. 4.2.1(9)).** Let $u$ and $v$ be normalized and nonzero. The product fraction $f_uf_v$ satisfies $1/b^2\le|f_uf_v|<1$. The quotient fraction $(b^{-1}f_u)/f_v$ satisfies $1/b^2<|(b^{-1}f_u)/f_v|<1$. So normalizing a product needs at most one shift to the left, and normalizing a quotient needs at most one shift to the left and no shift to the right.
 
 Node: 4.2.1-thm-mul-shift · Lean: not yet stated
 
 *Proof.* Product: $|f_u|,|f_v|\in[1/b,1)$ so the product is in $[1/b^2,1)$. Quotient: $|f_u|/|f_v|$ is greater than $(1/b)/1$ and less than $1/(1/b)=b$. So after the division by $b$ the value is greater than $1/b^2$ and less than $1$. $\square$
 
-*Explanation.* The exponent rules go with these formulas: $e_w=e_u+e_v-q$ for the product, and $e_w=e_u-e_v+q+1$ for the quotient. The extra $+1$ in the quotient is the exponent of the scaling by $b^{-1}$. That rounding overflow cannot happen in the normalization of a quotient is Exercise 4.2.1-12. For a product it can happen, although the largest product $|f_uf_v|$ is $1-2b^{-p}+b^{-2p}$, which is less than $1$ and not within half a unit of $1$; this is Exercise 4.2.1-11.
+*Explanation.* The exponent rules go with these formulas: $e_w=e_u+e_v-q$ for the product, and $e_w=e_u-e_v+q+1$ for the quotient. The extra $+1$ in the quotient is the exponent of the scaling by $b^{-1}$. That rounding overflow cannot happen in the normalization of a quotient is Exercise 4.2.1-12. For a product it can happen, even though the largest product $(1-b^{-p})^2=1-2b^{-p}+b^{-2p}$ is more than half a unit below $1$. The danger comes from a product in $[1/b^2,1/b)$: its shift to the left brings a digit of the long product into the last place, and the rounding of the shifted fraction can carry into the first place. Exercise 4.2.1-11 asks for an example.
 
 ### Algorithms and programs
 
-**Algorithm C4.4.2.1.10 (normalization of a raw exponent and a raw fraction, TAOCP Section 4.2.1).** Input: an integer $e$ and a real fraction $f$ with $|f|<b$, in a floating point format $(b,p)$. Output: the normalized pair $(e',f')$ that is the rounded value of $f\,b^{e}$, or a signal of overflow or underflow.
+**Algorithm C4.4.2.1.10 (normalization of a raw exponent and a raw fraction, TAOCP Algorithm 4.2.1N, as pseudocode).** Input: an integer $e$ and a real fraction $f$ with $|f|<b$, in a floating point format $(b,p)$. Output: the normalized pair $(e',f')$ that is the rounded value of $f\,b^{e}$, or a signal of overflow or underflow.
 
-Node: 4.2.1-alg-normalize · Lean: not yet stated
+Node: Algorithm 4.2.1N · Lean: not yet stated
 
 *The idea.* Bring the leading digit of $f$ to the first place after the point, which scales $f$ and moves $e$ the other way. Round to $p$ digits. If the rounding carried into a new leading digit, scale once more. Only then test the exponent.
 
@@ -136,13 +136,13 @@ return (e, s * a')
 
 *A worked run.* Take $b=10$, $p=4$, and four raw pairs. (1) $e=52$, $f=0.0004567891$: three shifts to the left give $a=.4567891$, $e=49$, and the rounding gives $.4568$: the result is $(49,+.4568)$. (2) $e=52$, $f=3.77777$: $a\ge1$, so $a=.377777$, $e=53$, and the rounding gives $.3778$. (3) $e=52$, $f=0.99996$: $a=.99996$ is not below $1/b$ and not at least $1$. The rounding gives $1.0000$ which is a rounding overflow, so $a=.1000$ and $e=53$. (4) $e=52$, $f=-0.00001234$: four shifts to the left, $e=48$, and the exact $-.1234$. A program with exact fractions gives the same four results.
 
-*Correctness.* Invariant: the number $s\,a\,b^{e}$ equals $f\,b^{e_0}$ up to the rounding already done. Each shift changes $a$ by a factor $b^{\pm1}$ and $e$ by $\mp1$. When the left loop ends, $1/b\le a<1$. A fraction overflow with $|f|<b$ gives $1/b\le a<1$ after one shift to the right. The rounding then gives $a'$ in $[1/b,1]$, since $1/b$ is a multiple of $b^{-p}$ and the rounding does not decrease below it. If $a'=1$ then $a=1/b$ exactly, and the second rounding is exact, so the loop runs at most twice.
+*Correctness.* Invariant: the number $s\,a\,b^{e}$ equals $f\,b^{e_0}$ up to the rounding already done. Each shift changes $a$ by a factor $b^{\pm1}$ and $e$ by $\mp1$. When the left loop ends, $1/b\le a<1$. A fraction overflow with $|f|<b$ gives $1/b\le a<1$ after one shift to the right. The rounding then gives $a'$ in $[1/b,1]$, since $1/b$ is a multiple of $b^{-p}$ and the rounding does not decrease below it. If $a'=1$ then the new $a$ is $1/b$ exactly, and the second rounding is exact, so the loop runs at most twice.
 
-*Cost.* One shift per leading zero digit of $f$. For the raw fraction of a sum of numbers of the same sign there is no shift to the left, for that of a product or a quotient at most one, and for that of a sum of numbers of opposite signs at most $p$ (by the theorems above).
+*Cost.* One shift per leading zero digit of $f$. For the raw fraction of a sum of numbers of the same sign there is no shift to the left, for that of a product or a quotient at most one, and for that of a sum of numbers of opposite signs at most $p$ (by the theorems above). A rounding overflow adds one shift to the right. Exercise 4.2.1-10 asks for one in a sum, and Exercise 4.2.1-12 proves that a quotient has none.
 
-**Algorithm C4.4.2.1.11 (floating point addition of two normalized numbers, TAOCP Section 4.2.1).** Input: normalized numbers $u=(e_u,f_u)$ and $v=(e_v,f_v)$ in the format $(b,q,p)$. Output: the normalized number $w=u\oplus v$. For $u\ominus v$ replace $f_v$ by $-f_v$.
+**Algorithm C4.4.2.1.11 (floating point addition of two normalized numbers, TAOCP Algorithm 4.2.1A and eq. 4.2.1(6), as pseudocode).** Input: normalized numbers $u=(e_u,f_u)$ and $v=(e_v,f_v)$ in the format $(b,q,p)$. Output: the normalized number $w=u\oplus v$. For $u\ominus v$ replace $f_v$ by $-f_v$.
 
-Node: 4.2.1-alg-fadd · Lean: not yet stated
+Node: Algorithm 4.2.1A · Lean: not yet stated
 
 *The idea.* Make the larger exponent the working exponent and shift the other fraction to the right by the difference. Add the fractions with all the digits that the shift creates, and normalize once.
 
@@ -162,11 +162,11 @@ return normalize(e_u, f_w)
 
 *Correctness.* The aim is that the result is the number obtained by rounding the exact sum $u+v$ once. For $d\le p+1$ the shifted $f_vb^{-d}$ has at most $p+d\le2p+1$ digits, so the sum in the algorithm is exact and the call of normalization rounds it once. For $d\ge p+2$ let $t=|f_v|b^{-d}<b^{-p-2}$. If $u$ and $v$ have the same sign then $f_u<f_u+t<\min(1,f_u+b^{-p}/2)$ and the nearest multiple of $b^{-p}$ is $f_u$ with no tie. If the signs differ and $f_u-t\ge1/b$ the same holds from below. If $f_u=1/b$ and the exact sum falls below $1/b$, the grid of normalized numbers there has the spacing $b^{-p-1}$, and $t<b^{-p-2}\le b^{-p-1}/2$ again so $f_u$ is the nearest. So $f_w=f_u$ is the rounded sum in all cases. A program ran the algorithm on every pair of normalized numbers in the formats $(b,p,\text{exponent range})=(2,3,0..6)$, $(2,4,0..6)$, $(3,2,0..5)$, $(4,2,0..5)$ and $(10,2,0..3)$ with the positive and negative fractions, and compared with the exact sum rounded once: the two agreed on all $3136+12544+5184+20736+518400$ pairs.
 
-*Cost.* One comparison and one subtraction for the alignment, a shift of $d\le p+1$ places, one addition of $2p+1$ digits, and the cost of the normalization. When the book's accumulator is shorter than $2p+1$ digits, a shorter sum is possible with care, and Exercise 4.2.1-5 asks for the proof.
+*Cost.* One comparison and one subtraction for the alignment, a shift of $d\le p+1$ places, one addition of $2p+1$ digits, and the cost of the normalization. When the accumulator is shorter than $2p+1$ digits, a shorter sum is possible with care, and Exercise 4.2.1-5 asks for the proof. Exercises 4.2.1-4 and 4.2.1-8 ask for more runs, and Exercise 4.2.1-13 for the variant with directed rounding of interval arithmetic.
 
-**Algorithm C4.4.2.1.12 (floating point multiplication and division of normalized numbers, TAOCP Section 4.2.1).** Input: normalized $u$ and $v$, and $v\ne0$ for a division. Output: the normalized $w=u\otimes v$ or $w=u\oslash v$.
+**Algorithm C4.4.2.1.12 (floating point multiplication and division of normalized numbers, TAOCP Algorithm 4.2.1M and eq. 4.2.1(9), as pseudocode).** Input: normalized $u$ and $v$, and $v\ne0$ for a division. Output: the normalized $w=u\otimes v$ or $w=u\oslash v$.
 
-Node: 4.2.1-alg-fmul · Lean: not yet stated
+Node: Algorithm 4.2.1M · Lean: not yet stated
 
 *The idea.* Multiply the fractions and add the exponents, or divide the fractions and subtract the exponents. In both cases correct the exponent for the excess $q$ and normalize.
 
@@ -184,31 +184,45 @@ return normalize(e_w, f_w)
 
 *Correctness.* The values of the pair are $f_ub^{e_u-q}\cdot f_vb^{e_v-q}=f_uf_v\,b^{(e_u+e_v-q)-q}$ and $f_ub^{e_u-q}/(f_vb^{e_v-q})=(f_u/f_v)b^{e_u-e_v}=(b^{-1}f_u/f_v)\,b^{(e_u-e_v+q+1)-q}$. By the theorem on the shifts the fraction is in $[1/b^2,1)$ and normalization is correct.
 
-*Cost.* One multiplication or division of $p$-digit fractions, one addition of exponents, at most one shift and the rounding. The product of two $p$-digit fractions has $2p$ digits.
+*Cost.* One multiplication or division of $p$-digit fractions, one addition of exponents, at most one shift and the rounding. The product of two $p$-digit fractions has $2p$ digits. Exercises 4.2.1-11 and 4.2.1-12 treat the rounding overflow, and Exercise 4.2.1-16 a complex division that avoids a needless overflow.
 
 **Example C4.4.2.1.13 (a hand run in base 10 with four digits).** The five runs of the addition and the three runs of the multiplication and the division above use $b=10$, $q=50$, $p=4$, and each was checked by the simulator.
 
 Node: 4.2.1-ex-hand-add · Lean: not yet stated
 
-**Program C4.4.2.1.14 (the MIX subroutines of the section, TAOCP Programs 4.2.1A and 4.2.1M).** The book codes the addition with its normalization and the multiplication and division as MIX subroutines. This chapter gives no listing. Some design points are stated here in words, and each was checked in the book. (a) The three steps of the unpacking and of the ordering of the exponents are merged. (b) The addition of the fractions needs $2p+1=9$ digits for $p=4$ but a MIX accumulator holds $5$ bytes, so the register pair rA and rX serves, and the first part of the addition routine is long. The book remarks that the routine could be about half as long if some accuracy was given up, and that the following section shows why that is a bad bargain. (c) The routine for the normalization is shared by the multiplication, the division and the conversion from an integer. (d) The division routine compares $|f_u|$ with $|f_v|$ and divides either directly or after scaling the numerator by $1/b$, so that the quotient in rA is never of the form $0ffff$ and keeps five significant bytes for the rounding. (e) The running time of the addition depends on the data. Section 4.2.4 analyses it, and Exercise 4.2.1-19 asks for it.
+**Program C4.4.2.1.14 (addition, subtraction and normalization in MIX, TAOCP Program 4.2.1A).** The book codes the addition and the normalization as one MIX subroutine with the entries FADD, FSUB and NORM. This chapter gives no listing. *Memory assumed.* The numbers have the one-word format of TAOCP eq. 4.2.1(4). The operand $u$ is in the cell ACC and $v$ in rA, the overflow toggle is off on entry, and the byte size $b$ is a multiple of $4$. The result goes to rA and to ACC, so a chain of floating operations reads like a chain of fixed point ones (TAOCP eq. 4.2.1(7) and (8)). NORM expects the raw exponent in rI2 and the raw fraction in the register pair rAX.
 
 Node: Program 4.2.1A · Lean: not yet stated
 
+*Design points.* (a) The unpacking, the ordering of the exponents and the choice of the result exponent are done by one comparison of the exponent bytes and two branches that mirror each other. (b) The sum needs $2p+1=9$ places but rA holds $5$ bytes, so the pair rAX carries the shifted fraction, and a long stretch of code repairs the low part when the signs differ. The book remarks that dropping a little accuracy would halve the routine, and that Section 4.2.2 shows why that is a bad trade. (c) NORM is shared by the multiplication, the division and the conversion of an integer of TAOCP eq. 4.2.1(10), which only sets a raw exponent and clears rX before the jump to NORM. (d) A tie is recognized by a last byte of exactly $b/2$ with rX zero, and the test of the last kept byte for oddness uses the instruction JXO of Section 4.5.2.
+
+*A hand run.* Take $b=100$ and $q=50$. Let ACC hold $u=+\,51\,12\,00\,00\,00$, the value $12$, and rA hold $v=+\,50\,50\,00\,00\,00$, the value $0.5$, and call FADD. The exponent byte of $v$ is the smaller, so FU gets $+\,12\,00\,00\,00\,00$, FV gets $+\,50\,00\,00\,00\,00$, rI2 gets $51$ and rI1 gets $51-50=1$. The shift of rAX one byte to the right gives rA $=00\,50\,00\,00\,00$, the addition of FU gives rA $=12\,50\,00\,00\,00$, and rX is zero, so the program jumps to NORM. The leading byte $12$ is nonzero, the last byte $00$ is below $50$, and the packing gives $+\,51\,12\,50\,00\,00$, the value $0.125\cdot100=12.5$.
+
+*Cost.* The time of FADD depends on the exponent difference, the signs and the number of shifts in NORM. Section 4.2.4 studies the distribution of these data, and Exercise 4.2.1-19 asks for the formula. NORM alone, entered at its first instruction, takes $15u$ when the raw fraction is normalized and the rounding does not round up, $5u$ or $6u$ more when it rounds up, and $7u$ more for each shift to the left. A zero fraction takes $5u$.
+
+**Program C4.4.2.1.15 (multiplication and division in MIX, TAOCP Program 4.2.1M).** The subroutines FMUL and FDIV take $u$ from ACC and $v$ from rA as above, use the cells TEMP, FU and FV, and end with a jump to NORM. This chapter gives no listing.
+
 Node: Program 4.2.1M · Lean: not yet stated
 
-**Common faults.** Six faults are named in the section, and each has a short reason.
+*Design points.* (a) FMUL stores each fraction as four bytes followed by a zero byte and multiplies the two as integers, so the ten-byte product in rAX holds the whole raw fraction $f_uf_v$ with the radix point at its left. (b) FDIV compares $|f_u|$ with $|f_v|$ first. If $|f_u|<|f_v|$ it divides directly and uses the exponent $e_u-e_v+q$, one less than in eq. (9). Otherwise it shifts $f_u$ one byte to the right and uses $e_u-e_v+q+1$. Either way the quotient in rA is normalized, so the rounding sees five significant bytes, and rX holds the remainder, which must not be cleared. (c) A zero or unnormalized divisor makes the DIV instruction overflow, and FDIV then halts.
 
-*Losing the sign.* A shift that passes the sign, or a zero result with the wrong sign, can reverse a result. See Exercise 4.2.1-6 for the sign of a zero sum.
+*A hand run.* Take $b=100$ and $q=50$. Let ACC hold $u=+\,51\,25\,00\,00\,00$, the value $25$, and rA hold $v=+\,52\,30\,00\,00\,00$, the value $3000$, and call FMUL. Then rI2 gets $51+52-50=53$, FU gets $+\,25\,00\,00\,00\,00$, and the shift of rA one byte to the left gives rA $=+\,30\,00\,00\,00\,00$. MUL forms the integer $30\cdot100^4\cdot25\cdot100^4=750\cdot100^8=7\cdot100^9+50\cdot100^8$, so rA $=07\,50\,00\,00\,00$ and rX $=0$. NORM finds the leading byte $07$ nonzero, does not round up, and packs $+\,53\,07\,50\,00\,00$, the value $0.075\cdot100^3=75000=25\cdot3000$.
 
-*Checking the exponent too early.* The raw exponent is only a guess until the normalization has shifted and rounded. The product $(99,+.1000)\otimes(51,+.1000)$ in the run above has the raw exponent $100$ and the exponent $99$ after one shift. A check before the normalization signals a false overflow. The same holds for underflow in the other direction.
+*Cost.* FMUL takes $27u$ up to the jump to NORM. FDIV takes $33u$ when $|f_u|<|f_v|$ and $36u$ otherwise. With NORM in its common case of $15u$, a product costs $42u$ and a quotient $48u$ or $51u$. A product can add $7u$ for its one shift to the left and $5u$ or $6u$ for a round-up, and a quotient never shifts in NORM. The built-in FMUL and FDIV of the floating point attachment of MIX take $9u$ and $11u$.
 
-*Dropping underflow silently.* Setting an underflowed result to zero loses all the significant digits. The two products $(u\otimes v)\otimes w$ and $u\otimes(v\otimes w)$ can then differ greatly. See Exercise 4.2.1-9.
+**Common faults.** The section lists six faults that catch writers of floating point routines. Here they are in short, each with a reason.
 
-*Inserted garbage.* A shift to the left must bring zeros in at the right, so the register for the low part must be cleared before the shift of an integer.
+*The sign gets lost.* A shift that passes the sign, or a zero result with the wrong sign, can reverse a result. Exercise 4.2.1-6 asks for the sign of a zero sum in MIX.
 
-*Rounding overflow.* A fraction such as $.99996$ rounds to $1$ with $p=4$, and the pair must be scaled once more, as the third raw pair of the run of the normalization shows. One argument for ignoring it says that $.9999$ and $1.000$ stand for intervals that contain each other, but the argument does not fit the view of floating point arithmetic that Section 4.2.2 takes.
+*The exponent is tested on the raw value.* The raw exponent is only a guess until the normalization has shifted and rounded. The product $(99,+.1000)\otimes(51,+.1000)$ in the run above has the raw exponent $100$ and the exponent $99$ after one shift, so a test before the normalization signals a false overflow. A test before the rounding also misses a true one: with $E=99$ the raw pair $(99,+.99996)$ passes, but its rounding overflow makes it $(100,+.1000)$.
 
-*Rounding before the normalization.* A first rounding at the wrong place followed by a second rounding at the right place can give a different result from one rounding. The rounding of step A5 must wait for the end of the sum.
+*An underflow becomes zero with no signal.* Setting an underflowed result to zero loses all its significant digits, and later steps cannot tell. With $b=10$, $q=50$, $p=4$ and $E=99$, take $u=v=(10,+.1000)$ and $w=(99,+.1000)$. The product $u\otimes v$ has the exponent $-31$ after the shift, so $(u\otimes v)\otimes w$ becomes $0$. But $v\otimes w=(58,+.1000)$ and $u\otimes(v\otimes w)=(17,+.1000)$, the true value $10^{-34}$. Exercise 4.2.1-9 builds a worse case: the two quotients of TAOCP eq. 4.2.1(11), which are equal in exact arithmetic, come out far apart.
+
+*Digits other than zero are shifted in.* A shift to the left must bring zeros in at the right, so the register for the low part must be cleared before the shift of an integer.
+
+*A rounding overflow is ignored.* A fraction such as $.99996$ rounds to $1$ with $p=4$, and the pair must be scaled once more, as the third raw pair of the run of the normalization shows. One argument for keeping $.9999$ instead says that the interval of values that $.9999$ stands for lies inside the interval for $1.000$, but the argument does not fit the view of floating point arithmetic that Section 4.2.2 takes.
+
+*The value is rounded twice.* A first rounding at the wrong place followed by a second rounding at the right place can give a different result from one rounding. In base $10$ with $p=4$, the exact sum $.123451$ rounds to $.1235$, but a first rounding to five digits gives $.12345$, a tie, and the second rounding gives $.1234$. So the alignment shift of the addition must keep its digits until the sum is formed, or keep the few that Exercise 4.2.1-5 allows.
 
 *Too few digits in the middle.* The accuracy bounds of Section 4.2.2 hold for correctly rounded results, so every routine should return one, with no exceptions for rare cases.
 
@@ -234,11 +248,11 @@ The table lists the 19 exercises of Section 4.2.1.
 | 4.2.1-14 | 25 |  | K6 | not yet stated | X2, Exercise 4.2.1-14 |
 | 4.2.1-15 | 28 | ▶ | K6 | not yet stated | X2, Exercise 4.2.1-15 |
 | 4.2.1-16 | 21 | HM | K5 | not yet stated | X2, Exercise 4.2.1-16 |
-| 4.2.1-17 | 40 |  | K9 | not yet stated | X2, Exercise 4.2.1-17 |
+| 4.2.1-17 | 40 |  | informal | not yet stated | X2, Exercise 4.2.1-17 |
 | 4.2.1-18 | 25 |  | K5 | not yet stated | X2, Exercise 4.2.1-18 |
 | 4.2.1-19 | 24 |  | K7 | not yet stated | X2, Exercise 4.2.1-19 |
 
-Rows marked K3 ask for a value, K1 for a proof, K5 for an algorithm, K6 for a program and K7 for an analysis. Exercises 4.2.1-14, 4.2.1-15 and 4.2.1-19 refer to the MIX subroutines of the section and need the listings of the book.
+Rows marked K3 ask for a value, K1 for a proof, K5 for an algorithm, K6 for a program and K7 for an analysis, and the informal rows ask for a discussion. The ratings and the markers were checked against the printed book. The last column names the solution in X2. Exercises 4.2.1-14, 4.2.1-15 and 4.2.1-19 refer to the MIX subroutines of the section and need the listings of the book.
 
 ### Lean
 
@@ -246,7 +260,7 @@ The project tamnd/taocp-lean has no file for Section 4.2.1: its folder of proble
 
 ### Notes and history
 
-**Hardware and the integer tricks.** Most computers for science have floating point in the hardware, and MIX has an optional attachment with the operations FADD, FSUB, FMUL, FDIV, FLOT, FCMP and FIX. Two uses of an addition are worth knowing. The first rounds a number to an integer with an addition of a constant that has the unit of the last place at the integer position. In base $10$ with $p=8$ and $q=50$, add the constant $10^7=(58,+.10000000)$ and subtract it again. The simulator gives: $37.62$ becomes $10000038$ and then $38$, $37.5$ gives $10000038$ by the rule of the tie and so $38$ again, $38.5$ also gives $38$ and $0.4$ gives $0$. The method holds for $0\le x<9\cdot10^7$ and it follows the tie rule of the format. The second use converts an integer to floating point by shifting it and adding zero, which forces the normalization.
+**Hardware and the integer tricks.** Most computers for science have floating point in the hardware, and MIX has an optional attachment with the operations FADD, FSUB, FMUL, FDIV, FLOT, FCMP and FIX. Two uses of an addition are worth knowing, and TAOCP eq. 4.2.1(12) and (13) code them in MIX. The first rounds a number to an integer with an addition of a constant that has the unit of the last place at the integer position. In base $10$ with $p=8$ and $q=50$, add the constant $10^7=(58,+.10000000)$ and subtract it again. The simulator gives: $37.62$ becomes $10000038$ and then $38$, $37.5$ gives $10000038$ by the rule of the tie and so $38$ again, $38.5$ also gives $38$ and $0.4$ gives $0$. The method holds for $0\le x<9\cdot10^7$ and it follows the tie rule of the format. The second use converts an integer to floating point by shifting it and adding zero, which forces the normalization.
 
 Node: 4.2.1-note-hardware · Lean: not yet stated
 
