@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.7 - 2026-12-01
+
 ### Added
 
 - X1: solutions of Section 1.4.3.1.
