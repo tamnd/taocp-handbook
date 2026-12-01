@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Finite sets and counting
 
@@ -35,9 +35,9 @@ Lean: `Finset.card_bij` and `Finset.card_nbij` (Mathlib).
 
 **Theorem P1.2.52 (the sum rule).** Let $A$ and $B$ be finite and disjoint. Then $A \cup B$ is finite and $|A \cup B| = |A| + |B|$. More generally, for pairwise disjoint finite sets $A_1, \dots, A_k$, $|A_1 \cup \dots \cup A_k| = |A_1| + \dots + |A_k|$.
 
-Lean: `Finset.card_union_of_disjoint` (older name `Finset.card_disjoint_union`) and `Finset.card_biUnion` (Mathlib).
+Lean: `Finset.card_union_of_disjoint` and `Finset.card_biUnion` (Mathlib).
 
-*Proof.* Let $h : \{1, \dots, m\} \to A$ and $k : \{1, \dots, n\} \to B$ be bijections. Define $u : \{1, \dots, m + n\} \to A \cup B$ by $u(i) = h(i)$ for $i \le m$ and $u(i) = k(i - m)$ for $i > m$. The function $u$ is injective: two values from the same part are different since $h$ and $k$ are injective, and a value of $A$ never equals a value of $B$, since $A$ and $B$ are disjoint. It is surjective, since each element of $A \cup B$ is in $A$ or in $B$. So $|A \cup B| = m + n$. The case of $k$ sets follows by repeated use of the case of two sets, since $A_1 \cup \dots \cup A_{k-1}$ is disjoint from $A_k$ (Chapter 4 makes this induction precise). $\square$
+*Proof.* Let $h : \{1, \dots, m\} \to A$ and $g : \{1, \dots, n\} \to B$ be bijections. Define $u : \{1, \dots, m + n\} \to A \cup B$ by $u(i) = h(i)$ for $i \le m$ and $u(i) = g(i - m)$ for $i > m$. The function $u$ is injective: two values from the same part are different since $h$ and $g$ are injective, and a value of $A$ never equals a value of $B$, since $A$ and $B$ are disjoint. It is surjective, since each element of $A \cup B$ is in $A$ or in $B$. So $|A \cup B| = m + n$. The case of $k$ sets follows by repeated use of the case of two sets, since $A_1 \cup \dots \cup A_{k-1}$ is disjoint from $A_k$ (Chapter 4 makes this induction precise). $\square$
 
 **Example P1.2.53.** The integers from $1$ to $20$ split into the primes $\{2, 3, 5, 7, 11, 13, 17, 19\}$ with $8$ elements, the number $1$, and the composites, which are $20 - 8 - 1 = 11$ in number: $4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20$.
 
@@ -57,7 +57,7 @@ Lean: `Finset.card_product` and `Fintype.card_prod` (Mathlib).
 
 Lean: `Finset.card_powerset` (Mathlib).
 
-*Proof.* The map of the third example of the bijection rule is a bijection from $\mathcal{P}(A)$ onto $\{0, 1\}^n$, once the elements of $A$ are written as $a_1, \dots, a_n$. By the product rule $|\{0, 1\}^n| = 2^n$. $\square$
+*Proof.* The map of Example P1.2.51 is a bijection from $\mathcal{P}(A)$ onto $\{0, 1\}^n$, once the elements of $A$ are written as $a_1, \dots, a_n$. By the product rule $|\{0, 1\}^n| = 2^n$. $\square$
 
 **Example P1.2.59.** $\{1, 2, 3\}$ has $2^3 = 8$ subsets, as the list of Section 1 shows. The set $\{1, \dots, 10\}$ has $1024$ subsets, and $\binom{10}{4} = 210$ of them have four elements.
 
@@ -117,6 +117,6 @@ A finite set is `Finset α`, and its size is `Finset.card`. The sum rule for dis
 
 ### Notes and history
 
-The pigeonhole principle is named for Dirichlet, who used it in 1834 for a result on approximation of real numbers by fractions. The rule of inclusion and exclusion for several sets is in the work of De Moivre, from 1718, and its form for a general sum is due to Sylvester in the 1880s.
+The pigeonhole principle is named for Dirichlet, who stated it in 1834 and used it in 1842 for a result on the approximation of real numbers by fractions. The rule of inclusion and exclusion for several sets is in the work of De Moivre, from 1718, and its form for a general sum is due to Sylvester in the 1880s.
 
 TAOCP Section 1.2.6 counts combinations by the same rules, and Section 1.2.3 uses a bijection of index sets for the change of the summation index. The reader of Section 6.4 meets the pigeonhole principle again in the study of hash tables.

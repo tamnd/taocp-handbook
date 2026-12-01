@@ -4,7 +4,7 @@ sources: [Vel19, LLM18]
 level: guide
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Solutions to Chapter 3: Methods of proof
 
@@ -32,7 +32,7 @@ reviewed_by: []
 
 ### Section 3.2: Indirect proof
 
-**Exercise 3.2-1.** Suppose $n$ is odd, $n = 2k + 1$. Then $3n + 2 = 6k + 5 = 2(3k + 2) + 1$ is odd. This is the contrapositive.
+**Exercise 3.2-1.** The contrapositive is: if $n$ is odd, then $5n + 3$ is even. Suppose $n$ is odd, $n = 2k + 1$. Then $5n + 3 = 10k + 8 = 2(5k + 4)$ is even. This proves the contrapositive, and so the claim.
 
 **Exercise 3.2-2.** Suppose $n$ is the largest integer. Then $n + 1$ is an integer and $n + 1 > n$, which contradicts the choice of $n$.
 
@@ -42,7 +42,7 @@ reviewed_by: []
 
 **Exercise 3.2-5.** Suppose $x^2 - y^2 = 2$. Then $(x - y)(x + y) = 2$ with $x - y$ and $x + y$ of the same parity, because their difference is $2y$. If both are odd, the product is odd. If both are even, the product is a multiple of $4$. Neither gives $2$. The same argument shows that $x^2 - y^2 = 4k + 2$ has no solution for any $k$: the product is $2$ more than a multiple of $4$, so it is even but not a multiple of $4$.
 
-**Exercise 3.2-6.** Suppose $\log_{10} 2 = p/q$ with positive integers $p$ and $q$ (the number is positive). Then $10^p = 2^q$, that is, $2^p 5^p = 2^q$. If $p \le q$, divide by $2^p$ to get $5^p = 2^{q - p}$. The left side is odd and larger than $1$, so $q - p = 0$ is needed for oddness, and then $5^p = 1$, which is false for $p \ge 1$. If $p > q$, divide by $2^q$ to get $2^{p - q} 5^p = 1$, which is false since the left side is larger than $1$.
+**Exercise 3.2-6.** Suppose $\log_{10} 2 = p/q$ with positive integers $p$ and $q$ (the number is positive). Then $10^p = 2^q$, that is, $2^p 5^p = 2^q$. If $p \le q$, divide by $2^p$ to get $5^p = 2^{q - p}$. The left side is odd. If $q > p$, the right side is even, which is impossible. If $q = p$, the equation reads $5^p = 1$, which is false for $p \ge 1$. If $p > q$, divide by $2^q$ to get $2^{p - q} 5^p = 1$, which is false since the left side is larger than $1$.
 
 **Exercise 3.2-7.** Let $N = n! + 1 \ge 3$, and let $q$ be its smallest divisor larger than $1$. The number $q$ is a prime. Suppose $q \le n$. Then $q \mid n!$ and $q \mid N$, so $q \mid N - n! = 1$, which is false. So $q > n$.
 

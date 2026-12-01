@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Functions
 
@@ -118,6 +118,6 @@ A function `f : α → β` is a term. A proof that it is injective is `intro a a
 
 ### Notes and history
 
-The idea of a function as a rule with a domain goes back to Euler and Dirichlet. The definition by sets of pairs is from the twentieth century. Bourbaki fixed the words injective, surjective and bijective in the 1930s. Exercise 9 is Cantor's theorem, and its proof by the set of elements that are not in their own image is the diagonal argument of Cantor, from 1891.
+The idea of a function as a rule with a domain goes back to Euler and Dirichlet. The definition by sets of pairs is from the twentieth century. The words injective, surjective and bijective come from the Bourbaki group in the middle of the twentieth century. Exercise 9 is Cantor's theorem, and its proof by the set of elements that are not in their own image is the diagonal argument of Cantor, from 1891.
 
 TAOCP uses bijections for the change of the index in a sum (Section 1.2.3) and for the correspondence between permutations and their inversion tables (Section 5.1.1). A table of a hash function is a function from keys to places, and the question of Section 3, whether it is injective, is the question of collisions.

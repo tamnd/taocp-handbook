@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Predicates and quantifiers
 
@@ -95,6 +95,8 @@ A domain can be empty. Then $\forall x \in \emptyset\ P(x)$ is true, since no el
 **Example P1.1.54 (the definition of a limit).** A sequence $a_0, a_1, \dots$ of real numbers has the limit $L$ when $\forall \varepsilon > 0\ \exists N \in \mathbb{N}\ \forall n \ge N\ (|a_n - L| < \varepsilon)$. The denial is $\exists \varepsilon > 0\ \forall N\ \exists n \ge N\ (|a_n - L| \ge \varepsilon)$. For $a_n = (-1)^n$ and $L = 0$ the value $\varepsilon = 1/2$ makes the denial true, since $|a_n - 0| = 1 \ge 1/2$ for all $n$. So the sequence $(-1)^n$ does not tend to $0$.
 
 **Example P1.1.55 (counting relations).** Let $D = E = \{1, 2, 3\}$. A predicate $P(x, y)$ is a choice of T or F for each of the $9$ pairs, so there are $2^9 = 512$ of them. For $\forall x\, \exists y\, P(x, y)$ each of the three rows must have at least one T, and a row has $2^3 - 1 = 7$ such choices, so there are $7^3 = 343$ predicates. For $\exists y\, \forall x\, P(x, y)$ some column must be all T. The inclusion-exclusion count is $3 \cdot 2^6 - 3 \cdot 2^3 + 1 = 192 - 24 + 1 = 169$. Of the $343$ predicates with the weaker statement, $169$ have the stronger one, which is consistent with Rule 1 of the order of quantifiers: $169 \le 343$.
+
+**Example P1.1.56 (the claims of Section 1.2.1).** Each numbered claim that TAOCP Section 1.2.1 proves by induction has the form $\forall n \ge 1\ P(n)$ with one free variable inside $P$. For eq. 1.2.1(1), $P(n)$ is the equation of Example P1.1.40 for the sum of the first $n$ odd numbers. For eq. 1.2.1(3), $P(n)$ is the bound $F_n \le \phi^{n-1}$ on the Fibonacci numbers, with $\phi = (1 + \sqrt 5)/2$. The denial of the second claim is $\exists n \ge 1\ (F_n > \phi^{n-1})$, so one value of $n$ would refute it. At $n = 6$ the claim reads $8 \le \phi^5 \approx 11.09$, which is true. The properties of an algorithm in Section 1.1 have the same shape with the inputs as the domain. The output property for Algorithm 1.1E reads $\forall m \ge 1\ \forall n \ge 1$ (the output on $(m, n)$ is $\gcd(m, n)$), and its denial names one bad pair of inputs.
 
 ### Exercises
 

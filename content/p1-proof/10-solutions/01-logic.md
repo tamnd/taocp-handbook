@@ -4,7 +4,7 @@ sources: [Vel19, LLM18]
 level: guide
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Solutions to Chapter 1: Logic and quantifiers
 
@@ -26,7 +26,7 @@ reviewed_by: []
 
 **Exercise 1.1-8.** Let $a$, $b$, $c$ be T when $A$, $B$, $C$ tell the truth. The sentences give $a \leftrightarrow (b \ne c)$, $b \leftrightarrow \neg a$ and $c \leftrightarrow (\neg b \vee a)$. Try the two values of $a$. If $a$ is F, then $b$ is T. The third sentence gives $c \leftrightarrow (\mathrm{F} \vee \mathrm{F})$, so $c$ is F. The first sentence needs $a \leftrightarrow (b \ne c)$, that is F $\leftrightarrow$ T, which is F: a contradiction. If $a$ is T, then $b$ is F, and the third sentence gives $c \leftrightarrow (\mathrm{T} \vee \mathrm{T})$, so $c$ is T. The first sentence gives T $\leftrightarrow$ (F $\ne$ T), which is T. So $A$ and $C$ tell the truth, and $B$ lies. A table of the eight rows confirms that this row is the only one.
 
-**Exercise 1.1-9.** If $P$ is T, then $(P \to Q) \to P$ has a T conclusion and is T. If $P$ is F, then $P \to Q$ is T, so $(P \to Q) \to P$ is T $\to$ F, which is F. So the form is T exactly when $P$ is T. For $Q$ equal to a false statement, it says that "if (if $P$ then false) then $P$", that is "if $P$ is false then $P$", is the same as $P$. This is the pattern of a proof by contradiction: to prove $P$, assume $\neg P$ and reach $P$ or a false statement, and then $P$ is T.
+**Exercise 1.1-9.** If $P$ is T, then $(P \to Q) \to P$ has a T conclusion and is T. If $P$ is F, then $P \to Q$ is T, so $(P \to Q) \to P$ is T $\to$ F, which is F. So the form is T exactly when $P$ is T. A plain example: let $P$ be "the program halts" and $Q$ be "the cache is full". The sentence "if (the program halts only when the cache is full), then the program halts" is true exactly when the program halts. For a proof the result says this: to prove $P$, it is enough to prove $(P \to Q) \to P$. With $Q$ a false statement, $P \to Q$ is the same as $\neg P$, so it is enough to assume $\neg P$ and to derive $P$. This is a form of proof by contradiction.
 
 ### Section 1.2: Logical equivalence and the laws of logic
 
@@ -46,7 +46,7 @@ reviewed_by: []
 
 **Exercise 1.2-8.** The eight rows give $P \leftrightarrow (Q \leftrightarrow R)$ with the values T, F, F, T, F, T, T, F in the order TTT, TTF, TFT, TFF, FTT, FTF, FFT, FFF. The form $(P \leftrightarrow Q) \leftrightarrow R$ gives T, F, F, T, F, T, T, F in the same order. The columns agree, so $\leftrightarrow$ is associative. The form is T in four of the eight rows, in the rows TTT, TFF, FTF, FFT, which are the rows with an odd number of T values.
 
-**Exercise 1.2-9.** There are four: $P \wedge Q$, $P$, $Q$ and $P \vee Q$. Let $T$ be the column of a form in the rows TT, TF, FT, FF. Every such form is T in the row TT and F in the row FF: the variables $P$ and $Q$ have this property, and $\wedge$ and $\vee$ keep it, which is proved by induction on the size of the form. So only the two rows TF and FT are free, and there are at most four columns. The four forms above have the columns (T,F,F,F), (T,T,F,F), (T,F,T,F) and (T,T,T,F) in the order TT, TF, FT, FF with the roles as written, and they are different, so there are exactly four.
+**Exercise 1.2-9.** There are four: $P \wedge Q$, $P$, $Q$ and $P \vee Q$. Every such form is T in the row TT and F in the row FF: the variables $P$ and $Q$ have this property, and $\wedge$ and $\vee$ keep it, which is proved by induction on the size of the form. So only the two rows TF and FT are free, and there are at most four columns. In the order TT, TF, FT, FF the four forms above have the columns (T,F,F,F), (T,T,F,F), (T,F,T,F) and (T,T,T,F). They are different, so there are exactly four.
 
 ### Section 1.3: Predicates and quantifiers
 
