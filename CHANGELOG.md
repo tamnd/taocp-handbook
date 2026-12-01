@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- C4: the chapter on Section 4.6.3, Evaluation of powers (addition chains, the bounds of Brauer, Erdős and Hansen, the graph of a chain), with tables of l(n) checked by program.
 - X2: solutions of the exercises 1 to 24 of Section 4.5.4.
 - X2: solutions of the exercises 1 to 25 of Section 4.5.3.
 - C4: Section 4.6.2 (Factorization of polynomials), with the squarefree test and the Frobenius identity, the Chinese remainder theorem, Berlekamp's null space method, random splitting with the exponent (p-1)/2, distinct-degree factorization, Hensel's lemma with proof, the Mignotte coefficient bound, recombination of lifted factors, the modular gcd, worked examples checked by program, and the table of the 41 exercises.
