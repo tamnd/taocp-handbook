@@ -1,0 +1,7 @@
+# Operational semantics
+
+A program is a text. To prove something about a program, a reader must first say what the text *means*. A meaning that is exact enough for a proof is a *semantics*. This chapter gives the *operational* semantics of a small language: the meaning of a program is the sequence of steps that a machine makes when it runs the program. The same idea gave the step function of chapter 2. Here the machine is abstract, and its state is a map from variable names to integers.
+
+Section 1 defines the while language, its states and the value of an expression. It proves two lemmas on expressions that every later proof uses. Section 2 defines the small step relation, a program step by a step, and proves that it is deterministic and that it never gets stuck. Section 3 defines the big step relation, which relates a program and a state directly to the final state, and proves that it agrees with the small step relation. Section 4 compiles a fragment of the language into programs of the machine S8 of chapter 2 and proves that the compiler is correct, with the big step relation as the specification.
+
+The chapter uses P1 (induction on a derivation is induction on its height, as in P1 Chapter 6) and P7.2 for S8. The notation is plain: the assignment is `:=`, the empty program is $E$ and a state is written $\sigma$. Chapter 9 reads a triple $\{P\}\,S\,\{Q\}$ in the semantics of this chapter, and chapter 11 gives the same language as an inductive type of Lean.
