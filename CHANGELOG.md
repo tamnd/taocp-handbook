@@ -7,6 +7,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Added
 - X2: solutions of the exercises 1 to 8 of Section 3.2.2.
 - P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
+- X2: solutions of the exercises 1 to 23 of Section 3.1.
 - P5 chapter 2, asymptotic series and expansions, with 24 solutions.
 - X2: solutions of the exercises 1 to 13 of Section 3.3.1.
 - Chapter C2 Section 2.3.4.6, History
