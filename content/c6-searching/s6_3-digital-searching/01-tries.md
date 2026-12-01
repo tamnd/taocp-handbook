@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Tries
 
@@ -76,7 +76,7 @@ function trie_search(K, root):
 
 *Invariant.* At the head of the loop, $x$ is the node of level $l$ for the prefix $a_1\cdots a_l$ of $K$, and every key of the trie that begins with this prefix lies in the subtree of $x$. The invariant is true for the root with $l=0$. After the cell $c$ is read, a key with the prefix $a_1\cdots a_{l+1}$ is in the subtree $c$ by the definition of the trie, so the invariant passes to the child.
 
-*Termination.* The level grows by one at each pass, and a key has finite length. Since no key is a prefix of another, a cell for the last digit of $K$ never points to a node, so the loop stops at the level $n$ at the latest.
+*Termination.* The level grows by one at each pass, and a key has finite length. The argument $K$ must also obey the prefix rule: it has the fixed length of the keys, or it ends with the end mark. Then $K$ is not a proper prefix of a stored key, so the cell for its last digit never points to a node, and the loop stops at the level $n$ at the latest. Without this rule an argument such as $30$ would ask for a digit $a_3$ that it does not have.
 
 *A worked run.* Take the $M=4$ trie of the example.
 
@@ -165,4 +165,4 @@ The trie and its algorithms are not stated in Lean yet.
 
 ### Notes and history
 
-The tree of digits was proposed by R. de la Briandais in 1959 for a file with variable length keys, and E. Fredkin gave it the name trie in 1960, taken from the word retrieval. The packing of the nodes into one table with an owner field is a standard way to store a sparse trie, and the first-fit rule is a heuristic with no bound on the size of the table in the worst case.
+The tree of digits was proposed by R. de la Briandais in 1959 for a file with variable length keys, and E. Fredkin gave it the name trie in 1960, taken from the word retrieval. The packing of the nodes into one table with an owner field is a standard way to store a sparse trie, and first fit is fast but does not always find the smallest table. The idea of a tree of digits is older than computers: A. Thue used one in 1912 to study the words over a finite alphabet (Skrifter Videnskabs-Selskabet Christiania, I. Mat.-Nat. Kl. 1912, No. 1).
