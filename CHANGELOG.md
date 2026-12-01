@@ -47,6 +47,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 1 to 16 of Section 4.5.1.
 
 ### Fixed
+- X3: audit of the solutions of Section 5 (exercises 1 to 25): the MIX subroutine of 5-7 keeps rA as the exit conditions require, the jump-free minimum of 5-8 works for every byte size, the start of 5-24 finds the last man, wrong side claims in 5-7, 5-18, 5-20 and 5-21 fixed, and unreproducible random checks replaced by stated generators or exhaustive runs.
 - X2 4.6.3-43: the smallest known case where equality fails, $n=1541527$.
 - C4 4.7: the analysis of the doubling recurrence states both cubic costs plainly.
 - X2 Section 4.5.3: audit of all 51 solutions: exercises 34, 35, 37, 41, 46 and 47 completed to full proofs (a half-gcd algorithm with its running time in 46, Sweeney's series and Lehmer-style quotients in 47); the minimum $F_{N-n+3}$ in 36, $\theta=\sqrt{\lambda\mu v}$ in 49 and the maximum ordering with repeated values in 37 proved; checks that reused the exercises' examples or ran unseeded random draws replaced by own, exhaustive or seeded runs; rating order of the intro fixed.
