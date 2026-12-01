@@ -110,7 +110,7 @@ Node: Corollary 4.5.3L · Lean: not yet stated
 
 *Proof.* Let $n\ge1$ be the number of steps. After the first step the pair is $(v,r)$ with $r=u\bmod v<v$, and it needs $n-1$ steps. By Theorem C4.4.5.3.6, $v\ge F_{n+1}$ (for $n=1$ this says $v\ge1$). Since $v<N$ we have $F_{n+1}\le N-1$. Now $F_m$ is the integer nearest to $\varphi^m/\sqrt5$, so $\varphi^{n+1}/\sqrt5<F_{n+1}+\tfrac12<N$. Hence $\varphi^n<(\sqrt5/\varphi)N=(3-\varphi)N$, because $\sqrt5/\varphi=3-\varphi$. Take $\log_\varphi$. For $n=0$ the bound holds since $(3-\varphi)N>1$. The numbers: $1/\ln\varphi=2.0781$ and $\log_\varphi(3-\varphi)=0.6723$. $\blacksquare$
 
-**Lemma C4.4.5.3.8 (Floyd's model is wrong, TAOCP Eqs. 4.5.3-(18) to (21)).** Let $T(m,n)$ be the number of division steps with $T(m,0)=0$ and $T(m,n)=1+T(n,m\bmod n)$ for $n\ge1$, and let $T_n=\frac1n\sum_{0\le k<n}T(k,n)$. The model $T_n\approx1+\frac1n(T_0+\cdots+T_{n-1})$ gives the harmonic numbers $H_n$. The model overestimates, because $\frac1n\sum_{1\le k\le n}(n\bmod k)=(1-\pi^2/12)n+O(\log n)\approx0.1775\,n$ and not $n/4$.
+**Lemma C4.4.5.3.8 (Floyd's model is wrong, TAOCP Eqs. 4.5.3-(18) to (21)).** Let $T(m,n)$ count the division steps, with $T(m,0)=0$ and $T(m,n)=1+T(n,m\bmod n)$ for $n\ge1$, and let $T_n=\frac1n\sum_{0\le k<n}T(k,n)$. The model $T_n\approx1+\frac1n(T_0+\cdots+T_{n-1})$ gives the harmonic numbers $H_n$. The model overestimates, because $\frac1n\sum_{1\le k\le n}(n\bmod k)=(1-\pi^2/12)n+O(\log n)\approx0.1775\,n$ and not $n/4$.
 
 Node: 4.5.3-(21) · Lean: not yet stated
 
@@ -157,7 +157,7 @@ Node: Lemma 4.5.3M · Lean: not yet stated
 
 *Proof.* An interval of length $\ell$ contains between $n\ell-1$ and $n\ell+1$ points of $P_n$. Let $\epsilon>0$. Choose $N$ so that $\mu(I_N)+\mu(J_N)\ge1-\epsilon$, where $I_N=\bigcup_{k\le N}I_k$ and $J_N$ is defined in the same way, and let $K_N$ be the rest of $[0,1]$. Put $r_n=|I_N\cap P_n|$, $s_n=|J_N\cap P_n|$, $t_n=|K_N\cap P_n|$, so that $r_n+s_n+t_n=n$. Each of the $N$ intervals of $I_N$ gives an error of at most $1$, so $|r_n-n\mu(I_N)|\le N$, and in the same way for $s_n$. Since $I_N\subseteq I\subseteq I_N\cup K_N$ we have $r_n\le|I\cap P_n|\le r_n+t_n=n-s_n$. So $\mu(I)-N/n-\epsilon\le\mu(I_N)-N/n\le r_n/n\le|I\cap P_n|/n\le1-s_n/n\le1-\mu(J_N)+N/n\le\mu(I)+N/n+\epsilon$. The last step uses $1-\mu(J_N)\le\mu(I_N)+\epsilon\le\mu(I)+\epsilon$. Let $n\to\infty$ and then $\epsilon\to0$. $\blacksquare$
 
-**Theorem C4.4.5.3.12 (the distribution of the quotients, TAOCP Theorem 4.5.3E).** Let $p_k(a,n)$ be the probability that the $(k+1)$st quotient of Euclid's algorithm is $a$, when $u=n$ and $v$ is uniform on $\{0,\dots,n-1\}$. Then $\lim_{n\to\infty}p_k(a,n)=F_k(1/a)-F_k(1/(a+1))$. In particular, for $k$ fixed and large, $p_k(a,n)\to\lg\frac{(a+1)^2}{a(a+2)}$.
+**Theorem C4.4.5.3.12 (the distribution of the quotients, TAOCP Theorem 4.5.3E).** Let $p_k(a,n)$ denote the probability that quotient number $k+1$ of Euclid's algorithm equals $a$, when $u=n$ and $v$ is uniform on $\{0,\dots,n-1\}$. Then $\lim_{n\to\infty}p_k(a,n)=F_k(1/a)-F_k(1/(a+1))$. In particular, for $k$ fixed and large, $p_k(a,n)\to\lg\frac{(a+1)^2}{a(a+2)}$.
 
 Node: Theorem 4.5.3E · Lean: not yet stated
 
@@ -238,13 +238,13 @@ Node: 4.5.3-ex-hand-run · Lean: not yet stated
 
 ### The exercises
 
-The table lists the 51 exercises of Section 4.5.3. The ratings and markers come from the printed volume and agree with the map. The kinds are the classification of the writer. The Solution column links the solution in X2.
+The table lists the 51 exercises of Section 4.5.3. The ratings and markers come from the printed volume and agree with the map. The kinds are those of the X2 solutions where one is written, and the classification of the writer otherwise. The Solution column links the solution in X2 where it is written.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 4.5.3-1 | 20 | ▶ | K7 | not yet stated | X2, Exercise 4.5.3-1 |
 | 4.5.3-2 | 21 | M | K3 | not yet stated | X2, Exercise 4.5.3-2 |
-| 4.5.3-3 | 21 | M | K1 | not yet stated | X2, Exercise 4.5.3-3 |
+| 4.5.3-3 | 21 | M | K3 | not yet stated | X2, Exercise 4.5.3-3 |
 | 4.5.3-4 | 20 | M | K1 | not yet stated | X2, Exercise 4.5.3-4 |
 | 4.5.3-5 | 25 | HM | K1 | not yet stated | X2, Exercise 4.5.3-5 |
 | 4.5.3-6 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.3-6 |
@@ -254,45 +254,45 @@ The table lists the 51 exercises of Section 4.5.3. The ratings and markers come 
 | 4.5.3-10 | 28 | M | K1 | not yet stated | X2, Exercise 4.5.3-10 |
 | 4.5.3-11 | 30 | M | K1 | not yet stated | X2, Exercise 4.5.3-11 |
 | 4.5.3-12 | 30 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.3-12 |
-| 4.5.3-13 | 40 | M | K5 | not yet stated | X2, Exercise 4.5.3-13 |
-| 4.5.3-14 | 22 | M | K3 | not yet stated | X2, Exercise 4.5.3-14 |
+| 4.5.3-13 | 40 | M | K6 | not yet stated | X2, Exercise 4.5.3-13 |
+| 4.5.3-14 | 22 | M | K1 | not yet stated | X2, Exercise 4.5.3-14 |
 | 4.5.3-15 | 31 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.3-15 |
 | 4.5.3-16 | 30 | HM | K1 | not yet stated | X2, Exercise 4.5.3-16 |
 | 4.5.3-17 | 23 | ▶ M | K3 | not yet stated | X2, Exercise 4.5.3-17 |
 | 4.5.3-18 | 25 | M | K1 | not yet stated | X2, Exercise 4.5.3-18 |
 | 4.5.3-19 | 20 | M | K1 | not yet stated | X2, Exercise 4.5.3-19 |
 | 4.5.3-20 | 20 | HM | K1 | not yet stated | X2, Exercise 4.5.3-20 |
-| 4.5.3-21 | 29 | HM | K4 | not yet stated | X2, Exercise 4.5.3-21 |
+| 4.5.3-21 | 29 | HM | K1 | not yet stated | X2, Exercise 4.5.3-21 |
 | 4.5.3-22 | 46 | HM | K9 | not yet stated | X2, Exercise 4.5.3-22 |
 | 4.5.3-23 | 23 | HM | K1 | not yet stated | X2, Exercise 4.5.3-23 |
-| 4.5.3-24 | 22 | M | K1 | not yet stated | X2, Exercise 4.5.3-24 |
+| 4.5.3-24 | 22 | M | K3 | not yet stated | X2, Exercise 4.5.3-24 |
 | 4.5.3-25 | 25 | HM | K3 | not yet stated | X2, Exercise 4.5.3-25 |
-| 4.5.3-26 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.3-26 |
-| 4.5.3-27 | 21 | M | K1 | not yet stated | X2, Exercise 4.5.3-27 |
-| 4.5.3-28 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.3-28 |
-| 4.5.3-29 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.3-29 |
-| 4.5.3-30 | 32 | ▶ HM | K7 | not yet stated | X2, Exercise 4.5.3-30 |
-| 4.5.3-31 | 35 | ▶ M | K7 | not yet stated | X2, Exercise 4.5.3-31 |
-| 4.5.3-32 | 20 |  | K1 | not yet stated | X2, Exercise 4.5.3-32 |
-| 4.5.3-33 | 32 | M | K1 | not yet stated | X2, Exercise 4.5.3-33 |
-| 4.5.3-34 | 40 | HM | K1 | not yet stated | X2, Exercise 4.5.3-34 |
-| 4.5.3-35 | 41 | HM | K7 | not yet stated | X2, Exercise 4.5.3-35 |
-| 4.5.3-36 | 25 | M | K3 | not yet stated | X2, Exercise 4.5.3-36 |
-| 4.5.3-37 | 38 | M | K1 | not yet stated | X2, Exercise 4.5.3-37 |
-| 4.5.3-38 | 25 | M | K1 | not yet stated | X2, Exercise 4.5.3-38 |
-| 4.5.3-39 | 25 | ▶ M | K3 | not yet stated | X2, Exercise 4.5.3-39 |
-| 4.5.3-40 | 28 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.3-40 |
-| 4.5.3-41 | 40 | M | K9 | not yet stated | X2, Exercise 4.5.3-41 |
-| 4.5.3-42 | 30 | M | K1 | not yet stated | X2, Exercise 4.5.3-42 |
-| 4.5.3-43 | 30 | M | K1 | not yet stated | X2, Exercise 4.5.3-43 |
-| 4.5.3-44 | 25 | M | K1 | not yet stated | X2, Exercise 4.5.3-44 |
-| 4.5.3-45 | 25 | M | K7 | not yet stated | X2, Exercise 4.5.3-45 |
-| 4.5.3-46 | 43 | M | K9 | not yet stated | X2, Exercise 4.5.3-46 |
-| 4.5.3-47 | 40 | M | K5 | not yet stated | X2, Exercise 4.5.3-47 |
-| 4.5.3-48 | 21 | M | K1 | not yet stated | X2, Exercise 4.5.3-48 |
-| 4.5.3-49 | 33 | M | K1 | not yet stated | X2, Exercise 4.5.3-49 |
-| 4.5.3-50 | 25 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.3-50 |
-| 4.5.3-51 | 30 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.3-51 |
+| 4.5.3-26 | 23 | M | K1 | not yet stated | not yet written |
+| 4.5.3-27 | 21 | M | K1 | not yet stated | not yet written |
+| 4.5.3-28 | 23 | M | K1 | not yet stated | not yet written |
+| 4.5.3-29 | 23 | M | K1 | not yet stated | not yet written |
+| 4.5.3-30 | 32 | ▶ HM | K7 | not yet stated | not yet written |
+| 4.5.3-31 | 35 | ▶ M | K7 | not yet stated | not yet written |
+| 4.5.3-32 | 20 |  | K1 | not yet stated | not yet written |
+| 4.5.3-33 | 32 | M | K1 | not yet stated | not yet written |
+| 4.5.3-34 | 40 | HM | K1 | not yet stated | not yet written |
+| 4.5.3-35 | 41 | HM | K7 | not yet stated | not yet written |
+| 4.5.3-36 | 25 | M | K3 | not yet stated | not yet written |
+| 4.5.3-37 | 38 | M | K1 | not yet stated | not yet written |
+| 4.5.3-38 | 25 | M | K1 | not yet stated | not yet written |
+| 4.5.3-39 | 25 | ▶ M | K3 | not yet stated | not yet written |
+| 4.5.3-40 | 28 | ▶ M | K1 | not yet stated | not yet written |
+| 4.5.3-41 | 40 | M | K9 | not yet stated | not yet written |
+| 4.5.3-42 | 30 | M | K1 | not yet stated | not yet written |
+| 4.5.3-43 | 30 | M | K1 | not yet stated | not yet written |
+| 4.5.3-44 | 25 | M | K1 | not yet stated | not yet written |
+| 4.5.3-45 | 25 | M | K7 | not yet stated | not yet written |
+| 4.5.3-46 | 43 | M | K9 | not yet stated | not yet written |
+| 4.5.3-47 | 40 | M | K5 | not yet stated | not yet written |
+| 4.5.3-48 | 21 | M | K1 | not yet stated | not yet written |
+| 4.5.3-49 | 33 | M | K1 | not yet stated | not yet written |
+| 4.5.3-50 | 25 | ▶ M | K5 | not yet stated | not yet written |
+| 4.5.3-51 | 30 | ▶ M | K1 | not yet stated | not yet written |
 
 Exercises 4.5.3-1 and 4.5.3-30 to 4.5.3-31 concern programs and variants of Euclid's algorithm: a test for the quotient $1$, and the nearest-integer remainder with its worst case. Exercises 4.5.3-2 to 4.5.3-9 are on continuants, their symmetries, convergence of infinite continued fractions and uniqueness of the expansion. Exercises 4.5.3-10 to 4.5.3-18, 4.5.3-41, 4.5.3-42 and 4.5.3-47 study the expansions of reals: quadratic irrationals, Lagrange's method, doubling, Gosper's online algorithm, the series of Euler for $\tanh$ and $e$, best approximations, and the partial quotients of Euler's constant $\gamma$. Exercises 4.5.3-19 to 4.5.3-25 are on the distribution of the remainders and Lemma C4.4.5.3.11. Exercises 4.5.3-26 to 4.5.3-29 and 4.5.3-33 to 4.5.3-35 are on the counts for the fractions $k/n$, with the proof of Heilbronn. Exercises 4.5.3-32 and 4.5.3-36 to 4.5.3-40 treat Morse code, the gcd of many numbers, the orders of the arguments of a continuant, a lower bound for the worst case, batting averages and the tree of Stern and Brocot. Exercises 4.5.3-48 to 4.5.3-51 treat the vectors of the extended algorithm, the least $n$ with $\alpha n\bmod1$ in a given interval, and rational reconstruction. Exercises 4.5.3-43 and 4.5.3-44 deal with the slash numbers of Section 4.5.1, and Exercises 4.5.3-45 and 4.5.3-46 with the bit complexity.
 
