@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Comparison trees, binary insertion, merge insertion and the efficiency of a partial order
@@ -106,13 +106,13 @@ Node: 5.3.1-(19) · Lean: not yet stated
 
 *Proof.* The count follows from Algorithm C5.5.3.1.9: $\lfloor n/2\rfloor$ comparisons of pairs, at most $F(\lfloor n/2\rfloor)$ for the recursive sort of the large keys, and at most $G(\lceil n/2\rceil)$ for the insertions (Theorem C5.5.3.1.5, with $h=\lceil n/2\rceil$).
 
-For the sum, first note that $f(n)=k$ if and only if $2^{k-1}<3n/4\le2^k$, that is $2^{k+1}/3<n\le2^{k+2}/3$, that is (as $n$ is an integer, and $w_k=\lfloor2^{k+1}/3\rfloor$) $w_k<n\le w_{k+1}$. Now induct on $n$, with $F(1)=0=f(1)$. Let $n=2m$ be even. Then $\lfloor n/2\rfloor-\lfloor(n-1)/2\rfloor=1$, $F(m)-F(m-1)=f(m)$ by the hypothesis, and $G(m)-G(m)=0$. So $F(n)-F(n-1)=1+\lceil\lg(3m/4)\rceil=\lceil\lg(3\cdot2m/4)\rceil=f(n)$. Let $n=2m+1$ be odd. Then the first two differences are 0, and $G(m+1)-G(m)=k$, where $k$ is the index with $t_{k-1}\le m<t_k$ (the key $b_{m+1}$ is in the group $k$). We must show that $f(2m+1)=k$, that is $w_k<2m+1\le w_{k+1}$. From the formulas for $t$ and $w$: $w_{k+1}=2t_k-1$ if $k$ is even and $w_{k+1}=2t_k$ if $k$ is odd, and the same with $k-1$ for $w_k$. For both parities, since $2m+1$ is odd, $2m+1\le w_{k+1}$ is equivalent to $m\le t_k-1$, and $2m+1>w_k$ is equivalent to $m\ge t_{k-1}$. Both hold. So $F(n)-F(n-1)=f(n)$ for all $n\ge2$, and summing gives the claim. $\square$
+For the sum, first note that $f(n)=k$ if and only if $2^{k-1}<3n/4\le2^k$, that is $2^{k+1}/3<n\le2^{k+2}/3$, that is (as $n$ is an integer, and $w_k=\lfloor2^{k+1}/3\rfloor$) $w_k<n\le w_{k+1}$. Now induct on $n$, with $F(1)=0=f(1)$. Let $n=2m$ be even. Then $\lfloor n/2\rfloor-\lfloor(n-1)/2\rfloor=1$, $F(m)-F(m-1)=f(m)$ by the hypothesis, and $G(m)-G(m)=0$. So $F(n)-F(n-1)=1+\lceil\lg(3m/4)\rceil=\lceil\lg(3\cdot2m/4)\rceil=f(n)$. Let $n=2m+1$ be odd. Then the first two differences are 0, and $G(m+1)-G(m)=k$, where $k$ is the index with $t_{k-1}\le m<t_k$ (the key $b_{m+1}$ is in the group $k$). It remains to show that $f(2m+1)=k$, that is $w_k<2m+1\le w_{k+1}$. From the formulas for $t$ and $w$: $w_{k+1}=2t_k-1$ if $k$ is even and $w_{k+1}=2t_k$ if $k$ is odd, and the same with $k-1$ for $w_k$. For both parities, since $2m+1$ is odd, $2m+1\le w_{k+1}$ is equivalent to $m\le t_k-1$, and $2m+1>w_k$ is equivalent to $m\ge t_{k-1}$. Both hold. So $F(n)-F(n-1)=f(n)$ for all $n\ge2$, and summing gives the claim. $\square$
 
 *Example 1.* $F(5)=\lceil\lg\frac34\rceil+\lceil\lg\frac32\rceil+\lceil\lg\frac94\rceil+\lceil\lg3\rceil+\lceil\lg\frac{15}4\rceil=0+1+2+2+2=7$.
 
 *Example 2.* $F(12)=F(11)+\lceil\lg9\rceil=26+4=30$, and the recurrence gives $6+F(6)+G(6)=6+10+14=30$, with $G(6)=4\cdot6-w_4=24-10=14$ since $t_3=5\le6\le t_4=11$.
 
-**Theorem C5.5.3.1.7 (merge insertion is optimal for some n, TAOCP eq. 5.3.1(20)).** $S(n)=F(n)=\lceil\lg n!\rceil$ for $n=1,\ldots,11$ and for $n=20,21$. For the other $n\le33$ the bound $F(n)$ is larger than $\lceil\lg n!\rceil$, and the two bounds leave the value of $S(n)$ open.
+**Theorem C5.5.3.1.7 (merge insertion is optimal for some n, TAOCP eq. 5.3.1(20)).** $S(n)=F(n)=\lceil\lg n!\rceil$ for $n=1,\ldots,11$ and for $n=20,21$. For the other $n\le33$ the bound $F(n)$ is larger than $\lceil\lg n!\rceil$, and these two bounds alone do not decide $S(n)$. Computer searches give $S(n)$ for $n=12,13,14,15$ and 22 (Table 1).
 
 Node: 5.3.1-(20) · Lean: not yet stated
 
@@ -122,7 +122,7 @@ Node: 5.3.1-(20) · Lean: not yet stated
 
 *Example 2.* $S(21)=66$ since $\lceil\lg21!\rceil=66=F(21)$, while binary insertion gives $B(21)=74$.
 
-**Theorem C5.5.3.1.8 (least external path length and the mean, TAOCP eq. 5.3.1(34) to (36)).** (a) Among the binary trees with $N\ge2$ leaves, the least sum of the depths of the leaves is $(q+1)N-2^q$ with $q=\lceil\lg N\rceil$, reached when $2^q-N$ leaves are at depth $q-1$ and $2N-2^q$ at depth $q$. (b) Hence every comparison sort of $n$ keys has a mean number of comparisons (over all $n!$ orders) of at least $\lg N+(1+\theta-2^\theta)$ with $N=n!$ and $\theta=\lceil\lg N\rceil-\lg N$, which is at least $\lg n!$ and at most $\lg n!+0.0861$.
+**Theorem C5.5.3.1.8 (least external path length and the mean, TAOCP eq. 5.3.1(34) to (36)).** (a) Among the binary trees with $N\ge2$ leaves in which each internal node has two children, the least sum of the depths of the leaves is $(q+1)N-2^q$ with $q=\lceil\lg N\rceil$, reached when $2^q-N$ leaves are at depth $q-1$ and $2N-2^q$ at depth $q$. (b) Hence every comparison sort of $n$ keys has a mean number of comparisons (over all $n!$ orders) of at least $\lg N+(1+\theta-2^\theta)$ with $N=n!$ and $\theta=\lceil\lg N\rceil-\lg N$, which is at least $\lg n!$ and at most $\lg n!+0.0861$.
 
 Node: 5.3.1-(34) · Lean: not yet stated
 
@@ -165,11 +165,18 @@ procedure MergeInsert(X[1..n]):
             insert b[j] into chain[1 .. stop-1] by binary search
         k <- k + 1
     return chain
+
+binary search of x in c[lo .. hi]:     # x goes to one of hi-lo+2 places
+    while lo <= hi:
+        mid <- ceil((lo + hi) / 2)     # the higher middle key when their number is even
+        compare x with c[mid]
+        if x < c[mid]: hi <- mid - 1 else: lo <- mid + 1
+    insert x just before position lo
 ```
 
-with $t_1=1$, $t_2=3$, $t_3=5$, $t_4=11,\ldots$ from $t_k=2^k-t_{k-1}$.
+with $t_1=1$, $t_2=3$, $t_3=5$, $t_4=11,\ldots$ from $t_k=2^k-t_{k-1}$. The search compares with the middle key, and with the higher of the two middle keys when their number is even. Over $s$ places it makes $\lfloor\lg s\rfloor$ or $\lceil\lg s\rceil$ comparisons, so at most $\lceil\lg s\rceil$. The counts of the hand runs below are for this choice of middle. The other choice gives the same worst case, but it can change the count of a single run.
 
-*A worked run.* The input is $6,2,8,1,7,3,5,4$ ($n=8$). Pairs: $6{:}2$, $8{:}1$, $7{:}3$, $5{:}4$ (4 comparisons), so the large keys are $6,8,7,5$ and the small partners are $2,1,3,4$. The recursive call on $6,8,7,5$ compares $6{:}8$ and $7{:}5$ (2 comparisons), takes the large keys $8,7$ and compares them (1 comparison), which gives $7<8$ with partners $5,6$. The chain is $5,7,8$ and $b_2=6$ is inserted before $8$, among $5,7$ (2 comparisons), giving $5,6,7,8$. That call used 5 comparisons. Back at the top, the partners of $5,6,7,8$ are $b_1=4$, $b_2=2$, $b_3=3$, $b_4=1$, and the chain is $4,5,6,7,8$. Group $k=2$ is $j=3,2$: $b_3=3$ goes before $a_3=7$ among $4,5,6$ (2 comparisons), giving $3,4,5,6,7,8$; $b_2=2$ goes before $a_2=6$ among $3,4,5$ (2 comparisons), giving $2,3,4,5,6,7,8$. Group $k=3$ is $j=\min(5,4)=4$ down to 4: $b_4=1$ goes before $8$ among 6 keys $2,\ldots,7$ and $a_4$ is 8, so among $2,3,4,5,6,7$ (3 comparisons). The result is $1,2,\ldots,8$. The total is $4+5+2+2+3=16=F(8)$.
+*A worked run.* The input is $6,2,8,1,7,3,5,4$ ($n=8$). Pairs: $6{:}2$, $8{:}1$, $7{:}3$, $5{:}4$ (4 comparisons), so the large keys are $6,8,7,5$ and the small partners are $2,1,3,4$. The recursive call on $6,8,7,5$ compares $6{:}8$ and $7{:}5$ (2 comparisons), takes the large keys $8,7$ and compares them (1 comparison), which gives $7<8$ with partners $5,6$. The chain is $5,7,8$ and $b_2=6$ is inserted before $8$, among $5,7$ (2 comparisons), giving $5,6,7,8$. That call used 5 comparisons. Back at the top, the partners of $5,6,7,8$ are $b_1=4$, $b_2=2$, $b_3=3$, $b_4=1$, and the chain is $4,5,6,7,8$. Group $k=2$ is $j=3,2$: $b_3=3$ goes before $a_3=7$ among $4,5,6$ (2 comparisons), giving $3,4,5,6,7,8$; $b_2=2$ goes before $a_2=6$ among $3,4,5$ (2 comparisons), giving $2,3,4,5,6,7,8$. Group $k=3$ is $j=\min(5,4)=4$ down to 4: $b_4=1$ goes before $8$ among 6 keys $2,\ldots,7$ and $a_4$ is 8, so among $2,3,4,5,6,7$ (3 comparisons). The result is $1,2,\ldots,8$. The total is $4+5+2+2+3=16=F(8)$. (With the lower middle key, the last search compares $1$ with $4$ and then with $2$ and stops after 2 comparisons, so the total would be 15.)
 
 A second run with an odd $n=5$ and the input $4,1,5,2,3$. Pairs: $4{:}1$ gives large $4$, small $1$; $5{:}2$ gives large $5$, small $2$ (2 comparisons). The key $3$ has no partner. The recursive call on $4,5$ makes 1 comparison and gives $4<5$. So $A=(4,5)$, $b_1=1$, $b_2=2$, $b_3=3$, and the chain is $1,4,5$. Here $h=3$, and the group $k=2$ is $j=3,2$. Key $b_3=3$ has no $a_3$, so it is inserted into the whole chain $1,4,5$ (2 comparisons), giving $1,3,4,5$. Then $b_2=2$ goes before $a_2=5$, among $1,3,4$ (2 comparisons), giving $1,2,3,4,5$. The total is $2+1+2+2=7=F(5)$.
 
@@ -181,7 +188,7 @@ A second run with an odd $n=5$ and the input $4,1,5,2,3$. Pairs: $4{:}1$ gives l
 
 #### Table 1: the information bound, binary insertion and merge insertion
 
-$\lceil\lg n!\rceil$ is computed exactly as the bit length of $n!-1$. $B(n)$ is computed by the closed form of Theorem C5.5.3.1.2 and checked against the sum. $F(n)$ is the sum of Theorem C5.5.3.1.6, and the recurrence agrees with it for $n<3000$. The last column quotes the values that the book gives for $S(n)$ from the papers of Wells and Peczarski.
+$\lceil\lg n!\rceil$ is computed exactly as the bit length of $n!-1$. $B(n)$ is computed by the closed form of Theorem C5.5.3.1.2 and checked against the sum. $F(n)$ is the sum of Theorem C5.5.3.1.6, and the recurrence agrees with it for $n<3000$. The last column gives $S(n)$ where it is known: by Theorem C5.5.3.1.7 where it equals $F(n)$, by the computer search of Wells for $n=12$, and by the computer searches of Peczarski for $n=13,14,15,22$.
 
 | $n$ | $\lceil\lg n!\rceil$ | $B(n)$ | $F(n)$ | what is known of $S(n)$ |
 |---|---|---|---|---|
@@ -196,17 +203,17 @@ $\lceil\lg n!\rceil$ is computed exactly as the bit length of $n!-1$. $B(n)$ is 
 | 9 | 19 | 21 | 19 | $S(n)=F(n)=\lceil\lg n!\rceil$ |
 | 10 | 22 | 25 | 22 | $S(n)=F(n)=\lceil\lg n!\rceil$ |
 | 11 | 26 | 29 | 26 | $S(n)=F(n)=\lceil\lg n!\rceil$ |
-| 12 | 29 | 33 | 30 | $S(n)=30$ (the book cites Wells and Peczarski) |
-| 13 | 33 | 37 | 34 | $S(n)=34$ (the book cites Wells and Peczarski) |
-| 14 | 37 | 41 | 38 | $S(n)=38$ (the book cites Wells and Peczarski) |
-| 15 | 41 | 45 | 42 | $S(n)=42$ (the book cites Wells and Peczarski) |
+| 12 | 29 | 33 | 30 | $S(n)=30$ (Wells, computer search) |
+| 13 | 33 | 37 | 34 | $S(n)=34$ (Peczarski, computer search) |
+| 14 | 37 | 41 | 38 | $S(n)=38$ (Peczarski, computer search) |
+| 15 | 41 | 45 | 42 | $S(n)=42$ (Peczarski, computer search) |
 | 16 | 45 | 49 | 46 | not settled in this chapter |
 | 17 | 49 | 54 | 50 | not settled in this chapter |
 | 18 | 53 | 59 | 54 | not settled in this chapter |
 | 19 | 57 | 64 | 58 | not settled in this chapter |
 | 20 | 62 | 69 | 62 | $S(n)=F(n)=\lceil\lg n!\rceil$ |
 | 21 | 66 | 74 | 66 | $S(n)=F(n)=\lceil\lg n!\rceil$ |
-| 22 | 70 | 79 | 71 | $S(n)=71$ (the book cites Wells and Peczarski) |
+| 22 | 70 | 79 | 71 | $S(n)=71$ (Peczarski, computer search) |
 | 23 | 75 | 84 | 76 | not settled in this chapter |
 | 24 | 80 | 89 | 81 | not settled in this chapter |
 | 25 | 84 | 94 | 86 | not settled in this chapter |
@@ -219,7 +226,7 @@ $\lceil\lg n!\rceil$ is computed exactly as the bit length of $n!-1$. $B(n)$ is 
 | 32 | 118 | 129 | 121 | not settled in this chapter |
 | 33 | 123 | 135 | 126 | not settled in this chapter |
 
-The first $n$ where $F(n)>\lceil\lg n!\rceil$ is 12, and from 22 on it holds for every $n$ in the table. The book states that $F(47)=201$ is beaten, since sorting 5 and 42 keys needs $F(5)+F(42)=7+171=178$ comparisons and a merge of the two lists needs 22 more, which gives 200 (the merging method is due to Schulte Moenting and is not shown here). The book also says that Manacher proved $S(n)<F(n)$ for infinitely many $n$, the first being 189.
+The first $n$ where $F(n)>\lceil\lg n!\rceil$ is 12, and from 22 on it holds for every $n$ in the table. The book states that $F(47)=201$ is beaten, since sorting 5 and 42 keys needs $F(5)+F(42)=7+171=178$ comparisons and a merge of the two lists needs 22 more, which gives 200 (the merging method is due to Schulte Mönting and is not shown here). The book also says that Manacher proved $S(n)<F(n)$ for infinitely many $n$, the first being 189.
 
 #### Table 2: the sequence t and the groups of insertions
 
@@ -251,7 +258,7 @@ $N=n!$. The column $n!\bar F(n)$ is the sum, over all $n!$ inputs, of the compar
 | 7 | 5040 | 62368 | 62784 | 12.4571 | 12.3746 |
 | 8 | 40320 | 619904 | 623232 | 15.4571 | 15.3746 |
 
-Merge insertion reaches the bound for $n\le5$. For $n=6$ the sum is 6912 against 6896, because some inputs are sorted in 9 comparisons, which puts leaves on three depths.
+Merge insertion reaches the bound for $n\le5$. For $n=6$ the sum is 6912 against 6896, because some inputs are sorted in 8 comparisons, which puts leaves on the three depths 8, 9 and 10, while the bound has them on the depths 9 and 10 only.
 
 #### Table 4: the first comparison after three pairs on six keys
 
@@ -274,14 +281,14 @@ The table lists the 36 exercises of Section 5.3.1. The ratings and markers come 
 | 5.3.1-1 | 20 |  | Comparison trees for four elements by binary insertion and by merging | not yet stated | not yet in X3 |
 | 5.3.1-2 | 24 | M | B(n) is at most L(n), with the cases of equality | not yet stated | not yet in X3 |
 | 5.3.1-3 | 22 | M | Weak orderings and the generating function 1/(2-e^z) | not yet stated | not yet in X3 |
-| 5.3.1-4 | 22 | HM | Asymptotic value of the number of weak orderings (Gross) | not yet stated | not yet in X3 |
+| 5.3.1-4 | 27 | HM | Asymptotic value of the number of weak orderings (Gross) | not yet stated | not yet in X3 |
 | 5.3.1-5 | 16 |  | A ternary tree for three elements with ties | not yet stated | not yet in X3 |
 | 5.3.1-6 | 22 | ▶ M | S'(n) equals S(n) for ternary comparisons | not yet stated | not yet in X3 |
 | 5.3.1-7 | 20 |  | Ternary tree for four keys that are 0 or 1 | not yet stated | not yet in X3 |
 | 5.3.1-8 | 26 |  | Ternary tree for four keys from -1, 0, +1 | not yet stated | not yet in X3 |
 | 5.3.1-9 | 20 | M | Worst case for keys that are 0 or 1 | not yet stated | not yet in X3 |
 | 5.3.1-10 | 25 | ▶ M | Mean cost for keys that are 0 or 1 | not yet stated | not yet in X3 |
-| 5.3.1-11 | 22 | HM | S_m(n) is n lg m + O(1) | not yet stated | not yet in X3 |
+| 5.3.1-11 | 27 | HM | S_m(n) is n lg m + O(1) | not yet stated | not yet in X3 |
 | 5.3.1-12 | 25 | ▶ M | Sorting with ties by comparison trees (Bouricius) | not yet stated | not yet in X3 |
 | 5.3.1-13 | 28 | M | Proof of the difference formula (17) for F(n) | not yet stated | not yet in X3 |
 | 5.3.1-14 | 24 | M | Closed form for the sum (19) | not yet stated | not yet in X3 |
@@ -300,12 +307,12 @@ The table lists the 36 exercises of Section 5.3.1. The ratings and markers come 
 | 5.3.1-27 | 20 | ▶ | A tree for three keys with unequal probabilities | not yet stated | not yet in X3 |
 | 5.3.1-28 | 40 |  | A MIX program that sorts five keys fastest | not yet stated | not yet in X3 |
 | 5.3.1-29 | 25 | M | Parity of a permutation by comparisons (Chase) | not yet stated | not yet in X3 |
-| 5.3.1-30 | 29 | M | Sorting by comparison-exchange trees (S_e(n) at most S(n)+n-1) | not yet stated | not yet in X3 |
+| 5.3.1-30 | 23 | M | Sorting by comparison-exchange trees (S_e(n) at most S(n)+n-1) | not yet stated | not yet in X3 |
 | 5.3.1-31 | 38 | M | S_e(5) equals 8 | not yet stated | not yet in X3 |
 | 5.3.1-32 | 42 | M | S_e(n) for small n greater than 5 | not yet stated | not yet in X3 |
 | 5.3.1-33 | 30 | M | Real-valued search trees (Hibbard) | not yet stated | not yet in X3 |
 | 5.3.1-34 | 50 | M | Exact S(n) for infinitely many n | not yet stated | not yet in X3 |
-| 5.3.1-35 | 29 |  | The exact value of S(16) | not yet stated | not yet in X3 |
+| 5.3.1-35 | 49 |  | The exact value of S(16) | not yet stated | not yet in X3 |
 | 5.3.1-36 | 50 | M | Kislitsyn's conjecture on digraphs with two good arcs | not yet stated | not yet in X3 |
 
 ### Lean
@@ -314,4 +321,5 @@ A search of the `TAOCP` folder of the Lean project (server3) for comparison tree
 
 ### Notes and history
 
-H. B. Demuth's thesis (Stanford, 1956) has the seven comparison sort of five keys, which is the case $n=5$ of merge insertion. L. Ford Jr. and S. Johnson found the general method, and A. Hadian proved the sum formula of Theorem C5.5.3.1.6 in 1969. The sequence $t_k$ also appears in a gcd algorithm of Section 4.5.2. H. Steinhaus conjectured in 1950 that binary insertion is optimal, and S. Trybula and P. Czen disproved this. M. Wells proved $S(12)=30$ by a computer search, and M. Peczarski extended it to $S(13)=34$, $S(14)=38$, $S(15)=42$ and $S(22)=71$. The efficiency of a partial order is due to F. Hwang and S. Lin, the bound on the mean number of comparisons to A. Gleason (1956), and the study of the trees that reach it for $n=9$ and 10 to Y. Cesari (1968).
+H. B. Demuth's thesis (Stanford, 1956) has the seven comparison sort of five keys, which is the case $n=5$ of merge insertion. L. Ford Jr. and S. Johnson found the general method, and A. Hadian proved in 1969 that $F(n)-F(n-1)=\lceil\lg(3n/4)\rceil$, which gives the sum formula of Theorem C5.5.3.1.6. The sequence $t_k$ also appears in a gcd algorithm of Section 4.5.2. H. Steinhaus conjectured in 1950 that binary insertion is optimal, and S. Trybuła and P. Czen disproved this. M. Wells proved $S(12)=30$ by a computer search, and M. Peczarski extended it to $S(13)=34$, $S(14)=38$, $S(15)=42$ and $S(22)=71$. The efficiency of a partial order is due to F. Hwang and S. Lin, the bound on the mean number of comparisons to A. Gleason (1956), and the study of the trees that reach it for $n=9$ and 10 to Y. Césari (1968).
+
