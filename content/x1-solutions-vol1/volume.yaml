@@ -1,0 +1,6 @@
+number: X1
+title: Solutions to Volume 1
+subtitle: Hints, full solutions, checks and the Lean link for each exercise of Volume 1
+level: core
+requires: [C1, C2]
+follows: "Volume 1, third edition, 1997; the printing is still to be read (spec 07, Q-10)"
