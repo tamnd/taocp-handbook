@@ -23,7 +23,7 @@ Lean: Mathlib `Nat.fib_coprime_fib_succ` (proved in Mathlib).
 
 **Lemma P2.10.19 (multiples of the index).** For all integers $m \ge 1$ and $k \ge 0$, $F_m$ divides $F_{km}$.
 
-Lean: Mathlib `Int.fib_dvd` for integer indices (proved in Mathlib).
+Lean: Mathlib `Nat.fib_dvd`, and `Int.fib_dvd` for integer indices (proved in Mathlib).
 
 *Proof.* The claim holds for $k = 0$, since $F_0 = 0$, and for $k = 1$. Let $k \ge 1$ and suppose $F_m \mid F_{km}$. The addition law with $km$ and $m$ in the places of $m$ and $n$ gives $F_{(k+1)m} = F_{km}F_{m+1} + F_{km-1}F_m$. Both terms are divisible by $F_m$. $\square$
 
@@ -34,13 +34,13 @@ $$\gcd(F_m, F_n) = F_{\gcd(m, n)}.$$
 
 Lean: Mathlib `Nat.fib_gcd` (proved in Mathlib).
 
-*Proof.* If one index is $0$, say $n = 0$, both sides are $F_m$, because $\gcd(F_m, 0) = F_m$ and $\gcd(m, 0) = m$. Let $m, n \ge 1$. The proof follows the steps of Euclid's algorithm and shows that $\gcd(F_m, F_n)$ does not change when $(m, n)$ is replaced by $(n, m \bmod n)$. Let $m = qn + r$ with $0 \le r < n$. If $q = 0$ there is nothing to show, so let $q \ge 1$. By the addition law, $F_m = F_{qn + r} = F_{qn}F_{r+1} + F_{qn-1}F_r$. By the lemma, $F_n \mid F_{qn}$. So
+*Proof.* If one index is $0$, say $n = 0$, both sides are $F_m$, because $\gcd(F_m, 0) = F_m$ and $\gcd(m, 0) = m$. Let $m, n \ge 1$. Both sides are symmetric in $m$ and $n$, so let $m \ge n$. The proof follows the steps of Euclid's algorithm and shows that $\gcd(F_m, F_n)$ does not change when $(m, n)$ is replaced by $(n, m \bmod n)$. Let $m = qn + r$ with $0 \le r < n$. Then $q \ge 1$, since $m \ge n$. By the addition law, $F_m = F_{qn + r} = F_{qn}F_{r+1} + F_{qn-1}F_r$. By the lemma, $F_n \mid F_{qn}$. So
 $$\gcd(F_m, F_n) = \gcd(F_{qn-1}F_r, F_n),$$
-since $F_m$ differs from $F_{qn-1}F_r$ by a multiple of $F_n$. Now $F_{qn-1}$ is coprime to $F_{qn}$ by the first lemma, and $F_n$ divides $F_{qn}$, so $F_{qn-1}$ is coprime to $F_n$. A factor that is coprime to $F_n$ does not change the gcd with $F_n$, so $\gcd(F_{qn-1}F_r, F_n) = \gcd(F_r, F_n)$. So $\gcd(F_m, F_n) = \gcd(F_n, F_r)$ with $r = m \bmod n$. By induction on the sum of the indices, which falls, this equals $F_{\gcd(n, r)} = F_{\gcd(m, n)}$, where the last step uses the base case $r = 0$: $\gcd(F_n, F_0) = F_n = F_{\gcd(n, 0)}$. $\square$
+since $F_m$ differs from $F_{qn-1}F_r$ by a multiple of $F_n$. Now $F_{qn-1}$ is coprime to $F_{qn}$ by the first lemma, and $F_n$ divides $F_{qn}$, so $F_{qn-1}$ is coprime to $F_n$. A factor that is coprime to $F_n$ does not change the gcd with $F_n$, so $\gcd(F_{qn-1}F_r, F_n) = \gcd(F_r, F_n)$. So $\gcd(F_m, F_n) = \gcd(F_n, F_r)$ with $r = m \bmod n$. The pair $(n, r)$ again has its first index at least its second, and its sum $n + r$ is less than $m + n$. By induction on the sum of the indices, this equals $F_{\gcd(n, r)} = F_{\gcd(m, n)}$, where the last step uses the base case $r = 0$: $\gcd(F_n, F_0) = F_n = F_{\gcd(n, 0)}$. $\square$
 
 **Example P2.10.22.** $\gcd(F_{12}, F_{18}) = \gcd(144, 2584) = 8 = F_6$, and $\gcd(12, 18) = 6$. Also $\gcd(F_{24}, F_{36}) = \gcd(46368, 14930352) = 144 = F_{12}$.
 
-**Corollary P2.10.23 (divisibility).** For $m \ge 3$ and $n \ge 1$, $F_m \mid F_n$ if and only if $m \mid n$. For every $n \ge 1$, $\gcd(F_n, F_{n+2}) = 1$. If $F_n$ is prime with $n \ge 5$, then $n$ is prime. So $F_n$ is composite for every composite $n \ne 4$ with $n \ge 5$.
+**Corollary P2.10.23 (divisibility).** For $m \ge 3$ and $n \ge 1$, $F_m \mid F_n$ if and only if $m \mid n$. For every $n \ge 1$, $\gcd(F_n, F_{n+2}) = 1$. If $F_n$ is prime with $n \ge 5$, then $n$ is prime. So $F_n$ is composite for every composite $n \ge 5$.
 
 Lean: not stated.
 
@@ -90,7 +90,7 @@ The proofs use Cassini's identity for the coprimality, the addition law for the 
 
 ### Lean
 
-Mathlib has `Nat.fib_coprime_fib_succ` and `Nat.fib_gcd`, which is the gcd law with `Nat.gcd`, and `Int.fib_dvd` for the divisibility of the integer-indexed numbers. The periodicity modulo $m$ and Lamé's theorem are not stated in Mathlib in this form. The doc comment of `Nat.fib_gcd` calls the Fibonacci numbers a strong divisibility sequence.
+Mathlib has `Nat.fib_coprime_fib_succ` and `Nat.fib_gcd`, which is the gcd law with `Nat.gcd`, and `Nat.fib_dvd` and `Int.fib_dvd` for the divisibility by the index. The periodicity modulo $m$ and Lamé's theorem are not stated in Mathlib in this form. The doc comment of `Nat.fib_gcd` calls the Fibonacci numbers a strong divisibility sequence.
 
 ### Notes and history
 
