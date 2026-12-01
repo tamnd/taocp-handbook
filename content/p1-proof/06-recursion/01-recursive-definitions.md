@@ -27,7 +27,7 @@ Lean: `Nat.factorial` with `Nat.factorial_succ : (n + 1)! = (n + 1) * n !` (Math
 
 **Theorem P1.6.3 (a recursive definition defines one function).** For every $c$ and $g$ there is exactly one function $f$ on $\mathbb N$ with $f(0) = c$ and $f(n + 1) = g(n, f(n))$ for all $n$.
 
-*Proof.* Uniqueness. Let $f$ and $f'$ both satisfy the rules. We prove $f(n) = f'(n)$ by induction. Base: $f(0) = c = f'(0)$. Step: if $f(k) = f'(k)$, then $f(k + 1) = g(k, f(k)) = g(k, f'(k)) = f'(k + 1)$.
+*Proof.* Uniqueness. Let $f$ and $f'$ both satisfy the rules. Prove $f(n) = f'(n)$ by induction. Base: $f(0) = c = f'(0)$. Step: if $f(k) = f'(k)$, then $f(k + 1) = g(k, f(k)) = g(k, f'(k)) = f'(k + 1)$.
 
 Existence. Call a list $(y_0, \dots, y_m)$ of values *good* if $y_0 = c$ and $y_{i+1} = g(i, y_i)$ for $i < m$. By induction on $m$ there is exactly one good list of each length: the list for $m + 1$ is the list for $m$ with $g(m, y_m)$ added at the end, and the uniqueness is as above. Define $f(n)$ to be the last value of the good list of length $n$. Then $f(0) = c$, and $f(n + 1) = g(n, f(n))$ since the good list of length $n + 1$ extends the good list of length $n$. $\square$
 
