@@ -267,7 +267,7 @@ This part has the two programs of the section. The listings are written for this
 
 **Program (the largest of n words, TAOCP Section 1.3.2, Program 1.3.2M).** The program is a subroutine. The caller sets $\mathrm{rI}_1 = n$ with $n \ge 1$, puts the numbers $X[1], \ldots, X[n]$ at the addresses $1001, \ldots, 1000 + n$, and calls the subroutine with the instruction JMP MAX. The subroutine returns to the instruction after the call. It leaves the largest value in rA, and it leaves in $\mathrm{rI}_2$ the largest index $j$ with $X[j]$ equal to that value. It destroys $\mathrm{rI}_1$, which is $0$ at the end.
 
-Node: Program 1.3.2M · Lean: not yet stated
+Node: Program 1.3.2M · Lean: `TAOCP.S1_3_2.programM` (partial)
 
 *Idea.* The subroutine looks at the numbers from the last to the first. It keeps in rA the largest value seen so far and in $\mathrm{rI}_2$ the place where it is. The register $\mathrm{rI}_1$ is the index of the number that is compared next, and it counts down to $0$. The return is done by the first instruction, which writes the address of the caller into the last instruction of the subroutine, so that the last instruction is a jump to the caller.
 
@@ -321,7 +321,7 @@ The answer is rA $= 9$ and $\mathrm{rI}_2 = 3$, which is the place of the number
 
 **Theorem (the running time of Program 1.3.2M, TAOCP Section 1.3.2).** For $n \ge 1$, the subroutine, from the first instruction to the return jump, takes $5n + 4A + 3$ u, where $A$ is the number of values of $k$ with $1 \le k < n$ for which $X[k]$ is larger than each of $X[k+1], \ldots, X[n]$. The time does not include the call JMP MAX, which takes $1$ u. The time is at least $5n + 3$ and at most $9n - 1$.
 
-Node: 1.3.2-anal-progM · Lean: not yet stated
+Node: 1.3.2-anal-progM · Lean: `TAOCP.S1_3_2.programM_time` (partial)
 
 *Explanation.* The count $A$ is the number of times that the largest value changes in the scan, and it is the quantity $A$ of Section 1.2.10 for the numbers read from $X[n]$ down to $X[1]$. The terms $5n$ and $3$ do not depend on the data. The term $4A$ is the cost of the changes, with $4$ u for the three lines of the update and the jump that goes back. The listing of TAOCP for the same task orders its lines in another way and takes $(5n + 3A + 5)$ u. The count $A$ is the same for both listings, and only the constants differ.
 
@@ -331,7 +331,7 @@ Node: 1.3.2-anal-progM · Lean: not yet stated
 
 **Theorem (the mean and variance of the time of Program 1.3.2M, TAOCP Sections 1.2.10 and 1.3.2).** Let the numbers $X[1], \ldots, X[n]$ be distinct and let each of the $n!$ orders be equally likely. Then $A$ has the mean $H_n - 1$ and the variance $H_n - H_n^{(2)}$, and so the time of the subroutine has the mean $5n + 4H_n - 1$ and the variance $16(H_n - H_n^{(2)})$, where $H_n = \sum_{j=1}^{n} 1/j$ and $H_n^{(2)} = \sum_{j=1}^{n} 1/j^2$.
 
-Node: 1.3.2-thm-progM-mean · Lean: not yet stated
+Node: 1.3.2-thm-progM-mean · Lean: `TAOCP.S1_3_2.programM_mean_time` (partial)
 
 *Explanation.* The statement uses the result of Section 1.2.10 for the number of changes of the largest value, and it applies the rule that a constant factor multiplies the variance by its square. The mean grows like $\ln n$, so for large $n$ the time is $5n$ plus a small term. The proof below uses the ranks of the numbers, which is a different route from the generating function of Section 1.2.10.
 
@@ -483,9 +483,15 @@ The Lean code of tamnd/taocp-lean at main has a model of MIXAL in `TAOCP/MIX/Ass
 
 The Lean statement differs from the handbook in these places. The model reads the lines twice. The handbook assembler reads them once, and the theorem that one pass is enough is not stated. The model gives an error for a symbol that is used and never defined, where the handbook END line adds a word with the content $0$. The model checks that a value fits in $b^5$, but it has no theorem about future references.
 
-The Lean code has a worked program of its own, `TAOCP.MIX.MaxExample`, with the theorems `TAOCP.MIX.MaxExample.maxSpec` and `TAOCP.MIX.MaxExample.maxHalts`. It is not Program 1.3.2M. It runs in $6n + 3A$ units of time, and Program 1.3.2M runs in $5n + 4A + 3$. The file `TAOCP/MIX/Logic/Simulation.lean` has `TAOCP.MIX.simulation`, which links a program to the algorithm that it implements.
+The file `TAOCP/V1/S1_3_2.lean` has Program 1.3.2M as `TAOCP.S1_3_2.programM`, in the form of the listing of TAOCP at the addresses $3000$ to $3009$, and not in the form of the listing of this handbook. So the three Node lines for this program say "partial". The declaration `TAOCP.S1_3_2.sourceM` is the same program as MIXAL lines, and the theorems `TAOCP.S1_3_2.sourceM_loads_64` and `TAOCP.S1_3_2.sourceM_loads_100` show that the assembler gives the words of `TAOCP.S1_3_2.programM` for $b = 64$ and $b = 100$.
 
-Not yet stated: the theorem that one pass is enough, the running times of Programs 1.3.2M and 1.3.2P, the mean and variance of the time of Program 1.3.2M, and the two programs themselves.
+- `TAOCP.S1_3_2.programM_correct` and `TAOCP.S1_3_2.programM_time` say that for $1 \le n < 2000$ the subroutine returns to the caller with the largest value in rA and its largest index in $\mathrm{rI}_2$, and that it takes $5 + 5n + 3A$ u, where $A$ is `TAOCP.S1_3_2.changes`. The proof uses the program logic of `TAOCP/MIX/Logic/`.
+- `TAOCP.S1_3_2.programM_call` adds the call JMP, for a total of $6 + 5n + 3A$ u.
+- `TAOCP.S1_3_2.programM_mean_time` says that over the $n!$ orders of $n$ distinct numbers, the mean time is $5n + 2 + 3H_n$. The proof uses the count of changes of Section 1.2.10.
+
+The bound $n < 2000$ keeps the addresses of the data below the program. The Lean code has also a worked program of its own, `TAOCP.MIX.MaxExample`, which runs in $6n + 3A$ u, and the file `TAOCP/MIX/Logic/Simulation.lean` has `TAOCP.MIX.simulation`, which links a program to the algorithm that it implements.
+
+Not yet stated: the theorem that one pass is enough, the variance of the time of Program 1.3.2M, the listing of this handbook for Program 1.3.2M, and Program 1.3.2P with its running time.
 
 ### Notes and history
 

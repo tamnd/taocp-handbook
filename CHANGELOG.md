@@ -4,6 +4,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Changed
+
+- Volume C1, Section 1.3.2: the Node lines of Program 1.3.2M, its running time and its mean time now name the proved theorems of taocp-lean, and the Lean section describes them.
+
 ## v0.0.6 - 2026-12-01
 
 ## v0.0.5 - 2026-12-01
