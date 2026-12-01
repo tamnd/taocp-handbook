@@ -1,0 +1,7 @@
+# Assembly language and addresses
+
+A machine program is a list of numbers. A person cannot write a long program in this form, and cannot read it. Assembly language fixes this: the writer gives names to operations and to places, and a program called the assembler turns the names into numbers. This chapter defines an assembly language for the machine S8 of chapter 2, studies what an address can be in such a language, and builds the assembler.
+
+Section 1 defines the lines of the language, the location counter, the symbol table and four pseudo operations, and it explains why the assembler reads the source twice. Section 2 studies the forms of an address: the symbol, the expression, the relative address, the literal constant and the local symbol, and it shows how a program on a machine without index registers changes the address of its own instruction. Section 3 gives the assembler as an algorithm in two passes, proves it correct, and runs it by hand on a small source.
+
+The chapter uses P1 and chapter 2. The language, which this volume calls S8A, is the writer's own and is small on purpose. It keeps the ideas of the MIX assembler of TAOCP Section 1.3.2: the label, the operation and the address in three fields, the location counter written `*`, the forward reference, the literal constant and the local symbol. Chapter 3 applies the same ideas to MIX. The Lean parts name the assembler of the project, `TAOCP.MIX.Asm`, which has the same two passes for MIX.

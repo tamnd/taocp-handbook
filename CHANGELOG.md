@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- P7 Chapter 5, Assembly language and addresses: the lines, the symbol table and the pseudo operations of an assembly language for the machine S8, the forms of an address, and a two pass assembler with its proof and a hand run, with 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 15 of Section 2.4.
 - X1: solutions of the exercises 1 to 18 of Section 2.3.1.
 - P1 Chapter 2, Sets, functions and finite counting: sets, functions, the counting rules and the pigeonhole principle, with 28 exercises and their solutions.
