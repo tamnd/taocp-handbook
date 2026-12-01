@@ -16,6 +16,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X3: solutions of the exercises 1 to 10 of Section 6.2.1.
 - X3: solutions of the exercises 12 to 22 and the introduction of Section 6.1.
 - X3: solutions of the exercises 1 to 11 of Section 6.1.
+- X3: solutions of the exercises 43 to 56 of Section 5.2.2.
 - X3: solutions of the exercises 29 to 42 of Section 5.2.2.
 - X3: solutions of the exercises 16 to 29 of Section 5.1.3.
 - X3: solutions of the exercises 24 to 31 and the introduction of Section 5.4.2.
