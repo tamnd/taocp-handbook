@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.11 - 2026-12-01
+
 ### Added
 - C4 chapter 4.6.1 (Division of polynomials): division, pseudo-division, content, Euclid and subresultant gcd, resultant, Sturm, with hand runs and verified examples.
 
