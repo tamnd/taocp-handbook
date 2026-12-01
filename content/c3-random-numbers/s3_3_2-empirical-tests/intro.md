@@ -1,0 +1,3 @@
+# Empirical tests
+
+Section 3.3.2 of TAOCP lists the tests that a program applies to a sequence of numbers that should look independent and uniform: the frequency, serial, gap, poker, coupon collector, permutation, run, maximum, collision and birthday spacings tests, the serial correlation coefficient, and the tests on subsequences. This chapter derives, for each test, the probabilities or the law that the test needs, gives each algorithm that collects the data in pseudocode with a hand run, and checks every table by program, by exact counting for small cases and by simulation for large ones. The tests of Section 3.3.1 are the tools.
