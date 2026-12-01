@@ -19,6 +19,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Changed
 - X1: audit of Section 2.5, exercises 21 to 44: a full construction for the best-fit lower bound of Exercise 42, a corrected Fibonacci buddy system in Exercise 31, the containment proof of Exercise 26, a correct Check table in Exercise 41, the limit of Exercise 32 recomputed, the ▶ marks, and unverifiable random tests replaced by exact runs.
+- X1 audit of Section 2.3.4.6: exact counts in the checks, the book route noted in exercises 2, 3 and 4, exercise 1 classed as K1, no first person.
 - P0, C1: 441 statement heads numbered with `thb number` (28 old numbers in C1 Section 1.2.11.1 shifted down by one, C1.1.2.11.1.2 to .29), and 24 literal citations of the changed numbers updated.
 - P7: audit of Chapters 11 and 12: the time of the toy machine is its field and not the step count, the field types of `TAOCP.MIX.Instr`, the timing of code 5 in `Instr.time`, and the use of `Triple.exists` in the example with a ghost variable.
 - X1: audit of Section 2.5, exercises 1 to 20 and the intro: the order and the description of the intro, the claims about one block and one request in Exercise 7, the size-sorted list in Exercise 9, the remark on fragments in Exercise 19, and checks stated with exact figures.
