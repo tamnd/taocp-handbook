@@ -1,0 +1,6 @@
+number: P3
+title: Generating functions and enumeration
+subtitle: Formal power series, the symbolic method and the counting of structures, for the reader of TAOCP Sections 1.2.9, 1.2.10 and 2.3.4.4
+level: prereq
+requires: [P2]
+spine: ["Graham, Knuth and Patashnik, Concrete Mathematics, second edition (GKP94), Chapter 7", "Wilf, generatingfunctionology", "Stanley, Enumerative Combinatorics, Volume 1", "Flajolet and Sedgewick, Analytic Combinatorics, Part A"]
