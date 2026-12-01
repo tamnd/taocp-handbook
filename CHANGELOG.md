@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - X1: solutions of the exercises 1 to 22 of Section 1.2.10, with the Lean names of Section 1.2.9 corrected.
 - X1: Section 1.2.4 rechecked against the answers; exercise 46 gets the equivalent form.
 - C1 Section 1.4.3.1, a MIX simulator: the design of the book's simulator, a reduced simulator in MIX with trace and proofs, and the exact time per simulated instruction.
@@ -47,6 +48,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - C1: the draft of Section 1.3.3, applications to permutations: cycle form and products, Algorithms A and B with Programs A and B and their running times, inverse in place (Algorithms I and J), and the statistics of cycles and fixed points.
 
 ### Changed
@@ -62,6 +64,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - C1: the draft of Section 1.3.2, the MIX assembly language: the line, the symbol, the expression, the instruction line, the W-value, the location counter and the pseudo-operations, the literal constant, the local symbol and the future reference, the largest of n words with the time and its mean and variance, and the table of the first 500 primes with its algorithm, its proof and its running time.
 - C1: the draft of Section 1.3.1, description of MIX: the word and the byte, the registers, the fields, the instruction format and the effective address, every group of instructions with its rules and its time, the comparison indicator, the overflow toggle and the input and output devices, with worked examples and complete proofs, and a traced program with its running time.
 - C1: the draft of Section 1.2.11.3, some asymptotic calculations: the sums $P(n)$, $Q(n)$ and $R(n)$, the incomplete gamma function, Theorem A with a complete proof, Watson's lemma, and the asymptotic forms of all three sums.
@@ -103,6 +106,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - P2, Concrete mathematics, Chapters 7 and 8 in draft: Vandermonde's convolution, binomial inversion, Abel's identity and other convolutions, multinomials, the Stirling numbers of both kinds, their inversion and identities, and the Eulerian numbers, with complete proofs, 62 exercises and their full solutions.
 - P2, Concrete mathematics, Chapters 3 and 4 in draft: differences and falling powers, summation by parts, Newton series, powers and logarithms, floors and ceilings, the operation mod and sums of floors, with complete proofs, 73 exercises and their full solutions.
 - P2, Concrete mathematics, Chapters 5 and 6 in draft: divisibility and the gcd, primes, congruences, the theorems of Fermat and Euler, permutations and factorials, the definition of the binomial coefficients, their basic identities and their real upper arguments, with complete proofs, 60 exercises and their full solutions.
@@ -117,6 +121,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - The first chapters of C1, Basic concepts, as the samples of the depth of the companion volumes: Section 1.1 (the five properties, the computational method $(Q, I, \Omega, f)$, Euclid's algorithm with its proofs of correctness and termination, its cost and the average $T_n$) and Section 1.2.1 (induction, the Fibonacci bound, Algorithm 1.2.1I, the extended Euclid algorithm 1.2.1E with its invariants, the method of assertions and the well-ordering). Each item of the two sections has a block with its Node line.
 - The outline `outlines/p2.md`: the twelve chapters of P2, Concrete mathematics, with their sections, their pages (550 in all) and, for each chapter, the numbered equations of TAOCP 1.2 that use its results.
 - `thb coverage`, which prints for each companion volume the number of nodes of kind definition, theorem, algorithm, program and analysis that its sections explain, and the number that they do not explain.
