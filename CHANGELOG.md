@@ -25,6 +25,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 - Chapter C2 Section 2.3.4.2, Oriented trees
+- P8: Chapter 1, Graphs and their first properties: graphs, degrees, walks, connectivity, bipartite graphs and Euler circuits, with 28 exercises and their solutions, every count checked by program.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 - P4 Chapter 1 (Finite probability spaces and events): probability spaces, inclusion and exclusion, product spaces and the binomial law, random shuffles and selection sampling, with 32 exercises and their solutions.
 - C2: Section 2.5, first part, Dynamic storage allocation: the free list, Algorithm A for first fit, the best-fit rule with two sequences in which each rule wins, the tolerance, and Algorithm B for the liberation with a sorted list, run by hand on a pool of 32 words.
