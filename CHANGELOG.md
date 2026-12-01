@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X1: solutions of the exercises of Section 2.3.4.1.
 - X1: solutions of the exercises 1 to 9 of Section 1.2.11.2.
 - X1: solutions of the exercises 52 to 68 and the Lean names of 1 to 51 of Section 1.2.6.
 - C1 Section 1.4.3.2, trace routines: definition, a transparency theorem, a trace routine in MIX with jump and STJ handling, a verified run and its time.
