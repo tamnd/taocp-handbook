@@ -13,6 +13,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 15 to 30 of Section 2.2.3.
 
 ### Changed
+- P1: audit of Chapters 7 to 9: Lean names updated to current core and Mathlib, the step texts of Algorithms 1.1E and 1.2.1E replaced by pseudocode on new inputs, a missing linear extension and a false claim about variants corrected, two Chapter 9 exercises that repeated worked examples replaced, and one made solvable as stated.
 - P1: audit of Chapters 4 to 6: two worked examples that followed Velleman replaced, the step texts of Algorithm 1.1E replaced by pseudocode, a wrong Lean name fixed, and an off-by-one in the existence proof for recursive definitions, a wrong peg in the proof for the towers of Hanoi and wrong claims about Ackermann's function and the Fibonacci bound corrected.
 - P1: audit of Chapters 1 to 3: a sign slip and a one-sided set proof fixed, Lean names checked against Mathlib, an exercise that repeated a worked example replaced, wrong cross-references and dates corrected, and an example for the properties of Algorithm 1.1E added.
 - X1: audit of Section 1.3.3, exercises 20 to 37 (full proofs in Exercises 23 and 31, a derivation of the variance in Exercise 24, a timing count by hand in Exercise 36, own permutations in Exercise 33, exact Checks in place of program runs, exkind of Exercise 24, intro).

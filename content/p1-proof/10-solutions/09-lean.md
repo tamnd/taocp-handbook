@@ -4,7 +4,7 @@ sources: [Vel19, LLM18]
 level: guide
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Solutions to Chapter 9: Proofs in Lean
 
@@ -85,27 +85,27 @@ theorem s1_7 (P : Nat → Prop) : (¬∀ n, P n) ↔ ∃ n, ¬P n := by
     exact hn (h n)
 ```
 
-**Exercise 9.1-8.** Write the numbers as $2i + 1$ and $2j + 1$. Then $(2i+1)(2j+1) = 2(2ij + i + j) + 1$, so the witness is `2 * i * j + i + j`. After the expansion, `omega` finishes, with the fact `i * (2 * j) = 2 * (i * j)` given as a hypothesis, since `omega` does not multiply two unknowns.
+**Exercise 9.1-8.** Write the numbers as $4i + 1$ and $4j + 1$. Then $(4i+1)(4j+1) = 16ij + 4i + 4j + 1 = 4(4ij + i + j) + 1$, so the witness is `4 * i * j + i + j`. After the expansion, `omega` finishes, with the fact `i * (4 * j) = 4 * (i * j)` given as a hypothesis, since `omega` does not multiply two unknowns. For example, $5 \cdot 9 = 45 = 4 \cdot 11 + 1$.
 ```lean
-theorem s1_8 (a b : Nat) (ha : ∃ k, a = 2 * k + 1) (hb : ∃ k, b = 2 * k + 1) :
-    ∃ k, a * b = 2 * k + 1 := by
+theorem s1_8 (a b : Nat) (ha : ∃ k, a = 4 * k + 1) (hb : ∃ k, b = 4 * k + 1) :
+    ∃ k, a * b = 4 * k + 1 := by
   obtain ⟨i, hi⟩ := ha
   obtain ⟨j, hj⟩ := hb
-  refine ⟨2 * i * j + i + j, ?_⟩
+  refine ⟨4 * i * j + i + j, ?_⟩
   subst hi hj
   simp [Nat.mul_add, Nat.add_mul, Nat.mul_assoc]
-  have h2 : i * (2 * j) = 2 * (i * j) := Nat.mul_left_comm i 2 j
+  have h4 : i * (4 * j) = 4 * (i * j) := Nat.mul_left_comm i 4 j
   omega
 ```
 
-**Exercise 9.1-9.** Reduce to the residue `r = n % 4` by `Nat.mul_mod`. Then `r` is one of $0, 1, 2, 3$, and the squares $0, 1, 4, 9$ have the residues $0, 1, 0, 1$ modulo $4$.
+**Exercise 9.1-9.** Reduce to the residue `r = n % 3` by `Nat.mul_mod`. Then `r` is one of $0, 1, 2$, and the squares $0, 1, 4$ have the residues $0, 1, 1$ modulo $3$.
 ```lean
-theorem s1_9 (n : Nat) : n * n % 4 = 0 ∨ n * n % 4 = 1 := by
-  have h : n % 4 < 4 := Nat.mod_lt n (by decide)
-  have e : n * n % 4 = (n % 4) * (n % 4) % 4 := Nat.mul_mod n n 4
+theorem s1_9 (n : Nat) : n * n % 3 = 0 ∨ n * n % 3 = 1 := by
+  have h : n % 3 < 3 := Nat.mod_lt n (by decide)
+  have e : n * n % 3 = (n % 3) * (n % 3) % 3 := Nat.mul_mod n n 3
   rw [e]
-  generalize n % 4 = r at h
-  rcases (by omega : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3) with rfl | rfl | rfl | rfl <;> simp
+  generalize n % 3 = r at h
+  rcases (by omega : r = 0 ∨ r = 1 ∨ r = 2) with rfl | rfl | rfl <;> simp
 ```
 
 **Exercise 9.1-10.** The forward direction is constructive: from `p → q`, `¬q` and `p`, the pair gives `q` and a contradiction. The backward direction needs classical reasoning, because from `¬q → ¬p` and `p` it must conclude `q` by refuting `¬q`.
@@ -398,9 +398,9 @@ theorem s3_5b (m n : Nat) (h : n ≠ 0) : euclid m n = euclid n (m % n) := by
   rw [euclid]; simp [h]
 ```
 
-**Exercise 9.3-6.** Rewrite both gcds with `Nat.gcd_comm`, apply `Nat.gcd_rec`, and finish with `Nat.gcd_comm`. The hypothesis `0 < n` is not used by the proof, since the lemma holds for `n = 0` as well.
+**Exercise 9.3-6.** Rewrite both gcds with `Nat.gcd_comm`, apply `Nat.gcd_rec`, and finish with `Nat.gcd_comm`. No hypothesis on `n` is needed, since the lemma holds for `n = 0` as well: both sides are then `m`.
 ```lean
-theorem s3_6 (m n : Nat) (h : 0 < n) : Nat.gcd n (m % n) = Nat.gcd m n := by
+theorem s3_6 (m n : Nat) : Nat.gcd n (m % n) = Nat.gcd m n := by
   rw [Nat.gcd_comm m n, Nat.gcd_rec n m]
   exact Nat.gcd_comm _ _
 ```
@@ -463,8 +463,6 @@ theorem s3_9 (M N k : Nat) : Nat.gcd (run eStep (M, N) k).1 (run eStep (M, N) k)
       rw [Nat.gcd_comm s.1 s.2, Nat.gcd_rec s.2 s.1]
       exact Nat.gcd_comm _ _
 ```
-
-This block needs `run` and `invariant_principle` from Exercise 9.3-3.
 
 **Exercise 9.3-10.** Strong induction on `n`. If `n = 1` use the first hypothesis. Otherwise write `n = m + 1` with `m ≥ 1`, and the second hypothesis applies, with each `k ≤ m` covered by `ih`, since `k < n`.
 ```lean

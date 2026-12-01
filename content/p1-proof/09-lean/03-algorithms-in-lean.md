@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Algorithms and invariants in Lean
 
@@ -23,7 +23,7 @@ termination_by n
 decreasing_by exact Nat.mod_lt _ (Nat.pos_of_ne_zero (by assumption))
 ```
 
-The evaluation `#eval euclid 544 119` prints `17` and `#eval euclid 1769 551` prints `29`, the answers of Chapters 5 and 8. The command `decide` cannot compute with this function, since a function defined by the variant is not unfolded by the kernel in that way, and `#eval` is the tool for a test.
+The evaluation `#eval euclid 544 119` prints `17` and `#eval euclid 1147 851` prints `37`, the answers of Chapters 5 and 8. The tactic `decide` cannot prove `euclid 544 119 = 17`, since Lean does not unfold a function defined by a variant during that check, and `#eval` is the tool for a test.
 
 **Correctness.** The theorem says that the function computes the gcd of the library, and the proof is the proof of Chapter 8: strong induction on the variant `n`, with the key lemma of Chapter 5. The lemma `Nat.gcd_rec` is in core: `Nat.gcd_rec m n : Nat.gcd m n = Nat.gcd (n % m) m`.
 ```lean
@@ -61,7 +61,7 @@ theorem invariant_principle {S : Type} (step : S → S) (I : S → Prop) (s0 : S
 
 The theorem says that an invariant that holds at the start and is kept by a pass holds after each number of passes. The proof is the induction of Chapter 8: the base case is the initialization, and the step is the maintenance.
 
-**Example P1.9.11 (the sum loop).** The loop of Chapter 8 that adds $1 + 2 + \cdots$ has the state `(s, i)` and the step `sumStep`. The invariant `2 * s + i = i * i` is maintained by a pass.
+**Example P1.9.11 (the sum loop).** The loop of Exercise 1 of Section 8.1 that adds $1 + 2 + \cdots$ has the state `(s, i)` and the step `sumStep`. The invariant `2 * s + i = i * i` is maintained by a pass.
 ```lean
 def sumStep (s : Nat × Nat) : Nat × Nat := (s.1 + s.2, s.2 + 1)
 
@@ -113,16 +113,16 @@ The theorem is the invariant $r\, b^e = x^n$ of Chapter 8, stated for the functi
 
 ### Examples
 
-**Example P1.9.12 (reading the project's file for Algorithm 1.1E).** The project is a Lean library for TAOCP. Its file for Section 1.1 states Algorithm 1.1E in the form of the book, with the steps E1, E2, E3, and proves three theorems: `TAOCP.S1_1.E.terminates` (the algorithm stops for all positive inputs), `TAOCP.S1_1.E.correct` (the output is `Nat.gcd m n`) and `TAOCP.S1_1.E.euclidSteps_le` (the number of times that step E1 runs is at most `n`). The last one is the variant argument of Chapter 8. The proof by strong induction on `n` has the same shape as the proof of `euclid_eq_gcd` above, with `Nat.mod_lt` giving the fall of the variant.
+**Example P1.9.12 (reading the project's file for Algorithm 1.1E).** The project is a Lean library for TAOCP. Its file for Section 1.1 states Algorithm 1.1E in the form of the book, with the steps E1, E2, E3, as the method `TAOCP.S1_1.E.method`. It proves `TAOCP.S1_1.E.terminates` (the algorithm stops for all positive inputs), `TAOCP.S1_1.E.correct` (the output is `Nat.gcd m n`) and `TAOCP.S1_1.E.count_E1` (step E1 runs `euclidSteps m n` times). The bound `TAOCP.S1_1.E.euclidSteps_le` says that this number is at most `n`, which is the variant argument of Chapter 8. Its proof by strong induction on `n` has the same shape as the proof of `euclid_eq_gcd` above, with `Nat.mod_lt` giving the fall of the variant.
 
-**Example P1.9.13 (reading the project's file for Section 1.2.1).** The file for Section 1.2.1 states the extended algorithm with the steps E1 to E4, and a label `done` for the end. It defines the predicate `AlgInv m n`, which gives one clause for each label. These clauses are the numbered assertions of Chapter 8. It proves `algInv_step`, which says that a step takes a state that satisfies the assertions to a state that satisfies them (the step condition of the method of assertions), and `inductiveAssertions`, the induction on the number of steps (the proof of the method of assertions of Chapter 8). It defines a variant `phi`, with the theorem `phi_step_lt` that it falls at each step that is not at E1 or at the end, and the theorem `halts_of_algInv`, which says that the algorithm stops from every state that satisfies the assertions. The correspondence with Chapter 8 is exact: the invariant principle, the assertions, the variant and the conclusion are the four pieces of the proof of the text.
+**Example P1.9.13 (reading the project's file for Section 1.2.1).** The file for Section 1.2.1 states the extended algorithm with the steps E1 to E4, and a label `done` for the end. It defines the predicate `AlgInv m n`, which gives one clause for each label. These clauses are the numbered assertions of Chapter 8. It proves `algInv_step`, which says that a step takes a state that satisfies the assertions to a state that satisfies them (the step condition of the method of assertions), and `inductiveAssertions`, the induction on the number of steps (the invariant principle). It defines a variant `phi`, with the theorem `phi_step_lt` that it falls at each step that is not at E1 or at the end, and the theorem `halts_of_algInv`, which says that the algorithm stops from every state that satisfies the assertions. The two final theorems are `algorithmE_halts`, the termination for every input with `n > 0`, and `algorithmE_correct`, which says that at the end `d = gcd(m, n)` and `am + bn = d`. All these names are in the namespace `TAOCP.S1_2_1`. The four pieces of the proof of Chapter 8, the invariant principle, the assertions, the variant and the conclusion, each have a theorem in the file.
 
 **Example P1.9.14 (a function that Lean rejects).** The function `def bad (n : Nat) : Nat := bad (n + 1)` is refused: Lean reports that it cannot show that the recursion ends. The refusal is correct, since the loop never stops. The same message appears for the Collatz process, for which no variant is known, unless the definition is given a bound on the number of passes.
 
 ### Exercises
 
 1. [10] Evaluate `euclid 2024 1024` and `powLoop 1 2 10` with `#eval`, and compare with Chapters 5 and 8.
-2. [12] Define `divLoop n q r` that subtracts `n` from `r` while `n ≤ r` and adds one to `q`, with `termination_by r`, and evaluate `divLoop 7 0 100`.
+2. [12] Define `divLoop n q r` that subtracts `n` from `r` while `0 < n` and `n ≤ r`, and adds one to `q`, with `termination_by r`, and evaluate `divLoop 7 0 100`.
 3. [14] Prove that `(run sumStep (0, 1) k).2 = k + 1`.
 4. [14] Define the multiplication by doubling `mulLoop z x y` of Chapter 8 and prove `mulLoop z x y = z + x * y`.
 5. [15] Prove `euclid m 0 = m` and, for `n ≠ 0`, `euclid m n = euclid n (m % n)`.
@@ -134,8 +134,8 @@ The theorem is the invariant $r\, b^e = x^n$ of Chapter 8, stated for the functi
 
 ### Lean
 
-The names that this section uses are `Nat.gcd`, `Nat.gcd_rec`, `Nat.gcd_comm`, `Nat.mod_lt`, `Nat.pos_of_ne_zero` and `Nat.strongRecOn`, and the clauses `termination_by` and `decreasing_by`. The first four are in the core library. The lemma `Nat.gcd_eq_gcd_ab` of Mathlib gives the identity of Bezout of Chapter 5, and the project's extended algorithm proves it from the algorithm itself.
+The names that this section uses are `Nat.gcd`, `Nat.gcd_rec`, `Nat.gcd_comm`, `Nat.mod_lt`, `Nat.pos_of_ne_zero` and `Nat.strongRecOn`, and the clauses `termination_by` and `decreasing_by`. All six are in the core library. The lemma `Nat.gcd_eq_gcd_ab` of Mathlib gives the identity of Bezout of Chapter 5, and the project's extended algorithm proves it from the algorithm itself.
 
 ### Notes and history
 
-The proof of programs by machine goes back to the work of McCarthy and Painter in the 1960s, and it is now routine in the systems Coq, Isabelle and Lean. The project of this book reads TAOCP itself as a specification: each algorithm and each theorem of the book has a file with the Lean statement. The volume P1 ends here, at the point where the reader can read these files. The next volumes of the guide use the same tools for the sums, the recurrences and the counting of the first volume of TAOCP.
+McCarthy and Painter proved a small compiler correct by hand in 1967, and in 1972 Milner and Weyhrauch checked that proof by machine in the system LCF. Such proofs are now routine in the systems Coq, Isabelle and Lean. The project of this book reads TAOCP itself as a specification: it gives each section of TAOCP a Lean file that states the algorithms and theorems of the section. The volume P1 ends here, at the point where the reader can read these files. The next volumes of the guide use the same tools for the sums, the recurrences and the counting of the first volume of TAOCP.

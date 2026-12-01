@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Relations and equivalence relations
 
@@ -15,7 +15,7 @@ reviewed_by: []
 
 **Definition P1.7.1 (relation).** A *relation* from a set $A$ to a set $B$ is a subset $R \subseteq A \times B$. A relation *on* $A$ is a subset of $A \times A$. Write $a \mathrel{R} b$ for $(a, b) \in R$. A function $f : A \to B$ is a relation in which each $a$ has exactly one $b$ with $a \mathrel{R} b$.
 
-Lean: `Set (α × β)` or the type `α → β → Prop`; `Relation` and `Rel α β` in Mathlib.
+Lean: `Set (α × β)` or the type `α → β → Prop`; `SetRel α β` in Mathlib.
 
 **Example P1.7.2.** On $\{1, 2, 3, 4, 5, 6\}$ the relation "divides" is the set of pairs $(a, b)$ with $a \mid b$, and it has $14$ pairs. The relation "$<$" on the same set has $15$ pairs. The relation "has the same parity" has $18$ pairs.
 
@@ -27,7 +27,7 @@ Lean: `Set (α × β)` or the type `α → β → Prop`; `Relation` and `Rel α 
 - *antisymmetric* if $a \mathrel{R} b$ and $b \mathrel{R} a$ imply $a = b$;
 - *transitive* if $a \mathrel{R} b$ and $b \mathrel{R} c$ imply $a \mathrel{R} c$.
 
-Lean: `Reflexive`, `Irreflexive`, `Symmetric`, `Antisymmetric` and `Transitive` (Mathlib), each a predicate on a relation `r : α → α → Prop`.
+Lean: the classes `Std.Refl`, `Std.Irrefl`, `Std.Symm` and `Std.Antisymm` (Lean core) and `IsTrans` (Mathlib), each a predicate on a relation `r : α → α → Prop`.
 
 **Example P1.7.4.** Equality is reflexive, symmetric, antisymmetric and transitive. The relation $\le$ on numbers is reflexive, antisymmetric and transitive, and it is not symmetric. The relation $<$ is irreflexive and transitive. The relation "is a divisor of" on the positive integers is reflexive, antisymmetric and transitive. On the integers (with $0$ and negatives) it is not antisymmetric, since $2 \mid -2$ and $-2 \mid 2$. The relation "differs by exactly $1$" on integers is symmetric and not transitive, since $1$ and $2$ and $3$ give $1 \sim 2 \sim 3$ but $1 \not\sim 3$.
 
@@ -94,7 +94,7 @@ A function defined on classes needs a check: a rule that takes the class $[a]$ a
 
 ### Lean
 
-A relation on a type is a function `α → α → Prop`. The properties are `Reflexive r`, `Symmetric r`, `Transitive r` and `Antisymmetric r`, and `Equivalence r` is the conjunction of the first three. A structure `Setoid α` is a type with an equivalence relation, and `Quotient` is the type of its classes. The transitive closure is `Relation.TransGen r`, with `Relation.TransGen.single` and `Relation.TransGen.tail` as its constructors.
+A relation on a type is a function `α → α → Prop`. The properties are `Std.Refl r`, `Std.Symm r` and `Std.Antisymm r` in Lean core and `IsTrans α r` in Mathlib, and the structure `Equivalence r` of Lean core holds the three proofs of reflexivity, symmetry and transitivity. A structure `Setoid α` is a type with an equivalence relation, and `Quotient` is the type of its classes. The transitive closure is `Relation.TransGen r`, with `Relation.TransGen.single` and `Relation.TransGen.tail` as its constructors.
 
 ### Notes and history
 

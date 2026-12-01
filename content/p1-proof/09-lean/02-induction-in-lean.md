@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Induction in Lean
 
@@ -53,7 +53,7 @@ theorem oddSum_sq (n : Nat) : oddSum n = n * n := by
 
 ### Proof
 
-**Strong induction.** In a proof by strong induction the hypothesis is available for all smaller numbers. In Lean this is `induction n using Nat.strongRecOn with | _ n ih => ...`, where `ih : ∀ m, m < n → P m`. The name in Mathlib is `Nat.strong_induction_on`, which is the name that the project's files use. The proof of Chapter 5 that every number $n \ge 8$ is of the form $3a + 5b$ has the same shape in Lean: three cases for the base, and a step that goes back by $3$.
+**Strong induction.** In a proof by strong induction the hypothesis is available for all smaller numbers. In Lean this is `induction n using Nat.strongRecOn with | _ n ih => ...`, where `ih : ∀ m, m < n → P m`. The name in Mathlib is `Nat.strong_induction_on`, which is the name that the project's files use. The postage proofs of Chapter 5 have the same shape in Lean. For stamps of $3$ and $5$, every amount $n \ge 8$ has the form $3a + 5b$, and the proof has three cases for the base and a step that goes back by $3$.
 ```lean
 theorem stamps (n : Nat) (h : 8 ≤ n) : ∃ a b, n = 3 * a + 5 * b := by
   induction n using Nat.strongRecOn with
@@ -135,7 +135,7 @@ The theorem is the fact of Chapter 6 that a binary tree has one more leaf than i
 
 ### Examples
 
-**Example P1.9.8 (the choice of the induction).** The proof of `rev_rev` could not start by induction on `xs` alone with `rev (rev xs) = xs` as the statement and no lemma, since the step needs `rev (app (rev xs) [x])`, which is the reverse of an append. The lemma `rev_app` is the stronger claim of Chapter 4 that makes the step work. In Lean the failure appears as a goal that no `simp` closes, and the cure is to state the lemma that the goal asks for.
+**Example P1.9.8 (the choice of the induction).** The proof of `rev_rev` could not start by induction on `xs` alone with `rev (rev xs) = xs` as the statement and no lemma, since the step needs `rev (app (rev xs) [x])`, which is the reverse of an append. The lemma `rev_app`, the law of Chapter 6 for the reverse of an append, is the more general statement that makes the step work. In Lean the failure appears as a goal that no `simp` closes, and the cure is to state the lemma that the goal asks for.
 
 **Example P1.9.9 (the principle from the project).** The project's file for Section 1.2.1 proves the principle of induction in the form of TAOCP. If $P(1)$ holds, and for every $n \ge 1$ the truth of $P(1), \dots, P(n)$ gives $P(n + 1)$, then $P(n)$ holds for all $n \ge 1$. The theorem is `TAOCP.S1_2_1.principleOfInduction`, and its proof is by strong induction, as in Exercise 10 of Section 3.
 
@@ -154,7 +154,7 @@ The theorem is the fact of Chapter 6 that a binary tree has one more leaf than i
 
 ### Lean
 
-The names used in this section are `Nat.strongRecOn` (core; Mathlib also has `Nat.strong_induction_on`), `Nat.mul_add`, `Nat.add_mul`, `Nat.mul_assoc`, `Nat.mul_comm`, `Nat.mul_left_comm` and `Nat.pow_succ`, all in the core library, and the tactics `induction`, `simp`, `omega` and `by_cases`. For sums over a range, Mathlib has the notation `∑ i ∈ Finset.range n, f i` and the lemma `Finset.sum_range_succ`, with which the proof of the formula for $\sum i$ is shorter than the one for `sumTo`, since no definition has to be written.
+The names used in this section are `Nat.strongRecOn` (core; Mathlib also has `Nat.strong_induction_on`), `Nat.mul_add`, `Nat.add_mul`, `Nat.mul_comm`, `Nat.mul_left_comm` and `Nat.pow_succ`, all in the core library, and the tactics `induction`, `simp`, `omega` and `by_cases`. For sums over a range, Mathlib has the notation `∑ i ∈ Finset.range n, f i` and the lemma `Finset.sum_range_succ`, with which the proof of the formula for $\sum i$ is shorter than the one for `sumTo`, since no definition has to be written.
 
 ### Notes and history
 

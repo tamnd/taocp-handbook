@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## First proofs in Lean
 
@@ -131,7 +131,7 @@ theorem odd_mul (a b : Nat) (ha : ∃ k, a = 2 * k + 1) (hb : ∃ k, b = 2 * k +
 
 The witness is `2 * i * j + i + j`, as on paper. The tactic `subst` replaces `a` and `b` by the formulas, `simp` expands the products, and `omega` finishes after the one fact that `i * (2 * j) = 2 * (i * j)`, which `Nat.mul_left_comm` gives.
 
-**Example P1.9.4 (the squares modulo 4).** A square leaves the remainder $0$ or $1$ on division by $4$, a fact that Chapter 3 proved by four cases. The Lean proof has the same cases.
+**Example P1.9.4 (the squares modulo 4).** A square leaves the remainder $0$ or $1$ on division by $4$. Chapter 3 proved this by two cases, $n$ even and $n$ odd. The Lean proof uses four cases, one for each remainder of $n$ on division by $4$.
 ```lean
 theorem sq_mod_four (n : Nat) : n * n % 4 = 0 ∨ n * n % 4 = 1 := by
   have h : n % 4 < 4 := Nat.mod_lt n (by decide)
@@ -154,8 +154,8 @@ The lemma `Nat.mul_mod` reduces the problem to the remainder `n % 4`, which has 
 5. [14] Prove the distributive law `p ∧ (q ∨ r) ↔ (p ∧ q) ∨ (p ∧ r)`.
 6. [15] Prove that, for a type `α` and predicates `p` and `q` on it, `(∀ x, p x ∧ q x) ↔ (∀ x, p x) ∧ (∀ x, q x)`.
 7. [M18] Prove `(¬∀ n, P n) ↔ ∃ n, ¬P n` for a predicate `P` on `Nat`. Which direction needs classical reasoning?
-8. [M20] Prove that the product of two numbers of the form `2 * k + 1` has this form.
-9. [M22] Prove that `n * n % 4 = 0 ∨ n * n % 4 = 1` for all `n`.
+8. [M20] Prove that the product of two numbers of the form `4 * k + 1` has this form.
+9. [M22] Prove that `n * n % 3 = 0 ∨ n * n % 3 = 1` for all `n`.
 10. [M25] Prove `(p → q) ↔ (¬q → ¬p)`, and say which direction needs classical reasoning.
 
 ### Lean
@@ -164,4 +164,4 @@ The core of Lean has the tactics of this section. The library Mathlib adds many 
 
 ### Notes and history
 
-The idea that a proof is a program, and a statement is a type, is the correspondence of Curry and Howard, from the 1930s to the 1960s, and it is the base of Lean, Coq and Agda. Lean was designed by Leonardo de Moura, and its fourth version, in use since 2021, is the one of this chapter. The library Mathlib is the work of a large community. A formal proof does not replace a proof on paper, since the paper proof is the one that explains. It adds a check, and in a long argument the check is worth the cost.
+The idea that a proof is a program, and a statement is a type, is the correspondence of Curry and Howard, from the 1930s to the 1960s, and it is the base of Lean, Coq and Agda. Lean was designed by Leonardo de Moura, and its fourth version, written with Sebastian Ullrich and in use since 2021, is the one of this chapter. The library Mathlib is the work of a large community. A formal proof does not replace a proof on paper, since the paper proof is the one that explains. It adds a check, and in a long argument the check is worth the cost.
