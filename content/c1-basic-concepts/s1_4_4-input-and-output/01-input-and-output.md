@@ -41,7 +41,7 @@ The chapter uses one model of a unit for all formulas. A transfer of one block t
 
 ### Definitions, results and proofs
 
-**Definition C1.1.4.4.1 (buffer, buffering and circle of buffers, TAOCP Section 1.4.4).** A buffer is an area of memory that holds the words of one block that goes to or comes from an input or output unit. Buffering is the use of buffers so that the transfer of a block and the work of the program on other data go on at the same time. A circle of buffers is a set of $N$ buffers in a cyclic order, in which each buffer has a next buffer and the next of the last is the first.
+**Definition (buffer, buffering and circle of buffers, TAOCP Section 1.4.4).** A buffer is an area of memory that holds the words of one block that goes to or comes from an input or output unit. Buffering is the use of buffers so that the transfer of a block and the work of the program on other data go on at the same time. A circle of buffers is a set of $N$ buffers in a cyclic order, in which each buffer has a next buffer and the next of the last is the first.
 
 Node: 1.4.4-def-buffer · Lean: not yet stated
 
@@ -61,7 +61,7 @@ Node: 1.4.4-(1) · Lean: not yet stated
 
 *Proof.* Let the IN start at time $s$. It takes $1$ u, and the transfer ends at $s + T$. The first JBUS starts at $s + 1$. Each JBUS that finds the unit busy takes $1$ u and jumps back to itself, so the JBUS starts at every time from $s + 1$ on. The first one that starts at a time of at least $s + T$ finds the unit ready. Since $s + 1 \le s + T$, this one starts at exactly $s + T$, takes $1$ u and falls through. The work $C_0$ then runs, and the next IN starts at $s + T + 1 + C_0$. The time of a block is $T + 1 + C_0$. For the numbers, $1000 + 1 + 203 = 1204$. $\square$
 
-**Theorem C1.1.4.4.2 (the limit of the gain of buffering, TAOCP Section 1.4.4).** A program reads $K$ blocks from one unit, a block takes $T$ u to transfer, and the program works $C_0$ u for each block. With plain input, the time per block is $T + C_0$ up to a constant. For every method of buffering the time per block is at least $\max(T, C_0)$. So buffering cannot make a program run in less than half of the time of the plain method, and the gain is exactly a factor of two only if $T = C_0$.
+**Theorem (the limit of the gain of buffering, TAOCP Section 1.4.4).** A program reads $K$ blocks from one unit, a block takes $T$ u to transfer, and the program works $C_0$ u for each block. With plain input, the time per block is $T + C_0$ up to a constant. For every method of buffering the time per block is at least $\max(T, C_0)$. So buffering cannot make a program run in less than half of the time of the plain method, and the gain is exactly a factor of two only if $T = C_0$.
 
 Node: 1.4.4-thm-factor-two · Lean: not yet stated
 
@@ -139,7 +139,7 @@ Node: 1.4.4-(5) · Lean: not yet stated
 
 *Proof.* The sequence makes the buffer that ASSIGN gives the destination, since ENT1 puts its address in the register I1, which is the destination of MOVE. The MOVE copies the $F$ words, and after the MOVE the buffer holds the line. The RELEASE comes after the copy, so the control routine never starts the unit before the copy is complete. By the theorem of the circle below, the buffer is not used by the unit while the program fills it. $\square$
 
-**Definition C1.1.4.4.3 (the count of red buffers, TAOCP Section 1.4.4).** In a circle of $N$ buffers, $n$ is the number of the buffers that have been released and have not yet been made green by the unit. A buffer is red from its RELEASE until the end of the transfer that uses it, and the buffer on which a transfer is in progress is red. The number $n$ satisfies $0 \le n \le N$. At the start of an input process, $n = N$, and at the start of an output process, $n = 0$.
+**Definition (the count of red buffers, TAOCP Section 1.4.4).** In a circle of $N$ buffers, $n$ is the number of the buffers that have been released and have not yet been made green by the unit. A buffer is red from its RELEASE until the end of the transfer that uses it, and the buffer on which a transfer is in progress is red. The number $n$ satisfies $0 \le n \le N$. At the start of an input process, $n = N$, and at the start of an output process, $n = 0$.
 
 Node: 1.4.4-(6) · Lean: not yet stated
 
@@ -170,7 +170,7 @@ Node: 1.4.4-(6) · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Algorithm C1.1.4.4.4 (ASSIGN, TAOCP Section 1.4.4, Algorithm A).** This algorithm gives the program the next buffer. *A1.* If $n = N$, wait until $n < N$; the control routine runs meanwhile. *A2.* Set CURRENT to NEXTG. *A3.* Move NEXTG to the next buffer of the circle.
+**Algorithm (ASSIGN, TAOCP Section 1.4.4, Algorithm A).** This algorithm gives the program the next buffer. *A1.* If $n = N$, wait until $n < N$; the control routine runs meanwhile. *A2.* Set CURRENT to NEXTG. *A3.* Move NEXTG to the next buffer of the circle.
 
 Node: Algorithm 1.4.4A · Lean: not yet stated
 
@@ -180,7 +180,7 @@ Node: Algorithm 1.4.4A · Lean: not yet stated
 
 *Proof that the algorithm gives the buffer in the order of the circle.* Step A2 takes NEXTG, and step A3 moves NEXTG to its next buffer. So the buffers that the program takes are the buffers of the circle, one after the other from the starting NEXTG. The wait at step A1 does not change NEXTG. $\square$
 
-**Algorithm C1.1.4.4.5 (RELEASE, TAOCP Section 1.4.4, Algorithm R).** This algorithm tells the buffering routine that the program has finished with the current buffer. *R1.* Increase $n$ by one.
+**Algorithm (RELEASE, TAOCP Section 1.4.4, Algorithm R).** This algorithm tells the buffering routine that the program has finished with the current buffer. *R1.* Increase $n$ by one.
 
 Node: Algorithm 1.4.4R · Lean: not yet stated
 
@@ -190,7 +190,7 @@ Node: Algorithm 1.4.4R · Lean: not yet stated
 
 *Proof.* By the theorem below, $n = n_0 + r - c$, where $r$ is the number of RELEASE actions. Step R1 is the increase of $r$, so it keeps this formula. The buffer that is released is the one that follows the red buffers in the order of the circle, so after R1 the red buffers are the $n$ buffers from NEXTR on. $\square$
 
-**Algorithm C1.1.4.4.6 (buffer control, TAOCP Section 1.4.4, Algorithm B).** This algorithm starts the transfers. It is a coroutine of the program. *B1.* Let the program run for a while, until the unit is ready, then go to B2. *B2.* If $n = 0$, go to B1. *B3.* Start the transfer of the buffer at NEXTR. *B4.* Let the program run until the unit is ready again, that is, until the transfer is over. *B5.* Move NEXTR to the next buffer of the circle. *B6.* Decrease $n$ by one, and go to B2.
+**Algorithm (buffer control, TAOCP Section 1.4.4, Algorithm B).** This algorithm starts the transfers. It is a coroutine of the program. *B1.* Let the program run for a while, until the unit is ready, then go to B2. *B2.* If $n = 0$, go to B1. *B3.* Start the transfer of the buffer at NEXTR. *B4.* Let the program run until the unit is ready again, that is, until the transfer is over. *B5.* Move NEXTR to the next buffer of the circle. *B6.* Decrease $n$ by one, and go to B2.
 
 Node: Algorithm 1.4.4B · Lean: not yet stated
 
@@ -202,7 +202,7 @@ Node: Algorithm 1.4.4B · Lean: not yet stated
 
 The programs use four registers. The register I6 holds $n$, I5 holds NEXTR, I4 holds CURRENT and I2 holds NEXTG. The program of the user may use any other register, and it must not change I2, I4, I5 and I6. The word before each buffer holds the address of the next buffer. The unit has the code U, and $N$ is the number of the buffers. The coroutine linkage is the one of Section 1.4.2.
 
-**Program C1.1.4.4.7 (ASSIGN, TAOCP Section 1.4.4, Program A).** The subroutine ASSIGN is called by JMP ASSIGN. On the return, I4 holds the address of the buffer that the program may use, and I2 holds the address of the next one.
+**Program (ASSIGN, TAOCP Section 1.4.4, Program A).** The subroutine ASSIGN is called by JMP ASSIGN. On the return, I4 holds the address of the buffer that the program may use, and I2 holds the address of the next one.
 
 Node: Program 1.4.4A · Lean: not yet stated
 
@@ -232,7 +232,7 @@ CONTROLX JMP  CONT1         COMPX    JMP  COMP1
 
 *Proof.* The path to 2H is taken exactly if $n \ne N$, and $n \le N$ always, so it is taken exactly if $n < N$, which is A1. The two instructions at 2H are A2 and A3. The only way back to 1B is after JRED, which does not change $n$ in the program, so the program can go on only when the control routine has made $n$ smaller. The return goes to the place after the call, by the linkage of Section 1.4.1. $\square$
 
-**Program C1.1.4.4.8 (RELEASE, TAOCP Section 1.4.4, Program R).** The code is put in the program of the user at each RELEASE. It is the two instructions INC6 1 and JRED CONTROL(U).
+**Program (RELEASE, TAOCP Section 1.4.4, Program R).** The code is put in the program of the user at each RELEASE. It is the two instructions INC6 1 and JRED CONTROL(U).
 
 Node: Program 1.4.4R · Lean: not yet stated
 
@@ -244,7 +244,7 @@ Node: Program 1.4.4R · Lean: not yet stated
 
 *Proof.* The instruction INC6 1 is the step R1. The instruction JRED does not change any variable of the buffering, so it can be put at any place. $\square$
 
-**Program C1.1.4.4.9 (buffer control, TAOCP Section 1.4.4, Program B).** The control routine is a coroutine. The instruction that starts the transfer is IN for input and OUT for output.
+**Program (buffer control, TAOCP Section 1.4.4, Program B).** The control routine is a coroutine. The instruction that starts the transfer is IN for input and OUT for output.
 
 Node: Program 1.4.4B · Lean: not yet stated
 
@@ -268,7 +268,7 @@ CONT1  JMP  COMPUTE    B1: let the program run
 
 *The start of a run.* For input the program sets I5 and I2 to the address of the first buffer and I6 to $N$. For output it sets I6 to $0$ instead. The control routine starts first at CONT1. Its first instruction is JMP COMPUTE, which goes to COMP1, the first instruction of the program. The program of the test is as follows for the output case. After the start-up, it runs a loop: JMP ASSIGN, a store of the block number into the buffer at the address in I4, the RELEASE, and a loop of JRED CONTROL(U), DEC1 1 and J1P that stands for the work. At the end it does JRED CONTROL(U) and J6P until $n = 0$, which means that all transfers are over. For input the program does not wait at the end. It stops. One more block than needed is read.
 
-**Theorem C1.1.4.4.10 (the circle never overwrites and never reads too early, TAOCP Section 1.4.4).** Let the program alternate ASSIGN and RELEASE and start with ASSIGN. Let $a$, $r$ and $c$ be the numbers of ASSIGN actions, RELEASE actions and ended transfers. Then $n = n_0 + r - c$, where $n_0$ is the starting value, the pointer NEXTG is at the buffer $a \bmod N$ and NEXTR is at the buffer $c \bmod N$, counted from the starting buffer, and $0 \le n \le N$ always. For input ($n_0 = N$), the $k$-th ASSIGN gives a buffer whose $k$-th transfer is over, and the $j$-th transfer starts only after the RELEASE number $j - N$. For output ($n_0 = 0$), the $j$-th transfer starts only after the RELEASE number $j$, and the $k$-th ASSIGN gives a buffer whose transfer number $k - N$ is over.
+**Theorem (the circle never overwrites and never reads too early, TAOCP Section 1.4.4).** Let the program alternate ASSIGN and RELEASE and start with ASSIGN. Let $a$, $r$ and $c$ be the numbers of ASSIGN actions, RELEASE actions and ended transfers. Then $n = n_0 + r - c$, where $n_0$ is the starting value, the pointer NEXTG is at the buffer $a \bmod N$ and NEXTR is at the buffer $c \bmod N$, counted from the starting buffer, and $0 \le n \le N$ always. For input ($n_0 = N$), the $k$-th ASSIGN gives a buffer whose $k$-th transfer is over, and the $j$-th transfer starts only after the RELEASE number $j - N$. For output ($n_0 = 0$), the $j$-th transfer starts only after the RELEASE number $j$, and the $k$-th ASSIGN gives a buffer whose transfer number $k - N$ is over.
 
 Node: 1.4.4-thm-circle · Lean: not yet stated
 
@@ -284,7 +284,7 @@ For input, with $n_0 = N$: the $k$-th ASSIGN runs when $a = k - 1$ and $r = k - 
 
 For output, with $n_0 = 0$: the $j$-th transfer starts with $c = j - 1$ and $n > 0$, so $r - (j - 1) > 0$, which means $r \ge j$, and the buffer was released after it was filled. The $k$-th ASSIGN passes A1 with $r = k - 1$, so $k - 1 - c < N$, which is $c \ge k - N$. The transfer number $k - N$ of the same buffer is over. $\square$
 
-**Theorem C1.1.4.4.11 (two buffers are enough for constant work, TAOCP Section 1.4.4).** Take the model without the cost of the operations, an output process that does $K$ times: ASSIGN, work $a$, RELEASE, work $b$, with $C = a + b$, and a unit with the transfer time $T$. If $N = 2$, the time to the end of the last transfer is $\max((K - 1)C + a + T,\ KC)$ if $C \ge T$, and $a + KT$ if $C < T$. No $N$ and no method of buffering is faster, and $N = 1$ can be slower.
+**Theorem (two buffers are enough for constant work, TAOCP Section 1.4.4).** Take the model without the cost of the operations, an output process that does $K$ times: ASSIGN, work $a$, RELEASE, work $b$, with $C = a + b$, and a unit with the transfer time $T$. If $N = 2$, the time to the end of the last transfer is $\max((K - 1)C + a + T,\ KC)$ if $C \ge T$, and $a + KT$ if $C < T$. No $N$ and no method of buffering is faster, and $N = 1$ can be slower.
 
 Node: 1.4.4-thm-two-buffers · Lean: not yet stated
 
