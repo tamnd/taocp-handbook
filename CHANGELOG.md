@@ -35,6 +35,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 1 to 16 of Section 4.5.1.
 
 ### Fixed
+- C4 Section 4.5.4: the statement of Dixon's theorem, the equation and algorithm numbers of nine citations, the fraction of strong liars at 1891, an own Carmichael example, the exercise groups, links to X2 only for the written solutions, the exercise kinds of X2, statements reworded in own words, and the style.
 - C4 Section 4.2.2: complete proofs of Lemma T, of Theorem B in every case and of Theorem C, the error count of Theorem B (two exact subtractions and one exact addition), the tie rule and the failure of Theorem C for base 4 with round to even, the proofs of the variance recurrence, of the relations and of the unnormalized associative law, own examples in place of the book's, the unnormalized subtraction example, the exercise markers and the history.
 - C4 Section 4.5.3: links to X2 only for the written solutions, the exercise kinds of X2, and two statements reworded in own words.
 - C4 Section 4.5.3: the sharp form of the Gauss-Kuzmin bounds of Theorem W and their proof, own worked examples in place of the book's, the closure of the worst cases under reversal, the constants and tables of the average step counts, the history of Gauss's question, the grouping and links of the exercises, and the style.
