@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 - C2: Section 2.3.4.1, Free trees: the five conditions of Theorem A, the fundamental cycles and the law of Kirchhoff on a flow chart, checked by program.
+- C2: Section 2.4, Multilinked structures: the data table of a compiler with five links, the three algorithms that build it, check a qualified reference and find corresponding pairs, each run by hand, and the two-link table.
 - X1: map nodes and recommended marks set in the front matter of the solutions of Volume 1.
 - P5: the outline, the file volume.yaml and the records of the three further spine books.
 - P6: the outline and the file volume.yaml of Algebra and number theory for algorithms, and the records of the three spine books.
