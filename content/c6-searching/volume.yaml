@@ -1,0 +1,6 @@
+number: C6
+title: Searching
+subtitle: A companion to Chapter 6 of Volume 3
+level: core
+requires: [P4, P5, C5]
+follows: "Volume 3, second edition, 1998; the printing is still to be read (spec 07, Q-10)"

@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- C6 Searching: volume.yaml, Chapter 6 and Section 6.1 (sequential search, access distributions, move to front, records on a tape), and the corrected sentinel thresholds in the outline.
 - C5: the volume file and the chapters on Section 5 (the sorting problem, the stable sorting permutation, a count of weak orderings, sorting by counting) and Section 5.1 (notation of permutations, the sign and the inversions), with the 25 exercises of Section 5 listed.
 - C5: the outline of the volume Sorting, with the sections of Chapter 5 of Volume 3, the items of each section and the page estimates.
 - X3: the outline and the volume file of Solutions to Volume 3.
