@@ -12,6 +12,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - P5 chapter 1, orders of growth and the O-notation, with 29 solutions.
 - Chapter C2 Section 2.3.4.3, The infinity lemma
+- P6: Chapter 2, Permutation groups and actions: the symmetric group, orbits and Burnside's lemma, quotients and the theorem of Cayley, with 36 exercises and solutions.
 - X1: solutions of the new exercises 1.2.3-47, 1.2.4-47 to 49, 1.2.10-23 and 2.3.4.4-31 to 33.
 - X1: solutions of the exercises 15 to 30 of Section 2.2.3.
 
