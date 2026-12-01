@@ -1,0 +1,3 @@
+# The spectral test
+
+Section 3.3.4 of TAOCP studies the strongest test of a linear congruential generator. The overlapping $t$-tuples of the sequence form a lattice, the test is the length of the shortest nonzero vector of the dual lattice, and the number is computed by a reduction of a basis in the spirit of Euclid's algorithm. The chapter proves the lattice and hyperplane statements, the finite search bound, and the correctness and termination of the reduction. It gives a program-checked algorithm with two hand runs, bounds on the possible values, the figure of merit, a table for eleven generators and the link to the discrepancy of the serial test. Every number is computed by program with exact integers and fractions.
