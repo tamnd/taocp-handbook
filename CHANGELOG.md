@@ -38,6 +38,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Changed
 
+- X1: Sections 1.2.2 and 1.2.3 audited: checks, remarks and Lean descriptions corrected, the book's examples replaced, and hints that gave the answer away regraded.
 - X1: Sections 1.1 and 1.2.1 audited: the check of 1.1-2 uses its own example, 1.1-5 paraphrases the procedure, the transitivity of 1.1-9, the remark of 1.2.1-12 and the assertion A6 in 1.2.1-14 are corrected.
 - Volume C1, Section 1.3.2: the Node lines of Program 1.3.2M, its running time and its mean time now name the proved theorems of taocp-lean, and the Lean section describes them.
 
