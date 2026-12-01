@@ -56,6 +56,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 1 to 16 of Section 4.5.1.
 
 ### Fixed
+- C6 Section 6.1: audit: the a-b law stated in its recursive form, the range of the Yule distribution widened to the source's $\theta<2$, $C_4=2.2073$ (was 2.2074), the count of distributions in the table, the tape theorem numbered, its tie-breaking second proof and its attribution to W. E. Smith (1956) added, wording fixes.
 - C6 Chapter 6: audit of the opening part: the Soundex table no longer reuses a pair of names from the source, the requires list matches the text, a stray remark removed from the notes, plain wording in the proof of the subset costs.
 - X2: Exercise 4.5.4-12 printed two backspace characters in place of `\bmod`, which stopped the PDF build; the style check now reports control characters.
 - X3: audit of the solutions of Section 5 (exercises 1 to 25): the MIX subroutine of 5-7 keeps rA as the exit conditions require, the jump-free minimum of 5-8 works for every byte size, the start of 5-24 finds the last man, wrong side claims in 5-7, 5-18, 5-20 and 5-21 fixed, and unreproducible random checks replaced by stated generators or exhaustive runs.

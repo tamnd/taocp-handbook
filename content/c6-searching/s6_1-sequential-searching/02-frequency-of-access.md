@@ -9,13 +9,13 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Frequency of access
 
 ### Overview
 
-The first part of Section 6.1 assumed that every record is equally likely to be wanted. Real files are not like that. This part gives record $k$ the probability $p_k$, with $p_1+\cdots+p_N=1$, and studies the mean number of comparisons of a successful search. The text proves that the best order puts the likely records first, then evaluates the mean for six distributions: the geometric, the wedge, Zipf's law, a law of the 80-20 kind, the variant with a free exponent, and the distribution of Yule. This part adds a proof of each closed form and a table of exact values. The proofs use sums and the harmonic numbers of P3 and P5.
+The first part of Section 6.1 assumed that every record is equally likely to be wanted. Real files are not like that. This part gives record $k$ the probability $p_k$, with $p_1+\cdots+p_N=1$, and studies the mean number of comparisons of a successful search. The text proves that the best order puts the likely records first, then evaluates the mean for six distributions: the geometric, the wedge, Zipf's law, a law of the 80-20 kind, the variant with a free exponent, and the distribution of Yule. This part adds a proof of each closed form and a table of exact values. The proofs use finite sums, the harmonic numbers and the integral bounds of P5.
 
 ### The ideas
 
@@ -57,7 +57,7 @@ Node: 6.1-(5) · Lean: not yet stated
 
 *Example.* For (a) with $N=4$ the probabilities are $\frac12,\frac14,\frac18,\frac18$ and the mean is $\frac12+\frac12+\frac38+\frac48=\frac{15}8$, which is $2-\frac18$. For (b) with $N=4$ the probabilities are $\frac4{10},\frac3{10},\frac2{10},\frac1{10}$ and the mean is $\frac{4+6+6+4}{10}=2=\frac{4+2}3$.
 
-*Proof.* (a) We show $\sum_{k=1}^{m}k2^{-k}=2-(m+2)2^{-m}$ by induction on $m$. For $m=1$ both sides are $\frac12$. Then the step adds $(m+1)2^{-m-1}$ to get $2-(m+2)2^{-m}+(m+1)2^{-m-1}=2-2^{-m-1}(2m+4-m-1)=2-(m+3)2^{-m-1}$, which is the formula for $m+1$. With $m=N-1$ the mean is $C_N=2-(N+1)2^{1-N}+N\,2^{1-N}=2-2^{1-N}$. (b) $C_N=c\sum_{k=1}^Nk(N+1-k)=c\bigl[(N+1)\tfrac{N(N+1)}2-\tfrac{N(N+1)(2N+1)}6\bigr]=c\,\tfrac{N(N+1)}6\bigl[3(N+1)-(2N+1)\bigr]=\tfrac{2}{N(N+1)}\cdot\tfrac{N(N+1)(N+2)}6=\tfrac{N+2}3$. $\blacksquare$
+*Proof.* (a) First, $\sum_{k=1}^{m}k2^{-k}=2-(m+2)2^{-m}$ holds by induction on $m$. For $m=1$ both sides are $\frac12$. Then the step adds $(m+1)2^{-m-1}$ to get $2-(m+2)2^{-m}+(m+1)2^{-m-1}=2-2^{-m-1}(2m+4-m-1)=2-(m+3)2^{-m-1}$, which is the formula for $m+1$. With $m=N-1$ the mean is $C_N=2-(N+1)2^{1-N}+N\,2^{1-N}=2-2^{1-N}$. (b) $C_N=c\sum_{k=1}^Nk(N+1-k)=c\bigl[(N+1)\tfrac{N(N+1)}2-\tfrac{N(N+1)(2N+1)}6\bigr]=c\,\tfrac{N(N+1)}6\bigl[3(N+1)-(2N+1)\bigr]=\tfrac{2}{N(N+1)}\cdot\tfrac{N(N+1)(N+2)}6=\tfrac{N+2}3$. $\blacksquare$
 
 **Theorem C6.6.1.12 (Zipf's law).** For $p_k=c/k$ with $c=1/H_N$, the mean is $C_N=N/H_N$. Since $H_N=\ln N+\gamma+O(1/N)$, the mean is $\dfrac N{\ln N+\gamma}\bigl(1+O(1/(N\ln N))\bigr)$, which is $\dfrac N{\ln N}(1+o(1))$.
 
@@ -69,11 +69,11 @@ Node: 6.1-(8) · Lean: `harmonic`, `log_add_one_le_harmonic`, `harmonic_le_one_a
 
 *Proof.* $C_N=\sum_{k=1}^Nk\cdot\frac{c}{k}=cN=N/H_N$. The expansion of $H_N$ is the standard one (P5). Dividing by it, $N/(\ln N+\gamma+O(1/N))=N/(\ln N+\gamma)\cdot(1+O(1/(N\ln N)))$. $\blacksquare$
 
-**Definition C6.6.1.13 (the $a$-$b$ law and the exponent $\theta$).** A distribution obeys the $a$-$b$ law, with $0<b<a<1$, if the first $bN$ records have the probability $a$ together. The case $a=0.8$, $b=0.2$ is the 80-20 rule. Put $\theta=\ln a/\ln b$ and $c=1/N^\theta$. The distribution $p_k=c\,(k^\theta-(k-1)^\theta)$ for $1\le k\le N$ has $p_1+\cdots+p_n=(n/N)^\theta$ for every $n$, so it obeys the law exactly at every $n=bN$ that is an integer. The sum $a+b$ need not be $1$.
+**Definition C6.6.1.13 (the $a$-$b$ law and the exponent $\theta$).** Let $P_n=p_1+\cdots+p_n$. A distribution obeys the $a$-$b$ law, with $0<b<a<1$, if $P_{bn}=a\,P_n$ for every $n$ with $bn$ an integer. So the most active fraction $b$ of the file gets the fraction $a$ of the accesses, and the same holds again inside every leading part of the file. The case $a=0.8$, $b=0.2$ is the 80-20 rule. Put $\theta=\ln a/\ln b$ and $c=1/N^\theta$. The distribution $p_k=c\,(k^\theta-(k-1)^\theta)$ for $1\le k\le N$ has $P_n=(n/N)^\theta$ for every $n$, so it obeys the law exactly at every $n$ with $bn$ an integer. The sum $a+b$ need not be $1$.
 
 Node: 6.1-(10) · Lean: not yet stated
 
-*Explanation.* The partial sum $P_n=(n/N)^\theta$ at $n=bN$ equals $b^\theta=a$. For $a=0.8$ and $b=0.2$ the exponent is $\theta=\ln0.8/\ln0.2=0.13865$ (to five decimals). The probabilities are then positive and fall with $k$, because $x\mapsto x^\theta$ is concave for $0<\theta<1$.
+*Explanation.* The ratio $P_{bn}/P_n=(bn/N)^\theta/(n/N)^\theta$ equals $b^\theta=a$ for every $n$. For $a=0.8$ and $b=0.2$ the exponent is $\theta=\ln0.8/\ln0.2=0.13865$ (to five decimals). The probabilities are then positive and fall with $k$, because $x\mapsto x^\theta$ is concave for $0<\theta<1$.
 
 *Example.* For the 80-20 rule with $N=10$ the probabilities (to four decimals) are $0.7267,\ 0.0733,\ 0.0463,\ 0.0344,\ 0.0277,\ 0.0233,\ 0.0201,\ 0.0178,\ 0.0160,\ 0.0145$. The first two sum to $0.8$ as the rule says. For the 90-30 rule, $\theta=\ln0.9/\ln0.3=0.08751$, and $0.3^{\theta}=0.9$.
 
@@ -93,7 +93,7 @@ Node: 6.1-(13) · Lean: not yet stated
 
 *Explanation.* The distribution is the "simple" form of the $a$-$b$ law: its probabilities are a plain power. For $\theta=1$ it is uniform and for $\theta=0$ it is Zipf's law. The error term $O(N^{1-\theta})$ is of nearly the same order as the main term when $\theta$ is small, and the table shows how slowly the ratio $C_N/N$ settles: it is $0.238$ at $N=100$ and $0.188$ at $N=1000$, against the limit $0.122$.
 
-*Example.* For $\theta=\frac12$ and $N=4$: $H_4^{(1/2)}=1+0.70711+0.57735+0.5=2.78446$ and $H_4^{(-1/2)}=1+1.41421+1.73205+2=6.14626$, so $C_4=2.2074$. For $N=10$ and $\theta=0.13865$ the mean is $3.700$, and the first two probabilities add up to $0.4632$.
+*Example.* For $\theta=\frac12$ and $N=4$: $H_4^{(1/2)}=1+0.70711+0.57735+0.5=2.78446$ and $H_4^{(-1/2)}=1+1.41421+1.73205+2=6.14626$, so $C_4=2.2073$. For $N=10$ and $\theta=0.13865$ the mean is $3.700$, and the first two probabilities add up to $0.4632$.
 
 *Proof.* The first equality is $\sum k\cdot ck^{\theta-1}=c\sum k^\theta$. Now $k^\theta$ increases, so $\frac{N^{\theta+1}}{\theta+1}\le\sum_{k=1}^Nk^\theta\le\frac{(N+1)^{\theta+1}-1}{\theta+1}$, and by the mean value theorem $(N+1)^{\theta+1}-N^{\theta+1}\le(\theta+1)(N+1)^\theta$, so the sum is $\frac{N^{\theta+1}}{\theta+1}+O(N^\theta)$. Also $k^{\theta-1}$ decreases, so $\frac{(N+1)^\theta-1}\theta\le\sum_{k=1}^Nk^{\theta-1}\le1+\frac{N^\theta-1}\theta$, and the sum is $\frac{N^\theta}\theta+O(1)$. The ratio is $\dfrac{N^{\theta+1}/(\theta+1)\,(1+O(1/N))}{N^\theta/\theta\,(1+O(N^{-\theta}))}=\dfrac{\theta N}{\theta+1}\bigl(1+O(N^{-\theta})\bigr)$, which is the claim. $\blacksquare$
 
@@ -107,11 +107,11 @@ Node: 6.1-(15) · Lean: not yet stated
 
 *Proof.* Now $k^\theta$ decreases, so $\int_1^{N+1}x^\theta\,dx\le\sum_{k=1}^Nk^\theta\le1+\int_1^Nx^\theta\,dx$, and the sum is $\frac{N^{1+\theta}}{1+\theta}+O(1)$. The tail satisfies $\sum_{k>N}k^{\theta-1}\le\int_N^\infty x^{\theta-1}dx=\frac{N^\theta}{-\theta}$, so $H_N^{(1-\theta)}=\zeta(1-\theta)+O(N^\theta)$. Dividing, $C_N=\frac{N^{1+\theta}}{1+\theta}\cdot\frac{1+O(N^{-1-\theta})}{\zeta(1-\theta)\,(1+O(N^\theta))}=\frac{N^{1+\theta}}{(1+\theta)\zeta(1-\theta)}\bigl(1+O(N^\theta)\bigr)+O(1)$, and $N^{1+\theta}\cdot N^\theta=N^{1+2\theta}$. $\blacksquare$
 
-**Definition C6.6.1.17 (the distribution of Yule).** For $\theta<1$ with $\theta\ne0$, the distribution of Yule has $p_k=c\,\dfrac{(k-1)!}{(2-\theta)(3-\theta)\cdots(k-\theta)}$ for $1\le k\le N$, with $p_1=c$. The constant is $c=\dfrac{\theta}{(1-\theta)(r_N-1)}$, where $r_N=\dfrac{N!}{(1-\theta)(2-\theta)\cdots(N-\theta)}$. For $\theta=0$ it is Zipf's law and for $\theta=1$ it is the uniform distribution.
+**Definition C6.6.1.17 (the distribution of Yule).** For $\theta<2$ with $\theta\ne0$ and $\theta\ne1$, the distribution of Yule has $p_k=c\,\dfrac{(k-1)!}{(2-\theta)(3-\theta)\cdots(k-\theta)}$ for $1\le k\le N$, with $p_1=c$. The constant is $c=\dfrac{\theta}{(1-\theta)(r_N-1)}$, where $r_N=\dfrac{N!}{(1-\theta)(2-\theta)\cdots(N-\theta)}$. For $\theta=0$ it is Zipf's law and for $\theta=1$ it is the uniform distribution.
 
 Node: 6.1-(16) · Lean: not yet stated
 
-*Explanation.* Let $r_k=k!/((1-\theta)\cdots(k-\theta))$ with $r_0=1$. Then $p_k=c(1-\theta)\,r_k/k$. A step gives $r_{k-1}-r_k=-\theta\,r_k/k$, so $\sum_{k=1}^Nr_k/k=(r_N-1)/\theta$ and the sum of the $p_k$ is $c(1-\theta)(r_N-1)/\theta=1$, which gives $c$. The distribution has $p_k\approx k^{\theta-1}$ for large $k$, so it has the shape of the previous theorem's power law.
+*Explanation.* Let $r_k=k!/((1-\theta)\cdots(k-\theta))$ with $r_0=1$. Then $p_k=c(1-\theta)\,r_k/k$. A step gives $r_{k-1}-r_k=-\theta\,r_k/k$, so $\sum_{k=1}^Nr_k/k=(r_N-1)/\theta$ and the sum of the $p_k$ is $c(1-\theta)(r_N-1)/\theta=1$, which gives $c$. For large $k$ the probability $p_k$ is roughly proportional to $k^{\theta-1}$, so it has the shape of the previous theorem's power law.
 
 *Example.* For $\theta=-1$: $p_k=c\cdot\frac{2}{k(k+1)}$ and $r_N=\frac1{N+1}$, so $c=\frac{N+1}{2N}$. For $N=4$ the probabilities are $\frac58,\frac5{24},\frac5{48},\frac1{16}$, with sum $\frac{30+10+5+3}{48}=1$, and the mean is $\frac58+\frac5{12}+\frac5{16}+\frac14=\frac{77}{48}$. For $\theta=0$ the factor is $(k-1)!/k!=1/k$, so $p_k=c/k$ with $c=1/H_N$, and for $N=4$ the probabilities are $\frac{12}{25},\frac6{25},\frac4{25},\frac3{25}$.
 
@@ -121,7 +121,7 @@ Node: 6.1-(16) · Lean: not yet stated
 
 This part has no algorithm. The distributions of the part are inputs to the analysis of Algorithm 6.1Q and of the move-to-front rule in the next part.
 
-The table gives the mean $C_N$ of a successful search at the best order for six distributions. Values are rounded to three decimals. The fractions are exact.
+The table gives the mean $C_N$ of a successful search at the best order for eight distributions. Values are rounded to three decimals. The fractions are exact.
 
 | $N$ | uniform | geometric | wedge |
 |---|---|---|---|

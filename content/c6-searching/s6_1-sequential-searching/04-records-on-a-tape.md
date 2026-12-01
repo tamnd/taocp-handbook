@@ -9,13 +9,13 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Records of different lengths on a tape
 
 ### Overview
 
-The last topic of Section 6.1 is a table on tape, where the time to pass a record depends on its length. The number of comparisons is then not the only cost. The section defines the mean search time as a sum of the probabilities times the lengths read, shows by an example that the most likely record should not always come first, and states Theorem S: the order is best if and only if the ratios $p_i/L_i$ fall. This part proves the theorem by a decomposition into pairs, gives a lemma that breaks ties by a perturbation, and ends with a table of the exercises of the whole section.
+The last topic of Section 6.1 is a table on tape, where the time to pass a record depends on its length. The number of comparisons is then not the only cost. The section defines the mean search time as a sum of the probabilities times the lengths read, shows by an example that the most likely record should not always come first, and states Theorem C6.6.1.24: the order is best if and only if the ratios $p_i/L_i$ fall. This part proves the theorem by a decomposition into pairs, gives a lemma that breaks ties by a perturbation, and ends with a table of the exercises of the whole section.
 
 ### The ideas
 
@@ -46,7 +46,7 @@ Node: 6.1-ex-two-programs · Lean: not yet stated
 
 *Explanation.* This is the smallest case where the rule "likely first" fails. The record $A$ has a probability three halves that of $B$ and a length six times as large. Putting $A$ first adds $L_A=6$ to the time of every search for $B$, a cost of $6\cdot\frac25=2.4$. Putting $B$ first adds $L_B=1$ to every search for $A$, a cost of $\frac35=0.6$.
 
-**Theorem S (the best order on a tape).** An order $a_1\ldots a_N$ minimises $T$ if and only if
+**Theorem C6.6.1.24 (the best order on a tape, TAOCP Theorem 6.1S).** An order $a_1\ldots a_N$ minimises $T$ if and only if
 $$\frac{p_{a_1}}{L_{a_1}}\ge\frac{p_{a_2}}{L_{a_2}}\ge\cdots\ge\frac{p_{a_N}}{L_{a_N}}.$$
 
 Node: 6.1-(20) · Lean: not yet stated
@@ -59,19 +59,19 @@ Node: 6.1-(20) · Lean: not yet stated
 
 Suppose the ratios fall along $a$. Then in every pair, the earlier record has the ratio at least that of the later one, so every pair term is $m(x,y)$ and $T(a)=T_0$. Since $T_0$ is a lower bound for all orders, $a$ is a minimum. Conversely suppose $a$ is a minimum. An order with the falling ratios exists (sort), and it has cost $T_0$. So $T(a)=T_0$. Each pair term is at least $m(x,y)$ and the sum of the excesses is zero, so each pair term equals $m(x,y)$. For two records $a_k$ and $a_l$ with $k<l$ this says $L_{a_k}p_{a_l}\le L_{a_l}p_{a_k}$, that is $p_{a_k}/L_{a_k}\ge p_{a_l}/L_{a_l}$. This holds for all pairs, so the ratios fall along $a$. $\blacksquare$
 
-**Lemma C6.6.1.24 (a generic perturbation of the probabilities).** Let $p$ be a probability vector and $\eta>0$. There is a vector $p'$ with $\sum p'_i=1$ and $|p'_i-p_i|<\eta$ for all $i$ such that the $N!$ costs $T(a)$ computed with $p'$ are pairwise different.
+**Lemma C6.6.1.25 (a generic perturbation of the probabilities).** Let $p$ be a probability vector and $\eta>0$. There is a vector $p'$ with $\sum p'_i=1$ and $|p'_i-p_i|<\eta$ for all $i$ such that the $N!$ costs $T(a)$ computed with $p'$ are pairwise different.
 
 Node: 6.1-(21) · Lean: not yet stated
 
-*Explanation.* This is a tie-breaking device. For a vector $p'$ as in the lemma, the best order is unique. The proof below needs no choice of the form of the perturbation. The proof of Theorem S above does not need the lemma.
+*Explanation.* This is a tie-breaking device. For a vector $p'$ as in the lemma, the best order is unique. The proof below needs no choice of the form of the perturbation. An explicit choice is $p_i(\epsilon)=p_i+\epsilon^i-(\epsilon+\epsilon^2+\cdots+\epsilon^N)/N$ for a small $\epsilon>0$, Eq. 6.1-(21). It gives a second proof of the converse half of Theorem C6.6.1.24: for the perturbed vector no two ratios are equal, so only one order has falling ratios, and it is the unique optimum; as $\epsilon\to0$ that order stays optimal by continuity. The proof of Theorem C6.6.1.24 above does not need the lemma.
 
 *Example.* Take $N=2$, $L=(1,1)$ and $p=(\frac12,\frac12)$. Both orders cost $\frac32$, so there is a tie. The vector $p'=(0.51,0.49)$ has the costs $0.51+0.98=1.49$ and $0.49+1.02=1.51$, which differ. For $N=3$ with $L=(1,1,1)$ and $p=(\frac13,\frac13,\frac13)$ all six costs are $2$. The vector $p'=(0.35,0.33,0.32)$ gives the six costs $1.97,1.98,1.99,2.01,2.02,2.03$, all different.
 
-*Proof.* Let $a\ne b$ be two orders. Put $X_i(a)=$ the sum of the lengths of the records up to and including $i$ on the tape $a$, and $d=X(a)-X(b)$. We claim $d\ne0$. Take the first position $k$ where $a_k\ne b_k$ and let $r=a_k$. In $b$ the record $r$ comes after position $k$, behind the record $b_k$, and the records before position $k$ are the same. So $X_r(b)\ge X_r(a)+L_{b_k}>X_r(a)$. Now $T(a)-T(b)=p'\cdot d$ for a vector $p'$ of the plane $\Pi=\{q:\sum q_i=1\}$. The function $q\mapsto q\cdot d$ is constant on $\Pi$ if and only if $d$ is a multiple $c\mathbf 1$ of the all-ones vector. If $d=c\mathbf 1$ then $c\ne0$ and $q\cdot d=c\ne0$ on $\Pi$, so the set $E_{a,b}=\{q\in\Pi:q\cdot d=0\}$ is empty. Otherwise $E_{a,b}$ is a proper affine subspace of $\Pi$, a closed set with no interior. There are finitely many pairs $a,b$. A finite union of closed sets with no interior contains no ball of $\Pi$. So the ball of radius $\eta$ around $p$ in $\Pi$ has a point $p'$ outside all the sets $E_{a,b}$. For this point all the costs differ. $\blacksquare$
+*Proof.* Let $a\ne b$ be two orders. Put $X_i(a)=$ the sum of the lengths of the records up to and including $i$ on the tape $a$, and $d=X(a)-X(b)$. First, $d\ne0$. To see this, take the first position $k$ where $a_k\ne b_k$ and let $r=a_k$. In $b$ the record $r$ comes after position $k$, behind the record $b_k$, and the records before position $k$ are the same. So $X_r(b)\ge X_r(a)+L_{b_k}>X_r(a)$. Now $T(a)-T(b)=p'\cdot d$ for a vector $p'$ of the plane $\Pi=\{q:\sum q_i=1\}$. The function $q\mapsto q\cdot d$ is constant on $\Pi$ if and only if $d$ is a multiple $c\mathbf 1$ of the all-ones vector. If $d=c\mathbf 1$ then $c\ne0$ and $q\cdot d=c\ne0$ on $\Pi$, so the set $E_{a,b}=\{q\in\Pi:q\cdot d=0\}$ is empty. Otherwise $E_{a,b}$ is a proper affine subspace of $\Pi$, a closed set with no interior. There are finitely many pairs $a,b$. A finite union of closed sets with no interior contains no ball of $\Pi$. So the ball of radius $\eta$ around $p$ in $\Pi$ has a point $p'$ outside all the sets $E_{a,b}$. For this point all the costs differ. $\blacksquare$
 
 ### Algorithms and programs
 
-**Algorithm C6.6.1.25 (the order of a tape).** Input: the probabilities $p_i$ and the lengths $L_i>0$ of $N$ records. Output: the order of the records on the tape with the least cost.
+**Algorithm C6.6.1.26 (the order of a tape).** Input: the probabilities $p_i$ and the lengths $L_i>0$ of $N$ records. Output: the order of the records on the tape with the least cost.
 
 Node: 6.1-alg-tape-order · Lean: not yet stated
 
@@ -94,7 +94,7 @@ function tape_order(p, L):
 | $Y$ | $\frac3{10}$ | 2 | $\frac3{20}$ | 3 | $\frac9{10}$ |
 | $X$ | $\frac12$ | 5 | $\frac1{10}$ | 8 | $4$ |
 
-*Correctness.* After the sort the ratios fall along the output, so by Theorem S the output is a minimum. The sort stops and the ratios are well defined because $L_i>0$.
+*Correctness.* After the sort the ratios fall along the output, so by Theorem C6.6.1.24 the output is a minimum. The sort stops and the ratios are well defined because $L_i>0$.
 
 *Cost.* $N$ divisions and a sort of $N$ numbers, so $O(N\log N)$ comparisons. The value of the cost $T$ of the result takes $N$ additions and products with the prefix sums.
 
@@ -133,8 +133,8 @@ The groups of the earlier parts are: 6.1-1 to 6.1-6 in the first file, 6.1-7 to 
 
 ### Lean
 
-Mathlib has the rearrangement inequality, `Monovary.sum_smul_comp_perm_le_sum_smul` and `Antivary.sum_smul_le_sum_smul_comp_perm`, but Theorem S has weights that are partial sums of the lengths, so it is not a direct instance of them. Theorem S is not stated in Lean yet.
+Mathlib has the rearrangement inequality, `Monovary.sum_smul_comp_perm_le_sum_smul` and `Antivary.sum_smul_le_sum_smul_comp_perm`, but Theorem C6.6.1.24 has weights that are partial sums of the lengths, so it is not a direct instance of them. Theorem C6.6.1.24 is not stated in Lean yet.
 
 ### Notes and history
 
-The exchange argument of Theorem S is the same as the one for the order of jobs on one machine, and it applies to every cost that adds a term for each pair. The decomposition into pairs proves both directions of the theorem at once. The remark that the record most likely to be wanted does not always come first is the reason why the section ends with this topic: for a file where the cost of passing a record varies, the count of comparisons is not the right measure.
+The exchange argument of Theorem C6.6.1.24 is the same as the one for the order of jobs on one machine, and it applies to every cost that adds a term for each pair. The decomposition into pairs proves both directions of the theorem at once. The theorem is due to W. E. Smith (1956), who proved it for the order of jobs on one machine, where each job has a weight and a processing time.
