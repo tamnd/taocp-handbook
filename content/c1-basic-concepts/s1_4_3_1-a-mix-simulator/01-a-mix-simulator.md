@@ -17,7 +17,7 @@ reviewed_by: []
 
 A simulator of a computer is a program that holds the state of that computer in its own data and changes the state by the rules of the computer. The book's simulator of MIX is written in MIX, and its input is a MIX program in memory. It keeps the registers in a row of cells, it keeps the sign of each register apart from the magnitude, so that it does not depend on a machine that has no negative zero, and it counts the time of the simulated machine in a clock cell. A central control, entered after each instruction, unpacks the instruction and jumps through a table of $64$ words to the routine of its operation. The table also gives the time of the operation. Three subroutines serve the routines: one reads a memory cell after it checks the address, one checks a field specification, and one gets the field of a memory cell that the operation needs.
 
-This chapter reads the section in the way that the previous chapter reads Section 1.4.3. It states the plan of the book's program, and it adds a smaller simulator of the same plan that this chapter writes in full. The smaller program has no sign split and no clock, and it keeps one index register, but it has the central control, the table of routines and the groups of jumps. It runs on a real input, and the chapter shows its trace, proves its parts and counts its time for each simulated instruction.
+This chapter reads the section in the way that the previous chapter reads Section 1.4.3. It states the plan of the book's program, and it adds a smaller simulator of the same plan, of which this chapter shows the control, the table and two routines. The smaller program has no sign split and no clock, and it keeps one index register, but it has the central control, the table of routines and the groups of jumps. It runs on a real input, and the chapter shows its trace, proves its parts and counts its time for each simulated instruction.
 
 ### The ideas
 
@@ -77,7 +77,7 @@ CYCLE LDA  SM,6        the instruction at the simulated counter
       JMP  OPTAB,3     jump through the table
 ```
 
-The table OPTAB has $57$ words, each a jump. The words for the codes $1, 2, 5, 8, 9, 24, 25, 39, 40, 41, 48, 49$ and $56$ go to the routines ADD, SUB, HALT, LDA, LD1, STA, ST1, JMPG, JA, J1, EA, E1 and CMPA. All the other words go to BAD, which is a HLT. The routine for ADD, as an example of a short one, is these four lines.
+The table OPTAB has $64$ words, one for each operation code $0$ to $63$, each a jump. The words for the codes $1, 2, 5, 8, 9, 24, 25, 39, 40, 41, 48, 49$ and $56$ go to the routines ADD, SUB, HALT, LDA, LD1, STA, ST1, JMPG, JA, J1, EA, E1 and CMPA. All the other words go to BAD, which is a HLT. The routine for ADD, as an example of a short one, is these four lines.
 
 ```text
 ADD   LDA  AREG
@@ -121,7 +121,7 @@ CS    ST3  CIND
 | 12 | STA 63 | $\mathrm{M}[63] \leftarrow 99$ |
 | 13 | HLT | stop |
 
-*A run.* The simulated program runs the locations $0$ to $2$ once, the locations $3$ to $7$ five times, and the locations $8$, $9$, $10$ and $13$ once, which is $3 + 25 + 4 = 32$ simulated instructions. The program run directly in the host takes $50$ u. The run in the simulator takes $738$ u. At the end the cell $60$ of the simulated memory holds $14$ and the cell $63$ holds $0$, and the whole simulated memory is equal to that of the direct run, cell by cell. The table has the first rounds of the simulation. The column Time is the host time that the pass of CYCLE took, and the last column is the host clock at the end of the pass.
+*A run.* The simulated program runs the locations $0$ to $2$ once, the locations $3$ to $7$ five times, and the locations $8$, $9$, $10$ and $13$ once, which is $3 + 25 + 4 = 32$ simulated instructions. The program run directly in the host takes $50$ u. The run in the simulator takes $738$ u. At the end the cell $60$ of the simulated memory holds $14$ and the cell $63$ holds $0$, and the whole simulated memory is equal to that of the direct run, cell by cell. The table has the first ten passes and the last four. The column Time is the host time that the pass of CYCLE took, and the last column is the host clock at the end of the pass.
 
 | Pass | Simulated instruction | Time | rA after | rI1 after | Clock |
 |---|---|---|---|---|---|
@@ -135,10 +135,10 @@ CS    ST3  CIND
 | 8 | J1NN 3 | 23 | 5 | 3 | 184 |
 | 9 | LDA 60 | 21 | 5 | 3 | 205 |
 | 10 | ADD 50,1 | 26 | 6 | 3 | 231 |
-| 28 | LDA 60 | 21 | 14 | $-1$ | 668 |
-| 29 | CMPA 62 | 27 | 14 | $-1$ | 695 |
-| 30 | JG 13 | 26 | 14 | $-1$ | 721 |
-| 31 | HLT | 17 | 14 | $-1$ | 738 |
+| 29 | LDA 60 | 21 | 14 | $-1$ | 668 |
+| 30 | CMPA 62 | 27 | 14 | $-1$ | 695 |
+| 31 | JG 13 | 26 | 14 | $-1$ | 721 |
+| 32 | HLT | 17 | 14 | $-1$ | 738 |
 
 *Correctness.* The claim is that after $k$ passes of CYCLE, the cells AREG, I1REG, CIND and the block at $1000$ hold the state of the simulated machine after $k$ instructions, and rI6 holds the simulated counter. For $k = 0$ the cells hold the starting state, which is the program and the data, and ENT6 $0$ at START sets the counter to zero. In a pass, the control reads the instruction at the counter, forms $M$ by the theorem of the effective address, and jumps to the routine of the code. The routines are the proof by cases. ADD and SUB take the words of AREG and of the cell $M$ and put the sum or the difference back in AREG, and since the host uses the same sign and magnitude as the simulated machine, the result is the simulated result when there is no overflow. LDA and STA copy the whole word. LD1 loads two bytes and the sign of the cell and stores them in I1REG, which is the content that a load of an index register gives. ST1 stores the word of I1REG in the cell. The routines of the code $48$ and $49$ add or load the number $M$ in AREG or in the word of I1REG, with the fields of the instruction as the choice. CMPA stores $-1$, $0$ or $1$ in CIND, according as AREG is less than, equal to or greater than the cell. The jumps follow the theorem of the groups of jumps. HLT stops. Each routine ends with a jump to CYCLE, and a jump sets rI6 to $M$ in place of the next location. So the claim holds for $k + 1$, and the simulation is faithful for the thirteen operations and for programs in which no sum overflows, no simulated address leaves the block, and no instruction uses a field other than $(0{:}5)$. $\square$
 
@@ -173,18 +173,18 @@ Node: 1.4.3.1-anal-progM · Lean: not yet stated
 
 ### The exercises
 
-The table has the exercises of Section 1.4.3.1. The book marks no exercise of this section as recommended in the text that C1 reads. The kind is the class of spec 06.3 that C1 proposes.
+The table has the exercises of Section 1.4.3.1. The markers are those of the book: ▶ marks a recommended exercise. The kind is the class of spec 06.3 that the solution in X1 gives.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 1.4.3.1-1 | 14 | | informal | not yet stated | X1, 1.4.3.1-1 |
 | 1.4.3.1-2 | 20 | | K6 | not yet stated | X1, 1.4.3.1-2 |
-| 1.4.3.1-3 | 22 | | K6 | not yet stated | X1, 1.4.3.1-3 |
+| 1.4.3.1-3 | 22 | ▶ | K6 | not yet stated | X1, 1.4.3.1-3 |
 | 1.4.3.1-4 | 14 | | K6 | not yet stated | X1, 1.4.3.1-4 |
-| 1.4.3.1-5 | 24 | | K6 | not yet stated | X1, 1.4.3.1-5 |
+| 1.4.3.1-5 | 24 | ▶ | K3 | not yet stated | X1, 1.4.3.1-5 |
 | 1.4.3.1-6 | 28 | | K6 | not yet stated | X1, 1.4.3.1-6 |
-| 1.4.3.1-7 | 32 | | K6 | not yet stated | X1, 1.4.3.1-7 |
-| 1.4.3.1-8 | 20 | | K3 | not yet stated | X1, 1.4.3.1-8 |
+| 1.4.3.1-7 | 32 | ▶ | K6 | not yet stated | X1, 1.4.3.1-7 |
+| 1.4.3.1-8 | 20 | | K2 | not yet stated | X1, 1.4.3.1-8 |
 
 Exercises 2 and 3 ask for the two operations that the book's program leaves out, the shifts and the block move. Each is one more routine behind one more table word, and the pattern of the routines above shows the form: decode with the control, change the state, jump to CYCLE. Exercise 5 asks for the time to simulate LDA and ENTA against the machine. For the reduced simulator of this chapter the answer is $21$ u for LDA with no index, against $2$ u on the machine, and $23$ u for ENTA, against $1$ u. Exercise 8 is a true or false question about the range of the simulated counter, and its proof needs the invariant of the correctness proof above: the counter changes only by INC6 and by the jump routines. Exercises 6 and 7 add the input and output operators, and they need the model of the devices that Section 1.4.4 develops.
 
