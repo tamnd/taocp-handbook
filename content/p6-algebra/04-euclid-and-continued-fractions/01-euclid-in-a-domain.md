@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Euclid's algorithm in a domain
 
@@ -76,7 +76,7 @@ For $F[x]$ the extended algorithm gives more than Bezout coefficients. The next 
 
 *Proof.* Let the rows of the algorithm be $(r_i, s_i, t_i)$ for $i = 0, 1, \dots, n$, with $r_0 = a$ and $r_1 = b$, and write $e_i = \deg r_i$. Then $e_0 \ge e_1 > e_2 > \cdots > e_n = \deg d$. If $b \mid a$ then $n = 1$ and the result is $s = 0$, $t = 1$. Otherwise $n \ge 2$. The claim is that $\deg s_i = e_1 - e_{i-1}$ and $\deg t_i = e_0 - e_{i-1}$ for $2 \le i \le n$. For $i = 2$ the row is $s_2 = 1$ and $t_2 = -q_1$, and $\deg q_1 = e_0 - e_1$. Let $2 \le i < n$ and assume the claim for $i$ and, when $i \ge 3$, for $i - 1$. The quotient $q_i$ has degree $e_{i-1} - e_i$. Then $\deg(q_i t_i) = (e_{i-1} - e_i) + (e_0 - e_{i-1}) = e_0 - e_i$. This is larger than $\deg t_{i-1} = e_0 - e_{i-2}$ for $i \ge 3$, and larger than $\deg t_1 = 0$ for $i = 2$, since $e_i < e_{i-2}$ and $e_2 < e_0$. So $\deg t_{i+1} = \deg(t_{i-1} - q_i t_i) = e_0 - e_i$. The same computation with $\deg s_i = e_1 - e_{i-1}$ gives $\deg(q_i s_i) = e_1 - e_i$, which is larger than $\deg s_{i-1}$ for $i \ge 3$, and $s_1 = 0$. So $\deg s_{i+1} = e_1 - e_i$. At the last row, $\deg s_n = e_1 - e_{n-1} < e_1 - e_n = \deg b - \deg d$ and $\deg t_n = e_0 - e_{n-1} < \deg a - \deg d$. Multiplying the row by the inverse of the leading coefficient of $r_n$ does not change the degrees. $\square$
 
-**Example P6.4.11 (the bound).** In the last example $\deg a = 5$, $\deg b = 4$, $\deg d = 1$. The bound says $\deg s < 3$ and $\deg t < 4$. The coefficients found have $\deg s = 2$ and $\deg t = 3$, in agreement with $\deg s_4 = e_1 - e_3 = 4 - 2$ and $\deg t_4 = e_0 - e_3 = 5 - 2$.
+**Example P6.4.11 (the bound).** In Example P6.4.9 $\deg a = 5$, $\deg b = 4$, $\deg d = 1$. The bound says $\deg s < 3$ and $\deg t < 4$. The coefficients found have $\deg s = 2$ and $\deg t = 3$, in agreement with $\deg s_4 = e_1 - e_3 = 4 - 2$ and $\deg t_4 = e_0 - e_3 = 5 - 2$.
 
 The binary method avoids division. It uses $\gcd(2a, b) = \gcd(a, b)$ for odd $b$, $\gcd(2a, 2b) = 2 \gcd(a, b)$ and $\gcd(a, b) = \gcd(a - b, b)$.
 
@@ -104,11 +104,11 @@ binary_gcd(a, b):
 
 **Example P6.4.13 (a run).** Take $(a, b) = (840, 546)$. Both are even, so $(a, b, k) = (420, 273, 1)$. Then $a$ is halved twice to $105$. The loop has $a = 105 < b = 273$, so $b = 168$, and halving three times gives $b = 21$. Then $a > b$, so $a = 84$, and halving twice gives $a = 21$. Now $a = b = 21$ and the result is $21 \cdot 2 = 42$. The two passes of the main loop agree with $\gcd(840, 546) = 42$.
 
-**Proposition P6.4.14 (cost of the binary gcd).** The main loop of the binary gcd does fewer than $\log_2(ab)$ passes, where $a$ and $b$ are the odd numbers at the start of the loop.
+**Proposition P6.4.14 (cost of the binary gcd).** The main loop of the binary gcd does at most $\log_2(ab)$ passes, where $a$ and $b$ are the odd numbers at the start of the loop.
 
-*Proof.* At a pass with $a > b$ the new $a$ is at most $(a - b)/2 < a/2$, and $b$ does not change. So the product $ab$ falls by a factor larger than $2$. The same holds for $b > a$. The product stays at least $1$. After $t$ passes it is below $ab / 2^t$ and at least $1$, so $2^t < ab$ and $t < \log_2(ab)$. $\square$
+*Proof.* At a pass with $a > b$ the new $a$ is at most $(a - b)/2 < a/2$, and $b$ does not change. So the product $ab$ falls by a factor larger than $2$. The same holds for $b > a$. The product stays at least $1$. After $t$ passes it is at most $ab / 2^t$ and at least $1$, so $2^t \le ab$ and $t \le \log_2(ab)$. $\square$
 
-**Example P6.4.15 (the count).** For the odd pair $(105, 273)$ of the last run the product is $28665$ and $\log_2 28665 \approx 14.8$, so at most $14$ passes can occur. The run used $2$. The product fell from $28665$ to $2205$ and then to $441$.
+**Example P6.4.15 (the count).** For the odd pair $(105, 273)$ of Example P6.4.13 the product is $28665$ and $\log_2 28665 \approx 14.8$, so at most $14$ passes can occur. The run used $2$. The product fell from $28665$ to $2205$ and then to $441$.
 
 ### Proof
 
@@ -128,7 +128,7 @@ binary_gcd(a, b):
 
 *Proof.* Write $e_i = \deg r_i$. The degrees of the remainders fall strictly. The remainder $r_2$ has degree at most $k - 1$, so there are at most $k$ nonzero remainders, and at most $k + 1$ divisions, counting the last one that leaves the remainder $0$. The division of $r_{i-1}$ by $r_i$ has a quotient with $e_{i-1} - e_i + 1$ coefficients. Each coefficient costs one multiplication for the quotient coefficient and $e_i$ multiplications to update the dividend. So the division costs at most $(e_{i-1} - e_i + 1)(e_i + 1)$ multiplications and one inversion, the inversion of the leading coefficient of $r_i$. For $i = 1$ this is $(m - k + 1)(k + 1) \le (m + 1)(k + 1)$. For $i \ge 2$ the factor $e_i + 1$ is at most $k$, and $\sum_{i=2}^{n} (e_{i-1} - e_i + 1) = (e_1 - e_n) + (n - 1) \le k + k$. So these divisions cost at most $2k^2 \le 2(m + 1)(k + 1)$ multiplications. The total is at most $3(m + 1)(k + 1)$. $\square$
 
-**Example P6.4.21 (cost of the run over $\mathbb{Z}/7$).** For $m = k = 4$ the bound is $3 \cdot 25 = 75$ multiplications and at most $5$ divisions. The run above used $3$ divisions. Their quotients have $1$, $2$ and $3$ coefficients and their divisors have degree $4$, $3$ and $1$, so at most $(1)(5) + (2)(4) + (3)(2) = 19$ multiplications.
+**Example P6.4.21 (cost of the run over $\mathbb{Z}/7$).** For $m = k = 4$ the bound is $3 \cdot 25 = 75$ multiplications and at most $5$ divisions. The run of Example P6.4.6 used $3$ divisions. Their quotients have $1$, $2$ and $3$ coefficients and their divisors have degree $4$, $3$ and $1$, so at most $(1)(5) + (2)(4) + (3)(2) = 19$ multiplications.
 
 ### Examples
 
@@ -146,7 +146,7 @@ binary_gcd(a, b):
 6. [M20] Show that Euclid's algorithm on $(F_{n+2}, F_{n+1})$ takes exactly $n$ divisions for $n \ge 1$. Find the largest $n$ for which some pair $a > b \ge 1$ with $a \le 100$ takes $n$ divisions, and name such a pair.
 7. [M22] The subtractive form of Euclid replaces the larger number by the difference, until the two numbers are equal. Show that it needs $a - 1$ subtractions on $(a, 1)$ and, in general, that the number of subtractions of the run on $(a, b)$ is the sum of the quotients of the division form minus $1$.
 8. [M25] Run the binary gcd on $(1176, 756)$. List the pairs $(a, b)$ after each pass of the main loop, and the final value of $k$.
-9. [M20] Find the inverse of $35$ modulo $99$ with the extended algorithm on a different order of the arguments, $(35, 99)$, and show that the result agrees modulo $99$ with the inverse $17$ of the example.
+9. [M20] Find the inverse of $35$ modulo $99$ with the extended algorithm on a different order of the arguments, $(35, 99)$, and show that the result agrees modulo $99$ with the inverse $17$ of Example P6.4.23.
 10. [M30] Let $a_1, \dots, a_k$ be integers, not all zero. Show that the gcd of all of them is $\gcd(a_1, \gcd(a_2, \dots))$, and that it is the smallest positive value of $s_1 a_1 + \cdots + s_k a_k$. Show how to find the $s_i$ with $k - 1$ runs of the extended algorithm.
 
 ### Lean

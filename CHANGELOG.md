@@ -32,6 +32,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C1: Section 1.4.3.2 has a new trace routine of its own design, with a jump table for the kinds of instruction, the target of each jump computed before it runs, JBUS and JRED traced as jumps, and a new run and timing table.
 - C1: Section 1.4.4 has new buffering programs of its own design: GETW with negative end words, and ASSIGN, RELEASE and a short service routine SERVE for the circle of buffers, with a new run table, times and proofs.
 
+### Fixed
+
+- P6: audit of Chapter 4: the binary gcd bound for a = b = 1, an intro count, a best approximation claim, decimals that hid the order of two convergents, a wrong table of values in a solution, three exercises that repeated worked examples, and references by position.
+
 ## v0.0.9 - 2026-12-01
 
 ### Added

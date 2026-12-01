@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Continued fractions
 
@@ -72,7 +72,7 @@ For (a), the formula $[a_0; \dots, a_k] = p_k/q_k$ holds for $k = 0$ and $k = 1$
 
 *Proof.* Substitute $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$. The product is $a_k (p_{k-1} q_{k-2} - p_{k-2} q_{k-1}) = a_k (-1)^{k-2}$ by part (b) of the theorem. Dividing by $q_k q_{k-2} > 0$ gives $p_k / q_k - p_{k-2}/q_{k-2} = (-1)^k a_k / (q_k q_{k-2})$, which is positive for even $k$ and negative for odd $k$. $\square$
 
-**Example P6.4.38 (the order).** The convergents of $7919/2310$ are $3$, $7/2 = 3.5$, $17/5 = 3.4$, $24/7 \approx 3.428571$, $1121/327 \approx 3.428135$, $2266/661 \approx 3.428139$ and $7919/2310 \approx 3.428139$. The even ones, at the positions $0, 2, 4, 6$, increase: $3 < 3.4 < 3.428135 < 3.428139$. The odd ones, at the positions $1, 3, 5$, decrease: $3.5 > 3.428571 > 3.428139$. Each odd convergent lies above $x$ and each even one lies below $x$ or equals it.
+**Example P6.4.38 (the order).** The convergents of $7919/2310$ are $3$, $7/2 = 3.5$, $17/5 = 3.4$, $24/7 \approx 3.4285714$, $1121/327 \approx 3.4281346$, $2266/661 \approx 3.4281392$ and $7919/2310 \approx 3.4281385$. The even ones, at the positions $0, 2, 4, 6$, increase: $3 < 3.4 < 3.4281346 < 3.4281385$. The odd ones, at the positions $1, 3, 5$, decrease: $3.5 > 3.4285714 > 3.4281392$. Each odd convergent lies above $x$ and each even one lies below $x$ or equals it.
 
 ### Proof
 
@@ -92,7 +92,7 @@ The theorems of this part use the complete quotients. For the expansion of $x$ p
 
 *Proof.* The determinant of the system $p = u p_k + v p_{k+1}$, $q = u q_k + v q_{k+1}$ is $\pm 1$ by the convergent theorem, so there are integers $u$ and $v$ that solve it. If $v = 0$, then $p = u p_k$ and $q = u q_k$ with $u \ge 1$, and $|q x - p| = u |q_k x - p_k| \ge |q_k x - p_k|$. If $u = 0$, then $q = v q_{k+1}$ with $q \ge 1$ forces $v \ge 1$ and $q \ge q_{k+1}$, which is false. Let $u, v$ both be nonzero. Then they have opposite signs. If $v < 0$, then $u q_k = q - v q_{k+1} > 0$, so $u > 0$. If $v > 0$, then $u q_k = q - v q_{k+1} < 0$, so $u < 0$. By the theorem on accuracy the numbers $A = q_k x - p_k$ and $B = q_{k+1} x - p_{k+1}$ do not have the same strict sign: $x - p_k/q_k$ has the sign $(-1)^k$ and $x - p_{k+1}/q_{k+1}$ has the sign $(-1)^{k+1}$, or is zero. Then $q x - p = uA + vB$, and the two terms $uA$ and $vB$ have the same weak sign. So $|q x - p| = |u||A| + |v||B| \ge |A|$, since $|u| \ge 1$. $\square$
 
-**Example P6.4.43 (best approximation).** Let $x = 7919/2310$, and take $k = 3$ with $q_3 = 7$ and $q_4 = 327$. For each $q$ with $7 \le q \le 326$, the least value of $|q x - p|$ over $p$ is $|7x - 24| = 7/2310 \approx 0.00303$, and it is reached only at $q = 7$. For example $q = 14$ gives $|14x - 48| = 14/2310 \approx 0.00606$, and $q = 21$ gives $21/2310 \approx 0.00909$. For $k = 1$ and $2 \le q \le 4$ the least value is $|2x - 7| \approx 0.1437$.
+**Example P6.4.43 (best approximation).** Let $x = 7919/2310$, and take $k = 3$ with $q_3 = 7$ and $q_4 = 327$. Over all integers $p$ and all $q$ with $7 \le q \le 326$, the least value of $|q x - p|$ is $|7x - 24| = 7/2310 \approx 0.00303$, and it is reached only at $q = 7$. For example $q = 14$ gives $|14x - 48| = 14/2310 \approx 0.00606$, and $q = 21$ gives $21/2310 \approx 0.00909$. For $k = 1$ and $2 \le q \le 4$ the least value is $|2x - 7| = 332/2310 \approx 0.1437$.
 
 **Theorem P6.4.44 (Legendre).** Let $x$ be real and let $p/q$ be a fraction with $q \ge 1$ and $|x - p/q| < 1/(2q^2)$. Then $p/q$, reduced to lowest terms, is a convergent of $x$.
 
@@ -120,12 +120,12 @@ The expansion is $\sqrt{23} = [4; 1, 3, 1, 8, 1, 3, 1, 8, \dots]$ with the perio
 
 ### Exercises
 
-1. [M15] Expand $589/157$ and $-29/12$ as continued fractions, and give the convergents of the first.
-2. [M15] Give both expansions of $17/5$ and of $7$. Evaluate $[2; 1, 1, 4]$ as a fraction.
+1. [M15] Expand $1234/567$ and $-29/12$ as continued fractions, and give the convergents of the first.
+2. [M15] Give both expansions of $19/7$ and of $7$. Evaluate $[2; 1, 1, 4]$ as a fraction.
 3. [M20] Find the fraction $p/q$ with $q \le 100$ that makes $|q x - p|$ smallest for $x = 11023/5000$. Give the convergent that you used and the reason.
 4. [M25] Expand $\sqrt{13}$ by the recurrence of this section, find its period, and find the smallest solution of $p^2 - 13 q^2 = 1$ in positive integers from the convergents.
 5. [M20] Show that $q_k \ge F_{k+1}$ for each continued fraction with positive integer partial quotients, and find the expansions for which equality holds for all $k$.
-6. [M25] Show that $[a_n; a_{n-1}, \dots, a_0] = p_n / p_{n-1}$ for $a_0 \ge 1$. Check it for $[3; 1, 3, 39]$, and show that if $a_0, \dots, a_n$ read the same in both directions, then $p_{n-1} = q_n$. Check this for $[2; 3, 1, 3, 2]$.
+6. [M25] Show that $[a_n; a_{n-1}, \dots, a_0] = p_n / p_{n-1}$ for $a_0 \ge 1$. Check it for $[2; 5, 1, 2, 33]$, and show that if $a_0, \dots, a_n$ read the same in both directions, then $p_{n-1} = q_n$. Check this for $[2; 3, 1, 3, 2]$.
 7. [M25] Let $x$ be irrational. Show that among two consecutive convergents at least one satisfies $|x - p/q| < 1/(2q^2)$.
 8. [M22] Let $a/b$ and $c/d$ be fractions with $bc - ad = 1$ and $b, d \ge 1$. Show that each fraction strictly between them has a denominator at least $b + d$, and that the mediant $(a + c)/(b + d)$ lies strictly between them.
 9. [M22] Show that $|x - p_k/q_k| > 1/(q_k (q_{k+1} + q_k))$ for each convergent with $k < n$ of the expansion of $x$. Check it for $x = 7919/2310$ and $k = 3$.
