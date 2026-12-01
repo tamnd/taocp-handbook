@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Continuants, continued fractions and the number of division steps
 
@@ -77,7 +77,7 @@ Node: 4.5.3-thm-euclid-cf · Lean: not yet stated
 
 *Explanation.* This is the link between the two topics. The step $(U,V)\to(V,U\bmod V)$ of Euclid's algorithm is the step $X_n=V_n/U_n\to X_{n+1}$ of the expansion, and the algorithm stops when the remainder is $0$, as does the expansion.
 
-*Example.* $8/29=\mathrm{cf}(3,1,1,1,2)$, so Euclid's algorithm on $u=29$, $v=8$ takes $5$ steps, with the quotients $3,1,1,1,2$: $29=3\cdot8+5$, $8=1\cdot5+3$, $5=1\cdot3+2$, $3=1\cdot2+1$, $2=2\cdot1+0$. The formula: $K_5(3,1,1,1,2)=29$ and $K_4(1,1,1,2)=8$, with $d=1$.
+*Example.* Euclid's algorithm on $u=78$, $v=30$ takes $4$ steps: $78=2\cdot30+18$, $30=1\cdot18+12$, $18=1\cdot12+6$, $12=2\cdot6+0$. The quotients are $2,1,1,2$ and $d=6$, so $30/78=\mathrm{cf}(2,1,1,2)=5/13$. The formula: $K_4(2,1,1,2)=13$ and $K_3(1,1,2)=5$, and indeed $78=13\cdot6$ and $30=5\cdot6$.
 
 *Proof.* If $X_n=V_n/U_n\ne0$ then $A_{n+1}=\lfloor1/X_n\rfloor=\lfloor U_n/V_n\rfloor$ and $X_{n+1}=U_n/V_n-A_{n+1}=(U_n\bmod V_n)/V_n$. With $U_{n+1}=V_n$ and $V_{n+1}=U_n\bmod V_n$ we keep $X_{n+1}=V_{n+1}/U_{n+1}$. These are the numbers of Euclid's algorithm, so the quotients agree and the stopping times agree. If the last remainder $V_{n-1}\ne0$ is divided with the quotient $A_n$ and the remainder $0$, then $U_{n-1}>V_{n-1}$ forces $A_n\ge2$ (here $X_{n-1}<1$). By Theorem C4.4.5.3.3(a), $v/u=K_{n-1}(A_2,\dots,A_n)/K_n(A_1,\dots,A_n)$. The two continuants are coprime by (c) of that theorem, so the fraction is in lowest terms, and then $u/d$ and $v/d$ are these two continuants. Euclid's algorithm ends for all integers, so the expansion of a rational number ends. For irrational $X$ no $X_n$ is $0$, since $X_n=0$ would give $X=\mathrm{cf}(A_1,\dots,A_n)$ rational. $\blacksquare$
 
@@ -108,7 +108,7 @@ Node: Corollary 4.5.3L · Lean: not yet stated
 
 *Example.* $N=100$: the bound is $\log_\varphi(1.382\cdot100)=10.24$, so at most $10$ steps. The pair $(144,89)$ has $v=89<100$ and needs exactly $10$ steps ($144=1\cdot89+55$ and so on down the Fibonacci numbers: the quotients are $1,1,1,1,1,1,1,1,1,2$), so the bound $10$ is reached. A search over all $v<100$ and $u<300$ gives the maximum $10$.
 
-*Proof.* Let $n\ge1$ be the number of steps. After the first step the pair is $(v,r)$ with $r=u\bmod v<v$, and it needs $n-1$ steps. By Theorem C4.4.5.3.6, $v\ge F_{n+1}$ (for $n=1$ this says $v\ge1$). Since $v<N$ we have $F_{n+1}\le N-1$. Now $F_m$ is the integer nearest to $\varphi^m/\sqrt5$, so $\varphi^{n+1}/\sqrt5<F_{n+1}+\tfrac12<N$. Hence $\varphi^n<(\sqrt5/\varphi)N=(3-\varphi)N$, because $\sqrt5/\varphi=3-\varphi$. Take $\log_\varphi$. For $n=0$ the bound holds since $(3-\varphi)N>1$. The numbers: $1/\ln\varphi=2.0780$ and $\log_\varphi(3-\varphi)=0.6723$. $\blacksquare$
+*Proof.* Let $n\ge1$ be the number of steps. After the first step the pair is $(v,r)$ with $r=u\bmod v<v$, and it needs $n-1$ steps. By Theorem C4.4.5.3.6, $v\ge F_{n+1}$ (for $n=1$ this says $v\ge1$). Since $v<N$ we have $F_{n+1}\le N-1$. Now $F_m$ is the integer nearest to $\varphi^m/\sqrt5$, so $\varphi^{n+1}/\sqrt5<F_{n+1}+\tfrac12<N$. Hence $\varphi^n<(\sqrt5/\varphi)N=(3-\varphi)N$, because $\sqrt5/\varphi=3-\varphi$. Take $\log_\varphi$. For $n=0$ the bound holds since $(3-\varphi)N>1$. The numbers: $1/\ln\varphi=2.0781$ and $\log_\varphi(3-\varphi)=0.6723$. $\blacksquare$
 
 **Lemma C4.4.5.3.8 (Floyd's model is wrong, TAOCP Eqs. 4.5.3-(18) to (21)).** Let $T(m,n)$ be the number of division steps with $T(m,0)=0$ and $T(m,n)=1+T(n,m\bmod n)$ for $n\ge1$, and let $T_n=\frac1n\sum_{0\le k<n}T(k,n)$. The model $T_n\approx1+\frac1n(T_0+\cdots+T_{n-1})$ gives the harmonic numbers $H_n$. The model overestimates, because $\frac1n\sum_{1\le k\le n}(n\bmod k)=(1-\pi^2/12)n+O(\log n)\approx0.1775\,n$ and not $n/4$.
 
@@ -116,7 +116,7 @@ Node: 4.5.3-(21) · Lean: not yet stated
 
 *Explanation.* Floyd's idea is that $n$ is a random residue modulo $k$ for every smaller $k$. The recurrence has a short solution, and the solution grows as $\ln n$, which is too fast. The mean value of $n\bmod k$ is lower than $k/2$, because many values of $k$ divide $n$ into only a few parts.
 
-*Example.* $T_5$: $T(0,5)=1$, $T(1,5)=2$, $T(2,5)=3$, $T(3,5)=4$, $T(4,5)=3$, so $T_5=13/5=2.6$. For $n=12$ the values $T(k,12)$ for $k=0,\dots,11$ are $1,2,2,2,2,4,2,5,3,3,3,3$, with sum $32$ and $T_{12}=8/3$. The model $S_n=H_n$ gives $H_{12}=3.10$. Also $\tau_{12}=3.5$ (the units $k=1,5,7,11$ have $T=2,4,5,3$).
+*Example.* For $n=12$ the values $T(k,12)$ for $k=0,\dots,11$ are $1,2,2,2,2,4,2,5,3,3,3,3$, with sum $32$ and $T_{12}=8/3$. The model $S_n=H_n$ gives $H_{12}=3.10$. Also $\tau_{12}=3.5$ (the units $k=1,5,7,11$ have $T=2,4,5,3$).
 
 *Proof.* The model reads $S_0=0$ and $S_n=1+\frac1n(S_0+\cdots+S_{n-1})$. Then $S_{n+1}=1+\frac1{n+1}(n(S_n-1)+S_n)=S_n+\frac1{n+1}$, so $S_n=H_n$. For the mean of the remainders write $n\bmod k=n-k\lfloor n/k\rfloor$, so $\sum_{k\le n}(n\bmod k)=n^2-\sum_{k\le n}k\lfloor n/k\rfloor$. Count the pairs $(k,q)$ with $kq\le n$ by $q$: $\sum_{k\le n}k\lfloor n/k\rfloor=\sum_{q\le n}\tfrac12\lfloor n/q\rfloor(\lfloor n/q\rfloor+1)$. Now $\lfloor n/q\rfloor^2=n^2/q^2+O(n/q)$ and $\sum_q\lfloor n/q\rfloor=O(n\log n)$, so the sum is $\tfrac12n^2\sum_q q^{-2}+O(n\log n)=\frac{\pi^2}{12}n^2+O(n\log n)$ (Section 1.2.7). Divide by $n$. $\blacksquare$
 
@@ -124,28 +124,28 @@ Node: 4.5.3-(21) · Lean: not yet stated
 
 Node: 4.5.3-(24) · Lean: not yet stated
 
-*Explanation.* The event $X_{n+1}\le x$ means that $1/X_n$ lies in one of the intervals $[k,k+x]$, that is $1/(k+x)\le X_n\le1/k$. The probability is the sum of $F_n(1/k)-F_n(1/(k+x))$ over $k\ge1$. The operator is linear, and it maps functions with a bounded derivative to such functions. The function $F(x)=\log_b(1+x)$ satisfies $F=SF$ for every base $b>1$ (Exercise 4.5.3-19), and $F(1)=1$ selects $b=2$. Gauss found this limit in 1799 and wrote in 1812 that he could not bound the error.
+*Explanation.* The event $X_{n+1}\le x$ means that $1/X_n$ lies in one of the intervals $[k,k+x]$, that is $1/(k+x)\le X_n\le1/k$. The probability is the sum of $F_n(1/k)-F_n(1/(k+x))$ over $k\ge1$. The operator is linear, and it maps functions with a bounded derivative to such functions. The function $F(x)=\log_b(1+x)$ satisfies $F=SF$ for every base $b>1$ (Exercise 4.5.3-19), and $F(1)=1$ selects $b=2$. Gauss began to study the problem in 1799, and in a letter to Laplace of 1812 he stated the limit $\lg(1+x)$ and wrote that he could not bound the error.
 
-*Example.* $F_0(\tfrac12)=0.5$. $F_1(x)=\sum_k(1/k-1/(k+x))=H_x$, the harmonic number of real argument, and $F_1(\tfrac12)=2-2\ln2=0.61371$. A numerical sum of the series $F_2(\tfrac12)=\sum_k(H_{1/k}-H_{1/(k+1/2)})$ gives $0.57656$, and the limit is $\lg\tfrac32=0.58496$. The errors are $+0.0287$, $-0.0084$. They alternate in sign and the ratio is about $-0.29$, which anticipates the constant $\lambda$ below.
+*Example.* Take $x=\tfrac13$. Then $F_0(\tfrac13)=0.33333$. Next $F_1(x)=\sum_k(1/k-1/(k+x))=H_x$, the harmonic number of real argument, and $F_1(\tfrac13)=H_{1/3}=3-\frac{\pi}{2\sqrt3}-\frac32\ln3=0.44518$. A numerical sum of the series $F_2(\tfrac13)=\sum_k(H_{1/k}-H_{1/(k+1/3)})$ gives $0.40650$, and the limit is $\lg\tfrac43=0.41504$. The errors are $+0.03014$ and $-0.00854$. They alternate in sign and their ratio is about $-0.283$, which anticipates the constant $\lambda$ below.
 
 *Proof.* By definition. The formula for $SG$ is the sum of the probabilities of the disjoint events "$\lfloor1/X_n\rfloor=k$ and the fractional part is at most $x$". $\blacksquare$
 
-**Theorem C4.4.5.3.10 (Gauss, Kuzmin, Lévy, Wirsing, TAOCP Theorem 4.5.3W).** $F_n(x)=\lg(1+x)+O(2^{-n})$ as $n\to\infty$. More exactly $|F_n(x)-\lg(1+x)|\le\tfrac25(\ln2)^2\,2^{-n}$ for $0\le x\le1$ and $n\ge0$.
+**Theorem C4.4.5.3.10 (Gauss, Kuzmin, Lévy, Wirsing, TAOCP Theorem 4.5.3W).** Let $0\le x\le1$, $n\ge0$ and $E_n(x)=(-1)^{n+1}\bigl(F_n(x)-\lg(1+x)\bigr)$. Then $$\tfrac5{16}\,5^{-n}\ln(1+x)\ln\tfrac2{1+x}\;\le\;E_n(x)\;\le\;\tfrac85\,2^{-n}\ln(1+x)\ln\tfrac2{1+x}.$$ So the error alternates in sign, and since $\ln(1+x)\ln\frac2{1+x}\le\frac14(\ln2)^2$, it satisfies $|F_n(x)-\lg(1+x)|\le\tfrac25(\ln2)^2\,2^{-n}$. In particular $F_n(x)=\lg(1+x)+O(2^{-n})$.
 
 Node: Theorem 4.5.3W · Lean: not yet stated
 
 *Explanation.* After a few steps the remainder $X_n$ of a random real number has almost exactly the density $1/((1+x)\ln2)$ on $[0,1]$. The error shrinks at least by the factor $2$ per step. Wirsing found the exact rate $\lambda=0.30366\,30028\,98732\ldots$: $F_n(x)=\lg(1+x)+(-\lambda)^n\Psi(x)+O((\lambda-0.031)^n)$ with an explicit function $\Psi$, and Babenko found the full expansion with eigenvalues $\lambda_j$ ($\lambda_2=-\lambda$, $\lambda_3\approx0.10088$, $\lambda_4\approx-0.03550$). These stronger results are quoted, not proved, here.
 
-*Example.* The bound for $n=1,2,3$: $0.0960$, $0.0480$, $0.0240$. The observed errors at $x=\tfrac12$ are $0.0287$ and $0.0084$ for $n=1,2$, within the bounds.
+*Example.* The uniform bound $\tfrac25(\ln2)^2\,2^{-n}$ for $n=1,2,3$ is $0.0961$, $0.0480$, $0.0240$. At $x=\tfrac13$ the factor $\ln\tfrac43\ln\tfrac32$ is $0.11664$. For $n=1$ the theorem puts $F_1(\tfrac13)-\lg\tfrac43$ between $0.0073$ and $0.0933$, and the value is $+0.03014$. For $n=2$ it puts $F_2(\tfrac13)-\lg\tfrac43$ between $-0.0467$ and $-0.0015$, and the value is $-0.00854$.
 
 *Proof.* Step 1 (derivatives). If $G$ has a bounded derivative, then $(SG)'(x)=\sum_k(k+x)^{-2}G'(1/(k+x))$ (differentiate term by term; the series of derivatives converges uniformly). Put $g(x)=(1+x)G'(x)$ and $h(x)=(1+x)(SG)'(x)$. A direct computation gives $h=Tg$ with $Tg(x)=\sum_{k\ge1}\bigl(\frac k{k+1+x}-\frac{k-1}{k+x}\bigr)g\bigl(\frac1{k+x}\bigr)$. Differentiating once more gives $(Tg)'=-U(g')$, where $U\phi(x)=\sum_{k\ge1}\Bigl[\frac k{(k+1+x)^2}\int_{1/(k+1+x)}^{1/(k+x)}\phi(t)\,dt+\frac{1+x}{(k+x)^3(k+1+x)}\phi\bigl(\frac1{k+x}\bigr)\Bigr]$. Every term of $U\phi$ is nonnegative when $\phi\ge0$, so $U$ is a positive operator: $\phi_1\le\phi_2$ implies $U\phi_1\le U\phi_2$.
 
-Step 2 (the error function). Write $F_n(x)=\lg(1+x)+R_n(\lg(1+x))$ and $f_n(x)=(1+x)F_n'(x)$. The term $\lg(1+x)$ is a fixed point of $S$, so it drops out in the derivatives. We get $f_{n+1}=Tf_n$, $f_n'=(-1)^nU^nf_0'$, and $f_n'(x)=R_n''(\lg(1+x))/((\ln2)^2(1+x))$. Since $f_0=1+x$ and $f_0'=1$, this gives $(-1)^nR_n''(\lg(1+x))=(1+x)(\ln2)^2U^n\chi(x)$ with $\chi(x)=1$.
+Step 2 (the error function). Write $F_n(x)=\lg(1+x)+R_n(\lg(1+x))$ and $f_n(x)=(1+x)F_n'(x)$. The term $\lg(1+x)$ is a fixed point of $S$, so it drops out in the derivatives. This gives $f_{n+1}=Tf_n$, $f_n'=(-1)^nU^nf_0'$, and $f_n'(x)=R_n''(\lg(1+x))/((\ln2)^2(1+x))$. Since $f_0=1+x$ and $f_0'=1$, it follows that $(-1)^nR_n''(\lg(1+x))=(1+x)(\ln2)^2U^n\chi(x)$ with $\chi(x)=1$.
 
 Step 3 (a function that $U$ can handle). If $Tg(x)=1/(1+x)$ then $g(x)=1+x-1/(1+x)$, and for $\phi=g'=1+1/(1+x)^2$ one finds $U\phi(x)=-(Tg)'(x)=1/(1+x)^2$. On $[0,1]$ the ratio $\phi/U\phi=(1+x)^2+1$ lies between $2$ and $5$, so $\tfrac15\phi\le U\phi\le\tfrac12\phi$. By positivity, induction gives $5^{-n}\phi\le U^n\phi\le2^{-n}\phi$. Also $\tfrac54\chi\le\phi\le2\chi$ on $[0,1]$, so $U^n\chi\le\tfrac45U^n\phi\le\tfrac85 2^{-n}\chi$ and $U^n\chi\ge\tfrac12U^n\phi\ge\tfrac58 5^{-n}\chi$. With $1\le1+x\le2$ we get
 $$\tfrac58(\ln2)^2\,5^{-n}\le(-1)^nR_n''(t)\le\tfrac{16}5(\ln2)^2\,2^{-n},\qquad0\le t\le1.$$
 
-Step 4 (from $R_n''$ to $R_n$). Since $F_n(0)=0$ and $F_n(1)=1$, we have $R_n(0)=R_n(1)=0$. The interpolation formula for a function with these two zeros gives $R_n(t)=-\tfrac12t(1-t)R_n''(\xi)$ for some $\xi\in[0,1]$. Hence $|R_n(t)|\le\tfrac18\cdot\tfrac{16}5(\ln2)^22^{-n}=\tfrac25(\ln2)^22^{-n}$. $\blacksquare$
+Step 4 (from $R_n''$ to $R_n$). Since $F_n(0)=0$ and $F_n(1)=1$, the function $R_n$ has $R_n(0)=R_n(1)=0$. The interpolation formula for a function with these two zeros gives $R_n(t)=-\tfrac12t(1-t)R_n''(\xi)$ for some $\xi\in[0,1]$ that depends on $t$. So $(-1)^{n+1}R_n(t)=\tfrac12t(1-t)\,(-1)^nR_n''(\xi)$ lies between $\tfrac5{16}(\ln2)^2\,5^{-n}t(1-t)$ and $\tfrac85(\ln2)^2\,2^{-n}t(1-t)$. Put $t=\lg(1+x)$. Then $R_n(t)=F_n(x)-\lg(1+x)$ and $(\ln2)^2t(1-t)=\ln(1+x)\bigl(\ln2-\ln(1+x)\bigr)=\ln(1+x)\ln\frac2{1+x}$, which gives the two bounds. The maximum of $t(1-t)$ is $\frac14$, which gives the uniform bound $\tfrac14\cdot\tfrac85(\ln2)^2\,2^{-n}=\tfrac25(\ln2)^2\,2^{-n}$. $\blacksquare$
 
 **Lemma C4.4.5.3.11 (from the real line to fractions, TAOCP Lemma 4.5.3M).** Let $I_1,I_2,\dots,J_1,J_2,\dots$ be pairwise disjoint intervals in $[0,1)$. Put $I=\bigcup I_k$, $J=\bigcup J_k$ and $K=[0,1]\setminus(I\cup J)$, and assume that $K$ has measure zero. Let $P_n=\{0/n,1/n,\dots,(n-1)/n\}$. Then $\lim_{n\to\infty}|I\cap P_n|/n=\mu(I)$, where $\mu(I)=\sum_k\mathrm{length}(I_k)$.
 
@@ -163,7 +163,7 @@ Node: Theorem 4.5.3E · Lean: not yet stated
 
 *Explanation.* This is the law of the quotients. The probability of $1$ is $\lg\tfrac43=41.504$ percent, and the probabilities of $2,3,4$ are $16.993$, $9.311$, $5.889$ percent. The proof covers the $(k+1)$st quotient for fixed $k$. The last quotients are not covered by it, but they have the same law (see the notes).
 
-*Example.* For $k=0$ the limit is $F_0(1)-F_0(\tfrac12)=\tfrac12$: for $n=1000$ and $v=1,\dots,999$ the fraction of $v$ with $\lfloor n/v\rfloor=1$ is $0.499$. For $k=1$ the limit is $1-F_1(\tfrac12)=1-0.6137=0.3863$ for the second quotient $A_2=1$, and for $n=20011$ the fraction of $v$ with $A_2=1$ is $0.3858$. All $101$ quotients after the first in the expansions of $1/31,\dots,30/31$ are counted as follows: $36$ equal $1$ ($0.356$), $26$ equal $2$ ($0.257$), $10$ equal $3$, $8$ equal $4$, $4$ equal $5$. The other $17$ quotients are larger than $5$. The numbers differ from the limit law because $n=31$ is small, and because the last quotients are in the count.
+*Example.* For $k=0$ the limit is $F_0(1)-F_0(\tfrac12)=\tfrac12$: for $n=1000$ and $v=1,\dots,999$ the fraction of $v$ with $\lfloor n/v\rfloor=1$ is $0.499$. For $k=1$ the limit is $1-F_1(\tfrac12)=1-0.6137=0.3863$ for the second quotient $A_2=1$, and for $n=20011$ the fraction of $v$ with $A_2=1$ is $0.3858$. All $101$ quotients in the expansions of $1/31,\dots,30/31$ are counted as follows: $36$ equal $1$ ($0.356$), $26$ equal $2$ ($0.257$), $10$ equal $3$, $8$ equal $4$, $4$ equal $5$. The other $17$ quotients are larger than $5$. The numbers differ from the limit law because $n=31$ is small, and because the last quotients are in the count.
 
 *Proof.* The set $I$ of the $X\in[0,1)$ with $A_{k+1}=a$ is a union of disjoint intervals (each interval is a set of $X$ with a given prefix $A_1,\dots,A_k$ and then $a$). The set $J$ of $X$ with $A_{k+1}\ne a$ is also a union of disjoint intervals. The set $K$ of the $X$ for which $A_{k+1}$ is undefined, the rationals with an expansion that is too short, is countable, so it has measure zero. Lemma C4.4.5.3.11 gives $\lim|I\cap P_n|/n=\mu(I)$. The set $P_n$ is the set of the fractions $v/n$, and $I\cap P_n$ is the set of the $v$ with $A_{k+1}=a$, so the left side is $p_k(a,n)$. By definition of $F_k$, $\mu(I)=\Pr(1/(a+1)<X_k\le1/a)=F_k(1/a)-F_k(1/(a+1))$. For the last statement apply Theorem C4.4.5.3.10, and $\lg(1+1/a)-\lg(1+1/(a+1))=\lg\frac{(a+1)^2}{a(a+2)}$. $\blacksquare$
 
@@ -171,15 +171,15 @@ Node: Theorem 4.5.3E · Lean: not yet stated
 
 Node: 4.5.3-(54) · Lean: not yet stated
 
-*Explanation.* Part (a) removes the gcd effect: $\gcd(u,n)=d$ means that Euclid's algorithm acts as on $(u/d,n/d)$. The quantity $\tau_n$ has no dependence on the divisors of $n$ and it follows a straight line in $\ln n$. Parts (b) and (c) give the constant: if each $\ln X_k$ has mean $-\pi^2/(12\ln2)$ then $t\cdot\pi^2/(12\ln2)\approx\ln N$. This is a plan, not a proof, because the $X_k$ with $k$ near $t$ are not covered by Theorem C4.4.5.3.10. The proofs of part (d) go with integers (Exercises 4.5.3-33 and 4.5.3-34), and they are not proved here. The constant $12\ln2/\pi^2=0.842766$, so $T\approx0.843\ln n\approx1.94\log_{10}n$. For two random numbers below $N$ the average is $0.842766\ln N+0.0653$ (Norton), and the value $0.06$ is the one that was used in Section 4.5.2 for Program 4.5.2A.
+*Explanation.* Part (a) removes the gcd effect: $\gcd(u,n)=d$ means that Euclid's algorithm acts as on $(u/d,n/d)$. The quantity $\tau_n$ has no dependence on the divisors of $n$ and it follows a straight line in $\ln n$. Parts (b) and (c) give the constant: if each $\ln X_k$ has mean $-\pi^2/(12\ln2)$ then $t\cdot\pi^2/(12\ln2)\approx\ln N$. This is a plan, not a proof, because the $X_k$ with $k$ near $t$ are not covered by Theorem C4.4.5.3.10. The proofs of part (d) go with integers (Exercises 4.5.3-33 and 4.5.3-34), and they are not proved here. The constant $12\ln2/\pi^2=0.842766$, so $T\approx0.843\ln n\approx1.94\log_{10}n$. For two random numbers below $N$ the average is $0.842766\ln N+0.0653$ (Norton), which explains the empirical constant $0.06$ of Eq. 4.5.3-(59).
 
-*Example.* (a) With $n=12$: $\tau_1=1$, $\tau_2=2$, $\tau_3=\tau_4=\tau_6=2.5$, $\tau_{12}=3.5$ and $\varphi=1,1,2,2,2,4$. Then $\frac1{12}(1+2+5+5+5+14)=32/12=8/3=T_{12}$. (d) With $n=100$: the divisors $1,2,4,5,10,20,25,50,100$ give $\sum\Lambda(d)/d=\frac{\ln2}2+\frac{\ln2}4+\frac{\ln5}5+\frac{\ln5}{25}=0.9062$ (only the prime powers $2,4,5,25$ contribute), so the estimate is $0.8428(4.6052-0.9062)+1.467=4.58$. Exactly $T_{100}=4.56$ and $\tau_{100}=5.2$. The values of $\tau$ in the table below follow the line $0.8428\ln n+1.467$.
+*Example.* (a) With $n=12$: $\tau_1=1$, $\tau_2=2$, $\tau_3=\tau_4=\tau_6=2.5$, $\tau_{12}=3.5$ and $\varphi=1,1,2,2,2,4$. Then $\frac1{12}(1+2+5+5+5+14)=32/12=8/3=T_{12}$. (d) With $n=84=2^2\cdot3\cdot7$: among the $12$ divisors only the prime powers $2,3,4,7$ contribute, and $\sum\Lambda(d)/d=\frac{\ln2}2+\frac{\ln3}3+\frac{\ln2}4+\frac{\ln7}7=1.1641$. The estimate is $0.8428(4.4308-1.1641)+1.467=4.22$. Exactly $T_{84}=356/84=4.238$, and $\tau_{84}=132/24=5.5$, well above $T_{84}$ because $84$ has many small divisors. The values of $\tau$ in the table below follow the line $0.8428\ln n+1.467$.
 
 | $n$ | $\tau_n$ (exact) | $0.8428\ln n+1.467$ |
 |---|---|---|
-| 100 | 5.200 | 5.348 |
-| 1000 | 7.280 | 7.289 |
-| 10000 | 9.212 | 9.229 |
+| 200 | 5.900 | 5.932 |
+| 2000 | 7.920 | 7.873 |
+| 20000 | 9.815 | 9.813 |
 
 *Proof of (a) to (c).* (a) Split the $k$ in $0\le k<n$ by $d=\gcd(k,n)$ (with $\gcd(0,n)=n$). For $d\mid n$ there are $\varphi(n/d)$ values of $k$ with $\gcd(k,n)=d$, and for them $T(k,n)=T(k/d,n/d)$ since the quotients are the same. So $nT_n=\sum_{d\mid n}\varphi(n/d)\tau_{n/d}$, the same sum as in (a) after $d\to n/d$. For $n=1$ the residue $k=0$ has $T(0,1)=1$ and $\tau_1=1$. (b) By Equation (15) of the section $U_{k+1}=V_k$, so $\prod_{k<t}V_k/U_k=V_{t-1}/U_0$ telescopes. Since $\gcd=1$ the last nonzero remainder is $V_{t-1}=1$ and $U_0=N$. (c) Using $F_n'(x)=f_n(x)/(1+x)$ and $f_n=1/\ln2+O(2^{-n})$ (Exercise 4.5.3-23), the mean of $\ln X_n$ is $\int_0^1\ln x\,F_n'(x)\,dx=\frac1{\ln2}\int_0^1\frac{\ln x}{1+x}dx+O(2^{-n})$. The integral is $\int_0^1\frac{\ln x}{1+x}dx=\sum_{k\ge0}(-1)^k\int_0^1x^k\ln x\,dx=-\sum_{k\ge1}\frac{(-1)^{k-1}}{k^2}=-\frac{\pi^2}{12}$. So the mean is $-\pi^2/(12\ln2)$. $\blacksquare$
 
@@ -230,7 +230,7 @@ Node: 4.5.3-ex-hand-run · Lean: not yet stated
 
 *The complement.* $1-12/31=19/31$, and $\mathrm{cf}(1,1,1,1,2,2)=19/31$. This is the rule $1-\mathrm{cf}(x_1,\dots,x_n)=\mathrm{cf}(1,x_1-1,x_2,\dots,x_n)$ with $x_1=2$ (Exercise 4.5.3-9(d)).
 
-*The mirror.* The reversed list $(2,2,1,1,2)$ is the expansion of $13/31$, since $K_4(2,1,1,2)=13$ and $K_5(2,2,1,1,2)=K_5(2,1,1,2,2)=31$ by the symmetry of continuants. The product $12\cdot13=156=5\cdot31+1$. Exercise 4.5.3-26 asks for the general fact that the set of expansions of the fractions $k/n$ is closed under reversal.
+*The mirror.* The reversed list $(2,2,1,1,2)$ is the expansion of $13/31$, since $K_4(2,1,1,2)=13$ and $K_5(2,2,1,1,2)=K_5(2,1,1,2,2)=31$ by the symmetry of continuants. The product $12\cdot13=156=5\cdot31+1$. Both fractions are below $\tfrac12$. Exercise 4.5.3-26 asks for the general fact: the expansions of the fractions $k/n$ with $1\le k\le n/2$ form a set that is closed under reversal. The restriction is needed. For $k>n/2$ the first quotient is $1$, and the reversed list ends in $1$, which no regular expansion does. For example $19/31=\mathrm{cf}(1,1,1,1,2,2)$, and the list $(2,2,1,1,1,1)$ is not an expansion.
 
 *The count.* With $v=31$ and $u=12$ the algorithm first divides $12$ by $31$ (quotient $0$), so $T(12,31)=1+T(31,12)=6$.
 
@@ -238,63 +238,63 @@ Node: 4.5.3-ex-hand-run · Lean: not yet stated
 
 ### The exercises
 
-The table lists the 51 exercises of Section 4.5.3. The ratings and markers come from the printed volume and agree with the map. The kinds are the classification of the writer. The Solution column says where a solution in X2 is expected. The volume X2 has no solution for Section 4.5.3 yet.
+The table lists the 51 exercises of Section 4.5.3. The ratings and markers come from the printed volume and agree with the map. The kinds are the classification of the writer. The Solution column links the solution in X2.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 4.5.3-1 | 20 | ▶ | K7 | not yet stated | not yet written |
-| 4.5.3-2 | 21 | M | K3 | not yet stated | not yet written |
-| 4.5.3-3 | 21 | M | K1 | not yet stated | not yet written |
-| 4.5.3-4 | 20 | M | K1 | not yet stated | not yet written |
-| 4.5.3-5 | 25 | HM | K1 | not yet stated | not yet written |
-| 4.5.3-6 | 23 | M | K1 | not yet stated | not yet written |
-| 4.5.3-7 | 26 | M | K3 | not yet stated | not yet written |
-| 4.5.3-8 | 20 | M | K1 | not yet stated | not yet written |
-| 4.5.3-9 | 21 | M | K1 | not yet stated | not yet written |
-| 4.5.3-10 | 28 | M | K1 | not yet stated | not yet written |
-| 4.5.3-11 | 30 | M | K1 | not yet stated | not yet written |
-| 4.5.3-12 | 30 | ▶ M | K1 | not yet stated | not yet written |
-| 4.5.3-13 | 40 | M | K5 | not yet stated | not yet written |
-| 4.5.3-14 | 22 | M | K3 | not yet stated | not yet written |
-| 4.5.3-15 | 31 | ▶ M | K5 | not yet stated | not yet written |
-| 4.5.3-16 | 30 | HM | K1 | not yet stated | not yet written |
-| 4.5.3-17 | 23 | ▶ M | K3 | not yet stated | not yet written |
-| 4.5.3-18 | 25 | M | K1 | not yet stated | not yet written |
-| 4.5.3-19 | 20 | M | K1 | not yet stated | not yet written |
-| 4.5.3-20 | 20 | HM | K1 | not yet stated | not yet written |
-| 4.5.3-21 | 29 | HM | K4 | not yet stated | not yet written |
-| 4.5.3-22 | 46 | HM | K9 | not yet stated | not yet written |
-| 4.5.3-23 | 23 | HM | K1 | not yet stated | not yet written |
-| 4.5.3-24 | 22 | M | K1 | not yet stated | not yet written |
-| 4.5.3-25 | 25 | HM | K3 | not yet stated | not yet written |
-| 4.5.3-26 | 23 | M | K1 | not yet stated | not yet written |
-| 4.5.3-27 | 21 | M | K1 | not yet stated | not yet written |
-| 4.5.3-28 | 23 | M | K1 | not yet stated | not yet written |
-| 4.5.3-29 | 23 | M | K1 | not yet stated | not yet written |
-| 4.5.3-30 | 32 | ▶ HM | K7 | not yet stated | not yet written |
-| 4.5.3-31 | 35 | ▶ M | K7 | not yet stated | not yet written |
-| 4.5.3-32 | 20 |  | K1 | not yet stated | not yet written |
-| 4.5.3-33 | 32 | M | K1 | not yet stated | not yet written |
-| 4.5.3-34 | 40 | HM | K1 | not yet stated | not yet written |
-| 4.5.3-35 | 41 | HM | K7 | not yet stated | not yet written |
-| 4.5.3-36 | 25 | M | K3 | not yet stated | not yet written |
-| 4.5.3-37 | 38 | M | K1 | not yet stated | not yet written |
-| 4.5.3-38 | 25 | M | K1 | not yet stated | not yet written |
-| 4.5.3-39 | 25 | ▶ M | K3 | not yet stated | not yet written |
-| 4.5.3-40 | 28 | ▶ M | K1 | not yet stated | not yet written |
-| 4.5.3-41 | 40 | M | K9 | not yet stated | not yet written |
-| 4.5.3-42 | 30 | M | K1 | not yet stated | not yet written |
-| 4.5.3-43 | 30 | M | K1 | not yet stated | not yet written |
-| 4.5.3-44 | 25 | M | K1 | not yet stated | not yet written |
-| 4.5.3-45 | 25 | M | K7 | not yet stated | not yet written |
-| 4.5.3-46 | 43 | M | K9 | not yet stated | not yet written |
-| 4.5.3-47 | 40 | M | K5 | not yet stated | not yet written |
-| 4.5.3-48 | 21 | M | K1 | not yet stated | not yet written |
-| 4.5.3-49 | 33 | M | K1 | not yet stated | not yet written |
-| 4.5.3-50 | 25 | ▶ M | K5 | not yet stated | not yet written |
-| 4.5.3-51 | 30 | ▶ M | K1 | not yet stated | not yet written |
+| 4.5.3-1 | 20 | ▶ | K7 | not yet stated | X2, Exercise 4.5.3-1 |
+| 4.5.3-2 | 21 | M | K3 | not yet stated | X2, Exercise 4.5.3-2 |
+| 4.5.3-3 | 21 | M | K1 | not yet stated | X2, Exercise 4.5.3-3 |
+| 4.5.3-4 | 20 | M | K1 | not yet stated | X2, Exercise 4.5.3-4 |
+| 4.5.3-5 | 25 | HM | K1 | not yet stated | X2, Exercise 4.5.3-5 |
+| 4.5.3-6 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.3-6 |
+| 4.5.3-7 | 26 | M | K3 | not yet stated | X2, Exercise 4.5.3-7 |
+| 4.5.3-8 | 20 | M | K1 | not yet stated | X2, Exercise 4.5.3-8 |
+| 4.5.3-9 | 21 | M | K1 | not yet stated | X2, Exercise 4.5.3-9 |
+| 4.5.3-10 | 28 | M | K1 | not yet stated | X2, Exercise 4.5.3-10 |
+| 4.5.3-11 | 30 | M | K1 | not yet stated | X2, Exercise 4.5.3-11 |
+| 4.5.3-12 | 30 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.3-12 |
+| 4.5.3-13 | 40 | M | K5 | not yet stated | X2, Exercise 4.5.3-13 |
+| 4.5.3-14 | 22 | M | K3 | not yet stated | X2, Exercise 4.5.3-14 |
+| 4.5.3-15 | 31 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.3-15 |
+| 4.5.3-16 | 30 | HM | K1 | not yet stated | X2, Exercise 4.5.3-16 |
+| 4.5.3-17 | 23 | ▶ M | K3 | not yet stated | X2, Exercise 4.5.3-17 |
+| 4.5.3-18 | 25 | M | K1 | not yet stated | X2, Exercise 4.5.3-18 |
+| 4.5.3-19 | 20 | M | K1 | not yet stated | X2, Exercise 4.5.3-19 |
+| 4.5.3-20 | 20 | HM | K1 | not yet stated | X2, Exercise 4.5.3-20 |
+| 4.5.3-21 | 29 | HM | K4 | not yet stated | X2, Exercise 4.5.3-21 |
+| 4.5.3-22 | 46 | HM | K9 | not yet stated | X2, Exercise 4.5.3-22 |
+| 4.5.3-23 | 23 | HM | K1 | not yet stated | X2, Exercise 4.5.3-23 |
+| 4.5.3-24 | 22 | M | K1 | not yet stated | X2, Exercise 4.5.3-24 |
+| 4.5.3-25 | 25 | HM | K3 | not yet stated | X2, Exercise 4.5.3-25 |
+| 4.5.3-26 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.3-26 |
+| 4.5.3-27 | 21 | M | K1 | not yet stated | X2, Exercise 4.5.3-27 |
+| 4.5.3-28 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.3-28 |
+| 4.5.3-29 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.3-29 |
+| 4.5.3-30 | 32 | ▶ HM | K7 | not yet stated | X2, Exercise 4.5.3-30 |
+| 4.5.3-31 | 35 | ▶ M | K7 | not yet stated | X2, Exercise 4.5.3-31 |
+| 4.5.3-32 | 20 |  | K1 | not yet stated | X2, Exercise 4.5.3-32 |
+| 4.5.3-33 | 32 | M | K1 | not yet stated | X2, Exercise 4.5.3-33 |
+| 4.5.3-34 | 40 | HM | K1 | not yet stated | X2, Exercise 4.5.3-34 |
+| 4.5.3-35 | 41 | HM | K7 | not yet stated | X2, Exercise 4.5.3-35 |
+| 4.5.3-36 | 25 | M | K3 | not yet stated | X2, Exercise 4.5.3-36 |
+| 4.5.3-37 | 38 | M | K1 | not yet stated | X2, Exercise 4.5.3-37 |
+| 4.5.3-38 | 25 | M | K1 | not yet stated | X2, Exercise 4.5.3-38 |
+| 4.5.3-39 | 25 | ▶ M | K3 | not yet stated | X2, Exercise 4.5.3-39 |
+| 4.5.3-40 | 28 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.3-40 |
+| 4.5.3-41 | 40 | M | K9 | not yet stated | X2, Exercise 4.5.3-41 |
+| 4.5.3-42 | 30 | M | K1 | not yet stated | X2, Exercise 4.5.3-42 |
+| 4.5.3-43 | 30 | M | K1 | not yet stated | X2, Exercise 4.5.3-43 |
+| 4.5.3-44 | 25 | M | K1 | not yet stated | X2, Exercise 4.5.3-44 |
+| 4.5.3-45 | 25 | M | K7 | not yet stated | X2, Exercise 4.5.3-45 |
+| 4.5.3-46 | 43 | M | K9 | not yet stated | X2, Exercise 4.5.3-46 |
+| 4.5.3-47 | 40 | M | K5 | not yet stated | X2, Exercise 4.5.3-47 |
+| 4.5.3-48 | 21 | M | K1 | not yet stated | X2, Exercise 4.5.3-48 |
+| 4.5.3-49 | 33 | M | K1 | not yet stated | X2, Exercise 4.5.3-49 |
+| 4.5.3-50 | 25 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.3-50 |
+| 4.5.3-51 | 30 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.3-51 |
 
-Exercises 4.5.3-1 and 4.5.3-30 to 4.5.3-31 concern programs and variants of Euclid's algorithm: a test for the quotient $1$, and the nearest-integer remainder with its worst case. Exercises 4.5.3-2 to 4.5.3-9 are on continuants, their symmetries, convergence of infinite continued fractions and uniqueness of the expansion. Exercises 4.5.3-10 to 4.5.3-18, 4.5.3-41 and 4.5.3-42 study the expansions of reals: quadratic irrationals, Lagrange's method, doubling, Gosper's online algorithm, the series of Euler for $\tanh$ and $e$, and best approximations. Exercises 4.5.3-19 to 4.5.3-25 are on the distribution of the remainders and Lemma C4.4.5.3.11. Exercises 4.5.3-26 to 4.5.3-29 and 4.5.3-33 to 4.5.3-35 are on the counts for the fractions $k/n$, with the proof of Heilbronn. Exercises 4.5.3-32, 4.5.3-36 to 4.5.3-40 and 4.5.3-48 to 4.5.3-51 treat Morse code, the gcd of many numbers, orders of continuants, Fibonacci worst cases, batting averages, the tree of Stern and Brocot, extended Euclid, and rational reconstruction. Exercises 4.5.3-43 to 4.5.3-47 deal with the slash numbers of Section 4.5.1 and with the bit complexity.
+Exercises 4.5.3-1 and 4.5.3-30 to 4.5.3-31 concern programs and variants of Euclid's algorithm: a test for the quotient $1$, and the nearest-integer remainder with its worst case. Exercises 4.5.3-2 to 4.5.3-9 are on continuants, their symmetries, convergence of infinite continued fractions and uniqueness of the expansion. Exercises 4.5.3-10 to 4.5.3-18, 4.5.3-41, 4.5.3-42 and 4.5.3-47 study the expansions of reals: quadratic irrationals, Lagrange's method, doubling, Gosper's online algorithm, the series of Euler for $\tanh$ and $e$, best approximations, and the partial quotients of Euler's constant $\gamma$. Exercises 4.5.3-19 to 4.5.3-25 are on the distribution of the remainders and Lemma C4.4.5.3.11. Exercises 4.5.3-26 to 4.5.3-29 and 4.5.3-33 to 4.5.3-35 are on the counts for the fractions $k/n$, with the proof of Heilbronn. Exercises 4.5.3-32 and 4.5.3-36 to 4.5.3-40 treat Morse code, the gcd of many numbers, the orders of the arguments of a continuant, a lower bound for the worst case, batting averages and the tree of Stern and Brocot. Exercises 4.5.3-48 to 4.5.3-51 treat the vectors of the extended algorithm, the least $n$ with $\alpha n\bmod1$ in a given interval, and rational reconstruction. Exercises 4.5.3-43 and 4.5.3-44 deal with the slash numbers of Section 4.5.1, and Exercises 4.5.3-45 and 4.5.3-46 with the bit complexity.
 
 ### Lean
 
@@ -302,6 +302,6 @@ The project tamnd/taocp-lean has no Volume 2 file for this section. Mathlib has 
 
 ### Notes and history
 
-Continued fractions are far older than the analysis of Euclid's algorithm. The step from Euclid's quotients to the Fibonacci numbers is due to de Lagny (1733), and the link between gcd calculations and Fibonacci numbers to Léger (1837). Finck proved in 1841 that Euclid's algorithm takes at most $2\lg v+1$ steps, and Lamé gave the bound $5\lceil\log_{10}(v+1)\rceil$ in 1844. Gauss posed the question of the distribution of $X_n$ in 1799 and in a letter of 1812; Kuzmin gave the first proof of convergence (1928) and Lévy improved it, and Wirsing found the exact rate in 1974. Babenko completed the solution in 1978 with the eigenvalue expansion of Equation (44) of the section. Lochs, Dixon and Heilbronn proved the leading term $12\pi^{-2}\ln2\,\ln n$ independently, and Porter proved the constant in $\tau_n$ with an error term. Norton confirmed that the empirical constant $0.06$ in the average over $u,v\le N$ is $0.0653$. Collins showed that Euclid's algorithm on multiple-precision numbers takes time of order $1+\log(\max/\gcd)\cdot\log\min$ with classical arithmetic, and Exercise 4.5.3-45 shows the $O(n^2)$ bound for $n$-bit inputs.
+Continued fractions are far older than the analysis of Euclid's algorithm. The step from Euclid's quotients to the Fibonacci numbers is due to de Lagny (1733), and the link between gcd calculations and Fibonacci numbers to Léger (1837). Finck proved in 1841 that Euclid's algorithm takes at most $2\lg v+1$ steps, and Lamé gave the bound $5\lceil\log_{10}(v+1)\rceil$ in 1844. Gauss began to study the distribution of $X_n$ in 1799 and stated the limit in a letter to Laplace of 1812; Kuzmin gave the first proof of convergence (1928) and Lévy improved it, and Wirsing found the exact rate in 1974. Babenko completed the solution in 1978 with the eigenvalue expansion of Equation (44) of the section. Lochs, Dixon and Heilbronn proved the leading term $12\pi^{-2}\ln2\,\ln n$ independently, and Porter proved the constant in $\tau_n$ with an error term. Norton confirmed that the empirical constant $0.06$ in the average over $u,v\le N$ is $0.0653$. Collins showed that Euclid's algorithm on multiple-precision numbers takes time of order $1+\log(\max/\gcd)\cdot\log\min$ with classical arithmetic, and Exercise 4.5.3-45 shows the $O(n^2)$ bound for $n$-bit inputs.
 
 The handbook differs from the book in several points. It writes $\mathrm{cf}$ for the double slash, it gives the proof of the identity (c) of Theorem C4.4.5.3.3 and of the bounds in Theorem C4.4.5.3.10 in full, with the constant $\tfrac25(\ln2)^2$ derived in Step 4, and it shows by an example that the function $\tau_n$ has no dependence on divisors. The statements of Wirsing and Babenko are quoted without proof, and so are those of Heilbronn and Porter (Theorem C4.4.5.3.13(d)).
