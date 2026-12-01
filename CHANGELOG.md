@@ -11,6 +11,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
+- P4 Chapter 1 (Finite probability spaces and events): probability spaces, inclusion and exclusion, product spaces and the binomial law, random shuffles and selection sampling, with 32 exercises and their solutions.
 - C2: Section 2.3.4.1, Free trees: the five conditions of Theorem A, the fundamental cycles and the law of Kirchhoff on a flow chart, checked by program.
 - C2: Section 2.4, Multilinked structures: the data table of a compiler with five links, the three algorithms that build it, check a qualified reference and find corresponding pairs, each run by hand, and the two-link table.
 - P8: the outline, the file volume.yaml and the records of the three spine books.
