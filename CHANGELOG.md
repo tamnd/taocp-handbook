@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- C5: the outline of the volume Sorting, with the sections of Chapter 5 of Volume 3, the items of each section and the page estimates.
 - X3: the outline and the volume file of Solutions to Volume 3.
 - C6: the outline of the volume (Chapter 6 of Volume 3, 450 pages, the items of each section by number and kind).
 - X2: solutions of the exercises 23 to 43 of Section 4.6.3.
