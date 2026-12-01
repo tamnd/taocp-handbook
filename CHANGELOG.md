@@ -13,8 +13,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 1 to 19 of Section 2.3.3.
 
 - P7 Chapter 9 (Hoare logic and loop invariants): assertions and triples, the rules and their soundness, loop invariants, Floyd's method on machine code, with 36 exercises and their solutions.
--- P1 Chapter 9, Proofs in Lean: tactic proofs of logic and quantifiers, induction and recursion on numbers, lists and trees, and loops as terminating functions with the invariant principle, with 30 exercises and full solutions.
- X1: solutions of the exercises 1 to 19 of Section 2.3.3.
+- P1 Chapter 9, Proofs in Lean: tactic proofs of logic and quantifiers, induction and recursion on numbers, lists and trees, and loops as terminating functions with the invariant principle, with 30 exercises and full solutions.
 - P7 Chapter 7 (Linked memory and pointers): pointers and nodes, lists, allocation, the model of a heap, with 58 exercises and their solutions.
 - P7 Chapter 7 (Linked memory and pointers): pointers and nodes, lists, allocation, the model of a heap, with 62 exercises and their solutions.
 - X1: solutions of the exercises 1 to 8 of Section 2.3.4.3.
@@ -61,6 +60,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P7 Chapter 2 A model machine and its instruction cycle: the state and the step, the small machine S8, time and space, with 32 exercises and their solutions.
 
 ### Changed
+- X1: audit of Sections 1.4.1 and 1.4.2 (recommended marks from the book, an own MOVE subroutine in place of the book's listing in Exercise 1.4.1-6, rI2 linkage in Exercise 1.4.1-5, the comparisons of the Check of Exercise 1.4.1-3, the cleared output buffer and the right output of Exercise 1.4.2-7, Exercise 1.4.2-4 as a discussion, hand traces in place of simulator claims, intro orders).
 - X1: audit of Section 2.3.4.1 (a full proof for Exercise 9, exact figures in the Checks, remarks, exkind of Exercise 7, intro order).
 
 - X1: audit of Section 1.2.11.3 (all signs of f(x) in Exercise 8, the cases x < -1 and x = -1 of Exercise 11, Abel's identity with z = -1 in Exercise 18, the full expansion step of Exercise 17, false remarks in Exercises 6, 9, 10, 14 and 18, exact checks).
