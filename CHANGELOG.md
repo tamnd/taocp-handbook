@@ -5,7 +5,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+
 - C5 5.3.4 networks for sorting, part 1: comparator networks, size and delay, the zero-one principle, Batcher's odd-even merge and sorting network with counts and delay, the bitonic sorter, exhaustive zero-one runs, exercises 1 to 16 (Refers to tamnd/taocp#7, S6).
+- C5: sections 5.4.7 (external radix sorting) and 5.4.8 (two-tape sorting), with proofs, hand runs and computed tables.
 - X3: solutions of the exercises 1 to 18 of Section 5.2.5.
 - C5 5.3.3 minimum-comparison selection: V and W, the counting lower bound, Theorem S with a runner-up tournament, replacement selection, linear selection with a full proof, exact tables for n up to 8.
 - C5: Section 5.3.2 (merging: the first bounds, M(m,m)=2m-1 by an adversary, the binary merge with its worst case m+floor(n/2^t)-1+tm, the exact table of M(m,n) by search) (Refers to tamnd/taocp#7, S6).
