@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Entropy and the cost of a tree
 
@@ -31,12 +31,10 @@ The dynamic program of the last file finds the least cost of a tree, but it does
 
 ### Definitions, results and proofs
 
-**Definition C6.6.2.2.17 (entropy, TAOCP eq. 6.2.2-(18)).** Let $\pi_1,\ldots,\pi_m$ be nonnegative numbers with $\pi_1+\cdots+\pi_m=1$. Their entropy is
+**Definition C6.6.2.2.19 (entropy, TAOCP eq. 6.2.2-(18)).** Let $\pi_1,\ldots,\pi_m$ be nonnegative numbers with $\pi_1+\cdots+\pi_m=1$. For nonnegative weights $w_1,\ldots,w_m$ with a positive sum $W$, $H$ of the weights means $H(\pi_1,\ldots,\pi_m)$ with $\pi_i=w_i/W$. A term with $\pi_i=0$ counts as $0$ in the sum below. The entropy is
+$$H(\pi_1,\ldots,\pi_m)=\sum_{i=1}^m\pi_i\lg\frac1{\pi_i}.$$
 
 Node: 6.2.2-(18) · Lean: not yet stated
-
-$$H(\pi_1,\ldots,\pi_m)=\sum_{i=1}^m\pi_i\lg\frac1{\pi_i},$$
-where a term with $\pi_i=0$ is $0$. For nonnegative weights with a positive sum $W$, $H$ of the weights means $H(\pi_1,\ldots,\pi_m)$ with $\pi_i=w_i/W$.
 
 *Explanation.* The number $\lg(1/\pi_i)$ is the number of yes and no questions that an event of probability $\pi_i$ is worth. The entropy is the mean of this number. The term $\pi\lg(1/\pi)$ tends to $0$ when $\pi\to0^+$, so the convention for $\pi_i=0$ keeps $H$ continuous. The entropy is largest, $\lg m$, when all $\pi_i=1/m$, and it is $0$ when one $\pi_i=1$.
 
@@ -44,7 +42,7 @@ where a term with $\pi_i=0$ is $0$. For nonnegative weights with a positive sum 
 
 *Example.* For the weights $(4,2,6,1,5;1,3,0,2,1,2)$ of the worked run in the last file the total is $27$, and $H=3.0558$ to four places. The weight $0$ adds nothing.
 
-**Lemma C6.6.2.2.18 (a bound on a three-way choice, TAOCP eq. 6.2.2-(24)).** Let $p,q,r\ge0$ with $p+q+r=1$ and let $x>0$. Then
+**Lemma C6.6.2.2.20 (a bound on a three-way choice, TAOCP eq. 6.2.2-(24)).** Let $p,q,r\ge0$ with $p+q+r=1$ and let $x>0$. Then
 $$H(p,q,r)\le p\lg x+1+\lg\Bigl(1+\frac1{2x}\Bigr).$$
 
 Node: 6.2.2-(24) · Lean: not yet stated
@@ -59,7 +57,7 @@ Node: 6.2.2-(24) · Lean: not yet stated
 $$H(p,q,r)=\sum\pi_i\lg\frac{a_i}{\pi_i}-\sum\pi_i\lg a_i\le\lg\sum_ia_i-\sum_i\pi_i\lg a_i.$$
 Choose $a_1=1/(2x)$ and $a_2=a_3=\frac12$. Then $\sum a_i\le\frac1{2x}+1$, and $-\sum\pi_i\lg a_i=p\lg(2x)+(q+r)=p\lg x+p+q+r=p\lg x+1$. So $H(p,q,r)\le\lg(1+\frac1{2x})+p\lg x+1$. If some $\pi_i=0$, its term is missing on both sides of the first line, and $\sum a_i$ is only smaller. $\square$
 
-**Lemma C6.6.2.2.19 (the entropy of a tree, TAOCP Lemma 6.2.2E).** Let a rooted tree have nonnegative weights on its leaves with total $1$. Let $W(\alpha)$ be the sum of the weights of the leaves below a node $\alpha$. For an internal node $\alpha$ with $W(\alpha)>0$ let $H(\alpha)$ be the entropy of the choice of a child, that is $H(\alpha)=\sum_{c}\frac{W(c)}{W(\alpha)}\lg\frac{W(\alpha)}{W(c)}$ over the children $c$ of $\alpha$. Then
+**Lemma C6.6.2.2.21 (the entropy of a tree, TAOCP Lemma 6.2.2E).** Let a rooted tree have nonnegative weights on its leaves with total $1$. Let $W(\alpha)$ be the sum of the weights of the leaves below a node $\alpha$. For an internal node $\alpha$ with $W(\alpha)>0$ let $H(\alpha)$ be the entropy of the choice of a child, that is $H(\alpha)=\sum_{c}\frac{W(c)}{W(\alpha)}\lg\frac{W(\alpha)}{W(c)}$ over the children $c$ of $\alpha$. Then
 $$\sum_{\alpha\ \text{internal}}W(\alpha)H(\alpha)=H(\text{the weights of the leaves}).$$
 
 Node: Lemma 6.2.2E · Lean: not yet stated
@@ -74,12 +72,10 @@ Node: Lemma 6.2.2E · Lean: not yet stated
 $$W(\alpha)H(\alpha)=\sum_cW(c)\lg W(\alpha)-\sum_cW(c)\lg W(c)=W(\alpha)\lg W(\alpha)-\sum_cW(c)\lg W(c),$$
 because the weights of the children add up to $W(\alpha)$. Put $\phi(\nu)=W(\nu)\lg W(\nu)$, with $\phi=0$ for $W=0$. Then $W(\alpha)H(\alpha)=\phi(\alpha)-\sum_c\phi(c)$. Sum over all internal nodes. A node that is not the root is a child exactly once, and an internal node appears once as $\alpha$. So the terms of the internal nodes other than the root cancel, and what is left is $\phi(\text{root})-\sum_{\text{leaves}}\phi(\ell)$. Here $W(\text{root})=1$ and $\phi(\text{root})=0$. So the sum is $-\sum_\ell W(\ell)\lg W(\ell)=\sum_\ell W(\ell)\lg\frac1{W(\ell)}$, which is the entropy of the leaf weights. $\square$
 
-**Theorem C6.6.2.2.20 (a lower bound, TAOCP Theorem 6.2.2B).** Let $p_1,\ldots,p_n,q_0,\ldots,q_n$ be nonnegative with total $1$, let $P=p_1+\cdots+p_n$, and let $H=H(p_1,\ldots,p_n,q_0,\ldots,q_n)$. Let $C$ be the cost of any binary search tree for these weights, in particular the least cost. If $H\ge2P/e$, then
+**Theorem C6.6.2.2.22 (a lower bound, TAOCP Theorem 6.2.2B).** Let $p_1,\ldots,p_n,q_0,\ldots,q_n$ be nonnegative with total $1$, let $P=p_1+\cdots+p_n$, and let $H=H(p_1,\ldots,p_n,q_0,\ldots,q_n)$. Let $C$ be the cost of any binary search tree for these weights, in particular the least cost. For $P=0$ the claim is $C\ge H$. If $P>0$ and $H\ge2P/e$, then
+$$C\ge H-P\lg\frac{eH}{2P}.$$
 
 Node: Theorem 6.2.2B · Lean: not yet stated
-
-$$C\ge H-P\lg\frac{eH}{2P}.$$
-For $P=0$ the claim is $C\ge H$.
 
 *Explanation.* The bound holds for every tree with these weights, in any left to right order of the weights. It is useful when $H$ is large. When all weight is on the gaps, it says $C\ge H$, which is the bound of information theory. When the weight is on the keys, the bound is smaller by $P\lg(eH/2P)$, because a key stops the search at a node and a gap does not.
 
@@ -105,7 +101,7 @@ Put $g=\lg\frac{eH}{2P}$. The hypothesis $H\ge2P/e$ says $g\ge0$. Also $H-P\lg\f
 $$\frac{D+P\lg e}{1+\lambda}\ge D\iff D+P\lg e\ge D+\lambda D\iff P\lg e\ge\lambda D,$$
 which holds. So $C(T)\ge D=H-P\lg\frac{eH}{2P}$. $\square$
 
-**Theorem C6.6.2.2.21 (an upper bound, TAOCP Theorem 6.2.2M).** Under the assumptions of the last theorem, the least cost satisfies
+**Theorem C6.6.2.2.23 (an upper bound, TAOCP Theorem 6.2.2M).** Under the assumptions of the last theorem, the least cost satisfies
 $$C\le H+2-P.$$
 
 Node: Theorem 6.2.2M · Lean: not yet stated
@@ -121,7 +117,7 @@ Node: Theorem 6.2.2M · Lean: not yet stated
 *Step 2: the tree.* Make the binary trie of $\sigma_0,\ldots,\sigma_n$, with these strings as leaves, and replace each node that has one child by that child. The result has $n+1$ leaves and every internal node has two children, so it has $n$ internal nodes. In symmetric order the leaves are $\sigma_0,\ldots,\sigma_n$. The internal node between the leaves $k-1$ and $k$ is the longest common prefix $\alpha_k$ of $\sigma_{k-1}$ and $\sigma_k$, and it is the key $k$. So the tree is a binary search tree for the keys $1,\ldots,n$. Removing the nodes with one child only lowers the depth, so the cost is at most
 $$\sum_{k=1}^np_k(|\alpha_k|+1)+\sum_{k=0}^nq_k|\sigma_k|.$$
 
-*Step 3: the keys.* Both $s_{k-1}$ and $s_k$ have the prefix $\alpha_k$, so they lie in one cell of length $2^{-|\alpha_k|}$, and $s_k-s_{k-1}<2^{-|\alpha_k|}$. Since $p_k\le s_k-s_{k-1}$, we have $|\alpha_k|<\lg(1/p_k)$ when $p_k>0$.
+*Step 3: the keys.* Both $s_{k-1}$ and $s_k$ have the prefix $\alpha_k$, so they lie in one cell of length $2^{-|\alpha_k|}$, and $s_k-s_{k-1}<2^{-|\alpha_k|}$. Since $p_k\le s_k-s_{k-1}$, it follows that $|\alpha_k|<\lg(1/p_k)$ when $p_k>0$.
 
 *Step 4: the gaps.* Let $q_k>0$ and let $t$ be the least integer with $q_k\ge2^{-t}$, so $t<\lg(1/q_k)+1$. The neighbours of $s_k$ are at distance at least $\frac12q_k\ge2^{-t-1}$ from $s_k$, and the other points are farther. A cell of length $2^{-t-1}$ that holds $s_k$ holds no point at distance $2^{-t-1}$ or more from $s_k$. So the cell of length $2^{-t-1}$ of $s_k$ holds no other point, and $|\sigma_k|\le t+1<\lg(1/q_k)+2$.
 
@@ -132,7 +128,7 @@ $$\sum_{p_k>0}p_k\Bigl(1+\lg\frac1{p_k}\Bigr)+\sum_{q_k>0}q_k\Bigl(2+\lg\frac1{q
 
 ### Algorithms and programs
 
-**Algorithm C6.6.2.2.22 (the midpoint tree, from the proof of TAOCP Theorem 6.2.2M).** Input: integer weights $p_1,\ldots,p_n\ge0$ and $q_0,\ldots,q_n\ge0$ with $q_0>0$, $q_n>0$ and no zero triple $(q_{k-1},p_k,q_k)$, with total $W$. Output: a binary search tree whose cost is less than $W(H+2-P)$ in weight units.
+**Algorithm C6.6.2.2.24 (the midpoint tree, from the proof of TAOCP Theorem 6.2.2M).** Input: integer weights $p_1,\ldots,p_n\ge0$ and $q_0,\ldots,q_n\ge0$ with $q_0>0$, $q_n>0$ and no zero triple $(q_{k-1},p_k,q_k)$, with total $W$. Output: a binary search tree whose cost is less than $W(H+2-P)$ in weight units.
 
 Node: 6.2.2-alg-midpoint-tree · Lean: not yet stated
 

@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The random binary search tree
 
@@ -29,7 +29,7 @@ The tree of the last file has a bad worst case. This part shows that the bad ord
 
 ### Definitions, results and proofs
 
-**Definition C6.6.2.2.6 (random tree).** Let $n\ge0$ and let a set of $n$ keys be given. A random tree on these keys is the binary search tree built by Algorithm T from a permutation of the keys, where all $n!$ permutations have the same probability. The tree of the empty permutation is the empty tree.
+**Definition C6.6.2.2.7 (random tree).** Let $n\ge0$ and let a set of $n$ keys be given. A random tree on these keys is the binary search tree built by Algorithm T from a permutation of the keys, where all $n!$ permutations have the same probability. The tree of the empty permutation is the empty tree.
 
 Node: 6.2.2-def-random-tree · Lean: not yet stated
 
@@ -39,7 +39,7 @@ Node: 6.2.2-def-random-tree · Lean: not yet stated
 
 *Example.* For $n=3$ the six orders give five trees. The orders $2,1,3$ and $2,3,1$ build the same balanced tree, so its probability is $1/3$. Each of the other four orders $1,2,3$, $1,3,2$, $3,1,2$, $3,2,1$ builds its own tree, with the probability $1/6$.
 
-**Lemma C6.6.2.2.7 (the root of a random tree).** In a random tree on the keys $1,\ldots,n$ with $n\ge1$, the root is the key $r$ with the probability $1/n$ for each $r$. Given that the root is $r$, the left subtree is a random tree on $1,\ldots,r-1$, the right subtree is a random tree on $r+1,\ldots,n$, and the two are independent. The probability of a tree is determined by these two facts: $P(T)=\frac1nP(L)P(R)$ when $T$ has the root $r$, the left subtree $L$ and the right subtree $R$.
+**Lemma C6.6.2.2.8 (the root of a random tree).** In a random tree on the keys $1,\ldots,n$ with $n\ge1$, the root is the key $r$ with the probability $1/n$ for each $r$. Given that the root is $r$, the left subtree is a random tree on $1,\ldots,r-1$, the right subtree is a random tree on $r+1,\ldots,n$, and the two are independent. The probability of a tree is determined by these two facts: $P(T)=\frac1nP(L)P(R)$ when $T$ has the root $r$, the left subtree $L$ and the right subtree $R$.
 
 Node: 6.2.2-lem-root · Lean: not yet stated
 
@@ -51,7 +51,7 @@ Node: 6.2.2-lem-root · Lean: not yet stated
 
 *Proof.* The root is the first key of the permutation. So the root is $r$ for exactly $(n-1)!$ permutations, which is the fraction $1/n$. Take the permutations that start with $r$. The remaining $n-1$ places hold the $r-1$ smaller keys and the $n-r$ larger keys, mixed in any way. The left subtree depends only on the order of the smaller keys, and the right subtree depends only on the order of the larger keys, because a key smaller than $r$ goes into the left subtree and meets only nodes of that subtree. A permutation of the $n-1$ places is the same as the choice of the positions of the smaller keys, an order of the smaller keys and an order of the larger keys. All $\binom{n-1}{r-1}(r-1)!(n-r)!$ choices occur once and have the same probability. So the two orders are independent and uniform, and the two subtrees are independent random trees. The formula for $P(T)$ follows, and it fixes $P(T)$ by induction on $n$. $\square$
 
-**Theorem C6.6.2.2.8 (the mean cost of a random tree).** Let $C_N$ be the mean number of comparisons of a successful search for a key chosen at random among the $N$ keys of a random tree, and $C'_N$ the mean number for an unsuccessful search for a gap chosen at random among the $N+1$ gaps. Then
+**Theorem C6.6.2.2.9 (the mean cost of a random tree).** Let $C_N$ be the mean number of comparisons of a successful search for a key chosen at random among the $N$ keys of a random tree, and $C'_N$ the mean number for an unsuccessful search for a gap chosen at random among the $N+1$ gaps. Then
 $$C'_N=2H_{N+1}-2,\qquad C_N=2\Bigl(1+\frac1N\Bigr)H_N-3\quad(N\ge1),\qquad\text{where }H_n=1+\tfrac12+\cdots+\tfrac1n.$$
 
 Node: 6.2.2-thm-mean · Lean: not yet stated
@@ -109,11 +109,11 @@ Node: 6.2.2-table-average · Lean: not yet stated
 
 ### Algorithms and programs
 
-The algorithm of this part is Algorithm T of the last file. The cost in comparisons is the depth of the node, and the theorem above gives its mean. The mean number of comparisons to build a random tree of $N$ keys is the sum $C'_0+\cdots+C'_{N-1}=N(C_N-1)$ by Part 1 of the proof. The value for $N=30$ is $30\cdot4.2563\approx127.7$.
+The algorithm of this part is Algorithm 6.2.2T of the first file. The cost in comparisons is the depth of the node, and the theorem above gives its mean. The mean number of comparisons to build a random tree of $N$ keys is the sum $C'_0+\cdots+C'_{N-1}=N(C_N-1)$ by Part 1 of the proof. The value for $N=30$ is $30\cdot4.2563\approx127.7$.
 
 ### The exercises
 
-The table of all $49$ exercises of Section 6.2.2 is in the third file. Exercises 6.2.2-6, 6.2.2-7 and 6.2.2-8 go beyond the mean and ask about the distribution of the cost.
+The table of all $49$ exercises of Section 6.2.2 is in the third file. Exercises 6.2.2-6 and 6.2.2-8 go beyond the mean and ask for the distribution of the cost of one insertion and of the path length. Exercise 6.2.2-7 asks for the mean cost of a search for the $m$th largest key.
 
 ### Lean
 
@@ -121,4 +121,4 @@ Mathlib has the harmonic numbers as `harmonic`, with `log_add_one_le_harmonic` a
 
 ### Notes and history
 
-The proof makes no use of the shape of the trees. It uses only that the $j$-th key falls into a random gap. Random trees are not the whole story: after many deletions and insertions the trees can leave the random class, and the next file proves the first result of this kind.
+The proof makes no use of the shape of the trees. It uses only that the $j$-th key falls into a random gap. Random trees are not the whole story. The next file proves that one random deletion keeps a random tree random, and it notes that long runs of deletions and insertions can still leave the random class.

@@ -1,7 +1,7 @@
 ---
 title: Deletion from a binary search tree
 follows: "6.2.2"
-nodes: ["Algorithm 6.2.2D", "6.2.2-lem-splice", "Theorem 6.2.2H"]
+nodes: ["Algorithm 6.2.2D", "6.2.2-lem-splice", "Theorem 6.2.2H", "6.2.2-(10)"]
 sources: [Knu98]
 reads_with: []
 requires: [P4, P5]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Deletion from a binary search tree
 
@@ -27,7 +27,7 @@ A table that grows must also lose entries. A node with one empty subtree is easy
 
 ### Definitions, results and proofs
 
-**Lemma C6.6.2.2.9 (cutting out the smallest key).** Let $T$ be a random tree on $m\ge1$ keys. Let $T^-$ be the tree obtained by replacing the node of the smallest key by its right subtree. Then $T^-$ is a random tree on the other $m-1$ keys.
+**Lemma C6.6.2.2.10 (cutting out the smallest key).** Let $T$ be a random tree on $m\ge1$ keys. Let $T^-$ be the tree obtained by replacing the node of the smallest key by its right subtree. Then $T^-$ is a random tree on the other $m-1$ keys.
 
 Node: 6.2.2-lem-splice · Lean: not yet stated
 
@@ -39,7 +39,7 @@ Node: 6.2.2-lem-splice · Lean: not yet stated
 
 *Proof.* Let $\pi$ be an order of the $m$ keys, and let $\pi^-$ be the order $\pi$ with the key $1$ removed (call the smallest key $1$). Claim: the tree of $\pi^-$ is the tree of $\pi$ with the node $1$ cut out. Then the lemma follows: if $\pi$ is uniform, then $\pi^-$ is a uniform order of the remaining keys. Proof of the claim by induction on the number of keys inserted. Let $t_j$ be the tree after the first $j$ keys of $\pi$ and let $t'_j$ be the tree of the first $j$ keys of $\pi$ without $1$. Before the key $1$ arrives, $t_j=t'_j$. When $1$ arrives, it goes left at every node, so it becomes a leaf at the left end, and cutting it out gives back the tree before. Let a key $k>1$ arrive later. The path of $k$ in $t_j$ may pass through the node $1$. There $k>1$ sends it to the right subtree of $1$. In the tree with $1$ cut out, the right subtree of $1$ stands in the place of the node $1$, so the path continues in the same way. Every other node of the path is the same. So $k$ is attached to the same link in both trees, and the cut of the new tree is the new tree of the cut. $\square$
 
-**Theorem C6.6.2.2.10 (Hibbard).** Let $n\ge0$. Let $T$ be a random tree on the keys $1,\ldots,n+1$. Let $x$ be one of these keys, chosen with equal probabilities and independently of $T$. Delete $x$ from $T$ with Algorithm D of this part, and renumber the remaining keys by their order as $1,\ldots,n$. The result is a random tree on $1,\ldots,n$.
+**Theorem C6.6.2.2.11 (Hibbard).** Let $n\ge0$. Let $T$ be a random tree on the keys $1,\ldots,n+1$. Let $x$ be one of these keys, chosen with equal probabilities and independently of $T$. Delete $x$ from $T$ with Algorithm D of this part, and renumber the remaining keys by their order as $1,\ldots,n$. The result is a random tree on $1,\ldots,n$.
 
 Node: Theorem 6.2.2H · Lean: not yet stated
 
@@ -63,7 +63,7 @@ So the new root is uniform. In every way that leads to the root $j$, the new lef
 
 ### Algorithms and programs
 
-**Algorithm C6.6.2.2.11 (deletion from a binary search tree).** Input: a binary search tree and a link $Q$ that points to the node to be deleted. Output: the tree without this node. The algorithm changes the link $Q$.
+**Algorithm C6.6.2.2.12 (deletion from a binary search tree).** Input: a binary search tree and a link $Q$ that points to the node to be deleted. Output: the tree without this node. The algorithm changes the link $Q$.
 
 Node: Algorithm 6.2.2D · Lean: not yet stated
 
@@ -108,6 +108,21 @@ function tree_delete(Q):                 // Q is a link to the node T
 *Cost.* The algorithm follows one path down the tree and changes at most $4$ links at the end. The number of steps is at most the height of the right subtree of the deleted node. Exercise 6.2.2-12 asks how often the first test succeeds when the deleted key is chosen at random.
 
 *Remark on the empty left subtree.* The algorithm has no separate test for a node with an empty left subtree and a nonempty right subtree. The two other branches handle it: the left link that they copy is null.
+
+**Theorem C6.6.2.2.13 (the mean length of the walk to the successor).** Delete a key chosen at random from a random tree of $N\ge1$ keys with the algorithm above. The mean number of steps down the left spine of the right subtree, that is the mean number of assignments to $S$, is
+$$\frac12+\frac{\frac12-H_N}{N}.$$
+
+Node: 6.2.2-(10) · Lean: not yet stated
+
+*Explanation.* The mean is below $\frac12$, so the walk is short on the average, although Exercise 6.2.2-11 shows that it can be long in the worst case.
+
+*Example.* For $N=3$ the value is $\frac12+(\frac12-\frac{11}6)/3=\frac1{18}$. A program ran the algorithm on all $3!\cdot3=18$ pairs of an order and a key, and only one pair makes one step. The program gives $\frac5{48}$, $\frac{43}{300}$, $\frac7{40}$ and $\frac{197}{980}$ for $N=4,5,6,7$, and the formula agrees each time.
+
+*Proof.* Let the deleted node $T$ be on the level $l$, and let the external node that follows $T$ in symmetric order be on the level $k$. If $T$ has no right child, this external node is the right link of $T$ and $k=l+1$. Otherwise it is the left link of the successor $S$, which lies on the level $k-1$, while the right child of $T$ lies on the level $l+1$. So the walk makes $k-l-2$ steps when $T$ has a right child, and $0=(k-l-2)+1$ steps when it has none. Hence the mean number of steps is the mean of $k-l-2$ plus the probability that $T$ has no right child.
+
+The mean of $l$ is $I/N$, where $I$ is the internal path length. Each external node except the leftmost one follows exactly one internal node, so the mean of $k$ is $(E-d)/N$, where $E$ is the external path length and $d$ the level of the leftmost external node. Since $E=I+2N$, the mean of $k-l-2$ is $(2N-d)/N-2=-d/N$. The leftmost external node lies below the keys that were smaller than all earlier keys when they arrived, so $d$ counts the left-to-right minima in the order of insertion. Its mean is $H_N$ by Section 1.2.10. So the mean of $k-l-2$, over random trees, is $-H_N/N$.
+
+A random tree has $N+1$ null links. The mirror order, which replaces each key $x$ by $N+1-x$, is again uniform and exchanges left with right, so the mean number of null right links is $(N+1)/2$. So $T$ has no right child with the probability $(N+1)/(2N)$. The sum is $-H_N/N+\frac12+\frac1{2N}$, the stated value. $\square$
 
 ### The exercises
 
@@ -171,4 +186,4 @@ The deletion and the theorem of Hibbard are not stated in Lean yet.
 
 ### Notes and history
 
-The theorem is due to T. N. Hibbard, 1962. Its proof here follows the root of the tree, so it needs no list of the permutations that give a tree. The deletion treats the left and the right sides in different ways, and a long run of insertions and deletions can still change the shape of the trees. Exercise 6.2.2-13 asks if the deletion of the root of a random tree leaves a random tree, and Exercise 6.2.2-16 asks if the deletion commutes.
+The theorem is due to T. N. Hibbard, 1962. Its proof here follows the root of the tree, so it needs no list of the permutations that give a tree. The deletion treats the left and the right sides in different ways, and a long run of insertions and deletions can still change the shape of the trees. Gary Knott observed in 1972 that one random insertion after a deletion already makes the shapes nonrandom. J. L. Eppinger (1983) found by experiment that the path length first drops a little and then grows to a steady state that is worse than that of a random tree when $N$ exceeds about $150$. He also found that a deletion that alternates between the algorithm and its mirror image gives a much better steady state. J. Culberson and J. I. Munro (1989, 1990) studied the steady state further. These results come from experiments, and Exercise 6.2.2-48 asks for a rigorous analysis of the steady state. Exercise 6.2.2-13 asks if the deletion of the root of a random tree leaves a random tree, and Exercise 6.2.2-16 asks if the deletion commutes.
