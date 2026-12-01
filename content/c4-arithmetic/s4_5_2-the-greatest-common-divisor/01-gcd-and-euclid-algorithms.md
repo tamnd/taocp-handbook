@@ -9,17 +9,17 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The gcd, Euclid's algorithm and its relatives
 
 ### Overview
 
-Section 4.5.2 defines the gcd and the lcm and proves the identities that link them. It then builds the methods to compute a gcd in the order of their age: Euclid's original method, the modern form with a remainder, the extended form with coefficients, the binary method of Stein, the method for many numbers, and the method of Lehmer for numbers of many words. A long analysis at the end explains why the binary method needs about $0.7$ subtractions for each bit of its inputs. The section uses the factorization of integers into primes (Section 1.2.4), the sum of the reciprocal squares (Section 1.2.7), and the MIX computer with a few added binary instructions. It prepares Section 4.5.3, which counts the division steps, and Section 4.5.4, which needs the gcd in every factoring method.
+Section 4.5.2 defines the gcd and the lcm and proves the identities that link them. It then gives the methods to compute a gcd in this order: Euclid's original method, the modern form with a remainder, the binary method of Stein, the method for many numbers, the extended form with coefficients, the solution of linear equations in integers, and the method of Lehmer for numbers of many words. A long analysis at the end explains why the binary method needs about $0.7$ subtractions for each bit of its inputs. The section uses the factorization of integers into primes (Section 1.2.4), the sum of the reciprocal squares (Section 1.2.7), and the MIX computer with a few added binary instructions. It prepares Section 4.5.3, which counts the division steps, and Section 4.5.4, which needs the gcd in every factoring method.
 
 ### The ideas
 
-**The gcd is the largest common divisor, and it is also the smallest positive combination.** The first meaning is the definition. The second meaning is a theorem: the set of all numbers $ux+vy$ has a smallest positive member, and this member is the gcd. This is why a gcd algorithm that keeps track of the coefficients can solve the equation $ux+vy=\gcd(u,v)$ at no extra cost.
+**The gcd is the largest common divisor, and it is also the smallest positive combination.** The first meaning is the definition. The second meaning is a theorem: the set of all numbers $ux+vy$ has a smallest positive member, and this member is the gcd. This is why a gcd algorithm that keeps track of the coefficients can solve the equation $ux+vy=\gcd(u,v)$ at a small extra cost.
 
 **Subtract a multiple, keep the gcd.** The pair $(u,v)$ and the pair $(v,u-qv)$ have the same common divisors, for every integer $q$. Euclid's method chooses $q=\lfloor u/v\rfloor$ so that the new number $u-qv$ is smaller than $v$. The numbers fall, and the gcd stays. When the second number is zero, the first is the answer.
 
@@ -31,7 +31,7 @@ Section 4.5.2 defines the gcd and the lcm and proves the identities that link th
 
 ### Definitions, results and proofs
 
-**Definition C4.4.5.2.1 (the gcd and the lcm, TAOCP Section 4.5.2).** For integers $u$ and $v$ that are not both zero, $\gcd(u,v)$ is the largest integer that divides both. Put $\gcd(0,0)=0$. For $u,v\ne0$, $\operatorname{lcm}(u,v)$ is the smallest positive integer that both $u$ and $v$ divide, and $\operatorname{lcm}(u,0)=\operatorname{lcm}(0,v)=0$. The numbers are relatively prime, written $u\perp v$, if $\gcd(u,v)=1$. Then $\gcd(u,v)=\gcd(v,u)$, $\gcd(u,v)=\gcd(-u,v)$ and $\gcd(u,0)=|u|$.
+**Definition C4.4.5.2.1 (the gcd and the lcm, TAOCP eqs. 4.5.2-(1) to (4)).** For integers $u$ and $v$ that are not both zero, $\gcd(u,v)$ is the largest integer that divides both. Put $\gcd(0,0)=0$. For $u,v\ne0$, $\operatorname{lcm}(u,v)$ is the smallest positive integer that both $u$ and $v$ divide, and $\operatorname{lcm}(u,0)=\operatorname{lcm}(0,v)=0$. The numbers are relatively prime, written $u\perp v$, if $\gcd(u,v)=1$. Then $\gcd(u,v)=\gcd(v,u)$, $\gcd(u,v)=\gcd(-u,v)$ and $\gcd(u,0)=|u|$.
 
 Node: 4.5.2-def-gcd · Lean: not yet stated
 
@@ -49,7 +49,7 @@ Node: 4.5.2-(6) · Lean: not yet stated
 
 *Example.* Take $u=12$, $v=18$, $w=30$. The exponent vectors for the primes $(2,3,5)$ are $(2,1,0)$, $(1,2,0)$ and $(1,1,1)$. Then $\operatorname{lcm}(u,v)=36$ and $\operatorname{lcm}(u,w)=60$, with $\gcd(36,60)=12$. On the other side $\gcd(v,w)=6$ and $\operatorname{lcm}(12,6)=12$. For the second law, $\gcd(u,v)=6$ and $\gcd(u,w)=6$ with $\operatorname{lcm}(6,6)=6$, and $\operatorname{lcm}(v,w)=90$ with $\gcd(12,90)=6$. The product law gives $12\cdot18=216=6\cdot36$.
 
-*Proof.* A positive integer $d$ divides $u$ if and only if $d_p\le u_p$ for every prime $p$ (the factorization is unique). So $d$ is a common divisor of $u$ and $v$ if and only if $d_p\le\min(u_p,v_p)$ for all $p$. The number $\prod_pp^{\min(u_p,v_p)}$ is a common divisor and it is the largest, which proves the formula for the gcd. In the same way $d$ is a common multiple if and only if $d_p\ge\max(u_p,v_p)$ for all $p$, and the smallest one is $\prod_pp^{\max(u_p,v_p)}$. Now the identities become identities between exponents, prime by prime. Put $a=u_p$, $b=v_p$, $c=w_p$. First, $\min(a+c,b+c)=\min(a,b)+c$ and the same for $\max$: this gives the first pair. Second, $\min(a,b)+\max(a,b)=a+b$, since the two numbers are $a,b$ in some order: this gives $uv=\gcd\cdot\operatorname{lcm}$. Third, $\min(\max(a,b),\max(a,c))=\max(a,\min(b,c))$. To see it, let $b\le c$ without loss of generality. Then $\max(a,b)\le\max(a,c)$, so the left side is $\max(a,b)$, and the right side is $\max(a,b)$ too, because $\min(b,c)=b$. The fourth identity is the same argument with $\min$ and $\max$ exchanged. If $w=0$ or if one of $u,v$ is zero the identities are checked at once from the definition: for example $\gcd(0,v)\,w=vw=\gcd(0,vw)$, and $0\cdot v=v\cdot\operatorname{lcm}(0,v)=0$. $\blacksquare$
+*Proof.* A positive integer $d$ divides $u$ if and only if $d_p\le u_p$ for every prime $p$ (the factorization is unique). So $d$ is a common divisor of $u$ and $v$ if and only if $d_p\le\min(u_p,v_p)$ for all $p$. The number $\prod_pp^{\min(u_p,v_p)}$ is a common divisor and it is the largest, which proves the formula for the gcd. In the same way $d$ is a common multiple if and only if $d_p\ge\max(u_p,v_p)$ for all $p$, and the smallest one is $\prod_pp^{\max(u_p,v_p)}$. Now the identities become identities between exponents, prime by prime. Put $a=u_p$, $b=v_p$, $c=w_p$. First, $\min(a+c,b+c)=\min(a,b)+c$ and the same for $\max$: this gives the first pair. Second, $\min(a,b)+\max(a,b)=a+b$, since the two numbers are $a,b$ in some order: this gives $uv=\gcd\cdot\operatorname{lcm}$. Third, $\min(\max(a,b),\max(a,c))=\max(a,\min(b,c))$. To see it, let $b\le c$ without loss of generality. Then $\max(a,b)\le\max(a,c)$, so the left side is $\max(a,b)$, and the right side is $\max(a,b)$ too, because $\min(b,c)=b$. The fourth identity is the same argument with $\min$ and $\max$ exchanged. If $w=0$ or if one of $u,v$ is zero the identities are checked at once from the definition: for example $\gcd(0,v)\,w=vw=\gcd(0,vw)$, and $0\cdot v=\gcd(0,v)\cdot\operatorname{lcm}(0,v)=v\cdot0$. $\blacksquare$
 
 **Theorem C4.4.5.2.3 (the gcd is the smallest positive combination, TAOCP Section 4.5.2, Eq. (15)).** Let $u$ and $v$ be integers that are not both zero. The set $S=\{ux+vy:x,y\in\mathbb Z\}$ contains a smallest positive element, and this element is $\gcd(u,v)$. Every common divisor of $u$ and $v$ divides $\gcd(u,v)$.
 
@@ -61,7 +61,7 @@ Node: 4.5.2-thm-bezout · Lean: `Nat.gcd_eq_gcd_ab`, `Int.gcd_eq_gcd_ab`, from M
 
 *Proof.* The set $S$ contains $u^2+v^2>0$, so it has a smallest positive element $g=ux_0+vy_0$. Divide $u$ by $g$: $u=qg+r$ with $0\le r<g$. Then $r=u-q(ux_0+vy_0)$ is in $S$ and is smaller than $g$, so $r=0$ and $g\mid u$. In the same way $g\mid v$. So $g$ is a common divisor. A common divisor $d$ of $u$ and $v$ divides $ux_0+vy_0=g$. Hence $|d|\le g$, so $g$ is the largest common divisor. Every common divisor divides $g$, which is the second claim. $\blacksquare$
 
-**Lemma C4.4.5.2.4 (subtracting a multiple, TAOCP Eq. 4.5.2-(13)).** For all integers $u$, $v$ and $q$ we have $\gcd(u,v)=\gcd(v,u-qv)$.
+**Lemma C4.4.5.2.4 (subtracting a multiple, TAOCP Eq. 4.5.2-(13)).** For all integers $u$, $v$ and $q$, $\gcd(u,v)=\gcd(v,u-qv)$.
 
 Node: 4.5.2-(13) · Lean: `Nat.gcd_rec`, from the core library of Lean
 
@@ -79,7 +79,7 @@ Node: 4.5.2-(14) · Lean: not yet stated
 
 *Example.* $\gcd(84,36,60,132)$: $\gcd(60,132)=12$, then $\gcd(36,12)=12$, then $\gcd(84,12)=12$. Also $\gcd(36,12,84)=\gcd(36,\gcd(12,84))=\gcd(36,12)=12$.
 
-*Proof.* An integer $d$ divides $u_1,\dots,u_n$ if and only if it divides $u_1$ and it divides every one of $u_2,\dots,u_n$. By Theorem C4.4.5.2.3, applied to the numbers $u_2,\dots,u_n$ in turn, a number divides all of $u_2,\dots,u_n$ if and only if it divides $\gcd(u_2,\dots,u_n)$. So the common divisors of $u_1,\dots,u_n$ are the common divisors of $u_1$ and $\gcd(u_2,\dots,u_n)$. If all of $u_2,\dots,u_n$ are zero the inner gcd is $0$ and the claim holds as $\gcd(u_1,0)=|u_1|$. If some $u_j=\pm1$, the gcd divides $1$. $\blacksquare$
+*Proof.* Prove by induction on $n$ the stronger claim that the common divisors of $u_1,\dots,u_n$ are exactly the divisors of $\gcd(u_1,\dots,u_n)$, together with the identity. For $n=2$ the claim is the last part of Theorem C4.4.5.2.3, and for $u_1=u_2=0$ it holds because every integer divides $0$. For $n>2$, an integer $d$ divides $u_1,\dots,u_n$ if and only if it divides $u_1$ and every one of $u_2,\dots,u_n$. By the induction hypothesis the second condition says that $d$ divides $g'=\gcd(u_2,\dots,u_n)$. So the common divisors of $u_1,\dots,u_n$ are the common divisors of $u_1$ and $g'$, which are the divisors of $\gcd(u_1,g')$ by the case $n=2$. The largest of them is $\gcd(u_1,g')$, which is the identity. If some $u_j=\pm1$, every common divisor divides $1$, so the gcd is $1$. $\blacksquare$
 
 **Theorem C4.4.5.2.6 (Dirichlet: the chance that two integers are coprime, TAOCP Theorem 4.5.2D).** Let $q_n$ be the number of ordered pairs $(u,v)$ with $1\le u,v\le n$ and $u\perp v$. Then $q_n/n^2\to6/\pi^2\approx0.6079271$ as $n\to\infty$. More exactly $q_n=\sum_{k\ge1}\mu(k)\lfloor n/k\rfloor^2$, where $\mu$ is the function of Möbius ($\mu(1)=1$, $\mu(k)=(-1)^r$ if $k$ is the product of $r$ distinct primes, and $\mu(k)=0$ if a square of a prime divides $k$).
 
@@ -102,7 +102,7 @@ The limit is $0.6079$ to four digits.
 
 Step 2: $q_n=\sum_{u,v\le n}\sum_{d\mid\gcd(u,v)}\mu(d)=\sum_{d\ge1}\mu(d)\,\#\{(u,v):d\mid u,\,d\mid v\}=\sum_d\mu(d)\lfloor n/d\rfloor^2$, where the terms with $d>n$ are zero.
 
-Step 3: for $d\le n$, with $x=n/d$ we have $0\le x^2-\lfloor x\rfloor^2=(x-\lfloor x\rfloor)(x+\lfloor x\rfloor)<2x$. So $\bigl|q_n-n^2\sum_{d\le n}\mu(d)d^{-2}\bigr|\le\sum_{d\le n}2n/d\le2n(1+\ln n)$. Divide by $n^2$. The error goes to $0$. The tail $\sum_{d>n}|\mu(d)|d^{-2}<1/n$ also goes to $0$. Hence $q_n/n^2\to M=\sum_{d\ge1}\mu(d)d^{-2}$, a convergent series.
+Step 3: for $d\le n$, with $x=n/d$, $0\le x^2-\lfloor x\rfloor^2=(x-\lfloor x\rfloor)(x+\lfloor x\rfloor)<2x$. So $\bigl|q_n-n^2\sum_{d\le n}\mu(d)d^{-2}\bigr|\le\sum_{d\le n}2n/d\le2n(1+\ln n)$. Divide by $n^2$. The error goes to $0$. The tail $\sum_{d>n}|\mu(d)|d^{-2}<1/n$ also goes to $0$. Hence $q_n/n^2\to M=\sum_{d\ge1}\mu(d)d^{-2}$, a convergent series.
 
 Step 4: both series $\sum\mu(d)d^{-2}$ and $\sum m^{-2}$ converge absolutely, so their product is $\sum_{d,m}\mu(d)(dm)^{-2}=\sum_{N\ge1}N^{-2}\sum_{d\mid N}\mu(d)=1$ by Step 1, since only $N=1$ remains. So $M\cdot\pi^2/6=1$, and $M=6/\pi^2$. $\blacksquare$
 
@@ -121,7 +121,7 @@ Node: 4.5.2-thm-unique-cofactors · Lean: not yet stated
 
 *Proof.* The first claim is the invariant (16) of the algorithm and the fact that the $u_3,v_3$ part of the algorithm is Algorithm C4.4.5.2.9 (Euclid's algorithm), so $u_3=g$ at the end. For the second claim, look at the determinant $\Delta=u_1v_2-u_2v_1$ of the two coefficient pairs. At the start $\Delta=1\cdot1-0\cdot0=1$. A step replaces $(u_1,u_2)$ by $(v_1,v_2)$ and $(v_1,v_2)$ by $(u_1-qv_1,u_2-qv_2)$, and this changes $\Delta$ to $v_1(u_2-qv_2)-v_2(u_1-qv_1)=-\Delta$. So $\Delta=(-1)^T$ at the end. Also $uv_1+vv_2=v_3=0$, so $(v_1,v_2)$ is a multiple $c\,(v/g,-u/g)$ of the pair of coprime integers, with $c\in\mathbb Z$ (as $v/g\perp u/g$). Then $\Delta=u_1(-cu/g)-u_2(cv/g)=-c(uu_1+vu_2)/g=-c$. So $c=-(-1)^T=(-1)^{T+1}$.
 
-For the third claim we show by induction on the steps that the two coefficient vectors have, in each coordinate, entries of opposite sign (zero counts as both signs). At the start: $(1,0)$ and $(0,1)$. If $a$ and $b$ are in the same coordinate with $ab\le0$, and $q\ge0$, then $a-qb$ has the sign of $a$ (or is zero) and $|a-qb|=|a|+q|b|$. The new pair is $(b,\,a-qb)$, and again the two entries have opposite signs. In particular, in every step $|{\rm new}\ v_1|=|u_1|+q|v_1|\ge|v_1|$, and the same for the second coordinate. At the last step the vector $(u_1,u_2)$ is the old $(v_1,v_2)$, and $|(v_1,v_2)|$ never decreases in a step, so at the end $|u_1|\le|v_1|=v/g$ and $|u_2|\le|v_2|=u/g$. This needs at least one step, which is true since $v>0$.
+For the third claim, show by induction on the steps that the two coefficient vectors have, in each coordinate, entries of opposite sign (zero counts as both signs). At the start: $(1,0)$ and $(0,1)$. If $a$ and $b$ are in the same coordinate with $ab\le0$, and $q\ge0$, then $a-qb$ has the sign of $a$ (or is zero) and $|a-qb|=|a|+q|b|$. The new pair is $(b,\,a-qb)$, and again the two entries have opposite signs. In particular, a step with $q\ge1$ gives $|{\rm new}\ v_1|=|u_1|+q|v_1|\ge|v_1|$, and the same for the second coordinate. The algorithm makes at least one step, since $v>0$, and its last step has $q=u_3/v_3\ge1$, since $u_3>0$ at that time. The last step makes the new $(u_1,u_2)$ equal to the old $(v_1,v_2)$, and the new $(v_1,v_2)$ is at least as large in each coordinate. So at the end $|u_1|\le|v_1|=v/g$ and $|u_2|\le|v_2|=u/g$.
 
 For the last claim, if $ux+vy=g$ then $u(x-u_1)+v(y-u_2)=0$, so $(u/g)(x-u_1)=-(v/g)(y-u_2)$. Since $u/g\perp v/g$, the number $v/g$ divides $x-u_1$: write $x-u_1=k\,v/g$. Then $y-u_2=-k\,u/g$. Conversely each such pair is a solution since $u(v/g)-v(u/g)=0$. $\blacksquare$
 
@@ -157,7 +157,7 @@ The numbers $100$ and $37$ are relatively prime. A second run, $A=1547$ and $C=1
 
 *Correctness.* The invariant is: $\gcd(A,C)$ equals the gcd of the input, and $A>C>1$ after the first round. By Lemma C4.4.5.2.4, $\gcd(A,C)=\gcd(C,A-qC)$ with $q=\lfloor A/C\rfloor$, and $A-qC=A\bmod C$. If $C\mid A$ the gcd is $C$. If $A\bmod C=1$ the gcd is $\gcd(C,1)=1$. Otherwise $r\ge2$, so the next value of $C$ is above $1$. The value of $C$ decreases strictly in every round, because $r<C$. So the loop ends.
 
-*Cost.* One division in each round, at most $C-1$ rounds. The better bounds come from Section 4.5.3. The subtractive form costs about $\lfloor A/C\rfloor$ steps in a round, so it needs about $10^6$ steps for the pair $(10^6,1)$ where the method with division needs one.
+*Cost.* One division in each round, at most $C-1$ rounds. The better bounds come from Section 4.5.3. The subtractive form costs about $\lfloor A/C\rfloor$ subtractions in a round, so it needs $500000$ subtractions for the pair $(10^6+1,2)$, where the method with division needs one round.
 
 **Algorithm C4.4.5.2.9 (Euclid's algorithm by remainders, TAOCP Algorithm 4.5.2A).** Input: integers $u,v\ge0$. Output: $\gcd(u,v)$. For arbitrary integers use $|u|$ and $|v|$.
 
@@ -310,7 +310,7 @@ The general solution is $x=112-41t$, $y=5-2t$, $z=19t-51$ for all integers $t$. 
 
 *Correctness.* The invariant is: the set of integer solutions of the original system is the set of images of the integer solutions of the current system under the substitutions made so far. A substitution $x_0=t-\sum\lfloor c_i/c\rfloor x_i$ is a bijection between integer vectors $(x_0,x_1,\dots)$ and integer vectors $(t,x_1,\dots)$, since the formula for $t$ is its inverse. The case in which $c$ divides every $c_i$ is a solved equation. The measure that falls is the pair (number of equations, least nonzero absolute coefficient) in the lexicographic order: a deleted equation lowers the first part, and a new variable replaces the least coefficient $c$ by the new coefficient $c$ in the same equation but with all other coefficients below $c$, so the next least coefficient is below $c$. So the loop ends.
 
-*Cost.* The steps for one equation $ux+vy=1$ follow the steps of Algorithm C4.4.5.2.11. Methods with better control of the growth of coefficients exist, and the book points to the literature.
+*Cost.* The steps for one equation $ux+vy=1$ follow the steps of Algorithm C4.4.5.2.11. Methods with better control of the growth of coefficients exist in the literature.
 
 **Algorithm C4.4.5.2.14 (the binary gcd, TAOCP Algorithm 4.5.2B).** Input: positive integers $u$ and $v$. Output: $\gcd(u,v)$. The method uses only subtraction, halving and a parity test.
 
@@ -343,7 +343,7 @@ loop:
 
 The loop stops with $u=21$. The answer is $21\cdot2^1=42$. The subtractions done, counting the last one that gives $0$, are $5$, and the halvings are $9$. Check: $\gcd(4410,1848)=42$.
 
-*Correctness.* The invariant at the start of the loop is $\gcd(u,v)\cdot2^k=\gcd(u_0,v_0)$ with $u_0,v_0$ the inputs, and the gcd of the pair that $t$ and the other number make: $\gcd(u,v)=\gcd(|t|,\text{the one of }u,v\text{ that }t\text{ does not replace})$. In more detail: after the removal of the common powers, one of $u,v$ is odd, so $\gcd(u,v)=\gcd(u,v)$ with every factor $2$ of the even number removable (fact two). The halving of $t$ keeps the gcd with the odd number by fact two, since the other number of the pair is odd. A subtraction keeps it by fact three. Both numbers stay odd after the first pass, so $t=u-v$ is even or zero (fact four). The value $\max(u,v)$ falls in every pass, since $|t|<\max(u,v)$ and $|t|/2^j\le|t|$. So the loop ends. At the end $u=v$, and $\gcd(u,u)=u$.
+*Correctness.* Let $u_0,v_0$ be the inputs. After the first line, $\gcd(u_0,v_0)=2^k\gcd(u,v)$ by fact one, and $u$ or $v$ is odd. Call $w$ the number of the pair that $t$ is about to replace: $w=v$ when $t<0$ and $w=u$ when $t>0$. The invariant at the top of the loop is $2^k\gcd(|t|,w')=\gcd(u_0,v_0)$, where $w'$ is the other number of the pair, and $w'$ is odd. At the start $t=-v$ with $w'=u$ odd, or $t=u$ with $w'=v$ odd. Halving $t$ keeps $\gcd(|t|,w')$ by fact two, since $w'$ is odd. When $t$ is odd it replaces $w$, so both $u$ and $v$ are odd, and $\gcd(u,v)\cdot2^k=\gcd(u_0,v_0)$. Then $t\leftarrow u-v$ keeps the gcd by fact three, $t$ is even or zero by fact four, and the number that $t$ will replace is the larger one, so the other number is odd again. From the second pass on, the odd part of $|t|<\max(u,v)$ replaces the larger number, so $u+v$ falls in each pass and the loop ends. It ends with $t=0$, that is $u=v$, and $\gcd(u,u)=u$.
 
 *Cost.* The costs are the numbers $A=k$, $S$ (subtractions, including the last), and $H$ (halvings after the first loop). The number $S$ is never above $1+\lfloor\lg\max(u,v)\rfloor$ (equation (66) below). The next program and the analysis give the cycles.
 
@@ -406,7 +406,7 @@ Node: 4.5.2-thm-binary-cost · Lean: not yet stated
 $$\frac1{1+2^k/x}\le X\le\frac1{1+2^kx},$$
 and so
 $$G_{n+1}(x)=\sum_{k\ge1}2^{-k}\Bigl(G_n\bigl(\tfrac1{1+2^k/x}\bigr)-G_n\bigl(\tfrac1{1+2^kx}\bigr)\Bigr),\qquad G_0(x)=1-x.$$
-The limit $G(x)=\lim G_n(x)$ is assumed to exist (the book has no proof of this), and it satisfies the same equation, with $G(0)=1$ and $G(1)=0$. With $S(x)=\sum_{k\ge1}2^{-k}G(1/(1+2^kx))$ we get $G(x)=S(1/x)-S(x)$. The functions have expansions $G(x)=\alpha(x)\lg x+\beta(x)+\sum_m(\gamma_m(x)\cos2\pi m\lg x+\delta_m(x)\sin2\pi m\lg x)$ and $\rho(x)=G(1+x)=\rho_1x+\rho_2x^2+\cdots$. The relation $2S(x)=S(2x)-\rho(2x)$ shows that the coefficient of $\lg x$ in $S$ is linear, $-\lambda x$, with
+The limit $G(x)=\lim G_n(x)$ is assumed to exist: experiments show a fast convergence, but the section gives no proof. The limit satisfies the same equation, with $G(0)=1$ and $G(1)=0$. With $S(x)=\sum_{k\ge1}2^{-k}G(1/(1+2^kx))$ we get $G(x)=S(1/x)-S(x)$. The functions have expansions $G(x)=\alpha(x)\lg x+\beta(x)+\sum_m(\gamma_m(x)\cos2\pi m\lg x+\delta_m(x)\sin2\pi m\lg x)$ and $\rho(x)=G(1+x)=\rho_1x+\rho_2x^2+\cdots$. The relation $2S(x)=S(2x)-\rho(2x)$ shows that the coefficient of $\lg x$ in $S$ is linear, $-\lambda x$, with
 $$\lambda=0.39792\,26811\,88316\,\ldots$$
 and $\rho_1=-\lambda$. The function $\alpha$ is $\tfrac32\lambda\psi(x)$ with $\psi(z)=\tfrac12\bigl(z+\psi(z/2)+\psi(z/(2+z))\bigr)$, $\psi(0)=0$, $\psi'(0)=1$.
 
@@ -420,7 +420,7 @@ Then $C\approx0.706N$ subtractions and $D\approx1.412N$ halvings. The text conje
 
 *The worst case.* The number $C$ of subtractions is at most $\max(m,n)+1$ (Eq. (66)), and this bound is reached. A direct run: $u=7$, $v=5$ with $m=n=2$. Both are odd, $t=-5$, so $v=5$ and $t=7-5=2$; one halving gives $1$, so $u=1$ and $t=1-5=-4$; two halvings give $-1$, so $v=1$ and $t=0$. There are $3=2+1$ subtractions. For all $m,n\le6$ and all odd and even inputs with $\lfloor\lg u\rfloor=m$ and $\lfloor\lg v\rfloor=n$, the largest number of subtractions is $\max(m,n)+1$. The proof of the bound is Exercise 4.5.2-37, and the choice of worst inputs is Exercise 4.5.2-36.
 
-*Cost of the model.* The model is a model: its quantities come from the assumption of fair coins. The book compares it with experiments and finds $C\approx\tfrac12m+0.203n+1.9-0.4(0.6)^{m-n}$ and $D\approx m+0.41n-0.5-0.7(0.6)^{m-n}$ for $m\ge n$ (Eq. (62)). The coefficients $\tfrac12$ and $1$ of $m$ are proved (Exercise 4.5.2-21). The coefficient $0.203$ should be $0.206$ after Brent's value $2/b$. The existence of the limit $G$ and the exactness of the model are open (Exercises 4.5.2-32 and 4.5.2-34).
+*Cost of the model.* The model is a model: its quantities come from the assumption of fair coins. The book compares it with experiments and finds $C\approx\tfrac12m+0.203n+1.9-0.4(0.6)^{m-n}$ and $D\approx m+0.41n-0.5-0.7(0.6)^{m-n}$ for $m\ge n$ (Eq. (62)). The coefficients $\tfrac12$ and $1$ of $m$ are proved (Exercise 4.5.2-21). The coefficient $0.203$ should be $0.206$ after Brent's value $2/b$. Whether (36) and (37) have only one continuous solution $G$, and a rigorous proof that the model describes the algorithm, are research problems (Exercises 4.5.2-32 and 4.5.2-34).
 
 **Algorithm C4.4.5.2.17 (Lehmer's method for large numbers, TAOCP Algorithm 4.5.2L).** Input: multiple-precision integers $u\ge v\ge0$ in radix $b$, and a single-precision size $p$ (digits). Output: $\gcd(u,v)$.
 
@@ -462,7 +462,7 @@ The first two quotients agree, so they are true. The third pair differs ($8\ne9$
 | 3 | $1562897$ | $322480$ | $4,1,5$ | $(-1,5,6,-29)$ | $(49503,\,25462)$ |
 | 4 | $49503$ | $25462$ | $1,1$ | $(1,-1,-1,2)$ | $(24041,\,1421)$ |
 
-Now $v=1421<10^4$ and Algorithm C4.4.5.2.9 finishes in $4$ divisions: $24041\bmod1421=1305$, $1421\bmod1305=116$, $1305\bmod116=29$, $116\bmod29=0$. The answer is $29$. Euclid's method on the full numbers needs $13$ divisions. Here the rounds replace $9$ of them by single-precision steps, and each round costs two products of a long number by a short one (four products, counting each of $u$ and $v$ twice).
+Now $v=1421<10^4$ and Algorithm C4.4.5.2.9 finishes in $4$ divisions: $24041\bmod1421=1305$, $1421\bmod1305=116$, $1305\bmod116=29$, $116\bmod29=0$. The answer is $29$. Euclid's method on the full numbers needs $13$ divisions. Here the rounds replace $9$ of them by single-precision steps, and each round costs four products of a long number by a short one, $Au$, $Bv$, $Cu$ and $Dv$.
 
 *Correctness.* Let $(u,v)$ be the pair at the start of a round, and $\hat u,\hat v$ the digits as above. The invariant after $s$ steps in the inner loop is: (i) the pair of Euclid's algorithm after $s$ steps on $(u,v)$ is $(Au+Bv,\ Cu+Dv)$, where $A,B,C,D$ are the entries of the product of the $s$ step matrices; (ii) the shadow values satisfy $\hat u_s=A\hat u+B\hat v$ and $\hat v_s=C\hat u+D\hat v$, since the same matrix acts on them. Let $\delta,\delta'$ in $[0,1)$ be the fractional parts of $u/b^k$ and $v/b^k$ at the start. Then $(Au+Bv)/b^k=\hat u_s+A\delta+B\delta'$. The entries $A$ and $B$ have opposite signs or zero, and $C,D$ also, so $A\delta+B\delta'$ lies between $B$ and $A$, and $C\delta+D\delta'$ between $D$ and $C$. Hence the true ratio after $s$ steps lies between the two corner ratios $(\hat u_s+B)/(\hat v_s+D)$ and $(\hat u_s+A)/(\hat v_s+C)$ (in one order or the other, by the signs of the entries). If both corner ratios have the same floor $q$, the true ratio has this floor, because the floor is monotone. So each emulated quotient is a true quotient, and the matrix is the correct product. A round does at least one true step, or it does a full division. So the pair decreases, and the loop ends when $v<b^p$. The stated bounds on the single-precision values, $0\le\hat u+A\le b^p$ and so on, follow from the formulas above and let all values stay in single precision.
 
@@ -486,31 +486,31 @@ The extended run uses the quotients $1,1,3,11,1,4$ of the first row and the coef
 
 ### The exercises
 
-The table lists the 42 exercises of Section 4.5.2. The ratings and markers come from the printed volume and agree with the map. The kinds are the classification of the writer. The Solution column says where a solution in X2 is expected. The volume X2 has no solution for Section 4.5.2 yet.
+The table lists the 42 exercises of Section 4.5.2. The ratings and markers come from the printed volume and agree with the map. The kinds of Exercises 4.5.2-1 to 4.5.2-21 are those of their solutions in X2, and the Solution column links to them. The other kinds are the classification of the writer, and these exercises have no solution in X2 yet.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 4.5.2-1 | 21 | M | K1 | not yet stated | not yet written |
-| 4.5.2-2 | 22 | M | K1 | not yet stated | not yet written |
-| 4.5.2-3 | 23 | M | K1 | not yet stated | not yet written |
-| 4.5.2-4 | 21 | M | K1 | not yet stated | not yet written |
-| 4.5.2-5 | 26 | ▶ M | K5 | not yet stated | not yet written |
-| 4.5.2-6 | 22 | M | K7 | not yet stated | not yet written |
-| 4.5.2-7 | 20 | M | K7 | not yet stated | not yet written |
-| 4.5.2-8 | 25 | ▶ M | K7 | not yet stated | not yet written |
-| 4.5.2-9 | 18 |  | K3 | not yet stated | not yet written |
-| 4.5.2-10 | 24 | ▶ HM | K1 | not yet stated | not yet written |
-| 4.5.2-11 | 22 | M | K3 | not yet stated | not yet written |
-| 4.5.2-12 | 24 | M | K3 | not yet stated | not yet written |
-| 4.5.2-13 | 23 | HM | K1 | not yet stated | not yet written |
-| 4.5.2-14 | 25 | ▶ HM | K3 | not yet stated | not yet written |
-| 4.5.2-15 | 21 | M | K3 | not yet stated | not yet written |
-| 4.5.2-16 | 22 | ▶ M | K5 | not yet stated | not yet written |
-| 4.5.2-17 | 20 | ▶ M | K5 | not yet stated | not yet written |
-| 4.5.2-18 | 24 | ▶ M | K5 | not yet stated | not yet written |
-| 4.5.2-19 | 21 |  | K3 | not yet stated | not yet written |
-| 4.5.2-20 | 37 | M | K7 | not yet stated | not yet written |
-| 4.5.2-21 | 26 | HM | K4 | not yet stated | not yet written |
+| 4.5.2-1 | 21 | M | K1 | not yet stated | X2, Exercise 4.5.2-1 |
+| 4.5.2-2 | 22 | M | K1 | not yet stated | X2, Exercise 4.5.2-2 |
+| 4.5.2-3 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.2-3 |
+| 4.5.2-4 | 21 | M | K1 | not yet stated | X2, Exercise 4.5.2-4 |
+| 4.5.2-5 | 26 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.2-5 |
+| 4.5.2-6 | 22 | M | K7 | not yet stated | X2, Exercise 4.5.2-6 |
+| 4.5.2-7 | 20 | M | K7 | not yet stated | X2, Exercise 4.5.2-7 |
+| 4.5.2-8 | 25 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.2-8 |
+| 4.5.2-9 | 18 |  | K3 | not yet stated | X2, Exercise 4.5.2-9 |
+| 4.5.2-10 | 24 | ▶ HM | K1 | not yet stated | X2, Exercise 4.5.2-10 |
+| 4.5.2-11 | 22 | M | K3 | not yet stated | X2, Exercise 4.5.2-11 |
+| 4.5.2-12 | 24 | M | K3 | not yet stated | X2, Exercise 4.5.2-12 |
+| 4.5.2-13 | 23 | HM | K1 | not yet stated | X2, Exercise 4.5.2-13 |
+| 4.5.2-14 | 25 | ▶ HM | K3 | not yet stated | X2, Exercise 4.5.2-14 |
+| 4.5.2-15 | 21 | M | K3 | not yet stated | X2, Exercise 4.5.2-15 |
+| 4.5.2-16 | 22 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.2-16 |
+| 4.5.2-17 | 20 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.2-17 |
+| 4.5.2-18 | 24 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.2-18 |
+| 4.5.2-19 | 21 |  | K3 | not yet stated | X2, Exercise 4.5.2-19 |
+| 4.5.2-20 | 37 | M | K3 | not yet stated | X2, Exercise 4.5.2-20 |
+| 4.5.2-21 | 26 | HM | K1 | not yet stated | X2, Exercise 4.5.2-21 |
 | 4.5.2-22 | 28 | M | K1 | not yet stated | not yet written |
 | 4.5.2-23 | 20 | ▶ M | K3 | not yet stated | not yet written |
 | 4.5.2-24 | 20 | M | K3 | not yet stated | not yet written |
@@ -533,14 +533,14 @@ The table lists the 42 exercises of Section 4.5.2. The ratings and markers come 
 | 4.5.2-41 | 22 | M | K3 | not yet stated | not yet written |
 | 4.5.2-42 | 30 | M | K3 | not yet stated | not yet written |
 
-Exercises 4.5.2-1 to 4.5.2-4 treat the identities of the gcd and the lcm. Exercises 4.5.2-5 and 4.5.2-9 are the ternary variant of the binary method and a hand calculation with both extensions. Exercises 4.5.2-6 to 4.5.2-8 give the statistics of the quantities in Program C4.4.5.2.15, and Exercises 4.5.2-10 to 4.5.2-14 treat the probability that two integers are coprime and the mean of related functions. Exercises 4.5.2-15 to 4.5.2-19 extend Algorithm C4.4.5.2.11: the final vectors, division modulo $m$, the inverse modulo a power of $2$, the extension of Lehmer's method, and linear equations. Exercises 4.5.2-20 to 4.5.2-30 and 4.5.2-35 to 4.5.2-37 deal with the analysis of the binary method: the exact probability of a cycle, the asymptotic mean, the model of Brent, the longest path and the worst case. Exercises 4.5.2-31 to 4.5.2-34 are research problems. Exercises 4.5.2-38 to 4.5.2-40 are variants of Algorithm C4.4.5.2.14 for large numbers, with cofactors, and for hardware. Exercises 4.5.2-41 and 4.5.2-42 are two closed forms with the gcd.
+Exercises 4.5.2-1 to 4.5.2-4 treat the identities of the gcd and the lcm. Exercise 4.5.2-5 is the balanced ternary variant of the binary method, and Exercise 4.5.2-9 is a hand calculation with the binary method and the extended method. Exercises 4.5.2-6 to 4.5.2-8 give the statistics of the quantities in Program C4.4.5.2.15, and Exercises 4.5.2-10 to 4.5.2-14 treat the probability that two integers are coprime and the mean of related functions. Exercises 4.5.2-15 to 4.5.2-19 extend Algorithm C4.4.5.2.11: the final vectors, division modulo $m$, the inverse modulo a power of $2$, the extension of Lehmer's method, and linear equations. Exercises 4.5.2-20 to 4.5.2-30 and 4.5.2-35 to 4.5.2-37 deal with the analysis of the binary method: the exact probability of a cycle, the asymptotic mean, the model of Brent, the longest path and the worst case. Exercises 4.5.2-31 to 4.5.2-34 are research problems. Exercises 4.5.2-38 to 4.5.2-40 are variants of Algorithm C4.4.5.2.14 for large numbers, with cofactors, and for hardware. Exercises 4.5.2-41 and 4.5.2-42 are two closed forms with the gcd.
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 2 file for this section. Mathlib has most of the first half of the section, and the names below were found by a search in the Mathlib source. The function `Nat.gcd` and the relation `Nat.Coprime` are the gcd and the relation $\perp$. The lemma `Nat.gcd_rec` states $\gcd(m,n)=\gcd(n\bmod m,m)$, and `Nat.gcd_mul_lcm` states $\gcd(m,n)\cdot\operatorname{lcm}(m,n)=mn$ (it is used in `Mathlib/Data/Nat/GCD/Basic.lean`). In `Mathlib/Data/Int/GCD.lean` the definitions `Nat.xgcdAux`, `Nat.xgcd`, `Nat.gcdA` and `Nat.gcdB` are the extended algorithm with the same recursion as the algorithm of this chapter, and `Nat.xgcd_val` links them. The theorem `Nat.gcd_eq_gcd_ab` states $\gcd(x,y)=x\cdot\texttt{gcdA}+y\cdot\texttt{gcdB}$, and `Int.gcd_eq_gcd_ab` does the same for integers. The theorem `Int.gcd_dvd_iff` says that $\gcd(a,b)\mid n$ if and only if $n=ax+by$ for some integers $x,y$, which is the second half of Bézout's theorem. For Dirichlet's theorem, `hasSum_zeta_two` (in `Mathlib/NumberTheory/ZetaValues.lean`) is the sum of the reciprocal squares, and `ArithmeticFunction.moebius` with `ArithmeticFunction.moebius_mul_coe_zeta` is the function of Möbius and the identity of Step 1 of the proof. The binary algorithm, the method of Lehmer, the analysis of Brent, the method for linear equations and the MIX programs are not stated in Lean yet.
+The project tamnd/taocp-lean has no Volume 2 file for this section. Mathlib has most of the first half of the section, and the names below were checked in the source of Lean core and Mathlib. The function `Nat.gcd` and the relation `Nat.Coprime` are the gcd and the relation $\perp$. The lemma `Nat.gcd_rec` states $\gcd(m,n)=\gcd(n\bmod m,m)$, and `Nat.gcd_mul_lcm` states $\gcd(m,n)\cdot\operatorname{lcm}(m,n)=mn$ (both are in Lean core, in `Init/Data/Nat/Gcd.lean` and `Init/Data/Nat/Lcm.lean`). In `Mathlib/Data/Int/GCD.lean` the definitions `Nat.xgcdAux`, `Nat.xgcd`, `Nat.gcdA` and `Nat.gcdB` are the extended algorithm with the same recursion as the algorithm of this chapter, and `Nat.xgcd_val` links them. The theorem `Nat.gcd_eq_gcd_ab` states $\gcd(x,y)=x\cdot\texttt{gcdA}+y\cdot\texttt{gcdB}$, and `Int.gcd_eq_gcd_ab` does the same for integers. The theorem `Int.gcd_dvd_iff` says that $\gcd(a,b)\mid n$ if and only if $n=ax+by$ for some integers $x,y$, which is the second half of Bézout's theorem. For Dirichlet's theorem, `hasSum_zeta_two` (in `Mathlib/NumberTheory/ZetaValues.lean`) is the sum of the reciprocal squares, and `ArithmeticFunction.moebius` with `ArithmeticFunction.moebius_mul_coe_zeta` is the function of Möbius and the identity of Step 1 of the proof. The binary algorithm, the method of Lehmer, the analysis of Brent, the method for linear equations and the MIX programs are not stated in Lean yet.
 
 ### Notes and history
 
-Euclid's method is in Book 7 of the Elements. Josef Stein devised the binary method in 1961 and published it in 1967. A rule of the Chinese text "Nine Chapters on Arithmetic" for reducing a fraction (halve if possible, else subtract the smaller number from the greater) is close to it. The extended method goes back to Aryabhata (A.D. 499), whose rule was later called the pulverizer. Dirichlet proved the probability $6/\pi^2$ in 1849. Lehmer's method is the standard way to cut the cost of long gcd computations. The analysis of the binary method is due to Brent, with later rigorous work by Vallée using dynamical systems. The book also treats a hybrid of Euclid's and the binary method by Harris (Exercise 4.5.2-33), and the extension of Euclid's algorithm to the Gaussian integers.
+Euclid's method is Propositions 1 and 2 of Book 7 of the Elements (c. 300 B.C.), and it is probably older: Eudoxus (c. 375 B.C.) almost certainly knew it. Euclid also found the lcm (Proposition 34 of Book 7) by dividing $u$ by $\gcd(u,v)$ and multiplying by $v$, which is Eq. 4.5.2-(10). Josef Stein devised the binary method in 1961 and published it in 1967. A rule of the Chinese text "Nine Chapters on Arithmetic" for reducing a fraction (halve if possible, else subtract the smaller number from the greater) is close to it. The extended method goes back to Aryabhata (A.D. 499), whose rule was later called the pulverizer. Dirichlet proved the probability $6/\pi^2$ in 1849. D. H. Lehmer published the method for large numbers in 1938. Gordon H. Bradley observed that Algorithm C4.4.5.2.11 can drop its second coordinate and recover it at the end. Bhaskara I in the seventh century made the rule of Aryabhata clear. The analysis of the binary method is due to Brent, with later rigorous work by Vallée using dynamical systems. Section 4.5.2 also treats a hybrid of Euclid's and the binary method by V. C. Harris (1970, Exercise 4.5.2-33), and the extension of Euclid's algorithm to the Gaussian integers.
 
-The handbook differs from the book in these points. The proof of Dirichlet's theorem is given in full here, and the book leaves it to Exercise 10. The theorem on the cofactors is a form of the remark of the book on their size and of Exercise 15. The two MIX programs are new: Program C4.4.5.2.10 has the test on $v=0$ in front and costs $22T+5$ cycles, and Program C4.4.5.2.15 has the first loop and the final shift written in a different order and costs $14+20A+3H+6S+E-F$ cycles, so the cycle counts differ from the printed ones. The binary algorithm is written with an inner `while` loop, and its step counts $S$ and $H$ are the counts $C$ and $D$ of the book.
+The handbook differs from the book in these points. The proof of Dirichlet's theorem is given in full here, and the book leaves it to Exercise 10. The theorem on the cofactors is a form of the remark of the book on their size and of Exercise 15. The two MIX programs are new: Program C4.4.5.2.10 has the test on $v=0$ in front and costs $22T+5$ cycles, and Program C4.4.5.2.15 has the first loop and the final shift written in a different order and costs $14+20A+3H+6S+E-F$ cycles, so the cycle counts differ from those of Programs 4.5.2A and 4.5.2B. The binary algorithm is written with an inner `while` loop, and its step counts $S$ and $H$ are the counts $C$ and $D$ of the book.
