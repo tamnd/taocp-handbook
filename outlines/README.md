@@ -11,5 +11,6 @@ An outline holds only titles and plans in the project's own words. It holds no t
 - `p2.md`: P2, Concrete mathematics: sums, integer functions, binomials and special numbers.
 - `p3.md`: P3, Generating functions and enumeration: formal power series, the symbolic method, permutations, partitions, trees, Lagrange inversion, Pólya counting and the $q$-analogues.
 - `p4.md`: P4, Discrete probability and average-case analysis: finite probability spaces, random variables, generating functions, random permutations, hashing, tail bounds, random trees and Markov chains.
+- `p5.md`: P5, Asymptotics and complex analysis for algorithms: the $O$-notation, asymptotic series, Euler-Maclaurin summation, Stirling, the Laplace method, analytic functions, singularity analysis, the saddle point method, Mellin transforms, digital trees and partitions.
 - `p7.md`: P7, Machines, programs and their correctness: words, a model machine, MIX, MMIX, assembly, subroutines, linked memory, semantics, Hoare logic, and the same proofs in Lean.
 - `x1.md`: X1, Solutions to Volume 1.
