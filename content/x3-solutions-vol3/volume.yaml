@@ -1,0 +1,6 @@
+number: X3
+title: Solutions to Volume 3
+subtitle: Hints, full solutions, checks and the Lean link for each exercise of Volume 3
+level: core
+requires: [C5, C6]
+follows: "Volume 3, second edition, 1998; the printing is still to be read (spec 07, Q-10)"
