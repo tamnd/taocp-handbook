@@ -9,5 +9,6 @@ An outline holds only titles and plans in the project's own words. It holds no t
 - `p0.md`: P0, the Guide: how to read TAOCP, the handbook and Lean.
 - `p1.md`: P1, Proof, induction and invariants: logic, sets, proof methods, induction, recursion, relations, loop invariants and Lean.
 - `p2.md`: P2, Concrete mathematics: sums, integer functions, binomials and special numbers.
+- `p3.md`: P3, Generating functions and enumeration: formal power series, the symbolic method, permutations, partitions, trees, Lagrange inversion, Pólya counting and the $q$-analogues.
 - `p7.md`: P7, Machines, programs and their correctness: words, a model machine, MIX, MMIX, assembly, subroutines, linked memory, semantics, Hoare logic, and the same proofs in Lean.
 - `x1.md`: X1, Solutions to Volume 1.

@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- P3: the outline and the folder of the volume, Generating functions and enumeration.
 - X1: solutions of the exercises 21 to 44 of Section 2.5.
 - X1: solutions of the exercises 1 to 7 of Section 1.4.3.2.
 - C2: Section 2.3, Trees: the definitions of tree, forest, Dewey decimal notation and binary tree, with pictures and counts checked by program.
