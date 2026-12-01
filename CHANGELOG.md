@@ -4,6 +4,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Added
+
+- C4: the outline of Volume C4 (Arithmetic): 19 sections of Chapter 4 with 235 items, the page plan of 550 pages, and the volume file.
+
 ### Fixed
 
 - C3: audit of Section 3.3.3: the ratings of Exercises 3.3.3-6 and 3.3.3-7, the kinds and X2 links of Exercises 3.3.3-15 to 3.3.3-28, a garbled sentence on the denominator of a Dedekind sum, a proof of the bound on the error of the serial correlation in place of a quotation, a table row that mirrored Exercise 3.3.3-14 removed, two rounded values of the correlation table, an exhaustive check of the error term of (39), years of Coveyou, Greenberger and Dieter, two uses of "we".

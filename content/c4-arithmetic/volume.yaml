@@ -1,0 +1,6 @@
+number: C4
+title: Arithmetic
+subtitle: A companion to Chapter 4 of Volume 2
+level: core
+requires: [P2, P5, P6]
+follows: "Volume 2, third edition, 1997; the printing is still to be read (spec 07, Q-10)"
