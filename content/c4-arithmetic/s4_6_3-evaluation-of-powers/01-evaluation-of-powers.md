@@ -4,18 +4,18 @@ follows: "4.6.3"
 nodes: [4.6.3-def-addition-chain, Algorithm 4.6.3A, 4.6.3-alg-left-right, 4.6.3-thm-binary-cost, 4.6.3-alg-factor, Theorem 4.6.3A, Corollary 4.6.3A, Theorem 4.6.3B, Theorem 4.6.3C, Theorem 4.6.3D, Theorem 4.6.3E, Lemma 4.6.3P, Corollary 4.6.3E, Lemma 4.6.3K, Theorem 4.6.3H, Theorem 4.6.3F, Theorem 4.6.3G, 4.6.3-ex-table]
 sources: [Knu97]
 reads_with: []
-requires: [P2, P6]
+requires: [P2, P5, P6]
 level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Evaluation of powers
 
 ### Overview
 
-Section 4.6.3 asks how few multiplications are needed to compute $x^n$ for a known positive integer $n$ in a system that has only an associative product. The multiplications act on exponents by addition, so the question becomes a question about sequences of integers, the addition chains. The section starts with the binary method, which needs $\lambda(n)+\nu(n)-1$ products, and shows that this is not always the best: $n=15$ is the first failure. It then compares the binary method with the factor method, the $m$-ary method and the power tree, defines the shortest length $l(n)$ of an addition chain, and proves what is known about it. The exact values are known for numbers with at most four one bits, the growth is $\lambda(n)+\lambda(n)/\lambda\lambda(n)$ for almost every $n$, and the star-chain conjecture $l(n)=l^*(n)$ is false. The Scholz-Brauer conjecture on $l(2^n-1)$ is open. This chapter of C4 gives each statement with its proof where the handbook has one, runs each method by hand on numbers of its own, and checks every table by a program. The tools are the binary notation and the carry rule of Section 4.1 and 4.3.1, the Fibonacci numbers of Section 1.2.8, and the sums and estimates of P2 and P5. The section follows the polynomial arithmetic of Section 4.6.1 and 4.6.2, where powers modulo a polynomial are the main use of the binary method.
+Section 4.6.3 asks how few multiplications are needed to compute $x^n$ for a known positive integer $n$ in a system that has only an associative product. The multiplications act on exponents by addition, so the question becomes a question about sequences of integers, the addition chains. The section starts with the binary method, which needs $\lambda(n)+\nu(n)-1$ products, and shows that this is not always the best: $n=15$ is the first failure. It then compares the binary method with the factor method, the $m$-ary method and the power tree, defines the shortest length $l(n)$ of an addition chain, and proves what is known about it. The exact values are known for numbers with at most four one bits, the growth is $\lambda(n)+\lambda(n)/\lambda\lambda(n)$ for almost every $n$, and the star-chain conjecture $l(n)=l^*(n)$ is false. The Scholz-Brauer conjecture on $l(2^n-1)$ is open. This chapter of C4 proves each statement whose proof fits the chapter, says where the other proofs are, runs each method by hand on numbers of its own, and checks every table by a program. The tools are the binary notation and the carry rule of Sections 4.1 and 4.3.1, the Fibonacci numbers of Section 1.2.8, and the sums and estimates of P2 and P5. The section follows the polynomial arithmetic of Sections 4.6.1 and 4.6.2, where powers modulo a polynomial are the main use of the binary method.
 
 ### The ideas
 
@@ -131,9 +131,25 @@ Claim. Every ascending chain with exactly one small step is one of six types, an
 - Type 5: $P(A)$, then $2^A+2^{A-1}$ and $C$ doublings (ending at $2^{A+C}+2^{A+C-1}$), then $2^{A+C+1}+2^{A+C-2}$, then $D$ doublings, with $A>0$, $C>0$, $D\ge0$.
 - Type 6: $P(A)$, then $2^A+2^B$, then $2^{A+1}$ and doublings up to $2^{A+C}$, with $A>B\ge0$, $C\ge1$.
 
-What the handbook proves here. The part before the small step is easy. The first small step has index $i$. Before it every step raises $\lambda$, so $\lambda(a_j)=j$, and $a_j\le 2^j$ by the lower-bound lemma, so $a_j=2^j$ for $j<i$. The small step adds a smaller power $2^B$ to $2^{i-1}$. The enumeration of all continuations is the "straightforward hand calculation" of the book. This chapter did not carry it out in print. It checked the claim by program instead: the six families, generated from the formulas, give exactly the set of all ascending chains with one small step and length at most $11$ ($742$ chains; at length at most $9$ there are $386$). The families are disjoint in this range, and no entry has more than two one bits.
+Proof of the claim. Let step $i$ be the only small step and put $A=i-1$. Every step before $i$ raises $\lambda$, so $\lambda(a_j)=j$ for $j<i$. With $a_j\le2^j$ from the lemma on lower bounds this gives $a_j=2^j$ for $j\le A$. The entry $a_i$ is a sum of two of the powers $1,2,\dots,2^A$ and lies strictly between $2^A$ and $2^{A+1}$. A sum of two powers below $2^A$ is at most $2^A$, so $a_i=2^A+2^B$ with $A>B\ge0$. All later steps are not small, so by part (c) of the lemma on step types every step $p+1$ with $p\ge i+1$ is a star step.
 
-From the claim the theorem follows. A chain for a number with $\nu(n)=3$ and length $A+1$ would have $\lambda(n)=A$ and exactly one small step (zero small steps give only powers of two). By the claim its last entry has at most two one bits, which is a contradiction. So $l(n)\ge A+2$, and the binary chain gives equality. $\blacksquare$ (given the claim)
+Step $i+1$. Its value is at least $2^{A+1}$ and it is a sum of two entries among $1,2,\dots,2^A,a_i$. Two powers give at most $2^{A+1}$. A sum $a_i+2^c$ with $c<A$ reaches $2^{A+1}$ only for $B=c=A-1$, and then it equals $2^{A+1}$. So $a_{i+1}$ is one of $2^{A+1}+2^{B+1}$ (the doubling of $a_i$), $2^{A+1}+2^B$ (that is $a_i+2^A$) and $2^{A+1}$.
+
+A test for the later steps. Write $a_p=2^e(1+\varepsilon)$ with $e=\lambda(a_p)$ and $0\le\varepsilon<1$. A star step $a_{p+1}=a_p+a_k$ that is not small has $a_{p+1}\ge2^{e+1}$, so it needs an entry $a_k\ge2^e(1-\varepsilon)$, and it is not a doubling exactly when $a_k<a_p$. Four cases remain.
+
+(i) If $a_p$ is a power of two, then $\varepsilon=0$ and $a_k\ge a_p$, so only doublings follow. With $a_{i+1}=2^{A+1}$ this is Type 6.
+
+(ii) Let $a_p$ come from $a_i$ by $h\ge1$ doublings, so $a_p=2^{A+h}+2^{B+h}$ and $\varepsilon=2^{-g}$ with $g=A-B$. The largest entry below $a_p$ is $a_p/2=2^e(1+\varepsilon)/2$, and $(1+\varepsilon)/2\ge1-\varepsilon$ holds only for $\varepsilon\ge1/3$, that is $g=1$. So for $g\ge2$ only doublings follow, which is Type 1. For $g=1$ the value is $a_p=3\cdot2^{A+h-1}$ and an entry $a_k\ge2^{A+h-1}$ below it is either $a_{p-1}=3\cdot2^{A+h-2}$ or, when $h=1$, the power $2^A$. The first choice gives $a_{p+1}=9\cdot2^{A+h-2}=2^{A+h+1}+2^{A+h-2}$, which is Type 5 with $C=h$. The second gives $3\cdot2^A+2^A=2^{A+2}$, which is Type 4, and (i) applies after it.
+
+(iii) After the step of Type 5 the value is $v=2^e\cdot9/8$. A non-doubling needs an entry of at least $(7/8)2^e$ below the current value. Directly after the step the largest earlier entry is $(3/4)2^e$, and after further doublings it is half the current value, $(9/16)$ of its power of two. Neither is enough, so only doublings follow.
+
+(iv) Let $a_{i+1}=2^{A+1}+2^B$, so $\varepsilon=2^{B-A-1}\le1/4$. After a doubling the largest earlier entry is half the current value, and $(1+\varepsilon)/2<1-\varepsilon$. At $p=i+1$ itself the earlier entries are $a_i=2^{A+1}(1/2+\varepsilon)$ and powers at most $2^A$. Only $a_i$ can qualify, and only if $1/2+\varepsilon\ge1-\varepsilon$, that is $B=A-1$. Then $a_{i+2}=a_{i+1}+a_i=2^{A+2}$, which is Type 3, and (i) applies after it. In all other cases only doublings follow, which is Type 2.
+
+The cases cover every continuation, so the six types are all. Each entry of each type has one or two one bits. $\blacksquare$
+
+A program confirms the list: the six families, generated from the formulas, give exactly the ascending chains with one small step and length at most $11$ ($742$ chains, and $386$ of length at most $9$), and no chain occurs twice.
+
+Proof of the theorem. A chain of length $A+1$ for a number with $\nu(n)=3$ and $\lambda(n)=A$ has exactly one small step, since zero small steps give only powers of two. By the claim its last entry has at most two one bits, which is a contradiction. So $l(n)\ge A+2$, and the binary chain gives equality. $\blacksquare$
 
 Example. $74=2^6+2^3+2^1$ has $l(74)=8$, with the chain $1,2,4,8,16,32,64,72,74$ found by the search program. The binary chain has length $6+3-1=8$ too.
 
@@ -143,19 +159,23 @@ Node: Theorem 4.6.3C · Lean: not yet stated
 
 If $\nu(n)=4$ then the binary method gives $l(n)\le\lambda(n)+3$, so the theorem decides every number with four one bits: $l(n)=\lambda(n)+2$ in the four cases and $\lambda(n)+3$ otherwise. It also says that every number with $\nu(n)>4$ needs at least $\lambda(n)+3$.
 
-Examples, with $l$ from the exhaustive search of this chapter. $27=2^4+2^3+2^1+2^0$ is case (1) ($A-B=1=C-D$), and $l(27)=6=\lambda+2$. $23=2^4+2^2+2^1+2^0$ is case (2) ($A-B=2=C-D+1$), and $l(23)=6$. $39=2^5+2^2+2^1+2^0$ is case (3), and $l(39)=7$. $135=2^7+2^2+2^1+2^0$ is case (4), and $l(135)=9$. The number $29=2^4+2^3+2^2+2^0$ satisfies none of the four, and $l(29)=7=\lambda+3$.
+Examples, with $l$ from the exhaustive search of this chapter. $27=2^4+2^3+2^1+2^0$ is case (1) ($A-B=1=C-D$), and $l(27)=6=\lambda+2$. $43=2^5+2^3+2^1+2^0$ is case (2) ($A-B=2=C-D+1$), and $l(43)=7$. $147=2^7+2^4+2^1+2^0$ is case (3), with the chain $1,2,4,8,16,32,48,49,98,147$ and $l(147)=9$. Case (4) forces $n=2^D(2^7+2^2+2^1+2^0)=135\cdot2^D$; for $D=1$ it is $270$, with $l(270)=10=\lambda+2$. The number $29=2^4+2^3+2^2+2^0$ satisfies none of the four, and $l(29)=7=\lambda+3$.
 
-What the handbook proves here. The structure is a minimal counterexample argument: a chain with exactly two small steps starts with one of the six types, then has one more small step, then only non-small steps. A shortest counterexample chain ends with a nondoubling star step $a_r=a_{r-1}+a_{r-k}$ with $k\ge2$. The carry lemma above gives $\nu(a_r)=\nu(a_{r-1})+\nu(a_{r-k})-c$, and the count of carries limits $\nu(a_{r-1})$ and forces the four cases. The remaining cases of the book (which use the six types and exercise 4.6.3-14) are not repeated here. The chapter checked the statement by program in two ways. First, for every chain with exactly two small steps and length at most $9$ ($12036$ chains) and at most $11$ ($41228$ chains), the last entry has $\nu\le3$ or is one of the four special forms. Second, the search values $l(n)$ for $n\le1200$ agree with the theorem (see the table of $l$ below).
+Where the proof is. The book proves the theorem in its text, with two pieces left to exercises: the chains of length $A+2$ for the four cases are exercise 4.6.3-13, and the steps that rule out the remaining configurations are exercise 4.6.3-14 (see X2 for both). The argument goes by a shortest counterexample: a chain with exactly two small steps starts with one of the six types of Theorem B, then has one more small step, then only steps that are not small. A shortest chain with two small steps whose last entry has $\nu\ge4$ and is not of the four forms ends with a star step $a_r=a_{r-1}+a_{r-k}$ with $k\ge2$ that is not a doubling. The carry lemma gives $\nu(a_r)=\nu(a_{r-1})+\nu(a_{r-k})-c$, and a case analysis on the carries $c$ and on the step before shows that $a_r$ falls in the four cases after all. The chapter does not repeat this case analysis. It checked the statement by program in two ways. First, for every chain with exactly two small steps and length at most $9$ ($12036$ chains) and at most $11$ ($41228$ chains), the last entry has $\nu\le3$ or is one of the four special forms. Second, the search values $l(n)$ for $n\le1200$ agree with the theorem (see the check after the table of $c(r)$ below).
 
-**Theorem C4.4.6.3.13 (Brauer's asymptotic value, TAOCP Theorem 4.6.3D, eqs. 4.6.3-(23), (24), (25)).** $\lim_{n\to\infty}l^*(n)/\lambda(n)=\lim_{n\to\infty}l(n)/\lambda(n)=1$. More exactly, for every $k\ge1$ and every $n\ge2^k$ there is a star chain for $n$ of length at most $(1+1/k)\lg n+2^k-2$.
+**Theorem C4.4.6.3.13 (Brauer's asymptotic value, TAOCP Theorem 4.6.3D, eqs. 4.6.3-(23), (24), (25)).** $\lim_{n\to\infty}l^*(n)/\lambda(n)=\lim_{n\to\infty}l(n)/\lambda(n)=1$. More exactly, for every $k\ge1$ and every $n\ge2^k$ there is a star chain for $n$ of length at most $(1+1/k)\lg n+2^k-2$ (the book's bound (24) has $2^k$ in place of $2^k-2$). With $k=\lambda\lambda(n)-2\lambda\lambda\lambda(n)$ this gives (25): $l(n)\le l^*(n)\le\lambda(n)+\lambda(n)/\lambda\lambda(n)+O\bigl(\lambda(n)\lambda\lambda\lambda(n)/\lambda\lambda(n)^2\bigr)$, where $\lambda\lambda(n)=\lambda(\lambda(n))$.
 
 Node: Theorem 4.6.3D · Lean: not yet stated
 
 The method is the $2^k$-ary method written as an addition chain. Put $m=2^k$ and write $n=d_0m^t+d_1m^{t-1}+\dots+d_t$ with $0<d_0<m$ and $0\le d_j<m$. The chain starts with $1,2,\dots,m-1$. Then it doubles $d_0$ exactly $k$ times and adds $d_1$, doubles the result $k$ times and adds $d_2$, and so on up to $d_t$. A digit $d_j=0$ saves its addition. Every addition has a summand $d_j<m$ that is in the first row. So the chain is valid and has at most $m-2+(k+1)t$ steps.
 
-Proof of the bound. The number $n$ has $t+1$ digits in base $m$, so $m^t\le n$ and $t\le\lg n/k$. Hence $m-2+(k+1)t\le 2^k-2+(1+1/k)\lg n$. The limit follows by the choice $k=\lfloor\frac12\lg\lambda(n)\rfloor$: then $2^k\le\sqrt{\lambda(n)}$, so $l(n)\le\lambda(n)+\lambda(n)/k+\sqrt{\lambda(n)}$ and $l(n)/\lambda(n)\le1+1/k+\lambda(n)^{-1/2}\to1$. The lower bound $l(n)\ge\lceil\lg n\rceil\ge\lambda(n)$ comes from the lemma on lower bounds, and $l\le l^*$. $\blacksquare$ (for $l$)
+Proof that the chain is a star chain. Delete the repeated entries. Each entry $2,\dots,m-1$ of the first row is the previous entry plus $1$. In the later part an addition $c+g$ adds the first-row entry $g$ to the entry $c$ just before it, and a doubling of the entry just before it is a star step too. The only step that needs a check is the first doubling of $d_0$ that is at least $m$, since the doublings of $d_0$ below $m$ are repeats of first-row entries and are deleted. That value $v=2^hd_0$ follows $m-1$ in the list, and $v\le2(m-1)$ because $2^{h-1}d_0\le m-1$. So $v=(m-1)+(v-m+1)$ with $1\le v-m+1\le m-1$, a star step. The values after the first row grow at every step, so the list is ascending.
 
-What is checked and what is quoted. The chain is a star chain once the repeated entries are deleted. This is the book's claim. The handbook argues for it only by program: for $k=1,2,3,4$ and every $n$ with $2^k\le n<6000$, the chain of the method (repeats deleted) is a valid star chain, and its length is at most $(1+1/k)\lg n+2^k-2$. The stronger form (25), $l(n)\le\lambda(n)+\lambda(n)/\lambda\lambda(n)+O(\lambda(n)\lambda\lambda\lambda(n)/\lambda\lambda(n)^2)$ with $k=\lambda\lambda(n)-2\lambda\lambda\lambda(n)$, is quoted from the book and not reproved.
+Proof of the bound. The number $n$ has $t+1$ digits in base $m$, so $m^t\le n$ and $t\le\lg n/k$. Hence $m-2+(k+1)t\le 2^k-2+(1+1/k)\lg n$. The limit follows by the choice $k=\lfloor\frac12\lg\lambda(n)\rfloor$: then $2^k\le\sqrt{\lambda(n)}$ and $\lg n<\lambda(n)+1$, so $l^*(n)<(1+1/k)(\lambda(n)+1)+\sqrt{\lambda(n)}$ and $l^*(n)/\lambda(n)<(1+1/k)(1+1/\lambda(n))+\lambda(n)^{-1/2}\to1$. The lower bound $l(n)\ge\lceil\lg n\rceil\ge\lambda(n)$ comes from the lemma on lower bounds, and $l\le l^*$. $\blacksquare$
+
+Proof of (25). Write $L=\lambda(n)$, $K=\lambda(L)$ and $\kappa=\lambda(K)$, so that $2^K\le L$ and $2^{\kappa+1}>K$. Take $k=K-2\kappa$, which is at least $1$ for large $n$. Then $2^k=2^K/4^\kappa<4L/K^2$. Also $L/k=(L/K)/(1-2\kappa/K)=L/K+2L\kappa/K^2+O(L\kappa^2/K^3)$, and $\kappa/K\to0$. So the bound $(1+1/k)(L+1)+2^k-2$ is $L+L/K+O(L\kappa/K^2)$. $\blacksquare$
+
+A program also checked the star property and the bound: for $k=1,2,3,4$ and every $n$ with $2^k\le n<6000$, the chain of the method with repeats deleted is an ascending star chain for $n$, and its length is at most $(1+1/k)\lg n+2^k-2$.
 
 Example. Let $n=1000$. For $k=2$ ($m=4$) the base-$4$ digits are $3,3,2,2,0$, so $t=4$ and the bound $m-2+(k+1)t$ is $2+12=14$. The chain is $1,2,3,6,12,15,30,60,62,124,248,250,500,1000$ with $13$ steps, because the digit $0$ saves one addition. For $k=3$ ($m=8$) the digits are $1,7,5,0$ and the bound is $6+12=18$; the chain, after the repeated entries are deleted, has $15$ steps. The binary method gives $9+6-1=14$. The method with $k=2$ is one step better than binary here.
 
@@ -177,7 +197,15 @@ A ministep is a step where the chain grows slowly over a stretch that ends at it
 
 Example of the constants. The condition $\delta<\sqrt2-1=0.41421\ldots$ is exactly $\theta<1$. For $\delta=0.1$ the lemma gives $\theta=0.2750$ and $t\le1.3793\,s$. For $\delta=0.2$ it gives $\theta=0.5261$ and $t\le2.1100\,s$. For $\delta=0.3$ it gives $\theta=0.7570$ and $t\le4.1156\,s$. For $\delta=0.4$ it gives $\theta=0.9709$ and $t\le34.3096\,s$.
 
-What the handbook proves. The book's proof covers all ministeps by non-overlapping intervals that keep the growth property (this is exercise 4.6.3-17) and then multiplies the growth factors. The handbook does not repeat it. The lemma was checked by program on all $915369$ ascending chains of length at most $9$, for $\delta=0.1,0.2,0.3,0.4$: no chain has more ministeps than $s/(1-\theta)$. The largest numbers of ministeps seen were $5,6,7,7$.
+Proof. For each ministep $i$ pick $j<i$ with $a_i<a_j(1+\delta)^{i-j}$, and let $I$ be the set of integers $h$ with $j<h\le i$. A set of the form $\{j+1,\dots,i\}$ with this growth property is called good here. The union $U$ of the $t$ good sets contains every ministep, so $t\le|U|$.
+
+First a covering step (the book's exercise 4.6.3-17). Choose good sets $I_1,I_2,\dots$ greedily: $I_1$ has the least left end and, among those, the largest right end; each next set is, among the good sets that start at or before the right end of the last one chosen, the one with the largest right end, provided that this right end is larger. When no set qualifies, the chosen sets cover a run of consecutive integers, and the process starts again with the good sets beyond that run. The chosen sets have the same union $U$. Their left ends and their right ends increase. No integer lies in three chosen sets: if it lay in $I_a,I_b,I_c$ with $a<b<c$, then $I_c$ starts before the right end of $I_a$, so it was a candidate when $I_b$ was chosen, and its right end exceeds that of $I_b$, against the choice of $I_b$.
+
+Now take one run $\{j'+1,\dots,i'\}$ of $U$ and the chosen sets $\{j_1+1,\dots,i_1\},\dots,\{j_p+1,\dots,i_p\}$ inside it, in order, with $j_1=j'$, $i_p=i'$ and $j_{h+1}\le i_h$. Since the chain increases, $a_{j_{h+1}}\le a_{i_h}$, and so
+$$a_{i'}<a_{j_p}(1+\delta)^{i_p-j_p}\le a_{i_{p-1}}(1+\delta)^{i_p-j_p}<\dots<a_{j'}(1+\delta)^{\sum_h(i_h-j_h)}\le a_{j'}(1+\delta)^{2(i'-j')},$$
+because every integer of the run lies in at most two of the sets. With $(1+\delta)^2=2^\theta$ the run of length $q_1=i'-j'$ multiplies the chain by less than $2^{\theta q_1}$. Every step outside $U$ multiplies it by at most $2$. If $q=|U|$, then $2^{\lambda(n)}\le n<2^{(r-q)+\theta q}$ when $q>0$. With $r=\lambda(n)+s$ this gives $(1-\theta)q<s$. So $t\le q\le s/(1-\theta)$. $\blacksquare$
+
+The lemma was also checked by program on all $915369$ ascending chains of length at most $9$, for $\delta=0.1,0.2,0.3,0.4$: no chain has more ministeps than $s/(1-\theta)$. The largest numbers of ministeps seen were $5,6,7,7$.
 
 **Theorem C4.4.6.3.15 (Erdős, TAOCP Theorem 4.6.3E, eq. 4.6.3-(26)).** Let $\epsilon>0$. The number of addition chains with $\lambda(n)=m$ and length $r\le m+(1-\epsilon)m/\lambda(m)$ is less than $\alpha^m$ for some $\alpha<2$, for all large $m$.
 
@@ -185,7 +213,17 @@ Node: Theorem 4.6.3E · Lean: not yet stated
 
 There are $2^m$ integers $n$ with $\lambda(n)=m$. A chain reaches one integer, so fewer than $\alpha^m$ chains of that length can reach fewer than $\alpha^m$ integers. So all but an exponentially small fraction of the $n$ with $\lambda(n)=m$ need more than $m+(1-\epsilon)m/\lambda(m)$ steps.
 
-Proof idea, not reproduced. A chain with few small steps is described by the positions of its doublings, its ministeps and its other steps, and by the choice of the two summands at each step that is not a doubling. Corollary A and Lemma P bound the number of small steps and ministeps when the length is below the stated limit, and a count of the descriptions then gives fewer than $\alpha^m$ chains. The book leaves the final estimate to exercise 4.6.3-18. The handbook states the theorem on the book's authority and does not check it by program.
+Proof plan. Each chain is coded by the classes of its steps and by the summands of its steps. Corollary A and Lemma P bound the numbers of steps in the classes, and the count of the codes is then below $\alpha^m$. The book proves the theorem this way and leaves the final estimate to exercise 4.6.3-18. The proof below follows the same plan and does the estimate.
+
+Proof. Choose $\delta$ with $(1+\delta)^2=2^{\varepsilon/2}$, so $\theta=\varepsilon/2$ in Lemma P. Let $M=m/\lambda(m)$ and fix a chain with $\lambda(n)=m$ and $r\le m+(1-\varepsilon)M$. It has $s=r-m\le(1-\varepsilon)M$ small steps. Split its steps into $t$ ministeps, $u$ doublings and $v$ other steps. The ministeps and the other steps are the nondoublings, so $t+v=f\le3.271s$ by Corollary A, and $t\le s/(1-\varepsilon/2)$ by Lemma P.
+
+Other steps. If step $i$ is neither a doubling nor a ministep, then $a_i\ge a_h(1+\delta)^{i-h}$ for every $h<i$, in particular $a_i\ge(1+\delta)a_{i-1}$. Let $a_i=a_j+a_k$ with $k\le j<i$. Then $a_k\ge a_i-a_{i-1}\ge\delta a_{i-1}$, and $a_j\ge a_k$. Also $a_j\le a_i(1+\delta)^{-(i-j)}\le2a_{i-1}(1+\delta)^{-(i-j)}$, so $\delta\le2(1+\delta)^{-(i-j)}$. The same holds for $k$. So $i-j$ and $i-k$ are at most $\beta=\lfloor\log(2/\delta)/\log(1+\delta)\rfloor$, and each other step has at most $\beta^2$ choices of its pair.
+
+Ministeps. Code the ministeps by the set of their $t$ pairs $(j,k)$, $0\le k\le j<r$. The pairs are distinct, because the sums $a_i$ are distinct. The chain is rebuilt step by step: a doubling and an other step are known; at a ministep $i$ take, among the pairs of the set not used yet with $j<i$, the one with the least sum. The pairs of later ministeps that are available at step $i$ have sums $a_{i'}>a_i$, so the rule picks the right pair. There are at most $\binom{r(r+1)/2}{t}<r^{2t}/t!$ such sets.
+
+Count. The number of chains is at most the sum, over the admissible $s,t,v$ (with $u=r-t-v$), of
+$$\binom{r}{t+v}\binom{t+v}{v}\,\beta^{2v}\binom{r(r+1)/2}{t}.$$
+There are $O(m^3)$ triples $(s,t,v)$. Put $f_0=3.271M$ and $\gamma=(1-\varepsilon)/(1-\varepsilon/2)<1$, so $f\le f_0$ and $t\le\gamma M$. Use $\binom yx\le(ey/x)^x$ and the fact that $(ey/x)^x$ grows with $x$ for $0<x\le y$. The first factor is at most $(er/f_0)^{f_0}=2^{O(M\lg\lambda(m))}$, the second at most $2^{f_0}$ and the third at most $\beta^{2f_0}$. All three are $2^{o(m)}$, since $M\lg\lambda(m)=m\lg\lambda(m)/\lambda(m)=o(m)$. The last factor is at most $(er^2/t)^t\le(er^2/(\gamma M))^{\gamma M}$, and its binary logarithm is $\gamma M(2\lg r-\lg M+O(1))=\gamma M(\lg m+\lg\lambda(m)+O(1))=\gamma m(1+o(1))$, because $r=m(1+o(1))$ and $\lg m/\lambda(m)\to1$. So the number of chains is at most $2^{\gamma m+o(m)}$, and every $\alpha$ with $2^\gamma<\alpha<2$ works for all large $m$. $\blacksquare$
 
 Numbers for scale. For $m=1024$ one has $\lambda(m)=10$, and the typical value $m+m/\lambda(m)$ is $1126.4$. The theorem says that, up to the factor $1-\epsilon$ on the second term, a chain shorter than this reaches only an exponentially small part of the numbers with $1024$ bits.
 
@@ -193,9 +231,11 @@ Numbers for scale. For $m=1024$ one has $\lambda(m)=10$, and the typical value $
 
 Node: Corollary 4.6.3E · Lean: not yet stated
 
-Proof idea, not reproduced. The upper bound is (25), which holds for all $n$. The lower bound follows from Theorem E: the numbers of $n$ with $\lambda(n)=m$ that have a chain of length at most $m+(1-\epsilon)m/\lambda(m)$ is below $\alpha^m$, which is a vanishing share of the $2^m$ numbers. Letting $\epsilon$ fall slowly with $m$ gives the corollary.
+Proof. Write $L=\lambda(n)$ and $K=\lambda\lambda(n)$. The upper bound (25) gives $l(n)-L-L/K\le C\,(L/K)\,\lambda\lambda\lambda(n)/K$ for a constant $C$ and all large $n$, and the factor $C\lambda\lambda\lambda(n)/K$ tends to $0$. For the lower bound fix $\varepsilon>0$. Each $n$ with $\lambda(n)=m$ and $l(n)\le m+(1-\varepsilon)m/\lambda(m)$ is the last entry of a chain counted in Theorem E, so there are fewer than $\alpha^m$ such $n$ for $m\ge m_0$. Summed over $m\le\lg N$, at most $O(\alpha^{\lg N})+2^{m_0}=O(N^{\lg\alpha})$ numbers $n\le N$ have $l(n)\le L+(1-\varepsilon)L/K$, and $N^{\lg\alpha}=o(N)$ since $\alpha<2$. So for each $\varepsilon>0$ the numbers $n\le N$ with $|l(n)-L-L/K|\ge\varepsilon L/K$ are $o(N)$. A diagonal choice gives one function $f(n)\to0$ for all $\varepsilon$ at once: pick $N_1<N_2<\dots$ such that for $N\ge N_q$ at most $N/q$ of the $n\le N$ violate the bound with $\varepsilon=1/q$, and put $f(n)=1/q$ for $N_q\le n<N_{q+1}$. For $N_q\le N<N_{q+1}$ every $n\le N$ has $f(n)\ge1/q$, so at most $N/q$ of them violate the bound with $f(n)$. $\blacksquare$
 
-**Definition C4.4.6.3.17 (the multisets of a star chain, TAOCP eqs. 4.6.3-(35) to (41)).** Let $n=2^{e_0}+\dots+2^{e_t}$ with $e_0>\dots>e_t\ge0$ and let $1=a_0<\dots<a_s=n$ be a star chain with $d$ doublings. Let $d_i$ be the number of doublings among steps $1,\dots,i$. The multisets $S_i$ of exponents are defined by $S_0=\{0\}$, $S_{i+1}=\{x+1:x\in S_i\}$ if step $i+1$ is a doubling, and $S_{i+1}=S_i\uplus S_k$ if $a_{i+1}=a_i+a_k$ with $k<i$. Then $a_i=\sum_{x\in S_i}2^x$ and $n=\sum_{x\in S_s}2^x$. Cut the multiset $S_s$, sorted by size, into pieces $M_0,\dots,M_t$ with $\sum_{x\in M_j}2^x=2^{e_j}$: $M_t$ takes the smallest elements until their sum reaches $2^{e_t}$, then $M_{t-1}$ takes the next ones, and so on. (The book proves that the cut exists; the program found it for every chain tested.) Let $m_j=|M_j|$. Put $M_{sj}=M_j$ and pass down the chain. For $i<s$ the piece $M_{ij}$ comes from $M_{(i+1)j}$ by subtracting $1$ from every element if step $i+1$ is a doubling. If step $i+1$ is $a_{i+1}=a_i+a_k$, remove from the pieces the elements of $S_k$, one by one: each element is taken from the piece with the largest $j$ that holds it.
+**Definition C4.4.6.3.17 (the multisets of a star chain, TAOCP eqs. 4.6.3-(35) to (41)).** Let $n=2^{e_0}+\dots+2^{e_t}$ with $e_0>\dots>e_t\ge0$ and let $1=a_0<\dots<a_r=n$ be a star chain with $d$ doublings. Let $d_i$ be the number of doublings among steps $1,\dots,i$. The multisets $S_i$ of exponents are defined by $S_0=\{0\}$, $S_{i+1}=\{x+1:x\in S_i\}$ if step $i+1$ is a doubling, and $S_{i+1}=S_i\uplus S_k$ if $a_{i+1}=a_i+a_k$ with $k<i$. Then $a_i=\sum_{x\in S_i}2^x$ and $n=\sum_{x\in S_r}2^x$. Cut the multiset $S_r$, sorted by size, into pieces $M_0,\dots,M_t$ with $\sum_{x\in M_j}2^x=2^{e_j}$: $M_t$ takes the smallest elements until their sum reaches $2^{e_t}$, then $M_{t-1}$ takes the next ones, and so on. Let $m_j=|M_j|$, counted with multiplicity. Put $M_{rj}=M_j$ and pass down the chain. For $i<r$ the piece $M_{ij}$ comes from $M_{(i+1)j}$ by subtracting $1$ from every element if step $i+1$ is a doubling. If step $i+1$ is $a_{i+1}=a_i+a_k$, remove from the pieces the elements of $S_k$, one by one: each element is taken from the piece with the largest $j$ that holds it.
+
+The cut exists. Sort $S_r$ as $x_1\le x_2\le\cdots$ and let $P_q$ be the sum of $2^{x_1},\dots,2^{x_q}$. For $y\le e_t$ the elements below $y$ have a sum $\equiv n\equiv0$ modulo $2^y$. Suppose $P_q<2^{e_t}$. If $x_{q+1}>e_t$, then $P_q\equiv n\equiv2^{e_t}$ modulo $2^{e_t+1}$, which is false. So $x_{q+1}\le e_t$, and $P_q$ is the sum of the elements below $x_{q+1}$ plus some copies of $2^{x_{q+1}}$, a multiple of $2^{x_{q+1}}$. Hence $P_q+2^{x_{q+1}}\le2^{e_t}$, and the partial sums reach $2^{e_t}$ exactly. Remove $M_t$ and repeat with $n-2^{e_t}$. Each step of the chain at most doubles the size of the multiset, so $|S_r|\le2^f$ with $f=r-d$, and every piece has $m_j\le2^f-t$.
 
 The multiset $S_i$ records which powers of two the number $a_i$ is made of when the chain is read as a sum with no carries. A doubling shifts every power up by one. An addition joins two multisets. The pieces $M_{ij}$ follow the $t+1$ one bits of $n$ back down the chain.
 
@@ -213,19 +253,39 @@ Example. Take the star chain $1,2,3,6,12,24,27$ for $n=27=2^4+2^3+2^1+2^0$, so $
 
 Step $6$ is the addition $27=24+3$, so it removes the elements of $S_2=\{1,0\}$ from the pieces $M_{62}$ and $M_{63}$. Step $2$ is $3=2+1$, so it removes $S_0=\{0\}$ from $M_{21}$.
 
-**Lemma C4.4.6.3.18 (the position of the pieces, TAOCP eqs. 4.6.3-(39), (40) and Lemma 4.6.3K).** With the notation above, every $x\in M_{ij}$ satisfies $e_j+d_i-d\ge x>e_j+d_i-d-m_j$ (eq. (40)). Consequently, if an integer $x$ lies in both $M_{ij}$ and $M_{uv}$, then $-m_v<(e_j-e_v)-(d_u-d_i)<m_j$ (Lemma K, eq. (42)).
+**Lemma C4.4.6.3.18 (the position of the pieces, TAOCP eqs. 4.6.3-(39) to (42) and Lemma 4.6.3K).** With the notation above, every $x\in M_{ij}$ satisfies $e_j+d_i-d\ge x>e_j+d_i-d-m_j$ (eq. (40)). The number $d_i$ is the largest element of $S_i$, and it lies in $M_{i0}$ (eq. (41)). Consequently, if an integer $x$ lies in both $M_{ij}$ and $M_{uv}$, then $-m_v<(e_j-e_v)-(d_u-d_i)<m_j$ (Lemma K, eq. (42)).
 
 Node: Lemma 4.6.3K · Lean: not yet stated
 
-Proof. First a fact on powers of two. If $m$ powers of two have the sum $2^e$ and the smallest of them is $2^x$, then $e-x\le m-1$. For $m=1$ the element is $2^e$. For $m>1$ the smallest exponent $x$ occurs an even number of times, because $2^e$ is a multiple of $2^{x+1}$. Replace two copies of $2^x$ by $2^{x+1}$. This leaves $m-1$ elements with the same sum and a smallest exponent $x'$ with $x\le x'\le x+1$. By induction $e-x'\le m-2$, so $e-x\le m-2+(x'-x)\le m-1$. Now let $x\in M_{sj}=M_j$. No element exceeds $e_j$, and the fact gives $x\ge e_j-m_j+1$. So $e_j\ge x>e_j-m_j$, which is (40) for $i=s$ because $d_s=d$. Now go down. If step $i+1$ is a doubling, the elements of $M_{ij}$ are those of $M_{(i+1)j}$ minus $1$ and $d_i=d_{i+1}-1$, so both bounds drop by $1$ together. If step $i+1$ is an addition, then $d_i=d_{i+1}$ and $M_{ij}\subseteq M_{(i+1)j}$, so the bounds stay. This proves (40). For Lemma K, take $x$ in both $M_{ij}$ and $M_{uv}$. From $x\le e_v+d_u-d$ and $x>e_j+d_i-d-m_j$ we get $(e_j-e_v)-(d_u-d_i)<m_j$. From $x\le e_j+d_i-d$ and $x>e_v+d_u-d-m_v$ we get $-m_v<(e_j-e_v)-(d_u-d_i)$. $\blacksquare$
+Proof. First a fact on powers of two. If $m$ powers of two have the sum $2^e$ and the smallest of them is $2^x$, then $e-x\le m-1$. For $m=1$ the element is $2^e$. For $m>1$ the smallest exponent $x$ occurs an even number of times, because $2^e$ is a multiple of $2^{x+1}$. Replace two copies of $2^x$ by $2^{x+1}$. This leaves $m-1$ elements with the same sum and a smallest exponent $x'$ with $x\le x'\le x+1$. By induction $e-x'\le m-2$, so $e-x\le m-2+(x'-x)\le m-1$. Now let $x\in M_{rj}=M_j$. No element exceeds $e_j$, and the fact gives $x\ge e_j-m_j+1$. So $e_j\ge x>e_j-m_j$, which is (39), and it is (40) for $i=r$ because $d_r=d$. Now go down. If step $i+1$ is a doubling, the elements of $M_{ij}$ are those of $M_{(i+1)j}$ minus $1$ and $d_i=d_{i+1}-1$, so both bounds drop by $1$ together. If step $i+1$ is an addition, then $d_i=d_{i+1}$ and $M_{ij}\subseteq M_{(i+1)j}$, so the bounds stay. This proves (40). For Lemma K, take $x$ in both $M_{ij}$ and $M_{uv}$. From $x\le e_v+d_u-d$ and $x>e_j+d_i-d-m_j$ it follows that $(e_j-e_v)-(d_u-d_i)<m_j$. From $x\le e_j+d_i-d$ and $x>e_v+d_u-d-m_v$ it follows that $-m_v<(e_j-e_v)-(d_u-d_i)$. For (41): a doubling raises every element and $d_i$ by $1$, and an addition $S_{i+1}=S_i\uplus S_k$ adds elements at most $d_k\le d_i$, so $d_i=\max S_i$ by induction. The largest element $d$ of $S_r$ lies in $M_0$, which takes the largest elements. Going down, a doubling keeps the claim. At an addition $a_{i+1}=a_i+a_k$, let $c_i\ge1$ and $c_k$ be the numbers of copies of $d_i$ in $S_i$ and $S_k$, and let the piece $M_{(i+1)0}$ hold $c_0$ of the $c_i+c_k$ copies. The removal takes $c_k$ copies, from the other pieces first, so $M_{i0}$ keeps $c_0-\max(0,c_k-(c_i+c_k-c_0))=\min(c_0,c_i)\ge1$ copies. $\blacksquare$
 
-Check. The program built the pieces by the rule of the definition for all star chains of length at most $9$ and tested (40), the property $d_i\in M_{i0}$ (eq. (41)) and Lemma K. Every chain passed, with no violation. In the example, $x=3$ lies in $M_{51}$ and $M_{61}$ and nowhere else, with $(e_1-e_1)-(d_6-d_5)=0$, inside $(-1,1)$.
+Check. The program built the pieces by the rule of the definition for all $409113$ star chains of length from $1$ to $9$ and tested the cut, (40), (41) and Lemma K. Every chain passed, with no violation. In the example, $x=3$ lies in $M_{51}$ and $M_{61}$ and nowhere else, with $(e_1-e_1)-(d_6-d_5)=0$, inside $(-1,1)$.
 
 **Theorem C4.4.6.3.19 (Hansen's theorem on star chains, TAOCP Theorem 4.6.3H, eq. 4.6.3-(43)).** Let $n=2^{e_0}+\dots+2^{e_t}$ with $e_0>\dots>e_t\ge0$ and $t\ge1$. Put $m=2^{\lfloor3.271(t-1)\rfloor}-t$. If $e_0>2e_1+2.271(t-1)$ and $e_{i-1}\ge e_i+2m$ for $1\le i\le t$, then $l^*(n)=e_0+t$.
 
 Node: Theorem 4.6.3H · Lean: not yet stated
 
-The binary chain has $e_0+t$ steps, so only the bound $l^*(n)\ge e_0+t$ is at stake. The conditions say that the one bits are far apart. The idea of the book's proof is that Lemma K then keeps the pieces $M_{ij}$ of different one bits apart, so that each low bit of $n$ must be brought in by a step of its own that is not a doubling, and a star chain with fewer than $e_0+t$ steps would not have enough such steps. The proof uses Corollary A and Lemma K together. The handbook does not reproduce it and has not checked the theorem by program.
+The binary chain is a star chain with $e_0+t$ steps, so only the bound $l^*(n)\ge e_0+t$ is at stake. The conditions say that the one bits are far apart. Then Lemma K keeps the pieces of different one bits apart, and each of the $t$ lower bits must enter the chain at a small step of its own.
+
+Proof. For $t\le2$ the claim holds with no condition on the gaps, by the lemma on lower bounds and by Theorem B, since the binary chain is a star chain. Let $t\ge3$, so $m\ge2^6-3$, and suppose that a star chain for $n$ has length $r\le e_0+t-1$. Use the notation of the definition above. The chain has $s=r-e_0\le t-1$ small steps, so $f\le\lfloor3.271(t-1)\rfloor$ by Corollary A, and $m_j\le2^f-t\le m$ for every $j$.
+
+Step 1 (no carry into the top piece). By (40) every element of $M_{i0}$ exceeds $e_0+d_i-d-m$, and the pieces with $j\ge1$ add up to at most $\sum_{j\ge1}2^{e_j+d_i-d}<2^{e_1+d_i-d+1}$, which is at most $2^{e_0+d_i-d-m+1}$ since $e_0\ge e_1+2m$. The sum over $M_{i0}$ is positive by (41), and it is a multiple of that power, or the power is at most $1$ and the other pieces are empty. In both cases the sum over $M_{i0}$ has the same leading bit as $a_i$, and
+$$a_i\ge\sum_{x\in M_{i0}}2^x\ge2^{\lambda(a_i)}.\qquad(44)$$
+
+Step 2 (where bit $j$ enters). Fix $j$ with $1\le j\le t$. The piece $M_{0j}$ is empty and $M_{rj}=M_j$ is not, so there is a first step $i$ with $M_{ij}$ not empty. Step $i$ is not a doubling, since a doubling would make $M_{(i-1)j}$ not empty. So $a_i=a_{i-1}+a_u$ with $u<i-1$, and every element of $M_{ij}$ was removed when passing to $M_{(i-1)j}$, so it lies in $S_u$. Take $x_j\in M_{ij}$. It lies in some $M_{uv}$.
+
+Step 3. $d_i-d_u>m$ (eq. (45)). Otherwise Lemma K for $x_j$ in $M_{ij}$ and $M_{uv}$ gives $-2m<e_j-e_v<m$, so $|e_j-e_v|<2m$ and $v=j$, because distinct exponents differ by at least $2m$. But $M_{uj}$ is empty since $u<i$.
+
+Step 4 (step $i$ is small). No element $x$ of $S_u$ lies in $M_{i0}$: if it did, with $x\in M_{uv}$, Lemma K would give $(e_0-e_v)+(d_i-d_u)<m_0\le m$, which is false since $e_0\ge e_v$ and $d_i-d_u>m$. So the passage from $M_{i0}$ to $M_{(i-1)0}$ removes nothing, $M_{(i-1)0}=M_{i0}$, and by (44) $a_{i-1}\ge\sum_{x\in M_{i0}}2^x\ge2^{\lambda(a_i)}$. So $\lambda(a_{i-1})=\lambda(a_i)$. The same argument shows that every $x\in S_u$ has $x\le e_1+d_i-d$: such an $x$ lies in some $M_{ij'}$ with $j'\ge1$, so (40) bounds it.
+
+Step 5 (all of $S_u$ is in the top piece). Suppose $x\in S_u$ lies in $M_{uv}$ with $v\ge1$. Since $x\ge0$, (40) gives $e_1\ge e_v\ge d-d_u$. Now $e_0=\lambda(n)=r-s=d+f-s\le d+2.271s\le d+2.271(t-1)\le e_1+d_u+2.271(t-1)$. The hypothesis $e_0>2e_1+2.271(t-1)$ then gives $d_u>e_1$. But $d_u\in S_u$ by (41), and Step 4 gives $d_u\le e_1+d_i-d\le e_1$. This is a contradiction. So $v=0$, and (40) for $M_{u0}$ gives
+$$e_0+d_u-d\ge x_j>e_0+d_u-d-m_0.\qquad(46)$$
+
+Step 6 (different bits, different steps). Suppose two bits $j<j'$ enter at the same step $i$. Both $x_j$ and $x_{j'}$ satisfy (46) with the same $u$, so $|x_j-x_{j'}|<m$. But (40) for $M_{ij}$ and $M_{ij'}$ gives $x_j-x_{j'}>(e_j-e_{j'})-m_j\ge2m-m=m$. This is a contradiction.
+
+So the $t$ bits enter at $t$ different small steps, while the chain has at most $t-1$ small steps. $\blacksquare$
+
+The book proves the theorem in the same way. This chapter has not checked it by program, since its smallest cases are far beyond any search.
 
 Example. Take $x=2^{1100}+1$, $y=2^{2300}+1$ and $A=6807$. Then $n=2^{6807}+xy=2^{6807}+2^{3400}+2^{2300}+2^{1100}+1$, with $t=4$ and exponents $6807,3400,2300,1100,0$. Here $m=2^{\lfloor3.271\cdot3\rfloor}-4=2^9-4=508$, so $2m=1016$. The gaps $3407,1100,1200,1100$ are all at least $1016$, and $e_0=6807>2\cdot3400+2.271\cdot3=6806.813$. So $l^*(n)=6807+4=6811$. The next theorem gives a chain for the same $n$ with only $6810$ steps, so $l(n)<l^*(n)$.
 
@@ -249,7 +309,7 @@ Example. The chain $1,2,4,5,8,13$ with marks on $1,2,4,8,13$ is an $l^0$-chain: 
 
 Node: Theorem 4.6.3G · Lean: not yet stated
 
-The book proves the weaker statement (50), $l^*(2^n-1)\le n-1+l^*(n)$, by Brauer. Theorem G has the same shape with $l^0$ in place of $l^*$. Since $l\le l^0$, the conjecture (49) follows for every $n$ with $l^0(n)=l(n)$.
+Brauer proved in 1939 the bound (50), $l^*(2^n-1)\le n-1+l^*(n)$, and Theorem G improves it, with $l^0$ in place of $l^*$ on both sides. Since $l\le l^0$, the conjecture (49) follows for every $n$ with $l^0(n)=l(n)$. The book does not prove (50) in its text: it is exercise 4.6.3-23.
 
 Proof. Let $1=a_0,\dots,a_r=n$ be an $l^0$-chain of length $l^0(n)$, and let $1=b_0<b_1<\dots<b_t=n$ be its marked entries (the last entry may be marked). Build a list of two families. Family (a): the $r+1$ numbers $2^{a_i}-1$, marked exactly when $a_i$ is marked. Family (b): the numbers $2^h(2^{b_j}-1)$ for $0\le j<t$ and $1\le h\le b_{j+1}-b_j$, all marked. Family (b) has $\sum_j(b_{j+1}-b_j)=n-1$ numbers. Sort the union in ascending order. The first entry is $1=2^{a_0}-1$ and the list has $r+n$ entries, so its length is $r+n-1=n-1+l^0(n)$. It remains to show that each entry is the sum of two earlier ones, one of them the largest marked entry below it. A number $2^h(2^{b_j}-1)$ of family (b) with $h=1$ is twice $2^{b_j}-1$, which is marked and is the largest marked entry below it. With $h>1$ it is twice the number with $h-1$ of the same family, which is marked and just below it. Now let $a_i=b_\mu+a_k$ in family (a), where $b_\mu$ is the largest marked entry below $a_i$. Then $a_k=a_i-b_\mu\le b_{\mu+1}-b_\mu$, so $2^{a_k}(2^{b_\mu}-1)=2^{a_i}-2^{a_k}$ lies in family (b). It is marked, and it is the largest marked entry below $2^{a_i}-1$. Also $2^{a_i}-1=(2^{a_i}-2^{a_k})+(2^{a_k}-1)$, and $2^{a_k}-1$ is in family (a) because $a_k$ is an earlier entry of the chain. $\blacksquare$ (the argument is the book's, with the indices written out)
 
@@ -276,24 +336,24 @@ The function $l$ has no simple formula, and these two sequences are the plain re
 | $c(r)$ | 2 | 3 | 5 | 7 | 11 | 19 | 29 | 47 | 71 | 127 | 191 | 379 | 607 | 1087 |
 | $d(r)$ | 1 | 2 | 3 | 5 | 9 | 15 | 26 | 44 | 78 | 136 | | | | |
 
-The ratios $c(r)/c(r-1)$ for $r=2,\dots,14$ are $1.5,1.67,1.4,1.57,1.73,1.53,1.62,1.51,1.79,1.5,1.98,1.6,1.79$. The sequence $c$ does not follow $c(r-1)+c(r-2)$ closely: $c(12)=379$ but $c(11)+c(10)=318$. Since Theorem D gives $r/\lg c(r)\to1$, the ratio of consecutive terms tends to $2$ in the long run. The value $c(15)$ is beyond the range searched here.
+The ratios $c(r)/c(r-1)$ for $r=2,\dots,14$ are $1.5,1.67,1.4,1.57,1.73,1.53,1.62,1.51,1.79,1.5,1.98,1.6,1.79$. The sequence $c$ does not follow $c(r-1)+c(r-2)$ closely: $c(12)=379$ but $c(11)+c(10)=318$. Theorem D applied to $n=c(r)$ gives $r/\lg c(r)\to1$, so $c(r)^{1/r}\to2$; the Fibonacci-like growth of the first terms does not last. The value $c(15)$ is beyond the range searched here.
 
 Check by program. For all $n\le1200$ the search gave: $l(n)=\lambda(n)+\nu(n)-1$ for every $n\le1200$ with $\nu(n)\le2$; $l(n)=\lambda(n)+2$ for all $147$ numbers with $\nu(n)=3$ (Theorem B); for the $260$ numbers with $\nu(n)=4$, $l(n)=\lambda(n)+2$ exactly in the four cases of Theorem C and never more than $\lambda(n)+3$; and $l(n)\ge\lambda(n)+3$ for all $729$ numbers with $\nu(n)\ge5$. The inequality $\nu(n)\le2^{l(n)-\lambda(n)}$, asked in exercise 4.6.3-29, holds for every $n\le1200$. The values of $l(n)-\lambda(n)$ occur $11,53,268,677,191$ times for $0,1,2,3,4$.
 
 **Definition C4.4.6.3.26 (the formula for a table of l(n), TAOCP eq. 4.6.3-(48)).** For $n\ge2$ put $l_n=\infty$ if $n$ is prime, and $l_n=l(p)+l(n/p)$ if $p$ is the smallest prime that divides $n$. Define $\delta_n=\min(l(n-1)+1,l_n)-l(n)$. The book states that $\delta_n\in\{0,1\}$ for $2\le n\le1000$ and that the numbers with $\delta_n=1$ form a table of $105$ entries.
 
-Example. For $n=23$: $23$ is prime, so $l_{23}=\infty$ and the minimum is $l(22)+1=7$. Since $l(23)=6$, $\delta_{23}=1$, and $23$ is the least $n$ with $\delta_n=1$. For $n=45$: $p=3$, $l_{45}=l(3)+l(15)=2+5=7=l(45)$, and $l(44)+1=8$, so $\delta_{45}=0$. This chapter computed $\delta_n$ for all $2\le n\le1000$ from its own values of $l$. The value is $0$ or $1$ every time, and it is $1$ for exactly $105$ numbers: $23, 43, 59, 77, 83, 107, 149, 163, 165, 179, 203, 211, 213, 227, 229, 233, 281, 283, 293, 311, 317, 319, 323, 347, 349, 355, 359, 367, 371, 373, 377, 381, 382, 395, 403, 413, 419, 421, 423, 429, 437, 451, 453, 455, 457, 479, 503, 509, 551, 553, 557, 561, 569, 571, 573, 581, 599, 611, 619, 623, 631, 637, 643, 645, 659, 667, 669, 677, 683, 691, 707, 709, 711, 713, 715, 717, 739, 741, 749, 759, 779, 787, 803, 809, 813, 825, 835, 837, 839, 841, 845, 849, 863, 869, 887, 893, 899, 901, 903, 905, 923, 941, 947, 955, 983$. This agrees with the numbers of the book's Table 1, read on the printed page. The check is not a proof that no larger $n$ breaks the pattern.
+Example. For $n=23$: $23$ is prime, so $l_{23}=\infty$ and the minimum is $l(22)+1=7$. Since $l(23)=6$, $\delta_{23}=1$, and $23$ is the least $n$ with $\delta_n=1$. For $n=45$: $p=3$, $l_{45}=l(3)+l(15)=2+5=7=l(45)$, and $l(44)+1=8$, so $\delta_{45}=0$. This chapter computed $\delta_n$ for all $2\le n\le1000$ from its own values of $l$. The value is $0$ or $1$ every time, and it is $1$ for exactly $105$ numbers, the first five being $23,43,59,77,83$. The set agrees with the book's Table 1, compared on the printed page. The check says nothing about $n>1000$.
 
-**What the search shows about l(n).** The function is not monotone: the first $n$ with $l(n)<l(n-1)$ are $8,12,16,20,24,30,32,\dots$ (for example $l(7)=4$ and $l(8)=3$). It is smooth in a wide range: $l(n)=13$ for every $n$ with $1125\le n\le1148$, while $l(1124)=12$ and $l(1149)=14$. It is not always true that $l(2n)=l(n)+1$: for $n=191$ one finds $l(191)=11=l(382)$. The star chain $1,2,4,5,9,14,23,46,92,184,198,382$ has $11$ steps, and it is a star chain, so $l^*(382)=11$ as well. The smallest $n$ with $l(2n)=l(n)$ is $191$ among the $n\le600$ tested here.
+**What the search shows about l(n).** The function is not monotone: the first $n$ with $l(n)<l(n-1)$ are $8,12,16,20,24,30,32,\dots$ (for example $l(7)=4$ and $l(8)=3$). It is smooth over long runs: $l(n)=12$ for every $n$ with $705\le n\le718$, and the longest run of equal values below $1200$ has $24$ numbers, all with $l(n)=13$. It is not always true that $l(2n)=l(n)+1$: for $n=191$ one finds $l(191)=11=l(382)$. The chain $1,2,4,8,16,17,33,50,83,166,332,382$ has $11$ steps and is a star chain, so $l^*(382)=11$ as well. Among the $n\le600$, for which the search knows $l(2n)$, the only $n$ with $l(2n)=l(n)$ is $191$.
 
-**The Scholz-Brauer question.** The statement (49), $l(2^n-1)\le n-1+l(n)$, is open for all $n$. It is true for $n\le10$, and in fact $l(2^n-1)=n-1+l(n)$ there, as the table shows.
+**The Scholz-Brauer question.** The statement (49), $l(2^n-1)\le n-1+l(n)$, is open in general. It holds for every $n$ with $l^0(n)=l(n)$, by Theorem G, and the book reports a computation by Clift showing $l(2^n-1)=n-1+l(n)$ for $1\le n\le64$. The search of this chapter confirms the equality for $n\le10$:
 
 | $n$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|
 | $l(2^n-1)$ | 2 | 4 | 5 | 7 | 8 | 10 | 10 | 12 | 13 |
 | $n-1+l(n)$ | 2 | 4 | 5 | 7 | 8 | 10 | 10 | 12 | 13 |
 
-Theorem G proves $l^0(2^n-1)\le n-1+l^0(n)$. Hence (49) holds for every $n$ with $l^0(n)=l(n)$, by the chain $l(2^n-1)\le l^0(2^n-1)\le n-1+l^0(n)=n-1+l(n)$. The inequality (50) of Brauer, $l^*(2^n-1)\le n-1+l^*(n)$, is the same statement for star chains. It is exercise 4.6.3-23, and this chapter does not prove it. The smallest $n$ with $l(n)<l^0(n)$ that the book reports is $5784689$; this chapter does not repeat that search.
+Theorem G proves $l^0(2^n-1)\le n-1+l^0(n)$. Hence (49) holds for every $n$ with $l^0(n)=l(n)$, by the chain $l(2^n-1)\le l^0(2^n-1)\le n-1+l^0(n)=n-1+l(n)$. Brauer's inequality (50) for star chains is exercise 4.6.3-23. The book reports that Clift found $l(n)<l^0(n)$ for $n=5784689$, so Theorem G does not settle (49) there, and that this is the smallest $n$ for which (49) is still in doubt. This chapter does not repeat that search.
 
 ### Algorithms and programs
 
@@ -301,7 +361,17 @@ Theorem G proves $l^0(2^n-1)\le n-1+l^0(n)$. Hence (49) holds for every $n$ with
 
 Node: Algorithm 4.6.3A · Lean: not yet stated
 
-The method reads the bits of $n$ from the low end. It keeps a running square $z=x^{2^i}$ and a partial answer $y$ that is the product of the squares at the one bits seen so far. In words: set $y$ to nothing and $z$ to $x$. While $m>0$: if $m$ is odd, replace $y$ by $y\cdot z$ (or by $z$ when $y$ is still nothing); replace $m$ by $\lfloor m/2\rfloor$; if $m>0$ replace $z$ by $z\cdot z$. Return $y$.
+The method reads the bits of $n$ from the low end. It keeps a running square $z=x^{2^i}$ and a partial answer $y$ that is the product of the squares at the one bits seen so far.
+
+```text
+m <- n; y <- none; z <- x
+loop:
+    if m is odd:
+        y <- z if y = none, else y * z
+    m <- floor(m / 2)
+    if m = 0: return y
+    z <- z * z
+```
 
 Invariant. Write $y_e$ and $z_e$ for the exponents of $x$ held in $y$ and $z$, with $y_e=0$ while $y$ is nothing. Before each test of $m$, $n=y_e+m\,z_e$. It holds at the start since $y_e=0$, $z_e=1$, $m=n$. If $m$ is odd the update $y_e\mapsto y_e+z_e$, $m\mapsto(m-1)/2$, $z_e\mapsto2z_e$ keeps $y_e+mz_e$ equal to $n$, because $(y_e+z_e)+\frac{m-1}2\cdot2z_e=y_e+mz_e$. If $m$ is even the update $m\mapsto m/2$, $z_e\mapsto2z_e$ keeps it. The value $m$ falls to $0$ after $\lambda(n)+1$ rounds, and then $y_e=n$.
 
@@ -322,7 +392,17 @@ Cost. The value $z$ is squared once per round except the last, which is $\lambda
 
 Node: 4.6.3-alg-left-right · Lean: not yet stated
 
-Read the bits of $n$ from the high end. Set $y=x$. For each bit after the leading one: replace $y$ by $y\cdot y$, and if the bit is $1$ replace $y$ by $y\cdot x$. Return $y$. The extra factor $x$ is a small value, which is an advantage when $x$ is a large number and when a multiplication by a small base is cheap.
+The method reads the bits of $n$ from the high end.
+
+```text
+y <- x
+for each bit b of n after the leading 1, from high to low:
+    y <- y * y
+    if b = 1: y <- y * x
+return y
+```
+
+Every product that is not a squaring multiplies by the fixed element $x$. This helps when a product by $x$ is cheaper than a general product, for example when $x$ is a small integer in multiple-precision work.
 
 Invariant. After the bits $b_1b_2\dots b_j$ of $n$ (with $b_1=1$) have been read, $y=x^{v_j}$ with $v_j=(b_1\dots b_j)_2$. The step $v_{j+1}=2v_j+b_{j+1}$ is exactly the squaring followed by the optional product by $x$. After the last bit $v=n$. The loop has $\lambda(n)$ rounds, so it stops.
 
@@ -344,6 +424,14 @@ Node: 4.6.3-alg-factor · Lean: not yet stated
 
 Set $F(1)=0$. If $n$ is prime, $F(n)=F(n-1)+1$: compute $x^{n-1}$ and multiply by $x$. If $n$ is not prime, let $p$ be its least prime factor and put $F(n)=F(p)+F(n/p)$: compute $y=x^p$ and then raise $y$ to the power $n/p$ by the same method. The chain of $F(n)$ steps is the chain of $p$ followed by the chain of $n/p$ with each entry multiplied by $p$.
 
+```text
+factorchain(n):
+    if n = 1: return [1]
+    if n is prime: return factorchain(n - 1) followed by n
+    p <- least prime factor of n
+    return factorchain(p) followed by p * b for each b > 1 in factorchain(n / p)
+```
+
 Invariant. $F(n)\ge l(n)$ for every $n$, because the method builds a chain (by the factor inequality, $l(pq)\le l(p)+l(q)$, and the step $n-1\to n$). The recursion stops since the arguments fall.
 
 Hand run for $n=45$:
@@ -357,13 +445,21 @@ Hand run for $n=45$:
 | $F(15)$ | $3\cdot5$, $F(3)+F(5)$ | 5 |
 | $F(45)$ | $3\cdot15$, $F(3)+F(15)$ | 7 |
 
-The chain is the chain $1,2,3$ of $3$ followed by $3\times(1,2,4,5,10,15)$: $1,2,3,6,12,15,30,45$. It has $7$ steps. The binary methods need $8$ for $45$, so the factor method gains one product.
+The chain of $15$ is $1,2,3$ followed by $3\times(2,4,5)$, that is $1,2,3,6,12,15$. The chain of $45$ is $1,2,3$ followed by $3\times(2,3,6,12,15)$: $1,2,3,6,9,18,36,45$. It has $7$ steps. The binary methods need $8$ for $45$, so the factor method gains one product.
 
-Cost and limit. The recursion has at most $\lambda(n)$ levels and does one prime test or one least-factor search per call. The method is not optimal. For $n=23$ the recursion gives $F(23)=F(22)+1$, $F(22)=F(2)+F(11)=1+5$ and $F(23)=7$, while $l(23)=6$ (the chain $1,2,4,5,9,18,23$ has no factor structure). Among $n\le50$ the factor method is worse than $l(n)$ exactly for $n=23,43,46,47$ (the table below).
+Cost and limit. Each call does one prime test or one least-factor search. The recursion has at most $2\lambda(n)$ levels, by induction on $n$. The calls for $2$ and $3$ have depths $1$ and $2$. A composite $n$ calls on parts at most $n/2$, so its depth is at most $1+2(\lambda(n)-1)$. An odd prime $n\ge5$ calls on the even composite $n-1$, whose parts are at most $(n-1)/2$, so its depth is at most $2+2(\lambda(n)-1)=2\lambda(n)$. The bound is reached, for example at $n=7$ (calls $7,6,3,2,1$), so it cannot be lowered to $\lambda(n)$. The method is not optimal. For $n=23$ the recursion gives $F(23)=F(22)+1$, $F(22)=F(2)+F(11)=1+5$ and $F(23)=7$, while $l(23)=6$ (the chain $1,2,4,5,9,18,23$ has no factor structure). Among $n\le50$ the factor method is worse than $l(n)$ exactly for $n=23,33,43,46,47,49$ (the table below).
 
 **Algorithm C4.4.6.3.30 (the $2^k$-ary chain, TAOCP eq. 4.6.3-(4)).** Input: $n\ge2^k$ and $k\ge1$. Output: an addition chain for $n$ of length at most $2^k-2+(k+1)t$, where $t+1$ is the number of base-$2^k$ digits of $n$.
 
-Write $n$ in base $m=2^k$ as digits $g_0g_1\dots g_t$ with $g_0\ne0$. Start the chain with $1,2,\dots,m-1$. Put $c=g_0$. For each later digit $g$: double $c$ exactly $k$ times, appending each result, and then, if $g\ne0$, replace $c$ by $c+g$ and append it. At the end $c=n$. Sort the list and delete repeats.
+Write $n$ in base $m=2^k$ as digits $g_0g_1\dots g_t$ with $g_0\ne0$.
+
+```text
+chain <- [1, 2, ..., m - 1]; c <- g_0
+for j = 1 to t:
+    repeat k times: c <- 2c; append c to chain
+    if g_j != 0: c <- c + g_j; append c to chain
+return chain, sorted, with repeats removed     # its last entry is c = n
+```
 
 Invariant. Before the digit $g_j$ is read, $c=(g_0\dots g_{j-1})_m$. Doubling $k$ times multiplies by $2^k=m$, and adding $g_j<m$ gives $(g_0\dots g_j)_m$. The summand $g_j$ is in the first row, so each added entry is a sum of two earlier ones. The chain stops after $t$ digits.
 
@@ -374,6 +470,18 @@ Cost. The first row has $m-2$ steps. Each later digit costs $k$ doublings and at
 **Algorithm C4.4.6.3.31 (the power tree, TAOCP text after eq. 4.6.3-(4)).** Input: $N$. Output: a rooted tree on $1,\dots,N$ in which the path from the root $1$ to $n$ is an addition chain for $n$.
 
 Build the tree level by level. Level $0$ is the node $1$. To build level $k+1$: take the nodes of level $k$ from left to right. For a node $n$ with path $1=a_0,a_1,\dots,a_k=n$, take the numbers $n+a_0,n+a_1,\dots,n+a_k$ in this order. Each number that does not occur in the tree yet becomes a child of $n$, appended at the right end of level $k+1$.
+
+```text
+level[0] <- [1]; path(1) <- [1]; k <- 0
+while some number up to N is not in the tree:
+    level[k+1] <- empty list
+    for each node v of level[k], left to right:
+        for each a in path(v), in order:
+            if v + a is not in the tree:
+                path(v + a) <- path(v) followed by v + a
+                append v + a to level[k+1]
+    k <- k + 1
+```
 
 Invariant. The path from $1$ to any node is a chain, because a child $n+a_i$ is the sum of its parent and an entry of the parent's path. Each integer enters the tree once, at the first level where it can be reached by this rule.
 
@@ -394,7 +502,18 @@ Cost. The number of steps for $n$ is the level of $n$. The cost of building the 
 
 **Algorithm C4.4.6.3.32 (Hansen's product chain, from the proof of Theorem 4.6.3F).** Input: $x,y\ge1$ and $A\ge\lambda(x)+\lambda(y)$. Output: a chain for $n=2^A+xy$ of length $A+\nu(x)+\nu(y)-1$.
 
-Let $x=2^{x_1}+\dots+2^{x_u}$ with $x_1>\dots>x_u$ and $y=2^{y_1}+\dots+2^{y_v}$ with $y_1>\dots>y_v$, and $y_{v+1}=0$. First write the powers $1,2,4,\dots,2^{A-y_1}$, and after $2^{x_i}$ for $1\le i<u$ also write the number $2^{x_i}+2^{x_{i+1}}+\dots+2^{x_u}$. The last of these is $x$. Then put $c=2^{A-y_1}$, and for $i=1,\dots,v$: replace $c$ by $c+x$ and write it, then double $c$ exactly $y_i-y_{i+1}$ times and write each result. Return the sorted list.
+Let $x=2^{x_1}+\dots+2^{x_u}$ with $x_1>\dots>x_u$ and $y=2^{y_1}+\dots+2^{y_v}$ with $y_1>\dots>y_v$, and $y_{v+1}=0$. Since $x_1\le A-y_1$, every power $2^{x_i}$ is among the first entries, and each partial sum $2^{x_i}+\dots+2^{x_u}$ is $2^{x_i}$ plus the next partial sum (or plus $2^{x_u}$ when $i=u-1$).
+
+```text
+chain <- [1, 2, 4, ..., 2^(A - y_1)]
+for i = u - 1 down to 1:
+    append 2^(x_i) + 2^(x_(i+1)) + ... + 2^(x_u) to chain    # i = 1 gives x
+c <- 2^(A - y_1)
+for i = 1 to v:
+    c <- c + x; append c to chain
+    repeat y_i - y_(i+1) times: c <- 2c; append c to chain
+return chain, sorted                                         # ends with 2^A + xy
+```
 
 Invariant. After round $i$, $c=2^{A-y_{i+1}}+x\sum_{j\le i}2^{y_j-y_{i+1}}$. This is proved in Theorem F. After round $v$ it is $2^A+xy$.
 
@@ -404,7 +523,24 @@ Cost. $(A-y_1)+(u-1)+\sum_i(1+y_i-y_{i+1})=A+u+v-1$.
 
 **Algorithm C4.4.6.3.33 (the dual of a chain, from the text on the graph of a chain).** Input: an addition chain $a_0,\dots,a_r$ for $n$. Output: a chain for $n$ of the same length, with the reduced graph reversed.
 
-Pick, for each step $a_i=a_j+a_k$, the pair with the largest $j$. Add the arcs $a_j\to a_i$ and $a_k\to a_i$. Reduce: delete a vertex of out-degree $0$ (not the last), and delete a vertex of out-degree $1$ by sending its incoming arcs to its successor. Reverse all arcs. List the vertices in a topological order of the reversed graph, that is by decreasing original label. For each vertex with incoming arcs from the vertices $u_1,\dots,u_p$ (repeated by multiplicity), write the partial sums of their new labels one after the other. The new label of a vertex is its number of paths from the old last vertex.
+Pick, for each step $a_i=a_j+a_k$, the pair with the largest $j$. The new label of a vertex is its number of paths from the old last vertex.
+
+```text
+for i = 1 to r: add arcs a_j -> a_i and a_k -> a_i      # a_i = a_j + a_k, j largest
+repeat until nothing changes:
+    delete each vertex other than a_r with out-degree 0
+    for a vertex w other than a_r with out-degree 1 and successor s:
+        replace each arc u -> w by u -> s; delete w
+reverse every arc
+out <- [1]
+for each vertex v by decreasing original label:          # a topological order
+    if v = a_r: label(v) <- 1
+    else:
+        let u_1, ..., u_p be the tails of the arcs into v, with multiplicity
+        append label(u_1) + label(u_2), ..., label(u_1) + ... + label(u_p) to out
+        label(v) <- label(u_1) + ... + label(u_p)
+return out, sorted
+```
 
 Invariant. The label of each vertex equals the number of paths to it from the new source. The partial sums are legal steps since each is a sum of two earlier values.
 
@@ -414,7 +550,20 @@ Cost. One pass over the arcs after sorting, so linear in the number of arcs, whi
 
 **Algorithm C4.4.6.3.34 (an exhaustive search for $l(n)$, used for the tables of this chapter).** Input: $n$. Output: $l(n)$ and a shortest chain.
 
-Set $r=\lambda(n)$. Search for an ascending chain $1=a_0<a_1<\dots$ of length $r$ ending in $n$: at depth $i$ with last value $a_i$, stop with failure if $i=r$ and $a_i\ne n$, or if $a_i\cdot2^{r-i}<n$; otherwise try each value $a_j+a_k$ ($k\le j\le i$) that is larger than $a_i$ and at most $n$, the largest first. If the search for $r$ fails, replace $r$ by $r+1$ and start again.
+The search looks for an ascending chain $1=a_0<a_1<\dots<a_r=n$ for $r=\lambda(n),\lambda(n)+1,\dots$ in turn.
+
+```text
+search(a_0, ..., a_i; r):
+    if i = r: return the chain if a_i = n, else failure
+    if a_i * 2^(r - i) < n: return failure
+    for each v = a_j + a_k with k <= j <= i and a_i < v <= n, largest first:
+        if search(a_0, ..., a_i, v; r) succeeds: return its chain
+    return failure
+
+r <- lambda(n)
+while search(1; r) fails: r <- r + 1
+return r and the chain found
+```
 
 Invariant. A failed search for length $r$ proves $l(n)>r$, because the search visits every ascending chain, and the cut $a_i2^{r-i}<n$ removes only chains that cannot reach $n$ (each step at most doubles the last value). The search stops since $l(n)\le\lambda(n)+\nu(n)-1$.
 
@@ -462,7 +611,7 @@ The columns "binary", "factor" and "power tree" are $\lambda(n)+\nu(n)-1$, $F(n)
 | 30 | 6 | 7 | 6 | 6 | 1, 2, 4, 8, 10, 20, 30 |
 | 31 | 7 | 8 | 7 | 7 | 1, 2, 4, 8, 10, 20, 30, 31 |
 | 32 | 5 | 5 | 5 | 5 | 1, 2, 4, 8, 16, 32 |
-| 33 | 6 | 6 | 6 | 6 | 1, 2, 4, 8, 16, 32, 33 |
+| 33 | 6 | 6 | 7 | 6 | 1, 2, 4, 8, 16, 32, 33 |
 | 34 | 6 | 6 | 6 | 6 | 1, 2, 4, 8, 16, 32, 34 |
 | 35 | 7 | 7 | 7 | 7 | 1, 2, 4, 8, 16, 32, 34, 35 |
 | 36 | 6 | 6 | 6 | 6 | 1, 2, 4, 8, 16, 32, 36 |
@@ -478,10 +627,10 @@ The columns "binary", "factor" and "power tree" are $\lambda(n)+\nu(n)-1$, $F(n)
 | 46 | 7 | 8 | 8 | 7 | 1, 2, 4, 8, 10, 18, 36, 46 |
 | 47 | 8 | 9 | 9 | 8 | 1, 2, 4, 8, 12, 13, 26, 39, 47 |
 | 48 | 6 | 6 | 6 | 6 | 1, 2, 4, 8, 16, 32, 48 |
-| 49 | 7 | 7 | 7 | 7 | 1, 2, 4, 8, 16, 32, 48, 49 |
+| 49 | 7 | 7 | 8 | 7 | 1, 2, 4, 8, 16, 32, 48, 49 |
 | 50 | 7 | 7 | 7 | 7 | 1, 2, 4, 8, 16, 32, 48, 50 |
 
-What the table shows. The power tree equals $l(n)$ for every $n\le50$. The binary method is longer than $l(n)$ exactly for $n=15,23,27,30,31,39,43,45,46,47$ (ten numbers) and never shorter. The factor method is longer than $l(n)$ exactly for $n=23,43,46,47$ and never shorter. The number $15$ is the first where the binary method fails, and $23$ the first where the factor method fails.
+What the table shows. The power tree equals $l(n)$ for every $n\le50$. The binary method is longer than $l(n)$ exactly for $n=15,23,27,30,31,39,43,45,46,47$ (ten numbers) and never shorter. The factor method is longer than $l(n)$ exactly for $n=23,33,43,46,47,49$ and never shorter. The number $15$ is the first where the binary method fails, and $23$ the first where the factor method fails. The number $33$ is the first where the binary method beats the factor method, $6$ steps against $7$.
 
 ### The exercises
 
@@ -506,8 +655,8 @@ The table lists the 43 exercises of Section 4.6.3. The ratings and the marks are
 | 4.6.3-15 | 43 | M | K8 | not yet stated | X2, Exercise 4.6.3-15 |
 | 4.6.3-16 | 15 | HM | K1 | not yet stated | X2, Exercise 4.6.3-16 |
 | 4.6.3-17 | 25 | M | K5 | not yet stated | X2, Exercise 4.6.3-17 |
-| 4.6.3-18 | 24 | HM | K1 | not yet stated | X2, Exercise 4.6.3-18 |
-| 4.6.3-19 | 23 | M | K3 | not yet stated | X2, Exercise 4.6.3-19 |
+| 4.6.3-18 | 24 | HM | K4 | not yet stated | X2, Exercise 4.6.3-18 |
+| 4.6.3-19 | 23 | M | K1 | not yet stated | X2, Exercise 4.6.3-19 |
 | 4.6.3-20 | 20 | M | K3 | not yet stated | X2, Exercise 4.6.3-20 |
 | 4.6.3-21 | 26 | ▶ M | K3 | not yet stated | X2, Exercise 4.6.3-21 |
 | 4.6.3-22 | 20 | M | K1 | not yet stated | X2, Exercise 4.6.3-22 |
@@ -515,14 +664,14 @@ The table lists the 43 exercises of Section 4.6.3. The ratings and the marks are
 | 4.6.3-24 | 22 | ▶ M | K1 | not yet stated | X2, Exercise 4.6.3-24 |
 | 4.6.3-25 | 20 |  | K5 | not yet stated | X2, Exercise 4.6.3-25 |
 | 4.6.3-26 | 25 | ▶ M | K5 | not yet stated | X2, Exercise 4.6.3-26 |
-| 4.6.3-27 | 23 | M | K8 | not yet stated | X2, Exercise 4.6.3-27 |
+| 4.6.3-27 | 23 | M | K3 | not yet stated | X2, Exercise 4.6.3-27 |
 | 4.6.3-28 | 33 | HM | K1 | not yet stated | X2, Exercise 4.6.3-28 |
 | 4.6.3-29 | 49 | M | K9 | not yet stated | X2, Exercise 4.6.3-29 |
 | 4.6.3-30 | 20 |  | K3 | not yet stated | X2, Exercise 4.6.3-30 |
 | 4.6.3-31 | 46 | M | K9 | not yet stated | X2, Exercise 4.6.3-31 |
 | 4.6.3-32 | 30 | M | K1 | not yet stated | X2, Exercise 4.6.3-32 |
 | 4.6.3-33 | 15 |  | K3 | not yet stated | X2, Exercise 4.6.3-33 |
-| 4.6.3-34 | 23 | M | K2 | not yet stated | X2, Exercise 4.6.3-34 |
+| 4.6.3-34 | 23 | M | K1 | not yet stated | X2, Exercise 4.6.3-34 |
 | 4.6.3-35 | 27 | M | K3 | not yet stated | X2, Exercise 4.6.3-35 |
 | 4.6.3-36 | 25 | ▶ | K5 | not yet stated | X2, Exercise 4.6.3-36 |
 | 4.6.3-37 | 30 | HM | K1 | not yet stated | X2, Exercise 4.6.3-37 |
@@ -533,11 +682,11 @@ The table lists the 43 exercises of Section 4.6.3. The ratings and the marks are
 | 4.6.3-42 | 22 |  | K1 | not yet stated | X2, Exercise 4.6.3-42 |
 | 4.6.3-43 | 50 | M | K9 | not yet stated | X2, Exercise 4.6.3-43 |
 
-How to work through them. Start with the exercises that run the methods of the section on a fresh input: the value of a short program fragment (1), a binary power program for a machine (2), the powers of $x^{975}$ by several methods (3), the octal method against the binary method (4), the construction of the power tree and its properties (5, 6, 7, 8), a right-to-left $m$-ary method (9) and a compact picture of the tree (10). Then do the exercises on chains: the chains with $l(a_i)=i$ for two numbers (11), the question whether the tree can be infinite (12), star chains for the four special cases of the theorem on four one bits (13), the end of the proof of that theorem (14), a program that decides when $l(n)=\lambda(n)+3$ (15), and the intervals of the lemma on ministeps and the estimate of Erdős's theorem (16, 17, 18). The block on star chains and multisets follows: counting multisets (19, 20), Hansen's inequality (21), the check that the chain of Theorem F is an $l^0$-chain (22), Brauer's inequality (23), the generalisation of Theorem G (24). Exercises 25 and 26 apply chains to the computation of $x^y$ by square roots and to Fibonacci numbers modulo $m$, and exercise 27 asks for the least $n$ that needs eight small steps. Exercises 28 to 35 take up Schönhage's lower bound, an open question of Stolarsky, addition-subtraction chains, a weighted problem of Lehmer (open), the cost of the product $a_j\cdot a_k$, counts of chains for a given reduced graph, the dual of the binary chains and equivalent chains. Exercises 36 to 41 extend the subject to several powers at once and to related chain problems: Straus monomials, Yao's bound, the asymptotics of $l(1,4,9,\dots)$, the equivalences of Olivos and a generalisation, and a vertex-cover problem. The last two exercises are Clift's counterexample to the $l^0$ property (42) and the Scholz-Brauer question itself (43, rated 50 and open). The exercises with a rating of 40 or more (15, 29, 31, 38, 41, 43) are research level. Exercises 29 (Stolarsky), 31 (Lehmer) and 43 (Scholz-Brauer) are open questions. The exercises 29, 31, 38 and 43 have the kind K9, so the solutions chapter states the state of the problem and what is known, and claims no solution.
+How to work through them. Start with the exercises that run the methods of the section on a fresh input: the value left in $z$ when the right-to-left method stops (1), a binary power program for a machine (2), the powers of $x^{975}$ by several methods (3), the octal method against the binary method (4), the construction of the power tree and its properties (5, 6, 7, 8), a right-to-left $m$-ary method (9) and a way to store a tree of shortest chains for all $n\le100$ in $100$ memory cells (10). Then do the exercises on chains: the chains with $l(a_i)=i$ for two numbers (11), the question whether the tree can be infinite (12), star chains for the four special cases of the theorem on four one bits (13), the end of the proof of that theorem (14), a program that decides when $l(n)=\lambda(n)+3$ (15), a proof that Theorem D does not follow from the binary method alone, since its ratio to $\lambda(n)$ has no limit (16), the intervals of Lemma P (17) and the estimate in the proof of Theorem E (18). The block on star chains and multisets follows: operations on multisets and their identities (19), the $S_i$ and $M_{ij}$ of star chains of Types 3 and 5 (20), a number $n$ with $l(n)\le l^*(n)-q$ for a given $q$ (21), the check that the chain of Theorem F is an $l^0$-chain (22), Brauer's inequality (23), the generalisation of Theorem G (24). Exercises 25 and 26 apply chains to the computation of $x^y$ by square roots and to Fibonacci numbers modulo $m$, and exercise 27 asks for the least $n$ that needs eight small steps. Exercises 28 to 35 take up Schönhage's lower bound, an open question of Stolarsky, addition-subtraction chains, a weighted problem of Lehmer (open), the cost of the product $a_j\cdot a_k$, counts of chains for a given reduced graph, the dual of the binary chains and equivalent chains. Exercises 36 to 41 extend the subject to several powers at once and to related chain problems: Straus monomials, Yao's bound, the asymptotics of $l(1,4,9,\dots)$, the equivalences of Olivos and a generalisation, and a vertex-cover problem. The last two exercises are Clift's counterexample to the $l^0$ property (42) and the Scholz-Brauer question itself (43, rated 50 and open). The exercises with a rating of 40 or more (15, 29, 31, 38, 41, 43) are research level. Exercises 29 (Stolarsky), 31 (Lehmer) and 43 (Scholz-Brauer) are open questions. The exercises 29, 31, 38 and 43 have the kind K9: their solution files give the state of the problem and what is known, and claim no solution.
 
 ### Lean
 
-The project tamnd/taocp-lean has no file for Section 4.6.3, so every Lean status in this chapter is "not yet stated". Mathlib has no addition chains and no function $l(n)$, so none of the theorems of the chapter has a Mathlib statement. Mathlib has the pieces that match the first part of the section. Each name below was found by `grep` in the Mathlib source and has not been compiled by this chapter.
+The project tamnd/taocp-lean has no file for Section 4.6.3, so every Lean status in this chapter is "not yet stated". Mathlib has no addition chains and no function $l(n)$, so none of the theorems of the chapter has a Mathlib statement. Mathlib has the pieces that match the first part of the section. Each name below was found by `grep` in the Mathlib source and compiled with `#check`.
 
 The right-to-left binary method exists as a definition: `npowBinRec` takes an exponent `k` and a base and runs a tail-recursive loop (`npowBinRec.go`) that keeps an accumulator and a repeated square, as the algorithm of this chapter does. The lemma `npowBinRec.go_spec` relates the loop to the plain recursion `npowRec'`, and `npowRec_eq_npowBinRec` states that the two ways of computing a power in a semigroup with a one are equal. These statements are about the value of the power, not about the number of products, so the cost $\lambda(n)+\nu(n)-1$ has no Lean statement.
 
@@ -545,6 +694,8 @@ The bit length and the binary digits are in `Nat.log` with `Nat.pow_log_le_self`
 
 ### Notes and history
 
-What the handbook proves. The binary methods and their cost, the lemmas on ascending chains and on the step types, the factor inequality, Theorem A and its corollary, Theorem B in its statement with the list of six types (the six types are checked by program, not proved), Theorem C, Brauer's bound of Theorem D, Lemma K, Hansen's construction of Theorem F and Theorem G, and the graph of a chain with its duality. What the handbook only states or sketches. The proof of the six types of Theorem B, the details of Theorem C, the estimate of Erdős's theorem and Lemma P, Theorem H and Brauer's inequality (50), which is an exercise. The program checks are listed under each statement: all ascending chains of length at most $9$ for Corollary A, Lemma P and Lemma K, the $2^k$-ary chains for $n<6000$, the numbers $n\le1200$ for the exact values of $l$ and Theorems B and C, and $n\le100000$ for the comparison of the power tree with the factor method. The chapter does not repeat the book's long case analysis for Theorem B or its search for $12509$, and it does not use any search beyond $n=1200$ for $l$.
+What the handbook proves. Every numbered statement of the chapter has a full proof here, with two exceptions. The case analysis of Theorem C is long; the chapter states where it is (the book's text, with exercises 4.6.3-13 and 4.6.3-14) and checks the theorem by program. Brauer's inequality (50) is exercise 4.6.3-23, so the chapter only states it. The proofs given in full include the six types of Theorem B, Brauer's bounds (24) and (25), Lemma P, Erdős's Theorem E and its corollary, Lemma K with (39) to (42), and Hansen's Theorems F, G and H. The program checks are listed under each statement: all ascending chains of length at most $9$ for Corollary A, Lemma P and Lemma K, the $2^k$-ary chains for $n<6000$, the numbers $n\le1200$ for the exact values of $l$ and Theorems B and C, and $n\le100000$ for the comparison of the power tree with the factor method. The chapter does not repeat the book's search for $12509$, and it does not use any search beyond $n=1200$ for $l$.
+
+History. The first published proof of Theorem B is by A. A. Gioia, M. V. Subbarao and M. Sugunamma, Duke Math. J. 29 (1962), 481-487.
 
 What is known and open. The search of this chapter reaches $n=1200$. The conjecture that $l(n)=l^*(n)$ is false. The Scholz-Brauer conjecture (49) is open, and it is the main open problem of the section. The question whether $\nu(n)\le2^{l(n)-\lambda(n)}$ (exercise 4.6.3-29) is open, and it holds for every $n\le1200$. No formula is known for $l(n)$, and no algorithm is known that finds it without a search of exponential size.
