@@ -1,0 +1,3 @@
+# A MIX simulator
+
+Section 1.4.3.1 writes a simulator of MIX in the language of MIX. The program takes a MIX program and its data from memory as plain data, and it carries out each instruction in the way that Section 1.3.1 defines. The section serves two aims: it is a worked example of an interpretive routine that has a central control, a table of routines and a few shared subroutines, and it is a tool for a reader who has no MIX machine. This chapter describes the design of the book's program in its own terms, and it builds and proves a reduced simulator of the same design. The reduced simulator handles thirteen operation codes, and the chapter derives the exact time that it needs for each simulated instruction.

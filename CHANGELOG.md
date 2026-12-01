@@ -8,6 +8,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 - X1: solutions of the exercises 1 to 22 of Section 1.2.10, with the Lean names of Section 1.2.9 corrected.
 - X1: Section 1.2.4 rechecked against the answers; exercise 46 gets the equivalent form.
+- C1 Section 1.4.3.1, a MIX simulator: the design of the book's simulator, a reduced simulator in MIX with trace and proofs, and the exact time per simulated instruction.
 - C1 Section 1.4.3, interpretive routines: interpreter and simulator definitions, the cost of dispatch, and a complete interpreter in MIX with trace and time.
 - X1: solutions of the exercises 31 to 46 of Section 1.2.4.
 - X1: solutions of the exercises 16 to 30 of Section 1.2.2.
