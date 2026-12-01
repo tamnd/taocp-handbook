@@ -1,7 +1,7 @@
 ---
 title: Equidistribution and k-distribution
 follows: "3.5"
-nodes: [Definition 3.5A, Definition 3.5B, Definition 3.5C, Theorem 3.5A, Theorem 3.5B, Corollary 3.5P, Corollary 3.5S, Theorem 3.5C, Theorem 3.5F, Lemma 3.5T, Algorithm 3.5V]
+nodes: [Definition 3.5A, Definition 3.5B, Definition 3.5C, Theorem 3.5A, Theorem 3.5B, Corollary 3.5P, Corollary 3.5S, Theorem 3.5C, Lemma 3.5E, Theorem 3.5F, Lemma 3.5T]
 sources: [Knu97]
 reads_with: []
 requires: [C3.3.2]
@@ -9,13 +9,13 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Equidistribution and k-distribution
 
 ### Overview
 
-Section 3.5 of TAOCP begins with the properties that the terms of a sequence must have if they are to look like independent uniform samples: each range of values is hit with the right frequency, each pair of consecutive terms is hit with the right frequency, and so on for tuples of every length. This file gives the definitions with their exact quantifiers and proves what follows from them: the reduction to dyadic cells, the integral form, the permutation test and the serial correlation. It builds a sequence that is equidistributed at the best possible rate and shows that the same sequence is not $2$-distributed. Two results are quoted without proof, the theorem of Niven and Zuckerman on residue classes and the existence of $\infty$-distributed sequences.
+Section 3.5 of TAOCP begins with the properties that the terms of a sequence must have if they are to look like independent uniform samples: each range of values is hit with the right frequency, each pair of consecutive terms is hit with the right frequency, and so on for tuples of every length. This file gives the definitions with their exact quantifiers and proves what follows from them: the reduction to dyadic cells, the integral form, the permutation test and the serial correlation. It builds a sequence that is equidistributed at the best possible rate and shows that the same sequence is not $2$-distributed. Three results are quoted without proof: the theorem of Niven and Zuckerman on residue classes, the lemma on sums and sums of squares behind it, and Franklin's theorem on the existence of $\infty$-distributed sequences.
 
 ### The ideas
 
@@ -45,15 +45,15 @@ Node: Definition 3.5B · Lean: not yet stated
 
 *Explanation.* The window slides by one place, so the $k$-tuples overlap and every $n\ge0$ counts, not only the multiples of $k$. A binary sequence is $2$-distributed when each of $00,01,10,11$ has the limiting frequency $\frac14$.
 
-*Example.* For the box $[0,\frac12)\times[\frac12,1)$ the definition asks for the frequency $\frac12\cdot\frac12=\frac14$. The sequence $V_n$ of Algorithm C3.3.5.11 below has the frequency $\frac12$ in this box, so it is not $2$-distributed (Proposition C3.3.5.12).
+*Example.* For the box $[0,\frac12)\times[\frac12,1)$ the definition asks for the frequency $\frac12\cdot\frac12=\frac14$. The sequence $V_n$ of Algorithm C3.3.5.12 below has the frequency $\frac12$ in this box, so it is not $2$-distributed (Proposition C3.3.5.13).
 
 **Definition C3.3.5.3 (infinitely distributed, TAOCP Definition 3.5C).** A sequence is $\infty$-distributed when it is $k$-distributed for every integer $k\ge1$.
 
 Node: Definition 3.5C · Lean: not yet stated
 
-*Explanation.* The definition asks for countably many conditions at once. The conditions are not redundant: Proposition C3.3.5.12 gives a sequence that is $1$-distributed and not $2$-distributed.
+*Explanation.* The definition asks for countably many conditions at once. The conditions are not redundant: Proposition C3.3.5.13 gives a sequence that is $1$-distributed and not $2$-distributed.
 
-*Example.* A finite example is not possible, since a statement about limits holds or fails for the whole sequence. Theorem C3.3.5.10 quotes the existence of such sequences.
+*Example.* A finite example is not possible, since a statement about limits holds or fails for the whole sequence. Theorem C3.3.5.11 quotes the existence of such sequences.
 
 **Proposition C3.3.5.4 (lower orders, TAOCP remark after Definition 3.5B).** A $k$-distributed sequence is $j$-distributed for $1\le j\le k$.
 
@@ -69,7 +69,7 @@ Node: none · Lean: not yet stated
 
 Node: Theorem 3.5A · Lean: not yet stated
 
-*Explanation.* The book states the direction that is used, from the integer sequences to the real one, with all bases $b\ge2$. Dyadic bases are enough and make the cells nest.
+*Explanation.* The book states the direction from the integer sequences to the real one, for the bases of any infinite increasing sequence $1<b_1<b_2<\cdots$. The powers $b_r=2^r$ are one such sequence, and with them the cells nest.
 
 *Example.* Take $k=1$, the interval $[0.3,0.7)$ and $r=3$. The cells of width $\frac18$ inside it are $[\frac38,\frac48)$ and $[\frac48,\frac58)$, so $a=2$, and the cells that meet it are the four from $[\frac28,\frac38)$ to $[\frac58,\frac68)$, so $a'=4$. The frequency of the interval lies between $a/8=0.25$ and $a'/8=0.5$, and its volume is $0.4$ (checked).
 
@@ -101,7 +101,7 @@ Node: Corollary 3.5S · Lean: not yet stated
 
 *Explanation.* The pair $(U_j,U_{j+k})$ is a function of the window of length $k+1$, so the weaker order $2$ is not enough for a lag $k>1$ in general.
 
-*Example.* The sequence $V_n$ below has $C=-0.714$ at lag $1$ and $C=0.572$ at lag $2$, computed over $4095$ and $4094$ pairs (checked), far from $0$ as it must be.
+*Example.* The sequence $V_n$ below has $C=-0.714$ at lag $1$ and $C=0.572$ at lag $2$, computed over $4095$ and $4094$ pairs (checked). These values are far from $0$. The corollary does not predict this, since $V_n$ is not $2$-distributed (Proposition C3.3.5.13) and a sequence that fails the hypothesis may still have $C$ near $0$; it only says that a $(k+1)$-distributed sequence cannot show such values in the limit.
 
 *Proof.* By Theorem C3.3.5.6 with $f=x_1x_{k+1}$, $f=x_1$, $f=x_{k+1}$, $f=x_1^2$, $f=x_{k+1}^2$ the averages tend to $\frac14,\frac12,\frac12,\frac13,\frac13$. Dividing numerator and denominator by $N^2$ the numerator tends to $\frac14-\frac14=0$ and the denominator to $\frac13-\frac14=\frac1{12}>0$. $\blacksquare$
 
@@ -109,21 +109,29 @@ Node: Corollary 3.5S · Lean: not yet stated
 
 Node: Theorem 3.5C · Lean: not yet stated
 
-*Explanation.* The consequence is that the subsequence $U_{mn+j}$ of an $\infty$-distributed sequence is again $\infty$-distributed. The theorem is quoted here without proof; the book proves it with a lemma on limits of averages over residue classes (Lemma E).
+*Explanation.* The consequence is that the subsequence $U_{mn+j}$ of an $\infty$-distributed sequence is again $\infty$-distributed; deriving this is Exercise 3.5-11. The theorem is due to Niven and Zuckerman (Pacific J. Math. 1, 1951). It is quoted here without proof. The book proves a simplified form of their argument for $b$-ary sequences, and its key step is Lemma C3.3.5.10 below, applied to the frequencies of one block in the $m$ residue classes of the position.
 
 *Example.* Take $m=3$, $k=1$, $j=1$ and the interval $[0,\frac12)$. For an $\infty$-distributed sequence the frequency of the terms $U_n<\frac12$ with $n\equiv1\pmod 3$ is $\frac12\cdot\frac13=\frac16$.
 
-**Theorem C3.3.5.10 (existence, Franklin, TAOCP Theorem 3.5F).** The sequence $U_n=\theta^n\bmod1$ is $\infty$-distributed for almost all real $\theta>1$. In particular $\infty$-distributed $[0,1)$ sequences exist.
+**Lemma C3.3.5.10 (sums and sums of squares, TAOCP Lemma 3.5E).** Let $y_{1n},\ldots,y_{mn}$, $n\ge0$, be $m$ real sequences and let $\alpha$ be real. If $\lim_{n\to\infty}(y_{1n}+\cdots+y_{mn})=m\alpha$ and $\limsup_{n\to\infty}(y_{1n}^2+\cdots+y_{mn}^2)\le m\alpha^2$, then $\lim_{n\to\infty}y_{jn}=\alpha$ for every $j$.
+
+Node: Lemma 3.5E · Lean: not yet stated
+
+*Explanation.* If $m$ numbers have the mean $\alpha$, their squares have the mean at least $\alpha^2$, with equality only when all of them equal $\alpha$. The lemma is the limit form of this fact. It is quoted here; its proof is Exercise 3.5-9, with the solution in X2, Exercise 3.5-9.
+
+*Example.* Take $m=2$, $\alpha=\frac12$ and $y_{1n}=\frac12+c(-1)^n$, $y_{2n}=\frac12-c(-1)^n$. The sums are always $1=2\alpha$ and the sums of squares are $\frac12+2c^2$. The bound $\frac12+2c^2\le2\alpha^2=\frac12$ holds only for $c=0$, and indeed the two sequences converge only for $c=0$. The condition on the squares is what rules out the oscillation.
+
+**Theorem C3.3.5.11 (existence, Franklin, TAOCP Theorem 3.5F).** The sequence $U_n=\theta^n\bmod1$ is $\infty$-distributed for almost all real $\theta>1$. In particular $\infty$-distributed $[0,1)$ sequences exist.
 
 Node: Theorem 3.5F · Lean: not yet stated
 
-*Explanation.* This is quoted without proof, and the book gives a proof with Weyl-type sums. The statement is about almost all $\theta$ and does not name one. For $\theta=2$ it fails, since $\{2^n\}=0$ for every $n$.
+*Explanation.* The theorem is due to J. N. Franklin (Math. Comp. 17, 1963). It is quoted here without proof; the book refers to Franklin's paper for the proof. The statement is about almost all $\theta$ and does not name one. For $\theta=2$ it fails, since $\{2^n\}=0$ for every $n$.
 
 *Example.* The theorem says that the set of $\theta>1$ for which $\{\theta^n\}$ fails to be $\infty$-distributed has Lebesgue measure zero. It gives a sequence only after a $\theta$ is chosen at random.
 
 ### Algorithms and programs
 
-**Algorithm C3.3.5.11 (reversal of the binary digits, TAOCP Lemma 3.5T).** Input: an integer $n\ge0$. Output: the number $V_n\in[0,1)$ obtained by writing $n=(b_r\ldots b_1b_0)_2$ and reading the bits backwards after the binary point, $V_n=(0.b_0b_1\ldots b_r)_2$.
+**Algorithm C3.3.5.12 (reversal of the binary digits, TAOCP Lemma 3.5T).** Input: an integer $n\ge0$. Output: the number $V_n\in[0,1)$ obtained by writing $n=(b_r\ldots b_1b_0)_2$ and reading the bits backwards after the binary point, $V_n=(0.b_0b_1\ldots b_r)_2$.
 
 Node: Lemma 3.5T · Lean: not yet stated
 
@@ -145,7 +153,7 @@ return x
 
 *Cost.* $\lfloor\lg n\rfloor+1$ iterations.
 
-**Proposition C3.3.5.12 (the reversed sequence, TAOCP Lemma 3.5T and the remark after it).** For $V_n$ as above, every dyadic cell $I$ of width $2^{-r}$ satisfies $\big|\nu(V\in I,n)-n/2^r\big|\le1$ for every $n\ge1$, so $\langle V_n\rangle$ is equidistributed. The sequence is not $2$-distributed.
+**Proposition C3.3.5.13 (the reversed sequence, TAOCP Lemma 3.5T and the remark after it).** For $V_n$ as above, every dyadic cell $I$ of width $2^{-r}$ satisfies $\big|\nu(V\in I,n)-n/2^r\big|\le1$ for every $n\ge1$, so $\langle V_n\rangle$ is equidistributed. The sequence is not $2$-distributed.
 
 Node: none · Lean: not yet stated
 
@@ -161,8 +169,8 @@ The table of the $44$ exercises of Section 3.5 is at the end of the third file o
 
 ### Lean
 
-The project tamnd/taocp-lean has no file for Chapter 3 of Volume 2, so none of the results of this file is stated in Lean yet. The first statements to try are the finite ones: the counting bound of Proposition C3.3.5.12 for each fixed $r$, and the sandwich step in the proof of Theorem C3.3.5.5.
+The project tamnd/taocp-lean has no file for Chapter 3 of Volume 2, so none of the results of this file is stated in Lean yet. The first statements to try are the finite ones: the counting bound of Proposition C3.3.5.13 for each fixed $r$, and the sandwich step in the proof of Theorem C3.3.5.5.
 
 ### Notes and history
 
-The definitions of probability along a sequence and of $k$-distribution are those of the section, which credits the idea of equidistribution to Weyl and the theory of $\infty$-distribution to Franklin and to Niven and Zuckerman. The binary reversal sequence is the one of van der Corput (1935) in the notation of the section. The statements and proofs here are the handbook's own wording; Theorem C3.3.5.9 and Theorem C3.3.5.10 are quoted from the book and from the papers it cites.
+The definitions of probability along a sequence and of $k$-distribution are those of the section. The section credits the idea of an $(m,k)$-distributed sequence to Borel (1909), the notion of an $\infty$-distributed sequence, also called completely equidistributed, to Korobov (1948), and an independent study of such sequences to Franklin (1963). Theorem C3.3.5.9 is due to Niven and Zuckerman (1951). The binary reversal sequence is the one of van der Corput (1935) in the notation of the section. The statements and proofs here are the handbook's own wording; Theorem C3.3.5.9, Lemma C3.3.5.10 and Theorem C3.3.5.11 are quoted from the book and from the papers it cites.
