@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Inversions
 
@@ -241,9 +241,9 @@ Node: 5.1.1-thm-macmahon · Lean: not yet stated
 
 *Example 2.* For $n=4$ the counts of the index $0,\ldots,6$ are the column sums of Table 6: $1,3,5,6,5,3,1$. They equal row $n=4$ of Table 1.
 
-*Proof.* The proof has four parts. The first part gives a one-to-one correspondence between tuples and pairs. The second finds the generating function on each side. The third compares the two. The fourth concludes.
+*Proof.* The proof has three parts. The first part gives a one-to-one correspondence between tuples and pairs. The second finds the generating function on each side. The third compares the two.
 
-Part 1. Let $Q$ be the set of all tuples $q=(q_1,\ldots,q_n)$ of nonnegative integers. Let $R$ be the set of all pairs $(a,p)$, where $a$ is a permutation of $\{1,\ldots,n\}$ and $p=(p_1,\ldots,p_n)$ has $p_1\ge p_2\ge\cdots\ge p_n\ge0$. Define $\Phi:Q\to R$ as follows (Algorithm C5.5.1.1.14 gives the steps). Let $a_1\ldots a_n$ list the indices $1,\ldots,n$ so that $q_{a_1}\ge q_{a_2}\ge\cdots\ge q_{a_n}$ and, whenever $q_{a_j}=q_{a_{j+1}}$, also $a_j<a_{j+1}$. This is the stable sort of $q$ into nonincreasing order, and $a$ is unique. Put $p'_j=q_{a_j}$ and $p_j=p'_j-c_j$, where $c_j$ is the number of descents $i$ of $a$ with $i\ge j$.
+Part 1. Let $Q$ be the set of all tuples $q=(q_1,\ldots,q_n)$ of nonnegative integers. Let $R$ be the set of all pairs $(a,p)$, where $a$ is a permutation of $\{1,\ldots,n\}$ and $p=(p_1,\ldots,p_n)$ has $p_1\ge p_2\ge\cdots\ge p_n\ge0$. Define $\Phi:Q\to R$ as follows (Algorithm C5.5.1.1.16 gives the steps). Let $a_1\ldots a_n$ list the indices $1,\ldots,n$ so that $q_{a_1}\ge q_{a_2}\ge\cdots\ge q_{a_n}$ and, whenever $q_{a_j}=q_{a_{j+1}}$, also $a_j<a_{j+1}$. This is the stable sort of $q$ into nonincreasing order, and $a$ is unique. Put $p'_j=q_{a_j}$ and $p_j=p'_j-c_j$, where $c_j$ is the number of descents $i$ of $a$ with $i\ge j$.
 
 The pair $(a,p)$ lies in $R$. First, $p_j-p_{j+1}=(p'_j-p'_{j+1})-[j\text{ is a descent of }a]$, since $c_j-c_{j+1}$ is $1$ if $j$ is a descent and $0$ otherwise. If $j$ is a descent, then $a_j>a_{j+1}$, so $p'_j=p'_{j+1}$ is impossible by the tie rule, and $p'_j>p'_{j+1}$. So $p_j-p_{j+1}\ge0$ in both cases. Second, $c_n=0$, so $p_n=p'_n\ge0$. Hence $p$ is nonincreasing and nonnegative. Third, $\sum_jc_j=\sum_{i\text{ a descent}}i=\operatorname{ind}(a)$, since the descent $i$ is counted in $c_1,\ldots,c_i$. So $\sum_jq_j=\sum_jp'_j=\sum_jp_j+\operatorname{ind}(a)$.
 
@@ -446,4 +446,4 @@ The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this chap
 
 ### Notes and history
 
-The word inversion for a pair out of order comes from Cramer (1750), who used it for determinants. Rothe (1800) noticed that a permutation and its inverse have the same number of inversions. The product form of the generating function is due to Rodrigues (1839). MacMahon found the equal distribution of Theorem C5.5.1.1.11 in 1913, and Foata and Schützenberger proved the symmetric form of Theorem C5.5.1.1.12 decades later. The series of Euler for $\prod(1-z^m)$ and the proof of Franklin by pairing partitions are classical.
+The concept of an inversion, a pair out of order, goes back to Cramer (1750), who used it for determinants. Rothe (1800) noticed that a permutation and its inverse have the same number of inversions. The product form of the generating function is due to Rodrigues (1839). MacMahon found the equal distribution of Theorem C5.5.1.1.11 in 1913, and Foata and Schützenberger proved the symmetric form of Theorem C5.5.1.1.12 decades later. The series of Euler for $\prod(1-z^m)$ and the proof of Franklin by pairing partitions are classical.
