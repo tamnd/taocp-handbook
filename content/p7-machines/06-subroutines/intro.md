@@ -1,0 +1,7 @@
+# Subroutines and stacks
+
+A program that does the same work in many places should hold the code once. A subroutine is this code, and a call is a jump to it that remembers where to come back. This chapter shows how a machine does the remembering, what a call costs, and how the idea grows into the stack, the recursion and the coroutine.
+
+Section 1 defines the call and the return on MIX, where the register J keeps the address of return, and on S8, which has no such register. It proves that the return reaches the instruction after the call, and it counts the cost of the linkage. Section 2 defines the stack and proves its laws. A subroutine that calls itself needs a stack, and the section runs a recursive program with its stack and its time. Section 3 treats two programs that give control to each other, with no caller and no callee. Section 4 writes an interpreter: a MIX program that runs the programs of S8, and it counts the price of the interpretation.
+
+The chapter uses chapter 2 for S8 and the clock, and chapter 5 for the assembler. The MIX instructions that it needs are named where they occur, and chapter 3 (MIX as a case study) gives the full description. Every program of this chapter is the writer's own, and every time in it was measured on a simulator of MIX. The Lean parts name the MIX model of the project, `TAOCP.MIX`, which has the register J in `State.rJ` and the step in `State.step`.
