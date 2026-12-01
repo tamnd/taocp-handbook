@@ -58,7 +58,7 @@ Node: 6.4-(14) · Lean: not yet stated
 
 For the successful search, take the key $K_j$ and the keys inserted before it. The probes to find $K_j$ are $1$ plus the number of the keys $K_i$ with $i<j$ and $h(K_i)=h(K_j)$, since the list holds the keys in the order of insertion. For each $i<j$ the probability of this equality is $1/M$, so the mean is $1+(j-1)/M$. The mean over the $N$ keys is $1+\frac{1}{NM}\sum_{j=1}^N(j-1)=1+\frac{N-1}{2M}$. $\square$
 
-**Theorem C6.6.4.19 (coalesced chaining).** Insert the keys by the coalesced chaining algorithm of the next part, in the model of random hashing. Put $\rho=1+2/M$. After $N$ keys have been inserted with $N\le M$, the mean cost of an unsuccessful search is $C'_N=1+\tfrac14\big(\rho^{N}-1-\tfrac{2N}{M}\big)$, where an empty first cell counts as one probe. The mean cost of a successful search is $C_N=1+\frac{N-1}{2M}+\frac1N\sum_{k=0}^{N-1}\tfrac14\big(\rho^{k}-1-\tfrac{2k}{M}\big)$.
+**Theorem C6.6.4.17 (coalesced chaining).** Insert the keys by the coalesced chaining algorithm of the next part, in the model of random hashing. Put $\rho=1+2/M$. After $N$ keys have been inserted with $N\le M$, the mean cost of an unsuccessful search is $C'_N=1+\tfrac14\big(\rho^{N}-1-\tfrac{2N}{M}\big)$, where an empty first cell counts as one probe. The mean cost of a successful search is $C_N=1+\frac{N-1}{2M}+\frac1N\sum_{k=0}^{N-1}\tfrac14\big(\rho^{k}-1-\tfrac{2k}{M}\big)$.
 
 Node: 6.4-(16) · Lean: not yet stated
 
@@ -108,7 +108,7 @@ $$C_N=\frac1N\sum_{n=0}^{N-1}\Big(C'_n+\frac nM\Big)=1+\frac{N-1}{2M}+\frac1N\su
 
 ### Algorithms and programs
 
-**Algorithm C6.6.4.17 (separate chaining).** Input: the table `head[0..M-1]` of list heads, a key $K$ and a hash function $h$. Output: search finds the node of $K$ or fails, and insert adds $K$ if absent.
+**Algorithm C6.6.4.18 (separate chaining).** Input: the table `head[0..M-1]` of list heads, a key $K$ and a hash function $h$. Output: search finds the node of $K$ or fails, and insert adds $K$ if absent.
 
 Node: 6.4-(14) · Lean: not yet stated
 
@@ -137,7 +137,7 @@ function chain_search_insert(K):
 
 *Cost.* A search costs the position of the key in its list. The theorem gives the mean.
 
-**Algorithm C6.6.4.18 (coalesced chaining).** Input: the table of $M$ cells numbered $1,\ldots,M$, each with a field `key` (empty at the start) and a field `link` (0 means the end), a pointer $R=M+1$ and a key $K$ whose hash value is $h(K)\in\{1,\ldots,M\}$. Output: the cell of $K$, after the insert if $K$ was absent.
+**Algorithm C6.6.4.19 (coalesced chaining).** Input: the table of $M$ cells numbered $1,\ldots,M$, each with a field `key` (empty at the start) and a field `link` (0 means the end), a pointer $R=M+1$ and a key $K$ whose hash value is $h(K)\in\{1,\ldots,M\}$. Output: the cell of $K$, after the insert if $K$ was absent.
 
 Node: 6.4-(15) · Lean: not yet stated
 
