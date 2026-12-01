@@ -1,0 +1,5 @@
+# Section 2.5: Dynamic storage allocation
+
+The exercises of this section train the analysis of memory allocation methods. Exercises 1 to 20 deal with the sequential-fit methods and the basic ideas of reservation and release. Exercises 21 to 32 treat the buddy system and its relatives: the average memory use, the algorithms in MIX, the Fibonacci variant and the garbage collector. Exercises 33 and 34 give the compacting collector, and Exercises 35 to 44 study worst-case and average behavior of fit methods, from the lunch-counter game to bounds for first fit and best fit.
+
+A suggested order by rating is: 20; 23; 7, 17; 5; 1, 12, 18, 24, 29, 36; 8, 13, 14, 22, 26, 38, 44; 4, 10, 25, 35; 2, 6, 39; 15, 16, 19, 27; 11, 21, 28; 9, 37; 41; 33; 34; 43; 3, 31, 42; 32; 30; 40. Some pairs depend on each other: read 27 before 28, 33 before 34, 36 before 37, and 36 and 37 before 38 (which has the lower rating). Read 38 before 39, and 42 before 43. Exercises 30, 32 and 40 are open problems, so their files give the state of the problem. The MIX code for Exercises 27, 28 and 34 was tested in a simulator against direct models of the steps it implements.
