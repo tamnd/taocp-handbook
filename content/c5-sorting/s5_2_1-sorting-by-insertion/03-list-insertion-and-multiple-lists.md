@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## List insertion and multiple lists
 
@@ -29,11 +29,11 @@ The cost of the scan falls when the records are first dealt into $M$ lists by th
 
 ### Definitions, results and proofs
 
-**Theorem C5.5.2.1.16 (the cost of list insertion, TAOCP Section 5.2.1).** List insertion of $N$ distinct keys, taking the records from the right and scanning each time from the smallest key, makes $N-1$ changes of links, moves no record, and makes $B+(N-1)-A$ comparisons, where $B$ is the number of inversions and $A$ is the number of positions $j<N$ with $K_j>K_i$ for all $i>j$. For all $N!$ orders the mean is $N(N-1)/4+N-H_N$.
+**Theorem C5.5.2.1.16 (the cost of list insertion, TAOCP Section 5.2.1).** List insertion of $N$ distinct keys, taking the records from the right and scanning each time from the smallest key, makes $2N$ assignments of links (two to start the list with $R_N$, and two for each of the $N-1$ insertions), moves no record, and makes $B+(N-1)-A$ comparisons, where $B$ is the number of inversions and $A$ is the number of positions $j<N$ with $K_j>K_i$ for all $i>j$. For all $N!$ orders the mean is $N(N-1)/4+N-H_N$.
 
 Node: 5.2.1-thm-list-cost · Lean: not yet stated
 
-*Explanation.* The comparison count is the same as for straight insertion. The saving is in the moves: the sort needs about $N^2/4$ comparisons and only $N$ link changes.
+*Explanation.* The comparison count is the same as for straight insertion. The saving is in the moves: the sort needs about $N^2/4$ comparisons and only $2N$ assignments of links.
 
 *Example 1.* For the keys $37,12,48,20,25,6,31$ there are $B=12$ inversions and one right-to-left maximum $48$ before the last position, so $A=1$. The comparisons are $12+6-1=17$.
 
@@ -59,7 +59,7 @@ The exact means are in the table, with the comparison $H_N-\ln M$ of the asympto
 | 1000 | 100 | 2497.5 | 2.8803 | 2.8803 | 3209.47 |
 | 1000 | 500 | 499.5 | 1.3196 | 1.2709 | 839.72 |
 
-The two steps are separate. The exact step gives $\mathcal H$ by a finite sum. The asymptotic step replaces it by $H_N-\ln M$, which is accurate when $N/M\ge10$ and poor when $N/M\le2$. The table also shows that the mean cost per record is about $N/(4M)+1-\ln M\cdot M/N$, so $M\approx N/10$ gives a small constant number of comparisons per record, and the cost of the join of the lists and the table of $M$ list heads must be added.
+The two steps are separate. The exact step gives $\mathcal H$ by a finite sum. The asymptotic step replaces it by $H_N-\ln M$, which is accurate when $N/M\ge10$ and poor when $N/M\le2$. The mean cost per record is about $N/(4M)+1-(M/N)\bigl(\ln(N/M)+\gamma\bigr)$, since $H_N-\ln M=\ln(N/M)+\gamma+o(1)$. For $N/M=10$ this is $3.21$, as in the row $3209.47/1000$ of the table, so $M\approx N/10$ gives a small constant number of comparisons per record, and the cost of the join of the lists and the table of $M$ list heads must be added.
 
 ### Algorithms and programs
 
@@ -97,7 +97,7 @@ The column shows the total so far. The final list is $f=6$ with the order $6,2,4
 
 *Correctness.* Invariant: before the step for $j$, the links form a list of $R_{j+1},\ldots,R_N$ in nondecreasing order of key, and for equal keys in increasing order of index. The loop stops at the first record with key not below $K_j$ (or at the end), so $R_j$ goes before all records with an equal or larger key and behind all smaller ones. After the step the invariant holds for $j-1$.
 
-*Cost.* $B+(N-1)-A$ comparisons, $N-1$ link changes and no move of records.
+*Cost.* $B+(N-1)-A$ comparisons, $2N$ assignments of links and no move of records.
 
 **Algorithm C5.5.2.1.19 (multiple lists, TAOCP Section 5.2.1).** Input: keys $K_j$ with a function $b(K)\in\{1,\ldots,M\}$ that does not decrease in $K$. Output: all records in one list in order.
 
@@ -126,23 +126,23 @@ join: f <- the first nonzero head;  link the last record of each list to the hea
 
 ### The exercises
 
-The table lists the exercises 32 to 44 of Section 5.2.1, in order. The ratings and markers come from the map. The exercises 32 to 36 bear on list insertion and multiple lists with their programs, 37 to 40 on the analysis, 41 and 42 on Shellsort with several gaps (the proofs behind the theorem of Incerpi and Sedgewick), and 43 and 44 on a loop test of Shellsort and a partial order of permutations.
+The table lists the exercises 32 to 44 of Section 5.2.1, in order. The ratings and markers come from the map. The Solution column says that X3 has no solution of these exercises yet. The exercises 32 to 36 bear on list insertion and multiple lists with their programs, 37 to 40 on the analysis, 41 and 42 on Shellsort with several gaps (the proofs behind the theorem of Incerpi and Sedgewick), and 43 and 44 on a loop test of Shellsort and a partial order of permutations.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.2.1-32 | 10 |  | the final links of the list insertion run of the section | not yet stated | X3, Exercise 5.2.1-32 |
-| 5.2.1-33 | 25 |  | making the program for list insertion faster by a sentinel | not yet stated | X3, Exercise 5.2.1-33 |
-| 5.2.1-34 | 10 | M | the cost formula of multiple lists | not yet stated | X3, Exercise 5.2.1-34 |
-| 5.2.1-35 | 21 |  | a program that joins the lists into one | not yet stated | X3, Exercise 5.2.1-35 |
-| 5.2.1-36 | 18 |  | the running time of the two list programs on given keys | not yet stated | X3, Exercise 5.2.1-36 |
-| 5.2.1-37 | 25 | M | the generating function of inversions in multiple lists | not yet stated | X3, Exercise 5.2.1-37 |
-| 5.2.1-38 | 23 | HM | keys from a general distribution and $M=cN$ | not yet stated | X3, Exercise 5.2.1-38 |
-| 5.2.1-39 | 16 | HM | the number of lists that minimises time times space | not yet stated | X3, Exercise 5.2.1-39 |
-| 5.2.1-40 | 24 | ▶ HM | the mean number of right-to-left maxima in multiple lists | not yet stated | X3, Exercise 5.2.1-40 |
-| 5.2.1-41 | 26 | HM | the sum of the first terms of the bound sequence, and the theorem of Incerpi and Sedgewick | not yet stated | X3, Exercise 5.2.1-41 |
-| 5.2.1-42 | 43 | HM | the mean cost of Shellsort with three gaps | not yet stated | X3, Exercise 5.2.1-42 |
-| 5.2.1-43 | 25 | ▶ | avoiding the test of the left end in the inner loop of Shellsort | not yet stated | X3, Exercise 5.2.1-43 |
-| 5.2.1-44 | 25 | M | a partial order on permutations by the largest elements of prefixes | not yet stated | X3, Exercise 5.2.1-44 |
+| 5.2.1-32 | 10 |  | the final links of the list insertion run of the section | not yet stated | not yet in X3 |
+| 5.2.1-33 | 25 | ▶ | making the program for list insertion faster by a sentinel | not yet stated | not yet in X3 |
+| 5.2.1-34 | 10 | M | the cost formula of multiple lists | not yet stated | not yet in X3 |
+| 5.2.1-35 | 21 |  | a program that joins the lists into one | not yet stated | not yet in X3 |
+| 5.2.1-36 | 18 |  | the running time of the two list programs on given keys | not yet stated | not yet in X3 |
+| 5.2.1-37 | 25 | M | the generating function of inversions in multiple lists | not yet stated | not yet in X3 |
+| 5.2.1-38 | 23 | HM | keys from a general distribution and $M=cN$ | not yet stated | not yet in X3 |
+| 5.2.1-39 | 16 | HM | the number of lists that minimises time times space | not yet stated | not yet in X3 |
+| 5.2.1-40 | 24 | ▶ HM | the mean number of right-to-left maxima in multiple lists | not yet stated | not yet in X3 |
+| 5.2.1-41 | 26 | HM | the sum of the first terms of the bound sequence, and the theorem of Incerpi and Sedgewick | not yet stated | not yet in X3 |
+| 5.2.1-42 | 43 | HM | the mean cost of Shellsort with three gaps | not yet stated | not yet in X3 |
+| 5.2.1-43 | 25 | ▶ | avoiding the test of the left end in the inner loop of Shellsort | not yet stated | not yet in X3 |
+| 5.2.1-44 | 25 | M | a partial order on permutations by the largest elements of prefixes | not yet stated | not yet in X3 |
 
 ### Lean
 

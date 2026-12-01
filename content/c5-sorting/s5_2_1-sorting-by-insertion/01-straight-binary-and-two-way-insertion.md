@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Straight, binary and two-way insertion
 
@@ -17,7 +17,7 @@ reviewed_by: []
 
 Straight insertion is the sort that most people use for a hand of cards. The first $j-1$ records are already in order. The next record is compared with its left neighbours, from right to left, and each record larger than it moves one place to the right. When the scan stops, the new record goes into the gap. Each move removes exactly one inversion, so the number of moves of the whole sort is the number of inversions of the input. This is why Section 5.1.1 comes before this section.
 
-Straight insertion is the right method for short files and for files that are nearly in order. Two changes make it faster in some cases. Binary insertion finds the place of the new record by a binary search, so that the number of comparisons falls from about $N^2/4$ to about $N\lg N$, but the number of moves does not change. Two-way insertion builds the sorted file around its first record, so that a new record shifts only the records on its own side. About one third of the moves disappear.
+Straight insertion is the right method for short files and for files that are nearly in order. Two changes make it faster in some cases. Binary insertion finds the place of the new record by a binary search, so that the number of comparisons falls from about $N^2/4$ to about $N\lg N$, but the number of moves does not change. Two-way insertion lets the sorted block grow at both ends of a circular area, so that a new record can shift the records on either side of its place. If each record shifts the shorter side, the mean number of moves falls from about $N^2/4$ to about $N^2/8$. The variant of this chapter chooses the side by comparing with the first record, and it makes about $N^2/6$ moves.
 
 ### The ideas
 
@@ -85,7 +85,7 @@ The exact values for small $N$ were computed by running the sort on all $N!$ ord
 
 Node: 5.2.1-thm-binary-cost · Lean: not yet stated
 
-*Explanation.* The sum is about $N\lg N-N$ for large $N$ and it is the same for every input of the worst kind, so the comparison count is small. The moves are not reduced, so for records that are long the method still takes about $N^2/4$ moves on average.
+*Explanation.* With $\theta=\lceil\lg N\rceil-\lg N$ the sum is $N\lg N+N(\theta-2^\theta)+1$, and $\theta-2^\theta$ lies between $-1$ and $-0.91393$, so the sum lies between $N\lg N-N+1$ and $N\lg N-0.9139N+1$. The moves are not reduced, so for records that are long the method still takes about $N^2/4$ moves on average.
 
 *Example 1.* For $N=8$ the sum is $1+2+2+3+3+3+3=17$, and the formula gives $8\cdot3-8+1=17$.
 
@@ -108,13 +108,19 @@ Exact values of the worst-case count are in the table. The last column is the le
 
 Node: 5.2.1-thm-two-way-moves · Lean: not yet stated
 
-*Explanation.* Straight insertion has the mean $N(N-1)/4$ moves. The ratio of the two means tends to $2/3$, so the method saves one third of the moves. The theorem counts moves only.
+*Explanation.* Straight insertion has the mean $N(N-1)/4$ moves. The ratio of the two means tends to $2/3$, so the variant with a fixed pivot saves one third of the moves. The theorem counts moves only.
 
 *Example 1.* For $N=3$ the means are $1/3$ for two-way and $3/2$ for straight insertion. The six orders $123,132,213,231,312,321$ give $0,1,0,0,1,0$ moves of the two-way method, so the mean is $2/6=1/3$. For $132$ the keys $3,2$ above the pivot $1$ are an inversion. For $312$ the keys $1,2$ below the pivot $3$ arrive in increasing order.
 
 *Example 2.* For $N=8$ the mean is $7\cdot6/6=7$, against $14$ for straight insertion. The exact means found by running the method on all orders for $N=2,\ldots,8$ are $0,1/3,1,2,10/3,5,7$, and the formula gives the same.
 
 *Proof.* A key larger than the pivot goes to the upper block, and it shifts the earlier keys of the upper block that are larger than it, so each such pair is an inversion. A key smaller than the pivot goes to the lower block and shifts the earlier keys of the lower block that are smaller, so each such pair arrives in increasing order. This is the first claim. If the pivot has rank $r$ among the $N$ keys, the upper block gets $a=N-r$ keys and the lower block $b=r-1$ keys, and each block receives its keys in a random relative order. A random order of $m$ keys has $m(m-1)/4$ inversions in the mean, and the same mean number of increasing pairs, since reversing the order exchanges the two kinds of pair. So the mean number of moves is $(a(a-1)+b(b-1))/4$. All ranks $r$ are equally likely, so $a$ takes each value $0,\ldots,N-1$ once, and $b=N-1-a$. Then $$\frac1N\sum_{a=0}^{N-1}\frac{a(a-1)+b(b-1)}4=\frac1{2N}\sum_{a=0}^{N-1}a(a-1)=\frac1{2N}\cdot\frac{N(N-1)(N-2)}3=\frac{(N-1)(N-2)}6.\ \square$$
+
+**The shorter side (added by the handbook).** Let each new record go into the circular block and shift the records on the shorter side of its place. For a random order of $N$ distinct keys the mean number of moves is $$\sum_{j=2}^N\frac1j\Bigl\lfloor\frac{(j-1)^2}4\Bigr\rfloor=\frac{N^2}8+O(N).$$
+
+*Proof.* When record $j$ arrives, the number $k$ of smaller keys among the $j-1$ earlier ones is uniform on $0,\ldots,j-1$, and the shorter side has $\min(k,j-1-k)$ records. For $m=j-1$, $\sum_{k=0}^m\min(k,m-k)=\lfloor m^2/4\rfloor$: for even $m=2h$ the sum is $2\binom h2+h=h^2$, and for odd $m=2h+1$ it is $2\binom{h+1}2=h^2+h$. Each term $\lfloor(j-1)^2/4\rfloor/j$ differs from $j/4$ by $O(1)$, and $\sum_{j\le N}j/4=N^2/8+O(N)$. $\square$
+
+For $N=4,5,6,7$ the means are $5/6,49/30,79/30,823/210$, the same as by running the rule on all orders, against $1,2,10/3,5$ for the fixed pivot. For $N=1000$ the mean is $124626.0$, against $166167$ for the fixed pivot and $249750$ for straight insertion.
 
 ### Algorithms and programs
 
@@ -190,11 +196,11 @@ The total is $12$ comparisons, against $16$ for straight insertion on the same k
 
 *Cost.* The search takes between $\lfloor\lg j\rfloor$ and $\lceil\lg j\rceil$ comparisons for record $j$. The total is at most $N\lceil\lg N\rceil-2^{\lceil\lg N\rceil}+1$ by the Theorem on binary insertion. The shift takes $j-lo$ moves, which is the number of larger earlier records, so the total is $B$ moves again.
 
-**Algorithm C5.5.2.1.8 (two-way insertion, TAOCP Section 5.2.1).** Input: records $R_1,\ldots,R_N$ with distinct or equal keys. Output: the records in order in a circular array $S$ of $N$ cells.
+**Algorithm C5.5.2.1.8 (two-way insertion with a fixed pivot, a variant added by the handbook of the method of TAOCP Section 5.2.1).** Input: records $R_1,\ldots,R_N$ with distinct or equal keys. Output: the records in order in a circular array $S$ of $N$ cells.
 
 Node: 5.2.1-alg-two-way · Lean: not yet stated
 
-*The idea.* Put $R_1$ into a cell of the circular array $S$ as the pivot. The sorted records fill a block of consecutive cells, from cell $first$, with $size$ cells. A record not smaller than the pivot is inserted at the right end of the block, and it shifts the larger records one cell to the right. A record smaller than the pivot is inserted at the left end, before $first$, and it shifts the records that are not larger one cell to the left. The cell indices are taken modulo $N$.
+*The idea.* Put $R_1$ into a cell of the circular array $S$ as the pivot. The sorted records fill a block of consecutive cells, from cell $first$, with $size$ cells. A record not smaller than the pivot is inserted at the right end of the block, and it shifts the larger records one cell to the right. A record smaller than the pivot is inserted at the left end, before $first$, and it shifts the records that are not larger one cell to the left. The cell indices are taken modulo $N$. The method of Section 5.2.1 shifts the shorter side instead; the fixed pivot makes the choice of the side one comparison, and it gives the exact count of Theorem C5.5.2.1.5.
 
 *The steps.*
 
@@ -227,7 +233,7 @@ for j <- 2 to N:
 | 6 | 6 | lower | 0 | 6 12 20 25 37 48 |
 | 7 | 31 | lower | 4 | 6 12 20 25 31 37 48 |
 
-The total is $7$ moves, against $12$ for straight insertion. In step 7 the key $31$ is smaller than the pivot $37$, so it goes to the lower side and shifts $6,12,20,25$.
+The total is $7$ moves, against $12$ for straight insertion and $5$ for the rule of the shorter side. In step 7 the key $31$ is smaller than the pivot $37$, so it goes to the lower side and shifts $6,12,20,25$.
 
 *Correctness.* Invariant: before step $j$, the $size=j-1$ cells from $first$ hold $R_1,\ldots,R_{j-1}$ in stable sorted order, and $R_1$ is among them. An upper record has $K\ge p$, so it belongs behind the pivot, and the shift loop stops at the last record that is not larger, so the record is behind all keys equal to it. A lower record has $K<p$ and belongs before the pivot. The loop shifts the records that are not larger, so the new record lands behind all keys equal to it, and before the larger ones. The free cells lie outside the block, and $size<N$ in each step, so the two ends of the block never meet before the last record.
 
@@ -235,17 +241,17 @@ The total is $7$ moves, against $12$ for straight insertion. In step 7 the key $
 
 ### The exercises
 
-The table lists the first 7 exercises of Section 5.2.1. The ratings and markers come from the map. The Topic column gives the subject in one phrase. The Solution column names the place of the solution in X3. The exercises 1 and 2 test the stability of straight insertion, 3 to 5 ask for a program and its running time, 6 is two-way insertion, and 7 is a sum over a random permutation.
+The table lists the first 7 exercises of Section 5.2.1. The ratings and markers come from the map. The Topic column gives the subject in one phrase. The Solution column says that X3 has no solution of these exercises yet. The exercises 1 and 2 test the stability of straight insertion, 3 to 5 ask for a program and its running time, 6 is two-way insertion, and 7 is a sum over a random permutation.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.2.1-1 | 10 |  | stability of straight insertion | not yet stated | X3, Exercise 5.2.1-1 |
-| 5.2.1-2 | 11 |  | replacing the non-strict test of straight insertion by a strict one | not yet stated | X3, Exercise 5.2.1-2 |
-| 5.2.1-3 | 30 | ▶ | the shortest program for straight insertion | not yet stated | X3, Exercise 5.2.1-3 |
-| 5.2.1-4 | 20 | ▶ M | the least and the greatest running time of the program for straight insertion | not yet stated | X3, Exercise 5.2.1-4 |
-| 5.2.1-5 | 27 | M | the generating function of the running time of straight insertion | not yet stated | X3, Exercise 5.2.1-5 |
-| 5.2.1-6 | 23 |  | two-way insertion in a space of $N+1$ records | not yet stated | X3, Exercise 5.2.1-6 |
-| 5.2.1-7 | 20 | M | the mean of the sum of $\lvert a_j-j\rvert$ over a random permutation | not yet stated | X3, Exercise 5.2.1-7 |
+| 5.2.1-1 | 10 |  | stability of straight insertion | not yet stated | not yet in X3 |
+| 5.2.1-2 | 11 |  | replacing the non-strict test of straight insertion by a strict one | not yet stated | not yet in X3 |
+| 5.2.1-3 | 30 | ▶ | the shortest program for straight insertion | not yet stated | not yet in X3 |
+| 5.2.1-4 | 20 | ▶ M | the least and the greatest running time of the program for straight insertion | not yet stated | not yet in X3 |
+| 5.2.1-5 | 27 | ▶ M | the generating function of the running time of straight insertion | not yet stated | not yet in X3 |
+| 5.2.1-6 | 23 |  | two-way insertion in a space of $N+1$ records | not yet stated | not yet in X3 |
+| 5.2.1-7 | 20 | M | the mean of the sum of $\lvert a_j-j\rvert$ over a random permutation | not yet stated | not yet in X3 |
 
 ### Lean
 
@@ -253,4 +259,4 @@ The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this chap
 
 ### Notes and history
 
-Straight insertion is the oldest of the methods. Binary insertion pays off only when a comparison costs much more than a move, since the moves still dominate for long records. The lower bound $\lceil\lg N!\rceil$ in the table is the bound of Section 5.3.1 for any sort by comparisons, and the table shows that binary insertion is close to it for the sizes given: the sum of the table exceeds the bound by $1$ for $N=8$ and by about $5\%$ for $N=1000$. Two-way insertion is a variation with a circular output area, and the analysis of this chapter is for the first key as the pivot.
+Binary insertion pays off only when a comparison costs much more than a move, since the moves still dominate for long records. The lower bound $\lceil\lg N!\rceil$ in the table is the bound of Section 5.3.1 for any sort by comparisons, and the table shows that binary insertion is close to it for the sizes given: the sum of the table exceeds the bound by $1$ for $N=8$ and by about $5\%$ for $N=1000$. Two-way insertion uses a circular output area. The rule of the shorter side is the method of Section 5.2.1, and the fixed pivot is the variant analysed in Theorem C5.5.2.1.5.

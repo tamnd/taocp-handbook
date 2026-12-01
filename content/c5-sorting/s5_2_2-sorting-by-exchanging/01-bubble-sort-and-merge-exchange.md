@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Bubble sort and merge exchange
 
@@ -73,7 +73,7 @@ Node: 5.2.2-thm-bubble-comparisons · Lean: not yet stated
 | 7 | 25873/5040 | 11309/630 | 21/2 |
 | 8 | 79543/13440 | 17303/720 | 14 |
 
-For larger $n$ the same sums give the following values. The column $n+1-\sqrt{\pi n/2}$ is the leading part of $E[A]$, which is the main term in $n+1-\sqrt{\pi n/2}+O(1)$, and the last column is $E[C]/(n^2/2)$.
+For larger $n$ the same sums give the following values. The column $n+1-\sqrt{\pi n/2}$ is the leading part of $E[A]$, and the last column is $E[C]/(n^2/2)$.
 
 | $n$ | $E[A]$ | $n+1-\sqrt{\pi n/2}$ | $E[C]$ | $E[C]/(n^2/2)$ |
 |---|---|---|---|---|
@@ -82,7 +82,7 @@ For larger $n$ the same sums give the following values. The column $n+1-\sqrt{\p
 | 50 | 42.723 | 42.138 | 1152.9 | 0.9223 |
 | 100 | 89.076 | 88.467 | 4768.2 | 0.9536 |
 
-The difference of the two columns for $E[A]$ is $0.48,0.54,0.59,0.61$, which is consistent with a constant. The ratio for $E[C]$ tends to $1$ slowly. The asymptotic form of $E[A]$ is not proved here. It comes from the formula of part (a), and exercise 5.2.2-8 asks for its derivation.
+The difference of the two columns for $E[A]$ is $0.48,0.54,0.59,0.61$, and it tends to $\frac23$. Summation by parts on the distribution of part (a) gives $E[A]=n+1-P(n)$ with $P(n)=\sum_{k=1}^nk^{n-k}k!/n!$, as in eq. 5.2.2-(7). Eq. 1.2.11.3-(24) gives $P(n)=\sqrt{\pi n/2}-\frac23+O(n^{-1/2})$, so $E[A]=n-\sqrt{\pi n/2}+\frac53+O(n^{-1/2})$. For the comparisons, eq. 5.2.2-(9) gives the closed form $E[C]=\binom{n+1}2-\frac1{n!}\sum_{0\le r<s\le n}s!\,r^{n-s}$, which agrees with the table, and the asymptotic value of the last sum (eq. 5.2.2-(37), exercise 5.2.2-44) gives $E[C]=\frac12\bigl(n^2-n\ln n-(\gamma+\ln2-1)n\bigr)+O(\sqrt n)$. The term $n\ln n$ is the reason why the ratio for $E[C]$ tends to $1$ slowly.
 
 **Lemma C5.5.2.2.4 (the zero-one principle, TAOCP Section 5.3.4, used here).** If a fixed list of compare-exchange operations sorts every input of zeros and ones, then it sorts every input of numbers.
 
@@ -96,11 +96,13 @@ Node: 5.2.2-lem-zero-one · Lean: not yet stated
 
 *Proof.* Let $f$ be a nondecreasing map of numbers. A compare-exchange commutes with $f$: $f(\min(x,y))=\min(f(x),f(y))$ and the same for the maximum. So the list applied to $f(a_1),\ldots,f(a_N)$ gives $f$ applied to its result on $a_1,\ldots,a_N$. Suppose the list fails on some input $a$, so that the output has $c_i>c_{i+1}$ at some $i$. Let $f(x)=1$ if $x\ge c_i$ and $0$ otherwise. Then the output on the zero-one input $f(a)$ is $f(c)$ with $f(c_i)=1$ and $f(c_{i+1})=0$, which is not sorted. $\square$
 
-**Theorem C5.5.2.2.5 (merge exchange sorts, TAOCP Section 5.2.2).** The list of compare-exchanges produced by the algorithm below sorts every file of $N$ records. It makes the same comparisons on every input, and the number $c(N)$ of comparisons satisfies $c(2^t)=(t^2-t+4)2^{t-2}-1$ for $t=1,\ldots,5$ and $c(N)=O(N(\lg N)^2)$.
+**Theorem C5.5.2.2.5 (merge exchange sorts, TAOCP Section 5.2.2).** The list of compare-exchanges produced by the algorithm below sorts every file of $N$ records. It makes the same comparisons on every input, and the number $c(N)$ of comparisons satisfies $c(2^t)=(t^2-t+4)2^{t-2}-1$ for $t\ge1$ and $c(N)<\frac12N(t^2-t+4)$ for $t=\lceil\lg N\rceil$, so $c(N)=O(N(\lg N)^2)$.
 
 Node: 5.2.2-thm-merge-exchange · Lean: not yet stated
 
-*Proof plan.* The correctness proof is long. It shows that each round merges $p$-ordered files by the lattice-path argument of Section 5.2.1, and exercise 5.2.2-10 asks for the folding step of that argument. The proof is not repeated here. In its place the algorithm was run on all permutations of $N\le9$ and on all zero-one inputs of length $N\le18$, and sorted every one of them, and by the Lemma the second check is a check on all numbers for those $N$.
+*Proof plan for the correctness.* The proof is long, and it is not repeated here. The rounds for $p\ge2$ compare only positions at an even distance, so they act on the records at even positions and on those at odd positions separately, and the proof reduces to the round for $p=1$ on a $2$-ordered file. Section 5.2.2 draws a $2$-ordered file as a lattice path, as in Section 5.2.1. The phases of the round for $p=1$ fold the path about the diagonal and then about lines below it, and the last fold leaves the path of the sorted file. Exercise 5.2.2-10 proves the folding steps. Section 5.3.4 gives a second proof, through Batcher's merging networks. In place of the proof the algorithm was run on all permutations of $N\le9$ and on all zero-one inputs of length $N\le18$, and it sorted every one of them. By the Lemma the second check covers all inputs of numbers for those $N$.
+
+*Proof of the count (added by the handbook).* Let $N=2^t$ and take the round for $p=2^k$, $0\le k<t$. Its first phase compares $i$ with $i+p$ for the $i<N-p$ whose bit $k$ is $0$, and there are $N/2$ of them. Its later phases have $r=p$ and $d=q-p$ for $q=2^{t-1},2^{t-2},\ldots,2p$. Since $N-q$ is a multiple of $2p$, the positions $i<N-q+p$ whose bit $k$ is $1$ number $(N-q)/2$. So the round makes $$\frac N2+\sum_{j=k+1}^{t-1}\frac{N-2^j}2=\frac{(t-1-k)N}2+2^k$$ comparisons, and the sum over $k=0,\ldots,t-1$ is $\frac N2\binom t2+2^t-1=(t^2-t+4)2^{t-2}-1$. This closed form is the subject of exercise 5.2.2-14. For $2^{t-1}<N\le2^t$ the algorithm has the same $t$ and the same phases as for $2^t$, and each phase uses only the positions $i<N-d$, which are among those for $2^t$. So $c(N)\le c(2^t)<\frac14\cdot2^t(t^2-t+4)<\frac12N(t^2-t+4)$. $\square$
 
 *Example 1.* For $N=8$ the algorithm makes $19$ comparisons, and the formula $(9-3+4)\cdot2-1=19$ agrees.
 
@@ -182,7 +184,7 @@ The run has $19$ comparisons ($4+4+2+4+2+3$), which is $c(8)$.
 
 *Correctness.* The Theorem states it, with the checks described in its proof plan. The structure of the invariant is that after the rounds for $p=2^{t-1},\ldots,p_0$ the file is $p_0$-ordered, so that after the round for $p=1$ it is sorted. This is verified in the run: after the first two rounds the file is $2$-ordered, with the chains $9,44,52,63$ and $18,21,30,71$ in the positions of even and odd index.
 
-*Cost.* $c(N)$ comparisons for every input, with $c(2^t)=(t^2-t+4)2^{t-2}-1$ for $t\le5$, and $O(N(\lg N)^2)$ in general. The number of exchanges depends on the input. By running all orders, the mean number of exchanges for $N=2,\ldots,8$ is $1/2,7/6,7/3,49/15,71/15,433/70,124/15$ and the largest is $1,2,5,6,10,13,19$.
+*Cost.* $c(N)$ comparisons for every input, with $c(2^t)=(t^2-t+4)2^{t-2}-1$, and $O(N(\lg N)^2)$ in general. The number of exchanges depends on the input. By running all orders, the mean number of exchanges for $N=2,\ldots,8$ is $1/2,7/6,7/3,49/15,71/15,433/70,124/15$ and the largest is $1,2,5,6,10,13,19$.
 
 ### The exercises
 
@@ -197,7 +199,7 @@ The table lists the exercises 1 to 16 of Section 5.2.2. The ratings and markers 
 | 5.2.2-5 | 25 | M | the value of BOUND after $r$ passes from the inversion table | not yet stated | X3, Exercise 5.2.2-5 |
 | 5.2.2-6 | 22 | M | the number of passes from the inverse permutation | not yet stated | X3, Exercise 5.2.2-6 |
 | 5.2.2-7 | 28 | M | the standard deviation of the number of passes | not yet stated | X3, Exercise 5.2.2-7 |
-| 5.2.2-8 | 24 | M | the asymptotic mean number of passes | not yet stated | X3, Exercise 5.2.2-8 |
+| 5.2.2-8 | 24 | M | the count of inversion tables used for the mean number of comparisons | not yet stated | X3, Exercise 5.2.2-8 |
 | 5.2.2-9 | 48 | M | passes and comparisons of the cocktail shaker sort | not yet stated | X3, Exercise 5.2.2-9 |
 | 5.2.2-10 | 26 | M | the lattice path of a $2$-ordered permutation and the folding of comparisons | not yet stated | X3, Exercise 5.2.2-10 |
 | 5.2.2-11 | 25 | ▶ M | the permutation of $16$ elements with the most exchanges in merge exchange | not yet stated | X3, Exercise 5.2.2-11 |
@@ -213,4 +215,4 @@ None of the items of this section is stated in Lean yet.
 
 ### Notes and history
 
-Bubble sort is old and has many names. Its analysis by the inversion table is the reason for Section 5.1.1. The merge exchange is due to Batcher (1964), who built it as a network of compare-exchanges. The same pattern is the base of the sorting networks of Section 5.3.4. The zero-one principle is used for such networks.
+Bubble sort is old and has many names. Its analysis uses the inversion tables of Section 5.1.1. The merge exchange is due to Batcher (1964), who built it as a network of compare-exchanges. The same pattern is the base of the sorting networks of Section 5.3.4. The zero-one principle is used for such networks.
