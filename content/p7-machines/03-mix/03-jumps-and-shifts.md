@@ -45,7 +45,7 @@ Lean: the cases are in `TAOCP.MIX.State.execJump`. The project states no theorem
 
 **Example P7.3.44.** A program adds two words with ADD and then runs JOV Fix. In a run with overflow, OV is on, the jump goes to Fix and OV is off there. A second JOV later does not jump, since the toggle is off now.
 
-**Theorem P7.3.45 (complementary jumps).** In each of the pairs (JL, JGE), (JE, JNE), (JG, JLE), and (JAN, JANN), (JAZ, JANZ), (JAP, JANP) for each register, exactly one of the two instructions jumps. So if the instruction JGE T is followed by JL T on the same CI, the second never jumps after a first that did not.
+**Theorem P7.3.45 (complementary jumps).** In each of the pairs (JL, JGE), (JE, JNE), (JG, JLE), and (JAN, JANN), (JAZ, JANZ), (JAP, JANP) for each register, exactly one of the two instructions jumps. So if the instruction JGE T is followed by JL T on the same CI, the second always jumps after a first that did not.
 
 *Proof.* The comparison indicator holds exactly one of *less*, *equal*, *greater*. The first of a pair jumps for one case or two cases, and the second for the other cases. The same holds for the sign of a value: it is $<0$, $=0$ or $>0$. $\square$
 

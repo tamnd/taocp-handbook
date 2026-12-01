@@ -43,7 +43,7 @@ Lean: `TAOCP.MIX.State` has the fields `a`, `x`, `i` (a function from `Fin 6` to
 
 **Theorem P7.3.5 (why $b \ge 64$).** A half word can hold every address of the memory if and only if $b^2 \ge 4000$. This holds for $b \ge 64$, and it fails for $b = 63$.
 
-*Proof.* The addresses are $0, \dots, 3999$, so they fit in the magnitude of a half word exactly when $3999 \le b^2 - 1$, that is $b^2 \ge 4000$. For $b = 64$ we have $b^2 = 4096 \ge 4000$, and $b^2$ grows with $b$. For $b = 63$ we have $63^2 = 3969 < 4000$. $\square$
+*Proof.* The addresses are $0, \dots, 3999$, so they fit in the magnitude of a half word exactly when $3999 \le b^2 - 1$, that is $b^2 \ge 4000$. For $b = 64$, $b^2 = 4096 \ge 4000$, and $b^2$ grows with $b$. For $b = 63$, $63^2 = 3969 < 4000$. $\square$
 
 Lean: `TAOCP.MIX.ByteSize` is the class of the byte sizes $b$ with $64 \le b \le 100$.
 

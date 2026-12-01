@@ -21,7 +21,7 @@ Lean: `TAOCP.MIX.Instr.time` gives the cost of a MIX instruction in the unit $u$
 
 **Example P7.2.19.** In S8 the costs are $\tau(\mathrm{LDA}) = \tau(\mathrm{STA}) = \tau(\mathrm{ADD}) = \tau(\mathrm{SUB}) = 2$ and $\tau(\mathrm{JMP}) = \tau(\mathrm{JZ}) = \tau(\mathrm{JN}) = \tau(\mathrm{HLT}) = 1$. The two instructions LDA $13$ and HLT in a row cost $3$.
 
-**Example P7.2.20.** In MIX, `Instr.time_load` says that each load (the operation codes $8$ to $23$) takes $2u$, `Instr.time_jump` says that each jump (codes $34$ to $55$) takes $1u$, and `Instr.time_move` says that MOVE with $F$ words takes $1 + 2F$ units.
+**Example P7.2.20.** In MIX, `Instr.time_load` says that each load (the operation codes $8$ to $23$) takes $2u$, `Instr.time_jump` says that each instruction with a code from $34$ to $55$ takes $1u$ (the input and output instructions, the jumps and the address transfers), and `Instr.time_move` says that MOVE with $F$ words takes $1 + 2F$ units.
 
 **Definition P7.2.21 (frequency).** Let a halting run have its instructions at the addresses $p_1, \dots, p_m$. The *frequency* $N_a$ of the address $a$ is the number of $i$ with $p_i = a$.
 

@@ -22,7 +22,7 @@ reviewed_by: []
 
 **Exercise 3.1-6.** A word has $2$ signs and $b^5$ rows of bytes, so there are $2 b^5$ words. The two words $+0$ and $-0$ have the value $0$, and each other word has its own value, so the number of values is $2 b^5 - 1$. For $b = 64$: $2 \cdot 2^{30} = 2147483648$ words and $2147483647$ values.
 
-**Exercise 3.1-7.** The address $3999$ must fit in a magnitude below $b^2$. For $b = 63$ we have $63^2 = 3969 < 4000$, so the addresses $3969$ to $3999$ do not fit. Since $64^2 = 4096 \ge 4000$ and $63^2 < 4000$, the least $b$ is $64$.
+**Exercise 3.1-7.** The address $3999$ must fit in a magnitude below $b^2$. For $b = 63$, $63^2 = 3969 < 4000$, so the addresses $3969$ to $3999$ do not fit. Since $64^2 = 4096 \ge 4000$ and $63^2 < 4000$, the least $b$ is $64$.
 
 **Exercise 3.1-8.** J holds the address of the next instruction, $3011$. Since $3011 = 47 \cdot 64 + 3$, J holds $+\,|\,47\,|\,3$.
 
@@ -96,9 +96,9 @@ reviewed_by: []
 
 The sum is $5$ and the time is $15 = 4 \cdot 2 + 7$.
 
-**Exercise 3.4-3.** S reads $x_2 = 1$ first and A becomes $1$. It then adds $x_1 = 1073741823$ and the true sum is $1073741824 = 64^5$. The magnitude modulo $64^5$ is $0$, the sign is plus (the sign of the old A, as the sum is positive), and the flag is true. So A $= +0$ and OV is on. For the table $-1073741823, -2$ the first word read is $-2$, so A $= -2$. Then the true sum is $-1073741825 = -(64^5 + 1)$. The magnitude modulo $64^5$ is $1$ and the sign is minus. So A $= -1$ and OV is on.
+**Exercise 3.4-3.** S reads $x_2 = 1$ first and A becomes $1$. It then adds $x_1 = 1073741823$ and the true sum is $1073741824 = 64^5$. The magnitude modulo $64^5$ is $0$, the sign is plus, the sign of the true sum, and the flag is true. So A $= +0$ and OV is on. For the table $-1073741823, -2$ the first word read is $-2$, so A $= -2$. Then the true sum is $-1073741825 = -(64^5 + 1)$. The magnitude modulo $64^5$ is $1$ and the sign is minus. So A $= -1$ and OV is on.
 
-**Exercise 3.4-4.** The word $1073741823$ has $10$ digits, so $d = 10$. The loop runs $10$ passes, with X $= 1073741823, 107374182, \dots, 1, 0$ at the head of each pass after the first. The time is $16 \cdot 10 + 7 = 167$.
+**Exercise 3.4-4.** The word $1073741823$ has $10$ digits, so $d = 10$. The loop runs $10$ passes, with X $= 1073741823, 107374182, \dots, 1$ at the heads of the passes, and X $= 0$ after the last pass. The time is $16 \cdot 10 + 7 = 167$.
 
 **Exercise 3.4-5.** The divisor $2$ makes each pass halve X. The loop ends at the first $j \ge 1$ with $\lfloor |n| / 2^j \rfloor = 0$, that is $2^j > |n|$. So I2 counts the bits of $|n|$ in radix $2$, with $1$ for $n = 0$. The invariant and the time $16 d + 7$ hold with $d$ the number of bits, since the pass has the same cost. For $n = 1000$, $2^9 = 512 \le 1000 < 1024 = 2^{10}$, so $d = 10$ and the time is $167$.
 
@@ -106,7 +106,7 @@ The sum is $5$ and the time is $15 = 4 \cdot 2 + 7$.
 
 **Exercise 3.4-7.** C takes $2 \cdot 20 + 3 = 43$ and L takes $6 \cdot 20 + 2 = 122$. A MOVE of $20$ words is allowed since $20 \le 63$.
 
-**Exercise 3.4-8.** The loop L runs the steps for $k = n - 1, n - 2, \dots, 0$ (the offset in the block), and step $k$ copies the cell $M + k$ to the cell $M + s + k$. If $s \ge 0$, a cell $M + j$ with $j < n$ can be written only by the step $j - s \le j$. The step $j$ reads it first, and the steps with a smaller $k$ come later and read other cells. The step $j - s$ with $s > 0$ comes after the step $j$. So a cell is read before it is written, and the copy is correct. If $s \le -n$ the blocks are disjoint and the copy is correct. If $-n < s < 0$, take $j = n - 1 + s$. We have $0 \le j < n - 1$. The step $j - s = n - 1$ writes the cell $M + j$ first, because it is the first step, and the step $j$ reads it later. It reads the new value, not the old one, so the copy is wrong. So L is correct exactly when $s \ge 0$ or $s \le -n$. MOVE is correct exactly when $s \le 0$ or $s \ge n$, by the theorem of the section. A block with $s = 0$ is correct in both. A copy to a higher address that overlaps must run from the top down, as L does. A copy to a lower address must run from the bottom up, as MOVE does.
+**Exercise 3.4-8.** The loop L runs the steps for $k = n - 1, n - 2, \dots, 0$ (the offset in the block), and step $k$ copies the cell $M + k$ to the cell $M + s + k$. If $s \ge 0$, a cell $M + j$ with $j < n$ can be written only by the step $j - s \le j$. The step $j$ reads it first, and the steps with a smaller $k$ come later and read other cells. The step $j - s$ with $s > 0$ comes after the step $j$. So a cell is read before it is written, and the copy is correct. If $s \le -n$ the blocks are disjoint and the copy is correct. If $-n < s < 0$, take $j = n - 1 + s$. Then $0 \le j < n - 1$. The step $j - s = n - 1$ writes the cell $M + j$ first, because it is the first step, and the step $j$ reads it later. It reads the new value, not the old one, so the copy is wrong. So L is correct exactly when $s \ge 0$ or $s \le -n$. MOVE is correct exactly when $s \le 0$ or $s \ge n$, by the theorem of the section. A block with $s = 0$ is correct in both. A copy to a higher address that overlaps must run from the top down, as L does. A copy to a lower address must run from the bottom up, as MOVE does.
 
 **Exercise 3.4-9.** The program: ENTA $0$, ENT1 $-n$, a loop of ADD $1001 + n, 1$, INC1 $1$, J1N to the ADD, then STA $1999$ and HLT. With I1 $= -n, \dots, -1$ the ADD reads the cells $1001, \dots, 1000 + n$. The time is $1 + 1 + n(2 + 1 + 1) + 2 + 1 = 4n + 5$. For $n = 0$ the program runs the ADD once with I1 $= 0$, which adds the word of the cell $1001$, that is not part of the table, and then INC1 gives $1$ and the jump is not taken. The result is wrong. The loop needs the test before the first pass for $n = 0$.
 
