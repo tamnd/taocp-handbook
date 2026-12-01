@@ -16,6 +16,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 1 to 15 of Section 1.2.4.
 - Volume C1, Section 1.4: the plan of the section, as a survey chapter.
 - X1: solutions of the exercises 1 to 15 of Section 1.2.3.
+- X1: solutions of the exercises 1 to 13 of Section 1.2.9.
 
 ### Changed
 
