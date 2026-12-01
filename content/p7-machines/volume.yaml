@@ -1,0 +1,6 @@
+number: P7
+title: Machines, programs and their correctness
+subtitle: Machine models, MIX and MMIX, linked memory, and proofs of programs, for the reader of TAOCP Chapter 1 and Chapter 2
+level: prereq
+requires: [P1]
+spine: ["Knuth, MMIXware, with the MIX and MMIX descriptions of TAOCP Volume 1", "Apt, de Boer and Olderog, Verification of Sequential and Concurrent Programs, Chapters 1 to 4", "Gries, The Science of Programming, Parts I and II", "Functional Programming in Lean"]
