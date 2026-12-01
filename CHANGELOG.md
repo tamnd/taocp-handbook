@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- X3: solutions of the exercises 12 to 22 and the introduction of Section 6.1.
 - X3: solutions of the exercises 1 to 11 of Section 6.1.
 - X3: solutions of the exercises 29 to 42 of Section 5.2.2.
 - X3: solutions of the exercises 1 to 15 of Section 5.1.3.
