@@ -53,6 +53,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: Sections 1.2.5 and 1.2.7 audited: checks and remarks corrected, the task of 1.2.7-20 states the convergence it needs, the book's example in 1.2.5-12 replaced, and loose numbers in 1.2.7 fixed.
 - X1: Sections 1.2.2 and 1.2.3 audited: checks, remarks and Lean descriptions corrected, the book's examples replaced, and hints that gave the answer away regraded.
 - X1: Sections 1.1 and 1.2.1 audited: the check of 1.1-2 uses its own example, 1.1-5 paraphrases the procedure, the transitivity of 1.1-9, the remark of 1.2.1-12 and the assertion A6 in 1.2.1-14 are corrected.
+- X1 Section 1.2.4 audited: all 46 solutions checked, exercise 6 answers the printed equations (b) and (c) and says where the Lean statement differs, the Lean solved names use `TAOCP.S1_2_4.ExN.solved`, the onto step of 31 and the remarks of 46 and others corrected, "we" removed, the other route of the book named in 30 and 33 to 38.
 - X1 Section 1.2.8 audited: all 42 solutions checked, wrong cross references and remarks fixed, "we" removed, the other route of the book named in 19, 30 and 42.
 - Volume C1, Section 1.3.2: the Node lines of Program 1.3.2M, its running time and its mean time now name the proved theorems of taocp-lean, and the Lean section describes them.
 
