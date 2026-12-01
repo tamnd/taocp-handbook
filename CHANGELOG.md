@@ -19,21 +19,15 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P7: Chapter 11, Programs in Lean, with its 22 exercises and their solutions.
 - P7: Chapter 12, Proofs about MIX programs in Lean, with its 23 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 2.3.3.
-
 - P7 Chapter 9 (Hoare logic and loop invariants): assertions and triples, the rules and their soundness, loop invariants, Floyd's method on machine code, with 36 exercises and their solutions.
 - P7 Chapter 10 (total correctness and running time): variants, weakest preconditions, running time and the law of the flow, refinement, with 36 exercises and their solutions.
 - P1 Chapter 9, Proofs in Lean: tactic proofs of logic and quantifiers, induction and recursion on numbers, lists and trees, and loops as terminating functions with the invariant principle, with 30 exercises and full solutions.
-- P7 Chapter 7 (Linked memory and pointers): pointers and nodes, lists, allocation, the model of a heap, with 58 exercises and their solutions.
 - P7 Chapter 7 (Linked memory and pointers): pointers and nodes, lists, allocation, the model of a heap, with 62 exercises and their solutions.
 - X1: solutions of the exercises 1 to 14 of Section 2.2.3.
--- P1 Chapter 9, Proofs in Lean: tactic proofs of logic and quantifiers, induction and recursion on numbers, lists and trees, and loops as terminating functions with the invariant principle, with 30 exercises and full solutions.
- X1: solutions of the exercises 1 to 19 of Section 2.3.3.
-- P7 Chapter 7 (Linked memory and pointers): pointers and nodes, lists, allocation, the model of a heap, with 62 exercises and their solutions.
 - P7 Chapter 8 (Operational semantics): the while language, small step and big step semantics, and a compiler to the machine S8, with 48 exercises and their solutions.
 - X1: solutions of the exercises 1 to 8 of Section 2.3.4.3.
 - X1: solutions of the exercises 1 to 20 of Section 2.5.
 - X1: solutions of the exercises 15 to 28 of Section 2.3.4.2, with the rating and marker fixes of Sections 2.3.4.1 and 2.3.4.2.
-
 - P1 Chapter 8: loop invariants, variants and termination, Euclid's algorithm and numbered assertions, with 30 exercises and solutions
 - X1: solutions of the exercises 1 to 22 of Section 2.3.2.
 - X1: solutions of the exercises 1 to 15 of Section 2.3.4.4.
@@ -72,13 +66,14 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P7 Machines, programs and their correctness: the outline of the twelve chapters and the volume file.
 - P7 Chapter 1 Machine words and number representations: positional notation, signed numbers and overflow, bytes and fields, with 31 exercises and their solutions.
 - P7 Chapter 2 A model machine and its instruction cycle: the state and the step, the small machine S8, time and space, with 32 exercises and their solutions.
+- P2 Chapter 11 Bernoulli numbers and sums of powers: sums of powers, Bernoulli numbers, zeta values and Euler's summation formula, with 28 exercises and their solutions.
+- P2 Chapter 12 Continuants: continuant polynomials and Euler's rule, the matrix form, continued fractions and Euclid's algorithm, with 28 exercises and their solutions.
 
 ### Changed
 - X1: audit of Section 1.4.3.1 (recommended marks from the book, the undefined label `BEGINC` in Exercises 3 and 6, the time saved in Exercise 1, the cost per cycle in Exercise 7, the GO card of Exercise 4, hand traces and line-by-line tallies in place of invented test runs, intro order).
 - X1: audit of Section 1.3.3, exercises 1 to 19 (own inputs in place of the book's worked examples in Exercises 6, 8, 9 and 11, a left to right exchange rule in Exercise 8, exact Program A and B timings from a step by step model, the bound in Exercise 10, methods of Exercise 12(b), remarks of Exercises 4, 13, 14 and 18).
 - X1: audit of Sections 1.4.1 and 1.4.2 (recommended marks from the book, an own MOVE subroutine in place of the book's listing in Exercise 1.4.1-6, rI2 linkage in Exercise 1.4.1-5, the comparisons of the Check of Exercise 1.4.1-3, the cleared output buffer and the right output of Exercise 1.4.2-7, Exercise 1.4.2-4 as a discussion, hand traces in place of simulator claims, intro orders).
 - X1: audit of Section 2.3.4.1 (a full proof for Exercise 9, exact figures in the Checks, remarks, exkind of Exercise 7, intro order).
-
 - X1: audit of Section 2.3: exact Checks, full proofs in Exercises 10 and 14, part (c) of Exercise 11, the main point of Exercise 8, and exkinds.
 - X1: audit of Section 2.2.5: recommended marks from the book, the threshold of Exercise 4 corrected to eleven people, new code in Exercise 8, a rewritten Exercise 11, and exact Checks.
 - X1: audit of Section 2.2.4: recommended marks from the book, MIX times corrected in Exercises 12 and 16, the case P = Q of Exercise 9, a new ERASE program, and exact Checks.
@@ -91,8 +86,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: audit of Section 1.2.11.1 (math, recommended marks, wording).
 - X1: audit of Section 1.2.9: recommended marks from the book, fixed indices, Checks with exact figures, the full evaluation of Exercise 1.2.9-24, and an intro sorted by rating.
 - X1: audit of Section 1.2.11.2 (missing parts of Exercises 8 and 9, recommended marks, wording).
-- P2 Chapter 11 Bernoulli numbers and sums of powers: sums of powers, Bernoulli numbers, zeta values and Euler's summation formula, with 28 exercises and their solutions.
-- P2 Chapter 12 Continuants: continuant polynomials and Euler's rule, the matrix form, continued fractions and Euclid's algorithm, with 28 exercises and their solutions.
 
 ## v0.0.7 - 2026-12-01
 
