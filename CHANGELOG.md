@@ -7,6 +7,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Added
 
 - X1: solutions of the exercises 1 to 20 of Section 1.2.11.3.
+- P1 Chapter 3 (Methods of proof): direct proof, indirect proof, writing and common errors, with 30 exercises and their solutions.
 - X1: solutions of the exercises 1 to 15 of Section 2.4.
 - X1: solutions of the exercises 1 to 18 of Section 2.3.1.
 - P1 Chapter 2, Sets, functions and finite counting: sets, functions, the counting rules and the pigeonhole principle, with 28 exercises and their solutions.

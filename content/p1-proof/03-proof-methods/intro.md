@@ -1,0 +1,9 @@
+# Methods of proof
+
+A proof is a finite list of steps that a reader can check, each step either an assumption, a definition, a known result, or a consequence of earlier steps by a rule of logic. This chapter teaches the forms of proof that the rest of the volume uses, and the forms of error to avoid.
+
+Section 1 treats the direct proof. It shows what to write for each logical form of a statement: a universal statement, an existence statement, an implication, an equivalence and a statement with "or". It proves some first facts about integers: sums and products of even and odd numbers, divisibility, and an inequality by cases. Section 2 treats the indirect proofs, the proof by contrapositive and the proof by contradiction, with the two classical results that every reader should know: the irrationality of $\sqrt 2$ and the infinity of the primes. It also treats the proof of uniqueness and the existence proof that gives no example. Section 3 is about the proof as a text. It lists the usual errors, such as the division by zero and the proof by one example, shows how to use a counterexample, and ends with a checklist for a proof that the writer is about to hand in.
+
+The chapter prepares TAOCP Section 1.1, where Euclid's algorithm is argued correct, and Section 1.2.1, where the book proves the first statements by induction and says in words what the proof must contain. Chapter 4 begins with induction, which is a method of proof for statements with a universal quantifier over the natural numbers. Every proof in the later chapters uses the forms of this chapter.
+
+The chapter assumes Chapters 1 and 2. The spine texts are Velleman, *How to Prove It*, Chapter 3, and Lehman, Leighton and Meyer, *Mathematics for Computer Science*, Chapters 1 and 2. Each section ends with exercises, and the solutions are in the last chapter of the volume.
