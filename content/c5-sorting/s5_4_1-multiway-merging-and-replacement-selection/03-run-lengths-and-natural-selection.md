@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Run lengths of replacement selection and natural selection
@@ -107,7 +107,7 @@ During run $e$ the deferred reads create the pairs with the tag $e+1$. All of th
 | 8 | 9/2 | 769/288 | 4589/2240 | 194/105 |
 | 9 | 5 | 3677/1260 | 133327/60480 | 29321/15120 |
 
-*Table 2: the exact mean number of runs $E[R]$ for random permutations.* The column $P=1$ equals $(N+1)/2$, part (c). In every cell, $N/(2P)-1\le E[R]\le N/(2P)+2$, which the program checks. For $N=9$ the decimals are 5, 2.918, 2.205 and 1.939, and the bounds are $[3.5,6.5]$, $[1.25,4.25]$, $[0.5,3.5]$ and $[0.125,3.125]$.
+*Table 2: the exact mean number of runs $E[R]$ for random permutations.* The column $P=1$ equals $(N+1)/2$, part (c). In every cell, $N/(2P)-1\le E[R]\le N/(2P)+2$, which the program checks. For $N=9$ the decimals are 5, 2.918, 2.204 and 1.939, and the bounds are $[3.5,6.5]$, $[1.25,4.25]$, $[0.5,3.5]$ and $[0.125,3.125]$.
 
 For large $N$ the next table uses simulation, not enumeration. The input is $N=10^6$ independent uniform keys, with the seed $2026+P$ of python3's `random.Random`. The program writes the runs of replacement selection with a heap, which gives the same runs as the tree. The column "middle" is the mean of all runs except the first two and the last two.
 
@@ -129,7 +129,7 @@ Node: 5.4.1-def-natural · Lean: not yet stated
 
 *Example 2.* Take $P=3$, $P'=2$ and the keys $12,7,9,3,15,4,20,2,18,5,6,25$. The tree is $\{12,7,9\}$. Write 7. Read 3, to the reservoir, read 15, tree $\{12,9,15\}$. Write 9. Read 4, which fills the reservoir $\{3,4\}$. Write 12 and 15. Run 1 is $(7,9,12,15)$. The next tree is $\{3,4\}$ plus the input key 20. Write 3, read 2 (reservoir), read 18, tree $\{4,20,18\}$. Write 4, read 5. Write 5, read 6. Write 6, read 25. Write 18, and the input ends, so write 20 and 25. Run 2 is $(3,4,5,6,18,20,25)$. The reservoir holds 2, which is the last run. Replacement selection with $P=3$ on the same keys writes $(7,9,12,15,20)$ and $(2,3,4,5,6,18,25)$.
 
-**Theorem C5.5.4.1.13 (the run length of natural selection, added by the handbook, in the snowplow model).** Consider natural selection with $P'=P$ on a long random input in the following continuous model. Keys are snow of density $K$ per unit length and unit time on a road $[0,L]$. A plow starts at $x=0$ at time 0 and clears the road from left to right. Snow behind the plow goes to the reservoir. Snow ahead of the plow is in the tree. The run ends at the time $T$ when the reservoir holds $P'=P$ units. Then the plow clears the rest of the road in no time, the reservoir snow becomes the tree, and the plow returns to 0. Assume that all runs are equal in length and time (steady state). Then the plow position is $x(t)=L(1-e^{-t/T})$ and the run length is $KTL=eP$.
+**Theorem C5.5.4.1.13 (the run length of natural selection in the snowplow model, TAOCP Section 5.4.1).** Consider natural selection with $P'=P$ on a long random input in the following continuous model. Keys are snow of density $K$ per unit length and unit time on a road $[0,L]$. A plow starts at $x=0$ at time 0 and clears the road from left to right. Snow behind the plow goes to the reservoir. Snow ahead of the plow is in the tree. The run ends at the time $T$ when the reservoir holds $P'=P$ units. Then the plow clears the rest of the road in no time, the reservoir snow becomes the tree, and the plow returns to 0. Assume that all runs are equal in length and time (steady state). Then the plow position is $x(t)=L(1-e^{-t/T})$ and the run length is $KTL=eP$.
 
 Node: 5.4.1-thm-natural · Lean: not yet stated
 
@@ -216,12 +216,12 @@ The runs are $(14,22,30,35,40)$, $(8,11,16,19,27,33,38)$ and $(5,9)$, with the l
 
 ### The exercises
 
-The table lists the exercises 19 to 30 of Section 5.4.1. The ratings and markers come from the map. The Topic column gives the subject in one phrase. X3 has no solutions of Section 5.4.1 yet.
+The table lists the exercises 19 to 30 of Section 5.4.1. The ratings and markers come from the map. The Topic column gives the subject in one phrase. The Solution column names the place of the solution in X3 for the exercises 19 and 20, and X3 has no solutions of the exercises 21 to 30 yet.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.4.1-19 | 22 | HM | proving by the snowplow picture that the first run is about $(e-1)P$ keys long | not yet stated | not yet in X3 |
-| 5.4.1-20 | 24 | HM | the length of the first run of natural selection when $P'=P$ | not yet stated | not yet in X3 |
+| 5.4.1-19 | 22 | HM | proving by the snowplow picture that the first run is about $(e-1)P$ keys long | not yet stated | X3, Exercise 5.4.1-19 |
+| 5.4.1-20 | 24 | HM | the length of the first run of natural selection when $P'=P$ | not yet stated | X3, Exercise 5.4.1-20 |
 | 5.4.1-21 | 23 | ▶ HM | the length of the runs of natural selection when $P'<P$ | not yet stated | not yet in X3 |
 | 5.4.1-22 | 40 | HM | the mean run length of natural selection when $P'>P$, from a family of polynomials with an exponential generating function | not yet stated | not yet in X3 |
 | 5.4.1-23 | 35 | HM | the run length when the reservoir is read back in random order instead of in order | not yet stated | not yet in X3 |

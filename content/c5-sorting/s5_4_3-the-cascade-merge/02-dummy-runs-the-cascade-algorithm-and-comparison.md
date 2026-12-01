@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Dummy runs, the cascade algorithm and the comparison with polyphase
@@ -174,7 +174,7 @@ procedure EvenDummies(p, S):
 | 8 | 200 | 4 | 800 | 782 | 3.910 | 616 | 3.080 | 26.9 percent |
 | 8 | 500 | 4 | 2000 | 1968 | 3.936 | 1816 | 3.632 | 8.4 percent |
 
-In all 15 rows the polyphase merge does less work than the cascade merge with the copies skipped, and the cascade work is between 6.6 and 34.1 percent above it. The cascade passes jump when the level grows. For $T=6$ the passes are 3.800 at $S=60$ and 3.858 at $S=120$, because both use level 4, and they jump to 4.795 at $S=200$, which uses level 5. Polyphase passes grow more evenly, because the optimum placement chooses among levels. Table 2 shows that the cascade coefficient of $\ln S$ is smaller than the polyphase coefficient from $T=7$ on, but for $T=8$ and $S=10000$, computed in the same way, polyphase still wins with 5.723 passes against 5.912. The data do not reach the range where the coefficient decides.
+In all 15 rows the polyphase merge does less work than the cascade merge with the copies skipped, and the cascade work is between 6.6 and 34.1 percent above it. The cascade passes jump when the level grows. For $T=6$ the passes are 3.800 at $S=60$ and 3.858 at $S=120$, because both use level 4, and they jump to 4.795 at $S=200$, which uses level 5. Polyphase passes grow more evenly, because the optimum placement chooses among levels. Table 2 shows that the cascade coefficient of $\ln S$ is smaller than the polyphase coefficient from $T=7$ on, but for $T=8$ and $S=10000$, computed in the same way, polyphase still wins with 5.265 passes against 5.912. The data do not reach the range where the coefficient decides.
 
 ### The exercises
 
@@ -185,7 +185,7 @@ The table lists the exercises 1 to 13 of Section 5.4.3. The ratings and markers 
 | 5.4.3-1 | 10 |  | a comparison of the cascade merge with the tape-splitting polyphase merge of Section 5.4.2, ignoring rewind time | not yet stated | not yet in X3 |
 | 5.4.3-2 | 22 | ▶ | the similarities and the differences of the cascade merge and the polyphase merge on three tapes | not yet stated | not yet in X3 |
 | 5.4.3-3 | 23 |  | a table of the steps of the cascade merge for 100 initial runs on six tapes | not yet stated | not yet in X3 |
-| 5.4.3-4 | 20 | M | cascade distributions as multisets: every coprime multiset occurs, and the sorted one is the largest | not yet stated | not yet in X3 |
+| 5.4.3-4 | 20 | M | cascade distributions as multisets: every multiset of coprime numbers occurs at some level, and the cascade distribution of level $n$ is the largest in each place | not yet stated | not yet in X3 |
 | 5.4.3-5 | 20 | ▶ | a convolution law for the cascade numbers of six tapes | not yet stated | not yet in X3 |
 | 5.4.3-6 | 20 | M | a matrix whose powers have the six-tape cascade numbers in the first row | not yet stated | not yet in X3 |
 | 5.4.3-7 | 20 | M | the work that is saved when the one-way merges of a perfect distribution are skipped | not yet stated | not yet in X3 |

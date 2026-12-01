@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Dummy runs and the polyphase algorithm
@@ -128,7 +128,7 @@ procedure HorizontalDistribution(p, S):
 
 At the change to level 2 the counts are $A=(2,2,1)$ and $D=(1,1,0)$. At the change to level 3 they are $A=(4,3,2)$ and $D=(2,1,1)$. At the change to level 4 they are $A=(7,6,4)$ and $D=(3,3,2)$. The run 11 ends the loop with $A=(7,6,4)$ and $D=(2,2,2)$. The real runs on the tapes are $A-D=(5,4,2)$ and $5+4+2=11$. The runs 1, 4, 6, 7 and 10 are on tape 1.
 
-*Correctness.* The loop works in rounds. A round starts with $j=1$ and ends when $j$ returns to 1 or the level changes. Invariant: at the start of each round, $D_1\ge D_2\ge\cdots\ge D_p\ge0$, $D_1\ge1$, and $\text{written}=\sum_k(A_k-D_k)$. Let $r$ be the length of the leading block of equal entries, so that $D_1=\cdots=D_r>D_{r+1}$, or $r=p$. The round writes one run on each of the tapes $1,\ldots,r$ and then stops. On a tape $j<r$ the test $D[j]<D[j+1]$ holds after the write, and on tape $r$ it fails, because $D_r-1\ge D_{r+1}$ when $D_r>D_{r+1}$. Each write finds a free place, since the block value is at least 1. After the round the entries are $D_1-1,\ldots,D_r-1,D_{r+1},\ldots,D_p$, which still do not increase. The level changes exactly when the round leaves $D_r=0$. Then $D_1=\cdots=D_r=0$, and the later entries are nonnegative and not larger, so all $D_k$ are 0 and every place of the level is taken. The sum $\sum_k(A_k-D_k)$ grows by 1 with each write, as does $\text{written}$. At a level change the new $D$ is $B-A$, so $\sum_k(B_k-D_k)=\sum_kA_k$, which is the number written. The invariant at the start of a level, the order of the $D_k$ and $D_1\ge1$, is the content of exercise 5.4.2-3. At level 1 it holds with $D=(1,\ldots,1)$. At the end $\text{written}=S$, so the output has exactly $S$ real places and $\sum_kD_k=t_n-S$. The new counts $B$ are the perfect distribution of the next level, by Definition C5.5.4.2.1.
+*Correctness.* The loop works in rounds. A round starts with $j=1$ and ends when $j$ returns to 1 or the level changes. Invariant: at the start of each round, $D_1\ge D_2\ge\cdots\ge D_p\ge0$, $D_1\ge1$, and $\text{written}=\sum_k(A_k-D_k)$. Let $r$ be the length of the leading block of equal entries, so that $D_1=\cdots=D_r>D_{r+1}$, or $r=p$. The round writes one run on each of the tapes $1,\ldots,r$ and then stops. On a tape $j<r$ the test $D[j]<D[j+1]$ holds after the write, and on tape $r$ it fails, because $D_r-1\ge D_{r+1}$ when $D_r>D_{r+1}$. Each write finds a free place, since the block value is at least 1. After the round the entries are $D_1-1,\ldots,D_r-1,D_{r+1},\ldots,D_p$, which still do not increase. The level changes exactly when the round leaves $D_r=0$. Then $D_1=\cdots=D_r=0$, and the later entries are nonnegative and not larger, so all $D_k$ are 0 and every place of the level is taken. The sum $\sum_k(A_k-D_k)$ grows by 1 with each write, as does $\text{written}$. At a level change the new $D$ is $B-A$, so $\sum_k(B_k-D_k)=\sum_kA_k$, which is the number written. The new entries also keep the order and $D_1\ge1$. Let the change go from level $\ell\ge1$ to level $\ell+1$. By Theorem C5.5.4.2.2(b), $D_k=c^{(\ell+1)}_k-c^{(\ell)}_k=a_\ell-a_{\ell-p+k-1}$. The sequence $a$ does not decrease, because $a_m=0$ for $m<0$, $a_0=1$ and $a_m\ge a_{m-1}$ for $m\ge1$ by its recurrence. So $D_k$ does not increase in $k$, and $D_p=a_\ell-a_{\ell-1}\ge0$. Also $D_1=a_{\ell-1}+\cdots+a_{\ell-p+1}\ge a_{\ell-1}\ge1$. At level 1 it holds with $D=(1,\ldots,1)$. At the end $\text{written}=S$, so the output has exactly $S$ real places and $\sum_kD_k=t_n-S$. The new counts $B$ are the perfect distribution of the next level, by Definition C5.5.4.2.1.
 
 *Cost.* Each run costs $O(1)$ steps, and each level change costs $O(p)$. The number of levels is at most $n$ with $t_n\ge S$, which is $O(\ln S)$ by Theorem C5.5.4.2.5. So the total time is $O(S+p\ln S)$. For $p=3$ and $S=11$ the run above has 11 iterations and 3 level changes.
 
@@ -201,7 +201,7 @@ The horizontal distribution is never better than the optimum, and it is equal in
 
 ### The exercises
 
-The table lists the exercises 16 to 31 of Section 5.4.2. The ratings and markers come from the map. The Topic column gives the subject in one phrase. X3 has no solutions of Section 5.4.2 yet. Exercises 23 to 26 and 30 concern the tape-splitting variant, in which the output of each level goes alternately to two tapes, so that one of them can rewind while the other is written, and the merges have $T-2$ ways.
+The table lists the exercises 16 to 31 of Section 5.4.2. The ratings and markers come from the map. The Topic column gives the subject in one phrase. X3 has no solutions of Section 5.4.2 yet. Exercises 21 to 26 and 30 concern the tape-splitting variant, in which the output of each level goes alternately to two tapes, so that one of them can rewind while the other is written, and the merges have $T-2$ ways.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -210,7 +210,7 @@ The table lists the exercises 16 to 31 of Section 5.4.2. The ratings and markers
 | 5.4.2-18 | 30 |  | whether the optimum polyphase distribution is the best when only $T-1$ tapes are used | not yet stated | not yet in X3 |
 | 5.4.2-19 | 21 |  | a table of run counts for Caron's polyphase merge on six tapes | not yet stated | not yet in X3 |
 | 5.4.2-20 | 24 | M | the generating functions that match Caron's polyphase merge on six tapes | not yet stated | not yet in X3 |
-| 5.4.2-21 | 11 |  | one more level of the table of merge numbers | not yet stated | not yet in X3 |
+| 5.4.2-21 | 11 |  | one more level of the table of merge numbers of the tape-splitting variant | not yet stated | not yet in X3 |
 | 5.4.2-22 | 21 | M | the pattern of the differences $t_n-t_{n-1}-t_{n-2}$ | not yet stated | not yet in X3 |
 | 5.4.2-23 | 29 | ▶ | how the tape-splitting counts change under a modified recurrence | not yet stated | not yet in X3 |
 | 5.4.2-24 | 41 | HM | the asymptotics of the tape-splitting polyphase merge | not yet stated | not yet in X3 |

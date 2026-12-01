@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Perfect distributions and the cost of polyphase merging
@@ -90,7 +90,7 @@ Node: 5.4.2-lem-root · Lean: not yet stated
 
 *Proof.* Proof plan: locate the positive root by the sign of $f_p$, then show that a root of modulus $\varphi$ is $\varphi$ itself by the triangle inequality.
 
-The coefficients of $f_p$ have one sign change, so by Descartes' rule of signs $f_p$ has exactly one positive root counted with multiplicity. Call it $\varphi$. It is simple. Since $f_p(1)=1-p<0$ and $f_p(2)=2^p-(2^p-1)=1>0$, we get $1<\varphi<2$. Also $f_p(x)<0$ for $0<x<\varphi$ and $f_p(x)>0$ for $x>\varphi$.
+The coefficients of $f_p$ have one sign change, so by Descartes' rule of signs $f_p$ has exactly one positive root counted with multiplicity. Call it $\varphi$. It is simple. Since $f_p(1)=1-p<0$ and $f_p(2)=2^p-(2^p-1)=1>0$, the root satisfies $1<\varphi<2$. Also $f_p(x)<0$ for $0<x<\varphi$ and $f_p(x)>0$ for $x>\varphi$.
 
 Let $z$ be a complex root. Then $z^p=z^{p-1}+\cdots+1$, so $|z|^p\le|z|^{p-1}+\cdots+1$, which says $f_p(|z|)\le0$. By the sign pattern, $|z|\le\varphi$. Suppose $|z|=\varphi$. Then the triangle inequality is an equality: $\varphi^p=|z^{p-1}+\cdots+1|\le\varphi^{p-1}+\cdots+1=\varphi^p$. Equality in the triangle inequality means that all the terms $z^{p-1},\ldots,z,1$ have the same argument. The term 1 has argument 0, and $p\ge2$ makes $z$ one of the terms. So $z$ is positive real, and then $z=\varphi$. So every root other than $\varphi$ has $|z|<\varphi$.
 
@@ -226,7 +226,7 @@ The table lists the exercises 1 to 15 of Section 5.4.2. The ratings and markers 
 | 5.4.2-8 | 20 | M | ordered sums with parts at most $p$ are generalized Fibonacci numbers | not yet stated | not yet in X3 |
 | 5.4.2-9 | 20 | M | binary strings with no $p$ consecutive ones are generalized Fibonacci numbers | not yet stated | not yet in X3 |
 | 5.4.2-10 | 27 | M | a number system with generalized Fibonacci numbers as weights and its unique representations | not yet stated | not yet in X3 |
-| 5.4.2-11 | 24 | M | an infinite string and the number of representations of an integer | not yet stated | not yet in X3 |
+| 5.4.2-11 | 24 | M | the entries of an infinite string as the number of terms in the order-5 Fibonacci representation of $n-1$ | not yet stated | not yet in X3 |
 | 5.4.2-12 | 18 | ▶ M | the power of a companion matrix and the perfect distributions | not yet stated | not yet in X3 |
 | 5.4.2-13 | 22 | ▶ | a parity property of the perfect distributions | not yet stated | not yet in X3 |
 | 5.4.2-14 | 35 | M | the monotonicity of the coefficients of the merge-number polynomials and the thresholds of the best level | not yet stated | not yet in X3 |

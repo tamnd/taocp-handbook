@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Replacement selection
@@ -124,18 +124,18 @@ The runs are $(17,28,41,55,63,72)$, $(9,20,36,48,59,81)$ and $(5,30)$, so $R=3$ 
 
 ### The exercises
 
-The table lists the exercises 11 to 18 of Section 5.4.1. The ratings and markers come from the map. The Topic column gives the subject in one phrase. X3 has no solutions of Section 5.4.1 yet.
+The table lists the exercises 11 to 18 of Section 5.4.1. The ratings and markers come from the map. The Topic column gives the subject in one phrase. The Solution column names the place of the solution in X3.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.4.1-11 | 20 | M | true or false: the probability that a new key is below the last key written is about 50 percent on random input | not yet stated | not yet in X3 |
-| 5.4.1-12 | 46 | M | a detailed count of how often each part of the selection algorithm is executed | not yet stated | not yet in X3 |
-| 5.4.1-13 | 13 |  | why the second run of replacement selection is usually longer than the first | not yet stated | not yet in X3 |
-| 5.4.1-14 | 25 | ▶ HM | the mean length of the last two runs, by the snowplow picture | not yet stated | not yet in X3 |
-| 5.4.1-15 | 20 |  | true or false: the final run never has more than $P$ records | not yet stated | not yet in X3 |
-| 5.4.1-16 | 26 | M | a condition for the file to be fully sorted in one pass, and its probability for a random permutation | not yet stated | not yet in X3 |
-| 5.4.1-17 | 20 |  | the output when the input keys are in decreasing order | not yet stated | not yet in X3 |
-| 5.4.1-18 | 22 | ▶ | what happens when the method is applied again to its own output file | not yet stated | not yet in X3 |
+| 5.4.1-11 | 20 | M | true or false: the probability that a new key is below the last key written is about 50 percent on random input | not yet stated | X3, Exercise 5.4.1-11 |
+| 5.4.1-12 | 46 | M | a detailed count of how often each part of the selection algorithm is executed | not yet stated | X3, Exercise 5.4.1-12 |
+| 5.4.1-13 | 13 |  | why the second run of replacement selection is usually longer than the first | not yet stated | X3, Exercise 5.4.1-13 |
+| 5.4.1-14 | 25 | ▶ HM | the mean length of the last two runs, by the snowplow picture | not yet stated | X3, Exercise 5.4.1-14 |
+| 5.4.1-15 | 20 |  | true or false: the final run never has more than $P$ records | not yet stated | X3, Exercise 5.4.1-15 |
+| 5.4.1-16 | 26 | M | a condition for the file to be fully sorted in one pass, and its probability for a random permutation | not yet stated | X3, Exercise 5.4.1-16 |
+| 5.4.1-17 | 20 |  | the output when the input keys are in decreasing order | not yet stated | X3, Exercise 5.4.1-17 |
+| 5.4.1-18 | 22 | ▶ | what happens when the method is applied again to its own output file | not yet stated | X3, Exercise 5.4.1-18 |
 
 ### Lean
 
