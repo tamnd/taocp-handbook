@@ -17,6 +17,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.12 - 2026-12-02
 
 ### Added
+- C5: Section 5.1.4 completed (sliding deletion, the dual tableau, the reversal of a permutation, the count of tableaux by shape and the hook length formula with full proofs, the ballot numbers, the size of the number of involutions) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.1.4 first part (tableaux, insertion and deletion, the correspondence of Robinson and Schensted, the symmetry, the involution count) (Refers to tamnd/taocp#7, S6).
 - C6 Searching: Section 6.4 second part (open addressing and linear probing with the order independence theorem and the exact costs, deletion by the move-back rule and by dead markers).
 - X3: solutions of the exercises 1 to 13 of Section 5.2.3.
