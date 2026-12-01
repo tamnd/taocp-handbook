@@ -1,0 +1,216 @@
+---
+title: Bubble sort and merge exchange
+follows: "5.2.2"
+nodes: [5.2.2-def-exchange-sort, 5.2.2-alg-bubble, 5.2.2-thm-bubble-passes, 5.2.2-thm-bubble-comparisons, 5.2.2-lem-zero-one, 5.2.2-alg-merge-exchange, 5.2.2-thm-merge-exchange]
+sources: [Knu98]
+reads_with: []
+requires: [P3, C5.5.1, C5.5.2]
+level: core
+kind: companion
+status: drafted
+drafted_by: writer@claude-sonnet-5-5
+reviewed_by: []
+---
+## Bubble sort and merge exchange
+
+### Overview
+
+An exchange sort compares two records and swaps them when they are out of order. Bubble sort compares neighbours, so one swap removes exactly one inversion, and the number of swaps is the number of inversions of the input. The method is simple but slow: it needs about $n^2/2$ comparisons on average. Its passes are easy to follow with the inversion table of Section 5.1.1, and this gives the exact distribution of the number of passes.
+
+The merge exchange of Batcher compares records at larger distances, in a fixed pattern that does not depend on the data. It uses $O(N(\lg N)^2)$ comparisons. Its pattern is a network, and the same pattern can be run on parallel hardware.
+
+### The ideas
+
+**A pass carries the largest record.** In one pass the running maximum is carried to the right by successive swaps, so after the pass the largest record is in place. After $r$ passes the $r$ largest records are in place.
+
+**The inversion table shrinks.** For each value $v$, let $b_v$ be the number of larger entries to the left of $v$. One pass lowers every nonzero $b_v$ by exactly one, and leaves each zero at zero. So the number of passes is one more than the largest $b_v$, where the last pass finds nothing to swap.
+
+**The bound.** A pass need not look at the part of the file behind the last swap of the previous pass, since it is sorted. The position of this last swap is called BOUND. It can be read off the inversion table.
+
+**A fixed pattern.** Batcher's method is a list of compare-exchange operations on fixed pairs of positions. To show that such a list sorts all inputs, it is enough to test it on inputs of zeros and ones.
+
+### Definitions, results and proofs
+
+**Definition C5.5.2.2.1 (exchange sort, TAOCP Section 5.2.2).** An exchange sort of $K_1,\ldots,K_N$ is a method that works by operations of the form: if $K_i>K_j$ for some $i<j$, swap the records $R_i$ and $R_j$. The operation on positions $i<j$ is a compare-exchange $[i:j]$.
+
+Node: 5.2.2-def-exchange-sort · Lean: not yet stated
+
+*Explanation.* An exchange of two records that are out of order removes at least one inversion, and the exchange of neighbours removes exactly one. So a sort that swaps neighbours only makes at least as many swaps as the input has inversions.
+
+*Example 1.* Take $2,3,1$. The compare-exchange $[1:3]$ gives $1,3,2$ and removes $2$ of the $2$ inversions $(2,1),(3,1)$ and creates the inversion $(3,2)$, so the total falls from $2$ to $1$.
+
+*Example 2.* The compare-exchange $[1:2]$ on $2,3,1$ does nothing, since $2<3$.
+
+**Theorem C5.5.2.2.2 (one pass lowers the inversion table, TAOCP Section 5.2.2).** Let $b_v$ be the number of entries larger than $v$ and to the left of $v$ in a permutation. One pass of bubble sort, which compares $a_j$ with $a_{j+1}$ for $j=1,2,\ldots$ and swaps when $a_j>a_{j+1}$, changes the table so that each $b_v>0$ becomes $b_v-1$, and each $b_v=0$ stays $0$. The number of swaps in the pass is the number of $v$ with $b_v>0$.
+
+Node: 5.2.2-thm-bubble-passes · Lean: not yet stated
+
+*Explanation.* This is the key to the analysis. It turns the passes into a simple operation on the table.
+
+*Example 1.* The permutation $3,1,2$ has the table $b_1=1$, $b_2=1$, $b_3=0$. One pass swaps $3$ with $1$ and then $3$ with $2$, giving $1,2,3$ with the table $0,0,0$.
+
+*Example 2.* The permutation $2,3,1$ has $b_1=2$, $b_2=0$, $b_3=0$. One pass gives $2,1,3$: the swap of $3$ with $1$. The table is $b_1=1,b_2=0,b_3=0$.
+
+*Proof.* When the pass compares positions $j$ and $j+1$, the entry at position $j$ is the largest of the original first $j$ entries, since a smaller carried entry loses every comparison on the left. A pair $(x,v)$ with $x>v$ changes its order only if the two are compared and swapped. Take a value $v$. The pass compares $v$ once on its left side, when the carried entry $m$ reaches it, and $m$ is the largest entry to the left of $v$. If $b_v>0$, then $m>v$, the two are swapped, and $v$ is never compared again in this pass. The pair $(m,v)$ is removed, and no other pair $(x,v)$ with $x>v$ changes, since $v$ takes part in no other swap. So $b_v$ drops by one. If $b_v=0$, then $m<v$, and $v$ becomes the carried entry. It swaps only with smaller entries on its right, and no pair $(x,v)$ with $x>v$ is created, so $b_v$ stays $0$. The swaps of the pass are the swaps with a carried entry above $v$ for each $v$ with $b_v>0$. $\square$
+
+**Theorem C5.5.2.2.3 (passes, exchanges and comparisons of bubble sort, TAOCP Section 5.2.2).** Run bubble sort with BOUND as in the algorithm below, on a permutation of $n$ distinct keys with inversion table $b$. (a) The number of passes is $A=1+\max_vb_v$, and $P(A\le k)=k^{n-k}k!/n!$ for $1\le k\le n$. (b) The number of exchanges is $B=\sum_vb_v$, with mean $n(n-1)/4$. (c) After $r\ge1$ passes, BOUND is $\max\{b_v+v:b_v\ge r\}-r$, or $0$ if no $b_v\ge r$, and the number of comparisons is $C=(n-1)+\sum_{r\ge1}\max(\mathrm{BOUND}_r-1,0)$.
+
+Node: 5.2.2-thm-bubble-comparisons · Lean: not yet stated
+
+*Proof plan.* Parts (a) and (b) follow from the previous theorem. Part (c) is the statement of exercise 5.2.2-5, and its proof is not repeated here. The distribution of $A$ is a count of tables.
+
+*Proof of (a) and (b).* By the previous theorem, after $r$ passes the table is $\max(b_v-r,0)$. The file is sorted when this is all zero, which is after $\max b_v$ passes, and the algorithm needs one more pass to find that no swap is made. So $A=1+\max b_v$. Each swap removes one inversion, and the total number of swaps is the number of inversions $\sum b_v$. For $A\le k$ the condition is $b_v\le k-1$ for all $v$, together with $b_v\le n-v$. The entry $b_v$ has $\min(k,n-v+1)$ choices. For $v\le n-k+1$ this is $k$ and there are $n-k+1$ such $v$. For $v>n-k+1$ the choices are $n-v+1=k-1,k-2,\ldots,1$. So the number of tables is $k^{n-k+1}(k-1)!=k^{n-k}k!$, and each table is one of the $n!$ equally likely permutations by Section 5.1.1. $\square$
+
+*Mean of $C$.* By (c), $\mathrm{BOUND}_r\le m$ exactly when $b_v\le\max(r-1,m+r-v)$ for every $v$ (and $b_v\le n-v$). The entries are independent and uniform on $0..n-v$, so $$P(\mathrm{BOUND}_r\le m)=\prod_{v=1}^n\frac{\min(n-v,\max(r-1,m+r-v))+1}{n-v+1}.$$ Then $E[C]=(n-1)+\sum_{r\ge1}\sum_{m\ge1}\bigl(1-P(\mathrm{BOUND}_r\le m)\bigr)$ and $E[A]=1+\sum_{r\ge1}(1-P(\mathrm{BOUND}_r\le0))$. These sums are finite, and were evaluated with exact fractions. They agree with the means found by running the sort on all $n!$ orders for $n\le8$. The table gives the exact values.
+
+| $n$ | $E[A]$ | $E[C]$ | $E[B]=n(n-1)/4$ |
+|---|---|---|---|
+| 2 | 3/2 | 1 | 1/2 |
+| 3 | 13/6 | 8/3 | 3/2 |
+| 4 | 23/8 | 31/6 | 3 |
+| 5 | 433/120 | 128/15 | 5 |
+| 6 | 349/80 | 1151/90 | 15/2 |
+| 7 | 25873/5040 | 11309/630 | 21/2 |
+| 8 | 79543/13440 | 17303/720 | 14 |
+
+For larger $n$ the same sums give the following values. The column $n+1-\sqrt{\pi n/2}$ is the leading part of $E[A]$, which is the main term in $n+1-\sqrt{\pi n/2}+O(1)$, and the last column is $E[C]/(n^2/2)$.
+
+| $n$ | $E[A]$ | $n+1-\sqrt{\pi n/2}$ | $E[C]$ | $E[C]/(n^2/2)$ |
+|---|---|---|---|---|
+| 10 | 7.521 | 7.037 | 39.0 | 0.7798 |
+| 20 | 15.933 | 15.395 | 171.0 | 0.8549 |
+| 50 | 42.723 | 42.138 | 1152.9 | 0.9223 |
+| 100 | 89.076 | 88.467 | 4768.2 | 0.9536 |
+
+The difference of the two columns for $E[A]$ is $0.48,0.54,0.59,0.61$, which is consistent with a constant. The ratio for $E[C]$ tends to $1$ slowly. The asymptotic form of $E[A]$ is not proved here. It comes from the formula of part (a), and exercise 5.2.2-8 asks for its derivation.
+
+**Lemma C5.5.2.2.4 (the zero-one principle, TAOCP Section 5.3.4, used here).** If a fixed list of compare-exchange operations sorts every input of zeros and ones, then it sorts every input of numbers.
+
+Node: 5.2.2-lem-zero-one · Lean: not yet stated
+
+*Explanation.* The lemma reduces a check over $N!$ inputs to a check over $2^N$ inputs, and a proof by hand to a statement about sets.
+
+*Example 1.* The list $[1:2]$ sorts the zero-one inputs of length $2$: $01\to01$, $10\to01$, $00$, $11$. It sorts every pair of numbers.
+
+*Example 2.* The list $[1:2]$ on three records does not sort the zero-one input $1\,0\,0$ (it gives $0\,1\,0$), and it does not sort $3,2,1$ either.
+
+*Proof.* Let $f$ be a nondecreasing map of numbers. A compare-exchange commutes with $f$: $f(\min(x,y))=\min(f(x),f(y))$ and the same for the maximum. So the list applied to $f(a_1),\ldots,f(a_N)$ gives $f$ applied to its result on $a_1,\ldots,a_N$. Suppose the list fails on some input $a$, so that the output has $c_i>c_{i+1}$ at some $i$. Let $f(x)=1$ if $x\ge c_i$ and $0$ otherwise. Then the output on the zero-one input $f(a)$ is $f(c)$ with $f(c_i)=1$ and $f(c_{i+1})=0$, which is not sorted. $\square$
+
+**Theorem C5.5.2.2.5 (merge exchange sorts, TAOCP Section 5.2.2).** The list of compare-exchanges produced by the algorithm below sorts every file of $N$ records. It makes the same comparisons on every input, and the number $c(N)$ of comparisons satisfies $c(2^t)=(t^2-t+4)2^{t-2}-1$ for $t=1,\ldots,5$ and $c(N)=O(N(\lg N)^2)$.
+
+Node: 5.2.2-thm-merge-exchange · Lean: not yet stated
+
+*Proof plan.* The correctness proof is long. It shows that each round merges $p$-ordered files by the lattice-path argument of Section 5.2.1, and exercise 5.2.2-10 asks for the folding step of that argument. The proof is not repeated here. In its place the algorithm was run on all permutations of $N\le9$ and on all zero-one inputs of length $N\le18$, and sorted every one of them, and by the Lemma the second check is a check on all numbers for those $N$.
+
+*Example 1.* For $N=8$ the algorithm makes $19$ comparisons, and the formula $(9-3+4)\cdot2-1=19$ agrees.
+
+*Example 2.* For $N=2$ it makes $1$ comparison, and $(1-1+4)/2-1=1$.
+
+The counts $c(N)$ for $N=2,\ldots,16$ are $1,3,5,9,12,16,19,26,31,37,41,48,53,59,63$, and $c(32)=191$. The formula $(t^2-t+4)2^{t-2}-1$ gives $1,5,19,63,191$ for $t=1,\ldots,5$, as found. For comparison, the least possible number of comparisons for $N=8$ is $\lceil\lg8!\rceil=16$, and the method uses $19$.
+
+### Algorithms and programs
+
+**Algorithm C5.5.2.2.6 (bubble sort with a bound, TAOCP Section 5.2.2).** Input: records $R_1,\ldots,R_n$. Output: the records in order. The sort is stable, since it swaps only when $K_j>K_{j+1}$.
+
+Node: 5.2.2-alg-bubble · Lean: not yet stated
+
+*The idea.* Sweep from left to right and swap each pair out of order. Remember the place $t$ of the last swap, since everything behind it is final.
+
+*The steps.*
+
+```text
+bound <- n
+repeat:
+    t <- 0
+    for j <- 1 to bound - 1:
+        if K[j] > K[j + 1]:
+            swap R[j] and R[j + 1];  t <- j
+    bound <- t
+until t = 0
+```
+
+*A worked run.* Take $44,21,63,18,52,30,9$.
+
+| pass | file after the pass | comparisons | exchanges | new bound |
+|---|---|---|---|---|
+| 1 | 21 44 18 52 30 9 63 | 6 | 5 | 6 |
+| 2 | 21 18 44 30 9 52 63 | 5 | 3 | 5 |
+| 3 | 18 21 30 9 44 52 63 | 4 | 3 | 4 |
+| 4 | 18 21 9 30 44 52 63 | 3 | 1 | 3 |
+| 5 | 18 9 21 30 44 52 63 | 2 | 1 | 2 |
+| 6 | 9 18 21 30 44 52 63 | 1 | 1 | 1 |
+| 7 | 9 18 21 30 44 52 63 | 0 | 0 | 0 |
+
+The key $9$ has $b_9=6$, since all six other keys stand to the left of it and are larger, and this is the largest entry of the inversion table. So the number of passes is $1+6=7$, as the table shows. The total is $21$ comparisons and $14$ exchanges, which is the number of inversions.
+
+*Correctness.* Invariant: after $r$ passes the entries from position $bound+1$ to $n$ are the largest ones and in their final places, and no swap occurred at a place at or after $bound$ in the last pass. The pass makes no swap after $t$, so the file behind $t$ was already in order, and the entry at $t+1$ is larger than all before it. When a pass makes no swap, the whole prefix is ordered, and the loop ends with a sorted file.
+
+*Cost.* The Theorem gives $A=1+\max b_v$ passes, $B$ exchanges and the comparisons of the sum. In the worst case, a reversed file, there are $n$ passes, $\binom n2$ exchanges and $\binom n2$ comparisons. In the best case, a sorted file, there is $1$ pass and $n-1$ comparisons.
+
+**Algorithm C5.5.2.2.7 (merge exchange, TAOCP Section 5.2.2).** Input: records $R_0,\ldots,R_{N-1}$ (zero-based positions). Output: the records in order. The method is not stable.
+
+Node: 5.2.2-alg-merge-exchange · Lean: not yet stated
+
+*The idea.* Take $t=\lceil\lg N\rceil$. For $p=2^{t-1},\ldots,2,1$ run a round. A round compares positions $i$ and $i+d$ for a list of distances $d$ that starts at $p$ and then runs $2^{t-1}-p,\ 2^{t-2}-p,\ldots,p$, restricted to the positions $i$ with $i\ \mathrm{AND}\ p=r$, where $r$ is $0$ in the first phase and $p$ in the later ones.
+
+*The steps.*
+
+```text
+t <- ceiling(lg N);  p <- 2^(t-1)
+while p > 0:
+    q <- 2^(t-1);  r <- 0;  d <- p
+    loop:
+        for i <- 0 to N - d - 1:
+            if (i AND p) = r:  compare-exchange R[i], R[i + d]
+        if q = p: break
+        d <- q - p;  q <- q / 2;  r <- p
+    p <- p / 2
+```
+
+*A worked run.* Take $N=8$ and $44,21,63,18,52,30,9,71$. The table shows the phases with their pairs, and the file after the phase.
+
+| $p$ | $d$ | pairs | file after the phase |
+|---|---|---|---|
+| 4 | 4 | (0,4) (1,5) (2,6) (3,7) | 44 21 9 18 52 30 63 71 |
+| 2 | 2 | (0,2) (1,3) (4,6) (5,7) | 9 18 44 21 52 30 63 71 |
+| 2 | 2 | (2,4) (3,5) | 9 18 44 21 52 30 63 71 |
+| 1 | 1 | (0,1) (2,3) (4,5) (6,7) | 9 18 21 44 30 52 63 71 |
+| 1 | 3 | (1,4) (3,6) | 9 18 21 44 30 52 63 71 |
+| 1 | 1 | (1,2) (3,4) (5,6) | 9 18 21 30 44 52 63 71 |
+
+The run has $19$ comparisons ($4+4+2+4+2+3$), which is $c(8)$.
+
+*Correctness.* The Theorem states it, with the checks described in its proof plan. The structure of the invariant is that after the rounds for $p=2^{t-1},\ldots,p_0$ the file is $p_0$-ordered, so that after the round for $p=1$ it is sorted. This is verified in the run: after the first two rounds the file is $2$-ordered, with the chains $9,44,52,63$ and $18,21,30,71$ in the positions of even and odd index.
+
+*Cost.* $c(N)$ comparisons for every input, with $c(2^t)=(t^2-t+4)2^{t-2}-1$ for $t\le5$, and $O(N(\lg N)^2)$ in general. The number of exchanges depends on the input. By running all orders, the mean number of exchanges for $N=2,\ldots,8$ is $1/2,7/6,7/3,49/15,71/15,433/70,124/15$ and the largest is $1,2,5,6,10,13,19$.
+
+### The exercises
+
+The table lists the exercises 1 to 16 of Section 5.2.2. The ratings and markers come from the map. The exercises 1 and 2 bear on exchange sorts in general, 3 to 9 on bubble sort, and 10 to 16 on merge exchange.
+
+| Exercise | Rating | Markers | Topic | Lean | Solution |
+|---|---|---|---|---|---|
+| 5.2.2-1 | 20 | M | the effect of exchanging an inverted pair on the number of inversions | not yet stated | X3, Exercise 5.2.2-1 |
+| 5.2.2-2 | 25 | ▶ M | the least number of exchanges that sorts a permutation | not yet stated | X3, Exercise 5.2.2-2 |
+| 5.2.2-3 | 10 |  | stability of bubble sort | not yet stated | X3, Exercise 5.2.2-3 |
+| 5.2.2-4 | 23 | M | the probability that the last bound is $1$ in bubble sort | not yet stated | X3, Exercise 5.2.2-4 |
+| 5.2.2-5 | 25 | M | the value of BOUND after $r$ passes from the inversion table | not yet stated | X3, Exercise 5.2.2-5 |
+| 5.2.2-6 | 22 | M | the number of passes from the inverse permutation | not yet stated | X3, Exercise 5.2.2-6 |
+| 5.2.2-7 | 28 | M | the standard deviation of the number of passes | not yet stated | X3, Exercise 5.2.2-7 |
+| 5.2.2-8 | 24 | M | the asymptotic mean number of passes | not yet stated | X3, Exercise 5.2.2-8 |
+| 5.2.2-9 | 48 | M | passes and comparisons of the cocktail shaker sort | not yet stated | X3, Exercise 5.2.2-9 |
+| 5.2.2-10 | 26 | M | the lattice path of a $2$-ordered permutation and the folding of comparisons | not yet stated | X3, Exercise 5.2.2-10 |
+| 5.2.2-11 | 25 | ▶ M | the permutation of $16$ elements with the most exchanges in merge exchange | not yet stated | X3, Exercise 5.2.2-11 |
+| 5.2.2-12 | 24 |  | a program for merge exchange with bitwise operations | not yet stated | X3, Exercise 5.2.2-12 |
+| 5.2.2-13 | 10 |  | stability of merge exchange | not yet stated | X3, Exercise 5.2.2-13 |
+| 5.2.2-14 | 21 | M | the number of comparisons of merge exchange for $N=2^t$ | not yet stated | X3, Exercise 5.2.2-14 |
+| 5.2.2-15 | 38 | M | the number of comparisons of merge exchange for general $N$ | not yet stated | X3, Exercise 5.2.2-15 |
+| 5.2.2-16 | 42 | HM | the mean number of exchanges of merge exchange | not yet stated | X3, Exercise 5.2.2-16 |
+
+### Lean
+
+None of the items of this section is stated in Lean yet.
+
+### Notes and history
+
+Bubble sort is old and has many names. Its analysis by the inversion table is the reason for Section 5.1.1. The merge exchange is due to Batcher (1964), who built it as a network of compare-exchanges. The same pattern is the base of the sorting networks of Section 5.3.4. The zero-one principle is used for such networks.
