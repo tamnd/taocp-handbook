@@ -7,13 +7,15 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Well ordering
 
 ### Statement
 
-**Definition P1.5.12 (least element).** Let $S$ be a set of integers. An element $m \in S$ is a *least element* of $S$ if $m \le s$ for every $s \in S$. A least element is unique: if $m$ and $m'$ are both least, then $m \le m'$ and $m' \le m$.
+**Definition P1.5.12 (least element).** Let $S$ be a set of integers. An element $m \in S$ is a *least element* of $S$ if $m \le s$ for every $s \in S$. A least element is unique: if $m$ and $m'$ are both least, then $m \le m'$ and $m' \le m$, so $m = m'$.
+
+For example, the set $\{9, 4, 7\}$ has the least element $4$, and the set of the primes greater than $20$ has the least element $23$, since $21$ and $22$ are not prime. The set $\{-1, -2, -3, \dots\}$ of the negative integers has no least element, since $-k - 1 < -k$. The set $\{1/n : n \ge 1\}$ has no least element either, since $1/(n + 1) < 1/n$, although it has the lower bound $0$.
 
 **Axiom or theorem (the well-ordering principle).** Every nonempty set of natural numbers has a least element.
 
@@ -31,7 +33,7 @@ The principle fails for other sets. The set of integers has no least element, an
 
 **Theorem P1.5.16 (the division theorem).** Let $a$ and $b$ be integers with $b > 0$. There are unique integers $q$ and $r$ with $a = qb + r$ and $0 \le r < b$.
 
-Lean: `Int.ediv_add_emod : b * (a / b) + a % b = a`, with `Int.emod_nonneg` and `Int.emod_lt_of_pos` for the bounds on the remainder (Lean core).
+Lean: `Int.mul_ediv_add_emod : b * (a / b) + a % b = a`, with `Int.emod_nonneg` and `Int.emod_lt_of_pos` for the bounds on the remainder (Lean core).
 
 *Proof of existence.* The set $S = \{a - qb : q \in \mathbb Z, a - qb \ge 0\}$ is nonempty: for $q = -|a|$ the number $a + |a| b \ge a + |a| \ge 0$. By well ordering $S$ has a least element $r = a - qb \ge 0$. If $r \ge b$, then $r - b = a - (q + 1)b$ is in $S$ and smaller than $r$, a contradiction. So $0 \le r < b$.
 
@@ -72,7 +74,7 @@ The proof gives also a bound: the number of steps is at most $n$, since each ste
 
 ### Lean
 
-`Nat.find` gives the least element of a set given by a decidable property with a proof of nonemptiness: `Nat.find h` with `h : ∃ n, P n`, `Nat.find_spec h : P (Nat.find h)` and `Nat.find_min h : m < Nat.find h → ¬ P m`. This is the method of the least counterexample as a program. The division theorem is in the core as `Int.ediv_add_emod`, and the statements `Nat.mod_lt` and `Nat.div_add_mod` do the same for the natural numbers.
+`Nat.find` gives the least element of a set given by a decidable property with a proof of nonemptiness: `Nat.find h` with `h : ∃ n, P n`, `Nat.find_spec h : P (Nat.find h)` and `Nat.find_min h : m < Nat.find h → ¬ P m`. This is the method of the least counterexample as a program. The division theorem is in the core as `Int.mul_ediv_add_emod`, and the statements `Nat.mod_lt` and `Nat.div_add_mod` do the same for the natural numbers.
 
 ### Notes and history
 

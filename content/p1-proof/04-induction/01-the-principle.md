@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The principle of induction
 
@@ -35,9 +35,9 @@ Lean: `Finset.sum_range_succ` is the lemma that peels the last term of a sum ove
 
 **Example P1.4.5 (the geometric sum).** Claim: for $n \ge 0$ and $r \ne 1$, $1 + r + r^2 + \cdots + r^n = (r^{n+1} - 1)/(r - 1)$. Base: $n = 0$ gives $1 = (r - 1)/(r - 1)$. Step: the sum up to $k + 1$ is $(r^{k+1} - 1)/(r - 1) + r^{k+1} = (r^{k+1} - 1 + r^{k+2} - r^{k+1})/(r - 1) = (r^{k+2} - 1)/(r - 1)$. For $r = 2$ and $n = 9$ the sum is $1023 = 2^{10} - 1$.
 
-**Example P1.4.6 (a divisibility).** Claim: for $n \ge 1$, $3 \mid 4^n - 1$. Base: $4 - 1 = 3$. Step: if $4^k - 1 = 3m$, then $4^{k+1} - 1 = 4 \cdot 4^k - 1 = 4(3m + 1) - 1 = 12m + 3 = 3(4m + 1)$.
+**Example P1.4.6 (a divisibility).** Claim: for $n \ge 0$, $5 \mid 2^{2n+1} + 3^{2n+1}$. Base: $2 + 3 = 5$. Step: if $2^{2k+1} + 3^{2k+1} = 5m$, then $2^{2k+3} + 3^{2k+3} = 4 \cdot 2^{2k+1} + 9 \cdot 3^{2k+1} = 4(2^{2k+1} + 3^{2k+1}) + 5 \cdot 3^{2k+1} = 5(4m + 3^{2k+1})$. For $n = 1$ the number is $8 + 27 = 35 = 5 \cdot 7$.
 
-**Example P1.4.7 (an inequality with a base other than $0$).** Claim: for $n \ge 5$, $2^n > n^2$. Base: $32 > 25$. Step: assume $2^k > k^2$ with $k \ge 5$. Then $2^{k+1} > 2k^2$, and $2k^2 \ge (k + 1)^2$ since $k^2 \ge 2k + 1$ for $k \ge 3$. So $2^{k+1} > (k + 1)^2$. The claim is false for $n = 2, 3, 4$ (where $4 = 4$, $8 < 9$, $16 = 16$), so the base cannot be moved down to $2$, and the inequality is true again for $n = 1$ and $n = 0$.
+**Example P1.4.7 (an inequality with a base other than $0$).** Claim: for $n \ge 4$, $3^n > n^3$. Base: $81 > 64$. Step: assume $3^k > k^3$ with $k \ge 4$. Then $3^{k+1} > 3k^3$. Also $(k + 1)^3 = k^3 + 3k^2 + 3k + 1$, and $3k^2 + 3k + 1 \le 2k^3$ for $k \ge 4$, since $2k^3 \ge 8k^2 = 3k^2 + 5k^2$ and $5k^2 \ge 3k + 1$. So $3k^3 \ge (k + 1)^3$ and $3^{k+1} > (k + 1)^3$. The claim is true for $n = 0, 1, 2$ ($1 > 0$, $3 > 1$, $9 > 8$) and false for $n = 3$, where $27 = 27$. So the base cannot be moved below $4$, although the claim holds for every $n$ except $3$.
 
 **Example P1.4.8 (Bernoulli's inequality).** Claim: for a real $x \ge -1$ and $n \ge 0$, $(1 + x)^n \ge 1 + nx$. Base: $1 \ge 1$. Step: $(1 + x)^{k+1} = (1 + x)(1 + x)^k \ge (1 + x)(1 + kx) = 1 + (k + 1)x + kx^2 \ge 1 + (k + 1)x$. The first inequality multiplies the hypothesis by $1 + x \ge 0$.
 
@@ -53,7 +53,7 @@ The step of an induction is an implication, and the proof of an implication assu
 
 **Example P1.4.9 (sum of cubes).** Claim: $1^3 + 2^3 + \cdots + n^3 = (n(n + 1)/2)^2$ for $n \ge 1$. Base: $1 = 1$. Step: the sum up to $k + 1$ is $(k(k + 1)/2)^2 + (k + 1)^3 = (k + 1)^2 (k^2/4 + k + 1) = (k + 1)^2 (k + 2)^2 / 4$. The sum of the first $n$ cubes is the square of the sum of the first $n$ numbers. For $n = 3$: $1 + 8 + 27 = 36 = 6^2$.
 
-**Example P1.4.10 (a divisibility by cases of the step).** Claim: for $n \ge 1$, $n^3 + 2n$ is divisible by $3$. Base: $3$. Step: $(k + 1)^3 + 2(k + 1) = k^3 + 2k + 3k^2 + 3k + 3$, which is the sum of the number $k^3 + 2k$ and the multiple $3(k^2 + k + 1)$ of $3$. A check of $n = 1, \dots, 29$ by a computer finds no failure.
+**Example P1.4.10 (a divisibility by cases of the step).** Claim: for $n \ge 1$, $n^3 + 2n$ is divisible by $3$. Base: $3$. Step: $(k + 1)^3 + 2(k + 1) = k^3 + 2k + 3k^2 + 3k + 3$, which is the sum of the number $k^3 + 2k$ and the multiple $3(k^2 + k + 1)$ of $3$. For $n = 4$ the number is $72 = 3 \cdot 24$.
 
 **Example P1.4.11 (a recurrence).** Let $a_0 = 0$ and $a_{n+1} = 2a_n + 1$. Then $a_n = 2^n - 1$. Base: $a_0 = 0 = 2^0 - 1$. Step: $a_{k+1} = 2(2^k - 1) + 1 = 2^{k+1} - 1$. The sequence begins $0, 1, 3, 7, 15, 31$.
 
@@ -65,7 +65,7 @@ An induction proof can fail in four places, and each gives a false proof of a fa
 
 *A step that fails at the first value.* The claim "all horses have the same color" of Chapter 3 has a step that fails from $n = 1$ to $n = 2$. The step must hold for every $k \ge a$, including the smallest.
 
-*A hypothesis that is used for the wrong $k$.* The step may use $P(k)$ and not $P(k + 1)$. A proof of $P(k + 1)$ that uses $P(k + 1)$ is a circle.
+*A hypothesis that is used for the wrong $k$.* The step may use $P(k)$, but it may not use $P(k + 1)$. A proof of $P(k + 1)$ that uses $P(k + 1)$ is a circle.
 
 *A claim with an unbound variable.* In "$n^2 + n$ is even for $n \ge 0$", the statement $P(n)$ is about one $n$. A claim with two variables, such as "$m + n = n + m$ for all $m$ and $n$", needs a decision: the induction runs over one of them, and the other is held fixed.
 

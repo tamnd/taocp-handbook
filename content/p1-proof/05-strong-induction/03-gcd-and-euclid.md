@@ -7,13 +7,13 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The greatest common divisor and Euclid's algorithm
 
 ### Statement
 
-**Definition P1.5.21 (common divisors).** For an integer $m \ne 0$ let $D(m)$ be the set of positive divisors of $m$. A *common divisor* of $m$ and $n$ is an element of $D(m) \cap D(n)$. If $m$ and $n$ are not both $0$, the set is finite, and its greatest element is the *greatest common divisor* $\gcd(m, n)$. By convention $\gcd(0, 0) = 0$, and every positive integer divides $0$.
+**Definition P1.5.21 (common divisors).** For an integer $m$ let $D(m)$ be the set of positive divisors of $m$. The set $D(0)$ holds every positive integer, since every positive integer divides $0$. A *common divisor* of $m$ and $n$ is an element of $D(m) \cap D(n)$. If $m$ and $n$ are not both $0$, the set is finite, and its greatest element is the *greatest common divisor* $\gcd(m, n)$. By convention $\gcd(0, 0) = 0$.
 
 Lean: `Nat.gcd` and `Int.gcd`, with `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right` and `Nat.dvd_gcd` (Lean core and Mathlib).
 
@@ -25,11 +25,15 @@ Lean: `Nat.gcd` and `Int.gcd`, with `Nat.gcd_dvd_left`, `Nat.gcd_dvd_right` and 
 
 Lean: `Nat.gcd_rec : Nat.gcd m n = Nat.gcd (n % m) m` (Lean core), which is the lemma in the form that the algorithm uses.
 
-**Theorem P1.5.24 (Algorithm 1.1E).** Let $m$ and $n$ be positive integers. Euclid's algorithm is:
+**Theorem P1.5.24 (Algorithm 1.1E).** Let $m$ and $n$ be positive integers. Euclid's algorithm, in the pseudocode of the handbook, is:
 
-- E1. Divide $m$ by $n$ and let $r$ be the remainder.
-- E2. If $r = 0$, the algorithm ends and $n$ is the answer.
-- E3. Set $m \gets n$ and $n \gets r$, and go back to E1.
+```text
+Euclid(m, n):                  -- m >= 1, n >= 1
+  loop
+    r := m mod n
+    if r = 0: return n
+    (m, n) := (n, r)
+```
 
 It ends, and the answer is $\gcd(m, n)$.
 
@@ -73,7 +77,7 @@ The answer is $17 = 2 \cdot 544 - 9 \cdot 119$. Check: $1088 - 1071 = 17$.
 
 ### Examples
 
-**Example P1.5.31 (the worst case).** For consecutive Fibonacci numbers, Euclid's algorithm is slowest: $\gcd(F_{k+1}, F_k)$ takes $k - 1$ divisions for $k \ge 2$, since $F_{k+1} = 1 \cdot F_k + F_{k-1}$ with $F_{k-1} < F_k$ gives the quotient $1$ each time. For $\gcd(89, 55)$ the sequence is $89, 55, 34, 21, 13, 8, 5, 3, 2, 1$, which is $9$ divisions ($k = 10$). The theorem of Lame of 1844 says that if the algorithm on $m > n \ge 1$ takes $k$ divisions, then $n \ge F_{k+1}$ and $m \ge F_{k+2}$, so $k$ is about $\log_\varphi n$.
+**Example P1.5.31 (the worst case).** For consecutive Fibonacci numbers, Euclid's algorithm is slowest: $\gcd(F_{k+1}, F_k)$ takes $k - 1$ divisions for $k \ge 2$, since $F_{k+1} = 1 \cdot F_k + F_{k-1}$ with $F_{k-1} < F_k$ for $k \ge 3$ gives the quotient $1$ at each division except the last one, $F_3 = 2 \cdot F_2$. For $\gcd(89, 55)$ the sequence is $89, 55, 34, 21, 13, 8, 5, 3, 2, 1$, which is $9$ divisions ($k = 10$). The theorem of Lame of 1844 says that if the algorithm on $m > n \ge 1$ takes $k$ divisions, then $n \ge F_{k+1}$ and $m \ge F_{k+2}$, so $k$ is at most about $\log_\varphi n$.
 
 **Example P1.5.32 (coprime pairs).** The number of pairs $(m, n)$ with $1 \le m, n \le 100$ and $\gcd(m, n) = 1$ is $6087$ by a computer count, a little over $60$ percent of the $10000$ pairs.
 
@@ -98,4 +102,4 @@ The answer is $17 = 2 \cdot 544 - 9 \cdot 119$. Check: $1088 - 1071 = 17$.
 
 ### Notes and history
 
-Euclid's algorithm is in Book VII of the *Elements*, written about 300 BC, and it is the oldest algorithm that is still in use in nearly its original form. TAOCP uses it as the first algorithm in Section 1.1, and in Section 1.2.1 it proves the extended form correct by the method of assertions at the arrows, which Chapter 8 teaches. The identity of Bezout is named after Bezout (1779), who proved it for polynomials; Bachet had it for integers in 1624. The theorem of Lame is the first analysis of the running time of an algorithm.
+Euclid's algorithm is in Book VII of the *Elements*, written about 300 BC, and programs today still compute the greatest common divisor by the same plan of repeated division. TAOCP uses it as the first algorithm in Section 1.1, and in Section 1.2.1 it proves the extended form correct by the method of assertions at the arrows, which Chapter 8 teaches. The identity of Bezout is named after Bezout (1779), who proved it for polynomials; Bachet had it for integers in 1624. The theorem of Lame is the first analysis of the running time of an algorithm.

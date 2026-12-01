@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Recursive algorithms
 
@@ -29,7 +29,7 @@ For $n = 1000 = 1111101000_2$ the count is $9 + 6 = 15$, against $999$ for the p
 
 **Theorem P1.6.30 (Hanoi).** $\mathrm{H}(n, a, b, c)$ moves the $n$ top disks of $a$ to $b$ by $2^n - 1$ legal moves, and no solution has fewer moves.
 
-*Proof.* The number of moves is $H(0) = 0$ and $H(n) = 2H(n - 1) + 1$, so $H(n) = 2^n - 1$ by induction ($H(k + 1) = 2(2^k - 1) + 1 = 2^{k+1} - 1$). Correctness by induction on $n$: for the $n$ top disks, the first call moves the $n - 1$ smaller ones to $c$ (legal, since they are above the largest, which lies still on $a$ and which does not obstruct); the move of the largest disk is legal because $b$ has no smaller disk on top; the second call moves the $n - 1$ disks from $c$ onto the largest on $b$, and no disk is bigger than a disk that it is put on. For minimality, let $m(n)$ be the least number of moves of any solution. The largest disk must move at least once. Just before its first move, the $n - 1$ other disks are all on the third peg, so at least $m(n - 1)$ moves have been made before it (the smaller disks move as in a game with $n - 1$ disks). After its last move they are all on the third peg again, and at least $m(n - 1)$ more moves are needed to put them on it. So $m(n) \ge 2m(n - 1) + 1$, and $m(n) \ge 2^n - 1$ by induction. $\square$
+*Proof.* The number of moves is $H(0) = 0$ and $H(n) = 2H(n - 1) + 1$, so $H(n) = 2^n - 1$ by induction ($H(k + 1) = 2(2^k - 1) + 1 = 2^{k+1} - 1$). Correctness by induction on $n$: for the $n$ top disks, the first call moves the $n - 1$ smaller ones to $c$ (legal, since they are above the largest, which lies still on $a$ and which does not obstruct); the move of the largest disk is legal because $b$ has no smaller disk on top; the second call moves the $n - 1$ disks from $c$ onto the largest on $b$, and no disk is bigger than a disk that it is put on. For minimality, let $m(n)$ be the least number of moves of any solution. The largest disk must move at least once. Just before its first move, the $n - 1$ other disks are all on the third peg, so at least $m(n - 1)$ moves have been made before it (the smaller disks move as in a game with $n - 1$ disks). After its last move the largest disk is on the second peg and does not move again. At that time the other $n - 1$ disks are all on the peg that is neither the source nor the target of that move, and at least $m(n - 1)$ more moves are needed to put them on the second peg. So $m(n) \ge 2m(n - 1) + 1$, and $m(n) \ge 2^n - 1$ by induction. $\square$
 
 **Example P1.6.31.** For $\mathrm{H}(3, a, b, c)$ the moves, written as (from, to), are $(a, b), (a, c), (b, c), (a, b), (c, a), (c, b), (a, b)$, and $7 = 2^3 - 1$. For $n = 10$ the number is $1023$, and for $n = 64$ it is $18446744073709551615$.
 
