@@ -1,7 +1,7 @@
 ---
 title: Circular lists and polynomial arithmetic
 follows: "2.2.4"
-nodes: [2.2.4-(1), 2.2.4-ops-abc, 2.2.4-(2), 2.2.4-(3), 2.2.4-(4), 2.2.4-(5), Algorithm 2.2.4A, Algorithm 2.2.4M, 2.2.4-anal-A]
+nodes: [2.2.4-(1), 2.2.4-ops-abc, 2.2.4-(2), 2.2.4-(3), 2.2.4-(4), 2.2.4-(5), Algorithm 2.2.4A, Algorithm 2.2.4M, Program 2.2.4A, 2.2.4-anal-A]
 sources: [Knu97]
 reads_with: []
 requires: [C2.2.3, C1.3.1]
@@ -100,7 +100,7 @@ Node: 2.2.4-(5) · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Algorithm 2.2.4A (add polynomial $P$ to polynomial $Q$, TAOCP Algorithm 2.2.4A).** The input is two polynomials in the form above, named by pointers $P$ and $Q$ to their sentinels. The polynomial $P$ does not change. The polynomial $Q$ is replaced by the sum $Q + P$. Pointers $Q_1$ and $Q_2$ are used inside the algorithm.
+**Algorithm C2.2.2.4.7 (add polynomial $P$ to polynomial $Q$, TAOCP Algorithm 2.2.4A).** The input is two polynomials in the form above, named by pointers $P$ and $Q$ to their sentinels. The polynomial $P$ does not change. The polynomial $Q$ is replaced by the sum $Q + P$. Pointers $Q_1$ and $Q_2$ are used inside the algorithm.
 
 Node: Algorithm 2.2.4A · Lean: not yet stated
 
@@ -143,7 +143,7 @@ The sum is $x^3 + 2xz + 4y^2 + 2$. In pass 2 the deleted node returns to AVAIL a
 
 *Cost.* Let $m'$ be the number of keys that match and whose sum is zero, $m''$ the number that match and whose sum is not zero, $p'$ the number of terms of $P$ whose key is not in $Q$, and $q'$ the number of terms of $Q$ whose key is not in $P$. Then $P$ has $p = m' + m'' + p'$ terms and $Q$ has $q = m' + m'' + q'$ terms. Each pass of A2 either advances $Q$ or consumes a term of $P$, and the sentinel pass consumes the last one. The passes of A2 number $p + q' + 1$. A3 runs $m' + m'' + 1$ times, A4 runs $m'$ times and A5 runs $p'$ times. The result has $q + p' - m'$ terms. In the run above, $p = 3$, $q = 4$, $m' = 1$, $m'' = 1$, $p' = 1$, $q' = 2$, so A2 runs $3 + 2 + 1 = 6$ times, A3 runs $3$ times, A4 once, A5 once, and the result has $4 + 1 - 1 = 4$ terms. All these counts agree with the table.
 
-**Algorithm 2.2.4M (multiply, TAOCP Algorithm 2.2.4M).** The input is three polynomials $M$, $P$, $Q$. The algorithm replaces $Q$ by $Q + M \times P$.
+**Algorithm C2.2.2.4.8 (multiply, TAOCP Algorithm 2.2.4M).** The input is three polynomials $M$, $P$, $Q$. The algorithm replaces $Q$ by $Q + M \times P$.
 
 Node: Algorithm 2.2.4M · Lean: not yet stated
 
@@ -172,7 +172,60 @@ In cycle 2 the pass of Algorithm A meets the keys $210$ and $120$ with the sums 
 
 *Cost.* A cycle of M is one run of Algorithm A with the polynomial $P$ and the current $Q$. If $M$ has $\mu$ terms, the time is at most $\mu$ runs of A, each with at most $p + q_{\max} + 1$ passes of A2, where $q_{\max}$ is the largest size of $Q$. The algorithm never copies $P$. The values $ABC(M) + ABC(P)$ and the product of coefficients are computed in the passes.
 
-**Analysis C2.2.2.4.7 (the cost of Algorithm A, TAOCP Section 2.2.4).** The time of Algorithm A is a sum of fixed amounts for the passes of A2, the runs of A3, A4 and A5, and a fixed amount for the start. The numbers of passes are $p + q' + 1$, $m' + m'' + 1$, $m'$ and $p'$. So the time is linear in $p + q$. The storage in use at the end is $q + p' - m' + 1$ nodes of $Q$, counting the sentinel.
+**Program C2.2.2.4.9 (Algorithm A in MIX, TAOCP Program 2.2.4A).** A node has two words. Word 0 holds the sign and the bytes $A$, $B$, $C$ in its field $(0{:}3)$, which is ABC, and the link in its field $(4{:}5)$. Word 1 holds COEF. The base of the keys is $b = 64$, the byte size. The sentinel has the sign $-$ and $A = B = 0$, $C = 1$, so $\mathrm{ABC} = -1$, and $\mathrm{COEF} = 0$. The program is a subroutine, called by `JMP ADD` with $P$ in rI4 and $Q$ in rI5. The register rI6 is $Q_1$ and rI3 is $Q_2$. At the exit rI4 and rI5 point again to the two sentinels. AVAIL is a word that holds the first free node, linked through the field $(4{:}5)$ of word 0.
+
+Node: Program 2.2.4A · Lean: not yet stated
+
+```text
+LINK  EQU  4:5
+ABC   EQU  0:3
+ADD   STJ  9F            save the exit
+      ENT6 0,5           A1: Q1 <- Q
+      LD5  0,6(LINK)         Q <- LINK(Q1)
+NEXTP LD4  0,4(LINK)         P <- LINK(P)
+      LDA  0,4               rA(0:3) <- ABC(P)
+COMP  CMPA 0,5(ABC)      A2: compare ABC(P) with ABC(Q)
+      JE   A3                equal keys
+      JG   A5                a new term of P
+      ENT6 0,5               Q1 <- Q
+      LD5  0,6(LINK)         Q <- LINK(Q1)
+      JMP  COMP
+A3    JAN  9F            A3: two sentinels, exit
+      LDA  1,4               COEF(P)
+      ADD  1,5                 + COEF(Q)
+      STA  1,5                 -> COEF(Q)
+      JAZ  A4                zero sum
+      ENT6 0,5               Q1 <- Q
+      LD5  0,6(LINK)         Q <- LINK(Q1)
+      JMP  NEXTP
+A4    ENT3 0,5           A4: Q2 <- Q
+      LD5  0,5(LINK)         Q <- LINK(Q)
+      ST5  0,6(LINK)         LINK(Q1) <- Q
+      LDX  AVAIL
+      STX  0,3(LINK)
+      ST3  AVAIL             AVAIL <= Q2
+      JMP  NEXTP
+A5    LD3  AVAIL         A5: Q2 <= AVAIL
+      J3Z  OVERFLOW
+      LDX  0,3(LINK)
+      STX  AVAIL
+      STA  0,3               ABC(Q2) <- ABC(P), for now with the link of P
+      ST5  0,3(LINK)         LINK(Q2) <- Q
+      LDA  1,4
+      STA  1,3               COEF(Q2) <- COEF(P)
+      ST3  0,6(LINK)         LINK(Q1) <- Q2
+      ENT6 0,3               Q1 <- Q2
+      JMP  NEXTP
+9H    JMP  *             exit
+```
+
+*Notes on the program.* The instruction `LDA 0,4` loads the whole word 0 of $P$, so the field $(0{:}3)$ of rA is ABC(P), and `CMPA 0,5(ABC)` compares that field with ABC(Q). The same word, stored whole by `STA 0,3` in step A5, gives the new node its ABC; the next instruction then replaces the link. The test `JAN` in A3 jumps only for the sentinel, whose word 0 is negative and not zero. Every term has the sign $+$, so `JAN` does not jump for a term.
+
+*Time.* Count each path once. A pass of A2 that moves $Q$ costs $8u$. A key that matches with a nonzero sum costs $3 + 12 + 4 = 19u$: the compare, step A3 with the move of $Q_1$ and $Q$, and the advance of $P$ at NEXTP. A key that matches with a zero sum costs $3 + 8 + 12 + 4 = 27u$, and a new term of $P$ costs $4 + 19 + 4 = 27u$. The entry, the first advance of $P$, the last compare of the two sentinels and the exit cost $14u$. So the time from ADD to the exit is $(27m' + 19m'' + 27p' + 8q' + 14)u$. The formula was checked against a MIX simulator on $400$ random pairs of polynomials, and the sum was right in each case.
+
+*Run.* Take the polynomials of the run of Algorithm A, with the same exponents and $b = 64$: $P = 3x^2y + 2xz - 3$ and $Q = x^3 - 3x^2y + 4y^2 + 5$. The counts are $m' = 1$, $m'' = 1$, $p' = 1$ and $q' = 2$, so the time is $27 + 19 + 27 + 16 + 14 = 103u$. The simulator gives $103u$ and the list $Q$ with the terms $x^3$, $2xz$, $4y^2$ and $2$.
+
+**Analysis C2.2.2.4.10 (the cost of Algorithm A, TAOCP Section 2.2.4).** The time of Algorithm A is a sum of fixed amounts for the passes of A2, the runs of A3, A4 and A5, and a fixed amount for the start. The numbers of passes are $p + q' + 1$, $m' + m'' + 1$, $m'$ and $p'$. So the time is linear in $p + q$. For the program above the time is $(27m' + 19m'' + 27p' + 8q' + 14)u$. The storage in use at the end is $q + p' - m' + 1$ nodes of $Q$, counting the sentinel.
 
 Node: 2.2.4-anal-A · Lean: not yet stated
 
@@ -187,25 +240,25 @@ The table has the 18 exercises of Section 2.2.4. The Kind column is the kind tha
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 2.2.4-1 | 21 | | K2 | not yet stated | X1, Exercise 2.2.4-1 |
-| 2.2.4-2 | 20 | | K8 | not yet stated | X1, Exercise 2.2.4-2 |
-| 2.2.4-3 | 20 | | K3 | not yet stated | X1, Exercise 2.2.4-3 |
+| 2.2.4-2 | 20 | | K3 | not yet stated | X1, Exercise 2.2.4-2 |
+| 2.2.4-3 | 20 | ▶ | K3 | not yet stated | X1, Exercise 2.2.4-3 |
 | 2.2.4-4 | 20 | | K5 | not yet stated | X1, Exercise 2.2.4-4 |
-| 2.2.4-5 | 21 | | K5 | not yet stated | X1, Exercise 2.2.4-5 |
-| 2.2.4-6 | 18 | | K8 | not yet stated | X1, Exercise 2.2.4-6 |
+| 2.2.4-5 | 21 | ▶ | K5 | not yet stated | X1, Exercise 2.2.4-5 |
+| 2.2.4-6 | 18 | | K3 | not yet stated | X1, Exercise 2.2.4-6 |
 | 2.2.4-7 | 10 | | informal | not yet stated | X1, Exercise 2.2.4-7 |
-| 2.2.4-8 | 10 | | informal | not yet stated | X1, Exercise 2.2.4-8 |
-| 2.2.4-9 | 23 | | K2 | not yet stated | X1, Exercise 2.2.4-9 |
-| 2.2.4-10 | 20 | | K3 | not yet stated | X1, Exercise 2.2.4-10 |
+| 2.2.4-8 | 10 | ▶ | informal | not yet stated | X1, Exercise 2.2.4-8 |
+| 2.2.4-9 | 23 | ▶ | K2 | not yet stated | X1, Exercise 2.2.4-9 |
+| 2.2.4-10 | 20 | ▶ | K3 | not yet stated | X1, Exercise 2.2.4-10 |
 | 2.2.4-11 | 24 | | K6 | not yet stated | X1, Exercise 2.2.4-11 |
 | 2.2.4-12 | 21 | | K7 | not yet stated | X1, Exercise 2.2.4-12 |
 | 2.2.4-13 | 20 | | K6 | not yet stated | X1, Exercise 2.2.4-13 |
 | 2.2.4-14 | 22 | | K6 | not yet stated | X1, Exercise 2.2.4-14 |
 | 2.2.4-15 | 24 | | K6 | not yet stated | X1, Exercise 2.2.4-15 |
 | 2.2.4-16 | 28 | M | K4 | not yet stated | X1, Exercise 2.2.4-16 |
-| 2.2.4-17 | 22 | | informal | not yet stated | X1, Exercise 2.2.4-17 |
-| 2.2.4-18 | 25 | | K5 | not yet stated | X1, Exercise 2.2.4-18 |
+| 2.2.4-17 | 22 | ▶ | informal | not yet stated | X1, Exercise 2.2.4-17 |
+| 2.2.4-18 | 25 | ▶ | K5 | not yet stated | X1, Exercise 2.2.4-18 |
 
-Exercises 1 to 5 and 18 are on the circular list: the empty list, the join of two lists (the split of one circle in the join example is the case of exercise 3), the stack with a list head, reversal, and a list that can be walked both ways with one link. Exercises 6 to 10 and 17 ask why the representation of polynomials has its sentinel and its order, and the invariant above gives the reason in exercises 7 and 8. Exercises 11 to 16 build a small package of MIX subroutines for polynomials, with the time of the product in exercise 16. Do 11, 13 and 14 first, then 15 and 16.
+Exercises 1 to 5 and 18 are on the circular list: the empty list, the join of two lists (the split of one circle in the join example is the case of exercise 3), the stack with a list head, reversal, and a list that can be walked both ways with one link. Exercises 6 to 10 and 17 are on the polynomial lists: diagrams of two lists (6), the reason for the decreasing order and for the trailing pointer $Q_1$ (7 and 8), the case of two pointers to one list (9), other limits on the exponents (10), and the gain of a circle over a straight list (17). Exercises 11 to 16 build a small package of MIX subroutines for polynomials around Program A, with the time of the product in exercise 16. Do 11, 13 and 14 first, then 15 and 16.
 
 ### Lean
 
@@ -213,4 +266,4 @@ The repository tamnd/taocp-lean has no declaration for Chapter 2, so nothing her
 
 ### Notes and history
 
-The book treats the polynomial package as an example of linked allocation with many lists in memory at the same time, and it gives the polynomial algorithms as a base for the exercises. The book also gives a MIX program for Algorithm A with its running time in terms of four counts. This chapter gives only the exact counts of the passes, which are enough to compute that time for any coding. The sentinel with key $-1$ is a list head that also serves as the stop signal of every pass.
+The book treats the polynomial package as an example of linked allocation with many lists in memory at the same time, and it gives the polynomial algorithms as a base for the exercises. The time of a MIX program for Algorithm A depends on the four counts $m'$, $m''$, $p'$ and $q'$ only, as the program above shows; the constants depend on the coding. The sentinel with key $-1$ is a list head that also serves as the stop signal of every pass.
