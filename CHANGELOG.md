@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- C4: Section 4.3.2 (Modular arithmetic), with the residue representation, the Chinese remainder theorem, moduli of the form 2^e-1 with end-around carry, the greedy choice of moduli, the conversion to mixed-radix digits, comparison, and the theorem of Szabó, with the 14 exercises of the section.
 - X2: solutions of the exercises 1 to 20 of Section 4.6.2.
 - C4: Section 4.3.1 (The classical algorithms), with the n-place integers, addition and subtraction with carry and borrow, multiplication, long division with the two theorems on the trial quotient, the scaling lemma, four MIX programs with exact costs, the mean number of carries, signed and mixed-radix numbers, and the table of the 43 exercises.
 - C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
