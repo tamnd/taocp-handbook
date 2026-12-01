@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- C5: the chapter on Section 5.1.3 (runs): the Eulerian numbers, the identity of Li Shan-Lan, the formula of Euler, the generating function, the mean length of the k-th run with its asymptotic series, the runs of a multiset and the symmetry of MacMahon, two algorithms, exact tables and the 29 exercises listed.
 - C6 Searching: Section 6.2.2 second part (the optimum binary search tree: weights, the cost recurrence, the dynamic program with the monotone roots, a worked table for five keys).
 - C6 Searching: Section 6.2.2 first part (the binary search tree, search and insertion, tree sort, the mean cost of a random tree with a table for N up to 30, deletion and the theorem of Hibbard), with the 49 exercises listed.
 - C5: the chapter on Section 5.1.2 (permutations of a multiset): the intercalation product and its laws, the lemma on left factors, the canonical factorization into cycles, the correspondence of columns and adjacent pairs, unique factorization into primes, three algorithms (the product, the canonical cycles, the inverse correspondence), exact tables and the size of the multinomial coefficient, with the 24 exercises listed.
