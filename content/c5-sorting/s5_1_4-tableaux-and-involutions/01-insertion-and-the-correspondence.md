@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Tableaux, insertion and the correspondence
@@ -80,7 +80,7 @@ procedure Insert(P, x):
             return (i, length of row i)
 ```
 
-*A worked run.* Let $P$ be the tableau with rows $1\,4\,7$, $3\,6$ and $8$, and $x=2$. Row 1 has the entries $1,4,7$, and the smallest entry larger than 2 is 4 in column 2. So 2 replaces 4: row 1 is $1\,2\,7$, and $y=4$. Row 2 is $3\,6$, and the smallest entry larger than 4 is 6 in column 2: row 2 becomes $3\,4$, and $y=6$. Row 3 is $8$, and 8 is larger than 6 in column 1: row 3 becomes $6$, and $y=8$. Row 4 does not exist. It is started empty, it has no larger entry, and 8 is appended: row 4 is $8$. The result has the rows $1\,2\,7$, $3\,4$, $6$, $8$, and the new cell is $(4,1)$. The bumped entries were $2,4,6,8$, and the columns used were $2,2,1,1$.
+*A worked run.* Let $P$ be the tableau with rows $1\,4\,7$, $3\,6$ and $8$, and $x=2$. Row 1 has the entries $1,4,7$, and the smallest entry larger than 2 is 4 in column 2. So 2 replaces 4: row 1 is $1\,2\,7$, and $y=4$. Row 2 is $3\,6$, and the smallest entry larger than 4 is 6 in column 2: row 2 becomes $3\,4$, and $y=6$. Row 3 is $8$, and 8 is larger than 6 in column 1: row 3 becomes $6$, and $y=8$. Row 4 does not exist. It is started empty, it has no larger entry, and 8 is appended: row 4 is $8$. The result has the rows $1\,2\,7$, $3\,4$, $6$, $8$, and the new cell is $(4,1)$. The numbers that moved were 2 (the inserted one) and 4, 6, 8 (the bumped ones), and the columns used were $2,2,1,1$.
 
 *Correctness.* Invariant: when the loop starts for row $i\ge2$, the number $y$ is larger than the entry above the column where it will land, and rows $1,\ldots,i-1$ are in their final form. See Lemma C5.5.1.4.5 for the proof that the result is a tableau and that $(s,t)$ is a corner.
 
@@ -117,17 +117,17 @@ Node: 5.1.4-lem-inverse · Lean: not yet stated
 
 *Proof.* (a) Write $x_1=x$. In row $i$, if some entry is larger than $x_i$, let $c_i$ be the column of the smallest such entry, call that entry $x_{i+1}$, and replace it by $x_i$. Otherwise append $x_i$ to row $i$ (an empty row if row $i$ does not exist yet), and stop with $s=i$ and $t=c_s=$ the new length of row $s$. So $x_1<x_2<\cdots<x_s$.
 
-First, $c_{i+1}\le c_i$ for $i<s$. If row $i+1$ has an entry in column $c_i$, that entry is below the old entry $x_{i+1}$ of row $i$, so it is larger than $x_{i+1}$, and the smallest entry larger than $x_{i+1}$ is in a column at most $c_i$. If row $i+1$ is shorter than $c_i$, then $x_{i+1}$ is appended at column at most $c_i$.
+First, $c_{i+1}\le c_i$ for $i<s$. If row $i+1$ has an entry in column $c_i$, that entry is below the old entry $x_{i+1}$ of row $i$, so it is larger than $x_{i+1}$, and the smallest entry larger than $x_{i+1}$ is in a column at most $c_i$. If row $i+1$ is shorter than $c_i$, then $x_{i+1}$ either replaces an entry of row $i+1$ or is appended after its last entry, so it lands in a column at most the length of row $i+1$ plus 1, which is at most $c_i$.
 
 Now check the cell $(i,c_i)$ after the replacement, for $i<s$. Left: the entries are smaller than $x_i$, since $c_i$ is the first column with an entry larger than $x_i$. Right: the entries are larger than the old entry $x_{i+1}>x_i$. Above: if $i=1$ there is none. If $c_{i-1}=c_i$, the cell holds $x_{i-1}<x_i$. If $c_i<c_{i-1}$, the cell is an old entry left of column $c_{i-1}$ in row $i-1$, so it is smaller than $x_{i-1}<x_i$. Below: if $c_{i+1}=c_i$, the cell holds $x_{i+1}>x_i$. If $c_{i+1}<c_i$, the cell is an old entry below the old entry $x_{i+1}$, so larger than $x_{i+1}>x_i$.
 
 For the appended cell $(s,t)$: all entries of row $s$ are smaller than $x_s$. If $s\ge2$, then $t\le c_{s-1}$ shows that the cell $(s-1,t)$ exists, and it holds $x_{s-1}$ or an entry smaller than $x_{s-1}$, so it is smaller than $x_s$. Row $s+1$, if it exists, has at most as many cells as the old row $s$, which is fewer than $t$. So the shape is valid and $(s,t)$ is a corner.
 
-(b) Let $y_s$ be the entry of the corner $(s,t)$, and put $d_s=t$. For $i=s-1,\ldots,1$ let $d_i$ be the column of the largest entry of row $i$ smaller than $y_{i+1}$ (it exists, since the entry above the old cell of $y_{i+1}$ is smaller), call that entry $y_i$, and replace it by $y_{i+1}$. So $y_1<\cdots<y_s$ and $d_i\ge d_{i+1}$, because the entry of row $i$ in column $d_{i+1}$ is smaller than $y_{i+1}$. Check the cell $(i,d_i)$ after the replacement. Left: the entries are smaller than $y_i<y_{i+1}$. Right: the entries are not smaller than $y_{i+1}$ by the choice of $d_i$, and they are different from it, so they are larger. Above: if $d_{i-1}=d_i$ the cell holds $y_i<y_{i+1}$. Otherwise it is an old entry above the old entry $y_i$, so smaller than $y_i$. Below: if $d_{i+1}=d_i$ the cell holds $y_{i+2}>y_{i+1}$. If $d_{i+1}<d_i$, the cell is an old entry to the right of the old $y_{i+1}$, so larger than $y_{i+1}$. For $i=s-1$ and $d_{s-1}>t$ there is no cell below, because $(s,t)$ was a corner. Removing a corner leaves a shape.
+(b) Let $y_s$ be the entry of the corner $(s,t)$, and put $d_s=t$. For $i=s-1,\ldots,1$ let $d_i$ be the column of the largest entry of row $i$ smaller than $y_{i+1}$ (it exists, since the entry above the old cell of $y_{i+1}$ is smaller), call that entry $y_i$, and replace it by $y_{i+1}$. So $y_1<\cdots<y_s$ and $d_i\ge d_{i+1}$, because the entry of row $i$ in column $d_{i+1}$ is smaller than $y_{i+1}$. Check the cell $(i,d_i)$ after the replacement. Left: the entries are smaller than $y_i<y_{i+1}$. Right: the entries are not smaller than $y_{i+1}$ by the choice of $d_i$, and they are different from it, so they are larger. Above: if $d_{i-1}=d_i$ the cell holds $y_i<y_{i+1}$. Otherwise it is an old entry above the old entry $y_i$, so smaller than $y_i$. Below: if $d_{i+1}=d_i$ the cell holds $y_{i+2}>y_{i+1}$. If $d_{i+1}<d_i$, the cell is an old entry to the right of the old $y_{i+1}$, so larger than $y_{i+1}$. For $i=s-1$ the cell below $(s-1,d_{s-1})$ is the removed cell $(s,t)$ when $d_{s-1}=t$, and it does not exist when $d_{s-1}>t$, because row $s$ ends in column $t$. In both cases there is no entry below. Removing a corner leaves a shape.
 
 (c) Take an insertion with the numbers $x_i$ and columns $c_i$ of part (a). After the replacement in row $i$, the largest entry smaller than $x_{i+1}$ is $x_i$ in column $c_i$: the entries to its left are smaller than $x_i$, and the entries to its right are larger than $x_{i+1}$. So a deletion at $(s,t)$ starts with $y_s=x_s$, finds $y_{s-1}=x_{s-1}$ in column $c_{s-1}$, and in general $y_i=x_i$ in column $c_i$, and it puts $x_{i+1}$ back in place. At the end the row $s$ is its old self and $y_1=x$. Conversely take a deletion with the numbers $y_i$ and columns $d_i$ of part (b). After it, the smallest entry of row 1 larger than $y_1$ is $y_2$ in column $d_1$, since the entries to its left are smaller than $y_1$ and $y_2>y_1$. So insertion of $y_1$ bumps $y_2$, then $y_3$ from row 2 in the same way, and so on, and $y_s$ is larger than every entry of the shortened row $s$, so it is appended in column $t$. The result is $P'$. $\square$
 
-*Example 1.* The run above of Algorithm C5.5.1.4.3 has the bumped numbers $2,4,6,8$ and the columns $2,2,1,1$, which do not increase, as the explanation says.
+*Example 1.* The run above of Algorithm C5.5.1.4.3 has the numbers $x_1,\ldots,x_4=2,4,6,8$ and the columns $2,2,1,1$, which do not increase, as the explanation says.
 
 *Example 2.* Insert 5 into the tableau with the rows $1\,4\,7$, $3\,6$, $8$. Row 1: the smallest entry larger than 5 is 7 in column 3, so row 1 is $1\,4\,5$ and 7 is bumped. Row 2 is $3\,6$, and no entry is larger than 7, so 7 is appended: row 2 is $3\,6\,7$. The new cell is $(2,3)$, and it is a corner. Deleting at $(2,3)$ takes 7 up: in row 1 the largest entry smaller than 7 is 5, which is bumped out and is the inserted number.
 
@@ -287,12 +287,14 @@ For each $n$ the program lists the shapes, takes the sum of the numbers $f(\lamb
 | 6 | 11 | 16 | 76 | 76 | 720 | 720 |
 | 7 | 15 | 35 | 232 | 232 | 5040 | 5040 |
 | 8 | 22 | 90 | 764 | 764 | 40320 | 40320 |
+| 9 | 30 | 216 | 2620 | 2620 | 362880 | 362880 |
+| 10 | 42 | 768 | 9496 | 9496 | 3628800 | 3628800 |
 
 The program also built the correspondence of Theorem C5.5.1.4.6 for every permutation with $n\le7$ and checked that Algorithm C5.5.1.4.12 returns the permutation, that the inverse permutation gives $(Q,P)$ (Theorem C5.5.1.4.9), and that the two tableaux have the same shape. Also, the formula of Lemma C5.5.1.4.7 for the class of each entry was checked on all permutations with $n\le6$.
 
 ### The exercises
 
-The table lists the 44 exercises of Section 5.1.4. The ratings and markers come from the map. The Topic column gives the subject in one phrase. X3 has solutions of Exercises 5.1.4-1 to 5.1.4-33 and none of the others yet.
+The table lists the 44 exercises of Section 5.1.4. The ratings and markers come from the map. The Topic column gives the subject in one phrase. X3 has solutions of all 44 exercises.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -321,7 +323,7 @@ The table lists the 44 exercises of Section 5.1.4. The ratings and markers come 
 | 5.1.4-23 | 30 | ▶ HM | the zigzag arrays of André and their generating function | not yet stated | X3, Exercise 5.1.4-23 |
 | 5.1.4-24 | 28 | M | a sum of squared Vandermonde determinants with binomial weights | not yet stated | X3, Exercise 5.1.4-24 |
 | 5.1.4-25 | 20 | M | the generating function of the involutions | not yet stated | X3, Exercise 5.1.4-25 |
-| 5.1.4-26 | 21 | HM | the integral of $x^t\exp(-2x^2)$ for the asymptotic count | not yet stated | X3, Exercise 5.1.4-26 |
+| 5.1.4-26 | 21 | HM | the integral of $x^t\exp(-2x^2/\sqrt n)$ over the real line | not yet stated | X3, Exercise 5.1.4-26 |
 | 5.1.4-27 | 24 | M | when one element lies above another in $Q$ | not yet stated | X3, Exercise 5.1.4-27 |
 | 5.1.4-28 | 43 | M | the mean length of the longest increasing subsequence | not yet stated | X3, Exercise 5.1.4-28 |
 | 5.1.4-29 | 25 | HM | the probability of a long increasing subsequence | not yet stated | X3, Exercise 5.1.4-29 |
@@ -329,17 +331,17 @@ The table lists the 44 exercises of Section 5.1.4. The ratings and markers come 
 | 5.1.4-31 | 30 | HM | rook placements that are symmetric about both diagonals | not yet stated | X3, Exercise 5.1.4-31 |
 | 5.1.4-32 | 21 | HM | the involution number as a moment of a normal variable | not yet stated | X3, Exercise 5.1.4-32 |
 | 5.1.4-33 | 25 | M | whether a ratio of Vandermonde determinants is an integer | not yet stated | X3, Exercise 5.1.4-33 |
-| 5.1.4-34 | 25 |  | hooks of length $4b$ and $b$ in a shape | not yet stated | not yet in X3 |
-| 5.1.4-35 | 30 | ▶ | plane partitions and a correspondence with hook arrays | not yet stated | not yet in X3 |
-| 5.1.4-36 | 27 | HM | reverse plane partitions and the hook formula | not yet stated | not yet in X3 |
-| 5.1.4-37 | 20 | M | the generating function of all plane partitions | not yet stated | not yet in X3 |
-| 5.1.4-38 | 30 | ▶ M | the random walk on a hook graph and the hook formula | not yet stated | not yet in X3 |
-| 5.1.4-39 | 38 | M | a procedure on fillings of a shape, related to the hook formula | not yet stated | not yet in X3 |
-| 5.1.4-40 | 43 | HM | the shape of a random tableau and its limit | not yet stated | not yet in X3 |
-| 5.1.4-41 | 25 |  | the disorder of a library measured by moves of books | not yet stated | not yet in X3 |
-| 5.1.4-42 | 30 | ▶ | sorting a genome by flips of segments | not yet stated | not yet in X3 |
-| 5.1.4-43 | 35 |  | at most $n+1$ flips sort any genome | not yet stated | not yet in X3 |
-| 5.1.4-44 | 37 | M | the mean number of flips for a random genome | not yet stated | not yet in X3 |
+| 5.1.4-34 | 25 |  | a shape with a hook of length $ab$ has a hook of length $a$ | not yet stated | X3, Exercise 5.1.4-34 |
+| 5.1.4-35 | 30 | ▶ | plane partitions and a correspondence with hook arrays | not yet stated | X3, Exercise 5.1.4-35 |
+| 5.1.4-36 | 27 | HM | reverse plane partitions and the hook formula | not yet stated | X3, Exercise 5.1.4-36 |
+| 5.1.4-37 | 20 | M | the generating function of all plane partitions | not yet stated | X3, Exercise 5.1.4-37 |
+| 5.1.4-38 | 30 | ▶ M | the random walk on a hook graph and the hook formula | not yet stated | X3, Exercise 5.1.4-38 |
+| 5.1.4-39 | 38 | M | a procedure on fillings of a shape, related to the hook formula | not yet stated | X3, Exercise 5.1.4-39 |
+| 5.1.4-40 | 43 | HM | the shape of a random tableau and its limit | not yet stated | X3, Exercise 5.1.4-40 |
+| 5.1.4-41 | 25 |  | the disorder of a library measured by moves of books | not yet stated | X3, Exercise 5.1.4-41 |
+| 5.1.4-42 | 30 | ▶ | sorting a genome by flips of segments | not yet stated | X3, Exercise 5.1.4-42 |
+| 5.1.4-43 | 35 |  | at most $n+1$ flips sort any genome | not yet stated | X3, Exercise 5.1.4-43 |
+| 5.1.4-44 | 37 | M | the mean number of flips for a random genome | not yet stated | X3, Exercise 5.1.4-44 |
 
 ### Lean
 
@@ -347,4 +349,4 @@ The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this part
 
 ### Notes and history
 
-Robinson gave the correspondence in 1938 in a different form, as part of a problem in group theory. Schensted found it again in 1961, described it by bumping, and used it for the longest increasing subsequence. Schützenberger published a proof of the symmetry of Theorem C5.5.1.4.9 in 1963. Rothe devised the recurrence of Corollary C5.5.1.4.10(c) in 1800 to tabulate the numbers of involutions.
+Robinson gave the correspondence in 1938 in a different form, as part of a problem in group theory, and stated the symmetry of Theorem C5.5.1.4.9 without a proof. Schensted found it again in 1961, described it by bumping, and used it for the longest increasing subsequence. Rothe devised the recurrence of Corollary C5.5.1.4.10(c) in 1800 to tabulate the numbers of involutions.
