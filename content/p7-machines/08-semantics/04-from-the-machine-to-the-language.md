@@ -61,7 +61,7 @@ and $\text{len} = 1 + 3 + 2 + 2 = 8$. The end of the code is the address $8$.
 
 **Theorem P7.8.60 (correctness of the compiler).** Let $S$ be in the fragment, and let $\langle S, \sigma \rangle \Downarrow \tau$ have a safe derivation. Let $Q$ be a state of S8 that matches $\sigma$ at $s$ and is at $s$, with any $A$. Then S8 run from $Q$ reaches, with no fault and after a finite number of steps, a state $Q'$ that is at $s + \text{len}(S)$, that matches $\tau$, and that has the same code and the same numeral cells as $Q$.
 
-*Proof.* The proof is by induction on the height of the derivation. Call the claim $\text{C}(S, \sigma, \tau)$. No instruction of the code writes a cell other than $\text{cell}(x)$ of a STA, so the code cells and the numeral cells are never changed, since the layout puts them outside the cells of the variables. We prove the rest case by case.
+*Proof.* The proof is by induction on the height of the derivation. Call the claim $\text{C}(S, \sigma, \tau)$. No instruction of the code writes a cell other than $\text{cell}(x)$ of a STA, so the code cells and the numeral cells are never changed, since the layout puts them outside the cells of the variables. The rest is proved case by case.
 
 *skip* ($\tau = \sigma$, $\text{len} = 0$). The state $Q$ is already at $s + 0$ and matches $\tau$.
 
@@ -105,7 +105,7 @@ On the last arrival the test finds $0$: LDA $2$, JZ $1$ (taken), HLT $1$, so the
 
 **Example P7.8.62.** The conditional above, run with $n = -4$: LDA gives $A = -4$, JN $3$ is taken since $A < 0$, and the then-part LDA $18$, STA $16$ sets $M[16] = 0$, then JMP $8$. The time is $2 + 1 + 2 + 2 + 1 = 8$. With $n = 4$: LDA, JN not taken ($1$), JMP $6$ ($1$), LDA $19$, STA $16$ ($4$): total $2 + 1 + 1 + 4 = 8$ also, and $M[16] = 1$.
 
-**Remark P7.8.63 (what the theorem does not say).** The theorem gives one direction: a derivation gives a machine run. It does not say that a machine that halts has a derivation behind it. The other direction holds, by the determinism of the machine and by the theorem on the divergence of Section 3. A loop that diverges in the semantics runs for ever on the machine, and the proof is an induction on the length of the machine run. The theorem also needs the safety: without it, the machine faults on an ADD that gives more than $999$, where the semantics has no limit.
+**Remark P7.8.63 (what the theorem does not say).** The theorem gives one direction: a derivation gives a machine run. It does not say that a machine that halts has a derivation behind it. The other direction holds, by the determinism of the machine and by the theorem on the divergence of Section 3. A statement that diverges in the semantics never reaches $s + \text{len}(S)$ on the machine: the machine runs for ever, or it faults when a value leaves $[-999, 999]$, as for $\text{while } x = 0 \text{ do } y := y + 1$. The proof is an induction on the length of the machine run. The theorem also needs the safety: without it, the machine faults on an ADD that gives more than $999$, where the semantics has no limit.
 
 ### Examples
 

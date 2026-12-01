@@ -16,7 +16,7 @@ reviewed_by: []
 
 The step function of chapter 2 takes a state of a machine to the next state. This section does the same for the while language. A *configuration* has a statement that is left to run and a state. One step runs the first action of the statement. A run is a sequence of steps.
 
-**Definition P7.8.22 (configuration and step).** Let $E$ be the *empty program*, which stands for "nothing is left to run". A *configuration* is a pair $\langle S, \sigma \rangle$ of a statement or $E$ and a state. We write $E ; S_2 = S_2$, so that a sequence whose first part has ended is the second part. The relation $\langle S, \sigma \rangle \to \langle S', \sigma' \rangle$ is the least relation that satisfies these rules.
+**Definition P7.8.22 (configuration and step).** Let $E$ be the *empty program*, which stands for "nothing is left to run". A *configuration* is a pair $\langle S, \sigma \rangle$ of a statement or $E$ and a state. By convention $E ; S_2 = S_2$, so that a sequence whose first part has ended is the second part. The relation $\langle S, \sigma \rangle \to \langle S', \sigma' \rangle$ is the least relation that satisfies these rules.
 
 1. (skip) $\langle \text{skip}, \sigma \rangle \to \langle E, \sigma \rangle$.
 2. (assign) $\langle x := e, \sigma \rangle \to \langle E, \sigma[x \mapsto \llbracket e \rrbracket\sigma] \rangle$.
@@ -57,7 +57,7 @@ The run has $12$ steps and ends with $y = 3 = 1 + 2$. The symbol $\cdot$ is a va
 
 **Theorem P7.8.28 (determinism).** If $\gamma \to \gamma_1$ and $\gamma \to \gamma_2$ then $\gamma_1 = \gamma_2$.
 
-*Proof.* Let $\gamma = \langle S, \sigma \rangle$. We use induction on the tree of $S$. At most one rule has the shape of $S$ in its conclusion, except for the rules 4 and 5, which have the same shape and different premises, and the premises exclude each other: $\llbracket b \rrbracket\sigma$ is true or it is false, not both. For skip, assign, if and while, the conclusion of the rule gives the result with no choice. For $S = S_1 ; S_2$ only rule 3 applies. The premise gives $\langle S_1, \sigma \rangle \to \langle S_1', \sigma_1 \rangle$ and $\langle S_1, \sigma \rangle \to \langle S_1'', \sigma_2 \rangle$ for the two steps. By the induction hypothesis for $S_1$, $S_1' = S_1''$ and $\sigma_1 = \sigma_2$. So the two results $\langle S_1' ; S_2, \sigma_1 \rangle$ and $\langle S_1'' ; S_2, \sigma_2 \rangle$ are equal. $\square$
+*Proof.* Let $\gamma = \langle S, \sigma \rangle$. The proof is by induction on the tree of $S$. At most one rule has the shape of $S$ in its conclusion, except for the rules 4 and 5, which have the same shape and different premises, and the premises exclude each other: $\llbracket b \rrbracket\sigma$ is true or it is false, not both. For skip, assign, if and while, the conclusion of the rule gives the result with no choice. For $S = S_1 ; S_2$ only rule 3 applies. The premise gives $\langle S_1, \sigma \rangle \to \langle S_1', \sigma_1 \rangle$ and $\langle S_1, \sigma \rangle \to \langle S_1'', \sigma_2 \rangle$ for the two steps. By the induction hypothesis for $S_1$, $S_1' = S_1''$ and $\sigma_1 = \sigma_2$. So the two results $\langle S_1' ; S_2, \sigma_1 \rangle$ and $\langle S_1'' ; S_2, \sigma_2 \rangle$ are equal. $\square$
 
 **Example P7.8.29.** The run of $P_{\text{sum}}$ above has no choice at any step: each configuration has one next configuration. A run is a function of the program and the state.
 
@@ -75,7 +75,7 @@ The run has $12$ steps and ends with $y = 3 = 1 + 2$. The symbol $\cdot$ is a va
 
 **Theorem P7.8.34 (the steps of $P_{\text{sum}}$).** For $n \ge 0$, the run of $P_{\text{sum}}$ from a state with $x = n$ terminates in $4n + 4$ steps in a state with $x = 0$ and $y = n(n+1)/2$.
 
-*Proof.* Let $\sigma$ have $x = k$ and $y = m$. We show: $\langle W, \sigma \rangle \to^{4k + 3} \langle E, \sigma' \rangle$ with $\sigma'(x) = 0$ and $\sigma'(y) = m + k(k+1)/2$, for each $k \ge 0$. Induction on $k$. For $k = 0$ the test $\neg(x = 0)$ is false, and the three steps are $W \to I$ (rule 6), $I \to \text{skip}$ (rule 5) and $\text{skip} \to E$. This is $4 \cdot 0 + 3 = 3$ steps, and the state is unchanged, with $y = m + 0$. For $k > 0$ the test is true. The steps $W \to I$ and $I \to B ; W$ take $2$ steps. The body $B = (y := y + x ; x := x - 1)$ takes $2$ steps, by the lemma on the first part, to $\langle W, \sigma'' \rangle$ with $x = k - 1$ and $y = m + k$ (the second assignment of the body is reached through rule 3 with the statement $W$ after it). The induction hypothesis for $k - 1$ and $m + k$ gives $4(k-1) + 3$ steps to a state with $x = 0$ and $y = m + k + (k-1)k/2 = m + k(k+1)/2$. The total is $4 + 4(k-1) + 3 = 4k + 3$. The first statement $y := 0$ takes $1$ step to $\langle W, \sigma[y \mapsto 0] \rangle$, so $P_{\text{sum}}$ takes $1 + 4n + 3 = 4n + 4$ steps and gives $y = n(n+1)/2$. $\square$
+*Proof.* Let $\sigma$ have $x = k$ and $y = m$. Claim: $\langle W, \sigma \rangle \to^{4k + 3} \langle E, \sigma' \rangle$ with $\sigma'(x) = 0$ and $\sigma'(y) = m + k(k+1)/2$, for each $k \ge 0$. Induction on $k$. For $k = 0$ the test $\neg(x = 0)$ is false, and the three steps are $W \to I$ (rule 6), $I \to \text{skip}$ (rule 5) and $\text{skip} \to E$. This is $4 \cdot 0 + 3 = 3$ steps, and the state is unchanged, with $y = m + 0$. For $k > 0$ the test is true. The steps $W \to I$ and $I \to B ; W$ take $2$ steps. The body $B = (y := y + x ; x := x - 1)$ takes $2$ steps, by the lemma on the first part, to $\langle W, \sigma'' \rangle$ with $x = k - 1$ and $y = m + k$ (the second assignment of the body is reached through rule 3 with the statement $W$ after it). The induction hypothesis for $k - 1$ and $m + k$ gives $4(k-1) + 3$ steps to a state with $x = 0$ and $y = m + k + (k-1)k/2 = m + k(k+1)/2$. The total is $4 + 4(k-1) + 3 = 4k + 3$. The first statement $y := 0$ takes $1$ step to $\langle W, \sigma[y \mapsto 0] \rangle$, so $P_{\text{sum}}$ takes $1 + 4n + 3 = 4n + 4$ steps and gives $y = n(n+1)/2$. $\square$
 
 **Example P7.8.35.** For $n = 2$ the theorem gives $12$ steps and $y = 3$, as in the table. For $n = 5$ it gives $24$ steps and $y = 15$. For $n = 0$ it gives $4$ steps: $y := 0$, then the three steps of the test.
 
@@ -104,7 +104,7 @@ The run has $12$ steps and ends with $y = 3 = 1 + 2$. The symbol $\cdot$ is a va
 
 ### Lean
 
-The project has no Lean model of the while language. Chapter 11 defines the step as a function `step : Config → Option Config` and proves the determinism, which becomes the statement that `step` is a function. The `#eval` of a run of $P_{\text{sum}}$ gives the table of this section.
+The project has no Lean model of the while language. Chapter 11 does not model the small steps either. Its evaluator `Com.exec` runs a statement to its end, with a bound on the depth of the recursion, and it gives the final state but not the configurations between. A step function `step : Config → Option Config` would follow the six rules, one equation each, and the determinism theorem would then hold by the definition, since a function has one value.
 
 ### Notes and history
 
