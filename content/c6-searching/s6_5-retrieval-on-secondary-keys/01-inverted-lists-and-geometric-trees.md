@@ -1,7 +1,7 @@
 ---
 title: Inverted lists, compound attributes and geometric trees
 follows: "6.5"
-nodes: ["6.5-def-inverted", "6.5-def-kdtree", "6.5-def-quadtree", "Theorem 6.5S"]
+nodes: ["6.5-def-queries", "6.5-def-inverted", "6.5-thm-compound", "6.5-def-grid", "6.5-def-kdtree", "6.5-thm-kd-random", "6.5-def-quadtree", "6.5-(3)", "6.5-alg-inverted", "6.5-alg-kd"]
 sources: [Knu98]
 reads_with: []
 requires: [P4, P5]
@@ -9,13 +9,13 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Inverted lists, compound attributes and geometric trees
 
 ### Overview
 
-A query on a secondary key needs a structure that is indexed by the attribute value, not by the primary key. This file defines the inverted list and the way two lists are combined for an AND query, then the compound attributes, with a proof that a family of permutations of the attributes can serve all the partial queries of a given size. It ends with the two trees for coordinates: the k-d tree and the quadtree, each with a hand run of a range query.
+A query on a secondary key needs a structure that is indexed by the attribute value, not by the primary key. This file first names the kinds of query. It then defines the inverted list and the way two lists are combined for an AND query, then the compound attributes, with a proof that a family of orderings of the attributes can serve all the partial queries. It ends with the structures for points: the grid file, the k-d tree and the quadtree, with a hand run of a range query in each tree. It uses the binary search trees of Section 6.2.2 and the B-trees of Section 6.2.4.
 
 ### The ideas
 
@@ -23,25 +23,124 @@ A query on a secondary key needs a structure that is indexed by the attribute va
 
 **Put attributes together.** If two attributes are stored as one compound attribute, the AND query on both is one lookup. The price is storage, because a record is in more lists.
 
-**Split space by the coordinates.** A point has $k$ coordinates. A tree that branches on the coordinates finds the points in a box and visits only the nodes whose region meets the box.
+**Split space by the coordinates.** A point has $k$ coordinates. A grid cuts each coordinate into ranges. A tree that branches on the coordinates finds the points in a box and visits only the nodes whose region meets the box.
 
 ### Definitions, results and proofs
 
-**Definition C6.6.5.1 (inverted list).** For an attribute $A$ and a value $v$, the inverted list $L(A,v)$ is the increasing sequence of the numbers of the records whose attribute $A$ has the value $v$.
+**Definition C6.6.5.1 (queries on secondary keys).** A record has several attributes. A simple query gives one value of one attribute. A range query gives an interval of values of one attribute. A Boolean query combines simple and range queries with AND, OR and NOT. When every attribute has the two values $0$ and $1$, a basic query is a string of $0$, $1$ and $*$, one symbol for each attribute, and it asks for the records that agree with it in every position that is not $*$. A basic query with no $0$ is an inclusive query. A query that gives exact values for some attributes and leaves the others free is a partial match query.
+
+Node: 6.5-def-queries · Lean: not yet stated
+
+*Explanation.* Section 6.5 restricts the queries to these kinds. A query that needs a computed quantity, such as a distance from a fixed point, is outside the scope unless that quantity is stored as an attribute.
+
+*Example.* A file of books has the attributes LANGUAGE and YEAR. "LANGUAGE = Dutch" is a simple query, "$1990\le\text{YEAR}\le1999$" is a range query, and "(LANGUAGE = Dutch) AND NOT ($\text{YEAR}<1950$)" is a Boolean query.
+
+*Example.* With four binary attributes, the basic query $1{*}0{*}$ asks for the records with a $1$ in position $1$ and a $0$ in position $3$. Of the $16$ possible records, $4$ match it: $1000$, $1001$, $1100$, $1101$. The query ${*}1{*}1$ is inclusive, and it is also a partial match query that gives positions $2$ and $4$.
+
+**Definition C6.6.5.2 (inverted list).** For an attribute $A$ and a value $v$, the inverted list $L(A,v)$ is the increasing sequence of the numbers of the records whose attribute $A$ has the value $v$. The inverted file is the family of all these lists.
 
 Node: 6.5-def-inverted · Lean: not yet stated
 
-*Explanation.* An AND query on $(A,v)$ and $(B,w)$ asks for the common entries of $L(A,v)$ and $L(B,w)$. An OR query asks for the merge of the two. A query NOT $(B,w)$ together with $(A,v)$ asks for the entries of the first list that are not in the second.
+*Explanation.* An AND query on $(A,v)$ and $(B,w)$ asks for the common entries of $L(A,v)$ and $L(B,w)$. An OR query asks for the merge of the two. A query NOT $(B,w)$ together with $(A,v)$ asks for the entries of the first list that are not in the second. For an attribute with two values, a bit string with one bit per record is a shorter form of the list, and the Boolean operations become operations on words.
 
 *Example.* Five records numbered $1$ to $5$ have the attributes (colour, size): $(r,s)$, $(g,l)$, $(r,l)$, $(b,s)$, $(r,s)$. Then $L(\text{colour},r)=(1,3,5)$ and $L(\text{size},s)=(1,4,5)$. The AND query reads both lists once and gives $(1,5)$, with $3+3$ reads.
 
-*Example.* With the same file, $L(\text{size},l)=(2,3)$. The query colour $=r$ and size not $l$ takes the entries of $(1,3,5)$ that are not in $(2,3)$ and gives $(1,5)$.
+*Example.* With the same file, $L(\text{size},l)=(2,3)$. The query colour $=r$ AND NOT size $=l$ takes the entries of $(1,3,5)$ that are not in $(2,3)$ and gives $(1,5)$. As bit strings over the records $1$ to $5$, the lists are $10101$ and $01100$, and $10101$ AND NOT $01100$ is $10001$, the same answer.
 
-**Algorithm C6.6.5.2 (intersection of two ordered lists).** Input: increasing lists $a_1<\dots<a_p$ and $b_1<\dots<b_q$. Output: the common entries.
+**Theorem C6.6.5.3 (compound attributes for all partial queries, added by C6).** Let $n\ge1$. There are $\binom{n}{\lfloor n/2\rfloor}$ orderings of the attributes $\{1,\dots,n\}$ such that for every subset $S$ of the attributes some ordering has the elements of $S$ as its first $|S|$ entries. No smaller number of orderings has this property.
 
-Node: 6.5-def-inverted · Lean: not yet stated
+Node: 6.5-thm-compound · Lean: not yet stated
 
-*The idea.* Keep one position in each list. Advance the one that holds the smaller value.
+*Explanation.* If the records are sorted in lexicographic order of the compound attribute given by an ordering, the records with given values on the first $|S|$ attributes are consecutive. So these $\binom n{\lfloor n/2\rfloor}$ sorted copies of the file answer every query that specifies exactly the attributes of $S$, for every $S$, by one binary search. The book states the count and leaves a construction to exercise 6.5-1, which builds the orderings from lattice paths and also covers the case where every subset size $s$ satisfies $s\le k$ or $s\ge n-k$ for a smaller $k$. The proof below uses symmetric chains instead.
+
+*Example.* For $n=2$ the two orderings $(1,2)$ and $(2,1)$ have the prefixes $\emptyset,\{1\},\{1,2\}$ and $\emptyset,\{2\},\{1,2\}$, so all four subsets occur. One ordering is not enough, because its only prefix of size $1$ covers one of the two subsets $\{1\}$, $\{2\}$.
+
+*Example.* For $n=5$ the construction of the proof gives $\binom52=10$ chains and orderings:
+
+| Chain | Ordering |
+|---|---|
+| $\emptyset\subset\{1\}\subset\{1,2\}\subset\{1,2,3\}\subset\{1,2,3,4\}\subset\{1,2,3,4,5\}$ | $12345$ |
+| $\{5\}\subset\{1,5\}\subset\{1,2,5\}\subset\{1,2,3,5\}$ | $51234$ |
+| $\{4\}\subset\{1,4\}\subset\{1,2,4\}\subset\{1,2,4,5\}$ | $41253$ |
+| $\{4,5\}\subset\{1,4,5\}$ | $45123$ |
+| $\{3\}\subset\{1,3\}\subset\{1,3,4\}\subset\{1,3,4,5\}$ | $31452$ |
+| $\{3,5\}\subset\{1,3,5\}$ | $35124$ |
+| $\{3,4\}\subset\{3,4,5\}$ | $34512$ |
+| $\{2\}\subset\{2,3\}\subset\{2,3,4\}\subset\{2,3,4,5\}$ | $23451$ |
+| $\{2,5\}\subset\{2,3,5\}$ | $25314$ |
+| $\{2,4\}\subset\{2,4,5\}$ | $24513$ |
+
+The chains hold $6+4+4+2+4+2+2+4+2+2=32=2^5$ subsets, each once. So the query that specifies attributes $3$ and $5$ uses the sorted copy for $35124$, and the query on $\{1,4,5\}$ uses the copy for $45123$.
+
+*Plan of the proof.* Build a family of chains of subsets, each chain growing by one element at a time and symmetric about the middle size, which together contain every subset exactly once. A chain gives an ordering. The lower bound counts the subsets of the middle size.
+
+*Proof.* Call a chain $A_0\subset A_1\subset\dots\subset A_r$ of subsets of $\{1,\dots,n\}$ with $|A_{i+1}|=|A_i|+1$ symmetric if $|A_0|+|A_r|=n$. Claim: the subsets of $\{1,\dots,n\}$ are partitioned into symmetric chains. For $n=0$ the one chain $(\emptyset)$ works. Given the partition for $n-1$, replace each chain $A_0\subset\dots\subset A_r$ by the two chains $A_0\subset\dots\subset A_r\subset A_r\cup\{n\}$ and, if $r\ge1$, $A_0\cup\{n\}\subset\dots\subset A_{r-1}\cup\{n\}$. Each is a chain of single steps. The first has $|A_0|+|A_r|+1=n$, so it is symmetric for $n$. The second has $|A_0|+1+|A_{r-1}|+1=|A_0|+|A_r|+1=n$ (as $|A_{r-1}|=|A_r|-1$ and $|A_0|+|A_r|=n-1$), so it is symmetric. Every subset of $\{1,\dots,n\}$ without $n$ is in the first new chain of its old chain. A subset $A_i\cup\{n\}$ is in the first new chain if $i=r$ and in the second if $i<r$, so it is in exactly one new chain. In a symmetric chain the sizes run through every integer from $|A_0|$ to $n-|A_0|$, and $|A_0|\le n/2$, so each chain contains exactly one subset of size $\lfloor n/2\rfloor$. Hence there are $\binom n{\lfloor n/2\rfloor}$ chains. Write each chain as the ordering that lists the elements of $A_0$ in increasing order, then the single elements of $A_1\setminus A_0,\dots,A_r\setminus A_{r-1}$ in turn, then the remaining attributes. The prefixes of this ordering include $A_0,\dots,A_r$, so every subset is a prefix of some ordering. For the lower bound, an ordering has exactly one prefix of size $\lfloor n/2\rfloor$, and each of the $\binom n{\lfloor n/2\rfloor}$ subsets of that size must be such a prefix. $\square$
+
+**Definition C6.6.5.4 (grid file, TAOCP eqs. 6.5(1) and 6.5(2)).** Points have $k$ coordinates. For each coordinate $i$, boundaries $-\infty=g_{i0}<g_{i1}<\dots<g_{ir_i}=+\infty$ cut the axis into $r_i$ ranges. The cell of a point $x$ is the vector $(j_1,\dots,j_k)$ with $0\le j_i<r_i$ and $g_{ij_i}\le x_i<g_{i(j_i+1)}$. The records of the points of one cell, or of a box of adjacent cells, are kept in one bucket.
+
+Node: 6.5-def-grid · Lean: not yet stated
+
+*Explanation.* A range query on all coordinates becomes a list of cells: for each coordinate, the ranges that meet the query interval. Only the buckets of those cells are read, and the points in them are then tested one by one.
+
+*Example.* Take $k=2$ with the boundaries $-\infty<0<10<+\infty$ on the first axis ($r_1=3$) and $-\infty<5<+\infty$ on the second ($r_2=2$). The point $(3,7)$ has $0\le3<10$ and $5\le7$, so its cell is $(1,1)$. The point $(10,5)$ lies on two boundaries, and the rule $g_{ij_i}\le x_i$ puts it in the cell $(2,1)$.
+
+*Example.* With the same grid, the query $2\le x_1\le12$, $x_2\le4$ meets the ranges $j_1\in\{1,2\}$ on the first axis and $j_2=0$ on the second, so it reads the $2$ buckets of the cells $(1,0)$ and $(2,0)$ of the $6$.
+
+**Definition C6.6.5.5 (k-d tree).** A $k$-d tree stores points of $\mathbb R^k$ with the coordinates $x_1,\dots,x_k$. A node on level $d$ (the root has level $0$) holds a point $p$ and compares the coordinate number $c=(d\bmod k)+1$: a new point $x$ goes to the left subtree if $x_c<p_c$ and to the right subtree otherwise.
+
+Node: 6.5-def-kdtree · Lean: not yet stated
+
+*Explanation.* For $k=1$ it is the binary search tree of Section 6.2.2. The region of a node is the box cut out by the comparisons on the way from the root. The book also allows a tie-breaking rule by the serial number of a record, so that no two points share a coordinate value.
+
+*Example.* Insert the points $(5,4),(2,6),(8,1),(3,3),(7,7),(1,5),(9,8)$ in this order, with $k=2$. The root $(5,4)$ compares $x_1$. The point $(2,6)$ goes left ($2<5$), and $(8,1)$ goes right. The point $(3,3)$ goes left of the root, then compares $x_2$ with $(2,6)$: $3<6$, so it is the left child of $(2,6)$. The point $(7,7)$ goes right, then compares $x_2$ with $(8,1)$: $7\ge1$, so it is the right child. The point $(1,5)$ goes left of the root, then left of $(2,6)$ because $5<6$, then meets $(3,3)$ on level $2$ and compares $x_1$: $1<3$, so it is the left child of $(3,3)$. The point $(9,8)$ goes right of the root, right of $(8,1)$ because $8\ge1$, then meets $(7,7)$ on level $2$ and compares $x_1$: $9\ge7$, so it is the right child.
+
+*Example.* A tie goes to the right. The point $(4,9)$ inserted into a tree whose root is $(4,4)$ compares $4$ with $4$ and goes to the right subtree.
+
+**Theorem C6.6.5.6 (random k-d trees have the shape of random binary search trees, added by C6).** Let the points be independent and identically distributed, and let each coordinate have a continuous distribution. Then the shape of the $k$-d tree built from $N$ points has the same distribution as the shape of the binary search tree built from a random permutation of $N$ keys. In particular, the depth of the $N$-th insertion has the same distribution in both.
+
+Node: 6.5-thm-kd-random · Lean: not yet stated
+
+*Explanation.* At each node only one coordinate is compared, and that comparison sees the same pattern of ranks as a comparison of keys in a binary search tree. The coordinates of a point may even depend on each other. The book states this fact in one sentence.
+
+*Example.* For $N=3$ the root is the first point. The other two points go to the same side when the coordinate $x_1$ of the root is the smallest or the largest of the three values of $x_1$, which has the probability $2/3$. They go to different sides with the probability $1/3$. This is the same as for the binary search tree on $3$ keys.
+
+*Example.* So the mean depth of the third insertion is $\frac13\cdot1+\frac23\cdot2=\frac53$ for every $k$. This agrees with the value $2(H_3-1)=2\cdot\frac56=\frac53$ for the binary search tree.
+
+*Proof.* Claim: for every $m\ge0$, every starting level $d$ and every law of a point whose coordinates have continuous distributions, the shape of the tree built from $m$ independent points with that law, with the root on level $d$, has the law of the shape of a random binary search tree on $m$ keys. For $m\le1$ there is one shape. Let $m\ge2$ and $c=(d\bmod k)+1$. The first point $x$ is the root. The $m$ values of the coordinate $c$ are independent with one continuous law, so they are distinct with probability $1$, and the rank $\rho$ of $x_c$ among them is uniform on $1,\dots,m$. The left subtree gets the $\rho-1$ points with $y_c<x_c$ and the right subtree gets the other $m-\rho$ points. Given $x$ and the set of points that go left, the left points are independent with the law of a point conditioned on $y_c<x_c$, the right points are independent with the law conditioned on $y_c\ge x_c$, and the two groups are independent. Each conditioned law still has continuous coordinates, because an event of probability $0$ keeps probability $0$ after conditioning on an event of positive probability. By the claim for $\rho-1$ and $m-\rho$ points with the root on level $d+1$, the two subtrees are independent random binary search tree shapes of these sizes. A uniform root rank and two independent random subtrees of the resulting sizes is exactly the recursive description of the random binary search tree. This proves the claim, and the theorem is the case $d=0$. $\square$
+
+**Definition C6.6.5.7 (quadtree).** In the plane, a node holds a point $p$, and a new point $x$ goes to one of four children according to the pair of signs of $x_1-p_1$ and $x_2-p_2$, where a difference of $0$ counts as non-negative. In $k$ dimensions a node has $2^k$ children.
+
+Node: 6.5-def-quadtree · Lean: not yet stated
+
+*Explanation.* A $k$-d tree makes a $2$-way choice by one coordinate. The quadtree makes the choice by all coordinates at once, so it is lower, and a node is larger.
+
+*Example.* Insert the seven points of the k-d tree example in the same order, and number the child $i=[x_1\ge p_1]+2[x_2\ge p_2]$. The root $(5,4)$ gets $(2,6)$ as child $2$, $(8,1)$ as child $1$, $(3,3)$ as child $0$ and $(7,7)$ as child $3$. Then $(1,5)$ goes to child $2$ of the root and becomes child $0$ of $(2,6)$, and $(9,8)$ goes to child $3$ of the root and becomes child $3$ of $(7,7)$. The depths of the seven insertions are $0,1,1,1,1,2,2$.
+
+*Example.* In the same tree, the box $3\le x_1\le8$, $2\le x_2\le6$ meets all four quadrants of the root, so the search visits the root, $(3,3)$, $(8,1)$, $(2,6)$ and $(7,7)$, and it reports $(5,4)$ and $(3,3)$. Below $(2,6)$, child $0$ has the region $x_1<2$, which misses the box, so $(1,5)$ is not visited. Below $(7,7)$, child $3$ has the region $x_2\ge7$, which misses the box, so $(9,8)$ is not visited.
+
+**Theorem C6.6.5.8 (mean insertion depth of a random quadtree, TAOCP eq. 6.5(3)).** For $N$ points drawn independently and uniformly from $[0,1]^k$, the mean depth of the $N$-th insertion into the $k$-dimensional quadtree is $\frac2k\ln N+O(1)$.
+
+Node: 6.5-(3) · Lean: not yet stated
+
+*Explanation.* For $k=1$ the quadtree is the binary search tree, and the formula becomes $2\ln N+O(1)$, the cost of an unsuccessful search of Section 6.2.2. Each extra dimension divides the depth, because a node splits its region into $2^k$ parts instead of $2$. The book states the result without proof and cites the two papers named in the notes. This chapter does not prove it either.
+
+*Example.* The third insertion can be done exactly. The second and third points fall in the same quadrant of the root $p$ with probability $\sum_{\text{quadrants}}E[\text{volume}^2]=\prod_{i=1}^kE[p_i^2+(1-p_i)^2]=\left(\frac13+\frac13\right)^k=\left(\frac23\right)^k$. So the third point has depth $2$ with that probability and depth $1$ otherwise, and its mean depth is $1+(2/3)^k$: $5/3$ for $k=1$, $13/9$ for $k=2$ and $35/27$ for $k=3$. Compare the k-d tree, where the value is $5/3$ for every $k$.
+
+*Example.* For $k=1$ the mean depth of the $N$-th insertion is exactly $2(H_N-1)$, so the difference from $2\ln N$ is $2H_N-2-2\ln N$, which tends to $2\gamma-2\approx-0.8456$. The table gives this difference for $k=1$ exactly, and for $k=2$ and $k=3$ from a simulation made for this chapter (4000 random trees for each $k$, seed $20261202$; the standard error is about $0.05$).
+
+| $k$ | $N=100$ | $N=1000$ | source |
+|---|---|---|---|
+| 1 | $-0.836$ | $-0.845$ | exact |
+| 2 | $0.396$ | $0.397$ | simulated |
+| 3 | $0.661$ | $0.645$ | simulated |
+
+### Algorithms and programs
+
+**Algorithm C6.6.5.9 (intersection of two ordered lists, added by C6).** Input: increasing lists $a_1<\dots<a_p$ and $b_1<\dots<b_q$. Output: the common entries, in increasing order.
+
+Node: 6.5-alg-inverted · Lean: not yet stated
+
+*The idea.* Keep one position in each list. Advance the one that holds the smaller value. When the two values are equal, output the value and advance both.
 
 *The steps.*
 
@@ -55,41 +154,17 @@ function intersect(a, b):
     return out
 ```
 
-*Invariant.* Every common entry smaller than $\min(a_i,b_j)$ is already in `out`, and `out` is increasing.
+*A worked run.* $a=(1,3,5,8)$, $b=(2,3,4,8,9)$. The pairs $(a_i,b_j)$ that the loop compares are $(1,2)$, $(3,2)$, $(3,3)$ found, $(5,4)$, $(5,8)$, $(8,8)$ found, and then $a$ is used up. The output is $(3,8)$ after $6$ turns of the loop.
 
-*A worked run.* $a=(1,3,5,8)$, $b=(2,3,4,8,9)$. The pairs $(a_i,b_j)$ are $(1,2)$, $(3,2)$, $(3,3)$ found, $(5,4)$, $(5,8)$, $(8,8)$ found, then $a$ is used up. The output is $(3,8)$ after $6$ comparisons. Each comparison advances one or two positions, so the cost is at most $p+q-1$ comparisons.
+*Correctness.* Invariant: `out` holds, in increasing order, exactly the common entries that are smaller than $\min(a_i,b_j)$. It holds at the start, when `out` is empty. If $a_i<b_j$, then $a_i$ is smaller than every $b_{j'}$ with $j'\ge j$, and it is larger than every $b_{j'}$ with $j'<j$ that was passed, so $a_i$ is not common and can be skipped. The case $a_i>b_j$ is the same with the roles changed. If $a_i=b_j$, the value is common and it is larger than every entry in `out`. When one list is used up, no later entry of the other list can be common. Each turn increases $i+j$, so the loop stops.
 
-*Cost.* At most $p+q$ steps. The alternative, to look up each entry of the shorter list in the longer one, costs about $\min(p,q)\log\max(p,q)$ comparisons and does not merge OR queries.
+*Cost.* Each turn of the loop advances at least one position, and the loop stops when one list is used up, so it makes at most $p+q-1$ turns. The other method, to look up each entry of the shorter list in the longer one, costs about $\min(p,q)\lg\max(p,q)$ comparisons. It wins when one list is much shorter, but it does not serve an OR query.
 
-**Theorem C6.6.5.3 (compound attributes for partial queries; TAOCP Theorem 6.5S).** Let $n\ge1$. There are $\binom{n}{\lfloor n/2\rfloor}$ orderings of the attributes $\{1,\dots,n\}$ such that for every subset $S$ of the attributes some ordering has the elements of $S$ as its first $|S|$ entries.
+**Algorithm C6.6.5.10 (range query in a k-d tree, added by C6).** Input: the root of a $k$-d tree and a box $\prod_{i=1}^k[lo_i,hi_i]$. Output: the points of the tree that lie in the box.
 
-Node: Theorem 6.5S · Lean: not yet stated
+Node: 6.5-alg-kd · Lean: not yet stated
 
-*Explanation.* If the records are sorted in lexicographic order of the compound attribute given by an ordering, the records with given values on the first $|S|$ attributes are consecutive. So these $\binom n{\lfloor n/2\rfloor}$ sorted copies of the file answer every query that specifies exactly the attributes of $S$, for every $S$, by one binary search. The number cannot be smaller, because each ordering has only one prefix of size $\lfloor n/2\rfloor$ and there are $\binom{n}{\lfloor n/2\rfloor}$ such subsets.
-
-*Example.* For $n=3$ the three orderings $(1,2,3)$, $(3,1,2)$, $(2,3,1)$ have the prefixes $\{1\},\{1,2\}$; $\{3\},\{1,3\}$; $\{2\},\{2,3\}$. Together with the empty and the full set, all eight subsets occur.
-
-*Example.* For $n=4$ the six orderings $1234$, $4123$, $3142$, $3412$, $2341$, $2413$ give, with the prefixes of lengths $0$ to $4$, all $16$ subsets (checked by a program).
-
-*Plan of the proof.* Build a family of chains of subsets, each chain increasing by one element at a time and symmetric, which together contain every subset exactly once. A chain gives an ordering.
-
-*Proof.* Call a chain $A_0\subset A_1\subset\dots\subset A_r$ of subsets of $\{1,\dots,n\}$ with $|A_{i+1}|=|A_i|+1$ symmetric if $|A_0|+|A_r|=n$. Claim: the subsets of $\{1,\dots,n\}$ are partitioned into symmetric chains. For $n=0$ the one chain $(\emptyset)$ works. Given the partition for $n-1$, replace each chain $A_0\subset\dots\subset A_r$ by the two chains $A_0\subset\dots\subset A_r\subset A_r\cup\{n\}$ and, if $r\ge1$, $A_0\cup\{n\}\subset\dots\subset A_{r-1}\cup\{n\}$. Each is a chain of single steps. The first has $|A_0|+|A_r|+1=n$, so it is symmetric for $n$. The second has $|A_0|+1+|A_{r-1}|+1=|A_0|+|A_r|+1=n$ (as $|A_{r-1}|=|A_r|-1$ and $|A_0|+|A_r|=n-1$), so it is symmetric. Every subset of $\{1,\dots,n\}$ without $n$ is in the first chain of its old chain, and every subset with $n$ is in exactly one new chain. Each symmetric chain contains exactly one subset of size $\lfloor n/2\rfloor$, so there are $\binom n{\lfloor n/2\rfloor}$ chains. Write each chain as the ordering that lists the elements of $A_0$ (in any order), then the elements $A_1\setminus A_0,\dots,A_r\setminus A_{r-1}$ in turn, then the remaining attributes. The prefixes of this ordering include $A_0,\dots,A_r$, so every subset is a prefix of some ordering. $\square$
-
-**Definition C6.6.5.4 (k-d tree).** A $k$-d tree stores points of $\mathbb R^k$. A node on level $d$ (the root has level $0$) holds a point $p$ and compares the coordinate number $d\bmod k$: a new point $x$ goes to the left subtree if $x_c<p_c$ and to the right subtree otherwise, where $c=d\bmod k$.
-
-Node: 6.5-def-kdtree · Lean: not yet stated
-
-*Explanation.* For $k=1$ it is the binary search tree. The region of a node is the box cut out by the comparisons on the way from the root.
-
-*Example.* Insert the points $(5,4),(2,6),(8,1),(3,3),(7,7),(1,5),(9,8)$ in this order, with $k=2$. The root $(5,4)$ compares $x$. $(2,6)$ goes left ($2<5$), $(8,1)$ right. $(3,3)$ goes left of the root, then compares $y$ with $(2,6)$: $3<6$, so it is the left child of $(2,6)$. $(7,7)$ goes right, then $y$ against $(8,1)$: $7\ge1$, right child. $(1,5)$: left, left of $(2,6)$ by $y$? $5<6$ left, then it meets $(3,3)$ on level $2$ and compares $x$: $1<3$, left child of $(3,3)$. $(9,8)$: right of the root, right of $(8,1)$ by $y$, then level $2$ at $(7,7)$ compares $x$: $9\ge7$, right child.
-
-*Example.* A tie is broken to the right, so the points $(4,4)$ and $(4,9)$ inserted in this order into the tree whose root is $(4,4)$ place $(4,9)$ in the right subtree.
-
-**Algorithm C6.6.5.5 (range query in a k-d tree).** Input: the root, and the box $\prod[lo_i,hi_i]$. Output: the points in the box.
-
-Node: 6.5-def-kdtree · Lean: not yet stated
-
-*The idea.* At a node on level $d$ with $c=d\bmod k$, go left only if the box reaches below the node's coordinate, go right only if it reaches to it or above.
+*The idea.* At a node on level $d$ with $c=(d\bmod k)+1$, go left only if the box reaches below the coordinate $c$ of the node, and go right only if the box reaches that value or above.
 
 *The steps.*
 
@@ -97,56 +172,31 @@ Node: 6.5-def-kdtree · Lean: not yet stated
 function range(node, d, lo, hi):
     if node = nil: return
     if lo[i] <= node.p[i] <= hi[i] for all i: report node.p
-    c <- d mod k
+    c <- (d mod k) + 1
     if lo[c] < node.p[c]: range(node.left,  d + 1, lo, hi)
     if hi[c] >= node.p[c]: range(node.right, d + 1, lo, hi)
 ```
 
-*Invariant.* Every point in the subtree of a node lies in the region of the node, and the two tests skip only a subtree whose region has an empty intersection with the box.
+*A worked run.* On the tree of the k-d tree example, take the box $3\le x_1\le8$, $2\le x_2\le6$.
 
-*A worked run.* On the tree of the example the box is $3\le x\le8$, $2\le y\le6$. Root $(5,4)$: in the box, reported. $lo_x=3<5$, so go left; $hi_x=8\ge5$, go right. Node $(2,6)$ (level $1$, $y$): outside the box ($x=2$); $lo_y=2<6$, left; $hi_y=6\ge6$, right (nil). Node $(3,3)$ (level $2$, $x$): in the box, reported; $lo_x=3<3$ is false, so the left child $(1,5)$ is skipped; right is nil. Node $(8,1)$ (level $1$, $y$): outside ($y=1$); $lo_y=2<1$ false, so the left is skipped; $hi_y=6\ge1$, go right to $(7,7)$ (level $2$, $x$): outside ($y=7$); $lo_x=3<7$, left nil; $hi_x=8\ge7$, right to $(9,8)$: outside. The answer is $\{(5,4),(3,3)\}$. Six of the seven nodes were visited; the node $(1,5)$ was cut off.
+| Node | Level, $c$ | In the box? | Go left? | Go right? |
+|---|---|---|---|---|
+| $(5,4)$ | $0$, $1$ | yes, reported | $3<5$, yes | $8\ge5$, yes |
+| $(2,6)$ | $1$, $2$ | no ($x_1=2$) | $2<6$, yes | $6\ge6$, yes (nil) |
+| $(3,3)$ | $2$, $1$ | yes, reported | $3<3$, no | yes (nil) |
+| $(8,1)$ | $1$, $2$ | no ($x_2=1$) | $2<1$, no | $6\ge1$, yes |
+| $(7,7)$ | $2$, $1$ | no ($x_2=7$) | $3<7$, yes (nil) | $8\ge7$, yes |
+| $(9,8)$ | $3$, $2$ | no | (nil) | (nil) |
 
-*Cost.* One visit per node whose region meets the box. For a balanced tree and a box that fixes $t$ of the $k$ coordinates exactly, this is $O(N^{1-t/k})$ visits plus the answers.
+The answer is $\{(5,4),(3,3)\}$. Six of the seven nodes were visited. The node $(1,5)$ was cut off, because its region lies in $x_1<3$.
 
-**Definition C6.6.5.6 (quadtree).** In the plane, a node holds a point $p$, and a new point $x$ goes to one of four children according to the pair of the signs of $x_1-p_1$ and $x_2-p_2$, where the comparison with the value $0$ counts as non-negative. In $k$ dimensions a node has $2^k$ children.
+*Correctness.* Invariant: every point in the subtree of a node lies in the region of the node. A point of the left subtree has $x_c<p_c$, so if $lo_c\ge p_c$ no point of the left subtree is in the box. A point of the right subtree has $x_c\ge p_c$, so if $hi_c<p_c$ no point of the right subtree is in the box. So the two tests skip only subtrees with no answer, and every visited node is tested. Each call goes one level down, so the recursion stops.
 
-Node: 6.5-def-quadtree · Lean: not yet stated
-
-*Explanation.* A $k$-d tree makes a $2$-way choice by one coordinate. The quadtree makes the choice by all coordinates at once, so it is lower, and a node is larger.
-
-*Example.* Insert the seven points of the previous example, numbering the child $i=[x_1\ge p_1]+2[x_2\ge p_2]$. The root $(5,4)$ gets $(3,3)$ as child $0$, $(8,1)$ as child $1$, $(2,6)$ as child $2$, $(7,7)$ as child $3$. Then $(1,5)$ goes to child $2$ and below $(2,6)$ it is child $0$; $(9,8)$ goes to child $3$ and below $(7,7)$ as child $3$. The depths of the insertions are $0,1,1,1,1,2,2$.
-
-*Example.* In the same tree the query box of the previous run visits the root, $(3,3)$, $(8,1)$, $(2,6)$ and $(7,7)$ and reports $(5,4)$ and $(3,3)$. The subtree of $(2,6)$ meets the box only through its right part.
-
-**Mean insertion depth of random quadtrees (statement).** For $N$ points drawn independently and uniformly from $[0,1]^k$ the mean depth of the $N$-th insertion is $\frac2k\ln N+O(1)$. For $k=1$ this is the formula for binary search trees, $2\ln N$. The proof is in the papers listed in the notes and is not given here. A simulation made for this chapter (3000 random trees for each $k$, mean insertion depth of the $N$-th point minus $\frac2k\ln N$) gave the following, simulated, values.
-
-| $k$ | $N=100$ | $N=1000$ | $N=4000$ |
-|---|---|---|---|
-| 1 | -0.763 | -0.799 | -0.790 |
-| 2 | 0.396 | 0.427 | 0.378 |
-| 3 | 0.650 | 0.642 | 0.627 |
-
-The differences stay bounded, as the statement says.
-
-**Theorem C6.6.5.7 (random k-d trees have the shape of random binary search trees).** If the points are independent with continuous coordinates, the depth of the $N$-th insertion in a random $k$-d tree has the same distribution as in a random binary search tree on $N$ keys.
-
-Node: 6.5-def-kdtree · Lean: not yet stated
-
-*Explanation.* At each node only one coordinate is compared, and the coordinates of a point are independent of each other.
-
-*Example.* For $N=3$ and any $k$ the root is the first point, and the next two points both go to one side with probability $1/2$ and to different sides with probability $1/2$, as for a binary tree.
-
-*Example.* The mean depth of the third insertion is $\frac12\cdot1+\frac12\cdot2=1.5$ for every $k$.
-
-*Proof.* Claim: given that a set of $m$ points reaches a node, in the order of their arrival, they are independent and uniform in the region of the node. This holds at the root. The first of them, $x$, is stored at the node, with the coordinate $c$ of the level. The other $m-1$ points go left or right by comparing their coordinate $c$ with $x_c$; this is a comparison within the $m$ values of the coordinate $c$, which are independent and continuous, so the rank of $x_c$ among them is uniform on $1,\dots,m$, whatever the other coordinates are. So the left subtree gets $r-1$ points with $r$ uniform, and the points that go to one side keep their order of arrival and are independent and uniform in the half region (a conditioning of independent uniform points on a box). The claim holds for the two children. So the sizes of the subtrees follow the recurrence of the random binary search tree, the first point is the root of each subtree, and by induction the whole shape has the same distribution. $\square$
-
-### Algorithms and programs
-
-The algorithms of this file (intersection of ordered lists, range query in a k-d tree) are given with their hand runs above, next to the definitions.
+*Cost.* One visit for each node whose region meets the box and whose parent was visited. For a balanced tree and a query that fixes $t$ of the $k$ coordinates exactly, Bentley proved that the search takes $O(N^{1-t/k})$ steps; the book quotes this bound and other bounds for boxes and nearest neighbours.
 
 ### The exercises
 
-The table of the 20 exercises of Section 6.5 is in the second file of this chapter.
+The table of the 20 exercises of Section 6.5 is in the second file of this chapter. Exercise 6.5-1 gives the book's construction of the orderings of Theorem C6.6.5.3, and exercise 6.5-14 asks about deletion in quadtrees and k-d trees.
 
 ### Lean
 
@@ -154,4 +204,4 @@ Nothing of this file is stated in Lean yet.
 
 ### Notes and history
 
-Inverted files, the multilist method and the compound attributes of Lum are the first methods for secondary keys. The k-d tree is due to Bentley, the quadtree to Bentley and Finkel. The mean insertion depth of random quadtrees was found by Devroye and Laforest and by Flajolet, Gonnet, Puech and Robson.
+The first published method for secondary keys is by L. R. Johnson (1961), and the multilist system was developed at about the same time by N. S. Prywes and his coworkers. The compound attributes with permuted orderings are due to V. Y. Lum (1970). The grid file is due to Nievergelt, Hinterberger and Sevcik (1984). The quadtree is due to Finkel and Bentley (1974), and the k-d tree to Bentley (1975). The mean insertion depth of random quadtrees was found in 1988 by Devroye and Laforest and, independently, by Flajolet, Gonnet, Puech and Robson. For random k-d trees, Flajolet and Puech showed that a partial match query costs a little more than in a balanced tree; eqs. 6.5(5) and 6.5(6) give the small extra exponent.
