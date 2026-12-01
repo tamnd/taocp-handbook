@@ -1,0 +1,3 @@
+# Exercises of Section 5.2
+
+The exercises of this section train the two counting sorts of the section opening: comparison counting (Algorithm C) and distribution counting (Algorithm D). They ask for the effect of small changes of the scan order and of the test, for stability, for MIX programs with exact times, and for two designs that rearrange records in place after a table or a list sort. A good order by rating is 7, 1, 8, 4, 6, 2, 3, 5, 9, 10, 12, 13 and 11. Exercise 5.2-4 uses the counters of Program C, Exercise 5.2-9 is the analogue for Algorithm D, and Exercise 5.2-11 analyzes the algorithm of Exercise 5.2-10.
