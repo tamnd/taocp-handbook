@@ -20,6 +20,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 - X2: solutions of the exercises 1 to 20 of Section 4.2.4.
 - Handbook C4: Section 4.4 Radix Conversion (the four methods, decimal doubling and hand methods, long numbers, floating point, round trips and fast conversion), with the 19-exercise table; the Section 4.3.1 table now links the X2 solutions.
+- X2: solutions of the exercises 26 to 51 of Section 4.5.3, with the section introduction.
 - C4: Section 4.6.2 (Factorization of polynomials), with the squarefree test and the Frobenius identity, the Chinese remainder theorem, Berlekamp's null space method, random splitting with the exponent (p-1)/2, distinct-degree factorization, Hensel's lemma with proof, the Mignotte coefficient bound, recombination of lifted factors, the modular gcd, worked examples checked by program, and the table of the 41 exercises.
 - C4: Section 4.3.3 (How fast can we multiply?), with the three-product identity and the Toom-Cook method, the modular method with moduli 2^e-1, discrete Fourier transforms and the Schönhage-Strassen method with the precision analysis, Newton reciprocal and division, the real-time multiplier array, and the 19 exercises of the section.
 - C4: Section 4.3.2 (Modular arithmetic), with the residue representation, the Chinese remainder theorem, moduli of the form 2^e-1 with end-around carry, the greedy choice of moduli, the conversion to mixed-radix digits, comparison, and the theorem of Szabó, with the 14 exercises of the section.
