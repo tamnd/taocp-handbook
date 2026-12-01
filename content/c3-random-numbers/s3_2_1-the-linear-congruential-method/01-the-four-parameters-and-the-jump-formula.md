@@ -85,9 +85,8 @@ Node: 3.2.1-(5) · Lean: not yet stated
 
 *Proof.* For $a=1$ we use induction on $n$. For $n=0$ the claim is $X_0=X_0 \bmod m$, true since $0\le X_0<m$. If $X_n=(X_0+nc) \bmod m$, then $X_{n+1}=(X_n+c) \bmod m=(X_0+nc+c) \bmod m$, since adding a multiple of $m$ inside does not change the remainder. For $a=0$, $X_{n+1}=c \bmod m=c$ for each $n\ge0$ because $0\le c<m$. $\blacksquare$
 
-**Theorem C3.3.2.1.7 (the jump formula, TAOCP eq. 3.2.1(6)).** Let $a\ge2$ and $b=a-1$. For all $n\ge0$ and $k\ge0$,
-$$X_{n+k}=\bigl(a^kX_n+S_k\,c\bigr) \bmod m,\qquad S_k=\frac{a^k-1}{b}=1+a+\cdots+a^{k-1}.$$
-Also, the terms $Z_j=X_{jk}$ (every $k$th term) form a linear congruential sequence with multiplier $a^k \bmod m$, increment $S_kc \bmod m$ and start $X_0$.
+**Theorem C3.3.2.1.7 (the jump formula, TAOCP eq. 3.2.1(6)).** Let $a\ge2$ and $b=a-1$. The terms $Z_j=X_{jk}$ (every $k$th term) form a linear congruential sequence with multiplier $a^k \bmod m$, increment $S_kc \bmod m$ and start $X_0$, where $S_k=(a^k-1)/b=1+a+\cdots+a^{k-1}$. Also, for all $n\ge0$ and $k\ge0$,
+$$X_{n+k}=\bigl(a^kX_n+S_k\,c\bigr) \bmod m.$$
 
 Node: 3.2.1-(6) · Lean: not yet stated
 

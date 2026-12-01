@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- C3: Section 3.2.1, the Node line of the jump formula is directly after its statement.
 - C3: Section 3.2.1 (the four parameters, the jump formula, the reduction to c=1, pure periodicity and a jump-ahead algorithm).
 - C3: Section 3.1 (random numbers, the middle-square method, the loop theorem, the composed generator and a two-pointer loop finder).
 - C3: the outline of the volume Random numbers (Chapter 3 of Volume 2), the line in `outlines/README.md` and `volume.yaml`.
