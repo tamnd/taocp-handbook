@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X1: solutions of Section 1.4.1.
 - X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - X1: solutions of the exercises 1 to 22 of Section 1.2.10, with the Lean names of Section 1.2.9 corrected.
 - X1: Section 1.2.4 rechecked against the answers; exercise 46 gets the equivalent form.
