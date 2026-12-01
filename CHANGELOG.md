@@ -4,6 +4,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Fixed
+- C6 Section 6.2.1: audit: Algorithm U (uniform binary search) stated with a hand run, the running times of the MIX programs for binary, uniform and Fibonacci search (Eqs. (5), (7), (8), (9)) analysed, the missing ▶ marks on Exercises 1, 2 and 7, the N=10 example of the δ table replaced, history of binary, Fibonacci and interpolation search added, cross-reference fixes.
+
 ## v0.0.12 - 2026-12-02
 
 ### Added
@@ -61,7 +64,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 1 to 16 of Section 4.5.1.
 
 ### Fixed
-- C6 Section 6.2.1: audit: Algorithm U (uniform binary search) stated with a hand run, the running times of the MIX programs for binary, uniform and Fibonacci search (Eqs. (5), (7), (8), (9)) analysed, the missing ▶ marks on Exercises 1, 2 and 7, the N=10 example of the δ table replaced, history of binary, Fibonacci and interpolation search added, cross-reference fixes.
 - C6 Section 6.2: audit: the proof of the lemma on the symmetric order now proves both directions of each equivalence.
 - C6 Section 6.1: audit: the a-b law stated in its recursive form, the range of the Yule distribution widened to the source's $\theta<2$, $C_4=2.2073$ (was 2.2074), the count of distributions in the table, the tape theorem numbered, its tie-breaking second proof and its attribution to W. E. Smith (1956) added, wording fixes.
 - C6 Chapter 6: audit of the opening part: the Soundex table no longer reuses a pair of names from the source, the requires list matches the text, a stray remark removed from the notes, plain wording in the proof of the subset costs.
