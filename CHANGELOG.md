@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- C5: Section 5.5 (summary, history and bibliography: a cost model with comparisons and moves, exact counts with proofs, a measured table of eight internal sorts from stated inputs and generator, a guide to choosing a method, and the history of sorting with a table of dates) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.4.9 (disks and drums: access time and the mean latency of a partial track, the time of a P-way merge, optimal merge trees by a dynamic program, the ternary tree for seek-only cost, square-root buffers, forecasting, the Gilbreath principle, a windowed model of randomized striping, keysorting, Floyd's togetherness bound with proof, exact tables) (Refers to tamnd/taocp#7, S6).
 - X3: solutions of the exercises 1 to 12 of Section 5.3.1.
 

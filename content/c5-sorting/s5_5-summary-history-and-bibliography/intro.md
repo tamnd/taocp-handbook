@@ -1,0 +1,3 @@
+# Summary, history and bibliography
+
+This chapter closes the study of sorting. It fixes a cost model with two counts, key comparisons and record moves, and measures eight internal sorting methods in it with programs of the handbook, on stated inputs and a stated generator. It proves exact counts for three of the methods. It gives a guide that maps a situation, the size, the length of the records, the need for stability, the order of the input and the kind of memory, to a method, and it ties each rule to a number of the tables. The second file tells the history of sorting from the card machines of the census to the surveys of the 1950s, with a table of dates. The measured numbers are about the model of the handbook and about no real machine.
