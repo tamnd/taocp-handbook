@@ -23,6 +23,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C4 chapter 4.6.1 (Division of polynomials): division, pseudo-division, content, Euclid and subresultant gcd, resultant, Sturm, with hand runs and verified examples.
 
 - X2: solutions of the exercises 1 to 18 of Section 4.6.4.
+- X2: solutions of the exercises 19 to 37 of Section 4.6.4.
 - C4: the outline of Volume C4 (Arithmetic): 19 sections of Chapter 4 with 235 items, the page plan of 550 pages, and the volume file.
 - X2: solutions of the exercises 1 to 5 of Section 4.6.
 - C4: Section 4.5.1 (Fractions), with the opening text of Section 4.5: fractions in lowest terms, the product, sum and quotient with the proof that the results are in lowest terms, the mediant rounding rule and slash systems, 3 algorithms run by hand, and the table of the 16 exercises.
