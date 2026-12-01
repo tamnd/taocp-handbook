@@ -9,6 +9,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 16 to 30 of Section 1.2.4.
 - X1: solutions of the exercises 1 to 15 of Section 1.2.1.
 - Volume C1, Section 1.4.1: Subroutines, with the linkage theorem, the counts of space and time, and the programs with several entrances and exits.
+- X1: solutions of the exercises 16 to 30 of Section 1.2.3.
 - X1: solutions of the exercises 1 to 17 of Section 1.2.6.
 - X1: solutions of the exercises 1 to 9 of Section 1.1.
 - X1: solutions of the exercises 1 to 15 of Section 1.2.4.
