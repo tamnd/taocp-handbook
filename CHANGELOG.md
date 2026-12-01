@@ -12,6 +12,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C5 5.3.3 minimum-comparison selection: V and W, the counting lower bound, Theorem S with a runner-up tournament, replacement selection, linear selection with a full proof, exact tables for n up to 8.
 - C5: Section 5.3.2 (merging: the first bounds, M(m,m)=2m-1 by an adversary, the binary merge with its worst case m+floor(n/2^t)-1+tm, the exact table of M(m,n) by search) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.4.2 (the polyphase merge: perfect distributions, merge numbers, the passes n/delta, dummy runs and the optimum placement, the horizontal distribution, exact tables) (Refers to tamnd/taocp#7, S6).
+- C5: Section 5.4.3 (the cascade merge: perfect distributions, the growth ratio 1/(2 sin(pi/(4T-2))), passes with and without one-way merges, dummy runs, comparison with the polyphase merge) (Refers to tamnd/taocp#7, S6).
 - C5: Sections 5.4 (external sorting, runs, passes, the tape and disk models, the balanced merge) and 5.4.1 (the tree of losers, replacement selection, the number of runs, natural selection) (Refers to tamnd/taocp#7, S6).
 - Handbook C5 section 5.2.2 (sorting by exchanging), part 3: radix exchange, exercises 34 to 56.
 - X3: solutions of the exercises 13 to 23 of Section 5.2.4.
