@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Keysorting and the togetherness rating
@@ -32,7 +32,7 @@ The part has four results. Algorithm C5.5.4.9.20 is the keysort. Definition C5.5
 
 ### Definitions, results and proofs
 
-**Definition C5.5.4.9.17 (the elevator model for rearrangement and the togetherness rating, after Floyd).** There are $n$ floors, and each floor holds $b$ people. An elevator holds $m$ people and is empty at the start. Each person has a destination floor in $1,\ldots,n$, and each floor is the destination of exactly $b$ people. A place is a floor or the elevator. A stop is at one floor. At a stop, the people of that floor and of the elevator are put again in the $b+m$ seats of the two places in any way, with at most $b$ on the floor and at most $m$ in the elevator. The aim is to bring every person to the destination floor with the elevator empty. For a configuration let $s_{pj}$ be the number of people in place $p$ with destination $j$. The togetherness rating is $t=\sum_{p}\sum_{j=1}^{n}F(s_{pj})$, where $F(0)=F(1)=0$ and, for $k\ge2$, $F(k)$ is the least external path length of a binary tree with $k$ leaves.
+**Definition C5.5.4.9.17 (the elevator model for rearrangement and the togetherness rating, after Floyd).** There are $n$ floors, and each floor holds $b$ people. An elevator holds $m$ people and is empty at the start. Each person has a destination floor in $1,\ldots,n$, and each floor is the destination of exactly $b$ people. A place is a floor or the elevator. A stop is at one floor. At a stop, the people of that floor and of the elevator are put again in the $b+m$ seats of the two places in any way, with at most $b$ on the floor and at most $m$ in the elevator. The aim is to bring every person to the destination floor with the elevator empty. For a configuration let $s_{pj}$ be the number of people in place $p$ with destination $j$. The togetherness rating is $t=\sum_{p}\sum_{j=1}^{n}F(s_{pj})$, where $F(0)=F(1)=0$ and, for $k\ge2$, $F(k)$ is the least sum of the depths of the leaves over all binary trees that have $k$ leaves, the least external path length.
 
 Node: 5.4.9-def-togetherness · Lean: not yet stated
 
@@ -40,7 +40,7 @@ Node: 5.4.9-def-togetherness · Lean: not yet stated
 
 *Example 2.* After the first stop at floor 1 of Example 1 the elevator holds the destinations $2,3$ and the floors hold $\emptyset$, $\{3,1\}$, $\{1,2\}$, and $t=0$. After one more stop at floor 2 that leaves $\{1,2\}$ on floor 2 and takes both $3$ into the elevator, the elevator holds $3,3$ and $t=F(2)=2$.
 
-**Lemma C5.5.4.9.18 (the function $F$, added by the handbook).** (a) For $n\ge1$ and $q=\lceil\lg n\rceil$, $F(n)=nq-2^q+n$. (b) $F(a)+F(c)\le F(a+c)$ for all $a,c\ge0$. (c) $F(a+c)\le F(a)+F(c)+a+c$ for all $a,c\ge0$.
+**Lemma C5.5.4.9.18 (the function $F$; (a) and (c) are Eqs. 5.4.9-(25) and (27), (b) is added by the handbook).** (a) For $n\ge1$ and $q=\lceil\lg n\rceil$, $F(n)=nq-2^q+n$. (b) $F(a)+F(c)\le F(a+c)$ for all $a,c\ge0$. (c) $F(a+c)\le F(a)+F(c)+a+c$ for all $a,c\ge0$.
 
 Node: 5.4.9-lem-entropy · Lean: not yet stated
 
@@ -56,7 +56,7 @@ Node: 5.4.9-lem-entropy · Lean: not yet stated
 
 *Example 2.* Part (c) with $a=3$, $c=2$: $F(5)=12\le F(3)+F(2)+5=5+2+5=12$, and the equality holds. Part (b) with the same numbers: $F(3)+F(2)=7\le12$.
 
-**Theorem C5.5.4.9.19 (Floyd's bound on the number of stops).** Let $t$ be the togetherness rating of the start configuration of the model of Definition C5.5.4.9.18. Every schedule that brings all people to their destinations makes at least $\lceil(nF(b)-t)/(b+m)\rceil$ stops.
+**Theorem C5.5.4.9.19 (Floyd's bound on the number of stops).** Let $t$ be the togetherness rating of the start configuration of the model of Definition C5.5.4.9.17. Every schedule that brings all people to their destinations makes at least $\lceil(nF(b)-t)/(b+m)\rceil$ stops.
 
 Node: 5.4.9-thm-floyd · Lean: not yet stated
 
@@ -66,9 +66,9 @@ Node: 5.4.9-thm-floyd · Lean: not yet stated
 
 *Example 1.* The building of Definition C5.5.4.9.17, Example 1: $nF(b)=6$, $t=0$, $b+m=4$. The bound is $\lceil6/4\rceil=2$ stops. The least number of stops, found by a breadth-first search over all configurations, is $5$ (Table 2).
 
-*Example 2.* $n=6$, $b=6$, $m=6$ and all $s_{pj}\le1$. Then $t=0$ and $F(6)=16$, so the bound is $\lceil96/12\rceil=8$ stops.
+*Example 2.* $n=5$, $b=4$, $m=2$, and each floor holds four people with four different destinations, so all $s_{pj}\le1$. Then $t=0$ and $F(4)=8$, so the bound is $\lceil40/6\rceil=7$ stops.
 
-*Why records are like people.* Let a disk hold $n$ blocks of $b$ records. Floor $i$ is block $i$, a person is a record, and the destination is the block where the record must end. The elevator is the memory with room for $m$ records. A read followed by a write of the same block is one stop. If no block holds two records for the same block, then $t=0$ and Theorem C5.5.4.9.19 gives at least $nF(b)/(b+m)$ stops, which is about $nb\lg b/(b+m)$ for large $b$. For $m$ small against $b$ this is about $N\lg b/m$ block operations with $N=nb$ records. A rearrangement needs more than a linear number of block operations in $N/b$ unless $m$ is large.
+*Why records are like people.* Let a disk hold $n$ blocks of $b$ records. Floor $i$ is block $i$, a person is a record, and the destination is the block where the record must end. The elevator is the memory with room for $m$ records. A read followed by a write of the same block is one stop. If no block holds two records for the same block, then $t=0$ and Theorem C5.5.4.9.19 gives at least $nF(b)/(b+m)$ stops, which is about $nb\lg b/(b+m)$ for large $b$. For $m$ large against $b$, $b+m$ is about $m$, and this is about $N\lg b/m$ block operations with $N=nb$ records. The bound is more than $n$, the number of stops of one pass over the blocks, exactly when $F(b)>b+m$, that is, when $m<F(b)-b$. So a rearrangement needs more than one pass unless the memory holds about $b\lg b$ records.
 
 ### Algorithms and programs
 
@@ -182,7 +182,7 @@ The table lists the 31 exercises of Section 5.4.9 in order. The ratings and mark
 
 ### Lean
 
-A search of the `TAOCP` folder of the Lean project (server3) for keysort and elevator finds no file on this topic. For Lemma C5.5.4.9.18(a), `Nat.clog` is the natural-number ceiling logarithm of Mathlib, and it can express $q=\lceil\lg n\rceil$. The function $F$, the elevator model and Theorem C5.5.4.9.19 are not in Lean yet.
+A search of the `TAOCP` folder of the Lean project for keysort and elevator finds no file on this topic. For Lemma C5.5.4.9.18(a), `Nat.clog` is the natural-number ceiling logarithm of Mathlib, and it can express $q=\lceil\lg n\rceil$. The function $F$, the elevator model and Theorem C5.5.4.9.19 are not in Lean yet.
 
 ### Notes and history
 

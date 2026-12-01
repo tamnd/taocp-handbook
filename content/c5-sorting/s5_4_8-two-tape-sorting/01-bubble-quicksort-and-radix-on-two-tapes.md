@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Bubble sort, quicksort and radix sort on two tapes
@@ -54,7 +54,7 @@ Case $g<P$. The $g$ larger elements to the left of $x$ are the $g$ largest eleme
 
 The new count of $x$ is $\max(g-P,0)$ in both cases. A file is sorted if and only if every count is 0. By induction the count after $r$ passes is $\max(g-rP,0)$, and it is 0 for all $x$ exactly when $rP\ge I$. $\square$
 
-*Example 1.* The file $5,2,7,1,6,3,4,0$ with $P=2$. The counts $g$ in file order are $0,1,0,3,1,3,3,7$. The file after the pass is $2,1,5,3,4,0,6,7$, and its counts in file order are $0,1,0,1,1,5,0,0$. The element 1 goes from 3 to 1, the element 3 from 3 to 1, the element 0 from 7 to 5, and the others from at most 1 to 0.
+*Example 1.* The file $5,2,7,1,6,3,4,0$ with $P=2$. The counts $g$ in file order are $0,1,0,3,1,3,3,7$. The file after the pass is $2,1,5,3,4,0,6,7$, and its counts in file order are $0,1,0,1,1,5,0,0$. The elements 1, 3 and 4 go from 3 to 1, the element 0 goes from 7 to 5, and the elements 5, 2, 7 and 6 go from at most 1 to 0.
 
 *Example 2.* The same file with $P=3$. The pass writes $1,2,3,4,0,5,6,7$, and the counts in file order are $0,0,0,0,4,0,0,0$, so only the element 0 has a count above 0, and it has $7-3=4$. The file is sorted after $\lceil7/3\rceil=3$ passes.
 
@@ -108,11 +108,11 @@ Node: 5.4.8-thm-zones · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Algorithm C5.5.4.8.7 (order-$P$ bubble sort on two tapes).** Input: a file on tape A, $P\ge1$, and room in memory for $P+1$ records. Output: the sorted file on tape A.
+**Algorithm C5.5.4.8.7 (order-$P$ bubble sort on two tapes).** Input: a file on tape A, $P\ge1$, and room in memory for $P+1$ records. Output: the sorted file on the tape that the last pass writes.
 
 Node: 5.4.8-alg-order-p-bubble · Lean: not yet stated
 
-*The idea.* Make passes. Each pass reads one tape forward and writes the other tape forward, with the priority queue of the Definition. The roles of the tapes change after each pass. Stop when a pass finds that the file is in order.
+*The idea.* Make passes. Each pass reads one tape forward and writes the other tape forward, with the priority queue of Definition C5.5.4.8.1. The roles of the tapes change after each pass. Stop after the first pass whose output is in order.
 
 *The steps.*
 
@@ -136,11 +136,11 @@ procedure OrderPBubble(src, dst, P):
     return src
 ```
 
-*A worked run.* $P=2$ and the file $5,2,7,1,6,3,4,0$ on tape A. Pass 1 writes $2,1,5,3,4,0,6,7$ on B. Pass 2 reads B and writes $1,2,3,0,4,5,6,7$ on A. Pass 3 writes $1,0,2,3,4,5,6,7$ on B. Pass 4 writes $0,1,2,3,4,5,6,7$ on A. Pass 5 finds no write below the last one, so the file is sorted. The largest count is $I=7$, and $\lceil7/2\rceil=4$ passes change the file, and the fifth pass only checks.
+*A worked run.* $P=2$ and the file $5,2,7,1,6,3,4,0$ on tape A. Pass 1 writes $2,1,5,3,4,0,6,7$ on B. Pass 2 reads B and writes $1,2,3,0,4,5,6,7$ on A. Pass 3 writes $1,0,2,3,4,5,6,7$ on B. Pass 4 writes $0,1,2,3,4,5,6,7$ on A. In pass 4 no record written is smaller than the one before it, so `sorted` stays true and the loop stops with the sorted file on A. The largest count is $I=7$, and $\lceil7/2\rceil=4$ passes are made, as Theorem C5.5.4.8.2 predicts.
 
-*Correctness.* Invariant: after $r$ passes the count of each element is $\max(g-rP,0)$ (the Theorem on inversions). The loop ends when a pass writes an increasing sequence, which means the pass found the file already sorted, and the output equals its input.
+*Correctness.* Invariant: after $r$ passes the count of each element is $\max(g-rP,0)$ (Theorem C5.5.4.8.2). The flag `sorted` is true at the end of a pass exactly when the pass wrote an increasing sequence, that is, when its output is sorted. By the invariant the output of pass $r$ is sorted exactly when $rP\ge I$. So the loop stops after the first such pass, and the tape it wrote holds the sorted file.
 
-*Cost.* The sort makes $\lceil I/P\rceil+1$ passes, and each pass reads and writes $N$ records, $O(\log P)$ comparisons for each record with a heap. For $P=1$ the cost is the bubble sort. The mean number of passes is in Table 1. The sort reads each tape forward only, so it needs no backward reading.
+*Cost.* The sort makes $\max(1,\lceil I/P\rceil)$ passes (one pass when the input is already sorted), and each pass reads and writes $N$ records, $O(\log P)$ comparisons for each record with a heap. For $P=1$ the cost is the bubble sort. The mean number of passes is in Table 1. The sort reads each tape forward only, so it needs no backward reading.
 
 **Algorithm C5.5.4.8.8 (quicksort on two stacks).** Input: a subfile of $n$ records with distinct keys on the top of tape $s$, a target tape $d$ (either $s$ or the other tape), and $M$, the number of records that fit in memory. Output: the same records, sorted in the order of tape $d$, as the top of tape $d$, and the records are no longer on tape $s$ unless $d=s$.
 
@@ -218,7 +218,7 @@ procedure TwoTapeRadix(A, B, b):
 
 #### Table 1: the maximal inversion count and the passes of the bubble sort
 
-Exact, from the formulas of the Theorem on the number of passes, with rational arithmetic. The column $\mathbb E[I]$ is the mean of $I$. The last column is the asymptotic formula $N-\sqrt{\pi N/2}+\frac23$. The exact value of $\mathbb E[I]$ was also found by running all $N!$ permutations for $N\le7$, with the same result.
+Exact, from the formulas of Theorem C5.5.4.8.3, with rational arithmetic. The column $\mathbb E[I]$ is the mean of $I$. The last column is the asymptotic formula $N-\sqrt{\pi N/2}+\frac23$. The exact value of $\mathbb E[I]$ was also found by running all $N!$ permutations for $N\le7$, with the same result.
 
 | $N$ | $\mathbb E[I]$ exact | decimal | $N-\sqrt{\pi N/2}+\frac23$ | mean passes, $P=1$ | $P=2$ | $P=3$ |
 |---|---|---|---|---|---|---|
@@ -232,7 +232,7 @@ Exact, from the formulas of the Theorem on the number of passes, with rational a
 | 256 | | 236.5776 | 236.6136 | | | |
 | 1000 | | 961.0152 | 961.0334 | | | |
 
-The mean number of passes is $\sum_r\bigl(1-\Pr(I\le rP)\bigr)$, the number of passes that change the file. The check pass of the algorithm is one more.
+The mean of $\lceil I/P\rceil$ is $\sum_{r\ge0}\bigl(1-\Pr(I\le rP)\bigr)$. Algorithm C5.5.4.8.7 makes $\max(1,\lceil I/P\rceil)$ passes, which is one more than $\lceil I/P\rceil$ only for the sorted input, so its mean number of passes is larger by $1/N!$.
 
 #### Table 2: one pass and four passes of the bubble sort, $P=2$
 
@@ -288,7 +288,7 @@ The table lists the 10 exercises of Section 5.4.8. The ratings and markers come 
 
 ### Lean
 
-A search of the `TAOCP` folder of the Lean project (server3) for the words tape, bubble, quicksort, two-tape and elevator finds no file on this topic. Mathlib has `Nat.choose`, `Nat.factorial` and the harmonic numbers, which the formulas of this chapter use, but no statement of the order-$P$ bubble sort, of the quicksort recurrences or of the Hennie and Stearns simulation. All results here are not in Lean yet.
+A search of the `TAOCP` folder of the Lean project for the words tape, bubble, quicksort, two-tape and elevator finds no file on this topic. Mathlib has `Nat.choose`, `Nat.factorial` and the harmonic numbers, which the formulas of this chapter use, but no statement of the order-$P$ bubble sort, of the quicksort recurrences or of the Hennie and Stearns simulation. All results here are not in Lean yet.
 
 ### Notes and history
 
