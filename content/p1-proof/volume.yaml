@@ -1,0 +1,6 @@
+number: P1
+title: Proof, induction and invariants
+subtitle: Logic, sets, induction, recursion and loop invariants, for the reader of TAOCP Sections 1.1 and 1.2.1
+level: prereq
+requires: [P0]
+spine: ["Velleman, How to Prove It, third edition (Vel19), Chapters 1 to 6", "Lehman, Leighton and Meyer, Mathematics for Computer Science (LLM18), Chapters 1 to 6 and 9"]
