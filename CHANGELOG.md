@@ -9,6 +9,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 1 to 22 of Section 2.3.2.
 - X1: solutions of the exercises 1 to 15 of Section 2.3.4.4.
 - X1: solutions of the exercises 16 to 30 of Section 2.3.4.4.
+- P1 Chapter 7: relations, equivalence, partial orders, well-founded relations, with 30 exercises and solutions
 - P1 Chapter 6 (Recursion and structural induction): recursive definitions, lists and trees, recursive algorithms, with 30 exercises and their solutions.
 - X1: solutions of the exercises 1 to 24 of Section 2.2.6.
 - P1 Chapter 5 (Strong induction and well ordering): strong induction, well ordering and the division theorem, the gcd, Bezout and the proof of Algorithm 1.1E, with 30 exercises and their solutions.

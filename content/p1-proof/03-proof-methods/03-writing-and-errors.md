@@ -51,7 +51,7 @@ Lean: `push_neg` and `use a` for a goal `¬ ∀ x, P x` (Mathlib).
 
 The rules for the text of a proof are these.
 
-1. State what is to be proved, and say which method is in use at the start: "by contradiction", "by cases", "we prove both directions".
+1. State what is to be proved, and say which method is in use at the start: "by contradiction", "by cases", "prove both directions".
 2. Introduce each symbol before it is used, with its type: "let $n$ be an integer". Do not reuse a symbol for two objects.
 3. Give a reason with each step, or make the reason clear from the step. "Since $n = 2k$" or "by rule 2 of the division theorem" are reasons.
 4. Say what is assumed and what is proved. A line that is only assumed must not appear as if it were proved.

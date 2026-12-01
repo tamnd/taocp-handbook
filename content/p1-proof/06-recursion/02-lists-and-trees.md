@@ -33,7 +33,7 @@ Lean: `List.length`, `List.append` (written `++`) and `List.reverse`, with `List
 
 Lean: the tactic `induction xs with | nil => ... | cons a xs ih => ...` (Lean core).
 
-*Proof.* Every list has a length $n \ge 0$ (the number of uses of $\mathrm{cons}$). We prove by induction on $n$ that $P(x)$ holds for each list of length $n$. For $n = 0$ the list is $\mathrm{nil}$. A list of length $n + 1$ is $\mathrm{cons}(a, x)$ with $x$ of length $n$, for which $P(x)$ holds by the hypothesis of the induction, and the step gives $P(\mathrm{cons}(a, x))$. $\square$
+*Proof.* Every list has a length $n \ge 0$ (the number of uses of $\mathrm{cons}$). Prove by induction on $n$ that $P(x)$ holds for each list of length $n$. For $n = 0$ the list is $\mathrm{nil}$. A list of length $n + 1$ is $\mathrm{cons}(a, x)$ with $x$ of length $n$, for which $P(x)$ holds by the hypothesis of the induction, and the step gives $P(\mathrm{cons}(a, x))$. $\square$
 
 **Theorem P1.6.17 (laws of lists).** For all lists $x, y, z$:
 

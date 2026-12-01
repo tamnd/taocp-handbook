@@ -82,7 +82,7 @@ Lean: `Set.image_union`, `Set.preimage_union`, `Set.preimage_inter`, `Set.image_
 
 *Proof.* Rule 1 for images: $b \in f(S \cup S')$ if and only if $b = f(a)$ for some $a \in S$ or $a \in S'$, which says that $b \in f(S)$ or $b \in f(S')$. Rule 1 for preimages and rule 2: $a \in f^{-1}(T \cup T')$ if and only if $f(a) \in T$ or $f(a) \in T'$, and the same with "and" for the intersection. Rule 3: if $b = f(a)$ with $a \in S \cap S'$, then $b \in f(S)$ and $b \in f(S')$. Now let $f$ be injective and $b \in f(S) \cap f(S')$. Then $b = f(a) = f(a')$ with $a \in S$ and $a' \in S'$, and injectivity gives $a = a'$, so $a \in S \cap S'$ and $b \in f(S \cap S')$. $\square$
 
-**Example P1.2.41.** The inclusion in rule 3 may be proper. For $f(x) = x^2$, $S = \{-1\}$ and $S' = \{1\}$, we have $S \cap S' = \emptyset$ and $f(S \cap S') = \emptyset$, but $f(S) \cap f(S') = \{1\}$.
+**Example P1.2.41.** The inclusion in rule 3 may be proper. For $f(x) = x^2$, $S = \{-1\}$ and $S' = \{1\}$, the sets satisfy $S \cap S' = \emptyset$ and $f(S \cap S') = \emptyset$, but $f(S) \cap f(S') = \{1\}$.
 
 **Example P1.2.42.** For $f(n) = \lfloor n / 3 \rfloor$, $T = \{0, 1\}$ and $T' = \{1, 2\}$: $f^{-1}(T \cap T') = f^{-1}(\{1\}) = \{3, 4, 5\}$, and $f^{-1}(T) \cap f^{-1}(T') = \{0, \dots, 5\} \cap \{3, \dots, 8\} = \{3, 4, 5\}$.
 

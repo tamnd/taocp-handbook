@@ -20,7 +20,7 @@ reviewed_by: []
 
 **Exercise 5.1-5.** The proof is in the text. $1001 = 7 \cdot 11 \cdot 13$ and $1024 = 2^{10}$, ten factors of $2$.
 
-**Exercise 5.1-6.** The proof is in the text. For $n = 1000$ we have $2^9 = 512 \le 1000 < 1024 = 2^{10}$, so $\lfloor \log_2 1000 \rfloor = 9$ and $T(1000) = 10$. As a check, the sequence $1000, 500, 250, 125, 62, 31, 15, 7, 3, 1$ has ten terms.
+**Exercise 5.1-6.** The proof is in the text. For $n = 1000$, $2^9 = 512 \le 1000 < 1024 = 2^{10}$, so $\lfloor \log_2 1000 \rfloor = 9$ and $T(1000) = 10$. As a check, the sequence $1000, 500, 250, 125, 62, 31, 15, 7, 3, 1$ has ten terms.
 
 **Exercise 5.1-7.** The proof is in the text. For $100$ the largest Fibonacci number at most $100$ is $F_{11} = 89$, then $11$ has the largest $F_6 = 8$, then $3 = F_4$. So $100 = 89 + 8 + 3$.
 

@@ -35,7 +35,7 @@ It ends, and the answer is $\gcd(m, n)$.
 
 Lean: the function is `Nat.gcd`, which is defined by this recursion, and `Nat.gcd_rec` states it.
 
-*Proof.* The algorithm ends by the theorem of Section 2. For the answer we prove by strong induction on $n \ge 1$ the statement $P(n)$: for every positive $m$, the algorithm started on $(m, n)$ ends with the answer $\gcd(m, n)$. Let $n \ge 1$ and assume $P(j)$ for $1 \le j < n$. Let $m \ge 1$ and let $r$ be the remainder of $m$ by $n$, so $m = qn + r$ and $0 \le r < n$. If $r = 0$, the algorithm answers $n$, and $n \mid m$, so the common divisors of $m$ and $n$ are the divisors of $n$, with greatest element $n$. If $r > 0$, the algorithm continues on $(n, r)$ with $1 \le r < n$, and by the hypothesis it ends with the answer $\gcd(n, r)$. By the key lemma $\gcd(n, r) = \gcd(m, n)$. $\square$
+*Proof.* The algorithm ends by the theorem of Section 2. For the answer, prove by strong induction on $n \ge 1$ the statement $P(n)$: for every positive $m$, the algorithm started on $(m, n)$ ends with the answer $\gcd(m, n)$. Let $n \ge 1$ and assume $P(j)$ for $1 \le j < n$. Let $m \ge 1$ and let $r$ be the remainder of $m$ by $n$, so $m = qn + r$ and $0 \le r < n$. If $r = 0$, the algorithm answers $n$, and $n \mid m$, so the common divisors of $m$ and $n$ are the divisors of $n$, with greatest element $n$. If $r > 0$, the algorithm continues on $(n, r)$ with $1 \le r < n$, and by the hypothesis it ends with the answer $\gcd(n, r)$. By the key lemma $\gcd(n, r) = \gcd(m, n)$. $\square$
 
 **Example P1.5.25.** For $m = 544$ and $n = 119$ the steps are $544 = 4 \cdot 119 + 68$, $119 = 1 \cdot 68 + 51$, $68 = 1 \cdot 51 + 17$, $51 = 3 \cdot 17 + 0$. The answer is $17$, in four divisions. For $(2024, 1024)$ the answer is $8$ in five divisions.
 
@@ -43,7 +43,7 @@ Lean: the function is `Nat.gcd`, which is defined by this recursion, and `Nat.gc
 
 Lean: `Nat.gcd_eq_gcd_ab : (Nat.gcd x y : ℤ) = x * Nat.gcdA x y + y * Nat.gcdB x y` (Mathlib).
 
-*Proof.* The set $L$ of positive integers of the form $mx + ny$ is nonempty, since it holds $m^2 + n^2 > 0$. By well ordering let $g = mx_0 + ny_0$ be its least element. We show that $g$ divides $m$. By the division theorem $m = qg + r$ with $0 \le r < g$. Then $r = m - qg = m(1 - qx_0) + n(-qy_0)$ has the form $mx + ny$, and if $r > 0$ it would be an element of $L$ smaller than $g$. So $r = 0$ and $g \mid m$. The same proof gives $g \mid n$. Thus $g$ is a common divisor, and $g \le \gcd(m, n)$. Conversely, $\gcd(m, n)$ divides $mx_0 + ny_0 = g$, so $\gcd(m, n) \le g$. Hence $g = \gcd(m, n)$. $\square$
+*Proof.* The set $L$ of positive integers of the form $mx + ny$ is nonempty, since it holds $m^2 + n^2 > 0$. By well ordering let $g = mx_0 + ny_0$ be its least element. To show that $g$ divides $m$, use the division theorem: $m = qg + r$ with $0 \le r < g$. Then $r = m - qg = m(1 - qx_0) + n(-qy_0)$ has the form $mx + ny$, and if $r > 0$ it would be an element of $L$ smaller than $g$. So $r = 0$ and $g \mid m$. The same proof gives $g \mid n$. Thus $g$ is a common divisor, and $g \le \gcd(m, n)$. Conversely, $\gcd(m, n)$ divides $mx_0 + ny_0 = g$, so $\gcd(m, n) \le g$. Hence $g = \gcd(m, n)$. $\square$
 
 **Corollary P1.5.27.** A common divisor of $m$ and $n$ divides $\gcd(m, n)$. The equation $mx + ny = c$ has an integer solution iff $\gcd(m, n) \mid c$. Two integers are *coprime*, with $\gcd = 1$, iff $mx + ny = 1$ has a solution.
 
@@ -51,7 +51,7 @@ Lean: `Nat.gcd_eq_gcd_ab : (Nat.gcd x y : ℤ) = x * Nat.gcdA x y + y * Nat.gcdB
 
 **Lemma P1.5.28 (Euclid's lemma).** If $\gcd(a, b) = 1$ and $a \mid bc$, then $a \mid c$. If $p$ is a prime and $p \mid bc$, then $p \mid b$ or $p \mid c$.
 
-*Proof.* Let $ax + by = 1$. Then $c = acx + bcy$. Since $a \mid acx$ and $a \mid bc$, we get $a \mid c$. For the prime, if $p \nmid b$, then $\gcd(p, b) = 1$ since the only positive divisors of $p$ are $1$ and $p$, and the first part applies. $\square$
+*Proof.* Let $ax + by = 1$. Then $c = acx + bcy$. Since $a \mid acx$ and $a \mid bc$, it follows that $a \mid c$. For the prime, if $p \nmid b$, then $\gcd(p, b) = 1$ since the only positive divisors of $p$ are $1$ and $p$, and the first part applies. $\square$
 
 This lemma gives the uniqueness of a prime factorization, the second half of the theorem of Euclid: two factorizations of a number into primes agree up to the order of the factors. The proof is by strong induction using Euclid's lemma, and it is Exercise 9. Chapter 3 has shown that the lemma is false for a composite $a$: $6 \mid 2 \cdot 3$ but $6 \nmid 2$ and $6 \nmid 3$.
 
