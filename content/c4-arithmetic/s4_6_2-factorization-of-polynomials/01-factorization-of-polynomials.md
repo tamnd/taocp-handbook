@@ -1,7 +1,7 @@
 ---
 title: Factorization of polynomials
 follows: "4.6.2"
-nodes: [4.6.2-def-squarefree, 4.6.2-(5), 4.6.2-thm-gcd-derivative, 4.6.2-(7), 4.6.2-(9), 4.6.2-(8), 4.6.2-(14), 4.6.2-(13), 4.6.2-thm-berlekamp, 4.6.2-(16), 4.6.2-thm-distinct-degree, 4.6.2-(20), 4.6.2-(21), 4.6.2-thm-hensel, 4.6.2-thm-bound, 4.6.2-(24), 4.6.2-alg-squarefree, 4.6.2-alg-build-q, Algorithm 4.6.2N, Algorithm 4.6.2B, 4.6.2-ex-f2, Algorithm 4.6.2D, 4.6.2-alg-random-split, 4.6.2-alg-hensel-lift, Algorithm 4.6.2F, 4.6.2-alg-modular-gcd]
+nodes: [4.6.2-def-squarefree, 4.6.2-(5), 4.6.2-thm-gcd-derivative, 4.6.2-(7), 4.6.2-(9), 4.6.2-(8), 4.6.2-(14), 4.6.2-(13), 4.6.2-thm-berlekamp, 4.6.2-(16), 4.6.2-thm-distinct-degree, 4.6.2-(20), 4.6.2-(21), 4.6.2-thm-hensel, 4.6.2-thm-bound, 4.6.2-thm-recombine, 4.6.2-(24), 4.6.2-alg-squarefree, 4.6.2-alg-build-q, Algorithm 4.6.2N, Algorithm 4.6.2B, 4.6.2-ex-f2, Algorithm 4.6.2D, 4.6.2-alg-random-split, 4.6.2-alg-hensel-lift, Algorithm 4.6.2F, 4.6.2-alg-modular-gcd]
 sources: [Knu97]
 reads_with: []
 requires: [P2, P6, C4.4.6.1]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Factorization of polynomials
 
@@ -29,33 +29,33 @@ Section 4.6.2 factors polynomials. It has four parts. The first part works over 
 
 **Over $\mathbb Z$ a small prime is enough.** A factorization $u=vw$ over $\mathbb Z$ gives $u\equiv vw\pmod p$ for every $p$. Hensel's lemma lifts a factorization modulo $p$ with coprime factors to a unique one modulo $p^e$. When $p^e$ is larger than twice a bound on the coefficients of every possible factor, a true factor is the lifted product reduced to the range $(-p^e/2,p^e/2)$. So the work is: factor mod $p$, lift, and try the subsets of the lifted factors. The number of subsets is $2^{r-1}$ at most, and this is the weak point of the method.
 
-**A gcd needs no factoring.** The gcd of $u$ and $v$ modulo a prime $p$ is a multiple of the true gcd, so a gcd of degree $0$ modulo one prime proves that $u$ and $v$ are coprime over $\mathbb Z$. A gcd of larger degree is a candidate. Only a few primes are unlucky.
+**A gcd needs no factoring.** The gcd of $u$ and $v$ modulo a prime $p$ is a multiple of the true gcd reduced modulo $p$. If $p$ does not divide $\gcd(\ell(u),\ell(v))$, the true gcd keeps its degree modulo $p$, so a gcd of degree $0$ modulo one such prime proves that $u$ and $v$ are coprime over $\mathbb Z$. A gcd of larger degree is a candidate. Only a few primes are unlucky.
 
 **The order of this chapter.** The book gives Berlekamp's method first with the Chinese remainder theorem. This chapter keeps that order and gives short proofs of the facts that the algorithms rest on, in its own wording.
 
 ### Definitions, results and proofs
 
-**Definition C4.4.6.2.1 (squarefree polynomial, factorization into distinct irreducibles, TAOCP eq. 4.6.2-(1) to (4)).** Let $F$ be a field. A polynomial $u\in F[x]$ is squarefree when no polynomial $d$ of positive degree has $d^2\mid u$. For $F=\mathbb F_p$ and a monic $u$ the factorization $u=p_1^{e_1}\cdots p_r^{e_r}$ has distinct monic irreducible $p_j$ and exponents $e_j\ge1$. The derivative is $u'=\sum_k k\,u_kx^{k-1}$, taken modulo $p$.
+**Definition C4.4.6.2.1 (squarefree polynomial, factorization into distinct irreducibles, TAOCP eqs. 4.6.2(1) to 4.6.2(4)).** Let $F$ be a field. A polynomial $u\in F[x]$ is squarefree when no polynomial $d$ of positive degree has $d^2\mid u$. For $F=\mathbb F_p$ and a monic $u$ the factorization $u=p_1^{e_1}\cdots p_r^{e_r}$ has distinct monic irreducible $p_j$ and exponents $e_j\ge1$. The derivative is $u'=\sum_k k\,u_kx^{k-1}$, taken modulo $p$.
 
 Node: 4.6.2-def-squarefree · Lean: `Polynomial.Separable`, `Polynomial.separable_def` and, over a perfect field, `PerfectField.separable_iff_squarefree`, from Mathlib
 
-*Explanation.* The letters $p_j$ are the irreducible factors and $p$ is the prime. The book also writes $p_j$ for both. This chapter writes the factors as $p_j$ only inside the factorization and uses $q$ for one irreducible polynomial elsewhere. The product rule $(vw)'=v'w+vw'$ holds for the derivative modulo $p$, because it holds for the formal derivative over any commutative ring.
+*Explanation.* The book uses the letter $p$ for the prime and $p_j$ for the irreducible factors. This chapter writes the factors as $p_j$ only inside the factorization and uses $q$ for one irreducible polynomial elsewhere. The product rule $(vw)'=v'w+vw'$ holds for the derivative modulo $p$, because it holds for the formal derivative over any commutative ring.
 
 *Example.* Over $\mathbb F_5$ take $u=(x^2+2)^2(x+3)=x^5+3x^4+4x^3+2x^2+4x+2$. It is not squarefree, because $(x^2+2)^2\mid u$. The polynomial $x^2+2$ is irreducible over $\mathbb F_5$, since $-2\equiv3$ is not a square modulo $5$ (the squares are $0,1,4$). The exponents of $u$ are $e_1=2$ for $x^2+2$ and $e_2=1$ for $x+3$.
 
-**Theorem C4.4.6.2.2 (the $p$-th power of a polynomial, TAOCP eq. 4.6.2-(5)).** Let $p$ be prime and $v\in\mathbb F_p[x]$. Then $v(x)^p=v(x^p)$. Hence if $u'=0$ and $u\in\mathbb F_p[x]$ then $u(x)=v(x)^p$ for a polynomial $v$ with $v(x^p)=u(x)$.
+**Theorem C4.4.6.2.2 (the $p$-th power of a polynomial, TAOCP eq. 4.6.2(5)).** Let $p$ be prime and $v\in\mathbb F_p[x]$. Then $v(x)^p=v(x^p)$. Hence if $u'=0$ and $u\in\mathbb F_p[x]$ then $u(x)=v(x)^p$ for a polynomial $v$ with $v(x^p)=u(x)$.
 
 Node: 4.6.2-(5) · Lean: `ZMod.expand_card` (it states `expand (ZMod p) p f = f ^ p`), from Mathlib
 
-*Explanation.* The book's identity (5) is the basis of every step of this section. It says that raising to the $p$-th power is a ring homomorphism of $\mathbb F_p[x]$, the Frobenius map, and that on coefficients it is the identity. The second sentence is the case that comes up when $\gcd(u,u')=u$.
+*Explanation.* The identity is used all through the section. It says that raising to the $p$-th power is a ring homomorphism of $\mathbb F_p[x]$, the Frobenius map, and that on coefficients it is the identity. The second sentence is the case that comes up when $\gcd(u,u')=u$.
 
 *Example.* Over $\mathbb F_5$ let $v=x^2+2x+3$. Then $v^5=x^{10}+2x^5+3=v(x^5)$. Its derivative is $10x^9+10x^4=0$, as the theorem predicts.
 
 *Proof.* The binomial coefficient $\binom pk$ is divisible by $p$ for $0<k<p$, because $p$ divides $p!$ and not $k!\,(p-k)!$. So $(a+b)^p=a^p+b^p$ in every commutative ring of characteristic $p$. By induction on the number of terms, $(\sum_k c_kx^k)^p=\sum_kc_k^px^{kp}$. Fermat's little theorem gives $c_k^p=c_k$ for each $c_k\in\mathbb F_p$. So $v(x)^p=\sum_kc_kx^{kp}=v(x^p)$. If $u'=0$ then $ku_k=0$ in $\mathbb F_p$ for all $k$, so $u_k=0$ unless $p\mid k$. Hence $u(x)=\sum_ju_{jp}x^{jp}=v(x^p)$ with $v(y)=\sum_ju_{jp}y^j$, and the first part gives $v(x^p)=v(x)^p$. $\square$
 
-**Theorem C4.4.6.2.3 (a polynomial is squarefree if and only if it is coprime to its derivative, TAOCP eq. 4.6.2-(2) to (4)).** Let $u\in\mathbb F_p[x]$ be nonzero. Then $u$ is squarefree if and only if $\gcd(u,u')=1$.
+**Theorem C4.4.6.2.3 (a polynomial is squarefree if and only if it is coprime to its derivative, TAOCP eqs. 4.6.2(2) to 4.6.2(4)).** Let $u\in\mathbb F_p[x]$ be nonzero. Then $u$ is squarefree if and only if $\gcd(u,u')=1$.
 
-Node: 4.6.2-thm-gcd-derivative · Lean: `Polynomial.separable_def` and `PerfectField.separable_iff_squarefree`, from Mathlib; the instance for `ZMod p` was not checked
+Node: 4.6.2-thm-gcd-derivative · Lean: `Polynomial.separable_def` and `PerfectField.separable_iff_squarefree`, from Mathlib, with the instance `PerfectField.ofFinite` for a finite field
 
 *Explanation.* The theorem gives the first test of the section. If the gcd $d$ is $1$, the polynomial is squarefree and the next steps apply. If $1\ne d\ne u$ then $d$ is a proper factor and both $d$ and $u/d$ are smaller problems. If $d=u$ then $u'=0$ and the previous theorem gives a $p$-th power. The statement can fail over a field that is not perfect, so the proof uses the $p$-th power theorem, which rests on the Frobenius map being the identity on $\mathbb F_p$.
 
@@ -63,7 +63,7 @@ Node: 4.6.2-thm-gcd-derivative · Lean: `Polynomial.separable_def` and `PerfectF
 
 *Proof.* Suppose $u=v^2w$ with $\deg v>0$. Then $u'=2vv'w+v^2w'$ is a multiple of $v$, so $v\mid\gcd(u,u')$ and the gcd is not $1$. Conversely suppose the gcd is not $1$. Let $q$ be an irreducible common divisor of $u$ and $u'$. Write $u=qw$. Then $u'=q'w+qw'$, so $q\mid q'w$. If $q\nmid w$ then $q\mid q'$ because $q$ is irreducible, and $\deg q'<\deg q$ forces $q'=0$. By the previous theorem $q=g(x)^p$ for a polynomial $g$ of positive degree, which contradicts the irreducibility of $q$ (it has the proper factor $g$, as $p\ge2$). So $q\mid w$ and $q^2\mid u$. Hence $u$ is not squarefree. $\square$
 
-**Theorem C4.4.6.2.4 (the Chinese remainder theorem for polynomials, TAOCP eq. 4.6.2-(7)).** Let $F$ be a field and let $u_1,\dots,u_r\in F[x]$ be nonconstant and pairwise coprime. For any $w_1,\dots,w_r\in F[x]$ there is exactly one $v\in F[x]$ with $\deg v<\deg u_1+\cdots+\deg u_r$ and $v\equiv w_j\pmod{u_j}$ for $1\le j\le r$.
+**Theorem C4.4.6.2.4 (the Chinese remainder theorem for polynomials, TAOCP exercise 4.6.2-3, used in eq. 4.6.2(7)).** Let $F$ be a field and let $u_1,\dots,u_r\in F[x]$ be nonconstant and pairwise coprime. For any $w_1,\dots,w_r\in F[x]$ there is exactly one $v\in F[x]$ with $\deg v<\deg u_1+\cdots+\deg u_r$ and $v\equiv w_j\pmod{u_j}$ for $1\le j\le r$.
 
 Node: 4.6.2-(7) · Lean: not yet stated
 
@@ -73,17 +73,17 @@ Node: 4.6.2-(7) · Lean: not yet stated
 
 *Proof.* Let $N=\sum_j\deg u_j$ and let $V$ be the space of polynomials of degree below $N$, of dimension $N$ over $F$. The map $\phi:V\to\prod_jF[x]/(u_j)$ with $\phi(v)=(v\bmod u_1,\dots,v\bmod u_r)$ is $F$-linear, and its target has dimension $\sum_j\deg u_j=N$. If $\phi(v)=0$ then every $u_j$ divides $v$, and since the $u_j$ are pairwise coprime their product divides $v$. The product has degree $N$ and $\deg v<N$, so $v=0$. Hence $\phi$ is injective, and it is bijective because the dimensions agree. Each target tuple $(w_j\bmod u_j)$ has one preimage. $\square$
 
-**Theorem C4.4.6.2.5 (the polynomial $x^p-x$, TAOCP eq. 4.6.2-(9) and (10)).** In $\mathbb F_p[x]$ one has $x^p-x=\prod_{s=0}^{p-1}(x-s)$. Consequently $v^p-v=\prod_{s=0}^{p-1}(v-s)$ for every polynomial $v\in\mathbb F_p[x]$, and the $p$ factors $v-s$ are pairwise coprime.
+**Theorem C4.4.6.2.5 (the polynomial $x^p-x$, TAOCP eqs. 4.6.2(9) and 4.6.2(10)).** In $\mathbb F_p[x]$ one has $x^p-x=\prod_{s=0}^{p-1}(x-s)$. Consequently $v^p-v=\prod_{s=0}^{p-1}(v-s)$ for every polynomial $v\in\mathbb F_p[x]$, and the $p$ factors $v-s$ are pairwise coprime.
 
 Node: 4.6.2-(9) · Lean: `FiniteField.roots_X_pow_card_sub_X`, from Mathlib (the roots of $X^q-X$ over a finite field with $q$ elements are all its elements)
 
-*Explanation.* The identity shows why the constants $0,\dots,p-1$ are the only values $s_j$ that can occur in a tuple of residues, and why $\gcd(u,v-s)$ over all $s$ gives all of $u$. 
+*Explanation.* The identity shows that a solution of $v^p\equiv v\pmod u$ is congruent to a constant modulo each irreducible factor of $u$, and that the gcds $\gcd(u,v-s)$ over all $s$ multiply to $u$.
 
 *Example.* For $p=5$ the product $x(x-1)(x-2)(x-3)(x-4)$ equals $x^5-10x^4+35x^3-50x^2+24x$ over $\mathbb Z$. Reduced modulo $5$ that is $x^5+0x^4+0x^3+0x^2+4x=x^5-x$.
 
 *Proof.* Each $s\in\{0,\dots,p-1\}$ satisfies $s^p=s$ by Fermat, so each $x-s$ divides $x^p-x$. The $p$ polynomials $x-s$ are pairwise coprime, since two of them differ by a nonzero constant. So their product, which is monic of degree $p$, divides $x^p-x$, which is monic of degree $p$. Hence they are equal. For the second claim substitute $v$ for $x$. Two factors $v-s$ and $v-s'$ differ by the nonzero constant $s'-s$, so a common divisor is a unit. $\square$
 
-**Theorem C4.4.6.2.6 (the solutions of $v^p\equiv v$, TAOCP eq. 4.6.2-(8)).** Let $u=p_1\cdots p_r$ be squarefree and monic over $\mathbb F_p$, with $p_j$ irreducible and distinct. A polynomial $v$ with $\deg v<\deg u$ satisfies $v^p\equiv v\pmod u$ if and only if there are constants $s_1,\dots,s_r\in\mathbb F_p$ with $v\equiv s_j\pmod{p_j}$ for all $j$. So there are exactly $p^r$ solutions, and they form a vector space over $\mathbb F_p$.
+**Theorem C4.4.6.2.6 (the solutions of $v^p\equiv v$, TAOCP eq. 4.6.2(8)).** Let $u=p_1\cdots p_r$ be squarefree and monic over $\mathbb F_p$, with $p_j$ irreducible and distinct. A polynomial $v$ with $\deg v<\deg u$ satisfies $v^p\equiv v\pmod u$ if and only if there are constants $s_1,\dots,s_r\in\mathbb F_p$ with $v\equiv s_j\pmod{p_j}$ for all $j$. So there are exactly $p^r$ solutions, and they form a vector space over $\mathbb F_p$.
 
 Node: 4.6.2-(8) · Lean: not yet stated
 
@@ -93,7 +93,7 @@ Node: 4.6.2-(8) · Lean: not yet stated
 
 *Proof.* If $v\equiv s_j\pmod{p_j}$ with $s_j\in\mathbb F_p$, then $v^p\equiv s_j^p=s_j\equiv v\pmod{p_j}$ for each $j$. The $p_j$ are pairwise coprime, so $v^p\equiv v\pmod u$. Conversely suppose $v^p\equiv v\pmod u$. Then $u$ divides $v^p-v=\prod_s(v-s)$. Each $p_j$ is irreducible, hence prime in $\mathbb F_p[x]$, so it divides some factor $v-s_j$. That is $v\equiv s_j\pmod{p_j}$. By the Chinese remainder theorem each tuple $(s_1,\dots,s_r)\in\mathbb F_p^r$ gives exactly one $v$ of degree below $\deg u$, so there are $p^r$ solutions. The set of solutions is closed under addition and under multiplication by constants, because $(v_1+v_2)^p=v_1^p+v_2^p$ and $(cv)^p=c^pv^p=cv^p$. $\square$
 
-**Theorem C4.4.6.2.7 (splitting by $\gcd(u,v-s)$, TAOCP eq. 4.6.2-(14)).** Let $u$ be monic and squarefree over $\mathbb F_p$ and let $v$ satisfy $v^p\equiv v\pmod u$. Then $u=\prod_{s=0}^{p-1}\gcd(u,v-s)$, with pairwise coprime factors. If $v\equiv s_j\pmod{p_j}$ for the irreducible factors $p_j$ of $u$, then $\gcd(u,v-s)$ is the product of those $p_j$ with $s_j=s$.
+**Theorem C4.4.6.2.7 (splitting by $\gcd(u,v-s)$, TAOCP eq. 4.6.2(14)).** Let $u$ be monic and squarefree over $\mathbb F_p$ and let $v$ satisfy $v^p\equiv v\pmod u$. Then $u=\prod_{s=0}^{p-1}\gcd(u,v-s)$, with pairwise coprime factors. If $v\equiv s_j\pmod{p_j}$ for the irreducible factors $p_j$ of $u$, then $\gcd(u,v-s)$ is the product of those $p_j$ with $s_j=s$.
 
 Node: 4.6.2-(14) · Lean: not yet stated
 
@@ -103,7 +103,7 @@ Node: 4.6.2-(14) · Lean: not yet stated
 
 *Proof.* A prime $p_j$ divides $v-s$ if and only if $s_j=s$, since $v\equiv s_j\pmod{p_j}$ and $s_j\equiv s$ implies $s_j=s$ for constants. Hence $\gcd(u,v-s)=\prod_{j:s_j=s}p_j$, because $u$ is squarefree and a divisor of $u$ is a product of some $p_j$. Each $p_j$ has exactly one value $s_j$, so each $p_j$ occurs in exactly one gcd, and the product of the $p$ gcds is $u$. $\square$
 
-**Theorem C4.4.6.2.8 (the matrix of the Frobenius map, TAOCP eq. 4.6.2-(11) to (13)).** Let $u$ be monic of degree $n$ over $\mathbb F_p$. Define $Q=(q_{k,j})_{0\le k,j<n}$ by $x^{pk}\equiv\sum_jq_{k,j}x^j\pmod u$. A polynomial $v=\sum_{j<n}v_jx^j$ satisfies $v^p\equiv v\pmod u$ if and only if $(v_0,\dots,v_{n-1})\,Q=(v_0,\dots,v_{n-1})$.
+**Theorem C4.4.6.2.8 (the matrix of the Frobenius map, TAOCP eqs. 4.6.2(11) to 4.6.2(13)).** Let $u$ be monic of degree $n$ over $\mathbb F_p$. Define $Q=(q_{k,j})_{0\le k,j<n}$ by $x^{pk}\equiv\sum_jq_{k,j}x^j\pmod u$. A polynomial $v=\sum_{j<n}v_jx^j$ satisfies $v^p\equiv v\pmod u$ if and only if $(v_0,\dots,v_{n-1})\,Q=(v_0,\dots,v_{n-1})$.
 
 Node: 4.6.2-(13) · Lean: not yet stated
 
@@ -123,7 +123,7 @@ The vector $v=(0,2,2,1,0)$, the polynomial $x^3+2x^2+2x$, satisfies $vQ=2\cdot(3
 
 *Proof.* Since $(a+b)^p=a^p+b^p$ and $(cv)^p=cv^p$ for $c\in\mathbb F_p$, the map $\sigma(v)=v^p\bmod u$ is linear. By eq. (5), $\sigma(v)=\sum_kv_kx^{pk}\bmod u$, which is $\sum_kv_k\sum_jq_{k,j}x^j$. Its coefficient vector is $(v_0,\dots,v_{n-1})Q$. Hence $v^p\equiv v$ means $vQ=v$ as coefficient vectors, since both sides have degree below $n$. $\square$
 
-**Theorem C4.4.6.2.9 (the number of irreducible factors, TAOCP Section 4.6.2, step B3).** Let $u$ be monic and squarefree of degree $n$ over $\mathbb F_p$, with $r$ irreducible factors, and let $Q$ be its matrix. Then the null space $\{v:v(Q-I)=0\}$ has dimension $r$, so the rank of $Q-I$ is $n-r$. The polynomial $u$ is irreducible if and only if the rank is $n-1$.
+**Theorem C4.4.6.2.9 (the number of irreducible factors, TAOCP Algorithm 4.6.2B, step B3).** Let $u$ be monic and squarefree of degree $n$ over $\mathbb F_p$, with $r$ irreducible factors, and let $Q$ be its matrix. Then the null space $\{v:v(Q-I)=0\}$ has dimension $r$, so the rank of $Q-I$ is $n-r$. The polynomial $u$ is irreducible if and only if the rank is $n-1$.
 
 Node: 4.6.2-thm-berlekamp · Lean: not yet stated
 
@@ -133,7 +133,7 @@ Node: 4.6.2-thm-berlekamp · Lean: not yet stated
 
 *Proof.* The null space of $Q-I$ is the solution space of $v^p\equiv v\pmod u$ by the previous theorem. The solution space has $p^r$ elements by the theorem on the solutions, and it is a vector space over $\mathbb F_p$ of some dimension $m$, so it has $p^m$ elements. Hence $m=r$, and $\operatorname{rank}(Q-I)=n-r$. The last statement is the case $r=1$. $\square$
 
-**Theorem C4.4.6.2.10 (the shift register for $x^k\bmod u$, TAOCP eq. 4.6.2-(16)).** Let $u=x^n+u_{n-1}x^{n-1}+\cdots+u_0$ and $x^k\equiv\sum_{j<n}a_{k,j}x^j\pmod u$. Then $a_{k+1,j}=a_{k,j-1}-a_{k,n-1}u_j$ for $0\le j<n$, with $a_{k,-1}=0$.
+**Theorem C4.4.6.2.10 (the shift register for $x^k\bmod u$, TAOCP eq. 4.6.2(16)).** Let $u=x^n+u_{n-1}x^{n-1}+\cdots+u_0$ and $x^k\equiv\sum_{j<n}a_{k,j}x^j\pmod u$. Then $a_{k+1,j}=a_{k,j-1}-a_{k,n-1}u_j$ for $0\le j<n$, with $a_{k,-1}=0$.
 
 Node: 4.6.2-(16) · Lean: not yet stated
 
@@ -143,7 +143,7 @@ Node: 4.6.2-(16) · Lean: not yet stated
 
 *Proof.* The congruence $x^{k+1}\equiv x\sum_{j<n}a_{k,j}x^j=\sum_{j<n}a_{k,j}x^{j+1}$ has the top term $a_{k,n-1}x^n\equiv-a_{k,n-1}\sum_{j<n}u_jx^j$. Collecting the coefficient of $x^j$ gives $a_{k,j-1}$ from the shifted sum and $-a_{k,n-1}u_j$ from the reduced top term. $\square$
 
-**Theorem C4.4.6.2.11 (the splitting power, TAOCP eq. 4.6.2-(20)).** Let $p$ be an odd prime and let $u=p_1\cdots p_r$ be monic and squarefree over $\mathbb F_p$. Let $v$ satisfy $v^p\equiv v\pmod u$ and $v\equiv s_j\pmod{p_j}$. Then $p_j$ divides $\gcd\bigl(u,\,v^{(p-1)/2}-1\bigr)$ if and only if $s_j^{(p-1)/2}=1$ in $\mathbb F_p$. If $v$ is chosen uniformly among the $p^r$ solutions, then the gcd equals $u$ with probability $\bigl(\tfrac{p-1}{2p}\bigr)^r$ and equals $1$ with probability $\bigl(\tfrac{p+1}{2p}\bigr)^r$. For $r\ge2$ the gcd is a proper factor of $u$ with probability at least $4/9$.
+**Theorem C4.4.6.2.11 (the splitting power, TAOCP eq. 4.6.2(20)).** Let $p$ be an odd prime and let $u=p_1\cdots p_r$ be monic and squarefree over $\mathbb F_p$. Let $v$ satisfy $v^p\equiv v\pmod u$ and $v\equiv s_j\pmod{p_j}$. Then $p_j$ divides $\gcd\bigl(u,\,v^{(p-1)/2}-1\bigr)$ if and only if $s_j^{(p-1)/2}=1$ in $\mathbb F_p$. If $v$ is chosen uniformly among the $p^r$ solutions, then the gcd equals $u$ with probability $\bigl(\tfrac{p-1}{2p}\bigr)^r$ and equals $1$ with probability $\bigl(\tfrac{p+1}{2p}\bigr)^r$. For $r\ge2$ the gcd is a proper factor of $u$ with probability at least $4/9$.
 
 Node: 4.6.2-(20) · Lean: not yet stated
 
@@ -153,7 +153,7 @@ Node: 4.6.2-(20) · Lean: not yet stated
 
 *Proof.* The first claim: $p_j\mid v^{(p-1)/2}-1$ means $s_j^{(p-1)/2}\equiv1\pmod{p_j}$, and both sides are constants, so the congruence is an equality in $\mathbb F_p$. The polynomial $y^{(p-1)/2}-1$ has at most $(p-1)/2$ roots in $\mathbb F_p$, and each square $s=c^2$ with $c\ne0$ is a root by Fermat's theorem, because $s^{(p-1)/2}=c^{p-1}=1$. There are exactly $(p-1)/2$ nonzero squares, so the roots are exactly the nonzero squares. So $(p-1)/2$ values of $s$ keep the factor in the gcd and $(p+1)/2$ values (zero and the nonsquares) drop it. By the Chinese remainder theorem the tuple $(s_1,\dots,s_r)$ is uniform on $\mathbb F_p^r$. The gcd is $u$ when every $s_j$ is a square, which has probability $\bigl(\tfrac{p-1}{2p}\bigr)^r$, and it is $1$ when no $s_j$ is, probability $\bigl(\tfrac{p+1}{2p}\bigr)^r$. For $r\ge2$ both terms decrease as $r$ grows, so the failure probability is at most the value at $r=2$, which is $\frac{(p-1)^2+(p+1)^2}{4p^2}=\frac12+\frac1{2p^2}$. This is largest for $p=3$, where it is $\frac12+\frac1{18}=\frac59$. So the success probability is at least $\frac49$. $\square$
 
-**Theorem C4.4.6.2.12 (degrees of the irreducible factors of $x^{p^m}-x$, TAOCP Section 4.6.2, the basis of the distinct-degree method).** Let $q\in\mathbb F_p[x]$ be monic irreducible of degree $d$. Then $q\mid x^{p^m}-x$ if and only if $d\mid m$. Hence $x^{p^m}-x$ is the product of all monic irreducible polynomials whose degree divides $m$, each once.
+**Theorem C4.4.6.2.12 (degrees of the irreducible factors of $x^{p^m}-x$, TAOCP exercise 4.6.2-16(c)).** Let $q\in\mathbb F_p[x]$ be monic irreducible of degree $d$. Then $q\mid x^{p^m}-x$ if and only if $d\mid m$. Hence $x^{p^m}-x$ is the product of all monic irreducible polynomials whose degree divides $m$, each once.
 
 Node: 4.6.2-thm-distinct-degree · Lean: not yet stated
 
@@ -161,19 +161,19 @@ Node: 4.6.2-thm-distinct-degree · Lean: not yet stated
 
 *Example.* Over $\mathbb F_3$ the polynomial $x^9-x$ has degree $9$. The monic irreducible polynomials of degree $1$ are $x,x+1,x+2$, and of degree $2$ they are $x^2+1,\ x^2+x+2,\ x^2+2x+2$. The product of these $6$ polynomials is $x^9-x$ (this is verified by multiplying them), with degree $3\cdot1+3\cdot2=9$.
 
-*Proof.* Let $K=\mathbb F_p[x]/(q)$, a field with $p^d$ elements, and let $\theta$ be the class of $x$. Let $\sigma(a)=a^p$, a ring homomorphism of $K$ fixing $\mathbb F_p$. Then $q\mid x^{p^m}-x$ means $\sigma^m(\theta)=\theta$. Since every element of $K$ is a polynomial in $\theta$ with coefficients in $\mathbb F_p$, this is equivalent to $\sigma^m=\mathrm{id}$. The multiplicative group $K^\times$ has $p^d-1$ elements, so $a^{p^d}=a$ for all $a\in K$, that is, $\sigma^d=\mathrm{id}$. The set of integers $k$ with $\sigma^k=\mathrm{id}$ is closed under subtraction, so it is the set of multiples of its least positive element $t$. We have $t\mid d$. Every element of $K$ is a root of $y^{p^t}-y$, which has at most $p^t$ roots, so $p^d\le p^t$ and $t=d$. Hence $\sigma^m=\mathrm{id}$ if and only if $d\mid m$. For the second sentence, $x^{p^m}-x$ is squarefree because its derivative is $-1$, and each of its irreducible divisors has degree dividing $m$ by the first part, and each such irreducible polynomial divides it. $\square$
+*Proof.* Let $K=\mathbb F_p[x]/(q)$, a field with $p^d$ elements, and let $\theta$ be the class of $x$. Let $\sigma(a)=a^p$, a ring homomorphism of $K$ fixing $\mathbb F_p$. Then $q\mid x^{p^m}-x$ means $\sigma^m(\theta)=\theta$. Since every element of $K$ is a polynomial in $\theta$ with coefficients in $\mathbb F_p$, this is equivalent to $\sigma^m=\mathrm{id}$. The multiplicative group $K^\times$ has $p^d-1$ elements, so $a^{p^d}=a$ for all $a\in K$, that is, $\sigma^d=\mathrm{id}$. The set of integers $k$ with $\sigma^k=\mathrm{id}$ is closed under subtraction, so it is the set of multiples of its least positive element $t$. Then $t\mid d$. Every element of $K$ is a root of $y^{p^t}-y$, which has at most $p^t$ roots, so $p^d\le p^t$ and $t=d$. Hence $\sigma^m=\mathrm{id}$ if and only if $d\mid m$. For the second sentence, $x^{p^m}-x$ is squarefree because its derivative is $-1$, and each of its irreducible divisors has degree dividing $m$ by the first part, and each such irreducible polynomial divides it. $\square$
 
-**Theorem C4.4.6.2.13 (the Cantor and Zassenhaus identity, TAOCP eq. 4.6.2-(21)).** Let $p$ be an odd prime and let $g$ be a product of distinct monic irreducible polynomials of degree $d$ over $\mathbb F_p$. For every polynomial $t$, $g=\gcd(g,t)\cdot\gcd\bigl(g,\,t^{(p^d-1)/2}+1\bigr)\cdot\gcd\bigl(g,\,t^{(p^d-1)/2}-1\bigr)$, and the three factors are pairwise coprime. For each irreducible factor $q$ of $g$ the polynomial $q$ divides exactly one of the three factors.
+**Theorem C4.4.6.2.13 (the Cantor and Zassenhaus identity, TAOCP eq. 4.6.2(21)).** Let $p$ be an odd prime and let $g$ be a product of distinct monic irreducible polynomials of degree $d$ over $\mathbb F_p$. For every polynomial $t$, $g=\gcd(g,t)\cdot\gcd\bigl(g,\,t^{(p^d-1)/2}+1\bigr)\cdot\gcd\bigl(g,\,t^{(p^d-1)/2}-1\bigr)$, and the three factors are pairwise coprime. For each irreducible factor $q$ of $g$ the polynomial $q$ divides exactly one of the three factors.
 
 Node: 4.6.2-(21) · Lean: not yet stated
 
-*Explanation.* The three pieces correspond to the three kinds of value that $t\bmod q$ can take in the field with $p^d$ elements: zero, a nonzero square, a nonsquare. The case $d=1$ is the previous theorem. The identity needs $d>1$ only for the field to be larger than $\mathbb F_p$.
+*Explanation.* The three pieces correspond to the three kinds of value that $t\bmod q$ can take in the field with $p^d$ elements: zero, a nonzero square, a nonsquare. For $d=1$ every factor of $g$ is linear, so every $t$ satisfies $t^p\equiv t\pmod g$, and the identity is the splitting power theorem with $v=t$.
 
-*Example.* Over $\mathbb F_3$ let $g=(x^2+1)(x^2+x+2)=x^4+x^3+x+2$. Both quadratic factors are irreducible, so $d=2$ and $(p^d-1)/2=4$. For $t=x$ the gcd of $g$ with $t^4-1$ is $x^2+1$, for $t=x+1$ it is $1$ and for $t=x+2$ it is $x^2+x+2$. So $t=x$ and $t=x+2$ split $g$, and $t=x+1$ does not (there $g$ divides $t^4+1$ or $t$, so both factors fall in the same class).
+*Example.* Over $\mathbb F_3$ let $g=(x^2+1)(x^2+x+2)=x^4+x^3+x+2$. Both quadratic factors are irreducible, so $d=2$ and $(p^d-1)/2=4$. For $t=x$ the gcd of $g$ with $t^4-1$ is $x^2+1$, for $t=x+1$ it is $1$ and for $t=x+2$ it is $x^2+x+2$. So $t=x$ and $t=x+2$ split $g$, and $t=x+1$ does not (there $g$ divides $t^4+1$, so both factors fall in the same class).
 
 *Proof.* Let $K=\mathbb F_p[x]/(q)$ and $a=t\bmod q$. The group $K^\times$ has even order $p^d-1$ and $a^{p^d-1}=1$ for $a\ne0$. So $b=a^{(p^d-1)/2}$ satisfies $b^2=1$ and $b=\pm1$ in the field $K$. Hence for each $q$ exactly one of $a=0$, $b=-1$, $b=1$ holds, which means $q$ divides exactly one of $t$, $t^{(p^d-1)/2}+1$, $t^{(p^d-1)/2}-1$. A product of distinct irreducibles is the product of its gcds with pairwise coprime polynomials that cover each factor once. $\square$
 
-**Theorem C4.4.6.2.14 (Hensel's lemma, TAOCP Section 4.6.2, Exercise 22).** Let $p$ be prime and $e\ge1$. Let $u,V,W,a,b\in\mathbb Z[x]$ satisfy $u\equiv VW\pmod{p^e}$ and $aV+bW\equiv1\pmod p$, with $V$ monic, $\deg a<\deg W$, $\deg b<\deg V$, $\deg u=\deg V+\deg W$ and $p\nmid\ell(u)$. Then there are polynomials $V',W'\equiv V,W\pmod{p^e}$ with $u\equiv V'W'\pmod{p^{e+1}}$, with $V'$ monic of the degree of $V$ and $W'$ of the degree of $W$. They are unique modulo $p^{e+1}$ among such pairs. The same $a$ and $b$ serve for $V',W'$.
+**Theorem C4.4.6.2.14 (Hensel's lemma, TAOCP exercise 4.6.2-22).** Let $p$ be prime and $e\ge1$. Let $u,V,W,a,b\in\mathbb Z[x]$ satisfy $u\equiv VW\pmod{p^e}$ and $aV+bW\equiv1\pmod p$, with $V$ monic, $\deg a<\deg W$, $\deg b<\deg V$, $\deg u=\deg V+\deg W$ and $p\nmid\ell(u)$. Then there are polynomials $V',W'\equiv V,W\pmod{p^e}$ with $u\equiv V'W'\pmod{p^{e+1}}$, with $V'$ monic of the degree of $V$ and $W'$ of the degree of $W$. They are unique modulo $p^{e+1}$ among such pairs. The same $a$ and $b$ serve for $V',W'$.
 
 Node: 4.6.2-thm-hensel · Lean: not yet stated; Mathlib has only the root form of Hensel's lemma for $\mathbb Z_p$ (`hensels_lemma`), not the factor form
 
@@ -181,19 +181,19 @@ Node: 4.6.2-thm-hensel · Lean: not yet stated; Mathlib has only the root form o
 
 *Example.* Take $u=x^4+x^3-3x^2+14x-4$, $p=7$, $V=x^2+3x+6$, $W=x^2+5x+4$. Then $u-VW=-28-28x-28x^2-7x^3$, which is divisible by $7$. With $a=1+6x$ and $b=4+x$ one has $aV+bW\equiv1\pmod7$. The correction is $f=6$, $g=6x$, so $V'=V+7\cdot6=x^2+3x+48$ and $W'=W+7\cdot6x=x^2+47x+4$. The product satisfies $u\equiv V'W'\pmod{49}$.
 
-*Proof.* Write $u-VW=p^eh$ with $h\in\mathbb Z[x]$. Both $u$ and $VW$ have degree at most $\deg u$, so $\deg h\le\deg u$. Look for $V'=V+p^ef$ and $W'=W+p^eg$. Then $V'W'=VW+p^e(fW+gV)+p^{2e}fg\equiv u+p^e(fW+gV-h)\pmod{p^{e+1}}$ because $2e\ge e+1$. So we need $fW+gV\equiv h\pmod p$ with $\deg f<\deg V$ and $\deg g<\deg W$. Define $f$ as the remainder of $hb$ on division by $V$ modulo $p$. Then $h-fW\equiv h-hbW\equiv h(1-bW)\equiv haV\pmod{(p,V)}$, which is divisible by $V$ modulo $p$. So $g=(h-fW)/V$ is a polynomial mod $p$, and $\deg g\le\deg u-\deg V=\deg W$ because $\deg h\le\deg u$ and $\deg(fW)<\deg u$. For uniqueness, two solutions $(f,g)$ and $(f',g')$ give $(f-f')W\equiv(g'-g)V\pmod p$. Since $aV+bW\equiv1$, $V$ and $W$ are coprime modulo $p$, so $V\mid f-f'$ and $\deg(f-f')<\deg V$, giving $f=f'$ and then $g=g'$. Since $\deg f<\deg V$ the new $V'$ is again monic of the same degree. The leading coefficient of $W'$ is congruent to $\ell(u)$ modulo $p^{e+1}$, because $V'W'\equiv u$ and $V'$ is monic, and it is not divisible by $p$, so $W'$ keeps its degree. Also $V'\equiv V$ and $W'\equiv W\pmod p$, so $a,b$ still satisfy the condition. $\square$
+*Proof.* Write $u-VW=p^eh$ with $h\in\mathbb Z[x]$. Both $u$ and $VW$ have degree at most $\deg u$, so $\deg h\le\deg u$. Look for $V'=V+p^ef$ and $W'=W+p^eg$. Then $V'W'=VW+p^e(fW+gV)+p^{2e}fg\equiv u+p^e(fW+gV-h)\pmod{p^{e+1}}$ because $2e\ge e+1$. So it is enough to solve $fW+gV\equiv h\pmod p$ with $\deg f<\deg V$ and $\deg g\le\deg W$. Divide $hb$ by $V$ modulo $p$: $hb\equiv cV+f$ with $\deg f<\deg V$. Then $h-fW\equiv h-hbW+cVW\equiv h(1-bW)+cVW\equiv haV+cVW\pmod p$. So $g=ha+cW$ reduced modulo $p$ satisfies $gV\equiv h-fW$, and $\deg g\le\deg u-\deg V=\deg W$ because $\deg h\le\deg u$ and $\deg(fW)<\deg u$. For uniqueness, two solutions $(f,g)$ and $(f',g')$ give $(f-f')W\equiv(g'-g)V\pmod p$. Since $aV+bW\equiv1$, $V$ and $W$ are coprime modulo $p$, so $V\mid f-f'$ and $\deg(f-f')<\deg V$, giving $f=f'$ and then $g=g'$. Since $\deg f<\deg V$ the new $V'$ is again monic of the same degree. The leading coefficient of $W'$ is congruent to $\ell(u)$ modulo $p^{e+1}$, because $V'W'\equiv u$ and $V'$ is monic, and it is not divisible by $p$, so $W'$ keeps its degree. Also $V'\equiv V$ and $W'\equiv W\pmod p$, so $a,b$ still satisfy the condition. $\square$
 
-**Theorem C4.4.6.2.15 (a bound on the coefficients of factors, TAOCP Section 4.6.2, Exercise 20).** Let $u=u_nx^n+\cdots+u_0\in\mathbb Z[x]$ with $u_n\ne0$ and let $\|u\|=(\sum_ju_j^2)^{1/2}$. Let $M(u)=|u_n|\prod_j\max(1,|\alpha_j|)$ over the complex roots $\alpha_j$. Then (i) $M(u)\le\|u\|$, (ii) $M$ is multiplicative, so $M(v)\le M(u)$ for every factor $v$ of $u$ in $\mathbb Z[x]$, and (iii) if $v=v_mx^m+\cdots+v_0$ divides $u$ in $\mathbb Z[x]$ then $|v_j|\le\binom mj\|u\|$ for every $j$. The book states the sharper form $|v_j|\le\binom{m-1}{j}\|u\|+\binom{m-1}{j-1}|u_n|$.
+**Theorem C4.4.6.2.15 (a bound on the coefficients of factors, TAOCP exercise 4.6.2-20).** Let $u=u_nx^n+\cdots+u_0\in\mathbb Z[x]$ with $u_n\ne0$ and let $\|u\|=(\sum_ju_j^2)^{1/2}$. Let $M(u)=|u_n|\prod_j\max(1,|\alpha_j|)$ over the complex roots $\alpha_j$. Then (i) $M(u)\le\|u\|$, (ii) $M$ is multiplicative, so $M(v)\le M(u)$ for every factor $v$ of $u$ in $\mathbb Z[x]$, and (iii) if $v=v_mx^m+\cdots+v_0$ divides $u$ in $\mathbb Z[x]$ then $|v_j|\le\binom mj\|u\|$ for every $j$. The book states the sharper form $|v_j|\le\binom{m-1}{j}\|u\|+\binom{m-1}{j-1}|u_n|$.
 
-Node: 4.6.2-thm-bound · Lean: `Polynomial.mahlerMeasure_mul`, `Polynomial.leadingCoeff_le_mahlerMeasure` and `Polynomial.norm_coeff_le_choose_mul_mahlerMeasure` (for $p\in\mathbb C[X]$ it gives $\|p_n\|\le\binom{\deg p}{n}M(p)$), from Mathlib; the bound $M(u)\le\|u\|$ was not found
+Node: 4.6.2-thm-bound · Lean: `Polynomial.mahlerMeasure_mul`, `Polynomial.leadingCoeff_le_mahlerMeasure` and `Polynomial.norm_coeff_le_choose_mul_mahlerMeasure` (for $p\in\mathbb C[X]$ it gives $\|p_n\|\le\binom{\deg p}{n}M(p)$), and `Polynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff` (the bound $M(u)\le\|u\|$, item (i)), from Mathlib
 
-*Explanation.* The bound tells how large $p^e$ must be: for a proper factor of $u$ of degree $m\le n-1$ the coefficients are at most $\binom{n-1}{\lfloor(n-1)/2\rfloor}\|u\|$, and $p^e$ must exceed twice this number times the leading coefficient. This chapter proves the weaker form (iii) completely. The sharper form of the book comes from a finer count of the symmetric functions of the roots (Exercise 4.6.2-20 parts (c) and (d)) and is used here only as a remark: it saves about one bit in the examples. The ratio of the two bounds is roughly the factor $m/(m-j)$ for each $j$.
+*Explanation.* The bound tells how large $p^e$ must be: for a proper factor of $u$ of degree $m\le n-1$ the coefficients are at most $\binom{n-1}{\lfloor(n-1)/2\rfloor}\|u\|$, and $p^e$ must exceed twice this number times the leading coefficient. This chapter proves the weaker form (iii) completely. The sharper form of the book comes from a finer count of the symmetric functions of the roots (exercise 4.6.2-20, parts (c) and (d)) and is used here only as a remark. Since $\binom mj=\binom{m-1}j+\binom{m-1}{j-1}$, the sharper form replaces $\|u\|$ by $|u_n|$ in the second term.
 
 *Example.* For $u=x^4+4$ one has $\|u\|=\sqrt{17}\approx4.123$. A factor of degree $m=2$ has coefficients bounded by $\binom21\sqrt{17}\approx8.25$ at $j=1$ and by $\sqrt{17}$ at $j=0,2$. The true factors $x^2+2x+2$ and $x^2-2x+2$ have coefficients $2,\pm2,1$, well inside the bound. A factor of degree $1$ has constant term at most $\sqrt{17}\approx4.12$, and the true factorization has none, since $x^4+4$ has no integer root.
 
 *Proof.* (ii) If $u=vw$ then the roots of $u$ are those of $v$ and of $w$ and $\ell(u)=\ell(v)\ell(w)$, so $M(u)=M(v)M(w)$. Both are at least $1$ for a nonzero integer polynomial, since $|\ell|\ge1$ and each factor $\max(1,|\alpha|)\ge1$. So $M(v)\le M(u)$. (i) First, for a complex number $\alpha$ and a polynomial $w=\sum w_kx^k$ with complex coefficients, $\|(x-\alpha)w\|=\|(\bar\alpha x-1)w\|$. The coefficient of $x^k$ in the first product is $w_{k-1}-\alpha w_k$ and in the second it is $\bar\alpha w_{k-1}-w_k$. Their squared absolute values are $|w_{k-1}|^2+|\alpha|^2|w_k|^2-2\mathrm{Re}(\bar\alpha w_{k-1}\bar w_k)$ and $|\alpha|^2|w_{k-1}|^2+|w_k|^2-2\mathrm{Re}(\bar\alpha w_{k-1}\bar w_k)$. Summed over all $k$ the two give the same total $(1+|\alpha|^2)\|w\|^2-2\mathrm{Re}\bigl(\bar\alpha\sum_kw_{k-1}\bar w_k\bigr)$. Now replace, one after another, each factor $x-\alpha_j$ with $|\alpha_j|>1$ in $u=u_n\prod(x-\alpha_j)$ by $\bar\alpha_jx-1$. The norm does not change, and the new polynomial has leading coefficient of absolute value $|u_n|\prod_{|\alpha_j|>1}|\alpha_j|=M(u)$. A leading coefficient is at most the norm, so $M(u)\le\|u\|$. (iii) By Vieta, $v_{m-j}=\pm v_m\,e_j(\beta_1,\dots,\beta_m)$ for the roots $\beta_i$ of $v$ and the $j$-th elementary symmetric function $e_j$. It is a sum of $\binom mj$ products of $j$ roots, and $|v_m|\prod_{i\in S}|\beta_i|\le M(v)$ for each such product. Hence $|v_{m-j}|\le\binom mjM(v)\le\binom mjM(u)\le\binom mj\|u\|$. $\square$
 
-**Theorem C4.4.6.2.16 (recovering a factor from the lifted factors, TAOCP Section 4.6.2, the text after eq. 4.6.2-(23)).** Let $u\in\mathbb Z[x]$ be primitive with leading coefficient $\ell$, and let $p\nmid\ell$ be a prime such that $u$ is squarefree mod $p$. Let $B$ bound the absolute values of the coefficients of every proper factor of $u$ in $\mathbb Z[x]$, and let $p^e>2|\ell|B$. Suppose $u\equiv\ell V_1\cdots V_r\pmod{p^e}$ with the $V_i$ monic and $V_i\bmod p$ irreducible. If $v$ is a factor of $u$ in $\mathbb Z[x]$ with leading coefficient $\ell_v$, then there is a subset $S\subseteq\{1,\dots,r\}$ such that the symmetric reduction of $\ell\prod_{i\in S}V_i$ modulo $p^e$ (coefficients in $[-p^e/2,p^e/2)$) is exactly $(\ell/\ell_v)\,v$. So its primitive part is $v$ up to sign.
+**Theorem C4.4.6.2.16 (recovering a factor from the lifted factors, TAOCP Algorithm 4.6.2F and the text before it).** Let $u\in\mathbb Z[x]$ be primitive with leading coefficient $\ell$, and let $p\nmid\ell$ be a prime such that $u$ is squarefree mod $p$. Let $B$ bound the absolute values of the coefficients of every proper factor of $u$ in $\mathbb Z[x]$, and let $p^e>2|\ell|B$. Suppose $u\equiv\ell V_1\cdots V_r\pmod{p^e}$ with the $V_i$ monic and $V_i\bmod p$ irreducible. If $v$ is a factor of $u$ in $\mathbb Z[x]$ with leading coefficient $\ell_v$, then there is a subset $S\subseteq\{1,\dots,r\}$ such that the symmetric reduction of $\ell\prod_{i\in S}V_i$ modulo $p^e$ (coefficients in $[-p^e/2,p^e/2)$) is exactly $(\ell/\ell_v)\,v$. So its primitive part is $v$ up to sign.
 
 Node: 4.6.2-thm-recombine · Lean: not yet stated
 
@@ -203,7 +203,7 @@ Node: 4.6.2-thm-recombine · Lean: not yet stated
 
 *Proof.* Let $u=vw$ in $\mathbb Z[x]$. Since $p\nmid\ell$, also $p\nmid\ell_v$ and $p\nmid\ell(w)$. The polynomial $A=v/\ell_v$ reduced modulo $p^e$ is monic and divides $u/\ell$ modulo $p^e$, with cofactor $w/\ell(w)$ reduced. Modulo $p$ the polynomial $A$ is a monic divisor of $\prod V_i$, and since $u$ is squarefree mod $p$ and $\mathbb F_p[x]$ has unique factorization, $A\equiv\prod_{i\in S}V_i\pmod p$ for one subset $S$. The polynomials $A$ and $A'=\prod_{i\in S}V_i$ are both monic divisors of $u/\ell$ modulo $p^e$, congruent modulo $p$, and their cofactors are congruent modulo $p$ as well (the cofactors are determined mod $p$ by $u$ and the divisor). The uniqueness part of Hensel's lemma, applied at each of the moduli $p,p^2,\dots,p^e$, gives $A\equiv A'\pmod{p^e}$. Hence $\ell A'\equiv\ell v/\ell_v\pmod{p^e}$. Since $\ell_v\mid\ell$, the right side $(\ell/\ell_v)v$ is an integer polynomial with coefficients of absolute value at most $|\ell|B$ when $v$ is proper (if $v=u$ the claim is trivial with $S$ everything). As $p^e>2|\ell|B$, the symmetric reduction recovers it exactly. $\square$
 
-**Theorem C4.4.6.2.17 (a gcd modulo a prime is a multiple of the true gcd, TAOCP eq. 4.6.2-(24)).** Let $u,v\in\mathbb Z[x]$ be primitive with $d=\gcd(u,v)$ over $\mathbb Z$, and let $p$ be a prime that does not divide both leading coefficients. Let $q$ be the monic gcd of $u\bmod p$ and $v\bmod p$. Then $d\bmod p$ divides $q$, and $\deg d\le\deg q$. If $q=1$ then $d=1$ (the gcd over $\mathbb Z$ is $1$).
+**Theorem C4.4.6.2.17 (a gcd modulo a prime is a multiple of the true gcd, TAOCP eq. 4.6.2(24)).** Let $u,v\in\mathbb Z[x]$ be primitive with $d=\gcd(u,v)$ over $\mathbb Z$, and let $p$ be a prime that does not divide $\gcd(\ell(u),\ell(v))$. Let $q$ be the monic gcd of $u\bmod p$ and $v\bmod p$. Then $d\bmod p$ divides $q$, and $\deg d\le\deg q$. If $q=1$ then $d=1$ (the gcd over $\mathbb Z$ is $1$).
 
 Node: 4.6.2-(24) · Lean: not yet stated
 
@@ -211,7 +211,7 @@ Node: 4.6.2-(24) · Lean: not yet stated
 
 *Example.* Let $U=(x^2+x+1)(2x-3)(x+4)$ and $V=(x^2+x+1)(x-5)(3x+1)$. The true gcd is $x^2+x+1$. Modulo $13$, $17$ and $19$ the gcd is $x^2+x+1$, of the right degree. Modulo $11$ the gcd is $x^3+5x^2+5x+4=(x^2+x+1)(x+4)$, of degree $3$. The prime $11$ is unlucky: the factor $x+4$ of $U$ and the factor $3x+1$ of $V$ have the same root $7$ modulo $11$, because $11$ divides $3\cdot(-4)+1=-11$.
 
-*Proof.* The product $d\cdot(u/d)=u$ reduces modulo $p$, so $d\bmod p$ divides $u\bmod p$ and $v\bmod p$, hence it divides their monic gcd $q$. A common divisor $d$ has a leading coefficient dividing both leading coefficients, so $p\nmid\ell(d)$ and $\deg(d\bmod p)=\deg d\le\deg q$. If $q=1$ then $\deg d=0$, and $d$, being a common divisor of primitive polynomials, is a unit. $\square$
+*Proof.* The product $d\cdot(u/d)=u$ reduces modulo $p$, so $d\bmod p$ divides $u\bmod p$ and $v\bmod p$, hence it divides their monic gcd $q$. A common divisor $d$ has a leading coefficient dividing both leading coefficients, hence dividing their gcd, so $p\nmid\ell(d)$ and $\deg(d\bmod p)=\deg d\le\deg q$. If $q=1$ then $\deg d=0$, and $d$, being a common divisor of primitive polynomials, is a unit. $\square$
 
 ### Algorithms and programs
 
@@ -233,7 +233,7 @@ SPLIT(u):
   w := u / d
   L := SPLIT(d)                                     # deg d < deg u
   result := empty
-  for each irreducible q found by FACTOR_SQUAREFREE(w):
+  for each irreducible q found by FACTOR_SQUAREFREE(w):   # BERLEKAMP or DISTINCT_DEGREE below
       m := multiplicity of q in L, or 0
       add (q, 1 + m) to result
   for each (q, m) in L with q not a factor of w:
@@ -340,7 +340,7 @@ BERLEKAMP(u):
       for each s in 0..p-1:
           for each piece w in pieces with deg w > 1:
               g := gcd(w, v - s)
-              if 1 < deg g < deg w: replace w by g and w/g
+              if 0 < deg g < deg w: replace w by g and w/g
       if length of pieces = r: return pieces
 ```
 
@@ -352,7 +352,7 @@ BERLEKAMP(u):
 
 *Cost.* The matrix and the null space take $O(n^3+n^2\log p)$ operations in $\mathbb F_p$. The splitting loop does $O(rp)$ gcds of degree at most $n$ in the worst case, each $O(n^2)$, so the loop is practical only for small $p$. For large $p$ use the next algorithm for the splitting.
 
-**Algorithm C4.4.6.2.22 (random splitting with the exponent $(p-1)/2$, TAOCP eq. 4.6.2-(20)).** The input is a squarefree monic $u$ over $\mathbb F_p$ with $p$ odd, together with the basis of solutions of $v^p\equiv v$ and the number $r$ of factors. The output is the irreducible factors.
+**Algorithm C4.4.6.2.22 (random splitting with the exponent $(p-1)/2$, TAOCP eq. 4.6.2(20)).** The input is a squarefree monic $u$ over $\mathbb F_p$ with $p$ odd, together with the basis of solutions of $v^p\equiv v$ and the number $r$ of factors. The output is the irreducible factors.
 
 Node: 4.6.2-alg-random-split · Lean: not yet stated
 
@@ -368,7 +368,7 @@ RANDOM_SPLIT(u, basis, r):
       e := (p - 1) / 2
       for each piece w in pieces with deg w > 1:
           g := gcd(w, (v mod w)^e mod w  -  1)
-          if 1 < deg g < deg w: replace w by g and w/g
+          if 0 < deg g < deg w: replace w by g and w/g
   return pieces
 ```
 
@@ -414,7 +414,7 @@ A polynomial $g_d$ with more than one factor of degree $d$ is split by the same 
 
 *Example.* Over $\mathbb F_3$ the polynomial $g=x^2+x$ has degree $1$ factors, $d=1$ and exponent $1$. The gcd of $g$ with $t-1$ for $t=x$, $x+1$, $x+2$ is $1$, $x$, $x+1$. So $t=x+1$ and $t=x+2$ split $g$ and $t=x$ does not. For $d=2$ and $g=x^4+x^3+x+2$ over $\mathbb F_3$, of the $81$ polynomials $t$ of degree below $4$, exactly $40$ split $g$ (a proper factor from $\gcd(g,t^4-1)$), and $40/81$ equals $\tfrac12-\tfrac1{2\cdot3^4}$.
 
-**Algorithm C4.4.6.2.24 (lifting a two-factor factorization, TAOCP Section 4.6.2, Exercise 22).** The input is $u\in\mathbb Z[x]$, a prime $p$, polynomials $V,W$ with $u\equiv VW\pmod p$ and $V$ monic, and the target exponent $E$. The output is $V,W$ with $u\equiv VW\pmod{p^E}$.
+**Algorithm C4.4.6.2.24 (lifting a two-factor factorization, TAOCP exercise 4.6.2-22).** The input is $u\in\mathbb Z[x]$, a prime $p$, polynomials $V,W$ with $u\equiv VW\pmod p$ and $V$ monic, and the target exponent $E$. The output is $V,W$ with $u\equiv VW\pmod{p^E}$.
 
 Node: 4.6.2-alg-hensel-lift · Lean: not yet stated
 
@@ -439,7 +439,7 @@ HENSEL_LIFT(u, p, V, W, E):
 
 *Correctness.* This is the proof of the Hensel theorem.
 
-*Cost.* Each round does $O(n^2)$ operations on integers of $e\log p$ bits plus operations modulo $p$. So the cost is $O(En^2)$ word operations for fixed word size.
+*Cost.* Each round does $O(n^2)$ multiplications of integers below $p^{E}$ and $O(n^2)$ operations modulo $p$, so $O(En^2)$ arithmetic operations in all. The size of the integers grows with $E\log p$.
 
 **Algorithm C4.4.6.2.25 (factoring a primitive squarefree integer polynomial, TAOCP Algorithm 4.6.2F).** The input is a primitive squarefree $u\in\mathbb Z[x]$ of degree $n$ with leading coefficient $\ell$. The output is its irreducible factors in $\mathbb Z[x]$.
 
@@ -474,9 +474,9 @@ FACTOR_Z(u):
 
 *Correctness.* By the recombination theorem every proper factor of the current polynomial shows up as a candidate for some subset of the lifted factors. A candidate that divides the current polynomial and is found at the smallest size $d$ is irreducible: a proper factorization of it would correspond to two subsets of smaller sizes, which were all tried without success. When the scan ends, the rest is irreducible by the same argument, since any factorization splits the remaining lifted factors into two subsets and one has at most half of them. Trial division makes a false candidate impossible. The restriction to subsets containing the first factor when $2d=r$ is valid because a subset and its complement give a factor and its cofactor, and exactly one of them contains the first factor.
 
-*Cost.* The subset scan has up to $2^{r-1}$ candidates, each with one trial division, and this is the weak point of the method. For random polynomials $r$ is small. The Hensel steps cost $O(en^2)$ word operations. For the case $r$ large, the book mentions the algorithm of Lenstra, Lenstra and Lovasz, with polynomial running time.
+*Cost.* The subset scan has up to $2^{r-1}$ candidates, each with one trial division, and this is the weak point of the method. For random polynomials $r$ is small. The Hensel steps cost $O(en^2)$ word operations. For the case $r$ large, the book mentions the algorithm of Lenstra, Lenstra and Lovász, with polynomial running time.
 
-**Algorithm C4.4.6.2.26 (a gcd over $\mathbb Z$ from a gcd modulo a prime, TAOCP eq. 4.6.2-(24) to (27)).** The input is primitive $u,v\in\mathbb Z[x]$. The output is $\gcd(u,v)$.
+**Algorithm C4.4.6.2.26 (a gcd over $\mathbb Z$ from a gcd modulo a prime, TAOCP eqs. 4.6.2(24) to 4.6.2(27)).** The input is primitive $u,v\in\mathbb Z[x]$. The output is $\gcd(u,v)$.
 
 Node: 4.6.2-alg-modular-gcd · Lean: not yet stated
 
@@ -505,17 +505,29 @@ MODULAR_GCD(u, v):
 
 *Cost.* One gcd modulo $p$ per prime, $O(n^2)$ word operations, and one trial division per prime. Unlucky primes are rare.
 
+**Example C4.4.6.2.27 (factoring a polynomial over $\mathbb F_2$ by hand, added by C4).** Over $\mathbb F_2$ let $u=x^8+x^7+x^5+x^4+x^3+1$. The squarefree split, the matrix $Q$, the null space and Berlekamp's splitting give $u=(x+1)(x^2+x+1)^2(x^3+x+1)$.
+
+Node: 4.6.2-ex-f2 · Lean: not yet stated
+
+*The squarefree split.* Modulo $2$ the terms $ku_kx^{k-1}$ of the derivative with even $k$ vanish, so $u'=x^6+x^4+x^2$. Euclid's algorithm gives $d=\gcd(u,u')=x^4+x^2+1$ and $w=u/d=x^4+x^3+x^2+1$. The derivative of $d$ is $0$, so $d=v(x^2)=v(x)^2$ with $v=x^2+x+1$. This $v$ has no root in $\mathbb F_2$, so it is irreducible, and it enters $u$ with multiplicity $2$. The polynomial $w$ has $\gcd(w,w')=1$, so it is squarefree, and its factors enter $u$ once.
+
+*The matrix.* For $w$ of degree $4$ the rows of $Q$ are $x^{2k}\bmod w$ for $k=0,1,2,3$: $1$, $x^2$, $x^4\equiv x^3+x^2+1$ and $x^6\equiv x^3+x^2+x$. As coefficient lists from $x^0$ to $x^3$ the rows of $Q-I$ are $0000$, $0110$, $1001$ and $0110$.
+
+*The null space.* Row $0$ is zero and gives the constant vector $1000$. Row $1$ takes the pivot in column $1$, and adding column $1$ to column $2$ clears the row. Row $2$ is then $1001$; it takes the pivot in column $0$, and adding column $0$ to column $3$ clears it. Row $3$ is then $0100$, with its only entry in the pivot column $1$ of row $1$, so it gives the vector $0101$, that is $v=x^3+x$. The null space has dimension $2$, so $w$ has two irreducible factors.
+
+*The splitting.* $\gcd(w,x^3+x)=x+1$ and $\gcd(w,x^3+x+1)=x^3+x+1$. The cubic has no root in $\mathbb F_2$, so it is irreducible, as the count of factors also says. Hence $w=(x+1)(x^3+x+1)$ and $u=(x+1)(x^2+x+1)^2(x^3+x+1)$. Multiplying out the right side gives back the eight coefficients $1,1,0,1,1,1,0,0,1$ of $u$ from $x^8$ down to $x^0$.
+
 ### The exercises
 
-The table lists the 41 exercises of Section 4.6.2. The ratings and the markers are those of the printed book; the mark of the star is shown as the triangle, and the letters M and HM are the book's labels for mathematical and higher mathematical content. The kind is the classification proposed by this chapter.
+The table lists the 41 exercises of Section 4.6.2. The ratings and the marks are those of the printed book, and the kinds are those of the solution files of X2. The triangle marks an exercise that the book recommends, and M and HM mark mathematical and higher mathematical content.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 4.6.2-1 | 24 | ▶ M | K7 | not yet stated | X2, Exercise 4.6.2-1 |
+| 4.6.2-1 | 24 | ▶ M | K1 | not yet stated | X2, Exercise 4.6.2-1 |
 | 4.6.2-2 | 25 | ▶ M | K1 | not yet stated | X2, Exercise 4.6.2-2 |
 | 4.6.2-3 | 25 | M | K1 | not yet stated | X2, Exercise 4.6.2-3 |
 | 4.6.2-4 | 28 | HM | K3 | not yet stated | X2, Exercise 4.6.2-4 |
-| 4.6.2-5 | 30 | HM | K4 | not yet stated | X2, Exercise 4.6.2-5 |
+| 4.6.2-5 | 30 | HM | K1 | not yet stated | X2, Exercise 4.6.2-5 |
 | 4.6.2-6 | 21 | M | K1 | not yet stated | X2, Exercise 4.6.2-6 |
 | 4.6.2-7 | 22 | M | K1 | not yet stated | X2, Exercise 4.6.2-7 |
 | 4.6.2-8 | 20 | HM | K1 | not yet stated | X2, Exercise 4.6.2-8 |
@@ -553,16 +565,16 @@ The table lists the 41 exercises of Section 4.6.2. The ratings and the markers a
 | 4.6.2-40 | 20 | ▶ M | K5 | not yet stated | X2, Exercise 4.6.2-40 |
 | 4.6.2-41 | 47 | M | K9 | not yet stated | X2, Exercise 4.6.2-41 |
 
-Exercises 1 and 2 count polynomials with a linear factor and the squarefree polynomials modulo $p$. Exercises 3 to 8 prove the tools of the section: the Chinese remainder theorem, the generating function and average number of irreducible factors, Lagrange's identity, the splitting identity and the independence of the null space vectors. Exercises 9 to 15 are hand computations and a square root algorithm: the table of reciprocals modulo $101$, the factorization of the book's eight-degree example modulo $2$ and $5$, the factors of $x^4+1$ modulo each prime, Zassenhaus's computation of the useful values of $s$, and the square root modulo a prime. Exercises 16 and 17 are about finite fields. Exercises 18 to 25 are about factoring over the integers: reduction to the monic case, Eisenstein's criterion, the coefficient bounds in one and several variables, Hensel's lemma and its use, finiteness of the bad primes, and factorization over the rationals. Exercises 26 to 31 are about the distinct-degree method: the degree set by bit strings, a random polynomial almost always irreducible, the lucky case, the probability bound of the identity, the trace trick for $p=2$, and the number of irreducible polynomials with a given value. Exercise 32 is about cyclotomic polynomials. Exercises 33 to 36 are about squarefree factorization. Exercises 37 to 41 are the cycle type of a random permutation, Perron's criterion, succinct proofs of irreducibility, Wang's leading coefficient trick and an open question on the size of factors.
+Exercises 1 and 2 count polynomials with a linear factor and the squarefree polynomials modulo $p$. Exercises 3 to 8 prove the tools of the section: the Chinese remainder theorem, the generating function and average number of irreducible factors, Lagrange's identity, the splitting identity and the independence of the null space vectors. Exercises 9 to 15 are hand computations and a square root algorithm: the table of reciprocals modulo $101$, the factorization of the example of degree $8$ in eq. 4.6.2(22) modulo $2$ and $5$, the number and the form of the factors of $x^4+1$ modulo each prime, Zassenhaus's computation of the useful values of $s$, and the square root modulo a prime. Exercises 16 and 17 are about finite fields. Exercises 18 to 25 are about factoring over the integers: reduction to the monic case, Eisenstein's criterion, the coefficient bounds in one and several variables, Hensel's lemma and its use, finiteness of the bad primes, and factorization over the rationals. Exercises 26 to 31 are about the degrees of the factors and the distinct-degree method: the set of possible degrees by bit strings, the irreducibility of almost every integer polynomial, the lucky case, the probability bound of the identity, the trace trick for $p=2$, and the number of irreducible polynomials with a given value. Exercise 32 is about cyclotomic polynomials. Exercises 33 to 36 are about squarefree factorization. Exercises 37 to 41 are the cycle type of a random permutation, Perron's criterion, succinct proofs of irreducibility, Wang's leading coefficient trick and an open question on the size of factors.
 
 ### Lean
 
-The project tamnd/taocp-lean has no file for Section 4.6.2. Each Mathlib name below was found by `grep` in the Mathlib source. The Frobenius identity is `ZMod.expand_card` (it states `expand (ZMod p) p f = f ^ p`). The roots of $X^q-X$ over a finite field with $q$ elements are all its elements: `FiniteField.roots_X_pow_card_sub_X`. Separability: `Polynomial.separable_def` says that $f$ is separable when it is coprime to its derivative, `PerfectField.separable_iff_squarefree` says that separable and squarefree agree over a perfect field, and the instance `PerfectField.ofFinite` makes every finite field perfect, so the squarefree test of this chapter is the case of `ZMod p`; this chain was not run through Lean here. The Chinese remainder theorem for ideals is `Ideal.quotientInfRingEquivPiQuotient`, and the polynomial form has not been connected to it. For Hensel's lemma Mathlib has `hensels_lemma`, which lifts a simple root in the $p$-adic integers. The factor form used in this chapter, with the pair $a,b$, was not found, so it is not yet stated. A Berlekamp or Cantor and Zassenhaus statement was not found either. For the coefficient bound, `Polynomial.mahlerMeasure_mul` states that the Mahler measure is multiplicative over $\mathbb C[X]$, `Polynomial.leadingCoeff_le_mahlerMeasure` bounds the leading coefficient by it, and `Polynomial.norm_coeff_le_choose_mul_mahlerMeasure` is the Mignotte form $\|p_n\|\le\binom{\deg p}{n}M(p)$. These match items (ii) and (iii) of the bound theorem above, up to the definition of the measure, which was not compared. The inequality $M(u)\le\|u\|$ was not found. The proofs of this chapter were not formalized. Their examples were checked with short Python scripts that use only the standard library.
+The project tamnd/taocp-lean has no file for Section 4.6.2. Each Mathlib name below was found in the Mathlib source. The Frobenius identity is `ZMod.expand_card` (it states `expand (ZMod p) p f = f ^ p`). The roots of $X^q-X$ over a finite field with $q$ elements are all its elements: `FiniteField.roots_X_pow_card_sub_X`. Separability: `Polynomial.separable_def` says that $f$ is separable when it is coprime to its derivative, `PerfectField.separable_iff_squarefree` says that separable and squarefree agree over a perfect field, and the instance `PerfectField.ofFinite` makes every finite field perfect, so the squarefree test of this chapter is the case of `ZMod p`. The Chinese remainder theorem for ideals is `Ideal.quotientInfRingEquivPiQuotient`, and the polynomial form has not been connected to it. For Hensel's lemma Mathlib has `hensels_lemma`, which turns an approximate root $a$ in the $p$-adic integers, with $\|F(a)\|<\|F'(a)\|^2$, into an exact root. The factor form used in this chapter, with the pair $a,b$, was not found, so it is not yet stated. A Berlekamp or Cantor and Zassenhaus statement was not found either. For the coefficient bound, `Polynomial.mahlerMeasure_mul` states that the Mahler measure is multiplicative over $\mathbb C[X]$, `Polynomial.leadingCoeff_le_mahlerMeasure` bounds the leading coefficient by it, and `Polynomial.norm_coeff_le_choose_mul_mahlerMeasure` is the Mignotte form $\|p_n\|\le\binom{\deg p}{n}M(p)$. Mathlib defines the measure by an integral, and `Polynomial.mahlerMeasure_eq_leadingCoeff_mul_prod_roots` shows that it equals the product $|u_n|\prod_j\max(1,|\alpha_j|)$ of this chapter, so these lemmas are items (ii) and (iii) of the bound theorem above. Item (i), $M(u)\le\|u\|$, is `Polynomial.mahlerMeasure_le_sqrt_sum_sq_norm_coeff`, proved there by Jensen's inequality and Parseval's identity instead of the root reflection of this chapter. The proofs of this chapter were not formalized. Their examples were checked with short Python scripts that use only the standard library.
 
 ### Notes and history
 
-The handbook proves the polynomial Frobenius identity, the squarefree test, the Chinese remainder theorem for polynomials, the count of solutions of $v^p\equiv v$ and the number of factors by the rank of $Q-I$, the splitting power with the $4/9$ bound, the degree theorem behind distinct-degree factorization, the Cantor and Zassenhaus identity, Hensel's lemma with uniqueness, the weaker Mignotte form of the coefficient bound, the recombination step and the modular gcd test. It does not prove the sharper binomial bound of the book (Exercise 4.6.2-20), the bounds for several variables (Exercise 4.6.2-21), the probability bound for $d>1$ (Exercise 4.6.2-29; the case $d=2$, $p=3$ was checked on all $81$ polynomials), the running time claims for the Lenstra, Lenstra and Lovasz method, or the claim of the book about fast algorithms for large $p$. The multivariate paragraph of the book, which works modulo $x_j-a_j$ in the role of $p$, is not covered.
+The handbook proves the polynomial Frobenius identity, the squarefree test, the Chinese remainder theorem for polynomials, the count of solutions of $v^p\equiv v$ and the number of factors by the rank of $Q-I$, the splitting power with the $4/9$ bound, the degree theorem behind distinct-degree factorization, the Cantor and Zassenhaus identity, Hensel's lemma with uniqueness, the weaker Mignotte form of the coefficient bound, the recombination step and the modular gcd test. It does not prove the sharper binomial bound of the book (Exercise 4.6.2-20), the bounds for several variables (Exercise 4.6.2-21), the probability bound for $d>1$ (Exercise 4.6.2-29; the case $d=2$, $p=3$ was checked on all $81$ polynomials), the running time claims for the Lenstra, Lenstra and Lovász method, or the claim of the book about fast algorithms for large $p$. The multivariate paragraph of the book, which works modulo $x_j-a_j$ in the role of $p$, is not covered.
 
-The book's historical notes say that Legendre (1785) found the linear factors of a polynomial modulo $p$ by means of $\gcd(x^{p-1}-1,f)$ and gcds with $(x+s)^{(p-1)/2}\pm1$, that the degree-separation technique was found by Gauss before 1800 and by Galois (1830), and was explained by Serret in 1866. Berlekamp's randomized method appeared in 1970, was refined by Moenck, Rabin, and by Cantor and Zassenhaus (1981). Butler observed in 1954 that $Q-I$ has rank $n-r$, and the book says this is implicit in earlier work of Petr (1937). Zassenhaus (1969) determined the useful values of $s$ in Berlekamp's method. For the integers, the book names Newton (1707), N. Bernoulli (1708) and von Schubert (1793) for finite methods for factors of a given degree, rediscovered by Kronecker about 90 years later, and says that those methods are very inefficient from degree five on. The book names W. S. Brown and G. E. Collins for the Chinese remainder approach to the gcd, and Moses and Yun for Hensel's method for it, and Wang for the multivariate case.
+The book's historical notes say that Legendre (1785) found the linear factors of a polynomial modulo $p$ by means of $\gcd(x^{p-1}-1,f)$ and gcds with $(x+s)^{(p-1)/2}\pm1$, that the degree-separation technique was found by Gauss before 1800 and by Galois (1830), and was explained by Serret in 1866. Berlekamp found the null space method in 1967 (Bell System Technical Journal 46). His randomized method for large $p$ appeared in 1970 (Mathematics of Computation 24) and was refined by Moenck (1977), Rabin (1980) and Cantor and Zassenhaus (1981). Butler observed in 1954 that $Q-I$ has rank $n-r$, and the book says this is implicit in earlier work of Petr (1937). Zassenhaus (1969) determined the useful values of $s$ in Berlekamp's method. For the integers, the book names Newton (1707) for linear and quadratic factors, and N. Bernoulli (1708) and von Schubert (1793) for a finite method that finds the factors of any given degree, rediscovered by Kronecker about 90 years later, and says that those methods are very inefficient from degree five on. The book names W. S. Brown and G. E. Collins for the Chinese remainder approach to the gcd, and Moses and Yun for Hensel's method for it, and Wang for the multivariate case.
 
 The outline of this volume lists the items of Section 4.6.2 under labels of its own (equations and algorithm letters). The map of the project has nodes for the 41 exercises of this section only, so the other Node lines of this chapter use the outline labels and are not found in the map.
