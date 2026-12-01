@@ -284,26 +284,26 @@ The table has the exercises of Section 1.2.7. The kind is the class of spec 06.3
 | 1.2.7-1 | 01 | | K3 | not yet stated | X1, 1.2.7-1 |
 | 1.2.7-2 | 13 | | K1 | not yet stated | X1, 1.2.7-2 |
 | 1.2.7-3 | 21 | M | K3 | not yet stated | X1, 1.2.7-3 |
-| 1.2.7-4 | 10 | | K2 | not yet stated | X1, 1.2.7-4 |
+| 1.2.7-4 | 10 | ▶ | K2 | not yet stated | X1, 1.2.7-4 |
 | 1.2.7-5 | 15 | | informal | not yet stated | X1, 1.2.7-5 |
 | 1.2.7-6 | 15 | M | K1 | not yet stated | X1, 1.2.7-6 |
 | 1.2.7-7 | 21 | M | K3 | not yet stated | X1, 1.2.7-7 |
 | 1.2.7-8 | 18 | HM | K4 | not yet stated | X1, 1.2.7-8 |
-| 1.2.7-9 | 18 | M | K3 | not yet stated | X1, 1.2.7-9 |
+| 1.2.7-9 | 18 | ▶ M | K3 | not yet stated | X1, 1.2.7-9 |
 | 1.2.7-10 | 20 | M | K1 | not yet stated | X1, 1.2.7-10 |
-| 1.2.7-11 | 21 | M | K3 | not yet stated | X1, 1.2.7-11 |
-| 1.2.7-12 | 10 | M | K3 | not yet stated | X1, 1.2.7-12 |
+| 1.2.7-11 | 21 | ▶ M | K3 | not yet stated | X1, 1.2.7-11 |
+| 1.2.7-12 | 10 | ▶ M | K3 | not yet stated | X1, 1.2.7-12 |
 | 1.2.7-13 | 22 | M | K1 | not yet stated | X1, 1.2.7-13 |
 | 1.2.7-14 | 22 | M | K3 | not yet stated | X1, 1.2.7-14 |
-| 1.2.7-15 | 23 | M | K3 | not yet stated | X1, 1.2.7-15 |
+| 1.2.7-15 | 23 | ▶ M | K3 | not yet stated | X1, 1.2.7-15 |
 | 1.2.7-16 | 18 | | K3 | not yet stated | X1, 1.2.7-16 |
 | 1.2.7-17 | 24 | M | K1 | not yet stated | X1, 1.2.7-17 |
 | 1.2.7-18 | 33 | M | K3 | not yet stated | X1, 1.2.7-18 |
-| 1.2.7-19 | 30 | M | K3 | not yet stated | X1, 1.2.7-19 |
+| 1.2.7-19 | 30 | ▶ M | K3 | not yet stated | X1, 1.2.7-19 |
 | 1.2.7-20 | 22 | HM | K1 | not yet stated | X1, 1.2.7-20 |
 | 1.2.7-21 | 24 | M | K3 | not yet stated | X1, 1.2.7-21 |
 | 1.2.7-22 | 28 | M | K3 | not yet stated | X1, 1.2.7-22 |
-| 1.2.7-23 | 20 | HM | informal | not yet stated | X1, 1.2.7-23 |
+| 1.2.7-23 | 20 | ▶ HM | informal | not yet stated | X1, 1.2.7-23 |
 | 1.2.7-24 | 21 | HM | K1 | not yet stated | X1, 1.2.7-24 |
 | 1.2.7-25 | 21 | M | K1 | not yet stated | X1, 1.2.7-25 |
 

@@ -461,18 +461,18 @@ The table has the exercises of Section 1.2.11.1. The kind is the class of spec 0
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 1.2.11.1-1 | 01 | HM | K3 | not yet stated | X1, 1.2.11.1-1 |
-| 1.2.11.1-2 | 10 | M | K3 | not yet stated | X1, 1.2.11.1-2 |
+| 1.2.11.1-2 | 10 | ▶ M | K3 | not yet stated | X1, 1.2.11.1-2 |
 | 1.2.11.1-3 | 15 | M | K4 | not yet stated | X1, 1.2.11.1-3 |
-| 1.2.11.1-4 | 15 | M | K4 | not yet stated | X1, 1.2.11.1-4 |
+| 1.2.11.1-4 | 15 | ▶ M | K4 | not yet stated | X1, 1.2.11.1-4 |
 | 1.2.11.1-5 | 20 | M | K2 | not yet stated | X1, 1.2.11.1-5 |
-| 1.2.11.1-6 | 20 | M | K2 | not yet stated | X1, 1.2.11.1-6 |
+| 1.2.11.1-6 | 20 | ▶ M | K2 | not yet stated | X1, 1.2.11.1-6 |
 | 1.2.11.1-7 | 15 | HM | K1 | not yet stated | X1, 1.2.11.1-7 |
 | 1.2.11.1-8 | 20 | HM | K1 | not yet stated | X1, 1.2.11.1-8 |
 | 1.2.11.1-9 | 20 | HM | K1 | not yet stated | X1, 1.2.11.1-9 |
 | 1.2.11.1-10 | 22 | HM | K4 | not yet stated | X1, 1.2.11.1-10 |
-| 1.2.11.1-11 | 11 | M | K1 | not yet stated | X1, 1.2.11.1-11 |
+| 1.2.11.1-11 | 11 | ▶ M | K1 | not yet stated | X1, 1.2.11.1-11 |
 | 1.2.11.1-12 | 25 | HM | K1 | not yet stated | X1, 1.2.11.1-12 |
-| 1.2.11.1-13 | 10 | M | K2 | not yet stated | X1, 1.2.11.1-13 |
+| 1.2.11.1-13 | 10 | ▶ M | K2 | not yet stated | X1, 1.2.11.1-13 |
 
 The order to do them: start with 1.2.11.1-1 and 2, which test the meaning of $O$ as a set. Then do 1.2.11.1-3 and 4, which apply eqs. (6) to (10) and (12). Exercises 1.2.11.1-5 and 6 ask for a counterexample and for the error in an argument, and the constants of the definition decide both. Exercises 1.2.11.1-7 and 8 are the limits behind eq. (18), and exercise 1.2.11.1-11 is its proof. Exercises 1.2.11.1-9 and 10 extend eqs. (12) and (13) to an error that is itself an $O$. Exercise 1.2.11.1-12 proves the divergence that Theorem C1.1.2.11.1.21 shows by numbers. Exercise 1.2.11.1-13 is Theorem C1.1.2.11.1.28.
 

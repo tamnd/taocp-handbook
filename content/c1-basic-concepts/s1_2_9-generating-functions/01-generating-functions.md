@@ -508,30 +508,30 @@ The table has the 26 exercises of Section 1.2.9. The kind is the class of spec 0
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 1.2.9-1 | 12 | M | K3 | not yet stated | X1, 1.2.9-1 |
-| 1.2.9-2 | 13 | M | K1 | not yet stated | X1, 1.2.9-2 |
+| 1.2.9-2 | 13 | ▶ M | K1 | not yet stated | X1, 1.2.9-2 |
 | 1.2.9-3 | 21 | HM | K1 | not yet stated | X1, 1.2.9-3 |
 | 1.2.9-4 | 01 | M | K1 | not yet stated | X1, 1.2.9-4 |
 | 1.2.9-5 | 20 | M | K1 | not yet stated | X1, 1.2.9-5 |
-| 1.2.9-6 | 15 | HM | K3 | not yet stated | X1, 1.2.9-6 |
+| 1.2.9-6 | 15 | ▶ HM | K3 | not yet stated | X1, 1.2.9-6 |
 | 1.2.9-7 | 15 | M | K1 | not yet stated | X1, 1.2.9-7 |
 | 1.2.9-8 | 23 | M | K3 | not yet stated | X1, 1.2.9-8 |
 | 1.2.9-9 | 11 | M | K3 | not yet stated | X1, 1.2.9-9 |
-| 1.2.9-10 | 25 | M | K3 | not yet stated | X1, 1.2.9-10 |
-| 1.2.9-11 | 25 | M | K3 | not yet stated | X1, 1.2.9-11 |
-| 1.2.9-12 | 20 | M | K3 | not yet stated | X1, 1.2.9-12 |
+| 1.2.9-10 | 25 | ▶ M | K3 | not yet stated | X1, 1.2.9-10 |
+| 1.2.9-11 | 25 | ▶ M | K3 | not yet stated | X1, 1.2.9-11 |
+| 1.2.9-12 | 20 | ▶ M | K3 | not yet stated | X1, 1.2.9-12 |
 | 1.2.9-13 | 22 | HM | K3 | not yet stated | X1, 1.2.9-13 |
 | 1.2.9-14 | 21 | HM | K1 | not yet stated | X1, 1.2.9-14 |
 | 1.2.9-15 | 28 | M | K3 | not yet stated | X1, 1.2.9-15 |
 | 1.2.9-16 | 22 | M | K3 | not yet stated | X1, 1.2.9-16 |
 | 1.2.9-17 | 25 | M | K3 | not yet stated | X1, 1.2.9-17 |
-| 1.2.9-18 | 25 | M | K3 | not yet stated | X1, 1.2.9-18 |
+| 1.2.9-18 | 25 | ▶ M | K3 | not yet stated | X1, 1.2.9-18 |
 | 1.2.9-19 | 32 | HM | K1 | not yet stated | X1, 1.2.9-19 |
 | 1.2.9-20 | 21 | M | K3 | not yet stated | X1, 1.2.9-20 |
 | 1.2.9-21 | 30 | HM | informal | not yet stated | X1, 1.2.9-21 |
 | 1.2.9-22 | 21 | M | K3 | not yet stated | X1, 1.2.9-22 |
 | 1.2.9-23 | 33 | M | K1 | not yet stated | X1, 1.2.9-23 |
 | 1.2.9-24 | 22 | M | K1 | not yet stated | X1, 1.2.9-24 |
-| 1.2.9-25 | 23 | M | K3 | not yet stated | X1, 1.2.9-25 |
+| 1.2.9-25 | 23 | ▶ M | K3 | not yet stated | X1, 1.2.9-25 |
 | 1.2.9-26 | 40 | M | informal | not yet stated | X1, 1.2.9-26 |
 
 The order to do them: 1.2.9-4, 9, 1 and 2 first, since each is a direct use of an equation. Then 1.2.9-5, 7 and 14, which prove eqs. (23), (38) and (13). Exercises 1.2.9-3 and 6 use the derivative, 1.2.9-12 uses a series in two variables, and 1.2.9-13 uses the Laplace transform. Exercises 1.2.9-8, 10, 11 and 18 are about partitions and symmetric functions, and they follow 1.2.9-9. Exercises 1.2.9-15, 16, 17, 20 and 22 ask for a closed form built with the rules of the section, and 1.2.9-24 and 25 use the coefficient notation. Exercise 1.2.9-19 (Gauss) and 1.2.9-23 are the hardest proofs, and 1.2.9-21 and 26 ask for an exploration with no fixed answer, so they come last.

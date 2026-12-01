@@ -186,18 +186,18 @@ The table lists the 19 exercises of Section 3.4.2.
 | 3.4.2-5 | 24 | M | K3 | not yet stated | X2, Exercise 3.4.2-5 |
 | 3.4.2-6 | 24 | M | K3 | not yet stated | X2, Exercise 3.4.2-6 |
 | 3.4.2-7 | 25 | M | K1 | not yet stated | X2, Exercise 3.4.2-7 |
-| 3.4.2-8 | 20 | ▶ M | K5 | not yet stated | X2, Exercise 3.4.2-8 |
+| 3.4.2-8 | 39 | ▶ M | K5 | not yet stated | X2, Exercise 3.4.2-8 |
 | 3.4.2-9 | 12 |  | K3 | not yet stated | X2, Exercise 3.4.2-9 |
 | 3.4.2-10 | 15 |  | K5 | not yet stated | X2, Exercise 3.4.2-10 |
 | 3.4.2-11 | 25 | ▶ M | K7 | not yet stated | X2, Exercise 3.4.2-11 |
-| 3.4.2-12 | 36 | M | K5 | not yet stated | X2, Exercise 3.4.2-12 |
+| 3.4.2-12 | 26 | M | K5 | not yet stated | X2, Exercise 3.4.2-12 |
 | 3.4.2-13 | 23 | M | K1 | not yet stated | X2, Exercise 3.4.2-13 |
 | 3.4.2-14 | 22 |  | K3 | not yet stated | X2, Exercise 3.4.2-14 |
 | 3.4.2-15 | 30 | ▶ | K5 | not yet stated | X2, Exercise 3.4.2-15 |
-| 3.4.2-16 | 25 | M | K5 | not yet stated | X2, Exercise 3.4.2-16 |
+| 3.4.2-16 | 25 | ▶ M | K5 | not yet stated | X2, Exercise 3.4.2-16 |
 | 3.4.2-17 | 22 | M | K1 | not yet stated | X2, Exercise 3.4.2-17 |
 | 3.4.2-18 | 32 | ▶ M | K7 | not yet stated | X2, Exercise 3.4.2-18 |
-| 3.4.2-19 | 28 | M | K1 | not yet stated | X2, Exercise 3.4.2-19 |
+| 3.4.2-19 | 28 | ▶ M | K1 | not yet stated | X2, Exercise 3.4.2-19 |
 
 The solutions of all the exercises are in X2, and the links are in the table.
 

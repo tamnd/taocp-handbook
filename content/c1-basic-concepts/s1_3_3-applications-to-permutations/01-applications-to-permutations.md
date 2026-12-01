@@ -777,28 +777,28 @@ The table has the exercises of Section 1.3.3. The kind is the class of spec 06.3
 | 1.3.3-2 | 10 |  | K5 | not yet stated | X1, 1.3.3-2 |
 | 1.3.3-3 | 3 |  | K3 | not yet stated | X1, 1.3.3-3 |
 | 1.3.3-4 | 10 |  | K3 | not yet stated | X1, 1.3.3-4 |
-| 1.3.3-5 | 10 | M | K3 | not yet stated | X1, 1.3.3-5 |
+| 1.3.3-5 | 10 | ▶ M | K3 | not yet stated | X1, 1.3.3-5 |
 | 1.3.3-6 | 28 | M | K7 | not yet stated | X1, 1.3.3-6 |
 | 1.3.3-7 | 10 |  | K3 | not yet stated | X1, 1.3.3-7 |
-| 1.3.3-8 | 23 |  | K2 | not yet stated | X1, 1.3.3-8 |
+| 1.3.3-8 | 23 | ▶ | K2 | not yet stated | X1, 1.3.3-8 |
 | 1.3.3-9 | 10 |  | K2 | not yet stated | X1, 1.3.3-9 |
-| 1.3.3-10 | 28 | M | K7 | not yet stated | X1, 1.3.3-10 |
+| 1.3.3-10 | 28 | ▶ M | K7 | not yet stated | X1, 1.3.3-10 |
 | 1.3.3-11 | 15 |  | K5 | not yet stated | X1, 1.3.3-11 |
 | 1.3.3-12 | 27 | M | K5 | not yet stated | X1, 1.3.3-12 |
-| 1.3.3-13 | 24 | M | K1 | not yet stated | X1, 1.3.3-13 |
-| 1.3.3-14 | 34 | M | K7 | not yet stated | X1, 1.3.3-14 |
+| 1.3.3-13 | 24 | ▶ M | K1 | not yet stated | X1, 1.3.3-13 |
+| 1.3.3-14 | 34 | ▶ M | K7 | not yet stated | X1, 1.3.3-14 |
 | 1.3.3-15 | 12 | M | K3 | not yet stated | X1, 1.3.3-15 |
 | 1.3.3-16 | 15 | M | K3 | not yet stated | X1, 1.3.3-16 |
 | 1.3.3-17 | 24 | M | K1 | not yet stated | X1, 1.3.3-17 |
-| 1.3.3-18 | 27 | M | K3 | not yet stated | X1, 1.3.3-18 |
+| 1.3.3-18 | 27 | ▶ M | K3 | not yet stated | X1, 1.3.3-18 |
 | 1.3.3-19 | 21 | HM | K1 | not yet stated | X1, 1.3.3-19 |
 | 1.3.3-20 | 20 | M | K3 | not yet stated | X1, 1.3.3-20 |
 | 1.3.3-21 | 22 | M | K3 | not yet stated | X1, 1.3.3-21 |
-| 1.3.3-22 | 34 | HM | K1 | not yet stated | X1, 1.3.3-22 |
+| 1.3.3-22 | 34 | ▶ HM | K1 | not yet stated | X1, 1.3.3-22 |
 | 1.3.3-23 | 42 | HM | K7 | not yet stated | X1, 1.3.3-23 |
 | 1.3.3-24 | 41 | M | K7 | not yet stated | X1, 1.3.3-24 |
 | 1.3.3-25 | 22 | M | K1 | not yet stated | X1, 1.3.3-25 |
-| 1.3.3-26 | 24 | M | K3 | not yet stated | X1, 1.3.3-26 |
+| 1.3.3-26 | 24 | ▶ M | K3 | not yet stated | X1, 1.3.3-26 |
 | 1.3.3-27 | 20 | M | K3 | not yet stated | X1, 1.3.3-27 |
 | 1.3.3-28 | 21 | M | K3 | not yet stated | X1, 1.3.3-28 |
 | 1.3.3-29 | 25 | M | K1 | not yet stated | X1, 1.3.3-29 |
@@ -806,7 +806,7 @@ The table has the exercises of Section 1.3.3. The kind is the class of spec 06.3
 | 1.3.3-31 | 38 | HM | K1 | not yet stated | X1, 1.3.3-31 |
 | 1.3.3-32 | 25 | M | K3 | not yet stated | X1, 1.3.3-32 |
 | 1.3.3-33 | 33 | M | K1 | not yet stated | X1, 1.3.3-33 |
-| 1.3.3-34 | 25 | M | K5 | not yet stated | X1, 1.3.3-34 |
+| 1.3.3-34 | 25 | ▶ M | K5 | not yet stated | X1, 1.3.3-34 |
 | 1.3.3-35 | 30 | M | K5 | not yet stated | X1, 1.3.3-35 |
 | 1.3.3-36 | 27 |  | K6 | not yet stated | X1, 1.3.3-36 |
 | 1.3.3-37 | 26 | M | K1 | not yet stated | X1, 1.3.3-37 |

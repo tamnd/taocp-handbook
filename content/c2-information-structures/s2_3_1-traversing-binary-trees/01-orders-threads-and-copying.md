@@ -400,40 +400,40 @@ The table lists the exercises of Section 2.3.1 with their kinds.
 | 2.3.1-1 | 1 |  | K3 | not yet stated | X1, Exercise 2.3.1-1 |
 | 2.3.1-2 | 11 |  | K8 | not yet stated | X1, Exercise 2.3.1-2 |
 | 2.3.1-3 | 20 |  | K2 | not yet stated | X1, Exercise 2.3.1-3 |
-| 2.3.1-4 | 20 |  | K1 | not yet stated | X1, Exercise 2.3.1-4 |
+| 2.3.1-4 | 20 | ▶ | K1 | not yet stated | X1, Exercise 2.3.1-4 |
 | 2.3.1-5 | 22 |  | K1 | not yet stated | X1, Exercise 2.3.1-5 |
 | 2.3.1-6 | 22 | M | K1 | not yet stated | X1, Exercise 2.3.1-6 |
 | 2.3.1-7 | 22 |  | K1 | not yet stated | X1, Exercise 2.3.1-7 |
 | 2.3.1-8 | 20 |  | K3 | not yet stated | X1, Exercise 2.3.1-8 |
 | 2.3.1-9 | 20 | M | K8 | not yet stated | X1, Exercise 2.3.1-9 |
-| 2.3.1-10 | 20 |  | K3 | not yet stated | X1, Exercise 2.3.1-10 |
+| 2.3.1-10 | 20 | ▶ | K3 | not yet stated | X1, Exercise 2.3.1-10 |
 | 2.3.1-11 | 41 | HM | K4 | not yet stated | X1, Exercise 2.3.1-11 |
 | 2.3.1-12 | 22 |  | K5 | not yet stated | X1, Exercise 2.3.1-12 |
-| 2.3.1-13 | 24 |  | K5 | not yet stated | X1, Exercise 2.3.1-13 |
+| 2.3.1-13 | 24 | ▶ | K5 | not yet stated | X1, Exercise 2.3.1-13 |
 | 2.3.1-14 | 20 |  | K1 | not yet stated | X1, Exercise 2.3.1-14 |
 | 2.3.1-15 | 15 |  | K3 | not yet stated | X1, Exercise 2.3.1-15 |
-| 2.3.1-16 | 22 |  | K3 | not yet stated | X1, Exercise 2.3.1-16 |
-| 2.3.1-17 | 22 |  | K5 | not yet stated | X1, Exercise 2.3.1-17 |
+| 2.3.1-16 | 22 | ▶ | K3 | not yet stated | X1, Exercise 2.3.1-16 |
+| 2.3.1-17 | 22 | ▶ | K5 | not yet stated | X1, Exercise 2.3.1-17 |
 | 2.3.1-18 | 24 |  | K5 | not yet stated | X1, Exercise 2.3.1-18 |
-| 2.3.1-19 | 27 |  | K5 | not yet stated | X1, Exercise 2.3.1-19 |
+| 2.3.1-19 | 27 | ▶ | K5 | not yet stated | X1, Exercise 2.3.1-19 |
 | 2.3.1-20 | 23 |  | K6 | not yet stated | X1, Exercise 2.3.1-20 |
-| 2.3.1-21 | 33 |  | K5 | not yet stated | X1, Exercise 2.3.1-21 |
+| 2.3.1-21 | 33 | ▶ | K5 | not yet stated | X1, Exercise 2.3.1-21 |
 | 2.3.1-22 | 25 |  | K6 | not yet stated | X1, Exercise 2.3.1-22 |
 | 2.3.1-23 | 22 |  | K5 | not yet stated | X1, Exercise 2.3.1-23 |
 | 2.3.1-24 | 20 | M | K2 | not yet stated | X1, Exercise 2.3.1-24 |
 | 2.3.1-25 | 24 | M | K1 | not yet stated | X1, Exercise 2.3.1-25 |
 | 2.3.1-26 | 24 | M | K1 | not yet stated | X1, Exercise 2.3.1-26 |
-| 2.3.1-27 | 28 |  | K5 | not yet stated | X1, Exercise 2.3.1-27 |
+| 2.3.1-27 | 28 | ▶ | K5 | not yet stated | X1, Exercise 2.3.1-27 |
 | 2.3.1-28 | 0 |  | K2 | not yet stated | X1, Exercise 2.3.1-28 |
 | 2.3.1-29 | 25 | M | K1 | not yet stated | X1, Exercise 2.3.1-29 |
-| 2.3.1-30 | 22 |  | K5 | not yet stated | X1, Exercise 2.3.1-30 |
+| 2.3.1-30 | 22 | ▶ | K5 | not yet stated | X1, Exercise 2.3.1-30 |
 | 2.3.1-31 | 23 |  | K5 | not yet stated | X1, Exercise 2.3.1-31 |
 | 2.3.1-32 | 21 |  | K5 | not yet stated | X1, Exercise 2.3.1-32 |
-| 2.3.1-33 | 30 |  | K5 | not yet stated | X1, Exercise 2.3.1-33 |
+| 2.3.1-33 | 30 | ▶ | K5 | not yet stated | X1, Exercise 2.3.1-33 |
 | 2.3.1-34 | 22 |  | K5 | not yet stated | X1, Exercise 2.3.1-34 |
 | 2.3.1-35 | 40 |  | informal | not yet stated | X1, Exercise 2.3.1-35 |
 | 2.3.1-36 | 23 | M | K2 | not yet stated | X1, Exercise 2.3.1-36 |
-| 2.3.1-37 | 24 |  | K5 | not yet stated | X1, Exercise 2.3.1-37 |
+| 2.3.1-37 | 24 | ▶ | K5 | not yet stated | X1, Exercise 2.3.1-37 |
 
 The exercises of this section cover the three orders on drawings, the stack of Algorithm T, the counts of null links, the rules for threads, insertion, similarity, copying and the erase of a tree. The solutions are the subject of volume X1.
 

@@ -148,28 +148,28 @@ The table lists the exercises of Section 2.3.2 with their kinds.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 2.3.2-1 | 20 |  | K3 | not yet stated | X1, Exercise 2.3.2-1 |
-| 2.3.2-2 | 20 |  | K3 | not yet stated | X1, Exercise 2.3.2-2 |
+| 2.3.2-1 | 20 | ▶ | K3 | not yet stated | X1, Exercise 2.3.2-1 |
+| 2.3.2-2 | 20 | ▶ | K3 | not yet stated | X1, Exercise 2.3.2-2 |
 | 2.3.2-3 | 22 |  | K1 | not yet stated | X1, Exercise 2.3.2-3 |
 | 2.3.2-4 | 19 |  | K2 | not yet stated | X1, Exercise 2.3.2-4 |
 | 2.3.2-5 | 23 |  | K3 | not yet stated | X1, Exercise 2.3.2-5 |
 | 2.3.2-6 | 25 |  | K3 | not yet stated | X1, Exercise 2.3.2-6 |
-| 2.3.2-7 | 20 |  | K2 | not yet stated | X1, Exercise 2.3.2-7 |
-| 2.3.2-8 | 20 |  | K3 | not yet stated | X1, Exercise 2.3.2-8 |
-| 2.3.2-9 | 21 |  | K1 | not yet stated | X1, Exercise 2.3.2-9 |
-| 2.3.2-10 | 23 |  | K1 | not yet stated | X1, Exercise 2.3.2-10 |
+| 2.3.2-7 | 20 | M | K2 | not yet stated | X1, Exercise 2.3.2-7 |
+| 2.3.2-8 | 20 | M | K3 | not yet stated | X1, Exercise 2.3.2-8 |
+| 2.3.2-9 | 21 | M | K1 | not yet stated | X1, Exercise 2.3.2-9 |
+| 2.3.2-10 | 23 | M | K1 | not yet stated | X1, Exercise 2.3.2-10 |
 | 2.3.2-11 | 15 |  | K8 | not yet stated | X1, Exercise 2.3.2-11 |
-| 2.3.2-12 | 21 |  | K3 | not yet stated | X1, Exercise 2.3.2-12 |
-| 2.3.2-13 | 26 |  | K6 | not yet stated | X1, Exercise 2.3.2-13 |
-| 2.3.2-14 | 21 |  | K7 | not yet stated | X1, Exercise 2.3.2-14 |
+| 2.3.2-12 | 21 | M | K3 | not yet stated | X1, Exercise 2.3.2-12 |
+| 2.3.2-13 | 26 | ▶ | K6 | not yet stated | X1, Exercise 2.3.2-13 |
+| 2.3.2-14 | 21 | ▶ M | K7 | not yet stated | X1, Exercise 2.3.2-14 |
 | 2.3.2-15 | 23 |  | K6 | not yet stated | X1, Exercise 2.3.2-15 |
 | 2.3.2-16 | 24 |  | K6 | not yet stated | X1, Exercise 2.3.2-16 |
-| 2.3.2-17 | 40 |  | K6 | not yet stated | X1, Exercise 2.3.2-17 |
-| 2.3.2-18 | 25 |  | K5 | not yet stated | X1, Exercise 2.3.2-18 |
-| 2.3.2-19 | 35 |  | K5 | not yet stated | X1, Exercise 2.3.2-19 |
-| 2.3.2-20 | 22 |  | K1 | not yet stated | X1, Exercise 2.3.2-20 |
+| 2.3.2-17 | 40 | M | K6 | not yet stated | X1, Exercise 2.3.2-17 |
+| 2.3.2-18 | 25 | ▶ | K5 | not yet stated | X1, Exercise 2.3.2-18 |
+| 2.3.2-19 | 35 | M | K5 | not yet stated | X1, Exercise 2.3.2-19 |
+| 2.3.2-20 | 22 | ▶ M | K1 | not yet stated | X1, Exercise 2.3.2-20 |
 | 2.3.2-21 | 25 |  | K2 | not yet stated | X1, Exercise 2.3.2-21 |
-| 2.3.2-22 | 26 |  | K1 | not yet stated | X1, Exercise 2.3.2-22 |
+| 2.3.2-22 | 26 | ▶ M | K1 | not yet stated | X1, Exercise 2.3.2-22 |
 
 ### Lean
 

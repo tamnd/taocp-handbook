@@ -396,23 +396,23 @@ The table has the exercises 1 to 30 of Section 1.2.6, which belong to the materi
 | 1.2.6-2 | 00 | | K3 | not yet stated | X1, 1.2.6-2 |
 | 1.2.6-3 | 00 | | K3 | not yet stated | X1, 1.2.6-3 |
 | 1.2.6-4 | 10 | | K3 | not yet stated | X1, 1.2.6-4 |
-| 1.2.6-5 | 05 | | informal | not yet stated | X1, 1.2.6-5 |
-| 1.2.6-6 | 10 | | K3 | not yet stated | X1, 1.2.6-6 |
+| 1.2.6-5 | 05 | ▶ | informal | not yet stated | X1, 1.2.6-5 |
+| 1.2.6-6 | 10 | ▶ | K3 | not yet stated | X1, 1.2.6-6 |
 | 1.2.6-7 | 12 | | K2 | not yet stated | X1, 1.2.6-7 |
 | 1.2.6-8 | 00 | | informal | not yet stated | X1, 1.2.6-8 |
 | 1.2.6-9 | 01 | | K3 | not yet stated | X1, 1.2.6-9 |
-| 1.2.6-10 | 25 | M | K1 | not yet stated | X1, 1.2.6-10 |
-| 1.2.6-11 | 20 | M | K1 | not yet stated | X1, 1.2.6-11 |
+| 1.2.6-10 | 25 | ▶ M | K1 | not yet stated | X1, 1.2.6-10 |
+| 1.2.6-11 | 20 | ▶ M | K1 | not yet stated | X1, 1.2.6-11 |
 | 1.2.6-12 | 22 | M | K2 | not yet stated | X1, 1.2.6-12 |
 | 1.2.6-13 | 13 | M | K1 | not yet stated | X1, 1.2.6-13 |
 | 1.2.6-14 | 21 | M | K3 | not yet stated | X1, 1.2.6-14 |
 | 1.2.6-15 | 15 | M | K1 | not yet stated | X1, 1.2.6-15 |
 | 1.2.6-16 | 15 | M | K1 | not yet stated | X1, 1.2.6-16 |
-| 1.2.6-17 | 18 | M | K1 | not yet stated | X1, 1.2.6-17 |
+| 1.2.6-17 | 18 | ▶ M | K1 | not yet stated | X1, 1.2.6-17 |
 | 1.2.6-18 | 15 | M | K1 | not yet stated | X1, 1.2.6-18 |
 | 1.2.6-19 | 18 | M | K1 | not yet stated | X1, 1.2.6-19 |
 | 1.2.6-20 | 20 | M | K1 | not yet stated | X1, 1.2.6-20 |
-| 1.2.6-21 | 05 | M | informal | not yet stated | X1, 1.2.6-21 |
+| 1.2.6-21 | 05 | ▶ M | informal | not yet stated | X1, 1.2.6-21 |
 | 1.2.6-22 | 20 | M | K1 | not yet stated | X1, 1.2.6-22 |
 | 1.2.6-23 | 13 | M | K1 | not yet stated | X1, 1.2.6-23 |
 | 1.2.6-24 | 15 | M | informal | not yet stated | X1, 1.2.6-24 |
@@ -421,7 +421,7 @@ The table has the exercises 1 to 30 of Section 1.2.6, which belong to the materi
 | 1.2.6-27 | 21 | HM | K1 | not yet stated | X1, 1.2.6-27 |
 | 1.2.6-28 | 25 | M | K1 | not yet stated | X1, 1.2.6-28 |
 | 1.2.6-29 | 20 | M | K1 | not yet stated | X1, 1.2.6-29 |
-| 1.2.6-30 | 24 | M | K1 | not yet stated | X1, 1.2.6-30 |
+| 1.2.6-30 | 24 | ▶ M | K1 | not yet stated | X1, 1.2.6-30 |
 
 The order to do them: start with 1.2.6-1 to 4, 6, 8 and 9, which are counts and the edge values of the triangle, and 1.2.6-5 and 7 for its shape. Exercises 1.2.6-10, 11 and 12 are the facts about divisibility by a prime, with Kummer's carry rule in 1.2.6-11. Exercises 1.2.6-13, 14, 15, 16 and 19 are the sums and the binomial theorem of eqs. (10) to (13), (18) and (23). Exercises 1.2.6-17, 18, 20 and 21 belong to Vandermonde's family, eqs. (21) to (25), and 1.2.6-29 links the polynomial rule (34) of the second file to exercise 1.2.3-33. The group 1.2.6-22, 23, 24, 25, 26, 27 and 28 is about Rothe's convolution and its generating functions: 22 to 24 are the proof sketched in the book and written out above, and 25 to 27 are the proof from the series $\sum_kA_k(r,t)z^k$. Exercise 1.2.6-30 asks for the better way to solve Example 3, with (26) in place of the (28) route.
 

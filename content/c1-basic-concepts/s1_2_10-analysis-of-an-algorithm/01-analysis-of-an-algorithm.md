@@ -400,22 +400,22 @@ The table has the exercises of Section 1.2.10. The kind is the class of spec 06.
 | 1.2.10-4 | 10 | M | K3 | not yet stated | X1, 1.2.10-4 |
 | 1.2.10-5 | 13 | M | K3 | not yet stated | X1, 1.2.10-5 |
 | 1.2.10-6 | 27 | HM | K3 | not yet stated | X1, 1.2.10-6 |
-| 1.2.10-7 | 27 | M | K7 | not yet stated | X1, 1.2.10-7 |
-| 1.2.10-8 | 20 | M | K3 | not yet stated | X1, 1.2.10-8 |
+| 1.2.10-7 | 27 | ▶ M | K7 | not yet stated | X1, 1.2.10-7 |
+| 1.2.10-8 | 20 | ▶ M | K3 | not yet stated | X1, 1.2.10-8 |
 | 1.2.10-9 | 25 | M | K3 | not yet stated | X1, 1.2.10-9 |
 | 1.2.10-10 | 20 | M | K7 | not yet stated | X1, 1.2.10-10 |
-| 1.2.10-11 | 15 | M | K3 | not yet stated | X1, 1.2.10-11 |
+| 1.2.10-11 | 15 | ▶ M | K3 | not yet stated | X1, 1.2.10-11 |
 | 1.2.10-12 | 21 | HM | K1 | not yet stated | X1, 1.2.10-12 |
 | 1.2.10-13 | 38 | HM | K1 | not yet stated | X1, 1.2.10-13 |
 | 1.2.10-14 | 30 | HM | K1 | not yet stated | X1, 1.2.10-14 |
 | 1.2.10-15 | 23 | HM | K1 | not yet stated | X1, 1.2.10-15 |
 | 1.2.10-16 | 25 | M | K3 | not yet stated | X1, 1.2.10-16 |
-| 1.2.10-17 | 27 | M | K1 | not yet stated | X1, 1.2.10-17 |
+| 1.2.10-17 | 27 | ▶ M | K1 | not yet stated | X1, 1.2.10-17 |
 | 1.2.10-18 | 28 | M | K1 | not yet stated | X1, 1.2.10-18 |
 | 1.2.10-19 | 21 | M | K1 | not yet stated | X1, 1.2.10-19 |
-| 1.2.10-20 | 22 | M | K1 | not yet stated | X1, 1.2.10-20 |
-| 1.2.10-21 | 21 | HM | K1 | not yet stated | X1, 1.2.10-21 |
-| 1.2.10-22 | 22 | HM | K1 | not yet stated | X1, 1.2.10-22 |
+| 1.2.10-20 | 22 | ▶ M | K1 | not yet stated | X1, 1.2.10-20 |
+| 1.2.10-21 | 21 | ▶ HM | K1 | not yet stated | X1, 1.2.10-21 |
+| 1.2.10-22 | 22 | ▶ HM | K1 | not yet stated | X1, 1.2.10-22 |
 
 The order to do them: start with 1.2.10-1 and 3, which use the formulas of the section directly. Then do 1.2.10-4, 5 and 2, the coin and the formula for the variance. Exercises 1.2.10-7 to 10 change the model of the input in steps, from repeated values to a random choice from a set: do them in this order, since each uses the one before. Exercise 1.2.10-11 and 16 to 17 are short exercises on generating functions. Exercise 1.2.10-6 and 12 are about the cumulants of eq. 1.2.10(23). Exercises 1.2.10-13 to 15 prove that distributions approach the normal distribution and need Fourier analysis. Exercises 1.2.10-21 and 22 use the tail bounds of eqs. (24) and (25). Exercises 1.2.10-19 and 20 are about records of permutations.
 

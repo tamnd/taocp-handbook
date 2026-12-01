@@ -323,25 +323,25 @@ The table lists the 33 exercises of Section 3.4.1.
 | 3.4.1-4 | 20 | M | K1 | not yet stated | X2, Exercise 3.4.1-4 |
 | 3.4.1-5 | 21 | ▶ | K5 | not yet stated | X2, Exercise 3.4.1-5 |
 | 3.4.1-6 | 21 | HM | K7 | not yet stated | X2, Exercise 3.4.1-6 |
-| 3.4.1-7 | 26 | ▶ | K5 | not yet stated | X2, Exercise 3.4.1-7 |
+| 3.4.1-7 | 20 | ▶ | K5 | not yet stated | X2, Exercise 3.4.1-7 |
 | 3.4.1-8 | 15 | M | K3 | not yet stated | X2, Exercise 3.4.1-8 |
 | 3.4.1-9 | 10 | HM | K1 | not yet stated | X2, Exercise 3.4.1-9 |
 | 3.4.1-10 | 24 | ▶ HM | K7 | not yet stated | X2, Exercise 3.4.1-10 |
-| 3.4.1-11 | 29 | ▶ HM | K5 | not yet stated | X2, Exercise 3.4.1-11 |
+| 3.4.1-11 | 27 | ▶ HM | K5 | not yet stated | X2, Exercise 3.4.1-11 |
 | 3.4.1-12 | 23 | HM | K5 | not yet stated | X2, Exercise 3.4.1-12 |
 | 3.4.1-13 | 25 | HM | K5 | not yet stated | X2, Exercise 3.4.1-13 |
 | 3.4.1-14 | 21 | M | K3 | not yet stated | X2, Exercise 3.4.1-14 |
 | 3.4.1-15 | 21 | HM | K3 | not yet stated | X2, Exercise 3.4.1-15 |
-| 3.4.1-16 | 25 | ▶ HM | K5 | not yet stated | X2, Exercise 3.4.1-16 |
+| 3.4.1-16 | 22 | ▶ HM | K5 | not yet stated | X2, Exercise 3.4.1-16 |
 | 3.4.1-17 | 24 | ▶ M | K5 | not yet stated | X2, Exercise 3.4.1-17 |
 | 3.4.1-18 | 24 | M | K5 | not yet stated | X2, Exercise 3.4.1-18 |
 | 3.4.1-19 | 22 |  | K5 | not yet stated | X2, Exercise 3.4.1-19 |
 | 3.4.1-20 | 20 | M | K5 | not yet stated | X2, Exercise 3.4.1-20 |
 | 3.4.1-21 | 29 | HM | K7 | not yet stated | X2, Exercise 3.4.1-21 |
 | 3.4.1-22 | 40 | HM | K5 | not yet stated | X2, Exercise 3.4.1-22 |
-| 3.4.1-23 | 25 | HM | K5 | not yet stated | X2, Exercise 3.4.1-23 |
+| 3.4.1-23 | 23 | HM | K5 | not yet stated | X2, Exercise 3.4.1-23 |
 | 3.4.1-24 | 40 | HM | informal | not yet stated | X2, Exercise 3.4.1-24 |
-| 3.4.1-25 | 35 | M | K5 | not yet stated | X2, Exercise 3.4.1-25 |
+| 3.4.1-25 | 25 | M | K5 | not yet stated | X2, Exercise 3.4.1-25 |
 | 3.4.1-26 | 18 | M | K3 | not yet stated | X2, Exercise 3.4.1-26 |
 | 3.4.1-27 | 22 |  | K5 | not yet stated | X2, Exercise 3.4.1-27 |
 | 3.4.1-28 | 35 | HM | K7 | not yet stated | X2, Exercise 3.4.1-28 |
@@ -349,7 +349,7 @@ The table lists the 33 exercises of Section 3.4.1.
 | 3.4.1-30 | 30 | M | K5 | not yet stated | X2, Exercise 3.4.1-30 |
 | 3.4.1-31 | 39 | HM | K7 | not yet stated | X2, Exercise 3.4.1-31 |
 | 3.4.1-32 | 30 | HM | K7 | not yet stated | X2, Exercise 3.4.1-32 |
-| 3.4.1-33 | 29 |  | K5 | not yet stated | X2, Exercise 3.4.1-33 |
+| 3.4.1-33 | 20 |  | K5 | not yet stated | X2, Exercise 3.4.1-33 |
 
 Do the exercises in the order of the table. Exercises 3.4.1-1 to 3.4.1-4 use uniform numbers directly and through the maximum of two of them. Exercises 3.4.1-5 to 3.4.1-8 treat mixtures, a rejection loop and the alias method. Exercises 3.4.1-9 to 3.4.1-12 prove the facts that the rectangle-wedge-tail and the odd-even methods use. Exercises 3.4.1-13 to 3.4.1-15 treat linear maps and sums of normal and other deviates. Exercises 3.4.1-16 to 3.4.1-19 give gamma, geometric and negative binomial deviates, and Exercises 3.4.1-20 and 3.4.1-21 give the cost of the ratio method. The later exercises extend the methods to other laws and to points on an ellipsoid.
 

@@ -310,46 +310,46 @@ The table has the exercises of Section 1.2.8. The kind is the class of spec 06.3
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 1.2.8-1 | 10 | | K3 | not yet stated | X1, 1.2.8-1 |
-| 1.2.8-2 | 20 | | K3 | not yet stated | X1, 1.2.8-2 |
+| 1.2.8-2 | 20 | ▶ | K3 | not yet stated | X1, 1.2.8-2 |
 | 1.2.8-3 | 25 | | K5 | not yet stated | X1, 1.2.8-3 |
-| 1.2.8-4 | 14 | | K3 | not yet stated | X1, 1.2.8-4 |
+| 1.2.8-4 | 14 | ▶ | K3 | not yet stated | X1, 1.2.8-4 |
 | 1.2.8-5 | 20 | | K3 | not yet stated | X1, 1.2.8-5 |
 | 1.2.8-6 | 10 | HM | K1 | not yet stated | X1, 1.2.8-6 |
-| 1.2.8-7 | 15 | | K1 | not yet stated | X1, 1.2.8-7 |
+| 1.2.8-7 | 15 | ▶ | K1 | not yet stated | X1, 1.2.8-7 |
 | 1.2.8-8 | 15 | | K3 | not yet stated | X1, 1.2.8-8 |
 | 1.2.8-9 | 20 | M | K2 | not yet stated | X1, 1.2.8-9 |
 | 1.2.8-10 | 15 | | K2 | not yet stated | X1, 1.2.8-10 |
 | 1.2.8-11 | 20 | M | K1 | not yet stated | X1, 1.2.8-11 |
-| 1.2.8-12 | 26 | M | K3 | not yet stated | X1, 1.2.8-12 |
-| 1.2.8-13 | 22 | M | K3 | not yet stated | X1, 1.2.8-13 |
+| 1.2.8-12 | 26 | ▶ M | K3 | not yet stated | X1, 1.2.8-12 |
+| 1.2.8-13 | 22 | ▶ M | K3 | not yet stated | X1, 1.2.8-13 |
 | 1.2.8-14 | 28 | M | K3 | not yet stated | X1, 1.2.8-14 |
 | 1.2.8-15 | 22 | M | K3 | not yet stated | X1, 1.2.8-15 |
-| 1.2.8-16 | 20 | M | K1 | not yet stated | X1, 1.2.8-16 |
+| 1.2.8-16 | 20 | ▶ M | K1 | not yet stated | X1, 1.2.8-16 |
 | 1.2.8-17 | 24 | M | K1 | not yet stated | X1, 1.2.8-17 |
 | 1.2.8-18 | 20 | | K2 | not yet stated | X1, 1.2.8-18 |
-| 1.2.8-19 | 27 | M | K3 | not yet stated | X1, 1.2.8-19 |
+| 1.2.8-19 | 27 | ▶ M | K3 | not yet stated | X1, 1.2.8-19 |
 | 1.2.8-20 | 16 | M | K3 | not yet stated | X1, 1.2.8-20 |
 | 1.2.8-21 | 25 | M | K3 | not yet stated | X1, 1.2.8-21 |
-| 1.2.8-22 | 20 | M | K1 | not yet stated | X1, 1.2.8-22 |
+| 1.2.8-22 | 20 | ▶ M | K1 | not yet stated | X1, 1.2.8-22 |
 | 1.2.8-23 | 23 | M | K1 | not yet stated | X1, 1.2.8-23 |
 | 1.2.8-24 | 20 | HM | K3 | not yet stated | X1, 1.2.8-24 |
 | 1.2.8-25 | 21 | M | K1 | not yet stated | X1, 1.2.8-25 |
-| 1.2.8-26 | 20 | M | K1 | not yet stated | X1, 1.2.8-26 |
+| 1.2.8-26 | 20 | ▶ M | K1 | not yet stated | X1, 1.2.8-26 |
 | 1.2.8-27 | 20 | M | K1 | not yet stated | X1, 1.2.8-27 |
 | 1.2.8-28 | 21 | M | K3 | not yet stated | X1, 1.2.8-28 |
-| 1.2.8-29 | 23 | M | K1 | not yet stated | X1, 1.2.8-29 |
-| 1.2.8-30 | 38 | M | K1 | not yet stated | X1, 1.2.8-30 |
+| 1.2.8-29 | 23 | ▶ M | K1 | not yet stated | X1, 1.2.8-29 |
+| 1.2.8-30 | 38 | ▶ M | K1 | not yet stated | X1, 1.2.8-30 |
 | 1.2.8-31 | 20 | M | K1 | not yet stated | X1, 1.2.8-31 |
 | 1.2.8-32 | 24 | M | K1 | not yet stated | X1, 1.2.8-32 |
 | 1.2.8-33 | 24 | HM | K1 | not yet stated | X1, 1.2.8-33 |
-| 1.2.8-34 | 24 | M | K1 | not yet stated | X1, 1.2.8-34 |
+| 1.2.8-34 | 24 | ▶ M | K1 | not yet stated | X1, 1.2.8-34 |
 | 1.2.8-35 | 24 | M | K1 | not yet stated | X1, 1.2.8-35 |
-| 1.2.8-36 | 32 | M | informal | not yet stated | X1, 1.2.8-36 |
-| 1.2.8-37 | 35 | M | K3 | not yet stated | X1, 1.2.8-37 |
+| 1.2.8-36 | 32 | ▶ M | informal | not yet stated | X1, 1.2.8-36 |
+| 1.2.8-37 | 35 | ▶ M | K3 | not yet stated | X1, 1.2.8-37 |
 | 1.2.8-38 | 35 | | K5 | not yet stated | X1, 1.2.8-38 |
 | 1.2.8-39 | 24 | M | K3 | not yet stated | X1, 1.2.8-39 |
 | 1.2.8-40 | 25 | M | K3 | not yet stated | X1, 1.2.8-40 |
-| 1.2.8-41 | 25 | M | K1 | not yet stated | X1, 1.2.8-41 |
+| 1.2.8-41 | 25 | ▶ M | K1 | not yet stated | X1, 1.2.8-41 |
 | 1.2.8-42 | 26 | M | K1 | not yet stated | X1, 1.2.8-42 |
 
 The order to do them: 1.2.8-1, 4 and 5 first, to get used to the numbers. Then 1.2.8-6, 7 and 8, which are about the matrix form, about composite indices and about the extension to negative indices. Exercise 1.2.8-9 asks which of the identities of the section survive with negative indices, and 1.2.8-17 is the general form of Cassini's identity in that setting. Exercises 1.2.8-11, 12, 13 and 20 use the lemma $\phi^n = F_n\phi + F_{n-1}$ or the generating function, and they train the method of the section. Exercises 1.2.8-14 and 15 are the same method with an extra term in the recursion. Exercises 1.2.8-16, 22, 23 and 25 connect the numbers with binomial coefficients. Exercises 1.2.8-26 and 27 give the behavior of $F_p$ modulo a prime $p$, and 1.2.8-32 is the remainder of one Fibonacci number by another. Exercises 1.2.8-34, 35, 41 and 42 are about the Fibonacci number system and the phi number system, and they are done together. Exercise 1.2.8-30 is the hardest of the set that has a proof, and it comes after 1.2.8-29, the Fibonomial coefficients. Exercises 1.2.8-37 and 38 are the game of chips of Gaskell and Whinihan, and the Fibonacci number system of exercise 34 is its key. Exercises 1.2.8-3 and 38 ask for programs.
