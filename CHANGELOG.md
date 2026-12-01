@@ -7,6 +7,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Added
 - X2: solutions of the exercises 57 to 74 of Section 4.6.4.
 - C4: the chapter on Section 4.6.4, Evaluation of polynomials (adaptation of coefficients, polynomial chains and Theorems M, A, C, interpolation, tensor rank, cyclic convolution and Theorem W), with the 74 exercises listed and every number checked by program.
+- X2: solutions of the exercises 1 to 19 of Section 4.2.1.
 - X2: solutions of the exercises 1 to 22 of Section 4.6.3.
 - X2: solutions of the exercises 1 to 27 of Section 4.6.1.
 - C4 Section 4.7, Manipulation of power series: the series rules, Euler's power rule, reversion by three methods, iterates, and the 28 exercises.
