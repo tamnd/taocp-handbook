@@ -1,0 +1,9 @@
+# MMIX as a case study
+
+MIX of chapter 3 is a machine of 1960 with decimal-like bytes. MMIX is its successor: a machine with 64 bit words, 256 general registers, a memory of $2^{64}$ bytes, and instructions of one fixed size. TAOCP uses MMIX for the new programs of the later fascicles. This chapter studies MMIX in the same way as chapter 3 studied MIX. It asks what is the state, what is the step and what does the step cost.
+
+Section 1 lists the registers, the memory, the octabyte and the rule of alignment. Section 2 gives the format OP X Y Z, the groups of the instruction set, the exact meaning of the arithmetic instructions, and the cost in $\upsilon$ and $\mu$. Section 3 covers the branches, the probable branches, the jumps, the subroutine instructions PUSHJ and POP with the register stack, and GET and PUT. Section 4 gives three programs of the writer in MMIXAL, a sum of a table, a count of the one bits of a word and a recursive greatest common divisor, each with its registers, its trace and its cost.
+
+The chapter uses P1, P7.1 on words and P7.2 on the state and the step. The cost unit $\upsilon$ is one cycle of the processor, and $\mu$ is one access to memory. The model of cost is the simple one of the machine description: a program that is in the cache pays nothing to fetch its instructions, a load or a store pays one $\mu$ for the data, and the registers of the stack never spill. The numbers of the chapter are exact for this model. A real run on a real machine can be slower, and the text says so where it matters.
+
+The project has no Lean model of MMIX. The Lean parts of this chapter say what a model would have to contain, and they point to the MIX model, whose pieces (`TAOCP.MIX.State`, `State.step`, `State.run` and `Instr.time`) the MMIX model would copy in shape. The assembly language of the chapter is the one of the MMIXAL assembler. It is explained in chapter 5, and the text of this chapter uses only the few forms that it names.
