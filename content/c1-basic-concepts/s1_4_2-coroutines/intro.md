@@ -1,0 +1,3 @@
+# Coroutines
+
+Section 1.4.2 treats two routines that call each other as equals. Each one continues where it stopped when the other gives control back. The section gives the three-line linkage for two coroutines in MIX, a worked program with a reader, an expander of digit codes and a writer that groups the output in triples, and a discussion of the link between coroutines and programs of several passes. This chapter proves the linkage, builds a complete test program with its own listing, derives its running time as a formula that a simulator confirmed on many inputs, and weighs coroutines against passes.
