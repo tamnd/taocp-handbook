@@ -54,6 +54,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Changed
 - X1: audit of Section 2.3.4.1 (a full proof for Exercise 9, exact figures in the Checks, remarks, exkind of Exercise 7, intro order).
 
+- X1: audit of Section 1.2.11.3 (all signs of f(x) in Exercise 8, the cases x < -1 and x = -1 of Exercise 11, Abel's identity with z = -1 in Exercise 18, the full expansion step of Exercise 17, false remarks in Exercises 6, 9, 10, 14 and 18, exact checks).
 - X1: audit of Section 1.2.6, Exercises 48 to 68 and the intro (q-analogues in Exercise 58, a full proof of Exercise 66, the route of Exercise 62, Lean status, recommended marks, remarks and checks).
 - X1: audit of Section 1.2.6, Exercises 25 to 47 (part (a) of Exercise 41, Lean status of Exercises 40 to 44, recommended marks, remarks and wording).
 - X1: audit of Section 1.3.1: recommended marks from the book, own MIX programs in place of the book's listings in Exercises 16, 17, 20, 22, 23 and 24, the corrected answer of Exercise 1.3.1-8, the signed rule of `DIV`, exact Checks, and a corrected plan for the loader of Exercise 1.3.1-26.
