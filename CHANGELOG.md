@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+<<<<<<< HEAD
 - C5: Section 5.2.1 second part (Shellsort, the theorem on ordered files, the bound for the gaps 2^k-1) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.2.1 first part (straight, binary and two-way insertion) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.2.4 (merging: mean cost of one merge, straight, natural and list merge sort, pass counts, largest number of comparisons) (Refers to tamnd/taocp#7, S6).
@@ -37,6 +38,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C5: the chapter on Section 5.1.2 (permutations of a multiset): the intercalation product and its laws, the lemma on left factors, the canonical factorization into cycles, the correspondence of columns and adjacent pairs, unique factorization into primes, three algorithms (the product, the canonical cycles, the inverse correspondence), exact tables and the size of the multinomial coefficient, with the 24 exercises listed.
 - X3: solutions of the exercises 1 to 14 of Section 5.2.2.
 - C6 Searching: Section 6.2 (the comparison tree, Hibbard's relation, lower bound) and Section 6.2.1 (binary search with exact means, uniform search, Shar's search, Fibonacci search, interpolation search), with the 30 exercises listed.
+=======
+- X3: solutions of the exercises 16 to 30 of Section 5.2.1.
+>>>>>>> a0ce573 (X3: solutions of the exercises 16 to 30 of Section 5.2.1)
 - C6 Searching: volume.yaml, Chapter 6 and Section 6.1 (sequential search, access distributions, move to front, records on a tape), and the corrected sentinel thresholds in the outline.
 - C5: the chapter on Section 5.1.1 (inversions): the inversion table, three algorithms (the table by merging, the permutation from a table, the split of MacMahon), Rothe's theorem, the generating function of Rodrigues with exact tables and the normal limit, the index of MacMahon and the Foata and Schützenberger symmetry, with the 29 exercises listed.
 - C5: the volume file and the chapters on Section 5 (the sorting problem, the stable sorting permutation, a count of weak orderings, sorting by counting) and Section 5.1 (notation of permutations, the sign and the inversions), with the 25 exercises of Section 5 listed.
