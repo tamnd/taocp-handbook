@@ -7,6 +7,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Added
 
 - P1: the outline and the volume file.
+- C2: the outline of Information structures (Sections 2.1 to 2.6) and `volume.yaml`.
 
 ## v0.0.7 - 2026-12-01
 
