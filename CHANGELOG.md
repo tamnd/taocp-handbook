@@ -108,6 +108,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X3: solutions of the exercises 15 to 28 of Section 5.2.2.
 - C6 Searching: Section 6.2 (the comparison tree, Hibbard's relation, lower bound) and Section 6.2.1 (binary search with exact means, uniform search, Shar's search, Fibonacci search, interpolation search), with the 30 exercises listed.
 - X3: solutions of the exercises 16 to 30 of Section 5.2.1.
+- X3: solutions of the exercises 1 to 15 of Section 5.2.1.
 - C6 Searching: volume.yaml, Chapter 6 and Section 6.1 (sequential search, access distributions, move to front, records on a tape), and the corrected sentinel thresholds in the outline.
 - C5: the chapter on Section 5.1.1 (inversions): the inversion table, three algorithms (the table by merging, the permutation from a table, the split of MacMahon), Rothe's theorem, the generating function of Rodrigues with exact tables and the normal limit, the index of MacMahon and the Foata and Schützenberger symmetry, with the 29 exercises listed.
 - X3: solutions of the exercises 1 to 13 of Section 5.2.
