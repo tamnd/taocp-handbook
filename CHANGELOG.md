@@ -78,6 +78,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: audit of Sections 1.4.1 and 1.4.2 (recommended marks from the book, an own MOVE subroutine in place of the book's listing in Exercise 1.4.1-6, rI2 linkage in Exercise 1.4.1-5, the comparisons of the Check of Exercise 1.4.1-3, the cleared output buffer and the right output of Exercise 1.4.2-7, Exercise 1.4.2-4 as a discussion, hand traces in place of simulator claims, intro orders).
 - X1: audit of Section 2.3.4.1 (a full proof for Exercise 9, exact figures in the Checks, remarks, exkind of Exercise 7, intro order).
 
+- X1: audit of Section 2.3: exact Checks, full proofs in Exercises 10 and 14, part (c) of Exercise 11, the main point of Exercise 8, and exkinds.
 - X1: audit of Section 2.2.5: recommended marks from the book, the threshold of Exercise 4 corrected to eleven people, new code in Exercise 8, a rewritten Exercise 11, and exact Checks.
 - X1: audit of Section 2.2.4: recommended marks from the book, MIX times corrected in Exercises 12 and 16, the case P = Q of Exercise 9, a new ERASE program, and exact Checks.
 - X1: audit of Section 1.2.11.3 (all signs of f(x) in Exercise 8, the cases x < -1 and x = -1 of Exercise 11, Abel's identity with z = -1 in Exercise 18, the full expansion step of Exercise 17, false remarks in Exercises 6, 9, 10, 14 and 18, exact checks).
