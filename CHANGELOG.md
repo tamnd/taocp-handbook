@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- X2: solutions of the exercises 1 to 8 of Section 3.2.2.
 - P5 chapter 2, asymptotic series and expansions, with 24 solutions.
 - X2: solutions of the exercises 1 to 13 of Section 3.3.1.
 - Chapter C2 Section 2.3.4.6, History

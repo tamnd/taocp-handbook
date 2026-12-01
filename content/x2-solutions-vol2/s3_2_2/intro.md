@@ -1,0 +1,3 @@
+# Exercises of Section 3.2.2
+
+The exercises of this section train the generators other than the plain linear congruential one: the shuffling methods (Algorithms M and B), the quadratic and Coveyou methods, the Fibonacci and lagged Fibonacci generators, the shift-register bit methods and de Bruijn sequences, and the inversive generators. The first group covers rounding and floating-point effects, the shuffling tables and the order of bits. A good order by rating for the first group is 4, 6, 1, 2, 5, 7, 3 and 8. Exercise 8 is a full proof, and exercise 9 builds on it. The later exercises of the section are in the next part of this volume.
