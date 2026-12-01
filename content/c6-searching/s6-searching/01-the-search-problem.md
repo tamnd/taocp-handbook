@@ -4,12 +4,12 @@ follows: "6"
 nodes: [6-def-search, 6-def-classes, 6-ex-subset, 6-alg-soundex, 6-note-history]
 sources: [Knu98]
 reads_with: []
-requires: [P4]
+requires: []
 level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The search problem
 
@@ -60,7 +60,7 @@ Node: 6-ex-subset · Lean: not yet stated
 
 *Proof.* Part (a): $mn<12m+12n$ holds if and only if $mn-12m-12n+144<144$, and the left side is $(m-12)(n-12)$. If $m\le12$ and $n\le12$, the two factors are in $[-11,0]$, so the product is at most $121<144$. If $m\le12$ and $n>12$, the factor $m-12$ is not positive and $n-12$ is positive, so the product is at most $0<144$. The case $n\le12<m$ is the same by symmetry.
 
-Part (b): for $m=n$ the costs are $T_1=n^2$, $T_2=4n\lg n$ and $T_3=24n$. Divide by $n>0$. Then $T_1\le T_2$ if and only if $f(n)=n-4\lg n\le0$. The derivative of $f$ is $1-4/(n\ln2)$, which is negative for $n<4/\ln2\approx5.77$ and positive after it. So $f$ falls and then rises. Also $f(2)=-2<0$ and $f(16)=16-16=0$. Hence $f(n)\le0$ for $2\le n\le16$ and $f(n)>0$ for $n>16$, because $f$ is increasing for $n\ge6$ and $f(16)=0$. Next, $T_2\le T_3$ if and only if $4\lg n\le24$, that is $n\le64$, with equality at $n=64$. Finally $T_1\le T_3$ if and only if $n\le24$. Now collect the cases. For $2\le n\le16$ we have $T_1\le T_2$ and $T_1\le T_3$ (since $n\le24$), so $T_1$ is least. For $17\le n\le64$ we have $T_2<T_1$ and $T_2\le T_3$, so $T_2$ is least. For $n\ge65$ we have $T_3<T_2$ and $T_3<T_1$ (since $n>24$), so $T_3$ is least. $\blacksquare$
+Part (b): for $m=n$ the costs are $T_1=n^2$, $T_2=4n\lg n$ and $T_3=24n$. Divide by $n>0$. Then $T_1\le T_2$ if and only if $f(n)=n-4\lg n\le0$. The derivative of $f$ is $1-4/(n\ln2)$, which is negative for $n<4/\ln2\approx5.77$ and positive after it. So $f$ falls and then rises. Also $f(2)=-2<0$ and $f(16)=16-16=0$. Hence $f(n)\le0$ for $2\le n\le16$ and $f(n)>0$ for $n>16$, because $f$ is increasing for $n\ge6$ and $f(16)=0$. Next, $T_2\le T_3$ if and only if $4\lg n\le24$, that is $n\le64$, with equality at $n=64$. Finally $T_1\le T_3$ if and only if $n\le24$. Now collect the cases. For $2\le n\le16$ the costs satisfy $T_1\le T_2$ and $T_1\le T_3$ (since $n\le24$), so $T_1$ is least. For $17\le n\le64$ they satisfy $T_2<T_1$ and $T_2\le T_3$, so $T_2$ is least. For $n\ge65$ they satisfy $T_3<T_2$ and $T_3<T_1$ (since $n>24$), so $T_3$ is least. $\blacksquare$
 
 | $m=n$ | $T_1$ | $T_2$ | $T_3$ | least |
 |---|---|---|---|---|
@@ -118,10 +118,10 @@ The string $522$ has three digits, so the code is T522. The run shows the two us
 | Ashcraft | A261 | Honeyman | H555 |
 | Dijkstra | D236 | Rupert | R163 |
 | Robert | R163 | Bachman | B255 |
-| Bakman | B255 | Rogers | R262 |
-| Rodgers | R326 | Lee | L000 |
+| Bakman | B255 | Phillips | P412 |
+| Filips | F412 | Lee | L000 |
 
-The first letter counts in the test of repeated digits: in Pfister the letter F has digit $1$ like the first letter P, so it is dropped, and the code is P236. In Ashcraft the letters S and C both have the digit $2$ and an H lies between them. The H does not break the run, so the pair gives one digit and the code is A261. The names Rupert and Robert get one code, and Rogers and Rodgers get two, because the D of Rodgers has digit $3$ and comes before the G, so the digit $3$ is kept in the code.
+The first letter counts in the test of repeated digits: in Pfister the letter F has digit $1$ like the first letter P, so it is dropped, and the code is P236. In Ashcraft the letters S and C both have the digit $2$ and an H lies between them. The H does not break the run, so the pair gives one digit and the code is A261. The names Rupert and Robert get one code. Phillips and Filips get the same digits $412$ but two codes, because the first letter is kept as a letter and P differs from F.
 
 ### The exercises
 
@@ -133,4 +133,4 @@ The Soundex function and the inequalities of the theorem are not stated in Lean 
 
 ### Notes and history
 
-The text records that the first printed surveys of the search problem date from 1956 to 1959, with longer treatments by Iverson (1962) and Buchholz (1963). Before the stored-program computer, tables of logarithms and of trigonometric functions replaced calculation by searching. Once the computer existed, it became cheaper to compute such a value each time than to look it up. The growth of random-access memory in the 1950s made searching a problem in itself. The Soundex idea comes from patents of Odell and Russell (1918 and 1922). The remark that an a-b rule need not have $a+b=100$ is in Section 6.1.
+The text records that the first printed surveys of the search problem date from 1956 to 1959, with longer treatments by Iverson (1962) and Buchholz (1963). Before the stored-program computer, tables of logarithms and of trigonometric functions replaced calculation by searching. Once the computer existed, it became cheaper to compute such a value each time than to look it up. The growth of random-access memory in the 1950s made searching a problem in itself. The Soundex idea comes from patents of Odell and Russell (1918 and 1922).
