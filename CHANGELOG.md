@@ -44,6 +44,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C6 Searching: Section 6.2.2 first part (the binary search tree, search and insertion, tree sort, the mean cost of a random tree with a table for N up to 30, deletion and the theorem of Hibbard), with the 49 exercises listed.
 - C5: the chapter on Section 5.1.2 (permutations of a multiset): the intercalation product and its laws, the lemma on left factors, the canonical factorization into cycles, the correspondence of columns and adjacent pairs, unique factorization into primes, three algorithms (the product, the canonical cycles, the inverse correspondence), exact tables and the size of the multinomial coefficient, with the 24 exercises listed.
 - X3: solutions of the exercises 1 to 14 of Section 5.2.2.
+- X3: solutions of the exercises 15 to 28 of Section 5.2.2.
 - C6 Searching: Section 6.2 (the comparison tree, Hibbard's relation, lower bound) and Section 6.2.1 (binary search with exact means, uniform search, Shar's search, Fibonacci search, interpolation search), with the 30 exercises listed.
 - X3: solutions of the exercises 16 to 30 of Section 5.2.1.
 - C6 Searching: volume.yaml, Chapter 6 and Section 6.1 (sequential search, access distributions, move to front, records on a tape), and the corrected sentinel thresholds in the outline.
