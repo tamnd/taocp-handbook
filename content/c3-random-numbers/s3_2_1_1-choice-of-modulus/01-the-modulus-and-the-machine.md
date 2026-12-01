@@ -124,14 +124,14 @@ Node: 3.2.1.1-(1) · Lean: not yet stated
       ADD   INCR       rA <- (r + c) mod w   (overflow toggle may turn on)
 ```
 
-*A worked run.* Decimal MIX with $B=10$ and the inputs `X` $=48613$, `MULT` $=29177$, `INCR` $=76543$. The product is $29177\cdot48613=1418381501$, so $q=14183$ and $r=81501$, and $81501+76543=158044$ overflows to $58044$.
+*A worked run.* Decimal MIX with $B=100$, so a word holds ten decimal digits and $w=10^{10}$, and the inputs `X` $=4861312345$, `MULT` $=2917756789$, `INCR` $=7654398765$. The product is $2917756789\cdot4861312345=14184127098073260205$, so $q=1418412709$ and $r=8073260205$, and $8073260205+7654398765=15727658970$ overflows to $5727658970$.
 
 | After | rA | rX | Overflow |
 |---|---|---|---|
-| LDA X | 48613 | 0 | off |
-| MUL MULT | 14183 | 81501 | off |
-| SLAX 5 | 81501 | 0 | off |
-| ADD INCR | 58044 | 0 | on |
+| LDA X | 4861312345 | 0 | off |
+| MUL MULT | 1418412709 | 8073260205 | off |
+| SLAX 5 | 8073260205 | 0 | off |
+| ADD INCR | 5727658970 | 0 | on |
 
 *Correctness.* After MUL, the ten-byte number in rAX is $aX$ with the high half $q$ in rA and the low half $r$ in rX. The instruction SLAX 5 moves rX into rA and fills rX with zeros, keeping the sign of rA, which is $+$. So rA holds $r=aX \bmod w$. ADD then gives $(r+c) \bmod w$ as shown above. If the toggle must stay off, the program is followed by a JOV that turns it off.
 
@@ -157,15 +157,15 @@ Node: 3.2.1.1-(2) · Lean: not yet stated
 DONE  ...
 ```
 
-*A worked run.* Decimal MIX, $w=10^5$, `WM1` $=99999$, and two inputs.
+*A worked run.* Decimal MIX with $B=100$, $w=10^{10}$, `WM1` $=9999999999$, and three inputs.
 
 | Input | After MUL (rA, rX) | After SLAX, SUB (rA) | Jump | Final rA | Toggle |
 |---|---|---|---|---|---|
-| $X=48613$, $a=29177$ | 14183, 81501 | 67318 | taken | 67318 | off |
-| $X=99002$, $a=97531$ | 96557, 64062 | $-32495$ | not taken | 67506 | off |
-| $X=97620$, $a=42$ | 41, 40 | $-1$ | not taken | 0 | on |
+| $X=4861312345$, $a=2917756789$ | 1418412709, 8073260205 | 6654847496 | taken | 6654847496 | off |
+| $X=9900212345$, $a=9753134567$ | 9655810324, 2659629615 | $-6996180709$ | not taken | 3003819292 | off |
+| $X=1138888889$, $a=360$ | 41, 40 | $-1$ | not taken | 0 | on |
 
-The first row: $81501-14183=67318$, and $29177\cdot48613 \bmod 100001$ is $67318$. The second row: $64062-96557=-32495$, then $-32495+2=-32493$, then $-32493+99999=67506$. The third row: $40-41=-1$, then $1$, then $1+99999=100000$, which does not fit in five digits. So rA holds $0$ and the overflow toggle is on, and the true value is $w$.
+The first row: $8073260205-1418412709=6654847496$, and $2917756789\cdot4861312345 \bmod 10000000001$ is $6654847496$. The second row: $2659629615-9655810324=-6996180709$, then $-6996180709+2=-6996180707$, then $-6996180707+9999999999=3003819292$. The third row: $40-41=-1$, then $1$, then $1+9999999999=10000000000$, which does not fit in ten digits. So rA holds $0$ and the overflow toggle is on, and the true value is $w$.
 
 *Correctness.* After MUL and STA, HI holds $q$ and rA holds $q$ too. SLAX 5 makes rA $=r$. SUB gives $r-q$ with no overflow because $-w<r-q<w$ (Theorem C3.3.2.1.1.1). If $r-q\ge0$ the result is final. Else INCA 2 gives $r-q+2$ with no overflow, and ADD of $w-1$ gives $r-q+w+1$, which is in $1\ldots w$. It overflows exactly when it equals $w$, and then the five low bytes are all zero and the toggle is on.
 
