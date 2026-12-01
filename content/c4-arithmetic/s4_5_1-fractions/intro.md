@@ -1,0 +1,3 @@
+# Fractions
+
+Section 4.5 of TAOCP opens with a plain argument for exact arithmetic: a rational answer such as one third should stay one third, not become a floating point number with a rounding error that grows with each operation. Section 4.5.1 shows how to do this on a computer. A rational number is a pair of integers in lowest terms, and the four operations reduce to a few gcd computations. This chapter proves that the recommended formulas return pairs in lowest terms, runs each algorithm by hand, counts the gcd steps, and ends with the slash number systems and the mediant rounding rule, which keep rational arithmetic inside a fixed word. The gcd itself is the subject of the next chapter, Section 4.5.2.
