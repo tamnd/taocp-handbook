@@ -1,7 +1,7 @@
 ---
 title: Fibonacci search and interpolation search
 follows: "6.2.1"
-nodes: ["6.2.1-def-fibonacci-tree", "Algorithm 6.2.1F", "6.2.1-thm-fibonacci", "Algorithm 6.2.1I", "6.2.1-note-interpolation"]
+nodes: ["6.2.1-def-fibonacci-tree", "Algorithm 6.2.1F", "6.2.1-thm-fibonacci", "Program 6.2.1F", "6.2.1-(8)", "Algorithm 6.2.1I", "6.2.1-note-interpolation"]
 sources: [Knu98]
 reads_with: []
 requires: [P4, P5]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Fibonacci search and interpolation search
 
@@ -29,7 +29,7 @@ Binary search halves the table with a division. The Fibonacci search cuts the ta
 
 Let $F_0=0$, $F_1=1$ and $F_{r+2}=F_{r+1}+F_r$. The first values are $F_2,\ldots,F_{13}=1,2,3,5,8,13,21,34,55,89,144,233$.
 
-**Definition C6.6.2.1.15 (Fibonacci tree).** The Fibonacci tree of order $k$ is a binary tree with internal nodes numbered in symmetric order. For $k=0$ and $k=1$ it is the empty tree, a single external node. For $k\ge2$ the root has the number $F_k$. The left subtree is the Fibonacci tree of order $k-1$. The right subtree is the Fibonacci tree of order $k-2$, with every number raised by $F_k$.
+**Definition C6.6.2.1.17 (Fibonacci tree).** The Fibonacci tree of order $k$ is a binary tree with internal nodes numbered in symmetric order. For $k=0$ and $k=1$ it is the empty tree, a single external node. For $k\ge2$ the root has the number $F_k$. The left subtree is the Fibonacci tree of order $k-1$. The right subtree is the Fibonacci tree of order $k-2$, with every number raised by $F_k$.
 
 Node: 6.2.1-def-fibonacci-tree · Lean: not yet stated
 
@@ -39,7 +39,7 @@ Node: 6.2.1-def-fibonacci-tree · Lean: not yet stated
 
 *Example.* Order $5$ has $N=7$ nodes. The root is $F_5=5$. The left subtree is the order $4$ tree on $1,\ldots,4$. The right subtree is the order $3$ tree shifted by $5$: the root $7$ with the left child $6$. So the node $5$ has the left child $3$, with the children $2$ and $4$ and the grandchild $1$ below $2$, and the right child $7$ with the left child $6$.
 
-**Theorem C6.6.2.1.16 (path length of the Fibonacci tree).** Let $I_k$ be the internal path length of the Fibonacci tree of order $k$, that is, the sum of the levels of its internal nodes (the root is at level $0$). Then $I_0=I_1=I_2=0$, and for $k\ge2$
+**Theorem C6.6.2.1.18 (path length of the Fibonacci tree).** Let $I_k$ be the internal path length of the Fibonacci tree of order $k$, that is, the sum of the levels of its internal nodes (the root is at level $0$). Then $I_0=I_1=I_2=0$, and for $k\ge2$
 $$I_k=I_{k-1}+I_{k-2}+F_{k+1}-2,\qquad I_k=\frac{(k-4)F_k+(3k-10)F_{k+1}}{5}+2.$$
 $$\text{The height of the tree is }k-2\text{ for }k\ge2\text{: the largest level of an internal node is }k-2.$$
 
@@ -70,7 +70,7 @@ The table shows that Fibonacci search makes more comparisons than binary search 
 
 ### Algorithms and programs
 
-**Algorithm C6.6.2.1.17 (Fibonacci search).** Input: keys $K_1<\cdots<K_N$ with $N+1=F_{k+1}$ and $k\ge2$, and an argument $K$. Output: the position of $K$, or failure.
+**Algorithm C6.6.2.1.19 (Fibonacci search).** Input: keys $K_1<\cdots<K_N$ with $N+1=F_{k+1}$ and $k\ge2$, and an argument $K$. Output: the position of $K$, or failure.
 
 Node: Algorithm 6.2.1F · Lean: not yet stated
 
@@ -112,7 +112,21 @@ For $K=31$ the steps are: $i=8$, less, to $(5,3,2)$; $i=5$ with $K_5=38$, less, 
 
 *Other values of $N$.* The algorithm needs $N+1=F_{k+1}$. For other $N$ the table can be padded with dummy keys larger than all keys, or the first probe can be changed. Exercise 6.2.1-14 asks for such an extension, and Exercise 6.2.1-19 for its running time.
 
-**Algorithm C6.6.2.1.18 (interpolation search).** Input: keys $K_1<\cdots<K_N$ of numbers and an argument $K$. Output: the position of $K$, or failure.
+**Program C6.6.2.1.20 (Fibonacci search in MIX, TAOCP Program 6.2.1F).** The program of the book keeps $i$ in an index register and $p-1$ and $q-1$ in two others, so the test $p=1$ becomes a test for zero. Its loop has two copies, one with $p-1$ in the first of the two registers and $q-1$ in the second, and one with the roles exchanged.
+
+Node: Program 6.2.1F · Lean: not yet stated
+
+*Explanation.* A "less" outcome must replace $(p,q)$ by $(q,p-q)$. With two copies of the loop no exchange is needed: the program subtracts $q$ from $i$ and from $p$ and jumps to the other copy, where the registers play the opposite roles. A level costs $6u$ after "less" (the comparison $2u$, two jumps and two subtractions) and $8u$ after "greater" (the comparison $2u$, three jumps and three index updates).
+
+**Analysis C6.6.2.1.21 (the counts and the running time of Fibonacci search, TAOCP Eqs. 6.2.1-(8) and 6.2.1-(9)).** Let $C$ be the number of comparisons, $C_1$ the number of "less" outcomes and $C_2-S$ the number of "greater" outcomes, with $S=1$ for a success. Over a successful search of the tree of order $k$ the means are $C\approx\varphi k/\sqrt5$, $C_1\approx k/\sqrt5$ and $C_2-S\approx k/(\varphi\sqrt5)$, each up to $O(1)$, and the largest values are $k-1$, $k-1$ and $\lfloor k/2\rfloor$. The program of the book has the mean time $\tfrac15\bigl((18+4\varphi)k+31-26\varphi\bigr)u\approx(7.050\lg N+1.08)u$ for a success, and about $(9-3\varphi)u\approx4.15u$ more for a failure.
+
+Node: 6.2.1-(8) · Lean: not yet stated
+
+*Explanation.* A "less" outcome leaves a subtree of order $r-1$ out of order $r$, and a "greater" outcome one of order $r-2$, the smaller part. So "less" is about $\varphi\approx1.618$ times as frequent as "greater", and the sum of the two means is $k(1+1/\varphi)/\sqrt5=\varphi k/\sqrt5$, the slope of the theorem on the path length. The largest number of "greater" outcomes is $\lfloor k/2\rfloor$ because each of them lowers the order by $2$.
+
+*Derivation of the slope.* The mean time per $k$ is $\bigl(6\cdot\frac1{\sqrt5}+8\cdot\frac1{\varphi\sqrt5}\bigr)=\frac{6+8(\varphi-1)}{\sqrt5}=\frac{8\varphi-2}{\sqrt5}$. Since $\sqrt5=2\varphi-1$ and $\varphi^2=\varphi+1$, $(8\varphi-2)(2\varphi-1)=16\varphi^2-12\varphi+2=4\varphi+18$, so $\frac{8\varphi-2}{\sqrt5}=\frac{(8\varphi-2)\sqrt5}{5}=\frac{18+4\varphi}5\approx4.894$. With $N+1=F_{k+1}\approx\varphi^{k+1}/\sqrt5$, $k\approx\log_\varphi N+\log_\varphi\sqrt5-1$, and $\frac{18+4\varphi}{5\lg\varphi}\approx7.050$ is the coefficient of $\lg N$. The constant $\frac{31-26\varphi}5+\frac{18+4\varphi}5(\log_\varphi\sqrt5-1)\approx1.08$ follows. The worst case is a path of $k-1$ "less" outcomes, about $6k\approx8.64\lg N$ units, slightly slower than the uniform search, while the mean is faster than its $8.5\lg N$.
+
+**Algorithm C6.6.2.1.22 (interpolation search).** Input: keys $K_1<\cdots<K_N$ of numbers and an argument $K$. Output: the position of $K$, or failure.
 
 Node: Algorithm 6.2.1I · Lean: not yet stated
 
@@ -136,7 +150,7 @@ function interpolation_search(K, key[1..N]):
 
 *A worked run.* Take the nine keys $3,8,12,13,20,29,41,66,94$ and $K=41$. First $l=1$, $u=9$, and $i=1+\lfloor38\cdot8/91\rfloor=1+3=4$. Since $K_4=13<41$, set $l=5$. Then $i=5+\lfloor21\cdot4/74\rfloor=5+1=6$ and $K_6=29<41$, so $l=7$. Then $i=7+\lfloor0\cdot2/53\rfloor=7$ and $K_7=41$: found after $3$ comparisons. For $K=15$ the probes are $i=2$ ($K_2=8<15$, so $l=3$), $i=3$ ($K_3=12<15$, so $l=4$), $i=4$ ($K_4=13<15$, so $l=5$). Now $K_5=20>15$, the loop test fails and the search ends after $3$ comparisons. For $K=2$ the first test fails, and no comparison with the table is made in the loop body.
 
-*Cost.* Each pass removes at least one position, so there are at most $N$ comparisons. This bound can be reached. For the ten keys $1,2,\ldots,9,10^6$ and $K=9$ every probe lands on the left end of the window, and the search needs $9$ comparisons. For keys drawn independently from a uniform distribution the mean is much smaller. The result of Yao and Yao, quoted here without proof, is that a suitable form of the method makes about $\lg\lg N$ comparisons on the mean. Exercise 6.2.1-22 states the result. The handbook makes no claim about the plain form above.
+*Cost.* Each pass removes at least one position, so there are at most $N$ comparisons. This bound can be reached. For the ten keys $1,2,\ldots,9,10^6$ and $K=9$ every probe lands on the left end of the window, and the search needs $9$ comparisons. For keys drawn independently from a uniform distribution the mean is much smaller. The result of Yao and Yao, quoted here without proof, is that a suitable form of the method makes about $\lg\lg N$ comparisons on the mean. Exercise 6.2.1-22 states the result. The heuristic reason is this. On random keys, one probe of binary search cuts an uncertainty of $n$ positions to about $n/2$, while one probe of interpolation search cuts it to about $\sqrt n$, the size of the random error of the estimate. After $t$ probes the uncertainty is about $N^{1/2^t}$, which falls to a constant when $t\approx\lg\lg N$. The proof of Exercise 6.2.1-22 makes this precise for a suitable form of the method. The handbook makes no claim about the plain form above.
 
 ### The exercises
 
@@ -144,13 +158,13 @@ The table lists the 30 exercises of Section 6.2.1. The Solution column names the
 
 | Exercise | Rating | Markers | Solution |
 |---|---|---|---|
-| 6.2.1-1 | 21 |  | X3, Exercise 6.2.1-1 |
-| 6.2.1-2 | 22 |  | X3, Exercise 6.2.1-2 |
+| 6.2.1-1 | 21 | ▶ | X3, Exercise 6.2.1-1 |
+| 6.2.1-2 | 22 | ▶ | X3, Exercise 6.2.1-2 |
 | 6.2.1-3 | 15 |  | X3, Exercise 6.2.1-3 |
 | 6.2.1-4 | 20 |  | X3, Exercise 6.2.1-4 |
 | 6.2.1-5 | 24 | M | X3, Exercise 6.2.1-5 |
 | 6.2.1-6 | 28 |  | X3, Exercise 6.2.1-6 |
-| 6.2.1-7 | 22 | M | X3, Exercise 6.2.1-7 |
+| 6.2.1-7 | 22 | ▶ M | X3, Exercise 6.2.1-7 |
 | 6.2.1-8 | 20 | M | X3, Exercise 6.2.1-8 |
 | 6.2.1-9 | 20 |  | X3, Exercise 6.2.1-9 |
 | 6.2.1-10 | 21 |  | X3, Exercise 6.2.1-10 |
@@ -175,7 +189,7 @@ The table lists the 30 exercises of Section 6.2.1. The Solution column names the
 | 6.2.1-29 | 22 | ▶ | X3, Exercise 6.2.1-29 |
 | 6.2.1-30 | 27 |  | X3, Exercise 6.2.1-30 |
 
-The exercises are written in the order of the book. The first ones concern binary search, then come the uniform search, Shar's search, the Fibonacci search, interpolation search and some extensions.
+Exercises 1 to 6 concern binary search, 7 to 11 the uniform search, 12 and 13 Shar's search, 14 to 20 the Fibonacci search and the general split ratio, 21 and 22 interpolation search, and 23 to 30 variants: the two-way comparison, the search in a complete binary tree, the level counts of a tree, parallel search, Thue trees and searches in a permuted table.
 
 ### Lean
 
@@ -183,4 +197,4 @@ The Fibonacci numbers are `Nat.fib` in Mathlib. The Fibonacci tree, the algorith
 
 ### Notes and history
 
-The Fibonacci search uses only addition and subtraction, which was an advantage on machines with a slow shift or division. The table shows its price: a mean that is $0.18$ to $0.29$ comparisons above that of binary search for $8\le k\le12$. The interpolation search is the method that a reader uses by hand on a dictionary. Its worst case is as bad as that of sequential search, so a program that needs a safe bound should switch to binary search after a few passes.
+The Fibonacci search uses only addition and subtraction, which was an advantage on machines with a slow shift or division. The table shows its price: a mean that is $0.18$ to $0.29$ comparisons above that of binary search for $8\le k\le12$. Fibonacci search was published by D. E. Ferguson in 1960. It differs from the numerical method also called Fibonacci search, which locates the maximum of a unimodal function. Trees with the shape of the Fibonacci trees appear in the work of Axel Thue around 1910 (Exercise 6.2.1-28). The interpolation search is the method that a reader uses by hand on a dictionary. W. W. Peterson proposed it in 1957, and a correct analysis of its mean came much later, with the work of A. C. Yao and F. F. Yao (Exercise 6.2.1-22). Its worst case is as bad as that of sequential search, so a program that needs a safe bound should switch to binary search after a few passes.

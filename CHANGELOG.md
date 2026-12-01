@@ -4,6 +4,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Fixed
+- C6 Section 6.2.1: audit: Algorithm U (uniform binary search) stated with a hand run, the running times of the MIX programs for binary, uniform and Fibonacci search (Eqs. (5), (7), (8), (9)) analysed, the missing ▶ marks on Exercises 1, 2 and 7, the N=10 example of the δ table replaced, history of binary, Fibonacci and interpolation search added, cross-reference fixes.
+
 ## v0.0.12 - 2026-12-02
 
 ### Added
