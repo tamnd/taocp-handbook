@@ -4,6 +4,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Added
+
+- C3: the outline of the volume Random numbers (Chapter 3 of Volume 2), the line in `outlines/README.md` and `volume.yaml`.
+
 ### Changed
 
 - C1: Section 1.4.3.2 has a new trace routine of its own design, with a jump table for the kinds of instruction, the target of each jump computed before it runs, JBUS and JRED traced as jumps, and a new run and timing table.
