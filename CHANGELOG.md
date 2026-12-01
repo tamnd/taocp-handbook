@@ -102,6 +102,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P2 Chapter 12 Continuants: continuant polynomials and Euler's rule, the matrix form, continued fractions and Euclid's algorithm, with 28 exercises and their solutions.
 
 ### Changed
+- X1: audit of Section 2.3.3: operand names and the end test in Exercise 3, own algorithms in Exercises 6, 11 and 17, a two-invariant proof in Exercise 13, a precise proof plan in Exercise 14, a complete multiplication algorithm in Exercise 15, both tested on a model of Algorithm A, and exkind fixes.
 - X1: audit of Section 2.3.2: new DIV and PWR routines tested in a MIX model, a full simplification program for Exercise 17, exact checks, and marker fixes.
 - P7: audit of Chapters 2 to 4 (the 1u class of codes 34 to 55, the complementary jumps of Theorem P7.3.45, the rule that POP does not restore rJ in Theorem P7.4.47 and the two level call, the X values of Exercise 3.4-4, wording and the pronoun we).
 - P2: audit of Chapters 9 and 10 (two exercises in Section 9.1 replaced, the overhang of blocks by bounds on the divisor sum and the bounds on Euler's constant by sharper ones from convexity, the sign of the terms of the expansion of $H_n$, slips in decimals, an own size for the Fibonacci area puzzle, the base of the induction in the gcd law, `Nat.fib_dvd` added, no "we").
