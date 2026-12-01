@@ -10,6 +10,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C2: the outline of Information structures (Sections 2.1 to 2.6) and `volume.yaml`.
 - P7 Machines, programs and their correctness: the outline of the twelve chapters and the volume file.
 - P7 Chapter 1 Machine words and number representations: positional notation, signed numbers and overflow, bytes and fields, with 31 exercises and their solutions.
+- P7 Chapter 2 A model machine and its instruction cycle: the state and the step, the small machine S8, time and space, with 30 exercises and their solutions.
 
 ### Changed
 
