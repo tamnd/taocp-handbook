@@ -1,7 +1,7 @@
 ---
 title: Lists in consecutive memory
 follows: "2.2.2"
-nodes: [2.2.2-(1), 2.2.2-(2), 2.2.2-prog-pushpop, 2.2.2-(4), 2.2.2-(2a), 2.2.2-(6a), 2.2.2-(8), 2.2.2-(9), 2.2.2-def-repack, 2.2.2-(13), 2.2.2-(14), Algorithm 2.2.2G, Algorithm 2.2.2R, 2.2.2-anal-moves]
+nodes: [2.2.2-(1), 2.2.2-(2), 2.2.2-prog-pushpop, 2.2.2-(4), 2.2.2-(2a), 2.2.2-(6a), 2.2.2-(8), 2.2.2-(9), 2.2.2-def-repack, 2.2.2-(13), TAWPWWRR9H, Algorithm 2.2.2G, Algorithm 2.2.2R]
 sources: [Knu97]
 reads_with: []
 requires: [C2.2.1, C1.3.1]
@@ -68,18 +68,23 @@ Node: 2.2.2-(2a) · Lean: not yet stated
 | delete | gives $a$ | 0 | empty |
 | delete | UNDERFLOW | 0 | empty |
 
-**Program C2.2.2.2.4 (push and pop in MIX).** Let rI1 hold $T$, let `SIZE` hold $M$, and let the cell $X[j]$ be at address `X + j`.
+**Program C2.2.2.2.4 (push and pop in MIX).** Let rI1 hold $T$, let `SIZE` hold $M$, and let the cell $X[j]$ be at address `X + j`. The item is in rA. The two fragments are separate pieces of code: each one is placed where the program needs it, and the push does not run on into the pop.
 
 Node: 2.2.2-prog-pushpop · Lean: not yet stated
 
 ```text
-PUSH  INC1 1        T <- T + 1
-      CMP1 SIZE     compare T with M
-      JG   OVERFLOW if T > M
-      STA  X,1      X[T] <- rA
-POP   J1Z  UNDERFLOW  if T = 0
-      LDA  X,1      rA <- X[T]
-      DEC1 1        T <- T - 1
+* insert rA into the stack
+      INC1 1          T <- T + 1
+      CMP1 SIZE       compare T with M
+      JG   OVERFLOW   if T > M
+      STA  X,1        X[T] <- rA
+```
+
+```text
+* delete the top item into rA
+      J1Z  UNDERFLOW  if T = 0
+      LDA  X,1        rA <- X[T]
+      DEC1 1          T <- T - 1
 ```
 
 *Cost.* A push takes $1 + 2 + 1 + 2 = 6u$ when there is no overflow, since `INC1` and `JG` take $1u$ and `CMP1` and `STA` take $2u$. A pop takes $1 + 2 + 1 = 4u$.
@@ -106,19 +111,19 @@ Node: 2.2.2-(6a) · Lean: not yet stated
 | insert $B$ | | 1 | 3 | $\cdot\ A\ B\ \cdot\ \cdot$ |
 | insert $C$ | | 1 | 4 | $\cdot\ A\ B\ C\ \cdot$ |
 | insert $D$ | | 1 | 5 | $\cdot\ A\ B\ C\ D$ |
-| insert $E$ | OVERFLOW (4 items) | 1 | 5 | $\cdot\ A\ B\ C\ D$ |
+| insert $E$ | OVERFLOW (4 items; $R$ was set to $1$ and is set back to $5$) | 1 | 5 | $\cdot\ A\ B\ C\ D$ |
 | delete | gives $A$ | 2 | 5 | $\cdot\ \cdot\ B\ C\ D$ |
 | delete | gives $B$ | 3 | 5 | $\cdot\ \cdot\ \cdot\ C\ D$ |
 | insert $E$ | | 3 | 1 | $E\ \cdot\ \cdot\ C\ D$ |
 | insert $F$ | | 3 | 2 | $E\ F\ \cdot\ C\ D$ |
-| insert $G$ | OVERFLOW (4 items) | 3 | 2 | $E\ F\ \cdot\ C\ D$ |
+| insert $G$ | OVERFLOW (4 items; $R$ was set to $3$ and is set back to $2$) | 3 | 2 | $E\ F\ \cdot\ C\ D$ |
 | delete | gives $C$ | 4 | 2 | $E\ F\ \cdot\ \cdot\ D$ |
 | delete | gives $D$ | 5 | 2 | $E\ F\ \cdot\ \cdot\ \cdot$ |
 | delete | gives $E$ | 1 | 2 | $\cdot\ F\ \cdot\ \cdot\ \cdot$ |
 | delete | gives $F$ | 2 | 2 | empty |
 | delete | UNDERFLOW | 2 | 2 | empty |
 
-The cells show the items only, and a dot is a cell that is not part of the queue. The maximum of four items with $M = 5$ is reached twice. The two pointers pass the end of the area and come back, so the run uses a queue that is never longer than $4$ with $5$ cells.
+The cells show the items only, and a dot is a cell that is not part of the queue. At an overflow the insertion has already moved $R$, so a program that goes on after the overflow must put $R$ back, as the table does. The maximum of four items with $M = 5$ is reached twice. The two pointers pass the end of the area and come back, so the run uses a queue that is never longer than $4$ with $5$ cells.
 
 **Example C2.2.2.2.7 (two stacks growing toward each other).** An area of $M = 6$ cells. Stack 1 has the top $T_1$ and uses the cells $1, 2, \ldots$. Stack 2 has the top $T_2$ and uses the cells $6, 5, \ldots$, with $T_2 = 7$ when it is empty. An insertion into stack 1 gives $T_1 \leftarrow T_1 + 1$, and an insertion into stack 2 gives $T_2 \leftarrow T_2 - 1$. Overflow means $T_1 = T_2 - 1$ before the insertion.
 
@@ -137,18 +142,18 @@ The cells show the items only, and a dot is a cell that is not part of the queue
 
 Stack 1 holds $4$ items and stack 2 holds $2$ in the last row. A split of the area into two halves of $3$ cells each would have overflowed at the item $s$ of stack 1.
 
-**Example C2.2.2.2.8 (relative addressing, TAOCP eq. 2.2.2(8)).** When the base of a list moves, the base is kept in a word `BASE`, and the program cannot use a constant $L_0$ in the address. In MIX the access to the $I$th word of a list takes four instructions instead of two.
+**Example C2.2.2.2.8 (relative addressing, TAOCP eq. 2.2.2(8)).** When the base of a list moves, the base is kept in a word `BASE`, and the program cannot use a constant $L_0$ in the address. In MIX the access to the $I$th word of a list then takes four instructions instead of two.
 
 Node: 2.2.2-(8) · Lean: not yet stated
 
 ```text
-      LD1  I             rI1 <- I
-      LDA  BASE(0:2)     rA  <- the base address, in the address bytes
-      STA  *+1(0:2)      store it into the address of the next instruction
-      LDA  *,1           rA <- X[I]; the address is changed by the previous line
+      LD2  I             rI2 <- I
+      LD1  BASE          rI1 <- the base address, a plain number in BASE
+      INC1 0,2           rI1 <- BASE + I
+      LDA  0,1           rA  <- X[I]
 ```
 
-The time is $2 + 2 + 2 + 2 = 8u$ against $4u$ for the two instructions with a fixed base. The extra cost is paid at each access. So a fixed base is cheaper, and it is lost when the bases move.
+With a fixed base the access is `LD1 I` and `LDA L0,1`, in $2 + 2 = 4u$. The code above takes $2 + 2 + 1 + 2 = 7u$, and it uses a second index register. The extra cost is paid at each access. So a fixed base is cheaper, and it is lost when the bases move. The code does not change its own instructions: another way is to store BASE into the address field of the `LDA` before it runs, and that way takes $8u$ and makes the code harder to read. Exercises 3 to 5 study an extension of MIX with double indexing and indirect addressing, which does the addition inside the address computation.
 
 **Definition C2.2.2.2.9 (many stacks in one area, TAOCP eqs. 2.2.2(9), (10), (11)).** There are $n$ stacks in the cells $L_0 + 1, \ldots, L_\infty$. Stack $i$ has the items in the cells $\mathrm{BASE}[i] + 1, \ldots, \mathrm{TOP}[i]$, and $\mathrm{BASE}[n + 1] = L_\infty$. The insertion into stack $i$ is: $\mathrm{TOP}[i] \leftarrow \mathrm{TOP}[i] + 1$; if $\mathrm{TOP}[i] > \mathrm{BASE}[i+1]$ then OVERFLOW, else store $y$ in the cell $\mathrm{TOP}[i]$. The deletion is: if $\mathrm{TOP}[i] = \mathrm{BASE}[i]$ then UNDERFLOW, else read the cell $\mathrm{TOP}[i]$ and subtract $1$ from $\mathrm{TOP}[i]$. At the start $\mathrm{BASE}[j] = \mathrm{TOP}[j] = L_0$ for $1 \le j \le n$.
 
@@ -164,7 +169,7 @@ Node: 2.2.2-def-repack · Lean: not yet stated
 
 *Explanation.* The order of the moves matters. In (a) the cells move up, so the last cell goes first, or it would overwrite a cell not yet moved. In (b) the cells move down, so the first cell goes first. The moves make one free cell at the top of stack $i$, and the stacks between $i$ and $k$ keep their order. In case (b) the insertion has already raised $\mathrm{TOP}[i]$, so the cells to move end at $\mathrm{TOP}[i] - 1$, and the program then lowers $\mathrm{TOP}[i]$ with the others to make the free cell for the new item.
 
-*Example.* Three stacks in six cells, from the start of the previous example. The run is: insert $a$ and $b$ in stack 1, $c$ in 3, $d$ in 2, delete from 1, insert $e$ in 3, $f$ and $g$ in 1, $h$ in 2, delete from 2. Each row is the state after the operation. A dot is a free cell or a cell that is not in a stack.
+*Example.* Three stacks in six cells, from the start of the previous example, with $L_0 = 0$ and $L_\infty = 6$. The run is: insert $a$ and $b$ in stack 1, $c$ in 3, $d$ in 2, delete from 1, insert $e$ in 3, $f$ and $g$ in 1, $h$ in 2, delete from 2. Each row is the state after the operation. A dot is a free cell or a cell that is not in a stack.
 
 | Operation | Case | BASE | TOP | Cells 1 to 6 | Words moved so far |
 |---|---|---|---|---|---|
@@ -179,7 +184,7 @@ Node: 2.2.2-def-repack · Lean: not yet stated
 | insert $h$ in 2 | (c) | 0, 3, 4 | 3, 4, 6 | unchanged | 4 |
 | delete from 2 | none | 0, 3, 4 | 3, 3, 6 | $a\ f\ g\ \cdot\ c\ e$ | 4 |
 
-At the insertion of $g$ the three cells $d$, $c$, $e$ move up one cell each, and $a\ f$ stay. Stack 2 holds one item and needs to move only when it is below the overflowing stack. The insertion of $h$ finds no free cell: stack 1 has $3$ cells, stack 2 has $1$ and stack 3 has $2$, and $3 + 1 + 2 = 6$ is the whole area.
+At the insertion of $g$ the three cells $d$, $c$, $e$ move up one cell each, and $a\ f$ stay. Stack 2 lies between stack 1 and stack 3, the only stack with room, so it moves at each overflow of stack 1. The insertion of $h$ finds no free cell: stack 1 has $3$ cells, stack 2 has $1$ and stack 3 has $2$, and $3 + 1 + 2 = 6$ is the whole area.
 
 **Definition C2.2.2.2.11 (an equal start, TAOCP eq. 2.2.2(13)).** To avoid early overflows when the stacks are expected to have about the same size, start with $\mathrm{BASE}[j] = \mathrm{TOP}[j] = L_0 + \lfloor \frac{j-1}{n}(L_\infty - L_0) \rfloor$ for $1 \le j \le n$.
 
@@ -192,9 +197,9 @@ Node: 2.2.2-(13) · Lean: not yet stated
 **Theorem C2.2.2.2.12 (the mean number of moves, TAOCP eq. 2.2.2(14)).** Let $m$ insertions be made, each into a stack $a_t \in \{1, \ldots, n\}$, and let each of the $n^m$ sequences $a_1, \ldots, a_m$ be equally likely. Start as in (11) with an area that is large enough for all items, and use the simple repacking of the case (a). The mean number of moved words is
 $$\frac{1}{2}\left(1 - \frac{1}{n}\right)\binom{m}{2}.$$
 
-Node: 2.2.2-(14) · Lean: not yet stated
+Node: TAWPWWRR9H · Lean: not yet stated
 
-*Explanation.* The number of moves grows as the square of the number of insertions. This is the price of packing many tables tight. The theorem is exercise 9 of the book. The model has no deletions.
+*Explanation.* The number of moves grows as the square of the number of insertions, so tight packing of many stacks with one-cell shifts gets slow when the stacks are large. The theorem is exercise 2.2.2-9. The model has no deletions.
 
 *Example.* For $n = 3$ and $m = 4$ the value is $\frac12 \cdot \frac23 \cdot 6 = 2$. A check by python over all $3^4 = 81$ sequences gives the total $162$ moves, the mean $2$. For $n = 2$ and $m = 3$ the value is $\frac12 \cdot \frac12 \cdot 3 = \frac34$. For $n = 3$ and $m = 5$ it is $\frac{10}{3}$, and for $n = 4$ and $m = 4$ it is $\frac94$, and python gives the same values.
 
@@ -202,7 +207,7 @@ Node: 2.2.2-(14) · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Algorithm 2.2.2G (reallocate the stacks after an overflow, TAOCP Algorithm 2.2.2G).** Stack $i$ has overflowed in the insertion (9), so $\mathrm{TOP}[i]$ is already larger by $1$. The array $\mathrm{OLDTOP}[j]$ holds the value of $\mathrm{TOP}[j]$ at the end of the last repacking. The algorithm finds new bases, calls Algorithm R to move the stacks, and then the insertion can go on. It may also find that the area is full.
+**Algorithm C2.2.2.2.13 (reallocate the stacks after an overflow, TAOCP Algorithm 2.2.2G).** Stack $i$ has overflowed in the insertion (9), so $\mathrm{TOP}[i]$ is already larger by $1$. The array $\mathrm{OLDTOP}[j]$ holds the value of $\mathrm{TOP}[j]$ at the end of the last repacking. The algorithm finds new bases, calls Algorithm R to move the stacks, and then the insertion can go on. It may also find that the area is full.
 
 Node: Algorithm 2.2.2G · Lean: not yet stated
 
@@ -241,7 +246,7 @@ G6: TOP[i] := TOP[i] - 1; run Algorithm R; TOP[i] := TOP[i] + 1
 
 Stack 2 has $\mathrm{TOP}[2] - \mathrm{BASE}[2] = 9$ cells in G5, and the pending item is counted in this size. Stack 1 stays, stack 2 stays, and stack 3 moves up by $4$. After the algorithm, the stack 2 has $\mathrm{TOP}[2] = 13$ and the free cells are $1$ after stack 1, $3$ after stack 2 and $1$ after stack 3, in all $5 = \mathrm{SUM}$.
 
-*A worked run, with moves down.* Let $n = 3$, $L_\infty = 20$, $\mathrm{BASE} = (0, 6, 10)$, $\mathrm{TOP} = (3, 8, 21)$ and $\mathrm{OLDTOP} = (3, 8, 14)$. Stack 3 has overflowed, since $\mathrm{TOP}[3] = 21 > 20$.
+*A worked run, with moves down.* Let $n = 3$, $L_0 = 0$, $L_\infty = 20$, $\mathrm{BASE} = (0, 6, 10)$, $\mathrm{TOP} = (3, 8, 21)$ and $\mathrm{OLDTOP} = (3, 8, 14)$. Stack 3 has overflowed, since $\mathrm{TOP}[3] = 21 > 20$.
 
 | Step | Values |
 |---|---|
@@ -254,7 +259,7 @@ Stacks 2 and 3 both move down, and stack 3, which grew most, gets the whole free
 
 *Cost.* Steps G1 to G5 take time proportional to $n$. The cost of G6 is the cost of Algorithm R, which moves each item at most once. So one repacking costs $O(n)$ plus the number of items that change place, and at most $O(n + $ the number of items$)$.
 
-**Algorithm 2.2.2R (relocate the stacks, TAOCP Algorithm 2.2.2R).** The stacks are moved to the bases $\mathrm{NEWBASE}[j]$ and $\mathrm{BASE}$ and $\mathrm{TOP}$ are adjusted. The stacks that move down are moved first, in the order $1, 2, \ldots, n$. Then the stacks that move up are moved, in the order $n, n-1, \ldots, 1$.
+**Algorithm C2.2.2.2.14 (relocate the stacks, TAOCP Algorithm 2.2.2R).** The stacks are moved to the bases $\mathrm{NEWBASE}[j]$ and $\mathrm{BASE}$ and $\mathrm{TOP}$ are adjusted. The stacks that move down are moved first, in the order $1, 2, \ldots, n$. Then the stacks that move up are moved, in the order $n, n-1, \ldots, 1$.
 
 Node: Algorithm 2.2.2R · Lean: not yet stated
 
@@ -264,11 +269,13 @@ Node: Algorithm 2.2.2R · Lean: not yet stated
 
 ```text
 R1: j := 1
-R2: j := j + 1 while j <= n and NEWBASE[j] >= BASE[j]; if j > n go to R4
+R2: repeat j := j + 1 until j > n or NEWBASE[j] < BASE[j]
+    if j > n go to R4
 R3: d := BASE[j] - NEWBASE[j]
     for L := BASE[j]+1 to TOP[j]: CONTENTS(L - d) := CONTENTS(L)
     BASE[j] := NEWBASE[j]; TOP[j] := TOP[j] - d; go to R2
-R4: j := j - 1 while j > 1 and NEWBASE[j] <= BASE[j]; if j = 1 stop
+R4: repeat j := j - 1 until j = 1 or NEWBASE[j] > BASE[j]
+    if j = 1 stop
 R5: d := NEWBASE[j] - BASE[j]
     for L := TOP[j] down to BASE[j]+1: CONTENTS(L + d) := CONTENTS(L)
     BASE[j] := NEWBASE[j]; TOP[j] := TOP[j] + d; go to R4
@@ -294,31 +301,31 @@ Then R2 ends with $j > n$, and R4 finds no stack that moves up, so the algorithm
 
 ### The exercises
 
-The table has the 19 exercises of Section 2.2.2. The folder of X1 has no file for this section yet, and the Solution column says so.
+The table has the 19 exercises of Section 2.2.2. The kind is the `exkind` of the solution file in X1.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 2.2.2-1 | 15 | | not set | not yet stated | not in X1 yet |
-| 2.2.2-2 | 22 | | not set | not yet stated | not in X1 yet |
-| 2.2.2-3 | 21 | | not set | not yet stated | not in X1 yet |
-| 2.2.2-4 | 25 | | not set | not yet stated | not in X1 yet |
-| 2.2.2-5 | 35 | | not set | not yet stated | not in X1 yet |
-| 2.2.2-6 | 10 | | not set | not yet stated | not in X1 yet |
-| 2.2.2-7 | 12 | | not set | not yet stated | not in X1 yet |
-| 2.2.2-8 | 26 | | not set | not yet stated | not in X1 yet |
-| 2.2.2-9 | 27 | M | not set | not yet stated | not in X1 yet |
-| 2.2.2-10 | 28 | M | not set | not yet stated | not in X1 yet |
-| 2.2.2-11 | 30 | M | not set | not yet stated | not in X1 yet |
-| 2.2.2-12 | 28 | M | not set | not yet stated | not in X1 yet |
-| 2.2.2-13 | 42 | HM | not set | not yet stated | not in X1 yet |
-| 2.2.2-14 | 43 | HM | not set | not yet stated | not in X1 yet |
-| 2.2.2-15 | 40 | | not set | not yet stated | not in X1 yet |
-| 2.2.2-16 | 20 | | not set | not yet stated | not in X1 yet |
-| 2.2.2-17 | 30 | | not set | not yet stated | not in X1 yet |
-| 2.2.2-18 | 30 | M | not set | not yet stated | not in X1 yet |
-| 2.2.2-19 | 16 | | not set | not yet stated | not in X1 yet |
+| 2.2.2-1 | 15 | ▶ | K3 | not yet stated | X1, Exercise 2.2.2-1 |
+| 2.2.2-2 | 22 | ▶ | K5 | not yet stated | X1, Exercise 2.2.2-2 |
+| 2.2.2-3 | 21 | | K6 | not yet stated | X1, Exercise 2.2.2-3 |
+| 2.2.2-4 | 25 | | K6 | not yet stated | X1, Exercise 2.2.2-4 |
+| 2.2.2-5 | 35 | ▶ | K5 | not yet stated | X1, Exercise 2.2.2-5 |
+| 2.2.2-6 | 10 | | K2 | not yet stated | X1, Exercise 2.2.2-6 |
+| 2.2.2-7 | 12 | | K2 | not yet stated | X1, Exercise 2.2.2-7 |
+| 2.2.2-8 | 26 | ▶ | K5 | not yet stated | X1, Exercise 2.2.2-8 |
+| 2.2.2-9 | 27 | ▶ M | K1 | not yet stated | X1, Exercise 2.2.2-9 |
+| 2.2.2-10 | 28 | M | K3 | not yet stated | X1, Exercise 2.2.2-10 |
+| 2.2.2-11 | 30 | M | K3 | not yet stated | X1, Exercise 2.2.2-11 |
+| 2.2.2-12 | 28 | M | K3 | not yet stated | X1, Exercise 2.2.2-12 |
+| 2.2.2-13 | 42 | HM | K9 | not yet stated | X1, Exercise 2.2.2-13 |
+| 2.2.2-14 | 43 | HM | K4 | not yet stated | X1, Exercise 2.2.2-14 |
+| 2.2.2-15 | 40 | | K8 | not yet stated | X1, Exercise 2.2.2-15 |
+| 2.2.2-16 | 20 | | K2 | not yet stated | X1, Exercise 2.2.2-16 |
+| 2.2.2-17 | 30 | | K1 | not yet stated | X1, Exercise 2.2.2-17 |
+| 2.2.2-18 | 30 | ▶ M | K7 | not yet stated | X1, Exercise 2.2.2-18 |
+| 2.2.2-19 | 16 | ▶ | K5 | not yet stated | X1, Exercise 2.2.2-19 |
 
-Exercise 1 asks for the capacity of the circular queue, and the run above shows the answer for $M = 5$: four items. Exercise 2 extends the circular queue to a deque. Exercises 3 to 5 extend MIX with indirect addressing and compare it with the code of eq. (8). Exercise 6 asks which operations in the figure of the book overflow or underflow, and the table of the three stacks above is a model for the work. Exercise 7 asks if $\mathrm{INC}$ can be zero in step G4: the stack that overflowed has grown by at least one cell since the last repacking, so $\mathrm{INC} \ge 1$. Exercise 8 adapts the repacking to queues. Exercises 9 to 11 are the model of the mean number of moves, and the theorem above is exercise 9. Exercises 12 to 14 are about two stacks that grow toward each other, and the asymptotic study of the maximum of their sizes. Exercise 15 is a simulation. Exercise 16 is about the two-stack layout. Exercise 17 shows that a good start saves a fixed number of overflows. Exercise 18 bounds the time of Algorithms G and R in the worst case. Exercise 19 is about indexing from $0$.
+Exercise 1 asks for the capacity of the circular queue, and the run above shows the answer for $M = 5$: four items. Exercise 2 extends the circular queue to a deque. Exercises 3 to 5 extend MIX with indirect addressing and compare it with the code of eq. (8). Exercise 6 asks which operations in the figure of the book overflow or underflow, and the table of the three stacks above is a model for the work. Exercise 7 asks if $\mathrm{INC}$ can be zero in step G4: the stack that overflowed has grown by at least one cell since the last repacking, so $\mathrm{INC} \ge 1$. Exercise 8 adapts the repacking to queues. Exercises 9 to 11 are the model of the mean number of moves, and the theorem above is exercise 9. Exercise 12 measures the gain of two stacks that grow toward each other over two separate areas, through the mean of the larger of the two sizes. Exercise 13 adds random deletions to that model, and exercise 14 extends exercise 12 to $n \ge 2$ tables. Exercise 15 is a simulation of Algorithm G. Exercise 16 asks if two queues, or a stack and a queue, can share one area as well as two stacks do. Exercise 17 shows that a different start, such as (13), saves at most $L_\infty - L_0$ overflows over the start (11). Exercise 18 bounds the time of Algorithms G and R in the worst case. Exercise 19 is about indexing from $0$.
 
 ### Lean
 
@@ -326,4 +333,4 @@ The repository tamnd/taocp-lean has no declaration for Chapter 2, so nothing her
 
 ### Notes and history
 
-The method of Algorithms G and R is due to J. Garwick. D. S. Wise and D. C. Watson studied it further in 1976, and A. S. Fraenkel suggested in 1979 to use pairs of stacks that grow toward each other. The book notes that no theory describes the mean behaviour of Algorithm G, and that experience shows that it works well when the memory is half full. When the memory is nearly full, Algorithm R is slow and the overflows are frequent. So the book suggests a stop in step G3 if $\mathrm{SUM}$ is less than a minimum that the programmer chooses. The circular queue is the same mechanism as the buffers of Section 1.4.4 in C1.
+The method of Algorithms G and R is due to J. Garwick. D. S. Wise and D. C. Watson studied it further in 1976, and A. S. Fraenkel suggested in 1979 to use pairs of stacks that grow toward each other. The mean behaviour of Algorithm G has no analysis. In practice it moves few items while half of the area is free. Near a full area each overflow starts a long run of Algorithm R and the next overflow comes soon, so a program may give up in step G3 as soon as $\mathrm{SUM}$ falls below a bound that it chooses. The circular queue is the same mechanism as the buffers of Section 1.4.4 in C1.

@@ -1,7 +1,7 @@
 ---
 title: Lists with access at the ends
 follows: "2.2.1"
-nodes: [2.2.1-def-stack, 2.2.1-def-terms, 2.2.1-(1), 2.2.1-(2), 2.2.1-(3), 2.2.1-res-admissible, 2.2.1-res-catalan, 2.2.1-res-pattern, 2.2.1-res-queue, 2.2.1-res-deques, 2.2.1-alg-test, 2.2.1-alg-twostacks]
+nodes: [2.2.1-def-stack, 2.2.1-def-terms, 2.2.1-(1), 2.2.1-(2), 2.2.1-(3), TAD1XYMSA0, TAXG8DB7TE, TAM6K20G58, TARN7HZWJN, TA0DAWW65S, 2.2.1-alg-test, TAENC08N5Q]
 sources: [Knu97]
 reads_with: []
 requires: [C2.1, C1.2.6]
@@ -15,7 +15,7 @@ reviewed_by: []
 
 ### Overview
 
-Section 2.2.1 of TAOCP lists nine operations that a program may do on a linear list $x_1, x_2, \ldots, x_n$, such as to reach the $k$th node, to insert or delete a node at place $k$, to join two lists, to split a list, to copy a list and to count its nodes. No one representation makes all nine fast. So the book looks at lists where the work happens at the ends only, and it gives them names: stack, queue and deque. It also gives the notation $A \Leftarrow x$ and $x \Leftarrow A$. The rest of the section is a set of 14 exercises on one question: if the items $1, 2, \ldots, n$ enter a list in this order, which orders can leave it? This chapter shows the answer with proofs and with tables. The sections that follow (2.2.2 to 2.2.6) show how to store these lists in memory, and Chapter 8 of the book uses the stack for recursion.
+Section 2.2.1 of TAOCP lists nine operations that a program may do on a linear list $x_1, x_2, \ldots, x_n$, such as to reach the $k$th node, to insert or delete a node at place $k$, to join two lists, to split a list, to copy a list and to count its nodes. No one representation makes all nine fast. So the book looks at lists where the work happens at the ends only, and it gives them names: stack, queue and deque. It also gives the notation $A \Leftarrow x$ and $x \Leftarrow A$. The rest of the section is a set of 14 exercises on one question: if the items $1, 2, \ldots, n$ enter a list in this order, which orders can leave it? This chapter shows the answer with proofs and with tables. The sections that follow (2.2.2 to 2.2.6) show how to store these lists in memory. Stacks come back each time an algorithm is recursive, since the calls that are still open form a stack.
 
 ### The ideas
 
@@ -35,11 +35,11 @@ An input-restricted deque lets items in at one end only and out at both ends. An
 
 ### Definitions, results and proofs
 
-**Definition C2.2.2.1.1 (the three kinds of list, TAOCP Section 2.2.1).** A stack is a linear list in which all insertions and deletions, and usually all accesses, are at one end. A queue is a linear list in which all insertions are at one end and all deletions, and usually all accesses, are at the other end. A deque is a linear list in which all insertions and deletions, and usually all accesses, are at the two ends. An input-restricted deque takes insertions at one end only. An output-restricted deque takes deletions at one end only.
+**Definition C2.2.2.1.1 (the three kinds of list, TAOCP Section 2.2.1).** Let $L$ be a linear list with two ends. $L$ is a stack if every insertion and every deletion is made at the same one of its ends. $L$ is a queue if every insertion is made at one end and every deletion at the other end. $L$ is a deque (a double-ended queue) if insertions and deletions may be made at both ends and nowhere else. In each case a program normally reads only an item at an end where deletions are made. A deque is input-restricted if insertions are allowed at one end only, and output-restricted if deletions are allowed at one end only.
 
 Node: 2.2.1-def-stack · Lean: not yet stated
 
-*Explanation.* The words say which operations the program may use, not how the list sits in memory. A stack stored in an array and a stack stored as a chain of nodes are the same stack, if the same operations give the same results. The word "usually all accesses" says that a program may look at the end item without removing it.
+*Explanation.* The words say which operations the program may use, not how the list sits in memory. A stack stored in an array and a stack stored as a chain of nodes are the same stack, if the same operations give the same results. The rule on reading is weaker than the rule on changes: a program may look at an end item without removing it, and some programs also look further in.
 
 *Example.* A list holds $5, 8, 2$ in this order from the left. As a stack with its top at the left end, a deletion gives $5$ and leaves $8, 2$. As a queue with its front at the left end, a deletion also gives $5$. If the rear is at the right end, an insertion of $9$ gives $5, 8, 2, 9$. As a stack with the top at the left, the insertion of $9$ gives $9, 5, 8, 2$. So the two lists differ in the place of an insertion, not in the place of a deletion.
 
@@ -47,7 +47,7 @@ Node: 2.2.1-def-stack · Lean: not yet stated
 
 Node: 2.2.1-def-terms · Lean: not yet stated
 
-*Explanation.* The words are only names. Nothing moves in memory when an item goes onto a stack: the item is added at the top, and the other items stay where they are. The words "push" and "pop" are common, but this chapter uses "insert" and "delete" to keep this in mind.
+*Explanation.* The words name the ends of the list, not places in memory. When an item goes onto a stack, only the top changes: the items below keep their places, and no item is copied. The left and right ends of a deque are labels too, and a program may put either one at the low addresses.
 
 *Example.* Take the queue $4, 6, 1$ with the front on the left. Item $4$ is at the front and item $1$ is at the rear. After one deletion the front is $6$. After the insertion of $3$ the rear is $3$ and the list is $6, 1, 3$.
 
@@ -77,7 +77,7 @@ Node: 2.2.1-(3) · Lean: not yet stated
 
 **Theorem C2.2.2.1.6 (the admissible words, TAOCP exercise 2.2.1-3).** A word of S and X with $n$ letters S and $n$ letters X is the code of a complete run on a stack of $n$ cars if and only if each prefix of the word has at least as many S as X. Two different admissible words give two different output orders.
 
-Node: 2.2.1-res-admissible · Lean: not yet stated
+Node: TAD1XYMSA0 · Lean: not yet stated
 
 *Explanation.* A word with this prefix property is called admissible. The first half is the rule "never delete from an empty stack": the stack holds (the number of S) minus (the number of X) cars after a prefix. The second half says that the output order tells the word back. The rule shows how to check a word by one pass with a counter.
 
@@ -88,7 +88,7 @@ Node: 2.2.1-res-admissible · Lean: not yet stated
 **Theorem C2.2.2.1.7 (the number of orders of a stack, TAOCP exercise 2.2.1-4).** The number of orders of $1, 2, \ldots, n$ that a stack can make is
 $$a_n = \frac{1}{n+1}\binom{2n}{n}.$$
 
-Node: 2.2.1-res-catalan · Lean: Mathlib `catalan`
+Node: TAXG8DB7TE · Lean: Mathlib `catalan`
 
 *Explanation.* By the previous theorem, $a_n$ is the number of admissible words, so the proof counts the words. The numbers $1, 1, 2, 5, 14, 42, 132, 429$ for $n = 0, 1, \ldots, 7$ are the Catalan numbers. Mathlib defines them as `catalan n`. This chapter does not name a lemma that links the two forms.
 
@@ -99,7 +99,7 @@ $$a_n = \binom{2n}{n} - \binom{2n}{n+1} = \binom{2n}{n}\left(1 - \frac{n}{n+1}\r
 
 **Theorem C2.2.2.1.8 (the forbidden pattern, TAOCP exercise 2.2.1-5).** A stack can turn $1\,2 \ldots n$ into $p_1 p_2 \ldots p_n$ if and only if there are no indices $i < j < k$ with $p_j < p_k < p_i$.
 
-Node: 2.2.1-res-pattern · Lean: not yet stated
+Node: TAM6K20G58 · Lean: not yet stated
 
 *Explanation.* The three values form the pattern $3\,1\,2$: a large value, then a small one, then a middle one. A stack can never output a large car, then a small car, then a middle car, since the small and the middle car are both under the large car or before it, and the stack returns them in the reverse order of their input. The theorem makes the test for a given order easy to think about, and the next algorithm makes it easy to run.
 
@@ -109,7 +109,7 @@ Node: 2.2.1-res-pattern · Lean: not yet stated
 
 **Theorem C2.2.2.1.9 (the queue, TAOCP exercise 2.2.1-6).** A queue can give only one order of $1, 2, \ldots, n$, the order $1, 2, \ldots, n$ itself.
 
-Node: 2.2.1-res-queue · Lean: not yet stated
+Node: TARN7HZWJN · Lean: not yet stated
 
 *Explanation.* A queue keeps the order of its items. So it cannot permute. The exercise has rating 00 for this reason.
 
@@ -127,7 +127,7 @@ Node: 2.2.1-res-queue · Lean: not yet stated
 | output-restricted $c_n$ | 1 | 2 | 6 | 22 | 90 | 394 | 1806 |
 | deque $g_n$ | 1 | 2 | 6 | 24 | 116 | 634 | 3762 |
 
-Node: 2.2.1-res-deques · Lean: not yet stated
+Node: TA0DAWW65S · Lean: not yet stated
 
 *Explanation.* The values come from a search over all states of the run (the deque content, the next input car and the cars output so far), done by python for this chapter. The proof of $b_n = c_n$ is in the X1 solution of exercise 9: a run on one kind of deque, read backward in time and with the cars renamed, is a run on the other kind. The general deque makes all $24$ orders for $n = 4$, and it misses $4$ of the $120$ orders for $n = 5$. These are $5\,1\,3\,2\,4$, $5\,1\,3\,4\,2$, $5\,2\,3\,1\,4$ and $5\,2\,3\,4\,1$. No simple closed form for $g_n$ is known, and the question is open (the exercise has rating 48).
 
@@ -184,11 +184,11 @@ The failure shows the pattern. The car $3$ is above $1$ in the stack, and $3$ is
 
 *Correctness.* The test makes the only moves that can lead to the wanted car. Cars enter in increasing order, so the car $v$ can leave only when it is at the top. If it is in the stack and not at the top, a car above it must leave first, which is not what the order asks. If it is not in the stack, it is on the input and the test moves cars in until it is on the top. The loop ends, since each pass of the inner loop moves one car and each outer pass deletes one car.
 
-*Cost.* The test inserts each car at most once and deletes each car at most once, so it does at most $2n$ stack operations and at most $n$ comparisons with the top, whatever the order. The two runs above use $10$ and $8$ operations.
+*Cost.* The test inserts each car at most once and deletes each car at most once, so it does at most $2n$ stack operations, whatever the order. The condition of the inner loop is tested once before each insertion and once more for each wanted car, so at most $2n$ times, and the test after the loop runs at most $n$ times. So the time is $O(n)$. The two runs above use $10$ and $8$ stack operations.
 
 **Algorithm C2.2.2.1.11 (a queue from two stacks, TAOCP exercise 2.2.1-14).** The input is a series of insertions $Q \Leftarrow x$ and deletions $x \Leftarrow Q$. The output is the same as for a queue. The program has two stacks, IN and OUT, and both are empty at the start.
 
-Node: 2.2.1-alg-twostacks · Lean: not yet stated
+Node: TAENC08N5Q · Lean: not yet stated
 
 *The idea.* New items go on IN. Items leave from OUT. When OUT is empty and a deletion comes, move all items from IN to OUT one by one. This reverses their order, so the oldest item is then on the top of OUT.
 
@@ -227,24 +227,24 @@ The outputs are $a, b, c, d$, the order of the insertions, as for a queue.
 
 ### The exercises
 
-The table has the 14 exercises of Section 2.2.1. The Markers column has the symbols of the book (M for mathematics, HM for higher mathematics).
+The table has the 14 exercises of Section 2.2.1. The Markers column has the symbols of the book (▶ for a recommended exercise, M for mathematics, HM for higher mathematics).
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 2.2.1-1 | 06 | | K2 | not yet stated | X1, Exercise 2.2.1-1 |
-| 2.2.1-2 | 15 | | K2 | not yet stated | X1, Exercise 2.2.1-2 |
+| 2.2.1-2 | 15 | ▶ | K2 | not yet stated | X1, Exercise 2.2.1-2 |
 | 2.2.1-3 | 25 | | K1 | not yet stated | X1, Exercise 2.2.1-3 |
 | 2.2.1-4 | 34 | M | K3 | Mathlib `catalan` | X1, Exercise 2.2.1-4 |
-| 2.2.1-5 | 28 | M | K1 | not yet stated | X1, Exercise 2.2.1-5 |
+| 2.2.1-5 | 28 | ▶ M | K1 | not yet stated | X1, Exercise 2.2.1-5 |
 | 2.2.1-6 | 00 | | K3 | not yet stated | X1, Exercise 2.2.1-6 |
-| 2.2.1-7 | 25 | | K3 | not yet stated | X1, Exercise 2.2.1-7 |
+| 2.2.1-7 | 25 | ▶ | K3 | not yet stated | X1, Exercise 2.2.1-7 |
 | 2.2.1-8 | 22 | | K2 | not yet stated | X1, Exercise 2.2.1-8 |
 | 2.2.1-9 | 20 | M | K1 | not yet stated | X1, Exercise 2.2.1-9 |
 | 2.2.1-10 | 25 | M | K1 | not yet stated | X1, Exercise 2.2.1-10 |
-| 2.2.1-11 | 40 | M | K3 | not yet stated | X1, Exercise 2.2.1-11 |
+| 2.2.1-11 | 40 | ▶ M | K3 | not yet stated | X1, Exercise 2.2.1-11 |
 | 2.2.1-12 | 34 | HM | K4 | not yet stated | X1, Exercise 2.2.1-12 |
 | 2.2.1-13 | 48 | M | K9 | not yet stated | X1, Exercise 2.2.1-13 |
-| 2.2.1-14 | 26 | | K5 | not yet stated | X1, Exercise 2.2.1-14 |
+| 2.2.1-14 | 26 | ▶ | K5 | not yet stated | X1, Exercise 2.2.1-14 |
 
 Exercises 1 and 6 are quick checks of the definitions. Exercises 2 and 3 introduce the code of S and X, and this chapter proves the answer of exercise 3. Exercises 4 and 5 are the two theorems above. Exercises 7 to 9 compare the restricted deques, and the table above shows the counts. Exercise 8 asks if a general deque can make all orders. For $n \le 4$ it can, and for $n = 5$ it misses the four orders listed. Exercises 10 and 11 count the orders of an output-restricted deque by a code of its own and by a generating function. Exercise 12 asks for the growth of $a_n$ and $b_n$. Exercise 13 is open: the number $g_n$ of orders of a general deque has no known closed form, and the table above gives the first seven values. Exercise 14 is the queue from two stacks.
 
