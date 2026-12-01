@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- C6 Searching: Section 6.4 third part (uniform probing with Theorem U and double hashing, Brent's variation and ordered hashing, external hashing with the carry theorem, the comparison of the methods and the table of the 78 exercises).
 - C5: Section 5.2 (the model of internal sorting, the stable rank, comparison counting, distribution counting, rearrangement by an address table) (Refers to tamnd/taocp#7, S6).
 
 ### Fixed
