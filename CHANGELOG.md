@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+
 - X2: solutions of the exercises 1 to 5 of Section 3.2.1.
 - X2: solutions of the exercises 1 to 8 of Section 3.2.2.
 - P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
@@ -22,8 +23,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P6: Chapter 2, Permutation groups and actions: the symmetric group, orbits and Burnside's lemma, quotients and the theorem of Cayley, with 36 exercises and solutions.
 - X1: solutions of the new exercises 1.2.3-47, 1.2.4-47 to 49, 1.2.10-23 and 2.3.4.4-31 to 33.
 - X1: solutions of the exercises 15 to 30 of Section 2.2.3.
+- P4 Chapter 2: conditional probability and independence, the checks of a matrix product and of a polynomial identity by a random choice, urns and the hypergeometric law, with 32 exercises and their solutions.
 
 ### Changed
+
 - Audit X1 Section 2.2.6: fix the MIX program of exercise 15 (CMP5 field bug, END address, HLT), the wrong claims in 4, 9, 11, 13, 17 and 24, and the copied letter maps of 8; replace random tests by exact checks; set status checked.
 - C2 Sections 2.3.4.4 and 2.3.4.5: three statements now end with their display, so each Node line follows its statement.
 - X1 audit of Section 2.2.3, exercises 1 to 15: the task of exercise 10 (law (ii) is antisymmetry), the state of exercise 13 with both bounds and the known asymptotics of the logarithm, exercise 11 classed as K3, the MIX programs of exercises 2, 3, 4 and 8 run on a simulator, exact figures in the checks, no first person.
@@ -47,11 +50,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: audit of Section 1.3.3, exercises 20 to 37 (full proofs in Exercises 23 and 31, a derivation of the variance in Exercise 24, a timing count by hand in Exercise 36, own permutations in Exercise 33, exact Checks in place of program runs, exkind of Exercise 24, intro).
 - X1: audit of Sections 2.1 and 2.2.1: ▶ marks, own algorithms and MIX code for 2.1-4, 5 and 8, exact checks in place of claimed runs, and corrected figures.
 
-### Added
-- P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
-- P4 Chapter 2: conditional probability and independence, the checks of a matrix product and of a polynomial identity by a random choice, urns and the hypergeometric law, with 32 exercises and their solutions.
-
 ### Fixed
+
 - C2 audit of Section 2.3.3: the pseudocode of Algorithm A now moves its cursor with an exact test, four orders (not five), the directions of LEFT and RIGHT agree with the book, the redundant pair of the equivalence example, and the markers and kinds of the exercise table follow X1.
 
 ## v0.0.8 - 2026-12-01
