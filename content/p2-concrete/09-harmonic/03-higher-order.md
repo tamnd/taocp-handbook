@@ -32,7 +32,7 @@ $$\frac{1}{(r-1)(n+1)^{r-1}} \le \zeta(r) - H_n^{(r)} \le \frac{1}{(r-1)n^{r-1}}
 
 Lean: not stated. Mathlib has `hasSum_zeta_two` and `hasSum_zeta_four` for the values of the limit.
 
-*Proof.* The sequence increases since every term is positive. The function $x^{-r}$ falls, so for $k \ge 2$ we have $k^{-r} \le \int_{k-1}^{k}x^{-r}dx$. Add over $k = 2, \dots, n$: $H_n^{(r)} - 1 \le \int_1^nx^{-r}dx = \frac{1 - n^{1-r}}{r-1}$. This is the first bound, and it is below $\frac{1}{r-1}$, which gives $H_n^{(r)} < \frac{r}{r-1}$. An increasing sequence that is bounded above has a limit. Since $H_n^{(r)} > H_1^{(r)} = 1$ for $n \ge 2$, the limit exceeds $1$. For the error, $k^{-r} \le \int_{k-1}^kx^{-r}dx$ gives $\sum_{k > n}k^{-r} \le \int_n^\infty x^{-r}dx = \frac{1}{(r-1)n^{r-1}}$, and $k^{-r} \ge \int_k^{k+1}x^{-r}dx$ gives $\sum_{k>n}k^{-r} \ge \int_{n+1}^\infty x^{-r}dx = \frac{1}{(r-1)(n+1)^{r-1}}$. $\square$
+*Proof.* The sequence increases since every term is positive. The function $x^{-r}$ falls, so for $k \ge 2$, $k^{-r} \le \int_{k-1}^{k}x^{-r}dx$. Add over $k = 2, \dots, n$: $H_n^{(r)} - 1 \le \int_1^nx^{-r}dx = \frac{1 - n^{1-r}}{r-1}$. This is the first bound, and it is below $\frac{1}{r-1}$, which gives $H_n^{(r)} < \frac{r}{r-1}$. An increasing sequence that is bounded above has a limit. Since $H_n^{(r)} > H_1^{(r)} = 1$ for $n \ge 2$, the limit exceeds $1$. For the error, $k^{-r} \le \int_{k-1}^kx^{-r}dx$ gives $\sum_{k > n}k^{-r} \le \int_n^\infty x^{-r}dx = \frac{1}{(r-1)n^{r-1}}$, and $k^{-r} \ge \int_k^{k+1}x^{-r}dx$ gives $\sum_{k>n}k^{-r} \ge \int_{n+1}^\infty x^{-r}dx = \frac{1}{(r-1)(n+1)^{r-1}}$. $\square$
 
 **Example P2.9.29.** For $r = 2$ and $n = 10$ the error bounds say $\frac1{11} \le \zeta(2) - H_{10}^{(2)} \le \frac1{10}$. The values are $0.0909 \le 0.0952 \le 0.1$. For $r = 3$ and $n = 10$ the error is at most $\frac1{2 \cdot 100} = 0.005$. With $H_{10}^{(3)} = 1.19753\ldots$ it follows that $1.1975 < \zeta(3) < 1.2026$. The true value is $\zeta(3) = 1.20206\ldots$
 
@@ -75,7 +75,7 @@ The proof of convergence compares the sum with an integral, as the logarithmic b
 
 ### Examples
 
-**Example P2.9.38.** The sum $\sum_{k \ge 1}\frac{1}{k^2}$ is also bounded by a telescoping sum. Since $\frac1{k^2} < \frac1{k(k-1)}$ for $k \ge 2$, we get $\zeta(2) < 1 + \sum_{k \ge 2}\bigl(\frac1{k-1} - \frac1k\bigr) = 2$. This is the bound $\frac{r}{r-1}$ for $r = 2$.
+**Example P2.9.38.** The sum $\sum_{k \ge 1}\frac{1}{k^2}$ is also bounded by a telescoping sum. Since $\frac1{k^2} < \frac1{k(k-1)}$ for $k \ge 2$, it follows that $\zeta(2) < 1 + \sum_{k \ge 2}\bigl(\frac1{k-1} - \frac1k\bigr) = 2$. This is the bound $\frac{r}{r-1}$ for $r = 2$.
 
 **Example P2.9.39.** The sum over the odd numbers is $\sum_{k \ge 1}\frac{1}{(2k-1)^2} = \zeta(2) - \frac14\zeta(2) = \frac34 \cdot \frac{\pi^2}{6} = \frac{\pi^2}{8} \approx 1.2337$. The partial sum over the odd numbers up to $2 \cdot 10^6$ is $1.2337003$.
 

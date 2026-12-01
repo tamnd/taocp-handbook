@@ -49,7 +49,7 @@ Lean: Mathlib `Int.fib_succ_mul_fib_pred_sub_fib_sq` for the integer-indexed Fib
 
 *Proof.* Take the determinant of $Q^n$. The determinant of $Q$ is $-1$, and the determinant of a product is the product of the determinants. So $\det Q^n = (-1)^n$, and $\det Q^n = F_{n+1}F_{n-1} - F_n^2$ by the last theorem. $\square$
 
-**Example P2.10.9.** For $n = 6$: $F_7F_5 - F_6^2 = 13 \cdot 5 - 64 = 1 = (-1)^6$. For $n = 7$: $21 \cdot 8 - 169 = -1$. The identity gives a puzzle of area: cut an $8 \times 8$ square along the lines of the Fibonacci numbers and put the pieces together as a $5 \times 13$ rectangle. The areas are $64$ and $65$, which differ by $1 = |F_6^2 - F_7F_5|$.
+**Example P2.10.9.** For $n = 6$: $F_7F_5 - F_6^2 = 13 \cdot 5 - 64 = 1 = (-1)^6$. For $n = 7$: $21 \cdot 8 - 169 = -1$. The identity gives a puzzle of area: cut a $13 \times 13$ square into two right triangles and two trapezoids along the lengths $5$ and $8$, and put the pieces together as an $8 \times 21$ rectangle. The areas are $169$ and $168$, which differ by $1 = |F_7^2 - F_8F_6|$. The pieces do not fit exactly: they overlap in a thin region of area $1$ along the diagonal of the rectangle.
 
 **Theorem P2.10.10 (the addition law, TAOCP eq. 1.2.8(6)).** For all integers $m \ge 1$ and $n \ge 0$,
 $$F_{m+n} = F_mF_{n+1} + F_{m-1}F_n.$$

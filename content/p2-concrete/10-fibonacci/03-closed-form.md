@@ -101,7 +101,7 @@ Binet's formula is the lemma on powers of $\phi$, subtracted. The estimate of th
 
 ### Examples
 
-**Example P2.10.49.** Compute $F_{20}$ by Binet's formula. $\phi^{20} = 15127.0000\ldots$ gives $\phi^{20}/\sqrt5 = 6765.0000\ldots$. The nearest integer is $6765 = F_{20}$.
+**Example P2.10.49.** Compute $F_{20}$ by Binet's formula. $\phi^{20} = 15126.99993\ldots$ gives $\phi^{20}/\sqrt5 = 6765.00003\ldots$. The nearest integer is $6765 = F_{20}$.
 
 **Example P2.10.50.** The number of binary strings of length $n$ with no two adjacent $1$s is $F_{n+2}$. For $n = 3$ they are $000$, $001$, $010$, $100$ and $101$, which is $5 = F_5$. The Zeckendorf strings of the integers $0, \dots, F_{n+2} - 1$ are exactly these.
 

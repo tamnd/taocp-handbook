@@ -23,7 +23,7 @@ The empty sum gives $H_0 = 0$. For every $n \ge 0$, $H_{n+1} = H_n + \frac{1}{n+
 $$\begin{array}{c|ccccccccc} n & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \hline H_n & 0 & 1 & \frac32 & \frac{11}{6} & \frac{25}{12} & \frac{137}{60} & \frac{49}{20} & \frac{363}{140} & \frac{761}{280} \end{array}$$
 Each entry is the entry before it plus $\frac1n$. For example, $H_5 = \frac{25}{12} + \frac15 = \frac{125}{60} + \frac{12}{60} = \frac{137}{60}$. In decimals, $H_8 \approx 2.7179$ and $H_{10} \approx 2.9290$.
 
-**Example P2.9.3.** The partial sum of the harmonic series is a sum with a known size of term, $\frac1k \to 0$, but the sum has no limit. a theorem below shows that $H_{2^m} > 1 + \frac m2$, so $H_n$ passes every bound. It needs $n = 4$ terms to pass $2$, $n = 11$ terms to pass $3$ and $n = 31$ terms to pass $4$.
+**Example P2.9.3.** The partial sum of the harmonic series is a sum with a known size of term, $\frac1k \to 0$, but the sum has no limit. A theorem below shows that $H_{2^m} > 1 + \frac m2$, so $H_n$ passes every bound. It needs $n = 4$ terms to pass $2$, $n = 11$ terms to pass $3$ and $n = 31$ terms to pass $4$.
 
 **Theorem P2.9.4 (the denominators).** For $n \ge 2$ the number $H_n$ is not an integer. More exactly, let $2^a \le n < 2^{a+1}$. Then, in lowest terms, the denominator of $H_n$ is divisible by $2^a$.
 
@@ -58,7 +58,7 @@ The integrand is positive on $[n, n+1)$, so $\gamma_n > \gamma_{n+1}$. The integ
 
 **Remark P2.9.8 (the full expansion).** Euler's summation formula gives the asymptotic series
 $$H_n = \ln n + \gamma + \frac{1}{2n} - \frac{1}{12n^2} + \frac{1}{120n^4} - \frac{1}{252n^6} + \cdots,$$
-which TAOCP states as eq. 1.2.7(3). The terms have the form $B_{2k}/(2kn^{2k})$ with the Bernoulli numbers $B_{2k}$ of Chapter 11. P5 proves the series, and Section 11.3 shows its first form. Here it serves to check numbers: for $n = 10$ the terms above give $2.302585 + 0.577216 + 0.05 - 0.000833 + 0.0000083 - 0.000000004 = 2.928968$, and $H_{10} = 2.928968$ to six places.
+which TAOCP states as eq. 1.2.7(3). The terms after $\frac1{2n}$ have the form $-B_{2k}/(2kn^{2k})$ with the Bernoulli numbers $B_{2k}$ of Chapter 11. P5 proves the series, and Section 11.3 shows its first form. Here it serves to check numbers: for $n = 10$ the terms above give $2.302585 + 0.577216 + 0.05 - 0.000833 + 0.00000083 - 0.000000004 = 2.928968$, and $H_{10} = 2.928968$ to six places.
 
 ### Proof
 
@@ -80,11 +80,11 @@ The bounds all come from one picture: the rectangle of width $1$ and height $1/k
 2. [M20] Prove that $\ln\frac{2n+1}{n+1} \le H_{2n} - H_n \le \ln 2$ for $n \ge 1$.
 3. [15] Use the logarithmic bounds to find integers $a < b$ such that $H_n \le 4$ for $n \le a$ and $H_n > 4$ for $n \ge b$. Then find the least $n$ with $H_n > 4$ by direct computation.
 4. [M25] Prove that $H_n - H_m$ is not an integer for $0 \le m < n$, except for $m = 0$ and $n = 1$, and check the denominator of $H_{12} - H_8$.
-5. [M20] Prove that $0 < \gamma_n - \gamma \le \frac1n$ for $\gamma_n = H_n - \ln n$, and use $n = 20$ to show $0.55 < \gamma < 0.61$.
+5. [M22] Let $\gamma_n = H_n - \ln n$. Prove that $\frac{1}{2(n+1)} < \gamma_n - \gamma < \frac{1}{2n}$ for $n \ge 1$ with the convexity of $\frac1x$, and use $n = 20$ to show $0.5770 < \gamma < 0.5782$.
 6. [15] Prove that $\sum_{k=1}^{n}\frac{1}{2k-1} = H_{2n} - \frac12 H_n$.
 7. [M20] Prove that $H_{2^m} < 1 + m$ for $m \ge 1$ by blocks, and find the least $m$ for which the bound of the theorem on the powers of two tells that $H_{2^m} > 10$.
 8. [HM20] Prove that $\sum_{k=1}^{2n}\frac{(-1)^{k+1}}{k} = H_{2n} - H_n$, and find its limit as $n \to \infty$.
-9. [M20] A stack of $n$ identical blocks of length $1$ rests on a table, each block above the other, the edge of the table to the right. Show that the stack can be built so that the top block sticks out $\frac12 H_n$ beyond the edge of the table, and find the overhang for $n = 4$.
+9. [M20] Let $d(j)$ be the number of positive divisors of $j$. Prove that $nH_n - n < \sum_{j=1}^{n}d(j) \le nH_n$ for $n \ge 1$, and check the bounds for $n = 10$.
 10. [15] Compute $\gamma_{10} = H_{10} - \ln 10$ and $\gamma_{20}$ to four places, and check the inequalities $\gamma_{20} - \frac1{20} < \gamma < \gamma_{20}$ against the value of $\gamma$.
 
 ### Lean
