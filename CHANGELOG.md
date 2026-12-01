@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- X3: solutions of the exercises 1 to 18 of Section 5.2.5.
 - C5: Section 5.3.2 (merging: the first bounds, M(m,m)=2m-1 by an adversary, the binary merge with its worst case m+floor(n/2^t)-1+tm, the exact table of M(m,n) by search) (Refers to tamnd/taocp#7, S6).
 - Handbook C5 section 5.2.2 (sorting by exchanging), part 3: radix exchange, exercises 34 to 56.
 - X3: solutions of the exercises 13 to 23 of Section 5.2.4.
