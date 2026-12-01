@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- Chapter C2 Section 2.3.4.3, The infinity lemma
 - X1: solutions of the new exercises 1.2.3-47, 1.2.4-47 to 49, 1.2.10-23 and 2.3.4.4-31 to 33.
 - X1: solutions of the exercises 15 to 30 of Section 2.2.3.
 
