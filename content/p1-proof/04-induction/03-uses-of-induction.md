@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Induction on other quantities
 
@@ -19,7 +19,7 @@ The index of the principle is a natural number, but the natural number need not 
 
 A step that takes an object of size $k + 1$ apart and applies the hypothesis to a smaller piece is correct only if every object of size $k + 1$ has such a piece. The proof must say why.
 
-**Example P1.4.25 (the number of subsets).** Claim: a set with $n$ elements has $2^n$ subsets. Base: the empty set has one subset, itself, and $2^0 = 1$. Step: let $A$ have $k + 1$ elements and choose $a \in A$. The subsets of $A$ are of two kinds, those that do not contain $a$ and those that do. The first kind are the subsets of $A \setminus \{a\}$, which has $k$ elements, so there are $2^k$ of them. The second kind correspond one-to-one with the first kind: a subset $S$ that contains $a$ goes to $S \setminus \{a\}$. So there are $2^k$ of them too, and $2^k + 2^k = 2^{k+1}$ in all. For $n = 5$ a computer count gives $32$.
+**Example P1.4.25 (the number of subsets).** Claim: a set with $n$ elements has $2^n$ subsets. Base: the empty set has one subset, itself, and $2^0 = 1$. Step: let $A$ have $k + 1$ elements and choose $a \in A$. The subsets of $A$ are of two kinds, those that do not contain $a$ and those that do. The first kind are the subsets of $A \setminus \{a\}$, which has $k$ elements, so there are $2^k$ of them. The second kind correspond one-to-one with the first kind: a subset $S$ that contains $a$ goes to $S \setminus \{a\}$. So there are $2^k$ of them too, and $2^k + 2^k = 2^{k+1}$ in all. For $n = 5$ the count is $2^5 = 32$.
 
 Lean: `Finset.card_powerset : (Finset.powerset s).card = 2 ^ s.card` (Mathlib).
 
@@ -31,7 +31,7 @@ Lean: `Finset.card_powerset : (Finset.powerset s).card = 2 ^ s.card` (Mathlib).
 
 *Proof.* Base: $n = 0$. The board has one cell, which is removed, and no piece is needed. Step: take a board of side $2^{k+1}$ with one cell removed. Cut it into four boards of side $2^k$. One quarter contains the removed cell. Place one L-piece at the center of the board so that it covers one cell of each of the three other quarters, the cell next to the center. Now each quarter is a board of side $2^k$ with one cell removed (the removed cell or the cell of the piece). By the hypothesis each can be tiled. The number of pieces is $4 \cdot (4^k - 1)/3 + 1 = (4^{k+1} - 1)/3$. $\square$
 
-The counting formula is a check, since $4^n - 1$ is divisible by $3$ (Section 1). The side $2^n$ cannot be replaced by any side: for the side $3$, the board has $8$ cells after the removal, which is not a multiple of $3$, and for the side $5$ the board has $24$ cells, but a computer search finds that only $9$ of the $25$ cells give a tileable board.
+The counting formula is a check, since $4^n - 1$ is divisible by $3$ (exercise 4.1-3). The side $2^n$ cannot be replaced by any side: for the side $3$, the board has $8$ cells after the removal, which is not a multiple of $3$, and for the side $5$ the board has $24$ cells, but a computer search finds that only $9$ of the $25$ cells give a tileable board.
 
 **Definition P1.4.29 (a loop's passes).** A *pass* of a loop is one execution of its body. A claim about the state after $k$ passes is proved by induction on $k$: the base is the state before the first pass, and the step shows that one more pass takes a state with the property to a state with the property.
 

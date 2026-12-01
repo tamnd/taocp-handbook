@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Recursive definitions
 
@@ -29,7 +29,7 @@ Lean: `Nat.factorial` with `Nat.factorial_succ : (n + 1)! = (n + 1) * n !` (Math
 
 *Proof.* Uniqueness. Let $f$ and $f'$ both satisfy the rules. Prove $f(n) = f'(n)$ by induction. Base: $f(0) = c = f'(0)$. Step: if $f(k) = f'(k)$, then $f(k + 1) = g(k, f(k)) = g(k, f'(k)) = f'(k + 1)$.
 
-Existence. Call a list $(y_0, \dots, y_m)$ of values *good* if $y_0 = c$ and $y_{i+1} = g(i, y_i)$ for $i < m$. By induction on $m$ there is exactly one good list of each length: the list for $m + 1$ is the list for $m$ with $g(m, y_m)$ added at the end, and the uniqueness is as above. Define $f(n)$ to be the last value of the good list of length $n$. Then $f(0) = c$, and $f(n + 1) = g(n, f(n))$ since the good list of length $n + 1$ extends the good list of length $n$. $\square$
+Existence. Call a list $(y_0, \dots, y_m)$ of values *good* if $y_0 = c$ and $y_{i+1} = g(i, y_i)$ for $i < m$. By induction on $m$ there is exactly one good list $(y_0, \dots, y_m)$ for each $m$: the list for $m + 1$ is the list for $m$ with $g(m, y_m)$ added at the end, and the uniqueness is as above. Define $f(n)$ to be the last value $y_n$ of the good list $(y_0, \dots, y_n)$. Then $f(0) = c$, and $f(n + 1) = g(n, f(n))$ since the good list that ends at $y_{n+1}$ extends the good list that ends at $y_n$. $\square$
 
 **Definition P1.6.4 (recursion with several previous values).** The recursive step may use $f(n)$ and $f(n - 1)$, as in the Fibonacci numbers $F_0 = 0$, $F_1 = 1$, $F_{n+2} = F_{n+1} + F_n$, or all of $f(0), \dots, f(n)$. The theorem holds in the same form, with a proof by strong induction. The definition of a function on the integers $n \ge 1$ by $f(1) = c$ and $f(n) = g(f(\lfloor n/2 \rfloor))$ is of this kind: it uses a value at a number smaller than $n$, not at $n - 1$.
 
@@ -47,7 +47,7 @@ A proof about a recursively defined function follows the shape of the definition
 
 A recursive definition can fail in three ways.
 
-*No base case.* The rule $f(n) = f(n - 1) + 1$ with no value given at $0$ does not define a function by this theorem: the constants $f(0) = c$ for any $c$ all satisfy the rule, so the function is not unique.
+*No base case.* The rule $f(n) = f(n - 1) + 1$ with no value given at $0$ does not define a function by this theorem: the functions $f(n) = n + c$, for every $c$, all satisfy the rule, so the function is not unique.
 
 *A step that does not reach the base.* The rule $f(n) = f(n + 1)$ refers to a larger number, and it defines nothing. The rule $f(n) = f(n / 2)$ for even $n$ and $f(n) = f(3n + 1)$ for odd $n$, with $f(1) = 1$, is an example with a hidden difficulty: whether it defines a function on all positive integers is the open problem of Collatz. For $n = 27$ the chain reaches $1$ after $111$ steps, and for $n = 6$ after $8$ steps. A definition must be accompanied by a proof that the chain reaches the base case, and for this rule there is none.
 
@@ -57,11 +57,11 @@ The theorem above is the proof that the usual definitions (factorial, power, Fib
 
 ### Examples
 
-**Example P1.6.9 (the Ackermann function).** Define $A(0, n) = n + 1$, $A(m + 1, 0) = A(m, 1)$ and $A(m + 1, n + 1) = A(m, A(m + 1, n))$. The recursion is not of the form of the theorem, since the second rule refers to $A(m, 1)$ for a large second argument. It defines a function on pairs because the pair $(m, n)$ decreases in the *lexicographic order*: either $m$ decreases, or $m$ stays and $n$ decreases. This order is a well order on pairs of natural numbers (Chapter 7), so each chain reaches a base. The values are $A(1, n) = n + 2$, $A(2, 3) = 9$ and $A(3, 3) = 61$. The function grows faster than every primitive recursive function.
+**Example P1.6.9 (the Ackermann function).** Define $A(0, n) = n + 1$, $A(m + 1, 0) = A(m, 1)$ and $A(m + 1, n + 1) = A(m, A(m + 1, n))$. The recursion is not of the form of the theorem, since the third rule calls $A(m, \cdot)$ at the second argument $A(m + 1, n)$, which can be much larger than $n + 1$. It defines a function on pairs because the pair $(m, n)$ decreases in the *lexicographic order*: either $m$ decreases, or $m$ stays and $n$ decreases. This order is a well order on pairs of natural numbers (Chapter 7), so each chain reaches a base. The values are $A(1, n) = n + 2$, $A(2, 3) = 9$ and $A(3, 3) = 61$. The function $n \mapsto A(n, n)$ grows faster than every primitive recursive function.
 
 **Example P1.6.10 (the greatest common divisor).** The recursion $\gcd(m, 0) = m$ and $\gcd(m, n) = \gcd(n, m \bmod n)$ for $n > 0$ is a recursive definition that is not on $n - 1$ but on a smaller remainder. Section 5.3 shows that the chain ends and that the value is the greatest common divisor.
 
-**Example P1.6.11 (a base that is not $0$).** The Fibonacci recurrence has two base cases. The rule $a_n = a_{n-1} + a_{n-2} + a_{n-3}$ needs three. A definition with fewer base cases than the rule refers back to gives a function that is not defined at some values.
+**Example P1.6.11 (the number of base cases).** The Fibonacci recurrence has two base cases. The rule $a_n = a_{n-1} + a_{n-2} + a_{n-3}$ needs three. A definition with fewer base cases than the rule refers back to gives a function that is not defined at some values.
 
 ### Exercises
 

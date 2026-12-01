@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Strong induction
 
@@ -60,7 +60,7 @@ The usual error is at step 4. A proof that uses $P(k - 2)$ for all $k$ is valid 
 
 ### Examples
 
-**Example P1.5.9 (every $n \ge 12$ with stamps of $3$ and $7$).** Strong induction with the base cases $12 = 4 \cdot 3$, $13 = 2 \cdot 3 + 7$ and $14 = 2 \cdot 7$, and the step $k \to k + 3$ for $k \ge 15$ (use $k - 3 \ge 12$). The amounts that cannot be paid are $1, 2, 4, 5, 8, 11$.
+**Example P1.5.9 (every $n \ge 12$ with stamps of $3$ and $7$).** Strong induction with the base cases $12 = 4 \cdot 3$, $13 = 2 \cdot 3 + 7$ and $14 = 2 \cdot 7$. For $k \ge 15$ the amount $k - 3 \ge 12$ can be paid by the hypothesis, and one more stamp of $3$ pays $k$. The amounts that cannot be paid are $1, 2, 4, 5, 8, 11$.
 
 **Example P1.5.10 (Zeckendorf's representation).** Claim: every integer $n \ge 1$ is a sum of Fibonacci numbers with distinct indices at least $2$. Let $k \ge 1$ and assume the claim for $1 \le j < k$. Let $F_m$ be the largest Fibonacci number with $m \ge 2$ and $F_m \le k$. If $k = F_m$, done. Otherwise $r = k - F_m \ge 1$, and $k < F_{m+1}$ gives $r < F_{m+1} - F_m = F_{m-1}$, so the numbers of the representation of $r$ have indices at most $m - 2$, and $F_m$ can be added with a different index. For $k = 100$, the largest is $F_{11} = 89$, and $100 = 89 + 8 + 3$.
 

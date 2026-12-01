@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Lists and trees
 
@@ -107,7 +107,7 @@ An *auxiliary lemma* is often needed, as law 1 for law 4. If a proof by inductio
 
 ### Lean
 
-For lists, `induction xs with | nil => simp | cons a xs ih => simp [ih]` proves many of the laws above, and `simp` knows `List.length_append`, `List.reverse_append` and `List.reverse_reverse`. For a new type of trees the statement `inductive BTree` with the two constructors produces the induction principle, and the proof of $\ell = i + 1$ is `induction t with | leaf => ... | node l r ihl ihr => ...`with the functions `leaves` and `internal` defined by the equations of the text. The exact script depends on the definitions, so write the two functions first and test the script in the version that you use.
+For lists, `induction xs with | nil => simp | cons a xs ih => simp [ih]` proves many of the laws above, and `simp` knows `List.length_append`, `List.reverse_append` and `List.reverse_reverse`. For a new type of trees the statement `inductive BTree` with the two constructors produces the induction principle, and the proof of $\ell = i + 1$ is `induction t with | leaf => ... | node l r ihl ihr => ...` with the functions `leaves` and `internal` defined by the equations of the text. The exact script depends on the definitions, so write the two functions first and test the script in the version that you use.
 
 ### Notes and history
 

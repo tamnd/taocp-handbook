@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Stronger claims and recurrences
 
@@ -67,7 +67,7 @@ The stronger claim often holds for a whole family of quantities, such as the thr
 2. [12] Prove that $\sum_{k=1}^n 1/(k(k+1)) = 1 - 1/(n+1)$ for $n \ge 1$, and find the value for $n = 99$.
 3. [14] Prove that $\sum_{k=1}^n k^2 = n(n + 1)(2n + 1)/6$ for $n \ge 1$.
 4. [14] Prove that $F_1 + F_3 + \cdots + F_{2n-1} = F_{2n}$ for $n \ge 1$.
-5. [15] Prove the sharper bound $F_n \le (5/3)^{n-1}$ for $n \ge 1$.
+5. [15] Prove the bound $F_n \le (5/3)^{n-1}$ for $n \ge 1$. It is weaker than the bound $\varphi^{n-1}$ of the theorem, since $\varphi < 5/3$, but much better than $2^n$, and its proof needs no irrational number.
 6. [M18] Let $a_0 = 2$, $a_1 = 3$ and $a_{n+2} = 3a_{n+1} - 2a_n$. Find $a_n$ by computing four values and guessing, then prove it.
 7. [M20] Prove Cassini's identity $F_{n+1} F_{n-1} - F_n^2 = (-1)^n$ for $n \ge 1$, and use it to show that consecutive Fibonacci numbers have no common divisor larger than $1$.
 8. [M20] Prove that $F_{m+n} = F_m F_{n+1} + F_{m-1} F_n$ for $m \ge 1$ and $n \ge 0$, by induction on $n$.
