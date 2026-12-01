@@ -4,6 +4,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Changed
+
+- C1: Section 1.4.3.2 has a new trace routine of its own design, with a jump table for the kinds of instruction, the target of each jump computed before it runs, JBUS and JRED traced as jumps, and a new run and timing table.
+
 ## v0.0.9 - 2026-12-01
 
 ### Added
