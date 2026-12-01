@@ -6,8 +6,9 @@ The rules are:
 2. No line break in the middle of a sentence. A line of a paragraph must not continue on the next line.
 3. No page break (a form feed or a LaTeX page break command).
 4. No control character (a backspace or another control byte written by a program, for example "\\b" in a Python string that should give \\bmod).
+5. No merge conflict marker (a line that starts with "<<<<<<< " or ">>>>>>> ", or a line "=======").
 
-The YAML front matter of a Markdown file is checked for rules 1, 3 and 4 only.
+The YAML front matter of a Markdown file is checked for rules 1, 3, 4 and 5 only.
 
 The script prints each fault as path:line: message and exits with code 1 when it finds a fault.
 """
@@ -19,6 +20,7 @@ import sys
 DASHES = {"\u2014": "em dash", "\u2013": "en dash"}
 PAGEBREAK = re.compile(r"\\(newpage|clearpage|pagebreak)\b|\f")
 CONTROL = re.compile(r"[\x00-\x08\x0b\x0e-\x1f\x7f]")
+CONFLICT = re.compile(r"^(<<<<<<<|>>>>>>>)( |$)|^=======$")
 BLOCK = re.compile(r"^\s*(#|[-*+] |\d+\. |\||>|<|```|~~~|\$\$|---$|- \[|!\[|:::)")
 
 
@@ -37,6 +39,8 @@ def check(path: pathlib.Path) -> list[str]:
             faults.append(f"{path}:{i}: page break")
         if CONTROL.search(line):
             faults.append(f"{path}:{i}: control character")
+        if CONFLICT.match(line):
+            faults.append(f"{path}:{i}: merge conflict marker")
         if path.suffix != ".md" or i <= front:
             continue
         if line.lstrip().startswith(("```", "~~~")):

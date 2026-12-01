@@ -18,6 +18,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X3: solutions of the exercises 34 to 44 of Section 5.1.4.
 
 ### Fixed
+- The style check now reports merge conflict markers, which twice reached CHANGELOG.md on main.
 - X2 and X3: links to other exercises written as links to `N.md` files in Sections 4.5.3 and 5.1.4 are plain exercise references again, so the site builds.
 - C6 Section 6.2.1: audit: Algorithm U (uniform binary search) stated with a hand run, the running times of the MIX programs for binary, uniform and Fibonacci search (Eqs. (5), (7), (8), (9)) analysed, the missing ▶ marks on Exercises 1, 2 and 7, the N=10 example of the δ table replaced, history of binary, Fibonacci and interpolation search added, cross-reference fixes.
 
