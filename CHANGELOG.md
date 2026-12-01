@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.10 - 2026-12-01
+
 ### Added
 
 - C3: Section 3.3.3 (theoretical tests: descents over a period, generalized Dedekind sums, reciprocity, the serial correlation and the bounds from partial quotients; every value recomputed exactly)
