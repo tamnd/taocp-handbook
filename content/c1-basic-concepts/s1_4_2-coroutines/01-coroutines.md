@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Coroutines
 
@@ -29,7 +29,7 @@ The section uses the instructions STJ and JMP and the idea of return address of 
 
 **The register contract is a part of the interface.** What a coroutine leaves in the registers when it gives control away, and what it expects when control returns, is a specification as in Section 1.4.1. If the contracts of the two coroutines do not match, the linkage must save the registers that would be lost.
 
-**Coroutines are passes that run at the same time.** A program with several passes, which each read the output of the pass before, can be written as a chain of coroutines. Data pass from one stage to the next one item at a time, and no storage for the whole stream is needed. The price is that all the stages must be in memory together. A chain of coroutines is not always possible: when a stage needs data from all the input before it can give its first item, or when two stages need each other's answers, the order of the work cannot be that of a pipe.
+**Coroutines are passes that run at the same time.** A program with several passes, which each read the output of the pass before, can be written as a chain of coroutines. Data pass from one stage to the next one item at a time, and no storage for the whole stream is needed. The price is that all the stages must be in memory together. The two forms do not always convert. When two stages send answers to each other, the work cannot be cut into passes, since no pass can run to its end before the next one starts. When a stage needs all of its input before it can give its first item, a chain of coroutines gains nothing, since that stage must store the whole stream as a pass would.
 
 ### Definitions, results and proofs
 
@@ -37,9 +37,33 @@ The section uses the instructions STJ and JMP and the idea of return address of 
 
 Node: 1.4.2-def-coroutine · Lean: not yet stated
 
-*Explanation.* The word equals in the title of this chapter's outline means that neither routine ends when the other one continues. In a subroutine call the callee always starts at its entrance and the caller always continues after the call. In a coroutine transfer both sides behave as the callee: they continue at a place that was saved by an earlier transfer. A chess match is a model, in which each player keeps his own position while the other thinks.
+*Explanation.* The two routines are equals: neither of them ends when the other one continues. In a subroutine call the callee always starts at its entrance and the caller always continues after the call. In a coroutine transfer both sides behave as the callee: they continue at a place that was saved by an earlier transfer.
 
-*Example.* Take a pair that has no purpose except to show the transfers. The coroutine PING adds $1$, $10$ and $100$ to rI1 in three turns, and it gives control to PONG after each addition. The coroutine PONG adds $1$, $2$ and $4$ to rI2 in three turns, and it gives control back to PING after each. The program, with the linkage of the next theorem, was run in a simulator of MIX. The table has the state after each transfer. The columns PINGX and PONGX have the address in the cell that is a jump to the coroutine of that name, which is the resume point of the coroutine that is waiting.
+*Example.* Take a pair that has no purpose except to show the transfers. The coroutine PING adds $1$, $10$ and $100$ to rI1 in three turns, and it gives control to PONG after each addition. The coroutine PONG adds $1$, $2$ and $4$ to rI2 in three turns, and it gives control back to PING after each. The program, with the linkage of the next theorem, is the following. It was run in a simulator of MIX.
+
+```text
+       ORIG 3000
+START  JMP  PING1      3000
+PING   STJ  PONGX      3001  entrance of PING
+PINGX  JMP  PING1      3002
+PONG   STJ  PINGX      3003  entrance of PONG
+PONGX  JMP  PONG1      3004
+PING1  INC1 1          3005
+       JMP  PONG       3006
+       INC1 10         3007
+       JMP  PONG       3008
+       INC1 100        3009
+       JMP  PONG       3010
+       HLT             3011
+PONG1  INC2 1          3012
+       JMP  PING       3013
+       INC2 2          3014
+       JMP  PING       3015
+       INC2 4          3016
+       JMP  PING       3017
+```
+
+The table has the state after each transfer. The columns PINGX and PONGX have the address in the cell that is a jump to the coroutine of that name, which is the resume point of the coroutine that is waiting.
 
 | Transfer | Event | Next instruction | rI1 | rI2 | PINGX jumps to | PONGX jumps to |
 |---|---|---|---|---|---|---|
@@ -51,7 +75,7 @@ Node: 1.4.2-def-coroutine · Lean: not yet stated
 | 5 | PING calls PONG | $3016$ | 111 | 3 | $3011$ | $3016$ |
 | 6 | PONG calls PING | $3011$ | 111 | 7 | $3011$ | $3018$ |
 
-The run ends with rI1 $= 111$ and rI2 $= 7$. The control passes between the two loops six times, and each routine resumes at the line after its own last call. The whole run takes $26$ instructions.
+The run ends with rI1 $= 111$ and rI2 $= 7$. The control passes between the two loops six times, and each routine resumes at the line after its own last call. The whole run takes $26$ instructions, with the first jump and the HLT.
 
 **Theorem C1.1.4.2.2 (the linkage of two coroutines, TAOCP eq. 1.4.2(1)).** Let A and B be two coroutines in MIX. Let the entrance of A be the pair STJ BX, then AX JMP A1, and let the entrance of B be the pair STJ AX, then BX JMP B1. Here A1 and B1 are the first instructions of the two routines, and the other instructions of A and B call the other routine by JMP B and JMP A. Let the two cells AX and BX be changed only by the two instructions STJ, and let the run start in A1. Then each JMP B in A, when it runs, makes B continue at the place where it last called A, or at B1 if it has not called A before, and A is continued in the same way by a JMP A in B.
 
@@ -152,7 +176,7 @@ FLUSH   OUT  OUTBUF(17)  punch the card
 
 The cell T and the constant PERIOD (the code $40$ of the period) are two words in the data area. The name T is a cell for the digit. The two names EXPAND1 and GROUP1 are the first instructions of the two coroutines, and in the linkage they play the role of A1 and B1.
 
-*A run.* The input card has the text `M1N0Q23R.` The simulator ran the program and punched one card with the three groups `MNN`, `Q33` and `3R.`, as the rule says. The run had $18$ transfers: $9$ calls of GROUP by EXPAND and $9$ calls of EXPAND by GROUP. The first call of EXPAND by GROUP came after the clearing of the output words, at time $72$, and the last transfer, which sent the period to GROUP, came at time $360$. The run took $372$ u. The table has the transfers for the first four characters, with the state of the two cells at the time of the entrance, after its first instruction STJ.
+*A run.* The input card has the text `M1N0Q23R.` The simulator ran the program and punched one card with the three groups `MNN`, `Q33` and `3R.`, as the rule says. The run had $18$ transfers: $9$ calls of GROUP by EXPAND and $9$ calls of EXPAND by GROUP. The first call of EXPAND by GROUP came after the clearing of the output words, at time $72$, and the last transfer, which sent the period to GROUP, came at time $360$. The run took $372$ u. The table has the six transfers that bring the first three characters M, N and N to GROUP, with the state of the two cells at the time of the entrance, after its first instruction STJ.
 
 | Transfer | Entrance | Time | rA (character) | ECONT jumps to | GCONT jumps to |
 |---|---|---|---|---|---|
@@ -169,7 +193,7 @@ The address $3017$ is EXPAND1, the first instruction of the expander, and $3029$
 
 *Claim 1, the subroutine NEXT.* Let the card text be $c_1 c_2 \cdots c_{80}$, with five characters in each word. Call the words $W_0, \ldots, W_{15}$. At each entrance to LOOP, rI6 $= j$ is the number of words of the card taken so far, and rX holds the characters of the word $W_{j-1}$ that were not read, shifted to the left, with blanks at the right. The claim is that each call returns the next nonblank character of the text that was not returned before. At the first call, rI6 $= 16$, so the lines at LOOP see rX $= 0$ and rI6 not less than $16$, and the card is read and rI6 becomes $0$. The load takes $W_0$, and the loop is entered again. If rX is not zero then some character in it is nonblank, and GET takes its first character with ENTA 0 and SLAX 1. If this character is blank, rA is $0$, JAZ goes back to LOOP, and the rest of rX is examined. Otherwise the character is returned, and rX holds the rest. If rX is zero then all of its characters are blank, and the next word is taken. Since the text has a nonblank period and the period is returned last, the loop ends. The characters come in the order of the text, and no character is returned twice.
 
-*Claim 2, the coroutine EXPAND.* The claim is that the characters passed to GROUP, in order, are the characters of the string that the rule gives for the text, up to the period. At each entrance to EXPAND1, the characters of the text before the point that NEXT has reached form a complete prefix of items, where an item is a digit with the following character, or one other character. The first character of the next item is returned by the call at EXPAND1. If its code is below $30$ or above $39$ it is not a digit, rI5 is set to $1$, and the character is sent once. If it is a digit, DECA 29 gives $n+1$, and LD5 loads the low two bytes of the word T in rI5, so rI5 $= n + 1$ with $n+1 \le 10$. The second call of NEXT gives the character to repeat, and SEND passes it to GROUP, and the loop DEC5 and J5P sends it $n + 1$ times in all. Then control goes to EXPAND1 for the next item. Between two sends, EXPAND keeps rI5, rI6 and rX, and the character in rA, but GROUP does not use rI5, rI6 and rX. The register rA, which the loop needs to send the same character again, is changed by GROUP only in the linkage, and GROUP does not change it: its instructions STA, CMPA and OUT leave rA as it is, and so GROUP gives rA back unchanged. This is the point where the specifications of the two coroutines mesh.
+*Claim 2, the coroutine EXPAND.* The claim is that the characters passed to GROUP, in order, are the characters of the string that the rule gives for the text, up to the period. At each entrance to EXPAND1, the characters of the text before the point that NEXT has reached form a complete prefix of items, where an item is a digit with the following character, or one other character. The first character of the next item is returned by the call at EXPAND1. If its code is below $30$ or above $39$ it is not a digit, rI5 is set to $1$, and the character is sent once. If it is a digit, DECA 29 gives $n+1$, and LD5 loads the low two bytes of the word T in rI5, so rI5 $= n + 1$ with $n+1 \le 10$. The second call of NEXT gives the character to repeat, and SEND passes it to GROUP, and the loop DEC5 and J5P sends it $n + 1$ times in all. Then control goes to EXPAND1 for the next item. Between two sends, EXPAND needs rI5, rI6, rX and the character in rA. GROUP does not use rI5, rI6 and rX. It reads rA but never changes it, since its instructions STA, CMPA, OUT and the linkage leave rA as it is. So the loop finds the same character in rA when it sends it again. This is the point where the specifications of the two coroutines mesh.
 
 *Claim 3, the coroutine GROUP.* The claim is that the $k$-th character that GROUP receives is stored in the byte $((k-1) \bmod 3) + 1$ of the word $\lfloor (k-1)/3 \rfloor$ of the output area, and that the card is punched when the period arrives. After the clearing loop, the output area is zero, which is blank. The three groups of lines store the characters of one word in the bytes $1$, $2$ and $3$, in turn, and after the third character they increase rI4 and go to the next word. After each store they compare with the period. When the character is the period, the control goes to FLUSH and the card is punched with the characters before it and the period, and the rest of the words are blank. The stop is HLT. The case in which $k$ is large is excluded by the condition that there are at most $48$ characters, which is the capacity of one card.
 
@@ -206,15 +230,32 @@ BX   JMP B1
 
 *Explanation.* The change keeps the values of the theorem on the cells, and it adds the two instructions that save and restore a register. The same idea is used for a subroutine in Section 1.4.1. It costs $2 + 2 = 4$ u for a round trip from A to B and back.
 
-*Example.* Let A put $5$ in rA and call B. Let B put $99$ in rA and call A. With the linkage of the theorem, when A continues, rA is $99$. With the linkage above, B's entrance stores the value $5$, and A's entrance loads it, so rA is $5$ again. The two programs were run. The program with the plain linkage had $99$ in the cell where A stored its register, and took $14$ u. The program with the saving linkage had $5$ and took $18$ u, which is $4$ u more.
+*Example.* Let A put $5$ in rA and call B. Let B put $99$ in rA and call A. With the linkage of the theorem, when A continues, rA is $99$. With the linkage above, B's entrance stores the value $5$, and A's entrance loads it, so rA is $5$ again. The test starts at A1, and the two lines that save and restore rA are left out for the plain linkage.
+
+```text
+A      STJ  BX
+       LDA  HOLDA
+AX     JMP  A1
+B      STJ  AX
+       STA  HOLDA
+BX     JMP  B1
+A1     ENTA 5
+       JMP  B
+       STA  RES        A stores its register
+       HLT
+B1     ENTA 99
+       JMP  A
+```
+
+The two programs were run. The program with the plain linkage had $99$ in RES and took $12$ u up to the HLT. The program with the saving linkage had $5$ in RES and took $16$ u, which is $4$ u more.
 
 *Proof.* By the theorem, the transfers resume the coroutines at the right places. Consider a call of B by A. The entrance of B runs STA HOLDA first, after STJ, so HOLDA gets rA as A had it. Nothing changes HOLDA before A is entered again, since only the two instructions that save and restore access it. When B calls A, the entrance of A runs LDA HOLDA, so rA is A's value. Between the two, B may change rA as it likes. The saving of B's register is not provided, and when B resumes, rA has the value that A had when it called. $\square$
 
-**Remark C1.1.4.2.5 (coroutines and passes, TAOCP Section 1.4.2).** A program of several passes, each of which reads the whole output of the pass before it, can be replaced by a chain of coroutines when each pass reads its input in the order in which it was written and never sends information back to a pass before it. The chain gives the same output. It has different costs from the passes: it saves the time and the space of the intermediate data, and it needs the programs of all the passes in memory together. A task in which the first item of output needs all of the input, or in which two stages talk in both directions, cannot be put in the form of passes.
+**Remark C1.1.4.2.5 (coroutines and passes, TAOCP Section 1.4.2).** A program of several passes, each of which reads the whole output of the pass before it, can be replaced by a chain of coroutines when each pass reads its input in the order in which it was written and never sends information back to a pass before it. The chain gives the same output. It has different costs from the passes: it saves the time and the space of the intermediate data, and it needs the programs of all the passes in memory together. The converse fails too. Two stages that send information in both directions cannot be put in the form of passes. A stage whose first item of output needs all of its input gains nothing from a chain, since it must store the whole stream.
 
 Node: 1.4.2-informal-multipass · Lean: not yet stated
 
-*Explanation.* The worked example is a case. It could be done in two passes: EXPAND writes the characters of the result to a medium, and GROUP reads them from it. The coroutine version has no medium, and the two ways differ in three points: the passes are easier to design one by one, a pass chain needs time and room for the intermediate data, and a chain of coroutines needs room for all the code at once.
+*Explanation.* The worked example is a case. It could be done in two passes: EXPAND writes the characters of the result to a medium, and GROUP reads them from it. The coroutine version has no medium, and the two ways compare in three points. Each pass can be designed by itself, and so can each coroutine, so the design is no harder. A pass chain needs time and room for the intermediate data. A chain of coroutines needs room for all the code at once.
 
 *Example.* A count for the worked program shows the time difference when the medium is the memory. In the worked program each character costs two calls ($1$ u each) and two entrances ($3$ u each), which is $8$ u. A two-pass version with an array of $e$ words stores each character with STA and an index update and reads it with LDA and an index update, which is $2 + 1 + 2 + 1 = 6$ u. The array is cheaper by $2$ u for each character. The gain of the coroutines is the space: the two-pass version needs $e$ words for the array. If the medium is a tape, each word costs the time of writing and reading on the tape, and this time is the dominant cost. The advantage of coroutines grows with the cost of the medium.
 
@@ -224,19 +265,19 @@ Node: 1.4.2-informal-multipass · Lean: not yet stated
 
 ### The exercises
 
-The table has the exercises of Section 1.4.2. The book marks no exercise of this section as recommended in the text that C1 reads. The kind is the class of spec 06.3 that C1 proposes.
+The table has the exercises of Section 1.4.2. The markers are those of the book: ▶ marks a recommended exercise. The kind is the class of spec 06.3 that the solution in X1 gives.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 1.4.2-1 | 10 | | informal | not yet stated | X1, 1.4.2-1 |
-| 1.4.2-2 | 20 | | K3 | not yet stated | X1, 1.4.2-2 |
+| 1.4.2-2 | 20 | ▶ | K3 | not yet stated | X1, 1.4.2-2 |
 | 1.4.2-3 | 20 | | K2 | not yet stated | X1, 1.4.2-3 |
-| 1.4.2-4 | 20 | | K6 | not yet stated | X1, 1.4.2-4 |
+| 1.4.2-4 | 20 | | informal | not yet stated | X1, 1.4.2-4 |
 | 1.4.2-5 | 15 | | K6 | not yet stated | X1, 1.4.2-5 |
-| 1.4.2-6 | 22 | | K6 | not yet stated | X1, 1.4.2-6 |
-| 1.4.2-7 | 30 | | K6 | not yet stated | X1, 1.4.2-7 |
+| 1.4.2-6 | 22 | ▶ | K6 | not yet stated | X1, 1.4.2-6 |
+| 1.4.2-7 | 30 | ▶ | K6 | not yet stated | X1, 1.4.2-7 |
 
-Exercise 1 asks why short examples of coroutines are hard to find. The answer is in the remark on passes: a coroutine pair earns its place only when the data flow is long enough to make a pass chain costly, and such a task is rarely short. Exercises 2 and 3 are about details of the book's own program. Their method is the same for any pair: follow the two resume cells through the first transfers, as in the tables above, and ask what each cell holds when a given instruction runs. Exercises 4 and 6 ask for the linkage on other machines and for three coroutines. The theorem and its proof carry over, with one resume cell for each coroutine. Exercise 5 is solved by the saving linkage above, and exercise 7 is a program in the style of the worked example.
+Exercise 1 asks why short examples of coroutines are hard to find. A pair earns its linkage only when each routine gives control away at several places and keeps its state in the place where it stopped. A routine that is entered at one place is a subroutine, and a short example rarely has the two sides. Exercises 2 and 3 are about details of the book's own program. Their method is the same for any pair: follow the two resume cells through the first transfers, as in the tables above, and ask what each cell holds when a given instruction runs. Exercises 4 and 6 ask for the linkage on other machines and for three coroutines. The theorem and its proof carry over, with one resume cell for each coroutine. Exercise 5 asks that each coroutine find its own rA again. The saving linkage above does this for A only, and the solution in X1 adds a second cell, so that each entrance saves the register of the routine that leaves and loads the register of the routine that resumes. Exercise 7 is a program in the style of the worked example.
 
 ### Lean
 

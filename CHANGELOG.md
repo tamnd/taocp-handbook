@@ -52,6 +52,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: audit of Sections 2.1 and 2.2.1: ▶ marks, own algorithms and MIX code for 2.1-4, 5 and 8, exact checks in place of claimed runs, and corrected figures.
 
 ### Fixed
+- C1 audit of Section 1.4.2: the remark on passes now says which forms fail to convert (two-way stages are not passes), the garbled claim on rA and the caption of the transfer table, the PING and PONG listing and the register-saving test are given with their measured times, the copied chess analogy is removed, the guide to Exercises 1 and 5 agrees with X1, and the markers and kinds of the exercise table follow the map and X1.
 - C1 audit of Section 1.4.1: the saved register is restored only if the scan leaves through 3H, the cell of ENT3 * holds its own location, MAXN also changes rJ, CI and EXIT, the halt after the argument is at 102, the listing and test of the two exits are given, the recursion example has its listing, and the markers and kinds of the exercise table follow the map and X1.
 - C2 audit of Section 2.3.3: the pseudocode of Algorithm A now moves its cursor with an exact test, four orders (not five), the directions of LEFT and RIGHT agree with the book, the redundant pair of the equivalence example, and the markers and kinds of the exercise table follow X1.
 
