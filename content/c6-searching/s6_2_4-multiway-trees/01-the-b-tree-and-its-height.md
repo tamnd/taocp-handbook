@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The B-tree and its height
 
@@ -143,3 +143,5 @@ The B-tree and the search are not stated in Lean yet.
 ### Notes and history
 
 The B-tree is due to R. Bayer and E. McCreight, who found it in 1970 (Acta Informatica 1, 1972), and M. Kaufman had the idea at about the same time. Authors differ in the meaning of the word order. In the convention of this chapter, the order is the largest number of children. Some authors call a tree of order $d$ a tree whose nodes have between $d$ and $2d$ keys, which has at most $2d+1$ children, so that the order $m=2d+1$ of this chapter is odd. The two-three tree of 6.2.3 is the B-tree of order $3$.
+
+Before the B-tree, W. I. Landauer proposed an $m$-ary tree in which a level must be nearly full before the next level gets a node (IEEE Trans. EC-12 (1963), 863 to 871). Such a tree is very shallow, but an insertion may have to move keys all over the tree, so it suits a file that is searched much more often than it changes. For a file on disk with few changes, the indexed-sequential organization uses a fixed tree of three levels: the cylinder, the track on the cylinder and the record on the track.
