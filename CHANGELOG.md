@@ -31,6 +31,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C2, Section 2.2.2: Sequential allocation (stacks, queues, circular queues, many stacks in one area, Algorithms G and R, the mean number of moves).
 - C2, Section 2.2.3: Linked allocation (the free-node pool, linked stack and queue, partial orders, Algorithm and Program T with the time 32m + 23n + 20).
 - C2, Section 2.2.4: Circular lists (the three operations, erase and join in constant time, list head, polynomial Algorithms A and M with hand runs and exact pass counts).
+- C2, Section 2.2.5: Doubly linked lists (delete and insert with the two-way condition, the sorted agenda of a simulation, the elevator rules and one full history).
 - P7 Machines, programs and their correctness: the outline of the twelve chapters and the volume file.
 - P7 Chapter 1 Machine words and number representations: positional notation, signed numbers and overflow, bytes and fields, with 31 exercises and their solutions.
 - P7 Chapter 2 A model machine and its instruction cycle: the state and the step, the small machine S8, time and space, with 32 exercises and their solutions.
