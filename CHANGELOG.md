@@ -12,6 +12,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P1 Chapter 6 (Recursion and structural induction): recursive definitions, lists and trees, recursive algorithms, with 30 exercises and their solutions.
 - X1: solutions of the exercises 1 to 24 of Section 2.2.6.
 - P1 Chapter 5 (Strong induction and well ordering): strong induction, well ordering and the division theorem, the gcd, Bezout and the proof of Algorithm 1.1E, with 30 exercises and their solutions.
+- X1: solutions of the exercises 1 to 4 of Section 2.3.4.6.
 - X1: recommended marks and exact checks in the solutions of Section 2.4.
 - X1: solutions of the exercises 1 to 19 of Section 1.3.3.
 - P2 Chapter 10 Fibonacci numbers: identities, divisibility and periodicity, the golden ratio and Zeckendorf's theorem, with 28 exercises and their solutions.
