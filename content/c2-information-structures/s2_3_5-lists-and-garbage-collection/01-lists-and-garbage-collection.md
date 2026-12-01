@@ -437,16 +437,16 @@ The table has the 12 exercises of Section 2.3.5. The folder of X1 has no file fo
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 2.3.5-1 | 21 | M | not set | not yet stated | not in X1 yet |
+| 2.3.5-1 | 21 | ▶ M | not set | not yet stated | not in X1 yet |
 | 2.3.5-2 | 20 | | not set | not yet stated | not in X1 yet |
 | 2.3.5-3 | 26 | M | not set | not yet stated | not in X1 yet |
 | 2.3.5-4 | 28 | | not set | not yet stated | not in X1 yet |
 | 2.3.5-5 | 25 | | not set | not yet stated | not in X1 yet |
 | 2.3.5-6 | 0 | | not set | not yet stated | not in X1 yet |
 | 2.3.5-7 | 24 | | not set | not yet stated | not in X1 yet |
-| 2.3.5-8 | 27 | | not set | not yet stated | not in X1 yet |
-| 2.3.5-9 | 28 | | not set | not yet stated | not in X1 yet |
-| 2.3.5-10 | 28 | | not set | not yet stated | not in X1 yet |
+| 2.3.5-8 | 27 | ▶ | not set | not yet stated | not in X1 yet |
+| 2.3.5-9 | 28 | ▶ | not set | not yet stated | not in X1 yet |
+| 2.3.5-10 | 28 | ▶ | not set | not yet stated | not in X1 yet |
 | 2.3.5-11 | 30 | M | not set | not yet stated | not in X1 yet |
 | 2.3.5-12 | 30 | | not set | not yet stated | not in X1 yet |
 

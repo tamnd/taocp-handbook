@@ -461,7 +461,7 @@ The table has the exercises of Section 1.3.2. The kind is the class of spec 06.3
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 1.3.2-1 | 00 | ▶ | K3 | not yet stated | not yet written |
+| 1.3.2-1 | 00 |  | K3 | not yet stated | not yet written |
 | 1.3.2-2 | 10 | ▶ | K3 | not yet stated | not yet written |
 | 1.3.2-3 | 23 | ▶ | informal | not yet stated | not yet written |
 | 1.3.2-4 | 25 | ▶ | informal | not yet stated | not yet written |

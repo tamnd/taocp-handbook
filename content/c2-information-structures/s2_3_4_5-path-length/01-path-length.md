@@ -153,16 +153,16 @@ The table has the 17 exercises of Section 2.3.4.5. The Kind column is the kind t
 |---|---|---|---|---|---|
 | 2.3.4.5-1 | 12 |  | K3 | not yet stated | X1, Exercise 2.3.4.5-1 |
 | 2.3.4.5-2 | 17 |  | K8 | not yet stated | X1, Exercise 2.3.4.5-2 |
-| 2.3.4.5-3 | 24 | M | K1 | not yet stated | X1, Exercise 2.3.4.5-3 |
-| 2.3.4.5-4 | 25 | M | K1 | not yet stated | X1, Exercise 2.3.4.5-4 |
+| 2.3.4.5-3 | 24 | ▶ M | K1 | not yet stated | X1, Exercise 2.3.4.5-3 |
+| 2.3.4.5-4 | 25 | ▶ M | K1 | not yet stated | X1, Exercise 2.3.4.5-4 |
 | 2.3.4.5-5 | 26 | HM | K1 | not yet stated | X1, Exercise 2.3.4.5-5 |
 | 2.3.4.5-6 | 16 |  | K3 | not yet stated | X1, Exercise 2.3.4.5-6 |
 | 2.3.4.5-7 | 21 | M | K3 | not yet stated | X1, Exercise 2.3.4.5-7 |
 | 2.3.4.5-8 | 23 | M | K1 | not yet stated | X1, Exercise 2.3.4.5-8 |
 | 2.3.4.5-9 | 21 | M | K1 | not yet stated | X1, Exercise 2.3.4.5-9 |
-| 2.3.4.5-10 | 26 | M | K5 | not yet stated | X1, Exercise 2.3.4.5-10 |
+| 2.3.4.5-10 | 26 | ▶ M | K5 | not yet stated | X1, Exercise 2.3.4.5-10 |
 | 2.3.4.5-11 | 16 |  | K2 | not yet stated | X1, Exercise 2.3.4.5-11 |
-| 2.3.4.5-12 | 20 | M | K1 | not yet stated | X1, Exercise 2.3.4.5-12 |
+| 2.3.4.5-12 | 20 | ▶ M | K1 | not yet stated | X1, Exercise 2.3.4.5-12 |
 | 2.3.4.5-13 | 22 |  | K5 | not yet stated | X1, Exercise 2.3.4.5-13 |
 | 2.3.4.5-14 | 25 |  | K1 | not yet stated | X1, Exercise 2.3.4.5-14 |
 | 2.3.4.5-15 | 25 | M | K1 | not yet stated | X1, Exercise 2.3.4.5-15 |

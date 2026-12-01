@@ -477,27 +477,27 @@ The table has the exercises of Section 1.3.1. The kind is the class of spec 06.3
 | 1.3.1-3 | 02 |  | K3 | not yet stated | not yet written |
 | 1.3.1-4 | 00 |  | K3 | not yet stated | not yet written |
 | 1.3.1-5 | 10 |  | K3 | not yet stated | not yet written |
-| 1.3.1-6 | 10 |  | K3 | not yet stated | not yet written |
+| 1.3.1-6 | 10 | ▶ | K3 | not yet stated | not yet written |
 | 1.3.1-7 | 15 | M | K1 | not yet stated | not yet written |
 | 1.3.1-8 | 15 |  | K3 | not yet stated | not yet written |
-| 1.3.1-9 | 15 |  | K3 | not yet stated | not yet written |
+| 1.3.1-9 | 15 | ▶ | K3 | not yet stated | not yet written |
 | 1.3.1-10 | 15 |  | K3 | not yet stated | not yet written |
-| 1.3.1-11 | 15 |  | K3 | not yet stated | not yet written |
+| 1.3.1-11 | 15 | ▶ | K3 | not yet stated | not yet written |
 | 1.3.1-12 | 10 |  | K3 | not yet stated | not yet written |
-| 1.3.1-13 | 10 |  | K3 | not yet stated | not yet written |
+| 1.3.1-13 | 10 | ▶ | K3 | not yet stated | not yet written |
 | 1.3.1-14 | 20 |  | informal | not yet stated | not yet written |
 | 1.3.1-15 | 10 |  | K3 | not yet stated | not yet written |
 | 1.3.1-16 | 20 |  | informal | not yet stated | not yet written |
 | 1.3.1-17 | 26 |  | informal | not yet stated | not yet written |
-| 1.3.1-18 | 22 |  | informal | not yet stated | not yet written |
-| 1.3.1-19 | 14 |  | K3 | not yet stated | not yet written |
+| 1.3.1-18 | 22 | ▶ | informal | not yet stated | not yet written |
+| 1.3.1-19 | 14 | ▶ | K3 | not yet stated | not yet written |
 | 1.3.1-20 | 20 |  | informal | not yet stated | not yet written |
-| 1.3.1-21 | 24 |  | informal | not yet stated | not yet written |
-| 1.3.1-22 | 28 |  | informal | not yet stated | not yet written |
+| 1.3.1-21 | 24 | ▶ | informal | not yet stated | not yet written |
+| 1.3.1-22 | 28 | ▶ | informal | not yet stated | not yet written |
 | 1.3.1-23 | 27 |  | informal | not yet stated | not yet written |
 | 1.3.1-24 | 21 |  | informal | not yet stated | not yet written |
-| 1.3.1-25 | 30 |  | informal | not yet stated | not yet written |
-| 1.3.1-26 | 32 |  | informal | not yet stated | not yet written |
+| 1.3.1-25 | 30 | ▶ | informal | not yet stated | not yet written |
+| 1.3.1-26 | 32 | ▶ | informal | not yet stated | not yet written |
 
 The exercises fall into groups. Exercises 1 to 4 test the word, the byte and the field notation, and they need no more than the definitions above. Exercises 5 to 8 apply the rules of one instruction to small values, among them the rule of the sign and the division. Exercises 9 to 11 ask which instructions can change the overflow toggle, the comparison indicator and an index register, and the answer is read from the definitions in this chapter. Exercises 12 to 14 ask about the effect of single instructions and about all the ways to build an instruction for an operation. Exercise 15 is on the sizes of the blocks of the devices. Exercises 16 to 21 are short programs for MIX, some with the aim of the shortest program and some with the aim of the fastest one, and exercises 18 and 19 are about the meaning and the time of a given program. Exercises 22 to 24 are longer programs and a question on the contents of the registers. Exercise 25 is a design problem on a larger machine, and exercise 26 is a card loader. The best order is to do the exercises of each group in order, and to do a few programs of the group 16 to 21 with a trace table, as in the program above, before going on to Section 1.3.2.
 

@@ -464,7 +464,7 @@ The table has the exercises of Section 1.2.11.3. The kind is the class of spec 0
 | 1.2.11.3-17 | 29 | HM | K3 | not yet stated | X1, 1.2.11.3-17 |
 | 1.2.11.3-18 | 25 | M | K3 | not yet stated | X1, 1.2.11.3-18 |
 | 1.2.11.3-19 | 30 | HM | K1 | not yet stated | X1, 1.2.11.3-19 |
-| 1.2.11.3-20 | 30 | HM | K1 | not yet stated | X1, 1.2.11.3-20 |
+| 1.2.11.3-20 | 30 | ▶ HM | K1 | not yet stated | X1, 1.2.11.3-20 |
 
 Notes on the exercises. Each note uses the results proved above.
 

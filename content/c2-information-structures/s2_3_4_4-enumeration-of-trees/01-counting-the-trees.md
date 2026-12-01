@@ -251,36 +251,36 @@ The table has the 33 exercises of Section 2.3.4.4. The Kind column is the kind t
 | 2.3.4.4-1 | 20 | M | K1 | not yet stated | X1, Exercise 2.3.4.4-1 |
 | 2.3.4.4-2 | 24 | HM | K1 | not yet stated | X1, Exercise 2.3.4.4-2 |
 | 2.3.4.4-3 | 40 | M | K8 | not yet stated | X1, Exercise 2.3.4.4-3 |
-| 2.3.4.4-4 | 39 | HM | K4 | not yet stated | X1, Exercise 2.3.4.4-4 |
-| 2.3.4.4-5 | 25 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-5 |
+| 2.3.4.4-4 | 39 | ▶ HM | K4 | not yet stated | X1, Exercise 2.3.4.4-4 |
+| 2.3.4.4-5 | 25 | ▶ M | K3 | not yet stated | X1, Exercise 2.3.4.4-5 |
 | 2.3.4.4-6 | 25 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-6 |
 | 2.3.4.4-7 | 40 | HM | K4 | not yet stated | X1, Exercise 2.3.4.4-7 |
 | 2.3.4.4-8 | 20 |  | K8 | not yet stated | X1, Exercise 2.3.4.4-8 |
 | 2.3.4.4-9 | 20 | M | K1 | not yet stated | X1, Exercise 2.3.4.4-9 |
-| 2.3.4.4-10 | 22 | M | K1 | not yet stated | X1, Exercise 2.3.4.4-10 |
-| 2.3.4.4-11 | 28 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-11 |
+| 2.3.4.4-10 | 22 | ▶ M | K1 | not yet stated | X1, Exercise 2.3.4.4-10 |
+| 2.3.4.4-11 | 28 | ▶ M | K3 | not yet stated | X1, Exercise 2.3.4.4-11 |
 | 2.3.4.4-12 | 20 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-12 |
 | 2.3.4.4-13 | 15 |  | K8 | not yet stated | X1, Exercise 2.3.4.4-13 |
 | 2.3.4.4-14 | 10 |  | K2 | not yet stated | X1, Exercise 2.3.4.4-14 |
 | 2.3.4.4-15 | 21 |  | informal | not yet stated | X1, Exercise 2.3.4.4-15 |
 | 2.3.4.4-16 | 25 |  | K5 | not yet stated | X1, Exercise 2.3.4.4-16 |
-| 2.3.4.4-17 | 26 | M | K1 | not yet stated | X1, Exercise 2.3.4.4-17 |
+| 2.3.4.4-17 | 26 | ▶ M | K1 | not yet stated | X1, Exercise 2.3.4.4-17 |
 | 2.3.4.4-18 | 24 |  | K1 | not yet stated | X1, Exercise 2.3.4.4-18 |
 | 2.3.4.4-19 | 24 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-19 |
 | 2.3.4.4-20 | 24 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-20 |
-| 2.3.4.4-21 | 21 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-21 |
+| 2.3.4.4-21 | 21 | ▶ M | K3 | not yet stated | X1, Exercise 2.3.4.4-21 |
 | 2.3.4.4-22 | 20 | M | K1 | not yet stated | X1, Exercise 2.3.4.4-22 |
 | 2.3.4.4-23 | 21 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-23 |
 | 2.3.4.4-24 | 16 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-24 |
 | 2.3.4.4-25 | 20 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-25 |
 | 2.3.4.4-26 | 20 |  | K8 | not yet stated | X1, Exercise 2.3.4.4-26 |
-| 2.3.4.4-27 | 28 | M | K1 | not yet stated | X1, Exercise 2.3.4.4-27 |
+| 2.3.4.4-27 | 28 | ▶ M | K1 | not yet stated | X1, Exercise 2.3.4.4-27 |
 | 2.3.4.4-28 | 22 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-28 |
 | 2.3.4.4-29 | 26 | HM | K1 | not yet stated | X1, Exercise 2.3.4.4-29 |
 | 2.3.4.4-30 | 23 | M | K1 | not yet stated | X1, Exercise 2.3.4.4-30 |
 | 2.3.4.4-31 | 24 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-31 |
 | 2.3.4.4-32 | 37 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-32 |
-| 2.3.4.4-33 | 28 | M | K3 | not yet stated | X1, Exercise 2.3.4.4-33 |
+| 2.3.4.4-33 | 28 | ▶ M | K3 | not yet stated | X1, Exercise 2.3.4.4-33 |
 
 Exercises 1 to 4 are on the series of the oriented trees: a nicer form of $A(z)$, the formula of Otter for the numbers, a program for $n \le 100$, and the asymptotic value. Exercises 5 to 7 count other families of trees by the same method. Exercises 8 to 10 are on the centroids, and 11 generalizes Theorem R to trees with $t$ children. Exercises 12 to 16 are on the code: 12 is the count by determinants, 13 and 14 are the hand run of Algorithm U and the question about the last entry, and 16 is the fast algorithm. Exercises 17 to 25 count the labeled trees of various kinds, and 26 to 33 use the colored form of Raney.
 

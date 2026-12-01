@@ -431,12 +431,12 @@ The table has the exercises of Section 1.2.11.2. The kind is the class of spec 0
 | 1.2.11.2-1 | 18 | M | K1 | not yet stated | X1, 1.2.11.2-1 |
 | 1.2.11.2-2 | 20 | HM | K1 | not yet stated | X1, 1.2.11.2-2 |
 | 1.2.11.2-3 | 20 | HM | K1 | not yet stated | X1, 1.2.11.2-3 |
-| 1.2.11.2-4 | 20 | HM | K3 | not yet stated | X1, 1.2.11.2-4 |
+| 1.2.11.2-4 | 20 | ▶ HM | K3 | not yet stated | X1, 1.2.11.2-4 |
 | 1.2.11.2-5 | 30 | HM | K1 | not yet stated | X1, 1.2.11.2-5 |
-| 1.2.11.2-6 | 30 | HM | K1 | not yet stated | X1, 1.2.11.2-6 |
-| 1.2.11.2-7 | 32 | HM | K4 | not yet stated | X1, 1.2.11.2-7 |
+| 1.2.11.2-6 | 30 | ▶ HM | K1 | not yet stated | X1, 1.2.11.2-6 |
+| 1.2.11.2-7 | 32 | ▶ HM | K4 | not yet stated | X1, 1.2.11.2-7 |
 | 1.2.11.2-8 | 23 | M | K4 | not yet stated | X1, 1.2.11.2-8 |
-| 1.2.11.2-9 | 25 | M | K4 | not yet stated | X1, 1.2.11.2-9 |
+| 1.2.11.2-9 | 25 | ▶ M | K4 | not yet stated | X1, 1.2.11.2-9 |
 
 Notes on the exercises. Each note uses only results proved above.
 

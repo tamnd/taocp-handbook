@@ -126,10 +126,10 @@ The table has the 4 exercises of Section 2.3.4.6. The Kind column is the kind th
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 2.3.4.6-1 | 21 |  | K3 | not yet stated | X1, Exercise 2.3.4.6-1 |
-| 2.3.4.6-2 | 26 | M | K1 | not yet stated | X1, Exercise 2.3.4.6-2 |
-| 2.3.4.6-3 | 30 | M | K3 | not yet stated | X1, Exercise 2.3.4.6-3 |
-| 2.3.4.6-4 | 38 | M | K1 | not yet stated | X1, Exercise 2.3.4.6-4 |
+| 2.3.4.6-1 | 21 | ▶ | K3 | not yet stated | X1, Exercise 2.3.4.6-1 |
+| 2.3.4.6-2 | 26 | ▶ M | K1 | not yet stated | X1, Exercise 2.3.4.6-2 |
+| 2.3.4.6-3 | 30 | ▶ M | K3 | not yet stated | X1, Exercise 2.3.4.6-3 |
+| 2.3.4.6-4 | 38 | ▶ M | K1 | not yet stated | X1, Exercise 2.3.4.6-4 |
 
 Exercise 1 is Algorithm T above. Exercise 2 extends the map to sets of diagonals that are not full, which turns the count of Kirkman into a count of trees, and then proves it. Exercise 3 asks for the trees that match the non-crossing partitions. Exercise 4 is the frieze result of Conway and Coxeter.
 

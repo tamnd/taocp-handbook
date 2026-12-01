@@ -374,7 +374,7 @@ The table has the exercises 31 to 68 of Section 1.2.6. The exercises 1 to 30 are
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 1.2.6-31 | 20 | M | K3 | not yet stated | X1, 1.2.6-31 |
+| 1.2.6-31 | 20 | ▶ M | K3 | not yet stated | X1, 1.2.6-31 |
 | 1.2.6-32 | 20 | M | K1 | not yet stated | X1, 1.2.6-32 |
 | 1.2.6-33 | 20 | M | K1 | not yet stated | X1, 1.2.6-33 |
 | 1.2.6-34 | 23 | M | K1 | not yet stated | X1, 1.2.6-34 |
@@ -389,9 +389,9 @@ The table has the exercises 31 to 68 of Section 1.2.6. The exercises 1 to 30 are
 | 1.2.6-43 | 20 | HM | K1 | not yet stated | X1, 1.2.6-43 |
 | 1.2.6-44 | 20 | HM | K1 | not yet stated | X1, 1.2.6-44 |
 | 1.2.6-45 | 21 | HM | K2 | not yet stated | X1, 1.2.6-45 |
-| 1.2.6-46 | 21 | M | K2 | not yet stated | X1, 1.2.6-46 |
+| 1.2.6-46 | 21 | ▶ M | K2 | not yet stated | X1, 1.2.6-46 |
 | 1.2.6-47 | 21 | M | K1 | not yet stated | X1, 1.2.6-47 |
-| 1.2.6-48 | 25 | M | K1 | not yet stated | X1, 1.2.6-48 |
+| 1.2.6-48 | 25 | ▶ M | K1 | not yet stated | X1, 1.2.6-48 |
 | 1.2.6-49 | 20 | M | K2 | not yet stated | X1, 1.2.6-49 |
 | 1.2.6-50 | 20 | M | K1 | not yet stated | X1, 1.2.6-50 |
 | 1.2.6-51 | 21 | M | K1 | not yet stated | X1, 1.2.6-51 |
@@ -400,17 +400,17 @@ The table has the exercises 31 to 68 of Section 1.2.6. The exercises 1 to 30 are
 | 1.2.6-54 | 21 | M | K2 | not yet stated | X1, 1.2.6-54 |
 | 1.2.6-55 | 21 | M | K2 | not yet stated | X1, 1.2.6-55 |
 | 1.2.6-56 | 20 | | K3 | not yet stated | X1, 1.2.6-56 |
-| 1.2.6-57 | 22 | M | K1 | not yet stated | X1, 1.2.6-57 |
+| 1.2.6-57 | 22 | ▶ M | K1 | not yet stated | X1, 1.2.6-57 |
 | 1.2.6-58 | 23 | M | K1 | not yet stated | X1, 1.2.6-58 |
 | 1.2.6-59 | 25 | M | K1 | not yet stated | X1, 1.2.6-59 |
-| 1.2.6-60 | 23 | M | K2 | not yet stated | X1, 1.2.6-60 |
+| 1.2.6-60 | 23 | ▶ M | K2 | not yet stated | X1, 1.2.6-60 |
 | 1.2.6-61 | 25 | M | K2 | not yet stated | X1, 1.2.6-61 |
-| 1.2.6-62 | 23 | M | K1 | not yet stated | X1, 1.2.6-62 |
+| 1.2.6-62 | 23 | ▶ M | K1 | not yet stated | X1, 1.2.6-62 |
 | 1.2.6-63 | 30 | M | K1 | not yet stated | X1, 1.2.6-63 |
-| 1.2.6-64 | 20 | M | K1 | not yet stated | X1, 1.2.6-64 |
+| 1.2.6-64 | 20 | ▶ M | K1 | not yet stated | X1, 1.2.6-64 |
 | 1.2.6-65 | 35 | HM | K1 | not yet stated | X1, 1.2.6-65 |
 | 1.2.6-66 | 30 | HM | K1 | not yet stated | X1, 1.2.6-66 |
-| 1.2.6-67 | 20 | M | K1 | not yet stated | X1, 1.2.6-67 |
+| 1.2.6-67 | 20 | ▶ M | K1 | not yet stated | X1, 1.2.6-67 |
 | 1.2.6-68 | 25 | M | K1 | not yet stated | X1, 1.2.6-68 |
 
 The order to do them: start with 1.2.6-36, 37 and 39, which are the sums of a row of each triangle. Exercise 1.2.6-31 is a triple sum of binomial coefficients, and 1.2.6-32 and 33 carry the binomial theorem to the rising and the falling powers. Exercise 1.2.6-34 does the same for Abel's formula, and 1.2.6-35 proves the addition formulas (46) from the definitions. Exercises 1.2.6-38 and 1.2.6-47 to 52 are extensions of the binomial theorem and of the sums of this file. The group 1.2.6-40 to 45 defines the beta function and uses it to give the binomial coefficient a real lower index. Exercise 1.2.6-46 is the large-argument estimate by Stirling's formula, 1.2.6-67 is an upper bound of $\binom{n}{k}$, and 1.2.6-68 is de Moivre's mean absolute deviation of the binomial distribution. Exercise 1.2.6-53 is a sum proved by induction, 1.2.6-54 inverts Pascal's triangle as a matrix and 1.2.6-55 inverts the two Stirling triangles. Exercise 1.2.6-61 is a sum of Stirling numbers in the spirit of (55), 1.2.6-62 and 63 are sums of products of binomial coefficients, 1.2.6-64 is the proof that $\left\{{n \atop m}\right\}$ counts partitions, 1.2.6-56 is the combinatorial number system, 1.2.6-57 the original generalization of the factorial by Stirling and 1.2.6-58 the $q$-nomial theorem of eq. (40). Exercise 1.2.6-59 is about the sequences with a binomial recurrence, 1.2.6-60 counts the combinations with repetition, and 1.2.6-65 is the proof of (59) and (60) that is left open in this chapter. Exercise 1.2.6-66 is an inequality on real numbers. Do 1.2.6-65 last.

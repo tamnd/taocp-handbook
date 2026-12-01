@@ -350,14 +350,14 @@ The table lists the 37 exercises of Section 3.2.2.
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 3.2.2-1 | 12 | ▶ | informal | not yet stated | X2, Exercise 3.2.2-1 |
-| 3.2.2-2 | 20 | M | K1 | not yet stated | X2, Exercise 3.2.2-2 |
+| 3.2.2-2 | 20 | ▶ M | K1 | not yet stated | X2, Exercise 3.2.2-2 |
 | 3.2.2-3 | 23 |  | K3 | not yet stated | X2, Exercise 3.2.2-3 |
 | 3.2.2-4 | 00 |  | informal | not yet stated | X2, Exercise 3.2.2-4 |
 | 3.2.2-5 | 20 | ▶ | informal | not yet stated | X2, Exercise 3.2.2-5 |
 | 3.2.2-6 | 10 |  | informal | not yet stated | X2, Exercise 3.2.2-6 |
 | 3.2.2-7 | 20 |  | K1 | not yet stated | X2, Exercise 3.2.2-7 |
 | 3.2.2-8 | 39 | M | K1 | not yet stated | X2, Exercise 3.2.2-8 |
-| 3.2.2-9 | 24 | M | K1 | not yet stated | X2, Exercise 3.2.2-9 |
+| 3.2.2-9 | 24 | ▶ M | K1 | not yet stated | X2, Exercise 3.2.2-9 |
 | 3.2.2-10 | 29 | M | K1 | not yet stated | X2, Exercise 3.2.2-10 |
 | 3.2.2-11 | 36 | M | K1 | not yet stated | X2, Exercise 3.2.2-11 |
 | 3.2.2-12 | 28 | ▶ M | K3 | not yet stated | X2, Exercise 3.2.2-12 |
@@ -371,7 +371,7 @@ The table lists the 37 exercises of Section 3.2.2.
 | 3.2.2-20 | 40 | M | K8 | not yet stated | X2, Exercise 3.2.2-20 |
 | 3.2.2-21 | 35 | M | K1 | not yet stated | X2, Exercise 3.2.2-21 |
 | 3.2.2-22 | 24 | ▶ M | K1 | not yet stated | X2, Exercise 3.2.2-22 |
-| 3.2.2-23 | 20 |  | informal | not yet stated | X2, Exercise 3.2.2-23 |
+| 3.2.2-23 | 20 | ▶ | informal | not yet stated | X2, Exercise 3.2.2-23 |
 | 3.2.2-24 | 20 | M | K1 | not yet stated | X2, Exercise 3.2.2-24 |
 | 3.2.2-25 | 26 |  | informal | not yet stated | X2, Exercise 3.2.2-25 |
 | 3.2.2-26 | 48 | M | K9 | not yet stated | X2, Exercise 3.2.2-26 |
