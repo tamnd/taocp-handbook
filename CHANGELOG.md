@@ -5,12 +5,14 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
 - X2: solutions of the exercises 1 to 19 of Section 4.4.
 - X2: solutions of the exercises 1 to 22 of Section 4.3.1.
 
 ## v0.0.11 - 2026-12-01
 
 ### Added
+- C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
 - C4 chapter 4.6.1 (Division of polynomials): division, pseudo-division, content, Euclid and subresultant gcd, resultant, Sturm, with hand runs and verified examples.
 
 - X2: solutions of the exercises 1 to 18 of Section 4.6.4.
@@ -31,12 +33,14 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: audit of Section 3.4.2: proofs in place of computer checks for 8(d), the group order in 13, the doubling lemma of 14 and all three parts of 18, the task of 19 restated (products of fewer than n factors, any subset in (c)), the tasks of 8(b), 8(c) and 13, a wrong cancellation note in 6 and a false n=2 claim in 18, copied examples and procedures in 7, 8, 12, 14 and 15 replaced, two ratings, two ▶ marks, the rating order of the introduction, hints that gave the answer in 8 and 16, and seeded runs with exact figures in 1 to 4, 8, 11, 14, 16 and 19.
 
 ### Added
+- C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
 
 - X2: solutions of the exercises 1 to 19 of Section 4.3.3.
 
 ## v0.0.10 - 2026-12-01
 
 ### Added
+- C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
 
 - C3: Section 3.3.4 (the spectral test: lattice of t-tuples, dual vectors, finite search, dual reduction, figure of merit, discrepancy bound; every value recomputed exactly)
 - C3: Section 3.3.3 (theoretical tests: descents over a period, generalized Dedekind sums, reciprocity, the serial correlation and the bounds from partial quotients; every value recomputed exactly)
@@ -109,6 +113,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.9 - 2026-12-01
 
 ### Added
+- C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
 
 - X2: solutions of the exercises 1 to 11 of Section 3.3.4.
 - P4: Chapter 4, Generating functions and recurrences in probability, with 37 exercises and their solutions.
@@ -176,6 +181,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.8 - 2026-12-01
 
 ### Added
+- C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
 - P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - Chapter C2 Section 2.3.4.2, Oriented trees
@@ -285,6 +291,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.7 - 2026-12-01
 
 ### Added
+- C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
 - P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
@@ -358,6 +365,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.4 - 2026-12-01
 
 ### Added
+- C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
 - P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
@@ -380,6 +388,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.3 - 2026-12-01
 
 ### Added
+- C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
 - P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
@@ -428,6 +437,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.2 - 2026-12-01
 
 ### Added
+- C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
 - P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
@@ -449,6 +459,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.1 - 2026-11-30
 
 ### Added
+- C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
 - P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
