@@ -19,6 +19,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Changed
 - P0, C1: 441 statement heads numbered with `thb number` (28 old numbers in C1 Section 1.2.11.1 shifted down by one, C1.1.2.11.1.2 to .29), and 24 literal citations of the changed numbers updated.
 - P7: audit of Chapters 11 and 12: the time of the toy machine is its field and not the step count, the field types of `TAOCP.MIX.Instr`, the timing of code 5 in `Instr.time`, and the use of `Triple.exists` in the example with a ghost variable.
+- X1: audit of Section 2.5, exercises 1 to 20 and the intro: the order and the description of the intro, the claims about one block and one request in Exercise 7, the size-sorted list in Exercise 9, the remark on fragments in Exercise 19, and checks stated with exact figures.
 - P7: audit of Chapters 9 and 10: the laws of wp that use determinism under the existential definition, the four healthiness conditions named, and false claims about the Lean of Chapter 11 in four Lean sections.
 - X1: audit of the solutions of Sections 2.3.4.3 and 2.4 (tile convention and fuller partial proof in 2.3.4.3-5, rule (c) check path in 2.4-4, own algorithms in 2.4-5 and 2.4-14, random-test claims replaced by hand traces).
 - P7: audit of Chapters 7 and 8: read and write counts of the list operations, the count of allocations in the lazy pool, the domain of a heap without Λ, false claims about the Lean of Chapter 11, the divergence remark on the compiled loop, and the times of solution 8.4-10.
