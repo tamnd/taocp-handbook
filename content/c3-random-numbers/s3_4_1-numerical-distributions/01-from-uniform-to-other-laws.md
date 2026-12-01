@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## From uniform numbers to other laws
 
@@ -27,55 +27,55 @@ Section 3.4.1 of TAOCP assumes a source of independent uniform numbers on $[0,1)
 
 **Replace a function by a test.** A comparison $U\le e^{-h}$ needs an exponential. The parity of the length of a decreasing chain of uniform numbers is $e^{-h}$ in probability, and it uses only comparisons. The exponential law itself can be made from comparisons and a short table of constants.
 
-**Every method has a price.** The price is the mean number of uniform numbers per output, with the number of logarithms, square roots and table lookups. Section "Costs and comparisons" below gives these numbers for the algorithms of the chapter. Each was computed exactly and confirmed by a simulation of $300\,000$ outputs or more with a seeded generator, and each simulated law was compared with the exact law by a chi-square test whose $p$-value is in the text.
+**Every method has a price.** The price is the mean number of uniform numbers per output, with the number of logarithms, square roots and table lookups. Section "Costs and comparisons" below gives these numbers for the algorithms of the chapter. Each was computed exactly and confirmed by a simulation in Python with a fresh Mersenne Twister `random.Random(341)` for each run, of $300\,000$ outputs unless the text says otherwise. Each simulated law was compared with the exact law by a chi-square test: a continuous law in $k$ cells of equal probability (the cell of $x$ is $\lfloor kF(x)\rfloor$), a discrete law in the classes named in the text, the last class holding the tail. The $p$-value is in the text.
 
 ### Definitions, results and proofs
 
-**Theorem C3.3.4.1.1 (the inverse of the distribution function, TAOCP 3.4.1-thm-inverse).** Let $F$ be a distribution function, that is, non-decreasing, right continuous, with limits $0$ and $1$. For $0<u<1$ put $F^{-1}(u)=\inf\{x:F(x)\ge u\}$. If $U$ is uniform on $(0,1)$, then $X=F^{-1}(U)$ satisfies $\Pr(X\le x)=F(x)$ for every $x$.
+**Theorem C3.3.4.1.1 (the inverse of the distribution function, TAOCP Section 3.4.1).** Let $F$ be a distribution function, that is, non-decreasing, right continuous, with limits $0$ and $1$. For $0<u<1$ put $F^{-1}(u)=\inf\{x:F(x)\ge u\}$. If $U$ is uniform on $(0,1)$, then $X=F^{-1}(U)$ satisfies $\Pr(X\le x)=F(x)$ for every $x$.
 
 Node: 3.4.1-thm-inverse · Lean: not yet stated
 
 *Explanation.* The theorem covers continuous laws and finite laws in one statement. For a finite law with values $x_1<\cdots<x_k$ and probabilities $p_1,\ldots,p_k$ it says: return $x_j$ for the first $j$ with $U<p_1+\cdots+p_j$, which is the search in a table of partial sums. Several later methods rest on it, and the exercises 3.4.1-1 and 3.4.1-14 use the same change of variables.
 
-*Example.* The exponential law with mean $\mu$ has $F(x)=1-e^{-x/\mu}$ and $F^{-1}(u)=-\mu\ln(1-u)$. For $\mu=1$ and $U=0.37$ the output is $-\ln0.63=0.4620$. For the finite law with values $10,20,30$ and probabilities $0.2,0.5,0.3$ the partial sums are $0.2,0.7,1.0$, and $U=0.64$ gives the value $20$ since $0.2\le0.64<0.7$. A run of $300\,000$ values of $-\ln(1-U)$ against $F(x)=1-e^{-x}$ in $40$ cells gave a chi-square value of $46.1$ on $39$ degrees of freedom, $p=0.203$.
+*Example.* The exponential law with mean $\mu$ has $F(x)=1-e^{-x/\mu}$ and $F^{-1}(u)=-\mu\ln(1-u)$. For $\mu=1$ and $U=0.37$ the output is $-\ln0.63=0.4620$. For the finite law with values $10,20,30$ and probabilities $0.2,0.5,0.3$ the partial sums are $0.2,0.7,1.0$, and $U=0.64$ gives the value $20$ since $0.2\le0.64<0.7$. A run of $300\,000$ values of $-\ln(1-U)$ against $F(x)=1-e^{-x}$ in $40$ cells gave a chi-square value of $49.0$ on $39$ degrees of freedom, $p=0.132$.
 
 *Proof.* The claim is that for $0<u<1$ and every real $x$, $F^{-1}(u)\le x$ if and only if $u\le F(x)$. If $u\le F(x)$, then $x$ belongs to the set whose infimum is $F^{-1}(u)$, so $F^{-1}(u)\le x$. Conversely suppose $F^{-1}(u)\le x$. The set $\{y:F(y)\ge u\}$ is an interval that is not empty and bounded below (the limits of $F$ are $0$ and $1$ and $u\in(0,1)$). By right continuity the infimum $z=F^{-1}(u)$ belongs to the set: $F(z)=\lim_{y\downarrow z}F(y)\ge u$. Since $F$ is non-decreasing and $z\le x$, $F(x)\ge F(z)\ge u$. Hence $\Pr(X\le x)=\Pr(U\le F(x))=F(x)$. $\blacksquare$
 
-**Theorem C3.3.4.1.2 (the rejection method, TAOCP 3.4.1-thm-rejection).** Let $f$ and $g$ be densities on the same set and let $c\ge1$ with $f(y)\le c\,g(y)$ for all $y$. Repeat: draw $Y$ with density $g$ and $U$ uniform on $(0,1)$ independent of $Y$, and stop at the first round with $c\,g(Y)\,U\le f(Y)$. The value $X=Y$ of the last round has the density $f$, and the number of rounds is geometric with mean $c$.
+**Theorem C3.3.4.1.2 (the rejection method, TAOCP eq. 3.4.1-(17)).** Let $f$ and $g$ be densities on the same set and let $c\ge1$ with $f(y)\le c\,g(y)$ for all $y$. Repeat: draw $Y$ with density $g$ and $U$ uniform on $(0,1)$ independent of $Y$, and stop at the first round with $c\,g(Y)\,U\le f(Y)$. The value $X=Y$ of the last round has the density $f$, and the number of rounds is geometric with mean $c$.
 
 Node: 3.4.1-thm-rejection · Lean: not yet stated
 
 *Explanation.* The density $g$ is the proposal, and it must be easy to sample. The constant $c$ is the price: the method needs $c$ rounds on the average, and it needs $f/(cg)$, not the normalized values of $f$ (a constant factor in $f$ goes into $c$).
 
-*Example.* Let $f(x)=\sqrt{2/\pi}\,e^{-x^2/2}$ for $x>0$ (the half-normal law) and $g(x)=e^{-x}$. Then $f/g=\sqrt{2/\pi}\,e^{x-x^2/2}$ has its maximum at $x=1$, so $c=\sqrt{2e/\pi}=1.3155$ (checked), and $f(y)/(c\,g(y))=e^{-(y-1)^2/2}$. The test is $U\le e^{-(Y-1)^2/2}$. A run of $300\,000$ outputs used $1.3162$ rounds per output, against $c=1.3155$, and its chi-square value against the half-normal law in $20$ cells was $14.4$ on $19$ degrees of freedom, $p=0.762$.
+*Example.* Let $f(x)=\sqrt{2/\pi}\,e^{-x^2/2}$ for $x>0$ (the half-normal law) and $g(x)=e^{-x}$. Then $f/g=\sqrt{2/\pi}\,e^{x-x^2/2}$ has its maximum at $x=1$, so $c=\sqrt{2e/\pi}=1.3155$ (checked), and $f(y)/(c\,g(y))=e^{-(y-1)^2/2}$. The test is $U\le e^{-(Y-1)^2/2}$. A run of $300\,000$ outputs used $1.3124$ rounds per output, against $c=1.3155$, and its chi-square value against the half-normal law in $20$ cells was $22.2$ on $19$ degrees of freedom, $p=0.274$.
 
 *Proof.* In one round, for a set $B$, $\Pr(Y\in B\text{ and accept})=\int_Bg(y)\frac{f(y)}{c\,g(y)}dy=\frac1c\int_Bf$, since given $Y=y$ the acceptance probability is $\Pr(U\le f(y)/(cg(y)))=f(y)/(cg(y))\le1$. With $B$ the whole set the acceptance probability of a round is $1/c$. The rounds are independent, so the round that is accepted first is number $r$ with probability $(1-1/c)^{r-1}/c$, with mean $c$. The law of $X$ is the law of $Y$ in an accepted round: $\Pr(X\in B)=\frac{\frac1c\int_Bf}{1/c}=\int_Bf$. $\blacksquare$
 
-**Definition C3.3.4.1.3 (the beta, binomial, Poisson and geometric laws, TAOCP 3.4.1-def-others).** The beta law with parameters $a,b>0$ has the density $x^{a-1}(1-x)^{b-1}/B(a,b)$ on $(0,1)$. The binomial law $(t,p)$ gives $n$ the probability $\binom tnp^n(1-p)^{t-n}$ for $0\le n\le t$. The Poisson law with mean $\mu$ gives $n\ge0$ the probability $e^{-\mu}\mu^n/n!$. The geometric law with success probability $p$ gives $n\ge1$ the probability $p(1-p)^{n-1}$.
+**Definition C3.3.4.1.3 (the beta, binomial, Poisson and geometric laws, TAOCP Section 3.4.1).** The beta law with parameters $a,b>0$ has the density $x^{a-1}(1-x)^{b-1}/B(a,b)$ on $(0,1)$. The binomial law $(t,p)$ gives $n$ the probability $\binom tnp^n(1-p)^{t-n}$ for $0\le n\le t$. The Poisson law with mean $\mu$ gives $n\ge0$ the probability $e^{-\mu}\mu^n/n!$. The geometric law with success probability $p$ gives $n\ge1$ the probability $p(1-p)^{n-1}$.
 
 Node: 3.4.1-def-others · Lean: not yet stated
 
 *Explanation.* Each law has a short generator. The binomial law is the number of successes in $t$ independent trials with success probability $p$: draw $t$ uniform numbers and count those below $p$. The geometric law is the number of trials up to and including the first success: $X=\lceil\ln U/\ln(1-p)\rceil$ (Exercise 3.4.1-17 studies the law). The Poisson and beta laws need the two results below.
 
-*Example.* The binomial law $(6,0.3)$ was simulated by $6$ comparisons per output; $300\,000$ outputs gave chi-square $3.60$ on $6$ degrees of freedom, $p=0.731$. The geometric law with $p=0.3$ by the logarithm gave $11.2$ on $11$ degrees of freedom, $p=0.423$.
+*Example.* The binomial law $(6,0.3)$ was simulated by $6$ comparisons per output; $300\,000$ outputs in the classes $0$ to $6$ gave chi-square $4.7$ on $6$ degrees of freedom, $p=0.579$. The geometric law with $p=0.3$ by the logarithm, in the classes $1$ to $11$ and $\ge12$, gave $12.7$ on $11$ degrees of freedom, $p=0.311$.
 
-**Theorem C3.3.4.1.4 (the Poisson law by a product, TAOCP 3.4.1-def-others).** Let $U_1,U_2,\ldots$ be independent uniform numbers and $N$ the largest $n\ge0$ with $U_1U_2\cdots U_n>e^{-\mu}$ (the empty product is $1$). Then $N$ has the Poisson law with mean $\mu$. The mean number of uniform numbers used is $\mu+1$.
+**Theorem C3.3.4.1.4 (the Poisson law by a product, TAOCP Section 3.4.1).** Let $U_1,U_2,\ldots$ be independent uniform numbers and $N$ the largest $n\ge0$ with $U_1U_2\cdots U_n>e^{-\mu}$ (the empty product is $1$). Then $N$ has the Poisson law with mean $\mu$. The mean number of uniform numbers used is $\mu+1$.
 
 Node: 3.4.1-def-others · Lean: not yet stated
 
 *Explanation.* The sum $S_n=-\ln(U_1\cdots U_n)$ is the sum of $n$ exponential deviates with mean $1$, that is, the $n$th arrival time of a Poisson process of rate $1$. The event $U_1\cdots U_n>e^{-\mu}$ is $S_n<\mu$, so $N$ counts the arrivals before time $\mu$. The method is exact, and it costs $\mu+1$ uniform numbers, so it serves for small $\mu$ only.
 
-*Example.* Take $\mu=0.7$, so $e^{-\mu}=0.4966$. The numbers $0.83,0.61,0.52$ give the products $0.83$, $0.5063$ and $0.2633$. The first two are above $0.4966$ and the third is not, so $N=2$ after $3$ uniform numbers. A run of $300\,000$ outputs for $\mu=0.7$ used $1.699$ numbers per output ($\mu+1=1.7$) and gave chi-square $6.9$ on $6$ degrees of freedom, $p=0.329$. For $\mu=4.5$ it used $5.501$ numbers ($5.5$ expected), chi-square $18.9$ on $15$, $p=0.218$.
+*Example.* Take $\mu=0.7$, so $e^{-\mu}=0.4966$. The numbers $0.83,0.61,0.52$ give the products $0.83$, $0.5063$ and $0.2633$. The first two are above $0.4966$ and the third is not, so $N=2$ after $3$ uniform numbers. A run of $300\,000$ outputs for $\mu=0.7$ used $1.698$ numbers per output ($\mu+1=1.7$) and gave chi-square $5.0$ on $6$ degrees of freedom in the classes $0$ to $5$ and $\ge6$, $p=0.539$. For $\mu=4.5$ it used $5.498$ numbers ($5.5$ expected), chi-square $19.2$ on $15$ in the classes $0$ to $14$ and $\ge15$, $p=0.204$.
 
 *Proof.* The variable $S_n=E_1+\cdots+E_n$ with $E_i=-\ln U_i$ has the density $x^{n-1}e^{-x}/(n-1)!$ (the exponential law has the density $e^{-x}$, and the density of a sum is the convolution, which gives this form by induction). Put $G_n(\mu)=\Pr(S_n<\mu)=\int_0^\mu x^{n-1}e^{-x}dx/(n-1)!$. Then $N\ge n$ iff $S_n<\mu$, so $\Pr(N\ge n)=G_n(\mu)$. Let $H_n(\mu)=\sum_{k\ge n}e^{-\mu}\mu^k/k!$. Its derivative is $\sum_{k\ge n}\big(-e^{-\mu}\mu^k/k!+e^{-\mu}\mu^{k-1}/(k-1)!\big)=e^{-\mu}\mu^{n-1}/(n-1)!$, because the sum telescopes. This equals $G_n'(\mu)$, and $G_n(0)=H_n(0)=0$ for $n\ge1$, so $G_n=H_n$. So $\Pr(N=n)=\Pr(N\ge n)-\Pr(N\ge n+1)=e^{-\mu}\mu^n/n!$. The number of uniform numbers is $N+1$, with mean $\mu+1$. $\blacksquare$
 
-**Theorem C3.3.4.1.5 (the beta law from two gamma deviates, TAOCP 3.4.1-def-others).** Let $X$ and $Y$ be independent with the gamma densities $x^{a-1}e^{-x}/\Gamma(a)$ and $y^{b-1}e^{-y}/\Gamma(b)$ on $(0,\infty)$. Then $X/(X+Y)$ has the beta law with parameters $a,b$, and it is independent of $X+Y$.
+**Theorem C3.3.4.1.5 (the beta law from two gamma deviates, TAOCP Section 3.4.1).** Let $X$ and $Y$ be independent with the gamma densities $x^{a-1}e^{-x}/\Gamma(a)$ and $y^{b-1}e^{-y}/\Gamma(b)$ on $(0,\infty)$. Then $X/(X+Y)$ has the beta law with parameters $a,b$, and it is independent of $X+Y$.
 
 Node: 3.4.1-def-others · Lean: not yet stated
 
-*Explanation.* This gives a beta deviate from two gamma deviates, which Algorithm 3.4.1A of this chapter makes. For integer $a$ the gamma law of order $a$ is a sum of $a$ exponential deviates, so the cost is $a+b$ logarithms of products.
+*Explanation.* This gives a beta deviate from two gamma deviates, which Algorithm C3.3.4.1.12 makes for orders above $1$. For integer $a$ the gamma law of order $a$ is a sum of $a$ exponential deviates, that is, $-\ln(U_1\cdots U_a)$, so for integer $a$ and $b$ the cost is $a+b$ uniform numbers and two logarithms.
 
-*Example.* For $a=2$, $b=3$ take the uniform numbers $0.5,0.8$ for $X=-\ln(0.5\cdot0.8)=0.9163$ and $0.9,0.4,0.7$ for $Y=-\ln(0.9\cdot0.4\cdot0.7)=1.3783$. The beta deviate is $0.9163/2.2946=0.3993$. A run of $300\,000$ values against the exact beta$(2,3)$ law, $F(x)=\sum_{j=2}^4\binom4jx^j(1-x)^{4-j}$, in $20$ cells gave chi-square $25.4$ on $19$ degrees of freedom, $p=0.149$.
+*Example.* For $a=2$, $b=3$ take the uniform numbers $0.5,0.8$ for $X=-\ln(0.5\cdot0.8)=0.9163$ and $0.9,0.4,0.7$ for $Y=-\ln(0.9\cdot0.4\cdot0.7)=1.3783$. The beta deviate is $0.9163/2.2946=0.3993$. A run of $300\,000$ values against the exact beta$(2,3)$ law, $F(x)=\sum_{j=2}^4\binom4jx^j(1-x)^{4-j}$, in $20$ cells gave chi-square $11.3$ on $19$ degrees of freedom, $p=0.914$.
 
 *Proof.* Change variables $(x,y)\mapsto(s,w)$ with $s=x+y$ and $w=x/(x+y)$, so $x=sw$, $y=s(1-w)$, with the Jacobian $s$. The joint density becomes $\frac{(sw)^{a-1}(s(1-w))^{b-1}e^{-s}}{\Gamma(a)\Gamma(b)}s=\frac{s^{a+b-1}e^{-s}}{\Gamma(a)\Gamma(b)}\,w^{a-1}(1-w)^{b-1}$. It is a product of a function of $s$ and a function of $w$, so $s$ and $w$ are independent, and the factor in $w$ is the beta density with the constant $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$. $\blacksquare$
 
@@ -104,7 +104,7 @@ return (V1 F, V2 F)
 
 *Correctness.* In a round, $(V_1,V_2)$ is uniform in the square $[-1,1)^2$, so given $S<1$ it is uniform in the unit disc. In polar coordinates $(r,\theta)$ the area element is $r\,dr\,d\theta$, so the density of $(r,\theta)$ on the disc is $r/\pi$ on $0\le r\le1$, $0\le\theta<2\pi$. This is a product, so $r$ and $\theta$ are independent, $\theta$ is uniform, and $S=r^2$ has $\Pr(S\le s)=s$: it is uniform on $(0,1)$. Put $R^2=-2\ln S$. Then $\Pr(R^2>t)=\Pr(S<e^{-t/2})=e^{-t/2}$, so $R$ has the density $re^{-r^2/2}$ on $r>0$. The output is $(R\cos\theta,R\sin\theta)$, since $V_1/\sqrt S=\cos\theta$. The pair $(R,\theta)$ has the density $re^{-r^2/2}/(2\pi)$, and the area element $r\,dr\,d\theta=dx\,dy$ turns this into $\frac1{2\pi}e^{-(x^2+y^2)/2}$ on the plane, which is the product of two normal densities. $\blacksquare$
 
-*Cost.* A round succeeds with probability $\pi/4$ (the area ratio of disc and square), so the mean number of rounds is $4/\pi=1.2732$. Each round uses two uniform numbers and each success gives two deviates, so the cost is $4/\pi=1.2732$ uniform numbers per deviate, and one logarithm and one square root per pair. A simulation of $300\,000$ deviates used $1.2709$ rounds per pair and gave chi-square $16.6$ on $21$ degrees of freedom, $p=0.734$, against the normal law.
+*Cost.* A round succeeds with probability $\pi/4$ (the area ratio of disc and square), so the mean number of rounds is $4/\pi=1.2732$. Each round uses two uniform numbers and each success gives two deviates, so the cost is $4/\pi=1.2732$ uniform numbers per deviate, and one logarithm and one square root per pair. A simulation of $300\,000$ deviates used $1.2722$ rounds per pair and gave chi-square $15.2$ on $21$ degrees of freedom in $22$ cells, $p=0.812$, against the normal law.
 
 **Algorithm C3.3.4.1.7 (the ratio method for normal deviates, TAOCP Algorithm 3.4.1R).** Input: a source of uniform numbers. Output: one normal deviate with mean $0$ and variance $1$.
 
@@ -132,7 +132,7 @@ repeat:
 
 *Correctness.* By the theorem of ratio of uniforms with $f=e^{-x^2/2}$, a point uniform in $C$ has the ratio $x$ with the normal density. The point drawn is uniform in the rectangle, and the accepted point is uniform in $C$ since $C$ lies in the rectangle (rejection method, Theorem C3.3.4.1.2 with uniform densities). The two quick tests are implied by $1-u\le-\ln u\le1/u-1$: if $x^2\le4(1-u)$ then $x^2\le-4\ln u$, and if $x^2\ge4/u-4$ then $x^2\ge-4\ln u$ (equality only on the boundary, a set of probability $0$). $\blacksquare$
 
-*Cost.* The area of $C$ is $\sqrt{2\pi}/2=1.2533$ and the rectangle has the area $2\sqrt{2/e}=1.7155$, so a round succeeds with probability $\sqrt{\pi e}/4=0.7306$ (checked), and the algorithm uses $2/0.7306=2.7376$ uniform numbers per deviate. The region accepted by the first test has the area $\int_0^1 4u\sqrt{1-u}\,du=16/15$, so $62.2\%$ of the rounds end at the first test. A logarithm is needed in $23.6\%$ of the rounds and $0.3233$ times per deviate (numerical integration). A simulation of $400\,000$ deviates used $2.7317$ numbers and $0.3227$ logarithms per deviate and gave chi-square $19.5$ on $21$ degrees of freedom, $p=0.551$.
+*Cost.* The area of $C$ is $\sqrt{2\pi}/2=1.2533$ and the rectangle has the area $2\sqrt{2/e}=1.7155$, so a round succeeds with probability $\sqrt{\pi e}/4=0.7306$ (checked), and the algorithm uses $2/0.7306=2.7376$ uniform numbers per deviate. The region accepted by the first test has the area $\int_0^1 4u\sqrt{1-u}\,du=16/15$, so $62.2\%$ of the rounds end at the first test. A logarithm is needed in $23.6\%$ of the rounds and $0.3233$ times per deviate (numerical integration). A simulation of $400\,000$ deviates used $2.7334$ numbers and $0.3221$ logarithms per deviate and gave chi-square $22.3$ on $21$ degrees of freedom in $22$ cells, $p=0.380$. Exercises 3.4.1-20 and 3.4.1-21 make the same count for the sharper tests of the book.
 
 **Algorithm C3.3.4.1.8 (a nearly linear density, TAOCP Algorithm 3.4.1L).** Input: a density $f$ on $[0,1]$ and constants $a,b>0$ with $a-bx\le f(x)\le b-bx$ for $0\le x\le1$. Output: a deviate with the density $f$. (The book states it on $[s,s+h]$. A change of variable $x\mapsto s+hx$ gives that form.)
 
@@ -154,7 +154,7 @@ loop:
 
 *Correctness.* The upper bound gives $u+f(u)/b\le1$, so the region lies in the triangle $0\le u\le v\le1$. The pair of sorted uniform numbers is uniform on this triangle. The region has the cut length $f(u)/b$ at $u$, so an accepted $u$ has the density $\frac{f(u)/b}{\int f/b}=f(u)$. The shortcut is valid: if $v\le a/b$ then $v\le u+f(u)/b$, since $f(u)\ge a-bu$ gives $u+f(u)/b\ge a/b$. $\blacksquare$
 
-*Cost.* The region has the area $1/b$ and the triangle $1/2$, so a round succeeds with probability $2/b=7/9=0.7778$, and the number of rounds has the mean $b/2=9/7=1.2857$. A simulation of $300\,000$ deviates used $1.2836$ rounds and gave chi-square $23.2$ on $19$ degrees of freedom, $p=0.229$ against the exact distribution function $\frac{12}7(x-\frac{x^2}4-\frac{x^3}6)$.
+*Cost.* The region has the area $1/b$ and the triangle $1/2$, so a round succeeds with probability $2/b=7/9=0.7778$, and the number of rounds has the mean $b/2=9/7=1.2857$. A simulation of $300\,000$ deviates used $1.2832$ rounds and gave chi-square $20.0$ on $19$ degrees of freedom, $p=0.398$ against the exact distribution function $\frac{12}7(x-\frac{x^2}4-\frac{x^3}6)$.
 
 **Algorithm C3.3.4.1.9 (the rectangle-wedge-tail method for the half-normal law, TAOCP Algorithm 3.4.1M).** Input: a source of uniform numbers. Output: a normal deviate. The book fixes $32$ cells and a table built by Exercise 3.4.1-10. The handbook gives a version with $6$ strips of width $\frac12$ and the cut $3$, to show the structure with tables small enough to print and check.
 
@@ -187,11 +187,11 @@ tail:         repeat: W <- uniform on (0,1) ; X <- sqrt(9 - 2 ln W) ; T <- U
 attach a random sign
 ```
 
-*A worked run.* Let the pick number be $0.10$: it falls in $[0,0.35207)$, the rectangle $0$, and with $U=0.60$ the output is $X=0.30$. A pick $0.37$ falls in $[0.35207,0.38293)$, the wedge $0$: with $U=0.20$, $X=0.10$ and $V=0.5\,(f(0)-f(0.5))=0.5\cdot0.09375=0.0469$; since $f(0.1)-f(0.5)=0.0898\ge V$, accept. A pick $0.9995$ falls in the tail: with $W=0.5$, $X=\sqrt{9+1.3863}=3.2228$ and with $T=0.8$, $TX=2.578\le3$, accept. The sign comes from one more uniform number.
+*A worked run.* Let the pick number be $0.10$: it falls in $[0,0.35207)$, the rectangle $0$, and with $U=0.60$ the output is $X=0.30$. A pick $0.37$ falls in $[0.35207,0.38293)$, the wedge $0$: with $U=0.20$ and $U'=0.5$, $X=0.10$ and $V=0.5\,(f(0)-f(0.5))=0.5\cdot0.09375=0.0469$; since $f(0.1)-f(0.5)=0.0898\ge V$, accept. A pick $0.9995$ falls in the tail: with $W=0.5$, $X=\sqrt{9+1.3863}=3.2228$ and with $T=0.8$, $TX=2.578\le3$, accept. The sign comes from one more uniform number.
 
-*Correctness.* The components form a mixture of the half-normal density. The rectangle $j$ is uniform on its strip. The wedge density is $\propto f(x)-f(x_r)$ on the strip, and the rejection method with the uniform proposal on the strip (Theorem C3.3.4.1.2) gives it: a point $(X,V)$ is uniform in the box $[x_l,x_r)\times[0,f(x_l)-f(x_r))$, and it is kept when it lies under the graph. For the tail, put $X^2=9-2\ln W$. Then $X^2-9$ is exponential with mean $2$, so $X$ has the density $\propto xe^{-(x^2-9)/2}$ on $x>3$. The target is $\propto e^{-x^2/2}$ on $x>3$, a factor $1/x\le1/3$ times the proposal, so the acceptance probability $3/X$ gives the tail law. The acceptance test $TX\le3$ is this. $\blacksquare$
+*Correctness.* The components form a mixture of the half-normal density. The rectangle $j$ is uniform on its strip. The wedge density is $\propto f(x)-f(x_r)$ on the strip, and the rejection method with the uniform proposal on the strip (Theorem C3.3.4.1.2) gives it: a point $(X,V)$ is uniform in the box $[x_l,x_r)\times[0,f(x_l)-f(x_r))$, and it is kept when it lies under the graph. The tail loop is also a rejection loop; that it gives exactly the half-normal law beyond $3$ is Exercise 3.4.1-11, whose solution is in X2. $\blacksquare$
 
-*Cost.* The acceptance probability of the wedge $j$ is $w_j/(\frac12(f(x_l)-f(x_r)))$ over the box, that is $0.658,0.525,0.482,0.452,0.427,0.404$ for $j=0,\ldots,5$ (checked), and for the tail it is $3e^{9/2}\sqrt{2\pi}(1-\Phi(3))=0.9138$. The mean number of uniform numbers is $2.5944$ per deviate (exact, counting one for the pick, one for each rectangle position, two for each round of a wedge or tail), without the sign. A simulation of $400\,000$ outputs used $2.5939$ and gave chi-square $21.5$ on $16$ degrees of freedom, $p=0.161$ against the half-normal law. The tail has the mass $0.0027$, about $1$ output in $370$. The table of the book uses $32$ cells, so that the wedges are nearly linear and Algorithm C3.3.4.1.8 samples them.
+*Cost.* The acceptance probability of the wedge $j$ is $w_j/(\frac12(f(x_l)-f(x_r)))$ over the box, that is $0.658,0.525,0.482,0.452,0.427,0.404$ for $j=0,\ldots,5$ (checked), and for the tail it is $0.9138$ (Exercise 3.4.1-11). The mean number of uniform numbers is $2.5944$ per deviate (exact, counting one for the pick, one for each rectangle position, two for each round of a wedge or tail), without the sign. A simulation of $400\,000$ outputs used $2.5900$ and gave chi-square $18.2$ on $16$ degrees of freedom in $17$ cells, $p=0.312$, against the half-normal law. The tail has the mass $0.0027$, about $1$ output in $370$. The table of the book uses $32$ cells, so that the wedges are nearly linear and Algorithm C3.3.4.1.8 samples them.
 
 **Algorithm C3.3.4.1.10 (the odd-even method for normal deviates, TAOCP Algorithm 3.4.1F).** Input: a table $a_0=0<a_1<a_2<\cdots<a_t$ with $\sqrt{2/\pi}\int_{a_j}^\infty e^{-x^2/2}dx=2^{-j}$. Output: a normal deviate. No logarithm, exponential or square root is needed.
 
@@ -221,7 +221,7 @@ X <- a + Y ; attach a random sign
 
 *Correctness.* The interval $[a_{j-1},a_j)$ has the half-normal mass $2^{-j}$ by the definition of $a_j$, and the leading-ones count gives $j$ with probability $2^{-j}$, so the interval is chosen with the right probability (the cap at $t$ moves a probability $2^{-t}$ to the last interval, below $10^{-9}$ for $t=30$). On the interval, $\sqrt{2/\pi}e^{-x^2/2}=\sqrt{2/\pi}e^{-a^2/2}\,e^{-h(x)}$, so the density is the uniform density weighted by $e^{-h}$. The lemma gives the acceptance probability $e^{-h(X)}$, provided $0\le h\le1$. Since $h\le(a_j^2-a_{j-1}^2)/2$ on the interval, it is enough that $a_j^2-a_{j-1}^2<2\ln2$ (this is Exercise 3.4.1-12; the largest value of $(a_j^2-a_{j-1}^2)/2$ for $1\le j\le30$ is $0.6757<\ln2=0.6931$, checked). The rejection method (Theorem C3.3.4.1.2) then gives the density on the interval. $\blacksquare$
 
-*Cost.* With $t=30$ the exact mean number of rounds of the repeat loop is $1.1620$, and the mean number of uniform numbers in the loop is $2.5395$, plus the random bits of the choice of $j$ (about $2$). A simulation of $300\,000$ outputs gave chi-square $26.0$ on $19$ degrees of freedom, $p=0.129$.
+*Cost.* With $t=30$ the exact mean number of rounds of the repeat loop is $1.1620$, and the mean number of uniform numbers in the loop is $2.5395$, plus the random bits of the choice of $j$ (about $2$). A simulation of $300\,000$ outputs, with one uniform number for each bit, used $1.1611$ rounds and $2.5384$ uniform numbers in the loop per output and gave chi-square $17.7$ on $19$ degrees of freedom against the half-normal law, $p=0.545$.
 
 **Algorithm C3.3.4.1.11 (the exponential law with a few comparisons, TAOCP Algorithm 3.4.1S).** Input: a mean $\mu$ and the table $Q_k=\frac{\ln2}{1!}+\cdots+\frac{(\ln2)^k}{k!}$. Output: an exponential deviate with mean $\mu$.
 
@@ -245,7 +245,7 @@ return mu (j + V) ln 2
 
 *Correctness.* The deviate $E$ has $\Pr(E>x)=e^{-x}$. Put $E=j\ln2+z$ with $0\le z<\ln2$. By the memoryless property $\Pr(E\ge j\ln 2)=2^{-j}$, so $j$ has $\Pr(j)=2^{-j}-2^{-(j+1)}=2^{-(j+1)}$, which is the probability of $j$ leading ones followed by a zero. Given $j$, $z$ has the density $2e^{-z}$ on $[0,\ln2)$, and $w=z/\ln2$ has the density $p(w)=2\ln2\,e^{-w\ln2}=\ln2\,e^{(1-w)\ln2}=\sum_{k\ge1}\frac{(\ln2)^k}{k!}\cdot k(1-w)^{k-1}$. The factor $k(1-w)^{k-1}$ is the density of the minimum of $k$ uniform numbers, and the weights $(\ln2)^k/k!$ add to $e^{\ln2}-1=1$. After the leading bits are removed, $U$ is uniform on $[0,1)$ and independent of $j$. The test $U<Q_1=\ln2$ chooses $k=1$, and then $U$ restricted to $[0,\ln2)$ is, after division by $\ln2$, a uniform number (the minimum of one number), so $E=j\ln2+U$. For $k\ge2$, $U\in[Q_{k-1},Q_k)$ has the probability $(\ln2)^k/k!$. $\blacksquare$
 
-*Cost.* The mean number of uniform numbers is $1+\ln2=1.6931$: one for $U$, and $k$ more with the probability $(\ln2)^k/k!$ for $k\ge2$, so $1+\sum_{k\ge2}k(\ln2)^k/k!=1+\ln2\,(e^{\ln2}-1)=1+\ln2$. A simulation of $300\,000$ deviates used $1.6918$ and gave chi-square $32.8$ on $39$ degrees of freedom, $p=0.748$. The table $Q_k$ starts $0.6931,0.9334,0.9889,0.9985,0.9998$.
+*Cost.* The mean number of uniform numbers is $1+\ln2=1.6931$: one for $U$, and $k$ more with the probability $(\ln2)^k/k!$ for $k\ge2$, so $1+\sum_{k\ge2}k(\ln2)^k/k!=1+\ln2\,(e^{\ln2}-1)=1+\ln2$. A simulation of $300\,000$ deviates used $1.6919$ and gave chi-square $23.2$ on $39$ degrees of freedom, $p=0.979$. The table $Q_k$ starts $0.6931,0.9334,0.9889,0.9985,0.9998$.
 
 **Algorithm C3.3.4.1.12 (the gamma law of order $a>1$, TAOCP Algorithm 3.4.1A).** Input: a real $a>1$. Output: a deviate with the density $x^{a-1}e^{-x}/\Gamma(a)$.
 
@@ -267,37 +267,33 @@ return X
 
 *Lemma.* For $t>-(a-1)$ put $g(t)=\ln\!\big(1+t^2/s^2\big)+(a-1)\ln\!\big(1+t/(a-1)\big)-t$. Then $g(t)\le0$, with equality only at $t=0$.
 
-*Proof.* We have $g(0)=0$ and $g'(t)=\frac{2t}{s^2+t^2}+\frac{a-1}{a-1+t}-1=\frac{2t}{s^2+t^2}-\frac t{a-1+t}=\frac{t[2(a-1+t)-(s^2+t^2)]}{(s^2+t^2)(a-1+t)}$. With $s^2=2a-1$ the bracket is $2a-2+2t-2a+1-t^2=-(t-1)^2$. So $g'(t)=-t(t-1)^2/\big((s^2+t^2)(a-1+t)\big)$ with a positive denominator, hence $g'>0$ for $t<0$ and $g'<0$ for $t>0$ (except at $t=1$). So $g$ increases up to $0$ and decreases afterwards: $g\le g(0)=0$. $\blacksquare$
+*Proof.* First $g(0)=0$, and $g'(t)=\frac{2t}{s^2+t^2}+\frac{a-1}{a-1+t}-1=\frac{2t}{s^2+t^2}-\frac t{a-1+t}=\frac{t[2(a-1+t)-(s^2+t^2)]}{(s^2+t^2)(a-1+t)}$. With $s^2=2a-1$ the bracket is $2a-2+2t-2a+1-t^2=-(t-1)^2$. So $g'(t)=-t(t-1)^2/\big((s^2+t^2)(a-1+t)\big)$ with a positive denominator, hence $g'>0$ for $t<0$ and $g'<0$ for $t>0$ (except at $t=1$). So $g$ increases up to $0$ and decreases afterwards: $g\le g(0)=0$. $\blacksquare$
 
 *A worked run* for $a=3$, so $s=\sqrt5=2.2361$. First draw $U=0.80$: $Y=\tan(0.8\pi)=-0.7265$, $X=2.2361\cdot(-0.7265)+2=0.3754$, the test ratio is $(1+Y^2)\exp(2\ln(0.3754/2)-s Y)=0.2733$, and $V=0.5>0.2733$: reject. Second draw $U=0.97$, $U'=0.4$: $Y=-0.0945$, $X=1.7886$, ratio $0.9969\ge0.4$: accept, output $1.7886$.
 
 *Correctness.* The proposal $X=sY+a-1$ has the density $q(x)=\frac1{\pi s}\big(1+\frac{(x-a+1)^2}{s^2}\big)^{-1}$. With $t=x-a+1$ the target density $f(x)=x^{a-1}e^{-x}/\Gamma(a)$ satisfies $\ln\frac{f(x)}{q(x)}=\ln C+g(t)$, where $C=\pi s(a-1)^{a-1}e^{-(a-1)}/\Gamma(a)$ and $g$ is the function of the lemma (the term $\ln(1+t^2/s^2)$ is $\ln(1+Y^2)$ and $\ln(1+t/(a-1))=\ln(X/(a-1))$). By the lemma $f\le Cq$ with the equality at the mode, so the rejection method with $c=C$ applies, and the acceptance test is $f/(Cq)=e^{g}=(1+Y^2)\exp((a-1)\ln(X/(a-1))-sY)$. Values with $X\le0$ lie outside the support and are rejected. $\blacksquare$
 
-*Cost.* The mean number of rounds is $C=\pi s(a-1)^{a-1}e^{-(a-1)}/\Gamma(a)$: $1.9014$ for $a=3$, $1.9375$ for $a=2.5$ and $1.8042$ for $a=10$ (checked). Simulations of $300\,000$ deviates gave $1.9008$, $1.9375$ and $1.8048$ rounds and chi-square values $17.8$ on $13$ degrees of freedom ($p=0.166$), $14.1$ on $13$ ($p=0.370$) and $14.5$ on $16$ ($p=0.563$). The cost per round is a tangent, a logarithm and an exponential. As $a$ grows the mean falls to $\sqrt\pi=1.7725$ (checked: $1.7754$ at $a=100$ and $1.7727$ at $a=1000$).
+*Cost.* The mean number of rounds is $C=\pi s(a-1)^{a-1}e^{-(a-1)}/\Gamma(a)$: $1.9014$ for $a=3$, $1.9375$ for $a=2.5$ and $1.8042$ for $a=10$ (checked). Simulations of $300\,000$ deviates gave $1.9009$, $1.9371$ and $1.8054$ rounds and chi-square values $17.3$ on $13$ degrees of freedom ($p=0.186$), $12.4$ on $13$ ($p=0.493$) and $17.3$ on $16$ ($p=0.364$). A round costs a tangent, and a logarithm and an exponential when $X>0$. A round with $X\le0$ uses one uniform number and the others use two, so for $a=3$, where $\Pr(X>0)=\frac12+\frac1\pi\arctan\frac{a-1}s=0.7323$, the mean is $1.9014\cdot1.7323=3.2938$ uniform numbers per deviate (the simulation above used $3.2932$). As $a$ grows the mean falls to $\sqrt\pi=1.7725$ (checked: $1.7754$ at $a=100$ and $1.7727$ at $a=1000$).
 
-**Algorithm C3.3.4.1.13 (the alias method for a finite law, TAOCP eq. 3.4.1-(3) and Exercise 3.4.1-7).** Input: probabilities $p_0,\ldots,p_{k-1}$ with sum $1$. Output: after a one-time construction, a value $j$ with probability $p_j$ from one uniform number and one comparison.
+**Algorithm C3.3.4.1.13 (the alias method for a finite law, TAOCP eq. 3.4.1-(3)).** Input: probabilities $p_0,\ldots,p_{k-1}$ with sum $1$, and two tables $P_0,\ldots,P_{k-1}$ and $Y_0,\ldots,Y_{k-1}$ made for them once. Output: a value $j$ with probability $p_j$, from one uniform number and one comparison.
 
 Node: none · Lean: not yet stated
 
-*The idea.* Cut the total mass $k$ of the numbers $q_j=kp_j$ into $k$ cells of height $1$, so that each cell holds at most two values: a value $j$ with height $P_j$ and a second value $Y_j$ with height $1-P_j$. A uniform number picks a cell and then picks one of its two values.
+*The idea.* Cut the total mass $k$ of the numbers $q_j=kp_j$ into $k$ cells of height $1$, so that each cell holds at most two values: the value $j$ with height $P_j$ and a second value $Y_j$ with height $1-P_j$. A uniform number picks a cell and then picks one of its two values. That such a cut exists for every law, and how to make the tables in $O(k)$ steps, is Exercise 3.4.1-7; its solution is in X2.
 
 *The steps.*
 
 ```text
-q_j <- k p_j for all j ; small <- {j : q_j < 1} ; large <- {j : q_j >= 1}
-while small is not empty and large is not empty:
-    s <- a member of small ; l <- a member of large (remove both)
-    P_s <- q_s ; Y_s <- l ; q_l <- q_l - (1 - q_s)
-    put l back into small if q_l < 1, else into large
-for every j left: P_j <- 1
-sample:  u <- k U ; j <- floor(u) ; v <- u - j ; return j if v < P_j else Y_j
+u <- k U ; j <- floor(u) ; v <- u - j
+if v < P_j: return j
+return Y_j
 ```
 
-*A worked run* with exact fractions: $k=5$, $p=(7,1,5,6,1)/20$, so $q=(\frac74,\frac14,\frac54,\frac32,\frac14)$. Take $s=4$ and $l=3$: $P_4=\frac14$, $Y_4=3$, $q_3=\frac32-\frac34=\frac34$, so $3$ joins small. Take $s=3$, $l=2$: $P_3=\frac34$, $Y_3=2$, $q_2=\frac54-\frac14=1$. Take $s=1$, $l=2$: $P_1=\frac14$, $Y_1=2$, $q_2=1-\frac34=\frac14$, so $2$ joins small. Take $s=2$, $l=0$: $P_2=\frac14$, $Y_2=0$, $q_0=\frac74-\frac34=1$. The rest gets $P_0=1$. The table is $P=(1,\frac14,\frac14,\frac34,\frac14)$, $Y=(0,2,0,2,3)$. The probability of $0$ is $\frac15\big(1+\frac34\big)=\frac7{20}$ (its own cell and the cell $2$), of $2$ it is $\frac15\big(\frac14+\frac34+\frac14\big)=\frac14=\frac5{20}$, and the rest agree: exact check of all five values. Sampling with $U=0.83$ gives $u=4.15$, $j=4$, $v=0.15<\frac14$: output $4$. With $U=0.47$: $u=2.35$, $j=2$, $v=0.35\ge\frac14$: output $Y_2=0$.
+*A worked run* with exact fractions: $k=5$ and $p=(7,1,5,6,1)/20$, so $q=(\frac74,\frac14,\frac54,\frac32,\frac14)$. One table for this law is $P=(1,\frac14,\frac14,\frac34,\frac14)$ and $Y=(0,2,0,2,3)$ (the entry $Y_0$ is never used, since $P_0=1$). The value $0$ comes from its own cell and from the cell $2$, with the probability $\frac15\big(1+\frac34\big)=\frac7{20}$. The value $2$ comes from its own cell and from the cells $1$ and $3$, with $\frac15\big(\frac14+\frac34+\frac14\big)=\frac5{20}$. The value $3$ gets $\frac15\big(\frac34+\frac34\big)=\frac6{20}$, and the values $1$ and $4$ get $\frac15\cdot\frac14=\frac1{20}$ each: the table is exact. Sampling with $U=0.83$ gives $u=4.15$, $j=4$, $v=0.15<\frac14$: output $4$. With $U=0.47$: $u=2.35$, $j=2$, $v=0.35\ge\frac14$: output $Y_2=0$.
 
-*Correctness.* Invariant: at each time, the total remaining mass $\sum q$ over the unfinished values equals their number $m$, and the mass $q_j$ of every value is its original mass minus what its finished cells have taken (it has given $1-P_s$ to cells $s$ with $Y_s=j$). If a small value exists, then a large one exists: the $m$ masses have the mean $1$, so when one is below $1$ another is at least $1$. Each step finishes the cell $s$ (its two values are fixed) and reduces $m$ by $1$, so the loop stops after at most $k-1$ steps. When the loop stops, either no value is small or no value is large. In the first case the masses are all at least $1$ with the mean $1$, so all equal $1$. The second case cannot occur while a small value remains, by the remark above. In floating point arithmetic rounding can leave a small value with no large one, and the value is then given $P_j=1$. At the end every cell is filled, and the probability that the sampler returns $i$ is $\frac1k\big(P_i+\sum_{j:Y_j=i}(1-P_j)\big)=\frac1kq_i=p_i$, by the bookkeeping of the invariant. A simulation of $300\,000$ draws gave chi-square $6.9$ on $4$ degrees of freedom, $p=0.139$. The question whether such a cut exists for every law is the packing argument of Exercise 3.4.1-7. $\blacksquare$
+*Correctness.* The cell $j=\lfloor kU\rfloor$ is uniform on $\{0,\ldots,k-1\}$, and given $j$ the fraction $v$ is uniform on $[0,1)$. So the sampler returns $i$ with the probability $\frac1k\big(P_i+\sum_{j:Y_j=i}(1-P_j)\big)$, and the output has the law $p$ exactly when this sum is $q_i=kp_i$ for every $i$. That is the condition that the tables of Exercise 3.4.1-7 meet. A simulation of $300\,000$ draws with the table above gave chi-square $2.2$ on $4$ degrees of freedom, $p=0.693$. $\blacksquare$
 
-*Cost.* The construction takes $O(k)$ operations. Each draw uses one uniform number, a multiplication, a comparison and two table lookups, whatever $k$ is.
+*Cost.* The tables take $O(k)$ operations, once. Each draw uses one uniform number, a multiplication, a comparison and two table lookups, whatever $k$ is.
 
 ### Costs and comparisons
 
@@ -307,10 +303,10 @@ sample:  u <- k U ; j <- floor(u) ; v <- u - j ; return j if v < P_j else Y_j
 | alias | $1$ | one comparison and two lookups |
 | polar (pairs) | $1.2732$ | $\frac12$ logarithm and $\frac12$ square root |
 | ratio | $2.7376$ | $0.3233$ logarithms |
-| rectangle-wedge-tail ($6$ strips) | $2.5944$ | tables and one exponential-free test per round |
+| rectangle-wedge-tail ($6$ strips) | $2.5944$ | a table search; an exponential per wedge round, a logarithm and a square root per tail round |
 | odd-even | $2.5395$ plus about $2$ bits | comparisons and a table only |
 | exponential, Algorithm C3.3.4.1.11 | $1.6931$ | comparisons and a table only |
-| gamma, $a=3$ | $2\times1.9014$ | tangent, logarithm and exponential per round |
+| gamma, $a=3$ | $3.2938$ | a tangent per round, a logarithm and an exponential per round with $X>0$ |
 | Poisson by products | $\mu+1$ | one multiplication per number |
 
 The rows were computed exactly or by integration, and confirmed by the simulations named in the proofs. The comparison depends on the machine: a method with a table and comparisons wins where the logarithm is slow, and the polar method wins where the logarithm is fast and the code must be short.
@@ -359,8 +355,8 @@ Do the exercises in the order of the table. Exercises 3.4.1-1 to 3.4.1-4 use uni
 
 ### Lean
 
-The project tamnd/taocp-lean has no file for Chapter 3 of Volume 2 (its Problems folder holds Section 1.2.1 only), so none of the results here is stated in Lean yet. The first statements to try are finite ones: the exactness of the alias table for given rational probabilities, and the lemma that the parity chain of Algorithm C3.3.4.1.10 has the probability $e^{-h}$ as a power series identity.
+The project tamnd/taocp-lean has no file for Chapter 3 of Volume 2 (its Problems folder holds sections of Chapter 1 only), so none of the results here is stated in Lean yet. The first statements to try are finite ones: the exactness of the alias table for given rational probabilities, and the lemma that the parity chain of Algorithm C3.3.4.1.10 has the probability $e^{-h}$ as a power series identity.
 
 ### Notes and history
 
-The rejection method goes back to von Neumann, and the book prints a facsimile of his letter of 1947 in its list of further reading. The rectangle-wedge-tail method is due to Marsaglia and others, the odd-even method to Forsythe with a better choice of intervals by Ahrens and Dieter, the ratio method to Kinderman and Monahan, the polar method to Box, Muller and Marsaglia, and the alias method to Walker. The handbook proves everything it states except the existence of the cut of the alias method, which it proves through the invariant of the construction and leaves the packing form to Exercise 3.4.1-7. The tables of the rectangle-wedge-tail method were not reproduced: the six-strip version of this chapter is the handbook's own, and the book's $32$-cell constants are not checked here. All simulations used a seeded Mersenne Twister of the language library, so they are tests of the algorithms and not of the generators of Chapter 3.2.
+The rejection method goes back to von Neumann: it first appears in a letter of his from May 1947, of which a facsimile was printed in 1987 in a special issue of *Los Alamos Science* in memory of Stanislaw Ulam. The rectangle-wedge-tail method is due to Marsaglia, the odd-even method to Forsythe with a better choice of intervals by Ahrens and Dieter, the ratio method to Kinderman and Monahan, the polar method to Box, Muller and Marsaglia, and the alias method to Walker. The handbook proves everything it states except two facts that are exercises of the section: the tail loop of the rectangle-wedge-tail method (Exercise 3.4.1-11) and the existence and the making of the alias tables (Exercise 3.4.1-7). The tables of the rectangle-wedge-tail method were not reproduced: the six-strip version of this chapter is the handbook's own, and the book's $32$-cell constants are not checked here. All simulations used Python's Mersenne Twister, a fresh `random.Random(341)` for each run, so they are tests of the algorithms and not of the generators of Section 3.2.
