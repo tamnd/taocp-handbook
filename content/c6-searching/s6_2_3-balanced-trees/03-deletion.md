@@ -1,7 +1,7 @@
 ---
 title: Deletion from a balanced tree
 follows: "6.2.3"
-nodes: ["6.2.3-thm-delete", "6.2.3-alg-delete"]
+nodes: ["6.2.3-thm-delete", "6.2.3-note-deletion"]
 sources: [Knu98]
 reads_with: []
 requires: [P4, P5]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Deletion from a balanced tree
 
@@ -29,7 +29,7 @@ Deleting a key from a balanced tree first removes a node with at most one child,
 
 ### Definitions, results and proofs
 
-**Theorem C6.6.2.3.13 (deletion in a balanced tree).** Let a balanced tree be given, and let the key $K$ be in it. Remove the node $P$ of $K$ if it has at most one child. Otherwise copy the key of the successor $M$ into $P$ and remove the node $M$, which has no left child. Let the removed node be linked above to the node $X$ on the side $c$. Then the following walk, from $X$ up to the header, gives a balanced tree with the keys of the old tree except $K$. At each node $A$ the walk knows the side $a$ of $A$ that lost one level.
+**Theorem C6.6.2.3.16 (deletion in a balanced tree).** Let a balanced tree be given, and let the key $K$ be in it. Remove the node $P$ of $K$ if it has at most one child. Otherwise copy the key of the successor $M$ into $P$ and remove the node $M$, which has no left child. Let the removed node be linked above to the node $X$ on the side $c$. Then the following walk, from $X$ up to the header, gives a balanced tree with the keys of the old tree except $K$. At each node $A$ the walk knows the side $a$ of $A$ that lost one level.
 1. If the factor of $A$ is $a$, set it to $0$. The node $A$ lost one level; go to the parent.
 2. If the factor of $A$ is $0$, set it to $-a$. The height of $A$ is unchanged; stop.
 3. If the factor of $A$ is $-a$, do the rotation of the algorithm below with $h=-a$. Let $B$ be the child of $A$ on the side $-a$. If the factor of $B$ was $0$ the height of the subtree is unchanged and the walk stops. Otherwise the subtree lost one level; go to the parent.
@@ -76,9 +76,9 @@ Induction up the path proves the claim. The nodes off the path do not change. Th
 
 ### Algorithms and programs
 
-**Algorithm C6.6.2.3.14 (deletion from a balanced tree).** Input: a nonempty balanced tree with a header $H$ whose right link is the root, and a key $K$. Output: the tree without $K$, balanced, or "not found". The stack $path$ holds pairs $(\text{node},\text{side})$.
+**Algorithm C6.6.2.3.17 (deletion from a balanced tree).** Input: a nonempty balanced tree with a header $H$ whose right link is the root, and a key $K$. Output: the tree without $K$, balanced, or "not found". The stack $path$ holds pairs $(\text{node},\text{side})$.
 
-Node: 6.2.3-alg-delete · Lean: not yet stated
+Node: 6.2.3-note-deletion · Lean: not yet stated
 
 *The idea.* Go down to the node of $K$ and remember the path in a stack. Remove the node, and then pop the stack, one node at a time, applying the three cases of the theorem.
 
@@ -160,4 +160,4 @@ The deletion of a balanced tree is not stated in Lean yet.
 
 ### Notes and history
 
-The case of a child with the factor $0$ is the only new case in comparison with the insertion.
+Section 6.2.3 of TAOCP sketches the deletion without a full algorithm, and credits the method of the path stack to C. C. Foster, "A Study of AVL Trees," a Goodyear Aerospace report of April 1965. The text points out that a deletion costs $O(\log N)$ steps, that it can need a rotation on many levels of the path, as the deletion of the largest key of a Fibonacci tree shows, and that tests found only about $0.21$ rotations per deletion on the average. The case of a child with the factor $0$ is the only new case in comparison with the insertion.

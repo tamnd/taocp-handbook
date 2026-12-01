@@ -1,7 +1,7 @@
 ---
 title: Balanced trees and their height
 follows: "6.2.3"
-nodes: ["6.2.3-def-height", "6.2.3-def-balanced", "6.2.3-def-fibonacci-tree", "6.2.3-lem-fibonacci-tree", "Theorem 6.2.3A", "6.2.3-(5)"]
+nodes: ["6.2.3-def-height", "6.2.3-def-balanced", "6.2.3-def-fibonacci-tree", "6.2.3-lem-fibonacci-tree", "6.2.3-lemma-minimum-tree", "Theorem 6.2.3A", "6.2.3-(5)", "6.2.3-table-counts"]
 sources: [Knu98]
 reads_with: []
 requires: [P4, P5]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Balanced trees and their height
 
@@ -65,12 +65,20 @@ Node: 6.2.3-lem-fibonacci-tree · Lean: not yet stated
 
 *Example.* $T_6$ has $F_8-1=20$ nodes, from $T_5$ with $12$ and $T_4$ with $7$: $1+12+7=20$.
 
-**Theorem C6.6.2.3.5 (height of a balanced tree, TAOCP Theorem 6.2.3A).** Let a balanced tree have $N$ internal nodes and the height $h$. Then
+**Lemma C6.6.2.3.5 (the fewest nodes for a height, added by C6).** A balanced tree of height $h$ has at least $F_{h+2}-1$ nodes, and the Fibonacci tree $T_h$ has exactly $F_{h+2}-1$ nodes.
+
+Node: 6.2.3-lemma-minimum-tree · Lean: not yet stated
+
+*Example.* A balanced tree of height $5$ has at least $F_7-1=12$ nodes. So a balanced tree with $11$ nodes has the height $4$ at most.
+
+*Example.* The tree `50(30(20,.),70)` has the height $3$ and $4=F_5-1$ nodes, the least possible. Its shape is that of $T_3$.
+
+*Proof.* Induction on $h$. The cases $h=0$ and $h=1$ are clear, as in the last lemma. Let $h\ge2$. One subtree of the root has height $h-1$; the second one's height is $h-1$ or $h-2$, because the heights differ by at most $1$ and neither exceeds $h-1$. Both subtrees are balanced. By the induction hypothesis the number of nodes is at least $1+(F_{h+1}-1)+(F_{h'+2}-1)$ with $h'\in\{h-1,h-2\}$. Since $F_{h'+2}\ge F_h$, this is at least $F_{h+1}+F_h-1=F_{h+2}-1$. The last lemma shows that $T_h$ reaches the value. $\square$
+
+**Theorem C6.6.2.3.6 (height of a balanced tree, TAOCP Theorem 6.2.3A).** Let a balanced tree have $N$ internal nodes and the height $h$. Then
 $$\lg(N+1)\le h<1.4405\,\lg(N+2)-0.3277.$$
 
 Node: Theorem 6.2.3A · Lean: not yet stated
-
-Also $N\ge F_{h+2}-1$, and for every $h$ the Fibonacci tree $T_h$ reaches this value.
 
 *Explanation.* A balanced tree is never much taller than the complete tree. The factor $1.4405$ means that a search in it makes at most about $44$ percent more comparisons than the best tree, up to a small constant.
 
@@ -80,9 +88,7 @@ Also $N\ge F_{h+2}-1$, and for every $h$ the Fibonacci tree $T_h$ reaches this v
 
 *Proof.* Lower bound. A binary tree of height $h$ has at most $2^h$ external nodes: for $h=0$ there is one, and for $h\ge1$ each of the two subtrees has height at most $h-1$ and so has at most $2^{h-1}$ external nodes. A binary tree with $N$ internal nodes has $N+1$ external nodes. So $N+1\le2^h$ and $h\ge\lg(N+1)$.
 
-Fewest nodes. Claim: a balanced tree of height $h$ has at least $F_{h+2}-1$ nodes. The cases $h=0$ and $h=1$ are clear, as in the lemma. Let $h\ge2$. The root has one subtree of height $h-1$, and the other subtree has height $h-1$ or $h-2$, because the heights differ by at most $1$ and neither exceeds $h-1$. Both subtrees are balanced. By the induction hypothesis the number of nodes is at least $1+(F_{h+1}-1)+(F_{h'+2}-1)$ with $h'\in\{h-1,h-2\}$. Since $F_{h'+2}\ge F_h$, this is at least $F_{h+1}+F_h-1=F_{h+2}-1$. The lemma shows that $T_h$ reaches the value.
-
-Upper bound. Let $\varphi=(1+\sqrt5)/2$ and $\hat\varphi=(1-\sqrt5)/2$. Then $F_k=(\varphi^k-\hat\varphi^k)/\sqrt5$ and $|\hat\varphi^k|/\sqrt5<1$, so $F_k>\varphi^k/\sqrt5-1$. With $N+1\ge F_{h+2}$ this gives $N+2>\varphi^{h+2}/\sqrt5$, that is $h+2<\log_\varphi(\sqrt5\,(N+2))$. Now $1/\lg\varphi=1.44042\ldots$ and $\log_\varphi\sqrt5-2=-0.32772\ldots$. So $h<1.44042\lg(N+2)-0.32772$, which is below the stated bound. $\square$
+Upper bound. Let $\varphi=(1+\sqrt5)/2$ and $\hat\varphi=(1-\sqrt5)/2$. Then $F_k=(\varphi^k-\hat\varphi^k)/\sqrt5$ and $|\hat\varphi^k|/\sqrt5<1$, so $F_k>\varphi^k/\sqrt5-1$. By the lemma on the fewest nodes, $N+1\ge F_{h+2}$, and this gives $N+2>\varphi^{h+2}/\sqrt5$, that is $h+2<\log_\varphi(\sqrt5\,(N+2))$. Now $1/\lg\varphi=1.44042\ldots$ and $\log_\varphi\sqrt5-2=-0.32772\ldots$. So $h<1.44042\lg(N+2)-0.32772$, which is below the stated bound. $\square$
 
 **Table (the bounds for given $N$).** For each $N$ the least height is $\lceil\lg(N+1)\rceil$ and the largest height $h_{\max}$ is the largest $h$ with $F_{h+2}-1\le N$. The last column is the bound of the theorem.
 
@@ -110,7 +116,7 @@ The bound is not exact, because $F_{h+2}-1$ jumps. For $N=1000$ the Fibonacci tr
 | 6 | 20 | 63 | 11878720875 |
 | 7 | 33 | 127 | 141106591466142946875 |
 
-**Theorem C6.6.2.3.6 (counting by height, TAOCP eqs. 6.2.3-(5) and 6.2.3-(7)).** Let $B_h(z)=\sum_{n\ge0}B_{h,n}z^n$, where $B_{h,n}$ is the number of balanced trees of height $h$ with $n$ internal nodes. Then
+**Theorem C6.6.2.3.7 (counting by height, TAOCP eqs. 6.2.3-(5) and 6.2.3-(7)).** Let $B_h(z)=\sum_{n\ge0}B_{h,n}z^n$, where $B_{h,n}$ counts balanced trees having height $h$ and exactly $n$ internal nodes. Then
 $$B_0(z)=1,\quad B_1(z)=z,\quad B_{h+1}(z)=z\,B_h(z)\bigl(B_h(z)+2B_{h-1}(z)\bigr)\quad(h\ge1).$$
 
 Node: 6.2.3-(5) · Lean: not yet stated
@@ -129,7 +135,9 @@ The number $B_h=B_h(1)$ of balanced trees of height $h$ satisfies $B_0=B_1=1$ an
 $$B_4(z)=16z^7+32z^8+44z^9+60z^{10}+70z^{11}+56z^{12}+28z^{13}+8z^{14}+z^{15},$$
 with the coefficient sum $315=B_4$. The smallest exponent $7=F_6-1$ is the size of $T_4$. Its coefficient is $16$.
 
-**Table (the number of balanced trees with $n$ nodes).** Add the polynomials of all heights. The tree of $n$ nodes has height at most $h$ when $F_{h+2}-1\le n$, so the heights up to $6$ are enough for $n\le32$. For $0\le n\le20$ the numbers are
+**Table (the number of balanced trees with $n$ nodes).** Add the polynomials of all heights. A tree of height $7$ has at least $F_9-1=33$ nodes, so the heights up to $6$ are enough for $n\le32$. For $0\le n\le20$ the numbers are as follows.
+
+Node: 6.2.3-table-counts · Lean: not yet stated
 
 | $n$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -162,7 +170,7 @@ The table of all $33$ exercises of Section 6.2.3 is in the fifth file. Exercises
 
 ### Lean
 
-Mathlib has the Fibonacci numbers as `Nat.fib` with the recurrence `Nat.fib_add_two`. The next block defines the least number of nodes of a balanced tree of height $h$ by its recurrence, and proves the form $\text{minNodes}(h)+1=F_{h+2}$ used in the proof of the theorem. The block compiles with the Mathlib of the project. The definitions of the balanced tree and of the height are not stated in Lean yet.
+Mathlib has the Fibonacci numbers as `Nat.fib` with the recurrence `Nat.fib_add_two`. The next block defines the least number of nodes of a balanced tree of height $h$ by its recurrence, and proves the form $\text{minNodes}(h)+1=F_{h+2}$ used in the proof of the theorem. The block compiles with the Mathlib of the project, and the last line checks $\text{minNodes}(7)=33=F_9-1$. The definitions of the balanced tree and of the height are not stated in Lean yet.
 
 ```lean
 def minNodes : ℕ → ℕ
@@ -172,15 +180,18 @@ def minNodes : ℕ → ℕ
 
 theorem minNodes_add_one : ∀ h : ℕ, minNodes h + 1 = Nat.fib (h + 2)
   | 0 => by simp [minNodes]
-  | 1 => by simp [minNodes]
+  | 1 => by decide
   | (h + 2) => by
-    have h1 := minNodes_add_one (h + 1)
+    have h1 : minNodes (h + 1) + 1 = Nat.fib (h + 3) := minNodes_add_one (h + 1)
     have h0 := minNodes_add_one h
-    rw [show Nat.fib (h + 2 + 2) = Nat.fib (h + 2) + Nat.fib (h + 3) from Nat.fib_add_two]
+    have e : Nat.fib (h + 2 + 2) = Nat.fib (h + 2) + Nat.fib (h + 3) := Nat.fib_add_two
+    rw [e]
     simp only [minNodes]
     omega
+
+example : minNodes 7 = 33 := by decide
 ```
 
 ### Notes and history
 
-The balanced tree was invented by G. M. Adelson-Velsky and E. M. Landis in 1962, and the letters AVL come from their names. The height bound with the Fibonacci numbers is their result. The notes of Section 6.2.3 of TAOCP give the further results on the counts of balanced trees.
+The balanced tree was invented by G. M. Adelson-Velsky and E. M. Landis in 1962, and the letters AVL come from their names. The height bound with the Fibonacci numbers is their result. The text of Section 6.2.3 of TAOCP gives more on the counts: the first and last terms of $B_h(z)$, a product form of $B_h$, its doubly exponential growth, and the mean size of a tree of height $h$.

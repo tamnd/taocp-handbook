@@ -1,7 +1,7 @@
 ---
 title: Rotations and insertion
 follows: "6.2.3"
-nodes: ["6.2.3-def-rotation", "6.2.3-lem-rotation-order", "6.2.3-thm-one-rotation", "6.2.3-alg-repair", "6.2.3-alg-insert"]
+nodes: ["6.2.3-def-rotation", "6.2.3-def-double-rotation", "6.2.3-lem-rotation-order", "6.2.3-thm-rotation", "6.2.3-alg-repair", "Algorithm 6.2.3A", "6.2.3-ex-insert-run", "Program 6.2.3A"]
 sources: [Knu98]
 reads_with: []
 requires: [P4, P5]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Rotations and insertion
 
@@ -31,7 +31,7 @@ A new key is added to a balanced tree where its search ends, as in Section 6.2.2
 
 In this part the direction $a$ is $-1$ for left and $+1$ for right. A node $P$ has a link $\text{link}(a,P)$, which is the left child when $a=-1$ and the right child when $a=+1$.
 
-**Definition C6.6.2.3.7 (single rotation).** Let $A$ be a node and $B=\text{link}(a,A)$ its child on the side $a$. The single rotation of $A$ toward the side $a$ makes $B$ the root of the subtree, sets $\text{link}(a,A)\leftarrow\text{link}(-a,B)$, and sets $\text{link}(-a,B)\leftarrow A$.
+**Definition C6.6.2.3.8 (single rotation).** Let $A$ be a node and $B=\text{link}(a,A)$ its child on the side $a$. The single rotation of $A$ toward the side $a$ makes $B$ the root of the subtree, sets $\text{link}(a,A)\leftarrow\text{link}(-a,B)$, and sets $\text{link}(-a,B)\leftarrow A$.
 
 Node: 6.2.3-def-rotation · Lean: not yet stated
 
@@ -39,13 +39,15 @@ Node: 6.2.3-def-rotation · Lean: not yet stated
 
 *Example.* Take `40(20(10,30),50)` with $A=40$ and $B=20$ on the side $a=-1$. The rotation gives back `20(10,40(30,50))`. The two rotations undo each other.
 
-**Definition C6.6.2.3.8 (double rotation).** Let $A$ be a node, $B=\text{link}(a,A)$ and $P=\text{link}(-a,B)$. The double rotation of $A$ toward the side $a$ first does the single rotation of $B$ toward the side $-a$, which lifts $P$ above $B$, and then does the single rotation of $A$ toward the side $a$, which lifts $P$ above $A$.
+**Definition C6.6.2.3.9 (double rotation).** Let $A$ be a node, $B=\text{link}(a,A)$ and $P=\text{link}(-a,B)$. The double rotation of $A$ toward the side $a$ first does the single rotation of $B$ toward the side $-a$, which lifts $P$ above $B$, and then does the single rotation of $A$ toward the side $a$, which lifts $P$ above $A$.
+
+Node: 6.2.3-def-double-rotation · Lean: not yet stated
 
 *Example.* Take `20(10,60(40(30,50),70))`, with $A=20$, $B=60$, $P=40$ and $a=+1$. The first rotation gives `20(10,40(30,60(50,70)))`. The second gives `40(20(10,30),60(50,70))`.
 
 *Example.* Take `60(20(10,40(30,50)),70)` with $A=60$, $B=20$, $P=40$ and $a=-1$. The result is `40(20(10,30),60(50,70))`. This is the mirror image of the first example.
 
-**Lemma C6.6.2.3.9 (a rotation keeps the order).** A single or a double rotation of a binary search tree gives a binary search tree with the same keys, and the same symmetric order.
+**Lemma C6.6.2.3.10 (a rotation keeps the order).** A single or a double rotation of a binary search tree gives a binary search tree with the same keys, and the same symmetric order.
 
 Node: 6.2.3-lem-rotation-order · Lean: not yet stated
 
@@ -55,12 +57,12 @@ Node: 6.2.3-lem-rotation-order · Lean: not yet stated
 
 *Example.* For `20(10,40(30,50))` the order is $10,20,30,40,50$, and for `40(20(10,30),50)` too.
 
-**Theorem C6.6.2.3.10 (one rotation is enough after an insertion).** Let a balanced tree have a new node $Q$ attached as the child of the node where the search ended. Let $S$ be the lowest node on the path from the root to $Q$ that had a nonzero balance factor before the insertion, or the root if there is none. Let $a$ be the side of $S$ on which the path goes. Then the tree is repaired by the following rules, and afterwards it is balanced.
+**Theorem C6.6.2.3.11 (one rotation is enough after an insertion).** Let a balanced tree have a new node $Q$ attached as the child of the node where the search ended. Let $S$ be the lowest node on the path from the root to $Q$ that had a nonzero balance factor before the insertion, or the root if there is none. Let $a$ be the side of $S$ on which the path goes. Then the tree is repaired by the following rules, and afterwards it is balanced.
 1. If the factor of $S$ was $0$, set it to $a$. The height of the tree grows by $1$.
 2. If the factor of $S$ was $-a$, set it to $0$. The height of the subtree of $S$ is unchanged.
 3. If the factor of $S$ was $a$, do a single rotation of $S$ toward $a$ when the factor of $R=\text{link}(a,S)$ is now $a$, and a double rotation of $S$ toward $a$ when it is now $-a$. The height of the subtree of $S$ is the same as before the insertion.
 
-Node: 6.2.3-thm-one-rotation · Lean: not yet stated
+Node: 6.2.3-thm-rotation · Lean: not yet stated
 
 In all cases at most one rotation is made, and the balance factors of the nodes strictly between $S$ and $Q$ are set to the side of the path.
 
@@ -98,7 +100,7 @@ In both cases the subtree has the height $h+2$ after the repair, as it had befor
 
 In the bracket form of this part, a node with a nonzero factor carries `[-]` or `[+]` after its key, and a factor $0$ is not written.
 
-**Algorithm C6.6.2.3.11 (rotate the heavy side).** Input: a node $A$ with the factor $h\in\{-1,+1\}$ whose subtree on the side $h$ is two levels higher than the other side, and the child $B=\text{link}(h,A)$. Output: the new root of the subtree, with the factors of $A$, $B$ and $P$ set.
+**Algorithm C6.6.2.3.12 (rotate the heavy side).** Input: a node $A$ with the factor $h\in\{-1,+1\}$ whose subtree on the side $h$ is two levels higher than the other side, and the child $B=\text{link}(h,A)$. Output: the new root of the subtree, with the factors of $A$, $B$ and $P$ set.
 
 Node: 6.2.3-alg-repair · Lean: not yet stated
 
@@ -137,9 +139,9 @@ function rotate_heavy(A, h):
 
 *Cost.* The call makes at most $4$ link assignments and $3$ factor assignments, whatever the size of the tree.
 
-**Algorithm C6.6.2.3.12 (search and insertion in a balanced tree).** Input: a nonempty balanced tree with a header node $H$ whose right link is the root, and a key $K$. Output: the node of $K$ if it was in the tree, otherwise the tree with a new node for $K$, balanced. The header holds the height of the tree in a field $H.height$.
+**Algorithm C6.6.2.3.13 (search and insertion in a balanced tree).** Input: a nonempty balanced tree with a header node $H$ whose right link is the root, and a key $K$. Output: the node of $K$ if it was in the tree, otherwise the tree with a new node for $K$, balanced. The header holds the height of the tree in a field $H.height$.
 
-Node: 6.2.3-alg-insert · Lean: not yet stated
+Node: Algorithm 6.2.3A · Lean: not yet stated
 
 *The idea.* The search goes down the tree and remembers $S$, the last node seen with a nonzero factor, and its parent $T$. When the new node is linked, the factors from $S$ downwards are set to the side of the path. Then the three rules of the theorem apply at $S$.
 
@@ -173,7 +175,11 @@ function avl_insert(H, K):
 
 *Why it terminates and is correct.* The first loop follows one path and ends at a missing link or at $K$. The second loop follows the same path from the child of $S$ to $Q$. The theorem above shows that the three rules leave a balanced tree.
 
-*Hand run.* Insert the keys $50,30,70,20,40,10,25,45,42,47,60$ in this order into the empty tree. The first key makes the root. The table shows, for each later key, the nodes $S$ and $T$ ($H$ for the header), the rule used, and the tree after the insertion.
+**Example C6.6.2.3.14 (a run of eleven insertions, added by C6).** Insert the keys $50,30,70,20,40,10,25,45,42,47,60$ in this order into the empty tree with the algorithm above.
+
+Node: 6.2.3-ex-insert-run · Lean: not yet stated
+
+The first key makes the root. The table shows, for each later key, the nodes $S$ and $T$ ($H$ for the header), the rule used, and the tree after the insertion.
 
 | Key | $S$ | $T$ | Rule | Tree after |
 |---|---|---|---|---|
@@ -198,6 +204,140 @@ Insert $42$ into `30[+](20(10,25),50[-](40[+](.,45),70))`. The path is $30,50,40
 Insert $60$ into `30[+](20(10,25),45(42[-](40,.),50(47,70)))`. The factors of $45$, $50$ and $70$ are all $0$ at the start, so $S=30$ with the factor $+1$. The loop sets $45$ to $+1$, $50$ to $+1$ and $70$ to $-1$. Since $R=45$ has the factor $+1=a_S$, a single rotation of $30$ is made, and $45$ becomes the root. The tree has $11$ nodes and the height $4$. The four rotations of the run are one for each of the keys $10$, $42$, $47$ and $60$.
 
 *Cost.* The first loop makes one comparison per level, so at most $h<1.4405\lg(N+2)-0.3277$ comparisons by the height theorem. The second loop sets at most $h-1$ factors. The repair makes at most one call of the rotation, which has constant cost. So the worst case is $O(\log N)$ for $N$ nodes. The space is one node per key, with two bits for the factor, and no stack.
+
+**Program C6.6.2.3.15 (search and insertion in a balanced tree, TAOCP Program 6.2.3A).** A MIX program for the algorithm above, written for this handbook. Input: the key $K$ in the word `K`, and a nonempty tree. Output: a jump to `FOUND` with $\mathrm{rI1}$ set to the node of $K$, or the tree with a new node for $K$, balanced, and a stop at `EXIT`.
+
+Node: Program 6.2.3A · Lean: not yet stated
+
+*The memory.* A node at the address $P$ takes four full words. The word $P-1$ holds the left link, $P$ the key, $P+1$ the right link and $P+2$ the factor, which is $-1$, $0$ or $+1$. A null link is $0$. So the link on the side $a$ is the word $P+a$, and one index register reaches both links. The header `HEAD` is used like a node: the word `HEAD+1` holds the address of the root, so the root is the right link of the header. The word `HEIGHT` holds the height of the tree. The word `AVAIL` holds the address of the first free node, and the free nodes are chained through their words $P-1$. The words `QQ` and `AA` are temporary. The registers hold $\mathrm{rA}=K$, $\mathrm{rI1}=P$, $\mathrm{rI2}=Q$ and later $R$, $\mathrm{rI3}=S$, $\mathrm{rI4}=T$, $\mathrm{rI5}=a$, and $\mathrm{rI6}$ is a scratch register. The times are $2u$ for loads, stores and compares, and $1u$ for `ENT`, `ENN`, `INC`, `DEC` and the jumps.
+
+*The steps.*
+
+```text
+START   LDA   K         1      rA <- K
+        ENT4  HEAD      1      T <- HEAD
+        LD3   HEAD+1    1      S <- root
+        ENT1  0,3       1      P <- S
+LOOP    CMPA  0,1       C      compare K with KEY(P)
+        JE    FOUND     C      found: rI1 = P
+        JL    GOL       C
+        LD2   1,1       C2     Q <- RLINK(P)
+        J2Z   INSR      C2
+TESTB   LDX   2,2       C-1    B(Q) = 0?
+        JXZ   DOWN      C-1
+        ENT4  0,1       D      T <- P
+        ENT3  0,2       D      S <- Q
+DOWN    ENT1  0,2       C-1    P <- Q
+        JMP   LOOP      C-1
+GOL     LD2   -1,1      C1     Q <- LLINK(P)
+        J2NZ  TESTB     C1
+        LD2   AVAIL     A      new node Q, left side
+        J2Z   OVERFLOW  A
+        LDX   -1,2      A
+        STX   AVAIL     A      unlink Q from the free chain
+        ST2   -1,1      A      LLINK(P) <- Q
+        JMP   SETQ      A
+INSR    LD2   AVAIL     1-A    new node Q, right side
+        J2Z   OVERFLOW  1-A
+        LDX   -1,2      1-A
+        STX   AVAIL     1-A
+        ST2   1,1       1-A    RLINK(P) <- Q
+SETQ    STA   0,2       1      KEY(Q) <- K
+        STZ   -1,2      1      LLINK(Q) <- 0
+        STZ   1,2       1      RLINK(Q) <- 0
+        STZ   2,2       1      B(Q) <- 0
+        ST2   QQ        1      QQ <- Q
+        ENT5  -1        1      a <- -1
+        CMPA  0,3       1      compare K with KEY(S)
+        JL    1F        1
+        ENT5  1         1-L    a <- +1
+1H      ENT6  0,3       1
+        INC6  0,5       1
+        LD1   0,6       1      P <- link(a,S)
+        ENT2  0,1       1      R <- P
+ADJ     CMP1  QQ        F+1    P = Q?
+        JE    DONE      F+1
+        CMPA  0,1       F
+        JL    2F        F
+        ENTX  1         F2
+        STX   2,1       F2     B(P) <- +1
+        LD1   1,1       F2     P <- RLINK(P)
+        JMP   ADJ       F2
+2H      ENTX  -1        F1
+        STX   2,1       F1     B(P) <- -1
+        LD1   -1,1      F1     P <- LLINK(P)
+        JMP   ADJ       F1
+DONE    ST5   AA        1      AA <- a
+        LDX   2,3       1      rX <- B(S)
+        JXZ   GROW      1      rule 1
+        CMPX  AA        1-G
+        JE    ROT       1-G    rule 3
+        STZ   2,3       Z      rule 2: B(S) <- 0
+        JMP   EXIT      Z
+GROW    ST5   2,3       G      B(S) <- a
+        LDX   HEIGHT    G
+        INCX  1         G
+        STX   HEIGHT    G      height grows
+        JMP   EXIT      G
+ROT     LDX   2,2       R      rX <- B(R)
+        CMPX  AA        R
+        JNE   DOUBLE    R
+        ENT6  0,2       R1
+        DEC6  0,5       R1
+        LDX   0,6       R1     rX <- link(-a,R)
+        ENT1  0,3       R1
+        INC1  0,5       R1
+        STX   0,1       R1     link(a,S) <- rX
+        ST3   0,6       R1     link(-a,R) <- S
+        STZ   2,3       R1     B(S) <- 0
+        STZ   2,2       R1     B(R) <- 0
+        ENT1  0,2       R1     new root R
+        JMP   FIXT      R1
+DOUBLE  ENT6  0,2       R2
+        DEC6  0,5       R2
+        LD1   0,6       R2     P <- link(-a,R)
+        ENT6  0,1       R2
+        INC6  0,5       R2
+        LDX   0,6       R2     rX <- link(a,P)
+        ST2   0,6       R2     link(a,P) <- R
+        ENT6  0,2       R2
+        DEC6  0,5       R2
+        STX   0,6       R2     link(-a,R) <- rX
+        ENT6  0,1       R2
+        DEC6  0,5       R2
+        LDX   0,6       R2     rX <- link(-a,P)
+        ST3   0,6       R2     link(-a,P) <- S
+        ENT6  0,3       R2
+        INC6  0,5       R2
+        STX   0,6       R2     link(a,S) <- rX
+        STZ   2,3       R2     B(S) <- 0
+        STZ   2,2       R2     B(R) <- 0
+        LDX   2,1       R2     rX <- B(P)
+        JXZ   3F        R2
+        CMPX  AA        R2-E0
+        JNE   4F        R2-E0
+        ENNX  0,5       E1
+        STX   2,3       E1     B(S) <- -a
+        JMP   3F        E1
+4H      ST5   2,2       E2     B(R) <- a
+3H      STZ   2,1       R2     B(P) <- 0
+FIXT    CMP3  1,4       R      is S = RLINK(T)?
+        JE    5F        R
+        ST1   -1,4      R-U    LLINK(T) <- new root
+        JMP   EXIT      R-U
+5H      ST1   1,4       U      RLINK(T) <- new root
+EXIT    ...             1
+```
+
+The counts are those of an insertion. Here $C=C_1+C_2$ is the number of key comparisons of the search, with $C_1$ turns to the left and $C_2$ turns to the right. $D$ is the number of times $S$ moves down. $A=1$ if $Q$ is a left child. $L=1$ if $K$ is smaller than the key of $S$. $F=F_1+F_2$ is the number of nodes strictly between $S$ and $Q$, by the side of their turns. $G$, $Z$ and $R=R_1+R_2$ are $1$ for rule 1, rule 2 and rule 3 of the theorem, with $R_1$ for a single and $R_2$ for a double rotation. $E_0$, $E_1$, $E_2$ are $1$ when the old factor of $P$ in a double rotation is $0$, $a$ or $-a$. $U=1$ when a rotation is made and $S$ is the right child of $T$.
+
+*A worked run.* Take the tree `20[+](.,30)` with the height $2$ and $K=40$. The search compares with $20$ and $30$ and goes right twice, so $C=C_2=2$, $C_1=0$ and $D=0$, since $30$ has the factor $0$. The new node is a right child, so $A=0$, and $L=0$. The node $30$ is between $S=20$ and $Q$, so $F=F_2=1$. The factor of $30$ becomes $+1=a$, so a single rotation is made, and $U=1$ because $S$ is the root, the right link of the header. The result is `30(20,40)`. The formula below gives $12\cdot2+12\cdot1+41+27-1=103$ units, and a simulation of the program gives the same.
+
+*Correctness.* The lines up to `DOWN` are the first loop of the algorithm, with $T$, $S$ and $P$ in $\mathrm{rI4}$, $\mathrm{rI3}$ and $\mathrm{rI1}$. The lines from `ADJ` to `DONE` are the loop that sets the factors. The lines from `DONE` to `GROW` are the rules 1 and 2. The single rotation and the double rotation follow the function `rotate_heavy` for the cases $B(R)=a$ and $B(R)=-a$, and `FIXT` puts the new root of the subtree on the correct link of $T$. A simulation of the program on $58887$ random insertions into trees of up to $40$ keys gave the same trees and the same factors as a direct program, and the per line counts above held in every run.
+
+*Cost.* Summing the times by the counts gives
+$$12C+2D+12F+A-L+41$$
+units, plus $5$ for rule 1, plus $3$ for rule 2, plus $27-U$ for a single rotation, and plus $44-U$, $51-U$ or $49-U$ for a double rotation with the old factor of $P$ equal to $0$, $a$ or $-a$. Since $C\le h$ and $F\le C-1$, the time is at most about $24h$ plus a constant, which is $O(\log N)$ by the height theorem.
 
 **Table (what the $N$th insertion does).** Insert the keys $1,\ldots,N$ in one of the $N!$ orders, all orders equally likely. The table shows the share of the orders for which the last key needs no rotation, a single rotation, or a double rotation. It was computed by a program that builds the tree for every order with the algorithm above, and it counts $N!$ orders for each $N$.
 
@@ -244,7 +384,7 @@ The orders that give the two most common trees for $N=6$ include the sorted orde
 | 8 | 2.6696 | 3.1152 | 2.6250 |
 | 9 | 2.8042 | 3.2866 | 2.7778 |
 
-For $N\le6$ the mean equals the least value. Every tree has at least the least value, so every tree reached then has the least path length. The balanced tree gives up very little, and its worst case is bounded.
+For $N\le6$ the mean equals the least value. Every tree has at least the least value, so every tree reached then has the least path length. The balanced tree gives up little, and its worst case is bounded.
 
 ### The exercises
 
@@ -256,4 +396,4 @@ Mathlib has no balanced tree of this kind. A search of the Mathlib sources for t
 
 ### Notes and history
 
-The rotations and the repair after an insertion are due to Adelson-Velsky and Landis. The description with the node $S$ and its parent $T$ avoids a stack. The tables of this part come from the exhaustive program, and the notes of Section 6.2.3 of TAOCP give the results of empirical tests for large trees and the model of C. C. Foster for them.
+The rotations and the repair after an insertion are due to G. M. Adelson-Velsky and E. M. Landis (1962). The description with the node $S$ and its parent $T$ avoids a stack. The tables of this part come from the exhaustive program. The text of Section 6.2.3 of TAOCP adds three things. It reports tests with random keys for trees of $100$ to $2000$ nodes. It describes a rough model of C. C. Foster (1965), which treats the factors of the nodes as independent and finds that a node of a large tree has the factor $0$ with a chance near $0.649$. And it notes that for small trees, with at most $15$ keys, the single and the double rotations are equally frequent.

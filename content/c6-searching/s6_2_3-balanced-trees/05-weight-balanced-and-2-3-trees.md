@@ -1,7 +1,7 @@
 ---
 title: Weight-balanced trees and 2-3 trees
 follows: "6.2.3"
-nodes: ["6.2.3-def-weight-balanced", "6.2.3-def-two-three", "6.2.3-thm-two-three-height", "6.2.3-alg-insert-two-three"]
+nodes: ["6.2.3-note-weight", "6.2.3-thm-weight-height", "6.2.3-def-two-three", "6.2.3-thm-two-three-height", "6.2.3-alg-insert-two-three"]
 sources: [Knu98]
 reads_with: []
 requires: [P4, P5]
@@ -9,13 +9,13 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Weight-balanced trees and 2-3 trees
 
 ### Overview
 
-The height-balanced tree is one way to keep a search tree shallow. This part treats two others. The weight-balanced tree bounds the ratio of the sizes of the two subtrees at each node, instead of the ratio of their heights. The 2-3 tree gives up the binary shape: a node holds one or two keys and has two or three children, and all leaves lie at the same depth. The part defines both, proves the bounds on the height of a 2-3 tree, gives the insertion by splitting with a run by hand, and ends with the table of the exercises of Section 6.2.3.
+The height-balanced tree is one way to keep a search tree shallow. This part treats two others. The weight-balanced tree bounds the ratio of the sizes of the two subtrees at each node, instead of the ratio of their heights. The 2-3 tree gives up the binary shape: a node holds one or two keys and has two or three children, and all leaves lie at the same depth. The part defines both, proves a bound on the height of each, gives the insertion by splitting with a run by hand, and ends with the table of the exercises of Section 6.2.3.
 
 ### The ideas
 
@@ -27,10 +27,10 @@ The height-balanced tree is one way to keep a search tree shallow. This part tre
 
 ### Definitions, results and proofs
 
-**Definition C6.6.2.3.20 (weight-balanced tree).** For a node with a left subtree of $l$ nodes and a right subtree of $r$ nodes, write $l'=l+1$ and $r'=r+1$ for the numbers of external nodes. The node is weight-balanced if
+**Definition C6.6.2.3.26 (weight-balanced tree).** For a node with a left subtree of $l$ nodes and a right subtree of $r$ nodes, write $l'=l+1$ and $r'=r+1$ for the numbers of external nodes. The node is weight-balanced if
 $$\sqrt2-1<\frac{l'}{r'}<\sqrt2+1.$$
 
-Node: 6.2.3-def-weight-balanced · Lean: not yet stated
+Node: 6.2.3-note-weight · Lean: not yet stated
 
 A tree is weight-balanced if every node is weight-balanced. The empty tree is weight-balanced.
 
@@ -39,6 +39,18 @@ A tree is weight-balanced if every node is weight-balanced. The empty tree is we
 *Example.* The tree `2(1,4(3,.))` has four nodes. At the root $l'=2$ and $r'=3$, and $2/3$ lies between $0.414$ and $2.414$. At the node $4$ the numbers are $l'=2$ and $r'=1$, and the ratio $2$ is less than $2.414$. The nodes $1$ and $3$ have the ratio $1$. So the tree is weight-balanced.
 
 *Example.* The tree `1(.,2(.,3))` is not weight-balanced. At the root $l'=1$ and $r'=3$, and $1/3<0.414$. The same tree is not height-balanced either.
+
+**Theorem C6.6.2.3.27 (height of a weight-balanced tree, added by C6).** A weight-balanced tree with $N\ge1$ internal nodes has the height $h\le2\lg(N+1)-1$.
+
+Node: 6.2.3-thm-weight-height · Lean: not yet stated
+
+*Explanation.* Each step down keeps less than $1/\sqrt2$ of the external nodes, so two steps at least halve them. The bound is weaker than the bound $1.4405\lg(N+2)$ of the height-balanced tree.
+
+*Example.* For $N=1$ the tree has the height $1=2\lg2-1$, so the bound is reached.
+
+*Example.* A program found the largest height of a weight-balanced tree for every $N<3000$, by a recurrence over the size of the left subtree. For $N=1000$ it is $17$, below the bound $18.93$. Over all $2\le N<3000$ the ratio of the largest height to $\lg(N+1)$ never exceeds $1.79$.
+
+*Proof.* Let a node have $l'$ external nodes on the left and $r'$ on the right. From $l'/r'<\sqrt2+1$ follows $l'/(l'+r')<(\sqrt2+1)/(\sqrt2+2)=1/\sqrt2$. The same holds for $r'$, by the symmetry of the condition. So each child has less than $1/\sqrt2$ of the external nodes of its parent. The root has $N+1$ external nodes. Let $h\ge2$ and take an internal node $v$ on the level $h-1$, counting the root as level $0$. It exists because the height is $h$, and its subtree has at least $2$ external nodes. Going down $h-1$ steps from the root gives $2<(N+1)\,2^{-(h-1)/2}$. So $2^{(h+1)/2}<N+1$ and $h<2\lg(N+1)-1$. For $h=1$ the tree has $N=1$ and the bound holds with equality. $\square$
 
 *Remark.* Height balance and weight balance give different families of trees. The table counts the trees of each family for $N$ nodes. A height-balanced tree is counted if every node has subtrees whose heights differ by at most $1$. Both counts come from a recurrence over the size of the left subtree, evaluated in exact integers.
 
@@ -49,7 +61,7 @@ A tree is weight-balanced if every node is weight-balanced. The empty tree is we
 
 The two rows agree up to $N=9$, differ at $N=10,11,12$, and agree again at $N=13,14$. The count for $N=3$ is $1$ in both rows, because the path of three nodes is in neither family and the full tree is in both.
 
-**Definition C6.6.2.3.21 (2-3 tree).** A 2-3 tree is either empty, or a tree in which every internal node has either one key and two children (a 2-node), or two keys and three children (a 3-node), and all the leaves are at the same depth. The keys of a node are in increasing order, and the keys of each child lie between the keys that surround it in the parent. A leaf has one or two keys and no children. The height is the number of levels, so the empty tree has height $0$ and a single leaf has height $1$.
+**Definition C6.6.2.3.28 (2-3 tree).** A 2-3 tree is either empty, or a tree in which every internal node has either one key and two children (a 2-node), or two keys and three children (a 3-node), and all the leaves are at the same depth. The keys of a node are in increasing order, and the keys of each child lie between the keys that surround it in the parent. A leaf has one or two keys and no children. The height is the number of levels, so the empty tree has height $0$ and a single leaf has height $1$.
 
 Node: 6.2.3-def-two-three · Lean: not yet stated
 
@@ -57,7 +69,7 @@ Node: 6.2.3-def-two-three · Lean: not yet stated
 
 *Example.* The tree `[20 40]{[10],[30],[50 60]}` has a 3-node as root and three leaves. Its height is $2$ and it has $6$ keys. A tree whose root is a 2-node with one leaf and one 2-node child is not a 2-3 tree, because the leaves would lie at different depths.
 
-**Theorem C6.6.2.3.22 (height of a 2-3 tree).** A 2-3 tree of height $h$ has between $2^h-1$ and $3^h-1$ keys. So a 2-3 tree with $N$ keys has $\log_3(N+1)\le h\le\lg(N+1)$.
+**Theorem C6.6.2.3.29 (height of a 2-3 tree).** A 2-3 tree of height $h$ has between $2^h-1$ and $3^h-1$ keys. So a 2-3 tree with $N$ keys has $\log_3(N+1)\le h\le\lg(N+1)$.
 
 Node: 6.2.3-thm-two-three-height · Lean: not yet stated
 
@@ -76,7 +88,7 @@ Node: 6.2.3-thm-two-three-height · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Algorithm C6.6.2.3.23 (insertion into a 2-3 tree by splitting).** Input: a 2-3 tree and a new key $K$ not in it. Output: a 2-3 tree with the keys of the old tree and $K$.
+**Algorithm C6.6.2.3.30 (insertion into a 2-3 tree by splitting).** Input: a 2-3 tree and a new key $K$ not in it. Output: a 2-3 tree with the keys of the old tree and $K$.
 
 Node: 6.2.3-alg-insert-two-three · Lean: not yet stated
 
@@ -173,4 +185,4 @@ The balanced trees of this section are not stated in Lean yet. The Fibonacci cou
 
 ### Notes and history
 
-The height-balanced tree is due to G. M. Adelson-Velsky and E. M. Landis (1962).
+The height-balanced tree is due to G. M. Adelson-Velsky and E. M. Landis (1962). The weight-balanced trees were studied by J. Nievergelt, E. M. Reingold and C. K. Wong. Section 6.2.3 of TAOCP notes that the single and the double rotations also keep the weight balance under insertion, although one insertion may need several of them, and that the rank field already holds the left weight. The 2-3 trees were introduced by J. E. Hopcroft in 1970 and are described in Chapter 4 of the book of Aho, Hopcroft and Ullman (1974). R. Bayer (1971) represented a 2-3 tree as a binary tree with one bit per node, and the later red-black trees grew from this idea (R. Bayer 1972, L. J. Guibas and R. Sedgewick 1978).
