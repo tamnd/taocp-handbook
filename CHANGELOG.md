@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- X3: solutions of the exercises 1 to 12 of Section 5.2.4.
 - Handbook C5 section 5.2.2 (sorting by exchanging), part 1: introduction, bubble sort and merge exchange, exercises 1 to 16.
 - X3: solutions of the exercises 1 to 12 of Section 5.1.2.
 - C5: Section 5.2.1 third part (list insertion, multiple lists, the mean cost by harmonic sums) (Refers to tamnd/taocp#7, S6).
