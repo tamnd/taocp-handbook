@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Runs, passes, the tape and disk models, and the balanced merge
@@ -165,14 +165,14 @@ Round 1 merges $(4,2,5)$ into 11, $(3,6,2)$ into 11, $(4,3,5)$ into 12 and $(2,4
 
 ### The exercises
 
-The table lists the 4 exercises of Section 5.4. The ratings and markers come from the map. The Topic column gives the subject in one phrase. X3 has no solutions of Section 5.4 yet.
+The table lists the 4 exercises of Section 5.4. The ratings and markers come from the map. The Topic column gives the subject in one phrase. The Solution column names the place of the solution in X3.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.4-1 | 15 |  | why the internal sort of the first phase is kept, instead of merging single records from the start | not yet stated | not yet in X3 |
-| 5.4-2 | 10 |  | the tape contents and the passes of the 3-tape balanced merge with $P=2$ on the five-million-record example, against the 4-tape merge | not yet stated | not yet in X3 |
-| 5.4-3 | 20 |  | the number of passes of the balanced $(P,T-P)$-way merge for $S$ initial runs, exact for $T=2P$ and approximate for large $S$ | not yet stated | not yet in X3 |
-| 5.4-4 | 15 | HM | the value of $P$ with $1\le P<T$ that makes $P(T-P)$ largest | not yet stated | not yet in X3 |
+| 5.4-1 | 15 |  | why the internal sort of the first phase is kept, instead of merging single records from the start | not yet stated | X3, Exercise 5.4-1 |
+| 5.4-2 | 10 |  | the tape contents and the passes of the 3-tape balanced merge with $P=2$ on the five-million-record example, against the 4-tape merge | not yet stated | X3, Exercise 5.4-2 |
+| 5.4-3 | 20 |  | the number of passes of the balanced $(P,T-P)$-way merge for $S$ initial runs, exact for $T=2P$ and approximate for large $S$ | not yet stated | X3, Exercise 5.4-3 |
+| 5.4-4 | 15 | HM | the value of $P$ with $1\le P<T$ that makes $P(T-P)$ largest | not yet stated | X3, Exercise 5.4-4 |
 
 ### Lean
 

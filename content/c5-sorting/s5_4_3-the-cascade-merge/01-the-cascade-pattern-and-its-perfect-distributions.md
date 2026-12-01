@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## The cascade pattern and its perfect distributions
@@ -83,11 +83,11 @@ Node: 5.4.3-thm-perfect · Lean: not yet stated
 | 5 | 5 | (85, 75, 56, 30) | 246 | 5 | 1230 |
 | 5 | 6 | (246, 216, 160, 85) | 707 | 6 | 4242 |
 
-**Theorem C5.5.4.3.3 (growth of the cascade numbers, added by the handbook).** Let $p\ge2$, $\theta=\pi/(4p+2)$, $\lambda=1/(2\sin\theta)$ and $v_k=\cos((2k-1)\theta)$ for $1\le k\le p$. Then the following facts hold. (a) The numbers $v_k$ are positive and $v_1+\cdots+v_{p+1-k}=\lambda v_k$ for $1\le k\le p$. (b) For every $k$ there is a constant $r<\lambda$ with $c_k^{(n)}=\lambda^n\,v_1v_k/(v_1^2+\cdots+v_p^2)+O(r^n)$. (c) The totals satisfy $t_n=C\lambda^n+O(r^n)$ with $C=v_1(v_1+\cdots+v_p)/(v_1^2+\cdots+v_p^2)>0$, so $t_n/t_{n-1}\to\lambda$. (d) For $S=t_n$ the number of passes is $n=(\ln S-\ln C)/\ln\lambda+o(1)$.
+**Theorem C5.5.4.3.3 (growth of the cascade numbers, TAOCP Section 5.4.3).** Let $p\ge2$, $\theta=\pi/(4p+2)$, $\lambda=1/(2\sin\theta)$ and $v_k=\cos((2k-1)\theta)$ for $1\le k\le p$. Then the following facts hold. (a) The numbers $v_k$ are positive and $v_1+\cdots+v_{p+1-k}=\lambda v_k$ for $1\le k\le p$. (b) For every $k$ there is a constant $r<\lambda$ with $c_k^{(n)}=\lambda^n\,v_1v_k/(v_1^2+\cdots+v_p^2)+O(r^n)$. (c) The totals satisfy $t_n=C\lambda^n+O(r^n)$ with $C=v_1(v_1+\cdots+v_p)/(v_1^2+\cdots+v_p^2)>0$, so $t_n/t_{n-1}\to\lambda$. (d) For $S=t_n$ the number of passes is $n=(\ln S-\ln C)/\ln\lambda+o(1)$.
 
 Node: 5.4.3-thm-growth · Lean: not yet stated
 
-*Explanation.* Part (a) is a trigonometric identity and it gives the eigenvalue and the eigenvector. Part (b) and (c) say that the totals grow by the factor $\lambda$ per level, with a constant $C$ that is found from the eigenvector. Part (d) says that the passes grow like $\ln S/\ln\lambda$. Table 2 lists $\lambda$, $C$ and the coefficient $1/\ln\lambda$ for $T=3$ to 10, next to the coefficient of the polyphase merge from Table 3 of Section 5.4.2. The constant $C$ has no simpler form in this text, and Table 2 gives its values.
+*Explanation.* Part (a) is a trigonometric identity and it gives the eigenvalue and the eigenvector. Part (b) and (c) say that the totals grow by the factor $\lambda$ per level, with a constant $C$ that is found from the eigenvector. Part (d) says that the passes grow like $\ln S/\ln\lambda$. Table 2 lists $\lambda$, $C$ and the coefficient $1/\ln\lambda$ for $T=3$ to 10, next to the coefficient of the polyphase merge from Table 3 of Section 5.4.2. The constant $C$ has a closed form. Part (a) with $k=1$ gives $v_1+\cdots+v_p=\lambda v_1$. The identity $\sum_{k=1}^p\cos((2k-1)x)=\sin(2px)/(2\sin x)$ at $x=2\theta=\pi/(2p+1)$ gives $\sum_{k=1}^p\cos((4k-2)\theta)=\sin(\pi-2\theta)/(2\sin2\theta)=1/2$, so $v_1^2+\cdots+v_p^2=p/2+1/4=(2T-1)/4$. So $C=4\lambda\cos^2\theta/(2T-1)$. For $T=3$ this is $1.171$, as in Table 2.
 
 *Example 1.* Take $T=3$, so $p=2$ and $\theta=\pi/10$. Then $\lambda=1/(2\sin18^\circ)=1.6180$, $v=(0.9511,0.5878)$ and the partial sums are $1.5388$ and $0.9511$. These equal $\lambda v_1=1.5388$ and $\lambda v_2=0.9511$. The totals $t_n$ are $1,2,3,5,8,\ldots$, which are Fibonacci numbers, and $\lambda$ is the golden ratio.
 

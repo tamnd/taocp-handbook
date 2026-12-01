@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## P-way merging and the tree of losers
@@ -70,7 +70,7 @@ The other nodes have no leaf $P+c$ in their subtree. Their winners and losers do
 
 Now go up the path. Before the first iteration, $q=c$ is the winner of the leaf. Suppose that before the iteration at node $t$ the slot $q$ is the $\prec$-least slot among the leaves of the path child of $t$ under the new keys. The sibling subtree has the winner $L[t]$. The match at node $t$ is therefore between $q$ and $L[t]$. The $\prec$-lesser one is the new winner of $t$ and the other is the new loser. The code puts the loser in $L[t]$ and keeps the winner in $q$. So after node $t$ the slot $q$ is the least slot below $t$, and $L[t]$ is the loser. After node 1, $q$ is the least slot of all, which is the new champion. This holds for every sibling subtree, so $(L,c)$ is the tree of losers for the new keys.
 
-The number of iterations is the number of nodes on the path from leaf $P+c$ to node 1. The node numbers on the path are $\lfloor(P+c)/2^j\rfloor$ for $j=1,2,\ldots$ down to 1, which are $\lfloor\lg(P+c)\rfloor$ values. Since $P+c\le2P-1$, the count is at most $\lfloor\lg(2P-1)\rfloor$. Let $2^m<P\le2^{m+1}$, so $\lceil\lg P\rceil=m+1$. Then $2P-1<2^{m+2}$, so $\lfloor\lg(2P-1)\rfloor\le m+1$. If $P=2^m$, then $\lfloor\lg(2P-1)\rfloor=m=\lceil\lg P\rceil$. In both cases the count is at most $\lceil\lg P\rceil$.
+The number of iterations is the number of nodes on the path from leaf $P+c$ to node 1. The node numbers on the path are $\lfloor(P+c)/2^j\rfloor$ for $j=1,2,\ldots$ down to 1, which are $\lfloor\lg(P+c)\rfloor$ values. Since $P+c\le2P-1$, the count is at most $\lfloor\lg(2P-1)\rfloor$. Let $2^m<P\le2^{m+1}$, so $\lceil\lg P\rceil=m+1$. Then $2P-1<2^{m+2}$, so $\lfloor\lg(2P-1)\rfloor\le m+1$. Every $P\ge2$ has such an $m\ge0$, so the count is at most $\lceil\lg P\rceil$.
 
 *Check.* The count formula on the two examples: $P+c=6$ gives $\lfloor\lg6\rfloor=2$ comparisons, and $P+c=3$ gives $\lfloor\lg3\rfloor=1$. Both agree with the runs above.
 
@@ -147,9 +147,9 @@ procedure PWayMerge(runs rho[0..P-1]):               # P >= 2
 | 9 | 58 | 1 | $\infty$, 90, 77, 63 | 2, 1, 3 | 4 | 2 |
 | 10 | 63 | 4 | $\infty$, 90, 77, $\infty$ | 2, 1, 4 | 3 | 2 |
 | 11 | 77 | 3 | $\infty$, 90, $\infty$, $\infty$ | 3, 1, 4 | 2 | 2 |
-| 12 | 90 | 2 | $\infty$, $\infty$, $\infty$, $\infty$ | 3, 2, 4 | none | 2 |
+| 12 | 90 | 2 | $\infty$, $\infty$, $\infty$, $\infty$ | 3, 2, 4 | 1 | 2 |
 
-The build matches Definition C5.5.4.1.2, Example 1 with the run numbers $j=$ slot $+1$. In step 1, the champion is run 3 with key 9. The new front of $R_3$ is 40. At node 3 it meets the loser run 4 (35), and run 4 moves up. At node 1 run 4 (35) meets run 1 (14), and run 1 wins. So the losers are $4,2,3$ and the champion is run 1. The output is $9,14,22,27,31,35,40,41,58,63,77,90$. The cost is $3+12\cdot2=27$ comparisons, the bound of Theorem C5.5.4.1.4. A scan of the four fronts costs up to $3$ comparisons per output, so up to $36$ in all.
+The build matches Definition C5.5.4.1.2, Example 1 with the run numbers $j=$ slot $+1$. In step 1, the champion is run 3 with key 9. The new front of $R_3$ is 40. At node 3 it meets the loser run 4 (35), and run 4 moves up. At node 1 run 4 (35) meets run 1 (14), and run 1 wins. So the losers are $4,2,3$ and the champion is run 1. After step 12 the champion is run 1 with the key $\infty$, so the loop ends. The output is $9,14,22,27,31,35,40,41,58,63,77,90$. The cost is $3+12\cdot2=27$ comparisons, the bound of Theorem C5.5.4.1.4. A scan of the four fronts costs up to $3$ comparisons per output, so up to $36$ in all.
 
 *Correctness.* Invariant: before each test of the outer loop, $(L,c)$ is the tree of losers of the front keys, and the records output so far are the least records of the input, in the order of the merge of Definition C5.5.4.1.1. The build gives the tree of losers, and the output is empty. If $key[c]\ne\infty$, the champion is the $\prec$-least front, which is the next record of the merge. It is output and removed, and Lemma C5.5.4.1.3 restores the tree. When the loop ends, the champion has key $\infty$, so every run is empty and every record was output once.
 
@@ -157,20 +157,20 @@ The build matches Definition C5.5.4.1.2, Example 1 with the run numbers $j=$ slo
 
 ### The exercises
 
-The table lists the exercises 1 to 10 of Section 5.4.1. The ratings and markers come from the map. The Topic column gives the subject in one phrase. X3 has no solutions of Section 5.4.1 yet.
+The table lists the exercises 1 to 10 of Section 5.4.1. The ratings and markers come from the map. The Topic column gives the subject in one phrase. The Solution column names the place of the solution in X3.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.4.1-1 | 10 |  | the fourth step of the four-way merge example that opens the section | not yet stated | not yet in X3 |
-| 5.4.1-2 | 12 |  | the changes to the tree of losers when one front key is replaced by a much larger key | not yet stated | not yet in X3 |
-| 5.4.1-3 | 16 |  | the output of four-way replacement selection on the words of a sentence, in alphabetic order | not yet stated | not yet in X3 |
-| 5.4.1-4 | 16 |  | four-way natural selection on the same sentence, with a reservoir of 4 records | not yet stated | not yet in X3 |
-| 5.4.1-5 | 00 |  | true or false: the tree method works only if $P$ is a power of 2 or a sum of two powers of 2 | not yet stated | not yet in X3 |
-| 5.4.1-6 | 15 |  | the small changes that make the selection algorithm valid for every $P\ge1$ | not yet stated | not yet in X3 |
-| 5.4.1-7 | 17 |  | what the selection algorithm does when there is no input | not yet stated | not yet in X3 |
-| 5.4.1-8 | 20 |  | why a real key equal to the sentinel $\infty$ can break the algorithm, and how to avoid a true $\infty$ | not yet stated | not yet in X3 |
-| 5.4.1-9 | 23 | ▶ | making some runs ascending and others descending, as a function of the run counter | not yet stated | not yet in X3 |
-| 5.4.1-10 | 26 |  | why the starting losers need not match an actual tournament, when the build sets them in an arbitrary order | not yet stated | not yet in X3 |
+| 5.4.1-1 | 10 |  | the fourth step of the four-way merge example that opens the section | not yet stated | X3, Exercise 5.4.1-1 |
+| 5.4.1-2 | 12 |  | the changes to the tree of losers when one front key is replaced by a much larger key | not yet stated | X3, Exercise 5.4.1-2 |
+| 5.4.1-3 | 16 |  | the output of four-way replacement selection on the words of a sentence, in alphabetic order | not yet stated | X3, Exercise 5.4.1-3 |
+| 5.4.1-4 | 16 |  | four-way natural selection on the same sentence, with a reservoir of 4 records | not yet stated | X3, Exercise 5.4.1-4 |
+| 5.4.1-5 | 00 |  | true or false: the tree method works only if $P$ is a power of 2 or a sum of two powers of 2 | not yet stated | X3, Exercise 5.4.1-5 |
+| 5.4.1-6 | 15 |  | the small changes that make the selection algorithm valid for every $P\ge1$ | not yet stated | X3, Exercise 5.4.1-6 |
+| 5.4.1-7 | 17 |  | what the selection algorithm does when there is no input | not yet stated | X3, Exercise 5.4.1-7 |
+| 5.4.1-8 | 20 |  | why a real key equal to the sentinel $\infty$ can break the algorithm, and how to avoid a true $\infty$ | not yet stated | X3, Exercise 5.4.1-8 |
+| 5.4.1-9 | 23 | ▶ | making some runs ascending and others descending, as a function of the run counter | not yet stated | X3, Exercise 5.4.1-9 |
+| 5.4.1-10 | 26 |  | why the starting losers need not match an actual tournament, when the build sets them in an arbitrary order | not yet stated | X3, Exercise 5.4.1-10 |
 
 ### Lean
 
