@@ -52,6 +52,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Fixed
 
+- X2: audit of the solutions of Section 3.3.3: five ratings and two ▶ marks corrected, a wrong boundary term in the cell formula of 3.3.3-19, a wrong argument in a check of 3.3.3-18, a wrong sum in a check of 3.3.3-20, the missing negative multipliers in 3.3.3-22, the task of 3.3.3-26 restated for U1, U2, U3, the algorithm of 3.3.3-17 in handbook pseudocode, and four false remarks removed.
 - X2: the check of 3.2.1.3-2 says that its byte size 4 is a scaled-down model, not a legal MIX byte.
 - X2: the check of 3.2.1.1-5 says that its byte size 4 is a scaled-down model, not a legal MIX byte.
 - C3: the worked MIX examples of Sections 3.2.1.1 and 3.2.1.3 used a decimal MIX with byte size 10, which is invalid; they now use byte size 100 (ten digit words) with every number recomputed, and the check of X2 exercise 3.2.1.3-2 follows.
