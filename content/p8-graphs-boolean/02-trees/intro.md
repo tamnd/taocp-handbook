@@ -1,0 +1,7 @@
+# Trees and their counts
+
+A tree is a connected graph with no cycle. Trees are the cheapest way to connect a set of vertices, and they are the shape of every hierarchy: the call tree of a program, the parse tree of a formula, the search tree of a backtrack. TAOCP treats trees in Section 2.3 as data structures and in Section 2.3.4 as graphs. This chapter treats them as graphs and answers three questions: when is a graph a tree, how to find a best spanning tree of a weighted graph, and how many trees a graph contains.
+
+Section 2.1 gives the equivalent forms of the definition, proves the edge count $n - 1$, and finds the centre of a tree. Section 2.2 defines spanning trees, proves the exchange property, and proves the correctness of the greedy algorithm of Kruskal and of the algorithm of Prim. Section 2.3 gives the code of Prüfer, which pairs each tree on $n$ labelled vertices with a word of length $n - 2$, and so proves the formula $n^{n-2}$ of Cayley and several refinements. Section 2.4 proves the matrix-tree theorem: the number of spanning trees of any graph is a determinant of its Laplacian matrix.
+
+Each count in the chapter comes from a program that lists all trees or all spanning trees of the small graph in question. The chapter uses Chapter 1 and the determinant of a square matrix from linear algebra. The determinant facts that Section 2.4 needs, in particular the formula of Cauchy and Binet, are proved there.
