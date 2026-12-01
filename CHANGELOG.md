@@ -19,6 +19,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X3: solutions of the exercises 34 to 44 of Section 5.1.4.
 
 ### Fixed
+- C5 Section 5.1.2: audit: the first factor in Example 2 of Corollary C5.5.1.2.10 is binom(3,0).
 - C5 Section 5.1.1: audit: the proof of Theorem C5.5.1.1.11 cites Algorithm C5.5.1.1.16 and has three parts, and the notes credit Cramer with the concept of an inversion.
 - C5 Section 5.1: audit: the notes credit Cramer (1750) with the concept of an inversion, not the term.
 - C5 Chapter 5 opening: audit: the rock, paper and scissors example no longer claims that no sorted list exists (three of the six orders satisfy (1)).
