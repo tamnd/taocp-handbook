@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- P1 Chapter 1, Logic and quantifiers: statements, the laws of logic and quantifiers, with 28 exercises and their solutions.
 - P1: the outline and the volume file.
 
 ## v0.0.7 - 2026-12-01
