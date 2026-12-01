@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Fixed
 
+- C3: audit of Section 3.4.2: algorithm cross-references off by one, the proof of part (a) and an Ideas paragraph that answered Exercises 3.4.2-2, 3.4.2-3 and 3.4.2-7, the book's own 13! example replaced, the reservoir cost no longer derives Exercise 3.4.2-11, the solution links and kinds of Exercises 3.4.2-11 to 3.4.2-19, the Lean folder claim.
 - X2: audit of Section 3.4.2: proofs in place of computer checks for 8(d), the group order in 13, the doubling lemma of 14 and all three parts of 18, the task of 19 restated (products of fewer than n factors, any subset in (c)), the tasks of 8(b), 8(c) and 13, a wrong cancellation note in 6 and a false n=2 claim in 18, copied examples and procedures in 7, 8, 12, 14 and 15 replaced, two ratings, two ▶ marks, the rating order of the introduction, hints that gave the answer in 8 and 16, and seeded runs with exact figures in 1 to 4, 8, 11, 14, 16 and 19.
 
 ## v0.0.10 - 2026-12-01

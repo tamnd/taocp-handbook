@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Samples and shuffles
 
@@ -21,13 +21,13 @@ Section 3.4.2 of TAOCP treats two problems on finite sets. The first is the rand
 
 **Decide one record at a time.** A sample is a subset, and the records come in order. At each record the algorithm decides to take it or to skip it, with a probability that depends on how many are still needed and how many records remain. If the probabilities are right, the subset is uniform.
 
-**A conditional probability is not a marginal probability.** The probability to take record $t$, given what happened before, changes with $t$. The probability to take record $t$ without the condition is $n/N$ for every $t$. Exercise 3.4.2-3 asks the reader to reconcile the two statements, and the proofs below do it by induction on what remains.
+**The rule changes along the way.** The probability to take record $t$ depends on how many records were taken before it, so it changes from record to record. The final sample is still uniform, and each record ends in it with the probability $n/N$. Exercise 3.4.2-3 asks how both statements can hold; its solution is in X2.
 
 **Keep a sample of what has been seen.** When $N$ is unknown, keep a uniform sample of the first $t$ records. The record $t+1$ enters with probability $n/(t+1)$ and, if it enters, takes the place of a random member of the sample. Then the sample of the first $t+1$ records is uniform again.
 
 **Build the order from the end.** A permutation of $t$ objects is built by choosing which object goes last (one of $t$), then which goes second to last (one of the remaining $t-1$), and so on. The exchange shuffle does this in place.
 
-**The state of the generator limits the result.** The whole shuffle is a function of the numbers drawn. If the generator has $m$ possible states at the start, at most $m$ permutations can occur. A shuffle of $13$ objects driven by a $32$-bit state misses most of the $13!$ orders.
+**The state of the generator limits the result.** The whole shuffle is a function of the numbers drawn. If the generator has $m$ possible states at the start, at most $m$ permutations can occur. A shuffle of $9$ objects driven by a $16$-bit state reaches at most $18\%$ of the $9!$ orders.
 
 ### Definitions, results and proofs
 
@@ -39,27 +39,27 @@ Node: none · Lean: not yet stated
 
 *Example.* For $N=5$ and $n=2$ the sample space has $10$ subsets, each with the probability $\frac1{10}$, and record $4$ lies in $4$ of them, so it is chosen with probability $\frac4{10}=\frac25=n/N$. For $t=3$ the $6$ orders each have probability $\frac16$.
 
-**Theorem C3.3.4.2.2 (each sample and each shuffle is uniform, TAOCP 3.4.2-thm-uniform).** (a) Selection sampling (Algorithm C3.3.4.2.3) gives a uniform sample of $n$ from $N$, and it never reads beyond record $N$. (b) Reservoir sampling (Algorithm C3.3.4.2.4) applied to a file of $T\ge n$ records gives a uniform sample of $n$ from $T$, whatever $T$ is. (c) The exchange shuffle (Algorithm C3.3.4.2.5) applied to $t$ objects gives a uniform permutation, provided the integers $k$ drawn are independent and uniform on their ranges.
+**Theorem C3.3.4.2.2 (each sample and each shuffle is uniform, TAOCP Section 3.4.2).** (a) Selection sampling (Algorithm C3.3.4.2.4) gives a uniform sample of $n$ from $N$, and it never reads beyond record $N$. (b) Reservoir sampling (Algorithm C3.3.4.2.5) applied to a file of $T\ge n$ records gives a uniform sample of $n$ from $T$, whatever $T$ is. (c) The exchange shuffle (Algorithm C3.3.4.2.6) applied to $t$ objects gives a uniform permutation, provided the integers $k$ drawn are independent and uniform on their ranges.
 
 Node: 3.4.2-thm-uniform · Lean: not yet stated
 
-*Explanation.* The three parts are three inductions, each on the number of items that remain. They are proofs of correctness of the algorithms, and the algorithms follow in the next part. The book states the unbiasedness in the text, and Exercise 3.4.2-7 proves part (a) by multiplying the probabilities along the one path that gives a fixed subset. The proof of (a) below differs: it uses induction on the records that remain.
+*Explanation.* The three parts are the correctness of the three algorithms, which follow in the next part. Part (a) is the content of two exercises of the section: Exercise 3.4.2-7 for the uniform law and Exercise 3.4.2-2 for the bound on the records read. Their solutions are in X2, and this chapter checks part (a) on a small case only. Parts (b) and (c) are inductions, on the records read and on the places that remain.
 
 *Example.* For $N=5$, $n=2$, listing all paths of selection sampling gives the $10$ subsets, each with the exact probability $\frac1{10}$ (checked with fractions). For reservoir sampling with $n=2$ and $T=5$ there are $3\cdot4\cdot5=60$ equally likely choices of the three random integers, and each of the $10$ subsets comes from exactly $6$ of them (checked). For the shuffle of $4$ objects the $4\cdot3\cdot2=24$ choices of $(k_4,k_3,k_2)$ give $24$ different orders, each once (checked).
 
-*Proof of (a).* Let $Q(M,r)$ be the statement: with $M$ records left and $r$ still to take, $0\le r\le M$, the algorithm takes each $r$-subset of the $M$ records with probability $1/\binom Mr$. The algorithm takes the next record with probability $r/M$. The statement $Q(M,0)$ holds (nothing is taken) and so does $Q(r,r)$ (the probability to take is $1$). For $0<r<M$ use induction on $M$. A subset $A$ that contains the next record has probability $\frac rM\cdot\frac1{\binom{M-1}{r-1}}$ by $Q(M-1,r-1)$, and this equals $1/\binom Mr$ since $\binom Mr=\frac Mr\binom{M-1}{r-1}$. A subset that does not contain it has the probability $\big(1-\frac rM\big)\frac1{\binom{M-1}r}=\frac{M-r}M\cdot\frac1{\binom{M-1}r}$, and this equals $1/\binom Mr$ since $\binom Mr=\frac M{M-r}\binom{M-1}r$. The case $M=N$, $r=n$ is the claim. The algorithm stops as soon as $r=0$ and it reads record $t$ only when $r>0$ remains, so $r\le M$ at all times (the probability $r/M$ is $1$ when $r=M$ and all remaining records are taken), and it never reads beyond $N$.
+*Proof of (a).* The uniform law is Exercise 3.4.2-7 and the bound on the records read is Exercise 3.4.2-2; see their solutions in X2. The example above checks the law for $N=5$, $n=2$.
 
 *Proof of (b).* Let $A_t$ be the sample after the first $t$ records, $t\ge n$. Claim: $A_t$ is uniform among the $n$-subsets of $\{1,\ldots,t\}$. For $t=n$ there is one subset and probability $1$. Assume the claim for $t$ and let $B$ be an $n$-subset of $\{1,\ldots,t+1\}$. If $t+1\notin B$, then $A_{t+1}=B$ means $A_t=B$ and record $t+1$ was skipped: the probability is $\frac1{\binom tn}\big(1-\frac n{t+1}\big)$. If $t+1\in B$, then $A_{t+1}=B$ means that $A_t=B\setminus\{t+1\}\cup\{y\}$ for some $y\le t$, $y\notin B$ ($t+1-n$ values of $y$, each subset of probability $1/\binom tn$), that the record $t+1$ entered (probability $\frac n{t+1}$) and replaced $y$ (probability $\frac1n$). The total is $(t+1-n)\frac1{\binom tn}\cdot\frac n{t+1}\cdot\frac1n=\frac{t+1-n}{t+1}\cdot\frac1{\binom tn}$. In both cases the probability is $\frac{t+1-n}{t+1}\cdot\frac1{\binom tn}=\frac1{\binom{t+1}n}$, by $\binom{t+1}n=\frac{t+1}{t+1-n}\binom tn$.
 
 *Proof of (c).* Claim: whatever the starting order, the algorithm with $j$ objects in the first $j$ places produces each of the $j!$ orders of them with probability $1/j!$ (the other places are not touched). For $j=1$ there is nothing to do. For $j>1$ the first step exchanges the object at place $k$ with the one at place $j$, and $k$ is uniform on $1,\ldots,j$. So the object at place $j$ is each of the $j$ objects with probability $\frac1j$. After the step the places $1,\ldots,j-1$ hold the other $j-1$ objects in an order that depends on $k$ only, and by induction their final order is uniform and independent of $k$. A final permutation is determined by the last object and by the order of the others, with the probability $\frac1j\cdot\frac1{(j-1)!}=\frac1{j!}$. $\blacksquare$
 
-**Theorem C3.3.4.2.3 (a generator with $m$ states reaches at most $m$ shuffles, TAOCP Section 3.4.2, remark after Algorithm P).** If the uniform numbers of Algorithm C3.3.4.2.5 come from a recurrence $U_{n+1}=f(U_n)$ whose first value $U_1$ takes at most $m$ different values, the shuffle gives at most $m$ different permutations, since the permutation is a function of the first value.
+**Theorem C3.3.4.2.3 (a generator with $m$ states reaches at most $m$ shuffles, TAOCP Section 3.4.2, remark after Algorithm P).** If the uniform numbers of Algorithm C3.3.4.2.6 come from a recurrence $U_{n+1}=f(U_n)$ whose first value $U_1$ takes at most $m$ different values, the shuffle gives at most $m$ different permutations, since the permutation is a function of the first value.
 
 Node: none · Lean: not yet stated
 
-*Explanation.* The book states this for a linear congruential generator of modulus $m$, and the same proof holds for any recurrence of one value. The same limit holds for any generator whose seed has $b$ bits: it gives at most $2^b$ shuffles, so $\lceil\log_2t!\rceil$ bits are needed for all of them.
+*Explanation.* The book states this for a linear congruential generator of modulus $m$ and for any recurrence of one value. The same limit holds for any generator whose seed has $b$ bits: it gives at most $2^b$ shuffles, so $\lceil\log_2t!\rceil$ bits are needed for all of them.
 
-*Example.* For $m=2^{32}=4\,294\,967\,296$, $12!=479\,001\,600<m$ but $13!=6\,227\,020\,800>m$, with $13!/2^{32}=1.4498$ (checked), so some orders of $13$ objects never occur. With a $64$-bit state, $20!=2\,432\,902\,008\,176\,640\,000<2^{64}$ and $21!=51\,090\,942\,171\,709\,440\,000>2^{64}=18\,446\,744\,073\,709\,551\,616$. A deck of $52$ cards needs $\log_2 52!=225.58$, so $226$ bits of seed.
+*Example.* For a $16$-bit state, $m=2^{16}=65\,536$, $8!=40\,320<m$ but $9!=362\,880>m$, so at most $65\,536/362\,880=18.06\%$ of the orders of $9$ objects can occur. For a $48$-bit state, $16!<2^{48}<17!$ with $17!/2^{48}=1.2637$ (checked), so some orders of $17$ objects never occur. With a $64$-bit state, $20!=2\,432\,902\,008\,176\,640\,000<2^{64}$ and $21!=51\,090\,942\,171\,709\,440\,000>2^{64}=18\,446\,744\,073\,709\,551\,616$. A deck of $52$ cards needs $\log_2 52!=225.58$, so $226$ bits of seed.
 
 *Proof.* The first $U$ determines all later $U$ by the recurrence. All $k$ are functions of the $U$, so the final order is a function of $U_1$. A function on a set of at most $m$ elements has at most $m$ values. $\blacksquare$
 
@@ -96,7 +96,7 @@ The sample is records $2,3,6$, and the algorithm stops with $m=3$, so record $7$
 
 *Correctness.* By part (a) of Theorem C3.3.4.2.2. The test $(N-t+1)U<n-m$ holds with the probability $(n-m)/(N-t+1)$ since $U$ is uniform on $[0,1)$.
 
-*Cost.* One uniform number and one multiplication per record read. The records read are $t$ at the end, and $t=N$ happens only when the last record is needed, which has the probability $n/N$ (the book gives the mean of $t$ in its exercises, and Exercise 3.4.2-5 and 3.4.2-6 compute it).
+*Cost.* One uniform number and one multiplication per record read. The records read are $t$ at the end, and $t=N$ happens only when the last record is needed, which has the probability $n/N$ (Exercises 3.4.2-5 and 3.4.2-6 give the mean and the standard deviation of $t$).
 
 **Algorithm C3.3.4.2.5 (reservoir sampling, TAOCP Algorithm 3.4.2R).** Input: a file of unknown length $T\ge n$ and $n>0$. Output: the records of a uniform sample of $n$ records, in the order of the file.
 
@@ -134,7 +134,7 @@ The reservoir holds the records $1,2,4,5,7,9$ in places $1$ to $6$. The final ta
 
 *Correctness.* Part (b) of Theorem C3.3.4.2.2: the table always points to a uniform $n$-subset of the records read. The records of the reservoir that no entry of $I$ points to are exactly the records that were replaced. The final pass keeps the $n$ pointed records, and the sort puts them in the order of the file.
 
-*Cost.* One uniform number per record after the first $n$. A record $t>n$ enters the reservoir with the probability $n/t$, so the mean size of the reservoir is $n+\sum_{t=n+1}^Tn/t=n(1+H_T-H_n)$ (Exercise 3.4.2-11 asks for the full law of this size).
+*Cost.* One uniform number per record after the first $n$. The mean size of the reservoir is $n(1+H_T-H_n)$, about $n(1+\ln(T/n))$. Exercise 3.4.2-11 derives it, with the generating function and the standard deviation of this size.
 
 **Algorithm C3.3.4.2.6 (the exchange shuffle, TAOCP Algorithm 3.4.2P).** Input: an array $X[1..t]$. Output: the same objects in a uniform random order.
 
@@ -159,13 +159,13 @@ for j from t down to 2:
 | 3 | 0.91 | 3 | ebcad |
 | 2 | 0.40 | 1 | becad |
 
-The result is $\mathrm{becad}$. At $j=3$ the place $k=3=j$ and the exchange does nothing. Take $k$ by $\lfloor jU\rfloor+1$, not by a remainder of a large integer modulo $j$, whose low bits are often poor (see Section 3.2.1.1).
+The result is $\mathrm{becad}$. At $j=3$ the place $k=3=j$ and the exchange does nothing. The index $k$ comes from the leading digits of $U$; Exercise 3.4.1-3 asks whether a remainder modulo $j$ would do as well.
 
 *Correctness.* Part (c) of Theorem C3.3.4.2.2. Invariant: before the step for $j$, the places $j+1,\ldots,t$ hold their final objects, and the places $1,\ldots,j$ hold the other objects. The exchange puts a uniformly chosen one of the remaining objects in place $j$.
 
 *Cost.* $t-1$ uniform numbers, $t-1$ multiplications and at most $t-1$ exchanges, in place with no extra memory.
 
-**Example C3.3.4.2.7 (the three algorithms on small cases, TAOCP 3.4.2-ex-run).** The listing of every random path for the cases of the examples of Theorem C3.3.4.2.2 is a check of the three algorithms: $N=5$, $n=2$ for Algorithm C3.3.4.2.3 (all $10$ subsets with the probability $\frac1{10}$, summed to $1$), $n=2$, $T=5$ for Algorithm C3.3.4.2.4 ($60$ paths, $6$ for each subset) and $t=4$ for Algorithm C3.3.4.2.5 ($24$ paths, $24$ orders).
+**Example C3.3.4.2.7 (the three algorithms on small cases, TAOCP Section 3.4.2).** The listing of every random path for the cases of the examples of Theorem C3.3.4.2.2 is a check of the three algorithms: $N=5$, $n=2$ for Algorithm C3.3.4.2.4 (all $10$ subsets with the probability $\frac1{10}$, summed to $1$), $n=2$, $T=5$ for Algorithm C3.3.4.2.5 ($60$ paths, $6$ for each subset) and $t=4$ for Algorithm C3.3.4.2.6 ($24$ paths, $24$ orders).
 
 Node: 3.4.2-ex-run · Lean: not yet stated
 
@@ -189,22 +189,22 @@ The table lists the 19 exercises of Section 3.4.2.
 | 3.4.2-8 | 20 | ▶ M | K5 | not yet stated | X2, Exercise 3.4.2-8 |
 | 3.4.2-9 | 12 |  | K3 | not yet stated | X2, Exercise 3.4.2-9 |
 | 3.4.2-10 | 15 |  | K5 | not yet stated | X2, Exercise 3.4.2-10 |
-| 3.4.2-11 | 25 | ▶ M | - | not yet stated | - |
-| 3.4.2-12 | 36 | M | - | not yet stated | - |
-| 3.4.2-13 | 23 | M | - | not yet stated | - |
-| 3.4.2-14 | 22 |  | - | not yet stated | - |
-| 3.4.2-15 | 30 | ▶ | - | not yet stated | - |
-| 3.4.2-16 | 25 | M | - | not yet stated | - |
-| 3.4.2-17 | 22 | M | - | not yet stated | - |
-| 3.4.2-18 | 32 | ▶ M | - | not yet stated | - |
-| 3.4.2-19 | 28 | M | - | not yet stated | - |
+| 3.4.2-11 | 25 | ▶ M | K7 | not yet stated | X2, Exercise 3.4.2-11 |
+| 3.4.2-12 | 36 | M | K5 | not yet stated | X2, Exercise 3.4.2-12 |
+| 3.4.2-13 | 23 | M | K1 | not yet stated | X2, Exercise 3.4.2-13 |
+| 3.4.2-14 | 22 |  | K3 | not yet stated | X2, Exercise 3.4.2-14 |
+| 3.4.2-15 | 30 | ▶ | K5 | not yet stated | X2, Exercise 3.4.2-15 |
+| 3.4.2-16 | 25 | M | K5 | not yet stated | X2, Exercise 3.4.2-16 |
+| 3.4.2-17 | 22 | M | K1 | not yet stated | X2, Exercise 3.4.2-17 |
+| 3.4.2-18 | 32 | ▶ M | K7 | not yet stated | X2, Exercise 3.4.2-18 |
+| 3.4.2-19 | 28 | M | K1 | not yet stated | X2, Exercise 3.4.2-19 |
 
-The solutions of Exercises 3.4.2-1 to 3.4.2-10 are in X2 and the links are in the table. The later exercises have no solution yet.
+The solutions of all the exercises are in X2, and the links are in the table.
 
 ### Lean
 
-The project tamnd/taocp-lean has no file for Chapter 3 of Volume 2 (its Problems folder holds Section 1.2.1 only), so none of the results here is stated in Lean yet. The finite statements are the natural first ones: the identity $\binom{t+1}n=\frac{t+1}{t+1-n}\binom tn$ used in the proof of part (b), and the bijection between the paths $(k_t,\ldots,k_2)$ and the permutations of $t$ objects.
+The project tamnd/taocp-lean has no file for Chapter 3 of Volume 2 (its Problems folder holds sections of Chapter 1 only), so none of the results here is stated in Lean yet. The finite statements are the natural first ones: the identity $\binom{t+1}n=\frac{t+1}{t+1-n}\binom tn$ used in the proof of part (b), and the bijection between the paths $(k_t,\ldots,k_2)$ and the permutations of $t$ objects.
 
 ### Notes and history
 
-The book credits selection sampling to Fan, Muller and Rezucha and independently to Jones, reservoir sampling to Waterman, and the exchange shuffle to Fisher and Yates (in words) and to Durstenfeld (as a program). The limit on the number of shuffles that a generator can reach is the remark of the section, attributed there to Saliĭ. The handbook proves all the statements of the section that it makes, with one proof of its own (part (a) of Theorem C3.3.4.2.2, by induction on the records that remain). The runs and the listings of paths use the handbook's own numbers.
+The book credits selection sampling to Fan, Muller and Rezucha and independently to Jones, reservoir sampling to Waterman, and the exchange shuffle to Fisher and Yates (in words) and to Durstenfeld (as a program). The limit on the number of shuffles that a generator can reach is the remark of the section, attributed there to Saliĭ. The handbook proves the statements of the section that it makes, except part (a) of Theorem C3.3.4.2.2, which is Exercises 3.4.2-2 and 3.4.2-7 and is only checked here on a small case. The runs and the listings of paths use the handbook's own numbers.
