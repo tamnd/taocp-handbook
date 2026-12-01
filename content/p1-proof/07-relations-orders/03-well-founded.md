@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Well-founded relations and termination
 
@@ -49,7 +49,7 @@ The same proof works for the triples and for the $k$-tuples, by induction on $k$
 
 **Example P1.7.44 (Euclid).** For Algorithm 1.1E on $(m, n)$ the measure is $n$. A pass takes $(m, n)$ with $n \ge 1$ to $(n, m \bmod n)$, and $m \bmod n < n$.
 
-**Example P1.7.45 (a process on strings).** Start with a string over $\{a, b\}$. A step replaces one letter $b$ by the two letters $aa$, or deletes one letter $a$. Take the measure $\mu(w) = (\text{number of } b,\ \text{length of } w)$ in the lexicographic order on $\mathbb N \times \mathbb N$. Replacing $b$ by $aa$ lowers the first coordinate and raises the second, so the pair goes down. Deleting $a$ keeps the first and lowers the second. So every sequence of steps is finite. A sum of the two coordinates would not work, since the first kind of step can raise it.
+**Example P1.7.45 (a process on strings).** Start with a string over $\{a, b\}$. A step replaces one letter $b$ by the two letters $aa$, or deletes one letter $a$. Take the measure $\mu(w) = (\text{number of } b,\ \text{length of } w)$ in the lexicographic order on $\mathbb N \times \mathbb N$. Replacing $b$ by $aa$ lowers the first coordinate and raises the second, so the pair goes down. Deleting $a$ keeps the first and lowers the second. So every sequence of steps is finite. The plain sum of the two coordinates would not work, since the first kind of step leaves it unchanged. The weighted sum $2 \cdot (\text{number of } b) + \text{length}$ falls by $1$ at each step and also works, but the pair needs no such search for weights.
 
 **Example P1.7.46 (the Ackermann function).** Define $A(0, n) = n + 1$, $A(m + 1, 0) = A(m, 1)$ and $A(m + 1, n + 1) = A(m, A(m + 1, n))$. Each call is on a pair, and each recursive call is on a pair that is smaller in the lexicographic order of $\mathbb N \times \mathbb N$: $(m, 1) \prec (m + 1, 0)$ and $(m, \cdot) \prec (m + 1, n + 1)$ by the first coordinate, and $(m + 1, n) \prec (m + 1, n + 1)$ by the second. For the inner call the second argument is large, but the first coordinate fell. By the theorem of the lexicographic product, the recursion ends for every input, so $A$ is a total function. The values are $A(1, n) = n + 2$, $A(2, n) = 2n + 3$, $A(3, n) = 2^{n+3} - 3$, and $A(2, 3) = 9$, $A(3, 3) = 61$, $A(3, 4) = 125$. The evaluation of $A(2, 3)$ takes $44$ calls and that of $A(3, 3)$ takes $2432$.
 
@@ -61,7 +61,7 @@ The same proof works for the triples and for the $k$-tuples, by induction on $k$
 
 **Example P1.7.49 (the shortlex order).** Order the strings over a finite alphabet first by length and then by the dictionary order. By the lexicographic product of $(\mathbb N, <)$ with a total order on the strings of the same length (finite), this order is well-founded. There are finitely many strings of each length, so every string has finitely many predecessors, which is the property that a dictionary of the strings needs. Over $\{a, b\}$ there are $1 + 2 + 4 + 8 = 15$ strings of length at most $3$.
 
-**Example P1.7.50 (the dictionary order is not well-founded).** The pure lexicographic order on strings over $\{a, b\}$, with $a < b$, has the infinite descending chain $b > ab > aab > aaab > \cdots$. The first coordinate cannot be bounded when the lengths vary. This is why the shortlex order, and not the dictionary order, is used for a proof by induction on strings.
+**Example P1.7.50 (the dictionary order is not well-founded).** The pure lexicographic order on strings over $\{a, b\}$, with $a < b$, has the infinite descending chain $b > ab > aab > aaab > \cdots$. Each string in the chain is longer than the one before, so a fall in the order does not mean a fall in the length. This is why the shortlex order, and not the dictionary order, is used for a proof by induction on strings.
 
 ### Exercises
 

@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Partial orders and total orders
 
@@ -37,7 +37,7 @@ Every least element is minimal, and a set has at most one least element. The con
 
 **Theorem P1.7.27 (linear extension, topological sorting).** Let $\preceq$ be a partial order on a finite set $A$. There is a total order $\le$ on $A$ that *extends* it: $a \preceq b$ implies $a \le b$. Equivalently, the elements of $A$ can be listed as $a_1, a_2, \dots, a_n$ so that $a_i \preceq a_j$ implies $i \le j$.
 
-*Proof.* Induction on $n = |A|$. For $n = 0$ the list is empty. Let $n \ge 1$. By the previous theorem, $A$ has a minimal element $m$. The set $A \setminus \{m\}$ with the restricted order has $n - 1$ elements, and by the hypothesis it has a list $a_2, \dots, a_n$ that fits the order. Put $m$ first: $a_1 = m$. If $a_i \preceq a_j$ with $i \ne j$ and $j = 1$, then $a_i \preceq m$, so $a_i = m$ by minimality, contrary to $i \ne 1$. So $i \le j$. $\square$
+*Proof.* Induction on $n = |A|$. For $n = 0$ the list is empty. Let $n \ge 1$. By the previous theorem, $A$ has a minimal element $m$. The set $A \setminus \{m\}$ with the restricted order has $n - 1$ elements, and by the hypothesis it has a list $a_2, \dots, a_n$ that fits the order. Put $m$ first: $a_1 = m$. Let $a_i \preceq a_j$ with $i \ne j$. If $i, j \ge 2$, then $i \le j$ by the choice of the list. If $i = 1$, then $i \le j$ at once. If $j = 1$, then $a_i \prec m$, which contradicts the minimality of $m$. So $i \le j$ in every case. $\square$
 
 The proof is an algorithm. *Repeat: choose a minimal element of what remains, write it down, and remove it.* The algorithm is the topological sort of TAOCP Section 2.2.3, where the relation is "must come before" among the steps of a job.
 
@@ -61,7 +61,7 @@ To prove that a relation is a partial order, check the three laws. To prove that
 
 The *dual* of a poset has the reverse order, and each theorem about minimal elements has a dual for maximal elements. A proof of the second is the proof of the first with the order reversed, so that it need not be written twice.
 
-A common mistake is to confuse minimal and least. A set with two minimal elements has no least element, as the example $\{2, 3, 4, 6\}$ shows. The linear extension theorem needs a minimal element, not a least one, and the poset of the example $\{2, 3, 4, 6\}$ has the linear extensions $2, 3, 4, 6$ and $2, 3, 6, 4$, $3, 2, 4, 6$ and $3, 2, 6, 4$.
+A common mistake is to confuse minimal and least. A set with two minimal elements has no least element, as the example $\{2, 3, 4, 6\}$ shows. The linear extension theorem needs a minimal element, not a least one, and the poset of the example $\{2, 3, 4, 6\}$ has the five linear extensions $2, 3, 4, 6$, $2, 3, 6, 4$, $2, 4, 3, 6$, $3, 2, 4, 6$ and $3, 2, 6, 4$.
 
 ### Examples
 

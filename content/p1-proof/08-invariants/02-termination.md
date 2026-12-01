@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Variants and termination
 
@@ -21,7 +21,7 @@ reviewed_by: []
 
 When $W = \mathbb N$ the proof gives a bound: if $\mu(s_0) = V$ and each pass lowers $\mu$ by at least $1$ without going below $0$, then the loop makes at most $V$ passes.
 
-**Definition P1.8.17 (total correctness).** A loop is *totally correct* for the precondition $P$ and the postcondition $Q$ if it exits whenever $P$ holds at the start and $Q$ holds at the exit. So total correctness is partial correctness (Section 1) plus termination (this section). The proof has therefore four checks: initialization, maintenance, use at exit, and the fall of the variant.
+**Definition P1.8.17 (total correctness).** A loop is *totally correct* for the precondition $P$ and the postcondition $Q$ if every run that starts in a state where $P$ holds exits, and $Q$ holds at the exit. So total correctness is partial correctness (Section 1) plus termination (this section). The proof has therefore four checks: initialization, maintenance, use at exit, and the fall of the variant.
 
 The variant needs the invariant. A pass may lower a quantity only while the state is of the right kind, and the invariant says which kind of state occurs. For example, the quantity $n$ falls in the loop *while $n \ne 0$ do $n \gets n - 1$* only if $n \ge 0$ at the start. For $n = -1$ the loop never exits.
 
@@ -44,9 +44,9 @@ The variant needs the invariant. A pass may lower a quantity only while the stat
 
 **How to find a variant.** Look for a quantity that is a natural number, that falls at each pass, and that is bounded below because of the invariant. The distance between a counter and its limit, as in $n + 1 - i$, is the commonest. The exit test often tells which quantity: a test $r \ge n$ points to $r$, and a test $y > 0$ points to $y$. If no quantity falls at every pass, try a pair or a triple in the lexicographic order, with the slowest counter first.
 
-**What a variant does not say.** A variant proves that the number of passes is finite, and when it is a natural number it also gives a bound on that number. The bound can be weak. For Euclid's loop on $(1769, 551)$ the variant is $n = 551$ at the start, and the loop makes only $4$ passes. A better analysis gives a better bound, but the proof of termination does not need it.
+**What a variant does not say.** A variant proves that the number of passes is finite, and when it is a natural number it also gives a bound on that number. The bound can be weak. For Euclid's loop on $(1147, 851)$ the variant is $n = 851$ at the start, and the loop makes only $4$ passes. A better analysis gives a better bound, but the proof of termination does not need it.
 
-**A variant can need a well-founded set that is not $\mathbb N$.** The number of passes is then not bounded by the first value of the variant. Take the loop: while $x > 0$: if $y > 0$ then $y \gets y - 1$, else $x \gets x - 1$ and $y \gets x$. The pair $(x, y)$ falls in the lexicographic order, so the loop ends. The start $(x, y) = (n, n)$ takes $n(n + 3)/2$ passes, for example $9$ passes for $n = 3$. There is no bound in terms of $x$ alone, since $y$ is reset to values that depend on $x$.
+**A variant in a set other than $\mathbb N$ can be easier to find.** Take the loop: while $x > 0$: if $y > 0$ then $y \gets y - 1$, else $x \gets x - 1$ and $y \gets x$. The pair $(x, y)$ falls in the lexicographic order, so the loop ends. The start $(x, y) = (n, n)$ takes $n(n + 3)/2$ passes, for example $9$ passes for $n = 3$, so the number of passes is not bounded by the first value of either counter. A natural variant exists too: $x(x + 3)/2 + y$ falls by $1$ when $y$ falls and by $2$ when $x$ falls. It is found only after the passes are counted, while the pair needs no count. In general, when each state has one next state and the loop ends from every start, the number of passes left is a natural variant. A set other than $\mathbb N$ is truly needed only when a step may choose among infinitely many next states, as in Exercise 7.3-9.
 
 **The Collatz process.** The process is the loop: while $n \ne 1$: if $n$ is even then $n \gets n / 2$, else $n \gets 3n + 1$. The invariant "$n \ge 1$" holds. It is not known whether the loop exits for every start, and no variant is known. The obvious candidates fail: $n$ itself rises from $7$ to $22$ in one pass, and the number of binary digits rises from $3$ to $5$ with it. The loop exits from $7$ after $16$ passes, from $27$ after $111$ passes, and from $97$ after $118$ passes. Among the starts below $10000$ the start $6171$ takes the largest number of passes, which is $261$. A proof of termination for all $n$ would need a variant that nobody has found, so the question is open. This is the reason for the separation of partial correctness from total correctness: a loop for which only the first is known can be useful and cannot be called an algorithm until the second is shown.
 
@@ -54,9 +54,9 @@ The variant needs the invariant. A pass may lower a quantity only while the stat
 
 ### Examples
 
-**Example P1.8.22 (halving).** The loop is: while $n > 1$: $n \gets \lceil n / 2 \rceil$. For $n \ge 2$ one has $\lceil n/2 \rceil < n$, so $\mu = n$ is a variant and the loop exits with $n = 1$. The number of passes is $\lceil \log_2 N \rceil$ for the start $N \ge 2$ (a computer check up to $2000$ agrees with the formula $\lceil \log_2 N \rceil = $ the number of binary digits of $N - 1$). A proof is Exercise 7.
+**Example P1.8.22 (halving).** The loop is: while $n > 1$: $n \gets \lceil n / 2 \rceil$. For $n \ge 2$ one has $\lceil n/2 \rceil < n$, so $\mu = n$ is a variant and the loop exits with $n = 1$. The number of passes is $\lceil \log_2 N \rceil$ for the start $N \ge 2$, which is the number of binary digits of $N - 1$. For $N = 13$ the values are $13, 7, 4, 2, 1$, four passes, and $\lceil \log_2 13 \rceil = 4$. A proof is Exercise 7.
 
-**Example P1.8.23 (the subtractive Euclid algorithm).** The loop is: while $a \ne b$: if $a > b$ then $a \gets a - b$, else $b \gets b - a$. The invariant is $a, b \ge 1$ and $\gcd(a, b) = \gcd(A, B)$ for the start $(A, B)$. The variant is $a + b$, which falls by $\min(a, b) \ge 1$. At exit $a = b$ and $\gcd(a, a) = a$. For $(1769, 551)$ the loop makes $10$ passes and gives $29$, for $(544, 119)$ it makes $8$ passes and gives $17$, and for $(100, 1)$ it makes $99$ passes. This loop is slow when one number is much larger than the other, and Euclid's loop, which subtracts many times in one division, repairs this.
+**Example P1.8.23 (the subtractive Euclid algorithm).** The loop is: while $a \ne b$: if $a > b$ then $a \gets a - b$, else $b \gets b - a$. The invariant is $a, b \ge 1$ and $\gcd(a, b) = \gcd(A, B)$ for the start $(A, B)$. The variant is $a + b$, which falls by $\min(a, b) \ge 1$. At exit $a = b$ and $\gcd(a, a) = a$. For $(1147, 851)$ the loop makes $10$ passes and gives $37$, for $(544, 119)$ it makes $8$ passes and gives $17$, and for $(100, 1)$ it makes $99$ passes. This loop is slow when one number is much larger than the other, and Euclid's loop, which subtracts many times in one division, repairs this.
 
 **Example P1.8.24 (a variant that is a multiset).** Let a state be a finite list of natural numbers. A pass takes one number $k \ge 1$ from the list and replaces it by any finite number of copies of $k - 1$. The sum of the list can rise, and the length can rise. The loop still ends, but the proof needs a variant in a larger well-founded set: the vector $(c_K, c_{K-1}, \dots, c_1)$ where $c_j$ is the number of entries equal to $j$ and $K$ is the largest entry at the start, in the lexicographic order. A pass lowers some $c_k$ by one and raises only $c_{k-1}$, which comes later. This is the same idea as the nested loops above.
 
@@ -69,7 +69,7 @@ The variant needs the invariant. A pass may lower a quantity only while the stat
 5. [15] For the loop with the counter reset, from $(x, y) = (2, 3)$, list how many passes each value of $x$ takes, and check the total of $25$.
 6. [M18] Prove the subtractive Euclid algorithm: invariant, variant, and the answer. Find the number of passes for $(48, 36)$.
 7. [M20] Prove that the loop *while $n > 1$ do $n \gets \lceil n / 2 \rceil$* makes $\lceil \log_2 N \rceil$ passes from $N \ge 2$. Hint: the number of binary digits of $n - 1$ is that number, and $\lceil n/2 \rceil - 1 = \lfloor (n - 1)/2 \rfloor$.
-8. [M22] Prove the bound: if each pass lowers a natural variant by at least $1$, the loop makes at most $\mu(s_0)$ passes. Show that the bound is exact for the sum loop and weak for Euclid's loop on $(1769, 551)$.
+8. [M22] Prove the bound: if each pass lowers a natural variant by at least $1$, the loop makes at most $\mu(s_0)$ passes. Show that the bound is exact for the sum loop and weak for Euclid's loop on $(1147, 851)$.
 9. [M25] Prove that the loop with $y$ reset to $x$ ends, and that it takes $n(n + 3)/2$ passes from $(n, n)$.
 10. [M20] Show that neither $n$ nor the number of binary digits of $n$ is a variant for the Collatz loop, by exhibiting a pass that raises each of them.
 

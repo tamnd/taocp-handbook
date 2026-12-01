@@ -4,7 +4,7 @@ sources: [Vel19, LLM18]
 level: guide
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Solutions to Chapter 7: Relations and orders
 
@@ -57,7 +57,7 @@ reviewed_by: []
 
 **Exercise 7.2-9.** Let $R$ be irreflexive and transitive. A cycle $a_1 \mathrel{R} a_2 \mathrel{R} \cdots \mathrel{R} a_k \mathrel{R} a_1$ gives $a_1 \mathrel{R} a_1$ by transitivity, contrary to irreflexivity, so there is no cycle. Such a relation is also asymmetric (if $a \mathrel{R} b$ and $b \mathrel{R} a$ then $a \mathrel{R} a$), and so $R$ together with equality is a partial order. For the second claim, let $R$ be the relation "must precede" on a finite set. If $R$ has a total order $<$ that extends it, a cycle would give $a_1 < a_1$, so there is no cycle. Conversely, let $R$ have no cycle. Then $R^+$ is transitive and irreflexive (a pair $a \mathrel{R^+} a$ is a cycle). The relation "$a \mathrel{R^+} b$ or $a = b$" is reflexive and transitive, and antisymmetric, since $a \mathrel{R^+} b$ and $b \mathrel{R^+} a$ would give $a \mathrel{R^+} a$. So it is a partial order, and by the linear extension theorem it extends to a total order, which also extends $R$.
 
-**Exercise 7.2-10.** The constraints are $a \prec c$, $b \prec c$, $b \prec d$. A computer count gives $5$ orders: $abcd$, $abdc$, $bacd$, $badc$, $bdac$. The check by hand: if $a$ is first then $b$ is next (the elements $c, d$ need $b$), and then $c, d$ in either order, which gives $2$. If $b$ is first, the remaining $a, c, d$ with $a \prec c$ have $3$ orders ($acd$, $adc$, $dac$), so $3$ orders. The total is $5$. For $n$ elements with no relations every list is allowed, so there are $n!$ linear extensions.
+**Exercise 7.2-10.** The constraints are $a \prec c$, $b \prec c$, $b \prec d$. There are $5$ orders: $abcd$, $abdc$, $bacd$, $badc$, $bdac$. The check by hand: if $a$ is first then $b$ is next (the elements $c, d$ need $b$), and then $c, d$ in either order, which gives $2$. If $b$ is first, the remaining $a, c, d$ with $a \prec c$ have $3$ orders ($acd$, $adc$, $dac$), so $3$ orders. The total is $5$. For $n$ elements with no relations every list is allowed, so there are $n!$ linear extensions.
 
 ### Section 7.3: Well-founded relations and termination
 
