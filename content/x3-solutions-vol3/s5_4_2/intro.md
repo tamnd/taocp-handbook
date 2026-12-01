@@ -6,4 +6,4 @@ Start with the exercises of rating 20 or less: 21 (rating 11), 1 (16), 12 (18), 
 
 Some exercises need an earlier one: 4 comes before 6 and 20, 5 before 7, 8 before 9, 10 and 31, 19 before 20, 21 before 22 and 23, 22 before 24, 25 before 26, 27 before 28, and 28 before 29. The order by rating breaks the chain from 8: take 8 before 9, 10 and 31, and 21 before 22, 23 and 24.
 
-Exercise 29 is an open problem (Karp's conjecture): its entry says what is known and gives a computer check for the Fibonacci sums up to n = 18. Exercise 30 is a computation only sketched here, for four and for six tapes.
+Exercise 29 is an open problem (Karp's conjecture): its entry proves the equality case and checks the bound for every Fibonacci sum $F_n$ with $n\le32$. Exercise 30 gives the table of thresholds for 4 to 10 tapes, and Exercise 24 gives the constants of the phase and pass counts for 4 to 10 tapes and every split point $q$.
