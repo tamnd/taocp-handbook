@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Deletion from a B-tree
 
@@ -164,4 +164,4 @@ The deletion and its correctness are not stated in Lean yet.
 
 ### Notes and history
 
-The deletion of a B-tree with keys of variable length (Exercise 6.2.4-5) can make a parent too large when a key that goes up is longer than the key that it replaces. So the repair may also need a split. The deletion with only one rule of repair, a merge of two nodes without the transfer, is also correct but it makes more merges. Some programs do not repair at all and let nodes become small. This is the case that the book mentions for trees where insertions outnumber deletions.
+With keys of variable length, the setting of exercise 6.2.4-5, a deletion can make a parent too large, because the key that moves up may be longer than the key that it replaces. So the repair may also need a split. A repair by merges alone is not enough: if the sibling has more than $c-1$ keys, the node of $x$, $s$ and $y$ may have more than $m-1$ keys. A program without the transfer must split this node again, which gives the same sizes as a transfer. Some systems do not repair at all and let nodes become small. T. Johnson and D. Shasha analysed this choice for trees in which insertions are more frequent than deletions (J. Comput. Syst. Sci. 47 (1993), 45 to 76).

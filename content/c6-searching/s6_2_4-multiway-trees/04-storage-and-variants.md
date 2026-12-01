@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Storage use and variants of the B-tree
 
@@ -50,7 +50,7 @@ Node: 6.2.4-lem-markov · Lean: not yet stated
 | nodes | $1$ | $1$ | $3$ | $3$ | $18/5$ | $4$ | $37/7$ | $46/7$ |
 | splits | $0$ | $0$ | $1$ | $1$ | $8/5$ | $2$ | $20/7$ | $26/7$ |
 
-The value $46/7$ was checked by building the tree for each of the $8!$ orders. The values for larger $N$ come from the chain, in exact fractions that were rounded to four places.
+The value $46/7$ was checked by building the tree for each of the $8!$ orders. The values for larger $N$ come from the chain, in exact fractions that were rounded to four places. In the last column $p$ is the mean number of nodes, so the column is $N/(\bar p(m-1))$ and not the mean of the fill.
 
 | $m$ | $N$ | nodes | splits | splits per key | fill $N/(p(m-1))$ |
 |---|---|---|---|---|---|
@@ -128,7 +128,7 @@ Node: 6.2.4-thm-bstar · Lean: not yet stated
 
 Root. The $2r+1$ keys give two nodes of $r$ keys and one key that goes up to the new root. A node of $r$ keys obeys the rules, and the new root has $2$ children.
 
-Shift. The sibling $y$ has $j$ keys, with $r\le j\le m-2$. The two nodes and the separator hold $m+j+1$ keys. Keep $\lfloor(m+j)/2\rfloor$ keys in the left node, send the next key up as the new separator, and put the other $\lceil(m+j)/2\rceil$ keys in the right node. Both sizes are at least $\lfloor(m+r)/2\rfloor\ge r$ and at most $\lceil(2m-2)/2\rceil=m-1$. The parent keeps its number of keys, and the loop stops.
+Shift. The sibling $y$ has $j$ keys, with $r\le j\le m-2$. The two nodes and the separator hold $m+j+1$ keys. The first $\lfloor(m+j)/2\rfloor$ of these stay on the left, the next one goes up as the new separator, and the last $\lceil(m+j)/2\rceil$ go to the right. Both sizes are at least $\lfloor(m+r)/2\rfloor\ge r$ and at most $\lceil(2m-2)/2\rceil=m-1$. The parent keeps its number of keys, and the loop stops.
 
 Three-way split. The sibling is full, so the two nodes and the separator hold $2m$ keys. Send two of them up and cut the other $2m-2$ into three nodes of $r=\lfloor(2m-2)/3\rfloor$, $\lfloor(2m-1)/3\rfloor$ and $\lfloor2m/3\rfloor$ keys. The sum is $2m-2$, since $\lfloor x\rfloor+\lfloor x+\tfrac13\rfloor+\lfloor x+\tfrac23\rfloor=\lfloor3x\rfloor$ for $x=(2m-2)/3$. The sizes are at least $r$ and at most $\lfloor2m/3\rfloor\le m-1$ for $m\ge3$. The parent gets one key and one child more, so it may have $m$ keys, or $2r+1$ keys if it is the root. This is the invariant with the parent as the current node.
 
@@ -194,7 +194,7 @@ function bstar_insert(K, root, m):
 
 The program that checks the rules of the B* tree after each insertion accepts all these trees. The B-tree of order $5$ built by the same keys has $5$ nodes too, because the B* trees of order $5$ are B-trees. For larger orders the difference is clear, as the next table shows.
 
-*Cost.* The descent reads $l$ nodes. Each level that overflows reads one sibling, and the root does not, so at most $2l-1$ nodes are read. Each overflow at a non-root level writes at most $3$ nodes, and the split of the root writes $3$, so at most $3l$ nodes are written. A three-way split costs one more node than a shift or a B-tree split, but it happens less often, since the nodes are filled up before a split.
+*Cost.* The descent reads $l$ nodes. Each level that overflows reads one sibling, and the root does not, so at most $2l-1$ nodes are read. Each overflow at a non-root level writes at most $3$ nodes, and the split of the root writes $3$, so at most $3l$ nodes are written. A three-way split writes $3$ nodes where a B-tree split writes $2$, but it happens less often, since the nodes are filled up before a split.
 
 The table gives the number of nodes after ascending insertion of the keys $1,\ldots,N$ into a B tree and into a B* tree of the same order. The fill is $N/(p(m-1))$. The B* fills are close to $r/(m-1)$, which is $2/3$ for $m=7$ and $m=121$, $5/8$ for $m=9$ and $3/5$ for $m=11$.
 
@@ -210,7 +210,7 @@ The table gives the number of nodes after ascending insertion of the keys $1,\ld
 
 Node: 6.2.4-def-leaf-variant · Lean: not yet stated
 
-*Explanation.* Branch nodes hold only keys, not records, so a branch node can have many children even if records are long. The price is that every search reads a leaf page, and the keys that are separators are stored twice.
+*Explanation.* This is the B+-tree. Most systems also link each leaf page to the next one in key order, so that the file can be read in order without the branch nodes. Branch nodes hold only keys, not records, so a branch node can have many children even if records are long. The price is that every search reads a leaf page, and the keys that are separators are stored twice.
 
 *Example.* Take $m=5$, $M=3$ and the keys $2,5,8,11,14,17,20,23$. The leaf pages are $[2\ 5\ 8]$, $[11\ 14]$ and $[17\ 20\ 23]$, and the root has the separators $11$ and $17$. In the search for $14$ only the separator $11$ is not larger than $14$, so $i=1$ and the leaf page is $[11\ 14]$. In the search for $17$ the separators $11$ and $17$ are not larger, so $i=2$ and the page $[17\ 20\ 23]$.
 
@@ -241,4 +241,8 @@ The Markov chain, the ascending theorem and the B* tree are not stated in Lean y
 
 ### Notes and history
 
-The B* tree is the form of the overflow idea of Bayer and McCreight with three-way splitting. The experiments of E. McCreight with $10$ page buffers and $m=121$ show the effect of the overflow rule. With ascending keys, $100000$ insertions made a tree of $835$ nodes, which is one more than the least possible number $\lceil100000/120\rceil=834$, with $22$ real reads and $857$ real writes. With $5000$ random keys the tree had $48$ nodes with the overflow rule and $62$ without it, which are fills of $87$ and $67$ percent. A buffer pool that keeps the pages used last makes the top levels cost nothing, so the cost in reads is below the height.
+The B* tree is the form of the overflow idea of Bayer and McCreight with three-way splitting. The experiments of E. McCreight with $10$ page buffers and $m=121$ show the effect of the overflow rule, used there with two-way splitting and not with the three-way split of the B* tree. With ascending keys, $100000$ insertions made a tree of $835$ nodes, which is one more than the least possible number $\lceil100000/120\rceil=834$, with $22$ real reads and $857$ real writes. With $5000$ random keys the tree had $48$ nodes with the overflow rule and $62$ without it, which are fills of $87$ and $67$ percent. A buffer pool that keeps the pages used last makes the top levels cost nothing, so the cost in reads is below the height.
+
+The cost of the fuller nodes of the B* tree is a slower insertion, and B. Zhang and M. Hsu gave an approximate analysis of this trade (Acta Informatica 26 (1989), 421 to 438). In the other direction, T. Johnson and D. Shasha studied trees that let nodes fall below half full when insertions are more frequent than deletions (J. Comput. Syst. Sci. 47 (1993), 45 to 76). Finer analyses of the fill under random insertion than the one of Yao are due to B. Eisenbarth, N. Ziviani, G. H. Gonnet, K. Mehlhorn and D. Wood (Information and Control 55 (1982), 125 to 174) and to R. A. Baeza-Yates (Acta Informatica 26 (1989), 439 to 471).
+
+The splitting rule does not need the same order on every level, so a tree may have its own bounds $m_k$ on each level. T. H. Martin observed that the rule also works for keys of variable length if each node is only required to be about half full of data, as long as no key is very long; exercise 6.2.4-5 measures the risk. S. P. Ghosh and M. E. Senko suggested leaf pages of several consecutive disk pages, searched by interpolation (JACM 16 (1969), 569 to 579). D. Comer surveyed the early B-tree systems, among them the VSAM method of IBM (Computing Surveys 11 (1979), 121 to 137). Two later structures share the name SB-tree: the one of P. E. O'Neil keeps neighbouring records on the same track (Acta Informatica 29 (1992), 241 to 265), and the one of P. Ferragina and R. Grossi puts a Patricia tree of 6.3 in each node to search long strings (STOC 27 (1995), 693 to 702).

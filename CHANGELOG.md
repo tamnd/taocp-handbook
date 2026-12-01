@@ -27,6 +27,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C5 Section 5.1: audit: the notes credit Cramer (1750) with the concept of an inversion, not the term.
 - C5 Chapter 5 opening: audit: the rock, paper and scissors example no longer claims that no sorted list exists (three of the six orders satisfy (1)).
 - The style check now reports merge conflict markers, which twice reached CHANGELOG.md on main.
+- C6 Section 6.2.4: audit: the write cost of the three-way split, a false claim that deletion can repair by merges alone, a citation of exercise 6.2.4-5 as a deletion exercise, the fill column of the random-insertion table explained, the leaf variant named as the B+-tree, McCreight's experiment placed with two-way splitting, history of Landauer's trees, indexed-sequential files, variable-length keys, Comer's survey and the SB-trees added.
 - X2 and X3: links to other exercises written as links to `N.md` files in Sections 4.5.3 and 5.1.4 are plain exercise references again, so the site builds.
 - C6 Section 6.2.1: audit: Algorithm U (uniform binary search) stated with a hand run, the running times of the MIX programs for binary, uniform and Fibonacci search (Eqs. (5), (7), (8), (9)) analysed, the missing ▶ marks on Exercises 1, 2 and 7, the N=10 example of the δ table replaced, history of binary, Fibonacci and interpolation search added, cross-reference fixes.
 
