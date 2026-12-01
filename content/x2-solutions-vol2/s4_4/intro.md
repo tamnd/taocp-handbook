@@ -1,0 +1,3 @@
+# Exercises of Section 4.4
+
+The exercises of this section deal with radix conversion: mixed-radix and fraction conversion by the four basic methods, divisionless conversion of single words, hand methods between octal, ternary and decimal, the conversion of long numbers in $O(M(n)\log n)$ steps, and the exact rounding of floating point conversions. A good order by rating is 11, 7, 5, 4, 10, 12, 19, 8, 1, 2, 3, 13, 14, 9, 6, 18, 17, 16 and 15. Exercise 8 uses the estimate of exercise 7, exercise 2 repeats the example of exercise 1 by the other method, and exercise 15 asks whether the bound of exercise 14 can be lowered. Exercises 15 and 16 are open.
