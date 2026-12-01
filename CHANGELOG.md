@@ -4,6 +4,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Fixed
+
+- X2: audit of Section 3.4.2: proofs in place of computer checks for 8(d), the group order in 13, the doubling lemma of 14 and all three parts of 18, the task of 19 restated (products of fewer than n factors, any subset in (c)), the tasks of 8(b), 8(c) and 13, a wrong cancellation note in 6 and a false n=2 claim in 18, copied examples and procedures in 7, 8, 12, 14 and 15 replaced, two ratings, two ▶ marks, the rating order of the introduction, hints that gave the answer in 8 and 16, and seeded runs with exact figures in 1 to 4, 8, 11, 14, 16 and 19.
+
 ## v0.0.10 - 2026-12-01
 
 ### Added
@@ -55,7 +59,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Fixed
 
-- X2: audit of Section 3.4.2: proofs in place of computer checks for 8(d), the group order in 13, the doubling lemma of 14 and all three parts of 18, the task of 19 restated (products of fewer than n factors, any subset in (c)), the tasks of 8(b), 8(c) and 13, a wrong cancellation note in 6 and a false n=2 claim in 18, copied examples and procedures in 7, 8, 12, 14 and 15 replaced, two ratings, two ▶ marks, the rating order of the introduction, hints that gave the answer in 8 and 16, and seeded runs with exact figures in 1 to 4, 8, 11, 14, 16 and 19.
 - X2: audit of the solutions of Section 3.3.3: five ratings and two ▶ marks corrected, a wrong boundary term in the cell formula of 3.3.3-19, a wrong argument in a check of 3.3.3-18, a wrong sum in a check of 3.3.3-20, the missing negative multipliers in 3.3.3-22, the task of 3.3.3-26 restated for U1, U2, U3, the algorithm of 3.3.3-17 in handbook pseudocode, and four false remarks removed.
 - X2: audit of Section 3.3.4, exercises 17 to 32: the proof of 27 rewritten in own terms (boxes and sub-boxes), the list of 31 recomputed for partial quotients (38 values up to 20000 need more than 3, among them 3618; 6 needs a 5) with the bound-2 proportions, the modulus remark of 20, the check of 26 (maximum 7.815, not 7.457) with all starting values, the constant of 25 at m = 10000, unseeded random runs in 23 and 32 removed or replaced, a false bound in 17, remarks about the statement in 25 and 28, and "we".
 - X2: the check of 3.2.1.3-2 says that its byte size 4 is a scaled-down model, not a legal MIX byte.
