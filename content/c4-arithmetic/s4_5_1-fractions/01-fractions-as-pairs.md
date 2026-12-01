@@ -191,7 +191,7 @@ Exercises 4.5.1-1 to 4.5.1-7 treat the formulas of the theorem: the comparison o
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 2 file for this section. Mathlib has the representation of the definition. The structure `Rat` has the fields `num`, `den`, `den_nz` and `reduced`, where `reduced` says `Nat.Coprime num.natAbs den`: this is the definition of a fraction in lowest terms. The lemmas `Rat.add_num_den`, `Rat.mul_num_den'`, `Rat.num_div_eq_of_coprime` and `Rat.den_div_eq_of_coprime` are in `Mathlib/Data/Rat/Lemmas.lean`: they relate the pair of a sum or a product to the plain formulas, and the last two say that $(a/b)$ with $b>0$ and $a\perp b$ has numerator $a$ and denominator $b$. The two-gcd formulas of the theorem are not stated in Lean in Mathlib or in the project.
+The project tamnd/taocp-lean has no Volume 2 file for this section. Lean core has the representation of the definition: the structure `Rat` in `Init/Data/Rat/Basic.lean` has the fields `num`, `den`, `den_nz` and `reduced`, where `reduced` says `Nat.Coprime num.natAbs den`: this is the definition of a fraction in lowest terms. The lemmas `Rat.add_num_den`, `Rat.mul_num_den'`, `Rat.num_div_eq_of_coprime` and `Rat.den_div_eq_of_coprime` are in `Mathlib/Data/Rat/Lemmas.lean`: they relate the pair of a sum or a product to the plain formulas, and the last two say that $(a/b)$ with $b>0$ and $a\perp b$ has numerator $a$ and denominator $b$. The two-gcd formulas of the theorem are not stated in Lean in Mathlib or in the project.
 
 ### Notes and history
 
