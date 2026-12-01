@@ -1,0 +1,3 @@
+# What is a random sequence?
+
+Section 3.5 of TAOCP asks what it should mean for an infinite or a finite sequence to be random, and answers with a ladder of definitions, each repairing a defect of the one before. This chapter states every definition precisely (equidistributed, k-distributed, infinitely distributed, the six definitions R1 to R6, the finite ones Q1 and Q2, and the test-based Definition P), proves the elementary facts with its own examples, and says plainly which results are quoted without proof. Three files carry it: the distribution properties, the definitions of randomness with the existence results, and the finite sequences with the tests and the pseudorandom generators.
