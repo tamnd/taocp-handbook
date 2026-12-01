@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Fourier transforms and the method of Schönhage and Strassen
 
@@ -29,7 +29,7 @@ The product of two numbers is a convolution of their digit sequences followed by
 
 ### Definitions, results and proofs
 
-**Definition C4.4.3.3.12 (the transform of length $K=2^k$, TAOCP Section 4.3.3, eq. (35)).** Let $R$ be a commutative ring and $\omega\in R$ with $\omega^{K/2}=-1$. For $x=(x_0,\ldots,x_{K-1})\in R^K$ the transform is $\hat x=(\hat x_0,\ldots,\hat x_{K-1})$ with $\hat x_s=\sum_{0\le t<K}\omega^{st}x_t$. The cyclic convolution of $x$ and $y$ is $z$ with $z_r=\sum_{i+j\equiv r\ (\mathrm{mod}\ K)}x_iy_j$.
+**Definition C4.4.3.3.14 (the transform of length $K=2^k$, TAOCP Section 4.3.3, eq. (35)).** Let $R$ be a commutative ring and $\omega\in R$ with $\omega^{K/2}=-1$. For $x=(x_0,\ldots,x_{K-1})\in R^K$ the transform is $\hat x=(\hat x_0,\ldots,\hat x_{K-1})$ with $\hat x_s=\sum_{0\le t<K}\omega^{st}x_t$. The cyclic convolution of $x$ and $y$ is $z$ with $z_r=\sum_{i+j\equiv r\ (\mathrm{mod}\ K)}x_iy_j$.
 
 Node: 4.3.3-def-convolution · Lean: not yet stated
 
@@ -37,21 +37,21 @@ Node: 4.3.3-def-convolution · Lean: not yet stated
 
 *Explanation.* The condition $\omega^{K/2}=-1$ gives $\omega^K=1$, so $\omega$ is a unit with $\omega^{-1}=\omega^{K-1}$.
 
-**Lemma C4.4.3.3.13 (orthogonality).** If $\omega^{K/2}=-1$ and $0<j<K$ then $\sum_{0\le s<K}\omega^{sj}=0$, and the sum is $K$ for $j=0$.
+**Lemma C4.4.3.3.15 (orthogonality).** If $\omega^{K/2}=-1$ and $0<j<K$ then $\sum_{0\le s<K}\omega^{sj}=0$, and the sum is $K$ for $j=0$.
 
 Node: 4.3.3-lem-orthogonality · Lean: not yet stated
 
 *Proof.* For $j=0$ every term is 1. Take $0<j<K$ and induct on $k$. Pair $s$ with $s+K/2$: $\omega^{(s+K/2)j}=\omega^{sj}(-1)^j$. If $j$ is odd the two terms of each pair cancel. If $j=2j'$ is even, the two terms are equal, so the sum is $2\sum_{0\le s<K/2}(\omega^2)^{sj'}$ with $0<j'<K/2$, and $(\omega^2)^{K/4}=-1$, so the sum is 0 by the case $K/2$. For $K=2$ only $j=1$ occurs, which is odd. $\square$
 
-**Theorem C4.4.3.3.14 (convolution and inversion, TAOCP Section 4.3.3, eqs. (36) and (40)).** (a) If $z$ is the cyclic convolution of $x$ and $y$, then $\hat z_s=\hat x_s\hat y_s$ for all $s$. (b) If $K$ is a unit in $R$, then $x_t=K^{-1}\sum_{0\le s<K}\omega^{-st}\hat x_s$. Equivalently, the transform of $\hat x$ is $\hat{\hat x}_r=Kx_{(-r)\bmod K}$.
+**Theorem C4.4.3.3.16 (convolution and inversion, TAOCP Section 4.3.3, eqs. (36) and (40)).** (a) If $z$ is the cyclic convolution of $x$ and $y$, then $\hat z_s=\hat x_s\hat y_s$ for all $s$. (b) If $K$ is a unit in $R$, then $x_t=K^{-1}\sum_{0\le s<K}\omega^{-st}\hat x_s$. Equivalently, the transform of $\hat x$ is $\hat{\hat x}_r=Kx_{(-r)\bmod K}$.
 
 Node: 4.3.3-thm-convolution · Lean: not yet stated
 
-*Proof.* (a) $\hat z_s=\sum_r\omega^{sr}\sum_{i+j\equiv r}x_iy_j=\sum_{i,j}\omega^{s(i+j)}x_iy_j=\hat x_s\hat y_s$, since $\omega^K=1$ allows the exponent $s(i+j)$ to be reduced modulo $K$. (b) $\sum_s\omega^{-st}\hat x_s=\sum_{t'}x_{t'}\sum_s\omega^{s(t'-t)}$. By the lemma the inner sum is $K$ if $t'=t$ and 0 otherwise, since $|t'-t|<K$. The second form follows with $\omega^{-1}$ replaced by $\omega$ and the index $-r$. $\square$
+*Proof.* (a) $\hat z_s=\sum_r\omega^{sr}\sum_{i+j\equiv r}x_iy_j=\sum_{i,j}\omega^{s(i+j)}x_iy_j=\hat x_s\hat y_s$, since $\omega^K=1$ allows the exponent $s(i+j)$ to be reduced modulo $K$. (b) $\sum_s\omega^{-st}\hat x_s=\sum_{t'}x_{t'}\sum_s\omega^{s(t'-t)}$. By the lemma, applied to $(t'-t)\bmod K$ (allowed since $\omega^K=1$), the inner sum is $K$ if $t'=t$ and 0 otherwise, since $|t'-t|<K$. The second form follows with $\omega^{-1}$ replaced by $\omega$ and the index $-r$. $\square$
 
-*Example.* Over the integers modulo 17 with $\omega=2$, $K=8$, take $x=(1,1,0,1,0,0,0,0)$ and $y=(1,0,1,1,0,0,0,0)$. The convolution is $z=(1,1,1,3,1,1,1,0)$, for instance $z_3=x_0y_3+x_1y_2+x_2y_1+x_3y_0=1+1+0+1=3$. The next hand run shows that the transforms multiply.
+*Example.* Over the integers modulo 17 with $\omega=2$, $K=8$, take $x=(1,1,0,1,0,0,0,0)$ and $y=(1,0,1,1,0,0,0,0)$. The convolution is $z=(1,1,1,3,1,1,1,0)$, for instance $z_3=x_0y_3+x_1y_2+x_2y_1+x_3y_0=1+1+0+1=3$. The hand run of the product through three transforms, in the part Algorithms and programs, shows that the transforms multiply.
 
-**Theorem C4.4.3.3.15 (a product by a convolution and a carry pass, TAOCP Section 4.3.3, eqs. (41) to (44)).** Let $u=\sum_{i<n'}U_iL^i$ and $v=\sum_{j<n''}V_jL^j$ be two numbers with digits in radix $L$ and let $K\ge n'+n''-1$. Pad the digit lists with zeros to length $K$. Then the cyclic convolution of the two padded lists is $W_r=\sum_{i+j=r}U_iV_j$ for $0\le r<K$, and $uv=\sum_rW_rL^r$.
+**Theorem C4.4.3.3.17 (a product by a convolution and a carry pass, TAOCP Section 4.3.3, eqs. (41) to (44)).** Let $u=\sum_{i<n'}U_iL^i$ and $v=\sum_{j<n''}V_jL^j$ be two numbers with digits in radix $L$ and let $K\ge n'+n''-1$. Pad the digit lists with zeros to length $K$. Then the cyclic convolution of the two padded lists is $W_r=\sum_{i+j=r}U_iV_j$ for $0\le r<K$, and $uv=\sum_rW_rL^r$.
 
 Node: 4.3.3-thm-conv-product · Lean: not yet stated
 
@@ -59,7 +59,33 @@ Node: 4.3.3-thm-conv-product · Lean: not yet stated
 
 *Example.* For $L=2$ the numbers $11=(1011)_2$ and $13=(1101)_2$ have digit lists $(1,1,0,1)$ and $(1,0,1,1)$, and $K=8\ge7$. The convolution gives $W=(1,1,1,3,1,1,1,0)$ and $1+2+4+3\cdot8+16+32+64=143=11\cdot13$.
 
-**Algorithm C4.4.3.3.16 (the fast transform by even and odd outputs).** Input: $K=2^k$, $\omega$ with $\omega^{K/2}=-1$ and an array $a$ of $K$ elements. Output: the array $a'$ with $a'_i=\hat a_{\mathrm{rev}(i)}$, where $\mathrm{rev}$ reverses the $k$ bits of the index.
+**Theorem C4.4.3.3.18 (the ring $\mathbb Z/(2^m+1)$, TAOCP Section 4.3.3, discussion after eq. (53)).** Let $m$ be a positive integer and $K=2^k$ with $K\mid2m$. In the ring of integers modulo $2^m+1$ the number $\omega=2^{2m/K}$ satisfies $\omega^{K/2}=-1$, and $K$ is a unit. Multiplication by $\omega^j$ is a shift followed by one subtraction of the part that overflows, so it costs $O(m)$ bit operations. If every $W_r$ is at most $2^m$, the three transforms of the product procedure give exact values of the $W_r$.
+
+Node: 4.3.3-thm-ring-transform · Lean: not yet stated
+
+*Proof.* Since $2^m\equiv-1$, $\omega^{K/2}=2^m\equiv-1$. The modulus $2^m+1$ is odd, so $K=2^k$ is a unit. For $0\le e<m$ and $0\le a\le2^m$ write $a\cdot2^e=h2^m+g$ with $0\le g<2^m$. Then $a2^e\equiv g-h$, and $0\le h\le2^e$. The result is the low part minus the high part, with $2^m+1$ added if it is negative, which is one subtraction of $m$ bits. A shift by $e\ge m$ is a shift by $e-m$ followed by negation, because $2^m\equiv-1$. Any residue $W_r\le2^m$ is the unique residue in $[0,2^m]$ in its class. $\square$
+
+*Examples.* For $m=4$ and $K=8$, $\omega=2^{8/8}=2$ and $2^4=16\equiv-1$ modulo 17, as in the hand runs below. For $m=8$, $K=16$ the root is $2^{16/16}=2$ and $2^8=256\equiv-1$ modulo 257.
+
+*Explanation.* The ring replaces approximate complex roots by exact shifts. The pointwise products are products of $m$-bit numbers modulo $2^m+1$, so they are calls to the same method one level down. With $K$ and $m$ both near $\sqrt n$, the cost satisfies a recurrence of the form $T(n)\le K\,T(m)+O(Kmk)$. Schönhage and Strassen used transforms of this kind to reach $O(n\log n\log\log n)$ bit operations; TAOCP cites this bound without proof, and the recurrence is not solved here.
+
+**Theorem C4.4.3.3.19 (the fixed-point precision, TAOCP Section 4.3.3, eqs. (48) to (52)).** Run the product procedure with complex numbers of $m$ bits after the point, with inputs $U_i/2^{k+l}$ so that all values have modulus at most 1, with the powers of $\omega$ truncated toward zero to modulus at most 1 and with $\delta=2^{1/2-m}$. If $m\ge3k+2l+\lg k+\tfrac72$, then each $2^{2k+2l}$ times the computed $W'_r$ differs from the exact integer $W_r$ by less than $\tfrac12$, so rounding recovers $W_r$. The conditions $k\ge7$ and $m\ge4k+2l$ imply it.
+
+Node: 4.3.3-thm-precision · Lean: not yet stated
+
+*Proof.* One operation $a'\leftarrow\mathrm{trunc}(b'+(\omega^j)'c')$ has error below $\delta+\delta_1+\delta_2+\delta_3$, where $\delta_1,\delta_3$ bound the errors of $b',c'$ and $\delta_2$ that of $(\omega^j)'$, because $|(\omega^j)'c'-\omega^jc|\le\delta_2+\delta_3$ for moduli at most 1, and $\delta$ bounds the truncation error of the real and imaginary parts. The approximations of $\omega^j$ are products of at most $k$ stored roots, so their errors are below $(2k-1)\delta$. If the errors are below $\epsilon$ before a pass, they are below $2\epsilon+2k\delta$ after it, so after $j$ passes below $(2^j-1)2k\delta$. Thus $|\hat U'_s-\hat U_s|<(2^k-1)2k\delta$ and the same for $\hat V$. A product by places has error below $2(2^k-1)2k\delta+\delta<(4k2^k-2k)\delta$. The inverse transform has error below $2^k(4k2^k-2k)\delta+(2^k-1)2k\delta$ in the sum, and the division by $K$ leaves $|W'_r-W_r|<4k2^k\delta$ for the scaled values. Multiplying by $2^{2k+2l}$ gives an error below $2^{2k+2l+2+\lg k+k+1/2-m}$. This is at most $\tfrac12$ when $m\ge3k+2l+\lg k+\tfrac72$. For $k\ge7$ one has $\lg k+\tfrac72\le k$, so $m\ge4k+2l$ suffices. $\square$
+
+*Examples.* A product of two numbers of $n=2^{20}$ bits: with $l=16$ each factor has $n/l=65536$ digits, so $K\ge2\cdot65536-1$ and $k=17$ gives $K=131072$, which also meets $2n\le2^kl<4n$ of eq. (41). The sufficient condition (52) asks for $m\ge4k+2l=100$, while the exact condition asks only for $m\ge3k+2l+\lg k+3.5\approx90.59$, so $m=91$ is enough. For $k=l=20$ the two bounds are $120$ and $\approx107.82$: the sufficient condition wastes about 12 bits.
+
+*Explanation.* Because $k\le\lg n$ and the choice $k=l$, $m=6k$ meets the sufficient bound once $k$ is large enough, $m$ grows only like $\lg n$. This is why a fixed small number of machine words serves for all inputs that fit in memory.
+
+*A worked run.* Take $L=16$ ($l=4$), $k=3$, $K=8$, $m=23$, $u=873=(9,6,3)_{16}$ and $v=655=(15,8,2)_{16}$, so $n=10$ bits each. The convolution is $W=(135,162,111,36,6,0,0,0)$, since $W_0=9\cdot15$, $W_1=9\cdot8+6\cdot15$, $W_2=9\cdot2+6\cdot8+3\cdot15$, $W_3=6\cdot2+3\cdot8$, $W_4=3\cdot2$. The condition $m\ge3k+2l+\lg k+\tfrac72=9+8+1.585+3.5=22.09$ holds, though $k<7$. The error bound is $2^{14}\cdot4\cdot3\cdot8\cdot2^{1/2-23}=96\cdot2^{-8.5}\approx0.265<\tfrac12$. In a simulation of the procedure with truncation to 23 bits after the point of every sum and every product, with $\omega^2$ and $\omega^3=(1+i)/\sqrt2$ computed by the half-angle formula of eq. (46) and the other powers as products by eq. (47) (inputs $U_i/2^7$; every $|\hat U_s|$ is at most $0.141$ and every $|\hat V_s|$ at most $0.196$), the values $2^{14}W'_r$ were $134.9995$, $161.999$, $111.0$, $35.9995$, $6.0005$, $0.001$, $0.0$, $0.0005$. The largest deviation from $W$ is $0.00098$, far below the bound. Rounding gives $W$. The carry pass in radix 16: $135=8\cdot16+7$ gives digit 7 and carry 8; $162+8=170$ gives digit 10 and carry 10; $111+10=121$ gives 9 and 7; $36+7=43$ gives 11 and 2; $6+2=8$ gives 8. The digits $(7,10,9,11,8)_{16}$ are $8\cdot65536+11\cdot4096+9\cdot256+10\cdot16+7=571815=873\cdot655$.
+
+*Cost.* The roots cost $O(KM)$ with $M$ the cost of one $m$-bit complex product, the three transforms $O(kKM)$, and the carry pass $O(K(k+l))$. With $K\approx n/l$ the total is $O(n)+O(Mnk/l)$.
+
+### Algorithms and programs
+
+**Algorithm C4.4.3.3.20 (the fast transform by even and odd outputs).** Input: $K=2^k$, $\omega$ with $\omega^{K/2}=-1$ and an array $a$ of $K$ elements. Output: the array $a'$ with $a'_i=\hat a_{\mathrm{rev}(i)}$, where $\mathrm{rev}$ reverses the $k$ bits of the index.
 
 Node: 4.3.3-alg-fft · Lean: not yet stated
 
@@ -97,7 +123,7 @@ The last row is $\hat x$ in bit-reversed order. Position 1 holds $\hat x_4$ and 
 
 *Cost.* There are $k$ passes of $K/2$ pairs. Each pair costs one addition, one subtraction and one multiplication by a power of $\omega$, so $\tfrac12Kk$ multiplications and $Kk$ additions in all. The powers $\omega^j$ with $0\le j<K/2$ are computed once, and the total transform is $O(K\log K)$ ring operations.
 
-**Algorithm C4.4.3.3.17 (a product through three transforms).** Input: digit lists $U,V$ of at most $n'$ and $n''$ digits in radix $L=2^l$, a length $K=2^k\ge n'+n''-1$, a ring with a root $\omega$ as above in which $K$ is a unit and every $W_r$ is represented exactly. Output: the digits of $uv$.
+**Algorithm C4.4.3.3.21 (a product through three transforms).** Input: digit lists $U,V$ of at most $n'$ and $n''$ digits in radix $L=2^l$, a length $K=2^k\ge n'+n''-1$, a ring with a root $\omega$ as above in which $K$ is a unit and every $W_r$ is represented exactly. Output: the digits of $uv$.
 
 Node: 4.3.3-alg-transform-multiply · Lean: not yet stated
 
@@ -133,35 +159,9 @@ The array `fft` takes natural order and returns bit-reversed order, so one permu
 
 *Cost.* Three transforms, and $O(K)$ for the permutations, the product by places and the carry pass. With $K=O(n)$ digits this is $O(K\log K)$ ring operations.
 
-**Theorem C4.4.3.3.18 (the ring $\mathbb Z/(2^m+1)$, TAOCP Section 4.3.3, discussion after eq. (53)).** Let $m$ be a positive integer and $K=2^k$ with $K\mid2m$. In the ring of integers modulo $2^m+1$ the number $\omega=2^{2m/K}$ satisfies $\omega^{K/2}=-1$, and $K$ is a unit. Multiplication by $\omega^j$ is a shift followed by one subtraction of the part that overflows, so it costs $O(m)$ bit operations. If every $W_r$ is at most $2^m$, the three transforms of the product procedure give exact values of the $W_r$.
+The fast transform needs $O(K)$ stored powers of $\omega$. The inverse transform uses $\omega^{-j}=\omega^{K-j}=-\omega^{K/2-j}$ for $0<j<K/2$, so no new table is needed: read the table of $\omega^j$, $0\le j<K/2$, backwards and change the sign. In the integer ring every twiddle is a shift, so the pass is one rotate, one add and one subtract per pair. In the complex version the two real arrays are best kept together, to give one pass over the memory.
 
-Node: 4.3.3-thm-ring-transform · Lean: not yet stated
-
-*Proof.* Since $2^m\equiv-1$, $\omega^{K/2}=2^m\equiv-1$. The modulus $2^m+1$ is odd, so $K=2^k$ is a unit. For $0\le e<m$ and $0\le a\le2^m$ write $a\cdot2^e=h2^m+g$ with $0\le g<2^m$. Then $a2^e\equiv g-h$, and $0\le h\le2^e$. The result is the low part minus the high part, with $2^m+1$ added if it is negative, which is one subtraction of $m$ bits. A shift by $e\ge m$ is a shift by $e-m$ followed by negation, because $2^m\equiv-1$. Any residue $W_r\le2^m$ is the unique residue in $[0,2^m]$ in its class. $\square$
-
-*Examples.* For $m=4$ and $K=8$, $\omega=2^{8/8}=2$ and $2^4=16\equiv-1$ modulo 17, as used above. For $m=8$, $K=16$ the root is $2^{16/16}=2$ and $2^8=256\equiv-1$ modulo 257.
-
-*Explanation.* The ring replaces approximate complex roots by exact shifts. The pointwise products are products of $m$-bit numbers modulo $2^m+1$, so they are calls to the same method one level down. The total cost satisfies a recurrence of the form $T(n)\le K\,T'(m)+O(Kmk)$, with $K$ and $m$ about $\sqrt n$. TAOCP Section 4.3.3 states that this gives $O(n\log n\log\log n)$ bit operations. The recurrence is not derived here.
-
-**Theorem C4.4.3.3.19 (the fixed-point precision, TAOCP Section 4.3.3, eqs. (48) to (52)).** Run the product procedure with complex numbers of $m$ bits after the point, with inputs $U_i/2^{k+l}$ so that all values have modulus at most 1, with the powers of $\omega$ truncated toward zero to modulus at most 1 and with $\delta=2^{1/2-m}$. If $m\ge3k+2l+\lg k+\tfrac72$, then each $2^{2k+2l}$ times the computed $W'_r$ differs from the exact integer $W_r$ by less than $\tfrac12$, so rounding recovers $W_r$. The conditions $k\ge7$ and $m\ge4k+2l$ imply it.
-
-Node: 4.3.3-thm-precision · Lean: not yet stated
-
-*Proof.* One operation $a'\leftarrow\mathrm{trunc}(b'+(\omega^j)'c')$ has error below $\delta+\delta_1+\delta_2+\delta_3$, where $\delta_1,\delta_3$ bound the errors of $b',c'$ and $\delta_2$ that of $(\omega^j)'$, because $|(\omega^j)'c'-\omega^jc|\le\delta_2+\delta_3$ for moduli at most 1, and $\delta$ bounds the truncation error of the real and imaginary parts. The approximations of $\omega^j$ are products of at most $k$ stored roots, so their errors are below $(2k-1)\delta$. If the errors are below $\epsilon$ before a pass, they are below $2\epsilon+2k\delta$ after it, so after $j$ passes below $(2^j-1)2k\delta$. Thus $|\hat U'_s-\hat U_s|<(2^k-1)2k\delta$ and the same for $\hat V$. A product by places has error below $2(2^k-1)2k\delta+\delta<(4k2^k-2k)\delta$. The inverse transform has error below $2^k(4k2^k-2k)\delta+(2^k-1)2k\delta$ in the sum, and the division by $K$ leaves $|W'_r-W_r|<4k2^k\delta$ for the scaled values. Multiplying by $2^{2k+2l}$ gives an error below $2^{2k+2l+2+\lg k+k+1/2-m}$. This is at most $\tfrac12$ when $m\ge3k+2l+\lg k+\tfrac72$. For $k\ge7$ one has $\lg k+\tfrac72\le k$, so $m\ge4k+2l$ suffices. $\square$
-
-*Examples.* A product of two numbers of $n=2^{13}$ bits: with $l=8$ each factor has $n/l=1024$ digits, so $K\ge2047$ and $k=11$ gives $K=2048$. Then $4k+2l=60$, so $m=60$ meets (52). For $k=l=27$ the choice $m=144$ satisfies $3k+2l+\lg k+3.5\approx143.25\le144$,, so the condition of the theorem holds, but $144<4k+2l=162$, so the sufficient condition (52) does not.
-
-*Explanation.* Because $k\le\lg n$ and the choice $k=l$, $m=6k$ meets the sufficient bound once $k$ is large enough, $m$ grows only like $\lg n$. This is why a fixed small number of machine words serves for all inputs that fit in memory.
-
-*A worked run.* Take $L=16$ ($l=4$), $k=3$, $K=8$, $m=23$, $u=873=(9,6,3)_{16}$ and $v=655=(15,8,2)_{16}$, so $n=10$ bits each. The convolution is $W=(135,162,111,36,6,0,0,0)$, since $W_0=9\cdot15$, $W_1=9\cdot8+6\cdot15$, $W_2=9\cdot2+6\cdot8+3\cdot15$, $W_3=6\cdot2+3\cdot8$, $W_4=3\cdot2$. The condition $m\ge3k+2l+\lg k+\tfrac72=9+8+1.585+3.5=22.09$ holds, though $k<7$. The error bound is $2^{14}\cdot4\cdot3\cdot8\cdot2^{1/2-23}=96\cdot2^{-8.5}\approx0.265<\tfrac12$. In a simulation of the procedure with truncation to 23 bits after the point (inputs $U_i/2^7$, the moduli of all $\hat U_s$ at most $0.195$), the values $2^{14}W'_r$ were $134.9995$, $161.999$, $111.0$, $35.9995$, $6.0005$, $0.001$, $0.0$, $0.0005$. The largest deviation from $W$ is $0.00098$, far below the bound. Rounding gives $W$. The carry pass in radix 16: $135=8\cdot16+7$ gives digit 7 and carry 8; $162+8=170$ gives digit 10 and carry 10; $111+10=121$ gives 9 and 7; $36+7=43$ gives 11 and 2; $6+2=8$ gives 8. The digits $(7,10,9,11,8)_{16}$ are $8\cdot65536+11\cdot4096+9\cdot256+10\cdot16+7=571815=873\cdot655$.
-
-*Cost.* The roots cost $O(KM)$ with $M$ the cost of one $m$-bit complex product, the three transforms $O(kKM)$, and the carry pass $O(K(k+l))$. With $K\approx n/l$ the total is $O(n)+O(Mnk/l)$.
-
-### Algorithms and programs
-
-The fast transform needs $O(K)$ stored powers of $\omega$. The inverse transform uses $\omega^{-1}=\omega^{K-1}$, so no new table is needed: index the table backwards. In the integer ring every twiddle is a shift, so the pass is one rotate, one add and one subtract per pair. In the complex version the two real arrays are best kept together, to give one pass over the memory.
-
-The limits quoted in the book are as follows. The recurrence $T(n)=O(n\,T(\log n))$, from $m\approx6\lg n$ and the same method one level down, gives the bound (53) of the form $T(n)\le Cn(C\lg n)(C\lg\lg n)\cdots$. The integer-ring method improves it to $O(n\log n\log\log n)$ on a Turing machine. On a machine with random access to words of bounded size, where the access time is proportional to the number of address bits, the choice $k=l$, $m=6k$ with a table of all small products gives $O(n\log n)$. A pointer machine multiplies in $O(n)$ steps (Exercise 4.3.3-12). These statements are cited from the book, not proved here.
+The limits quoted in the book are as follows. The recurrence $T(n)=O(n\,T(\log n))$, from $m\approx6\lg n$ and the same method one level down, gives the bound (53) of the form $T(n)\le Cn(C\lg n)(C\lg\lg n)\cdots$. The integer-ring method improves it to $O(n\log n\log\log n)$ on a Turing machine. On a random-access machine whose words have a bounded number of bits, and where a memory access costs time proportional to the length of the address, the choice $k=l$, $m=6k$ with a table of all small products gives $O(n\log n)$. A pointer machine multiplies in $O(n)$ steps (Exercise 4.3.3-12). These statements are cited from the book, not proved here.
 
 ### The exercises
 
@@ -173,4 +173,4 @@ The statements of this file are not yet stated in Lean. Every Node line above sa
 
 ### Notes and history
 
-The idea to multiply through a Fourier transform is due to Strassen and Schönhage, who gave the integer-ring version in 1971. The fast transform of a power-of-two length is an old algorithm, brought to general use by Cooley and Tukey in 1965. The numerical analysis of the fixed-point version above is the book's; the constants are not the best possible.
+V. Strassen found the multiplication through a fast Fourier transform in 1968, and A. Schönhage and Strassen published the refined methods, including the one over the integers modulo $2^e+1$, in Computing 7 (1971). J. M. Pollard worked out similar all-integer methods on his own in the same year (Math. Comp. 25, 1971). The fast transform of a power-of-two length is an old algorithm, brought to general use by Cooley and Tukey in 1965. The numerical analysis of the fixed-point version above is the book's; the constants are not the best possible.
