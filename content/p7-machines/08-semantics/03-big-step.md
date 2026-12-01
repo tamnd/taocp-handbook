@@ -115,7 +115,7 @@ Rule 3 (seq): $S = S_1 ; S_2$ and $\langle S_1, \sigma \rangle \to \langle S_1',
 
 ### Lean
 
-The project has no Lean model of the big step relation. Chapter 11 defines it as an inductive predicate `BigStep : Stmt → State → State → Prop` with one constructor for each rule, and the theorem of agreement is proved there by induction on the derivation and on the number of steps.
+The project has no Lean model of the big step relation. Chapter 11 does not define it either. Its evaluator `Com.exec` with fuel stands in for it: a value `some τ` for some amount of fuel means that the statement ends in $\tau$. Section 11.2 names the inductive predicate, with one constructor for each rule, as the second way to write the semantics, and Exercise 11.3-6 proves that the evaluator is monotone in the fuel, the first step towards the agreement of the two forms.
 
 ### Notes and history
 

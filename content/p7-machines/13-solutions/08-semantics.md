@@ -36,7 +36,7 @@ reviewed_by: []
 
 ### Section 8.2: Small step semantics
 
-**Exercise 8.2-1.** Three steps. $\langle x := x + 1 ; y := x \cdot 2, (3, 0) \rangle \to \langle y := x \cdot 2, (4, 0) \rangle$ (rules 3 and 2, with $E ; S_2 = S_2$), then $\to \langle E, (4, 8) \rangle$ (rule 2).
+**Exercise 8.2-1.** Two steps. $\langle x := x + 1 ; y := x \cdot 2, (3, 0) \rangle \to \langle y := x \cdot 2, (4, 0) \rangle$ (rules 3 and 2, with $E ; S_2 = S_2$), then $\to \langle E, (4, 8) \rangle$ (rule 2).
 
 **Exercise 8.2-2.** The values of $x$ are $5, 3, 1, -1$. Each pass takes $3$ steps (while, if true, and the assignment, which leaves $E ; W = W$). Three passes take $9$ steps. The last test takes while, if false, skip: $3$ steps. The total is $12$.
 
@@ -106,7 +106,7 @@ reviewed_by: []
 
 **Exercise 8.4-9.** $x := x + x$ from $x = 600$. The value is $1200$ in the semantics. On S8 the ADD gives $A = 1200$, outside $[-999, 999]$, and the machine faults.
 
-**Exercise 8.4-10.** The code of the first statement is $\text{ld}(e)$, JZ, JMP, $S_1$, JMP, $S_2$. The code of the second is the same with the parts $S_2$ and $S_1$ in the other order and the targets of the two jumps exchanged. The lengths are $\ell(e) + 3 + \text{len}(S_1) + \text{len}(S_2)$ for both. For $e = 0$ each one takes JZ ($1u$) and goes to $S_1$. For $e \ne 0$ each one takes JZ not taken ($1u$) and JMP ($1u$) and goes to $S_2$. So the times are equal in each case.
+**Exercise 8.4-10.** The code of the first statement is $\text{ld}(e)$, JZ, JMP, $\text{code}(S_1)$, JMP $z$, $\text{code}(S_2)$. The code of the second is $\text{ld}(e)$, JZ, JMP, $\text{code}(S_2)$, JMP $z$, $\text{code}(S_1)$, with the targets $(a_2, a_1)$ of the test $e \ne 0$. Both lengths are $\ell(e) + 3 + \text{len}(S_1) + \text{len}(S_2)$. Let $T_e$ be the time of $\text{ld}(e)$ and $T_1$, $T_2$ the times of the two parts. For $e = 0$ both take JZ ($1u$) to $S_1$. In the first, $S_1$ is followed by JMP $z$, so the time is $T_e + 1 + T_1 + 1$. In the second, $S_1$ is the last part, so the time is $T_e + 1 + T_1$. For $e \ne 0$ both run JZ, not taken ($1u$), and JMP ($1u$) to $S_2$. In the first, $S_2$ is the last part, so the time is $T_e + 2 + T_2$. In the second, $S_2$ is followed by JMP $z$, so the time is $T_e + 3 + T_2$. The two codes have the same length, and each saves $1u$ in the case whose part comes last.
 
 **Exercise 8.4-11.** For the sum of three operands, $\text{ld}(e)$ is LDA of $o_1$, then ADD of $o_2$ and of $o_3$, with $\ell(e) = 3$. The bound on $\ell(e)$ in Exercise 5 becomes $3$, and the bound $6k$ becomes $7k$. The theorem has the safety condition for the partial sum too: the value after $o_1 + o_2$ must be in $[-999, 999]$.
 

@@ -63,7 +63,7 @@ The time of ALLOC is $2 + 1 + 2 + 2 = 7u$ and the time of FREE is $2 + 2 + 2 = 6
 
 **Theorem P7.7.56 (conservation of nodes).** Let a program start with a full pool and use only the operations allocate and free(x), where each free applies to a node that the program got from an earlier allocate and has not freed since. Then at every moment the available space list is a proper list of distinct nodes of the pool, and the number of free nodes is $N - a + f$, where $a$ is the number of allocations that succeeded and $f$ is the number of calls of free so far.
 
-*Proof.* We prove the first claim by induction on the number of operations. At the start the list is $s, s+2, \dots$, which is proper with distinct nodes. An allocation removes the first node of a proper list of distinct nodes, so the rest is still proper and distinct. A free($x$) applies to a node that is in use, so $x$ is not on the available list (a node is on the list or in use, and not both, by the rule of use), and the new list $x$ followed by the old list is proper, and its nodes are distinct. The count: the list starts with $N$ nodes, each allocation removes one, and each free adds one. $\square$
+*Proof.* The first claim follows by induction on the number of operations. At the start the list is $s, s+2, \dots$, which is proper with distinct nodes. An allocation removes the first node of a proper list of distinct nodes, so the rest is still proper and distinct. A free($x$) applies to a node that is in use, so $x$ is not on the available list (a node is on the list or in use, and not both, by the rule of use), and the new list $x$ followed by the old list is proper, and its nodes are distinct. The count: the list starts with $N$ nodes, each allocation removes one, and each free adds one. $\square$
 
 **Example P7.7.57.** Take the pool of $6$ nodes. After three allocations ($a = 3$) and one free ($f = 1$) there are $6 - 3 + 1 = 4$ free nodes. The list is $4, 8, 10, 12$.
 
@@ -86,7 +86,7 @@ allocate:
 
 Here $\text{LAST}$ is the address of the last node of the pool. Free is the same as before.
 
-**Example P7.7.63.** The pool at $2, \dots, 12$ with $\text{POOLMAX} = 2$, $\text{AVAIL} = \Lambda$ and $\text{LAST} = 12$. Three allocations return $2, 4, 6$ and $\text{POOLMAX} = 8$. Free($4$) gives $\text{AVAIL} = 4$. The next allocation returns $4$. The next after it returns $8$ and $\text{POOLMAX} = 10$. After six allocations in all the pool is used up, and the seventh without a free gives overflow.
+**Example P7.7.63.** The pool at $2, \dots, 12$ with $\text{POOLMAX} = 2$, $\text{AVAIL} = \Lambda$ and $\text{LAST} = 12$. Three allocations return $2, 4, 6$ and $\text{POOLMAX} = 8$. Free($4$) gives $\text{AVAIL} = 4$. The next allocation returns $4$. The next after it returns $8$ and $\text{POOLMAX} = 10$. After seven allocations in all, with the one free, the pool is used up, and the eighth without a free gives overflow.
 
 **Theorem P7.7.64 (the lazy pool is exact).** The lazy pool returns the nodes of the pool in a valid way, and an overflow occurs only if all $N$ nodes are in use.
 

@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-The language of this chapter has five kinds of statement. It has no procedure, no array and no input. It is the smallest language in which a loop, a test and a variable all appear, and it is enough for every algorithm of Chapter 1 of Volume 1 that has no subroutine.
+The language of this chapter has five kinds of statement. It has no procedure, no array and no input. It is the smallest language in which a loop, a test and a variable all appear, and it is enough for an algorithm, such as Euclid's algorithm, whose data are a few integer variables.
 
 **Definition P7.8.1 (syntax).** Let $\text{Var}$ be a set of variable names $x, y, z, \dots$. An *expression* $e$ is one of: a numeral $n$ (an integer), a variable $x$, or $e_1 + e_2$, $e_1 - e_2$, $e_1 \cdot e_2$. A *test* $b$ is one of: $\text{true}$, $\text{false}$, $e_1 = e_2$, $e_1 < e_2$, $\neg b_1$, $b_1 \wedge b_2$. A *statement* $S$ is one of:
 
@@ -104,7 +104,7 @@ $$\llbracket e[t/x] \rrbracket\sigma = \llbracket e \rrbracket\bigl(\sigma[x \ma
 
 ### Lean
 
-The project has no Lean model of the while language yet. Chapter 11 gives one: the expressions, the tests and the statements as inductive types, the value of an expression as a recursive function, and the substitution lemma as a theorem proved by induction on the expression.
+The project has no Lean model of the while language yet. Chapter 11 gives one: the expressions, the tests and the statements as the inductive types `AExp`, `BExp` and `Com`, and the values of an expression and of a test as the recursive functions `AExp.eval` and `BExp.eval`. Chapter 11 does not state the substitution lemma. With a function for $e[t/x]$ it is an induction on the expression, with one case for each constructor, as in the proof above.
 
 ### Notes and history
 

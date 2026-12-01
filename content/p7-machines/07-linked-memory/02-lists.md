@@ -55,7 +55,7 @@ LINK(p) <- LINK(r)
 
 **Theorem P7.7.27 (deletion is correct).** Let the list have the nodes $a_1, \dots, a_n$, and let $p = a_i$ with $1 \le i < n$. After the algorithm the list has the nodes $a_1, \dots, a_i, a_{i+2}, \dots, a_n$, and $r = a_{i+1}$ is in no chain from $\text{head}$. The cost is $2$ reads and $1$ write.
 
-*Proof.* We have $r = a_{i+1}$, and $\text{LINK}(r) = a_{i+2}$ (or $\Lambda$). The second line sets $\text{LINK}(a_i) = a_{i+2}$. The chain from $\text{head}$ now goes from $a_i$ to $a_{i+2}$, so $a_{i+1}$ is skipped. No other link changed, and no other chain passes through $a_{i+1}$ if the list has no sharing. $\square$
+*Proof.* The first line gives $r = a_{i+1}$, and $\text{LINK}(r) = a_{i+2}$ (or $\Lambda$). The second line sets $\text{LINK}(a_i) = a_{i+2}$. The chain from $\text{head}$ now goes from $a_i$ to $a_{i+2}$, so $a_{i+1}$ is skipped. No other link changed, and no other chain passes through $a_{i+1}$ if the list has no sharing. $\square$
 
 **Example P7.7.28.** From the list $20, 24, 12, 16$ of the last example, delete after $p = 20$. Then $r = 24$ and $\text{LINK}(20) \leftarrow \text{LINK}(24) = 12$. The chain is $20, 12, 16$ again, and $24$ is free.
 
@@ -120,7 +120,7 @@ t <- t2
 
 **Theorem P7.7.38 (the splice).** Let the first circular list have the nodes $a_1, \dots, a_n$ with $t_1 = a_n$ and the second have $b_1, \dots, b_m$ with $t_2 = b_m$. After the splice, with $t = t_2$, the circular list with the last node $t$ has the nodes $a_1, \dots, a_n, b_1, \dots, b_m$ in this order.
 
-*Proof.* Before the splice, $\text{LINK}(a_n) = a_1$ and $\text{LINK}(b_m) = b_1$. After the first line $u = a_1$. The second line makes $\text{LINK}(a_n) = b_1$. The third line makes $\text{LINK}(b_m) = a_1$. The other links did not change. From $a_1$ the chain goes $a_1, \dots, a_n$, then $b_1, \dots, b_m$, then $a_1$. This is a circular list with the last node $b_m = t_2$. The splice makes $1$ read and $2$ writes, and it does not depend on $n$ or $m$. $\square$
+*Proof.* Before the splice, $\text{LINK}(a_n) = a_1$ and $\text{LINK}(b_m) = b_1$. After the first line $u = a_1$. The second line makes $\text{LINK}(a_n) = b_1$. The third line makes $\text{LINK}(b_m) = a_1$. The other links did not change. From $a_1$ the chain goes $a_1, \dots, a_n$, then $b_1, \dots, b_m$, then $a_1$. This is a circular list with the last node $b_m = t_2$. The splice makes $2$ reads ($\text{LINK}(t_1)$ and $\text{LINK}(t_2)$) and $2$ writes, and it does not depend on $n$ or $m$. $\square$
 
 **Example P7.7.39.** Let the first list be $30 \to 32 \to 34 \to 30$ with $t_1 = 34$ and the second be $40 \to 42 \to 40$ with $t_2 = 42$. Then $u = 30$, $\text{LINK}(34) \leftarrow \text{LINK}(42) = 40$ and $\text{LINK}(42) \leftarrow 30$. The new cycle is $30, 32, 34, 40, 42, 30$ with $t = 42$.
 
@@ -168,7 +168,7 @@ Deletion. Let $l = \text{LLINK}(x)$ and $r = \text{RLINK}(x)$. By the law, $\tex
 
 **Reversal in place and the cost.** The reversal of $n = 1000$ nodes takes $2000$ accesses. The in place form needs no fresh node. It is possible because the old link of a node is not needed once the loop has read it.
 
-**A queue on a circular list.** A queue puts items at the back and takes them from the front. With the pointer $t$ to the last node, the back insertion takes $2$ writes and the front removal (delete after $t$) takes $1$ write. Both are cost independent of the length. A queue on a singly linked list with a pointer to the first node only needs a walk of $n$ steps for the back insertion.
+**A queue on a circular list.** A queue puts items at the back and takes them from the front. With the pointer $t$ to the last node, the back insertion takes $1$ read and $2$ writes, and the front removal (delete after $t$, for $n \ge 2$) takes $2$ reads and $1$ write. Both are cost independent of the length. A queue on a singly linked list with a pointer to the first node only needs a walk of $n$ steps for the back insertion.
 
 ### Exercises
 
@@ -182,7 +182,7 @@ Deletion. Let $l = \text{LLINK}(x)$ and $r = \text{RLINK}(x)$. By the law, $\tex
 8. [M20] Prove that after a back insertion in a circular list the pointer $t$ is the new last node and the old first node is still $\text{LINK}(t)$.
 9. [M20] The splice of two circular lists makes the new list in $3$ steps. How many steps does the same join take for two singly linked lists with only the head pointer?
 10. [20] Write the algorithm that removes the first node of a circular list with the last node $t$, in the cases $n = 1$ and $n \ge 2$.
-11. [15] In the double list with $h = 50$ and the nodes $52, 54$, insert $q = 56$ to the right of $h$. Give the six links.
+11. [15] In the double list with $h = 50$ and the nodes $52, 54$, insert $q = 56$ to the right of $h$. Give the eight links of the new list.
 12. [M25] Prove that the insertion of the double list keeps the law when it runs on $p = h$ in the empty list.
 13. [M25] Write the insertion to the left of $p$ with four lines, and prove that it keeps the law. Show that it is the insertion to the right of $\text{LLINK}(p)$.
 14. [20] The deletion algorithm runs on the header $x = h$ of a non-empty list. Show what it does to the double link law.
