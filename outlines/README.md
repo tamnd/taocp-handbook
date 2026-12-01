@@ -16,3 +16,4 @@ An outline holds only titles and plans in the project's own words. It holds no t
 - `p7.md`: P7, Machines, programs and their correctness: words, a model machine, MIX, MMIX, assembly, subroutines, linked memory, semantics, Hoare logic, and the same proofs in Lean.
 - `p8.md`: P8, Graphs, Boolean functions and satisfiability: graphs, trees, digraphs, connectivity, matchings, colouring, Boolean functions, decision diagrams, Boolean chains, resolution, DPLL, CDCL and proof certificates.
 - `x1.md`: X1, Solutions to Volume 1.
+- `x2.md`: X2, Solutions to Volume 2: the sections of Volume 2, Chapters 3 and 4, with the exercise count and the page estimate of each.
