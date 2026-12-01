@@ -33,6 +33,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 1 to 16 of Section 4.5.1.
 
 ### Fixed
+- X2 Section 4.3.3: a full construction for the linear-time pointer machine multiplication (exercise 12), the proof of the array size in exercise 11 with the input assumption it needs, the case analysis and an exhaustive check for the modular product of exercise 19, the final move and the window check of exercise 18, the inequalities of exercises 3 and 5, the table of exercise 14, the exercise kinds, and exact checks in place of random runs.
 - C4 Section 4.5.2: the proofs of the gcd of n numbers, of the size of the cofactors and of the binary algorithm, the cost example of Euclid's original method, the statement of the open problems of the analysis, the links to the X2 solutions, the history, and the place of `Nat.gcd_mul_lcm` in Lean core.
 - C4 Section 4.5.1: the comparison rule from the outline, the gap lengths in the proof on the mediant, the cost of the product and the sum, the links to the X2 solutions and their kinds, and the place of `Rat` in Lean core.
 - X2: audit of the solutions of Section 4.6: the kind of exercise 2, and own deterministic examples with exact values in place of restated or unseeded random checks in exercises 1 to 5.
