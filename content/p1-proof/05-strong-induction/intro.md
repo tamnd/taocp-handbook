@@ -1,0 +1,7 @@
+# Strong induction and well ordering
+
+The induction of Chapter 4 reaches $P(k + 1)$ from $P(k)$ alone. Many claims need more: the proof that a number has a prime factorization splits the number into two smaller numbers that need not be $k$. This chapter gives the principle that fits such proofs, strong induction, and the principle that is equivalent to it, the well ordering of the natural numbers, which gives the method of a least counterexample.
+
+Section 1 states strong induction, shows that it follows from weak induction, and uses it for the postage problem, the binary representation and the existence of a prime factorization. Section 2 states the well-ordering principle, shows that the three principles imply each other, proves the division theorem with it, and shows that the loop of Euclid's algorithm must stop. Section 3 builds the greatest common divisor on the division theorem, proves the identity of Bezout, and proves that Algorithm 1.1E of TAOCP computes the greatest common divisor, by strong induction on $n$. It ends with the extended algorithm, as a preview of the invariants of Chapter 8.
+
+The chapter assumes Chapters 1 to 4. The spine texts are Velleman, *How to Prove It*, Section 6.4, and Lehman, Leighton and Meyer, *Mathematics for Computer Science*, Chapters 5 and 6. The prime numbers are the subject of the number-theory volumes, and only their first facts are proved here.
