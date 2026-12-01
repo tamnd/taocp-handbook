@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Radix list sort, queues and the cost of distribution
@@ -134,11 +134,11 @@ Node: 5.2.5-thm-empty · Lean: not yet stated
 
 *Check.* The mean for $M=10$, $N=16$ is $10\cdot0.9^{16}=1.853$. The sum of the probabilities of the distribution for $M=10$, $N=16$ is exactly 1, checked with fractions.
 
-**Program C5.5.2.5.7 (radix list sort in MIX, TAOCP Program 5.2.5R).** The book writes the algorithm for $p=3$ with the three digits in three one-byte fields, with $TOP$ and $BOTM$ of each pile packed in one word. This chapter does not copy the listing. The book states its time as $32N+48M+38-4E$ units, where $E$ is the total number of empty piles met in the three joins. Each of the 3 passes takes about $11N$ for the inner loop, which has five memory references and one branch. A version with $p$ passes takes $(11p-1)N+O(pM)$.
+**Program C5.5.2.5.7 (radix list sort in MIX, TAOCP Program 5.2.5R).** The book writes the algorithm for $p=3$ with the three digits in three one-byte fields, with $TOP$ and $BOTM$ of each pile packed in one word. This chapter does not copy the listing. Its time is $32N+48M+38-4E$ units, where $E$ is the total number of empty piles among the piles $1,\ldots,M-1$ over the three joins. The join starts from pile 0 and never tests whether pile 0 is empty, so an empty pile 0 costs no time. Each of the 3 passes takes about $11N$ for the inner loop, which has five memory references and one branch. A version with $p$ passes takes $(11p-1)N+O(pM)$.
 
 Node: Program 5.2.5R · Lean: not yet stated
 
-*Check.* By Theorem C5.5.2.5.6 the mean of $E$ is $3M(1-1/M)^N$ for random digits, so the mean time is $32N+48M+38-12M(1-1/M)^N$. For $N=16$ and $M=10$ this is $512+480+38-22.24=1007.76$ units.
+*Check.* The formula $32N+48M+38-4E$ is the sum of the execution counts of the lines times their costs. By the argument of Theorem C5.5.2.5.6, a given pile is empty with probability $(1-1/M)^N$ for random digits, so the mean of $E$ is $3(M-1)(1-1/M)^N$ and the mean time is $32N+48M+38-12(M-1)(1-1/M)^N$. For $N=16$ and $M=10$ the mean of $E$ is $27\cdot0.9^{16}=5.0032$, and the mean time is $512+480+38-20.01=1009.99$ units. The least value of $E$ is $3\max(M-1-N,0)$, since at most $N$ of the piles $1,\ldots,M-1$ get a record in a pass.
 
 **The choice of the radix (a model, TAOCP Section 5.2.5).** Let a key have $t$ bits, and let $M=2^r$ and $p=\lceil t/r\rceil$. Take the time per pass as $11N+16M$, which is close to one third of the book's formula $32N+48M$ for 3 passes. The total time is $\lceil t/r\rceil(11N+16\cdot2^r)$.
 
@@ -150,9 +150,9 @@ For $t=32$ the best values of $r$ are: $N=10^3$: $r=8$ (time $60384$); $N=10^6$:
 
 Node: 5.2.5-(8) · Lean: not yet stated
 
-Table 2 recomputes the best $M$ (a power of 2) and $p$ for the condition $N\le0.1M^p$ and agrees with the table of the book in each column. For $p=2$ and $M>\sqrt N$, $\beta(N)$ stays bounded, so the mean time is $O(N)$.
+Table 2 recomputes the best $M$ (a power of 2) and $p$ for the condition $N\le0.1M^p$ and agrees with the table of the book in each column. For $p=2$ the term $2pM/N$ needs $M=O(N)$ and the term $(N-1)/(2M^2)$ needs $M$ of order at least $\sqrt N$. If $M$ is the power of 2 with $\sqrt N\le M<2\sqrt N$, then $2pM/N<8/\sqrt N$ and $(N-1)/(2M^2)<1/2$, so $\beta(N)<18.5+8/\sqrt N$ and the mean time is $O(N)$.
 
-**Theorem C5.5.2.5.8 (Tamminen, TAOCP Theorem 5.2.5T).** Statement only. There is a constant $T$ such that a two-level distribution sort (a first distribution into $\lceil N/8\rceil$ bins, then straight insertion for a bin of at most 16 records and a MacLaren-like sort for a larger bin) does at most $TN$ operations on the average, if the keys are independent random numbers with a bounded Riemann-integrable density on $[0,1]$. The constant does not depend on the density. The proof is Exercise 5.2.5-18, and it is not given here.
+**Theorem C5.5.2.5.8 (Tamminen, TAOCP Theorem 5.2.5T).** Statement only. There is a constant $T$ such that a two-level distribution sort (a first distribution of each key $K$ into bin $\lfloor KN/8\rfloor$ of $\lceil N/8\rceil$ bins, then straight insertion for a bin of at most 16 records, and for a bin of $N_k>16$ records a second distribution into about $10N_k$ bins followed by straight insertion) does at most $TN$ operations on the average, if the keys are independent random numbers with a bounded Riemann-integrable density on $[0,1]$. The constant does not depend on the density. The proof is Exercise 5.2.5-18, and it is not given here.
 
 Node: Theorem 5.2.5T · Lean: not yet stated
 
@@ -203,7 +203,8 @@ The table lists the 18 exercises of Section 5.2.5. The ratings and markers come 
 | 5.2.5-12 | 24 |  | MacLaren's in-place rearrangement | not yet stated | not yet in X3 |
 | 5.2.5-13 | 40 |  | An O(N) sort with O(sqrt N) extra memory | not yet stated | not yet in X3 |
 | 5.2.5-14 | 22 |  | Playing cards cannot be sorted into decreasing order in two passes | not yet stated | not yet in X3 |
-| 5.2.5-15 | 22 |  | The same with face-up dealing | not yet stated | not yet in X3 |
+| 5.2.5-15 | 25 | M |
+ The same with face-up dealing | not yet stated | not yet in X3 |
 | 5.2.5-16 | 25 | ▶ | Sorting strings in O(m+n+N) time | not yet stated | not yet in X3 |
 | 5.2.5-17 | 15 |  | Why MacLaren's method is used only on the second level of Tamminen's scheme | not yet stated | not yet in X3 |
 | 5.2.5-18 | 26 | HM | Proof of Theorem T | not yet stated | not yet in X3 |

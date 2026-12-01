@@ -1,7 +1,7 @@
 ---
 title: Straight selection, tournaments, heaps and leftist trees
 follows: "5.2.3"
-nodes: [5.2.3-def-heap, Lemma 5.2.3M, 5.2.3-(1), 5.2.3-lem-height, 5.2.3-lem-sizes, 5.2.3-thm-heapcount, Theorem 5.2.3H, 5.2.3-(11), 5.2.3-thm-build, 5.2.3-(4), 5.2.3-def-leftist, 5.2.3-lem-leftist, Algorithm 5.2.3S, Program 5.2.3S, 5.2.3-alg-tournament, Algorithm 5.2.3H, Program 5.2.3H, 5.2.3-alg-leftist]
+nodes: [5.2.3-def-heap, Lemma 5.2.3M, 5.2.3-(1), 5.2.3-lem-height, 5.2.3-lem-sizes, 5.2.3-thm-heapcount, Theorem 5.2.3H, 5.2.3-cor-promotions, 5.2.3-thm-build, 5.2.3-(8), 5.2.3-def-leftist, 5.2.3-lem-leftist, Algorithm 5.2.3S, Program 5.2.3S, 5.2.3-alg-tournament, Algorithm 5.2.3H, Program 5.2.3H, 5.2.3-alg-leftist]
 sources: [Knu98]
 reads_with: []
 requires: [P3, P4, P5]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Straight selection, tournaments, heaps and leftist trees
@@ -18,7 +18,7 @@ reviewed_by: []
 
 Sorting by selection takes the largest key out of the file, then the largest of the rest, and so on. The methods of this section differ in how they find the next largest key. Straight selection scans the whole file each time. A tournament tree keeps the results of earlier comparisons, so one removal costs about $\lg N$ comparisons. A heap keeps the same information in the array itself, with no extra storage, and it gives heapsort. A leftist tree keeps it in linked nodes and also merges two queues fast.
 
-This part of the chapter proves the lower bound of $n-1$ comparisons for the largest key, finds the exact mean cost of straight selection, and counts the heaps. It then proves two results on the heap build: the build costs at most $2N-2\nu(N)$ comparisons, and for a random input the build gives each heap with the same probability. The second result gives the exact mean number of promotions of the build. Every algorithm has a hand run on an input of this chapter and a table that python3 checked by running the algorithm on all permutations of up to nine keys.
+This part of the chapter proves the lower bound of $n-1$ comparisons for the largest key, finds the exact mean cost of straight selection, and counts the heaps. It then proves two results on the heap build: the build costs at most $2N-2\nu(N)$ comparisons, and for a random input the build gives each heap with the same probability. The second result gives the exact mean number of promotions of the build. Every algorithm has a hand run. Table 1 comes from running straight selection on all permutations of up to eight keys, and Table 2 from running the heap build on all permutations of up to nine keys.
 
 ### The ideas
 
@@ -34,7 +34,7 @@ This part of the chapter proves the lower bound of $n-1$ comparisons for the lar
 
 ### Definitions, results and proofs
 
-**Definition C5.5.2.3.1 (heap order in an array, TAOCP Section 5.2.3).** Let $K_1,\ldots,K_N$ be keys in an array. The parent of position $j\ge2$ is $\lfloor j/2\rfloor$, and the children of position $j$ are $2j$ and $2j+1$, when they are at most $N$. The array is a heap if $K_{\lfloor j/2\rfloor}\ge K_j$ for $2\le j\le N$. The array of $N$ positions with these parent links is the heap-shaped tree of size $N$. The subtree of position $l$ has the positions $l$, its children, their children, and so on. Its size is written $s_l$, and its height is the number of edges on the longest path from $l$ down. The empty array and a single key are heaps.
+**Definition C5.5.2.3.1 (heap order in an array, TAOCP eq. 5.2.3(3)).** Let $K_1,\ldots,K_N$ be keys in an array. The parent of position $j\ge2$ is $\lfloor j/2\rfloor$, and the children of position $j$ are $2j$ and $2j+1$, when they are at most $N$. The array is a heap if $K_{\lfloor j/2\rfloor}\ge K_j$ for $2\le j\le N$. The array of $N$ positions with these parent links is the heap-shaped tree of size $N$. The subtree of position $l$ has the positions $l$, its children, their children, and so on. Its size is written $s_l$, and its height is the number of edges on the longest path from $l$ down. The empty array and a single key are heaps.
 
 Node: 5.2.3-def-heap · Lean: not yet stated
 
@@ -58,7 +58,7 @@ Node: Lemma 5.2.3M · Lean: not yet stated
 
 *Check.* Both methods of Example 2 cost $4-1=3$. The proof also shows that the tournament, in which every comparison defeats a new key, wastes none.
 
-**Theorem C5.5.2.3.3 (the mean cost of straight selection, TAOCP eq. 5.2.3(1) to (3)).** Let straight selection (Algorithm C5.5.2.3.13) run on a random permutation of $N$ different keys. In the pass over the first $j$ keys, let an update be a step that replaces the running maximum by a larger key. (a) The first $j-1$ keys after the pass are in random order. (b) The pass makes on average $H_j-1$ updates, where $H_j=1+\frac12+\cdots+\frac1j$. (c) The total number of updates $B_N$ over all passes has the mean $(N+1)H_N-2N$. The number of comparisons is always $N(N-1)/2$.
+**Theorem C5.5.2.3.3 (the mean cost of straight selection, TAOCP eq. 5.2.3(1) and (2)).** Let straight selection (Algorithm C5.5.2.3.13) run on a random permutation of $N$ different keys. In the pass over the first $j$ keys, let an update be a step that replaces the running maximum by a larger key. (a) The first $j-1$ keys after the pass are in random order. (b) The pass makes on average $H_j-1$ updates, where $H_j=1+\frac12+\cdots+\frac1j$. (c) The total number of updates $B_N$ over all passes has the mean $(N+1)H_N-2N$. The number of comparisons is always $N(N-1)/2$.
 
 Node: 5.2.3-(1) · Lean: not yet stated
 
@@ -86,7 +86,7 @@ Node: 5.2.3-lem-height · Lean: not yet stated
 
 *Proof.* The descendants of $l$ at depth $j$ below $l$ are the positions $2^jl,\ldots,2^jl+2^j-1$ that are at most $N$. So $l$ has a descendant at depth $j$ exactly when $2^jl\le N$, and the height of $l$ is the largest $j$ with $2^jl\le N$, which is $\lfloor\lg(N/l)\rfloor$. The sum of heights is the number of pairs $(l,j)$ with $j\ge1$ and $2^jl\le N$ (a position of height $h$ is counted for $j=1,\ldots,h$). For a fixed $j$, the number of such $l$ is $\lfloor N/2^j\rfloor$. So the sum is $\sum_{j\ge1}\lfloor N/2^j\rfloor$, which is $N-\nu(N)$ by Legendre's formula for the power of 2 in $N!$. Directly: writing $N=\sum_i b_i2^i$, the sum is $\sum_ib_i(2^i-1)=N-\nu(N)$. $\square$
 
-*Example 1.* For $N=9$ the heights of the positions $1,\ldots,9$ are $3,2,1,2,0,0,0,0,0$ (position 4 has the children 8 and 9). The sum is 7, and $9-\nu(9)=9-2=7$.
+*Example 1.* For $N=9$ the heights of the positions $1,\ldots,9$ are $3,2,1,1,0,0,0,0,0$ (position 4 has the children 8 and 9, which are leaves). The sum is 7, and $9-\nu(9)=9-2=7$.
 
 *Example 2.* For $N=8$: the heights are $3,2,1,1,0,0,0,0$, the sum is 7, and $8-\nu(8)=7$.
 
@@ -102,7 +102,7 @@ Node: 5.2.3-lem-sizes · Lean: not yet stated
 
 *Example 2.* For $N=9$ the sizes in position order are $9,5,3,3,1,1,1,1,1$. Height 1 has $\lfloor9/2\rfloor-\lfloor9/4\rfloor=2$ positions: $a_1=4$ with size $2+1=3$, and position 3 with size $3$. Height 2 has position 2 with size $4+1=5$.
 
-**Theorem C5.5.2.3.6 (the number of heaps, TAOCP Section 5.2.3).** The number of heaps on $N$ different keys, which are the arrangements of the keys that satisfy Definition C5.5.2.3.1, is $N!/\prod_{l=1}^{N}s_l$.
+**Theorem C5.5.2.3.6 (the number of heaps, TAOCP eq. 5.2.3(16)).** The number of heaps on $N$ different keys, which are the arrangements of the keys that satisfy Definition C5.5.2.3.1, is $N!/\prod_{l=1}^{N}s_l$.
 
 Node: 5.2.3-thm-heapcount · Lean: not yet stated
 
@@ -122,7 +122,7 @@ Node: Theorem 5.2.3H · Lean: not yet stated
 
 *Proof.* (a) Let the sift on an input $I$ stop at $p$, with the path $\pi_0,\pi_1,\ldots,\pi_d=p$ from the root. Let $T$ be the output. The sift moved the key at $\pi_i$ up to $\pi_{i-1}$ for $i=1,\ldots,d$ and put the root key $x$ at $p$. So $T[p]=x$, $T[\pi_{i-1}]=I[\pi_i]$ for $1\le i\le d$, and $T=I$ elsewhere. The sift made $d$ promotions. The output is a heap: the subtrees of the root were heaps, and $x$ stopped at a position whose children hold smaller keys, below a parent $I[\pi_d]>x$.
 
-Conversely take a heap $T$ and a position $p$ with the path $\pi_0,\ldots,\pi_d=p$. Define $I$ by $I[\pi_0]=T[p]$, $I[\pi_i]=T[\pi_{i-1}]$ for $1\le i\le d$, and $I=T$ elsewhere. The subtrees of the children of the root of $I$ are heaps. Indeed take $i\ge1$. The key $I[\pi_i]=T[\pi_{i-1}]$ is larger than $T[\pi_i]$, which is now at $\pi_{i+1}$ (or, for $i=d$, is the key of $p$ and above the children of $p$), and larger than the key of the other child of $\pi_i$, which is below $T[\pi_i]$ in $T$. Also for $i\ge2$ it is smaller than $I[\pi_{i-1}]=T[\pi_{i-2}]$. Other pairs are unchanged. Now run the sift on $I$. The moving key is $T[p]$. At $\pi_i$ with $i<d$ the children hold $T[\pi_i]$ (at $\pi_{i+1}$) and the key of the other child, which is below $T[\pi_i]$. So the larger child is $\pi_{i+1}$, and $T[\pi_i]>T[p]$ because $p$ is below $\pi_i$ in the heap $T$. The sift promotes it. At $p$ both children hold keys below $T[p]$, and the sift stops. So the sift of $I$ gives $T$ and stops at $p$. The two maps undo each other, which proves (a).
+Conversely take a heap $T$ and a position $p$ with the path $\pi_0,\ldots,\pi_d=p$. Define $I$ by $I[\pi_0]=T[p]$, $I[\pi_i]=T[\pi_{i-1}]$ for $1\le i\le d$, and $I=T$ elsewhere. The subtrees of the children of the root of $I$ are heaps. Indeed take $i\ge1$, and look at the children of $\pi_i$ in $I$. For $i<d$ one child is $\pi_{i+1}$, which holds $I[\pi_{i+1}]=T[\pi_i]<T[\pi_{i-1}]=I[\pi_i]$, and the other child holds its key of $T$, which is below $T[\pi_i]$. For $i=d$ both children of $p$ hold their keys of $T$, which are below $T[p]<T[\pi_{d-1}]=I[p]$. So every child of $\pi_i$ holds a smaller key than $\pi_i$. Also for $i\ge2$ the key $I[\pi_i]=T[\pi_{i-1}]$ is smaller than the key $I[\pi_{i-1}]=T[\pi_{i-2}]$ of its parent. Other pairs are unchanged. Now run the sift on $I$. The moving key is $T[p]$. At $\pi_i$ with $i<d$ the children hold $T[\pi_i]$ (at $\pi_{i+1}$) and the key of the other child, which is below $T[\pi_i]$. So the larger child is $\pi_{i+1}$, and $T[\pi_i]>T[p]$ because $p$ is below $\pi_i$ in the heap $T$. The sift promotes it. At $p$ both children hold keys below $T[p]$, and the sift stops. So the sift of $I$ gives $T$ and stops at $p$. The two maps undo each other, which proves (a).
 
 (b) and (c) by induction on $l$. Take $l=\lfloor N/2\rfloor,\ldots,1$, and suppose that the subtrees of $2l$ and $2l+1$ hold uniform heaps on their own key sets, independent of each other, with the key at $l$ and the split of the keys uniform. The subtree of $l$ then holds a uniform input on its key set, because the number of inputs is $s_l\binom{s_l-1}{|L|}h(L)h(R)$ and each has the same chance. By (a) the output is a uniform heap, since each heap has $s_l$ preimages, and $p$ is uniform among the $s_l$ positions. Positions $l>\lfloor N/2\rfloor$ have no child and hold a trivial heap. At $l=1$ the whole array is a uniform heap. $\square$
 
@@ -130,9 +130,9 @@ Conversely take a heap $T$ and a position $p$ with the path $\pi_0,\ldots,\pi_d=
 
 *Example 2.* The heap $T=4\,2\,3\,1$ on four keys has four preimages. For $p=2$ the input is $2\,4\,3\,1$. For $p=3$ it is $3\,2\,4\,1$. For $p=4$ (path through the positions 1, 2, 4) it is $1\,4\,3\,2$. For $p=1$ it is $T$. The sift of $1\,4\,3\,2$ promotes 4, then 2, and puts 1 at position 4, giving $4\,2\,3\,1$ with 2 promotions, and the depth of position 4 is 2.
 
-**Corollary C5.5.2.3.8 (the mean number of promotions of the build, TAOCP eq. 5.2.3(11) to (21)).** In the build on a random permutation of $N$ keys, the mean number of promotions (moves of a key one level up) is $\sum_{l=1}^{\lfloor N/2\rfloor}\frac1{s_l}\sum_{k=1}^{s_l}\lfloor\lg k\rfloor$.
+**Corollary C5.5.2.3.8 (the mean number of promotions of the build, TAOCP Section 5.2.3).** In the build on a random permutation of $N$ keys, the mean number of promotions (moves of a key one level up) is $\sum_{l=1}^{\lfloor N/2\rfloor}\frac1{s_l}\sum_{k=1}^{s_l}\lfloor\lg k\rfloor$.
 
-Node: 5.2.3-(11) · Lean: not yet stated
+Node: 5.2.3-cor-promotions · Lean: not yet stated
 
 *Proof.* A sift at $l$ does as many promotions as the depth of the position $p$, and by Theorem C5.5.2.3.7 this position is uniform among the $s_l$ positions of the subtree. The subtree is a heap-shaped tree of size $s_l$, so its positions in the numbering of the array have the depths $\lfloor\lg k\rfloor$ for $k=1,\ldots,s_l$. The mean depth is $\frac1{s_l}\sum_{k\le s_l}\lfloor\lg k\rfloor$. Add over the sifts, and use that the mean of a sum is the sum of the means. $\square$
 
@@ -154,9 +154,9 @@ Node: 5.2.3-thm-build · Lean: not yet stated
 
 *Example 2.* $N=8$: the bound is $16-2=14$, and the largest count over all $8!$ inputs is 11 (Table 2), so the bound is not always reached. Position 4 has one child, so its sift costs at most 1 comparison and not $2\cdot1$.
 
-**Theorem C5.5.2.3.10 (the selection phase, TAOCP eq. 5.2.3(4) to (10)).** The selection phase of Algorithm C5.5.2.3.16 uses at most $2\sum_{m=1}^{N-1}\lfloor\lg m\rfloor=2\bigl(Nq-2^{q+1}+2\bigr)$ comparisons, where $q=\lfloor\lg(N-1)\rfloor$ for $N\ge2$. The whole heapsort uses at most $2N-2\nu(N)+2(Nq-2^{q+1}+2)\le2N\lg N+2N$ comparisons for $N\ge2$.
+**Theorem C5.5.2.3.10 (the selection phase, TAOCP eq. 5.2.3(8)).** The selection phase of Algorithm C5.5.2.3.16 uses at most $2\sum_{m=1}^{N-1}\lfloor\lg m\rfloor=2\bigl(Nq-2^{q+1}+2\bigr)$ comparisons, where $q=\lfloor\lg(N-1)\rfloor$ for $N\ge2$. The whole heapsort uses at most $2N-2\nu(N)+2(Nq-2^{q+1}+2)\le2N\lg N+2N$ comparisons for $N\ge2$.
 
-Node: 5.2.3-(4) · Lean: not yet stated
+Node: 5.2.3-(8) · Lean: not yet stated
 
 *Proof.* The selection phase makes the sifts for the heap sizes $m=N-1,\ldots,1$ at position 1. The sift in a heap of $m$ positions costs at most $2\lfloor\lg m\rfloor$ comparisons, since the height of the root is $\lfloor\lg m\rfloor$ (Lemma C5.5.2.3.4 with $l=1$, and the proof of Theorem C5.5.2.3.9). Sum over $m$. For $n=N-1$ and $q=\lfloor\lg n\rfloor$, the number of $m\le n$ with $\lfloor\lg m\rfloor\ge j$ is $n-2^j+1$ for $1\le j\le q$, so $\sum_{m\le n}\lfloor\lg m\rfloor=\sum_{j=1}^{q}(n-2^j+1)=q(n+1)-(2^{q+1}-2)=Nq-2^{q+1}+2$. Since $q\le\lg N$ and $2^{q+1}\ge2$, this is at most $N\lg N$, and the whole heapsort uses at most $2N-2\nu(N)+2N\lg N$ comparisons. $\square$
 
@@ -235,6 +235,7 @@ procedure TournamentSort(K, N):                 # N = 2^k
         T[i] <- max(T[2i], T[2i+1])             # N-1 comparisons
     for t <- 1 to N:
         output T[1]
+        if t = N: stop                          # the last key needs no replay
         i <- the leaf that holds T[1]           # follow the equal key down
         T[i] <- -infinity
         while i > 1:
@@ -318,7 +319,7 @@ Node: Program 5.2.3H · Lean: not yet stated
 
 The selection phase also makes $N-1$ exchanges of the root with $K_r$, and each sift makes one final store of the moving key.
 
-*Check.* Table 2 lists the largest and the mean number of comparisons of the build for $N\le9$. The time of the program depends on the input order only through the number of promotions. The book gives the MIX listing and the time.
+*Check.* Table 2 lists the largest and the mean number of comparisons of the build for $N\le9$. The time of a program for this algorithm depends on the input through more than the promotions: it also depends on how many sifts stop at a position that has a child, how often the right child is the larger one, and how often a sift reaches a position with only one child. The book gives the MIX listing and the time in these quantities.
 
 **Algorithm C5.5.2.3.18 (merging leftist trees, and the queue operations, TAOCP Section 5.2.3).** Input: two leftist trees $a$ and $b$. Output: one leftist tree with all the keys of both.
 
@@ -391,7 +392,8 @@ The sizes are the numbers $s_l$ for $l=1,\ldots,N$. The heap count is $N!/\prod 
 
 ### The exercises
 
-The table lists the 38 exercises of Section 5.2.3. The ratings and markers come from the map. The Topic column gives the subject in one phrase. X3 has solutions of Exercises 5.2.3-1 to 5.2.3-13 and none of the others yet.
+The table lists the 38 exercises of Section 5.2.3. The ratings and markers come from the map. The Topic column gives the subject in one phrase. X3 has solutions of all 38 exercises.
+
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -408,31 +410,31 @@ The table lists the 38 exercises of Section 5.2.3. The ratings and markers come 
 | 5.2.3-11 | 10 |  | the tournament tree of a second figure after one named item is output | not yet stated | X3, Exercise 5.2.3-11 |
 | 5.2.3-12 | 20 | M | how often a tournament of $2^n$ items compares the sentinel with itself | not yet stated | X3, Exercise 5.2.3-12 |
 | 5.2.3-13 | 20 |  | a two-way branch in the sift when a sentinel key lies behind the heap | not yet stated | X3, Exercise 5.2.3-13 |
-| 5.2.3-14 | 10 |  | queues and stacks as special priority queues | not yet stated | not yet in X3 |
-| 5.2.3-15 | 22 | ▶ M | a table of primes made with a priority queue and no division | not yet stated | not yet in X3 |
-| 5.2.3-16 | 20 |  | inserting a key into a heap | not yet stated | not yet in X3 |
-| 5.2.3-17 | 20 |  | whether insertion and the build by sifting create the same heap | not yet stated | not yet in X3 |
-| 5.2.3-18 | 21 | ▶ | a sift that does not compare the moving key in the main loop | not yet stated | not yet in X3 |
-| 5.2.3-19 | 21 |  | deleting a given element of a heap | not yet stated | not yet in X3 |
-| 5.2.3-20 | 20 | M | the sizes of the special subtrees of a heap | not yet stated | not yet in X3 |
-| 5.2.3-21 | 24 | M | the sizes of the nonspecial subtrees of a heap | not yet stated | not yet in X3 |
-| 5.2.3-22 | 20 | ▶ | which permutations of five keys the heap build changes to a given arrangement | not yet stated | not yet in X3 |
-| 5.2.3-23 | 28 | M | the length of a sift is at most $\lfloor\lg(r/l)\rfloor$, and the maximum total scan | not yet stated | not yet in X3 |
-| 5.2.3-24 | 32 | M | the standard deviation of the total scan of the heap build | not yet stated | not yet in X3 |
-| 5.2.3-25 | 20 | M | the mean cost of the first sift of the selection phase when $N=2^{n+1}-1$ | not yet stated | not yet in X3 |
-| 5.2.3-26 | 30 | M | the same mean for $N=26$ and for general $N$ | not yet stated | not yet in X3 |
-| 5.2.3-27 | 25 | M | an identity of Clausen for a series | not yet stated | not yet in X3 |
-| 5.2.3-28 | 35 |  | ternary heaps compared with binary heaps | not yet stated | not yet in X3 |
-| 5.2.3-29 | 26 |  | multiplying polynomials with a priority queue | not yet stated | not yet in X3 |
-| 5.2.3-30 | 25 | ▶ HM | the number of heaps that need exactly $m$ promotions, and the mean $N\lg N+O(N\log\log N)$ | not yet stated | not yet in X3 |
-| 5.2.3-31 | 37 |  | two heaps back to back as a double-ended priority queue | not yet stated | not yet in X3 |
-| 5.2.3-32 | 33 | M | a lower bound $\frac12N\lg N+O(N)$ for the promotions of heapsort | not yet stated | not yet in X3 |
-| 5.2.3-33 | 21 |  | merging two leftist trees | not yet stated | not yet in X3 |
-| 5.2.3-34 | 41 | M | the number of leftist tree shapes and its growth | not yet stated | not yet in X3 |
-| 5.2.3-35 | 26 |  | deleting an arbitrary node of a leftist tree with up links | not yet stated | not yet in X3 |
-| 5.2.3-36 | 18 |  | a structure that finds the least recently used node | not yet stated | not yet in X3 |
-| 5.2.3-37 | 32 | HM | the mean distance of the $k$th largest key from the root of a random heap | not yet stated | not yet in X3 |
-| 5.2.3-38 | 21 | M | a recurrence for the multiset of subtree sizes | not yet stated | not yet in X3 |
+| 5.2.3-14 | 10 |  | queues and stacks as special priority queues | not yet stated | X3, Exercise 5.2.3-14 |
+| 5.2.3-15 | 22 | ▶ M | a table of primes made with a priority queue and no division | not yet stated | X3, Exercise 5.2.3-15 |
+| 5.2.3-16 | 20 |  | inserting a key into a heap | not yet stated | X3, Exercise 5.2.3-16 |
+| 5.2.3-17 | 20 |  | whether insertion and the build by sifting create the same heap | not yet stated | X3, Exercise 5.2.3-17 |
+| 5.2.3-18 | 21 | ▶ | a sift that does not compare the moving key in the main loop | not yet stated | X3, Exercise 5.2.3-18 |
+| 5.2.3-19 | 21 |  | deleting a given element of a heap | not yet stated | X3, Exercise 5.2.3-19 |
+| 5.2.3-20 | 20 | M | the sizes of the special subtrees of a heap | not yet stated | X3, Exercise 5.2.3-20 |
+| 5.2.3-21 | 24 | M | the sizes of the nonspecial subtrees of a heap | not yet stated | X3, Exercise 5.2.3-21 |
+| 5.2.3-22 | 20 | ▶ | which permutations of five keys the heap build changes to a given arrangement | not yet stated | X3, Exercise 5.2.3-22 |
+| 5.2.3-23 | 28 | M | the length of a sift is at most $\lfloor\lg(r/l)\rfloor$, and the maximum total scan | not yet stated | X3, Exercise 5.2.3-23 |
+| 5.2.3-24 | 24 | M | the standard deviation of the total scan of the heap build | not yet stated | X3, Exercise 5.2.3-24 |
+| 5.2.3-25 | 20 | M | the mean cost of the first sift of the selection phase when $N=2^{n+1}-1$ | not yet stated | X3, Exercise 5.2.3-25 |
+| 5.2.3-26 | 30 | M | the same mean for $N=26$ and for general $N$ | not yet stated | X3, Exercise 5.2.3-26 |
+| 5.2.3-27 | 25 | M | an identity of Clausen for a series | not yet stated | X3, Exercise 5.2.3-27 |
+| 5.2.3-28 | 35 |  | ternary heaps compared with binary heaps | not yet stated | X3, Exercise 5.2.3-28 |
+| 5.2.3-29 | 26 |  | multiplying polynomials with a priority queue | not yet stated | X3, Exercise 5.2.3-29 |
+| 5.2.3-30 | 35 | ▶ HM | the number of heaps that need exactly $m$ promotions, and the mean $N\lg N+O(N\log\log N)$ | not yet stated | X3, Exercise 5.2.3-30 |
+| 5.2.3-31 | 37 |  | two heaps back to back as a double-ended priority queue | not yet stated | X3, Exercise 5.2.3-31 |
+| 5.2.3-32 | 28 | M | a lower bound $\frac12N\lg N+O(N)$ for the promotions of heapsort | not yet stated | X3, Exercise 5.2.3-32 |
+| 5.2.3-33 | 21 |  | merging two leftist trees | not yet stated | X3, Exercise 5.2.3-33 |
+| 5.2.3-34 | 41 | M | the number of leftist tree shapes and its growth | not yet stated | X3, Exercise 5.2.3-34 |
+| 5.2.3-35 | 26 |  | deleting an arbitrary node of a leftist tree with up links | not yet stated | X3, Exercise 5.2.3-35 |
+| 5.2.3-36 | 18 |  | a structure that finds the least recently used node | not yet stated | X3, Exercise 5.2.3-36 |
+| 5.2.3-37 | 32 | HM | the mean distance of the $k$th largest key from the root of a random heap | not yet stated | X3, Exercise 5.2.3-37 |
+| 5.2.3-38 | 21 | M | a recurrence for the multiset of subtree sizes | not yet stated | X3, Exercise 5.2.3-38 |
 
 ### Lean
 
