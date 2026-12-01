@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Subroutines
 
@@ -108,19 +108,19 @@ A run for rA $= -7$, with rX $= 9$, rI2 $= 4$ and the indicator set to greater, 
 
 *Check.* The path for a negative rA runs STJ ($2$), JANN ($1$, not taken), STA ($2$), ENTA ($1$), SUB ($2$) and the exit ($1$), and $2+1+2+1+2+1 = 9$. The path for a nonnegative rA runs STJ, JANN with the jump taken, and the exit, and $2 + 1 + 1 = 4$.
 
-**Theorem C1.1.4.1.7 (the saving of a register, TAOCP Section 1.4.1).** Let a subroutine change rI3 and let the caller need rI3 back. Then two more instructions make the subroutine keep rI3: the instruction ST3 3F(0:2) at the entry, after the STJ, and the instruction 3H ENT3 * just before the exit. The extra cost is $2$ words and $3$ u per call.
+**Theorem C1.1.4.1.7 (the saving of a register, TAOCP Section 1.4.1).** Let a subroutine change rI3 and let the caller need rI3 back. Then two more instructions make the subroutine keep rI3: the instruction ST3 3F(0:2) at the entry, after the STJ, and the instruction 3H ENT3 * just before the exit, provided that every path to the exit goes through 3H. The extra cost is $2$ words and $3$ u per call.
 
 Node: 1.4.1-thm-save-register · Lean: not yet stated
 
-*Proof.* The instruction ST3 3F(0:2) stores the sign and the two bytes of rI3 in the sign and address bytes of the cell 3H. That cell is the instruction ENT3 with the address $0$ in the text. After the store, the cell is ENT3 with the old value $v$ of rI3 as address, and the instruction at 3H loads $v$ in rI3 again. The instruction ST3 takes $2$ u and ENT3 takes $1$ u, so the cost is $3$ u. The two instructions are two words. $\square$
+*Proof.* The instruction ST3 3F(0:2) stores the sign and the two bytes of rI3 in the sign and address bytes of the cell 3H. In the text that cell is the instruction ENT3 *, whose address is its own location. After the store, the cell is ENT3 with the old value $v$ of rI3 as address, and the instruction at 3H loads $v$ in rI3 again. The instruction ST3 takes $2$ u and ENT3 takes $1$ u, so the cost is $3$ u. The two instructions are two words. $\square$
 
-*Example.* The subroutine MAXN of the next part, with these two lines added, was run for $n = 3$ and the data $3, 8, 5$. It left rI3 $= 3$ at the exit, and it took $3$ u more than the version without the two lines, $28$ u in place of $25$ u. In the version without them, rI3 is $0$ at the exit.
+*Example.* The subroutine MAXN of the next part, with these two lines added and with its line J3Z EXIT changed to J3Z 3F, so that the scan leaves through 3H, was run for $n = 3$ and the data $3, 8, 5$. It left rI3 $= 3$ at the exit, and it took $3$ u more than the version without the two lines, $28$ u in place of $25$ u. In the version without them, rI3 is $0$ at the exit.
 
 ### Algorithms and programs
 
 This part has the subroutines of Section 1.4.1. The listings are written for this handbook, and the times were checked by running them in a simulator of MIX. The data lie in the words $X+1, \ldots, X+n$, with X $= 1000$, and the subroutines start at the address $3000$.
 
-**Program C1.1.4.1.8 (the largest of n words, TAOCP eq. 1.4.1(1)).** The subroutine MAXN has the calling sequence ENT3 n and JMP MAXN, with $n \ge 1$. At the exit rA holds the largest of $X[1], \ldots, X[n]$, rI2 holds the smallest index of a word with that value, rI1 $= n$ and rI3 $= 0$. It changes no other register, and no cell. A second entrance MAX100 does ENT3 100 and falls into MAXN.
+**Program C1.1.4.1.8 (the largest of n words, TAOCP eq. 1.4.1(1)).** The subroutine MAXN has the calling sequence ENT3 n and JMP MAXN, with $n \ge 1$. At the exit rA holds the largest of $X[1], \ldots, X[n]$, rI2 holds the smallest index of a word with that value, rI1 $= n$ and rI3 $= 0$. It also changes rJ, the comparison indicator and the cell EXIT, and nothing else. A second entrance MAX100 does ENT3 100 and falls into MAXN.
 
 Node: 1.4.1-(1) · Lean: not yet stated
 
@@ -173,7 +173,7 @@ Node: 1.4.1-(1) · Lean: not yet stated
 
 The result is rA $= 8$ and rI2 $= 2$, the place of $8$ in $3, 8, 5$. At step 20 the cell EXIT holds a jump to $102$, since step 1 stored rJ there, so control goes to $102$. The time is $25$ u. Here $u = 1$ and the formula below gives $6 \cdot 3 + 3 + 4 \cdot 1 = 25$. The JGE at step 10 does not jump, since $3 < 8$ is the case rA less than the word, and this is why the update lines run.
 
-*Correctness.* The claim is: when control arrives at the line 1H, with rI3 equal to $r$, then rI1 $= n - r$, rA is the largest of $X[1], \ldots, X[n-r]$, and rI2 is the smallest index of a word of that value in that range. At the first arrival, $r = n - 1$. The lines at $3002$ to $3005$ have set rA $= X[1]$, rI2 $= 1$, rI1 $= 1$ and rI3 $= n - 1$, and the claim holds. Suppose that it holds for some $r$. If $r = 0$, the line J3Z jumps to the exit, and the claim says that rA is the largest of all $n$ words and rI2 is its smallest index, which is the specification. If $r > 0$, then INC1 gives rI1 $= n - r + 1$, DEC3 gives rI3 $= r - 1$, and CMPA compares rA with $X[n-r+1]$. If rA $\ge X[n-r+1]$ the line JGE goes to 1H, and the largest value and its smallest index do not change, since the new word is not larger. If rA $< X[n-r+1]$, the lines at $3011$ and $3012$ put the new word and its index in rA and rI2, and the new word is strictly larger than all that came before, so its index is the smallest one with that value. In both cases the claim holds for $r - 1$. The value of rI3 goes down by one at each pass, so after $n - 1$ passes the value is $0$ and the subroutine leaves. The registers rX, rI4, rI5 and rI6 and the memory are never named in the code, so they are unchanged.
+*Correctness.* The claim is: when control arrives at the line 1H, with rI3 equal to $r$, then rI1 $= n - r$, rA is the largest of $X[1], \ldots, X[n-r]$, and rI2 is the smallest index of a word of that value in that range. At the first arrival, $r = n - 1$. The lines at $3002$ to $3005$ have set rA $= X[1]$, rI2 $= 1$, rI1 $= 1$ and rI3 $= n - 1$, and the claim holds. Suppose that it holds for some $r$. If $r = 0$, the line J3Z jumps to the exit, and the claim says that rA is the largest of all $n$ words and rI2 is its smallest index, which is the specification. If $r > 0$, then INC1 gives rI1 $= n - r + 1$, DEC3 gives rI3 $= r - 1$, and CMPA compares rA with $X[n-r+1]$. If rA $\ge X[n-r+1]$ the line JGE goes to 1H, and the largest value and its smallest index do not change, since the new word is not larger. If rA $< X[n-r+1]$, the lines at $3011$ and $3012$ put the new word and its index in rA and rI2, and the new word is strictly larger than all that came before, so its index is the smallest one with that value. In both cases the claim holds for $r - 1$. The value of rI3 goes down by one at each pass, so after $n - 1$ passes the value is $0$ and the subroutine leaves. The registers rX, rI4, rI5 and rI6 are never named in the code, so they are unchanged. The only cell that the code stores into is EXIT.
 
 *Time.* The line 1H runs once for each value $r = n-1, \ldots, 0$, which is $n$ times. The lines from INC1 to JGE run for $r = n-1, \ldots, 1$, which is $n - 1$ times. The three lines of the update run $u$ times, by the definition of $u$. The sum is
 $$(2 + 2 + 1 + 1 + 1) + n \cdot 1 + (n-1)(1 + 1 + 2 + 1) + u(2 + 1 + 1) + 1 = 6n + 4u + 3,$$
@@ -185,7 +185,7 @@ Node: 1.4.1-(5) · Lean: not yet stated
 
 *Explanation.* The listing uses the fact that ENT3 is not a jump, so it leaves rJ as the call set it. The order of the first lines matters: the extra entrance sets the register and then reaches the instruction STJ, so the return address is saved after the call and not before it.
 
-*Example.* A program with the call JMP MAX100 at $101$ and $50$ random sets of $100$ words in $X[1], \ldots, X[100]$ was run with the listing of the previous program. Each run returned to $102$ with the largest word in rA and its smallest index in rI2. The call ENT3 4 with JMP MAXN, run on random sets of $4$ words, did the same work for $n=4$.
+*Example.* A program with the call JMP MAX100 at $100$ and $50$ random sets of $100$ words in $X[1], \ldots, X[100]$ was run with the listing of the previous program. Each run returned to $101$ with the largest word in rA and its smallest index in rI2. The call ENT3 4 with JMP MAXN, run on random sets of $4$ words, did the same work for $n=4$.
 
 *Proof.* The instruction ENT3 100 sets rI3 to $100$ and does not change rJ, rA or the indicator. Then the body is the one of MAXN with $n = 100$, and the correctness of MAXN gives the correctness of MAX100. The time is the time of MAXN for $n = 100$, plus $1$ u. $\square$
 
@@ -205,7 +205,7 @@ Node: 1.4.1-(7) · Lean: not yet stated
 
 *Idea.* The first instruction STJ *+1 stores rJ in the address part of the next instruction. The next instruction is ENT1 *, which now loads rI1 with the return address, that is, with the address of the word CON n. The instruction LD3 0,1 reads the argument. The subroutine then adds $1$ to rI1, so rI1 holds the address after the argument, and ST1 EXIT(0:2) puts this address in the exit instruction. The body that follows is the body of MAXN.
 
-*Example.* In a run the call was at $100$ and the word CON 5 at $101$. After STJ the instruction ENT1 held $101$, so rI1 became $101$. The load LD3 0,1 gave rI3 $= 5$. After INC1 1, the register rI1 was $102$, and the exit jump went to $102$, past the argument word. The subroutine was run on $50$ random data sets of five words, and each run halted at $103$, the place of the halt instruction after the argument, with the correct maximum.
+*Example.* In a run the call was at $100$ and the word CON 5 at $101$. After STJ the instruction ENT1 held $101$, so rI1 became $101$. The load LD3 0,1 gave rI3 $= 5$. After INC1 1, the register rI1 was $102$, and the exit jump went to $102$, past the argument word. The subroutine was run on $50$ random data sets of five words, and each run halted at $102$, the place of the halt instruction after the argument, with the correct maximum.
 
 *Proof.* At the entrance rJ is the address $p+1$ of the word after the call, which holds the argument. The instruction STJ *+1 changes the address part of the instruction at the next address, so that this instruction is ENT1 $p+1$. It sets rI1 to $p+1$, and the load reads the argument, which is the word at $p+1$ when index 1 is added to the address $0$. Then the increase gives $p+2$, and the store ST1 EXIT(0:2) makes the exit a jump to $p + 2$. After this the subroutine runs as MAXN with rI3 $= n$. So the return goes to $p+2$, as the calling sequence requires. $\square$
 
@@ -215,9 +215,17 @@ Node: 1.4.1-(7) · Lean: not yet stated
 
 Node: 1.4.1-(9) · Lean: not yet stated
 
-*Idea.* The subroutine MAXN of the first program ends with rI3 $= 0$. A test of rA after the scan sets rI3 to $1$ when rA is positive. Then the exit instruction, which has the index $3$, adds rI3 to the address that STJ stored.
+*Idea.* The subroutine MAXN of the first program ends with rI3 $= 0$. A test of rA after the scan sets rI3 to $1$ when rA is positive. Then the exit instruction, which has the index $3$, adds rI3 to the address that STJ stored. The line 1H of the scan becomes J3Z 2F, so that the scan ends at the test, and the end of the listing is as follows.
 
-*Example.* The listing with the three entrances and the two exits was run on $50$ random data sets for each entrance. The data had values from $-9$ to $9$. In every run the halt was at the first place after the call when the largest value was not positive, and at the second place when it was positive.
+```text
+2H     JANP EXIT       the largest value is not positive: first place
+       ENT3 1          otherwise the second place
+EXIT   JMP  *,3        return to the place after the call plus rI3
+```
+
+The section uses a stronger test for its second exit: the largest value must also be less than rX. That test needs a compare with a copy of rX before ENT3 1. This chapter keeps only the sign test, since the linkage is the same.
+
+*Example.* The listing with the three entrances and the two exits was run on $50$ random data sets for each entrance, and on as many sets with no positive value. The data had values from $-9$ to $9$. In every run the halt was at the first place after the call when the largest value was not positive, and at the second place when it was positive.
 
 *Proof.* The index part of the cell EXIT is $3$. The instruction STJ changes only the sign and the address bytes, so the index stays. At the exit the effective address is the stored address $p+1$ plus rI3. If the largest value is not positive, the test leaves rI3 $= 0$ and the jump is to $p+1$. Otherwise the instruction ENT3 1 sets rI3 to $1$, and the jump is to $p+2$. $\square$
 
@@ -229,21 +237,37 @@ Node: 1.4.1-(10) · Lean: not yet stated
 
 *Proof.* Each subroutine $S$ has one cell EXIT$_S$ that holds the return address. Suppose that no subroutine is entered twice at the same time. Then the calls that are open at any moment form a chain $S_1, S_2, \ldots, S_j$, where $S_{i+1}$ was called by $S_i$. The proof is by induction on the depth of the chain. When $S_i$ is entered, the cell EXIT$_{S_i}$ gets the address of its caller. The cell is changed only by the entrance of $S_i$, and by assumption $S_i$ is not entered again until it returns. So when $S_i$ reaches its exit the cell has the address of the caller, and the return is correct. For the second part, suppose that $S$ is entered while it is open. The second STJ writes the new return address in the cell EXIT$_S$ and the old address is no longer stored anywhere, so the first call cannot return to its caller. $\square$
 
-*Example.* Let A call B, and let B call A again once. The listing in the run had A with STJ EXITA and JMP B, and B with STJ EXITB, a test of a flag that makes B call A once and clear the flag. The main program called A from the address $100$. The cell EXITA held a jump to $101$ after the first entrance and a jump to $3009$ after the second, so the address $101$ was lost. In the run of $2000$ steps, the program did not halt: the control passed between the addresses $3002$ and $3009$ for ever, and it never came back to the main program. A recursive scheme needs a stack for the return addresses. Chapter 8 of the book treats it, and Chapter 2 gives the stack.
+*Example.* Let A call B, and let B call A again once. The main program has JMP A at $100$ and HLT at $101$. The subroutines are as follows.
+
+```text
+       ORIG 3000
+A      STJ  EXITA      3000
+       JMP  B          3001
+EXITA  JMP  *          3002
+B      STJ  EXITB      3003
+       LDX  FLAG       3004
+       JXZ  EXITB      3005  the flag is 0: return
+       STZ  FLAG       3006  clear the flag
+       JMP  A          3007  call A again
+EXITB  JMP  *          3008
+FLAG   CON  1          3009
+```
+
+The cell EXITA held a jump to $101$ after the first entrance and a jump to $3008$ after the second, so the address $101$ was lost. In a run of $2000$ steps the program did not halt: after the second call of B, the control passed between the exits at $3002$ and $3008$ for ever, and it never came back to the main program. A recursive scheme needs a stack for the return addresses. Chapter 8 of the book treats it, and Chapter 2 gives the stack.
 
 ### The exercises
 
-The table has the exercises of Section 1.4.1. The book marks no exercise of this section as recommended in the text that C1 reads. The kind is the class of spec 06.3 that C1 proposes.
+The table has the exercises of Section 1.4.1. The markers are those of the book: M for a mathematical exercise and ▶ for a recommended one. The kind is the class of spec 06.3 that the solution in X1 gives.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 1.4.1-1 | 10 | | informal | not yet stated | X1, 1.4.1-1 |
+| 1.4.1-1 | 10 | | K3 | not yet stated | X1, 1.4.1-1 |
 | 1.4.1-2 | 10 | | K6 | not yet stated | X1, 1.4.1-2 |
 | 1.4.1-3 | 15 | M | K3 | not yet stated | X1, 1.4.1-3 |
-| 1.4.1-4 | 21 | | K6 | not yet stated | X1, 1.4.1-4 |
+| 1.4.1-4 | 21 | ▶ | K6 | not yet stated | X1, 1.4.1-4 |
 | 1.4.1-5 | 21 | | K6 | not yet stated | X1, 1.4.1-5 |
-| 1.4.1-6 | 26 | | K6 | not yet stated | X1, 1.4.1-6 |
-| 1.4.1-7 | 20 | | informal | not yet stated | X1, 1.4.1-7 |
+| 1.4.1-6 | 26 | ▶ | K6 | not yet stated | X1, 1.4.1-6 |
+| 1.4.1-7 | 20 | ▶ | informal | not yet stated | X1, 1.4.1-7 |
 
 The exercises have three groups. Exercises 1 and 3 ask for the exact specification of a subroutine of the section, and the specification of ABS and the exit conditions of MAXN above are models. Exercises 2, 4, 5 and 6 are programs, and each is solved by the method of the section: write the specification first, then the body, and check the time by the frequencies. Exercise 5 changes the linkage itself, so it needs the theorem of the linkage and its proof. Exercise 7 asks for the reason that self-modifying code is now avoided, and the notes below give the main points.
 
