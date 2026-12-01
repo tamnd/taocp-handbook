@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- C5: Section 5.4.9 (disks and drums: access time and the mean latency of a partial track, the time of a P-way merge, optimal merge trees by a dynamic program, the ternary tree for seek-only cost, square-root buffers, forecasting, the Gilbreath principle, a windowed model of randomized striping, keysorting, Floyd's togetherness bound with proof, exact tables) (Refers to tamnd/taocp#7, S6).
 - X3: solutions of the exercises 1 to 12 of Section 5.3.1.
 
 - C5: Section 5.4.4 (reading tape backwards: the label of a run and the flip of a backward merge, the parity rule for backward polyphase with a proof, backward cascade with copying, merge patterns by vectors, the lower bound with its proof, the preorder merge, exact tables) (Refers to tamnd/taocp#7, S6).
