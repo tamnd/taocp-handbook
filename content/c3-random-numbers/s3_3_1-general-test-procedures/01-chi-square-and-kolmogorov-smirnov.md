@@ -9,13 +9,13 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The chi-square and the Kolmogorov-Smirnov tests
 
 ### Overview
 
-A generator is judged by what it does to statistics. A test takes a sample $X_1,\ldots,X_n$ of the generator, computes one number from it, and compares that number with the values the number takes when the sample is truly random. Section 3.3.1 of TAOCP has the two statistics from which almost every test of Section 3.3.2 is built. The chi-square statistic $V$ compares the counts of the sample in $k$ classes with their expected counts. The Kolmogorov-Smirnov statistics $K_n^+$ and $K_n^-$ compare the empirical distribution function of the sample with a given continuous distribution function. This chapter proves the exact mean of $V$, its limit law, the formulas by which $K_n^{\pm}$ are computed from sorted data, and the limit law of $K_n^{\pm}$. It computes the tables of percentage points by program, and it ends with a procedure to apply a test to a generator.
+A generator is judged by what it does to statistics. A test takes a sample $X_1,\ldots,X_n$ of the generator, computes one number from it, and compares that number with the values the number takes when the sample is truly random. Section 3.3.1 of TAOCP has the two statistics from which almost every test of Section 3.3.2 is built. The chi-square statistic $V$ compares the counts of the sample in $k$ classes with their expected counts. The Kolmogorov-Smirnov statistics $K_n^+$ and $K_n^-$ compare the empirical distribution function of the sample with a given continuous distribution function. This chapter proves the exact mean of $V$, its limit law and the limit law of $K_n^{\pm}$, and it states the formulas by which $K_n^{\pm}$ are computed from sorted data. It computes the tables of percentage points by program, and it ends with a procedure to apply a test to a generator.
 
 ### The ideas
 
@@ -49,7 +49,7 @@ Node: 3.3.1-(8) · Lean: not yet stated
 
 *Proof.* Expand each square: $(Y_s-np_s)^2/(np_s)=Y_s^2/(np_s)-2Y_s+np_s$. Sum over $s$ and use $\sum Y_s=n$ and $\sum p_s=1$: $V=\frac1n\sum Y_s^2/p_s-2n+n$. $\blacksquare$
 
-**Theorem C3.3.3.1.3 (the exact mean of $V$, TAOCP 3.3.1-thm-mean).** Under the hypotheses of the definition, $\mathrm E\,V=k-1$.
+**Theorem C3.3.3.1.3 (the exact mean of $V$, TAOCP Section 3.3.1).** Under the hypotheses of the definition, $\mathrm E\,V=k-1$.
 
 Node: 3.3.1-thm-mean · Lean: not yet stated
 
@@ -59,7 +59,7 @@ Node: 3.3.1-thm-mean · Lean: not yet stated
 
 *Proof.* The count $Y_s$ is binomial with parameters $n$ and $p_s$, so $\mathrm E Y_s=np_s$ and $\mathrm E(Y_s-np_s)^2=\mathrm{Var}\,Y_s=np_s(1-p_s)$. Hence $\mathrm E\,V=\sum_s np_s(1-p_s)/(np_s)=\sum_s(1-p_s)=k-1$. $\blacksquare$
 
-**Theorem C3.3.3.1.4 (the limit law of $V$, TAOCP 3.3.1-thm-chisq).** Fix $k$ and the probabilities $p_1,\ldots,p_k>0$. As $n\to\infty$, the distribution function of $V$ tends at every $x$ to that of the chi-square law with $\nu=k-1$ degrees of freedom, the law of $\zeta_1^2+\cdots+\zeta_{\nu}^2$ with $\zeta_1,\ldots,\zeta_\nu$ independent standard normal. This law has the density $x^{\nu/2-1}e^{-x/2}/(2^{\nu/2}\Gamma(\nu/2))$ for $x>0$.
+**Theorem C3.3.3.1.4 (the limit law of $V$, TAOCP Section 3.3.1).** Fix $k$ and the probabilities $p_1,\ldots,p_k>0$. As $n\to\infty$, the distribution function of $V$ tends at every $x$ to that of the chi-square law with $\nu=k-1$ degrees of freedom, the law of $\zeta_1^2+\cdots+\zeta_{\nu}^2$ with $\zeta_1,\ldots,\zeta_\nu$ independent standard normal. This law has the density $x^{\nu/2-1}e^{-x/2}/(2^{\nu/2}\Gamma(\nu/2))$ for $x>0$.
 
 Node: 3.3.1-thm-chisq · Lean: not yet stated
 
@@ -81,31 +81,30 @@ Node: 3.3.1-thm-chisq · Lean: not yet stated
 
 *Example of the proof.* For $p=(\frac12,\frac3{10},\frac15)$, $S=\begin{pmatrix}\frac14&-\frac3{20}\\-\frac3{20}&\frac{21}{100}\end{pmatrix}$ and $R=\begin{pmatrix}2+5&5\\5&\frac{10}3+5\end{pmatrix}$. A program checked $SR=I$ for a four-class case with $p=(0.5,0.3,0.15,0.05)$.
 
-**Definition C3.3.3.1.5 (the percentage point of a statistic, TAOCP 3.3.1-def-percentile).** Let $G$ be the distribution function of a statistic $T$ under the null hypothesis. For $0<p<1$ the $p$-percentage point of $T$ is a number $t_p$ with $G(t_p)=p$ when $G$ is continuous and, in general, the least $t$ with $G(t)\ge p$. A value $T=t$ has the percentile $G(t)$.
+**Definition C3.3.3.1.5 (the percentage point of a statistic, TAOCP Section 3.3.1).** Let $G$ be the distribution function of a statistic $T$ under the null hypothesis. For $0<p<1$ the $p$-percentage point of $T$ is a number $t_p$ with $G(t_p)=p$ when $G$ is continuous and, in general, the least $t$ with $G(t)\ge p$. A value $T=t$ has the percentile $G(t)$.
 
 Node: 3.3.1-def-percentile · Lean: not yet stated
 
-*Explanation.* A value at the $0.97$ point or above is exceeded with probability at most $0.03$ by a truly random sample. The usual reading is: a percentile below $0.01$ or above $0.99$ is suspect, one between $0.01$ and $0.05$ or between $0.95$ and $0.99$ is almost suspect, and anything else is ordinary. Both tails count. A value of $V$ close to $0$ means that the counts are too regular to be random, and a generator that gives it every time is as bad as one that gives a huge value.
+*Explanation.* A value at the $0.97$ point or above is exceeded with probability at most $0.03$ by a truly random sample. The usual reading has four grades. A percentile below $0.01$ or above $0.99$ rejects the sample. One in $[0.01,0.05)$ or in $(0.95,0.99]$ is suspect. One in $[0.05,0.10)$ or in $(0.90,0.95]$ is almost suspect. Anything between $0.10$ and $0.90$ is ordinary. Both tails count. A value of $V$ close to $0$ means that the counts are too regular to be random, and a generator that gives it every time is as bad as one that gives a huge value.
 
-*Example.* In the four-sided die above, $V=13/6$ with $\nu=3$. A program found $\Pr(\chi^2_3\le13/6)=0.4615$, so the percentile is $0.46$: ordinary. For the three-class example with counts $22,19,9$, $\nu=2$, and $\Pr(\chi^2_2\le229/150)=1-e^{-229/300}=0.534$: ordinary. For the counts $9,19,22$ with the same $p$ and $n$, $V=\frac{1928}{75}=25.71$, and $\Pr(\chi^2_2\ge V)=e^{-V/2}=2.6\cdot10^{-6}$: far beyond the $0.99$ point $9.21$.
+*Example.* In the four-sided die above, $V=13/6$ with $\nu=3$. A program found $\Pr(\chi^2_3\le13/6)=0.4615$, so the percentile is $0.46$: ordinary. For the three-class example with counts $22,19,9$, $\nu=2$, and $\Pr(\chi^2_2\le229/150)=1-e^{-229/300}=0.534$: ordinary. For the counts $9,19,22$ with the same $p$ and $n$, $V=\frac{1928}{75}=25.71$, and $\Pr(\chi^2_2\ge V)=e^{-V/2}=2.6\cdot10^{-6}$: far beyond the $0.99$ point $9.21$, so the sample is rejected.
 
 **Table (percentage points of the chi-square law, TAOCP Table 3.3.1-1).** The point $x_p$ of the chi-square law with $\nu$ degrees of freedom, computed by a program with the regularized incomplete gamma function. Two rows were checked against closed forms: for $\nu=2$ the point is $-2\ln(1-p)$, which gives $5.991$ and $9.210$ at $p=0.95$ and $0.99$, and for $\nu=1$ it is the square of the normal point of level $(1+p)/2$, which gives $1.96^2=3.84$ and $2.576^2=6.63$.
 
 Node: 3.3.1-table-chisq · Lean: not yet stated
 
-| $\nu$ | 0.01 | 0.05 | 0.25 | 0.5 | 0.75 | 0.95 | 0.99 |
+| $\nu$ | 0.01 | 0.05 | 0.10 | 0.5 | 0.90 | 0.95 | 0.99 |
 |---|---|---|---|---|---|---|---|
-| 1 | 0.0002 | 0.0039 | 0.10 | 0.45 | 1.32 | 3.84 | 6.63 |
-| 2 | 0.02 | 0.10 | 0.58 | 1.39 | 2.77 | 5.99 | 9.21 |
-| 3 | 0.11 | 0.35 | 1.21 | 2.37 | 4.11 | 7.81 | 11.34 |
-| 5 | 0.55 | 1.15 | 2.67 | 4.35 | 6.63 | 11.07 | 15.09 |
-| 10 | 2.56 | 3.94 | 6.74 | 9.34 | 12.55 | 18.31 | 23.21 |
-| 15 | 5.23 | 7.26 | 11.04 | 14.34 | 18.25 | 25.00 | 30.58 |
-| 20 | 8.26 | 10.85 | 15.45 | 19.34 | 23.83 | 31.41 | 37.57 |
-| 30 | 14.95 | 18.49 | 24.48 | 29.34 | 34.80 | 43.77 | 50.89 |
-| 50 | 29.71 | 34.76 | 42.94 | 49.33 | 56.33 | 67.50 | 76.15 |
+| 1 | 0.0002 | 0.0039 | 0.016 | 0.45 | 2.71 | 3.84 | 6.63 |
+| 2 | 0.02 | 0.10 | 0.21 | 1.39 | 4.61 | 5.99 | 9.21 |
+| 3 | 0.11 | 0.35 | 0.58 | 2.37 | 6.25 | 7.81 | 11.34 |
+| 5 | 0.55 | 1.15 | 1.61 | 4.35 | 9.24 | 11.07 | 15.09 |
+| 9 | 2.09 | 3.33 | 4.17 | 8.34 | 14.68 | 16.92 | 21.67 |
+| 15 | 5.23 | 7.26 | 8.55 | 14.34 | 22.31 | 25.00 | 30.58 |
+| 25 | 11.52 | 14.61 | 16.47 | 24.34 | 34.38 | 37.65 | 44.31 |
+| 40 | 22.16 | 26.51 | 29.05 | 39.34 | 51.81 | 55.76 | 63.69 |
 
-*Explanation.* Each row is the law of $V$ for $k=\nu+1$ classes. For $\nu=9$ (ten classes) the $0.95$ point is $16.92$ and the $0.99$ point is $21.67$ (program values). For large $\nu$ the points are close to $\nu+\sqrt{2\nu}\,z_p+\frac23z_p^2-\frac23$, where $z_p$ is the $p$-point of the standard normal law; this form is proved in Exercise 3.3.1-16. A program found, for $\nu=100$ and $p=(0.01,0.05,0.25,0.5,0.75,0.95,0.99)$, the exact points $70.06,\ 77.93,\ 90.13,\ 99.33,\ 109.14,\ 124.34,\ 135.81$, and from the form $70.04,\ 77.87,\ 90.10,\ 99.33,\ 109.18,\ 124.40,\ 135.84$.
+*Explanation.* Each row is the law of $V$ for $k=\nu+1$ classes. The columns are the borders of the grades of the reading above. For $\nu=9$ (ten classes, as for decimal digits) the row gives $16.92$ and $21.67$ at $0.95$ and $0.99$. For large $\nu$ the points are close to $\nu+\sqrt{2\nu}\,z_p+\frac23z_p^2-\frac23$, where $z_p$ is the $p$-point of the standard normal law; this form is proved in Exercise 3.3.1-16. A program found, for $\nu=100$ and $p=(0.01,0.05,0.10,0.5,0.90,0.95,0.99)$, the exact points $70.06,\ 77.93,\ 82.36,\ 99.33,\ 118.50,\ 124.34,\ 135.81$, and from the form $70.04,\ 77.88,\ 82.30,\ 99.33,\ 118.55,\ 124.40,\ 135.84$.
 
 *The size of the error of the approximation.* The next table is the exact probability $\Pr(V\ge x)$ for $k=2$ classes with $p_1=\frac1{20}$, for three values of $n$, and for $p_1=\frac3{10}$ and $n=50$; the last line is the limit law. The values are computed by summing the binomial probabilities.
 
@@ -126,9 +125,9 @@ Node: 3.3.1-def-ks · Lean: not yet stated
 
 *Explanation.* $F_n$ is a staircase that climbs from $0$ to $1$ and rises by $1/n$ at each observation. $K_n^+$ is the largest height by which the staircase is above $F$, and $K_n^-$ the largest depth by which it is below. A random sample from $F$ gives both about the size $1/\sqrt n$ before scaling, so that the factor $\sqrt n$ brings them to the size $1$. A test should look at both: a generator that gives too many small numbers has a large $K^+$, and one that gives too few has a large $K^-$.
 
-*Example.* For the five numbers $0.62,\,0.11,\,0.89,\,0.35,\,0.47$ and the uniform $F(x)=x$ on $[0,1]$, $F_5(x)=\frac15\#\{X_j\le x\}$. At $x=0.35$ the staircase is at $\frac25=0.4$ and $F=0.35$: the difference is $0.05$. At $x=0.62$ it is $\frac45-0.62=0.18$, which is the largest of the differences above $F$ (the next theorem proves that the jump points suffice).
+*Example.* For the five numbers $0.62,\,0.11,\,0.89,\,0.35,\,0.47$ and the uniform $F(x)=x$ on $[0,1]$, $F_5(x)=\frac15\#\{X_j\le x\}$. At $x=0.35$ the staircase is at $\frac25=0.4$ and $F=0.35$: the difference is $0.05$. At $x=0.62$ it is $\frac45-0.62=0.18$, which is the largest of the differences above $F$ (the next theorem says that the jump points suffice).
 
-**Lemma C3.3.3.1.7 (the probability transform, TAOCP 3.3.1-lem-uniform).** If $X$ has a continuous distribution function $F$, then $F(X)$ is uniform on $[0,1]$: $\Pr(F(X)\le u)=u$ for $0\le u\le1$. If $F$ has a jump, this can fail.
+**Lemma C3.3.3.1.7 (the probability transform, TAOCP Section 3.3.1).** If $X$ has a continuous distribution function $F$, then $F(X)$ is uniform on $[0,1]$: $\Pr(F(X)\le u)=u$ for $0\le u\le1$. If $F$ has a jump, this can fail.
 
 Node: 3.3.1-lem-uniform · Lean: not yet stated
 
@@ -157,25 +156,21 @@ Node: 3.3.1-thm-ks · Lean: not yet stated
 
 The maxima are $0.18$ and $0.15$, so $K_5^+=\sqrt5\cdot0.18=0.4025$ and $K_5^-=\sqrt5\cdot0.15=0.3354$.
 
-*Proof.* Let $X_0=-\infty$ and $X_{n+1}=+\infty$. On each interval $[X_j,X_{j+1})$ with $0\le j\le n$ the function $F_n$ is constant, equal to $j/n$ (for $j=0$: $F_n=0$ on $(-\infty,X_1)$; for $j=n$: $F_n=1$ on $[X_n,\infty)$). If the interval is empty because of a tie, nothing is to be shown.
+*Proof.* That these formulas agree with the definition is exercise 3.3.1-13; its solution is in X2. $\blacksquare$
 
-For $K_n^+$: on $[X_j,X_{j+1})$ with $1\le j\le n$ the difference $F_n(x)-F(x)=j/n-F(x)$ is largest where $F$ is smallest, and since $F$ is nondecreasing, that is at $x=X_j$ (attained). So the supremum over this interval is $j/n-F(X_j)$. On $(-\infty,X_1)$ the difference is $-F(x)\le0$ and it tends to $0$ at $-\infty$, so the contribution is $0$. The term $j=n$ is $1-F(X_n)\ge0$, so the maximum over $j$ is at least $0$ and the zero of the left tail does not matter. If $X_j=X_{j+1}$ the interval $[X_j,X_{j+1})$ is empty, and its term $j/n-F(X_j)$ is smaller than the term $(j+1)/n-F(X_{j+1})$ of the next index, so it does not change the maximum.
-
-For $K_n^-$: on $[X_j,X_{j+1})$ with $0\le j\le n-1$ the difference $F(x)-F_n(x)=F(x)-j/n$ is largest where $F$ is largest, near the right end. As $x\to X_{j+1}$ from the left, $F(x)\to F(X_{j+1})$ because $F$ is continuous, so the supremum over the interval is $F(X_{j+1})-j/n$, which is the term with index $j+1$ in the formula (not attained, but the supremum is what is needed). On $[X_n,\infty)$ the difference $F(x)-1\le0$ tends to $0$ at $+\infty$. The term $j+1=1$ is $F(X_1)\ge0$. If $X_{j}=X_{j+1}$ the term $F(X_{j+1})-j/n$ is smaller than the term $F(X_j)-(j-1)/n$ of the previous index, so a tie does not change the maximum. Taking the maximum over the $n$ intervals gives the formula. $\blacksquare$
-
-**Theorem C3.3.3.1.9 (the limit law of the KS statistics, TAOCP 3.3.1-thm-ks-law).** For a continuous $F$ and every $x\ge0$, $\Pr(K_n^+\le x)\to1-e^{-2x^2}$ as $n\to\infty$, and the same holds for $K_n^-$.
+**Theorem C3.3.3.1.9 (the limit law of the KS statistics, TAOCP Section 3.3.1).** For a continuous $F$ and every $x\ge0$, $\Pr(K_n^+\le x)\to1-e^{-2x^2}$ as $n\to\infty$, and the same holds for $K_n^-$.
 
 Node: 3.3.1-thm-ks-law · Lean: not yet stated
 
 *Explanation.* This gives the last row of the table of percentage points, and a reasonable approximation for large $n$: the point $x_p=\sqrt{\frac12\ln\frac1{1-p}}$. The error is of the order $n^{-1/2}$, and the table below shows that the shift by $\frac1{6\sqrt n}$ recommended in the book for $n>30$ removes most of it.
 
-*Example.* For $p=0.99$ the limit point is $\sqrt{\frac12\ln100}=1.5174$. For $n=30$ the exact point is $1.4801$, and the shifted limit point is $1.5174-\frac1{6\sqrt{30}}=1.4870$. For $n=100$ the exact point is $1.4987$ and the shifted point $1.5008$ (program values).
+*Example.* For $p=0.99$ the limit point is $\sqrt{\frac12\ln100}=1.5174$. For $n=50$ the exact point is $1.4897$, and the shifted limit point is $1.5174-\frac1{6\sqrt{50}}=1.4939$. For $n=100$ the exact point is $1.4987$ and the shifted point $1.5008$ (program values).
 
 *Proof plan.* By the lemma, assume that the sample is uniform. Then $\sqrt n(F_n-F)$ is a process on $[0,1]$ which, by the theorem of Donsker, converges to the Brownian bridge $B$, and $K_n^+$ to $\sup B$. The law of $\sup B$ is found by the reflection principle for Brownian motion.
 
 *Proof.* By the lemma $K_n^+$ is the same for the sample $U_j=F(X_j)$ and the distribution function of the uniform law, so let $F(x)=x$ on $[0,1]$. The theorem of Donsker, which is quoted here and not proved, says that the process $\sqrt n(F_n(t)-t)$, $0\le t\le1$, converges in distribution to the Brownian bridge $B$, the Brownian motion $W$ on $[0,1]$ conditioned on $W(1)=0$. The supremum is a continuous function on the path space, so $K_n^+\to\sup_tB(t)$ in distribution; and $\sup B$ has a continuous law, so the distribution functions converge.
 
-For $a>0$ and $y<a$, the reflection principle says that, among the paths of $W$ ending at $y$, those that reach $a$ before time $1$ are in one-to-one correspondence (reflect the path after its first visit to $a$) with the paths ending at $2a-y$. So $\Pr(\max W\ge a,\,W(1)\in dy)=\varphi(2a-y)\,dy$ for $y\le a$, where $\varphi$ is the standard normal density, and $\Pr(W(1)\in dy)=\varphi(y)\,dy$. Condition on $W(1)=0$: $\Pr(\sup B\ge a)=\varphi(2a)/\varphi(0)=e^{-2a^2}$. So $\Pr(\sup B\le a)=1-e^{-2a^2}$. The statement for $K_n^-$ follows by applying the result to the sample $1-U_j$, which exchanges the two. $\blacksquare$
+For $a>0$ and $y<a$, the reflection principle says that, among the paths of $W$ ending at $y$, those that reach $a$ before time $1$ are in one-to-one correspondence (reflect the path after its first visit to $a$) with the paths ending at $2a-y$. So $\Pr(\max W\ge a,\,W(1)\in dy)=\varphi(2a-y)\,dy$ for $y\le a$, where $\varphi$ is the standard normal density, and $\Pr(W(1)\in dy)=\varphi(y)\,dy$. Condition on $W(1)=0$: $\Pr(\sup B\ge a)=\varphi(2a)/\varphi(0)=e^{-2a^2}$. So $\Pr(\sup B\le a)=1-e^{-2a^2}$. The statement for $K_n^-$ follows because $K_n^-$ has the same law as $K_n^+$, which is exercise 3.3.1-18. $\blacksquare$
 
 **Table (percentage points of $K_n^+$, TAOCP Table 3.3.1-2).** The point $x_p$ with $\Pr(K_n^+\le x_p)=p$ for the uniform law. For $n$ finite, a program evaluated Smirnov's exact distribution
 $$\Pr\bigl(K_n^+\le \sqrt n\,t\bigr)=1-t\sum_{j=0}^{\lfloor n(1-t)\rfloor}\binom nj\Bigl(t+\frac jn\Bigr)^{j-1}\Bigl(1-t-\frac jn\Bigr)^{n-j}\quad(0<t<1)$$
@@ -183,23 +178,24 @@ and solved for $t$ by bisection. The formula was checked in exact rational arith
 
 Node: 3.3.1-table-ks · Lean: not yet stated
 
-| $n$ | 0.01 | 0.05 | 0.25 | 0.5 | 0.75 | 0.95 | 0.99 |
+| $n$ | 0.01 | 0.05 | 0.10 | 0.5 | 0.90 | 0.95 | 0.99 |
 |---|---|---|---|---|---|---|---|
-| 1 | 0.0100 | 0.0500 | 0.2500 | 0.5000 | 0.7500 | 0.9500 | 0.9900 |
-| 2 | 0.0140 | 0.0675 | 0.2929 | 0.5176 | 0.7071 | 1.0980 | 1.2728 |
-| 5 | 0.0215 | 0.0947 | 0.3249 | 0.5245 | 0.7674 | 1.1392 | 1.4024 |
-| 10 | 0.0291 | 0.1147 | 0.3297 | 0.5426 | 0.7845 | 1.1658 | 1.4440 |
-| 20 | 0.0381 | 0.1298 | 0.3461 | 0.5547 | 0.7975 | 1.1839 | 1.4698 |
-| 30 | 0.0435 | 0.1351 | 0.3509 | 0.5605 | 0.8036 | 1.1916 | 1.4801 |
-| $\infty$ | 0.0709 | 0.1601 | 0.3793 | 0.5887 | 0.8326 | 1.2239 | 1.5174 |
+| 1 | 0.0100 | 0.0500 | 0.1000 | 0.5000 | 0.9000 | 0.9500 | 0.9900 |
+| 2 | 0.0140 | 0.0675 | 0.1296 | 0.5176 | 0.9670 | 1.0980 | 1.2728 |
+| 5 | 0.0215 | 0.0947 | 0.1675 | 0.5245 | 0.9995 | 1.1392 | 1.4024 |
+| 10 | 0.0291 | 0.1147 | 0.1880 | 0.5426 | 1.0202 | 1.1658 | 1.4440 |
+| 25 | 0.0411 | 0.1331 | 0.1974 | 0.5579 | 1.0395 | 1.1884 | 1.4758 |
+| 50 | 0.0500 | 0.1376 | 0.2079 | 0.5664 | 1.0493 | 1.1992 | 1.4897 |
+| 100 | 0.0570 | 0.1447 | 0.2137 | 0.5727 | 1.0563 | 1.2067 | 1.4987 |
+| $\infty$ | 0.0709 | 0.1601 | 0.2295 | 0.5887 | 1.0730 | 1.2239 | 1.5174 |
 
-*Explanation.* The values for $K_n^-$ are the same, by the symmetry just used. For small $n$ the finite-$n$ points are well below the limit (at $p=0.01$ the point for $n=30$ is $0.0435$, and the limit is $0.0709$), so the limit row must not be used for small samples.
+*Explanation.* The values for $K_n^-$ are the same, because the two statistics have the same law (exercise 3.3.1-18). For small $n$ the finite-$n$ points are well below the limit (at $p=0.01$ the point is $0.0411$ for $n=25$ and $0.0570$ for $n=100$, and the limit is $0.0709$), so the limit row must not be used for small samples.
 
-*Example.* For the five numbers above $K_5^+=0.4025$ and $K_5^-=0.3354$. The exact distribution gives the percentiles $0.349$ and $0.262$. Both are ordinary: the first value lies between the points $0.3249$ ($p=0.25$) and $0.5245$ ($p=0.5$) of the row $n=5$, and the second, $0.3354$, lies just above the $0.25$ point.
+*Example.* For the five numbers above $K_5^+=0.4025$ and $K_5^-=0.3354$. The exact distribution gives the percentiles $0.349$ and $0.262$. Both are ordinary: the two values lie between the points $0.1675$ ($p=0.10$) and $0.5245$ ($p=0.5$) of the row $n=5$.
 
 ### Algorithms and programs
 
-**Algorithm C3.3.3.1.10 (the chi-square test of a sample, TAOCP 3.3.1-def-procedure).** Input: a sample of $n$ observations, a function that tells the class $c(x)\in\{1,\ldots,k\}$ of an observation, the probabilities $p_1,\ldots,p_k$, and a table of percentage points. Output: the value $V$ and its percentile.
+**Algorithm C3.3.3.1.10 (the chi-square test of a sample, TAOCP Section 3.3.1).** Input: a sample of $n$ observations, a function that tells the class $c(x)\in\{1,\ldots,k\}$ of an observation, the probabilities $p_1,\ldots,p_k$, and a table of percentage points. Output: the value $V$ and its percentile.
 
 Node: 3.3.1-alg-chisq · Lean: not yet stated
 
@@ -221,7 +217,7 @@ return V and its percentile for nu = k-1
 
 *Cost.* $n$ evaluations of $c$ and $n$ increments, then $k$ squares and divisions. So the time is $O(n+k)$ and the space $O(k)$. The sample need not be stored: the loop is done as the generator produces the observations.
 
-**Algorithm C3.3.3.1.11 (the Kolmogorov-Smirnov test of a sample, TAOCP 3.3.1-def-procedure).** Input: a sample $X_1,\ldots,X_n$, a continuous distribution function $F$. Output: $K_n^+$ and $K_n^-$.
+**Algorithm C3.3.3.1.11 (the Kolmogorov-Smirnov test of a sample, TAOCP Section 3.3.1).** Input: a sample $X_1,\ldots,X_n$, a continuous distribution function $F$. Output: $K_n^+$ and $K_n^-$.
 
 Node: 3.3.1-alg-ks · Lean: not yet stated
 
@@ -231,7 +227,7 @@ Node: 3.3.1-alg-ks · Lean: not yet stated
 
 ```text
 sort the sample into X[1] <= X[2] <= ... <= X[n]
-plus <- 0; minus <- 0
+plus <- -infinity; minus <- -infinity
 for j from 1 to n:
     f <- F(X[j])
     plus  <- max(plus,  j/n - f)
@@ -241,19 +237,19 @@ return sqrt(n)*plus and sqrt(n)*minus
 
 *A worked run.* On the sample $0.62,0.11,0.89,0.35,0.47$ with $F(x)=x$ the sort gives $0.11,0.35,0.47,0.62,0.89$. The values of `plus` after $j=1,\ldots,5$ are $0.09,\,0.09,\,0.13,\,0.18,\,0.18$, and of `minus` $0.11,\,0.15,\,0.15,\,0.15,\,0.15$. The result is $\sqrt5\cdot0.18=0.4025$ and $\sqrt5\cdot0.15=0.3354$.
 
-*Correctness.* Invariant: after the iteration $j$, `plus` is the maximum of $i/n-F(X_i)$ over $i\le j$ and `minus` is the maximum of $F(X_i)-(i-1)/n$ over $i\le j$, both with the starting value $0$. The initial value $0$ is correct because the theorem showed that both maxima are at least $0$ ($j=n$ and $j=1$ respectively). After $j=n$ the values are the maxima of the theorem.
+*Correctness.* Invariant: after the iteration $j$, `plus` is the maximum of $i/n-F(X_i)$ over $i\le j$ and `minus` is the maximum of $F(X_i)-(i-1)/n$ over $i\le j$. It holds for $j=0$, since $-\infty$ is the maximum of the empty set, and each iteration takes the maximum with the term of index $j$. After $j=n$ the values are the maxima of the theorem.
 
 *Cost.* $O(n\log n)$ comparisons for the sort, then $n$ evaluations of $F$ and $O(n)$ arithmetic. For uniformly distributed $F(X_j)$ the sort can be replaced by a bucket sort in $O(n)$ expected time, a point that Exercise 3.3.1-23 takes further.
 
-**Definition C3.3.3.1.12 (the procedure to test a generator, TAOCP 3.3.1-def-procedure).** To test a generator, choose a statistic $T$ whose law is known for a random sample; run the generator to get a sample of size $n$; compute $T$ and its percentile; repeat on $r$ disjoint segments of the output; test the $r$ percentiles for uniformity with the KS test on $[0,1]$; read the second result with the same percentage points.
+**Definition C3.3.3.1.12 (the procedure to test a generator, TAOCP Section 3.3.1).** To test a generator, choose a statistic $T$ whose law is known for a random sample; run the generator to get a sample of size $n$; compute $T$ and its percentile; repeat on $r$ disjoint segments of the output; test the $r$ percentiles for uniformity with the KS test on $[0,1]$; read the second result with the same percentage points.
 
 Node: 3.3.1-def-procedure · Lean: not yet stated
 
 *Explanation.* One value of the percentile can be unlucky: a truly random generator gives a percentile below $0.05$ with probability $0.05$, and among $r=20$ independent values at least one below $0.05$ occurs with probability $1-0.95^{20}=0.6415$. So one extreme value is no reason to reject, and the right check is the distribution of the whole set. By the probability transform (the lemma, applied to the statistic with a continuous law) the $r$ percentiles are uniform and independent under the null hypothesis, so the KS test on them is legitimate. For a statistic with a discrete law, such as $V$ for small $n$, the percentiles are only nearly uniform, and the approximation of the table above applies.
 
-*Example.* Two generators of Section 3.2.1 were tested on the frequency of the leading digit. Generator 1 is $X_{j+1}=16807X_j \bmod(2^{31}-1)$ with $X_0=1$; generator 2 is $X_{j+1}=65539X_j \bmod 2^{31}$ with $X_0=1$. The number $U_j=X_j/m$ is taken in $[0,1)$ and the class of $U_j$ is $\lfloor10U_j\rfloor$, so $k=10$ and $\nu=9$. There are $r=20$ consecutive blocks of $n=1000$. The values of $V$ of generator 1 are $7.66,4.70,18.50,8.18,2.46,5.98,3.10,6.22,5.94,5.54,15.44,5.56,11.02,10.08,12.60,9.38,6.76,3.74,18.88,11.70$ with the mean $8.67$. Their percentiles (from the chi-square law with $\nu=9$) were tested with the KS test on the uniform law: $K_{20}^+=0.750$ and $K_{20}^-=0.315$ with the percentiles $0.708$ and $0.215$. The values for generator 2 are $14.20,8.44,9.44,12.40,13.96,6.34,8.52,9.74,15.50,15.40,9.04,17.62,3.88,17.34,6.54,11.90,4.82,9.64,16.48,6.78$ with the mean $10.90$ and the values $K_{20}^+=0.178$, $K_{20}^-=1.161$, percentiles $0.084$ and $0.944$. The second generator, a notorious one, is on the border of the almost suspect region for $K^-$ but passes: this test does not see its fault. The reading of such a result is that the test finds no evidence against the generator, which says nothing about tests that look at other properties, such as the successive triples of Section 3.3.4.
+*Example.* Two linear congruential generators were tested on the frequency of the leading digit. Generator 1 is $X_{j+1}=16807X_j \bmod(2^{31}-1)$ with $X_0=1$; generator 2 is $X_{j+1}=65539X_j \bmod 2^{31}$ with $X_0=1$. The number $U_j=X_j/m$ is taken in $[0,1)$ and the class of $U_j$ is $\lfloor10U_j\rfloor$, so $k=10$ and $\nu=9$. There are $r=20$ consecutive blocks of $n=1000$; the first block is $X_1,\ldots,X_{1000}$. The values of $V$ of generator 1 are $7.66,4.70,18.50,8.18,2.46,5.98,3.10,6.22,5.94,5.54,15.44,5.56,11.02,10.08,12.60,9.38,6.76,3.74,18.88,11.70$ with the mean $8.67$. Their percentiles (from the chi-square law with $\nu=9$) were tested with the KS test on the uniform law: $K_{20}^+=0.750$ and $K_{20}^-=0.315$ with the percentiles $0.708$ and $0.215$. The values for generator 2 are $14.20,8.44,9.44,12.40,13.96,6.34,8.52,9.74,15.50,15.40,9.04,17.62,3.88,17.34,6.54,11.90,4.82,9.64,16.48,6.78$ with the mean $10.90$ and the values $K_{20}^+=0.178$, $K_{20}^-=1.161$, percentiles $0.084$ and $0.944$. Both percentiles of the second generator, a notorious one, are almost suspect, which alone is no reason to reject it: this test does not see its fault. The reading of such a result is that the test finds no evidence against the generator, which says nothing about tests that look at other properties, such as the successive triples of Section 3.3.4.
 
-*The sample size.* The rule $np_s\ge5$ in each class is a minimum. When the generator is expected to fail a test slightly, a larger $n$ is needed: for $n$ large enough every fixed deviation of the true class probabilities from the assumed ones is detected, because $V$ grows like $n$ times a positive constant; this is exercise 3.3.1-12 in general. The handbook does not prove it.
+*The sample size.* The rule $np_s\ge5$ in each class is a minimum. When the generator is expected to fail a test slightly, a larger $n$ is needed. That a large enough $n$ detects every fixed deviation of the true class probabilities from the assumed ones, with probability tending to $1$, is exercise 3.3.1-12. The handbook does not prove it.
 
 *Use of the discrete tests on a continuous distribution.* The chi-square test can be applied to a continuous $F$ by dividing the line into $k$ intervals and counting the observations in each, with $p_s=F(b_s)-F(b_{s-1})$ for the interval $(b_{s-1},b_s]$. It tests less than the KS test, which uses all the information in the sample, but it has the advantage of working when $F$ is discrete or when the data are counts.
 
@@ -277,28 +273,28 @@ The table lists the 25 exercises of Section 3.3.1.
 | 3.3.1-4 | 23 | ▶ | K3 | not yet stated | X2, Exercise 3.3.1-4 |
 | 3.3.1-5 | 22 |  | K3 | not yet stated | X2, Exercise 3.3.1-5 |
 | 3.3.1-6 | 20 | M | K1 | not yet stated | X2, Exercise 3.3.1-6 |
-| 3.3.1-7 | 16 | M | K1 | not yet stated | X2, Exercise 3.3.1-7 |
+| 3.3.1-7 | 15 | M | K1 | not yet stated | X2, Exercise 3.3.1-7 |
 | 3.3.1-8 | 00 |  | K3 | not yet stated | X2, Exercise 3.3.1-8 |
-| 3.3.1-9 | 28 | ▶ | informal | not yet stated | X2, Exercise 3.3.1-9 |
-| 3.3.1-10 | 20 |  | K1 | not yet stated | X2, Exercise 3.3.1-10 |
+| 3.3.1-9 | 20 | ▶ | informal | not yet stated | X2, Exercise 3.3.1-9 |
+| 3.3.1-10 | 20 | ▶ | K1 | not yet stated | X2, Exercise 3.3.1-10 |
 | 3.3.1-11 | 10 |  | K1 | not yet stated | X2, Exercise 3.3.1-11 |
 | 3.3.1-12 | 28 | M | K1 | not yet stated | X2, Exercise 3.3.1-12 |
 | 3.3.1-13 | 24 | M | K1 | not yet stated | X2, Exercise 3.3.1-13 |
-| 3.3.1-14 | 36 | ▶ HM | K1 | not yet stated | X2, Exercise 3.3.1-14 |
+| 3.3.1-14 | 26 | ▶ HM | K1 | not yet stated | X2, Exercise 3.3.1-14 |
 | 3.3.1-15 | 24 | HM | K1 | not yet stated | X2, Exercise 3.3.1-15 |
 | 3.3.1-16 | 35 | ▶ HM | K4 | not yet stated | X2, Exercise 3.3.1-16 |
 | 3.3.1-17 | 26 | HM | K1 | not yet stated | X2, Exercise 3.3.1-17 |
 | 3.3.1-18 | 20 | M | K1 | not yet stated | X2, Exercise 3.3.1-18 |
-| 3.3.1-19 | $\infty$ | HM | K9 | not yet stated | X2, Exercise 3.3.1-19 |
-| 3.3.1-20 | $\infty$ | HM | K7 | not yet stated | X2, Exercise 3.3.1-20 |
+| 3.3.1-19 | 48 | HM | K9 | not yet stated | X2, Exercise 3.3.1-19 |
+| 3.3.1-20 | 41 | HM | K7 | not yet stated | X2, Exercise 3.3.1-20 |
 | 3.3.1-21 | 40 | M | K7 | not yet stated | X2, Exercise 3.3.1-21 |
 | 3.3.1-22 | 46 | HM | K9 | not yet stated | X2, Exercise 3.3.1-22 |
 | 3.3.1-23 | 22 | M | K5 | not yet stated | X2, Exercise 3.3.1-23 |
 | 3.3.1-24 | 40 | ▶ | K7 | not yet stated | X2, Exercise 3.3.1-24 |
-| 3.3.1-25 | 36 | HM | K1 | not yet stated | X2, Exercise 3.3.1-25 |
+| 3.3.1-25 | 26 | HM | K1 | not yet stated | X2, Exercise 3.3.1-25 |
 
 
-Do the exercises in the order of the table. Exercises 3 and 4 apply the chi-square test to data from loaded dice and ask what it can detect. Exercises 5 and 13 are the hand computation of $K_n^{\pm}$ and the proof of the sorted-data formulas. Exercises 14 and 15 prove the limit law from first principles. Exercises 17 and 24 study the exact distributions of $K_n^{\pm}$ and of $V$. The rating of exercises 19 and 20 is $\infty$ in the book (open research), and no solution exists.
+Do the exercises in the order of the table. Exercises 3 and 4 apply the chi-square test to data from loaded dice and ask what it can detect. Exercises 5 and 13 are the hand computation of $K_n^{\pm}$ and the proof of the sorted-data formulas. Exercises 14 and 15 lead to a proof of the chi-square limit law closer to first principles. Exercises 17 and 24 study the exact distributions of $K_n^{\pm}$ and of $V$.
 
 ### Lean
 
@@ -306,6 +302,6 @@ The project tamnd/taocp-lean has no Volume 2 file for this section. A Lean model
 
 ### Notes and history
 
-The book credits the chi-square test to Karl Pearson (1900), the statistic $\max(K_n^+,K_n^-)$ to Kolmogorov (1933), and the one-sided statistics and their exact distribution to Smirnov (1939 and 1941), with a later derivation by Birnbaum and Tingey. Its text gives the shift $\frac1{6\sqrt n}$ for the percentage points of $K_n^{\pm}$ when $n>30$. The book has two tables, of the chi-square law and of the KS law, and the tables of this chapter were recomputed by program, so they can differ from the printed ones in the last digit.
+The book credits the chi-square test to Karl Pearson (1900), the statistic $\max(K_n^+,K_n^-)$ to Kolmogorov (1933), the one-sided statistics to Smirnov (1939), their exact distribution to Smirnov (1944), and a later derivation of it to Birnbaum and Tingey (1951). Its text gives the shift $\frac1{6\sqrt n}$ for the percentage points of $K_n^{\pm}$ when $n>30$. The book has two tables, of the chi-square law and of the KS law, and the tables of this chapter were recomputed by program, so they can differ from the printed ones in the last digit.
 
 The handbook proves the exact mean of $V$ and its limit law by the multivariate central limit theorem, and the limit law of $K_n^{\pm}$ from Donsker's theorem and the reflection principle, which it quotes. It does not prove Smirnov's exact formula: it checked it by program against an independent count for small $n$. It does not prove the asymptotic form of the chi-square percentage points.
