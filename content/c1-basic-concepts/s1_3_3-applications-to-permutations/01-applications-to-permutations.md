@@ -37,7 +37,7 @@ C1 differs from the book in these points. It does not use the examples of the bo
 
 ### Definitions, results and proofs
 
-**Definition (permutation, two-line form, cycle form, TAOCP Section 1.3.3).** A permutation of a finite set $S$ is a bijection of $S$ to itself. The two-line form of a permutation $\pi$ writes the elements of $S$ in any order in the top row and, under each element $x$, the image $\pi(x)$. A cycle $(x_1\, x_2 \ldots x_k)$ with distinct elements is the permutation that maps $x_1 \mapsto x_2 \mapsto \cdots \mapsto x_k \mapsto x_1$ and fixes all other elements. The cycle form of $\pi$ is a list of cycles with pairwise disjoint sets of elements whose product is $\pi$. The list leaves out the cycles with one element (the fixed points), and the empty list is written $()$ and stands for the identity.
+**Definition C1.1.3.3.1 (permutation, two-line form, cycle form, TAOCP Section 1.3.3).** A permutation of a finite set $S$ is a bijection of $S$ to itself. The two-line form of a permutation $\pi$ writes the elements of $S$ in any order in the top row and, under each element $x$, the image $\pi(x)$. A cycle $(x_1\, x_2 \ldots x_k)$ with distinct elements is the permutation that maps $x_1 \mapsto x_2 \mapsto \cdots \mapsto x_k \mapsto x_1$ and fixes all other elements. The cycle form of $\pi$ is a list of cycles with pairwise disjoint sets of elements whose product is $\pi$. The list leaves out the cycles with one element (the fixed points), and the empty list is written $()$ and stands for the identity.
 
 Node: 1.3.3-def-permutation · Lean: not yet stated
 
@@ -47,7 +47,7 @@ Node: 1.3.3-def-permutation · Lean: not yet stated
 
 *Proof of the existence and the uniqueness of the cycle form.* Let $\pi$ be a permutation of a finite set $S$ and let $x_1 \in S$. Put $x_{i+1} = \pi(x_i)$. Since $S$ is finite, some value repeats. Let $x_{k+1}$ be the first value that equals an earlier one, say $x_{k+1} = x_r$ with $r \le k$. If $r > 1$, then $x_{k} \neq x_{r-1}$, because $x_1, \ldots, x_k$ are distinct and $r - 1 < k$ and $r - 1 \ge 1$. But $\pi(x_{r-1}) = x_r = \pi(x_k)$, which contradicts the injectivity of $\pi$. So $r = 1$, and $(x_1 \ldots x_k)$ is a cycle that agrees with $\pi$ on its elements. Call its element set the orbit of $x_1$. Two orbits are equal or disjoint: if they share an element, then the chain from that element is in both, and each chain contains the other starting point. Hence $S$ splits into disjoint orbits, and the product of the cycles of the orbits equals $\pi$ on each element. Dropping the orbits of size $1$ gives the cycle form. For uniqueness, take any cycle form. Each cycle lists an orbit of $\pi$, because the chain $x \mapsto \pi(x) \mapsto \cdots$ stays in the cycle that contains $x$. So each cycle of a cycle form is a rotation of the orbit cycle, and the orbit cycles are unique up to the order in which the cycles are written. The cycle form is thus unique up to the order of the cycles and the choice of the first element in each cycle. $\square$
 
-**Example (a permutation of six letters in two-line form, TAOCP eq. 1.3.3(1)).** The permutation $\rho$ of $\{a, b, c, d, e, f\}$ that sends $a \mapsto d$, $b \mapsto c$, $c \mapsto e$, $d \mapsto f$, $e \mapsto b$, $f \mapsto a$ has the two-line form
+**Example C1.1.3.3.2 (a permutation of six letters in two-line form, TAOCP eq. 1.3.3(1)).** The permutation $\rho$ of $\{a, b, c, d, e, f\}$ that sends $a \mapsto d$, $b \mapsto c$, $c \mapsto e$, $d \mapsto f$, $e \mapsto b$, $f \mapsto a$ has the two-line form
 
 $$\rho = \begin{pmatrix} a & b & c & d & e & f \\ d & c & e & f & b & a \end{pmatrix}.$$
 
@@ -63,7 +63,7 @@ Each column is a column of the first table, so this is the same permutation. Alt
 
 *Proof.* The bottom row of the table above lists $d, c, e, f, b, a$. These are the six letters, each once, so $\rho$ is a bijection, hence a permutation. A two-line form is a choice of an order for the columns. Two different orders give different strings, and each order gives a valid form, so the number of forms is $6! = 720$. $\square$
 
-**Example (the same permutation in cycle form, TAOCP eq. 1.3.3(2)).** The permutation $\rho$ of eq. 1.3.3(1) is
+**Example C1.1.3.3.3 (the same permutation in cycle form, TAOCP eq. 1.3.3(2)).** The permutation $\rho$ of eq. 1.3.3(1) is
 
 $$(a\,d\,f)(b\,c\,e).$$
 
@@ -75,7 +75,7 @@ Node: 1.3.3-(2) · Lean: not yet stated
 
 *Proof.* Apply the existence argument of the definition to $\rho$ with $x_1 = a$ and then $x_1 = b$. It gives the two orbits $\{a, d, f\}$ and $\{b, c, e\}$, and the cycles above. $\square$
 
-**Example (other cycle forms of the same permutation, TAOCP eq. 1.3.3(3)).** The permutation $\rho$ of eq. 1.3.3(2) can also be written $(b\,c\,e)(a\,d\,f)$, $(d\,f\,a)(c\,e\,b)$ and $(f\,a\,d)(e\,b\,c)$. The string $(a\,f\,d)(b\,c\,e)$ is a different permutation. In all, $\rho$ has $18$ cycle forms without fixed points.
+**Example C1.1.3.3.4 (other cycle forms of the same permutation, TAOCP eq. 1.3.3(3)).** The permutation $\rho$ of eq. 1.3.3(2) can also be written $(b\,c\,e)(a\,d\,f)$, $(d\,f\,a)(c\,e\,b)$ and $(f\,a\,d)(e\,b\,c)$. The string $(a\,f\,d)(b\,c\,e)$ is a different permutation. In all, $\rho$ has $18$ cycle forms without fixed points.
 
 Node: 1.3.3-(3) · Lean: not yet stated
 
@@ -85,7 +85,7 @@ Node: 1.3.3-(3) · Lean: not yet stated
 
 *Proof of the count.* Suppose that the cycle form of $\pi$ has $k$ cycles of lengths $\ell_1, \ldots, \ell_k$ (all at least $2$). A way to write $\pi$ is an order of the $k$ cycles and, for each cycle, a choice of a starting element. By the uniqueness part of the definition, each such choice gives a valid form, and different choices give different strings (the strings differ in the order of their first symbols or in a first symbol of a cycle, since the elements are distinct). The number of choices is $k! \, \ell_1 \cdots \ell_k$. For $\rho$, $k = 2$ and $\ell_1 = \ell_2 = 3$, so the count is $2 \cdot 3 \cdot 3 = 18$. $\square$
 
-**Definition (the product of two permutations, TAOCP eq. 1.3.3(4)).** Let $\pi_1$ and $\pi_2$ be permutations of the same set $S$. The product $\pi_1\pi_2$ is the permutation that applies $\pi_1$ first and $\pi_2$ second:
+**Definition C1.1.3.3.5 (the product of two permutations, TAOCP eq. 1.3.3(4)).** Let $\pi_1$ and $\pi_2$ be permutations of the same set $S$. The product $\pi_1\pi_2$ is the permutation that applies $\pi_1$ first and $\pi_2$ second:
 
 $$(\pi_1\pi_2)(x) = \pi_2(\pi_1(x)) \qquad (x \in S).$$
 
@@ -105,7 +105,7 @@ The two products differ ($a$ goes to $d$ in one and to $c$ in the other).
 
 *Proof.* The product is a bijection of $S$, because a composition of bijections is a bijection. The product is associative: for three permutations, $((\pi_1\pi_2)\pi_3)(x) = \pi_3(\pi_2(\pi_1(x))) = (\pi_1(\pi_2\pi_3))(x)$. The identity map is a unit on both sides. The example shows two permutations with $\rho\tau \neq \tau\rho$, so the product is not commutative in general. $\square$
 
-**Example (a product of permutations in cycle form, TAOCP eq. 1.3.3(5)).** With $\rho = (a\,d\,f)(b\,c\,e)$, the product of $\rho$ and the permutation $(a\,b)(d\,e)$ is
+**Example C1.1.3.3.6 (a product of permutations in cycle form, TAOCP eq. 1.3.3(5)).** With $\rho = (a\,d\,f)(b\,c\,e)$, the product of $\rho$ and the permutation $(a\,b)(d\,e)$ is
 
 $$(a\,d\,f)(b\,c\,e)(a\,b)(d\,e) = (a\,e)(b\,c\,d\,f).$$
 
@@ -128,7 +128,7 @@ The last column is the product: $a \mapsto e$, $b \mapsto c$, $c \mapsto d$, $d 
 
 *Proof.* A product of $r$ factors maps $x$ to $\pi_r(\cdots\pi_2(\pi_1(x)))$ by the definition of eq. 1.3.3(4) and induction on $r$. Each column of the table applies one factor to the entries of the column before. A cycle $(x_1 \ldots x_k)$ maps $x_i \mapsto x_{i+1}$ for $i < k$ and $x_k \mapsto x_1$, and it fixes every letter outside. Row $e$: $(a\,d\,f)$ fixes $e$, $(b\,c\,e)$ maps $e \mapsto b$, $(a\,b)$ maps $b \mapsto a$, $(d\,e)$ fixes $a$. The other rows follow in the same way. The cycle form of the final column is then read by the proof of the definition: $a \to e \to a$ and $b \to c \to d \to f \to b$. $\square$
 
-**Example (the product that the programs compute, TAOCP eq. 1.3.3(6)).** The input of Algorithms A and B is a formula, a list of cycles in which one letter may occur many times. For example, the formula
+**Example C1.1.3.3.7 (the product that the programs compute, TAOCP eq. 1.3.3(6)).** The input of Algorithms A and B is a formula, a list of cycles in which one letter may occur many times. For example, the formula
 
 $$(a\,b\,c\,d)(b\,e)(c\,f\,a)(d\,e\,f)$$
 
@@ -155,7 +155,7 @@ So $a \mapsto f \mapsto a$, which is the cycle $(a\,f)$, and $b \mapsto d \mapst
 
 ### Algorithms and programs
 
-**Algorithm (multiplication of permutations in cycle form by repeated scans, TAOCP Algorithm 1.3.3A).** Input: a formula, that is a list of cycles over names, where a name may occur in several cycles and in one cycle at most once. Output: the cycle form of the product of the formula, with fixed points left out. The algorithm tags the symbols that it has used, and it writes the output cycles one at a time. For each output element it makes one pass from left to right over the whole formula.
+**Algorithm C1.1.3.3.8 (multiplication of permutations in cycle form by repeated scans, TAOCP Algorithm 1.3.3A).** Input: a formula, that is a list of cycles over names, where a name may occur in several cycles and in one cycle at most once. Output: the cycle form of the product of the formula, with fixed points left out. The algorithm tags the symbols that it has used, and it writes the output cycles one at a time. For each output element it makes one pass from left to right over the whole formula.
 
 Node: Algorithm 1.3.3A · Lean: not yet stated
 
@@ -211,7 +211,7 @@ The passes of A3 and A4 follow $s, \pi(s), \pi^2(s), \ldots$ by fact 2 until $v$
 
 *Cost.* Let $N$ be the number of distinct names. There are $N$ passes in A3 (one for each output element, including the singleton cycles) and $U + 1$ searches in A2, where $U$ is the number of output cycles with the singletons counted. Each pass costs a number of steps that is linear in the number $16X - 1$ of cells. So the work is of the order $N \cdot X$. Program A below makes this exact.
 
-**Program (MIX program for Algorithm A, TAOCP Program 1.3.3A).** The program reads $X$ cards of 16 fields into a table of $16X$ cells, one MIX word for each field. A field holds a name of up to five characters, a parenthesis or blanks. The last cell holds an equals sign that ends the input. The program runs Algorithm A on the first $16X - 1$ cells, removes the cycles of one name, writes the answer into an output area and prints it.
+**Program C1.1.3.3.9 (MIX program for Algorithm A, TAOCP Program 1.3.3A).** The program reads $X$ cards of 16 fields into a table of $16X$ cells, one MIX word for each field. A field holds a name of up to five characters, a parenthesis or blanks. The last cell holds an equals sign that ends the input. The program runs Algorithm A on the first $16X - 1$ cells, removes the cycles of one name, writes the answer into an output area and prints it.
 
 Node: Program 1.3.3A · Lean: not yet stated
 
@@ -250,7 +250,7 @@ The jump after the blank test of $B$ and the jump that skips a blank cell after 
 
 *Correctness.* Each part does one step of Algorithm A on the table. The one point that needs care is the sign. The search of part 2 sees a cell as untagged when the cell is positive, and the tagging of A1 makes every "(" and every closing copy negative, so the search finds only name cells. The pass of part 4 ignores the sign, as the step A3 of the algorithm requires. By the correctness of Algorithm A, the output is the cycle form of the product. $\square$
 
-**Analysis (the time of Program A by its frequencies, TAOCP eq. 1.3.3(7)).** Leaving out input, output and the tail, Program A runs for
+**Analysis C1.1.3.3.10 (the time of Program A by its frequencies, TAOCP eq. 1.3.3(7)).** Leaving out input, output and the tail, Program A runs for
 
 $$(7 + 5A + 6B + 7C + 2D + E + 3F + 4G + 8H + 6J + 3K + 4L + 3P + 4Q + 6R + 2S)u.$$
 
@@ -268,7 +268,7 @@ and (7) gives $7 + 60 + 18 + 84 + 6 + 4 + 93 + 112 + 24 + 42 + 156 + 220 + 15 + 
 
 *Proof.* Each letter in the table counts the runs of a group of instructions that always run together, so the time of the group is its frequency times the time of one run. The sum of the 16 rows of the table is (7). $\square$
 
-**Analysis (the relations of Kirchhoff's law, TAOCP eq. 1.3.3(8)).** The frequencies of Program A satisfy
+**Analysis C1.1.3.3.11 (the relations of Kirchhoff's law, TAOCP eq. 1.3.3(8)).** The frequencies of Program A satisfy
 
 $$A = C, \qquad E = R + 1, \qquad F = R + G, \qquad H = R, \qquad K = L - R, \qquad Q = P - R.$$
 
@@ -280,7 +280,7 @@ Node: 1.3.3-(8) · Lean: not yet stated
 
 *Proof.* The loop of A1 enters part $A$ at its head and leaves through part $C$ at its end, with no other exit, so $A = C$. The search is entered once after A1 and once after each closing, so $E = 1 + R$. Each read $F$ of the search either finds an untagged name, which opens a cycle ($H$ times), or passes on to the step $G$. So $F = H + G$. A cycle that opens is closed once, and only an open cycle is closed, so $H = R$, and then $F = R + G$. The step $L$ of the pass is entered after each failed comparison, that is $K - (J - H)$ times (each match leads to $J$, and $J - H$ of the runs of $J$ come from a match, since $H$ of them come from the start of a cycle), and after each run of $J$. So $L = K - J + H + J = K + H$, which is $K = L - R$. A pass ends in $P$ and goes on either to $Q$ (a new element) or to $R$ (the closing), so $P = Q + R$. $\square$
 
-**Analysis (the number of cells, TAOCP eq. 1.3.3(9)).** The loop of A1 steps over every cell of the table once, so
+**Analysis C1.1.3.3.12 (the number of cells, TAOCP eq. 1.3.3(9)).** The loop of A1 steps over every cell of the table once, so
 
 $$B + C = 16X - 1.$$
 
@@ -312,7 +312,7 @@ Node: 1.3.3-(11) · Lean: not yet stated
 
 *Proof.* The test before $D$ is true for exactly the cells that hold ")". The loop of A1 meets every such cell, and each cycle of the input ends with one ")". $\square$
 
-**Analysis (the two counts of parentheses are equal, TAOCP eq. 1.3.3(12)).** $B = D$.
+**Analysis C1.1.3.3.13 (the two counts of parentheses are equal, TAOCP eq. 1.3.3(12)).** $B = D$.
 
 Node: 1.3.3-(12) · Lean: not yet stated
 
@@ -322,7 +322,7 @@ Node: 1.3.3-(12) · Lean: not yet stated
 
 *Proof.* Both sides equal $M$ by eqs. (10) and (11). $\square$
 
-**Analysis (the number of output cycles, TAOCP eq. 1.3.3(13)).** $H = U$, the number of cycles of the output, with the cycles of one name counted.
+**Analysis C1.1.3.3.14 (the number of output cycles, TAOCP eq. 1.3.3(13)).** $H = U$, the number of cycles of the output, with the cycles of one name counted.
 
 Node: 1.3.3-(13) · Lean: not yet stated
 
@@ -332,7 +332,7 @@ Node: 1.3.3-(13) · Lean: not yet stated
 
 *Proof.* The algorithm writes one cycle for each orbit of the product, the fixed names included, before it removes the cycles of one name. There are $U$ orbits, and each one is opened once. $\square$
 
-**Analysis (the number of tags in the passes, TAOCP eq. 1.3.3(14)).** $J = Y - 2M$, the number of name cells of the input.
+**Analysis C1.1.3.3.15 (the number of tags in the passes, TAOCP eq. 1.3.3(14)).** $J = Y - 2M$, the number of name cells of the input.
 
 Node: 1.3.3-(14) · Lean: not yet stated
 
@@ -342,7 +342,7 @@ Node: 1.3.3-(14) · Lean: not yet stated
 
 *Proof.* The nonblank cells are the name cells and the $M + M$ parentheses (eqs. (10) and (11)), so there are $Y - 2M$ name cells. Part $J$ runs once at the start of each output cycle, to tag the first name, and once after each match of the pass. Every name cell lies on the path of exactly one name (fact 3 of the correctness proof of Algorithm A), and it is tagged once, when the pass of that name meets it. A closing copy is never matched (fact 1), and a "(" never equals a name. So $J$ is the number of name cells. $\square$
 
-**Analysis (the number of distinct names, TAOCP eq. 1.3.3(15)).** $P = H + Q = N$, the number of distinct names of the input.
+**Analysis C1.1.3.3.16 (the number of distinct names, TAOCP eq. 1.3.3(15)).** $P = H + Q = N$, the number of distinct names of the input.
 
 Node: 1.3.3-(15) · Lean: not yet stated
 
@@ -352,7 +352,7 @@ Node: 1.3.3-(15) · Lean: not yet stated
 
 *Proof.* Each name of the input lies in exactly one orbit of the product, so it is written once, the fixed names included. The $H$ starts write $H$ names and $Q$ writes the others, so $H + Q = N$. By eq. (8), $Q = P - R$ and $R = H$, so $P = H + Q = N$. $\square$
 
-**Analysis (the cycles of one name, TAOCP eq. 1.3.3(16)).** $S = V$, the number of cycles of one name in the output.
+**Analysis C1.1.3.3.17 (the cycles of one name, TAOCP eq. 1.3.3(16)).** $S = V$, the number of cycles of one name in the output.
 
 Node: 1.3.3-(16) · Lean: not yet stated
 
@@ -362,7 +362,7 @@ Node: 1.3.3-(16) · Lean: not yet stated
 
 *Proof.* The test before $S$ compares the word three places before the output pointer with "(". After a ")" is written, this word is "(" exactly when the cycle just closed has one name. The test runs once for each closed cycle, and it is true for the $V$ cycles of one name. $\square$
 
-**Analysis (the total number of steps of the pointer, TAOCP eq. 1.3.3(17)).** The cell pointer moves $(B + C)(P + 1)$ cells in the search and the passes:
+**Analysis C1.1.3.3.18 (the total number of steps of the pointer, TAOCP eq. 1.3.3(17)).** The cell pointer moves $(B + C)(P + 1)$ cells in the search and the passes:
 
 $$G + J + L = (B + C)(P + 1).$$
 
@@ -374,7 +374,7 @@ Node: 1.3.3-(17) · Lean: not yet stated
 
 *Proof.* The pointer is reset to the first cell in $E$ (at each search) and in $Q$ (at each new pass). After a reset, the pointer travels to the cell count $B + C$ before the next reset. The search and the pass compare it with the count after each step, and neither loop leaves early, except at a match. A search that finds a name goes on as a pass from the same place, and a match in a pass moves the pointer twice (once in $J$ and once in $L$). A match never moves the pointer past the end, because the last cell of each cycle is a closing copy, which a pass never matches (fact 1 of the correctness proof of Algorithm A). So each reset is followed by exactly $B + C$ unit steps. The number of resets is $E + Q = (R + 1) + (P - R) = P + 1$ by eq. (8). $\square$
 
-**Analysis (the running time of Program A, TAOCP eq. 1.3.3(18)).** With the data quantities of eq. (19), the time of Program A, exclusive of input and output, is
+**Analysis C1.1.3.3.19 (the running time of Program A, TAOCP eq. 1.3.3(18)).** With the data quantities of eq. (19), the time of Program A, exclusive of input and output, is
 
 $$\bigl(112NX + 304X - 2M - Y + 11U + 2V - 11\bigr)u.$$
 
@@ -394,7 +394,7 @@ $$8 + 12(16X - 1) + 7(16X - 1)(N + 1) + 7N - 2M - Y + 11U + 2V.$$
 
 Now $7(16X - 1)(N + 1) + 7N = 112NX + 112X - 7$ and $8 + 12(16X - 1) = 192X - 4$. The sum is $112NX + 304X - 11 - 2M - Y + 11U + 2V$. $\square$
 
-**Definition (the data quantities, TAOCP eq. 1.3.3(19)).** For an input formula, $X$ is the number of cards, $Y$ is the number of nonblank fields (the final equals sign is not counted), $M$ is the number of cycles of the input, $N$ is the number of distinct names, $U$ is the number of cycles of the output with the cycles of one name counted, and $V$ is the number of cycles of one name in the output.
+**Definition C1.1.3.3.20 (the data quantities, TAOCP eq. 1.3.3(19)).** For an input formula, $X$ is the number of cards, $Y$ is the number of nonblank fields (the final equals sign is not counted), $M$ is the number of cycles of the input, $N$ is the number of distinct names, $U$ is the number of cycles of the output with the cycles of one name counted, and $V$ is the number of cycles of one name in the output.
 
 Node: 1.3.3-(19) · Lean: not yet stated
 
@@ -404,7 +404,7 @@ Node: 1.3.3-(19) · Lean: not yet stated
 
 *Proof.* The definition is a list of names for counts. The bounds $U \le N$ and $V \le U$ hold because the orbits of the product partition the $N$ names and each cycle of one name is an orbit. $\square$
 
-**Algorithm (multiplication of permutations in cycle form with a table, TAOCP Algorithm 1.3.3B).** Input and output are those of Algorithm A. The algorithm reads the formula once from right to left. It keeps a list of the names that it has met, and for each name $j$ in the list a table entry $T[j]$. After the algorithm has read a suffix of the formula, $T[j]$ is the image of the name $j$ under the product of that suffix. A register $Z$ carries a value from one symbol to the next inside a cycle. When the whole formula has been read, $T$ is the product, and the algorithm writes its cycles.
+**Algorithm C1.1.3.3.21 (multiplication of permutations in cycle form with a table, TAOCP Algorithm 1.3.3B).** Input and output are those of Algorithm A. The algorithm reads the formula once from right to left. It keeps a list of the names that it has met, and for each name $j$ in the list a table entry $T[j]$. After the algorithm has read a suffix of the formula, $T[j]$ is the image of the name $j$ under the product of that suffix. A register $Z$ carries a value from one symbol to the next inside a cycle. When the whole formula has been read, $T$ is the product, and the algorithm writes its cycles.
 
 Node: Algorithm 1.3.3B · Lean: not yet stated
 
@@ -454,7 +454,7 @@ Check the rows of the last cycle $(a\,b\,c)$. After `)`, the register is $Z = 0$
 
 *Cost.* The algorithm does a constant amount of work for each symbol, plus the search of B3. The search takes at most the length of the list. So the time is linear in the length of the formula when the names are small numbers (no search), and it is at most the length times $N$ when the names must be looked up. Program B has the exact count.
 
-**Program (MIX program for Algorithm B, TAOCP Program 1.3.3B).** The program takes the same card input as Program A. It reads the table of $16X - 1$ cells from the right end to the left end. A search of the list of names uses a sentinel at the head of the list so that the loop has only one test.
+**Program C1.1.3.3.22 (MIX program for Algorithm B, TAOCP Program 1.3.3B).** The program takes the same card input as Program A. It reads the table of $16X - 1$ cells from the right end to the left end. A search of the list of names uses a sentinel at the head of the list so that the loop has only one test.
 
 Node: Program 1.3.3B · Lean: not yet stated
 
@@ -494,7 +494,7 @@ C1 ran the program on $\Phi = (a\,b\,c)(a\,b)(d\,e)$: $X = 1$, $W = 15$, $Y = 13
 
 *Correctness.* The program follows the steps of Algorithm B. The sentinel makes the search loop safe: the name is stored at the head of the list before the loop, so the loop ends at the latest at the head, and a match at the head means "not found". The operations on registers do what the steps say, with the one instruction that swaps rA and rX. The output loop visits $m = s, s - 1, \ldots, 1$. It skips a name whose mark is set and a fixed name ($T[m] = m$). For a name that is neither, it writes the whole cycle that follows $m$ and marks each of its names, so a cycle is written once. By the correctness of Algorithm B, the output is the cycle form of the product. $\square$
 
-**Analysis (running time of Program B, TAOCP exercise 1.3.3-10 and the text of Program B).** The time of Program B, exclusive of input and output, is given below. The symbols are $X, Y, M, N, U, V$ from eq. 1.3.3(19), and $F$ is the number of steps of the search loop; the search steps satisfy $E \le F \le NE$ with $E = Y - 2M$. The time is
+**Analysis C1.1.3.3.23 (running time of Program B, TAOCP exercise 1.3.3-10 and the text of Program B).** The time of Program B, exclusive of input and output, is given below. The symbols are $X, Y, M, N, U, V$ from eq. 1.3.3(19), and $F$ is the number of steps of the search loop; the search steps satisfy $E \le F \le NE$ with $E = Y - 2M$. The time is
 
 $$\bigl(80X + 16Y - 19M + 4F + 21N + 9U - 16V\bigr)u,$$
 
@@ -510,7 +510,7 @@ $$2 + (M + 1) + 4W + 3Y + 3(Y - M) + 3E + 4F + E + 6N + 7E + 2M + 2M + (W - Y + 
 
 The constants are $2 + 1 + 2 = 5$. The terms in $M$: $M - 3M + 2M + 2M + M = 3M$. The terms in $W$: $4W + W = 5W$. The terms in $Y$: $3Y + 3Y - Y = 5Y$. The terms in $E$ are $3E + E + 7E = 11E = 11Y - 22M$. The terms in $N$: $6N + 3N + 10N + 2N = 21N$. The terms in $U$ and $V$: $3U + 6U = 9U$ and $-6V - 10V = -16V$. So the total is $5 + 5W + 16Y - 19M + 4F + 21N + 9U - 16V$. With $W = 16X - 1$, $5 + 5W = 80X$. For the bounds on $F$: a search for a name that sits at place $p$ of a list of length $s$ takes $s - p + 1$ steps, and a search for a new name takes $s + 1$ steps with $s \le N - 1$. Every search takes at least one step and at most $N$ steps, so $E \le F \le NE$. $\square$
 
-**Definition (the inverse of a permutation, TAOCP Section 1.3.3).** For a permutation $\pi$, its inverse $\pi^{-}$ is the unique permutation with $\pi^{-}(\pi(x)) = x$ for all $x$. In the two-line form, exchange the two rows. In the cycle form, reverse the order of the names in each cycle.
+**Definition C1.1.3.3.24 (the inverse of a permutation, TAOCP Section 1.3.3).** For a permutation $\pi$, its inverse $\pi^{-}$ is the unique permutation with $\pi^{-}(\pi(x)) = x$ for all $x$. In the two-line form, exchange the two rows. In the cycle form, reverse the order of the names in each cycle.
 
 Node: 1.3.3-def-inverse · Lean: not yet stated
 
@@ -520,7 +520,7 @@ Node: 1.3.3-def-inverse · Lean: not yet stated
 
 *Proof.* The inverse of a bijection is a bijection, and it exists and is unique. The two-line rule: the column $\binom{x}{\pi(x)}$ becomes $\binom{\pi(x)}{x}$. For the cycle rule, if $\pi$ has the cycle $(x_1 \ldots x_k)$, then $\pi^{-}(x_{i+1}) = x_i$ for $i < k$ and $\pi^{-}(x_1) = x_k$, which is the cycle $(x_k\,x_{k-1} \ldots x_1)$, the reversed one. For the product, $(\pi_2^{-}\pi_1^{-})$ applied after $\pi_1\pi_2$ gives $\pi_1^{-}(\pi_2^{-}(\pi_2(\pi_1(x)))) = x$. $\square$
 
-**Algorithm (inverse in place, with signs as marks, TAOCP Algorithm 1.3.3I).** Input: an array $X[1..n]$ that holds a permutation of $\{1, \ldots, n\}$ with $X[k] = \pi(k)$. Output: the same array with $X[k] = \pi^{-}(k)$. The algorithm needs only a constant number of extra variables. It marks the entries that belong to a cycle that has been treated by a negative sign.
+**Algorithm C1.1.3.3.25 (inverse in place, with signs as marks, TAOCP Algorithm 1.3.3I).** Input: an array $X[1..n]$ that holds a permutation of $\{1, \ldots, n\}$ with $X[k] = \pi(k)$. Output: the same array with $X[k] = \pi^{-}(k)$. The algorithm needs only a constant number of extra variables. It marks the entries that belong to a cycle that has been treated by a negative sign.
 
 Node: Algorithm 1.3.3I · Lean: not yet stated
 
@@ -557,7 +557,7 @@ The first row in detail: For $m = 7$: $i = X[7] = 6 > 0$. I3: $X[7] \leftarrow -
 
 *Cost.* The loop of I2 runs $n$ times. The run of I3 happens once for each name: each name is visited once on its cycle. I5 runs $n$ times. The algorithm does a constant amount of work for each name, plus a constant amount for each cycle (the step $i \leftarrow j$). The time is of the form $a n + b C$, where $C$ is the number of cycles.
 
-**Program (MIX program for Algorithm I, TAOCP Program 1.3.3I).** The program holds $m$ in rI1 and $j$ in rI3. Register I2 holds $-i$, not $i$: the program loads $X[m]$ with its sign reversed. Then the test $i < 0$ of I2 is a jump on a positive rI2, the test $i > 0$ of I4 is a jump on a negative rI2, and the store of I5 writes $-i$ with no extra work. The array is at `X` with $X[1]$ at `X+1`. The program has four parts: a loop head that loads $-X[m]$ and tests its sign; the body of I3 and I4 (one store, two enter instructions, one load with the sign reversed, and the jump of I4); the change $i \leftarrow j$, which is one enter instruction; and the store of I5 with the loop control of I6.
+**Program C1.1.3.3.26 (MIX program for Algorithm I, TAOCP Program 1.3.3I).** The program holds $m$ in rI1 and $j$ in rI3. Register I2 holds $-i$, not $i$: the program loads $X[m]$ with its sign reversed. Then the test $i < 0$ of I2 is a jump on a positive rI2, the test $i > 0$ of I4 is a jump on a negative rI2, and the store of I5 writes $-i$ with no extra work. The array is at `X` with $X[1]$ at `X+1`. The program has four parts: a loop head that loads $-X[m]$ and tests its sign; the body of I3 and I4 (one store, two enter instructions, one load with the sign reversed, and the jump of I4); the change $i \leftarrow j$, which is one enter instruction; and the store of I5 with the loop control of I6.
 
 Node: Program 1.3.3I · Lean: not yet stated
 
@@ -571,7 +571,7 @@ $$T_I = (14n + C + 2)u.$$
 
 *Proof.* The load-and-test group is the head of the loop, entered for each $m$, so $n$ times. The body of I3 runs once for each name of each cycle, which is $n$ times in all, because the cycles partition the names. The step $i \leftarrow j$ is made at I4 when the cycle closes, once for each cycle. The group of I5 and the loop control run once for each value of $m$. Add: $2 + 3n + 7n + C + 2n + 2n = 14n + C + 2$. $\square$
 
-**Algorithm (inverse in place by chains, TAOCP Algorithm 1.3.3J).** Input and output are those of Algorithm I. The algorithm first negates every entry. Then it treats the names from $n$ down to $1$. For each $m$ it follows a chain of positive entries until it finds a negative entry, and it uses the chain to put $m$ at the position $\pi(m)$ and to repair the link of the chain.
+**Algorithm C1.1.3.3.27 (inverse in place by chains, TAOCP Algorithm 1.3.3J).** Input and output are those of Algorithm I. The algorithm first negates every entry. Then it treats the names from $n$ down to $1$. For each $m$ it follows a chain of positive entries until it finds a negative entry, and it uses the chain to put $m$ at the position $\pi(m)$ and to repair the link of the chain.
 
 Node: Algorithm 1.3.3J · Lean: not yet stated
 
@@ -609,7 +609,7 @@ The invariant holds at the start. When $m = n$, $D$ is empty, $P$ is the whole s
 
 *Cost.* The loop of J3 has $t_m$ runs for the name $m$, and the total $A = \sum_m t_m$ is the unknown. The rest of the work is a constant for each name. Program J has the exact time, and the average of $A$ is derived below.
 
-**Program (MIX program for Algorithm J, TAOCP Program 1.3.3J).** The first loop negates the $n$ entries with a store of the sign field only. The second loop is the main loop on $m$ (in rI1). The chain loop of J3 has three instructions: a negation of the pointer, a load of the next entry with the sign reversed, and a test of the sign. The final part of the body of the main loop has three transfers (load, store, store) and the loop control.
+**Program C1.1.3.3.28 (MIX program for Algorithm J, TAOCP Program 1.3.3J).** The first loop negates the $n$ entries with a store of the sign field only. The second loop is the main loop on $m$ (in rI1). The chain loop of J3 has three instructions: a negation of the pointer, a load of the next entry with the sign reversed, and a test of the sign. The final part of the body of the main loop has three transfers (load, store, store) and the loop control.
 
 Node: Program 1.3.3J · Lean: not yet stated
 
@@ -621,7 +621,7 @@ $$T_J = (13n + 4A + 2)u.$$
 
 *Proof.* The negation loop takes $(1 + 4n)u$: $1u$ to set the index, and for each entry $4u$ for its three instructions (a store of the sign, $2u$, an increment and a jump, $1u$ each). The main loop adds $1 + n \cdot (1 + 6 + 2) + 4A$. The sum is $13n + 4A + 2$. $\square$
 
-**Analysis (the running time of Programs I and J, TAOCP exercise 1.3.3-14 and the text).** With $C$ the number of cycles, the time of Program I is $(14n + C + 2)u$, and the time of Program J is $(13n + 4A + 2)u$. For a random permutation, the average of $C$ is $H_n$, and the average of $A$ is $(n + 1)H_n - n$. So the average times are
+**Analysis C1.1.3.3.29 (the running time of Programs I and J, TAOCP exercise 1.3.3-14 and the text).** With $C$ the number of cycles, the time of Program I is $(14n + C + 2)u$, and the time of Program J is $(13n + 4A + 2)u$. For a random permutation, the average of $C$ is $H_n$, and the average of $A$ is $(n + 1)H_n - n$. So the average times are
 
 $$14n + H_n + 2 \qquad\text{and}\qquad 9n + 4(n + 1)H_n + 2.$$
 
@@ -644,7 +644,7 @@ For $n = 4$ the exact average of $A$ is $77/12$, found by running Algorithm J on
 $$E[t_m] = \sum_{r \ge 0} P(t_m > r) = \sum_{r=0}^{q} \frac{\binom{q}{r}}{\binom{n}{r}}.$$
 Use $\binom{q}{r}\binom{n}{q} = \binom{n}{r}\binom{n-r}{q-r}$ (both sides equal $n!/(r!\,(q-r)!\,(n-q)!)$). The sum becomes $\binom{n}{q}^{-1}\sum_{r=0}^{q}\binom{n-r}{q-r}$. With $s = q - r$ the sum is $\sum_{s=0}^{q}\binom{n-q+s}{s} = \binom{n+1}{q}$ (parallel summation, eq. 1.2.6(10)). So $E[t_m] = \binom{n+1}{q}/\binom{n}{q} = (n+1)/(n+1-q) = (n+1)/(m+1)$. Then $E[A] = (n+1)\sum_{m=1}^{n} 1/(m+1) = (n+1)(H_{n+1} - 1) = (n+1)H_n - n$. Insert in $T_J$: $13n + 4(n+1)H_n - 4n + 2 = 9n + 4(n+1)H_n + 2$. $\square$
 
-**Definition (canonical cycle form, TAOCP eq. 1.3.3(20)).** The canonical cycle form of a permutation lists all cycles, the singletons included. Inside each cycle, the smallest name is written first. The cycles are written in decreasing order of their first names. Write a permutation of $\{1, \ldots, n\}$ in this form and delete the parentheses. The result is a linear arrangement of $\{1, \ldots, n\}$, and the map from permutations in cycle form to arrangements is a bijection. The cycles of the permutation correspond to the left-to-right minima of the arrangement.
+**Definition C1.1.3.3.30 (canonical cycle form, TAOCP eq. 1.3.3(20)).** The canonical cycle form of a permutation lists all cycles, the singletons included. Inside each cycle, the smallest name is written first. The cycles are written in decreasing order of their first names. Write a permutation of $\{1, \ldots, n\}$ in this form and delete the parentheses. The result is a linear arrangement of $\{1, \ldots, n\}$, and the map from permutations in cycle form to arrangements is a bijection. The cycles of the permutation correspond to the left-to-right minima of the arrangement.
 
 Node: 1.3.3-(20) · Lean: not yet stated
 
@@ -654,7 +654,7 @@ Node: 1.3.3-(20) · Lean: not yet stated
 
 *Proof.* Let $\pi$ be written in canonical form. Take the first name $f$ of a cycle. Every name before it belongs to an earlier cycle. In an earlier cycle with first name $f'$, the name $f'$ is the smallest of its cycle, and $f' > f$ by the order of the cycles, so every name of the earlier cycle exceeds $f$. Hence $f$ is a left-to-right minimum. A name $y$ that is not first in its cycle is larger than the first name of its cycle, which stands before it, so $y$ is not a minimum. Hence the minima are exactly the first names, and the cycles can be recovered by cutting before each minimum. Conversely, take any arrangement and cut it before each minimum. Inside a piece, the first name is the running minimum and all other names are larger than it, so the first name is the smallest of the piece. The first names of the pieces decrease from left to right because each is a new running minimum. So the pieces form a canonical cycle form. The two maps are inverse to each other, so the correspondence is a bijection between the $n!$ permutations and the $n!$ arrangements. $\square$
 
-**Theorem (the number of cycles of a random permutation, TAOCP eq. 1.3.3(21)).** The number of cycles of a permutation of $n$ names (singletons counted) has the minimum $1$, the maximum $n$, the mean $H_n$ and the variance $H_n - H_n^{(2)}$, where $H_n^{(2)} = \sum_{r \le n} r^{-2}$. The number of permutations with $k$ cycles is the Stirling number of the first kind $\left[{n \atop k}\right]$, and $\sum_k \left[{n \atop k}\right] z^k = z(z + 1)\cdots(z + n - 1)$.
+**Theorem C1.1.3.3.31 (the number of cycles of a random permutation, TAOCP eq. 1.3.3(21)).** The number of cycles of a permutation of $n$ names (singletons counted) has the minimum $1$, the maximum $n$, the mean $H_n$ and the variance $H_n - H_n^{(2)}$, where $H_n^{(2)} = \sum_{r \le n} r^{-2}$. The number of permutations with $k$ cycles is the Stirling number of the first kind $\left[{n \atop k}\right]$, and $\sum_k \left[{n \atop k}\right] z^k = z(z + 1)\cdots(z + n - 1)$.
 
 Node: 1.3.3-(21) · Lean: not yet stated
 
@@ -673,7 +673,7 @@ For $n = 4$, $H_4 = 25/12$ and $H_4 - H_4^{(2)} = 25/12 - 205/144 = 95/144$. The
 
 *Proof.* Let $c(n, k)$ be the number of arrangements of $\{1, \ldots, n\}$ with $k$ left-to-right minima. Build an arrangement of $n$ names from one of $n - 1$ names by putting the name $n$ in one of the $n$ places. The name $n$ is a minimum only at the front, because it exceeds every other name. A name that is not $n$ keeps its status (it is a minimum or not) when $n$ is inserted, because $n$ is larger than all names and does not change any running minimum. So the front insertion gives $k + 1$ minima from $k$, and each of the other $n - 1$ insertions keeps $k$. Hence $c(n, k) = c(n - 1, k - 1) + (n - 1)c(n - 1, k)$, with $c(1, 1) = 1$. By the bijection of (20) the number of permutations with $k$ cycles obeys the same recurrence, which is the recurrence of the Stirling numbers of the first kind. For the generating function $g_n(z) = \sum_k c(n, k)z^k$ the recurrence says $g_n = (z + n - 1)g_{n-1}$ and $g_1 = z$, so $g_n(z) = z(z + 1)\cdots(z + n - 1)$. Dividing by $n!$, the probability generating function is $\prod_{r=1}^{n} \frac{z + r - 1}{r}$. The factor $\frac{r - 1}{r} + \frac{1}{r}z$ is the generating function of a variable that is $1$ with probability $1/r$ and $0$ otherwise. The mean of such a variable is $1/r$ and its variance is $\frac{1}{r}\left(1 - \frac{1}{r}\right)$. The product of generating functions is the generating function of the sum of independent variables, and means and variances add. So the mean is $\sum_{r \le n} 1/r = H_n$ and the variance is $\sum_{r \le n}(1/r - 1/r^2) = H_n - H_n^{(2)}$. The minimum is $1$ (the arrangement $1\,2 \ldots n$ has the one minimum $1$, and every arrangement has at least the first entry as a minimum) and the maximum is $n$ (the arrangement $n \ldots 2\,1$). $\square$
 
-**Definition (permutations with exactly $k$ fixed names, TAOCP eq. 1.3.3(22)).** For $0 \le k \le n$, the symbol $P_{nk}$ counts the permutations of $n$ names with exactly $k$ singleton cycles, that is, $k$ fixed names. The number $P_{m0}$ is the number of derangements of $m$ names. Then
+**Definition C1.1.3.3.32 (permutations with exactly $k$ fixed names, TAOCP eq. 1.3.3(22)).** For $0 \le k \le n$, the symbol $P_{nk}$ counts the permutations of $n$ names with exactly $k$ singleton cycles, that is, $k$ fixed names. The number $P_{m0}$ is the number of derangements of $m$ names. Then
 
 $$P_{nk} = \binom{n}{k} P_{n-k,0}.$$
 
@@ -755,7 +755,7 @@ Node: 1.3.3-(28) · Lean: not yet stated
 
 *Proof.* From (27), $G_n'(z) = \sum_{j=1}^{n}\frac{(z-1)^{j-1}}{(j-1)!} = G_{n-1}(z)$. The generating function of a probability distribution has $G(1) = 1$, $G'(1) = $ the mean and $G''(1) = E[K(K-1)]$. Hence $G_n(1) = 1$, the mean is $G_n'(1) = G_{n-1}(1) = 1$ for $n \ge 1$, and $G_n''(1) = G_{n-1}'(1) = G_{n-2}(1) = 1$ for $n \ge 2$. So $E[K^2] = G_n''(1) + G_n'(1) = 2$ and the variance is $2 - 1 = 1$. For $n = 1$, $G_1''(1) = G_0'(1) = 0$, since $G_0 = 1$, so $E[K^2] = 1$ and the variance is $0$. The minimum is $0$ for $n \ge 2$, because $D_n > 0$ (by (25), $D_n/n! > 0$, as the partial sums of the alternating series with decreasing terms are positive for $n \ge 2$; the example $(1\,2 \ldots n)$ is a derangement). The maximum is $n$ (the identity). $\square$
 
-**Theorem (the principle of inclusion and exclusion, TAOCP eq. 1.3.3(29)).** Let $S_1, \ldots, S_M$ be subsets of a set of $N$ elements. The number of elements that lie in none of the sets is
+**Theorem C1.1.3.3.33 (the principle of inclusion and exclusion, TAOCP eq. 1.3.3(29)).** Let $S_1, \ldots, S_M$ be subsets of a set of $N$ elements. The number of elements that lie in none of the sets is
 
 $$N - \sum_{j}|S_j| + \sum_{j<k}|S_j \cap S_k| - \sum_{i<j<k}|S_i \cap S_j \cap S_k| + \cdots + (-1)^M|S_1 \cap \cdots \cap S_M|.$$
 

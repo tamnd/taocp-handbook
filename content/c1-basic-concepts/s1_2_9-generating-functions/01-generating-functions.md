@@ -29,7 +29,7 @@ Section 1.2.9 of TAOCP puts a sequence $a_0, a_1, a_2, \ldots$ into one power se
 
 ### Definitions, results and proofs
 
-**Definition (the generating function of a sequence, TAOCP eq. 1.2.9(1)).** For a sequence $\langle a_n \rangle = a_0, a_1, a_2, \ldots$ of numbers, its generating function is the series
+**Definition C1.1.2.9.1 (the generating function of a sequence, TAOCP eq. 1.2.9(1)).** For a sequence $\langle a_n \rangle = a_0, a_1, a_2, \ldots$ of numbers, its generating function is the series
 
 $$G(z) = a_0 + a_1 z + a_2 z^2 + \cdots = \sum_{n \ge 0} a_n z^n.$$
 
@@ -41,7 +41,7 @@ Node: TA07MBSY30 · Lean: `TAOCP.ogf`, `TAOCP.S1_2_9.eq1`
 
 *Proof.* A definition has no proof. The one fact to check is that the map is one to one, and it is, since $[z^n]G = a_n$ by the definition of equality. $\square$
 
-**Theorem (addition, TAOCP eq. 1.2.9(2)).** Let $G$ and $H$ be the generating functions of $\langle a_n \rangle$ and $\langle b_n \rangle$, and let $\alpha, \beta$ be numbers. Then
+**Theorem C1.1.2.9.2 (addition, TAOCP eq. 1.2.9(2)).** Let $G$ and $H$ be the generating functions of $\langle a_n \rangle$ and $\langle b_n \rangle$, and let $\alpha, \beta$ be numbers. Then
 
 $$\alpha \sum_{n \ge 0} a_n z^n + \beta \sum_{n \ge 0} b_n z^n = \sum_{n \ge 0} (\alpha a_n + \beta b_n) z^n.$$
 
@@ -53,7 +53,7 @@ Node: TANA9671WF · Lean: `TAOCP.S1_2_9.eq2`
 
 *Proof.* The coefficient of $z^n$ on the left is $\alpha a_n + \beta b_n$, since the product of a series with a number acts on each coefficient, and the sum of two series is the sum of the coefficients. $\square$
 
-**Theorem (shift to the right, TAOCP eq. 1.2.9(3)).** For each integer $m \ge 0$,
+**Theorem C1.1.2.9.3 (shift to the right, TAOCP eq. 1.2.9(3)).** For each integer $m \ge 0$,
 
 $$z^m \sum_{n \ge 0} a_n z^n = \sum_{n \ge m} a_{n-m} z^n.$$
 
@@ -65,7 +65,7 @@ Node: TAEPGHJ1Y5 · Lean: `TAOCP.S1_2_9.eq3`
 
 *Proof.* The term $a_k z^k$ becomes $a_k z^{k+m}$. Put $n = k + m$: the term is $a_{n-m} z^n$ with $n \ge m$. $\square$
 
-**Theorem (shift to the left, TAOCP eq. 1.2.9(4)).** For each integer $m \ge 0$, the series $(G(z) - a_0 - \cdots - a_{m-1} z^{m-1})/z^m$ generates $a_m, a_{m+1}, \ldots$, that is,
+**Theorem C1.1.2.9.4 (shift to the left, TAOCP eq. 1.2.9(4)).** For each integer $m \ge 0$, the series $(G(z) - a_0 - \cdots - a_{m-1} z^{m-1})/z^m$ generates $a_m, a_{m+1}, \ldots$, that is,
 
 $$z^{-m} \sum_{n \ge m} a_n z^n = \sum_{n \ge 0} a_{n+m} z^n.$$
 
@@ -77,7 +77,7 @@ Node: TA059AA1H6 · Lean: `TAOCP.S1_2_9.eq4` (partial)
 
 *Proof.* The term $a_n z^n$ with $n \ge m$ becomes $a_n z^{n-m}$. With $k = n - m \ge 0$ the term is $a_{k+m} z^k$. $\square$
 
-**Theorem (the geometric series, TAOCP eq. 1.2.9(5)).**
+**Theorem C1.1.2.9.5 (the geometric series, TAOCP eq. 1.2.9(5)).**
 
 $$\frac1{1-z} = 1 + z + z^2 + \cdots.$$
 
@@ -89,7 +89,7 @@ Node: TAT7S423VY · Lean: `TAOCP.S1_2_9.eq5`
 
 *Proof.* Let $G$ be the series of $1, 1, 1, \ldots$. Then $zG$ is the series of $0, 1, 1, \ldots$ by eq. (3), and $(1 - z)G$ has coefficients $1, 0, 0, \ldots$, so $(1 - z)G = 1$. The series $1 - z$ has constant term $1$, so it has the inverse $G$. $\square$
 
-**Theorem (the product of two series, TAOCP eq. 1.2.9(6)).** The product $G(z)H(z)$ of the generating functions of $\langle a_n \rangle$ and $\langle b_n \rangle$ is the generating function of $\langle c_n \rangle$ with
+**Theorem C1.1.2.9.6 (the product of two series, TAOCP eq. 1.2.9(6)).** The product $G(z)H(z)$ of the generating functions of $\langle a_n \rangle$ and $\langle b_n \rangle$ is the generating function of $\langle c_n \rangle$ with
 
 $$c_n = \sum_{k=0}^n a_k b_{n-k}.$$
 
@@ -101,7 +101,7 @@ Node: TAJBVBEXFN · Lean: `TAOCP.S1_2_9.eq6`
 
 *Proof.* Each product $a_i z^i \cdot b_j z^j$ has degree $i + j$. The coefficient of $z^n$ in the product is the sum of $a_i b_j$ over the pairs with $i + j = n$, and the pairs are $(k, n-k)$ for $0 \le k \le n$. $\square$
 
-**Theorem (partial sums, TAOCP eq. 1.2.9(7)).**
+**Theorem C1.1.2.9.7 (partial sums, TAOCP eq. 1.2.9(7)).**
 
 $$\frac1{1-z} G(z) = a_0 + (a_0 + a_1) z + (a_0 + a_1 + a_2) z^2 + \cdots.$$
 
@@ -113,7 +113,7 @@ Node: TAQ6GWNMKX · Lean: `TAOCP.S1_2_9.eq7`
 
 *Proof.* By eq. (5), $1/(1-z)$ has all coefficients $1$. Eq. (6) with $b_k = 1$ gives $c_n = \sum_{k=0}^n a_k$. $\square$
 
-**Theorem (a product of three series, TAOCP eq. 1.2.9(8)).** The product $F(z) G(z) H(z)$ of the series of $\langle a_n \rangle$, $\langle b_n \rangle$, $\langle c_n \rangle$ is the series of $\langle d_n \rangle$ with
+**Theorem C1.1.2.9.8 (a product of three series, TAOCP eq. 1.2.9(8)).** The product $F(z) G(z) H(z)$ of the series of $\langle a_n \rangle$, $\langle b_n \rangle$, $\langle c_n \rangle$ is the series of $\langle d_n \rangle$ with
 
 $$d_n = \sum_{\substack{i, j, k \ge 0 \\ i + j + k = n}} a_i b_j c_k.$$
 
@@ -125,7 +125,7 @@ Node: TA8DWZ3VPQ · Lean: `TAOCP.S1_2_9.eq8`
 
 *Proof.* By eq. (6), $F \cdot (GH)$ has the coefficient $\sum_{i + m = n} a_i e_m$ with $e_m = \sum_{j + k = m} b_j c_k$. Substitute $e_m$: the double sum is over all $(i, j, k)$ with $i + j + k = n$, each triple once. $\square$
 
-**Theorem (a product of many series, TAOCP eq. 1.2.9(9)).** Let $a_{j0}, a_{j1}, \ldots$ be sequences for $j = 0, 1, 2, \ldots$ such that the product makes sense, which is so when $a_{j0} = 1$ and $a_{jk} = 0$ for $0 < k < j$ (or for another condition that makes each coefficient a finite sum). Then
+**Theorem C1.1.2.9.9 (a product of many series, TAOCP eq. 1.2.9(9)).** Let $a_{j0}, a_{j1}, \ldots$ be sequences for $j = 0, 1, 2, \ldots$ such that the product makes sense, which is so when $a_{j0} = 1$ and $a_{jk} = 0$ for $0 < k < j$ (or for another condition that makes each coefficient a finite sum). Then
 
 $$\prod_{j \ge 0} \sum_{k \ge 0} a_{jk} z^k = \sum_{n \ge 0} z^n \sum_{\substack{k_0, k_1, \ldots \ge 0 \\ k_0 + k_1 + \cdots = n}} a_{0 k_0} a_{1 k_1} \cdots.$$
 
@@ -137,7 +137,7 @@ Node: TA54TKPC2N · Lean: `TAOCP.S1_2_9.eq9` (partial)
 
 *Proof.* For fixed $n$, only the factors with $j \le n$ can contribute to the coefficient of $z^n$ by a term other than $a_{j0} = 1$, so the infinite product has the same coefficient of $z^n$ as the finite product of the first $n + 1$ factors. For a finite product the formula is the extension of the proof of eq. (8) by induction on the number of factors. $\square$
 
-**Definition (the binomial convolution, TAOCP eq. 1.2.9(10)).** The binomial convolution of $\langle a_n \rangle$ and $\langle b_n \rangle$ is the sequence
+**Definition C1.1.2.9.10 (the binomial convolution, TAOCP eq. 1.2.9(10)).** The binomial convolution of $\langle a_n \rangle$ and $\langle b_n \rangle$ is the sequence
 
 $$c_n = \sum_k \binom nk a_k b_{n-k}.$$
 
@@ -149,7 +149,7 @@ Node: TA6JYSV9R7 · Lean: `TAOCP.S1_2_9.eq11` (partial)
 
 *Proof.* A definition has no proof. The sum has $n + 1$ terms for each $n$, and the index $k$ runs over $0 \le k \le n$, since the binomial coefficient is $0$ outside. $\square$
 
-**Theorem (the product of exponential generating functions, TAOCP eq. 1.2.9(11)).** If $c_n$ is given by eq. (10), then
+**Theorem C1.1.2.9.11 (the product of exponential generating functions, TAOCP eq. 1.2.9(11)).** If $c_n$ is given by eq. (10), then
 
 $$\Bigl( \sum_n \frac{a_n}{n!} z^n \Bigr) \Bigl( \sum_n \frac{b_n}{n!} z^n \Bigr) = \sum_n \frac{c_n}{n!} z^n.$$
 
@@ -161,7 +161,7 @@ Node: TARXNJTW3G · Lean: `TAOCP.S1_2_9.eq11`
 
 *Proof.* By eq. (6) the coefficient of $z^n$ in the product is $\sum_{k=0}^n \frac{a_k}{k!} \frac{b_{n-k}}{(n-k)!}$. Write $\frac{1}{k!(n-k)!} = \frac1{n!} \binom nk$. The sum is $\frac1{n!} \sum_k \binom nk a_k b_{n-k} = c_n / n!$. $\square$
 
-**Theorem (even and odd terms, TAOCP eq. 1.2.9(12)).**
+**Theorem C1.1.2.9.12 (even and odd terms, TAOCP eq. 1.2.9(12)).**
 
 $$\tfrac12 (G(z) + G(-z)) = a_0 + a_2 z^2 + a_4 z^4 + \cdots, \qquad \tfrac12 (G(z) - G(-z)) = a_1 z + a_3 z^3 + a_5 z^5 + \cdots.$$
 
@@ -173,7 +173,7 @@ Node: TA5Q2B1361 · Lean: `TAOCP.S1_2_9.eq12_even`, `TAOCP.S1_2_9.eq12_odd`
 
 *Proof.* $G(-z) = \sum (-1)^n a_n z^n$. In the sum $G(z) + G(-z)$ the coefficient is $a_n (1 + (-1)^n)$, which is $2a_n$ for even $n$ and $0$ for odd $n$. The difference has $a_n (1 - (-1)^n)$. $\square$
 
-**Theorem (terms in one residue class, TAOCP eq. 1.2.9(13)).** Let $m \ge 1$ and $\omega = e^{2\pi i / m}$. For $0 \le r < m$,
+**Theorem C1.1.2.9.13 (terms in one residue class, TAOCP eq. 1.2.9(13)).** Let $m \ge 1$ and $\omega = e^{2\pi i / m}$. For $0 \le r < m$,
 
 $$\sum_{\substack{n \ge 0 \\ n \bmod m = r}} a_n z^n = \frac1m \sum_{0 \le k < m} \omega^{-kr} G(\omega^k z).$$
 
@@ -185,7 +185,7 @@ Node: TA8FPN2QPA · Lean: `TAOCP.S1_2_9.eq13`
 
 *Proof.* The right side has the coefficient of $z^n$ equal to $a_n \cdot \frac1m \sum_{k=0}^{m-1} \omega^{k(n - r)}$, since $G(\omega^k z)$ has the term $a_n \omega^{kn} z^n$. If $m \mid n - r$, then $\omega^{n - r} = 1$ and the sum is $m$. Otherwise $q = \omega^{n-r} \ne 1$ and $q^m = 1$, so $\sum_{k=0}^{m-1} q^k = (q^m - 1)/(q - 1) = 0$. Hence the coefficient is $a_n$ if $n \equiv r \pmod m$ and $0$ otherwise. $\square$
 
-**Theorem (the derivative, TAOCP eq. 1.2.9(14)).**
+**Theorem C1.1.2.9.14 (the derivative, TAOCP eq. 1.2.9(14)).**
 
 $$G'(z) = a_1 + 2a_2 z + 3a_3 z^2 + \cdots = \sum_{k \ge 0} (k+1) a_{k+1} z^k.$$
 
@@ -197,7 +197,7 @@ Node: TA2DNG0JNM · Lean: `TAOCP.S1_2_9.eq14`, `TAOCP.S1_2_9.eq14_mul_X`
 
 *Proof.* The term $a_n z^n$ has the derivative $n a_n z^{n-1}$, and $n \ge 1$ since the constant term goes to $0$. The renaming $k = n - 1$ gives the form of the theorem. $\square$
 
-**Theorem (the integral, TAOCP eq. 1.2.9(15)).**
+**Theorem C1.1.2.9.15 (the integral, TAOCP eq. 1.2.9(15)).**
 
 $$\int_0^z G(t)\,dt = a_0 z + \tfrac12 a_1 z^2 + \tfrac13 a_2 z^3 + \cdots = \sum_{k \ge 1} \frac1k a_{k-1} z^k.$$
 
@@ -209,7 +209,7 @@ Node: TATED5YGAF · Lean: `TAOCP.S1_2_9.eq15`, `TAOCP.S1_2_9.integral`, `TAOCP.S
 
 *Proof.* The integral of $t^{n}$ from $0$ to $z$ is $z^{n+1}/(n+1)$. With $k = n + 1$ the term $a_{k-1} t^{k-1}$ becomes $a_{k-1} z^k / k$. $\square$
 
-**Theorem (the series of $1/(1-z)^2$, TAOCP eq. 1.2.9(16)).**
+**Theorem C1.1.2.9.16 (the series of $1/(1-z)^2$, TAOCP eq. 1.2.9(16)).**
 
 $$\frac1{(1-z)^2} = 1 + 2z + 3z^2 + \cdots = \sum_{k \ge 0} (k+1) z^k.$$
 
@@ -221,7 +221,7 @@ Node: TACR2S4P0N · Lean: `TAOCP.S1_2_9.eq16`, `TAOCP.S1_2_9.eq16_derivative`
 
 *Proof.* The derivative of $\sum z^k$ is $\sum (k+1) z^k$ by eq. (14). The derivative of $(1-z)^{-1}$ is $(1-z)^{-2}$, by the rule for the derivative of a product applied to $(1 - z) \cdot (1-z)^{-1} = 1$: it gives $-(1-z)^{-1} + (1-z)((1-z)^{-1})' = 0$, so $((1-z)^{-1})' = (1-z)^{-2}$. $\square$
 
-**Theorem (the logarithm of $1/(1-z)$, TAOCP eq. 1.2.9(17)).**
+**Theorem C1.1.2.9.17 (the logarithm of $1/(1-z)$, TAOCP eq. 1.2.9(17)).**
 
 $$\ln \frac1{1-z} = z + \tfrac12 z^2 + \tfrac13 z^3 + \cdots = \sum_{k \ge 1} \frac1k z^k.$$
 
@@ -233,7 +233,7 @@ Node: TAXVG6PSGJ · Lean: `TAOCP.S1_2_9.lnInvOneSub`, `TAOCP.S1_2_9.eq17`, `TAOC
 
 *Proof.* The derivative of $\ln \frac1{1-z}$ is $\frac{1}{1-z}$, since $\ln \frac1{1-z} = -\ln (1-z)$ and the derivative of $\ln (1-z)$ is $-1/(1-z)$. By eq. (15) the integral of $\sum z^n$ is $\sum z^{k}/k$. Both sides have the constant term $0$ and the same derivative, so they are equal. $\square$
 
-**Theorem (the harmonic numbers, TAOCP eq. 1.2.9(18)).**
+**Theorem C1.1.2.9.18 (the harmonic numbers, TAOCP eq. 1.2.9(18)).**
 
 $$\frac1{1-z} \ln \frac1{1-z} = z + \tfrac32 z^2 + \tfrac{11}6 z^3 + \cdots = \sum_{k \ge 0} H_k z^k.$$
 
@@ -245,7 +245,7 @@ Node: TANVNW1BVM · Lean: `TAOCP.S1_2_9.eq18`
 
 *Proof.* By eq. (7) the product with $1/(1-z)$ has the coefficient $\sum_{j=1}^k 1/j = H_k$ by eq. (17), with $H_0 = 0$. $\square$
 
-**Theorem (the binomial series, TAOCP eq. 1.2.9(19)).** For each number $r$,
+**Theorem C1.1.2.9.19 (the binomial series, TAOCP eq. 1.2.9(19)).** For each number $r$,
 
 $$(1 + z)^r = 1 + rz + \frac{r(r-1)}2 z^2 + \cdots = \sum_{k \ge 0} \binom rk z^k.$$
 
@@ -257,7 +257,7 @@ Node: TARVM5FZ9C · Lean: `TAOCP.S1_2_9.eq19`, `TAOCP.S1_2_9.eq19_real` (partial
 
 *Proof.* Let $B(z) = \sum \binom rk z^k$. By eq. (14) the series $(1 + z) B'(z)$ has the coefficient of $z^k$ equal to $(k+1) \binom r{k+1} + k \binom rk$. By the identity $(k+1) \binom r{k+1} = (r - k) \binom rk$, this is $r \binom rk$. So $(1+z) B' = r B$. For $|z| < 1$ the function $f(z) = (1 + z)^{-r} B(z)$ has derivative $-r (1+z)^{-r-1} B + (1+z)^{-r} B' = (1+z)^{-r-1} ((1+z) B' - r B) = 0$, so $f(z) = f(0) = 1$. $\square$
 
-**Theorem (a negative power of $1 - z$, TAOCP eq. 1.2.9(20)).** For each integer $n \ge 0$,
+**Theorem C1.1.2.9.20 (a negative power of $1 - z$, TAOCP eq. 1.2.9(20)).** For each integer $n \ge 0$,
 
 $$\frac1{(1-z)^{n+1}} = \sum_{k \ge 0} \binom{-n-1}k (-z)^k = \sum_{k \ge 0} \binom{n+k}n z^k.$$
 
@@ -269,7 +269,7 @@ Node: TAZ98BYBEG · Lean: `TAOCP.S1_2_9.eq20`
 
 *Proof.* Put $r = -n - 1$ and $z \to -z$ in eq. (19). The coefficient is $\binom{-n-1}k (-1)^k$. The rule of negation says $\binom{-n-1}k = (-1)^k \binom{n+k}k$, and $\binom{n+k}k = \binom{n+k}n$ by symmetry. $\square$
 
-**Theorem (the generalized binomial series, TAOCP eq. 1.2.9(21)).** Let $t$ be a number and $x$ the continuous function of $z$ with $x^{t+1} = x^t + z$ and $x = 1$ at $z = 0$. Then for each number $r$,
+**Theorem C1.1.2.9.21 (the generalized binomial series, TAOCP eq. 1.2.9(21)).** Let $t$ be a number and $x$ the continuous function of $z$ with $x^{t+1} = x^t + z$ and $x = 1$ at $z = 0$. Then for each number $r$,
 
 $$x^r = 1 + rz + \frac{r(r - 2t - 1)}2 z^2 + \cdots = \sum_{k \ge 0} \binom{r - kt}k \frac r{r - kt} z^k.$$
 
@@ -283,7 +283,7 @@ Node: TA4DCTDG01 · Lean: not yet stated
 
 *Proof of Lagrange's theorem.* Let $w(z)$ be the series with $w = z \varphi(w)$, $\varphi(0) \ne 0$, which exists and is unique by solving for the coefficients one at a time. For $z$ small, the map $z \mapsto w$ has $w(z) = z \varphi(0) + \cdots$ and is one to one near $0$. By eq. (32), $[z^k] H(w(z)) = \frac1{2\pi i} \oint H(w(z)) z^{-k-1} dz$. Change the variable to $w$, with $z = w/\varphi(w)$ and $dz = (1/\varphi - w \varphi'/\varphi^2) dw$. The integral becomes $\frac1{2\pi i} \oint H \varphi^k w^{-k-1} dw - \frac1{2\pi i} \oint H w^{-k} \varphi^{k-1} \varphi' dw$ over a small circle in $w$. In the second integral $\varphi^{k-1} \varphi' dw = \frac1k d(\varphi^k)$, and an integration by parts on a closed curve gives $-\frac1k \oint H w^{-k} d(\varphi^k) = \frac1k \oint \varphi^k (H' w^{-k} - k H w^{-k-1}) dw$. The term with $H w^{-k-1}$ cancels the first integral. What remains is $\frac1{2\pi i} \cdot \frac1k \oint H' \varphi^k w^{-k} dw = \frac1k [w^{k-1}] H' \varphi^k$. $\square$
 
-**Theorem (the exponential series, TAOCP eq. 1.2.9(22)).**
+**Theorem C1.1.2.9.22 (the exponential series, TAOCP eq. 1.2.9(22)).**
 
 $$e^z = 1 + z + \frac1{2!} z^2 + \cdots = \sum_{k \ge 0} \frac{z^k}{k!}.$$
 
@@ -295,7 +295,7 @@ Node: TARSKE6CZN · Lean: `TAOCP.S1_2_9.eq22`, `TAOCP.S1_2_9.eq22_real`
 
 *Proof.* The function $e^z$ is the solution of $y' = y$ with $y(0) = 1$. Let $y = \sum c_k z^k$. By eq. (14), $(k+1) c_{k+1} = c_k$ and $c_0 = 1$, so $c_k = 1/k!$ by induction on $k$. $\square$
 
-**Theorem (the powers of $e^z - 1$, TAOCP eq. 1.2.9(23)).** For each integer $n \ge 0$,
+**Theorem C1.1.2.9.23 (the powers of $e^z - 1$, TAOCP eq. 1.2.9(23)).** For each integer $n \ge 0$,
 
 $$(e^z - 1)^n = z^n + \frac1{n+1} \Bigl\{ {n+1 \atop n} \Bigr\} z^{n+1} + \cdots = n! \sum_k \Bigl\{ {k \atop n} \Bigr\} \frac{z^k}{k!}.$$
 
@@ -307,7 +307,7 @@ Node: TAZVKN94SN · Lean: `TAOCP.S1_2_9.eq23`, `TAOCP.S1_2_9.coeff_exp_sub_one_p
 
 *Proof.* Let $M_n(z) = \sum_k \{k, n\} z^k / k!$. The recurrence $\{k+1, n\} = n \{k, n\} + \{k, n-1\}$ and eq. (14) give $M_n' = \sum_k \{k+1, n\} z^k/k! = n M_n + M_{n-1}$. Take $N_n = (e^z - 1)^n / n!$. Its derivative is $e^z (e^z - 1)^{n-1} / (n-1)! = ((e^z - 1) + 1)(e^z-1)^{n-1}/(n-1)! = n N_n + N_{n-1}$. Both sequences have the same equation. For $n = 0$, $M_0 = 1 = N_0$ since $\{k, 0\} = 0$ for $k > 0$. Suppose $M_{n-1} = N_{n-1}$ for an $n \ge 1$. Then $M_n$ and $N_n$ solve $y' = n y + N_{n-1}$ with $y(0) = 0$. The difference $D$ has $D' = nD$ and $D(0) = 0$, so each coefficient of $D$ is $0$ by induction on the degree. So $M_n = N_n$, which is the claim. $\square$
 
-**Theorem (the series of $\ln (1 + z)$, TAOCP eq. 1.2.9(24)).**
+**Theorem C1.1.2.9.24 (the series of $\ln (1 + z)$, TAOCP eq. 1.2.9(24)).**
 
 $$\ln (1 + z) = z - \tfrac12 z^2 + \tfrac13 z^3 - \cdots = \sum_{k \ge 1} \frac{(-1)^{k+1}}k z^k.$$
 
@@ -319,7 +319,7 @@ Node: TA93N0K6KQ · Lean: `TAOCP.S1_2_9.eq24`, `TAOCP.S1_2_9.eq24_real`
 
 *Proof.* By eq. (17) with $-z$ in place of $z$: $\ln \frac1{1+z} = \sum (-z)^k / k$. Then $\ln (1 + z) = -\sum (-1)^k z^k/k = \sum (-1)^{k+1} z^k / k$. $\square$
 
-**Theorem (a logarithm times a power, TAOCP eq. 1.2.9(25)).** For each integer $m \ge 0$,
+**Theorem C1.1.2.9.25 (a logarithm times a power, TAOCP eq. 1.2.9(25)).** For each integer $m \ge 0$,
 
 $$\frac1{(1-z)^{m+1}} \ln \frac1{1-z} = \sum_{k \ge 1} (H_{m+k} - H_m) \binom{m+k}k z^k.$$
 
@@ -331,7 +331,7 @@ Node: TAXQBKD1NT · Lean: `TAOCP.S1_2_9.eq25`
 
 *Proof.* Differentiate eq. (20) with respect to a continuous exponent. Let $s$ be a variable: by eq. (19), $(1 - z)^{-s} = \sum_k \binom{s + k - 1}k z^k$, where $\binom{s+k-1}k = s(s+1) \cdots (s+k-1)/k!$ is a polynomial in $s$. The derivative of the left side with respect to $s$ is $-\ln(1-z) (1-z)^{-s} = (1-z)^{-s} \ln \frac1{1-z}$. The derivative of the right side is, by the product rule for $s(s+1)\cdots(s+k-1)$, $\sum_k \frac{s(s+1)\cdots(s+k-1)}{k!} \sum_{j=0}^{k-1} \frac1{s + j} z^k$. Put $s = m + 1$: the product is $\binom{m+k}k$, and $\sum_{j=0}^{k-1} \frac1{m+1+j} = H_{m+k} - H_m$. $\square$
 
-**Theorem (the powers of the logarithm, TAOCP eq. 1.2.9(26)).** For each integer $n \ge 0$,
+**Theorem C1.1.2.9.26 (the powers of the logarithm, TAOCP eq. 1.2.9(26)).** For each integer $n \ge 0$,
 
 $$\Bigl( \ln \frac1{1-z} \Bigr)^n = z^n + \frac1{n+1} \Bigl[ {n+1 \atop n} \Bigr] z^{n+1} + \cdots = n! \sum_k \Bigl[ {k \atop n} \Bigr] \frac{z^k}{k!}.$$
 
@@ -343,7 +343,7 @@ Node: TAGPCNSJ3Z · Lean: `TAOCP.S1_2_9.eq26`, `TAOCP.S1_2_9.coeff_lnInvOneSub_p
 
 *Proof.* Let $L_n(z) = \sum_k [k, n] z^k / k!$. The recurrence is $[k+1, n] = k [k, n] + [k, n-1]$. By eq. (14), $L_n' = \sum_k [k+1, n] z^k / k! = \sum_k k [k, n] z^k / k! + L_{n-1} = z L_n' + L_{n-1}$, so $(1 - z) L_n' = L_{n-1}$ and $L_n(0) = 0$ for $n \ge 1$. Let $\ell = \ln \frac1{1-z}$, so $\ell' = 1/(1-z)$. Then $(\ell^n / n!)' = \ell^{n-1}\ell'/(n-1)! = \frac{1}{1 - z} \cdot \ell^{n-1}/(n-1)!$. So $\ell^n/n!$ satisfies the same equation, with the same value $0$ at $z = 0$. A series $y$ with $(1-z) y' = g$ and $y(0)$ given is unique, since the coefficients are found one by one: $(k+1) y_{k+1} - k y_k = g_k$. By induction on $n$ from $L_0 = 1 = \ell^0$, $L_n = \ell^n / n!$. $\square$
 
-**Theorem (the rising power, TAOCP eq. 1.2.9(27)).** For each integer $n \ge 0$,
+**Theorem C1.1.2.9.27 (the rising power, TAOCP eq. 1.2.9(27)).** For each integer $n \ge 0$,
 
 $$z (z + 1) \cdots (z + n - 1) = \sum_k \Bigl[ {n \atop k} \Bigr] z^k.$$
 
@@ -355,7 +355,7 @@ Node: TAHV8R3EM0 · Lean: `TAOCP.S1_2_9.eq27`
 
 *Proof.* For $n = 0$ the product is $1 = [0, 0]$. Suppose that it holds for $n$. Multiply by $(z + n)$: the coefficient of $z^k$ in $(z + n) \sum_j [n, j] z^j$ is $[n, k-1] + n [n, k]$, which is $[n+1, k]$ by the recurrence of the first kind. $\square$
 
-**Theorem (a column of the Stirling numbers of the second kind, TAOCP eq. 1.2.9(28)).** For each integer $n \ge 0$,
+**Theorem C1.1.2.9.28 (a column of the Stirling numbers of the second kind, TAOCP eq. 1.2.9(28)).** For each integer $n \ge 0$,
 
 $$\frac{z^n}{(1 - z)(1 - 2z) \cdots (1 - nz)} = \sum_k \Bigl\{ {k \atop n} \Bigr\} z^k.$$
 
@@ -367,7 +367,7 @@ Node: TAYPTWYHRJ · Lean: `TAOCP.S1_2_9.eq28`
 
 *Proof.* Let $Q_n$ be the left side, so $Q_0 = 1$ and $(1 - nz) Q_n = z Q_{n-1}$. In the coefficient of $z^k$ this reads $q_{n,k} - n q_{n,k-1} = q_{n-1,k-1}$, that is $q_{n,k} = n q_{n,k-1} + q_{n-1,k-1}$. This is the recurrence $\{k, n\} = n \{k-1, n\} + \{k-1, n-1\}$ of the second kind. The initial values agree: $q_{0,k} = [k = 0] = \{k, 0\}$ and $q_{n,0} = 0 = \{0, n\}$ for $n \ge 1$. By induction on $k$ and $n$, $q_{n,k} = \{k, n\}$. $\square$
 
-**Theorem (the Bernoulli numbers, TAOCP eq. 1.2.9(29)).** The Bernoulli numbers $B_k$ are defined by the series below, and they satisfy $B_0 = 1$ and $\sum_{k=0}^{m} \binom{m+1}k B_k = 0$ for $m \ge 1$:
+**Theorem C1.1.2.9.29 (the Bernoulli numbers, TAOCP eq. 1.2.9(29)).** The Bernoulli numbers $B_k$ are defined by the series below, and they satisfy $B_0 = 1$ and $\sum_{k=0}^{m} \binom{m+1}k B_k = 0$ for $m \ge 1$:
 
 $$\frac z{e^z - 1} = 1 - \tfrac12 z + \tfrac1{12} z^2 + \cdots = \sum_{k \ge 0} \frac{B_k z^k}{k!}.$$
 
@@ -379,7 +379,7 @@ Node: TA03QCETCT · Lean: `TAOCP.S1_2_9.eq29` (partial)
 
 *Proof.* By definition $\frac z{e^z-1} \cdot \frac{e^z - 1}z = 1$. The series $\frac{e^z-1}z = \sum_{j \ge 0} z^j/(j+1)!$. The coefficient of $z^m$ in the product is $\sum_{k=0}^m \frac{B_k}{k!} \frac1{(m-k+1)!}$, which is $1$ for $m = 0$ and $0$ for $m \ge 1$. Multiply by $(m+1)!$: $\sum_{k=0}^m \binom{m+1}k B_k = 0$ for $m \ge 1$, since $\frac{(m+1)!}{k!(m+1-k)!} = \binom{m+1}k$. $\square$
 
-**Theorem (the series with $x = e^{zx^t}$, TAOCP eq. 1.2.9(30)).** Let $t$ be a number and $x$ the continuous function of $z$ with $x = e^{z x^t}$ and $x = 1$ at $z = 0$. Then for each number $r$,
+**Theorem C1.1.2.9.30 (the series with $x = e^{zx^t}$, TAOCP eq. 1.2.9(30)).** Let $t$ be a number and $x$ the continuous function of $z$ with $x = e^{z x^t}$ and $x = 1$ at $z = 0$. Then for each number $r$,
 
 $$x^r = 1 + rz + \frac{r(r + 2t)}2 z^2 + \cdots = \sum_{k \ge 0} \frac{r (r + kt)^{k-1}}{k!} z^k.$$
 
@@ -391,7 +391,7 @@ Node: TAHZ4TRZBF · Lean: not yet stated
 
 *Proof.* Let $u = \ln x$. Then $u = z x^t = z e^{tu}$, so $u = z \varphi(u)$ with $\varphi(u) = e^{tu}$. By Lagrange's theorem (in the proof of eq. (21)), with $H(u) = e^{ru}$: $[z^k] x^r = \frac1k [u^{k-1}] r e^{ru} e^{tku} = \frac rk \cdot \frac{(r + tk)^{k-1}}{(k-1)!} = \frac{r (r+kt)^{k-1}}{k!}$. $\square$
 
-**Definition (the coefficient of $z^n$, TAOCP eq. 1.2.9(31)).** For a series $G$, $[z^n] G(z)$ is the coefficient of $z^n$ in $G(z)$.
+**Definition C1.1.2.9.31 (the coefficient of $z^n$, TAOCP eq. 1.2.9(31)).** For a series $G$, $[z^n] G(z)$ is the coefficient of $z^n$ in $G(z)$.
 
 Node: TAPN7720F9 · Lean: not yet stated
 
@@ -401,7 +401,7 @@ Node: TAPN7720F9 · Lean: not yet stated
 
 *Proof.* A definition has no proof. The notation is well defined since the coefficients of a series are unique. $\square$
 
-**Theorem (Cauchy's formula for a coefficient, TAOCP eq. 1.2.9(32)).** If the series $G(z) = \sum a_n z^n$ converges at $z = z_0$ and $0 < r < |z_0|$, then
+**Theorem C1.1.2.9.32 (Cauchy's formula for a coefficient, TAOCP eq. 1.2.9(32)).** If the series $G(z) = \sum a_n z^n$ converges at $z = z_0$ and $0 < r < |z_0|$, then
 
 $$[z^n] G(z) = \frac1{2\pi i} \oint_{|z| = r} \frac{G(z)\,dz}{z^{n+1}}.$$
 
@@ -413,7 +413,7 @@ Node: TA5HXMXEAY · Lean: not yet stated
 
 *Proof.* For $|z| = r < |z_0|$ the series converges uniformly, so the integral of the sum is the sum of the integrals. The integral of $z^m$ over the circle is $0$ for each integer $m \ne -1$, since $z^m$ has the antiderivative $z^{m+1}/(m+1)$. For $m = -1$ the parametrization $z = r e^{i\theta}$ gives $\int_{-\pi}^{\pi} (r e^{i\theta})^{-1} d(r e^{i\theta}) = i \int_{-\pi}^{\pi} d\theta = 2\pi i$. Hence $\oint G(z) z^{-n-1} dz = \sum_k a_k \oint z^{k - n - 1} dz = 2\pi i \, a_n$. $\square$
 
-**Definition (the complete symmetric functions, TAOCP eq. 1.2.9(33)).** For numbers $x_1, \ldots, x_n$ and an integer $m \ge 0$, the sum of all products of $m$ of them, with repeats allowed, is
+**Definition C1.1.2.9.33 (the complete symmetric functions, TAOCP eq. 1.2.9(33)).** For numbers $x_1, \ldots, x_n$ and an integer $m \ge 0$, the sum of all products of $m$ of them, with repeats allowed, is
 
 $$h_m = \sum_{1 \le j_1 \le \cdots \le j_m \le n} x_{j_1} \cdots x_{j_m}.$$
 
@@ -425,7 +425,7 @@ Node: TAN3JGMDYC · Lean: `TAOCP.S1_2_9.eq33`
 
 *Proof.* A definition has no proof. The number of terms of $h_m$ is $\binom{n + m - 1}m$, the number of multisets of size $m$ chosen from $n$ objects; for $n = 3$ and $m = 2$ it is $6$. $\square$
 
-**Definition (the power sums, TAOCP eq. 1.2.9(34)).** For an integer $j \ge 1$,
+**Definition C1.1.2.9.34 (the power sums, TAOCP eq. 1.2.9(34)).** For an integer $j \ge 1$,
 
 $$S_j = \sum_{k=1}^n x_k^j.$$
 
@@ -437,7 +437,7 @@ Node: TAT8F54AWF · Lean: `TAOCP.S1_2_9.powSum`
 
 *Proof.* A definition has no proof. The two formulas above are proved as a special case of eq. (38). $\square$
 
-**Definition (the generating function of the complete symmetric functions, TAOCP eq. 1.2.9(35)).**
+**Definition C1.1.2.9.35 (the generating function of the complete symmetric functions, TAOCP eq. 1.2.9(35)).**
 
 $$G(z) = 1 + h_1 z + h_2 z^2 + \cdots = \sum_{k \ge 0} h_k z^k.$$
 
@@ -449,7 +449,7 @@ Node: TAZJA16JA6 · Lean: `TAOCP.S1_2_9.hSeries`, `TAOCP.S1_2_9.hh` (partial)
 
 *Proof.* A definition has no proof. $\square$
 
-**Theorem (the product form, TAOCP eq. 1.2.9(36)).**
+**Theorem C1.1.2.9.36 (the product form, TAOCP eq. 1.2.9(36)).**
 
 $$G(z) = \frac1{(1 - x_1 z)(1 - x_2 z) \cdots (1 - x_n z)}.$$
 
@@ -461,7 +461,7 @@ Node: TAZRSZ59NG · Lean: `TAOCP.S1_2_9.eq36`
 
 *Proof.* By eq. (5) with $z \to x_k z$, $1/(1 - x_k z) = \sum_{e \ge 0} x_k^e z^e$. By eq. (9) for a finite product, the coefficient of $z^m$ in the product of the $n$ series is the sum of $x_1^{e_1} \cdots x_n^{e_n}$ over all $e_1 + \cdots + e_n = m$. These are the monomials of degree $m$, one each. A product $x_{j_1} \cdots x_{j_m}$ with $j_1 \le \cdots \le j_m$ is a monomial with the exponents $e_i = $ the number of $j$'s equal to $i$. So the sum is $h_m$. $\square$
 
-**Theorem (the logarithm, TAOCP eq. 1.2.9(37)).**
+**Theorem C1.1.2.9.37 (the logarithm, TAOCP eq. 1.2.9(37)).**
 
 $$\ln G(z) = \ln \frac1{1 - x_1 z} + \cdots + \ln \frac1{1 - x_n z} = \sum_{k \ge 1} \frac{S_k z^k}k.$$
 
@@ -473,7 +473,7 @@ Node: TAWHSX3VCR · Lean: `TAOCP.S1_2_9.derivative_hSeries` (partial)
 
 *Proof.* The logarithm of a product of series with constant term $1$ is the sum of the logarithms, since both sides have the constant term $0$ and the derivative of the logarithm of $G$ is $G'/G$, which is additive over products by the rule for the derivative of a product. Then eq. (17) gives $\ln \frac1{1 - x_j z} = \sum_k x_j^k z^k / k$, and the sum over $j$ is $\sum_k S_k z^k / k$. $\square$
 
-**Theorem (the symmetric functions by power sums, TAOCP eq. 1.2.9(38)).** For each integer $m \ge 0$,
+**Theorem C1.1.2.9.38 (the symmetric functions by power sums, TAOCP eq. 1.2.9(38)).** For each integer $m \ge 0$,
 
 $$h_m = \sum_{\substack{k_1, \ldots, k_m \ge 0 \\ k_1 + 2k_2 + \cdots + m k_m = m}} \frac{S_1^{k_1}}{1^{k_1} k_1!} \frac{S_2^{k_2}}{2^{k_2} k_2!} \cdots \frac{S_m^{k_m}}{m^{k_m} k_m!}.$$
 
@@ -485,7 +485,7 @@ Node: TAYSX7K3S7 · Lean: not yet stated
 
 *Proof.* By eq. (37), $G(z) = e^{\ln G(z)} = \exp \bigl( \sum_{k \ge 1} S_k z^k / k \bigr)$. The exponential of a sum is the product of the exponentials, so $G = \prod_{k \ge 1} e^{S_k z^k/k}$. By eq. (22), the factor with index $j$ is $e^{S_j z^j / j} = \sum_{k_j \ge 0} \frac{S_j^{k_j} z^{j k_j}}{j^{k_j} k_j!}$. By eq. (9), the coefficient of $z^m$ in the product is the sum, over all sequences $k_1, k_2, \ldots$ with $k_1 + 2k_2 + 3k_3 + \cdots = m$, of the product of the coefficients. Such a sequence has $k_j = 0$ for $j > m$. This is the formula. $\square$
 
-**Theorem (the recursion for the symmetric functions, TAOCP eq. 1.2.9(39)).** For each integer $n \ge 1$, where $n$ is now an index and the count of the numbers $x_k$ is arbitrary,
+**Theorem C1.1.2.9.39 (the recursion for the symmetric functions, TAOCP eq. 1.2.9(39)).** For each integer $n \ge 1$, where $n$ is now an index and the count of the numbers $x_k$ is arbitrary,
 
 $$h_n = \frac1n (S_1 h_{n-1} + S_2 h_{n-2} + \cdots + S_n h_0).$$
 

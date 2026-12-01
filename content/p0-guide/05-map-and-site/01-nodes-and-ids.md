@@ -47,9 +47,9 @@ The **reference** is a readable name, built from the number of the item in the b
 
 The spec writes the same references in a shorter form, such as `1.2.6-eq21` and `1.1-algE` (spec 08.3). The map uses the forms of the table above. The handbook follows the map: on a Node line, `thb check` reports a short form such as `1.1-algE` as a fault and names the form of the map.
 
-**Example.** A reader of Section 1.2.6 sees a reference to equation (21). On the site, the search for `1.2.6-(21)` finds the node. Its page shows the tag, the Lean name `TAOCP.S1_2_6.eq21` and the status. The three names belong together: the book number, the reference and the Lean name.
+**Example P0.5.1.** A reader of Section 1.2.6 sees a reference to equation (21). On the site, the search for `1.2.6-(21)` finds the node. Its page shows the tag, the Lean name `TAOCP.S1_2_6.eq21` and the status. The three names belong together: the book number, the reference and the Lean name.
 
-**Example.** Suppose that a later printing adds a new exercise before exercise 10, so that the old exercise 10 becomes exercise 11. The reference of the node changes to `1.2.6-11`, and the field that records the printing changes. The tag stays the same. So a link that uses the tag still goes to the right node.
+**Example P0.5.2.** Suppose that a later printing adds a new exercise before exercise 10, so that the old exercise 10 becomes exercise 11. The reference of the node changes to `1.2.6-11`, and the field that records the printing changes. The tag stays the same. So a link that uses the tag still goes to the right node.
 
 ### What a node file holds
 
@@ -84,6 +84,6 @@ lean:
 
 The `exkind` is the kind of exercise of Section 2.5. The `summary` describes the exercise in at most two sentences, in the project's own words. It never quotes the book. The `uses` field lists the tags of the nodes that its proof uses (Section 5.3). The `lean` field gives the Lean names of Section 4.3. A K1 exercise has no `answer`. The status is not in the file: a program computes it, and nobody writes it by hand.
 
-**Example.** A node of kind `informal` has no `lean` field and no `exkind`. Its file gives a reason why no faithful statement exists, and two people accept the reason. An exercise that asks for an opinion, such as "which algorithm of this chapter do you like best", is `informal`.
+**Example P0.5.3.** A node of kind `informal` has no `lean` field and no `exkind`. Its file gives a reason why no faithful statement exists, and two people accept the reason. An exercise that asks for an opinion, such as "which algorithm of this chapter do you like best", is `informal`.
 
-**Example.** A node of kind `open` has a Lean statement and no proof. The statement is a `def` of type `Prop`, never a theorem and never an axiom. If the literature solves the problem later, the node changes kind and cites the solution.
+**Example P0.5.4.** A node of kind `open` has a Lean statement and no proof. The statement is a `def` of type `Prop`, never a theorem and never an axiom. If the literature solves the problem later, the node changes kind and cites the solution.

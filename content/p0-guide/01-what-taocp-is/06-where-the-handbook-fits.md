@@ -23,9 +23,9 @@ The handbook is a companion to TAOCP. It is not a replacement. You need the book
 | C | C1 to C9 | one volume per chapter group | the reading of each section |
 | X | X1 to X5 | about 5,300 | the solutions of the exercises |
 
-**Example.** A student meets eq. 1.2.6(21), Vandermonde's convolution, in Volume 1. P2 Ch. 7 teaches the identity with a full proof and its variants. The chapter of C1 on Section 1.2.6 explains how the book uses it and gives the item a number of C1. The exercises of Section 1.2.6 that use it are solved in X1.
+**Example P0.1.26.** A student meets eq. 1.2.6(21), Vandermonde's convolution, in Volume 1. P2 Ch. 7 teaches the identity with a full proof and its variants. The chapter of C1 on Section 1.2.6 explains how the book uses it and gives the item a number of C1. The exercises of Section 1.2.6 that use it are solved in X1.
 
-**Example.** A reader of Section 5.2.2 (quicksort) needs the harmonic numbers, a recurrence and an asymptotic step. P2 has the harmonic numbers, P3 has the recurrences and P5 has the asymptotics. The companion volume for Chapter 5 cites each of them by number and does not prove them again.
+**Example P0.1.27.** A reader of Section 5.2.2 (quicksort) needs the harmonic numbers, a recurrence and an asymptotic step. P2 has the harmonic numbers, P3 has the recurrences and P5 has the asymptotics. The companion volume for Chapter 5 cites each of them by number and does not prove them again.
 
 ### The rule of own words
 
@@ -33,7 +33,7 @@ The handbook never copies the text of the book. It refers to each item by number
 
 So the handbook is useful only with the book. This is on purpose. The book is the source. The handbook is the teacher who sits next to you.
 
-**Example.** C1 discusses Algorithm 1.1E. It does not print Knuth's steps. It gives the algorithm in its own pseudocode, runs it on an input of its own, such as $m = 255$ and $n = 105$, and shows the state after each step. You read the steps of the book and compare.
+**Example P0.1.28.** C1 discusses Algorithm 1.1E. It does not print Knuth's steps. It gives the algorithm in its own pseudocode, runs it on an input of its own, such as $m = 255$ and $n = 105$, and shows the state after each step. You read the steps of the book and compare.
 
 ### Things to try
 

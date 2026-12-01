@@ -25,9 +25,9 @@ Each possible error of the book goes through these states. The ledger of the pro
 
 A candidate is not an error yet. Most candidates come from a mistake in a Lean statement, not in the book. That is why a candidate needs a Lean proof and two readers before it is confirmed.
 
-**Example.** Check F3 finds that the `answer` of a node differs from the answer in the book. The node gets the flag `erratum-candidate`. A person first compares the statement with the book again. Suppose that the statement had used `Finset.range n` where the book sums from 1 to $n$. Then the error is in the statement. The statement is fixed, and the candidate is closed. The book was right.
+**Example P0.6.8.** Check F3 finds that the `answer` of a node differs from the answer in the book. The node gets the flag `erratum-candidate`. A person first compares the statement with the book again. Suppose that the statement had used `Finset.range n` where the book sums from 1 to $n$. Then the error is in the statement. The statement is fixed, and the candidate is closed. The book was right.
 
-**Example.** Suppose instead that the statement is right, and that Lean proves that the printed formula gives 13 for $n = 4$, while the true count is 14. Then a check of Knuth's errata files comes next. If the fix is already there, the state is "known". If not, and two people have read the case, the state is "confirmed". These numbers are invented, as an illustration.
+**Example P0.6.9.** Suppose instead that the statement is right, and that Lean proves that the printed formula gives 13 for $n = 4$, while the true count is 14. Then a check of Knuth's errata files comes next. If the fix is already there, the state is "known". If not, and two people have read the case, the state is "confirmed". These numbers are invented, as an illustration.
 
 ### The rule of disclosure
 
@@ -40,9 +40,9 @@ The table on the site and in the handbook follows a rule of disclosure. An errat
 
 Until then, the node shows only that a candidate is being checked, with no details. The table shows the count of items in each state, but not the items.
 
-**Example.** Suppose that a batch is sent on 2027-03-01 (an invented date). Its errata can be listed in full from 2027-05-30, which is 90 days later. If Knuth posts one of them on 2027-04-15, that one can be listed from 2027-04-15.
+**Example P0.6.10.** Suppose that a batch is sent on 2027-03-01 (an invented date). Its errata can be listed in full from 2027-05-30, which is 90 days later. If Knuth posts one of them on 2027-04-15, that one can be listed from 2027-04-15.
 
-**Example.** A listed erratum uses neutral words: what is printed, what Lean proves, and the smallest case. For instance: "the printed answer gives 13 for $n = 4$; the brute-force count is 14; the Lean proof of the corrected formula is linked here." It never comments on the author.
+**Example P0.6.11.** A listed erratum uses neutral words: what is printed, what Lean proves, and the smallest case. For instance: "the printed answer gives 13 for $n = 4$; the brute-force count is 14; the Lean proof of the corrected formula is linked here." It never comments on the author.
 
 ### Two more rules
 

@@ -33,7 +33,7 @@ Only two kinds of instruction cannot be run as they are. A jump would take the p
 
 ### Definitions, results and proofs
 
-**Definition (trace routine, TAOCP Section 1.4.3.2).** Let $P$ be a program of a machine and let $s_0, s_1, \ldots$ be the states of the machine when it runs $P$ alone, with $\ell_k$ the location of the instruction that runs at the state $s_k$. A trace routine is a program that, when it is given the starting location of $P$, runs $P$ so that $P$ goes through the same states, and that writes down, for each $k$, the location $\ell_k$ and the instruction at $\ell_k$, and some of the state, before the instruction runs.
+**Definition C1.1.4.3.2.1 (trace routine, TAOCP Section 1.4.3.2).** Let $P$ be a program of a machine and let $s_0, s_1, \ldots$ be the states of the machine when it runs $P$ alone, with $\ell_k$ the location of the instruction that runs at the state $s_k$. A trace routine is a program that, when it is given the starting location of $P$, runs $P$ so that $P$ goes through the same states, and that writes down, for each $k$, the location $\ell_k$ and the instruction at $\ell_k$, and some of the state, before the instruction runs.
 
 Node: 1.4.3.2-def-trace · Lean: not yet stated
 
@@ -43,7 +43,7 @@ Node: 1.4.3.2-def-trace · Lean: not yet stated
 
 *Proof that the example agrees with the definition.* The program alone does ENT1 2 at $100$, which gives rI1 $= 2$, then DEC1 1 at $101$, which gives rI1 $= 1$. The trace routine runs these two instructions in the same order with the registers of the program. So the sequence of states is the same, and the list of pairs has one entry for each instruction that ran. $\square$
 
-**Theorem (transparency of the trace routine, TAOCP Section 1.4.3.2).** Let a program $P$ not store in any cell of the trace routine, let it not use the instructions JBUS, JRED or IOC with the device of the log, and let it not read the cell of the jump register of the routine. Then the routine below runs $P$ so that, before each instruction of $P$, the register A, the registers I1 to I6 and X, the comparison indicator and the overflow toggle of the machine have the values that they have when $P$ runs alone, and the simulated jump register has the value of the real jump register of $P$ alone.
+**Theorem C1.1.4.3.2.2 (transparency of the trace routine, TAOCP Section 1.4.3.2).** Let a program $P$ not store in any cell of the trace routine, let it not use the instructions JBUS, JRED or IOC with the device of the log, and let it not read the cell of the jump register of the routine. Then the routine below runs $P$ so that, before each instruction of $P$, the register A, the registers I1 to I6 and X, the comparison indicator and the overflow toggle of the machine have the values that they have when $P$ runs alone, and the simulated jump register has the value of the real jump register of $P$ alone.
 
 Node: 1.4.3.2-thm-transparent · Lean: not yet stated
 
@@ -55,7 +55,7 @@ Node: 1.4.3.2-thm-transparent · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Program (a trace routine in MIX, TAOCP Section 1.4.3.2).** The routine has the entry TRACE. A program calls it by JMP TRACE, and the routine starts to trace the instruction after the call. It writes, for each instruction, two words in a log: the location in the field $(1{:}2)$ of the first word, and the instruction in the second. It stops when the traced program jumps to the location LEAVE, and then the traced program continues with the instruction after that jump, outside the trace.
+**Program C1.1.4.3.2.3 (a trace routine in MIX, TAOCP Section 1.4.3.2).** The routine has the entry TRACE. A program calls it by JMP TRACE, and the routine starts to trace the instruction after the call. It writes, for each instruction, two words in a log: the location in the field $(1{:}2)$ of the first word, and the instruction in the second. It stops when the traced program jumps to the location LEAVE, and then the traced program continues with the instruction after that jump, outside the trace.
 
 Node: 1.4.3.2-prog-trace · Lean: not yet stated
 

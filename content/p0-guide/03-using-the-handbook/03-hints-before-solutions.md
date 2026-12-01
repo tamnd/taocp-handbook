@@ -20,9 +20,9 @@ An exercise has one to three hints. They are graded:
 
 On the site, the hints are folded. You open them one at a time. The solution opens only after one more click. In the PDF and EPUB volumes, the hints are printed before the solution, and the solution starts on a new line with its own heading, so that you can cover it with a sheet of paper.
 
-**Example.** Here is a set of hints for an imagined exercise: find a closed form of $\sum_{k=0}^{n} k 2^k$. Hint 1: Section 1.2.3 has a method for sums of this shape. Hint 2: use the perturbation method: write the sum $S_{n+1}$ in two ways. Hint 3: after you split off the last term and shift the index, you get $S_n + (n+1)2^{n+1} = 2S_n + 2^{n+2} - 2$. The answer is $(n-1)2^{n+1} + 2$.
+**Example P0.3.10.** Here is a set of hints for an imagined exercise: find a closed form of $\sum_{k=0}^{n} k 2^k$. Hint 1: Section 1.2.3 has a method for sums of this shape. Hint 2: use the perturbation method: write the sum $S_{n+1}$ in two ways. Hint 3: after you split off the last term and shift the index, you get $S_n + (n+1)2^{n+1} = 2S_n + 2^{n+2} - 2$. The answer is $(n-1)2^{n+1} + 2$.
 
-**Example.** Check the answer of the example for small $n$. For $n = 0$ the sum is 0, and $(0 - 1) \cdot 2 + 2 = 0$. For $n = 3$ the sum is $2 + 8 + 24 = 34$, and $2 \cdot 16 + 2 = 34$. This is the kind of test that the Check part of every solution gives.
+**Example P0.3.11.** Check the answer of the example for small $n$. For $n = 0$ the sum is 0, and $(0 - 1) \cdot 2 + 2 = 0$. For $n = 3$ the sum is $2 + 8 + 24 = 34$, and $2 \cdot 16 + 2 = 34$. This is the kind of test that the Check part of every solution gives.
 
 ### How to use them
 
@@ -42,6 +42,6 @@ A hint is not a failure. A reader who needs the first hint and then finishes alo
 - **The Lean part** gives the Lean statement and its status (Chapter 4).
 - **The remarks** give generalizations, links to other exercises, the entry of the OEIS when there is one, and errata notes.
 
-**Example.** The solution of an exercise rated 12 can be three lines. The solution of an exercise rated M35 can be three pages, with a plan in five steps at the top. Both are "as long as the student needs and no longer" in the sense of the style rules (spec 11.7).
+**Example P0.3.12.** The solution of an exercise rated 12 can be three lines. The solution of an exercise rated M35 can be three pages, with a plan in five steps at the top. Both are "as long as the student needs and no longer" in the sense of the style rules (spec 11.7).
 
-**Example.** An exercise of kind K9 has no solution part. It has the task, the state of the problem with a date, what is known, and the Lean statement of the open problem. Its status is open.
+**Example P0.3.13.** An exercise of kind K9 has no solution part. It has the task, the state of the problem with a date, what is known, and the Lean statement of the open problem. Its status is open.

@@ -23,9 +23,9 @@ At release v0.0.1, the map has 5,668 nodes, and all of them are `unstated`. So e
 
 Each cell of the form $a / b / c$ gives three counts: $a$ nodes in all, $b$ of them at least `faithful`, and $c$ of them `proved`. The real table has more columns: one for each kind K1 to K9, and separate counts for `proved-native`, `proved-mod` and `refuted`.
 
-**Example.** Read the cell "200 / 90 / 40" of the column K1. Chapter 1 has 200 exercises of kind K1. For 90 of them, the statement has passed the fidelity battery. For 40, the proof is complete. So 110 statements still need their checks, and 50 checked statements still need a proof.
+**Example P0.5.22.** Read the cell "200 / 90 / 40" of the column K1. Chapter 1 has 200 exercises of kind K1. For 90 of them, the statement has passed the fidelity battery. For 40, the proof is complete. So 110 statements still need their checks, and 50 checked statements still need a proof.
 
-**Example.** The column G1 sums up the first level of the project for the chapter (spec 12.2): how far its nodes have come from `unclassified` to `faithful`. In the invented row it is given as one share, 95%. The column "Informal" counts the nodes that have no formal content. A high count there is not a goal: an exercise is informal only when no faithful statement exists (Section 2.5).
+**Example P0.5.23.** The column G1 sums up the first level of the project for the chapter (spec 12.2): how far its nodes have come from `unclassified` to `faithful`. In the invented row it is given as one share, 95%. The column "Informal" counts the nodes that have no formal content. A high count there is not a goal: an exercise is informal only when no faithful statement exists (Section 2.5).
 
 ### How to read the counts
 
@@ -33,7 +33,7 @@ Each cell of the form $a / b / c$ gives three counts: $a$ nodes in all, $b$ of t
 2. **Look at the date.** Each table gives the edition of the map that it was built from. A table from an older release can be months behind the site.
 3. **Compare with the site.** The page `/levels/` on the site shows the same counts from the same records. If the table of a release and the site differ, the site is newer.
 
-**Example.** Volumes 1 to 4B have 5,359 exercises (Chapter 2). Suppose that a table shows 4,000 of them at least `faithful`, 3,000 `proved`, 200 `proved-native` and 100 `proved-mod` (invented numbers). The correct summary is "3,000 proved, 200 proved with compiled evaluation, 100 proved under named hypotheses, out of 5,359". The summary "3,300 proved" is wrong.
+**Example P0.5.24.** Volumes 1 to 4B have 5,359 exercises (Chapter 2). Suppose that a table shows 4,000 of them at least `faithful`, 3,000 `proved`, 200 `proved-native` and 100 `proved-mod` (invented numbers). The correct summary is "3,000 proved, 200 proved with compiled evaluation, 100 proved under named hypotheses, out of 5,359". The summary "3,300 proved" is wrong.
 
 ### Things to try
 

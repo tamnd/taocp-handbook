@@ -24,12 +24,12 @@ A black box is a debt. A reader must trust it, and the Lean proofs that use it a
 
 The handbook never uses a black box to skip a proof that it can give. A result that the prerequisite volumes prove is not a black box, even if its proof is long.
 
-**Example.** Stirling's formula, $n! \sim \sqrt{2\pi n}\,(n/e)^n$, is used all over TAOCP. It is not a black box. P5 proves it, and Mathlib has it: the theorem `Stirling.tendsto_stirlingSeq_sqrt_pi` says that $n!/(\sqrt{2n}\,(n/e)^n)$ tends to $\sqrt{\pi}$.
+**Example P0.6.1.** Stirling's formula, $n! \sim \sqrt{2\pi n}\,(n/e)^n$, is used all over TAOCP. It is not a black box. P5 proves it, and Mathlib has it: the theorem `Stirling.tendsto_stirlingSeq_sqrt_pi` says that $n!/(\sqrt{2n}\,(n/e)^n)$ tends to $\sqrt{\pi}$.
 
-**Example.** The Euler-Maclaurin formula with an explicit remainder gives, among much else, $H_n = \ln n + \gamma + \frac{1}{2n} - \frac{1}{12n^2} + \epsilon_n$ with $0 < \epsilon_n < \frac{1}{120n^4}$. For $n = 10$, the four main terms give 2.9289674, while $H_{10} = 2.9289683$. The difference is $8.29 \times 10^{-7}$, just below $\frac{1}{120 \cdot 10^4} = 8.33 \times 10^{-7}$. P5 proves the formula in the handbook. But Mathlib has no Euler-Maclaurin formula at the time of writing. So the Lean side may need it as a named hypothesis until somebody proves it in Lean. Then it is a black box for Lean, not for the reader.
+**Example P0.6.2.** The Euler-Maclaurin formula with an explicit remainder gives, among much else, $H_n = \ln n + \gamma + \frac{1}{2n} - \frac{1}{12n^2} + \epsilon_n$ with $0 < \epsilon_n < \frac{1}{120n^4}$. For $n = 10$, the four main terms give 2.9289674, while $H_{10} = 2.9289683$. The difference is $8.29 \times 10^{-7}$, just below $\frac{1}{120 \cdot 10^4} = 8.33 \times 10^{-7}$. P5 proves the formula in the handbook. But Mathlib has no Euler-Maclaurin formula at the time of writing. So the Lean side may need it as a named hypothesis until somebody proves it in Lean. Then it is a black box for Lean, not for the reader.
 
 ### Black boxes and trust
 
 A black box does not make a result false. It makes it conditional. The page of each `proved-mod` node prints the hypotheses under the result with their sources (spec 14.3). A reader who accepts the published proof of the hypothesis can accept the result. A reader who does not can see exactly what is missing.
 
-**Example.** Suppose that a theorem about the average depth of a trie uses a black box from the analysis of Mellin transforms. The page of the theorem says: "proved under one named hypothesis", then the hypothesis in words, its source, and a link to its row in the table. The page never says just "proved".
+**Example P0.6.3.** Suppose that a theorem about the average depth of a trie uses a black box from the analysis of Mellin transforms. The page of the theorem says: "proved under one named hypothesis", then the hypothesis in words, its source, and a link to its row in the table. The page never says just "proved".

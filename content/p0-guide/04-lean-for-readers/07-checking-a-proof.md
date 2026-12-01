@@ -34,9 +34,9 @@ import TAOCP
 
 Then run `lake env lean Check.lean`. The command `#check` prints the statement. The command `#print axioms` prints the list of Section 4.4. You can also open the folder in an editor with the Lean extension, such as VS Code, and put the cursor on a line to see the output.
 
-**Example.** The command `#eval` computes a value. Knuth defines $x \bmod y$ so that the result has the sign of $y$. So $7 \bmod -3 = 7 - (-3)\lfloor 7/(-3) \rfloor = 7 - (-3)(-3) = -2$. The line `#eval TAOCP.kmod (7 : ℚ) (-3)` prints `-2`. The integer `%` of Lean is `Int.emod`, and it gives `(7 : ℤ) % (-3) = 1`, because its result is never negative. Lean also has `Int.fmod`, and `Int.fmod 7 (-3)` gives `-2`, as Knuth does. This is why the project has its own `TAOCP.kmod`.
+**Example P0.4.32.** The command `#eval` computes a value. Knuth defines $x \bmod y$ so that the result has the sign of $y$. So $7 \bmod -3 = 7 - (-3)\lfloor 7/(-3) \rfloor = 7 - (-3)(-3) = -2$. The line `#eval TAOCP.kmod (7 : ℚ) (-3)` prints `-2`. The integer `%` of Lean is `Int.emod`, and it gives `(7 : ℤ) % (-3) = 1`, because its result is never negative. Lean also has `Int.fmod`, and `Int.fmod 7 (-3)` gives `-2`, as Knuth does. This is why the project has its own `TAOCP.kmod`.
 
-**Example.** For a positive divisor, the three agree. $-7 \bmod 3 = -7 - 3\lfloor -7/3 \rfloor = -7 - 3(-3) = 2$, and `(-7 : ℤ) % 3` and `Int.fmod (-7) 3` are also 2. The lemma `TAOCP.kmod_intCast_natCast` says that `TAOCP.kmod` and `%` agree when the divisor is a natural number.
+**Example P0.4.33.** For a positive divisor, the three agree. $-7 \bmod 3 = -7 - 3\lfloor -7/3 \rfloor = -7 - 3(-3) = 2$, and `(-7 : ℤ) % 3` and `Int.fmod (-7) 3` are also 2. The lemma `TAOCP.kmod_intCast_natCast` says that `TAOCP.kmod` and `%` agree when the divisor is a natural number.
 
 ### What to do when a build fails
 

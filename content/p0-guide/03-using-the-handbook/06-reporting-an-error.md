@@ -20,9 +20,9 @@ Report anything that is wrong or unclear:
 - a Lean name that does not exist or does not say what the text says;
 - a sentence that you cannot understand after two readings.
 
-**Example.** A worked example in P2 says that $\binom{7}{3} = 30$. You compute $7 \cdot 6 \cdot 5 / 6 = 35$. This is a wrong number. Report the item number, the line and the correct value.
+**Example P0.3.24.** A worked example in P2 says that $\binom{7}{3} = 30$. You compute $7 \cdot 6 \cdot 5 / 6 = 35$. This is a wrong number. Report the item number, the line and the correct value.
 
-**Example.** A proof in a companion section says "by the addition formula" and the step needs the symmetry law instead. The result is still true, but the reason is wrong. Report it too. A wrong reason misleads a student as much as a wrong result.
+**Example P0.3.25.** A proof in a companion section says "by the addition formula" and the step needs the symmetry law instead. The result is still true, but the reason is wrong. Report it too. A wrong reason misleads a student as much as a wrong result.
 
 ### Where to report
 
@@ -36,13 +36,13 @@ If the error is in a Lean statement or in the status of a node, open the issue i
 
 Do not quote long parts of the book in a report. Give the number of the item, as the handbook does.
 
-**Example.** A report reads: "C1, Section 1.2.6, part 5, the table of exercises. Exercise 1.2.6-38 is listed as M30. My copy (third edition) has HM30." The maintainer checks the copy of the project and the errata list, and fixes the table or the record of the node.
+**Example P0.3.26.** A report reads: "C1, Section 1.2.6, part 5, the table of exercises. Exercise 1.2.6-38 is listed as M30. My copy (third edition) has HM30." The maintainer checks the copy of the project and the errata list, and fixes the table or the record of the node.
 
 ### What happens next
 
 A maintainer reads the report, checks it, and answers. A correct report leads to a change in the next build. The change is listed in the file `CHANGELOG.md` of the handbook. If the error was in a reviewed section, the reviewer is told, and the section is reviewed again.
 
-**Example.** A report shows that a check value in X1 is wrong for $n = 5$. The maintainer runs the lab check again, finds that the value in the text was mistyped, and corrects it. The next build has the right value, and the changelog has a line for it.
+**Example P0.3.27.** A report shows that a check value in X1 is wrong for $n = 5$. The maintainer runs the lab check again, finds that the value in the text was mistyped, and corrects it. The next build has the right value, and the changelog has a line for it.
 
 ### Things to try
 

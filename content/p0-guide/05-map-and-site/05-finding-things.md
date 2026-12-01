@@ -29,17 +29,17 @@ The site shows the map, the Lean files and the handbook together. Every page tha
 
 The home page has a row of doors, one for each kind of visitor: a reader of the book, a student, a teacher, a Lean user, a person who found an error, and a program.
 
-**Example.** You are reading Section 1.2.6 and you want to try exercise 10. Go to `/ex/1.2.6/10/`. The page shows the rating M25, the triangle that marks a recommended exercise, the kind and the status. The hints are folded. Open one at a time, as Section 3.3 suggests. The full solution is behind one more click.
+**Example P0.5.18.** You are reading Section 1.2.6 and you want to try exercise 10. Go to `/ex/1.2.6/10/`. The page shows the rating M25, the triangle that marks a recommended exercise, the kind and the status. The hints are folded. Open one at a time, as Section 3.3 suggests. The full solution is behind one more click.
 
-**Example.** You see a Lean name, `TAOCP.S1_2_6.eq21`, in a handbook section, and you want to know what uses it. Search for the name. The search finds the node. Its page has the list "used by", with each node and its status.
+**Example P0.5.19.** You see a Lean name, `TAOCP.S1_2_6.eq21`, in a handbook section, and you want to know what uses it. Search for the name. The search finds the node. Its page has the list "used by", with each node and its status.
 
 ### Following a path
 
 The reading paths of Section 3.2 are on the site at `/learn/paths/`. Each path is a list of chapters with a checkbox for each.
 
-**Example.** A reader on the Volume 1 course path opens `/learn/paths/`, chooses that path, and sees P0 Ch. 1 to 3, then P2 Ch. 1 to 8, then P7 Ch. 1 to 7, then the companion chapters. Each line links to the chapter in the handbook.
+**Example P0.5.20.** A reader on the Volume 1 course path opens `/learn/paths/`, chooses that path, and sees P0 Ch. 1 to 3, then P2 Ch. 1 to 8, then P7 Ch. 1 to 7, then the companion chapters. Each line links to the chapter in the handbook.
 
-**Example.** A reader who knows *Concrete Mathematics* chooses the path for such readers. It skips P2, because the reader knows that material, and starts with P0 and P7.
+**Example P0.5.21.** A reader who knows *Concrete Mathematics* chooses the path for such readers. It skips P2, because the reader knows that material, and starts with P0 and P7.
 
 ### What a page never does
 

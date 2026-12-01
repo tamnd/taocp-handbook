@@ -23,9 +23,9 @@ A companion section follows one section of TAOCP. Its front matter names the sec
 6. **Lean.** The Lean statements of the main results, with their status.
 7. **Notes and history.** Where the results come from, other proofs, later work and errata.
 
-**Example.** The companion chapter for Section 1.2.6 has `follows: "1.2.6"`. Its `requires` names P2 Ch. 6 and P2 Ch. 7, which teach binomial coefficients. Its `reads_with` names Chapter 5 of *Concrete Mathematics*. So its first lines tell you what to read before and beside it.
+**Example P0.3.1.** The companion chapter for Section 1.2.6 has `follows: "1.2.6"`. Its `requires` names P2 Ch. 6 and P2 Ch. 7, which teach binomial coefficients. Its `reads_with` names Chapter 5 of *Concrete Mathematics*. So its first lines tell you what to read before and beside it.
 
-**Example.** Part 5 of the same chapter lists exercise 1.2.6-10 with its rating M25, the triangle, the kind K1 and its Lean status. The table has no text of the exercise. The number links to the solution in X1.
+**Example P0.3.2.** Part 5 of the same chapter lists exercise 1.2.6-10 with its rating M25, the triangle, the kind K1 and its Lean status. The table has no text of the exercise. The number links to the solution in X1.
 
 ### The links backward and forward
 
@@ -36,12 +36,12 @@ So a reader moves in three directions:
 - across to the book for the text,
 - forward to an X volume for the solutions.
 
-**Example.** A reader of the companion chapter on Section 5.1.3 meets the Eulerian numbers. The chapter cites their definition in P2 Ch. 8 and does not define them again. The reader opens P2 Ch. 8, reads the definition and its two examples, and returns.
+**Example P0.3.3.** A reader of the companion chapter on Section 5.1.3 meets the Eulerian numbers. The chapter cites their definition in P2 Ch. 8 and does not define them again. The reader opens P2 Ch. 8, reads the definition and its two examples, and returns.
 
 ### A section of a P volume
 
 A section of a P volume has its own parts: Statement, Proof, Examples, Exercises, Lean, and Notes and history. Each definition is followed by two examples. Each proof is complete. The exercises of a P volume are new exercises of the handbook, not exercises of TAOCP, and their solutions are at the end of the volume. The key `reads_with` names the chapter of the spine text that the section follows, for example a chapter of *Concrete Mathematics* for P2.
 
-**Example.** A section of P2 on sums has `reads_with: [GKP94:2.1]`. This points to Section 2.1 of *Concrete Mathematics*. The two texts teach the same topic in different words, and you can read either first.
+**Example P0.3.4.** A section of P2 on sums has `reads_with: [GKP94:2.1]`. This points to Section 2.1 of *Concrete Mathematics*. The two texts teach the same topic in different words, and you can read either first.
 
-**Example.** At the end of each chapter of P2, a table lists the numbered equations of Section 1.2 of TAOCP that use the results of the chapter. A reader of Section 1.2.3 can look up eq. 1.2.3(14) and find the result of P2 that proves it.
+**Example P0.3.5.** At the end of each chapter of P2, a table lists the numbered equations of Section 1.2 of TAOCP that use the results of the chapter. A reader of Section 1.2.3 can look up eq. 1.2.3(14) and find the result of P2 that proves it.

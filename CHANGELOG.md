@@ -17,6 +17,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 15 to 30 of Section 2.2.3.
 
 ### Changed
+- P0, C1: 441 statement heads numbered with `thb number` (28 old numbers in C1 Section 1.2.11.1 shifted down by one, C1.1.2.11.1.2 to .29), and 24 literal citations of the changed numbers updated.
 - P7: audit of Chapters 9 and 10: the laws of wp that use determinism under the existential definition, the four healthiness conditions named, and false claims about the Lean of Chapter 11 in four Lean sections.
 - P7: audit of Chapters 7 and 8: read and write counts of the list operations, the count of allocations in the lazy pool, the domain of a heap without Λ, false claims about the Lean of Chapter 11, the divergence remark on the compiled loop, and the times of solution 8.4-10.
 - P1: audit of Chapters 7 to 9: Lean names updated to current core and Mathlib, the step texts of Algorithms 1.1E and 1.2.1E replaced by pseudocode on new inputs, a missing linear extension and a false claim about variants corrected, two Chapter 9 exercises that repeated worked examples replaced, and one made solvable as stated.

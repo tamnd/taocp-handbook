@@ -35,7 +35,7 @@ C1 does some things in a different order from the book. It proves the count of $
 
 ### Definitions, results and proofs
 
-**Definition (a permutation and a $k$-permutation, TAOCP Section 1.2.5).** Put $n$ distinct objects in a row, each of them once: the row is a *permutation* of the $n$ objects. For $0 \le k \le n$, a *$k$-permutation* of the $n$ objects is an arrangement in a row of $k$ of them, chosen from the $n$. A permutation of $n$ objects is an $n$-permutation.
+**Definition C1.1.2.5.1 (a permutation and a $k$-permutation, TAOCP Section 1.2.5).** Put $n$ distinct objects in a row, each of them once: the row is a *permutation* of the $n$ objects. For $0 \le k \le n$, a *$k$-permutation* of the $n$ objects is an arrangement in a row of $k$ of them, chosen from the $n$. A permutation of $n$ objects is an $n$-permutation.
 
 Node: 1.2.5-def-permutation · Lean: `Equiv.Perm`, from Mathlib
 
@@ -43,7 +43,7 @@ Node: 1.2.5-def-permutation · Lean: `Equiv.Perm`, from Mathlib
 
 *Example.* The set $\{a, b, c, d\}$ has $24$ permutations. Its $2$-permutations are $ab, ac, ad, ba, bc, bd, ca, cb, cd, da, db, dc$, which are $12$ in all. The set $\{1, 2, 3\}$ has one $0$-permutation, the empty row. The set $\{a, b\}$ has no $3$-permutation, since a row of three distinct objects needs three objects.
 
-**Example (the six orders of three letters, TAOCP eq. 1.2.5(1)).** The permutations of $\{a, b, c\}$ are $abc, acb, bac, bca, cab, cba$.
+**Example C1.1.2.5.2 (the six orders of three letters, TAOCP eq. 1.2.5(1)).** The permutations of $\{a, b, c\}$ are $abc, acb, bac, bca, cab, cba$.
 
 Node: TADVJN5M00 · Lean: `TAOCP.S1_2_5.eq1`
 
@@ -51,7 +51,7 @@ Node: TADVJN5M00 · Lean: `TAOCP.S1_2_5.eq1`
 
 *Example.* The six rows, sorted as in the alphabet, are the six outputs of the Python call `itertools.permutations('abc')`. The same call on four letters gives $24$ rows, of which six start with $a$, six with $b$, six with $c$ and six with $d$. This is the first sign of the count $n \cdot (n-1)!$.
 
-**Theorem (the number of $k$-permutations, TAOCP eq. 1.2.5(2)).** Let $p_{nk}$ be the number of $k$-permutations of $n$ objects. For each $k \ge 0$ the count is the product below. For $k = n$ it counts the permutations of $n$ objects, and for $k > n$ the product is $0$, which is also the right count:
+**Theorem C1.1.2.5.3 (the number of $k$-permutations, TAOCP eq. 1.2.5(2)).** Let $p_{nk}$ be the number of $k$-permutations of $n$ objects. For each $k \ge 0$ the count is the product below. For $k = n$ it counts the permutations of $n$ objects, and for $k > n$ the product is $0$, which is also the right count:
 $$p_{nk} = n(n-1)\cdots(n-k+1) = \prod_{j=0}^{k-1}(n - j).$$
 
 Node: TA5084B8HM · Lean: `TAOCP.S1_2_5.eq2`, `TAOCP.S1_2_5.card_perm`
@@ -62,7 +62,7 @@ Node: TA5084B8HM · Lean: `TAOCP.S1_2_5.eq2`, `TAOCP.S1_2_5.card_perm`
 
 *Proof.* The proof is by induction on $k$, for fixed $n$. For $k = 0$ there is exactly one $0$-permutation, the empty row, and the product with no factor is $1$. Suppose that $p_{n,k} = \prod_{j=0}^{k-1}(n - j)$ for some $k$ with $k < n$. Each $(k+1)$-permutation is a $k$-permutation (its first $k$ places) followed by one more object that is not among those $k$. For each $k$-permutation there are exactly $n - k$ such objects. So the map that cuts off the last place sends the set of $(k+1)$-permutations onto the set of $k$-permutations, and each $k$-permutation has exactly $n - k$ preimages. Then $p_{n,k+1} = (n - k)\,p_{n,k} = \prod_{j=0}^{k}(n - j)$. For $k \ge n$ the same argument holds if the number of objects that are left is read as $\max(n - k, 0)$, and the product has the factor $0$ from $j = n$ on. $\square$
 
-**Example (the six orders of three numbers, and two ways to go up one size, TAOCP eq. 1.2.5(3)).** The permutations of $\{1, 2, 3\}$ are $123, 132, 213, 231, 312, 321$. There are two methods that build the permutations of $\{1, \ldots, n\}$ from those of $\{1, \ldots, n-1\}$.
+**Example C1.1.2.5.4 (the six orders of three numbers, and two ways to go up one size, TAOCP eq. 1.2.5(3)).** The permutations of $\{1, 2, 3\}$ are $123, 132, 213, 231, 312, 321$. There are two methods that build the permutations of $\{1, \ldots, n\}$ from those of $\{1, \ldots, n-1\}$.
 
 Node: TA2BNR00CJ · Lean: `TAOCP.S1_2_5.eq3`, `TAOCP.S1_2_5.card_perm_succ`
 
@@ -96,7 +96,7 @@ Each method gives four permutations of $\{1, 2, 3, 4\}$. The list of Method 2 fo
 
 *Example.* With $n = 3$ and the single permutation $1\,2$ of two numbers, Method 1 gives $3\,1\,2,\ 1\,3\,2,\ 1\,2\,3$ and Method 2 gives $2\,3\,1,\ 1\,3\,2,\ 1\,2\,3$. Do the same for $2\,1$ and the six rows of the list above appear, with no repetition.
 
-**Definition (the factorial, TAOCP eq. 1.2.5(4)).** For a positive integer $n$,
+**Definition C1.1.2.5.5 (the factorial, TAOCP eq. 1.2.5(4)).** For a positive integer $n$,
 $$n! = 1 \cdot 2 \cdots n = \prod_{k=1}^{n} k.$$
 
 Node: TAE960YGFQ · Lean: `TAOCP.S1_2_5.eq4`
@@ -107,7 +107,7 @@ Node: TAE960YGFQ · Lean: `TAOCP.S1_2_5.eq4`
 
 *Proof of the digit count.* The number of decimal digits of $N \ge 1$ is $\lfloor \log_{10} N \rfloor + 1$. A sum of logarithms gives $\log_{10} 100! = \sum_{k=1}^{100}\log_{10} k = 157.9700\ldots$, so the number $100!$ has $157 + 1 = 158$ digits. The leading digits come from the fractional part: $10^{0.9700\ldots} = 9.3326\ldots$. $\square$
 
-**Definition (the factorial of zero, TAOCP eq. 1.2.5(5)).** $0! = 1$.
+**Definition C1.1.2.5.6 (the factorial of zero, TAOCP eq. 1.2.5(5)).** $0! = 1$.
 
 Node: TA2HWE9VM8 · Lean: `TAOCP.S1_2_5.eq5`
 
@@ -115,7 +115,7 @@ Node: TA2HWE9VM8 · Lean: `TAOCP.S1_2_5.eq5`
 
 *Example.* For $n = 3$ and $k = 3$, $p_{3,3} = 3!/(3 - 3)! = 6/0! = 6$. If $0!$ were $0$ the formula would break, and if it were any number other than $1$ the count would be wrong.
 
-**Theorem (the recursion of the factorial, TAOCP eq. 1.2.5(6)).** For each positive integer $n$,
+**Theorem C1.1.2.5.7 (the recursion of the factorial, TAOCP eq. 1.2.5(6)).** For each positive integer $n$,
 $$n! = (n-1)!\,n.$$
 
 Node: TA2MWKDW86 · Lean: `TAOCP.S1_2_5.eq6`
@@ -126,7 +126,7 @@ Node: TA2MWKDW86 · Lean: `TAOCP.S1_2_5.eq6`
 
 *Proof.* For $n = 1$ the claim is $1! = 0! \cdot 1$, which is $1 = 1$ by eq. (5). For $n \ge 2$, split off the last factor of the product (4): $n! = \left(\prod_{k=1}^{n-1} k\right) \cdot n = (n-1)!\,n$. $\square$
 
-**Theorem (Stirling's approximation, TAOCP eq. 1.2.5(7)).** For each $n \ge 1$,
+**Theorem C1.1.2.5.8 (Stirling's approximation, TAOCP eq. 1.2.5(7)).** For each $n \ge 1$,
 $$1 < \frac{n!}{\sqrt{2\pi n}\,(n/e)^n} < e^{1/(12n)}.$$
 
 Node: TAX5X8WQPJ · Lean: `TAOCP.S1_2_5.eq7` (partial)
@@ -161,7 +161,7 @@ Now $\binom{2n}{n} = \frac{(2n)!}{(n!)^2}$, and in terms of $s_n$ this is $\frac
 
 *The strict form.* With $C = \sqrt{2\pi}$, the bound $C < s_n < Ce^{1/(12n)}$ is the claim $1 < n!/(\sqrt{2\pi n}(n/e)^n) < e^{1/(12n)}$. The ratio to the formula is always greater than $1$, as the table shows.
 
-**Theorem (the exponent of a prime in $n!$, Legendre's rule, TAOCP eq. 1.2.5(8)).** Let $p$ be a prime and $n \ge 0$. The largest $\mu$ with $p^\mu \mid n!$ is
+**Theorem C1.1.2.5.9 (the exponent of a prime in $n!$, Legendre's rule, TAOCP eq. 1.2.5(8)).** Let $p$ be a prime and $n \ge 0$. The largest $\mu$ with $p^\mu \mid n!$ is
 $$\mu = \left\lfloor \frac{n}{p} \right\rfloor + \left\lfloor \frac{n}{p^2} \right\rfloor + \left\lfloor \frac{n}{p^3} \right\rfloor + \cdots = \sum_{k \ge 1}\left\lfloor \frac{n}{p^k} \right\rfloor.$$
 
 Node: TABMAWKDEM · Lean: `TAOCP.S1_2_5.eq8`, `TAOCP.S1_2_5.eq8_padic`
@@ -182,7 +182,7 @@ The exponent of $p$ in the product $n! = \prod_{m=1}^n m$ is the sum of the expo
 
 *A closed form with the digits of $n$.* If $n = a_k p^k + \cdots + a_1 p + a_0$ with $0 \le a_i < p$, then $\lfloor n/p^j \rfloor = \sum_{i \ge j} a_i p^{i-j}$, and summing over $j \ge 1$ gives $\mu = \sum_i a_i\,(p^i - 1)/(p - 1) = (n - s)/(p - 1)$, where $s = a_0 + \cdots + a_k$ is the sum of the digits. For $n = 100$ and $p = 5$ the digits are $4, 0, 0$ and $\mu = (100 - 4)/4 = 24$, as before.
 
-**Definition (the termial, TAOCP eq. 1.2.5(9)).** For a positive integer $n$ the *termial* of $n$ is
+**Definition C1.1.2.5.10 (the termial, TAOCP eq. 1.2.5(9)).** For a positive integer $n$ the *termial* of $n$ is
 $$n? = 1 + 2 + \cdots + n = \sum_{k=1}^{n} k.$$
 
 Node: TAV952E1A7 · Lean: `TAOCP.S1_2_5.termial`
@@ -191,7 +191,7 @@ Node: TAV952E1A7 · Lean: `TAOCP.S1_2_5.termial`
 
 *Example.* $1? = 1$, $2? = 3$, $3? = 6$, $4? = 10$, $10? = 55$, and each is $n? = (n-1)? + n$.
 
-**Theorem (the closed form of the termial, TAOCP eq. 1.2.5(10)).** For each positive integer $n$, $$n? = \tfrac12\,n(n+1).$$ The right side defines $x?$ for each real $x$, and then $x? = x + (x-1)?$ for all real $x$.
+**Theorem C1.1.2.5.11 (the closed form of the termial, TAOCP eq. 1.2.5(10)).** For each positive integer $n$, $$n? = \tfrac12\,n(n+1).$$ The right side defines $x?$ for each real $x$, and then $x? = x + (x-1)?$ for all real $x$.
 
 Node: TA3MNK0ZC3 · Lean: `TAOCP.S1_2_5.eq10`, `TAOCP.S1_2_5.termialReal` (partial)
 
@@ -203,7 +203,7 @@ Node: TA3MNK0ZC3 · Lean: `TAOCP.S1_2_5.eq10`, `TAOCP.S1_2_5.termialReal` (parti
 
 The extension of a function from $\{1, 2, \ldots\}$ to the reals is not unique: the function $x? + \sin(2\pi x)$ also satisfies the recursion and agrees with $n?$ at the integers. For the termial the polynomial is the natural choice. For $n!$ the book looks for the analogous natural choice, and the next four equations show what fails and what works.
 
-**Theorem (a series for $n!$ that fails as a definition, Stirling's series, TAOCP eq. 1.2.5(11)).** Let $c_k = \sum_{j=0}^{k} (-1)^j/j!$. For each nonnegative integer $n$ the sum below has finitely many nonzero terms and the equation holds. For each $n$ that is not a nonnegative integer, the series does not converge:
+**Theorem C1.1.2.5.12 (a series for $n!$ that fails as a definition, Stirling's series, TAOCP eq. 1.2.5(11)).** Let $c_k = \sum_{j=0}^{k} (-1)^j/j!$. For each nonnegative integer $n$ the sum below has finitely many nonzero terms and the equation holds. For each $n$ that is not a nonnegative integer, the series does not converge:
 $$n! = 1 + \Bigl(1 - \tfrac1{1!}\Bigr) n + \Bigl(1 - \tfrac1{1!} + \tfrac1{2!}\Bigr) n(n-1) + \cdots = \sum_{k \ge 0} c_k\, n^{\underline{k}}.$$
 
 Node: TATD2K1CQE · Lean: not yet stated
@@ -218,7 +218,7 @@ Here $\binom nk$ is the number of subsets of size $k$ (Section 1.2.6) and $\bino
 
 *Proof of the divergence.* Suppose that $n$ is not a nonnegative integer. Then $n - j \ne 0$ for each $j \ge 0$, so $n^{\underline k} \ne 0$ for all $k$, and $|n^{\underline{k+1}}| = |n - k|\,|n^{\underline k}|$. Since $c_k \to e^{-1} \ne 0$, the terms $t_k = c_k n^{\underline k}$ satisfy $|t_{k+1}/t_k| = |n-k|\,|c_{k+1}/c_k| \to \infty$. A series whose terms do not tend to $0$ does not converge. Here $|t_k|$ is eventually increasing, so it does not tend to $0$. $\square$
 
-**Theorem (a series for $\ln n!$, TAOCP eq. 1.2.5(12)).** There is exactly one sequence $a_1, a_2, \ldots$ of real numbers for which the equation below holds for each nonnegative integer $n$. It is $a_k = \frac{1}{k!}\sum_{j=0}^{k}(-1)^{k-j}\binom kj \ln j!$.
+**Theorem C1.1.2.5.13 (a series for $\ln n!$, TAOCP eq. 1.2.5(12)).** There is exactly one sequence $a_1, a_2, \ldots$ of real numbers for which the equation below holds for each nonnegative integer $n$. It is $a_k = \frac{1}{k!}\sum_{j=0}^{k}(-1)^{k-j}\binom kj \ln j!$.
 $$\ln n! = a_1 n + a_2\,n(n-1) + \cdots = \sum_{k \ge 0} a_{k+1}\prod_{0 \le j \le k}(n - j).$$
 
 Node: TAKJDAFN4G · Lean: not yet stated
@@ -229,7 +229,7 @@ Node: TAKJDAFN4G · Lean: not yet stated
 
 *Proof.* Let $f(n) = \ln n!$ for $n \ge 0$ and let $\Delta f(n) = f(n+1) - f(n)$. Let $E$ be the shift, $Ef(n) = f(n+1)$, so $\Delta = E - 1$. The operators $E$ and $1$ commute, so the binomial theorem holds for $E = 1 + \Delta$: $E^n = \sum_{k=0}^n\binom nk\Delta^k$. Apply this to $f$ at $0$: $f(n) = \sum_{k=0}^n\binom nk\Delta^k f(0)$. Likewise $\Delta^k = (E-1)^k = \sum_j(-1)^{k-j}\binom kj E^j$, so $\Delta^kf(0) = \sum_j (-1)^{k-j}\binom kj f(j)$. Since $\binom nk = n^{\underline k}/k!$ and $\Delta^0 f(0) = f(0) = \ln 0! = 0$, the formula holds with $a_k = \Delta^k f(0)/k!$, which is the stated value. For uniqueness, suppose that $\sum_k b_k n^{\underline k}$ equals $f(n)$ for each integer $n \ge 0$. At $n = 1$ only $b_1$ is nonzero in the sum, so $b_1 = f(1)$. At each next $n$, the term $b_n n^{\underline n}$ is the only one that is new, and $n^{\underline n} = n! \ne 0$, so $b_n$ is fixed by $f(n)$ and the $b_1, \ldots, b_{n-1}$. $\square$
 
-**Definition (the factorial as Euler's limit, TAOCP eq. 1.2.5(13)).** For each real or complex number $n$ that is not a negative integer, the limit below exists, and it is the value of $n!$. For a negative integer $n$ the denominator contains the factor $0$ for large $m$, and the value is taken to be infinite.
+**Definition C1.1.2.5.14 (the factorial as Euler's limit, TAOCP eq. 1.2.5(13)).** For each real or complex number $n$ that is not a negative integer, the limit below exists, and it is the value of $n!$. For a negative integer $n$ the denominator contains the factor $0$ for large $m$, and the value is taken to be infinite.
 $$n! = \lim_{m\to\infty}\frac{m^n\,m!}{(n+1)(n+2)\cdots(n+m)}.$$
 
 Node: TAXD28BRRQ · Lean: `TAOCP.S1_2_5.eq13` (partial)
@@ -246,7 +246,7 @@ Each of the $n$ factors $m/(m+j)$ tends to $1$, so the product tends to $1$ and 
 $$\frac{m^x m!}{(x+1)\cdots(x+m)} = \frac{m^x}{(m+1)^x}\cdot\frac{(m+1)^x\,m!}{(x+1)\cdots(x+m)} = \left(\frac{m}{m+1}\right)^{x}\prod_{k=1}^{m}\frac{(1 + 1/k)^x}{1 + x/k}.$$
 The first factor tends to $1$. The factors of the product are $1 + \varepsilon_k$ with $\ln(1+\varepsilon_k) = x\ln(1 + \tfrac1k) - \ln(1 + \tfrac xk)$. For $k > 2|x|$, Taylor expansion of the two logarithms gives $\ln(1+1/k) = \frac1k + O(k^{-2})$ and $\ln(1 + x/k) = \frac xk + O(k^{-2})$, so $x\ln(1+\frac1k) - \ln(1+\frac xk) = O(k^{-2})$ with a constant that depends on $x$ only. The series $\sum_k k^{-2}$ converges, so the series of the logarithms converges absolutely, and the partial products converge to a nonzero limit (no factor is zero since $x$ is not a negative integer). $\square$
 
-**Theorem (the gamma function and the factorial, TAOCP eq. 1.2.5(14)).** For each $x$ that is not a negative integer, $$x! = \Gamma(x+1), \qquad\text{and}\qquad \Gamma(x+1) = x\,\Gamma(x)\ \text{ for each } x \notin \{0, -1, -2, \ldots\}.$$
+**Theorem C1.1.2.5.15 (the gamma function and the factorial, TAOCP eq. 1.2.5(14)).** For each $x$ that is not a negative integer, $$x! = \Gamma(x+1), \qquad\text{and}\qquad \Gamma(x+1) = x\,\Gamma(x)\ \text{ for each } x \notin \{0, -1, -2, \ldots\}.$$
 
 Node: TAT6P5YAK2 · Lean: `TAOCP.S1_2_5.eq14`, `TAOCP.S1_2_5.eq14_factorial` (partial)
 
@@ -256,7 +256,7 @@ Node: TAT6P5YAK2 · Lean: `TAOCP.S1_2_5.eq14`, `TAOCP.S1_2_5.eq14_factorial` (pa
 
 *Proof.* Let $g_m(y) = \frac{m^y m!}{y(y+1)\cdots(y+m)}$ be the quantity of eq. (15), so $\Gamma(y) = \lim g_m(y)$. Then $g_m(x+1) = \frac{m^{x+1}\,m!}{(x+1)(x+2)\cdots(x+m+1)} = \frac{m^x\,m!}{(x+1)\cdots(x+m)}\cdot\frac{m}{x+m+1}$. The first factor tends to $x!$ by (13) and the second tends to $1$, so $\Gamma(x+1) = x!$. For the recursion, $g_m(x+1) = x\,g_m(x)\cdot\frac{m}{x+m+1}$, since $x\,g_m(x) = \frac{m^x\,m!}{(x+1)\cdots(x+m)}$. Let $m \to \infty$ to get $\Gamma(x+1) = x\,\Gamma(x)$. $\square$
 
-**Definition (the gamma function as a limit, TAOCP eq. 1.2.5(15)).** For $x$ not zero and not a negative integer,
+**Definition C1.1.2.5.16 (the gamma function as a limit, TAOCP eq. 1.2.5(15)).** For $x$ not zero and not a negative integer,
 $$\Gamma(x) = \frac{x!}{x} = \lim_{m\to\infty}\frac{m^x\,m!}{x(x+1)(x+2)\cdots(x+m)}.$$
 
 Node: TAN3FDZEVK · Lean: `TAOCP.S1_2_5.eq15` (partial)
@@ -269,7 +269,7 @@ Node: TAN3FDZEVK · Lean: `TAOCP.S1_2_5.eq15` (partial)
 
 *Remark (an integral form).* For $x > 0$, $g_m(x) = m^x\int_0^1(1-t)^m t^{x-1}\,dt$. Indeed, by $m$ integrations by parts, $\int_0^1(1-t)^m t^{x-1}dt = \frac{m!}{x(x+1)\cdots(x+m)}$. The substitution $t \mapsto t/m$ gives $g_m(x) = \int_0^m(1 - t/m)^m t^{x-1}\,dt$. Since $(1 - t/m)^m \uparrow e^{-t}$ and $0 \le (1-t/m)^m \le e^{-t}$, the theorem of dominated convergence gives $\Gamma(x) = \int_0^\infty e^{-t}t^{x-1}\,dt$ for $x > 0$ (exercises 19 and 20 of the book). This integral is the form in which Mathlib defines $\Gamma$, and the next two proofs use it.
 
-**Theorem (the reflection formula, TAOCP eq. 1.2.5(16)).** For each $z$ that is not an integer,
+**Theorem C1.1.2.5.17 (the reflection formula, TAOCP eq. 1.2.5(16)).** For each $z$ that is not an integer,
 $$(-z)!\,\Gamma(z) = \frac{\pi}{\sin\pi z}.$$
 
 Node: TAAPFX3WDA · Lean: `TAOCP.S1_2_5.eq16` (partial)
@@ -282,7 +282,7 @@ Node: TAAPFX3WDA · Lean: `TAOCP.S1_2_5.eq16` (partial)
 $$g_m(z)\cdot\frac{m^{-z}\,m!}{(1-z)(2-z)\cdots(m-z)} = \frac{m!^2}{z\,(z+1)\cdots(z+m)\,(1-z)\cdots(m-z)}.$$
 The powers $m^z$ and $m^{-z}$ cancel. The denominator is $z\prod_{k=1}^{m}(k+z)(k-z) = z\prod_{k=1}^m(k^2 - z^2)$. Divide numerator and denominator by $m!^2 = \prod k^2$: the quotient is $\Bigl[z\prod_{k=1}^{m}(1 - z^2/k^2)\Bigr]^{-1}$. As $m \to \infty$ this tends to $\bigl[z\prod_{k\ge1}(1 - z^2/k^2)\bigr]^{-1} = \pi/\sin\pi z$. $\square$
 
-**Theorem (Hankel's contour integral for $1/\Gamma$, TAOCP eq. 1.2.5(17)).** Let the path of integration come from $-\infty$ below the negative real axis, go counterclockwise around the origin, and return to $-\infty$ above the negative real axis, and let $t^{-z}$ have its principal value. Then for each complex $z$,
+**Theorem C1.1.2.5.18 (Hankel's contour integral for $1/\Gamma$, TAOCP eq. 1.2.5(17)).** Let the path of integration come from $-\infty$ below the negative real axis, go counterclockwise around the origin, and return to $-\infty$ above the negative real axis, and let $t^{-z}$ have its principal value. Then for each complex $z$,
 $$\frac{1}{\Gamma(z)} = \frac{1}{2\pi i}\int \frac{e^t\,dt}{t^z}.$$
 
 Node: TAZDRQAGCW · Lean: not yet stated
@@ -293,7 +293,7 @@ Node: TAZDRQAGCW · Lean: not yet stated
 
 *Proof.* Take $\operatorname{Re} z < 1$ first. Shrink the path to the two sides of the negative real axis and a small circle of radius $\rho$. On the circle $|e^t t^{-z}| \le C\rho^{-\operatorname{Re}z}$ and its length is $2\pi\rho$, so its contribution is $O(\rho^{1 - \operatorname{Re}z}) \to 0$. On the lower side $t = re^{-i\pi}$ with $r$ from $\infty$ to $0$, so $e^t = e^{-r}$, $t^{-z} = r^{-z}e^{i\pi z}$ and $dt = -dr$. This part gives $e^{i\pi z}\int_0^\infty e^{-r}r^{-z}\,dr = e^{i\pi z}\,\Gamma(1-z)$. On the upper side $t = re^{i\pi}$ with $r$ from $0$ to $\infty$, which gives $-e^{-i\pi z}\,\Gamma(1-z)$. The sum is $(e^{i\pi z} - e^{-i\pi z})\Gamma(1-z) = 2i\sin(\pi z)\,\Gamma(1-z)$. Divide by $2\pi i$ and use (16): $\frac{\sin\pi z}{\pi}\Gamma(1-z) = \frac{1}{\Gamma(z)}$. Both sides are entire functions of $z$ (the integral is entire since the integrand is entire in $z$ and the convergence is uniform on compact sets), and they agree on the half plane $\operatorname{Re} z < 1$, so they agree everywhere by the identity theorem. $\square$
 
-**Definition (the falling power, TAOCP eq. 1.2.5(18)).** For a positive integer $k$ and any $x$, the falling power $x^{\underline{k}}$, read "$x$ to the $k$ falling", is the product below. By the convention for empty products $x^{\underline 0} = 1$.
+**Definition C1.1.2.5.19 (the falling power, TAOCP eq. 1.2.5(18)).** For a positive integer $k$ and any $x$, the falling power $x^{\underline{k}}$, read "$x$ to the $k$ falling", is the product below. By the convention for empty products $x^{\underline 0} = 1$.
 $$x^{\underline{k}} = x(x-1)\cdots(x-k+1) = \prod_{j=0}^{k-1}(x - j).$$
 
 Node: TAYMSEK4R4 · Lean: `TAOCP.fallingPow`, `TAOCP.S1_2_5.eq18`
@@ -302,7 +302,7 @@ Node: TAYMSEK4R4 · Lean: `TAOCP.fallingPow`, `TAOCP.S1_2_5.eq18`
 
 *Example.* $7^{\underline 3} = 7 \cdot 6 \cdot 5 = 210$. For a non-integer: $(\tfrac12)^{\underline 2} = \tfrac12\cdot(-\tfrac12) = -\tfrac14$ and $(\tfrac52)^{\underline 3} = \tfrac52\cdot\tfrac32\cdot\tfrac12 = \tfrac{15}8$. For $k > n$ with $n$ a natural number, $n^{\underline k} = 0$.
 
-**Definition (the rising power, TAOCP eq. 1.2.5(19)).** For a positive integer $k$ and any $x$, the rising power $x^{\overline{k}}$, read "$x$ to the $k$ rising", is the product below, and $x^{\overline 0} = 1$.
+**Definition C1.1.2.5.20 (the rising power, TAOCP eq. 1.2.5(19)).** For a positive integer $k$ and any $x$, the rising power $x^{\overline{k}}$, read "$x$ to the $k$ rising", is the product below, and $x^{\overline 0} = 1$.
 $$x^{\overline{k}} = x(x+1)\cdots(x+k-1) = \prod_{j=0}^{k-1}(x + j).$$
 
 Node: TAHQZSJ0KG · Lean: `TAOCP.risingPow`, `TAOCP.S1_2_5.eq19`
@@ -311,7 +311,7 @@ Node: TAHQZSJ0KG · Lean: `TAOCP.risingPow`, `TAOCP.S1_2_5.eq19`
 
 *Example.* $7^{\overline 3} = 7\cdot 8\cdot 9 = 504$, $(\tfrac12)^{\overline 2} = \tfrac12\cdot\tfrac32 = \tfrac34$ and $(\tfrac52)^{\overline 3} = \tfrac52\cdot\tfrac72\cdot\tfrac92 = \tfrac{315}8$.
 
-**Theorem (falling and rising powers are related, TAOCP eq. 1.2.5(20)).** For each integer $k \ge 0$ and each $x$,
+**Theorem C1.1.2.5.21 (falling and rising powers are related, TAOCP eq. 1.2.5(20)).** For each integer $k \ge 0$ and each $x$,
 $$x^{\overline k} = (x + k - 1)^{\underline k} = (-1)^k\,(-x)^{\underline k}.$$
 
 Node: TAEYMGYQSX · Lean: `TAOCP.fallingPow_eq_risingPow`, `TAOCP.S1_2_5.eq20_left`, `TAOCP.S1_2_5.eq20_right`
@@ -322,7 +322,7 @@ Node: TAEYMGYQSX · Lean: `TAOCP.fallingPow_eq_risingPow`, `TAOCP.S1_2_5.eq20_le
 
 *Proof.* The factors of $x^{\overline k}$ are $x, x+1, \ldots, x+k-1$. List them from the last to the first: $(x+k-1), (x+k-2), \ldots, (x+k-1) - (k-1) = x$. This is the product $\prod_{j=0}^{k-1}(x + k - 1 - j)$, which is $(x+k-1)^{\underline k}$. For the second equality, the factor $x + j$ equals $-(-x - j)$, so $\prod_{j=0}^{k-1}(x + j) = (-1)^k\prod_{j=0}^{k-1}(-x - j) = (-1)^k(-x)^{\underline k}$. $\square$
 
-**Theorem (falling and rising powers by factorials and gamma, TAOCP eq. 1.2.5(21)).** Whenever the quotients are defined,
+**Theorem C1.1.2.5.22 (falling and rising powers by factorials and gamma, TAOCP eq. 1.2.5(21)).** Whenever the quotients are defined,
 $$x^{\underline{k}} = \frac{x!}{(x-k)!} = \frac{\Gamma(x+1)}{\Gamma(x-k+1)}, \qquad x^{\overline{k}} = \frac{\Gamma(x+k)}{\Gamma(x)}.$$
 
 Node: TA2Z3K9STM · Lean: `TAOCP.risingPow_eq_Gamma_div`, `TAOCP.S1_2_5.eq21_falling`, `TAOCP.S1_2_5.eq21_rising`

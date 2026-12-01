@@ -22,9 +22,9 @@ At each release, the builder of the handbook, `thb`, reads these sources and wri
 
 At release v0.0.1, both sources are empty: the Lean code has no file `TAOCP/Library/Hypotheses.lean` yet, and the ledger has no entries. And `thb` does not yet write the tables. This section describes the plan of the spec (11.6). The release notes will say when the builder starts to write them.
 
-**Example.** Suppose that a new node in Volume 3 uses the named hypothesis `TAOCP.Hyp.transfer` (an invented name). At the next index, the map gets a new edge from the node to the hypothesis, and the count in the column "Used by" of its row goes up by one. Nobody edits the table.
+**Example P0.6.12.** Suppose that a new node in Volume 3 uses the named hypothesis `TAOCP.Hyp.transfer` (an invented name). At the next index, the map gets a new edge from the node to the hypothesis, and the count in the column "Used by" of its row goes up by one. Nobody edits the table.
 
-**Example.** Suppose that the owner sends a batch with three confirmed errata on a given day. The ledger records the date. 90 days later, the next build of the site lists the three errata in full, and the next release of the handbook does the same. Before that, both show three items in the state "sent", with no details.
+**Example P0.6.13.** Suppose that the owner sends a batch with three confirmed errata on a given day. The ledger records the date. 90 days later, the next build of the site lists the three errata in full, and the next release of the handbook does the same. Before that, both show three items in the state "sent", with no details.
 
 ### Checking that a table is current
 
@@ -36,9 +36,9 @@ Each table gives the edition of the map that it was built from: a short commit h
 
 If a count does not match, report it (Section 3.6). A table that does not match its records is an error of the builder.
 
-**Example.** Release v0.0.1 of the handbook was built from the map at edition `c97f505` and the Lean code at `68ab364`. The table of black boxes has no rows. A reader looks for the file of hypotheses at the Lean commit and finds that it does not exist yet. The counts match, so the table is current for that edition.
+**Example P0.6.14.** Release v0.0.1 of the handbook was built from the map at edition `c97f505` and the Lean code at `68ab364`. The table of black boxes has no rows. A reader looks for the file of hypotheses at the Lean commit and finds that it does not exist yet. The counts match, so the table is current for that edition.
 
-**Example.** A reader finds one hypothesis in the Lean file, but the table of the handbook release has no row. The reader checks the dates. The hypothesis was added after the release, so the release is old, not wrong. The site, built later, shows the row.
+**Example P0.6.15.** A reader finds one hypothesis in the Lean file, but the table of the handbook release has no row. The reader checks the dates. The hypothesis was added after the release, so the release is old, not wrong. The site, built later, shows the row.
 
 ### Things to try
 

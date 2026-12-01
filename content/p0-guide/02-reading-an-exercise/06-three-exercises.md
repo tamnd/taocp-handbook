@@ -19,7 +19,7 @@ This section plans an attack on three exercises of Section 1.2.6 of Volume 1. Th
 
 **The check.** The row of Pascal's triangle for $n = 4$ is 1, 4, 6, 4, 1. Read it as the digits of a number. Then compute $11^4$ by hand.
 
-**Example.** Try the same idea for $n = 5$. The row is 1, 5, 10, 10, 5, 1, and $11^5 = 161051$. The digits do not match the row, because 10 is not one digit. The terms carry into the next place. A good answer to the exercise says for which $n$ the simple reading works, and why.
+**Example P0.2.27.** Try the same idea for $n = 5$. The row is 1, 5, 10, 10, 5, 1, and $11^5 = 161051$. The digits do not match the row, because 10 is not one digit. The terms carry into the next place. A good answer to the exercise says for which $n$ the simple reading works, and why.
 
 **Time.** One or two minutes. If you need more, read the binomial theorem of Section 1.2.6 again. P2 Ch. 6 teaches it with a full proof.
 
@@ -31,7 +31,7 @@ This section plans an attack on three exercises of Section 1.2.6 of Volume 1. Th
 
 **The check.** Take $p = 5$. The row $n = 5$ of Pascal's triangle is 1, 5, 10, 10, 5, 1. Every inner entry is a multiple of 5. The row $n = 4$ is 1, 4, 6, 4, 1, and modulo 5 this is 1, 4, 1, 4, 1, that is, $1, -1, 1, -1, 1$. Such numbers suggest the statements and test your proof.
 
-**Example.** Take $n = 12$ and $p = 5$. Then $\binom{12}{5} = 792$, and $792 \bmod 5 = 2$. Also $\lfloor 12/5 \rfloor = 2$. A small case of this kind tests one of the three parts. Before you write a proof, test each part on two or three such cases.
+**Example P0.2.28.** Take $n = 12$ and $p = 5$. Then $\binom{12}{5} = 792$, and $792 \bmod 5 = 2$. Also $\lfloor 12/5 \rfloor = 2$. A small case of this kind tests one of the three parts. Before you write a proof, test each part on two or three such cases.
 
 **Time.** About half an hour for a prepared reader, so plan an hour. P2 Ch. 5 (congruences and Fermat's theorem) and P2 Ch. 6 (binomial coefficients) give the background.
 
@@ -43,7 +43,7 @@ This section plans an attack on three exercises of Section 1.2.6 of Volume 1. Th
 
 **The check.** Start with $m = 2$ and $k = 0$. Add $(1 + 1)^n$ and $(1 - 1)^n$, and divide by 2. You get the sum of the even entries of row $n$, which is $2^{n-1}$ for $n \ge 1$. Next take $m = 3$. For $n = 4$, the three sums are $\binom{4}{0} + \binom{4}{3} = 5$, $\binom{4}{1} + \binom{4}{4} = 5$ and $\binom{4}{2} = 6$. Any formula that you derive must give 5, 5 and 6.
 
-**Example.** For $n = 4$, $m = 3$ and $k = 0$, the cube roots of unity are $1$, $\omega$ and $\bar\omega$, with $1 + \omega = e^{i\pi/3}$. So $(1 + \omega)^4 + (1 + \bar\omega)^4 = 2\cos(4\pi/3) = -1$. The average is $(16 - 1)/3 = 5$. This agrees with the count above.
+**Example P0.2.29.** For $n = 4$, $m = 3$ and $k = 0$, the cube roots of unity are $1$, $\omega$ and $\bar\omega$, with $1 + \omega = e^{i\pi/3}$. So $(1 + \omega)^4 + (1 + \bar\omega)^4 = 2\cos(4\pi/3) = -1$. The average is $(16 - 1)/3 = 5$. This agrees with the count above.
 
 **Time.** Two hours or more. Spread it over two sessions. P3 teaches the averaging over roots of unity, and P5 teaches the complex numbers that it uses.
 
