@@ -1,0 +1,216 @@
+---
+title: Binary search
+follows: "6.2.1"
+nodes: ["6.2.1-def-binary-tree", "Algorithm 6.2.1B", "6.2.1-lem-tree", "Theorem 6.2.1B", "6.2.1-(3)", "6.2.1-(4)", "6.2.1-(5)", "Program 6.2.1B", "6.2.1-table-C"]
+sources: [Knu98]
+reads_with: []
+requires: [P4, P5]
+level: core
+kind: companion
+status: drafted
+drafted_by: writer@claude-sonnet-5-5
+reviewed_by: []
+---
+## Binary search
+
+### Overview
+
+When the keys are in order, one probe can cut the table in half. This part gives the method, proves what it does, and shows that no other method based on comparisons has a smaller mean number of comparisons. It also gives the exact means for every table size up to $40$, and the running time of a MIX program for the method.
+
+### The ideas
+
+**Keep a window.** The search keeps two numbers $l$ and $u$. The key, if it is in the table, is at a position from $l$ to $u$. The probe is the middle position of the window. A "less" outcome moves $u$ below the probe. A "greater" outcome moves $l$ above it.
+
+**The tree.** Binary search is a tree of the model of 6.2. The root is the middle key, and the two subtrees are the trees of the two halves. So the tree is as full as a binary tree can be: its external nodes are on two adjacent levels.
+
+**A full tree is the best tree.** The cost of a failure is the depth of an external node, so a failure is cheap when the external nodes are close to the root. The sum of their depths is least when they are on two adjacent levels. The sum then has a closed form.
+
+**Two means.** By Hibbard's relation of 6.2, the closed form for the failed search gives the one for the successful search.
+
+**Time is not comparisons.** A program for binary search does arithmetic on the window. The MIX program of this part spends $19$ time units for each comparison, so the running time follows the count of comparisons.
+
+### Definitions, results and proofs
+
+**Definition C6.6.2.1.1 (the binary tree of order $N$).** The tree $T_N$ of binary search is built by the rule: $T_0$ is one external node. For $N\ge1$ the root of $T_N$ is the internal node $\lceil N/2\rceil$. Its left subtree is $T_{\lceil N/2\rceil-1}$. Its right subtree is $T_{\lfloor N/2\rfloor}$ with all internal labels increased by $\lceil N/2\rceil$.
+
+Node: 6.2.1-def-binary-tree · Lean: not yet stated
+
+*Explanation.* The left half has the keys below the middle and the right half the keys above it. The two halves have $\lceil N/2\rceil-1$ and $\lfloor N/2\rfloor$ keys, so they differ in size by at most one.
+
+*Example.* $T_5$ has the root $3$. Its left subtree is $T_2$: the root $1$ with the right child $2$. Its right subtree is $T_2$ shifted by $3$: the root $4$ with the right child $5$. The internal depths are $0$ for $3$, $1$ for $1$ and $4$, and $2$ for $2$ and $5$.
+
+*Example.* $T_4$ has the root $2$. Its left subtree is $T_1$, the node $1$. Its right subtree is $T_2$ shifted by $2$: the node $3$ with the right child $4$. The internal depths are $0$ for $2$, $1$ for $1$ and $3$, and $2$ for $4$.
+
+**Lemma C6.6.2.1.2 (the tree of binary search).** The comparisons of the algorithm on a table of $N$ keys follow the tree $T_N$. That is, the first probe is the root of $T_N$, and the later probes follow the subtrees.
+
+Node: 6.2.1-lem-tree · Lean: not yet stated
+
+*Explanation.* This lemma connects the program to the tree, so the theorems about trees apply to the program.
+
+*Example.* For the $11$ keys above, $T_{11}$ has the root $6$, and the left subtree is $T_5$, the right one is $T_5$ shifted by $6$. The run for $K=63$ goes to $6$, then $9$ (the root of the right $T_5$ is $3+6=9$), then $7$ (the left child of $9$ in the shifted $T_5$ is $1+6=7$). That is what the run above did.
+
+*Proof.* Induction on the window. A pass with window $l..u$ on a table of $u-l+1=n$ keys probes $i=\lfloor(l+u)/2\rfloor=l-1+\lfloor(n+1)/2\rfloor=l-1+\lceil n/2\rceil$. For $l=1$ and $n=N$ this is $\lceil N/2\rceil$, the root of $T_N$. After a "less" outcome the window is $l..i-1$, a table of $\lceil n/2\rceil-1$ keys with the same $l$. After a "greater" outcome the window is $i+1..u$, a table of $n-\lceil n/2\rceil=\lfloor n/2\rfloor$ keys, with the positions shifted by $i=l-1+\lceil n/2\rceil$. So the later probes are the probes of the same algorithm on the two smaller tables, with the shift. This is the definition of $T_N$ by recursion. $\blacksquare$
+
+**Theorem C6.6.2.1.3 (the number of comparisons of binary search).** Let $k$ be the integer with $2^{k-1}\le N<2^k$, that is $k=\lfloor\lg N\rfloor+1$. A successful search makes at least $1$ and at most $k=\lceil\lg(N+1)\rceil$ comparisons. If $N=2^k-1$, every failed search makes $k$ comparisons. If $2^{k-1}\le N<2^k-1$, a failed search makes $k-1$ or $k$ comparisons.
+
+Node: Theorem 6.2.1B · Lean: not yet stated
+
+*Explanation.* The worst case is $\lfloor\lg N\rfloor+1$, which equals $\lceil\lg(N+1)\rceil$, the bound of 6.2. So binary search is the best possible in the worst case.
+
+*Example.* For $N=11$: $k=4$ because $8\le11<16$. A success makes $1$ to $4$ comparisons, and a failure $3$ or $4$. In the tree $T_{11}$ the external nodes are $12$ in number, with $n=12$ and $\lfloor\lg12\rfloor=3$, $\lceil\lg12\rceil=4$: so depths $3$ and $4$. For $N=7$: $k=3$ and $N=2^3-1$, so each failure makes $3$ comparisons, and each success $1$ to $3$.
+
+*Proof.* First the claim: in $T_N$ every external node has a depth $d$ with $\lfloor\lg n\rfloor\le d\le\lceil\lg n\rceil$, where $n=N+1$ is the number of external nodes. Induction on $n$. For $n=1$ the tree $T_0$ has one external node at depth $0=\lg1$. For $n\ge2$ the root has the two subtrees with $\lfloor n/2\rfloor$ and $\lceil n/2\rceil$ external nodes, because $T_N$ has $\lceil N/2\rceil=\lfloor(N+1)/2\rfloor=\lfloor n/2\rfloor$ external nodes on the left and $\lfloor N/2\rfloor+1=\lceil n/2\rceil$ on the right. By the induction hypothesis the depths in a subtree with $m$ external nodes lie between $\lfloor\lg m\rfloor$ and $\lceil\lg m\rceil$. For $n\ge2$, $\lfloor\lg\lfloor n/2\rfloor\rfloor=\lfloor\lg n\rfloor-1$ and $\lceil\lg\lceil n/2\rceil\rceil=\lceil\lg n\rceil-1$. Also $\lfloor\lg\lfloor n/2\rfloor\rfloor\le\lfloor\lg\lceil n/2\rceil\rfloor$ and $\lceil\lg\lfloor n/2\rfloor\rceil\le\lceil\lg\lceil n/2\rceil\rceil$. So both subtrees have their depths between $\lfloor\lg n\rfloor-1$ and $\lceil\lg n\rceil-1$. One more level for the root gives the claim.
+
+A failed search ends at an external node, at a depth equal to the number of comparisons. With $n=N+1$: if $n$ is a power of $2$, that is $N=2^k-1$, then $\lfloor\lg n\rfloor=\lceil\lg n\rceil=k$. Otherwise $\lfloor\lg n\rfloor=k-1$ and $\lceil\lg n\rceil=k$ for $2^{k-1}<n<2^k$, and this holds for $2^{k-1}\le N<2^k-1$ because $n=N+1$ then satisfies $2^{k-1}<n<2^k$. For a success, the number of comparisons is the depth of the internal node plus $1$. The root takes $1$ comparison. An internal node of depth $d$ has an external node below it at depth at least $d+1$. All external nodes have depth at most $\lceil\lg n\rceil=k$, because $2^{k-1}<N+1\le2^k$. So $d+1\le k$. $\blacksquare$
+
+**Theorem C6.6.2.1.4 (least external path length).** Among all binary trees with $N$ internal nodes, the external path length $E$ is least when the external nodes lie on two adjacent levels. Then, with $m=\lfloor\lg(N+1)\rfloor$,
+$$E_{\min}=(N+1)(m+2)-2^{m+1},\quad\text{and the tree }T_N\text{ has this length.}$$
+
+Node: 6.2.1-(3) · Lean: not yet stated
+
+*Explanation.* The theorem proves that binary search is optimal for failures, and with Hibbard's relation also for successes. No other choice of probes gives a smaller mean, if all outcomes are equally likely.
+
+*Example.* For $N=6$: $m=\lfloor\lg7\rfloor=2$, so $E_{\min}=7\cdot4-2^3=20$. The tree $T_6$ has the root $3$. Its left subtree $T_2$ has the external depths $2,3,3$ in the whole tree, and its right subtree is the shifted $T_3$ with four external nodes at depth $3$. The sum is $2+3+3+3\cdot4=20$. For $N=1$: $m=1$ and $E_{\min}=2\cdot3-4=2$, the two external nodes at depth $1$.
+
+*Proof.* Let a tree have $n=N+1$ external nodes and let $D$ be the largest depth of an external node. First, a tree of least $E$ has all its external nodes at the depths $D-1$ and $D$. A deepest external node has an external sibling, because the sibling of a node at depth $D$ cannot be internal (its subtree would reach deeper than $D$). So some internal node of depth $D-1$ has two external children. Suppose that an external node $x$ of depth $d\le D-2$ exists. Remove the two external children of that internal node, so that it becomes external, and give $x$ two external children. The number of external nodes stays $n$. The old pair cost $2D$, and the new external node of depth $D-1$ costs $D-1$. The node $x$ cost $d$, and its two children cost $2(d+1)$. So $E$ changes by $(D-1)+2(d+1)-2D-d=d+1-D\le-1$. A tree with such a node $x$ is therefore not least.
+
+Now let all external nodes be at the depths $D-1$ and $D$, with $a$ nodes at depth $D-1$ and $b$ at depth $D$, so $a+b=n$. In every binary tree where each internal node has two children, $\sum2^{-d}=1$ over the external nodes at depth $d$. This follows by induction: one external node has the sum $1$, and the sum of a tree is half the sum of its left subtree plus half the sum of its right subtree. So $a2^{-(D-1)}+b2^{-D}=1$, that is $2a+b=2^D$. Hence $a=2^D-n$ and $b=2n-2^D$, and $E=(D-1)a+Db=Dn-a=(D+1)n-2^D$. Let $m=\lfloor\lg n\rfloor$. The conditions $a,b\ge0$ give $2^{D-1}\le n\le2^D$. If $n$ is not a power of $2$, this forces $D=m+1$. If $n=2^m$, all external nodes are at one depth $m$, and both $D=m$ (with $a=0$) and $D=m+1$ (with $b=0$) describe the tree, with the same value, because $(m+1)2^m-2^m=(m+2)2^m-2^{m+1}$. So in every case $E_{\min}=(m+2)n-2^{m+1}$ with $m=\lfloor\lg(N+1)\rfloor$. The tree $T_N$ has its external nodes at the depths $\lfloor\lg n\rfloor$ and $\lceil\lg n\rceil$ by the proof of the theorem on the number of comparisons, and these are two adjacent levels or one level. By the computation above its external path length is $E_{\min}$. $\blacksquare$
+
+**Theorem C6.6.2.1.5 (the exact means of binary search).** Let $k=\lfloor\lg N\rfloor$. For binary search with all $N$ keys equally likely, and with all $N+1$ gaps equally likely,
+$$C_N=k+1-\frac{2^{k+1}-k-2}{N},\qquad C'_N=k+2-\frac{2^{k+1}}{N+1},$$
+$$\text{also }C'_N=\lg(N+1)+\epsilon'\text{ with }0\le\epsilon'<0.0861\text{, and no search by comparisons has a smaller mean, for success or for failure.}$$
+
+Node: 6.2.1-(4) · Lean: not yet stated
+
+*Explanation.* The mean number of comparisons of a success is about $\lg N-1$, and of a failure about $\lg(N+1)$. The mean of a success is one less than the mean of a failure, up to a small term, because most keys are near the bottom of the tree.
+
+*Example.* $N=6$: $k=2$, $C_6=3-(8-4)/6=3-\frac23=\frac73$ and $C'_6=4-8/7=\frac{20}7$. The path length of $T_6$ is $E=7\cdot\frac{20}7=20$, equal to $E_{\min}$ above. $N=10$: $k=3$, $C_{10}=4-(16-5)/10=4-\frac{11}{10}=\frac{29}{10}$ and $C'_{10}=5-\frac{16}{11}=\frac{39}{11}$.
+
+*Proof.* By the theorem on the least external path length, with $m=\lfloor\lg(N+1)\rfloor$ and $E=E_{\min}$ (the tree $T_N$ attains it), $C'_N=E/(N+1)=m+2-2^{m+1}/(N+1)$. If $N+1$ is not a power of $2$, then $m=k$. If $N+1=2^{k+1}$, then $m=k+1$ and the formula gives $k+3-2^{k+2}/2^{k+1}=k+1$, and the formula with $k$ gives $k+2-2^{k+1}/2^{k+1}=k+1$, which is the same. So $C'_N=k+2-2^{k+1}/(N+1)$ in every case. Hibbard's relation of 6.2 gives $C_N=(1+1/N)C'_N-1=\frac{N+1}{N}\bigl(k+2\bigr)-\frac{2^{k+1}}{N}-1=k+1+\frac{k+2-2^{k+1}}{N}$, which is the stated form. For the error: let $\theta=(N+1)/2^k$, $1<\theta\le2$ (so that $2^k<N+1\le2^{k+1}$, valid since $2^k\le N<2^{k+1}$). Then $\lg(N+1)=k+\lg\theta$ and $\epsilon'=2-2/\theta-\lg\theta$. This is $0$ at $\theta=1$ and at $\theta=2$. Its derivative $2/\theta^2-1/(\theta\ln2)$ is zero at $\theta=2\ln2$, where $\epsilon'=2-1/\ln2-\lg(2\ln2)\approx0.08607<0.0861$. The function increases before that point and decreases after it, so $0\le\epsilon'<0.0861$. The last claim follows from the theorem on the least $E$ and from Hibbard's relation, which is increasing in $C'_N$. $\blacksquare$
+
+*Table.* The exact means for $1\le N\le40$, computed by running Algorithm B on every argument. The successful searches use the $N$ keys, the failed ones use the $N+1$ gaps.
+
+| $N$ | $C_N$ | $C'_N$ | $C_N$ decimal | $C'_N$ decimal |
+|---|---|---|---|---|
+| 1 | 1 | 1 | 1.0000 | 1.0000 |
+| 2 | 1 1/2 | 1 2/3 | 1.5000 | 1.6667 |
+| 3 | 1 2/3 | 2 | 1.6667 | 2.0000 |
+| 4 | 2 | 2 2/5 | 2.0000 | 2.4000 |
+| 5 | 2 1/5 | 2 2/3 | 2.2000 | 2.6667 |
+| 6 | 2 1/3 | 2 6/7 | 2.3333 | 2.8571 |
+| 7 | 2 3/7 | 3 | 2.4286 | 3.0000 |
+| 8 | 2 5/8 | 3 2/9 | 2.6250 | 3.2222 |
+| 9 | 2 7/9 | 3 2/5 | 2.7778 | 3.4000 |
+| 10 | 2 9/10 | 3 6/11 | 2.9000 | 3.5455 |
+| 11 | 3 | 3 2/3 | 3.0000 | 3.6667 |
+| 12 | 3 1/12 | 3 10/13 | 3.0833 | 3.7692 |
+| 13 | 3 2/13 | 3 6/7 | 3.1538 | 3.8571 |
+| 14 | 3 3/14 | 3 14/15 | 3.2143 | 3.9333 |
+| 15 | 3 4/15 | 4 | 3.2667 | 4.0000 |
+| 16 | 3 3/8 | 4 2/17 | 3.3750 | 4.1176 |
+| 17 | 3 8/17 | 4 2/9 | 3.4706 | 4.2222 |
+| 18 | 3 5/9 | 4 6/19 | 3.5556 | 4.3158 |
+| 19 | 3 12/19 | 4 2/5 | 3.6316 | 4.4000 |
+| 20 | 3 7/10 | 4 10/21 | 3.7000 | 4.4762 |
+| 21 | 3 16/21 | 4 6/11 | 3.7619 | 4.5455 |
+| 22 | 3 9/11 | 4 14/23 | 3.8182 | 4.6087 |
+| 23 | 3 20/23 | 4 2/3 | 3.8696 | 4.6667 |
+| 24 | 3 11/12 | 4 18/25 | 3.9167 | 4.7200 |
+| 25 | 3 24/25 | 4 10/13 | 3.9600 | 4.7692 |
+| 26 | 4 | 4 22/27 | 4.0000 | 4.8148 |
+| 27 | 4 1/27 | 4 6/7 | 4.0370 | 4.8571 |
+| 28 | 4 1/14 | 4 26/29 | 4.0714 | 4.8966 |
+| 29 | 4 3/29 | 4 14/15 | 4.1034 | 4.9333 |
+| 30 | 4 2/15 | 4 30/31 | 4.1333 | 4.9677 |
+| 31 | 4 5/31 | 5 | 4.1613 | 5.0000 |
+| 32 | 4 7/32 | 5 2/33 | 4.2188 | 5.0606 |
+| 33 | 4 3/11 | 5 2/17 | 4.2727 | 5.1176 |
+| 34 | 4 11/34 | 5 6/35 | 4.3235 | 5.1714 |
+| 35 | 4 13/35 | 5 2/9 | 4.3714 | 5.2222 |
+| 36 | 4 5/12 | 5 10/37 | 4.4167 | 5.2703 |
+| 37 | 4 17/37 | 5 6/19 | 4.4595 | 5.3158 |
+| 38 | 4 1/2 | 5 14/39 | 4.5000 | 5.3590 |
+| 39 | 4 7/13 | 5 2/5 | 4.5385 | 5.4000 |
+| 40 | 4 23/40 | 5 18/41 | 4.5750 | 5.4390 |
+
+### Algorithms and programs
+
+**Algorithm C6.6.2.1.6 (binary search).** Input: keys $K_1<\cdots<K_N$ in an array and an argument $K$. Output: the position $i$ with $K_i=K$, or failure.
+
+Node: Algorithm 6.2.1B · Lean: not yet stated
+
+*The idea.* Keep the window $l..u$ of positions that can still hold $K$. Probe the middle of the window.
+
+*The steps.*
+
+```text
+function binary_search(K, key[1..N]):
+    l <- 1
+    u <- N
+    while l <= u:
+        i <- floor((l + u) / 2)
+        if K < key[i]:
+            u <- i - 1
+        else if K > key[i]:
+            l <- i + 1
+        else:
+            return i
+    return failure
+```
+
+*Invariant.* At the top of each pass: $1\le l$, $u\le N$, every key at a position below $l$ is less than $K$, and every key at a position above $u$ is greater than $K$ (unless the search has already stopped with success). So if $K$ is in the table, it is at a position in $l..u$. Initially the claim holds because there are no positions below $1$ or above $N$. A pass with $K<K_i$ sets $u\leftarrow i-1$. Every key at a position from $i$ to the old $u$ is at least $K_i>K$, and by the invariant the keys above the old $u$ are greater than $K$. So the claim holds for the new $u$, and $l$ does not change. A pass with $K>K_i$ is symmetric. The window shrinks each pass, because $l\le i\le u$ and the new window excludes $i$. So the loop ends. If it ends with $l>u$, the window is empty and $K$ is not in the table. The sharp form of the end state, $u=l-1$, is Exercise 6.2.1-1.
+
+*A worked run.* Take the $N=11$ keys $12,19,27,34,41,58,63,70,86,92,97$ at the positions $1$ to $11$.
+
+For $K=63$: the window is $1..11$ and $i=6$, $K_6=58<63$, so $l\leftarrow7$. The window is $7..11$ and $i=9$, $K_9=86>63$, so $u\leftarrow8$. The window is $7..8$ and $i=7$, $K_7=63$. The search ends with success at $7$ after $3$ comparisons.
+
+For $K=30$: the window $1..11$, $i=6$, $K_6=58>30$, $u\leftarrow5$. The window $1..5$, $i=3$, $K_3=27<30$, $l\leftarrow4$. The window $4..5$, $i=4$, $K_4=34>30$, $u\leftarrow3$. Now $u<l$ ($3<4$) and the search ends with failure after $3$ comparisons. The key is between $K_3=27$ and $K_4=34$.
+
+*Correctness.* By the invariant, success returns the right position, and failure means that no key equals $K$.
+
+*Cost.* One probe per pass. The next theorems give the exact numbers.
+
+**Program C6.6.2.1.7 (binary search in MIX).** The table of keys is at the locations $\mathrm{KEY}+1$ to $\mathrm{KEY}+N$, the argument $K$ is in location K, and TEMP is a scratch word. The program uses the binary instruction SRB. It uses $rI1=l$, $rI2=u$ and $rI3=i$.
+
+Node: Program 6.2.1B · Lean: not yet stated
+
+```text
+START  ENT1  1          l <- 1
+       ENT2  N          u <- N
+LOOP   ENTA  0,2        rA <- u
+       DECA  0,1        rA <- u - l
+       JAN   FAILURE    to FAILURE if u < l
+       ENTA  0,1        rA <- l
+       INCA  0,2        rA <- l + u
+       SRB   1          rA <- floor((l + u) / 2)
+       STA   TEMP
+       LD3   TEMP       i <- midpoint
+       LDA   K
+       CMPA  KEY,3
+       JE    SUCCESS    to SUCCESS if K = K_i
+       JL    LESS
+       ENT1  1,3        K > K_i: l <- i + 1
+       JMP   LOOP
+LESS   ENT2  -1,3       K < K_i: u <- i - 1
+       JMP   LOOP
+```
+
+*Explanation.* The instructions LDA, STA, LD3, CMPA and the shift SRB take $2u$ each, and the others take $1u$. A pass that continues takes $19u$: the test of the window $3u$ (ENTA, DECA, JAN), the midpoint $2u$ (ENTA, INCA), SRB $2u$, STA $2u$, LD3 $2u$, LDA $2u$, CMPA $2u$, JE $1u$, JL $1u$, and the two instructions of the branch $2u$.
+
+*Example.* For $K=63$ in the $N=11$ table above: $3$ comparisons, a success, so the time is $19\cdot3-6+5=56u$. For $K=30$: $3$ comparisons and a failure, so the time is $19\cdot3+5=62u$.
+
+*Analysis.* Let $C$ be the number of comparisons and $S=1$ for a success, otherwise $0$. The set-up is $2u$. Each of the $C-S$ passes that continue takes $19u$. A successful last pass takes $3+2+2+2+2+2+2+1=16u$ (the branch stops after JE). A failed search adds a last window test of $3u$. So the time is $2+19(C-S)+16S+3(1-S)=19C-6S+5$. With the means of the theorem, the mean time is $19C_N-1$ for a success and $19C'_N+5$ for a failure, that is about $19\lg N-20$ and $19\lg N+5$ units.
+
+*Check.* Memory assumed: the keys and K as above, all other words zero. The time formula $19C-6S+5$ was checked by simulating the program on every argument for $1\le N\le40$. For $N=11$ the means are $C_{11}=3$ and $C'_{11}=\frac{11}3$, so the mean time of a success is $19\cdot3-1=56u$ and of a failure $19\cdot\frac{11}3+5=\frac{224}{3}u\approx74.7u$.
+
+### The exercises
+
+The table of all $30$ exercises of Section 6.2.1 is at the end of the third file.
+
+### Lean
+
+Mathlib has `Nat.log` and `Nat.clog`. The tree $T_N$, the theorem on the least path length and the means of binary search are not stated in Lean yet.
+
+### Notes and history
+
+The idea of binary search is simple, but the details at the ends of the window are easy to get wrong. The form with the two limits $l$ and $u$ and the test $u<l$ is the one that the invariant above proves. Hibbard's relation of 6.2 is the reason why one closed form gives both means.
