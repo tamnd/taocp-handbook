@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Recurrences, shuffling and hard generators
 
@@ -37,25 +37,15 @@ Node: 3.2.2-(3) · Lean: not yet stated
 
 *Example.* Take $m=16$, $d=2$, $a=3$, $c=1$. From $X_0=0$ the sequence is $0,1,6,11,4,13,10,7,8,9,14,3,12,5,2,15$ and then it returns to $0$: the period is $16$, checked by a program. Take $d=2$, $a=5$, $c=1$ instead: the sequence is $0,1,8,9$ and then $0$, the period is $4$.
 
-**Theorem C3.3.2.2.2 (a quadratic generator of full period, TAOCP exercise 3.2.2-8, see Exercise 3.2.2-8).** Let $m=2^k$ with $k\ge2$. If $c$ is odd, $d$ is even and $a-1-d\equiv0 \pmod 4$, then the sequence $X_{n+1}=(dX_n^2+aX_n+c) \bmod m$ has period $m$ for every $X_0$. A program check shows that these three conditions are also necessary for $k=2,\ldots,5$. The handbook proves only the sufficiency.
+**Theorem C3.3.2.2.2 (a quadratic generator of full period, TAOCP Section 3.2.2, exercise 3.2.2-8).** Let $m=2^k$ with $k\ge2$. If $c$ is odd, $d$ is even and $a-1-d\equiv0 \pmod 4$, then the sequence $X_{n+1}=(dX_n^2+aX_n+c) \bmod m$ has period $m$ for every $X_0$. A program check shows that these three conditions are also necessary for $k=2,\ldots,5$. The proof is left to exercise 3.2.2-8.
 
 Node: 3.2.2-thm-quadratic · Lean: not yet stated
 
-*Explanation.* The three conditions say that $a-1$ and $d$ are even and agree modulo $4$, and that $c$ is odd. For $d=0$ they become the conditions of Theorem 3.2.1.2A for $m=2^k$. The point of the proof is that one step adds $c$ plus a multiple of $4$ whose size is controlled by binomial coefficients.
+*Explanation.* The three conditions say that $a-1$ and $d$ are even and agree modulo $4$, and that $c$ is odd. For $d=0$ they become the conditions of Theorem 3.2.1.2A for $m=2^k$.
 
 *Example.* The first example above has $c=1$, $d=2$ and $a-1-d=0$: it is covered, and it has period $16$. The second has $a-1-d=2$, which is not a multiple of $4$: the conditions fail, and the period is $4$. A program ran all triples $(d,a,c)$ modulo $4,8,16,32$ from $X_0=0$ and found that the period is $m$ exactly when the three conditions hold. The numbers of triples with full period are $4,32,256,2048$.
 
-*Proof.* Write $d=2d'$ and $a-1-d=4t$. Then $f(x)=dx^2+ax+c=x+c+d\,x(x+1)+4tx$. Since $x(x+1)/2$ is an integer, $f(x)=x+c+4\varphi(x)$ with $\varphi(x)=d'\,x(x+1)/2+tx$ an integer for every integer $x$. Let $x_0,x_1,\ldots$ be integers with $x_{i+1}=f(x_i)$ and no reduction. Then
-$$x_n-x_0=nc+4\sum_{i<n}\varphi(x_i).\tag{$*$}$$
-Everything is an integer identity, so it holds modulo any power of $2$. The claim to prove by induction on $j\ge2$ is: for every integer start $x_0$ and every $n\ge0$, $x_n\equiv x_0 \pmod{2^j}$ if and only if $2^j\mid n$. The theorem is the case $j=k$ for the start $X_0$.
-
-For $j=2$, equation $(*)$ gives $x_n-x_0\equiv nc \pmod 4$, and $c$ is odd, so $x_n\equiv x_0 \pmod 4$ iff $4\mid n$.
-
-Let $j\ge2$ and assume the claim for $j$. Fix $x_0$. The terms $x_0,\ldots,x_{2^j-1}$ are distinct modulo $2^j$: if $x_i\equiv x_{i'} \pmod{2^j}$ with $i<i'$, the claim for the start $x_i$ gives $2^j\mid i'-i$, which is impossible for $0<i'-i<2^j$. So these $2^j$ terms are all the residues modulo $2^j$, each once. The value $\varphi(x) \bmod 2^{j-1}$ depends only on $x \bmod 2^j$, because $(x+2^j)(x+2^j+1)/2=x(x+1)/2+2^{j-1}(2x+2^j+1)$. Hence for $n=2^j$,
-$$\sum_{i<2^j}\varphi(x_i)\equiv\sum_{x=0}^{2^j-1}\varphi(x)=d'\binom{2^j+1}{3}+t\,2^{j-1}(2^j-1)\pmod{2^{j-1}}.$$
-The second term is a multiple of $2^{j-1}$. The first term is $d'\,2^{j-1}(2^{2j}-1)/3$ with $(2^{2j}-1)/3$ an integer, so it is a multiple of $2^{j-1}$ as well. So the sum is $\equiv0 \pmod{2^{j-1}}$, and $4\sum\equiv0 \pmod{2^{j+1}}$. By $(*)$, $x_{2^j}-x_0\equiv2^jc\equiv2^j \pmod{2^{j+1}}$, which is not $0$. So $x_{2^j}\not\equiv x_0 \pmod{2^{j+1}}$.
-
-For $n=2^{j+1}$ the $2^{j+1}$ terms cover each residue modulo $2^j$ twice, so the sum is $\equiv0 \pmod{2^{j-1}}$ twice over, and $4\sum\equiv0 \pmod{2^{j+1}}$, while $nc\equiv0$. So $x_{2^{j+1}}\equiv x_0 \pmod{2^{j+1}}$. The same holds for every start, so $x_{n+2^{j+1}}\equiv x_n$ for all $n$: the sequence modulo $2^{j+1}$ has a period that divides $2^{j+1}$. If $x_n\equiv x_0 \pmod{2^{j+1}}$, then also modulo $2^j$, so $2^j\mid n$. Write $n=2^ju$. If $u$ were odd, the period $2^{j+1}$ would give $x_n\equiv x_{2^j}\not\equiv x_0 \pmod{2^{j+1}}$. So $u$ is even. Conversely a multiple of $2^{j+1}$ is a multiple of the period. So $x_n\equiv x_0 \pmod{2^{j+1}}$ iff $2^{j+1}\mid n$. $\blacksquare$
+*Proof.* The conditions are the case $m=2^k$ of exercise 3.2.2-8, which asks for the proof, and its solution is in X2, Exercise 3.2.2-8. The handbook does not repeat the argument and uses only the statement and the program check above.
 
 **Definition C3.3.2.2.3 (Coveyou's generator, TAOCP eq. 3.2.2-(4)).** For $m=2^e$ and $X_0\equiv2 \pmod 4$, the sequence is $X_{n+1}=X_n(X_n+1) \bmod 2^e$.
 
@@ -65,7 +55,7 @@ Node: 3.2.2-(4) · Lean: not yet stated
 
 *Example.* With $e=5$ and $X_0=2$: $2,6,10,14,18,22,26,30,2,\ldots$ since $2\cdot3=6$, $6\cdot7=42\equiv10$, $10\cdot11=110\equiv14$. The period is $8=2^{e-2}$. For $e=6$ the period is $16$, for $e=7$ it is $32$, for $e=8$ it is $64$ (checked by a program, for $X_0=2$ and $X_0=6$).
 
-*Proof (period).* Write $X_n=4q_n+2$. Then $X_n(X_n+1)=16q_n^2+20q_n+6=4(4q_n^2+5q_n+1)+2$, so $q_{n+1}=4q_n^2+5q_n+1$, taken modulo $2^{e-2}$. This is a quadratic generator with $d=4$, $a=5$, $c=1$. The conditions of the theorem hold: $c$ is odd, $d$ is even and $a-1-d=0$. For $e\ge4$ the modulus $2^{e-2}$ is at least $4$, so the period of $q_n$ is $2^{e-2}$, and so is the period of $X_n$, since $X_n=4q_n+2$ determines $q_n$ modulo $2^{e-2}$. $\blacksquare$
+*Proof (period).* The period $2^{e-2}$ for $e\ge4$ is exercise 3.2.2-9, which derives it from the quadratic theorem above, and its solution is in X2, Exercise 3.2.2-9. The handbook checks the small cases by program in the example.
 
 *Proof (the middle-square link).* Let $Y_n=2^eX_n$ with $0\le X_n<2^e$, a number of $2e$ bits whose low $e$ bits are zero. Then $Y_n^2+2^eY_n=2^{2e}(X_n^2+X_n)$. Write $X_n(X_n+1)=2^eh+X_{n+1}$ with $0\le X_{n+1}<2^e$. The number is $2^{3e}h+2^{2e}X_{n+1}$. Its bits in positions $e$ to $3e-1$, the middle $2e$ bits, form $2^{e}X_{n+1}=Y_{n+1}$. For $e=6$ and $X_n=10$ a program confirms it: $10\cdot11=110=64+46$, $X_{n+1}=46$, and the middle $12$ bits of $Y_n^2+2^6Y_n$ read $46\cdot 64$. $\blacksquare$
 
@@ -85,17 +75,17 @@ Node: 3.2.2-(7) · Lean: not yet stated
 
 *Example.* With $(l,k)=(2,5)$, $m=16$ and $X_0,\ldots,X_4=3,1,4,1,5$ the next terms are $4,6,8,7,13,11,3,3,10,0,5$: $X_5=X_3+X_0=1+3=4$, $X_6=X_4+X_1=5+1=6$, $X_7=X_5+X_2=4+4=8$.
 
-**Theorem C3.3.2.2.6 (the period of the additive generator, TAOCP Section 3.2.2 and exercise 3.2.2-30).** Let $P(x)=x^k+x^{k-l}+1$ over $\mathbb F_2$. If its reciprocal $x^k+x^l+1$ is a primitive polynomial, then the bit sequence $b_n$ has period $2^k-1$ for every start that is not all even. Hence the period of $X_n$ modulo $2^e$ is a multiple of $2^k-1$. Exercise 3.2.2-30 of the book shows that the period is exactly $2^{e-1}(2^k-1)$. The handbook proves the multiple and checks the exact value on small cases.
+**Theorem C3.3.2.2.6 (the period of the additive generator, TAOCP Section 3.2.2 and exercise 3.2.2-30).** Let $P(x)=x^k+x^{k-l}+1$ over $\mathbb F_2$, the characteristic polynomial of the bit recurrence. If $P$ is a primitive polynomial, then the bit sequence $b_n$ has period $2^k-1$ for every start that is not all even. Hence the period of $X_n$ modulo $2^e$ is a multiple of $2^k-1$. Exercise 3.2.2-30 of the book shows that the period is exactly $2^{e-1}(2^k-1)$. The handbook proves the multiple and checks the exact value on small cases.
 
 Node: 3.2.2-thm-additive · Lean: not yet stated
 
-*Explanation.* This is the reason for the lags. A polynomial of degree $k$ is primitive when $x$ generates the non-zero elements of the field with $2^k$ elements. The reciprocal of a primitive polynomial is primitive, so $P$ and its reciprocal are primitive together.
+*Explanation.* This is the reason for the lags. A polynomial of degree $k$ is primitive when $x$ generates the non-zero elements of the field with $2^k$ elements. The book lists the lags by the trinomial $x^k+x^l+1$, and exercise 3.2.2-24 asks for the proof that the lags $(l,k)$ and $(k-l,k)$ give the same period, so either form may be checked.
 
-*Example.* For $(l,k)=(2,5)$ the polynomial is $x^5+x^3+1$, its reciprocal is $x^5+x^2+1$, and both are primitive. The bit sequence from $3,1,4,1,5$ is $1,1,0,1,1,\ldots$ and has period $31$. The measured periods of $X_n$ modulo $2,4,8,16$ are $31,62,124,248$, that is $2^{e-1}\cdot31$. For lags $(1,4)$ the polynomial $x^4+x^3+1$ is primitive, and the period modulo $16$ is $120=8\cdot15$. For the lags $(24,55)$, $(38,89)$ and $(30,127)$ of Table 3.2.2-table-1 a program checked that $x^k+x^l+1$ is primitive: for $k=55$ it computes $x^{2^{55}-1}=1$ and $x^{(2^{55}-1)/q}\ne1$ for the six primes $q\in\{23,31,89,881,3191,201961\}$ of $2^{55}-1$. For $k=89$ and $k=127$, $2^k-1$ is prime, so it is enough to check that $x^{2^k}\equiv x$.
+*Example.* For $(l,k)=(2,5)$ the polynomial is $x^5+x^3+1$, which a program found primitive. The bit sequence from $3,1,4,1,5$ is $1,1,0,1,1,\ldots$ and has period $31$. The measured periods of $X_n$ modulo $2,4,8,16$ are $31,62,124,248$, that is $2^{e-1}\cdot31$. For lags $(1,4)$ the polynomial $x^4+x^3+1$ is primitive, and the period modulo $16$ is $120=8\cdot15$. For the lags $(24,55)$, $(38,89)$ and $(30,127)$ of Table 3.2.2-table-1 a program checked that $P=x^k+x^{k-l}+1$ is primitive, and also $x^k+x^l+1$: for $k=55$ it computes $x^{2^{55}-1}=1$ and $x^{(2^{55}-1)/q}\ne1$ for the six primes $q\in\{23,31,89,881,3191,201961\}$ of $2^{55}-1$. For $k=89$ and $k=127$, $2^k-1$ is prime, so it is enough to check that $x^{2^k}\equiv x$ (then the powers of $x$ give $2^k-1$ distinct non-zero residues, so the polynomial is irreducible as well).
 
-*Proof.* The sequence $b$ satisfies $b_{n+k}=b_{n+k-l}+b_n$, whose characteristic polynomial is $P$. Let $V$ be the set of all sequences over $\mathbb F_2$ that satisfy this recurrence. A sequence of $V$ is determined by $k$ consecutive terms, so $V$ has $2^k$ elements. Let $T$ be the shift, $(Tb)_n=b_{n+1}$. It is linear and $P(T)=0$ on $V$. The polynomial $Q$, the reciprocal of $P$, is primitive, hence irreducible, and so is $P$. The minimal polynomial of $T$ divides $P$ and has a positive degree, so it equals $P$. So $F=\mathbb F_2[T]$ is a field with $2^k$ elements, and $V$ is a vector space over $F$ of size $2^k$, so of dimension $1$. For $b\neq0$ in $V$ and $N\ge1$, $T^Nb=b$ iff $(T^N-1)b=0$ iff $T^N=1$ in $F$. The order of $T$ in $F^\times$ is the order of a root of $P$, which is the inverse of a root of $Q$, and a primitive $Q$ has roots of order $2^k-1$. So $T^Nb=b$ iff $(2^k-1)\mid N$. Thus $b$ has period $2^k-1$. A start with some odd value gives $b\ne0$. The sequence $X_n$ reduces to $b_n$ modulo $2$, so the period of $b_n$ divides the period of $X_n$. $\blacksquare$
+*Proof.* The sequence $b$ satisfies $b_{n+k}=b_{n+k-l}+b_n$, whose characteristic polynomial is $P$. Let $V$ be the set of all sequences over $\mathbb F_2$ that satisfy this recurrence. A sequence of $V$ is determined by $k$ consecutive terms, so $V$ has $2^k$ elements. Let $T$ be the shift, $(Tb)_n=b_{n+1}$. It is linear and $P(T)=0$ on $V$. The polynomial $P$ is primitive, hence irreducible. The minimal polynomial of $T$ divides $P$ and has a positive degree, so it equals $P$. So $F=\mathbb F_2[T]$ is a field with $2^k$ elements, isomorphic to $\mathbb F_2[x]/(P)$ by $T\mapsto x$, and $V$ is a vector space over $F$ of size $2^k$, so of dimension $1$. For $b\neq0$ in $V$ and $N\ge1$, $T^Nb=b$ iff $(T^N-1)b=0$ iff $T^N=1$ in $F$. The order of $T$ in $F^\times$ is the order of $x$ modulo $P$, which is $2^k-1$ because $P$ is primitive. So $T^Nb=b$ iff $(2^k-1)\mid N$. Thus $b$ has period $2^k-1$. A start with some odd value gives $b\ne0$. The sequence $X_n$ reduces to $b_n$ modulo $2$, so the period of $b_n$ divides the period of $X_n$. $\blacksquare$
 
-**Table (lags that give a long period modulo 2, TAOCP Table 3.2.2-1).** The pairs $(l,k)$ are $(24,55)$, $(38,89)$, $(37,100)$, $(30,127)$, $(83,258)$, $(107,378)$, $(273,607)$, $(1029,2281)$, $(576,3217)$, $(4187,9689)$, $(7083,19937)$, $(9739,23209)$. This is 12 pairs. The book gives each as a trinomial that is primitive modulo $2$.
+**Table (lags that give a long period modulo 2, TAOCP Table 3.2.2-1).** The book lists pairs $(l,k)$ for which the trinomial $x^k+x^l+1$ is primitive modulo $2$, from $k=55$ up to $k$ in the tens of thousands. The handbook uses three of them, $(24,55)$, $(38,89)$ and $(30,127)$, and refers to the book for the rest.
 
 Node: 3.2.2-table-1 · Lean: not yet stated
 
@@ -103,7 +93,7 @@ Node: 3.2.2-table-1 · Lean: not yet stated
 
 *Example.* To use $(38,89)$ the program keeps $89$ numbers, adds the number $38$ places back to the number $89$ places back, and the period modulo $2^e$ is $2^{e-1}(2^{89}-1)$ by the theorem above and exercise 3.2.2-30.
 
-*Proof.* There is no theorem to prove: the entries are facts about polynomials. The handbook checked the three pairs named above, with the test of the example of the theorem, and did not check the other nine.
+*Proof.* There is no theorem to prove: the entries are facts about polynomials. The handbook checked the three pairs named above, with the test of the example of the theorem, and did not check the others.
 
 **Definition C3.3.2.2.7 (the multiplicative lagged generator, TAOCP eq. 3.2.2-(7')).** Let $4\mid m$. The generator is $X_n=(X_{n-l}X_{n-k}) \bmod m$, with all of $X_0,\ldots,X_{k-1}$ odd and not all congruent to $1$ modulo $4$.
 
@@ -113,7 +103,7 @@ Node: 3.2.2-(7') · Lean: not yet stated
 
 *Example.* With $(l,k)=(2,5)$, $m=16$ and start $3,5,7,1,9$ the next terms are $3,13,5,13,13,7,9,3,5,7,3$. The value $t_n=((X_n-1)/2) \bmod 2$ gives $1,0,1,0,0,1,0,0,0,0,1,0,1,0,1,1$ and $t_n=t_{n-2}+t_{n-5} \pmod 2$ holds for $n=5,\ldots,15$.
 
-*Proof.* For odd $x,y$ we have $xy-1=(x-1)(y-1)+(x-1)+(y-1)$, and $(x-1)(y-1)$ is a multiple of $4$. So $(xy-1)/2\equiv(x-1)/2+(y-1)/2 \pmod 2$. Applied to $X_n=X_{n-l}X_{n-k} \bmod m$ with $4\mid m$ it gives $t_n=t_{n-l}+t_{n-k}$. $\blacksquare$
+*Proof.* For odd $x,y$, $xy-1=(x-1)(y-1)+(x-1)+(y-1)$, and $(x-1)(y-1)$ is a multiple of $4$. So $(xy-1)/2\equiv(x-1)/2+(y-1)/2 \pmod 2$. Applied to $X_n=X_{n-l}X_{n-k} \bmod m$ with $4\mid m$ it gives $t_n=t_{n-l}+t_{n-k}$. $\blacksquare$
 
 **Theorem C3.3.2.2.8 (linear recurrences modulo a prime, TAOCP eqs. 3.2.2-(8) and (9)).** Let $p$ be prime and $X_n=(a_1X_{n-1}+\cdots+a_kX_{n-k}) \bmod p$ with $a_k\ne0$ and $(X_0,\ldots,X_{k-1})\neq0$. Let $f(x)=x^k-a_1x^{k-1}-\cdots-a_k$. (a) The period is $p^k-1$ for some start iff $f$ is primitive modulo $p$, that is, iff $f$ is irreducible and $x$ has order $p^k-1$ modulo $f$. Then every non-zero start has this period. (b) The number of primitive polynomials of degree $k$ modulo $p$ is $\varphi(p^k-1)/k$. (c) Let $r=(p^k-1)/(p-1)$. If $f$ is irreducible, then $f$ is primitive iff (i) $(-1)^{k+1}a_k$ is a primitive root modulo $p$ (for $p=2$ this holds always), and (iii) $x^{r/q} \bmod f$ has positive degree for every prime $q\mid r$. In that case also (ii) $x^r\equiv(-1)^{k+1}a_k \pmod f$ holds.
 
@@ -137,7 +127,7 @@ Node: 3.2.2-(10) · Lean: not yet stated
 
 *Example.* Take $k=5$, $A=00101$ and $X_0=00001$. The states are $00001$, $00010$, $00100$, $01000$, $10000$, then $00101$, $01010$, $10100$, $01101$, $11010$, $10001$, $00111$, and so on, the $31$ states of the period. The low bits give the sequence $1000010010110011111000110111010$ and then it repeats.
 
-**Corollary C3.3.2.2.10 (the period and the windows, TAOCP Section 3.2.2 and exercise 3.2.2-16).** If $f$ is primitive, the states $X_n$ have period $2^k-1$ and run through all non-zero words. The output bits obey $b_{n+k}=a_1b_{n+k-1}+\cdots+a_kb_n$. Every block of $k$ consecutive bits of the period occurs exactly once, except the block of zeros.
+**Corollary C3.3.2.2.10 (the period and the windows, TAOCP Section 3.2.2 and exercise 3.2.2-16).** If $f$ is primitive, the states $X_n$ have period $2^k-1$ and run through all non-zero words. The output bits obey $b_{n+k}=a_1b_{n+k-1}+\cdots+a_kb_n$ (exercise 3.2.2-16). Every block of $k$ consecutive bits of the period occurs exactly once, except the block of zeros.
 
 Node: 3.2.2-cor-windows · Lean: not yet stated
 
@@ -145,7 +135,7 @@ Node: 3.2.2-cor-windows · Lean: not yet stated
 
 *Example.* For $x^5+x^2+1$ the $31$ blocks of $5$ output bits that start at the positions $0,\ldots,30$ of the sequence above are all distinct, and none is $00000$ (checked by a program). The recurrence $b_{n+5}=b_{n+2}+b_n$ holds for $n=0,\ldots,25$.
 
-*Proof.* The state after $n$ steps is $x^nX_0$ modulo $f$. When $f$ is primitive, $x$ has order $2^k-1$, so $X_n$ has period $2^k-1$ and $x^0,\ldots,x^{2^k-2}$ are all non-zero residues. The output bit is a linear function $L$ of the state, and $b_{n+k}=L(x^{n+k}X_0)$ with $x^k=a_1x^{k-1}+\cdots+a_k$, giving the recurrence. The window $(b_n,\ldots,b_{n+k-1})$ is a linear function of the state $s=x^nX_0$. It is injective: if the window is zero, the recurrence gives $b_{n+i}=L(x^is)=0$ for all $i\ge0$, so $L$ vanishes on $\mathbb F_2[x]s$, which is the whole field since $s\ne0$, and $L\ne0$ is a contradiction. So the $2^k-1$ different non-zero states give $2^k-1$ different non-zero windows. $\blacksquare$
+*Proof.* The state after $n$ steps is $x^nX_0$ modulo $f$. When $f$ is primitive, $x$ has order $2^k-1$, so $X_n$ has period $2^k-1$ and $x^0,\ldots,x^{2^k-2}$ are all non-zero residues. The recurrence of the bits is exercise 3.2.2-16, and the rest of the proof does not use it. The output bit is the constant coefficient of the state, a non-zero linear function $L$, so $b_n=L(x^nX_0)$. The window $(b_n,\ldots,b_{n+k-1})$ is $(L(s),L(xs),\ldots,L(x^{k-1}s))$ with $s=x^nX_0$, a linear function of $s$. It is injective: $f$ is irreducible, so $\mathbb F_2[x]/(f)$ is a field, and for $s\ne0$ the elements $s,xs,\ldots,x^{k-1}s$ are $s$ times a basis, hence a basis. A zero window makes $L$ vanish on a basis, so $L=0$, a contradiction. So the $2^k-1$ different non-zero states give $2^k-1$ different non-zero windows. $\blacksquare$
 
 **Definition C3.3.2.2.11 (the inversive congruential generator, TAOCP eq. 3.2.2-(12)).** Let $p$ be prime and $a\ne0$. The state set is $\{0,1,\ldots,p-1,\infty\}$, with $0^{-1}=\infty$, $\infty^{-1}=0$ and $x^{-1}$ the inverse modulo $p$ otherwise. The sequence is $X_{n+1}=(aX_n^{-1}+c)$ reduced modulo $p$, with $a\cdot\infty+c=\infty$.
 
@@ -181,7 +171,7 @@ Node: Algorithm 3.2.2A · Lean: not yet stated
 | 5 | 0 | 2 | $81230+15002=96232$ | 96232 | 96232, 30130, 15002, 85124, 15131 |
 | 6 | 4 | 1 | $15131+30130=45261$ | 45261 | 96232, 30130, 15002, 85124, 45261 |
 
-These are $X_5,\ldots,X_{10}$, and each is $X_{n-2}+X_{n-5} \bmod10^5$ (a program checked the first seven outputs against the recurrence).
+These are $X_5,\ldots,X_{10}$, and each is $X_{n-2}+X_{n-5} \bmod10^5$ (a program checked these six outputs against the recurrence).
 
 *Correctness.* Invariant: before the call that outputs $X_n$, the term $X_{n-t}$ sits in the cell $(r+t) \bmod k$ for $1\le t\le k$, and $s=(r+l) \bmod k$. At the start $n=k$, $r=k-1$ and the term $X_{k-t}$ sits in the cell $t-1=(k-1+t) \bmod k$, so the invariant holds, and $s=(k-1+l) \bmod k=l-1$. The call writes $X_n=X_{n-l}+X_{n-k}$ into the cell of $X_{n-k}$, which is the cell $r$. Then $n$ grows by $1$ and $r$ falls by $1$ modulo $k$. A term that was $X_{n-t}$ is now $X_{n'-(t+1)}$ and sits in the cell $(r+t) \bmod k=(r'+(t+1)) \bmod k$, as the invariant asks, and the new term $X_n=X_{n'-1}$ sits in the cell $r=(r'+1) \bmod k$. The pointer $s$ falls with $r$, so $s=(r+l) \bmod k$ stays true. The cells $r$ and $s$ differ, since $0<l<k$.
 
@@ -207,11 +197,11 @@ GEN   LDA   Y,6        rA <- Y[r]
       ENT6  4          r <- k - 1
 ```
 
-*A worked run.* Take decimal MIX, $w=10^5$, with the table and the registers of the run above: `Y` $=[81230,45006,99871,3894,70125]$, rI5 $=1$, rI6 $=4$. Call 1: LDA gives $70125$, ADD $Y[1]=45006$ gives $115131$, which overflows, so rA $=15131$ and the overflow toggle is on; STA writes $15131$ into $Y[4]$; DEC5 gives rI5 $=0$ and J5NN jumps; DEC6 gives rI6 $=3$ and J6NN jumps. Call 2: rA $=3894+81230=85124$, no overflow; rI5 becomes $-1$, so ENT5 sets rI5 $=4$; rI6 becomes $2$. The outputs are those of the table above.
+*A worked run.* Take decimal MIX with $B=100$, so $w=10^{10}$, and the table of the run above times $10^5$: `Y` $=[8123000000,4500600000,9987100000,389400000,7012500000]$, rI5 $=1$, rI6 $=4$. Call 1: LDA gives $7012500000$, ADD $Y[1]=4500600000$ gives $11513100000$, which overflows, so rA $=1513100000$ and the overflow toggle is on; STA writes $1513100000$ into $Y[4]$; DEC5 gives rI5 $=0$ and J5NN jumps; DEC6 gives rI6 $=3$ and J6NN jumps. Call 2: rA $=389400000+8123000000=8512400000$, no overflow; rI5 becomes $-1$, so ENT5 sets rI5 $=4$; rI6 becomes $2$. The outputs are those of the table above times $10^5$, since $(10^5x+10^5y) \bmod 10^{10}=10^5((x+y) \bmod 10^5)$.
 
 *Correctness.* The program is the algorithm: LDA, ADD and STA are the first step. The pair DEC and J..NN followed by ENT is the second step, with $k-1=4$. Since ADD keeps the low five bytes when the sum is too large, rA is $(Y[r]+Y[s]) \bmod w$.
 
-*Cost.* LDA, ADD and STA take $2u$ each. DEC5 and DEC6 take $1u$ each, J5NN and J6NN $1u$ each, and each ENT takes $1u$ and runs once in every $5$ calls for each register. So a call takes $10u$ plus $2/k$ on average, $10.4u$ here. The step with a multiplication, the program of Section 3.2.1.3, takes $16u$ and the shift-and-add step $7u$.
+*Cost.* LDA, ADD and STA take $2u$ each. DEC5 and DEC6 take $1u$ each, J5NN and J6NN $1u$ each, and each ENT takes $1u$ and runs once in every $5$ calls for each register. So a call takes $10u$ plus $2/k$ on average, $10.4u$ here, including the store of the new number. The step with a multiplication, the program of Section 3.2.1.1, takes $16u$ and the shift-and-add step of Section 3.2.1.3 takes $7u$; with the store of the result they take $18u$ and $9u$.
 
 **Algorithm C3.3.2.2.14 (shuffling one sequence with another, TAOCP Algorithm 3.2.2M).** Input: two generators of sequences $X_0,X_1,\ldots$ and $Y_0,Y_1,\ldots$ of numbers in $[0,m)$, with $m$ the modulus of $\langle Y_n\rangle$, and a table size $k$. Output: a new sequence.
 
@@ -275,9 +265,9 @@ Node: Algorithm 3.2.2B · Lean: not yet stated
 | 3 | 0 | 9 | 6 | 6, 4, 5, 2 |
 | 4 | 2 | 5 | 11 | 6, 4, 11, 2 |
 | 5 | 1 | 4 | 8 | 6, 8, 11, 2 |
-| 6 | 2 | 11 | 13 | 6, 8, 13, 2 |
-| 7 | 2 | 13 | 10 | 6, 8, 10, 2 |
-| 8 | 1 | 8 | 15 | 6, 15, 10, 2 |
+| 6 | 1 | 8 | 13 | 6, 13, 11, 2 |
+| 7 | 2 | 11 | 10 | 6, 13, 10, 2 |
+| 8 | 2 | 10 | 15 | 6, 13, 15, 2 |
 
 The 24 first outputs are $0,3,9,5,4,8,11,10,15,2,6,13,1,14,0,5,3,7,4,6,11,12,2,9$.
 
@@ -321,7 +311,7 @@ Node: 3.2.2-(15) · Lean: not yet stated
 
 *Example.* Let $X_{n+1}=(9X_n+5) \bmod 16$ from $3$ (period $16$), $Y_{n+1}=(4Y_n+1) \bmod 9$ from $2$ (period $9$) and $m=16$. Then $Z_n$ begins $1,0,4,13,4,0,1,0,4,6,13,9$ and has period $144$ (found by a program).
 
-**Definition C3.3.2.2.19 (discarding terms, TAOCP Section 3.2.2).** Choose $t\ge s$. Run a generator $t$ steps at a time, use the first $s$ numbers of each block and discard the other $t-s$. For $(7)$ the scheme with $s=55$ and $t=500$ is used in the book.
+**Definition C3.3.2.2.19 (discarding terms, TAOCP Section 3.2.2).** Choose $t\ge s$. Run a generator $t$ steps at a time, use the first $s$ numbers of each block and discard the other $t-s$. For $(7)$ Lüscher's scheme takes $s=55$ and $t=500$.
 
 Node: 3.2.2-def-discard · Lean: not yet stated
 
@@ -339,14 +329,14 @@ Node: 3.2.2-(16) · Lean: not yet stated
 
 *Proof (squaring permutes the squares).* The squares of units modulo a prime $p\equiv3 \pmod 4$ form a group $Q_p$ of order $(p-1)/2$, which is odd. In a group of odd order $s$, squaring is injective: $u^2=v^2$ gives $(uv^{-1})^2=1$, and an element of odd order whose square is $1$ is $1$. So squaring is a bijection of $Q_p$. By the Chinese remainder theorem the squares of units modulo $M$ are $Q_p\times Q_q$ and squaring acts on both factors, so it is a bijection there. For $M=77$ the group has $3\cdot5=15$ elements and is cyclic of order $15$. Squaring is then doubling in $\mathbb Z_{15}$. The elements of order $1,3,5,15$ lie on cycles of length $1,2,4,4$, since $\operatorname{ord}_1(2)=1$, $\operatorname{ord}_3(2)=2$, $\operatorname{ord}_5(2)=4$, $\operatorname{ord}_{15}(2)=4$. The cycles are $1+2+4+8=15$ elements: one fixed point, one cycle of $2$ and three cycles of $4$. $\blacksquare$
 
-**Analysis C3.3.2.2.21 (the cost of each method, TAOCP Section 3.2.2).** The times below are for MIX in units $u$, per number.
+**Analysis C3.3.2.2.21 (the cost of each method, TAOCP Section 3.2.2).** The times below are for MIX in units $u$, per number, and each includes the store of the new number.
 
 Node: 3.2.2-analysis-cost · Lean: not yet stated
 
 | Method | Program | Time per number |
 |---|---|---|
-| linear, $m=w$, with multiplication | Section 3.2.1.1 | $16u$ |
-| linear, $a=B^2+1$, shift and add | Section 3.2.1.3 | $7u$ |
+| linear, $m=w$, with multiplication | Section 3.2.1.1 | $18u$ |
+| linear, $a=B^2+1$, shift and add | Section 3.2.1.3 | $9u$ |
 | additive, table of $5$ words | Program 3.2.2A | $10.4u$ |
 | shuffle (Program 3.2.2-(14)) with the shift-and-add generator | Program 3.2.2-(14) | $17u$ |
 | squaring modulo $M$ | not programmed | one multiplication and one division of numbers of $r$ bits |
@@ -362,7 +352,7 @@ The table lists the 37 exercises of Section 3.2.2.
 | 3.2.2-1 | 12 | ▶ | informal | not yet stated | X2, Exercise 3.2.2-1 |
 | 3.2.2-2 | 20 | M | K1 | not yet stated | X2, Exercise 3.2.2-2 |
 | 3.2.2-3 | 23 |  | K3 | not yet stated | X2, Exercise 3.2.2-3 |
-| 3.2.2-4 | 10 |  | informal | not yet stated | X2, Exercise 3.2.2-4 |
+| 3.2.2-4 | 00 |  | informal | not yet stated | X2, Exercise 3.2.2-4 |
 | 3.2.2-5 | 20 | ▶ | informal | not yet stated | X2, Exercise 3.2.2-5 |
 | 3.2.2-6 | 10 |  | informal | not yet stated | X2, Exercise 3.2.2-6 |
 | 3.2.2-7 | 20 |  | K1 | not yet stated | X2, Exercise 3.2.2-7 |
@@ -397,7 +387,7 @@ The table lists the 37 exercises of Section 3.2.2.
 | 3.2.2-36 | 25 | M | K1 | not yet stated | X2, Exercise 3.2.2-36 |
 | 3.2.2-37 | 32 | ▶ HM | K1 | not yet stated | X2, Exercise 3.2.2-37 |
 
-Do the exercises in the order of the table. Exercises 8 (the quadratic generator), 15 (the period of Algorithm 3.2.2M), 16 and 18 (the bit generator), 30 and 31 (the periods of $(7)$ and $(7')$) and 35 and 37 (the inversive generator) carry the theory that this chapter proves in part. Exercises 3 and 5 compare Algorithms 3.2.2M and 3.2.2B and are the best first test of the two run tables above.
+Do the exercises in the order of the table. Exercises 8 (the quadratic generator), 15 (the period of Algorithm 3.2.2M), 16 and 18 (the bit generator), 30 and 31 (the periods of $(7)$ and $(7')$) and 35 and 37 (the inversive generator) carry the theory that this chapter states or proves in part. Exercises 3 and 5 compare Algorithms 3.2.2M and 3.2.2B and are the best first test of the two run tables above.
 
 ### Lean
 
@@ -405,6 +395,6 @@ The project tamnd/taocp-lean has no Volume 2 file for this section. A Lean model
 
 ### Notes and history
 
-The book credits the quadratic method with $m=2^e$ to Coveyou, the lags $(24,55)$ to Mitchell and Moore (1958), the shuffle of Algorithm 3.2.2M to MacLaren and Marsaglia, Algorithm 3.2.2B to Bays and Durham, the discarding of terms to Lüscher, and the inversive generator to Eichenauer and Lehn. The squaring generators are credited to Blum, Blum and Shub. The proof that their bits are hard to predict is in Section 3.5. The book also records that lagged Fibonacci generators fail a simple random walk test (exercise 3.3.2-31). A later section of this volume returns to it.
+The book credits the method $X_{n+1}=X_n(X_n+1) \bmod 2^e$ to R. R. Coveyou, the lag-$k$ recurrence to Green, Smith and Klem (1959), the lags $(24,55)$ to Mitchell and Moore (1958), the multiplicative form $(7')$ to Marsaglia (1984), the shuffle of Algorithm 3.2.2M to MacLaren and Marsaglia (1965), Algorithm 3.2.2B to Bays and Durham (1976), and the inversive generator to Eichenauer and Lehn (1986). The idea of discarding numbers goes back to J. Todd and O. Taussky Todd (1956), and the scheme that uses $55$ numbers of every $500$ is due to Martin Lüscher (1994). Rule $(16)$ is due to Blum, Blum and Shub (1986), and rule $(17)$, the muddle-square method, to Leonid Levin. The proof that their bits are hard to predict is in Section 3.5. The book also records that lagged Fibonacci generators fail a simple random walk test (exercise 3.3.2-31). A later section of this volume returns to it.
 
-The handbook proves the sufficiency of the quadratic conditions and not their necessity. It proves that the period of the additive generator is a multiple of $2^k-1$, and not the exact value $2^{e-1}(2^k-1)$, which exercise 3.2.2-30 gives. It proves the criteria of the linear recurrence test for irreducible $f$, and it checked the full criteria by program on small $(p,k)$.
+The handbook leaves the quadratic conditions and the period of Coveyou's sequence to exercises 3.2.2-8 and 3.2.2-9. It proves that the period of the additive generator is a multiple of $2^k-1$, and not the exact value $2^{e-1}(2^k-1)$, which exercise 3.2.2-30 gives. It proves the criteria of the linear recurrence test for irreducible $f$, and it checked the full criteria by program on small $(p,k)$.
