@@ -1,0 +1,3 @@
+# Numerical distributions
+
+Section 3.4.1 of TAOCP turns the uniform numbers of Sections 3.2 and 3.3 into the numbers that a program needs: a choice among finitely many cases, a real number with a given density, a normal deviate, an exponential or gamma deviate, a Poisson or binomial count. This chapter proves why each method gives the law that it claims, runs each algorithm by hand on small inputs, and checks every constant and every cost by exact computation and by simulation with a seeded generator. The tools are the change of variables of P4 and the probability that a point of the plane falls in a region.
