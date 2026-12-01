@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- C5: Section 5.2.1 third part (list insertion, multiple lists, the mean cost by harmonic sums) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.2.1 second part (Shellsort, the theorem on ordered files, the bound for the gaps 2^k-1) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.2.1 first part (straight, binary and two-way insertion) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.2.4 (merging: mean cost of one merge, straight, natural and list merge sort, pass counts, largest number of comparisons) (Refers to tamnd/taocp#7, S6).

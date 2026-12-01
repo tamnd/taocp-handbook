@@ -42,7 +42,7 @@ Node: 5.2.4-def-merge · Lean: not yet stated
 
 *Example 2.* The files $(5_a,\ 9)$ and $(5_b,\ 7)$, where the subscripts name two records with the same key, merge stably to $5_a\ 5_b\ 7\ 9$.
 
-**Theorem C5.5.2.4.3 (the mean cost of a merge, TAOCP exercise 5.2.4-2).** Let each of the $\binom{m+n}{m}$ ways to interleave the $m$ records of $x$ and the $n$ records of $y$ be equally likely. Then the mean number of comparisons of Algorithm C5.5.2.4.2 is $m+n-\frac m{n+1}-\frac n{m+1}$.
+**Theorem C5.5.2.4.2 (the mean cost of a merge, TAOCP exercise 5.2.4-2).** Let each of the $\binom{m+n}{m}$ ways to interleave the $m$ records of $x$ and the $n$ records of $y$ be equally likely. Then the mean number of comparisons of Algorithm C5.5.2.4.2 is $m+n-\frac m{n+1}-\frac n{m+1}$.
 
 Node: 5.2.4-thm-merge-mean · Lean: not yet stated
 
@@ -54,7 +54,7 @@ Node: 5.2.4-thm-merge-mean · Lean: not yet stated
 
 *Example 2.* For $m=1$, $n=3$: $4-\frac14-\frac32=\frac94$. Table 1 lists more values.
 
-**Theorem C5.5.2.4.5 (the cost of straight merge sort, TAOCP Section 5.2.4).** (a) If $N=2^k$, Algorithm C5.5.2.4.4 makes at least $\frac N2\lg N$ and at most $N\lg N-N+1$ comparisons, and both bounds are reached. (b) For every $N$, the largest number of comparisons is given by $c(1)=0$ and $c(N)=c(2^q)+c(N-2^q)+N-1$ for $2^q<N\le2^{q+1}$, with $c(2^q)$ from part (a). In the binary form $N=2^{e_1}+\cdots+2^{e_t}$ with $e_1>\cdots>e_t$, it is $1-2^{e_t}+\sum_{k=1}^{t}(e_k+k-1)2^{e_k}$.
+**Theorem C5.5.2.4.3 (the cost of straight merge sort, TAOCP Section 5.2.4).** (a) If $N=2^k$, Algorithm C5.5.2.4.4 makes at least $\frac N2\lg N$ and at most $N\lg N-N+1$ comparisons, and both bounds are reached. (b) For every $N$, the largest number of comparisons is given by $c(1)=0$ and $c(N)=c(2^q)+c(N-2^q)+N-1$ for $2^q<N\le2^{q+1}$, with $c(2^q)$ from part (a). In the binary form $N=2^{e_1}+\cdots+2^{e_t}$ with $e_1>\cdots>e_t$, it is $1-2^{e_t}+\sum_{k=1}^{t}(e_k+k-1)2^{e_k}$.
 
 Node: 5.2.4-thm-merge-cost · Lean: not yet stated
 
@@ -68,7 +68,7 @@ Node: 5.2.4-thm-merge-cost · Lean: not yet stated
 
 *Example 2.* $N=6=2^2+2^1$: $e_1=2,e_2=1$ and the formula gives $1-2+(2+0)\cdot4+(1+1)\cdot2=11$. The recurrence gives $c(6)=c(4)+c(2)+5=5+1+5=11$.
 
-**Theorem C5.5.2.4.7 (passes of the merge sorts, TAOCP eq. 5.2.4(1) and (2)).** (a) Algorithm C5.5.2.4.4 makes $\lceil\lg N\rceil$ passes. (b) If the input has $r\ge1$ runs, Algorithm C5.5.2.4.6 makes at most $\lceil\lg r\rceil$ passes. (c) In both algorithms the comparisons of one pass are at most the number of records minus the number of merges, and the total is the sum over the passes.
+**Theorem C5.5.2.4.4 (passes of the merge sorts, TAOCP eq. 5.2.4(1) and (2)).** (a) Algorithm C5.5.2.4.4 makes $\lceil\lg N\rceil$ passes. (b) If the input has $r\ge1$ runs, Algorithm C5.5.2.4.6 makes at most $\lceil\lg r\rceil$ passes. (c) In both algorithms the comparisons of one pass are at most the number of records minus the number of merges, and the total is the sum over the passes.
 
 Node: 5.2.4-(1) · Lean: not yet stated
 
@@ -80,7 +80,7 @@ Node: 5.2.4-(1) · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Algorithm C5.5.2.4.2 (two-way merge, TAOCP Algorithm 5.2.4M).** Input: ordered files $x_1..x_m$ and $y_1..y_n$. Output: the stable merge $z$.
+**Algorithm C5.5.2.4.5 (two-way merge, TAOCP Algorithm 5.2.4M).** Input: ordered files $x_1..x_m$ and $y_1..y_n$. Output: the stable merge $z$.
 
 Node: Algorithm 5.2.4M · Lean: not yet stated
 
@@ -105,7 +105,7 @@ procedure Merge(x, m, y, n):
 
 *Cost.* Each comparison outputs one record, and the copy outputs the rest. So the number of comparisons is $m+n-t$, where $t$ is the length of the copied rest. It lies between $\min(m,n)$ and $m+n-1$ for $m,n\ge1$.
 
-**Algorithm C5.5.2.4.4 (straight two-way merge sort, TAOCP Algorithm 5.2.4S).** Input: $R_1..R_N$. Output: the records sorted stably.
+**Algorithm C5.5.2.4.6 (straight two-way merge sort, TAOCP Algorithm 5.2.4S).** Input: $R_1..R_N$. Output: the records sorted stably.
 
 Node: Algorithm 5.2.4S · Lean: not yet stated
 
@@ -129,7 +129,7 @@ procedure StraightMergeSort(R, N):
 
 *Cost.* The passes are exactly $\lceil\lg N\rceil$, whatever the input. Each pass moves every record once.
 
-**Algorithm C5.5.2.4.6 (natural two-way merge sort, TAOCP Algorithm 5.2.4N).** Input: $R_1..R_N$. Output: the records sorted stably.
+**Algorithm C5.5.2.4.7 (natural two-way merge sort, TAOCP Algorithm 5.2.4N).** Input: $R_1..R_N$. Output: the records sorted stably.
 
 Node: Algorithm 5.2.4N · Lean: not yet stated
 
