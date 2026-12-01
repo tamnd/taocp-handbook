@@ -5,12 +5,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
-<<<<<<< HEAD
 - X1: solutions of the exercises 1 to 22 of Section 2.3.2.
-=======
-
 - X1: solutions of the exercises 1 to 15 of Section 2.3.4.4.
->>>>>>> c523d3d (X1: solutions of the exercises 1 to 15 of Section 2.3.4.4)
 - P1 Chapter 6 (Recursion and structural induction): recursive definitions, lists and trees, recursive algorithms, with 30 exercises and their solutions.
 - X1: solutions of the exercises 1 to 24 of Section 2.2.6.
 - P1 Chapter 5 (Strong induction and well ordering): strong induction, well ordering and the division theorem, the gcd, Bezout and the proof of Algorithm 1.1E, with 30 exercises and their solutions.
@@ -26,6 +22,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 1 to 15 of Section 2.4.
 - X1: solutions of the exercises 1 to 18 of Section 2.3.1.
 - P1 Chapter 2, Sets, functions and finite counting: sets, functions, the counting rules and the pigeonhole principle, with 28 exercises and their solutions.
+- X1: solutions of the exercises 19 to 37 of Section 2.3.1.
 - P1 Chapter 1, Logic and quantifiers: statements, the laws of logic and quantifiers, with 28 exercises and their solutions.
 - P1: the outline and the volume file.
 - C2: the outline of Information structures (Sections 2.1 to 2.6) and `volume.yaml`.
