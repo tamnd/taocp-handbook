@@ -8,7 +8,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-opus-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Digraphs and tournaments
 
@@ -53,7 +53,7 @@ Lean: not yet stated in Mathlib in this form.
 
 **Definition P8.3.7 (directed walk, reachability, connectivity).** A *directed walk* is a sequence $v_0, a_1, v_1, \dots, a_k, v_k$ in which $a_i$ is an arc with the tail $v_{i-1}$ and the head $v_i$. A directed walk with no repeated vertex is a *directed path*, and one with $v_k = v_0$, $k \ge 1$ and no other repeated vertex is a *directed cycle*. The vertex $v$ is *reachable* from $u$ if there is a directed walk from $u$ to $v$, where the walk of length $0$ is allowed. The digraph is *strongly connected* if each vertex is reachable from each other, and *weakly connected* if its underlying graph, which forgets the directions, is connected.
 
-Lean: strong connectivity is not stated in the project.
+Lean: Mathlib has strong connectivity of a quiver as `Quiver.IsStronglyConnected`.
 
 **Example P8.3.8.** In $E$ the vertex $7$ is reachable from $1$ by $1, 7$ and by $1, 2, 3, 4, 5, 6, 7$. The vertex $1$ is not reachable from $7$, since $7$ has no out-arc. So $E$ is weakly connected and not strongly connected.
 
@@ -61,7 +61,7 @@ Lean: strong connectivity is not stated in the project.
 
 **Proposition P8.3.10 (strong components).** The relation "$u$ is reachable from $v$ and $v$ is reachable from $u$" is an equivalence relation on the vertices. Its classes are the *strong components*. A digraph is strongly connected if and only if each non-empty proper subset $S$ of the vertices has an arc that leaves $S$, that is, with the tail in $S$ and the head outside.
 
-Lean: not yet stated in Mathlib in this form.
+Lean: Mathlib has this relation as `Quiver.stronglyConnectedSetoid` and its classes as `Quiver.StronglyConnectedComponent`. The test by leaving arcs is not in Lean yet.
 
 *Proof.* The relation is reflexive by the walk of length $0$, symmetric by its definition, and transitive since two walks join. For the second claim, let $G$ be strongly connected and $S$ a proper non-empty subset. Take $u \in S$ and $v \notin S$. A directed walk from $u$ to $v$ starts in $S$ and ends outside, so some arc of it leaves $S$. Conversely, suppose that every such $S$ has a leaving arc and fix a vertex $u$. Let $S$ be the set of vertices reachable from $u$. No arc leaves $S$, since its head would be reachable too. So $S$ is not a proper subset, and $S = V$. So $u$ reaches all vertices, and this holds for each $u$. $\square$
 
@@ -117,7 +117,7 @@ Lean: not yet stated in Mathlib.
 
 ### Examples
 
-**Example P8.3.27.** *Counting.* A program lists all tournaments on $n \le 5$ vertices and counts the isomorphism classes: $1, 1, 2, 4, 12$ for $n = 1, \dots, 5$. The number of different score sequences, sorted, is $1, 1, 2, 4, 9, 22$ for $n = 1, \dots, 6$. For $n = 4$ they are $(0,1,2,3)$, $(0,2,2,2)$, $(1,1,1,3)$ and $(1,1,2,2)$.
+**Example P8.3.27.** *Counting.* For $n = 3$ a tournament is either transitive, with the scores $0, 1, 2$, or a directed triangle, with the scores $1, 1, 1$. So there are $2$ tournaments on $3$ vertices up to isomorphism, and $2$ sorted score sequences. For $n = 1, \dots, 5$ the numbers of tournaments up to isomorphism are $1, 1, 2, 4, 12$, and for $n = 1, \dots, 6$ the numbers of sorted score sequences are $1, 1, 2, 4, 9, 22$.
 
 **Example P8.3.28.** *Strong digraphs.* The number of strongly connected digraphs without loops and parallel arcs on $n$ labelled vertices is $1, 1, 18, 1606$ for $n = 1, 2, 3, 4$. For $n = 3$ there are $2^6 = 64$ digraphs, of which $18$ are strongly connected.
 
@@ -134,8 +134,8 @@ Lean: not yet stated in Mathlib.
 
 ### Lean
 
-Mathlib has `Digraph` and `Quiver`. The strong connectivity, the strong components as classes, the condensation, the theorem of Rédei and the facts about scores are not stated in the project, and this section marks them as not stated.
+Mathlib has `Digraph` and `Quiver`. For quivers it has `Quiver.IsStronglyConnected` and the strong components as `Quiver.StronglyConnectedComponent`, the classes of `Quiver.stronglyConnectedSetoid`. The condensation, the theorem of Rédei and the facts about scores are not in Lean yet.
 
 ### Notes and history
 
-The strong components and the condensation are old tools of the theory of automata and of the analysis of programs. The theorem of Rédei is from 1934. The names king and score come from the language of tournaments in which a game is played between each pair of players. TAOCP Section 2.3.4.2 gives the terms of a digraph, and Section 7.2.2.1 uses the digraph of the moves of a puzzle. `BoMu08` Chapter 2 treats the digraphs and the tournaments.
+The strong components and the condensation are old tools of the theory of automata and of the analysis of programs. The theorem of Rédei is from 1934. The names king and score come from the language of tournaments in which a game is played between each pair of players. TAOCP Section 2.3.4.2 gives the terms of a digraph. `BoMu08` Chapter 2 treats the digraphs and the tournaments.
