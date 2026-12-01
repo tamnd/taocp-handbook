@@ -4,6 +4,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Added
+
+- P1: the outline and the volume file.
+
 ## v0.0.7 - 2026-12-01
 
 ### Added
