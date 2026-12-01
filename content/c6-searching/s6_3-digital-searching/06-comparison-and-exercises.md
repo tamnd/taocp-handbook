@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Comparison and exercises
 
@@ -19,11 +19,11 @@ This part puts the constants of the section side by side, compares digital searc
 
 ### The ideas
 
-**Same leading term, different constants.** For random bits every method of the section reads $\lg N$ digits plus a constant. The constants differ by a few bits, and the oscillating terms are of size $10^{-6}$ or less, so for practical purposes they can be ignored.
+**Same leading term, different constants.** For random bits every method of the section reads $\lg N$ digits plus a constant. The constants differ by a few bits. The oscillating terms have amplitudes between $1.7\cdot10^{-7}$ (the successful search in a digital search tree) and $1.5\cdot10^{-5}$ (the failing search in a trie), so for practical purposes they can be ignored.
 
-**Space is the other axis.** The trie uses about $N/\ln2$ nodes of $M$ cells. The digital search tree and Patricia use $N$ and $N-1$ nodes of two links.
+**Space is the other axis.** An $M$-ary trie uses about $N/\ln M$ nodes of $M$ cells, which is $1.4427N$ nodes for $M=2$. The digital search tree and Patricia use $N$ and $N-1$ nodes of two links.
 
-**No comparison of keys.** The search reads digits, so the cost does not depend on the length of the keys beyond the digits that are read, and the order of the keys is kept, so range queries and prefix queries work. Hashing loses the order.
+**Few comparisons of whole keys.** The branch is chosen by a digit and not by a comparison. A trie and Patricia compare the argument with a whole key only once, at the end. A digital search tree tests the argument for equality with the key of each node on its path. The trie and Patricia keep the keys in lexicographic order, so range queries and prefix queries work. The digital search tree does not keep the order, and hashing loses it too.
 
 ### Definitions, results and proofs
 
@@ -33,13 +33,13 @@ Node: 6.3-cmp-digital · Lean: not yet stated
 
 *Explanation.* Here $\kappa=1.33275$, $\lambda=-0.10995$ and $s=-1.71664$. The three structures store the same keys, and the constants are the proved or tabulated values of the fourth and fifth files.
 
-*Example.* For $N=1000$ the three successful searches read $11.30$, $8.26$ and $9.69$ bits (trie, digital search tree, Patricia), and the failing ones read $9.86$, $10.30$ and $9.65$.
+*Example.* For $N=1000$ the three successful searches read $11.30$, $8.26$ and $10.30$ bits (trie, digital search tree, Patricia), and the failing ones read $9.86$, $9.69$ and $9.65$.
 
 *Example.* A binary search tree of $1000$ random keys makes about $11.99$ comparisons for a successful search, with $2(1+1/N)H_N-3$, and a perfectly balanced tree makes $8.99$. The digital search tree reads fewer bits than the random search tree compares, but each step is a bit test and not a comparison of a whole key.
 
 | structure | successful | failing | space for $N$ keys |
 |---|---|---|---|
-| trie | $\lg N+1.33275$ | $\lg N-0.10995$ | $1.4427N$ nodes of $M$ cells |
+| trie | $\lg N+1.33275$ | $\lg N-0.10995$ | $N/\ln M$ nodes of $M$ cells, $1.4427N$ for $M=2$ |
 | digital search tree | $\lg N-1.71664$ | $\lg N-0.27395$ | $N$ nodes |
 | Patricia | $\lg N+0.33275$ | $\lg N-0.31875$ | $N-1$ branch nodes, $N$ leaves |
 
@@ -49,11 +49,11 @@ In the row of the digital search tree the failing constant is $s+1/\ln2=-0.27395
 
 The algorithms of the section are in the first three files, and the programs that compute the tables are the algorithms of the fourth and fifth files. A choice among the structures follows from the table.
 
-If keys are fixed and memory is large, the packed trie reads the least and has no comparison until the end. If keys change and memory is tight, Patricia has $N-1$ branch nodes and handles prefix queries. If the code must stay short and the keys arrive in random order, the digital search tree needs no more code than an unbalanced binary search tree. Compared with 6.2.4, a B-tree reads about $\log_{m/2}N$ pages and keeps the keys in order, and digital methods read about $\lg N$ bits but need no comparison of keys. Compared with 6.4, hashing takes one probe on average but gives no order.
+If keys are fixed and memory is large, the packed trie needs one table access per digit and one key comparison at the end. If keys change and memory is tight, Patricia has $N-1$ branch nodes and handles prefix queries. If the code must stay short and the keys arrive in random order, the digital search tree needs no more code than an unbalanced binary search tree. Compared with 6.2.4, a B-tree reads about $\log_{m/2}N$ pages and keeps the keys in order, and the binary digital methods read about $\lg N$ bits, with one comparison of whole keys for the trie and Patricia and one equality test per node for the digital search tree. Compared with 6.4, hashing takes a small constant number of probes on average but gives no order.
 
 ### The exercises
 
-The table lists the $45$ exercises of Section 6.3, with the ratings and the markers of the book. Exercises 6.3-1 to 6.3-4 concern the trie and its table. Exercises 6.3-5 and 6.3-6 to 6.3-10 are about forests and digital search trees, and 6.3-11 to 6.3-15 about deletion, M-ary digital search and the string search of Algorithm P. Exercises 6.3-16 to 6.3-29 are the analysis of tries and digital search trees, and 6.3-30 to 6.3-35 are the analysis of Patricia. The rest are on optimum digital trees, compression and the height of tries.
+The table lists the $45$ exercises of Section 6.3, with the ratings and the markers of the book. Exercises 6.3-1 to 6.3-4 concern the trie: its leaves, insertion, deletion and the packing of its table. Exercise 6.3-5 orders the families of the forest form for the fastest search. Exercises 6.3-6 to 6.3-9 study digital search trees, and 6.3-10 asks for the longest prefix of an argument that occurs in the file. Exercises 6.3-11 and 6.3-12 are on deletion from a digital search tree, and 6.3-13 combines the trie with the digital search tree for $M$-ary digits. Exercises 6.3-14 to 6.3-16 are on Patricia: all the places of a key in the text, insertion, and why the keys must form a prefix-free set. Exercises 6.3-17 to 6.3-25 analyze tries, with a cutoff to sequential search, the levels, the failing search, the forest form and an elementary route to the main terms. Exercises 6.3-26 to 6.3-29 analyze digital search trees, and 6.3-30 to 6.3-35 analyze Patricia, with the closed form of the failing search in 6.3-33 and its asymptotic form in 6.3-34. Exercise 6.3-36 compares how often the small tree shapes arise under different algorithms, 6.3-37 measures the failing search by a modified external path length, and 6.3-38 and 6.3-39 seek optimum trees. The rest are on periodic sequences, free groups, front and rear compression, the height of tries, ternary tries, and the shape of a Patricia tree built in random order.
 
 | Exercise | Rating | Markers | Solution |
 |---|---|---|---|
@@ -109,4 +109,4 @@ The comparison is not stated in Lean yet.
 
 ### Notes and history
 
-The comparison of the structures with exact constants is due to the analysis of Knuth, Flajolet, Sedgewick and others. The numbers of this chapter are computed afresh from the recurrences.
+The constants of the table were derived in the first edition of the volume in 1973. P. Flajolet and R. Sedgewick treated the digital search tree again by the Mellin transform (SIAM J. Comput. 15 (1986), 748 to 767). The numbers of this chapter are computed afresh from the recurrences.

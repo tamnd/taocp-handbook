@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Digital search trees
 
@@ -21,9 +21,9 @@ A trie spends a node of $M$ cells on a prefix, and most of the cells are empty. 
 
 **The key of a node is a whole key.** Every node holds a full key, so there are no leaves apart from the empty links, and a search can stop at any node by an equality test. A tree of $N$ keys has exactly $N$ nodes, which is the space of a binary search tree.
 
-**The bits only steer.** The key of the node is compared with the argument for equality. If they differ, the next bit of the argument gives the direction. A bit of the argument is read at most once, and the tree has at most $n$ levels for keys of $n$ bits.
+**The bits only steer.** The key of the node is compared with the argument for equality. If they differ, the next bit of the argument gives the direction. A bit of the argument is read at most once, and a tree of keys of $n$ bits has depth at most $n$, since a node at depth $n$ already agrees with all $n$ bits of its path.
 
-**The order of insertion decides the shape.** Two files with the same keys give two different trees when the keys come in two different orders. A key goes to the first empty link on its path, so the early keys are near the root. For keys with random bits the shape is the shape of a random binary search tree in one respect only: the choice of the link is by the bits, not by the order of the keys.
+**The order of insertion decides the shape.** Two files with the same keys give two different trees when the keys come in two different orders. A key goes to the first empty link on its path, so the early keys are near the root. The shape is not that of a random binary search tree of 6.2.2. For keys with random bits each branch is a fair coin, whatever the order of the keys, so the tree is better balanced: the mean depth is near $\lg N$, while a random binary search tree has mean depth near $2\ln N\approx1.39\lg N$.
 
 **Two counts.** A successful search for a key at depth $d$ makes $d+1$ equality tests and reads $d$ bits. A failing search that ends at an empty link at depth $d$ makes $d$ tests and reads $d$ bits.
 
