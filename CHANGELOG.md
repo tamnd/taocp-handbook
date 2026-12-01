@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- X2: solutions of the exercises 1 to 22 of Section 4.6.3.
 - X2: solutions of the exercises 1 to 27 of Section 4.6.1.
 - C4: the chapter on Section 4.6.3, Evaluation of powers (addition chains, the bounds of Brauer, Erdős and Hansen, the graph of a chain), with tables of l(n) checked by program.
 - X2: solutions of the exercises 1 to 24 of Section 4.5.4.
