@@ -7,6 +7,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.12 - 2026-12-02
 
 ### Added
+- C5: Section 5.1.4 completed (sliding deletion, the dual tableau, the reversal of a permutation, the count of tableaux by shape and the hook length formula with full proofs, the ballot numbers, the size of the number of involutions) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.1.4 first part (tableaux, insertion and deletion, the correspondence of Robinson and Schensted, the symmetry, the involution count) (Refers to tamnd/taocp#7, S6).
 - C5: the chapter on Section 5.1.3 (runs): the Eulerian numbers, the identity of Li Shan-Lan, the formula of Euler, the generating function, the mean length of the k-th run with its asymptotic series, the runs of a multiset and the symmetry of MacMahon, two algorithms, exact tables and the 29 exercises listed.
 - X3: solutions of the exercises 23 to 33 of Section 5.1.4.
