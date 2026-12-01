@@ -14,4 +14,5 @@ An outline holds only titles and plans in the project's own words. It holds no t
 - `p5.md`: P5, Asymptotics and complex analysis for algorithms: the $O$-notation, asymptotic series, Euler-Maclaurin summation, Stirling, the Laplace method, analytic functions, singularity analysis, the saddle point method, Mellin transforms, digital trees and partitions.
 - `p6.md`: P6, Algebra and number theory for algorithms: groups and permutation groups, rings and polynomials, Euclid and continued fractions, modular arithmetic, primality and factoring, finite fields, linear recurrences, linear algebra over $\mathbb{F}_2$, lattices and the spectral test, polynomial factoring and fast multiplication.
 - `p7.md`: P7, Machines, programs and their correctness: words, a model machine, MIX, MMIX, assembly, subroutines, linked memory, semantics, Hoare logic, and the same proofs in Lean.
+- `p8.md`: P8, Graphs, Boolean functions and satisfiability: graphs, trees, digraphs, connectivity, matchings, colouring, Boolean functions, decision diagrams, Boolean chains, resolution, DPLL, CDCL and proof certificates.
 - `x1.md`: X1, Solutions to Volume 1.
