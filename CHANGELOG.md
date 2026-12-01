@@ -20,6 +20,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 1 to 14 of Section 3.2.1.1.
 - X2: solutions of the exercises 1 to 15 of Section 3.5.
 - X2: solutions of the exercises 28 to 37 of Section 3.2.2.
+- X2: solutions of the exercises 16 to 30 of Section 3.5.
 
 ### Changed
 
