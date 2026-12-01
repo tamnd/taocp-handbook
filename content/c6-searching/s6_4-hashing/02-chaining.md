@@ -1,7 +1,7 @@
 ---
 title: Chaining
 follows: "6.4"
-nodes: ["6.4-(14)", "6.4-(15)", "6.4-(16)", "6.4-def-chain"]
+nodes: ["6.4-def-chain", "6.4-(19)", "6.4-(15)", "6.4-alg-separate-chaining", "Algorithm 6.4C", "Program 6.4C"]
 sources: [Knu98]
 reads_with: []
 requires: [P4, P5]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Chaining
 
@@ -27,7 +27,7 @@ When two keys have the same hash value, chaining keeps both in a linked list. Th
 
 ### Definitions, results and proofs
 
-**Definition C6.6.4.15 (the model of random hashing).** The hash values $h(K_1),\ldots,h(K_N)$ of the keys are independent and uniform in $\{1,\ldots,M\}$. There are $M^N$ equally likely *hash sequences*. The cost $C_N$ is the mean number of probes of a search for a key of the table, with each of the $N$ keys equally likely. The cost $C'_N$ is the mean number of probes of a search for a key that is not in the table, whose hash value is uniform and independent of the table.
+**Definition C6.6.4.15 (the model of random hashing, TAOCP Section 6.4).** The hash values $h(K_1),\ldots,h(K_N)$ of the keys are independent and uniform in $\{1,\ldots,M\}$. There are $M^N$ equally likely *hash sequences*. The cost $C_N$ is the mean number of probes of a search for a key of the table, with each of the $N$ keys equally likely. The cost $C'_N$ is the mean number of probes of a search for a key that is not in the table, whose hash value is uniform and independent of the table.
 
 Node: 6.4-def-chain · Lean: not yet stated
 
@@ -37,11 +37,11 @@ Node: 6.4-def-chain · Lean: not yet stated
 
 *Example.* Let $M=3$ and $N=1$. There are three hash sequences, and every search for the one key costs one probe, so $C_1=1$.
 
-**Theorem C6.6.4.16 (separate chaining).** Insert each new key at the end of the list of its hash value. Let the table have $M$ lists and $N$ keys. For an unsuccessful search that counts the nodes visited, $C'_N=N/M$. For a successful search, $C_N=1+\dfrac{N-1}{2M}$.
+**Theorem C6.6.4.16 (separate chaining, TAOCP eq. 6.4(19)).** Insert each new key at the end of the list of its hash value. Let the table have $M$ lists and $N$ keys. For an unsuccessful search that counts the nodes visited, $C'_N=N/M$. For a successful search, $C_N=1+\dfrac{N-1}{2M}$.
 
-Node: 6.4-(14) · Lean: not yet stated
+Node: 6.4-(19) · Lean: not yet stated
 
-*Explanation.* Both are exact, for every $M\ge1$ and $N\ge0$, and linear in $\alpha$. At $\alpha=1$ a successful search costs $1.5-1/(2M)$ probes. At $\alpha=2$ it costs $2$ probes.
+*Explanation.* Both are exact, for every $M\ge1$ and $N\ge0$, and linear in $\alpha$. At $\alpha=1$ a successful search costs $1.5-1/(2M)$ probes. At $\alpha=2$ it costs $2-1/(2M)$ probes. The successful cost is eq. (19) of the book. The book's eq. (18) has the unsuccessful cost $1+N(N-1)/(2M^2)$ instead of $N/M$. It counts the probes of lists that are kept apart inside the table (exercise 34), so an empty first cell costs one probe and a list of $k$ keys costs $k$ probes.
 
 *Example.* Let $M=11$. The table lists the exact values.
 
@@ -58,9 +58,9 @@ Node: 6.4-(14) · Lean: not yet stated
 
 For the successful search, take the key $K_j$ and the keys inserted before it. The probes to find $K_j$ are $1$ plus the number of the keys $K_i$ with $i<j$ and $h(K_i)=h(K_j)$, since the list holds the keys in the order of insertion. For each $i<j$ the probability of this equality is $1/M$, so the mean is $1+(j-1)/M$. The mean over the $N$ keys is $1+\frac{1}{NM}\sum_{j=1}^N(j-1)=1+\frac{N-1}{2M}$. $\square$
 
-**Theorem C6.6.4.17 (coalesced chaining).** Insert the keys by the coalesced chaining algorithm of the next part, in the model of random hashing. Put $\rho=1+2/M$. After $N$ keys have been inserted with $N\le M$, the mean cost of an unsuccessful search is $C'_N=1+\tfrac14\big(\rho^{N}-1-\tfrac{2N}{M}\big)$, where an empty first cell counts as one probe. The mean cost of a successful search is $C_N=1+\frac{N-1}{2M}+\frac1N\sum_{k=0}^{N-1}\tfrac14\big(\rho^{k}-1-\tfrac{2k}{M}\big)$.
+**Theorem C6.6.4.17 (coalesced chaining, TAOCP eqs. 6.4(15) and 6.4(16)).** Insert the keys by the coalesced chaining algorithm of the next part, in the model of random hashing. Put $\rho=1+2/M$. After $N$ keys have been inserted with $N\le M$, the mean cost of an unsuccessful search is $C'_N=1+\tfrac14\big(\rho^{N}-1-\tfrac{2N}{M}\big)$, where an empty first cell counts as one probe. The mean cost of a successful search is $C_N=1+\frac{N-1}{2M}+\frac1N\sum_{k=0}^{N-1}\tfrac14\big(\rho^{k}-1-\tfrac{2k}{M}\big)$.
 
-Node: 6.4-(16) · Lean: not yet stated
+Node: 6.4-(15) · Lean: not yet stated
 
 *Explanation.* The second formula is the first, averaged over the insertions, plus the cost of one more probe for the keys that were inserted in a taken cell. With $N=\alpha M$ and $M\to\infty$ the limits are
 $$C'_N\to1+\tfrac14\big(e^{2\alpha}-1-2\alpha\big),\qquad C_N\to1+\tfrac{1}{8\alpha}\big(e^{2\alpha}-1-2\alpha\big)+\tfrac{\alpha}{4}.$$
@@ -93,7 +93,7 @@ Add the key $n+1$ with the hash value $v$, uniform in $\{1,\ldots,M\}$.
 - If the cell $v$ is empty, the key goes to $v$, and a new path of one cell appears. The cell $v$ cost $1$ probe before and costs $1$ after. So $\Delta T=0$.
 - If the cell $v$ lies on a path of $s$ cells, which has the probability $s/M$, the key goes to the empty cell $R$ and the path gets $s+1$ cells. The path now gives $(s+1)(s+2)/2$ instead of $s(s+1)/2$, and the cell $R$ gave $1$ before. So $\Delta T=(s+1)-1=s$.
 
-Hence $E(\Delta T\mid\text{paths})=\frac1M\sum_{\text{paths}}s^2$. Since $\sum s=n$, we have $\sum s^2=2\sum\frac{s(s+1)}2-n=2(T_n-M+n)-n$. So
+Hence $E(\Delta T\mid\text{paths})=\frac1M\sum_{\text{paths}}s^2$. Since $\sum s=n$, it follows that $\sum s^2=2\sum\frac{s(s+1)}2-n=2(T_n-M+n)-n$. So
 $$E(T_{n+1})=E(T_n)+\frac{2E(T_n)-2M+n}M=\rho\,E(T_n)-2+\frac nM .$$
 Divide by $M$: $C'_{n+1}=\rho\,C'_n-\frac2M+\frac n{M^2}$, with $C'_0=1$.
 
@@ -110,7 +110,7 @@ $$C_N=\frac1N\sum_{n=0}^{N-1}\Big(C'_n+\frac nM\Big)=1+\frac{N-1}{2M}+\frac1N\su
 
 **Algorithm C6.6.4.18 (separate chaining).** Input: the table `head[0..M-1]` of list heads, a key $K$ and a hash function $h$. Output: search finds the node of $K$ or fails, and insert adds $K$ if absent.
 
-Node: 6.4-(14) · Lean: not yet stated
+Node: 6.4-alg-separate-chaining · Lean: not yet stated
 
 *The idea.* The list of $h(K)$ is the only list that can hold $K$.
 
@@ -137,9 +137,9 @@ function chain_search_insert(K):
 
 *Cost.* A search costs the position of the key in its list. The theorem gives the mean.
 
-**Algorithm C6.6.4.19 (coalesced chaining).** Input: the table of $M$ cells numbered $1,\ldots,M$, each with a field `key` (empty at the start) and a field `link` (0 means the end), a pointer $R=M+1$ and a key $K$ whose hash value is $h(K)\in\{1,\ldots,M\}$. Output: the cell of $K$, after the insert if $K$ was absent.
+**Algorithm C6.6.4.19 (coalesced chaining, TAOCP Algorithm 6.4C).** Input: the table of $M$ cells numbered $1,\ldots,M$, each with a field `key` (empty at the start) and a field `link` (0 means the end), a pointer $R=M+1$ and a key $K$ whose hash value is $h(K)\in\{1,\ldots,M\}$. Output: the cell of $K$, after the insert if $K$ was absent.
 
-Node: 6.4-(15) · Lean: not yet stated
+Node: Algorithm 6.4C · Lean: not yet stated
 
 *The idea.* The chain that starts in the cell $h(K)$ is followed to its end. If $K$ is absent, a free cell is taken from the top of the table and linked at the end.
 
@@ -163,7 +163,7 @@ function coalesced_search_insert(K):
     return R
 ```
 
-*Invariant.* Every non-empty cell is on exactly one chain, and the chain of a cell $c$ that is a hash value of a key starts in a cell $c$ and ends in a cell with `link` $=0$. Every cell with an address at least $R$ is non-empty. The invariant for $R$ holds at the start ($R=M+1$). When a key is added in the cell $R$ the cells above it are non-empty.
+*Invariant.* The links split the non-empty cells into disjoint chains, and each chain ends in a cell with `link` $=0$. Every key $K$ of the table lies on the chain through its hash cell $h(K)$, at that cell or after it. Every cell with an address of at least $R$ is non-empty. All three hold at the start, when the table is empty and $R=M+1$. An insertion into an empty hash cell starts a chain of one cell. An insertion into a used hash cell puts $K$ in the empty cell $R$ and links it at the end of the chain through $h(K)$, so $K$ lies after $h(K)$ on that chain. The pointer $R$ only passes non-empty cells, so the third claim stays true. The loop over the chain stops because the chains are finite and have no cycle, and the loop on $R$ stops at $0$ at the latest.
 
 *A worked run.* Take $M=11$, $h(K)=(K\bmod11)+1$ and the keys $34,89,21,55,13,77,46,62$ in this order.
 
@@ -189,7 +189,11 @@ The three chains are $1\to9$ (keys $55,77$), $2\to11\to10$ (keys $34,89,21$) and
 
 *Cost.* A search probes the cells of one chain. The insertion adds the work for $R$, which moves down over the whole table once in total, so the $N$ insertions cost $O(M)$ moves of $R$.
 
-**MIX search loop.** The loop below searches the table of the run above for the key in the word `K`. Memory: `TABLE+i` holds the key of the cell $i$ (zero for an empty cell), `NEXT+i` holds the link, and the other words are zero. The program uses $h(K)=(K\bmod11)+1$.
+**Program C6.6.4.20 (a MIX search loop for coalesced chaining, after TAOCP Program 6.4C).** The loop below searches the table of the run above for the key in the word `K`. Memory: `TABLE+i` holds the key of the cell $i$ (zero for an empty cell), `NEXT+i` holds the link, and the other words are zero. The program uses $h(K)=(K\bmod11)+1$.
+
+Node: Program 6.4C · Lean: not yet stated
+
+Registers: rX holds the key of the current cell, rI1 the current cell, and rI2 its link. At the label `LOOP` the cell rI1 is non-empty and lies on the chain through the hash cell of `K`.
 
 ```text
         LDX  K            load the key
@@ -211,6 +215,8 @@ LOOP    CMPX K
 
 With $c$ probes the time is $16+10c$ units when the key is found in the $c$-th cell, $19+10c$ when the chain ends after $c$ probes, and $23$ when the first cell is empty. A run of the simulator on the table above gives $26$ for $34$ (1 probe), $36$ for $89$ (2 probes), $39$ for $18$ (hash cell 8, chain $8\to7$, 2 probes, fails), $29$ for $50$ (1 probe, fails) and $23$ for $3$ (cell $4$, empty).
 
+*The cost of the book's program.* The book's Program 6.4C also inserts. It counts $C$, the number of probes; $A$, which is $1$ when the hash cell is used; $S$, which is $1$ for a success; $S1$, which is $1$ for a success at the first probe; and $T$, the number of cells that the pointer $R$ passes in an insertion. The search takes $(7C+4A+17-3S+2S1)u$, and an insertion takes $(8A+4T+4)u$ more. For an unsuccessful search in a random table, $A$ has the mean $\alpha$ and $C$ has the mean $C'_N$ of eq. (15). For a successful search, $A=1$ and $S1$ has the mean $1-\frac{N-1}{2M}$ (eq. (17), exercise 42). The pointer $R$ passes each cell at most once while the table fills, so $T$ is at most $1$ on the mean over the insertions; exercise 41 gives about $\alpha e^\alpha$ for a random unsuccessful search.
+
 ### The exercises
 
 The table of all $78$ exercises of Section 6.4 is in the last file of this chapter.
@@ -221,4 +227,4 @@ Separate chaining and coalesced chaining are not stated in Lean yet.
 
 ### Notes and history
 
-Chaining with lists in a separate area is the oldest form of hashing with a collision rule. The coalesced form with a free-cell pointer that falls from the top was studied for its saving of memory, and its mean costs are the ones of the theorem.
+H. P. Luhn proposed hashing with chaining in an internal IBM memorandum of January 1953. Algorithm 6.4C, with the lists inside the table and the pointer $R$ that falls from the top, is due to F. A. Williams (1959). The book derives eq. (15) in exercise 39 and eqs. (18) and (19) for lists that do not coalesce in exercise 34. Butler Lampson saved most of the link space of separate lists with a tag bit (exercise 13). J. S. Vitter and W.-C. Chen wrote a book on the variants of coalesced hashing (1987).

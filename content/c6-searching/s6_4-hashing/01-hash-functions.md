@@ -1,7 +1,7 @@
 ---
 title: Hash functions
 follows: "6.4"
-nodes: ["6.4-def-hash", "6.4-(1)", "6.4-(4)", "6.4-(6)", "Theorem 6.4S", "6.4-(9)", "6.4-(10)"]
+nodes: ["6.4-(1)", "6.4-(2)", "6.4-(4)", "6.4-(6)", "Theorem 6.4S", "6.4-(7)", "6.4-(9)", "TADH06GN8Q", "6.4-(10)", "TADVF8YT03", "6.4-alg-string-division", "6.4-(5)", "6.4-alg-poly-remainder", "6.4-alg-table-sum"]
 sources: [Knu98]
 reads_with: []
 requires: [P4, P5]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Hash functions
 
@@ -29,9 +29,9 @@ A hash function turns a key into the number of a cell. A good one spreads the ke
 
 ### Definitions, results and proofs
 
-**Definition C6.6.4.1.** Let $M\ge1$. A *hash function* is a map $h$ from the set of keys to $\{0,1,\ldots,M-1\}$. Two different keys $K\ne K'$ *collide* when $h(K)=h(K')$. A table with $M$ cells that holds $N$ keys has the *load factor* $\alpha=N/M$.
+**Definition C6.6.4.1 (hash function, TAOCP eq. 6.4(1)).** Let $M\ge1$. A *hash function* is a map $h$ from the set of keys to $\{0,1,\ldots,M-1\}$. Two different keys $K\ne K'$ *collide* when $h(K)=h(K')$. A table with $M$ cells that holds $N$ keys has the *load factor* $\alpha=N/M$.
 
-Node: 6.4-def-hash · Lean: not yet stated
+Node: 6.4-(1) · Lean: not yet stated
 
 *Explanation.* The load factor is the one number that the analysis of the next files uses. A table is never full in the sense $\alpha=1$ for the open methods, and it can have $\alpha>1$ for chaining.
 
@@ -39,19 +39,19 @@ Node: 6.4-def-hash · Lean: not yet stated
 
 *Example.* Let five keys fall in a table of $M=7$ cells, each cell with probability $1/7$ and independently. The probability of no collision is $7\cdot6\cdot5\cdot4\cdot3/7^5=2520/16807\approx0.150$. So a collision is likely already at $\alpha=5/7$, and every method needs a rule for it.
 
-**Proposition C6.6.4.2 (the division method and its moduli).** Let $h(K)=K\bmod M$. Let $d\ge1$, let $g=\gcd(d,M)$, and let $K_j=K_0+jd$ for $j\ge0$. Then $h(K_0),h(K_1),\ldots$ has period $M/g$, the values of one period are different, and they are the $M/g$ numbers $\equiv K_0\pmod g$ in $\{0,\ldots,M-1\}$. Now let the key be a string of digits $x_{k-1}\ldots x_0$ in the radix $r$, and let $K=\sum x_ir^i$. If $r\equiv1\pmod M$, then $h(K)=(\sum x_i)\bmod M$. If $r\equiv-1\pmod M$, then $h(K)=(\sum(-1)^ix_i)\bmod M$.
+**Proposition C6.6.4.2 (the division method and its moduli, TAOCP eq. 6.4(2)).** Let $h(K)=K\bmod M$. Let $d\ge1$, let $g=\gcd(d,M)$, and let $K_j=K_0+jd$ for $j\ge0$. Then $h(K_0),h(K_1),\ldots$ has period $M/g$, the values of one period are different, and they are the $M/g$ numbers $\equiv K_0\pmod g$ in $\{0,\ldots,M-1\}$. Now let the key be a string of digits $x_{k-1}\ldots x_0$ in the radix $r$, and let $K=\sum x_ir^i$. If $r\equiv1\pmod M$, then $h(K)=(\sum x_i)\bmod M$. If $r\equiv-1\pmod M$, then $h(K)=(\sum(-1)^ix_i)\bmod M$.
 
-Node: 6.4-(1) · Lean: not yet stated
+Node: 6.4-(2) · Lean: not yet stated
 
 *Explanation.* The first claim says that a modulus with a common factor with the step of an arithmetic progression of keys loses a factor $g$ of the table. The second says that a modulus that divides $r-1$ or $r+1$ makes all permutations of the digits collide. So a prime that divides neither $r^k-a$ nor $r^k+a$ for small $k$ and $a$ is a safe choice.
 
-*Example.* Let $d=8$ and $K_0=8$, with the ten keys $8,16,\ldots,80$. For $M=16$ we have $g=8$ and $M/g=2$, and the cells are $8,0,8,0,\ldots$: only the two cells $0$ and $8$ are used. For $M=17$ we have $g=1$, and the ten keys fall into ten different cells ($8,16,7,15,6,14,5,13,4,12$).
+*Example.* Let $d=8$ and $K_0=8$, with the ten keys $8,16,\ldots,80$. For $M=16$ the gcd is $g=8$ and $M/g=2$, and the cells are $8,0,8,0,\ldots$: only the two cells $0$ and $8$ are used. For $M=17$ we have $g=1$, and the ten keys fall into ten different cells ($8,16,7,15,6,14,5,13,4,12$).
 
 *Example.* Let $r=256$ and $M=17$, so $r\equiv1\pmod{17}$. The two-letter keys AB and BA have the codes $65\cdot256+66=16706$ and $66\cdot256+65=16961$. Both have the remainder $12$. Let $r=100$ and $M=101$, so $r\equiv-1$. The keys with the digit pairs $12\,34$ and $23\,45$ are $1234$ and $2345$, and both have the remainder $22$, because $34-12=45-23$.
 
 *Proof.* Let $j,j'\ge0$. Then $K_j\equiv K_{j'}\pmod M$ iff $M$ divides $(j-j')d$ iff $M/g$ divides $(j-j')\,d/g$. Since $\gcd(M/g,d/g)=1$, this holds iff $M/g$ divides $j-j'$. So the values repeat with the period $M/g$ and are different inside a period. Each value is $\equiv K_0\pmod g$ because $g$ divides $M$ and $d$. There are exactly $M/g$ numbers in $\{0,\ldots,M-1\}$ with this property, and a period has $M/g$ different values, so a period holds all of them. For the digits: if $r\equiv1$ then $r^i\equiv1$, and if $r\equiv-1$ then $r^i\equiv(-1)^i$. Sum the congruences. $\square$
 
-**Definition C6.6.4.3 (the multiplication method).** Let $w$ be the word size and let $A$ be an integer with $\gcd(A,w)=1$. The hash function with the table size $M$ is $h(K)=\lfloor M\{AK/w\}\rfloor=\lfloor M\,(AK\bmod w)/w\rfloor$. For $w=2^b$ and $M=2^m$ it is the number made by the $m$ leading bits of the $b$-bit number $AK\bmod w$.
+**Definition C6.6.4.3 (the multiplication method, TAOCP eq. 6.4(4)).** Let $w$ be the word size and let $A$ be an integer with $\gcd(A,w)=1$. The hash function with the table size $M$ is $h(K)=\lfloor M\{AK/w\}\rfloor=\lfloor M\,(AK\bmod w)/w\rfloor$. For $w=2^b$ and $M=2^m$ it is the number made by the $m$ leading bits of the $b$-bit number $AK\bmod w$.
 
 Node: 6.4-(4) · Lean: not yet stated
 
@@ -76,7 +76,7 @@ The ten consecutive keys use nine cells. Only $K=101$ and $K=109$ collide, in th
 
 *Example.* With the same $w$ and $m=2$ (so $M=4$) and $A=632$, which is even, the keys $K=0,128,256,\ldots$ all have $AK\equiv0\pmod{1024}$, because $632\cdot128=80896=79\cdot1024$. The condition $\gcd(A,w)=1$ is needed.
 
-**Proposition C6.6.4.4 (the scrambling function).** Let $\gcd(A,w)=1$. The map $K\mapsto AK\bmod w$ is a bijection of $\{0,\ldots,w-1\}$. Its inverse is $K\mapsto A'K\bmod w$ where $AA'\equiv1\pmod w$. If $\gcd(A,w)>1$, the map is not injective.
+**Proposition C6.6.4.4 (the scrambling function, TAOCP eq. 6.4(6)).** Let $\gcd(A,w)=1$. The map $K\mapsto AK\bmod w$ is a bijection of $\{0,\ldots,w-1\}$. Its inverse is $K\mapsto A'K\bmod w$ where $AA'\equiv1\pmod w$. If $\gcd(A,w)>1$, the map is not injective.
 
 Node: 6.4-(6) · Lean: not yet stated
 
@@ -84,7 +84,7 @@ Node: 6.4-(6) · Lean: not yet stated
 
 *Example.* For $w=1024$ and $A=633$ the inverse is $A'=969$, because $633\cdot969=613377=599\cdot1024+1$. The key $100$ goes to $836$, and $969\cdot836\bmod1024=100$.
 
-*Example.* For $A=632$ and $w=1024$ we have $\gcd=8$, and the keys $0$ and $128$ both go to $0$.
+*Example.* For $A=632$ and $w=1024$ the gcd is $8$, and the keys $0$ and $128$ both go to $0$.
 
 *Proof.* If $\gcd(A,w)=1$, the extended Euclid algorithm gives $A'$ with $AA'\equiv1$. Then $A'(AK)\equiv K\pmod w$, so the map has a left inverse, and a map of a finite set to itself with a left inverse is a bijection. If $g=\gcd(A,w)>1$, then $A\cdot(w/g)=(A/g)\,w\equiv0\pmod w$, so the keys $0$ and $w/g$ have the same image. $\square$
 
@@ -92,7 +92,7 @@ Node: 6.4-(6) · Lean: not yet stated
 
 Node: Theorem 6.4S · Lean: not yet stated
 
-*Explanation.* The theorem says that the keys $K,K+1,K+2,\ldots$, hashed by the multiplication method with $A/w\approx\theta$, are spread without a large hole or a crowd. The golden ratio $\tau=(\sqrt5-1)/2$ is the best choice, because the gaps then stay as even as possible .
+*Explanation.* The theorem says that the keys $K,K+1,K+2,\ldots$, hashed by the multiplication method with $A/w\approx\theta$, are spread without a large hole or a crowd. The golden ratio $\tau=(\sqrt5-1)/2$ is the best choice, because the gaps then stay as even as possible.
 
 *Example.* Take $\theta=\tau\approx0.6180340$. The table lists, for each $n$, the lengths of the $n+1$ segments with their numbers, and the length of the segment that holds the point $\{(n+1)\tau\}$.
 
@@ -134,15 +134,15 @@ For the next point put $j=n+1-p$, so $(n+1)\theta\equiv j\theta+\delta_p$. If $p
 
 *Remark.* The proof is not the proof of the book. It follows the neighbours of one point at a time.
 
-**Definition C6.6.4.6 (Fibonacci hashing).** Let $A$ be the odd integer nearest to $\tau w$ (the integer nearest to $\tau w$ that is coprime to $w$). The multiplication method with this $A$ is *Fibonacci hashing*.
+**Definition C6.6.4.6 (Fibonacci hashing, TAOCP eq. 6.4(7)).** Let $A$ be the odd integer nearest to $\tau w$ (the integer nearest to $\tau w$ that is coprime to $w$). The multiplication method with this $A$ is *Fibonacci hashing*.
 
-Node: 6.4-(4) · Lean: not yet stated
+Node: 6.4-(7) · Lean: not yet stated
 
 *Explanation.* Keys $K,K+1,\ldots$ map to the points $\{x_0+j\,A/w\}$, which are the points of the theorem turned by $x_0$ on the circle, with $A/w$ near $\tau$. The theorem is exact for an irrational number, and $A/w$ is rational, so the claim for real tables is an observation, and the program below measures it.
 
 *Example.* Let $w=2^{16}$, $M=16$ and $A=40503$ (odd, $A/w=0.618027\ldots$). For every window of $16$ consecutive keys $K,\ldots,K+15$ inside $[0,65535]$ the program counts the number of different cells. The least count is $12$ and the largest is $16$, and the mean over all windows is $13.79$. A random function sends $16$ keys to $16(1-(15/16)^{16})\approx10.30$ different cells on average, so the multiplier is more even than chance.
 
-**Definition C6.6.4.7 (a family of table sums).** Let a key have $l$ characters $x_1\ldots x_l$, each from an alphabet of $s$ symbols numbered $0,\ldots,s-1$. Let $T_1,\ldots,T_l$ be tables with $s$ entries each in $\{0,\ldots,M-1\}$. The function is $h(x_1\ldots x_l)=(T_1[x_1]+\cdots+T_l[x_l])\bmod M$.
+**Definition C6.6.4.7 (a family of table sums, TAOCP eq. 6.4(9)).** Let a key have $l$ characters $x_1\ldots x_l$, each from an alphabet of $s$ symbols numbered $0,\ldots,s-1$. Let $T_1,\ldots,T_l$ be tables with $s$ entries each in $\{0,\ldots,M-1\}$. The function is $h(x_1\ldots x_l)=(T_1[x_1]+\cdots+T_l[x_l])\bmod M$.
 
 Node: 6.4-(9) · Lean: not yet stated
 
@@ -152,9 +152,9 @@ Node: 6.4-(9) · Lean: not yet stated
 
 *Example.* With the same tables the key $cb$ has $(1+0)\bmod5=1$, which is a collision with $ac$.
 
-**Theorem C6.6.4.8 (collisions of the table sums).** Let the $ls$ entries of the tables be independent and uniform in $\{0,\ldots,M-1\}$. For two different keys $x\ne y$, the probability that $h(x)=h(y)$ is exactly $1/M$.
+**Theorem C6.6.4.8 (collisions of the table sums, TAOCP exercise 6.4-72).** Let the $ls$ entries of the tables be independent and uniform in $\{0,\ldots,M-1\}$. For two different keys $x\ne y$, the probability that $h(x)=h(y)$ is exactly $1/M$.
 
-Node: 6.4-(9) · Lean: not yet stated
+Node: TADH06GN8Q · Lean: not yet stated
 
 *Explanation.* The probability is over the choice of the tables and holds for every pair of keys, so no file can be bad for all the choices. The book states this as the Carter and Wegman property.
 
@@ -164,7 +164,7 @@ Node: 6.4-(9) · Lean: not yet stated
 
 *Proof.* The keys differ in a position $j$. Fix all the entries of the tables except $T_j[x_j]$. Then $h(x)-h(y)\equiv T_j[x_j]-c\pmod M$ with a constant $c$ made of the fixed entries, because the entries that are used by both keys in the other positions cancel or are fixed, and the entry $T_j[y_j]$ is fixed. The entry $T_j[x_j]$ is distinct from $T_j[y_j]$ as a cell of the table, so it is uniform and independent of the fixed ones. Exactly one of its $M$ values gives $T_j[x_j]\equiv c$. So the probability is $1/M$ for each fixed choice of the other entries, and hence in total. $\square$
 
-**Definition C6.6.4.9 (the hash by a polynomial remainder).** Let $P(x)$ be a polynomial of degree $m$ over the field of two elements. An $n$-bit key $K=(k_{n-1}\ldots k_0)_2$ is the polynomial $K(x)=\sum k_ix^i$. The hash value is the $m$-bit number of the coefficients of $K(x)\bmod P(x)$, with the arithmetic modulo $2$. The table size is $M=2^m$.
+**Definition C6.6.4.9 (the hash by a polynomial remainder, TAOCP eq. 6.4(10)).** Let $P(x)$ be a polynomial of degree $m$ over the field of two elements. An $n$-bit key $K=(k_{n-1}\ldots k_0)_2$ is the polynomial $K(x)=\sum k_ix^i$. The hash value is the $m$-bit number of the coefficients of $K(x)\bmod P(x)$, with the arithmetic modulo $2$. The table size is $M=2^m$.
 
 Node: 6.4-(10) · Lean: not yet stated
 
@@ -174,9 +174,9 @@ Node: 6.4-(10) · Lean: not yet stated
 
 *Example.* The key $K'$ that differs from $K$ in the bits $12$, $7$ and $2$ is $100100101000001_2$. Its remainder is $436=0110110100_2$, different from $219$.
 
-**Theorem C6.6.4.10 (nearby keys do not collide).** For the polynomial $P$ above and $n=15$, two different keys that differ in at most $6$ bit positions have different hash values.
+**Theorem C6.6.4.10 (nearby keys do not collide, TAOCP exercise 6.4-7).** For the polynomial $P$ above and $n=15$, two different keys that differ in at most $6$ bit positions have different hash values.
 
-Node: 6.4-(10) · Lean: not yet stated
+Node: TADVF8YT03 · Lean: not yet stated
 
 *Explanation.* The guarantee is stronger than any guarantee of the division by an integer: it holds for every pair of keys that differ in a few bits, such as the keys that a noisy line produces. The cost is that the function suits hardware better than software.
 
@@ -196,7 +196,7 @@ Suppose two keys differ in the positions $i_1<\cdots<i_t$ with $1\le t\le6$ and 
 
 **Algorithm C6.6.4.11 (the hash of a string by division).** Input: a string $x_1\ldots x_l$ of numbers in $[0,r)$ and a table size $M$. Output: $(\sum_i x_ir^{l-i})\bmod M$.
 
-Node: 6.4-(1) · Lean: not yet stated
+Node: 6.4-alg-string-division · Lean: not yet stated
 
 *The idea.* Horner's rule with a reduction after each step keeps the numbers smaller than $Mr$.
 
@@ -216,9 +216,9 @@ function hash_string(x, l, r, M):
 
 *Cost.* $l$ multiplications and $l$ reductions. In MIX one step is a multiplication (10 units) and a division (12 units), plus the additions.
 
-**Algorithm C6.6.4.12 (the hash by multiplication).** Input: a key $K$, a multiplier $A$ coprime to $w=2^b$, and $m\le b$. Output: the $m$ leading bits of $AK\bmod2^b$.
+**Algorithm C6.6.4.12 (the hash by multiplication, TAOCP eq. 6.4(5)).** Input: a key $K$, a multiplier $A$ coprime to $w=2^b$, and $m\le b$. Output: the $m$ leading bits of $AK\bmod2^b$.
 
-Node: 6.4-(4) · Lean: not yet stated
+Node: 6.4-(5) · Lean: not yet stated
 
 *The steps.*
 
@@ -236,7 +236,7 @@ function hash_multiply(K, A, b, m):
 
 **Algorithm C6.6.4.13 (the remainder by a polynomial).** Input: an $n$-bit key $K$ and a polynomial $P$ of degree $m$ as a bit string (with the bit $m$ set). Output: $K(x)\bmod P(x)$.
 
-Node: 6.4-(10) · Lean: not yet stated
+Node: 6.4-alg-poly-remainder · Lean: not yet stated
 
 *The steps.*
 
@@ -256,7 +256,7 @@ function hash_polynomial(K, P, n, m):
 
 **Algorithm C6.6.4.14 (the hash by tables).** Input: a key $x_1\ldots x_l$ and the tables $T_1,\ldots,T_l$. Output: $(\sum T_i[x_i])\bmod M$.
 
-Node: 6.4-(9) · Lean: not yet stated
+Node: 6.4-alg-table-sum · Lean: not yet stated
 
 *The steps.*
 
@@ -284,4 +284,4 @@ The hash functions, Theorem 6.4S and the family of tables are not stated in Lean
 
 ### Notes and history
 
-The division method with a prime modulus is credited to Dumey (1956), and the multiplication method with the golden ratio goes back to ideas of R. W. Floyd. Theorem S was conjectured by Steinhaus and proved by Turán Sós, as the book says, and the botanists Bravais saw the pattern in the leaves of plants. The family of tables is due to Carter and Wegman (1977). The remainder by a polynomial is a cyclic code of the theory of error correction, and the proof above is the argument of the BCH bound.
+Arnold I. Dumey gave the first open description of hashing in 1956, and he was the first to suggest the remainder of the division by a prime. The book credits the ideas on good multipliers, such as the bytes that avoid each other's ranges, largely to R. W. Floyd. Hugo Steinhaus conjectured Theorem S, and Vera Turán Sós gave the first proof (1957 and 1958). The botanists Louis and Auguste Bravais had already seen in 1837 that the points $\{n\tau\}$ split the largest gap in the golden ratio. The family of tables (9) is due to J. L. Carter and M. N. Wegman (1977), and the book proves its collision bound in exercise 72. The book states the claim on the polynomial (10) and leaves it to exercise 7. The remainder by a polynomial is a cyclic code of the theory of error correction, and the proof above is the argument of the BCH bound.
