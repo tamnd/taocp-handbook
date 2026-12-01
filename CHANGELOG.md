@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 - X2: solutions of the exercises 1 to 8 of Section 3.2.2.
+- P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P5 chapter 2, asymptotic series and expansions, with 24 solutions.
 - X2: solutions of the exercises 1 to 13 of Section 3.3.1.
 - Chapter C2 Section 2.3.4.6, History
@@ -43,11 +44,13 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: audit of Sections 2.1 and 2.2.1: ▶ marks, own algorithms and MIX code for 2.1-4, 5 and 8, exact checks in place of claimed runs, and corrected figures.
 
 ### Added
+- P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P4 Chapter 2: conditional probability and independence, the checks of a matrix product and of a polynomial identity by a random choice, urns and the hypergeometric law, with 32 exercises and their solutions.
 
 ## v0.0.8 - 2026-12-01
 
 ### Added
+- P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - Chapter C2 Section 2.3.4.2, Oriented trees
 - P8: Chapter 1, Graphs and their first properties: graphs, degrees, walks, connectivity, bipartite graphs and Euler circuits, with 28 exercises and their solutions, every count checked by program.
@@ -156,6 +159,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.7 - 2026-12-01
 
 ### Added
+- P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 - P3: Chapter 2, The operations and their meaning, with its 27 exercises and their solutions.
@@ -228,6 +232,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.4 - 2026-12-01
 
 ### Added
+- P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 - P3: Chapter 2, The operations and their meaning, with its 27 exercises and their solutions.
@@ -249,6 +254,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.3 - 2026-12-01
 
 ### Added
+- P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 - P3: Chapter 2, The operations and their meaning, with its 27 exercises and their solutions.
@@ -296,6 +302,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.2 - 2026-12-01
 
 ### Added
+- P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 - P3: Chapter 2, The operations and their meaning, with its 27 exercises and their solutions.
@@ -316,6 +323,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.1 - 2026-11-30
 
 ### Added
+- P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 - P3: Chapter 2, The operations and their meaning, with its 27 exercises and their solutions.
