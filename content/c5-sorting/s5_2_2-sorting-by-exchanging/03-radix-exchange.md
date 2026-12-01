@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Radix exchange
 
@@ -27,7 +27,7 @@ The method is for binary computers. If the keys are the numbers $0,\ldots,2^n-1$
 
 **No pivot choice.** For keys that are a permutation of $0,\ldots,2^n-1$ every partition splits its part exactly in half. The tree of partitions is a complete binary tree, and its shape does not depend on the input.
 
-**Counting by position.** In a partition the exchanges are the ones in the left half of the part. Each exchange moves one record with a leading $1$ out of the zero region.
+**Counting by position.** Let a part have $k$ records with bit $0$. After the partition they fill the first $k$ positions, and each exchange moves one record with bit $1$ out of these positions. So the number of exchanges is the number of records with bit $1$ among the first $k$ positions.
 
 ### Definitions, results and proofs
 
@@ -41,7 +41,7 @@ Node: 5.2.2-def-bit-partition · Lean: not yet stated
 
 *Example 2.* A part whose keys all have bit $b$ equal to $1$ is already partitioned, with $i=l$.
 
-**Theorem C5.5.2.2.16 (keys that are a permutation, TAOCP Section 5.2.2).** Let the keys be a permutation of $0,1,\ldots,N-1$ with $N=2^n$, sorted by the algorithm below with $m=n$. (a) For every input, the algorithm makes exactly $N-1$ partitions of parts of two or more records. (b) Every partition of a part of $s$ records inspects between $s$ and $s+1$ bits, so the total number of bit inspections lies between $Nn$ and $Nn+N-1$. (c) For a random permutation, the mean number of exchanges is exactly $\frac14Nn=\frac14N\lg N$.
+**Theorem C5.5.2.2.16 (keys that are a permutation, TAOCP Section 5.2.2).** Let the keys be a permutation of $0,1,\ldots,N-1$ with $N=2^n$, sorted by the algorithm below with $m=n$. (a) For every input, the algorithm makes exactly $N-1$ partitions of parts of two or more records. (b) Every partition of a part of $s$ records inspects between $s$ and $s+1$ bits, so the total number of bit inspections lies between $Nn$ and $Nn+N-1$. (c) For a random permutation, the mean number of exchanges is exactly $\frac14Nn=\frac14N\lg N$. Exercise 5.2.2-35 asks for these counts.
 
 Node: 5.2.2-thm-radix-permutation · Lean: not yet stated
 
@@ -66,17 +66,21 @@ The table gives exact results for all orders for $N=2,4,8$, with the least and t
 | 64 (sample) | 96.16 | 96 | | | $384+31.44$ |
 | 256 (sample) | 511.92 | 512 | | | $2048+127.50$ |
 
-For $N=2,4,8$ the mean number of inspections is $N\lg N+(N-1)/2$, and the samples agree with this: the extra parts are $7.5,31.5,127.5$ for $N=16,64,256$. This formula for the mean is a result of the computation and is not proved here.
+The exact rows and the samples agree with the next result, which gives the extra parts $7.5,31.5,127.5$ for $N=16,64,256$.
 
-**Theorem C5.5.2.2.17 (random infinite keys, TAOCP Section 5.2.2, stated).** Let the $N$ keys be independent random binary fractions, each bit $0$ or $1$ with probability $\frac12$. The mean number $S_N$ of partitions of parts with two or more records and the mean number $E_N$ of exchanges satisfy $S_0=S_1=E_0=E_1=0$ and, for $N\ge2$, $$S_N=1+2^{1-N}\sum_{k=0}^N\binom NkS_k,\qquad E_N=\frac{N-1}4+2^{1-N}\sum_{k=0}^N\binom NkE_k.$$ Their solutions are $$S_N=\sum_{k\ge2}(-1)^k\binom Nk\frac{(k-1)2^{k-1}}{2^{k-1}-1},\qquad E_N=\sum_{k\ge2}(-1)^k\binom Nk\frac{2^{k-3}}{2^{k-1}-1}.$$ As $N\to\infty$, $S_N\sim N/\ln2$ and $E_N=\frac14N\lg N+O(N)$.
+**Mean number of inspections (added by the handbook).** For a random permutation of $0,\ldots,N-1$ with $N=2^n$, the mean number of bit inspections is exactly $N\lg N+\frac12(N-1)$.
+
+*Proof.* Take a partition of a part of $s$ records, $s/2$ with bit $0$ and $s/2$ with bit $1$, and let $h$ be the first position of the right half. The exchanges pair the records with bit $1$ in the left half, taken from the left, with the records with bit $0$ in the right half, taken from the right. So the last exchange uses the leftmost record with bit $0$ in the right half. If position $h$ holds a $0$, the last exchange uses position $h$, after it $j=h-1$, and the scan up passes the zeros before $h$ and stops with $i>j$: no position is inspected twice. If position $h$ holds a $1$, the scan up of the last round stops at $h$ with $i\le j$, and the scan down then inspects position $h$ a second time. By the proof of (c) the bit pattern of the part is uniform, so position $h$ holds a $1$ with probability $\frac12$. So the mean is $s+\frac12$ per partition, and the $N-1$ partitions add $\frac12(N-1)$ to the sum $N\lg N$ of the sizes. $\square$
+
+**Theorem C5.5.2.2.17 (random infinite keys, TAOCP Section 5.2.2, stated).** Let the $N$ keys be independent random binary fractions, each bit $0$ or $1$ with probability $\frac12$. The mean number $S_N$ of partitions of parts with two or more records and the mean number $E_N$ of exchanges satisfy $S_0=S_1=E_0=E_1=0$ and, for $N\ge2$, $$S_N=1+2^{1-N}\sum_{k=0}^N\binom NkS_k,\qquad E_N=\frac{N-1}4+2^{1-N}\sum_{k=0}^N\binom NkE_k.$$ Their solutions are $$S_N=\sum_{k\ge2}(-1)^k\binom Nk\frac{(k-1)2^{k-1}}{2^{k-1}-1},\qquad E_N=\sum_{k\ge2}(-1)^k\binom Nk\frac{2^{k-3}}{2^{k-1}-1}.$$ In terms of the sums $U_N=\sum_{k\ge2}(-1)^k\binom Nk\frac1{2^{k-1}-1}$ and $V_N=\sum_{k\ge2}(-1)^k\binom Nk\frac k{2^{k-1}-1}$ of exercise 5.2.2-38, $S_N=1+V_N-U_N$ and $E_N=\frac14(U_N+N-1)$. As $N\to\infty$, $S_N\sim N/\ln2$ and $E_N=\frac14N\lg N+cN+\frac14N\delta(N)+O(1)$, where $c=\frac14\bigl((\gamma-1)/\ln2+\frac12\bigr)=-0.02749$ and $\delta$ is a periodic function of $\lg N$ with $|\delta(N)|<2\cdot10^{-7}$.
 
 Node: 5.2.2-thm-radix-random · Lean: not yet stated
 
-*Proof plan.* The proof has three steps, and it is long, so the plain statement of each step and its place is given here. Step 1 is the recurrence: a partition splits the part by the number $k$ of keys with leading bit $0$, which has the binomial law with $p=\frac12$, and then the two parts are independent random files. The mean number of exchanges in a partition is the mean of $k(N-k)/N$, which is $(N-1)/4$. Step 2 is the binomial transform of exercise 5.2.2-36, which turns the recurrences into sums with the factor $1/(2^{k-1}-1)$ (exercise 5.2.2-38). Step 3 is the asymptotic step. It writes the alternating sum as a contour integral (exercise 5.2.2-54), moves the contour with the gamma function (exercises 5.2.2-46 to 5.2.2-50), and picks up the poles of the gamma function and of $1/(2^{z-1}-1)$. The poles of the second factor lie on the line $\operatorname{Re}z=1$, and they produce a small periodic term in $\lg N$.
+*Proof plan.* The proof has three steps, and it is long, so the plain statement of each step and its place is given here. Step 1 is the recurrence: a partition splits the part by the number $k$ of keys with leading bit $0$, which has the binomial law with $p=\frac12$, and then the two parts are independent random files. The mean number of exchanges in a partition is the mean of $k(N-k)/N$, which is $(N-1)/4$. Step 2 is the binomial transform of exercise 5.2.2-36, which turns the recurrences into sums with the factor $1/(2^{k-1}-1)$ (exercise 5.2.2-38). In step 2 the free term of the recurrence for $E_N$ is $a_N=(N-1)/4$ for $N\ge2$ and $a_0=a_1=0$, its binomial transform is $\frac14$ at every $k\ge2$, and this gives $E_N=\frac14(U_N+N-1)$. The free term $a_N=1$ of the recurrence for $S_N$ has the transform $k-1$, which gives $S_N=1+V_N-U_N$. Step 3 is the asymptotic step, eqs. 5.2.2-(38) to 5.2.2-(48). The sum $U_N$ differs by $O(1)$ from $T_N=\sum_{j\ge1}\bigl(2^je^{-N/2^j}-2^j+N\bigr)$ (exercise 5.2.2-47). An integral of the gamma function writes $T_N$ as a contour integral, and moving the contour to the right picks up a double pole at $z=-1$, a simple pole at $z=0$ and simple poles at $z=-1+2\pi ik/\ln2$ for $k\ne0$. The result is $T_N/N=\lg N+(\gamma-1)/\ln2-\frac12+\delta(N)+2/N+O(N^{-M})$ for every $M$, and the poles with $k\ne0$ give the periodic term $\delta$. Exercise 5.2.2-48 does the same for $V_N$, and the difference gives $S_N\sim N/\ln2$. Exercise 5.2.2-54 gives a second route, by a contour integral around the points $2,\ldots,N$.
 
-*Check of step 2.* The two solutions agree with the recurrences for all $N\le40$, with exact fractions. The first values are $S_2=2$, $S_3=10/3$, $S_4=100/21$ and $E_2=\frac12$, $E_3=\frac76$, $E_4=\frac{41}{21}$.
+*Check of step 2.* The two solutions, and the forms with $U_N$ and $V_N$, agree with the recurrences for all $N\le40$, with exact fractions. The first values are $S_2=2$, $S_3=10/3$, $S_4=100/21$ and $E_2=\frac12$, $E_3=\frac76$, $E_4=\frac{41}{21}$.
 
-*Check of step 3.* The table gives the values from the recurrences (floating point for $N\ge100$). The ratio $S_N/N$ approaches $1/\ln2=1.4427$ from below, and the last column shows $E_N-\frac14N\lg N$ per key.
+*Check of step 3.* The table gives the values from the recurrences (floating point for $N\ge100$). The ratio $S_N/N$ approaches $1/\ln2=1.4427$ from below, and the last column shows $E_N-\frac14N\lg N$ per key, which approaches $c=-0.02749$.
 
 | $N$ | $S_N$ | $S_N/N$ | $E_N$ | $E_N/(\frac14N\lg N)$ | $(E_N-\frac14N\lg N)/N$ |
 |---|---|---|---|---|---|
@@ -144,33 +148,33 @@ Here the parts split unevenly at some bits, and the totals are $7$ partitions, $
 
 ### The exercises
 
-The table lists the exercises 34 to 56 of Section 5.2.2. The exercises 34 to 41 and 55 and 56 concern programs and their costs, 42 to 52 and 54 the mathematical tools of the analysis, and 53 the case of biased bits.
+The table lists the exercises 34 to 56 of Section 5.2.2. The Solution column says that X3 has no solution of these exercises yet. The exercises 34 to 41 and 55 and 56 concern programs and their costs, 42 to 52 and 54 the mathematical tools of the analysis, and 53 the case of biased bits.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.2.2-34 | 20 |  | faster bit-inspection loops | not yet stated | X3, Exercise 5.2.2-34 |
-| 5.2.2-35 | 23 | M | the program counts of radix exchange when the keys are a permutation of $0,\ldots,2^n-1$ | not yet stated | X3, Exercise 5.2.2-35 |
-| 5.2.2-36 | 27 | M | the binomial transform and its inverse | not yet stated | X3, Exercise 5.2.2-36 |
-| 5.2.2-37 | 28 | M | sequences that equal their own binomial transform | not yet stated | X3, Exercise 5.2.2-37 |
-| 5.2.2-38 | 30 | ▶ M | mean counts of radix exchange on random infinite keys in terms of two binomial sums | not yet stated | X3, Exercise 5.2.2-38 |
-| 5.2.2-39 | 20 |  | partitioning stages: quicksort has at most $N$, radix exchange often more | not yet stated | X3, Exercise 5.2.2-39 |
-| 5.2.2-40 | 21 |  | radix exchange on files with many equal keys | not yet stated | X3, Exercise 5.2.2-40 |
-| 5.2.2-41 | 30 | ▶ | partitioning into three blocks around a key | not yet stated | X3, Exercise 5.2.2-41 |
-| 5.2.2-42 | 32 | HM | a tail bound on the number of comparisons of quicksort | not yet stated | X3, Exercise 5.2.2-42 |
-| 5.2.2-43 | 21 | HM | an integral that gives Euler's constant | not yet stated | X3, Exercise 5.2.2-43 |
-| 5.2.2-44 | 24 | HM | deriving a closed form in the analysis of quicksort | not yet stated | X3, Exercise 5.2.2-44 |
-| 5.2.2-45 | 20 | HM | an exponential limit used in the analysis of radix exchange | not yet stated | X3, Exercise 5.2.2-45 |
-| 5.2.2-46 | 20 | HM | a contour integral with the gamma function | not yet stated | X3, Exercise 5.2.2-46 |
-| 5.2.2-47 | 21 | HM | a bounded sum of $(n/2^j)e^{-n/2^j}$ | not yet stated | X3, Exercise 5.2.2-47 |
-| 5.2.2-48 | 24 | HM | the asymptotic value of the second binomial sum | not yet stated | X3, Exercise 5.2.2-48 |
-| 5.2.2-49 | 24 | HM | the asymptotic expansion of the first binomial sum to $O(1/n)$ | not yet stated | X3, Exercise 5.2.2-49 |
-| 5.2.2-50 | 24 | HM | the asymptotics of the binomial sum for radix $m$ | not yet stated | X3, Exercise 5.2.2-50 |
-| 5.2.2-51 | 28 | ▶ HM | the gamma-function method for an asymptotic expansion | not yet stated | X3, Exercise 5.2.2-51 |
-| 5.2.2-52 | 35 | HM | the asymptotic sum of binomial coefficients times the divisor function | not yet stated | X3, Exercise 5.2.2-52 |
-| 5.2.2-53 | 42 | HM | radix exchange with biased random bits | not yet stated | X3, Exercise 5.2.2-53 |
-| 5.2.2-54 | 24 | HM | the contour-integral form of the binomial sum | not yet stated | X3, Exercise 5.2.2-54 |
-| 5.2.2-55 | 22 | ▶ | quicksort with the median of three as pivot, as a program change | not yet stated | X3, Exercise 5.2.2-55 |
-| 5.2.2-56 | 43 | M | the mean behavior of quicksort with the median of three | not yet stated | X3, Exercise 5.2.2-56 |
+| 5.2.2-34 | 20 |  | faster bit-inspection loops | not yet stated | not yet in X3 |
+| 5.2.2-35 | 23 | M | the program counts of radix exchange when the keys are a permutation of $0,\ldots,2^n-1$ | not yet stated | not yet in X3 |
+| 5.2.2-36 | 27 | M | the binomial transform and its inverse | not yet stated | not yet in X3 |
+| 5.2.2-37 | 28 | M | sequences that equal their own binomial transform | not yet stated | not yet in X3 |
+| 5.2.2-38 | 30 | ▶ M | mean counts of radix exchange on random infinite keys in terms of two binomial sums | not yet stated | not yet in X3 |
+| 5.2.2-39 | 20 |  | partitioning stages: quicksort has at most $N$, radix exchange often more | not yet stated | not yet in X3 |
+| 5.2.2-40 | 21 |  | radix exchange on files with many equal keys | not yet stated | not yet in X3 |
+| 5.2.2-41 | 30 | ▶ | partitioning into three blocks around a key | not yet stated | not yet in X3 |
+| 5.2.2-42 | 32 | HM | a tail bound on the number of comparisons of quicksort | not yet stated | not yet in X3 |
+| 5.2.2-43 | 21 | HM | an integral that gives Euler's constant | not yet stated | not yet in X3 |
+| 5.2.2-44 | 24 | HM | the asymptotic expansion of the sum $W_n$ of the bubble sort analysis | not yet stated | not yet in X3 |
+| 5.2.2-45 | 20 | HM | a gamma-function integral equal to $e^{-x}-1+x$ | not yet stated | not yet in X3 |
+| 5.2.2-46 | 20 | HM | a contour integral with the gamma function | not yet stated | not yet in X3 |
+| 5.2.2-47 | 21 | HM | a bounded sum of $(n/2^j)e^{-n/2^j}$ | not yet stated | not yet in X3 |
+| 5.2.2-48 | 24 | HM | the asymptotic value of the second binomial sum | not yet stated | not yet in X3 |
+| 5.2.2-49 | 24 | HM | the asymptotic expansion of the first binomial sum to $O(1/n)$ | not yet stated | not yet in X3 |
+| 5.2.2-50 | 24 | HM | the asymptotics of the binomial sum for radix $m$ | not yet stated | not yet in X3 |
+| 5.2.2-51 | 28 | ▶ HM | the gamma-function method for an asymptotic expansion | not yet stated | not yet in X3 |
+| 5.2.2-52 | 35 | HM | the asymptotic sum of binomial coefficients times the divisor function | not yet stated | not yet in X3 |
+| 5.2.2-53 | 42 | HM | radix exchange with biased random bits | not yet stated | not yet in X3 |
+| 5.2.2-54 | 24 | HM | the contour-integral form of the binomial sum | not yet stated | not yet in X3 |
+| 5.2.2-55 | 22 | ▶ | quicksort with the median of three as pivot, as a program change | not yet stated | not yet in X3 |
+| 5.2.2-56 | 43 | M | the mean behavior of quicksort with the median of three | not yet stated | not yet in X3 |
 
 ### Lean
 
@@ -178,4 +182,4 @@ None of the items of this section is stated in Lean yet.
 
 ### Notes and history
 
-Radix exchange is older than quicksort, and it was found by a group of authors in 1959. Its analysis is the first in the handbook where the gamma function and contour integrals give the asymptotic form of an alternating binomial sum. The same sums occur for tries and for the digital search trees of Chapter 6. The tools of exercises 5.2.2-43 to 5.2.2-54 are used there again.
+Radix exchange was published in 1959, about a year before quicksort. Its analysis uses the gamma function and a contour integral to find the asymptotic form of an alternating binomial sum. The same sums occur in the analysis of tries in Section 6.3.

@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Quicksort
 
@@ -88,11 +88,11 @@ Node: 5.2.2-thm-quicksort-worst · Lean: not yet stated
 
 *Example 2.* For $N=10$ the sorted file costs $63$ comparisons, the mean for random data is $37.10$, and so the worst case is $1.7$ times the mean at this size. At $N=100$ the worst case is $5148$ and the mean is $780.5$.
 
-**Theorem C5.5.2.2.12 (the stack, TAOCP Section 5.2.2).** If after each partition the larger subfile is pushed on the stack, only when it has two or more keys, and the smaller one is partitioned next, the stack of a file of $N$ keys never holds more than $\lfloor\lg(N+1)\rfloor-1$ entries.
+**Theorem C5.5.2.2.12 (the stack, TAOCP Section 5.2.2).** If after each partition the larger subfile is pushed on the stack, only when it has two or more keys, and the smaller one is partitioned next, the stack of a file of $N\ge3$ keys never holds more than $\lfloor\lg(N+1)\rfloor-1$ entries. For $N=2$ the stack holds only the first entry $(1,2)$, one more than the bound.
 
 Node: 5.2.2-thm-stack-depth · Lean: not yet stated
 
-*Proof.* Suppose the stack reaches $d$ entries. Let $s_1,\ldots,s_d$ be the sizes of the subfiles being partitioned at the moments of the pushes, with $s_1\le N$. A push puts the larger piece, of size at least $2$, on the stack, so the subfile has at least $3$ keys, and the piece kept for work has at most $(s-1)/2$ keys. The next push happens inside the smaller piece, so $s_{m+1}\le(s_m-1)/2$ and $s_m\ge2s_{m+1}+1$. With $s_d\ge3$, induction gives $s_1\ge3\cdot2^{d-1}+2^{d-1}-1=2^{d+1}-1$. So $N+1\ge2^{d+1}$ and $d\le\lg(N+1)-1$. $\square$
+*Proof.* The first entry $(1,N)$ is popped before any other push, and for $N\ge3$ the bound is at least $1$, so this entry is within the bound. Now suppose the pushes after a partition make the stack reach $d$ entries. Let $s_1,\ldots,s_d$ be the sizes of the subfiles being partitioned at the moments of the pushes, with $s_1\le N$. A push puts the larger piece, of size at least $2$, on the stack, so the subfile has at least $3$ keys, and the piece kept for work has at most $(s-1)/2$ keys. The next push happens inside the smaller piece, so $s_{m+1}\le(s_m-1)/2$ and $s_m\ge2s_{m+1}+1$. With $s_d\ge3$, induction gives $s_1\ge3\cdot2^{d-1}+2^{d-1}-1=2^{d+1}-1$. So $N+1\ge2^{d+1}$ and $d\le\lg(N+1)-1$. $\square$
 
 *Example 1.* For $N=7$ the bound is $\lfloor\lg8\rfloor-1=2$, and the program run on all $5040$ orders reaches $2$ and no more.
 
@@ -132,7 +132,7 @@ return j
 
 The partition made $11=N+1$ comparisons and $2$ exchanges, which agrees with the cost theorem.
 
-*Correctness.* Invariant: at the top of each loop, the keys at positions $l+1,\ldots,i$ are less than $K$, and the keys at positions $j,\ldots,r$ are greater than $K$. The scans extend these runs. The sentinel stops the scan up at $r+1$ at the latest, and the pivot stops the scan down at $l$. A swap of positions $i<j$ replaces a key not less than $K$ at $i$ by one less than $K$, and the other way at $j$, so the invariant holds. When the pointers cross, the keys at positions $l+1,\ldots,j$ are less than $K$ and those at $j+1,\ldots,r$ are greater, so the last exchange places the pivot.
+*Correctness.* Invariant: at the top of each loop, the keys at positions $l+1,\ldots,i$ are not greater than $K$, and the keys at positions $j,\ldots,r$ are not less than $K$. The scans extend these runs. The sentinel stops the scan up at $r+1$ at the latest, and the pivot stops the scan down at $l$. A swap of positions $i<j$ replaces a key not less than $K$ at $i$ by one not greater than $K$, and the other way at $j$, so the invariant holds. When the pointers cross, the keys at positions $l+1,\ldots,j$ are not greater than $K$ and those at $j+1,\ldots,r$ are not less than $K$, so the last exchange places the pivot. With distinct keys the words "not greater" and "not less" become "less" and "greater".
 
 *Cost.* $N+1$ comparisons for $N$ keys, with distinct keys, and the mean number of exchanges $(N-2)/6$, plus one more for the pivot.
 
@@ -175,11 +175,11 @@ The total is $38$ comparisons, near the mean $C_{10}=37.10$.
 
 *Correctness.* Invariant: every key outside the subfile on the stack or in work is in its final place, or belongs to a subfile on the stack, and the subfiles on the stack and in work are disjoint. Each partition puts its pivot in its final place and splits the rest. A subfile of at most one key is sorted. The sentinel condition holds for every subfile: its right neighbor is either the sentinel or a pivot placed earlier, and a pivot is not less than the keys of a subfile to its left.
 
-*Cost.* Mean $C_N=2(N+1)H_N-\frac83N-\frac23$ comparisons, worst case $\frac12(N+1)(N+2)-3$, and stack at most $\lfloor\lg(N+1)\rfloor-1$ entries. If subfiles of fewer than $M$ keys are left to a final pass of insertion sort, as Section 5.2.1 describes, the comparisons for the partitions are given by the same recurrence with a different start, and exercises 5.2.2-22 and 5.2.2-23 treat this variant.
+*Cost.* Mean $C_N=2(N+1)H_N-\frac83N-\frac23$ comparisons, worst case $\frac12(N+1)(N+2)-3$, and stack at most $\lfloor\lg(N+1)\rfloor-1$ entries for $N\ge3$. If subfiles of fewer than $M$ keys are left to a final pass of straight insertion (Section 5.2.1), the comparisons for the partitions are given by the same recurrence with a different start, and exercises 5.2.2-22 and 5.2.2-23 treat this variant.
 
 ### The exercises
 
-The table lists the exercises 17 to 33 of Section 5.2.2. The exercises 17 to 29 concern quicksort and its analysis, 30 concerns multiword keys, and 31 to 33 concern selection and partitioning.
+The table lists the exercises 17 to 33 of Section 5.2.2. The Solution column names the place of the solution in X3 for the exercises 17 to 28, and X3 has no solution of the exercises 29 to 33 yet. The exercises 17 to 29 concern quicksort and its analysis, 30 concerns multiword keys, and 31 to 33 concern selection and partitioning.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -195,11 +195,11 @@ The table lists the exercises 17 to 33 of Section 5.2.2. The exercises 17 to 29 
 | 5.2.2-26 | 24 | ▶ M | an input slower than sorted input | not yet stated | X3, Exercise 5.2.2-26 |
 | 5.2.2-27 | 28 | M | a best-case permutation for $N=23$ and $M=3$ | not yet stated | X3, Exercise 5.2.2-27 |
 | 5.2.2-28 | 26 | M | the recurrence for the median-of-three pivot | not yet stated | X3, Exercise 5.2.2-28 |
-| 5.2.2-29 | 40 | HM | the asymptotic cost of the median-of-three pivot | not yet stated | X3, Exercise 5.2.2-29 |
-| 5.2.2-30 | 25 | ▶ | multiword keys with long equal prefixes | not yet stated | X3, Exercise 5.2.2-30 |
-| 5.2.2-31 | 20 |  | selecting the $m$th smallest by partitioning | not yet stated | X3, Exercise 5.2.2-31 |
-| 5.2.2-32 | 40 | M | the mean comparisons of selection by partitioning | not yet stated | X3, Exercise 5.2.2-32 |
-| 5.2.2-33 | 15 | ▶ | separating negative values from nonnegative ones with the fewest exchanges | not yet stated | X3, Exercise 5.2.2-33 |
+| 5.2.2-29 | 40 | HM | the asymptotic cost of the median-of-three pivot | not yet stated | not yet in X3 |
+| 5.2.2-30 | 25 | ▶ | multiword keys with long equal prefixes | not yet stated | not yet in X3 |
+| 5.2.2-31 | 20 | ▶ | selecting the $m$th smallest by partitioning | not yet stated | not yet in X3 |
+| 5.2.2-32 | 40 | M | the mean comparisons of selection by partitioning | not yet stated | not yet in X3 |
+| 5.2.2-33 | 15 | ▶ | separating negative values from nonnegative ones with the fewest exchanges | not yet stated | not yet in X3 |
 
 ### Lean
 

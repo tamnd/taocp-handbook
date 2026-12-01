@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Shellsort
 
@@ -87,7 +87,7 @@ The $1$-sort makes as many moves as the $h$-ordered permutation has inversions. 
 | 10000 | 100 | 2196155.1 | 2193411.6 | 1.0013 |
 | 100000 | 50 | 48553793.9 | 48550759.4 | 1.0001 |
 
-The mean of $A_m/\binom m{\lfloor m/2\rfloor}$ is also exact for small $m$: $1/2,2/3,4/3,8/5,12/5,96/35,128/35,256/63,320/63$ for $m=2,\ldots,10$, and it is close to $\sqrt{\pi/128}\,m^{3/2}$ (the ratio is $1.0317$ at $m=8$, $1.0016$ at $m=128$, $1.0002$ at $m=1024$).
+The mean number of inversions of a random $2$-ordered permutation of $m$ elements is $A_m/\binom m{\lfloor m/2\rfloor}$, and its exact values are $1/2,2/3,4/3,8/5,12/5,96/35,128/35,256/63,320/63$ for $m=2,\ldots,10$. It is close to $\sqrt{\pi/128}\,m^{3/2}$: the ratio is $1.0317$ at $m=8$, $1.0020$ at $m=128$ and $1.0002$ at $m=1024$.
 
 *The best gap for two passes.* The mean total of the two passes is about $N^2/(4h)+\frac{\sqrt\pi}8N^{3/2}\sqrt h$. Setting the derivative in $h$ to zero gives $h=(4/\sqrt\pi)^{2/3}N^{1/3}\approx1.72N^{1/3}$. The exact optimum over all $h$ is in the table, with the total mean moves of the two passes, against the mean $N(N-1)/4$ of straight insertion.
 
@@ -113,11 +113,11 @@ Node: 5.2.1-thm-papernov-stasevich · Lean: not yet stated
 
 (c) Sum. Let $G$ be the set of $s$ with $h_s\le\sqrt N$ and $s\le t-3$, and use (b) there. The gaps $2^{s+1}-1$ in $G$ sum to less than $2(\sqrt N+1)$, because the sum of $2^{j}$ for $j\le J$ is below $2^{J+1}$ and the largest gap is at most $\sqrt N$. So $\sum_G B_s\le N(16\sqrt N+16+3t)$. For every other $s$ use (a). The gaps above $\sqrt N$ at least double each time, so $\sum1/h_s<2/\sqrt N$ over them, giving $\sum N^2/(2h_s)<N^{3/2}$. The term $N/2$ adds at most $tN/2$ in all. The passes with $s>t-3$ are covered by (a). Altogether the moves are $\le N^{3/2}(16+1)+O(N\lg N)=O(N^{3/2})$. Each pass makes at most $N$ comparisons more than moves, so the comparisons are $O(N^{3/2}+N\lg N)$. $\square$
 
-**Theorem C5.5.2.1.14 (Pratt and Incerpi-Sedgewick, TAOCP Section 5.2.1, plain statements).** (a) With the gaps $2^p3^q<N$, in decreasing order, each pass makes at most $N/2$ moves, there are about $\frac12\lg N\log_3N$ passes, and the running time is $O(N(\log N)^2)$. The proof is exercise 5.2.1-30. (b) For a real $\rho>1$, let $a_k$ be the least integer $\ge\rho^k$ coprime to $a_1,\ldots,a_{k-1}$, and set $h_0=1$, $h_s=h_{s-r}a_r$ for $\binom r2\le s<\binom{r+1}2$. Then Shellsort runs in $O(Ne^{c\sqrt{\ln N}})$ with $c=\sqrt{8\ln\rho}$. The proof is exercise 5.2.1-41.
+**Theorem C5.5.2.1.14 (Pratt and Incerpi-Sedgewick, TAOCP Section 5.2.1, plain statements).** (a) With the gaps $2^p3^q<N$, in decreasing order, each pass makes at most $N/2$ moves, there are about $\frac12\lg N\log_3N$ passes, and the running time is $O(N(\log N)^2)$. The proof is exercise 5.2.1-30. (b) For a real $\rho>1$, let $a_k$ be the least integer $\ge\rho^k$ coprime to $a_1,\ldots,a_{k-1}$, and set $h_0=1$, $h_s=h_{s-r}a_r$ for $\binom r2<s\le\binom{r+1}2$. Then Shellsort runs in $O(Ne^{c\sqrt{\ln N}})$ with $c=\sqrt{8\ln\rho}$. The proof is exercise 5.2.1-41.
 
 Node: 5.2.1-thm-pratt · Lean: not yet stated
 
-*Explanation.* Both results use the idea of part (b) of the proof above: the two gaps just before a pass are coprime, so inverted pairs are close. Pratt's list has too many passes to win for any practical $N$. Another list that is in use is $1,5,19,41,109,209,505,929,\ldots$, the union of $9\cdot4^s-9\cdot2^s+1$ and $4^s-3\cdot2^s+1$, for which a worst-case bound $O(N^{4/3})$ is known from the literature.
+*Explanation.* Both results use the idea of part (b) of the proof above: when the $g$-sort starts, the file is already $gu$-ordered and $gv$-ordered for two coprime numbers $u$ and $v$, so inverted pairs are close. In Pratt's list $u=2$ and $v=3$, and in the lists of part (b) each gap is the greatest common divisor of two earlier gaps. Pratt's list has too many passes to win for any practical $N$. Another list that is in use is $1,5,19,41,109,209,505,929,\ldots$, the union of the numbers $9\cdot4^s-9\cdot2^s+1$ for $s\ge0$ and $4^s-3\cdot2^s+1$ for $s\ge2$, for which a worst-case bound $O(N^{4/3})$ is known from the literature.
 
 Node: 5.2.1-thm-incerpi-sedgewick · Lean: not yet stated
 
@@ -156,7 +156,7 @@ The total is $11$ moves, against $31$ for straight insertion. The file after the
 
 *Correctness.* Invariant: after the pass with gap $g$ the file is $g$-ordered, and by the Theorem on ordered files it stays $g'$-ordered for every earlier gap $g'$. The pass with gap $g$ is straight insertion on each chain, so each chain is sorted. The last gap is $1$, so the file is sorted.
 
-*Cost.* The moves of a pass are the inversions of its chains. For all gap lists with $\gcd$ conditions the cost is given by the theorems above. Exact values for $N=8$, over all $8!$ orders:
+*Cost.* The moves of a pass are the inversions of its chains. The theorems above bound the cost for the gap lists that they name. Exact values for $N=8$, over all $8!$ orders:
 
 | gaps | most moves | mean moves |
 |---|---|---|
@@ -170,18 +170,18 @@ The gaps $4,2,1$ do worse than $5,3,1$, although they have the same number of pa
 
 ### The exercises
 
-The table lists the exercises 8 to 31 of Section 5.2.1. The ratings and markers come from the map. The exercises 8 to 10 bear on the program of Shellsort, 11 to 15 on the lattice paths of $2$-ordered permutations and the generating functions, 16 to 19 on the cost of Shellsort for divisible gaps, 20 to 27 on the theorems of this chapter, 28 and 29 on the choice of gaps, and 30 and 31 on Pratt's list.
+The table lists the exercises 8 to 31 of Section 5.2.1. The ratings and markers come from the map. The Solution column names the place of the solution in X3 for the exercises 16 to 30, and X3 has no solution of the exercises 8 to 15 and 31 yet. The exercises 8 to 10 bear on the program of Shellsort, 11 to 15 on the lattice paths of $2$-ordered permutations and the generating functions, 16 to 19 on the cost of Shellsort for divisible gaps, 20 to 27 on the theorems of this chapter, 28 and 29 on the choice of gaps, and 30 and 31 on Pratt's list.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.2.1-8 | 10 |  | stability of Shellsort | not yet stated | X3, Exercise 5.2.1-8 |
-| 5.2.1-9 | 20 |  | the quantities of the program on two sample runs, and Shellsort against insertion | not yet stated | X3, Exercise 5.2.1-9 |
-| 5.2.1-10 | 22 |  | avoiding the idle work when the first test fails | not yet stated | X3, Exercise 5.2.1-10 |
-| 5.2.1-11 | 10 | M | the lattice path of a $2$-ordered permutation | not yet stated | X3, Exercise 5.2.1-11 |
-| 5.2.1-12 | 20 | M | the area between a path and the staircase is the number of inversions | not yet stated | X3, Exercise 5.2.1-12 |
-| 5.2.1-13 | 16 | ▶ M | weights on horizontal segments of the lattice | not yet stated | X3, Exercise 5.2.1-13 |
-| 5.2.1-14 | 28 | M | the total number of inversions of $2$-ordered permutations | not yet stated | X3, Exercise 5.2.1-14 |
-| 5.2.1-15 | 33 | ▶ HM | generating functions of weighted lattice paths | not yet stated | X3, Exercise 5.2.1-15 |
+| 5.2.1-8 | 10 |  | stability of Shellsort | not yet stated | not yet in X3 |
+| 5.2.1-9 | 20 |  | the quantities of the program on two sample runs, and Shellsort against insertion | not yet stated | not yet in X3 |
+| 5.2.1-10 | 22 | ▶ | avoiding the idle work when the first test fails | not yet stated | not yet in X3 |
+| 5.2.1-11 | 10 | M | the lattice path of a $2$-ordered permutation | not yet stated | not yet in X3 |
+| 5.2.1-12 | 20 | M | the area between a path and the staircase is the number of inversions | not yet stated | not yet in X3 |
+| 5.2.1-13 | 16 | ▶ M | weights on horizontal segments of the lattice | not yet stated | not yet in X3 |
+| 5.2.1-14 | 28 | M | the total number of inversions of $2$-ordered permutations | not yet stated | not yet in X3 |
+| 5.2.1-15 | 33 | ▶ HM | generating functions of weighted lattice paths | not yet stated | not yet in X3 |
 | 5.2.1-16 | 24 | M | the greatest number of inversions of an $h$-ordered permutation | not yet stated | X3, Exercise 5.2.1-16 |
 | 5.2.1-17 | 21 | M | the permutation with the most moves for gaps that are powers of two | not yet stated | X3, Exercise 5.2.1-17 |
 | 5.2.1-18 | 24 | HM | the asymptotic value of the sum for divisible gaps | not yet stated | X3, Exercise 5.2.1-18 |
@@ -197,7 +197,7 @@ The table lists the exercises 8 to 31 of Section 5.2.1. The ratings and markers 
 | 5.2.1-28 | 15 |  | the best gap list in the table of the section | not yet stated | X3, Exercise 5.2.1-28 |
 | 5.2.1-29 | 40 |  | gaps with the least mean moves for $N=1000$ | not yet stated | X3, Exercise 5.2.1-29 |
 | 5.2.1-30 | 23 | M | Pratt's list $2^p3^q$ | not yet stated | X3, Exercise 5.2.1-30 |
-| 5.2.1-31 | 25 |  | a program for Pratt's method | not yet stated | X3, Exercise 5.2.1-31 |
+| 5.2.1-31 | 25 | ▶ | a program for Pratt's method | not yet stated | not yet in X3 |
 
 ### Lean
 
@@ -205,4 +205,4 @@ The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this chap
 
 ### Notes and history
 
-Shell proposed the method in 1959 with the gaps $\lfloor N/2\rfloor,\lfloor N/4\rfloor,\ldots$. Papernov and Stasevich gave the bound $O(N^{3/2})$ in 1965 for the gaps $2^k+1$, and Hibbard's list $2^k-1$ was proposed in 1963. Pratt gave his list in 1971, and Incerpi and Sedgewick published their lists in 1985. The mean cost of Shellsort with three or more gaps has no closed form.
+Shell proposed the method in 1959 with the gaps $\lfloor N/2\rfloor,\lfloor N/4\rfloor,\ldots$. Hibbard proposed the gaps $2^k-1$ in 1963. Papernov and Stasevich proved the bound $O(N^{3/2})$ of Theorem C5.5.2.1.13 in 1965, and they also suggested the gaps $2^k+1$. Pratt found his list in 1969, and Incerpi and Sedgewick published their lists in 1985. Exercise 5.2.1-42 treats the mean cost for three gaps, and no general formula for the mean cost is known.
