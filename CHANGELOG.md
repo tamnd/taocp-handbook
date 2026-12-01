@@ -23,6 +23,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 15 to 30 of Section 2.2.3.
 
 ### Changed
+- Audit X1 Section 2.2.6: fix the MIX program of exercise 15 (CMP5 field bug, END address, HLT), the wrong claims in 4, 9, 11, 13, 17 and 24, and the copied letter maps of 8; replace random tests by exact checks; set status checked.
 - C2 Sections 2.3.4.4 and 2.3.4.5: three statements now end with their display, so each Node line follows its statement.
 - X1 audit of Section 2.2.3, exercises 1 to 15: the task of exercise 10 (law (ii) is antisymmetry), the state of exercise 13 with both bounds and the known asymptotics of the logarithm, exercise 11 classed as K3, the MIX programs of exercises 2, 3, 4 and 8 run on a simulator, exact figures in the checks, no first person.
 - X1 audit of Section 2.3.5: own algorithms in exercises 8, 9 and 10, a full solution of exercise 12 (now K5), exact MIX timings checked on a simulator in exercise 4, exhaustive checks with exact figures, missing ▶ marks, and the intro order text.
