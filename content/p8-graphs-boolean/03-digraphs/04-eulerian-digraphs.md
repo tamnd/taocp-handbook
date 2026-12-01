@@ -8,7 +8,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-opus-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Eulerian digraphs and de Bruijn cycles
 
@@ -45,7 +45,7 @@ Lean: not yet stated in Mathlib.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* For each vertex $v \ne w$ choose a shortest directed path from $v$ to $w$ and let $a_v$ be its first arc. The head of $a_v$ is nearer to $w$ by one step, since the rest of a shortest path is a shortest path. So following the arcs $a_v$ from any vertex ends at $w$ after $\mathrm{dist}(v, w)$ steps. The arcs $a_v$ have one out-arc at each $v \ne w$, none at $w$, and reach $w$ from everywhere. Reversed, they are an arborescence with root $w$ by Proposition P8.3.67. $\square$
+*Proof.* For each vertex $v \ne w$ choose a shortest directed path from $v$ to $w$ and let $a_v$ be its first arc. The head of $a_v$ is nearer to $w$ by one step, since the rest of a shortest path is a shortest path. So following the arcs $a_v$ from any vertex ends at $w$ after $\mathrm{dist}(v, w)$ steps. The arcs $a_v$ have one out-arc at each $v \ne w$, none at $w$, and reach $w$ from everywhere. Reversed, they are an arborescence with root $w$ by Proposition P8.3.66. $\square$
 
 **Example P8.3.97.** In the directed triangle $1\to2\to3\to1$ the in-tree with root $1$ is $\{2\to3, 3\to1\}$.
 
@@ -57,7 +57,7 @@ Lean: not yet stated in Mathlib.
 
 ### Proof
 
-*Proof of Theorem P8.3.100.* Fix an arc $e_0$ with the tail $w$. Each Euler circuit has one rotation that starts with $e_0$, so $\mathrm{ec}(G)$ is the number of arc sequences $e_0, e_1, \dots, e_{m-1}$ that are closed directed walks using each arc once. Such a walk starts and ends at $w$. For a vertex $v$, the *exit order* of the walk at $v$ is the list of the arcs with the tail $v$ in the order in which the walk uses them. For $v = w$ it starts with $e_0$.
+*Proof of Theorem P8.3.99.* Fix an arc $e_0$ with the tail $w$. Each Euler circuit has one rotation that starts with $e_0$, so $\mathrm{ec}(G)$ is the number of arc sequences $e_0, e_1, \dots, e_{m-1}$ that are closed directed walks using each arc once. Such a walk starts and ends at $w$. For a vertex $v$, the *exit order* of the walk at $v$ is the list of the arcs with the tail $v$ in the order in which the walk uses them. For $v = w$ it starts with $e_0$.
 
 *From the walk to a pair.* For $v \ne w$ let $a_v$ be the last arc of the exit order at $v$. The next step shows that the arcs $a_v$ form a spanning in-tree with root $w$. The walk ends at $w$. Let $s_v$ be the time of the last exit from $v$, that is, the step that uses $a_v$. Let $u$ be the head of $a_v$. If $u \ne w$, the walk is at $u$ after the step $s_v$ and ends at $w \ne u$, so it leaves $u$ later, and $s_u > s_v$. So along $v, u, \dots$ the times strictly increase, the chain cannot repeat a vertex, and it ends at the only vertex without a chosen arc, which is $w$. So each $v$ reaches $w$ along the arcs $a_v$, and these arcs form an in-tree. The pair is this tree together with the exit orders. The exit order at $v \ne w$ has the tree arc last. The other $d(v) - 1$ arcs are in any order, and at $w$ the arcs other than $e_0$ are in any order after $e_0$.
 
@@ -65,11 +65,11 @@ Lean: not yet stated in Mathlib.
 
 The two maps are inverse to each other, since a walk is determined by its exit orders. So the circuits correspond to the choices of $T$ and of the orders: the number of trees is $t_w$, each $v \ne w$ has $(d(v) - 1)!$ orders of its non-tree arcs, and $w$ has $(d(w) - 1)!$ orders of the arcs after $e_0$. Hence $\mathrm{ec}(G) = t_w \prod_v (d(v) - 1)!$.
 
-For the last claim, a circuit uses all arcs, so $G$ is weakly connected. Conversely let $G$ be weakly connected. By Lemma P8.3.94 it is strongly connected and by Lemma P8.3.97 it has an in-tree, so $t_w \ge 1$ and $\mathrm{ec}(G) \ge 1$. $\square$
+For the last claim, a circuit uses all arcs, so $G$ is weakly connected. Conversely let $G$ be weakly connected. By Lemma P8.3.93 it is strongly connected and by Lemma P8.3.96 it has an in-tree, so $t_w \ge 1$ and $\mathrm{ec}(G) \ge 1$. $\square$
 
-**Example P8.3.100.** For $K_3^*$ the in-degrees and out-degrees are $2$ and $t_1 = 3$ by Example P8.3.99. So $\mathrm{ec} = 3 \cdot (1!)^3 = 3$. The three circuits, written by vertices, are $1, 2, 3, 1, 3, 2$ and $1, 2, 1, 3, 2, 3$ and $1, 3, 1, 2, 3, 2$.
+**Example P8.3.100.** For $K_3^*$ the in-degrees and out-degrees are $2$ and $t_1 = 3$ by Example P8.3.98. So $\mathrm{ec} = 3 \cdot (1!)^3 = 3$. The three circuits, written by vertices, are $1, 2, 3, 1, 3, 2$ and $1, 2, 1, 3, 2, 3$ and $1, 3, 1, 2, 3, 2$.
 
-**Example P8.3.101.** For the two-vertex digraph of Example P8.3.92, $t_1 = 2$ (the in-tree is one of the arcs $c$, $d$ from $2$ to $1$), $d(1) = d(2) = 2$, so $\mathrm{ec} = 2 \cdot 1 \cdot 1 = 2$.
+**Example P8.3.101.** For the two-vertex digraph of Example P8.3.91, $t_1 = 2$ (the in-tree is one of the arcs $c$, $d$ from $2$ to $1$), $d(1) = d(2) = 2$, so $\mathrm{ec} = 2 \cdot 1 \cdot 1 = 2$.
 
 **Corollary P8.3.102 (parallel arcs).** Let $G$ have two vertices with $a \ge 1$ arcs from $1$ to $2$ and $a$ arcs from $2$ to $1$. Then $\mathrm{ec}(G) = a!\,(a-1)!$.
 
@@ -77,7 +77,7 @@ Lean: not yet stated in Mathlib.
 
 *Proof.* Both vertices have $d = a$. The in-tree with the root $1$ is one arc from $2$ to $1$, so $t_1 = a$, and $\mathrm{ec} = a \cdot ((a-1)!)^2 = a!\,(a-1)!$. $\square$
 
-**Example P8.3.103.** For $a = 2$ the value is $2$, as in Example P8.3.102. For $a = 3$ it is $3! \cdot 2! = 12$.
+**Example P8.3.103.** For $a = 2$ the value is $2$, as in Example P8.3.101. For $a = 3$ it is $3! \cdot 2! = 12$.
 
 **Example P8.3.104.** For $a = 1$ the value is $1$: the two arcs form one circuit.
 
@@ -116,7 +116,7 @@ Lean: not yet stated in Mathlib.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* Let $N = k^{n-1}$ be the number of vertices. Each vertex of $B(k, n)$ has $d = k$, and the digraph is balanced. The proof needs the number $t$ of spanning in-trees. Let $A$ be the matrix with $A_{uv}$ the number of arcs from $u$ to $v$. A walk of length $n - 1$ from the word $u$ to the word $v$ shifts in one letter at a time, and after $n - 1$ steps the current vertex is $v$ exactly when the letters shifted in are those of $v$. So exactly one such walk exists, and $A^{n-1} = J$, the matrix of ones. The matrix $J$ has the eigenvalue $N$ once and $0$ with multiplicity $N - 1$. The eigenvalues of $A^{n-1}$ are the $(n-1)$-th powers of those of $A$, counted with multiplicity. So $N - 1$ eigenvalues of $A$ are $0$, and the last one $\lambda$ has $\lambda^{n-1} = N = k^{n-1}$. The all-ones vector satisfies $A \mathbf 1 = k \mathbf 1$, so $k$ is an eigenvalue and it is not $0$, hence $\lambda = k$. The Laplacian is $L = kI - A^T$ (a loop adds $1$ to $A_{vv}$ and is excluded from $L_{vv}$ in the same way), and $A^T$ has the same eigenvalues as $A$, and $$\det(xI - L) = \det((x - k)I + A^T) = x\,(x - k)^{N-1}.$$ The coefficient of $x$ on the right is $(-k)^{N-1}$. On the left the coefficient of $x$ in $\det(xI - L)$ is $(-1)^{N-1}$ times the sum of the $N$ principal $(N-1) \times (N-1)$ minors of $L$. By Lemma P8.3.82 and Corollary P8.3.86 each of these minors is $t$. So $(-1)^{N-1} N t = (-k)^{N-1}$, and $t = k^{N-1}/N = k^{N - 1 - (n-1)}$. This is an integer, since $N = k^{n-1} \ge 2^{n-1} \ge n$. Theorem P8.3.100 gives $\mathrm{ec} = t\,((k-1)!)^N = k^{N-n}\,((k-1)!)^N = (k!)^N / k^n$, since $(k!)^N = k^N ((k-1)!)^N$. The balanced digraph $B(k, n)$ is weakly connected, since the vertex $u$ reaches the vertex $v$ in $n - 1$ steps. Proposition P8.3.109 turns circuits into de Bruijn cycles. $\square$
+*Proof.* Let $N = k^{n-1}$ be the number of vertices. Each vertex of $B(k, n)$ has $d = k$, and the digraph is balanced. The proof needs the number $t$ of spanning in-trees. Let $A$ be the matrix with $A_{uv}$ the number of arcs from $u$ to $v$. A walk of length $n - 1$ from the word $u$ to the word $v$ shifts in one letter at a time, and after $n - 1$ steps the current vertex is $v$ exactly when the letters shifted in are those of $v$. So exactly one such walk exists, and $A^{n-1} = J$, the matrix of ones. The matrix $J$ has the eigenvalue $N$ once and $0$ with multiplicity $N - 1$. The eigenvalues of $A^{n-1}$ are the $(n-1)$-th powers of those of $A$, counted with multiplicity. So $N - 1$ eigenvalues of $A$ are $0$, and the last one $\lambda$ has $\lambda^{n-1} = N = k^{n-1}$. The all-ones vector satisfies $A \mathbf 1 = k \mathbf 1$, so $k$ is an eigenvalue and it is not $0$, hence $\lambda = k$. The Laplacian is $L = kI - A^T$ (a loop adds $1$ to $A_{vv}$ and is excluded from $L_{vv}$ in the same way), and $A^T$ has the same eigenvalues as $A$, and $$\det(xI - L) = \det((x - k)I + A^T) = x\,(x - k)^{N-1}.$$ The coefficient of $x$ on the right is $(-k)^{N-1}$. On the left the coefficient of $x$ in $\det(xI - L)$ is $(-1)^{N-1}$ times the sum of the $N$ principal $(N-1) \times (N-1)$ minors of $L$. By Lemma P8.3.81 and Corollary P8.3.85 each of these minors is $t$. So $(-1)^{N-1} N t = (-k)^{N-1}$, and $t = k^{N-1}/N = k^{N - 1 - (n-1)}$. This is an integer, since $N = k^{n-1} \ge 2^{n-1} \ge n$. Theorem P8.3.99 gives $\mathrm{ec} = t\,((k-1)!)^N = k^{N-n}\,((k-1)!)^N = (k!)^N / k^n$, since $(k!)^N = k^N ((k-1)!)^N$. The balanced digraph $B(k, n)$ is weakly connected, since the vertex $u$ reaches the vertex $v$ in $n - 1$ steps. Proposition P8.3.108 turns circuits into de Bruijn cycles. $\square$
 
 **Example P8.3.112.** For $k = 2$, $n = 3$ the count is $2^4/8 = 2$. The two cycles are $00010111$ and $00011101$. For $k = 2$, $n = 4$ the count is $2^8/16 = 16$, and $0000100110101111$ is one of them.
 
@@ -126,26 +126,26 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.3.114.** *Euler trails.* A digraph with no isolated vertex has a directed trail through all arcs that is not closed, from $x$ to $y \ne x$, if and only if it is weakly connected, $d^+(x) = d^-(x) + 1$, $d^-(y) = d^+(y) + 1$, and all other vertices are balanced. The digraph with the arcs $1\to2$, $2\to3$, $3\to1$, $1\to4$ has the trail $1, 2, 3, 1, 4$.
 
-**Example P8.3.115.** *The complete digraph.* For $K_n^*$ with $n \ge 2$ the in-trees number $n^{n-2}$ by Example P8.3.80 and Corollary P8.3.86, and $d = n - 1$, so $\mathrm{ec}(K_n^*) = n^{n-2}\,((n-2)!)^n$. For $n = 3$ this is $3$ and for $n = 4$ it is $16 \cdot 16 = 256$.
+**Example P8.3.115.** *The complete digraph.* For $K_n^*$ with $n \ge 2$ the in-trees number $n^{n-2}$ by Example P8.3.79 and Corollary P8.3.85, and $d = n - 1$, so $\mathrm{ec}(K_n^*) = n^{n-2}\,((n-2)!)^n$. For $n = 3$ this is $3$ and for $n = 4$ it is $16 \cdot 16 = 256$.
 
 ### Exercises
 
 1. [10] Which of the digraphs with the arcs (a) $1\to2$, $2\to3$, $3\to1$, $1\to3$, $3\to2$, $2\to1$; (b) $1\to2$, $2\to3$, $3\to4$, $4\to1$, $1\to3$ have an Euler circuit?
-2. [M25] Prove the criterion of Example P8.3.115 for Euler trails, by adding one arc from $y$ to $x$.
+2. [M25] Prove the criterion of Example P8.3.114 for Euler trails, by adding one arc from $y$ to $x$.
 3. [M22] Show that $001122021$ is a de Bruijn cycle for $k = 3$ and $n = 2$ and write the Euler circuit of $B(3, 2)$ that it gives.
 4. [M25] Show that each of the two de Bruijn cycles for $k = 2$ and $n = 3$ is obtained from the other by reversing the sequence, and also by exchanging the letters $0$ and $1$.
 5. [M22] Prove that $A^{n-1} = J$ for the matrix $A$ of $B(k, n)$, for $k \ge 1$ and $n \ge 2$.
 6. [M25] Find the number of de Bruijn cycles for $k = 2$ and $n = 5$.
 7. [M20] Show that $B(k, n)$ is strongly connected and that each vertex reaches each other vertex in at most $n - 1$ steps.
-8. [M20] Let $G$ have the vertices $1, \dots, 5$ and the arcs of two directed triangles $1\to2\to3\to1$ and $1\to4\to5\to1$. Find $\mathrm{ec}(G)$ by Theorem P8.3.100 and by hand.
+8. [M20] Let $G$ have the vertices $1, \dots, 5$ and the arcs of two directed triangles $1\to2\to3\to1$ and $1\to4\to5\to1$. Find $\mathrm{ec}(G)$ by Theorem P8.3.99 and by hand.
 9. [M10] Find the number of de Bruijn cycles for $k = 2$ and $n = 6$.
 10. [M25] Show that a balanced weakly connected digraph in which each vertex has out-degree $1$ is a directed cycle, and that it has one Euler circuit.
-11. [M25] Count the Euler circuits of the digraph of Corollary P8.3.103 directly, without Theorem P8.3.100, and compare with $a!\,(a-1)!$.
+11. [M25] Count the Euler circuits of the digraph of Corollary P8.3.102 directly, without Theorem P8.3.99, and compare with $a!\,(a-1)!$.
 
 ### Lean
 
-Mathlib has `SimpleGraph.Walk` and the Euler trail results for simple graphs in `Mathlib.Combinatorics.SimpleGraph.Trails`. The Euler circuits of a digraph, the theorem BEST and the de Bruijn cycles are not stated in the project.
+Mathlib has `SimpleGraph.Walk` and the Euler trail results for simple graphs in `Mathlib.Combinatorics.SimpleGraph.Trails`. The Euler circuits of a digraph, the theorem BEST and the de Bruijn cycles are not in Lean yet.
 
 ### Notes and history
 
-TAOCP Section 2.3.4.2 treats the Euler circuits of a digraph and their count by oriented trees, and it counts the de Bruijn cycles. The theorem is named after the initials of four authors who proved and extended it. The de Bruijn digraph is used in TAOCP Section 7.2.1.1. `BoMu08` Chapters 2 and 6 treat the digraphs and the Euler circuits.
+TAOCP Section 2.3.4.2 treats the Euler circuits of a digraph and their count by oriented trees, and its exercises treat the de Bruijn cycles. The theorem is named after the initials of four authors who proved and extended it. The de Bruijn digraph is used in TAOCP Section 7.2.1.1. `BoMu08` Chapters 2 and 6 treat the digraphs and the Euler circuits.

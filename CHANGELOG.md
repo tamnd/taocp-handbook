@@ -35,6 +35,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Fixed
 
+- P8: audit of Chapter 3: 42 cross-references shifted by one statement number, false claims that Mathlib lacks strong connectivity, linear extension and infinity lemma results, the source-removal algorithm rewritten as pseudocode without step labels, an exercise that repeated a worked example, two computer-count claims and an unsupported Section 7.2.2.1 claim.
 - P6: audit of Chapter 4: the binary gcd bound for a = b = 1, an intro count, a best approximation claim, decimals that hid the order of two convergents, a wrong table of values in a solution, three exercises that repeated worked examples, and references by position.
 
 ## v0.0.9 - 2026-12-01

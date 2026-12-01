@@ -8,7 +8,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-opus-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Oriented trees and the matrix-tree theorem
 
@@ -35,7 +35,7 @@ Lean: not yet stated in Mathlib.
 
 *Proof.* (a) implies (b): the in-degrees sum to the number of arcs, which is $0 + (n-1) = n - 1$. (b) implies (c): the underlying graph is connected, since each vertex is joined to $r$ by a walk, and it has $n - 1$ edges, so it is a tree by the characterisation of trees in Section 2.1. In particular it has no loop and no parallel edges. For each vertex $x$, a directed walk from $r$ to $x$ contains a directed path from $r$ to $x$, and this is a path of the tree, so it is the unique tree path $P_x$. Take an arc between $u$ and $v$ and let $v$ be the endpoint that is farther from $r$ in the tree. Then $P_v$ ends with the edge $uv$. Since $P_v$ is a directed path, this edge is used from $u$ to $v$, so the arc is $u \to v$, and it points away from $r$. (c) implies (a): each vertex $v \ne r$ has exactly one edge on the path to $r$, the edge to its parent, and this arc enters $v$. Each other edge at $v$ leads to a child and, pointing away from $r$, leaves $v$. So the in-degree of $v$ is $1$. All edges at $r$ leave it, so the in-degree of $r$ is $0$. The directed path along the tree from $r$ reaches each vertex. $\square$
 
-**Example P8.3.67.** In the arborescence of Example P8.3.65 the number of arcs is $3 = 4 - 1$, and the underlying graph is the tree with the edges $ra$, $rb$, $ac$.
+**Example P8.3.67.** In the arborescence of Example P8.3.64 the number of arcs is $3 = 4 - 1$, and the underlying graph is the tree with the edges $ra$, $rb$, $ac$.
 
 **Example P8.3.68.** The digraph with the arcs $1\to2$, $2\to3$, $1\to3$ has $3$ arcs on $3$ vertices, so it is not an arborescence. Its subsets $\{1\to2, 1\to3\}$ and $\{1\to2, 2\to3\}$ are arborescences with the root $1$.
 
@@ -55,7 +55,7 @@ Entry $L_{vu}$ is $-1$ when there is an arc $u \to v$. The sum of each row is $0
 
 **Theorem P8.3.72 (matrix-tree theorem for digraphs).** Let $G$ be a digraph and let $r$ be a vertex. Then $\tau(G; r)$ equals the determinant of the matrix obtained from $L$ by deleting the row $r$ and the column $r$.
 
-Lean: not yet stated in Mathlib. The undirected form is `SimpleGraph.lapMatrix`; its determinant form is not in Mathlib.
+Lean: not yet stated in Mathlib. For simple graphs Mathlib has the Laplacian `SimpleGraph.lapMatrix`; the matrix-tree theorem is not in Lean yet.
 
 *Proof.* Let $V'$ be the set of vertices other than $r$ and let $M$ be the matrix in the claim, with rows and columns indexed by $V'$. For an arc $a$ with the head $v \in V'$ and the tail $t$, let $x_a$ be the row vector in $\mathbb{Z}^{V'}$ that has $1$ at $v$ and $-1$ at $t$, where an entry at $r$ is dropped, and where $x_a = 0$ if $a$ is a loop. Row $v$ of $M$ is the sum of $x_a$ over all arcs $a$ with the head $v$. By linearity of the determinant in each row, $\det M$ is the sum, over all choices of one arc $a_v$ into $v$ for each $v \in V'$, of $\det M_f$, where $M_f$ has the rows $x_{a_v}$. A vertex without in-arcs gives an empty sum and then $\det M = 0 = \tau(G; r)$, which is the claim. Fix a choice $f = (a_v)_{v \in V'}$ and let $p(v)$ be the tail of $a_v$. The next step shows that $\det M_f = 1$ if the arcs $a_v$ form a spanning arborescence with the root $r$, and $\det M_f = 0$ otherwise.
 
@@ -65,7 +65,7 @@ Second, let the arcs not form an arborescence. The function $p$ on $V'$ maps a v
 
 Each spanning arborescence with root $r$ has exactly one arc into each vertex of $V'$, so it comes from exactly one choice $f$. Hence $\det M = \tau(G; r)$. $\square$
 
-**Example P8.3.73.** For $G$ of Example P8.3.71, delete the row and column $1$: the matrix $\begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & 0 \\ -1 & -1 & 2 \end{pmatrix}$ has the determinant $2 \cdot (4 - 1) = 6$. So $\tau(G; 1) = 6$. Delete the row and column $4$: the matrix $\begin{pmatrix} 1 & 0 & 0 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{pmatrix}$ has the determinant $1 \cdot (4 - 1) = 3$, so $\tau(G; 4) = 3$. Also $\tau(G; 2) = \tau(G; 3) = 3$. The numbers depend on the root, since $G$ is not balanced: the vertex $1$ has out-degree $2$ and in-degree $1$.
+**Example P8.3.73.** For $G$ of Example P8.3.70, delete the row and column $1$: the matrix $\begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & 0 \\ -1 & -1 & 2 \end{pmatrix}$ has the determinant $2 \cdot (4 - 1) = 6$. So $\tau(G; 1) = 6$. Delete the row and column $4$: the matrix $\begin{pmatrix} 1 & 0 & 0 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{pmatrix}$ has the determinant $1 \cdot (4 - 1) = 3$, so $\tau(G; 4) = 3$. Also $\tau(G; 2) = \tau(G; 3) = 3$. The numbers depend on the root, since $G$ is not balanced: the vertex $1$ has out-degree $2$ and in-degree $1$.
 
 **Example P8.3.74.** The digraph $H$ has the arcs $1\to2$ twice, $2\to3$, $3\to1$, and it has the Laplacian $\begin{pmatrix} 1 & 0 & -1 \\ -2 & 2 & 0 \\ 0 & -1 & 1 \end{pmatrix}$. Deleting row and column $1$, $2$, $3$ in turn gives the determinants $2, 1, 2$. The root $1$ has the two arborescences $\{1\to2, 2\to3\}$ with either of the parallel arcs. The root $2$ has the one arborescence $\{2\to3, 3\to1\}$. The root $3$ has $\{3\to1\}$ with one of two parallel arcs $1\to2$.
 
@@ -75,15 +75,15 @@ Lean: not yet stated in Mathlib.
 
 *Proof.* The in-trees of $G$ with root $r$ are the reversals of the arborescences with root $r$ of the digraph $G^{\mathrm{rev}}$ that has all arcs reversed. The Laplacian of $G^{\mathrm{rev}}$ is $L'$. $\square$
 
-**Example P8.3.76.** For $G$ of Example P8.3.71 the in-trees with the root $4$ are $6$ in number and with each of the roots $1, 2, 3$ there are $3$. The vertex $4$ has in-degree $2$ and out-degree $1$.
+**Example P8.3.76.** For $G$ of Example P8.3.70 the in-trees with the root $4$ are $6$ in number and with each of the roots $1, 2, 3$ there are $3$. The vertex $4$ has in-degree $2$ and out-degree $1$.
 
-**Example P8.3.77.** For the directed triangle of Example P8.3.72 both counts are $1$ for each root, as the determinant of each $2 \times 2$ minor is $1$.
+**Example P8.3.77.** For the directed triangle of Example P8.3.71 both counts are $1$ for each root, as the determinant of each $2 \times 2$ minor is $1$.
 
 **Corollary P8.3.78 (graphs).** Let $G$ be a graph and let $G^*$ be the digraph that replaces each edge $\{u, v\}$ by the two arcs $u \to v$ and $v \to u$. The spanning trees of $G$ and the spanning arborescences of $G^*$ with root $r$ are in bijection, by orienting each tree away from $r$. So $\tau(G^*; r)$ is the number of spanning trees of $G$.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* A spanning arborescence of $G^*$ with root $r$ uses at most one of the two arcs of each edge, since its underlying graph is a tree by Proposition P8.3.67 and a tree has no two edges between the same vertices. Dropping the directions gives a spanning tree of $G$. Conversely, orienting a spanning tree away from $r$ gives an arborescence by Proposition P8.3.67. The two maps are inverse. $\square$
+*Proof.* A spanning arborescence of $G^*$ with root $r$ uses at most one of the two arcs of each edge, since its underlying graph is a tree by Proposition P8.3.66 and a tree has no two edges between the same vertices. Dropping the directions gives a spanning tree of $G$. Conversely, orienting a spanning tree away from $r$ gives an arborescence by Proposition P8.3.66. The two maps are inverse. $\square$
 
 **Example P8.3.79.** For the complete graph $K_n$ the digraph $K_n^*$ has the Laplacian $nI - J$, where $J$ is the matrix of ones. Deleting a row and a column leaves $nI_{n-1} - J_{n-1}$ with the eigenvalues $n$ ($n - 2$ times) and $n - (n - 1) = 1$. So $\tau(K_n^*; r) = n^{n-2}$, which is Cayley's formula. For $n = 3$ this is $3$, for $n = 4$ it is $16$, for $n = 5$ it is $125$.
 
@@ -105,11 +105,11 @@ Lean: not yet stated in Mathlib.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The row sums of $L$ are $0$. The column $v$ of $L$ has the sum $L_{vv} - \sum_{w \ne v} (\text{the number of arcs } v \to w)$, which is the number of non-loop arcs into $v$ minus the number of non-loop arcs out of $v$. This is $0$ in a balanced digraph, since the loops add the same number to $d^+(v)$ and $d^-(v)$. By Lemma P8.3.82 all cofactors of $L$ are equal, so $\tau(G; r)$ does not depend on $r$. Also $L' = L^T$ when $G$ is balanced, and a matrix and its transpose have equal minors, so the in-tree count equals the arborescence count. $\square$
+*Proof.* The row sums of $L$ are $0$. The column $v$ of $L$ has the sum $L_{vv} - \sum_{w \ne v} (\text{the number of arcs } v \to w)$, which is the number of non-loop arcs into $v$ minus the number of non-loop arcs out of $v$. This is $0$ in a balanced digraph, since the loops add the same number to $d^+(v)$ and $d^-(v)$. By Lemma P8.3.81 all cofactors of $L$ are equal, so $\tau(G; r)$ does not depend on $r$. Also $L' = L^T$ when $G$ is balanced, and a matrix and its transpose have equal minors, so the in-tree count equals the arborescence count. $\square$
 
 **Example P8.3.86.** The digraphs $K_n^*$ and the directed triangle are balanced, and $t(K_3^*) = 3$, $t(\text{directed triangle}) = 1$.
 
-**Example P8.3.87.** The digraph $G$ of Example P8.3.71 is not balanced and Example P8.3.74 shows $\tau(G; 1) = 6 \ne 3 = \tau(G; 2)$.
+**Example P8.3.87.** The digraph $G$ of Example P8.3.70 is not balanced and Example P8.3.73 shows $\tau(G; 1) = 6 \ne 3 = \tau(G; 2)$.
 
 ### Examples
 
@@ -119,18 +119,18 @@ Lean: not yet stated in Mathlib.
 
 ### Exercises
 
-1. [10] List all spanning arborescences with root $1$ of the digraph $F$ of Example P8.3.89 and compare with the determinant.
+1. [10] List all spanning arborescences with root $1$ of the digraph with the arcs $1\to2$, $1\to3$, $2\to3$, $3\to2$, $3\to1$ and compare with the determinant.
 2. [M20] Show that $\tau(G; r) = 0$ if and only if some vertex is not reachable from $r$.
 3. [M22] Let $G$ be the digraph on $\{1, 2, 3, 4\}$ with the arcs $1\to2$, $2\to3$, $3\to4$, $4\to1$ and $1\to3$. Find $\tau(G; r)$ for each $r$ by the determinant.
-4. [M25] For the complete bipartite graph $K_{2,3}$ use Corollary P8.3.79 to show that the digraph $K_{2,3}^*$ has $12$ spanning arborescences with each root, and check with the determinant.
-5. [M15] Show that deleting all arcs into $r$ does not change $\tau(G; r)$, once by a direct argument and once by Theorem P8.3.73.
+4. [M25] For the complete bipartite graph $K_{2,3}$ use Corollary P8.3.78 to show that the digraph $K_{2,3}^*$ has $12$ spanning arborescences with each root, and check with the determinant.
+5. [M15] Show that deleting all arcs into $r$ does not change $\tau(G; r)$, once by a direct argument and once by Theorem P8.3.72.
 6. [M22] Let $G$ be an acyclic digraph with exactly one source $s$. Show that $\tau(G; s) = \prod_{v \ne s} d^-(v)$.
 7. [M20] Let $G$ be the digraph on $\{1, 2, 3\}$ in which each arc of the directed triangle $1\to2\to3\to1$ is doubled. Find $t(G)$ by counting and by the determinant.
 8. [M30] Give each arc $a$ a weight $w_a$. Let $L_{vv}$ be the sum of the weights of the non-loop arcs into $v$ and $L_{vu}$ the negative sum of the weights of the arcs $u \to v$. Show that the minor of $L$ at $r$ equals the sum, over the spanning arborescences with root $r$, of the product of the weights of their arcs.
 
 ### Lean
 
-Mathlib has the undirected tree `SimpleGraph.IsTree` and the Laplacian `SimpleGraph.lapMatrix`. The arborescence, the digraph Laplacian and the matrix-tree theorem for digraphs are not stated in the project.
+Mathlib has the undirected tree `SimpleGraph.IsTree` and the Laplacian `SimpleGraph.lapMatrix`. The arborescence, the digraph Laplacian and the matrix-tree theorem are not in Lean yet.
 
 ### Notes and history
 

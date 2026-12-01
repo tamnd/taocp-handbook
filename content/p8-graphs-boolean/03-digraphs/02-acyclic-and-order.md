@@ -8,7 +8,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-opus-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Acyclic digraphs and order
 
@@ -51,7 +51,7 @@ Lean: not yet stated in Mathlib.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* Let a topological order exist, and let $v_0 \to v_1 \to \dots \to v_k = v_0$ be a directed cycle. Each arc goes to a later position, so the position of $v_0$ is smaller than the position of $v_k = v_0$, which is absurd. So the digraph is acyclic. Conversely, let $G$ be acyclic with $n$ vertices. Induct on $n$. For $n = 0$ the empty list works. For $n \ge 1$ the digraph has a source $s$ by Lemma P8.3.33. The digraph $G - s$ is acyclic with $n - 1$ vertices, so it has a topological order. Put $s$ in front of it. Each arc of $G$ either has the tail $s$ and goes to a later position, or lies in $G - s$ and goes forward there, and no arc has the head $s$. $\square$
+*Proof.* Let a topological order exist, and let $v_0 \to v_1 \to \dots \to v_k = v_0$ be a directed cycle. Each arc goes to a later position, so the position of $v_0$ is smaller than the position of $v_k = v_0$, which is absurd. So the digraph is acyclic. Conversely, let $G$ be acyclic with $n$ vertices. Induct on $n$. For $n = 0$ the empty list works. For $n \ge 1$ the digraph has a source $s$ by Lemma P8.3.32. The digraph $G - s$ is acyclic with $n - 1$ vertices, so it has a topological order. Put $s$ in front of it. Each arc of $G$ either has the tail $s$ and goes to a later position, or lies in $G - s$ and goes forward there, and no arc has the head $s$. $\square$
 
 **Example P8.3.39.** The proof applied to $D$ removes the source $3$, then the source $6$ of $D - 3$, then the source $1$, and so on, and it gives $3, 6, 1, 7, 2, 4, 5$.
 
@@ -59,16 +59,28 @@ Lean: not yet stated in Mathlib.
 
 ### Proof
 
-The proof of Theorem P8.3.39 removes sources one at a time. The next algorithm does this without rebuilding the digraph. It keeps for each vertex $v$ a counter $c_v$ and a queue $Q$.
+The proof of Theorem P8.3.38 removes sources one at a time. The next algorithm does this without rebuilding the digraph. It keeps for each vertex $v$ a counter $c_v$ and a queue $Q$.
 
-*The source-removal algorithm.* Input: a digraph on the vertices $1, \dots, n$ with its list of out-neighbours.
-- **Step 1.** Set $c_v$ to the in-degree of $v$ for each $v$. Put each $v$ with $c_v = 0$ in the queue $Q$, in increasing order. Set $k = 0$.
-- **Step 2.** While $Q$ is not empty, remove the front vertex $v$, add $1$ to $k$, and write $v$ as the $k$-th item of the output. For each arc $v \to u$, subtract $1$ from $c_u$, and if the result is $0$, put $u$ at the end of $Q$.
-- **Step 3.** If $k = n$, the output is a topological order. Otherwise the digraph has a directed cycle.
+*The source-removal algorithm.* The input is a digraph on the vertices $1, \dots, n$ with its lists of out-neighbours. Each pass of the `while` loop is one round.
+
+```text
+SourceRemoval(G):                    -- vertices 1..n, out-neighbour lists
+  for v := 1 to n: c[v] := in-degree of v
+  Q := the v with c[v] = 0, in increasing order
+  k := 0
+  while Q is not empty
+    v := remove the front of Q
+    k := k + 1; out[k] := v
+    for each arc v -> u
+      c[u] := c[u] - 1
+      if c[u] = 0: put u at the end of Q
+  if k = n: return out               -- a topological order
+  else: report a directed cycle
+```
 
 **Example P8.3.41.** Run on $D$. At the start $c = (2, 2, 0, 1, 2, 0, 1)$ for the vertices $1, \dots, 7$ and $Q = [3, 6]$.
 
-| step | output $v$ | arcs examined | $Q$ after |
+| round | output $v$ | arcs examined | $Q$ after |
 |---|---|---|---|
 | 1 | 3 | $3\to1$: $c_1 = 1$ | 6 |
 | 2 | 6 | $6\to1$: $c_1 = 0$; $6\to7$: $c_7 = 0$ | 1, 7 |
@@ -80,27 +92,27 @@ The proof of Theorem P8.3.39 removes sources one at a time. The next algorithm d
 
 The output is $3, 6, 1, 7, 2, 4, 5$ and $k = 7 = n$.
 
-**Example P8.3.42.** Run on the digraph with the arcs $1\to2$, $2\to3$, $3\to2$. At the start $c = (0, 2, 1)$ and $Q = [1]$. Step 1 outputs $1$ and sets $c_2 = 1$, and $Q$ is empty. Then $k = 1 < 3$, and the algorithm reports a cycle. The vertices $2, 3$ are the ones that remain.
+**Example P8.3.42.** Run on the digraph with the arcs $1\to2$, $2\to3$, $3\to2$. At the start $c = (0, 2, 1)$ and $Q = [1]$. The first round outputs $1$ and sets $c_2 = 1$, and $Q$ is empty. Then $k = 1 < 3$, and the algorithm reports a cycle. The vertices $2, 3$ are the ones that remain.
 
 **Theorem P8.3.43 (source-removal algorithm).** The source-removal algorithm terminates after $O(n + m)$ steps for a digraph with $n$ vertices and $m$ arcs. If the digraph is acyclic, the output is a topological order. If not, the algorithm ends with $k < n$.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* Each vertex enters $Q$ at most once, since it enters when $c$ reaches $0$ or at the start, and $c$ only decreases. Each arc is examined once, when its tail is removed. So the cost is $n$ for T1 plus at most $n$ removals plus $m$ examinations. The claim is that at each moment $c_u$ equals the number of arcs into $u$ whose tail has not yet been output. This holds at the start and each examination keeps it. When $v$ is output, $c_v = 0$, so all tails of arcs into $v$ were output before $v$. Hence in the output, each arc between two output vertices goes forward. Let the algorithm stop with $k = n$. Then every vertex is output, every arc goes forward, and the output is a topological order. By Theorem P8.3.39 the digraph is acyclic. Now let $k < n$ at the end. The set $U$ of vertices not output is not empty and $Q$ is empty, so each $u \in U$ has $c_u > 0$. Hence each $u \in U$ has an arc into it from a vertex of $U$. Walking backward along such arcs inside $U$ must repeat a vertex, and it gives a directed cycle. So an acyclic digraph always ends with $k = n$. $\square$
+*Proof.* Each vertex enters $Q$ at most once, since it enters when $c$ reaches $0$ or at the start, and $c$ only decreases. Each arc is examined once, when its tail is removed. So the cost is the set-up of the counters, which reads each list once in $O(n + m)$ steps, plus at most $n$ removals plus $m$ examinations. The claim is that at each moment $c_u$ equals the number of arcs into $u$ whose tail has not yet been output. This holds at the start and each examination keeps it. When $v$ is output, $c_v = 0$, so all tails of arcs into $v$ were output before $v$. Hence in the output, each arc between two output vertices goes forward. Let the algorithm stop with $k = n$. Then every vertex is output, every arc goes forward, and the output is a topological order. By Theorem P8.3.38 the digraph is acyclic. Now let $k < n$ at the end. The set $U$ of vertices not output is not empty and $Q$ is empty, so each $u \in U$ has $c_u > 0$. Hence each $u \in U$ has an arc into it from a vertex of $U$. Walking backward along such arcs inside $U$ must repeat a vertex, and it gives a directed cycle. So an acyclic digraph always ends with $k = n$. $\square$
 
 **Example P8.3.44.** A digraph with $n = 7$ and $m = 8$, such as $D$, takes $7$ removals and $8$ examinations. The count does not depend on the order of the queue.
 
-**Example P8.3.45.** For the digraph of Example P8.3.43 step 1 takes $3$ steps, and the loop of step 2 makes one removal and one examination.
+**Example P8.3.45.** For the digraph of Example P8.3.42 the set-up gives $3$ counters, and the `while` loop makes one removal and one examination.
 
 *Counting the orders.* Let $e(G)$ be the number of topological orders of $G$. For a poset, which is a transitive acyclic digraph, these orders are the *linear extensions*.
 
 **Definition P8.3.46 (linear extension).** A *partial order* on a finite set is a relation $<$ that is irreflexive and transitive. A *linear extension* is a list of the elements in which $a$ comes before $b$ whenever $a < b$. The digraph with an arc $a \to b$ for each pair $a < b$ is acyclic, and its topological orders are the linear extensions.
 
-Lean: Mathlib has `Order` classes for partial orders; the count of linear extensions is not stated.
+Lean: Mathlib has `PartialOrder`, and `extend_partialOrder` extends a partial order to a linear order. The count of linear extensions is not in Lean yet.
 
 **Example P8.3.47.** The poset $N$ on $\{1, 2, 3, 4\}$ with $1 < 3$, $2 < 3$, $2 < 4$ has $5$ linear extensions: $1,2,3,4$ and $1,2,4,3$ and $2,1,3,4$ and $2,1,4,3$ and $2,4,1,3$. Each list starts with $1$ or $2$, and $3$ comes after both $1$ and $2$, and $4$ after $2$.
 
-**Example P8.3.48.** For the digraph $D$ of Example P8.3.31 the number is $e(D) = 14$. The last vertex is $5$. For the other six vertices the first must be $3$ or $6$. If it is $3$, then $6$ comes next, and the four vertices $1, 7, 2, 4$ with $1 < 2$, $7 < 2$, $7 < 4$ give $5$ lists, as in the poset $N$ of Example P8.3.48. If the first is $6$, the five vertices $3, 1, 7, 2, 4$ with $3 < 1 < 2$, $7 < 2$, $7 < 4$ give $9$ lists. So $e(D) = 5 + 9 = 14$.
+**Example P8.3.48.** For the digraph $D$ of Example P8.3.30 the number is $e(D) = 14$. The last vertex is $5$. For the other six vertices the first must be $3$ or $6$. If it is $3$, then $6$ comes next, and the four vertices $1, 7, 2, 4$ with $1 < 2$, $7 < 2$, $7 < 4$ give $5$ lists, as in the poset $N$ of Example P8.3.47. If the first is $6$, the five vertices $3, 1, 7, 2, 4$ with $3 < 1 < 2$, $7 < 2$, $7 < 4$ give $9$ lists. So $e(D) = 5 + 9 = 14$.
 
 **Theorem P8.3.49 (forests).** Let $F$ be a rooted forest on $n$ vertices, with the arcs directed from each vertex to its children, and let $h(v)$ be the number of vertices in the subtree of $v$, including $v$. Then $e(F) = n! / \prod_v h(v)$.
 
@@ -149,13 +161,13 @@ Lean: not yet stated in Mathlib.
 
 In the step $k = 1$ only row $3$ changes, since only $3$ has an arc into $1$ and row $1$ is $1100$. In the step $k = 3$ all rows with a $1$ in column $3$ take the row $3$.
 
-**Example P8.3.57.** The strong components follow from $R$: $u$ and $v$ are in one component when $R_{uv} = R_{vu} = 1$. In Example P8.3.54 this gives $\{1, 2, 3\}$ and $\{4\}$.
+**Example P8.3.57.** The strong components follow from $R$: $u$ and $v$ are in one component when $R_{uv} = R_{vu} = 1$. In Example P8.3.53 this gives $\{1, 2, 3\}$ and $\{4\}$.
 
 *The infinity lemma.* A digraph may have infinitely many vertices. The next lemma says when an infinite digraph has an infinite path.
 
 **Theorem P8.3.58 (infinity lemma).** Let $G$ be a digraph, possibly infinite, in which each vertex has finite out-degree. Let $r$ be a vertex from which infinitely many vertices are reachable. Then $G$ has an infinite directed path $r = v_0 \to v_1 \to v_2 \to \dots$ with distinct vertices.
 
-Lean: not yet stated in Mathlib.
+Lean: Mathlib has an order form, `exists_seq_covby_of_forall_covby_finite` in `Mathlib/Order/KonigLemma.lean`: in a strongly atomic partial order in which each element is covered by finitely many elements, an element with infinitely many elements above it starts an infinite chain of covers. The digraph form is not in Lean yet.
 
 *Proof.* Call a directed path $v_0, \dots, v_i$ *good* if infinitely many vertices can be reached from $v_i$ by directed paths that contain no vertex of $v_0, \dots, v_{i-1}$. The path with the one vertex $r$ is good. Let $P = v_0, \dots, v_i$ be good and let $X$ be the infinite set of vertices $x \ne v_i$ that are reached in this way. Each $x \in X$ is the end of a path $v_i, w, \dots, x$ whose second vertex $w$ is an out-neighbour of $v_i$ that is not in $P$. There are finitely many such $w$ and infinitely many $x$, so some $w$ serves infinitely many $x$. The part of each such path from $w$ on contains no vertex of $v_0, \dots, v_{i-1}$, and it does not contain $v_i$ since a path has no repeated vertex. So $v_0, \dots, v_i, w$ is good. Repeating this step gives good paths of each length, each one extending the one before, and so an infinite directed path with distinct vertices. $\square$
 
@@ -176,7 +188,7 @@ Lean: not yet stated in Mathlib.
 3. [M25] Show that an acyclic digraph has exactly one topological order if and only if it has a directed path through all its vertices.
 4. [M22] Show that an acyclic digraph with $n$ vertices and no parallel arcs has at most $\binom n2$ arcs, with equality if and only if it is a transitive tournament.
 5. [M15] Show that on an acyclic digraph the source-removal algorithm examines each arc exactly once and that it examines no arc of a digraph in which every vertex lies on a directed cycle.
-6. [M20] Let the root $1$ have the children $2, 3, 4$ and let $2$ have the child $5$. Find the number of topological orders of this forest by Theorem P8.3.50 and by direct counting.
+6. [M20] Let the root $1$ have the children $2, 3, 4$ and let $2$ have the child $5$. Find the number of topological orders of this forest by Theorem P8.3.49 and by direct counting.
 7. [M25] Run the closure algorithm on the digraph with the arcs $1\to2$, $2\to3$, $3\to4$, $5\to4$, $4\to2$. Give $R$ and the strong components.
 8. [M22] In the closure algorithm the update may be done in place, in one matrix. Show that the result does not change.
 9. [M25] Show that the reachability matrix of an acyclic digraph is antisymmetric, and that every finite partial order is the reachability relation of an acyclic digraph.
@@ -187,8 +199,8 @@ Lean: not yet stated in Mathlib.
 
 ### Lean
 
-Mathlib defines partial orders and `SimpleGraph` paths. The acyclic digraph, the topological order, the number of linear extensions, the algorithm of Warshall and the infinity lemma are not stated in the project. This section marks them as not stated.
+Mathlib defines partial orders as `PartialOrder` and proves in `extend_partialOrder` that each partial order extends to a linear order. It has an order form of the infinity lemma, `exists_seq_covby_of_forall_covby_finite`, in `Mathlib/Order/KonigLemma.lean`. The acyclic digraph, the topological order, the number of linear extensions and the algorithm of Warshall are not in Lean yet.
 
 ### Notes and history
 
-The topological order is the object of TAOCP Section 2.2.3, and the source-removal algorithm follows the method of that section in its own words. The method of Warshall is from 1962. The infinity lemma is used in TAOCP Section 2.3.4.3. The count of acyclic digraphs is not proved here. `BoMu08` Chapter 2 treats the acyclic digraph.
+The topological order is the object of TAOCP Section 2.2.3, and the source-removal algorithm follows the method of that section in its own words. The method of Warshall is from 1962. TAOCP Section 2.3.4.3 treats the infinity lemma. The count of acyclic digraphs is not proved here. `BoMu08` Chapter 2 treats the acyclic digraph.
