@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X1: recommended marks and exact checks in the solutions of Section 2.4.
 - X1: solutions of the exercises 1 to 19 of Section 1.3.3.
 - P2 Chapter 9 Harmonic numbers: definition and growth, harmonic sums, harmonic numbers of higher order, with 28 exercises and their solutions.
 - X1: solutions of the exercises 1 to 20 of Section 1.2.11.3.
