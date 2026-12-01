@@ -16,6 +16,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X3: solutions of the exercises 1 to 25 of Section 5.
 - X3: solutions of the exercises 1 to 15 of Section 5.1.1.
 - X3: solutions of the exercises 1 to 11 of Section 5.1.4.
+- X3: solutions of the exercises 16 to 29 of Section 5.1.1.
 - X3: the outline and the volume file of Solutions to Volume 3.
 - C6: the outline of the volume (Chapter 6 of Volume 3, 450 pages, the items of each section by number and kind).
 - X2: solutions of the exercises 23 to 43 of Section 4.6.3.
