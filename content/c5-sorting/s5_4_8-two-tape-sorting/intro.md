@@ -1,0 +1,3 @@
+# Two-tape sorting
+
+With two tapes a sort can not merge, because a merge needs at least two input tapes and one output tape at the same time. This chapter has two parts. The first part shows what two tapes can do if a file may be read more than once and read backward: the order-$P$ bubble sort, a quicksort that uses the two tapes as two stacks, and a radix sort on the bits of the key. It solves the recurrences of the quicksort in closed form. The second part treats sorting with one tape as the elevator problem, proves the lower bound on the tape motion, and gives a schedule that reaches it when every gap is crossed. Each algorithm has a hand run on its own input, and the tables are computed by running the algorithms and by exact rational arithmetic.

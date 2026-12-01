@@ -1,0 +1,3 @@
+# External radix sorting
+
+External radix sorting distributes the records of a tape file onto several tapes by the digits of the key, and does not compare keys with each other. This chapter has one part. It counts the cost of a distribution schedule as the external path length of a tree, proves the least possible cost for $P$-way distribution of $S$ equally likely key classes, and shows that merging and distribution have the same cost for the same tree. It gives a radix sort on tapes with a hand run, and a distribution on a ragged tree that beats the digit-by-digit schedule when $S$ is not a power of $P$. The tables are computed by a dynamic program and by running the schedules.
