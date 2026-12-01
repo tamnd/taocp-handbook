@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- Chapter C2 Section 2.3.4.5, Path length
 - Chapter C2 Section 2.3.4.4, Enumeration of trees
 - C2: Section 2.6, History and bibliography: a survey of the origin of lists, links, stacks, trees, List systems, garbage collection and storage allocation, and of the linking automaton that closes the chapter.
 - P5 chapter 1, orders of growth and the O-notation, with 29 solutions.
