@@ -15,7 +15,7 @@ reviewed_by: []
 
 ### Overview
 
-Section 2.1 of TAOCP says what Chapter 2 is about: the tables of information that a program keeps, and the relations between the items of a table. A table can be a plain list, a grid, a tree or a net of many links. The chapter studies how to store such a table in the memory of a machine, and how to build, change and read it with few operations. The section gives the vocabulary (node, field, link, null link, link variable) and the notation for fields. It uses MIX, the machine of Section 1.3.1, and its assembly language of Section 1.3.2, both explained in C1. A reader who skips the MIX programs of the chapter should still study how each structure sits in memory, since that is the content.
+Section 2.1 of TAOCP says what Chapter 2 is about: the tables of information that a program keeps, and the relations between the items of a table. A table can be a plain list, a grid, a tree or a net of many links. The chapter studies how to store such a table in the memory of a machine, and how to build, change and read it with few operations. The section gives the vocabulary (node, field, link, null link, link variable) and the notation for fields. It uses MIX, the machine of Section 1.3.1, and its assembly language of Section 1.3.2, both explained in C1. The MIX programs are short, and their main use is to show the exact layout of each node in memory and the cost of each access.
 
 ### The ideas
 
@@ -120,23 +120,23 @@ Node: Program 2.1A · Lean: not yet stated
 ```text
 NEXT  EQU  0:2
 TAG   EQU  3:3
-      LD1  NEWCARD      A1: rI1 <- NEWCARD
-      LDA  TOP          rA  <- TOP
-      STA  0,1(NEXT)    NEXT(rI1) <- rA
-      ST1  TOP          A2: TOP <- rI1
-      STZ  0,1(TAG)     A3: TAG(rI1) <- 0
+      LD1  NEWCARD      the new card, held in rI1
+      LD2  TOP          the old top, held in rI2
+      ST2  0,1(NEXT)    the new card points to the old top
+      ST1  TOP          the new card is the top
+      STZ  0,1(TAG)     face up
 ```
 
-The register I1 holds the link variable. Each of the five instructions loads or stores one word, and each of these takes 2 units of time in MIX. The total time is $5 \cdot 2 = 10u$. The instruction `STA 0,1(NEXT)` stores the sign and the two last bytes of rA into the field $(0\!:\!2)$ of the word at address $\mathrm{rI1} + 0$, and `STZ 0,1(TAG)` stores zero into byte 3 of the same word. The word TOP holds an address in its bytes 4 and 5 with the sign $+$, so the stored value is the correct link.
+The register I1 holds the link to the new card and the register I2 holds the old top. Each of the five instructions loads or stores one word, and each of these takes 2 units of time in MIX. The total time is $5 \cdot 2 = 10u$. The instruction `ST2 0,1(NEXT)` stores the sign and the two bytes of rI2 into the field $(0\!:\!2)$ of the word at address $\mathrm{rI1} + 0$, and `STZ 0,1(TAG)` stores zero into byte 3 of the same word. The word TOP holds an address in its bytes 4 and 5 with the sign $+$, so `LD2 TOP` gives rI2 the link, and the stored value is the correct link. An index register is used for the old top instead of rA, so rA is free for the caller.
 
 *A run of the program.* Take the same pile and the new card at 3000. The columns show the registers and the words after each instruction.
 
-| After | rI1 | rA | NEXT(3000) | TOP | TAG(3000) |
+| After | rI1 | rI2 | NEXT(3000) | TOP | TAG(3000) |
 |---|---|---|---|---|---|
 | start | ? | ? | 777 | 1204 | 1 |
 | `LD1 NEWCARD` | 3000 | ? | 777 | 1204 | 1 |
-| `LDA TOP` | 3000 | 1204 | 777 | 1204 | 1 |
-| `STA 0,1(NEXT)` | 3000 | 1204 | 1204 | 1204 | 1 |
+| `LD2 TOP` | 3000 | 1204 | 777 | 1204 | 1 |
+| `ST2 0,1(NEXT)` | 3000 | 1204 | 1204 | 1204 | 1 |
 | `ST1 TOP` | 3000 | 1204 | 1204 | 3000 | 1 |
 | `STZ 0,1(TAG)` | 3000 | 1204 | 1204 | 3000 | 0 |
 
@@ -193,14 +193,14 @@ The table has the nine exercises of Section 2.1. The kind is the `exkind` of the
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 2.1-1 | 4 | | K3 | not yet stated | X1, Exercise 2.1-1 |
+| 2.1-1 | 04 | | K3 | not yet stated | X1, Exercise 2.1-1 |
 | 2.1-2 | 10 | | K3 | not yet stated | X1, Exercise 2.1-2 |
 | 2.1-3 | 11 | | K5 | not yet stated | X1, Exercise 2.1-3 |
 | 2.1-4 | 18 | | K5 | not yet stated | X1, Exercise 2.1-4 |
-| 2.1-5 | 21 | | K5 | not yet stated | X1, Exercise 2.1-5 |
-| 2.1-6 | 6 | | K2 | not yet stated | X1, Exercise 2.1-6 |
-| 2.1-7 | 4 | | K2 | not yet stated | X1, Exercise 2.1-7 |
-| 2.1-8 | 18 | | K6 | not yet stated | X1, Exercise 2.1-8 |
+| 2.1-5 | 21 | ▶ | K5 | not yet stated | X1, Exercise 2.1-5 |
+| 2.1-6 | 06 | | K2 | not yet stated | X1, Exercise 2.1-6 |
+| 2.1-7 | 04 | ▶ | K2 | not yet stated | X1, Exercise 2.1-7 |
+| 2.1-8 | 18 | ▶ | K6 | not yet stated | X1, Exercise 2.1-8 |
 | 2.1-9 | 23 | | K6 | not yet stated | X1, Exercise 2.1-9 |
 
 Exercise 1 reads two values from the picture of a pile. Exercise 2 asks when $\mathrm{LOC}(\mathrm{CONTENTS}(V)) = V$. Exercise 6 asks which notation gives the suit after the whole-node copy. Exercise 7 is the point of the section about the two meanings of a name: it compares `LDA TOP(NEXT)` with `LD1 TOP` followed by `LDA 0,1(NEXT)`. Exercise 3 removes the top card, the undo of Algorithm 2.1A. Exercise 4 puts a card face down at the bottom of a pile that may be empty. Exercise 5 removes the bottom card, and it needs a walk down the pile with a trailing link, as in Algorithm 2.2.4A. Exercise 8 asks for a MIX program for Algorithm 2.1B, and the program of this chapter is a model for it. Exercise 9 asks for a program that prints the card names, with parentheses around face down cards.
