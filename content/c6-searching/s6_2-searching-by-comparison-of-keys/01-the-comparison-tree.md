@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The comparison tree
 
@@ -49,7 +49,7 @@ Node: 6.2.1-(1) · Lean: not yet stated
 
 *Example.* In the tree with the root $2$ and the children $1$ and $3$, the symmetric order reads $0,\boxed1,1,\boxed2,2,\boxed3,3$. The argument $15$ with the keys $10,20,30$ goes left at the root and right at the node $1$, and it ends at the external node $1$, the gap $10<15<20$. In the tree of the sequential search, the argument $25$ goes right at the nodes $1$ and $2$, left at the node $3$, and ends at the external node $2$, the same gap $20<25<30$.
 
-*Proof.* Claim for every subtree $S$ of the tree. Let the symmetric order give $S$ the internal labels $a+1,\ldots,b$ and the external labels $a,\ldots,b$. If a search argument reaches the root of $S$, then $K_a<K<K_{b+1}$ and $K\ne K_i$ for $i\le a$ or $i>b$. For the whole tree, $a=0$ and $b=N$, and the claim is true because $K_0=-\infty$ and $K_{N+1}=\infty$. Now let $S$ have the root $i$. In the symmetric order the left subtree of $S$ has the internal labels $a+1,\ldots,i-1$ and the external labels $a,\ldots,i-1$, and the right subtree has the internal labels $i+1,\ldots,b$ and the external labels $i,\ldots,b$. If $K<K_i$, the search goes left, and $K_a<K<K_i$ holds, which is the claim for the left subtree with the new upper end $b'=i-1$, since $K_{b'+1}=K_i$. If $K>K_i$ it goes right and $K_i<K<K_{b+1}$ holds. If $K=K_i$ the search stops at $i$. An external subtree has $a=b$ and it is the external node $a$, and the claim says $K_a<K<K_{a+1}$. $\blacksquare$
+*Proof.* Claim for every subtree $S$ of the tree. Let the symmetric order give $S$ the internal labels $a+1,\ldots,b$ and the external labels $a,\ldots,b$. If a search argument reaches the root of $S$, then $K_a<K<K_{b+1}$ and $K\ne K_i$ for $i\le a$ or $i>b$. For the whole tree, $a=0$ and $b=N$, and the claim is true because $K_0=-\infty$ and $K_{N+1}=\infty$. Now let $S$ have the root $i$. In the symmetric order the left subtree of $S$ has the internal labels $a+1,\ldots,i-1$ and the external labels $a,\ldots,i-1$, and the right subtree has the internal labels $i+1,\ldots,b$ and the external labels $i,\ldots,b$. If $K<K_i$, the search goes left, and $K_a<K<K_i$ holds, which is the claim for the left subtree with the new upper end $b'=i-1$, since $K_{b'+1}=K_i$. If $K>K_i$ it goes right and $K_i<K<K_{b+1}$ holds. If $K=K_i$ the search stops at $i$. An external subtree has $a=b$ and it is the external node $a$, and the claim says $K_a<K<K_{a+1}$. This proves the two "only if" parts. For the "if" parts, note that every search stops, because each comparison moves one level down a finite tree. The conditions $K=K_i$ for $1\le i\le N$ and $K_j<K<K_{j+1}$ for $0\le j\le N$ exclude each other and cover every $K$. So if $K_j<K<K_{j+1}$, the search cannot end at another node, and it ends at the external node $j$. The same holds for $K=K_i$. $\blacksquare$
 
 **Theorem C6.6.2.3 (the two path lengths).** Let a binary tree have $N$ internal nodes and let $I$ and $E$ be the sum of the depths of its internal nodes and of its external nodes. The root has depth $0$. Then $E=I+2N$.
 
