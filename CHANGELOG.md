@@ -51,6 +51,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C3: audit of Sections 3.1 to 3.2.1.3: own examples in place of the book's (start 5772, the sequence 7, 6, 9, 0, the multipliers of exercise 3.2.1.3-3), worked examples that answered exercises 3.2.1-1, 3.2.1.2-2 and 3.2.1.3-6 replaced, the overflow claims for the modulus w-1 and for INCA, the input of the two MIX programs, the condition on p = 2 in the exact power of p, the T8 and T9 bounds of the composed generator, the exercise ratings of 3.1, 3.2.1.1 and 3.2.1.2 and the 8 missing exercises of 3.2.1.2, tag references, "we" and program-count claims.
 - X2: audit fixes to the solutions of Section 3.2.1.1 (a MIX multiplier wider than a word, a wrong fraction formula, the case m < 12 in a proof, a book listing, false side claims).
 - X2: audit fixes to the solutions of Section 3.4.1 (missing recommended marks, a false claim of a book misprint, wrong statements in Remarks and Solutions, an intro order not sorted by rating, vague random checks).
+- X2: audit fixes to the solutions of Section 3.2.2.
 - P6: audit of Chapter 4: the binary gcd bound for a = b = 1, an intro count, a best approximation claim, decimals that hid the order of two convergents, a wrong table of values in a solution, three exercises that repeated worked examples, and references by position.
 
 ## v0.0.9 - 2026-12-01
