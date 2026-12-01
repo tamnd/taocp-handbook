@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The self-organizing file
 
@@ -53,7 +53,7 @@ Node: 6.1-(17) · Lean: not yet stated
 $$\Pr[j\text{ in front of }i]=(1-\varepsilon_t)\frac{p_j}{p_i+p_j}+\varepsilon_t\,\delta_{ij},$$
 where $\delta_{ij}\in\{0,1\}$ says whether $j$ is in front of $i$ in the first list. Since $0\le1-p_i-p_j<1$, $\varepsilon_t\to0$. So the probability tends to $p_j/(p_i+p_j)$. The position of $i$ is $1+\sum_{j\ne i}[j\text{ in front of }i]$, so its mean tends to $1+\sum_{j\ne i}\frac{p_j}{p_i+p_j}$. The request at time $t+1$ is independent of the list, and it is for $i$ with probability $p_i$. So the mean cost of the request is $\sum_ip_i\bigl(1+\sum_{j\ne i}\Pr[j\text{ in front of }i]\bigr)$, which tends to $1+\sum_{i\ne j}\frac{p_ip_j}{p_i+p_j}$. Each unordered pair appears twice with the same term, which gives the second form.
 
-For the bounds, let $p_1\ge\cdots\ge p_N$. For $i<j$ we have $\frac{p_ip_j}{p_i+p_j}\le p_j$, because $p_i\le p_i+p_j$. So $\bar C_N\le1+2\sum_{j=1}^N(j-1)p_j=1+2(C_N-1)=2C_N-1$. The lower bound holds because each list has a cost at least $C_N$ by the theorem of the best order, so the mean of the costs is at least $C_N$. $\blacksquare$
+For the bounds, let $p_1\ge\cdots\ge p_N$. For $i<j$ the bound $\frac{p_ip_j}{p_i+p_j}\le p_j$ holds, because $p_i\le p_i+p_j$. So $\bar C_N\le1+2\sum_{j=1}^N(j-1)p_j=1+2(C_N-1)=2C_N-1$. The lower bound holds because each list has a cost at least $C_N$ by the theorem of the best order, so the mean of the costs is at least $C_N$. $\blacksquare$
 
 **Theorem C6.6.1.20 (move to front under Zipf's law).** For $p_k=c/k$ with $c=1/H_N$,
 $$\bar C_N=\tfrac12+c\Bigl((2N+1)H_{2N}-2(N+1)H_N\Bigr)=\frac{N\ln4-\ln N+O(1)}{H_N}+\frac12,$$
