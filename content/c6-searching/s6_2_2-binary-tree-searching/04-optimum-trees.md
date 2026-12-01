@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The optimum binary search tree
 
@@ -29,7 +29,7 @@ If the keys are not equally likely, the best tree is not the balanced one. A key
 
 ### Definitions, results and proofs
 
-**Definition C6.6.2.2.12 (weights and cost).** Let $n\ge0$. Let there be given nonnegative numbers $p_1,\ldots,p_n$ and $q_0,\ldots,q_n$. For $0\le i\le j\le n$ let $w(i,j)=q_i+p_{i+1}+q_{i+1}+\cdots+p_j+q_j$. For a binary search tree $T$ on the keys $1,\ldots,n$ let $\ell(k)$ be the level of the node $k$ and let $\ell'(j)$ be the level of the external node of the gap $j$ (between the keys $j$ and $j+1$). A tree with the least cost is optimum, and $c(i,j)$ is the least cost of a tree on the keys $i+1,\ldots,j$ with the weights $p_{i+1},\ldots,p_j$ and $q_i,\ldots,q_j$. The cost of $T$ is
+**Definition C6.6.2.2.14 (weights and cost).** Let $n\ge0$. Let there be given nonnegative numbers $p_1,\ldots,p_n$ and $q_0,\ldots,q_n$. For $0\le i\le j\le n$ let $w(i,j)=q_i+p_{i+1}+q_{i+1}+\cdots+p_j+q_j$. For a binary search tree $T$ on the keys $1,\ldots,n$ let $\ell(k)$ be the level of the node $k$ and let $\ell'(j)$ be the level of the external node of the gap $j$ (between the keys $j$ and $j+1$). A tree with the least cost is optimum, and $c(i,j)$ is the least cost of a tree on the keys $i+1,\ldots,j$ with the weights $p_{i+1},\ldots,p_j$ and $q_i,\ldots,q_j$. The cost of $T$ is
 $$C(T)=\sum_{k=1}^np_k(\ell(k)+1)+\sum_{j=0}^nq_j\,\ell'(j).$$
 
 Node: 6.2.2-def-weights · Lean: not yet stated
@@ -40,7 +40,7 @@ Node: 6.2.2-def-weights · Lean: not yet stated
 
 *Example.* For the range $i=j$ the tree has no key and one gap on level $0$, so $c(i,i)=0$, although $w(i,i)=q_i$. For $n=1$ with $p_1=3$ and $q_0=q_1=1$ the only tree has the cost $3\cdot1+1\cdot1+1\cdot1=5=w(0,1)$, so $c(0,1)=5$.
 
-**Lemma C6.6.2.2.13 (the recurrence of the cost).** Let $c(i,i)=0$. For $0\le i<j\le n$ a root $k$ gives a best tree exactly when it reaches the minimum in
+**Lemma C6.6.2.2.15 (the recurrence of the cost).** Let $c(i,i)=0$. For $0\le i<j\le n$ a root $k$ gives a best tree exactly when it reaches the minimum in
 $$c(i,j)=w(i,j)+\min_{i<k\le j}\bigl(c(i,k-1)+c(k,j)\bigr).$$
 
 Node: 6.2.2-lem-cost-recurrence · Lean: not yet stated
@@ -53,7 +53,7 @@ Node: 6.2.2-lem-cost-recurrence · Lean: not yet stated
 
 *Proof.* Let $T$ be a tree on the keys $i+1,\ldots,j$ with the root $k$, the left subtree $A$ on the keys $i+1,\ldots,k-1$ and the right subtree $B$ on the keys $k+1,\ldots,j$. The gaps of $A$ are $i,\ldots,k-1$ and the gaps of $B$ are $k,\ldots,j$. The root takes one comparison, so it costs $p_k$. Each key and each gap of $A$ or $B$ lies one level deeper in $T$ than in the subtree, so it costs its weight more than in the subtree. Hence $C(T)=p_k+C(A)+w(i,k-1)+C(B)+w(k,j)$. The weights $p_k$, $w(i,k-1)$ and $w(k,j)$ cover the keys $i+1,\ldots,j$ and the gaps $i,\ldots,j$ once each, so their sum is $w(i,j)$. So $C(T)=w(i,j)+C(A)+C(B)$. The choices of $A$ and $B$ are independent, so for a fixed root $k$ the least cost is $w(i,j)+c(i,k-1)+c(k,j)$, reached when $A$ and $B$ are best trees of their ranges. The least over $k$ is $c(i,j)$. A root $k$ belongs to a best tree exactly when its value is the least. For $i=j$ the tree has only a gap on level $0$, so the cost is $0$. $\square$
 
-**Lemma C6.6.2.2.14 (the quadrangle inequality).** For $0\le i\le i'\le j\le j'\le n$,
+**Lemma C6.6.2.2.16 (the quadrangle inequality).** For $0\le i\le i'\le j\le j'\le n$,
 $$c(i,j)+c(i',j')\le c(i,j')+c(i',j).$$
 
 Node: 6.2.2-lem-quadrangle · Lean: not yet stated
@@ -93,7 +93,7 @@ If $x>y$: the root $y$ is allowed in the range $i..j$, because $i<i'<y\le j$, an
 $$c(i,j)+c(i',j')\le w(i,j)+w(i',j')+c(i,y-1)+c(y,j)+c(i',x-1)+c(x,j').$$
 The induction for $(i,i',y-1,x-1)$, which holds because $i\le i'\le y-1\le x-1$ and has outer length $x-1-i<j'-i$, gives $c(i,y-1)+c(i',x-1)\le c(i,x-1)+c(i',y-1)$. With W1 the right side is at most $w(i,j')+w(i',j)+c(i,x-1)+c(x,j')+c(i',y-1)+c(y,j)=c(i,j')+c(i',j)$. $\square$
 
-**Theorem C6.6.2.2.15 (the roots move right).** For $0\le i<j\le n$ let $r(i,j)$ be the smallest root of a best tree for the range $i..j$. Then
+**Theorem C6.6.2.2.17 (the roots move right).** For $0\le i<j\le n$ let $r(i,j)$ be the smallest root of a best tree for the range $i..j$. Then
 $$r(i,j-1)\le r(i,j)\le r(i+1,j)\qquad(j-i\ge2).$$
 
 Node: 6.2.2-thm-monotone-roots · Lean: not yet stated
@@ -118,7 +118,7 @@ The proof works for the smallest best root. The same argument with the largest b
 
 ### Algorithms and programs
 
-**Algorithm C6.6.2.2.16 (the optimum tree by dynamic programming).** Input: $n\ge1$ and the weights $p_1,\ldots,p_n$, $q_0,\ldots,q_n$. Output: the costs $c(i,j)$ and the smallest best roots $r(i,j)$ for all ranges, so the optimum tree for $0..n$.
+**Algorithm C6.6.2.2.18 (the optimum tree by dynamic programming).** Input: $n\ge1$ and the weights $p_1,\ldots,p_n$, $q_0,\ldots,q_n$. Output: the costs $c(i,j)$ and the smallest best roots $r(i,j)$ for all ranges, so the optimum tree for $0..n$.
 
 Node: Algorithm 6.2.2K · Lean: not yet stated
 
@@ -146,6 +146,8 @@ function optimum_tree(p[1..n], q[0..n]):
 *Invariant.* After the pass of the length $d$, $c(i,j)$ and $r(i,j)$ are right for all ranges with $j-i\le d$. The inner loop uses only $c$ of shorter ranges and $r$ of ranges of the length $d-1$, which are right by the invariant. The loop keeps the first root that reaches the least value, which is the smallest. By the lemma on the cost and the theorem on the roots, the smallest best root lies in $[r(i,j-1),r(i+1,j)]$, so the test finds the least cost and the smallest best root. The tree is read from $r$: the root of $i..j$ is $r(i,j)$, the left subtree is $i..r(i,j)-1$ and the right subtree is $r(i,j)..j$.
 
 *A worked run.* Take $n=5$, $p=(4,2,6,1,5)$ and $q=(1,3,0,2,1,2)$. The weights $w(i,j)$ are in the first table, the costs $c(i,j)$ and the roots $r(i,j)$ in the second. In both tables the row is $i$ and the column is $j$.
+
+Node: 6.2.2-ex-optimum · Lean: not yet stated
 
 | $w(i,j)$ | $j=0$ | $1$ | $2$ | $3$ | $4$ | $5$ |
 |---|---|---|---|---|---|---|
