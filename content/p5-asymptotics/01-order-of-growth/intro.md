@@ -1,0 +1,11 @@
+# Orders of growth and the $O$-notation
+
+This chapter teaches the language in which the rest of the volume is written. An algorithm has an exact cost, for example $3n^2 + 5n + 2$ steps, and a reader who compares two algorithms wants to say which one grows faster and by how much. The notation $O$, $\Omega$, $\Theta$, $o$ and $\sim$ says this in a form that has one meaning and that can be used in a calculation. A reader who knows the rules of this chapter can read the equations of TAOCP Section 1.2.11.1 and the cost formulas of Volumes 3 and 4 without guessing what an unnamed constant hides.
+
+Section 1.1 gives the definitions with explicit constants. Each statement $f = O(g)$ has a witness, a pair $(M, n_0)$, and the text always names it when it proves an estimate. The section also explains why an equation with $O$ is a one-way equation, proves the rules that let a writer add, multiply and substitute $O$-terms, and treats the $O$ for a variable near a point, with the result that a power series that converges at one point has a Taylor expansion with a remainder of known size.
+
+Section 1.2 compares functions. It proves the order of the scale of growth, from the logarithm to the power, the exponential and the factorial, it proves that $\sim$ is an equivalence that respects products and powers and that does not respect sums or exponentials, and it gives the tests by limits. It proves the bounds that the next chapters use without comment: $\ln n! = \Theta(n \ln n)$, $\ln (n+1) \le H_n \le 1 + \ln n$ and $\sum_{k \le n} k^a = \Theta(n^{a+1})$.
+
+Section 1.3 is about practice. It treats an $O$ with a parameter and the constants that must not depend on the parameter, the sum of $n$ terms that are each $O(\cdot)$, the $O$ in an exponent and in a quotient, and the mistakes that the notation invites. It ends with the expansion of $(1 + 1/n)^n$ to a stated order, checked against exact values.
+
+The chapter follows TAOCP Section 1.2.11.1 and the first sections of the spine texts (GKP94 Chapter 9, dBr81 Chapter 1, GrKn90 Section 1.1). It assumes P2, in particular the sums of Chapter 1 and the harmonic numbers of Chapter 9, and the limit of a sequence of real numbers. Chapter 2 builds the asymptotic series on this base, and every later chapter of the volume uses the rules of Section 1.1 without a reference.

@@ -1,0 +1,73 @@
+---
+title: Solutions to Chapter 1
+sources: [Knu97, GKP94, dBr81, GrKn90]
+level: guide
+status: drafted
+drafted_by: writer@claude-sonnet-5-5
+reviewed_by: []
+---
+## Solutions to Chapter 1: Orders of growth and the $O$-notation
+
+### Section 1.1: The notation and its rules
+
+**Exercise 1.1-1.** For $n \ge 10$ we have $10 n \le n^2$, so $n^2 + 10 n \le 2 n^2$: the witness is $(2, 10)$. For $n \ge 1$ we have $n^2 + 10 n \ge n^2$, so $n^2 + 10n = \Omega(n^2)$ with $(L, n_0) = (1, 1)$. A smaller $n_0$ with $M = 2$ does not exist: at $n = 9$ the value $171$ is above $2 \cdot 81 = 162$.
+
+**Exercise 1.1-2.** Since $\ln y \le y - 1 < y$ for $y > 0$, we get $\ln n < n$, so $n \ln n \le n^2$ and the witness is $(1, 1)$. For the second claim use $\ln n = 2 \ln \sqrt{n} < 2\sqrt{n}$. Suppose that $n^2 \le M\,n \ln n$ for all $n \ge n_0$. Then $n \le M \ln n < 2M \sqrt{n}$, so $\sqrt{n} < 2M$. This fails for $n \ge 4M^2$, and so no witness exists.
+
+**Exercise 1.1-3.** Let $|f| \le M_1 |g|$ for $n \ge n_1$ and $|g| \le M_2 |h|$ for $n \ge n_2$. For $n \ge \max(n_1, n_2)$ we get $|f| \le M_1 M_2 |h|$. If $f = o(g)$, take $\varepsilon > 0$. Then $|f| \le (\varepsilon / M_2)|g|$ from some point on, and so $|f| \le \varepsilon |h|$ from the larger of the two points on. This is $f = o(h)$.
+
+**Exercise 1.1-4.** Let $x = o(f)$ and $y = o(f)$ and let $\varepsilon > 0$. From some point on, $|x| \le \frac{\varepsilon}{2} |f|$ and $|y| \le \frac{\varepsilon}{2}|f|$, so $|x + y| \le \varepsilon |f|$. For the product let $x = o(f)$ and $y = O(g)$ with the constant $M$. Given $\varepsilon$, use $\varepsilon / M$ for $x$: $|x y| \le (\varepsilon / M)|f| \cdot M |g| = \varepsilon |f g|$.
+
+**Exercise 1.1-5.** The first step is correct: a function with $|x| \le M n$ for large $n$ satisfies $|x| \le M n^2$ for $n \ge 1$, so $O(n) = O(n^2)$ and $n^2 + O(n) = n^2 + O(n^2)$. The second step, $O(n^2) = O(n)$, is false, since it would say that $n^2 = O(n)$. The rule $O(n) = O(n^2)$ holds in one direction only.
+
+**Exercise 1.1-6.** Symmetry. Let $f \sim g$ and $0 < \varepsilon \le \frac12$. For large $n$, $|f - g| \le \varepsilon |g|$. Then $|g| \le |f| + |f - g| \le |f| + \varepsilon |g|$, so $|g| \le |f|/(1 - \varepsilon) \le 2|f|$. So $|g - f| \le \varepsilon |g| \le 2 \varepsilon |f|$, which is $g - f = o(f)$. Transitivity. Let $f \sim g$ and $g \sim h$ with $\varepsilon \le \frac12$. Then $|g| \le |h| + \varepsilon |h| \le 2|h|$ and $|f - h| \le |f - g| + |g - h| \le \varepsilon |g| + \varepsilon |h| \le 3 \varepsilon |h|$. For the last claim, let $f \sim g$ and $|f| \le M |h|$. The symmetry step gave $|g| \le 2|f|$ for large $n$, so $|g| \le 2M|h|$.
+
+**Exercise 1.1-7.** $\sum_{k=1}^n k^3 = \frac14 n^4 + \frac12 n^3 + \frac14 n^2$. For $n \ge 1$ the last two terms are at most $\frac12 n^3 + \frac14 n^3 = \frac34 n^3$. So the witness is $(\frac34, 1)$. At $n = 10$ the sum is $3025$, the main term is $2500$, and the difference $525$ is at most $\frac34 \cdot 1000 = 750$.
+
+**Exercise 1.1-8.** We have $\sum_{k \ge 0} a_k z^k = \ln(1 + z)/z$ and $|a_k z_0^k| = 1/(k + 1) \le 1$ at $z_0 = 1$, so $C = 1$. The theorem gives, for $|z| \le \frac12$ and $m = 3$, $|g(z) - (1 - z/2 + z^2/3 - z^3/4)| \le 2|z|^4$. The witness of the $O$ is $(2, \frac12)$. At $z = 0.3$ we have $g(z) = \ln(1.3)/0.3 = 0.8745475$, the partial sum is $1 - 0.15 + 0.03 - 0.00675 = 0.87325$, and the difference is $0.0012975$. The bound is $2 \cdot 0.3^4 = 0.0162$.
+
+**Exercise 1.1-9.** The ratio $e^{n^2 + n} / e^{n^2} = e^n$ is not bounded, so $e^{n^2 + n} \ne O(e^{n^2})$. But $(n^2 + n) - n^2 = n = o(n^2)$, so $n^2 + n \sim n^2$. The relation $\sim$ for the exponents does not give the relation for the exponentials.
+
+### Section 1.2: Comparing functions
+
+**Exercise 1.2-1.** The answer is $n_0 = 10$. The inequality $n^3 \le 2^n$ holds for $n = 1$ and fails for $2 \le n \le 9$ (at $n = 9$ the sides are $729$ and $512$), and holds for $n = 10$ ($1000 \le 1024$). Induction for $n \ge 10$: if $n^3 \le 2^n$ then $(n + 1)^3 = n^3 (1 + 1/n)^3 \le 1.331\, n^3 \le 2 \cdot 2^n$. So the property holds for every $n \ge 10$, and $n_0 = 10$ is the least. (The value $n_0 = 1$ does not work, because of $n = 2$.)
+
+**Exercise 1.2-2.** Let $\delta = (c - a)/2 > 0$. By the lemma on the logarithm, $(\ln n)^b = o(n^{\delta})$. Then $n^a (\ln n)^b = o(n^{a + \delta})$, and $n^{a + \delta} / n^c = n^{-\delta} \to 0$. So $n^a (\ln n)^b = o(n^c)$ by the transitivity of $o$.
+
+**Exercise 1.2-3.** The bounds $n \ln n - n + 1 \le \ln n! \le n \ln n$ give $1 - 1/\ln n + 1/(n \ln n) \le \ln n!/(n \ln n) \le 1$, and the left side tends to $1$. So $\ln n! \sim n \ln n$. This does not give $n! \sim n^n$. In fact $n!/n^n \le 1/n \to 0$, and not $1$. The relation $\sim$ for the logarithms never gives the relation for the numbers, as in Exercise 1.1-9.
+
+**Exercise 1.2-4.** By the theorem on the four bounds with $a = \frac12$: $\frac23 n^{3/2} \le \sum_{k=1}^{n} \sqrt{k} \le \frac23 ((n+1)^{3/2} - 1)$. For $n \ge 1$, $(n + 1)^{3/2} \le (2n)^{3/2} = 2^{3/2} n^{3/2}$. So $L = \frac23$, $M = \frac23 \cdot 2^{3/2} = 1.8856$ and $n_0 = 1$ work. Check: $n = 1$ gives $1$, between $0.667$ and $1.886$; $n = 10$ gives $22.468$, between $21.082$ and $59.63$; $n = 100$ gives $671.463$, between $666.667$ and $1885.6$ (the upper bound of the witness is loose, and the sharper bound is $676.025$).
+
+**Exercise 1.2-5.** From $\frac{4^n}{2n+1} \le \binom{2n}{n} \le 4^n$ we get $n \ln 4 - \ln(2n + 1) \le \ln\binom{2n}{n} \le n \ln 4$. So $|\ln \binom{2n}{n} - n \ln 4| \le \ln(2n+1)$. For $n \ge 3$ we have $2n + 1 \le n^2$ (at $n = 3$: $7 \le 9$, and the right side grows faster), so $\ln(2n+1) \le 2 \ln n$. The witness is $(2, 3)$ for the function $\ln n$. Check at $n = 3$: $\ln \binom63 = 2.9957$, $3 \ln 4 = 4.1589$, the difference $1.1632 \le 2 \ln 3 = 2.1972$.
+
+**Exercise 1.2-6.** Upper bound: each term $k \ln k \le n \ln n$ for $k \le n$, so $\sum \le n^2 \ln n$, the witness $M = 1$. Lower bound: the function $x \ln x$ increases for $x \ge 1$, so $k \ln k \ge \int_{k-1}^{k} x \ln x\,dx$ for $k \ge 2$ and $\sum_{k=1}^{n} k \ln k \ge \int_1^n x \ln x\,dx = \frac{n^2}{2} \ln n - \frac{n^2}{4} + \frac14$. For $n \ge 3$ we have $\ln n \ge 1$, and so $\frac{n^2}{2}\ln n - \frac{n^2}{4} \ge \frac{n^2}{4} \ln n$. The witness is $L = \frac14$, $M = 1$, $n_0 = 3$. At $n = 10$: the sum is $102.08$, the bounds are $\frac14 \cdot 100 \ln 10 = 57.6$ and $230.3$.
+
+**Exercise 1.2-7.** If $a \le b$ then $n^a \le n^b$ for $n \ge 1$, so $n^a = O(n^b)$ with $(1, 1)$. If $a > b$, then $n^a/n^b = n^{a - b} \to \infty$, so no $M$ bounds it. For $\Theta$: $n^a = \Theta(n^b)$ means $n^a = O(n^b)$ and $n^b = O(n^a)$, that is $a \le b$ and $b \le a$.
+
+**Exercise 1.2-8.** The sum is at least its first term, $1$. For the upper bound, use induction: the claim $\sum_{k \le n} 1/k^2 \le 2 - 1/n$ is an equality at $n = 1$. If it holds for $n$, then $\sum_{k \le n+1} 1/k^2 \le 2 - 1/n + 1/(n+1)^2$, and $1/(n+1)^2 \le 1/(n(n+1)) = 1/n - 1/(n+1)$, so the sum is at most $2 - 1/(n + 1)$. So the sum lies in $[1, 2]$ and it is $\Theta(1)$ with $(L, M, n_0) = (1, 2, 1)$. At $n = 10$ the sum is $1.54977$ and the bound is $1.9$.
+
+**Exercise 1.2-9.** By claim 5 of the proposition on $\sim$, $\ln f \sim \ln g$, and both tend to infinity. Apply claim 5 again to $\ln f$ and $\ln g$ in place of $f$ and $g$: $\ln \ln f \sim \ln \ln g$. For $f = n^2 + n$ and $g = n^2$ at $n = 100$: $\ln\ln 10100 = 2.221407$ and $\ln \ln 10000 = 2.220327$, with ratio $1.00049$.
+
+**Exercise 1.2-10.** $e^f / e^g = e^{f - g}$. This tends to $1$ if and only if $f - g \to 0$, by the continuity of $\exp$ at $0$ and of $\ln$ at $1$. So $e^f \sim e^g$ if and only if $f - g \to 0$. The hypothesis $f \sim g$ is not needed. The example $f = n^2 + n$, $g = n^2$ has $f - g = n \not\to 0$.
+
+### Section 1.3: Working with the $O$-notation
+
+**Exercise 1.3-1.** For $0 < |x| \le 1$ write $e^x - 1 = x \sum_{k \ge 1} x^{k-1}/k!$, and $|\sum_{k \ge 1} x^{k-1}/k!| \le \sum_{k \ge 1} 1/k! = e - 1$. So $|e^x - 1| \le (e - 1)|x|$. For $x = 1/n$ this gives $|e^{1/n} - 1| \le 1.7183/n$ for $n \ge 1$, and the witness is $(1.7183, 1)$ for the statement $e^{1/n} = 1 + O(1/n)$. At $n = 1$: $e - 1 = 1.7183$, equality.
+
+**Exercise 1.3-2.** The exact identity $\frac{1}{n+3} = \frac1n - \frac{3}{n^2} + \frac{9}{n^3} - \frac{27}{n^3 (n + 3)}$ holds, since $\frac{1}{n+3} - \frac{1}{n} + \frac{3}{n^2} - \frac{9}{n^3}$ has the common denominator $n^3(n+3)$ and the numerator $n^3 - n^2(n + 3) + 3n(n+3) - 9(n + 3) = -27$. So the error is $27/(n^3(n+3)) \le 27/n^4$, and the witness is $(27, 1)$. A check with exact fractions for $1 \le n < 3000$ confirms $|{\rm error}| \le 27/n^4$.
+
+**Exercise 1.3-3.** Put $x = 1/n$. The series $\sqrt{1 + x} = 1 + \frac12 x - \frac18 x^2 + \frac1{16} x^3 - \frac{5}{128} x^4 + \cdots$ has the coefficients $\binom{1/2}{k}$. For $x \le \frac12$ the terms with $k \ge 4$ are at most $\frac{5}{128} x^4 / (1 - x) \le \frac{5}{64} x^4$ in size. Multiply by $n = 1/x$: $\sqrt{n^2 + n} = n + \frac12 - \frac{1}{8n} + \frac{1}{16 n^2} + O(n^{-3})$, with the witness $(\frac5{64}, 2)$. At $n = 10$: $\sqrt{110} = 10.48808848$ and the sum of four terms is $10 + 0.5 - 0.0125 + 0.000625 = 10.488125$, with error $3.6 \cdot 10^{-5}$, below $\frac{5}{64} \cdot 10^{-3} = 7.8 \cdot 10^{-5}$. At $n = 100$ the error is about $4 \cdot 10^{-8}$ of the same shape ($\frac{5}{128} n^{-3} = 3.9 \cdot 10^{-8}$).
+
+**Exercise 1.3-4.** Let $M$ be the constant for $n - 1$, so $|\sum_{k<n} k| \le M (n - 1)$. Then $|\sum_{k \le n} k| \le M(n-1) + n = (M + 1) n - M$, and the constant has grown from $M$ to $M + 1$. The rule $O(n - 1) + n = O(n)$ hides this growth. After $n$ steps the constant is of order $n$. The true value is $n(n+1)/2$, and its ratio to $n$ is $(n+1)/2$, which is unbounded. So $\sum_{k=1}^n k \ne O(n)$.
+
+**Exercise 1.3-5.** Write $n \ln(1 - 1/n) = -1 - \frac{1}{2n} - \frac{1}{3n^2} + O(n^{-3})$. Then $(1 - 1/n)^n = e^{-1} \exp(u)$ with $u = -\frac1{2n} - \frac{1}{3n^2} + O(n^{-3})$, and $e^u = 1 + u + u^2/2 + O(u^3) = 1 - \frac{1}{2n} - \frac{1}{3n^2} + \frac{1}{8 n^2} + O(n^{-3})$. The coefficient of $n^{-2}$ is $-\frac13 + \frac18 = -\frac{5}{24}$. So $(1 - 1/n)^n = e^{-1}\bigl(1 - \frac{1}{2n} - \frac{5}{24 n^2} + O(n^{-3})\bigr)$, and the three coefficients are $1$, $-\frac12$ and $-\frac{5}{24}$. Check: $\bigl((1 - 1/n)^n e - 1 + \frac{1}{2n}\bigr) n^2$ is $-0.2194$, $-0.2094$ and $-0.2084$ for $n = 10, 100, 1000$, and $-\frac{5}{24} = -0.20833$.
+
+**Exercise 1.3-6.** Let $n \ge n_0(X) = \max(2, 2X, X^2, X^3)$ and $|x| \le X$. Write $n \ln(1 + x/n) = x - \frac{x^2}{2n} + r$ with $|r| \le \sum_{k \ge 3} |x|^k/(k n^{k-1}) \le \frac{X^3}{3 n^2} \cdot \frac{1}{1 - X/n} \le \frac{2 X^3}{3 n^2}$. Put $u = -\frac{x^2}{2n} + r$. Then $|u| \le \frac{X^2}{2n} + \frac{2X^3}{3n^2} \le \frac12 + \frac13 < 1$ by the choice of $n_0$, and $|u| \le (\frac{X^2}{2} + \frac{X^3}{3})/n$. By the lemma, $e^u = 1 + u + \theta u^2$ with $|\theta| \le 1$. So $(1 + x/n)^n = e^x e^u = e^x \bigl(1 - \frac{x^2}{2n} + R\bigr)$ with $|R| \le |r| + u^2 \le \bigl(\frac{2X^3}{3} + (\frac{X^2}{2} + \frac{X^3}{3})^2\bigr)/n^2$. The witness depends on $X$ and grows like $X^6$ in the constant and $X^3$ in $n_0$. For $X = 2$ the constant is $27.1$ and $n_0 = 8$; a grid test over $x = -2, -1.9, \dots, 2$ and $8 \le n < 500$ finds the largest value of $|R|\,n^2$ equal to $4.65$.
+
+**Exercise 1.3-7.** Write $n^{1/n} = e^{t}$ with $t = \ln n / n$. For $n \ge 3$, $t \le \frac{\ln 3}{3} < 1$, so $|e^t - 1 - t| \le t^2$ and $n^{1/n} = 1 + \frac{\ln n}{n} + O\bigl(\frac{(\ln n)^2}{n^2}\bigr)$ with the witness $(1, 3)$. At $n = 1000$: $n^{1/n} = 1.006931669$, $1 + \ln n / n = 1.006907755$, and the difference times $n^2/(\ln n)^2$ is $0.5012$, which tends to $\frac12$ (the next term of $e^t$ is $t^2/2$).
+
+**Exercise 1.3-8.** The ratio $e^{n + \sqrt{n}}/e^n = e^{\sqrt{n}}$ is unbounded, so $e^{n + \sqrt{n}} \ne O(e^n)$. And $n + \sqrt{n} \sim n$ since $\sqrt{n} = o(n)$. If $x = O(1)$ with $|x| \le M$ then $e^{-M} e^n \le e^{n + x} \le e^{M} e^n$, which is $\Theta(e^n)$ with $(L, M') = (e^{-M}, e^{M})$.
+
+**Exercise 1.3-9.** $S(n) = \sum k^2 + \sum (-1)^k k = \frac13 n^3 + \frac12 n^2 + \frac16 n + A(n)$ with $A(n) = \sum_{k=1}^n (-1)^k k$. For even $n$, $A(n) = n/2$, for odd $n$, $A(n) = -(n+1)/2$. So $|A(n)| \le n$ for $n \ge 1$ and $|\frac16 n + A(n)| \le \frac76 n$. So $S(n) = \frac13 n^3 + \frac12 n^2 + O(n)$ with the witness $(\frac76, 1)$. The remainder $r(n) = S(n) - \frac13 n^3 - \frac12 n^2$ is $\frac{2n}{3}$ for even $n$ and $-\frac{n}{3} - \frac12$ for odd $n$. So $r(n)/n$ tends to $\frac23$ along the even $n$ and to $-\frac13$ along the odd $n$, and $r(n)$ is not $o(n)$. Check: $n = 100$: $r = 200/3 = 66.67$; $n = 101$: $r = -205/6 = -34.17$.
+
+**Exercise 1.3-10.** Since $\frac{1}{k(k+1)} = \frac1k - \frac1{k+1}$, the sum telescopes: $a_n = 1 - \frac{1}{n+1}$, and $|a_n - 1| = \frac{1}{n+1} \le \frac1n$. For the second part, $\sum_{k \ge 1} 1/k^2 = \pi^2/6$, so $\sum_{k \le n} 1/k^2 = \pi^2/6 - \sum_{k > n} 1/k^2$. Since $\frac{1}{k^2} \le \frac{1}{k(k-1)} = \frac{1}{k-1} - \frac1k$, the tail is at most $\sum_{k > n}\bigl(\frac1{k-1} - \frac1k\bigr) = \frac1n$. So $\sum_{k \le n} 1/k^2 = \pi^2/6 + O(1/n)$ with the witness $(1, 1)$. At $n = 10$: $\pi^2/6 = 1.644934$, the sum is $1.549768$, and the difference $0.095166 \le 0.1$.
