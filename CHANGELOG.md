@@ -4,6 +4,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Added
+
+- X2: solutions of the exercises 1 to 19 of Section 4.4.
+
 ## v0.0.11 - 2026-12-01
 
 ### Added
