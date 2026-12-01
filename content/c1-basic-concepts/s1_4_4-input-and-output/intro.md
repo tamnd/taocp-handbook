@@ -1,0 +1,3 @@
+# Input and output
+
+Section 1.4.4 asks how a program can keep a computer and an input or output unit busy at the same time. It starts with the plain read that waits for the unit, then adds a second area so that the next block is read while the program works, then swaps two areas without any copy, and ends with a circle of any number of areas that two coroutines drive. This chapter derives the time per block of each method on a model of the unit, proves that the circle never overwrites data that is still needed and never reads data that is not yet there, proves that two areas are enough when the work per block is constant, and runs each program on a simulator of MIX with a model of the devices.

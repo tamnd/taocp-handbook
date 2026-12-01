@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- C1 Section 1.4.4 Input and output: buffering from the plain read to the circle of buffers, with Algorithms A, R and B, Programs A, R and B, and the proofs of the circle and of the two-buffer rule.
 - X1: solutions of Section 2.3.4.2, exercises 1 to 14, with intro.
 - Handbook solutions for all 18 exercises of Section 2.2.4, with an introduction.
 - X1: solutions of the exercises 1 to 14 of Section 2.2.1.
