@@ -1,0 +1,9 @@
+# Harmonic numbers
+
+The harmonic number $H_n = 1 + \frac12 + \cdots + \frac1n$ is the partial sum of the harmonic series. It has no closed form, yet it appears in many analyses of algorithms: the mean number of left-to-right maxima of a random permutation is $H_n$, the mean cost of quicksort has $H_n$ in it, and the Stirling number ${n+1 \brack 2}$ equals $n!\,H_n$. A reader of TAOCP meets $H_n$ first in Section 1.2.7 and then in almost every analysis of Volumes 1 to 3.
+
+Section 9.1 defines $H_n$, tabulates it, shows that $H_n$ is never an integer for $n \ge 2$, and traces its growth. It bounds $H_n$ between two logarithms by comparing the sum with an integral, and it proves that the difference $H_n - \ln n$ has a limit, Euler's constant $\gamma$. Section 9.2 sums harmonic numbers. Summation by parts from Chapter 3 gives $\sum_{k<n} H_k$ and the sums with binomial weights $\binom{k}{m}$, and a recurrence in $n$ gives the sums $\sum_k \binom nk x^k H_k$. Section 9.3 defines the harmonic numbers $H_n^{(r)}$ of order $r$, proves that they converge for $r > 1$, states the values of the limit $\zeta(r)$ for even $r$ and proves a few sums of values of $\zeta$.
+
+TAOCP treats the same material in Section 1.2.7, in the equations 1.2.7(1) to 1.2.7(10). The table at the end of Section 9.3 maps these equations to the items of this chapter. The full asymptotic series of $H_n$ comes from Euler's summation formula of Section 1.2.11.2, and P5 proves it. This chapter states the series and uses it only to check numbers.
+
+The chapter needs the sums of Chapter 1, the difference operator and summation by parts of Chapter 3, and the binomial coefficients and inversion of Chapters 6 and 7. The natural logarithm is $\ln x = \int_1^x dt/t$. The proof of $\zeta(2) = \pi^2/6$ and its relatives is in Section 11.3. The companion section is C1 Section 1.2.7, and the exercises of TAOCP 1.2.7 have solutions in X1.
