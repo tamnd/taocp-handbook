@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- P4: Chapter 4, Generating functions and recurrences in probability, with 37 exercises and their solutions.
 - P3: Chapter 4, Exponential generating functions, with 29 exercises and their solutions.
 - X2: solutions of the exercises 1 to 5 of Section 3.2.1.
 - X2: solutions of the exercises 1 to 8 of Section 3.2.2.
