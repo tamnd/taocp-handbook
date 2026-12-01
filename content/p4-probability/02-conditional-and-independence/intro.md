@@ -1,0 +1,9 @@
+# Conditional probability and independence
+
+This chapter answers one question: how does a probability change when some information is known? An algorithm that reads its input step by step learns facts about the input as it runs. The analysis must then ask for the probability of an event given what has been seen. The tool is the conditional probability. Its special case, where the information has no effect, is independence.
+
+Section 2.1 defines the conditional probability and proves that it is a probability space of its own. It proves the multiplication rule, the law of total probability and the rule of Bayes. Section 2.2 defines independence for two events and for a family, shows with the smallest examples that pairwise independence is weaker than mutual independence, and proves that independence survives the complement. Section 2.3 applies the two ideas to two checks that use a random choice: the test of a matrix product by a random $0/1$ vector and the test of a polynomial identity at a random point. Section 2.4 treats the urn without replacement, the hypergeometric law and the posterior probability of a hypothesis.
+
+The chapter serves TAOCP Section 3.3.1, where the trials of a statistical test must be independent, and Section 3.3.2, where the tests draw samples without replacement. It serves Section 4.6.1 through the evaluation of a polynomial at a point, and Section 1.2.10 through the conditional use of the maximum. Chapters 3 to 9 of this volume use the rules of Section 2.1 and the product rule of Section 2.2 on almost every page.
+
+The chapter assumes Chapter 1 of this volume, the binomial coefficients of P2 Chapter 6 and the convolution of P2 Chapter 7. Every probability in the text was computed again with exact fractions or by listing all cases of the small spaces.

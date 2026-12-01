@@ -14,6 +14,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: audit of Section 1.3.3, exercises 20 to 37 (full proofs in Exercises 23 and 31, a derivation of the variance in Exercise 24, a timing count by hand in Exercise 36, own permutations in Exercise 33, exact Checks in place of program runs, exkind of Exercise 24, intro).
 - X1: audit of Sections 2.1 and 2.2.1: ▶ marks, own algorithms and MIX code for 2.1-4, 5 and 8, exact checks in place of claimed runs, and corrected figures.
 
+### Added
+- P4 Chapter 2: conditional probability and independence, the checks of a matrix product and of a polynomial identity by a random choice, urns and the hypergeometric law, with 32 exercises and their solutions.
+
 ## v0.0.8 - 2026-12-01
 
 ### Added
