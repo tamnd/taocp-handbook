@@ -1,7 +1,7 @@
 ---
 title: Orientation, backward polyphase and cascade, and merge patterns
 follows: "5.4.4"
-nodes: [5.4.4-def-backward, 5.4.4-lem-flip, 5.4.4-lem-sync, 5.4.4-thm-parity, 5.4.4-alg-backward, 5.4.4-prop-cost, 5.4.4-alg-cascade, 5.4.4-prop-cascade, 5.4.4-def-pattern, 5.4.4-(8), 5.4.4-(9), 5.4.4-alg-preorder]
+nodes: [5.4.4-def-backward, 5.4.4-lem-flip, 5.4.4-lem-sync, 5.4.4-thm-parity, 5.4.4-alg-backward, 5.4.4-prop-cost, 5.4.4-alg-cascade, 5.4.4-prop-cascade, 5.4.4-def-pattern, 5.4.4-(9), 5.4.4-alg-preorder]
 sources: [Knu98]
 reads_with: []
 requires: [P3, P4, C5.5.4.1]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Orientation, backward polyphase and cascade, and merge patterns
@@ -139,15 +139,15 @@ The labels are listed from the bottom to the top, and a subscript is the weight 
 
 *Dummy runs.* If the number of initial runs $S$ is not a perfect number, the handbook fills the distribution of the next level with dummy runs of no keys. A dummy takes the label that keeps its tape alternating. Where the dummies sit changes the cost, and the best places are the subject of Exercise 5.4.4-5.
 
-*Cost.* The merge tree of the backward polyphase merge is the tree of the forward polyphase merge on the same counts, because both read the tops of the same tapes in the same order. Only the rewinds are missing. The next table gives, for the perfect distributions, the counts, the label of the start, the total merge cost, and the rewinding that the forward polyphase merge needs on the same data.
+*Cost.* In each phase the backward polyphase merge takes as many runs from each tape as the forward polyphase merge on the same counts, and Proposition C5.5.4.4.6 shows that the runs have the same weights. So the merge costs are equal, and only the rewinds are missing. The next table gives, for the perfect distributions, the counts, the label of the start, the total merge cost, and the rewinding that the forward polyphase merge needs on the same data.
 
 **Proposition C5.5.4.4.6 (the cost of the backward polyphase merge, added by the handbook).** For a perfect distribution the backward polyphase merge has the same merge cost as the forward polyphase merge on the same counts, and it has no rewinding. The forward merge also rewinds the tapes between the phases.
 
 Node: 5.4.4-prop-cost · Lean: not yet stated
 
-*Plan.* Compare the two executions phase by phase.
+*Plan.* Show by induction on the phases that all runs on one tape have the same weight, in both executions.
 
-*Proof.* In both executions the phase takes the top run of every input tape. The tops are the same runs, because the forward merge puts the runs back in the reverse order after a rewind, and the backward merge reads the tape from the end. So the sets of runs that enter each merge are equal, with equal weights, and the costs are equal. The rewinds of the forward merge are extra operations that the backward merge does not have. $\square$
+*Proof.* Both executions start from the same counts, and every initial run has the weight 1. Suppose that before a phase the two executions have the same count on each tape, and that on each tape all runs have one weight, the same in both executions. The phase makes $m$ merges, where $m$ is the least count on the input tapes, in both executions. Each merge takes one run from each input tape, the forward merge from the front and the backward merge from the end. Each run of tape $i$ has the weight $w_i$, so each merge writes a run of the weight $\sum_iw_i$ on the output tape, and the phase costs $m\sum_iw_i$ in both executions. After the phase the output tape holds $m$ runs of one weight, each input tape keeps runs of its old weight, and the counts are again the same in both executions. By induction every phase has the same cost in both executions, so the merge costs are equal. The rewinds of the forward merge are extra operations that the backward merge does not have. $\square$
 
 *Check.* The program ran both merges on every row of Table 1 and found equal merge costs in all of them.
 
@@ -233,7 +233,7 @@ Node: 5.4.4-prop-cascade · Lean: not yet stated
 
 The forward costs come from a program that runs the cascade merge on the tapes. The backward costs are $nS$. The gap grows with $S$, since every phase copies a part of the file. For $T=4$ the sizes of the perfect distributions are $3,6,14,31,70,157,353$ for $1,2,\ldots,7$ phases.
 
-For sizes that are not perfect the program filled the distribution with dummies and measured the cost, the number of runs that must be rewound for odd $n$ (the largest tape weight), and the number of phases.
+For sizes that are not perfect the program filled the distribution of the next perfect size with dummies: the real runs fill the places of the tape with the largest count, then of the tape with the next count, and so on, each tape from the bottom, and the dummy runs take the places that are left, on the tops of the tapes. It measured the cost, the number of runs that must be rewound for odd $n$ (the largest tape weight), and the number of phases.
 
 | $S$ | phases | cost | rewind (runs) |
 |---|---|---|---|
@@ -248,7 +248,7 @@ For sizes that are not perfect the program filled the distribution with dummies 
 
 A merge pattern is easier to study when it is run in reverse: start with the last run and cut it apart. In the reverse run each step takes the top run of one tape and replaces it by $k$ smaller runs, one on each of $k$ other tapes.
 
-**Definition C5.5.4.4.9 (merge pattern by vectors, TAOCP eq. 5.4.4-(8)).** A merge pattern on $T$ tapes is a sequence of integer vectors $y^{(0)},y^{(1)},\ldots,y^{(q)}$ of length $T$ with these properties. (i) $y^{(0)}$ has one entry 1 and all others 0. (ii) For $i\ge1$ the vector $y^{(i)}$ has exactly one entry $-1$, at least one entry $+1$ and all other entries 0. (iii) Every partial sum $v^{(i)}=y^{(0)}+\cdots+y^{(i)}$ has no negative entry. The entry $v^{(i)}_j$ is the number of runs on tape $j$ in the reverse run after $i$ steps. Step $i$ is the merge with the tape of the entry $-1$ as the output and the tapes of the entries $+1$ as the inputs. The final vector $v^{(q)}$ gives the initial runs, and their number $S$ is $1+\sum_{i}(\text{number of entries }+1\text{ in }y^{(i)}-1)$. The cost of the pattern is the sum over the merges of the number of initial runs below the merged run.
+**Definition C5.5.4.4.9 (merge pattern by vectors, TAOCP eq. 5.4.4-(2)).** A merge pattern on $T$ tapes is a sequence of integer vectors $y^{(0)},y^{(1)},\ldots,y^{(q)}$ of length $T$ with these properties. (i) $y^{(0)}$ has one entry 1 and all others 0. (ii) For $i\ge1$ the vector $y^{(i)}$ has exactly one entry $-1$, at least one entry $+1$ and all other entries 0. (iii) Every partial sum $v^{(i)}=y^{(0)}+\cdots+y^{(i)}$ has no negative entry. The entry $v^{(i)}_j$ is the number of runs on tape $j$ in the reverse run after $i$ steps. Step $i$ is the merge with the tape of the entry $-1$ as the output and the tapes of the entries $+1$ as the inputs. The final vector $v^{(q)}$ gives the initial runs, and their number $S$ is $1+\sum_{i}(\text{number of entries }+1\text{ in }y^{(i)}-1)$. The cost of the pattern is the sum over the merges of the number of initial runs below the merged run.
 
 Node: 5.4.4-def-pattern · Lean: not yet stated
 
@@ -307,7 +307,9 @@ The values of $K_T(n)$ come from a shortest-path search in the reverse run. A st
 | 13 | 50 | 49 | 33 | 32 | | |
 | 14 | 56 | 54 | | | | |
 
-The bound is reached for all $n\le6$ when $T=4$ and for all $n\le9$ when $T=5$. For $T=3$ it is reached at $n=1,2,3,5,6,10,11$. The gap is never more than 3 in this range.
+The bound is reached for all $n\le6$ when $T=4$ and for all $n\le9$ when $T=5$. For $T=3$ it is reached at $n=1,2,3,5,6,10,11$. The gap is at most 2 in this range.
+
+*Check.* For $T=4$ and $n=12$ a pattern of cost 30 exists. Put 6 runs on T1, 4 on T2 and 2 on T3, and leave T4 empty. The merges are, in order: the tops of T1, T2, T3 onto T4 (weight 3); the top of T1 onto T4 by a one-way merge (weight 1); the tops of T1, T2, T3 onto T4 (weight 3); the tops of T1, T2, T4 onto T3 (weight $1+1+3=5$); the tops of T1, T2 onto T3 (weight 2); the tops of T1, T4, T3 onto T2 (weight $1+1+2=4$); the tops of T4, T2, T3 onto T1 (weight $3+4+5=12$). Every merge finds its runs on the tops of the tapes, and the cost is $3+1+3+5+2+4+12=30$.
 
 ### Algorithms and programs, continued
 
@@ -369,7 +371,7 @@ The vectors, in the order of the tapes A, B, C, are $y^{(0)}=(0,1,0)$, then for 
 
 Every merge reads runs of the same label, as Lemma C5.5.4.4.2 requires. The total cost is $1+2+3+1+1+2+5=15$, the sum of the depths $3+3+2+3+4$. The bound of Theorem C5.5.4.4.11 is 12 and $K_3(5)=12$, so this pattern is not optimal, but it needs no search.
 
-*Cost.* The cost of the pattern is the sum of the depths of the leaves, with the one-way nodes counted. The tree of step 1 has the least depth sum $L_{d}(S)$ among the trees without one-way nodes (Lemma C5.5.4.4.10). Each leaf that is not a first child costs one more level for its one-way node. The program found, for $T=3,\ldots,7$ and $2\le S<200$, that the cost never exceeds $L_{T-1}(S)+S$, which is the claim that the preorder merge costs $S\log_{T-1}S+O(S)$.
+*Cost.* The cost of the pattern is the sum of the depths of the leaves, with the one-way nodes counted. Step 1 is the method of Huffman for $d$-ary trees (Exercise 2.3.4.5-10) with all weights 1, so the tree of step 1 has the least depth sum $L_d(S)$ of Lemma C5.5.4.4.10; a program check of the handbook confirms the value $L_d(S)$ for $T=3,\ldots,7$ and $2\le S<400$. A leaf gets a one-way node exactly when its line is not A, which is the case for every leaf that is not the first child of a node with a line other than A, and the one-way node adds 1 to the depth of this leaf only. So the cost is $L_{T-1}(S)$ plus the number of leaves whose line is not A, which is at most $L_{T-1}(S)+S$. Hence the preorder merge costs $S\log_{T-1}S+O(S)$.
 
 #### Table 4: the cost of the preorder merge against the bound
 
@@ -425,4 +427,4 @@ A search of the `TAOCP` folder of the Lean project (server3) for tape merging, p
 
 ### Notes and history
 
-The vector and tree forms of a merge pattern, the preorder merge and the lower bound (9) are the work of R. M. Karp, as the section reports. The handbook proves the lower bound by the least external path length of a tree and checks the exact optimum by a search of its own. The parity rule of Theorem C5.5.4.4.4 and the cost $nS$ of the backward cascade merge are added by the handbook, with proofs here. The oscillating sort of the next section avoids rewinding by a different method.
+The vector and tree forms of a merge pattern and the preorder merge are due to R. M. Karp, as the section reports, and the lower bound (9) is the least external path length of Section 2.3.4.5. The handbook proves the lower bound by the least external path length of a tree and checks the exact optimum by a search of its own. The parity rule of Theorem C5.5.4.4.4 and the cost $nS$ of the backward cascade merge are added by the handbook, with proofs here. The oscillating sort of the next section avoids rewinding by a different method.

@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## The oscillating sort: a recursive form, its cost, and the criss-cross algorithm
@@ -32,7 +32,7 @@ This part of the chapter gives the method in a recursive form. It proves that th
 
 ### Definitions, results and proofs
 
-**Definition C5.5.4.5.1 (oscillating sort, TAOCP Section 5.4.5).** A sort on $T$ tapes is called oscillating if the tapes are used as stacks, a merge reads the top runs of some tapes backwards and writes its result forward on top of an other tape, and initial runs are written on the tapes between merges, not all at the start. Its cost is the sum of the weights of the runs that the merges write, where the weight of a run is the number of initial runs below it.
+**Definition C5.5.4.5.1 (oscillating sort, TAOCP Section 5.4.5).** A sort on $T$ tapes is called oscillating if the tapes are used as stacks, a merge reads the top runs of some tapes backwards and writes its result forward on top of an other tape, and initial runs are written on the tapes between merges, not all at the start. Its cost is the sum of the weights of the runs that the merges write, where the weight of a run is the number of initial runs merged into it.
 
 Node: 5.4.5-def-oscillating · Lean: not yet stated
 
@@ -66,7 +66,7 @@ Oscillate(Q):  Form(root of Q, 0, 0)
 
 *Invariant.* Let the tapes hold some stacks when $\mathrm{Form}(v,o,l)$ is called. When it returns, the stack of tape $o$ has one more run on top, and every other tape holds the stack that it had. The run on top of $o$ has the weight of $v$ and the label of the depth $l$.
 
-*A worked run.* Take $T=3$ and $S=5$. The tree $\mathcal Q$ has root with two children, a node $a$ and a node $b$. The node $a$ has two children, a leaf and a node $c$. The node $c$ has two leaves. The node $b$ has two leaves. The depths of the leaves are $2,3,3,2,2$ and their sum is 12. The next table lists the steps in order. A tape is shown as the list of the weights of its runs from the bottom to the top. The labels of the written runs are in the column "label".
+*A worked run.* Take $T=3$ and $S=5$. The root of the tree $\mathcal Q$ has two children, first a node $b$ and then a node $a$. The node $b$ has two leaves. The node $a$ has two children, first a leaf and then a node $c$, and the node $c$ has two leaves. In the order in which the runs are written, the depths of the leaves are $2,2,2,3,3$, and their sum is 12. The next table lists the steps in order. A tape is shown as the list of the weights of its runs from the bottom to the top. The labels of the written runs are in the column "label".
 
 | Step | Action | Label | Tape 0 | Tape 1 | Tape 2 |
 |---|---|---|---|---|---|
@@ -102,9 +102,11 @@ The cost of a merge at a node is the weight of the node, which is the number of 
 
 Node: 5.4.5-prop-interleave · Lean: not yet stated
 
-*Plan.* Compare the exact values of Table 3 of the chapter on reading tape backwards (Section 5.4.4) with the bound that the oscillating sort reaches.
+*Plan.* Take $T=3$ and $n=4$. The oscillating sort reaches the cost 8. Show that no pattern with all runs first has the cost 8.
 
-*Proof.* Theorem C5.5.4.5.3 gives the bound as the cost of the oscillating sort, and Table 3 of the chapter on reading tape backwards (Section 5.4.4) lists the exact $K_T(n)$ from a complete search. In the following cases $K_T(n)$ is larger.
+*Proof.* By Theorem C5.5.4.5.3 with the complete binary tree of 4 leaves, the oscillating sort on $T=3$ tapes costs $L_2(4)=8$. Take a pattern with all 4 runs on the tapes before the first merge, and let its tree have the leaf depths $l_1,\ldots,l_4$, one-way merges included. Its cost is $l_1+\cdots+l_4$, and Kraft's inequality gives $\sum2^{-l_i}\le1$. The function $2^{-x}$ is convex, so $\sum2^{-l_i}\ge4\cdot2^{-(l_1+\cdots+l_4)/4}$, and a cost of 8 forces $\sum2^{-l_i}\ge1$ with equality, so every leaf has the depth 2. The tree is then the complete binary tree: the last merge, onto a tape $X$, reads a run $u$ from a tape $Y$ and a run $v$ from the tape $Z$, and each of $u$ and $v$ is a two-way merge of two initial runs. The run $u$ is written on $Y$, so its merge reads the tapes $X$ and $Z$. The run $v$ is written on $Z$, so its merge reads the tapes $X$ and $Y$. Say $u$ is formed before $v$; the other case is symmetric. The merge that forms $v$ takes an initial run from the top of $Y$. That run was written before the first merge, so it lies below $u$ on $Y$, and $u$ leaves $Y$ only in the last merge, after $v$ is formed. So the run is not on top, a contradiction. Hence $K_3(4)\ge9>8$.
+
+Table 3 of the chapter on reading tape backwards (Section 5.4.4) lists the exact $K_T(n)$ from a complete search. The next table gives some more cases from it in which $K_T(n)$ is larger than the cost $L_{T-1}(n)$ of the oscillating sort.
 
 | $T$ | $n$ | $K_T(n)$ | oscillating cost |
 |---|---|---|---|
@@ -116,7 +118,7 @@ Node: 5.4.5-prop-interleave · Lean: not yet stated
 | 4 | 10 | 24 | 22 |
 | 5 | 10 | 19 | 18 |
 
-The reason is that a pattern with all runs first is a pattern in which the run on the top of a tape is the next to be merged. This may force a one-way merge or a deeper leaf. The oscillating sort writes a run just before its merge. $\square$
+The case $T=3$, $n=4$ shows the reason: with all runs first, the runs that a merge needs can lie below a run that an earlier merge wrote, and the pattern needs a one-way merge or a deeper leaf. The oscillating sort writes a run just before its merge. $\square$
 
 *Check.* For $T=3$ and $n=4$ the oscillating sort writes runs 1 and 2 on tapes 2 and 0 and merges them onto tape 1. It then writes runs 3 and 4 on tapes 0 and 1 (the run on tape 1 lies on top of the merged run), merges these two tops onto tape 2, and merges tapes 1 and 2 onto tape 0. The cost is $2+2+4=8$, and the final run has the weight 4.
 
@@ -128,17 +130,18 @@ The recursive form needs the number $S$ of runs, because the tree is chosen befo
 
 Node: Algorithm 5.4.5B · Lean: not yet stated
 
-*The idea.* The algorithm keeps a level $l$ and a table $A$ with one row for each level and one entry for each tape. At each level there is a hole tape $q$, which carries no run of the level, and a target tape $r$, which receives the next merge. The entry $A[l][j]$ is $-1$ for the hole, $-2$ for the target, and otherwise the age of the run of tape $j$ at the level, which is the number of merges that have been done at the level below. After a merge the target moves to the mirror image of the old target on the other side of the hole, which is $(2q-r)\bmod T$. Seen from above, the successive targets go back and forth across the hole, which gives the name criss-cross.
+*The idea.* The algorithm keeps a level $l$ and a table $A$ with one row for each level and one entry for each tape. At each level there is a hole tape $q$, which carries no run of the level, and a target tape $r$, which receives the next merge. The entry $A[l][j]$ is $-1$ for the hole and $-2$ for the target. A value $k\ge0$ means that tape $j$ holds a run of the level $l$ that has gone through $k$ rounds of merging, so its nominal weight is $P^k$; the run is ascending when $k$ is even and descending when $k$ is odd. A counter $D[j]$ holds the number of dummy runs on the top of tape $j$. A write sets $A[l][j]\gets0$; when the input is empty it adds 1 to $D[j]$ in place of a real run. A merge into tape $r$ in which every input tape has $D[i]>0$ takes one dummy from each input tape and adds one dummy to tape $r$. Otherwise it merges the real top runs of the input tapes with $D[i]=0$ and takes one dummy from each of the other input tapes. After a merge the target moves to the mirror image of the old target on the other side of the hole, which is $(2q-r)\bmod T$. Seen from above, the successive targets go back and forth across the hole, which gives the name criss-cross.
 
 *The steps.*
 
 ```text
 procedure CrissCross(T):
-    P <- T - 1;  l <- 0;  q <- 0;  A[0][0] <- -1
-    write one initial run on every tape j <- 1 .. P                 # level 0
+    P <- T - 1;  l <- 0;  q <- 0;  D[j] <- 0 for every tape j;  A[0][0] <- -1
+    write one run on every tape j <- 1 .. P                           # level 0
     loop:
         if no initial run is left:
-            merge the top runs of all tapes except q into tape q     # dummies count as runs of weight 0
+            rewind every tape j != q with A[0][j] even                 # ascending runs
+            merge into tape q: read the rewound tapes forward, the others backward
             stop
         # open a new level
         l <- l + 1;  r <- q;  s <- 0;  q <- (q + 1) mod T
@@ -146,7 +149,7 @@ procedure CrissCross(T):
         A[l][q] <- -1;  A[l][r] <- -2
         repeat:
             if A[l-1][q] != s:  leave the repeat and open a new level
-            merge the top runs of all tapes except r into tape r      # P inputs
+            merge the top runs of all tapes except r into tape r, backward   # dummies as above
             s <- s + 1;  l <- l - 1
             A[l][r] <- s;  A[l][q] <- -1
             r <- (2 q - r) mod T
@@ -155,7 +158,7 @@ procedure CrissCross(T):
             otherwise: leave the repeat and open a new level
 ```
 
-*Invariant.* Every tape is a stack. All runs that enter one merge, except those of the final merge, have the same level, where the level of an initial run is 0 and the level of a merge result is one more than the level of its inputs. The program checked this for $T=3,\ldots,7$ and $2\le S<300$, and it found one run of weight $S$ at the end in each case. The handbook does not prove the invariant for the general table. The check is by program only. For $S=P^m$ the cost equals the bound of Theorem C5.5.4.4.11 in every checked case with $S<300$.
+*Invariant.* Every tape is a stack. When a merge into tape $r$ starts at the level $l$, the input from tape $q$ is its run of the level $l-1$, and the input from each other tape is its run of the level $l$; each of these runs has the value $s$ in its entry of $A$. So all runs that enter one merge, except those of the final merge, went through the same number of rounds of merging, and they all have the same direction. TAOCP Section 5.4.5 proves the algorithm valid by a recursion induction on the levels: started at the head of a new level, the algorithm reaches a merge at that level without a change to the rows $0,\ldots,l$ of $A$. A program check of the handbook confirms the invariant, the directions of the inputs and the output, and one run of weight $S$ at the end, for $T=3,\ldots,7$ and $2\le S<300$. For $S=P^m$ the cost equals the bound of Theorem C5.5.4.4.11 in every checked case with $S<300$.
 
 *A worked run.* Take $T=4$ and $S=7$, so $P=3$. The next table lists the events in order. A tape is shown as the weights of its runs from the bottom to the top.
 
@@ -172,9 +175,9 @@ procedure CrissCross(T):
 | merge tapes 0, 2, 3 into tape 1 (weight 3) | 3 | 3 | | 1 |
 | input is empty: merge tapes 0, 1, 3 into tape 2 (weight 7) | | | 7 | |
 
-The merges cost $3+3+7=13$, and the distribution writes 7 runs. The bound of Theorem C5.5.4.4.11 for $T=4$ and $S=7$ is 13, so this run is at the bound. In the final merge the runs that must be read forward have to be rewound: the program counts the weight of the longest tape that holds runs of the wrong label for the last backward merge, which is 1 here.
+The merges cost $3+3+7=13$, and the distribution writes 7 runs. The bound of Theorem C5.5.4.4.11 for $T=4$ and $S=7$ is 13, so this run is at the bound. Before the final merge, tapes 0 and 1 hold descending runs of weight 3 with $A[0][j]=1$, and tape 3 holds an ascending run of weight 1 with $A[0][3]=0$. Only tape 3 is rewound, and the rewind weight in Table 1 is the largest weight of a rewound tape, which is 1 here.
 
-*Cost.* The merge cost of the algorithm equals the bound when $S$ is a power of $P$, in every checked case, and it can exceed the bound by a small amount for other $S$ (Table 1). The program found the cost never above $S\lceil\log_PS\rceil$ for $2\le S<300$ and $T=3,\ldots,6$.
+*Cost.* The merge cost of the algorithm equals the bound when $S$ is a power of $P$, in every checked case, and it can exceed the bound by a small amount for other $S$ (Table 1). A program check of the handbook found the cost never above $S\lceil\log_PS\rceil$ for $T=3,\ldots,7$ and $2\le S<1500$ ($S<1100$ for $T=3$). The handbook has no proof of this bound for all $S$.
 
 ### Tables
 
@@ -196,7 +199,7 @@ For each $T$ the first line lists the values of $S$ up to 40 at which the cost e
 | 5 | 17: 39/36/5, 21: 51/49/9, 25: 63/62/13, 29: 79/76/16 |
 | 6 | 26: 58/54/6, 30: 70/67/10, 36: 88/86/16, 40: 100/99/20 |
 
-The cost is larger than the bound just above a power of $P$, when the algorithm has opened a new level and the later levels are not yet full. The worst relative gap in the table is at $T=3$ and $S=33$ with 182 against 167, which is 9 percent. The recursive form of Algorithm C5.5.4.5.2 has no gap, but it needs $S$ in advance.
+The table has no gap at $S=P^m$, and the gaps at other values of $S$ come from the dummy runs that fill the pattern after the input ends. The worst relative gap in the table is at $T=3$ and $S=9$ with 32 against 29, which is about 10.3 percent; $S=17$ gives 77 against 70, which is 10 percent. The recursive form of Algorithm C5.5.4.5.2 has no gap, but it needs $S$ in advance.
 
 ### The exercises
 
@@ -216,4 +219,4 @@ A search of the `TAOCP` folder of the Lean project (server3) for the oscillating
 
 ### Notes and history
 
-The section describes two versions of the oscillating sort: a recursive pattern of Sobel and a table-driven distribution of Bencher, which is the criss-cross method. The recursion of this chapter follows the first, and Algorithm C5.5.4.5.5 follows the second in its own bookkeeping. The cost of Theorem C5.5.4.5.3 and the comparison with the pattern of all runs first are added by the handbook. The section notes that the oscillating sort is hard to use on a machine with many tape units that cannot stop and start fast, which is the reason for the chapter on practical considerations that follows.
+The section describes two versions of the oscillating sort: a recursive pattern of Sobel and a table-driven distribution of Bencher, which is the criss-cross method. The recursion of this chapter follows the first, and Algorithm C5.5.4.5.5 follows the second in its own bookkeeping. The cost of Theorem C5.5.4.5.3 and the comparison with the pattern of all runs first are added by the handbook. The section also describes a variant of Goetz that reads forward only: it writes some runs at the front of a tape without harm to the data after them, and it needs initial runs of a fixed maximum length, which does not fit well with replacement selection.
