@@ -1,0 +1,277 @@
+---
+title: "Blocks, forecasting and the time of a tape sort"
+follows: "5.4.6"
+nodes: [5.4.6-def-overhead, 5.4.6-prop-time, Algorithm 5.4.6F, 5.4.6-prop-buffers, 5.4.6-def-hangup, 5.4.6-thm-hangup, 5.4.6-prop-rate]
+sources: [Knu98]
+reads_with: []
+requires: [P3, P4, C5.5.4.1, C5.5.4.4, C5.5.4.5]
+level: core
+kind: companion
+status: drafted
+drafted_by: writer@claude-sonnet-5-5
+reviewed_by: []
+---
+
+## Blocks, forecasting and the time of a tape sort
+
+### Overview
+
+The earlier sections of Section 5.4 count passes. A pass over $N$ records of $C$ characters does not take $NC\tau$ units of time on a real tape unit. The tape holds the data in blocks, the unit leaves a gap of fixed length after each block, and the program needs a short time to start the next transfer. The block size is the memory divided by the number of buffers, so a merge of many tapes has small blocks and a large share of gap time.
+
+This part of the chapter does five things. It defines the overhead ratio of a block and proves the formula for the time of a whole sort. It gives the forecasting algorithm that reads the right block ahead, runs it by hand on two small files, and shows by a failing input that $2P-1$ input buffers are not enough for $P$ files. It compares balanced merge, polyphase merge, cascade merge and the oscillating sort, forward and backward, with exact numbers from own programs. It analyses the case of fewer buffers by a Markov model, with the generating-function step and the asymptotic step as separate headings. It ends with a table of the exercises.
+
+### The ideas
+
+**Gap and block.** A tape unit reads or writes a block of $B$ characters in $B\tau$ time units. Between two blocks it passes a gap that costs $\gamma$ units. Each block also needs $\sigma$ units of computing time that cannot overlap with the transfer, for example to start the next transfer. A pass that moves $B$ characters of data takes $B+\gamma+\sigma$ units of character time. The ratio of the two is the overhead ratio $\omega$.
+
+**Memory is shared.** A merge of $P$ files needs one input buffer per file at least. To keep the tape moving it needs two buffers per file, because the next block must be on its way while the program uses the current one. It also needs two output buffers. So $B$ is about $M/(C(2P+2))$ records.
+
+**Forecasting.** The merge must read the block that it needs next. Among the files whose blocks are not all read, the file whose last key in memory is the smallest runs out first. So the merge reads the next block of that file. No other file can need a block earlier.
+
+**Fewer buffers.** With fewer than $2P$ input buffers a read may find no free buffer, and the tape stops. A Markov chain gives the mean number of such stops.
+
+### Definitions, results and proofs
+
+**Definition C5.5.4.6.1 (overhead ratio).** Let a file be stored in blocks of $B$ characters. Let $\gamma$ be the gap time and $\sigma$ the computing time per block, both measured in the time of one character. The overhead ratio of a transfer is $\omega=(B+\gamma+\sigma)/B$. For the input of the unsorted file and for the output of the sorted file the program uses its own block sizes $B_i$ and $B_o$ and the ratios $\omega_i=(B_i+\gamma)/B_i$ and $\omega_o=(B_o+\gamma)/B_o$, without $\sigma$.
+
+Node: 5.4.6-def-overhead · Lean: not yet stated
+
+*Explanation.* The time of one pass over $N$ records of $C$ characters is $NC\omega\tau$ when $\tau$ is the time of one character. A bigger block lowers $\omega$ and raises the memory use.
+
+*Example 1.* Let $B=10000$, $\gamma=400$ and $\sigma=250$. Then $\omega=10650/10000=1.065$. A pass over $60000$ records of $80$ characters at $\tau=1/60000$ takes $80\cdot1.065=85.2$ time units.
+
+*Example 2.* Let $B=14960$ with the same $\gamma$ and $\sigma$. Then $\omega=15610/14960\approx1.0434$. A bigger block gives a smaller ratio.
+
+**Proposition C5.5.4.6.2 (time of a sort, added by the handbook).** Let a sort do one input pass, then $\pi$ merge passes and $\pi'$ rewind passes, then write the sorted file and rewind it. A merge pass moves all data once. A rewind pass is a rewind of all data and takes $\rho$ times the time of a merge pass. Then the time is
+$$NC\omega_i\tau+(\pi+\rho\pi')NC\omega\tau+(1+\rho)NC\omega_o\tau.$$
+
+Node: 5.4.6-prop-time · Lean: not yet stated
+
+*Plan.* Add the three phases.
+
+*Proof.* The input phase reads the original file once, in blocks of size $B_i$, so it takes $NC\omega_i\tau$. The merge phase takes $\pi NC\omega\tau$ for the merge passes and, by the definition of the rewind pass, $\rho\pi'NC\omega\tau$ for the rewinds. The last phase writes $NC$ characters in blocks of size $B_o$, which takes $NC\omega_o\tau$, and rewinds the output tape, which takes $\rho NC\omega_o\tau$. The three times add. $\square$
+
+*Check.* The model has the pass counts as inputs. The tables of the tables part use $\pi$ for the merge cost divided by $S$ minus one, and $\pi'$ for the rewind weight divided by $S$, with $S$ the number of initial runs.
+
+**Algorithm C5.5.4.6.3 (forecast merge, TAOCP Algorithm 5.4.6F).** Input: $P$ sorted files in blocks of $b$ records each, a memory of $2P$ input buffers and 2 output buffers of $b$ records. Output: the merge of the files, written block by block.
+
+Node: Algorithm 5.4.6F · Lean: not yet stated
+
+*The idea.* Each file keeps a queue of blocks in memory. The first block of the queue is the current block. A read of the next block of a file is in flight during each cycle. The program picks the file for that read by forecasting: among the files that have blocks left on tape, it takes the file with the smallest last key in memory. A cycle ends when the program has filled one output buffer. The read that was in flight then arrives.
+
+*The steps.*
+
+```text
+procedure ForecastMerge(files, b):
+    for each file i:
+        read its first block into a buffer;  last[i] <- the last key of that block
+    m <- the file with blocks left that has the least last[m]
+    if m exists: start reading the next block of file m into a free buffer
+    t <- 0
+    repeat until all records are written:
+        fill output buffer t with b records, one at a time:
+            take the least first key among the current blocks of the files;
+            when the current block of a file is empty and the next block of the file is in memory:
+                free the buffer of the empty block and make the next block current
+            when the current block is the last block of its file: the file is finished
+        wait until the read in flight ends; append its block to the queue of file m
+        last[m] <- the last key of that block
+        free every buffer whose block is empty and whose next block is in memory
+        m <- the file with blocks left that has the least last[m]
+        if m exists: start reading the next block of file m into a free buffer
+        start writing output buffer t;  t <- 1 - t
+```
+
+*Invariant.* At the start of a cycle, each file that is not finished has its current block in memory. The buffers that are not free hold the current blocks and the blocks that come after them in the queues. A program with 8000 random inputs for $P=2,\ldots,5$ and $b=1,\ldots,4$ checked that, with $2P$ input buffers, the read of every cycle finds a free buffer and the next block of a file is in memory when its current block is empty, and that the output is the sorted merge. The handbook gives no proof of this statement for general inputs. Proposition C5.5.4.6.4 shows that the same program with $2P-1$ buffers fails.
+
+*A worked run.* Take $P=2$ and $b=2$ with the files $[2,5,9,14,20,23]$ and $[1,6,7,12,13,21]$. The next table lists the state at the start of each cycle. The column "reads" is the file whose block is in flight during the cycle. A queue is a list of blocks, and the current block comes first.
+
+| Cycle | Output buffer | Reads | Queue of file 1 | Queue of file 2 | Records written |
+|---|---|---|---|---|---|
+| 1 | 0 | file 1 | $[2,5]$ | $[1,6]$ | $1,2$ |
+| 2 | 1 | file 2 | $[5],[9,14]$ | $[6]$ | $5,6$ |
+| 3 | 0 | file 2 | $[9,14]$ | $[7,12]$ | $7,9$ |
+| 4 | 1 | file 1 | $[14]$ | $[12],[13,21]$ | $12,13$ |
+| 5 | 0 | none | $[14],[20,23]$ | $[21]$ | $14,20$ |
+| 6 | 1 | none | $[23]$ | $[21]$ | $21,23$ |
+
+At the start the last keys are 5 and 6, so the first read is the next block of file 1, which is $[9,14]$. After cycle 1 the last keys are 14 and 6, so the read is of file 2, which is $[7,12]$. After cycle 2 they are 14 and 12, so file 2 again, with $[13,21]$. After cycle 3 they are 14 and 21, so file 1, with $[20,23]$. After that no file has blocks left on tape. The output is $1,2,5,6,7,9,12,13,14,20,21,23$, which is the merge.
+
+*Cost.* One block read per cycle, so the number of reads is the number of blocks, and the output has one write per cycle.
+
+**Proposition C5.5.4.6.4 (a program with $2P-1$ input buffers fails, added by the handbook).** The forecast merge with the release rule of Algorithm C5.5.4.6.3 and $2P-1$ input buffers can find no free buffer for a read. For $P=2$ and $b=2$, the files $[1,3,4,5,6,7]$ and $[2,8]$ are an input on which it fails with 3 input buffers.
+
+Node: 5.4.6-prop-buffers · Lean: not yet stated
+
+*Plan.* Run the program by hand on the given input.
+
+*Proof.* The blocks are $[1,3],[4,5],[6,7]$ for file 1 and $[2,8]$ for file 2. The program reads $[1,3]$ and $[2,8]$ into two buffers. The last keys are 3 and 8, so the first forecast is file 1, and the block $[4,5]$ goes into the third buffer. During cycle 1 the output buffer receives 1 and 2, and the buffers of the current blocks hold $[3]$ and $[8]$. No buffer is empty. The block $[4,5]$ arrives, and now the last keys are 5 for file 1 and file 2 has no block left on tape. The forecast is file 1 with the block $[6,7]$, but the three buffers hold $[3]$, $[8]$ and $[4,5]$. No buffer is free, and the read cannot start. With a fourth buffer the read starts and the merge ends with $1,\ldots,8$. $\square$
+
+*Check.* A program tried 500 random inputs for each of $P=2$ and $P=3$ with $2P-1$ buffers and block sizes 1 to 3. The release rule is the rule of the algorithm. The program found no free buffer for 306 inputs with $P=2$ and 109 inputs with $P=3$. With $2P$ buffers it found no failure in the 8000 inputs of the invariant check. A search of all inputs with at most 10 keys found no failure for $b=1$, with 3 buffers for $P=2$ and 5 buffers for $P=3$, so the failing input needs $b\ge2$ in that range.
+
+**Definition C5.5.4.6.5 (reading hangup).** A merge reads from $P$ files with $P+Q$ input buffers, so that $Q$ buffers are spare. In each cycle one block is read and $k$ files empty their current block. Let the state $s$ with $0\le s\le Q-1$ be the number of spare buffers that hold a block read ahead. In the model, $k$ has the probability $p_k=\binom Pk P^{-k}(1-1/P)^{P-k}$ for $0\le k\le P$. From the state $s$ the next state is $\max(0,s+1-k)$. If $s+1-k=Q$ the model counts one hangup and the state stays $Q-1$. The number $a^{(Q)}_n$ is the mean number of hangups in $n$ cycles that start in the state 0.
+
+Node: 5.4.6-def-hangup · Lean: not yet stated
+
+*Explanation.* A hangup is a cycle in which the read finds all spare buffers full. In the model each of the $P$ files is equally likely to empty its block in a cycle, which gives the binomial law.
+
+*Example 1.* Let $Q=1$. The only state is 0. A hangup happens exactly when $k=0$, so $a^{(1)}_n=np_0$.
+
+*Example 2.* Let $P=2$ and $Q=2$, so $p_0=1/4$, $p_1=1/2$, $p_2=1/4$. The states are 0 and 1. In the first cycle the state is 0, so $s+1-k=1-k\le1$ and there is no hangup, and the state becomes 1 with probability $1/4$. In the second cycle a hangup happens in the state 1 with $k=0$, which has the probability $1/4\cdot1/4$. So $a^{(2)}_1=0$ and $a^{(2)}_2=1/16$.
+
+#### The generating-function step
+
+**Theorem C5.5.4.6.6 (hangups for $Q=1$ and $Q=2$, added by the handbook).** For $Q=1$ the generating function is $\sum_na^{(1)}_nz^n=p_0z/(1-z)^2$. For $Q=2$,
+$$a^{(2)}_n=\frac{p_0^2n}{1-p_1}-\frac{p_0^2(1-p_1^n)}{(1-p_1)^2},\qquad \sum_{n\ge0}a^{(2)}_nz^n=\frac{p_0^2z^2}{(1-z)^2(1-p_1z)}.$$
+
+Node: 5.4.6-thm-hangup · Lean: not yet stated
+
+*Plan.* Write the chain for $Q=2$ as one recurrence for the probability $u_m$ of the state 1 after $m$ cycles. Sum it to get $a_n$. Turn the two sums into generating functions.
+
+*Proof.* The case $Q=1$ is Example 1 of Definition C5.5.4.6.5, and $\sum_nnp_0z^n=p_0z/(1-z)^2$.
+
+For $Q=2$ the states are 0 and 1. From the state 0 the chain goes to 1 if $k=0$ (probability $p_0$) and stays in 0 otherwise. From the state 1 with $k=0$ there is a hangup and the chain stays in 1. With $k=1$ it stays in 1, and with $k\ge2$ it goes to 0. So from the state 1 the chain stays in 1 with probability $p_0+p_1$. Let $u_m$ be the probability of the state 1 after $m$ cycles, with $u_0=0$. Then
+$$u_{m+1}=p_0(1-u_m)+(p_0+p_1)u_m=p_0+p_1u_m.$$
+The solution is $u_m=p_0(1-p_1^m)/(1-p_1)$. A hangup in the cycle $m+1$ happens in the state 1 with $k=0$, so $a_n=p_0\sum_{m=0}^{n-1}u_m$. Summing the geometric series gives
+$$a_n=\frac{p_0^2}{1-p_1}\Bigl(n-\frac{1-p_1^n}{1-p_1}\Bigr),$$
+which is the stated formula.
+
+For the generating function, let $U(z)=\sum_mu_mz^m$. The recurrence gives $U(z)=p_0z/((1-z)(1-p_1z))$. Since $a_n-a_{n-1}=p_0u_{n-1}$, we have $(1-z)G(z)=p_0zU(z)$ for $G(z)=\sum_na_nz^n$, so $G(z)=p_0^2z^2/((1-z)^2(1-p_1z))$. $\square$
+
+*Check.* For $P=2$ and $n=2$: $\frac{(1/16)\cdot2}{1/2}-\frac{(1/16)(1-1/4)}{1/4}=\frac14-\frac3{16}=\frac1{16}$, which is the value of Example 2. For $P=5$ and $n=3$ the formula gives $0.25873$, and a direct exact computation of the chain with fractions gives the same value.
+
+#### The asymptotic step
+
+For large $n$ the term $p_1^n$ is small, so for $Q=2$
+$$a^{(2)}_n=\alpha_2n+\beta_2+O(p_1^n),\qquad \alpha_2=\frac{p_0^2}{1-p_1},\quad\beta_2=-\frac{p_0^2}{(1-p_1)^2}.$$
+The slope $\alpha_Q$ is the mean number of hangups per cycle in the steady state. For $Q=3$ it has a closed form.
+
+**Proposition C5.5.4.6.7 (steady hangup rate for $Q=3$, added by the handbook).** The steady rate is $\alpha_3=p_0^3/((1-p_1)^2-p_0p_2)$.
+
+Node: 5.4.6-prop-rate · Lean: not yet stated
+
+*Plan.* Find the steady probabilities of the three states from the balance across two cuts. The rate is $p_0$ times the probability of the top state.
+
+*Proof.* The states are 0, 1, 2. From 2 a hangup happens with $k=0$. Let $x,y,z$ be the steady probabilities of the states 0, 1, 2 and let $w=1-p_0-p_1$. The flow up from $\{0,1\}$ to 2 is $p_0y$. The flow down from 2 to $\{0,1\}$ is $z(p_2+(1-p_0-p_1-p_2))=zw$, because from 2 the chain goes to 1 with $k=2$ and to 0 with $k\ge3$. So $y=zw/p_0$. The flow up from 0 to $\{1,2\}$ is $p_0x$. The flow down from $\{1,2\}$ to 0 is $yw+z(1-p_0-p_1-p_2)$, because from 1 the chain goes to 0 with $k\ge2$. So $p_0x=yw+z(w-p_2)$. Put $z=1$. Then $y=w/p_0$ and $x=(w^2/p_0+w-p_2)/p_0$, and
+$$x+y+z=\frac{w^2+2p_0w+p_0^2-p_0p_2}{p_0^2}=\frac{(w+p_0)^2-p_0p_2}{p_0^2}=\frac{(1-p_1)^2-p_0p_2}{p_0^2}.$$
+The hangup rate is $p_0z/(x+y+z)$ with the normalisation, which is the stated value. $\square$
+
+*Check.* For $P=5$: $p_0^3=0.035184$, $(1-p_1)^2=0.348572$, $p_0p_2=0.067109$, so $\alpha_3=0.035184/0.281463=0.125005$. The exact difference $a_{401}-a_{400}$ computed with fractions is also $0.125005$.
+
+### Algorithms and programs
+
+The tables below come from own programs. The distribution and the merge patterns are those of the sections 5.4.2 to 5.4.5 of this handbook. The balanced merge uses $T/2$ input tapes and $T/2$ output tapes. The backward rows use the patterns of Section 5.4.4, and the oscillating rows use Algorithm C5.5.4.5.5. The number $\pi$ is the merge cost divided by $S$, minus 1. The number $\pi'$ is the rewind weight divided by $S$. The rewind weight is the sum, over the rewind phases, of the largest weight on one tape among the tapes that rewind together, because the tapes rewind in parallel. For the forward methods the program subtracts a constant 1 from this sum.
+
+### Tables
+
+#### Table 1: number of initial runs
+
+The parameters are $N=60000$ records and a replacement selection with $P'=1100$ records in memory. The program sorted random keys, and the direction of the runs flips after every $g$ runs for the backward methods. The row "flip after 5" has $g=5$ and the row "flip after 1" has $g=1$. The values are the means of 30 inputs. The formula of the section, $N/(2P')+7/6$, is the approximation of the number of runs for the first row, and the handbook does not derive its constant.
+
+| Run direction | Mean $S$ | Least | Greatest |
+|---|---|---|---|
+| always ascending | 28.03 | 28 | 29 |
+| flip after 5 runs | 30.00 | 30 | 30 |
+| flip after every run | 37.00 | 37 | 37 |
+| formula $N/(2P')+7/6$ | 28.44 | | |
+
+With the flip after every 5 runs $S$ grows from 28 to 30, and with the flip after every run it grows to 37.
+
+#### Table 2: merge and rewind passes ($T=4$)
+
+Each cell is $\pi/\pi'$.
+
+| Method | $S=10$ | $S=20$ | $S=40$ | $S=80$ | $S=160$ | $S=320$ |
+|---|---|---|---|---|---|---|
+| balanced forward | 3.000/3.400 | 4.000/3.950 | 5.000/4.475 | 6.000/4.987 | 7.000/5.494 | 8.000/5.997 |
+| balanced backward | 3.000/0.000 | 4.000/0.800 | 5.000/0.000 | 6.000/0.800 | 7.000/0.000 | 8.000/0.800 |
+| polyphase forward | 1.400/2.900 | 2.000/3.500 | 2.600/4.025 | 3.300/4.750 | 4.000/5.450 | 4.716/6.150 |
+| polyphase backward | 1.400/0.000 | 2.200/0.000 | 2.600/0.000 | 3.300/0.000 | 4.000/0.000 | 4.588/0.000 |
+| cascade forward | 1.600/2.800 | 2.400/3.700 | 3.125/4.575 | 3.812/5.350 | 4.631/5.975 | 5.213/5.403 |
+| cascade backward | 2.000/0.500 | 3.000/0.000 | 4.000/0.475 | 5.000/0.000 | 6.000/0.450 | 6.000/0.447 |
+| oscillating | 1.400/0.400 | 1.850/0.450 | 2.550/0.225 | 3.000/0.000 | 3.831/0.506 | 4.494/0.253 |
+
+#### Table 3: merge and rewind passes ($T=6$)
+
+| Method | $S=10$ | $S=20$ | $S=40$ | $S=80$ | $S=160$ | $S=320$ |
+|---|---|---|---|---|---|---|
+| balanced forward | 2.000/2.600 | 2.000/2.150 | 3.000/2.825 | 3.000/2.337 | 4.000/2.850 | 5.000/3.597 |
+| balanced backward | 2.000/0.900 | 2.000/0.450 | 3.000/0.000 | 3.000/0.000 | 4.000/0.506 | 5.000/0.000 |
+| polyphase forward | 0.700/1.900 | 1.200/2.500 | 1.600/2.850 | 2.125/3.425 | 2.594/3.894 | 3.131/4.412 |
+| polyphase backward | 0.700/0.000 | 1.200/0.000 | 1.600/0.000 | 2.125/0.000 | 2.550/0.000 | 3.131/0.000 |
+| cascade forward | 0.900/1.900 | 1.700/2.950 | 1.850/2.625 | 2.688/3.600 | 2.844/3.413 | 3.656/4.231 |
+| cascade backward | 1.000/0.000 | 2.000/0.350 | 2.000/0.300 | 3.000/0.000 | 3.000/0.000 | 4.000/0.294 |
+| oscillating | 0.700/0.100 | 0.950/0.050 | 1.500/0.500 | 1.875/0.312 | 2.375/0.156 | 2.766/0.078 |
+
+In both tables the polyphase backward row has no rewind weight, as Proposition C5.5.4.4.6 says. The oscillating row has the least number of merge passes for every $S$ from 20 up in both tables, and it ties with polyphase at $S=10$. Its rewind weight is at most 0.506 of a pass.
+
+#### Table 4: total time of a sort in the model
+
+The parameters are $N=60000$, $C=80$, $M=120000$ characters of memory, $B_i=B_o=4000$, $\gamma=400$, $\sigma=250$, $\rho=0.4$, $\tau=1/60000$ and $T=6$. The block size is $B=\lfloor M/(C(2P+2))\rfloor C$, and the number of records in the sorting memory is $P'=(M-2B_i-2B)/C$. The number $S$ is the mean over 8 inputs, rounded, with the direction flip after 5 runs for the backward methods. Times are in time units, and one pass of $NC\tau$ is 80 units. The corrections for an initial rewind are not applied.
+
+| Method | $P$ | $B$ | $P'$ | $S$ | $\omega$ | $\pi$ | $\pi'$ | Input | Merge | Output | Total |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| balanced forward | 3 | 14960 | 1026 | 30 | 1.0434 | 3.000 | 3.000 | 88.0 | 350.6 | 123.2 | 561.8 |
+| balanced backward | 3 | 14960 | 1026 | 32 | 1.0434 | 3.000 | 0.000 | 88.0 | 250.4 | 123.2 | 461.6 |
+| polyphase forward | 5 | 10000 | 1150 | 27 | 1.0650 | 1.407 | 2.630 | 88.0 | 209.5 | 123.2 | 420.7 |
+| polyphase backward | 5 | 10000 | 1150 | 29 | 1.0650 | 1.483 | 0.000 | 88.0 | 126.3 | 123.2 | 337.5 |
+| cascade forward | 5 | 10000 | 1150 | 27 | 1.0650 | 1.778 | 2.630 | 88.0 | 241.1 | 123.2 | 452.3 |
+| cascade backward | 5 | 10000 | 1150 | 29 | 1.0650 | 2.000 | 0.310 | 88.0 | 181.0 | 123.2 | 392.2 |
+| oscillating | 5 | 10000 | 1150 | 29 | 1.0650 | 1.310 | 0.310 | 88.0 | 122.2 | 123.2 | 333.4 |
+
+The input time is $NC\omega_i\tau=88.0$ for every method with $\omega_i=1.1$, and the output time is $(1+\rho)NC\omega_o\tau=123.2$. The merge time is the part that depends on the method. The oscillating sort has the smallest merge time and the smallest total. Backward polyphase is about 4 units behind. The forward balanced merge is the slowest, 561.8 against 333.4 for the oscillating sort.
+
+#### Table 5: hangups for $P=5$
+
+Exact values of $a^{(Q)}_n$ from the chain, with the probabilities $p_0,\ldots,p_5=0.32768,\ 0.4096,\ 0.2048,\ 0.0512,\ 0.0064,\ 0.00032$.
+
+| $n$ | $Q=1$ | $Q=2$ | $Q=3$ |
+|---|---|---|---|
+| 1 | 0.32768 | 0 | 0 |
+| 2 | 0.65536 | 0.10737 | 0 |
+| 3 | 0.98304 | 0.25873 | 0.03518 |
+| 5 | 1.63840 | 0.60485 | 0.18327 |
+| 10 | 3.27680 | 1.51067 | 0.73668 |
+
+Next to them stand the asymptotic values. For $Q=2$ the formula gives $\alpha_2=0.18187$ and $\beta_2=-0.30804$, so $a^{(2)}_{10}\approx1.5106$, which matches the table. The steady rate $\alpha_Q$ for each $P$ is in the next table, from $a_{401}-a_{400}$ computed with fractions.
+
+| $P$ | $\alpha_1$ | $\alpha_2$ | $\alpha_3$ | $\alpha_4$ | $\alpha_5$ | $\alpha_6$ |
+|---|---|---|---|---|---|---|
+| 2 | 0.25 | 0.125 | | | | |
+| 3 | 0.2963 | 0.158 | 0.1071 | | | |
+| 4 | 0.3164 | 0.1732 | 0.1184 | 0.09 | | |
+| 5 | 0.3277 | 0.1819 | 0.1250 | 0.0952 | 0.0769 | |
+| 6 | 0.3349 | 0.1875 | 0.1293 | 0.0987 | 0.0798 | 0.067 |
+
+The rate falls with $Q$ but is not zero at $Q=P$. The model has no forecasting, so it does not describe the case of $2P$ buffers, where Algorithm C5.5.4.6.3 has no hangup. It is a model for a program with few spare buffers.
+
+### The exercises
+
+The table lists the 16 exercises of Section 5.4.6. The ratings and markers come from the map, and the topic is given in one phrase. X3 has no solution of this section yet.
+
+| Exercise | Rating | Markers | Topic | Lean | Solution |
+|---|---|---|---|---|---|
+| 5.4.6-1 | 13 |  | characters per tape for block size $n$ | not yet stated | not yet in X3 |
+| 5.4.6-2 | 15 |  | a blank buffer in a line of a chart | not yet stated | not yet in X3 |
+| 5.4.6-3 | 20 |  | the forecast merge with $2P-1$ buffers | not yet stated | not yet in X3 |
+| 5.4.6-4 | 20 |  | the forecast merge for one file | not yet stated | not yet in X3 |
+| 5.4.6-5 | 21 | ▶ | equal keys in forecasting | not yet stated | not yet in X3 |
+| 5.4.6-6 | 22 |  | cascade merge with overlapped rewind | not yet stated | not yet in X3 |
+| 5.4.6-7 | 26 | ▶ | distribution and insertion in an example | not yet stated | not yet in X3 |
+| 5.4.6-8 | 20 |  | consecutive runs on different tapes | not yet stated | not yet in X3 |
+| 5.4.6-9 | 22 | ▶ | backward polyphase on six tapes | not yet stated | not yet in X3 |
+| 5.4.6-10 | 23 | M | the rewind length of about 54 percent | not yet stated | not yet in X3 |
+| 5.4.6-11 | 23 |  | rewind at low and high speed | not yet stated | not yet in X3 |
+| 5.4.6-12 | 40 |  | six tapes used as three pairs | not yet stated | not yet in X3 |
+| 5.4.6-13 | 20 |  | the oscillating sort of five tapes on four reels | not yet stated | not yet in X3 |
+| 5.4.6-14 | 19 | M | the formula for two spare buffers | not yet stated | not yet in X3 |
+| 5.4.6-15 | 29 | HM | the generating function of the hangup count | not yet stated | not yet in X3 |
+| 5.4.6-16 | 41 |  | a chart study for 100000 records | not yet stated | not yet in X3 |
+
+### Lean
+
+A search of the `TAOCP` folder of the Lean project (server3) for forecasting, tape merging, hangups and Section 5.4.6 finds no file. The statements of this part are not stated in Lean. The proof of Theorem C5.5.4.6.6 is a recurrence for a two-state chain and a geometric sum. The project has no model of a Markov chain with these states yet.
+
+### Notes and history
+
+The section shows that the best method by passes is not always the best method by time. The block size shrinks when more tapes are read at once, so $\omega$ grows with $P$, and the polyphase and cascade methods pay for their small number of passes with a larger ratio than the balanced merge. The comparison of Table 4 and the exact numbers of Tables 2 and 3 are added by the handbook, and they come from own programs with own parameters. The statement of validity of Algorithm C5.5.4.6.3 is checked by program and not proved here. The Markov model of the hangup count is the model of the section, and the proofs of Theorem C5.5.4.6.6 and Proposition C5.5.4.6.7 are the handbook's.
