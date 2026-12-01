@@ -6,12 +6,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
-<<<<<<< HEAD
 - C3: the outline of the volume Random numbers (Chapter 3 of Volume 2), the line in `outlines/README.md` and `volume.yaml`.
 - X2: solutions of the exercises 1 to 17 of Section 3.4.1.
-=======
 - X2: solutions of the exercises 18 to 33 of Section 3.4.1.
->>>>>>> 4ab3f71 (X2: solutions of the exercises 18 to 33 of Section 3.4.1)
 
 ### Changed
 
