@@ -87,6 +87,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X3: solutions of the exercises 34 to 44 of Section 5.1.4.
 
 ### Fixed
+- X3: audit fixes for the exercises 1 to 15 of Section 6.3.
 - X2: audit of the solutions of Section 4.2.2 (full proofs for exercises 18, 20, 21, 22 and 28, where the old text gave only sketches or partial results; the tie rule of exercise 23 and the quotient rule of 24 corrected; the bound of 26 sharpened to $2\epsilon+b^{-p}$; the thresholds of 30 and the parity argument of 32 fixed; the ▶ mark of 30 added; exhaustive or seeded checks in place of unseeded runs; exkinds of 8, 10 and 17 fixed; no first person).
 - X2: audit of Sections 4.1 and 4.2.1 (a correct rounding rule with proof for balanced ternary in 4.2.1 exercise 7, the rounding overflow example of exercise 8, the FADD sign of exercise 6 as defined for MIX, the remark on odd bases in exercise 5, the step of Algorithm N in exercise 10, the zero operand claim of exercise 19, tasks restored, unseeded random checks replaced by exhaustive or seeded runs, checks that reused the book's examples replaced, no first person).
 - X3: audit of Section 5.1.3, exercises 1 to 29 and introduction (a full proof that the integrand stays bounded on the large circles in exercise 28, the error terms of exercise 10, the inclusion and exclusion of exercise 25, the remarks of exercises 3, 6, 13 and 23, task wording, checks that reused the book's examples replaced, unnamed simulations replaced by exact checks, the rating order and dependencies of the introduction).
