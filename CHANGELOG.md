@@ -6,7 +6,11 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+<<<<<<< HEAD
 - X1: solutions of the exercises 16 to 30 of Section 1.2.2.
+=======
+- X1: solutions of the exercises 31 to 46 of Section 1.2.3.
+>>>>>>> b8d4d38 (X1: solutions of the exercises 31 to 46 of Section 1.2.3)
 - X1: solutions of the exercises 1 to 21 of Section 1.2.8.
 - X1: solutions of the exercises 1 to 15 of Section 1.2.2.
 - X1: solutions of the exercises 35 to 51 of Section 1.2.6.
