@@ -1,0 +1,3 @@
+# Theoretical tests
+
+Section 3.3.3 of TAOCP asks what can be proved about a linear congruential sequence over its whole period, with no run of a program. The chapter proves the exact probability that a term is smaller than its predecessor, introduces the sawtooth function and the generalized Dedekind sums, and uses them for the serial correlation coefficient. It gives a reciprocity law that turns a Dedekind sum into a Euclid-like computation, an algorithm for that computation with two hand runs, the closed form in the partial quotients of $a/m$, and the bound on the correlation that follows. Every number is computed by program, with exact rational arithmetic.
