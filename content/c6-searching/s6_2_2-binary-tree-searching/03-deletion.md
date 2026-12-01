@@ -1,0 +1,174 @@
+---
+title: Deletion from a binary search tree
+follows: "6.2.2"
+nodes: ["Algorithm 6.2.2D", "6.2.2-lem-splice", "Theorem 6.2.2H"]
+sources: [Knu98]
+reads_with: []
+requires: [P4, P5]
+level: core
+kind: companion
+status: drafted
+drafted_by: writer@claude-sonnet-5-5
+reviewed_by: []
+---
+## Deletion from a binary search tree
+
+### Overview
+
+A table that grows must also lose entries. A node with one empty subtree is easy to remove. A node with two subtrees needs another node to take its place. This part gives the deletion that uses the next key in symmetric order, runs it by hand on all its cases, and proves the theorem of Hibbard: if the keys came in a random order and one key is deleted at random, the new tree is again a random tree. So the deletion does not spoil the mean cost of the last file.
+
+### The ideas
+
+**Easy cases.** If the node has no right child, its left child takes its place. If the right child has no left child, the right child takes the place.
+
+**The hard case.** Take the smallest key of the right subtree, which is the next key in symmetric order. This node has no left child. Cut it out of the right subtree, replacing it by its right child, and let it take the place of the deleted node.
+
+**A random deletion keeps the randomness.** The proof does not look at the shapes of the trees. It follows the choices of the root, as in the proof of the mean cost.
+
+### Definitions, results and proofs
+
+**Lemma C6.6.2.2.9 (cutting out the smallest key).** Let $T$ be a random tree on $m\ge1$ keys. Let $T^-$ be the tree obtained by replacing the node of the smallest key by its right subtree. Then $T^-$ is a random tree on the other $m-1$ keys.
+
+Node: 6.2.2-lem-splice · Lean: not yet stated
+
+*Explanation.* The node of the smallest key has no left child, so it can be cut out with one link change. The lemma says that this cut leaves a random tree. It is the tool for the hard case of the deletion.
+
+*Example.* For the keys $1,2,3$ built in the order $2,1,3$ the tree has the root $2$ with the children $1$ and $3$. The cut removes $1$, and the result is the root $2$ with the right child $3$. This is the tree of the order $2,3$ on the keys $2,3$.
+
+*Example.* For the order $1,3,2$ the tree has the root $1$ and the right child $3$ with the left child $2$. The cut removes $1$ and leaves the tree with the root $3$ and the left child $2$, which is the tree of the order $3,2$.
+
+*Proof.* Let $\pi$ be an order of the $m$ keys, and let $\pi^-$ be the order $\pi$ with the key $1$ removed (call the smallest key $1$). Claim: the tree of $\pi^-$ is the tree of $\pi$ with the node $1$ cut out. Then the lemma follows: if $\pi$ is uniform, then $\pi^-$ is a uniform order of the remaining keys. Proof of the claim by induction on the number of keys inserted. Let $t_j$ be the tree after the first $j$ keys of $\pi$ and let $t'_j$ be the tree of the first $j$ keys of $\pi$ without $1$. Before the key $1$ arrives, $t_j=t'_j$. When $1$ arrives, it goes left at every node, so it becomes a leaf at the left end, and cutting it out gives back the tree before. Let a key $k>1$ arrive later. The path of $k$ in $t_j$ may pass through the node $1$. There $k>1$ sends it to the right subtree of $1$. In the tree with $1$ cut out, the right subtree of $1$ stands in the place of the node $1$, so the path continues in the same way. Every other node of the path is the same. So $k$ is attached to the same link in both trees, and the cut of the new tree is the new tree of the cut. $\square$
+
+**Theorem C6.6.2.2.10 (Hibbard).** Let $n\ge0$. Let $T$ be a random tree on the keys $1,\ldots,n+1$. Let $x$ be one of these keys, chosen with equal probabilities and independently of $T$. Delete $x$ from $T$ with Algorithm D of this part, and renumber the remaining keys by their order as $1,\ldots,n$. The result is a random tree on $1,\ldots,n$.
+
+Node: Theorem 6.2.2H · Lean: not yet stated
+
+*Explanation.* The theorem says that deletions do not push the trees toward the paths, as one might fear from the lack of symmetry of Algorithm D. The statement is about one deletion. A long mix of insertions and deletions is a harder topic: Exercise 6.2.2-48 asks for the steady state.
+
+*Example.* For $n=1$ the random tree on $\{1,2\}$ is one of the two trees of two nodes, each with the probability $\frac12$. A deletion of either key leaves a tree of one node, which is the only random tree on one key.
+
+*Example.* For $n=4$ there are $14$ trees on $4$ keys. Take all $5!\cdot5=600$ pairs (an order of five keys, a key to delete). Algorithm D turns them into the trees on four keys. Each tree $T$ arises exactly $25$ times for each of the orders of four keys that build $T$ (computed by running Algorithm D on all $600$ pairs). The counts of these orders over the $14$ trees are $1$ (eight times), $2$ (twice) and $3$ (four times), which add up to $24$. So the probability of $T$ after the deletion is $25\cdot(\text{count})/600=(\text{count})/24$. This is the probability of $T$ in the random tree.
+
+*Proof.* Induction on $n$. For $n=0$ the tree has one node and the result is the empty tree, which is the only random tree on no keys. Let $n\ge1$ and let the claim hold for every smaller $n$. By the lemma on the root, $T$ has the root $r$ with the probability $\frac1{n+1}$ for each $r$, and given $r$ the left subtree $L$ (keys $<r$, $r-1$ of them) and the right subtree $R$ ($n+1-r$ keys) are independent random trees. Given $r$ the key $x$ is smaller than $r$ with the probability $\frac{r-1}{n+1}$, equal to $r$ with the probability $\frac1{n+1}$, and larger with the probability $\frac{n+1-r}{n+1}$. There are three cases. The new keys are numbered after the deletion.
+
+(a) $x<r$. The deletion works inside $L$ and leaves the root $r$ in its place. Given this case, $x$ is uniform among the keys of $L$. By the induction assumption (for $r-2<n$) the result $L'$ from $L$ is a random tree on $r-2$ keys. The new tree has the root $r-1$, the left subtree $L'$ and the right subtree $R$. Both are independent random trees.
+
+(b) $x>r$. The same, in $R$. The new tree has the root $r$, the left subtree $L$, the right subtree $R'$ a random tree on $n-r$ keys (induction assumption for $n-r<n$). Both are independent random trees.
+
+(c) $x=r$. If $R$ is empty ($r=n+1$), Algorithm D makes $L$ the new tree. It is a random tree on $n$ keys. If $R$ is not empty, Algorithm D puts the smallest key of $R$ in the root and cuts that node out of $R$. After the renumbering the new root is $r$, the left subtree is $L$, and the right subtree is $R$ with the smallest key cut out, which by the lemma on cutting is a random tree on $n-r$ keys, independent of $L$.
+
+The new root is $j$ ($1\le j\le n$) in these ways: case (a) with $r=j+1$ has the probability $\frac1{n+1}\cdot\frac j{n+1}$. Case (b) with $r=j$ has $\frac1{n+1}\cdot\frac{n+1-j}{n+1}$. Case (c) with $r=j\le n$ has $\frac1{n+1}\cdot\frac1{n+1}$. Case (c) with $r=n+1$ has the probability $\frac1{(n+1)^2}$ and then the root of the random tree $L$ is $j$ with the probability $\frac1n$. The sum is
+$$\frac{j+(n+1-j)+1}{(n+1)^2}+\frac1{n(n+1)^2}=\frac{n(n+2)+1}{n(n+1)^2}=\frac1n.$$
+So the new root is uniform. In every way that leads to the root $j$, the new left subtree and the new right subtree are independent random trees on the keys below $j$ and above $j$ (in the last way this is the lemma on the root). So given the new root $j$ the pair of subtrees has the distribution of the lemma. By the lemma on the root, a tree whose root is uniform and whose subtrees are random and independent given the root is a random tree. $\square$
+
+### Algorithms and programs
+
+**Algorithm C6.6.2.2.11 (deletion from a binary search tree).** Input: a binary search tree and a link $Q$ that points to the node to be deleted. Output: the tree without this node. The algorithm changes the link $Q$.
+
+Node: Algorithm 6.2.2D · Lean: not yet stated
+
+*The idea.* If the node has no right child, the left child takes its place. Otherwise find the smallest node $S$ of the right subtree, cut it out of the right subtree, and put it in the place of the deleted node.
+
+*The steps.*
+
+```text
+function tree_delete(Q):                 // Q is a link to the node T
+    T <- Q
+    if rlink[T] = null:
+        Q <- llink[T]
+    else:
+        R <- rlink[T]
+        if llink[R] = null:              // R is the smallest node of the right subtree
+            llink[R] <- llink[T]
+            Q <- R
+        else:
+            S <- llink[R]
+            while llink[S] != null:
+                R <- S; S <- llink[S]    // S ends as the smallest node, R as its parent
+            llink[S] <- llink[T]
+            llink[R] <- rlink[S]         // cut S out of the right subtree
+            rlink[S] <- rlink[T]
+            Q <- S
+    release T
+```
+
+*Invariant.* In the last branch, $S$ is always the node on the left spine of the right subtree of $T$, and $R$ is its parent. At the end $S$ has no left child, so $S$ is the smallest key of the right subtree of $T$, that is, the key after $T$ in symmetric order.
+
+*Correctness.* The new tree is a binary search tree. In the first branch the left subtree of $T$ takes the place of $T$, and all conditions are kept, because the keys of the left subtree were in the interval of $T$. In the two other branches the node $S$ takes the place of $T$. The key of $S$ is larger than every key of the left subtree of $T$ (all are smaller than $K_T$), and smaller than every key that stays in the right subtree (it was the smallest there). The right subtree of $S$ takes the place of $S$ in the old right subtree, and it keeps its order. The keys outside the subtree of $T$ are in the same intervals as before, because $K_S$ lies between the keys that neighbour $K_T$ in the subtree.
+
+*A worked run.* Take the tree of the keys $41,17,66,8,29,52,90,23,35$ of the first file (root $41$, left child $17$ with the children $8$ and $29$, and $29$ with the children $23$ and $35$, right child $66$ with the children $52$ and $90$). Four deletions, each from this tree:
+
+| deleted key | branch | result |
+|---|---|---|
+| $8$ | no right child, the left link of $17$ becomes null | $17$ has no left child, the rest is unchanged |
+| $66$ | $R=90$ has no left child, so $90$ takes the place of $66$ and gets the left child $52$ | $90$ has the left child $52$ and no right child |
+| $17$ | $R=29$, $S=23$ is the smallest, so $23$ takes the place of $17$ with the left child $8$ and the right child $29$ | $29$ keeps the right child $35$ and loses the left child $23$ |
+| $41$ | $R=66$, $S=52$, so $52$ becomes the root, with the left subtree of $17$ and the right child $66$ | $66$ keeps the right child $90$ and loses the left child $52$ |
+
+*Cost.* The algorithm follows one path down the tree and changes at most $4$ links at the end. The number of steps is at most the height of the right subtree of the deleted node. Exercise 6.2.2-12 asks how often the first test succeeds when the deleted key is chosen at random.
+
+*Remark on the empty left subtree.* The algorithm has no separate test for a node with an empty left subtree and a nonempty right subtree. The two other branches handle it: the left link that they copy is null.
+
+### The exercises
+
+The table lists the 49 exercises of Section 6.2.2, with the exercises on optimum trees. The Solution column names the solutions in X3.
+
+| Exercise | Rating | Markers | Solution |
+|---|---|---|---|
+| 6.2.2-1 | 15 |  | X3, Exercise 6.2.2-1 |
+| 6.2.2-2 | 20 |  | X3, Exercise 6.2.2-2 |
+| 6.2.2-3 | 20 |  | X3, Exercise 6.2.2-3 |
+| 6.2.2-4 | 21 | M | X3, Exercise 6.2.2-4 |
+| 6.2.2-5 | 45 | ▶ M | X3, Exercise 6.2.2-5 |
+| 6.2.2-6 | 46 | M | X3, Exercise 6.2.2-6 |
+| 6.2.2-7 | 25 | M | X3, Exercise 6.2.2-7 |
+| 6.2.2-8 | 38 | M | X3, Exercise 6.2.2-8 |
+| 6.2.2-9 | 41 |  | X3, Exercise 6.2.2-9 |
+| 6.2.2-10 | 22 | ▶ | X3, Exercise 6.2.2-10 |
+| 6.2.2-11 | 20 |  | X3, Exercise 6.2.2-11 |
+| 6.2.2-12 | 22 | M | X3, Exercise 6.2.2-12 |
+| 6.2.2-13 | 25 | ▶ M | X3, Exercise 6.2.2-13 |
+| 6.2.2-14 | 22 | ▶ | X3, Exercise 6.2.2-14 |
+| 6.2.2-15 | 23 |  | X3, Exercise 6.2.2-15 |
+| 6.2.2-16 | 25 | ▶ | X3, Exercise 6.2.2-16 |
+| 6.2.2-17 | 25 |  | X3, Exercise 6.2.2-17 |
+| 6.2.2-18 | 21 | M | X3, Exercise 6.2.2-18 |
+| 6.2.2-19 | 29 | M | X3, Exercise 6.2.2-19 |
+| 6.2.2-20 | 20 | M | X3, Exercise 6.2.2-20 |
+| 6.2.2-21 | 20 | M | X3, Exercise 6.2.2-21 |
+| 6.2.2-22 | 20 | M | X3, Exercise 6.2.2-22 |
+| 6.2.2-23 | 25 | ▶ M | X3, Exercise 6.2.2-23 |
+| 6.2.2-24 | 25 | M | X3, Exercise 6.2.2-24 |
+| 6.2.2-25 | 20 | M | X3, Exercise 6.2.2-25 |
+| 6.2.2-26 | 22 | M | X3, Exercise 6.2.2-26 |
+| 6.2.2-27 | 37 | M | X3, Exercise 6.2.2-27 |
+| 6.2.2-28 | 24 |  | X3, Exercise 6.2.2-28 |
+| 6.2.2-29 | 40 |  | X3, Exercise 6.2.2-29 |
+| 6.2.2-30 | 31 | M | X3, Exercise 6.2.2-30 |
+| 6.2.2-31 | 35 | M | X3, Exercise 6.2.2-31 |
+| 6.2.2-32 | 25 | ▶ M | X3, Exercise 6.2.2-32 |
+| 6.2.2-33 | 41 | M | X3, Exercise 6.2.2-33 |
+| 6.2.2-34 | 21 | HM | X3, Exercise 6.2.2-34 |
+| 6.2.2-35 | 22 | HM | X3, Exercise 6.2.2-35 |
+| 6.2.2-36 | 25 | ▶ HM | X3, Exercise 6.2.2-36 |
+| 6.2.2-37 | 26 | HM | X3, Exercise 6.2.2-37 |
+| 6.2.2-38 | 20 | M | X3, Exercise 6.2.2-38 |
+| 6.2.2-39 | 25 | ▶ M | X3, Exercise 6.2.2-39 |
+| 6.2.2-40 | 26 | M | X3, Exercise 6.2.2-40 |
+| 6.2.2-41 | 21 |  | X3, Exercise 6.2.2-41 |
+| 6.2.2-42 | 22 |  | X3, Exercise 6.2.2-42 |
+| 6.2.2-43 | 20 |  | X3, Exercise 6.2.2-43 |
+| 6.2.2-44 | 25 |  | X3, Exercise 6.2.2-44 |
+| 6.2.2-45 | 30 | ▶ | X3, Exercise 6.2.2-45 |
+| 6.2.2-46 | 30 | M | X3, Exercise 6.2.2-46 |
+| 6.2.2-47 | 20 | M | X3, Exercise 6.2.2-47 |
+| 6.2.2-48 | 47 | M | X3, Exercise 6.2.2-48 |
+| 6.2.2-49 | 42 | HM | X3, Exercise 6.2.2-49 |
+
+### Lean
+
+The deletion and the theorem of Hibbard are not stated in Lean yet.
+
+### Notes and history
+
+The theorem is due to T. N. Hibbard, 1962. Its proof here follows the root of the tree, so it needs no list of the permutations that give a tree. The deletion treats the left and the right sides in different ways, and a long run of insertions and deletions can still change the shape of the trees. Exercise 6.2.2-13 asks if the deletion of the root of a random tree leaves a random tree, and Exercise 6.2.2-16 asks if the deletion commutes.
