@@ -1,0 +1,3 @@
+# Solutions for Section 1.3.1
+
+The exercises of Section 1.3.1 train the exact reading of the MIX machine: the byte and the word, the instruction format, the effect of each operator on the registers and on the two indicators, and the writing of short programs under hard limits of space and time. A good order is 1.3.1-1 to 1.3.1-4 (bytes and fields), then 1.3.1-5, 1.3.1-6, 1.3.1-12, 1.3.1-13 and 1.3.1-15 (reading and writing instructions), then 1.3.1-7 to 1.3.1-11 (exact rules of `DIV` and lists of operators), then 1.3.1-14, 1.3.1-16, 1.3.1-20 and 1.3.1-24 (programs with one idea), then 1.3.1-17 to 1.3.1-19, 1.3.1-21 and 1.3.1-23 (traces and tricks), and last 1.3.1-22, 1.3.1-25 and 1.3.1-26 (space and time optimization, design of an extension and the card loader).
