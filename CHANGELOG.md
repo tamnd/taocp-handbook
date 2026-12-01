@@ -8,6 +8,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - Chapter C2 Section 2.3.4.4, Enumeration of trees
 - C2: Section 2.6, History and bibliography: a survey of the origin of lists, links, stacks, trees, List systems, garbage collection and storage allocation, and of the linking automaton that closes the chapter.
 - P4 Chapter 3: random variables, expectation, variance, and the inequalities of Markov and Chebyshev, with 32 exercises and their solutions.
+- P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - P5 chapter 1, orders of growth and the O-notation, with 29 solutions.
 - Chapter C2 Section 2.3.4.3, The infinity lemma
 - X1: solutions of the new exercises 1.2.3-47, 1.2.4-47 to 49, 1.2.10-23 and 2.3.4.4-31 to 33.
@@ -29,6 +30,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.8 - 2026-12-01
 
 ### Added
+- P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - Chapter C2 Section 2.3.4.2, Oriented trees
 - P8: Chapter 1, Graphs and their first properties: graphs, degrees, walks, connectivity, bipartite graphs and Euler circuits, with 28 exercises and their solutions, every count checked by program.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
@@ -135,6 +137,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.7 - 2026-12-01
 
 ### Added
+- P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 - P3: Chapter 2, The operations and their meaning, with its 27 exercises and their solutions.
 
@@ -206,6 +209,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.4 - 2026-12-01
 
 ### Added
+- P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 - P3: Chapter 2, The operations and their meaning, with its 27 exercises and their solutions.
 
@@ -226,6 +230,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.3 - 2026-12-01
 
 ### Added
+- P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 - P3: Chapter 2, The operations and their meaning, with its 27 exercises and their solutions.
 
@@ -272,6 +277,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.2 - 2026-12-01
 
 ### Added
+- P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 - P3: Chapter 2, The operations and their meaning, with its 27 exercises and their solutions.
 
@@ -291,6 +297,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.1 - 2026-11-30
 
 ### Added
+- P3: Chapter 3, Solving recurrences, with its 29 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 - P3: Chapter 2, The operations and their meaning, with its 27 exercises and their solutions.
 
