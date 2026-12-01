@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- X1: map nodes and recommended marks set in the front matter of the solutions of Volume 1.
 - P4: the outline, the file volume.yaml and the records of the two further spine books.
 - P3: the outline and the folder of the volume, Generating functions and enumeration.
 - C2: Section 2.3.5, Lists and garbage collection: List structures, reference counts, the five marking algorithms, the sweep and the compaction, each run by hand on one memory of twelve nodes.
