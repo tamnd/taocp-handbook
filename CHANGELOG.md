@@ -8,6 +8,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 - X1: solutions of the exercises 1 to 15 of Section 1.2.2.
 - X1: solutions of the exercises 1 to 25 of Section 1.2.5.
+- C1 Section 1.4.2, coroutines: linkage theorem, a worked reader-expander-grouper program with a verified time formula, and the register-saving linkage.
 - X1: solutions of the exercises 18 to 34 of Section 1.2.6.
 - X1: solutions of the exercises 16 to 30 of Section 1.2.4.
 - X1: solutions of the exercises 1 to 15 of Section 1.2.1.
