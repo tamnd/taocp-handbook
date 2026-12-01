@@ -138,7 +138,7 @@ The loop runs six rounds for $n = 6$. The values of `(i, s)` at the head of the 
 
 ### Lean
 
-The definitions of this section are written for this chapter and are not in the project `taocp-lean`. The project has a model of a real machine, the MIX of chapter 3, with a step function and a run function in the same style: the function `TAOCP.MIX.State.run` takes a number of steps and a state, and it is defined by recursion on the number, as `Com.exec` is defined by recursion on the fuel. Section 12.1 reads it. The fuel of `Com.exec` counts the depth of the evaluation. The count of the steps of `State.run` is the time of a program, and chapter 10 uses it.
+The definitions of this section are written for this chapter and are not in the project `taocp-lean`. The project has a model of a real machine, the MIX of chapter 3, with a step function and a run function in the same style: the function `TAOCP.MIX.State.run` takes a number of steps and a state, and it is defined by recursion on the number, as `Com.exec` is defined by recursion on the fuel. Section 12.1 reads it. The fuel of `Com.exec` counts the depth of the evaluation. The count of the steps of `State.run` is the number of instructions run. It is not the time of the program: the time is the field `time` of the state, to which each step adds the time of its instruction.
 
 ### Notes and history
 
