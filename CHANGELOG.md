@@ -6,11 +6,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
-<<<<<<< HEAD
 - C4: the outline of Volume C4 (Arithmetic): 19 sections of Chapter 4 with 235 items, the page plan of 550 pages, and the volume file.
-=======
 - X2: solutions of the exercises 1 to 5 of Section 4.6.
->>>>>>> 41f60fd (X2: solutions of the exercises 1 to 5 of Section 4.6)
 
 ### Fixed
 
