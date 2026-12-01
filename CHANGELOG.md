@@ -6,17 +6,11 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 - X3: solutions of the exercises 1 to 12 of Section 5.1.2.
-<<<<<<< HEAD
 - C5: Section 5.2.1 third part (list insertion, multiple lists, the mean cost by harmonic sums) (Refers to tamnd/taocp#7, S6).
-=======
-<<<<<<< HEAD
->>>>>>> cf0a86e (C6: Section 6.5 retrieval on secondary keys)
 - C5: Section 5.2.1 second part (Shellsort, the theorem on ordered files, the bound for the gaps 2^k-1) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.2.1 first part (straight, binary and two-way insertion) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.2.4 (merging: mean cost of one merge, straight, natural and list merge sort, pass counts, largest number of comparisons) (Refers to tamnd/taocp#7, S6).
-=======
 - C6 Searching: Section 6.5 (inverted lists, compound attributes with the symmetric chain theorem, k-d trees and quadtrees, superimposed coding with exact false drop probabilities, the Bloom filter, Gustafson's mapping, combinatorial hashing, Steiner triple systems, and the table of the 20 exercises).
->>>>>>> fa154c0 (C6: Section 6.5 retrieval on secondary keys)
 - C5: Section 5.2.3 (selection: the bound of Lemma M, the mean cost of straight selection, heap sizes and counts, the build in at most 2N-2nu(N) comparisons, uniformity of the build, tournaments, heapsort, leftist trees) (Refers to tamnd/taocp#7, S6).
 - C6 Searching: Section 6.2.3 (balanced trees: the height bound with the Fibonacci trees, rotations and insertion, deletion, rank fields and joining, weight-balanced and 2-3 trees, and the table of the 33 exercises).
 - C6 Searching: Section 6.4 third part (uniform probing with Theorem U and double hashing, Brent's variation and ordered hashing, external hashing with the carry theorem, the comparison of the methods and the table of the 78 exercises).
