@@ -1,0 +1,3 @@
+# Introduction to random numbers
+
+Section 3.1 of TAOCP opens Chapter 3. It lists what random numbers are used for, says what a "random number" can mean, and explains why a computer makes them with a fixed rule and not with a physical device. It then shows two bad rules: the middle-square method and a long, tangled generator that the author built in 1959 to be as random as possible. The lesson of the section is that a generator needs a theory. This chapter of C3 states the words of the section exactly, proves the facts about loops of a rule $X_{n+1}=f(X_n)$, runs the middle-square method on all four-digit numbers, and runs the tangled generator by hand on a small start. It adds one short algorithm that finds the loop of a sequence with two numbers of memory.
