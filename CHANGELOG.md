@@ -18,6 +18,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 1 to 22 of Section 4.3.1.
 - X2: solutions of the exercises 1 to 16 of Section 4.5.1.
 
+### Fixed
+- X2: audit of the solutions of Section 4.7: the division rule cited as (3) not (2), local tags that clashed with the section's equations, the missing ▶ of exercise 14 and its wrong start condition, hint counts, own examples and exact values in the checks, an exhaustive test for exercise 26, and the order by rating.
+
 ## v0.0.11 - 2026-12-01
 
 ### Added
