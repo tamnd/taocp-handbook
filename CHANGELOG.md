@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- C3: Section 3.3.2 (empirical tests: frequency, serial, gap, poker, coupon collector, permutation, run, maximum, collision, birthday spacings, serial correlation, subsequences; with exact laws and verified tables)
 - X2: solutions of the exercises 24 to 32 of Section 3.3.4, with the section introduction.
 - X2: solutions of the exercises 9 to 27 of Section 3.2.2.
 - C3: Section 3.3.1 (general test procedures: the chi-square and the Kolmogorov-Smirnov tests, with the exact mean and the limit laws, the sorted-data formulas, tables of percentage points computed by program, and a procedure to test a generator).- X2: solutions of the exercises 9 to 27 of Section 3.2.2.
