@@ -1,0 +1,3 @@
+# Choice of multiplier
+
+Section 3.2.1.2 of TAOCP asks which multiplier $a$ and increment $c$ give a long period. The first answer is exact: the period is the full $m$ if and only if $c$ is prime to $m$, $a-1$ is a multiple of every prime factor of $m$, and $a-1$ is a multiple of 4 when $4\mid m$. The proof goes through the power of a prime in $a^n-1$. The second answer is for $c=0$, where the best period is the Carmichael number $\lambda(m)$ and the multipliers that reach it are the primitive elements. This chapter proves each statement with its own lemmas, tests each one against a brute-force count, and ends with the multipliers for $m=10^e$.
