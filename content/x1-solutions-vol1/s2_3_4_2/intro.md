@@ -1,5 +1,5 @@
 # Section 2.3.4.2: solutions
 
-The exercises of Section 2.3.4.2 cover directed graphs, oriented trees, Eulerian trails and the matrix tree theorem. Exercises 1 to 7 and 9 to 13 check the definitions and give small algorithms on parent tables. Exercise 8 is a research problem on automorphism groups. Exercises 14 to 20 deal with Theorem D, balanced graphs and the clock solitaire. Exercises 21 to 28 count trees and Eulerian trails, and use the matrix tree theorem.
+The exercises of Section 2.3.4.2 train the language of directed graphs and oriented trees, the counting of Eulerian trails, and the matrix tree theorem, with a use for the analysis of random flow charts. Exercise 8 is a research problem on the automorphism groups of oriented trees.
 
-Do the short exercises first. Then do Exercise 13, which is used again later, and Exercise 14, which makes Theorem D concrete. The hard exercises 21, 23 and 26 to 28 need the counting method of the text.
+A suggested order, by rating: 12, 2, 3, 5, 9, 1, 4, 15, 24, 6, 14, 20, 7, 10, 13, 16, 22, 25, 11, 18, 27, 19, 17, 23, 28, 21, 26, and last Exercise 8. Exercises 21 and 22 give the tools for 23. Exercises 18 and 19 give the matrix tree theorem used in 20, 21 and 28, so read them before Exercise 20 even though they have a higher rating.
