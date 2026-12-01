@@ -1,0 +1,5 @@
+# Section 4.3.1: solutions
+
+The exercises of Section 4.3.1 train the classical algorithms for multiple-precision arithmetic. Exercises 2 to 12 are about addition, subtraction and comparison, including the variants that scan from the left (5 to 8) and one proof by inductive assertions (4). Exercises 13 to 15 are about multiplication. Exercises 16 to 29 study division: the short division (16), the proofs behind the trial quotient (17 to 21, 23, 27, 28), a worked case (22) and the MIX routines of the normalization steps (25, 26). The remaining exercises are design problems (30 to 33, 37, 39), large projects (1, 34, 35) and further topics (36, 38, 40 to 43).
+
+Start with the exercises of rating 10 to 18: 11 (rating 10), 2 and 29 (15), 12 (16) and 10 (18). Then do the exercises of rating 20: 15, 16, 17, 18, 24, 27 and 37. The division proofs go in the order 17, 18, 19, 20, 21, and Exercise 22 gives an example for them. Proof 4 comes before proof 14, and the MIX exercises 3, 8, 13, 25 and 26 need the loops of the text; 25 uses the loop of 13 and 26 the algorithm of 16.
