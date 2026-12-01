@@ -48,6 +48,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Changed
 
+- X1: Sections 1.2.5 and 1.2.7 audited: checks and remarks corrected, the task of 1.2.7-20 states the convergence it needs, the book's example in 1.2.5-12 replaced, and loose numbers in 1.2.7 fixed.
 - X1: Sections 1.2.2 and 1.2.3 audited: checks, remarks and Lean descriptions corrected, the book's examples replaced, and hints that gave the answer away regraded.
 - X1: Sections 1.1 and 1.2.1 audited: the check of 1.1-2 uses its own example, 1.1-5 paraphrases the procedure, the transitivity of 1.1-9, the remark of 1.2.1-12 and the assertion A6 in 1.2.1-14 are corrected.
 - X1 Section 1.2.8 audited: all 42 solutions checked, wrong cross references and remarks fixed, "we" removed, the other route of the book named in 19, 30 and 42.
