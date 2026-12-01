@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Logical equivalence and the laws of logic
 
@@ -38,7 +38,7 @@ Lean: for `Prop` the relation `Iff`; a law is a theorem `A ↔ B` (Lean core).
 
 Lean: `not_not`, `and_comm`, `or_comm`, `and_assoc`, `or_assoc`, `and_or_left`, `or_and_left`, `not_and_or`, `not_or`, `and_self`, `or_self`, `and_imp` (rule 10); each is in Mathlib or Lean core (Chapter 9 checks the list of names).
 
-*Proof.* Each law has at most three variables. For each one, write the table and compare the two columns. This section proves in full the two laws that are not clear from the table of Section 1.
+*Proof.* Each law has at most three variables. For each one, write the table and compare the two columns. This section proves in full four laws whose tables are less easy to read: the first De Morgan law, the second distributive law, absorption and exportation.
 
 De Morgan, first law. The form $\neg(P \wedge Q)$ has the values F, T, T, T in the rows TT, TF, FT, FF. The form $\neg P \vee \neg Q$ has the values F or F, F or T, T or F, T or T, which are F, T, T, T. The columns agree.
 

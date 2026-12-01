@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Sets and their operations
 
@@ -39,7 +39,7 @@ Lean: `Set.Subset.antisymm` and `Set.ext_iff` (Mathlib).
 
 **Example P1.2.8.** To show $\{x \in \mathbb{Z} : x^2 = 4\} = \{-2, 2\}$, take an $x$ with $x^2 = 4$. Then $(x - 2)(x + 2) = 0$, so $x = 2$ or $x = -2$. This proves the inclusion $\subseteq$. For the other, $(-2)^2 = 4$ and $2^2 = 4$.
 
-**Example P1.2.9.** The theorem is the usual way to prove an equation of sets. For $A = \{n : 6 \mid n\}$ and $B = \{n : 2 \mid n \wedge 3 \mid n\}$ over the integers, $A \subseteq B$ since $6 \mid n$ gives $n = 6k = 2(3k) = 3(2k)$. For $B \subseteq A$ let $n = 2a = 3b$. Then $n = 3n - 2n = 6b - 6a = 6(b - a)$, so $6 \mid n$.
+**Example P1.2.9.** The theorem is the usual way to prove an equation of sets. For $A = \{n : 6 \mid n\}$ and $B = \{n : 2 \mid n \wedge 3 \mid n\}$ over the integers, $A \subseteq B$ since $6 \mid n$ gives $n = 6k = 2(3k) = 3(2k)$. For $B \subseteq A$ let $n = 2a = 3b$. Then $n = 3n - 2n = 3(2a) - 2(3b) = 6(a - b)$, so $6 \mid n$.
 
 **Definition P1.2.10 (operations).** For sets $A$ and $B$ inside a universe $U$:
 
@@ -67,11 +67,11 @@ Lean: `A ∪ B`, `A ∩ B`, `A \ B`, `Aᶜ` and `Set.powerset`, with `Set.mem_un
 
 Lean: `Set.union_comm`, `Set.inter_comm`, `Set.inter_union_distrib_left`, `Set.union_inter_distrib_left`, `Set.compl_union`, `Set.compl_inter` (Mathlib).
 
-*Proof.* The method turns a statement about sets into a statement about an element $x$, and then uses the laws of logic of Chapter 1. Rule 2, first part: $x \in A \cap (B \cup C)$ means $x \in A \wedge (x \in B \vee x \in C)$. The first distributive law of logic gives $(x \in A \wedge x \in B) \vee (x \in A \wedge x \in C)$, which means $x \in (A \cap B) \cup (A \cap C)$. Each step is an equivalence, so the two sets have the same elements. Rule 3, first part: $x \in \overline{A \cup B}$ means $\neg (x \in A \vee x \in B)$, which is $x \notin A \wedge x \notin B$ by the second law of De Morgan, and this means $x \in \overline{A} \cap \overline{B}$. Rule 4: $x \in A \setminus (B \cup C)$ means $x \in A \wedge \neg (x \in B \vee x \in C)$, which is $x \in A \wedge x \notin B \wedge x \notin C$. This is the same as $(x \in A \wedge x \notin B) \wedge (x \in A \wedge x \notin C)$, since $x \in A$ may be said twice. Rule 5: $S \in \mathcal{P}(A) \cap \mathcal{P}(B)$ means $S \subseteq A$ and $S \subseteq B$. This says that every element of $S$ is in $A$ and in $B$, so $S \subseteq A \cap B$. The rest of rule 1 and rule 2 are the same, with the commutative and the second distributive law. $\square$
+*Proof.* The method turns a statement about sets into a statement about an element $x$, and then uses the laws of logic of Chapter 1. Rule 2, first part: $x \in A \cap (B \cup C)$ means $x \in A \wedge (x \in B \vee x \in C)$. The first distributive law of logic gives $(x \in A \wedge x \in B) \vee (x \in A \wedge x \in C)$, which means $x \in (A \cap B) \cup (A \cap C)$. Each step is an equivalence, so the two sets have the same elements. Rule 3, first part: $x \in \overline{A \cup B}$ means $\neg (x \in A \vee x \in B)$, which is $x \notin A \wedge x \notin B$ by the second law of De Morgan, and this means $x \in \overline{A} \cap \overline{B}$. Rule 4: $x \in A \setminus (B \cup C)$ means $x \in A \wedge \neg (x \in B \vee x \in C)$, which is $x \in A \wedge x \notin B \wedge x \notin C$. This is the same as $(x \in A \wedge x \notin B) \wedge (x \in A \wedge x \notin C)$, since $x \in A$ may be said twice. Rule 5: $S \in \mathcal{P}(A) \cap \mathcal{P}(B)$ means $S \subseteq A$ and $S \subseteq B$. This says that every element of $S$ is in $A$ and in $B$, which is $S \subseteq A \cap B$, that is $S \in \mathcal{P}(A \cap B)$. Each step is again an equivalence. Rule 1, the second part of rule 2 and the second part of rule 3 have the same proof, with the commutative laws, the second distributive law and the first De Morgan law of logic. $\square$
 
 **Example P1.2.14.** For $A = \{1, \dots, 6\}$, $B = \{4, 5, 6, 7, 8\}$ and $C = \{2, 4, 6, 8\}$ the set $A \cap (B \cup C)$ is $A \cap \{2, 4, 5, 6, 7, 8\} = \{2, 4, 5, 6\}$. The set $(A \cap B) \cup (A \cap C) = \{4, 5, 6\} \cup \{2, 4, 6\} = \{2, 4, 5, 6\}$. The two agree.
 
-**Example P1.2.15.** For $A$ and $B$ above, $A \setminus (B \cup C) = \{1, 2, 3, 4, 5, 6\} \setminus \{2, 4, 5, 6, 7, 8\} = \{1, 3\}$, and $(A \setminus B) \cap (A \setminus C) = \{1, 2, 3\} \cap \{1, 3, 5\} = \{1, 3\}$.
+**Example P1.2.15.** For $A$, $B$ and $C$ above, $A \setminus (B \cup C) = \{1, 2, 3, 4, 5, 6\} \setminus \{2, 4, 5, 6, 7, 8\} = \{1, 3\}$, and $(A \setminus B) \cap (A \setminus C) = \{1, 2, 3\} \cap \{1, 3, 5\} = \{1, 3\}$.
 
 **Definition P1.2.16 (ordered pair, product).** The *ordered pair* $(a, b)$ has the property $(a, b) = (c, d)$ if and only if $a = c$ and $b = d$. The *product* of two sets is $A \times B = \{(a, b) : a \in A, b \in B\}$. The product of $A$ with itself $n$ times is $A^n$, the set of lists $(a_1, \dots, a_n)$.
 

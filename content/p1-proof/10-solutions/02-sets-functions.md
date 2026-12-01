@@ -4,7 +4,7 @@ sources: [Vel19, LLM18]
 level: guide
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Solutions to Chapter 2: Sets, functions and finite counting
 

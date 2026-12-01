@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Indirect proof
 
@@ -89,11 +89,11 @@ A proof by contradiction must derive a contradiction, and a proof by contraposit
 
 **Example P1.3.40 ($\log_{10} 2$).** The number $\log_{10} 2$ is irrational. If $\log_{10} 2 = p/q$ with positive integers $p$ and $q$, then $10^{p/q} = 2$ and $10^p = 2^q$. The left side is $2^p 5^p$ and has a factor $5$, and the right side has no factor $5$. This is a contradiction. The proof uses the fact that each integer larger than $1$ has a prime factorization with the primes unique, which Chapter 5 proves.
 
-**Example P1.3.41 (a number with many prime factors).** For each $n \ge 2$, the number $n! + 1$ has a prime divisor larger than $n$. A prime divisor $q \le n$ would divide $n!$ and $n! + 1$, and so would divide $1$. For $n = 5$, $n! + 1 = 121 = 11^2$, and $11 > 5$. For $n = 4$, $n! + 1 = 25$ with the divisor $5 > 4$. For $n = 6$, $n! + 1 = 721 = 7 \cdot 103$, and $7 > 6$.
+**Example P1.3.41 (a prime above $n$).** For each $n \ge 2$, the number $n! + 1$ has a prime divisor larger than $n$. A prime divisor $q \le n$ would divide $n!$ and $n! + 1$, and so would divide $1$. For $n = 5$, $n! + 1 = 121 = 11^2$, and $11 > 5$. For $n = 4$, $n! + 1 = 25$ with the divisor $5 > 4$. For $n = 6$, $n! + 1 = 721 = 7 \cdot 103$, and $7 > 6$.
 
 ### Exercises
 
-1. [10] Prove by the contrapositive that if $3n + 2$ is even, then $n$ is even.
+1. [10] Prove by the contrapositive that if $5n + 3$ is odd, then $n$ is even.
 2. [12] Prove by contradiction that there is no largest integer.
 3. [15] Prove that $\sqrt 3$ is irrational. First prove that if $3 \mid p^2$ then $3 \mid p$.
 4. [15] Prove that if $r$ is rational and not zero, and $x$ is irrational, then $rx$ is irrational.

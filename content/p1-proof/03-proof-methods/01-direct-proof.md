@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Direct proof
 
@@ -63,7 +63,7 @@ Lean: `Even.add`, `Even.mul_right`, `Odd.add_odd` and `Odd.mul` (Mathlib).
 2. if $a \mid b$ and $a \mid c$, then $a \mid (bx + cy)$ for all integers $x$ and $y$;
 3. if $a \mid b$ and $b \ne 0$, then $|a| \le |b|$.
 
-Lean: `dvd_trans` (rule 1), `dvd_add` and `Dvd.dvd.mul_right` (rule 2), and `Int.le_of_dvd` for natural-number versions (Mathlib).
+Lean: `dvd_trans` (rule 1), `dvd_add` and `Dvd.dvd.mul_right` (rule 2) (Mathlib), and `Int.le_of_dvd` and `Nat.le_of_dvd` for rule 3 in the case $b > 0$ (Lean core).
 
 *Proof.* Rule 1: let $b = ak$ and $c = b\ell$. Then $c = a(k\ell)$. Rule 2: let $b = ak$ and $c = a\ell$. Then $bx + cy = a(kx + \ell y)$. Rule 3: let $b = ak$. As $b \ne 0$, $k \ne 0$, so $|k| \ge 1$ and $|b| = |a||k| \ge |a|$. $\square$
 
@@ -75,7 +75,7 @@ Lean: `dvd_trans` (rule 1), `dvd_add` and `Dvd.dvd.mul_right` (rule 2), and `Int
 
 **Theorem P1.3.12 (the triangle inequality).** For real numbers $x$ and $y$, $|x + y| \le |x| + |y|$.
 
-Lean: Mathlib has the statement as `abs_add` in older versions and as `abs_add_le` in newer ones.
+Lean: `abs_add_le` (Mathlib).
 
 *Proof.* Recall that $|t| = t$ for $t \ge 0$ and $|t| = -t$ for $t < 0$, and that $-|t| \le t \le |t|$ for all $t$. Add the two inequalities for $x$ and for $y$: $-(|x| + |y|) \le x + y \le |x| + |y|$. For $x + y \ge 0$ the value $|x + y|$ is $x + y$, and the right inequality is the claim. For $x + y < 0$ the value is $-(x + y)$, and the left inequality gives $-(x + y) \le |x| + |y|$. $\square$
 
