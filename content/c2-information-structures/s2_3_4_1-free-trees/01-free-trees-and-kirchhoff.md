@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Free trees and the law of Kirchhoff
 
@@ -68,7 +68,7 @@ Node: 2.3.4.1-lem-leaf · Lean: `SimpleGraph.IsAcyclic`, from Mathlib; the lemma
 
 **Theorem C2.2.3.4.1.4 (five conditions for a free tree, TAOCP Theorem 2.3.4.1A).** For a graph $G$ these conditions are equivalent. (a) $G$ is a free tree. (b) $G$ is connected, and the deletion of any edge gives a graph that is not connected. (c) For two different vertices there is exactly one simple path between them. If $G$ is finite with $n > 0$ vertices, these are also equivalent to: (d) $G$ has no cycle and has $n - 1$ edges. (e) $G$ is connected and has $n - 1$ edges.
 
-Node: Theorem 2.3.4.1A · Lean: `SimpleGraph.isTree_iff_existsUnique_path`, `SimpleGraph.isTree_iff_isAcyclic_and_ncard_edgeSet_add_one_eq_card`, `SimpleGraph.isTree_iff_minimal_connected` and `SimpleGraph.isAcyclic_iff_forall_isBridge`, from Mathlib
+Node: Theorem 2.3.4.1A · Lean: `SimpleGraph.isTree_iff_existsUnique_path`, `SimpleGraph.isTree_iff_isAcyclic_and_ncard_edgeSet_add_one_eq_card`, `SimpleGraph.isTree_iff_connected_and_card`, `SimpleGraph.isTree_iff_minimal_connected` and `SimpleGraph.isAcyclic_iff_forall_isBridge`, from Mathlib
 
 *Explanation.* Each condition tells how to recognize a tree in a different way. Condition (e) is the cheapest to check by count, and (d) is the same by a search for a cycle. Condition (c) is the one that the proofs of trees on a computer use most: to go from one vertex to another there is no choice.
 
@@ -94,7 +94,7 @@ Node: 2.3.4.1-(1) · Lean: not yet stated
 
 *Explanation.* The law holds for each run, since each time the run enters a box it also leaves it. The Start box has no arrow into it, and the Stop box has none out of it. An extra arrow $e_0$ from Stop to Start repairs this. With $e_0$ the law holds in all boxes, and the run is a walk around a closed circuit once, so $E_0 = 1$. This is the condition (7) of the book.
 
-*Example.* The flow chart of this chapter has six boxes: Start $S$, three tests $A$, $B$, $C$, a box $D$ and Stop $T$. Its arrows are $e_1: S \to A$, $e_2: A \to B$, $e_3: A \to C$, $e_4: B \to D$, $e_5: C \to D$, $e_6: D \to A$, $e_7: D \to T$ and $e_8: B \to C$. No two arrows join the same two boxes. The arrow $e_0: T \to S$ closes the circuit.
+*Example.* The flow chart of this chapter has six boxes: Start $S$, the four inner boxes $A$, $B$, $C$, $D$ and Stop $T$. The boxes $A$, $B$ and $D$ have two exits each, and $C$ has one. Its arrows are $e_1: S \to A$, $e_2: A \to B$, $e_3: A \to C$, $e_4: B \to D$, $e_5: C \to D$, $e_6: D \to A$, $e_7: D \to T$ and $e_8: B \to C$. No two arrows join the same two boxes. The arrow $e_0: T \to S$ closes the circuit.
 
 ```text
         e1        e2        e4        e7
@@ -150,13 +150,13 @@ Node: 2.3.4.1-(7) · Lean: not yet stated
 
 *Example.* With $E_0 = 1$ and $(E_5, E_6, E_8) = (0, 1, 0)$ the formulas give $E_1 = 1$, $E_2 = 2$, $E_3 = 0$, $E_4 = 2$, $E_7 = 1$. This is the run $S, A, B, D, A, B, D, T$: the arrow $e_6$ is taken once, and so $A \to B \to D$ is taken twice.
 
-**Theorem C2.2.3.4.1.10 (Kirchhoff's law and the runs, TAOCP Theorem 2.3.4.1K).** If a flow chart has $n$ boxes and $m$ arrows, one can find $m - n + 1$ fundamental cycles and a fundamental path from Start to Stop, such that the edge counts of each run from Start to Stop are one fundamental path plus a unique number of each fundamental cycle. Conversely, a combination of the path and the cycles whose counts $E_j$ are nonnegative integers, and whose arrows with $E_j > 0$ form a connected graph that contains Start, is the count of some run.
+**Theorem C2.2.3.4.1.10 (Kirchhoff's law and the runs, TAOCP Theorem 2.3.4.1K).** Let a flow chart have $n$ boxes, Start and Stop included, and $m$ arrows. A choice of a free tree gives $m - n + 1$ fundamental cycles and one fundamental path from Start to Stop. The edge counts of each run from Start to Stop are the counts of the path taken once plus a unique multiple of each cycle. Conversely, a combination of the path and the cycles whose counts $E_j$ are nonnegative integers, and whose arrows with $E_j > 0$ form a connected graph that contains Start, is the count of some run.
 
 Node: Theorem 2.3.4.1K · Lean: not yet stated
 
 *Explanation.* The first half is the count of the free choices and follows from the previous theorem. The second half says that the law of Kirchhoff, together with nonnegative integer counts and connectedness, tells exactly which count vectors are possible. It is also the reason that the law of Kirchhoff alone is not the whole truth: it allows counts that no run has.
 
-*Example.* In the chart above, take $(E_5, E_6, E_8) = (0, 0, 1)$. Then $E_3 = E_5 - E_8 = -1 < 0$. No run takes $e_8$ without taking $e_3$ first. Now take $(E_5, E_6, E_8) = (2, 1, 1)$, where the formulas give $E_1 = 1$, $E_2 = 1$, $E_3 = 1$, $E_4 = 0$, $E_5 = 2$, $E_6 = 1$, $E_7 = 1$, $E_8 = 1$. All are nonnegative, and the walk $S, A, C, D, A, B, C, D, T$ has these counts: $e_1$ once, $e_3$ once, $e_5$ twice, $e_6$ once, $e_2$ once, $e_8$ once, $e_7$ once, and $e_4$ never. A program that lists all runs of length at most $16$ finds $39$ different count vectors. All of them agree with the formulas. A program that tries all $5^3 = 125$ choices $(E_5, E_6, E_8)$ in $\{-1, \ldots, 3\}^3$ finds that $29$ of them have nonnegative counts, that for each of these a run exists, and that for the other ones none exists.
+*Example.* In the chart above, take $(E_5, E_6, E_8) = (0, 0, 1)$. Then $E_3 = E_5 - E_8 = -1 < 0$. Each entry into $C$ leaves by $e_5$, so each run has $E_5 = E_3 + E_8 \ge E_8$, and no run takes $e_8$ more often than $e_5$. Now take $(E_5, E_6, E_8) = (2, 1, 1)$, where the formulas give $E_1 = 1$, $E_2 = 1$, $E_3 = 1$, $E_4 = 0$, $E_5 = 2$, $E_6 = 1$, $E_7 = 1$, $E_8 = 1$. All are nonnegative, and the walk $S, A, C, D, A, B, C, D, T$ has these counts: $e_1$ once, $e_3$ once, $e_5$ twice, $e_6$ once, $e_2$ once, $e_8$ once, $e_7$ once, and $e_4$ never. A program that lists all runs of at most $16$ arrows finds $39$ different count vectors. All of them agree with the formulas. A program that tries all $5^3 = 125$ choices $(E_5, E_6, E_8)$ in $\{-1, \ldots, 3\}^3$ finds that $29$ of them have nonnegative counts, that for each of these a run exists, and that for the other ones none exists.
 
 The condition of connection matters in a second chart: $S \to A$, $A \to B$, $A \to T$, $B \to C$, $C \to B$, $B \to T$. The counts $E = (1, 0, 1, 1, 1, 0)$ for these six arrows are nonnegative and obey the law at each box, with $e_0$ added. The cycle $B \to C \to B$ is taken once, but no run reaches $B$, so there is no run with these counts. The arrows with a positive count are $e_1, e_3, e_4, e_5$ and they do not form a connected graph that contains Start and the cycle.
 
@@ -166,7 +166,7 @@ The condition of connection matters in a second chart: $S \to A$, $A \to B$, $A 
 
 The section has no numbered algorithm. This block gives the use of Algorithm 2.3.3E that exercise 2.3.4.1-6 asks for.
 
-**Algorithm C2.2.3.4.1.11 (a free tree inside a graph, after TAOCP exercise 2.3.4.1-6).** The input is a graph with vertices $1, \ldots, n$ and an ordered list of edges. The output is a set of edges that forms a free tree on all vertices, or the report that the graph is not connected.
+**Algorithm C2.2.3.4.1.11 (a free tree inside a graph, after TAOCP exercise 2.3.4.1-6).** The input is a graph with vertices $1, \ldots, n$ and an ordered list of edges. The output is a set of $n - 1$ edges that join all the vertices without a cycle, or the report that the graph is not connected.
 
 Node: none · Lean: not yet stated
 
@@ -212,23 +212,23 @@ The table has the 13 exercises of Section 2.3.4.1. The Kind column is the kind t
 | 2.3.4.1-1 | 14 |  | K3 | not yet stated | X1, Exercise 2.3.4.1-1 |
 | 2.3.4.1-2 | 20 | M | K1 | not yet stated | X1, Exercise 2.3.4.1-2 |
 | 2.3.4.1-3 | 15 |  | K3 | not yet stated | X1, Exercise 2.3.4.1-3 |
-| 2.3.4.1-4 | 20 | M | K1 | not yet stated | X1, Exercise 2.3.4.1-4 |
+| 2.3.4.1-4 | 20 | M ▶ | K1 | not yet stated | X1, Exercise 2.3.4.1-4 |
 | 2.3.4.1-5 | 20 |  | K3 | not yet stated | X1, Exercise 2.3.4.1-5 |
-| 2.3.4.1-6 | 27 | M | K5 | not yet stated | X1, Exercise 2.3.4.1-6 |
+| 2.3.4.1-6 | 27 | M ▶ | K5 | not yet stated | X1, Exercise 2.3.4.1-6 |
 | 2.3.4.1-7 | 22 |  | K3 | not yet stated | X1, Exercise 2.3.4.1-7 |
-| 2.3.4.1-8 | 25 | M | K1 | not yet stated | X1, Exercise 2.3.4.1-8 |
+| 2.3.4.1-8 | 25 | M ▶ | K1 | not yet stated | X1, Exercise 2.3.4.1-8 |
 | 2.3.4.1-9 | 22 | M | K1 | not yet stated | X1, Exercise 2.3.4.1-9 |
 | 2.3.4.1-10 | 16 |  | K1 | not yet stated | X1, Exercise 2.3.4.1-10 |
 | 2.3.4.1-11 | 27 | M | K1 | not yet stated | X1, Exercise 2.3.4.1-11 |
-| 2.3.4.1-12 | 29 |  | K5 | not yet stated | X1, Exercise 2.3.4.1-12 |
+| 2.3.4.1-12 | 29 | ▶ | K5 | not yet stated | X1, Exercise 2.3.4.1-12 |
 | 2.3.4.1-13 | 24 | M | K1 | not yet stated | X1, Exercise 2.3.4.1-13 |
 
 Exercises 1 to 4 are on the definitions: the cycles of a small graph, the equivalence of walks and paths, a run that is equivalent to a combination of cycles, and the flow on a tree. Do 2 and 4 first, since the proofs above use them. Exercises 5 and 7 apply the construction to the charts of the book. Exercise 6 is the free tree of the algorithm above, and exercise 12 asks for a fast form of the tree of minimum cost of exercise 11. Exercise 8 builds the chart whose arrows are the boxes, and 9 removes the split of double arrows. Exercises 10 and 13 are on wires and on permutations generated by transpositions, with the count $n - 1$ again.
 
 ### Lean
 
-The repository tamnd/taocp-lean has no declaration for Chapter 2. Mathlib has the free tree. `SimpleGraph.IsTree` is a connected graph without a cycle. The lemma `SimpleGraph.isTree_iff_existsUnique_path` gives (c), `SimpleGraph.isTree_iff_isAcyclic_and_ncard_edgeSet_add_one_eq_card` gives (d), `SimpleGraph.isTree_iff_minimal_connected` is (b) in the form of a minimal connected graph, and `SimpleGraph.isAcyclic_iff_forall_isBridge` says that each edge of an acyclic graph is a bridge. The theorem of Kirchhoff has no Lean statement. A model would take a directed graph on a finite set, a function from the arrows to the integers, and the sum condition at each vertex.
+The repository tamnd/taocp-lean has no declaration for Chapter 2. Mathlib has the free tree. `SimpleGraph.IsTree` is a connected graph without a cycle. The lemma `SimpleGraph.isTree_iff_existsUnique_path` gives (c), `SimpleGraph.isTree_iff_isAcyclic_and_ncard_edgeSet_add_one_eq_card` gives (d), `SimpleGraph.isTree_iff_connected_and_card` gives (e), `SimpleGraph.isTree_iff_minimal_connected` is (b) in the form of a minimal connected graph, and `SimpleGraph.isAcyclic_iff_forall_isBridge` says that a graph is acyclic exactly when each of its edges is a bridge. The theorem of Kirchhoff has no Lean statement. A model would take a directed graph on a finite set, a function from the arrows to the integers, and the sum condition at each vertex.
 
 ### Notes and history
 
-The book cites the second law of Kirchhoff for circuits (Annalen der Physik und Chemie 64, 1845, pages 497 to 514) as the model for the extra condition in Theorem K, and it cites Prim (Bell System Technical Journal 36, 1957) for the method of minimum cost in exercise 11. It also points to the use of these ideas in software that measures programs, by Ball and Larus (ACM Transactions on Programming Languages and Systems 16, 1994). The handbook takes a longest path to find a leaf, and proves Theorem A in the order (a), (c), (b), then (d), (e).
+The book cites the second law of Kirchhoff for circuits (Annalen der Physik und Chemie 64, 1845, pages 497 to 514), the sum of the voltage drops around a fundamental cycle, and notes that this law does not apply to flow charts. The extra condition of Theorem K is the condition of nonnegative integers and connection. The book cites Prim (Bell System Technical Journal 36, 1957) for the method of minimum cost in exercise 11. It also points to the use of these ideas in software that measures programs, by Ball and Larus (ACM Transactions on Programming Languages and Systems 16, 1994). The handbook takes a longest path to find a leaf, and proves Theorem A in the order (a), (c), (b), then (d), (e).
