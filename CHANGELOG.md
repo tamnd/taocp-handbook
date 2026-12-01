@@ -60,6 +60,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P7 Chapter 2 A model machine and its instruction cycle: the state and the step, the small machine S8, time and space, with 32 exercises and their solutions.
 
 ### Changed
+- X1: audit of Section 1.4.3.1 (recommended marks from the book, the undefined label `BEGINC` in Exercises 3 and 6, the time saved in Exercise 1, the cost per cycle in Exercise 7, the GO card of Exercise 4, hand traces and line-by-line tallies in place of invented test runs, intro order).
 - X1: audit of Sections 1.4.1 and 1.4.2 (recommended marks from the book, an own MOVE subroutine in place of the book's listing in Exercise 1.4.1-6, rI2 linkage in Exercise 1.4.1-5, the comparisons of the Check of Exercise 1.4.1-3, the cleared output buffer and the right output of Exercise 1.4.2-7, Exercise 1.4.2-4 as a discussion, hand traces in place of simulator claims, intro orders).
 - X1: audit of Section 2.3.4.1 (a full proof for Exercise 9, exact figures in the Checks, remarks, exkind of Exercise 7, intro order).
 
