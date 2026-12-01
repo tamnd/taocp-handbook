@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Binary search
 
@@ -47,7 +47,7 @@ Node: 6.2.1-lem-tree · Lean: not yet stated
 
 *Explanation.* This lemma connects the program to the tree, so the theorems about trees apply to the program.
 
-*Example.* For the $11$ keys above, $T_{11}$ has the root $6$, and the left subtree is $T_5$, the right one is $T_5$ shifted by $6$. The run for $K=63$ goes to $6$, then $9$ (the root of the right $T_5$ is $3+6=9$), then $7$ (the left child of $9$ in the shifted $T_5$ is $1+6=7$). That is what the run above did.
+*Example.* For the $11$ keys of the worked run of Algorithm C6.6.2.1.6 below, $T_{11}$ has the root $6$, and the left subtree is $T_5$, the right one is $T_5$ shifted by $6$. The run for $K=63$ goes to $6$, then $9$ (the root of the right $T_5$ is $3+6=9$), then $7$ (the left child of $9$ in the shifted $T_5$ is $1+6=7$). That is the path of the run for $K=63$ below.
 
 *Proof.* Induction on the window. A pass with window $l..u$ on a table of $u-l+1=n$ keys probes $i=\lfloor(l+u)/2\rfloor=l-1+\lfloor(n+1)/2\rfloor=l-1+\lceil n/2\rceil$. For $l=1$ and $n=N$ this is $\lceil N/2\rceil$, the root of $T_N$. After a "less" outcome the window is $l..i-1$, a table of $\lceil n/2\rceil-1$ keys with the same $l$. After a "greater" outcome the window is $i+1..u$, a table of $n-\lceil n/2\rceil=\lfloor n/2\rfloor$ keys, with the positions shifted by $i=l-1+\lceil n/2\rceil$. So the later probes are the probes of the same algorithm on the two smaller tables, with the shift. This is the definition of $T_N$ by recursion. $\blacksquare$
 
@@ -168,7 +168,7 @@ For $K=30$: the window $1..11$, $i=6$, $K_6=58>30$, $u\leftarrow5$. The window $
 
 *Correctness.* By the invariant, success returns the right position, and failure means that no key equals $K$.
 
-*Cost.* One probe per pass. The next theorems give the exact numbers.
+*Cost.* One probe per pass. The theorems above give the exact numbers.
 
 **Program C6.6.2.1.7 (binary search in MIX).** The table of keys is at the locations $\mathrm{KEY}+1$ to $\mathrm{KEY}+N$, the argument $K$ is in location K, and TEMP is a scratch word. The program uses the binary instruction SRB. It uses $rI1=l$, $rI2=u$ and $rI3=i$.
 
@@ -203,6 +203,16 @@ LESS   ENT2  -1,3       K < K_i: u <- i - 1
 
 *Check.* Memory assumed: the keys and K as above, all other words zero. The time formula $19C-6S+5$ was checked by simulating the program on every argument for $1\le N\le40$. For $N=11$ the means are $C_{11}=3$ and $C'_{11}=\frac{11}3$, so the mean time of a success is $19\cdot3-1=56u$ and of a failure $19\cdot\frac{11}3+5=\frac{224}{3}u\approx74.7u$.
 
+**Analysis C6.6.2.1.8 (the running time of the program of the book, TAOCP eq. 6.2.1-(5)).** The MIX program of the book for Algorithm 6.2.1B runs in $(18C-10S+12)u$. With all outcomes equally likely its mean time is about $(18\lg N-16)u$ for a success and $(18\lg N+12)u$ for a failure.
+
+Node: 6.2.1-(5) · Lean: not yet stated
+
+*Explanation.* That program computes and stores the midpoint first, and it detects an empty window by comparing $l$ with the stored value, which exceeds $l$ exactly when $u<l$. It tests "greater or equal" with one jump and tests equality only on that branch. The update $l\leftarrow i+1$ sits just before the midpoint code, so the branch for "greater" runs into the next pass without a jump. A pass then costs $9u$ for the midpoint and the window test, $7u$ for loading $i$ and comparing $K$ with $K_i$, and $2u$ for either branch, $18u$ in all, one unit less than the program above.
+
+*Derivation.* Let $C_1$ and $C_2$ be the numbers of outcomes "greater or equal" and "less", so $C=C_1+C_2$. The midpoint and the window test run $C+1-S$ times at $9u$, the comparison $C$ times at $7u$, the "less" branch $C_2$ times at $2u$, the equality test $C_1$ times at $1u$, the update of $l$ $C_1-S$ times at $1u$, and the set-up $3u$ once. The sum is $3+9(C+1-S)+7C+2C_2+C_1+(C_1-S)=18C-10S+12$. With $S=1$ and the mean $C_N\approx\lg N-1$ this is $18C_N+2\approx18\lg N-16$. With $S=0$ and $C'_N\approx\lg N$ it is $18C'_N+12\approx18\lg N+12$. On a MIX without the binary shift the shift becomes a multiplication by one half, which takes $8u$ more on each of the $C+1-S$ passes through the midpoint: the time is then $(26C-18S+20)u$.
+
+*Comparison.* The program above takes $19C-6S+5$. For a success it is $19C_N-1$ against $18C_N+2$, so it is faster only while $C_N<3$, that is for $N\le10$ by the table. For a failure it is $19C'_N+5$ against $18C'_N+12$, faster while $C'_N<7$.
+
 ### The exercises
 
 The table of all $30$ exercises of Section 6.2.1 is at the end of the third file.
@@ -214,3 +224,5 @@ Mathlib has `Nat.log` and `Nat.clog`. The tree $T_N$, the theorem on the least p
 ### Notes and history
 
 The idea of binary search is simple, but the details at the ends of the window are easy to get wrong. The form with the two limits $l$ and $u$ and the test $u<l$ is the one that the invariant above proves. Hibbard's relation of 6.2 is the reason why one closed form gives both means.
+
+Tables sorted for lookup are much older than computers: a Babylonian table of reciprocals from about 200 B.C. is in numerical order, and Giovanni di Genoa's Catholicon (1286) is the first known text that spells out full alphabetic order. Binary search was first described for computers by John Mauchly in 1946, but for tables of size $2^n-1$ only. D. H. Lehmer (1960) seems to have been the first to publish a version that works for every $N$. H. Bottenbruch (1962) gave the variant that tests for equality only at the end, which finds the last of several equal keys (Exercise 6.2.1-23).
