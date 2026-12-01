@@ -1,0 +1,3 @@
+# Exercises of Section 3.4.2
+
+The exercises of this section cover random sampling and shuffling: selection sampling (Algorithm S) and its hypergeometric law, reservoir sampling (Algorithm R), random permutations by exchanging (Algorithm P) and its pitfalls, and the faster methods of Dahl, Floyd, hashing and Vitter's skip distances. They also treat the group structure of riffle shuffles and cuts, the naive shuffle that is far from uniform, and priority sampling with weights. A good order by rating is 1, 2, 3, 4, 6, 7, 5, 9, 10, 14, 17, 11, 15, 16, 8, 13, 19, 12 and 18. Exercise 15 builds on Algorithm P, and exercises 16 and 17 are best read after it. Exercise 12 is useful before 13.
