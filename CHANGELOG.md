@@ -11,6 +11,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 1 to 34 of Section 4.1.
 - C4: the chapter on Section 4.6.3, Evaluation of powers (addition chains, the bounds of Brauer, Erdős and Hansen, the graph of a chain), with tables of l(n) checked by program.
 - X2: solutions of the exercises 1 to 14 of Section 4.3.2.
+- X2: solutions of the exercises 22 to 42 of Section 4.5.2.
+- X2: solutions of the exercises 1 to 21 of Section 4.5.2.
 - X2: solutions of the exercises 1 to 24 of Section 4.5.4.
 - X2: solutions of the exercises 1 to 25 of Section 4.5.3.
 
@@ -34,7 +36,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C4: audit of Section 4.1: false claims on the digit count and on carries in balanced ternary, a garbled invariant and sign rule, duplicate node lines, own examples for eq. (6) and (8), twos' complement, equation references, the rating of exercise 3 and the ▶ of exercise 21.
 - X2: audit of the solutions of Section 4.7: the division rule cited as (3) not (2), local tags that clashed with the section's equations, the missing ▶ of exercise 14 and its wrong start condition, hint counts, own examples and exact values in the checks, an exhaustive test for exercise 26, and the order by rating.
 - X2: solutions of the exercises 23 to 43 of Section 4.3.1.
-- X2: solutions of the exercises 1 to 21 of Section 4.5.2.
 
 ## v0.0.11 - 2026-12-01
 
