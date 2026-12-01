@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The logarithmic law and repeated averages
 
@@ -17,7 +17,7 @@ reviewed_by: []
 
 Write a positive number as $10^e f$ with $1\le f<10$. The number $f$ is the leading part of the number, and its first digit is the leading digit. A program that works on measured data, on factorials or on the results of earlier computations does not meet all leading digits equally often. The digit $d$ leads with the frequency $\log_{10}(1+1/d)$, so the digit $1$ leads in $30.1$ cases in a hundred and the digit $9$ in $4.6$.
 
-The book calls this the logarithmic law and uses it to price floating point arithmetic: the number of left shifts in a normalization, the chance of a fraction overflow and the loss of accuracy in a product all depend on the law. This chapter proves the law from two assumptions, explains why neither assumption is a true probability on the integers, and then proves the central result of the section: the averages of the averages of the indicator of "leading part below $r$" approach $\log_{10}r$. The proof uses an integral recurrence and a generating function. Exercise 4.2.4-1 to Exercise 4.2.4-20 belong to this section.
+The book calls this the logarithmic law and uses it to price floating point arithmetic: the number of left shifts in a normalization, the chance of a fraction overflow and the loss of accuracy in a product all depend on the law. This chapter states the measured facts and adds a table computed from the law for four bases, proves the law from two assumptions, explains why neither assumption gives a true probability on the integers, and then proves the central result of the section: the averages of the averages of the indicator of "leading part below $r$" approach $\log_{10}r$. The proof uses an integral recurrence and a generating function. Exercise 4.2.4-1 to Exercise 4.2.4-20 belong to this section.
 
 ### The ideas
 
@@ -27,11 +27,22 @@ The book calls this the logarithmic law and uses it to price floating point arit
 
 **The integers have no flat limit.** The average of $[\text{leading part}<r]$ over the first $N$ integers rises and falls as $N$ grows from $10^n$ to $10^{n+1}$, so it has no limit. Averaging again smooths the swing. After a few rounds the swing is a few percent, and in the limit it vanishes.
 
-**The tables are data.** The tables of the book list the exponent difference and the shifts for real programs. They are data, not theorems, and this chapter quotes only the facts that the book states in words.
+**The tables are data.** The two tables of the book list the exponent differences and the shifts that were measured in real programs. They are data, not theorems. A model in which the fractions follow the logarithmic law predicts some of the same quantities, and this chapter computes the model instead of copying the measurements.
 
 ### Definitions, results and proofs
 
-**Observed data (TAOCP tables 1 and 2).** The book reports a count of more than $250{,}000$ additions in real programs, run by Sweeney. A zero operand occurred in about $9$ percent of them and a zero result in about $1.4$ percent. Table 1 of the book lists how often the exponents of the two operands differ by $0,1,2,\dots$ for the bases $2,10,16$ and $64$. Table 2 lists the normalization shifts of the sum. The average number of left shifts in a normalization was about $0.9$ for base $2$, about $0.2$ for the bases $10$ and $16$, and about $0.1$ for base $64$. In the same count the leading digit of the fraction was $1$ in more than $30$ percent of the cases. This chapter does not copy the tables: they are measurements of programs of the 1960s.
+**Observed data and a model (TAOCP Tables 4.2.4-1 and 4.2.4-2).** D. W. Sweeney traced every floating addition and subtraction in six large numerical programs, more than $250{,}000$ operations in all, and published the counts in 1965. About one instruction in ten of those programs was an addition or a subtraction. One operand was zero in about $9$ percent of the cases, and the result was zero in about $1.4$ percent. Table 1 of the book gives the observed frequencies of the exponent difference $d=|e_u-e_v|$ for the bases $2$, $10$, $16$ and $64$, and Table 2 the observed frequencies of the normalization shifts. The average number of left shifts was about $0.9$ for base $2$, about $0.2$ for the bases $10$ and $16$, and about $0.1$ for base $64$. This chapter does not reproduce the two tables.
+
+In their place, here is what the logarithmic law of Theorem C4.4.2.4.2 predicts. Take two operands whose fractions $f_u$ and $f_v$ in $[1/b,1)$ are independent and follow the law in base $b$, so that $\log_bf$ is uniform on $[-1,0)$. Let the exponents differ by $d$, and ignore rounding. With equal signs the sum needs a right shift when $f_u+b^{-d}f_v\ge1$. With opposite signs and $d=0$ the difference needs $k$ left shifts when $b^{-k-1}\le|f_u-f_v|<b^{-k}$. A python3 program evaluates these probabilities by numerical integration and checks them by a seeded sampling of $200{,}000$ pairs.
+
+| $b$ | $\log_b2$ | right shift, $d=0$ | $d=1$ | $d=2$ | left shifts $0$ | $1$ | $2$ | $\ge3$ | mean |
+|---|---|---|---|---|---|---|---|---|---|
+| $2$ | $1.0000$ | $1.0000$ | $0.6548$ | $0.2883$ | $0.0000$ | $0.2475$ | $0.3080$ | $0.4444$ | $2.691$ |
+| $10$ | $0.3010$ | $0.2715$ | $0.0175$ | $0.0017$ | $0.7285$ | $0.2385$ | $0.0297$ | $0.0034$ | $0.308$ |
+| $16$ | $0.2500$ | $0.1975$ | $0.0078$ | $0.0005$ | $0.8025$ | $0.1825$ | $0.0140$ | $0.0010$ | $0.213$ |
+| $64$ | $0.1667$ | $0.0933$ | $0.0009$ | $0.0000$ | $0.9067$ | $0.0915$ | $0.0017$ | $0.0000$ | $0.095$ |
+
+The column $\log_b2$ is the chance that the leading digit in base $b$ is $1$. The last five columns are for opposite signs with $d=0$, the case that needs the most left shifts. The model explains why a right shift is rare for the large bases unless $d=0$, and why base $2$ needs many more left shifts than base $64$. The measured averages of left shifts lie below the last column, because they include the cases with equal signs or with $d>0$. Exercise 4.2.4-14 asks for the chance of a right shift as a formula in the frequencies of the exponent differences.
 
 Node: 4.2.4-table-1 · Lean: not yet stated
 
@@ -45,7 +56,7 @@ Node: 4.2.4-(1) · Lean: not yet stated
 
 *Example.* Take $u=0.0472$. Then $\log_{10}u=-1.3261$ to four places, and $(\log_{10}u)\bmod 1=0.6739$. The values $\log_{10}4=0.6021$ and $\log_{10}5=0.6990$ enclose $0.6739$, so the leading digit is not less than $4$ and is less than $5$. It is $4$.
 
-**Theorem C4.4.2.4.2 (the logarithmic law, TAOCP eq. 4.2.4-(1)).** Suppose that $(\log_{10}u)\bmod 1$ is uniform on $[0,1)$. Then $\Pr(\text{leading digit}=d)=\log_{10}(1+1/d)$ for $d=1,\dots,9$, and $\Pr(10^{(\log_{10}u)\bmod 1}<r)=\log_{10}r$ for $1\le r\le10$.
+**Theorem C4.4.2.4.2 (the logarithmic law, TAOCP Section 4.2.4B).** Suppose that $(\log_{10}u)\bmod 1$ is uniform on $[0,1)$. Then $\Pr(\text{leading digit}=d)=\log_{10}(1+1/d)$ for $d=1,\dots,9$, and $\Pr(10^{(\log_{10}u)\bmod 1}<r)=\log_{10}r$ for $1\le r\le10$.
 
 Node: 4.2.4-law-log · Lean: not yet stated
 
@@ -55,11 +66,11 @@ Node: 4.2.4-law-log · Lean: not yet stated
 
 *Example.* The probability that the leading digit is $1$ or $2$ is $\log_{10}3=0.4771$, and the probability that it is at least $5$ is $1-\log_{10}5=0.3010$.
 
-**Example C4.4.2.4.3 (leading digits of powers and factorials, checked by a program).** Count the leading digits of $2^n$ for $1\le n\le1000$. The counts for the digits $1$ to $9$ are $301,176,125,97,79,69,56,52,45$, and the law predicts $301.0,176.1,124.9,96.9,79.2,66.9,58.0,51.2,45.8$. Count the digit $1$ among $n=1,\dots,100$: it leads in $28$ of the numbers $3^n$, in $30$ of the numbers $7^n$ and in $30$ of the numbers $n!$, where the law predicts $30.1$.
+**Example C4.4.2.4.3 (leading digits of powers and other sequences, checked by a program).** Count the leading digits of $2^n$ for $1\le n\le1000$. The counts for the digits $1$ to $9$ are $301,176,125,97,79,69,56,52,45$, and the law predicts $301.0,176.1,124.9,96.9,79.2,66.9,58.0,51.2,45.8$. Count the digit $1$ among $n=1,\dots,100$: it leads in $28$ of the numbers $3^n$, in $30$ of the numbers $7^n$ and in $32$ of the Catalan numbers $\frac1{n+1}\binom{2n}n$, where the law predicts $30.1$. The numbers $n^n$ for $n\le100$ do not fit: the digit $1$ leads $39$ times and the digit $9$ never.
 
 Node: 4.2.4-ex-leading-one · Lean: not yet stated
 
-*Explanation.* The program writes each number in base $10$ with python3 integers, so no rounding enters. The powers of $2$ agree with the law to within about two units in a thousand because $\log_{10}2$ is irrational. For a hundred terms the counts of $3^n$ differ from the prediction by two, which is the size of a random sample of that length. The counts of $n!$ are less regular: in the same hundred numbers the digit $8$ leads ten times where the law predicts $5.1$.
+*Explanation.* The program writes each number in base $10$ with python3 integers, so no rounding enters. The counts for $2^n$ differ from the law by at most $2.1$ in a thousand. The law holds in the limit for $2^n$, $3^n$ and $7^n$ because $\log_{10}2$, $\log_{10}3$ and $\log_{10}7$ are irrational, so the fractional parts of $n\log_{10}c$ are equidistributed. For a hundred terms a difference of two from $30.1$ is small: a random sample of $100$ draws with the chance $0.301$ has a standard deviation of $\sqrt{100\cdot0.301\cdot0.699}=4.6$. The numbers $n^n$ show that a fast-growing sequence need not follow the law over a short range. For them $\log_{10}n^n=n\log_{10}n$, and the step from one term to the next changes only slowly with $n$, so the fractional parts come in runs and do not spread evenly over a hundred terms.
 
 **Theorem C4.4.2.4.4 (invariance under a change of scale, TAOCP eqs. 4.2.4-(2) and (3)).** Let $X=(\log_{10}u)\bmod 1$ for a random positive $u$, and suppose the law of $X$ has a distribution function $G$ with $G(a)=\Pr(X<a)$. If for every $c>0$ the number $cu$ has the same law of $X$ as $u$, then $G(a)=a$ on $[0,1]$. So the leading part $f$ has $\Pr(f<r)=\log_{10}r$.
 
@@ -67,11 +78,11 @@ Node: 4.2.4-(2) · Lean: not yet stated
 
 *Proof.* Multiplying $u$ by $c=10^t$ with $0\le t<1$ replaces $X$ by $(X+t)\bmod 1$. Fix $a$ and $b$ with $a+b\le1$ and take $t=1-a$. Then $(X+t)\bmod 1\in[0,b)$ holds when $X\in[a,a+b)$ and only then, so $\Pr(a\le X<a+b)=\Pr(X'<b)$ with $X'$ distributed as $X$. So $G(a+b)-G(a)=G(b)$. Also $G(0)=0$ and $G(1)=1$ and $G$ does not decrease. A nondecreasing solution of $G(a+b)=G(a)+G(b)$ on $[0,1]$ is linear: by induction $G(k/q)=kG(1/q)$ and $G(1/q)=1/q$, which fixes $G$ at the rationals, and monotony fixes it everywhere. So $G(a)=a$. $\square$
 
-*Explanation.* Values in meters and in feet differ by a factor, and a law that depends on the unit would be an accident of the unit. The theorem shows that only one law passes this test.
+*Explanation.* Values in meters and in feet differ by a factor, and a law that depends on the unit would be an accident of the unit. The theorem shows that only one law passes this test. The book argues with the function $p(r)=\Pr(10f\le r)$ extended by $p(10^nr)=p(r)+n$, derives $p(rd)=p(r)+p(d)$, and then needs continuity. The proof above works with $G$ on intervals instead and needs only that $G$ does not decrease, which every distribution function satisfies.
 
 *Example.* A scale factor of $2$ moves $X$ by $\log_{10}2=0.30103$. Doubling maps the numbers of leading digit $1$, those with $X<0.30103$, onto the numbers with $0.30103\le X<0.60206$, which have leading digit $2$ or $3$. Under $G(a)=a$ both sets have the share $0.30103$, and indeed $\log_{10}4-\log_{10}2=\log_{10}2$.
 
-**The limit of the argument (TAOCP eq. 4.2.4-(4)).** The proof above uses a distribution on the real numbers, and the book points out that the same idea does not give a true probability on the integers: there is no uniform distribution over all integers, and a distribution function that fits the argument for every base at the same time does not exist, which is Exercise 4.2.4-7. The rest of the section replaces the missing probability by a limit of averages.
+**The limit of the argument (TAOCP eqs. 4.2.4-(4) and (5)).** To make the argument a statement of probability, let $F(u)=\Pr(U\le u)$ for a random positive number $U$. Then $\Pr(10f_U\le r)$ is the sum of $F(10^mr)-F(10^m)$ over all integers $m$. The argument by scale asks that this sum be $\log_{10}r$. The same argument in base $b$ asks that the sum of $F(b^mr)-F(b^m)$ be $\log_br$ for $1<r\le b$. No distribution function $F$ meets this demand for every base $b\ge2$ at once, which is Exercise 4.2.4-7. So the law can only be an approximation for real data. The rest of the section avoids the problem by looking at the positive integers, with a limit of averages in place of a probability.
 
 Node: 4.2.4-(4) · Lean: not yet stated
 
@@ -97,7 +108,23 @@ Node: 4.2.4-(8) · Lean: not yet stated
 
 Node: Lemma 4.2.4Q · Lean: not yet stated
 
-*Proof.* For $m=1$ the recurrence gives $S_1(s)=\frac1s\left(\frac{r-1}9+\min(s,r)-1\right)$, which is the limit of Theorem C4.4.2.4.6, and that theorem gives the claim with a bound that does not depend on $s$. For $m>1$ split the average that defines $P_m(10^ns)$ by decades. The decade from $10^j$ to $10^{j+1}$ holds terms $P_{m-1}(k)$ that are close to $S_{m-1}(k/10^j)$ for $j$ large, by the claim for $m-1$. The sum over the decade is then a Riemann sum for $10^j\int_1^{10}S_{m-1}(t)\,dt$, and the last partial decade gives $10^n\int_1^sS_{m-1}(t)\,dt$. The full decades add to $\sum_{j<n}10^j=(10^n-1)/9$. Divide by $10^ns$. The terms with a small $j$ are bounded and are divided by $10^{n-j}$, so they vanish. The bookkeeping of the errors is the argument of Flehinger that the book follows, and this chapter leaves it to the book. $\square$
+*Proof plan.* Split the average into decades. On the decade that starts at $10^j$ the terms follow the curve $S_{m-1}$, and their sum is a Riemann sum. The decades weigh $1,10,100,\ldots$, so the early ones, where the approximation is poor, do not count in the limit. The book follows the same plan, after B. J. Flehinger.
+
+*Proof.* First, $0\le S_m\le1$ for all $m$: this holds for $S_0$, and if $0\le S_{m-1}\le1$ then the recurrence gives $0\le sS_m(s)\le1+(s-1)=s$. Each $S_m$ with $m\ge1$ is continuous on $[1,10]$, because it is $1/s$ times a constant plus an integral of a bounded function.
+
+For $m=1$ the recurrence gives $S_1(s)=\frac1s\left(\frac{r-1}9+\min(s,r)-1\right)$. This is the limit of Theorem C4.4.2.4.6, and the proof of that theorem shows $|P_1(10^ns)-S_1(s)|\le C\,n/10^n$ with a constant $C$ that does not depend on $s$.
+
+Let $m\ge2$ and assume the claim for $m-1$. Put $\eta_j=\sup_{1\le t\le10}|P_{m-1}(10^jt)-S_{m-1}(t)|$, so $\eta_j\to0$. For $j\ge0$ and $1\le q\le10$ let $A_j(q)=10^{-j}\sum P_{m-1}(k)$ over the integers $k$ with $10^j\le k<10^jq$, and let $I(q)=\int_1^qS_{m-1}(t)\,dt$.
+
+*Step 1: each block is close to an integral.* Write $k=10^jt$, so $t$ runs over a grid of step $h=10^{-j}$ in $[1,q)$, with at most $9\cdot10^j+1$ points. Replacing each $P_{m-1}(10^jt)$ by $S_{m-1}(t)$ changes $A_j(q)$ by at most $(9+h)\eta_j$. The sum $h\sum S_{m-1}(t)$ over the grid is a Riemann sum for $I(q)$. Let $\omega(h)$ be the largest change of $S_{m-1}$ over a distance $h$; it tends to $0$ because $S_{m-1}$ is uniformly continuous on $[1,10]$. Each grid cell contributes an error of at most $h\,\omega(h)$, and the last partial cell at most $h$. So $\delta_j=\sup_q|A_j(q)-I(q)|\le10\eta_j+9\,\omega(10^{-j})+10^{-j}$, and $\delta_j\to0$. Also $\delta_j\le D$ for one constant $D$, since $0\le A_j\le10$ and $0\le I\le9$.
+
+*Step 2: add the blocks.* Let $N=\lfloor10^ns\rfloor$. The integers from $1$ to $N$ are the full decades $[10^j,10^{j+1})$ for $j<n$ and the part $[10^n,N]$, which differs from $[10^n,10^ns)$ by at most one integer. So
+$$NP_m(N)=\sum_{j<n}10^jA_j(10)+10^nA_n(s)+\theta,\qquad|\theta|\le1.$$
+Replace each $A_j(10)$ by $I(10)$ and $A_n(s)$ by $I(s)$. Since $\sum_{j<n}10^j=(10^n-1)/9$, the result is $10^n\bigl(I(10)/9+I(s)\bigr)$ with an error of at most $E_n=\sum_{j\le n}10^j\delta_j+I(10)/9+1$. Given $\epsilon>0$ choose $J$ with $\delta_j<\epsilon$ for $j\ge J$. Then $E_n\le D\,10^J/9+\epsilon\,10^{n+1}/9+2$, so $E_n/10^n<2\epsilon$ for all large $n$.
+
+*Step 3: divide.* Here $N=10^ns-\phi$ with $0\le\phi<1$ and $s\ge1$, so $N\ge10^n-1$. Then
+$$\Bigl|P_m(10^ns)-S_m(s)\Bigr|\le\frac{E_n}N+\Bigl|\frac{10^n}N-\frac{10^n}{10^ns}\Bigr|\bigl(I(10)/9+I(s)\bigr),$$
+and both terms are small for large $n$, whatever $s$ is: the first is below $3\epsilon$, and the second is at most $10\cdot\frac{10^n\phi}{N\,10^ns}\le10/N$. This proves the claim for $m$. $\square$
 
 *Explanation.* The lemma says that $P_m(n)$ has no limit but follows the curve $S_m$ along the points $10^ns$. The curve is not flat, so no limit exists, for every $m$. The curves tend to flat as $m$ grows, and Theorem C4.4.2.4.10 below proves that.
 
@@ -127,53 +154,59 @@ Node: 4.2.4-(25) · Lean: not yet stated
 
 Node: Theorem 4.2.4F · Lean: not yet stated
 
-*Proof.* Take $S_m=Q_m+R_m[s>r]$ with the closed forms of Theorem C4.4.2.4.8. The series $\sum_j\frac1{j!}\ln^j(s/r)$ converges to $s/r$ uniformly for $1\le s\le10$, so $R_m\to-1+1=0$ uniformly. For $Q_m$ write $Q_m(s)=1+\frac1s\sum_{j=0}^{m-1}\frac{c_{m-j}}{j!}(\ln s)^j$. By Theorem C4.4.2.4.9 the $c_k$ are bounded and $c_k\to\log_{10}r-1$ as $k\to\infty$. The weights $\ln^js/j!$ add to at most $\exp(\ln10)=10$, and their tails beyond a fixed $j$ are uniformly small. So the sum tends to $(\log_{10}r-1)\sum_{j\ge0}\frac{\ln^js}{j!}=(\log_{10}r-1)s$, uniformly in $s$. Then $Q_m(s)\to1+(\log_{10}r-1)=\log_{10}r$ uniformly. Add the two limits. $\square$
+*Proof.* Take $S_m=Q_m+R_m[s>r]$ with the closed forms of Theorem C4.4.2.4.8. The series $\sum_j\frac1{j!}\ln^j(s/r)$ converges to $s/r$ uniformly for $1\le s\le10$, so $R_m\to-1+1=0$ uniformly. For $Q_m$ write $Q_m(s)=1+\frac1s\sum_{j=0}^{m-1}\frac{c_{m-j}}{j!}(\ln s)^j$. Put $L=\log_{10}r-1$ and $c_k=L+\epsilon_k$. By Theorem C4.4.2.4.9, $\epsilon_k\to0$, so $|\epsilon_k|\le E$ for one constant $E$. The weights $w_j=\ln^js/j!$ are positive and add to at most $e^{\ln10}=10$. The sum in $Q_m$ is $L\sum_{j<m}w_j+\sum_{j<m}\epsilon_{m-j}w_j$. The first part tends to $Ls$ uniformly, since the tail $\sum_{j\ge m}w_j\le\sum_{j\ge m}\ln^j10/j!$ tends to $0$. In the second part fix $J$. The terms with $j\le J$ have $m-j\ge m-J$, so they add to at most $10\max_{k\ge m-J}|\epsilon_k|$, which tends to $0$ as $m$ grows. The terms with $j>J$ add to at most $E\sum_{j>J}\ln^j10/j!$, which is small once $J$ is large. So the sum tends to $Ls$, uniformly in $s$. Then $Q_m(s)\to1+(\log_{10}r-1)=\log_{10}r$ uniformly. Add the two limits. $\square$
 
 *Explanation.* The theorem is the repair of the missing limit. The probability of the leading part $<r$ has no limit for the integers, but the average of the average of the average comes as close as one asks to the logarithm.
 
-*Example.* For $r=2$ the values of $S_m(s)$ at $s=1,1.5,2,3,5,7,10$ are, from the closed forms and checked against a direct computation of $P_m(10^5s)$ (the two differ by at most $0.0009$): for $m=1$, $0.1111,0.4074,0.5556,0.3704,0.2222,0.1587,0.1111$; for $m=3$, $0.3007,0.2800,0.2806,0.3020,0.3201,0.3166,0.3007$; for $m=4$, $0.3076,0.3012,0.2957,0.2942,0.3021,0.3070,0.3076$. Over a fine grid of $s$ the values of $P_3(10^5s)$ lie between $0.278$ and $0.320$, and those of $P_4(10^5s)$ between $0.294$ and $0.308$, around the target $0.30103$.
+*Example.* For $r=2$ the values of $S_m(s)$ at $s=1,1.5,2,3,5,7,10$ are, from the closed forms and checked against a direct computation of $P_m(10^5s)$ (the two differ by at most $0.0009$): for $m=1$, $0.1111,0.4074,0.5556,0.3704,0.2222,0.1587,0.1111$; for $m=3$, $0.3007,0.2800,0.2806,0.3020,0.3201,0.3166,0.3007$; for $m=4$, $0.3076,0.3012,0.2957,0.2942,0.3021,0.3070,0.3076$. Over all integers $n$ from $10^5$ to $10^6$ the values of $P_3(n)$ lie between $0.2783$ and $0.3205$, and those of $P_4(n)$ between $0.2940$ and $0.3085$, around the target $0.30103$.
 
 Node: 4.2.4-ex-pm-table · Lean: not yet stated
 
 ### Algorithms and programs
 
-The section has no algorithm of the book. The program of this chapter is short. It computes $P_m(N)$ for all $N\le N_{\max}$ by one pass for each $m$.
+The section has no algorithm of the book. The checks of this chapter use one short program, added by C4, that computes $P_m(n)$ for all $n\le n_{\max}$ with one pass for each $m$.
 
 ```
-P := array of indicators of "the leading part of k is below r", k = 1 .. Nmax
+P := array with P[k] = 1 if the leading part of k is below r, else 0, for k = 1 .. nmax
 repeat m times:
     t := 0
-    for k := 1 to Nmax: t := t + P[k]; P[k] := t / k
+    for k := 1 to nmax:
+        t := t + P[k]          # P[k] still holds the old average
+        P[k] := t / k          # P[k] now holds the new average
 ```
 
-The cost is $m\,N_{\max}$ additions and divisions. The checks of the examples under Theorem C4.4.2.4.6 and Lemma C4.4.2.4.7 use $N_{\max}=10^6$ and compares $P_m$ at $10^5s$ with the closed forms.
+*Invariant.* During pass number $i$, just after the line for $k$, the variable $t$ is $P_{i-1}(1)+\dots+P_{i-1}(k)$, the entries $P[1],\dots,P[k]$ hold $P_i(1),\dots,P_i(k)$, and the later entries still hold $P_{i-1}$. Each entry is read before it is overwritten, so one array is enough.
+
+*A hand run.* Take $r=2$ and $n_{\max}=12$. The array starts as $1,0,0,0,0,0,0,0,0,1,1,1$. The first pass gives $P_1(1)=1$, $P_1(2)=1/2$, $P_1(3)=1/3$, down to $P_1(9)=1/9$, then $P_1(10)=2/10$, $P_1(11)=3/11$ and $P_1(12)=4/12$. The second pass starts with $t=1$, $1+1/2$, $1+1/2+1/3$, so $P_2(1)=1$, $P_2(2)=3/4$ and $P_2(3)=11/18$, as in the example after Definition C4.4.2.4.5.
+
+*Cost.* The setup reads the leading part of each $k$. Each pass costs $n_{\max}$ additions and $n_{\max}$ divisions, so $m$ passes cost $m\,n_{\max}$ of each, and the memory is one array of $n_{\max}$ numbers. The checks of the examples after Theorem C4.4.2.4.6, Lemma C4.4.2.4.7 and Theorem C4.4.2.4.10 use $n_{\max}=10^6$ in double precision and compare $P_m(10^5s)$ with the closed forms.
 
 ### The exercises
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 4.2.4-1 | 13 |  | K3 | not yet stated | X2, Exercise 4.2.4-1 |
-| 4.2.4-2 | 42 |  | K8 | not yet stated | X2, Exercise 4.2.4-2 |
-| 4.2.4-3 | 15 |  | K3 | not yet stated | X2, Exercise 4.2.4-3 |
-| 4.2.4-4 | 18 | M | K3 | not yet stated | X2, Exercise 4.2.4-4 |
-| 4.2.4-5 | 20 | ▶ M | K3 | not yet stated | X2, Exercise 4.2.4-5 |
-| 4.2.4-6 | 23 |  | K3 | not yet stated | X2, Exercise 4.2.4-6 |
-| 4.2.4-7 | 28 | HM | K1 | not yet stated | X2, Exercise 4.2.4-7 |
-| 4.2.4-8 | 23 | HM | K2 | not yet stated | X2, Exercise 4.2.4-8 |
-| 4.2.4-9 | 25 | HM | K1 | not yet stated | X2, Exercise 4.2.4-9 |
-| 4.2.4-10 | 28 | ▶ HM | K4 | not yet stated | X2, Exercise 4.2.4-10 |
+| 4.2.4-2 | 42 |  | informal | not yet stated | X2, Exercise 4.2.4-2 |
+| 4.2.4-3 | 15 |  | K8 | not yet stated | X2, Exercise 4.2.4-3 |
+| 4.2.4-4 | 18 | M | K1 | not yet stated | X2, Exercise 4.2.4-4 |
+| 4.2.4-5 | 20 | ▶ M | K1 | not yet stated | X2, Exercise 4.2.4-5 |
+| 4.2.4-6 | 23 |  | K7 | not yet stated | X2, Exercise 4.2.4-6 |
+| 4.2.4-7 | 28 | HM | K7 | not yet stated | X2, Exercise 4.2.4-7 |
+| 4.2.4-8 | 23 | HM | K7 | not yet stated | X2, Exercise 4.2.4-8 |
+| 4.2.4-9 | 25 | HM | K7 | not yet stated | X2, Exercise 4.2.4-9 |
+| 4.2.4-10 | 28 | ▶ HM | K7 | not yet stated | X2, Exercise 4.2.4-10 |
 | 4.2.4-11 | 15 | M | K1 | not yet stated | X2, Exercise 4.2.4-11 |
-| 4.2.4-12 | 25 | HM | K1 | not yet stated | X2, Exercise 4.2.4-12 |
-| 4.2.4-13 | 20 | ▶ M | K3 | not yet stated | X2, Exercise 4.2.4-13 |
+| 4.2.4-12 | 25 | HM | K7 | not yet stated | X2, Exercise 4.2.4-12 |
+| 4.2.4-13 | 20 | ▶ M | K8 | not yet stated | X2, Exercise 4.2.4-13 |
 | 4.2.4-14 | 30 | ▶ HM | K7 | not yet stated | X2, Exercise 4.2.4-14 |
-| 4.2.4-15 | 28 | HM | K1 | not yet stated | X2, Exercise 4.2.4-15 |
-| 4.2.4-16 | 28 | HM | K1 | not yet stated | X2, Exercise 4.2.4-16 |
-| 4.2.4-17 | 25 | ▶ HM | K1 | not yet stated | X2, Exercise 4.2.4-17 |
-| 4.2.4-18 | 30 | HM | K1 | not yet stated | X2, Exercise 4.2.4-18 |
-| 4.2.4-19 | 25 | HM | K1 | not yet stated | X2, Exercise 4.2.4-19 |
-| 4.2.4-20 | 40 | HM | K9 | not yet stated | X2, Exercise 4.2.4-20 |
+| 4.2.4-15 | 28 | HM | K7 | not yet stated | X2, Exercise 4.2.4-15 |
+| 4.2.4-16 | 28 | HM | K7 | not yet stated | X2, Exercise 4.2.4-16 |
+| 4.2.4-17 | 25 | ▶ HM | K7 | not yet stated | X2, Exercise 4.2.4-17 |
+| 4.2.4-18 | 30 | ▶ HM | K7 | not yet stated | X2, Exercise 4.2.4-18 |
+| 4.2.4-19 | 25 | HM | K7 | not yet stated | X2, Exercise 4.2.4-19 |
+| 4.2.4-20 | 40 | HM | informal | not yet stated | X2, Exercise 4.2.4-20 |
 
-Rows marked K1 ask for a proof, K2 for a decision, K3 for a value, K4 for an estimate, K7 for an analysis, K8 for a computation by machine and K9 for research. Exercise 4.2.4-1 needs Tables 1 and 2 of the book, and Exercise 4.2.4-2 asks for new measurements.
+Rows marked K1 ask for a proof, K3 for a value, K7 for an analysis and K8 for a computation. Exercises 4.2.4-2 and 4.2.4-20 are open-ended and are marked informal: the first asks for new measurements, and the second for a sharper form of Lemma C4.4.2.4.7. Exercise 4.2.4-1 needs the two tables of the book. Exercises 4.2.4-3 to 4.2.4-6 and 4.2.4-11 are short questions on leading digits, Exercises 4.2.4-13 to 4.2.4-15 extend the model table above, and Exercises 4.2.4-8, 4.2.4-9, 4.2.4-16 and 4.2.4-20 go with the repeated averages.
 
 ### Lean
 
@@ -181,6 +214,6 @@ The project tamnd/taocp-lean has no file for Section 4.2.4: its folder of proble
 
 ### Notes and history
 
-**Literature.** The leading digit was seen by Newcomb in 1881, from the wear of the first pages of tables of logarithms, and again by Benford in 1938, who counted $20{,}229$ numbers from many sources. Hamming gave the argument by scale. The proofs of Lemma C4.4.2.4.7 and Theorem C4.4.2.4.10 are simplified versions of the method of Flehinger, 1966. Raimi wrote surveys in 1976, and Schatte in 1988. For real numbers, the book cites Schatte (1973) for the result that products of independent identically distributed random variables approach the logarithmic law, Barlow and Bareiss (1985), and Berger, Bunimovich and Hill (2004). Exercise 4.2.4-17 gives a notion of probability under which the law holds exactly over the integers, and Exercise 4.2.4-18 shows that any reasonable notion must give it.
+**Literature.** The leading digit law was seen by the astronomer Simon Newcomb in 1881, from the wear of the first pages of tables of logarithms, and again by Frank Benford in 1938, who counted $20{,}229$ numbers from many sources. The measurements of Section A are those of D. W. Sweeney, published in 1965. R. Hamming gave the argument by a change of scale, and R. A. Raimi proposed in 1969 to leave the usual notion of a distribution function. The limits of $P_1$ along the points $10^ns$ go back to J. Franel, 1917. The proofs of Lemma C4.4.2.4.7 and Theorem C4.4.2.4.10 are simplified versions of the method of B. J. Flehinger, 1966. Raimi (1976) and Schatte (1988) wrote surveys of the literature. For real numbers, the book cites Schatte (1973) for the result that products of independent identically distributed random variables approach the logarithmic law, and sums only in the sense of repeated averages, then Barlow and Bareiss (1985), and Berger, Bunimovich and Hill (2004). Exercise 4.2.4-17 gives the harmonic probability of M. Tsuji, under which the law holds exactly over the integers, and Exercise 4.2.4-18 shows that any reasonable notion of probability on the integers that gives the leading digits a value must give the law.
 
 Node: 4.2.4-note-literature · Lean: not yet stated
