@@ -31,6 +31,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C4: Section 4.1 (Positional number systems): radix and complement notations, negative, quater-imaginary and i-1 radices, balanced ternary, mixed radix and the factorial system, with the table of its 34 exercises.
 - C4: Section 4.2.1 (Single-precision calculations): the floating point number, normalization, rounding, addition, multiplication and division, with the proofs of the shift counts and a check of the addition against exact rounding, and the table of its 19 exercises.
 - C4: Section 4.2.2 (Accuracy of floating point arithmetic): the rounded operations and the laws that remain, the relative error, the comparison relations, Theorems A to D on the exact error of a sum with an exhaustive check in five small formats, the exact two-operation sum, unnormalized and interval arithmetic, and the table of its 32 exercises.
+- C4: Section 4.2.3 (Double-precision calculations): the double-length number, the two identities for what the product and the quotient routines drop, one routine each for the sum, the product and the quotient with hand runs, the three MIX subroutines described in words, the pair of the exact sum as a double-length number, and the table of its 9 exercises.
 
 ### Fixed
 
