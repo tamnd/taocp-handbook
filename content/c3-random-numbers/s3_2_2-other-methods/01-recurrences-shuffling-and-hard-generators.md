@@ -367,25 +367,25 @@ The table lists the 37 exercises of Section 3.2.2.
 | 3.2.2-6 | 10 |  | informal | not yet stated | X2, Exercise 3.2.2-6 |
 | 3.2.2-7 | 20 |  | K1 | not yet stated | X2, Exercise 3.2.2-7 |
 | 3.2.2-8 | 39 | M | K1 | not yet stated | X2, Exercise 3.2.2-8 |
-| 3.2.2-9 | 24 | M | - | not yet stated | - |
-| 3.2.2-10 | 29 | M | - | not yet stated | - |
-| 3.2.2-11 | 36 | M | - | not yet stated | - |
-| 3.2.2-12 | 28 | ▶ M | - | not yet stated | - |
-| 3.2.2-13 | 20 | M | - | not yet stated | - |
-| 3.2.2-14 | 24 | M | - | not yet stated | - |
-| 3.2.2-15 | 27 | M | - | not yet stated | - |
-| 3.2.2-16 | 28 | ▶ M | - | not yet stated | - |
-| 3.2.2-17 | 33 | M | - | not yet stated | - |
-| 3.2.2-18 | 22 | M | - | not yet stated | - |
-| 3.2.2-19 | 41 | M | - | not yet stated | - |
-| 3.2.2-20 | 40 | M | - | not yet stated | - |
-| 3.2.2-21 | 35 | M | - | not yet stated | - |
-| 3.2.2-22 | 24 | ▶ M | - | not yet stated | - |
-| 3.2.2-23 | 20 |  | - | not yet stated | - |
-| 3.2.2-24 | 20 | M | - | not yet stated | - |
-| 3.2.2-25 | 26 |  | - | not yet stated | - |
-| 3.2.2-26 | 48 | M | - | not yet stated | - |
-| 3.2.2-27 | 30 | M | - | not yet stated | - |
+| 3.2.2-9 | 24 | M | K1 | not yet stated | X2, Exercise 3.2.2-9 |
+| 3.2.2-10 | 29 | M | K1 | not yet stated | X2, Exercise 3.2.2-10 |
+| 3.2.2-11 | 36 | M | K1 | not yet stated | X2, Exercise 3.2.2-11 |
+| 3.2.2-12 | 28 | ▶ M | K3 | not yet stated | X2, Exercise 3.2.2-12 |
+| 3.2.2-13 | 20 | M | K1 | not yet stated | X2, Exercise 3.2.2-13 |
+| 3.2.2-14 | 24 | M | K1 | not yet stated | X2, Exercise 3.2.2-14 |
+| 3.2.2-15 | 27 | M | K1 | not yet stated | X2, Exercise 3.2.2-15 |
+| 3.2.2-16 | 28 | ▶ M | K1 | not yet stated | X2, Exercise 3.2.2-16 |
+| 3.2.2-17 | 33 | M | K1 | not yet stated | X2, Exercise 3.2.2-17 |
+| 3.2.2-18 | 22 | M | K1 | not yet stated | X2, Exercise 3.2.2-18 |
+| 3.2.2-19 | 41 | M | K8 | not yet stated | X2, Exercise 3.2.2-19 |
+| 3.2.2-20 | 40 | M | K8 | not yet stated | X2, Exercise 3.2.2-20 |
+| 3.2.2-21 | 35 | M | K1 | not yet stated | X2, Exercise 3.2.2-21 |
+| 3.2.2-22 | 24 | ▶ M | K1 | not yet stated | X2, Exercise 3.2.2-22 |
+| 3.2.2-23 | 20 |  | informal | not yet stated | X2, Exercise 3.2.2-23 |
+| 3.2.2-24 | 20 | M | K1 | not yet stated | X2, Exercise 3.2.2-24 |
+| 3.2.2-25 | 26 |  | informal | not yet stated | X2, Exercise 3.2.2-25 |
+| 3.2.2-26 | 48 | M | K9 | not yet stated | X2, Exercise 3.2.2-26 |
+| 3.2.2-27 | 30 | M | K1 | not yet stated | X2, Exercise 3.2.2-27 |
 | 3.2.2-28 | 40 |  | informal | not yet stated | X2, Exercise 3.2.2-28 |
 | 3.2.2-29 | 40 | ▶ | K5 | not yet stated | X2, Exercise 3.2.2-29 |
 | 3.2.2-30 | 37 | M | K1 | not yet stated | X2, Exercise 3.2.2-30 |
@@ -397,7 +397,7 @@ The table lists the 37 exercises of Section 3.2.2.
 | 3.2.2-36 | 25 | M | K1 | not yet stated | X2, Exercise 3.2.2-36 |
 | 3.2.2-37 | 32 | ▶ HM | K1 | not yet stated | X2, Exercise 3.2.2-37 |
 
-The exercises 1 to 8 are the order of the section. Exercises 8 (the quadratic generator), 15 (the period of Algorithm 3.2.2M), 16 and 18 (the bit generator), 30 and 31 (the periods of $(7)$ and $(7')$) and 35 and 37 (the inversive generator) carry the theory that this chapter proves in part. Exercises 3 and 5 compare Algorithms 3.2.2M and 3.2.2B and are the best first test of the two run tables above.
+Do the exercises in the order of the table. Exercises 8 (the quadratic generator), 15 (the period of Algorithm 3.2.2M), 16 and 18 (the bit generator), 30 and 31 (the periods of $(7)$ and $(7')$) and 35 and 37 (the inversive generator) carry the theory that this chapter proves in part. Exercises 3 and 5 compare Algorithms 3.2.2M and 3.2.2B and are the best first test of the two run tables above.
 
 ### Lean
 
