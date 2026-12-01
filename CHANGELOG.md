@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- X3: the outline and the volume file of Solutions to Volume 3.
 - X2: solutions of the exercises 23 to 43 of Section 4.6.3.
 - X2: solutions of the exercises 1 to 32 of Section 4.2.2.
 - X2: solutions of the exercises 57 to 74 of Section 4.6.4.
