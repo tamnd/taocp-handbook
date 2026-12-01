@@ -1,0 +1,3 @@
+# Subroutines
+
+Section 1.4.1 shows how a block of code that many places of a program need is written once and called. It defines the calling sequence, the entrance and the exit, counts the space that a subroutine saves and the time that it costs, shows how to give a subroutine several entrances, several exits and its arguments in the code after the call, and gives the rule that a subroutine cannot call itself with this linkage. It ends with a method for the writing of a long program. This chapter proves each count, tests each linkage on a run of MIX, and traces a subroutine for the largest of $n$ words on a small input.
