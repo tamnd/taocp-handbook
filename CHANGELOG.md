@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 - C4: Section 4.5.2 (The greatest common divisor), with the gcd and lcm laws, Bézout, Dirichlet 6/π² with proof, the cofactor theorem, Euclid in its old and modern forms, the extended algorithm, the binary gcd with two MIX programs and exact costs, Brent's model, the gcd of n numbers, integer linear systems, Lehmer's method, and the table of the 42 exercises.
+- X2: solutions of the exercises 1 to 28 of Section 4.7.
 - X2: solutions of the exercises 1 to 19 of Section 4.4.
 - X2: solutions of the exercises 1 to 22 of Section 4.3.1.
 
