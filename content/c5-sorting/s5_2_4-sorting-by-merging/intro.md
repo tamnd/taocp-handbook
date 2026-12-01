@@ -1,0 +1,3 @@
+# Sorting by merging
+
+Merging joins two ordered files into one. Section 5.2.4 builds sorts from it: the straight merge sort with doubling run lengths, the natural merge sort on the runs of the input, and the list merge sort that changes links and moves no record. This chapter has one part. It proves the exact mean cost of one merge, bounds the cost of the straight merge sort pass by pass, and states the largest number of comparisons from the binary form of $N$. It also proves that the natural sort needs at most $\lceil\lg r\rceil$ passes for $r$ runs. Each algorithm has a hand run on its own input, and the tables are computed by running the algorithms on all permutations of up to nine keys.
