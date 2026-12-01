@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The notation of permutations
 
@@ -117,4 +117,4 @@ The project tamnd/taocp-lean has no Volume 3 file yet. Mathlib has the permutati
 
 ### Notes and history
 
-The one-line and two-line forms and the cycle notation are classical. The term "inversion" and its use in Section 5.1.1 comes from Cramer (1750), as Section 5.1.1 says.
+The one-line and two-line forms and the cycle notation are classical. The concept of an inversion, used in Section 5.1.1, goes back to Cramer (1750), in his rule for determinants.
