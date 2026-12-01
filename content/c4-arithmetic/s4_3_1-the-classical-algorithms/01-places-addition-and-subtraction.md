@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Places, addition and subtraction
 
@@ -74,7 +74,7 @@ $$W_j+k\,b^j=U_j+V_j,\qquad k\in\{0,1\}.$$
 
 For $j=0$ both sides are $0$. Assume it for $j$. In the pass, $s=u_j+v_j+k\le(b-1)+(b-1)+1=2b-1$. So $w_j=s\bmod b$ and the new carry $k'=\lfloor s/b\rfloor$ lies in $\{0,1\}$, and $s=w_j+k'b$. Then $W_{j+1}+k'b^{j+1}=W_j+w_jb^j+k'b^{j+1}=W_j+sb^j=W_j+(u_j+v_j+k)b^j=U_{j+1}+V_{j+1}$, using the invariant for $W_j+kb^j$. At the end $j=n$, and $w_n=k$ gives $W_n+w_nb^n=U_n+V_n=u+v$. The loop runs $n$ times, so it stops.
 
-*Cost.* The loop makes $n$ passes, each with two additions, one division by $b$ (a comparison with $b$, since $s<2b$) and one store. Let $K$ be the number of passes with carry out $1$, including the last pass. Then the time depends on $K$ only through the carry bookkeeping. The last file of this chapter analyses $K$ as a random variable: its mean is $\tfrac12\bigl(n-(1-b^{-n})/(b-1)\bigr)$ for random digits.
+*Cost.* The loop makes $n$ passes, each with two additions, one division by $b$ (a comparison with $b$, since $s<2b$) and one store, so the time is linear in $n$. Let $K$ be the number of passes with carry out $1$, the last pass included. A program that sets the carry with an extra instruction pays once more for each of these $K$ passes. The last file of this chapter analyses $K$ as a random variable: its mean is $\tfrac12\bigl(n-(1-b^{-n})/(b-1)\bigr)$ for random digits.
 
 **Program C4.4.3.1.3 (addition of nonnegative integers, TAOCP Program 4.3.1A).** The program below is the handbook's own MIX version.
 
@@ -161,9 +161,9 @@ LOOP   ADD   U+N,1      A <- c + u[j]
 
 *Invariant at LOOP.* A holds $c=1+k$ with $k\in\{-1,0\}$ the borrow of the algorithm. The value $t=c+u_j-v_j+(b-1)$ equals $u_j-v_j+k+b$, which lies in $[0,2b-1]$. If $t\ge b$ then $s=u_j-v_j+k\ge0$ and there is no borrow, and the register A holds $t-b=s$ after the wrap. If $t<b$ then $s<0$ and $A=t=s+b$. In both cases A is $s\bmod b$. The toggle can be set by the first `ADD`, which wraps to $0$ exactly when $c+u_j=b$, or by the last `ADD`. It is not set by both: after a wrap in the first `ADD` the register A holds $0$, the `SUB` gives $-v_j\ge-(b-1)$ and the last `ADD` gives $b-1-v_j\le b-1$, with no second wrap. The toggle stays on until the `JOV` reads it, and in the wrapped case $t\ge b$ also holds, so the test reads the right answer.
 
-*Running time.* The loop body takes $2+2+2+2+1+1+1+1=12$ cycles, plus 1 cycle for each borrow (the `ENTA 0`). With $B$ borrows and the set-up of 3 cycles the time is $T=12n+B+3$.
+*Running time.* The loop body takes $2+2+2+2+1+1+1+1=12$ cycles, plus 1 cycle for each borrow (the `ENTA 0`). With $K$ borrows and the set-up of 3 cycles the time is $T=12n+K+3$.
 
-*Check.* Byte size 100, $b=10^{10}$, WM1 holds $9999999999$, other memory zero. Take $u=(0,5,9)$ and $v=(1,9999999999,2)$ as $(u_0,u_1,u_2)$. The output is $w=(9999999999,5,6)$ with $B=2$, A holds $c=1$ at the end (no final borrow) and the simulator reports $T=41=36+2+3$. A run on 500 random pairs with $u\ge v$ gave $u-v$ and $T=12n+B+3$ each time.
+*Check.* Byte size 100, $b=10^{10}$, WM1 holds $9999999999$, other memory zero. Take $u=(0,5,9)$ and $v=(1,9999999999,2)$ as $(u_0,u_1,u_2)$. The output is $w=(9999999999,5,6)$ with $K=2$ borrows, A holds $c=1$ at the end (no final borrow) and the simulator reports $T=41=36+2+3$. A run on 500 random pairs with $u\ge v$ gave $u-v$ and $T=12n+K+3$ each time.
 
 ### The exercises
 

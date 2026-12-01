@@ -1,7 +1,7 @@
 ---
 title: Carries, signed numbers and mixed radix
 follows: "4.3.1"
-nodes: [4.3.1-note-signed, 4.3.1-ex-mixed-radix]
+nodes: [4.3.1-(6), 4.3.1-(5), 4.3.1-note-signed, 4.3.1-ex-mixed-radix]
 sources: [Knu97]
 reads_with: []
 requires: [P2, P4, C4.4.1]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Carries, signed numbers and mixed radix
 
@@ -27,24 +27,28 @@ The loop of the addition algorithm has a data-dependent part: the instruction th
 
 ### Definitions, results and proofs
 
-**Theorem C4.4.3.1.15 (the mean number of carries, TAOCP Section 4.3.1).** Let $u$ and $v$ be independent uniform $n$-place integers and let $K$ be the number of places $j\in\{0,\ldots,n-1\}$ with a carry out in the addition algorithm. Then
+**Theorem C4.4.3.1.18 (the mean number of carries, TAOCP eq. 4.3.1-(6)).** Let $u$ and $v$ be independent uniform $n$-place integers and let $K$ be the number of places $j\in\{0,\ldots,n-1\}$ with a carry out in the addition algorithm. Then
 $$\mathbb E\,K=\frac12\Bigl(n-\frac{1-b^{-n}}{b-1}\Bigr).$$
 
-Node: 4.3.1-thm-carries-mean · Lean: not yet stated
+Node: 4.3.1-(6) · Lean: not yet stated
 
 *Proof.* Let $e_j$ be the probability of a carry into the place $j$, so $e_0=0$. By the two numbers of pairs, $e_{j+1}=e_jp_1+(1-e_j)p_0=p_0+e_j(p_1-p_0)=\frac{b-1}{2b}+\frac{e_j}{b}$. The solution is $e_j=\frac12(1-b^{-j})$: it holds for $j=0$, and if it holds for $j$ then $e_{j+1}=\frac{b-1+1-b^{-j}}{2b}=\frac12(1-b^{-j-1})$. The number $K$ is the sum of the carries into the places $1,\ldots,n$, so $\mathbb EK=\sum_{j=1}^ne_j=\frac12\bigl(n-\sum_{j=1}^nb^{-j}\bigr)$, and $\sum_{j=1}^nb^{-j}=(1-b^{-n})/(b-1)$. $\square$
 
-*Example.* For $b=10$ and $n=3$ the mean is $\frac12(3-0.999/9)=1.4445$. Exact fractions agree, with $e_1=0.45$, $e_2=0.495$, $e_3=0.4995$ and sum $1.4445$. For a ten-place number in radix $10^{10}$ the mean is $5-\frac12\cdot\frac{1-10^{-100}}{10^{10}-1}$, which is $5$ up to $5\cdot10^{-11}$, so the extra `ENTA 1` of the MIX program runs for half of the places on average, and $\mathbb ET=10n+5+\mathbb EK\approx110+5=115$ cycles for $n=10$.
+The book reaches the same mean through the generating function of eq. 4.3.1-(5) and partial fractions. The proof here uses the chance of a carry at each place instead.
 
-**Proposition C4.4.3.1.16 (the distribution of the carries).** Let $P_n(t)=\sum_kP(K=k)t^k$. With the row vector $(1,0)$ for the start in the state $0$ and the matrix $M(t)=\begin{pmatrix}1-p_0&p_0t\\1-p_1&p_1t\end{pmatrix},\quad p_0=\frac{b-1}{2b},\ p_1=\frac{b+1}{2b}$, then $P_n(t)=(1,0)\,M(t)^n\,(1,1)^{\mathsf T}$. In particular $P(K=0)=\bigl(\frac{b+1}{2b}\bigr)^n$.
+*Example.* For $b=10$ and $n=3$ the mean is $\frac12(3-0.999/9)=1.4445$. Exact fractions agree, with $e_1=0.45$, $e_2=0.495$, $e_3=0.4995$ and sum $1.4445$. For a ten-place number in radix $10^{10}$ the mean is $5-\frac12\cdot\frac{1-10^{-100}}{10^{10}-1}$, which is $5$ up to $5\cdot10^{-11}$, so the extra `ENTA 1` of the MIX program runs for half of the places on average, and $\mathbb ET=10n+5+\mathbb EK\approx100+5+5=110$ cycles for $n=10$.
 
-Node: 4.3.1-prop-carries-law · Lean: not yet stated
+**Proposition C4.4.3.1.19 (the distribution of the carries, TAOCP eq. 4.3.1-(5)).** Let $P_n(t)=\sum_kP(K=k)t^k$. With the row vector $(1,0)$ for the start in the state $0$ and the matrix $M(t)=\begin{pmatrix}1-p_0&p_0t\\1-p_1&p_1t\end{pmatrix},\quad p_0=\frac{b-1}{2b},\ p_1=\frac{b+1}{2b}$, then $P_n(t)=(1,0)\,M(t)^n\,(1,1)^{\mathsf T}$. In particular $P(K=0)=\bigl(\frac{b+1}{2b}\bigr)^n$.
+
+Node: 4.3.1-(5) · Lean: not yet stated
 
 *Proof.* The entry $(s,s')$ of $M(t)$ is the chance of passing from the carry $s$ to the carry $s'$, times $t$ when $s'=1$. The product of $n$ entries along a path of carries is the chance of the path times $t^{\text{(number of 1s)}}$. Summing over all end states gives $P_n(t)$. For $K=0$ every carry is $0$, and the chance of each step is $1-p_0=(b+1)/(2b)$. $\square$
 
+The book gives the same law through a generating function in two variables, eq. 4.3.1-(5), where one variable marks the carries and the other the number of places. The matrix form is the handbook's.
+
 *Example.* For $b=3$ and $n=3$ the chance of no carry is $(4/6)^3=8/27=216/729$. Of the $3^6=729$ pairs of three-place base-3 numbers, the counts with $K=0,1,2,3$ carries are $216,216,189,108$ (which add up to $729$) by the matrix, and the same by direct enumeration of all pairs. For $b=10$ and $n=2$, the counts out of $10^4$ pairs are $3025,4500,2475$ for $K=0,1,2$, again from both the matrix and the enumeration.
 
-*Variance.* The second moment from $P_n(t)$ with exact fractions gives, for $b=10$, $\operatorname{Var}K_n-\frac{11}{36}n$ equal to $-0.0648148148\ldots=-7/108$ to ten digits for $n=10,20,40$. The slope $\frac{11}{36}=\frac{b+1}{4(b-1)}$ is the variance per place of a stationary chain with carry chance $\frac12$ and correlation $1/b$ between neighbours. So for random data the number of carries is tightly grouped around $n/2$, and a typical run of the program is within about $\sqrt n$ of the mean.
+*Variance.* The second moment from $P_n(t)$ with exact fractions gives, for $b=10$, $\operatorname{Var}K_n-\frac{11}{36}n$ equal to $-0.0648148148\ldots=-7/108$ to ten digits for $n=10,20,40$. These values agree with the exact variance of eq. 4.3.1-(7), whose linear part is $\frac n4\bigl(1+\frac2{b-1}\bigr)$ and whose constant part is $-\frac{2b+1}{4(b-1)^2}$, that is $-\frac{21}{324}=-\frac7{108}$ for $b=10$. The slope $\frac{11}{36}=\frac{b+1}{4(b-1)}$ is the variance per place of a stationary chain with carry chance $\frac12$ and correlation $1/b$ between neighbours. So for random data the number of carries is tightly grouped around $n/2$, and a typical run of the program is within about $\sqrt n$ of the mean.
 
 ### Algorithms and programs
 

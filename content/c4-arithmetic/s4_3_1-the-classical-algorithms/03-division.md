@@ -1,7 +1,7 @@
 ---
 title: Division
 follows: "4.3.1"
-nodes: [4.3.1-def-qhat, Theorem 4.3.1A, Theorem 4.3.1B, Algorithm 4.3.1D, Program 4.3.1D]
+nodes: [4.3.1-(2), Theorem 4.3.1A, Theorem 4.3.1B, 4.3.1-lem-scaling, 4.3.1-lem-second-place, Algorithm 4.3.1D, Program 4.3.1D]
 sources: [Knu97]
 reads_with: []
 requires: [P2, C4.4.1]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Division
 
@@ -31,47 +31,51 @@ It never undershoots (Theorem 4.3.1A). It can overshoot by a lot when $v_{n-1}$ 
 
 ### Definitions, results and proofs
 
-**Definition C4.4.3.1.8 (the estimate of a quotient place, TAOCP Section 4.3.1).** With $U$ and $V$ as above and $U<bV$, put $q=\lfloor U/V\rfloor$ and $\hat q=\min(\lfloor(u_nb+u_{n-1})/v_{n-1}\rfloor,\,b-1)$.
+**Definition C4.4.3.1.11 (the estimate of a quotient place, TAOCP eq. 4.3.1-(2)).** With $U$ and $V$ as above and $U<bV$, put $q=\lfloor U/V\rfloor$ and $\hat q=\min(\lfloor(u_nb+u_{n-1})/v_{n-1}\rfloor,\,b-1)$.
 
-Node: 4.3.1-def-qhat · Lean: not yet stated
+Node: 4.3.1-(2) · Lean: not yet stated
 
 *Explanation.* The condition $U<bV$ gives $q\le b-1$. The numerator $x=u_nb+u_{n-1}$ is the number formed by the two leading places of $U$, and it equals $\lfloor U/b^{n-1}\rfloor$. The estimate is the quotient of $x$ by the leading place $w=v_{n-1}$ of $V$, cut at $b-1$.
 
 *Example.* Take $b=10$ and $n=3$. For $V=665$ and $U=5000$ the places of $U$ are $u_3u_2u_1u_0=5,0,0,0$, so $x=50$, $w=6$, $\hat q=\min(8,9)=8$, and $q=\lfloor5000/665\rfloor=7$. For $V=199$ and $U=900$ the places are $0,9,0,0$, so $x=9$, $w=1$, $\hat q=9$, and $q=\lfloor900/199\rfloor=4$. The second guess is too large by $5$, because $w=1$ is small.
 
-**Theorem C4.4.3.1.9 (the estimate never undershoots, TAOCP Theorem 4.3.1A).** In the setting of the definition, $\hat q\ge q$.
+**Theorem C4.4.3.1.12 (the estimate never undershoots, TAOCP Theorem 4.3.1A).** In the setting of the definition, $\hat q\ge q$.
 
 Node: Theorem 4.3.1A · Lean: not yet stated
 
 *Proof.* If $\hat q=b-1$, then $q\le b-1=\hat q$. Otherwise $\hat q=\lfloor x/w\rfloor$. Suppose $q\ge\hat q+1$. Then $U\ge(\hat q+1)V\ge(\hat q+1)\,w\,b^{n-1}$. Also $U<(x+1)b^{n-1}$, since $x=\lfloor U/b^{n-1}\rfloor$. Together, $(\hat q+1)w<x+1$, so $(\hat q+1)w\le x$ and $\hat q+1\le x/w$. Since $\hat q+1$ is an integer, $\hat q+1\le\lfloor x/w\rfloor=\hat q$, a contradiction. $\square$
 
-**Theorem C4.4.3.1.10 (the estimate after scaling, TAOCP Theorem 4.3.1B).** If in addition $v_{n-1}\ge\lfloor b/2\rfloor$, then $\hat q-2\le q\le\hat q$.
+This proof argues by contradiction. The book bounds $u-\hat qv$ from above directly, with the same two facts.
+
+**Theorem C4.4.3.1.13 (the estimate after scaling, TAOCP Theorem 4.3.1B).** If in addition $v_{n-1}\ge\lfloor b/2\rfloor$, then $\hat q-2\le q\le\hat q$.
 
 Node: Theorem 4.3.1B · Lean: not yet stated
 
-*Proof.* The upper bound is Theorem 4.3.1A. For the lower bound let $k=\lfloor x/(w+1)\rfloor$. Since $V<(w+1)b^{n-1}$ and $U\ge x\,b^{n-1}$, so $U/V>x/(w+1)\ge k$, so $q\ge k$. Suppose $\hat q\ge k+3$. Because $\hat q\le\lfloor x/w\rfloor$, so $x\ge\hat qw\ge(k+3)w$. Because $k=\lfloor x/(w+1)\rfloor$, so $x\le(k+1)(w+1)-1$. Together, $(k+3)w\le(k+1)(w+1)-1=kw+k+w$, so $2w\le k$. But $k\le\hat q-3\le b-4$. So $2w\le b-4$, and $w\le b/2-2<\lfloor b/2\rfloor$, which contradicts the assumption. Hence $\hat q\le k+2\le q+2$. $\square$
+*Proof.* The upper bound is Theorem 4.3.1A. For the lower bound let $k=\lfloor x/(w+1)\rfloor$. From $V<(w+1)b^{n-1}$ and $U\ge x\,b^{n-1}$ it follows that $U/V>x/(w+1)\ge k$, so $q\ge k$. Suppose $\hat q\ge k+3$. From $\hat q\le\lfloor x/w\rfloor$ it follows that $x\ge\hat qw\ge(k+3)w$. From $k=\lfloor x/(w+1)\rfloor$ it follows that $x\le(k+1)(w+1)-1$. Together, $(k+3)w\le(k+1)(w+1)-1=kw+k+w$, so $2w\le k$. But $k\le\hat q-3\le b-4$. So $2w\le b-4$, and $w\le b/2-2<\lfloor b/2\rfloor$, which contradicts the assumption. Hence $\hat q\le k+2\le q+2$. $\square$
 
-*Example.* In the second example above the leading place $w=1$ is below $\lfloor b/2\rfloor=5$, and the error $\hat q-q=5$ exceeds $2$. After the scaling of the next section, $d=\lfloor10/2\rfloor=5$, the same pair becomes $V'=995$, $U'=4500$, with $x=45$, $w=9$, $\hat q=\min(5,9)=5$, and $q=\lfloor4500/995\rfloor=4$. The error is $1$, within the bound of the theorem.
+This proof compares $\hat q$ with the lower estimate $\lfloor x/(w+1)\rfloor$. The book bounds $\hat q-q$ through the ratio $u/(v-b^{n-1})$ instead.
 
-**Lemma C4.4.3.1.11 (the scaling, TAOCP Section 4.3.1).** Let $V$ have $n$ places with $w=v_{n-1}\ge1$ and let $d=\lfloor b/(w+1)\rfloor$. Then $dV$ has $n$ places, and its leading place is at least $\lfloor b/2\rfloor$.
+*Example.* In the second example above the leading place $w=1$ is below $\lfloor b/2\rfloor=5$, and the error $\hat q-q=5$ exceeds $2$. After the scaling of the next lemma, $d=\lfloor10/2\rfloor=5$, the same pair becomes $V'=995$, $U'=4500$, with $x=45$, $w=9$, $\hat q=\min(5,9)=5$, and $q=\lfloor4500/995\rfloor=4$. The error is $1$, within the bound of the theorem.
+
+**Lemma C4.4.3.1.14 (the scaling, TAOCP exercise 4.3.1-23).** Let $V$ have $n$ places with $w=v_{n-1}\ge1$ and let $d=\lfloor b/(w+1)\rfloor$. Then $dV$ has $n$ places, and its leading place is at least $\lfloor b/2\rfloor$.
 
 Node: 4.3.1-lem-scaling · Lean: not yet stated
 
-*Proof.* We have $d(w+1)\le b$, so $dV<d(w+1)b^{n-1}\le b^n$. The leading place of $dV$ is at least $dw$, since $V\ge wb^{n-1}$. Put $h=\lfloor b/2\rfloor$. If $w\ge h$, then $dw\ge w\ge h$, because $d\ge1$. If $w\le h-1$, suppose $dw\le h-1$. Then $d\le(h-1)/w$. Also $d+1>b/(w+1)$ by the floor, and $b\ge2h$. So $(h-1+w)(w+1)>wb\ge2hw$. Expanding, $w^2-hw+h-1>0$, which is $(w-1)(w-h+1)>0$. For $1\le w\le h-1$ the first factor is $\ge0$ and the second is $\le0$, so the product is not positive. This is a contradiction, so $dw\ge h$. $\square$
+*Proof.* The book states the lemma and leaves its proof to Exercise 4.3.1-23; the proof here is the handbook's own. From $d(w+1)\le b$ it follows that $dV<d(w+1)b^{n-1}\le b^n$. The leading place of $dV$ is at least $dw$, since $V\ge wb^{n-1}$. Put $h=\lfloor b/2\rfloor$. If $w\ge h$, then $dw\ge w\ge h$, because $d\ge1$. If $w\le h-1$, suppose $dw\le h-1$. Then $d\le(h-1)/w$. Also $d+1>b/(w+1)$ by the floor, and $b\ge2h$. So $(h-1+w)(w+1)>wb\ge2hw$. Expanding, $w^2-hw+h-1>0$, which is $(w-1)(w-h+1)>0$. For $1\le w\le h-1$ the first factor is $\ge0$ and the second is $\le0$, so the product is not positive. This is a contradiction, so $dw\ge h$. $\square$
 
 *Example.* For $b=10$ and $V=101$, $w=1$ and $d=5$, and $dV=505$ with leading place $5=\lfloor10/2\rfloor$. For $V=133$, $d=\lfloor10/2\rfloor=5$ and $dV=665$.
 
-**Lemma C4.4.3.1.12 (the test with the second place, TAOCP Section 4.3.1).** Let $V$ satisfy $w\ge\lfloor b/2\rfloor$, let $U<bV$, let $x=u_nb+u_{n-1}$, and let $\hat r=x-\hat qw$ for a trial value $\hat q\le b-1$. (a) If $\hat q\,v_{n-2}>b\hat r+u_{n-2}$, then $q<\hat q$. (b) If $\hat q\,v_{n-2}\le b\hat r+u_{n-2}$, or $\hat r\ge b$, then $q\ge\hat q-1$.
+**Lemma C4.4.3.1.15 (the test with the second place, TAOCP exercises 4.3.1-19 and 4.3.1-20).** Let $V$ satisfy $w\ge\lfloor b/2\rfloor$, let $U<bV$, let $x=u_nb+u_{n-1}$, and let $\hat r=x-\hat qw$ for a trial value $\hat q\le b-1$. (a) If $\hat q\,v_{n-2}>b\hat r+u_{n-2}$, then $q<\hat q$. (b) If $\hat q\,v_{n-2}\le b\hat r+u_{n-2}$, or $\hat r\ge b$, then $q\ge\hat q-1$.
 
 Node: 4.3.1-lem-second-place · Lean: not yet stated
 
-*Proof.* (a) Put $V_2=wb+v_{n-2}$ and $U_3=xb+u_{n-2}$, the numbers of the two and three leading places. The hypothesis, with $\hat qw=x-\hat r$, gives $\hat qV_2=b(x-\hat r)+\hat qv_{n-2}>bx+u_{n-2}=U_3$, so $\hat qV_2\ge U_3+1$. Then $\hat qV\ge\hat qV_2b^{n-2}\ge(U_3+1)b^{n-2}>U$, since $U<(U_3+1)b^{n-2}$. So $q<\hat q$. (b) If $\hat r\ge b$, then $x=\hat qw+\hat r\ge\hat qw+b$, and $x/(w+1)\ge(\hat qw+b)/(w+1)=\hat q+(b-\hat q)/(w+1)>\hat q$ since $\hat q<b$. As $U/V>x/(w+1)$ (from the proof of Theorem 4.3.1B), $q\ge\hat q$. If $\hat q\,v_{n-2}\le b\hat r+u_{n-2}$ then $\hat qV_2\le U_3$. Since $V<(V_2+1)b^{n-2}$, so $\hat qV<\hat qV_2b^{n-2}+\hat qb^{n-2}\le U_3b^{n-2}+\hat qb^{n-2}\le U+\hat qb^{n-2}$. So $U>\hat qV-\hat qb^{n-2}$, and $U/V>\hat q-\hat qb^{n-2}/V\ge\hat q-\hat q/(wb)>\hat q-1$, because $V\ge wb^{n-1}$ and $\hat q<b$ and $w\ge1$. Hence $q\ge\hat q-1$. $\square$
+*Proof.* The book leaves the two parts to Exercises 4.3.1-19 and 4.3.1-20. (a) Put $V_2=wb+v_{n-2}$ and $U_3=xb+u_{n-2}$, the numbers of the two and three leading places. The hypothesis, with $\hat qw=x-\hat r$, gives $\hat qV_2=b(x-\hat r)+\hat qv_{n-2}>bx+u_{n-2}=U_3$, so $\hat qV_2\ge U_3+1$. Then $\hat qV\ge\hat qV_2b^{n-2}\ge(U_3+1)b^{n-2}>U$, since $U<(U_3+1)b^{n-2}$. So $q<\hat q$. (b) If $\hat r\ge b$, then $x=\hat qw+\hat r\ge\hat qw+b$, and $x/(w+1)\ge(\hat qw+b)/(w+1)=\hat q+(b-\hat q)/(w+1)>\hat q$ since $\hat q<b$. As $U/V>x/(w+1)$ (from the proof of Theorem 4.3.1B), $q\ge\hat q$. If $\hat q\,v_{n-2}\le b\hat r+u_{n-2}$ then $\hat qV_2\le U_3$. From $V<(V_2+1)b^{n-2}$ it follows that $\hat qV<\hat qV_2b^{n-2}+\hat qb^{n-2}\le U_3b^{n-2}+\hat qb^{n-2}\le U+\hat qb^{n-2}$. So $U>\hat qV-\hat qb^{n-2}$, and $U/V>\hat q-\hat qb^{n-2}/V\ge\hat q-\hat q/(wb)>\hat q-1$, because $V\ge wb^{n-1}$ and $\hat q<b$ and $w\ge1$. Hence $q\ge\hat q-1$. $\square$
 
 *Consequence.* Start from the estimate $\hat q$ of the definition. While $\hat r<b$ and $\hat q\,v_{n-2}>b\hat r+u_{n-2}$, replace $\hat q$ by $\hat q-1$ and $\hat r$ by $\hat r+w$. By Theorem 4.3.1A and part (a), the value never drops below $q$. When the loop ends, part (b) gives $q\le\hat q\le q+1$. With $w\ge\lfloor b/2\rfloor$ the loop runs at most twice, by Theorem 4.3.1B. A brute-force check over all $V$ with $w\ge\lfloor b/2\rfloor$ and all $U<bV$ for $(b,n)=(2,3),(3,3),(4,3),(5,3),(6,3),(7,3),(3,4)$ confirmed $q\le\hat q\le q+1$ after the loop and Theorems 4.3.1A and 4.3.1B before it.
 
 ### Algorithms and programs
 
-**Algorithm C4.4.3.1.13 (long division with scaling and a corrected trial quotient, TAOCP Algorithm 4.3.1D).** Input: $u=(u_{m+n-1}\ldots u_0)_b$ and $v=(v_{n-1}\ldots v_0)_b$ with $n\ge2$ and $v_{n-1}\ne0$. Output: the quotient $q=(q_m\ldots q_0)_b$ and the remainder $r$ of $n$ places with $u=qv+r$, $0\le r<v$. (For $n=1$ use short division, Exercise 4.3.1-16.)
+**Algorithm C4.4.3.1.16 (long division with scaling and a corrected trial quotient, TAOCP Algorithm 4.3.1D).** Input: $u=(u_{m+n-1}\ldots u_0)_b$ and $v=(v_{n-1}\ldots v_0)_b$ with $n\ge2$ and $v_{n-1}\ne0$. Output: the quotient $q=(q_m\ldots q_0)_b$ and the remainder $r$ of $n$ places with $u=qv+r$, $0\le r<v$. (For $n=1$ use short division, Exercise 4.3.1-16.)
 
 Node: Algorithm 4.3.1D · Lean: not yet stated
 
@@ -109,15 +113,22 @@ r <- (u'[n-1] ... u'[0]) / d       # exact short division
 
 The window of the row $j$ is $u'_{j+3}u'_{j+2}u'_{j+1}u'_j$, taken after the result of the row above was stored. The quotient places are $q_2=0$, $q_1=7$, $q_0=5$. The last window leaves $125$ in the low three places, and $125/d=125/5=25=r$. So $10000=75\cdot133+25$, which is true since $75\cdot133=9975$. No add-back happened. In the row $j=1$ the first guess $8$ was wrong, and the test with the second place corrected it, so the multiply-subtract step ran once.
 
-*Hand run 2 (an add-back).* $b=10$, $u=1000$, $v=101$, $m=1$, $n=3$, $d=5$, $u'=05000$ ($u'_4\ldots u'_0=0,5,0,0,0$) and $v'=505$. For $j=1$: $x=0\cdot10+5=5$, $\hat q=\min(\lfloor5/5\rfloor,9)=1$, $\hat r=0$; the test $1\cdot0>10\cdot0+u'_2=0$ fails, so $\hat q=1$. The window $u'_4u'_3u'_2u'_1$ is $0500$, and $0500-1\cdot505=-5<0$. So $\hat q$ becomes $0$ and the addition of $505$ gives $0500$ again, the restored window (a machine with four places holds the negative value as $9995$, and the sum $10500$ loses its carry). So $q_1=0$. For $j=0$: $x=5\cdot10+0=50$, $\hat q=\min(10,9)=9$, $\hat r=50-45=5$; the test $9\cdot0>10\cdot5+u'_1=50$ fails. The window $u'_3u'_2u'_1u'_0=5000$ minus $9\cdot505=4545$ is $0455$. So $q_0=9$, and $r=455/5=91$. Indeed $1000=9\cdot101+91$.
+*Hand run 2 (an add-back).* $b=10$, $u=13010$, $v=1001$, so $m=1$, $n=4$. Then $d=\lfloor10/2\rfloor=5$, $u'=065050$ (places $u'_5\ldots u'_0=0,6,5,0,5,0$) and $v'=5005$, with $v'_3=5$ and $v'_2=0$.
+
+| $j$ | window | $x$ | first $\hat q$, $\hat r$ | test $\hat q\cdot0>10\hat r+u'_{j+2}$ | window minus $\hat q\cdot5005$ | repair | $q_j$ |
+|---|---|---|---|---|---|---|---|
+| 1 | 06505 | 6 | 1, 1 | $0>15$: no | 01500 | none | 1 |
+| 0 | 15000 | 15 | 3, 0 | $0>0$: no | $-15$ | add $5005$: 04990 | 2 |
+
+In the row $j=0$ the test with the second place cannot help, because $v'_2=0$. The trial value $3$ is one too large: $3\cdot5005=15015$ exceeds the window $15000$. A machine with five places holds the negative result as $10^5-15=99985$, and the sum $99985+5005=104990$ loses its carry and leaves $04990$. So $q_0=2$, and $r=4990/5=998$. Indeed $12\cdot1001+998=12012+998=13010$.
 
 The add-back is uncommon. In an exhaustive count for $b=8$, $n=3$, $m=1$, over every $v$ with $64\le v<512$ and every $u$ with $v\le u<8^4$, there were $3412416$ quotient places and $66912$ of them needed the addition, which is $1.96\%$.
 
-*Correctness.* The window before the step $j$ is $U_j=(u'_{j+n}\ldots u'_j)_b$. The invariant is that the number formed by its top $n$ places is below $v'$, so $U_j<bv'$. At $j=m$ this holds: $\lfloor u'/b^{m+1}\rfloor<d\,b^{n-1}\le dv\le v'$. Under the invariant, Theorems 4.3.1A and 4.3.1B and the two lemmas apply, because $v'_{n-1}\ge\lfloor b/2\rfloor$. So after the `while` loop $q_j\le\hat q\le q_j+1$ for the true $q_j=\lfloor U_j/v'\rfloor$. If $\hat q=q_j$, the subtraction gives $U_j-q_jv'\in[0,v')$. If $\hat q=q_j+1$, the subtraction gives a negative number, the repair gives $U_j-q_jv'$. In both cases the new window has the top place $0$ and its low $n$ places are below $v'$, which is the invariant for $j-1$ after the shift. At the end, $u'=q\,v'+r'$ with $r'<v'$ and $u'=du$, $v'=dv$, so $u=qv+r'/d$ with $r'/d<v$ and $d\mid r'$ (since $d\mid u'$ and $d\mid v'$).
+*Correctness.* The window before the step $j$ is $U_j=(u'_{j+n}\ldots u'_j)_b$. The invariant is that the number formed by its top $n$ places is below $v'$, so $U_j<bv'$. At $j=m$ this holds: $\lfloor u'/b^{m+1}\rfloor<d\,b^{n-1}\le dv=v'$. Under the invariant, Theorems 4.3.1A and 4.3.1B and the two lemmas apply, because $v'_{n-1}\ge\lfloor b/2\rfloor$. So after the `while` loop $q_j\le\hat q\le q_j+1$ for the true $q_j=\lfloor U_j/v'\rfloor$. If $\hat q=q_j$, the subtraction gives $U_j-q_jv'\in[0,v')$. If $\hat q=q_j+1$, the subtraction gives a negative number, the repair gives $U_j-q_jv'$. In both cases the new window has the top place $0$ and its low $n$ places are below $v'$, which is the invariant for $j-1$ after the shift. At the end, $u'=q\,v'+r'$ with $r'<v'$ and $u'=du$, $v'=dv$, so $u=qv+r'/d$ with $r'/d<v$ and $d\mid r'$ (since $d\mid u'$ and $d\mid v'$).
 
 *Cost.* The scaling costs $O(m+n)$ and each of the $m+1$ steps costs $O(n)$ for the multiply-subtract, with the guess in $O(1)$ ($O(1)$ extra if the loop runs). So the time is $O((m+1)n)$ one-place operations, the same order as the product of a quotient with the divisor. The add-back adds $O(n)$ and is rare.
 
-**Program C4.4.3.1.14 (the multiply-subtract step, TAOCP Program 4.3.1D).** The inner loop of the algorithm: subtract $\hat q\cdot v'$ from the window starting at the place $j$ of $u'$, with a borrow that is absorbed.
+**Program C4.4.3.1.17 (the multiply-subtract step, TAOCP Program 4.3.1D).** The inner loop of the algorithm: subtract $\hat q\cdot v'$ from the window starting at the place $j$ of $u'$, with a borrow that is absorbed.
 
 Node: Program 4.3.1D · Lean: not yet stated
 
@@ -147,7 +158,7 @@ DIG    STA   U,3(1:5)   u'[i+j] <- |A|
 
 *Running time.* A pass costs $2+10+2+2+1+2+1+2+2+1+1+1=27$ cycles, plus 1 for each wrap (`INCX` after `JNOV`), plus 4 for each borrow (`SUB WM1`, `DECA`, `INCX`). The set-up costs $4$ cycles (`ENN1`, `ENT3`, and `STZ` with 2). With $K$ wraps and $B$ borrows over the $n+1$ passes the time is $T=4+27(n+1)+K+4B$.
 
-*Check.* The memory is zero except as stated. Byte size $100$, $b=10^{10}$, $n=2$, $j=0$ in I2, $\hat q=b-1$, WM1 $=b-1$. Take $u'=(u'_0,u'_1,u'_2)=(3,2,7)$ and $v'=(v'_0,v'_1,v'_2)=(9999999999,5,0)$. The window $7b^2+2b+3$ minus $(b-1)(6b-1)$ is $b^2+9b+2$, and the program leaves $(u'_0,u'_1,u'_2)=(2,9,1)$ with CARRY $=0$. It has $K=1$ wrap and $B=1$ borrow, and the simulator reports $T=90=4+81+1+4$. A run on 500 random cases with $n\le5$, $j\le2$ and $\hat q$ among $0$, $1$, $b-1$ and random values gave the window $U-\hat qV\bmod b^{n+1}$ and the borrow flag each time, with the time $4+27(n+1)+K+4B$.
+*Check.* The memory is zero except as stated. Byte size $100$, $b=10^{10}$, $n=2$, $j=0$ in I2, $\hat q=b-1$, WM1 $=b-1$. Take $u'=(u'_0,u'_1,u'_2)=(3,2,7)$ and $v'=(v'_0,v'_1,v'_2)=(9999999999,5,0)$. The window $7b^2+2b+3$ minus $(b-1)(6b-1)$ is $b^2+9b+2$, and the program leaves $(u'_0,u'_1,u'_2)=(2,9,1)$ with CARRY $=0$. It has $K=1$ wrap and $B=1$ borrow, and the simulator reports $T=90=4+81+1+4$. A run on 500 random cases with $n\le5$, $j\le2$ and $\hat q$ among $0$, $1$, $b-1$ and random values gave the window $U-\hat qV\bmod b^{n+1}$ each time, the borrow flag whenever $|U-\hat qV|<b^{n+1}$ (which holds in the algorithm), and the time $4+27(n+1)+K+4B$.
 
 ### The exercises
 
@@ -159,4 +170,4 @@ Nothing of this file is stated in Lean yet. The final identity $u=qv+r$ with $r<
 
 ### Notes and history
 
-The scaling is known as normalization of the divisor. The test with the second place makes the repair rare. The values in the exhaustive count above come from a program, and the share $1.96\%$ is for those small parameters only.
+The scaling is known as normalization of the divisor. The test with the second place makes the repair rare: the book bounds its chance by a quantity of the order $2/b$ (Exercise 4.3.1-21). The share $1.96\%$ of the exhaustive count above is for $b=8$ and those small sizes only. Theorems 4.3.1A and 4.3.1B are due to D. A. Pope and M. L. Stein (1960). The handbook's MIX routine covers the multiply-subtract step only. The printed Program D also has the trial quotient, the add-back and the loop on $j$, and the routines for scaling and unscaling are Exercises 4.3.1-25 and 4.3.1-26. For very long numbers the division goes faster through the reciprocal by Newton's iteration and the fast products of Section 4.3.3.
