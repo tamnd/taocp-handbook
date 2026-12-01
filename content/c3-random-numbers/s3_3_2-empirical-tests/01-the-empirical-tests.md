@@ -101,11 +101,11 @@ Node: 3.3.2-def-poker · Lean: not yet stated
 *Example.* For $d=10$ and the group $(3,1,3,7,2)$ the number of distinct values is $4$, which is a pair.
 
 **Theorem C3.3.3.2.7 (the law of the number of distinct values, TAOCP eq. 3.3.2-(5)).** For independent uniform $Y_1,\ldots,Y_k$ on $\{0,\ldots,d-1\}$ the probability of exactly $r$ distinct values is
-$$p_r=\frac{d(d-1)\cdots(d-r+1)}{d^k}\Bigl\{{k\atop r}\Bigr\},$$
+$$p_r=\frac{d(d-1)\cdots(d-r+1)}{d^k}{k\brace r},$$
 
 Node: 3.3.2-thm-poker · Lean: not yet stated
 
-*Explanation.* Where the Stirling number $\{k\atop r\}$ is the number of partitions of a $k$-set into $r$ nonempty parts. It satisfies $\{k\atop r\}=r\{k-1\atop r\}+\{k-1\atop r-1\}$ with $\{0\atop0\}=1$. The proof counts the $d^k$ equally likely $k$-tuples. The formula for the probabilities in the seven-pattern poker test comes from the same count, with the sizes of the blocks.
+*Explanation.* Where the Stirling number ${k\brace r}$ is the number of partitions of a $k$-set into $r$ nonempty parts. It satisfies ${k\brace r}=r{k-1\brace r}+{k-1\brace r-1}$ with ${0\brace 0}=1$. The proof counts the $d^k$ equally likely $k$-tuples. The formula for the probabilities in the seven-pattern poker test comes from the same count, with the sizes of the blocks.
 
 *Example.* For $d=10$ and $k=5$: $p_5=\frac{10\cdot9\cdot8\cdot7\cdot6}{10^5}=0.3024$; $p_4=\frac{5040}{10^5}\cdot10=0.504$; $p_3=0.18$; $p_2=0.0135$; $p_1=0.0001$. The sum is $1$. A program counted all $10^5$ groups and found the patterns of the table, in which the pattern is the list of the numbers of equal values.
 
@@ -121,7 +121,7 @@ Node: 3.3.2-thm-poker · Lean: not yet stated
 
 The two pairs and the three of a kind together give $18000$ groups, that is $p_3=0.18$, and the full house and the four of a kind give $1350$ groups, $p_2=0.0135$. A program checked the formula for $d=4$, $k=5$ by listing all $1024$ tuples.
 
-*Proof.* A tuple with exactly $r$ distinct values is determined by two choices. The first is the partition of the $k$ positions into $r$ classes of positions that hold equal values: there are $\{k\atop r\}$ of them. The second is the assignment of distinct values to the $r$ classes: there are $d(d-1)\cdots(d-r+1)$ ordered choices. Different pairs of choices give different tuples. So the number of tuples is the product, and dividing by $d^k$ gives $p_r$. For the recurrence: the element $k$ of a partition either is alone ($\{k-1\atop r-1\}$ ways to partition the others) or joins one of the $r$ parts of a partition of the others ($r\{k-1\atop r\}$). $\blacksquare$
+*Proof.* A tuple with exactly $r$ distinct values is determined by two choices. The first is the partition of the $k$ positions into $r$ classes of positions that hold equal values: there are ${k\brace r}$ of them. The second is the assignment of distinct values to the $r$ classes: there are $d(d-1)\cdots(d-r+1)$ ordered choices. Different pairs of choices give different tuples. So the number of tuples is the product, and dividing by $d^k$ gives $p_r$. For the recurrence: the element $k$ of a partition either is alone (${k-1\brace r-1}$ ways to partition the others) or joins one of the $r$ parts of a partition of the others ($r{k-1\brace r}$). $\blacksquare$
 
 **Algorithm C3.3.3.2.8 (data for the coupon collector's test, TAOCP Algorithm 3.3.2C).** Input: integers $Y_0,Y_1,\ldots$ with $0\le Y_j<d$, a number $n$ of segments and a cap $t>d$. Output: $\mathrm{COUNT}[r]$ for $d\le r<t$, the number of segments of length $r$, and $\mathrm{COUNT}[t]$, the number of segments of length $\ge t$.
 
@@ -148,15 +148,15 @@ repeat n times:
 *Cost.* One table lookup per digit, and $d$ cells to clear per segment. The average number of digits examined before $n$ segments are found, for a random sequence, is exercise 3.3.2-8.
 
 **Theorem C3.3.3.2.9 (the lengths of the coupon segments, TAOCP eq. 3.3.2-(6)).** For independent uniform $Y_j$ the probability that a segment has the length $r\ge d$ is
-$$p_r=\frac{d!}{d^r}\Bigl\{{r-1\atop d-1}\Bigr\},$$
+$$p_r=\frac{d!}{d^r}{r-1\brace d-1},$$
 
 Node: 3.3.2-thm-coupon · Lean: not yet stated
 
 *Explanation.* And the probability of a length $\ge t$ is $1-\sum_{r=d}^{t-1}p_r$. The lengths of different segments are independent. The segments are disjoint blocks of independent numbers, so the counts are multinomial with these probabilities, and the chi-square test with $k=t-d+1$ classes applies. A sequence that avoids a value for too long, or comes back to it too fast, is detected.
 
-*Example.* For $d=4$ and $t=12$ a program gave $p_4,\ldots,p_{11}=0.09375,\ 0.140625,\ 0.146484,\ 0.131836,\ 0.110229,\ 0.088440,\ 0.069237,\ 0.053387$ and $p_t=0.166012$ for $r\ge12$ (the sum is $1$ by definition of $p_t$). For $r=4$: $\frac{24}{256}\{3\atop3\}=\frac{24}{256}=0.09375$. A program counted all $d^r$ tuples for $r=4,\ldots,8$ and found the same probabilities as the formula.
+*Example.* For $d=4$ and $t=12$ a program gave $p_4,\ldots,p_{11}=0.09375,\ 0.140625,\ 0.146484,\ 0.131836,\ 0.110229,\ 0.088440,\ 0.069237,\ 0.053387$ and $p_t=0.166012$ for $r\ge12$ (the sum is $1$ by definition of $p_t$). For $r=4$: $\frac{24}{256}{3\brace 3}=\frac{24}{256}=0.09375$. A program counted all $d^r$ tuples for $r=4,\ldots,8$ and found the same probabilities as the formula.
 
-*Proof.* A segment has the length exactly $r$ iff the first $r-1$ numbers contain exactly $d-1$ distinct values and the $r$th number is the missing value. By the poker theorem the first event has the probability $d(d-1)\cdots2\,\{r-1\atop d-1\}/d^{r-1}=d!\{r-1\atop d-1\}/d^{r-1}$ (the product of $d-1$ factors from $d$ down to $2$ is $d!$). The $r$th number is the missing value with the probability $1/d$, independently of the first $r-1$. The product is $p_r$. Independence of the segments follows because they use disjoint blocks of the independent numbers, and the length of one is a function of its own block (and of where it starts, which is determined by the earlier blocks; the end of a segment is a stopping time, and the numbers after it are independent of those before it). $\blacksquare$
+*Proof.* A segment has the length exactly $r$ iff the first $r-1$ numbers contain exactly $d-1$ distinct values and the $r$th number is the missing value. By the poker theorem the first event has the probability $d(d-1)\cdots2\,{r-1\brace d-1}/d^{r-1}=d!{r-1\brace d-1}/d^{r-1}$ (the product of $d-1$ factors from $d$ down to $2$ is $d!$). The $r$th number is the missing value with the probability $1/d$, independently of the first $r-1$. The product is $p_r$. Independence of the segments follows because they use disjoint blocks of the independent numbers, and the length of one is a function of its own block (and of where it starts, which is determined by the earlier blocks; the end of a segment is a stopping time, and the numbers after it are independent of those before it). $\blacksquare$
 
 **Algorithm C3.3.3.2.10 (the rank of a permutation, TAOCP Algorithm 3.3.2P).** Input: $t$ distinct numbers $U_1,\ldots,U_t$. Output: an integer $f$ with $0\le f<t!$ that depends only on the relative order of the numbers, with different orders giving different $f$.
 
@@ -242,15 +242,15 @@ Node: 3.3.2-thm-max · Lean: not yet stated
 *Proof.* $\max\le x$ iff every $U_i\le x$, and by independence the probability is $x\cdot x\cdots x=x^t$. $\blacksquare$
 
 **Theorem C3.3.3.2.16 (the exact law of the number of collisions, TAOCP Section 3.3.2).** Throw $n$ balls independently and uniformly into $m$ urns, and let a collision be a ball that falls into an urn that already holds a ball. Then the probability of exactly $c$ collisions is
-$$\Pr(c)=\frac{m(m-1)\cdots(m-n+c+1)}{m^n}\Bigl\{{n\atop n-c}\Bigr\},$$
+$$\Pr(c)=\frac{m(m-1)\cdots(m-n+c+1)}{m^n}{n\brace n-c},$$
 
 Node: 3.3.2-thm-collision · Lean: not yet stated
 
 *Explanation.* And the mean number of collisions is $n-m\bigl(1-(1-1/m)^n\bigr)$. The test is used when $m$ is much larger than $n$ and the chi-square test is invalid, because almost all the classes would have the expected count of less than one. The test gives a way to test a long vector: with $m=2^{18}$ and $d=2$, each eighteen successive bits form one urn, and with $n=2^{12}$ balls the expected number of collisions is about $31.8$. A generator passes if the number of collisions is neither too small nor too large.
 
-*Example.* For $m=16$ and $n=5$ the numbers of occupied urns have the probabilities $\Pr(5)=0.4999,\ \Pr(4)=0.4166,\ \Pr(3)=0.0801,\ \Pr(2)=0.0034,\ \Pr(1)=0.000015$; the collisions are $n$ minus these. A program listed all $16^5$ tuples and found the same counts as the formula $m^{\underline j}\{5\atop j\}$ for $j$ occupied urns. The mean number of collisions is $5-16(1-(15/16)^5)=0.5871\ldots$, by the formula.
+*Example.* For $m=16$ and $n=5$ the numbers of occupied urns have the probabilities $\Pr(5)=0.4999,\ \Pr(4)=0.4166,\ \Pr(3)=0.0801,\ \Pr(2)=0.0034,\ \Pr(1)=0.000015$; the collisions are $n$ minus these. A program listed all $16^5$ tuples and found the same counts as the formula $m^{\underline j}{5\brace j}$ for $j$ occupied urns. The mean number of collisions is $5-16(1-(15/16)^5)=0.5871\ldots$, by the formula.
 
-*Proof.* The number of collisions is $n$ minus the number $j$ of occupied urns, since each ball that does not fall into an empty urn is a collision and each ball that does is one occupied urn. By the poker theorem, with $k=n$ balls as positions and $m$ urns as values, the probability of $j=n-c$ occupied urns is $m^{\underline{j}}\{n\atop j\}/m^n$. The mean: an urn is empty with the probability $(1-1/m)^n$, so the mean number of occupied urns is $m(1-(1-1/m)^n)$ by linearity, and the mean number of collisions is $n$ minus it. $\blacksquare$
+*Proof.* The number of collisions is $n$ minus the number $j$ of occupied urns, since each ball that does not fall into an empty urn is a collision and each ball that does is one occupied urn. By the poker theorem, with $k=n$ balls as positions and $m$ urns as values, the probability of $j=n-c$ occupied urns is $m^{\underline{j}}{n\brace j}/m^n$. The mean: an urn is empty with the probability $(1-1/m)^n$, so the mean number of occupied urns is $m(1-(1-1/m)^n)$ by linearity, and the mean number of collisions is $n$ minus it. $\blacksquare$
 
 **Algorithm C3.3.3.2.17 (the distribution of the collisions, TAOCP Algorithm 3.3.2S).** Input: $m$, $n$ and a threshold $\varepsilon$ such as $10^{-20}$. Output: the probabilities $A[j]$ that exactly $j$ urns are occupied, from which the number of collisions $n-j$ and its percentage points follow.
 
@@ -271,7 +271,7 @@ repeat n - 1 times:
 return A
 ```
 
-*A worked run.* $m=4$, $n=3$. After the first ball $A[1]=1$. After the second: $A[1]=\frac14$, $A[2]=\frac34$. After the third: $A[1]=\frac14\cdot\frac14=\frac1{16}$; $A[2]=\frac14\cdot\frac34+\frac34\cdot\frac24=\frac3{16}+\frac{6}{16}=\frac9{16}$; $A[3]=\frac34\cdot\frac24=\frac6{16}$. The sum is $\frac{16}{16}$. By the theorem, $\Pr(\text{3 occupied})=\frac{4\cdot3\cdot2}{64}\{3\atop3\}=\frac{24}{64}=\frac6{16}$, in agreement.
+*A worked run.* $m=4$, $n=3$. After the first ball $A[1]=1$. After the second: $A[1]=\frac14$, $A[2]=\frac34$. After the third: $A[1]=\frac14\cdot\frac14=\frac1{16}$; $A[2]=\frac14\cdot\frac34+\frac34\cdot\frac24=\frac3{16}+\frac{6}{16}=\frac9{16}$; $A[3]=\frac34\cdot\frac24=\frac6{16}$. The sum is $\frac{16}{16}$. By the theorem, $\Pr(\text{3 occupied})=\frac{4\cdot3\cdot2}{64}{3\brace 3}=\frac{24}{64}=\frac6{16}$, in agreement.
 
 *Correctness.* Invariant: after $b$ balls the table holds $\Pr(j\text{ occupied})$ for all $j$ (except for the entries dropped below $\varepsilon$). The transition from $b$ to $b+1$ balls is the rule above, by the law of total probability. The initial state is that of one ball, which leaves one urn occupied. Dropping entries below $\varepsilon$ loses a total mass of at most $n$ times $\varepsilon$ times the number of states, which is negligible.
 
