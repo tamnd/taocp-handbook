@@ -33,7 +33,7 @@ Section 4.7 treats a power series as an object that a program holds through its 
 
 ### Definitions, results and proofs
 
-**Definition (power series, truncation, TAOCP Section 4.7).** Let $K$ be a field. A power series over $K$ is an infinite sequence $U=(U_0,U_1,U_2,\ldots)$ of elements of $K$, written $U(z)=\sum_{n\ge0}U_nz^n$, and $[z^n]U(z)=U_n$. The sum is $(U+V)_n=U_n+V_n$. The product is given by eq. (2) below. For a positive integer $N$, the truncation modulo $z^N$ is the list $(U_0,\ldots,U_{N-1})$, and $U=V+O(z^N)$ means that $U_n=V_n$ for $n<N$. A polynomial is a series with finitely many nonzero coefficients.
+**Definition C4.4.7.1 (power series, truncation, TAOCP Section 4.7).** Let $K$ be a field. A power series over $K$ is an infinite sequence $U=(U_0,U_1,U_2,\ldots)$ of elements of $K$, written $U(z)=\sum_{n\ge0}U_nz^n$, and $[z^n]U(z)=U_n$. The sum is $(U+V)_n=U_n+V_n$. The product is given by eq. (2) below. For a positive integer $N$, the truncation modulo $z^N$ is the list $(U_0,\ldots,U_{N-1})$, and $U=V+O(z^N)$ means that $U_n=V_n$ for $n<N$. A polynomial is a series with finitely many nonzero coefficients.
 
 Node: 4.7-def-series · Lean: `PowerSeries`, from Mathlib
 
@@ -83,7 +83,7 @@ Node: 4.7-(4) · Lean: not yet stated
 
 *Proof.* The factorization of $V$ is the definition of $V_m$. The rule $(ab)^\alpha=a^\alpha b^\alpha$ holds for a monomial $a$ and a series $b$ with $b_0=1$ because both sides satisfy the same defining relation: for integer $\alpha$ it is the usual rule, and for other $\alpha$ the definition of the power takes the monomial and the inner series separately. The expression $z^{m\alpha}\cdot(\text{series})$ is a series in $z$ exactly when $m\alpha$ is a nonnegative integer, since the inner series has constant term $1$. $\blacksquare$
 
-**Theorem (Euler's rule for a power, TAOCP eqs. 4.7-(7) to (9)).** Let $V_0=1$ and $W=V^\alpha$ with $W_0=1$. Then $W'V=\alpha WV'$, and for $n\ge1$
+**Theorem C4.4.7.2 (Euler's rule for a power, TAOCP eqs. 4.7-(7) to (9)).** Let $V_0=1$ and $W=V^\alpha$ with $W_0=1$. Then $W'V=\alpha WV'$, and for $n\ge1$
 $$W_n=\sum_{k=1}^n\Bigl(\frac{(\alpha+1)k}{n}-1\Bigr)V_kW_{n-k}=\frac{(\alpha+1-n)V_1W_{n-1}+(2\alpha+2-n)V_2W_{n-2}+\cdots+n\alpha V_nW_0}{n}.$$
 
 Node: 4.7-(9) · Lean: not yet stated
@@ -105,7 +105,7 @@ So $\sqrt V=1+z+2z^2-\tfrac32z^3-\tfrac12z^4+O(z^5)$. Its square is $1+2z+5z^2+z
 
 *Proof.* Take $\alpha$ a positive or negative integer. The series $W=V^\alpha$ has $W_0=1$. The chain rule for the formal derivative gives $W'=\alpha V^{\alpha-1}V'$, and multiplying by $V$ gives $W'V=\alpha WV'$, the relation (7). Now equate the coefficients of $z^{n-1}$ on the two sides. The coefficient on the left is $\sum_{k=0}^nkW_kV_{n-k}$ and on the right $\alpha\sum_{k=0}^n(n-k)W_kV_{n-k}$, which is eq. (8). Put $j=n-k$ and separate the term $j=0$ of the left sum, which is $nW_nV_0=nW_n$. Then $nW_n+\sum_{j=1}^n(n-j)V_jW_{n-j}=\alpha\sum_{j=1}^njV_jW_{n-j}$. Move the sum to the right: $nW_n=\sum_{j=1}^n\bigl(\alpha j-(n-j)\bigr)V_jW_{n-j}=\sum_{j=1}^n\bigl((\alpha+1)j-n\bigr)V_jW_{n-j}$. Divide by $n$. The expanded form is the same sum with $k=1$ and $k=n$ written out: the first coefficient is $(\alpha+1)-n$ and the last is $(\alpha+1)n-n=n\alpha$. Because $V_0=1$ the equation for $W_n$ has $W_n$ only on the left, so the recurrence determines $W_1,W_2,\ldots$ from $W_0=1$, and the series that satisfies it is unique. For a non-integer $\alpha$ the power is defined as the series with $W_0=1$ and $W'V=\alpha WV'$, or equivalently by composing the binomial series $(1+x)^\alpha$ with $V-1$. The handbook did not prove that these two definitions agree. $\blacksquare$
 
-**Theorem (the inversion formula of Lagrange, TAOCP eq. 4.7-(12)).** Let $K$ have characteristic $0$. Let $z=V(t)=t+V_2t^2+V_3t^3+\cdots=t\,P(t)$ with $P(t)=1+V_2t+V_3t^2+\cdots$, and let $t=W(z)=z+W_2z^2+\cdots$ be the series with $V(W(z))=z$. Then for $n\ge1$
+**Theorem C4.4.7.3 (the inversion formula of Lagrange, TAOCP eq. 4.7-(12)).** Let $K$ have characteristic $0$. Let $z=V(t)=t+V_2t^2+V_3t^3+\cdots=t\,P(t)$ with $P(t)=1+V_2t+V_3t^2+\cdots$, and let $t=W(z)=z+W_2z^2+\cdots$ be the series with $V(W(z))=z$. Then for $n\ge1$
 $$W_n=\frac1n[t^{n-1}]\,P(t)^{-n}.$$
 
 Node: 4.7-thm-lagrange · Lean: not yet stated
@@ -118,7 +118,7 @@ Node: 4.7-thm-lagrange · Lean: not yet stated
 
 *Proof.* Work in the field of Laurent series $K((t))$ and let $\operatorname{res}f=[t^{-1}]f$. Three facts hold. (a) $\operatorname{res}(f')=0$, because the derivative of $t^k$ is $kt^{k-1}$, and $t^{-1}$ is never of this form. (b) If $f=ct^m(1+\cdots)$ with $c\ne0$, then $\operatorname{res}(f'/f)=m$, because $f'/f=m/t+(\text{a series})$. (c) If $V=tP$ as above and $f=\sum_{k\ge-M}f_kz^k$, then $\operatorname{res}_zf=\operatorname{res}_t\,f(V(t))V'(t)$. To prove (c), take $f=z^k$. For $k\ge0$ both sides are $0$, since $V^kV'$ is a power series. For $k\le-2$, $V^kV'=(V^{k+1})'/(k+1)$ has residue $0$ by (a), and $z^k$ has residue $0$. For $k=-1$, $V'/V$ has residue $1$ by (b) with $m=1$, and $z^{-1}$ has residue $1$. A general $f$ is a limit of finite sums, and only finitely many terms reach $t^{-1}$, so (c) holds. Now $W_n=\operatorname{res}_z\bigl(W(z)z^{-n-1}\bigr)$. By (c) with $z=V(t)$ and $W(V(t))=t$, $W_n=\operatorname{res}_t\bigl(t\,V^{-n-1}V'\bigr)$. Since $(V^{-n})'=-nV^{-n-1}V'$, this is $-\tfrac1n\operatorname{res}_t\bigl(t\,(V^{-n})'\bigr)$. By (a) applied to $(tV^{-n})'=V^{-n}+t(V^{-n})'$, $\operatorname{res}(t(V^{-n})')=-\operatorname{res}(V^{-n})$. So $W_n=\tfrac1n\operatorname{res}_tV^{-n}=\tfrac1n[t^{-1}]t^{-n}P^{-n}=\tfrac1n[t^{n-1}]P^{-n}$. $\blacksquare$
 
-**Lemma (the mechanism of the matrix method, TAOCP eq. 4.7-(16)).** Let $t=W_1z+W_2z^2+\cdots$ be a series with $W_1\ne0$ and let $T_{mn}=[z^n]\,t^m$ for $1\le m\le n$. Then $T_{1n}=W_n$, $T_{mm}=W_1^m$, and for $m\ge2$ $T_{mn}=\sum_{j=1}^{n-m+1}T_{1j}\,T_{m-1,n-j}$. If $U(z)=V(t)$ with $V=t+V_2t^2+\cdots$, then $U_n=T_{1n}+V_2T_{2n}+\cdots+V_nT_{nn}$.
+**Lemma C4.4.7.4 (the mechanism of the matrix method, TAOCP eq. 4.7-(16)).** Let $t=W_1z+W_2z^2+\cdots$ be a series with $W_1\ne0$ and let $T_{mn}=[z^n]\,t^m$ for $1\le m\le n$. Then $T_{1n}=W_n$, $T_{mm}=W_1^m$, and for $m\ge2$ $T_{mn}=\sum_{j=1}^{n-m+1}T_{1j}\,T_{m-1,n-j}$. If $U(z)=V(t)$ with $V=t+V_2t^2+\cdots$, then $U_n=T_{1n}+V_2T_{2n}+\cdots+V_nT_{nn}$.
 
 Node: 4.7-(16) · Lean: not yet stated
 
@@ -128,7 +128,7 @@ Node: 4.7-(16) · Lean: not yet stated
 
 *Proof.* The power $t^m=t\cdot t^{m-1}$ has coefficient of $z^n$ equal to $\sum_jT_{1j}[z^{n-j}]t^{m-1}$ by eq. (2). The factor $t^{m-1}$ has order $m-1$, so the terms with $n-j<m-1$ vanish, which restricts $j\le n-m+1$. The first coefficient of $t^m$ is $W_1^m$ since $t=W_1z+\cdots$. The last statement is the coefficient of $z^n$ in $V(t)=\sum_mV_mt^m$ with $V_1=1$, and $T_{mn}=0$ for $m>n$. $\blacksquare$
 
-**Definition (iterate, TAOCP eq. 4.7-(18)).** For a series $f$ with $f(0)=0$ let $f^{[0]}(x)=x$ and $f^{[n]}(x)=f(f^{[n-1]}(x))$ for $n\ge1$. Then $f^{[m+n]}=f^{[m]}\circ f^{[n]}$ for $m,n\ge0$. If $f=U_1z+\cdots$ with $U_1\ne0$, the series $f$ has a compositional inverse $f^{[-1]}$, found by reversion, and eq. (18) holds for all integers $m,n$.
+**Definition C4.4.7.5 (iterate, TAOCP eq. 4.7-(18)).** For a series $f$ with $f(0)=0$ let $f^{[0]}(x)=x$ and $f^{[n]}(x)=f(f^{[n-1]}(x))$ for $n\ge1$. Then $f^{[m+n]}=f^{[m]}\circ f^{[n]}$ for $m,n\ge0$. If $f=U_1z+\cdots$ with $U_1\ne0$, the series $f$ has a compositional inverse $f^{[-1]}$, found by reversion, and eq. (18) holds for all integers $m,n$.
 
 Node: 4.7-(18) · Lean: not yet stated
 
@@ -136,7 +136,7 @@ Node: 4.7-(18) · Lean: not yet stated
 
 *Example.* Let $f(z)=z+z^2$. Then $f^{[2]}(z)=f(z)+f(z)^2=z+2z^2+2z^3+z^4$. Composing once more, $f^{[3]}(z)=f(f^{[2]}(z))=z+3z^2+6z^3+9z^4+10z^5+8z^6+O(z^7)$. The coefficient of $z^2$ in $f^{[n]}$ is $n$ for $n=1,2,3$ and, by a program, also for $n=4$, where $f^{[4]}=z+4z^2+12z^3+30z^4+64z^5+118z^6+O(z^7)$.
 
-**Theorem (the closed form of an iterate, TAOCP eqs. 4.7-(19) and (20)).** Let $V=z+V_2z^2+\cdots$ and $W=V^{[-1]}$. For a nonzero constant $u$ let $U(z)=W(u\,V(z))$. Then $U^{[n]}(z)=W(u^nV(z))$ for every integer $n$.
+**Theorem C4.4.7.6 (the closed form of an iterate, TAOCP eqs. 4.7-(19) and (20)).** Let $V=z+V_2z^2+\cdots$ and $W=V^{[-1]}$. For a nonzero constant $u$ let $U(z)=W(u\,V(z))$. Then $U^{[n]}(z)=W(u^nV(z))$ for every integer $n$.
 
 Node: 4.7-(20) · Lean: not yet stated
 
@@ -146,7 +146,7 @@ Node: 4.7-(20) · Lean: not yet stated
 
 *Proof.* For $n=1$ this is the definition. If $U^{[n]}=W(u^nV)$ then $U^{[n+1]}=U(U^{[n]})=W\bigl(uV(W(u^nV))\bigr)=W(u^{n+1}V)$, because $V(W(x))=x$. For $n=0$, $W(V)=z$. For a negative $n$, the series $W(u^{-1}V)$ is a right inverse of $U$, since $U(W(u^{-1}V))=W(uV(W(u^{-1}V)))=W(V)=z$. A two-sided inverse of a series with nonzero linear coefficient is unique, so $U^{[-1]}=W(u^{-1}V)$, and the induction continues in the negative direction. $\blacksquare$
 
-**Theorem (the function of Schröder, TAOCP eq. 4.7-(21)).** Let $U=U_1z+U_2z^2+\cdots$ with $U_1\ne0$. The equation $V(U(z))=U_1V(z)$ has a unique solution $V=z+V_2z^2+\cdots$ if $U_1$ is not a root of unity. The coefficients are found one at a time from $(U_1^k-U_1)V_k=-(\text{terms with }V_2,\ldots,V_{k-1})$. If $U_1^{k-1}=1$ for some $k\ge2$, the equation for $V_k$ may have no solution.
+**Theorem C4.4.7.7 (the function of Schröder, TAOCP eq. 4.7-(21)).** Let $U=U_1z+U_2z^2+\cdots$ with $U_1\ne0$. The equation $V(U(z))=U_1V(z)$ has a unique solution $V=z+V_2z^2+\cdots$ if $U_1$ is not a root of unity. The coefficients are found one at a time from $(U_1^k-U_1)V_k=-(\text{terms with }V_2,\ldots,V_{k-1})$. If $U_1^{k-1}=1$ for some $k\ge2$, the equation for $V_k$ may have no solution.
 
 Node: 4.7-(21) · Lean: not yet stated
 
@@ -188,7 +188,7 @@ Node: 4.7-(31) · Lean: not yet stated
 
 All the algorithms below work on lists of coefficients over a field, with exact rational arithmetic. The index of a list starts at $0$. A line `read V[n]` means that the coefficient arrives at that moment, so that the algorithm is online.
 
-**Algorithm (the product of two series, TAOCP eq. 4.7-(2) as a program, added by C4 as pseudocode).** Input: $U_0..U_{N-1}$ and $V_0..V_{N-1}$. Output: $W_0..W_{N-1}$ with $W=UV+O(z^N)$.
+**Algorithm C4.4.7.8 (the product of two series, TAOCP eq. 4.7-(2) as a program, added by C4 as pseudocode).** Input: $U_0..U_{N-1}$ and $V_0..V_{N-1}$. Output: $W_0..W_{N-1}$ with $W=UV+O(z^N)$.
 
 Node: 4.7-alg-product · Lean: not yet stated
 
@@ -219,7 +219,7 @@ So $UV=2+7z-z^2+8z^3+O(z^4)$. A program gave the same four numbers.
 
 *Cost.* The pass for $n$ does $n+1$ multiplications and $n$ additions. The total is $\sum_{n=0}^{N-1}(n+1)=N(N+1)/2$ multiplications. For $N=4$ that is $10$, and the table has $1+2+3+4=10$ products. The product of two series of length $N$ by this method is quadratic. The fast products of Section 4.3.3 apply to series with the same truncation.
 
-**Algorithm (the quotient of two series, TAOCP eq. 4.7-(3) as a program, added by C4 as pseudocode).** Input: $U_0..U_{N-1}$ and $V_0..V_{N-1}$ with $V_0\ne0$. Output: $W_0..W_{N-1}$ with $WV=U+O(z^N)$.
+**Algorithm C4.4.7.9 (the quotient of two series, TAOCP eq. 4.7-(3) as a program, added by C4 as pseudocode).** Input: $U_0..U_{N-1}$ and $V_0..V_{N-1}$ with $V_0\ne0$. Output: $W_0..W_{N-1}$ with $WV=U+O(z^N)$.
 
 Node: 4.7-alg-quotient · Lean: not yet stated
 
@@ -251,7 +251,7 @@ The program multiplied $W$ by $V$ and got $1+0z+2z^2-z^3$, which is $U$ through 
 
 *Cost.* The pass for $n$ has $n$ multiplications and one multiplication by $r$. The total is $N(N-1)/2$ multiplications for the sums, $N$ multiplications by $r$ and one reciprocal. For $N=4$ that is $6+4$ multiplications and one reciprocal. If $U$ and $V$ are integer lists, the denominators are powers of $V_0$, so $V_0^{n+1}W_n$ is an integer. Exercise 4.7-2 asks for a recurrence that stays in the integers.
 
-**Algorithm (a power of a series by Euler's rule, TAOCP eq. 4.7-(9) as a program, added by C4 as pseudocode).** Input: $V_0=1$, $V_1..V_{N-1}$ and an exponent $\alpha$ in the field. Output: $W_0..W_{N-1}$ with $W=V^\alpha+O(z^N)$.
+**Algorithm C4.4.7.10 (a power of a series by Euler's rule, TAOCP eq. 4.7-(9) as a program, added by C4 as pseudocode).** Input: $V_0=1$, $V_1..V_{N-1}$ and an exponent $\alpha$ in the field. Output: $W_0..W_{N-1}$ with $W=V^\alpha+O(z^N)$.
 
 Node: 4.7-alg-power · Lean: not yet stated
 
@@ -283,7 +283,7 @@ So $V^{-2}=1+2z-3z^2-14z^3-8z^4+O(z^5)$. The program also computed $1/V$ by the 
 
 *Cost.* The pass for $n$ has $n$ products $V_kW_{n-k}$, $n$ multiplications by the scalar $(\alpha+1)k-n$ and one division by $n$. That is about $2n$ multiplications, as the book says. The total is $N(N-1)$ multiplications for $N$ coefficients. For $N=5$, $20$.
 
-**Algorithm (the exponential and the logarithm of a series, added by C4).** Input for the exponential: $V_0=0$ and $V_1..V_{N-1}$. Output: $W_0..W_{N-1}$ with $W=e^V+O(z^N)$. Input for the logarithm: $V_0=1$ and $V_1..V_{N-1}$. Output: $L_0..L_{N-1}$ with $L=\ln V+O(z^N)$.
+**Algorithm C4.4.7.11 (the exponential and the logarithm of a series, added by C4).** Input for the exponential: $V_0=0$ and $V_1..V_{N-1}$. Output: $W_0..W_{N-1}$ with $W=e^V+O(z^N)$. Input for the logarithm: $V_0=1$ and $V_1..V_{N-1}$. Output: $L_0..L_{N-1}$ with $L=\ln V+O(z^N)$.
 
 Node: 4.7-alg-exp-log · Lean: not yet stated
 
@@ -315,7 +315,7 @@ for n from 1 to N-1:
 
 *Cost.* The pass for $n$ has $n$ products and one scaling by $k$ per term, and one division by $n$. The exponential costs $N(N-1)$ multiplications, the same as a power. The logarithm costs about the same, less by the terms with $k=n$.
 
-**Algorithm (Lagrangian reversion, TAOCP Algorithm 4.7L).** Input: the coefficients $V_2,V_3,\ldots$ of $z=t+V_2t^2+V_3t^3+\cdots$, one at a time. Output: the coefficients $W_2,W_3,\ldots$ of $t=z+W_2z^2+\cdots$, one at a time. Here $P(t)=1+V_2t+V_3t^2+\cdots$ and $W_n=\frac1n[t^{n-1}]P^{-n}$.
+**Algorithm C4.4.7.12 (Lagrangian reversion, TAOCP Algorithm 4.7L).** Input: the coefficients $V_2,V_3,\ldots$ of $z=t+V_2t^2+V_3t^3+\cdots$, one at a time. Output: the coefficients $W_2,W_3,\ldots$ of $t=z+W_2z^2+\cdots$, one at a time. Here $P(t)=1+V_2t+V_3t^2+\cdots$ and $W_n=\frac1n[t^{n-1}]P^{-n}$.
 
 Node: Algorithm 4.7L · Lean: not yet stated
 
@@ -352,7 +352,7 @@ The pass for $n=4$ in detail: $U_1\leftarrow-6-1\cdot2=-8$. $U_2\leftarrow27-(-8
 
 *Cost.* The pass for $n$ has $\sum_{k=1}^{n-2}k=\tfrac{(n-2)(n-1)}2$ products in the division and $n-1$ in the last sum, that is $\tfrac{n(n-1)}2$ in all, and one division by $n$. The total over $n=2..N$ is $\sum_{n=2}^N\binom n2=\binom{N+1}3=\tfrac{(N-1)N(N+1)}6$ products, and $N-1$ divisions. For $N=5$ the total is $20$ (the run above has $1+3+6+10=20$ products). For $N=10$ it is $165$ and for $N=40$ it is $10660$, against $N^3/6=166.7$ and $10666.7$. The storage is the list $U$ of length $N$. The book's estimate of about $N^3/6$ multiplications is the leading term. Exercise 4.7-8 extends the algorithm to the general series $G(t)$.
 
-**Algorithm (the matrix method of Thacher, TAOCP Algorithm 4.7T).** Input: $U_n$ and $V_n$ for $n=1,2,\ldots$ of the equation $U_1z+U_2z^2+\cdots=t+V_2t^2+\cdots$, with $V_1=1$, one pair at a time. Output: $W_1,W_2,\ldots$ with $t=W_1z+W_2z^2+\cdots$.
+**Algorithm C4.4.7.13 (the matrix method of Thacher, TAOCP Algorithm 4.7T).** Input: $U_n$ and $V_n$ for $n=1,2,\ldots$ of the equation $U_1z+U_2z^2+\cdots=t+V_2t^2+\cdots$, with $V_1=1$, one pair at a time. Output: $W_1,W_2,\ldots$ with $t=W_1z+W_2z^2+\cdots$.
 
 Node: Algorithm 4.7T · Lean: not yet stated
 
@@ -390,7 +390,7 @@ Column $2$: $T_{22}=T_{11}T_{11}=4$, then $T_{12}=U_2-V_2T_{22}=1-12=-11$. Colum
 
 *Cost.* The pair $(m,n)$ costs $n-m+1$ products for $T_{mn}$ and one product $V_mT_{mn}$, that is $n-m+2$. The total for $N$ is $\sum_{n=2}^N\sum_{m=2}^n(n-m+2)=\tfrac{N(N+1)(N+2)}6-N$. For $N=4$ this is $16$. Counting by columns: column $2$ has $2$, column $3$ has $3+2=5$, column $4$ has $4+3+2=9$, total $16$. For $N=8$ it is $112$ and for $N=32$ it is $5952$, against $N^3/6=85.3$ and $5461.3$. The storage is the triangle, $N(N+1)/2$ numbers, against $N$ for Algorithm L. Exercise 4.7-9 asks for the triangle of another input.
 
-**Algorithm (reversion by Newton's method, TAOCP Algorithm 4.7N).** Input: $U_n$ and $V_n$ in batches, for $2^k\le n<2^{k+1}$, with $V_1=1$. Output: $W_n$ in batches of the same ranges.
+**Algorithm C4.4.7.14 (reversion by Newton's method, TAOCP Algorithm 4.7N).** Input: $U_n$ and $V_n$ in batches, for $2^k\le n<2^{k+1}$, with $V_1=1$. Output: $W_n$ in batches of the same ranges.
 
 Node: Algorithm 4.7N · Lean: not yet stated
 
@@ -416,7 +416,7 @@ while 2*N <= K:
 
 *Cost.* The cost of the doubling step is the cost of the composition $V(X)$ modulo $z^{2N}$, of $V'(X)$ modulo $z^N$, and of one series quotient. A direct implementation of the composition by Horner's rule multiplies $2N-1$ times two series of length $2N$, and each multiplication has at most $N(2N+1)$ coefficient products. So the first composition costs at most $B(N)=(2N-1)N(2N+1)$ products, and $B(1),B(2),B(4),B(8)=3,30,252,2040$. The sum of $B$ over the steps $N,N/2,\ldots$ is at most $\tfrac87B(N)$, because $B(N/2)\le B(N)/8$. This is cubic in $N$, so for ordinary methods of composition Algorithm N is slower than Algorithms L and T, as the book says. The book cites a composition in $O((N\log N)^{3/2})$ operations of Brent and Kung and a fast division of Exercise 4.7-6. The handbook did not reproduce them.
 
-**Analysis (the recurrence of the doubling, TAOCP eq. 4.7-(17)).** If $T(N)$ is the time of Algorithm N up to $N=2^K$, then $T(2N)=T(N)+(\text{time of the step})+O(N)$.
+**Analysis C4.4.7.15 (the recurrence of the doubling, TAOCP eq. 4.7-(17)).** If $T(N)$ is the time of Algorithm N up to $N=2^K$, then $T(2N)=T(N)+(\text{time of the step})+O(N)$.
 
 Node: 4.7-(17) · Lean: not yet stated
 
@@ -424,7 +424,7 @@ Node: 4.7-(17) · Lean: not yet stated
 
 *Example.* Let the step for size $2N$ cost $(2N)^3$ and let $T(1)=1$. Then $T(2)=1+8=9$, $T(4)=9+64=73$ and $T(8)=73+512=585$. The quotient $T(8)/8^3=1.14$ is near $8/7\approx1.143$.
 
-**Algorithm (Schröder's equation by doubling, TAOCP eqs. 4.7-(22) to (25), the method of Brent and Traub).** Input: a series $U$ with $U(0)=0$, series $W$ and $S$ and a power $n$ of $2$. Output: the polynomial $V=V_0+\cdots+V_{n-1}z^{n-1}$ with $V(U(z))=W(z)V(z)+S(z)+O(z^n)$.
+**Algorithm C4.4.7.16 (Schröder's equation by doubling, TAOCP eqs. 4.7-(22) to (25), the method of Brent and Traub).** Input: a series $U$ with $U(0)=0$, series $W$ and $S$ and a power $n$ of $2$. Output: the polynomial $V=V_0+\cdots+V_{n-1}z^{n-1}$ with $V(U(z))=W(z)V(z)+S(z)+O(z^n)$.
 
 Node: 4.7-alg-brent-traub · Lean: not yet stated
 
@@ -452,7 +452,7 @@ solve(n, W, S):                       # U is fixed, U[0] = 0
 
 *Cost.* See the analysis (26) below. The calls double at every level, and the work at the top level is dominated by the composition $V(U)$.
 
-**Analysis (the recurrence of the Brent and Traub method, TAOCP eq. 4.7-(26)).** The time $T(n)$ of the doubling method satisfies $T(2n)=2T(n)+C(n)$, where $C(n)$ is the time to compute $R$, $\hat W$ and $\hat S$.
+**Analysis C4.4.7.17 (the recurrence of the Brent and Traub method, TAOCP eq. 4.7-(26)).** The time $T(n)$ of the doubling method satisfies $T(2n)=2T(n)+C(n)$, where $C(n)$ is the time to compute $R$, $\hat W$ and $\hat S$.
 
 Node: 4.7-(26) · Lean: not yet stated
 
@@ -462,7 +462,7 @@ Node: 4.7-(26) · Lean: not yet stated
 
 *Proof.* Induction on $j$: $T(1)=(4-1)/3=1$. If $T(m)=(4m^3-m)/3$ then $T(2m)=2T(m)+(2m)^3=\tfrac{8m^3-2m}3+8m^3=\tfrac{32m^3-2m}3=\tfrac{4(2m)^3-2m}3$. $\blacksquare$
 
-**Example (the reversion of a small series by hand, added by C4).** Revert $z=t+3t^2+2t^3-t^4$ to seven terms by the three methods of the section.
+**Example C4.4.7.18 (the reversion of a small series by hand, added by C4).** Revert $z=t+3t^2+2t^3-t^4$ to seven terms by the three methods of the section.
 
 Node: 4.7-ex-reversion-run · Lean: not yet stated
 
