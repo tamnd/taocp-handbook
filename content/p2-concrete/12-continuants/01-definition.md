@@ -60,7 +60,7 @@ Lean: not stated.
 
 **Example P2.12.11.** For $n = 6$ the numbers of codes with $0, 1, 2, 3$ dashes are $1, 5, 6, 1$, the binomial coefficients $\binom60, \binom51, \binom42, \binom33$, and the sum is $13 = F_7$. So $K(x, x, x, x, x, x) = x^6 + 5x^4 + 6x^2 + 1$.
 
-**Theorem P2.12.12 (the addition law, TAOCP eq. 1.2.8(5)).** For $m \ge 1$ and $n \ge 1$,
+**Theorem P2.12.12 (the addition law).** For $m \ge 1$ and $n \ge 1$,
 $$K(x_1, \dots, x_{m+n}) = K(x_1, \dots, x_m)\,K(x_{m+1}, \dots, x_{m+n}) + K(x_1, \dots, x_{m-1})\,K(x_{m+2}, \dots, x_{m+n}).$$
 
 Lean: not stated.
@@ -79,7 +79,7 @@ All proofs count Morse codes. The recurrence of the definition splits the codes 
 
 **Example P2.12.15.** The weighted count of the codes of length $3$ with the weight $2$ for each dot is $K(2, 2, 2)$. The codes for $n = 3$ are three dots with weight $8$, a dash on $(1, 2)$ with weight $2$, and a dash on $(2, 3)$ with weight $2$. The sum is $12$, and the recurrence gives $K(2, 2) = 5$, $K(2, 2, 2) = 2 \cdot 5 + 2 = 12$.
 
-**Example P2.12.16.** For $x = 1$ the polynomial of $K(x, x, x, x, x)$ is $x^5 + 4x^3 + 3x$, with the values $\binom50, \binom41, \binom32 = 1, 4, 3$. At $x = 1$ it is $8 = F_6$.
+**Example P2.12.16.** The polynomial $K(x, x, x, x, x)$ is $x^5 + 4x^3 + 3x$, with the coefficients $\binom50, \binom41, \binom32 = 1, 4, 3$. At $x = 1$ it is $8 = F_6$.
 
 ### Exercises
 
@@ -101,4 +101,4 @@ The continuant polynomials and Euler's rule are not stated in Lean in this form.
 
 The rule is named for Euler, who studied continued fractions in the 1730s. The name continuant is older than TAOCP and comes from the 19th century. The picture of the dots and dashes is a device of exposition and has no relation to Morse's telegraph, except for the shape of the codes.
 
-TAOCP defines $K$ by the recurrence in Section 1.2.8, and gives the addition law as eq. 1.2.8(5). The proofs here count codes and are not the proofs of the book. The solutions of the exercises of 1.2.8 are in X1.
+TAOCP defines $K$ by the recurrence in Section 4.5.3. With all $x_i = 1$ the addition law is the addition law of the Fibonacci numbers, eq. 1.2.8(6), which Chapter 10 proves. The proofs here count codes and are not the proofs of the book. The solutions of the exercises of 1.2.8 are in X1.

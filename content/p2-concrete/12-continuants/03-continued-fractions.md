@@ -48,7 +48,7 @@ $$p_nq_{n-1} - p_{n-1}q_n = (-1)^{n-1}, \qquad p_nq_{n-2} - p_{n-2}q_n = (-1)^na
 If the $a_i$ are integers, then $\gcd(p_n, q_n) = 1$. The convergents satisfy
 $$\frac{p_n}{q_n} - \frac{p_{n-1}}{q_{n-1}} = \frac{(-1)^{n-1}}{q_nq_{n-1}} \quad (n \ge 1), \qquad \frac{p_n}{q_n} - \frac{p_{n-2}}{q_{n-2}} = \frac{(-1)^na_n}{q_nq_{n-2}} \quad (n \ge 2).$$
 
-Lean: not stated.
+Lean: Mathlib `SimpContFract.determinant`, in the form $p_nq_{n+1} - q_np_{n+1} = (-1)^{n+1}$ (proved in Mathlib).
 
 *Proof.* The matrix $\begin{pmatrix}p_n & p_{n-1}\\q_n & q_{n-1}\end{pmatrix}$ is a product of $n + 1$ matrices $M$, so its determinant $p_nq_{n-1} - p_{n-1}q_n$ is $(-1)^{n+1} = (-1)^{n-1}$. For the second identity, substitute $p_n = a_np_{n-1} + p_{n-2}$ and $q_n = a_nq_{n-1} + q_{n-2}$, which gives $p_nq_{n-2} - p_{n-2}q_n = a_n(p_{n-1}q_{n-2} - p_{n-2}q_{n-1}) = a_n(-1)^{n-2}$. For integers $a_i$ the first identity writes $\pm1$ as a combination of $p_n$ and $q_n$. Divide the first identity by $q_nq_{n-1}$ and the second by $q_nq_{n-2}$ to get the two differences. $\square$
 
@@ -57,11 +57,11 @@ Lean: not stated.
 **Corollary P2.12.39 (position of the convergents).** Let $x = [a_0; a_1, \dots, a_n]$ with $a_1, \dots, a_n > 0$. The even convergents $p_0/q_0 \le p_2/q_2 \le \cdots$ increase and the odd convergents $p_1/q_1 \ge p_3/q_3 \ge \cdots$ decrease. Every even convergent is at most $x$ and every odd convergent is at least $x$. For $0 \le m < n$,
 $$\left|x - \frac{p_m}{q_m}\right| \le \frac{1}{q_mq_{m+1}}.$$
 
-Lean: not stated.
+Lean: Mathlib `GenContFract.abs_sub_convs_le` for the expansion `GenContFract.of v` of a number $v$ (proved in Mathlib).
 
 *Proof.* By the second difference formula, $p_m/q_m - p_{m-2}/q_{m-2}$ has the sign $(-1)^m$ for $m \ge 2$, so the even chain increases and the odd chain decreases. By the first difference formula, $p_{m+1}/q_{m+1} - p_m/q_m$ has the sign $(-1)^m$. So an odd convergent is above the even convergent before it and above the even convergent after it. Let $e = p_{2i}/q_{2i}$ be even and $o = p_{2j+1}/q_{2j+1}$ be odd. If $j \ge i$, then $o > p_{2j}/q_{2j} \ge e$. If $j < i$, then $o \ge p_{2i-1}/q_{2i-1} > e$. So every odd convergent is above every even convergent. The number $x$ is the last convergent, so it belongs to one of the two chains, and it is at least all even and at most all odd convergents. So for $m < n$, $x$ lies between $p_m/q_m$ and $p_{m+1}/q_{m+1}$. The distance of these two is $1/(q_mq_{m+1})$, which bounds $|x - p_m/q_m|$. $\square$
 
-**Example P2.12.40.** For $x = [3; 7, 15, 1, 292] = 103993/33102$ the bound for $m = 3$ is $1/(113 \cdot 33102) < 2.7 \cdot 10^{-7}$. The convergents surround $x$ in the order $333/106 < x < 355/113 < 22/7$, that is $3.14150 < 3.14159265 < 3.14159292 < 3.14286$.
+**Example P2.12.40.** For $x = [3; 7, 15, 1, 292] = 103993/33102$ the bound for $m = 3$ is $1/(113 \cdot 33102) < 2.7 \cdot 10^{-7}$. The convergents surround $x$ in the order $333/106 < x < 355/113 < 22/7$, that is $3.14151 < 3.14159265 < 3.14159292 < 3.14286$.
 
 **Method (the continued fraction of $a/b$).** Run Euclid's algorithm on $(a, b)$ and write the quotients of the divisions. The list of quotients is the list of partial quotients of $a/b$, by Theorem P2.12.41.
 
@@ -125,15 +125,15 @@ The proofs use the matrix form for the convergents and the induction along Eucli
 
 ### Lean
 
-The finite continued fractions of this section are not stated in Lean in this form. Mathlib has a development of generalized continued fractions under the name `GenContFract`, but its statements are about the infinite expansions of real numbers and are not the statements proved here.
+Mathlib develops continued fractions under the names `GenContFract`, `SimpContFract` and `ContFract`. The expansion of a number $v$ is `GenContFract.of v`, and `GenContFract.terminates_iff_rat` says that it is finite if and only if $v$ is rational. `SimpContFract.determinant` is the first identity of the theorem on neighbouring convergents, and `GenContFract.abs_sub_convs_le` is the bound of the corollary on the position of the convergents for the expansion of a number. The continuants as polynomials in the quotients, Euclid's algorithm as a continued fraction and the inverse modulo $a$ are not stated in this form.
 
 ### Notes and history
 
 Euler studied continued fractions in the 1730s and showed that a number has a finite continued fraction if and only if it is rational. Lamé proved in 1844 the bound on the number of divisions in Euclid's algorithm, the first use of the Fibonacci numbers in the analysis of an algorithm. The convergents of an infinite continued fraction and the best rational approximations belong to P5 and P6, and the average number of divisions of Euclid's algorithm is in C4, Section 4.5.3.
 
-TAOCP defines the continuant $K$ in Section 1.2.8 and uses it in Sections 4.5.2 and 4.5.3 for the analysis of Euclid's algorithm. The table maps the equation of 1.2.8 that this chapter treats.
+TAOCP defines the continuant $K$ in Section 4.5.3 and uses it in Sections 4.5.2 and 4.5.3 for the analysis of Euclid's algorithm. The table maps the equation of 1.2.8 that this chapter treats.
 
 | TAOCP 1.2 | P2 section |
 |---|---|
-| 1.2.8 eq. 5 | 12.1 (addition law), 12.2 (from the matrices) |
+| 1.2.8 eq. 5 | 12.2 (the matrix form with all $x_i = 1$) |
 | 1.2.8, the continuant exercises (by number in X1) | 12.1 to 12.3 |

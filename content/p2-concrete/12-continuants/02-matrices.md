@@ -21,7 +21,7 @@ The determinant of $M(x)$ is $-1$, and $M(x)$ is symmetric.
 
 **Example P2.12.18.** $M(2)M(3) = \begin{pmatrix}2 & 1\\1 & 0\end{pmatrix}\begin{pmatrix}3 & 1\\1 & 0\end{pmatrix} = \begin{pmatrix}7 & 2\\3 & 1\end{pmatrix}$.
 
-**Example P2.12.19.** $M(1)^n = \begin{pmatrix}F_{n+1} & F_n\\F_n & F_{n-1}\end{pmatrix}$ is the matrix form of Section 10.1 for $n \ge 1$. For $n = 4$ it is $\begin{pmatrix}5 & 3\\3 & 2\end{pmatrix}$.
+**Example P2.12.19.** $M(1)^n = \begin{pmatrix}F_{n+1} & F_n\\F_n & F_{n-1}\end{pmatrix}$ is the matrix form of Section 10.1 and of TAOCP eq. 1.2.8(5), for $n \ge 1$. For $n = 4$ it is $\begin{pmatrix}5 & 3\\3 & 2\end{pmatrix}$.
 
 **Method (the product of the matrices of a list).** To find $M(x_1)M(x_2)\cdots M(x_n)$ multiply from the left to the right. The matrix after step $i$ is the product of the first $i$ matrices, and step $i$ costs eight multiplications and four additions. The first row of the matrix after step $i$ is the pair $(u, v)$ of the Method of Section 12.1.
 
@@ -118,4 +118,4 @@ The matrices $M(x)$ and the product formula are not stated in Lean in this form.
 
 The matrix form of the Fibonacci recurrence is old, and the matrices $M(x)$ are the matrices of the change of a continued fraction by one quotient. P6 uses them in the theory of continued fractions.
 
-The proofs of this section are the proofs of the matrix form and are not the proofs of the book. TAOCP gives the addition law as eq. 1.2.8(5), and the exercises of 1.2.8 on continuants and their solutions are in X1.
+The proofs of this section are the proofs of the matrix form and are not the proofs of the book. TAOCP gives the matrix form of the Fibonacci numbers as eq. 1.2.8(5), which is the case $x_i = 1$ of the theorem on the matrix form, and the exercises of 1.2.8 on continuants and their solutions are in X1.

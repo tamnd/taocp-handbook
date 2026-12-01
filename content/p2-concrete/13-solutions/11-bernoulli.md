@@ -20,11 +20,11 @@ reviewed_by: []
 
 **Exercise 11.1-5.** With ${4 \brace j} = 1, 7, 6, 1$ for $j = 1, \dots, 4$: $S_4(n) = \frac{n^{\underline2}}{2} + \frac{7n^{\underline3}}{3} + \frac{6n^{\underline4}}{4} + \frac{n^{\underline5}}{5}$. The expansion gives $\frac{n^5}{5} - \frac{n^4}{2} + \frac{n^3}{3} - \frac{n}{30}$. For $n = 4$: $4^{\underline2} = 12$, $4^{\underline3} = 24$, $4^{\underline4} = 24$ and $4^{\underline5} = 0$, so the sum is $6 + 56 + 36 + 0 = 98 = 0 + 1 + 16 + 81$.
 
-**Exercise 11.1-6.** Let $m$ be odd. The corollary on the factors of the power sums gives $S_m(x) = g(x(x-1))$ for a polynomial $g$. For $m = 7$, Faulhaber's formula of Section 11.2 gives $S_7(n) = \frac{n^8}{8} - \frac{n^7}{2} + \frac{7n^6}{12} - \frac{7n^4}{24} + \frac{n^2}{12}$. With $u = n^2 - n$ we have $u^2 = n^4 - 2n^3 + n^2$, $u^3 = n^6 - 3n^5 + 3n^4 - n^3$ and $u^4 = n^8 - 4n^7 + 6n^6 - 4n^5 + n^4$. Then $g(u) = \frac{u^2}{12} - \frac{u^3}{6} + \frac{u^4}{8}$ gives the coefficients $\frac18$ of $n^8$, $-\frac12$ of $n^7$, $-\frac16 + \frac68 = \frac7{12}$ of $n^6$, $\frac36 - \frac48 = 0$ of $n^5$, $\frac1{12} - \frac36 + \frac18 = -\frac7{24}$ of $n^4$, $-\frac2{12} + \frac16 = 0$ of $n^3$, and $\frac1{12}$ of $n^2$. So $g(u) = \frac{u^2(3u^2 - 4u + 2)}{24}$.
+**Exercise 11.1-6.** The corollary on the factors of the power sums gives $S_7(x) = g(x(x-1))$ for a polynomial $g$. Faulhaber's formula of Section 11.2 gives $S_7(n) = \frac{n^8}{8} - \frac{n^7}{2} + \frac{7n^6}{12} - \frac{7n^4}{24} + \frac{n^2}{12}$. With $u = n^2 - n$, $u^2 = n^4 - 2n^3 + n^2$, $u^3 = n^6 - 3n^5 + 3n^4 - n^3$ and $u^4 = n^8 - 4n^7 + 6n^6 - 4n^5 + n^4$. Then $g(u) = \frac{u^2}{12} - \frac{u^3}{6} + \frac{u^4}{8}$ gives the coefficients $\frac18$ of $n^8$, $-\frac12$ of $n^7$, $-\frac16 + \frac68 = \frac7{12}$ of $n^6$, $\frac36 - \frac48 = 0$ of $n^5$, $\frac1{12} - \frac36 + \frac18 = -\frac7{24}$ of $n^4$, $-\frac2{12} + \frac16 = 0$ of $n^3$, and $\frac1{12}$ of $n^2$. So $g(u) = \frac{u^2(3u^2 - 4u + 2)}{24}$.
 
 **Exercise 11.1-7.** Write $(2k-1)^3 = 8k^3 - 12k^2 + 6k - 1$ and sum over $1 \le k \le n$, using $\sum_{k=1}^nk^m = S_m(n+1)$ for $m \ge 1$. The sum is $8\cdot\frac{n^2(n+1)^2}{4} - 12\cdot\frac{n(n+1)(2n+1)}{6} + 6\cdot\frac{n(n+1)}{2} - n = 2n^2(n+1)^2 - 2n(n+1)(2n+1) + 3n(n+1) - n$. Expanded: $(2n^4 + 4n^3 + 2n^2) - (4n^3 + 6n^2 + 2n) + (3n^2 + 3n) - n = 2n^4 - n^2 = n^2(2n^2 - 1)$. For $n = 2$: $1 + 27 = 28 = 4 \cdot 7$.
 
-**Exercise 11.1-8.** We have $k(k+1)(k+2) = (k+2)^{\underline3}$. With $j = k + 2$ the sum is $\sum_{j=3}^{n+2}j^{\underline3} = \sum_{0 \le j < n+3}j^{\underline3} - 0$, since $j^{\underline3} = 0$ for $j = 0, 1, 2$. By Chapter 3 this is $\frac{(n+3)^{\underline4}}{4} = \frac{(n+3)(n+2)(n+1)n}{4}$. For $n = 3$: $6 + 24 + 60 = 90 = \frac{6 \cdot 5 \cdot 4 \cdot 3}{4}$.
+**Exercise 11.1-8.** The product is $k(k+1)(k+2) = (k+2)^{\underline3}$. With $j = k + 2$ the sum is $\sum_{j=3}^{n+2}j^{\underline3} = \sum_{0 \le j < n+3}j^{\underline3} - 0$, since $j^{\underline3} = 0$ for $j = 0, 1, 2$. By Chapter 3 this is $\frac{(n+3)^{\underline4}}{4} = \frac{(n+3)(n+2)(n+1)n}{4}$. For $n = 3$: $6 + 24 + 60 = 90 = \frac{6 \cdot 5 \cdot 4 \cdot 3}{4}$.
 
 **Exercise 11.1-9.** By the theorem on the first two terms, $S_m(n) = \frac{n^{m+1}}{m+1} - \frac{n^m}{2} + O(n^{m-1})$. Divide by $n^{m+1}$: the limit is $\frac1{m+1}$. Subtract $\frac{n^{m+1}}{m+1}$ and divide by $n^m$: the limit is $-\frac12$. For $m = 0$ the second limit is $0$, since $S_0(n) = n$ and the formula has no term $-\frac12n^0$. So the claim of the second limit is for $m \ge 1$.
 
@@ -44,11 +44,10 @@ reviewed_by: []
 
 **Exercise 11.2-6.** In the proof of the theorem on the odd Bernoulli numbers, $\frac{z}{e^z - 1} + \frac z2 = \frac z2\cdot\frac{e^z + 1}{e^z - 1} = \frac z2\coth\frac z2$, and the left side is $\sum_nB_{2n}\frac{z^{2n}}{(2n)!}$. Replace $z$ by $2z$: $z\coth z = \sum_nB_{2n}\frac{(2z)^{2n}}{(2n)!} = \sum_n\frac{2^{2n}B_{2n}}{(2n)!}z^{2n}$. The terms up to $z^4$ are $1 + \frac{4 \cdot\frac16}{2}z^2 + \frac{16 \cdot(-\frac1{30})}{24}z^4 = 1 + \frac{z^2}{3} - \frac{z^4}{45}$. Check with $\coth z = \frac1z + \frac z3 - \frac{z^3}{45} + \cdots$.
 
-**Exercise 11.2-7.** The sum is $S_{10}(1001)$. The terms of the polynomial for $n = 1001$ are
-$$\frac{1001^{11}}{11} = 91914105939132951120924095910091,\qquad -\frac{1001^{10}}{2} = -\frac{1010045120210252210120045010001}{2},$$
-$$\frac{5 \cdot 1001^9}{6} = \frac{5045180420630630420180045005}{6},\qquad -1001^7 = -1007021035035021007001,$$
-$$1001^5 = 1005010010005001,\qquad -\frac{1001^3}{2} = -\frac{1003003001}{2},\qquad \frac{5 \cdot 1001}{66} = \frac{455}{6}.$$
-Their sum is $91409924241424243424241924242500$.
+**Exercise 11.2-7.** The sum is $S_{10}(21)$. The terms of the polynomial for $n = 21$ are
+$$\frac{21^{11}}{11} = \frac{350277500542221}{11},\qquad -\frac{21^{10}}{2} = -\frac{16679880978201}{2},\qquad \frac{5 \cdot 21^9}{6} = \frac{1323800077635}{2},$$
+$$-21^7 = -1801088541,\qquad 21^5 = 4084101,\qquad -\frac{21^3}{2} = -\frac{9261}{2},\qquad \frac{5 \cdot 21}{66} = \frac{35}{22}.$$
+Their sum is $24163571680850$. Direct addition of $1, 1024, 59049, \dots, 10240000000000$ gives the same number.
 
 **Exercise 11.2-8.** For $m = 3$: $\sum_{k=1}^nk^3 = \frac14\bigl(n^4 + 4 \cdot\frac12n^3 + 6 \cdot\frac16n^2 + 0\bigr) = \frac{n^4 + 2n^3 + n^2}{4} = \frac{n^2(n+1)^2}{4}$. For $m = 4$: $\frac15\bigl(n^5 + 5 \cdot\frac12n^4 + 10 \cdot\frac16n^3 + 0 + 5(-\frac1{30})n\bigr) = \frac{n^5}{5} + \frac{n^4}{2} + \frac{n^3}{3} - \frac n{30}$. For $n = 3$: $\frac{9 \cdot 16}{4} = 36 = 1 + 8 + 27$, and $\frac{243}{5} + \frac{81}{2} + 9 - \frac1{10} = 48.6 + 40.5 + 9 - 0.1 = 98 = 1 + 16 + 81$.
 
@@ -70,6 +69,6 @@ Their sum is $91409924241424243424241924242500$.
 
 **Exercise 11.3-7.** The left side is $0 + 1 + 16 = 17$. On the right, $\int_0^3x^4\,dx = \frac{243}{5} = 48.6$, then $-\frac12(81 - 0) = -40.5$, $\frac{B_2}{2!}(f'(3) - f'(0)) = \frac1{12}\cdot108 = 9$, $\frac{B_4}{4!}(f'''(3) - f'''(0)) = -\frac1{720}\cdot72 = -0.1$ and $\frac{B_6}{6!}\bigl(f^{(5)}(3) - f^{(5)}(0)\bigr) = 0$, since $f^{(5)} = 0$. The sum is $48.6 - 40.5 + 9 - 0.1 = 17$. The terms with odd $j \ge 3$ are $0$.
 
-**Exercise 11.3-8.** With $n = 20$: $\ln 20 = 2.995732274$, $\gamma = 0.5772156649$, $\frac1{2n} = 0.025$, $-\frac1{12n^2} = -0.000208333$ and $\frac1{120n^4} = 0.0000000521$. The sum is $3.59773965720$. Since $H_{20} = 3.59773965714$, the error is $6.0 \cdot 10^{-11}$, which is nearly the size of the next term $\frac1{252n^6} = 6.2 \cdot 10^{-11}$ of the series.
+**Exercise 11.3-8.** With $n = 20$: $\ln 20 = 2.995732274$, $\gamma = 0.5772156649$, $\frac1{2n} = 0.025$, $-\frac1{12n^2} = -0.000208333$ and $\frac1{120n^4} = 0.0000000521$. The sum is $3.59773965721$. Since $H_{20} = 3.59773965714$, the error is $6.18 \cdot 10^{-11}$, which is nearly the size of the next term $\frac1{252n^6} = 6.20 \cdot 10^{-11}$ of the series.
 
 **Exercise 11.3-9.** By the table, $\zeta(2)^2 = \frac{\pi^4}{36}$, and $\frac{\pi^4}{36} = \frac{90}{36}\cdot\frac{\pi^4}{90} = \frac52\zeta(4)$. Next, $\zeta(2)\zeta(4) = \frac{\pi^2}{6}\cdot\frac{\pi^4}{90} = \frac{\pi^6}{540}$ and $\zeta(6) = \frac{\pi^6}{945}$, so $\zeta(2)\zeta(4) = \frac{945}{540}\zeta(6) = \frac74\zeta(6)$. Numerically $1.644934 \cdot 1.082323 = 1.780350$ and $\frac74 \cdot 1.017343 = 1.780350$.
