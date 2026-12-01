@@ -1,7 +1,7 @@
 ---
 title: Arrays, triangles and sparse matrices
 follows: "2.2.6"
-nodes: [2.2.6-(1), 2.2.6-(5), 2.2.6-res-bounds, 2.2.6-(7), 2.2.6-(8), 2.2.6-(9), 2.2.6-(10), 2.2.6-alg-query, 2.2.6-(11), 2.2.6-(13), 2.2.6-res-inverse, 2.2.6-alg-S]
+nodes: [2.2.6-(1), 2.2.6-(5), TAV7PCTGKB, 2.2.6-(7), 2.2.6-(8), 2.2.6-(9), 2.2.6-(10), 2.2.6-alg-query, 2.2.6-(11), 2.2.6-(13), 2.2.6-res-inverse, 2.2.6-alg-S]
 sources: [Knu97]
 reads_with: []
 requires: [C2.2.2, C2.2.4]
@@ -65,9 +65,9 @@ Node: 2.2.6-(5) · Lean: not yet stated
 
 *Example.* Take an array with the ranges $0..3$, $0..5$, $0..2$, so $d = (3, 5, 2)$ and there are $4 \cdot 6 \cdot 3 = 72$ elements. With $c = 1$ the strides are $a = (18, 3, 1)$. With $c = 2$ they are $(36, 6, 2)$. Let the base be $1000$. The element $A[2,4,1]$ has the address $1000 + 2 \cdot 18 + 4 \cdot 3 + 1 = 1049$ for $c = 1$, and $1000 + 2 \cdot 36 + 4 \cdot 6 + 2 = 1098$ for $c = 2$. The offset $49$ reads as the digits $2, 4, 1$ in the mixed radix $(4, 6, 3)$, since $2 \cdot 18 + 4 \cdot 3 + 1 = 49$. A program listed all 72 addresses for $c = 1$ and found the numbers $1000$ to $1071$ once each.
 
-**Result (arbitrary bounds, the case of TAOCP exercise 2.2.6-2).** Let $l_r \le I_r \le u_r$ for each $r$. Put $e_r = u_r - l_r + 1$ and $a_r = c \prod_{s > r} e_s$. Then $\mathrm{LOC}(A[I_1, \ldots, I_k]) = L_0 + \sum_r a_r (I_r - l_r)$.
+**Result (arbitrary bounds, TAOCP exercise 2.2.6-2).** Let $l_r \le I_r \le u_r$ for each $r$. Put $e_r = u_r - l_r + 1$ and $a_r = c \prod_{s > r} e_s$. Then $\mathrm{LOC}(A[I_1, \ldots, I_k]) = L_0 + \sum_r a_r (I_r - l_r)$.
 
-Node: 2.2.6-res-bounds · Lean: not yet stated
+Node: TAV7PCTGKB · Lean: not yet stated
 
 *Proof.* Put $I'_r = I_r - l_r$. Then $0 \le I'_r \le e_r - 1$, and the order of the elements is the same. The theorem above with $d_r = e_r - 1$ gives the formula. $\blacksquare$
 
@@ -161,7 +161,7 @@ Node: 2.2.6-res-inverse · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Query on many lists (several lists through one node).** A table of people has a node for each person, and each node has the three link fields SEX, AGE and EYES. For each value of an attribute, the nodes with that value form a list. The task is to find the nodes that are in three given lists at once, for example the lists of women, of age $22$, and with blue eyes.
+**Algorithm C2.2.2.6.8 (a query on several lists through one node).** A table of people has a node for each person, and each node has the three link fields SEX, AGE and EYES. For each value of an attribute, the nodes with that value form a list. The task is to find the nodes that are in three given lists at once, for example the lists of women, of age $22$, and with blue eyes.
 
 Node: 2.2.6-alg-query · Lean: not yet stated
 
@@ -194,7 +194,7 @@ while none of p, q, r is nil:
 
 The output is the nodes $7$ and $4$. A direct test of the three conditions on the $8$ people gives the same two.
 
-**Algorithm S (the pivot step on a sparse matrix, TAOCP Algorithm 2.2.6S).** Given the node structure above and a pointer PIV to the pivot node, the algorithm does the pivot step of the last definition in place. It uses a table PTR[$j$] with one pointer for each column. It inserts the nodes that become nonzero and deletes the nodes that become zero.
+**Algorithm C2.2.2.6.9 (the pivot step on a sparse matrix, TAOCP Algorithm 2.2.6S).** Given the node structure above and a pointer PIV to the pivot node, the algorithm does the pivot step of the last definition in place. It uses a table PTR[$j$] with one pointer for each column. It inserts the nodes that become nonzero and deletes the nodes that become zero.
 
 Node: 2.2.6-alg-S · Lean: not yet stated
 
@@ -228,7 +228,7 @@ S8              move PTR[j] up until UP(PTR[j]) = P1
 
 *Why it holds.* The walk over the pivot row and the walk over the row $i$ both go from right to left, so P1 never needs to go back. The pointer PTR[$j$] only goes up, since the rows are handled from the bottom to the top. A new node of the row $i$ in the column $j$ must go to the left of P in the row and above the node PTR[$j$] in the column, and S6 finds the two places. A deleted node P1 has P at its right and PTR[$j$] below it, and S8 finds PTR[$j$]. The pivot column entry is changed after the row, since S7 needs $c$. The pivot row is not a row of the loop S3, since its elements are already $b/a$ and $1/a$.
 
-*Cost.* Let $k$ be the number of nodes of the pivot row, and $r$ the number of rows, other than the pivot row, that have a node in the pivot column. S2 runs $k$ times. S3 handles $r$ nodes. For each of them, S4 and S7 run $k - 1$ times, so the arithmetic is $r(k-1)$ updates. The walk in each row $i$ is at most the length of the row, and the walk of each PTR[$j$] is at most the length of the column $j$, since they move only in one direction. So the time is about $k + r(k-1)$ plus the lengths of the touched rows and columns. A dense matrix of order $n$ takes $(n-1)^2$ updates for each pivot step, whatever the zeros.
+*Cost.* Let $k$ be the number of nodes of the pivot row, and $r$ the number of rows, other than the pivot row, that have a node in the pivot column. S2 runs $k + 1$ times, once for each node of the pivot row and once for its head. S3 runs $r + 2$ times: for the $r$ rows, for the pivot row, which it skips, and for the head of the pivot column. For each of the $r$ rows, S4 runs $k + 1$ times and S7 runs $k - 1$ times, so the arithmetic is $r(k-1)$ updates. The walk in each row $i$ is at most the length of the row, and the walk of each PTR[$j$] is at most the length of the column $j$, since they move only in one direction. So the time is about $k + r(k-1)$ plus the lengths of the touched rows and columns. A dense matrix of order $n$ takes $(n-1)^2$ updates for each pivot step, whatever the zeros.
 
 *Run.* The matrix is the one of the definition above, with the pivot $(2,1)$. The table shows each step that ran, with the values after it. The pivot row has $k = 2$ nodes and the pivot column has $r = 2$ other rows, so the counts are S2: $3$ (two nodes and the head), S3: $4$ (two rows, the pivot row, the head), S4: $6$, S5: $2$, S6: $1$, S7: $2$, S8: $1$, with S1, so $20$ steps in all.
 
@@ -259,36 +259,36 @@ The lists after the run, in link order, are: row 1: (1,2)=3. Row 2: (2,4)=5/2, (
 
 ### The exercises
 
-The table has the 24 exercises of Section 2.2.6. No solution of this section is in X1 yet, so the Kind column is not set.
+The table has the 24 exercises of Section 2.2.6. The Kind column is the kind that X1 gives to its solution.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 2.2.6-1 | 17 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-2 | 21 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-3 | 21 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-4 | 22 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-5 | 20 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-6 | 24 | M | not set | not yet stated | not in X1 yet |
-| 2.2.6-7 | 23 | M | not set | not yet stated | not in X1 yet |
-| 2.2.6-8 | 33 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-9 | 22 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-10 | 26 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-11 | 11 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-12 | 20 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-13 | 22 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-14 | 22 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-15 | 29 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-16 | 25 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-17 | 26 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-18 | 22 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-19 | 31 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-20 | 20 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-21 | 20 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-22 | 25 | M | not set | not yet stated | not in X1 yet |
-| 2.2.6-23 | 23 | | not set | not yet stated | not in X1 yet |
-| 2.2.6-24 | 25 | | not set | not yet stated | not in X1 yet |
+| 2.2.6-1 | 17 | | K3 | not yet stated | X1, Exercise 2.2.6-1 |
+| 2.2.6-2 | 21 | ▶ | K3 | not yet stated | X1, Exercise 2.2.6-2 |
+| 2.2.6-3 | 21 | | K3 | not yet stated | X1, Exercise 2.2.6-3 |
+| 2.2.6-4 | 22 | | K3 | not yet stated | X1, Exercise 2.2.6-4 |
+| 2.2.6-5 | 20 | | K6 | not yet stated | X1, Exercise 2.2.6-5 |
+| 2.2.6-6 | 24 | ▶ M | K1 | not yet stated | X1, Exercise 2.2.6-6 |
+| 2.2.6-7 | 23 | M | K3 | not yet stated | X1, Exercise 2.2.6-7 |
+| 2.2.6-8 | 33 | | K5 | not yet stated | X1, Exercise 2.2.6-8 |
+| 2.2.6-9 | 22 | | K5 | not yet stated | X1, Exercise 2.2.6-9 |
+| 2.2.6-10 | 26 | | informal | not yet stated | X1, Exercise 2.2.6-10 |
+| 2.2.6-11 | 11 | | K3 | not yet stated | X1, Exercise 2.2.6-11 |
+| 2.2.6-12 | 20 | ▶ | K3 | not yet stated | X1, Exercise 2.2.6-12 |
+| 2.2.6-13 | 22 | ▶ | informal | not yet stated | X1, Exercise 2.2.6-13 |
+| 2.2.6-14 | 22 | | K5 | not yet stated | X1, Exercise 2.2.6-14 |
+| 2.2.6-15 | 29 | ▶ | K6 | not yet stated | X1, Exercise 2.2.6-15 |
+| 2.2.6-16 | 25 | | K5 | not yet stated | X1, Exercise 2.2.6-16 |
+| 2.2.6-17 | 26 | | K5 | not yet stated | X1, Exercise 2.2.6-17 |
+| 2.2.6-18 | 22 | | K3 | not yet stated | X1, Exercise 2.2.6-18 |
+| 2.2.6-19 | 31 | | K5 | not yet stated | X1, Exercise 2.2.6-19 |
+| 2.2.6-20 | 20 | | K1 | not yet stated | X1, Exercise 2.2.6-20 |
+| 2.2.6-21 | 20 | | K3 | not yet stated | X1, Exercise 2.2.6-21 |
+| 2.2.6-22 | 25 | M | K3 | not yet stated | X1, Exercise 2.2.6-22 |
+| 2.2.6-23 | 23 | | K3 | not yet stated | X1, Exercise 2.2.6-23 |
+| 2.2.6-24 | 25 | ▶ | K5 | not yet stated | X1, Exercise 2.2.6-24 |
 
-Exercises 1 to 5 are on the address functions of boxes and triangles, and the first three follow the theorem and the result on bounds. Exercises 6 to 8 extend the triangle to three indices, and the packing of two triangles to the packing of six tetrahedra. Exercises 9 and 10 are on the query of many lists, and they are a good test of the algorithm above. Exercises 11 to 17 are on the sparse matrix: the storage, the values at S7, the reason for the circular lists, the program in MIXAL, the copy and the product. Exercises 18 and 19 are on the inverse of a matrix by pivot steps, and exercises 20 to 24 are on other allocation functions, among them the sparse array trick of exercise 24.
+Exercises 1 to 5 are on the address functions of boxes and triangles: nodes of two words (1), general bounds, which is the result above (2), the triangle with indices from $1$ and the upper triangle, which are in the theorem on triangles (3 and 4), and a fetch in one MIX instruction (5). Exercises 6 to 8 go to tetrahedral arrays: two of them in one box (6), $k$ indices (7), and six of them packed together (8). Exercises 9 and 10 are on the query of many lists, and they are a good test of the algorithm above. Exercises 11 to 17 are on the sparse matrix: the storage (11), the values at S7 (12), the reason for the circular lists (13), the time saved over a dense pivot step (14), the program in MIXAL (15), the copy (16) and the product (17). Exercises 18 and 19 are on the inverse of a matrix by pivot steps, and exercises 20 to 24 are on other allocation functions, among them the sparse array trick of exercise 24.
 
 ### Lean
 

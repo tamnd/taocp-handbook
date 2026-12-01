@@ -1,7 +1,7 @@
 ---
 title: Two-way links and a discrete simulation
 follows: "2.2.5"
-nodes: [2.2.5-(1), 2.2.5-(3), 2.2.5-(4), 2.2.5-(5), 2.2.5-(6), 2.2.5-alg-U, 2.2.5-alg-E, 2.2.5-alg-D, 2.2.5-prog-agenda, 2.2.5-anal-profile]
+nodes: [2.2.5-(1), 2.2.5-(3), 2.2.5-(4), 2.2.5-(5), 2.2.5-thm-twoway, 2.2.5-(6), 2.2.5-alg-U, 2.2.5-alg-E, 2.2.5-alg-D, 2.2.5-prog-agenda, 2.2.5-anal-profile]
 sources: [Knu97]
 reads_with: []
 requires: [C2.2.4, C1.3.1]
@@ -67,6 +67,8 @@ Node: 2.2.5-(5) · Lean: not yet stated
 
 **Theorem C2.2.2.5.5 (the operations keep the two-way condition).** If a list with a head satisfies the two-way condition, then the deletion of an item $X$ and the insertion of a new node next to a node of the list give a list that satisfies the two-way condition.
 
+Node: 2.2.5-thm-twoway · Lean: not yet stated
+
 *Proof.* Let $L = \mathrm{LLINK}(X)$ and $R = \mathrm{RLINK}(X)$ before the deletion. By the condition, $\mathrm{RLINK}(L) = X$ and $\mathrm{LLINK}(R) = X$. The deletion sets $\mathrm{RLINK}(L) \leftarrow R$ and $\mathrm{LLINK}(R) \leftarrow L$. Now $\mathrm{RLINK}(L) = R$ and $\mathrm{LLINK}(R) = L$, so the condition holds for $L$ and for $R$. If $L = R$, as in a list with one item, both assignments act on the head and the head is $(H, H)$. No other node has a link that changed, and no remaining node has a link to $X$, because the only links to $X$ were $\mathrm{RLINK}(L)$ and $\mathrm{LLINK}(R)$.
 
 For the insertion to the right of $X$, let $R = \mathrm{RLINK}(X)$ before the insertion. The new node has $\mathrm{LLINK}(P) = X$ and $\mathrm{RLINK}(P) = R$. After the last two assignments, $\mathrm{LLINK}(R) = P$ and $\mathrm{RLINK}(X) = P$. So $\mathrm{RLINK}(\mathrm{LLINK}(P)) = \mathrm{RLINK}(X) = P$ and $\mathrm{LLINK}(\mathrm{RLINK}(P)) = \mathrm{LLINK}(R) = P$. For $X$ and $R$ the condition holds with $P$ between them, and no other link changed. The case $R = X$, the head of an empty list, works the same way. The insertion to the left is the mirror image. $\square$
@@ -109,9 +111,9 @@ CYCLE:     C := RLINK1(WAIT); TIME := NEXTTIME(C)
 
 *Cost.* SORTIN compares $\mathrm{NEXTTIME}(P)$ with $t$ once for each node from the right end to the place of $C$, and once more at the stopping node. If $k$ nodes of the agenda have a time larger than $t$, SORTIN makes $k + 1$ comparisons. The scan from the right is a good choice when a new activity is likely to be late, as for a user who waits for a long time. IMMED and DELETEW take a fixed number of steps. DELETEW works for a node at any place, which is the reason for the double links.
 
-*Run.* The program that made the history below counted $24$ insertions into the agenda, with $65$ comparisons in total, about $2.7$ per insertion. The agenda never had more than $5$ nodes. The book gives the profile of a longer run of its own program, in which the loop of the scan was the most frequent part, and the same loop would be the first one to improve.
+*Run.* The program that made the history below called SORTIN $22$ times, with $62$ comparisons in total, about $2.8$ per call, and put a node at the front of the agenda $2$ times. The agenda never had more than $5$ nodes, USER1 included. The book gives the profile of a longer run of its own program, in which the loop of the scan was the most frequent part, and the same loop would be the first one to improve.
 
-**Coroutine 2.2.5U (the users, TAOCP Coroutine 2.2.5U).** A user enters, calls the elevator, waits in the queue of the floor, gets in, rides, and leaves. A user can give up while waiting.
+**Algorithm C2.2.2.5.8 (the users, TAOCP Coroutine 2.2.5U).** A user enters, calls the elevator, waits in the queue of the floor, gets in, rides, and leaves. A user can give up while waiting.
 
 Node: 2.2.5-alg-U · Lean: not yet stated
 
@@ -140,7 +142,7 @@ U6: (sent by E4 at the destination) the user leaves ELEVATOR and the system
 
 *Cost.* A user does constant work for each step. The user nodes are taken from AVAIL and returned to it, and the number of nodes in use is the number of users in the system.
 
-**Coroutine 2.2.5E (the elevator, TAOCP Coroutine 2.2.5E).** The elevator has a floor FLOOR, a state STATE with the values GOINGUP, GOINGDOWN and NEUTRAL, and the flags D1 (people move), D2 (zero when the elevator has been still for 30 seconds or more) and D3 (the doors are open and nobody moves). The call tables are CALLUP, CALLCAR and CALLDOWN, one value for each floor. Times are in tenths of a second.
+**Algorithm C2.2.2.5.9 (the elevator, TAOCP Coroutine 2.2.5E).** The elevator has a floor FLOOR, a state STATE with the values GOINGUP, GOINGDOWN and NEUTRAL, and the flags D1 (people move), D2 (zero when the elevator has been still for 30 seconds or more) and D3 (the doors are open and nobody moves). The call tables are CALLUP, CALLCAR and CALLDOWN, one value for each floor. Times are in tenths of a second.
 
 Node: 2.2.5-alg-E · Lean: not yet stated
 
@@ -179,7 +181,7 @@ E9: D2 := 0; run subroutine D
 
 *Cost.* An activity E7 or E8 runs once for each floor passed. The steps E4 repeat once for each person who gets in or out. The rest is constant for each stop.
 
-**Subroutine 2.2.5D (the decision, TAOCP Subroutine 2.2.5D).** Subroutine D picks a direction when the elevator is NEUTRAL. It is run by U2, E6 and E9.
+**Algorithm C2.2.2.5.10 (the decision, TAOCP Subroutine 2.2.5D).** Subroutine D picks a direction when the elevator is NEUTRAL. It is run by U2, E6 and E9.
 
 Node: 2.2.5-alg-D · Lean: not yet stated
 
@@ -200,7 +202,7 @@ D5: if the elevator is at E1 and j != 2: schedule E6 after 20
 
 *Cost.* A fixed number of steps, with one scan of the five floors in D3.
 
-*Run.* The elevator is at floor $2$ in the state NEUTRAL with the doors closed, at E1, with no call. One user enters at time $0$ on floor $0$ and wants floor $2$, with $400$ time units of patience. The program of the coroutines was run on a model that keeps WAIT as a real doubly linked list and checks the two-way condition after each change. Each row shows the activity run, its effect, and the agenda after it. The agenda always holds a far node USER1 at time $100000$ for the next user, which is not shown. The activity names carry the time: E8@96 means that the elevator continues at E8 at time $96$.
+*Run.* The elevator is at floor $2$ in the state NEUTRAL with the doors closed, at E1, with no call. One user enters at time $0$ on floor $0$ and wants floor $2$, with $400$ time units of patience. The program of the coroutines was run on a model that keeps WAIT as a real doubly linked list and checks the two-way condition after each change. Each row shows the activity run, its effect, and the agenda after it. The agenda always holds a far node USER1 at time $100000$ for the next user, which is not shown. The activity names carry the time: E8@96 means that the elevator continues at E8 at time $96$. When E4 sends a user to U5 or U6, the node of the user goes to the front of the agenda with the current time, and E4 then waits $25$ units. So the user acts before any other activity, and among activities with equal times the one put in the agenda first acts first.
 
 | Time | Step | Effect | FLOOR, STATE | Agenda after the step |
 |---|---|---|---|---|
@@ -210,28 +212,27 @@ D5: if the elevator is at E1 and j != 2: schedule E6 after 20
 | 96 | E8 | no call at floor 1, the car goes on to floor 0 | 0, GOINGDOWN | E8@157, U4@400 |
 | 157 | E8 | CALLUP[0] is set and no call is below, so the car stops | 0, GOINGDOWN | E2@180, U4@400 |
 | 180 | E2, E3 | STATE becomes NEUTRAL, the calls of floor 0 are cleared, the doors open, E9 is set to 480 and E5 to 256 | 0, NEUTRAL | E4@200, E5@256, U4@400, E9@480 |
-| 200 | E4 | the user gets in (U5): CALLCAR[2] is set, STATE becomes GOINGUP, E5 moves to 225, U4 is cancelled | 0, GOINGUP | E5@225, E4@225, E9@480 |
-| 225 | E5 | D1 is not zero, the doors flutter, E5 repeats at 265 | 0, GOINGUP | E4@225, E5@265, E9@480 |
-| 225 | E4 | QUEUE[0] is empty, D1 becomes 0 and D3 nonzero | 0, GOINGUP | E5@265, E9@480 |
-| 265 | E5 | D1 is zero, the doors close, E6 is set to 285 | 0, GOINGUP | E6@285, E9@480 |
-| 285 | E6 | CALLUP[0] cleared, D2 is nonzero, so E9 is cancelled | 0, GOINGUP | E7@300 |
-| 300 | E7 | the car leaves floor 0 and is on floor 1 | 1, GOINGUP | E7@351 |
-| 351 | E7 | no call at floor 1, the car goes on to floor 2 | 2, GOINGUP | E7@402 |
-| 402 | E7 | CALLCAR[2] is set, so the car stops | 2, GOINGUP | E2@416 |
-| 416 | E2, E3 | STATE becomes NEUTRAL, the calls of floor 2 are cleared, the doors open, E9 is set to 716 and E5 to 492 | 2, NEUTRAL | E4@436, E5@492, E9@716 |
-| 436 | E4 | the user leaves (U6) | 2, NEUTRAL | E4@461, E5@492, E9@716 |
-| 461 | E4 | nobody else, D1 becomes 0 and D3 nonzero | 2, NEUTRAL | E5@492, E9@716 |
-| 492 | E5 | D1 is zero, the doors close, E6 is set to 512 | 2, NEUTRAL | E6@512, E9@716 |
-| 512 | E6 | subroutine D finds no call, the state stays NEUTRAL, the elevator waits at E1 | 2, NEUTRAL | E9@716 |
-| 716 | E9 | D2 becomes 0, subroutine D finds no call and does nothing | 2, NEUTRAL | empty |
+| 200 | E4, U5 | E4 sends the user to U5 and waits 25; U5 runs at once: U4 is cancelled, the user gets in, CALLCAR[2] is set, STATE becomes GOINGUP, and E5 moves to 225 | 0, GOINGUP | E4@225, E5@225, E9@480 |
+| 225 | E4 | QUEUE[0] is empty, D1 becomes 0 and D3 nonzero | 0, GOINGUP | E5@225, E9@480 |
+| 225 | E5 | D1 is zero, the doors close, E6 is set to 245 | 0, GOINGUP | E6@245, E9@480 |
+| 245 | E6 | CALLUP[0] cleared, D2 is nonzero, so E9 is cancelled | 0, GOINGUP | E7@260 |
+| 260 | E7 | the car leaves floor 0 and is on floor 1 | 1, GOINGUP | E7@311 |
+| 311 | E7 | no call at floor 1, the car goes on to floor 2 | 2, GOINGUP | E7@362 |
+| 362 | E7 | CALLCAR[2] is set, so the car stops | 2, GOINGUP | E2@376 |
+| 376 | E2, E3 | STATE becomes NEUTRAL, the calls of floor 2 are cleared, the doors open, E9 is set to 676 and E5 to 452 | 2, NEUTRAL | E4@396, E5@452, E9@676 |
+| 396 | E4, U6 | E4 sends the user to U6 and waits 25; the user leaves | 2, NEUTRAL | E4@421, E5@452, E9@676 |
+| 421 | E4 | nobody else, D1 becomes 0 and D3 nonzero | 2, NEUTRAL | E5@452, E9@676 |
+| 452 | E5 | D1 is zero, the doors close, E6 is set to 472 | 2, NEUTRAL | E6@472, E9@676 |
+| 472 | E6 | subroutine D finds no call and takes $j = 2$, the state stays NEUTRAL, the elevator waits at E1 | 2, NEUTRAL | E9@676 |
+| 676 | E9 | D2 becomes 0, subroutine D finds no call and does nothing | 2, NEUTRAL | empty |
 
-The user waits $200$ time units for the doors to open on floor $0$ (20 seconds), gets in, and leaves the car at time $436$. The cancellation of U4 at time $200$ is the case where the doubly linked agenda is needed: the node of the user is somewhere in the middle of the agenda, at the time $400$, and it is deleted by its address. The cancellation of E9 at time $285$ is the same operation.
+The user waits $200$ time units for the doors to open on floor $0$ (20 seconds), gets in, and leaves the car at time $396$. At time $225$ two activities are due. E4 was put in the agenda before U5 moved E5 to $225$, so E4 acts first and sets D1 to $0$, and E5 then closes the doors at once. This is the purpose of the delay of $25$ in U5: E4 must set D1 before E5 tests it. The cancellation of U4 at time $200$ is the case where the doubly linked agenda is needed: the node of the user is somewhere in the middle of the agenda, at the time $400$, and it is deleted by its address. The cancellation of E9 at time $245$ is the same operation.
 
-**Analysis C2.2.2.5.8 (the counts of a profile, TAOCP Section 2.2.5).** A profile of a run counts how many times each instruction runs, and shows which part of the program needs work. For the simulation, the quantities of interest are the number of calls of SORTIN, the number of comparisons in its loop, and the number of runs of CYCLE.
+**Analysis C2.2.2.5.11 (the counts of a profile, TAOCP Section 2.2.5).** A profile of a run counts how many times each instruction runs, and shows which part of the program needs work. For the simulation, the quantities of interest are the number of calls of SORTIN, the number of comparisons in its loop, and the number of runs of CYCLE.
 
 Node: 2.2.5-anal-profile · Lean: not yet stated
 
-*Explanation.* In the history above, SORTIN ran $24$ times and made $65$ comparisons. Each activity that waits for time to pass costs one SORTIN, and each stop of the elevator costs a few. The loop of the scan is the part that grows with the number of nodes in the agenda, since each comparison passes one node. In a run with many users the loop dominates. The book reports this for a run of $10000$ time units with $26$ users, and observes that the loop of SORTIN runs more often than any other. A cheap gain is to write the body of DELETEW in the place of its call in CYCLE.
+*Explanation.* In the history above, SORTIN ran $22$ times and made $62$ comparisons. Each activity that waits for time to pass costs one SORTIN, and each stop of the elevator costs a few. The loop of the scan is the part that grows with the number of nodes in the agenda, since each comparison passes one node. In a run with many users the loop dominates. The book reports this for a run of $10000$ time units with $26$ users, and observes that the loop of SORTIN runs more often than any other. A cheap gain is to write the body of DELETEW in the place of its call in CYCLE.
 
 *Example.* If the agenda holds $n$ nodes and a new node is later than $j$ of them, the scan from the right makes $n - j + 1$ comparisons, and a scan from the left would make $j + 1$. In the history, the node USER1 at time $100000$ is at the right end, so each scan from the right passes it, and a scan from the left would stop before it.
 
@@ -242,8 +243,8 @@ The table has the 12 exercises of Section 2.2.5. The Kind column is the kind tha
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 2.2.5-1 | 21 | | K5 | not yet stated | X1, Exercise 2.2.5-1 |
-| 2.2.5-2 | 22 | | informal | not yet stated | X1, Exercise 2.2.5-2 |
-| 2.2.5-3 | 22 | | informal | not yet stated | X1, Exercise 2.2.5-3 |
+| 2.2.5-2 | 22 | ▶ | informal | not yet stated | X1, Exercise 2.2.5-2 |
+| 2.2.5-3 | 22 | ▶ | informal | not yet stated | X1, Exercise 2.2.5-3 |
 | 2.2.5-4 | 24 | | informal | not yet stated | X1, Exercise 2.2.5-4 |
 | 2.2.5-5 | 20 | | K1 | not yet stated | X1, Exercise 2.2.5-5 |
 | 2.2.5-6 | 23 | | K5 | not yet stated | X1, Exercise 2.2.5-6 |
@@ -251,10 +252,10 @@ The table has the 12 exercises of Section 2.2.5. The Kind column is the kind tha
 | 2.2.5-8 | 21 | | K6 | not yet stated | X1, Exercise 2.2.5-8 |
 | 2.2.5-9 | 23 | | K6 | not yet stated | X1, Exercise 2.2.5-9 |
 | 2.2.5-10 | 40 | | informal | not yet stated | X1, Exercise 2.2.5-10 |
-| 2.2.5-11 | 21 | | K5 | not yet stated | X1, Exercise 2.2.5-11 |
-| 2.2.5-12 | 22 | | informal | not yet stated | X1, Exercise 2.2.5-12 |
+| 2.2.5-11 | 21 | ▶ | K5 | not yet stated | X1, Exercise 2.2.5-11 |
+| 2.2.5-12 | 22 | ▶ | informal | not yet stated | X1, Exercise 2.2.5-12 |
 
-Exercises 1 and 2 are on the doubly linked list as a deque: the operations at the left end, and the reason why a singly linked list cannot do the same. Do them first, with the definitions above. Exercises 3 to 7 ask about the rules of the elevator and one bug. Exercise 4 is on the activity E9, which the history above sets at times $180$ and $416$, and cancels in the first case only. Exercises 8 and 9 ask for the code of E8 and of subroutine D, and the pseudocode of this chapter gives their logic. Exercise 10 is an open project. Exercise 11 is on synchronous simulation. Exercise 12 asks why the lists of the simulation are doubly linked, and the cancellations in the run above are the answer in short form.
+Exercises 1 and 2 are on the doubly linked list as a deque: the operations at the left end, and the reason why a singly linked list cannot do the same. Do them first, with the definitions above. Exercises 3 to 6 ask about the rules of the elevator: the three kinds of call (3), the use of the activity E9 (4), and two cases in the history of the book (5 and 6). The history above sets E9 at times $180$ and $376$, and cancels it in the first case only. Exercise 7 is on a bug in the program. Exercises 8 and 9 ask for the code of E8 and of subroutine D, and the pseudocode of this chapter gives their logic. Exercise 10 is an open project. Exercise 11 is on synchronous simulation. Exercise 12 asks why the lists of the simulation are doubly linked, and the cancellations in the run above are the answer in short form.
 
 ### Lean
 
