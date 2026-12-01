@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The infinity lemma and the tiling of the plane
 
@@ -37,7 +37,7 @@ Node: 2.3.4.3-def-infinite-tree · Lean: not yet stated
 
 *Example.* Let the vertices be the finite lists of $0$ and $1$ that do not have the digit $1$ twice in a row, with the empty list as the root, and let the arc of a list go to the list without its last digit. A list has at most two children, since $0$ can always be added, and $1$ can be added when the list does not end with $1$. The tree is infinite, and the lists $\varepsilon, 0, 00, 000, \ldots$ form an infinite path.
 
-**Theorem K (the infinity lemma, Konig, TAOCP Theorem 2.3.4.3K).** Each infinite oriented tree in which each vertex has finitely many children has an infinite path to the root.
+**Theorem K (the infinity lemma, Kőnig, TAOCP Theorem 2.3.4.3K).** Each infinite oriented tree in which each vertex has finitely many children has an infinite path to the root.
 
 Node: Theorem 2.3.4.3K · Lean: `Finite.exists_infinite_fiber` for the step of the proof, from Mathlib; the theorem itself not yet stated
 
@@ -69,7 +69,7 @@ Node: 2.3.4.3-def-tetrad · Lean: not yet stated
  0 [T1] 1 [T2] 2 [T3] 3 [T4] 4 [T5] 5     (no type has west number 5)
 ```
 
-Let set B have two types $X = (0, 0, 1, 0)$ and $Y = (1, 0, 0, 0)$. The horizontal numbers are all $0$. Vertically $X$ may lie above $Y$ and $Y$ above $X$, but $X$ not above $X$. So each column alternates, and each column has two choices for its first type.
+Let set B have two types $X = (0, 0, 1, 0)$ and $Y = (1, 0, 0, 0)$. The horizontal numbers are all $0$. Vertically $X$ may lie above $Y$ and $Y$ above $X$, but neither type may lie above itself. So each column alternates, and each column has two choices for its first type.
 
 **Theorem C2.2.3.4.3.4 (Wang's reduction, TAOCP Section 2.3.4.3).** Let a finite set of tetrad types be given. If for each $n$ the square of side $2n$ can be tiled, then the whole plane can be tiled. In particular, if the upper right quadrant can be tiled, the plane can be tiled.
 
@@ -77,7 +77,7 @@ Node: 2.3.4.3-res-wang · Lean: not yet stated
 
 *Explanation.* The quadrant has a boundary, and it seems to say nothing on the other three quadrants. The proof gets the plane by taking a limit of squares that grow in all directions. It does not tell how to find the tiling, since the infinite path comes from choices that no finite computation makes.
 
-*Example.* For set B the squares of side $2n$ have $4^n$ tilings: each of the $2n$ columns picks its first type, which gives $2^{2n}$. A program that counts the tilings finds $4, 16, 64, 256$ for the sides $2, 4, 6, 8$. All squares can be tiled, and indeed the plane is tiled by $X$ and $Y$ in columns that alternate. For set A the square of side $6$ has no tiling, since a row of $6$ tiles needs $6$ consecutive types, and there are only $5$. By the theorem, the plane cannot be tiled with set A.
+*Example.* For set B the squares of side $2n$ have $4^n$ tilings: each of the $2n$ columns picks its first type, which gives $2^{2n}$. A program that counts the tilings finds $4, 16, 64, 256$ for the sides $2, 4, 6, 8$. All squares can be tiled, and indeed the plane is tiled by $X$ and $Y$ in columns that alternate. For set A the square of side $6$ has no tiling, since a row of $6$ tiles needs $6$ consecutive types, and there are only $5$. A tiling of the plane would contain a tiling of this square, so the plane cannot be tiled with set A. This direction is the easy one and needs no lemma.
 
 *Proof.* Put the square of side $2n$ at the centre, with the cells $(i, j)$ for $-n \le i, j < n$. Let the vertices of a tree be the tilings of these squares for $n \ge 0$, where the only tiling for $n = 0$ is the empty one and is the root. The arc of a tiling of side $2n + 2$ goes to its restriction to the central square of side $2n$, which is a tiling. So the graph is an oriented tree. A tiling of side $2n$ has at most $k^{8n+4}$ children, where $k$ is the number of types, since a child adds a ring of $8n + 4$ cells. So each vertex has finitely many children. By the hypothesis, each level has a vertex, so the tree is infinite.
 
@@ -110,7 +110,7 @@ for n := 1, 2, 3, ...:
 
 *Proof.* A tiling of side $2n$ restricts to exactly one tiling of side $2n - 2$, which is in the old $L$ by the invariant. The pass tries all fillings of the ring around it, and it checks each cell against the cells that touch it and are already filled, so it accepts exactly the tilings that restrict to $x$. Different pairs $(x, \text{ring})$ give different tilings. If the search stops at $n$, then no square of side $2n$ can be tiled, so the plane cannot be tiled. If the plane can be tiled, each $L$ has a tiling, and the search never stops. $\square$
 
-*Run.* Take set A. In the last column the number of tiles that the program tried to put in a ring cell.
+*Run.* Take set A. The program fills the ring clockwise from its top left corner: the top row from left to right, the right column downward, the bottom row from right to left, and the left column upward. In each cell it tries the types in the order $T_1, \ldots, T_5$ and goes back when no type fits. The last column of the table counts these tries.
 
 | pass $n$ | side | tilings in old $L$ | tilings in new $L$ | tries |
 |---|---|---|---|---|
@@ -126,25 +126,25 @@ For set B the same program gives the sizes $1, 4, 16, 64, 256$ for the sides $0$
 
 ### The exercises
 
-The table has the 8 exercises of Section 2.3.4.3. The Kind column is the kind that X1 gives to its solution.
+The table has the 8 exercises of Section 2.3.4.3. The Markers column has the symbols of the book: M for mathematics and ▶ for a recommended exercise. The Kind column is the kind that X1 gives to its solution.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 2.3.4.3-1 | 10 | M | K3 | not yet stated | X1, Exercise 2.3.4.3-1 |
 | 2.3.4.3-2 | 20 |  | K1 | not yet stated | X1, Exercise 2.3.4.3-2 |
-| 2.3.4.3-3 | 23 | M | K2 | not yet stated | X1, Exercise 2.3.4.3-3 |
+| 2.3.4.3-3 | 23 | M ▶ | K2 | not yet stated | X1, Exercise 2.3.4.3-3 |
 | 2.3.4.3-4 | 25 | M | K5 | not yet stated | X1, Exercise 2.3.4.3-4 |
 | 2.3.4.3-5 | 40 | M | K1 | not yet stated | X1, Exercise 2.3.4.3-5 |
-| 2.3.4.3-6 | 23 | M | K1 | not yet stated | X1, Exercise 2.3.4.3-6 |
-| 2.3.4.3-7 | 30 | M | K2 | not yet stated | X1, Exercise 2.3.4.3-7 |
-| 2.3.4.3-8 | 39 | M | K1 | not yet stated | X1, Exercise 2.3.4.3-8 |
+| 2.3.4.3-6 | 23 | M ▶ | K1 | not yet stated | X1, Exercise 2.3.4.3-6 |
+| 2.3.4.3-7 | 30 | M ▶ | K2 | not yet stated | X1, Exercise 2.3.4.3-7 |
+| 2.3.4.3-8 | 39 | M ▶ | K1 | not yet stated | X1, Exercise 2.3.4.3-8 |
 
-Exercise 1 asks for the root and the arcs of the tree of sequences, which is the proof of the corollary above. Exercises 2 and 3 are on the limits of the tiling theorem: with turns the plane can always be tiled, and with infinitely many types the reduction can fail. Exercise 4 turns Algorithm W into a test, under an assumption that is not true in general, and exercise 5 builds a set of 92 types that tiles the plane in no periodic way. Exercises 6 and 7 use the lemma with the theorem of van der Waerden, and exercise 8 is the theorem of Kruskal on trees.
+Exercise 1 asks for the root and the arcs of the tree of sequences, which is the proof of the corollary above. Exercises 2 and 3 are on the limits of the tiling theorem: with turns the plane can always be tiled, and with infinitely many types the reduction can fail. Exercise 4 turns Algorithm W into a test, under an assumption that is not true in general, and exercise 5 builds a set of 92 types that tiles the plane in no periodic way. Exercise 6 uses the lemma with the theorem of van der Waerden to get a finite form of it, exercise 7 shows that the same method cannot give an infinite progression, and exercise 8 is the theorem of Kruskal on trees.
 
 ### Lean
 
-The repository tamnd/taocp-lean has no declaration for Chapter 2. Mathlib has the pigeonhole step of the proof of Theorem K: `Finite.exists_infinite_fiber` says that if an infinite type is mapped to a finite type, some fibre is infinite. It also has Konig style results on inverse systems of finite sets, `nonempty_sections_of_finite_inverse_system` and `nonempty_sections_of_finite_cofiltered_system`, which say that the limit of nonempty finite sets is nonempty, and this is the infinity lemma in the language of categories. A statement of Theorem K as given here would take a type of vertices, a parent function, a root, and the finiteness of each fibre of the parent function.
+The repository tamnd/taocp-lean has no declaration for Chapter 2. Mathlib has the pigeonhole step of the proof of Theorem K: `Finite.exists_infinite_fiber` says that if an infinite type is mapped to a finite type, some fibre is infinite. It also has results of the Kőnig kind on inverse systems of finite sets, `nonempty_sections_of_finite_inverse_system` and `nonempty_sections_of_finite_cofiltered_system`, which say that the limit of nonempty finite sets is nonempty, and this is the infinity lemma in the language of categories. A statement of Theorem K as given here would take a type of vertices, a parent function, a root, and the finiteness of each fibre of the parent function.
 
 ### Notes and history
 
-The book credits the lemma, in this generality, to D. Konig, and it quotes the saying that if the human race never dies out, somebody now living has a line of descendants that never dies out. It mentions the paper of H. W. Watson of 1874 on the extinction of family lines, where infinitely many births in the future and the extinction of each line were taken to be both possible. The tiling problem is of Hao Wang (Scientific American 213, number 5, 1965, pages 98 to 106). The book notes that Robert Berger proved in 1966 (Memoirs of the American Mathematical Society 66) that the general problem of exercise 4 cannot be solved by any algorithm, so the assumption of that exercise is false. The handbook uses its own sets A and B, and the level search is a restatement of the argument of Wang's proof.
+The book credits the lemma, in this generality, to D. Kőnig, and it gives his reading of the lemma in terms of people: if mankind lasts for ever, then some person alive today has a family line that lasts for ever. It mentions the paper of H. W. Watson of 1874 on the extinction of family lines, where infinitely many births in the future and the extinction of each line were taken to be both possible. The tiling problem is of Hao Wang (Scientific American 213, number 5, 1965, pages 98 to 106). The book notes that Robert Berger proved in 1966 (Memoirs of the American Mathematical Society 66) that the general problem of exercise 4 cannot be solved by any algorithm, so the assumption of that exercise is false. The handbook uses its own sets A and B, and the level search is a restatement of the argument of Wang's proof.

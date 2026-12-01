@@ -63,6 +63,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C2 audit of Section 2.3.3: the pseudocode of Algorithm A now moves its cursor with an exact test, four orders (not five), the directions of LEFT and RIGHT agree with the book, the redundant pair of the equivalence example, and the markers and kinds of the exercise table follow X1.
 - C2 audit of Section 2.3.4.1: the reason given in the example of Theorem K, the exits of the boxes of the flow chart, the role of the second law of Kirchhoff, Theorem K stated in own words, the Mathlib name for condition (e), and the ▶ markers of the exercise table.
 - Audit of C2 Section 2.3.4.2: clock graph, Mathlib claim on Eulerian trails, exercise guide, wording and markers.
+- Audit of C2 Section 2.3.4.3: direction of Wang's reduction, tile rules, run order, Kőnig, markers.
 
 ## v0.0.8 - 2026-12-01
 
