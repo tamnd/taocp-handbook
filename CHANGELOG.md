@@ -43,6 +43,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Changed
 
+- X1: audit of Section 1.2.6, Exercises 48 to 68 and the intro (q-analogues in Exercise 58, a full proof of Exercise 66, the route of Exercise 62, Lean status, recommended marks, remarks and checks).
 - X1: audit of Section 1.2.6, Exercises 25 to 47 (part (a) of Exercise 41, Lean status of Exercises 40 to 44, recommended marks, remarks and wording).
 - X1: audit of Section 1.2.10: recommended marks from the book, the missing parts (b) and (c) of Exercise 1.2.10-22, exact figures in the Checks, and wording.
 - X1: audit of Section 1.2.6, Exercises 1 to 24 (remarks, the route from (24) to (25) in Exercise 20, wording).
