@@ -48,6 +48,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X3: solutions of the exercises 1 to 12 of Section 5.1.2.
 - C5: Section 5.2.1 third part (list insertion, multiple lists, the mean cost by harmonic sums) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.2.5 (radix list sort with queue piles, stability, mean empty piles, MacLaren's method, Tamminen's theorem) (Refers to tamnd/taocp#7, S6).
+- X3: solutions of the exercises 31 to 44 of Section 5.2.1.
 - C5: Section 5.2.1 second part (Shellsort, the theorem on ordered files, the bound for the gaps 2^k-1) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.2.1 first part (straight, binary and two-way insertion) (Refers to tamnd/taocp#7, S6).
 - C5: Section 5.2.4 (merging: mean cost of one merge, straight, natural and list merge sort, pass counts, largest number of comparisons) (Refers to tamnd/taocp#7, S6).
