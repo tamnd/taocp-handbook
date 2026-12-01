@@ -21,6 +21,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Changed
 
+- X1: audit of Section 1.2.6, Exercises 1 to 24 (remarks, the route from (24) to (25) in Exercise 20, wording).
 - X1: audit of Section 1.2.11.1 (math, recommended marks, wording).
 - X1: audit of Section 1.2.9: recommended marks from the book, fixed indices, Checks with exact figures, the full evaluation of Exercise 1.2.9-24, and an intro sorted by rating.
 - X1: audit of Section 1.2.11.2 (missing parts of Exercises 8 and 9, recommended marks, wording).
