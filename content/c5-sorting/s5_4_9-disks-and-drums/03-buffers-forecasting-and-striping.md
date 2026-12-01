@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Buffers, forecasting and striping over several disks
@@ -30,15 +30,15 @@ The time of a disk merge depends on how the memory is shared among the buffers, 
 
 ### Definitions, results and proofs
 
-**Theorem C5.5.4.9.12 (square-root buffers, added by the handbook).** A merge reads $P$ files of lengths $L_1,\ldots,L_P$ and writes one file of length $L_{P+1}=L_1+\cdots+L_P$. The file $k$ has a buffer of $B_k>0$ characters, and $B_1+\cdots+B_{P+1}=M$. The number of commands is taken as $S=\sum_{k=1}^{P+1}L_k/B_k$. Then $S\ge(\sum_k\sqrt{L_k})^2/M$, with equality if and only if $B_k=M\sqrt{L_k}/\sum_j\sqrt{L_j}$.
+**Theorem C5.5.4.9.12 (square-root buffers; Eqs. 5.4.9-(17) and (18)).** A merge reads $P$ files of lengths $L_1,\ldots,L_P$ and writes one file of length $L_{P+1}=L_1+\cdots+L_P$. The file $k$ has a buffer of $B_k>0$ characters, and $B_1+\cdots+B_{P+1}=M$. The number of commands is taken as $S=\sum_{k=1}^{P+1}L_k/B_k$. Then $S\ge(\sum_k\sqrt{L_k})^2/M$, with equality if and only if $B_k=M\sqrt{L_k}/\sum_j\sqrt{L_j}$.
 
-Node: 5.4.9-thm-sqrt-buffers · Lean: `Finset.sq_sum_div_le_sum_sq_div` of Mathlib states the inequality
+Node: 5.4.9-thm-sqrt-buffers · Lean: not yet stated
 
 *Plan.* Apply the Cauchy-Schwarz inequality to the vectors $\sqrt{L_k/B_k}$ and $\sqrt{B_k}$.
 
 *Proof.* Cauchy-Schwarz gives $\bigl(\sum_k\sqrt{L_k}\bigr)^2=\bigl(\sum_k\sqrt{L_k/B_k}\sqrt{B_k}\bigr)^2\le\bigl(\sum_kL_k/B_k\bigr)\bigl(\sum_kB_k\bigr)=SM$. Equality holds if and only if the two vectors are proportional, that is $\sqrt{L_k/B_k}=\lambda\sqrt{B_k}$ for all $k$, so $B_k=\sqrt{L_k}/\sqrt\lambda$, which is proportional to $\sqrt{L_k}$. The sum condition fixes the constant. $\square$
 
-*Example 1.* Four input runs of lengths $1,4,9,16$ units and the output of $30$ units. With five equal buffers of $M/5$ the count is $5\cdot60/M=300/M$. With square-root buffers it is $(1+2+3+4+\sqrt{30})^2/M=239.5/M$. The buffer sizes are $M\cdot(0.0646,0.1292,0.1938,0.2584,0.3539)$. A random search over $200000$ other splits of $M$ found no count below $239.65/M$.
+*Example 1.* Four input runs of lengths $1,4,9,16$ units and the output of $30$ units. With five equal buffers of $M/5$ the count is $5\cdot60/M=300/M$. With square-root buffers it is $(1+2+3+4+\sqrt{30})^2/M=239.5/M$. The buffer sizes are $M\cdot(0.0646,0.1292,0.1938,0.2584,0.3539)$. By the theorem no other split gives a count below $239.5/M$.
 
 *Example 2.* Two runs of $1$ unit each and the output of $2$ units. Equal buffers give $3\cdot4/M=12/M$. Square-root buffers give $(1+1+\sqrt2)^2/M=11.66/M$. The gain is small when the lengths are nearly equal.
 
@@ -87,9 +87,9 @@ Node: 5.4.9-thm-gilbreath · Lean: not yet stated
 
 *Example 1.* $D=4$. The list $a_0,b_0,b_1,a_1,\ a_2,b_2,a_3,b_3$ lies on the disks $0,3,2,1,\ 2,1,3,0$. Each group of four uses each of the four disks once. The second group starts after $i=2$ blocks of $a$ and $j=2$ blocks of $b$, and has $k=2$.
 
-*Example 2.* $D=3$ and the list $b_0,b_1,b_2,a_0,a_1,a_2$ lies on the disks $2,1,0,0,1,2$. The groups are $\{2,1,0\}$ and $\{0,1,2\}$. A program drew $20000$ random merge orders of two files with $D=4$ and $1$ to $30$ blocks each, and every full group used four different disks.
+*Example 2.* $D=3$ and the list $b_0,b_1,b_2,a_0,a_1,a_2$ lies on the disks $2,1,0,0,1,2$. The groups are $\{2,1,0\}$ and $\{0,1,2\}$.
 
-**Algorithm C5.5.4.9.16 (reading in rounds with a window of lookahead; a model added by the handbook).** Input: the chronological list of $n$ blocks, with the disk $d[p]$ of the block at position $p$, a number $D$ of disks, and a window $W\ge1$. Output: the number of read rounds. In one round each disk reads at most one block.
+**Algorithm C5.5.4.9.16 (reading in rounds with a window of lookahead; a handbook model).** Input: the chronological list of $n$ blocks, with the disk $d[p]$ of the block at position $p$, a number $D$ of disks, and a window $W\ge1$. Output: the number of read rounds. In one round each disk reads at most one block.
 
 Node: 5.4.9-alg-window-reading · Lean: not yet stated
 
@@ -116,31 +116,33 @@ procedure WindowRounds(d[0..n-1], W):
 
 *Cost.* The loop takes $O(nW)$ steps. The model is a count of rounds, which stands for the time of the disk transfers.
 
+*What the model proves.* For a given chronological order, layout of the blocks on the disks and window, the model gives an exact count of rounds, between $\lceil n/D\rceil$ and $n$ by the correctness argument. It is a tool to compare layouts and windows on the same order, as in Tables 1 and 2. It proves no bound on the buffers or on the time of randomized striping, and it does not prove the guarantee of Barve, Grove and Vitter.
+
 ### Tables
 
 #### Table 1: rounds against the lower bound for random chronological orders
 
-The model of Algorithm C5.5.4.9.16 with $D=4$ disks and $P=8$ runs of $50$ blocks each, $n=400$ blocks, lower bound $n/D=100$ rounds. The chronological order starts with block $0$ of each run, and then each next block is of a run drawn uniformly among the runs that have blocks left. The offset of run $k$ is $0$ for all runs ("zero"), $k\bmod4$ ("cyclic"), or a random number in $0..3$ ("random"). The entries are the mean number of rounds divided by $100$, over $200$ random orders. Generator: `random.seed(11)` of Python.
+The model of Algorithm C5.5.4.9.16 with $D=4$ disks and $P=8$ runs of $50$ blocks each, $n=400$ blocks, lower bound $n/D=100$ rounds. The chronological order starts with block $0$ of each run, and then each next block is of a run drawn uniformly among the runs that have blocks left. Block $j$ of run $k$ is on disk $(o_k+j)\bmod4$, where the offset $o_k$ is $0$ for all runs ("zero"), $k\bmod4$ ("cyclic"), or a random number in $0..3$ ("random"). The entries are the mean number of rounds divided by $100$, over $200$ random orders. Generator: `random.seed(11)` of Python, then for each of the $200$ trials, first the $8$ random offsets by `random.randrange(4)` for runs $0,\ldots,7$, then the order, each next run by `random.choice` from the list of the runs with blocks left, in increasing run number. All three columns use the same order in each trial.
 
 | $W$ | zero | cyclic | random |
 |---|---|---|---|
-| 4 | 1.544 | 1.477 | 1.492 |
-| 8 | 1.188 | 1.123 | 1.134 |
-| 16 | 1.055 | 1.001 | 1.017 |
-| 32 | 1.040 | 1.000 | 1.016 |
-| 64 | 1.040 | 1.000 | 1.015 |
+| 4 | 1.536 | 1.477 | 1.492 |
+| 8 | 1.186 | 1.121 | 1.133 |
+| 16 | 1.056 | 1.001 | 1.016 |
+| 32 | 1.040 | 1.000 | 1.014 |
+| 64 | 1.040 | 1.000 | 1.014 |
 
 #### Table 2: rounds for the lockstep order
 
-The chronological order is block $j$ of run $0,1,\ldots,7$, for $j=0,1,\ldots,49$ in turn. The same entries as in Table 1. The "random" entries are the mean over $300$ random choices of the offsets.
+The chronological order is block $j$ of run $0,1,\ldots,7$, for $j=0,1,\ldots,49$ in turn. The same entries as in Table 1. The "random" entries are the mean over $300$ random choices of the offsets, drawn after `random.seed(11)` as $300$ lists of $8$ values of `random.randrange(4)`.
 
 | $W$ | zero | cyclic | random |
 |---|---|---|---|
-| 8 | 2.01 | 1.00 | 1.153 |
-| 16 | 1.36 | 1.00 | 1.019 |
-| 32 | 1.04 | 1.00 | 1.016 |
+| 8 | 2.010 | 1.000 | 1.142 |
+| 16 | 1.360 | 1.000 | 1.017 |
+| 32 | 1.040 | 1.000 | 1.016 |
 
-With all offsets zero, the lockstep order puts $8$ blocks on one disk in each step, so a small window reads at about half the full rate. Random offsets make the same order nearly as good as the best fixed offsets. The fixed cyclic offsets are best for this order and for the random orders, but an order built for a given fixed layout can be bad for it, while random offsets make no order bad with high probability.
+With all offsets zero, the lockstep order puts $8$ blocks on one disk in each step, so a small window reads at about half the full rate. Random offsets make the same order nearly as good as the best fixed offsets. The fixed cyclic offsets are best for this order and for the random orders, but an order built for a given fixed layout can be bad for it. For each fixed order, random offsets make a bad layout unlikely.
 
 ### The exercises
 
@@ -148,8 +150,8 @@ The table of the 31 exercises of Section 5.4.9 is in the last file of this chapt
 
 ### Lean
 
-A search of the `TAOCP` folder of the Lean project (server3) for buffer, forecast and striping finds no file on this topic. For Theorem C5.5.4.9.12 the inequality of Cauchy-Schwarz in the form $(\sum f)^2/\sum g\le\sum f^2/g$ is `Finset.sq_sum_div_le_sum_sq_div` in `Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean`, with $f=\sqrt{L_k}$ and $g=B_k$. The other results are not in Lean yet.
+A search of the `TAOCP` folder of the Lean project for buffer, forecast and striping finds no file on this topic. For Theorem C5.5.4.9.12 the inequality of Cauchy-Schwarz in the form $(\sum f)^2/\sum g\le\sum f^2/g$ is `Finset.sq_sum_div_le_sum_sq_div` in `Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean`, with $f=\sqrt{L_k}$ and $g=B_k$. The other results are not in Lean yet.
 
 ### Notes and history
 
-Different buffer sizes for the inputs of a merge to cut seek time were suggested by Ferguson, and independently by Waters and by Walker, around 1970. The method of forecasting was introduced for tape merging in the 1950s. The randomized striping with buffers of $2D+P+Q-1$ blocks, and the proof that it keeps the disks nearly busy with $O(P+D\log D)$ buffers, are due to Barve, Grove and Vitter. A technique by Whitlow and Sasson called SyncSort needs three buffers of one block and a memory pool of $P$ blocks with pointers. The handbook does not give the details of these two.
+Different buffer sizes for the inputs of a merge to cut seek time were suggested by Ferguson (1971), and at about the same time by Waters (1971) and by Walker (1970). Forecasting for tape merging is treated in Section 5.4.6. Randomized striping, with the proof that it keeps the disks nearly busy with $O(P+D\log D)$ buffer blocks, is due to Barve, Grove and Vitter (1997). A technique by Whitlow and Sasson called SyncSort needs three buffers of one block and a memory pool of $P$ blocks with pointers. The handbook does not give the details of these two.

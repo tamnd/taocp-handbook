@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Optimal merge trees for disks
@@ -54,7 +54,7 @@ Node: 5.4.9-thm-merge-tree-cost · Lean: not yet stated
 
 *Example 2.* The star of $4$ leaves with the same constants: one merge of $4$ units in $(4+2)\cdot4=24$, which is $16+2\cdot4$.
 
-**Theorem C5.5.4.9.7 (the dynamic program for optimal trees; Theorem K of the book).** For $\alpha,\beta$ fixed define numbers $A_m(n)$ for $1\le m\le n$ by $A_1(1)=0$, $A_m(n)=\min_{1\le k\le n-m+1}\bigl(A_1(k)+A_{m-1}(n-k)\bigr)$ for $2\le m\le n$, and $A_1(n)=\min_{2\le m\le n}\bigl(\alpha mn+\beta n+A_m(n)\bigr)$ for $n\ge2$. Then $A_1(n)$ is the least value of $\alpha D(T)+\beta E(T)$ over trees with $n$ leaves, and $A_m(n)$ is the least value of $\sum_{i=1}^{m}A_1(n_i)$ over positive integers with $n_1+\cdots+n_m=n$.
+**Theorem C5.5.4.9.7 (the dynamic program for optimal trees; Theorem K of the book).** For $\alpha,\beta$ fixed define numbers $A_m(n)$ for $1\le m\le n$ by $A_1(1)=0$, $A_m(n)=\min_{1\le k\le n-m+1}\bigl(A_1(k)+A_{m-1}(n-k)\bigr)$ for $2\le m\le n$, and $A_1(n)=\min_{2\le m\le n}\bigl(\alpha mn+\beta n+A_m(n)\bigr)$ for $n\ge2$. Then $A_1(n)$ is the minimum of $\alpha D(T)+\beta E(T)$ for all trees with $n$ leaves, and $A_m(n)$ is the least value of $\sum_{i=1}^{m}A_1(n_i)$ over positive integers with $n_1+\cdots+n_m=n$.
 
 Node: 5.4.9-thm-dp-optimal-tree · Lean: not yet stated
 
@@ -86,11 +86,11 @@ Node: 5.4.9-thm-ternary · Lean: not yet stated
 
 *Proof.* Step 1: $f$ is well defined and convex. The two formulas agree at $n=2\cdot3^q$, because $3q\cdot2\cdot3^q+4\cdot3^q=6q3^q+4\cdot3^q=3(q+1)\cdot2\cdot3^q+2(2\cdot3^q-3^{q+1})$. They agree at $n=3^q$ trivially. So $f$ is linear on each interval $[3^q,2\cdot3^q]$ with slope $3q+4$, and on each interval $[2\cdot3^q,3^{q+1}]$ with slope $3q+5$. The slopes $4,5,7,8,10,11,\ldots$ do not decrease, so $f$ is convex.
 
-Step 2: scaling. For $x\ge1$, $f(3x)=3f(x)+9x$, and the slope of $f$ on $[3x,3x+1]$ is the slope on $[x,x+1]$ plus $3$. The breakpoints of $f$ for $n\ge3$ are $3^q$ and $2\cdot3^q$, which are three times the breakpoints one level down. On an interval $[3^q,2\cdot3^q]$ the identity reads $3f(x)+9x=3(3qx+4x-4\cdot3^q)+9x=9qx+21x-12\cdot3^q$ and $f(3x)=3(q+1)3x+4(3x-3^{q+1})=9qx+21x-12\cdot3^q$. The case of $[2\cdot3^{q-1},3^q]$ is the same with $2$ in place of $4$. The slope statement follows by differentiating the identity.
+Step 2: scaling. For $x\ge1$, $f(3x)=3f(x)+9x$, and the slope of $f$ on $[3x,3x+1]$ is the slope on $[x,x+1]$ plus $3$. The breakpoints of $f$ for $n\ge3$ are $3^q$ and $2\cdot3^q$, which are three times the breakpoints one level down. On an interval $[3^q,2\cdot3^q]$ the identity reads $3f(x)+9x=3(3qx+4x-4\cdot3^q)+9x=9qx+21x-12\cdot3^q$ and $f(3x)=3(q+1)3x+4(3x-3^{q+1})=9qx+21x-12\cdot3^q$. The case of $[2\cdot3^{q-1},3^q]$ is the same with $2$ in place of $4$. For an integer $x\ge1$ the breakpoints $3^q$ and $2\cdot3^q$ with $q\ge1$ are multiples of 3, so $f$ is linear on $[x,x+1]$ and on $[3x,3x+3]$. The identity at $x$ and at $x+1$ gives $f(3x+3)-f(3x)=3\bigl(f(x+1)-f(x)\bigr)+9$, and dividing by 3 gives the slope statement.
 
 Step 3: for $n\ge3$, $f(\lfloor n/3\rfloor)+f(\lfloor(n+1)/3\rfloor)+f(\lfloor(n+2)/3\rfloor)+3n=f(n)$. Write $n=3x+r$ with $r\in\{0,1,2\}$. For $r=0$ the three parts are $x$ and the sum is $3f(x)+9x=f(3x)$ by Step 2. For $r=1$ the parts are $x,x,x+1$. The sum is $3f(x)+9x+\delta+3$, where $\delta=f(x+1)-f(x)$. By Step 2 this is $f(3x)+\delta+3$, and $f(3x+1)-f(3x)=\delta+3$ by the slope statement. For $r=2$ the parts are $x,x+1,x+1$ and the sum is $f(3x)+2\delta+6=f(3x+2)$ by the same slope.
 
-Step 4: for $2\le m\le n$, $mn+\sum_{j=0}^{m-1}f(\lfloor(n+j)/m\rfloor)\ge f(n)$. The book proves this in its Exercise 11, with the cases of equality. The handbook checked it by computer for $n<400$ and all $m\le n$: no case is below $f(n)$. Equality holds for $m=3$ always, and for $m=2$ and $m=4$ at some $n$ such as $n=4$.
+Step 4: let $n\ge3$ and $A_1(k)=f(k)$ for $k<n$, and let $V_m=mn+A_m(n)$ for $2\le m\le n$. Then $V_m\ge f(n)$ for every $m$. First $m=3$. By Lemma C5.5.4.9.8 with the convex $f$, $V_3$ is the sum of Step 3, which is $f(n)$. Next $m=2$. Extend $f$ to real $x\ge1$ by the same formulas. It is linear between consecutive integers, so $f(\lfloor n/2\rfloor)+f(\lceil n/2\rceil)=2f(n/2)$, and $V_2=2f(y)+4y$ with $y=n/2$. On $[1,3]$ the formulas are $f(y)=4y-4$ on $[1,2]$, $f(y)=5y-6$ on $[2,3]$ and $f(y)=7y-12$ on $[3,6]$. So $f(2y)=10y-6\le12y-8=2f(y)+4y$ on $[1,1.5]$, $f(2y)=14y-12\le12y-8$ on $[1.5,2]$, and $f(2y)=14y-12=2f(y)+4y$ on $[2,3]$. For $y=3z$ with $z\ge1$, Step 2 gives $f(2y)=3f(2z)+18z$ and $2f(y)+4y=3\bigl(2f(z)+4z\bigr)+18z$, so the inequality $f(2y)\le2f(y)+4y$ passes from $[1,3]$ to $[3,9]$ and on to every $y\ge1$. So $V_2\ge f(n)$, with equality exactly when $n=2$ or $4\cdot3^{q-1}\le n\le2\cdot3^q$ for some $q\ge1$. Last $m\ge4$. Take parts $n_1\le\cdots\le n_m$ with $A_m(n)=\sum_iA_1(n_i)$, and let $k=n_1+n_2\le2n/m\le n/2$. By the recursion of Theorem C5.5.4.9.7, $A_1(k)\le2k+A_2(k)\le2k+A_1(n_1)+A_1(n_2)$, so $A_{m-1}(n)\le A_1(k)+\sum_{i\ge3}A_1(n_i)\le A_m(n)+2k$. Then $V_{m-1}\le V_m-n+2k\le V_m$. This is the step that joins the two smallest subtrees of the root under a new node of degree 2. By induction on $m$, $V_m\ge\min(V_2,V_3)\ge f(n)$.
 
 Step 5: induction on $n$. Let $A_1$ be the table of Theorem C5.5.4.9.7 for $\alpha=1,\beta=0$. Then $A_1(1)=0=f(1)$ and $A_1(2)=4=f(2)$. For $n\ge3$ assume $A_1(k)=f(k)$ for $k<n$. By Theorem C5.5.4.9.7 and Lemma C5.5.4.9.8 (with the convex function $f$), $A_1(n)=\min_{m}\bigl(mn+\sum_j f(\lfloor(n+j)/m\rfloor)\bigr)$. Step 4 says the value for each $m$ is at least $f(n)$, and Step 3 says that $m=3$ gives $f(n)$. So $A_1(n)=f(n)$. The tree $T_n$ has root degree $3$ and balanced subtrees, so $D(T_n)=3n+\sum_iD(T_{n_i})=3n+\sum_if(n_i)=f(n)$ by induction and Step 3. $\square$
 
@@ -98,7 +98,7 @@ Step 5: induction on $n$. Let $A_1$ be the table of Theorem C5.5.4.9.7 for $\alp
 
 *Example 2.* $n=2$: $f(2)=4$, the binary node. $n=4$: $f(4)=3\cdot1\cdot4+4\cdot1=16$, and $T_4$ has parts $1,1,2$, which is Example 1 of Definition C5.5.4.9.5. The star of degree $4$ and the tree $T_4$ both have $D=16$, as Example 2 of that definition shows for the star.
 
-**Theorem C5.5.4.9.10 (no node of large degree; Theorem M of the book).** Let $\alpha>0$, $\beta\ge0$, and $X=\min_{k\ge1}\bigl(k+1+(1+\tfrac1k)(1+\tfrac\beta\alpha)\bigr)$. Every optimal tree for $\alpha D+\beta E$ has all degrees at most $\lfloor X\rfloor$. So $m$ in Theorem C5.5.4.9.7 and Algorithm C5.5.4.9.8 may run over $2\le m\le\min(n,\lfloor X\rfloor)$.
+**Theorem C5.5.4.9.10 (no node of large degree; Theorem M of the book).** Let $\alpha>0$, $\beta\ge0$, and $X=\min_{k\ge1}\bigl(k+1+(1+\tfrac1k)(1+\tfrac\beta\alpha)\bigr)$. Every optimal tree for $\alpha D+\beta E$ has all degrees at most $\lfloor X\rfloor$. So $m$ in Theorem C5.5.4.9.7 and Algorithm C5.5.4.9.11 may run over $2\le m\le\min(n,\lfloor X\rfloor)$.
 
 Node: 5.4.9-thm-degree-bound · Lean: not yet stated
 
@@ -205,7 +205,7 @@ For each pair, $\lfloor X\rfloor$ and the least $P$ such that the program with $
 | 1 | 8 | 16 | 16 | 15 |
 | 2 | 17 | 16.67 | 16 | 16 |
 
-The two rows with $\beta/\alpha=8$ and $8.5$ show that the bound can fall short of the needed degree by one, and also that it can be reached. For $(1,0)$ the best degree is $3$, as Theorem C5.5.4.9.9 says.
+The two rows with $\beta/\alpha=8$ and $8.5$ show that the bound can exceed the needed degree by one, and also that it can be reached. For $(1,0)$ the best degree is $3$, as Theorem C5.5.4.9.9 says.
 
 ### The exercises
 
@@ -213,7 +213,7 @@ The table of the 31 exercises of Section 5.4.9 is in the last file of this chapt
 
 ### Lean
 
-A search of the `TAOCP` folder of the Lean project (server3) for merge tree, degree path length and external path length finds no file on this topic. The definitions and Theorems C5.5.4.9.6 to C5.5.4.9.10 are not in Lean yet.
+A search of the `TAOCP` folder of the Lean project for merge tree, degree path length and external path length finds no file on this topic. The definitions and Theorems C5.5.4.9.6 to C5.5.4.9.10 are not in Lean yet.
 
 ### Notes and history
 

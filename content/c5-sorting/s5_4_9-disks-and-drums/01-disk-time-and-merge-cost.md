@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Disk time, latency and the cost of a merge
@@ -89,7 +89,7 @@ procedure FifoMerge(runs[1..S], P):
 
 *Correctness.* Invariant: before each merge the number of runs in the queue is $1$ modulo $P-1$, because each merge replaces $P$ runs with $1$. So the last merge has exactly $P$ runs. Each merge writes a sorted run, so the last run is sorted and holds all records.
 
-*Cost.* The cost is the external path length of the merge tree. A program that ran this queue for $P=2,\ldots,6$ and $S=2,\ldots,200$, and added the number of real records below each merge, found $E=E_{\min}(P,S)$ in all $995$ cases. The proof of optimality is the argument of Huffman's algorithm with equal weights: merging the $P$ shortest runs first gives the tree with the least weighted path length, and the empty runs fill the places of the first merge so that every other merge has $P$ real inputs.
+*Cost.* The cost is the external path length of the merge tree, counted over the real runs. Give each run its length in runs: 0 for an empty run and 1 for a real one. The queue is in order of length at every step. At the start it holds the empty runs and then the real ones. The first merge takes all $d<P-1$ empty runs and at least two real runs, so after it every run has length at least 1, and the new run has length at least 2, which is at least the length of every run in the queue. A later merge takes the first $P$ runs of a queue in order. The $i$-th of them is at least the $i$-th run taken by the previous merge, since those runs stood in front of it in the same ordered queue. So the new run is at least the run written by the previous merge. So each new run is at least the last run of the queue, and the queue stays in order. Then the first $P$ runs of the queue are the $P$ shortest, and the queue performs Huffman's algorithm for $P$-ary trees (Section 2.3.4.5) on the $S$ weights 1 and the $d$ weights 0. That algorithm gives the least weighted path length, which is the least external path length of a $P$-ary tree with $S$ leaves. By Theorem C5.5.4.7.3 this is $E_{\min}(P,S)=qS-\lfloor(P^q-S)/(P-1)\rfloor$ with $q=\lceil\log_P S\rceil$. Each record is read and written once at each level above it, so the merge moves $E_{\min}(P,S)$ runs of records.
 
 ### Tables
 
@@ -110,7 +110,7 @@ The table of the 31 exercises of Section 5.4.9 is in the last file of this chapt
 
 ### Lean
 
-A search of the `TAOCP` folder of the Lean project (server3) for disk, latency and seek finds no file on this topic. The integral of Theorem C5.5.4.9.2 and the linear time of Theorem C5.5.4.9.3 are not in Lean yet. For the number of levels, Mathlib has `Nat.clog` (file `Mathlib/Data/Nat/Log.lean`).
+A search of the `TAOCP` folder of the Lean project for disk, latency and seek finds no file on this topic. The integral of Theorem C5.5.4.9.2 and the linear time of Theorem C5.5.4.9.3 are not in Lean yet. For the number of levels, Mathlib has `Nat.clog` (file `Mathlib/Data/Nat/Log.lean`).
 
 ### Notes and history
 

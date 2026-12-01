@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Radix distribution on tapes and its relation to merge patterns
@@ -18,7 +18,7 @@ reviewed_by: []
 
 A file on tape is read in order, and a tape can not be searched. Sorting by distribution suits this medium: one pass reads a file once and writes each record to the tape of its digit. If the digits are taken from the least significant one to the most significant one, and each pass keeps the order of equal digits, then $k$ passes sort keys of $k$ digits. Nothing is compared and no initial runs are needed.
 
-This part of the chapter fixes a model for the cost, counted in records read. A distribution schedule is a tree, and its cost is the external path length of the tree. The part proves the least cost over all schedules with a given number $P$ of piles per step, shows that merging a set of equal runs with the same tree costs the same, and gives two algorithms with hand runs. The first is the digit-by-digit radix sort. The second splits the key range into unequal parts, so it needs fewer reads than the first when the number of key classes is not a power of $P$.
+This part of the chapter fixes a model for the cost, counted in records read. A distribution schedule is a tree, and its cost is the sum of the depths of its leaves, called the external path length. The part proves the least cost over all schedules with a given number $P$ of piles per step, shows that merging a set of equal runs with the same tree costs the same, and gives two algorithms with hand runs. The first is the digit-by-digit radix sort. The second splits the key range into unequal parts, so it needs fewer reads than the first when the number of key classes is not a power of $P$.
 
 ### The ideas
 
@@ -54,7 +54,7 @@ Node: 5.4.7-thm-cost-tree · Lean: not yet stated
 
 **Theorem C5.5.4.7.3 (the least external path length, added by the handbook).** Let $P\ge2$, $S\ge1$, and let $q$ be the least integer with $P^q\ge S$. The least external path length over all trees with $S$ leaves and at most $P$ children for each internal node is $E_{\min}(P,S)=qS-\Big\lfloor\frac{P^q-S}{P-1}\Big\rfloor .$ A tree reaches this value: it has $\lfloor (P^q-S)/(P-1)\rfloor$ leaves on level $q-1$ and the other leaves on level $q$. The mean number of reads per record for equal classes is $E_{\min}(P,S)/S$.
 
-Node: 5.4.7-thm-min-path · Lean: `Nat.clog` of Mathlib is the number $q$ for $\mathrm{clog}\;P\;S$; the formula is not yet stated
+Node: 5.4.7-thm-min-path · Lean: not yet stated
 
 *Plan.* A leaf depth list $d_1,\ldots,d_S$ of a $P$-ary tree satisfies Kraft's inequality. Among all integer lists with that inequality, the least sum is found by an exchange argument. A tree that has this list is then built.
 
@@ -112,7 +112,7 @@ procedure TapeRadixSort(input, k, P):
 
 *A worked run.* $P=3$, $k=2$, 18 records. The keys are written as two base-3 digits. A second record with the same key has a prime. The input is $21,02,10,22,01,12,00,20,11,02',21',10',22',00',12',01',20',11'$. Pass 1 uses the last digit. The three tapes are $D_0:\ 10,00,20,10',00',20'$; $D_1:\ 21,01,11,21',01',11'$; $D_2:\ 02,22,12,02',22',12'$. Pass 2 reads $D_0$, then $D_1$, then $D_2$, and uses the first digit. The new tapes are $D'_0:\ 00,00',01,01',02,02'$; $D'_1:\ 10,10',11,11',12,12'$; $D'_2:\ 20,20',21,21',22,22'$. Read in the order $D'_0,D'_1,D'_2$ the file is $00,00',01,01',02,02',10,10',\ldots,22,22'$, which is sorted, and each primed record is after its twin.
 
-*Correctness.* Invariant: at the start of pass $j$, the records on the tapes of `src`, read in the order of the list, are sorted on the $j-1$ lowest digits, and equal lowest digits are in the input order. This is Theorem C5.5.2.5.2 with tapes as piles. The pass writes tapes in the order of the digit and keeps the read order inside a tape, so the invariant holds for $j+1$.
+*Correctness.* Invariant: at the start of pass $j$, the records on the tapes of `src`, read in the order of the list, are sorted on the $j-1$ lowest digits, and records with equal $j-1$ lowest digits are in input order. This is Theorem C5.5.2.5.2 with tapes as piles. The pass writes tapes in the order of the digit and keeps the read order inside a tape, so the invariant holds for $j+1$.
 
 *Cost.* Each pass reads $N$ records and writes $N$ records, so the sort reads $kN$ records. The tree of the schedule is the complete $P$-ary tree of depth $k$ with $S=P^k$ leaves, and $E=kP^k$, so $E/S=k$ agrees with Theorem C5.5.4.7.2. The sort needs $2P$ scratch tapes, one set to read and one set to write in each pass.
 
@@ -145,7 +145,7 @@ procedure RaggedDistribute(node, file):
 
 #### Table 1: the mean number of reads per record
 
-The values $E_{\min}(P,S)/S$, from the formula and from a dynamic program that tries all splits of $S$ into $2,\ldots,P$ parts for $S\le300$ and $P=2,\ldots,5$. The two agree in each case. The column $\lceil\log_PS\rceil$ is the number of passes of the digit-by-digit schedule.
+The values $E_{\min}(P,S)/S$ from the formula of Theorem C5.5.4.7.3. A dynamic program that tries all splits of $S$ into $2,\ldots,P$ parts gives the same values for all $S\le300$ and $P=2,3,4,5$; the row $S=1000$ is from the formula only. The column $\lceil\log_PS\rceil$ is the number of passes of the digit-by-digit schedule.
 
 | $S$ | $P=2$ | $P=3$ | $P=4$ | $\lceil\log_2S\rceil$ | $\lceil\log_3S\rceil$ | $\lceil\log_4S\rceil$ |
 |---|---|---|---|---|---|---|
@@ -175,17 +175,17 @@ The table lists the 7 exercises of Section 5.4.7. The ratings and markers come f
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.4.7-1 | 20 |  | Mixed radix digits for a balanced merge of a given number of reels | not yet stated | not yet in X3 |
-| 5.4.7-2 | 28 | M | Polyphase radix sort on keys of Fibonacci-number class counts | not yet stated | not yet in X3 |
-| 5.4.7-3 | 35 | M | Radix sort on four or more tapes | not yet stated | not yet in X3 |
+| 5.4.7-1 | 20 |  | The balanced merge on $T$ tapes as a radix sort in a mixed radix | not yet stated | not yet in X3 |
+| 5.4.7-2 | 28 | M | The three-tape polyphase radix sort for $F_n$ keys | not yet stated | not yet in X3 |
+| 5.4.7-3 | 35 | M | Polyphase radix sorting with at least four tapes | not yet stated | not yet in X3 |
 | 5.4.7-4 | 23 | M | Optimality of a distribution pattern of Ashenhurst | not yet stated | not yet in X3 |
-| 5.4.7-5 | 15 |  | A distribution tree from the four-tape last-in-first-out pattern | not yet stated | not yet in X3 |
-| 5.4.7-6 | 20 | ▶ | The order of the keys on the second tape after a pass | not yet stated | not yet in X3 |
+| 5.4.7-5 | 15 |  | The 4-lifo tree of Mauchly's read-backward radix sort of 10 keys | not yet stated | not yet in X3 |
+| 5.4.7-6 | 20 | ▶ | The final order of two-digit keys after Mauchly's sort on both digits | not yet stated | not yet in X3 |
 | 5.4.7-7 | 21 |  | Duality for a file of several reels | not yet stated | not yet in X3 |
 
 ### Lean
 
-A search of the `TAOCP` folder of the Lean project (server3) for radix, distribution and external path length finds no file on this topic. Mathlib has the number $q$ of the least-length theorem as `Nat.clog` (file `Mathlib/Data/Nat/Log.lean`, with `Nat.clog_pow` for $\mathrm{clog}\;b\;(b^x)=x$). Mathlib proves Kraft's inequality for prefix-free codes over a finite alphabet in `Mathlib/InformationTheory/Coding/Kraft.lean`, as `InformationTheory.IsPrefixFree.finsetSum_one_div_card_pow_length_le_one`. The leaves of a $P$-ary tree are a prefix-free set of words over $P$ letters, so Step 1 of the proof of the least external path length is that lemma. The formula for $E_{\min}$, the exchange step and the duality are not in Lean yet.
+A search of the `TAOCP` folder of the Lean project for radix, distribution and external path length finds no file on this topic. Mathlib has the number $q$ of the least-length theorem as `Nat.clog` (file `Mathlib/Data/Nat/Log.lean`, with `Nat.clog_pow` for $\mathrm{clog}\;b\;(b^x)=x$). Mathlib proves Kraft's inequality for prefix-free codes over a finite alphabet in `Mathlib/InformationTheory/Coding/Kraft.lean`, as `InformationTheory.IsPrefixFree.finsetSum_one_div_card_pow_length_le_one`. The leaves of a $P$-ary tree are a prefix-free set of words over $P$ letters, so Step 1 of the proof of the least external path length is that lemma. The formula for $E_{\min}$, the exchange step and the duality are not in Lean yet.
 
 ### Notes and history
 
