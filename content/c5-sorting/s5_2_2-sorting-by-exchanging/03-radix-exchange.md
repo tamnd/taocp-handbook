@@ -31,7 +31,7 @@ The method is for binary computers. If the keys are the numbers $0,\ldots,2^n-1$
 
 ### Definitions, results and proofs
 
-**Definition C5.5.2.2.8 (partition on a bit, TAOCP Section 5.2.2).** Let $R_l,\ldots,R_r$ be records with $m$-bit keys, numbered from the most significant bit, and let $1\le b\le m$. A partition on bit $b$ rearranges the records, by exchanges, so that for some $i$ with $l\le i\le r+1$ the records at positions $l,\ldots,i-1$ have bit $b$ equal to $0$ and those at $i,\ldots,r$ have bit $b$ equal to $1$.
+**Definition C5.5.2.2.15 (partition on a bit, TAOCP Section 5.2.2).** Let $R_l,\ldots,R_r$ be records with $m$-bit keys, numbered from the most significant bit, and let $1\le b\le m$. A partition on bit $b$ rearranges the records, by exchanges, so that for some $i$ with $l\le i\le r+1$ the records at positions $l,\ldots,i-1$ have bit $b$ equal to $0$ and those at $i,\ldots,r$ have bit $b$ equal to $1$.
 
 Node: 5.2.2-def-bit-partition · Lean: not yet stated
 
@@ -41,7 +41,7 @@ Node: 5.2.2-def-bit-partition · Lean: not yet stated
 
 *Example 2.* A part whose keys all have bit $b$ equal to $1$ is already partitioned, with $i=l$.
 
-**Theorem C5.5.2.2.9 (keys that are a permutation, TAOCP Section 5.2.2).** Let the keys be a permutation of $0,1,\ldots,N-1$ with $N=2^n$, sorted by the algorithm below with $m=n$. (a) For every input, the algorithm makes exactly $N-1$ partitions of parts of two or more records. (b) Every partition of a part of $s$ records inspects between $s$ and $s+1$ bits, so the total number of bit inspections lies between $Nn$ and $Nn+N-1$. (c) For a random permutation, the mean number of exchanges is exactly $\frac14Nn=\frac14N\lg N$.
+**Theorem C5.5.2.2.16 (keys that are a permutation, TAOCP Section 5.2.2).** Let the keys be a permutation of $0,1,\ldots,N-1$ with $N=2^n$, sorted by the algorithm below with $m=n$. (a) For every input, the algorithm makes exactly $N-1$ partitions of parts of two or more records. (b) Every partition of a part of $s$ records inspects between $s$ and $s+1$ bits, so the total number of bit inspections lies between $Nn$ and $Nn+N-1$. (c) For a random permutation, the mean number of exchanges is exactly $\frac14Nn=\frac14N\lg N$.
 
 Node: 5.2.2-thm-radix-permutation · Lean: not yet stated
 
@@ -68,7 +68,7 @@ The table gives exact results for all orders for $N=2,4,8$, with the least and t
 
 For $N=2,4,8$ the mean number of inspections is $N\lg N+(N-1)/2$, and the samples agree with this: the extra parts are $7.5,31.5,127.5$ for $N=16,64,256$. This formula for the mean is a result of the computation and is not proved here.
 
-**Theorem C5.5.2.2.10 (random infinite keys, TAOCP Section 5.2.2, stated).** Let the $N$ keys be independent random binary fractions, each bit $0$ or $1$ with probability $\frac12$. The mean number $S_N$ of partitions of parts with two or more records and the mean number $E_N$ of exchanges satisfy $S_0=S_1=E_0=E_1=0$ and, for $N\ge2$, $$S_N=1+2^{1-N}\sum_{k=0}^N\binom NkS_k,\qquad E_N=\frac{N-1}4+2^{1-N}\sum_{k=0}^N\binom NkE_k.$$ Their solutions are $$S_N=\sum_{k\ge2}(-1)^k\binom Nk\frac{(k-1)2^{k-1}}{2^{k-1}-1},\qquad E_N=\sum_{k\ge2}(-1)^k\binom Nk\frac{2^{k-3}}{2^{k-1}-1}.$$ As $N\to\infty$, $S_N\sim N/\ln2$ and $E_N=\frac14N\lg N+O(N)$.
+**Theorem C5.5.2.2.17 (random infinite keys, TAOCP Section 5.2.2, stated).** Let the $N$ keys be independent random binary fractions, each bit $0$ or $1$ with probability $\frac12$. The mean number $S_N$ of partitions of parts with two or more records and the mean number $E_N$ of exchanges satisfy $S_0=S_1=E_0=E_1=0$ and, for $N\ge2$, $$S_N=1+2^{1-N}\sum_{k=0}^N\binom NkS_k,\qquad E_N=\frac{N-1}4+2^{1-N}\sum_{k=0}^N\binom NkE_k.$$ Their solutions are $$S_N=\sum_{k\ge2}(-1)^k\binom Nk\frac{(k-1)2^{k-1}}{2^{k-1}-1},\qquad E_N=\sum_{k\ge2}(-1)^k\binom Nk\frac{2^{k-3}}{2^{k-1}-1}.$$ As $N\to\infty$, $S_N\sim N/\ln2$ and $E_N=\frac14N\lg N+O(N)$.
 
 Node: 5.2.2-thm-radix-random · Lean: not yet stated
 
@@ -89,7 +89,7 @@ So for random keys radix exchange needs about $1.44N$ partitions, against $\frac
 
 ### Algorithms and programs
 
-**Algorithm C5.5.2.2.11 (radix exchange, TAOCP Section 5.2.2).** Input: records $R_1,\ldots,R_N$ with keys of $m$ bits, where $\mathrm{bit}(K,b)$ is the $b$th bit from the left. Output: the records in order. The sort is not stable.
+**Algorithm C5.5.2.2.18 (radix exchange, TAOCP Section 5.2.2).** Input: records $R_1,\ldots,R_N$ with keys of $m$ bits, where $\mathrm{bit}(K,b)$ is the $b$th bit from the left. Output: the records in order. The sort is not stable.
 
 Node: 5.2.2-alg-radix-exchange · Lean: not yet stated
 
