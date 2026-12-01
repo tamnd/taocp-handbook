@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.9 - 2026-12-01
+
 ### Added
 
 - P4: Chapter 4, Generating functions and recurrences in probability, with 37 exercises and their solutions.
