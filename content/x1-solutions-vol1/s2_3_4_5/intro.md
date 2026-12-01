@@ -1,0 +1,1 @@
+The exercises of Section 2.3.4.5 train counting on extended trees (levels, edges, path lengths), the construction of optimal trees by Huffman's rule and its variants, and one generating function argument. A suggested order is 6, 7, 9, 11, 12, 8, 1, 2, 3, 4, 16, 10, 15, 13, 14, 5, 17, where the tools of the earlier exercises are used in the later ones.
