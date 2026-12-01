@@ -26,6 +26,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P1 Chapter 3 (Methods of proof): direct proof, indirect proof, writing and common errors, with 30 exercises and their solutions.
 - P7 Chapter 3 MIX as a case study: registers and words, the instruction format and timing, jumps, shifts, MOVE and conversion, three programs with traces and times, with 40 exercises and their solutions.
 - P7 Chapter 4 MMIX as a case study: registers and memory, the instructions and their cost in upsilon and mu, branches and the register stack, three programs in MMIXAL with traces and costs, with 40 exercises and their solutions.
+- X1: solutions of the exercises 1 to 19 of Section 2.2.2.
 - X1: solutions of the exercises 1 to 15 of Section 2.4.
 - X1: solutions of the exercises 1 to 18 of Section 2.3.1.
 - P1 Chapter 2, Sets, functions and finite counting: sets, functions, the counting rules and the pigeonhole principle, with 28 exercises and their solutions.
