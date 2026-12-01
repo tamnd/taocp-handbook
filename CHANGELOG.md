@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X2: solutions of the exercises 24 to 32 of Section 3.3.4, with the section introduction.
 - X2: solutions of the exercises 9 to 27 of Section 3.2.2.
 - C3: Section 3.2.2 (other methods: quadratic and additive generators, linear recurrences, shift register, shuffling, inversive and squaring generators)
 - C3: Section 3.2.1.3 (potency: shift-and-add program, binomial expansion, planes, potency formula)
