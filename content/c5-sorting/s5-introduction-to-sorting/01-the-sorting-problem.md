@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The sorting problem
 
@@ -47,7 +47,7 @@ Node: 5-def-order · Lean: not yet stated
 
 *Example 1.* The usual order on integers is a linear order. So is the order of words by length with equal length counted as equal: trichotomy holds because two lengths are compared as numbers, and transitivity holds because it holds for numbers.
 
-*Example 2.* The relation of the game rock, paper and scissors, where $a<b$ when $b$ beats $a$, satisfies trichotomy for pairs of different shapes but breaks transitivity: rock $<$ paper and paper $<$ scissors, yet scissors $<$ rock. It is not a linear order, and no sorted list of the three shapes exists in the sense of (1) below.
+*Example 2.* The relation of the game rock, paper and scissors, where $a<b$ when $b$ beats $a$, satisfies trichotomy for pairs of different shapes but breaks transitivity: rock $<$ paper and paper $<$ scissors, yet scissors $<$ rock. It is not a linear order. Condition (1) below compares only neighbours, so it still holds for the list rock, paper, scissors and for its two rotations. A sorted list exists, but it is not unique (Exercise 5-3).
 
 **Definition C5.5.3 (the sorting permutation, TAOCP eq. 5-(1)).** A sorting permutation of the file is a permutation $p(1)\,p(2)\ldots p(N)$ of $\{1,\ldots,N\}$ with $K_{p(1)}\le K_{p(2)}\le\cdots\le K_{p(N)}$.
 
