@@ -4,6 +4,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Added
+
+- C4: the outline of Volume C4 (Arithmetic): 19 sections of Chapter 4 with 235 items, the page plan of 550 pages, and the volume file.
+
 ### Fixed
 
 - C3: audit of Section 3.4.2: algorithm cross-references off by one, the proof of part (a) and an Ideas paragraph that answered Exercises 3.4.2-2, 3.4.2-3 and 3.4.2-7, the book's own 13! example replaced, the reservoir cost no longer derives Exercise 3.4.2-11, the solution links and kinds of Exercises 3.4.2-11 to 3.4.2-19, the Lean folder claim.
