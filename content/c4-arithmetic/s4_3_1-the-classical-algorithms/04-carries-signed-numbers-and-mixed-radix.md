@@ -64,53 +64,53 @@ Node: 4.3.1-ex-mixed-radix · Lean: not yet stated
 
 ### The exercises
 
-The table lists the 43 exercises of Section 4.3.1. The kind is a guess from the statement. The Solution column says "not yet written" because the solutions chapter for Volume 2 has no file for this section yet.
+The table lists the 43 exercises of Section 4.3.1. The kind and the solution link come from the solutions chapter for Volume 2.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 4.3.1-1 | 42 |  | informal | not yet stated | not yet written |
-| 4.3.1-2 | 15 |  | K5 | not yet stated | not yet written |
-| 4.3.1-3 | 21 |  | K6 | not yet stated | not yet written |
-| 4.3.1-4 | 21 | M | K1 | not yet stated | not yet written |
-| 4.3.1-5 | 21 |  | K5 | not yet stated | not yet written |
-| 4.3.1-6 | 22 | ▶ | K5 | not yet stated | not yet written |
-| 4.3.1-7 | 26 | M | K7 | not yet stated | not yet written |
-| 4.3.1-8 | 26 | M | K6 | not yet stated | not yet written |
-| 4.3.1-9 | 21 | ▶ | K5 | not yet stated | not yet written |
-| 4.3.1-10 | 18 |  | K2 | not yet stated | not yet written |
-| 4.3.1-11 | 10 |  | K5 | not yet stated | not yet written |
-| 4.3.1-12 | 16 |  | K5 | not yet stated | not yet written |
-| 4.3.1-13 | 21 |  | K6 | not yet stated | not yet written |
-| 4.3.1-14 | 22 | ▶ M | K1 | not yet stated | not yet written |
-| 4.3.1-15 | 20 | M | K3 | not yet stated | not yet written |
-| 4.3.1-16 | 20 | ▶ | K5 | not yet stated | not yet written |
-| 4.3.1-17 | 20 | M | K1 | not yet stated | not yet written |
-| 4.3.1-18 | 20 | M | K1 | not yet stated | not yet written |
-| 4.3.1-19 | 21 | ▶ M | K1 | not yet stated | not yet written |
-| 4.3.1-20 | 22 | M | K1 | not yet stated | not yet written |
-| 4.3.1-21 | 23 | ▶ M | K1 | not yet stated | not yet written |
-| 4.3.1-22 | 24 | ▶ | K3 | not yet stated | not yet written |
-| 4.3.1-23 | 23 | M | K1 | not yet stated | not yet written |
-| 4.3.1-24 | 20 | M | K3 | not yet stated | not yet written |
-| 4.3.1-25 | 26 |  | K6 | not yet stated | not yet written |
-| 4.3.1-26 | 21 |  | K6 | not yet stated | not yet written |
-| 4.3.1-27 | 20 | M | K1 | not yet stated | not yet written |
-| 4.3.1-28 | 30 | M | K1 | not yet stated | not yet written |
-| 4.3.1-29 | 15 |  | K2 | not yet stated | not yet written |
-| 4.3.1-30 | 22 | ▶ | K5 | not yet stated | not yet written |
-| 4.3.1-31 | 28 |  | K5 | not yet stated | not yet written |
-| 4.3.1-32 | 40 | M | K5 | not yet stated | not yet written |
-| 4.3.1-33 | 40 | M | K5 | not yet stated | not yet written |
-| 4.3.1-34 | 40 |  | K6 | not yet stated | not yet written |
-| 4.3.1-35 | 40 |  | K6 | not yet stated | not yet written |
-| 4.3.1-36 | 25 | M | K5 | not yet stated | not yet written |
-| 4.3.1-37 | 20 | ▶ | K5 | not yet stated | not yet written |
-| 4.3.1-38 | 35 | M | K5 | not yet stated | not yet written |
-| 4.3.1-39 | 25 |  | K5 | not yet stated | not yet written |
-| 4.3.1-40 | 24 | M | K1 | not yet stated | not yet written |
-| 4.3.1-41 | 26 | ▶ M | K5 | not yet stated | not yet written |
-| 4.3.1-42 | 35 | HM | K7 | not yet stated | not yet written |
-| 4.3.1-43 | 22 | ▶ | K1 | not yet stated | not yet written |
+| 4.3.1-1 | 42 |  | informal | not yet stated | X2, Exercise 4.3.1-1 |
+| 4.3.1-2 | 15 |  | K5 | not yet stated | X2, Exercise 4.3.1-2 |
+| 4.3.1-3 | 21 |  | K6 | not yet stated | X2, Exercise 4.3.1-3 |
+| 4.3.1-4 | 21 | M | K1 | not yet stated | X2, Exercise 4.3.1-4 |
+| 4.3.1-5 | 21 |  | K5 | not yet stated | X2, Exercise 4.3.1-5 |
+| 4.3.1-6 | 22 | ▶ | K5 | not yet stated | X2, Exercise 4.3.1-6 |
+| 4.3.1-7 | 26 | M | K7 | not yet stated | X2, Exercise 4.3.1-7 |
+| 4.3.1-8 | 26 | M | K6 | not yet stated | X2, Exercise 4.3.1-8 |
+| 4.3.1-9 | 21 | ▶ | K5 | not yet stated | X2, Exercise 4.3.1-9 |
+| 4.3.1-10 | 18 |  | K2 | not yet stated | X2, Exercise 4.3.1-10 |
+| 4.3.1-11 | 10 |  | K5 | not yet stated | X2, Exercise 4.3.1-11 |
+| 4.3.1-12 | 16 |  | K5 | not yet stated | X2, Exercise 4.3.1-12 |
+| 4.3.1-13 | 21 |  | K6 | not yet stated | X2, Exercise 4.3.1-13 |
+| 4.3.1-14 | 22 | ▶ M | K1 | not yet stated | X2, Exercise 4.3.1-14 |
+| 4.3.1-15 | 20 | M | K4 | not yet stated | X2, Exercise 4.3.1-15 |
+| 4.3.1-16 | 20 | ▶ | K5 | not yet stated | X2, Exercise 4.3.1-16 |
+| 4.3.1-17 | 20 | M | K1 | not yet stated | X2, Exercise 4.3.1-17 |
+| 4.3.1-18 | 20 | M | K1 | not yet stated | X2, Exercise 4.3.1-18 |
+| 4.3.1-19 | 21 | ▶ M | K1 | not yet stated | X2, Exercise 4.3.1-19 |
+| 4.3.1-20 | 22 | M | K1 | not yet stated | X2, Exercise 4.3.1-20 |
+| 4.3.1-21 | 23 | ▶ M | K1 | not yet stated | X2, Exercise 4.3.1-21 |
+| 4.3.1-22 | 24 | ▶ | K3 | not yet stated | X2, Exercise 4.3.1-22 |
+| 4.3.1-23 | 23 | M | K1 | not yet stated | X2, Exercise 4.3.1-23 |
+| 4.3.1-24 | 20 | M | K7 | not yet stated | X2, Exercise 4.3.1-24 |
+| 4.3.1-25 | 26 |  | K6 | not yet stated | X2, Exercise 4.3.1-25 |
+| 4.3.1-26 | 21 |  | K6 | not yet stated | X2, Exercise 4.3.1-26 |
+| 4.3.1-27 | 20 | M | K1 | not yet stated | X2, Exercise 4.3.1-27 |
+| 4.3.1-28 | 30 | M | K1 | not yet stated | X2, Exercise 4.3.1-28 |
+| 4.3.1-29 | 15 |  | K2 | not yet stated | X2, Exercise 4.3.1-29 |
+| 4.3.1-30 | 22 | ▶ | K2 | not yet stated | X2, Exercise 4.3.1-30 |
+| 4.3.1-31 | 28 |  | K5 | not yet stated | X2, Exercise 4.3.1-31 |
+| 4.3.1-32 | 40 | M | K5 | not yet stated | X2, Exercise 4.3.1-32 |
+| 4.3.1-33 | 40 | M | K5 | not yet stated | X2, Exercise 4.3.1-33 |
+| 4.3.1-34 | 40 |  | K5 | not yet stated | X2, Exercise 4.3.1-34 |
+| 4.3.1-35 | 40 |  | K5 | not yet stated | X2, Exercise 4.3.1-35 |
+| 4.3.1-36 | 25 | M | K1 | not yet stated | X2, Exercise 4.3.1-36 |
+| 4.3.1-37 | 20 | ▶ | K5 | not yet stated | X2, Exercise 4.3.1-37 |
+| 4.3.1-38 | 35 | M | K5 | not yet stated | X2, Exercise 4.3.1-38 |
+| 4.3.1-39 | 25 |  | K5 | not yet stated | X2, Exercise 4.3.1-39 |
+| 4.3.1-40 | 24 | M | K7 | not yet stated | X2, Exercise 4.3.1-40 |
+| 4.3.1-41 | 26 | ▶ M | K5 | not yet stated | X2, Exercise 4.3.1-41 |
+| 4.3.1-42 | 35 | HM | K7 | not yet stated | X2, Exercise 4.3.1-42 |
+| 4.3.1-43 | 22 | ▶ | K1 | not yet stated | X2, Exercise 4.3.1-43 |
 
 ### Lean
 
