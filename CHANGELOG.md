@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.11 - 2026-12-01
+
 ### Added
 
 - C4: the outline of Volume C4 (Arithmetic): 19 sections of Chapter 4 with 235 items, the page plan of 550 pages, and the volume file.
