@@ -1,0 +1,6 @@
+number: P6
+title: Algebra and number theory for algorithms
+subtitle: Groups, rings, finite fields, modular arithmetic, primality, recurrences, lattices and fast multiplication, for the reader of TAOCP Volume 2 and Volume 4
+level: prereq
+requires: [P1, P2]
+spine: ["Shoup, A Computational Introduction to Number Theory and Algebra, second edition (Sho09)", "Lidl and Niederreiter, Finite Fields, second edition (LiNi97)", "von zur Gathen and Gerhard, Modern Computer Algebra, third edition (GaGe13)"]
