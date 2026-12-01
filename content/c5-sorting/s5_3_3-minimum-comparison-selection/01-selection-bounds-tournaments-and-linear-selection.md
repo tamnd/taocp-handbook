@@ -1,0 +1,474 @@
+---
+title: Selection bounds, the runner-up tournament, replacement selection and linear selection
+follows: "5.3.3"
+nodes: [5.3.3-def-selection, 5.3.3-(1), Theorem 5.3.3S, 5.3.3-(6), 5.3.3-(11), 5.3.3-(12), Theorem 5.3.3L]
+sources: [Knu98]
+reads_with: []
+requires: [P3, P4, C5.5.2.3, C5.5.3.1]
+level: core
+kind: companion
+status: drafted
+drafted_by: writer@claude-sonnet-5-5
+reviewed_by: []
+---
+
+## Selection bounds, the runner-up tournament, replacement selection and linear selection
+
+### Overview
+
+Section 5.3.3 asks for the least number of comparisons that find the $t$th largest of $n$ keys. Sorting does it in about $n\lg n$ comparisons. The largest key needs $n-1$, and the question is how the cost grows between these two cases. The section answers it in three ways. It gives exact values for $t=2$, upper bounds from tournament methods for all $t$, a lower bound by counting leaves, and a method that selects in a number of comparisons linear in $n$.
+
+This part of the chapter defines $V_t(n)$ and $W_t(n)$ and proves their first properties. It proves $V_2(n)=W_2(n)=n-2+\lceil\lg n\rceil$ with an algorithm, a hand run and a lower bound by counting leaves. It states the upper bound of Kislitsyn for $W_t(n)$ and proves the upper bound of Hadian and Sobel for $V_t(n)$ with an algorithm and a hand run. It proves that $V_t(n)\le15n-163$ for $n>32$ with an algorithm for linear selection and a hand run. It states the lower bound of Kirkpatrick. All tables are computed by python3, and the small exact values come from an exhaustive search of all comparison trees.
+
+### The ideas
+
+**Every key except the largest must lose a comparison.** To name the largest of $n$ keys, each of the other $n-1$ keys must lose a comparison, and one comparison has one loser. This gives $V_1(n)=n-1$ at once, and the knock-out tournament reaches it.
+
+**The answer fixes a partition.** When a method has found the $t$th largest key $x$, it also knows which $t-1$ keys are above $x$ and which $n-t$ are below. A key that is not comparable with $x$ through the known relations could take either side of $x$ in some input, and the answer would change. So a leaf of the comparison tree determines a set $T$ of $t-1$ keys, the keys above the answer.
+
+**Counting leaves.** For a fixed set $T$ the inputs with top set $T$ force at least $n-t$ real comparisons among the other keys, because the largest of $n-t+1$ keys needs $n-t$ losers. So at least $2^{n-t}$ leaves belong to $T$. There are $\binom{n}{t-1}$ sets $T$, and the leaves of different sets are different.
+
+**Tournaments with a reserve.** To find the second largest key, run a knock-out tournament and then look for the best among the keys that lost to the champion. For larger $t$, keep a tournament on only $n-t+2$ keys. The key that wins is above $n-t+1$ others, so it cannot be the $t$th largest. Replace it by a reserve key, replay one path of the tree, and repeat. This is replacement selection.
+
+**Throwing away a fixed fraction.** Split the keys in groups of seven, sort each group, and find the median $x$ of the group medians. Then at least $4q+3$ keys lie above $x$ and as many lie below, out of $14q+7$. The key $x$ splits the problem into a smaller one of at most $10q+3$ keys. The median of the medians is a selection on about $n/7$ keys, and the cut leaves at most about $5n/7$ keys, so the cost obeys a recurrence of the form $T(n)\le T(n/7)+T(5n/7)+cn$. Since $\frac17+\frac57<1$, this has a linear solution.
+
+### Definitions, results and proofs
+
+**Definition C5.5.3.3.1 (selection numbers V and W, TAOCP Section 5.3.3).** Let $1\le t\le n$. A selection algorithm for $(n,t)$ is a comparison tree for $n$ different keys such that every leaf names one key as the $t$th largest key of every input that reaches it. $V_t(n)$ is the least height of such a tree. A ranking algorithm for $(n,t)$ is a tree such that every leaf names the largest, the second largest, up to the $t$th largest key of every input that reaches it, in this order. $W_t(n)$ is the least height of such a tree.
+
+Node: 5.3.3-def-selection · Lean: not yet stated
+
+*Explanation.* The tree has the same form as the trees of Section 5.3.1. $V_t(n)$ asks for one rank, and $W_t(n)$ asks for the top $t$ ranks in order, which is more information. Comparisons whose answer follows from earlier answers on the path are never needed, and a tree of least height can always be taken without them.
+
+*Example 1.* For $n=3$ and $t=2$ the median of three keys $a,b,c$ is wanted. The tree that tests $a:b$, then the larger of the two against $c$, and finally the smaller of the two against $c$ when $c$ is below the larger one, has height 3. So $V_2(3)\le3$. The counting theorem below gives $V_2(3)\ge3-2+\lceil\lg3\rceil=3$, so $V_2(3)=3$ and no tree of height 2 exists.
+
+*Example 2.* For $n=4$ and $t=1$ the tournament $a:b$, $c:d$, and then the two winners has height 2, and it names the largest key. It has 3 comparisons on every path, two in the first round and one in the final. So $V_1(4)\le3$. Every other key must lose a comparison, so $V_1(4)\ge3$ by fact (c) below, and $V_1(4)=W_1(4)=3$.
+
+**Theorem C5.5.3.3.2 (first facts, TAOCP eqs. 5.3.3(1) to (5)).** For $1\le t\le n$ the following hold. (a) $V_t(n)=V_{n+1-t}(n)$. (b) $V_t(n)\le W_t(n)$. (c) $V_1(n)=W_1(n)=n-1$. (d) $W_{n-1}(n)=W_n(n)=S(n)$, where $S(n)$ is the least number of comparisons that sort $n$ keys.
+
+Node: 5.3.3-(1) · Lean: not yet stated
+
+*Plan.* (a) reverses the order. (b) holds because a ranking contains the answer. (c) counts losers. (d) notes that the top $n-1$ ranks fix the last key.
+
+*Proof.* (a) Read every comparison $x_i:x_j$ of a selection tree for $(n,t)$ with its answer reversed. The tree then finds the $t$th smallest key, which is the $(n+1-t)$th largest, and its height is unchanged.
+
+(b) A tree that ranks the top $t$ keys in order names the $t$th largest key at each leaf, so it is a selection tree.
+
+(c) Every key except the largest must lose at least one comparison on every path, or it could be the largest in another input. One comparison has one loser, so a path has at least $n-1$ comparisons. The knock-out tournament, which compares keys in pairs and pairs the winners again until one is left, uses $n-1$ comparisons and also names the largest key. So $V_1(n)=n-1$, and the same tournament shows $W_1(n)\le n-1$, which with (b) gives $W_1(n)=n-1$.
+
+(d) By definition $W_n(n)=S(n)$. A tree that sorts all $n$ keys ranks the top $n-1$ keys, so $W_{n-1}(n)\le W_n(n)$. A tree that ranks the top $n-1$ keys in order leaves one key, which must be the smallest, so it also sorts all $n$ keys, and $W_{n-1}(n)\ge W_n(n)$. Hence $W_{n-1}(n)=W_n(n)=S(n)$. $\square$
+
+*Check.* From the exact tables below, $V_1(6)=5$, $V_2(5)=V_4(5)=6$ and $W_6(6)=W_5(6)=S(6)=10$.
+
+**Lemma C5.5.3.3.3 (the answer fixes a partition, added by the handbook).** Let a comparison tree find the $t$th largest key at a leaf. Then at this leaf every key other than the answer $x$ is known to be above $x$ or known to be below $x$. Exactly $t-1$ keys are known to be above $x$.
+
+Node: 5.3.3-(1) · Lean: not yet stated
+
+*Plan.* Let $U$ be the set of keys known above the answer $x$, $D$ the set known below, and $N$ the other keys. If $N$ is not empty, build two inputs that reach the leaf and put $x$ at different ranks.
+
+*Proof.* The answers on the path define a partial order $P$ on the keys, and the inputs that reach the leaf are the linear extensions of $P$. Let $U=\{u:u>x\text{ in }P\}$, $D=\{d:d<x\text{ in }P\}$ and $N$ the set of the keys other than $x$ that are in neither set. Two facts follow from transitivity. No key of $N$ lies below a key of $D\cup\{x\}$, because it would then be below $x$. No key of $N$ lies above a key of $U\cup\{x\}$, because it would then be above $x$. Also no key of $U\cup\{x\}$ lies below a key of $D$.
+
+Make a list of all keys in two ways, from the smallest key to the largest. In the first list put $D\cup N$ first, then $x$, then $U$, each block in an order that extends $P$. In the second list put $D$ first, then $x$, then $N\cup U$ in an order that extends $P$. A relation $a<b$ of $P$ that goes against a list would need $a$ in a later block than $b$. By the facts above no such relation exists, so both lists are linear extensions of $P$, that is, both are inputs that reach the leaf. In the first input $x$ has rank $|U|+1$ from the top, and in the second input it has rank $|U|+|N|+1$. The leaf names $x$ as the $t$th largest for both inputs, so $|U|+1=t=|U|+|N|+1$. So $N$ is empty and $|U|=t-1$. $\square$
+
+**Theorem C5.5.3.3.4 (a lower bound by counting leaves, added by the handbook).** For $1\le t\le n$,
+$$V_t(n)\ \ge\ n-t+\Big\lceil\lg\binom{n}{t-1}\Big\rceil .$$
+
+Node: 5.3.3-(12) · Lean: not yet stated
+
+*Plan.* Group the leaves of a tree of least height by the set $T$ of keys above the answer. Show that each group has at least $2^{n-t}$ leaves. Compare with $2^h$.
+
+*Proof.* Take a selection tree for $(n,t)$ of least height $h$. Remove every comparison whose answer is already fixed by the answers above it on the path. This does not raise the height, so after it each node has two non-empty subtrees: both answers occur for some input.
+
+By the Lemma each leaf determines the set $T$ of the $t-1$ keys above the answer. Let $\Lambda_T$ be the set of leaves with the set $T$. The sets $\Lambda_T$ are disjoint.
+
+Fix $T$, and let $I_T$ be the set of inputs in which the keys of $T$ are the $t-1$ largest. All leaves reached by $I_T$ belong to $\Lambda_T$. Follow a path reached by some input of $I_T$. Every comparison between a key of $T$ and a key outside $T$ has the answer "the key of $T$ is larger" on this path. Let $R$ be the tree of paths reached by $I_T$, where a node with only one reachable subtree is contracted.
+
+Consider a node of $R$ at which two keys $a,b$ outside $T$ are compared. The answers above it on the path say that $T$ is above the rest. A chain of known relations that leads from $a$ to $b$ cannot pass through a key of $T$, because no known relation puts a key of $T$ below a key outside $T$. So if the answer were fixed by the path, it would be fixed by relations among the keys outside $T$ alone, and this is excluded by the removal of such comparisons. Hence both answers occur for inputs of $I_T$, and the node has two subtrees in $R$.
+
+Now follow a path of $R$ to a leaf with answer $x$. All $n-t$ keys outside $T$ other than $x$ are known to be below $x$. A chain from such a key $y$ up to $x$ cannot pass through $T$ either, so $y$ has lost a comparison to a key outside $T$ on this path. These $n-t$ losers are different keys, and each loss comes from a different comparison. So the path contains at least $n-t$ nodes at which two keys outside $T$ are compared, and each of them has two subtrees in $R$. A binary tree in which every path has at least $k$ such nodes has at least $2^k$ leaves. So $|\Lambda_T|\ge2^{n-t}$.
+
+There are $\binom{n}{t-1}$ sets $T$ and the leaves are different, so the tree has at least $\binom{n}{t-1}2^{n-t}$ leaves. A tree of height $h$ has at most $2^h$ leaves. So $h\ge n-t+\lg\binom{n}{t-1}$, and $h$ is an integer. $\square$
+
+*Check.* For $t=2$ the bound is $n-2+\lceil\lg n\rceil$, and for $t=1$ it is $n-1$. For $n=7$ and $t=3$ it is $4+\lceil\lg21\rceil=9$, while the exact value is $V_3(7)=10$. Table 2 lists the bound for all $n\le8$.
+
+**Theorem C5.5.3.3.5 (second largest key, TAOCP Theorem 5.3.3S, Schreier and Kislitsyn).** For $n\ge2$,
+$$V_2(n)=W_2(n)=n-2+\lceil\lg n\rceil .$$
+
+Node: Theorem 5.3.3S · Lean: not yet stated
+
+*Plan.* The lower bound is the case $t=2$ of the counting theorem, because $V_2(n)\le W_2(n)$. The upper bound is the runner-up tournament below, which ranks the top two keys.
+
+*Proof.* By the counting theorem with $t=2$, $V_2(n)\ge n-2+\lceil\lg n\rceil$. By the first facts (b), $V_2(n)\le W_2(n)$. The algorithm RunnerUp below ranks the two largest keys with at most $n-2+\lceil\lg n\rceil$ comparisons, so $W_2(n)\le n-2+\lceil\lg n\rceil$. $\square$
+
+*Check.* The exhaustive search of all comparison trees gives $V_2(n)=3,4,6,7,8,9$ for $n=3,\ldots,8$, which are the values of $n-2+\lceil\lg n\rceil$. Table 5 lists the formula up to $n=16$.
+
+**Theorem C5.5.3.3.6 (tree selection, TAOCP eq. 5.3.3(6), Kislitsyn).** For $1\le t\le n$,
+$$W_t(n)\le n-t+\sum_{n+1-t<j\le n}\lceil\lg j\rceil .$$
+
+Node: 5.3.3-(6) · Lean: not yet stated
+
+*Where the proof is.* The first $t$ stages of tree selection sorting on a complete binary tree with $n$ leaves, with the comparisons against $-\infty$ left out, cost at most the right side. The proof is in the section text, in the passage after (6). It follows the multiset of path lengths $\mu(\alpha)$ of the tree, which is the multiset of the depths of the internal nodes, and shows that the worst case over all inputs is dominated by it. The handbook states the theorem and checks it against the exact values of $W_t(n)$ for $n\le7$ in Table 3. For $t=1$ and $t=2$ equality holds.
+
+**Theorem C5.5.3.3.7 (replacement selection, TAOCP eq. 5.3.3(11), Hadian and Sobel).** For $2\le t\le n$,
+$$V_t(n)\le n-t+(t-1)\lceil\lg(n+2-t)\rceil .$$
+
+Node: 5.3.3-(11) · Lean: not yet stated
+
+*Plan.* Hold a knock-out tournament on $s=n-t+2$ keys and keep the other $t-2$ keys in reserve. The winner is above $s-1=n-t+1$ keys, so it is above too many keys to be the $t$th largest. Replace it, replay, and repeat. The algorithm ReplaceSelect below does this. The proof counts the comparisons.
+
+*Proof.* Correctness. Call the keys in the tree the live keys. The algorithm removes $t-1$ keys in all, the $t-2$ winners that are replaced by reserve keys and the winner that is replaced by $-\infty$. When a winner $w$ is removed, the tree holds $s=n-t+2$ live keys, and $w$ is larger than the other $n-t+1$ of them. So at most $t-1$ keys of the whole input are at least as large as $w$, and the rank of $w$ is at most $t-1$. The removed keys are different, there are $t-1$ of them, and each has rank at most $t-1$, so they are exactly the $t-1$ largest keys. After the last removal the tree holds the other $n-t+1$ keys, and its winner is the largest of them, which is the $t$th largest key of the input.
+
+Cost. The first tournament on $s=n-t+2$ keys costs $s-1=n-t+1$ comparisons. Each of the $t-2$ replacements changes one leaf, and the replay compares along one path of the tree, of at most $\lceil\lg s\rceil$ comparisons. The final removal puts $-\infty$ at the leaf of the winner and replays one path, where the comparison at the first level is against $-\infty$ and is free. This costs at most $\lceil\lg s\rceil-1$ comparisons. The total is at most $(n-t+1)+(t-2)\lceil\lg s\rceil+\lceil\lg s\rceil-1=n-t+(t-1)\lceil\lg(n+2-t)\rceil$. $\square$
+
+*Check.* For $n=9$ and $t=4$ the bound is $5+3\cdot3=14$, and the hand run below costs 13. Table 4 gives the worst case over all inputs for $n\le7$, and it equals the bound for all these $n$ and $t\ge2$.
+
+**Theorem C5.5.3.3.8 (linear selection, TAOCP Theorem 5.3.3L, Rivest and Tarjan after Blum).** If $n>32$ and $1\le t\le n$, then $V_t(n)\le15n-163$.
+
+Node: Theorem 5.3.3L · Lean: not yet stated
+
+*Plan.* Small $n$ is handled by sorting. For large $n$, pad the keys with $-\infty$ to a size $7(2q+1)$, sort groups of seven, take the median $x$ of the group medians by the same theorem, and cut the problem at $x$ with $4q$ more comparisons. The new problem has at most $10q+3$ keys. The proof is an induction on $n$ that adds the four costs.
+
+*Proof.* Let $S(n)=\sum_{k=1}^n\lceil\lg(3k/4)\rceil$ be the cost of merge insertion (Section 5.3.1). Then $V_t(n)\le S(n)$, because sorting gives every rank. A computation over $33\le n\le1024$ gives $S(n)\le10n-204$, so $V_t(n)\le10n\le15n-163$ when $n\ge33$. The claim holds for $33\le n\le1024$. Now let $n>1024$ and assume the claim for all sizes from 33 to $n-1$.
+
+Choose the least $q$ with $7(2q+1)\ge n$, and set $N=7(2q+1)$. Then $N<n+14$, so $n\ge14q-6$, and $14q+7\ge n>1024$ gives $q\ge73$. Add $N-n$ keys $-\infty$ that are below all real keys and in a fixed order. A comparison that involves such a key has a known answer and costs nothing. The $t$th largest of the $N$ keys is the $t$th largest of the $n$ real keys, because $t\le n$.
+
+Step 1. Split the $N$ keys in $2q+1$ groups of seven and sort every group. Merge insertion sorts seven keys with $S(7)=13$ comparisons, so this costs at most $13(2q+1)$.
+
+Step 2. Let $x$ be the median of the $2q+1$ medians of the groups, that is, the $(q+1)$th largest of them. Since $2q+1>32$, the induction gives $V_{q+1}(2q+1)\le15(2q+1)-163=30q-148$.
+
+Step 3. In $q$ groups the median is above $x$. Each of these groups has its median and the three keys above it above $x$, which is $4$ keys. The same holds below $x$ for the other $q$ groups. The group of $x$ has three keys above $x$ and three below. So $4q+3$ keys are known to be above $x$, and $4q+3$ are known to be below. The $6q$ remaining keys are the three smaller keys of each group with a median above $x$ and the three larger keys of each group with a median below $x$. For a group with median above $x$ and smaller keys $g_1<g_2<g_3$, compare $g_2:x$. If $g_2<x$ then $g_1<x$ too, and one more comparison $g_3:x$ finishes the group. If $g_2>x$ then $g_3>x$ too, and the comparison $g_1:x$ finishes it. The other groups are treated in the same way. This costs two comparisons per group, and at most $4q$ in all.
+
+Step 4. Now $r$ keys are known above $x$ and $N-1-r$ below it. Each of the numbers $r$ and $N-1-r$ is at least $4q+3$ and at most $(4q+3)+6q=10q+3$. If $t=r+1$ then $x$ is the answer. If $t\le r$ the answer is the $t$th largest of the $r$ upper keys. Otherwise it is the $(t-1-r)$th largest of the $N-1-r$ lower keys. In both cases the new size lies between $4q+3\ge295$ and $10q+3<n$, so the induction gives at most $15(10q+3)-163$ comparisons, since $15m-163$ grows with $m$.
+
+Sum. The total is at most $13(2q+1)+(30q-148)+4q+15(10q+3)-163=210q-253$. Also $15(14q-6)-163=210q-253$, and $n\ge14q-6$ gives $210q-253\le15n-163$. $\square$
+
+*Check.* Table 7 lists the four terms for $q=73,100,200$ and shows that each sum equals $210q-253$.
+
+**Theorem C5.5.3.3.9 (a lower bound of Kirkpatrick, TAOCP eq. 5.3.3(12)).** For $2\le t\le(n+1)/2$,
+$$V_t(n)\ge n+t-3+\sum_{j=0}^{t-2}\Big\lceil\lg\frac{n-t+2}{t+j}\Big\rceil .$$
+
+Node: 5.3.3-(12) · Lean: not yet stated
+
+*Where the proof is.* The proof is in D. G. Kirkpatrick, J. ACM 28 (1981), 150 to 165, which the section cites. The handbook states it and checks it against the exact values of $V_t(n)$ for $n\le8$ in Table 2. For $t=2$ it is $n-2+\lceil\lg n\rceil$, which is Theorem S, and for $n=7$ and $t=3$ it gives 9, the same as the counting bound, while the exact value is 10.
+
+### Algorithms and programs
+
+**Algorithm C5.5.3.3.10 (runner-up tournament).** Input: a list $X[1..n]$ of different keys, $n\ge2$. Output: the two largest keys, in order.
+
+Node: Theorem 5.3.3S · Lean: not yet stated
+
+*The idea.* Play a knock-out tournament and write down, for every key, the list of keys it has beaten directly. The champion is the largest key. The second largest lost to the champion, so it is the best among the keys the champion beat, and this list is short.
+
+*The steps.*
+
+```text
+procedure RunnerUp(X[1..n]):
+    round <- the list X[1], ..., X[n]
+    beat[k] <- empty list for every key k
+    while round has more than one key:
+        next <- empty list
+        for each adjacent pair (a, b) in round, in order:
+            compare a : b;  let w be the larger and l the smaller
+            append l to beat[w];  append w to next
+        if round has an odd number of keys: append its last key to next
+        round <- next
+    champion <- the only key of round
+    best <- the first key of beat[champion]
+    for each other key k in beat[champion]:
+        compare best : k;  best <- the larger
+    return (champion, best)
+```
+
+*Invariant.* At the start of each round every key of the list `round` is unbeaten, and every key that is not in the list has lost at least one comparison. Every key $k$ that lost is in the list `beat[w]` of the key $w$ that beat it first. The second largest key is beaten only by the largest, so it is in `beat[champion]`.
+
+*Cost.* Each comparison of the first loop removes one key from the list `round`, and the loop ends with one key, so it makes $n-1$ comparisons. The list has $\lceil m/2\rceil$ keys after a round on $m$ keys, so there are $\lceil\lg n\rceil$ rounds. The champion plays at most once per round, so `beat[champion]` has at most $\lceil\lg n\rceil$ keys, and the second loop makes at most $\lceil\lg n\rceil-1$ comparisons. The total is at most $n-2+\lceil\lg n\rceil$.
+
+*A worked run.* The input is $X=12,7,19,4,15,9$ with $n=6$.
+
+| Round | Comparisons | Winners kept | Lists changed |
+|---|---|---|---|
+| 1 | $12:7$, $19:4$, $15:9$ | 12, 19, 15 | `beat[12]`=7, `beat[19]`=4, `beat[15]`=9 |
+| 2 | $12:19$, and 15 has no partner | 19, 15 | `beat[19]`=4, 12 |
+| 3 | $19:15$ | 19 | `beat[19]`=4, 12, 15 |
+
+The champion is 19 after $3+1+1=5$ comparisons. The list `beat[19]` is $4,12,15$. The second loop compares $4:12$, which keeps 12, and $12:15$, which keeps 15. The result is $(19,15)$ with $5+2=7$ comparisons. The bound is $6-2+\lceil\lg6\rceil=7$, and Table 1 gives $V_2(6)=7$.
+
+**Algorithm C5.5.3.3.11 (replacement selection of Hadian and Sobel).** Input: a list $X[1..n]$ of different keys and a rank $t$ with $2\le t\le n$. Output: the $t$th largest key.
+
+Node: 5.3.3-(11) · Lean: not yet stated
+
+*The idea.* A knock-out tournament on the first $s=n-t+2$ keys is kept in a binary tree with $s$ leaves. The other $t-2$ keys wait in reserve. The winner is above $n-t+1$ other keys, so it is removed. A reserve key takes its leaf, and one path is replayed.
+
+*The steps.*
+
+```text
+procedure ReplaceSelect(X[1..n], t):
+    s <- n - t + 2
+    build a balanced knock-out tree on X[1..s]            # s - 1 comparisons
+    for i <- s + 1 to n:                                  # t - 2 replacements
+        leaf <- the leaf that holds the winner of the tree
+        put X[i] at leaf;  replay the path from leaf to the root
+    leaf <- the leaf that holds the winner of the tree
+    put -infinity at leaf;  replay the path from leaf to the root
+    return the winner of the tree
+```
+
+*Invariant.* After every replay each internal node holds the larger of the keys at its two children, and a comparison with $-\infty$ is not counted. Every removed key is above at least $n-t+1$ keys, as the proof of the theorem shows.
+
+*Cost.* At most $n-t+1$ for the first tree, at most $\lceil\lg s\rceil$ for each of the $t-2$ replays, and at most $\lceil\lg s\rceil-1$ for the last replay, in all at most $n-t+(t-1)\lceil\lg(n+2-t)\rceil$.
+
+*A worked run.* The input is $X=14,3,22,8,17,5,29,11,20$ with $n=9$ and $t=4$, so $s=7$ and the reserve is $11,20$. The balanced tree on 7 leaves joins the pairs $(14,3)$ and $(22,8)$, then these two pairs, and on the right the pair $(17,5)$ and then the single key $29$.
+
+| Stage | Comparisons | Winner | Cost |
+|---|---|---|---|
+| Build the tree | $14:3$, $22:8$, $14:22$, $17:5$, $17:29$, $22:29$ | 29 | 6 |
+| Replace 29 by 11 | $17:11$ on the right, $22:17$ at the root | 22 | 2 |
+| Replace 22 by 20 | $20:8$, $14:20$, $20:17$ | 20 | 3 |
+| Remove 20 | $14:8$ on the left, $14:17$ at the root | 17 | 2 |
+
+The answer is 17, and the sorted keys $3,5,8,11,14,17,20,22,29$ show that 17 is the fourth largest. The cost is $6+2+3+2=13$. The bound of the theorem is 14, so this input is cheaper than the worst case.
+
+**Algorithm C5.5.3.3.12 (linear selection by groups of seven).** Input: a list $X$ of different keys, a rank $t$ with $1\le t\le|X|$, and a size limit $b$. Output: the $t$th largest key.
+
+Node: Theorem 5.3.3L · Lean: not yet stated
+
+*The idea.* If the list has at most $b$ keys, sort it by merge insertion. Otherwise cut the list at the median of the group medians and recurse into the part that contains the answer.
+
+*The steps.*
+
+```text
+procedure LinearSelect(X, t, b):
+    n <- the length of X
+    if n <= b:  sort X by merge insertion;  return the t-th largest
+    q <- the least integer with 7 * (2q + 1) >= n
+    pad X with 7 * (2q + 1) - n keys that are below every real key
+    sort each of the 2q + 1 groups of seven by merge insertion
+    M <- the list of the 2q + 1 group medians
+    x <- LinearSelect(M, q + 1, b)
+    for each group other than the group of x:
+        classify its three unknown keys against x, using two comparisons
+    above <- the keys known to be above x;  below <- the keys known to be below x
+    r <- the length of above
+    if t = r + 1:  return x
+    if t <= r:     return LinearSelect(above, t, b)
+    return LinearSelect(below, t - 1 - r, b)
+```
+
+*Invariant.* The $t$th largest of the current list is the answer. After the classification, `above` and `below` hold every key except $x$, with every key of `above` larger than $x$ and every key of `below` smaller. So the rank is $t-r-1$ in `below` when $t>r+1$, and the rank is unchanged in `above`.
+
+*Cost.* With $b=1024$ the proof of the theorem shows at most $15n-163$ comparisons for $n>32$. The invariant does not depend on $b$, so the program is correct for every $b\ge1$, but the proof of the cost bound uses $b=1024$.
+
+*A worked run.* The input is $X=3,17,9,21,5,12,14,1,19,7,15,10,20,4,18,6,13,2,11,8,16$ with $n=21$, $t=6$, $b=10$. The size $21=7\cdot3$ gives $q=1$, which is below the range $q\ge73$ of the theorem, but the steps are the same. The cost counts below are produced by a program that counts every comparison between real keys.
+
+| Step | Result | Cost |
+|---|---|---|
+| Sort three groups | $3,5,9,12,14,17,21$ and $1,4,7,10,15,19,20$ and $2,6,8,11,13,16,18$ | 13, 12, 13 |
+| Medians and $x$ | the medians are $12,10,11$, and the median of them is $x=11$ | 3 |
+| Classify | above: $12,\ldots,21$ with 10 keys, below: $1,\ldots,10$ with 10 keys | 4 |
+| Recurse | $t=6\le r=10$, so take the 6th largest of the 10 upper keys, sorted by merge insertion | 22 |
+
+The answer is 16, the sixth largest, as the sorted keys show. The total is $38+3+4+22=67$ comparisons, against $S(21)=66$ for sorting all keys by merge insertion in the worst case. The theorem does not claim a gain at this size. Table 9 shows the cost on large inputs.
+
+### Tables
+
+All values below are computed by python3. The exact values come from an exhaustive search over all comparison trees, written for this chapter, with the states stored as partial orders up to relabelling. The search for $V_t(n)$ ran for $n\le8$ and for $W_t(n)$ for $n\le7$.
+
+#### Table 1: exact values of V_t(n)
+
+| $n$ | $V_1(n)$ | $V_2(n)$ | $V_3(n)$ | $V_4(n)$ | $V_5(n)$ | $V_6(n)$ | $V_7(n)$ | $V_8(n)$ |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 0 |  |  |  |  |  |  |  |
+| 2 | 1 | 1 |  |  |  |  |  |  |
+| 3 | 2 | 3 | 2 |  |  |  |  |  |
+| 4 | 3 | 4 | 4 | 3 |  |  |  |  |
+| 5 | 4 | 6 | 6 | 6 | 4 |  |  |  |
+| 6 | 5 | 7 | 8 | 8 | 7 | 5 |  |  |
+| 7 | 6 | 8 | 10 | 10 | 10 | 8 | 6 |  |
+| 8 | 7 | 9 | 11 | 12 | 12 | 11 | 9 | 7 |
+
+By the first facts (a), the rows are symmetric. The values of the first column are $n-1$ and the values of the second column are $n-2+\lceil\lg n\rceil$.
+
+#### Table 2: lower and upper bounds for V_t(n)
+
+| $n$ | $t$ | counting | Kirkpatrick (12) | exact $V_t(n)$ | Hadian-Sobel (11) |
+|---|---|---|---|---|---|
+| 3 | 2 | 3 | 3 | 3 | 3 |
+| 4 | 2 | 4 | 4 | 4 | 4 |
+| 5 | 2 | 6 | 6 | 6 | 6 |
+| 5 | 3 | 6 | 6 | 6 | 6 |
+| 6 | 2 | 7 | 7 | 7 | 7 |
+| 6 | 3 | 7 | 8 | 8 | 8 |
+| 7 | 2 | 8 | 8 | 8 | 8 |
+| 7 | 3 | 9 | 9 | 10 | 10 |
+| 7 | 4 | 9 | 9 | 10 | 12 |
+| 8 | 2 | 9 | 9 | 9 | 9 |
+| 8 | 3 | 10 | 11 | 11 | 11 |
+| 8 | 4 | 10 | 11 | 12 | 13 |
+
+The column "counting" is the theorem on counting leaves, "Kirkpatrick" is (12), and "Hadian-Sobel" is (11) with the better of $t$ and $n+1-t$. In every row counting $\le$ exact $\le$ Hadian-Sobel and Kirkpatrick $\le$ exact. The Hadian-Sobel bound equals the exact value in all rows with $n\le6$ and for $t\le3$ at $n=7,8$, and it is above the exact value for $t=4$ at $n=7,8$.
+
+#### Table 3: the exact W_t(n) and the bound of Kislitsyn
+
+| $n$ | $t$ | exact $W_t(n)$ | bound (6) |
+|---|---|---|---|
+| 3 | 1 | 2 | 2 |
+| 3 | 2 | 3 | 3 |
+| 3 | 3 | 3 | 3 |
+| 4 | 1 | 3 | 3 |
+| 4 | 2 | 4 | 4 |
+| 4 | 3 | 5 | 5 |
+| 4 | 4 | 5 | 5 |
+| 5 | 1 | 4 | 4 |
+| 5 | 2 | 6 | 6 |
+| 5 | 3 | 7 | 7 |
+| 5 | 4 | 7 | 8 |
+| 5 | 5 | 7 | 8 |
+| 6 | 1 | 5 | 5 |
+| 6 | 2 | 7 | 7 |
+| 6 | 3 | 9 | 9 |
+| 6 | 4 | 10 | 10 |
+| 6 | 5 | 10 | 11 |
+| 6 | 6 | 10 | 11 |
+| 7 | 1 | 6 | 6 |
+| 7 | 2 | 8 | 8 |
+| 7 | 3 | 10 | 10 |
+| 7 | 4 | 11 | 12 |
+| 7 | 5 | 13 | 13 |
+| 7 | 6 | 13 | 14 |
+| 7 | 7 | 13 | 14 |
+
+The bound (6) holds in every row. It is exact for $t\le3$ in every row shown, and the exact value is below it for some larger $t$.
+
+#### Table 4: the worst case of replacement selection
+
+| $n$ | $t$ | worst case over all inputs | bound (11) |
+|---|---|---|---|
+| 2 | 2 | 1 | 1 |
+| 3 | 2 | 3 | 3 |
+| 3 | 3 | 2 | 2 |
+| 4 | 2 | 4 | 4 |
+| 4 | 3 | 5 | 5 |
+| 4 | 4 | 3 | 3 |
+| 5 | 2 | 6 | 6 |
+| 5 | 3 | 6 | 6 |
+| 5 | 4 | 7 | 7 |
+| 5 | 5 | 4 | 4 |
+| 6 | 2 | 7 | 7 |
+| 6 | 3 | 9 | 9 |
+| 6 | 4 | 8 | 8 |
+| 6 | 5 | 9 | 9 |
+| 6 | 6 | 5 | 5 |
+| 7 | 2 | 8 | 8 |
+| 7 | 3 | 10 | 10 |
+| 7 | 4 | 12 | 12 |
+| 7 | 5 | 10 | 10 |
+| 7 | 6 | 11 | 11 |
+| 7 | 7 | 6 | 6 |
+
+Each entry is the largest number of comparisons of ReplaceSelect over all $n!$ inputs, found by running the algorithm on all permutations, next to the bound of the theorem. The two columns are equal in every row. For $t$ above $(n+1)/2$ the better choice is the symmetric rank $n+1-t$, and the exact $V_t(n)$ of Table 1 is then smaller.
+
+#### Table 5: the formula of Theorem S
+
+| $n$ | $n-2+\lceil\lg n\rceil$ | exact $V_2(n)$ by search |
+|---|---|---|
+| 2 | 1 | 1 |
+| 3 | 3 | 3 |
+| 4 | 4 | 4 |
+| 5 | 6 | 6 |
+| 6 | 7 | 7 |
+| 7 | 8 | 8 |
+| 8 | 9 | 9 |
+| 9 | 11 |  |
+| 10 | 12 |  |
+| 11 | 13 |  |
+| 12 | 14 |  |
+| 13 | 15 |  |
+| 14 | 16 |  |
+| 15 | 17 |  |
+| 16 | 18 |  |
+
+#### Table 6: the least average cost of selection
+
+| $n$ | $\bar V_1(n)$ | $\bar V_2(n)$ | $\bar V_3(n)$ | $\bar V_4(n)$ |
+|---|---|---|---|---|
+| 2 | 1 |  |  |  |
+| 3 | 2 | 8/3 (2.667) |  |  |
+| 4 | 3 | 4 |  |  |
+| 5 | 4 | 79/15 (5.267) | 88/15 (5.867) |  |
+| 6 | 5 | 13/2 (6.500) | 133/18 (7.389) |  |
+| 7 | 6 | 1619/210 (7.710) | 5549/630 (8.808) | 977/105 (9.305) |
+
+$\bar V_t(n)$ is the least average number of comparisons over all comparison trees, when all $n!$ orders are equally likely. The values are found by dynamic programming over partial orders, with the number of linear extensions as the weight, for $t\le(n+1)/2$. They are not larger than the worst case $V_t(n)$ of Table 1, and for $t=1$ they equal $n-1$.
+
+#### Table 7: the arithmetic of the proof of Theorem L
+
+| $q$ | $n=7(2q+1)$ | sorting groups $13(2q+1)$ | median of medians $30q-148$ | classify $4q$ | recursion $15(10q+3)-163$ | sum | $210q-253$ | $15(14q-6)-163$ |
+|---|---|---|---|---|---|---|---|---|
+| 73 | 1029 | 1911 | 2042 | 292 | 10832 | 15077 | 15077 | 15077 |
+| 100 | 1407 | 2613 | 2852 | 400 | 14882 | 20747 | 20747 | 20747 |
+| 200 | 2807 | 5213 | 5852 | 800 | 29882 | 41747 | 41747 | 41747 |
+
+#### Table 8: the median for large n
+
+| $n$ | $t$ | counting bound | approx | Hadian-Sobel (11) | $15n-163$ |
+|---|---|---|---|---|---|
+| 101 | 51 | 148 | 147.3 | 350 | 1352 |
+| 1001 | 501 | 1496 | 1495.7 | 5000 | 14852 |
+| 10001 | 5001 | 14995 | 14994.0 | 70000 | 149852 |
+| 100001 | 50001 | 149993 | 149992.4 | 850000 | 1499852 |
+
+The column "counting bound" is the exact value of $n-t+\lceil\lg\binom{n}{t-1}\rceil$ at $t=(n+1)/2$. The column "approx" is $\tfrac32n-\tfrac12-\tfrac12\lg(\pi n/2)$, which comes from Stirling's formula in the step below, and the exact value lies between it and it plus one. The column "Hadian-Sobel" is the bound (11) at the same $t$. The last column is the bound of Theorem L.
+
+#### Table 9: the cost of LinearSelect on random inputs
+
+| $n$ | largest cost over 6 runs | $15n-163$ |
+|---|---|---|
+| 1029 | 5396 | 15272 |
+| 2000 | 11156 | 29837 |
+| 4000 | 22063 | 59837 |
+
+Each row shows the largest cost of LinearSelect with $b=60$ over six random permutations with random $t$ (seed 5, python3), not a worst case. Every cost is checked against the sorted input and is far below the bound of Theorem L.
+
+*The asymptotic step.* The exact value of the counting bound is $n-t+\lceil\lg\binom{n}{t-1}\rceil$. For $n=2m+1$ and $t=m+1$ this is $m+\lceil\lg\binom{2m+1}{m}\rceil$. Stirling's formula gives $\lg\binom{2m}{m}=2m-\tfrac12\lg(\pi m)+O(1/m)$, and $\binom{2m+1}{m}=\binom{2m}{m}\frac{2m+1}{m+1}$ adds $\lg\frac{2m+1}{m+1}=1+O(1/m)$. With $n=2m+1$ this gives $V_{m+1}(n)\ge\tfrac32n-\tfrac12\lg n+O(1)$. So the median needs at least $\tfrac32n-\tfrac12\lg n+O(1)$ comparisons, and Theorem L shows $15n$ suffice, so $V_{\lceil n/2\rceil}(n)=\Theta(n)$ and the constant lies between $1.5$ and $15$. Replacement selection (11) gives about $\tfrac12n\lg n$, which is larger than $15n$ once $n$ exceeds about $2^{30}$.
+
+### The exercises
+
+The table lists the 27 exercises of Section 5.3.3. The ratings and markers come from the map, and the topic is given in one phrase. X3 has no solution of this section yet.
+
+| Exercise | Rating | Markers | Topic | Lean | Solution |
+|---|---|---|---|---|---|
+| 5.3.3-1 | 15 |  | Carroll's tournament: the number of matches and whether the second prize is right | not yet stated | not yet in X3 |
+| 5.3.3-2 | 25 | ▶ M | Finding the t-th largest also finds the partition into larger and smaller keys | not yet stated | not yet in X3 |
+| 5.3.3-3 | 20 |  | The inequalities V_t(n) > V_t(n-1) and the same for W_t(n) | not yet stated | not yet in X3 |
+| 5.3.3-4 | 25 | ▶ M | A lower bound for W_t(n) by Fussenegger and Gabow | not yet stated | not yet in X3 |
+| 5.3.3-5 | 10 |  | W_3(n) <= V_3(n) + 1 | not yet stated | not yet in X3 |
+| 5.3.3-6 | 26 | ▶ M | The second largest key when a partial order is known beforehand (Floyd) | not yet stated | not yet in X3 |
+| 5.3.3-7 | 20 | M | Proof of the multiset formula (8) for the path lengths of tree selection | not yet stated | not yet in X3 |
+| 5.3.3-8 | 21 | M | Other trees for Kislitsyn's bound | not yet stated | not yet in X3 |
+| 5.3.3-9 | 20 | ▶ | The median of five keys in six comparisons by replacement selection | not yet stated | not yet in X3 |
+| 5.3.3-10 | 35 |  | The median of seven keys in ten comparisons | not yet stated | not yet in X3 |
+| 5.3.3-11 | 38 |  | The median of nine keys in fourteen comparisons (Noshita) | not yet stated | not yet in X3 |
+| 5.3.3-12 | 21 |  | V_5(n) <= V_5(n-1) + 2 | not yet stated | not yet in X3 |
+| 5.3.3-13 | 28 | ▶ HM | Floyd's method: the median in 3n/2 + O(n^(2/3) log n) comparisons on average | not yet stated | not yet in X3 |
+| 5.3.3-14 | 20 | ▶ | The least number U_t(n) of comparisons for the t-th largest with the keys also ordered, and U_3(5) <= 5 | not yet stated | not yet in X3 |
+| 5.3.3-15 | 22 |  | The memory words needed by selection (Pohl) | not yet stated | not yet in X3 |
+| 5.3.3-16 | 25 | ▶ | The largest and the smallest key in ceil(3n/2) - 2 comparisons | not yet stated | not yet in X3 |
+| 5.3.3-17 | 20 |  | The k largest and l smallest keys in order (Floyd) | not yet stated | not yet in X3 |
+| 5.3.3-18 | 20 | M | Groups of five instead of seven in the proof of linear selection | not yet stated | not yet in X3 |
+| 5.3.3-19 | 42 | M | Extending the table of V_t(n) to n = 9 | not yet stated | not yet in X3 |
+| 5.3.3-20 | 47 | M | The average of V_2(n) minus n for large n | not yet stated | not yet in X3 |
+| 5.3.3-21 | 32 |  | Ramanan and Hyafil: a lower bound for W_t(n) | not yet stated | not yet in X3 |
+| 5.3.3-22 | 24 |  | Kirkpatrick's improvement of the bound for V_3(n) | not yet stated | not yet in X3 |
+| 5.3.3-23 | 49 | M | The asymptotic value of V for the median | not yet stated | not yet in X3 |
+| 5.3.3-24 | 40 | HM | The mean number of comparisons of selection is at most n + t + O(sqrt(n log n)) | not yet stated | not yet in X3 |
+| 5.3.3-25 | 35 | ▶ M | Cunto and Munro: a lower bound on the mean | not yet stated | not yet in X3 |
+| 5.3.3-26 | 32 | M | Schonhage: bounds on U_t(n) | not yet stated | not yet in X3 |
+| 5.3.3-27 | 34 | ▶ M | Randomized adversaries for selection | not yet stated | not yet in X3 |
+
+### Lean
+
+A search of the `TAOCP` folder of the Lean project (server3) for selection and for minimum comparison finds no file for Section 5.3.3. Mathlib defines `Nat.clog`, the ceiling of the logarithm, in `Mathlib/Data/Nat/Log.lean`, so $\lceil\lg n\rceil$ is `Nat.clog 2 n`. The bounds and the algorithms of this chapter are not in Lean yet.
+
+### Notes and history
+
+C. L. Dodgson wrote in 1883 on the unfair prizes of knock-out tennis tournaments, and in 1929 and 1930 H. Steinhaus asked how few matches find the best two players. J. Schreier gave the runner-up method in 1932, and the first correct proof that it is best possible came from S. S. Kislitsyn in 1964, who also proved the bound (6). A. Hadian and M. Sobel gave replacement selection in 1969. M. Blum found a method with $O(n\log\log n)$ comparisons in 1971, and R. Rivest and R. Tarjan proved a linear bound in 1973, which is Theorem L. D. G. Kirkpatrick proved the lower bound (12) in 1981, and J. Eusterbrock found that $V_3(22)=28$, one below the value 29 of the upper bound $n+1+\lceil\lg\frac{n-1}4\rceil+\lceil\lg\frac{n-1}5\rceil$ of Kirkpatrick for $V_3(n)$. The exact values of $V_4(9)$ and $V_5(10)$ were proved by a computer search in 1996. The lower bound by counting leaves is the argument behind the proof of Theorem S, written for general $t$ by the handbook.
