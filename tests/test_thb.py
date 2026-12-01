@@ -224,6 +224,23 @@ class TestNumber(Tmp):
         self.assertIn("**Definition.**", read(changed[0]))
 
 
+class TestNumberCli(Tmp):
+    def test_number_volume(self):
+        args = ["number", "--map", self.map, "--content", self.content]
+        code, out = self._cli(args + ["--write"])
+        self.assertEqual(code, 2)                      # --write needs --volume
+        self.assertIn("**Definition.**", read(os.path.join(self.content, "p0-pre", "01-only", "01-one.md")))
+        code, out = self._cli(args + ["--volume", "c1", "--write"])
+        self.assertEqual(code, 0)
+        self.assertIn("**Definition.**", read(os.path.join(self.content, "p0-pre", "01-only", "01-one.md")))
+        self.assertIn("**Definition C1.1.1.2.**", read(os.path.join(self.content, "c1-test", "s1_1-first", "01-start.md")))
+
+    def _cli(self, argv):
+        with redirect_stdout(io.StringIO()) as out, redirect_stderr(io.StringIO()):
+            code = main(argv)
+        return code, out.getvalue()
+
+
 class TestCheck(Tmp):
     def faults(self):
         return check(load(self.content), Map.load(self.map), self.tmp)

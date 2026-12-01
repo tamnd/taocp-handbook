@@ -147,7 +147,7 @@ What each part of a solution does:
 
 ## 5. Statements and Node lines
 
-A statement starts with a bold head: `**Theorem (Name).**`, `**Definition.**`, `**Algorithm (Name).**`, `**Lemma.**`. Do not write the number. `python -m thb number --write` writes it: in C1, the third item of the chapter on Section 1.2.6 is Theorem C1.1.2.6.3. In an X volume, each exercise gets the number of the book, 1.2.6-42.
+A statement starts with a bold head: `**Theorem (Name).**`, `**Definition.**`, `**Algorithm (Name).**`, `**Lemma.**`. Do not write the number. `python -m thb number --volume p5 --write` writes it (with your own volume in place of p5): in C1, the third item of the chapter on Section 1.2.6 is Theorem C1.1.2.6.3. In an X volume, each exercise gets the number of the book, 1.2.6-42.
 
 Under a statement that has a node, write a Node line:
 
@@ -217,10 +217,12 @@ git clone https://github.com/tamnd/taocp ../taocp
 python scripts/style.py
 python -m thb check
 python -m thb coverage
-python -m thb number --write
+python -m thb number --volume p5 --write
 python -m unittest discover -s tests
 python -m thb build --volume c1 --formats html,pdf,epub
 ```
+
+`thb number` without `--write` lists the files that would change in all volumes. `--write` needs `--volume` and changes only the files of the volumes that it names, so the files of other volumes are never touched.
 
 `thb check` must report 0 faults before a pull request merges. The PDF needs Pandoc and Tectonic. The CI workflow `build` makes all the books on the runner, so a writer does not need TeX on the local computer. The books of a release come from the workflow of the tag, never from a local build.
 

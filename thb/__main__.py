@@ -2,7 +2,7 @@
 
     python -m thb check    [--volume ID,...|all]
     python -m thb coverage [--volume ID,...|all] [--json]
-    python -m thb number  [--write]
+    python -m thb number  [--volume ID,...] [--write]  (--write needs --volume)
     python -m thb build   [--volume ID,...|all] [--formats html,tex,pdf,epub] [--out build]
 
 A volume is named by its label or its id: P0 or p0, 1 or 01. Each command takes --map PATH (default ../taocp, or
@@ -98,7 +98,11 @@ def cmd_coverage(args):
 def cmd_number(args):
     from . import number
     book = load(args)
-    number.run(book.volumes, args.write)
+    if args.write and args.volume == "all":
+        print("thb number --write needs --volume ID, for example --volume p5: it writes only that volume. "
+              "Without --write it lists the files of all volumes.", file=sys.stderr)
+        return 2
+    number.run(pick(book, args.volume), args.write)
     return 0
 
 
@@ -155,7 +159,8 @@ def main(argv=None):
     cv.add_argument("--volume", default="all")
     cv.add_argument("--json", action="store_true")
     nb = sub.add_parser("number", parents=[common])
-    nb.add_argument("--write", action="store_true")
+    nb.add_argument("--volume", default="all", help="the volumes to number (required with --write)")
+    nb.add_argument("--write", action="store_true", help="change the files of the volumes of --volume")
     b = sub.add_parser("build", parents=[common])
     b.add_argument("--volume", default="all")
     b.add_argument("--formats", default="html,pdf,epub")
