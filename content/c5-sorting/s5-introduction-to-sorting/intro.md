@@ -1,0 +1,3 @@
+# Introduction to sorting
+
+The opening text of Chapter 5 fixes the words of the whole chapter: a record, a key, a file, an ordering of keys, a sorting permutation, a stable sort, the values at plus and minus infinity, internal and external sorting. This chapter states each of these terms exactly, proves that a stable sorting permutation exists and is unique, gives its rank formula, and counts how often a given permutation serves as the answer of a stable sort. It then runs the plain method of sorting by counting on a file of eight records and lists the 25 exercises of the opening text. The sections that follow study the permutations that a sort has to undo (Section 5.1) and then the methods themselves (Sections 5.2 to 5.4).
