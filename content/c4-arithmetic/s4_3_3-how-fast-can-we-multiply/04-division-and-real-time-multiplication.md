@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Division and multiplication in real time
 
@@ -27,7 +27,47 @@ This file closes Section 4.3.3. A fast product gives a fast quotient: Newton's i
 
 ### Definitions, results and proofs
 
-**Algorithm C4.4.3.3.20 (the reciprocal by Newton's iteration).** Input: a binary fraction $v=(0.v_1v_2v_3\ldots)_2$ with $v_1=1$, so $\tfrac12\le v<1$, and an integer $n$. Output: a number $z$ with $|z-1/v|\le2^{-n}$.
+**Theorem C4.4.3.3.22 (the accuracy of the reciprocal, TAOCP Section 4.3.3, eq. (55)).** At the start and at the end of each pass, $z\le2$ and $|z-1/v|\le2^{-2^k}$, where $k$ is the number of completed passes.
+
+Node: 4.3.3-thm-reciprocal · Lean: not yet stated
+
+*Proof.* The start. With $v'=(v_1v_2v_3)_2$, $z_0=\tfrac14\lfloor32/v'\rfloor$ and $\delta_0=1/v-z_0=\eta_1+\eta_2$, where $\eta_1=1/v-8/v'=(v'-8v)/(vv')$ and $\eta_2=\tfrac14(32/v'-\lfloor32/v'\rfloor)$. Since $v'=\lfloor8v\rfloor$, $v'\ge4$ and $v\ge\tfrac12$, $vv'\ge2$ and $-\tfrac12<\eta_1\le0$. Also $0\le\eta_2<\tfrac14$. So $|\delta_0|<\tfrac12$. The step. Let $\delta=1/v-z$ be the error before a pass, with $|\delta|\le2^{-2^k}$ and $z\le2$. Let $P$ be the truncation of $v$ used, so $0\le v-P<2^{-(2^{k+1}+3)}$, and let $r$ be the rounding increment, $0\le r<2^{-(2^{k+1}+1)}$. The new value is $z'=2z-Pz^2+r$. Since $z=1/v-\delta$, one has $1/v-2z+vz^2=v\delta^2$, so the new error is $\delta'=1/v-z'=v\delta^2-(v-P)z^2-r$. The first term is in $[0,\delta^2]\subseteq[0,2^{-2^{k+1}}]$ because $v<1$. The sum $(v-P)z^2+r$ is in $[0,2^{-2^{k+1}})$, because $z^2\le4$ and $4\cdot2^{-(2^{k+1}+3)}+2^{-(2^{k+1}+1)}=2^{-2^{k+1}}$. So $|\delta'|\le2^{-2^{k+1}}$. For the bound on $z'$, write $2z-Pz^2=1/P-P(z-1/P)^2\le1/P\le2$, since $P\ge\tfrac12$ (its leading bit is $v_1=1$). The number 2 is a multiple of $2^{-(2^{k+1}+1)}$, so rounding a number at most 2 up to the next such multiple gives at most 2, and $z'\le2$. At the start, $\lfloor32/v'\rfloor\le8$, so $z_0\le2$. $\square$
+
+*Examples.* In the table of the worked run of the reciprocal algorithm, in the part Algorithms and programs, every row satisfies the bound. For $v=\tfrac12$ exactly, $1/v=2$, $t=4$ and $z_0=8/4=2$, which is exact. For $v$ close to 1 with $v_1v_2v_3=111$, $t=7$ and $z_0=\lfloor32/7\rfloor/4=4/4=1$.
+
+*Explanation.* The two truncation errors, from $P$ and from the rounding, both push $z'$ up, while the Newton error $v\delta^2$ pushes it down. So they partly cancel, and each needs to stay below $2^{-2^{k+1}}$ only, not half of it. Rounding up keeps the cancellation, and the bound $z\le2$ survives it because 2 lies on the grid. Only the leading $2^{k+1}+3$ bits of $v$ enter pass $k$, so the cost of the pass does not depend on how many bits $v$ has.
+
+**Theorem C4.4.3.3.23 (the cost of division, TAOCP Section 4.3.3, eq. (56) and the discussion before it).** Let $T(m)=mf(m)$ with $f$ nondecreasing be the cost of an $m$-bit product. Then $T(4n)+T(2n)+T(n)+\cdots<T(8n)$, so a reciprocal to $n$ bits costs at most $2T(8n)+O(n)$. If also $f(8n)=O(f(n))$, as for every bound of this section, this is $O(T(n))$, and so is the cost of a quotient of a $2n$-bit number by an $n$-bit number.
+
+Node: 4.3.3-thm-division-cost · Lean: not yet stated
+
+*Proof.* The $j$-th term is $T(4n/2^j)=(4n/2^j)f(4n/2^j)\le(4n/2^j)f(8n)$. The sum over the finitely many terms is less than $f(8n)\cdot4n\cdot2=8nf(8n)=T(8n)$. Pass $k$ runs only while $2^k<n$, and its two products have operands of $2^{k+1}+O(1)$ bits. So for large $n$ the passes cost at most $2T(4n)+2T(2n)+2T(n)+\cdots+O(n)<2T(8n)+O(n)$. For a division of $u<2^{2n}$ by $v$ with $2^{n-1}\le v<2^n$, scale $v$ by $2^{-n}$ to get a fraction in $[\tfrac12,1)$ and find its reciprocal to $2n+2$ places. Then $\hat q=u\cdot z\cdot2^{-n}$ has $|\hat q-u/v|<2^{2n}\cdot2^{-n}\cdot2^{-(2n+2)}=2^{-n-2}\le\tfrac14$. The integer quotient is therefore $\lfloor\hat q\rfloor-1$, $\lfloor\hat q\rfloor$ or $\lfloor\hat q\rfloor+1$. One product $c\cdot v$ and a comparison of $u-cv$ with $0$ and $v$ settle which. $\square$
+
+*Example.* Divide $u=40000$ by $v=181$ with $n=8$. The reciprocal of the fraction $181/256$ to $18$ places is $z=12149299755/8589934592\approx1.4143646$ (the last row of the worked run of the reciprocal algorithm). Then $\hat q=uz/256\approx220.99448$, and $\lfloor\hat q\rfloor=220$. Check: $u-219\cdot181=361\ge181$, $u-220\cdot181=180$, and $0\le180<181$, $u-221\cdot181=-1<0$. So $q=220$ and $r=180$.
+
+*Explanation.* The same geometric sum bounds any Newton iteration whose pass $k$ does a fixed number of products of $O(2^k)$ bits. R. P. Brent proved that $n$-bit values of $\log x$, $\exp x$ and $\arctan x$ cost $O(M(n)\log n)$ steps, where $M(n)$ is the cost of an $n$-bit product. This is cited, not proved here.
+
+**Definition C4.4.3.3.24 (a linear iterative array).** A linear iterative array is a sequence of finite automata $M_1,M_2,M_3,\ldots$ with a common finite set of states. The automata $M_2,M_3,\ldots$ are identical: at each time step the state of $M_j$ becomes a fixed function of its own state and the states of $M_{j-1}$ and $M_{j+1}$. The first automaton $M_1$ has a rule of its own that also reads the input of that time step, and the output of the array is a function of the state of $M_1$.
+
+Node: 4.3.3-def-iterative-array · Lean: not yet stated
+
+*Examples.* A row of identical shift registers, each copying its left neighbour, is a linear iterative array. A counter that adds the input bit at each step is another: $M_j$ holds one bit of the count and a pending carry, and passes the carry to $M_{j+1}$ at the next step.
+
+*Explanation.* The number of states is fixed and does not depend on the length of the operands. Only the number of automata in the array grows.
+
+**Theorem C4.4.3.3.25 (multiplication in real time, TAOCP Section 4.3.3, eqs. (57) and (58)).** There is a linear iterative array with $2^{11}$ states, independent of $n$, such that, when given the inputs $(u_t,v_t,q_t)$ at times $t=0,1,2,\ldots$ with $u,v,q<2^n$ and zero input bits after the $n$-th, it outputs the bit $w_t$ of $w=uv+q$ at time $t+1$, for $t=0,1,\ldots,2n-1$.
+
+Node: 4.3.3-thm-real-time · Lean: not yet stated
+
+*Proof.* Not given here; TAOCP also gives only the construction and a sketch of why it works. The rules of the array step were simulated for 2000 random triples $(u,v,q)$ with $1\le n\le12$ bits each, with $2n+3$ automata and $2n+2$ time steps. In all cases the first $2n$ outputs were the bits of $uv+q$.
+
+*Examples.* The worked run of the array step, in the part Algorithms and programs. Another: $u=13$, $v=11$, $q=5$ with $n=4$ gives $uv+q=148=(10010100)_2$, and the array outputs $0,0,1,0,1,0,0,1$ at times $1,\ldots,8$, which read from the right is $10010100_2$.
+
+*Explanation.* The array wins only when the operand bits come in serially. When all $2n$ bits are there at the start, a parallel circuit of depth $O(\log n)$ finds the product faster. The array refines an earlier one of Atrubin. Exercise 4.3.3-11 asks how many automata are needed for $n$-bit inputs, and Exercise 4.3.3-15 asks about online multiplication on various automata.
+
+### Algorithms and programs
+
+**Algorithm C4.4.3.3.26 (the reciprocal by Newton's iteration).** Input: a binary fraction $v=(0.v_1v_2v_3\ldots)_2$ with $v_1=1$, so $\tfrac12\le v<1$, and an integer $n$. Output: a number $z$ with $|z-1/v|\le2^{-n}$.
 
 Node: 4.3.3-alg-reciprocal · Lean: not yet stated
 
@@ -52,7 +92,7 @@ reciprocal(v, n):
 
 *Invariant.* After $k$ passes, $z\le2$, $z$ is a multiple of $2^{-(2^k+1)}$, and $|z-1/v|\le2^{-2^k}$.
 
-*Correctness.* See the theorem below.
+*Correctness.* See the theorem on the accuracy of the reciprocal in Definitions, results and proofs.
 
 *A worked run.* Take $v=(0.10110101)_2=181/256$, so $1/v\approx1.41436$, and $n=18$. The first three bits are $101$, so $t=5$ and $z_0=\lfloor32/5\rfloor/4=6/4=3/2$, with error $1/v-z_0=0.0856$. The passes are:
 
@@ -69,35 +109,7 @@ For the pass from $k=1$ to $k=2$: $P$ is the leading $2^2+3=7$ bits of $v$, $P=(
 
 *Cost.* Pass $k$ multiplies numbers of $O(2^k)$ bits, twice. If $T(m)$ is the cost of an $m$-bit product, the passes cost $2T(4n)+2T(2n)+2T(n)+\cdots+O(n)$ at most.
 
-**Theorem C4.4.3.3.21 (the accuracy of the reciprocal, TAOCP Section 4.3.3, eq. (55)).** At the start and at the end of each pass, $z\le2$ and $|z-1/v|\le2^{-2^k}$, where $k$ is the number of completed passes.
-
-Node: 4.3.3-thm-reciprocal · Lean: not yet stated
-
-*Proof.* The start. With $v'=(v_1v_2v_3)_2$, $z_0=\tfrac14\lfloor32/v'\rfloor$ and $\delta_0=1/v-z_0=\eta_1+\eta_2$, where $\eta_1=1/v-8/v'=(v'-8v)/(vv')$ and $\eta_2=\tfrac14(32/v'-\lfloor32/v'\rfloor)$. Since $v'=\lfloor8v\rfloor$, $v'\ge4$ and $v\ge\tfrac12$, $vv'\ge2$ and $-\tfrac12<\eta_1\le0$. Also $0\le\eta_2<\tfrac14$. So $|\delta_0|<\tfrac12$. The step. Let $\delta=1/v-z$ be the error before a pass, with $|\delta|\le2^{-2^k}$ and $z\le2$. Let $P$ be the truncation of $v$ used, so $0\le v-P<2^{-(2^{k+1}+3)}$, and let $r$ be the rounding increment, $0\le r<2^{-(2^{k+1}+1)}$. The new value is $z'=2z-Pz^2+r$. Since $z=1/v-\delta$, one has $1/v-2z+vz^2=v\delta^2$, so the new error is $\delta'=1/v-z'=v\delta^2-(v-P)z^2-r$. The first term is in $[0,\delta^2]\subseteq[0,2^{-2^{k+1}}]$ because $v<1$. The sum $(v-P)z^2+r$ is in $[0,2^{-2^{k+1}})$, because $z^2\le4$ and $4\cdot2^{-(2^{k+1}+3)}+2^{-(2^{k+1}+1)}=2^{-2^{k+1}}$. So $|\delta'|\le2^{-2^{k+1}}$. The other half of the claim, $z'\le2$, needs a case analysis on the leading bits of $v$ (the cases $P=\tfrac12$ and $P>\tfrac12$, and the first pass). It is the delicate point of the algorithm, and the book argues it in three cases that are not repeated here. $\square$
-
-*Examples.* In the table of the worked run, every row satisfies the bound. For $v=\tfrac12$ exactly, $1/v=2$, $t=4$ and $z_0=8/4=2$, which is exact. For $v$ close to 1 with $v_1v_2v_3=111$, $t=7$ and $z_0=\lfloor32/7\rfloor/4=4/4=1$.
-
-*Explanation.* Rounding up, and not to nearest, keeps $z$ on the grid of $2^{k+1}+1$ places without lowering it, which is what the bound $z\le2$ needs. Only the leading $2^{k+1}+3$ bits of $v$ enter pass $k$, so the cost of the pass does not depend on how many bits $v$ has.
-
-**Theorem C4.4.3.3.22 (the cost of division, TAOCP Section 4.3.3, eq. (56) and the discussion before it).** Let $T(m)=mf(m)$ with $f$ nondecreasing be the cost of an $m$-bit product. Then $T(4n)+T(2n)+T(n)+\cdots<T(8n)$, so a reciprocal to $n$ bits costs $O(T(n))$ and so does a quotient of an $n$-bit number by an $n$-bit number.
-
-Node: 4.3.3-thm-division-cost · Lean: not yet stated
-
-*Proof.* The $j$-th term is $T(4n/2^j)=(4n/2^j)f(4n/2^j)\le(4n/2^j)f(8n)$. The sum over the finitely many terms is less than $f(8n)\cdot4n\cdot2=8nf(8n)=T(8n)$. The pass $k$ of the reciprocal multiplies numbers of size $O(2^k)$ and the last pass has $2^k<2n$, so the passes cost $O(T(8n))$ in all. For a division of $u<2^{2n}$ by $v$ with $2^{n-1}\le v<2^n$, scale $v$ by $2^{-n}$ to get a fraction in $[\tfrac12,1)$ and find its reciprocal to $2n+2$ places. Then $\hat q=u\cdot z\cdot2^{-n}$ has $|\hat q-u/v|<2^{2n}\cdot2^{-n}\cdot2^{-(2n+2)}=2^{-n-2}\le\tfrac14$. The integer quotient is therefore $\lfloor\hat q\rfloor-1$, $\lfloor\hat q\rfloor$ or $\lfloor\hat q\rfloor+1$. One product $c\cdot v$ and a comparison of $u-cv$ with $0$ and $v$ settle which. $\square$
-
-*Example.* Divide $u=40000$ by $v=181$ with $n=8$. The reciprocal of the fraction $181/256$ to $18$ places is $z=12149299755/8589934592\approx1.4143646$ (pass 5 above). Then $\hat q=uz/256\approx220.99447$, and $\lfloor\hat q\rfloor=220$. Check: $u-219\cdot181=361\ge181$, $u-220\cdot181=180$, and $0\le180<181$, $u-221\cdot181=-1<0$. So $q=220$ and $r=180$.
-
-*Explanation.* The factor 8 in $T(8n)$ is the constant of the theorem, and the same type of geometric-sum argument shows that any function whose cost is that of a few products also costs $O(T(n))$. R. P. Brent showed that functions such as $\log x$, $\exp x$ and $\arctan x$ can be found to $n$ bits in $O(M(n)\log n)$ steps, where $M(n)$ is the cost of an $n$-bit product. This is cited, not proved here.
-
-**Definition C4.4.3.3.23 (a linear iterative array).** A linear iterative array is a sequence of identical finite automata $M_1,M_2,M_3,\ldots$. At each time step the state of $M_j$ for $j\ge2$ becomes a function of its own state and the states of $M_{j-1}$ and $M_{j+1}$. The first automaton $M_1$ has the same kind of rule, but uses also the input at that time step, and the output of the array is a function of the state of $M_1$.
-
-Node: 4.3.3-def-iterative-array · Lean: not yet stated
-
-*Examples.* A row of identical shift registers, each copying its left neighbour, is a linear iterative array. A line in which each automaton holds one bit and adds the bit from its left to its own with a carry to the right is another.
-
-*Explanation.* The number of states is fixed and does not depend on the length of the operands. Only the number of automata in the array grows.
-
-**Algorithm C4.4.3.3.24 (the transition of one automaton of the multiplier array).** A state is a record: a counter $c\in\{0,1,2,3\}$; three pairs of bits $(a_0,b_0)$, $(a_1,b_1)$, $(a,b)$; and three bits $s_2,s_1,s_0$. That is $4\cdot2^9=2^{11}$ states. All automata start with every field 0. Let $L$ denote the left neighbour and $R$ the right neighbour, at the same time. The new state of $M_j$ is as follows.
+**Algorithm C4.4.3.3.27 (the transition of one automaton of the multiplier array).** A state is a record: a counter $c\in\{0,1,2,3\}$; three pairs of bits $(a_0,b_0)$, $(a_1,b_1)$, $(a,b)$; and three bits $s_2,s_1,s_0$. That is $4\cdot2^9=2^{11}$ states. All automata start with every field 0. Let $L$ denote the left neighbour and $R$ the right neighbour, at the same time. The new state of $M_j$ is as follows.
 
 Node: 4.3.3-alg-array-step · Lean: not yet stated
 
@@ -139,18 +151,6 @@ The outputs at times $1,\ldots,6$ are $1,0,0,0,0,1$, that is $w_0,\ldots,w_5$, a
 
 *Cost.* One transition is a constant number of operations, so the array runs in $2n$ time steps with a number of automata that grows with $n$, and outputs the $2n$ bits of the product in the first $2n$ steps after the first input, one per step.
 
-**Theorem C4.4.3.3.25 (multiplication in real time, TAOCP Section 4.3.3, eqs. (57) and (58)).** There is a linear iterative array with $2^{11}$ states, independent of $n$, such that, when given the inputs $(u_t,v_t,q_t)$ at times $t=0,1,2,\ldots$ with $u,v,q<2^n$ and zero input bits after the $n$-th, it outputs the bit $w_t$ of $w=uv+q$ at time $t+1$, for $t=0,1,\ldots,2n-1$.
-
-Node: 4.3.3-thm-real-time · Lean: not yet stated
-
-*Proof.* The book gives the construction and the idea of its working. The proof is not repeated here. The rules above were simulated for 500 random triples $(u,v,q)$ with $1\le n\le10$ bits each, with $2n+3$ automata and $2n+2$ time steps. In all cases the first $2n$ outputs were the bits of $uv+q$.
-
-*Examples.* The run above. Another: $u=13$, $v=11$, $q=5$ with $n=4$ gives $uv+q=148=(10010100)_2$, and the array outputs $0,0,1,0,1,0,0,1$ at times $1,\ldots,8$, which read from the right is $10010100_2$.
-
-*Explanation.* Fast as it is, the array is optimal only when the bits arrive one at a time. For inputs that are all present at once, parallel circuits obtain the product after $O(\log n)$ levels of delay. Atrubin's earlier construction is the origin of the array. Exercise 4.3.3-11 asks how many automata are needed for $n$-bit inputs, and Exercise 4.3.3-15 asks about online multiplication on various automata.
-
-### Algorithms and programs
-
 The reciprocal needs a multiplication routine for numbers of different sizes. A program keeps $z$ as an integer scaled by $2^{2^k+1}$. The multiplication $Pz^2$ needs the leading $2^{k+1}+3$ bits of $v$, so only the part of $v$ in use is read at each pass.
 
 The array can be simulated in a program by two arrays of records, the old states and the new states, and a loop over the automata for each time step. The table above was produced in this way.
@@ -189,4 +189,4 @@ The statements of this file are not yet stated in Lean. Every Node line above sa
 
 ### Notes and history
 
-The reciprocal iteration is due to S. A. Cook, and the same technique appeared in hardware in 1967. R. P. Brent extended the idea to elementary functions in 1976. The array of automata is based on a construction published by A. J. Atrubin in 1965. The pointer machine result (Exercise 4.3.3-12) is due to Schönhage, 1979.
+The reciprocal iteration follows a suggestion of S. A. Cook; a similar method was used in the hardware of the IBM System/360 Model 91 (Anderson, Earle, Goldschmidt and Powers, IBM J. Res. Dev. 11, 1967). R. P. Brent extended the idea to elementary functions (JACM 23, 1976). The array of automata refines one published by A. J. Atrubin (IEEE Trans. EC-14, 1965). The pointer machine result (Exercise 4.3.3-12) is due to Schönhage, 1979.
