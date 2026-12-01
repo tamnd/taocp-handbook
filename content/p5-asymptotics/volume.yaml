@@ -1,0 +1,6 @@
+number: P5
+title: Asymptotics and complex analysis for algorithms
+subtitle: The O-notation, asymptotic series, Euler-Maclaurin summation, the Laplace method, singularity analysis, the saddle point method and Mellin transforms, for the reader of TAOCP Sections 1.2.11, 5.2.2 and 6.3
+level: prereq
+requires: [P2, P3]
+spine: ["Graham, Knuth and Patashnik, Concrete Mathematics, second edition (GKP94), Chapter 9", "de Bruijn, Asymptotic Methods in Analysis (dBr81)", "Flajolet and Sedgewick, Analytic Combinatorics (FlSe09), Part B", "Greene and Knuth, Mathematics for the Analysis of Algorithms (GrKn90)"]

@@ -11,5 +11,9 @@ An outline holds only titles and plans in the project's own words. It holds no t
 - `p2.md`: P2, Concrete mathematics: sums, integer functions, binomials and special numbers.
 - `p3.md`: P3, Generating functions and enumeration: formal power series, the symbolic method, permutations, partitions, trees, Lagrange inversion, Pólya counting and the $q$-analogues.
 - `p4.md`: P4, Discrete probability and average-case analysis: finite probability spaces, random variables, generating functions, random permutations, hashing, tail bounds, random trees and Markov chains.
+- `p5.md`: P5, Asymptotics and complex analysis for algorithms: the $O$-notation, asymptotic series, Euler-Maclaurin summation, Stirling, the Laplace method, analytic functions, singularity analysis, the saddle point method, Mellin transforms, digital trees and partitions.
+- `p6.md`: P6, Algebra and number theory for algorithms: groups and permutation groups, rings and polynomials, Euclid and continued fractions, modular arithmetic, primality and factoring, finite fields, linear recurrences, linear algebra over $\mathbb{F}_2$, lattices and the spectral test, polynomial factoring and fast multiplication.
 - `p7.md`: P7, Machines, programs and their correctness: words, a model machine, MIX, MMIX, assembly, subroutines, linked memory, semantics, Hoare logic, and the same proofs in Lean.
+- `p8.md`: P8, Graphs, Boolean functions and satisfiability: graphs, trees, digraphs, connectivity, matchings, colouring, Boolean functions, decision diagrams, Boolean chains, resolution, DPLL, CDCL and proof certificates.
 - `x1.md`: X1, Solutions to Volume 1.
+- `x2.md`: X2, Solutions to Volume 2: the sections of Volume 2, Chapters 3 and 4, with the exercise count and the page estimate of each.

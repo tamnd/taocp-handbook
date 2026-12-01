@@ -1,0 +1,6 @@
+number: P8
+title: Graphs, Boolean functions and satisfiability
+subtitle: Graphs, trees, Boolean functions, decision diagrams and SAT solving, for the reader of TAOCP Sections 2.3.4 and 7.1 to 7.2.2.2
+level: prereq
+requires: [P1]
+spine: ["Bondy and Murty, Graph Theory (BoMu08)", "Crama and Hammer, Boolean Functions: Theory, Algorithms, and Applications (CrHa11)", "Biere, Heule, van Maaren and Walsh, Handbook of Satisfiability, second edition (BHvMW21)"]

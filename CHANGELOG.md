@@ -6,8 +6,26 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 - X1: solutions of the new exercises 1.2.3-47, 1.2.4-47 to 49, 1.2.10-23 and 2.3.4.4-31 to 33.
+- X1: solutions of the exercises 15 to 30 of Section 2.2.3.
+
+### Changed
+- X1: audit of Sections 2.1 and 2.2.1: ▶ marks, own algorithms and MIX code for 2.1-4, 5 and 8, exact checks in place of claimed runs, and corrected figures.
+
+## v0.0.8 - 2026-12-01
+
+### Added
+- Chapter C2 Section 2.3.4.2, Oriented trees
+- X1: solutions of the exercises 1 to 19 of Section 1.4.4.
+- P4 Chapter 1 (Finite probability spaces and events): probability spaces, inclusion and exclusion, product spaces and the binomial law, random shuffles and selection sampling, with 32 exercises and their solutions.
+- C2: Section 2.5, first part, Dynamic storage allocation: the free list, Algorithm A for first fit, the best-fit rule with two sequences in which each rule wins, the tolerance, and Algorithm B for the liberation with a sorted list, run by hand on a pool of 32 words.
+- C2: Section 2.3.4.1, Free trees: the five conditions of Theorem A, the fundamental cycles and the law of Kirchhoff on a flow chart, checked by program.
+- C2: Section 2.4, Multilinked structures: the data table of a compiler with five links, the three algorithms that build it, check a qualified reference and find corresponding pairs, each run by hand, and the two-link table.
+- P8: the outline, the file volume.yaml and the records of the three spine books.
 - X1: map nodes and recommended marks set in the front matter of the solutions of Volume 1.
+- P5: the outline, the file volume.yaml and the records of the three further spine books.
+- P6: the outline and the file volume.yaml of Algebra and number theory for algorithms, and the records of the three spine books.
 - P4: the outline, the file volume.yaml and the records of the two further spine books.
+- P3: Chapter 1, Formal power series and ordinary generating functions, with its 26 exercises and their solutions.
 - P3: the outline and the folder of the volume, Generating functions and enumeration.
 - C2: Section 2.3.5, Lists and garbage collection: List structures, reference counts, the five marking algorithms, the sweep and the compaction, each run by hand on one memory of twelve nodes.
 - X1: solutions of the exercises 21 to 44 of Section 2.5.
@@ -19,17 +37,17 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 1 to 17 of Section 2.3.4.5.
 - P7: Chapter 11, Programs in Lean, with its 22 exercises and their solutions.
 - P7: Chapter 12, Proofs about MIX programs in Lean, with its 23 exercises and their solutions.
+- X1: solutions of the exercises 1 to 12 of Section 2.3.5.
 - X1: solutions of the exercises 1 to 19 of Section 2.3.3.
-
 - P7 Chapter 9 (Hoare logic and loop invariants): assertions and triples, the rules and their soundness, loop invariants, Floyd's method on machine code, with 36 exercises and their solutions.
+- P7 Chapter 10 (total correctness and running time): variants, weakest preconditions, running time and the law of the flow, refinement, with 36 exercises and their solutions.
 - P1 Chapter 9, Proofs in Lean: tactic proofs of logic and quantifiers, induction and recursion on numbers, lists and trees, and loops as terminating functions with the invariant principle, with 30 exercises and full solutions.
-- P7 Chapter 7 (Linked memory and pointers): pointers and nodes, lists, allocation, the model of a heap, with 58 exercises and their solutions.
 - P7 Chapter 7 (Linked memory and pointers): pointers and nodes, lists, allocation, the model of a heap, with 62 exercises and their solutions.
 - X1: solutions of the exercises 1 to 14 of Section 2.2.3.
+- P7 Chapter 8 (Operational semantics): the while language, small step and big step semantics, and a compiler to the machine S8, with 48 exercises and their solutions.
 - X1: solutions of the exercises 1 to 8 of Section 2.3.4.3.
 - X1: solutions of the exercises 1 to 20 of Section 2.5.
 - X1: solutions of the exercises 15 to 28 of Section 2.3.4.2, with the rating and marker fixes of Sections 2.3.4.1 and 2.3.4.2.
-
 - P1 Chapter 8: loop invariants, variants and termination, Euclid's algorithm and numbered assertions, with 30 exercises and solutions
 - X1: solutions of the exercises 1 to 22 of Section 2.3.2.
 - X1: solutions of the exercises 1 to 15 of Section 2.3.4.4.
@@ -68,12 +86,19 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P7 Machines, programs and their correctness: the outline of the twelve chapters and the volume file.
 - P7 Chapter 1 Machine words and number representations: positional notation, signed numbers and overflow, bytes and fields, with 31 exercises and their solutions.
 - P7 Chapter 2 A model machine and its instruction cycle: the state and the step, the small machine S8, time and space, with 32 exercises and their solutions.
+- P2 Chapter 11 Bernoulli numbers and sums of powers: sums of powers, Bernoulli numbers, zeta values and Euler's summation formula, with 28 exercises and their solutions.
+- P2 Chapter 12 Continuants: continuant polynomials and Euler's rule, the matrix form, continued fractions and Euclid's algorithm, with 28 exercises and their solutions.
 
 ### Changed
+- X1: audit of Section 2.3.2: new DIV and PWR routines tested in a MIX model, a full simplification program for Exercise 17, exact checks, and marker fixes.
 - X1: audit of Section 1.4.3.1 (recommended marks from the book, the undefined label `BEGINC` in Exercises 3 and 6, the time saved in Exercise 1, the cost per cycle in Exercise 7, the GO card of Exercise 4, hand traces and line-by-line tallies in place of invented test runs, intro order).
+- X1: audit of Section 1.3.3, exercises 1 to 19 (own inputs in place of the book's worked examples in Exercises 6, 8, 9 and 11, a left to right exchange rule in Exercise 8, exact Program A and B timings from a step by step model, the bound in Exercise 10, methods of Exercise 12(b), remarks of Exercises 4, 13, 14 and 18).
+- X1: audit of Section 2.3.4.2 (corrected cycle output in Exercise 11, induction proof in Exercise 19, exact Checks in place of program runs, own algorithms in Exercises 10 and 11, exkind of Exercises 8 and 14, intro order).
 - X1: audit of Sections 1.4.1 and 1.4.2 (recommended marks from the book, an own MOVE subroutine in place of the book's listing in Exercise 1.4.1-6, rI2 linkage in Exercise 1.4.1-5, the comparisons of the Check of Exercise 1.4.1-3, the cleared output buffer and the right output of Exercise 1.4.2-7, Exercise 1.4.2-4 as a discussion, hand traces in place of simulator claims, intro orders).
 - X1: audit of Section 2.3.4.1 (a full proof for Exercise 9, exact figures in the Checks, remarks, exkind of Exercise 7, intro order).
-
+- X1: audit of Section 2.3: exact Checks, full proofs in Exercises 10 and 14, part (c) of Exercise 11, the main point of Exercise 8, and exkinds.
+- X1: audit of Section 2.2.5: recommended marks from the book, the threshold of Exercise 4 corrected to eleven people, new code in Exercise 8, a rewritten Exercise 11, and exact Checks.
+- X1: audit of Section 2.2.4: recommended marks from the book, MIX times corrected in Exercises 12 and 16, the case P = Q of Exercise 9, a new ERASE program, and exact Checks.
 - X1: audit of Section 1.2.11.3 (all signs of f(x) in Exercise 8, the cases x < -1 and x = -1 of Exercise 11, Abel's identity with z = -1 in Exercise 18, the full expansion step of Exercise 17, false remarks in Exercises 6, 9, 10, 14 and 18, exact checks).
 - X1: audit of Section 1.2.6, Exercises 48 to 68 and the intro (q-analogues in Exercise 58, a full proof of Exercise 66, the route of Exercise 62, Lean status, recommended marks, remarks and checks).
 - X1: audit of Section 1.2.6, Exercises 25 to 47 (part (a) of Exercise 41, Lean status of Exercises 40 to 44, recommended marks, remarks and wording).
@@ -83,14 +108,12 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: audit of Section 1.2.11.1 (math, recommended marks, wording).
 - X1: audit of Section 1.2.9: recommended marks from the book, fixed indices, Checks with exact figures, the full evaluation of Exercise 1.2.9-24, and an intro sorted by rating.
 - X1: audit of Section 1.2.11.2 (missing parts of Exercises 8 and 9, recommended marks, wording).
-- P2 Chapter 11 Bernoulli numbers and sums of powers: sums of powers, Bernoulli numbers, zeta values and Euler's summation formula, with 28 exercises and their solutions.
-- P2 Chapter 12 Continuants: continuant polynomials and Euler's rule, the matrix form, continued fractions and Euclid's algorithm, with 28 exercises and their solutions.
 
+- X1: audit of Section 2.3.1: a full asymptotic solution of Exercise 11, a corrected MIX program in Exercise 22, the time proof of Exercise 19, exact Checks from simulations, and fixed Remarks.
 ## v0.0.7 - 2026-12-01
 
 ### Added
-
-- X1: solutions of the exercises 1 to 14 of Section 2.2.3.
+- X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 
 - X1: solutions of Section 1.4.3.1.
 - C1 Section 1.4.5 History and bibliography: a survey of the sources of subroutines, coroutines, interpreters, trace routines and buffering.
@@ -158,8 +181,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.4 - 2026-12-01
 
 ### Added
-
-- X1: solutions of the exercises 1 to 14 of Section 2.2.3.
+- X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 
 - X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - C1: the draft of Section 1.3.3, applications to permutations: cycle form and products, Algorithms A and B with Programs A and B and their running times, inverse in place (Algorithms I and J), and the statistics of cycles and fixed points.
@@ -176,8 +198,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.3 - 2026-12-01
 
 ### Added
-
-- X1: solutions of the exercises 1 to 14 of Section 2.2.3.
+- X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 
 - X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - C1: the draft of Section 1.3.2, the MIX assembly language: the line, the symbol, the expression, the instruction line, the W-value, the location counter and the pseudo-operations, the literal constant, the local symbol and the future reference, the largest of n words with the time and its mean and variance, and the table of the first 500 primes with its algorithm, its proof and its running time.
@@ -220,8 +241,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.2 - 2026-12-01
 
 ### Added
-
-- X1: solutions of the exercises 1 to 14 of Section 2.2.3.
+- X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 
 - X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - P2, Concrete mathematics, Chapters 7 and 8 in draft: Vandermonde's convolution, binomial inversion, Abel's identity and other convolutions, multinomials, the Stirling numbers of both kinds, their inversion and identities, and the Eulerian numbers, with complete proofs, 62 exercises and their full solutions.
@@ -237,8 +257,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.1 - 2026-11-30
 
 ### Added
-
-- X1: solutions of the exercises 1 to 14 of Section 2.2.3.
+- X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 
 - X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - The first chapters of C1, Basic concepts, as the samples of the depth of the companion volumes: Section 1.1 (the five properties, the computational method $(Q, I, \Omega, f)$, Euclid's algorithm with its proofs of correctness and termination, its cost and the average $T_n$) and Section 1.2.1 (induction, the Fibonacci bound, Algorithm 1.2.1I, the extended Euclid algorithm 1.2.1E with its invariants, the method of assertions and the well-ordering). Each item of the two sections has a block with its Node line.
