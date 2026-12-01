@@ -50,7 +50,7 @@ The three checks have a clear meaning. Check 1 says that the invariant is true w
 
 **Theorem P7.9.32 ($\mathrm{W}_1$).** $\{n \ge 0\}\ \mathrm{W}_1\ \{2s = n(n+1)\}$ is derivable.
 
-*Proof.* The invariant is $I = (2s = i(i+1) \wedge 0 \le i \le n)$. Check 1: after $s := 0 ; i := 0$ we have $2s = 0 = i(i+1)$, and $0 \le 0 \le n$ because $n \ge 0$. Check 2: let $I$ hold and $i < n$. The body sets $i' = i + 1$ and $s' = s + i + 1$. Then $2s' = i(i+1) + 2(i+1) = (i+1)(i+2) = i'(i'+1)$. Also $0 \le i < i' = i + 1 \le n$. Check 3: $I \wedge \neg(i < n)$ gives $i \ge n$ and $i \le n$, so $i = n$, and $2s = n(n+1)$. $\square$
+*Proof.* The invariant is $I = (2s = i(i+1) \wedge 0 \le i \le n)$. Check 1: after $s := 0 ; i := 0$ the values give $2s = 0 = i(i+1)$, and $0 \le 0 \le n$ because $n \ge 0$. Check 2: let $I$ hold and $i < n$. The body sets $i' = i + 1$ and $s' = s + i + 1$. Then $2s' = i(i+1) + 2(i+1) = (i+1)(i+2) = i'(i'+1)$. Also $0 \le i < i' = i + 1 \le n$. Check 3: $I \wedge \neg(i < n)$ gives $i \ge n$ and $i \le n$, so $i = n$, and $2s = n(n+1)$. $\square$
 
 The proof outline of the whole program, with the assertion before each line, is
 
@@ -73,7 +73,7 @@ The assertion between the two assignments is the postcondition of $i := i + 1$ a
 
 **Theorem P7.9.33 (D).** $\{m \ge 0 \wedge n > 0\}\ \mathrm{D}\ \{m = qn + r \wedge 0 \le r < n\}$ is derivable, where $m$ and $n$ are not assigned.
 
-*Proof.* The invariant is $I = (m = qn + r \wedge r \ge 0 \wedge n > 0)$. Check 1: after $q := 0 ; r := m$ we have $qn + r = m$, $r = m \ge 0$, and $n > 0$ is given. Check 2: let $I$ hold and $r \ge n$. The body sets $r' = r - n \ge 0$ and $q' = q + 1$. Then $q'n + r' = qn + n + r - n = m$. The value of $n$ does not change. Check 3: $I \wedge r < n$ gives $m = qn + r$ with $0 \le r < n$. $\square$
+*Proof.* The invariant is $I = (m = qn + r \wedge r \ge 0 \wedge n > 0)$. Check 1: after $q := 0 ; r := m$ the values give $qn + r = m$, $r = m \ge 0$, and $n > 0$ is given. Check 2: let $I$ hold and $r \ge n$. The body sets $r' = r - n \ge 0$ and $q' = q + 1$. Then $q'n + r' = qn + n + r - n = m$. The value of $n$ does not change. Check 3: $I \wedge r < n$ gives $m = qn + r$ with $0 \le r < n$. $\square$
 
 **Theorem P7.9.34 (E, Algorithm 1.1E).** $\{m \ge 0 \wedge n \ge 0\}\ \mathrm{E}\ \{a = \gcd(m, n)\}$ is derivable, with $\gcd(0, 0) = 0$.
 
@@ -83,7 +83,7 @@ The proof of E is the proof of Algorithm 1.1E of TAOCP, seen as a loop. The inva
 
 **Theorem P7.9.35 (P).** $\{n \ge 0\}\ \mathrm{P}\ \{z = a^n\}$ is derivable.
 
-*Proof.* The invariant is $I = (z\,x^k = a^n \wedge k \ge 0)$. Check 1: after $z := 1 ; x := a ; k := n$ we have $1 \cdot a^n = a^n$ and $k = n \ge 0$. Check 2: let $I$ hold and $k > 0$. If $k$ is odd, the body sets $z' = zx$ and $k' = k - 1 \ge 0$, and $z' x^{k'} = z x^{k} = a^n$. If $k$ is even, then $k \ge 2$ and the body sets $x' = x^2$ and $k' = k/2 \ge 1$, so $z\,x'^{k'} = z x^{2 \cdot k/2} = z x^k = a^n$. Check 3: $k \ge 0$ and $k \le 0$ give $k = 0$, so $z \cdot x^0 = z = a^n$. $\square$
+*Proof.* The invariant is $I = (z\,x^k = a^n \wedge k \ge 0)$. Check 1: after $z := 1 ; x := a ; k := n$ the values give $1 \cdot a^n = a^n$ and $k = n \ge 0$. Check 2: let $I$ hold and $k > 0$. If $k$ is odd, the body sets $z' = zx$ and $k' = k - 1 \ge 0$, and $z' x^{k'} = z x^{k} = a^n$. If $k$ is even, then $k \ge 2$ and the body sets $x' = x^2$ and $k' = k/2 \ge 1$, so $z\,x'^{k'} = z x^{2 \cdot k/2} = z x^k = a^n$. Check 3: $k \ge 0$ and $k \le 0$ give $k = 0$, so $z \cdot x^0 = z = a^n$. $\square$
 
 ### Examples
 
@@ -121,7 +121,7 @@ For E with $m = 119$, $n = 544$ the value $\gcd(a, b)$ is $17$ in all of the six
 
 ### Lean
 
-The loop rule of the Lean model of MIX is `TAOCP.MIX.Triple.loop`. Its invariant is a family `I k` indexed by the number $k$ of passes that are left, and the rule has two premises: the body takes `I (k+1)` to `I k` at the head, and the exit takes `I 0` to the postcondition. The family is the three checks of this section, with the variant written in. The gcd of the Lean library is `Nat.gcd`, and the identity of the proof of E is `Nat.gcd_rec`, up to the order of its arguments. Chapter 11 states the loops of this section in Lean.
+The loop rule of the Lean model of MIX is `TAOCP.MIX.Triple.loop`. Its invariant is a family `I k` indexed by the number $k$ of passes that are left, and the rule has two premises: the body takes `I (k+1)` to `I k` at the head, and the exit takes `I 0` to the postcondition. The family is the three checks of this section, with the variant written in. The gcd of the Lean library is `Nat.gcd`, and the identity of the proof of E is `Nat.gcd_rec`, up to the order of its arguments. Chapter 11 proves a sum loop of the same kind in Lean, with an invariant.
 
 ### Notes and history
 

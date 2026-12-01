@@ -60,7 +60,7 @@ The assertion $H_k$ is "the loop stops in $Q$ within $k$ passes". The existentia
 
 *Proof.* Each is a statement about the unique final state $\tau$ of a run that stops. (1) $\tau \models Q_1$ gives $\tau \models Q_2$. (2) No $\tau$ satisfies $\mathit{false}$. (3) $\tau \models Q_1 \wedge Q_2$ iff both. (4) $\tau \models Q_1 \vee Q_2$ iff one of them; the existence of $\tau$ is the same on both sides. (5) The run stops and $\tau \not\models Q$ iff the run stops and it is not the case that it stops with $\tau \models Q$. $\square$
 
-Items (4) and (5) use determinism. For a program with more than one final state, the disjunction law holds only as an implication from right to left.
+Items (3) and (5) use determinism. For a program with more than one final state and the definition above, the conjunction law holds only as an implication from left to right (exercise 4).
 
 **Example P7.10.23 (calculation 1).** Let $S = x := x + 1 ; y := y \cdot x$ and $Q = (y \ge 10)$. Rule 3 then rule 2 twice: $\text{wp}(y := y \cdot x, y \ge 10) = (y x \ge 10)$, then $\text{wp}(x := x + 1, y x \ge 10) = (y (x + 1) \ge 10)$. A check on all pairs with $-6 \le x, y \le 6$ agrees with the run.
 
@@ -89,15 +89,15 @@ Items (4) and (5) use determinism. For a program with more than one final state,
 3. [15] Compute $H_0, H_1, H_2$ for $\texttt{while } x < 10 \texttt{ do } x := x + 3 \texttt{ od}$ with $Q = (x = 12)$. Find $\text{wp}(W, Q)$.
 4. [M20] Prove the conjunction law for wp. Say where the proof uses that the language is deterministic. Give a program with a choice of two final states, for which the definition above makes the conjunction law fail.
 5. [M20] Prove that $\text{wlp}(S, Q) = \text{wp}(S, Q) \vee \neg\,\text{wp}(S, \mathit{true})$.
-6. [M22] Prove that for $S = \texttt{while } \mathit{true} \texttt{ do skip od}$ we have $\text{wp}(S, Q) = \mathit{false}$ and $\text{wlp}(S, Q) = \mathit{true}$ for each $Q$.
+6. [M22] Prove that for $S = \texttt{while } \mathit{true} \texttt{ do skip od}$, $\text{wp}(S, Q) = \mathit{false}$ and $\text{wlp}(S, Q) = \mathit{true}$ for each $Q$.
 7. [20] Solve $[a = a_0 \wedge b = b_0]\ ?\ [a \le b \wedge ((a = a_0 \wedge b = b_0) \vee (a = b_0 \wedge b = a_0))]$. Compute the wp of the guess $\texttt{if } a > b \texttt{ then } t := a ; a := b ; b := t \texttt{ fi}$ and show that the precondition implies it.
 8. [M25] Show that the conditional law can be written as $(B \Rightarrow \text{wp}(S_1, Q)) \wedge (\neg B \Rightarrow \text{wp}(S_2, Q))$ and that the two forms are equivalent.
 9. [M25] For D, compute $\text{wp}(\text{body}, I)$ with $I = (m = qn + r \wedge r \ge 0 \wedge n > 0)$ and show $I \wedge r \ge n \Rightarrow \text{wp}(\text{body}, I)$.
 
 ### Lean
 
-The project has no Lean definition of wp for the while language. The machine counterpart is the Lean triple `TAOCP.MIX.Triple`. It is defined by "for each state in $P$ there is a number of steps after which the state is in $Q$", which is the form of $P \Rightarrow \text{wp}$ for the semantics of the machine. Chapter 11 defines the while language in Lean and states the laws of this section for it.
+The project has no Lean definition of wp for the while language. The machine counterpart is the Lean triple `TAOCP.MIX.Triple`. It is defined by "for each state in $P$ there is a number of steps after which the state is in $Q$", which is the form of $P \Rightarrow \text{wp}$ for the semantics of the machine. Chapter 11 defines the while language in Lean, with `Com.exec`, but it does not define wp, so the laws of this section are not stated there.
 
 ### Notes and history
 
-The weakest precondition and the idea to calculate with it come from a paper of 1975 on guarded commands, and the development of the loop from the invariant and the variant is the main theme of Gries. The form of this section follows Gries in the laws and Apt, de Boer and Olderog in the use of the big step relation. The exclusion of a miracle and the laws of conjunction and disjunction are the four healthiness conditions of that paper, with the third one in the form of determinism that this chapter uses.
+The weakest precondition and the idea to calculate with it come from a paper of 1975 on guarded commands, and the development of the loop from the invariant and the variant is the main theme of Gries. The form of this section follows Gries in the laws and Apt, de Boer and Olderog in the use of the big step relation. The exclusion of a miracle, monotonicity, and the laws of conjunction and disjunction are the four healthiness conditions of that paper, with the law of disjunction in the stronger form that holds for a deterministic language.

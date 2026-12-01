@@ -12,7 +12,7 @@ reviewed_by: []
 
 **Exercise 10.1-1.** The invariant is $\mathit{true}$ and the variant is $t = i$. When $i > 0$ the variant is positive, and each pass lowers it by $3$. The loop stops from each $i$: if $i \le 0$ it does not run, and if $i > 0$ the variant falls below $1$ after finitely many passes. From $i = 10$ the values are $10, 7, 4, 1, -2$, so the loop makes $4$ passes.
 
-**Exercise 10.1-2.** The invariant is $I = (f = (i-1)! \wedge 1 \le i \le n + 1)$ and the variant is $t = n + 1 - i$. Entry: after $f := 1 ; i := 1$ we have $f = 1 = 0!$ and $1 \le n + 1$ since $n \ge 0$. Body: from $I$ and $i \le n$, the new $f$ is $f i = i!$ and the new $i$ is $i + 1 \le n + 1$, so $f = (i'-1)!$. Exit: $I$ and $i > n$ give $i = n + 1$ and $f = n!$. Variant: $I \wedge i \le n$ gives $t \ge 1 \ge 0$, and $t$ falls by $1$ in each pass.
+**Exercise 10.1-2.** The invariant is $I = (f = (i-1)! \wedge 1 \le i \le n + 1)$ and the variant is $t = n + 1 - i$. Entry: after $f := 1 ; i := 1$, $f = 1 = 0!$ and $1 \le n + 1$ since $n \ge 0$. Body: from $I$ and $i \le n$, the new $f$ is $f i = i!$ and the new $i$ is $i + 1 \le n + 1$, so $f = (i'-1)!$. Exit: $I$ and $i > n$ give $i = n + 1$ and $f = n!$. Variant: $I \wedge i \le n$ gives $t \ge 1 \ge 0$, and $t$ falls by $1$ in each pass.
 
 **Exercise 10.1-3.** The passes are $1, 2, 3, 5, 4, 7$ for $n = 1, 2, 3, 7, 8, 64$. The formula gives $1 + 1 - 1 = 1$, $1 + 2 - 1 = 2$, $2 + 2 - 1 = 3$, $3 + 3 - 1 = 5$, $1 + 4 - 1 = 4$ and $1 + 7 - 1 = 7$. They agree.
 
