@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Oriented trees and Eulerian trails
 
@@ -27,7 +27,7 @@ A directed graph has vertices and arcs, and each arc goes from one vertex to ano
 
 **Each tree gives trails.** The converse is the theorem of van Aardenne-Ehrenfest and de Bruijn. Take any oriented tree of a balanced graph. Walk along the arcs, and keep the tree arc of a vertex for the very last. The walk cannot get stuck before all arcs are used. So the trail is a tree plus an order for the other arcs out of each vertex. This also gives the number of trails.
 
-**A game of patience is a tree test.** In the game of clock, 52 cards are dealt in 13 piles of four. Make a directed graph on the 13 piles: the arc of pile $j$ goes to the pile that the bottom card of pile $j$ names. The game is won exactly when this graph is an oriented tree with the centre pile as the root (exercise 16). A program that plays 200000 random deals agrees with the test in each deal, and it wins in 7.7 percent of them, which is close to $1/13$.
+**A game of patience is a tree test.** In the game of clock, 52 cards are dealt in 13 piles of four. Make a directed graph on the 13 piles. Each of the 12 outer piles gets one arc, to the pile whose number is the face value of its bottom card, and the centre pile (the kings) gets no arc. The game is won exactly when this graph is an oriented tree with the centre pile as the root (exercise 16). A program that plays 200000 random deals agrees with the test in each deal, and it wins in 7.7 percent of them, which is close to $1/13$.
 
 ### Definitions, results and proofs
 
@@ -42,15 +42,15 @@ d : b  c
 
 Each vertex has the in-degree equal to the out-degree. The out-degrees of $a, b, c, d$ are $1, 2, 2, 2$.
 
-**Definition C2.2.3.4.2.1 (directed graph, walk, path, cycle, TAOCP Section 2.3.4.2).** A directed graph is a set of vertices and a set of arcs. Each arc $e$ has an initial vertex $\operatorname{init}(e)$ and a final vertex $\operatorname{fin}(e)$. These can be equal (a loop), and two arcs can have the same two ends. The out-degree of a vertex is the number of arcs with this initial vertex, and the in-degree is the number of arcs with this final vertex. An oriented walk is a list of arcs $e_1, \ldots, e_n$ with $\operatorname{fin}(e_k) = \operatorname{init}(e_{k+1})$. It is simple if the initial vertices are different and the final vertices are different. A simple walk is an oriented cycle if $\operatorname{fin}(e_n) = \operatorname{init}(e_1)$, and an oriented path if not. A graph is balanced if each vertex has equal in-degree and out-degree.
+**Definition C2.2.3.4.2.1 (directed graph, walk, path, cycle, TAOCP Section 2.3.4.2).** A directed graph consists of vertices and arcs. To each arc $e$ belong two vertices, the initial one $\operatorname{init}(e)$ and the final one $\operatorname{fin}(e)$. These can be equal (a loop), and two arcs can have the same two ends. The out-degree of $V$ counts the arcs that start at $V$, and the in-degree counts the arcs that end at $V$. An oriented walk is a list of arcs $e_1, \ldots, e_n$ with $\operatorname{fin}(e_k) = \operatorname{init}(e_{k+1})$. It is simple if the initial vertices are different and the final vertices are different. A simple walk is an oriented cycle if $\operatorname{fin}(e_n) = \operatorname{init}(e_1)$, and an oriented path if not. A graph is balanced if each vertex has equal in-degree and out-degree.
 
 Node: 2.3.4.2-def-digraph · Lean: `Digraph`, from Mathlib; the arcs with a name and the walks not yet stated
 
-*Explanation.* The loops and the pairs of opposite arcs are allowed, so an oriented cycle can have length 1 or 2. The cycles of Section 2.3.4.1 have length 3 or more, since the graph there has no loop and no double edge. The Mathlib `Digraph` has at most one arc for each pair of vertices, which is less than this definition.
+*Explanation.* The loops and the pairs of opposite arcs are allowed, so an oriented cycle may consist of only one or two arcs. The cycles of Section 2.3.4.1 have length 3 or more, since the graph there has no loop and no double edge. The Mathlib `Digraph` has at most one arc for each pair of vertices, which is less than this definition.
 
 *Example.* In $D$ the list $(ab, bd, dc, ca)$ is a simple oriented walk and it is an oriented cycle of length 4. The list $(bd, db)$ is an oriented cycle of length 2. The list $(bc, cd, db, bd)$ is a walk of length 4 that is not simple, since $b$ is the initial vertex of two arcs.
 
-**Definition C2.2.3.4.2.2 (oriented tree, TAOCP Section 2.3.4.2).** A finite directed graph with a vertex $R$ is an oriented tree with root $R$ if (a) each vertex $V \ne R$ is the initial vertex of exactly one arc, which is named $e[V]$, (b) $R$ is the initial vertex of no arc, and (c) from each vertex $V \ne R$ there is an oriented path to $R$.
+**Definition C2.2.3.4.2.2 (oriented tree, TAOCP Section 2.3.4.2).** A finite directed graph with a vertex $R$ is an oriented tree with root $R$ if (a) exactly one arc starts at each vertex $V \ne R$, and it is named $e[V]$, (b) no arc starts at $R$, and (c) from each vertex $V \ne R$ there is an oriented path to $R$.
 
 Node: 2.3.4.2-def-oriented-tree · Lean: not yet stated
 
@@ -99,11 +99,11 @@ root 3:           root 6:
 
 (2) Let $\{V, V'\}$ be an edge. If the simple path from $V$ to $R$ does not pass through $V'$, then $V', V$ followed by this path is a simple path from $V'$ to $R$. By the uniqueness of simple paths in a free tree it is the path of $V'$, so the edge is directed from $V'$ to $V$. If the path of $V$ starts with the edge, and the path of $V'$ also starts with it, then both paths pass through both vertices, and a path would contain $V$ twice. So each edge gets exactly one direction. Each vertex $V \ne R$ gets exactly one arc out, namely the first edge of its path, and $R$ gets none. The paths give (c). $\square$
 
-**Theorem G (Eulerian trails, Good, TAOCP Theorem 2.3.4.2G).** A finite directed graph with no isolated vertex has an Eulerian trail if and only if it is connected and balanced. Here an Eulerian trail is an oriented walk $(e_1, \ldots, e_m)$ that uses each arc exactly once and has $\operatorname{fin}(e_m) = \operatorname{init}(e_1)$.
+**Theorem G (Eulerian trails, Good, TAOCP Theorem 2.3.4.2G).** A finite directed graph with no isolated vertex has an Eulerian trail exactly when it is connected and balanced. Here an Eulerian trail is an oriented walk $(e_1, \ldots, e_m)$ that uses each arc exactly once and has $\operatorname{fin}(e_m) = \operatorname{init}(e_1)$.
 
 Node: Theorem 2.3.4.2G · Lean: not yet stated
 
-*Explanation.* Connected means that the graph with the directions forgotten is connected. The graph may have few arcs or many, and it can have loops and double arcs. Euler found the same rule for undirected graphs in 1736 (all degrees even, plus connected), and Mathlib has this version as `SimpleGraph.Walk.IsEulerian`.
+*Explanation.* Connected means that the graph with the directions forgotten is connected. The graph may have few arcs or many, and it can have loops and double arcs. Euler treated the undirected problem in 1736. Mathlib defines the undirected trail as `SimpleGraph.Walk.IsEulerian` and proves that the degrees of such a closed trail are even (`SimpleGraph.Walk.IsEulerian.even_degree_iff`), but it does not prove the converse.
 
 *Example.* The graph $D$ is connected and balanced, so it has a trail. One is $(ab, bd, dc, cd, db, bc, ca)$. Delete the arc $ca$ and add nothing: now $a$ has in-degree 0 and out-degree 1, and there is no trail. Take two copies of the cycle $(ab, ba)$ on separate vertices: balanced, but not connected, and a trail cannot cross from one copy to the other.
 
@@ -113,7 +113,7 @@ Let $V = \operatorname{fin}(e_m)$ with out-degree $k$. All $k$ arcs out of $V$ a
 
 A closed walk can be rotated to start at any of its arcs. So the argument shows that for each vertex $W$ on $P$, all arcs out of $W$ are in $P$. Then $P$ uses $\sigma$ arcs into $W$, where $\sigma$ is the out-degree, since a closed walk leaves $W$ as often as it enters. This is the in-degree, so all arcs into $W$ are in $P$ too. No arc outside $P$ touches a vertex of $P$. By connection, and since each vertex has an arc, there is no arc outside $P$. $\square$
 
-**Lemma E (the last exits, TAOCP Lemma 2.3.4.2E).** Let $(e_1, \ldots, e_m)$ be an Eulerian trail of a graph with no isolated vertex, and let $R = \operatorname{init}(e_1) = \operatorname{fin}(e_m)$. For each vertex $V \ne R$ let $e[V]$ be the last arc of the trail with initial vertex $V$. Then the vertices with these arcs form an oriented tree with root $R$.
+**Lemma E (the last exits, TAOCP Lemma 2.3.4.2E).** Let $(e_1, \ldots, e_m)$ be an Eulerian trail of a graph with no isolated vertex, and let $R = \operatorname{init}(e_1) = \operatorname{fin}(e_m)$. For $V \ne R$ write $e[V]$ for the last arc of the trail that starts at $V$. Then the vertices with these arcs form an oriented tree with root $R$.
 
 Node: Lemma 2.3.4.2E · Lean: not yet stated
 
@@ -133,7 +133,7 @@ Node: Theorem 2.3.4.2D · Lean: not yet stated
 
 *Proof.* The walk stops at a vertex with all arcs out of it used. By the argument of Theorem G this vertex is $\operatorname{init}(e_1) = R$, and $P$ is closed. Suppose an arc $e$ is not in $P$, and put $V = \operatorname{fin}(e)$. The closed walk $P$ uses as many arcs into $V$ as out of $V$. The arc $e$ is an unused arc into $V$, so by balance some arc out of $V$ is also unused. If $V \ne R$, then $e[V]$ is unused: if it were used as $e_j$, rule (ii) would say that all other arcs out of $V$ were used before $e_j$. So $e[V]$ is an unused arc, and its final vertex plays the part of $V$. The path of tree arcs leads to $R$ in a finite number of steps. Then $R$ has an unused arc out of it, which contradicts (iii). $\square$
 
-**Theorem C2.2.3.4.2.5 (the number of Eulerian trails, TAOCP exercise 2.3.4.2-22).** Let $G$ be a connected balanced graph with $m$ arcs and no isolated vertex, and let $\sigma_V$ be the out-degree of $V$. Let $t$ be the number of oriented subtrees of $G$ with the root $R$, for any vertex $R$. This number does not depend on $R$. The number of Eulerian trails that start with a given arc is $t \prod_V (\sigma_V - 1)!$, and the number of Eulerian trails, written as lists of arcs, is $m \, t \prod_V (\sigma_V - 1)!$.
+**Theorem C2.2.3.4.2.5 (the number of Eulerian trails, TAOCP exercise 2.3.4.2-22).** Let $G$ be a connected balanced graph with $m$ arcs and no isolated vertex, and let $\sigma_V$ be the out-degree of $V$. Let $t$ count the oriented subtrees of $G$ that have root $R$, for any vertex $R$. This number does not depend on $R$. The number of Eulerian trails that start with a given arc is $t \prod_V (\sigma_V - 1)!$, and the number of Eulerian trails, written as lists of arcs, is $m \, t \prod_V (\sigma_V - 1)!$.
 
 Node: 2.3.4.2-res-count · Lean: not yet stated
 
@@ -147,7 +147,7 @@ Conversely, a tree and such orders give a walk: at each vertex use its arcs in t
 
 A rotation that makes another arc $e'$ the first arc is a bijection from the trails that start with $e_1$ to those that start with $e'$. So the number of trails is the same for each start arc. The product does not change, so $t_R$ is the same for all $R$. Since each of the $m$ arcs can start the trail, the total is $m \, t \prod (\sigma_V - 1)!$. $\square$
 
-**Theorem C2.2.3.4.2.6 (the matrix tree theorem, TAOCP exercise 2.3.4.2-19).** Let $G$ be a directed graph on $V_0, \ldots, V_n$. Let $A$ be the matrix with $a_{ii}$ equal to the number of arcs that go from $V_i$ to a different vertex, and $a_{ij}$ equal to minus the number of arcs from $V_i$ to $V_j$, for $i \ne j$. Let $A_0$ be $A$ without row 0 and column 0. Then $\det A_0$ is the number of oriented subtrees of $G$ with root $V_0$ and $n$ arcs.
+**Theorem C2.2.3.4.2.6 (the matrix tree theorem, TAOCP exercise 2.3.4.2-19).** Let $G$ be a directed graph on $V_0, \ldots, V_n$. Let $A$ be the matrix with $a_{ii}$ equal to the number of arcs that go from $V_i$ to a different vertex, and $a_{ij}$ equal to minus the number of arcs from $V_i$ to $V_j$, for $i \ne j$. Let $A_0$ be $A$ without row 0 and column 0. Then $\det A_0$ counts the oriented subtrees of $G$ that have root $V_0$ and $n$ arcs.
 
 Node: 2.3.4.2-res-matrix-tree · Lean: `SimpleGraph.lapMatrix`, from Mathlib, for the undirected case; the statement not yet stated
 
@@ -241,45 +241,45 @@ At the end $\text{used}[a] = 1$ is the length of $\text{list}[a]$, so the loop s
 
 ### The exercises
 
-The table has the 28 exercises of Section 2.3.4.2. The Kind column is the kind that X1 gives to its solution.
+The table has the 28 exercises of Section 2.3.4.2. The Markers column has the symbols of the book: M for mathematics, HM for higher mathematics and ▶ for a recommended exercise. The Kind column is the kind that X1 gives to its solution.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 2.3.4.2-1 | 20 | M | K1 | not yet stated | X1, Exercise 2.3.4.2-1 |
 | 2.3.4.2-2 | 15 |  | K3 | not yet stated | X1, Exercise 2.3.4.2-2 |
 | 2.3.4.2-3 | 16 |  | K3 | not yet stated | X1, Exercise 2.3.4.2-3 |
-| 2.3.4.2-4 | 20 | M | K3 | not yet stated | X1, Exercise 2.3.4.2-4 |
+| 2.3.4.2-4 | 20 | M ▶ | K3 | not yet stated | X1, Exercise 2.3.4.2-4 |
 | 2.3.4.2-5 | 16 | M | K1 | not yet stated | X1, Exercise 2.3.4.2-5 |
 | 2.3.4.2-6 | 21 | M | K2 | not yet stated | X1, Exercise 2.3.4.2-6 |
-| 2.3.4.2-7 | 22 | M | K2 | not yet stated | X1, Exercise 2.3.4.2-7 |
+| 2.3.4.2-7 | 22 | M ▶ | K2 | not yet stated | X1, Exercise 2.3.4.2-7 |
 | 2.3.4.2-8 | 40 | HM | informal | not yet stated | X1, Exercise 2.3.4.2-8 |
 | 2.3.4.2-9 | 18 |  | K3 | not yet stated | X1, Exercise 2.3.4.2-9 |
 | 2.3.4.2-10 | 22 |  | K5 | not yet stated | X1, Exercise 2.3.4.2-10 |
-| 2.3.4.2-11 | 28 |  | K5 | not yet stated | X1, Exercise 2.3.4.2-11 |
+| 2.3.4.2-11 | 28 | ▶ | K5 | not yet stated | X1, Exercise 2.3.4.2-11 |
 | 2.3.4.2-12 | 10 | M | K3 | not yet stated | X1, Exercise 2.3.4.2-12 |
-| 2.3.4.2-13 | 24 | M | K1 | not yet stated | X1, Exercise 2.3.4.2-13 |
+| 2.3.4.2-13 | 24 | M ▶ | K1 | not yet stated | X1, Exercise 2.3.4.2-13 |
 | 2.3.4.2-14 | 21 |  | K3 | not yet stated | X1, Exercise 2.3.4.2-14 |
 | 2.3.4.2-15 | 20 | M | K2 | not yet stated | X1, Exercise 2.3.4.2-15 |
-| 2.3.4.2-16 | 24 | M | K1 | not yet stated | X1, Exercise 2.3.4.2-16 |
+| 2.3.4.2-16 | 24 | M ▶ | K1 | not yet stated | X1, Exercise 2.3.4.2-16 |
 | 2.3.4.2-17 | 32 | M | K3 | not yet stated | X1, Exercise 2.3.4.2-17 |
 | 2.3.4.2-18 | 30 | M | K1 | not yet stated | X1, Exercise 2.3.4.2-18 |
 | 2.3.4.2-19 | 31 | M | K1 | not yet stated | X1, Exercise 2.3.4.2-19 |
 | 2.3.4.2-20 | 21 | M | K1 | not yet stated | X1, Exercise 2.3.4.2-20 |
 | 2.3.4.2-21 | 38 | HM | K1 | not yet stated | X1, Exercise 2.3.4.2-21 |
-| 2.3.4.2-22 | 26 | M | K1 | not yet stated | X1, Exercise 2.3.4.2-22 |
-| 2.3.4.2-23 | 33 | M | K3 | not yet stated | X1, Exercise 2.3.4.2-23 |
-| 2.3.4.2-24 | 20 | M | K1 | not yet stated | X1, Exercise 2.3.4.2-24 |
+| 2.3.4.2-22 | 26 | M ▶ | K1 | not yet stated | X1, Exercise 2.3.4.2-22 |
+| 2.3.4.2-23 | 33 | M ▶ | K3 | not yet stated | X1, Exercise 2.3.4.2-23 |
+| 2.3.4.2-24 | 20 | M ▶ | K1 | not yet stated | X1, Exercise 2.3.4.2-24 |
 | 2.3.4.2-25 | 26 |  | K5 | not yet stated | X1, Exercise 2.3.4.2-25 |
-| 2.3.4.2-26 | 39 | HM | K1 | not yet stated | X1, Exercise 2.3.4.2-26 |
+| 2.3.4.2-26 | 39 | HM ▶ | K1 | not yet stated | X1, Exercise 2.3.4.2-26 |
 | 2.3.4.2-27 | 30 | M | K1 | not yet stated | X1, Exercise 2.3.4.2-27 |
-| 2.3.4.2-28 | 35 | M | K1 | not yet stated | X1, Exercise 2.3.4.2-28 |
+| 2.3.4.2-28 | 35 | M ▶ | K1 | not yet stated | X1, Exercise 2.3.4.2-28 |
 
-Exercises 1 to 7 are on the definitions: walks and paths, topological sorting, and the true or false questions on trees. Do 5 and 7 first, since the proofs above use them. Exercise 9 draws an oriented tree, and exercises 10 and 11 are on the change of root, which is Algorithm R. Exercise 14 is the construction of Theorem D by hand. Exercises 16 and 17 are on the game of clock, and 18 to 20 on the counts of trees by determinants, which is the matrix tree theorem. Exercises 21 to 23 count the Eulerian trails and apply the count to sequences, and 24 uses Theorem G. Exercises 26 to 28 study a random walk on a flow chart.
+Exercises 1 to 7 are on the definitions: walks and paths, topological sorting, and the true or false questions on trees. Do 5 and 7 first, since the proofs above use them. Exercise 9 draws an oriented tree, and exercise 10 is the change of root, which is Algorithm R, and 11 adds the fundamental cycles of a directed graph. Exercise 14 is the construction of Theorem D by hand. Exercises 16 and 17 are on the game of clock, and 18 to 20 on the counts of trees by determinants, which is the matrix tree theorem. Exercises 21 to 23 count the Eulerian trails and apply the count to sequences, and 24 uses Theorem G. Exercises 26 and 27 study a random walk on a flow chart, and 28 asks which terms appear in a determinant, by a rule on oriented trees.
 
 ### Lean
 
-The repository tamnd/taocp-lean has no declaration for Chapter 2. Mathlib has a `Digraph` that allows at most one arc between two vertices, so it does not fit the multiple arcs of this section. Mathlib has the Eulerian trail of an undirected graph, `SimpleGraph.Walk.IsEulerian`, and the tree of an undirected graph, `SimpleGraph.IsTree`. It has `SimpleGraph.lapMatrix`, the matrix that the matrix tree theorem uses in the undirected case. It has no theorem of Good for directed graphs, no oriented tree, and no count of trees by the determinant. A model would take a finite type of vertices, a finite type of arcs, and the two functions `init` and `fin` between them.
+The repository tamnd/taocp-lean has no declaration for Chapter 2. Mathlib has a `Digraph` that allows at most one arc between two vertices, so it does not fit the multiple arcs of this section. Mathlib has the Eulerian trail of an undirected graph, `SimpleGraph.Walk.IsEulerian`, with only the necessary condition on the degrees, and the tree of an undirected graph, `SimpleGraph.IsTree`. It has `SimpleGraph.lapMatrix`, the matrix that the matrix tree theorem uses in the undirected case. It has no theorem of Good for directed graphs, no oriented tree, and no count of trees by the determinant. A model would take a finite type of vertices, a finite type of arcs, and the two functions `init` and `fin` between them.
 
 ### Notes and history
 
-The book gives the theorem on Eulerian trails to I. J. Good (Journal of the London Mathematical Society 21, 1947, pages 167 to 169), and Theorem D to T. van Aardenne-Ehrenfest and N. G. de Bruijn (Simon Stevin 28, 1951, pages 203 to 217). The count of Eulerian trails is today called the BEST theorem, from the first letters of de Bruijn, van Aardenne-Ehrenfest, Smith and Tutte. The book dates the problem to the bridges of Konigsberg in 1736. The game of clock is from E. D. Cheney, Patience (1870), as the book cites it. The handbook proves Theorem G by the longest walk and the count by the bijection of Lemma E and Theorem D, and it proves the matrix tree theorem by the expansion in the rows.
+The book gives the theorem on Eulerian trails to I. J. Good (Journal of the London Mathematical Society 21, 1947, pages 167 to 169), and Theorem D to T. van Aardenne-Ehrenfest and N. G. de Bruijn, in Simon Stevin, volume 28 (1951), pages 203 to 217. The count of Eulerian trails is today called the BEST theorem, from the first letters of de Bruijn, van Aardenne-Ehrenfest, Smith and Tutte. The book names the trails after the problem of Euler, in 1736, on the bridges of Königsberg. The game of clock is from E. D. Cheney, Patience (1870), as the book cites it. The handbook proves Theorem G by the longest walk and the count by the bijection of Lemma E and Theorem D, and it proves the matrix tree theorem by the expansion in the rows.
