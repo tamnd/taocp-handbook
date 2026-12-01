@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Small sorting networks, delay, lower bounds for merging, and selection networks
@@ -18,7 +18,7 @@ reviewed_by: []
 
 Part 1 built Batcher's networks. They are good, but for small $n$ other networks have fewer comparators. This part lists a sorting network for every $n$ from 1 to 16 with the least size known, and checks each one on all $2^n$ zero-one inputs. It proves that a sorting network for $n-1$ lines comes from one for $n$ lines by deleting a line, which gives the networks for 14 and 15 lines from the network for 16. It finds the exact least size for $n\le7$ by a breadth-first search over sets of zero-one vectors, and the exact least delay for $n\le6$ by the same search over levels.
 
-The part also proves Floyd's lower bound for merging networks, in the form for lists that enter on alternate lines. It proves Floyd's lower bound for merging networks in a form where the two lists sit on alternate lines. It defines selection networks, proves Alekseev's construction for the $t$ largest of $2t$ lines and the chain of it for $nt$ lines, and tabulates the exact sizes for $n\le6$ against the lower bound $(n-t)\lceil\lg(t+1)\rceil$ of TAOCP. The exercises 17 to 68 are listed.
+The part also proves Floyd's lower bound for merging networks, in the form for lists that enter on alternate lines. It defines selection networks, proves Alekseev's construction for the $t$ largest of $2t$ lines and the chain of it for $nt$ lines, proves Alekseev's lower bound $(n-t)\lceil\lg(t+1)\rceil$, and tabulates the exact sizes for $n\le6$ against it. The exercises 17 to 68 are listed.
 
 ### The ideas
 
@@ -40,7 +40,7 @@ Node: 5.3.4-zero-one-output · Lean: not yet stated
 
 *Proof.* One direction is clear. Suppose the property fails for some input $x$ of $K$, with output $y$ and a pair $(i,j)\in R$ such that $y_i>y_j$. Take $f(u)=1$ if $u\ge y_i$ and $f(u)=0$ otherwise. The vector $f(x)$ is in $K$ and has only zeros and ones. By part (a) of the zero-one principle its output is $f(y)$, which has $f(y_i)=1$ and $f(y_j)=0$. So the property fails on $f(x)$. $\square$
 
-*Example 1.* Take $R=\{(1,2)\}$ and the network $[1:2]$: the property says that line $1$ ends at most line $2$. It holds on all four zero-one inputs, so it holds on all real inputs.
+*Example 1.* Take $R=\{(1,2)\}$ and the network $[1:2]$: the property says that the value on line $1$ is at most the value on line $2$ at the end. It holds on all four zero-one inputs, so it holds on all real inputs.
 
 *Example 2.* Take $R=\{(1,3),(2,3)\}$ and the network $[1:2]$ on three lines. The input $(0,1,0)$ gives $(0,1,0)$, and $y_2=1>y_3=0$ violates the property. So the property fails.
 
@@ -64,7 +64,7 @@ Node: 5.3.4-(11) · Lean: not yet stated
 
 *Proof.* Table 2 prints the comparator lists, level by level. Table 1 reports, for each $n$, the size, the number $2^n$ of zero-one inputs tried and the number of inputs that were not sorted, which is $0$ in every row. By part (c) of the zero-one principle each network sorts every input. For $n\le8$ the network is the odd-even merge sorting network of part 1, whose size $c(n)$ equals the number in the statement. The networks for $n=9,\dots,13$ and $n=16$ are printed in full in Table 2. The network for $n=15$ is the network for $n=16$ without line 16, and the network for $n=14$ is the network for $n=15$ without line 15, as in the lemma. Their sizes are $60-4=56$ and $56-5=51$, the numbers of comparators that stay. The least sizes for $n\le7$ are in the next proposition. $\square$
 
-*Explanation.* The comparison-tree bound $\lceil\lg n!\rceil$ is a lower bound for networks too. For $n=5$ it is $7$ and the least size is $9$. The gap shows that networks are weaker than trees. Table 1 gives the bound for all $n\le16$. The numbers for $n\ge9$ are the least sizes known and the handbook does not claim they are exact.
+*Explanation.* The comparison-tree bound $\lceil\lg n!\rceil$ is a lower bound for networks too. For $n=5$ it is $7$ and the least size is $9$. The gap shows that networks are weaker than trees. Table 1 gives the bound for all $n\le16$. The sizes of the statement are known to be least for $n\le12$: for $n\le8$ by R. W. Floyd and D. E. Knuth, for $n=9,10$ by the computer proof of M. Codish, L. Cruz-Filipe, M. Frank and P. Schneider-Kamp (2014), and for $n=11,12$ by the computer proof of J. Harder (2020). For $n=13,\dots,16$ the sizes $45,51,56,60$ are the best upper bounds known.
 
 *Example 1.* The network for $n=4$ has $5$ comparators and the bound $\lceil\lg4!\rceil=5$ is met. For $n=5$ the network has $9$ comparators and the bound is $7$.
 
@@ -92,7 +92,7 @@ Node: 5.3.4-(14) · Lean: not yet stated
 
 *Proof.* Let a network have delay $d$. After level $s$ the value on each line is a function of at most $2^s$ inputs: before level $1$ the value on line $k$ is the input $x_k$, and a comparator joins two lines, each of which depends on at most $2^{s-1}$ inputs, so its result depends on at most $2^s$. After $d$ levels the value on line $1$ is the minimum of all inputs when the network sorts, and it depends on all $n$ inputs. So $n\le2^d$ and $d\ge\lceil\lg n\rceil$. The search over levels uses as steps all sets of disjoint comparators, with the same dedup of output sets, and finds the first level with a sorted set. Its results are $0,1,3,3,5,5$ for $n=1,\dots,6$. The matching upper bounds are the networks of Table 5b. $\square$
 
-*Explanation.* Table 5 gives the delay of each network of Table 1 and the bound. The networks of Table 1 are chosen for size and not for delay, so their delays can be larger than the least delay. The row $n=6$ shows this: the network of Table 1 has delay 6 and the least delay is 5. TAOCP gives a table of small delays in its eq. (14), and this chapter does not rederive it.
+*Explanation.* Table 5 gives the delay of each network of Table 1 and the bound. The networks of Table 1 are chosen for size and not for delay, so their delays can be larger than the least delay. The row $n=6$ shows this: the network of Table 1 has delay 6 and the least delay is 5. TAOCP gives the delays $0,1,3,3,5,5,6,6,7,7,8,8,9,9,9,9$ for $n=1,\dots,16$ in its eq. (14) and states that they are the least delays. The proof for $11\le n\le16$ is the computer search of D. Bundala and J. Závodný (2014). M. Codish, L. Cruz-Filipe, T. Ehlers, M. Müller and P. Schneider-Kamp proved $\hat T(17)=10$ (J. Computer and System Sciences, 2019). This chapter reruns the search only for $n\le6$.
 
 *Example 1.* For $n=4$ the network $[1:2],[3:4],[1:3],[2:4],[2:3]$ has delay $3$ and the bound is $\lceil\lg4\rceil=2$. The search shows that no network of delay 2 sorts four lines, so $\hat T(4)=3$.
 
@@ -102,7 +102,7 @@ Node: 5.3.4-(14) · Lean: not yet stated
 
 Node: 5.3.4-def-interleaved · Lean: not yet stated
 
-*Explanation.* The lists enter on the odd and the even lines. TAOCP states Floyd's bound as $\hat M(2n,2n)\ge2\hat M(n,n)+n$ for networks that merge two lists. The theorem below is the form of this bound for the placement on alternate lines, which the handbook proves in full. The odd-even merge of part 1, run with the two lists on alternate lines, is a standard network of the size $C(n,n)$, so $\hat M_{\mathrm i}(n)\le C(n,n)$ (checked for $n\le8$ by the program of Table 6).
+*Explanation.* The lists enter on the odd and the even lines. TAOCP states Floyd's bound as $\hat M(2n,2n)\ge2\hat M(n,n)+n$, where $\hat M(m,n)$ counts the comparators of a network that merges two lists, and its proof also takes the two lists on alternate lines. The handbook puts this placement into the definition, so that the theorem below and its proof speak of one class of networks. The odd-even merge of part 1, run with the two lists on alternate lines, is a standard network of the size $C(n,n)$, so $\hat M_{\mathrm i}(n)\le C(n,n)$ (checked for $n\le8$ by the program of Table 6).
 
 *Example 1.* For $n=1$ the input is an arbitrary pair $(z_1,z_2)$. The network $[1:2]$ sorts it, so $\hat M_{\mathrm i}(1)=1$.
 
@@ -194,7 +194,19 @@ Correctness. Claim: after step $k$, the lines of $G_k$ hold the $t$ largest of t
 
 Node: 5.3.4-thm-A · Lean: not yet stated
 
-*Explanation.* TAOCP proves this in Section 5.3.4, right after eq. (18), and the proof is not reproduced here. For $t=1$ it gives $\hat U_1(n)\ge n-1$, which the theorem on the maximum proves again by a graph argument. The exact values in Table 7 for $n\le6$ obey the bound, which the program of Table 7 asserts row by row. TAOCP states that the bound is exact for $t=1$ and for $t=2$ and refers to its exercise 19. Table 7 agrees for $n\le6$ with the value $2(n-2)$ at $t=2$.
+*Plan.* Work with zero-one inputs. For each line, track the least number of ones that an input needs to put a $1$ on that line. On the line that gets the minimum, a comparator at most adds these numbers. A counter on each line, which grows by one in total per comparator, keeps track of the logarithm of this number. On the first $n-t$ lines of a $t$-selector the number is at least $t+1$.
+
+*Proof.* Let $N$ be a $t$-selector on $n$ lines with $r$ comparators. For a zero-one input $x$ write $|x|$ for its number of ones. A comparator gives out the same two values that it takes in, so the output of every prefix of $N$ on $x$ also has $|x|$ ones. A comparator is monotone: if $x\le x'$ in every coordinate, the same holds for its outputs, because $\min$ and $\max$ are monotone. So every prefix of $N$ is monotone.
+
+After a prefix $P$ of $N$, let $h_k$ be the least $|x|$ over the zero-one inputs $x$ for which $P(x)$ has $1$ on line $k$. The input with ones everywhere gives $1$ on every line, so $h_k$ exists. For the empty prefix the input with a single $1$ on line $k$ gives $h_k=1$. Let the next comparator be $[i:j]$ with $i<j$, and write $h'$ for the new values. Line $j$ gets the maximum, which is $1$ when line $i$ or line $j$ held $1$, so $h'_j=\min(h_i,h_j)$. Line $i$ gets the minimum, which is $1$ when both lines held $1$. Take an input $x$ with $|x|=h_i$ and $1$ on line $i$, an input $x'$ with $|x'|=h_j$ and $1$ on line $j$, and let $z$ be their coordinatewise maximum. By monotonicity $P(z)$ has $1$ on line $i$ and on line $j$, so the comparator puts $1$ on line $i$, and $|z|\le h_i+h_j$. Hence $h'_i\le h_i+h_j$. The other lines keep their values.
+
+Now give every line a counter $m_k$, equal to $0$ at the start. A comparator $[i:j]$ sets $m'_j=\min(m_i,m_j)$ and $m'_i=\max(m_i,m_j)+1$. Each comparator raises the sum of the counters by exactly one, so at the end the sum is $r$. Claim: $2^{m_k}\ge h_k$ on every line after every prefix. It holds at the start, since $2^0=1$. After $[i:j]$, $2^{m'_j}=\min(2^{m_i},2^{m_j})\ge\min(h_i,h_j)=h'_j$, and $2^{m'_i}=2\cdot2^{\max(m_i,m_j)}\ge2^{m_i}+2^{m_j}\ge h_i+h_j\ge h'_i$.
+
+At the end, let $k\le n-t$, and suppose an input $x$ with $|x|\le t$ puts $1$ on line $k$. Because $N$ is a $t$-selector, each of the lines $n-t+1,\dots,n$ holds a value at least the value $1$ on line $k$. So the output has at least $t+1$ ones, while it has $|x|\le t$. This is a contradiction, so $h_k\ge t+1$ and $2^{m_k}\ge t+1$, that is $m_k\ge\lceil\lg(t+1)\rceil$. The counters are never negative, so $r\ge\sum_{k\le n-t}m_k\ge(n-t)\lceil\lg(t+1)\rceil$. A $t$-th-largest finder and a $t$-ranker are $t$-selectors, which gives the bound for $\hat V_t(n)$ and $\hat W_t(n)$. $\square$
+
+*Check.* For the network $[1:2],[3:4],[1:4],[2:3]$ of Theorem C5.5.3.4.22 with $t=2$, the counters move from $(0,0,0,0)$ to $(1,0,0,0)$, $(1,0,1,0)$, $(2,0,1,0)$ and $(2,2,0,0)$. Their sum is $4$, the size. The final values $h=(3,3,1,1)$ satisfy $2^{m_k}\ge h_k$, and the lines $1,2$ have $m_k=2=\lceil\lg3\rceil$. A python3 run over 3000 random networks on at most 6 lines found $2^{m_k}\ge h_k$ on every line, with $h_k$ computed from all zero-one inputs.
+
+*Explanation.* For $t=1$ it gives $\hat U_1(n)\ge n-1$, which the theorem on the maximum proves again by a graph argument. The exact values in Table 7 for $n\le6$ obey the bound, which the program of Table 7 asserts row by row. TAOCP states that the bound is exact for $t=1$ and for $t=2$ and refers to its exercise 19. Table 7 agrees for $n\le6$ with the value $2(n-2)$ at $t=2$.
 
 *Example 1.* For $n=5$ and $t=2$ the bound is $3\cdot2=6$ and Table 7 gives $\hat U_2(5)=6$.
 
@@ -227,7 +239,7 @@ procedure LeastNetwork(n):
 
 *Invariant.* At the start of iteration `size`, `level` holds one word of length `size - 1` for each set that no shorter word reaches, and `seen` holds all sets reached by words of length at most `size - 1`.
 
-*Cost.* The time is proportional to the number of sets seen times $\binom n2$ times the size of a set. Table 3 gives the number of sets seen before the answer.
+*Cost.* The time is proportional to the number of sets seen times $\binom n2$ times the size of a set. Table 3 gives the number of sets seen before the answer, the start set included.
 
 *A worked run.* Take $n=3$. A vector is written with line 1 first. The start set has the 8 vectors $000,\dots,111$ and the sorted vectors are $000,001,011,111$.
 
@@ -342,14 +354,14 @@ Each cell lists one level. The network for $n=15$ is the one for $n=16$ without 
 
 For each $n$, the table gives the least size $\hat S(n)$, the number of new sets on each level (the first number is level 1), and one network found with the comparators taken in the order of the algorithm.
 
-| n | least size | new sets kept on levels 1 to size-1 | sets seen | a network found |
+| n | least size | new sets kept on levels 1 to size-1 | sets seen before the answer | a network found |
 |---|---|---|---|---|
-| 2 | 1 |  | 2 | [1:2] |
-| 3 | 3 | 3, 2 | 7 | [1:2] [1:3] [2:3] |
-| 4 | 5 | 6, 11, 15, 8 | 44 | [1:2] [3:4] [1:3] [2:4] [2:3] |
-| 5 | 9 | 10, 35, 85, 156, 173, 94, 22, 4 | 581 | [1:2] [1:3] [1:4] [1:5] [2:3] [4:5] [2:4] [3:5] [3:4] |
-| 6 | 12 | 15, 85, 320, 1021, 2617, 4825, 5490, 3563, 1203, 177, 14 | 19334 | [1:2] [1:3] [2:3] [4:5] [4:6] [1:4] [5:6] [2:5] [2:4] [3:6] [3:4] [4:5] |
-| 7 | 16 | 21, 175, 945, 4361, 17892, 61724, 172313, 370350, 538584, 473805, 234611, 58520, 6856, 410, 24 | 1940593 | [1:2] [1:3] [2:3] [4:5] [1:4] [6:7] [1:6] [4:6] [3:6] [5:7] [2:5] [2:4] [3:4] [6:7] [5:6] [4:5] |
+| 2 | 1 |  | 1 | [1:2] |
+| 3 | 3 | 3, 2 | 6 | [1:2] [1:3] [2:3] |
+| 4 | 5 | 6, 11, 15, 8 | 43 | [1:2] [3:4] [1:3] [2:4] [2:3] |
+| 5 | 9 | 10, 35, 85, 156, 173, 94, 22, 4 | 580 | [1:2] [1:3] [1:4] [1:5] [2:3] [4:5] [2:4] [3:5] [3:4] |
+| 6 | 12 | 15, 85, 320, 1021, 2617, 4825, 5490, 3563, 1203, 177, 14 | 19333 | [1:2] [1:3] [2:3] [4:5] [4:6] [1:4] [5:6] [2:5] [2:4] [3:6] [3:4] [4:5] |
+| 7 | 16 | 21, 175, 945, 4361, 17892, 61724, 172313, 370350, 538584, 473805, 234611, 58520, 6856, 410, 24 | 1940592 | [1:2] [1:3] [2:3] [4:5] [1:4] [6:7] [1:6] [4:6] [3:6] [5:7] [2:5] [2:4] [3:4] [6:7] [5:6] [4:5] |
 
 #### Table 4: a run of the network for 9 lines
 
@@ -476,7 +488,7 @@ For each $t$ and $n$ with $nt\le16$ the program builds the network of the chain 
 
 ### The exercises
 
-The table lists exercises 17 to 68 of Section 5.3.4. The ratings and markers come from the map, and the topic is given in one phrase. X3 has no solution of this section yet.
+The table lists exercises 17 to 68 of Section 5.3.4. The ratings and markers come from the map, and the topic is given in one phrase. X3 has solutions of exercises 35 to 46.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -498,18 +510,18 @@ The table lists exercises 17 to 68 of Section 5.3.4. The ratings and markers com
 | 5.3.4-32 | 28 | M | Green's strings G_i | not yet stated | not yet in X3 |
 | 5.3.4-33 | 22 | ▶ M | A function that cannot be the output of a network | not yet stated | not yet in X3 |
 | 5.3.4-34 | 23 |  | Whether a given network is a sorting network | not yet stated | not yet in X3 |
-| 5.3.4-35 | 20 |  | Adjacent comparators are needed | not yet stated | not yet in X3 |
-| 5.3.4-36 | 22 | ▶ | Primitive networks | not yet stated | not yet in X3 |
-| 5.3.4-37 | 22 | M | Odd-even transposition sort | not yet stated | not yet in X3 |
-| 5.3.4-38 | 43 | ▶ | Young tableaux and primitive sorting networks | not yet stated | not yet in X3 |
-| 5.3.4-39 | 25 |  | The middle third of a primitive network | not yet stated | not yet in X3 |
-| 5.3.4-40 | 44 | HM | Random primitive comparators until a bubble configuration | not yet stated | not yet in X3 |
-| 5.3.4-41 | 47 | M | Random irredundant comparators, expected size | not yet stated | not yet in X3 |
-| 5.3.4-42 | 25 | ▶ | Van Voorhis: Ŝ(n)>=Ŝ(n-1)+ceil(lg n) | not yet stated | not yet in X3 |
-| 5.3.4-43 | 48 |  | Merging networks with fewer than C(m,n) comparators | not yet stated | not yet in X3 |
-| 5.3.4-44 | 50 |  | The exact Ŝ(n) for some n>8 | not yet stated | not yet in X3 |
-| 5.3.4-45 | 20 | M | Delay of (1,n)-merging without fanout | not yet stated | not yet in X3 |
-| 5.3.4-46 | 30 | ▶ | Aigner: merging needs at least ceil(lg(m+n)) stages | not yet stated | not yet in X3 |
+| 5.3.4-35 | 20 |  | Adjacent comparators are needed | not yet stated | X3, Exercise 5.3.4-35 |
+| 5.3.4-36 | 22 | ▶ | Primitive networks | not yet stated | X3, Exercise 5.3.4-36 |
+| 5.3.4-37 | 22 | M | Odd-even transposition sort | not yet stated | X3, Exercise 5.3.4-37 |
+| 5.3.4-38 | 43 | ▶ | Young tableaux and primitive sorting networks | not yet stated | X3, Exercise 5.3.4-38 |
+| 5.3.4-39 | 25 |  | The middle third of a primitive network | not yet stated | X3, Exercise 5.3.4-39 |
+| 5.3.4-40 | 44 | HM | Random primitive comparators until a bubble configuration | not yet stated | X3, Exercise 5.3.4-40 |
+| 5.3.4-41 | 47 | M | Random irredundant comparators, expected size | not yet stated | X3, Exercise 5.3.4-41 |
+| 5.3.4-42 | 25 | ▶ | Van Voorhis: Ŝ(n)>=Ŝ(n-1)+ceil(lg n) | not yet stated | X3, Exercise 5.3.4-42 |
+| 5.3.4-43 | 48 |  | Merging networks with fewer than C(m,n) comparators | not yet stated | X3, Exercise 5.3.4-43 |
+| 5.3.4-44 | 50 |  | The exact Ŝ(n) for some n>8 | not yet stated | X3, Exercise 5.3.4-44 |
+| 5.3.4-45 | 20 | M | Delay of (1,n)-merging without fanout | not yet stated | X3, Exercise 5.3.4-45 |
+| 5.3.4-46 | 30 | ▶ | Aigner: merging needs at least ceil(lg(m+n)) stages | not yet stated | X3, Exercise 5.3.4-46 |
 | 5.3.4-47 | 47 |  | Whether T(n)<T̂(n) | not yet stated | not yet in X3 |
 | 5.3.4-48 | 26 | ▶ | Multiset interpretation of networks | not yet stated | not yet in X3 |
 | 5.3.4-49 | 23 | M | Laws of the multiset operations | not yet stated | not yet in X3 |
@@ -539,4 +551,4 @@ A search of the `TAOCP` folder of the Lean project (server3) for comparator netw
 
 ### Notes and history
 
-TAOCP traces the study of sorting networks to P. N. Armstrong, R. J. Nelson and D. G. O'Connor, about 1954, and credits the 9-line network of Table 2 to R. W. Floyd (1964) and the 10-line network to A. Waksman (1969). It credits the network for 13 lines to a computer search by H. Juillé, and credits G. Shapiro and M. W. Green with the networks for 12 and 16 lines. The handbook has not traced which of the printed lists in Table 2 is which of these networks, so Table 2 makes no claim of authorship. Each list is checked here by the zero-one run of Table 1. TAOCP credits the selection construction of eq. (17) and Theorem A to V. E. Alekseev, and Theorem F to R. W. Floyd. The exact sizes for $n\le7$, the exact delays for $n\le6$, the table of selection networks and the interleaved form of Floyd's bound with its class check are computed for this chapter.
+TAOCP traces the study of sorting networks to P. N. Armstrong, R. J. Nelson and D. G. O'Connor, about 1954. For the sizes of eq. (11) it credits its own network for 9 lines to R. W. Floyd (1964), its network for 10 lines to A. Waksman (1969), its network for 13 lines to a computer search by H. Juillé (1995), and its networks for 12 and 16 lines to G. Shapiro and M. W. Green; it obtains good networks for 11, 14 and 15 lines by deleting the bottom line of the next larger one. The networks for 9 and 10 lines in Table 2 have delays 7 and 8, so they are not the networks that TAOCP draws for these sizes, and Table 2 makes no claim of authorship. Each list is checked here by the zero-one run of Table 1. TAOCP credits the selection construction of eq. (17) and Theorem A to V. E. Alekseev, and Theorem F to R. W. Floyd. The exact sizes for $n\le7$, the exact delays for $n\le6$, the table of selection networks and the interleaved form of Floyd's bound with its class check are computed for this chapter.

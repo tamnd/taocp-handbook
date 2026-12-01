@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Comparator networks, the zero-one principle, Batcher's merging and bitonic sorting
@@ -138,7 +138,7 @@ After the sub-networks, line $2i-1$ holds the $i$th smallest odd entry and line 
 
 The size recurrence counts the sub-networks and the $\lfloor p/2\rfloor$ comparators of the last level. The two sub-networks work in parallel and the last level has delay one, so the delay $d(p)$ obeys $d(p)=d(\lceil p/2\rceil)+1$ and $d(p)=\lceil\lg p\rceil$.
 
-For $p=2^t$, $C'(2^t)=2C'(2^{t-1})+2^{t-1}$ gives $t2^{t-1}$ by induction. For the bits, number the lines from $0$. The last level joins lines $2s$ and $2s+1$, which differ in bit 0. The sub-network on the odd lines treats the line $2s+1$ as its line $s$, and the one on the even lines treats $2s$ as its line $s$. So a comparator of a sub-network that joins lines $s$ and $s'$ differing in bit $e$ joins two lines that differ in bit $e+1$. Induction on $t$ finishes the proof. $\square$
+For $p=2^t$, $C'(2^t)=2C'(2^{t-1})+2^{t-1}$ gives $t2^{t-1}$ by induction. For the bits, number the lines from $0$. The last level joins lines $2s$ and $2s+1$, which differ in bit 0. The odd lines $1,3,5,\dots$ have the numbers $2s$ from $0$, and the even lines $2,4,\dots$ have the numbers $2s+1$. So the sub-network on the odd lines treats the line $2s$ as its line $s$, and the one on the even lines treats $2s+1$ as its line $s$. So a comparator of a sub-network that joins lines $s$ and $s'$ differing in bit $e$ joins two lines that differ in bit $e+1$. Induction on $t$ finishes the proof. $\square$
 
 *Explanation.* To merge $x_1\le\dots\le x_m$ with $y_1\le\dots\le y_n$, feed $x_m,\dots,x_1,y_1,\dots,y_n$ to $\mathrm{Bit}(m+n)$: the vector falls and then rises. The merge has delay $\lceil\lg(m+n)\rceil$. The odd-even merge of the earlier theorem has delay $1+\lceil\lg\max(m,n)\rceil$, which is never below $\lceil\lg(m+n)\rceil$ and is larger for $m=1$, $n=9$ (5 against 4). In Table 6 the odd-even merge has no more comparators than the bitonic sorter for $p\le16$. Only the way the inputs enter changes, and the comparators stay standard.
 
@@ -444,7 +444,7 @@ TAOCP gives in eq. (8) the formula $C(m,m)=B(m)+m$, where $B(m)=\sum_{k=1}^m\lce
 
 ### The exercises
 
-The table lists exercises 1 to 16 of Section 5.3.4. The ratings and markers come from the map, and the topic is given in one phrase. X3 has no solution of this section yet.
+The table lists exercises 1 to 16 of Section 5.3.4. The ratings and markers come from the map, and the topic is given in one phrase. X3 has no solution of these exercises yet.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -455,7 +455,7 @@ The table lists exercises 1 to 16 of Section 5.3.4. The ratings and markers come
 | 5.3.4-5 | 16 | M | The delay time of the Batcher sorting network | not yet stated | not yet in X3 |
 | 5.3.4-6 | 28 |  | T(5)=T(6)=5 by simultaneous disjoint comparisons | not yet stated | not yet in X3 |
 | 5.3.4-7 | 25 |  | A weaker set of final comparators in the 10-line network | not yet stated | not yet in X3 |
-| 5.3.4-8 | 20 | M | Lower bound M-hat(m1+n2,n1+n2) >= M-hat(m1,n1)+M-hat(m2,n2)+min(m1,n2) | not yet stated | not yet in X3 |
+| 5.3.4-8 | 20 | M | Lower bound M-hat(m1+m2,n1+n2) >= M-hat(m1,n1)+M-hat(m2,n2)+min(m1,n2) | not yet stated | not yet in X3 |
 | 5.3.4-9 | 25 | M | M-hat(3,3)=6, M-hat(4,4)=9, M-hat(5,5)=13 | not yet stated | not yet in X3 |
 | 5.3.4-10 | 22 | M | Validity of the bitonic sorter | not yet stated | not yet in X3 |
 | 5.3.4-11 | 23 | M | The bitonic sorter also sorts rising-then-falling sequences, and a 16-line network | not yet stated | not yet in X3 |

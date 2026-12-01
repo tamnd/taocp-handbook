@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Merging bounds, adversaries and the binary merge
@@ -78,7 +78,13 @@ In $W$ the pairs of neighbours from different files are $(B_1,A_1),(A_1,B_2),(B_
 
 Node: Theorem 5.3.2K · Lean: not yet stated
 
-*Where the proof is.* The upper bound $2m+d-1=m+n-1$ is the two-way merge. The lower bound has no short proof. The proof in the section uses nine kinds of constrained adversary, and it reduces the claim to a finite number of cases that a computer checks. The general form for all $d$ is due to Stockmeyer and Yao. The handbook does not repeat this proof. Exercise 5.3.2-6 asks for a shorter check.
+*Proof outline.* The upper bound $2m+d-1=m+n-1$ is the two-way merge. The lower bound comes from the adversary of the section. After each comparison it gives an answer and promises that the rest of the input splits into two separate merges, one wholly below the other; some strategies add constraints at the cut. Write $L(m,n)$ for the bound it forces. A split costs at least the sum of the two parts, because the adversary plays the two smaller games side by side and a comparison across the cut has a known answer. So $L(m,n)\le M(m,n)$, and the section builds the adversary so that it reaches the values of Theorem C5.5.3.2.3: $L(m,m)=2m-1$ and $L(m,m+1)=2m$. The claim $L(m,m+d)\ge2m+d-1$ for $d\le4$ follows by induction. Let the first comparison be $A_i:B_j$. Reversing the order of all keys maps the problem to itself, so assume $i\le\lceil m/2\rceil$.
+
+Case $j\le i$. The adversary answers $A_i>B_j$ and splits the input into the merge of $A_1,\ldots,A_{i-1}$ with $B_1,\ldots,B_i$ and the merge of $A_i,\ldots,A_m$ with $B_{i+1},\ldots,B_{m+d}$. The answer is consistent, since $B_j$ lies in the lower part. The sizes are $(i-1,i)$ and $(m',m'+d-1)$ with $m'=m+1-i$, so the bound is $1+(2i-2)+(2m'+d-2)=2m+d-1$, by Theorem C5.5.3.2.3 and induction on $d$.
+
+Case $j>i$. The adversary answers $A_i<B_j$ and splits the input into the merge of $A_1,\ldots,A_i$ with $B_1,\ldots,B_i$ and the merge of $A_{i+1},\ldots,A_m$ with $B_{i+1},\ldots,B_{m+d}$. The sizes are $(i,i)$ and $(m-i,m-i+d)$, so the bound is $1+(2i-1)+(2(m-i)+d-1)=2m+d-1$, by Theorem C5.5.3.2.3 and induction on $m$.
+
+The induction needs $m-i\ge2d-2$ in the second case and $m'\ge2d-4$ in the first. Both hold when $m\ge4d-4$, since $m-i\ge\lfloor m/2\rfloor$. The cases $2d-2\le m\le4d-5$ are settled by computing $L$ by machine. Stockmeyer and Yao proved the form $M(m,m+d)=2m+d-1$ for every $d$ and $m\ge2d-2$. Exercise 5.3.2-6 asks how to reduce the machine check.
 
 *What the handbook checks.* The exhaustive search of Table 1 below gives $M(m,m+2)=2m+1$ for $m=2,\ldots,6$, the values 5, 7, 9, 11, 13. It gives $M(m,m+3)=2m+2$ for $m=4,5,6$, the values 10, 12, 14. It also shows that the lower limits on $m$ are needed: $M(1,3)=2<3$, $M(3,6)=7<8$, $M(5,9)=12<13$.
 
@@ -88,7 +94,7 @@ Node: 5.3.2-(16) · Lean: not yet stated
 
 *Where the proof is.* The formula for $M(1,n)$ is Exercise 5.3.2-7. The formula for $M(2,n)$ comes from the recurrence of Exercise 5.3.2-12, which counts the comparisons that sort two keys with chains of known bounds, and from the solution of that recurrence. The handbook does not prove it.
 
-*What the handbook checks.* The program of this chapter finds $M(2,n)$ for $2\le n\le30$ by a search over all comparison trees: for each set of interleavings that are still possible it tries every comparison $A_i:B_j$, and it asks whether both answers can be finished in the number of comparisons that remain. For $m=1$ and $n\le10$ it finds the values $1,2,2,3,3,3,3,4,4,4$, which equal $\lceil\lg(n+1)\rceil$. For $m=2$ it finds the values of Table 4 below, and the formula agrees with the search for every $n$ from 2 to 30.
+*What the handbook checks.* A python3 program finds $M(2,n)$ for $2\le n\le30$ by a search over all comparison trees: for each set of interleavings that are still possible it tries every comparison $A_i:B_j$, and it asks whether both answers can be finished in the number of comparisons that remain. For $m=1$ and $n\le10$ it finds the values $1,2,2,3,3,3,3,4,4,4$, which equal $\lceil\lg(n+1)\rceil$. For $m=2$ it finds the values of Table 4 below, and the formula agrees with the search for every $n$ from 2 to 30.
 
 ### Algorithms and programs
 
@@ -168,13 +174,13 @@ Node: 5.3.2-(20) · Lean: not yet stated
 
 Node: 5.3.2-(21) · Lean: not yet stated
 
-*Where the proof is.* The proof is Exercise 5.3.2-17. The handbook checks the inequality for $1\le m\le39$ and $m\le n<200$ and finds no counterexample. The largest value of $(H-\lceil\lg\binom{m+n}{m}\rceil)/m$ in that range is $0.8$, at $m=5$, $n=163$.
+*Where the proof is.* The proof is Exercise 5.3.2-17. The handbook checks the inequality for $1\le m\le39$ and $m\le n<200$ and finds no counterexample. The largest value of $(H-\lceil\lg\binom{m+n}{m}\rceil)/m$ in that range is $0.8$, reached at $m=5$ for $n=80$ and for $n=160,161,162,163$.
 
 ### Tables
 
 #### Table 1: exact values of M(m,n)
 
-The values come from a search over all comparison trees. A "?" is a case that the search did not finish. The entries with $n<m$ follow from $M(m,n)=M(n,m)$.
+Rows 1 to 6 come from a search over all comparison trees, for $n\le10$. Row 7 is not from the search: the two theorems on files of nearly equal size give $M(7,7)=13$, $M(7,8)=14$, $M(7,9)=15$ and $M(7,10)=16$, and these are lower bounds that the two-way merge meets with $m+n-1$ comparisons. The entries with $n<m$ follow from $M(m,n)=M(n,m)$.
 
 | $m \backslash n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -183,8 +189,8 @@ The values come from a search over all comparison trees. A "?" is a case that th
 | 3 |  |  | 5 | 6 | 7 | 7 | 8 | 8 | 9 | 9 |
 | 4 |  |  |  | 7 | 8 | 9 | 10 | 10 | 11 | 11 |
 | 5 |  |  |  |  | 9 | 10 | 11 | 12 | 12 | 13 |
-| 6 |  |  |  |  |  | 11 | 12 | 13 | 14 | ? |
-| 7 |  |  |  |  |  |  | 13 | 14 | ? | ? |
+| 6 |  |  |  |  |  | 11 | 12 | 13 | 14 | 15 |
+| 7 |  |  |  |  |  |  | 13 | 14 | 15 | 16 |
 
 Row 2 agrees with the formula for $M(2,n)$. The columns $n=m+1$, $m+2$ and $m+3$ show the two theorems above on files of nearly equal size: $M(m,m+1)=2m$, $M(m,m+2)=2m+1$ and, for $m\ge4$, $M(m,m+3)=2m+2$.
 
@@ -204,7 +210,7 @@ $H(m,n)=m+\lfloor n/2^t\rfloor-1+tm$ with $t=\lfloor\lg(n/m)\rfloor$, and each v
 
 #### Table 3: where the binary merge is not optimal
 
-The pairs $(m,n)$ with $m\le n$ in Table 1 with $H(m,n)>M(m,n)$. In every other searched case with $m\le n\le10$ the two values are equal.
+The pairs $(m,n)$ with $m\le n$ in Table 1 with $H(m,n)>M(m,n)$. In every other case with $m\le7$ and $m\le n\le10$ the two values are equal.
 
 | $m$ | $n$ | $\lceil\lg\binom{m+n}{m}\rceil$ | $M(m,n)$ | $H(m,n)$ |
 |---|---|---|---|---|
@@ -270,22 +276,22 @@ $\theta=\lg(n/m)-t$. The main term is $m(1+2^\theta-\theta+\lg(n/m))$ and the di
 
 ### The exercises
 
-The table lists the 25 exercises of Section 5.3.2. The ratings and markers come from the map, and the topic is given in one phrase. X3 has no solution of this section yet.
+The table lists the 25 exercises of Section 5.3.2. The ratings and markers come from the map, and the topic is given in one phrase. X3 has solutions of exercises 1 to 12.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.3.2-1 | 15 |  | Relation between M(m,n) and S(m+n) | not yet stated | not yet in X3 |
-| 5.3.2-2 | 22 | ▶ | Merging with one element and extended binary trees with n+1 leaves | not yet stated | not yet in X3 |
-| 5.3.2-3 | 24 | M | The constrained adversary value for m=1 equals M(1,n) | not yet stated | not yet in X3 |
-| 5.3.2-4 | 42 | M | Whether the adversary value reaches the information bound | not yet stated | not yet in X3 |
-| 5.3.2-5 | 30 | M | The adversary value is nondecreasing in n | not yet stated | not yet in X3 |
-| 5.3.2-6 | 26 | M | Fewer cases in the computer check of the Hwang-Lin theorem on M(m,m+d) | not yet stated | not yet in X3 |
-| 5.3.2-7 | 21 |  | Proof of the formula for M(1,n) | not yet stated | not yet in X3 |
-| 5.3.2-8 | 24 | ▶ | An algorithm that merges two keys with eight in six comparisons | not yet stated | not yet in X3 |
-| 5.3.2-9 | 27 |  | Merging three keys with six in seven steps | not yet stated | not yet in X3 |
-| 5.3.2-10 | 33 |  | Merging five keys with nine in twelve steps | not yet stated | not yet in X3 |
-| 5.3.2-11 | 40 | M | Hwang and Lin: the exact values of M(2,n) from the sequence g_t | not yet stated | not yet in X3 |
-| 5.3.2-12 | 21 | M | The recurrence for sorting two keys with chains and bounds, R_n(i,j) | not yet stated | not yet in X3 |
+| 5.3.2-1 | 15 |  | Relation between M(m,n) and S(m+n) | not yet stated | X3, Exercise 5.3.2-1 |
+| 5.3.2-2 | 22 | ▶ | Merging with one element and extended binary trees with n+1 leaves | not yet stated | X3, Exercise 5.3.2-2 |
+| 5.3.2-3 | 24 | M | The constrained adversary value for m=1 equals M(1,n) | not yet stated | X3, Exercise 5.3.2-3 |
+| 5.3.2-4 | 42 | M | Whether the adversary value reaches the information bound | not yet stated | X3, Exercise 5.3.2-4 |
+| 5.3.2-5 | 30 | M | The adversary value is nondecreasing in n | not yet stated | X3, Exercise 5.3.2-5 |
+| 5.3.2-6 | 26 | M | Fewer cases in the computer check of the Hwang-Lin theorem on M(m,m+d) | not yet stated | X3, Exercise 5.3.2-6 |
+| 5.3.2-7 | 21 |  | Proof of the formula for M(1,n) | not yet stated | X3, Exercise 5.3.2-7 |
+| 5.3.2-8 | 24 | ▶ | An algorithm that merges two keys with eight in six comparisons | not yet stated | X3, Exercise 5.3.2-8 |
+| 5.3.2-9 | 27 |  | Merging three keys with six in seven steps | not yet stated | X3, Exercise 5.3.2-9 |
+| 5.3.2-10 | 33 |  | Merging five keys with nine in twelve steps | not yet stated | X3, Exercise 5.3.2-10 |
+| 5.3.2-11 | 40 | M | Hwang and Lin: the exact values of M(2,n) from the sequence g_t | not yet stated | X3, Exercise 5.3.2-11 |
+| 5.3.2-12 | 21 | M | The recurrence for sorting two keys with chains and bounds, R_n(i,j) | not yet stated | X3, Exercise 5.3.2-12 |
 | 5.3.2-13 | 42 | M | Graham's closed form for the recurrence R_n(i,j) | not yet stated | not yet in X3 |
 | 5.3.2-14 | 41 |  | Hwang: the exact values of M(3,n) from the sequence h_t | not yet stated | not yet in X3 |
 | 5.3.2-15 | 12 |  | Computing floor(lg(n/m)) without division or a logarithm | not yet stated | not yet in X3 |
@@ -297,7 +303,7 @@ The table lists the 25 exercises of Section 5.3.2. The ratings and markers come 
 | 5.3.2-21 | 47 | M | Prove or disprove the two conjectured inequalities for M(m+1,n) and M(m+1,n+1) | not yet stated | not yet in X3 |
 | 5.3.2-22 | 43 | M | The least average number of comparisons that merge m keys with n | not yet stated | not yet in X3 |
 | 5.3.2-23 | 31 | M | Equality of two sets by equality tests needs n(n+1)/2 tests | not yet stated | not yet in X3 |
-| 5.3.2-24 | 22 |  | The worst case of the merge that uses a halved sample of the longer file | not yet stated | not yet in X3 |
+| 5.3.2-24 | 22 |  | The worst case of the merge that first merges with every $2^t$-th key of the longer file | not yet stated | not yet in X3 |
 | 5.3.2-25 | 25 | ▶ | Searching a matrix with sorted rows and columns and M(m,n) | not yet stated | not yet in X3 |
 
 ### Lean
