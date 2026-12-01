@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.8 - 2026-12-01
+
 ### Added
 - X1: map nodes and recommended marks set in the front matter of the solutions of Volume 1.
 - P4: the outline, the file volume.yaml and the records of the two further spine books.
