@@ -4,6 +4,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Changed
+- X1: audit of Sections 2.1 and 2.2.1: ▶ marks, own algorithms and MIX code for 2.1-4, 5 and 8, exact checks in place of claimed runs, and corrected figures.
+
 ## v0.0.8 - 2026-12-01
 
 ### Added
