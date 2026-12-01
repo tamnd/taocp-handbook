@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The potency of a generator
 
@@ -35,7 +35,7 @@ Node: 3.2.1.3-(1) · Lean: not yet stated
 
 *Explanation.* Here $b=z^k$. Every prime of $m=z^e$ divides $z$, hence $b$, so condition (ii) of Theorem 3.2.1.2A holds. If $4\mid m$ then $z$ is even and $k\ge2$, so $4\mid z^2\mid b$ and condition (iii) holds. With $c=1$, condition (i) holds. So the sequence has the full period $m$ for every $X_0$.
 
-*Example.* Take $z=2$, $e=6$, $k=5$: $m=64$, $a=33$, $c=1$. The sequence from $0$ begins $0,1,34,35,4,5,38,39,8,9,\ldots$ and has period $64$ (checked by a program).
+*Example.* Take $z=2$, $e=6$, $k=5$: $m=64$, $a=33$, $c=1$. The sequence from $0$ begins $0,1,34,35,4,5,38,39,8,9,\ldots$ and has period $64$, as the explanation above shows for every $X_0$.
 
 **Equation (the shift-and-add step, TAOCP eq. 3.2.1.3-(2)).** The step is $X_{n+1}=(X_n\cdot z^k+X_n+1) \bmod z^e$, and no multiplication is needed.
 
@@ -51,12 +51,12 @@ Node: 3.2.1.3-(3) · Lean: not yet stated
 
 *The idea.* Shift $X$ two bytes left, add $1$ and add $X$. Overflow of an addition drops the high byte, which is the reduction mod $w$.
 
-*The steps.* All memory is zero except `X`.
+*The steps.* All memory is zero except `X`, which holds a nonnegative value. The overflow toggle is off at the start.
 
 ```text
       LDA   X          rA <- X
       SLA   2          rA <- X * B^2 mod w   (the two top bytes are lost)
-      INCA  1          rA <- rA + 1          (overflow gives 0 if rA was w-1)
+      INCA  1          rA <- rA + 1          (no overflow: rA is a multiple of B^2)
       ADD   X          rA <- rA + X mod w
 ```
 
@@ -71,7 +71,7 @@ Node: 3.2.1.3-(3) · Lean: not yet stated
 
 The sum $61301+48613=109914$ does not fit in five digits, so the low five digits $09914=9914$ stay and the toggle goes on.
 
-*Correctness.* The shift gives $X B^2 \bmod w$. The increment and the add each add a number less than $w$ to a number less than $w$ and keep the low five bytes, which is the sum mod $w$. The final value is $(XB^2+1+X) \bmod w=(aX+1) \bmod w$ with $a=B^2+1$. The multiplier satisfies the conditions of Theorem 3.2.1.2A, as for any $B$: $c=1$, every prime of $B^5$ divides $B$ and so $B^2$, and $4\mid B^2$ when $B$ is even.
+*Correctness.* The shift gives $X B^2 \bmod w$. That value is a multiple of $B^2$, so it is at most $w-B^2$ and the increment cannot overflow. The add puts a number less than $w$ on a number less than $w$ and keeps the low five bytes, which is the sum mod $w$. The final value is $(XB^2+1+X) \bmod w=(aX+1) \bmod w$ with $a=B^2+1$. Exercise 3.2.1.3-1 asks why the period is full for every byte size $B$.
 
 *Cost.* The times are $2$, $2$, $1$ and $2$, so the step takes $7u$. The step with a multiplication takes $16u$ (Section 3.2.1.1).
 
@@ -99,21 +99,21 @@ Node: 3.2.1.3-thm-planes · Lean: not yet stated
 
 *Explanation.* The points of a three-dimensional generator are far from filling the cube. Four planes contain all of them. Here $X_0=0$ is not assumed.
 
-*Example.* For $m=64$, $a=33$, $c=1$ we have $d=32$. The values of $X_n-2X_{n+1}+X_{n+2}$ for $n=0,\ldots,61$ are $32$ or $-32$ only (checked by a program), so two of the four planes occur here. For the start $0,1,34$: $0-2+34=32$.
+*Example.* For $m=64$, $a=33$, $c=1$ the value is $d=cb \bmod m=32$. The sequence begins $0,1,34,35,4$. The triple $(0,1,34)$ gives $0-2+34=32=d$. The triple $(1,34,35)$ gives $1-68+35=-32=d-m$. The triple $(34,35,4)$ gives $34-70+4=-32=d-m$.
 
-*Proof.* The sequence of the theorem with a general start is a shift of one with $X_0=0$ by the full period, so assume $X_0=0$. By Theorem 3.2.1.3-(5), $X_n\equiv cn+cb\binom n2$. The second difference of $n$ is $0$ and that of $\binom n2$ is $1$. So $X_n-2X_{n+1}+X_{n+2}\equiv cb \pmod m$. The integer $x-2y+z$ lies in $[-2(m-1),2(m-1)]$ and is congruent to $d$ mod $m$. The multiples of $m$ added to $d$ with $0\le d<m$ that fit are $-2m,-m,0,m$. So the value is one of $d-2m$, $d-m$, $d$, $d+m$. $\blacksquare$
+*Proof.* The sequence of the theorem with a general start is a shift of one with $X_0=0$ by the full period, so assume $X_0=0$. By Theorem C3.3.2.1.3.3, $X_n\equiv cn+cb\binom n2$. The second difference of $n$ is $0$ and that of $\binom n2$ is $1$. So $X_n-2X_{n+1}+X_{n+2}\equiv cb \pmod m$. The integer $x-2y+z$ lies in $[-2(m-1),2(m-1)]$ and is congruent to $d$ mod $m$. The multiples of $m$ added to $d$ with $0\le d<m$ that fit are $-2m,-m,0,m$. So the value is one of $d-2m$, $d-m$, $d$, $d+m$. $\blacksquare$
 
-**Theorem C3.3.2.1.3.5 (the potency from the factorization, TAOCP exercise 3.2.1.3-5).** Let $m=p_1^{e_1}\cdots p_r^{e_r}$ and let $a$ satisfy Theorem 3.2.1.2A. Let $f_i$ be the exponent of $p_i$ in $b=a-1$. Then the potency is $\max_i\lceil e_i/f_i\rceil$. For $m=2^e$ with $e\ge2$ the largest potency is $\lceil e/2\rceil$, reached when $a\bmod8=5$, and for $e\ge5$ only then.
+**Theorem C3.3.2.1.3.5 (the potency from the factorization, TAOCP exercise 3.2.1.3-5).** Let $m=p_1^{e_1}\cdots p_r^{e_r}$ and let $a$ satisfy Theorem 3.2.1.2A. Let $f_i$ be the exponent of $p_i$ in $b=a-1$. Then the potency is $\max_i\lceil e_i/f_i\rceil$.
 
 Node: 3.2.1.3-thm-formula · Lean: not yet stated
 
-*Explanation.* The potency measures how much of the prime powers of $m$ the number $b$ has. The more $b$ is divisible by each prime, the smaller the potency. In the binary case the multiplier is forced to be $1 \bmod4$ and the best choice has $v_2(b)=2$, that is $a\bmod8=5$.
+*Explanation.* The potency measures how much of each prime power of $m$ the number $b$ holds. The more often $b$ is divisible by a prime of $m$, the smaller the potency. The prime with the largest ratio $e_i/f_i$ decides.
 
-*Example.* For $m=2^{35}$ and $a=3141592621$ we have $b=3141592620=4\cdot785398155$, so $f=2$ and the potency is $\lceil35/2\rceil=18$. For $a=2^{23}+2^{13}+2^7+1$ we have $b=2^7(2^{16}+2^6+1)$, so $f=7$ and the potency is $\lceil35/7\rceil=5$.
+*Example.* Take $m=10^6=2^6\cdot5^6$. For $a=1001$, $b=1000=2^3\cdot5^3$, so $f_1=f_2=3$ and the potency is $\max(2,2)=2$. Indeed $b^2=10^6\equiv0$. For $a=141$, $b=140=2^2\cdot5\cdot7$, so $f_1=2$ and $f_2=1$, and the potency is $\max(\lceil6/2\rceil,\lceil6/1\rceil)=6$. The prime $5$ decides: $140^5$ holds only $5^5$, and $140^6$ holds $2^{12}\cdot5^6$.
 
-*Proof.* $b^s\equiv0 \pmod m$ if and only if $sf_i\ge e_i$ for each $i$, since $p_i^{sf_i}$ is the exact power of $p_i$ in $b^s$. The least such $s$ is $\max_i\lceil e_i/f_i\rceil$. For $m=2^e$ with $e\ge2$ condition (iii) gives $f\ge2$, so the potency $\lceil e/f\rceil$ is at most $\lceil e/2\rceil$, and it is $\lceil e/2\rceil$ for $f=2$. Also $f=2$ holds if and only if $b\equiv4 \pmod 8$, that is $a\equiv5 \pmod 8$. For $f\ge3$ the value $\lceil e/f\rceil$ may equal $\lceil e/2\rceil$ only when $e\le4$, so for "reached exactly when" we assume $e\ge5$. $\blacksquare$
+*Proof.* The exact power of $p_i$ in $b^s$ is $p_i^{sf_i}$. So $m\mid b^s$ if and only if $sf_i\ge e_i$ for each $i$, that is $s\ge\lceil e_i/f_i\rceil$ for each $i$. The least such $s$ is the largest of these bounds. $\blacksquare$
 
-**Example C3.3.2.1.3.6 (potency for $m=2^{35}$ and $a=2^k+1$, TAOCP Section 3.2.1.3).** Here $b=2^k$ and the potency is $\lceil35/k\rceil$ for $2\le k<35$. The values are: $k=2$: $18$; $3$: $12$; $4$: $9$; $5$: $7$; $6$: $6$; $7,8$: $5$; $9,10,11$: $4$; $12$ to $17$: $3$; $18$ to $34$: $2$. A potency of $5$ or more needs $k\le8$.
+**Example C3.3.2.1.3.6 (potency for $m=2^{35}$ and $a=2^k+1$, TAOCP Section 3.2.1.3).** Here $b=2^k$ and the potency is $\lceil35/k\rceil$ for $2\le k<35$. The values are: $k=2$: $18$; $3$: $12$; $4$: $9$; $5$: $7$; $6$: $6$; $7,8$: $5$; $9,10,11$: $4$; $12$ to $17$: $3$; $18$ to $34$: $2$. So $k\le8$ is the condition for a potency of $5$ or more.
 
 Node: 3.2.1.3-ex-2-35 · Lean: not yet stated
 
@@ -142,7 +142,7 @@ The table lists the 8 exercises of Section 3.2.1.3.
 | 3.2.1.3-7 | 20 | M | K1 | not yet stated | X2, Exercise 3.2.1.3-7 |
 | 3.2.1.3-8 | 26 | ▶ M | K7 | not yet stated | X2, Exercise 3.2.1.3-8 |
 
-For exercise 6 the useful fact is that the largest exponent of a prime in $m$ bounds the potency: a potency of $4$ or more needs a prime that divides $m$ at least four times. Among the numbers $2^e\pm1$ for $e=16,\ldots,36$ and $10^e\pm1$ for $e=6,\ldots,12$ (the rows of Table 3.2.1.1-table-1), only $2^{27}+1=3^4\cdot19\cdot87211$ and $10^9-1=3^4\cdot37\cdot333667$ have such a prime power. So for the other moduli $w\pm1$ of the table the potency is at most $3$, and the multiplicative method with $c=0$ is the choice there.
+Do exercises 3.2.1.3-1 to 3.2.1.3-4 first: they apply the definition to single multipliers. Exercise 3.2.1.3-6 combines Theorem C3.3.2.1.3.5 with the factor table of Section 3.2.1.1. Exercise 3.2.1.3-8 is a case study of a generator that failed a test of triples.
 
 ### Lean
 
