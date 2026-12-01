@@ -49,6 +49,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P6: Chapter 3, Rings, ideals and polynomial rings: rings and fields, polynomial rings with division and interpolation, ideals, quotient rings, finite fields F4 and F9 and unique factorization in F[x], with 40 exercises and solutions.
 - P4 Chapter 2: conditional probability and independence, the checks of a matrix product and of a polynomial identity by a random choice, urns and the hypergeometric law, with 32 exercises and their solutions.
 
+### Fixed
+- C2 audit of Section 2.3.3: the pseudocode of Algorithm A now moves its cursor with an exact test, four orders (not five), the directions of LEFT and RIGHT agree with the book, the redundant pair of the equivalence example, and the markers and kinds of the exercise table follow X1.
+
 ## v0.0.8 - 2026-12-01
 
 ### Added
