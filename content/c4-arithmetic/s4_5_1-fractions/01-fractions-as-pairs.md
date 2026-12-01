@@ -1,7 +1,7 @@
 ---
 title: Fractions as pairs in lowest terms
 follows: "4.5.1"
-nodes: [4.5.1-def-fraction, 4.5.1-thm-lowest-terms, 4.5.1-alg-mul, 4.5.1-alg-add, 4.5.1-ex-run, 4.5.1-(1)]
+nodes: [4.5.1-def-fraction, 4.5.1-thm-lowest-terms, 4.5.1-(1), 4.5.1-def-slash, 4.5.1-alg-mul, 4.5.1-alg-add, 4.5.1-alg-div, 4.5.1-ex-run]
 sources: [Knu97]
 reads_with: []
 requires: [P2, P6]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Fractions as pairs in lowest terms
 
@@ -25,7 +25,9 @@ Section 4.5 is a short text that argues for exact rational arithmetic, and Secti
 
 **Add over a common factor of the denominators.** For a sum, the only trouble is the common factor $d_1$ of the two denominators. If $d_1=1$ the plain formula is already in lowest terms. If $d_1>1$ the numerator $t$ of the sum over the denominator $d_1\cdot(u'/d_1)(v'/d_1)$ can share a factor with $d_1$ and with nothing else. So one more gcd, $\gcd(t,d_1)$, finishes the job. It can be done as $\gcd(t \bmod d_1,d_1)$, so $t$ need not even be a single-word number.
 
-**The cost of exactness.** The pair of an exact result can be twice as long as the pair of each operand, and the lengths add up over a long computation. The answer of a sum or a product needs up to $2n$ bits when the operands have $n$ bits. So an implementation checks for overflow, or it keeps the numbers in a form of unbounded length. Slash numbers are the other answer: they bound the length of the pair and round to a representable fraction, the way floating point does with the digits.
+**Compare by cross products.** Since both denominators are positive, $u/u'<v/v'$ holds if and only if $uv'<u'v$. The two products are twice as long as the operands. A shortcut that compares rounded quotients $u/u'$ and $v/v'$ in floating point can give a wrong answer when the two fractions are close, so an exact test needs the long products or a few more bits of the quotients (Exercises 4.5.1-1 and 4.5.1-9).
+
+**The cost of exactness.** The pair of an exact result can be twice as long as the pair of each operand, and the lengths add up over a long computation. The answer of a sum or a product needs about $2n$ bits when the operands have $n$ bits. A good test of a package of fraction routines is the inversion of a matrix whose inverse is known in closed form, such as a Cauchy matrix (Exercise 1.2.3-41). So an implementation checks for overflow, or it keeps the numbers in a form of unbounded length. Slash numbers are the other answer: they bound the length of the pair and round to a representable fraction, the way floating point does with the digits.
 
 ### Definitions, results and proofs
 
@@ -54,7 +56,7 @@ Node: 4.5.1-thm-lowest-terms · Lean: not yet stated
 
 *Proof.* Part (a). Write $a=u/d_1$, $b=v'/d_1$, $c=v/d_2$, $a'=u'/d_2$. These are integers, and $w=ac$, $w'=a'b$. Dividing two numbers by their gcd gives relatively prime numbers (the existence part above), so $a\perp b$ (from $d_1=\gcd(u,v')$) and $c\perp a'$ (from $d_2=\gcd(u',v)$). Since $a\mid u$ and $a'\mid u'$ and $u\perp u'$, also $a\perp a'$. Since $c\mid v$ and $b\mid v'$ and $v\perp v'$, also $c\perp b$. So each of $a,c$ is prime to each of $a',b$, and a number prime to two numbers is prime to their product: $ac\perp a'b$. The value is $\frac{ac}{a'b}=\frac{(u/d_1)(v/d_2)}{(u'/d_2)(v'/d_1)}=\frac{uv}{u'v'}$ since the factors $d_1d_2$ cancel. The denominator $w'=a'b$ is positive because $u'>0$ and $v'>0$.
 
-Part (b). Put $a'=u'/d_1$ and $b'=v'/d_1$. Then $a'\perp b'$, because $d_1$ is the gcd of $u'$ and $v'$. The numbers satisfy $uv'+u'v=d_1(ub'+va')=d_1t$ and $u'v'=d_1^2a'b'$. So the sum is $\dfrac{d_1t}{d_1^2a'b'}=\dfrac{t}{d_1a'b'}$, with $t=ub'+va'$. Now $t\equiv ub' \pmod{a'}$. The number $u$ is prime to $a'$ because $a'\mid u'$ and $u\perp u'$, and $b'\perp a'$. So $\gcd(t,a')=1$. In the same way $t\equiv va' \pmod{b'}$ and $\gcd(t,b')=1$. Hence $t\perp a'b'$. For a number $t$ prime to $m=a'b'$ we have $\gcd(t,d_1m)=\gcd(t,d_1)=d_2$. Dividing numerator and denominator of $t/(d_1a'b')$ by their gcd $d_2$ gives a pair in lowest terms: $w=t/d_2$ and $w'=d_1a'b'/d_2=a'\,(d_1b')/d_2=(u'/d_1)(v'/d_2)$. The denominator is positive. If $d_1=1$, then $d_2=\gcd(t,1)=1$ and the formulas give $t=uv'+vu'$ and $w'=u'v'$. For the quotient, $\operatorname{sgn}(v)v'/|v|$ is a fraction in lowest terms with positive denominator, and the product formula applies. $\blacksquare$
+Part (b). Put $a'=u'/d_1$ and $b'=v'/d_1$. Then $a'\perp b'$, because $d_1$ is the gcd of $u'$ and $v'$. The numbers satisfy $uv'+u'v=d_1(ub'+va')=d_1t$ and $u'v'=d_1^2a'b'$. So the sum is $\dfrac{d_1t}{d_1^2a'b'}=\dfrac{t}{d_1a'b'}$, with $t=ub'+va'$. Now $t\equiv ub' \pmod{a'}$. The number $u$ is prime to $a'$ because $a'\mid u'$ and $u\perp u'$, and $b'\perp a'$. So $\gcd(t,a')=1$. In the same way $t\equiv va' \pmod{b'}$ and $\gcd(t,b')=1$. Hence $t\perp a'b'$. Since $t$ is prime to $m=a'b'$, $\gcd(t,d_1m)=\gcd(t,d_1)=d_2$. Dividing numerator and denominator of $t/(d_1a'b')$ by their gcd $d_2$ gives a pair in lowest terms: $w=t/d_2$ and $w'=d_1a'b'/d_2=a'\,(d_1b')/d_2=(u'/d_1)(v'/d_2)$. The denominator is positive. If $d_1=1$, then $d_2=\gcd(t,1)=1$ and the formulas give $t=uv'+vu'$ and $w'=u'v'$. For the quotient, $\operatorname{sgn}(v)v'/|v|$ is a fraction in lowest terms with positive denominator, and the product formula applies. $\blacksquare$
 
 **Equation (mediant rounding, TAOCP eq. 4.5.1-(1)).** Let $(u/u')$ and $(v/v')$ be adjacent representable numbers, with $u/u'<v/v'$ and no representable number between them. For $u/u'\le x\le v/v'$ the rounded value is $\operatorname{round}(x)=(u/u')$ if $x<\frac{u+v}{u'+v'}$, and $\operatorname{round}(x)=(v/v')$ if $x>\frac{u+v}{u'+v'}$. If $x$ is exactly the mediant $\frac{u+v}{u'+v'}$, the result is the neighbour with the smaller denominator, or with the smaller numerator if the two denominators are equal.
 
@@ -64,7 +66,7 @@ Node: 4.5.1-(1) · Lean: not yet stated
 
 *Example.* Take the system $S_6$ of all fractions $(u/u')$ with $|u|\le6$, $1\le u'\le6$ and $u\perp u'$ (the system is defined in the next block, and it is only a model). The representable numbers in $[0,1]$ are $0,\frac16,\frac15,\frac14,\frac13,\frac25,\frac12,\frac35,\frac23,\frac34,\frac45,\frac56,1$. For $x=\frac3{25}=0.12$ the neighbours are $0/1$ and $1/6$ with mediant $\frac17=0.1429$. So $\operatorname{round}(x)=0$, although $\frac16$ is nearer. For $x=\frac29$ the neighbours are $\frac15$ and $\frac14$ and the mediant is $\frac{1+1}{5+4}=\frac29$ exactly. The denominator $4$ is smaller than $5$, so $\operatorname{round}(x)=\frac14$, although $\frac15$ is nearer ($0.0222$ against $0.0278$). For $x=\frac5{13}=0.3846$ the neighbours are $\frac13$ and $\frac25$, with mediant $\frac{1+2}{3+5}=\frac38=0.375$. Since $x>0.375$, $\operatorname{round}(x)=\frac25$.
 
-*Proof.* The mediant is $\frac{u+v}{u'+v'}=\frac{u'}{u'+v'}\cdot\frac u{u'}+\frac{v'}{u'+v'}\cdot\frac v{v'}$, a convex combination with positive weights. So it lies strictly between the two numbers when they differ, and the rule is a complete case split: every $x$ in the closed interval is below, above or at the mediant. The rule is a definition of a function on the interval, so nothing more needs to be shown. The three numerical cases of the example use the weights above. $\blacksquare$
+*Proof.* The mediant is $\frac{u+v}{u'+v'}=\frac{u'}{u'+v'}\cdot\frac u{u'}+\frac{v'}{u'+v'}\cdot\frac v{v'}$, a convex combination with positive weights. So it lies strictly between the two numbers when they differ, and the rule is a complete case split: every $x$ in the closed interval is below, above or at the mediant. The rule defines a function on the interval, so the only fact to prove is this position of the mediant. For adjacent fractions with $vu'-uv'=1$ the two parts of the gap have the lengths $1/(u'(u'+v'))$ and $1/(v'(u'+v'))$, so the neighbour with the smaller denominator gets the larger part. $\blacksquare$
 
 **Definition C4.4.5.1.3 (fixed slash and floating slash numbers, TAOCP Section 4.5.1; added by C4 as a block).** In a fixed slash system with parameter $p$, the representable numbers are the fractions $(u/u')$ whose numerator and denominator each fit in $p$ bits, with the extra value $(1/0)$ for infinity. In a floating slash system with parameter $q$, the numerator and denominator together have at most $q$ bits, and another field tells how the bits are shared. The operations are $x\oplus y=\operatorname{round}(x+y)$, $x\ominus y=\operatorname{round}(x-y)$, and so on, where $\operatorname{round}(x)=x$ if $x$ is representable.
 
@@ -92,11 +94,11 @@ w' <- (u' / d2) * (v' / d1)
 return (w / w')
 ```
 
-*A worked run.* $(-14/45)\cdot(33/56)$. The gcd of $14$ and $56$: Euclid takes the pairs $(14,56)\to(56,14)\to(14,0)$, two divisions, so $d_1=14$. The gcd of $45$ and $33$: $(45,33)\to(33,12)\to(12,9)\to(9,3)\to(3,0)$, four divisions, so $d_2=3$. Then $w=(-14/14)(33/3)=-11$ and $w'=(45/3)(56/14)=15\cdot4=60$. The result is $(-11/60)$, equal to $-462/2520$. The plain method takes $\gcd(462,2520)=42$ with four divisions on numbers of four digits.
+*A worked run.* $(-14/45)\cdot(33/56)$. The gcd of $14$ and $56$: Euclid takes the pairs $(14,56)\to(56,14)\to(14,0)$, two divisions, so $d_1=14$. The gcd of $45$ and $33$: $(45,33)\to(33,12)\to(12,9)\to(9,3)\to(3,0)$, four divisions, so $d_2=3$. Then $w=(-14/14)(33/3)=-11$ and $w'=(45/3)(56/14)=15\cdot4=60$. The result is $(-11/60)$, equal to $-462/2520$. The plain method takes $\gcd(462,2520)=42$ with four divisions on numbers of up to four digits.
 
 *Correctness.* Invariant: after the two gcd steps, $d_1\mid u$, $d_1\mid v'$, $d_2\mid u'$, $d_2\mid v$, and $\frac{(u/d_1)(v/d_2)}{(u'/d_2)(v'/d_1)}=\frac{uv}{u'v'}$. This holds because all four divisions are exact and $d_1d_2$ appears once above and once below. The result is in lowest terms by part (a) of the theorem. The algorithm has no loop, and the gcd calls stop (Section 4.5.2).
 
-*Cost.* Two gcd computations and four exact divisions and two multiplications. The gcd of $(u,v')$ takes about $\ln\min(|u|,v')$ division steps, up to a constant (Section 4.5.3), so the two gcds together take about as many steps as one gcd of the products. Each step works on single-length numbers when the four inputs are single length. Only $w$ and $w'$ can be long, and then only if the true product needs it.
+*Cost.* Two gcd computations, four exact divisions and two multiplications. The number of division steps of a gcd is about proportional to the logarithm of its smaller input (Section 4.5.3), and $\ln|u|+\ln v'$ and $\ln u'+\ln|v|$ add up to the logarithms of the two products, so the two gcds together take about as many steps as one gcd of the products. Each step works on single-length numbers when the four inputs are single length. Only $w$ and $w'$ can be long, and then only if the true product needs it.
 
 **Algorithm C4.4.5.1.5 (sum of two fractions, TAOCP Section 4.5.1).** Input: fractions $(u/u')$ and $(v/v')$. Output: the fraction $(w/w')$ equal to $u/u'+v/v'$. The difference is the same with $v$ negated.
 
@@ -129,7 +131,7 @@ return (w / w')
 
 *Correctness.* Invariant after the computation of $t$: the sum equals $\dfrac{t}{d_1\,(u'/d_1)(v'/d_1)}$, which the proof of part (b) of the theorem derives. The identity $\gcd(t,d_1)=\gcd(t\bmod d_1,d_1)$ is Eq. (13) of Section 4.5.2 with $q=\lfloor t/d_1\rfloor$. By part (b) the result is in lowest terms, and the program ends because it has no loop.
 
-*Cost.* One gcd of the two denominators, and one gcd of two numbers below $d_1$. Both are cheaper than one gcd on the numbers $uv'+u'v$ and $u'v'$ of the plain method. On the run, the plain method needs $\gcd(3744,4860)$, seven divisions on four digit numbers. The recommended method needs $4+4=8$ divisions, all on numbers below $100$. So the count of divisions is not smaller here, but the numbers are, and a division costs more when its operands are longer. If the denominators are random, $d_1=1$ with probability $6/\pi^2\approx0.608$ (Theorem 4.5.2D), and the algorithm then does one gcd and no second one. The size of $t$ is the subject of Exercise 4.5.1-7.
+*Cost.* One gcd of the two denominators, and one gcd of two numbers below $d_1$. Both work on smaller numbers than the one gcd of $uv'+u'v$ and $u'v'$ in the plain method. On the run, the plain method needs $\gcd(3744,4860)$, seven divisions on four digit numbers. The recommended method needs $4+4=8$ divisions, all on numbers below $100$. So the count of divisions is not smaller here, but the numbers are, and a division costs more when its operands are longer. If the denominators are random, $d_1=1$ with probability $6/\pi^2\approx0.608$ (Theorem 4.5.2D), and the algorithm then does one gcd and no second one. The size of $t$ is the subject of Exercise 4.5.1-7.
 
 **Algorithm C4.4.5.1.6 (quotient of two fractions, added by C4).** Input: fractions $(u/u')$ and $(v/v')$ with $v\ne0$. Output: the fraction equal to $u/u'$ divided by $v/v'$.
 
@@ -164,33 +166,33 @@ Each row agrees with the rational value: $\frac56-\frac9{14}=\frac{35-27}{42}=\f
 
 ### The exercises
 
-The table lists the 16 exercises of Section 4.5.1. The ratings come from the map. The kinds are the classification of the writer. The Solution column says where a solution in X2 is expected. The volume X2 has no solution for Section 4.5.1 yet.
+The table lists the 16 exercises of Section 4.5.1. The ratings come from the map. The kinds are those of the solutions in X2, and the Solution column links to them.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 4.5.1-1 | 15 |  | K5 | not yet stated | not yet written |
-| 4.5.1-2 | 15 | M | K1 | not yet stated | not yet written |
-| 4.5.1-3 | 20 | M | K1 | not yet stated | not yet written |
-| 4.5.1-4 | 11 |  | K5 | not yet stated | not yet written |
-| 4.5.1-5 | 10 |  | K3 | not yet stated | not yet written |
-| 4.5.1-6 | 23 | ▶ M | K1 | not yet stated | not yet written |
-| 4.5.1-7 | 22 | M | K3 | not yet stated | not yet written |
-| 4.5.1-8 | 22 | ▶ | informal | not yet stated | not yet written |
-| 4.5.1-9 | 23 | M | K1 | not yet stated | not yet written |
-| 4.5.1-10 | 41 |  | K5 | not yet stated | not yet written |
-| 4.5.1-11 | 23 | M | K5 | not yet stated | not yet written |
-| 4.5.1-12 | 16 | M | K3 | not yet stated | not yet written |
-| 4.5.1-13 | 20 |  | informal | not yet stated | not yet written |
-| 4.5.1-14 | 23 | M | K5 | not yet stated | not yet written |
-| 4.5.1-15 | 42 |  | informal | not yet stated | not yet written |
-| 4.5.1-16 | 40 |  | informal | not yet stated | not yet written |
+| 4.5.1-1 | 15 |  | K1 | not yet stated | X2, Exercise 4.5.1-1 |
+| 4.5.1-2 | 15 | M | K1 | not yet stated | X2, Exercise 4.5.1-2 |
+| 4.5.1-3 | 20 | M | K1 | not yet stated | X2, Exercise 4.5.1-3 |
+| 4.5.1-4 | 11 |  | K1 | not yet stated | X2, Exercise 4.5.1-4 |
+| 4.5.1-5 | 10 |  | K1 | not yet stated | X2, Exercise 4.5.1-5 |
+| 4.5.1-6 | 23 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.1-6 |
+| 4.5.1-7 | 22 | M | K1 | not yet stated | X2, Exercise 4.5.1-7 |
+| 4.5.1-8 | 22 | ▶ | K1 | not yet stated | X2, Exercise 4.5.1-8 |
+| 4.5.1-9 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.1-9 |
+| 4.5.1-10 | 41 |  | K9 | not yet stated | X2, Exercise 4.5.1-10 |
+| 4.5.1-11 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.1-11 |
+| 4.5.1-12 | 16 | M | K1 | not yet stated | X2, Exercise 4.5.1-12 |
+| 4.5.1-13 | 20 |  | K1 | not yet stated | X2, Exercise 4.5.1-13 |
+| 4.5.1-14 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.1-14 |
+| 4.5.1-15 | 42 |  | K9 | not yet stated | X2, Exercise 4.5.1-15 |
+| 4.5.1-16 | 40 |  | K9 | not yet stated | X2, Exercise 4.5.1-16 |
 
 Exercises 4.5.1-1 to 4.5.1-7 treat the formulas of the theorem: the comparison of two fractions (1), the facts that the proofs use (2 and 3), the division method (4 and 5), the proof of part (b) (6) and the size of $t$ (7). Exercises 4.5.1-8, 4.5.1-12 and 4.5.1-13 are about the representations of infinity and of floating slash numbers in a word. Exercise 4.5.1-9 shows that the first $2n$ bits of the binary expansions of two fractions with denominators below $2^n$ decide whether the fractions are equal. Exercise 4.5.1-11 extends the method to a field of the form $(u+u'\sqrt5)/u''$, and Exercise 4.5.1-14 counts the representable numbers of a slash system. Exercises 4.5.1-10, 4.5.1-15 and 4.5.1-16 are projects.
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 2 file for this section. Mathlib has the representation of the definition. The structure `Rat` has the fields `num`, `den`, `den_nz` and `reduced`, where `reduced` says `Nat.Coprime num.natAbs den`: this is the definition of a fraction in lowest terms. The lemmas `Rat.add_num_den`, `Rat.mul_num_den'`, `Rat.num_div_eq_of_coprime` and `Rat.den_div_eq_of_coprime` are in `Mathlib/Data/Rat/Lemmas.lean`: they relate the pair of a sum or a product to the plain formulas, and the last two say that $(a/b)$ with $b>0$ and $a\perp b$ has numerator $a$ and denominator $b$. The two-gcd formulas of the theorem are not stated in Lean in Mathlib or in the project.
+The project tamnd/taocp-lean has no Volume 2 file for this section. Lean core has the representation of the definition: the structure `Rat` in `Init/Data/Rat/Basic.lean` has the fields `num`, `den`, `den_nz` and `reduced`, where `reduced` says `Nat.Coprime num.natAbs den`: this is the definition of a fraction in lowest terms. The lemmas `Rat.add_num_den`, `Rat.mul_num_den'`, `Rat.num_div_eq_of_coprime` and `Rat.den_div_eq_of_coprime` are in `Mathlib/Data/Rat/Lemmas.lean`: they relate the pair of a sum or a product to the plain formulas, and the last two say that $(a/b)$ with $b>0$ and $a\perp b$ has numerator $a$ and denominator $b$. The two-gcd formulas of the theorem are not stated in Lean in Mathlib or in the project.
 
 ### Notes and history
 
-The book credits the first discussion of exact fractions in a computer to P. Henrici (1956), and the fixed slash and floating slash systems to David W. Matula (1972), with later work by Matula and Kornerup. The mediant rule of Eq. (1) is the rule that the book recommends after experience with the other rounding rules. The handbook proofs of the theorem differ from the book, which refers the reader to Exercises 3 and 6: the proofs here use the coprime pairs $a\perp b$, $c\perp a'$ and the congruence $t\equiv ub'\pmod{a'}$.
+The book credits the first discussion of exact fractions in a computer to P. Henrici (1956), and the fixed slash and floating slash systems to David W. Matula (1972), with later work by Matula and Kornerup. The mediant rule of Eq. (1) is the rule that the book recommends after experience with the other rounding rules, and Exercise 4.5.3-43 shows that it can be computed fast. The handbook proofs of the theorem differ from the book, which refers the reader to Exercises 3 and 6: the proofs here use the coprime pairs $a\perp b$, $c\perp a'$ and the congruence $t\equiv ub'\pmod{a'}$.
