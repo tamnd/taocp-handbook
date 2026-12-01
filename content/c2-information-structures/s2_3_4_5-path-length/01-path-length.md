@@ -47,9 +47,8 @@ Node: 2.3.4.5-(2) · Lean: not yet stated
 
 *Proof.* The edges: each of the $n$ internal nodes has two children, so there are $2n$ edges. The extended tree is connected and has no cycle, so it has $n + s - 1$ edges. Hence $s = n + 1$. For the second part use induction on $n$. For $n = 0$ both sides are $0$. For $n \ge 1$ some internal node $V$ has two external children (a deepest internal node has this property). Let $k$ be its depth. Make $V$ external and drop its children. The new tree has $n - 1$ internal nodes, $I' = I - k$ and $E' = E - 2(k + 1) + k = E - k - 2$. By the induction hypothesis $E' = I' + 2(n - 1)$, which gives $E - k - 2 = I - k + 2n - 2$, that is $E = I + 2n$. $\square$
 
-**Theorem C2.2.3.4.5.3 (the least internal path length, TAOCP Section 2.3.4.5, eq. (4)).** A binary tree with $n$ nodes has $I \ge \sum_{k=1}^{n} \lfloor \lg k \rfloor$. With $q = \lfloor \lg (n + 1) \rfloor$ this sum is
+**Theorem C2.2.3.4.5.3 (the least internal path length, TAOCP Section 2.3.4.5, eq. (4)).** A binary tree with $n$ nodes has $I \ge \sum_{k=1}^{n} \lfloor \lg k \rfloor$. The bound is reached, and it is $n \lg n + O(n)$. With $q = \lfloor \lg (n + 1) \rfloor$ the sum is
 $$(n + 1) q - 2^{q+1} + 2.$$
-The bound is reached, and it is $n \lg n + O(n)$.
 
 Node: 2.3.4.5-(4) · Lean: not yet stated
 

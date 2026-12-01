@@ -29,11 +29,10 @@ Section 2.3.4.4 of TAOCP counts the trees of each kind. Let $a_n$ be the number 
 
 ### Definitions, results and proofs
 
-**Theorem C2.2.3.4.4.1 (the oriented trees, TAOCP eqs. 2.3.4.4(2) to (4)).** Let $a_n$ be the number of oriented trees with $n$ unlabeled vertices, where two trees are the same if one can be turned into the other by a bijection of the vertices that keeps the arcs. Then $a_1 = 1$, and for $n > 1$
+**Theorem C2.2.3.4.4.1 (the oriented trees, TAOCP eqs. 2.3.4.4(2) to (4)).** Let $a_n$ be the number of oriented trees with $n$ unlabeled vertices, where two trees are the same if one can be turned into the other by a bijection of the vertices that keeps the arcs. Then $a_1 = 1$, the series is $A(z) = \sum_{n \ge 1} a_n z^n = z / \prod_{k \ge 1} (1 - z^k)^{a_k}$, the first values are $1, 1, 2, 4, 9, 20, 48, 115, 286, 719, 1842$, and for $n > 1$
 $$
-a_n = \sum_{j_1 + 2 j_2 + \cdots = n - 1} \binom{a_1 + j_1 - 1}{j_1} \binom{a_2 + j_2 - 1}{j_2} \cdots
+a_n = \sum_{j_1 + 2 j_2 + \cdots = n - 1} \binom{a_1 + j_1 - 1}{j_1} \binom{a_2 + j_2 - 1}{j_2} \cdots.
 $$
-and $A(z) = \sum_{n \ge 1} a_n z^n = z / \prod_{k \ge 1} (1 - z^k)^{a_k}$. The first values are $1, 1, 2, 4, 9, 20, 48, 115, 286, 719, 1842$.
 
 Node: 2.3.4.4-res-rooted · Lean: not yet stated
 
@@ -73,11 +72,10 @@ Node: 2.3.4.4-lem-centroid · Lean: not yet stated
 
 Now take a vertex of minimum weight. By (b) it has no component with more than $n/2$ vertices, since then the neighbour would have a smaller weight. So it falls under (a) or (c), and the last sentence follows. $\square$
 
-**Theorem C2.2.3.4.4.3 (the free trees, TAOCP eqs. 2.3.4.4(8) and (9)).** Let $f_n$ be the number of free trees with $n$ unlabeled vertices. Then
+**Theorem C2.2.3.4.4.3 (the free trees, TAOCP eqs. 2.3.4.4(8) and (9)).** Let $f_n$ be the number of free trees with $n$ unlabeled vertices. Then $F(z) = A(z) - \tfrac{1}{2} A(z)^2 + \tfrac{1}{2} A(z^2)$, the first values are $1, 1, 1, 2, 3, 6, 11, 23, 47, 106, 235$, and
 $$
-f_n = a_n - \sum_{1 \le i < n/2} a_i a_{n-i} - [n \text{ even}] \left( a_{n/2}^2 - \binom{a_{n/2} + 1}{2} \right),
+f_n = a_n - \sum_{1 \le i < n/2} a_i a_{n-i} - [n \text{ even}] \left( a_{n/2}^2 - \binom{a_{n/2} + 1}{2} \right).
 $$
-and $F(z) = A(z) - \tfrac{1}{2} A(z)^2 + \tfrac{1}{2} A(z^2)$. The first values are $1, 1, 1, 2, 3, 6, 11, 23, 47, 106, 235$.
 
 Node: 2.3.4.4-res-free · Lean: not yet stated
 
