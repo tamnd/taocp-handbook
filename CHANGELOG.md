@@ -95,6 +95,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X3: solutions of the exercises 34 to 44 of Section 5.1.4.
 
 ### Fixed
+- X2: audit of the 25 solutions of Section 3.3.1 (full statements for exercises 1, 3, 5, 8, 14, 15, 17 and 22; checks that reused the book's data in 8, 10 and 11 replaced; wrong continuous reference values in the check of 21 corrected; seeds named for every simulation in 3, 8, 12, 17, 22, 23 and 25, with the numbers rerun; the reference of 22 for the limit law fixed; no first person).
 - X2: audit of the 37 solutions of Section 3.2.2 (full statements for exercises 3, 7, 8, 11, 15, 17, 30, 33, 34 and 37; checks that reused the book's examples in 1, 7, 17 and 29 replaced; step 3 of exercise 21 stated for any base; the start condition of exercise 9 made exact; a reworded statement in 25; a clearer state cycle in 3).
 - X3: audit fixes for the exercises 1 to 15 of Section 6.3.
 - X3: audit of Section 6.3, exercises 29 and 33 to 45 with the introduction (full solutions for 34, 38, 39, 41 and 43, a proof for 29 with one cited bound, the maximum of 37 proved, the statement of 33 written out, exhaustive checks in 36, 40, 42 and 45, the markers of 42 fixed).
