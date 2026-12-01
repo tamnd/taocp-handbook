@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- X1: solutions of the new exercises 1.2.3-47, 1.2.4-47 to 49, 1.2.10-23 and 2.3.4.4-31 to 33.
 - X1: map nodes and recommended marks set in the front matter of the solutions of Volume 1.
 - P4: the outline, the file volume.yaml and the records of the two further spine books.
 - P3: the outline and the folder of the volume, Generating functions and enumeration.
