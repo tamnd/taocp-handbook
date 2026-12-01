@@ -218,7 +218,7 @@ The table lists the exercises 1 to 15 of Section 5.4.2. The ratings and markers 
 |---|---|---|---|---|---|
 | 5.4.2-1 | 16 |  | the order in which the first runs are dealt to the tapes, given the order of a later group of runs in the horizontal distribution of Part 2 | not yet stated | not yet in X3 |
 | 5.4.2-2 | 21 | ▶ | true or false: all dummy runs are gone after two merge phases | not yet stated | not yet in X3 |
-| 5.4.2-3 | 22 | ▶ | the dummy counts do not increase from tape to tape after each update, and why this matters | not yet stated | not yet in X3 |
+| 5.4.2-3 | 22 | ▶ | the dummy counts do not increase from tape to tape at the start of each level of the horizontal distribution, and why this matters | not yet stated | not yet in X3 |
 | 5.4.2-4 | 20 | M | derive the generating functions of the merge numbers | not yet stated | not yet in X3 |
 | 5.4.2-5 | 26 | HM | the polynomial $z^p-z^{p-1}-\cdots-1$ has $p$ distinct roots and exactly one of modulus above 1 | not yet stated | not yet in X3 |
 | 5.4.2-6 | 24 | HM | the asymptotic formulas for the count and the ratio from a quotient of polynomials with a dominant root | not yet stated | not yet in X3 |
