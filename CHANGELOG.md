@@ -21,6 +21,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 1 to 19 of Section 1.4.4.
 - P4 Chapter 1 (Finite probability spaces and events): probability spaces, inclusion and exclusion, product spaces and the binomial law, random shuffles and selection sampling, with 32 exercises and their solutions.
 - C2: Section 2.5, first part, Dynamic storage allocation: the free list, Algorithm A for first fit, the best-fit rule with two sequences in which each rule wins, the tolerance, and Algorithm B for the liberation with a sorted list, run by hand on a pool of 32 words.
+- C2: Section 2.5, second part, Dynamic storage allocation: Algorithm C with boundary tags, Algorithms R and S of the buddy system, the fifty percent rule with its proof and a random simulation, and the table of the remaining exercises, each run by hand and checked by a program.
 - P6: Chapter 1, Groups, with its 36 exercises and their solutions: groups, cosets, the theorem of Lagrange, cyclic groups, orders and the period of a multiplicative sequence, with every table checked by program.
 - P3: Chapter 2, The operations and their meaning, with its 27 exercises and their solutions.
 - C2: Section 2.3.4.1, Free trees: the five conditions of Theorem A, the fundamental cycles and the law of Kirchhoff on a flow chart, checked by program.
