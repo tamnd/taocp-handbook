@@ -9,6 +9,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: recommended marks and exact checks in the solutions of Section 2.4.
 - X1: solutions of the exercises 1 to 19 of Section 1.3.3.
 - P2 Chapter 9 Harmonic numbers: definition and growth, harmonic sums, harmonic numbers of higher order, with 28 exercises and their solutions.
+- P1 Chapter 4 (Mathematical induction): the principle, stronger claims and recurrences, induction on other quantities, with 30 exercises and their solutions.
 - X1: solutions of the exercises 1 to 20 of Section 1.2.11.3.
 - P1 Chapter 3 (Methods of proof): direct proof, indirect proof, writing and common errors, with 30 exercises and their solutions.
 - X1: solutions of the exercises 1 to 15 of Section 2.4.
