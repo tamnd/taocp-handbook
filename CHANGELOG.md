@@ -13,6 +13,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 1 to 23 of Section 3.1.
 - P5 chapter 2, asymptotic series and expansions, with 24 solutions.
 - X2: solutions of the exercises 1 to 13 of Section 3.3.1.
+- X2: solutions of the exercises 14 to 25 of Section 3.3.1.
 - Chapter C2 Section 2.3.4.6, History
 - Chapter C2 Section 2.3.4.5, Path length
 - Chapter C2 Section 2.3.4.4, Enumeration of trees
