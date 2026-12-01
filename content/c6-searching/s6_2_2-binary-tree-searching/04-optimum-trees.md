@@ -1,7 +1,7 @@
 ---
 title: The optimum binary search tree
 follows: "6.2.2"
-nodes: ["6.2.2-def-weights", "6.2.2-lem-cost-recurrence", "Algorithm 6.2.2K", "6.2.2-thm-monotone-roots", "6.2.2-ex-optimum"]
+nodes: ["6.2.2-def-weights", "6.2.2-lem-cost-recurrence", "Algorithm 6.2.2K", "6.2.2-lem-quadrangle", "6.2.2-thm-monotone-roots", "6.2.2-ex-optimum"]
 sources: [Knu98]
 reads_with: []
 requires: [P4, P5]
@@ -53,7 +53,47 @@ Node: 6.2.2-lem-cost-recurrence · Lean: not yet stated
 
 *Proof.* Let $T$ be a tree on the keys $i+1,\ldots,j$ with the root $k$, the left subtree $A$ on the keys $i+1,\ldots,k-1$ and the right subtree $B$ on the keys $k+1,\ldots,j$. The gaps of $A$ are $i,\ldots,k-1$ and the gaps of $B$ are $k,\ldots,j$. The root takes one comparison, so it costs $p_k$. Each key and each gap of $A$ or $B$ lies one level deeper in $T$ than in the subtree, so it costs its weight more than in the subtree. Hence $C(T)=p_k+C(A)+w(i,k-1)+C(B)+w(k,j)$. The weights $p_k$, $w(i,k-1)$ and $w(k,j)$ cover the keys $i+1,\ldots,j$ and the gaps $i,\ldots,j$ once each, so their sum is $w(i,j)$. So $C(T)=w(i,j)+C(A)+C(B)$. The choices of $A$ and $B$ are independent, so for a fixed root $k$ the least cost is $w(i,j)+c(i,k-1)+c(k,j)$, reached when $A$ and $B$ are best trees of their ranges. The least over $k$ is $c(i,j)$. A root $k$ belongs to a best tree exactly when its value is the least. For $i=j$ the tree has only a gap on level $0$, so the cost is $0$. $\square$
 
-**Theorem C6.6.2.2.14 (the roots move right).** For $0\le i<j\le n$ let $r(i,j)$ be the smallest root of a best tree for the range $i..j$. Then
+**Lemma C6.6.2.2.14 (the quadrangle inequality).** For $0\le i\le i'\le j\le j'\le n$,
+$$c(i,j)+c(i',j')\le c(i,j')+c(i',j).$$
+
+Node: 6.2.2-lem-quadrangle · Lean: not yet stated
+
+*Explanation.* The inequality says that the cost of a range grows faster when a long range grows than when a short range inside it grows. The range $i'..j$ lies inside the range $i..j'$. The proof of the next theorem uses nothing else about $c$. The weights $w$ need two facts. First, $w$ obeys the same relation with equality: with $U(m)=q_0+\sum_{t=1}^m(p_t+q_t)$ one has $w(i,j)=U(j)-U(i)+q_i$, so for $i\le i'\le j\le j'$
+$$w(i,j)+w(i',j')=U(j)-U(i)+q_i+U(j')-U(i')+q_{i'}=w(i,j')+w(i',j).$$
+
+Call this fact W1.
+
+Second, $w(a,b)\le w(a',b')$ when $a'\le a$ and $b\le b'$, because $w(a',b')$ is a sum of all the weights of $w(a,b)$ and of more nonnegative weights (W2).
+
+*Example.* In the worked run below, take $(i,i',j,j')=(0,1,2,3)$. Then $c(0,2)+c(1,3)=15+18=33$ and $c(0,3)+c(1,2)=33+5=38$, so $33\le38$. Take $(1,2,4,5)$: $c(1,4)+c(2,5)=24+31=55$ and $c(1,5)+c(2,4)=42+14=56$.
+
+*Example.* The inequality can be an equality. For $(0,1,3,5)$: $c(0,3)+c(1,5)=33+42=75$ and $c(0,5)+c(1,3)=57+18=75$. For $i'=j$ the inequality reads $c(i,j)+c(j,j')\le c(i,j')$, and for $(0,2,2,4)$ it gives $15+14=29\le39$.
+
+*Proof.* Use induction on $j'-i$. Use the lemma on the cost: $c(a,b)=w(a,b)+\min_{a<k\le b}\bigl(c(a,k-1)+c(k,b)\bigr)$.
+
+If $i=i'$ or $j=j'$, both sides are the same sum, so the inequality holds. If $j'-i=0$ this is the case. So let $i<i'$ and $j<j'$, and assume the inequality for every quadruple whose outer length is less than $j'-i$.
+
+*Case $i'=j$.* Here $c(j,j)=0$, and the claim is $c(i,j)+c(j,j')\le c(i,j')$ with $i<j<j'$. Let $k$ be a best root of the range $i..j'$, so $i<k\le j'$ and $c(i,j')=w(i,j')+c(i,k-1)+c(k,j')$.
+
+If $k\le j$: the induction gives, for the quadruple $(k,j,j,j')$ of outer length $j'-k<j'-i$, that $c(k,j)+c(j,j')\le c(k,j')$. The root $k$ is allowed in the range $i..j$, so $c(i,j)\le w(i,j)+c(i,k-1)+c(k,j)$. Then
+$$c(i,j)+c(j,j')\le w(i,j)+c(i,k-1)+c(k,j)+c(j,j')\le w(i,j')+c(i,k-1)+c(k,j')=c(i,j'),$$
+where W2 gives $w(i,j)\le w(i,j')$.
+
+If $k>j$: the induction for $(i,j,j,k-1)$, of outer length $k-1-i<j'-i$, gives $c(i,j)+c(j,k-1)\le c(i,k-1)$. The root $k$ is allowed in the range $j..j'$, so $c(j,j')\le w(j,j')+c(j,k-1)+c(k,j')$. Then
+$$c(i,j)+c(j,j')\le w(j,j')+c(i,j)+c(j,k-1)+c(k,j')\le w(i,j')+c(i,k-1)+c(k,j')=c(i,j'),$$
+where W2 gives $w(j,j')\le w(i,j')$.
+
+*Case $i<i'<j<j'$.* Let $x$ be a best root of the range $i..j'$ and $y$ a best root of the range $i'..j$. So $c(i,j')=w(i,j')+c(i,x-1)+c(x,j')$ and $c(i',j)=w(i',j)+c(i',y-1)+c(y,j)$.
+
+If $x\le y$: the root $x$ is allowed in the range $i..j$, because $x\le y\le j$, and the root $y$ is allowed in the range $i'..j'$. So
+$$c(i,j)+c(i',j')\le w(i,j)+w(i',j')+c(i,x-1)+c(x,j)+c(i',y-1)+c(y,j').$$
+The induction for $(x,y,j,j')$, of outer length $j'-x<j'-i$, gives $c(x,j)+c(y,j')\le c(x,j')+c(y,j)$. With W1 the right side is at most $w(i,j')+w(i',j)+c(i,x-1)+c(x,j')+c(i',y-1)+c(y,j)=c(i,j')+c(i',j)$.
+
+If $x>y$: the root $y$ is allowed in the range $i..j$, because $i<i'<y\le j$, and the root $x$ is allowed in the range $i'..j'$, because $i'<y<x\le j'$. So
+$$c(i,j)+c(i',j')\le w(i,j)+w(i',j')+c(i,y-1)+c(y,j)+c(i',x-1)+c(x,j').$$
+The induction for $(i,i',y-1,x-1)$, which holds because $i\le i'\le y-1\le x-1$ and has outer length $x-1-i<j'-i$, gives $c(i,y-1)+c(i',x-1)\le c(i,x-1)+c(i',y-1)$. With W1 the right side is at most $w(i,j')+w(i',j)+c(i,x-1)+c(x,j')+c(i',y-1)+c(y,j)=c(i,j')+c(i',j)$. $\square$
+
+**Theorem C6.6.2.2.15 (the roots move right).** For $0\le i<j\le n$ let $r(i,j)$ be the smallest root of a best tree for the range $i..j$. Then
 $$r(i,j-1)\le r(i,j)\le r(i+1,j)\qquad(j-i\ge2).$$
 
 Node: 6.2.2-thm-monotone-roots · Lean: not yet stated
@@ -64,11 +104,21 @@ Node: 6.2.2-thm-monotone-roots · Lean: not yet stated
 
 *Example.* In the same run $r(2,5)=5$ lies between $r(2,4)=3$ and $r(3,5)=5$, and $r(0,3)=3$ lies between $r(0,2)=1$ and $r(1,3)=3$.
 
-*Proof.* The proof is not repeated here. It rests on the quadrangle inequality $c(i,j)-c(i,j-1)\ge c(i+1,j)-c(i+1,j-1)$ for the costs, which Exercise 6.2.2-30 asks to prove, and on the relation between sets of roots of Exercise 6.2.2-25. Exercise 6.2.2-27 asks for the proof of the theorem. The solutions are in X3. The program of the next part gives the correct least cost whenever the theorem holds, so a test of it is a test of the theorem: the handbook ran the quadratic program and the cubic program on $5000$ random instances with $n\le9$ and weights in $\{0,1,2\}$ (many ties), and both gave the same costs and the same smallest roots. This is a check and not a proof.
+*Proof.* Write $g(k)=c(i,k-1)+c(k,j)$ for the root test of the range $i..j$, so a root $k$ is best exactly when $g(k)$ is least.
+
+*The left inequality.* Let $i<m$, $x=r(i,m)$ and let $y<x$ with $y>i$. The root $y$ is not best for $i..m$, because $x$ is the smallest best root. So $c(i,y-1)+c(y,m)>c(i,x-1)+c(x,m)$. The quadrangle inequality for $(y,x,m,m+1)$ is allowed, since $y<x\le m$, and it gives $c(y,m)+c(x,m+1)\le c(y,m+1)+c(x,m)$. So
+$$\bigl(c(i,y-1)+c(y,m+1)\bigr)-\bigl(c(i,x-1)+c(x,m+1)\bigr)\ge\bigl(c(i,y-1)+c(y,m)\bigr)-\bigl(c(i,x-1)+c(x,m)\bigr)>0.$$
+So the root $y$ is worse than the root $x$ for the range $i..m+1$. No root less than $x$ is best for $i..m+1$, so $r(i,m+1)\ge x=r(i,m)$. Put $m=j-1$.
+
+*The right inequality.* Let $j-i\ge2$, $z=r(i+1,j)$ and suppose that $s=r(i,j)>z$. Then $z\ge i+2$ and $s\le j$. The root $z$ is not best for $i..j$, because $s$ is the smallest best root and $z<s$. So $c(i,z-1)+c(z,j)>c(i,s-1)+c(s,j)$. The quadrangle inequality for $(i,i+1,z-1,s-1)$ is allowed, since $i\le i+1\le z-1\le s-1$, and it gives $c(i,z-1)+c(i+1,s-1)\le c(i,s-1)+c(i+1,z-1)$. So
+$$\bigl(c(i+1,z-1)+c(z,j)\bigr)-\bigl(c(i+1,s-1)+c(s,j)\bigr)\ge\bigl(c(i,z-1)+c(z,j)\bigr)-\bigl(c(i,s-1)+c(s,j)\bigr)>0.$$
+So $z$ is worse than $s$ for the range $i+1..j$, which contradicts that $z$ is a best root there ($s$ is allowed there, since $z<s\le j$). So $r(i,j)\le z$. $\square$
+
+The proof works for the smallest best root. The same argument with the largest best root gives the same two inequalities.
 
 ### Algorithms and programs
 
-**Algorithm C6.6.2.2.15 (the optimum tree by dynamic programming).** Input: $n\ge1$ and the weights $p_1,\ldots,p_n$, $q_0,\ldots,q_n$. Output: the costs $c(i,j)$ and the smallest best roots $r(i,j)$ for all ranges, so the optimum tree for $0..n$.
+**Algorithm C6.6.2.2.16 (the optimum tree by dynamic programming).** Input: $n\ge1$ and the weights $p_1,\ldots,p_n$, $q_0,\ldots,q_n$. Output: the costs $c(i,j)$ and the smallest best roots $r(i,j)$ for all ranges, so the optimum tree for $0..n$.
 
 Node: Algorithm 6.2.2K · Lean: not yet stated
 
@@ -128,4 +178,4 @@ The weights, the cost and the dynamic program are not stated in Lean yet.
 
 ### Notes and history
 
-The bounds of the cost by the entropy of the weights, the lemmas for the tree of Garsia and Wachs and the tree of the 31 most common English words are not treated in this handbook yet. Exercises 6.2.2-34 to 6.2.2-45 concern them.
+The entropy bounds on the cost are in the next file, and the tree for external weights only is in the file after it. The notes of Section 6.2.2 of TAOCP give the history of the root bounds.
