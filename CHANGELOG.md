@@ -15,6 +15,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Changed
 
 - X1: audit of Section 1.2.11.1 (math, recommended marks, wording).
+- X1: audit of Section 1.2.9: recommended marks from the book, fixed indices, Checks with exact figures, the full evaluation of Exercise 1.2.9-24, and an intro sorted by rating.
 
 ## v0.0.7 - 2026-12-01
 
