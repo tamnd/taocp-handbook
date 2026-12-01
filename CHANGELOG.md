@@ -13,6 +13,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X2: solutions of the exercises 38 to 56 of Section 4.6.4.
 - C3: Section 3.3.4 (the spectral test: lattice of t-tuples, dual vectors, finite search, dual reduction, figure of merit, discrepancy bound; every value recomputed exactly)
 - C3: Section 3.3.3 (theoretical tests: descents over a period, generalized Dedekind sums, reciprocity, the serial correlation and the bounds from partial quotients; every value recomputed exactly)
 - C3: Section 3.4.1 (numerical distributions: inverse, rejection, polar, ratio, rectangle-wedge-tail, odd-even, exponential, gamma, alias, Poisson and beta; all checked by exact computation and simulation)
