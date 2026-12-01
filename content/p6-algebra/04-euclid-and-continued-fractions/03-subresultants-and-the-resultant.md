@@ -7,7 +7,7 @@ level: prereq
 kind: prereq
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The resultant and the gcd over the integers
 
@@ -89,7 +89,7 @@ This part is about integer polynomials. For a nonzero $f \in \mathbb{Z}[x]$ the 
 
 *Proof.* Suppose that a prime $p$ divides all coefficients of $fg$. Reduction of the coefficients modulo $p$ is a ring homomorphism $\mathbb{Z}[x] \to \mathbb{Z}/p[x]$. Under it $\bar f \bar g = 0$. The ring $\mathbb{Z}/p[x]$ is a domain, since $\mathbb{Z}/p$ is a field and the degree of a product is the sum of the degrees. So $\bar f = 0$ or $\bar g = 0$, which means that $p$ divides all coefficients of $f$ or of $g$. This contradicts the primitivity. For the second claim write $f = \mathrm{cont}(f) f_0$ and $g = \mathrm{cont}(g) g_0$ with $f_0, g_0$ primitive. Then $fg = \mathrm{cont}(f) \mathrm{cont}(g) f_0 g_0$ and $f_0 g_0$ is primitive. $\square$
 
-**Corollary P6.4.66 (division).** Let $f \in \mathbb{Z}[x]$ be primitive, let $g \in \mathbb{Z}[x]$, and suppose that $f$ divides $g$ in $\mathbb{Q}[x]$. Then $f$ divides $g$ in $\mathbb{Z}[x]$.
+**Corollary P6.4.66 (division).** Let $f \in \mathbb{Z}[x]$ be primitive, let $g \in \mathbb{Z}[x]$ be nonzero, and suppose that $f$ divides $g$ in $\mathbb{Q}[x]$. Then $f$ divides $g$ in $\mathbb{Z}[x]$.
 
 *Proof.* Let $g = f h$ with $h \in \mathbb{Q}[x]$. Clear the denominators of $h$ and the common factors of the coefficients: $h = (u/v) h_0$ with $h_0 \in \mathbb{Z}[x]$ primitive, and $u, v$ coprime integers with $v > 0$. Then $v g = u f h_0$. By the lemma of Gauss $f h_0$ is primitive, so the content of the right side is $|u|$ and the content of the left side is $v \, \mathrm{cont}(g)$. So $|u| = v \, \mathrm{cont}(g)$, which means that $v$ divides $u$. As $u, v$ are coprime, $v = 1$. So $h = u h_0 \in \mathbb{Z}[x]$. $\square$
 
@@ -129,7 +129,7 @@ primgcd(f, g):
 
 1. [M15] Compute $\mathrm{Res}(x^2 - x - 6, x^2 - 3x + 2)$ as a determinant of order $4$, and by the product formula from the roots.
 2. [M20] Show that $\mathrm{Res}(x - c, g) = g(c)$ for each $g$ of degree $n \ge 0$, and that $\mathrm{Res}(f, x - c) = (-1)^m f(c)$ for $f$ of degree $m$.
-3. [M22] Compute $\mathrm{Res}(3x^2 - x + 2, x^4 - x^2 + 5)$ by the algorithm of this section, and list the quotient, the remainder and the factor of each step.
+3. [M22] Compute $\mathrm{Res}(2x^2 + x + 3, x^4 - 2x + 1)$ by the algorithm of this section, and list the quotient, the remainder and the factor of each step.
 4. [M25] Let $f_1, f_2$ have the exact degrees $m_1, m_2$ and $g$ the exact degree $n$, over a field. Prove that $\mathrm{Res}(f_1 f_2, g) = \mathrm{Res}(f_1, g) \, \mathrm{Res}(f_2, g)$.
 5. [M25] Prove that $\mathrm{Res}(x^3 + px + q, 3x^2 + p) = 4p^3 + 27 q^2$ by the product formula, and find all $q$ for which $x^3 - 3x + q$ has a repeated root over $\mathbb{Q}$ or $\mathbb{C}$.
 6. [M20] Find the content and the primitive part of $f = 18x^3 - 30x^2 + 42x - 12$ and of $g = (4x + 6)(9x^2 - 6)$, and verify that $\mathrm{cont}(fg) = \mathrm{cont}(f) \mathrm{cont}(g)$.
