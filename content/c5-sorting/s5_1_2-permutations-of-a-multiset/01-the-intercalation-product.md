@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## The intercalation product
@@ -212,7 +212,7 @@ Node: 5.1.2-cor-strings · Lean: not yet stated
 
 *Example 1.* Take $A=3$, $B=2$, $C=3$ and $(k,l,m)=(1,1,1)$. The five factors are $\binom31=3$, $\binom21=2$, $\binom31=3$, $\binom31=3$ and $\binom21=2$, and the count is $3\cdot2\cdot3\cdot3\cdot2=108$.
 
-*Example 2.* For $A=3$, $B=2$, $C=3$ and $(k,l,m)=(3,0,0)$ the factors are $\binom33\binom20\binom33\binom{5}{2}\binom{0}{0}=10$. These words are the words that have the three pairs `ca` and no `cb` or `ba`: each $c$ is followed by $a$, so the word is a string of three blocks `ca` and the two letters $b$, in any order. There are $\binom52=10$ such words.
+*Example 2.* For $A=3$, $B=2$, $C=3$ and $(k,l,m)=(3,0,0)$ the factors are $\binom30\binom20\binom33\binom{5}{2}\binom{0}{0}=10$. These words are the words that have the three pairs `ca` and no `cb` or `ba`: each $c$ is followed by $a$, so the word is a string of three blocks `ca` and the two letters $b$, in any order. There are $\binom52=10$ such words.
 
 *Proof.* By Theorem C5.5.1.2.9 the number of words $\pi'$ with the three counts equals the number of arrangements $\pi$ whose two-line form has exactly $k$ columns $(c,a)$, $l$ columns $(c,b)$ and $m$ columns $(b,a)$. These are all the columns with the top letter larger than the bottom letter, since $a<b<c$. The top row has $A$ letters $a$, then $B$ letters $b$, then $C$ letters $c$. Choose the bottom row in three steps. The bottom row has $A$ letters $a$. Exactly $m$ of them stand under the letters $b$ of the top row and $k$ under the letters $c$, so $A-k-m$ stand under the letters $a$. The choices of the positions are $\binom{A}{A-k-m}$, $\binom Bm$ and $\binom Ck$ and they are independent. Now $k+m$ columns under the top letters $a$ and $B-m$ under the top letters $b$ are still free, in all $B+k$ columns. The bottom row has $B$ letters $b$, of which exactly $l$ stand under the letters $c$, so $B-l$ stand in the free columns under $a$ and $b$. This gives $\binom{B+k}{B-l}$ choices. The $C-k$ columns under the letters $c$ that do not hold an $a$ receive $l$ letters $b$ in $\binom{C-k}{l}$ ways. Every column still free gets the letter $c$. The bottom row then has $A$ letters $a$, $B$ letters $b$ and $C$ letters $c$, as required, and each choice gives a different arrangement. Hence the count is the product. $\blacksquare$
 
@@ -236,7 +236,7 @@ Node: 5.1.2-def-prime · Lean: not yet stated
 
 *Example 2.* The arrangement `baa` is not prime. Its canonical factorization is $(b\,a)\star(a)$, with two nonnull factors. The arrangement `aa` $=(a)\star(a)$ is not prime either.
 
-**Lemma C5.5.1.2.12 (the primes, TAOCP Section 5.1.2).** An arrangement is prime if and only if it is a cycle $(z_1\ldots z_m)$ with $m\ge1$ and different letters $z_1,\ldots,z_m$.
+**Lemma C5.5.1.2.12 (the primes, TAOCP Section 5.1.2).** An arrangement is prime exactly when it is a cycle $(z_1\ldots z_m)$ with $m\ge1$ and different letters $z_1,\ldots,z_m$.
 
 Node: 5.1.2-lem-prime · Lean: not yet stated
 
@@ -290,7 +290,7 @@ Table 4. The arrangements of $\{a,a,b,b,c,c\}$ by the number of factorizations i
 |---|---|---|---|---|---|---|---|---|
 | Arrangements | 28 | 24 | 12 | 6 | 7 | 6 | 6 | 1 |
 
-**Corollary C5.5.1.2.15 (arrangements with no equal column, two counts, TAOCP Section 5.1.2, eqs. (23) to (26)).** Let $N(A,B,C,m)$ be the number of arrangements of $\{A\cdot a,B\cdot b,C\cdot c\}$ whose two-line form has no column $(a,a)$, $(b,b)$ or $(c,c)$ and exactly $m$ columns $(a,b)$. Then $N(A,B,C,m)=\binom Am\binom{B}{C-A+m}\binom{C}{B-m}$ (1) and also $N(A,B,C,m)=\sum_{k}\frac{(C+m-k)!}{(m-k)!\,(C-A+m-k)!\,(C-B+m-k)!\,k!\,(A+B-C-2m+k)!}.$ (2) The sum runs over the integers $k$ for which all five factorial arguments are nonnegative.
+**Corollary C5.5.1.2.15 (arrangements with no equal column, two counts, TAOCP Section 5.1.2, eqs. (23) to (26)).** Write $N(A,B,C,m)$ for the number of arrangements of $\{A\cdot a,B\cdot b,C\cdot c\}$ whose two-line form has no column $(a,a)$, $(b,b)$ or $(c,c)$ and exactly $m$ columns $(a,b)$. Then $N(A,B,C,m)=\binom Am\binom{B}{C-A+m}\binom{C}{B-m}$ (1) and also $N(A,B,C,m)=\sum_{k}\frac{(C+m-k)!}{(m-k)!\,(C-A+m-k)!\,(C-B+m-k)!\,k!\,(A+B-C-2m+k)!}.$ (2) The sum runs over the integers $k$ for which all five factorial arguments are nonnegative.
 
 Node: 5.1.2-cor-columns · Lean: not yet stated
 
