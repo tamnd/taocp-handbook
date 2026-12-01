@@ -29,7 +29,7 @@ A search tree of 6.2 compares the argument with whole keys. A trie reads the arg
 
 ### Definitions, results and proofs
 
-**Definition C6.6.3.1.1 (trie).** Let $M\ge2$, let $S$ be a finite set of strings over $\{0,\ldots,M-1\}$ none of which is a prefix of another, and let all strings of $S$ agree in their first $l$ digits; the trie $T(S,l)$ is empty if $S=\emptyset$, is a leaf holding the key if $|S|=1$, and is, if $|S|\ge2$, an internal node of level $l$ with $M$ subtrees $T(S_0,l+1),\ldots,T(S_{M-1},l+1)$ where $S_d$ is the set of strings of $S$ whose digit $l+1$ is $d$; the trie of $S$ is $T(S,0)$.
+**Definition C6.6.3.1 (trie).** Let $M\ge2$, let $S$ be a finite set of strings over $\{0,\ldots,M-1\}$ none of which is a prefix of another, and let all strings of $S$ agree in their first $l$ digits; the trie $T(S,l)$ is empty if $S=\emptyset$, is a leaf holding the key if $|S|=1$, and is, if $|S|\ge2$, an internal node of level $l$ with $M$ subtrees $T(S_0,l+1),\ldots,T(S_{M-1},l+1)$ where $S_d$ is the set of strings of $S$ whose digit $l+1$ is $d$; the trie of $S$ is $T(S,0)$.
 
 Node: 6.3-def-trie · Lean: not yet stated
 
@@ -39,7 +39,7 @@ Node: 6.3-def-trie · Lean: not yet stated
 
 *Example.* Take $M=2$ and $S=\{000,001,011,110\}$. The root has the cell $0$ pointing to a node for the prefix $0$ and the cell $1$ holding $110$. The node for $0$ has the cell $0$ pointing to a node for $00$ and the cell $1$ holding $011$. The node for $00$ has the cells $0$ and $1$ holding $000$ and $001$. There are $3$ internal nodes.
 
-**Lemma C6.6.3.1.2 (nodes and inspections).** Let a trie hold $N\ge2$ keys; then its internal nodes correspond one to one to the prefixes shared by at least two keys, and a key whose longest prefix shared with another key has length $\sigma$ lies in a leaf at level $\sigma+1$, so a search for it reads $\sigma+1$ digits.
+**Lemma C6.6.3.2 (nodes and inspections).** Let a trie hold $N\ge2$ keys; then its internal nodes correspond one to one to the prefixes shared by at least two keys, and a key whose longest prefix shared with another key has length $\sigma$ lies in a leaf at level $\sigma+1$, so a search for it reads $\sigma+1$ digits.
 
 Node: 6.3-lem-trie-cost · Lean: not yet stated
 
@@ -53,7 +53,7 @@ Node: 6.3-lem-trie-cost · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Algorithm C6.6.3.1.3 (trie search).** Input: a trie with the root `root` over the digits $0,\ldots,M-1$, and a key $K=a_1\cdots a_n$. Output: "found" or "absent". A cell `node[x][d]` is empty, a pointer to a node, or a key.
+**Algorithm C6.6.3.3 (trie search).** Input: a trie with the root `root` over the digits $0,\ldots,M-1$, and a key $K=a_1\cdots a_n$. Output: "found" or "absent". A cell `node[x][d]` is empty, a pointer to a node, or a key.
 
 Node: 6.3-alg-trie-search · Lean: not yet stated
 
@@ -93,7 +93,7 @@ function trie_search(K, root):
 
 *Cost.* A search reads at most $n$ digits and at most one more than the longest prefix of $K$ shared with a key. It makes one key comparison at most. The number of reads does not depend on $N$ directly, and the fourth file shows that it is about $\log_MN$ for random keys.
 
-**Algorithm C6.6.3.1.4 (trie insertion).** Input: a trie and a key $K$ that is not in it. Output: the trie of $S\cup\{K\}$.
+**Algorithm C6.6.3.4 (trie insertion).** Input: a trie and a key $K$ that is not in it. Output: the trie of $S\cup\{K\}$.
 
 Node: 6.3-alg-trie-insert · Lean: not yet stated
 
@@ -126,7 +126,7 @@ function trie_insert(K, root):
 
 *Cost.* The insertion reads $\sigma+1$ digits, where $\sigma$ is the length of the longest prefix of $K$ shared with the file, and it makes at most $\sigma+1$ nodes, each of $M$ cells. A new node costs $M$ cell writes, which is the main cost for a large $M$.
 
-**Definition C6.6.3.1.5 (packed trie).** A packed trie of a trie is one array `cell[0..W-1]` of entries (owner, content) together with an offset $o_x\ge0$ for each internal node $x$, such that the cell $o_x+d$ holds the entry $(x,\text{content of the digit }d\text{ of }x)$ for each non-empty cell $d$ of $x$, and no two non-empty cells are given the same index.
+**Definition C6.6.3.5 (packed trie).** A packed trie of a trie is one array `cell[0..W-1]` of entries (owner, content) together with an offset $o_x\ge0$ for each internal node $x$, such that the cell $o_x+d$ holds the entry $(x,\text{content of the digit }d\text{ of }x)$ for each non-empty cell $d$ of $x$, and no two non-empty cells are given the same index.
 
 Node: 6.3-def-packed-trie · Lean: not yet stated
 

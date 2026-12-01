@@ -29,7 +29,7 @@ A trie spends a node of $M$ cells on a prefix, and most of the cells are empty. 
 
 ### Definitions, results and proofs
 
-**Definition C6.6.3.2.1 (digital search tree).** A digital search tree over the keys of a finite set $S$ of distinct bit strings is a binary tree with one key of $S$ in each node and every key of $S$ in some node, such that a node at depth $l$ with the key $x$ has in its left subtree only keys whose bit $l+1$ is $0$ and in its right subtree only keys whose bit $l+1$ is $1$.
+**Definition C6.6.3.6 (digital search tree).** A digital search tree over the keys of a finite set $S$ of distinct bit strings is a binary tree with one key of $S$ in each node and every key of $S$ in some node, such that a node at depth $l$ with the key $x$ has in its left subtree only keys whose bit $l+1$ is $0$ and in its right subtree only keys whose bit $l+1$ is $1$.
 
 Node: 6.3-def-dst · Lean: not yet stated
 
@@ -47,7 +47,7 @@ The depths of the keys, in the order of insertion, are $0,1,1,2,2,2$. The sum is
 
 *Example.* Insert the same keys in the order $01100101$, $00101001$, $10110100$, $00101110$, $10010011$, $10111001$. The root is $01100101$. The key $00101001$ is its left child and $10110100$ is its right child. The key $00101110$ goes left to $00101001$ and then, by the second bit $0$, to the left of it. The key $10010011$ goes right to $10110100$, then left by the bit $0$. The key $10111001$ goes right, then left to $10010011$, and there its third bit is $1$, so it is the right child of $10010011$. The depths are $0,1,1,2,2,3$ and their sum is $9$.
 
-**Lemma C6.6.3.2.2 (generating functions of the levels).** Let $a(z)=\sum z^{d(x)}$ over the nodes $x$ of a digital search tree, and let $b(z)=\sum z^{d(e)}$ over its empty links $e$, where $d$ is the depth; then $b(z)=1+(2z-1)a(z)$, and $a(\tfrac12)=\sum_e d(e)2^{-d(e)}=\tfrac12b'(\tfrac12)$.
+**Lemma C6.6.3.7 (generating functions of the levels).** Let $a(z)=\sum z^{d(x)}$ over the nodes $x$ of a digital search tree, and let $b(z)=\sum z^{d(e)}$ over its empty links $e$, where $d$ is the depth; then $b(z)=1+(2z-1)a(z)$, and $a(\tfrac12)=\sum_e d(e)2^{-d(e)}=\tfrac12b'(\tfrac12)$.
 
 Node: 6.3-lem-dst-gf · Lean: not yet stated
 
@@ -63,7 +63,7 @@ Node: 6.3-lem-dst-gf · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Algorithm C6.6.3.2.3 (search in a digital search tree).** Input: a digital search tree with the root `root`, and a key $K=a_1a_2\cdots$ of bits. Output: the node of $K$, or "absent".
+**Algorithm C6.6.3.8 (search in a digital search tree).** Input: a digital search tree with the root `root`, and a key $K=a_1a_2\cdots$ of bits. Output: the node of $K$, or "absent".
 
 Node: 6.3-alg-dst-search · Lean: not yet stated
 
@@ -101,7 +101,7 @@ function dst_search(K, root):
 
 *Cost.* A successful search for a node at depth $d$ makes $d+1$ tests and reads $d$ bits. A failing search that ends at an empty link at depth $d$ makes $d$ tests and reads $d$ bits. The mean over the $N$ keys of the first tree is $\frac86$ bits, and the mean number of tests is $1+\frac86$.
 
-**Algorithm C6.6.3.2.4 (insertion in a digital search tree).** Input: a digital search tree and a key $K$ not in it. Output: the tree with $K$ in a new node.
+**Algorithm C6.6.3.9 (insertion in a digital search tree).** Input: a digital search tree and a key $K$ not in it. Output: the tree with $K$ in a new node.
 
 Node: 6.3-alg-dst-insert · Lean: not yet stated
 
