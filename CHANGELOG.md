@@ -14,6 +14,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C2, Section 2.1: Introduction (nodes, fields, links, Algorithms 2.1A and 2.1B with MIX programs and hand runs).
 - P7 Machines, programs and their correctness: the outline of the twelve chapters and the volume file.
 - P7 Chapter 1 Machine words and number representations: positional notation, signed numbers and overflow, bytes and fields, with 31 exercises and their solutions.
+- P7 Chapter 2 A model machine and its instruction cycle: the state and the step, the small machine S8, time and space, with 32 exercises and their solutions.
 
 ### Changed
 
