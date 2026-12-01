@@ -23,6 +23,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P1 Chapter 9, Proofs in Lean: tactic proofs of logic and quantifiers, induction and recursion on numbers, lists and trees, and loops as terminating functions with the invariant principle, with 30 exercises and full solutions.
 - P7 Chapter 7 (Linked memory and pointers): pointers and nodes, lists, allocation, the model of a heap, with 58 exercises and their solutions.
 - P7 Chapter 7 (Linked memory and pointers): pointers and nodes, lists, allocation, the model of a heap, with 62 exercises and their solutions.
+- X1: solutions of the exercises 1 to 14 of Section 2.2.3.
 - X1: solutions of the exercises 1 to 8 of Section 2.3.4.3.
 - X1: solutions of the exercises 1 to 20 of Section 2.5.
 - X1: solutions of the exercises 15 to 28 of Section 2.3.4.2, with the rating and marker fixes of Sections 2.3.4.1 and 2.3.4.2.
@@ -86,6 +87,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.7 - 2026-12-01
 
 ### Added
+
+- X1: solutions of the exercises 1 to 14 of Section 2.2.3.
 
 - X1: solutions of Section 1.4.3.1.
 - C1 Section 1.4.5 History and bibliography: a survey of the sources of subroutines, coroutines, interpreters, trace routines and buffering.
@@ -154,6 +157,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X1: solutions of the exercises 1 to 14 of Section 2.2.3.
+
 - X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - C1: the draft of Section 1.3.3, applications to permutations: cycle form and products, Algorithms A and B with Programs A and B and their running times, inverse in place (Algorithms I and J), and the statistics of cycles and fixed points.
 
@@ -169,6 +174,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.3 - 2026-12-01
 
 ### Added
+
+- X1: solutions of the exercises 1 to 14 of Section 2.2.3.
 
 - X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - C1: the draft of Section 1.3.2, the MIX assembly language: the line, the symbol, the expression, the instruction line, the W-value, the location counter and the pseudo-operations, the literal constant, the local symbol and the future reference, the largest of n words with the time and its mean and variance, and the table of the first 500 primes with its algorithm, its proof and its running time.
@@ -212,6 +219,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- X1: solutions of the exercises 1 to 14 of Section 2.2.3.
+
 - X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - P2, Concrete mathematics, Chapters 7 and 8 in draft: Vandermonde's convolution, binomial inversion, Abel's identity and other convolutions, multinomials, the Stirling numbers of both kinds, their inversion and identities, and the Eulerian numbers, with complete proofs, 62 exercises and their full solutions.
 - P2, Concrete mathematics, Chapters 3 and 4 in draft: differences and falling powers, summation by parts, Newton series, powers and logarithms, floors and ceilings, the operation mod and sums of floors, with complete proofs, 73 exercises and their full solutions.
@@ -226,6 +235,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.1 - 2026-11-30
 
 ### Added
+
+- X1: solutions of the exercises 1 to 14 of Section 2.2.3.
 
 - X1: solutions of the exercises 1 to 9 of Section 2.1, and the Lean solution names of Section 1.2.3 follow the namespace of the solution files.
 - The first chapters of C1, Basic concepts, as the samples of the depth of the companion volumes: Section 1.1 (the five properties, the computational method $(Q, I, \Omega, f)$, Euclid's algorithm with its proofs of correctness and termination, its cost and the average $T_n$) and Section 1.2.1 (induction, the Fibonacci bound, Algorithm 1.2.1I, the extended Euclid algorithm 1.2.1E with its invariants, the method of assertions and the well-ordering). Each item of the two sections has a block with its Node line.

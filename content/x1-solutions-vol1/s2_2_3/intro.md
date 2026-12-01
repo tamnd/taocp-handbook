@@ -1,0 +1,5 @@
+## Section 2.2.3
+
+The thirty exercises of this section train five skills. Exercises 1 to 8, 29 and 30 treat stacks, queues and lists with links, and four of them (2, 3, 4 and 8) ask for MIX code. Exercises 9, 10, 12, 13, 14, 15 and 16 treat partial orderings: the laws, topological arrangements, the irredundant set of relations and the incidence matrix. Exercises 11 and 17 to 24 run, analyze and extend Algorithm T and Program T for topological sorting. Exercises 26 and 27 design and code the allocation of subroutines. Exercises 25 and 28 are open-ended: sorting a huge partial ordering on tape, and solving a two-person game.
+
+Suggested order, by rating: 1, 30, 19, 9, 12, 18, 6, 10, 14, 17, 21, 29, 2, 3, 4, 16, 7, 22, 5, 8, 11, 20, 24, 15, 27, 23, 26, 28, 25, 13. Do 2 before 3 and 4, 7 before 8, and 17 and 18 before 20. Exercise 24 puts the method of Exercise 23 into Program T, and Exercise 27 codes Exercise 26, so read those two first even though they have a higher rating. Exercises 13 and 25 are open problems.
