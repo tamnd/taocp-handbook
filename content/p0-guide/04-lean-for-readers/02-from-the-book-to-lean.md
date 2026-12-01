@@ -43,9 +43,9 @@ The functions of Knuth's notation that Mathlib does not have are in `TAOCP/Notat
 | `TAOCP.stirling1 n k`, `TAOCP.stirling2 n k` | the Stirling numbers | 1.2.6 |
 | `TAOCP.eulerian n k` | the Eulerian numbers | 5.1.3 |
 
-**Example.** Mathlib's `Nat.choose n k` takes two natural numbers. For $n = 5$ and $k = 7$ it gives 0, as the book does. But Knuth also writes $\binom{-1}{3}$ and $\binom{1/2}{2}$. These need `TAOCP.binom`. The value of `TAOCP.binom (-1 : ℚ) 3` is $(-1)(-2)(-3)/3! = -1$. The value of `TAOCP.binom (1/2 : ℚ) 2` is $\frac12 \cdot (-\frac12)/2 = -\frac18$.
+**Example P0.4.9.** Mathlib's `Nat.choose n k` takes two natural numbers. For $n = 5$ and $k = 7$ it gives 0, as the book does. But Knuth also writes $\binom{-1}{3}$ and $\binom{1/2}{2}$. These need `TAOCP.binom`. The value of `TAOCP.binom (-1 : ℚ) 3` is $(-1)(-2)(-3)/3! = -1$. The value of `TAOCP.binom (1/2 : ℚ) 2` is $\frac12 \cdot (-\frac12)/2 = -\frac18$.
 
-**Example.** For a negative lower index, `TAOCP.binom r k` is 0, whatever $r$ is. The lemma `TAOCP.binom_of_neg` says this. The bridge lemma `TAOCP.binom_natCast` says that `TAOCP.binom` and `Nat.choose` agree on natural numbers.
+**Example P0.4.10.** For a negative lower index, `TAOCP.binom r k` is 0, whatever $r$ is. The lemma `TAOCP.binom_of_neg` says this. The bridge lemma `TAOCP.binom_natCast` says that `TAOCP.binom` and `Nat.choose` agree on natural numbers.
 
 ### First worked example: an identity of Section 1.2.6
 
@@ -65,9 +65,9 @@ Read it part by part.
 
 Mathlib proves the special case for natural numbers as `Nat.add_choose_eq`. The general statement is a separate theorem of the project, and a bridge lemma links the two.
 
-**Example.** Take $r = \frac12$, $s = 3$ and $n = 2$. The left side is $\binom{1/2}{0}\binom{3}{2} + \binom{1/2}{1}\binom{3}{1} + \binom{1/2}{2}\binom{3}{0} = 3 + \frac32 - \frac18 = \frac{35}{8}$. The right side is $\binom{7/2}{2} = \frac{(7/2)(5/2)}{2} = \frac{35}{8}$.
+**Example P0.4.11.** Take $r = \frac12$, $s = 3$ and $n = 2$. The left side is $\binom{1/2}{0}\binom{3}{2} + \binom{1/2}{1}\binom{3}{1} + \binom{1/2}{2}\binom{3}{0} = 3 + \frac32 - \frac18 = \frac{35}{8}$. The right side is $\binom{7/2}{2} = \frac{(7/2)(5/2)}{2} = \frac{35}{8}$.
 
-**Example.** Take $r = 2$, $s = 3$ and $n = -1$. Every term of the left side has a factor $\binom{2}{k}$ with $k < 0$ or a factor $\binom{3}{-1-k}$ with $-1-k < 0$. So the left side is 0. The right side is $\binom{5}{-1} = 0$.
+**Example P0.4.12.** Take $r = 2$, $s = 3$ and $n = -1$. Every term of the left side has a factor $\binom{2}{k}$ with $k < 0$ or a factor $\binom{3}{-1-k}$ with $-1-k < 0$. So the left side is 0. The right side is $\binom{5}{-1} = 0$.
 
 ### Second worked example: Algorithm 1.1E
 
@@ -92,9 +92,9 @@ theorem correct (m n : ℕ) (hn : 0 < n) (h : method.Terminates (start m n)) :
 
 Read it: for natural numbers $m$ and $n$ with $0 < n$, if the computation from $m$ and $n$ stops, then its output is $\gcd(m, n)$. The proof `h` that the computation stops is an argument, because the output is defined only for a computation that stops. The termination is a separate theorem, `TAOCP.S1_1.E.terminates`. It says that `E.method` is an algorithm: from each input that satisfies the requirement, the computation reaches `done`. The theorem `TAOCP.S1_1.E.steps_start` also gives the number of steps, $3T - 1$, where $T$ is the number of times step E1 runs.
 
-**Example.** Start with $m = 255$ and $n = 105$. The steps are E1 ($r = 45$), E2, E3 ($m = 105$, $n = 45$), E1 ($r = 15$), E2, E3 ($m = 45$, $n = 15$), E1 ($r = 0$), E2. After 8 steps the state is at `done` with store $m = 45$, $n = 15$, $r = 0$ and `result` $= 15$. Here $T = 3$, so $3T - 1 = 8$. And $\gcd(255, 105) = 15$. In Lean, `#eval TAOCP.S1_1.E.run (TAOCP.S1_1.E.start 255 105) 8` prints this state.
+**Example P0.4.13.** Start with $m = 255$ and $n = 105$. The steps are E1 ($r = 45$), E2, E3 ($m = 105$, $n = 45$), E1 ($r = 15$), E2, E3 ($m = 45$, $n = 15$), E1 ($r = 0$), E2. After 8 steps the state is at `done` with store $m = 45$, $n = 15$, $r = 0$ and `result` $= 15$. Here $T = 3$, so $3T - 1 = 8$. And $\gcd(255, 105) = 15$. In Lean, `#eval TAOCP.S1_1.E.run (TAOCP.S1_1.E.start 255 105) 8` prints this state.
 
-**Example.** The command asks for $0 < m$ and $0 < n$, as the book does, so the inputs of the method are only those states. The theorem `correct` needs only $0 < n$. Without it, step E1 would compute $m \bmod 0$. In Lean `m % 0 = m`, so the step does not fail. But the book does not define the algorithm for that input, and no theorem may claim anything about it.
+**Example P0.4.14.** The command asks for $0 < m$ and $0 < n$, as the book does, so the inputs of the method are only those states. The theorem `correct` needs only $0 < n$. Without it, step E1 would compute $m \bmod 0$. In Lean `m % 0 = m`, so the step does not fail. But the book does not define the algorithm for that input, and no theorem may claim anything about it.
 
 ### Third worked example: a problem file
 
@@ -121,6 +121,6 @@ end TAOCP.Demo.SumKChoose
 
 The file has no proof. The proof goes to `TAOCP/Solutions/...` as `theorem solved : statement`. Note three details. The sum is over `range (n + 1)`, so $k$ goes from 0 to $n$. The terms are cast to `ℚ`, so no subtraction is truncated. And the answer is written as $n2^n/2$ in `ℚ`, which is $n2^{n-1}$ for $n \ge 1$ and 0 for $n = 0$.
 
-**Example.** For $n = 3$, the sum is $0 + 3 + 6 + 3 = 12$, and `answer 3` is $3 \cdot 8 / 2 = 12$.
+**Example P0.4.15.** For $n = 3$, the sum is $0 + 3 + 6 + 3 = 12$, and `answer 3` is $3 \cdot 8 / 2 = 12$.
 
-**Example.** If `answer` were written as `n * 2 ^ (n - 1)` over `ℕ`, then `answer 0` would be $0 \cdot 2^0 = 0$, which is also right. But a reader must check this by hand. The form over `ℚ` needs no check. This is the kind of detail that the fidelity battery examines (Section 5.4).
+**Example P0.4.16.** If `answer` were written as `n * 2 ^ (n - 1)` over `ℕ`, then `answer 0` would be $0 \cdot 2^0 = 0$, which is also right. But a reader must check this by hand. The form over `ℚ` needs no check. This is the kind of detail that the fidelity battery examines (Section 5.4).

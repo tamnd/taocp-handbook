@@ -50,7 +50,7 @@ From `Classical.choice`, Lean derives the law of the excluded middle: every stat
 
 A named hypothesis does not show up here. It is a hypothesis of the theorem, not an axiom, so it is in the statement, where you can read it (Section 4.6).
 
-**Example.** Here are four small theorems and the output of `#print axioms` for each, run with Lean v4.36.0, the version that the project uses:
+**Example P0.4.23.** Here are four small theorems and the output of `#print axioms` for each, run with Lean v4.36.0, the version that the project uses:
 
 ```lean
 theorem t1 : 2 + 2 = 4 := rfl
@@ -68,7 +68,7 @@ theorem t5 (n : Nat) : n + 0 = n := by sorry
 
 The proof of `t1` and of `t3` is a computation in the kernel, and it needs no axiom. The excluded middle in `t2` needs all three. And `t5` is not proved at all, even though Lean accepts the file with a warning.
 
-**Example.** Suppose that you read a solution file, and its theorem has the list `[propext, Classical.choice, Quot.sound, TAOCP.myFact]`. The file declares a new axiom called `myFact`. Such a proof proves nothing until `myFact` is proved. The CI of the project fails on a new `axiom`, so this cannot happen in the main tree. But it can happen in a file that somebody sends you, so the check is worth the ten seconds.
+**Example P0.4.24.** Suppose that you read a solution file, and its theorem has the list `[propext, Classical.choice, Quot.sound, TAOCP.myFact]`. The file declares a new axiom called `myFact`. Such a proof proves nothing until `myFact` is proved. The CI of the project fails on a new `axiom`, so this cannot happen in the main tree. But it can happen in a file that somebody sends you, so the check is worth the ten seconds.
 
 ### What the check does not tell you
 

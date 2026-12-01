@@ -17,9 +17,9 @@ An answer gives the result and the key idea. It often leaves out the steps betwe
 
 An answer can give less than the exercise asks. It can also give much more: a generalization, a reference to a paper, or the history of the problem. Some answers are only a reference. For a research problem, the answer often says what is known.
 
-**Example.** Exercise 1.2.6-5 has the rating 05. It asks for a link between a power of 11 and a row of Pascal's triangle. Its answer is one short sentence. A reader who knows the binomial theorem sees the whole argument in it. A reader who does not know the theorem sees nothing. So the length of an answer tells you what the book expects you to know.
+**Example P0.1.22.** Exercise 1.2.6-5 has the rating 05. It asks for a link between a power of 11 and a row of Pascal's triangle. Its answer is one short sentence. A reader who knows the binomial theorem sees the whole argument in it. A reader who does not know the theorem sees nothing. So the length of an answer tells you what the book expects you to know.
 
-**Example.** An exercise rated M30 or more can have an answer of half a page. That half page is a plan of the proof. Each step of the plan can hide an hour of work. The Solutions volumes of the handbook fill in those steps.
+**Example P0.1.23.** An exercise rated M30 or more can have an answer of half a page. That half page is a plan of the proof. Each step of the plan can hide an hour of work. The Solutions volumes of the handbook fill in those steps.
 
 ### Why the answers are short
 
@@ -41,6 +41,6 @@ Use an answer in this order.
 
 You may use the results of earlier exercises in a later one, unless the book says otherwise. So a later exercise can have a lower rating than an earlier one that it extends.
 
-**Example.** Suppose that you try an exercise rated M22 and you have a formula after 30 minutes. Before you read the answer, test the formula for $n = 1$, 2 and 3. If it fails a small case, the error is yours, and you can find it. If it passes, read the answer and compare the forms. Two correct formulas can look different.
+**Example P0.1.24.** Suppose that you try an exercise rated M22 and you have a formula after 30 minutes. Before you read the answer, test the formula for $n = 1$, 2 and 3. If it fails a small case, the error is yours, and you can find it. If it passes, read the answer and compare the forms. Two correct formulas can look different.
 
-**Example.** Suppose that your answer differs from Knuth's answer, and your small cases agree with a computation by machine. Check the errata list of the volume. If the difference is not there, it can be a new error. Chapter 6 says how the project treats such a case.
+**Example P0.1.25.** Suppose that your answer differs from Knuth's answer, and your small cases agree with a computation by machine. Check the errata list of the volume. If the difference is not there, it can be a new error. Chapter 6 says how the project treats such a case.

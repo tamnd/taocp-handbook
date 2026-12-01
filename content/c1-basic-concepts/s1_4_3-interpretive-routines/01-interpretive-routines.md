@@ -33,7 +33,7 @@ The section also names the special case that the next two sections use. When the
 
 ### Definitions, results and proofs
 
-**Definition (interpretive routine, TAOCP Section 1.4.3).** A language is a set of items, each with a meaning that is a change of a state. An interpretive routine for the language is a program that has a state, a program counter, and a loop. The loop takes the item at the counter, advances the counter, and applies the change of state that the item means. If the item is a jump of the language, the change includes a new value of the counter. The loop stops when the item is a stop.
+**Definition C1.1.4.3.1 (interpretive routine, TAOCP Section 1.4.3).** A language is a set of items, each with a meaning that is a change of a state. An interpretive routine for the language is a program that has a state, a program counter, and a loop. The loop takes the item at the counter, advances the counter, and applies the change of state that the item means. If the item is a jump of the language, the change includes a new value of the counter. The loop stops when the item is a stop.
 
 Node: 1.4.3-def-interpreter · Lean: not yet stated
 
@@ -67,7 +67,7 @@ The program with the items ADD 1, SETC 4, MUL 2, DECJ 2 and HALT is at the inter
 
 *Proof that the program gives $V = 16$.* After step 2, $V = 1$ and $C = 4$. Let $j$ be the number of times that the pair MUL and DECJ has run. The claim is that after $j$ pairs, $V = 2^j$ and $C = 4 - j$, and that the counter is at the address $2$ when $j < 4$. For $j = 0$ this is the state after step 2. A pair doubles $V$ and decreases $C$ by $1$. The jump back is taken when the new $C$ is positive, which is when $j + 1 < 4$, so the counter is $2$ again. For $j + 1 = 4$ the counter goes to $4$, where the item is HALT. So the program stops with $V = 2^4 = 16$ and $C = 0$ after $4$ pairs. $\square$
 
-**Definition (simulator, TAOCP Section 1.4.3).** A simulator is an interpretive routine whose language is the machine language of a computer. Its state holds the registers, the memory and the counter of that computer, and one pass of its loop changes this state in the way that one instruction of the computer would.
+**Definition C1.1.4.3.2 (simulator, TAOCP Section 1.4.3).** A simulator is an interpretive routine whose language is the machine language of a computer. Its state holds the registers, the memory and the counter of that computer, and one pass of its loop changes this state in the way that one instruction of the computer would.
 
 Node: 1.4.3-def-simulator · Lean: not yet stated
 
@@ -77,7 +77,7 @@ Node: 1.4.3-def-simulator · Lean: not yet stated
 
 *Proof that the simulator is faithful.* Let $s_0$ be the starting state and let $f$ be the function that gives the state after one instruction of the machine. The claim is that after $k$ passes of the loop, the state of the simulator is $f^k(s_0)$. For $k = 0$ it is $s_0$. If it holds for $k$, the next pass takes the item at the counter of $f^k(s_0)$ and applies its meaning, which is $f$ by the definition of the loop, so the claim holds for $k + 1$. $\square$
 
-**Theorem (the cost of dispatch, TAOCP Section 1.4.3).** Let an interpreter have a loop that fetches an item, splits it into fields, advances the counter and jumps through a table of jumps. Then the work of the loop is the same for every item, and the time of an item is the time of this loop plus the time of its operation. Because the table has one cell for each code, the loop does not get longer when the language gets more operations.
+**Theorem C1.1.4.3.3 (the cost of dispatch, TAOCP Section 1.4.3).** Let an interpreter have a loop that fetches an item, splits it into fields, advances the counter and jumps through a table of jumps. Then the work of the loop is the same for every item, and the time of an item is the time of this loop plus the time of its operation. Because the table has one cell for each code, the loop does not get longer when the language gets more operations.
 
 Node: 1.4.3-thm-dispatch · Lean: not yet stated
 
@@ -89,7 +89,7 @@ Node: 1.4.3-thm-dispatch · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Program (an interpreter for the five items, TAOCP Section 1.4.3).** The program has the interpreted program in the words $100$ to $104$, the value $V$ in the cell $90$ and the count $C$ in the cell $91$. The interpreted counter $P$ is in rI6. The loop is at CYCLE. It loads the item at $P$, stores a copy in INST, loads the number $a$ in rI2 and the code in rI3, adds $1$ to rI6 and jumps through TABLE,3. The table has the five jumps to the five routines.
+**Program C1.1.4.3.4 (an interpreter for the five items, TAOCP Section 1.4.3).** The program has the interpreted program in the words $100$ to $104$, the value $V$ in the cell $90$ and the count $C$ in the cell $91$. The interpreted counter $P$ is in rI6. The loop is at CYCLE. It loads the item at $P$, stores a copy in INST, loads the number $a$ in rI2 and the code in rI3, adds $1$ to rI6 and jumps through TABLE,3. The table has the five jumps to the five routines.
 
 Node: 1.4.3-prog-tiny · Lean: not yet stated
 

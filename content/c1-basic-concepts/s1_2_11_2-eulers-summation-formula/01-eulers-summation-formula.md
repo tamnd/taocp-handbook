@@ -388,7 +388,7 @@ $$\ln \Gamma(x + s) = \bigl(x + s - \tfrac12\bigr)\ln x - x + \tfrac12 \ln 2\pi 
 
 Node: none
 
-*Explanation.* For $s = 0$ the sum has the terms $k = j + 1$ of Theorem C1.1.2.11.2.21, so this is the same series. For $s \ne 0$ the numbers $B_{j+1}$ are replaced by the polynomials $B_{j+1}(s)$. The theorem is the tool of Lemma C1.1.2.11.1.21: it gives the expansion of $\Gamma(x + s)/\Gamma(x)$ in powers of $1/x$.
+*Explanation.* For $s = 0$ the sum has the terms $k = j + 1$ of Theorem C1.1.2.11.2.21, so this is the same series. For $s \ne 0$ the numbers $B_{j+1}$ are replaced by the polynomials $B_{j+1}(s)$. The theorem is the tool of Lemma C1.1.2.11.1.20: it gives the expansion of $\Gamma(x + s)/\Gamma(x)$ in powers of $1/x$.
 
 *Example.* Take $s = 0.3$. For $x = 10$ the error with $m = 1, 2, 3, 5$ is $-6.9 \cdot 10^{-5}$, $1.0 \cdot 10^{-6}$, $1.1 \cdot 10^{-7}$ and $-5.6 \cdot 10^{-10}$. Times $x^{m+1}$ these are $-0.0069$, $0.0010$, $0.0011$ and $-0.00056$. For $x = 40$ the values are $-0.0070$, $0.00093$, $0.0011$ and $-0.00058$. The scaled errors stay bounded, as the $O$ term requires.
 

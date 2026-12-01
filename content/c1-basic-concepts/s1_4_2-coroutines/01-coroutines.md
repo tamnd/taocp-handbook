@@ -33,7 +33,7 @@ The section uses the instructions STJ and JMP and the idea of return address of 
 
 ### Definitions, results and proofs
 
-**Definition (coroutines, TAOCP Section 1.4.2).** Two routines A and B are coroutines when each of them can transfer control to the other, and when each transfer to a routine continues it at the place where it last gave control away, or at its first instruction if it has never given it away. A transfer is a jump that is a call of the other routine.
+**Definition C1.1.4.2.1 (coroutines, TAOCP Section 1.4.2).** Two routines A and B are coroutines when each of them can transfer control to the other, and when each transfer to a routine continues it at the place where it last gave control away, or at its first instruction if it has never given it away. A transfer is a jump that is a call of the other routine.
 
 Node: 1.4.2-def-coroutine · Lean: not yet stated
 
@@ -53,7 +53,7 @@ Node: 1.4.2-def-coroutine · Lean: not yet stated
 
 The run ends with rI1 $= 111$ and rI2 $= 7$. The control passes between the two loops six times, and each routine resumes at the line after its own last call. The whole run takes $26$ instructions.
 
-**Theorem (the linkage of two coroutines, TAOCP eq. 1.4.2(1)).** Let A and B be two coroutines in MIX. Let the entrance of A be the pair STJ BX, then AX JMP A1, and let the entrance of B be the pair STJ AX, then BX JMP B1. Here A1 and B1 are the first instructions of the two routines, and the other instructions of A and B call the other routine by JMP B and JMP A. Let the two cells AX and BX be changed only by the two instructions STJ, and let the run start in A1. Then each JMP B in A, when it runs, makes B continue at the place where it last called A, or at B1 if it has not called A before, and A is continued in the same way by a JMP A in B.
+**Theorem C1.1.4.2.2 (the linkage of two coroutines, TAOCP eq. 1.4.2(1)).** Let A and B be two coroutines in MIX. Let the entrance of A be the pair STJ BX, then AX JMP A1, and let the entrance of B be the pair STJ AX, then BX JMP B1. Here A1 and B1 are the first instructions of the two routines, and the other instructions of A and B call the other routine by JMP B and JMP A. Let the two cells AX and BX be changed only by the two instructions STJ, and let the run start in A1. Then each JMP B in A, when it runs, makes B continue at the place where it last called A, or at B1 if it has not called A before, and A is continued in the same way by a JMP A in B.
 
 Node: 1.4.2-(1) · Lean: not yet stated
 
@@ -76,7 +76,7 @@ BX   JMP B1
 
 ### Algorithms and programs
 
-**Program (the worked example, TAOCP Section 1.4.2).** The input is a line of characters of the MIX code that ends with a period. A digit $n$ in the input is not copied. It means that the next character is repeated $n+1$ times. Other characters are copied. The output is the resulting string, cut into groups of three characters. Each group is a word of $5$ bytes with the three characters in the first three bytes. The program has two coroutines. The coroutine EXPAND reads the characters through a subroutine NEXT, applies the digit rule, and passes each character of the result to GROUP. The coroutine GROUP collects the characters and punches a card of $16$ groups. The program stops after it has punched the card with the period. This chapter assumes one input card, no blank inside the text, no period right after a digit, only letters as characters that are not digits and not the period, and at most $48$ characters in the result.
+**Program C1.1.4.2.3 (the worked example, TAOCP Section 1.4.2).** The input is a line of characters of the MIX code that ends with a period. A digit $n$ in the input is not copied. It means that the next character is repeated $n+1$ times. Other characters are copied. The output is the resulting string, cut into groups of three characters. Each group is a word of $5$ bytes with the three characters in the first three bytes. The program has two coroutines. The coroutine EXPAND reads the characters through a subroutine NEXT, applies the digit rule, and passes each character of the result to GROUP. The coroutine GROUP collects the characters and punches a card of $16$ groups. The program stops after it has punched the card with the period. This chapter assumes one input card, no blank inside the text, no period right after a digit, only letters as characters that are not digits and not the period, and at most $48$ characters in the result.
 
 Node: 1.4.2-prog-example · Lean: not yet stated
 
@@ -189,7 +189,7 @@ The total is $3 + (8L + 8w + 3) + (6 s_\ell + 15 g + 3e + 6) + 6e + (72 + 6e + 4
 
 *Example.* For the text `M1N0Q23R.` the values are $L = 9$, $w = 2$, $s_\ell = 2$ (M and R), $g = 3$, $e = 9$ and $T' = 2$. The formula gives $92 + 16 + 28 + 93 + 135 + 8 = 372$, which is the time of the run. The formula was also compared with the simulator on $300$ random inputs, with up to $48$ characters in the result, and it agreed in every case.
 
-**Program (a linkage that saves register A, TAOCP eq. 1.4.2(4)).** When a coroutine needs register A to be unchanged between its transfer and its return, the linkage of the theorem is changed in this way: the entrance of B stores rA in a cell HOLDA, and the entrance of A loads rA from HOLDA before the jump through AX. The entrance of B is therefore STJ AX, then STA HOLDA, then BX JMP B1, and the entrance of A is STJ BX, then LDA HOLDA, then AX JMP A1.
+**Program C1.1.4.2.4 (a linkage that saves register A, TAOCP eq. 1.4.2(4)).** When a coroutine needs register A to be unchanged between its transfer and its return, the linkage of the theorem is changed in this way: the entrance of B stores rA in a cell HOLDA, and the entrance of A loads rA from HOLDA before the jump through AX. The entrance of B is therefore STJ AX, then STA HOLDA, then BX JMP B1, and the entrance of A is STJ BX, then LDA HOLDA, then AX JMP A1.
 
 Node: 1.4.2-(4) · Lean: not yet stated
 
@@ -210,7 +210,7 @@ BX   JMP B1
 
 *Proof.* By the theorem, the transfers resume the coroutines at the right places. Consider a call of B by A. The entrance of B runs STA HOLDA first, after STJ, so HOLDA gets rA as A had it. Nothing changes HOLDA before A is entered again, since only the two instructions that save and restore access it. When B calls A, the entrance of A runs LDA HOLDA, so rA is A's value. Between the two, B may change rA as it likes. The saving of B's register is not provided, and when B resumes, rA has the value that A had when it called. $\square$
 
-**Remark (coroutines and passes, TAOCP Section 1.4.2).** A program of several passes, each of which reads the whole output of the pass before it, can be replaced by a chain of coroutines when each pass reads its input in the order in which it was written and never sends information back to a pass before it. The chain gives the same output. It has different costs from the passes: it saves the time and the space of the intermediate data, and it needs the programs of all the passes in memory together. A task in which the first item of output needs all of the input, or in which two stages talk in both directions, cannot be put in the form of passes.
+**Remark C1.1.4.2.5 (coroutines and passes, TAOCP Section 1.4.2).** A program of several passes, each of which reads the whole output of the pass before it, can be replaced by a chain of coroutines when each pass reads its input in the order in which it was written and never sends information back to a pass before it. The chain gives the same output. It has different costs from the passes: it saves the time and the space of the intermediate data, and it needs the programs of all the passes in memory together. A task in which the first item of output needs all of the input, or in which two stages talk in both directions, cannot be put in the form of passes.
 
 Node: 1.4.2-informal-multipass · Lean: not yet stated
 

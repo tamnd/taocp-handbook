@@ -19,9 +19,9 @@ In Volumes 1 to 4B, 2,301 of the 5,359 exercises have the marker M (spec 03.6). 
 
 The background for M exercises is P1 and P2. P1 teaches proof and induction. P2 teaches the sums, the integer functions and the special numbers of Section 1.2.
 
-**Example.** Exercise 1.2.4-24 is rated M20. It asks how far the laws of congruence of the section extend from integers to real numbers. You need the definition of $x \bmod y$ for real $y$, a careful case split, and a counterexample where a law fails. P2 Ch. 4 and Ch. 5 give the tools.
+**Example P0.2.11.** Exercise 1.2.4-24 is rated M20. It asks how far the laws of congruence of the section extend from integers to real numbers. You need the definition of $x \bmod y$ for real $y$, a careful case split, and a counterexample where a law fails. P2 Ch. 4 and Ch. 5 give the tools.
 
-**Example.** Exercise 1.2.3-15 is rated M22. It asks for a closed form of a sum by a method of the section. It needs only algebra, but it needs it carefully. This is a typical M exercise of the 20 band.
+**Example P0.2.12.** Exercise 1.2.3-15 is rated M22. It asks for a closed form of a sum by a method of the section. It needs only algebra, but it needs it carefully. This is a typical M exercise of the 20 band.
 
 ### The marker HM
 
@@ -31,14 +31,14 @@ In Volumes 1 to 4B, 615 exercises have the marker HM (spec 03.6). Most of them a
 
 The background for HM exercises is P5, with P3 for generating functions. P5 teaches asymptotics and the complex analysis that the analysis of algorithms uses.
 
-**Example.** Exercise 1.2.3-5 is rated HM20. It asks you to prove a rule for sums when the sums are infinite series. You need the definition of a convergent series and of its limit. The algebra is easy. The point is the analysis.
+**Example P0.2.13.** Exercise 1.2.3-5 is rated HM20. It asks you to prove a rule for sums when the sums are infinite series. You need the definition of a convergent series and of its limit. The algebra is easy. The point is the analysis.
 
-**Example.** An exercise rated HM30 in Section 1.2.6 gives a formula with cosines for a sum of binomial coefficients. You need complex numbers and roots of unity. Section 2.6 plans an attack on it.
+**Example P0.2.14.** An exercise rated HM30 in Section 1.2.6 gives a formula with cosines for a sum of binomial coefficients. You need complex numbers and roots of unity. Section 2.6 plans an attack on it.
 
 ### Exercises with no marker
 
 An exercise with no letter asks about programs, algorithms or the text. Many of them ask you to write a program, change an algorithm or explain a step. Some ask for your opinion. Read them as a programmer would.
 
-**Example.** An exercise with no marker in Section 1.3.2 asks you to write a short MIX program. The background is P7. You check the program in the MIX simulator of the learner kit.
+**Example P0.2.15.** An exercise with no marker in Section 1.3.2 asks you to write a short MIX program. The background is P7. You check the program in the MIX simulator of the learner kit.
 
-**Example.** An exercise with no marker asks why an algorithm needs a certain step. The answer is a sentence or two. The map gives such an exercise the kind `informal` when it has no formal content (Section 2.5).
+**Example P0.2.16.** An exercise with no marker asks why an algorithm needs a certain step. The answer is a sentence or two. The map gives such an exercise the kind `informal` when it has no formal content (Section 2.5).

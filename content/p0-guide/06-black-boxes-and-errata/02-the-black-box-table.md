@@ -29,9 +29,9 @@ At milestone S1 the table has no rows. The example row below is invented to show
 |---|---|---|---|---|
 | (invented) If a generating function has a single dominant singularity of a given algebraic type, its coefficients have the matching asymptotic form. | Flajolet and Odlyzko, "Singularity analysis of generating functions", 1990 | P5 Ch. 8; C5 Section 5.2.2 (invented) | `TAOCP.Hyp.transfer` (invented) | open |
 
-**Example.** The coefficients of $(1 - 4z)^{-1/2}$ are the central binomial coefficients $\binom{2n}{n}$. The transfer theorem gives $\binom{2n}{n} \sim 4^n/\sqrt{\pi n}$. For $n = 10$, $\binom{20}{10} = 184{,}756$ and $4^{10}/\sqrt{10\pi} \approx 187{,}079$. The ratio is $0.98758$, close to $1 - \frac{1}{8n} = 0.9875$, which is the next term of the expansion. This special case follows from Stirling's formula and needs no black box. The general theorem covers functions where no such direct route exists.
+**Example P0.6.4.** The coefficients of $(1 - 4z)^{-1/2}$ are the central binomial coefficients $\binom{2n}{n}$. The transfer theorem gives $\binom{2n}{n} \sim 4^n/\sqrt{\pi n}$. For $n = 10$, $\binom{20}{10} = 184{,}756$ and $4^{10}/\sqrt{10\pi} \approx 187{,}079$. The ratio is $0.98758$, close to $1 - \frac{1}{8n} = 0.9875$, which is the next term of the expansion. This special case follows from Stirling's formula and needs no black box. The general theorem covers functions where no such direct route exists.
 
-**Example.** Read the column "Used by" before you start a chapter. If a chapter of a companion volume uses three black boxes, you know in advance which of its results are conditional. The page of each section of the handbook also names the black boxes that it uses.
+**Example P0.6.5.** Read the column "Used by" before you start a chapter. If a chapter of a companion volume uses three black boxes, you know in advance which of its results are conditional. The page of each section of the handbook also names the black boxes that it uses.
 
 ### How to read a row
 

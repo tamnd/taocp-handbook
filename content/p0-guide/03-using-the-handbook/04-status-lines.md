@@ -29,9 +29,9 @@ A section becomes **checked** when all of these hold:
 
 A section becomes **reviewed** when a person reads it and adds a name to `reviewed_by`. For the P volumes, the reviewers are graduate students who have taught from the spine text, and one faculty member signs each volume. For the Solutions volumes, a reviewer signs one section of TAOCP as a batch, after reading every exercise rated 30 and above and a sample of the rest.
 
-**Example.** The front matter of a section of P2 at milestone S1 has the lines `status: drafted`, `drafted_by: writer@claude-opus-5-5` and `reviewed_by: []`. This tells you that a model wrote the section, that the format check passed, and that nobody has reviewed it yet.
+**Example P0.3.14.** The front matter of a section of P2 at milestone S1 has the lines `status: drafted`, `drafted_by: writer@claude-opus-5-5` and `reviewed_by: []`. This tells you that a model wrote the section, that the format check passed, and that nobody has reviewed it yet.
 
-**Example.** A section with `status: reviewed` and `reviewed_by: [a name]` has been read by that person. The name is public. If you find an error in a reviewed section, report it (Section 3.6). The reviewer is told.
+**Example P0.3.15.** A section with `status: reviewed` and `reviewed_by: [a name]` has been read by that person. The name is public. If you find an error in a reviewed section, report it (Section 3.6). The reviewer is told.
 
 ### What the status means for you
 
@@ -39,9 +39,9 @@ Only reviewed chapters go into a numbered release of the handbook. Drafts appear
 
 The status of a section is not the status of a result. A section can be reviewed and still describe a theorem whose Lean proof does not exist yet. The Node lines and the Lean part give the status of each result (Chapter 5).
 
-**Example.** A reviewed companion section says that eq. 1.2.6(21) is "stated" in Lean. The text is checked by a person. The Lean statement exists, but no Lean proof does yet. These are two different facts, and the page shows both.
+**Example P0.3.16.** A reviewed companion section says that eq. 1.2.6(21) is "stated" in Lean. The text is checked by a person. The Lean statement exists, but no Lean proof does yet. These are two different facts, and the page shows both.
 
-**Example.** You read a draft section of P2 and find a worked example whose numbers you cannot reproduce. Compute it again with a short program. If your result differs, report it. A draft is exactly the stage at which such a report helps most.
+**Example P0.3.17.** You read a draft section of P2 and find a worked example whose numbers you cannot reproduce. Compute it again with a short program. If your result differs, report it. A draft is exactly the stage at which such a report helps most.
 
 ### The names of writers
 

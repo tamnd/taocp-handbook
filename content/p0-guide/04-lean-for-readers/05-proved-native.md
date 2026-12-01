@@ -17,7 +17,7 @@ The first way is computation in the kernel. Tactics such as `decide` and `rfl` r
 
 The second way is compiled evaluation. Tactics such as `native_decide` and `bv_decide` compile the claim to machine code, run it, and then accept the result as an axiom. This way is much faster. But it trusts more: the Lean compiler, the code that it calls, and the machine that runs it. A bug in any of these could make a false claim pass. The status is `proved-native`.
 
-**Example.** The claim $\gcd(255, 105) = 15$ can be proved in both ways:
+**Example P0.4.25.** The claim $\gcd(255, 105) = 15$ can be proved in both ways:
 
 ```lean
 theorem t3 : Nat.gcd 255 105 = 15 := by decide
@@ -33,7 +33,7 @@ With Lean v4.36.0, `#print axioms` gives:
 
 The tactic `native_decide` added a new axiom, which says that the compiled code returned `true`. The name of that axiom contains `_native`. That is how a reader, and the scan of the project, sees that the proof is native.
 
-**Example.** Older versions of Lean showed the same fact in another way: the list contained `Lean.ofReduceBool` or `Lean.trustCompiler`. The spec of the project names those two axioms (spec 06.7). With the pinned version v4.36.0, the list contains an axiom with `_native` in its name instead. Both forms mean the same thing: the proof trusts the compiler.
+**Example P0.4.26.** Older versions of Lean showed the same fact in another way: the list contained `Lean.ofReduceBool` or `Lean.trustCompiler`. The spec of the project names those two axioms (spec 06.7). With the pinned version v4.36.0, the list contains an axiom with `_native` in its name instead. Both forms mean the same thing: the proof trusts the compiler.
 
 ### When the project accepts a native proof
 
@@ -50,4 +50,4 @@ A kernel proof is always preferred. A native proof is accepted when the kernel c
 
 The site and the handbook print "proved with compiled evaluation" for such a node, with the computation, its time and the result of the independent recount (spec 14.3). The word "proved" never stands alone for it. No count on the site adds `proved` and `proved-native` without saying so.
 
-**Example.** An exercise of Volume 4 might ask for the number of Boolean functions of five variables with a given cost. A program can count them. In the kernel, the count may take hours. With `native_decide`, it may take a minute. The node is then `proved-native`. Its page shows the count, the minute, and a second count by an independent program in C.
+**Example P0.4.27.** An exercise of Volume 4 might ask for the number of Boolean functions of five variables with a given cost. A program can count them. In the kernel, the count may take hours. With `native_decide`, it may take a minute. The node is then `proved-native`. Its page shows the count, the minute, and a second count by an independent program in C.

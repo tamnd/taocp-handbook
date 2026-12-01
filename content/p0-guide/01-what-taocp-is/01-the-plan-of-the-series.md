@@ -25,9 +25,9 @@ The table gives the five volumes in print, with the edition that the project fol
 
 Chapter 7, Combinatorial Searching, is so large that it fills Volumes 4A and 4B and continues into later volumes. The plan has further volumes after 4B. Volume 4C continues Chapter 7. Volume 5 is planned for syntactic algorithms. The project maps a later part only when Knuth releases it (spec 07.4).
 
-**Example.** Section 2.3.4.5 is in Volume 1, because Chapter 2 is in Volume 1. It is subsection 5 of 2.3.4, which is part of 2.3 (Trees). The number alone tells you where to look.
+**Example P0.1.1.** Section 2.3.4.5 is in Volume 1, because Chapter 2 is in Volume 1. It is subsection 5 of 2.3.4, which is part of 2.3 (Trees). The number alone tells you where to look.
 
-**Example.** Section 7.2.2.2 (Satisfiability) is in Volume 4B. Section 7.1.3 (bitwise tricks) is in Volume 4A. Both belong to Chapter 7, but they are in different books.
+**Example P0.1.2.** Section 7.2.2.2 (Satisfiability) is in Volume 4B. Section 7.1.3 (bitwise tricks) is in Volume 4A. Both belong to Chapter 7, but they are in different books.
 
 ### The fascicles
 
@@ -40,7 +40,7 @@ The fascicles that matter to the handbook are these:
 
 Knuth also posts pre-fascicles on his web page. A pre-fascicle is a draft. Its exercise numbers can change from one draft to the next, so the project gives a draft exercise a reference with the date of the draft, for example `7.2.2.4-224@2026-04-10` (spec 07.5).
 
-**Example.** Suppose that a friend cites "exercise 7.2.2.2-100". You look in Volume 4B. If your friend used Fascicle 6, the number may point to a different exercise there. Ask which book the number came from.
+**Example P0.1.3.** Suppose that a friend cites "exercise 7.2.2.2-100". You look in Volume 4B. If your friend used Fascicle 6, the number may point to a different exercise there. Ask which book the number came from.
 
 ### What the volumes contain
 
@@ -48,6 +48,6 @@ Each volume has a preface, a list of contents, the chapters, the answers to the 
 
 The book has seven kinds of objects: definitions, theorems, algorithms, programs, analyses, exercises, and prose that makes a claim (spec 03.1). The handbook explains all of them. The map of the project gives each one a node (Chapter 5).
 
-**Example.** Section 1.2.6 of Volume 1 has many numbered equations, for example eq. 1.2.6(21), Vandermonde's convolution. It has no algorithm. Section 1.1 has Algorithm 1.1E, Euclid's algorithm, and no program. Section 1.3.2 has MIX programs with their running times. So the kinds of object differ from section to section.
+**Example P0.1.4.** Section 1.2.6 of Volume 1 has many numbered equations, for example eq. 1.2.6(21), Vandermonde's convolution. It has no algorithm. Section 1.1 has Algorithm 1.1E, Euclid's algorithm, and no program. Section 1.3.2 has MIX programs with their running times. So the kinds of object differ from section to section.
 
-**Example.** Volume 1 has 861 exercises, Volume 2 has 890, Volume 3 has 942, Volume 4A has 1,464 and Volume 4B has 1,202 (spec 07.2). The total is 5,359. These are the counts of the extracted text that the project uses.
+**Example P0.1.5.** Volume 1 has 861 exercises, Volume 2 has 890, Volume 3 has 942, Volume 4A has 1,464 and Volume 4B has 1,202 (spec 07.2). The total is 5,359. These are the counts of the extracted text that the project uses.

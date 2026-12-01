@@ -51,7 +51,7 @@ In Lean the definition is `TAOCP.BigOWith M n₀ f g`, which says $|f(n)| \le M|
 
 *Proof that the definition is consistent.* A formula is built from sets by sums, products and similar operations, so each formula is a set. The sign $=$ between two formulas is then the relation $\subseteq$, which is reflexive and transitive. So a chain $A = B = C$ gives $A \subseteq C$, which is the statement that one expects from a chain. If $A$ has no $O$ symbol, then $A$ is a set with one element, and $A = B$ is the membership of this element. $\square$
 
-**Definition C1.1.2.11.1.2 (operations on sets of functions, TAOCP Section 1.2.11.1).** Let $S$ and $T$ be sets of functions of $n$, and let $c$ be a constant and $a(n)$ a function. A single function $a$ stands for the set $\{a\}$, and $S - T$, $\ln S$, $e^S$ and every other operation are formed in the same way. Then
+**Definition C1.1.2.11.1.1 (operations on sets of functions, TAOCP Section 1.2.11.1).** Let $S$ and $T$ be sets of functions of $n$, and let $c$ be a constant and $a(n)$ a function. A single function $a$ stands for the set $\{a\}$, and $S - T$, $\ln S$, $e^S$ and every other operation are formed in the same way. Then
 
 $$S + T = \{g + h : g \in S,\ h \in T\}, \qquad S \cdot T = \{g\,h : g \in S,\ h \in T\},$$
 
@@ -63,7 +63,7 @@ Node: none
 
 *Example.* Let $S = O(n)$ and $T = O(n^2)$. The function $2n$ is in $S$ and $n^2 - 7$ is in $T$. So the function $n^2 + 2n - 7$ is in $S + T$, and $(2n)(n^2 - 7) = 2n^3 - 14n$ is in $S \cdot T$.
 
-**Theorem C1.1.2.11.1.3 (the harmonic numbers, TAOCP eq. 1.2.11.1(1)).** Let $\gamma = \lim_{n \to \infty} (H_n - \ln n)$ be the constant of Euler. Then for all $n \ge 1$
+**Theorem C1.1.2.11.1.2 (the harmonic numbers, TAOCP eq. 1.2.11.1(1)).** Let $\gamma = \lim_{n \to \infty} (H_n - \ln n)$ be the constant of Euler. Then for all $n \ge 1$
 
 $$0 < H_n - \ln n - \gamma < \frac{1}{n}, \qquad\text{so}\qquad H_n = \ln n + \gamma + O\!\left(\frac{1}{n}\right).$$
 
@@ -88,7 +88,7 @@ $$0 < d_n - d_{n+1} \le \frac{1}{n} - \frac{1}{n+1} = \frac{1}{n(n+1)}.$$
 
 The sequence $d_n$ decreases, and it is bounded below, since the sum of the differences from $n$ to $N - 1$ is at most $\sum_{k=n}^{N-1} 1/(k(k+1)) = 1/n - 1/N < 1/n$. So $d_n$ has a limit $\gamma$, and $d_n - \gamma = \sum_{k \ge n} (d_k - d_{k+1})$. This sum has positive terms, so it is positive, and it is at most $\sum_{k \ge n} 1/(k(k+1)) = 1/n$. The inequality is strict because the first inequality $\ln(1+x) \le x$ is strict for $x \ne 0$. $\square$
 
-**Theorem C1.1.2.11.1.4 (a polynomial is $O$ of its top power, TAOCP Section 1.2.11.1).** If $P(n) = a_0 + a_1 n + \cdots + a_m n^m$ is a polynomial of degree at most $m$, then $P(n) = O(n^m)$. In detail, $|P(n)| \le (|a_0| + \cdots + |a_m|)\, n^m$ for all $n \ge 1$.
+**Theorem C1.1.2.11.1.3 (a polynomial is $O$ of its top power, TAOCP Section 1.2.11.1).** If $P(n) = a_0 + a_1 n + \cdots + a_m n^m$ is a polynomial of degree at most $m$, then $P(n) = O(n^m)$. In detail, $|P(n)| \le (|a_0| + \cdots + |a_m|)\, n^m$ for all $n \ge 1$.
 
 Node: none · Lean: `TAOCP.S1_2_11.poly_isBigO`
 
@@ -98,19 +98,19 @@ Node: none · Lean: `TAOCP.S1_2_11.poly_isBigO`
 
 *Proof.* For $n \ge 1$ and $0 \le k \le m$ it holds that $n^k \le n^m$. So $|P(n)| \le \sum_k |a_k| n^k \le \sum_k |a_k| n^m$. $\square$
 
-**Example C1.1.2.11.1.5 (a true bound that is weak, TAOCP eq. 1.2.11.1(2)).** For the sum of squares,
+**Example C1.1.2.11.1.4 (a true bound that is weak, TAOCP eq. 1.2.11.1(2)).** For the sum of squares,
 
 $$1^2 + 2^2 + \cdots + n^2 = O(n^4).$$
 
 Node: TA543H17GK · Lean: `TAOCP.S1_2_11.eq2`
 
-*Explanation.* The sum of squares is $S(n) = \frac13 n (n + \frac12)(n + 1) = \frac13 n^3 + \frac12 n^2 + \frac16 n$ (Section 1.2.3). It is a polynomial of degree $3$, so it is $O(n^3)$ by Theorem C1.1.2.11.1.4, and it is also $O(n^4)$, since $n^3 \le n^4$. The statement is true, but it is weak: it gives an upper bound that is larger than the truth by a factor of $n$. An $O$ bound never says that the bound is close to the truth.
+*Explanation.* The sum of squares is $S(n) = \frac13 n (n + \frac12)(n + 1) = \frac13 n^3 + \frac12 n^2 + \frac16 n$ (Section 1.2.3). It is a polynomial of degree $3$, so it is $O(n^3)$ by Theorem C1.1.2.11.1.3, and it is also $O(n^4)$, since $n^3 \le n^4$. The statement is true, but it is weak: it gives an upper bound that is larger than the truth by a factor of $n$. An $O$ bound never says that the bound is close to the truth.
 
 *Example.* For $n = 10$ the sum is $385$ and $n^4 = 10000$. For $n = 100$ the sum is $338350$ and $n^4 = 10^8$. The ratio $S(n)/n^4$ is $0.0385$ and $0.0034$ at these two points and it tends to $0$. So the constant $M = 1$ is far larger than needed for large $n$.
 
-*Proof.* By Theorem C1.1.2.11.1.4 with $m = 4$ and the coefficients $0, 1/6, 1/2, 1/3, 0$, it holds that $S(n) \le (1/6 + 1/2 + 1/3) n^4 = n^4$ for $n \ge 1$. So $M = 1$ and $n_0 = 1$. $\square$
+*Proof.* By Theorem C1.1.2.11.1.3 with $m = 4$ and the coefficients $0, 1/6, 1/2, 1/3, 0$, it holds that $S(n) \le (1/6 + 1/2 + 1/3) n^4 = n^4$ for $n \ge 1$. So $M = 1$ and $n_0 = 1$. $\square$
 
-**Example C1.1.2.11.1.6 (a stronger bound, TAOCP eq. 1.2.11.1(3)).** For the same sum,
+**Example C1.1.2.11.1.5 (a stronger bound, TAOCP eq. 1.2.11.1(3)).** For the same sum,
 
 $$1^2 + 2^2 + \cdots + n^2 = O(n^3).$$
 
@@ -122,19 +122,19 @@ Node: TA5DHAEJHJ · Lean: `TAOCP.S1_2_11.eq3`
 
 *Proof.* The proof needs $\frac13(n + \frac12)(n+1) \le n^2$ for $n \ge 1$. The left side is $\frac13 n^2 + \frac12 n + \frac16$, and $n^2 - (\frac13 n^2 + \frac12 n + \frac16) = \frac23 n^2 - \frac12 n - \frac16 = \frac16(4n^2 - 3n - 1) = \frac16(4n+1)(n-1) \ge 0$ for $n \ge 1$. Hence $S(n) \le n^3$ with $M = 1$ and $n_0 = 1$. $\square$
 
-**Example C1.1.2.11.1.7 (the leading term and an error, TAOCP eq. 1.2.11.1(4)).** For the same sum,
+**Example C1.1.2.11.1.6 (the leading term and an error, TAOCP eq. 1.2.11.1(4)).** For the same sum,
 
 $$1^2 + 2^2 + \cdots + n^2 = \frac13 n^3 + O(n^2).$$
 
 Node: TAM5S69K8G · Lean: `TAOCP.S1_2_11.eq4`
 
-*Explanation.* This is the strongest of the three statements. It gives the main term $\frac13 n^3$ exactly and bounds the rest. The rest is $\frac12 n^2 + \frac16 n$, which is $O(n^2)$ by Theorem C1.1.2.11.1.4.
+*Explanation.* This is the strongest of the three statements. It gives the main term $\frac13 n^3$ exactly and bounds the rest. The rest is $\frac12 n^2 + \frac16 n$, which is $O(n^2)$ by Theorem C1.1.2.11.1.3.
 
 *Example.* At $n = 10$ the difference $S(n) - n^3/3$ is $385 - 333.33 = 51.67$, and $n^2 = 100$, so the ratio is $0.5167$. At $n = 100$ the ratio is $5016.67/10000 = 0.5017$. It tends to $1/2$, so the best constant for large $n$ is a little over $1/2$.
 
 *Proof.* It holds that $S(n) - \frac13 n^3 = \frac12 n^2 + \frac16 n \le (\frac12 + \frac16) n^2 = \frac23 n^2$ for $n \ge 1$. So $M = 2/3$ and $n_0 = 1$. $\square$
 
-**Theorem C1.1.2.11.1.8 (a function is $O$ of itself, TAOCP eq. 1.2.11.1(5)).** For each function $f$,
+**Theorem C1.1.2.11.1.7 (a function is $O$ of itself, TAOCP eq. 1.2.11.1(5)).** For each function $f$,
 
 $$f(n) = O(f(n)).$$
 
@@ -146,7 +146,7 @@ Node: TAPPCTBPSY · Lean: `TAOCP.S1_2_11.eq5`
 
 *Proof.* The bound $|f(n)| \le 1 \cdot |f(n)|$ is true for each $n$. $\square$
 
-**Theorem C1.1.2.11.1.9 (a constant factor, TAOCP eq. 1.2.11.1(6)).** If $c$ is a constant, then
+**Theorem C1.1.2.11.1.8 (a constant factor, TAOCP eq. 1.2.11.1(6)).** If $c$ is a constant, then
 
 $$c \cdot O(f(n)) = O(f(n)).$$
 
@@ -158,7 +158,7 @@ Node: TASP3P3WPA · Lean: `TAOCP.S1_2_11.eq6`
 
 *Proof.* Let $g \in O(f)$ with constants $M$ and $n_0$. Then $|c\,g(n)| = |c|\,|g(n)| \le |c|\,M\,|f(n)|$ for $n \ge n_0$. The constant $|c| M$ is positive if $c \ne 0$ (use any positive constant if $c = 0$). So $c\,g \in O(f)$. $\square$
 
-**Theorem C1.1.2.11.1.10 (the sum of two terms of the same order, TAOCP eq. 1.2.11.1(7)).**
+**Theorem C1.1.2.11.1.9 (the sum of two terms of the same order, TAOCP eq. 1.2.11.1(7)).**
 
 $$O(f(n)) + O(f(n)) = O(f(n)).$$
 
@@ -170,7 +170,7 @@ Node: TAZEJMRFX0 · Lean: `TAOCP.S1_2_11.eq7`
 
 *Proof.* Let $u$ have the constants $(M_1, n_1)$ and $v$ the constants $(M_2, n_2)$. For $n \ge \max(n_1, n_2)$ it holds that $|u + v| \le |u| + |v| \le (M_1 + M_2)|f|$. $\square$
 
-**Theorem C1.1.2.11.1.11 (an $O$ of an $O$, TAOCP eq. 1.2.11.1(8)).**
+**Theorem C1.1.2.11.1.10 (an $O$ of an $O$, TAOCP eq. 1.2.11.1(8)).**
 
 $$O(O(f(n))) = O(f(n)).$$
 
@@ -182,7 +182,7 @@ Node: TAQD01BT8E · Lean: `TAOCP.S1_2_11.eq8`
 
 *Proof.* Let $h \in O(f)$ with the constants $(M_1, n_1)$, and let $g \in O(h)$ with the constants $(M_2, n_2)$. For $n \ge \max(n_1, n_2)$ it holds that $|g(n)| \le M_2 |h(n)| \le M_2 M_1 |f(n)|$. So $g \in O(f)$. $\square$
 
-**Theorem C1.1.2.11.1.12 (a product, TAOCP eq. 1.2.11.1(9)).**
+**Theorem C1.1.2.11.1.11 (a product, TAOCP eq. 1.2.11.1(9)).**
 
 $$O(f(n))\,O(g(n)) = O(f(n)\,g(n)).$$
 
@@ -194,7 +194,7 @@ Node: TAEMBJPWG8 · Lean: `TAOCP.S1_2_11.eq9`
 
 *Proof.* Let $u \in O(f)$ with $(M_1, n_1)$ and $v \in O(g)$ with $(M_2, n_2)$. For $n \ge \max(n_1, n_2)$ it holds that $|uv| = |u||v| \le M_1 |f| \, M_2 |g| = M_1 M_2 |fg|$. $\square$
 
-**Theorem C1.1.2.11.1.13 (a factor comes out, TAOCP eq. 1.2.11.1(10)).**
+**Theorem C1.1.2.11.1.12 (a factor comes out, TAOCP eq. 1.2.11.1(10)).**
 
 $$O(f(n)\,g(n)) = f(n)\,O(g(n)).$$
 
@@ -206,17 +206,17 @@ Node: TAXVEXFG67 · Lean: `TAOCP.S1_2_11.eq10`, `TAOCP.S1_2_11.eq10_rev`
 
 *Proof.* The inclusion from right to left: let $u \in O(g)$ with $(M, n_0)$. For $n \ge n_0$, $|f(n)u(n)| \le M |f(n) g(n)|$. So $fu \in O(fg)$. The inclusion from left to right: let $h \in O(fg)$ with $(M, n_0)$. Define $u(n) = h(n)/f(n)$ if $f(n) \ne 0$ and $u(n) = 0$ if $f(n) = 0$. For $n \ge n_0$, if $f(n) \ne 0$ then $|u(n)| = |h(n)|/|f(n)| \le M|g(n)|$. If $f(n) = 0$ then $|h(n)| \le M \cdot 0 = 0$, so $h(n) = 0 = f(n) u(n)$, and $|u(n)| = 0 \le M|g(n)|$. So $u \in O(g)$ and $h = fu \in f \cdot O(g)$. $\square$
 
-**Definition C1.1.2.11.1.14 (the symbol $O$ for a complex variable near zero, TAOCP Section 1.2.11.1).** Let $f$ be a function of a complex variable $z$. Sums, products and equations with the symbol $O(f(z))$ are read as in Definition C1.1.2.11.1.1. Here a function $g$ belongs to $O(f(z))$ when two positive numbers $M$ and $r$ exist such that
+**Definition C1.1.2.11.1.13 (the symbol $O$ for a complex variable near zero, TAOCP Section 1.2.11.1).** Let $f$ be a function of a complex variable $z$. Sums, products and equations with the symbol $O(f(z))$ are read as in Definition C1.1.2.11.1.1. Here a function $g$ belongs to $O(f(z))$ when two positive numbers $M$ and $r$ exist such that
 
 $$|g(z)| \le M\,|f(z)| \qquad \text{whenever } |z| < r.$$
 
 Node: none
 
-*Explanation.* This is the same idea with a different limit. Now $z$ goes to $0$, and the bound holds inside a disc of radius $r$. All the rules of eqs. (5) to (10) hold in the same form, with the same proofs: replace "$n \ge n_0$" by "$|z| < r$" and take the smaller of two radii where a proof takes the larger of two $n_0$. A third form, with $x \to \infty$ over the real numbers, is used in Lemma C1.1.2.11.1.21.
+*Explanation.* This is the same idea with a different limit. Now $z$ goes to $0$, and the bound holds inside a disc of radius $r$. All the rules of eqs. (5) to (10) hold in the same form, with the same proofs: replace "$n \ge n_0$" by "$|z| < r$" and take the smaller of two radii where a proof takes the larger of two $n_0$. A third form, with $x \to \infty$ over the real numbers, is used in Lemma C1.1.2.11.1.20.
 
 *Example.* The function $\sin z$ is in $O(z)$. For $|z| < 1$ the series $z - z^3/3! + z^5/5! - \cdots$ gives $|\sin z| \le |z| \sum_{k \ge 0} 1/(2k+1)! = |z| \sinh 1 < 1.18\,|z|$. So $M = 1.18$ and $r = 1$ work.
 
-**Theorem C1.1.2.11.1.15 (a convergent power series, TAOCP eq. 1.2.11.1(11)).** Let $g(z) = \sum_{k \ge 0} a_k z^k$ be a power series that converges at one point $z_0 \ne 0$. Then for each integer $m \ge 0$
+**Theorem C1.1.2.11.1.14 (a convergent power series, TAOCP eq. 1.2.11.1(11)).** Let $g(z) = \sum_{k \ge 0} a_k z^k$ be a power series that converges at one point $z_0 \ne 0$. Then for each integer $m \ge 0$
 
 $$g(z) = a_0 + a_1 z + \cdots + a_m z^m + O(z^{m+1}).$$
 
@@ -232,19 +232,19 @@ $$\left|\sum_{k > m} a_k z^k\right| \le \sum_{k > m} |a_k z_0^k|\, q^k \le B \su
 
 (The sum $\sum_{k \ge 0} a_k z^k$ converges at $z$, since the comparison with the geometric series shows that it converges absolutely.) So the tail is in $O(z^{m+1})$ with $M = 2B/|z_0|^{m+1}$ and $r = |z_0|/2$. $\square$
 
-**Theorem C1.1.2.11.1.16 (the exponential, TAOCP eq. 1.2.11.1(12)).** For each $m \ge 0$,
+**Theorem C1.1.2.11.1.15 (the exponential, TAOCP eq. 1.2.11.1(12)).** For each $m \ge 0$,
 
 $$e^z = 1 + z + \frac{z^2}{2!} + \cdots + \frac{z^m}{m!} + O(z^{m+1}).$$
 
 Node: TAJ9YJDR17 · Lean: `TAOCP.S1_2_11.eq12`, `TAOCP.S1_2_11.eq12_real`
 
-*Explanation.* The exponential series converges for all $z$, so Theorem C1.1.2.11.1.15 applies with any $z_0$. For real $z \ge 0$ there is a sharper bound: $0 \le e^z - \sum_{k \le m} z^k/k! \le z^{m+1} e^z/(m+1)!$, since $(m+1+j)! \ge (m+1)!\,j!$.
+*Explanation.* The exponential series converges for all $z$, so Theorem C1.1.2.11.1.14 applies with any $z_0$. For real $z \ge 0$ there is a sharper bound: $0 \le e^z - \sum_{k \le m} z^k/k! \le z^{m+1} e^z/(m+1)!$, since $(m+1+j)! \ge (m+1)!\,j!$.
 
 *Example.* Let $m = 3$ and $z = 0.1$. The partial sum is $1 + 0.1 + 0.005 + 0.000166667 = 1.105166667$. The value is $e^{0.1} = 1.105170918$. The error is $4.251 \cdot 10^{-6}$, and the next term of the series $z^4/24 = 4.167 \cdot 10^{-6}$ is close to it, as the sharper bound predicts: the bound is $10^{-4} \cdot 1.1052/24 = 4.60 \cdot 10^{-6}$.
 
-*Proof.* Take $a_k = 1/k!$ and $z_0 = 1$ in Theorem C1.1.2.11.1.15. The series converges by the ratio test, since $a_{k+1}/a_k = 1/(k+1) \to 0$. $\square$
+*Proof.* Take $a_k = 1/k!$ and $z_0 = 1$ in Theorem C1.1.2.11.1.14. The series converges by the ratio test, since $a_{k+1}/a_k = 1/(k+1) \to 0$. $\square$
 
-**Theorem C1.1.2.11.1.17 (the logarithm, TAOCP eq. 1.2.11.1(13)).** For each $m \ge 1$,
+**Theorem C1.1.2.11.1.16 (the logarithm, TAOCP eq. 1.2.11.1(13)).** For each $m \ge 1$,
 
 $$\ln(1 + z) = z - \frac{z^2}{2} + \cdots + \frac{(-1)^{m+1}}{m}\, z^m + O(z^{m+1}).$$
 
@@ -254,9 +254,9 @@ Node: TA92HN8ZFR · Lean: `TAOCP.S1_2_11.eq13`, `TAOCP.S1_2_11.eq13_real`
 
 *Example.* Let $m = 3$ and $z = 0.1$. The partial sum is $0.1 - 0.005 + 0.000333333 = 0.095333333$ and $\ln 1.1 = 0.0953101798$. The error is $-2.315 \cdot 10^{-5}$, which is close to the next term $-z^4/4 = -2.5 \cdot 10^{-5}$.
 
-*Proof.* It holds that $\ln(1 + z) = \sum_{k \ge 1} (-1)^{k+1} z^k/k$ for $|z| < 1$, as the integral of $1/(1+t) = \sum (-t)^k$ from $0$ to $z$ (Section 1.2.9). The series converges at $z_0 = 1/2$. Theorem C1.1.2.11.1.15 gives the claim. $\square$
+*Proof.* It holds that $\ln(1 + z) = \sum_{k \ge 1} (-1)^{k+1} z^k/k$ for $|z| < 1$, as the integral of $1/(1+t) = \sum (-t)^k$ from $0$ to $z$ (Section 1.2.9). The series converges at $z_0 = 1/2$. Theorem C1.1.2.11.1.14 gives the claim. $\square$
 
-**Theorem C1.1.2.11.1.18 (the binomial series, TAOCP eq. 1.2.11.1(14)).** For each real or complex $\alpha$ and each $m \ge 0$,
+**Theorem C1.1.2.11.1.17 (the binomial series, TAOCP eq. 1.2.11.1(14)).** For each real or complex $\alpha$ and each $m \ge 0$,
 
 $$(1 + z)^{\alpha} = 1 + \alpha z + \binom{\alpha}{2} z^2 + \cdots + \binom{\alpha}{m} z^m + O(z^{m+1}).$$
 
@@ -266,9 +266,9 @@ Node: TA9RPN3V4M · Lean: `TAOCP.S1_2_11.eq14` (partial)
 
 *Example.* Take $\alpha = 1/2$, $m = 2$ and $z = 0.1$. The coefficients are $\binom{1/2}{1} = 1/2$ and $\binom{1/2}{2} = -1/8$. The partial sum is $1 + 0.05 - 0.00125 = 1.04875$ and $\sqrt{1.1} = 1.048808848$. The error is $5.885 \cdot 10^{-5}$, close to the next term $\binom{1/2}{3} z^3 = z^3/16 = 6.25 \cdot 10^{-5}$.
 
-*Proof.* The series $\sum \binom{\alpha}{k} z^k$ has the ratio $|\binom{\alpha}{k+1}/\binom{\alpha}{k}| = |\alpha - k|/(k+1) \to 1$ of consecutive coefficients, so it converges for $|z| < 1$ and in particular at $z_0 = 1/2$. Its sum is $(1+z)^\alpha$ for $|z| < 1$ (Section 1.2.9). Theorem C1.1.2.11.1.15 gives the claim. $\square$
+*Proof.* The series $\sum \binom{\alpha}{k} z^k$ has the ratio $|\binom{\alpha}{k+1}/\binom{\alpha}{k}| = |\alpha - k|/(k+1) \to 1$ of consecutive coefficients, so it converges for $|z| < 1$ and in particular at $z_0 = 1/2$. Its sum is $(1+z)^\alpha$ for $|z| < 1$ (Section 1.2.9). Theorem C1.1.2.11.1.14 gives the claim. $\square$
 
-**Theorem C1.1.2.11.1.19 (the series of the harmonic numbers, TAOCP eq. 1.2.11.1(15)).** For each $m \ge 1$, with $H_k = 1 + 1/2 + \cdots + 1/k$,
+**Theorem C1.1.2.11.1.18 (the series of the harmonic numbers, TAOCP eq. 1.2.11.1(15)).** For each $m \ge 1$, with $H_k = 1 + 1/2 + \cdots + 1/k$,
 
 $$\frac{1}{1 - z} \ln \frac{1}{1 - z} = z + H_2 z^2 + \cdots + H_m z^m + O(z^{m+1}).$$
 
@@ -278,9 +278,9 @@ Node: TAC9CS23R1 · Lean: not yet stated
 
 *Example.* Take $m = 3$ and $z = 0.1$. The partial sum is $0.1 + 1.5 \cdot 0.01 + (11/6) \cdot 0.001 = 0.116833333$. The left side is $\ln(1/0.9)/0.9 = 0.117067240$. The error is $2.339 \cdot 10^{-4}$, and the next term $H_4 z^4 = (25/12) \cdot 10^{-4} = 2.083 \cdot 10^{-4}$ is of the same size.
 
-*Proof.* The product of $1/(1-z) = \sum_{j \ge 0} z^j$ and $\ln(1/(1-z)) = \sum_{k \ge 1} z^k/k$ has the coefficient of $z^n$ equal to $\sum_{k=1}^{n} 1/k = H_n$, since $z^k/k$ pairs with $z^{n-k}$. Both series converge for $|z| < 1$, so the product converges there and equals the left side. At $z_0 = 1/2$ the terms $H_n 2^{-n}$ tend to $0$ because $H_n \le n$. Theorem C1.1.2.11.1.15 gives the claim. $\square$
+*Proof.* The product of $1/(1-z) = \sum_{j \ge 0} z^j$ and $\ln(1/(1-z)) = \sum_{k \ge 1} z^k/k$ has the coefficient of $z^n$ equal to $\sum_{k=1}^{n} 1/k = H_n$, since $z^k/k$ pairs with $z^{n-k}$. Both series converge for $|z| < 1$, so the product converges there and equals the left side. At $z_0 = 1/2$ the terms $H_n 2^{-n}$ tend to $0$ because $H_n \le n$. Theorem C1.1.2.11.1.14 gives the claim. $\square$
 
-**Lemma C1.1.2.11.1.20 (the Stirling numbers of a real argument, TAOCP Section 1.2.11.1).** For each integer $k \ge 0$ there are polynomials $\sigma_k(r)$ and $\tau_k(r)$ in $r$, of degree at most $2k$, with $\sigma_k(n) = \left[{n \atop n-k}\right]$ for all integers $n \ge 0$ and $\tau_k(n) = \left\{{n \atop n-k}\right\}$ for all integers $n \ge k$. For real $r$ the book writes $\left[{r \atop r-k}\right]$ and $\left\{{r \atop r-k}\right\}$ for $\sigma_k(r)$ and $\tau_k(r)$. The first ones are
+**Lemma C1.1.2.11.1.19 (the Stirling numbers of a real argument, TAOCP Section 1.2.11.1).** For each integer $k \ge 0$ there are polynomials $\sigma_k(r)$ and $\tau_k(r)$ in $r$, of degree at most $2k$, with $\sigma_k(n) = \left[{n \atop n-k}\right]$ for all integers $n \ge 0$ and $\tau_k(n) = \left\{{n \atop n-k}\right\}$ for all integers $n \ge k$. For real $r$ the book writes $\left[{r \atop r-k}\right]$ and $\left\{{r \atop r-k}\right\}$ for $\sigma_k(r)$ and $\tau_k(r)$. The first ones are
 
 $$\sigma_0 = \tau_0 = 1, \qquad \sigma_1 = \tau_1 = \frac{r(r-1)}{2},$$
 $$\sigma_2 = \frac{r(r-1)(r-2)(3r-1)}{24}, \qquad \tau_2 = \frac{r(r-1)(r-2)(3r-5)}{24},$$
@@ -298,7 +298,7 @@ Second kind. The recursion $\left\{{n \atop m}\right\} = m \left\{{n-1 \atop m}\
 
 The table is the result of this computation for $k \le 3$. Each entry was checked against the integer values $n = 0, \ldots, 12$ of the Stirling numbers. $\square$
 
-**Lemma C1.1.2.11.1.21 (the ratio of two gamma values, a tool of C1 for TAOCP eqs. 1.2.11.1(16) and (17)).** Let $s$ be real and $m \ge 0$ an integer. As $x \to \infty$ through the real numbers,
+**Lemma C1.1.2.11.1.20 (the ratio of two gamma values, a tool of C1 for TAOCP eqs. 1.2.11.1(16) and (17)).** Let $s$ be real and $m \ge 0$ an integer. As $x \to \infty$ through the real numbers,
 
 $$\frac{\Gamma(x + s)}{\Gamma(x)} = x^s \left(1 + \sum_{k=1}^{m} \sigma_k(s)\, x^{-k}\right) + O\!\left(x^{s-m-1}\right).$$
 
@@ -306,7 +306,7 @@ Node: none
 
 *Explanation.* This is the form of eq. (16) for real $x$. For the integer $x = n$ the left side is $n^{\overline{s}}$, the rising power of $n$ with a real exponent $s$ (Section 1.2.5 defines $n^{\overline{s}} = \Gamma(n+s)/\Gamma(n)$). The lemma has two steps. The first step uses the series of Stirling to show that an expansion exists, with coefficients $c_k(s)$ that are polynomials in $s$. The second step shows that $c_k = \sigma_k$ by a comparison with integer $s$.
 
-*Example.* Take $s = -1$. Then $\Gamma(x - 1)/\Gamma(x) = 1/(x - 1) = x^{-1}(1 + x^{-1} + x^{-2} + \cdots)$, and the coefficients are $1, 1, 1, \ldots$. The polynomials give $\sigma_1(-1) = (-1)(-2)/2 = 1$ and $\sigma_2(-1) = (-1)(-2)(-3)(-4)/24 = 1$. For $s = 1/2$ the coefficients are $1, -1/8, 1/128, 5/1024$ (Lemma C1.1.2.11.1.20), and a numeric check at $x = 100$ gives $\Gamma(100.5)/\Gamma(100) = 9.98750786126$ against $10 \cdot (1 - 0.00125 + 0.00000078125 + 0.00000000488) = 9.98750786133$.
+*Example.* Take $s = -1$. Then $\Gamma(x - 1)/\Gamma(x) = 1/(x - 1) = x^{-1}(1 + x^{-1} + x^{-2} + \cdots)$, and the coefficients are $1, 1, 1, \ldots$. The polynomials give $\sigma_1(-1) = (-1)(-2)/2 = 1$ and $\sigma_2(-1) = (-1)(-2)(-3)(-4)/24 = 1$. For $s = 1/2$ the coefficients are $1, -1/8, 1/128, 5/1024$ (Lemma C1.1.2.11.1.19), and a numeric check at $x = 100$ gives $\Gamma(100.5)/\Gamma(100) = 9.98750786126$ against $10 \cdot (1 - 0.00125 + 0.00000078125 + 0.00000000488) = 9.98750786133$.
 
 *Proof.* Step 1. The series of Stirling holds also with a shift. The book proves the case of $n!$ in eqs. 1.2.11.2(18) and (19), and Euler's summation formula of Section 1.2.11.2, used on $\ln(x + s + k)$ for $k \ge 0$, gives the shifted form in the same way. For fixed real $s$,
 
@@ -318,15 +318,15 @@ $$\ln \frac{\Gamma(x+s)}{\Gamma(x)} = s \ln x + u(x), \qquad u(x) = \sum_{j=1}^{
 
 Each $a_j$ is a polynomial in $s$ of degree $j + 1$. Since $u(x) = O(1/x) \to 0$, eq. (12) gives $e^{u} = \sum_{l \le m} u^l/l! + O(u^{m+1})$. Expand the powers of the sum in $u$ and drop the terms of order $x^{-m-1}$ and higher. This gives $e^{u(x)} = 1 + \sum_{k=1}^{m} c_k(s)\, x^{-k} + O(x^{-m-1})$. Each $c_k(s)$ is a sum of products $\prod a_{j_t}(s)$ with $\sum j_t = k$, so it is a polynomial in $s$ of degree at most $\sum (j_t + 1) \le 2k$. Multiply by $x^s$.
 
-Step 2. Let $s$ be an integer with $s \ge 0$. Then $\Gamma(x+s)/\Gamma(x) = x(x+1)\cdots(x+s-1) = \sum_{k=0}^{s} \sigma_k(s) x^{s-k}$ exactly, by Lemma C1.1.2.11.1.20. So $x^s \sum_{k \le m} (c_k(s) - \sigma_k(s))\, x^{-k} = O(x^{s-m-1})$, with $\sigma_k(s) = 0$ for $k > s$ (which the lemma gives). A sum $\sum_{k \le m} w_k x^{-k}$ that is $O(x^{-m-1})$ has all $w_k = 0$: if $w_j$ is the first nonzero one, multiply by $x^j$ and let $x \to \infty$ to get $w_j = 0$. Hence $c_k(s) = \sigma_k(s)$ for every integer $s \ge 0$. Two polynomials in $s$ that agree at all nonnegative integers are equal, so $c_k = \sigma_k$. $\square$
+Step 2. Let $s$ be an integer with $s \ge 0$. Then $\Gamma(x+s)/\Gamma(x) = x(x+1)\cdots(x+s-1) = \sum_{k=0}^{s} \sigma_k(s) x^{s-k}$ exactly, by Lemma C1.1.2.11.1.19. So $x^s \sum_{k \le m} (c_k(s) - \sigma_k(s))\, x^{-k} = O(x^{s-m-1})$, with $\sigma_k(s) = 0$ for $k > s$ (which the lemma gives). A sum $\sum_{k \le m} w_k x^{-k}$ that is $O(x^{-m-1})$ has all $w_k = 0$: if $w_j$ is the first nonzero one, multiply by $x^j$ and let $x \to \infty$ to get $w_j = 0$. Hence $c_k(s) = \sigma_k(s)$ for every integer $s \ge 0$. Two polynomials in $s$ that agree at all nonnegative integers are equal, so $c_k = \sigma_k$. $\square$
 
-**Theorem C1.1.2.11.1.22 (the rising power by powers, TAOCP eq. 1.2.11.1(16)).** Let $n^{\overline{r}} = \Gamma(n+r)/\Gamma(n)$ be the rising power of Section 1.2.5, and let $\left[{r \atop r-k}\right] = \sigma_k(r)$ be the polynomial of Lemma C1.1.2.11.1.20. For each real $r$ and each integer $m \ge 0$, as $n \to \infty$,
+**Theorem C1.1.2.11.1.21 (the rising power by powers, TAOCP eq. 1.2.11.1(16)).** Let $n^{\overline{r}} = \Gamma(n+r)/\Gamma(n)$ be the rising power of Section 1.2.5, and let $\left[{r \atop r-k}\right] = \sigma_k(r)$ be the polynomial of Lemma C1.1.2.11.1.19. For each real $r$ and each integer $m \ge 0$, as $n \to \infty$,
 
 $$n^{\overline{r}} = \sum_{k=0}^{m} \left[{r \atop r-k}\right] n^{r-k} + O\!\left(n^{r-m-1}\right).$$
 
 Node: TAY1623TM5 · Lean: not yet stated
 
-*Explanation.* For a nonnegative integer $r$ the rising power $n(n+1)\cdots(n+r-1)$ is a polynomial, and its coefficients are the Stirling numbers of the first kind. The formula says that the same coefficients, extended to real $r$ by Lemma C1.1.2.11.1.20, give the correct expansion of $n^{\overline{r}}$ in powers of $n$, even when $r$ is not an integer. If $r$ is an integer, the sum stops at $k = r$, and the error is $0$ for $m \ge r$. For a negative integer $r$ the full series converges once $n$ exceeds $|r|$. For $r = -1$ it holds that $n^{\overline{-1}} = 1/(n-1) = n^{-1} + n^{-2} + n^{-3} + \cdots$, and $\sigma_k(-1) = 1$ for all $k$.
+*Explanation.* For a nonnegative integer $r$ the rising power $n(n+1)\cdots(n+r-1)$ is a polynomial, and its coefficients are the Stirling numbers of the first kind. The formula says that the same coefficients, extended to real $r$ by Lemma C1.1.2.11.1.19, give the correct expansion of $n^{\overline{r}}$ in powers of $n$, even when $r$ is not an integer. If $r$ is an integer, the sum stops at $k = r$, and the error is $0$ for $m \ge r$. For a negative integer $r$ the full series converges once $n$ exceeds $|r|$. For $r = -1$ it holds that $n^{\overline{-1}} = 1/(n-1) = n^{-1} + n^{-2} + n^{-3} + \cdots$, and $\sigma_k(-1) = 1$ for all $k$.
 
 The sum is not a convergent series in general. For $r = 1/2$ the coefficients $\sigma_k(1/2)$ become large. Exact fractions give the terms $|\sigma_k(1/2)|\,2^{-k}$ at $n = 2$: $0.0625$ for $k = 1$, $0.00061$ for $k = 3$, $2.1 \cdot 10^{-7}$ for $k = 10$ and $9.9 \cdot 10^{-8}$ for $k = 14$, which is the smallest. After that the terms rise: $303$ for $k = 44$ and $47620$ for $k = 48$. So the series diverges, as the book says for each $n$, and exercise 1.2.11.1-12 proves it. Each truncation is still right.
 
@@ -341,9 +341,9 @@ The sum is not a convergent series in general. For $r = 1/2$ the coefficients $\
 
 The last column tends to the next coefficient $\sigma_{m+1}(1/2)$, which is $-0.125$, $0.00781$, $0.00488$ and $-0.00064$ for $m = 0, 1, 2, 3$. So the error is the next term, up to a factor that tends to $1$.
 
-*Proof.* Put $s = r$ and $x = n$ in Lemma C1.1.2.11.1.21 and multiply the sum by $n^r$ term by term. The remainder is $O(n^{r-m-1})$ already. $\square$
+*Proof.* Put $s = r$ and $x = n$ in Lemma C1.1.2.11.1.20 and multiply the sum by $n^r$ term by term. The remainder is $O(n^{r-m-1})$ already. $\square$
 
-**Theorem C1.1.2.11.1.23 (the falling power by powers, TAOCP eq. 1.2.11.1(17)).** Let $n^{\underline{r}} = \Gamma(n+1)/\Gamma(n+1-r)$ be the falling power for real $r$ (it is $n(n-1)\cdots(n-r+1)$ for a nonnegative integer $r$), and let $\left[{r \atop r-k}\right] = \sigma_k(r)$ be the polynomial of Lemma C1.1.2.11.1.20. For each real $r$ and each integer $m \ge 0$, as $n \to \infty$,
+**Theorem C1.1.2.11.1.22 (the falling power by powers, TAOCP eq. 1.2.11.1(17)).** Let $n^{\underline{r}} = \Gamma(n+1)/\Gamma(n+1-r)$ be the falling power for real $r$ (it is $n(n-1)\cdots(n-r+1)$ for a nonnegative integer $r$), and let $\left[{r \atop r-k}\right] = \sigma_k(r)$ be the polynomial of Lemma C1.1.2.11.1.19. For each real $r$ and each integer $m \ge 0$, as $n \to \infty$,
 
 $$n^{\underline{r}} = \sum_{k=0}^{m} (-1)^k \left[{r \atop r-k}\right] n^{r-k} + O\!\left(n^{r-m-1}\right).$$
 
@@ -362,7 +362,7 @@ Node: TAGS7CH2PT · Lean: not yet stated
 
 The last column tends to the next coefficient $(-1)^{m+1}\sigma_{m+1}(1/2)$, which is $0.125$, $0.00781$, $-0.00488$ and $-0.00064$ for $m = 0, 1, 2, 3$.
 
-*Proof.* Put $x = n + 1 - r$. Then $n^{\underline{r}} = \Gamma(x + r)/\Gamma(x)$, and Lemma C1.1.2.11.1.21 gives $n^{\underline{r}} = \sum_{k \le m} \sigma_k(r)\, x^{r-k} + O(x^{r-m-1})$. Write $x^{r-k} = n^{r-k}(1 + (1-r)/n)^{r-k}$ and expand by eq. (14): $x^{r-k} = n^{r-k} \sum_{l \le m-k} \binom{r-k}{l}(1-r)^l n^{-l} + O(n^{r-m-1})$. Collect the powers of $n$. This gives $n^{\underline{r}} = \sum_{i \le m} d_i(r)\, n^{r-i} + O(n^{r-m-1})$ with $d_i(r) = \sum_{k+l=i} \sigma_k(r) \binom{r-k}{l}(1-r)^l$, a polynomial in $r$. For an integer $r \ge 0$ the falling power is the polynomial $\sum_i (-1)^i \sigma_i(r)\, n^{r-i}$ by eq. 1.2.6(44), so $d_i(r) = (-1)^i \sigma_i(r)$ at all integers $r \ge 0$ by the uniqueness of the coefficients (see the proof of Lemma C1.1.2.11.1.21). Two polynomials that agree at all nonnegative integers are equal. So $d_i = (-1)^i \sigma_i$ for all real $r$. $\square$
+*Proof.* Put $x = n + 1 - r$. Then $n^{\underline{r}} = \Gamma(x + r)/\Gamma(x)$, and Lemma C1.1.2.11.1.20 gives $n^{\underline{r}} = \sum_{k \le m} \sigma_k(r)\, x^{r-k} + O(x^{r-m-1})$. Write $x^{r-k} = n^{r-k}(1 + (1-r)/n)^{r-k}$ and expand by eq. (14): $x^{r-k} = n^{r-k} \sum_{l \le m-k} \binom{r-k}{l}(1-r)^l n^{-l} + O(n^{r-m-1})$. Collect the powers of $n$. This gives $n^{\underline{r}} = \sum_{i \le m} d_i(r)\, n^{r-i} + O(n^{r-m-1})$ with $d_i(r) = \sum_{k+l=i} \sigma_k(r) \binom{r-k}{l}(1-r)^l$, a polynomial in $r$. For an integer $r \ge 0$ the falling power is the polynomial $\sum_i (-1)^i \sigma_i(r)\, n^{r-i}$ by eq. 1.2.6(44), so $d_i(r) = (-1)^i \sigma_i(r)$ at all integers $r \ge 0$ by the uniqueness of the coefficients (see the proof of Lemma C1.1.2.11.1.20). Two polynomials that agree at all nonnegative integers are equal. So $d_i = (-1)^i \sigma_i$ for all real $r$. $\square$
 
 *The inverse expansion.* The same method expands the power $n^r$ in falling powers: for each real $r$ and each integer $m \ge 0$,
 
@@ -376,7 +376,7 @@ $$\sum_{k \le m} \tau_k(r)\, n^{\underline{r-k}} = \sum_{k \le m} \tau_k(r) \sum
 
 with $w_j(r) = \sum_{k+i=j} (-1)^i \tau_k(r)\, \sigma_i(r-k)$, a polynomial in $r$. Claim: $w_0 = 1$ and $w_j = 0$ for $j \ge 1$. It holds that $w_0 = \tau_0 \sigma_0 = 1$. Let $r \ge j \ge 1$ be an integer. Then $n^r = \sum_{k=0}^{r} \left\{{r \atop r-k}\right\} n^{\underline{r-k}}$ exactly by eq. 1.2.6(45), and each falling power is the polynomial $\sum_i (-1)^i \left[{r-k \atop r-k-i}\right] n^{r-k-i}$ of eq. 1.2.6(44). The coefficient of $n^{r-j}$ on the right is $w_j(r)$, and on the left it is $0$ for $j \ge 1$. So $w_j$ vanishes at all integers $r \ge j$, and it is the zero polynomial. Therefore the sum is $n^r + O(n^{r-m-1})$. $\square$
 
-**Theorem C1.1.2.11.1.24 (the $n$th root of $n$, TAOCP eq. 1.2.11.1(18)).** For all integers $n \ge 1$, with $x = \ln n / n$,
+**Theorem C1.1.2.11.1.23 (the $n$th root of $n$, TAOCP eq. 1.2.11.1(18)).** For all integers $n \ge 1$, with $x = \ln n / n$,
 
 $$\sqrt[n]{n} = e^{x} = 1 + \frac{\ln n}{n} + O\!\left(\left(\frac{\ln n}{n}\right)^{2}\right), \qquad 0 \le \sqrt[n]{n} - 1 - \frac{\ln n}{n} \le \left(\frac{\ln n}{n}\right)^{2}.$$
 
@@ -394,7 +394,7 @@ The sequence has its maximum at $n = 3$ and decreases to $1$ from there on. At $
 
 *Proof.* Let $0 \le x \le 1$. The series gives $e^x - 1 - x = \sum_{k \ge 2} x^k/k! \le x^2 \sum_{k \ge 2} 1/k! = x^2 (e - 2) < x^2$, because $x^k \le x^2$ for $k \ge 2$ and $0 \le x \le 1$. The function $\ln t/t$ has the derivative $(1 - \ln t)/t^2$, so it has its maximum $1/e$ at $t = e$. Hence $0 \le \ln n/n \le 1/e < 1$ for $n \ge 1$, and the bound applies with $x = \ln n / n$. So $M = 1$ and $n_0 = 1$. The same derivative is negative for $t > e$, so $\ln n/n$ decreases for $n \ge 3$, and so does $\sqrt[n]{n} = e^{\ln n/n}$. It tends to $e^0 = 1$ because $\ln n/n \to 0$ (exercise 1.2.11.1-8). $\square$
 
-**Theorem C1.1.2.11.1.25 (the size of $n(\sqrt[n]{n} - 1)$, TAOCP eq. 1.2.11.1(19)).** For all integers $n \ge 1$,
+**Theorem C1.1.2.11.1.24 (the size of $n(\sqrt[n]{n} - 1)$, TAOCP eq. 1.2.11.1(19)).** For all integers $n \ge 1$,
 
 $$n\left(\sqrt[n]{n} - 1\right) = \ln n + O\!\left(\frac{(\ln n)^2}{n}\right), \qquad 0 \le n\left(\sqrt[n]{n} - 1\right) - \ln n \le \frac{(\ln n)^2}{n}.$$
 
@@ -404,9 +404,9 @@ Node: TAMV62YZHH · Lean: `TAOCP.S1_2_11.eq19`
 
 *Example.* At $n = 10$: $n(\sqrt[n]{n} - 1) = 2.589254$, $\ln 10 = 2.302585$, and the difference is $0.286669$ against the bound $(\ln 10)^2/10 = 0.530190$. At $n = 1000$ the value is $6.931669$, $\ln 1000 = 6.907755$ and the difference is $0.023914$ against the bound $0.047717$. At $n = 10^6$ the ratio of the difference to the bound is $0.500002$.
 
-*Proof.* Multiply the inequality of Theorem C1.1.2.11.1.24 by $n$: $0 \le n(\sqrt[n]{n} - 1) - \ln n \le n (\ln n/n)^2 = (\ln n)^2/n$. $\square$
+*Proof.* Multiply the inequality of Theorem C1.1.2.11.1.23 by $n$: $0 \le n(\sqrt[n]{n} - 1) - \ln n \le n (\ln n/n)^2 = (\ln n)^2/n$. $\square$
 
-**Definition C1.1.2.11.1.26 (lower bound and exact order, TAOCP Section 1.2.11.1).** Let $f$ and $g$ be functions of $n$. Write $g(n) = \Omega(f(n))$ when two positive numbers $L$ and $n_0$ exist with the lower bound $L\,|f(n)| \le |g(n)|$ at every $n \ge n_0$. Write $g(n) = \Theta(f(n))$ if both $g(n) = O(f(n))$ and $g(n) = \Omega(f(n))$.
+**Definition C1.1.2.11.1.25 (lower bound and exact order, TAOCP Section 1.2.11.1).** Let $f$ and $g$ be functions of $n$. Write $g(n) = \Omega(f(n))$ when two positive numbers $L$ and $n_0$ exist with the lower bound $L\,|f(n)| \le |g(n)|$ at every $n \ge n_0$. Write $g(n) = \Theta(f(n))$ if both $g(n) = O(f(n))$ and $g(n) = \Omega(f(n))$.
 
 Node: TAKKBTFWYX · Lean: `TAOCP.BigOmegaWith`, `TAOCP.S1_2_11.IsOmega`
 
@@ -414,9 +414,9 @@ Node: TAKKBTFWYX · Lean: `TAOCP.BigOmegaWith`, `TAOCP.S1_2_11.IsOmega`
 
 *Example.* The function $g(n) = (n^2 + n)/2$ is $\Omega(n^2)$ with $L = 1/2$ and $n_0 = 1$, since $(n^2 + n)/2 \ge n^2/2$. It is also $O(n^2)$ with $M = 1$, since $n \le n^2$. So it is $\Theta(n^2)$. It is not $\Omega(n^3)$, since the ratio $g(n)/n^3$ tends to $0$. For the function $\ln n$ and the harmonic numbers it holds that $H_n = \Theta(\ln n)$ with $L = 1$, $M = 1 + 1/\ln 2 = 2.4427$ and $n_0 = 2$: at $n = 2$ the ratio $H_n/\ln n$ is $1.5/0.6931 = 2.164$, and at $n = 1000$ it is $7.4855/6.9078 = 1.084$.
 
-*Proof that the example is correct.* For $n \ge 2$ it holds that $H_n \ge \ln(n+1) > \ln n$, since $H_n = \sum_{k \le n} 1/k \ge \sum_{k \le n} \int_k^{k+1} dt/t = \ln(n+1)$. Also $H_n \le 1 + \ln n$, since $H_n - 1 = \sum_{k=2}^{n} 1/k \le \sum_{k=2}^{n} \int_{k-1}^{k} dt/t = \ln n$. (Theorem C1.1.2.11.1.3 alone gives only $H_n < \ln n + \gamma + 1/n$, which is larger than $1 + \ln n$ at $n = 2$.) Further $1 \le \ln n/\ln 2$ for $n \ge 2$, so $H_n \le (1/\ln 2 + 1) \ln n$. $\square$
+*Proof that the example is correct.* For $n \ge 2$ it holds that $H_n \ge \ln(n+1) > \ln n$, since $H_n = \sum_{k \le n} 1/k \ge \sum_{k \le n} \int_k^{k+1} dt/t = \ln(n+1)$. Also $H_n \le 1 + \ln n$, since $H_n - 1 = \sum_{k=2}^{n} 1/k \le \sum_{k=2}^{n} \int_{k-1}^{k} dt/t = \ln n$. (Theorem C1.1.2.11.1.2 alone gives only $H_n < \ln n + \gamma + 1/n$, which is larger than $1 + \ln n$ at $n = 2$.) Further $1 \le \ln n/\ln 2$ for $n \ge 2$, so $H_n \le (1/\ln 2 + 1) \ln n$. $\square$
 
-**Theorem C1.1.2.11.1.27 (the lower bound, TAOCP eq. 1.2.11.1(20)).** Let $f$ and $g$ be functions of $n$. The statement below is true exactly when some $L > 0$ and some $n_0$ give $|g(n)| \ge L|f(n)|$ from $n = n_0$ on:
+**Theorem C1.1.2.11.1.26 (the lower bound, TAOCP eq. 1.2.11.1(20)).** Let $f$ and $g$ be functions of $n$. The statement below is true exactly when some $L > 0$ and some $n_0$ give $|g(n)| \ge L|f(n)|$ from $n = n_0$ on:
 
 $$g(n) = \Omega(f(n)). \tag{20}$$
 
@@ -426,9 +426,9 @@ Node: TAP9PXM23T · Lean: `TAOCP.BigOmegaWith`, `TAOCP.S1_2_11.IsOmega`
 
 *Example.* Let $g(n) = n^2 - 10n$. Then $g(n) \ge n^2/2$ when $n \ge 20$, since $n^2/2 \ge 10n$ exactly when $n \ge 20$. So $g = \Omega(n^2)$ with $L = 1/2$ and $n_0 = 20$. For $n < 20$ the bound can fail: at $n = 10$ it holds that $g(10) = 0$, while $n^2/2 = 50$. This is why the definition has $n_0$.
 
-*Proof.* The statement is the definition of $\Omega$ in Definition C1.1.2.11.1.26, so the "if and only if" is immediate. $\square$
+*Proof.* The statement is the definition of $\Omega$ in Definition C1.1.2.11.1.25, so the "if and only if" is immediate. $\square$
 
-**Theorem C1.1.2.11.1.28 (the exact order, TAOCP eq. 1.2.11.1(21)).** For functions $f$ and $g$ the equivalence below holds. Each side of it is true exactly when some $L > 0$, $M > 0$ and $n_0$ give $L|f(n)| \le |g(n)| \le M|f(n)|$ from $n = n_0$ on.
+**Theorem C1.1.2.11.1.27 (the exact order, TAOCP eq. 1.2.11.1(21)).** For functions $f$ and $g$ the equivalence below holds. Each side of it is true exactly when some $L > 0$, $M > 0$ and $n_0$ give $L|f(n)| \le |g(n)| \le M|f(n)|$ from $n = n_0$ on.
 
 $$g(n) = \Theta(f(n)) \iff g(n) = O(f(n)) \text{ and } g(n) = \Omega(f(n)). \tag{21}$$
 
@@ -440,7 +440,7 @@ Node: TAE0Z4VBP3 · Lean: `TAOCP.ThetaWith`, `TAOCP.S1_2_11.eq21`
 
 *Proof.* If $g = O(f)$ with $(M, n_1)$ and $g = \Omega(f)$ with $(L, n_2)$, then for $n \ge \max(n_1, n_2)$ both $L|f| \le |g|$ and $|g| \le M|f|$ hold. Conversely the two bounds with a common $n_0$ give the two statements. $\square$
 
-**Theorem C1.1.2.11.1.29 (the lower bound and the upper bound are dual, TAOCP exercise 1.2.11.1-13).** The statements $g = \Omega(f)$ and $f = O(g)$ are equivalent. As a consequence, $g = \Theta(f)$ holds exactly when both $g = O(f)$ and $f = O(g)$ hold.
+**Theorem C1.1.2.11.1.28 (the lower bound and the upper bound are dual, TAOCP exercise 1.2.11.1-13).** The statements $g = \Omega(f)$ and $f = O(g)$ are equivalent. As a consequence, $g = \Theta(f)$ holds exactly when both $g = O(f)$ and $f = O(g)$ hold.
 
 Node: none · Lean: `TAOCP.S1_2_11.isOmega_iff`
 
@@ -474,7 +474,7 @@ The table has the exercises of Section 1.2.11.1. The kind is the class of spec 0
 | 1.2.11.1-12 | 25 | HM | K1 | not yet stated | X1, 1.2.11.1-12 |
 | 1.2.11.1-13 | 10 | M | K2 | not yet stated | X1, 1.2.11.1-13 |
 
-The order to do them: start with 1.2.11.1-1 and 2, which test the meaning of $O$ as a set. Then do 1.2.11.1-3 and 4, which apply eqs. (6) to (10) and (12). Exercises 1.2.11.1-5 and 6 ask for a counterexample and for the error in an argument, and the constants of the definition decide both. Exercises 1.2.11.1-7 and 8 are the limits behind eq. (18), and exercise 1.2.11.1-11 is its proof. Exercises 1.2.11.1-9 and 10 extend eqs. (12) and (13) to an error that is itself an $O$. Exercise 1.2.11.1-12 proves the divergence that Theorem C1.1.2.11.1.22 shows by numbers. Exercise 1.2.11.1-13 is Theorem C1.1.2.11.1.29.
+The order to do them: start with 1.2.11.1-1 and 2, which test the meaning of $O$ as a set. Then do 1.2.11.1-3 and 4, which apply eqs. (6) to (10) and (12). Exercises 1.2.11.1-5 and 6 ask for a counterexample and for the error in an argument, and the constants of the definition decide both. Exercises 1.2.11.1-7 and 8 are the limits behind eq. (18), and exercise 1.2.11.1-11 is its proof. Exercises 1.2.11.1-9 and 10 extend eqs. (12) and (13) to an error that is itself an $O$. Exercise 1.2.11.1-12 proves the divergence that Theorem C1.1.2.11.1.21 shows by numbers. Exercise 1.2.11.1-13 is Theorem C1.1.2.11.1.28.
 
 Check for exercise 1.2.11.1-4 with $a = 3$: the value of $n(\sqrt[n]{a} - 1)$ at $n = 10, 100, 1000$ agrees with $\ln a + (\ln a)^2/(2n) + (\ln a)^3/(6n^2)$, and the error times $n^3$ is $0.0607$, close to $(\ln a)^4/24$.
 
@@ -498,7 +498,7 @@ The symbol $O$ comes from P. Bachmann, in the second volume of his *Analytische 
 
 The series of eq. (16) is a case of the asymptotic series of H. Poincaré (1886): a series that need not converge, whose partial sums have the right error order. The coefficients $\sigma_k$ and $\tau_k$ are polynomials in $r$. Graham, Knuth and Patashnik, *Concrete Mathematics* (1989), Section 6.2, write them with the help of the Stirling polynomials, which are not the $\sigma_k$ of this chapter.
 
-Eqs. (16) and (17) both expand a factorial power in ordinary powers, and both use the numbers of the first kind. The inverse expansion of Theorem C1.1.2.11.1.23, with the numbers of the second kind, is not in the section. A reader who mixes the two should note that the sign $(-1)^k$ belongs to the expansion of $n^{\underline{r}}$: for $r = 2$ the form $n^2 = n^{\underline{2}} - \left[{2 \atop 1}\right] n^{\underline{1}}$ would give $n^2 - 2n$ on the right.
+Eqs. (16) and (17) both expand a factorial power in ordinary powers, and both use the numbers of the first kind. The inverse expansion of Theorem C1.1.2.11.1.22, with the numbers of the second kind, is not in the section. A reader who mixes the two should note that the sign $(-1)^k$ belongs to the expansion of $n^{\underline{r}}$: for $r = 2$ the form $n^2 = n^{\underline{2}} - \left[{2 \atop 1}\right] n^{\underline{1}}$ would give $n^2 - 2n$ on the right.
 
 The proofs of eqs. (16) and (17) in this chapter use the series of Stirling from Section 1.2.11.2. No result of Section 1.2.11.2 uses eq. (16) or (17), so there is no circle.
 

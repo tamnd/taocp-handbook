@@ -27,7 +27,7 @@ This second file of Section 1.2.6 covers eqs. (31) to (60). It opens with Exampl
 
 ### Definitions, results and proofs
 
-**Example (the numbers $a_m$ with $n! = \sum_k a_k n^{\underline k}$, TAOCP eq. 1.2.6(31)).** There is exactly one sequence $a_0, a_1, a_2, \ldots$ of rationals such that for every integer $n \ge 0$
+**Example C1.1.2.6.31 (the numbers $a_m$ with $n! = \sum_k a_k n^{\underline k}$, TAOCP eq. 1.2.6(31)).** There is exactly one sequence $a_0, a_1, a_2, \ldots$ of rationals such that for every integer $n \ge 0$
 $$n! = a_0 + a_1n + a_2n(n-1) + a_3n(n-1)(n-2) + \cdots,$$
 and it is $a_m = \sum_{0 \le j \le m}(-1)^j/j!$.
 
@@ -39,7 +39,7 @@ Node: TATGXMVC19 · Lean: not yet stated
 
 *Proof.* Existence and uniqueness follow from the triangular shape. Since $n^{\underline k} = k!\binom{n}{k}$, the equation reads $n! = \sum_k\binom{n}{k}k!a_k$, which is eq. (32). Multiply by $\binom{m}{n}(-1)^{m-n}$ and sum over $n$ from $0$ to $m$. The right side becomes $\sum_k k!a_k\sum_n\binom{m}{n}\binom{n}{k}(-1)^{m-n}$, and the inner sum is $\delta_{km}$ by (33). So $\sum_n n!\binom{m}{n}(-1)^{m-n} = m!a_m$. Divide by $m!$ and use $\binom{m}{n}n!/m! = 1/(m-n)!$: $a_m = \sum_{n=0}^{m}(-1)^{m-n}/(m-n)! = \sum_{j=0}^{m}(-1)^j/j!$. $\square$
 
-**Lemma (the binomial form of Example 5, TAOCP eq. 1.2.6(32)).** For every integer $n \ge 0$,
+**Lemma C1.1.2.6.32 (the binomial form of Example 5, TAOCP eq. 1.2.6(32)).** For every integer $n \ge 0$,
 $$n! = \sum_k\binom{n}{k}k!\,a_k.$$
 
 Node: TA3X6XPRCT · Lean: not yet stated
@@ -50,7 +50,7 @@ Node: TA3X6XPRCT · Lean: not yet stated
 
 *Proof.* By eq. 1.2.5(2) and the definition (3), $n^{\underline k} = n(n-1)\cdots(n-k+1) = k!\binom{n}{k}$ for every integer $k \ge 0$. Put this in (31). $\square$
 
-**Theorem (the inversion sum, TAOCP eq. 1.2.6(33)).** For integers $r \ge 0$ and $n$,
+**Theorem C1.1.2.6.33 (the inversion sum, TAOCP eq. 1.2.6(33)).** For integers $r \ge 0$ and $n$,
 $$\sum_k\binom{r}{k}\binom{k}{n}(-1)^{r-k} = \binom{0}{n-r} = \delta_{nr}.$$
 
 Node: TA6WYX552Z · Lean: not yet stated
@@ -61,7 +61,7 @@ Node: TA6WYX552Z · Lean: not yet stated
 
 *Proof.* Put $s = 0$ in (23): $\sum_k\binom{r}{k}\binom{k}{n}(-1)^{r-k} = \binom{0}{n-r}$. The value of $\binom{0}{j}$ is $1$ for $j = 0$ and $0$ for any other integer $j$, by definition (3) for $j > 0$ and because $\binom{0}{j} = 0$ for $j < 0$. $\square$
 
-**Theorem (the polynomial rule, TAOCP eq. 1.2.6(34)).** For an integer $r \ge 0$ and any numbers $b_0, \ldots, b_r$,
+**Theorem C1.1.2.6.34 (the polynomial rule, TAOCP eq. 1.2.6(34)).** For an integer $r \ge 0$ and any numbers $b_0, \ldots, b_r$,
 $$\sum_k\binom{r}{k}(-1)^{r-k}(b_0 + b_1k + \cdots + b_rk^r) = r!\,b_r.$$
 
 Node: TARZSHY1GN · Lean: not yet stated
@@ -72,7 +72,7 @@ Node: TARZSHY1GN · Lean: not yet stated
 
 *Proof.* The polynomials $\binom{k}{j}$ for $0 \le j \le r$ have degree $j$ and leading coefficient $1/j!$, so they form a basis of the polynomials of degree at most $r$: subtract a multiple of $\binom{k}{r}$ to remove $k^r$, then of $\binom{k}{r-1}$, and so on. Hence $p(k) = \sum_{j=0}^{r}c_j\binom{k}{j}$ and $c_r = r!\,b_r$ since only $\binom{k}{r}$ has degree $r$. By (33), $\sum_k\binom{r}{k}(-1)^{r-k}\binom{k}{j} = \delta_{jr}$, so the sum is $c_r$. $\square$
 
-**Theorem (a sum that equals a power, TAOCP eq. 1.2.6(35)).** For an integer $r \ge 0$ and real $s$, $t$,
+**Theorem C1.1.2.6.35 (a sum that equals a power, TAOCP eq. 1.2.6(35)).** For an integer $r \ge 0$ and real $s$, $t$,
 $$\sum_k\binom{r}{k}\binom{s-kt}{r}(-1)^k = t^r.$$
 
 Node: TA1K1VBZZA · Lean: not yet stated
@@ -93,7 +93,7 @@ Node: TA0Z00TTE3 · Lean: not yet stated
 
 *Proof.* Write $S(m, n) = \sum_{k=0}^{n}\binom{m}{k}$. By the addition formula (9), $S(m+1, n) = \sum_{k=0}^{n}\binom{m}{k} + \sum_{k=0}^{n}\binom{m}{k-1} = S(m, n) + S(m, n-1) = 2S(m, n) - \binom{m}{n}$. It does not give a closed form, because the term $\binom{m}{n}$ is added in each step. The nonexistence of a closed form is the theorem of the Gosper and Zeilberger method, which is cited and not proved here. $\square$
 
-**Theorem (a partial sum for a negative upper index, TAOCP eq. 1.2.6(37)).** For an integer $n \ge 0$,
+**Theorem C1.1.2.6.36 (a partial sum for a negative upper index, TAOCP eq. 1.2.6(37)).** For an integer $n \ge 0$,
 $$\sum_{k=0}^{n}\binom{-2}{k} = (-1)^n\left\lceil\frac{n+1}{2}\right\rceil.$$
 
 Node: TAWB5TM9W8 · Lean: not yet stated
@@ -104,7 +104,7 @@ Node: TAWB5TM9W8 · Lean: not yet stated
 
 *Proof.* By (17), $\binom{-2}{k} = (-1)^k\binom{k+1}{k} = (-1)^k(k+1)$. Let $s_n$ be the sum. For $n = 0$, $s_0 = 1 = \lceil 1/2\rceil$. Suppose the formula holds for $n$ and add the term $(-1)^{n+1}(n+2)$. If $n$ is even, $s_n = \frac n2 + 1$, so $s_{n+1} = \frac n2 + 1 - (n+2) = -(\frac n2 + 1) = -\lceil\frac{n+2}{2}\rceil$. If $n$ is odd, $s_n = -\frac{n+1}{2}$, so $s_{n+1} = -\frac{n+1}{2} + n + 2 = \frac{n+3}{2} = \lceil\frac{n+2}{2}\rceil$. $\square$
 
-**Theorem (a partial sum with a linear weight, TAOCP eq. 1.2.6(38)).** For real $m$ and an integer $n \ge 0$,
+**Theorem C1.1.2.6.37 (a partial sum with a linear weight, TAOCP eq. 1.2.6(38)).** For real $m$ and an integer $n \ge 0$,
 $$\sum_{k=0}^{n}\binom{m}{k}\left(k - \frac m2\right) = -\frac m2\binom{m-1}{n}.$$
 
 Node: TAH8VPQ8EZ · Lean: not yet stated
@@ -115,7 +115,7 @@ Node: TAH8VPQ8EZ · Lean: not yet stated
 
 *Proof.* Let $A_j = \sum_{k=0}^{j}\binom{m-1}{k}$, with $A_{-1} = 0$. By (7), $k\binom{m}{k} = m\binom{m-1}{k-1}$, so $\sum_{k=0}^{n}k\binom{m}{k} = mA_{n-1}$. By (9), $\sum_{k=0}^{n}\binom{m}{k} = A_n + A_{n-1}$. Hence the sum is $mA_{n-1} - \frac m2(A_n + A_{n-1}) = \frac m2(A_{n-1} - A_n) = -\frac m2\binom{m-1}{n}$. $\square$
 
-**Definition (hypergeometric series, TAOCP eq. 1.2.6(39)).** For numbers $a_1, \ldots, a_m$, $b_1, \ldots, b_n$ and a variable $z$,
+**Definition C1.1.2.6.38 (hypergeometric series, TAOCP eq. 1.2.6(39)).** For numbers $a_1, \ldots, a_m$, $b_1, \ldots, b_n$ and a variable $z$,
 $$F\!\left(\begin{matrix}a_1, \ldots, a_m\\ b_1, \ldots, b_n\end{matrix}\,\middle|\,z\right) = \sum_{k \ge 0}\frac{a_1^{\overline k}\cdots a_m^{\overline k}}{b_1^{\overline k}\cdots b_n^{\overline k}}\frac{z^k}{k!}.$$
 
 Node: TATAWVWG6A · Lean: not yet stated
@@ -126,7 +126,7 @@ Node: TATAWVWG6A · Lean: not yet stated
 
 *Proof.* For one upper parameter, $a^{\overline k}/k! = \binom{a+k-1}{k} = (-1)^k\binom{-a}{k}$ by (17) (the rising power $a^{\overline k} = a(a+1)\cdots(a+k-1)$ equals $(a+k-1)^{\underline k}$). So $F(a\mid z) = \sum_k\binom{-a}{k}(-z)^k = (1-z)^{-a}$ for $|z| < 1$ by the binomial series (15). For $a = -n$ with $n \ge 0$ an integer, $(-n)^{\overline k} = (-1)^kn^{\underline k}$ and it vanishes for $k > n$, which gives $\sum_{k=0}^{n}\binom{n}{k}(-z)^k = (1-z)^n$. $\square$
 
-**Definition (the $q$-nomial coefficient, TAOCP eq. 1.2.6(40)).** For a real number $r$, an integer $k \ge 0$ and a number $q \ne 1$ such that no factor of the denominator is zero, the $q$-nomial coefficient is
+**Definition C1.1.2.6.39 (the $q$-nomial coefficient, TAOCP eq. 1.2.6(40)).** For a real number $r$, an integer $k \ge 0$ and a number $q \ne 1$ such that no factor of the denominator is zero, the $q$-nomial coefficient is
 $$\binom{r}{k}_q = \frac{(1-q^r)(1-q^{r-1})\cdots(1-q^{r-k+1})}{(1-q^k)(1-q^{k-1})\cdots(1-q)}.$$
 
 Node: TA79DJC3AM · Lean: not yet stated
@@ -137,7 +137,7 @@ Node: TA79DJC3AM · Lean: not yet stated
 
 *Proof.* For a real number $a$, $\lim_{q \to 1}\frac{1-q^a}{1-q} = a$, because the quotient $\frac{q^a - 1}{q - 1}$ is a difference quotient of $q \mapsto q^a$ at $q = 1$ and the derivative of $q^a$ at $1$ is $a$. Divide the top and the bottom of each of the $k$ factors by $1 - q$, as $\frac{1-q^{r-i}}{1-q^{k-i}} = \frac{(1-q^{r-i})/(1-q)}{(1-q^{k-i})/(1-q)}$ for $0 \le i < k$. The limit is $\prod_{i=0}^{k-1}\frac{r-i}{k-i} = \frac{r^{\underline k}}{k!} = \binom{r}{k}$. $\square$
 
-**Definition (the multinomial coefficient, TAOCP eq. 1.2.6(41)).** For integers $k_1, \ldots, k_m \ge 0$,
+**Definition C1.1.2.6.40 (the multinomial coefficient, TAOCP eq. 1.2.6(41)).** For integers $k_1, \ldots, k_m \ge 0$,
 $$\binom{k_1 + k_2 + \cdots + k_m}{k_1, k_2, \ldots, k_m} = \frac{(k_1 + k_2 + \cdots + k_m)!}{k_1!\,k_2!\cdots k_m!}.$$
 
 Node: TAEWGC3KRA · Lean: `Nat.multinomial`, from Mathlib
@@ -148,7 +148,7 @@ Node: TAEWGC3KRA · Lean: `Nat.multinomial`, from Mathlib
 
 *Proof.* Take the $n!$ orderings of $n$ distinct letters, with $k_i$ of them marked with the color $i$. Two orderings give the same word of colors exactly when one is got from the other by permuting the letters inside each color class. Each word of colors comes from $k_1!\cdots k_m!$ orderings, so the number of words is the quotient. $\square$
 
-**Theorem (the multinomial theorem, TAOCP eq. 1.2.6(42)).** For an integer $n \ge 0$ and elements $x_1, \ldots, x_m$ of a commutative ring,
+**Theorem C1.1.2.6.41 (the multinomial theorem, TAOCP eq. 1.2.6(42)).** For an integer $n \ge 0$ and elements $x_1, \ldots, x_m$ of a commutative ring,
 $$(x_1 + x_2 + \cdots + x_m)^n = \sum_{k_1 + \cdots + k_m = n}\binom{n}{k_1, k_2, \ldots, k_m}x_1^{k_1}x_2^{k_2}\cdots x_m^{k_m}.$$
 
 Node: TAB75G84QN · Lean: `Finset.sum_pow_eq_sum_piAntidiag`, from Mathlib
@@ -159,7 +159,7 @@ Node: TAB75G84QN · Lean: `Finset.sum_pow_eq_sum_piAntidiag`, from Mathlib
 
 *Proof.* Induction on $m$. For $m = 1$ both sides are $x_1^n$. For $m \ge 2$ apply (13) to $(x_1 + \cdots + x_{m-1}) + x_m$: the power is $\sum_{j=0}^{n}\binom{n}{j}(x_1 + \cdots + x_{m-1})^jx_m^{n-j}$. By the case $m - 1$, $(x_1 + \cdots + x_{m-1})^j = \sum_{k_1 + \cdots + k_{m-1} = j}\frac{j!}{k_1!\cdots k_{m-1}!}x_1^{k_1}\cdots x_{m-1}^{k_{m-1}}$. Put $k_m = n - j$. Then $\binom{n}{j}\frac{j!}{k_1!\cdots k_{m-1}!} = \frac{n!}{j!\,(n-j)!}\frac{j!}{k_1!\cdots k_{m-1}!} = \frac{n!}{k_1!\cdots k_m!}$, and the pairs $(j, (k_1, \ldots, k_{m-1}))$ correspond to the tuples $(k_1, \ldots, k_m)$ with sum $n$. $\square$
 
-**Theorem (the multinomial coefficient as a product of binomial coefficients, TAOCP eq. 1.2.6(43)).** For integers $k_1, \ldots, k_m \ge 0$,
+**Theorem C1.1.2.6.42 (the multinomial coefficient as a product of binomial coefficients, TAOCP eq. 1.2.6(43)).** For integers $k_1, \ldots, k_m \ge 0$,
 $$\binom{k_1 + \cdots + k_m}{k_1, \ldots, k_m} = \binom{k_1+k_2}{k_1}\binom{k_1+k_2+k_3}{k_1+k_2}\cdots\binom{k_1+\cdots+k_m}{k_1+\cdots+k_{m-1}}.$$
 
 Node: TA2EH1FR0F · Lean: not yet stated
@@ -170,7 +170,7 @@ Node: TA2EH1FR0F · Lean: not yet stated
 
 *Proof.* Let $S_j = k_1 + \cdots + k_j$ with $S_0 = 0$. The $j$th factor of the product is $\binom{S_j}{S_{j-1}} = \frac{S_j!}{S_{j-1}!\,k_j!}$. The factor $S_{j-1}!$ of the $j$th term cancels the factor $S_{j-1}!$ in the numerator of the $(j-1)$st, and the product is $\frac{S_m!}{S_0!\,k_1!\cdots k_m!} = \frac{S_m!}{k_1!\cdots k_m!}$. $\square$
 
-**Definition (the Stirling numbers of the first kind, TAOCP eq. 1.2.6(44)).** The numbers $\left[{n \atop k}\right]$, which are nonnegative integers with $\left[{n \atop k}\right] = 0$ unless $0 \le k \le n$ and with $\left[{n \atop n}\right] = 1$, are defined by
+**Definition C1.1.2.6.43 (the Stirling numbers of the first kind, TAOCP eq. 1.2.6(44)).** The numbers $\left[{n \atop k}\right]$, which are nonnegative integers with $\left[{n \atop k}\right] = 0$ unless $0 \le k \le n$ and with $\left[{n \atop n}\right] = 1$, are defined by
 $$x^{\underline n} = x(x-1)\cdots(x-n+1) = \sum_k(-1)^{n-k}\left[{n \atop k}\right]x^k.$$
 
 Node: TAM0WWAGGJ · Lean: `TAOCP.stirling1`
@@ -181,7 +181,7 @@ Node: TAM0WWAGGJ · Lean: `TAOCP.stirling1`
 
 *Proof.* The product $x^{\underline n}$ is a monic polynomial of degree $n$ with integer coefficients, so the numbers exist, are integers, and $\left[{n \atop n}\right] = 1$. The coefficient of $x^0$ is $0$ for $n \ge 1$, as $x$ is a factor. The sign $(-1)^{n-k}$ and the nonnegativity follow from the recurrence $\left[{n+1 \atop m}\right] = n\left[{n \atop m}\right] + \left[{n \atop m-1}\right]$, which is derived in the proof of (46) from the identity $x^{\underline{n+1}} = x^{\underline n}(x-n)$ alone and which gives the claim by induction on $n$. $\square$
 
-**Theorem (the Stirling numbers of the second kind, TAOCP eq. 1.2.6(45)).** For every integer $n \ge 0$ there are unique numbers $\left\{{n \atop k}\right\}$, nonnegative integers that are zero unless $0 \le k \le n$ and with $\left\{{n \atop n}\right\} = 1$, such that
+**Theorem C1.1.2.6.44 (the Stirling numbers of the second kind, TAOCP eq. 1.2.6(45)).** For every integer $n \ge 0$ there are unique numbers $\left\{{n \atop k}\right\}$, nonnegative integers that are zero unless $0 \le k \le n$ and with $\left\{{n \atop n}\right\} = 1$, such that
 $$x^n = \sum_k\left\{{n \atop k}\right\}x^{\underline k}.$$
 
 Node: TA8J6AGPPG · Lean: `TAOCP.stirling2`
@@ -192,7 +192,7 @@ Node: TA8J6AGPPG · Lean: `TAOCP.stirling2`
 
 *Proof.* The polynomials $x^{\underline 0}, x^{\underline 1}, \ldots, x^{\underline n}$ are monic of degrees $0, \ldots, n$, so they are a basis of the polynomials of degree at most $n$, over the integers, by the same reduction as in (34). The monic $x^n$ has unique coefficients, and the coefficient of $x^{\underline n}$ is $1$. Nonnegativity is proved with the recurrence of (46). $\square$
 
-**Theorem (the addition formulas, TAOCP eq. 1.2.6(46)).** For integers $n, m \ge 0$, with $\left[{0 \atop m}\right] = \left\{{0 \atop m}\right\} = \delta_{m0}$ and the value $0$ for a negative lower index,
+**Theorem C1.1.2.6.45 (the addition formulas, TAOCP eq. 1.2.6(46)).** For integers $n, m \ge 0$, with $\left[{0 \atop m}\right] = \left\{{0 \atop m}\right\} = \delta_{m0}$ and the value $0$ for a negative lower index,
 $$\left[{n+1 \atop m}\right] = n\left[{n \atop m}\right] + \left[{n \atop m-1}\right],\qquad\left\{{n+1 \atop m}\right\} = m\left\{{n \atop m}\right\} + \left\{{n \atop m-1}\right\}.$$
 
 Node: TAW9C17PC7 · Lean: `TAOCP.stirling1_succ_succ`, `TAOCP.stirling2_succ_succ`
@@ -205,7 +205,7 @@ Node: TAW9C17PC7 · Lean: `TAOCP.stirling1_succ_succ`, `TAOCP.stirling2_succ_suc
 
 Second kind: for each $k$, $x\cdot x^{\underline k} = x^{\underline{k+1}} + kx^{\underline k}$, because $x = (x - k) + k$. Then $x^{n+1} = x\sum_k\left\{{n \atop k}\right\}x^{\underline k} = \sum_k\left\{{n \atop k}\right\}(x^{\underline{k+1}} + kx^{\underline k})$. The coefficient of $x^{\underline m}$ is $\left\{{n \atop m-1}\right\} + m\left\{{n \atop m}\right\}$. By the uniqueness of the expansion (45) it is $\left\{{n+1 \atop m}\right\}$. Induction on $n$ from $x^0 = x^{\underline 0}$ gives the nonnegativity and the integrality. $\square$
 
-**Theorem (the two inversion formulas, TAOCP eq. 1.2.6(47)).** For integers $m, n \ge 0$,
+**Theorem C1.1.2.6.46 (the two inversion formulas, TAOCP eq. 1.2.6(47)).** For integers $m, n \ge 0$,
 $$\sum_k\left[{n \atop k}\right]\left\{{k \atop m}\right\}(-1)^{n-k} = \delta_{mn},\qquad\sum_k\left\{{n \atop k}\right\}\left[{k \atop m}\right](-1)^{n-k} = \delta_{mn}.$$
 
 Node: TAT1JHV93G · Lean: not yet stated
@@ -216,7 +216,7 @@ Node: TAT1JHV93G · Lean: not yet stated
 
 *Proof.* Put the expansion (45) into (44): $x^{\underline n} = \sum_k(-1)^{n-k}\left[{n \atop k}\right]x^k = \sum_k(-1)^{n-k}\left[{n \atop k}\right]\sum_m\left\{{k \atop m}\right\}x^{\underline m}$. Since the expansion of $x^{\underline n}$ in the falling powers is unique, the coefficient of $x^{\underline m}$ is $\delta_{mn}$, which is the first formula. In the same way, put (44) into (45): $x^n = \sum_k\left\{{n \atop k}\right\}\sum_m(-1)^{k-m}\left[{k \atop m}\right]x^m$, and the uniqueness of the expansion in powers gives $\sum_k\left\{{n \atop k}\right\}(-1)^{k-m}\left[{k \atop m}\right] = \delta_{mn}$. When $m = n$ the signs $(-1)^{k-m}$ and $(-1)^{n-k}$ agree, and when $m \ne n$ both sides vanish. $\square$
 
-**Theorem (the special values at the edge of the triangles, TAOCP eq. 1.2.6(48)).** For every integer $n \ge 0$,
+**Theorem C1.1.2.6.47 (the special values at the edge of the triangles, TAOCP eq. 1.2.6(48)).** For every integer $n \ge 0$,
 $$\binom{0}{n} = \left[{0 \atop n}\right] = \left\{{0 \atop n}\right\} = \delta_{n0},\qquad\binom{n}{n} = \left[{n \atop n}\right] = \left\{{n \atop n}\right\} = 1.$$
 
 Node: TAZZEGMXBK · Lean: not yet stated
@@ -227,7 +227,7 @@ Node: TAZZEGMXBK · Lean: not yet stated
 
 *Proof.* For $n = 0$, $x^{\underline 0} = 1 = x^0$, so $\left[{0 \atop k}\right]$ and $\left\{{0 \atop k}\right\}$ are $1$ for $k = 0$ and $0$ otherwise. The value of $\binom{0}{n}$ is the same by (3). The numbers $\left[{n \atop n}\right]$ and $\left\{{n \atop n}\right\}$ are the leading coefficients of two monic polynomials, hence $1$. $\binom{n}{n} = 1$ by (6). $\square$
 
-**Theorem (the next diagonal, TAOCP eq. 1.2.6(49)).** For every integer $n \ge 0$,
+**Theorem C1.1.2.6.48 (the next diagonal, TAOCP eq. 1.2.6(49)).** For every integer $n \ge 0$,
 $$\left[{n \atop n-1}\right] = \left\{{n \atop n-1}\right\} = \binom{n}{2}.$$
 
 Node: TAZ34427QM · Lean: not yet stated
@@ -238,7 +238,7 @@ Node: TAZ34427QM · Lean: not yet stated
 
 *Proof.* The coefficient of $x^{n-1}$ in $x(x-1)\cdots(x-n+1)$ is the negative of the sum of the numbers $0, 1, \ldots, n-1$, which is $-\binom{n}{2}$. By (44) it is $(-1)^1\left[{n \atop n-1}\right]$. For the second kind, $x^n = x^{\underline n} + \left\{{n \atop n-1}\right\}x^{\underline{n-1}} + (\text{terms of degree} < n-1)$. The coefficient of $x^{n-1}$ on the left is $0$, so $0 = -\binom{n}{2} + \left\{{n \atop n-1}\right\}$. $\square$
 
-**Theorem (the first columns, TAOCP eq. 1.2.6(50)).** For every integer $n \ge 0$,
+**Theorem C1.1.2.6.49 (the first columns, TAOCP eq. 1.2.6(50)).** For every integer $n \ge 0$,
 $$\left[{n+1 \atop 0}\right] = \left\{{n+1 \atop 0}\right\} = 0,\quad\left[{n+1 \atop 1}\right] = n!,\quad\left\{{n+1 \atop 1}\right\} = 1,\quad\left\{{n+1 \atop 2}\right\} = 2^n - 1.$$
 
 Node: TAC9T6MG0Q · Lean: not yet stated
@@ -249,7 +249,7 @@ Node: TAC9T6MG0Q · Lean: not yet stated
 
 *Proof.* Put $x = 0$ in $x^{\underline{n+1}}$ and in $x^{n+1}$: the first has the factor $x$ and the second vanishes, so the constant coefficient of (44) and the coefficient of $x^{\underline 0}$ in (45) are both $0$. The coefficient of $x$ in $x(x-1)\cdots(x-n)$ is $(-1)(-2)\cdots(-n) = (-1)^nn!$, which is $(-1)^{n}\left[{n+1 \atop 1}\right]$ by (44). Put $x = 1$ in (45): $1^{\underline k} = 0$ for $k \ge 2$, $1^{\underline 1} = 1$, so $1 = \left\{{n+1 \atop 0}\right\} + \left\{{n+1 \atop 1}\right\} = \left\{{n+1 \atop 1}\right\}$. Put $x = 2$: $2^{\underline 1} = 2$, $2^{\underline 2} = 2$ and $2^{\underline k} = 0$ for $k \ge 3$, so $2^{n+1} = 2\left\{{n+1 \atop 1}\right\} + 2\left\{{n+1 \atop 2}\right\} = 2 + 2\left\{{n+1 \atop 2}\right\}$ and $\left\{{n+1 \atop 2}\right\} = 2^n - 1$. $\square$
 
-**Theorem (the first expansion formulas, TAOCP eq. 1.2.6(51)).** For integers $m, n \ge 0$,
+**Theorem C1.1.2.6.50 (the first expansion formulas, TAOCP eq. 1.2.6(51)).** For integers $m, n \ge 0$,
 $$\sum_k\left[{n \atop k}\right]\binom{k}{m} = \left[{n+1 \atop m+1}\right],\qquad\sum_k\left[{n+1 \atop k+1}\right]\binom{k}{m}(-1)^{k-m} = \left[{n \atop m}\right].$$
 
 Node: TACGT944TN · Lean: not yet stated
@@ -260,7 +260,7 @@ Node: TACGT944TN · Lean: not yet stated
 
 *Proof.* Let $T(n, m) = \sum_k\left[{n \atop k}\right]\binom{k}{m}$ with $\binom{k}{-1} = 0$. For $n = 0$, $T(0, m) = \binom{0}{m} = \delta_{m0} = \left[{1 \atop m+1}\right]$. For the step, (46) gives $T(n+1, m) = \sum_k\left(n\left[{n \atop k}\right] + \left[{n \atop k-1}\right]\right)\binom{k}{m} = nT(n, m) + \sum_k\left[{n \atop k}\right]\binom{k+1}{m}$, and by (9) the last sum is $T(n, m) + T(n, m-1)$. So $T(n+1, m) = (n+1)T(n, m) + T(n, m-1)$. By the induction hypothesis this is $(n+1)\left[{n+1 \atop m+1}\right] + \left[{n+1 \atop m}\right] = \left[{n+2 \atop m+1}\right]$, by (46), and for $m = 0$ the second term is $0 = \left[{n+1 \atop 0}\right]$ by (50). For the second formula, let $u_k = \left[{n \atop k}\right]$ and $v_m = \left[{n+1 \atop m+1}\right] = \sum_ku_k\binom{k}{m}$. Then $\sum_mv_m\binom{m}{j}(-1)^{m-j} = \sum_ku_k\sum_m\binom{k}{m}\binom{m}{j}(-1)^{m-j}$. The inner sum is $\delta_{kj}$ by (33), since $(-1)^{m-j}$ and $(-1)^{k-m}$ agree when $k = j$. So the sum is $u_j = \left[{n \atop j}\right]$. $\square$
 
-**Theorem (the second expansion formulas, TAOCP eq. 1.2.6(52)).** For integers $m, n \ge 0$,
+**Theorem C1.1.2.6.51 (the second expansion formulas, TAOCP eq. 1.2.6(52)).** For integers $m, n \ge 0$,
 $$\sum_k\left\{{k \atop m}\right\}\binom{n}{k} = \left\{{n+1 \atop m+1}\right\},\qquad\sum_k\left\{{k+1 \atop m+1}\right\}\binom{n}{k}(-1)^{n-k} = \left\{{n \atop m}\right\}.$$
 
 Node: TAHMGM6CV1 · Lean: not yet stated
@@ -271,7 +271,7 @@ Node: TAHMGM6CV1 · Lean: not yet stated
 
 *Proof.* Let $U(n, m) = \sum_k\left\{{k \atop m}\right\}\binom{n}{k}$. By (9), $U(n+1, m) = U(n, m) + \sum_k\left\{{k+1 \atop m}\right\}\binom{n}{k}$, and by (46), $\left\{{k+1 \atop m}\right\} = m\left\{{k \atop m}\right\} + \left\{{k \atop m-1}\right\}$, so $U(n+1, m) = (m+1)U(n, m) + U(n, m-1)$. Since $U(0, m) = \delta_{m0} = \left\{{1 \atop m+1}\right\}$, induction on $n$ gives $U(n, m) = \left\{{n+1 \atop m+1}\right\}$, because $\left\{{n+2 \atop m+1}\right\} = (m+1)\left\{{n+1 \atop m+1}\right\} + \left\{{n+1 \atop m}\right\}$. For the second formula put $a_k = \left\{{k \atop m}\right\}$ and $b_n = \left\{{n+1 \atop m+1}\right\} = \sum_k\binom{n}{k}a_k$. By (33), $\sum_n\binom{r}{n}(-1)^{r-n}b_n = \sum_ka_k\sum_n\binom{r}{n}\binom{n}{k}(-1)^{r-n} = a_r$. $\square$
 
-**Theorem (powers as an alternating sum, TAOCP eq. 1.2.6(53)).** For integers $m, n \ge 0$,
+**Theorem C1.1.2.6.52 (powers as an alternating sum, TAOCP eq. 1.2.6(53)).** For integers $m, n \ge 0$,
 $$\sum_k\binom{m}{k}(-1)^{m-k}k^n = m!\left\{{n \atop m}\right\}.$$
 
 Node: TAQHYWMM64 · Lean: not yet stated
@@ -282,7 +282,7 @@ Node: TAQHYWMM64 · Lean: not yet stated
 
 *Proof.* By (45), $k^n = \sum_j\left\{{n \atop j}\right\}k^{\underline j} = \sum_j\left\{{n \atop j}\right\}j!\binom{k}{j}$. Multiply by $\binom{m}{k}(-1)^{m-k}$ and sum over $k$. By (33), $\sum_k\binom{m}{k}\binom{k}{j}(-1)^{m-k} = \delta_{jm}$, so only $j = m$ remains and the sum is $m!\left\{{n \atop m}\right\}$. $\square$
 
-**Theorem (the Stirling numbers as sums of binomial coefficients, TAOCP eq. 1.2.6(54)).** For integers $m, n \ge 0$,
+**Theorem C1.1.2.6.53 (the Stirling numbers as sums of binomial coefficients, TAOCP eq. 1.2.6(54)).** For integers $m, n \ge 0$,
 $$\sum_k\binom{m-n}{m+k}\binom{m+n}{n+k}\left\{{m+k \atop k}\right\} = \left[{n \atop n-m}\right],\qquad\sum_k\binom{m-n}{m+k}\binom{m+n}{n+k}\left[{m+k \atop k}\right] = \left\{{n \atop n-m}\right\}.$$
 
 Node: TASJDZVAFP · Lean: not yet stated
@@ -293,7 +293,7 @@ Node: TASJDZVAFP · Lean: not yet stated
 
 *Proof.* Fix $m \ge 0$. By (57) and (58) below there are polynomials $P_m$ and $Q_m$ of degree at most $2m$ with $P_m(n) = \left[{n \atop n-m}\right]$ and $Q_m(n) = \left\{{n \atop n-m}\right\}$ for integers $n \ge 0$ and with $P_m(-i) = \left\{{m+i \atop i}\right\}$ and $Q_m(-i) = \left[{m+i \atop i}\right]$ for integers $i \ge 0$. Put $u = n + m$. By the symmetry (6), $\binom{m+n}{n+k} = \binom{m+n}{m-k}$, and with $j = m - k$ the first sum is $G(u) = \sum_{j=0}^{m}B_j(u)\left\{{2m-j \atop m-j}\right\}$, where $B_j(u) = \binom{u}{j}\binom{2m-u}{2m-j}$ is a polynomial of degree $2m$ in $u$. For integers $u, j$ with $0 \le u, j \le 2m$ $B_j(u) = \delta_{uj}$ holds: the first factor needs $j \le u$ and the second needs $2m - j \le 2m - u$. Hence $G$ has degree at most $2m$ and takes the value $\left\{{2m-u \atop m-u}\right\}$ at $u = 0, \ldots, m$ and $0$ at $u = m+1, \ldots, 2m$. The polynomial $P_m(u - m)$ has the same degree bound and the same values: at $u \le m$, with $i = m - u$, it is $P_m(-i) = \left\{{m+i \atop i}\right\} = \left\{{2m-u \atop m-u}\right\}$, and at $u = m + n'$ with $1 \le n' \le m$ it is $\left[{n' \atop n'-m}\right] = 0$ because the lower index is negative or, for $n' = m \ge 1$, is $0$ and $\left[{m \atop 0}\right] = 0$. Two polynomials of degree at most $2m$ that agree at $2m + 1$ points are equal, so $G(u) = P_m(u - m)$, which is the first formula for $n \ge 0$ (and for every $n$ as a polynomial identity). The second formula is the same argument with the roles of $P_m$ and $Q_m$ exchanged, using $Q_m(-i) = \left[{m+i \atop i}\right]$. $\square$
 
-**Theorem (a sum with Stirling numbers of the first kind, TAOCP eq. 1.2.6(55)).** For integers $m, n \ge 0$,
+**Theorem C1.1.2.6.54 (a sum with Stirling numbers of the first kind, TAOCP eq. 1.2.6(55)).** For integers $m, n \ge 0$,
 $$\sum_k\left\{{n+1 \atop k+1}\right\}\left[{k \atop m}\right](-1)^{k-m} = \binom{n}{m}.$$
 
 Node: TAQSW9YHMT · Lean: not yet stated
@@ -304,7 +304,7 @@ Node: TAQSW9YHMT · Lean: not yet stated
 
 *Proof.* By the first formula of (52), $\left\{{n+1 \atop k+1}\right\} = \sum_j\binom{n}{j}\left\{{j \atop k}\right\}$. Then the sum is $\sum_j\binom{n}{j}\sum_k\left\{{j \atop k}\right\}\left[{k \atop m}\right](-1)^{k-m}$. By the second formula of (47), the inner sum is $\delta_{jm}$ (the sign $(-1)^{k-m}$ differs from $(-1)^{j-k}$ by the constant $(-1)^{j-m}$, which is $1$ at $j = m$). So the result is $\binom{n}{m}$. $\square$
 
-**Theorem (two sums over a growing index, TAOCP eq. 1.2.6(56)).** For integers $m, n \ge 0$,
+**Theorem C1.1.2.6.55 (two sums over a growing index, TAOCP eq. 1.2.6(56)).** For integers $m, n \ge 0$,
 $$\sum_{k \le n}\left[{k \atop m}\right]\frac{n!}{k!} = \left[{n+1 \atop m+1}\right],\qquad\sum_{k \le n}\left\{{k \atop m}\right\}(m+1)^{n-k} = \left\{{n+1 \atop m+1}\right\}.$$
 
 Node: TADTW32S6W · Lean: not yet stated
@@ -315,7 +315,7 @@ Node: TADTW32S6W · Lean: not yet stated
 
 *Proof.* Let $f(n)$ be the first sum. For $n = 0$ it is $\left[{0 \atop m}\right] = \delta_{m0} = \left[{1 \atop m+1}\right]$. For the step, $f(n+1) = (n+1)f(n) + \left[{n+1 \atop m}\right]$, because the term $k = n + 1$ has the factor $\frac{(n+1)!}{(n+1)!} = 1$ and the terms $k \le n$ have the factor $\frac{(n+1)!}{k!} = (n+1)\frac{n!}{k!}$. By the hypothesis and (46), $f(n+1) = (n+1)\left[{n+1 \atop m+1}\right] + \left[{n+1 \atop m}\right] = \left[{n+2 \atop m+1}\right]$. For the second sum, call it $g(n)$. Then $g(0) = \left\{{0 \atop m}\right\} = \left\{{1 \atop m+1}\right\}$ and $g(n+1) = (m+1)g(n) + \left\{{n+1 \atop m}\right\} = (m+1)\left\{{n+1 \atop m+1}\right\} + \left\{{n+1 \atop m}\right\} = \left\{{n+2 \atop m+1}\right\}$ by (46). $\square$
 
-**Theorem (the diagonals as polynomials, TAOCP eq. 1.2.6(57)).** For every integer $k \ge 0$ there are polynomials $P_k$ and $Q_k$ of degree at most $2k$ with $P_k(n) = \left[{n \atop n-k}\right]$ and $Q_k(n) = \left\{{n \atop n-k}\right\}$ for all integers $n \ge 0$. For $k = 2$ and $k = 3$,
+**Theorem C1.1.2.6.56 (the diagonals as polynomials, TAOCP eq. 1.2.6(57)).** For every integer $k \ge 0$ there are polynomials $P_k$ and $Q_k$ of degree at most $2k$ with $P_k(n) = \left[{n \atop n-k}\right]$ and $Q_k(n) = \left\{{n \atop n-k}\right\}$ for all integers $n \ge 0$. For $k = 2$ and $k = 3$,
 $$\left[{n \atop n-2}\right] = \binom{n}{4} + 2\binom{n+1}{4},\quad\left\{{n \atop n-2}\right\} = \binom{n+1}{4} + 2\binom{n}{4},$$
 $$\left[{n \atop n-3}\right] = \binom{n}{6} + 8\binom{n+1}{6} + 6\binom{n+2}{6},\quad\left\{{n \atop n-3}\right\} = \binom{n+2}{6} + 8\binom{n+1}{6} + 6\binom{n}{6}.$$
 
@@ -331,7 +331,7 @@ Put $P_0 = Q_0 = 1$. For $k \ge 1$ let $P_k$ be the solution for $p(r) = rP_{k-1
 
 The explicit cases. $P_1(r) = \binom{r}{2}$ since $\binom{r+1}{2} - \binom{r}{2} = r = r\cdot P_0$. Let $f(r) = \binom{r}{4} + 2\binom{r+1}{4}$. Then $f(r+1) - f(r) = \binom{r}{3} + 2\binom{r+1}{3} = \frac{r(r-1)}{6}\left[(r-2) + 2(r+1)\right] = \frac{r^2(r-1)}{2} = rP_1(r)$ and $f(0) = 0$, so $f = P_2$. For $g(r) = \binom{r+1}{4} + 2\binom{r}{4}$, one gets $g(r+1) - g(r) = \binom{r+1}{3} + 2\binom{r}{3} = \frac{r(r-1)}{6}[(r+1) + 2(r-2)] = \frac{r(r-1)^2}{2} = (r-1)Q_1(r)$, with $Q_1 = P_1$ by the same computation, and $g(0) = 0$, so $g = Q_2$. For $k = 3$ let $F_3(r) = \binom{r}{6} + 8\binom{r+1}{6} + 6\binom{r+2}{6}$. Then $F_3(0) = 0$ and $F_3(r+1) - F_3(r) = \binom{r}{5} + 8\binom{r+1}{5} + 6\binom{r+2}{5}$, which has degree $5$. The polynomial $rP_2(r)$ also has degree at most $5$, and at $r = 0, 1, 2, 3, 4, 5$ both take the values $0, 0, 0, 6, 44, 175$. So they are equal, and $F_3 = P_3$. In the same way $G_3(r) = \binom{r+2}{6} + 8\binom{r+1}{6} + 6\binom{r}{6}$ has $G_3(0) = 0$ and $G_3(r+1) - G_3(r) = \binom{r+2}{5} + 8\binom{r+1}{5} + 6\binom{r}{5}$, and this agrees with $(r-2)Q_2(r)$ at $r = 0, \ldots, 5$ (values $0, 0, 0, 1, 14, 75$), so $G_3 = Q_3$. $\square$
 
-**Theorem (the duality of the two kinds, TAOCP eq. 1.2.6(58)).** With $\left[{r \atop r-k}\right] = P_k(r)$ and $\left\{{r \atop r-k}\right\} = Q_k(r)$ for real $r$, for all integers $n \ge m \ge 0$
+**Theorem C1.1.2.6.57 (the duality of the two kinds, TAOCP eq. 1.2.6(58)).** With $\left[{r \atop r-k}\right] = P_k(r)$ and $\left\{{r \atop r-k}\right\} = Q_k(r)$ for real $r$, for all integers $n \ge m \ge 0$
 $$\left\{{n \atop m}\right\} = \left[{-m \atop -n}\right].$$
 
 Node: TA2CK985V6 · Lean: not yet stated
@@ -342,7 +342,7 @@ Node: TA2CK985V6 · Lean: not yet stated
 
 *Proof.* The claim is $Q_k(r) = P_k(k - r)$ for all $k \ge 0$ as polynomials, by induction on $k$. For $k = 0$ both are $1$. Let $k \ge 1$ and assume $Q_{k-1}(r) = P_{k-1}(k - 1 - r)$. Put $H(r) = P_k(k - r)$. By the difference rule of $P_k$, $H(r+1) - H(r) = P_k(k-r-1) - P_k(k-r) = -(k-r-1)P_{k-1}(k-r-1) = (r+1-k)P_{k-1}(k-1-r) = (r+1-k)Q_{k-1}(r)$. This is the difference rule of $Q_k$. Also $H(0) = P_k(k) = \left[{k \atop 0}\right] = 0 = Q_k(0)$. So $H$ and $Q_k$ agree at all integers $r \ge 0$, and they are equal. The claim follows with $r = n$ and $k = n - m$. $\square$
 
-**Theorem (the generalized Stirling expansion of a power, TAOCP eq. 1.2.6(59)).** For real $r$ and complex $z$ with $\mathrm{Re}\,z > 0$, with the falling power $z^{\underline s} = \Gamma(z+1)/\Gamma(z-s+1)$ of Section 1.2.5, the series in the following display converges and its sum is $z^r$:
+**Theorem C1.1.2.6.58 (the generalized Stirling expansion of a power, TAOCP eq. 1.2.6(59)).** For real $r$ and complex $z$ with $\mathrm{Re}\,z > 0$, with the falling power $z^{\underline s} = \Gamma(z+1)/\Gamma(z-s+1)$ of Section 1.2.5, the series in the following display converges and its sum is $z^r$:
 $$z^r = \sum_k\left\{{r \atop r-k}\right\}z^{\underline{r-k}}.$$
 
 Node: TANT3EY8C6 · Lean: not yet stated
@@ -353,7 +353,7 @@ Node: TANT3EY8C6 · Lean: not yet stated
 
 *Proof.* Put $p_j(r) = (-1)^jP_j(r)$. By (60) below, for each fixed $M$, $z^{\underline{s}} = z^s\sum_{j \le M}p_j(s)z^{-j} + O(z^{s-M-1})$ for real $s$. The claim to prove is that for every $N \ge 0$, $\sum_{k+j=N}Q_k(r)p_j(r-k) = \delta_{N0}$, as a polynomial in $r$. For an integer $n \ge N$, expand $x^n$ by (45) as $\sum_{k=0}^{n}\left\{{n \atop n-k}\right\}x^{\underline{n-k}}$ and each $x^{\underline{n-k}}$ by (44) as $\sum_j(-1)^j\left[{n-k \atop n-k-j}\right]x^{n-k-j}$. The coefficient of $x^{n-N}$ is $\delta_{N0}$ on the left and $\sum_{k+j=N}Q_k(n)p_j(n-k)$ on the right, by (57). So the polynomial vanishes (for $N > 0$) or equals $1$ (for $N = 0$) at every integer $n \ge N$, hence it does so identically. Now take any real $r$ and a fixed $M$. Using the expansion of each $z^{\underline{r-k}}$ with $k \le M$, $\sum_{k \le M}Q_k(r)z^{\underline{r-k}} = \sum_{k \le M}Q_k(r)z^{r-k}\sum_{j \le M-k}p_j(r-k)z^{-j} + O(z^{r-M-1}) = z^r\sum_{N \le M}z^{-N}\sum_{k+j=N}Q_k(r)p_j(r-k) + O(z^{r-M-1}) = z^r + O(z^{r-M-1})$. This proves that the series is an asymptotic expansion of $z^r$. $\square$
 
-**Theorem (the generalized Stirling expansion of a falling power, TAOCP eq. 1.2.6(60)).** For a real number $r$ and an integer $m \ge 0$, as $z \to +\infty$,
+**Theorem C1.1.2.6.59 (the generalized Stirling expansion of a falling power, TAOCP eq. 1.2.6(60)).** For a real number $r$ and an integer $m \ge 0$, as $z \to +\infty$,
 $$z^{\underline r} = \sum_{k=0}^{m}\left[{r \atop r-k}\right](-1)^kz^{r-k} + O(z^{r-m-1}).$$
 
 Node: TA7NQT3SKN · Lean: not yet stated

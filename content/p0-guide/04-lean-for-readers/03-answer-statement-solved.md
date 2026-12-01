@@ -36,17 +36,17 @@ A statement is a precise claim. It can be wrong in two ways. It can be false, an
 
 So each statement goes through the fidelity battery before its status becomes `faithful` (spec 06.6, and Section 5.4 of this guide). Only after that does the promise hold. The statement is then pinned. If it changes, its status goes back to `stated`, and the battery runs again.
 
-**Example.** An exercise asks to prove a fact for every byte size of MIX. A statement that proves it only for byte size 64 is weaker than the book. Check F1 looks for a parameter that the book lets vary but the statement fixes.
+**Example P0.4.17.** An exercise asks to prove a fact for every byte size of MIX. A statement that proves it only for byte size 64 is weaker than the book. Check F1 looks for a parameter that the book lets vary but the statement fixes.
 
-**Example.** An exercise asks to prove a bound $a_n \le 2^n$ for $n \ge 1$. A statement with the hypothesis $n \ge 1$ and the extra hypothesis $n \le 10$ is true and easy, but it is not the book's claim. Check F5 catches this: a model writes the Lean statement back in English, and a second reader compares the two.
+**Example P0.4.18.** An exercise asks to prove a bound $a_n \le 2^n$ for $n \ge 1$. A statement with the hypothesis $n \ge 1$ and the extra hypothesis $n \le 10$ is true and easy, but it is not the book's claim. Check F5 catches this: a model writes the Lean statement back in English, and a second reader compares the two.
 
 ### The promise of `answer`
 
 For K2 to K4 and K8, the `answer` is the value that the exercise asks for. The battery checks it in three ways. F2 computes small cases by brute force and compares. F3 compares with Knuth's answer in the book. F4 checks that the answer is in closed form: it uses only an allowed list of functions, and it does not just repeat the quantity that it should give.
 
-**Example.** For the quantity $\sum_{0 \le k \le n} k\binom{n}{k}$, the answer $n2^{n-1}$ is in closed form. The answer `fun n => ∑ k ∈ Finset.range (n + 1), k * n.choose k` is true but empty: it is the quantity itself. F4 rejects it.
+**Example P0.4.19.** For the quantity $\sum_{0 \le k \le n} k\binom{n}{k}$, the answer $n2^{n-1}$ is in closed form. The answer `fun n => ∑ k ∈ Finset.range (n + 1), k * n.choose k` is true but empty: it is the quantity itself. F4 rejects it.
 
-**Example.** For a K2 exercise, the answer is `true` or `false`. Take the claim "if $n$ is prime, then $2^n - 1$ is prime". The statement has the form
+**Example P0.4.20.** For a K2 exercise, the answer is `true` or `false`. Take the claim "if $n$ is prime, then $2^n - 1$ is prime". The statement has the form
 
 ```lean
 def answer : Bool := false
@@ -62,6 +62,6 @@ The answer is `false`, because $2^{11} - 1 = 2047 = 23 \cdot 89$. The statement 
 
 The promise has one more condition: the proof uses only the standard axioms. Section 4.4 shows how to check this. A proof that uses compiled evaluation is `proved-native` (Section 4.5). A proof that takes a published result as a hypothesis is `proved-mod` (Section 4.6). The handbook and the site never call these two just "proved".
 
-**Example.** When the status of an exercise is `proved`, the handbook prints the Lean statement and a link to the solution file. You can read the statement, look up the axioms, and trust the result as far as you trust the Lean kernel and the fidelity checks.
+**Example P0.4.21.** When the status of an exercise is `proved`, the handbook prints the Lean statement and a link to the solution file. You can read the statement, look up the axioms, and trust the result as far as you trust the Lean kernel and the fidelity checks.
 
-**Example.** When the status is `stated`, there is a statement and no proof. The handbook may still give a proof in words. The text then says that the Lean proof is not done, and it never says "proved in Lean" (spec 11.3).
+**Example P0.4.22.** When the status is `stated`, there is a statement and no proof. The handbook may still give a proof in words. The text then says that the Lean proof is not done, and it never says "proved in Lean" (spec 11.3).

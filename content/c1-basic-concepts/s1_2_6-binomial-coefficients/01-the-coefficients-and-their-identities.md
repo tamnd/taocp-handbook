@@ -33,7 +33,7 @@ C1 differs from the book in a few places. It proves the binomial series (15) for
 
 ### Definitions, results and proofs
 
-**Example (the ten choices of three letters from five, TAOCP eq. 1.2.6(1)).** The combinations of the five letters $a, b, c, d, e$ taken three at a time are $abc, abd, abe, acd, ace, ade, bcd, bce, bde, cde$.
+**Example C1.1.2.6.1 (the ten choices of three letters from five, TAOCP eq. 1.2.6(1)).** The combinations of the five letters $a, b, c, d, e$ taken three at a time are $abc, abd, abe, acd, ace, ade, bcd, bce, bde, cde$.
 
 Node: TAA0HS0JNT · Lean: not yet stated
 
@@ -43,7 +43,7 @@ Node: TAA0HS0JNT · Lean: not yet stated
 
 *Proof.* The list is complete and has no repeat. A combination of three of the five letters, written in the order of the alphabet, is a word $xyz$ with $x < y < z$. Each such word is in the list once, since the list runs through the words in lexicographic order. There are $\binom{5}{3}$ of them, and the count by the first letter is $\binom{4}{2} + \binom{3}{2} + \binom{2}{2} = 6 + 3 + 1 = 10$. $\square$
 
-**Theorem (the number of $k$-combinations, TAOCP eq. 1.2.6(2)).** For integers $n \ge k \ge 0$, the number of $k$-element subsets of an $n$-element set is
+**Theorem C1.1.2.6.2 (the number of $k$-combinations, TAOCP eq. 1.2.6(2)).** For integers $n \ge k \ge 0$, the number of $k$-element subsets of an $n$-element set is
 $$\binom{n}{k} = \frac{n(n-1)\cdots(n-k+1)}{k(k-1)\cdots 1}.$$
 
 Node: TAGVB6EYV8 · Lean: not yet stated
@@ -54,7 +54,7 @@ Node: TAGVB6EYV8 · Lean: not yet stated
 
 *Proof.* Let $c$ be the number of $k$-element subsets. Count the $k$-permutations of the $n$ objects, the ordered rows of $k$ different objects, in two ways. By eq. 1.2.5(2) there are $n(n-1)\cdots(n-k+1)$ of them. On the other hand, a $k$-permutation is made by choosing the set of its $k$ objects, in $c$ ways, and then ordering this set, in $k!$ ways by eq. 1.2.5(2) with $n = k$. Different choices of the set or of the order give different rows, so there are $c \cdot k!$ rows. Then $c \cdot k! = n(n-1)\cdots(n-k+1)$, and division by $k! = k(k-1)\cdots 1$ gives the formula. $\square$
 
-**Definition (the binomial coefficient for a real upper index, TAOCP eq. 1.2.6(3)).** For every real number $r$ and every integer $k$,
+**Definition C1.1.2.6.3 (the binomial coefficient for a real upper index, TAOCP eq. 1.2.6(3)).** For every real number $r$ and every integer $k$,
 $$\binom{r}{k} = \frac{r(r-1)\cdots(r-k+1)}{k(k-1)\cdots 1} = \frac{r^{\underline{k}}}{k!} = \prod_{j=1}^{k}\frac{r+1-j}{j} \quad (k \ge 0), \qquad \binom{r}{k} = 0 \quad (k < 0).$$
 
 Node: TAR88GD350 · Lean: `TAOCP.binom`, `TAOCP.S1_2_6.eq3`, `TAOCP.S1_2_6.eq3_neg`
@@ -65,7 +65,7 @@ Node: TAR88GD350 · Lean: `TAOCP.binom`, `TAOCP.S1_2_6.eq3`, `TAOCP.S1_2_6.eq3_n
 
 *Proof.* The three product forms of the definition are the same number: $r^{\underline{k}} = r(r-1)\cdots(r-k+1)$ by eq. 1.2.5(18), and the product $\prod_{j=1}^{k}(r+1-j)/j$ is the quotient written factor by factor. For $k$ a natural number and $r = n \ge k$ the value agrees with (2). For $r = n < k$ the numerator has the factor $n - n = 0$, and the value is $0$, which is the number of $k$-element subsets of a smaller set. $\square$
 
-**Theorem (the values for lower index 0, 1 and 2, TAOCP eq. 1.2.6(4)).** For every real $r$,
+**Theorem C1.1.2.6.4 (the values for lower index 0, 1 and 2, TAOCP eq. 1.2.6(4)).** For every real $r$,
 $$\binom{r}{0} = 1, \qquad \binom{r}{1} = r, \qquad \binom{r}{2} = \frac{r(r-1)}{2}.$$
 
 Node: TARSX7SBQQ · Lean: `TAOCP.S1_2_6.eq4`
@@ -76,7 +76,7 @@ Node: TARSX7SBQQ · Lean: `TAOCP.S1_2_6.eq4`
 
 *Proof.* In (3) with $k = 0$ the product has no factor, so the value is $1$. With $k = 1$ the product has the single factor $(r + 1 - 1)/1 = r$. With $k = 2$ it has the two factors $r/1$ and $(r-1)/2$, and their product is $r(r-1)/2$. $\square$
 
-**Theorem (the form with three factorials, TAOCP eq. 1.2.6(5)).** For integers $n \ge k \ge 0$,
+**Theorem C1.1.2.6.5 (the form with three factorials, TAOCP eq. 1.2.6(5)).** For integers $n \ge k \ge 0$,
 $$\binom{n}{k} = \frac{n!}{k!\,(n-k)!}.$$
 
 Node: TASM3DCEB1 · Lean: `TAOCP.S1_2_6.eq5`
@@ -87,7 +87,7 @@ Node: TASM3DCEB1 · Lean: `TAOCP.S1_2_6.eq5`
 
 *Proof.* Multiply the numerator and the denominator of (2) by $(n-k)! = (n-k)(n-k-1)\cdots 1$. The numerator becomes $n(n-1)\cdots(n-k+1) \cdot (n-k)(n-k-1)\cdots 1 = n!$, and the denominator becomes $k!\,(n-k)!$. $\square$
 
-**Theorem (the symmetry of the coefficients, TAOCP eq. 1.2.6(6)).** For an integer $n \ge 0$ and every integer $k$,
+**Theorem C1.1.2.6.6 (the symmetry of the coefficients, TAOCP eq. 1.2.6(6)).** For an integer $n \ge 0$ and every integer $k$,
 $$\binom{n}{k} = \binom{n}{n-k}.$$
 
 Node: TA7P7ECNEB · Lean: `TAOCP.S1_2_6.eq6`
@@ -98,7 +98,7 @@ Node: TA7P7ECNEB · Lean: `TAOCP.S1_2_6.eq6`
 
 *Proof.* If $0 \le k \le n$, then (5) gives $\binom{n}{k} = \frac{n!}{k!\,(n-k)!}$, and the same formula with $k$ replaced by $n - k$ gives the same fraction, since the two factorials in the denominator are exchanged. If $k < 0$ or $k > n$, then $k < 0$ or $n - k < 0$, and both coefficients are $0$: the first by the definition for $k < 0$, and for $k > n$ because the numerator of (3) contains the factor $n - n = 0$; and the second the same way. $\square$
 
-**Theorem (moving a factor in and out, when $k \ne 0$, TAOCP eq. 1.2.6(7)).** For every real $r$ and every integer $k \ne 0$,
+**Theorem C1.1.2.6.7 (moving a factor in and out, when $k \ne 0$, TAOCP eq. 1.2.6(7)).** For every real $r$ and every integer $k \ne 0$,
 $$\binom{r}{k} = \frac{r}{k}\binom{r-1}{k-1}.$$
 
 Node: TAPSHK05AG · Lean: `TAOCP.S1_2_6.eq7`
@@ -109,7 +109,7 @@ Node: TAPSHK05AG · Lean: `TAOCP.S1_2_6.eq7`
 
 *Proof.* Take $k \ge 1$. Then $\binom{r}{k} = \frac{r(r-1)\cdots(r-k+1)}{k!}$, and the numerator is $r$ times $(r-1)(r-2)\cdots((r-1)-(k-1)+1)$, which is the numerator of $\binom{r-1}{k-1}$. Also $k! = k\,(k-1)!$. Dividing out gives $\binom{r}{k} = \frac{r}{k} \cdot \frac{(r-1)^{\underline{k-1}}}{(k-1)!}$. For $k < 0$ both sides are $0$, since $k - 1 < 0$ too. The form $k\binom{r}{k} = r\binom{r-1}{k-1}$ holds also for $k = 0$, as both sides are $0$, and for $k < 0$ the same way. $\square$
 
-**Theorem (moving a factor in and out, when $k \ne r$, TAOCP eq. 1.2.6(8)).** For every real $r$ and every integer $k \ne r$,
+**Theorem C1.1.2.6.8 (moving a factor in and out, when $k \ne r$, TAOCP eq. 1.2.6(8)).** For every real $r$ and every integer $k \ne r$,
 $$\binom{r}{k} = \frac{r}{r-k}\binom{r-1}{k}.$$
 
 Node: TAH0TQCS7T · Lean: `TAOCP.S1_2_6.eq8`
@@ -120,7 +120,7 @@ Node: TAH0TQCS7T · Lean: `TAOCP.S1_2_6.eq8`
 
 *Proof.* The claim is $(r - k)\binom{r}{k} = r\binom{r-1}{k}$ for all real $r$ and integers $k$. For $k < 0$ both sides are $0$. For $k \ge 0$ the left side is $\frac{r(r-1)\cdots(r-k+1)(r-k)}{k!}$. The right side is $r\,\frac{(r-1)(r-2)\cdots(r-k)}{k!}$. The two numerators have the same $k + 1$ factors $r, r-1, \ldots, r-k$. If $k \ne r$, division by $r - k$ gives (8). $\square$
 
-**Theorem (the addition formula, TAOCP eq. 1.2.6(9)).** For every real $r$ and every integer $k$,
+**Theorem C1.1.2.6.9 (the addition formula, TAOCP eq. 1.2.6(9)).** For every real $r$ and every integer $k$,
 $$\binom{r}{k} = \binom{r-1}{k} + \binom{r-1}{k-1}.$$
 
 Node: TA32KRG1YP · Lean: `TAOCP.S1_2_6.eq9`
@@ -131,7 +131,7 @@ Node: TA32KRG1YP · Lean: `TAOCP.S1_2_6.eq9`
 
 *Proof.* For $k \le 0$ check directly: if $k < 0$ all three terms are $0$; if $k = 0$ the terms are $1$, $1$ and $0$. Take $k \ge 1$ and $r \ne 0$. By (8) and (7), $r\binom{r-1}{k} = (r-k)\binom{r}{k}$ and $r\binom{r-1}{k-1} = k\binom{r}{k}$. Add: $r\left(\binom{r-1}{k} + \binom{r-1}{k-1}\right) = r\binom{r}{k}$. Divide by $r$. Both sides of (9) are polynomials in $r$ for a fixed $k$, and they agree at all $r \ne 0$, which are infinitely many values, so they are equal at $r = 0$ also. $\square$
 
-**Theorem (a sum along a diagonal, TAOCP eq. 1.2.6(10)).** For every real $r$ and every integer $n \ge 0$,
+**Theorem C1.1.2.6.10 (a sum along a diagonal, TAOCP eq. 1.2.6(10)).** For every real $r$ and every integer $n \ge 0$,
 $$\sum_{k=0}^{n}\binom{r+k}{k} = \binom{r}{0} + \binom{r+1}{1} + \cdots + \binom{r+n}{n} = \binom{r+n+1}{n}.$$
 
 Node: TAVXNSS0N6 · Lean: `TAOCP.S1_2_6.eq10`
@@ -143,7 +143,7 @@ Node: TAVXNSS0N6 · Lean: `TAOCP.S1_2_6.eq10`
 *Proof.* Induct on $n$. For $n = 0$ both sides are $1$, as $\binom{r+1}{0} = 1$. If the formula holds for $n - 1$, then by (9) with $r+n+1$ and $k = n$,
 $$\sum_{k=0}^{n}\binom{r+k}{k} = \binom{r+n}{n-1} + \binom{r+n}{n} = \binom{r+n+1}{n}. \qquad \square$$
 
-**Theorem (a sum down a column, TAOCP eq. 1.2.6(11)).** For integers $m \ge 0$ and $n \ge 0$,
+**Theorem C1.1.2.6.11 (a sum down a column, TAOCP eq. 1.2.6(11)).** For integers $m \ge 0$ and $n \ge 0$,
 $$\sum_{k=0}^{n}\binom{k}{m} = \binom{0}{m} + \binom{1}{m} + \cdots + \binom{n}{m} = \binom{n+1}{m+1}.$$
 
 Node: TA9Y0JGGN3 · Lean: `TAOCP.S1_2_6.eq11`
@@ -156,7 +156,7 @@ Node: TA9Y0JGGN3 · Lean: `TAOCP.S1_2_6.eq11`
 $$\sum_{k=0}^{n}\binom{k}{m} = \binom{n}{m+1} + \binom{n}{m} = \binom{n+1}{m+1}$$
 where the sum up to $n - 1$ is $\binom{n}{m+1}$ by the hypothesis, and the last step is (9) with $r = n + 1$ and $k = m + 1$. $\square$
 
-**Example (the sum of squares by (11), TAOCP eq. 1.2.6(12)).** For every integer $n \ge 0$,
+**Example C1.1.2.6.12 (the sum of squares by (11), TAOCP eq. 1.2.6(12)).** For every integer $n \ge 0$,
 $$1^2 + 2^2 + \cdots + n^2 = 2\binom{n+1}{3} + \binom{n+1}{2} = \frac{n(n+1)(2n+1)}{6}.$$
 
 Node: TAVKZESWFB · Lean: `TAOCP.S1_2_6.eq12` (partial)
@@ -167,7 +167,7 @@ Node: TAVKZESWFB · Lean: `TAOCP.S1_2_6.eq12` (partial)
 
 *Proof.* Since $\binom{k}{2} = \frac{k(k-1)}{2}$, one gets $2\binom{k}{2} + \binom{k}{1} = k(k-1) + k = k^2$. Sum over $k$ from $0$ to $n$ and apply (11) with $m = 2$ and $m = 1$: $\sum_{k=0}^{n}k^2 = 2\binom{n+1}{3} + \binom{n+1}{2} = \frac{(n+1)n(n-1)}{3} + \frac{(n+1)n}{2} = \frac{(n+1)n(2(n-1) + 3)}{6} = \frac{n(n+1)(2n+1)}{6}$. $\square$
 
-**Theorem (the binomial theorem, TAOCP eq. 1.2.6(13)).** For an integer $r \ge 0$ and any numbers $x$ and $y$,
+**Theorem C1.1.2.6.13 (the binomial theorem, TAOCP eq. 1.2.6(13)).** For an integer $r \ge 0$ and any numbers $x$ and $y$,
 $$(x+y)^r = \sum_k \binom{r}{k}x^k y^{r-k}.$$
 
 Node: TAER5MY5KP · Lean: `TAOCP.S1_2_6.eq13`
@@ -178,7 +178,7 @@ Node: TAER5MY5KP · Lean: `TAOCP.S1_2_6.eq13`
 
 *Proof.* Induct on $r$. For $r = 0$ both sides are $1$, with $x^0y^0 = 1$ as in (14). Suppose that the formula holds for $r - 1$ with $r \ge 1$. Then $(x+y)^r = (x+y)\sum_k\binom{r-1}{k}x^ky^{r-1-k} = \sum_k\binom{r-1}{k}x^{k+1}y^{r-1-k} + \sum_k\binom{r-1}{k}x^ky^{r-k}$. Replace $k$ by $k - 1$ in the first sum, which gives $\sum_k\binom{r-1}{k-1}x^ky^{r-k}$. The two sums combine to $\sum_k\left(\binom{r-1}{k-1} + \binom{r-1}{k}\right)x^ky^{r-k}$, and (9) turns the bracket into $\binom{r}{k}$. $\square$
 
-**Definition (the convention $0^0 = 1$, TAOCP eq. 1.2.6(14)).** The symbol $0^0$ means $1$.
+**Definition C1.1.2.6.14 (the convention $0^0 = 1$, TAOCP eq. 1.2.6(14)).** The symbol $0^0$ means $1$.
 
 Node: TAH396BRK7 · Lean: `TAOCP.S1_2_6.eq14`
 
@@ -188,7 +188,7 @@ Node: TAH396BRK7 · Lean: `TAOCP.S1_2_6.eq14`
 
 *Proof.* A definition has no proof, and the reason for the choice is that (13) holds for $r \ge 0$ and all $x, y$ only with it. Suppose that $(x+y)^r = \sum_k\binom{r}{k}x^ky^{r-k}$ for all numbers, with a value $c$ for $0^0$. Set $x = 1$, $y = 0$ and $r = 1$: the left side is $1$, and the right side is $\binom{1}{0}1^00^1 + \binom{1}{1}1^10^0 = c$. Hence $c = 1$. $\square$
 
-**Theorem (the binomial theorem with one variable, TAOCP eq. 1.2.6(15)).** For every real $r$ and every real $x$ with $|x| < 1$, and also for every integer $r \ge 0$ and every $x$,
+**Theorem C1.1.2.6.15 (the binomial theorem with one variable, TAOCP eq. 1.2.6(15)).** For every real $r$ and every real $x$ with $|x| < 1$, and also for every integer $r \ge 0$ and every $x$,
 $$\sum_k\binom{r}{k}x^k = (1+x)^r.$$
 
 Node: TA8N294CZG · Lean: `TAOCP.S1_2_6.eq15` (partial), `binomialSeries`, from Mathlib
@@ -201,7 +201,7 @@ Node: TA8N294CZG · Lean: `TAOCP.S1_2_6.eq15` (partial), `binomialSeries`, from 
 $$(1+x)f'(x) = \sum_k(k+1)\binom{r}{k+1}x^k + \sum_k k\binom{r}{k}x^k = \sum_k r\binom{r}{k}x^k = r f(x).$$
 Let $g(x) = f(x)(1+x)^{-r}$ for $|x| < 1$. Then $g'(x) = (1+x)^{-r-1}\bigl((1+x)f'(x) - rf(x)\bigr) = 0$, so $g$ is constant on the interval, and $g(0) = f(0) = 1$. Hence $f(x) = (1+x)^r$. $\square$
 
-**Theorem (Abel's form of the binomial theorem, TAOCP eq. 1.2.6(16)).** For an integer $n \ge 0$ and numbers $x \ne 0$, $y$ and $z$,
+**Theorem C1.1.2.6.16 (Abel's form of the binomial theorem, TAOCP eq. 1.2.6(16)).** For an integer $n \ge 0$ and numbers $x \ne 0$, $y$ and $z$,
 $$(x+y)^n = \sum_k\binom{n}{k}x\,(x-kz)^{k-1}(y+kz)^{n-k}.$$
 
 Node: TAC6E39R6A · Lean: not yet stated
@@ -214,7 +214,7 @@ Node: TAC6E39R6A · Lean: not yet stated
 $$\sum_{j}w^j\sum_k\binom{n}{k}\binom{n-k}{j}\,x\,(x-kz)^{k-1}(-1)^{n-k-j}(x-kz)^{n-k-j}.$$
 By (20), $\binom{n}{k}\binom{n-k}{j} = \binom{n}{j}\binom{n-j}{k}$. Put $N = n - j$. The inner sum becomes $\binom{n}{j}\,x\sum_k\binom{N}{k}(-1)^{N-k}(x-kz)^{N-1}$, since $(x-kz)^{k-1}(x-kz)^{N-k} = (x-kz)^{N-1}$. If $N \ge 1$, the function $k \mapsto (x-kz)^{N-1}$ is a polynomial in $k$ of degree less than $N$, and by (34) below the sum $\sum_k\binom{N}{k}(-1)^{N-k}p(k)$ is $0$ for a polynomial $p$ of degree less than $N$. If $N = 0$, that is $j = n$, the only term is $k = 0$, and $x\,(x-0)^{-1} = 1$. So the whole sum is $\binom{n}{n}w^n = (x+y)^n$. $\square$
 
-**Theorem (negation of the upper index, TAOCP eq. 1.2.6(17)).** For every real $r$ and every integer $k$,
+**Theorem C1.1.2.6.17 (negation of the upper index, TAOCP eq. 1.2.6(17)).** For every real $r$ and every integer $k$,
 $$\binom{r}{k} = (-1)^k\binom{k-r-1}{k}.$$
 
 Node: TAZZRHBKEZ · Lean: `TAOCP.S1_2_6.eq17`
@@ -225,7 +225,7 @@ Node: TAZZRHBKEZ · Lean: `TAOCP.S1_2_6.eq17`
 
 *Proof.* For $k < 0$ both sides are $0$. For $k \ge 0$ negate each of the $k$ factors in the numerator of $\binom{r}{k}$: $r(r-1)\cdots(r-k+1) = (-1)^k(-r)(-r+1)\cdots(-r+k-1)$. The product $(-r)(-r+1)\cdots(-r+k-1)$ is $(k-r-1)(k-r-2)\cdots(-r)$ in the opposite order, which is the numerator of $\binom{k-r-1}{k}$. The denominators agree. $\square$
 
-**Theorem (an alternating partial sum of a row, TAOCP eq. 1.2.6(18)).** For every real $r$ and every integer $n$,
+**Theorem C1.1.2.6.18 (an alternating partial sum of a row, TAOCP eq. 1.2.6(18)).** For every real $r$ and every integer $n$,
 $$\sum_{k \le n}\binom{r}{k}(-1)^k = (-1)^n\binom{r-1}{n}.$$
 
 Node: TAZFT7NKQS · Lean: `TAOCP.S1_2_6.eq18` (partial)
@@ -236,7 +236,7 @@ Node: TAZFT7NKQS · Lean: `TAOCP.S1_2_6.eq18` (partial)
 
 *Proof.* By (17), $\binom{r}{k}(-1)^k = \binom{k-r-1}{k}$. Put $\rho = -r$, so that the sum is $\sum_{k \le n}\binom{\rho + k - 1}{k}$. For $n \ge 0$ this is the sum (10) with $r$ replaced by $\rho - 1$, which has the value $\binom{\rho-1+n+1}{n} = \binom{\rho + n}{n}$. Now apply (17) once more: $\binom{n-r}{n} = (-1)^n\binom{n-(n-r)-1}{n} = (-1)^n\binom{r-1}{n}$. For $n < 0$ every term and the right side are $0$. $\square$
 
-**Theorem (negation of the upper index for an integer upper index, TAOCP eq. 1.2.6(19)).** For integers $n \ge 0$ and $m$,
+**Theorem C1.1.2.6.19 (negation of the upper index for an integer upper index, TAOCP eq. 1.2.6(19)).** For integers $n \ge 0$ and $m$,
 $$\binom{n}{m} = (-1)^{n-m}\binom{-(m+1)}{n-m}.$$
 
 Node: TA89F6D5F9 · Lean: `TAOCP.S1_2_6.eq19`
@@ -247,7 +247,7 @@ Node: TA89F6D5F9 · Lean: `TAOCP.S1_2_6.eq19`
 
 *Proof.* Apply (17) with $r = n$ and $k = n - m$: $\binom{n}{n-m} = (-1)^{n-m}\binom{n-m-n-1}{n-m} = (-1)^{n-m}\binom{-m-1}{n-m}$. By the symmetry (6), valid for $n \ge 0$ and all integers $m$, $\binom{n}{n-m} = \binom{n}{m}$. $\square$
 
-**Theorem (the product of two coefficients with a shared index, TAOCP eq. 1.2.6(20)).** For every real $r$ and all integers $m$ and $k$,
+**Theorem C1.1.2.6.20 (the product of two coefficients with a shared index, TAOCP eq. 1.2.6(20)).** For every real $r$ and all integers $m$ and $k$,
 $$\binom{r}{m}\binom{m}{k} = \binom{r}{k}\binom{r-k}{m-k}.$$
 
 Node: TAJNS2M4G8 · Lean: `TAOCP.S1_2_6.eq20`
@@ -260,7 +260,7 @@ Node: TAJNS2M4G8 · Lean: `TAOCP.S1_2_6.eq20`
 $$\binom{r}{m}\binom{m}{k} = \frac{r!}{m!\,(r-m)!}\cdot\frac{m!}{k!\,(m-k)!} = \frac{r!}{k!\,(r-m)!\,(m-k)!} = \frac{r!}{k!\,(r-k)!}\cdot\frac{(r-k)!}{(m-k)!\,(r-m)!} = \binom{r}{k}\binom{r-k}{m-k}.$$
 For fixed $m$ and $k$ both sides are polynomials in $r$ of degree $m$, and they agree at $r = m, m+1, m+2, \ldots$, so they agree for every real $r$. $\square$
 
-**Theorem (Vandermonde's convolution, TAOCP eq. 1.2.6(21)).** For all real $r$ and $s$ and every integer $n$,
+**Theorem C1.1.2.6.21 (Vandermonde's convolution, TAOCP eq. 1.2.6(21)).** For all real $r$ and $s$ and every integer $n$,
 $$\sum_k\binom{r}{k}\binom{s}{n-k} = \binom{r+s}{n}.$$
 
 Node: TAK5XM05A4 · Lean: `TAOCP.S1_2_6.eq21` (partial)
@@ -271,7 +271,7 @@ Node: TAK5XM05A4 · Lean: `TAOCP.S1_2_6.eq21` (partial)
 
 *Proof.* If $n < 0$ both sides are $0$. For $n \ge 0$ the left side has only the terms $0 \le k \le n$. First take natural numbers $r$ and $s$. Take a set of $r$ red and $s$ blue elements and its $n$-element subsets. Sort them by the number $k$ of red elements: there are $\binom{r}{k}\binom{s}{n-k}$ subsets with $k$ red elements, so the sum over $k$ is the number $\binom{r+s}{n}$ of all of them. Now fix a natural $s$ and $n$. Both sides are polynomials in $r$ of degree at most $n$, and they agree at $r = 0, 1, 2, \ldots$, so they are equal for all real $r$. Fix a real $r$ and a natural $n$. Both sides are now polynomials in $s$ of degree at most $n$ and they agree at $s = 0, 1, 2, \ldots$, hence for all real $s$. $\square$
 
-**Theorem (a convolution with shifted lower indices, TAOCP eq. 1.2.6(22)).** For integers $m$, $n$ and $r \ge 0$ and every real $s$,
+**Theorem C1.1.2.6.22 (a convolution with shifted lower indices, TAOCP eq. 1.2.6(22)).** For integers $m$, $n$ and $r \ge 0$ and every real $s$,
 $$\sum_k\binom{r}{m+k}\binom{s}{n+k} = \binom{r+s}{r-m+n}.$$
 
 Node: TAP8HSPY9S · Lean: not yet stated
@@ -284,7 +284,7 @@ Node: TAP8HSPY9S · Lean: not yet stated
 
 *Proof of the use.* By (8) in the form $(s-k)\binom{s}{k} = s\binom{s-1}{k}$, the sum is $s\sum_k\binom{r}{k}\binom{s-1}{k}$, and (22) with $m = n = 0$ and $s - 1$ in place of $s$ gives $s\binom{r+s-1}{r}$. $\square$
 
-**Theorem (an alternating convolution with an upper index that moves, TAOCP eq. 1.2.6(23)).** For integers $n$ and $r \ge 0$ and every real $s$,
+**Theorem C1.1.2.6.23 (an alternating convolution with an upper index that moves, TAOCP eq. 1.2.6(23)).** For integers $n$ and $r \ge 0$ and every real $s$,
 $$\sum_k\binom{r}{k}\binom{s+k}{n}(-1)^{r-k} = \binom{s}{n-r}.$$
 
 Node: TA4BKSTGJG · Lean: not yet stated
@@ -295,7 +295,7 @@ Node: TA4BKSTGJG · Lean: not yet stated
 
 *Proof.* Let $E$ be the shift operator $(Ef)(k) = f(k+1)$, let $\Delta = E - 1$, and let $f(k) = \binom{s+k}{n}$. Then $\Delta f(k) = \binom{s+k+1}{n} - \binom{s+k}{n} = \binom{s+k}{n-1}$ by (9), for every integer $n$. By induction $\Delta^rf(k) = \binom{s+k}{n-r}$. The operators $E$ and $1$ commute, so the binomial theorem (13) holds for them: $\Delta^r = (E-1)^r = \sum_k\binom{r}{k}(-1)^{r-k}E^k$. Apply it to $f$ at $k = 0$: $\sum_k\binom{r}{k}(-1)^{r-k}f(k) = \Delta^rf(0) = \binom{s}{n-r}$. $\square$
 
-**Theorem (an alternating sum over the upper index, TAOCP eq. 1.2.6(24)).** For integers $t \ge 0$, $r \ge 0$ and $m \ge 0$ and every real $s$,
+**Theorem C1.1.2.6.24 (an alternating sum over the upper index, TAOCP eq. 1.2.6(24)).** For integers $t \ge 0$, $r \ge 0$ and $m \ge 0$ and every real $s$,
 $$\sum_{k=0}^{r}\binom{r-k}{m}\binom{s}{k-t}(-1)^{k-t} = \binom{r-t-s}{r-t-m}.$$
 
 Node: TA74N9ZXM4 · Lean: not yet stated
@@ -306,7 +306,7 @@ Node: TA74N9ZXM4 · Lean: not yet stated
 
 *Proof.* Put $j = k - t$ and $R = r - t$. If $R < 0$ the sum is empty and the right side is $0$, since its lower index $R - m$ is negative. For $R \ge 0$ the terms have $0 \le j \le R$, and the claim is $\sum_{j=0}^{R}(-1)^j\binom{s}{j}\binom{R-j}{m} = \binom{R-s}{R-m}$. Consider the formal power series $u(x) = \sum_j\binom{s}{j}(-x)^j$ and $v(x) = \sum_{i \ge 0}\binom{i}{m}x^i$. The coefficient of $x^R$ in $u(x)v(x)$ is the left side. By (17), $\binom{m+k}{m} = (-1)^k\binom{-m-1}{k}$, so $v(x) = x^m\sum_k\binom{-m-1}{k}(-x)^k$. By (21), the formal series $b_\rho(y) = \sum_k\binom{\rho}{k}y^k$ satisfy $b_\rho b_\sigma = b_{\rho+\sigma}$, since the coefficient of $y^n$ in the product is the left side of (21). Hence $u(x)v(x) = x^mb_{s-m-1}(-x)$, and the coefficient of $x^R$ is the coefficient of $x^{R-m}$ in $b_{s-m-1}(-x)$, which is $(-1)^{R-m}\binom{s-m-1}{R-m}$. By (17) with $r = s - m - 1$ and $k = R - m$ this is $\binom{R-s}{R-m}$. $\square$
 
-**Theorem (a convolution over the upper indices, TAOCP eq. 1.2.6(25)).** For integers $m \ge 0$, $r \ge 0$ and $n \ge s \ge 0$,
+**Theorem C1.1.2.6.25 (a convolution over the upper indices, TAOCP eq. 1.2.6(25)).** For integers $m \ge 0$, $r \ge 0$ and $n \ge s \ge 0$,
 $$\sum_{k=0}^{r}\binom{r-k}{m}\binom{s+k}{n} = \binom{r+s+1}{m+n+1}.$$
 
 Node: TAP4T67P0P · Lean: not yet stated
@@ -317,7 +317,7 @@ Node: TAP4T67P0P · Lean: not yet stated
 
 *Proof.* Put $N = r + s$ and $j = s + k$. The sum is $\sum_{j=s}^{N}\binom{N-j}{m}\binom{j}{n}$. Since $n \ge s$, $\binom{j}{n} = 0$ for $j < s$, so the sum can start at $j = 0$. Now $\binom{N+1}{m+n+1}$ counts the subsets of $\{0, 1, \ldots, N\}$ of size $m + n + 1$. Sort them by the $(n+1)$st smallest element $j$. There are $\binom{j}{n}$ ways to choose the $n$ smaller elements from $\{0, \ldots, j-1\}$ and $\binom{N-j}{m}$ ways to choose the $m$ larger elements from $\{j+1, \ldots, N\}$. Sum over $j$. $\square$
 
-**Theorem (Rothe's convolution, TAOCP eq. 1.2.6(26)).** For an integer $n \ge 0$ and real $r$, $s$, $t$,
+**Theorem C1.1.2.6.26 (Rothe's convolution, TAOCP eq. 1.2.6(26)).** For an integer $n \ge 0$ and real $r$, $s$, $t$,
 $$\sum_{k=0}^{n}\binom{r-tk}{k}\binom{s-t(n-k)}{n-k}\frac{r}{r-tk} = \binom{r+s-tn}{n}.$$
 
 Node: TA60MA975H · Lean: not yet stated
@@ -336,7 +336,7 @@ The coefficient $\binom{r-1-tk}{n-1}$ is a polynomial in $k$ of degree at most $
 
 Finally, both sides are polynomials in $r$ for fixed $s$ and $t$, and they agree for all but finitely many $r$, hence for all $r$. The same argument in $t$ shows the identity for all real $t$. $\square$
 
-**Lemma (the first reduction of Example 2, TAOCP eq. 1.2.6(27)).** For an integer $n \ge 0$,
+**Lemma C1.1.2.6.27 (the first reduction of Example 2, TAOCP eq. 1.2.6(27)).** For an integer $n \ge 0$,
 $$\sum_{k}\binom{n+k}{2k}\binom{2k}{k}\frac{(-1)^k}{k+1} = \sum_{k}\binom{n+k}{k}\binom{n+1}{k+1}\frac{(-1)^k}{n+1}.$$
 
 Node: TACZ5TWFFJ · Lean: not yet stated
@@ -347,7 +347,7 @@ Node: TACZ5TWFFJ · Lean: not yet stated
 
 *Proof.* By (20) with the upper index $n + k$, the middle index $2k$ and the lower index $k$, $\binom{n+k}{2k}\binom{2k}{k} = \binom{n+k}{k}\binom{n}{k}$, since $(n+k) - k = n$ and $2k - k = k$. Next, (7) gives $\binom{n+1}{k+1} = \frac{n+1}{k+1}\binom{n}{k}$, so $\binom{n}{k}\frac{1}{k+1} = \frac{1}{n+1}\binom{n+1}{k+1}$. Multiply the two facts. $\square$
 
-**Theorem (the value of Example 2, TAOCP eq. 1.2.6(28)).** For an integer $n \ge 0$,
+**Theorem C1.1.2.6.28 (the value of Example 2, TAOCP eq. 1.2.6(28)).** For an integer $n \ge 0$,
 $$\sum_{k}\binom{n+k}{2k}\binom{2k}{k}\frac{(-1)^k}{k+1} = \delta_{n0}.$$
 
 Node: TA530FJH9J · Lean: not yet stated
@@ -358,7 +358,7 @@ Node: TA530FJH9J · Lean: not yet stated
 
 *Proof.* By (27) it is enough to show that $\frac{1}{n+1}\sum_k\binom{n+k}{k}\binom{n+1}{k+1}(-1)^k = \delta_{n0}$. By (17), $\binom{n+k}{k} = (-1)^k\binom{-n-1}{k}$, so the signs cancel and the sum is $\frac{1}{n+1}\sum_k\binom{-n-1}{k}\binom{n+1}{k+1}$. By the symmetry (6), $\binom{n+1}{k+1} = \binom{n+1}{n-k}$. Vandermonde's convolution (21) with the upper indices $-n-1$ and $n+1$ and the total $n$ gives $\sum_k\binom{-n-1}{k}\binom{n+1}{n-k} = \binom{0}{n}$. And $\binom{0}{n}$ is $1$ for $n = 0$ and $0$ for $n > 0$. Dividing by $n + 1$ keeps $\delta_{n0}$. $\square$
 
-**Theorem (the double sum of Example 3 and its value, TAOCP eq. 1.2.6(29)).** For integers $m \ge 1$ and $n \ge 1$, the sum $\sum_{k}\binom{n+k}{m+2k}\binom{2k}{k}\frac{(-1)^k}{k+1}$ equals the double sum
+**Theorem C1.1.2.6.29 (the double sum of Example 3 and its value, TAOCP eq. 1.2.6(29)).** For integers $m \ge 1$ and $n \ge 1$, the sum $\sum_{k}\binom{n+k}{m+2k}\binom{2k}{k}\frac{(-1)^k}{k+1}$ equals the double sum
 $$\sum_k\sum_{0 \le j \le n+k-1}\binom{n+k-1-j}{2k}\binom{2k}{k}\binom{j}{m-1}\frac{(-1)^k}{k+1} = \binom{n-1}{m-1}.$$
 
 Node: TA9A3TR0GA · Lean: not yet stated
@@ -369,7 +369,7 @@ Node: TA9A3TR0GA · Lean: not yet stated
 
 *Proof.* Fix $k \ge 0$. By (25) with $r = n + k - 1 \ge 0$, $s = 0$, the pair $(m, n)$ of that equation replaced by $(2k, m - 1)$, and the condition $m - 1 \ge s = 0$ fulfilled, $\binom{n+k}{m+2k} = \sum_{j=0}^{n+k-1}\binom{n+k-1-j}{2k}\binom{j}{m-1}$. Put this in the sum to get the double sum of (29). Terms with $n \le j \le n + k - 1$ (which occur only for $k \ge 1$) have $0 \le n + k - 1 - j \le k - 1 < 2k$, hence $\binom{n+k-1-j}{2k} = 0$. So the range of $j$ can be cut to $0 \le j < n$ without changing the sum, and for these $j$ every $k \ge 0$ is allowed, so the two sums can be interchanged. The inner sum over $k$ is $\sum_k\binom{(n-1-j)+k}{2k}\binom{2k}{k}\frac{(-1)^k}{k+1} = \delta_{n-1-j,0}$ by (28), with $n - 1 - j \ge 0$. Therefore the total is $\sum_{0 \le j < n}\binom{j}{m-1}\delta_{n-1-j,0}$, and only $j = n - 1$ survives, with value $\binom{n-1}{m-1}$. $\square$
 
-**Theorem (the addition rule for the polynomials $A_n$, TAOCP eq. 1.2.6(30)).** Let $A_n(x, t) = \binom{x-nt}{n}\frac{x}{x-nt}$ for $x \ne nt$, extended to a polynomial in $x$ and $t$. For an integer $n \ge 0$,
+**Theorem C1.1.2.6.30 (the addition rule for the polynomials $A_n$, TAOCP eq. 1.2.6(30)).** Let $A_n(x, t) = \binom{x-nt}{n}\frac{x}{x-nt}$ for $x \ne nt$, extended to a polynomial in $x$ and $t$. For an integer $n \ge 0$,
 $$\sum_{k}A_k(r, t)A_{n-k}(s, t) = A_n(r+s, t).$$
 
 Node: TA7WNB4E05 · Lean: not yet stated

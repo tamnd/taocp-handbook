@@ -37,13 +37,13 @@ The section uses the registers, the jump instructions and the instruction STJ of
 
 ### Definitions, results and proofs
 
-**Definition (subroutine, calling sequence, entrance, exit, TAOCP Section 1.4.1).** A subroutine is a block of instructions that a program may enter from several places and that returns control to the place of the entry. The first instruction that runs when the block is entered is an entrance. The instruction that leaves the block is an exit. The code of the caller that transfers control to the entrance, with the code that prepares the arguments, is the calling sequence. A value that changes from one call to the next is a parameter of the subroutine. The value that a caller supplies in one call is an argument.
+**Definition C1.1.4.1.1 (subroutine, calling sequence, entrance, exit, TAOCP Section 1.4.1).** A subroutine is a block of instructions that a program may enter from several places and that returns control to the place of the entry. The first instruction that runs when the block is entered is an entrance. The instruction that leaves the block is an exit. The code of the caller that transfers control to the entrance, with the code that prepares the arguments, is the calling sequence. A value that changes from one call to the next is a parameter of the subroutine. The value that a caller supplies in one call is an argument.
 
 Node: 1.4.1-def-subroutine · Lean: not yet stated
 
 *Explanation.* The definition has no more content than its words, but the mechanism behind it is exact and it is worth a theorem. In MIX the transfer to a subroutine is a jump that is taken. The jump leaves in rJ the address of the instruction after the jump. The return is a jump whose address was set to that value. The next theorem says that the linkage with STJ does this.
 
-**Theorem (the linkage of a subroutine).** Let a subroutine begin with the instruction STJ EXIT, where EXIT is the address of a cell that holds a jump with index $0$, and let no other instruction of the subroutine change the address part of the cell EXIT. Let a jump that is not JSJ and that is taken, at the address $p$, enter the subroutine. Then the instruction at EXIT jumps to $p+1$, when it runs.
+**Theorem C1.1.4.1.2 (the linkage of a subroutine).** Let a subroutine begin with the instruction STJ EXIT, where EXIT is the address of a cell that holds a jump with index $0$, and let no other instruction of the subroutine change the address part of the cell EXIT. Let a jump that is not JSJ and that is taken, at the address $p$, enter the subroutine. Then the instruction at EXIT jumps to $p+1$, when it runs.
 
 Node: 1.4.1-thm-linkage · Lean: not yet stated
 
@@ -53,7 +53,7 @@ The proof also shows the cost of the linkage: the call, the instruction STJ and 
 
 *Example.* A caller has JMP ABS at the address $101$, where ABS is the subroutine of the specification example below. At the entrance rJ is $102$. The first instruction of ABS is STJ EXIT, so the cell EXIT then holds a jump to $102$. A run in a simulator of MIX showed this: after the return, the next instruction that ran was the one at $102$.
 
-**Theorem (the saving of space, TAOCP eq. 1.4.1(2)).** Let a piece of code of $k$ words occur in $m$ places of a program, and let a call take one word. Let the subroutine have one STJ word and one exit word besides the code. Then the program with the subroutine has $m+k+2$ words for this code, the program without it has $mk$ words, and the saving is $(m-1)(k-1)-3$ words.
+**Theorem C1.1.4.1.3 (the saving of space, TAOCP eq. 1.4.1(2)).** Let a piece of code of $k$ words occur in $m$ places of a program, and let a call take one word. Let the subroutine have one STJ word and one exit word besides the code. Then the program with the subroutine has $m+k+2$ words for this code, the program without it has $mk$ words, and the saving is $(m-1)(k-1)-3$ words.
 
 Node: 1.4.1-(2) · Lean: not yet stated
 
@@ -72,7 +72,7 @@ For $k=2$ the saving is positive only for $m \ge 5$. For $k \ge 5$ it is positiv
 
 *Proof.* Without a subroutine each of the $m$ places has the $k$ words, so the total is $mk$. With a subroutine each of the $m$ places has a single call word, which gives $m$ words. The subroutine has the $k$ words of code, one word STJ and one word for the exit, which gives $k + 2$. The total is $m + k + 2$. The difference is $mk - m - k - 2$. Now $(m-1)(k-1) = mk - m - k + 1$, so $mk - m - k - 2 = (m-1)(k-1) - 3$. $\square$
 
-**Theorem (the cost of time, TAOCP Section 1.4.1).** If the subroutine is called $t$ times in a run, then the program with the subroutine takes $4t$ more cycles than the program without it, in the model of the previous theorem.
+**Theorem C1.1.4.1.4 (the cost of time, TAOCP Section 1.4.1).** If the subroutine is called $t$ times in a run, then the program with the subroutine takes $4t$ more cycles than the program without it, in the model of the previous theorem.
 
 Node: 1.4.1-thm-time · Lean: not yet stated
 
@@ -80,7 +80,7 @@ Node: 1.4.1-thm-time · Lean: not yet stated
 
 *Example.* The code LDA A, ADD B, STA C takes $2+2+2 = 6$ u inline. As a subroutine, one use takes $1 + 2 + 6 + 1 = 10$ u. The difference is $4$ u. A loop that makes $1000$ calls pays $4000$ u for the saving of $7$ words in the example above.
 
-**Theorem (a calling sequence of $c$ words, TAOCP eq. 1.4.1(3)).** Let every call take $c$ words, with the jump among them, and let the code have $k$ words. Then the subroutine saves $mk - (mc + k + 2) = (m-1)(k-c) - c - 2$ words. For $c = 1$ this is the value of eq. 1.4.1(2).
+**Theorem C1.1.4.1.5 (a calling sequence of $c$ words, TAOCP eq. 1.4.1(3)).** Let every call take $c$ words, with the jump among them, and let the code have $k$ words. Then the subroutine saves $mk - (mc + k + 2) = (m-1)(k-c) - c - 2$ words. For $c = 1$ this is the value of eq. 1.4.1(2).
 
 Node: 1.4.1-(3) · Lean: not yet stated
 
@@ -90,7 +90,7 @@ Node: 1.4.1-(3) · Lean: not yet stated
 
 *Proof.* The count without a subroutine is $mk$. With it, the count is $mc$ for the calls, $k$ for the code and $2$ for the linkage. The difference is $mk - mc - k - 2$. Now $(m-1)(k-c) = mk - mc - k + c$, so the difference is $(m-1)(k-c) - c - 2$. For $c = 1$ the value is $(m-1)(k-1) - 3$. $\square$
 
-**Definition (the specification of a subroutine, TAOCP eq. 1.4.1(4)).** The specification of a subroutine has four parts: the calling sequence, the entry conditions on the registers and the cells, the exit conditions that tell what the subroutine computes, and the list of every register and cell that it changes. A subroutine meets its specification when, for every state that satisfies the entry conditions, the run from the entrance to the return reaches the place after the calling sequence with the exit conditions true, and with each register and cell outside the list unchanged.
+**Definition C1.1.4.1.6 (the specification of a subroutine, TAOCP eq. 1.4.1(4)).** The specification of a subroutine has four parts: the calling sequence, the entry conditions on the registers and the cells, the exit conditions that tell what the subroutine computes, and the list of every register and cell that it changes. A subroutine meets its specification when, for every state that satisfies the entry conditions, the run from the entrance to the return reaches the place after the calling sequence with the exit conditions true, and with each register and cell outside the list unchanged.
 
 Node: 1.4.1-(4) · Lean: not yet stated
 
@@ -108,7 +108,7 @@ A run for rA $= -7$, with rX $= 9$, rI2 $= 4$ and the indicator set to greater, 
 
 *Check.* The path for a negative rA runs STJ ($2$), JANN ($1$, not taken), STA ($2$), ENTA ($1$), SUB ($2$) and the exit ($1$), and $2+1+2+1+2+1 = 9$. The path for a nonnegative rA runs STJ, JANN with the jump taken, and the exit, and $2 + 1 + 1 = 4$.
 
-**Theorem (the saving of a register, TAOCP Section 1.4.1).** Let a subroutine change rI3 and let the caller need rI3 back. Then two more instructions make the subroutine keep rI3: the instruction ST3 3F(0:2) at the entry, after the STJ, and the instruction 3H ENT3 * just before the exit. The extra cost is $2$ words and $3$ u per call.
+**Theorem C1.1.4.1.7 (the saving of a register, TAOCP Section 1.4.1).** Let a subroutine change rI3 and let the caller need rI3 back. Then two more instructions make the subroutine keep rI3: the instruction ST3 3F(0:2) at the entry, after the STJ, and the instruction 3H ENT3 * just before the exit. The extra cost is $2$ words and $3$ u per call.
 
 Node: 1.4.1-thm-save-register · Lean: not yet stated
 
@@ -120,7 +120,7 @@ Node: 1.4.1-thm-save-register · Lean: not yet stated
 
 This part has the subroutines of Section 1.4.1. The listings are written for this handbook, and the times were checked by running them in a simulator of MIX. The data lie in the words $X+1, \ldots, X+n$, with X $= 1000$, and the subroutines start at the address $3000$.
 
-**Program (the largest of n words, TAOCP eq. 1.4.1(1)).** The subroutine MAXN has the calling sequence ENT3 n and JMP MAXN, with $n \ge 1$. At the exit rA holds the largest of $X[1], \ldots, X[n]$, rI2 holds the smallest index of a word with that value, rI1 $= n$ and rI3 $= 0$. It changes no other register, and no cell. A second entrance MAX100 does ENT3 100 and falls into MAXN.
+**Program C1.1.4.1.8 (the largest of n words, TAOCP eq. 1.4.1(1)).** The subroutine MAXN has the calling sequence ENT3 n and JMP MAXN, with $n \ge 1$. At the exit rA holds the largest of $X[1], \ldots, X[n]$, rI2 holds the smallest index of a word with that value, rI1 $= n$ and rI3 $= 0$. It changes no other register, and no cell. A second entrance MAX100 does ENT3 100 and falls into MAXN.
 
 Node: 1.4.1-(1) · Lean: not yet stated
 
@@ -179,7 +179,7 @@ The result is rA $= 8$ and rI2 $= 2$, the place of $8$ in $3, 8, 5$. At step 20 
 $$(2 + 2 + 1 + 1 + 1) + n \cdot 1 + (n-1)(1 + 1 + 2 + 1) + u(2 + 1 + 1) + 1 = 6n + 4u + 3,$$
 where the first group is for the lines at $3001$ to $3005$, and the last term is for the exit jump. The call JMP MAXN adds $1$ u, and the entrance MAX100 adds the $1$ u of ENT3. The time is least when $X[1]$ is the largest ($u=0$), which gives $6n+3$, and it is greatest when the words increase ($u = n-1$), which gives $10n - 1$.
 
-**Program (the second form, TAOCP eq. 1.4.1(5)).** The entrances MAX100 and MAXN above are the second form of the subroutine. The first instruction ENT3 100 does not change rJ, and the next instruction is the STJ of MAXN. So a call of MAX100 and a call of MAXN with rI3 $= 100$ do the same work, and the subroutine is one body with two entrances.
+**Program C1.1.4.1.9 (the second form, TAOCP eq. 1.4.1(5)).** The entrances MAX100 and MAXN above are the second form of the subroutine. The first instruction ENT3 100 does not change rJ, and the next instruction is the STJ of MAXN. So a call of MAX100 and a call of MAXN with rI3 $= 100$ do the same work, and the subroutine is one body with two entrances.
 
 Node: 1.4.1-(5) · Lean: not yet stated
 
@@ -189,7 +189,7 @@ Node: 1.4.1-(5) · Lean: not yet stated
 
 *Proof.* The instruction ENT3 100 sets rI3 to $100$ and does not change rJ, rA or the indicator. Then the body is the one of MAXN with $n = 100$, and the correctness of MAXN gives the correctness of MAX100. The time is the time of MAXN for $n = 100$, plus $1$ u. $\square$
 
-**Program (a third entrance, TAOCP eq. 1.4.1(6)).** A third entrance MAX50 can be placed before the other two. It has the instructions ENT3 50 and JSJ MAXN. The instruction JSJ jumps to MAXN and leaves rJ unchanged.
+**Program C1.1.4.1.10 (a third entrance, TAOCP eq. 1.4.1(6)).** A third entrance MAX50 can be placed before the other two. It has the instructions ENT3 50 and JSJ MAXN. The instruction JSJ jumps to MAXN and leaves rJ unchanged.
 
 Node: 1.4.1-(6) · Lean: not yet stated
 
@@ -199,7 +199,7 @@ Node: 1.4.1-(6) · Lean: not yet stated
 
 *Proof.* The call JMP MAX50 makes rJ the address after the call. The instruction ENT3 does not change it, and the instruction JSJ does not change it, so at MAXN the STJ stores the address of the caller. The rest is the proof of the program. $\square$
 
-**Program (the arguments after the call, TAOCP eqs. 1.4.1(7) and (8)).** The calling sequence JMP MAXA followed by a word CON n gives the argument in the word after the call. The subroutine MAXA reads that word through the return address and returns to the word after it.
+**Program C1.1.4.1.11 (the arguments after the call, TAOCP eqs. 1.4.1(7) and (8)).** The calling sequence JMP MAXA followed by a word CON n gives the argument in the word after the call. The subroutine MAXA reads that word through the return address and returns to the word after it.
 
 Node: 1.4.1-(7) · Lean: not yet stated
 
@@ -211,7 +211,7 @@ Node: 1.4.1-(7) · Lean: not yet stated
 
 *Explanation.* The way is useful when a subroutine has many arguments, and it is the way that a compiler can generate easily. The multiple entrance of the previous program does not mix with it well: an extra entrance would have to put the argument word in place, which is a more complex job. This is the reason why the book calls the earlier form more attractive when the arguments are few.
 
-**Program (two exits, TAOCP eq. 1.4.1(9)).** Let MAXN be changed so that it returns to the word after the call when the largest value is not positive, and to the word two after the call when it is positive. The calling sequence has the call and then two places. The exit is JMP *,3, and rI3 is $0$ or $1$ at that moment.
+**Program C1.1.4.1.12 (two exits, TAOCP eq. 1.4.1(9)).** Let MAXN be changed so that it returns to the word after the call when the largest value is not positive, and to the word two after the call when it is positive. The calling sequence has the call and then two places. The exit is JMP *,3, and rI3 is $0$ or $1$ at that moment.
 
 Node: 1.4.1-(9) · Lean: not yet stated
 
@@ -223,7 +223,7 @@ Node: 1.4.1-(9) · Lean: not yet stated
 
 *Explanation.* The return place is an argument of a subroutine. For several places, the caller gives them in the order that the subroutine will take, and the subroutine chooses an offset. This is the same method as the arguments after the call.
 
-**Theorem (the limit on nested calls, TAOCP eq. 1.4.1(10)).** Subroutines with the linkage of this section may call each other to any depth, as long as no subroutine is called when it is already in a call that has not returned. If a subroutine is entered again before it returns, the return address of the first entry is lost, and the subroutine does not return to its first caller.
+**Theorem C1.1.4.1.13 (the limit on nested calls, TAOCP eq. 1.4.1(10)).** Subroutines with the linkage of this section may call each other to any depth, as long as no subroutine is called when it is already in a call that has not returned. If a subroutine is entered again before it returns, the return address of the first entry is lost, and the subroutine does not return to its first caller.
 
 Node: 1.4.1-(10) · Lean: not yet stated
 

@@ -33,14 +33,14 @@ Ask three questions.
 2. **What do you know already?** A reader who knows *Concrete Mathematics* well can skip P2. A reader who writes proofs with ease can skip P1.
 3. **How much time do you have?** The times of the table assume about ten hours a week.
 
-**Example.** A second-year student in computer science wants to read Volume 1 in one semester, with a teacher. The student has had a first course in discrete mathematics. The path is "Volume 1 course". The student reads P0 Ch. 1 to 3 in the first week, P2 Ch. 1 to 8 over six weeks, P7 Ch. 1 to 7 over four weeks, and then C1 with X1 for Section 1.2.
+**Example P0.3.6.** A second-year student in computer science wants to read Volume 1 in one semester, with a teacher. The student has had a first course in discrete mathematics. The path is "Volume 1 course". The student reads P0 Ch. 1 to 3 in the first week, P2 Ch. 1 to 8 over six weeks, P7 Ch. 1 to 7 over four weeks, and then C1 with X1 for Section 1.2.
 
-**Example.** A programmer with a degree in mathematics wants Section 7.1.3 and Section 7.2.2.2 of Volume 4. The path is "Combinatorial algorithms". The programmer reads P0, skims P2, reads P8, and then the companion volumes C7 and C8.
+**Example P0.3.7.** A programmer with a degree in mathematics wants Section 7.1.3 and Section 7.2.2.2 of Volume 4. The path is "Combinatorial algorithms". The programmer reads P0, skims P2, reads P8, and then the companion volumes C7 and C8.
 
 ### Paths and the order of writing
 
 The handbook is written over several years in the order of the milestones (spec 11.10). Some chapters of a path may not exist yet when you start. The site shows which chapters of each path are drafted and which are reviewed.
 
-**Example.** At milestone S1, P0 and P2 Ch. 1 to 8 are drafted, and the companion section on Section 1.2 is in work. A student on the path "Volume 1 course" can start P0 and P2 at once, and reads Section 1.3 of the book with P7 when P7 is drafted.
+**Example P0.3.8.** At milestone S1, P0 and P2 Ch. 1 to 8 are drafted, and the companion section on Section 1.2 is in work. A student on the path "Volume 1 course" can start P0 and P2 at once, and reads Section 1.3 of the book with P7 when P7 is drafted.
 
-**Example.** A teacher plans a course on the mathematical preliminaries for the next year. The course plan on the site (`/teach/`) lists P1, P2 and the companion section on Section 1.2 with X1, with *Concrete Mathematics* as the parallel text. The teacher checks the status of each chapter before the term starts.
+**Example P0.3.9.** A teacher plans a course on the mathematical preliminaries for the next year. The course plan on the site (`/teach/`) lists P1, P2 and the companion section on Section 1.2 with X1, with *Concrete Mathematics* as the parallel text. The teacher checks the status of each chapter before the term starts.
