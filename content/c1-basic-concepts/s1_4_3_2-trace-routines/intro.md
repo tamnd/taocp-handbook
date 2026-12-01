@@ -1,0 +1,3 @@
+# Trace routines
+
+Section 1.4.3.2 describes a program that runs another program one instruction at a time and records what happens. It is the simplest useful simulator: it does not model the machine, it lets the machine do the work and keeps control between instructions. The only instructions that the trace routine cannot run as they are, the jumps and the store of the jump register, need special care. This chapter defines a trace routine, then builds one of its own design in MIX that logs the location and the word of each step, proves that it is transparent for the traced program, runs it on a program with a subroutine call, and counts its time.
