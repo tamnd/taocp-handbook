@@ -8,6 +8,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 21 to 44 of Section 2.5.
 - C2: Section 2.3, Trees: the definitions of tree, forest, Dewey decimal notation and binary tree, with pictures and counts checked by program.
 - X1: solutions of the exercises 1 to 17 of Section 2.3.4.5.
+- P7: Chapter 11, Programs in Lean, with its 22 exercises and their solutions.
 - X1: solutions of the exercises 1 to 19 of Section 2.3.3.
 
 - P7 Chapter 9 (Hoare logic and loop invariants): assertions and triples, the rules and their soundness, loop invariants, Floyd's method on machine code, with 36 exercises and their solutions.
