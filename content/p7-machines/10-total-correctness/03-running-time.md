@@ -100,7 +100,7 @@ The numbers $p$ and $q$ depend on the data and not on the program alone. The nex
 
 **Theorem P7.10.40 (the number of subtractions).** For $a, b > 0$ let $s(a, b)$ be the sum of the quotients that Euclid's algorithm computes on $(a, b)$: $s(a, b) = \lfloor a/b \rfloor + s(b, a \bmod b)$ and $s(a, 0) = 0$. Then $p + q = s(a, b) - 1$.
 
-*Proof.* The number $p + q$ does not change when $a$ and $b$ are exchanged. For $a < b$ we have $s(a, b) = 0 + s(b, a)$. So it is enough to take $a \ge b$. Induct on $a + b$. If $a = b$, then $s = 1 + s(b, 0) = 1$ and $p + q = 0$. Let $a > b$ and $a = Qb + r$ with $0 \le r < b$. If $r = 0$, then $s(a, b) = Q$, and G subtracts $b$ from $a$ for $Q - 1$ times to reach $(b, b)$, so $p + q = Q - 1$. If $r > 0$, then $a - kb > b$ for $k \le Q - 1$, so G subtracts $b$ from $a$ exactly $Q$ times and reaches $(r, b)$ with $r < b$. This pair has a smaller sum. By the hypothesis and the remark above, G makes $s(r, b) - 1 = s(b, r) - 1$ more subtractions. So $p + q = Q + s(b, r) - 1 = s(a, b) - 1$. $\square$
+*Proof.* The number $p + q$ does not change when $a$ and $b$ are exchanged. For $a < b$, $s(a, b) = 0 + s(b, a)$. So it is enough to take $a \ge b$. Induct on $a + b$. If $a = b$, then $s = 1 + s(b, 0) = 1$ and $p + q = 0$. Let $a > b$ and $a = Qb + r$ with $0 \le r < b$. If $r = 0$, then $s(a, b) = Q$, and G subtracts $b$ from $a$ for $Q - 1$ times to reach $(b, b)$, so $p + q = Q - 1$. If $r > 0$, then $a - kb > b$ for $k \le Q - 1$, so G subtracts $b$ from $a$ exactly $Q$ times and reaches $(r, b)$ with $r < b$. This pair has a smaller sum. By the hypothesis and the remark above, G makes $s(r, b) - 1 = s(b, r) - 1$ more subtractions. So $p + q = Q + s(b, r) - 1 = s(a, b) - 1$. $\square$
 
 **Example P7.10.41.** For $(14, 6)$: $14 = 2 \cdot 6 + 2$, $6 = 3 \cdot 2$. The quotients are $2, 3$, so $s = 5$ and $p + q = 4$. The run has $p = 2$, $q = 2$, and the time is $9 \cdot 2 + 13 \cdot 2 + 6 = 50$. For $(89, 55)$ the quotients are eight times $1$ and then $2$, so $s = 10$ and $p + q = 9$. The run has $p = 5$, $q = 4$ and the time $45 + 52 + 6 = 103$. For $(5, 3)$ the run has $p = 2$, $q = 1$, with $s = 4$, and the time is $18 + 13 + 6 = 37$.
 
@@ -127,7 +127,7 @@ The numbers $p$ and $q$ depend on the data and not on the program alone. The nex
 
 ### Lean
 
-The time of a run is part of the Lean triple of the project. `TAOCP.MIX.Triple` has the time of the code between the entry and the exit as a parameter. The lemmas `Triple.seq`, `Triple.loop` and `Triple.time_eq` add the times of the parts, and the time of one instruction is `TAOCP.MIX.Instr.time`. For the example `TAOCP.MIX.MaxExample.maxSpec` the time is $6n + 3A$, and chapter 12 reads it. There is no Lean model of S8 yet. Chapter 11 builds it.
+The time of a run is part of the Lean triple of the project. `TAOCP.MIX.Triple` has the time of the code between the entry and the exit as a parameter. The lemmas `Triple.seq`, `Triple.loop` and `Triple.time_eq` add the times of the parts, and the time of one instruction is `TAOCP.MIX.Instr.time`. For the example `TAOCP.MIX.MaxExample.maxSpec` the time is $6n + 3A$, and chapter 12 reads it. There is no Lean model of S8. Chapter 11 builds the while language in Lean, not the machine S8.
 
 ### Notes and history
 

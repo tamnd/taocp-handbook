@@ -40,7 +40,7 @@ Chapter 8 proves that for a given $S$ and $\sigma$ there is at most one $\tau$. 
 
 **Example P7.9.3.** The implication $x \ge 2 \Rightarrow x > 0$ holds. The implication $x > 0 \Rightarrow x \ge 2$ does not, because $x = 1$ is a counterexample. An assertion $P$ is *stronger* than $Q$ when $P \Rightarrow Q$. The assertion $\mathit{false}$ is the strongest and $\mathit{true}$ is the weakest.
 
-**Definition P7.9.4 (triple, partial correctness).** Let $P$ and $Q$ be assertions and $S$ a program. The triple $\{P\}\,S\,\{Q\}$ is *valid* when, for each state $\sigma$ with $\sigma \models P$ and each state $\tau$ with $\langle S, \sigma \rangle \to \tau$, we have $\tau \models Q$. Then $P$ is the *precondition* and $Q$ is the *postcondition*.
+**Definition P7.9.4 (triple, partial correctness).** Let $P$ and $Q$ be assertions and $S$ a program. The triple $\{P\}\,S\,\{Q\}$ is *valid* when, for each state $\sigma$ with $\sigma \models P$ and each state $\tau$ with $\langle S, \sigma \rangle \to \tau$, also $\tau \models Q$. Then $P$ is the *precondition* and $Q$ is the *postcondition*.
 
 The triple says nothing when the run does not stop. If $S$ does not stop from $\sigma$, no $\tau$ exists and the condition is empty. This is why the validity is called *partial correctness*: the triple says "if the program stops, the result is right". Chapter 10 adds the claim that the program stops.
 

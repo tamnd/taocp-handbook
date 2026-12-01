@@ -100,7 +100,7 @@ The proof is a *commuting diagram*: to apply the concrete operation and then $\a
 
 ### Lean
 
-The project has no Lean model of the while language yet, so no refinement step can be checked as such. Chapter 11 builds the language and chapter 12 gives proofs for MIX programs with `TAOCP.MIX.Triple`. The rule of consequence used in step 3 is `Triple.conseq`, and the rule `Triple.seq` is the rule of composition of step 1.
+The project has no refinement calculus in Lean, so no refinement step can be checked as such. Chapter 11 builds the while language and chapter 12 gives proofs for MIX programs with `TAOCP.MIX.Triple`. The rule of consequence used in step 3 is `Triple.conseq`, and the rule `Triple.seq` is the rule of composition of step 1.
 
 ### Notes and history
 

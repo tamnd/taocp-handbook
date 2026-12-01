@@ -18,7 +18,7 @@ Section 1 defined the validity of a triple through all runs. To check a triple o
 
 **Definition P7.9.14 (substitution).** Let $P$ be an assertion, $x$ a variable and $e$ an expression. The assertion $P[e/x]$ is $P$ with $e$ in place of each free occurrence of $x$. A bound variable of $P$ that occurs in $e$ is renamed first, so that $e$ keeps its meaning.
 
-**Example P7.9.15.** For $P = (x > y \wedge x + y = 10)$ and $e = x + 1$ we get $P[e/x] = (x + 1 > y \wedge x + 1 + y = 10)$. For the same $P$ and $e = y$ we get $y > y \wedge 2y = 10$, which no state satisfies.
+**Example P7.9.15.** For $P = (x > y \wedge x + y = 10)$ and $e = x + 1$ the substitution gives $P[e/x] = (x + 1 > y \wedge x + 1 + y = 10)$. For the same $P$ and $e = y$ it gives $y > y \wedge 2y = 10$, which no state satisfies.
 
 **Example P7.9.16.** Let $P = \exists k\,(x = 2k)$ and $e = k + 1$. The variable $k$ is bound in $P$ and occurs in $e$. Rename it: $P = \exists j\,(x = 2j)$. Then $P[e/x] = \exists j\,(k + 1 = 2j)$. Without the renaming the result would be $\exists k\,(k + 1 = 2k)$, which is a different claim: it is true, since $k = 1$ works, while the first says that $k + 1$ is even.
 
