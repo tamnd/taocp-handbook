@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- C4: Section 4.3.2 (Modular arithmetic), with the residue representation, the Chinese remainder theorem, moduli of the form 2^e-1 with end-around carry, the greedy choice of moduli, the conversion to mixed-radix digits, comparison, and the theorem of Szabó, with the 14 exercises of the section.
 - X2: solutions of the exercises 1 to 20 of Section 4.6.2.
 - C4: Section 4.3.1 (The classical algorithms), with the n-place integers, addition and subtraction with carry and borrow, multiplication, long division with the two theorems on the trial quotient, the scaling lemma, four MIX programs with exact costs, the mean number of carries, signed and mixed-radix numbers, and the table of the 43 exercises.
 - C4: Section 4.5.3 (Analysis of Euclid's algorithm), with continuants, regular continued fractions, the Fibonacci worst case, the Gauss-Kuzmin-Wirsing theorem with proof, the lemma of measure theory, the law of the quotients, the average number of steps, a worked algorithm and example, and the table of the 51 exercises.
