@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The theoretical tests
 
@@ -54,14 +54,14 @@ Node: Theorem 3.3.3P · Lean: not yet stated
 
 *Proof.* The proof is by the sum of the differences $x-s(x)$, which is $0$ because $s$ permutes $\{0,\ldots,m-1\}$ ($\gcd(a,m)=1$). Put $b=a-1$ and $r(x)=(bx+c)\bmod m$. Since $x-s(x)\equiv x-ax-c=-(bx+c)\equiv -r(x)\pmod m$ and $|x-s(x)|<m$, there are three cases. If $r(x)=0$, then $x-s(x)=0$. If $r(x)\ne0$ and $s(x)<x$, then $x-s(x)>0$ and the only value in $(0,m)$ congruent to $-r(x)$ is $m-r(x)$. If $r(x)\ne0$ and $s(x)>x$, then $x-s(x)=-r(x)$. Let $N$ be the number of $x$ with $s(x)<x$. Summing, $0=\sum_x(x-s(x))=\sum_{\text{descents}}(m-r(x))-\sum_{\text{ascents}}r(x)=mN-\sum_x r(x)$, where the terms with $r(x)=0$ add nothing to either side. So $N=\frac1m\sum_{0\le x<m}r(x)$.
 
-It remains to sum $r(x)$. The map $x\mapsto bx \bmod m$ on $\{0,\ldots,m-1\}$ has image the multiples of $d$, namely $m/d$ values, and each value is taken $d$ times, since the kernel is $\{x : bx\equiv0\}=\{0,\frac md,\ldots\}$, a set of $d$ elements. So $r(x)=(bx+c)\bmod m$ takes the values $c_0+dj$, $0\le j<m/d$, with $c_0=c\bmod d$, each exactly $d$ times. The sum is $d\sum_{j<m/d}(c_0+dj)=d\bigl(\frac md c_0+d\frac{(m/d)(m/d-1)}2\bigr)=mc_0+\frac{m(m-d)}2$. Dividing by $m$ gives $N=c_0+\frac{m-d}2$, which is the claim. For $a=1$ we have $b=0$ and $d=m$, and the formula holds with $N=c$. $\blacksquare$
+It remains to sum $r(x)$. The map $x\mapsto bx \bmod m$ on $\{0,\ldots,m-1\}$ has image the multiples of $d$, namely $m/d$ values, and each value is taken $d$ times, since the kernel is $\{x : bx\equiv0\}=\{0,\frac md,\ldots\}$, a set of $d$ elements. So $r(x)=(bx+c)\bmod m$ takes the values $c_0+dj$, $0\le j<m/d$, with $c_0=c\bmod d$, each exactly $d$ times. The sum is $d\sum_{j<m/d}(c_0+dj)=d\bigl(\frac md c_0+d\frac{(m/d)(m/d-1)}2\bigr)=mc_0+\frac{m(m-d)}2$. Dividing by $m$ gives $N=c_0+\frac{m-d}2$, which is the claim. For $a=1$ the number $b$ is $0$ and $d=m$, and the formula holds with $N=c$. $\blacksquare$
 
 **Definition C3.3.3.3.3 (the generalized Dedekind sum, TAOCP eq. 3.3.3-(16)).** For integers $h$, $k>0$ and $c$, define
 $$\sigma(h,k,c)=12\sum_{0\le j<k}\Bigl(\Bigl(\frac jk\Bigr)\Bigr)\Bigl(\Bigl(\frac{hj+c}k\Bigr)\Bigr).$$
 
 Node: 3.3.3-def-dedekind · Lean: not yet stated
 
-*Explanation.* For $c=0$ this is the classical Dedekind sum (with the factor $12$). The term for $j=0$ is $0$, so the sum has $k-1$ terms. The value is rational with denominator dividing $k$, up to the size of the other fractions that Lemma 3.3.3B below introduces. The sum arises in the serial correlation because $((x))$ is a shifted version of $x-\lfloor x\rfloor$.
+*Explanation.* For $c=0$ this is the classical Dedekind sum (with the factor $12$). The term for $j=0$ is $0$, so the sum has $k-1$ terms. The value is a rational number of the form $A+B/k$ with integers $A$ and $B$, and Exercise 3.3.3-17 asks for an algorithm that produces it in that form. The sum arises in the serial correlation because $((x))$ is a shifted version of $x-\lfloor x\rfloor$.
 
 *Example.* For $(h,k,c)=(5,17,3)$ the sum has $16$ nonzero terms. A program with exact fractions found $\sigma(5,17,3)=\frac{33}{17}$, and for $(h,k,c)=(21,64,5)$ it found $\sigma(21,64,5)=\frac94$.
 
@@ -76,7 +76,9 @@ Hence $C=\sigma(a,m,c)/m+\varepsilon$ with $|\varepsilon|<6/m$.
 
 *Example.* Take $m=64$, $a=21$, $c=5$. The residue $x'=15$ gives $s(15)=(315+5)\bmod64=0$. Then $C=(64\cdot\frac94-3+6(64-15-5))/(64^2-1)=\frac{144-3+264}{4095}=\frac{405}{4095}=\frac9{91}\approx0.0989$. The program computed the first expression of $C$ directly from the $64$ pairs and found the same fraction $\frac9{91}$. The approximation is $\sigma/m=\frac9{256}\approx0.0352$, and the difference $0.0637$ is below $6/m=0.0938$. As a second test, the same direct computation for $m=2^{16}$ and for $(a,c)=(1021,1)$ and $(75,74)$ matched the second expression exactly (as fractions). The formula needs $c\ne0$: for $m=7$, $a=3$, $c=0$ the direct value is $C=\frac14$ and the second expression gives $\frac{11}{16}$. A program compared the two expressions for all $a$ coprime to $m$ and all $0<c<m$ with $2\le m\le40$ ($12621$ cases) and found no difference, and the largest value of $m|\varepsilon|/6$ was $0.967$. These runs check the formula. They are not a proof.
 
-*Proof.* Not given here. The derivation expresses $s(x)$ with the sawtooth function, $s(x)=m\bigl(\bigl(\frac{ax+c}m\bigr)\bigr)+\frac m2$ for $x\ne x'$, and $s(x')=0$, then uses the sums $\sum x=\frac{m(m-1)}2$ and $\sum x^2=\frac{(m-1)m(2m-1)}6$. It is Exercise 3.3.3-5, which has a solution in X2. The bound $|\varepsilon|<6/m$ is quoted from the book. This is a quoted result. $\square$
+*Proof.* Not given here. The derivation expresses $s(x)$ with the sawtooth function, $s(x)=m\bigl(\bigl(\frac{ax+c}m\bigr)\bigr)+\frac m2$ for $x\ne x'$, and $s(x')=0$, then uses the sums $\sum x=\frac{m(m-1)}2$ and $\sum x^2=\frac{(m-1)m(2m-1)}6$. The derivation is Exercise 3.3.3-5, and its solution is in X2, Exercise 3.3.3-5. The second expression is a quoted result here.
+
+*Proof of the bound on $\varepsilon$, given the second expression.* Every sawtooth value has absolute value at most $\frac12$, and the term $j=0$ is $0$, so $|\sigma(a,m,c)|\le12(m-1)\cdot\frac14=3(m-1)$. Since $0<c<m$, the residue $x'$ is not $0$, so $1\le x'\le m-1$ and $k=m-x'-c$ satisfies $2-m\le k\le m-2$. Subtracting $\sigma/m$ from the second expression gives $\varepsilon=\dfrac{\sigma-3m+6mk}{m(m^2-1)}$. The numerator is at most $3(m-1)-3m+6m(m-2)=6m^2-12m-3<6(m^2-1)$ and at least $-3(m-1)-3m+6m(2-m)=-6m^2+6m+3>-6(m^2-1)$. Hence $|\varepsilon|<6/m$. $\square$
 
 **Lemma C3.3.3.3.5 (reciprocity law for Dedekind sums, TAOCP Lemma 3.3.3B).** Let $h$, $k$, $c$ be integers with $0\le c<k$, $0<h\le k$ and $\gcd(h,k)=1$. Then
 
@@ -87,7 +89,7 @@ where $e(h,c)=[c=0]+[c\bmod h\ne0]$ (a bracket is $1$ if the statement is true a
 
 *Explanation.* Write $f(h,k,c)$ for the right-hand side. The sum $\sigma(k,h,c)$ equals $\sigma(k\bmod h,h,c\bmod h)$, since the sawtooth function has period $1$ and the argument $\frac{kj+c}h$ changes by an integer when $k$ or $c$ changes by a multiple of $h$. So $\sigma(h,k,c)=f(h,k,c)-\sigma(k\bmod h,h,c\bmod h)$, with the new first argument smaller than the old one.
 
-*Example.* For $(h,k,c)=(5,17,3)$ we have $e(5,3)=0+1=1$ and $f=\frac5{17}+\frac{17}5+\frac1{85}+\frac{54}{85}-0-3=\frac{114}{85}$. The two sums are $\sigma(5,17,3)=\frac{33}{17}$ and $\sigma(17,5,3)=-\frac35$, and $\frac{33}{17}-\frac35=\frac{165-51}{85}=\frac{114}{85}$ as claimed. A program tested the identity on all $19021$ triples with $1\le h\le k\le45$, $\gcd(h,k)=1$ and $0\le c<k$, with exact fractions, and found no exception.
+*Example.* For $(h,k,c)=(5,17,3)$ the correction is $e(5,3)=0+1=1$ and $f=\frac5{17}+\frac{17}5+\frac1{85}+\frac{54}{85}-0-3=\frac{114}{85}$. The two sums are $\sigma(5,17,3)=\frac{33}{17}$ and $\sigma(17,5,3)=-\frac35$, and $\frac{33}{17}-\frac35=\frac{165-51}{85}=\frac{114}{85}$ as claimed. A program tested the identity on all $19021$ triples with $1\le h\le k\le45$, $\gcd(h,k)=1$ and $0\le c<k$, with exact fractions, and found no exception.
 
 *Proof.* Not given here. The book reduces the lemma to the case $c=0$ by Exercise 3.3.3-6, and proves that case with sums over complex $k$th roots of unity (a proof of L. Carlitz). An elementary proof of the case $c=0$ from the reciprocity law of Exercise 1.2.4-45 is Exercise 3.3.3-7. The case $c=0$ is the classical reciprocity law of Dedekind. This is a quoted result. $\square$
 
@@ -133,19 +135,18 @@ Node: 3.3.3-(39) · Lean: not yet stated
 
 *Explanation.* This was the first theoretical result on the randomness of congruential generators. It is correct and it was widely misused. First, the main term is about $\frac1a$ and the error bound is about $\frac am$. The two are equal at $a=\sqrt m$, and for larger $a$ the bound is larger than the estimate, so the estimate says nothing. People concluded that $a$ near $\sqrt m$ is best, but a typical multiplier of any size has a $C$ far below $1/\sqrt m$ (Theorem 3.3.3K). Second, the factor $1-6x+6x^2$ vanishes at $x=\frac12\pm\frac{\sqrt3}6$, so it seems that this $c$ makes $C$ vanish. For a good multiplier the value of $c$ has little effect. Third, a small $C$ over the full period does not ensure that $C$ is small on a block of $1000$ consecutive terms, and it does not ensure that the other tests succeed.
 
-*Example.* Take $m=2^{20}$ and $c$ odd. The table lists, for five pairs $(a,c)$ with $a\equiv1\pmod4$, the exact $C$ (computed by the sum and verified against the second expression of the previous theorem as a fraction), and the estimate. The value $c=221591$ is the odd integer nearest to $(\frac12-\frac{\sqrt3}6)m$.
+*Example.* Take $m=2^{20}$ and $c$ odd. The table lists, for four pairs $(a,c)$ with $a\equiv1\pmod4$, the exact $C$ (computed by the sum and verified against the second expression of the previous theorem as a fraction), and the estimate. The value $c=221591$ is the odd integer nearest to $(\frac12-\frac{\sqrt3}6)m$.
 
 | $a$ | $c$ | partial quotients of $a/m$ (and their sum) | exact $C$ | estimate (39) |
 |---|---|---|---|---|
-| $1025$ | $1$ | $1023,1025$ ($2048$) | $6.67\cdot10^{-6}$ | $9.76\cdot10^{-4}$ |
 | $1021$ | $1$ | $1027,113,2,4$ ($1146$) | $8.76\cdot10^{-4}$ | $9.79\cdot10^{-4}$ |
-| $1021$ | $221591$ | the same | $-8.85\cdot10^{-5}$ | $-2.65\cdot10^{-9}$ |
+| $1021$ | $221591$ | the same | $-8.84\cdot10^{-5}$ | $-2.65\cdot10^{-9}$ |
 | $615949$ | $1$ | $1,1,2,2,1,3,1,1,22,7,46$ ($87$) | $5.14\cdot10^{-5}$ | $1.62\cdot10^{-6}$ |
-| $615949$ | $221591$ | the same | $-1.94\cdot10^{-5}$ | $-4.39\cdot10^{-12}$ |
+| $615949$ | $221591$ | the same | $-1.95\cdot10^{-5}$ | $-4.39\cdot10^{-12}$ |
 
-For $a=1021$ the estimate with the special $c$ is nearly $0$ while the true value is $-8.85\cdot10^{-5}$, which is within the error bound $(a+6)/m\approx9.8\cdot10^{-4}$ of (39), so there is no contradiction, and it is more than $10^4$ times the estimate in absolute value. For $a=615949$ the estimate is not informative at all, since the error bound is above $0.58$. The first row is also instructive: $a=1025=2^{10}+1$ has a tiny $C$ and is a poor multiplier (its two partial quotients are both near $1000$, and its potency is $2$), so a small $C$ is not enough.
+For $a=1021$ the estimate with the special $c$ is nearly $0$ while the true value is $-8.84\cdot10^{-5}$, which is within the error bound $(a+6)/m\approx9.8\cdot10^{-4}$ of (39), so there is no contradiction, and it is more than $10^4$ times the estimate in absolute value. For $a=615949$ the estimate is not informative at all, since the error bound is above $0.58$.
 
-*Proof.* Not given here. The estimate comes from one use of Lemma 3.3.3B in $\sigma(a,m,c)$, the formula (17) for $C$ and the bound on $|\sigma(m,a,c)|$ of Exercise 3.3.3-12, with the terms that do not depend on $a$ and $c$ in a simple way gathered in the error. The constant $a+6$ in the error is quoted from the book. This is a quoted result. $\square$
+*Proof.* Not given here. The estimate comes from one use of Lemma 3.3.3B in $\sigma(a,m,c)$, the formula (17) for $C$ and the bound on $|\sigma(m,a,c)|$ of Exercise 3.3.3-12, with the terms that do not depend on $a$ and $c$ in a simple way gathered in the error. The constant $a+6$ of the error is a quoted result. A program compared the exact $C$ with the estimate for all $a$ coprime to $m$ and $0<c<m$ with $2\le m<120$ ($342983$ cases) and found the difference below $(a+6)/m$ in every case, the largest ratio being $0.967$. $\square$
 
 ### Algorithms and programs
 
@@ -195,8 +196,8 @@ The table lists the 28 exercises of Section 3.3.3.
 | 3.3.3-3 | 23 | M | K1 | not yet stated | X2, Exercise 3.3.3-3 |
 | 3.3.3-4 | 19 | ▶ M | K3 | not yet stated | X2, Exercise 3.3.3-4 |
 | 3.3.3-5 | 21 | M | K1 | not yet stated | X2, Exercise 3.3.3-5 |
-| 3.3.3-6 | 17 | M | K1 | not yet stated | X2, Exercise 3.3.3-6 |
-| 3.3.3-7 | 34 | ▶ M | K1 | not yet stated | X2, Exercise 3.3.3-7 |
+| 3.3.3-6 | 27 | M | K1 | not yet stated | X2, Exercise 3.3.3-6 |
+| 3.3.3-7 | 24 | ▶ M | K1 | not yet stated | X2, Exercise 3.3.3-7 |
 | 3.3.3-8 | 34 | ▶ M | K1 | not yet stated | X2, Exercise 3.3.3-8 |
 | 3.3.3-9 | 40 | M | K1 | not yet stated | X2, Exercise 3.3.3-9 |
 | 3.3.3-10 | 20 | M | K1 | not yet stated | X2, Exercise 3.3.3-10 |
@@ -204,29 +205,29 @@ The table lists the 28 exercises of Section 3.3.3.
 | 3.3.3-12 | 24 | M | K1 | not yet stated | X2, Exercise 3.3.3-12 |
 | 3.3.3-13 | 24 | M | K1 | not yet stated | X2, Exercise 3.3.3-13 |
 | 3.3.3-14 | 20 | ▶ M | K3 | not yet stated | X2, Exercise 3.3.3-14 |
-| 3.3.3-15 | 21 | M | - | not yet stated | - |
-| 3.3.3-16 | 24 | M | - | not yet stated | - |
-| 3.3.3-17 | 22 | M | - | not yet stated | - |
-| 3.3.3-18 | 23 | ▶ M | - | not yet stated | - |
-| 3.3.3-19 | 23 | ▶ M | - | not yet stated | - |
-| 3.3.3-20 | 29 | M | - | not yet stated | - |
-| 3.3.3-21 | 23 | ▶ HM | - | not yet stated | - |
-| 3.3.3-22 | 22 | ▶ M | - | not yet stated | - |
-| 3.3.3-23 | 28 | M | - | not yet stated | - |
-| 3.3.3-24 | 29 | M | - | not yet stated | - |
-| 3.3.3-25 | 25 | ▶ M | - | not yet stated | - |
-| 3.3.3-26 | 21 | M | - | not yet stated | - |
-| 3.3.3-27 | 32 | M | - | not yet stated | - |
-| 3.3.3-28 | 35 | M | - | not yet stated | - |
+| 3.3.3-15 | 21 | M | K1 | not yet stated | X2, Exercise 3.3.3-15 |
+| 3.3.3-16 | 24 | M | K1 | not yet stated | X2, Exercise 3.3.3-16 |
+| 3.3.3-17 | 22 | M | K5 | not yet stated | X2, Exercise 3.3.3-17 |
+| 3.3.3-18 | 23 | ▶ M | K1 | not yet stated | X2, Exercise 3.3.3-18 |
+| 3.3.3-19 | 23 | ▶ M | K1 | not yet stated | X2, Exercise 3.3.3-19 |
+| 3.3.3-20 | 29 | M | K1 | not yet stated | X2, Exercise 3.3.3-20 |
+| 3.3.3-21 | 23 | ▶ HM | K3 | not yet stated | X2, Exercise 3.3.3-21 |
+| 3.3.3-22 | 22 | ▶ M | K3 | not yet stated | X2, Exercise 3.3.3-22 |
+| 3.3.3-23 | 28 | M | K3 | not yet stated | X2, Exercise 3.3.3-23 |
+| 3.3.3-24 | 29 | M | K3 | not yet stated | X2, Exercise 3.3.3-24 |
+| 3.3.3-25 | 25 | ▶ M | K3 | not yet stated | X2, Exercise 3.3.3-25 |
+| 3.3.3-26 | 21 | M | K3 | not yet stated | X2, Exercise 3.3.3-26 |
+| 3.3.3-27 | 32 | M | K3 | not yet stated | X2, Exercise 3.3.3-27 |
+| 3.3.3-28 | 35 | M | K3 | not yet stated | X2, Exercise 3.3.3-28 |
 
-Do the exercises in the order of the table. Exercises 1 to 3 are about the sawtooth function, 4 ties the number $d$ of Theorem 3.3.3P to the potency, and 5 is the derivation of (17). Exercises 6 to 9 prove the reciprocity law and a reciprocity law with three arguments. Exercises 10 to 13 and 15 extend the Dedekind sums to other arguments, and 12 is the bound used in (39). Exercise 14 shows that a correlation over the period can differ greatly from the correlation of a block. Exercises 16 and 17 give the integer form of the algorithm. Exercise 18 sums over part of the range, and exercises 19 and 20 apply Dedekind sums to the serial test and to three consecutive descents. The second set, exercises 21 to 28, replaces the integer averages by averages over real numbers, which are approximate and easier. The solutions of exercises 15 to 28 are not in X2 yet. A dash in the Solution column means that.
+Do the exercises in the order of the table. Exercises 1 to 3 are about the sawtooth function, 4 ties the number $d$ of Theorem 3.3.3P to the potency, and 5 is the derivation of (17). Exercises 6 to 9 prove the reciprocity law and a reciprocity law with three arguments. Exercises 10 to 13 and 15 extend the Dedekind sums to other arguments, and 12 is the bound used in (39). Exercise 14 shows that a correlation over the period can differ greatly from the correlation of a block. Exercises 16 and 17 give the integer form of the algorithm. Exercise 18 sums over part of the range, and exercises 19 and 20 apply Dedekind sums to the serial test and to three consecutive descents. The second set, exercises 21 to 28, replaces the integer averages by averages over real numbers, which are approximate and easier.
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 2 file for this section, and nothing of this section is stated in Lean yet. The finite statements are the natural first ones: the identity of Theorem 3.3.3P for given $m$, $a$, $c$ (a computation), the oddness and periodicity of the sawtooth function, and Lemma 3.3.3B for a range of $(h,k,c)$. 
+The project tamnd/taocp-lean has no Volume 2 file for this section, and nothing of this section is stated in Lean yet. The finite statements are the natural first ones: the identity of Theorem 3.3.3P for given $m$, $a$, $c$ (a computation), the oddness and periodicity of the sawtooth function, and Lemma 3.3.3B for a range of $(h,k,c)$.
 
 ### Notes and history
 
-Quoted without proof here: the second expression for $C$ (derived in Exercise 3.3.3-5), Lemma 3.3.3B (Carlitz, with Exercises 3.3.3-6 and 3.3.3-7), Theorem 3.3.3D, Theorem 3.3.3K and the error term of (39). Each was checked by program with exact fractions on the ranges stated above, and the proof of Theorem 3.3.3P and the correctness and cost of the algorithm are given in full. The handbook's proof of Theorem 3.3.3P differs from the book's, which sums floors by the formula of Exercise 1.2.4-37 and then by sawtooth values: the handbook compares the differences $x-s(x)$ with remainders and sums the remainders by a coset count.
+Quoted without proof here: the second expression for $C$ (derived in Exercise 3.3.3-5), Lemma 3.3.3B (Carlitz, with Exercises 3.3.3-6 and 3.3.3-7), Theorem 3.3.3D, Theorem 3.3.3K and the error term of (39). Each was checked by program with exact fractions on the ranges stated above. The proof of Theorem 3.3.3P, the bound $|\varepsilon|<6/m$ given the second expression for $C$, and the correctness and cost of the algorithm are given in full. The handbook's proof of Theorem 3.3.3P differs from the book's, which sums floors by the formula of Exercise 1.2.4-37 and then by sawtooth values: the handbook compares the differences $x-s(x)$ with remainders and sums the remainders by a coset count.
 
-The book credits the estimate (39) to R. R. Coveyou (who averaged over real $x$) and M. Greenberger (a rigorous error term), and Theorem 3.3.3D to the work of U. Dieter. It also states that the average of $\sum a_j$ over multipliers coprime to $m$ is $\frac6{\pi^2}(\ln m)^2+O\bigl((\log m)(\log\log m)^4\bigr)$ (Exercise 4.5.3-35), so that a random multiplier has a small serial correlation with high probability. The reference for Dedekind sums that the book gives is the monograph of Rademacher and Grosswald (1972). The outline of this volume put the discrepancy of a sequence in this section. In the book, the discrepancy and its bound by the spectral test are in Section 3.3.4, and the chapter on that section defines it.
+The book credits the estimate (39) to R. R. Coveyou (JACM 7 (1960), who averaged over real $x$) and M. Greenberger (Math. Comp. 15 (1961), a rigorous error term), and Theorem 3.3.3D to the work of U. Dieter (Math. Comp. 25 (1971)). It also states that the average of $\sum a_j$ over multipliers coprime to $m$ is $\frac6{\pi^2}(\ln m)^2+O\bigl((\log m)(\log\log m)^4\bigr)$ (Exercise 4.5.3-35), so that a random multiplier has a small serial correlation with high probability. The reference for Dedekind sums that the book gives is the monograph of Rademacher and Grosswald (1972). The outline of this volume put the discrepancy of a sequence in this section. In the book, the discrepancy and its bound by the spectral test are in Section 3.3.4, and the chapter on that section defines it.
