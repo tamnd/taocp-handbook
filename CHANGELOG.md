@@ -9,6 +9,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 9 to 27 of Section 3.2.2.
 - C3: Section 3.2.1.3 (potency: shift-and-add program, binomial expansion, planes, potency formula)
 - C3: Section 3.2.1.2 (choice of multiplier: full period, primitive elements, multipliers for 10^e)
+- X2: solutions of the exercises 12 to 23 of Section 3.3.4.
 - X2: solutions of the exercises 1 to 8 of Section 3.2.1.3.
 - X2: solutions of the exercises 1 to 14 of Section 3.2.1.2.
 - C3: Section 3.2.1.1 (choice of modulus: programs mod w and w+1, mod w-1, residues mod a divisor, factor table)
