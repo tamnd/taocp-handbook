@@ -29,7 +29,7 @@ A binary trie has nodes with one empty subtree wherever two keys share a long pr
 
 ### Definitions, results and proofs
 
-**Definition C6.6.3.3.1 (Patricia tree).** Let $S$ be a set of $N\ge1$ distinct bit strings of the same length $n$; the Patricia tree of $S$ is a leaf holding the key if $N=1$, and if $N\ge2$ it is a branch node with the number $t$, the least position at which two keys of $S$ differ, whose left subtree is the Patricia tree of the keys of $S$ with bit $t$ equal to $0$ and whose right subtree is the Patricia tree of those with bit $t$ equal to $1$.
+**Definition C6.6.3.10 (Patricia tree).** Let $S$ be a set of $N\ge1$ distinct bit strings of the same length $n$; the Patricia tree of $S$ is a leaf holding the key if $N=1$, and if $N\ge2$ it is a branch node with the number $t$, the least position at which two keys of $S$ differ, whose left subtree is the Patricia tree of the keys of $S$ with bit $t$ equal to $0$ and whose right subtree is the Patricia tree of those with bit $t$ equal to $1$.
 
 Node: 6.3-def-patricia · Lean: not yet stated
 
@@ -55,7 +55,7 @@ The skip counts are $1$ for the root, $1$ for the node $2$, $4$ for the node $6$
 
 *Example.* Take $S=\{0000,0001,1111\}$. The first bit separates $1111$ from the others, so the root has the number $1$. The other two keys agree up to the bit $3$ and differ at the bit $4$, so their node has the number $4$ and the skip count $3$. The tree has $2=3-1$ branch nodes.
 
-**Theorem C6.6.3.3.2 (the squeezed trie).** The Patricia tree of $S$ is the binary trie of $S$ with every internal node that has one empty subtree deleted and its parent joined to its child, with each remaining node numbered by its level plus one, and it has $N-1$ branch nodes.
+**Theorem C6.6.3.11 (the squeezed trie).** The Patricia tree of $S$ is the binary trie of $S$ with every internal node that has one empty subtree deleted and its parent joined to its child, with each remaining node numbered by its level plus one, and it has $N-1$ branch nodes.
 
 Node: 6.3-thm-patricia-nodes · Lean: not yet stated
 
@@ -71,7 +71,7 @@ Node: 6.3-thm-patricia-nodes · Lean: not yet stated
 
 Count the nodes. In the Patricia tree every branch node has two children. If there are $p$ branch nodes, there are $2p$ children, and every node except the root is a child, so $p+L-1=2p$, where $L$ is the number of leaves. So $L=p+1$, and $L=N$ gives $p=N-1$. $\square$
 
-**Theorem C6.6.3.3.3 (correctness of the search).** For a bit string $K$ of length $m\le n$, the walk that goes from the root while the number of the node is at most $m$, takes the child given by the bit of $K$ at the number of the node, and then compares the first $m$ bits of the leftmost leaf below the stopping node with $K$, answers "yes" if and only if some key of $S$ begins with $K$.
+**Theorem C6.6.3.12 (correctness of the search).** For a bit string $K$ of length $m\le n$, the walk that goes from the root while the number of the node is at most $m$, takes the child given by the bit of $K$ at the number of the node, and then compares the first $m$ bits of the leftmost leaf below the stopping node with $K$, answers "yes" if and only if some key of $S$ begins with $K$.
 
 Node: 6.3-thm-patricia-search · Lean: not yet stated
 
@@ -87,7 +87,7 @@ Node: 6.3-thm-patricia-search · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Algorithm C6.6.3.3.4 (search in a Patricia tree).** Input: a Patricia tree and a bit string $K=a_1\cdots a_m$ with $m\le n$. Output: "yes" if a key of the tree begins with $K$, "no" otherwise.
+**Algorithm C6.6.3.13 (search in a Patricia tree).** Input: a Patricia tree and a bit string $K=a_1\cdots a_m$ with $m\le n$. Output: "yes" if a key of the tree begins with $K$, "no" otherwise.
 
 Node: 6.3-alg-patricia-search · Lean: not yet stated
 
@@ -122,7 +122,7 @@ function patricia_search(K, root):
 
 *Cost.* The search reads one bit at each branch node on the path and compares the keys once. For a whole key, the number of bits read is the number of branch nodes on its path. In the first example the mean over the six keys is $\frac{16}6\approx2.67$. The same keys cost $\frac{27}6=4.5$ digit inspections in the binary trie, and $\frac86\approx1.33$ bit reads in the digital search tree of the first order of the previous file, which also makes one equality test more than the bits read.
 
-**Algorithm C6.6.3.3.5 (insertion in a Patricia tree).** Input: a Patricia tree of $S$ and a key $K\notin S$ of the length $n$. Output: the Patricia tree of $S\cup\{K\}$.
+**Algorithm C6.6.3.14 (insertion in a Patricia tree).** Input: a Patricia tree of $S$ and a key $K\notin S$ of the length $n$. Output: the Patricia tree of $S\cup\{K\}$.
 
 Node: 6.3-alg-patricia-insert · Lean: not yet stated
 
