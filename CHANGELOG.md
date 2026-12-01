@@ -21,6 +21,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 1 to 5 of Section 4.6.
 - C4: Section 4.5.1 (Fractions), with the opening text of Section 4.5: fractions in lowest terms, the product, sum and quotient with the proof that the results are in lowest terms, the mediant rounding rule and slash systems, 3 algorithms run by hand, and the table of the 16 exercises.
 - C4: Section 4.1 (Positional number systems): radix and complement notations, negative, quater-imaginary and i-1 radices, balanced ternary, mixed radix and the factorial system, with the table of its 34 exercises.
+- C4: Section 4.2.1 (Single-precision calculations): the floating point number, normalization, rounding, addition, multiplication and division, with the proofs of the shift counts and a check of the addition against exact rounding, and the table of its 19 exercises.
 
 ### Fixed
 
