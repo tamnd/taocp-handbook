@@ -1,7 +1,7 @@
 ---
 title: Trial division, rho, difference of squares, primality tests and the Lucas-Lehmer test
 follows: "4.5.4"
-nodes: [4.5.4-(1), 4.5.4-(2), 4.5.4-(3), 4.5.4-(6), 4.5.4-(8), 4.5.4-alg-rho-lemma, 4.5.4-(12), 4.5.4-(14), 4.5.4-(16), 4.5.4-def-carmichael, 4.5.4-(17), Theorem 4.5.4A, 4.5.4-(18), 4.5.4-(19), 4.5.4-(22), Theorem 4.5.4D, 4.5.4-def-cube-scheme, 4.5.4-thm-cube-scheme, 4.5.4-thm-rabin, 4.5.4-(30), Theorem 4.5.4L, Algorithm 4.5.4A, Algorithm 4.5.4B, Algorithm 4.5.4C, Algorithm 4.5.4D, 4.5.4-prog-sieve-pass, 4.5.4-alg-lucas-proof, Algorithm 4.5.4P, Algorithm 4.5.4E, 4.5.4-alg-dixon, 4.5.4-alg-lucas-lehmer, 4.5.4-ex-hand-run]
+nodes: [4.5.4-(1), 4.5.4-lem-stop, 4.5.4-(3), 4.5.4-(6), 4.5.4-(8), 4.5.4-alg-rho-lemma, 4.5.4-(12), 4.5.4-(14), 4.5.4-(16), 4.5.4-def-carmichael, 4.5.4-thm-strong-test, Theorem 4.5.4A, 4.5.4-(18), 4.5.4-(19), 4.5.4-(22), Theorem 4.5.4D, 4.5.4-def-cube-scheme, 4.5.4-thm-cube-scheme, 4.5.4-thm-rabin, 4.5.4-(27), Theorem 4.5.4L, Algorithm 4.5.4A, Algorithm 4.5.4B, Algorithm 4.5.4C, Algorithm 4.5.4D, 4.5.4-prog-sieve-pass, 4.5.4-alg-lucas-proof, Algorithm 4.5.4P, Algorithm 4.5.4E, 4.5.4-alg-dixon, 4.5.4-alg-lucas-lehmer, 4.5.4-ex-hand-run]
 sources: [Knu97]
 reads_with: []
 requires: [P2, P6, C4.4.5.3]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Factoring integers and testing primes
@@ -30,7 +30,7 @@ Section 4.5.4 has four goals. The first is the plain method: divide $N$ by $2,3,
 
 **Fermat's theorem fails on most composite numbers.** If $x^{n-1}\not\equiv1\pmod n$ then $n$ is not prime. A converse needs the factorization of $n-1$, and a strengthening that looks at the square roots of $1$ on the way detects all composite numbers with probability at least $3/4$ per random base.
 
-**A congruence of squares gives a factor.** If $x^2\equiv y^2\pmod N$ and $x\not\equiv\pm y$ then $\gcd(x-y,N)$ is a proper divisor of $N$. One builds such pairs by multiplying relations $x_i^2\equiv\pm\prod p_j^{e_{ij}}$ whose exponent vectors add to an even vector.
+**A congruence of squares gives a factor.** If $x^2\equiv y^2\pmod N$ and $x\not\equiv\pm y$ then $\gcd(x-y,N)$ is a proper divisor of $N$. Such pairs come from products of relations $x_i^2\equiv\pm\prod p_j^{e_{ij}}$ whose exponent vectors add to an even vector.
 
 **Special numbers have special tests.** The Mersenne number $2^q-1$ is prime if and only if a short sequence of squares modulo $2^q-1$ ends in $0$. The proof works in the ring $\mathbb Z[\sqrt3]$ with the unit $2+\sqrt3$.
 
@@ -44,7 +44,7 @@ For $N=1$ the list is empty and $t=0$. The factorization of $3036$ is $2\cdot2\c
 
 **Lemma C4.4.5.4.2 (the stopping rule of trial division, TAOCP Section 4.5.4, text before Algorithm 4.5.4A).** Let $n\ge2$ have no prime factor smaller than $d$, where $d\ge2$. If $n\bmod d\ne0$ and $\lfloor n/d\rfloor\le d$, then $n$ is prime.
 
-Node: 4.5.4-(2) · Lean: not yet stated
+Node: 4.5.4-lem-stop · Lean: not yet stated
 
 *Proof.* Suppose $n$ is not prime and let $p_1$ be its smallest prime factor. Then $n\ge p_1^2$ and $p_1\ge d$. Because $d\nmid n$ and $p_1$ is prime, $p_1\ne d$ unless $d=p_1$ divides $n$, which is excluded. So $p_1\ge d+1$ and $n\ge(d+1)^2=d^2+2d+1$. On the other hand $\lfloor n/d\rfloor\le d$ gives $n<(d+1)d=d^2+d$. This is a contradiction. $\square$
 
@@ -72,13 +72,13 @@ The consequence for trial division: for about $69\%$ of the integers the last pr
 
 Node: 4.5.4-(8) · Lean: not yet stated
 
-The theorem is quoted without proof. It says that $t$ is nearly normal with mean and variance $\ln\ln x$, so that about $99.73\%$ of the large $N\le x$ have $|t-\ln\ln x|\le3\sqrt{\ln\ln x}$ (the normal integral $\operatorname{erf}(3/\sqrt2)=0.9973$). The numbers are small: $\ln\ln10^6=2.63$, and for all $n\le10^6$ the mean of $t(n)-\ln\ln10^6$ is $1.0008$ by Python, near the limit $1.0347$. So a typical integer below $10^6$ has about $3.6$ prime factors, and trial division strips them quickly except the last.
+The theorem is quoted without proof. It says that $t$ is close to a normal law whose mean and variance both equal $\ln\ln x$, so that about $99.73\%$ of the large $N\le x$ have $|t-\ln\ln x|\le3\sqrt{\ln\ln x}$ (the normal integral $\operatorname{erf}(3/\sqrt2)=0.9973$). The numbers are small: $\ln\ln10^6=2.63$, and for all $n\le10^6$ the mean of $t(n)-\ln\ln10^6$ is $1.0008$ by Python, near the limit $1.0347$. So a typical integer below $10^6$ has about $3.6$ prime factors, and trial division strips them quickly except the last.
 
-**Lemma C4.4.5.4.6 (the collision lemma for the rho method, TAOCP 4.5.4 and Exercise 4.5.4-4).** Let $y_0,y_1,\dots$ be a sequence with $y_{i+1}=g(y_i)$ for a function $g$ on a finite set. Let $\mu$ be the length of its preperiod and $\lambda$ its period. That is, $y_i=y_j$ with $i<j$ holds if and only if $i\ge\mu$ and $\lambda\mid j-i$. Let $\ell(m)$ be the largest power of $2$ with $\ell(m)\le m$. Let $M=\max(\mu+1,\lambda)$ and let $2^e$ be the least power of $2$ with $2^e\ge M$. Then $m=2^e-1+\lambda$ is a value with $y_m=y_{\ell(m)-1}$, and $m<3M$.
+**Lemma C4.4.5.4.6 (the collision lemma for the rho method, TAOCP 4.5.4 after Eq. (11), Exercise 3.1-7).** Let $y_0,y_1,\dots$ be a sequence with $y_{i+1}=g(y_i)$ for a function $g$ on a finite set. Let $\mu$ be the length of its preperiod and $\lambda$ its period. That is, $y_i=y_j$ with $i<j$ holds if and only if $i\ge\mu$ and $\lambda\mid j-i$. Let $\ell(m)$ be the largest power of $2$ with $\ell(m)\le m$. Let $M=\max(\mu+1,\lambda)$ and let $2^e$ be the least power of $2$ with $2^e\ge M$. Then $m=2^e-1+\lambda$ is a value with $y_m=y_{\ell(m)-1}$, and $m<3M$.
 
 Node: 4.5.4-alg-rho-lemma · Lean: not yet stated
 
-*Proof.* The index $\ell(m)-1$ is the checkpoint: the rho method stores $y_{\ell(m)-1}$ and compares it with $y_m$ for $m$ up to the next power of $2$. Take $m=2^e-1+\lambda$. Since $\lambda\le M\le2^e$, we get $m<2^{e+1}-1+1$, so $\ell(m)=2^e$ (as $2^e\le m$ because $\lambda\ge1$) and the checkpoint is $y_{2^e-1}$. The index $2^e-1\ge M-1\ge\mu$, so $y_{2^e-1}$ lies on the cycle. Also $m-(2^e-1)=\lambda$. So $y_m=y_{2^e-1}$. Finally $2^e<2M$ (the least power of $2$ that is $\ge M$ is less than $2M$) and $\lambda\le M$, so $m<2M+M=3M$. $\square$
+*Proof.* The index $\ell(m)-1$ is the checkpoint: the rho method stores $y_{\ell(m)-1}$ and compares it with $y_m$ for $m$ up to the next power of $2$. Take $m=2^e-1+\lambda$. Since $\lambda\le M\le2^e$, it follows that $m<2^{e+1}-1+1$, so $\ell(m)=2^e$ (as $2^e\le m$ because $\lambda\ge1$) and the checkpoint is $y_{2^e-1}$. The index $2^e-1\ge M-1\ge\mu$, so $y_{2^e-1}$ lies on the cycle. Also $m-(2^e-1)=\lambda$. So $y_m=y_{2^e-1}$. Finally $2^e<2M$ (the least power of $2$ that is $\ge M$ is less than $2M$) and $\lambda\le M$, so $m<2M+M=3M$. $\square$
 
 The lemma says that the rho method finds the repeat within $3M$ steps, where $M$ is about the larger of the preperiod and the period. A random function on $p$ points has $M$ of order $\sqrt p$. For the sequence $x\mapsto x^2+1$ modulo a prime $p$ this is the reason for the cost $O(\sqrt p)$ of Algorithm 4.5.4B below. The example of the algorithm shows the lemma on $N=2021$.
 
@@ -98,13 +98,13 @@ Node: 4.5.4-(14) · Lean: not yet stated
 
 Several moduli together keep the residue classes $x$ with $x\bmod m_i\in S_{m_i}$ for every $i$, and by the Chinese remainder theorem the fraction that survives is the product of the fractions $|S_{m_i}|/m_i$ when the $m_i$ are pairwise coprime. For $N=3589$ and the moduli $3,5,7,8,11$ the sets are $S_3=\{1,2\}$, $S_5=\{0,2,3\}$, $S_7=\{0,3,4\}$, $S_8=\{1,3,5,7\}$ and $S_{11}=\{1,2,5,6,9,10\}$. The fraction is $\frac23\cdot\frac35\cdot\frac37\cdot\frac48\cdot\frac6{11}=\frac{18}{385}=0.0468$. So the sieve removes about $95\%$ of the values of $x$ before any square root is taken.
 
-**Theorem C4.4.5.4.9 (the converse of Fermat's theorem, TAOCP 4.5.4 after Eq. (15), Lucas).** Let $n>1$ be an integer. If some integer $x$ satisfies $x^{n-1}\equiv1\pmod n$ and $x^{(n-1)/p}\not\equiv1\pmod n$ for every prime $p$ that divides $n-1$, then $n$ is prime.
+**Theorem C4.4.5.4.9 (the converse of Fermat's theorem, TAOCP 4.5.4, Primality testing, Lucas).** Let $n>1$ be an integer. If some integer $x$ satisfies $x^{n-1}\equiv1\pmod n$ and $x^{(n-1)/p}\not\equiv1\pmod n$ for every prime $p$ that divides $n-1$, then $n$ is prime.
 
 Node: 4.5.4-(16) · Lean: `lucas_primality`, `reverse_lucas_primality`, `lucas_primality_iff`
 
 *Proof.* The congruence $x^{n-1}\equiv1$ shows that $x$ is a unit modulo $n$. Let $d$ be the order of $x$ modulo $n$. Then $d\mid n-1$. If $d<n-1$, then $d$ divides $(n-1)/p$ for some prime $p\mid n-1$ (take $p$ a prime factor of $(n-1)/d$), and $x^{(n-1)/p}\equiv1$, a contradiction. So $d=n-1$. The powers $x^0,\dots,x^{n-2}$ are $n-1$ distinct units modulo $n$. So $\varphi(n)\ge n-1$. Only $n-1$ residues $1,\dots,n-1$ exist besides $0$, so $\varphi(n)=n-1$, and then every $1\le k<n$ is coprime to $n$. So $n$ is prime. $\square$
 
-The converse also holds for a prime $n$: some $x$ is a primitive root. So the test is complete, but it needs the prime factorization of $n-1$. This leads to the recursive primality certificate of the algorithm 4.5.4-alg-lucas-proof below. Exercise 4.5.4-17 asks for the size of such a certificate.
+The converse also holds for a prime $n$: some $x$ is a primitive root. So the test is complete, but it needs the prime factorization of $n-1$. This leads to the recursive primality certificate of the algorithm 4.5.4-alg-lucas-proof below. Exercise 4.5.4-17 bounds the number of nodes of such a certificate.
 
 **Definition C4.4.5.4.10 (pseudoprimes and Carmichael numbers, TAOCP 4.5.4 after Eq. (16)).** A composite integer $n$ is a *pseudoprime to the base $x$* if $x^{n-1}\equiv1\pmod n$. A composite $n$ is a *Carmichael number* if $x^{n-1}\equiv1\pmod n$ for every $x$ with $\gcd(x,n)=1$.
 
@@ -112,23 +112,23 @@ Node: 4.5.4-def-carmichael · Lean: `Nat.IsCarmichael`, `Nat.FermatPsp`, `Nat.Pr
 
 *Example 1.* The number $341=11\cdot31$ is a pseudoprime to the base $2$: $2^{10}=1024=3\cdot341+1$ gives $2^{10}\equiv1\pmod{341}$, and $10\mid340$. It is not a pseudoprime to the base $3$, since $3^{340}\equiv56\pmod{341}$.
 
-*Example 2.* The number $561=3\cdot11\cdot17$ is a Carmichael number. Take $x$ coprime to $561$. Then $x^2\equiv1\pmod3$, $x^{10}\equiv1\pmod{11}$ and $x^{16}\equiv1\pmod{17}$, and $\operatorname{lcm}(2,10,16)=80$ divides $560=7\cdot80$. So $x^{560}\equiv1$ modulo each prime and, by the Chinese remainder theorem, modulo $561$. The Carmichael numbers below $5000$ are $561,1105,1729,2465,2821$ (Python). Mathlib has `Nat.isCarmichael_561` and `Nat.isCarmichael_1105`, and `Nat.IsCarmichael.three_le_card_primeFactors` (a Carmichael number has at least three prime factors).
+*Example 2.* The number $1105=5\cdot13\cdot17$ is a Carmichael number. Take $x$ coprime to $1105$. Then $x^4\equiv1\pmod5$, $x^{12}\equiv1\pmod{13}$ and $x^{16}\equiv1\pmod{17}$, and $\operatorname{lcm}(4,12,16)=48$ divides $1104=23\cdot48$. So $x^{1104}\equiv1$ modulo each prime and, by the Chinese remainder theorem, modulo $1105$. The Carmichael numbers below $5000$ are $561,1105,1729,2465,2821$ (Python). Mathlib has `Nat.isCarmichael_561` and `Nat.isCarmichael_1105`, and `Nat.IsCarmichael.three_le_card_primeFactors` (a Carmichael number has at least three prime factors).
 
 A Carmichael number defeats every Fermat test with a base coprime to $n$. This is why the stronger test of Theorem C4.4.5.4.11 is used.
 
-**Theorem C4.4.5.4.11 (the strong probable prime test, TAOCP Eq. 4.5.4-(17) and Exercise 4.5.4-22).** Let $n$ be odd, $n-1=2^kq$ with $q$ odd, and $x$ an integer. Say that $n$ *passes the test with base $x$* if $x^q\equiv1\pmod n$ or $x^{2^jq}\equiv-1\pmod n$ for some $0\le j<k$. Every odd prime $n$ passes the test for every $x$ with $n\nmid x$. If $n$ is an odd composite, then the number of $x$ with $1\le x<n$ for which $n$ passes is less than $n/4$.
+**Theorem C4.4.5.4.11 (the strong probable prime test, TAOCP Algorithm 4.5.4P and Exercise 4.5.4-22).** Let $n$ be odd, $n-1=2^kq$ with $q$ odd, and $x$ an integer. Say that $n$ *passes the test with base $x$* if $x^q\equiv1\pmod n$ or $x^{2^jq}\equiv-1\pmod n$ for some $0\le j<k$. Every odd prime $n$ passes the test for every $x$ with $n\nmid x$. If $n$ is an odd composite, then the number of $x$ with $1\le x<n$ for which $n$ passes is less than $n/4$.
 
-Node: 4.5.4-(17) · Lean: not yet stated
+Node: 4.5.4-thm-strong-test · Lean: not yet stated
 
 *Proof of the first claim.* Let $y_j=x^{2^jq}\bmod n$ for $0\le j\le k$. By Fermat's theorem $y_k=x^{n-1}\equiv1$. Let $j$ be the least index with $y_j\equiv1$. If $j=0$, then $x^q\equiv1$ and $n$ passes. If $j\ge1$, then $y_{j-1}^2\equiv1$ and $y_{j-1}\not\equiv1$. In the field $\mathbb Z/n$ the equation $u^2=1$ has only the roots $\pm1$, so $y_{j-1}\equiv-1$ with $j-1<k$, and $n$ passes. $\square$
 
-The bound $1/4$ for composites is quoted (Exercise 4.5.4-22 asks for the proof of it). A Python count over all odd composites $n<3000$ and all bases $1\le x<n$ shows that the largest fraction of bases for which $n$ passes is $448/1889=0.2372$ at $n=1891$, below $1/4$. So $25$ random bases leave an error below $(1/4)^{25}=8.9\cdot10^{-16}$ for any odd composite.
+The bound $1/4$ for composites is quoted (Exercise 4.5.4-22 asks for the proof of it). A Python count over all odd composites $n<3000$ and all bases $1\le x<n$ shows that the largest fraction of bases for which $n$ passes is $450/1891=0.2380$ at $n=1891=31\cdot61$, below $1/4$. So $25$ random bases leave an error below $(1/4)^{25}=8.9\cdot10^{-16}$ for any odd composite.
 
-**Theorem C4.4.5.4.12 (primality in polynomial time, AKS, TAOCP 4.5.4 Theorem A).** Let $n>1$ be an integer and let $r$ be an integer with $\gcd(n,r)=1$ such that the order of $n$ modulo $r$ exceeds $(\lg n)^2$. Then $n$ is prime if and only if the polynomial congruence $(z+a)^n\equiv z^n+a\pmod{z^r-1,\ n}$ holds for all integers $a$ with $0\le a\le\sqrt r\,\lg n$.
+**Theorem C4.4.5.4.12 (primality in polynomial time, AKS, TAOCP 4.5.4 Theorem A).** Let $n>1$ and $r$ be integers with $\gcd(n,r)=1$, and suppose that $n$ has order greater than $(\lg n)^2$ modulo $r$. Then $n$ is prime exactly when $(z+a)^n\equiv z^n+a$ in the ring $(\mathbb Z/n)[z]/(z^r-1)$ for every integer $a$ in the range $0\le a\le\sqrt r\,\lg n$.
 
 Node: Theorem 4.5.4A · Lean: not yet stated
 
-The theorem is quoted without proof (Agrawal, Kayal and Saxena, 2002). The range in the theorem is a range for the integer $a$ in $z+a$: the variable $z$ is the polynomial variable and is not given a numeric range. Two small cases show how the condition works.
+The theorem is quoted without proof (Agrawal, Kayal and Saxena, 2002). Two small cases show how the condition works.
 
 *Example 1.* Take $n=31$. Then $\lg^2 31=24.54$. For $r=29$ the order of $31\equiv2$ modulo $29$ is $28>24.54$. The bound for $a$ is $\sqrt{29}\cdot\lg31=26.7$, so $a\le26$. A Python check of the congruence for all $0\le a\le26$ shows that it holds, as the theorem says for a prime.
 
@@ -158,7 +158,7 @@ Node: 4.5.4-(22) · Lean: not yet stated
 
 The statement is quoted from the book and is a heuristic estimate: the proof would need that the numbers $d_n<2\sqrt N$ behave like random integers of that size, and no proof is known. For $N=10^{30}$ the exponent is $\sqrt{2\cdot69.08\cdot4.235}=24.2$, which is a number of steps of order $10^{10.5}$. Trial division needs about $\sqrt N=10^{15}$ divisions.
 
-**Theorem C4.4.5.4.16 (Dixon's random squares, TAOCP Theorem D).** Let $N$ be an odd integer that is not a prime power. Choose $X$ at random in $0\le X<N$ and let $V=X^2\bmod N$. Take a factor base of all primes $\le y$. Draw values $X$ until $\pi(y)+2$ of them have $V$ smooth over the primes $\le y$, combine them by Lemma C4.4.5.4.14, and repeat with new draws if the factor is trivial. With $y=\exp\bigl(\tfrac1{\sqrt2}\sqrt{\ln N\ln\ln N}\bigr)$ the expected number of steps to find a proper factor is $\exp\bigl(\sqrt{2\ln N\ln\ln N}\,(1+o(1))\bigr)$.
+**Theorem C4.4.5.4.16 (Dixon's random squares, TAOCP Theorem 4.5.4D).** Let $c>\sqrt8$ be a constant and $\epsilon(N)=c\sqrt{\ln\ln N/\ln N}$. Some algorithm runs in time $O(N^{\epsilon(N)})$ and finds a proper factor of $N$ with probability $1-O(1/N)$ for every $N$ with at least two distinct prime factors. The algorithm draws $X$ at random in $0\le X<N$, keeps the values for which $X^2\bmod N$ has all its prime factors in a factor base of the primes $\le y$ with $\ln y\approx\sqrt{\tfrac12\ln N\ln\ln N}$, and combines them by Lemma C4.4.5.4.14. Its time is $\exp\bigl(\sqrt{8\ln N\ln\ln N}\,(1+o(1))\bigr)$.
 
 Node: Theorem 4.5.4D · Lean: not yet stated
 
@@ -178,27 +178,27 @@ Node: 4.5.4-thm-cube-scheme · Lean: `Nat.ModEq.pow_totient`, `Nat.pow_totient_m
 
 An enemy who knows $N$ and the code must find $d$, and this is as hard as factoring $N$ in the following sense: knowing $\lambda$ (or $(p-1)(q-1)$) with $N$ gives $p$ and $q$ as the roots of $t^2-(N+1-(p-1)(q-1))t+N$. For $N=187$ and $160$ the sum is $187+1-160=28=11+17$ and the product is $187$.
 
-**Theorem C4.4.5.4.19 (Rabin's square-root scheme, TAOCP 4.5.4 after Eq. (26)).** Let $N=pq$ with $p\equiv q\equiv3\pmod4$ distinct primes. Let $f=(p^{q-1}-q^{p-1})\bmod N$. Then $f^2\equiv1\pmod N$ and $f\not\equiv\pm1$. If $y\equiv x^2\pmod N$ with $\gcd(x,N)=1$, then $y$ has exactly four square roots modulo $N$, namely $\pm x$ and $\pm fx$. Anyone who knows two roots $x,x'$ with $x'\not\equiv\pm x$ finds $p$ and $q$ by $\gcd(x-x',N)$.
+**Theorem C4.4.5.4.19 (Rabin's square-root scheme, TAOCP 4.5.4 after Eq. (25)).** Let $N=pq$ with $p\equiv q\equiv3\pmod4$ distinct primes. Let $f=(p^{q-1}-q^{p-1})\bmod N$. Then $f^2\equiv1\pmod N$ and $f\not\equiv\pm1$. If $y\equiv x^2\pmod N$ with $\gcd(x,N)=1$, then $y$ has exactly four square roots modulo $N$, namely $\pm x$ and $\pm fx$. Anyone who knows two roots $x,x'$ with $x'\not\equiv\pm x$ finds $p$ and $q$ by $\gcd(x-x',N)$.
 
 Node: 4.5.4-thm-rabin · Lean: not yet stated
 
-*Proof.* Modulo $p$ we have $q^{p-1}\equiv1$ and $p^{q-1}\equiv0$ (as $q-1\ge1$), so $f\equiv-1\pmod p$. Modulo $q$ we have $p^{q-1}\equiv1$ and $q^{p-1}\equiv0$, so $f\equiv1\pmod q$. Hence $f^2\equiv1$ modulo both primes, thus modulo $N$, and $f\not\equiv\pm1$ since its residues modulo $p$ and $q$ differ. For roots: modulo a prime $r$ a nonzero square has exactly the two roots $\pm x$ in the field $\mathbb Z/r$. By the Chinese remainder theorem the four sign choices modulo $p$ and $q$ give four roots. The root with signs $(+,+)$ is $x$ and the signs $(-,+)$ give $fx$, because $f\equiv-1\pmod p$ and $f\equiv1\pmod q$. The other two are the negatives. The last claim is Lemma C4.4.5.4.13. $\square$
+*Proof.* Modulo $p$, $q^{p-1}\equiv1$ and $p^{q-1}\equiv0$ (as $q-1\ge1$), so $f\equiv-1\pmod p$. Modulo $q$, $p^{q-1}\equiv1$ and $q^{p-1}\equiv0$, so $f\equiv1\pmod q$. Hence $f^2\equiv1$ modulo both primes, thus modulo $N$, and $f\not\equiv\pm1$ since its residues modulo $p$ and $q$ differ. For roots: modulo a prime $r$ a nonzero square has exactly the two roots $\pm x$ in the field $\mathbb Z/r$. By the Chinese remainder theorem the four sign choices modulo $p$ and $q$ give four roots. The root with signs $(+,+)$ is $x$ and the signs $(-,+)$ give $fx$, because $f\equiv-1\pmod p$ and $f\equiv1\pmod q$. The other two are the negatives. The last claim is Lemma C4.4.5.4.13. $\square$
 
 *Example.* $N=77=7\cdot11$. $p^{q-1}=7^{10}$ and $q^{p-1}=11^6$, and $f=(7^{10}-11^6)\bmod77=34$. Check: $34^2=1156=15\cdot77+1$. Take $x=10$, so $y=100\bmod77=23$. The four roots of $23$ are $10$, $f\cdot10=340\bmod77=32$, $-10\equiv67$ and $-32\equiv45$. Indeed $32^2=1024\equiv23$ and $45^2=2025=26\cdot77+23$. Then $\gcd(10-32,77)=11$ and $\gcd(10+32,77)=7$.
 
-**Definition C4.4.5.4.20 (Mersenne numbers and the Lucas-Lehmer sequence, TAOCP 4.5.4 Eqs. (30) to (33)).** The *Mersenne number* is $M_q=2^q-1$ for an integer $q\ge2$. If $M_q$ is prime, then $q$ is prime. Put $\omega=2+\sqrt3$, $V_n=\omega^n+\omega^{-n}$ for $n\ge0$, and $L_0=4$, $L_{k+1}=(L_k^2-2)\bmod M_q$.
+**Definition C4.4.5.4.20 (Mersenne numbers and the Lucas-Lehmer sequence, TAOCP Eqs. 4.5.4-(27), (31) and (38)).** The *Mersenne number* is $M_q=2^q-1$ for an integer $q\ge2$. If $M_q$ is prime, then $q$ is prime. Put $\omega=2+\sqrt3$, $V_n=\omega^n+\omega^{-n}$ for $n\ge0$, and $L_0=4$, $L_{k+1}=(L_k^2-2)\bmod M_q$.
 
-Node: 4.5.4-(30) · Lean: `mersenne`, `Nat.Prime.of_mersenne`, `LucasLehmerTest`
+Node: 4.5.4-(27) · Lean: `mersenne`, `Nat.Prime.of_mersenne`, `LucasLehmerTest`
 
 The sequence $V_n$ satisfies $V_0=2$, $V_1=\omega+\omega^{-1}=(2+\sqrt3)+(2-\sqrt3)=4$, and $V_{2m}=\omega^{2m}+\omega^{-2m}=V_m^2-2$ because $\omega\omega^{-1}=1$. So $V_{2^k}=L_k$ before reduction, and $L_k\equiv V_{2^k}\pmod{M_q}$. Since $V_n=U_{n+1}-U_{n-1}$ for the Lucas numbers $U$ with $U_{n+1}=4U_n-U_{n-1}$, every $V_n$ is an integer (Python confirms the recurrence for $n\le40$). The test uses the number $L_{q-2}\bmod M_q$.
 
 *Example.* For $q=5$, $M_5=31$: $L_0=4$, $L_1=14$, $L_2=194\bmod31=8$, $L_3=62\bmod31=0$. So the list is $[4,14,8,0]$.
 
-**Theorem C4.4.5.4.21 (the Lucas-Lehmer test, TAOCP Theorem L).** Let $q$ be an odd prime and $M=2^q-1$. Then $M$ is prime if and only if $L_{q-2}\equiv0\pmod M$.
+**Theorem C4.4.5.4.21 (the Lucas-Lehmer test, TAOCP Theorem L).** For an odd prime $q$ put $M=2^q-1$. Then $M$ is prime if and only if $L_{q-2}\equiv0\pmod M$.
 
 Node: Theorem 4.5.4L · Lean: `lucas_lehmer_sufficiency`, `lucas_lehmer_necessity`
 
-*Proof of sufficiency.* Let $L_{q-2}\equiv0$, that is $V_{2^{q-2}}\equiv0\pmod M$. Suppose that $M$ is composite and let $p$ be its least prime factor, so $p^2\le M$, and in fact $p^2<M$ since $M$ is not a square ($M\equiv3\pmod4$). Let $R=(\mathbb Z/p)[\sqrt3]=\mathbb Z/p[t]/(t^2-3)$, a ring with $p^2$ elements, and let $R^\times$ be its group of units, with at most $p^2-1$ elements. The element $\omega=2+\sqrt3$ is a unit of $R$ ($\omega\cdot(2-\sqrt3)=1$). From $\omega^{2^{q-2}}+\omega^{-2^{q-2}}\equiv0$ we get $\omega^{2^{q-1}}=-1$ and $\omega^{2^q}=1$ in $R$. Since $-1\ne1$ in $R$ ($p$ is odd; $p\ne2$ because $M$ is odd), the order of $\omega$ is exactly $2^q$. The order divides $|R^\times|\le p^2-1$. So $2^q\le p^2-1<M<2^q$, a contradiction. So $M$ is prime.
+*Proof of sufficiency.* Let $L_{q-2}\equiv0$, that is $V_{2^{q-2}}\equiv0\pmod M$. Suppose that $M$ is composite and let $p$ be its least prime factor, so $p^2\le M$, and in fact $p^2<M$ since $M$ is not a square ($M\equiv3\pmod4$). Let $R=(\mathbb Z/p)[\sqrt3]=\mathbb Z/p[t]/(t^2-3)$, a ring with $p^2$ elements, and let $R^\times$ be its group of units, with at most $p^2-1$ elements. The element $\omega=2+\sqrt3$ is a unit of $R$ ($\omega\cdot(2-\sqrt3)=1$). From $\omega^{2^{q-2}}+\omega^{-2^{q-2}}\equiv0$ it follows that $\omega^{2^{q-1}}=-1$ and $\omega^{2^q}=1$ in $R$. Since $-1\ne1$ in $R$ ($p$ is odd; $p\ne2$ because $M$ is odd), the order of $\omega$ is exactly $2^q$. The order divides $|R^\times|\le p^2-1$. So $2^q\le p^2-1<M<2^q$, a contradiction. So $M$ is prime.
 
 *Proof of necessity.* Let $M$ be prime. Since $q\ge3$, $M=2^q-1\equiv7\pmod8$ and $2^q\equiv2\pmod3$ (as $q$ is odd), so $M\equiv1\pmod3$. By Euler's criterion $2^{(M-1)/2}\equiv1\pmod M$, since $2$ is a square modulo $M\equiv7\pmod8$. By quadratic reciprocity, with $M\equiv3\pmod4$ and $3\equiv3\pmod4$, we get $\bigl(\frac3M\bigr)=-\bigl(\frac M3\bigr)=-\bigl(\frac13\bigr)=-1$. So $3$ is a non-residue modulo $M$, $F=\mathbb Z/M[\sqrt3]$ is a field with $M^2$ elements, and the Frobenius map $u\mapsto u^M$ fixes $\mathbb Z/M$ and sends $\sqrt3$ to $\sqrt3\cdot3^{(M-1)/2}=-\sqrt3$. So $(1+\sqrt3)^M=1-\sqrt3$. Now $(1+\sqrt3)^{M+1}=(1-\sqrt3)(1+\sqrt3)=1-3=-2$. Also $(1+\sqrt3)^2=4+2\sqrt3=2\omega$, so $(1+\sqrt3)^{M+1}=(2\omega)^{(M+1)/2}=2^{(M+1)/2}\omega^{(M+1)/2}$, and $2^{(M+1)/2}\equiv2$ by the criterion above. So $2\omega^{(M+1)/2}=-2$ and $\omega^{(M+1)/2}=-1$. With $(M+1)/2=2^{q-1}$ this gives $\omega^{2^{q-1}}=-1$, so $\omega^{2^{q-2}}$ squares to $-1$, i.e. $\omega^{2^{q-2}}+\omega^{-2^{q-2}}=\omega^{-2^{q-2}}(\omega^{2^{q-1}}+1)=0$. So $V_{2^{q-2}}\equiv0$ and $L_{q-2}\equiv0\pmod M$. $\square$
 
@@ -242,7 +242,7 @@ The output is $2,2,3,11$ and then $n=23$ is prime, so $3036=2^2\cdot3\cdot11\cdo
 
 *Cost.* The number of divisions is at most the number of wheel terms up to $\sqrt{n}$ plus the number $t$ of prime factors, so it is $O(\sqrt N)$ and about $\sqrt N/3$ for a prime. A table of the primes replaces the wheel and cuts the count to $\pi(\sqrt N)$ (Theorem C4.4.5.4.3).
 
-**Algorithm C4.4.5.4.23 (Pollard's rho method, TAOCP 4.5.4 Eqs. (4) and (5), Exercise 4.5.4-4).** Input: an odd composite integer $N$ and a start value $x_0$. Output: a proper divisor of $N$, or failure.
+**Algorithm C4.4.5.4.23 (Pollard's rho method, TAOCP Eqs. 4.5.4-(10) and (11)).** Input: an odd composite integer $N$ and a start value $x_0$. Output: a proper divisor of $N$, or failure.
 
 Node: Algorithm 4.5.4B · Lean: not yet stated
 
@@ -280,7 +280,7 @@ At $m=8$: $910-1555=-645=-3\cdot5\cdot43$, so $\gcd(645,2021)=43$, and $2021=43\
 
 *Cost.* One multiplication, one reduction and one gcd per pass. By Lemma C4.4.5.4.6 the number of passes for a prime factor $p$ is below $3M$, and $M$ is of order $\sqrt p$ for a random map. The method finds a factor $p\le\sqrt N$ in $O(\sqrt p)$ passes, so about $N^{1/4}$ for $N=pq$ with $p\approx q$. The result $g=N$ is possible when all prime factors collide at the same pass. Then the run restarts with a different $x_0$ or another polynomial.
 
-**Algorithm C4.4.5.4.24 (Fermat's method with additions only, TAOCP 4.5.4 Eq. (15) and after).** Input: an odd integer $N>1$ that is not a perfect square. Output: factors $u\ge v$ with $uv=N$.
+**Algorithm C4.4.5.4.24 (Fermat's method with additions only, TAOCP Eqs. 4.5.4-(12) and (13)).** Input: an odd integer $N>1$ that is not a perfect square. Output: factors $u\ge v$ with $uv=N$.
 
 Node: Algorithm 4.5.4C · Lean: not yet stated
 
@@ -296,7 +296,7 @@ loop:
     while r > 0:  r <- r - b;  b <- b + 2    # raise y until r <= 0
 ```
 
-At $r=0$ we have $x=(a-1)/2$ and $y=(b-1)/2$, so $u=x+y=(a+b-2)/2$ and $v=x-y=(a-b)/2$.
+At $r=0$, $x=(a-1)/2$ and $y=(b-1)/2$, so $u=x+y=(a+b-2)/2$ and $v=x-y=(a-b)/2$.
 
 *Invariant.* $r=x^2-y^2-N$ with $a=2x+1$ and $b=2y+1$ at every test. After the inner loop $r\le0$, and $y$ is the least value with $y^2\ge x^2-N$.
 
@@ -376,7 +376,7 @@ for each block start x0:
 
 *Cost.* Per modulus the pass does one load, one AND, one addition and one conditional subtraction (counted as two operations), so $5r$ word operations for $r$ moduli, plus about $2$ for the loop and the zero test. This is $5r+2$ operations for $w$ values. This count is the writer's own, for a simple machine, and the tables take $\sum m_i$ words.
 
-**Algorithm C4.4.5.4.27 (a primality certificate by Lucas's converse, TAOCP 4.5.4 after Eq. (15)).** Input: a prime $n$ and the prime factorization of $n-1$. Output: a certificate that can be checked with $O(\log n)$ modular multiplications per prime factor, recursively.
+**Algorithm C4.4.5.4.27 (a primality certificate by Lucas's converse, TAOCP 4.5.4, Primality testing).** Input: a prime $n$ and the prime factorization of $n-1$. Output: a certificate that can be checked with $O(\log n)$ modular multiplications per prime factor, recursively.
 
 Node: 4.5.4-alg-lucas-proof · Lean: `lucas_primality`, `reverse_lucas_primality`
 
@@ -398,7 +398,7 @@ certify(n):
 
 *Cost.* A node with $t$ distinct prime factors in $n-1$ takes $t+1$ modular exponentiations of $O(\log n)$ multiplications. The tree has size $O(\log n)$ nodes (Exercise 4.5.4-17).
 
-**Algorithm C4.4.5.4.28 (the strong probable prime test, TAOCP Eq. 4.5.4-(17) and the discussion after it).** Input: an odd integer $n>2$ and a base $x$ with $1<x<n-1$. Output: "composite" or "probably prime".
+**Algorithm C4.4.5.4.28 (the strong probable prime test, TAOCP Algorithm 4.5.4P).** Input: an odd integer $n>2$ and a base $x$ with $1<x<n-1$. Output: "composite" or "probably prime".
 
 Node: Algorithm 4.5.4P · Lean: `Nat.ProbablePrime` (the Fermat test only; the strong test is not yet stated)
 
@@ -536,34 +536,34 @@ Algorithm C4.4.5.4.22 splits each factor. For $131585$: the first division by $2
 
 ### The exercises
 
-The table lists the 47 exercises of Section 4.5.4. The ratings and markers come from the printed volume and agree with the map. The kinds are the classification of the writer. The Solution column says where a solution in X2 is expected. The volume X2 has no solution for Section 4.5.4 yet.
+The table lists the 47 exercises of Section 4.5.4. The ratings and markers come from the printed volume and agree with the map. The kinds are those of the X2 solutions where one is written, and the classification of the writer otherwise. The Solution column links the solution in X2 where it is written.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 4.5.4-1 | 10 |  | K1 | not yet stated | not yet written |
-| 4.5.4-2 | 15 |  | K1 | not yet stated | not yet written |
-| 4.5.4-3 | 20 | M | K1 | not yet stated | not yet written |
-| 4.5.4-4 | 29 | M | K7 | not yet stated | not yet written |
-| 4.5.4-5 | 21 |  | K3 | not yet stated | not yet written |
-| 4.5.4-6 | 24 | M | K1 | not yet stated | not yet written |
-| 4.5.4-7 | 25 |  | K7 | not yet stated | not yet written |
-| 4.5.4-8 | 23 | ▶ | K5 | not yet stated | not yet written |
-| 4.5.4-9 | 25 | M | K1 | not yet stated | not yet written |
-| 4.5.4-10 | 26 | ▶ M | K1 | not yet stated | not yet written |
-| 4.5.4-11 | 20 | M | K3 | not yet stated | not yet written |
-| 4.5.4-12 | 28 | ▶ M | K5 | not yet stated | not yet written |
-| 4.5.4-13 | 25 | HM | K1 | not yet stated | not yet written |
-| 4.5.4-14 | 20 | M | K1 | not yet stated | not yet written |
-| 4.5.4-15 | 34 | ▶ M | K1 | not yet stated | not yet written |
-| 4.5.4-16 | 50 | M | K9 | not yet stated | not yet written |
-| 4.5.4-17 | 25 | M | K1 | not yet stated | not yet written |
-| 4.5.4-18 | 23 | ▶ HM | K1 | not yet stated | not yet written |
-| 4.5.4-19 | 25 | ▶ M | K5 | not yet stated | not yet written |
-| 4.5.4-20 | 40 | M | K5 | not yet stated | not yet written |
-| 4.5.4-21 | 49 | M | K9 | not yet stated | not yet written |
-| 4.5.4-22 | 30 | ▶ M | K1 | not yet stated | not yet written |
-| 4.5.4-23 | 35 | M | K1 | not yet stated | not yet written |
-| 4.5.4-24 | 25 | ▶ M | K1 | not yet stated | not yet written |
+| 4.5.4-1 | 10 |  | K1 | not yet stated | X2, Exercise 4.5.4-1 |
+| 4.5.4-2 | 15 |  | K2 | not yet stated | X2, Exercise 4.5.4-2 |
+| 4.5.4-3 | 20 | M | K1 | not yet stated | X2, Exercise 4.5.4-3 |
+| 4.5.4-4 | 29 | M | K1 | not yet stated | X2, Exercise 4.5.4-4 |
+| 4.5.4-5 | 21 |  | K8 | not yet stated | X2, Exercise 4.5.4-5 |
+| 4.5.4-6 | 24 | M | K1 | not yet stated | X2, Exercise 4.5.4-6 |
+| 4.5.4-7 | 25 |  | informal | not yet stated | X2, Exercise 4.5.4-7 |
+| 4.5.4-8 | 23 | ▶ | K5 | not yet stated | X2, Exercise 4.5.4-8 |
+| 4.5.4-9 | 25 | M | K1 | not yet stated | X2, Exercise 4.5.4-9 |
+| 4.5.4-10 | 26 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.4-10 |
+| 4.5.4-11 | 20 | M | K8 | not yet stated | X2, Exercise 4.5.4-11 |
+| 4.5.4-12 | 28 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.4-12 |
+| 4.5.4-13 | 25 | HM | K1 | not yet stated | X2, Exercise 4.5.4-13 |
+| 4.5.4-14 | 20 | M | K1 | not yet stated | X2, Exercise 4.5.4-14 |
+| 4.5.4-15 | 34 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.4-15 |
+| 4.5.4-16 | 50 | M | K9 | not yet stated | X2, Exercise 4.5.4-16 |
+| 4.5.4-17 | 25 | M | K1 | not yet stated | X2, Exercise 4.5.4-17 |
+| 4.5.4-18 | 23 | ▶ HM | K4 | not yet stated | X2, Exercise 4.5.4-18 |
+| 4.5.4-19 | 25 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.4-19 |
+| 4.5.4-20 | 40 | M | K5 | not yet stated | X2, Exercise 4.5.4-20 |
+| 4.5.4-21 | 49 | M | K9 | not yet stated | X2, Exercise 4.5.4-21 |
+| 4.5.4-22 | 30 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.4-22 |
+| 4.5.4-23 | 35 | M | K1 | not yet stated | X2, Exercise 4.5.4-23 |
+| 4.5.4-24 | 25 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.4-24 |
 | 4.5.4-25 | 41 | HM | K1 | not yet stated | not yet written |
 | 4.5.4-26 | 25 | ▶ M | K1 | not yet stated | not yet written |
 | 4.5.4-27 | 30 | ▶ M | K5 | not yet stated | not yet written |
@@ -588,7 +588,7 @@ The table lists the 47 exercises of Section 4.5.4. The ratings and markers come 
 | 4.5.4-46 | 30 | HM | K5 | not yet stated | not yet written |
 | 4.5.4-47 | 50 | M | K9 | not yet stated | not yet written |
 
-Exercises 4.5.4-1 to 4.5.4-3 are on trial division. Exercises 4.5.4-4 and 4.5.4-21 analyse the rho method and the collision lemma, Lemma C4.4.5.4.6. Exercises 4.5.4-5 to 4.5.4-7 treat Fermat's method and its sieve, and Exercise 4.5.4-8 the sieve of Eratosthenes. Exercises 4.5.4-9, 4.5.4-10, 4.5.4-15, 4.5.4-17, 4.5.4-26 and 4.5.4-27 are on proofs of primality: the converse of Fermat's theorem, the tree of a certificate, Pocklington-type tests and numbers of the form $5\cdot2^n+1$. Exercises 4.5.4-11 to 4.5.4-14, 4.5.4-28 to 4.5.4-31, 4.5.4-36 and 4.5.4-37 are on the continued fraction method and Dixon's method. Exercise 4.5.4-16 is the open question on Mersenne primes, and Exercise 4.5.4-18 asks about the second largest prime factor. Exercises 4.5.4-19 and 4.5.4-20 treat the $p-1$ and $p+1$ methods of Pollard. Exercises 4.5.4-22 to 4.5.4-24 are on the error bound of the strong test, the Jacobi symbol and a test of Adleman, and Exercise 4.5.4-25 on the Riemann hypothesis. Exercises 4.5.4-32 to 4.5.4-35 and 4.5.4-43 to 4.5.4-47 concern the schemes of RSA and Rabin. Exercises 4.5.4-38 and 4.5.4-39 are on useless primes and chains. Exercise 4.5.4-40 is the factorial of Shamir, Exercise 4.5.4-41 the method of Lagarias, Miller and Odlyzko to compute $\pi(N^3)$ and Exercise 4.5.4-42 a method of Lenstra for divisors in a residue class.
+Exercises 4.5.4-1 to 4.5.4-3 are on trial division. Exercises 4.5.4-4 and 4.5.4-21 analyse the number of steps of the rho method. Exercises 4.5.4-5 to 4.5.4-7 treat Fermat's method and its sieve, and Exercise 4.5.4-8 the sieve of Eratosthenes. Exercise 4.5.4-9 characterizes the Carmichael numbers through $\lambda(n)$. Exercises 4.5.4-10, 4.5.4-15, 4.5.4-17, 4.5.4-26 and 4.5.4-27 are on proofs of primality: Selfridge's test, the sequences of Lucas and Lehmer, the size of a certificate, Pocklington's test and numbers of the form $5\cdot2^n+1$. Exercises 4.5.4-11 to 4.5.4-14, 4.5.4-28 to 4.5.4-31, 4.5.4-36 and 4.5.4-37 are on the continued fraction method and Dixon's method. Exercise 4.5.4-16 is the open question on Mersenne primes, and Exercise 4.5.4-18 asks about the second largest prime factor. Exercises 4.5.4-19 and 4.5.4-20 treat the $p-1$ and $p+1$ methods of Pollard. Exercises 4.5.4-22 to 4.5.4-24 are on the error bound of the strong test, the Jacobi symbol and a test of Adleman, and Exercise 4.5.4-25 on Riemann's formula for $\pi(x)$. Exercises 4.5.4-32 to 4.5.4-35, 4.5.4-43 to 4.5.4-45 and 4.5.4-47 concern the schemes of RSA and Rabin and attacks on them, and Exercise 4.5.4-46 is Adleman's method for discrete logarithms. Exercises 4.5.4-38 and 4.5.4-39 are on useless primes and chains of primes. Exercise 4.5.4-40 is Shamir's fast factoring on a machine with unit-cost arithmetic, Exercise 4.5.4-41 the method of Lagarias, Miller and Odlyzko to compute $\pi(N^3)$ and Exercise 4.5.4-42 a method of Lenstra for divisors in a residue class.
 
 ### Lean
 
@@ -598,4 +598,4 @@ The project tamnd/taocp-lean has no Volume 2 file for this section. Mathlib has 
 
 The method of difference of squares goes back to Fermat (1643). Pollard published the rho method in 1975, and the method based on $p-1$ in 1974. Lucas gave the test for Mersenne numbers in 1878 and Lehmer improved it in 1930. Euler showed in 1772 that $2^{31}-1$ is prime. The method of random squares is due to Dixon, who found it in 1978 and published it in 1981. The public-key scheme with $N=pq$ and a cube was proposed by Rivest, Shamir and Adleman in 1977, and the square-root variant by Rabin in 1979. The primality test of Agrawal, Kayal and Saxena (2002) was the first one that is both deterministic and polynomial in $\log n$.
 
-The handbook differs from the book in several points. The proof of Theorem C4.4.5.4.21 is the handbook's own and works in the ring $\mathbb Z[\sqrt3]$ modulo a prime. The collision lemma, Lemma C4.4.5.4.6, is stated with explicit constants. The algorithms are in handbook pseudocode, with a word-operation version of the sieve instead of a program for a machine, and every worked example uses numbers of the handbook. In Theorem C4.4.5.4.12 the range $0\le a\le\sqrt r\,\lg n$ is written for the integer $a$ of the congruence $(z+a)^n\equiv z^n+a$, since the variable $z$ of the polynomial has no numeric range. The theorems on the distribution of prime factors, the heuristic cost of the continued fraction method, Dixon's theorem and the AKS theorem are quoted without proof.
+The handbook differs from the book in several points. The proof of Theorem C4.4.5.4.21 is the handbook's own and works in the ring $\mathbb Z[\sqrt3]$ modulo a prime. The collision lemma, Lemma C4.4.5.4.6, is stated with explicit constants. The algorithms are in handbook pseudocode, with a word-operation version of the sieve instead of a program for a machine, and every worked example uses numbers of the handbook. The theorems on the distribution of prime factors, the heuristic cost of the continued fraction method, Dixon's theorem and the AKS theorem are quoted without proof.
