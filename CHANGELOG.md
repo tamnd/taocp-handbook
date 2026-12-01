@@ -11,6 +11,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 1 to 7 of Section 1.4.3.2.
 - C2: Section 2.3, Trees: the definitions of tree, forest, Dewey decimal notation and binary tree, with pictures and counts checked by program.
 - C2: Section 2.3.1, Traversing binary trees: the three orders, the stack walk, threaded trees, insertion, similarity and copying, with MIX programs timed by simulation.
+- C2: Section 2.3.2, Binary tree representation of trees: forests as binary trees, the two orders that agree, the Catalan counts and the symbolic derivative, checked by program.
 - X1: solutions of the exercises 1 to 17 of Section 2.3.4.5.
 - P7: Chapter 11, Programs in Lean, with its 22 exercises and their solutions.
 - P7: Chapter 12, Proofs about MIX programs in Lean, with its 23 exercises and their solutions.
