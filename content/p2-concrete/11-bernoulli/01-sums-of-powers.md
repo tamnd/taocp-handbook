@@ -71,11 +71,13 @@ $$S_m(1 - x) = (-1)^{m+1}S_m(x).$$
 
 Lean: not stated.
 
-*Proof.* Write $P = S_m$ and $Q(x) = (-1)^{m+1}P(1 - x)$. From $P(y + 1) - P(y) = y^m$ with $y = -x$ we get $P(1 - x) - P(-x) = (-x)^m$. So $Q(x+1) - Q(x) = (-1)^{m+1}\bigl(P(-x) - P(1-x)\bigr) = (-1)^{m+1}\cdot(-1)(-x)^m = x^m$. Then $Q - P$ takes the same value at $x$ and at $x + 1$, for every $x$. A polynomial with this property is constant. At $x = 0$: $P(0) = 0$, and $Q(0) = (-1)^{m+1}P(1) = (-1)^{m+1}0^m = 0$, because $m \ge 1$. So $Q = P$. $\square$
+*Proof.* Write $P = S_m$ and $Q(x) = (-1)^{m+1}P(1 - x)$. From $P(y + 1) - P(y) = y^m$ with $y = -x$ gives $P(1 - x) - P(-x) = (-x)^m$. So $Q(x+1) - Q(x) = (-1)^{m+1}\bigl(P(-x) - P(1-x)\bigr) = (-1)^{m+1}\cdot(-1)(-x)^m = x^m$. Then $Q - P$ takes the same value at $x$ and at $x + 1$, for every $x$. A polynomial with this property is constant. At $x = 0$: $P(0) = 0$, and $Q(0) = (-1)^{m+1}P(1) = (-1)^{m+1}0^m = 0$, because $m \ge 1$. So $Q = P$. $\square$
 
 **Corollary P2.11.15 (the factors of the power sums).** Let $m \ge 1$. Then $x(x-1)$ divides $S_m(x)$. If $m$ is even, $2x - 1$ divides $S_m(x)$. If $m$ is odd, $S_m(x) = g(x(x-1))$ for a polynomial $g$.
 
-*Proof.* We have $S_m(0) = 0$ and $S_m(1) = 0^m = 0$. If $m$ is even, the symmetry at $x = \frac12$ gives $S_m(\frac12) = -S_m(\frac12)$, so $S_m(\frac12) = 0$. If $m$ is odd, $S_m(\frac12 + t) = S_m(\frac12 - t)$, so $S_m(\frac12 + t)$ is a polynomial in $t$ with only even powers, that is a polynomial in $t^2 = (x - \frac12)^2 = x(x-1) + \frac14$. $\square$
+Lean: not stated.
+
+*Proof.* First, $S_m(0) = 0$ and $S_m(1) = 0^m = 0$. If $m$ is even, the symmetry at $x = \frac12$ gives $S_m(\frac12) = -S_m(\frac12)$, so $S_m(\frac12) = 0$. If $m$ is odd, $S_m(\frac12 + t) = S_m(\frac12 - t)$, so $S_m(\frac12 + t)$ is a polynomial in $t$ with only even powers, that is a polynomial in $t^2 = (x - \frac12)^2 = x(x-1) + \frac14$. $\square$
 
 **Example P2.11.16.** $S_3(x) = \frac14u^2$ and $S_5(x) = \frac1{12}u^2(2u - 1)$ with $u = x(x-1)$. These are the entries of the table. For even $m$, the table has $S_2$ and $S_4$ with the factor $2x - 1$. The values $S_2(-1) = \frac{(-1)(-2)(-3)}{6} = -1$ and $S_2(2) = 1$ satisfy $S_2(1 - 2) = -S_2(2)$.
 
@@ -87,7 +89,7 @@ The proofs are in the statements: a telescoping sum gives the recurrence and the
 
 **Example P2.11.17.** Sum the odd squares $\sum_{k=1}^{n}(2k-1)^2 = \sum_{k=1}^n(4k^2 - 4k + 1) = 4S_2(n+1) - 4S_1(n+1) + n$. With the table, $4S_2(n+1) = \frac{2n(n+1)(2n+1)}{3}$ and $4S_1(n+1) = 2n(n+1)$. The sum is $\frac{2n(n+1)(2n+1)}{3} - 2n(n+1) + n = \frac{n(2n-1)(2n+1)}{3}$. For $n = 3$: $1 + 9 + 25 = 35 = \frac{3 \cdot 5 \cdot 7}{3}$.
 
-**Example P2.11.18.** Let $n \to \infty$. The first two terms show that $S_m(n)\big/n^{m+1} \to \frac1{m+1}$ and that $\bigl(S_m(n) - \frac{n^{m+1}}{m+1}\bigr)\big/n^m \to -\frac12$. The sum $S_m(n)$ is close to the integral $\int_0^n x^m\,dx = \frac{n^{m+1}}{m+1}$, and the correction $-\frac12n^m$ is half of the last term, as in the trapezoid rule of C1 Section 1.2.11.2.
+**Example P2.11.18.** Let $n \to \infty$. The first two terms show that $S_m(n)\big/n^{m+1} \to \frac1{m+1}$ and that $\bigl(S_m(n) - \frac{n^{m+1}}{m+1}\bigr)\big/n^m \to -\frac12$. The sum $S_m(n)$ is close to the integral $\int_0^n x^m\,dx = \frac{n^{m+1}}{m+1}$, and the correction $-\frac12n^m$ is minus half of the term $n^m$ that the sum leaves out, as in the trapezoid rule of C1 Section 1.2.11.2.
 
 ### Exercises
 
@@ -96,7 +98,7 @@ The proofs are in the statements: a telescoping sum gives the recurrence and the
 3. [M20] Prove that $S_3(n) = S_1(n)^2$.
 4. [M15] Evaluate $S_2(-1)$, $S_2(-2)$ and $S_2(-3)$, and compare them with $S_2(2)$, $S_2(3)$ and $S_2(4)$ by the symmetry.
 5. [M20] Write $S_4(n)$ in falling powers of $n$ and expand it. Check it for $n = 4$.
-6. [M25] Prove that $S_m(n)$ is a polynomial in $n(n-1)$ for odd $m$, and find the polynomial $g$ for $m = 7$.
+6. [M20] Find the polynomial $g$ with $S_7(n) = g(n(n-1))$, which exists by the corollary on the factors of the power sums.
 7. [M20] Prove that $\sum_{k=1}^n(2k-1)^3 = n^2(2n^2 - 1)$ with the table.
 8. [M20] Prove that $\sum_{k=1}^nk(k+1)(k+2) = \frac{n(n+1)(n+2)(n+3)}{4}$ with falling powers.
 9. [HM20] Find $\lim_{n\to\infty}S_m(n)/n^{m+1}$ and $\lim_{n\to\infty}\bigl(S_m(n) - \frac{n^{m+1}}{m+1}\bigr)/n^m$.
@@ -110,4 +112,4 @@ Mathlib has Faulhaber's formula `sum_range_pow (n p : ℕ) : ∑ k ∈ range n, 
 
 The sums of the first powers are very old, and the sum of the cubes is in the work of Aryabhata around the year 500. Johann Faulhaber printed formulas for the sums of the first powers up to a high exponent in 1631, and Jakob Bernoulli gave the rule for every exponent in his *Ars conjectandi* (1713). The method of this section, with a telescoping sum of $(k+1)^{m+1} - k^{m+1}$, is the perturbation method of Chapter 2. The name *Faulhaber's formula* is now used for the closed form of Section 11.2.
 
-TAOCP does not print the table of the power sums. It has the sum of the first powers as a use of the Bernoulli numbers in Exercise 1.2.11.2-4, and X1 has the solution. The proofs here follow GKP94 Section 6.5, with the symmetry and the factors added.
+TAOCP does not print the table of the power sums. It obtains the closed form of the sums of powers from Euler's summation formula with $f(x) = x^m$. The proofs here follow GKP94 Section 6.5, with the symmetry and the factors added.

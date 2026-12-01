@@ -42,7 +42,7 @@ For example, in the row $m = 4$ the sum is $\frac16$, and $-\frac15 \cdot \frac1
 
 **Theorem P2.11.23 (the odd Bernoulli numbers, TAOCP eq. 1.2.11.2(6)).** $B_n = 0$ for every odd $n \ge 3$.
 
-Lean: not stated by name.
+Lean: Mathlib `bernoulli_eq_zero_of_odd`, and `bernoulli'_eq_zero_of_odd` for the numbers with $B_1 = +\frac12$ (proved in Mathlib).
 
 *Proof.* Let $g(z) = \frac{z}{e^z - 1} + \frac z2$. Replace $z$ by $-z$: $g(-z) = \frac{-z}{e^{-z} - 1} - \frac z2 = \frac{ze^z}{e^z - 1} - \frac z2 = z + \frac{z}{e^z - 1} - \frac z2 = g(z)$. So $g$ is an even series: the coefficients of $z^n$ are $0$ for odd $n$. The coefficient of $z^n$ in $g$ is $B_n/n!$ for $n \ne 1$, and it is $B_1 + \frac12 = 0$ for $n = 1$. $\square$
 
@@ -67,7 +67,7 @@ The finite geometric sum satisfies $(e^z - 1)\sum_{0 \le k < n}e^{kz} = e^{nz} -
 
 **Example P2.11.29.** The sum of the tenth powers. By the theorem, $S_{10}(n) = \frac1{11}\sum_{j=0}^{10}\binom{11}{j}B_jn^{11-j}$. The terms with $j = 3, 5, 7, 9$ are zero, and the others give
 $$S_{10}(n) = \frac{n^{11}}{11} - \frac{n^{10}}{2} + \frac{5n^9}{6} - n^7 + n^5 - \frac{n^3}{2} + \frac{5n}{66}.$$
-For $n = 1001$ this gives $1^{10} + 2^{10} + \cdots + 1000^{10} = 91409924241424243424241924242500$.
+For $n = 101$ this gives $1^{10} + 2^{10} + \cdots + 100^{10} = 959924142434241924250$.
 
 **Theorem P2.11.30 (sums over $1 \le k \le n$).** For $m \ge 1$,
 $$\sum_{k=1}^{n}k^m = \frac1{m+1}\sum_{j=0}^{m}\binom{m+1}{j}B_j^{+}n^{m+1-j},$$
@@ -81,7 +81,7 @@ Lean: not stated.
 
 ### Proof
 
-The three proofs of this section are about one identity, $\bigl(\sum B_jz^j/j!\bigr)(e^z - 1) = z$. It gives the recurrence by comparing coefficients, the vanishing of the odd terms by the symmetry $z \to -z$, and Faulhaber's formula by the geometric sum. Another way to see the formula is to say that the numbers $\frac1{m+1}\binom{m+1}{j}B_j$ are the coefficients of the unique polynomial of Section 11.1 with $P(0) = 0$ and $P(x+1) - P(x) = x^m$. TAOCP uses this way in Exercise 1.2.11.2-4, with the Bernoulli polynomials.
+The three proofs of this section are about one identity, $\bigl(\sum B_jz^j/j!\bigr)(e^z - 1) = z$. It gives the recurrence by comparing coefficients, the vanishing of the odd terms by the symmetry $z \to -z$, and Faulhaber's formula by the geometric sum. Another way to see the formula is to say that the numbers $\frac1{m+1}\binom{m+1}{j}B_j$ are the coefficients of the unique polynomial of Section 11.1 with $P(0) = 0$ and $P(x+1) - P(x) = x^m$.
 
 ### Examples
 
@@ -97,16 +97,16 @@ The three proofs of this section are about one identity, $\bigl(\sum B_jz^j/j!\b
 4. [M25] Prove that $B_m = \sum_{j=0}^{m}\frac{(-1)^jj!}{j+1}{m \brace j}$, and check it for $m = 4$.
 5. [M25] Prove that $n^2(n-1)^2$ divides $S_m(n)$ for odd $m \ge 3$.
 6. [M25] Prove that $z\coth z = \sum_{n \ge 0}\frac{2^{2n}B_{2n}}{(2n)!}z^{2n}$, and check the terms up to $z^4$.
-7. [M20] Find $\sum_{k=1}^{1000}k^{10}$ from the polynomial $S_{10}(n)$ of the text.
+7. [M20] Find $\sum_{k=1}^{20}k^{10}$ from the polynomial $S_{10}(n)$ of the text.
 8. [M15] Use the theorem on sums over $1 \le k \le n$ to find $\sum_{k=1}^nk^3$ and $\sum_{k=1}^nk^4$ as polynomials in $n$, and check them for $n = 3$.
 9. [M20] The Bernoulli polynomial is $B_m(x) = \sum_{j=0}^{m}\binom mjB_jx^{m-j}$. Prove that $S_m(n) = \frac{B_{m+1}(n) - B_{m+1}}{m+1}$ and that $B_m(x+1) - B_m(x) = mx^{m-1}$ for $m \ge 1$.
 
 ### Lean
 
-Mathlib defines `bernoulli : ℕ → ℚ` with `bernoulli_one : bernoulli 1 = -2⁻¹` and `bernoulli_two : bernoulli 2 = 6⁻¹`. The recurrence is `sum_bernoulli`. The power series is `bernoulliPowerSeries`, and `bernoulliPowerSeries_mul_exp_sub_one` says that it times $e^z - 1$ is $z$, in the form of the definition. Faulhaber's formula is `sum_range_pow`. Mathlib also has `bernoulli'`, the version with $B_1' = +\frac12$, and `bernoulli_eq_bernoulli'_of_ne_one`. The vanishing of the odd Bernoulli numbers, the Clausen and von Staudt theorem and the sums over $1 \le k \le n$ are not stated by name here.
+Mathlib defines `bernoulli : ℕ → ℚ` with `bernoulli_one : bernoulli 1 = -2⁻¹` and `bernoulli_two : bernoulli 2 = 6⁻¹`. The recurrence is `sum_bernoulli`. The power series is `bernoulliPowerSeries`, and `bernoulliPowerSeries_mul_exp_sub_one` says that it times $e^z - 1$ is $z$, in the form of the definition. Faulhaber's formula is `sum_range_pow`. Mathlib also has `bernoulli'`, the version with $B_1' = +\frac12$, and `bernoulli_eq_bernoulli'_of_ne_one`. The vanishing of the odd Bernoulli numbers is `bernoulli_eq_zero_of_odd` and `bernoulli'_eq_zero_of_odd`. The Clausen and von Staudt theorem and the sums over $1 \le k \le n$ are not stated by name here.
 
 ### Notes and history
 
-Jakob Bernoulli computed the first of these numbers in his work on the sums of powers, printed in 1713 after his death in the *Ars conjectandi*. He wrote that he found the sum of the tenth powers of the first thousand numbers in less than a quarter of an hour, and the result is the number of the example above. Seki Takakazu found the same numbers at about the same time. Euler used them from 1735 on for the sums $\sum k^{-2n}$. Clausen and von Staudt proved the rule of the denominators in 1840, each on his own.
+Jakob Bernoulli computed the first of these numbers in his work on the sums of powers, printed in 1713 after his death in the *Ars conjectandi*. He reported that his rule gave the sum of the tenth powers of the first thousand numbers in a few minutes. Seki Takakazu found the same numbers at about the same time. Euler used them from 1735 on for the sums $\sum k^{-2n}$. Clausen and von Staudt proved the rule of the denominators in 1840, each on his own.
 
-TAOCP defines the numbers in eq. 1.2.11.2(4), gives the values in eq. 1.2.11.2(5), the odd terms in eq. 1.2.11.2(6) and the recurrence in eq. 1.2.11.2(7). Faulhaber's formula is a part of Exercise 1.2.11.2-4. The proofs here are with formal power series, in the way of GKP94 Section 6.5. The table of Section 11.3 maps these equations to the items of this chapter.
+TAOCP defines the numbers in eq. 1.2.11.2(4), gives the values in eq. 1.2.11.2(5), the odd terms in eq. 1.2.11.2(6) and the recurrence in eq. 1.2.11.2(7). TAOCP obtains Faulhaber's formula from Euler's summation formula with $f(x) = x^m$. The proofs here are with formal power series, in the way of GKP94 Section 6.5. The table of Section 11.3 maps these equations to the items of this chapter.

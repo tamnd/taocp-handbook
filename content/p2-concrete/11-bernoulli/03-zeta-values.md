@@ -34,7 +34,7 @@ Lean: Mathlib `hasSum_zeta_nat`, in the form $\sum_n\frac1{n^{2k}} = (-1)^{k+1}2
 $$\pi x\cot\pi x = 1 - 2\sum_{k \ge 1}\sum_{j \ge 1}\frac{x^{2j}}{k^{2j}} = 1 - 2\sum_{j \ge 1}\zeta(2j)x^{2j}.$$
 The order of the two sums can be changed, since all terms are positive.
 
-On the other side, Section 11.2 gives $\frac{z}{e^z - 1} + \frac z2 = \frac z2\cdot\frac{e^z + 1}{e^z - 1} = \sum_{n \ge 0}B_{2n}\frac{z^{2n}}{(2n)!}$. The function $\frac z2\coth\frac z2$ is analytic for $|z| < 2\pi$, since its poles are at the points $\pm 2\pi i,\pm4\pi i, \dots$, and the series is its Taylor series. Put $z = 2\pi ix$. Since $\coth(iy) = -i\cot y$, we have $\frac z2\coth\frac z2 = \pi ix\cdot(-i\cot\pi x) = \pi x\cot\pi x$. Also $(2\pi ix)^{2n} = (-1)^n(2\pi x)^{2n}$. So for $|x| < 1$,
+On the other side, Section 11.2 gives $\frac{z}{e^z - 1} + \frac z2 = \frac z2\cdot\frac{e^z + 1}{e^z - 1} = \sum_{n \ge 0}B_{2n}\frac{z^{2n}}{(2n)!}$. The function $\frac z2\coth\frac z2$ is analytic for $|z| < 2\pi$, since its poles are at the points $\pm 2\pi i,\pm4\pi i, \dots$, and the series is its Taylor series. Put $z = 2\pi ix$. Since $\coth(iy) = -i\cot y$, it follows that $\frac z2\coth\frac z2 = \pi ix\cdot(-i\cot\pi x) = \pi x\cot\pi x$. Also $(2\pi ix)^{2n} = (-1)^n(2\pi x)^{2n}$. So for $|x| < 1$,
 $$\pi x\cot\pi x = \sum_{n \ge 0}(-1)^nB_{2n}\frac{(2\pi x)^{2n}}{(2n)!}.$$
 Two power series that are equal for $0 < x < 1$ have the same coefficients. For $x^{2k}$ with $k \ge 1$: $-2\zeta(2k) = (-1)^kB_{2k}\frac{(2\pi)^{2k}}{(2k)!}$. Solve for $\zeta(2k)$. $\square$
 
@@ -55,7 +55,7 @@ Lean: not stated.
 
 **Example P2.11.42.** The ratio of two neighbours is $\frac{B_{2k+2}}{B_{2k}} = -\frac{(2k+2)(2k+1)}{4\pi^2}\cdot\frac{\zeta(2k+2)}{\zeta(2k)}$. It tends to $-\infty$ like $-\frac{k^2}{\pi^2}$. For $k = 10$: $\frac{B_{22}}{B_{20}} = \frac{854513/138}{-174611/330}$, which has the absolute value $11.7026$, and $\frac{22 \cdot 21}{4\pi^2} = 11.7026$.
 
-The Bernoulli numbers grow faster than any power of a constant, and so the series $\sum B_{2n}z^{2n}/(2n)!$ has the radius of convergence $2\pi$. This is also the reason that the asymptotic series for $H_n$ in Section 9.1 does not converge.
+By the theorem on the size, $|B_{2n}|/(2n)!$ lies between $2(2\pi)^{-2n}$ and $4(2\pi)^{-2n}$, so the series $\sum B_{2n}z^{2n}/(2n)!$ has the radius of convergence $2\pi$. The numbers $|B_{2n}|$ themselves grow faster than any power $c^{2n}$, because $(2n)!$ does. So the terms $B_{2j}/(2jn^{2j})$ of the asymptotic series for $H_n$ in Section 9.1 grow without bound as $j$ grows, and the series diverges for every $n$.
 
 **Theorem P2.11.43 (Euler's summation formula for polynomials).** Let $f$ be a polynomial and $a < b$ integers. Then
 $$\sum_{a \le k < b}f(k) = \int_a^bf(x)\,dx + \sum_{j \ge 1}\frac{B_j}{j!}\bigl(f^{(j-1)}(b) - f^{(j-1)}(a)\bigr).$$
@@ -63,7 +63,7 @@ The sum on the right is finite: the terms with $j > \deg f + 1$ are zero. The te
 
 Lean: not stated (Mathlib has Faulhaber's formula `sum_range_pow`, which is the case $f(x) = x^m$).
 
-*Proof.* Both sides are additive in $f$, and the sides are additive in the interval: if $a < c < b$ the left side for $[a, b)$ is the sum of the left sides for $[a, c)$ and $[c, b)$, and the same holds for the right side. So it suffices to prove the formula for $a = 0$, $b = n \ge 1$ and $f(x) = x^m$. For $m = 0$ the left side is $n$, the integral is $n$, and the sum has the terms $B_1(f(n) - f(0)) = 0$ and nothing else. Let $m \ge 1$. Then $f^{(j-1)}(x) = \frac{m!}{(m-j+1)!}x^{m-j+1}$ for $1 \le j \le m + 1$. For $j \le m$ we have $f^{(j-1)}(0) = 0$, and for $j = m + 1$ the derivative is the constant $m!$, so the difference is $0$. The right side is therefore
+*Proof.* Put $n = b - a$ and $g(x) = f(x + a)$. Then $g$ is a polynomial, $\sum_{a \le k < b}f(k) = \sum_{0 \le k < n}g(k)$, $\int_a^bf(x)\,dx = \int_0^ng(x)\,dx$ and $g^{(j-1)}(x) = f^{(j-1)}(x + a)$. So the formula for $f$ on $[a, b)$ is the formula for $g$ on $[0, n)$. Both sides are linear in $g$, so it suffices to prove the formula for $a = 0$, $b = n \ge 1$ and $f(x) = x^m$. For $m = 0$ the left side is $n$, the integral is $n$, and the sum has the terms $B_1(f(n) - f(0)) = 0$ and nothing else. Let $m \ge 1$. Then $f^{(j-1)}(x) = \frac{m!}{(m-j+1)!}x^{m-j+1}$ for $1 \le j \le m + 1$. For $j \le m$, $f^{(j-1)}(0) = 0$, and for $j = m + 1$ the derivative is the constant $m!$, so the difference is $0$. The right side is therefore
 $$\frac{n^{m+1}}{m+1} + \sum_{j=1}^{m}\frac{B_j}{j!}\cdot\frac{m!}{(m-j+1)!}n^{m-j+1} = \frac1{m+1}\sum_{j=0}^{m}\binom{m+1}{j}B_jn^{m+1-j},$$
 because $\frac{m!}{j!(m+1-j)!} = \frac1{m+1}\binom{m+1}{j}$. This is Faulhaber's formula for $S_m(n)$. $\square$
 
@@ -73,11 +73,11 @@ because $\frac{m!}{j!(m+1-j)!} = \frac1{m+1}\binom{m+1}{j}$. This is Faulhaber's
 
 **Remark P2.11.46 (the general formula).** Let $f$ have a continuous derivative of order $2p$ on $[a, b]$. Then
 $$\sum_{a \le k < b}f(k) = \int_a^bf(x)\,dx - \frac12\bigl(f(b) - f(a)\bigr) + \sum_{j=1}^{p}\frac{B_{2j}}{(2j)!}\bigl(f^{(2j-1)}(b) - f^{(2j-1)}(a)\bigr) + R_p,$$
-where the remainder is an integral of $f^{(2p)}$ against a periodic function, and $|R_p| \le \frac{|B_{2p}|}{(2p)!}\int_a^b|f^{(2p)}(x)|\,dx = \frac{2\zeta(2p)}{(2\pi)^{2p}}\int_a^b|f^{(2p)}(x)|\,dx$. The proof is in C1 Section 1.2.11.2 (Theorem 1.2.11.2(10), with the bound of eq. (12)), and P5 treats it with the full remainder. For a polynomial of degree less than $2p$ the remainder is zero, and the theorem above is the case of this remark.
+where the remainder is an integral of $f^{(2p)}$ against a periodic function, and $|R_p| \le \frac{|B_{2p}|}{(2p)!}\int_a^b|f^{(2p)}(x)|\,dx = \frac{2\zeta(2p)}{(2\pi)^{2p}}\int_a^b|f^{(2p)}(x)|\,dx$. The proof is in C1 Section 1.2.11.2 (eq. 1.2.11.2(10), with the bound of eq. (12)), and P5 treats it with the full remainder. For a polynomial of degree less than $2p$ the remainder is zero, and the theorem above is the case of this remark.
 
 **Example P2.11.47 (the series for $H_n$).** Take $f(x) = \frac1x$ on $[1, n)$. Its odd derivatives are $f^{(2j-1)}(x) = -\frac{(2j-1)!}{x^{2j}}$. The formula, with the constant $\gamma$ of Chapter 9 for the limit of the terms that do not depend on $n$, gives
 $$H_n = \ln n + \gamma + \frac1{2n} - \frac{1}{12n^2} + \frac{1}{120n^4} - \cdots,$$
-with the coefficients $-\frac{B_{2j}}{2j}$ of $n^{-2j}$. For $n = 10$ the four terms after $\gamma$ give $2.92896825790$, and $H_{10} = 2.92896825397$. The difference is $-3.9 \cdot 10^{-9}$, and the next term is $-\frac1{252 \cdot 10^6} = -3.97 \cdot 10^{-9}$. For $n = 20$ the three correction terms give $3.597739657206$, and $H_{20} = 3.597739657144$.
+with the coefficients $-\frac{B_{2j}}{2j}$ of $n^{-2j}$. For $n = 10$ the terms up to $\frac{1}{120n^4}$ give $2.92896825790$, and $H_{10} = 2.92896825397$. The difference is $-3.9 \cdot 10^{-9}$, and the next term is $-\frac1{252 \cdot 10^6} = -3.97 \cdot 10^{-9}$.
 
 ### Proof
 
@@ -107,7 +107,7 @@ Mathlib has the values of $\zeta$ at the even integers as `hasSum_zeta_nat` and 
 
 ### Notes and history
 
-Euler found $\zeta(2) = \frac{\pi^2}{6}$ in 1735 with the product for the sine, which is the argument of the black box, and he gave the formula for every $\zeta(2k)$ soon after. His first proofs did not meet the standard of rigor of the present day, and the product was proved correct later by Weierstrass. The summation formula was found by Euler in 1732 to 1736 and by Colin Maclaurin independently, and the series for $H_n$ and for $\ln n!$ are its first uses.
+Euler found $\zeta(2) = \frac{\pi^2}{6}$ in 1735 with the product for the sine, which is the argument of the black box, and he gave the formula for every $\zeta(2k)$ soon after. His first proofs did not meet the standard of rigor of the present day, and the product was given a rigorous proof in the nineteenth century. The summation formula was found by Euler in 1732 to 1736 and by Colin Maclaurin independently, and the series for $H_n$ and for $\ln n!$ are its first uses.
 
 The table maps the equations of TAOCP to this chapter.
 
@@ -123,4 +123,4 @@ The table maps the equations of TAOCP to this chapter.
 | 1.2.11.2 eq. (10) | Theorem (Euler's summation formula for polynomials) and Remark (the general formula), Section 11.3 |
 | 1.2.11.2 eq. (12) | Remark (the general formula), Section 11.3 |
 | 1.2.11.2 eq. (16) | Example (the series for $H_n$), Section 11.3 |
-| Exercise 1.2.11.2-4 | Theorem (Faulhaber's formula), Section 11.2 |
+| 1.2.11.2, the sums of powers | Theorem (Faulhaber's formula), Section 11.2 |
