@@ -33,6 +33,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 1 to 16 of Section 4.5.1.
 
 ### Fixed
+- C4 Section 4.5.2: the proofs of the gcd of n numbers, of the size of the cofactors and of the binary algorithm, the cost example of Euclid's original method, the statement of the open problems of the analysis, the links to the X2 solutions, the history, and the place of `Nat.gcd_mul_lcm` in Lean core.
 - C4 Section 4.5.1: the comparison rule from the outline, the gap lengths in the proof on the mediant, the cost of the product and the sum, the links to the X2 solutions and their kinds, and the place of `Rat` in Lean core.
 - X2: audit of the solutions of Section 4.6: the kind of exercise 2, and own deterministic examples with exact values in place of restated or unseeded random checks in exercises 1 to 5.
 - C4: audit of Section 4.1: false claims on the digit count and on carries in balanced ternary, a garbled invariant and sign rule, duplicate node lines, own examples for eq. (6) and (8), twos' complement, equation references, the rating of exercise 3 and the ▶ of exercise 21.
