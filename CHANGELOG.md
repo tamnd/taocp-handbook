@@ -5,7 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
-
+- X1: solutions of the exercises 1 to 19 of Section 2.3.3.
 - X1: solutions of the exercises 1 to 8 of Section 2.3.4.3.
 - X1: solutions of the exercises 15 to 28 of Section 2.3.4.2, with the rating and marker fixes of Sections 2.3.4.1 and 2.3.4.2.
 - X1: solutions of the exercises 1 to 22 of Section 2.3.2.
