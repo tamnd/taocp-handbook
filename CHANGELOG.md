@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 - X3: solutions of the exercises 1 to 12 of Section 5.2.4.
+- Handbook C5 section 5.2.2 (sorting by exchanging), part 2: quicksort, exercises 17 to 33.
 - Handbook C5 section 5.2.2 (sorting by exchanging), part 1: introduction, bubble sort and merge exchange, exercises 1 to 16.
 - C5: Section 5.3.1 (comparison trees, binary insertion, merge insertion and its cost F(n), the efficiency of a partial order, the least external path length) (Refers to tamnd/taocp#7, S6).
 - X3: solutions of the exercises 1 to 12 of Section 5.1.2.
