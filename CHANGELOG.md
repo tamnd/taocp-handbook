@@ -27,6 +27,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C5 Section 5.1.1: audit: the proof of Theorem C5.5.1.1.11 cites Algorithm C5.5.1.1.16 and has three parts, and the notes credit Cramer with the concept of an inversion.
 - C5 Section 5.1: audit: the notes credit Cramer (1750) with the concept of an inversion, not the term.
 - C5 Chapter 5 opening: audit: the rock, paper and scissors example no longer claims that no sorted list exists (three of the six orders satisfy (1)).
+- C6: Section 6.5 audit. Invented theorem names replaced, the k-d tree example (2/3 and 5/3), the Bloom optimum for c=8 (0.02142) and the k-d coordinate index corrected, the Bloom minimum proved, copied examples replaced by new ones, and the query, grid file, trie and comparison items of the outline added (Refers to tamnd/taocp#7, S6).
 - The style check now reports merge conflict markers, which twice reached CHANGELOG.md on main.
 - C6 Section 6.2.4: audit: the write cost of the three-way split, a false claim that deletion can repair by merges alone, a citation of exercise 6.2.4-5 as a deletion exercise, the fill column of the random-insertion table explained, the leaf variant named as the B+-tree, McCreight's experiment placed with two-way splitting, history of Landauer's trees, indexed-sequential files, variable-length keys, Comer's survey and the SB-trees added.
 - X2 and X3: links to other exercises written as links to `N.md` files in Sections 4.5.3 and 5.1.4 are plain exercise references again, so the site builds.
