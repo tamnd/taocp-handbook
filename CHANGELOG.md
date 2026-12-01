@@ -24,6 +24,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X3: solutions of the exercises 34 to 44 of Section 5.1.4.
 
 ### Fixed
+- C5 Section 5.1.3: audit: an own example of the insertion in Theorem C5.5.1.3.2, the tail bound of Table 2, the remainder in the example of Theorem C5.5.1.3.9, the run lengths in the example of Definition C5.5.1.3.7, the step count of Algorithm C5.5.1.3.13, the simplicity of the roots, and the history of Euler.
 - C6 Section 6.2.2: audit: the Garsia and Wachs algorithm now has a full proof (Lemmas W, X, Y, Z, the theorem and the rebuild lemma, with Subroutine C as its own item), Program 6.2.2T in MIX with its memory and cost, the mean of eq. (10) for the walk to the successor with its proof, an invalid tree in an example and the sentence on exercises 6 to 8 corrected, Node lines and node names fixed, history of deletion and of the gap-weight algorithm added.
 - C5 Section 5.1.2: audit: the first factor in Example 2 of Corollary C5.5.1.2.10 is binom(3,0).
 - C5 Section 5.1.1: audit: the proof of Theorem C5.5.1.1.11 cites Algorithm C5.5.1.1.16 and has three parts, and the notes credit Cramer with the concept of an inversion.

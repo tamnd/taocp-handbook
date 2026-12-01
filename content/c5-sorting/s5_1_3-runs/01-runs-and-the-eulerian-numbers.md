@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 
 ## Runs and the Eulerian numbers
@@ -62,7 +62,7 @@ Node: 5.1.3-thm-recurrence · Lean: not yet stated
 
 *Example 1.* Row 3 of Table 1 is 1, 4, 1. Part (a) gives row 4: $k=0$ gives $1\cdot1=1$, $k=1$ gives $2\cdot4+3\cdot1=11$, $k=2$ gives $3\cdot1+2\cdot4=11$ and $k=3$ gives $0+1\cdot1=1$. The sum $1+11+11+1=24=4!$.
 
-*Example 2.* Insert 5 into the permutation 3 1 2 4 (one descent) in each of the five gaps: 5 3 1 2 4, 3 5 1 2 4, 3 1 5 2 4, 3 1 2 5 4, 3 1 2 4 5. The numbers of descents are 2, 1, 2, 2, 1. So two of the five keep the count 1 (the descent gap and the end), and three raise it to 2.
+*Example 2.* Insert 5 into the permutation 1 4 2 3 (one descent) in each of the five gaps: 5 1 4 2 3, 1 5 4 2 3, 1 4 5 2 3, 1 4 2 5 3, 1 4 2 3 5. The numbers of descents are 2, 2, 1, 2, 1. So two of the five keep the count 1 (the gap of the descent $4>2$ and the end), and three raise it to 2.
 
 #### Table 1: the Eulerian numbers
 
@@ -149,7 +149,7 @@ Node: 5.1.3-def-infinite · Lean: not yet stated
 
 *Explanation.* Such a sequence can be made by drawing independent uniform numbers in $[0,1]$. The runs of the first $n$ terms of the sequence are the runs of a random permutation of $n$ keys, so the results for permutations carry over.
 
-*Example 1.* The first 4 terms 0.31, 0.77, 0.12, 0.53 have the relative order 2 4 1 3. The runs are 2 4 and 1 3, and $T_1=2$, $T_2=4$.
+*Example 1.* The first 4 terms 0.31, 0.77, 0.12, 0.53 have the relative order 2 4 1 3. The first run is 0.31 0.77, and the second run starts with 0.12 0.53, so $T_1=2$ and $T_2\ge4$. The second run ends at the fourth term exactly when $a_5<a_4$, and then $T_2=4$.
 
 *Example 2.* In this model the chance that $a_1>a_2$ is $1/2$, and the chance that $a_1<a_2<a_3$ is $1/6$, whatever the distribution of the single terms (as long as it has no atoms).
 
@@ -171,7 +171,7 @@ Node: 5.1.3-thm-first-run · Lean: not yet stated
 
 #### Table 2: the exact values and the asymptotic series
 
-The program computes $L_n=\sum_{m\ge1}\left\langle{m\atop n-1}\right\rangle/m!$ with exact fractions, for $m$ up to 89 (the neglected tail is below $10^{-100}$), and rounds to 10 decimals. The other columns come from Theorem C5.5.1.3.9.
+The program computes $L_n=\sum_{m\ge1}\left\langle{m\atop n-1}\right\rangle/m!$ with exact fractions, for $m$ up to 89 (the neglected tail is below $10^{-40}$, since $\left\langle{m\atop n-1}\right\rangle\le n^m$ and $n\le12$), and rounds to 10 decimals. The other columns come from Theorem C5.5.1.3.9.
 
 | $n$ | $L_n$ | one pair of roots | four pairs of roots |
 |---|---|---|---|
@@ -198,7 +198,7 @@ Plan. By Theorem C5.5.1.3.8(c) the series $L(z)=\sum L_kz^k$ is a quotient of tw
 
 Node: 5.1.3-thm-asymptotic · Lean: not yet stated
 
-*Explanation.* The numerical values of the first four pairs are in Table 3. The main term of $L_n-2$ is $2r_1^{-n}\cos n\theta_1$ with $r_1\approx8.0756$, so the error shrinks by the factor 8 at each step, with the sign changing in a pattern given by the angle $\theta_1\approx1.1783$ radians. The statement that these are all the roots, and that they are simple, is checked here by computer and by the picture of the curves $e^{x-1}\cos y=x$, $e^{x-1}\sin y=y$ for $z=x+iy$. It is not proved in this chapter.
+*Explanation.* The numerical values of the first four pairs are in Table 3. The main term of $L_n-2$ is $2r_1^{-n}\cos n\theta_1$ with $r_1\approx8.0756$, so the error shrinks by the factor 8 at each step, with the sign changing in a pattern given by the angle $\theta_1\approx1.1783$ radians. The roots are simple, by the proof below. The statement that these are all the roots and that their moduli differ is checked here by computer and by the picture of the curves $e^{x-1}\cos y=x$, $e^{x-1}\sin y=y$ for $z=x+iy$. It is not proved in this chapter.
 
 *Proof.* The residues. Put $w=z-1$. At $z=1$ the denominator is $e^w-1-w=w^2/2+w^3/6+\cdots$ and the numerator $z(1-e^{z-1})=-(1+w)(w+w^2/2+\cdots)$, so $L(z)\sim-2/w$: a simple pole with the principal part $-2/(z-1)$. At a root $z_k\ne1$ the denominator has the derivative $e^{z_k-1}-1=z_k-1\ne0$ and the numerator is $z_k(1-z_k)$, so $L(z)\sim-z_k/(z-z_k)$. The functions $2z/(1-z)$ and $z/(z_k-z)$ have the same principal parts, and their coefficients of $z^n$ for $n\ge1$ are $2$ and $z_k^{-n}$. The conjugate root gives $\bar z_k^{-n}$, and $z_k^{-n}+\bar z_k^{-n}=2r_k^{-n}\cos n\theta_k$.
 
@@ -206,7 +206,7 @@ The bound. Let $R_M(z)=L(z)-2z/(1-z)-\sum_{k\le M}\bigl(z/(z_k-z)+z/(\bar z_k-z)
 
 *Example 1.* For $n=6$ and $M=1$: $r_1^{-6}\approx3.6\times10^{-6}$ and $\cos6\theta_1\approx0.706$, so $2r_1^{-6}\cos6\theta_1\approx5.1\times10^{-6}$. This matches the entry 2.0000050926 of Table 2.
 
-*Example 2.* For $n=4$ the angle $4\theta_1=4.7132$ is near $3\pi/2=4.7124$, so $\cos4\theta_1\approx0$ and one pair of roots gives almost exactly 2, with 2.0000003889. The next pair gives the remaining $3.5\times10^{-5}$. This shows why the first pair alone is not enough for $n=4$.
+*Example 2.* For $n=4$ the angle $4\theta_1=4.7132$ is near $3\pi/2=4.7124$, so $\cos4\theta_1\approx0$ and one pair of roots gives almost exactly 2, with 2.0000003889. The rest, $L_4-2.0000003889\approx3.85\times10^{-5}$, comes from the other pairs: the second pair gives $2.4\times10^{-5}$, and the pairs 2 to 4 together give $3.5\times10^{-5}$. This shows why the first pair alone is not enough for $n=4$.
 
 Table 3 lists the first four pairs of roots, found by Newton's method on $e^{z-1}-z$ from starting points near $3+i\,y$ for $y=7.5,13.9,20.2,26.5$. The imaginary parts differ by 6.42, 6.34 and 6.32, which is close to $2\pi$.
 
@@ -274,9 +274,9 @@ procedure RunLengths(a, n):
 
 *A worked run.* Let $a=5\,2\,2\,8\,3\,9\,9\,1$, $n=8$. Start with $len=1$. $i=2$: $5>2$, close the run: lengths $=[1]$, $len=1$. $i=3$: $2>2$ is false, $len=2$. $i=4$: $2>8$ is false, $len=3$. $i=5$: $8>3$, lengths $=[1,3]$, $len=1$. $i=6$: $3>9$ false, $len=2$. $i=7$: $9>9$ false, $len=3$. $i=8$: $9>1$, lengths $=[1,3,3]$, $len=1$. After the loop the last run is appended: lengths $=[1,3,3,1]$. The runs are $5\,|\,2\,2\,8\,|\,3\,9\,9\,|\,1$ and the sum of the lengths is $8=n$.
 
-*Correctness.* Invariant: at the start of the pass for $i$, the list holds the lengths of the closed runs of $a[1..i-1]$ except the last, and $len$ is the length of the last run of $a[1..i-1]$. The pass for $i$ either extends that run (no descent at $i-1$) or closes it and opens a new one (a descent). After the loop the last run of $a[1..n]$ is still open, and the final append closes it.
+*Correctness.* Invariant: at the start of the pass for $i$, the list holds the lengths of all runs of $a[1..i-1]$ except the last, and $len$ is the length of the last run of $a[1..i-1]$. The pass for $i$ either extends that run (no descent at $i-1$) or closes it and opens a new one (a descent). After the loop the last run of $a[1..n]$ is still open, and the final append closes it.
 
-*Cost.* $n-1$ comparisons, at most $n$ appends and a time $O(n)$. The number of lengths is one more than the number of descents, which has the mean $(n+1)/2$ for a random permutation (Theorem C5.5.1.3.5).
+*Cost.* $n-1$ comparisons, at most $n$ appends and a time $O(n)$. The number of lengths is one more than the number of descents, so it has the mean $(n+1)/2$ for a random permutation (Theorem C5.5.1.3.5).
 
 **Algorithm C5.5.1.3.13 (a row of the Eulerian table by the recurrence, added by C5).** Input: an integer $N\ge1$. Output: the row $\left\langle{N\atop0}\right\rangle,\ldots,\left\langle{N\atop N-1}\right\rangle$.
 
@@ -303,7 +303,7 @@ procedure EulerianRow(N):
 
 *Correctness.* Invariant: after the pass for $n$, the array $row$ is row $n$ of Table 1. The pass applies Theorem C5.5.1.3.2(a) to every $k$ with the conventions $\left\langle{n-1\atop n-1}\right\rangle=0$ and $\left\langle{n-1\atop-1}\right\rangle=0$.
 
-*Cost.* The pass for $n$ takes $n$ steps of two multiplications and one addition. The total is $N(N+1)/2$ steps and $N(N+1)$ multiplications. The entries grow like $n!$, so the numbers have about $n\log_{10}(n/e)$ digits and a fixed word size is too small beyond $n=20$.
+*Cost.* The pass for $n$ takes $n$ steps of two multiplications and one addition. The total is $N(N+1)/2-1$ steps and $N(N+1)-2$ multiplications. The entries grow like $n!$, so the numbers have about $n\log_{10}(n/e)$ digits and a fixed word size is too small beyond $n=20$.
 
 #### Table 4: runs of three multisets
 
@@ -359,4 +359,4 @@ The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this chap
 
 ### Notes and history
 
-The numbers are named after Euler, who studied them in 1755 for the sums of powers, after a first paper in 1736. The identity of Theorem C5.5.1.3.3 was given by the Chinese mathematician Li Shan-Lan in 1867. Special cases for $n\le5$ are known from the Japanese mathematician Matsunaga, who died in 1744. The exact formula for the mean length of the $k$-th run is due to Gassner (1967), and the asymptotic series by the roots of $e^{z-1}=z$ was studied by Hooker (1969). The symmetry for a multiset with equal multiplicities is due to MacMahon (1915), and the problem of the mean number of piles in the card game of Newcomb leads to the mean of Theorem C5.5.1.3.10. Carlitz (1959) wrote a survey of the numbers, and Foata and Schützenberger (1970) treat them in detail.
+The numbers are named after Euler, who treated them in his book on the differential calculus (1755), after a first paper in 1736. The identity of Theorem C5.5.1.3.3 was given by the Chinese mathematician Li Shan-Lan in 1867. Special cases for $n\le5$ are known from the Japanese mathematician Matsunaga, who died in 1744. The exact formula for the mean length of the $k$-th run is due to Gassner (1967), and the asymptotic series by the roots of $e^{z-1}=z$ was studied by Hooker (1969). The symmetry for a multiset with equal multiplicities is due to MacMahon (1915), and the problem of the mean number of piles in the card game of Newcomb leads to the mean of Theorem C5.5.1.3.10. Carlitz (1959) wrote a survey of the numbers, and Foata and Schützenberger (1970) treat them in detail.
