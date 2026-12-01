@@ -1,7 +1,7 @@
 ---
 title: Linked lists and topological sorting
 follows: "2.2.3"
-nodes: [2.2.3-(1), 2.2.3-(4), 2.2.3-(5), 2.2.3-(6), 2.2.3-(7), 2.2.3-(8), 2.2.3-def-cycle, 2.2.3-prog-pushpop, 2.2.3-(14), 2.2.3-(17), 2.2.3-(18), 2.2.3-def-partial-order, 2.2.3-thm-embedding, Algorithm 2.2.3T, Program 2.2.3T, 2.2.3-anal-T]
+nodes: [2.2.3-(1), 2.2.3-(4), 2.2.3-(6), 2.2.3-(7), 2.2.3-(8), 2.2.3-def-cycle, 2.2.3-prog-pushpop, 2.2.3-(14), 2.2.3-(17), 2.2.3-(18), 2.2.3-def-partial-order, 2.2.3-lem-minimal, 2.2.3-thm-embedding, Algorithm 2.2.3T, Program 2.2.3T, 2.2.3-anal-T]
 sources: [Knu97]
 reads_with: []
 requires: [C2.2.2, C1.3.1]
@@ -97,28 +97,35 @@ Node: 2.2.3-def-cycle · Lean: not yet stated
 
 Node: 2.2.3-prog-pushpop · Lean: not yet stated
 
+The register rI2 carries the links that move, so rA is used only for the item. The two fragments are separate pieces of code; each is placed where the program needs it.
+
 ```text
-PUSH  LD1  AVAIL(4:5)   P <- AVAIL
-      J1Z  OVERFLOW     if P = 0
-      LDA  Y
-      STA  0,1(INFO)    INFO(P) <- Y
-      LDA  0,1(LINK)
-      STA  AVAIL        AVAIL <- LINK(P)
-      LDA  T
-      STA  0,1(LINK)    LINK(P) <- T
-      ST1  T(4:5)       T <- P
-POP   LD1  T(4:5)       P <- T
-      J1Z  UNDERFLOW    if P = 0
-      LDA  0,1(INFO)
-      STA  Y            Y <- INFO(P)
-      LDA  0,1(LINK)
-      STA  T            T <- LINK(P)
-      LDA  AVAIL
-      STA  0,1(LINK)    LINK(P) <- AVAIL
-      ST1  AVAIL(4:5)   AVAIL <- P
+* push the item Y
+PUSH  LD1  AVAIL         P <- AVAIL
+      J1Z  OVERFLOW      no free node
+      LD2  0,1(LINK)     rI2 <- LINK(P)
+      ST2  AVAIL         AVAIL <- LINK(P)
+      LD2  T             rI2 <- T
+      ST2  0,1(LINK)     LINK(P) <- T
+      LDA  Y             rA <- the item
+      STA  0,1(INFO)     INFO(P) <- Y
+      ST1  T             T <- P
 ```
 
-*Cost.* Push takes $2 + 1 + 2 + 2 + 2 + 2 + 2 + 2 + 2 = 17u$, and pop takes $17u$ also. The sequential push and pop of Section 2.2.2 take $6u$ and $4u$ with the pointer in a register, so the linked stack is slower by a factor between $3$ and $4$. The linked stack pays for the freedom of having no area.
+```text
+* pop the top item into Y
+POP   LD1  T             P <- T
+      J1Z  UNDERFLOW     the stack is empty
+      LD2  0,1(LINK)     rI2 <- LINK(P)
+      ST2  T             T <- LINK(P)
+      LDA  0,1(INFO)     rA <- INFO(P)
+      STA  Y             Y <- INFO(P)
+      LD2  AVAIL         rI2 <- AVAIL
+      ST2  0,1(LINK)     LINK(P) <- AVAIL
+      ST1  AVAIL         AVAIL <- P
+```
+
+*Cost.* Each fragment has eight loads and stores of $2u$ and one jump of $1u$, so push takes $17u$ and pop takes $17u$. The sequential push and pop of Section 2.2.2 take $6u$ and $4u$ with the pointer in a register. So the linked push is about $2.8$ times slower and the linked pop about $4.3$ times slower. The linked stack pays for the freedom of having no area.
 
 *Run.* The pool is the chain $200 \to 202 \to 204 \to \Lambda$, AVAIL $= 200$, $T = \Lambda$. The operations are push $41$, push $52$, pop, pop, pop. The columns for the nodes show $(\mathrm{LINK}, \mathrm{INFO})$, with a dash when INFO was never set. The values are from a run of the code above on a MIX model.
 
@@ -171,6 +178,8 @@ Node: 2.2.3-def-partial-order · Lean: not yet stated
 
 **Lemma C2.2.2.3.11 (an element with no predecessor).** Let $S$ be a nonempty finite set with a transitive relation $\prec$ such that $x \prec x$ holds for no $x$. Then some $x \in S$ has no $y$ with $y \prec x$.
 
+Node: 2.2.3-lem-minimal · Lean: not yet stated
+
 *Proof.* Suppose that every element has a predecessor. Pick $x_0$, then choose $x_1 \prec x_0$, then $x_2 \prec x_1$, and so on. The set is finite, so two of the chosen elements are equal: $x_j = x_i$ with $j > i$. By transitivity $x_j \prec x_i$, since $x_j \prec x_{j-1} \prec \cdots \prec x_i$. Hence $x_i \prec x_i$, which the hypothesis excludes. $\square$
 
 **Theorem C2.2.2.3.12 (embedding in a linear order, TAOCP Section 2.2.3).** Let $S$ be a finite set with a relation $\prec$ that is transitive and has $x \prec x$ for no $x$. Then the elements of $S$ can be written in a row $a_1, a_2, \ldots, a_n$ such that $a_i \prec a_j$ implies $i < j$.
@@ -208,7 +217,7 @@ T1: for k := 1 to n: COUNT[k] := 0; TOP[k] := null.   N := n.
 T2: for each pair (j, k):
       COUNT[k] := COUNT[k] + 1
       take a node P; SUC(P) := k; NEXT(P) := TOP[j]; TOP[j] := P
-T3: R := 0.
+T3: R := 0; QLINK[0] := 0.
     for k := n down to 1:
       if COUNT[k] = 0: QLINK[R] := k; R := k
     F := QLINK[0]
@@ -225,7 +234,7 @@ T7: if N = 0 the row is complete.
 
 *Invariant.* At the start of step T4, call the objects that have been written $D$. Then: (i) $N = n - |D|$; (ii) for each object $k$ not in $D$, COUNT$[k]$ is the number of pairs $(j, k)$ with $j \notin D$; (iii) the queue, from F on to R, holds each object that is not in $D$ and has count $0$, and no other object, and none twice.
 
-*Why it holds.* After T3 the set $D$ is empty, (ii) is the definition of the counts, and the queue holds every object with count $0$. In T5, the written object $F$ joins $D$, and each pair $(F, k)$ lowers COUNT$[k]$ by $1$, which keeps (ii). An object enters the queue the moment its count becomes $0$, which happens once, since the count only goes down, and objects of count $0$ at the start entered in T3. The front object $F$ stays as the rear R while its successors enter, so the link QLINK$[R]$ is valid. The count of a queued object stays $0$, since every pair $(j, k)$ with $j$ written has been counted down, and $j$ is the only way down.
+*Why it holds.* After T3 the set $D$ is empty, (ii) is the definition of the counts, and the queue holds every object with count $0$. In T5, the written object $F$ joins $D$, and each pair $(F, k)$ lowers COUNT$[k]$ by $1$, which keeps (ii). An object enters the queue the moment its count becomes $0$, which happens once, since the count only goes down, and objects of count $0$ at the start entered in T3. The object $F$ leaves the queue only in T6, after T5. So if $F$ is also the rear R when T5 starts, the first successor that enters is linked by QLINK$[F] := k$, and T6 reads that link. If no object waits after $F$, then QLINK$[F]$ is the count field of $F$, which is $0$, and T6 sets $F$ to $0$. The count of a queued object stays $0$, since every pair $(j, k)$ with $j$ written has been counted down, and $j$ is the only way down.
 
 *Correctness.* If the algorithm ends with $N = 0$, each object was written once, after all its predecessors, since an object enters the queue only when its count is $0$, that is, when all its predecessors are in $D$. If it ends with $N > 0$, each of the $N$ remaining objects has COUNT $> 0$, hence a predecessor among the remaining objects. Following predecessors from one of them gives an endless chain in a finite set, so a pair of equal elements: a loop $x_1 \prec x_2 \prec \cdots \prec x_1$. This is the argument of the Lemma, used the other way round. So the row is complete if and only if the pairs have no loop.
 
@@ -259,6 +268,11 @@ The queue is empty with $N = 2$. The two objects with count $1$ are $2$ and $3$,
 Node: Program 2.2.3T · Lean: not yet stated
 
 ```text
+COUNT EQU  1:2
+QLINK EQU  1:2
+TOP   EQU  4:5
+SUC   EQU  1:2
+NEXT  EQU  4:5
       LD6  NN(4:5)       N <- n
       ENT4 0,6
 1H    STZ  X,4           COUNT[k] <- 0, TOP[k] <- null
@@ -290,7 +304,7 @@ Node: Program 2.2.3T · Lean: not yet stated
       LD1  X(QLINK)      F <- QLINK[0]
       ENT5 OUT
 7H    ST1  0,5(4:5)      write F
-      J1Z  10F           F = 0 ends the output
+      J1Z  DONE          F = 0 ends the output
       INC5 1
       DEC6 1             N <- N - 1
       LD2  X,1(TOP)      P <- TOP[F]
@@ -299,23 +313,23 @@ Node: Program 2.2.3T · Lean: not yet stated
       LDA  X,4(COUNT)
       DECA 1
       STA  X,4(COUNT)    COUNT[k] <- COUNT[k] - 1
-      JANZ 8N
+      JANZ SKIP
       ST4  X,3(QLINK)    QLINK[R] <- k
       ENT3 0,4           R <- k
-8N    LD2  0,2(NEXT)     P <- NEXT(P)
+SKIP  LD2  0,2(NEXT)     P <- NEXT(P)
       J2NZ 8B
 9H    LD1  X,1(QLINK)    F <- QLINK[F]
       JMP  7B
-10H   HLT
+DONE  HLT
 ```
 
-*Notes on the program.* The loop at 1H clears the cells $X + n$ down to $X + 0$, which includes the front cell $X + 0$. In the scan at 5H the object $k$ gets its QLINK only when its count is $0$, so the field $(1{:}2)$ of $X + k$ is $0$ and the last link of the queue is $\Lambda$ with no extra step. The program has no check for the overflow of PAIR or the node area, and it needs the nodes to fit above $X + n$.
+*Notes on the program.* The fields COUNT and QLINK share the bytes $(1{:}2)$ of a word, and the fields TOP and NEXT share the bytes $(4{:}5)$, as the `EQU` lines show. The loop at 1H clears the cells $X + n$ down to $X + 0$, which includes the front cell $X + 0$. In the scan at 5H the object $k$ gets its QLINK only when its count is $0$, so the field $(1{:}2)$ of $X + k$ is $0$ and the last link of the queue is $\Lambda$ with no extra step. The program has no check for the overflow of PAIR or the node area, and it needs the nodes to fit above $X + n$.
 
 *Time.* Let $a$ be the number of objects with no predecessor. Counting each instruction with the times $2u$ for LD, ST and STZ and $1u$ for the other instructions gives these totals for a run that ends with $N = 0$. The setup before 2H takes $4n + 9$. The input loop takes $21m + 3$. The scan of T3 takes $5n + 3a + 2$. The output phase takes $14n + 11m + 6 - 3a$. The sum is $32m + 23n + 20$, without the HLT, and $a$ cancels. The four phase formulas and the sum were checked on $300$ random inputs against a MIX model.
 
 *Run.* For the example with $n = 7$, $m = 8$ and $a = 2$ the phases take $37$, $171$, $43$ and $186$ units, in total $437 = 32 \cdot 8 + 23 \cdot 7 + 20$. The model gives the row $2\,1\,3\,4\,5\,6\,7\,0$ in OUT.
 
-**Analysis C2.2.2.3.14 (the time of Program T, TAOCP Section 2.2.3).** The time of Program T is $32m + 23n + 20$ units for an input without loops. The time is linear in $m$ and $n$.
+**Analysis C2.2.2.3.14 (the time of Program T, TAOCP Section 2.2.3).** The time of the program above is $32m + 23n + 20$ units for an input without loops. The time is linear in $m$ and $n$. The program of the book reads its pairs from tape and prints its output, so its time formula has other constants.
 
 Node: 2.2.3-anal-T · Lean: not yet stated
 
@@ -325,40 +339,42 @@ Node: 2.2.3-anal-T · Lean: not yet stated
 
 ### The exercises
 
-The table has the 28 exercises of Section 2.2.3. The folder of X1 has no file for this section yet, and the Solution column says so. X1 does have files for Sections 2.2.1, 2.2.4 and 2.2.5.
+The table has the 30 exercises of Section 2.2.3. The kind is the `exkind` of the solution file in X1.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 2.2.3-1 | 10 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-2 | 22 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-3 | 22 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-4 | 22 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-5 | 24 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-6 | 21 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-7 | 23 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-8 | 24 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-9 | 20 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-10 | 21 | M | not set | not yet stated | not in X1 yet |
-| 2.2.3-11 | 24 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-12 | 20 | M | not set | not yet stated | not in X1 yet |
-| 2.2.3-13 | 48 | M | not set | not yet stated | not in X1 yet |
-| 2.2.3-14 | 21 | M | not set | not yet stated | not in X1 yet |
-| 2.2.3-15 | 25 | M | not set | not yet stated | not in X1 yet |
-| 2.2.3-16 | 22 | M | not set | not yet stated | not in X1 yet |
-| 2.2.3-17 | 21 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-18 | 20 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-19 | 18 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-20 | 24 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-21 | 21 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-22 | 23 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-23 | 27 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-24 | 24 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-25 | 47 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-26 | 29 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-27 | 25 | | not set | not yet stated | not in X1 yet |
-| 2.2.3-28 | 40 | | not set | not yet stated | not in X1 yet |
+| 2.2.3-1 | 10 | ▶ | informal | not yet stated | X1, Exercise 2.2.3-1 |
+| 2.2.3-2 | 22 | | K6 | not yet stated | X1, Exercise 2.2.3-2 |
+| 2.2.3-3 | 22 | | K6 | not yet stated | X1, Exercise 2.2.3-3 |
+| 2.2.3-4 | 22 | | K6 | not yet stated | X1, Exercise 2.2.3-4 |
+| 2.2.3-5 | 24 | ▶ | K5 | not yet stated | X1, Exercise 2.2.3-5 |
+| 2.2.3-6 | 21 | | K5 | not yet stated | X1, Exercise 2.2.3-6 |
+| 2.2.3-7 | 23 | ▶ | K5 | not yet stated | X1, Exercise 2.2.3-7 |
+| 2.2.3-8 | 24 | | K6 | not yet stated | X1, Exercise 2.2.3-8 |
+| 2.2.3-9 | 20 | | K2 | not yet stated | X1, Exercise 2.2.3-9 |
+| 2.2.3-10 | 21 | M | K1 | not yet stated | X1, Exercise 2.2.3-10 |
+| 2.2.3-11 | 24 | ▶ | K3 | not yet stated | X1, Exercise 2.2.3-11 |
+| 2.2.3-12 | 20 | M | K3 | not yet stated | X1, Exercise 2.2.3-12 |
+| 2.2.3-13 | 48 | M | K9 | not yet stated | X1, Exercise 2.2.3-13 |
+| 2.2.3-14 | 21 | M | K1 | not yet stated | X1, Exercise 2.2.3-14 |
+| 2.2.3-15 | 25 | M | K1 | not yet stated | X1, Exercise 2.2.3-15 |
+| 2.2.3-16 | 22 | M | K1 | not yet stated | X1, Exercise 2.2.3-16 |
+| 2.2.3-17 | 21 | ▶ | K8 | not yet stated | X1, Exercise 2.2.3-17 |
+| 2.2.3-18 | 20 | | K1 | not yet stated | X1, Exercise 2.2.3-18 |
+| 2.2.3-19 | 18 | | K7 | not yet stated | X1, Exercise 2.2.3-19 |
+| 2.2.3-20 | 24 | ▶ | K5 | not yet stated | X1, Exercise 2.2.3-20 |
+| 2.2.3-21 | 21 | | K2 | not yet stated | X1, Exercise 2.2.3-21 |
+| 2.2.3-22 | 23 | | K6 | not yet stated | X1, Exercise 2.2.3-22 |
+| 2.2.3-23 | 27 | ▶ | K5 | not yet stated | X1, Exercise 2.2.3-23 |
+| 2.2.3-24 | 24 | | K6 | not yet stated | X1, Exercise 2.2.3-24 |
+| 2.2.3-25 | 47 | | K9 | not yet stated | X1, Exercise 2.2.3-25 |
+| 2.2.3-26 | 29 | | K5 | not yet stated | X1, Exercise 2.2.3-26 |
+| 2.2.3-27 | 25 | | K6 | not yet stated | X1, Exercise 2.2.3-27 |
+| 2.2.3-28 | 40 | | K5 | not yet stated | X1, Exercise 2.2.3-28 |
+| 2.2.3-29 | 21 | ▶ | K5 | not yet stated | X1, Exercise 2.2.3-29 |
+| 2.2.3-30 | 17 | | K5 | not yet stated | X1, Exercise 2.2.3-30 |
 
-Exercises 1 to 8 are on push, pop, subroutines, and the queue and deque variants of the linked method, with one on the inversion of a list. Do them first, with the tables of this chapter as a model. Exercises 9 to 16 are on partial orders and the embedding theorem. Exercises 17 to 25 are on Algorithm T and Program T, and the run above is the check for any change to the program. Exercises 26 and 27 are on the allocation of subroutine storage, and exercise 28 is on games.
+Exercises 1 to 8, 29 and 30 are on linked stacks, queues and lists: subroutines for push and pop in MIX (2 to 4), an output-restricted deque (5), the inversion of a list (7 and 8), the return of a whole list to AVAIL (29), and a queue whose empty case has no rear pointer (30). Do them first, with the tables of this chapter as a model. Exercises 9, 10 and 12 to 16 are on partial orders: the laws, the arrangements of the subsets of a set, linear orders, the irredundant relations and the incidence matrix. Exercise 11 asks for all the arrangements of a small example, and exercises 17 to 24 run, analyze and extend Algorithm T and Program T; the run above is the check for any change to the program. Exercise 25 asks for a sort of a partial order too large for memory. Exercises 26 and 27 are on the allocation of subroutines from a library, and exercise 28 is on two-person games.
 
 ### Lean
 
@@ -366,4 +382,4 @@ The repository tamnd/taocp-lean has no declaration for Chapter 2, so nothing her
 
 ### Notes and history
 
-The book credits A. B. Kahn, in 1962, for a technique like Algorithm T (Communications of the ACM 5, pages 558 to 562), and E. Szpilrajn, in 1930, for the proof that each partial order is contained in a linear order. The book also says that a better method for the sorting of partial orders is in Section 7.4.1. The three-link cycle of push and pop is a small fact that makes the proofs of correctness short: no link value is made or lost.
+The book credits A. B. Kahn, in 1962, for a technique like Algorithm T (Communications of the ACM 5, pages 558 to 562), and E. Szpilrajn, in 1930, for the proof that each partial order is contained in a linear order. The three-link cycle of push and pop is a small fact that makes the proofs of correctness short: no link value is made or lost.
