@@ -89,6 +89,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: audit of Section 1.2.9: recommended marks from the book, fixed indices, Checks with exact figures, the full evaluation of Exercise 1.2.9-24, and an intro sorted by rating.
 - X1: audit of Section 1.2.11.2 (missing parts of Exercises 8 and 9, recommended marks, wording).
 
+- X1: audit of Section 2.3.1: a full asymptotic solution of Exercise 11, a corrected MIX program in Exercise 22, the time proof of Exercise 19, exact Checks from simulations, and fixed Remarks.
 ## v0.0.7 - 2026-12-01
 
 ### Added
