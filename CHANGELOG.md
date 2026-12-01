@@ -7,7 +7,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Added
 - P5 chapter 2, asymptotic series and expansions, with 24 solutions.
 - X2: solutions of the exercises 1 to 13 of Section 3.3.1.
-- Chapter C2 Section 2.3.4.6, History
+- X2: solutions of the exercises 14 to 25 of Section 3.3.1.- Chapter C2 Section 2.3.4.6, History
 - Chapter C2 Section 2.3.4.5, Path length
 - Chapter C2 Section 2.3.4.4, Enumeration of trees
 - C2: Section 2.6, History and bibliography: a survey of the origin of lists, links, stacks, trees, List systems, garbage collection and storage allocation, and of the linking automaton that closes the chapter.
