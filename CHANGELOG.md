@@ -52,6 +52,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Fixed
 
+- X2: the check of 3.2.1.3-2 says that its byte size 4 is a scaled-down model, not a legal MIX byte.
 - X2: the check of 3.2.1.1-5 says that its byte size 4 is a scaled-down model, not a legal MIX byte.
 - C3: the worked MIX examples of Sections 3.2.1.1 and 3.2.1.3 used a decimal MIX with byte size 10, which is invalid; they now use byte size 100 (ten digit words) with every number recomputed, and the check of X2 exercise 3.2.1.3-2 follows.
 - X2: audit of the solutions of Section 3.2.1.3: the second multiplier of 3 is $2^{23}+2^{13}+2^2+1$ with potency 18 (not 5), the points of 8 lie on 16 planes of the form $9x-6y+z=j+\frac12$ (not 15 planes with the coefficients reversed), a wrong side claim on the inverse series in 7 and on non-coprime $k$ in 5, the run setup in the Check of 8, the summary of 8 in the introduction, and "we".
