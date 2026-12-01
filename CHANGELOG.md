@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- P4: the outline, the file volume.yaml and the records of the two further spine books.
 - P3: the outline and the folder of the volume, Generating functions and enumeration.
 - X1: solutions of the exercises 21 to 44 of Section 2.5.
 - X1: solutions of the exercises 1 to 7 of Section 1.4.3.2.
