@@ -117,34 +117,34 @@ The table lists the 49 exercises of Section 6.2.2, with the exercises on optimum
 |---|---|---|---|
 | 6.2.2-1 | 15 |  | X3, Exercise 6.2.2-1 |
 | 6.2.2-2 | 20 |  | X3, Exercise 6.2.2-2 |
-| 6.2.2-3 | 20 |  | X3, Exercise 6.2.2-3 |
-| 6.2.2-4 | 21 | M | X3, Exercise 6.2.2-4 |
-| 6.2.2-5 | 45 | ▶ M | X3, Exercise 6.2.2-5 |
-| 6.2.2-6 | 46 | M | X3, Exercise 6.2.2-6 |
+| 6.2.2-3 | 20 | ▶ | X3, Exercise 6.2.2-3 |
+| 6.2.2-4 | 24 | M | X3, Exercise 6.2.2-4 |
+| 6.2.2-5 | 25 | ▶ M | X3, Exercise 6.2.2-5 |
+| 6.2.2-6 | 26 | M | X3, Exercise 6.2.2-6 |
 | 6.2.2-7 | 25 | M | X3, Exercise 6.2.2-7 |
 | 6.2.2-8 | 38 | M | X3, Exercise 6.2.2-8 |
 | 6.2.2-9 | 41 |  | X3, Exercise 6.2.2-9 |
 | 6.2.2-10 | 22 | ▶ | X3, Exercise 6.2.2-10 |
 | 6.2.2-11 | 20 |  | X3, Exercise 6.2.2-11 |
 | 6.2.2-12 | 22 | M | X3, Exercise 6.2.2-12 |
-| 6.2.2-13 | 25 | ▶ M | X3, Exercise 6.2.2-13 |
+| 6.2.2-13 | 23 | ▶ M | X3, Exercise 6.2.2-13 |
 | 6.2.2-14 | 22 | ▶ | X3, Exercise 6.2.2-14 |
 | 6.2.2-15 | 23 |  | X3, Exercise 6.2.2-15 |
 | 6.2.2-16 | 25 | ▶ | X3, Exercise 6.2.2-16 |
 | 6.2.2-17 | 25 |  | X3, Exercise 6.2.2-17 |
 | 6.2.2-18 | 21 | M | X3, Exercise 6.2.2-18 |
-| 6.2.2-19 | 29 | M | X3, Exercise 6.2.2-19 |
+| 6.2.2-19 | 23 | M | X3, Exercise 6.2.2-19 |
 | 6.2.2-20 | 20 | M | X3, Exercise 6.2.2-20 |
 | 6.2.2-21 | 20 | M | X3, Exercise 6.2.2-21 |
 | 6.2.2-22 | 20 | M | X3, Exercise 6.2.2-22 |
-| 6.2.2-23 | 25 | ▶ M | X3, Exercise 6.2.2-23 |
+| 6.2.2-23 | 23 | ▶ M | X3, Exercise 6.2.2-23 |
 | 6.2.2-24 | 25 | M | X3, Exercise 6.2.2-24 |
 | 6.2.2-25 | 20 | M | X3, Exercise 6.2.2-25 |
 | 6.2.2-26 | 22 | M | X3, Exercise 6.2.2-26 |
-| 6.2.2-27 | 37 | M | X3, Exercise 6.2.2-27 |
+| 6.2.2-27 | 33 | M | X3, Exercise 6.2.2-27 |
 | 6.2.2-28 | 24 |  | X3, Exercise 6.2.2-28 |
 | 6.2.2-29 | 40 |  | X3, Exercise 6.2.2-29 |
-| 6.2.2-30 | 31 | M | X3, Exercise 6.2.2-30 |
+| 6.2.2-30 | 34 | M | X3, Exercise 6.2.2-30 |
 | 6.2.2-31 | 35 | M | X3, Exercise 6.2.2-31 |
 | 6.2.2-32 | 25 | ▶ M | X3, Exercise 6.2.2-32 |
 | 6.2.2-33 | 41 | M | X3, Exercise 6.2.2-33 |
@@ -156,12 +156,12 @@ The table lists the 49 exercises of Section 6.2.2, with the exercises on optimum
 | 6.2.2-39 | 25 | ▶ M | X3, Exercise 6.2.2-39 |
 | 6.2.2-40 | 26 | M | X3, Exercise 6.2.2-40 |
 | 6.2.2-41 | 21 |  | X3, Exercise 6.2.2-41 |
-| 6.2.2-42 | 22 |  | X3, Exercise 6.2.2-42 |
+| 6.2.2-42 | 23 |  | X3, Exercise 6.2.2-42 |
 | 6.2.2-43 | 20 |  | X3, Exercise 6.2.2-43 |
-| 6.2.2-44 | 25 |  | X3, Exercise 6.2.2-44 |
+| 6.2.2-44 | 25 | ▶ | X3, Exercise 6.2.2-44 |
 | 6.2.2-45 | 30 | ▶ | X3, Exercise 6.2.2-45 |
 | 6.2.2-46 | 30 | M | X3, Exercise 6.2.2-46 |
-| 6.2.2-47 | 20 | M | X3, Exercise 6.2.2-47 |
+| 6.2.2-47 | 40 | M | X3, Exercise 6.2.2-47 |
 | 6.2.2-48 | 47 | M | X3, Exercise 6.2.2-48 |
 | 6.2.2-49 | 42 | HM | X3, Exercise 6.2.2-49 |
 
