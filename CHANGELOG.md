@@ -50,6 +50,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P7 Chapter 2 A model machine and its instruction cycle: the state and the step, the small machine S8, time and space, with 32 exercises and their solutions.
 
 ### Changed
+- X1: audit of Section 2.3.4.1 (a full proof for Exercise 9, exact figures in the Checks, remarks, exkind of Exercise 7, intro order).
 
 - X1: audit of Section 1.2.6, Exercises 48 to 68 and the intro (q-analogues in Exercise 58, a full proof of Exercise 66, the route of Exercise 62, Lean status, recommended marks, remarks and checks).
 - X1: audit of Section 1.2.6, Exercises 25 to 47 (part (a) of Exercise 41, Lean status of Exercises 40 to 44, recommended marks, remarks and wording).
