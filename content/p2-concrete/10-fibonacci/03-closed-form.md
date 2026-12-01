@@ -89,11 +89,11 @@ Uniqueness follows from the bound. A representation of $n$ with the largest inde
 
 *Run for $n = 100$.* The Fibonacci numbers up to $100$ are $1, 2, 3, 5, 8, 13, 21, 34, 55, 89$. The largest one at most $100$ is $89 = F_{11}$, and $100 - 89 = 11$. The largest one at most $11$ is $8 = F_6$, and $11 - 8 = 3$. Then $3 = F_4$. So $100 = F_{11} + F_6 + F_4 = 89 + 8 + 3$. The indices $11, 6, 4$ differ by $5$ and $2$.
 
-**Example P2.10.48.** Written as strings of digits at the places $F_k, F_{k-1}, \dots, F_2$, the numbers $1, \dots, 12$ are
+**Example P2.10.47.** Written as strings of digits at the places $F_k, F_{k-1}, \dots, F_2$, the numbers $1, \dots, 12$ are
 $$\begin{array}{c|cccccccccccc} n & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\ \hline \text{digits} & 1 & 10 & 100 & 101 & 1000 & 1001 & 1010 & 10000 & 10001 & 10010 & 10100 & 10101 \end{array}$$
 No string has two adjacent $1$s. Also $50 = 34 + 13 + 3$, $17 = 13 + 3 + 1$ and $1000 = 987 + 13$.
 
-**Remark P2.10.49 (the generating function).** The series $\sum_nF_nz^n$ equals $\frac{z}{1 - z - z^2}$, and partial fractions turn this into Binet's formula. TAOCP gives this as eqs. 1.2.8(10) to 1.2.8(12), and it gives the square of the series as eqs. 1.2.8(16) and 1.2.8(17). P3 proves them, with the rules for formal power series. The sum $\sum_kF_k/2^k = 2$ of Exercise 9 is the value of the series at $z = \frac12$.
+**Remark P2.10.48 (the generating function).** The series $\sum_nF_nz^n$ equals $\frac{z}{1 - z - z^2}$, and partial fractions turn this into Binet's formula. TAOCP gives this as eqs. 1.2.8(10) to 1.2.8(12), and it gives the square of the series as eqs. 1.2.8(16) and 1.2.8(17). P3 proves them, with the rules for formal power series. The sum $\sum_kF_k/2^k = 2$ of Exercise 9 is the value of the series at $z = \frac12$.
 
 ### Proof
 
@@ -101,9 +101,9 @@ Binet's formula is the lemma on powers of $\phi$, subtracted. The estimate of th
 
 ### Examples
 
-**Example P2.10.50.** Compute $F_{20}$ by Binet's formula. $\phi^{20} = 15127.0000\ldots$ gives $\phi^{20}/\sqrt5 = 6765.0000\ldots$. The nearest integer is $6765 = F_{20}$.
+**Example P2.10.49.** Compute $F_{20}$ by Binet's formula. $\phi^{20} = 15127.0000\ldots$ gives $\phi^{20}/\sqrt5 = 6765.0000\ldots$. The nearest integer is $6765 = F_{20}$.
 
-**Example P2.10.51.** The number of binary strings of length $n$ with no two adjacent $1$s is $F_{n+2}$. For $n = 3$ they are $000$, $001$, $010$, $100$ and $101$, which is $5 = F_5$. The Zeckendorf strings of the integers $0, \dots, F_{n+2} - 1$ are exactly these.
+**Example P2.10.50.** The number of binary strings of length $n$ with no two adjacent $1$s is $F_{n+2}$. For $n = 3$ they are $000$, $001$, $010$, $100$ and $101$, which is $5 = F_5$. The Zeckendorf strings of the integers $0, \dots, F_{n+2} - 1$ are exactly these.
 
 ### Exercises
 
