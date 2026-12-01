@@ -52,6 +52,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 - X1: audit of Section 1.2.6, Exercises 48 to 68 and the intro (q-analogues in Exercise 58, a full proof of Exercise 66, the route of Exercise 62, Lean status, recommended marks, remarks and checks).
 - X1: audit of Section 1.2.6, Exercises 25 to 47 (part (a) of Exercise 41, Lean status of Exercises 40 to 44, recommended marks, remarks and wording).
+- X1: audit of Section 1.3.1: recommended marks from the book, own MIX programs in place of the book's listings in Exercises 16, 17, 20, 22, 23 and 24, the corrected answer of Exercise 1.3.1-8, the signed rule of `DIV`, exact Checks, and a corrected plan for the loader of Exercise 1.3.1-26.
 - X1: audit of Section 1.2.10: recommended marks from the book, the missing parts (b) and (c) of Exercise 1.2.10-22, exact figures in the Checks, and wording.
 - X1: audit of Section 1.2.6, Exercises 1 to 24 (remarks, the route from (24) to (25) in Exercise 20, wording).
 - X1: audit of Section 1.2.11.1 (math, recommended marks, wording).
