@@ -1,0 +1,3 @@
+# Random sampling and shuffling
+
+Section 3.4.2 of TAOCP asks for random combinations and random permutations: choose $n$ records out of $N$ with every choice equally likely, do it when $N$ is not known in advance, and put $t$ objects in a random order. This chapter gives the three algorithms of the section (selection sampling, reservoir sampling and the exchange shuffle), proves by induction that each gives the uniform law, checks the claim by listing every random path of small cases with exact fractions, and shows why a generator with few states cannot reach every permutation. The tools are the binomial coefficients of P2 and the uniform integers of Section 3.4.1.
