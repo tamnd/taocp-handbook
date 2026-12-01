@@ -7,6 +7,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Added
 
 - C5 5.3.4 networks for sorting, part 1: comparator networks, size and delay, the zero-one principle, Batcher's odd-even merge and sorting network with counts and delay, the bitonic sorter, exhaustive zero-one runs, exercises 1 to 16 (Refers to tamnd/taocp#7, S6).
+- C5 5.3.4 networks for sorting, part 2: best small sorting networks for 1 to 16 lines with exhaustive zero-one runs, deleting a line, exact sizes by search for 7 lines or fewer, least delay for 6 lines or fewer, Floyd's merging bound in the interleaved form with proof, selection networks (Alekseev's pair construction and chain with proofs), exercises 17 to 68 (Refers to tamnd/taocp#7, S6).
 - C5: sections 5.4.7 (external radix sorting) and 5.4.8 (two-tape sorting), with proofs, hand runs and computed tables.
 - X3: solutions of the exercises 1 to 4 of Section 5.4 and 1 to 8 of Section 5.4.1.
 - X3: solutions of the exercises 1 to 18 of Section 5.2.5.
