@@ -7,6 +7,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Added
 - P4: the outline, the file volume.yaml and the records of the two further spine books.
 - P3: the outline and the folder of the volume, Generating functions and enumeration.
+- C2: Section 2.3.5, Lists and garbage collection: List structures, reference counts, the five marking algorithms, the sweep and the compaction, each run by hand on one memory of twelve nodes.
 - X1: solutions of the exercises 21 to 44 of Section 2.5.
 - X1: solutions of the exercises 1 to 7 of Section 1.4.3.2.
 - C2: Section 2.3.3, Other representations of trees: five sequential forms, parent links, Algorithms F, E and A, with every table checked by program.
