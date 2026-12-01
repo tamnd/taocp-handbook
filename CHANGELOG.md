@@ -9,6 +9,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C3: Section 3.3.3 (theoretical tests: descents over a period, generalized Dedekind sums, reciprocity, the serial correlation and the bounds from partial quotients; every value recomputed exactly)
 - C3: Section 3.4.1 (numerical distributions: inverse, rejection, polar, ratio, rectangle-wedge-tail, odd-even, exponential, gamma, alias, Poisson and beta; all checked by exact computation and simulation)
 - C3: Section 3.4.2 (selection sampling, reservoir sampling and the exchange shuffle, each proved uniform by induction and checked by listing all random paths)
+- C3: Section 3.5 (equidistribution and k-distribution with proofs, the definitions R1 to R6 and Q1, Q2, a finite Wald construction, incompressible strings, and tests as predictors; quoted results marked)
 - X2: solutions of the exercises 11 to 19 of Section 3.4.2, with the section introduction.
 - X2: solutions of the exercises 15 to 22 of Section 3.2.1.2.
 - C3: Section 3.3.2 (empirical tests: frequency, serial, gap, poker, coupon collector, permutation, run, maximum, collision, birthday spacings, serial correlation, subsequences; with exact laws and verified tables)
