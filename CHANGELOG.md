@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.12 - 2026-12-02
+
 ### Added
 - C5: the chapter on Section 5.1.3 (runs): the Eulerian numbers, the identity of Li Shan-Lan, the formula of Euler, the generating function, the mean length of the k-th run with its asymptotic series, the runs of a multiset and the symmetry of MacMahon, two algorithms, exact tables and the 29 exercises listed.
 - X3: solutions of the exercises 23 to 33 of Section 5.1.4.
