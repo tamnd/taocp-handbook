@@ -362,7 +362,7 @@ The table lists the 34 exercises of Section 4.1.
 | 4.1-33 | 40 | M | K1 | not yet stated | X2, Exercise 4.1-33 |
 | 4.1-34 | 22 | ▶ | K5 | not yet stated | X2, Exercise 4.1-34 |
 
-Rows marked K3 ask for a value, K1 for a proof, K5 for an algorithm and K2 for a decision. The rating and the markers are those of the map, checked against the printed book. X2 has no solutions of Section 4.1 yet, so the last column names the place where they will be. The first rows are drills on the systems of this chapter, and the rows with a high rating are research-level.
+Rows marked K3 ask for a value, K1 for a proof, K5 for an algorithm and K2 for a decision. The rating and the markers are those of the map, checked against the printed book. The last column names the solution in X2, Section 4.1. The first rows are drills on the systems of this chapter, and the rows rated 35 to 40 are long projects.
 
 ### Lean
 
