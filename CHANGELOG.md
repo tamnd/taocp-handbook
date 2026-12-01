@@ -7,6 +7,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Added
 
 - C5: Section 5.4.4 (reading tape backwards: the label of a run and the flip of a backward merge, the parity rule for backward polyphase with a proof, backward cascade with copying, merge patterns by vectors, the lower bound with its proof, the preorder merge, exact tables) (Refers to tamnd/taocp#7, S6).
+- C5: Section 5.4.5 (the oscillating sort: a recursive form for any merge tree with a proof that its cost is the sum of leaf depths and meets the lower bound, comparison with patterns that write all runs first, the criss-cross algorithm with a hand run and a cost table) (Refers to tamnd/taocp#7, S6).
 - X3: solutions of the exercises 1 to 12 of Section 5.3.2.
 - X3: solutions of the exercises 9 to 20 of Section 5.4.1.
 - C5 5.3.4 networks for sorting, part 1: comparator networks, size and delay, the zero-one principle, Batcher's odd-even merge and sorting network with counts and delay, the bitonic sorter, exhaustive zero-one runs, exercises 1 to 16 (Refers to tamnd/taocp#7, S6).
