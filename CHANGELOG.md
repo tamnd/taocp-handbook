@@ -92,6 +92,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X3: solutions of the exercises 34 to 44 of Section 5.1.4.
 
 ### Fixed
+- X2: audit of the 37 solutions of Section 3.2.2 (full statements for exercises 3, 7, 8, 11, 15, 17, 30, 33, 34 and 37; checks that reused the book's examples in 1, 7, 17 and 29 replaced; step 3 of exercise 21 stated for any base; the start condition of exercise 9 made exact; a reworded statement in 25; a clearer state cycle in 3).
 - X3: audit fixes for the exercises 1 to 15 of Section 6.3.
 - X2: audit of the solutions of Section 4.2.2 (full proofs for exercises 18, 20, 21, 22 and 28, where the old text gave only sketches or partial results; the tie rule of exercise 23 and the quotient rule of 24 corrected; the bound of 26 sharpened to $2\epsilon+b^{-p}$; the thresholds of 30 and the parity argument of 32 fixed; the ▶ mark of 30 added; exhaustive or seeded checks in place of unseeded runs; exkinds of 8, 10 and 17 fixed; no first person).
 - X2: audit of Sections 3.1, 3.2.1 and 3.2.1.1 with their introductions (own MIX code for 3.2.1.1 exercise 8 and a three-product reduction for exercise 3, a derivation of the asymptotic number of cycles in 3.1 exercise 14, the named seed and procedure of the experiment in exercise 19, the preimage counts of Algorithm K in exercise 20 and the search hint of exercise 21, the minus zero results of 3.2.1.1 exercise 5, the modulus named in the remark of exercise 8, the topics and rating order of the introductions, checks that reused the book's examples replaced).
