@@ -1,7 +1,7 @@
 ---
 title: External hashing and the comparison of methods
 follows: "6.4"
-nodes: ["6.4-def-bucket", "Theorem 6.4E", "6.4-def-compare"]
+nodes: ["6.4-def-bucket", "6.4-thm-bucket-carries", "6.4-(61)", "6.4-alg-bucket", "6.4-def-compare"]
 sources: [Knu98]
 reads_with: []
 requires: [P4, P5]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## External hashing and the comparison of methods
 
@@ -27,7 +27,7 @@ When the table lives on a disk, the unit of cost is a page access, and a page ho
 
 ### Definitions, results and proofs
 
-**Definition C6.6.4.48 (external hashing with buckets).** A table has $M$ buckets $0,\ldots,M-1$ of capacity $b$ each. A record with the hash value $h$ goes into the bucket $h$ if it has fewer than $b$ records, and otherwise into the first bucket after $h$ (cyclically) that has fewer than $b$ records. A search for a key starts at the bucket $h$ and reads the buckets in this order until it finds the key (successful) or reads a bucket that is not full (unsuccessful). The cost is the number of buckets read. The load factor is $\alpha=N/(bM)$.
+**Definition C6.6.4.53 (external hashing with buckets).** A table has $M$ buckets $0,\ldots,M-1$ of capacity $b$ each. A record with the hash value $h$ goes into the bucket $h$ if it has fewer than $b$ records, and otherwise into the first bucket after $h$ (cyclically) that has fewer than $b$ records. A search for a key starts at the bucket $h$ and reads the buckets in this order until it finds the key (successful) or reads a bucket that is not full (unsuccessful). The cost is the number of buckets read. The load factor is $\alpha=N/(bM)$.
 
 Node: 6.4-def-bucket · Lean: not yet stated
 
@@ -37,21 +37,21 @@ Node: 6.4-def-bucket · Lean: not yet stated
 
 *Example.* With $b=1$ the definition is the table of linear probing of a previous file, and a bucket read is a probe.
 
-**Theorem C6.6.4.49 (carries).** Let $n_j$ be the number of records with the home bucket $j$, for the $M$ buckets in a cycle, and let $c_j$ be the number of records that go from the bucket $j$ to the bucket $j+1$ (that is, whose path contains both). If some bucket is not full, then $c_j=\max(0,\ c_{j-1}+n_j-b)$ for every $j$. The set of the numbers $c_j$ does not depend on the order of insertion, and the total of the costs of the successful searches is $N+\sum_jc_j$. The bucket $j$ is full iff $c_{j-1}+n_j\ge b$.
+**Theorem C6.6.4.54 (carries).** Let $n_j$ be the number of records with the home bucket $j$, for the $M$ buckets in a cycle, and let $c_j$ be the number of records that go from the bucket $j$ to the bucket $j+1$ (that is, whose path contains both). If some bucket is not full, then $c_j=\max(0,\ c_{j-1}+n_j-b)$ for every $j$. The numbers $c_j$ do not depend on the order of insertion, and the total of the costs of the successful searches is $N+\sum_jc_j$. The bucket $j$ is full iff $c_{j-1}+n_j\ge b$.
 
-Node: Theorem 6.4E · Lean: not yet stated
+Node: 6.4-thm-bucket-carries · Lean: not yet stated
 
-*Explanation.* The bucket $j$ receives the $c_{j-1}$ records that arrive from the left and the $n_j$ records with the home $j$. If there are more than $b$, the others leave. This is the equation of a queue with one server and the service $b$ per step.
+*Explanation.* The bucket $j$ receives the $c_{j-1}$ records that arrive from the left and the $n_j$ records with the home $j$. If there are more than $b$, the others leave. This is the equation of a queue with one server and the service $b$ per step. With $b=1$ these are the carries of TAOCP eqs. 6.4(44) and 6.4(45).
 
 *Example.* In the example above the numbers $n_j$ are $3,2,0,0$, and the carries are $c_0=\max(0,0+3-2)=1$, $c_1=\max(0,1+2-2)=1$, $c_2=\max(0,1+0-2)=0$, $c_3=0$. The costs add up to $5+2=7$, as the costs $1,1,2,1,2$ do.
 
 *Example.* With $b=1$ and $n=(2,0,1,0)$: $c_0=1$, $c_1=\max(0,1+0-1)=0$, $c_2=\max(0,0+1-1)=0$ and $c_3=0$. The total cost is $3+1=4$, with the costs $1,2,1$.
 
-*Proof.* A record that leaves the bucket $j$ goes to the bucket $j+1$ and joins the records there. The bucket $j$ holds at the end $\min(b,\ c_{j-1}+n_j)$ records, whatever the order, because a record is put in a bucket whenever it has room, and a record only leaves for the next bucket when the bucket is full at that moment. A bucket that is full never gets room again. So the number of records that pass over the bucket $j$ is the number that come in minus the $b$ that stay, if the number that come in exceeds $b$, and this is $c_j=\max(0,c_{j-1}+n_j-b)$. This is a system of equations on the cycle. It has the carries as a solution; the solution is unique when some bucket is not full, since then there is a bucket $j_0$ with $c_{j_0}=0$ and the equations determine all the other carries going forward from $j_0$ (the value $c_{j_0}=0$ holds because a bucket that is not full lets no record pass). The cost of a record is $1$ plus the number of boundaries between its home and its bucket. Each boundary is crossed by $c_j$ records at the bucket boundary $j$. So the sum of the costs is $N+\sum c_j$. $\square$
+*Proof.* A record that leaves the bucket $j$ goes to the bucket $j+1$ and joins the records there. The bucket $j$ holds at the end $\min(b,\ c_{j-1}+n_j)$ records, whatever the order, because a record is put in a bucket whenever it has room, and a record only leaves for the next bucket when the bucket is full at that moment. A bucket that is full never gets room again. So the number of records that pass over the bucket $j$ is the number that come in minus the $b$ that stay, if the number that come in exceeds $b$, and this is $c_j=\max(0,c_{j-1}+n_j-b)$. This is a system of equations on the cycle, and the carries solve it. Every solution has a zero: if all $c_j$ were positive, each equation would read $c_j=c_{j-1}+n_j-b$, and the sum over the cycle would give $0=N-bM$, which is false because some bucket is not full, so $N<bM$. Let $(c_j)$ and $(c'_j)$ be two solutions with $c_{j_0}=0$ and $c'_{j_1}=0$. The map $x\mapsto\max(0,x+n_j-b)$ is nondecreasing, so $c'_{j_0}\ge0=c_{j_0}$ carries forward round the cycle to $c'_j\ge c_j$ for all $j$. In the same way, starting at $j_1$, $c_j\ge c'_j$ for all $j$. So the solution is unique, and the carries do not depend on the order of insertion. The cost of a record is $1$ plus the number of boundaries between its home and its bucket. Each boundary is crossed by $c_j$ records at the bucket boundary $j$. So the sum of the costs is $N+\sum c_j$. $\square$
 
-**Stationary costs.** Let $M\to\infty$ with $\alpha<1$ fixed. The numbers $n_j$ become independent Poisson numbers with the mean $\lambda=\alpha b$, and the carries $c_j$ form the Markov chain $c\mapsto\max(0,c+B-b)$ with $B$ Poisson of mean $\lambda$. This chain has a stationary law $\pi$ when $\alpha<1$, because the mean step is $\lambda-b<0$ when the chain is away from $0$. Then the mean cost of a successful search is $C=1+E_\pi[c]/\lambda$ (the mean of $N+\sum c_j$ over $N$), and the mean cost of an unsuccessful search is $C'=1+\sum_{m\ge1}\Pr[\text{the buckets }j,\ldots,j+m-1\text{ are all full}]$ for a uniform start $j$. The probability of the event is computed by the same chain, by following only the mass that has been full at each step. This is a limit statement used as the definition of the stationary costs; the finite tables are as close as the Poisson approximation. With $b=1$ the values are $C=\frac12\big(1+\frac1{1-\alpha}\big)$ and $C'=\frac12\big(1+\frac1{(1-\alpha)^2}\big)$, which are the formulas of linear probing.
+**Proposition C6.6.4.55 (stationary costs, compare TAOCP eq. 6.4(61) and Table 4).** Let $M\to\infty$ with $\alpha<1$ fixed. The numbers $n_j$ become independent Poisson numbers with the mean $\lambda=\alpha b$, and the carries $c_j$ form the Markov chain $c\mapsto\max(0,c+B-b)$ with $B$ Poisson of mean $\lambda$. This chain has a stationary law $\pi$ when $\alpha<1$, because the mean step is $\lambda-b<0$ when the chain is away from $0$. Then the mean cost of a successful search is $C=1+E_\pi[c]/\lambda$ (the mean of $N+\sum c_j$ over $N$), and the mean cost of an unsuccessful search is $C'=1+\sum_{m\ge1}\Pr[\text{the buckets }j,\ldots,j+m-1\text{ are all full}]$ for a uniform start $j$. The probability of the event is computed by the same chain, by following only the mass that has been full at each step. This is a limit statement used as the definition of the stationary costs; the finite tables are as close as the Poisson approximation. With $b=1$ the values are $C=\frac12\big(1+\frac1{1-\alpha}\big)$ and $C'=\frac12\big(1+\frac1{(1-\alpha)^2}\big)$, which are the formulas of linear probing.
 
-Node: Theorem 6.4E · Lean: not yet stated
+Node: 6.4-(61) · Lean: not yet stated
 
 *Explanation.* The number of buckets read falls fast with $b$ because a full bucket becomes rare: the number of records with the home $j$ is $\lambda=\alpha b$ on the mean with a spread of about $\sqrt{\alpha b}$, so for large $b$ the relative spread is small and a bucket overflows only if it is near the top.
 
@@ -64,7 +64,9 @@ Node: Theorem 6.4E · Lean: not yet stated
 | 5 | 1.0307 / 1.1562 | 1.2891 / 3.1871 | 1.7767 / 10.6687 |
 | 10 | 1.0047 / 1.0358 | 1.1098 / 1.9870 | 1.3446 / 5.7087 |
 
-*Example.* The fraction of the records that do not stay in their home bucket is $E[(B-b)^+]/\lambda$ for the Poisson number $B$, with the values below.
+The values of $C$ agree with TAOCP Table 4, which comes from eq. 6.4(61), $C\approx1+t_b(\alpha)+t_{2b}(\alpha)+t_{3b}(\alpha)+\cdots$, with $t_n$ as in the next example. TAOCP exercise 6.4-55 derives eq. 6.4(61) from a bucket form of the Schay and Spruth model.
+
+*Example.* Let $B$ be a Poisson number with the mean $\lambda=\alpha b$. The number $t_b(\alpha)=E[(B-b)^+]/\lambda$ is the function $t_b$ of TAOCP eq. 6.4(56). In separate chaining with buckets of size $b$ it is the mean fraction of the records that overflow their bucket, and a failed search there makes $\alpha b\,t_b(\alpha)$ extra accesses on the mean (TAOCP eq. 6.4(57) and Table 2). The values are below.
 
 | $b$ | $\alpha=0.5$ | $\alpha=0.8$ | $\alpha=0.9$ |
 |---|---|---|---|
@@ -73,13 +75,13 @@ Node: Theorem 6.4E · Lean: not yet stated
 | 5 | 0.0248 | 0.1026 | 0.1378 |
 | 10 | 0.0044 | 0.0532 | 0.0859 |
 
-This fraction is the share of the records that need a second access or more, so $C-1$ is at least this share, and the numbers $C-1$ of the first table are larger than it, because a record can be moved more than one bucket.
+In linear probing with buckets the share of the records that leave their home bucket depends on the order of insertion. It is at least $t_b(\alpha)$ in the limit, because at most $b$ records stay in each home bucket, so at least $(n_j-b)^+$ records with the home $j$ are elsewhere. So $C-1\ge t_b(\alpha)$. The numbers $C-1$ of the first table are larger, because a record can be moved more than one bucket, and eq. 6.4(61) adds these moves as the terms $t_{2b},t_{3b},\ldots$.
 
 ### Algorithms and programs
 
-**Algorithm C6.6.4.50 (search and insert with buckets).** Input: the table of $M$ buckets, each with a count and $b$ slots, the key $K$ and the function $h$. Output: the bucket of $K$, inserted if it was absent and some bucket has room.
+**Algorithm C6.6.4.56 (search and insert with buckets).** Input: the table of $M$ buckets, each with a count and $b$ slots, the key $K$ and the function $h$. Output: the bucket of $K$, inserted if it was absent and some bucket has room.
 
-Node: 6.4-def-bucket · Lean: not yet stated
+Node: 6.4-alg-bucket · Lean: not yet stated
 
 *The idea.* Read the buckets from the home bucket forward. Stop at the key, or at the first bucket that is not full.
 
@@ -106,7 +108,7 @@ function bucket_search_insert(K):
 
 ### The comparison
 
-**Definition C6.6.4.51 (the comparison on a table of 1000 cells).** For $M=1000$ cells and $N$ keys, the table below lists the mean number of probes of a successful search $C$ and of an unsuccessful search $C'$ for the methods of this chapter. For separate chaining, $C=1+\frac{N-1}{2M}$ and the unsuccessful value is the mean number of list nodes read, $N/M$ (the head cell is not counted as a probe). For the other columns the unsuccessful value counts the last probe, at the empty cell. The coalesced, linear and uniform values are the exact formulas of the previous files, evaluated at $M=1000$.
+**Definition C6.6.4.57 (the comparison on a table of 1000 cells).** For $M=1000$ cells and $N$ keys, the table below lists the mean number of probes of a successful search $C$ and of an unsuccessful search $C'$ for the methods of this chapter. For separate chaining, $C=1+\frac{N-1}{2M}$ and the unsuccessful value is the mean number of list nodes read, $N/M$ (the head cell is not counted as a probe). For the other columns the unsuccessful value counts the last probe, at the empty cell. The coalesced, linear and uniform values are the exact formulas of the previous files, evaluated at $M=1000$.
 
 Node: 6.4-def-compare · Lean: not yet stated
 
@@ -195,8 +197,8 @@ The table lists the 78 exercises of Section 6.4, with the exercises on all the m
 | 6.4-62 | 49 | M | X3, Exercise 6.4-62 |
 | 6.4-63 | 25 | M | X3, Exercise 6.4-63 |
 | 6.4-64 | 41 | M | X3, Exercise 6.4-64 |
-| 6.4-65 | 20 |  | X3, Exercise 6.4-65 |
-| 6.4-66 | 25 |  | X3, Exercise 6.4-66 |
+| 6.4-65 | 20 | ▶ | X3, Exercise 6.4-65 |
+| 6.4-66 | 25 | ▶ | X3, Exercise 6.4-66 |
 | 6.4-67 | 41 | M | X3, Exercise 6.4-67 |
 | 6.4-68 | 41 | M | X3, Exercise 6.4-68 |
 | 6.4-69 | 25 | M | X3, Exercise 6.4-69 |
@@ -208,7 +210,7 @@ The table lists the 78 exercises of Section 6.4, with the exercises on all the m
 | 6.4-75 | 26 | M | X3, Exercise 6.4-75 |
 | 6.4-76 | 21 | ▶ M | X3, Exercise 6.4-76 |
 | 6.4-77 | 22 | M | X3, Exercise 6.4-77 |
-| 6.4-78 | 26 | M | X3, Exercise 6.4-78 |
+| 6.4-78 | 26 | ▶ M | X3, Exercise 6.4-78 |
 
 ### Lean
 
@@ -216,4 +218,4 @@ External hashing and the carry theorem are not stated in Lean yet.
 
 ### Notes and history
 
-The external table with buckets is the standard way to use hashing on a disk, where a bucket is a page. The values of the tables of this page were made for this chapter: the stationary costs by iteration of the chain, and the comparison by evaluation of the exact formulas at $M=1000$, with the Brent column simulated.
+Buckets were there from the start: H. P. Luhn's internal IBM memorandum of January 1953 already recommended buckets of more than one record for external searching. W. W. Peterson's paper of 1957 [IBM J. Research & Devel. 1 (1957), 130 to 146] gave empirical statistics for linear probing with several bucket sizes. TAOCP gives the asymptotic costs of separate chaining with buckets in Tables 2 and 3 (exercise 6.4-49) and of linear probing with buckets in Table 4 and eq. 6.4(61) (exercise 6.4-55). Charles A. Olson gave an early practical discussion of external hash tables [Proc. ACM Nat. Conf. 24 (1969), 539 to 549]. The values of the tables of this page were made for this chapter: the stationary costs by iteration of the chain, and the comparison by evaluation of the exact formulas at $M=1000$, with the Brent column simulated.

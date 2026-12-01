@@ -24,6 +24,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X3: solutions of the exercises 34 to 44 of Section 5.1.4.
 
 ### Fixed
+- C6 Section 6.4: audit: invented Theorems B, D, E and O removed, wrong equation references fixed (for example (2) for (1), (19) for (14), (42) for (43)), duplicate Node lines replaced, Programs 6.4C, 6.4L and 6.4D with their book running times added, missing proofs of the uniqueness of carries and the bound on Q_r completed, the uniform rank assumption added to the cost of ordered hashing, the overflow fraction of buckets restated as t_b of Eq. (56), the missing ▶ marks on Exercises 65, 66 and 78 added, history rewritten from verified sources.
 - C5 Section 5.1.3: audit: an own example of the insertion in Theorem C5.5.1.3.2, the tail bound of Table 2, the remainder in the example of Theorem C5.5.1.3.9, the run lengths in the example of Definition C5.5.1.3.7, the step count of Algorithm C5.5.1.3.13, the simplicity of the roots, and the history of Euler.
 - C6 Section 6.2.2: audit: the Garsia and Wachs algorithm now has a full proof (Lemmas W, X, Y, Z, the theorem and the rebuild lemma, with Subroutine C as its own item), Program 6.2.2T in MIX with its memory and cost, the mean of eq. (10) for the walk to the successor with its proof, an invalid tree in an example and the sentence on exercises 6 to 8 corrected, Node lines and node names fixed, history of deletion and of the gap-weight algorithm added.
 - C5 Section 5.1.2: audit: the first factor in Example 2 of Corollary C5.5.1.2.10 is binom(3,0).

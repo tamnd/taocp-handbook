@@ -1,7 +1,7 @@
 ---
 title: Uniform probing and double hashing
 follows: "6.4"
-nodes: ["6.4-def-uniform", "6.4-(32)", "6.4-(34)", "Theorem 6.4U", "6.4-(25)", "6.4-(28)"]
+nodes: ["6.4-def-uniform", "6.4-(32)", "6.4-(34)", "Theorem 6.4U", "6.4-def-double", "6.4-thm-double-perm", "Algorithm 6.4D", "Program 6.4D", "6.4-comp-double", "6.4-(28)"]
 sources: [Knu98]
 reads_with: []
 requires: [P4, P5]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Uniform probing and double hashing
 
@@ -27,17 +27,17 @@ Linear probing makes long runs. A cure is a probe sequence that depends on the k
 
 ### Definitions, results and proofs
 
-**Definition C6.6.4.33 (uniform probing).** The probe sequence of each key is a permutation of $\{0,\ldots,M-1\}$, drawn uniformly from the $M!$ permutations, independently of the other keys. A key is inserted into the first empty cell of its sequence.
+**Definition C6.6.4.36 (uniform probing).** The probe sequence of each key is a permutation of $\{0,\ldots,M-1\}$, drawn uniformly from the $M!$ permutations, independently of the other keys. A key is inserted into the first empty cell of its sequence.
 
 Node: 6.4-def-uniform · Lean: not yet stated
 
-*Explanation.* The model ignores primary and secondary clustering. It is the standard for what an ideal open addressing method can reach. It is the first step before the study of real methods.
+*Explanation.* The model has neither primary nor secondary clustering, and practical methods are measured against it. TAOCP states the model through the occupied sets: after $N$ insertions each of the $\binom MN$ sets is equally likely. Theorem 6.4U below shows that random permutations give exactly this. The model is not the best at every load: some other assignments of probabilities give a smaller unsuccessful cost for one $N$, but then a larger one for a smaller $N$ (see the notes).
 
 *Example.* Let $M=3$ and the sequences $(0,1,2)$, $(0,2,1)$, $(1,0,2)$, $(1,2,0)$, $(2,0,1)$, $(2,1,0)$, each with the probability $1/6$. After one key the occupied cell is $0$, $1$ or $2$ with the probability $1/3$ each (the first cell of its permutation).
 
 *Example.* Let $M=3$ and one key in the cell $1$. The second key goes to $0$ with probability $1/2$ and to $2$ with probability $1/2$: of the six permutations, $(0,\cdot,\cdot)$ and $(1,0,2)$ give the cell $0$ (three permutations), and $(2,\cdot,\cdot)$ and $(1,2,0)$ give the cell $2$ (three permutations). The cost is $1$ probe for four permutations (those that start with $0$ or $2$) and $2$ probes for the two that start with $1$, so the mean is $4/3$, which is $\frac{M+1}{M+1-N}=\frac43$.
 
-**Lemma C6.6.4.34 (a binomial sum).** For integers $0\le n\le M$,
+**Lemma C6.6.4.37 (a binomial sum, the closed form of TAOCP eq. 6.4(32)).** For integers $0\le n\le M$,
 $$\sum_{m=0}^{n}\frac{\binom nm}{\binom Mm}=\frac{M+1}{M+1-n}.$$
 
 Node: 6.4-(32) · Lean: not yet stated
@@ -50,7 +50,7 @@ Node: 6.4-(32) · Lean: not yet stated
 
 *Proof.* Use $\binom nm\big/\binom Mm=\binom{M-m}{n-m}\big/\binom Mn$, which holds because both sides equal $\frac{n!\,(M-m)!}{(n-m)!\,M!}$. The numerators sum, by the hockey stick identity $\sum_{k=0}^{n}\binom{r+k}{k}=\binom{r+n+1}{n}$ with $r=M-n$ and $k=n-m$, to $\binom{M+1}{n}$. Then $\binom{M+1}n\big/\binom Mn=\frac{M+1}{M+1-n}$. $\square$
 
-**Theorem C6.6.4.35 (exact costs of uniform probing).** In uniform probing with $N<M$ keys in the table, the mean number of probes of an unsuccessful search is $C'_N=\dfrac{M+1}{M+1-N}$. The mean number of probes of a successful search is
+**Theorem C6.6.4.38 (exact costs of uniform probing, TAOCP eqs. 6.4(32) and 6.4(34)).** In uniform probing with $N<M$ keys in the table, the mean number of probes of an unsuccessful search is $C'_N=\dfrac{M+1}{M+1-N}$. The mean number of probes of a successful search is
 $$C_N=\frac1N\sum_{n=0}^{N-1}C'_n=\frac{M+1}{N}\big(H_{M+1}-H_{M+1-N}\big).$$
 
 Node: 6.4-(34) · Lean: not yet stated
@@ -83,7 +83,7 @@ Node: 6.4-(34) · Lean: not yet stated
 
 *Remark.* No condition on the set $S$ was needed in the proof of $C'_N$, so the unsuccessful cost is the same for any occupied set of $N$ cells.
 
-**Theorem C6.6.4.36 (permutations that behave like uniform probing; TAOCP Theorem 6.4U).** Give each permutation $\pi$ of $\{0,\ldots,M-1\}$ a probability $p(\pi)$ (the sequence of each key is drawn by $p$, independently). Then the following are equivalent. (a) After $N$ insertions every $N$-subset of the cells is the occupied set with the probability $1/\binom MN$, for $0\le N\le M-1$. (b) For every $m$ and every $m$-subset $A$, the permutations whose first $m$ entries are the elements of $A$ (in any order) have the total probability $1/\binom Mm$, for $1\le m\le M$.
+**Theorem C6.6.4.39 (permutations that behave like uniform probing; TAOCP Theorem 6.4U).** Give each permutation $\pi$ of $\{0,\ldots,M-1\}$ a probability $p(\pi)$ (the sequence of each key is drawn by $p$, independently). Then the following are equivalent. (a) After $N$ insertions every $N$-subset of the cells is the occupied set with the probability $1/\binom MN$, for $0\le N\le M-1$. (b) For every $m$ and every $m$-subset $A$, the permutations whose first $m$ entries are the elements of $A$ (in any order) have the total probability $1/\binom Mm$, for $1\le m\le M$.
 
 Node: Theorem 6.4U · Lean: not yet stated
 
@@ -103,19 +103,19 @@ Let $T_m(A)=\Pr[\text{the first }m\text{ entries of }\pi\text{ lie in }A]=\sum_{
 
 (a) implies (b). Suppose $P(A)=1/\binom M{|A|}$ for all $A$. The recurrence for $P(A)$ then gives $E[\ell_A]=\frac n{M+1-n}$ for every $n$-set $A$, so $\sum_{\emptyset\ne C\subseteq A}S(C)=\frac n{M+1-n}$. Use induction on $n$ to show $S(A)=1/\binom Mn$. For $n=1$ the sum is $S(A)=\frac1M$. For larger $n$, assume it for smaller sets: $S(A)=\frac n{M+1-n}-\sum_{m=1}^{n-1}\binom nm\big/\binom Mm=\frac n{M+1-n}-\Big(\frac{M+1}{M+1-n}-1-\frac1{\binom Mn}\Big)=\frac1{\binom Mn}$, by the lemma without its terms $m=0$ and $m=n$. $\square$
 
-**Definition C6.6.4.37 (double hashing).** Let $M$ be prime (or let $h_2$ be coprime to $M$). Two hash functions give $h_1(K)\in\{0,\ldots,M-1\}$ and $h_2(K)\in\{1,\ldots,M-1\}$. The probe sequence of $K$ is $p_j=(h_1(K)+j\,h_2(K))\bmod M$ for $j=0,1,\ldots$.
+**Definition C6.6.4.40 (double hashing, the probe sequence of TAOCP Algorithm 6.4D).** Let $M$ be prime (or let $h_2$ be coprime to $M$). Two hash functions give $h_1(K)\in\{0,\ldots,M-1\}$ and $h_2(K)\in\{1,\ldots,M-1\}$. The probe sequence of $K$ is $p_j=(h_1(K)+j\,h_2(K))\bmod M$ for $j=0,1,\ldots$.
 
-Node: 6.4-(25) · Lean: not yet stated
+Node: 6.4-def-double · Lean: not yet stated
 
-*Explanation.* The step $h_2(K)$ depends on the key, so two keys that collide at the first probe go separate ways at the second probe, unless they also share $h_2$. The condition on $h_2$ is what makes the sequence a permutation.
+*Explanation.* The step $h_2(K)$ depends on the key, so two keys that collide at the first probe go separate ways at the second probe, unless they also share $h_2$. The condition on $h_2$ is what makes the sequence a permutation. TAOCP Algorithm 6.4D steps downward, $i\leftarrow i-c$, with a wrap below $0$. The direction does not change the costs.
 
 *Example.* Let $M=11$, $h_1=1$ and $h_2=4$. The sequence is $1,5,9,2,6,10,3,7,0,4,8$, all $11$ cells.
 
 *Example.* Let $M=12$, $h_1=1$ and $h_2=4$ (not coprime to $12$). The sequence is $1,5,9,1,\ldots$ and visits only $3$ cells, so an insertion can fail with the table far from full.
 
-**Proposition C6.6.4.38 (the sequence is a permutation).** The cells $p_0,\ldots,p_{M-1}$ are all different iff $\gcd(h_2,M)=1$.
+**Proposition C6.6.4.41 (the sequence is a permutation).** The cells $p_0,\ldots,p_{M-1}$ are all different iff $\gcd(h_2,M)=1$.
 
-Node: 6.4-(25) · Lean: not yet stated
+Node: 6.4-thm-double-perm · Lean: not yet stated
 
 *Explanation.* This is the condition in the definition. For a prime $M$ every value $1\le h_2<M$ is allowed, and for $M=2^m$ every odd value.
 
@@ -127,9 +127,9 @@ Node: 6.4-(25) · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Algorithm C6.6.4.39 (double hashing: search and insert).** Input: the table `T[0..M-1]` with $N\le M-1$ keys, a key $K$ and the functions $h_1,h_2$. Output: the cell of $K$, after the insertion if $K$ was absent.
+**Algorithm C6.6.4.42 (double hashing: search and insert, after TAOCP Algorithm 6.4D).** Input: the table `T[0..M-1]` with $N\le M-1$ keys, a key $K$ and the functions $h_1,h_2$. Output: the cell of $K$, after the insertion if $K$ was absent.
 
-Node: 6.4-(25) · Lean: not yet stated
+Node: Algorithm 6.4D · Lean: not yet stated
 
 *The idea.* Walk along the arithmetic progression $h_1,h_1+h_2,\ldots$ taken modulo $M$.
 
@@ -166,11 +166,17 @@ The table is: cell $0$ holds $89$, cell $1$ holds $23$, cell $2$ holds $28$, cel
 
 *Cost.* One probe per cell tested, with the cost of the two hash functions. The costs of the next results are the means over the hash pairs.
 
-**Theorem C6.6.4.40 (double hashing is close to uniform probing).** Let $M$ be prime and let $(h_1,h_2)$ be uniform on the $M(M-1)$ pairs, independent for different keys. Then the exact mean cost of an unsuccessful search for $M=11$ is as in the table, and it equals the uniform value for $N\le2$ and for $N\ge8$ and differs a little from it for $3\le N\le7$.
+**Program C6.6.4.43 (double hashing in MIX, TAOCP Program 6.4D).** The book's program carries out Algorithm 6.4D on MIX. It computes $h_1(K)=K\bmod M$ by one division and $h_2(K)$ by a second division by $M-2$, and the second division is skipped when the first probe settles the search.
 
-Node: 6.4-(25) · Lean: not yet stated
+Node: Program 6.4D · Lean: not yet stated
 
-*Explanation.* Double hashing is not equal to uniform probing, because it uses $M(M-1)$ of the $M!$ permutations and the probability that an $N$-subset is occupied is not uniform for $N\ge3$. But the difference is small, and it tends to $0$ as $M\to\infty$.
+*Cost.* The book counts $C$, the number of probes, $A$, which is $1$ when the first probed cell is occupied, $S$, which is $1$ for a success, $S_1$, which is $1$ when the first probe finds $K$, and $B$, the number of wraps below $0$, about $(C-1)/2$ on the mean. A search takes $(8C+19A+B+26-13S-17S_1)u$. In a successful search $A=1$ and the mean of $S_1$ is $1-\frac{N-1}{2M}\approx1-\frac\alpha2$. In an unsuccessful search the mean of $A$ is $\alpha$. The book also replaces the second division by $h_2=M-h_1$ (with $h_2=1$ when $h_1=0$), its eq. 6.4(25). That saves about $15(A-S_1)$ units, about $7.5\alpha u$ in a successful search, at the price of the secondary clustering below.
+
+**Proposition C6.6.4.44 (double hashing is close to uniform probing, an exact computation).** Let $M$ be prime and let $(h_1,h_2)$ be uniform on the $M(M-1)$ pairs, independent for different keys. Then the exact mean cost of an unsuccessful search for $M=11$ is as in the table, and it equals the uniform value for $N\le2$ and for $N\ge8$ and differs a little from it for $3\le N\le7$.
+
+Node: 6.4-comp-double · Lean: not yet stated
+
+*Explanation.* Double hashing is not equal to uniform probing. Its first two probes form each $2$-set with the probability $2/(M(M-1))=1/\binom M2$, but its first three probes always form an arithmetic progression, so condition (b) of Theorem 6.4U fails for $m=3$ and the occupied set after $3$ insertions is not uniform. The difference is small, and TAOCP exercise 6.4-70 shows that the costs of double hashing tend to those of uniform probing as $M\to\infty$.
 
 *Example.* The exact values for $M=11$, computed by running over all the distributions of the occupied sets, with the exact rational arithmetic.
 
@@ -185,17 +191,16 @@ Node: 6.4-(25) · Lean: not yet stated
 | 8 | 3.00000 | 3.00000 | 1.53073 | 1.52982 |
 | 10 | 6.00000 | 6.00000 | 1.92458 | 1.92385 |
 
-*Example.* For $M=7$ and $N\le4$ the exact values are $1,\ 8/7,\ 4/3,\ 1.60091$, against the uniform $1,\ 8/7,\ 4/3,\ 8/5$. For $M=5$ and $N\le3$ the exact values are $1,\ 6/5,\ 3/2,\ 2$, which are the uniform ones.
+*Example.* For $M=7$ and $N=0,1,2,3$ the exact values are $1,\ 8/7,\ 4/3,\ 706/441=1.60091$, against the uniform $1,\ 8/7,\ 4/3,\ 8/5$. For $M=5$ and $N\le3$ the exact values are $1,\ 6/5,\ 3/2,\ 2$, which are the uniform ones.
 
 *Proof.* The values are computed from the exact distribution of the occupied set: start with the empty set with probability $1$. For each occupied set $S$ and each of the $M(M-1)$ pairs, find the cell where the insertion goes, count the probes, and move the probability to $S\cup\{\text{cell}\}$. The mean of the counts at stage $N$ is $C'_N$, and $C_N=\frac1N\sum_{n<N}C'_n$ as for uniform probing, because no key moves. The statement for $N\ge8$ at $M=11$ is read from the table (for $N=M-1$ and $N=M-2$ the cost is forced by the number of empty cells). This is a computation, and a proof of the statements for all $M$ is not given here. $\square$
 
-**Secondary clustering.** Let $h_2$ be a function of $h_1$, so that two keys with the same $h_1$ have the same sequence. For $M$ large and $N=\alpha M$ the costs are
-$$C'_N\approx\frac1{1-\alpha}-\alpha-\ln(1-\alpha),\qquad C_N\approx1-\ln(1-\alpha)-\frac\alpha2,$$
-which are larger than the uniform values $\frac1{1-\alpha}$ and $\frac1\alpha\ln\frac1{1-\alpha}$.
+**Proposition C6.6.4.45 (secondary clustering, TAOCP eqs. 6.4(28) and 6.4(29)).** Let $h_2$ be a function of $h_1$, so that two keys with the same $h_1$ have the same sequence. For $M$ large and $N=\alpha M$ the costs exceed the uniform values $\frac1{1-\alpha}$ and $\frac1\alpha\ln\frac1{1-\alpha}$. TAOCP gives the exact forms with error terms $O(M^{-1})$ and $O(N^{-1})$ and proves them in exercise 6.4-44. Their limits are
+$$C'_N\approx\frac1{1-\alpha}-\alpha-\ln(1-\alpha),\qquad C_N\approx1-\ln(1-\alpha)-\frac\alpha2.$$
 
 Node: 6.4-(28) · Lean: not yet stated
 
-*Explanation.* A key that finds a key with the same $h_1$ on its way follows the same path, so the keys with the same $h_1$ form a train along one sequence. This is the secondary clustering. It is weaker than the primary clustering of linear probing, where the keys with different $h_1$ also join.
+*Explanation.* The proof is not given here, and the computations below only check the formulas. A key that finds a key with the same $h_1$ on its way follows the same path, so the keys with the same $h_1$ form a train along one sequence. This is the secondary clustering. It is weaker than the primary clustering of linear probing, where the keys with different $h_1$ also join.
 
 *Example.* An exact enumeration over all the functions $h_2$ of $h_1$ (each function equally likely): for $M=7$, the exact costs of the insertion of the key number $N+1$ are $1,\ 8/7,\ 397/294,\ 6809/4116=1.65428$ for $N=0,\ldots,3$, against $1.60091$ for independent $h_2$ and $1.60000$ for uniform probing. For $M=5$ the values are $1,\ 6/5,\ 153/100,\ 4179/2000=2.0895$, against $2$ for independent $h_2$.
 
@@ -222,4 +227,4 @@ Uniform probing, double hashing and Theorem 6.4U are not stated in Lean yet.
 
 ### Notes and history
 
-Uniform probing is the model against which the practical probe sequences are measured. Double hashing in the form above is the usual practical choice, and the exact small-table values show how close it comes. The costs for the case where the second hash value depends on the first are the standard asymptotic results for secondary clustering. The simulation rows above were made for this chapter.
+W. W. Peterson proposed the uniform probing model in 1957 [IBM J. Research & Devel. 1 (1957), 135 to 136]. Probing with a sequence of independent hash functions was found by several people at about that time (TAOCP exercise 6.4-48). Robert Morris wrote an influential survey in 1968 [CACM 11 (1968), 38 to 44], and it brought in random probing with secondary clustering. Guy de Balbine gave Algorithm D in his Caltech Ph.D. thesis of 1968, and Bell and Kaman found it again [CACM 13 (1970), 675 to 677]. Gary Knott suggested in 1968 that $h_2$ be computed from $h_1$, as in eq. 6.4(25). J. D. Ullman asked which assignment of probabilities to probe sequences is best [JACM 19 (1972), 569 to 575]. He showed that an assignment that beats the unsuccessful cost of uniform probing at one load loses to it at a smaller load. Andrew Yao proved that no assignment has a smaller limiting successful cost [JACM 32 (1985), 687 to 693]. The exact small tables and the simulation were computed for this chapter.
