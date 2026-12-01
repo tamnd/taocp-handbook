@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+- Handbook solutions for all 18 exercises of Section 2.2.4, with an introduction.
 - Re-checked the section 1.2.4 solutions; corrected the remark of exercise 46.
 - X1: solutions of Section 1.4.2.
 - X1: solutions of the exercises 1 to 22 of Section 2.3.
