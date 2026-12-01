@@ -17,6 +17,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C2, Section 2.1: Introduction (nodes, fields, links, Algorithms 2.1A and 2.1B with MIX programs and hand runs).
 - C2, Section 2.2.1: Stacks, queues and deques (admissible words, Catalan count, forbidden pattern, deque counts, stack test, queue from two stacks).
 - C2, Section 2.2.2: Sequential allocation (stacks, queues, circular queues, many stacks in one area, Algorithms G and R, the mean number of moves).
+- C2, Section 2.2.3: Linked allocation (the free-node pool, linked stack and queue, partial orders, Algorithm and Program T with the time 32m + 23n + 20).
 - P7 Machines, programs and their correctness: the outline of the twelve chapters and the volume file.
 - P7 Chapter 1 Machine words and number representations: positional notation, signed numbers and overflow, bytes and fields, with 31 exercises and their solutions.
 - P7 Chapter 2 A model machine and its instruction cycle: the state and the step, the small machine S8, time and space, with 32 exercises and their solutions.
