@@ -6,12 +6,17 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 
+<<<<<<< HEAD
 - P1: the outline and the volume file.
 - C2: the outline of Information structures (Sections 2.1 to 2.6) and `volume.yaml`.
 
 ### Changed
 
 - X1: audit of Section 1.2.11.1 (math, recommended marks, wording).
+=======
+- P7 Machines, programs and their correctness: the outline of the twelve chapters and the volume file.
+- P7 Chapter 1 Machine words and number representations: positional notation, signed numbers and overflow, bytes and fields, with 31 exercises and their solutions.
+>>>>>>> f281273 (P7: outline, volume file and chapter 1)
 
 ## v0.0.7 - 2026-12-01
 
