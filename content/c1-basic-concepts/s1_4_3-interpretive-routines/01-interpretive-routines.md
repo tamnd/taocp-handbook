@@ -1,7 +1,7 @@
 ---
 title: Interpretive routines
 follows: "1.4.3"
-nodes: [1.4.3-def-interpreter, 1.4.3-def-simulator, 1.4.3-prog-tiny, 1.4.3-thm-dispatch]
+nodes: [1.4.3-def-interpreter, 1.4.3-def-simulator]
 sources: []
 reads_with: []
 requires: [P1, C1.1.3.1, C1.1.3.2, C1.1.4.1, C1.1.4.2]
@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Interpretive routines
 
@@ -71,15 +71,15 @@ The program with the items ADD 1, SETC 4, MUL 2, DECJ 2 and HALT is at the inter
 
 Node: 1.4.3-def-simulator · Lean: not yet stated
 
-*Explanation.* Two other uses of the word exist, and the section keeps them apart. A simulator of a discrete system models a physical or social system by a program that keeps a list of future events. Section 2.2.5 of the book treats such systems. In this chapter, simulator always means a simulator of a computer. The interpreter above is a simulator of a machine with the three registers $V$, $C$ and $P$ and of no memory except the program.
+*Explanation.* The word has another use, and the section keeps the two apart. A simulator of a discrete system models a physical or social system by a program that keeps a list of future events. Section 2.2.5 of the book treats such systems. In this chapter, simulator always means a simulator of a computer. The interpreter above is a simulator of a machine with the three registers $V$, $C$ and $P$ and of no memory except the program.
 
 *Example.* Take the state $(P, V, C) = (3, 2, 4)$ and one pass of the loop. The item at address $3$ is DECJ 2. The pass computes $C = 3$, which is positive, so $P \leftarrow 2$. The state is now $(2, 2, 3)$. This is the row of step 4 in the table above, with the first column showing the state just after the step.
 
 *Proof that the simulator is faithful.* Let $s_0$ be the starting state and let $f$ be the function that gives the state after one instruction of the machine. The claim is that after $k$ passes of the loop, the state of the simulator is $f^k(s_0)$. For $k = 0$ it is $s_0$. If it holds for $k$, the next pass takes the item at the counter of $f^k(s_0)$ and applies its meaning, which is $f$ by the definition of the loop, so the claim holds for $k + 1$. $\square$
 
-**Theorem C1.1.4.3.3 (the cost of dispatch, TAOCP Section 1.4.3).** Let an interpreter have a loop that fetches an item, splits it into fields, advances the counter and jumps through a table of jumps. Then the work of the loop is the same for every item, and the time of an item is the time of this loop plus the time of its operation. Because the table has one cell for each code, the loop does not get longer when the language gets more operations.
+**Theorem C1.1.4.3.3 (the cost of dispatch).** Let an interpreter have a loop that fetches an item, splits it into fields, advances the counter and jumps through a table of jumps. Then the work of the loop is the same for every item, and the time of an item is the time of this loop plus the time of its operation. Because the table has one cell for each code, the loop does not get longer when the language gets more operations.
 
-Node: 1.4.3-thm-dispatch · Lean: not yet stated
+Node: none · Lean: not yet stated
 
 *Explanation.* The theorem is the reason that a table of jumps is used. A chain of comparisons would take more time for the later operations, and the time for an operation would depend on its place in the chain.
 
@@ -89,13 +89,14 @@ Node: 1.4.3-thm-dispatch · Lean: not yet stated
 
 ### Algorithms and programs
 
-**Program C1.1.4.3.4 (an interpreter for the five items, TAOCP Section 1.4.3).** The program has the interpreted program in the words $100$ to $104$, the value $V$ in the cell $90$ and the count $C$ in the cell $91$. The interpreted counter $P$ is in rI6. The loop is at CYCLE. It loads the item at $P$, stores a copy in INST, loads the number $a$ in rI2 and the code in rI3, adds $1$ to rI6 and jumps through TABLE,3. The table has the five jumps to the five routines.
+**Program C1.1.4.3.4 (an interpreter for the five items).** The program has the interpreted program in the words $100$ to $104$, the value $V$ in the cell $90$ and the count $C$ in the cell $91$. The interpreted counter $P$ is in rI6. The loop is at CYCLE. It loads the item at $P$, stores a copy in INST, loads the number $a$ in rI2 and the code in rI3, adds $1$ to rI6 and jumps through TABLE,3. The table has the five jumps to the five routines.
 
-Node: 1.4.3-prog-tiny · Lean: not yet stated
+Node: none · Lean: not yet stated
 
-The routines are short, and the whole text is this.
+The routines are short, and the whole text is this. PROG, V and C are the addresses $100$, $90$ and $91$, and the five items of the example are the words of $100$ to $104$.
 
 ```text
+START ENT6 0
 CYCLE LDA  PROG,6
       STA  INST
       LD2  INST(0:2)
@@ -124,11 +125,12 @@ DECJ  LDA  C
 SETC  ST2  C
       JMP  CYCLE
 HALT  HLT
+INST  CON  0
 ```
 
 *Explanation.* The multiplication leaves the low half of the product in rX, so MUL stores rX. This is correct only while the product has at most $5$ bytes, which holds for this language when $V$ stays small. The routine DECJ stays at the next item when $C$ is not positive after the decrement, and otherwise it puts the number $a$ of rI2 in rI6.
 
-*Example.* The program was run in a simulator of MIX with the five items above. It took $223$ u, and the state at each pass of the loop is the state of the table above. The times at which the loop was entered, counting from the start, were $1, 19, 33, 59, 78, 104, 123, 149, 168, 194$ and $211$, and HALT ran at $211$ and ended at $223$.
+*Example.* The program was run in a simulator of MIX with the five items above, from START. It took $223$ u, and the state at each pass of the loop is the state of the table above. The times at which the loop was entered, counting from the start, were $1, 19, 33, 59, 78, 104, 123, 149, 168, 194$ and $211$, and HALT ran at $211$ and ended at $223$.
 
 *Proof of correctness.* The proof is by induction on the passes of the loop. The claim is that at the entrance to CYCLE, rI6 $= P$, and the cells $90$ and $91$ hold $V$ and $C$ of the interpreted machine. At the start, ENT6 $0$ gives $P = 0$, and the cells are zero. In a pass, the code of the item is $c$ and the number is $a$. The jump through TABLE,3 goes to the $c$-th cell of the table, which jumps to the routine of the item, because the table lists the routines in the order of the codes. The routine ADD adds $a$ to the cell $V$, and MUL multiplies. SETC stores $a$ in $C$. DECJ subtracts $1$ and either keeps rI6, which is $P + 1$ from INC6, or sets it to $a$, according as the new $C$ is not positive or positive. This is the meaning in the table of items, so the claim holds after the pass. HALT stops the machine. $\square$
 
@@ -136,7 +138,7 @@ HALT  HLT
 $$1 + 18 n_A + 26 n_M + 14 n_S + 19 n_D + 17 n_E + 12.$$
 For the program above $n_A = 1$, $n_M = 4$, $n_S = 1$, $n_D = 3$, $n_E = 1$, and the time is $1 + 18 + 104 + 14 + 57 + 17 + 12 = 223$ u, the value of the run.
 
-*The overhead.* The same computation as plain MIX code is a loop of five instructions: LDA V, MUL =2=, STX V, DEC1 1 and J1P back. One pass of it takes $2 + 10 + 2 + 1 + 1 = 16$ u, and the whole program, with the three setup lines and HLT, takes $69$ u in the same simulator. The interpreter spends $26 + 19 = 45$ u for the same pass, which is $2.8$ times as much, and $223$ u for the whole run. The table of costs shows where the extra time goes: $11$ u for each item for the dispatch. This is the price of the compact form. When the operations of the language do more work, as the multiplication does, the share of the overhead is smaller.
+*The overhead.* The same computation as plain MIX code is a loop of five instructions: LDA V, MUL =2=, STX V, DEC1 1 and J1P back. One pass of it takes $2 + 10 + 2 + 1 + 1 = 16$ u, and the whole program, with the three setup lines ENTA 1, STA V and ENT1 4 and the HLT, takes $4 + 4 \cdot 16 + 1 = 69$ u in the same simulator. The interpreter spends $26 + 19 = 45$ u for the same pass, which is $2.8$ times as much, and $223$ u for the whole run. The table of costs shows where the extra time goes: $11$ u for each item for the dispatch. This is the price of the compact form. When the operations of the language do more work, as the multiplication does, the share of the overhead is smaller.
 
 ### The exercises
 
@@ -148,6 +150,6 @@ The Lean code of tamnd/taocp-lean at main has the model of MIX in `TAOCP/MIX/` a
 
 ### Notes and history
 
-The first interpreters were built for languages that looked like the instruction sets of simple machines, and that were easier to write than the machine languages of the time. Symbolic assembly languages and then compilers removed that use, and interpreters stayed in other roles: as the form in which a compiler hands its output to a later pass, as a compact encoding of a large number of similar cases, and as a layer that hides the differences between computers. A language designed for such a role is often called a virtual machine.
+The section gives two modern uses of an interpreter. One is a compact code for a large set of similar cases, such as the many ways to add two kinds of operands in a compiler. The other is a language in which one pass of a program tells the next pass what to do. An example of the second kind that the section cites is the paper of Knuth on flowcharts drawn by a computer, *Communications of the ACM* 6 (1963), pages 555 to 563. Another is the chain of programs that typesets a book with TeX: TeX writes the DVI language, designed by D. R. Fuchs in 1979, and each later program of the chain reads one interpretive language and writes the next.
 
 A compiler for ALGOL 60 that translates into an interpretive language, and the interpreter for that language, are described by Randell and Russell in *ALGOL 60 Implementation* (1964). Section 1.4.3.1 of the book gives the simulator of MIX, and Section 1.4.3.2 the trace routine.
