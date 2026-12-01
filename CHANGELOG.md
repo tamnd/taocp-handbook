@@ -7,6 +7,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Changed
 
 - X1: audit fixes to the solutions of Section 2.2.2.
+- C1: Section 1.4.3.1 has the right pass numbers in the run table, a table of 64 words, the markers of the book on exercises 3, 5 and 7, and the kinds that the X1 solutions give.
 - C2: audit fixes to Section 2.3 (running example, Dewey notation, exercise table).
 - C1: Section 1.4.3.2 has a new trace routine of its own design, with a jump table for the kinds of instruction, the target of each jump computed before it runs, JBUS and JRED traced as jumps, and a new run and timing table.
 - C1: Section 1.4.4 has new buffering programs of its own design: GETW with negative end words, and ASSIGN, RELEASE and a short service routine SERVE for the circle of buffers, with a new run table, times and proofs.
