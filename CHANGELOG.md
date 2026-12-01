@@ -4,6 +4,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Added
+
+- C3: the outline of the volume Random numbers (Chapter 3 of Volume 2), the line in `outlines/README.md` and `volume.yaml`.
+
 ### Changed
 
 - X1: audit fixes to the solutions of Section 2.2.2.

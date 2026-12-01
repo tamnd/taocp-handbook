@@ -6,6 +6,7 @@ An outline holds only titles and plans in the project's own words. It holds no t
 
 - `c1.md`: C1, Basic Concepts: the sections of Volume 1 Chapter 1 and the MMIX sections 1.3´, with the items of each section by number and kind.
 - `c2.md`: C2, Information structures: the sections of Volume 1 Chapter 2 with the items of each section by number and kind.
+- `c3.md`: C3, Random numbers: the sections of Volume 2 Chapter 3, with the items of each section by number and kind.
 - `p0.md`: P0, the Guide: how to read TAOCP, the handbook and Lean.
 - `p1.md`: P1, Proof, induction and invariants: logic, sets, proof methods, induction, recursion, relations, loop invariants and Lean.
 - `p2.md`: P2, Concrete mathematics: sums, integer functions, binomials and special numbers.
