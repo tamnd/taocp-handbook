@@ -60,16 +60,16 @@ Node: 3.2.1.3-(3) · Lean: not yet stated
       ADD   X          rA <- rA + X mod w
 ```
 
-*A worked run.* Decimal MIX with $B=10$, so $w=10^5$ and the shift by two bytes is a shift by two digits. Take `X` $=48613$.
+*A worked run.* Decimal MIX with $B=100$, so $w=10^{10}$ and the shift by two bytes is a shift by four digits. Take `X` $=7861312345$.
 
 | After | rA | Overflow |
 |---|---|---|
-| LDA X | 48613 | off |
-| SLA 2 | 61300 | off |
-| INCA 1 | 61301 | off |
-| ADD X | 09914 | on |
+| LDA X | 7861312345 | off |
+| SLA 2 | 3123450000 | off |
+| INCA 1 | 3123450001 | off |
+| ADD X | 0984762346 | on |
 
-The sum $61301+48613=109914$ does not fit in five digits, so the low five digits $09914=9914$ stay and the toggle goes on.
+The sum $3123450001+7861312345=10984762346$ does not fit in ten digits, so the low ten digits $0984762346=984762346$ stay and the toggle goes on. A direct computation gives $(10001\cdot7861312345+1) \bmod 10^{10}=984762346$.
 
 *Correctness.* The shift gives $X B^2 \bmod w$. That value is a multiple of $B^2$, so it is at most $w-B^2$ and the increment cannot overflow. The add puts a number less than $w$ on a number less than $w$ and keeps the low five bytes, which is the sum mod $w$. The final value is $(XB^2+1+X) \bmod w=(aX+1) \bmod w$ with $a=B^2+1$. Exercise 3.2.1.3-1 asks why the period is full for every byte size $B$.
 
