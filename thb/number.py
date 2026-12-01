@@ -5,8 +5,9 @@ A statement head **Theorem (Name).** becomes **Theorem P5.7.2 (Name).** in a P v
 the item in the chapter, counted over the section files in order (spec 11.3). So the source on GitHub reads as
 the book does.
 
-    python -m thb number           # list the files that would change
-    python -m thb number --write   # change them
+    python -m thb number                        # list the files that would change, in all volumes
+    python -m thb number --volume p5            # list them for one volume
+    python -m thb number --volume p5 --write    # change them (--write needs --volume)
 """
 
 from __future__ import annotations
