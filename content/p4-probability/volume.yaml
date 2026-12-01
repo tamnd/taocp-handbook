@@ -1,0 +1,6 @@
+number: P4
+title: Discrete probability and average-case analysis
+subtitle: Finite probability, random variables, generating functions, random permutations, hashing, tail bounds, random trees and Markov chains, for the reader of TAOCP Sections 1.2.10, 5.1, 6.2 and 6.4
+level: prereq
+requires: [P2]
+spine: ["Graham, Knuth and Patashnik, Concrete Mathematics, second edition (GKP94), Chapter 8", "Mitzenmacher and Upfal, Probability and Computing, second edition (MiUp17)", "Sedgewick and Flajolet, An Introduction to the Analysis of Algorithms, second edition (SeFl13)"]
