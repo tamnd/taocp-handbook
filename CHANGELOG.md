@@ -79,6 +79,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P2 Chapter 12 Continuants: continuant polynomials and Euler's rule, the matrix form, continued fractions and Euclid's algorithm, with 28 exercises and their solutions.
 
 ### Changed
+- X1: audit of Section 2.3.3: operand names and the end test in Exercise 3, own algorithms in Exercises 6, 11 and 17, a two-invariant proof in Exercise 13, a precise proof plan in Exercise 14, a complete multiplication algorithm in Exercise 15, both tested on a model of Algorithm A, and exkind fixes.
 - X1: audit of Section 2.3.2: new DIV and PWR routines tested in a MIX model, a full simplification program for Exercise 17, exact checks, and marker fixes.
 - X1: audit of Section 1.4.3.1 (recommended marks from the book, the undefined label `BEGINC` in Exercises 3 and 6, the time saved in Exercise 1, the cost per cycle in Exercise 7, the GO card of Exercise 4, hand traces and line-by-line tallies in place of invented test runs, intro order).
 - X1: audit of Section 1.3.3, exercises 1 to 19 (own inputs in place of the book's worked examples in Exercises 6, 8, 9 and 11, a left to right exchange rule in Exercise 8, exact Program A and B timings from a step by step model, the bound in Exercise 10, methods of Exercise 12(b), remarks of Exercises 4, 13, 14 and 18).
