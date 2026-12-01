@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Random numbers and two bad generators
 
@@ -29,7 +29,7 @@ Section 3.1 of TAOCP gives eight uses of random numbers: simulation, sampling, n
 
 **A rule on a finite set must loop.** If $X_n$ is one of $m$ values, the sequence repeats after at most $m$ steps. The middle-square method shows how bad a loop can be, and Section 3.2.1 will show how to make the loop as long as possible.
 
-**Chosen at random is not random.** The author made a rule of thirteen stages and let a digit of $X$ choose which stage to start with and how many times to repeat the run. The rule is complicated and still has a number that it maps to itself. The moral is in the book: do not make a generator by a method chosen at random, and use some theory.
+**Chosen at random is not random.** The author built a rule of ten stages, and two digits of $X$ choose the first stage and the number of runs. The rule is complicated, and still some number is mapped to itself. A complicated rule with no theory behind it gives no guarantee, and Section 3.2 replaces it by a simple rule with a theory.
 
 ### Definitions, results and proofs
 
@@ -37,7 +37,7 @@ Section 3.1 of TAOCP gives eight uses of random numbers: simulation, sampling, n
 
 Node: 3.1-def-uniform · Lean: not yet stated
 
-*Explanation.* The book says "each number is obtained by chance, has nothing to do with the others, and has a stated chance to lie in each range". The definition makes that exact for a finite set. A distribution is uniform unless the text says another one. For real numbers, Section 3.2 turns an integer pick $X$ from $\{0, \ldots, m-1\}$ into the fraction $X/m$ in $[0,1)$.
+*Explanation.* The informal picture is a list of draws that do not influence one another, each with known chances for its values. The definition makes that picture exact for a finite set. A distribution is uniform unless the text says another one. For real numbers, Section 3.2 turns an integer pick $X$ from $\{0, \ldots, m-1\}$ into the fraction $X/m$ in $[0,1)$.
 
 *Example 1.* A fair die is a uniform pick from $\{1, \ldots, 6\}$. Two throws are independent and uniform when each of the $36$ pairs has chance $\tfrac1{36}$.
 
@@ -69,7 +69,7 @@ Node: 3.1-def-middle-square · Lean: not yet stated
 
 *Example 1.* Take $b=10$, $k=2$ and $X_0=2916$. The square is $2916^2=8503056$. Written with eight digits it is $08503056$, and the middle four digits are $5030$. Next, $5030^2=25300900$, with middle $3009$. Then $3009^2=9054081 \to 09054081$, with middle $0540$, which is the number $540$. Finally $540^2=291600 \to 00291600$, with middle $2916$. The sequence is $2916, 5030, 3009, 540, 2916, \ldots$, a loop of length $4$ that starts at once.
 
-*Example 2.* Take $X_0=5772$. The sequence is $5772, 3159, 9792, 8832, 42, 17, 2, 0, 0, \ldots$. Here $17^2=289 \to 00000289$ has the middle $0002$, and $2^2=4$ has the middle $0000$. Zero maps to zero, so the sequence has dropped to zero after seven steps and stays there.
+*Example 2.* Take $X_0=1329$. The squares are $1329^2=01766241$, $7662^2=58706244$, $7062^2=49871844$ and $8718^2=76003524$, so the sequence is $1329, 7662, 7062, 8718, 35, 12, 1, 0, 0, \ldots$. Here $35^2=1225 \to 00001225$ has the middle $0012$, $12^2=144 \to 00000144$ has the middle $0001$, and $1^2=1$ has the middle $0000$. Zero maps to zero, so the sequence has dropped to zero after seven steps and stays there.
 
 *Example 3 (all four-digit numbers).* A program that follows the rule from each of the $10000$ starts finds that the sequence ends in one of eight loops. The table gives, for each loop, its numbers and the number of starts that end in it.
 
@@ -92,7 +92,7 @@ Node: 3.1-thm-cycle · Lean: not yet stated
 
 *Explanation.* The number $\mu$ is the length of the tail, and $\lambda$ is the length of the loop (the period). The theorem is true for any rule, however complicated, and so Algorithm 3.1K below has a loop too, even if its fixed point had not been found. In Lean, Mathlib has `Function.minimalPeriod` and `Function.IsPeriodicPt` for the period of a point under $f$, but it has no statement of the tail and the loop for a function on a finite type that this chapter could name. The statement is not in Lean yet.
 
-*Example.* With $S=\{0,\ldots,9\}$ and $f(x) = (x^2+1) \bmod 10$, start at $X_0=3$. The values are $3, 0, 1, 2, 5, 6, 7, 0$. So $X_7=X_1$. We have $\mu=1$, $\lambda=6$, and $\mu+\lambda=7\le10$.
+*Example.* With $S=\{0,\ldots,9\}$ and $f(x) = (x^2+1) \bmod 10$, start at $X_0=3$. The values are $3, 0, 1, 2, 5, 6, 7, 0$. So $X_7=X_1$, and $\mu=1$, $\lambda=6$, and $\mu+\lambda=7\le10$.
 
 *Proof.* Among $X_0, \ldots, X_m$ there are $m+1$ values in a set of $m$ elements, so two are equal. Let $j$ be the least index such that $X_j$ equals some earlier $X_i$. Then $X_0, \ldots, X_{j-1}$ are different, $i$ is the one earlier index with $X_i=X_j$, and $j\le m$. Put $\mu=i$ and $\lambda=j-i\ge1$. Then $\mu+\lambda=j\le m$, and the values $X_0, \ldots, X_{\mu+\lambda-1}=X_{j-1}$ are different. From $X_{\mu+\lambda}=X_\mu$ and the rule, induction on $t$ gives $X_{\mu+\lambda+t}=X_{\mu+t}$ for all $t\ge0$: the step is $X_{\mu+\lambda+t+1}=f(X_{\mu+\lambda+t})=f(X_{\mu+t})=X_{\mu+t+1}$. This is the claim for $n=\mu+t$. Last, a period $\lambda'<\lambda$ from the place $\mu$ would give $X_{\mu+\lambda'}=X_\mu$, and then $j$ would not be the least index with a repeat, because $\mu+\lambda'<j$. $\blacksquare$
 
@@ -152,28 +152,28 @@ For example, $T_1$: $123456789^2=15241578750190521$. Written with $20$ digits th
 *Correctness.* The claim is that the algorithm is defined for each input and stops, and that every value of $X$ stays in $0\le X<10^{10}$. Consider stage by stage.
 
 - $T_0$: if $X<5\cdot10^9$ then $X+5\cdot10^9<10^{10}$.
-- $T_1$, $T_2$, $T_5$, $T_9$: the result is a remainder mod $10^{10}$. In $T_9$ the number $X(X-1)$ is not negative because $X\ge1$ at that point (see $T_7$ below).
+- $T_1$, $T_2$, $T_5$, $T_9$: the result is a remainder mod $10^{10}$. In $T_9$ the number $X(X-1)$ is not negative, since $X(X-1)\ge0$ for every integer $X\ge0$.
 - $T_3$: if $X<10^8$ then $X+9814055677<9.92\cdot10^9<10^{10}$. Else $10^{10}-X$ lies in $1\ldots 9.9\cdot 10^{9}$.
 - $T_4$: both halves have at most $5$ digits, so the sum is below $10^{10}$.
 - $T_6$: each digit goes down or stays, so the value does not grow.
 - $T_7$: if $X<10^5$ then $X\le99999$ and $X^2+99999\le99999\cdot100000<10^{10}$, and this value is at least $99999$, so it is positive. If $X\ge10^5$ then $X-99999\ge1$. So after $T_7$ the number $X$ is at least $1$.
-- $T_8$: since $X\ge1$, at most $9$ multiplications by $10$ give $X\ge10^9$. The value is then below $10^{10}$ because the step that crosses $10^9$ starts from a value below $10^9$.
+- $T_8$: here $X\ge1$. If the run started at $T_7$ or before, $T_7$ made $X\ge1$. If the run starts at $T_8$, the second digit of $X$ is $8$, so $X\ge8\cdot10^8$. So at most $9$ multiplications by $10$ give $X\ge10^9$. The value is then below $10^{10}$ because the step that crosses $10^9$ starts from a value below $10^9$.
 
-If the stage $T_8$ had $X=0$, it would loop for ever. The proof of $T_7$ shows that this cannot happen (Exercise 3.1-4). The outer loop makes $Y+1\le10$ runs, so the algorithm stops.
+So $T_8$ always stops. The outer loop makes $Y+1\le10$ runs, so the algorithm stops.
 
 *Cost.* A run applies at most $9$ stages other than $T_8$, and $T_8$ makes at most $9$ multiplications by $10$. So a run has at most $18$ arithmetic operations, and a call has at most $10\cdot18=180$, since there are at most $10$ runs.
 
-*What goes wrong.* The theorem on loops above says that the sequence $X, f(X), f(f(X)), \ldots$ of calls ends in a loop, where $f$ is the map of this algorithm on the $10^{10}$ numbers. A run of a program from $X_0=123456789$ shows a tail of $4112$ values and then a loop of length $3178$, so $7290$ different values are met in all. The sequence is not a source of "almost infinitely many" numbers. The algorithm looks random and has the same weakness as every rule on a finite set. A start such as $X=6065038420$ is worse: it is mapped to itself.
+*What goes wrong.* The theorem on loops above says that the sequence $X, f(X), f(f(X)), \ldots$ of calls ends in a loop, where $f$ is the map of this algorithm on the $10^{10}$ numbers. Algorithm C3.3.1.8 below, applied to the start $X_0=123456789$, finds a tail of $4112$ values and then a loop of length $3178$, so $7290$ different values are met in all. The sequence is not a source of "almost infinitely many" numbers. The algorithm looks random and has the same weakness as every rule on a finite set. A start such as $X=6065038420$ is worse: it is mapped to itself.
 
 **Example C3.3.1.7 (a fixed point of the composed generator, TAOCP Section 3.1).** The number $6065038420$ is a fixed point of $f$: one call of Compose with this input returns the same number.
 
 Node: 3.1-ex-fixed-point · Lean: not yet stated
 
-*Explanation.* Here $Y=6$, so the call makes seven runs. The runs start at the stages $T_0, T_3, T_9, T_3, T_2, T_8, T_1$, in this order, because each run reads $Z$ from the number that the earlier run made. The last run ends with the start number. Nothing in the rule says that this could happen, and it is the "colossal coincidence" of the book. The book reports that the first run of the program on a computer reached it almost at once.
+*Explanation.* Here $Y=6$, so the call makes seven runs. The runs start at the stages $T_0, T_3, T_9, T_3, T_2, T_8, T_1$, in this order, because each run reads $Z$ from the number that the earlier run made. The last run ends with the start number. Nothing in the rule says that this could happen.
 
-*Check.* A program of ten lines that applies the ten stages as in the table above returns $6065038420$ for the input $6065038420$, and the list of the seven values of $Z$ is $0, 3, 9, 3, 2, 8, 1$.
+*Check.* The value of $X$ after each run, with the $Z$ that started the run, is: $Z=0$, $0323372207$; $Z=3$, $1905867781$; $Z=9$, $3319967479$; $Z=3$, $1226919902$; $Z=2$, $5870802097$; $Z=8$, $3172562687$; $Z=1$, $6065038420$. Each $Z$ is the second digit of the value before it, and the seventh run ends with the start number.
 
-**Algorithm C3.3.1.8 (the period of a sequence with two numbers of memory, TAOCP Section 3.1, exercises 3.1-6 and 3.1-7).** The input is a rule $f$ on a finite set and a start $x_0$. The output is the tail length $\mu$ and the loop length $\lambda$ of the theorem on loops, using the memory of two values of the sequence.
+**Algorithm C3.3.1.8 (the period of a sequence with two numbers of memory, TAOCP Section 3.1, exercise 3.1-6).** The input is a rule $f$ on a finite set and a start $x_0$. The output is the tail length $\mu$ and the loop length $\lambda$ of the theorem on loops, using the memory of two values of the sequence.
 
 Node: 3.1-alg-loop · Lean: not yet stated
 
@@ -224,8 +224,8 @@ The table has the 23 exercises of Section 3.1. The Markers column has the symbol
 | 3.1-9 | 14 | M | K1 | not yet stated | X2, Exercise 3.1-9 |
 | 3.1-10 | 16 | M | K7 | not yet stated | X2, Exercise 3.1-10 |
 | 3.1-11 | 26 | ▶ M | K7 | not yet stated | X2, Exercise 3.1-11 |
-| 3.1-12 | 31 | M | K7 | not yet stated | X2, Exercise 3.1-12 |
-| 3.1-13 | 32 | M | K7 | not yet stated | X2, Exercise 3.1-13 |
+| 3.1-12 | 31 | ▶ M | K7 | not yet stated | X2, Exercise 3.1-12 |
+| 3.1-13 | 42 | M | K7 | not yet stated | X2, Exercise 3.1-13 |
 | 3.1-14 | 38 | M | K7 | not yet stated | X2, Exercise 3.1-14 |
 | 3.1-15 | 15 | M | K3 | not yet stated | X2, Exercise 3.1-15 |
 | 3.1-16 | 15 |  | K3 | not yet stated | X2, Exercise 3.1-16 |
@@ -237,7 +237,7 @@ The table has the 23 exercises of Section 3.1. The Markers column has the symbol
 | 3.1-22 | 21 |  | informal | not yet stated | X2, Exercise 3.1-22 |
 | 3.1-23 | 26 | ▶ M | K1 | not yet stated | X2, Exercise 3.1-23 |
 
-Exercise 1 asks which physical methods give a fair digit, and exercise 22 asks if the values $f(0), f(1), \ldots$ of a random function make a good source: both are about what randomness means. Exercises 2 and 3 are quick computations of a probability and of a middle square, and exercise 8 asks for the full map of the two-digit middle-square method, like the table above for four digits. Exercises 4, 5, 20 and 21 are about Algorithm 3.1K. Exercises 6 and 7 are the loop theorem and the two-pointer algorithm above, and exercises 9 and 10 are the failure of the middle-square method for numbers with leading zeros. Exercises 11 to 15 study a rule $f$ chosen at random among all $m^m$ rules: how long is the loop and how many loops there are. Exercises 16 to 19 allow $X_{n+1}$ to depend on the last $k$ values, and exercise 23 gives a coding of all the rules by sequences. Exercises 13, 14, 19 and 21 are the hardest.
+Exercise 1 asks which physical methods give a fair digit, and exercise 22 asks if the values $f(0), f(1), \ldots$ of a random function make a good source: both are about what randomness means. Exercises 2 and 3 are quick computations of a probability and of a middle square, and exercise 8 asks for the full map of the two-digit middle-square method, like the table above for four digits. Exercises 4, 5, 20 and 21 are about Algorithm 3.1K. Exercise 6 is the loop theorem and the two-pointer algorithm above, and exercise 7 is a faster variant of that algorithm. Exercises 9 and 10 are the failure of the middle-square method for numbers with zeros on the left or on the right. Exercises 11 to 15 study a rule $f$ chosen at random among all $m^m$ rules: how long is the loop and how many loops there are. Exercises 16 to 19 allow $X_{n+1}$ to depend on the last $k$ values, and exercise 23 gives a coding of all the rules by sequences. Exercises 13, 14, 19 and 21 are the hardest.
 
 ### Lean
 

@@ -9,7 +9,7 @@ level: core
 kind: companion
 status: drafted
 drafted_by: writer@claude-sonnet-5-5
-reviewed_by: []
+reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## The four parameters and the jump formula
 
@@ -53,9 +53,9 @@ Node: 3.2.1-(1) · Lean: not yet stated
 
 Node: 3.2.1-(2) · Lean: not yet stated
 
-*Explanation.* Each term is the remainder of one multiplication and one addition. Every term lies in $\{0,\ldots,m-1\}$ because a remainder mod $m$ does. The case $c=0$ is a little faster. It cuts down the longest period (see Section 3.2.1.2), but a period of reasonable length is still possible.
+*Explanation.* Each term is the remainder of one multiplication and one addition. Every term lies in $\{0,\ldots,m-1\}$ because a remainder mod $m$ does. With $c=0$ the addition is saved, and the price is a shorter longest period (Section 3.2.1.2).
 
-*Example 1.* $m=10$, $X_0=a=c=7$: the terms are $7, 56 \bmod 10=6, 49 \bmod 10=9, 70 \bmod 10=0, 7, \ldots$ so the sequence is $7, 6, 9, 0, 7, 6, \ldots$, which has period $4$.
+*Example 1.* $m=9$, $a=4$, $c=2$, $X_0=4$: the terms are $4$, $18 \bmod 9=0$, $2$, $10 \bmod 9=1$, $6$, $26 \bmod 9=8$, $34 \bmod 9=7$, $30 \bmod 9=3$, $14 \bmod 9=5$, $22 \bmod 9=4$. So the sequence is $4, 0, 2, 1, 6, 8, 7, 3, 5, 4, \ldots$, which has period $9$ and visits every residue.
 
 *Example 2.* $m=16$, $a=5$, $c=0$, $X_0=3$: $3, 15, 75 \bmod 16=11, 55 \bmod 16=7, 35 \bmod 16=3$. The period is $4$ and the sequence is multiplicative.
 
@@ -65,7 +65,7 @@ Node: 3.2.1-def-period · Lean: not yet stated
 
 *Explanation.* A linear congruential sequence is a sequence $X_{n+1}=f(X_n)$ on the finite set $\{0,\ldots,m-1\}$, so the loop theorem of Section 3.1 applies: $\lambda\le m$ and $\mu+\lambda\le m$. A useful sequence has a long period. The best possible case is $\lambda=m$.
 
-*Example.* The sequence $m=10$, $a=2$, $c=0$, $X_0=1$ is $1, 2, 4, 8, 6, 2, 4, 8, 6, \ldots$ with $\mu=1$ and $\lambda=4$. The sequence $m=16$, $a=5$, $c=3$, $X_0=1$ above has $\mu=0$ and $\lambda=16=m$.
+*Example.* The sequence $m=12$, $a=2$, $c=1$, $X_0=0$ is $0, 1, 3, 7, 15 \bmod 12=3, 7, 3, \ldots$ with $\mu=2$ and $\lambda=2$. The sequence $m=16$, $a=5$, $c=3$, $X_0=1$ above has $\mu=0$ and $\lambda=16=m$.
 
 **Definition C3.3.2.1.5 (the number $b$, TAOCP eq. 3.2.1(4)).** The letter $b$ stands for $a-1$ in the whole chapter.
 
@@ -83,7 +83,7 @@ Node: 3.2.1-(5) · Lean: not yet stated
 
 *Example.* $m=10$, $a=1$, $c=4$, $X_0=3$ gives $3, 7, 1, 5, 9, 3$, and the differences are all $4$. With $a=0$, $c=6$ and $X_0=2$ the sequence is $2, 6, 6, 6, \ldots$.
 
-*Proof.* For $a=1$ we use induction on $n$. For $n=0$ the claim is $X_0=X_0 \bmod m$, true since $0\le X_0<m$. If $X_n=(X_0+nc) \bmod m$, then $X_{n+1}=(X_n+c) \bmod m=(X_0+nc+c) \bmod m$, since adding a multiple of $m$ inside does not change the remainder. For $a=0$, $X_{n+1}=c \bmod m=c$ for each $n\ge0$ because $0\le c<m$. $\blacksquare$
+*Proof.* For $a=1$ the proof is by induction on $n$. For $n=0$ the claim is $X_0=X_0 \bmod m$, true since $0\le X_0<m$. If $X_n=(X_0+nc) \bmod m$, then $X_{n+1}=(X_n+c) \bmod m=(X_0+nc+c) \bmod m$, since adding a multiple of $m$ inside does not change the remainder. For $a=0$, $X_{n+1}=c \bmod m=c$ for each $n\ge0$ because $0\le c<m$. $\blacksquare$
 
 **Theorem C3.3.2.1.7 (the jump formula, TAOCP eq. 3.2.1(6)).** Let $a\ge2$ and $b=a-1$. The terms $Z_j=X_{jk}$ (every $k$th term) form a linear congruential sequence with multiplier $a^k \bmod m$, increment $S_kc \bmod m$ and start $X_0$, where $S_k=(a^k-1)/b=1+a+\cdots+a^{k-1}$. Also, for all $n\ge0$ and $k\ge0$,
 $$X_{n+k}=\bigl(a^kX_n+S_k\,c\bigr) \bmod m.$$
@@ -105,7 +105,7 @@ $$X_n=(AY_n+X_0) \bmod m,\qquad A=(X_0b+c) \bmod m.$$
 
 Node: 3.2.1-(8) · Lean: not yet stated
 
-*Explanation.* The sequence $Y_n$ depends on $m$ and $a$ only. The constant $A$ takes all the dependence on $c$ and $X_0$. In the case $c=1$ and $X_0=0$ we have $A=1$ and $X_n=Y_n$. If $A$ is prime to $m$, the map $y\mapsto Ay+X_0$ is a bijection of $\{0,\ldots,m-1\}$, so the period of $X_n$ equals the period of $Y_n$. Section 3.2.1.2 builds the proof of the full-period theorem on this reduction.
+*Explanation.* The sequence $Y_n$ depends on $m$ and $a$ only. The constant $A$ takes all the dependence on $c$ and $X_0$. In the case $c=1$ and $X_0=0$ the constant is $A=1$ and $X_n=Y_n$. If $A$ is prime to $m$, the map $y\mapsto Ay+X_0$ is a bijection of $\{0,\ldots,m-1\}$, so the period of $X_n$ equals the period of $Y_n$. Section 3.2.1.2 builds the proof of the full-period theorem on this reduction.
 
 *Example.* Take $m=16$, $a=5$, $c=3$, $X_0=1$. Then $A=(1\cdot4+3) \bmod 16=7$. The sequence $Y_n$ for $n=0,\ldots,16$ is $0, 1, 6, 15, 12, 13, 2, 11, 8, 9, 14, 7, 4, 5, 10, 3, 0$. The values $7Y_n+1 \bmod 16$ are $1, 8, 11, 10, 5, 12, 15, 14, 9, 0, 3, 2, 13, 4, 7, 6, 1$, the sequence $X_n$. For $n=2$: $7\cdot6+1=43=2\cdot16+11$, so $X_2=11$.
 
@@ -119,7 +119,7 @@ Node: 3.2.1-thm-pure · Lean: not yet stated
 
 *Explanation.* Two reasons make the case $\gcd(a,m)=1$ the one that matters. The sequence never has a tail, so no start is wasted, and, as exercise 3.2.1-3 argues, the values are handicapped when $a$ and $m$ share a factor. The proof uses that the step $g(x)=(ax+c) \bmod m$ is a bijection of $\{0,\ldots,m-1\}$ when $a$ is a unit mod $m$.
 
-*Example.* $m=10$, $a=3$, $c=1$, $X_0=2$: $2, 7, 2, \ldots$ has $\mu=0$ and $\lambda=2$. But $m=10$, $a=2$, $c=0$, $X_0=1$ has $\gcd(2,10)=2$ and the tail $1$, so $X_0=1$ never comes back.
+*Example.* $m=10$, $a=3$, $c=1$, $X_0=2$: $2, 7, 2, \ldots$ has $\mu=0$ and $\lambda=2$. But the sequence $m=12$, $a=2$, $c=1$, $X_0=0$ of Definition C3.3.2.1.4 has $\gcd(2,12)=2$ and the tail $0, 1$.
 
 *Proof.* Since $\gcd(a,m)=1$ there is an integer $a'$ with $aa'\equiv1 \pmod m$ (P6). The map $h(y)=(a'(y-c)) \bmod m$ satisfies $h(g(x))=x$ for each $x$ in $0\ldots m-1$. So $g$ is injective. Suppose $\mu\ge1$. By the loop theorem $X_{\mu+\lambda}=X_\mu$, so $g(X_{\mu+\lambda-1})=g(X_{\mu-1})$, and $g$ injective gives $X_{\mu+\lambda-1}=X_{\mu-1}$. The indices $\mu-1$ and $\mu+\lambda-1$ are different and both are at most $\mu+\lambda-1$, but the values $X_0,\ldots,X_{\mu+\lambda-1}$ are all different. This is a contradiction, so $\mu=0$. $\blacksquare$
 
@@ -173,7 +173,7 @@ The table has the 5 exercises of Section 3.2.1.
 | 3.2.1-4 | 11 |  | K1 | not yet stated | X2, Exercise 3.2.1-4 |
 | 3.2.1-5 | 20 | M | K3 | not yet stated | X2, Exercise 3.2.1-5 |
 
-Exercise 1 asks for an example of a sequence for which $X_0$ does not come back, and the second example of the theorem on tails is one. Exercise 2 is the theorem on tails, and exercise 3 explains why $\gcd(a,m)>1$ is poor. Exercise 4 is the jump formula, proved above. Exercise 5 asks for a formula that goes backward in the sequence.
+Exercise 1 asks for a sequence in which $X_0$ does not come back. Exercise 2 is the theorem on tails, and exercise 3 explains why $\gcd(a,m)>1$ is poor. Exercise 4 is the jump formula, proved above. Exercise 5 asks for a formula that goes backward in the sequence.
 
 ### Lean
 
@@ -181,4 +181,4 @@ The project tamnd/taocp-lean has no file for Volume 2 at the commit that the han
 
 ### Notes and history
 
-The scheme is due to D. H. Lehmer (1949), with $c=0$. The book says that the increment $c\ne0$ gives longer periods, a fact due to Thomson in 1958 and, independently, to Rotenberg in 1960. The names multiplicative and mixed congruential method are used by many authors for $c=0$ and $c\ne0$.
+D. H. Lehmer proposed the method in 1949, with $c=0$. Thomson (1958) and Rotenberg (1960) found, each on his own, that an increment $c\ne0$ can give a longer period. The sequences with $c=0$ and with $c\ne0$ are often called multiplicative and mixed.
