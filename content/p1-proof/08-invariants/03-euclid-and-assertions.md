@@ -1,0 +1,113 @@
+---
+title: Euclid's algorithm and numbered assertions
+sources: [Vel19, LLM18]
+reads_with: [LLM18:6.1, LLM18:6.2, Vel19:6.4]
+requires: [P1.5, P1.7]
+level: prereq
+kind: prereq
+status: drafted
+drafted_by: writer@claude-sonnet-5-5
+reviewed_by: []
+---
+## Euclid's algorithm and numbered assertions
+
+### Statement
+
+**The algorithm.** Algorithm 1.1E of TAOCP, in the notation of this book, takes positive integers $m$ and $n$ and has three steps.
+
+- E1. Let $r$ be the remainder of $m$ divided by $n$.
+- E2. If $r = 0$, stop with the answer $n$.
+- E3. Set $m \gets n$ and $n \gets r$, and go to E1.
+
+Write $M$ and $N$ for the values of the inputs, since $m$ and $n$ change.
+
+**Theorem P1.8.25 (Algorithm 1.1E is totally correct).** For positive integers $M$ and $N$ the algorithm stops, and the answer is $\gcd(M, N)$.
+
+*Proof.* The loop runs from E1 back to E1. At the moment when step E1 is about to run, take the invariant
+$$I:\quad m \ge 1,\ n \ge 1,\ \gcd(m, n) = \gcd(M, N).$$
+*Initialization.* At the start $m = M$ and $n = N$, so the first two parts hold, and the third is an equality. *Maintenance.* A pass computes $r$ with $m = qn + r$ and $0 \le r < n$. If $r \ne 0$, the new values are $m' = n \ge 1$ and $n' = r \ge 1$, and by the key lemma of Chapter 5, $\gcd(n, r) = \gcd(m, n) = \gcd(M, N)$. *Use at exit.* If $r = 0$, then $n \mid m$, so $\gcd(m, n) = n$ and the answer $n$ is $\gcd(M, N)$ by the invariant. *Variant.* The quantity $n$ is a natural number, and a pass that does not stop replaces $n$ by $r < n$, so it falls. By the termination theorem of Section 2, the algorithm stops. $\square$
+
+**Example P1.8.26.** For $M = 1769$ and $N = 551$ the values of $(m, n, r)$ at the successive passes are $(1769, 551, 116)$, $(551, 116, 87)$, $(116, 87, 29)$, $(87, 29, 0)$. The algorithm stops with the answer $29$ after $4$ divisions. At each row $\gcd(m, n) = 29$.
+
+**The method of numbered assertions.** The proof above has one assertion, at the head of the loop. A flow chart of an algorithm may have an assertion on each arrow. Section 1.2.1 of TAOCP states the method in this form.
+
+**Definition P1.8.27 (assertion on an arrow).** Draw the algorithm as boxes joined by arrows. An *assertion* is a statement about the values of the variables that is attached to an arrow. A set of assertions, one on each arrow, is *consistent* if three conditions hold.
+
+- *Entry.* The assertion on the arrow that enters the algorithm follows from the precondition.
+- *Step.* For each box, and for each state in which the assertion on an arrow into the box holds, the state after the box has run satisfies the assertion on the arrow that is followed. (A box that tests a condition has two exits, and the assertion on each exit may use the result of the test.)
+- *Exit.* The assertion on the arrow that leaves the algorithm implies the postcondition.
+
+**Theorem P1.8.28 (the method of assertions).** If a set of assertions is consistent, then whenever a computation passes an arrow, the assertion on that arrow is true. In particular, if the computation stops, the postcondition is true.
+
+*Proof.* Let $x_0, x_1, x_2, \dots$ be the successive states with the arrow on which the computation stands. Induction on $k$: the assertion on the arrow of $x_k$ holds in the state of $x_k$. For $k = 0$ it is the entry condition. For the step from $k$ to $k + 1$, the box that runs is the box after the arrow of $x_k$, and the step condition for this box gives the assertion on the next arrow. The exit condition then gives the postcondition at the last state. $\square$
+
+The proof is the invariant principle with one invariant for each arrow, and the invariant of a loop is the assertion at one arrow of the loop. A loop needs the assertion on at least one arrow, which *cuts* the loop, and many authors put assertions on the arrows of each box so that each step condition is one small calculation.
+
+Termination is separate. The theorem gives partial correctness. To show that the computation stops, find a variant on the cutting arrows, as in Section 2.
+
+**The extended algorithm.** The algorithm of Section 1.2.1 finds numbers $a$ and $b$ with $am + bn = \gcd(m, n)$ as well as the gcd. It has the four steps:
+
+- E1. Set $a' \gets 1$, $b' \gets 0$, $a \gets 0$, $b \gets 1$, $c \gets m$, $d \gets n$.
+- E2. Let $q$ be the quotient and $r$ the remainder of $c$ divided by $d$.
+- E3. If $r = 0$, stop. The answer is $d = \gcd(m, n)$ with $am + bn = d$.
+- E4. Set $c \gets d$, $d \gets r$, and replace $(a', a)$ by $(a, a' - qa)$ and $(b', b)$ by $(b, b' - qb)$. Go to E2.
+
+(The names are $a'$ and $b'$ for two more variables. The step E4 is a simultaneous replacement, and the new values on the right use the old values.)
+
+**Theorem P1.8.29 (the extended algorithm is totally correct).** For positive integers $m$ and $n$ the algorithm stops, with $d = \gcd(m, n)$ and $am + bn = d$.
+
+*Proof.* Put the following assertions on the arrows.
+
+- *Before E1:* $m$ and $n$ are the inputs, and $n > 0$.
+- *Before E2 (the cutting arrow):* $a'm + b'n = c$, $am + bn = d$, $d > 0$, and $\gcd(c, d) = \gcd(m, n)$.
+- *Before E3:* the same, with $q = \lfloor c / d \rfloor$ and $r = c - qd$, so $0 \le r < d$.
+- *Before E4:* the same, with $r \ne 0$.
+- *At the exit:* $am + bn = d = \gcd(m, n)$.
+
+Entry: after E1, $a'm + b'n = m = c$, $am + bn = n = d$, $d = n > 0$ and $\gcd(c, d) = \gcd(m, n)$. E2 only sets $q$ and $r$, which keeps the first four facts and adds the last. E3 sends the state to the exit if $r = 0$, and to E4 otherwise. At the exit $r = 0$ gives $c = qd$, so $\gcd(c, d) = d$, and with the fourth fact $d = \gcd(m, n)$. For E4, let the new values be marked by a bar. Then $\bar c = d$ and $\bar d = r$, and $\bar a' m + \bar b' n = am + bn = d = \bar c$. Next $\bar a m + \bar b n = (a' - qa) m + (b' - qb) n = c - q d = r = \bar d$. Also $\bar d = r > 0$ since $r \ne 0$ and $r \ge 0$. Finally $\gcd(\bar c, \bar d) = \gcd(d, r) = \gcd(c, d) = \gcd(m, n)$ by the key lemma. So the assertion before E2 holds again. The variant is $d$: it is a natural number and E4 replaces it by $r < d$. By the theorem of Section 2 the algorithm stops. $\square$
+
+**Example P1.8.30.** For $m = 1769$ and $n = 551$ the values $(a', b', a, b, c, d)$ at the arrow before E2 are
+$$(1, 0, 0, 1, 1769, 551),\ (0, 1, 1, -3, 551, 116),\ (1, -3, -4, 13, 116, 87),\ (-4, 13, 5, -16, 87, 29).$$
+In the last row $q = 3$ and $r = 0$. The algorithm stops with $d = 29$, $a = 5$, $b = -16$, and $5 \cdot 1769 - 16 \cdot 551 = 8845 - 8816 = 29$. In each row $a'm + b'n = c$ and $am + bn = d$ can be checked.
+
+### Proof
+
+**The two parts of a proof.** The proofs of this section follow the pattern of the chapter. First choose the assertion at the cutting arrow, and make it strong enough. For the extended algorithm the key is that *both* equations $a'm + b'n = c$ and $am + bn = d$ appear. With only the second, the step E4 cannot be checked, since the new value of $a$ uses $a'$. This is the strengthening of Chapter 4 again. Then check initialization, maintenance and the use at exit, and last the fall of the variant.
+
+**The assertion as a specification.** An assertion is also a design tool. To write the loop for the extended algorithm one can start from the two equations and ask what the step must do so that they keep holding. The recurrence $\bar a = a' - qa$ is the answer: it is the same recurrence that the remainders obey, applied to the coefficients.
+
+**A second algorithm.** The binary algorithm for the gcd uses halving, which is cheap on a binary machine, in place of division. Its loop is: $k \gets 0$; while $u$ and $v$ are both even, $u \gets u/2$, $v \gets v/2$, $k \gets k + 1$. Then: while $u \ne v$: if $u$ is even, $u \gets u/2$; else if $v$ is even, $v \gets v/2$; else if $u > v$, $u \gets u - v$; else $v \gets v - u$. The answer is $2^k u$. The invariant of the second loop, with $U$ and $V$ the inputs, is
+$$J:\quad u \ge 1,\ v \ge 1,\ \text{at least one of } u, v \text{ is odd},\ \gcd(U, V) = 2^k \gcd(u, v).$$
+
+*Initialization.* After the first loop, one of $u$ and $v$ is odd, and dividing both by $2$ at each pass of the first loop takes a factor $2$ out of the gcd: $\gcd(2u, 2v) = 2 \gcd(u, v)$. So $\gcd(U, V) = 2^k \gcd(u, v)$ after the first loop. *Maintenance.* If $u$ is even, then $v$ is odd, so $\gcd(u/2, v) = \gcd(u, v)$ (a common divisor of $u$ and $v$ is odd, so it divides $u / 2$). The case of $v$ even is the same. If both are odd and $u > v$, then $\gcd(u - v, v) = \gcd(u, v)$, the new $u - v$ is positive, and $v$ is still odd. The case $v > u$ is the same. *Use at exit.* If $u = v$, then $\gcd(u, v) = u$, so $\gcd(U, V) = 2^k u$. *Variant.* The quantity $u + v$ is a positive natural number, and each pass lowers it: halving an even number lowers it by half of it, and subtraction lowers it by the smaller number. So the loop stops.
+
+**Example P1.8.31.** For $(1769, 551)$ both numbers are odd, so $k = 0$, and the second loop makes $10$ passes and gives $29$. For $(48, 36)$ the first loop makes $2$ passes and gives $(12, 9)$ with $k = 2$, and the second loop makes $4$ passes: $(12, 9) \to (6, 9) \to (3, 9) \to (3, 6) \to (3, 3)$. The answer is $2^2 \cdot 3 = 12$. For $(544, 119)$ the loop makes $9$ passes and gives $17$.
+
+### Examples
+
+**Example P1.8.32 (a missing condition).** Suppose that one writes the invariant $\gcd(m, n) = \gcd(M, N)$ for Algorithm 1.1E and leaves out $n \ge 1$. The equation is still maintained, but step E1 divides by $n$, and the proof that the step can run needs $n \ne 0$. A condition of this kind is found when one tries to prove the step condition for E1: the proof does not go through until the condition is added.
+
+**Example P1.8.33 (the numbers of Bezout are not unique).** For $(1769, 551)$ the algorithm gives $a = 5$ and $b = -16$. The numbers $a = 5 + 551 = 556$ and $b = -16 - 1769 = -1785$ also work: $556 \cdot 1769 - 1785 \cdot 551 = 983564 - 983535 = 29$. The assertion $am + bn = d$ says only that the numbers work. A further assertion is needed to say that they are small, as in Exercise 8.
+
+**Example P1.8.34 (the number of steps).** The algorithm 1.1E on $(m, n)$ makes $T$ divisions and, counted by the steps E1 to E3, $3T - 1$ steps in all. For $(1769, 551)$ it makes $T = 4$ divisions and $11$ steps.
+
+### Exercises
+
+1. [10] Run Algorithm 1.1E on $(2024, 1024)$, writing $(m, n, r)$ at each pass, and check that $\gcd(m, n)$ is the same in each row.
+2. [12] Run the extended algorithm on $(391, 299)$ and write the six variables at the arrow before E2 at each pass. Check both equations in each row.
+3. [14] State the invariant of Algorithm 1.1E, and prove it is true after one pass by the key lemma.
+4. [14] In the proof of the extended algorithm, check the step E4 for the second row of the example, with $q = 4$.
+5. [15] Run the binary algorithm on $(48, 36)$ and on $(100, 75)$, and give the final answer in each case.
+6. [M18] Prove that the binary algorithm stops, with the variant $u + v$, and that the variant falls at each of the four cases of the second loop.
+7. [M20] Give a flow chart with a set of assertions that satisfies the entry and the exit condition but not the step condition for one box, and in which the assertion on some arrow is false in a run.
+8. [M20] Prove by induction on the passes that at the arrow before E2 of the extended algorithm $a' a \le 0$ and $b' b \le 0$ (the coefficients alternate in sign), and check this for $(1769, 551)$.
+9. [M25] Give the assertions for a loop that computes the sum of the digits of a natural number, in the form of the method of this section (one assertion for each arrow), and prove the step condition for each box.
+10. [M25] Prove that Algorithm 1.1E makes at most $n$ divisions on the input $(m, n)$, using the variant. Find inputs for which the number of divisions equals $n$ when $n = 1$, $2$ and $3$, and compare with the $4$ divisions for $(1769, 551)$, where $n = 551$.
+
+### Lean
+
+The project has the proofs of this chapter in Lean. For Algorithm 1.1E the file for Section 1.1 states `TAOCP.S1_1.E.terminates` (the algorithm stops for all positive inputs), `TAOCP.S1_1.E.correct` (the output is `Nat.gcd m n`) and `TAOCP.S1_1.E.euclidSteps_le` (the number of divisions is at most `n`). For the extended algorithm the file for Section 1.2.1 defines `AlgInv`, a predicate with one clause for each label (this is the set of numbered assertions), `algInv_step` (the step condition for each box), `phi` (the variant, a function to `ℕ`), `phi_step_lt` (that it falls) and `halts_of_algInv` (the algorithm stops from every state that satisfies the assertions). Chapter 9 reads these files.
+
+### Notes and history
+
+The method of attaching assertions to the arrows of a flow chart is due to Goldstine and von Neumann (1947) and, in the form with the proof by induction, to Floyd (1967). TAOCP Section 1.2.1 uses it for Algorithm E, with the assertions numbered in a figure, and states the induction as the single condition that makes the assertions consistent. The binary algorithm for the gcd has an early form in ancient Chinese mathematics, and it was described for computers in the 1960s, which is why it is also called the algorithm of Stein. TAOCP studies it in Section 4.5.2.
