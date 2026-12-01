@@ -12,7 +12,7 @@ reviewed_by: []
 
 **Exercise 2.1-1.** The run from $0$ is $0, 3, 6, 9, 2, 5, 8, 1, 4, 7, 0$, so it visits all ten states, because $\gcd(3, 10) = 1$ and $3k \bmod 10$ takes each value once for $k = 0, \dots, 9$. The run from $5$ is $5, 8, 1, 4, 7, 0, 3, 6, 9, 2, 5$, with the same cycle.
 
-**Exercise 2.1-2.** A step must fix each element of $\Omega$. For $f(n) = n + 1$ we have $f(n) \ne n$ for each $n$, so no $n$ can be in $\Omega$. So $\Omega = \emptyset$, and then no run halts.
+**Exercise 2.1-2.** A step must fix each element of $\Omega$. For $f(n) = n + 1$, $f(n) \ne n$ for each $n$, so no $n$ can be in $\Omega$. So $\Omega = \emptyset$, and then no run halts.
 
 **Exercise 2.1-3.** Put $m \ge 0$. By the theorem on two runs in a row, $f^{j+m}(q) = f^m(f^j(q)) = f^m(f^{j'}(q')) = f^{j'+m}(q')$. So the run of $q$ after $j$ steps and the run of $q'$ after $j'$ steps are the same sequence.
 

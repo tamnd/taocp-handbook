@@ -60,7 +60,7 @@ Lean: `TAOCP.MIX.Word.load` with `TAOCP.MIX.Word.mag_load`, `TAOCP.MIX.Word.sign
 
 Lean: `TAOCP.MIX.Word.store`, with `TAOCP.MIX.Word.mag_store`, `TAOCP.MIX.Word.sign_store`, `TAOCP.MIX.Word.store_high`, `TAOCP.MIX.Word.store_low` and `TAOCP.MIX.Word.load_store`. The model has `TAOCP.MIX.State.execStore`.
 
-**Theorem P7.3.31 (multiplication).** The instruction MUL with the cell value $v$ and the field value of the word $w$ takes the product of the magnitudes $|a|\,|v|$, writes its high five bytes into A and its low five bytes into X. Both signs are the product of the sign of A and the sign of $v$, also for the product zero. No overflow is possible, because $|a|\,|v| \le (b^5 - 1)^2 < b^{10}$.
+**Theorem P7.3.31 (multiplication).** Let $v$ be the value of the field $F$ of the cell $M$. The instruction MUL takes the product of the magnitudes $|a|\,|v|$, writes its high five bytes into A and its low five bytes into X. Both signs are the product of the sign of A and the sign of $v$, also for the product zero. No overflow is possible, because $|a|\,|v| \le (b^5 - 1)^2 < b^{10}$.
 
 *Proof.* Write $P = |a|\,|v|$. Then $P = qb^5 + r$ with $q = \lfloor P / b^5 \rfloor$ and $0 \le r < b^5$, and $q < b^5$ since $P < b^{10}$. A gets $q$ and X gets $r$. $\square$
 
@@ -70,7 +70,7 @@ Lean: `TAOCP.MIX.Word.mul` returns the pair and `TAOCP.MIX.State.execMul` execut
 
 **Theorem P7.3.33 (division).** Let the pair A, X have the magnitude $N = |a|\,b^5 + |x|$ and let the divisor have the value $v$. If $|v| > |a|$ the instruction DIV puts the quotient $\lfloor N / |v| \rfloor$ in A with the sign of the product of the sign of A and the sign of $v$, and it puts the remainder $N \bmod |v|$ in X with the sign of A. If $|v| \le |a|$ the quotient does not fit in a word. The model then sets OV and leaves A and X unchanged.
 
-*Proof.* We show that $\lfloor N / |v| \rfloor < b^5$ exactly when $|a| < |v|$. If $|a| \le |v| - 1$ then $N \le (|v| - 1) b^5 + (b^5 - 1) < |v|\,b^5$, so the quotient is below $b^5$. If $|a| \ge |v|$ then $N \ge |v|\,b^5$, so the quotient is at least $b^5$. When the quotient fits, $N = q|v| + r$ with $0 \le r < |v|$ is the division with remainder. $\square$
+*Proof.* The claim is that $\lfloor N / |v| \rfloor < b^5$ exactly when $|a| < |v|$. If $|a| \le |v| - 1$ then $N \le (|v| - 1) b^5 + (b^5 - 1) < |v|\,b^5$, so the quotient is below $b^5$. If $|a| \ge |v|$ then $N \ge |v|\,b^5$, so the quotient is at least $b^5$. When the quotient fits, $N = q|v| + r$ with $0 \le r < |v|$ is the division with remainder. $\square$
 
 Lean: `TAOCP.MIX.Word.div` returns `none` when the magnitude of the divisor is at most the magnitude of A, and `TAOCP.MIX.State.execDiv` then sets `ov`.
 
