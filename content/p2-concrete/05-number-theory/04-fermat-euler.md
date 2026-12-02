@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Powers modulo $m$ are periodic, because there are only $m$ residue classes, and the question is how long the period is. For a prime modulus Fermat's theorem answers it; it is Theorem 1.2.4F of TAOCP. For any modulus, Euler's theorem answers it with Euler's function $\varphi$ in place of $p - 1$. Wilson's theorem is about products instead of powers: it computes $(p - 1)! \bmod p$ and characterizes the primes by the result. All three rest on one idea: multiplication by a number coprime to $m$ permutes the residue classes that are coprime to $m$, so the product of the classes does not change.
+The powers $a, a^2, a^3, \dots$ modulo $m$ must repeat, since there are only $m$ residue classes; the question is when. For a prime $p \nmid a$, Fermat's theorem, Theorem 1.2.4F of TAOCP, says that $a^{p-1} \equiv 1 \pmod p$. Euler's theorem says the same for any modulus and $a \perp m$, with Euler's function $\varphi(m)$ in place of $p - 1$. Both rest on one idea: multiplication by a number coprime to $m$ permutes the classes coprime to $m$, so their product does not change. Wilson's theorem computes $(p - 1)! \bmod p$ by pairing each class with its inverse, and the result characterizes the primes.
 
 **Theorem P2.5.64 (Fermat's theorem).** Let $p$ be prime. For each integer $a$,
 $$a^p \equiv a \pmod{p}.$$
@@ -70,7 +70,7 @@ Lean: `Nat.ModEq.pow_totient` and `ZMod.pow_totient` in Mathlib.
 
 *Proof.* See the proof section. $\square$
 
-Wilson's theorem computes the product of all nonzero classes modulo $p$ by pairing each class with its inverse.
+Wilson's theorem turns from powers to the product of all nonzero classes.
 
 **Theorem P2.5.72 (Wilson's theorem).** An integer $n \ge 2$ is prime if and only if $(n - 1)! \equiv -1 \pmod{n}$.
 
@@ -94,7 +94,7 @@ This proves the theorem for $a \ge 1$. For $a = 0$ it is clear. For $a < 0$, use
 $$x \bmod mn \;\mapsto\; (x \bmod m, \; x \bmod n)$$
 is a one to one correspondence between the $mn$ classes modulo $mn$ and the $mn$ pairs of classes. A number $x$ is coprime to $mn$ if and only if it is coprime to $m$ and to $n$, since a prime divides $mn$ only if it divides $m$ or $n$. Also $x \perp m$ depends only on $x \bmod m$, since $\gcd(x, m) = \gcd(x \bmod m, m)$. So the correspondence maps the classes coprime to $mn$ onto the pairs of a class coprime to $m$ and a class coprime to $n$. There are $\varphi(m)\varphi(n)$ such pairs. The product formula follows from the lemma on prime powers: the prime powers $p^{e_p}$ of $n$ are pairwise coprime.
 
-**The divisor sum.** Each class of numbers with the same gcd has the size of some $\varphi$. Sort the $n$ numbers $k \in \{1, \dots, n\}$ by the value of $\gcd(k, n)$. For a divisor $g$ of $n$, the numbers $k$ with $\gcd(k, n) = g$ are $k = g j$ with $1 \le j \le n/g$ and $\gcd(j, n/g) = 1$, by the rule $\gcd(gj, g \cdot n/g) = g \gcd(j, n/g)$ (Exercise 4 of Section 5.1). There are $\varphi(n/g)$ of them. So $n = \sum_{g \mid n} \varphi(n/g)$. As $g$ runs over the divisors of $n$, so does $d = n/g$.
+**The divisor sum.** Each class of numbers with the same gcd has the size of some $\varphi$. Sort the $n$ numbers $k \in \{1, \dots, n\}$ by the value of $\gcd(k, n)$. For a divisor $g$ of $n$, the numbers $k$ with $\gcd(k, n) = g$ are $k = g j$ with $1 \le j \le n/g$ and $\gcd(j, n/g) = 1$, by the rule $\gcd(gj, g \cdot n/g) = g \gcd(j, n/g)$ (Exercise 5.1-4). There are $\varphi(n/g)$ of them. So $n = \sum_{g \mid n} \varphi(n/g)$. As $g$ runs over the divisors of $n$, so does $d = n/g$.
 
 **Euler's theorem.** Let $r_1, \dots, r_{\varphi(m)}$ be the numbers in $\{1, \dots, m\}$ that are coprime to $m$. The numbers $a r_i \bmod m$ are coprime to $m$, since $a$ and $r_i$ are. They are different, by Law B. So they are the $r_i$ in another order. Multiply them all:
 $$a^{\varphi(m)} r_1 \cdots r_{\varphi(m)} \equiv r_1 \cdots r_{\varphi(m)} \pmod{m}.$$
@@ -141,15 +141,15 @@ Exercises 1 and 2 compute with the product formula and Fermat's theorem; Exercis
 
 ### Lean
 
-Mathlib counts the integers $a < n$ with $a \perp n$, where the text counts $1 \le k \le n$. For $n \ge 1$ the two counts agree, since $0 \perp n$ only for $n = 1$, and then the text counts $k = 1$ in its place. The library proves the values at primes and prime powers, multiplicativity, the product formula and the divisor sum.
+Mathlib counts the integers $a < n$ with $a \perp n$, where the text counts $1 \le k \le n$. For $n \ge 2$ the two counts agree, since neither $0$ nor $n$ is coprime to $n$; for $n = 1$ both are $1$, with $0$ counted in one and $1$ in the other. The library proves the values at primes and prime powers, multiplicativity, the product formula and the divisor sum.
 
 Fermat's theorem is proved in the ring of residue classes modulo $p$, as $x^p = x$, and in the integers as $a^{p-1} \equiv 1$. Euler's theorem exists in both settings, and Wilson's theorem is proved in both directions. Theorem 1.2.4F is an instance of the library theorem for $x^p = x$.
 
 ### Notes and history
 
-Fermat stated his theorem in a letter of 1640 without proof. Euler gave the first published proofs, in the 1730s and 1740s, and in 1763 the general theorem with the function $\varphi$, whose name is Gauss's. The second proof above, by counting strings, is a standard proof of combinatorics; it shows why the prime $p$ matters, since a string of prime length has no period between $1$ and $p$. Wilson's theorem was announced by Edward Waring in 1770 as a result of his student John Wilson. Lagrange gave the first proof in 1771, together with the converse.
+Fermat stated his theorem in a letter of 1640 without proof. Euler gave the first published proofs, in the 1730s and 1740s, and in 1763 he proved the general theorem with the function $\varphi$, whose name is Gauss's. The second proof above, by counting strings, is a standard proof of combinatorics. It needs no algebra beyond Bézout's identity, and it shows why the prime $p$ matters, since a string of prime length has no period strictly between $1$ and $p$. Wilson's theorem was announced by Edward Waring in 1770 as a result of his student John Wilson. Lagrange gave the first proof in 1771, together with the converse.
 
-In TAOCP, Theorem 1.2.4F and its proof come with eqs. 1.2.4(6) to 1.2.4(8), and the first proof above follows that route. It returns in Section 3.2.1.2 on random number generators, and in Section 4.5.4 as the base of primality tests. Section 4.6.3 computes large powers, and Euler's theorem reduces the exponent modulo $\varphi(m)$.
+In TAOCP, Fermat's theorem returns in Section 3.2.1.2 on the period of multiplicative random number generators, and in Section 4.5.4 as the base of primality tests. Section 4.6.3 computes large powers, and Euler's theorem reduces the exponent modulo $\varphi(m)$.
 
 The table lists the results of TAOCP Section 1.2 proved in this chapter.
 

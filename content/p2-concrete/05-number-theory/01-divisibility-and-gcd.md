@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Two integers can share a factor, and most of number theory is the study of how. The first tool is the relation "divides", and the second is division with remainder, which says how far a number is from being a multiple of another. From these comes the greatest common divisor, a procedure that finds it without factoring anything (Euclid's algorithm), and a form of that procedure that writes the divisor as a sum of multiples of the two inputs. All letters stand for integers.
+Which factors do two integers have in common, and how can the largest one be found without factoring either number? The first tool is the relation "divides", and the second is division with remainder, which says how far a number is from being a multiple of another. From these come the greatest common divisor, a procedure that finds it (Euclid's algorithm), and a form of that procedure that writes the divisor as a sum of multiples of the two inputs. All letters stand for integers.
 
 **Definition P2.5.1 (divisor).** An integer $a$ divides an integer $b$ when $b = ak$ for some integer $k$. The notation is $a \mid b$. Then $a$ is a divisor of $b$, and $b$ is a multiple of $a$. When $a$ does not divide $b$, the notation is $a \nmid b$.
 
@@ -35,7 +35,7 @@ Lean: `dvd_refl`, `dvd_trans`, `Dvd.dvd.linear_comb`, `Nat.le_of_dvd` and `Nat.d
 
 *Proof.* (i) $a = a \cdot 1$. (ii) If $b = ak$ and $c = bl$, then $c = a(kl)$. (iii) If $b = ak$ and $c = al$, then $bx + cy = a(kx + ly)$. (iv) If $b = ak$ and $b \ne 0$, then $k \ne 0$, so $|k| \ge 1$ and $|b| = |a||k| \ge |a|$. (v) If $a = 0$, then $b = 0$, since $a \mid b$ means $b = 0 \cdot k$. If $a \ne 0$, then $b \ne 0$ in the same way, and (iv) gives $|a| \le |b|$ and $|b| \le |a|$. $\square$
 
-Division with remainder measures how far a number is from being a multiple of another.
+When $a$ is not a multiple of $m$, it still lies between two consecutive multiples of $m$, and the gap to the lower one is the remainder.
 
 **Theorem P2.5.5 (division with remainder).** Let $a$ and $m$ be integers with $m > 0$. There is exactly one pair of integers $q$ and $r$ with
 $$a = qm + r, \qquad 0 \le r < m.$$
@@ -79,7 +79,7 @@ Lean: `Nat.gcd` in the Lean core.
 
 *Proof.* The loop keeps $\gcd(m, n)$ fixed by the step of Euclid, and it shrinks $n$, since $m \bmod n < n$. A strictly decreasing sequence of nonnegative integers is finite, so the loop stops. At the end $n = 0$, and $\gcd(m, 0) = m$. $\square$
 
-A stronger statement is true, and it is the one that makes the gcd useful: it is a combination of the inputs.
+The algorithm gives more than the value of the gcd. With a little bookkeeping it writes the gcd as a combination of the two inputs, and that fact is what makes the gcd useful.
 
 **Theorem P2.5.11 (Bézout's identity).** For all integers $m$ and $n$, there are integers $a$ and $b$ with
 $$am + bn = \gcd(m, n).$$

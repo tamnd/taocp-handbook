@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Every integer greater than $1$ is made of primes, and the point is not only that a factorization exists but that it is unique: each integer then has a well defined list of exponents, and questions about divisors, gcds and factorials become questions about these lists. The exponent list also gives the exact power of a prime in $n!$, which is eq. 1.2.5(8). The letter $p$ always stands for a prime.
+Every integer greater than $1$ is a product of primes in only one way, so each integer has a well defined list of exponents, and questions about divisors, gcds and factorials become questions about these lists. The supply of primes never runs out, and the exponent list also gives the exact power of a prime in $n!$, which is eq. 1.2.5(8). The letter $p$ always stands for a prime.
 
 **Definition P2.5.26 (prime).** An integer $p \ge 2$ is prime when its only positive divisors are $1$ and $p$. An integer $n \ge 2$ that is not prime is composite. The integer $1$ is neither prime nor composite.
 
@@ -29,7 +29,7 @@ Lean: `Nat.exists_prime_and_dvd` and `Nat.minFac_prime` in Mathlib.
 
 *Proof.* The set of divisors $d \ge 2$ of $n$ holds $n$, so it has a least element $d$. If $d$ had a divisor $e$ with $1 < e < d$, then $e \mid n$ by transitivity, and $e$ would be a smaller divisor of $n$. So $d$ is prime. $\square$
 
-Uniqueness hangs on a property that composite numbers lack: a prime that divides a product divides one of the factors. Since $6 \mid 2 \cdot 3$ but $6$ divides neither factor, the property singles out primes.
+Uniqueness hangs on a property that composite numbers lack: a prime that divides a product divides one of the factors, while $6$ divides $2 \cdot 3$ and neither factor.
 
 **Lemma P2.5.30 (Euclid's lemma).** If $p \mid ab$, then $p \mid a$ or $p \mid b$. More generally, if $p$ divides a product $a_1 a_2 \cdots a_k$, then it divides one of the factors.
 
@@ -118,7 +118,7 @@ For $p = 3$: $33 + 11 + 3 + 1 = 48$. For $p = 5$: $20 + 4 = 24$. For $p = 7$: $1
 
 **Example P2.5.40.** The number of zeros at the end of $n!$ in decimal is $\min(\nu_2(n!), \nu_5(n!))$, since $10 = 2 \cdot 5$. The exponent of $5$ is the smaller one, since each term $\lfloor n/5^k \rfloor$ is at most the term $\lfloor n/2^k \rfloor$. So $100!$ ends in $24$ zeros, and $1000!$ ends in $200 + 40 + 8 + 1 = 249$ zeros.
 
-**Example P2.5.41.** The proof of the infinity of primes does not claim that $n! + 1$ is prime, only that its prime factors are large. For $n = 5$, $5! + 1 = 121 = 11^2$: the new prime is $11$. For $n = 4$, $4! + 1 = 25 = 5^2$. Likewise $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 = 30031$, is $59 \cdot 509$, and both factors exceed $13$, as the argument says they must.
+**Example P2.5.41.** The proof of the infinity of primes does not claim that $n! + 1$ is prime, only that its prime factors exceed $n$. For $n = 5$, $5! + 1 = 121 = 11^2$: the new prime is $11$. For $n = 4$, $4! + 1 = 25 = 5^2$. Likewise $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1 = 30031 = 59 \cdot 509$, and both factors exceed $13$, as the argument says they must.
 
 **Example P2.5.42.** The gcd and the lcm by exponents need only the two canonical forms. Take $m = 360 = 2^3 \cdot 3^2 \cdot 5$ and $n = 1001 \cdot 6 = 6006 = 2 \cdot 3 \cdot 7 \cdot 11 \cdot 13$. Then
 $$\gcd(360, 6006) = 2 \cdot 3 = 6, \qquad \operatorname{lcm}(360, 6006) = 2^3 \cdot 3^2 \cdot 5 \cdot 7 \cdot 11 \cdot 13 = 360360.$$
@@ -147,6 +147,6 @@ Legendre's formula is proved with a bound $b$ above $\log_p n$ and a sum of floo
 
 ### Notes and history
 
-Euclid proved the infinity of primes in Book IX of the *Elements*, with a product of primes plus one. The existence of the factorization is also in the *Elements*, but a clear statement and proof of its uniqueness first appear in Gauss's *Disquisitiones Arithmeticae* of 1801. Legendre gave the formula for $\nu_p(n!)$ in his *Essai sur la théorie des nombres* of 1808; TAOCP states it as eq. 1.2.5(8). Exercise 7 above is a first step to the exponent of a prime in a binomial coefficient, a question that the exercises of Section 1.2.6 of TAOCP take further.
+Euclid proved the infinity of primes in Book IX of the *Elements*, with a product of primes plus one. The existence of the factorization is also in the *Elements*, but a clear statement and proof of its uniqueness first appear in Gauss's *Disquisitiones Arithmeticae* of 1801. Legendre gave the formula for $\nu_p(n!)$ in his *Essai sur la théorie des nombres* of 1808. TAOCP states it as eq. 1.2.5(8), and several exercises of Section 1.2.5 build on it. Exercise 5.2-7 is a first step to the exponent of a prime in a binomial coefficient, a question that the exercises of Section 1.2.6 of TAOCP take further.
 
 Section 4.5.4 of TAOCP studies factoring and primality tests; the trial division of Example P2.5.28 is the first and slowest method. The distribution of primes, the prime number theorem and the sieve of Eratosthenes are topics of P6.
