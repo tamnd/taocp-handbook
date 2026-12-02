@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A proof about a MIX program has to say more than a proof about a while program: where the code starts and ends, how long it takes, and which cells it may change. The logic of the project, in `TAOCP/MIX/Logic/Hoare.lean`, differs from the logic of chapter 9 in exactly these three ways. The program is a piece of machine code with an entry and an exit address, the triple gives the time as an exact number, and it names the cells that the code may write.
+A proof about a MIX program has to say more than a proof about a while program: where the code starts and ends, how long it takes, and which cells it may change. The logic of the project, in `TAOCP/MIX/Logic/Hoare.lean`, differs from the logic of chapter 9 in exactly these three ways: its program is machine code with an entry and an exit address, and its triple gives the exact time and names the cells that the code may write.
 
 **Definition P7.12.17 (code and loaded code).** A piece of code is a list of pairs of an address and an instruction: `abbrev Code := List (ℕ × Instr)`. The code `c` is *loaded* in the memory `m`, written `c.Loaded m` (`Code.Loaded c m`), when each pair `(p, ins)` of `c` has `p < memSize` and the cell `p` of `m` decodes to `ins`. A state is *ready* at `e` for the code `c`, written `State.Ready c e s`, when the status is `running`, the program counter is `e` and the code is loaded.
 
@@ -67,9 +67,9 @@ Loops need a rule whose time is a sum over the rounds.
 
 **Theorem P7.12.34 (the loop, `Triple.loop`).** Let `I : ℕ → State b → Prop` be a family of properties. Suppose that for every `k`, `Triple c W (I (k+1)) h (tb k) h (I k)`, and that `Triple c W (I 0) h te x Q`. Then for every `n`, `Triple c W (I n) h ((∑ k ∈ range n, tb k) + te) x Q`.
 
-The proof is an induction on the number of rounds that remain.
+One round followed by the rest is a sequence, so the proof is an induction on the rounds that remain, by the rule of the sequence.
 
-*Proof.* For `n = 0` the sum is empty, and the claim is the second hypothesis. For `n + 1`, the first hypothesis for `k = n` takes `I (n+1)` to `I n` in time `tb n`. The induction hypothesis takes `I n` to `Q` at `x` in time `∑ k ∈ range n, tb k + te`. The rule of the sequence gives the time `tb n + (∑ k ∈ range n, tb k + te)`, and the sum over `range (n+1)` is the sum over `range n` plus `tb n`, so the two times are equal. $\blacksquare$
+*Proof.* Induct on `n`, with the cases `zero` and `succ`. For `n = 0` the sum is empty, and the claim is the second hypothesis. For `n + 1`, the first hypothesis for `k = n` takes `I (n+1)` to `I n` in time `tb n`. The induction hypothesis takes `I n` to `Q` at `x` in time `∑ k ∈ range n, tb k + te`. The rule of the sequence gives the time `tb n + (∑ k ∈ range n, tb k + te)`, and the sum over `range (n+1)` is the sum over `range n` plus `tb n`, so the two times are equal. $\blacksquare$
 
 The index `k` is the number of iterations that are left. It is the variant of chapter 10, as a natural number that falls by one in each iteration. The invariant `I k` is the assertion at the head `h` of the loop. This is why the rule does not need a separate argument for the termination: the family is indexed by the number of rounds, and the proof for `n` rounds exists for each `n`.
 
@@ -101,13 +101,13 @@ The rules so far combine triples; the instruction rule makes the first ones.
 
 **Example P7.12.45.** The soundness theorem is proved by induction on the derivation. Each case uses one theorem of this section: `seq` uses `Triple.seq`, `refl` uses `Triple.refl`, `conseq` uses `Triple.conseq` with `W ⊆ W`, `cases` uses `Triple.cases`, `ex` uses `Triple.exists`, `instr` uses `Triple.instr`, `loop` uses `Triple.loop` and `frame` uses `Triple.frame`.
 
-*Proof.* Induct on the derivation. In each case the hypotheses of the rule are triples that the induction hypothesis gives, and the corresponding theorem gives the triple of the conclusion. For `refl` and `instr` there is no hypothesis triple. The eight cases agree with the eight theorems. $\blacksquare$
+*Proof of `Derives.sound`.* Induct on the derivation. In each case the hypotheses of the rule are triples that the induction hypothesis gives, and the corresponding theorem gives the triple of the conclusion. For `refl` and `instr` there is no hypothesis triple. The eight cases agree with the eight theorems. $\blacksquare$
 
 ### Examples
 
 A time that does not depend on the data still allows a result that does. The three instructions `LDA 1000`, `ADD 1000` and `STA 1000` at the cells $3000$ to $3002$ double the content of the cell $1000$, and they take $2 + 2 + 2 = 6$ units for every content. Let `v` be the value of the cell, with $2|v|$ below $b^5$ so that the sum does not overflow. The triple has the form `Triple c W (fun s => s.cell 1000 = v) 3000 6 3003 (fun s => s.cell 1000 = 2 * v)` with `W = {1000}`, for each `v`. The statement is this family of triples, a theorem with the parameter `v`. The rule `Triple.exists` does not merge them into one triple with the precondition `∃ v, s.cell 1000 = v`, since it needs one postcondition for all witnesses and this postcondition names `v`. The time $6$ does not depend on `v`, so one number serves for all `v`. A time that depends on `v` is a function of `v`, and then the statement is a family of triples, one for each `v`.
 
-A loop with a count shows the loop rule at work. A loop takes $4$ units per round and $2$ units to leave. The rule `Triple.loop` with `tb k = 4` and `te = 2` gives the time $4n + 2$ for `n` rounds. For $n = 0$ the time is $2$ and for $n = 3$ it is $14$.
+For a concrete count, suppose a loop takes $4$ units per round and $2$ units to leave. The rule `Triple.loop` with `tb k = 4` and `te = 2` gives the time $4n + 2$ for `n` rounds. For $n = 0$ the time is $2$ and for $n = 3$ it is $14$.
 
 ### Exercises
 
@@ -122,7 +122,7 @@ A loop with a count shows the loop rule at work. A loop takes $4$ units per roun
 
 ### Lean
 
-All the definitions and theorems of this section are declarations of `TAOCP/MIX/Logic/Hoare.lean`, which has no `sorry`, except that `State.fetch` and `State.advance` are in `TAOCP/MIX/Logic/Step.lean`. The file also has the case split, the existential rule, the rule that puts facts independent of the state into the context (`Triple.hyp`), the two rules `Triple.code_mono` and `Triple.code_pre` that change the code, and the soundness theorem. The statement of the loop rule in the source is
+All the definitions and theorems of this section are declarations of `TAOCP/MIX/Logic/Hoare.lean`, which has no `sorry`, except that `State.fetch` and `State.advance` are in `TAOCP/MIX/Logic/Step.lean`. The file also has the rules that split cases, fix a witness, move facts free of the state into the context, and change the code. The statement of the loop rule in the source is
 
 ```lean
 theorem loop {I : ℕ → State b → Prop} {h te : ℕ} {tb : ℕ → ℕ}

@@ -43,11 +43,13 @@ A program is stored as words in memory, so an instruction has to be turned into 
 
 **Theorem P7.12.13 (the run is additive).** The project states it as `State.run_add`: for all `m`, `n` and `s`, `State.run (m + n) s = State.run n (State.run m s)`.
 
-*Proof.* Induct on `m`. For `m = 0` the left side is `State.run n s` and the right side is `State.run n (State.run 0 s) = State.run n s`. For the step, `run (m + 1 + n) s = run (m + n) s.step` by the equation of `run`, which is `run n (run m s.step)` by the hypothesis applied to the state `s.step`, which is `run n (run (m+1) s)`. $\blacksquare$
+The proof peels off the first step and applies the claim for $m$ to the state after it, so it is made for all states at once.
 
-The idea is that `run` applies `step` one instruction at a time, so running $m$ steps and then $n$ steps is the same as running $m+n$. The theorem lets a proof split a run in two pieces and reason about each. Section 2 uses it for the rule of the sequence.
+*Proof.* Induct on `m`, for all `s`. For `m = 0` the left side is `State.run n s` and the right side is `State.run n (State.run 0 s) = State.run n s`. For the step, `run (m + 1 + n) s = run (m + n) s.step` by the equation of `run`, which is `run n (run m s.step)` by the hypothesis applied to the state `s.step`, which is `run n (run (m+1) s)`. $\blacksquare$
 
-Last, a theorem about running time needs a clock, and the clock runs on the cost of each instruction.
+The theorem lets a proof split a run in two pieces and reason about each. Section 2 uses it for the rule of the sequence.
+
+Last, a theorem about running time needs the cost of each instruction.
 
 **Definition P7.12.14 (the time of an instruction).** In `TAOCP/MIX/Timing.lean`, the function `Instr.time` gives the time of an instruction in units of `u`, from its code `c` and its modification `f`. The values are: $1$ for NOP ($c = 0$), $2$ for ADD and SUB ($c = 1, 2$), $10$ for MUL ($c = 3$), $12$ for DIV ($c = 4$), $10$ for NUM and CHAR ($c = 5$, $f = 0, 1$) and $1$ for the other values of $f$ with $c = 5$, among them HLT with $f = 2$, $2$ for the shifts ($c = 6$), $1 + 2f$ for MOVE ($c = 7$), $2$ for the loads and stores ($c = 8$ to $33$), $1$ for the jumps and the transfers ($c = 34$ to $55$), $2$ for the comparisons ($c = 56$ to $63$), and $1$ for any other code.
 

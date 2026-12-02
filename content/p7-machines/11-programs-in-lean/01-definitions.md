@@ -118,7 +118,7 @@ After `unfold double` the goal is `2 * (m + n) = 2 * m + 2 * n`, and `omega` pro
 
 The command `#eval double (-3)` fails, which shows how strict the types are. The argument has the type `Int` and `double` wants a `Nat`, and Lean does not change a negative number into a natural number by itself. The remedy is a function on `Int`, such as `def dblInt (n : Int) : Int := 2 * n`.
 
-A pattern with two cases shows the same care. The function `pred2 : Nat → Nat` with the equations `| 0 => 0` and `| n + 1 => n` returns the predecessor, and the predecessor of $0$ is $0$. The value of `pred2 5` is $4$. Natural subtraction behaves in the same way: `3 - 5` is `0` in `Nat` and `-2` in `Int`.
+A pattern with two cases shows how a function on `Nat` must treat $0$. The function `pred2 : Nat → Nat` with the equations `| 0 => 0` and `| n + 1 => n` returns the predecessor, and the predecessor of $0$ is $0$. The value of `pred2 5` is $4$. Natural subtraction behaves in the same way: `3 - 5` is `0` in `Nat` and `-2` in `Int`.
 
 ### Exercises
 

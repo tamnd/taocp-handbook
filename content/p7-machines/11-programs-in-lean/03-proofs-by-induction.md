@@ -89,9 +89,9 @@ theorem loop_inv (I : St → Prop) (b : BExp) (c : Com)
       exact ⟨hI, by simpa using hb⟩
 ```
 
-The proof is an induction on the fuel, which counts the rounds that remain, and it has to be made for all `s` and `s'` at once, because the second run of the loop starts from a different state.
+The proof is an induction on the fuel, which bounds the number of rounds, and it has to be made for all `s` and `s'` at once, because the second run of the loop starts from a different state.
 
-*Proof.* Induct on the fuel `n`. With fuel $0$ the loop returns `none`, so the hypothesis is false. With fuel $n + 1$ the loop first evaluates the test. If the test is false, the loop returns `s` itself, so `s' = s`, `I s'` is the hypothesis `hI` and the test is false. If the test is true, the body runs in `s` with fuel `n`. If it returns `none`, the whole loop returns `none`, which is not `some s'`. If it returns `some s1`, then `I s1` holds by `hbody`, and the loop runs again from `s1` with fuel `n`. The hypothesis `ih` gives the claim for that second run, which ends in `s'`. $\blacksquare$
+*Proof.* Induct on the fuel `n`, with the cases `zero` and `succ`. With fuel $0$ the loop returns `none`, so the hypothesis is false. With fuel $n + 1$ the loop first evaluates the test. If the test is false, the loop returns `s` itself, so `s' = s`, `I s'` is the hypothesis `hI` and the test is false. If the test is true, the body runs in `s` with fuel `n`. If it returns `none`, the whole loop returns `none`, which is not `some s'`. If it returns `some s1`, then `I s1` holds by `hbody`, and the loop runs again from `s1` with fuel `n`. The hypothesis `ih` gives the claim for that second run, which ends in `s'`. $\blacksquare$
 
 The theorem is the loop rule of chapter 9, and it gives partial correctness: it says nothing when the loop does not stop, because then `exec` returns `none` for every fuel. The proof of termination is a different task, and chapter 10 treats it.
 
