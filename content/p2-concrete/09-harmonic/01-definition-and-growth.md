@@ -74,11 +74,11 @@ Two pictures carry the section. The rectangle of height $1/k$ under or over the 
 
 ### Examples
 
-**Example P2.9.9.** For $n = 10$ the bounds say $\ln 11 \le H_{10} \le 1 + \ln 10$. The values are $2.398 \le 2.929 \le 3.303$, a window of width about $0.9$.
+**Example P2.9.9.** For $n = 10$ the bounds say $\ln 11 \le H_{10} \le 1 + \ln 10$. The values are $2.398 \le 2.929 \le 3.303$.
 
 **Example P2.9.10.** The theorem on the powers of two with $m = 3$ says $2.5 \le H_8 \le 4$. The exact value is $H_8 = \frac{761}{280} \approx 2.718$, close to the lower end.
 
-**Example P2.9.11.** The numbers $\gamma_n$ for $n = 10$ and $n = 20$ are $0.62638$ and $0.60201$. Their distance to $\gamma$ is $0.0492$ and $0.0248$, so $\gamma_n - \gamma$ is below $\frac1n$ as the theorem says. In fact it is close to $\frac{1}{2n}$, as the series shows, so the bound $\frac1n$ is off by a factor of about $2$.
+**Example P2.9.11.** The numbers $\gamma_n$ for $n = 10$ and $n = 20$ are $0.62638$ and $0.60201$. Their distance to $\gamma$ is $0.0492$ and $0.0248$, so $\gamma_n - \gamma$ is below $\frac1n$ as the theorem says. In fact it is close to $\frac{1}{2n}$, as the series shows.
 
 **Example P2.9.12.** The denominator of $H_6 = \frac{49}{20}$ is $20$, which is divisible by $2^2$, and $2^2 \le 6 < 2^3$. The denominator of $H_8 = \frac{761}{280}$ is $280 = 8 \cdot 35$, which is divisible by $2^3$.
 

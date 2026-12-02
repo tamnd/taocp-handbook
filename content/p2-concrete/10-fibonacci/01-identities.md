@@ -64,7 +64,7 @@ $$F_{m+n} = F_mF_{n+1} + F_{m-1}F_n.$$
 
 Lean: Mathlib `Nat.fib_add`, in the equivalent form `fib (m + n + 1) = fib m * fib n + fib (m + 1) * fib (n + 1)` (proved in Mathlib).
 
-*Proof.* For $n \ge 1$ compare the entries in the first row and the second column. The first row of $Q^m$ is $(F_{m+1}, F_m)$ and the second column of $Q^n$ is $(F_n, F_{n-1})^T$, so $F_{m+n} = F_{m+1}F_n + F_mF_{n-1}$. Exchange the roles of $m$ and $n$ to get $F_{m+n} = F_{n+1}F_m + F_nF_{m-1}$. This is the claim. For $n = 0$ the claim reads $F_m = F_mF_1 + F_{m-1}F_0 = F_m$. $\square$
+*Proof.* For $n \ge 1$ compare the entries of $Q^{m+n} = Q^mQ^n$ in the first row and the second column. The first row of $Q^m$ is $(F_{m+1}, F_m)$ and the second column of $Q^n$ is $(F_n, F_{n-1})^T$, so $F_{m+n} = F_{m+1}F_n + F_mF_{n-1}$. Exchange the roles of $m$ and $n$ to get $F_{m+n} = F_{n+1}F_m + F_nF_{m-1}$. This is the claim. For $n = 0$ the claim reads $F_m = F_mF_1 + F_{m-1}F_0 = F_m$. $\square$
 
 **Example P2.10.11.** For $m = 5$ and $n = 4$: $F_9 = F_5F_5 + F_4F_4 = 25 + 9 = 34$. For $m = 7$ and $n = 6$: $F_{13} = F_7F_7 + F_6F_6 = 169 + 64 = 233$.
 
@@ -75,7 +75,7 @@ Lean: Mathlib `Nat.fib_two_mul` and `Nat.fib_two_mul_add_one` (proved in Mathlib
 
 *Proof.* Put $m = n$ in the addition law: $F_{2n} = F_nF_{n+1} + F_{n-1}F_n$, and $F_{n-1} = F_{n+1} - F_n$ gives the first formula. Put $m = n + 1$: $F_{2n+1} = F_{n+1}F_{n+1} + F_nF_n$. $\square$
 
-**Example P2.10.13.** For $n = 6$: $F_{12} = 8 \cdot (26 - 8) = 144$ and $F_{13} = 64 + 169 = 233$. Two neighbouring values determine both $F_{12}$ and $F_{13}$.
+**Example P2.10.13.** For $n = 6$: $F_{12} = 8 \cdot (26 - 8) = 144$ and $F_{13} = 64 + 169 = 233$.
 
 Sums along the shallow diagonals of Pascal's triangle follow the same recurrence.
 

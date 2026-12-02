@@ -42,7 +42,7 @@ Lean: Mathlib `Real.coe_fib_eq` (proved in Mathlib).
 
 *Proof.* For $n \ge 1$ subtract the two equations of the lemma: $\phi^n - \hat\phi^n = F_n(\phi - \hat\phi) = F_n\sqrt5$. For $n = 0$ both sides are $0$. $\square$
 
-A second proof does not need the lemma. Both sides satisfy $x_{n+2} = x_{n+1} + x_n$ since $\phi^n$ and $\hat\phi^n$ do, and both give $0$ at $n = 0$ and $1$ at $n = 1$, since $\frac{\phi - \hat\phi}{\sqrt5} = 1$. A sequence is determined by its first two values and the recurrence, so the two sides agree.
+A second proof does not need the lemma. Both sides satisfy $x_{n+2} = x_{n+1} + x_n$ since $\phi^n$ and $\hat\phi^n$ do, and both give $0$ at $n = 0$ and $1$ at $n = 1$, since $\frac{\phi - \hat\phi}{\sqrt5} = 1$. A sequence is determined by its first two values and the recurrence, so the two sides agree. This is the method of linear recurrences of Chapter 2.
 
 **Example P2.10.36.** $F_{10} = \frac{\phi^{10} - \hat\phi^{10}}{\sqrt5}$. With $\phi^{10} = 122.9918\ldots$ and $\hat\phi^{10} = 0.0081\ldots$ the difference is $122.9837\ldots$, and division by $\sqrt5 = 2.2360\ldots$ gives $55.0000\ldots$.
 
@@ -54,7 +54,7 @@ Lean: not stated; Binet's formula is in Mathlib.
 
 *Proof.* Binet's formula gives $\frac{\phi^n}{\sqrt5} - F_n = \frac{\hat\phi^n}{\sqrt5}$. Since $|\hat\phi| < 1$, $|\hat\phi^n| \le 1$ for $n \ge 0$, and $\frac{1}{\sqrt5} = 0.447\ldots < \frac12$. So the difference is less than $\frac12$ in absolute value, and the integer nearest to $\phi^n/\sqrt5$ is $F_n$. $\square$
 
-**Example P2.10.38.** The table lists $\phi^n/\sqrt5$ and the error $\hat\phi^n/\sqrt5$, which is below $0.07$ and alternates in sign:
+**Example P2.10.38.** The table lists $\phi^n/\sqrt5$ and the error $\hat\phi^n/\sqrt5$:
 $$\begin{array}{c|ccccccc} n & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\ \hline F_n & 3 & 5 & 8 & 13 & 21 & 34 & 55 \\ \phi^n/\sqrt5 & 3.0652 & 4.9597 & 8.0249 & 12.9846 & 21.0095 & 33.9941 & 55.0036 \\ \hat\phi^n/\sqrt5 & 0.0652 & -0.0403 & 0.0249 & -0.0154 & 0.0095 & -0.0059 & 0.0036 \end{array}$$
 
 The same error term governs the ratios of consecutive numbers.
@@ -63,7 +63,7 @@ The same error term governs the ratios of consecutive numbers.
 
 Lean: Mathlib `Real.fib_succ_sub_goldenRatio_mul_fib` (proved in Mathlib).
 
-*Proof.* The expression $F_{n+1} - \phi F_n$ is multiplied by $\hat\phi$ at each step. For $n = 1$: $F_2 - \phi F_1 = 1 - \phi = \hat\phi$. Assume $F_{n+1} - \phi F_n = \hat\phi^n$. Then $F_{n+2} - \phi F_{n+1} = (1 - \phi)F_{n+1} + F_n = \hat\phi F_{n+1} + F_n$. Since $\phi\hat\phi = -1$, $F_n = -\phi\hat\phi F_n$, so this is $\hat\phi(F_{n+1} - \phi F_n) = \hat\phi^{n+1}$. Dividing by $F_n$ gives $\frac{F_{n+1}}{F_n} - \phi = \frac{\hat\phi^n}{F_n}$. This tends to $0$ and has the sign $(-1)^n$. $\square$
+*Proof.* By induction on $n$: the expression $F_{n+1} - \phi F_n$ is multiplied by $\hat\phi$ at each step. For $n = 1$: $F_2 - \phi F_1 = 1 - \phi = \hat\phi$. Assume $F_{n+1} - \phi F_n = \hat\phi^n$. Then $F_{n+2} - \phi F_{n+1} = (1 - \phi)F_{n+1} + F_n = \hat\phi F_{n+1} + F_n$. Since $\phi\hat\phi = -1$, $F_n = -\phi\hat\phi F_n$, so this is $\hat\phi(F_{n+1} - \phi F_n) = \hat\phi^{n+1}$. Dividing by $F_n$ gives $\frac{F_{n+1}}{F_n} - \phi = \frac{\hat\phi^n}{F_n}$. This tends to $0$ and has the sign $(-1)^n$. $\square$
 
 **Example P2.10.40.** The quotients $\frac21, \frac32, \frac53, \frac85, \frac{13}{8}, \frac{21}{13}$ are $2, 1.5, 1.6667, 1.6, 1.625, 1.6154$. They alternate around $\phi = 1.6180$; after $n = 9$ the error is $F_{10}/F_9 - \phi = \frac{55}{34} - \phi = -0.00039$.
 
@@ -85,13 +85,13 @@ Lean: not stated.
 
 **Example P2.10.45.** $F_{12} = F_6L_6 = 8 \cdot 18 = 144$. And $L_5^2 - 5F_5^2 = 121 - 125 = -4$.
 
-The Fibonacci numbers can also be the places of a numeral system: as each integer is a sum of distinct powers of $2$ in one way, it is a sum of non-consecutive Fibonacci numbers in one way.
+Fibonacci numbers can also serve as the places of a numeral system, as the powers of $2$ do.
 
 **Theorem P2.10.46 (Zeckendorf's representation).** Every integer $n \ge 1$ is a sum of Fibonacci numbers $F_{k_1} + F_{k_2} + \cdots + F_{k_r}$ with $k_1 \ge k_2 + 2$, $k_2 \ge k_3 + 2$, $\dots$, $k_r \ge 2$, and this representation is unique.
 
 Lean: Mathlib `Nat.zeckendorf`, `Nat.zeckendorf_sum_fib` and `Nat.zeckendorfEquiv` (proved in Mathlib).
 
-*Proof.* As for binary numerals, where $\sum_{k<j}2^k < 2^j$, a bound on sparse sums reduces existence and uniqueness to the largest term. The sum of a representation with the indices $k_1 \ge k_2 + 2 \ge \cdots$ is less than $F_{k_1+1}$. Prove this first by induction on $r$. For $r = 1$ the sum is $F_{k_1} < F_{k_1+1}$ if $k_1 \ge 2$. For $r > 1$ the sum of the last $r - 1$ terms is less than $F_{k_2+1} \le F_{k_1-1}$, so the whole sum is less than $F_{k_1} + F_{k_1-1} = F_{k_1+1}$.
+*Proof.* As for binary numerals, where $\sum_{k<j}2^k < 2^j$, a bound on sparse sums reduces existence and uniqueness to the largest term. The sum of a representation with $k_1 \ge k_2 + 2$, $\dots$, $k_{r-1} \ge k_r + 2$ and $k_r \ge 2$ is less than $F_{k_1+1}$. Prove this first by induction on $r$. For $r = 1$ the sum is $F_{k_1} < F_{k_1+1}$ if $k_1 \ge 2$. For $r > 1$ the sum of the last $r - 1$ terms is less than $F_{k_2+1} \le F_{k_1-1}$, so the whole sum is less than $F_{k_1} + F_{k_1-1} = F_{k_1+1}$.
 
 Existence is by strong induction on $n$. Let $F_k$ be the largest Fibonacci number with $k \ge 2$ and $F_k \le n$. Then $n < F_{k+1}$, so $n - F_k < F_{k+1} - F_k = F_{k-1}$. If $n - F_k = 0$ the representation is $F_k$. Otherwise it has, by induction, a representation whose largest index $j$ has $F_j \le n - F_k < F_{k-1}$, so $j \le k - 2$. Adding $F_k$ gives a representation of $n$.
 
@@ -101,7 +101,7 @@ The existence proof is an algorithm.
 
 **Method (the greedy method).** To find the representation of $n \ge 1$, repeat: find the largest $F_k \le n$ with $k \ge 2$, record $k$, replace $n$ by $n - F_k$, and stop when $n = 0$. The proof of the theorem shows that the recorded indices differ by at least $2$, and the loop stops since $n$ falls.
 
-For $n = 100$ the Fibonacci numbers up to $100$ are $1, 2, 3, 5, 8, 13, 21, 34, 55, 89$. The largest one at most $100$ is $89 = F_{11}$, and $100 - 89 = 11$. The largest one at most $11$ is $8 = F_6$, and $11 - 8 = 3$. Then $3 = F_4$. So $100 = F_{11} + F_6 + F_4 = 89 + 8 + 3$. The indices $11, 6, 4$ differ by at least $2$.
+A run for $n = 100$: the Fibonacci numbers up to $100$ are $1, 2, 3, 5, 8, 13, 21, 34, 55, 89$. The largest one at most $100$ is $89 = F_{11}$, and $100 - 89 = 11$. The largest one at most $11$ is $8 = F_6$, and $11 - 8 = 3$. Then $3 = F_4$. So $100 = F_{11} + F_6 + F_4 = 89 + 8 + 3$. The indices $11, 6, 4$ differ by $5$ and $2$.
 
 **Example P2.10.47.** Written as strings of digits at the places $F_k, F_{k-1}, \dots, F_2$, the numbers $1, \dots, 12$ are
 $$\begin{array}{c|cccccccccccc} n & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\ \hline \text{digits} & 1 & 10 & 100 & 101 & 1000 & 1001 & 1010 & 10000 & 10001 & 10010 & 10100 & 10101 \end{array}$$

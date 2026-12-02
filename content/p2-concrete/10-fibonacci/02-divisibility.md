@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Which Fibonacci numbers divide which? The indices decide: the gcd of two Fibonacci numbers is the Fibonacci number of the gcd of the indices. The same tools give the periodicity modulo $m$ and Lamé's theorem on the worst case of Euclid's algorithm. Two lemmas come first: neighbouring Fibonacci numbers are coprime, and $F_m$ divides $F_{km}$.
+Which Fibonacci numbers divide which? The indices decide: the gcd of two Fibonacci numbers is the Fibonacci number of the gcd of the indices. The same tools give the periodicity modulo $m$ and Lamé's theorem on the worst case of Euclid's algorithm.
 
 **Lemma P2.10.18 (consecutive numbers are coprime).** For every $n \ge 0$, $\gcd(F_n, F_{n+1}) = 1$.
 
@@ -64,7 +64,7 @@ Lean: not stated.
 $$\begin{array}{c|ccccccccccc} m & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 \\ \hline \alpha(m) & 3 & 4 & 6 & 5 & 12 & 8 & 6 & 12 & 15 & 10 & 12 \\ \pi(m) & 3 & 8 & 6 & 20 & 24 & 16 & 12 & 24 & 60 & 10 & 24 \end{array}$$
 For $m = 5$ the sequence $F_n \bmod 5$ is $0, 1, 1, 2, 3, 0, 3, 3, 1, 4, 0, 4, 4, 3, 2, 0, 2, 2, 4, 1$ and then it repeats, with the period $20$ and the zeros at the multiples of $5$. For $m = 10$ the period is $60$, which is why the last digits of the Fibonacci numbers repeat every $60$ terms.
 
-Fibonacci numbers also measure Euclid's algorithm: many divisions force large numbers, and the slowest case has every quotient equal to $1$.
+Fibonacci numbers also measure Euclid's algorithm: many divisions force large numbers.
 
 **Theorem P2.10.27 (Lamé).** Let $a > b \ge 1$ be integers, and suppose that Euclid's algorithm on $(a, b)$ makes exactly $n$ divisions, the last one with remainder $0$. Then $b \ge F_{n+1}$ and $a \ge F_{n+2}$.
 
@@ -86,7 +86,7 @@ Cassini's identity gives the coprimality, the addition law the multiples, and th
 
 ### Exercises
 
-Exercises 1, 6 and 8 check the theorems on small cases. Exercises 2, 4 and 7 use the gcd law to find the Fibonacci numbers divisible by a given $m$, and exercise 3 asks for a proof that avoids it. Exercise 5 tests the sharpness of Lamé's theorem, and exercise 9 is a Cassini-type identity with a second index.
+Exercises 1, 6 and 8 check the theorems on small cases. Exercises 2 and 7 find the Fibonacci numbers divisible by $2$, $4$ and $5$, exercise 4 is a gcd with $F_{n-1} + F_{n+1}$, and exercise 3 asks for a proof that avoids the gcd law. Exercise 5 tests the sharpness of Lamé's theorem, and exercise 9 is a Cassini-type identity with a second index.
 
 1. [10] Find $\gcd(F_{24}, F_{36})$ with the gcd law, and check it by the values $F_{24} = 46368$ and $F_{36} = 14930352$.
 2. [M15] Prove that $F_n$ is even if and only if $3 \mid n$, and that $F_n$ is divisible by $4$ if and only if $6 \mid n$.

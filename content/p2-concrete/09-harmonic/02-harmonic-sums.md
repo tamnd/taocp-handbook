@@ -48,7 +48,7 @@ $$H_n = \sum_{k=1}^{n}(-1)^{k+1}\frac{1}{k}\binom{n}{k}.$$
 
 Lean: not stated.
 
-*Proof.* The right side satisfies $T_n = T_{n-1} + \frac1n$. Call the right side $T_n$. For $n \ge 2$, Pascal's rule splits $\binom nk = \binom{n-1}{k} + \binom{n-1}{k-1}$, so $T_n = T_{n-1} + \sum_{k=1}^n(-1)^{k+1}\frac1k\binom{n-1}{k-1}$, where $T_{n-1}$ is the part with $\binom{n-1}{k}$ (the term $k = n$ vanishes). Absorption gives $\frac1k\binom{n-1}{k-1} = \frac1n\binom nk$. So the second sum is $\frac1n\sum_{k=1}^n(-1)^{k+1}\binom nk = \frac1n\bigl(1 - (1-1)^n\bigr) = \frac1n$, by the binomial theorem. Then $T_n = T_{n-1} + \frac1n$ with $T_1 = 1$, and $T_n = H_n$ by induction. $\square$
+*Proof.* Call the right side $T_n$; the idea is to show that $T_n = T_{n-1} + \frac1n$. For $n \ge 2$, Pascal's rule splits $\binom nk = \binom{n-1}{k} + \binom{n-1}{k-1}$, so $T_n = T_{n-1} + \sum_{k=1}^n(-1)^{k+1}\frac1k\binom{n-1}{k-1}$, where $T_{n-1}$ is the part with $\binom{n-1}{k}$ (the term $k = n$ vanishes). Absorption gives $\frac1k\binom{n-1}{k-1} = \frac1n\binom nk$. So the second sum is $\frac1n\sum_{k=1}^n(-1)^{k+1}\binom nk = \frac1n\bigl(1 - (1-1)^n\bigr) = \frac1n$, by the binomial theorem. Then $T_n = T_{n-1} + \frac1n$ with $T_1 = 1$, and $T_n = H_n$ by induction. $\square$
 
 **Example P2.9.19.** For $n = 3$ the sum is $3 - \frac32 + \frac13 = \frac{11}{6} = H_3$. For $n = 4$ it is $4 - 3 + \frac43 - \frac14 = \frac{25}{12} = H_4$.
 
@@ -68,7 +68,7 @@ For $x = -1$ this gives $S_n = -\frac1n$ for $n \ge 1$. For $x \ne -1$ put $S_n 
 
 **Example P2.9.21.** For $x = 1$ and $n = 4$ the sum is $\sum_k\binom4kH_k = 4 + 9 + \frac{22}{3} + \frac{25}{12} = \frac{269}{12}$. The formula gives $16\bigl(\frac{25}{12} - \frac12 - \frac18 - \frac1{24} - \frac1{64}\bigr)$. Here $\frac12 + \frac18 + \frac1{24} + \frac1{64} = \frac{96 + 24 + 8 + 3}{192} = \frac{131}{192}$ and $\frac{25}{12} - \frac{131}{192} = \frac{400 - 131}{192} = \frac{269}{192}$, so $16 \cdot \frac{269}{192} = \frac{269}{12}$.
 
-**Example P2.9.22.** For $n = 3$: $-3 \cdot 1 + 3 \cdot \frac32 - \frac{11}{6} = -3 + \frac92 - \frac{11}{6} = -\frac13$.
+**Example P2.9.22.** For $x = -1$ and $n = 3$: $-3 \cdot 1 + 3 \cdot \frac32 - \frac{11}{6} = -3 + \frac92 - \frac{11}{6} = -\frac13$.
 
 ### Proof
 
@@ -82,7 +82,7 @@ Summation by parts moves the difference from $H_k$ to the other factor, where $\
 
 ### Exercises
 
-Exercises 1, 4 and 7 check the theorems on small cases. Exercises 2, 3 and 8 are summations by parts: choose which factor takes the difference. Exercise 6 reruns Theorem P2.9.20 with another $x$. Exercises 5 and 9 relate the alternating sum for $H_n$ to other sums, the second through binomial inversion (Section 7.2).
+Exercises 1 and 4 check the theorems on small cases, and exercise 7 is a short identity of the same kind. Exercises 2, 3 and 8 are summations by parts: choose which factor takes the difference. Exercise 6 reruns Theorem P2.9.20 with another $x$. Exercises 5 and 9 relate the alternating sum for $H_n$ to other sums, the second through binomial inversion (Section 7.2).
 
 1. [10] Evaluate $\sum_{k=1}^{6}H_k$ with the first theorem and check it by adding.
 2. [M15] Prove that $\sum_{k=1}^nkH_k = \frac{n(n+1)}{2}H_n - \frac{n(n-1)}{4}$.

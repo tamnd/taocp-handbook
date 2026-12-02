@@ -53,7 +53,7 @@ The proof of this theorem is in Section 11.3, after the Bernoulli numbers are de
 
 **Example P2.9.33.** The partial sum $H_{10}^{(4)} = 1.0820366\ldots$ and the tail bound $\frac{1}{3 \cdot 10^3} = 0.00033$ show that $\zeta(4)$ lies between $1.08228$ and $1.08237$, where the lower end is $H_{10}^{(4)} + \frac{1}{3 \cdot 11^3}$. The value $\frac{\pi^4}{90} = 1.0823232\ldots$ lies in this range. For $r = 2$ the partial sum with $n = 100$ is $1.63498$, and $\frac{\pi^2}{6} - 1.63498 = 0.00995$, which is between $\frac1{101}$ and $\frac1{100}$.
 
-The numbers $\zeta(k) - 1$ add up to something simple, and the order of summation can be exchanged because all terms are positive.
+The numbers $\zeta(k) - 1$ add up to something simple.
 
 **Theorem P2.9.34 (a telescoping sum of zeta values).** The sum of the numbers $\zeta(k) - 1$ for $k \ge 2$ is
 $$\sum_{k \ge 2}\bigl(\zeta(k) - 1\bigr) = 1.$$
@@ -87,7 +87,7 @@ Convergence comes from comparing the sum with an integral, as in Section 9.1. Th
 
 ### Exercises
 
-Exercises 1 and 2 compute with the bounds, and exercises 7 and 8 estimate $\zeta(2)$ and the sums over odd and alternating terms. Exercises 3, 6 and 9 use the telescoping and the exchange of order of Theorems P2.9.34 and P2.9.36. Exercises 4 and 5 test the proof of Theorem P2.9.36, with a shifted index in the first and a convolution in the second, the hardest of the set.
+Exercises 1 and 2 compute with the bounds, and exercises 7 and 8 estimate $\zeta(2)$ and the sums over odd and alternating terms. Exercises 3 and 6 use the telescoping and the exchange of order of Theorems P2.9.34 and P2.9.36, and exercise 9 is the analogue of Theorem P2.9.13 for order $2$. Exercises 4 and 5 test the proof of Theorem P2.9.36, with a shifted index in the first and a convolution in the second, the hardest of the set.
 
 1. [10] Write $H_4^{(3)}$ as a fraction.
 2. [M15] Use the theorem on convergence with $n = 10$ to show that $1.19 < \zeta(3) < 1.21$.
