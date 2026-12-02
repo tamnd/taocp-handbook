@@ -150,18 +150,18 @@ Theorem (the fundamental correspondence). The idea is that the left-to-right max
 
 ### Exercises
 
-Exercises 1 and 2 practise the cycle form and the fundamental correspondence, and 3 and 4 apply the formula for the cycle type. Exercises 5 to 7 are small structural facts that are best proved without series; Exercise 7 uses the transposition theorem. Exercises 6 and 8 to 10 use the cycle series and lead to results on the longest cycle and on cycles of distinct lengths.
+Exercises 1 and 2 practise the cycle form and the fundamental correspondence, and Exercise 3 the formula for the cycle type. Exercises 5 and 7 are structural facts that are best proved without series, and Exercise 7 is the natural test of the transposition theorem. Exercises 4, 6, 8 and 9 choose the weights $u_j$ of the cycle series in new ways, and Exercise 6 shows that an identity of formal series can still decide a limit. Exercise 10 joins the mean number of $j$-cycles of Example P3.6.24 to a pigeonhole remark and finds the law of the longest cycle when it is longer than $n/2$.
 
 1. [10] Find the cycle form, the cycle type and the canonical cycle form of the permutation $4\,7\,3\,1\,6\,2\,5$, and check that the number of its left-to-right maxima in the fundamental word is $c(\pi)$.
 2. [10] Which permutation of $[7]$ has the fundamental word $2\,5\,1\,6\,4\,3\,7$? Write it as a word.
 3. [M15] Find the number of permutations of $[8]$ with the cycle type $4^1 2^1 1^2$, and check the formula of the theorem for $n = 4$ by adding the counts of all five types.
-4. [M20] Show that the number of $\pi \in S_n$ with $\pi^3 = \mathrm{id}$ has the series $\exp(z + z^3/3)$, find the recurrence for these numbers and tabulate them for $n \le 7$.
+4. [M20] Show that $\pi^4 = \mathrm{id}$ exactly when every cycle of $\pi$ has length $1$, $2$ or $4$. Find the exponential series of the number $a_n$ of such $\pi \in S_n$, a recurrence for $a_n$, and the values for $n \le 6$.
 5. [M20] Show that for each $k$ with $1 \le k \le n$ exactly $(n-1)!$ permutations of $[n]$ have a cycle of length $k$ through the element $1$. What does this say about the probability that $1$ is a fixed point?
-6. [M22] Prove that the number of $j$-cycles, added over all permutations of $[n]$, is $n!/j$ for $1 \le j \le n$, by differentiating the cycle series, and deduce the mean number of fixed points.
+6. [M22] Fix $j \ge 1$. Show that the permutations of $[n]$ with no cycle of length $j$ have the exponential series $e^{-z^j/j}/(1-z)$, and that the fraction of such permutations in $S_n$ is $\sum_{0 \le i \le n/j} (-1)^i/(j^i\,i!)$. What is its limit as $n \to \infty$? Find the number for $j = 2$ and $n = 4$, and check it by listing the cycle types.
 7. [M22] Use the theorem on multiplying by a transposition to show that for $n \ge 2$, exactly half of the permutations of $[n]$ have $1$ and $2$ in the same cycle.
 8. [M25] Let $d_{n,k}$ be the number of permutations of $[n]$ with $k$ cycles, all of length at least $2$. Show that $\sum_n d_{n,k}z^n/n! = \frac{1}{k!}\bigl(\ln\frac{1}{1-z} - z\bigr)^k$, and compute $d_{5,2}$ and $d_{6,2}$.
 9. [M25] Show that the number of permutations of $[n]$ whose cycle lengths are all different has the series $\prod_{j \ge 1}\bigl(1 + z^j/j\bigr)$, and find the counts for $n = 1, \dots, 6$.
-10. [M28] A permutation of $[n]$ has at most one cycle of length greater than $n/2$. Use this and Exercise 6 to prove that the probability that a random permutation of $[n]$ has a cycle longer than $n/2$ is $\sum_{j > n/2} 1/j$, and evaluate the number of such permutations for $n = 5$ and $n = 6$.
+10. [M28] A permutation of $[n]$ has at most one cycle of length greater than $n/2$. Use this and Example P3.6.24 to prove that the probability that a random permutation of $[n]$ has a cycle longer than $n/2$ is $\sum_{j > n/2} 1/j$, and evaluate the number of such permutations for $n = 5$ and $n = 6$.
 
 ### Lean
 
