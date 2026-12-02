@@ -14,7 +14,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-Once the edges of a graph carry directions, the questions of Chapter 1 return in a harder form. Which vertices can be reached from which? When can every vertex be reached from every other? Reachability is no longer symmetric, so the answers are more delicate than for graphs. The main result is that the strong components, the pieces inside which everything reaches everything, fit together in an acyclic pattern. The tournament, a digraph in which each two vertices are joined by one arc, is the case in which every pair is decided.
+Once the edges of a graph carry directions, the questions of Chapter 1 return in a harder form: which vertices can be reached from which, and when can every vertex be reached from every other? Since reachability is no longer symmetric, the answer is a structure: the strong components, inside which everything reaches everything, fit together in an acyclic pattern. In a tournament, with one arc between each two vertices, a directed path through all the vertices always exists.
 
 **Definition P8.3.1 (digraph).** A *digraph* $G$ is a finite set $V$ of vertices and a finite family of arcs. Each arc $a$ has a *tail* $t(a)$ and a *head* $h(a)$ in $V$, and it is drawn as an arrow from the tail to the head. Several arcs may have the same tail and head (parallel arcs), and a *loop* is an arc with the tail equal to the head. The *out-degree* $d^+(v)$ is the number of arcs with the tail $v$, and the *in-degree* $d^-(v)$ is the number of arcs with the head $v$. A loop counts once in each.
 
@@ -73,7 +73,7 @@ Lean: Mathlib has this relation as `Quiver.stronglyConnectedSetoid` and its clas
 
 ### Proof
 
-In $E$ the arcs between components all point from $\{1,2,3\}$ towards $\{4,5,6\}$ towards $\{7\}$, never back, because a way back would merge two components. To state this, shrink each component to a point.
+Shrink each strong component to a point. The arcs between the points can never lead back, because a cycle of components would let one walk from any of them to any other, and they would be one component.
 
 **Definition P8.3.13 (condensation).** The *condensation* of $G$ has one vertex for each strong component. It has an arc from the component $C$ to the component $C'$ if $C \ne C'$ and some arc of $G$ has its tail in $C$ and its head in $C'$.
 
@@ -85,7 +85,7 @@ In $E$ the arcs between components all point from $\{1,2,3\}$ towards $\{4,5,6\}
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* A cycle of components would let one walk from any of them to any other, so they would be one component. Suppose that $C_0 \to C_1 \to \dots \to C_k = C_0$ is a directed cycle of the condensation, with $k \ge 2$ since the definition has no loops. For each $i$ some arc of $G$ goes from a vertex $x_i \in C_i$ to a vertex $y_{i+1} \in C_{i+1}$, with indices taken modulo $k$. Inside one component each vertex reaches each other. So from $y_1$ one reaches $x_1$, then $y_2$ by the arc, then $x_2$, and so on, around the cycle, and back to $x_0$ and $y_1$. Hence $y_1 \in C_1$ reaches $x_0 \in C_0$, and $x_0$ reaches $y_1$ by the arc $x_0 \to y_1$. So $C_0$ and $C_1$ contain mutually reachable vertices, they are one strong component, and this contradicts $C_0 \ne C_1$. $\square$
+*Proof.* Suppose that $C_0 \to C_1 \to \dots \to C_k = C_0$ is a directed cycle of the condensation, with $k \ge 2$ since the definition has no loops. For each $i$ some arc of $G$ goes from a vertex $x_i \in C_i$ to a vertex $y_{i+1} \in C_{i+1}$, with indices taken modulo $k$. Inside one component each vertex reaches each other. So from $y_1$ one reaches $x_1$, then $y_2$ by the arc, then $x_2$, and so on, around the cycle, and back to $x_0$ and $y_1$. Hence $y_1 \in C_1$ reaches $x_0 \in C_0$, and $x_0$ reaches $y_1$ by the arc $x_0 \to y_1$. So $C_0$ and $C_1$ contain mutually reachable vertices, they are one strong component, and this contradicts $C_0 \ne C_1$. $\square$
 
 **Example P8.3.17.** In $E$ a cycle of components would need an arc from $C = \{7\}$ back, but $7$ has no out-arc. The three components are in the order $A, B, C$, with all arcs forward.
 
@@ -125,7 +125,7 @@ Lean: not yet stated in Mathlib.
 
 ### Exercises
 
-Exercises 1 to 3 apply the definitions, Exercises 4 to 6 concern tournaments, Exercise 7 is a count by cases, and Exercise 8 tests the condensation theorem.
+Start with Exercise 1, which uses every definition on one small digraph; Exercise 8 tests the condensation theorem, and Exercises 4 to 6 go further into tournaments.
 
 1. [10] Give the in-degree and the out-degree of each vertex of the digraph with the arcs $1\to2$, $1\to3$, $2\to3$, $3\to4$, $4\to2$, $4\to5$. List its strong components and draw the condensation.
 2. [M15] Let $n \ge 2$. Show that a digraph with an arc from each vertex to the next one, $v_1\to v_2\to\dots\to v_n$, and an arc $v_n \to v_1$ is strongly connected, and that removing any arc leaves a digraph that is weakly connected and not strongly connected.
@@ -142,4 +142,4 @@ Mathlib defines digraphs, with and without parallel arcs, and for quivers it has
 
 ### Notes and history
 
-The strong components and the condensation are old tools of the theory of automata and of the analysis of programs. The theorem of Rédei is from 1934. The names king and score come from the language of tournaments in which a game is played between each pair of players. TAOCP Section 2.3.4.2 gives the terms of a digraph. `BoMu08` Chapter 2 treats the digraphs and the tournaments.
+The strong components and the condensation are old tools of the theory of automata and of the analysis of programs. The theorem of Rédei is from 1934. The names king and score come from the language of tournaments in which a game is played between each pair of players. TAOCP Section 2.3.4.2 gives the terms of a digraph. `BoMu08` Chapters 1 and 2 treat the digraphs and the tournaments.

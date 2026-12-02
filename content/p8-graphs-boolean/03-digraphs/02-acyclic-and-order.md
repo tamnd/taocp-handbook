@@ -14,7 +14,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-A digraph without a directed cycle describes a set of tasks in which each arc says "this task comes before that one". This section proves that the vertices of an acyclic digraph can be listed so that all arcs go forward. An algorithm builds the list, the lists are counted for small cases, the method of Warshall computes reachability, and the infinity lemma treats digraphs with infinitely many vertices.
+A digraph without a directed cycle describes a set of tasks in which each arc says "this task comes before that one". The main fact is that the tasks can always be listed so that all arcs go forward, and the proof is an algorithm: take a task that nothing precedes, and repeat.
 
 **Definition P8.3.29 (acyclic digraph).** A digraph is *acyclic* if it has no directed cycle. A loop is a directed cycle of length $1$, so an acyclic digraph has no loop. A vertex with in-degree $0$ is a *source*, and a vertex with out-degree $0$ is a *sink*.
 
@@ -29,7 +29,7 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.3.31.** Each tree with its edges directed away from a chosen vertex is acyclic. The digraph with the arcs $1\to2$, $2\to3$, $3\to1$ is not, and the digraph with the single arc $4\to4$ is not.
 
-Everything below rests on one fact: an acyclic digraph has a vertex to start with and one to end with.
+Such a list must begin with a vertex that no arc enters, so the first fact needed is that one exists.
 
 **Lemma P8.3.32 (sources and sinks).** A finite acyclic digraph with at least one vertex has a source and a sink.
 
@@ -100,7 +100,7 @@ The output is $3, 6, 1, 7, 2, 4, 5$ and $k = 7 = n$.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The cost counts each vertex and each arc once, and correctness rests on an invariant for the counters. Each vertex enters $Q$ at most once, since it enters when $c$ reaches $0$ or at the start, and $c$ only decreases. Each arc is examined once, when its tail is removed. So the cost is the set-up of the counters, which reads each list once in $O(n + m)$ steps, plus at most $n$ removals plus $m$ examinations. The claim is that at each moment $c_u$ equals the number of arcs into $u$ whose tail has not yet been output. This holds at the start and each examination keeps it. When $v$ is output, $c_v = 0$, so all tails of arcs into $v$ were output before $v$. Hence in the output, each arc between two output vertices goes forward. Let the algorithm stop with $k = n$. Then every vertex is output, every arc goes forward, and the output is a topological order. By Theorem P8.3.38 the digraph is acyclic. Now let $k < n$ at the end. The set $U$ of vertices not output is not empty and $Q$ is empty, so each $u \in U$ has $c_u > 0$. Hence each $u \in U$ has an arc into it from a vertex of $U$. Walking backward along such arcs inside $U$ must repeat a vertex, and it gives a directed cycle. So an acyclic digraph always ends with $k = n$. $\square$
+*Proof.* The cost is one visit per vertex and per arc, and correctness rests on an invariant for the counters. Each vertex enters $Q$ at most once, since it enters when $c$ reaches $0$ or at the start, and $c$ only decreases. Each arc is examined once, when its tail is removed. So the cost is the set-up of the counters, which reads each list once in $O(n + m)$ steps, plus at most $n$ removals plus $m$ examinations. The claim is that at each moment $c_u$ equals the number of arcs into $u$ whose tail has not yet been output. This holds at the start and each examination keeps it. When $v$ is output, $c_v = 0$, so all tails of arcs into $v$ were output before $v$. Hence in the output, each arc between two output vertices goes forward. Let the algorithm stop with $k = n$. Then every vertex is output, every arc goes forward, and the output is a topological order. By Theorem P8.3.38 the digraph is acyclic. Now let $k < n$ at the end. The set $U$ of vertices not output is not empty and $Q$ is empty, so each $u \in U$ has $c_u > 0$. Hence each $u \in U$ has an arc into it from a vertex of $U$. Walking backward along such arcs inside $U$ must repeat a vertex, and it gives a directed cycle. So an acyclic digraph always ends with $k = n$. $\square$
 
 **Example P8.3.44.** A digraph with $n = 7$ and $m = 8$, such as $D$, takes $7$ removals and $8$ examinations. The count does not depend on the order of the queue.
 
@@ -167,7 +167,7 @@ In the step $k = 1$ only row $3$ changes, since only $3$ has an arc into $1$ and
 
 **Example P8.3.57.** The strong components follow from $R$: $u$ and $v$ are in one component when $R_{uv} = R_{vu} = 1$. In Example P8.3.53 this gives $\{1, 2, 3\}$ and $\{4\}$.
 
-A digraph may also have infinitely many vertices, and then the question is whether a long reachable set forces an infinite path.
+In an infinite digraph the question changes: if infinitely many vertices can be reached from $r$, must an infinite path start at $r$?
 
 **Theorem P8.3.58 (infinity lemma).** Let $G$ be a digraph, possibly infinite, in which each vertex has finite out-degree. Let $r$ be a vertex from which infinitely many vertices are reachable. Then $G$ has an infinite directed path $r = v_0 \to v_1 \to v_2 \to \dots$ with distinct vertices.
 
@@ -187,7 +187,7 @@ Lean: Mathlib has an order form, `exists_seq_covby_of_forall_covby_finite` in `M
 
 ### Exercises
 
-Exercise 1 runs the algorithm, and Exercises 2 to 5 ask for properties of sources, unique orders and the algorithm. Exercises 6 and 10 count linear extensions, Exercises 7 to 9 concern the closure algorithm, and Exercises 11 and 12 ask about infinite paths and about cycles. Exercise 13 counts small acyclic digraphs.
+Exercises 1 and 7 run the two algorithms by hand and are the place to start. Exercises 2, 3 and 5 test the proofs of Lemma P8.3.32 and Theorems P8.3.38 and P8.3.43, and Exercise 11 shows why the infinity lemma needs finite out-degrees. Exercise 10 leads furthest.
 
 1. [10] Run the source-removal algorithm on the digraph with the arcs $1\to2$, $1\to3$, $2\to4$, $3\to4$, $4\to5$, $6\to3$ and give the output. How many topological orders does it have?
 2. [M20] Show that each finite acyclic digraph with at least one vertex has a source, without using longest paths: walk backward along arcs.
@@ -209,4 +209,4 @@ Mathlib has partial orders and proves that each partial order extends to a linea
 
 ### Notes and history
 
-The topological order is the object of TAOCP Section 2.2.3, and the source-removal algorithm follows the method of that section. The method of Warshall is from 1962. TAOCP Section 2.3.4.3 treats the infinity lemma. The count of acyclic digraphs is not proved here. `BoMu08` Chapter 2 treats the acyclic digraph.
+The topological order is the object of TAOCP Section 2.2.3, and the source-removal algorithm follows the method of that section. The method of Warshall is from 1962. TAOCP Section 2.3.4.3 treats the infinity lemma. `BoMu08` Chapter 2 treats the acyclic digraph.

@@ -85,7 +85,7 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.3.104.** For $a = 1$ the value is $1$: the two arcs form one circuit.
 
-Fix $k \ge 2$ letters $0, 1, \dots, k-1$ and $n \ge 2$. A cyclic sequence of letters in which every word of length $n$ appears once as a block is an Euler circuit of the digraph defined next.
+Fix $k \ge 2$ letters $0, 1, \dots, k-1$ and $n \ge 2$. A cyclic sequence in which every word of length $n$ appears once as a block is an Euler circuit in disguise, in the digraph defined next.
 
 **Definition P8.3.105 (de Bruijn digraph).** The digraph $B(k, n)$ has the $k^{n-1}$ words of length $n - 1$ as vertices. Each word $x_1 x_2 \dots x_n$ of length $n$ is an arc from the vertex $x_1 \dots x_{n-1}$ to the vertex $x_2 \dots x_n$. A *de Bruijn cycle* is a cyclic sequence of $k^n$ letters in which each word of length $n$ occurs exactly once as a block of $n$ consecutive letters.
 
@@ -120,7 +120,7 @@ Lean: not yet stated in Mathlib.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The eigenvalues of the adjacency matrix $A$ give those of the Laplacian $kI - A^T$, and the characteristic polynomial then gives the number of in-trees, because $A^{n-1}$ is the matrix of ones. Let $N = k^{n-1}$ be the number of vertices. Each vertex of $B(k, n)$ has $d = k$, and the digraph is balanced. Let $t$ be the number of spanning in-trees, and let $A$ be the matrix with $A_{uv}$ the number of arcs from $u$ to $v$. A walk of length $n - 1$ from the word $u$ to the word $v$ shifts in one letter at a time, and after $n - 1$ steps the current vertex is $v$ exactly when the letters shifted in are those of $v$. So exactly one such walk exists, and $A^{n-1} = J$, the matrix of ones. The matrix $J$ has the eigenvalue $N$ once and $0$ with multiplicity $N - 1$. The eigenvalues of $A^{n-1}$ are the $(n-1)$-th powers of those of $A$, counted with multiplicity. So $N - 1$ eigenvalues of $A$ are $0$, and the last one $\lambda$ has $\lambda^{n-1} = N = k^{n-1}$. The all-ones vector satisfies $A \mathbf 1 = k \mathbf 1$, so $k$ is an eigenvalue and it is not $0$, hence $\lambda = k$. The Laplacian is $L = kI - A^T$ (a loop adds $1$ to $A_{vv}$ and is excluded from $L_{vv}$ in the same way), and $A^T$ has the same eigenvalues as $A$, and $$\det(xI - L) = \det((x - k)I + A^T) = x\,(x - k)^{N-1}.$$ The coefficient of $x$ on the right is $(-k)^{N-1}$. On the left the coefficient of $x$ in $\det(xI - L)$ is $(-1)^{N-1}$ times the sum of the $N$ principal $(N-1) \times (N-1)$ minors of $L$. By Lemma P8.3.81 and Corollary P8.3.85 each of these minors is $t$. So $(-1)^{N-1} N t = (-k)^{N-1}$, and $t = k^{N-1}/N = k^{N - 1 - (n-1)}$. This is an integer, since $N = k^{n-1} \ge 2^{n-1} \ge n$. Theorem P8.3.99 gives $\mathrm{ec} = t\,((k-1)!)^N = k^{N-n}\,((k-1)!)^N = (k!)^N / k^n$, since $(k!)^N = k^N ((k-1)!)^N$. The balanced digraph $B(k, n)$ is weakly connected, since the vertex $u$ reaches the vertex $v$ in $n - 1$ steps. Proposition P8.3.108 turns circuits into de Bruijn cycles. $\square$
+*Proof.* The key is that $A^{n-1}$ is the matrix of ones: this fixes the eigenvalues of $A$, hence of the Laplacian, whose characteristic polynomial contains the number of in-trees. Let $N = k^{n-1}$ be the number of vertices. Each vertex of $B(k, n)$ has $d = k$, and the digraph is balanced. Let $t$ be the number of spanning in-trees, and let $A$ be the matrix with $A_{uv}$ the number of arcs from $u$ to $v$. A walk of length $n - 1$ from the word $u$ to the word $v$ shifts in one letter at a time, and after $n - 1$ steps the current vertex is $v$ exactly when the letters shifted in are those of $v$. So exactly one such walk exists, and $A^{n-1} = J$, the matrix of ones. The matrix $J$ has the eigenvalue $N$ once and $0$ with multiplicity $N - 1$. The eigenvalues of $A^{n-1}$ are the $(n-1)$-th powers of those of $A$, counted with multiplicity. So $N - 1$ eigenvalues of $A$ are $0$, and the last one $\lambda$ has $\lambda^{n-1} = N = k^{n-1}$. The all-ones vector satisfies $A \mathbf 1 = k \mathbf 1$, so $k$ is an eigenvalue and it is not $0$, hence $\lambda = k$. The Laplacian is $L = kI - A^T$ (a loop adds $1$ to $A_{vv}$ and is excluded from $L_{vv}$ in the same way), and $A^T$ has the same eigenvalues as $A$, and $$\det(xI - L) = \det((x - k)I + A^T) = x\,(x - k)^{N-1}.$$ The coefficient of $x$ on the right is $(-k)^{N-1}$. On the left the coefficient of $x$ in $\det(xI - L)$ is $(-1)^{N-1}$ times the sum of the $N$ principal $(N-1) \times (N-1)$ minors of $L$. By Lemma P8.3.81 and Corollary P8.3.85 each of these minors is $t$. So $(-1)^{N-1} N t = (-k)^{N-1}$, and $t = k^{N-1}/N = k^{N - 1 - (n-1)}$. This is an integer, since $N = k^{n-1} \ge 2^{n-1} \ge n$. Theorem P8.3.99 gives $\mathrm{ec} = t\,((k-1)!)^N = k^{N-n}\,((k-1)!)^N = (k!)^N / k^n$, since $(k!)^N = k^N ((k-1)!)^N$. The balanced digraph $B(k, n)$ is weakly connected, since the vertex $u$ reaches the vertex $v$ in $n - 1$ steps. Proposition P8.3.108 turns circuits into de Bruijn cycles. $\square$
 
 **Example P8.3.112.** For $k = 2$, $n = 3$ the count is $2^4/8 = 2$. The two cycles are $00010111$ and $00011101$. For $k = 2$, $n = 4$ the count is $2^8/16 = 16$, and $0000100110101111$ is one of them.
 
@@ -134,7 +134,7 @@ Lean: not yet stated in Mathlib.
 
 ### Exercises
 
-Exercises 1 and 8 apply the balance test and the product formula, Exercises 10 and 11 find circuits without the formula, and Exercise 2 extends the test to open trails. Exercises 3 to 7 and 9 concern de Bruijn cycles.
+Exercises 1 and 8 check the balance test and Theorem P8.3.99 by hand; Exercise 11 counts circuits without the theorem, and Exercise 5 is the key step in the count of de Bruijn cycles.
 
 1. [10] Which of the digraphs with the arcs (a) $1\to2$, $2\to3$, $3\to1$, $1\to3$, $3\to2$, $2\to1$; (b) $1\to2$, $2\to3$, $3\to4$, $4\to1$, $1\to3$ have an Euler circuit?
 2. [M25] Prove the criterion of Example P8.3.114 for Euler trails, by adding one arc from $y$ to $x$.
@@ -150,7 +150,7 @@ Exercises 1 and 8 apply the balance test and the product formula, Exercises 10 a
 
 ### Lean
 
-Mathlib has walks and the Euler trail results for simple graphs. The Euler circuits of a digraph, the theorem BEST and the de Bruijn cycles are not in Lean yet.
+Mathlib has walks and the Euler trail results for simple graphs. The Euler circuits of a digraph, the BEST theorem and the de Bruijn cycles are not in Lean yet.
 
 ### Notes and history
 

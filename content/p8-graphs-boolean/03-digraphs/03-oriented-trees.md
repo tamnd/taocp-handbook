@@ -14,7 +14,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-An oriented tree is a tree whose edges all point the same way along the paths to one vertex, the root. The structure appears as the parent links of a data structure and in Euler circuits. A digraph has a number of such trees, given by a determinant, and the proof follows the idea of Section 2.4 but needs no product of two matrices.
+An oriented tree is a tree whose edges all point the same way along the paths to one vertex, the root. It appears as the parent links of a data structure and as the skeleton of an Euler circuit. The number of oriented trees that span a digraph is a determinant, and the proof follows the idea of Section 2.4 but needs no product of two matrices.
 
 **Definition P8.3.63 (arborescence).** Let $T$ be a digraph with $n$ vertices and let $r$ be a vertex. $T$ is an *arborescence with root $r$* (an *out-tree*) if $r$ has in-degree $0$, each other vertex has in-degree $1$, and each vertex is reachable from $r$. The digraph obtained by reversing all arcs of an arborescence is an *in-tree with root $r$*. A *spanning arborescence* of a digraph $G$ is a set of arcs of $G$ that forms an arborescence on all vertices of $G$.
 
@@ -53,7 +53,7 @@ Entry $L_{vu}$ is $-1$ when there is an arc $u \to v$. The sum of each row is $0
 
 ### Proof
 
-The proof expands the determinant row by row, into a sum over the ways to choose one arc into each vertex other than the root. A choice that forms an arborescence contributes $1$, and any other choice contains a cycle, which makes its rows dependent.
+Expand the determinant row by row into a sum over the ways to choose one arc into each vertex other than the root: a choice that forms an arborescence contributes $1$, and any other choice closes a cycle, which makes its rows dependent.
 
 **Theorem P8.3.72 (matrix-tree theorem for digraphs).** Let $G$ be a digraph and let $r$ be a vertex. Then $\tau(G; r)$ equals the determinant of the matrix obtained from $L$ by deleting the row $r$ and the column $r$.
 
@@ -99,7 +99,7 @@ For a balanced digraph the count does not depend on the root, because of a prope
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The adjugate has its columns in the kernel of $M$ and its rows in the left kernel; both kernels are spanned by the ones vector when the rank is $n-1$. Let $n$ be the order. Each row sum is $0$, so the vector $\mathbf 1$ of ones satisfies $M\mathbf 1 = 0$, and $\det M = 0$. Let $C$ be the matrix of cofactors, so that $\mathrm{adj}(M) = C^T$ and $M\,\mathrm{adj}(M) = \mathrm{adj}(M)\,M = \det(M) I = 0$. If $\mathrm{adj}(M) = 0$, all cofactors are $0$ and the claim holds. Otherwise some $(n-1) \times (n-1)$ minor is not $0$, so $M$ has rank $n - 1$, and its kernel is spanned by $\mathbf 1$ and its left kernel by $\mathbf 1^T$. Each column of $\mathrm{adj}(M)$ lies in the kernel of $M$, so it is a multiple of $\mathbf 1$, and each row of $\mathrm{adj}(M)$ lies in the left kernel, so it is a multiple of $\mathbf 1^T$. So the entry $\mathrm{adj}(M)_{ij}$ depends only on $j$, and also only on $i$. Hence all entries are equal. $\square$
+*Proof.* The adjugate is the tool: its columns lie in the kernel of $M$ and its rows in the left kernel, which unless the adjugate is $0$ are spanned by vectors of ones. Let $n$ be the order. Each row sum is $0$, so the vector $\mathbf 1$ of ones satisfies $M\mathbf 1 = 0$, and $\det M = 0$. Let $C$ be the matrix of cofactors, so that $\mathrm{adj}(M) = C^T$ and $M\,\mathrm{adj}(M) = \mathrm{adj}(M)\,M = \det(M) I = 0$. If $\mathrm{adj}(M) = 0$, all cofactors are $0$ and the claim holds. Otherwise some $(n-1) \times (n-1)$ minor is not $0$, so $M$ has rank $n - 1$, and its kernel is spanned by $\mathbf 1$ and its left kernel by $\mathbf 1^T$. Each column of $\mathrm{adj}(M)$ lies in the kernel of $M$, so it is a multiple of $\mathbf 1$, and each row of $\mathrm{adj}(M)$ lies in the left kernel, so it is a multiple of $\mathbf 1^T$. So the entry $\mathrm{adj}(M)_{ij}$ depends only on $j$, and also only on $i$. Hence all entries are equal. $\square$
 
 **Example P8.3.82.** The matrix $\begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ -1 & 0 & 1 \end{pmatrix}$ is the Laplacian of the directed triangle $1\to3\to2\to1$. All nine cofactors equal $1$.
 
@@ -125,7 +125,7 @@ Lean: not yet stated in Mathlib.
 
 ### Exercises
 
-Exercises 1, 3 and 7 compute counts by listing and by determinant, Exercise 4 applies Corollary P8.3.78, and Exercises 2, 5 and 6 ask for direct arguments. Exercise 8 proves a weighted form of the theorem.
+Begin with Exercise 1, which sets a list of arborescences against the determinant. Exercises 2 and 5 test the proof of Theorem P8.3.72, and Exercise 8 carries it over to weighted arcs.
 
 1. [10] List all spanning arborescences with root $1$ of the digraph with the arcs $1\to2$, $1\to3$, $2\to3$, $3\to2$, $3\to1$ and compare with the determinant.
 2. [M20] Show that $\tau(G; r) = 0$ if and only if some vertex is not reachable from $r$.
@@ -142,4 +142,4 @@ Mathlib has the undirected tree and the Laplacian of a simple graph. The arbores
 
 ### Notes and history
 
-The oriented tree is the structure of TAOCP Section 2.3.4.2, which counts Euler circuits by oriented trees. The proof here expands the determinant row by row and shows that each choice of arcs that contains a cycle contributes $0$. `BoMu08` Chapter 4 gives the undirected case and `BoMu08` Chapter 2 the digraph case.
+The oriented tree is the structure of TAOCP Section 2.3.4.2, which counts Euler circuits by oriented trees. The proof here expands the determinant row by row and shows that each choice of arcs that contains a cycle contributes $0$. `BoMu08` Chapter 4 gives the undirected case.
