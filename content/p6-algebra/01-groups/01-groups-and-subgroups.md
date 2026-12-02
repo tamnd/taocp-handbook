@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Adding integers, multiplying residues and composing permutations look unrelated, yet in each an operation can be undone and the grouping of a product does not matter. A group is what these cases share, and a rule proved from the three axioms holds in all of them at once. The rules come first, then the subsets that are groups themselves, the powers of one element, the product of two groups, and the maps that respect the operation. The running examples are the integers, the residues modulo $n$, the units modulo $n$ and the permutations of three letters.
+A rule proved from the three axioms below holds at once for adding integers, multiplying residues and composing permutations. The running examples are the integers, the residues modulo $n$, the units modulo $n$ and the permutations of three letters.
 
 **Definition P6.1.1 (group).** A group is a set $G$ with an operation that sends two elements $a$ and $b$ to an element $ab$ of $G$, and that has three properties. The operation is associative: $(ab)c = a(bc)$ for all $a, b, c$. There is an identity $e$ with $ea = ae = a$ for all $a$. Each $a$ has an inverse $a^{-1}$ with $aa^{-1} = a^{-1}a = e$. The number of elements of $G$ is its order $|G|$, which may be infinite.
 
@@ -49,19 +49,17 @@ The axioms force more than they seem to: identities and inverses are unique, inv
 
 Lean: Mathlib `inv_unique`, `mul_inv_rev` and `mul_left_cancel` (proved in Mathlib).
 
-Every part multiplies by an inverse or an identity at the right moment, so that associativity can regroup the product. *Proof.* (i) If $e$ and $e'$ are two identities, then $e = ee' = e'$, the first step because $e'$ is an identity and the second because $e$ is one. (ii) If $b$ and $c$ are two inverses of $a$, then $b = be = b(ac) = (ba)c = ec = c$. (iii) The element $a$ satisfies the two equations that define the inverse of $a^{-1}$, so $a = (a^{-1})^{-1}$ by (ii). Also $(ab)(b^{-1}a^{-1}) = a(bb^{-1})a^{-1} = aa^{-1} = e$, and the product in the other order is $e$ in the same way, so $b^{-1}a^{-1}$ is the inverse of $ab$. (iv) Multiply $ab = ac$ on the left by $a^{-1}$ and use associativity. The second claim is the same on the right. (v) The element $a^{-1}b$ is a solution, since $a(a^{-1}b) = b$. If $ax = b$, then $x = a^{-1}(ax) = a^{-1}b$. $\square$
+Each part inserts an inverse or an identity at the right place and lets associativity regroup. *Proof.* (i) If $e$ and $e'$ are two identities, then $e = ee' = e'$, the first step because $e'$ is an identity and the second because $e$ is one. (ii) If $b$ and $c$ are two inverses of $a$, then $b = be = b(ac) = (ba)c = ec = c$. (iii) The element $a$ satisfies the two equations that define the inverse of $a^{-1}$, so $a = (a^{-1})^{-1}$ by (ii). Also $(ab)(b^{-1}a^{-1}) = a(bb^{-1})a^{-1} = aa^{-1} = e$, and the product in the other order is $e$ in the same way, so $b^{-1}a^{-1}$ is the inverse of $ab$. (iv) Multiply $ab = ac$ on the left by $a^{-1}$ and use associativity. The second claim is the same on the right. (v) The element $a^{-1}b$ is a solution, since $a(a^{-1}b) = b$. If $ax = b$, then $x = a^{-1}(ax) = a^{-1}b$. $\square$
 
-Part (iv) has a visible consequence for the tables above. A row cannot hold an element twice, and by (v) each element does occur, so the table of a finite group is a Latin square: each element appears once in each row and once in each column. Both tables show this.
+By (iv) a row of the table of a finite group holds no element twice, and by (v) it holds every element, so the table is a Latin square: each element appears once in each row and once in each column, as both tables above show.
 
 **Definition P6.1.5 (abelian group).** A group is abelian when $ab = ba$ for all $a$ and $b$.
 
-**Example P6.1.6 (abelian).** The groups $\mathbb{Z}$, $\mathbb{Z}/n$ and the group of units modulo $12$ are abelian. The tables above are symmetric about the diagonal, and for $\mathbb{Z}$ the law $a + b = b + a$ holds.
-
-Not every group is abelian, as permutations show.
+**Example P6.1.6 (abelian).** The groups $\mathbb{Z}$, $\mathbb{Z}/n$ and the group of units modulo $12$ are abelian, which is why the tables above are symmetric about the diagonal.
 
 **Example P6.1.7 (a group that is not abelian).** Let $S_3$ be the set of the six bijections of $\{1, 2, 3\}$ onto itself, with the product $(fg)(x) = f(g(x))$. Write a bijection $f$ as the word $f(1)\, f(2)\, f(3)$. Let $s = 213$ swap $1$ and $2$ and let $t = 132$ swap $2$ and $3$. Then $st$ sends $1 \mapsto 1 \mapsto 2$, $2 \mapsto 3 \mapsto 3$ and $3 \mapsto 2 \mapsto 1$, so $st = 231$. In the other order, $ts$ sends $1 \mapsto 2 \mapsto 3$, $2 \mapsto 1 \mapsto 1$ and $3 \mapsto 3 \mapsto 2$, so $ts = 312$. Since $231 \ne 312$, the group $S_3$ is not abelian. Chapter 2 studies these groups.
 
-Inside a group one often needs a smaller set closed under the operation and under inverses, such as the even integers inside the integers.
+The even integers form a group inside the integers, and the idea is common enough to need a name.
 
 **Definition P6.1.8 (subgroup).** A subset $H$ of a group $G$ is a subgroup when $H$ is a group under the operation of $G$. The notation is $H \le G$. The identity of $H$ is then the identity of $G$, and the inverse in $H$ of $a$ is the inverse in $G$.
 
@@ -69,17 +67,17 @@ Inside a group one often needs a smaller set closed under the operation and unde
 
 **Example P6.1.10 (a set that is not a subgroup).** The set $\{1, 5, 7\}$ is not a subgroup of the units modulo $12$, since $5 \cdot 7 = 35 \equiv 11$ is not in it. The set $\{1, 11\}$ is a subgroup, because $11 \cdot 11 = 121 \equiv 1$. The set of odd integers is not a subgroup of $\mathbb{Z}$, because $1 + 1 = 2$.
 
-Associativity is inherited by a subset, so only the identity, closure and inverses need a check. One condition suffices, and a simpler one when the group is finite.
+A subset inherits associativity, so only the identity, closure and inverses need a check, and one condition covers all three.
 
 **Theorem P6.1.11 (the subgroup test).** A subset $H$ of a group $G$ is a subgroup if and only if $H$ is not empty and $ab^{-1} \in H$ for all $a, b \in H$. If $G$ is finite, $H$ is a subgroup if and only if $H$ is not empty and $ab \in H$ for all $a, b \in H$.
 
 Lean: Mathlib `Subgroup.ofDiv` builds a subgroup from a nonempty set closed under $x y^{-1}$ (proved in Mathlib).
 
-The first condition builds the identity, inverses and products out of $ab^{-1}$; the finite case uses that powers in a finite set repeat. *Proof.* A subgroup is not empty, since it holds an identity, and it is closed under $ab^{-1}$ by closure under the inverse and the product. Conversely let $H$ satisfy the condition. Take $a \in H$. Then $e = aa^{-1} \in H$. For $b \in H$ the element $b^{-1} = eb^{-1}$ is in $H$. For $a, b \in H$ the product $ab = a(b^{-1})^{-1}$ is in $H$. Associativity is inherited from $G$. So $H$ is a group.
+The identity, inverses and products are all built from $ab^{-1}$; in the finite case, powers must repeat. *Proof.* A subgroup is not empty, since it holds an identity, and it is closed under $ab^{-1}$ by closure under the inverse and the product. Conversely let $H$ satisfy the condition. Take $a \in H$. Then $e = aa^{-1} \in H$. For $b \in H$ the element $b^{-1} = eb^{-1}$ is in $H$. For $a, b \in H$ the product $ab = a(b^{-1})^{-1}$ is in $H$. Associativity is inherited from $G$. So $H$ is a group.
 
 For the finite case, a subgroup is closed under the product, by definition. Conversely let $H$ be finite, not empty and closed under the product. Take $a \in H$. The powers $a, a^2, a^3, \dots$ are in $H$, and $H$ is finite, so $a^m = a^n$ for some $m < n$. Cancel $a^m$ to get $a^d = e$ with $d = n - m \ge 1$. So $e \in H$, and the inverse of $a$ is $a^{d-1}$, which is in $H$ for $d \ge 2$ and equals $e$ for $d = 1$. The first part of the theorem now gives that $H$ is a subgroup. $\square$
 
-The simplest subgroups are built from one element, by taking its powers, negative ones included.
+The simplest subgroups consist of the powers of one element.
 
 **Definition P6.1.12 (power).** For an element $a$ of a group, put $a^0 = e$, $a^{n+1} = a^n a$ for $n \ge 0$, and $a^{-n} = (a^{-1})^n$ for $n > 0$. In the additive notation the power $a^n$ is the multiple $na$.
 
@@ -87,13 +85,11 @@ The simplest subgroups are built from one element, by taking its powers, negativ
 
 **Example P6.1.14 (a negative power).** In the units modulo $12$, $5^{-1} = 5$ and $5^{-3} = 5^3 = 125 \equiv 5$. In $S_3$ the element $c = 231$ has $c^2 = 312$ and $c^3 = 123$, which is the identity, so $c^{-1} = c^2$.
 
-The powers obey the usual rules of exponents; the third rule needs commuting elements.
-
 **Lemma P6.1.15 (laws of exponents).** For an element $a$ and integers $m$ and $n$: $a^m a^n = a^{m+n}$ and $(a^m)^n = a^{mn}$. If $ab = ba$, then $(ab)^n = a^n b^n$.
 
 Lean: Mathlib `zpow_add` (proved in Mathlib); the other two laws are `zpow_mul` (in the form $a^{mn} = (a^m)^n$) and `mul_zpow` for a commutative group (proved in Mathlib).
 
-The proof is induction for non-negative exponents, then a case analysis of signs. *Proof.* First let $m, n \ge 0$. Fix $m$ and use induction on $n$. For $n = 0$ the claim is $a^m e = a^m$. For the step, $a^m a^{n+1} = a^m (a^n a) = (a^m a^n) a = a^{m+n} a = a^{m+n+1}$. Next let $m, n < 0$. Then $a^m a^n = (a^{-1})^{-m} (a^{-1})^{-n}$, and the first case, for the element $a^{-1}$, gives $(a^{-1})^{-m-n} = a^{m+n}$. Next take $m \ge 0$ and $n = -k < 0$. First, $a^k (a^{-1})^k = e$ by induction on $k$: the case $k = 0$ is clear, and $a^{k+1}(a^{-1})^{k+1} = a^k (a a^{-1}) (a^{-1})^k = e$, since $a^{-1}$ commutes with its own powers. If $m \ge k$, then $a^m a^{-k} = a^{m-k} a^k (a^{-1})^k = a^{m-k}$. If $m < k$, then $a^m (a^{-1})^k = a^m (a^{-1})^m (a^{-1})^{k-m} = (a^{-1})^{k-m} = a^{m-k}$. The case $m < 0 \le n$ is the same with $a$ and $a^{-1}$ exchanged. The second law follows from the first for $n \ge 0$ by induction on $n$, since $(a^m)^{n+1} = (a^m)^n a^m = a^{mn + m}$. For $n < 0$ use $(a^m)^{-1} = a^{-m}$ and the case $n > 0$. The third law for $n \ge 0$ is by induction, using that $b$ commutes with $a$: $(ab)^{n+1} = (ab)^n ab = a^n b^n a b = a^{n+1} b^{n+1}$. The case $n < 0$ follows from $(ab)^{-1} = b^{-1} a^{-1} = a^{-1} b^{-1}$. $\square$
+The third law needs $ab = ba$, as $S_3$ shows. The proof is induction for non-negative exponents, then a case analysis of signs. *Proof.* First let $m, n \ge 0$. Fix $m$ and use induction on $n$. For $n = 0$ the claim is $a^m e = a^m$. For the step, $a^m a^{n+1} = a^m (a^n a) = (a^m a^n) a = a^{m+n} a = a^{m+n+1}$. Next let $m, n < 0$. Then $a^m a^n = (a^{-1})^{-m} (a^{-1})^{-n}$, and the first case, for the element $a^{-1}$, gives $(a^{-1})^{-m-n} = a^{m+n}$. Next take $m \ge 0$ and $n = -k < 0$. First, $a^k (a^{-1})^k = e$ by induction on $k$: the case $k = 0$ is clear, and $a^{k+1}(a^{-1})^{k+1} = a^k (a a^{-1}) (a^{-1})^k = e$, since $a^{-1}$ commutes with its own powers. If $m \ge k$, then $a^m a^{-k} = a^{m-k} a^k (a^{-1})^k = a^{m-k}$. If $m < k$, then $a^m (a^{-1})^k = a^m (a^{-1})^m (a^{-1})^{k-m} = (a^{-1})^{k-m} = a^{m-k}$. The case $m < 0 \le n$ is the same with $a$ and $a^{-1}$ exchanged. The second law follows from the first for $n \ge 0$ by induction on $n$, since $(a^m)^{n+1} = (a^m)^n a^m = a^{mn + m}$. For $n < 0$ use $(a^m)^{-1} = a^{-m}$ and the case $n > 0$. The third law for $n \ge 0$ is by induction, using that $b$ commutes with $a$: $(ab)^{n+1} = (ab)^n ab = a^n b^n a b = a^{n+1} b^{n+1}$. The case $n < 0$ follows from $(ab)^{-1} = b^{-1} a^{-1} = a^{-1} b^{-1}$. $\square$
 
 **Definition P6.1.16 (cyclic subgroup).** For an element $a$ of $G$, the set $\langle a \rangle = \{a^k : k \in \mathbb{Z}\}$ is the subgroup generated by $a$.
 
@@ -105,7 +101,7 @@ The proof is induction for non-negative exponents, then a case analysis of signs
 
 Lean: Mathlib `Subgroup.zpowers` and `Subgroup.mem_zpowers` (proved in Mathlib).
 
-The subgroup test gives the first part; the second holds because a subgroup containing $a$ must contain every power. *Proof.* The set holds $e = a^0$. For $a^j, a^k \in \langle a \rangle$ the element $a^j (a^k)^{-1} = a^{j-k}$ is in $\langle a \rangle$ by the laws of exponents, so the subgroup test applies. A subgroup that holds $a$ holds $a^{-1}$ and all products of copies of $a$ and $a^{-1}$, so it holds each $a^k$. Finally $a^j a^k = a^{j+k} = a^k a^j$. $\square$
+*Proof.* The set holds $e = a^0$. For $a^j, a^k \in \langle a \rangle$ the element $a^j (a^k)^{-1} = a^{j-k}$ is in $\langle a \rangle$ by the laws of exponents, so the subgroup test applies. A subgroup that holds $a$ holds $a^{-1}$ and all products of copies of $a$ and $a^{-1}$, so it holds each $a^k$. Finally $a^j a^k = a^{j+k} = a^k a^j$. $\square$
 
 **Definition P6.1.20 (direct product).** For groups $G$ and $H$ the direct product $G \times H$ is the set of pairs $(g, h)$ with the operation $(g, h)(g', h') = (gg', hh')$.
 
@@ -115,7 +111,7 @@ The subgroup test gives the first part; the second holds because a subgroup cont
 
 The direct product is a group: the identity is $(e, e)$, the inverse of $(g, h)$ is $(g^{-1}, h^{-1})$, and associativity holds in each coordinate. The order of $G \times H$ is $|G| \, |H|$.
 
-When are two groups the same group under different names? The answer needs maps that respect the operation.
+To say when two groups, such as those of Example 21 and $\mathbb{Z}/6$, are the same up to names, one needs maps that respect the operation.
 
 **Definition P6.1.23 (homomorphism and isomorphism).** A map $\varphi : G \to H$ between groups is a homomorphism when $\varphi(ab) = \varphi(a) \varphi(b)$ for all $a, b$. It is an isomorphism when it is also a bijection. Two groups are isomorphic, written $G \cong H$, when an isomorphism exists.
 
@@ -127,9 +123,9 @@ When are two groups the same group under different names? The answer needs maps 
 
 Lean: Mathlib `map_one` and `map_inv` for `MonoidHom` (proved in Mathlib); the isomorphisms are `MulEquiv`.
 
-Cancellation in $H$ forces identity and inverses to go to identity and inverses. *Proof.* From $\varphi(e) = \varphi(ee) = \varphi(e)\varphi(e)$ and the cancellation law, $\varphi(e) = e$. Then $\varphi(a)\varphi(a^{-1}) = \varphi(e) = e$, so $\varphi(a^{-1}) = \varphi(a)^{-1}$ by the uniqueness of the inverse. The image is not empty, and for $\varphi(a), \varphi(b)$ the element $\varphi(a)\varphi(b)^{-1} = \varphi(ab^{-1})$ is in the image, so the subgroup test applies. Let $\varphi$ be a bijection and a homomorphism, and let $\psi$ be its inverse map. For $x, y \in H$ put $a = \psi(x)$ and $b = \psi(y)$. Then $\varphi(ab) = xy$, so $\psi(xy) = ab = \psi(x)\psi(y)$. The composition law is $\psi(\varphi(ab)) = \psi(\varphi(a)\varphi(b)) = \psi(\varphi(a))\psi(\varphi(b))$. $\square$
+Cancellation in $H$ does the work. *Proof.* From $\varphi(e) = \varphi(ee) = \varphi(e)\varphi(e)$ and the cancellation law, $\varphi(e) = e$. Then $\varphi(a)\varphi(a^{-1}) = \varphi(e) = e$, so $\varphi(a^{-1}) = \varphi(a)^{-1}$ by the uniqueness of the inverse. The image is not empty, and for $\varphi(a), \varphi(b)$ the element $\varphi(a)\varphi(b)^{-1} = \varphi(ab^{-1})$ is in the image, so the subgroup test applies. Let $\varphi$ be a bijection and a homomorphism, and let $\psi$ be its inverse map. For $x, y \in H$ put $a = \psi(x)$ and $b = \psi(y)$. Then $\varphi(ab) = xy$, so $\psi(xy) = ab = \psi(x)\psi(y)$. Finally, for homomorphisms $\varphi : G \to H$ and $\chi : H \to K$, $\chi(\varphi(ab)) = \chi(\varphi(a)\varphi(b)) = \chi(\varphi(a))\chi(\varphi(b))$. $\square$
 
-The multiplicative groups of residues, already met in Example 25, get a name.
+The residues prime to $n$ of Examples 3 and 25 form the group this volume uses most.
 
 **Definition P6.1.27 (the group of units modulo $n$).** For $n \ge 2$ let $(\mathbb{Z}/n)^{\times}$ be the set of residues $a$ with $0 \le a < n$ and $\gcd(a, n) = 1$, with multiplication modulo $n$. Its order is Euler's function $\varphi(n)$.
 
@@ -157,7 +153,7 @@ The proof is also an algorithm: the extended Euclidean algorithm of P2 Section 5
 
 ### Exercises
 
-Exercises 1, 3 and 5 work from the axioms and the subgroup test; exercise 5 asks whether one-sided identities and inverses are enough. Exercises 2 and 6 compare small groups, as Example 34 does. Exercises 4, 7, 8 and 11 build subgroups: from intersections and unions, as a center, in the integers, and as preimages. Exercises 9, 10 and 12 use homomorphisms and elements of order 2.
+Exercises 1, 3 and 5 work from the axioms and the subgroup test, Exercise 5 with one-sided identities and inverses. Exercises 2 and 6 compare small groups. Exercises 4, 7, 8 and 11 build subgroups, and Exercises 9, 10 and 12 use homomorphisms and elements of order 2.
 
 1. [M10] Let $G$ be a group with $x^2 = e$ for all $x \in G$. Prove that $G$ is abelian.
 2. [M15] Make the table of $(\mathbb{Z}/10)^{\times}$ and find the inverse of each element. Is the group isomorphic to $\mathbb{Z}/4$?
@@ -174,8 +170,8 @@ Exercises 1, 3 and 5 work from the axioms and the subgroup test; exercise 5 asks
 
 ### Lean
 
-Mathlib already contains the material of this section, so nothing is defined anew for it. The axioms are the structure `Group`, a subgroup is a term of the type `Subgroup G`, a homomorphism is a `MonoidHom` and an isomorphism is a `MulEquiv`. The first consequences, the subgroup test, the subgroup generated by one element and the exponent laws for integer exponents are all theorems of the library, and the Lean lines under the statements give the names. The direct product is the group structure that Mathlib puts on `G × H`.
+Mathlib already contains this section: groups, subgroups, homomorphisms, isomorphisms and direct products are structures of the library, each lemma and theorem above has its counterpart there, named on the Lean lines.
 
 ### Notes and history
 
-The axioms in this form are from the end of the nineteenth century, after the use of groups of permutations by Galois and the study of finite groups by Cauchy, Jordan and others. The test with $ab^{-1}$ is a convenient form that appears in every text of algebra. TAOCP does not define groups in Volume 2. It uses the group of permutations in Section 1.3.3 and the group of residues in Sections 3.2.1.2 and 4.5.4 without the axioms, and this section gives the axioms that those places assume. The notation $(\mathbb{Z}/n)^{\times}$ is the common one in the texts of the spine, and `Sho09` gives the same development, with the residue classes defined in its chapter on congruences.
+The axioms in this form date from the end of the nineteenth century, after Galois had used groups of permutations and Cauchy, Jordan and others had studied finite groups. TAOCP does not define groups in Volume 2; it uses permutations in Section 1.3.3 of Volume 1 and residues in Sections 3.2.1.2 and 4.5.4 of Volume 2 without the axioms, and this section gives the axioms that those places assume. `Sho09` gives the same development, with the residue classes defined in its chapter on congruences.
