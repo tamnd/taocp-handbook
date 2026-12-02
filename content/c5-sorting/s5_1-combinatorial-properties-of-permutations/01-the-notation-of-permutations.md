@@ -97,7 +97,7 @@ The invariant is that, at the start of each pass of the outer loop, the elements
 
 The cost follows from the same observation. The inner loop body runs once for each element, $n$ times in all, and the outer loop tests each $i$ once, so the algorithm takes $n$ steps of the inner loop and $n$ tests, in total $O(n)$ operations and $n$ words for the marks.
 
-The tables below are what the later counts can be checked against. Each entry counts the permutations of $n$ elements with a given value of a statistic, found by listing all $n!$ permutations. A descent is a position $i$ with $a_i>a_{i+1}$.
+The tables below give small cases that the later counts must reproduce. Each entry is the number of permutations of $n$ elements with a given value of a statistic. A descent is a position $i$ with $a_i>a_{i+1}$.
 
 | $n$ | inversions $0,1,2,\ldots$ | descents $0,1,\ldots$ | cycles $1,2,\ldots$ | involutions | even permutations |
 |---|---|---|---|---|---|
@@ -113,7 +113,7 @@ The opening page of Section 5.1 has no exercises of its own. The exercises of th
 
 ### Lean
 
-Nothing in this chapter has a Lean statement of its own. The neighbouring material has: the inversions of a permutation are defined in `TAOCP/V3/S5_1_1.lean` as `TAOCP.S5_1_1.inv`, and the files for Sections 5.1.2 to 5.1.4 follow it. Mathlib supplies the permutations of a finite type as `Equiv.Perm`, their count as `Fintype.card_perm`, the cycle type as `Equiv.Perm.cycleType`, and the sign as `Equiv.Perm.sign`. There the sign is a homomorphism to the units of the integers, not the formula $(-1)^{n-c}$, so Theorem C5.5.1.3 would have to be proved as a bridge between Mathlib's sign and the count of inversions.
+Nothing in this chapter has a Lean statement of its own. The neighbouring material has: the inversions of a permutation are defined in the file for Section 5.1.1, and the files for Sections 5.1.2 to 5.1.4 follow it. Mathlib supplies the permutations of a finite type, their count, the cycle type and the sign. There the sign is a homomorphism to the units of the integers, not the formula $(-1)^{n-c}$, so Theorem C5.5.1.3 would have to be proved as a bridge between Mathlib's sign and the count of inversions.
 
 ### Notes and history
 
