@@ -6,20 +6,20 @@ requires: [P1, P2.1, P2.2]
 level: prereq
 kind: prereq
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## Difference tables and Newton's formula
 
 ### Statement
 
-The difference operator can be applied again and again. The values $f(0), f(1), f(2), \dots$ and their repeated differences form a triangle of numbers, the difference table. This section shows that the left edge of the table, the numbers $\Delta^k f(0)$, determines $f$ at every nonnegative integer, and that for a polynomial it determines $f$ everywhere. The result is Newton's forward formula, the discrete form of Taylor's formula. It turns the sum of any polynomial into a sum of binomial coefficients, which Section 3.1 can do.
+An arbitrary polynomial such as $k^4$ is not among the functions whose indefinite sums Sections 3.1 and 3.2 recognize. The way around is the analogue of Taylor's formula. The values $f(0), f(1), f(2), \dots$ with their repeated differences form a triangle of numbers, the difference table, and its left edge, the numbers $\Delta^k f(0)$, determines $f$ at every nonnegative integer, and for a polynomial everywhere. The result is Newton's forward formula, which turns the sum of any polynomial into a sum of binomial coefficients, a sum that Section 3.1 can do.
 
 **Definition P2.3.45 (difference table).** Let $f$ be a function on the integers $x \ge 0$. The *difference table* of $f$ is the array whose row $j$, for $j = 0, 1, 2, \dots$, is the sequence $\Delta^j f(0), \Delta^j f(1), \Delta^j f(2), \dots$. Row $0$ is the sequence of values of $f$. Each entry of row $j + 1$ is the entry above it on the right minus the entry above it on the left. The *left edge* of the table is the sequence $\Delta^0 f(0), \Delta^1 f(0), \Delta^2 f(0), \dots$.
 
 Lean: Mathlib `Δ_[1]^[j] f x`, the iterate of `fwdDiff 1`.
 
-**Example P2.3.46.** The table of $f(x) = x^3$ for $0 \le x \le 5$:
+**Example P2.3.46.** The table of $f(x) = x^3$ for $0 \le x \le 5$ shows what happens for a polynomial:
 
 | row | | | | | | |
 |---|---|---|---|---|---|---|
@@ -31,7 +31,9 @@ Lean: Mathlib `Δ_[1]^[j] f x`, the iterate of `fwdDiff 1`.
 
 The third row is constant and equal to $3! = 6$, and the fourth row is $0$. The left edge is $0, 1, 6, 6, 0, \dots$.
 
-**Example P2.3.47.** The table of $f(x) = 2^x$ has every row equal to $1, 2, 4, 8, \dots$, since $\Delta 2^x = 2^x$. Its left edge is $1, 1, 1, \dots$. The table of $f(x) = (-1)^x$ has row $j$ equal to $(-2)^j (-1)^x$, since $\Delta (-1)^x = -2 (-1)^x$, so the rows grow and never become $0$.
+**Example P2.3.47.** Two functions that are not polynomials show what the table looks like when it never ends. The table of $f(x) = 2^x$ has every row equal to $1, 2, 4, 8, \dots$, since $\Delta 2^x = 2^x$, and its left edge is $1, 1, 1, \dots$. The table of $f(x) = (-1)^x$ has row $j$ equal to $(-2)^j (-1)^x$, since $\Delta (-1)^x = -2 (-1)^x$, so the rows grow and never become $0$.
+
+Differences and values are binomial expansions of each other.
 
 **Theorem P2.3.48 (powers of the difference and shift operators).** Let $f$ be a function, $x$ a point of its domain and $n \ge 0$ an integer. Then
 
@@ -39,13 +41,15 @@ $$\Delta^n f(x) = \sum_{0 \le k \le n} \binom{n}{k} (-1)^{n-k} f(x+k), \qquad f(
 
 Lean: Mathlib `fwdDiff_iter_eq_sum_shift` and `shift_eq_sum_fwdDiff_iter` (proved in Mathlib).
 
-*Proof.* Both formulas hold for $n = 0$. Suppose the second holds for $n$, at every point. Then $f(x + n + 1)$ is the formula for $n$ at the point $x + 1$:
+*Proof.* Both formulas follow by induction on $n$, with Pascal's rule in the step: one more shift or difference splits every term in two, and like terms are collected. Both hold for $n = 0$. Suppose the second holds for $n$, at every point. Then $f(x + n + 1)$ is the formula for $n$ at the point $x + 1$:
 
 $$f(x+1+n) = \sum_{k} \binom{n}{k} \Delta^k f(x+1) = \sum_k \binom{n}{k} \bigl(\Delta^k f(x) + \Delta^{k+1} f(x)\bigr),$$
 
 since $\Delta^k f(x+1) = \Delta^k f(x) + \Delta \Delta^k f(x)$. Collect the terms with $\Delta^k f(x)$: the coefficient is $\binom{n}{k} + \binom{n}{k-1} = \binom{n+1}{k}$, by Pascal's rule (Section 3.1). This is the formula for $n + 1$. The first formula has the same proof: suppose it holds for $n$, and write $\Delta^{n+1} f(x) = \Delta^n f(x+1) - \Delta^n f(x)$. The formula for $n$ at the two points gives $\sum_k \binom{n}{k} (-1)^{n-k} f(x+1+k) - \sum_k \binom{n}{k} (-1)^{n-k} f(x+k)$. The coefficient of $f(x+k)$ is $\binom{n}{k-1} (-1)^{n-k+1} + \binom{n}{k} (-1)^{n+1-k} = \binom{n+1}{k} (-1)^{n+1-k}$. $\square$
 
-In operator form the theorem says $\Delta^n = (E - I)^n$ and $E^n = (I + \Delta)^n$, expanded by the binomial theorem. That is legal because $E$ and $I$ commute; the proof above checks it without the language of operators.
+In operator form the theorem says $\Delta^n = (E - I)^n$ and $E^n = (I + \Delta)^n$, expanded by the binomial theorem. That is legal because $E$ and $I$ commute, and the proof above checks it without the language of operators.
+
+To see what the table of a polynomial looks like, write the polynomial in falling powers.
 
 **Lemma P2.3.49 (falling powers form a basis).** Let $f$ be a polynomial of degree $d \ge 0$ with leading coefficient $a$. There are unique numbers $c_0, \dots, c_d$ with
 
@@ -55,13 +59,13 @@ and $c_d = a$.
 
 Lean: not yet stated in this form; Mathlib proves that `descPochhammer R j` is monic of degree $j$ (`monic_descPochhammer`, `descPochhammer_natDegree`).
 
-*Proof.* Use induction on $d$. For $d = 0$, $f = a = a \, x^{\underline{0}}$. For $d \ge 1$, the polynomial $x^{\underline{d}}$ has degree $d$ and leading coefficient $1$. So $f - a \, x^{\underline{d}}$ has degree less than $d$ (or is $0$), and the induction hypothesis writes it in falling powers of degree less than $d$. For uniqueness, suppose $\sum_{j \le d} c_j x^{\underline{j}} = 0$ with some $c_j \ne 0$, and let $j_0$ be the largest such $j$. The left side has degree $j_0$ and leading coefficient $c_{j_0} \ne 0$, which is impossible. $\square$
+*Proof.* The idea is to remove the top term with a multiple of a falling power, as in the division of polynomials. Use induction on $d$. For $d = 0$, $f = a = a \, x^{\underline{0}}$. For $d \ge 1$, the polynomial $x^{\underline{d}}$ has degree $d$ and leading coefficient $1$. So $f - a \, x^{\underline{d}}$ has degree less than $d$ (or is $0$), and the induction hypothesis writes it in falling powers of degree less than $d$. For uniqueness, suppose $\sum_{j \le d} c_j x^{\underline{j}} = 0$ with some $c_j \ne 0$, and let $j_0$ be the largest such $j$. The left side has degree $j_0$ and leading coefficient $c_{j_0} \ne 0$, which is impossible. $\square$
 
 **Theorem P2.3.50 ($n$th difference of a polynomial).** Let $f$ be a polynomial of degree $d \ge 1$ with leading coefficient $a$. Then $\Delta f$ is a polynomial of degree $d - 1$ with leading coefficient $d a$. So $\Delta^d f$ is the constant $d! \, a$, and $\Delta^n f = 0$ for $n > d$.
 
 Lean: Mathlib `Polynomial.fwdDiff_iter_degree_eq_factorial`, `Polynomial.fwdDiff_iter_eq_zero_of_degree_lt`, `fwdDiff_iter_eq_factorial` and `fwdDiff_iter_pow_eq_zero_of_lt` (proved in Mathlib).
 
-*Proof.* Write $f = \sum_{j \le d} c_j x^{\underline{j}}$ with $c_d = a$, by the lemma. By the theorem on the difference of a falling power, $\Delta f = \sum_{1 \le j \le d} j c_j x^{\underline{j-1}}$. Its term of highest degree is $d a \, x^{\underline{d-1}}$, so $\Delta f$ has degree $d - 1$ and leading coefficient $d a$. Apply this $d$ times: $\Delta^d f$ has degree $0$ and leading coefficient $d! \, a$, so it is that constant. One more difference gives $0$. $\square$
+*Proof.* Each difference lowers the degree by one, because $\Delta$ lowers every falling power by one and multiplies it by its exponent. Write $f = \sum_{j \le d} c_j x^{\underline{j}}$ with $c_d = a$, by the lemma. By the theorem on the difference of a falling power, $\Delta f = \sum_{1 \le j \le d} j c_j x^{\underline{j-1}}$. Its term of highest degree is $d a \, x^{\underline{d-1}}$, so $\Delta f$ has degree $d - 1$ and leading coefficient $d a$. Apply this $d$ times: $\Delta^d f$ has degree $0$ and leading coefficient $d! \, a$, so it is that constant. One more difference gives $0$. $\square$
 
 **Corollary P2.3.51 (alternating sums of a polynomial).** Let $n \ge 0$ and let $f(x) = b_0 + b_1 x + \cdots + b_n x^n$ be a polynomial of degree at most $n$. Then
 
@@ -71,7 +75,9 @@ In particular, $\sum_{k} \binom{n}{k} (-1)^k k^j = 0$ for $0 \le j < n$. This is
 
 Lean: Mathlib `fwdDiff_iter_sum_mul_pow_eq_zero` (the case $b_n = 0$) and `Polynomial.fwdDiff_iter_degree_eq_factorial`, with `fwdDiff_iter_eq_sum_shift` (proved in Mathlib).
 
-*Proof.* By the theorem on powers of the difference operator, the left side is $\Delta^n f(0)$. If $b_n \ne 0$, then $f$ has degree $n$ and the last theorem gives $\Delta^n f = n! \, b_n$ (for $n = 0$ both sides are $b_0$). If $b_n = 0$, then $f$ has degree less than $n$ and $\Delta^n f = 0 = n! \, b_n$. $\square$
+*Proof.* The claim is the theorem on the $n$th difference, since by the theorem on powers of the difference operator, the left side is $\Delta^n f(0)$. If $b_n \ne 0$, then $f$ has degree $n$ and the last theorem gives $\Delta^n f = n! \, b_n$ (for $n = 0$ both sides are $b_0$). If $b_n = 0$, then $f$ has degree less than $n$ and $\Delta^n f = 0 = n! \, b_n$. $\square$
+
+For a polynomial the expansion in the edge holds at every number $x$.
 
 **Theorem P2.3.52 (Newton's forward formula).** Let $f$ be a function on the integers $x \ge 0$. Then for each integer $n \ge 0$,
 
@@ -81,9 +87,11 @@ If $f$ is a polynomial of degree at most $d$, then $f(x) = \sum_{0 \le k \le d} 
 
 Lean: Mathlib `shift_eq_sum_fwdDiff_iter` (the first statement, proved in Mathlib); the identity of polynomials is not yet stated.
 
-*Proof.* The first statement is the theorem on powers of the shift operator at $x = 0$. For the second, let $g(x) = \sum_{k \le d} \Delta^k f(0) \binom{x}{k}$. This is a polynomial of degree at most $d$. For $n \ge 0$, the first statement gives $f(n) = \sum_{k \le n} \Delta^k f(0) \binom{n}{k}$. The terms with $k > d$ vanish because $\Delta^k f = 0$ for $k > d$, and the terms with $n < k \le d$ vanish because $\binom{n}{k} = 0$. So $f(n) = g(n)$ for every integer $n \ge 0$. The polynomial $f - g$ has degree at most $d$ and infinitely many roots, so it is $0$. $\square$
+*Proof.* The first statement is the theorem on powers of the shift operator at $x = 0$. The second rests on one more fact: two polynomials of degree at most $d$ that agree at infinitely many points are equal. Let $g(x) = \sum_{k \le d} \Delta^k f(0) \binom{x}{k}$. This is a polynomial of degree at most $d$. For $n \ge 0$, the first statement gives $f(n) = \sum_{k \le n} \Delta^k f(0) \binom{n}{k}$. The terms with $k > d$ vanish because $\Delta^k f = 0$ for $k > d$, and the terms with $n < k \le d$ vanish because $\binom{n}{k} = 0$. So $f(n) = g(n)$ for every integer $n \ge 0$. The polynomial $f - g$ has degree at most $d$ and infinitely many roots, so it is $0$. $\square$
 
 The formula is the discrete form of Taylor's formula $f(x) = \sum_k f^{(k)}(0) \frac{x^k}{k!}$. In finite calculus the role of $\frac{x^k}{k!}$ is played by $\frac{x^{\underline{k}}}{k!} = \binom{x}{k}$, and the role of the derivatives is played by the differences.
+
+Since Section 3.1 sums binomial coefficients, Newton's formula gives sums that need only the edge of the table.
 
 **Corollary P2.3.53 (Newton's formula for sums).** Let $f$ be a function on the integers $x \ge 0$. Then for each integer $n \ge 0$,
 
@@ -91,7 +99,7 @@ $$\sum_{0 \le k < n} f(k) = \sum_{0 \le j < n} \binom{n}{j+1} \Delta^j f(0).$$
 
 Lean: Mathlib `sum_range_shift_eq_sum_fwdDiff_iter` (proved in Mathlib).
 
-*Proof.* Put Newton's formula into the sum and change the order of summation:
+*Proof.* Put Newton's formula into the sum and change the order of summation, so that the inner sum is a sum of binomial coefficients over the upper index:
 
 $$\sum_{0 \le k < n} f(k) = \sum_{0 \le k < n} \sum_{0 \le j \le k} \Delta^j f(0) \binom{k}{j} = \sum_{0 \le j < n} \Delta^j f(0) \sum_{j \le k < n} \binom{k}{j}.$$
 
@@ -105,7 +113,7 @@ Equivalently, $\sum_{1 \le k \le n} k^2 = \frac{1}{3} n \bigl(n + \frac{1}{2}\bi
 
 Lean: Mathlib `Finset.sum_range_id_mul_two` for the first powers; the sums of squares and cubes are not yet stated in this form.
 
-*Proof.* The difference table of $x^2$ at $0, 1, 2$ is $0, 1, 4$; $1, 3$; $2$, with left edge $0, 1, 2$. Newton's formula gives $x^2 = \binom{x}{1} + 2\binom{x}{2} = x^{\underline{1}} + x^{\underline{2}}$. The first example of the section has left edge $0, 1, 6, 6$ for $x^3$, so $x^3 = \binom{x}{1} + 6\binom{x}{2} + 6\binom{x}{3} = x^{\underline{1}} + 3 x^{\underline{2}} + x^{\underline{3}}$. Sum with the corollary on sums of falling powers:
+*Proof.* Read $x^2$ and $x^3$ in falling powers off the left edges of their tables, then sum with the corollary on sums of falling powers. The difference table of $x^2$ at $0, 1, 2$ is $0, 1, 4$; $1, 3$; $2$, with left edge $0, 1, 2$. Newton's formula gives $x^2 = \binom{x}{1} + 2\binom{x}{2} = x^{\underline{1}} + x^{\underline{2}}$. The table of Example P2.3.46 has left edge $0, 1, 6, 6$ for $x^3$, so $x^3 = \binom{x}{1} + 6\binom{x}{2} + 6\binom{x}{3} = x^{\underline{1}} + 3 x^{\underline{2}} + x^{\underline{3}}$. Summing term by term then gives
 
 $$\sum_{0 \le k < n} k^2 = \frac{n^{\underline{2}}}{2} + \frac{n^{\underline{3}}}{3} = \frac{n(n-1)}{6}\bigl(3 + 2(n-2)\bigr) = \frac{n(n-1)(2n-1)}{6},$$
 
@@ -123,7 +131,7 @@ For polynomials the edge is finite: the theorem on the $n$th difference shows th
 
 ### Examples
 
-**Example P2.3.55.** A sequence starts $1, 2, 4, 8, 16$. Suppose it comes from a polynomial of degree at most $4$. Its table has left edge $1, 1, 1, 1, 1$, since the first five values of $2^x$ give the same edge as $2^x$ itself. Newton's formula gives $f(x) = \binom{x}{0} + \binom{x}{1} + \binom{x}{2} + \binom{x}{3} + \binom{x}{4}$, and $f(5) = 1 + 5 + 10 + 10 + 5 = 31$, not $32$. The next value is $f(6) = 57$. This polynomial counts the regions into which $x$ hyperplanes in general position cut space of dimension $4$, and $f(x - 1)$ counts the regions of a disk cut by all chords between $x$ points in general position on its circle. It is a warning: a few values do not fix a sequence.
+**Example P2.3.55.** A few values do not determine a sequence unless the kind of function is known. A sequence starts $1, 2, 4, 8, 16$. Suppose it comes from a polynomial of degree at most $4$. Its table has left edge $1, 1, 1, 1, 1$, since the first five values of $2^x$ give the same edge as $2^x$ itself. Newton's formula gives $f(x) = \binom{x}{0} + \binom{x}{1} + \binom{x}{2} + \binom{x}{3} + \binom{x}{4}$, and $f(5) = 1 + 5 + 10 + 10 + 5 = 31$, not $32$. The next value is $f(6) = 57$. This polynomial counts the regions into which $x$ hyperplanes in general position cut space of dimension $4$, and $f(x - 1)$ counts the regions of a disk cut by all chords between $x$ points in general position on its circle.
 
 **Example P2.3.56.** Find $\sum_{0 \le k < n} (2k+1)^2$. The values of $f(k) = (2k+1)^2$ at $0, 1, 2$ are $1, 9, 25$, with differences $8, 16$ and second difference $8$. The left edge is $1, 8, 8$. Newton's formula for sums gives
 
@@ -133,11 +141,13 @@ Check $n = 3$: $1 + 9 + 25 = 35$ and $3 \cdot 35/3 = 35$.
 
 **Example P2.3.57.** The corollary on alternating sums with $f(x) = x^3$ and $n = 3$ says that $\binom{3}{3} 3^3 - \binom{3}{2} 2^3 + \binom{3}{1} 1^3 - \binom{3}{0} 0^3 = 3! = 6$. Indeed $27 - 24 + 3 - 0 = 6$. With $f(x) = x^2$ and $n = 3$ it says that $9 - 12 + 3 - 0 = 0$.
 
-**Example P2.3.58.** Newton's formula for $f(x) = c^x$ with $c$ a number. Since $\Delta^k c^x = (c-1)^k c^x$, the edge is $(c-1)^k$, and the formula gives $c^n = \sum_k \binom{n}{k} (c-1)^k$. With $c = 1 + y$ this is the binomial theorem $(1+y)^n = \sum_k \binom{n}{k} y^k$. So the binomial theorem is a special case of Newton's formula.
+**Example P2.3.58.** Newton's formula applies to functions that are not polynomials too, at the integers. Take $f(x) = c^x$ with $c$ a number. Since $\Delta^k c^x = (c-1)^k c^x$, the edge is $(c-1)^k$, and the formula gives $c^n = \sum_k \binom{n}{k} (c-1)^k$. With $c = 1 + y$ this is the binomial theorem $(1+y)^n = \sum_k \binom{n}{k} y^k$. So the binomial theorem is a special case of Newton's formula.
 
-**Example P2.3.59.** The theorem on powers of the difference operator with $f(x) = \frac{1}{x}$ and $x = 1$, $n = 2$: $\Delta^2 f(1) = f(3) - 2f(2) + f(1) = \frac{1}{3} - 1 + 1 = \frac{1}{3}$. On the other side, $\frac{1}{x} = (x - 1)^{\underline{-1}}$, so $\Delta^2 \frac{1}{x} = (-1)(-2)(x-1)^{\underline{-3}} = \frac{2}{x(x+1)(x+2)}$, which is $\frac{2}{6} = \frac{1}{3}$ at $x = 1$.
+**Example P2.3.59.** The theorem on powers of the difference operator and the negative falling powers check each other. Take $f(x) = \frac{1}{x}$, $x = 1$ and $n = 2$: $\Delta^2 f(1) = f(3) - 2f(2) + f(1) = \frac{1}{3} - 1 + 1 = \frac{1}{3}$. On the other side, $\frac{1}{x} = (x - 1)^{\underline{-1}}$, so $\Delta^2 \frac{1}{x} = (-1)(-2)(x-1)^{\underline{-3}} = \frac{2}{x(x+1)(x+2)}$, which is $\frac{2}{6} = \frac{1}{3}$ at $x = 1$.
 
 ### Exercises
+
+Exercises 1 to 3 are the method of the section on concrete polynomials: build a table, read the edge, then write the polynomial or sum it. Exercises 4 and 5 apply the theorem on powers of the difference operator to $1/x$ and to an exponential; Exercise 7 interpolates $2^k$ as Example P2.3.55 does, and Exercise 8 takes Corollary P2.3.51 one degree further. Exercises 6 and 9 test the proofs: what integer values at $0, \dots, d$ force, and the converse of Theorem P2.3.50 on all of $\mathbb{Z}$. Exercise 10 gives the shape of $\sum k^m$ in general, and Exercise 11 carries Newton's formula to the harmonic numbers.
 
 1. [10] Write the difference table of $f(x) = x^4$ for $0 \le x \le 5$. Use its left edge to write $x^4$ as a combination of falling powers.
 2. [M15] Use Exercise 1 to find $\sum_{0 \le k < n} k^4$ as a polynomial in $n$, and factor it.
@@ -153,17 +163,17 @@ Check $n = 3$: $1 + 9 + 25 = 35$ and $3 \cdot 35/3 = 35$.
 
 ### Lean
 
-Mathlib's file `Mathlib.Algebra.Group.ForwardDiff` has most of this section. The theorem on powers of the difference and shift operators is `fwdDiff_iter_eq_sum_shift` and `shift_eq_sum_fwdDiff_iter`, Newton's formula for sums is `sum_range_shift_eq_sum_fwdDiff_iter`, and the $n$th difference of a polynomial is `Polynomial.fwdDiff_iter_degree_eq_factorial` with `Polynomial.fwdDiff_iter_eq_zero_of_degree_lt`. For powers of the variable the file has `fwdDiff_iter_eq_factorial` and `fwdDiff_iter_pow_eq_zero_of_lt`, and for binomial coefficients `fwdDiff_iter_choose` and `fwdDiff_iter_choose_zero`. All are proved in Mathlib.
+Mathlib proves most of this section: the two binomial expansions of Theorem P2.3.48, Newton's formula for sums, and the $n$th difference of a polynomial, which is $n!$ times the leading coefficient at the degree and zero beyond it, with the special cases of powers and binomial coefficients; the alternating sums of Corollary P2.3.51 follow.
 
-The identity of polynomials in Newton's forward formula, the sums of squares and cubes in the form of equation 1.2.6(12), and the basis of falling powers are not yet stated in the project library. Mathlib has the facts behind the basis: `monic_descPochhammer` and `descPochhammer_natDegree`.
+Three results have no Lean statement: Newton's formula as an identity of polynomials, the sums of squares and cubes in the form of equation 1.2.6(12), and the basis of falling powers, although Mathlib proves what the basis rests on, that $x^{\underline{j}}$ is a monic polynomial of degree $j$.
 
 ### Notes and history
 
-Newton found the forward formula in the 1670s and published it in the *Principia* (1687), Book III, Lemma 5, as a method to pass a curve through given points. James Gregory had found it a few years before him, in 1670. The formula was the main tool of numerical interpolation for three centuries; tables of logarithms and of the positions of planets were filled in with it. The first example of the Examples part is a classic warning about interpolation: the numbers of regions of a circle cut by the chords between $n$ points in general position are $1, 2, 4, 8, 16, 31$, and the doubling stops at the sixth term.
+Newton found the forward formula in the 1670s and published it in the *Principia* (1687), Book III, Lemma 5, as a method to pass a curve through given points. James Gregory had found it a few years before him, in 1670. The formula was the main tool of numerical interpolation for three centuries; tables of logarithms and of the positions of planets were filled in with it. Example P2.3.55 is a classic warning about interpolation: the numbers of regions of a circle cut by the chords between $n$ points in general position are $1, 2, 4, 8, 16, 31$, and the doubling stops at the sixth term.
 
 The difference table of $x^m$ and the change of basis to falling powers lead to the Stirling numbers, which Stirling introduced in 1730 for this purpose. Chapter 8 treats them, and Chapter 11 treats the sums of powers in general.
 
-This section ends the chapter. The table shows where the equations of TAOCP 1.2 that the outline gives to this chapter appear.
+The equations of TAOCP 1.2 that belong to this chapter are found in the results below.
 
 | TAOCP 1.2 | Result of P2 |
 |---|---|
