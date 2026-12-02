@@ -30,11 +30,13 @@ def sumTo : Nat → Nat
 #eval (List.range 6).map sumTo           -- [0, 1, 3, 6, 10, 15]
 ```
 
-The second example has the two equations $\mathrm{sumTo}(0) = 0$ and $\mathrm{sumTo}(n+1) = \mathrm{sumTo}(n) + (n+1)$. A pattern `n + 1` matches every natural number that is not zero, and it names the predecessor `n`. Lean accepts the definition because the argument of the recursive call, `n`, is smaller than the argument `n + 1`. A definition that Lean cannot show to stop is refused.
+The recursive example has the two equations $\mathrm{sumTo}(0) = 0$ and $\mathrm{sumTo}(n+1) = \mathrm{sumTo}(n) + (n+1)$. A pattern `n + 1` matches every natural number that is not zero, and it names the predecessor `n`. Lean accepts the definition because the argument of the recursive call, `n`, is smaller than the argument `n + 1`. A definition that Lean cannot show to stop is refused, since a function that ran forever would let false statements be proved.
+
+A structure passes several values around as one.
 
 **Definition P7.11.3 (structure).** A *structure* groups named fields. `structure Point where x : Int  y : Int` defines the type `Point` with the two fields. The value `⟨1, 2⟩` has two fields in the order of the definition, and `p.x` is the field `x` of `p`. A function `Point.add` defined in the namespace `Point` can be called as `p.add q`.
 
-**Example P7.11.4.** Two points and the sum of two points. The second structure has a function that uses its fields.
+**Example P7.11.4.** The first structure is a point with a sum; the second is a rectangle whose functions read its fields.
 
 ```lean
 structure Point where
@@ -56,6 +58,8 @@ def Rect.grow (r : Rect) (k : Nat) : Rect := ⟨r.w + k, r.h + k⟩
 ```
 
 The line `deriving Repr` asks Lean to write the code that prints a value of the type. A rectangle of width $3$ and height $4$ grows to $5 \times 6$, which has area $30$.
+
+Lists, trees and the commands of a language are built from smaller pieces of the same kind, and an inductive type describes them.
 
 **Definition P7.11.5 (inductive type).** An *inductive type* is defined by a list of constructors. Each constructor builds a value of the type from its arguments. Every value of the type is built by a finite number of constructors, and this is the reason why induction works on it. A function on an inductive type is defined by *pattern matching*: one equation for each constructor.
 
@@ -93,9 +97,11 @@ The call `foldl Tree.insert Tree.leaf` inserts the keys $5, 2, 8, 1$ in this ord
     1
 ```
 
+A theorem says something about all inputs at once.
+
 **Definition P7.11.7 (theorem and proof).** A `theorem` has a name, a statement (a type) and a proof. The proof is a term or a block of tactics after `by`. A tactic changes the goal. The tactic `rfl` closes a goal when the two sides compute to the same value. The tactic `decide` closes a goal that is a decidable statement without variables by running it. The tactic `omega` closes a goal that is a linear statement about `Nat` and `Int`. The tactic `unfold f` replaces `f` by its body.
 
-**Example P7.11.8.** The first theorem is true for every `m` and `n`. The two `example` lines have no variables, and Lean checks them by computing.
+**Example P7.11.8.** The first theorem holds for every `m` and `n`. The two `example` lines have no variables, and Lean checks them by computing.
 
 ```lean
 theorem double_add (m n : Nat) : double (m + n) = double m + double n := by
@@ -110,9 +116,9 @@ After `unfold double` the goal is `2 * (m + n) = 2 * m + 2 * n`, and `omega` pro
 
 ### Examples
 
-**A type error.** The command `#eval double (-3)` fails. The argument has the type `Int` and `double` wants a `Nat`. Lean does not change a negative number into a natural number by itself. The remedy is a function on `Int`, such as `def dblInt (n : Int) : Int := 2 * n`.
+The command `#eval double (-3)` fails, which shows how strict the types are. The argument has the type `Int` and `double` wants a `Nat`, and Lean does not change a negative number into a natural number by itself. The remedy is a function on `Int`, such as `def dblInt (n : Int) : Int := 2 * n`.
 
-**A pattern with two cases.** The function `pred2 : Nat → Nat` with the equations `| 0 => 0` and `| n + 1 => n` returns the predecessor, and the predecessor of $0$ is $0$. The value of `pred2 5` is $4$. Natural subtraction behaves in the same way: `3 - 5` is `0` in `Nat` and `-2` in `Int`.
+A pattern with two cases shows the same care. The function `pred2 : Nat → Nat` with the equations `| 0 => 0` and `| n + 1 => n` returns the predecessor, and the predecessor of $0$ is $0$. The value of `pred2 5` is $4$. Natural subtraction behaves in the same way: `3 - 5` is `0` in `Nat` and `-2` in `Int`.
 
 ### Exercises
 
@@ -126,8 +132,8 @@ After `unfold double` the goal is `2 * (m + n) = 2 * m + 2 * n`, and `omega` pro
 
 ### Lean
 
-The project `taocp-lean` has no declaration that is named after a block of this section. The blocks are teaching code. Every block was run with Lean 4, and the values in the comments are the values that Lean printed. The command `#eval double (-3)` fails with the message that `Neg Nat` has no instance, as the first example of the section says.
+The blocks of this section are teaching code, and no declaration of the project `taocp-lean` is named after one of them. Every block was run with Lean 4, and the values in the comments are the values that Lean printed. The command `#eval double (-3)` fails with the message that `Neg Nat` has no instance, as the first example of the section says.
 
 ### Notes and history
 
-The standard introduction to the language is *Functional Programming in Lean*, which the handbook follows for the order of the tools. The text of this section keeps the tools that the next two sections need. The functions `Nat.add` and `Nat.mul` of the core library are defined by recursion on the second argument, in the same way as `sumTo`.
+The standard introduction to the language is *Functional Programming in Lean*, which the handbook follows for the order of the tools. Only the tools that the next two sections need are kept here. The functions `Nat.add` and `Nat.mul` of the core library are defined by recursion on the second argument, in the same way as `sumTo`.

@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-This section proves theorems about the programs of sections 1 and 2. The tool is induction. The inductive types of section 1 have an induction principle, and the tactic `induction` uses it: it asks for one proof for each constructor, and the proof of a constructor with a smaller part may use the claim for that part. The section ends with the proof that the sum program of section 2 is correct.
+A run shows that a program works on one input; a theorem must hold for all of them, and for values built by constructors the tool that reaches all of them is induction. This section proves theorems about the programs of sections 1 and 2 in that way. The inductive types of section 1 have an induction principle, and the tactic `induction` uses it: it asks for one proof for each constructor, and the proof of a constructor with a smaller part may use the claim for that part. The section ends with a proof that the sum program of section 2 is correct.
 
 **Definition P7.11.18 (induction on a natural number).** To prove `P n` for all `n : Nat`, prove `P 0` (the case `zero`) and prove `P (n + 1)` from `P n` (the case `succ`, with the hypothesis called `ih`). The tactic is `induction n with | zero => ... | succ n ih => ...`.
 
@@ -63,7 +63,7 @@ With `t = leaf` and `xs = [5, 2, 8, 1]` the size is $0 + 4 = 4$, as the `#eval` 
 
 ### The correctness of a loop
 
-A loop proof has the form of chapter 9. The *invariant* `I` is a property of states. If `I` holds before a round and the test holds, then `I` holds after the body. Then `I` holds when the loop stops, and the test is false.
+A loop may run any number of rounds, so a proof cannot follow them one by one; as in chapter 9, it finds a property that each round keeps. This property, the *invariant* `I`, is a property of states. If `I` holds before a round and the test holds, then `I` holds after the body. Then `I` holds when the loop stops, and the test is false.
 
 **Theorem P7.11.24 (the loop rule for `exec`).** Let `I` be a property of states, `b` a test and `c` a command. Suppose that for every fuel `n` and all states `s`, `s'`, if `I s`, `b` is true in `s` and `c.exec n s = some s'`, then `I s'`. Then for every fuel `n` and all states `s`, `s'`, if `I s` and `(loop b c).exec n s = some s'`, then `I s'` and `b` is false in `s'`.
 
@@ -89,11 +89,13 @@ theorem loop_inv (I : St → Prop) (b : BExp) (c : Com)
       exact ⟨hI, by simpa using hb⟩
 ```
 
-*Proof.* The proof is by induction on the fuel `n`, for all `s` and `s'`. With fuel $0$ the loop returns `none`, so the hypothesis is false. With fuel $n + 1$ the loop first evaluates the test. If the test is false, the loop returns `s` itself, so `s' = s`, `I s'` is the hypothesis `hI` and the test is false. If the test is true, the body runs in `s` with fuel `n`. If it returns `none`, the whole loop returns `none`, which is not `some s'`. If it returns `some s1`, then `I s1` holds by `hbody`, and the loop runs again from `s1` with fuel `n`. The hypothesis `ih` gives the claim for that second run, which ends in `s'`. $\blacksquare$
+The proof is an induction on the fuel, which counts the rounds that remain, and it has to be made for all `s` and `s'` at once, because the second run of the loop starts from a different state.
 
-The theorem is the rule of the loop in the logic of chapter 9, with the test and the invariant as in the proof system there, and it gives partial correctness: it says nothing when the loop does not stop, because then `exec` returns `none` for every fuel. The proof of termination is a different task, and chapter 10 treats it.
+*Proof.* Induct on the fuel `n`. With fuel $0$ the loop returns `none`, so the hypothesis is false. With fuel $n + 1$ the loop first evaluates the test. If the test is false, the loop returns `s` itself, so `s' = s`, `I s'` is the hypothesis `hI` and the test is false. If the test is true, the body runs in `s` with fuel `n`. If it returns `none`, the whole loop returns `none`, which is not `some s'`. If it returns `some s1`, then `I s1` holds by `hbody`, and the loop runs again from `s1` with fuel `n`. The hypothesis `ih` gives the claim for that second run, which ends in `s'`. $\blacksquare$
 
-**Example P7.11.25 (the invariant of the sum program).** At the head of the loop of `sumProg` with input $n$, three facts hold. First, $2s = i(i+1)$. Second, $0 \le i \le n$. Third, the variable `n` still has its input value. The first fact is true at the start ($i = s = 0$) and it is kept: after `i := i + 1` and `s := s + i` the new `s` is $s + (i+1)$ and the new `i` is $i + 1$, and $2(s + i + 1) = i(i+1) + 2(i+1) = (i+1)(i+2)$.
+The theorem is the loop rule of chapter 9, and it gives partial correctness: it says nothing when the loop does not stop, because then `exec` returns `none` for every fuel. The proof of termination is a different task, and chapter 10 treats it.
+
+**Example P7.11.25 (the invariant of the sum program).** The loop rule needs an invariant, and for the sum program it is the formula of Example P7.11.19. At the head of the loop of `sumProg` with input $n$, three facts hold. First, $2s = i(i+1)$. Second, $0 \le i \le n$. Third, the variable `n` still has its input value. The first fact is true at the start ($i = s = 0$) and it is kept: after `i := i + 1` and `s := s + i` the new `s` is $s + (i+1)$ and the new `i` is $i + 1$, and $2(s + i + 1) = i(i+1) + 2(i+1) = (i+1)(i+2)$.
 
 ```lean
 def SumInv (m : Int) (s : St) : Prop :=
@@ -156,15 +158,17 @@ theorem sumProg_correct (n : Int) (fuel : Nat) (s' : St) (h0 : 0 ≤ n)
     rw [h1, h6]
 ```
 
+The idea is to run the two assignments, which establish the invariant, and then apply the loop rule; when the loop ends, the false test and the bound $i \le n$ force $i = n$.
+
 *Proof.* With fuel $0$, $1$ or $2$ the program returns `none` before the loop, so the hypothesis is false. With fuel $k + 3$, the two assignments run and leave the state `i = 0`, `s = 0`, `n` unchanged. This state satisfies `SumInv n` because $0 = 0 \cdot 1$, $0 \le 0 \le n$ and `n` is `n`. The loop rule with the invariant `SumInv n` gives `SumInv n s'` and a false test in `s'`, that is $\neg (i < n)$. With $i \le n$ from the invariant this gives $i = n$. Then $2s = i(i+1) = n(n+1)$. $\blacksquare$
 
 The theorem has the hypothesis $n \ge 0$. For $n = -3$ the loop does not run, and the program stops with $i = s = 0$, which gives $0$ on the left and $(-3)(-2) = 6$ on the right. Without the hypothesis the theorem is false, and the proof uses it at the start, to show $0 \le n$ in the invariant.
 
 ### Examples
 
-**A check of the invariant by a run.** Take $n = 4$. The values of `(i, s)` at the head of the loop are $(0,0), (1,1), (2,3), (3,6), (4,10)$. The check $2s = i(i+1)$ gives $0 = 0$, $2 = 2$, $6 = 6$, $12 = 12$ and $20 = 20$. The last state has $i = n = 4$ and $2s = 20 = 4 \cdot 5$.
+A run shows the invariant at work. Take $n = 4$. The values of `(i, s)` at the head of the loop are $(0,0), (1,1), (2,3), (3,6), (4,10)$. The check $2s = i(i+1)$ gives $0 = 0$, $2 = 2$, $6 = 6$, $12 = 12$ and $20 = 20$. The last state has $i = n = 4$ and $2s = 20 = 4 \cdot 5$.
 
-**A step that is not a proof.** A test by `#eval` for $n = 0, \dots, 100$ of the claim of the theorem can pass, and it still proves nothing for $n = 101$. The proof by the loop rule covers all $n$ at once. This is the reason for the effort.
+A test is not a proof. A test by `#eval` for $n = 0, \dots, 100$ of the claim of the theorem can pass, and it still proves nothing for $n = 101$. The proof by the loop rule covers all $n$ at once.
 
 ### Exercises
 
@@ -179,7 +183,7 @@ The theorem has the hypothesis $n \ge 0$. For $n = -3$ the loop does not run, an
 
 ### Lean
 
-The proofs of this section use only the core library of Lean 4. No declaration of the project `taocp-lean` is used. The theorem `loop_inv` has the same shape as the loop rule of the MIX logic in the project, `TAOCP.MIX.Triple.loop` in `TAOCP/MIX/Logic/Hoare.lean`. In that rule the invariant has an index `k`, the variant is `k`, and the rule also gives the time of the loop. Chapter 12 reads it. The proofs of this section are complete: the blocks contain no `sorry`, and Lean accepted them.
+The proofs of this section use only the core library of Lean 4, and no declaration of the project `taocp-lean`. The loop rule here has a counterpart in the MIX logic of the project, `TAOCP.MIX.Triple.loop` in `TAOCP/MIX/Logic/Hoare.lean`: there the invariant has an index `k`, the variant is `k`, and the rule also gives the time of the loop. Chapter 12 reads it. The proofs of this section are complete: the blocks contain no `sorry`, and Lean accepted them.
 
 ### Notes and history
 
