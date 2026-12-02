@@ -15,29 +15,31 @@ reviewed_by: []
 
 ### Overview
 
-Section 2.5 of TAOCP asks how a program can reserve and free blocks of memory of different sizes, and in any order. The earlier sections used nodes of one size, so any free node was as good as any other. Here a request for $N$ words needs $N$ words side by side, and the free words may lie in many pieces. This file covers the free list, the first-fit and best-fit rules for a reservation, and the liberation that keeps the list sorted by address. Algorithm A reserves a block. Algorithm B returns a block and joins it to its free neighbours. Both run by hand on a pool of 32 words, and a program checked every table.
+With nodes of one size, a free node is as good as any other. A request for $N$ words side by side is different: the free words may lie in many pieces, none of them large enough, and which piece to cut from becomes a question with consequences. Every allocator must answer two questions. Which free area serves a request? And when a block comes back, how does the allocator avoid leaving two free areas side by side that could have been one? Algorithm A answers the first with the first-fit rule, and best fit is its rival; Algorithm B answers the second by gluing the returned block to its free neighbours. A pool of 32 words is enough to watch both at work, and to see that neither rule of choice is always the better one.
 
 ### The ideas
 
-**The free words form a list of areas.** The pool is a row of words with the addresses 0 to $W - 1$. Each word is in a reserved block or in a free area. The free areas are kept in a linked list, called AVAIL, and each area has a SIZE and a LINK in its first word. A reserved block is no part of the list, and the program that owns it can use all its words.
+The pool is a row of words with addresses $0$ to $W-1$, and each word belongs either to a reserved block or to a free area. The free areas form a linked list called AVAIL, and an area stores its SIZE and its LINK in its own first word, so the list costs no memory beyond the free words themselves. A reserved block is outside the list, and its owner may use every word of it.
 
-**A reservation chooses one area and cuts a block from it.** Many areas may be large enough. The first-fit rule takes the first one on the list. The best-fit rule takes the smallest one that is large enough. Neither rule is always better, and the file shows a short request sequence for each case.
+Several areas may be large enough for a request. First fit takes the first one on the list; best fit takes the smallest one that is large enough. Best fit sounds more careful, since it saves the large areas for large requests, but it pays for the care with a longer search, and short request sequences exist on which each rule beats the other.
 
-**A cut leaves a smaller area.** Algorithm A cuts the block from the top of the area. The address of the area, and so its place in the list, does not change, and only its SIZE gets smaller. If the cut uses the whole area, the area leaves the list.
+Once an area is chosen, Algorithm A cuts the block from its top. The area then keeps its address and only its SIZE shrinks, so its place in an address-ordered list does not change; if the cut takes the whole area, the area leaves the list.
 
-**A liberation must join areas that touch.** Two free areas that touch are one large area that the program does not know about. If the program does not join them, a later request for a large block can fail although the words are free. Algorithm B finds the place of the freed block in a list sorted by address. The two entries next to that place are the only ones that can touch the block, so B tests them both.
+The return of a block needs more thought, because two free areas that touch are really one large area that the program does not know about. If they are never joined, a request for a large block can fail although the words are free. In a list sorted by address, the only entries that can touch a freed block are the entry just before its place and the entry just after it, and Algorithm B tests exactly these two.
 
-**The price is the length of the search.** A reservation looks at areas of the list, and a liberation looks at all entries before the freed block. Section 2.5 later removes the search with boundary tags and with the buddy system. The next file covers them.
+The price is the search: a reservation walks over areas of the list until one fits, and a liberation walks over every entry below the freed block. Boundary tags and the buddy system, which come next, are two ways to remove it.
 
 ### Definitions, results and proofs
+
+A rule for cutting blocks is only as good as the state it works on, so the first task is to say what a legitimate state of the pool is.
 
 **Definition C2.2.5.1 (the pool and the free list, TAOCP Section 2.5, the free list of Algorithm A).** The pool has the addresses $0, 1, \ldots, W - 1$. A *free area* is a pair $(a, s)$ of an address and a size with $s \ge 1$, and it stands for the words $a, a + 1, \ldots, a + s - 1$. The list AVAIL is a list of free areas, and each entry holds its own SIZE and the LINK to the next entry in its first word. The list is *ordered* when the addresses grow along the list. It is *maximal* when no two entries touch, that is, $a + s < a'$ for each entry $(a, s)$ and the entry $(a', s')$ after it. A *reserved block* is a pair $(a, n)$ in the same way. The state is *valid* when each word of the pool is in exactly one entry of AVAIL or in exactly one reserved block.
 
 Node: 2.5-(1) · Lean: not yet stated
 
-*Explanation.* A valid state is the state of a pool in which no word is lost and no word has two owners. The list head is a cell outside the pool, with SIZE $= 0$ and with LINK to the first entry. The words $a$ to $a + s - 1$ of an area are free to use, so the program can put SIZE and LINK in the first word, and the area needs no space of its own. An area of one word needs one word that holds both fields. A maximal list is the aim of the liberation: when no two entries touch, each entry is as large as it can be.
+Validity says that no word is lost and no word has two owners; maximality is what the liberation aims at, because when no two entries touch, each entry is as large as it can be. The list head is a cell outside the pool, with SIZE $= 0$ and a LINK to the first entry. An area of one word is a special case, since its single word must hold both fields.
 
-*Example.* A pool of 32 words has the reserved blocks $E = (1, 3)$, $D = (4, 4)$, $C = (8, 8)$ and $A = (22, 10)$. The words 0 and 16 to 21 are free. The valid, ordered and maximal list is $(0, 1), (16, 6)$. The picture below shows the pool, with one letter for each reserved word and a dot for each free word.
+Take a pool of 32 words with the reserved blocks $E = (1, 3)$, $D = (4, 4)$, $C = (8, 8)$ and $A = (22, 10)$. The words 0 and 16 to 21 are free, and the valid, ordered and maximal list is $(0, 1), (16, 6)$. The picture shows one letter for each reserved word and a dot for each free word.
 
 ```text
 address  0         1         2         3
@@ -49,13 +51,13 @@ AVAIL -> (0,1) -> (16,6) -> end
 
 ### Algorithms and programs
 
+First fit is the simplest rule: walk down the list and stop at the first area that is large enough.
+
 **Algorithm C2.2.5.2 (first fit, TAOCP Algorithm 2.5A).** The input is a size $N \ge 1$ and the list AVAIL. The output is the address of a new reserved block of $N$ words, or failure when no area has $N$ words. The words of the block leave the free list.
 
 Node: Algorithm 2.5A · Lean: not yet stated
 
-*The idea.* Walk along the list from the front. Stop at the first area with at least $N$ words. Cut the block from the top of this area, so that the area keeps its address.
-
-*The steps.* The pointer $q$ is the entry before $p$, and it starts at the list head.
+The algorithm walks along the list from the front, stops at the first area with at least $N$ words, and cuts the block from the top of that area, so that the area keeps its address. The pointer $q$ is the entry before $p$ and starts at the list head.
 
 ```text
 A1: q := head.
@@ -67,15 +69,13 @@ A4: k := SIZE(p) - N.
     stop with the address p + k.
 ```
 
-*Invariant.* At the start of each execution of A2, the entry $q$ is the head or an entry of the list, $p$ is the entry after $q$, and each entry from the front of the list up to and including $q$ has a SIZE less than $N$. The state is valid, and it is the state before the call. At the end of A4 the state is valid, and its reserved blocks are those of the start with the new block $(p + k, N)$.
+Correctness rests on one invariant of the loop: at the start of each execution of A2, the entry $q$ is the head or an entry of the list, $p$ is the entry after $q$, and each entry from the front of the list up to and including $q$ has a SIZE less than $N$; throughout, the state is the state before the call. After A1 the entries up to $q$ are only the head, so the claim about SIZE is empty. A3 moves $q$ to $p$ only when $\mathrm{SIZE}(p) < N$, so the claim holds again for the new $q$. When A3 does not move, $p$ is the first entry with SIZE at least $N$, because all entries before it are smaller.
 
-*Why it holds.* After A1 the entries up to $q$ are only the head, and the claim on SIZE is empty. A3 moves $q$ to $p$ only when $\mathrm{SIZE}(p) < N$, and so the claim holds again for the new $q$. When A3 does not move, $p$ is the first entry with SIZE at least $N$, because all before it are smaller. A4 gives the top $N$ words of the area $(p, s)$ to the new block. The area becomes $(p, s - N)$, and its words are the words $p$ to $p + k - 1$, and the new block has the words $p + k$ to $p + s - 1$. The two parts do not overlap and they cover the old area. If $k = 0$, nothing is left, and the entry leaves the list. Each other entry is unchanged. The list stays ordered, because the address of $p$ is the same. The list stays maximal, because $(p, k)$ is not larger than $(p, s)$ and so it touches no entry that $(p, s)$ did not touch.
+It remains to see that A4 leaves a valid state. It gives the top $N$ words of the area $(p, s)$ to the new block. The area becomes $(p, s - N)$ with the words $p$ to $p + k - 1$, and the new block has the words $p + k$ to $p + s - 1$, so the two parts do not overlap and together cover the old area. If $k = 0$ nothing is left and the entry leaves the list; every other entry is unchanged. The list stays ordered because the address of $p$ is the same, and it stays maximal because $(p, k)$ lies inside $(p, s)$ and so touches no entry that $(p, s)$ did not touch. At the end of A4 the reserved blocks are those of the start together with the new block $(p + k, N)$.
 
-*Stop.* Each pass of A2 and A3 moves $q$ one entry forward, and the list is finite. The algorithm stops after at most $M + 1$ executions of A2, where $M$ is the number of entries.
+Each pass of A2 and A3 moves $q$ one entry forward and the list is finite, so the algorithm stops after at most $M + 1$ executions of A2, where $M$ is the number of entries. The cost is the number of entries examined: $1$ when the first area is large enough, at most $M$ for a success, and exactly $M$ for a failure.
 
-*Cost.* The number of visits is the number of executions of A2 that find an entry, that is, the number of entries examined. It is $1$ when the first area is large enough, and it is at most $M$ for a success. A failure examines all $M$ entries.
-
-*Run.* The pool has 32 words, and it starts as the single area $(0, 32)$. The table shows 12 requests. In a reservation, the column Address shows the address that A4 returns, and in a liberation it shows the address of the freed block. The column Visits is the number of entries that A2 or B2 examined. The column Merge is explained with Algorithm B below, and the table is the whole run of both algorithms. The pool uses the same names as the example above, with $F$ as a new block.
+The table runs the algorithm, together with Algorithm B below, on a pool of 32 words that starts as the single area $(0, 32)$. In a reservation, Address is the address that A4 returns; in a liberation it is the address of the freed block. Visits counts the entries that A2 or B2 examined, and Merge tells which neighbours of a freed block joined it. The pool uses the names of the example above, with $F$ as a new block.
 
 | Step | Request | Address | Visits | Merge | AVAIL after the step (address, size) | Memory, words 0 to 31 |
 |---|---|---|---|---|---|---|
@@ -92,23 +92,23 @@ A4: k := SIZE(p) - N.
 | 11 | free E | 1 | 2 | both | (0,27) | `...........................FFFFF` |
 | 12 | free F | 27 | 1 | lower | (0,32) | `................................` |
 
-Look at step 8. After step 7 the list is $(0, 1), (16, 16)$, and the request for 5 words skips the area of one word, and takes the top five words of the area $(16, 16)$. The address of that area stays 16, and its size goes from 16 to 11. The request for $F$ has to pass the small area $(0, 1)$ at the front. After many requests, small areas gather at the front of the list, and each search must pass them. The next-fit rule of Exercise 6 is made for this case.
+Step 8 shows a weakness of first fit. After step 7 the list is $(0, 1), (16, 16)$, and the request for 5 words must walk past the area of one word before it reaches the area $(16, 16)$, from which it takes the top five words; that area keeps its address 16 and its size falls from 16 to 11. In a long run, small areas gather at the front of the list and every search passes them again. The next-fit rule of Exercise 6 is aimed at this. In the whole run, the 6 reservations make $7$ visits and the 6 liberations make $10$.
 
-A reservation runs A2 for a total of $7$ visits in 6 requests, and a liberation runs B2 for $10$ visits in 6 requests.
+First fit takes what is first; the rival rule insists on the tightest fit.
 
 **Definition C2.2.5.3 (best fit, TAOCP Section 2.5).** The *best-fit* rule chooses, among the areas with $\mathrm{SIZE} \ge N$, one with the least SIZE. The first of them on the list is taken if two have the same size.
 
 Node: 2.5-def-bestfit · Lean: not yet stated
 
-*Explanation.* Algorithm A becomes best fit with a small change. The algorithm walks along the whole list, and it remembers the smallest entry large enough that it has seen, together with the entry before it. It cuts the block after the walk. A walk can stop early when an entry has exactly $N$ words, because no area can be better than that. The book asks for this change in an exercise, and the statement above and the runs below were checked with a program that does so. A best-fit reservation looks at all $M$ entries in a failure and in most successes. A first-fit reservation can stop at the first success. So best fit costs more time for each request, and it has to win it back in the use of memory.
+A small change turns Algorithm A into best fit. The walk covers the whole list and remembers the smallest entry that is large enough, together with the entry before it, and the cut is made after the walk. The walk can stop early on an entry of exactly $N$ words, since no area can be better. The runs below use this version. A best-fit reservation looks at all $M$ entries in a failure and in most successes, whereas first fit stops at the first success, so best fit costs more time for each request and has to win it back in the use of memory. It does not always do so.
 
 **Theorem C2.2.5.4 (neither rule always wins, TAOCP Section 2.5, example (1) and Exercise 7).** There are two request sequences on the same pool such that first fit serves all the requests and best fit fails, and the other way round.
 
 Node: 2.5-res-neither · Lean: not yet stated
 
-*Proof.* The two runs below are proofs, since each is a finite computation. Both use a pool of 32 words and the same two rules.
+*Proof.* A sequence of requests on a pool of fixed size is a finite computation, so the two runs below prove the statement. Each uses a pool of 32 words. The idea in both is to create two free areas and then make a request that goes to a different area under each rule, so that one rule leaves the pieces that suit the later requests and the other does not.
 
-*First fit wins.* The requests are: reserve 11 for $A$, reserve 7 for $B$, free $A$, then reserve 7 for $C$, 9 for $D$ and 7 for $E$. Below are the two runs, first fit and then best fit.
+For the first sequence, reserve 11 for $A$, reserve 7 for $B$, free $A$, then reserve 7 for $C$, 9 for $D$ and 7 for $E$. The first table is first fit, the second is best fit.
 
 | Step | Request | Address | Visits | Merge | AVAIL after the step (address, size) | Memory, words 0 to 31 |
 |---|---|---|---|---|---|---|
@@ -128,9 +128,9 @@ Node: 2.5-res-neither · Lean: not yet stated
 | 5 | reserve 9 for D | 5 | 2 | - | (0,5) (21,4) | `.....DDDDDDDDDBBBBBBB....CCCCCCC` |
 | 6 | reserve 7 for E | none | 2 | - | (0,5) (21,4) | `.....DDDDDDDDDBBBBBBB....CCCCCCC` |
 
-After step 3 the areas are $(0, 14)$ and $(21, 11)$. First fit puts $C$ into the area of 14 words, and that leaves $(0, 7)$ and $(21, 11)$, and then 9 words and 7 words fit in the two parts. Best fit puts $C$ into the smaller area of 11 words, and that leaves $(0, 14)$ and $(21, 4)$, and then $D$ takes 9 of the 14 words and the 5 words that remain are too few for $E$. The request for 7 words fails, and the free words are 9 in total.
+After step 3 the areas are $(0, 14)$ and $(21, 11)$. First fit puts $C$ into the area of 14 words, which leaves $(0, 7)$ and $(21, 11)$, and then 9 words and 7 words fit in the two parts. Best fit puts $C$ into the smaller area of 11 words, which leaves $(0, 14)$ and $(21, 4)$; then $D$ takes 9 of the 14 words, and the 5 words that remain are too few for $E$. Altogether 9 words are free when the request for 7 fails, but they lie in two pieces.
 
-*Best fit wins.* The requests are: reserve 7 for $A$, 9 for $B$, 4 for $C$, free $B$, then reserve 9 for $D$ and 11 for $E$.
+For the second sequence, reserve 7 for $A$, 9 for $B$, 4 for $C$, free $B$, then reserve 9 for $D$ and 11 for $E$. Here best fit succeeds.
 
 | Step | Request | Address | Visits | Merge | AVAIL after the step (address, size) | Memory, words 0 to 31 |
 |---|---|---|---|---|---|---|
@@ -150,23 +150,23 @@ After step 3 the areas are $(0, 14)$ and $(21, 11)$. First fit puts $C$ into the
 | 5 | reserve 9 for D | 16 | 2 | - | (0,12) | `............CCCCDDDDDDDDDAAAAAAA` |
 | 6 | reserve 11 for E | 1 | 1 | - | (0,1) | `.EEEEEEEEEEECCCCDDDDDDDDDAAAAAAA` |
 
-After step 4 the areas are $(0, 12)$ and $(16, 9)$. First fit gives $D$ the area of 12 words and leaves 3 words, so the later request for 11 words fails, though 12 words are free in all. Best fit gives $D$ the area of 9 words, which fits exactly, and the area of 12 words stays whole for $E$. $\square$
+After step 4 the areas are $(0, 12)$ and $(16, 9)$. First fit gives $D$ the area of 12 words and leaves 3, so the later request for 11 words fails although 12 words are free. Best fit gives $D$ the area of 9 words, which fits exactly, and the area of 12 words stays whole for $E$. $\square$
 
-*Explanation.* The rule that saves the large areas is not always better, and the rule that is simple and fast is not always worse. The book concludes that the simpler first fit can be recommended. Best fit tends to leave many very small areas, because each cut takes the tightest fit and the rest is a small piece.
+So the rule that protects the large areas is not always better, and the simple and fast rule is not always worse. The book recommends the simpler first fit, and one reason is visible in the proof: best fit cuts every block from the tightest area, so it tends to leave behind many small remainders, which are too small to serve anyone and which every later search must pass. A small remainder is exactly what the next definition prevents.
 
 **Definition C2.2.5.5 (the tolerance, TAOCP Section 2.5, step A4').** Let $c$ be a small positive constant. A reservation of $N$ words that finds an area of $s$ words with $s - N < c$ gives the whole area to the caller. The first word of each reserved block then keeps the SIZE of the block, so that a later liberation knows the true size.
 
 Node: 2.5-def-tolerance · Lean: not yet stated
 
-*Explanation.* An area of $N + 1$ words is a bad case for Algorithm A. A cut leaves an area of one word, which is nearly useless and which every later search must pass. The tolerance gives the one word to the caller instead. For an area of 9 words and a request of 8 words, with $c = 2$, the caller receives all 9 words and the area leaves the list. The book suggests values of $c$ from 8 to 10 and says that there is little theory behind this advice.
+An area of $N + 1$ words is the worst case for Algorithm A, because the cut leaves an area of a single word; the tolerance gives that word to the caller instead. For an area of 9 words and a request of 8, with $c = 2$, the caller receives all 9 words and the area leaves the list. The book suggests values of $c$ from 8 to 10 and says that there is little theory behind this advice.
+
+That settles the choice of an area; the second question is the return of a block, and there the order of the list by address does the work, because it puts the only two possible neighbours of a freed block next to its place in the list.
 
 **Algorithm C2.2.5.6 (liberation with a sorted list, TAOCP Algorithm 2.5B).** The input is the address $p_0$ and the size $N$ of a reserved block. The list AVAIL is ordered and maximal. The output is a valid state in which the block is free, and in which the list is ordered and maximal.
 
 Node: Algorithm 2.5B · Lean: not yet stated
 
-*The idea.* Find the first entry $p$ that lies above $p_0$, and the entry $q$ just before it. Only these two can touch the block, since the list is ordered and maximal. If $p_0 + N = p$, the block and $p$ become one area. If $q + \mathrm{SIZE}(q) = p_0$, the block, or the area that it made with $p$, joins $q$. In the two other cases the block is a new entry.
-
-*The steps.*
+The algorithm finds the first entry $p$ that lies above $p_0$, and the entry $q$ just before it; these are the two candidates. If $p_0 + N = p$, the block and $p$ become one area; if $q + \mathrm{SIZE}(q) = p_0$, the block, or the area that it made with $p$, joins $q$. In the two other cases the block becomes a new entry.
 
 ```text
 B1: q := head.        (SIZE of the head is 0, and the head lies outside the pool)
@@ -182,15 +182,13 @@ B4: if q + SIZE(q) = p0:
         LINK(q) := p0;   SIZE(p0) := N.
 ```
 
-*Invariant.* At the start of each execution of B2, $q$ is the head or an entry with an address below $p_0$, and each entry from the front up to $q$ has an address below $p_0$. At the start of B3, $q < p_0 < p$ or $p$ is null, and $q$ is the last entry below $p_0$.
+At the start of each execution of B2, $q$ is the head or an entry with an address below $p_0$, and each entry from the front up to $q$ has an address below $p_0$. This is clear after B1, and B2 moves $q$ to $p$ only when $p < p_0$. When B2 leaves the loop, $p$ is null or $p > p_0$; the address $p_0$ itself is not in the list, because the block is reserved and the state is valid. Since the list is ordered, $q$ is the last entry below $p_0$ and $p$ is the first one above it.
 
-*Why it holds.* The first claim is obvious after B1, and B2 only moves $q$ to $p$ when $p < p_0$. When B2 leaves the loop, $p$ is null or $p > p_0$. The address $p_0$ cannot be in the list, because the block is reserved and the state is valid. The list is ordered, so $q$ is the last entry below $p_0$ and $p$ is the first one above it. After B3 and B4 the new area is the union of the block and of those neighbours that touch it. The block has no word in common with any entry, so the union is a set of consecutive words. Each of the two tests is the exact test for touching, since the entries below $p_0$ end at $q + \mathrm{SIZE}(q) - 1$ at most, and the entries above begin at $p$ at least. The entries before $q$ and after $p$ do not touch the block, because the list was maximal. So the new list is ordered. It is maximal. The entry below the new area is $q$ if the test of B4 failed, and then $q$ does not touch the block. If the test passed, it is the entry before $q$, and that entry did not touch $q$. The entry above the new area is handled in the same way with $p$.
+After B3 and B4 the new area is the union of the block and those neighbours that touch it. The block has no word in common with any entry, so the union is a set of consecutive words. Each of the two tests is the exact test for touching, since the entries below $p_0$ end at $q + \mathrm{SIZE}(q) - 1$ at most, and the entries above begin at $p$ at least. The entries before $q$ and after $p$ do not touch the block, because the list was maximal. So the new list is ordered, and it is maximal as well. Below the new area is $q$ if the test of B4 failed, and then $q$ does not touch the block; if the test passed, it is the entry before $q$, and that entry did not touch $q$. The entry above the new area is handled in the same way with $p$.
 
-*Stop.* B2 moves $q$ one entry forward in each execution. B3 and B4 are single steps.
+B2 moves $q$ one entry forward in each execution, and B3 and B4 are single steps, so the algorithm stops. B2 examines every entry below $p_0$ and one more if an entry above exists; for a block at a random place in a list of $M$ entries, that is about half of the list. Exercise 11 shows a change, of the same kind as the next-fit rule, that cuts the search to about one third of the list on average.
 
-*Cost.* The number of executions of B2 that examine an entry is the number of entries below $p_0$ and one more if an entry above exists. If the block lies at a random place in a list of $M$ entries, the search examines about half of the list. Exercise 11 shows a change, of the same kind as the next-fit rule, that cuts the search to about one third of the list on average.
-
-*Run.* The 12-step run above has all four cases. The column Merge shows which neighbours joined the block. In step 6 the freed block $B = (16, 6)$ has the entry $(0, 1)$ below it, and nothing above it, and it touches neither. In step 7 the block $A = (22, 10)$ touches the area $(16, 6)$ that is directly below it, and it joins that area. The two others: in step 9 the block $C = (8, 8)$ ends at 15, and the area $(16, 11)$ begins at 16, so $C$ joins the area above it. Step 11 frees $E = (1, 3)$, which fills the gap between the areas $(0, 1)$ and $(4, 23)$, so it joins both, and the list has one area of 27 words.
+The 12-step run above contains all four cases of a liberation, and the column Merge names which neighbours joined the block. In step 6 the freed block $B = (16, 6)$ has the entry $(0, 1)$ below it and nothing above it, and it touches neither. In step 7 the block $A = (22, 10)$ touches the area $(16, 6)$ directly below it, and joins it. In step 9 the block $C = (8, 8)$ ends at 15 and the area $(16, 11)$ begins at 16, so $C$ joins the area above it. Step 11 frees $E = (1, 3)$, which fills the gap between the areas $(0, 1)$ and $(4, 23)$, so it joins both and the list has one area of 27 words.
 
 | Case | Merge | Example | Before | After |
 |---|---|---|---|---|
@@ -199,19 +197,19 @@ B4: if q + SIZE(q) = p0:
 | the upper neighbour touches | upper | step 9, free $C$ | $(0,1), (16,11)$ | $(0,1), (8,19)$ |
 | both touch | both | step 11, free $E$ | $(0,1), (4,23)$ | $(0,27)$ |
 
-The last step frees $F = (27, 5)$ and joins it to the area $(0, 27)$ below it. The pool is one area $(0, 32)$ again, which is the state at the start.
+The last step frees $F = (27, 5)$ and joins it to the area $(0, 27)$ below it, so the pool is one area $(0, 32)$ again, as at the start.
 
-*Why the joining matters.* Suppose that Algorithm B only inserted the entries and never joined them. When the blocks $A$ to $E$ are all free, the list would have the six areas $(0, 1), (1, 3), (4, 4), (8, 8), (16, 6), (22, 10)$. None is larger than 10 words, so a request for 11 words would fail although all 32 words are free.
+To see what the joining is worth, suppose that Algorithm B only inserted entries and never joined them. When the blocks $A$ to $E$ of the example are all free, the list would hold the six areas $(0, 1), (1, 3), (4, 4), (8, 8), (16, 6), (22, 10)$. None is larger than 10 words, so a request for 11 words would fail although all 32 words are free.
 
-*A check.* A program ran 3000 random sequences of 40 steps on a pool of 40 words, with both rules for the reservations. After each step the state was valid, and the list was ordered and maximal.
+The proofs cover every case, and a random test agrees with them: in 3000 random sequences of 40 steps on a pool of 40 words, with first fit and with best fit for the reservations, every state after every step is valid, ordered and maximal.
 
-**Analysis C2.2.5.7 (what the list costs, TAOCP Section 2.5).** Let $M$ be the number of entries of AVAIL. A first-fit reservation examines at most $M$ entries. A best-fit reservation examines $M$ entries unless an exact fit ends the search. A liberation with the sorted list examines the entries below the block, and one more, about $M/2$ of them for a block at a random place. The 12 steps of the run examine $7$ entries for 6 reservations and $10$ entries for 6 liberations, with $M \le 2$ at all times. In the next file the fifty percent rule says that, in a steady state, $M$ is about half of $pN$, where $N$ is the number of reserved blocks and $p$ the chance that a cut leaves an area. Then the list is long when many blocks are reserved, and each search takes time in proportion to the list.
+**Analysis C2.2.5.7 (what the list costs, TAOCP Section 2.5).** Let $M$ be the number of entries of AVAIL. A first-fit reservation examines at most $M$ entries. A best-fit reservation examines $M$ entries unless an exact fit ends the search. A liberation with the sorted list examines the entries below the block, and one more, which is about $M/2$ entries for a block at a random place. The 12 steps of the run examine $7$ entries for 6 reservations and $10$ entries for 6 liberations, with $M \le 2$ at all times. The fifty percent rule of Section 2.5 says that, in a steady state, $M$ is about half of $pN$, where $N$ is the number of reserved blocks and $p$ the chance that a cut leaves an area. So the list is long when many blocks are reserved, and each search takes time in proportion to the list.
 
 Node: 2.5-anal-cost · Lean: not yet stated
 
 ### The exercises
 
-The table has the exercises of Section 2.5 that concern the free list, the rules of choice and the sorted liberation. The Kind column is the kind that X1 gives to its solution, and the Markers column is as X1 gives it. The exercises for boundary tags, the buddy system and the analysis are in the next file.
+Exercise 1 is the case of stack-like requests, where the whole scheme collapses into a stack, and Exercises 5 and 7, both short, are good first tests of the ideas above: the tolerance $c$ and a case where best fit wins. Exercise 4 asks for the program of Algorithm A, and Exercise 6 for the next-fit rule, in which a search starts where the last one ended. Exercises 8 and 9 stay with best fit: the change of Algorithm A, and a way to avoid the whole walk. Exercises 10 and 11 change Algorithm B, and Exercise 18 compares two figures that differ only in the rule of choice. Exercises 2 and 3 lead further, to the choice of a fixed node size and to a simulation of the rules, and Exercise 3, rated 40, is a project.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
@@ -228,12 +226,10 @@ The table has the exercises of Section 2.5 that concern the free list, the rules
 | 2.5-11 | 25 | M | K7 | not yet stated | X1, Exercise 2.5-11 |
 | 2.5-18 | 20 | ▶ | informal | not yet stated | X1, Exercise 2.5-18 |
 
-Exercise 1 is the case of stack-like requests, where the whole scheme collapses into a stack. Exercises 4 and 5 are on the program for Algorithm A and on the tolerance $c$. Exercise 6 asks for the next-fit rule, in which the search starts where the last one ended. Exercises 7 to 9 are on best fit: a case where it wins, the change of Algorithm A, and a way to avoid the whole walk. Exercises 10 and 11 change Algorithm B. Exercise 18 compares two figures of the book that differ only in the rule of choice. Exercises 2 and 3 are on the choice of a fixed node size and on a simulation of the rules.
-
 ### Lean
 
-The repository tamnd/taocp-lean has no declaration for Chapter 2, so nothing here is stated in Lean. A model of this section needs a pool as a function from addresses to owners, and a free list as a list of pairs. The definition of a valid state is then a statement about this function. The proofs of A and B are the statements that a cut and a join keep the state valid, ordered and maximal. No Mathlib name is claimed here.
+Nothing here is formalized in Lean. A formal model would take the pool as a function from addresses to owners and AVAIL as a list of pairs, so that validity becomes a statement about this function. The correctness of Algorithms A and B would then say that a cut and a join preserve a valid, ordered and maximal state, a finite case analysis like the one in the proofs above. The comparison of first fit with best fit and the counts of visits would need a model of the whole run, not only of one step.
 
 ### Notes and history
 
-The text of the book chooses first fit over best fit, and it shows the pair of sequences with the areas 1300 and 1200. The sequences of this file are made up, and a program checked each table. The tolerance $c$ of Definition C2.2.5.5 and the boundary tags of the next file are the changes that make the allocation of a real system fast.
+The book prefers first fit to best fit, and shows its pair of request sequences on areas of 1300 and 1200 words. The sequences here are smaller and invented, so that each run fits in a table. The tolerance $c$ of Definition C2.2.5.5 and the boundary tags of Algorithm 2.5C are the changes that make the allocation of a real system fast.
