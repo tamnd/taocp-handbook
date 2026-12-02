@@ -52,6 +52,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - Sections P1.1 to P1.2 are rewritten in the voice of a mathematics text.
 - Sections P1.3 to P1.5 are rewritten in the voice of a mathematics text.
 - Sections P1.6 to P1.7 are rewritten in the voice of a mathematics text.
+- Chapters 1 to 3 of P0 are rewritten in the voice of a mathematics text.
 
 ### Fixed
 - The remark of the solution of Exercise 4.3.3-5 separates the bound it derives from the sharper bound (21) of Section 4.3.3.
