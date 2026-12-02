@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A machine program has no while and no if. It has cells, a program counter and jumps. The rules of Section 2 do not apply to it as they stand. The method of Floyd does apply. It puts an assertion at some of the cells and checks the straight pieces of code between them. This section gives the method for the machine S8 of chapter 2, and proves two programs with it: the multiplication T of chapter 2 and a new program G for the greatest common divisor.
+A machine program has no while and no if, only cells, a program counter and jumps, so the rules of Section 2 do not apply to it as they stand. Floyd's method does. It puts an assertion at some of the cells and checks the straight pieces of code between them, and the loop invariant becomes the assertion at a cell on the cycle. Here it is applied on the machine S8 of chapter 2 to the multiplication T of chapter 2 and to a new program G for the greatest common divisor.
 
 **Definition P7.9.36 (assertion on a machine state).** A state of S8 is the triple of the accumulator $A$, the cells $M[0], \dots, M[15]$ and the program counter $p$. An *assertion at the cell $c$* is a formula about $A$ and the cells, with logical variables allowed. It is *true at a visit of $c$* when the state has $p = c$ and the formula holds, before the instruction of $c$ runs.
 
@@ -22,17 +22,19 @@ A machine program has no while and no if. It has cells, a program counter and ju
 
 **Example P7.9.38.** The assertion $M[14] = x(y_0 - M[13])$ at the cell $0$ of T, with the logical variables $x$ and $y_0$, is true at the first visit if $M[14] = 0$ and $M[13] = y_0$.
 
+An assertion at every cell would be tedious; it is enough to cut each cycle once.
+
 **Definition P7.9.39 (cut points and paths).** A set $C$ of cells is a *set of cut points* when it contains the first cell and each halting cell, and when each cycle of the flow of control passes through a cell of $C$. A *path* is a run of instructions that starts at a cut point, ends at a cut point, and passes no cut point between. The *verification condition* of a path is: if the assertion of the start holds, and the branches of the path are taken as the path says, then the assertion of the end holds after the effect of the path.
 
-**Example P7.9.40.** The program T has the cut points $0$ and $8$. The first is the start and the head of the loop. The second is the HLT. The paths are: the path from $0$ to $0$ through the cells $0, 1, 2, \dots, 7$ with JZ not taken, and the path from $0$ to $8$ with JZ taken.
+**Example P7.9.40.** The program T has the cut points $0$ and $8$. The first is the start and the head of the loop, the second the HLT. The paths are: the path from $0$ to $0$ through the cells $0, 1, 2, \dots, 7$ with JZ not taken, and the path from $0$ to $8$ with JZ taken.
 
 **Example P7.9.41.** The program G below has the cut points $0$ and $10$. It has three paths: $0 \to 10$, and two paths $0 \to 0$, one with the cells $0, 1, 2, 3, 4, 5$ and one with $0, 1, 2, 3, 6, 7, 8, 9$.
 
 **Theorem P7.9.42 (Floyd).** Let $C$ be a set of cut points with an assertion $Q_c$ for each $c \in C$, and let all verification conditions hold. Take a run from the first cell with $Q_{\text{first}}$ true. Whenever the run visits a cell $c \in C$, the assertion $Q_c$ is true at that visit.
 
-*Proof.* The run visits the cut points in some order $c_1, c_2, \dots$, with $c_1$ the first cell. Induct on $j$. For $j = 1$, $Q_{c_1}$ is true by the assumption. Take $j \ge 1$. The part of the run between the visit $j$ and the visit $j + 1$ is a path, since it starts and ends at a cut point and passes none between. The assertion $Q_{c_j}$ is true at the visit $j$, by the hypothesis of the induction, and the run takes the branches that the path lists. The verification condition of the path gives that $Q_{c_{j+1}}$ is true at the visit $j + 1$. $\square$
+*Proof.* The idea is that a run is a chain of paths, and each verification condition passes the truth of one assertion to the next. The run visits the cut points in some order $c_1, c_2, \dots$, with $c_1$ the first cell. Induct on $j$. For $j = 1$, $Q_{c_1}$ is true by the assumption. Take $j \ge 1$. The part of the run between the visit $j$ and the visit $j + 1$ is a path, since it starts and ends at a cut point and passes none between. The assertion $Q_{c_j}$ is true at the visit $j$, by the hypothesis of the induction, and the run takes the branches that the path lists. The verification condition of the path gives that $Q_{c_{j+1}}$ is true at the visit $j + 1$. $\square$
 
-In particular, the run reaches a halting cell with its assertion true. The theorem is a statement about partial correctness: it does not say that the run reaches a halting cell. A run that never halts visits the cut points forever, since each cycle holds one, and the theorem still holds at each visit.
+In particular, if the run reaches a halting cell, its assertion is true there. This is partial correctness again: the theorem does not say that the run halts. A run that never halts visits cut points forever, since each cycle holds one, and the theorem still holds at each visit.
 
 **Definition P7.9.43 (a program for S8: G).** The program G has the cells
 
@@ -49,11 +51,11 @@ In particular, the run reaches a halting cell with its assertion true. The theor
 | 8 | 213 | STA 13 | | |
 | 9 | 500 | JMP 0 | | |
 
-The cells $10, 11, 14, 15$ hold $0$. G takes two positive integers $a$ and $b$, with $a, b \le 999$, in the cells $12$ and $13$. It subtracts the smaller from the larger, in place, until the two are equal. Then it halts.
+The cells $10, 11, 14, 15$ hold $0$. G takes two positive integers $a$ and $b$, with $a, b \le 999$, in the cells $12$ and $13$. It subtracts the smaller from the larger, in place, until the two are equal, and then halts. Replacing the larger number by the difference keeps the common divisors, so the proof carries the greatest common divisor along.
 
 **Theorem P7.9.44 (G).** Let the cells $12$ and $13$ hold $m_0 > 0$ and $n_0 > 0$ at the start. If G halts, both cells hold $g = \gcd(m_0, n_0)$.
 
-*Proof.* Put $K$ for the assertion $M[12] > 0 \wedge M[13] > 0 \wedge \gcd(M[12], M[13]) = g$. At each cell the assertion below holds. Write $a$ for $M[12]$ and $b$ for $M[13]$.
+*Proof.* The idea is to give every cell an assertion, so that each verification condition is the effect of one instruction. Put $K$ for the assertion $M[12] > 0 \wedge M[13] > 0 \wedge \gcd(M[12], M[13]) = g$. At each cell the assertion below holds. Write $a$ for $M[12]$ and $b$ for $M[13]$.
 
 | cell | assertion | cell | assertion |
 |---|---|---|---|
@@ -64,7 +66,7 @@ The cells $10, 11, 14, 15$ hold $0$. G takes two positive integers $a$ and $b$, 
 | 4 | $K \wedge A = a - b \wedge A > 0$ | 10 | $a = b = g$ |
 | 5 | $K$ | | |
 
-The assertion at the cell $0$ holds at the start, since $\gcd(m_0, n_0) = g$ by the definition of $g$. Each step below is one instruction.
+The assertion at the cell $0$ holds at the start, since $\gcd(m_0, n_0) = g$ by the definition of $g$.
 
 Cells $0 \to 1$, $1 \to 2$: LDA 12 gives $A = a$. SUB 13 gives $A = a - b$. Nothing else changes. Cell $2 \to 3$: JZ does not jump when $A \ne 0$. Cell $2 \to 10$: JZ jumps when $A = a - b = 0$. Then $a = b$, and $\gcd(a, a) = a$, so $a = b = \gcd(a, b) = g$. This is the assertion at the cell $10$. Cell $3 \to 4$: JN does not jump when $A \ge 0$, and $A \ne 0$, so $A > 0$. Cell $3 \to 6$: JN jumps when $A < 0$.
 
@@ -72,7 +74,7 @@ Cell $4 \to 5$: STA 12 puts $A = a - b > 0$ in $M[12]$. The new $a$ is $a - b$, 
 
 Cell $6 \to 7$: LDA 13 gives $A = b$. From the assertion at 6, $a - b < 0$, so $a < b$. Cell $7 \to 8$: SUB 12 gives $A = b - a$, which is positive. Cell $8 \to 9$: STA 13 puts $b - a > 0$ in $M[13]$. The pair $(a, b - a)$ has the same divisors as $(a, b)$, so $K$ holds. Cell $9 \to 0$: JMP. $\square$
 
-The numbers of the table agree with a run. The run of G with $a = 9$ and $b = 6$ has $g = 3$. The table gives the cell, the value of $A$, the cells $12$ and $13$ before the instruction, and the clock before it.
+Here is the run of G with $a = 9$ and $b = 6$, so $g = 3$. The table gives the cell, the value of $A$, the cells $12$ and $13$ before the instruction, and the clock before it.
 
 | cell | $A$ | $M[12]$ | $M[13]$ | clock | cell | $A$ | $M[12]$ | $M[13]$ | clock |
 |---|---|---|---|---|---|---|---|---|---|
@@ -88,19 +90,21 @@ The numbers of the table agree with a run. The run of G with $a = 9$ and $b = 6$
 | 3 | $-3$ | 3 | 6 | 14 | | | | | |
 | 6 | $-3$ | 3 | 6 | 15 | | | | | |
 
-The table reads row by row down the left block, then down the right block. Check a few rows against the assertions. Row "4": $A = 3 = 9 - 6 > 0$, as the assertion at 4 says. Row "7": $A = 6 = b$ and $a = 3 < 6$. Row "10": $a = b = 3 = g$. The final time of the run is $27 + 1 = 28$, which is $9p + 13q + 6$ with $p = q = 1$ (Section 3 of chapter 10).
+Read the table down the left block, then down the right. Three rows can be checked against the assertions. Row "4": $A = 3 = 9 - 6 > 0$. Row "7": $A = 6 = b$ and $a = 3 < 6$. Row "10": $a = b = 3 = g$. The final time of the run is $27 + 1 = 28$, which is $9p + 13q + 6$ with $p = q = 1$ (Section 3 of chapter 10).
 
-**The proof of T in the same form.** The cut points of T are $0$ and $8$. The assertion at $0$ is $M[13] = r \wedge 0 \le r \le y_0 \wedge M[14] = x(y_0 - r) \wedge M[12] = x \wedge M[15] = 1$. The assertion at $8$ is $M[14] = x\,y_0$. The path $0 \to 8$ is LDA 13 then JZ taken: it needs $r = 0$, and the assertion gives $M[14] = x y_0$. The path $0 \to 0$ is the eight instructions of the body with JZ not taken. It needs $r \ne 0$, so $r \ge 1$. The state after the path has $M[13] = r - 1$ and $M[14] = x(y_0 - r) + x = x(y_0 - (r - 1))$, and the cells $12$ and $15$ are the same. So the assertion at $0$ holds again with $r - 1$ in place of $r$. This is the proof of chapter 2 in the form of the theorem of Floyd.
+The proof of T has the same form. The cut points of T are $0$ and $8$. The assertion at $0$ is $M[13] = r \wedge 0 \le r \le y_0 \wedge M[14] = x(y_0 - r) \wedge M[12] = x \wedge M[15] = 1$. The assertion at $8$ is $M[14] = x\,y_0$. The path $0 \to 8$ is LDA 13 then JZ taken: it needs $r = 0$, and the assertion gives $M[14] = x y_0$. The path $0 \to 0$ is the eight instructions of the body with JZ not taken. It needs $r \ne 0$, so $r \ge 1$. The state after the path has $M[13] = r - 1$ and $M[14] = x(y_0 - r) + x = x(y_0 - (r - 1))$, and the cells $12$ and $15$ are the same. So the assertion at $0$ holds again with $r - 1$ in place of $r$. This is the proof of chapter 2 in the form of Floyd's theorem.
 
 ### Examples
 
-**An assertion at every cell.** The proof of G above gives an assertion to each cell, so each verification condition is the effect of one instruction. The proof with the cut points $\{0, 10\}$ only has three paths and needs the symbolic effect of up to eight instructions in one condition. The first proof is longer to write and easy to check. The second is short and needs more care. A good habit: start with the cut points and add a cell when a condition is hard.
+The proof of G above gives an assertion to each cell, so each verification condition is the effect of one instruction. With the cut points $\{0, 10\}$ alone there are three paths, but a condition may span up to eight instructions. The first proof is longer and easy to check; the second is short and needs more care. Start with the cut points, and add a cell when a condition is hard.
 
-**A wrong assertion.** Suppose the assertion at the cell $5$ of G were $K \wedge A = M[12] - M[13]$. After STA 12 the cell $12$ holds $A$, so the difference $M[12] - M[13]$ is $A - b$ and not $A$, unless $b = 0$. The condition $4 \to 5$ fails, for example in the run of the table: at the row of the cell $5$, $A = 3$, $M[12] = 3$ and $M[13] = 6$, and $M[12] - M[13] = -3 \ne 3$. The run found the error before the proof did.
+Suppose the assertion at the cell $5$ of G were $K \wedge A = M[12] - M[13]$. After STA 12 the cell $12$ holds $A$, so the difference $M[12] - M[13]$ is $A - b$ and not $A$, unless $b = 0$. The condition $4 \to 5$ fails, for example in the run above: at the row of the cell $5$, $A = 3$, $M[12] = 3$ and $M[13] = 6$, and $M[12] - M[13] = -3 \ne 3$.
 
-**A program with a different shape.** The program H computes $|x|$ from $M[12] = x$ into $M[13]$. Its cells are $112$ (LDA 12), $704$ (JN 4), $213$ (STA 13), $0$ (HLT), $111$ (LDA 11), $412$ (SUB 12), $213$ (STA 13), $0$ (HLT), and the cell $11$ holds $0$. The cut points are $0$, $3$ and $7$. The assertion at $3$ is $M[13] = x \wedge x \ge 0$ and at $7$ it is $M[13] = -x \wedge x < 0$. Both give $M[13] = |x|$. For $x = -5$ the run takes $10$ units, and for $x = 0$ or $x = 7$ it takes $6$. A program without a loop has no cycle, and the first cell and the halting cells are enough.
+A program without a loop needs fewer cut points. The program H computes $|x|$ from $M[12] = x$ into $M[13]$. Its cells are $112$ (LDA 12), $704$ (JN 4), $213$ (STA 13), $0$ (HLT), $111$ (LDA 11), $412$ (SUB 12), $213$ (STA 13), $0$ (HLT), and the cell $11$ holds $0$. The cut points are $0$, $3$ and $7$. The assertion at $3$ is $M[13] = x \wedge x \ge 0$ and at $7$ it is $M[13] = -x \wedge x < 0$. Both give $M[13] = |x|$. For $x = -5$ the run takes $10$ units, and for $x = 0$ or $x = 7$ it takes $6$. H has no cycle, so the first cell and the halting cells are enough.
 
 ### Exercises
+
+Exercise 1 is about the encoding of instructions, and 2 and 3 run and annotate G. Exercises 4 and 7 turn one path of G and of T into a statement about numbers. Exercise 5 has no loop, and exercise 6 has a cycle with no cut point.
 
 1. [10] Give the word of the instructions LDA 13, SUB 12, JN 6 and STA 12, and say what the word $610$ does when $A = 0$ and when $A = 5$.
 2. [15] Run G with $a = 14$, $b = 6$. Give the table of the cell, $A$, $M[12]$, $M[13]$, and the final time. Check the assertion at the cells $4$ and $8$ in the rows where they occur.
@@ -112,8 +116,8 @@ The table reads row by row down the left block, then down the right block. Check
 
 ### Lean
 
-The machine form of the method is the heart of the Lean model of MIX. The triple `TAOCP.MIX.Triple` goes from an entry address to an exit address, which are two cut points. The rule `Triple.instr` gives the effect of one instruction, `Triple.seq` joins two paths, and the jump rules `Triple.jmp`, `Triple.cmpJump_taken`, `Triple.cmpJump_not`, `Triple.regJump_taken` and `Triple.regJump_not` cover the branches. The loop rule `Triple.loop` is the case with one cut point on the cycle. The declaration `TAOCP.MIX.MaxExample.maxSpec` proves a program of the maximum by this method, and chapter 12 reads it. The project has no model of S8.
+The machine form of the method is the core of the Lean model of MIX. Its triple goes from an entry address to an exit address, which are two cut points. One rule gives the effect of a single instruction, another joins two paths, and further rules cover jumps taken and not taken. The loop rule is the case with one cut point on the cycle. The model proves a program that computes a maximum, and chapter 12 reads it. The project has no model of S8.
 
 ### Notes and history
 
-The method of the assertion at the cut points is that of Floyd (1967). The method of Section 1.2.1 of TAOCP on Algorithm 1.1E is the same: the assertions at the steps of a flow chart, and the check of each path. Hoare's rules of Section 2 are the same idea in the form of a program text. For a machine language, the cut points are the labels of the program, and a long program has an assertion at each label that a jump can reach. The programs T and G are the writer's own, designed for S8.
+The method of assertions at cut points is Floyd's (1967). Section 1.2.1 of TAOCP uses the same method on Algorithm 1.1E: assertions at the steps of a flow chart, and a check of each path. Hoare's rules of Section 2 are the same idea in the form of a program text. In a machine language the cut points are labels of the program, and a long program has an assertion at each label that a jump can reach. The programs T and G are the handbook's own, designed for S8.
