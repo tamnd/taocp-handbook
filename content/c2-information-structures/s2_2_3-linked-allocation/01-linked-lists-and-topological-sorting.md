@@ -15,7 +15,7 @@ reviewed_by: []
 
 ### Overview
 
-A linked list keeps one extra word, the link, in each node. The link holds the address of the next node, and the last node holds the null link $\Lambda$. The nodes can lie anywhere in memory, so an insertion or a deletion in the middle of a list changes one or two links and moves no data. Section 2.2.3 of TAOCP shows how a program gets and frees such nodes, how a stack and a queue work on links, and how a large algorithm, the topological sort, keeps all its tables as linked lists. Each operation below comes with a table of states that can be checked by hand, and the topological sort has a complete program with an exact running time.
+A linked list keeps one extra field, the link, in each node. The link holds the address of the next node, and the last node holds the null link $\Lambda$. The nodes can lie anywhere in memory, so an insertion or a deletion in the middle of a list changes one or two links and moves no data. Section 2.2.3 of TAOCP shows how a program gets and frees such nodes, how a stack and a queue work on links, and how a large algorithm, the topological sort, keeps all its tables as linked lists. Every operation is small enough to run by hand on a few nodes, and even the topological sort, the largest algorithm of the section, has a running time that comes out exactly.
 
 ### The ideas
 
@@ -23,13 +23,13 @@ A sequential list gets its order from the addresses, and a linked list gets its 
 
 That freedom needs a supply of nodes, and the supply is a linked list as well. The free nodes form a chain whose first node is named by a variable AVAIL. To get a node, take the first node of the chain; to free a node, put it first. Both are stack operations on AVAIL, so both take a small fixed time, and one pool serves every list of the program. A program that does not know how many nodes it will need can also keep a variable POOLMAX that marks the first word of memory that no node has used yet; when AVAIL is empty, it takes a node at POOLMAX and moves POOLMAX up by the size of a node.
 
-On top of the pool, a linked stack is a list whose first node is the top. A push takes a node from AVAIL, fills it and links it before the old top, and a pop does the reverse; each changes three links, and the three links are rotated among three places. A linked queue needs a pointer at the front and a pointer at the rear, and its only delicate point is the empty queue: the rear pointer must name a place where the next insertion can write the link of the first node.
+On top of the pool, a linked stack is a list whose first node is the top. A push takes a node from AVAIL, fills it and links it before the old top, and a pop does the reverse; each changes three links, and the three link values are rotated among three places. A linked queue needs a pointer at the front and a pointer at the rear, and its only delicate point is the empty queue: the rear pointer must name a place where the next insertion can write the link of the first node.
 
 The same tools solve a problem of order. Given objects and a list of pairs $j \prec k$ meaning that $j$ must come before $k$, a topological sort writes the objects in a row so that $j$ stands before $k$ for each pair. Such a row exists exactly when the pairs contain no loop. The algorithm counts, for each object, how many pairs still wait on it, and keeps the objects of count zero in a queue; writing an object lowers the counts of its successors, and that is why it needs a table of successors, which is a set of linked lists.
 
 ### Definitions, results and proofs
 
-A linked list is the first thing to define, since the rest of the section is built on it.
+The ideas above took for granted what a list is; the definition makes it precise as a chain of links that starts at a variable and ends at $\Lambda$.
 
 **Definition C2.2.2.3.1 (a linked list of nodes, TAOCP eqs. 2.2.3(1) to (3)).** A node is a block of words with two parts, INFO and LINK. A linked list with $n$ items is a variable FIRST and $n$ nodes $N_1, \ldots, N_n$ with $\mathrm{FIRST} = \mathrm{LOC}(N_1)$, $\mathrm{LINK}(N_i) = \mathrm{LOC}(N_{i+1})$ for $i < n$, and $\mathrm{LINK}(N_n) = \Lambda$. The empty list has $\mathrm{FIRST} = \Lambda$.
 
@@ -73,7 +73,7 @@ The first nodes are made on demand and freed nodes are reused first, so no loop 
 | take | 304 | empty | 306 |
 | take | none, OVERFLOW | empty | 308 |
 
-The fourth take reuses the node at $300$ and does not move POOLMAX. The last take computes $\mathrm{POOLMAX} = 308 > 306$ and signals overflow, and a program that goes on resets POOLMAX to $306$. Note that the take of the node at $304$ is not an overflow, because that node ends at $305$, one word below SEQMIN.
+The fourth take reuses the node at $300$ and does not move POOLMAX. The last take computes $\mathrm{POOLMAX} = 308 > 306$ and signals overflow, and a program that goes on resets POOLMAX to $306$. The take of the node at $304$, by contrast, is not an overflow, because that node ends at $305$, one word below SEQMIN.
 
 With the pool in place, the linked stack is short.
 
@@ -168,7 +168,7 @@ The last step restores the empty case. Without it, R would name the node that wa
 
 After the second delete, F is $\Lambda$ and R is reset to $50$. The insertion of $c$ then writes $78$ in the LINK field of the cell $50$, which is F, so the queue is correct again. The items come out in the order of insertion.
 
-The second half of the section needs a different notion, that of a relation which says what must come before what.
+Linked lists earn their keep in a larger problem: arranging tasks so that each comes after the tasks it depends on. The constraints form a relation that says what must come before what, and the first question is when such a relation can be met at all.
 
 **Definition C2.2.2.3.10 (partial order, TAOCP Section 2.2.3).** A relation $\preceq$ on a set $S$ is a partial order when it has three properties. It is reflexive: $x \preceq x$ for all $x$. It is antisymmetric: $x \preceq y$ and $y \preceq x$ give $x = y$. It is transitive: $x \preceq y$ and $y \preceq z$ give $x \preceq z$. The relation $x \prec y$ means $x \preceq y$ and $x \neq y$.
 
@@ -192,7 +192,7 @@ Node: 2.2.3-thm-embedding · Lean: not yet stated
 
 *Proof.* The idea is to peel off an element with no predecessor and use induction on what is left. Induct on $n = |S|$. For $n = 0$ the empty row works. Let $n \ge 1$. By the Lemma, some $a$ has no predecessor. The set $S' = S \setminus \{a\}$ with the same relation satisfies the hypothesis, and it has $n - 1$ elements. By induction, $S'$ has a row $a_2, \ldots, a_n$. Put $a_1 = a$ in front. A pair $a_i \prec a_j$ has $j \ne 1$, since $a_1$ has no predecessor. If $i = 1$ then $i < j$. If $i \ge 2$, both are in $S'$, and $i < j$ by the choice of the row. $\square$
 
-The proof is also an algorithm: remove an element with no predecessor, write it, and repeat. The cost lies in finding such an element each time, and Algorithm T does this in total time linear in the size of the input. For the divisibility order above, a program that tries all $720$ orders of the six elements finds exactly $5$ rows: $1\,2\,3\,4\,6\,12$, $1\,2\,3\,6\,4\,12$, $1\,2\,4\,3\,6\,12$, $1\,3\,2\,4\,6\,12$ and $1\,3\,2\,6\,4\,12$. Every row starts with $1$ and ends with $12$, as it must, since $1$ divides all and $12$ is divisible by all.
+The proof is also an algorithm: remove an element with no predecessor, write it, and repeat. The cost lies in finding such an element each time, and Algorithm T does this in total time linear in the size of the input. The divisibility order above shows how much freedom the choices leave. Every row starts with $1$ and ends with $12$, since $1$ divides all and $12$ is divisible by all, so only the middle four elements $2, 3, 4, 6$ can move, with $2$ before $4$ and $6$ and with $3$ before $6$. If $3$ comes first among them, $2$ must follow, and $4$ and $6$ come in either order: $2$ rows. If $2$ comes first, then $3$, $4$, $6$ follow in any order with $3$ before $6$: $3$ rows. So of the $720$ orders of the six elements exactly $5$ are rows, namely $1\,2\,3\,4\,6\,12$, $1\,2\,3\,6\,4\,12$, $1\,2\,4\,3\,6\,12$, $1\,3\,2\,4\,6\,12$ and $1\,3\,2\,6\,4\,12$.
 
 The algorithm takes its input as a list of pairs, and the next definition fixes the form.
 
@@ -200,7 +200,7 @@ The algorithm takes its input as a list of pairs, and the next definition fixes 
 
 Node: 2.2.3-(18) · Lean: not yet stated
 
-The pairs come in any order, and the algorithm needs only the pairs, not their transitive closure. A pair $(j, j)$ is a loop of length one and the algorithm finds it as a loop. Let $n = 7$ and let the eight pairs be $(2,5)$, $(1,4)$, $(4,6)$, $(2,4)$, $(5,7)$, $(3,5)$, $(6,7)$, $(1,3)$, which give the arrows $2 \to 5$, $1 \to 4$, and so on. Trying all $5040$ orders shows that $15$ rows of $1, \ldots, 7$ satisfy all eight pairs, and the run of Algorithm T below produces one of them.
+The pairs come in any order, and the algorithm needs only the pairs, not their transitive closure. A pair $(j, j)$ is a loop of length one and the algorithm finds it as a loop. Let $n = 7$ and let the eight pairs be $(2,5)$, $(1,4)$, $(4,6)$, $(2,4)$, $(5,7)$, $(3,5)$, $(6,7)$, $(1,3)$, which give the arrows $2 \to 5$, $1 \to 4$, and so on. Of the $5040$ orders of $1, \ldots, 7$, exactly $15$ satisfy all eight pairs, and the run of Algorithm T below produces one of them.
 
 ### Algorithms and programs
 
@@ -325,7 +325,7 @@ SKIP  LD2  0,2(NEXT)     P <- NEXT(P)
 DONE  HLT
 ```
 
-Two details of the program are worth noting. The fields COUNT and QLINK share the bytes $(1{:}2)$ of a word, and the fields TOP and NEXT share the bytes $(4{:}5)$, as the `EQU` lines show. The loop at 1H clears the cells $X + n$ down to $X + 0$, which includes the front cell $X + 0$. In the scan at 5H the object $k$ gets its QLINK only when its count is $0$, so the field $(1{:}2)$ of $X + k$ is $0$ and the last link of the queue is $\Lambda$ with no extra step. The program does not check PAIR or the node area for overflow, and it needs the nodes to fit above $X + n$.
+The program is short because its tables share words, as the algorithm promised. The fields COUNT and QLINK share the bytes $(1{:}2)$ of a word, and the fields TOP and NEXT share the bytes $(4{:}5)$, as the `EQU` lines show. The loop at 1H clears the cells $X + n$ down to $X + 0$, which includes the front cell $X + 0$. In the scan at 5H the object $k$ gets its QLINK only when its count is $0$, so the field $(1{:}2)$ of $X + k$ is $0$ and the last link of the queue is $\Lambda$ with no extra step. The program does not check PAIR or the node area for overflow, and it needs the nodes to fit above $X + n$.
 
 To find the time, count the instructions in four phases, with $2u$ for LD, ST and STZ and $1u$ for the others, in a run that ends with $N = 0$, and let $a$ be the number of objects with no predecessor. The setup before 2H takes $2 + 1 + 4(n+1) + 1 + 1 = 4n + 9$, since the loop at 1H runs $n + 1$ times at $4u$. The input loop takes $21$ units for each pair and $3$ for the final test, so $21m + 3$. The scan of T3 takes $2 + 5n + 3a$, since each of the $n$ rounds costs $5$ and each of the $a$ objects of count zero costs $3$ more. The output phase takes $14n + 11m + 6 - 3a$: each written object costs $8$ before its loop and $3$ at 9H, each pair costs $11$, the $n - a$ objects that enter the queue in the loop cost $3$ more, and the last visit to 7H and the setup of F and rI5 cost $3 + 3$. The sum of the four phases is $32m + 23n + 20$ without the HLT, and the terms in $a$ cancel.
 
@@ -339,7 +339,7 @@ The loop of 2H runs $m$ times and costs $21$ units each, and the loop of 8H runs
 
 ### The exercises
 
-Start with exercises 1 to 8, 29 and 30, which are about linked stacks, queues and lists: subroutines for push and pop in MIX (2 to 4), an output-restricted deque (5), the inversion of a list (7 and 8), the return of a whole list to AVAIL (29), and a queue whose empty case has no rear pointer (30). The tables of this section are a model for them. Exercises 9, 10 and 12 to 16 are about partial orders: the laws, the arrangements of the subsets of a set, linear orders, the irredundant relations and the incidence matrix. Exercise 11 asks for all the arrangements of a small example. Exercises 17 to 24 run, analyze and extend Algorithm T and Program T, and the run above is the check for any change to the program. Exercise 25 asks for a sort of a partial order too large for memory. Exercises 26 and 27 are about the allocation of subroutines from a library, and exercise 28 is about two-person games.
+Exercises 1 to 8, 29 and 30 are the place to start, and the tables of states above are the model for working them: subroutines for push and pop in MIX (2 to 4), an output-restricted deque (5), the inversion of a list (7 and 8), the return of a whole list to AVAIL (29), and a queue whose empty case has no rear pointer (30), which is the best test of the reasoning after Definition C2.2.2.3.9. Exercises 9, 10 and 12 to 16 take partial orders beyond the one theorem proved here: the laws, the arrangements of the subsets of a set, linear orders, the irredundant relations and the incidence matrix. Exercise 11 asks for all the arrangements of a small example, and the hand count for the divisors of $12$ above shows how to organise the work. Exercises 17 to 24 run, analyse and extend Algorithm T and Program T; the run with $n = 7$ and its phase times are the check for any change to the program. Exercise 25 sorts a partial order too large for memory, Exercises 26 and 27 apply the method to the allocation of subroutines from a library, and Exercise 28 applies it to two-person games.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|

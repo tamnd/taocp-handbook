@@ -15,7 +15,7 @@ reviewed_by: []
 
 ### Overview
 
-Chapter 2 is about the tables of information that a program keeps: a plain list, a grid, a tree, a net of many connections. Two questions come up at once. How should such a table sit in the memory of a machine, and how can a program build it, change it and read it with few operations? Section 2.1 gives the vocabulary for the answer (node, field, link, null link, link variable) and the notation for fields. It writes its programs in MIX, the machine of Section 1.3.1 with the assembly language of Section 1.3.2, both covered in C1. The programs are short. Their job is to show the exact layout of a node in memory and what each access costs.
+Chapter 2 is about the tables of information that a program keeps: a plain list, a grid, a tree, a net of many connections. Two questions come up at once. How should such a table sit in the memory of a machine, and how can a program build it, change it and read it with few operations? Section 2.1 does not answer them yet; it supplies the words in which every later answer is given (node, field, link, null link, link variable) and a notation for fields, and it tries them out on a pile of playing cards. Its programs are written in MIX, the machine of Section 1.3.1 with the assembly language of Section 1.3.2, both covered in C1, and they are short on purpose: their job is to show the exact layout of a node in memory and what each access costs.
 
 ### The ideas
 
@@ -49,7 +49,7 @@ The notation also hides a trap. In an algorithm, TOP means the value of the vari
 
 ### Definitions, results and proofs
 
-The vocabulary comes first, because every later statement is phrased in it. The first definition says what a program may assume about a node.
+Each word of the vocabulary is a promise about memory, and later algorithms rely on exactly these promises and on nothing else. The first definition says what a program may assume about a node.
 
 **Definition C2.2.1.1 (node, field, address, link; TAOCP eq. 2.1(1)).** A node is a block of $c \ge 1$ consecutive words of memory. It is cut into named fields. A field is a part of a word, given by a pair of bytes $(l\!:\!r)$ of MIX, or a whole word. The address of the node is the address of its first word. A value that is an address of a node is a link. The link $\Lambda$ is a value that is not the address of any node.
 
@@ -59,7 +59,7 @@ Because a field is an exact part of a word, one MIX instruction can load, store 
 
 As an example, take the card at 905, which has NEXT $= 2100$. In base 64, $2100 = 32 \cdot 64 + 52$, so bytes 1 and 2 of its first word are 32 and 52. With TAG $= 0$, SUIT $= 4$ and RANK $= 12$, the first word is $+\;32\;52\;0\;4\;12$. The second word holds the five characters of TITLE, padded with blanks, and the card is the queen of spades.
 
-Fields are named by their parts of a word, but an algorithm needs to name the field of a particular node. That is the next definition.
+A field name such as RANK says which part of a word is meant, but not which card. An algorithm has to say both, and the next definition gives it a way.
 
 **Definition C2.2.1.2 (a field through a link, TAOCP eq. 2.1(4)).** Let F be a field name and $L \ne \Lambda$ a link. Then $\mathrm{F}(L)$ is the field F of the node at address $L$, and it is a variable: it can be read and it can be set. When $L = \Lambda$, $\mathrm{F}(L)$ is not defined. A link variable is a variable whose value is a link. All references to nodes go through link variables, or through link fields of nodes.
 
@@ -77,7 +77,7 @@ Node: 2.1-(6) · Lean: not yet stated
 
 The fields of such a variable are read with the same notation as the fields of a node in memory, but its own address does not matter. It is a copy, so a later change to the card in the pile leaves CARD alone.
 
-The example shows this independence. After $\mathrm{CARD} \leftarrow \mathrm{NODE}(905)$ on the pile above, $\mathrm{RANK}(\mathrm{CARD}) = 12$ and $\mathrm{NEXT}(\mathrm{CARD}) = 2100$. Now set $\mathrm{RANK}(905) \leftarrow 11$. Then $\mathrm{RANK}(905) = 11$, but $\mathrm{RANK}(\mathrm{CARD}) = 12$ still.
+One change to the pile shows the difference between a copy and a link. After $\mathrm{CARD} \leftarrow \mathrm{NODE}(905)$ on the pile above, $\mathrm{RANK}(\mathrm{CARD}) = 12$ and $\mathrm{NEXT}(\mathrm{CARD}) = 2100$. Now set $\mathrm{RANK}(905) \leftarrow 11$. Then $\mathrm{RANK}(905) = 11$, but $\mathrm{RANK}(\mathrm{CARD}) = 12$ still.
 
 The copy needs a meaning in terms of words, and the last definition of the section gives one.
 
@@ -197,7 +197,7 @@ The first three instructions run once and take 1, 2 and 1 units. The loop body t
 
 ### The exercises
 
-Exercises 1, 6 and 7 are quick tests of the notation. Exercise 1 reads two values off the picture of a pile, and Exercise 6 asks which notation gives the suit after the whole-node copy. Exercise 7 is the point of the section about the two meanings of a name: it compares `LDA TOP(NEXT)` with `LD1 TOP` followed by `LDA 0,1(NEXT)`, so do it before writing any MIX with links. Exercise 2 asks when $\mathrm{LOC}(\mathrm{CONTENTS}(V)) = V$. Exercises 3 to 5 build on Algorithm 2.1A. Exercise 3 undoes it by removing the top card, Exercise 4 puts a card face down at the bottom of a pile that may be empty, and Exercise 5 removes the bottom card, which needs a walk down the pile with a trailing link, as in Algorithm 2.2.4A. Exercise 8 asks for a MIX program for Algorithm 2.1B, and the program above is a model. Exercise 9 asks for a program that prints the card names, with parentheses around face down cards.
+Exercises 1, 6 and 7 test the notation and take a minute each, but Exercise 7 deserves more than a minute: it is the trap of the two meanings of a name in its plainest form, `LDA TOP(NEXT)` against `LD1 TOP` and `LDA 0,1(NEXT)`, so do it before writing any MIX with links. Exercise 2 settles when the reverse equation $\mathrm{LOC}(\mathrm{CONTENTS}(V)) = V$ holds, the question left open after Definition C2.2.1.4. Exercises 3 to 5 vary Algorithm 2.1A, and they grow harder in a way that teaches: removing the top card simply undoes the algorithm, putting a card face down at the bottom of a pile that may be empty brings back the special case that Algorithm 2.1A avoided, and removing the bottom card needs a walk down the pile with a trailing link, as in Algorithm 2.2.4A. Exercises 8 and 9 are programs; the MIX code for Algorithm 2.1B above is most of Exercise 8, and Exercise 9, which prints the card names with parentheses around the face down cards, joins that walk to the field access of Program 2.1A.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|

@@ -15,7 +15,7 @@ reviewed_by: []
 
 ### Overview
 
-A program may want to do many things to a linear list $x_1, x_2, \ldots, x_n$: reach the $k$th node, insert or delete at place $k$, join two lists, split one, copy one, count the nodes. Section 2.2.1 of TAOCP lists nine such operations, and no one representation makes all of them fast. The way out is to give up some of them. If the work happens at the ends of the list only, storage can be simple and every remaining operation cheap, and the book gives these lists names: stack, queue and deque. It also introduces the notation $A \Leftarrow x$ and $x \Leftarrow A$. The rest of the section turns on a single question, in the form of 14 exercises: if the items $1, 2, \ldots, n$ enter a list in this order, which orders can leave it? The answers below come with proofs and tables. Sections 2.2.2 to 2.2.6 then show how to store such lists in memory, and stacks return whenever an algorithm is recursive, since the calls that are still open form a stack.
+A program may want to do many things to a linear list $x_1, x_2, \ldots, x_n$: reach the $k$th node, insert or delete at place $k$, join two lists, split one, copy one, count the nodes. Section 2.2.1 of TAOCP lists nine such operations, and no one representation makes all of them fast. The way out is to give up some of them. If the work happens at the ends of the list only, storage can be simple and every remaining operation cheap, and the book gives these lists names: stack, queue and deque. It also introduces the notation $A \Leftarrow x$ and $x \Leftarrow A$. The rest of the section turns on a single question, in the form of 14 exercises: if the items $1, 2, \ldots, n$ enter a list in this order, which orders can leave it? For the stack the answer has a count and a characterisation, both proved below; for the deques it is a table. Sections 2.2.2 to 2.2.6 then show how to store such lists in memory, and stacks return whenever an algorithm is recursive, since the calls that are still open form a stack.
 
 ### The ideas
 
@@ -119,11 +119,11 @@ A queue is far simpler than a stack, as the next theorem shows.
 
 Node: TARN7HZWJN · Lean: not yet stated
 
-A queue keeps the order of its items, so it cannot permute them, which is why the exercise has rating 00. Put $1, 2, 3$ into a queue with any legal mix of insertions and deletions. Item $1$ is inserted first, so it is at the front and leaves first; then $2$ is at the front, and so on. The output is $1, 2, 3$ for each mix.
+A queue keeps the order of its items, so it cannot permute them. Put $1, 2, 3$ into a queue with any legal mix of insertions and deletions. Item $1$ is inserted first, so it is at the front and leaves first; then $2$ is at the front, and so on. The output is $1, 2, 3$ for each mix.
 
 *Proof.* Items enter in the order $1, \ldots, n$, and the front item is always the oldest item in the queue. So the item that leaves is the oldest item that has not left, and by induction the $m$th item to leave is $m$. $\square$
 
-Between the stack, with $a_n$ orders, and the queue, with one, lie the deques. Their counts are not given by a formula, but the table shows what happens.
+The deques lie at the other extreme. A stack is a deque with most of its moves forbidden, so every order that a stack makes is also made by both restricted deques, and every order of a restricted deque by the general deque. The table shows how much the extra moves buy.
 
 **Result (the deques, TAOCP exercises 2.2.1-7 to 2.2.1-9).** Let $b_n$ be the number of orders of $1, \ldots, n$ that an input-restricted deque can make, and $c_n$ the number for an output-restricted deque. Let $g_n$ be the number for a general deque. Then $b_n = c_n$ for all $n$, and the values are in the table. For $n = 4$ the order $4132$ is possible with an input-restricted deque only, the order $4213$ with an output-restricted deque only, and the order $4231$ with neither of the two.
 
@@ -233,7 +233,7 @@ An item is inserted on IN once, moved at most once and deleted from OUT once, so
 
 ### The exercises
 
-Exercises 1 and 6 are quick checks of the definitions, and Exercise 2 introduces the code of S and X. Exercise 3 asks for the characterisation of the admissible words, which Theorem C2.2.2.1.6 proves, and Exercises 4 and 5 are the counting theorem and the forbidden pattern, so work them after trying the proofs above on your own. Exercises 7 to 9 compare the restricted deques, and the table above gives the counts to aim at. Exercise 8 asks whether a general deque can make all orders: it can for $n \le 4$, and for $n = 5$ it misses the four orders listed. Exercises 10 and 11 count the orders of an output-restricted deque by a code of its own and by a generating function, and Exercise 12 asks for the growth of $a_n$ and $b_n$. Exercise 13 is open, since the number $g_n$ of orders of a general deque has no known closed form. Exercise 14 is the queue from two stacks.
+Exercises 1 and 6 are quick checks of the definitions, and Exercise 2 sets up the code of S and X on which everything after it depends. Exercises 3, 4 and 5 are the three theorems on stacks above, the admissible words, the Catalan count and the forbidden pattern; they test the proofs best if tried before the proofs are read, and the reflection in Exercise 4 is the idea most worth finding unaided. Exercises 7 and 9 compare the two restricted deques, with the orders $4132$ and $4213$ as the first cases to explain, and Exercise 8 asks whether a general deque misses any order at all; the table answers it, but the point is to find one of the four orders for $n = 5$ by reasoning. Exercises 10 to 12 lead further: they count the orders of an output-restricted deque, first by a code of its own and then by a generating function, and find how fast $a_n$ and $b_n$ grow. Exercise 13, on the general deque, is open. Exercise 14, the queue from two stacks, is the one to do for programming practice, and Algorithm C2.2.2.1.11 is a solution to compare with.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
