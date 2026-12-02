@@ -11,6 +11,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P3 Chapter 9, Lagrange inversion and the exponential formula, is drafted.
 
 ### Changed
+- The solutions to Part P7, Chapters 7 and 8, are rewritten in the voice of a mathematics text.
 - The solutions to Part P7, Chapters 1 to 4, are rewritten in the voice of a mathematics text.
 - The solutions of Part P2, Chapters 9 to 12, are rewritten in the voice of a mathematics text.
 - The solutions of Part P2, Chapters 5 to 8, are rewritten in the voice of a mathematics text.
