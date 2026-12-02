@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Added
 - P4 Chapter 5, The uniform permutation and its statistics, is drafted.
+- P3 Chapter 5, The symbolic method, is drafted.
 
 ### Changed
 - The solutions of Part P2, Chapters 9 to 12, are rewritten in the voice of a mathematics text.
