@@ -13,9 +13,9 @@ reviewed_by: []
 
 ### Statement
 
-The polynomials $S_m(n)$ of Section 11.1 were found one after another by a recurrence, and their coefficients $\frac16$, $-\frac1{30}$, $\frac1{42}$ look irregular. One sequence of rational numbers produces all of them, and a generating function defines that sequence independently of $m$. This section defines the numbers, derives a recurrence that computes them, shows that the odd ones after the first vanish, and proves Faulhaber's formula for $S_m(n)$.
+The polynomials $S_m(n)$ of Section 11.1 were found one after another by a recurrence, and their coefficients $\frac16$, $-\frac1{30}$, $\frac1{42}$ look irregular. One sequence of rational numbers produces all of them, and a generating function defines that sequence independently of $m$.
 
-The work is done in formal power series in $z$ with rational coefficients, with the usual sum and product. A series with a nonzero constant term has an inverse, and $e^z = \sum_{n \ge 0}z^n/n!$ satisfies $e^{az}e^{bz} = e^{(a+b)z}$ for rational $a$ and $b$.
+The work is done in formal power series in $z$ with rational coefficients. A series with a nonzero constant term has an inverse, and $e^z = \sum_{n \ge 0}z^n/n!$ satisfies $e^{az}e^{bz} = e^{(a+b)z}$ for rational $a$ and $b$.
 
 **Definition P2.11.19 (the Bernoulli numbers, TAOCP eq. 1.2.11.2(4)).** The series $\frac{e^z - 1}{z} = \sum_{n \ge 0}\frac{z^n}{(n+1)!}$ has the constant term $1$, so it has an inverse. The Bernoulli numbers $B_0, B_1, B_2, \dots$ are the rational numbers with
 $$\frac{z}{e^z - 1} = \sum_{n \ge 0}B_n\frac{z^n}{n!}.$$
@@ -58,7 +58,7 @@ The denominators follow a pattern too.
 
 **Remark P2.11.26 (the theorem of Clausen and von Staudt).** For every $k \ge 1$ the number $B_{2k} + \sum_{p-1 \mid 2k}\frac1p$, with the sum over the primes $p$ with $(p-1) \mid 2k$, is an integer. So the denominator of $B_{2k}$ is the product of these primes. The theorem is stated here and not proved. For $2k = 12$: $-\frac{691}{2730} + \frac12 + \frac13 + \frac15 + \frac17 + \frac1{13} = 1$.
 
-The numbers were introduced for the sums of powers, and the generating function now gives the formula directly. The idea is that $\sum_{0 \le k < n}e^{kz}$ is a geometric sum whose closed form is a quotient with $e^z - 1$ in the denominator, exactly the series that defines the $B_j$.
+The sum $\sum_{0 \le k < n}e^{kz}$ is geometric, and its closed form has $e^z - 1$ in the denominator, which is the series that defines the $B_j$. That gives Faulhaber's formula.
 
 **Theorem P2.11.27 (Faulhaber's formula).** For all integers $m \ge 0$ and $n \ge 0$,
 $$S_m(n) = \sum_{0 \le k < n}k^m = \frac1{m+1}\sum_{j=0}^{m}\binom{m+1}{j}B_jn^{m+1-j}.$$
@@ -71,11 +71,11 @@ The finite geometric sum satisfies $(e^z - 1)\sum_{0 \le k < n}e^{kz} = e^{nz} -
 
 **Example P2.11.28.** For $m = 4$, with $B_0, \dots, B_4 = 1, -\frac12, \frac16, 0, -\frac1{30}$: $S_4(n) = \frac15\bigl(n^5 - \frac52n^4 + \frac{10}{6}n^3 + 0 - \frac5{30}n\bigr) = \frac{n^5}{5} - \frac{n^4}{2} + \frac{n^3}{3} - \frac{n}{30}$. This is the polynomial of Section 11.1.
 
-**Example P2.11.29.** The sum of the tenth powers shows how much the vanishing of the odd $B_j$ saves. By the theorem, $S_{10}(n) = \frac1{11}\sum_{j=0}^{10}\binom{11}{j}B_jn^{11-j}$. The terms with $j = 3, 5, 7, 9$ are zero, and the others give
+**Example P2.11.29.** For the tenth powers, the theorem gives $S_{10}(n) = \frac1{11}\sum_{j=0}^{10}\binom{11}{j}B_jn^{11-j}$. The terms with $j = 3, 5, 7, 9$ are zero, so
 $$S_{10}(n) = \frac{n^{11}}{11} - \frac{n^{10}}{2} + \frac{5n^9}{6} - n^7 + n^5 - \frac{n^3}{2} + \frac{5n}{66}.$$
 For $n = 101$ this gives $1^{10} + 2^{10} + \cdots + 100^{10} = 959924142434241924250$.
 
-Sums are often written from $1$ to $n$, and then the sign of $B_1$ flips.
+Sums from $1$ to $n$ flip the sign of $B_1$.
 
 **Theorem P2.11.30 (sums over $1 \le k \le n$).** For $m \ge 1$,
 $$\sum_{k=1}^{n}k^m = \frac1{m+1}\sum_{j=0}^{m}\binom{m+1}{j}B_j^{+}n^{m+1-j},$$
@@ -89,7 +89,7 @@ Lean: not stated.
 
 ### Proof
 
-The three proofs rest on one identity, $\bigl(\sum B_jz^j/j!\bigr)(e^z - 1) = z$. Comparing coefficients gives the recurrence, the symmetry $z \to -z$ kills the odd terms, and the geometric sum gives Faulhaber's formula. The formula also says that the numbers $\frac1{m+1}\binom{m+1}{j}B_j$ are the coefficients of the unique polynomial of Section 11.1 with $P(0) = 0$ and $P(x+1) - P(x) = x^m$.
+The three proofs rest on one identity, $\bigl(\sum B_jz^j/j!\bigr)(e^z - 1) = z$. Comparing coefficients gives the recurrence, the symmetry $z \to -z$ kills the odd terms, and the geometric sum gives Faulhaber's formula. So the numbers $\frac1{m+1}\binom{m+1}{j}B_j$ are the coefficients of the unique polynomial of Section 11.1 with $P(0) = 0$ and $P(x+1) - P(x) = x^m$.
 
 ### Examples
 
@@ -99,7 +99,7 @@ The three proofs rest on one identity, $\bigl(\sum B_jz^j/j!\bigr)(e^z - 1) = z$
 
 ### Exercises
 
-Exercises 1 and 7 practise the recurrence and Faulhaber's formula, and Exercises 2 and 8 use the form of the theorem on sums over $1 \le k \le n$. Exercises 3 and 5 prove facts about the coefficients and the factors of $S_m$, and Exercise 9 introduces the Bernoulli polynomials, which absorb the sum into a single identity. Exercises 4 and 6 give expansions with the Stirling numbers and with $z\coth z$.
+Exercises 1 and 7 practise the recurrence and Faulhaber's formula, and Exercises 2 and 8 use the sums over $1 \le k \le n$. Exercises 3 and 5 prove facts about the coefficients and factors of $S_m$, Exercise 9 introduces the Bernoulli polynomials, and Exercises 4 and 6 give expansions with the Stirling numbers and with $z\coth z$.
 
 1. [10] Compute $B_7$ and $B_8$ with the recurrence.
 2. [M15] Use the formula of the theorem on sums over $1 \le k \le n$ to compute $\sum_{k=1}^{10}k^5$.
@@ -113,7 +113,7 @@ Exercises 1 and 7 practise the recurrence and Faulhaber's formula, and Exercises
 
 ### Lean
 
-Mathlib defines the Bernoulli numbers over the rationals with $B_1 = -\frac12$, and it proves the recurrence, the vanishing of the odd terms and Faulhaber's formula in the form of this section. It also proves the defining identity of the generating series. It also has the variant with $B_1 = +\frac12$, with the same vanishing result. The theorem of Clausen and von Staudt and the sums over $1 \le k \le n$ are not stated.
+Mathlib defines the Bernoulli numbers over the rationals with $B_1 = -\frac12$, and proves the defining identity of the generating series, the recurrence, the vanishing of the odd terms and Faulhaber's formula. It has the variant with $B_1 = +\frac12$ as well. The theorem of Clausen and von Staudt and the sums over $1 \le k \le n$ are not stated.
 
 ### Notes and history
 

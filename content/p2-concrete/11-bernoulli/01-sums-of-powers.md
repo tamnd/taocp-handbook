@@ -13,9 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Chapter 2 found $\sum k$, $\sum k^2$ and $\sum k^3$ one at a time with the perturbation method. The method does not depend on the exponent, so it treats the sum of the $m$th powers for every $m$ at once: the sum is a polynomial in the upper limit, a recurrence computes it, and a symmetry explains why the polynomials factor as they do.
-
-The limits of the sum differ by one from Chapter 2, so the convention comes first.
+Chapter 2 found $\sum k$, $\sum k^2$ and $\sum k^3$ one at a time by perturbation. The method does not depend on the exponent, so it treats the sum of the $m$th powers for every $m$ at once: the sum is a polynomial in the upper limit, a recurrence computes it, and a symmetry explains its factors. The limits differ by one from Chapter 2, so the convention comes first.
 
 **Definition P2.11.1 (the sum of powers).** For integers $m \ge 0$ and $n \ge 0$ let
 $$S_m(n) = \sum_{0 \le k < n}k^m,$$
@@ -25,7 +23,7 @@ with the rule $0^0 = 1$. So $S_0(n) = n$. The sum stops at $n - 1$, while Chapte
 
 **Example P2.11.3.** $S_3(4) = 0 + 1 + 8 + 27 = 36$ and $S_4(5) = 0 + 1 + 16 + 81 + 256 = 354$.
 
-The perturbation method sums $(k+1)^{m+1} - k^{m+1}$ in two ways: it telescopes, and by the binomial theorem it is a combination of powers of $k$, so $S_m$ can be solved for.
+The perturbation method sums $(k+1)^{m+1} - k^{m+1}$ in two ways, by telescoping and by the binomial theorem, and solves for $S_m$.
 
 **Theorem P2.11.4 (the recurrence for power sums).** For every $m \ge 0$ and $n \ge 0$,
 $$(m+1)S_m(n) = n^{m+1} - \sum_{j=0}^{m-1}\binom{m+1}{j}S_j(n).$$
@@ -34,17 +32,15 @@ Lean: Mathlib `sum_range_pow` gives the closed form of Section 11.2; the recurre
 
 *Proof.* The sum $\sum_{0 \le k < n}\bigl((k+1)^{m+1} - k^{m+1}\bigr)$ telescopes to $n^{m+1} - 0^{m+1} = n^{m+1}$. By the binomial theorem, $(k+1)^{m+1} - k^{m+1} = \sum_{j=0}^{m}\binom{m+1}{j}k^j$, also for $k = 0$ with the rule $0^0 = 1$. Sum over $k$ to get $n^{m+1} = \sum_{j=0}^{m}\binom{m+1}{j}S_j(n)$. The term with $j = m$ is $(m+1)S_m(n)$. Move the other terms to the left side. $\square$
 
-**Example P2.11.5.** For $m = 3$: $4S_3(n) = n^4 - S_0(n) - 4S_1(n) - 6S_2(n)$. With $S_0 = n$, $S_1 = \frac{n(n-1)}{2}$ and $S_2 = \frac{n(n-1)(2n-1)}{6}$ this is $n^4 - n - 2n(n-1) - n(n-1)(2n-1) = n^4 - 2n^3 + n^2 = n^2(n-1)^2$. So $S_3(n) = \frac{n^2(n-1)^2}{4}$. For $n = 4$ this is $\frac{16 \cdot 9}{4} = 36$.
+**Example P2.11.5.** For $m = 3$: $4S_3(n) = n^4 - S_0(n) - 4S_1(n) - 6S_2(n)$. With $S_0 = n$, $S_1 = \frac{n(n-1)}{2}$ and $S_2 = \frac{n(n-1)(2n-1)}{6}$ this is $n^4 - n - 2n(n-1) - n(n-1)(2n-1) = n^4 - 2n^3 + n^2 = n^2(n-1)^2$. So $S_3(n) = \frac{n^2(n-1)^2}{4}$, which is $\frac{16 \cdot 9}{4} = 36$ for $n = 4$.
 
 **Example P2.11.6.** For $m = 4$: $5S_4(n) = n^5 - n - 5\frac{n(n-1)}{2} - 10\frac{n(n-1)(2n-1)}{6} - 10\frac{n^2(n-1)^2}{4}$. Expand the right side: it is $n^5 - \frac52n^4 + \frac53n^3 - \frac16n$. So $S_4(n) = \frac{n^5}{5} - \frac{n^4}{2} + \frac{n^3}{3} - \frac{n}{30}$. For $n = 5$ this is $625 - 312.5 + 41.667 - 0.1667 = 354$.
-
-The recurrence also gives the form of the answer.
 
 **Theorem P2.11.7 (power sums are polynomials).** For every $m \ge 0$ there is a polynomial $P_m(x)$ with rational coefficients, of degree $m + 1$ with leading coefficient $\frac1{m+1}$ and with $P_m(0) = 0$, such that $S_m(n) = P_m(n)$ for all integers $n \ge 0$. Also $P_m(x+1) - P_m(x) = x^m$ for all $x$.
 
 Lean: Mathlib `sum_range_pow` states the polynomial in closed form (proved in Mathlib).
 
-*Proof.* Induct on $m$, since the recurrence expresses $S_m$ through earlier sums. For $m = 0$, $P_0(x) = x$. Let $m \ge 1$ and assume the claim for all $j < m$. The right side of the recurrence is $n^{m+1}$ minus a combination of polynomials of degree at most $m$. It is a polynomial of degree $m + 1$ with leading coefficient $1$, and the division by $m + 1$ gives the leading coefficient $\frac1{m+1}$. It is $0$ at $n = 0$ since every $S_j(0)$ is an empty sum. The identity $S_m(n+1) - S_m(n) = n^m$ holds for all integers $n \ge 0$. Both sides are polynomials in $n$, and a polynomial that is zero at infinitely many points is zero. So the identity holds for all $x$. $\square$
+*Proof.* Induct on $m$. For $m = 0$, $P_0(x) = x$. Let $m \ge 1$ and assume the claim for all $j < m$. The right side of the recurrence is $n^{m+1}$ minus a combination of polynomials of degree at most $m$. It is a polynomial of degree $m + 1$ with leading coefficient $1$, and the division by $m + 1$ gives the leading coefficient $\frac1{m+1}$. It is $0$ at $n = 0$ since every $S_j(0)$ is an empty sum. The identity $S_m(n+1) - S_m(n) = n^m$ holds for all integers $n \ge 0$. Both sides are polynomials in $n$, and a polynomial that is zero at infinitely many points is zero. So the identity holds for all $x$. $\square$
 
 From now on $S_m(x)$ means the polynomial $P_m(x)$, for every real or complex $x$.
 
@@ -76,14 +72,14 @@ Lean: not stated.
 
 **Example P2.11.13.** In the table, $S_5(n)$ starts with $\frac16n^6 - \frac12n^5$ and $S_6(n)$ starts with $\frac17n^7 - \frac12n^6$. For $m = 1$ the polynomial $\frac12n^2 - \frac12n$ has no other term.
 
-In the table, the polynomials for odd $m \ge 3$ are polynomials in $n(n-1)$, and those for even $m$ carry the factor $2n - 1$. One symmetry explains both.
+In the table, odd $m \ge 3$ gives polynomials in $n(n-1)$ and even $m$ gives the factor $2n - 1$. One symmetry explains both.
 
 **Theorem P2.11.14 (symmetry of the power sums).** For every $m \ge 1$, as polynomials,
 $$S_m(1 - x) = (-1)^{m+1}S_m(x).$$
 
 Lean: not stated.
 
-*Proof.* The polynomial $Q(x) = (-1)^{m+1}S_m(1-x)$ satisfies the same difference equation as $S_m$ and vanishes at $0$, and these two conditions fix a polynomial. Write $P = S_m$. The equation $P(y + 1) - P(y) = y^m$ with $y = -x$ gives $P(1 - x) - P(-x) = (-x)^m$. So $Q(x+1) - Q(x) = (-1)^{m+1}\bigl(P(-x) - P(1-x)\bigr) = (-1)^{m+1}\cdot(-1)(-x)^m = x^m$. Then $Q - P$ takes the same value at $x$ and at $x + 1$, for every $x$. A polynomial with this property is constant. At $x = 0$: $P(0) = 0$, and $Q(0) = (-1)^{m+1}P(1) = (-1)^{m+1}0^m = 0$, because $m \ge 1$. So $Q = P$. $\square$
+*Proof.* The polynomial $Q(x) = (-1)^{m+1}S_m(1-x)$ satisfies the same difference equation as $S_m$ and vanishes at $0$, and these conditions fix a polynomial. Write $P = S_m$. The equation $P(y + 1) - P(y) = y^m$ with $y = -x$ gives $P(1 - x) - P(-x) = (-x)^m$. So $Q(x+1) - Q(x) = (-1)^{m+1}\bigl(P(-x) - P(1-x)\bigr) = (-1)^{m+1}\cdot(-1)(-x)^m = x^m$. Then $Q - P$ takes the same value at $x$ and at $x + 1$, for every $x$. A polynomial with this property is constant. At $x = 0$: $P(0) = 0$, and $Q(0) = (-1)^{m+1}P(1) = (-1)^{m+1}0^m = 0$, because $m \ge 1$. So $Q = P$. $\square$
 
 **Corollary P2.11.15 (the factors of the power sums).** Let $m \ge 1$. Then $x(x-1)$ divides $S_m(x)$. If $m$ is even, $2x - 1$ divides $S_m(x)$. If $m$ is odd, $S_m(x) = g(x(x-1))$ for a polynomial $g$.
 
@@ -95,17 +91,17 @@ Lean: not stated.
 
 ### Proof
 
-A telescoping sum gives the recurrence and the polynomial, the change of basis of Chapter 8 gives the first terms, and the difference equation $P(x+1) - P(x) = x^m$ with $P(0) = 0$ gives the symmetry. That equation has only one polynomial solution, because the difference of two solutions is a constant that vanishes at $0$. Section 11.2 finds all the coefficients.
+A telescoping sum gives the recurrence and the polynomial, the change of basis gives the first terms, and the difference equation $P(x+1) - P(x) = x^m$ with $P(0) = 0$ gives the symmetry. That equation has only one polynomial solution, since two solutions differ by a constant that vanishes at $0$. Section 11.2 finds all the coefficients.
 
 ### Examples
 
 **Example P2.11.17.** Other sums reduce to the table by expansion, as for the odd squares: $\sum_{k=1}^{n}(2k-1)^2 = \sum_{k=1}^n(4k^2 - 4k + 1) = 4S_2(n+1) - 4S_1(n+1) + n$. With the table, $4S_2(n+1) = \frac{2n(n+1)(2n+1)}{3}$ and $4S_1(n+1) = 2n(n+1)$. The sum is $\frac{2n(n+1)(2n+1)}{3} - 2n(n+1) + n = \frac{n(2n-1)(2n+1)}{3}$. For $n = 3$: $1 + 9 + 25 = 35 = \frac{3 \cdot 5 \cdot 7}{3}$.
 
-**Example P2.11.18.** For large $n$ the first two terms show that $S_m(n)\big/n^{m+1} \to \frac1{m+1}$ and that $\bigl(S_m(n) - \frac{n^{m+1}}{m+1}\bigr)\big/n^m \to -\frac12$. The sum $S_m(n)$ is close to the integral $\int_0^n x^m\,dx = \frac{n^{m+1}}{m+1}$, and the correction $-\frac12n^m$ is minus half of the term $n^m$ that the sum leaves out, as in the trapezoid rule of C1 Section 1.2.11.2.
+**Example P2.11.18.** For large $n$ the first two terms show that $S_m(n)\big/n^{m+1} \to \frac1{m+1}$ and that $\bigl(S_m(n) - \frac{n^{m+1}}{m+1}\bigr)\big/n^m \to -\frac12$. The sum is close to the integral $\int_0^n x^m\,dx = \frac{n^{m+1}}{m+1}$, and the correction $-\frac12n^m$ is minus half of the term $n^m$ that the sum leaves out, as in the trapezoid rule of C1 Section 1.2.11.2.
 
 ### Exercises
 
-Exercises 1 and 2 practise the recurrence and the table, Exercises 3 and 7 use the table to prove identities, and Exercises 5 and 8 do the same work with falling powers. Exercise 4 tests the symmetry, Exercise 6 asks for the polynomial $g$ that the corollary only promises, and Exercises 9 and 10 rest on the first two terms and on uniqueness.
+Exercises 1 and 2 practise the recurrence and the table, Exercises 3 and 7 use the table for identities, and Exercises 5 and 8 use falling powers. Exercise 4 tests the symmetry, Exercise 6 finds the polynomial $g$ that the corollary promises, and Exercises 9 and 10 rest on the first two terms and on uniqueness.
 
 1. [10] Compute $S_3(5)$ and $S_4(6)$ by addition and by the table.
 2. [M15] Use the recurrence for power sums to find $S_4(n)$ from $S_0, \dots, S_3$.
@@ -120,10 +116,10 @@ Exercises 1 and 2 practise the recurrence and the table, Exercises 3 and 7 use t
 
 ### Lean
 
-Mathlib proves Faulhaber's formula for the sum of the $p$th powers of $0, \dots, n-1$, with the Bernoulli numbers as coefficients, which is the closed form of Section 11.2. It also proves the change from powers to falling powers with Stirling numbers, the first step of Theorem P2.11.9. The recurrence of this section, the symmetry and the factors of the polynomials are not stated in Lean.
+Mathlib proves Faulhaber's formula, the closed form of Section 11.2, and the change from powers to falling powers with Stirling numbers, the first step of Theorem P2.11.9. The recurrence, the symmetry and the factors are not stated in Lean.
 
 ### Notes and history
 
-The sums of the first powers are very old, and the sum of the cubes is in the work of Aryabhata around the year 500. Johann Faulhaber printed formulas for the sums of the first powers up to a high exponent in 1631, and Jakob Bernoulli gave the rule for every exponent in his *Ars conjectandi* (1713). The method of this section is the perturbation method of Chapter 2. The name *Faulhaber's formula* is now used for the closed form of Section 11.2.
+The sums of the first powers are very old, and the sum of the cubes is in the work of Aryabhata around the year 500. Johann Faulhaber printed formulas up to a high exponent in 1631, and Jakob Bernoulli gave the rule for every exponent in his *Ars conjectandi* (1713).
 
 TAOCP does not print the table of the power sums. It obtains the closed form from Euler's summation formula with $f(x) = x^m$. The proofs here follow GKP94 Section 6.5, with the symmetry and the factors added.
