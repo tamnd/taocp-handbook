@@ -16,7 +16,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-The merge time of the last part counted commands under the assumption that every buffer has the same size and that blocks are fetched when needed. Three things can be improved. Memory can be divided unevenly among the buffers, the blocks can be fetched in an order known in advance, and several disks can work at the same time. The questions come in this order: how large each buffer should be, how to know which block is wanted next, and how to lay the blocks on the disks so that reads do not collide. The answers are a square-root rule for buffer sizes, a way to read the future from the last key of each block, and a layout in which two files striped in opposite directions never compete for a disk. For many runs no fixed layout is safe against all merge orders, and a model of randomized striping with a window of lookahead is tested by simulation.
+The merge time of the previous part counted commands under the assumption that every buffer has the same size and that blocks are fetched when needed. Three things can be improved: memory can be divided unevenly among the buffers, the blocks can be fetched in an order known in advance, and several disks can work at the same time. The answers are a square-root rule for buffer sizes, a way to read the future from the last key of each block, and a layout in which two files striped in opposite directions never compete for a disk. For many runs no fixed layout is safe against all merge orders, and a model of randomized striping with a window of lookahead is tested by simulation.
 
 ### The ideas
 
@@ -24,13 +24,13 @@ A file of length $L$ read through a buffer of size $B$ needs about $L/B$ command
 
 The runs are sorted, so the last key of a block says when the merge will need the next block of the same run: when the output passes that key. Comparing the last keys of all blocks therefore orders all the future reads in advance.
 
-With $D$ disks one wants $D$ reads at a time. Put block $i$ of the first file on disk $i \bmod D$ and block $j$ of the second on disk $D-1-j \bmod D$, so that the two files run through the disks in opposite directions. Then, however the merge interleaves the two files, any $D$ reads in a row at positions that are multiples of $D$ use $D$ different disks.
+With $D$ disks one wants $D$ reads at a time. Put block $i$ of the first file on disk $i \bmod D$ and block $j$ of the second on disk $D-1-j \bmod D$, so that the two files run through the disks in opposite directions. Then, however the merge interleaves the two files, each group of $D$ reads that starts at a multiple of $D$ uses $D$ different disks.
 
 With many runs no fixed layout works for every merge order, because an adversary can choose an order that hits one disk repeatedly. A random start disk for each run makes such an order unlikely.
 
 ### Definitions, results and proofs
 
-First the memory. If one buffer is too small the file pays in commands, and the following theorem says how to balance them.
+First the memory: a small buffer costs its file many commands, and the theorem says how to balance them.
 
 **Theorem C5.5.4.9.12 (square-root buffers; Eqs. 5.4.9-(17) and (18)).** A merge reads $P$ files of lengths $L_1,\ldots,L_P$ and writes one file of length $L_{P+1}=L_1+\cdots+L_P$. The file $k$ has a buffer of $B_k>0$ characters, and $B_1+\cdots+B_{P+1}=M$. The number of commands is taken as $S=\sum_{k=1}^{P+1}L_k/B_k$. Then $S\ge(\sum_k\sqrt{L_k})^2/M$, with equality if and only if $B_k=M\sqrt{L_k}/\sum_j\sqrt{L_j}$.
 
@@ -44,7 +44,7 @@ Take four input runs of lengths $1,4,9,16$ units and an output of $30$ units. Wi
 
 The saving depends on how unequal the lengths are. Two runs of $1$ unit each and an output of $2$ units give $3\cdot4/M=12/M$ with equal buffers and $(1+1+\sqrt2)^2/M=11.66/M$ with square-root buffers, a gain of under three percent, because the lengths are nearly equal.
 
-The buffers are now sized; the next question is which block to fetch next, and the answer comes from the sortedness of the runs.
+Which block to fetch next follows from the order within the runs.
 
 **Lemma C5.5.4.9.13 (the forecast, added by the handbook).** In a $P$-way merge of runs with distinct keys, let the buffer of run $k$ hold a block whose largest key is $\lambda_k$. The merge outputs records in increasing key order. Then the buffer of the run with the least $\lambda_k$ is the first to be empty, and the next block of that run is needed before the next block of any other run. The block $j\ge1$ of run $k$ is needed when the output passes the largest key $\lambda_{k,j-1}$ of block $j-1$ of the same run.
 
@@ -73,11 +73,11 @@ procedure ForecastOrder(lambda[k][j] for k in 1..P, j in 0..n_k-1):
     return order
 ```
 
-Take $P=3$ runs of three blocks each, with largest keys $A:\ 14,31,50$; $B:\ 8,25,47$; $C:\ 19,22,60$. The first blocks are $A_0,B_0,C_0$. The pairs are $(14,A,1)$, $(31,A,2)$, $(8,B,1)$, $(25,B,2)$, $(19,C,1)$, $(22,C,2)$. Sorted by the key they read $8\to B_1$, $14\to A_1$, $19\to C_1$, $22\to C_2$, $25\to B_2$, $31\to A_2$, so the order is $A_0,B_0,C_0,B_1,A_1,C_1,C_2,B_2,A_2$. Note that the last keys $47,50,60$ of the final blocks are never used, since nothing follows those blocks.
+Take $P=3$ runs of three blocks each, with largest keys $A:\ 14,31,50$; $B:\ 8,25,47$; $C:\ 19,22,60$. The first blocks are $A_0,B_0,C_0$. The pairs are $(14,A,1)$, $(31,A,2)$, $(8,B,1)$, $(25,B,2)$, $(19,C,1)$, $(22,C,2)$. Sorted by the key they read $8\to B_1$, $14\to A_1$, $19\to C_1$, $22\to C_2$, $25\to B_2$, $31\to A_2$, so the order is $A_0,B_0,C_0,B_1,A_1,C_1,C_2,B_2,A_2$. The last keys $47,50,60$ of the final blocks are never used, since nothing follows those blocks.
 
 The invariant is that the list is in the order of the times at which the merge needs the blocks. The first blocks are needed before any record leaves. The other blocks are needed when the output passes the key used for sorting, by Lemma C5.5.4.9.13, and the block $(k,j)$ comes after $(k,j-1)$ in the list because $\lambda_{k,j-1}>\lambda_{k,j-2}$ in a sorted run. The sort of $n$ pairs takes $O(n\log n)$ time on small records that hold only keys and two indexes, and the big records are not touched.
 
-Now the layout. The order is known, and the question is on which disks to put the blocks so that consecutive reads can overlap.
+With the order of reads known, the blocks must be placed on the disks so that consecutive reads can overlap.
 
 **Theorem C5.5.4.9.15 (opposite stripes never meet; the Gilbreath principle).** Let $D$ disks be numbered $0,\ldots,D-1$. The blocks $a_0,a_1,\ldots$ of a file are stored with $a_i$ on disk $i\bmod D$. The blocks $b_0,b_1,\ldots$ of a second file are stored with $b_j$ on disk $(D-1-j)\bmod D$. Let the blocks of both files be listed in any order that keeps the order of each file. Then each group of $D$ consecutive blocks of the list, starting at positions $0,D,2D,\ldots$, uses each disk exactly once. A group of $D$ reads, one on each disk, can all be done at the same time.
 
@@ -110,7 +110,7 @@ procedure WindowRounds(d[0..n-1], W):
     return rounds
 ```
 
-Take $D=3$, $W=4$, and the disks of the list $0,0,0,1,2,1,0,2$. Round 1 has $w=0$ and the window $0..3$: position $0$ (disk $0$) is read, positions $1$ and $2$ are blocked by disk $0$, and position $3$ (disk $1$) is read. Round 2 has $w=1$ and the window $1..4$: position $1$ is read and so is position $4$ (disk $2$). Round 3 has $w=2$ and the window $2..5$: position $2$ and position $5$ (disk $1$) are read. Round 4 has $w=6$, and positions $6$ and $7$ are read. The list is read in $4$ rounds against the lower bound $\lceil8/3\rceil=3$, and the loss comes from the three consecutive blocks on disk $0$, which only a larger window could overlap with later reads.
+Take $D=3$, $W=4$, and the disks of the list $0,0,0,1,2,1,0,2$. Round 1 has $w=0$ and the window $0..3$: position $0$ (disk $0$) is read, positions $1$ and $2$ are blocked by disk $0$, and position $3$ (disk $1$) is read. Round 2 has $w=1$ and the window $1..4$: position $1$ is read and so is position $4$ (disk $2$). Round 3 has $w=2$ and the window $2..5$: position $2$ and position $5$ (disk $1$) are read. Round 4 has $w=6$, and positions $6$ and $7$ are read. The list is read in $4$ rounds against the lower bound $\lceil8/3\rceil=3$, and no window does better, since disk $0$ holds four of the eight blocks and reads one per round.
 
 The invariant is that at the start of each round all positions below $w$ are read. The scan starts at $w$ with an empty set of disks, so position $w$ is read, and $w$ grows by at least $1$. The loop therefore ends after at most $n$ rounds. Each round reads at most $D$ blocks, so at least $\lceil n/D\rceil$ rounds are needed. The loop takes $O(nW)$ steps.
 
@@ -144,7 +144,7 @@ With all offsets zero, the lockstep order puts $8$ blocks on one disk in each st
 
 ### The exercises
 
-The table of the 31 exercises of Section 5.4.9 stands in the last file of this chapter. Exercise 4 prepares Theorem C5.5.4.9.12 by choosing the output buffer for the fewest seeks, and Exercise 21 counts the blocks of a striped file on each disk, a short warm-up for Theorem C5.5.4.9.15. Exercise 22 uses that theorem to decide where the keys of two merged files belong, and Exercise 23 turns to the input buffer space of two-way merging with striping. Exercises 24 to 26 refine the model of randomized striping, and Exercises 27 to 31, rated up to 48, lead to the cyclic occupancy problem and to the true average behaviour of randomized striping, which the simulation above only samples.
+The table of the 31 exercises of Section 5.4.9 stands in the last part of this chapter, and Exercises 4 and 21 to 31 belong to this part. Exercise 4 prepares Theorem C5.5.4.9.12 by choosing the output buffer for the fewest seeks, and Exercises 21 to 23 apply striping, with Theorem C5.5.4.9.15 deciding in Exercise 22 where the keys of two merged files belong. Exercises 24 to 31 refine the model of randomized striping, up to its true average behaviour, which the simulation above only samples.
 
 ### Lean
 

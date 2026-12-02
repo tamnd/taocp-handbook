@@ -20,7 +20,7 @@ A merge reads two tapes and writes a third, so two tapes cannot merge; a two-tap
 
 ### The ideas
 
-Begin with the bubble sort, whose trouble is that a pass moves a large record far to the right but a small record only one place to the left. Let the memory hold $P$ records. Read the file, keep the $P$ largest keys seen so far, and after each read write out the smallest of the $P+1$ records in memory. A record that has $P$ or more larger records to its left is written at once, and it gains $P$ places; a record with fewer is held until all of its larger predecessors are behind it, and it gains all of them. So one pass does the work of $P$ passes of the plain bubble sort.
+Begin with the bubble sort, whose trouble is that a pass moves a large record far to the right but a small record only one place to the left. Let the memory hold $P$ records. Read the file, keep the $P$ largest keys seen so far, and after each read write out the smallest of the $P+1$ records in memory. A record that has $P$ or more larger records to its left is written at once, ahead of the $P$ larger ones in memory, so it loses $P$ inversions; a record with fewer is held, and it leaves before every larger record to its left, so it loses all of them. So one pass does the work of $P$ passes of the plain bubble sort.
 
 For the quicksort, think of each tape as a stack. Reading a tape backward reads from the top of its data down, and reading it forward reads from the bottom up. The file is the first stack followed by the second stack read from its top, and a partition copies records from one stack to the other, so that small keys end up on top and can be sorted first.
 
@@ -66,7 +66,7 @@ Independence turns the distribution of a maximum into a product, and the mean of
 
 For $N=3$ the formula gives $\Pr(I\le0)=1/6$, $\Pr(I\le1)=2!\cdot2^{1}/3!=2/3$ and $\Pr(I\le2)=1$, so $\mathbb E[I]=(1-1/6)+(1-2/3)=7/6$. A direct count over the six permutations of $\{1,2,3\}$ agrees: $I=0$ for $123$, $I=1$ for $132,213,312$ and $I=2$ for $231,321$, a total of $0+3+4=7$ and a mean of $7/6$. For $N=4$ and $t=1$ the formula gives $\Pr(I\le1)=2^{2}\cdot2!/4!=1/3$, so 8 of the 24 permutations have all counts at most 1, and the mean is $15/8$ (Table 1).
 
-The exact mean is easy to compute but hard to read. For large $N$ the analysis of the bubble sort in Section 5.2.2 gives $\mathbb E[I]=N-\sqrt{\pi N/2}+\tfrac23+O(N^{-1/2})$, which is quoted here without proof. Table 1 puts the exact values next to this formula, and the difference falls like $N^{-1/2}$, so for the first few passes of a random file, nearly all of the work is lowering the single largest count.
+The exact mean is easy to compute but hard to read. For large $N$ the analysis of the bubble sort in Section 5.2.2 gives $\mathbb E[I]=N-\sqrt{\pi N/2}+\tfrac23+O(N^{-1/2})$, which is quoted here without proof. Table 1 puts the exact values next to this formula, and the difference falls like $N^{-1/2}$. So on average $I$ falls short of $N$ by only about $\sqrt{\pi N/2}$: a random file is nearly as hard for the bubble sort as the worst one.
 
 The quicksort needs a precise model of the two stacks before its cost can be stated.
 
@@ -177,7 +177,7 @@ Run it with $M=2$ on tape 0 holding $1,5,2,6,3,4$ from bottom to top, so that $K
 
 The sort used 32 reads. The call on the 3 small records is of the other kind, from tape 1 to tape 0. Tape 1 is in decreasing order, so the pivot 1 on top is the last record in its order, the records 2 and 3 are the small ones of this call, and there are no large ones; this is why the call ends by copying the pivot and the small ones back.
 
-For correctness, the invariant is that each call finds its $n$ records on top of tape $s$ and leaves them, sorted, on top of tape $d$ without changing anything below. After the three scans, tape $o$ holds the large records, then $K$, then the small ones, and in the order of tape $s$ the small ones precede $K$ and the large ones follow it. The recursive call on the small ones runs on tape $o$ with target $s$, which puts them sorted on tape $s$. The pivot goes above them. For $d=s$ the large ones go above the pivot, and the whole is sorted in the order of tape $s$. For $d\ne s$ the large ones are sorted in place on tape $o$, in the order of tape $o$, which is the reverse of the order of tape $s$, so they are at the bottom of the result; reading the $a+1$ top records of tape $s$ from the top puts $K$ and then the small ones, from the largest to the smallest, on tape $o$ above the large ones, which is the order of tape $o$. A run over all permutations of up to 7 records with $M=1$ and with $M=2$ ended with a sorted file and an empty second tape, for both targets. Each call with $n>M$ makes three scans of $n$ records, moves the pivot once, and for $d\ne s$ copies $a+1$ records back; Theorem C5.5.4.8.5 averages this over the pivot.
+For correctness, the invariant is that each call finds its $n$ records on top of tape $s$ and leaves them, sorted, on top of tape $d$ without changing anything below. After the three scans, tape $o$ holds the large records, then $K$, then the small ones, and in the order of tape $s$ the small ones precede $K$ and the large ones follow it. The recursive call on the small ones runs on tape $o$ with target $s$, which puts them sorted on tape $s$. The pivot goes above them. For $d=s$ the large ones go above the pivot, and the whole is sorted in the order of tape $s$. For $d\ne s$ the large ones are sorted in place on tape $o$, in the order of tape $o$, which is the reverse of the order of tape $s$, so they are at the bottom of the result; reading the $a+1$ top records of tape $s$ from the top puts $K$ and then the small ones, from the largest to the smallest, on tape $o$ above the large ones, which is the order of tape $o$. A short program confirms this on every permutation of up to 7 records, with $M=1$ or $M=2$ and either target: the result is sorted and the other tape is empty. Each call with $n>M$ makes three scans of $n$ records, moves the pivot once, and for $d\ne s$ copies $a+1$ records back; Theorem C5.5.4.8.5 averages this over the pivot.
 
 The radix sort is the simplest of the three.
 
@@ -222,7 +222,7 @@ The values are exact, from the formulas of Theorem C5.5.4.8.3, in rational arith
 | 256 | | 236.5776 | 236.6136 | | | |
 | 1000 | | 961.0152 | 961.0334 | | | |
 
-The mean of $\lceil I/P\rceil$ is $\sum_{r\ge0}\bigl(1-\Pr(I\le rP)\bigr)$. Algorithm C5.5.4.8.7 makes $\max(1,\lceil I/P\rceil)$ passes, which differs from $\lceil I/P\rceil$ only for the sorted input, so its mean number of passes is larger by $1/N!$. Since $\mathbb E[I]$ is close to $N$, the passes needed fall roughly like $N/P$: the order-$P$ pass buys a factor $P$ and no more.
+The mean of $\lceil I/P\rceil$ is $\sum_{r\ge0}\bigl(1-\Pr(I\le rP)\bigr)$. Algorithm C5.5.4.8.7 makes $\max(1,\lceil I/P\rceil)$ passes, which differs from $\lceil I/P\rceil$ only for the sorted input, so its mean number of passes is larger by $1/N!$. Since $\mathbb E[I]$ is close to $N$, the number of passes is roughly $N/P$: the order-$P$ pass buys a factor $P$ and no more.
 
 #### Table 2: four passes of the bubble sort, $P=2$
 
@@ -263,7 +263,7 @@ The ratio $X_N/(N\ln N)$ rises slowly toward $20/3\approx6.667$ because the term
 
 ### The exercises
 
-The ten exercises of Section 5.4.8 split into two groups, and this file serves the first. Exercise 1, on backward reading in the order-$P$ bubble sort, and Exercise 10, on a multireel file, apply the algorithms above directly and are the ones to do first. Exercise 2 asks for the closed form that Theorem C5.5.4.8.5 proves for the quicksort numbers, so it is a good test of the proof, and Exercise 3, a comparison sort on two tapes with $O(N\log N)$ tape motion, goes well beyond the zone simulation. Exercises 4 to 9 belong to the elevator problem of the next file.
+Exercise 1, on backward reading in the order-$P$ bubble sort, and Exercise 10, on a multireel file, apply the algorithms above directly and are the ones to do first. Exercise 2 asks for the closed form that Theorem C5.5.4.8.5 proves for the quicksort numbers, so it is a good test of the proof, and Exercise 3, a comparison sort on two tapes with $O(N\log N)$ tape motion, goes well beyond the zone simulation. Exercises 4 to 9 belong to the elevator problem of the next part.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -280,8 +280,8 @@ The ten exercises of Section 5.4.8 split into two groups, and this file serves t
 
 ### Lean
 
-None of the results of this file is stated in Lean. Mathlib has binomial coefficients, factorials and harmonic numbers, which the formulas here use, but the Lean project has no model of tapes, of the order-$P$ bubble pass, of the quicksort recurrences or of the Hennie and Stearns simulation. Everything above rests on the proofs and on the exact computations quoted with them.
+None of the results of this part is stated in Lean. Mathlib has binomial coefficients, factorials and harmonic numbers, which the formulas here use, but the Lean project has no model of tapes, of the order-$P$ bubble pass, of the quicksort recurrences or of the Hennie and Stearns simulation. Everything above rests on the proofs and on the exact computations quoted with them.
 
 ### Notes and history
 
-The order-$P$ bubble sort is the bubble sort of Section 5.2.2 with a selection tree, and it is worth considering when the file is nearly in order or when scratch tapes must be mounted by hand. The tape quicksort is due to Yoash (1965), and the zone simulation of tapes is due to Hennie and Stearns (1966), simplified for merging by Karp. The elevator problem, which treats the case of a single tape, is the subject of the next file.
+The order-$P$ bubble sort is the bubble sort of Section 5.2.2 with a selection tree, and it suits a file that is nearly in order or when scratch tapes must be mounted by hand. The tape quicksort is due to Yoash (1965), and the zone simulation of tapes is due to Hennie and Stearns (1966), simplified for merging by Karp. The elevator problem, which treats the case of a single tape, is the subject of the next part.

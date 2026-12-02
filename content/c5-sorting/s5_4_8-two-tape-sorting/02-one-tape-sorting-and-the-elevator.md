@@ -16,7 +16,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A sort with one tape cannot copy the file to a second tape. Records can move only along the tape itself, carried by the memory, which holds a few records at a time and takes them from block to block. How little tape motion this needs is known exactly, and the proof is a puzzle about an elevator: the records are people, the blocks of the tape are floors, the memory is the car, and the time is the number of floors the car travels. The section proves a lower bound by counting how often each gap between floors must be crossed, gives a schedule of Karp that meets the bound when every gap must be crossed, and states the bound for the case where some gap need not be. It ends with Demuth's argument that any one-tape sort takes time proportional to the square of the file size. The reader needs the previous file of this chapter only for the vocabulary of inversions.
+A sort with one tape cannot copy the file to a second tape. Records can move only along the tape itself, carried by the memory, which holds a few records at a time and takes them from block to block. How little tape motion this needs is known exactly, and the proof is a puzzle about an elevator: the records are people, the blocks of the tape are floors, the memory is the car, and the time is the number of floors the car travels. The section proves a lower bound by counting how often each gap between floors must be crossed, gives a schedule of Karp that meets the bound when every gap must be crossed, and states the bound for the case where some gap need not be. It ends with Demuth's argument that any one-tape sort takes time proportional to the square of the file size. From the previous part the reader needs only the vocabulary of inversions.
 
 ### The ideas
 
@@ -24,7 +24,7 @@ A building has $n$ floors with room for $b$ people on each, and $bn$ people, exa
 
 The bound comes from counting. Between floors $k$ and $k+1$ some people must go up and some must go down, and each trip carries at most $m$ of them, so the number of trips is at least the number of people divided by $m$, rounded up. A schedule that meets this bound for every gap at once cannot be improved.
 
-The car may carry a person away from that person's destination, when the trip is needed for others; the schedule must then bring the person back, but the counting shows that a good schedule never loses time by doing so.
+The car may carry a person away from that person's destination when the trip is needed for others, and the schedule must then bring the person back on a later trip. This is why a person can cross a gap more often than the counts below require.
 
 ### Definitions, results and proofs
 
@@ -64,7 +64,7 @@ The bound is not just a bound. When every gap must be crossed, a schedule reache
 
 Node: 5.4.8-thm-karp · Lean: not yet stated
 
-The proof has three parts. Two counting identities show that $u$ and $d$ stay tied together while the car moves with its imaginary passengers. Next, a close look at an up run and a down run shows that the car carries away as many people as it can across each gap, and finally the moves are counted and the delivery checked.
+Two counting identities keep $u$ and $d$ tied together while the car moves with its imaginary passengers. A close look at an up run and a down run then shows that the car takes across each gap as many people as it can, and what remains is to count the moves and check the delivery.
 
 *Proof.* The identities come first. With the imaginary people there are $bk+m$ people with destination at most $k$, for each $0\le k\le n$ (the $m$ imaginary people have destination 0). Put the passengers on the floor of the car, which is $k$. For $l\ge k$ the floors $\le l$ hold $bl+m$ people, of whom $u_l$ have destination $>l$, so $bl+m-u_l$ have destination $\le l$, and the other $u_l$ of the $bl+m$ people with destination $\le l$ are on floors $>l$. Their number is $d_{l+1}$. So $u_l=d_{l+1}$. For $l<k$ the floors $\le l$ hold $bl$ people, of whom $bl-u_l$ have destination $\le l$, so $m+u_l$ people with destination $\le l$ are on floors $>l$, and $d_{l+1}=u_l+m$.
 
@@ -170,7 +170,7 @@ To test the schedule on many states, run a short program: `random.seed(7)`, then
 
 ### The exercises
 
-Exercises 4 to 9 of Section 5.4.8 are about the elevator; the table is in the previous file of this chapter. Exercise 5 asks for the order of the people after the up step, which is exactly what the proof of (P1) controls, so it is the best test of that proof. Exercise 4 gives a schedule for the disconnected case of Theorem C5.5.4.8.14, and Exercise 6 lets the floors hold different numbers of people. Exercises 7 and 8 lead further, to a bus on a tree of roads and to permutations with all $u_k\le1$, and Exercise 9 connects the numbers $u_k$ to the cocktail-shaker sort.
+Exercises 4 to 9 of Section 5.4.8 are about the elevator; their table is in the previous part. Exercise 5 asks for the order of the people after the up step, which is exactly what the proof of (P1) controls, so it is the best test of that proof. Exercise 4 gives a schedule for the disconnected case of Theorem C5.5.4.8.14, and Exercise 6 lets the floors hold different numbers of people. Exercises 7 and 8 lead further, to a bus on a tree of roads and to permutations with all $u_k\le1$, and Exercise 9 connects the numbers $u_k$ to the cocktail-shaker sort.
 
 ### Lean
 

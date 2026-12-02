@@ -16,19 +16,19 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Machine sorting is older than the computer. The census of the United States in 1890 was tabulated on punched cards and sorted by machines that dealt cards into compartments, and when stored-program computers appeared, one of the first things programmers wrote for them was a sorting routine. The internal methods were compared and analysed in reports from 1952 to 1956. The sections below give the line of events as a table of dates, and then the stories behind the dates. The history of each method is also told in the section of Chapter 5 where the method is studied.
+Machine sorting is older than the computer. The census of the United States in 1890 was tabulated on punched cards, sorted into the compartments of a sorting box, and some evidence suggests that the first program written for a stored-program computer was a sorting routine. The internal methods were compared and analysed in reports from 1952 to 1956. The history of each method is also told in the section of Chapter 5 where the method is studied.
 
 ### The ideas
 
-The sorting box, the card sorter and the collator did by hand and by electric contact what a computer program later does with distribution and merging, so the computer methods are copies of the card methods.
+The sorting box, the card sorter and the collator did by hand and by electric contact what a computer program later does with distribution and merging, and the first computer methods copied them.
 
-On cards, a radix sort may start with the highest column or the lowest. Only the lowest-first order works with one pass for each column, and it was probably found by the operators of the machines rather than by the inventors.
+On cards, a radix sort may start with the highest column or the lowest. Only the lowest-first order works with one pass for each column, and it was probably found by the operators of the machines.
 
 Theory came late. The first programs and the first comparisons of methods date from the late 1940s and the early 1950s, and the theory of the cost of sorting grew in the middle 1950s and again at the end of the 1960s.
 
 ### Definitions, results and proofs
 
-History has no theorem to prove. The dates below are facts, each given with its year, and they can be checked against the sources in the notes.
+History has no theorem to prove. The dates below are facts, each given with its year.
 
 ### Algorithms and programs
 
@@ -57,7 +57,7 @@ This part has no algorithm of its own; the methods named here are in the section
 
 ### The exercises
 
-The exercises of Section 5.5 are in the table of the previous file of this chapter, and this file has none of its own.
+The exercises of Section 5.5 are in the table of the previous part of this chapter, and this part has none of its own.
 
 ### Lean
 

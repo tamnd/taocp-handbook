@@ -16,7 +16,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-When records are long and keys are short, there is no need to drag the records through every pass of a sort. Sort a small file that holds only the keys, and let the result say where each long record belongs; then move each record once. The method is cheap in comparisons, but the second stage, the move itself, is a rearrangement of blocks on a disk, and the question is how few block reads it can need when the whole order is known in advance. Floyd's lower bound answers it, by a counting function on the elevator model of Section 5.4.8: the bound is large unless memory is large, so rearranging records on a disk is not free. This part gives the keysort and runs it on eight keys, defines the model and the counting function, proves the two properties of that function that the argument needs, and then proves the bound.
+When records are long and keys are short, there is no need to drag the records through every pass of a sort. Sort a small file that holds only the keys, and let the result say where each long record belongs; then move each record once. The method is cheap in comparisons, but the move itself is a rearrangement of blocks on a disk. Floyd's lower bound, proved by a counting function on the elevator model of Section 5.4.8, says that the move needs many block reads unless memory is large, even when the whole order is known in advance.
 
 ### The ideas
 
@@ -36,7 +36,7 @@ A floor is a block of the disk, a person is a record, the destination is the blo
 
 Take $n=3$, $b=2$, $m=2$, with floors holding the destinations $\{2,3\}$, $\{3,1\}$, $\{1,2\}$. Every $s_{pj}$ is $0$ or $1$, so $t=0$. In the final state each floor holds two people with its own number, so $t=3F(2)=6$. After a first stop at floor 1 the elevator holds the destinations $2,3$, the floors hold $\emptyset$, $\{3,1\}$, $\{1,2\}$, and $t=0$. After a second stop, at floor 2, that leaves $\{1,2\}$ on the floor and takes both people bound for $3$ into the elevator, the elevator holds $3,3$ and $t=F(2)=2$. Each of these stops raised the rating by at most the number of people in the two places, which is the fact that the bound rests on.
 
-The rating involves the function $F$, and its two inequalities decide whether the argument works.
+The argument rests on two inequalities for the function $F$.
 
 **Lemma C5.5.4.9.18 (the function $F$; (a) and (c) are Eqs. 5.4.9-(25) and (27), (b) is added by the handbook).** (a) For $n\ge1$ and $q=\lceil\lg n\rceil$, $F(n)=nq-2^q+n$. (b) $F(a)+F(c)\le F(a+c)$ for all $a,c\ge0$. (c) $F(a+c)\le F(a)+F(c)+a+c$ for all $a,c\ge0$.
 
@@ -50,7 +50,7 @@ Part (a) finds the best tree: it has leaves on two adjacent levels only. Part (b
 
 (c) If $a=0$ or $c=0$ the claim is $F(n)\le F(n)+n$. Otherwise join a best tree for $a$ leaves and a best tree for $c$ leaves under a new root. Every leaf is one level deeper, so the tree has $a+c$ leaves and external path length $F(a)+F(c)+a+c$ (a single leaf is a tree with $F(1)=0$). The least external path length for $a+c$ leaves is at most this. $\square$
 
-For $n=5$ the value is $q=3$ and $F(5)=15-8+5=12$, which a tree with $3$ leaves on level $2$ and $2$ on level $3$ attains: $6+6=12$. With $a=3$ and $c=2$ both inequalities are tight at once in part (c), since $F(5)=12=F(3)+F(2)+5=5+2+5$, while part (b) is strict: $F(3)+F(2)=7\le12$. So the gap between the two inequalities can be as large as $a+c$, and this is the room that the bound on the stops will have to allow for.
+For $n=5$ the value is $q=3$ and $F(5)=15-8+5=12$, which a tree with $3$ leaves on level $2$ and $2$ on level $3$ attains: $6+6=12$. With $a=3$ and $c=2$ part (c) holds with equality, $F(5)=12=F(3)+F(2)+5=5+2+5$, while part (b) is strict, $F(3)+F(2)=7<12$. So merging two groups can raise the rating by the full $a+c$, and the bound on the stops has to allow for it.
 
 With these two properties the change of the rating at one stop can be bounded, which gives the lower bound.
 
@@ -58,13 +58,13 @@ With these two properties the change of the rating at one stop can be bounded, w
 
 Node: 5.4.9-thm-floyd · Lean: not yet stated
 
-The idea is that the rating is a potential: it starts at $t$, it ends at $nF(b)$, and a stop raises it by at most $b+m$. The inequalities (b) and (c) of the lemma are exactly what bound the rise at one stop.
+The idea is that the rating is a potential: it starts at $t$, it ends at $nF(b)$, and by the two inequalities of the lemma a stop raises it by at most $b+m$.
 
 *Proof.* At a stop only two places change, the floor $x$ and the elevator $y$. Let $a_j$ and $e_j$ be the numbers of people with destination $j$ in these two places before the stop, and $a'_j$ and $e'_j$ after. People are only exchanged between the two places, so $a'_j+e'_j=a_j+e_j=z_j$. The change of the rating is $\sum_j\bigl(F(a'_j)+F(e'_j)-F(a_j)-F(e_j)\bigr)$. By Lemma C5.5.4.9.18(b), $F(a'_j)+F(e'_j)\le F(z_j)$. By part (c), $F(z_j)\le F(a_j)+F(e_j)+z_j$. So the change is at most $\sum_jz_j$, which is the number of people in the two places, at most $b+m$. At the end each floor $j$ holds $b$ people with destination $j$ and the elevator is empty, so the rating is $nF(b)$. The rating rises from $t$ to $nF(b)$ in steps of at most $b+m$, so the number of stops is at least $(nF(b)-t)/(b+m)$, and it is an integer. $\square$
 
-For the building of the example above, $nF(b)=6$, $t=0$ and $b+m=4$, so the bound is $\lceil6/4\rceil=2$ stops. A breadth-first search over all configurations shows that the least number of stops for this start is $5$ (Tables 2 and 3). The bound is a lower bound only, and it can be far from the truth for a small building. For larger ones the picture is cleaner: take $n=5$, $b=4$, $m=2$, with each floor holding four people with four different destinations, so all $s_{pj}\le1$ and $t=0$. Then $F(4)=8$ and the bound is $\lceil40/6\rceil=7$ stops, a count that no schedule can beat.
+For the building of the example above, $nF(b)=6$, $t=0$ and $b+m=4$, so the bound is $\lceil6/4\rceil=2$ stops. A breadth-first search over all configurations shows that the least number of stops for this start is $5$ (Tables 2 and 3). So the bound can be far from the truth for a small building. It grows with the building: take $n=5$, $b=4$, $m=2$, with each floor holding four people with four different destinations, so all $s_{pj}\le1$ and $t=0$. Then $F(4)=8$, and every schedule needs at least $\lceil40/6\rceil=7$ stops.
 
-The theorem has a consequence for disks. Let a disk hold $n$ blocks of $b$ records, with floor $i$ the block $i$, a person a record, and the destination the block where the record must end. The elevator is a memory with room for $m$ records, and a read followed by a write of the same block is one stop. If no block holds two records for the same block, then $t=0$ and the theorem gives at least $nF(b)/(b+m)$ stops, which is about $nb\lg b/(b+m)$ for large $b$. For $m$ large against $b$, $b+m$ is about $m$, and the count is about $N\lg b/m$ block operations with $N=nb$ records. It exceeds $n$, the number of stops in one pass over the blocks, exactly when $F(b)>b+m$, that is, when $m<F(b)-b$. So a rearrangement needs more than one pass unless the memory holds about $b\lg b$ records.
+The theorem has a consequence for disks. Let a disk hold $n$ blocks of $b$ records, with a memory of $m$ records as the elevator, and count a read followed by a write of the same block as one stop. If no block holds two records for the same block, then $t=0$ and the theorem gives at least $nF(b)/(b+m)$ stops, which is about $nb\lg b/(b+m)$ for large $b$. For $m$ large against $b$, $b+m$ is about $m$, and the count is about $N\lg b/m$ block operations with $N=nb$ records. It exceeds $n$, the number of stops in one pass over the blocks, exactly when $F(b)>b+m$, that is, when $m<F(b)-b$. So a rearrangement needs more than one pass unless the memory holds about $b\lg b$ records.
 
 ### Algorithms and programs
 
@@ -107,7 +107,7 @@ The values $F(n)=nq-2^q+n$ with $q=\lceil\lg n\rceil$, computed by python3 for $
 
 #### Table 2: the bound against the true least number of stops
 
-A python3 program searched all configurations of the model of Definition C5.5.4.9.17 for $n$ floors, $b$ people per floor and an elevator of $m$ seats, by a breadth-first search from the final configuration. The moves are reversible, so the search gives the least number of stops from every start configuration. A start configuration is a choice of the multiset of destinations on each floor, with the elevator empty. The bound is $\max(0,\lceil(nF(b)-t)/(b+m)\rceil)$. The column "configurations" counts the start configurations. The last two columns give the largest bound and the largest least number of stops over all start configurations. In every case the bound was never larger than the true minimum, and it was equal only for the finished configuration. The true values exceed the bound by a wide margin, so the bound is a floor and not an estimate.
+A python3 program searched all configurations of the model of Definition C5.5.4.9.17 for $n$ floors, $b$ people per floor and an elevator of $m$ seats, by a breadth-first search from the final configuration. The moves are reversible, so the search gives the least number of stops from every start configuration. A start configuration is a choice of the multiset of destinations on each floor, with the elevator empty. The bound is $\max(0,\lceil(nF(b)-t)/(b+m)\rceil)$. The column "configurations" counts the start configurations. The last two columns give the largest bound and the largest least number of stops over all start configurations. In every case the bound was at most the true minimum, and equal to it only for the finished configuration.
 
 | $n$ | $b$ | $m$ | configurations | largest bound | largest least stops |
 |---|---|---|---|---|---|
@@ -134,7 +134,7 @@ The start is the floors $\{2,3\}$, $\{3,1\}$, $\{1,2\}$. A line gives the conten
 
 ### The exercises
 
-The table lists the 31 exercises of Section 5.4.9 in order. The first fourteen belong to the earlier files of this chapter. Exercise 1 tests Theorem C5.5.4.9.2, Exercises 6 and 7 apply the dynamic program of the second file, and Exercises 11 to 13 test the proof of Theorem C5.5.4.9.9. For this file, Exercise 16 asks for a schedule of at most 12 stops for a given building and is a good way to get a feel for the elevator model. Exercise 15 sharpens Theorem C5.5.4.9.19 for an elevator that starts empty, and Exercise 17 replaces the potential by a count of the configurations reachable after $s$ stops, which gives a stronger bound; Exercise 18 compares that bound with the average number of stops. Exercises 19 and 20 are about keysorting in practice, with replacement selection and with virtual memory. The exercises from 21 on belong to the third file.
+The table lists the 31 exercises of Section 5.4.9 in order. Exercises 15 to 20 belong to this part, and the others to the earlier parts of this chapter. Exercise 16 builds a schedule by hand, Exercises 15, 17 and 18 sharpen Theorem C5.5.4.9.19, and Exercises 19 and 20 are about keysorting in practice.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|

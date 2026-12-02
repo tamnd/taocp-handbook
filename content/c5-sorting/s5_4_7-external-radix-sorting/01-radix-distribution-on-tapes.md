@@ -143,7 +143,7 @@ The invariant of the recursion is that a call with a node and a file leaves, for
 
 #### Table 1: the mean number of reads per record
 
-The table gives $E_{\min}(P,S)/S$ from the formula of Theorem C5.5.4.7.3. A dynamic program that tries all splits of $S$ into $2,\ldots,P$ parts gives the same values for all $S\le300$ and $P=2,3,4,5$; the row $S=1000$ is from the formula only. The column $\lceil\log_PS\rceil$ is the number of passes of the digit-by-digit schedule, so the gap between the two kinds of column is what the ragged tree saves. It is zero when $S$ is a power of $P$ ($S=64$ with $P=4$, $S=27$ with $P=3$), and for $S=10$ and $P=3$ the digit schedule makes 3 passes where the best tree reads 2.2 times per record.
+The table gives $E_{\min}(P,S)/S$ from the formula of Theorem C5.5.4.7.3. A dynamic program that tries all splits of $S$ into $2,\ldots,P$ parts gives the same values for all $S\le300$ and $P=2,3,4,5$; the row $S=1000$ is from the formula only. The column $\lceil\log_PS\rceil$ is the number of passes of the digit-by-digit schedule, so the gap between the two kinds of column is what the ragged tree saves. It is zero when $S$ is a power of $P$ ($S=64$ with $P=4$, $S=27$ with $P=3$), and more generally when $S>P^q-P+1$, as for $S=8$ with $P=3$; for $S=10$ and $P=3$ the digit schedule makes 3 passes where the best tree reads 2.2 times per record.
 
 | $S$ | $P=2$ | $P=3$ | $P=4$ | $\lceil\log_2S\rceil$ | $\lceil\log_3S\rceil$ | $\lceil\log_4S\rceil$ |
 |---|---|---|---|---|---|---|
@@ -169,7 +169,7 @@ For $S=10$ and $P=3$ with 30 records, 3 per class, the digit-by-digit schedule a
 
 ### The exercises
 
-Exercises 1 to 3 and 7 carry the theory to mixed radices, polyphase patterns and files of several reels, and exercise 4 asks whether a distribution pattern of Ashenhurst is optimal, which is the question of Theorem C5.5.4.7.3 for one pattern. Exercises 5 and 6 are the best place to start: they ask for the tree and the final order of Mauchly's read-backward radix sort on small inputs, and doing them by hand fixes the model of this section. X3 has no solution of this section yet.
+Exercises 1 to 3 and 7 carry the theory to mixed radices, polyphase patterns and files of several reels, and exercise 4 asks whether a distribution pattern of Ashenhurst is optimal, which is the question of Theorem C5.5.4.7.3 for one pattern. Exercises 5 and 6 are the best place to start: they ask for the tree and the final order of Mauchly's read-backward radix sort on small inputs, and doing them by hand fixes the model of this section.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|

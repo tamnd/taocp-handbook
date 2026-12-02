@@ -18,7 +18,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 Insertion, exchange and selection all assume that any record can be reached at any moment, and a file that does not fit in the fast memory takes that assumption away. Merging asks for much less: it reads each input in order, once, and writes its output in order. So external sorting is built on merging, in two phases. First the file is read in pieces that fit in memory, each piece is sorted, and the pieces are written back as sorted blocks called runs. Then the runs are merged, several at a time, until one is left.
 
-Three questions decide how good such a sort is. How many runs does the first phase leave? How many times must the whole file be read before one run remains? And what does a read cost on the device at hand? The answers below are exact for the simplest pattern, the balanced merge on $2P$ tapes: it needs $\lceil\log_PS\rceil$ passes for $S$ initial runs, and no pattern with fan-in at most $P$ gives every record fewer merges. On a disk the answer to the last question changes the first two, because a larger fan-in shrinks the buffers, and a table shows that the best fan-in is then far from the largest. Only ceilings and logarithms (Section 1.2.4) and the straight merge of Section 5.2.4 are needed.
+Three questions decide how good such a sort is. How many runs does the first phase leave? How many times must the whole file be read before one run remains? And what does a read cost on the device at hand? For the balanced merge on $2P$ tapes the answer to the second is exact, $\lceil\log_PS\rceil$ passes for $S$ initial runs, and no pattern with fan-in at most $P$ gives every record fewer merges. On a disk the third answer feeds back into the second, because a larger fan-in shrinks the buffers, and the best fan-in is then far from the largest. Only ceilings and logarithms (Section 1.2.4) and the straight merge of Section 5.2.4 are needed.
 
 ### The ideas
 
@@ -32,25 +32,25 @@ The simplest pattern is the balanced merge. Take $2P$ tapes, spread the runs ove
 
 ### Definitions, results and proofs
 
-Every count below is a count of runs or of records, so the first task is to say what a run is and how a pattern of merges is measured.
+Every count below is a count of runs or of records, so the first task is to say what a run is.
 
 **Definition C5.5.4.1 (run, initial run, TAOCP Section 5.4).** Let $R_1R_2\ldots R_N$ be a file of records with keys $K_i$. A run is a block of consecutive records $R_i\ldots R_j$ with $K_i\le K_{i+1}\le\ldots\le K_j$. The first phase of an external sort produces initial runs: a list of runs, in order, that together hold every record once. The number of initial runs is $S$.
 
 Node: 5.4-def-pass · Lean: not yet stated
 
-A run is any sorted block, not only a maximal one. The first phase may cut a long ascending stretch into several runs, for instance because the memory is full, and that is allowed. A merge takes several runs and writes one run that holds all their records.
+A run is any sorted block, not only a maximal one. The first phase may cut a long ascending stretch into several runs, for instance because the memory is full. A merge takes several runs and writes one run that holds all their records.
 
 The keys $8,\ 12,\ 15,\ 3,\ 9,\ 4,\ 4,\ 10,\ 11$ fall into the three runs $(8,12,15)$, $(3,9)$ and $(4,4,10,11)$, so $S=3$ with lengths $3,2,4$. Equal keys may stand inside a run, but the block $(12,15,3)$ is not a run, since $15>3$.
 
 The count $S$ is not fixed by the file. The file $5,\ 2,\ 7,\ 7,\ 1$ has the maximal runs $(5)$, $(2,7,7)$, $(1)$, so $S=3$; if the first phase cuts the middle run in two, the initial runs are $(5)$, $(2,7)$, $(7)$, $(1)$ and $S=4$. Both lists are valid.
 
-With runs defined, a pattern of merges needs a measure, so that two patterns can be compared by a number.
+Next, a pattern of merges needs a measure, so that two patterns can be compared by a number.
 
 **Definition C5.5.4.2 (pass and cost measures, TAOCP Section 5.4).** A merge pattern is a sequence of merges that starts from the initial runs and ends with one run. Its work $W$ is the sum, over all merges, of the number of records in the run that the merge writes. A pass is the amount of work $N$. The number of passes of the pattern is $W/N$. A merge of order $P$ is a merge of $P$ runs into one. A phase is a stretch of merging that reads from a fixed set of input tapes and writes to a fixed output tape.
 
 Node: 5.4-def-cost · Lean: not yet stated
 
-The number of passes is a mean: a record that is merged $m$ times adds $m$ to the work, so a pattern with $W/N=2.4$ passes merges the average record 2.4 times. Phases are a different count. There are fewer phases than merges, because one phase holds many merges.
+The number of passes is a mean: a record that is merged $m$ times adds $m$ to the work, so a pattern with $W/N=2.4$ passes merges the average record 2.4 times. There are fewer phases than merges, because one phase holds many merges.
 
 Take four runs of 10 records each and merge them by two-way merges in two levels. The first level has two merges that write 20 records each, so $40$ in all, and the second merge writes $40$. The work is $W=80$ with $N=40$, so the pattern makes exactly $2$ passes.
 
@@ -74,11 +74,11 @@ The tape model charges passes, so the first thing to know is how many runs remai
 
 Node: 5.4-lem-merge-count · Lean: not yet stated
 
-The pass ends when the longest input tape is empty, and each merge consumes one run from that tape, so the number of merges equals the length of that tape. The second claim then needs only the rule for repeated rounding up. The proof states and proves this rule, because it is the one fact about ceilings that every later count uses.
+The pass ends when the longest input tape is empty, and each merge consumes one run from that tape, so the number of merges equals the length of that tape. The second claim needs only the rule for repeated rounding up, the one fact about ceilings that every later count uses, so the proof derives it.
 
 *Proof.* The longest tape has $\lceil r/P\rceil$ runs, and each merge removes exactly one run from it. So there are $\lceil r/P\rceil$ merges, and each writes one run. For the second claim, take integers $r\ge1$, $a\ge1$, $b\ge1$, and an integer $m$. Then $\lceil r/a\rceil\le bm$ if and only if $r/a\le bm$, because $bm$ is an integer, and this holds if and only if $r\le abm$. So $\lceil\lceil r/a\rceil/b\rceil\le m$ if and only if $r\le abm$, which says $\lceil\lceil r/a\rceil/b\rceil=\lceil r/(ab)\rceil$. Induction on $k$ gives $\lceil r/P^k\rceil$ after $k$ passes. $\square$
 
-With $r=20$ and $P=3$, three passes leave $\lceil20/3\rceil=7$, then $\lceil7/3\rceil=3$, then $1$ run, and the direct formula agrees: $\lceil20/27\rceil=1$ after three passes. The rule is more useful than it looks, since it lets the reader skip the intermediate counts. For $r=100$ and $P=4$ the runs go $100,\ 25,\ 7,\ 2,\ 1$, which is four passes, and the direct values $\lceil100/16\rceil=7$ and $\lceil100/64\rceil=2$ are the third and fourth entries of that list.
+With $r=20$ and $P=3$, three passes leave $\lceil20/3\rceil=7$, then $\lceil7/3\rceil=3$, then $1$ run, as the direct formula $\lceil20/27\rceil=1$ predicts. For $r=100$ and $P=4$ the runs go $100,\ 25,\ 7,\ 2,\ 1$, four passes, and the direct values $\lceil100/16\rceil=7$ and $\lceil100/64\rceil=2$ give the third and fourth entries without the steps before them.
 
 The lemma gives the pass count of the balanced merge at once.
 
@@ -86,7 +86,7 @@ The lemma gives the pass count of the balanced merge at once.
 
 Node: 5.4-thm-balanced · Lean: not yet stated
 
-This is the count for the straight merge of Section 5.2.4 with fan-in $P$ in place of 2. Two things must be shown: that $k$ passes are enough, and that fewer are not. Both come from asking for the least $j$ at which Lemma C5.5.4.4 leaves one run.
+This is the count for the straight merge of Section 5.2.4 with fan-in $P$ in place of 2. That $k$ passes are enough and that fewer are not both come from the least $j$ at which Lemma C5.5.4.4 leaves one run.
 
 *Proof.* By Lemma C5.5.4.4, $\lceil S/P^j\rceil$ runs are left after $j$ passes, and the sort is done when one run is left. Since $S/P^j>0$, the value $\lceil S/P^j\rceil$ is $1$ if and only if $S/P^j\le1$, that is, $S\le P^j$. The least such $j$ is $\lceil\log_PS\rceil$. Each pass reads every record, including the records of a run that is copied alone, so the work is $kN$ with the copies counted. $\square$
 
@@ -118,7 +118,7 @@ So far only passes have been counted. On a disk the cost of a pass depends on $P
 | 16 | 61680 | 2 | 2075 | 41.5 | 64.0 | 211.0 |
 | 62 | 16644 | 1 | 7690 | 153.8 | 64.0 | 217.8 |
 
-Table 1 gives the time of the merge phase on a disk, by the fan-in $P$. The transfer time is the same in every row, $64.0$ s per pass, so the choice of $P$ trades the number of passes against the seek time. The least total is at $P=8$. From $P=8$ up to $P=61$ no pass is saved, because $8^2=64\ge62$, while the block shrinks and the seeks multiply. At $P=62$ the merge takes one pass, but its seeks cost $153.8$ s, more than the pass saved. The balance depends on the seek time: with $s=2$ ms the seek term $2Ds/B$ falls by a factor 10, and the single pass at $P=62$ wins, with $79.4$ s against $132.4$ s at $P=8$. The table can be reproduced with a short program from the formulas above.
+Table 1 gives the time of the merge phase on a disk, by the fan-in $P$, with $\lceil\log_P62\rceil$ passes and the accesses $2D/B$ rounded to an integer. The transfer time is the same in every row, $64.0$ s per pass, so the choice of $P$ trades the number of passes against the seek time. The least total is at $P=8$. From $P=8$ up to $P=61$ no pass is saved, because $8^2=64\ge62$, while the block shrinks and the seeks multiply. At $P=62$ the merge takes one pass, but its seeks cost $153.8$ s, more than the pass saved. The balance depends on the seek time: with $s=2$ ms the seek term $2Ds/B$ falls by a factor 10, and the single pass at $P=62$ wins, with $79.4$ s against $132.4$ s at $P=8$.
 
 For the row $P=8$ the check is short. Here $B=\lfloor1048576/9\rfloor=116508$ and $2D/B=1098.6$, so about 1099 accesses. The seek time is $1098.6\cdot0.020=21.97\approx22.0$ s and the transfer time is $2\cdot64\cdot10^6\cdot5\cdot10^{-7}=64.0$ s, so a pass takes $86.0$ s and two passes take $171.9$ s.
 
@@ -163,7 +163,7 @@ Round 1 merges $(4,2,5)$ into 11, $(3,6,2)$ into 11, $(4,3,5)$ into 12 and $(2,4
 
 The invariant is this: at the start of each round, the queues of $A$ hold $r$ sorted runs that together hold every record once, and each queue has $\lceil r/P\rceil$ or $\lfloor r/P\rfloor$ runs, the larger counts first. Dealing gives this for $r=S$. A round replaces each group by its merge, which holds the same records and is sorted, and by Lemma C5.5.4.4 the count becomes $\lceil r/P\rceil$. The output queues are also dealt in turn, so they again have counts that differ by at most one, the larger ones first. The loop ends when $r=1$, because $r$ drops at every round while $r>1$.
 
-The cost is Theorem C5.5.4.5 in action. The number of rounds is $\lceil\log_PS\rceil$ and each round reads all $N$ records, so the work is $N\lceil\log_PS\rceil$. A round that starts with $r$ runs makes $\lceil r/P\rceil$ merges, and a $P$-way merge of $n$ records costs about $n\lceil\lg P\rceil$ comparisons with a tree of losers (Section 5.4.1).
+By Theorem C5.5.4.5 the number of rounds is $\lceil\log_PS\rceil$ and each round reads all $N$ records, so the work is $N\lceil\log_PS\rceil$. A round that starts with $r$ runs makes $\lceil r/P\rceil$ merges, and a $P$-way merge of $n$ records costs about $n\lceil\lg P\rceil$ comparisons with a tree of losers (Section 5.4.1).
 
 ### The exercises
 
@@ -178,7 +178,7 @@ Exercise 5.4-1 asks why the internal sort of the first phase is worth keeping, a
 
 ### Lean
 
-None of the items of this section is stated in Lean yet; the Lean files begin with the merging and replacement selection of Section 5.4.1. The only fact that the proofs use beyond arithmetic is the rule $\lceil\lceil r/a\rceil/b\rceil=\lceil r/(ab)\rceil$ for natural numbers, and the proof of Lemma C5.5.4.4 derives it from the meaning of the ceiling. A Lean statement of Theorem C5.5.4.5 would take the pass count as the least $j$ with $S\le P^j$, which is what the proof shows.
+None of the items of this section is stated in Lean yet; the Lean files begin with the merging and replacement selection of Section 5.4.1. The only fact that the proofs use beyond arithmetic is the rule $\lceil\lceil r/a\rceil/b\rceil=\lceil r/(ab)\rceil$ for natural numbers, and the proof of Lemma C5.5.4.4 derives it from the meaning of the ceiling. A Lean statement of Theorem C5.5.4.5 would take the pass count as the least $j$ with $S\le P^j$.
 
 ### Notes and history
 

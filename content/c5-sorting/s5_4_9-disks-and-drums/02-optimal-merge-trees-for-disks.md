@@ -16,7 +16,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-On a tape only some merge trees can be carried out, because the data must be read in the order in which it lies. On a disk every tree is a legal merge pattern as long as the order of each merge fits in memory. Theorem C5.5.4.9.3 prices one merge at $(\alpha P+\beta)L$, so the time of a whole pattern depends on two numbers of the tree: the external path length, which counts transmission, and a new number, the degree path length, which counts seeks. Which tree is best for given $\alpha$ and $\beta$? The time of a pattern on equal runs is a linear form in the two path lengths, a dynamic program finds the best tree, and two structure results narrow the search: for $\beta=0$ the best tree is ternary, and for all $\alpha$ and $\beta$ no optimal tree has a node of large degree.
+On a tape only some merge trees can be carried out, because the data must be read in the order in which it lies. On a disk every tree is a legal merge pattern as long as the order of each merge fits in memory. Theorem C5.5.4.9.3 prices one merge at $(\alpha P+\beta)L$, so the time of a whole pattern depends on two numbers of the tree: the external path length, which counts transmission, and a new number, the degree path length, which counts seeks. For given $\alpha$ and $\beta$ a dynamic program finds the best tree, and two structure results narrow the search: for $\beta=0$ the best tree is ternary, and for all $\alpha$ and $\beta$ no optimal tree has a node of large degree.
 
 ### The ideas
 
@@ -28,17 +28,15 @@ The split is easy when the cost is convex. For a convex function of the size, th
 
 ### Definitions, results and proofs
 
-The two path lengths come first, since every later statement is about them.
-
 **Definition C5.5.4.9.5 (degree path length).** Let $T$ be a rooted tree with $n\ge1$ leaves, and let each internal node have at least $2$ children. The degree of an internal node is its number of children. The degree path length $D(T)$ is the sum, over the leaves, of the degrees of the internal nodes on the path from the root to the leaf. The external path length $E(T)$ is the sum of the depths of the leaves. For fixed $\alpha,\beta\ge0$ the tree $T$ is optimal if $\alpha D(T)+\beta E(T)$ is least among all trees with $n$ leaves. A tree of one leaf has $D=E=0$.
 
 Node: 5.4.9-def-degree-path · Lean: not yet stated
 
 A leaf at depth $d$ below nodes of degrees $m_1,\ldots,m_d$ adds $m_1+\cdots+m_d$ to $D$ and $d$ to $E$. Let $T$ have a root of degree $3$ whose children are two leaves and a node of degree $2$ with two leaves. The leaves at depth $1$ add $3$ each to $D$ and the leaves at depth $2$ add $3+2=5$ each, so $D=3+3+5+5=16$ and $E=1+1+2+2=6$.
 
-Two other trees with four leaves show that $D$ alone does not choose between shapes. The complete binary tree has $D=4\cdot(2+2)=16$ and $E=8$, and the single node of degree $4$ has $D=4\cdot4=16$ and $E=4$. All three trees have $D=16$, but $E$ differs, and for $\alpha=1$, $\beta=2$ the values of $\alpha D+\beta E$ are $28$ for the first tree, $32$ for the binary tree and $24$ for the star. Both numbers are needed, because both enter the time.
+Two other trees with four leaves show that $D$ alone does not choose between shapes. The complete binary tree has $D=4\cdot(2+2)=16$ and $E=8$, and the single node of degree $4$ has $D=4\cdot4=16$ and $E=4$. All three trees have $D=16$, but $E$ differs, and for $\alpha=1$, $\beta=2$ the values of $\alpha D+\beta E$ are $28$ for the first tree, $32$ for the binary tree and $24$ for the star.
 
-That this is the right pair of numbers is the content of the next theorem.
+The time of a merge pattern depends on these two numbers alone.
 
 **Theorem C5.5.4.9.6 (the time of a merge pattern; Theorem H of the book).** Let the time of a $P$-way merge of $L$ characters be $(\alpha P+\beta)L$, and let $S$ equal runs of length $L_0$ be merged by the pattern of a tree $T$ with $S$ leaves. The total merge time is $(\alpha D(T)+\beta E(T))L_0$. So the best pattern is an optimal tree.
 
@@ -50,7 +48,7 @@ The proof adds the time node by node and then swaps the order of summation, from
 
 Check it on the first tree above with $\alpha=1$, $\beta=2$ and $L_0=1$. The node of degree $2$ merges $2$ units in $(2+2)\cdot2=8$, and the root merges $4$ units in $(3+2)\cdot4=20$, so the total is $28=D+2E=16+12$. The star merges $4$ units at once in $(4+2)\cdot4=24=16+2\cdot4$, so for these constants it beats the other two trees.
 
-The next question is how to find an optimal tree. The cost splits over the children of the root, which suggests a table indexed by the number of leaves.
+To find an optimal tree, split the cost over the children of the root, which suggests a table indexed by the number of leaves.
 
 **Theorem C5.5.4.9.7 (the dynamic program for optimal trees; Theorem K of the book).** For $\alpha,\beta$ fixed define numbers $A_m(n)$ for $1\le m\le n$ by $A_1(1)=0$, $A_m(n)=\min_{1\le k\le n-m+1}\bigl(A_1(k)+A_{m-1}(n-k)\bigr)$ for $2\le m\le n$, and $A_1(n)=\min_{2\le m\le n}\bigl(\alpha mn+\beta n+A_m(n)\bigr)$ for $n\ge2$. Then $A_1(n)$ is the minimum of $\alpha D(T)+\beta E(T)$ for all trees with $n$ leaves, and $A_m(n)$ is the least value of $\sum_{i=1}^{m}A_1(n_i)$ over positive integers with $n_1+\cdots+n_m=n$.
 
@@ -64,19 +62,19 @@ Take $\alpha=1$, $\beta=2$. The values $A_1(1),A_1(2),A_1(3),A_1(4)$ are $0,8,15
 
 The case $n=8$ shows that the minimum need not be unique. First $A_2(8)=\min(A_1(1)+A_1(7),A_1(2)+A_1(6),A_1(3)+A_1(5),2A_1(4))=\min(63,56,50,48)=48$, then $A_3(8)=38$ and $A_4(8)=30$. The values $m=3$ and $m=4$ give $24+16+38=78$ and $32+16+30=78$, a tie, so $A_1(8)=78$, and two different root degrees give optimal trees.
 
-The dynamic program takes cubic time, and for $\beta=0$ it can be bypassed. The key is a fact about convex functions, which says when equal parts are best.
+The dynamic program takes cubic time, and for $\beta=0$ a fact about convex functions, which says when equal parts are best, bypasses it.
 
 **Lemma C5.5.4.9.8 (balanced splits; Lemma C of the book).** Call a function $g$ on the positive integers convex if $g(n+1)-g(n)\ge g(n)-g(n-1)$ for all $n\ge2$. Then $g$ is convex if and only if $\min_{1\le k<n}\bigl(g(k)+g(n-k)\bigr)=g(\lfloor n/2\rfloor)+g(\lceil n/2\rceil)$ for all $n\ge2$. If $g$ is convex, then for $1\le m\le n$ also $\min\sum_{i=1}^mg(n_i)=\sum_{j=0}^{m-1}g(\lfloor(n+j)/m\rfloor)$ over positive integers $n_1+\cdots+n_m=n$.
 
 Node: 5.4.9-lem-convex-split · Lean: not yet stated
 
-The idea is to push two unequal parts toward each other. Convexity says that the gain from lowering the larger part is at least the loss from raising the smaller one, so the sum cannot rise; the converse uses a failure of convexity as a split that beats the equal one.
+The idea is to push two unequal parts toward each other. Convexity says that the gain from lowering the larger part is at least the loss from raising the smaller one, so the sum cannot rise. Conversely, a place where the differences of $g$ fall gives a split of an even number that beats the equal one.
 
 *Proof.* Let $g$ be convex. For two parts $a\le b-2$, replace $(a,b)$ by $(a+1,b-1)$. The change is $\bigl(g(a+1)-g(a)\bigr)-\bigl(g(b)-g(b-1)\bigr)$. Convexity says the differences $g(j+1)-g(j)$ do not decrease with $j$, and $a<b-1$, so the change is at most $0$. Repeat while two parts differ by $2$ or more. The sum of squares of the parts falls at each step, so the process stops, with parts that differ by at most $1$. Such parts are $\lfloor(n+j)/m\rfloor$ for $j=0,\ldots,m-1$ in some order, and each step did not raise the sum. So the balanced split is a minimum. For $m=2$ this is the first equation. Conversely let $g(n+1)-g(n)<g(n)-g(n-1)$ for some $n\ge2$. Then $g(n+1)+g(n-1)<2g(n)$, so for $N=2n$ the split $(n-1,n+1)$ is cheaper than the balanced split $(n,n)$, and the first equation fails for $N$. $\square$
 
 For $g(n)=n^2$, which is convex, the sums $g(k)+g(7-k)$ for $k=1,2,3$ are $37,29,25$, and the balanced split $(3,4)$ gives the least, $25$. For $m=3$ and $n=7$ the balanced parts are $2,2,3$ with sum $17$, while the split $1,1,5$ gives $27$.
 
-The hypothesis cannot be dropped, and the dynamic program itself shows it. For $\alpha=1$, $\beta=2$ the values $A_1(1),\ldots,A_1(4)=0,8,15,24$ have differences $8,7,9$, so $A_1$ is not convex at $n=2$. For $N=4$ the split $(1,3)$ gives $0+15=15$ and the balanced split $(2,2)$ gives $16$, so the balanced split is not the best.
+The hypothesis cannot be dropped. For $\alpha=1$, $\beta=2$ the values $A_1(1),\ldots,A_1(4)=0,8,15,24$ have differences $8,7,9$, so $A_1$ is not convex at $n=2$. For $N=4$ the split $(1,3)$ gives $0+15=15$ and the balanced split $(2,2)$ gives $16$, so the balanced split is not the best.
 
 With $\beta=0$ the function turns out to be convex, and the best tree can be written down.
 
@@ -84,7 +82,7 @@ With $\beta=0$ the function turns out to be convex, and the best tree can be wri
 
 Node: 5.4.9-thm-ternary · Lean: not yet stated
 
-The proof takes $\alpha=1$, $\beta=0$ in Theorem C5.5.4.9.7, so that $A_1(n)=\min_m(mn+A_m(n))$. It shows first that $f$ is convex, so that Lemma C5.5.4.9.8 gives $A_m$ in closed form when $f$ is plugged in, and then that the root degree $3$ is the best choice for $f$, by comparing it with degree $2$ directly and reducing every larger degree to a smaller one.
+The proof runs the dynamic program with $\alpha=1$, $\beta=0$. Since $f$ is convex, Lemma C5.5.4.9.8 gives $A_m$ in closed form, and root degree $3$ beats degree $2$ by a direct comparison and every larger degree by reduction to a smaller one.
 
 *Proof.* Step 1: $f$ is well defined and convex. The two formulas agree at $n=2\cdot3^q$, because $3q\cdot2\cdot3^q+4\cdot3^q=6q3^q+4\cdot3^q=3(q+1)\cdot2\cdot3^q+2(2\cdot3^q-3^{q+1})$. They agree at $n=3^q$ trivially. So $f$ is linear on each interval $[3^q,2\cdot3^q]$ with slope $3q+4$, and on each interval $[2\cdot3^q,3^{q+1}]$ with slope $3q+5$. The slopes $4,5,7,8,10,11,\ldots$ do not decrease, so $f$ is convex.
 
@@ -113,8 +111,6 @@ The proof is an exchange. A node of degree $m$ has so many children that the $k+
 For $\beta=0$ the bound is $X=\min_k(k+2+\tfrac1k)$, which is $4$ at $k=1$ ($k=2$ gives $4.5$). So every optimal tree has degrees at most $4$, and Theorem C5.5.4.9.9 shows that $3$ is enough. For $\alpha=2$ and $\beta=17$, a ratio of $8.5$ close to the value $8.47$ of the disk of the previous part, $X=\min_k(k+1+9.5(1+\tfrac1k))=16.67$ at $k=3$, so no degree exceeds $16$. Table 1 shows that the best tree for $n=16$ is the star of degree $16$, so for this disk the bound is reached: a high fan-in is optimal when the fixed cost per character is large against the cost per file.
 
 ### Algorithms and programs
-
-The theorems give the table, the recursion and a bound on the degree. The program that builds the table follows.
 
 **Algorithm C5.5.4.9.11 (an optimal merge tree by the dynamic program).** Input: $\alpha,\beta\ge0$ and $N\ge1$. Output: for each $n\le N$ the value $A_1(n)$ and a root degree $m(n)$ of an optimal tree, and from these the optimal tree for $N$ leaves.
 
@@ -209,11 +205,11 @@ The rows with $\beta/\alpha=8$ and $8.5$ show that the bound can exceed the need
 
 ### The exercises
 
-The table of the 31 exercises of Section 5.4.9 stands in the last file of this chapter. Exercises 5 to 7 apply the dynamic program to concrete cases, including the best tree for 23 runs under the two-disk rule in Exercise 6 and runs of unequal length in Exercise 7, and are the place to start. Exercises 11 to 13 test the proof of Theorem C5.5.4.9.9: Exercise 11 asks for the inequality of Step 4 with its cases of equality, Exercise 12 for a best tree with all leaves on one level, and Exercise 13 for the range of $n$ where the single $n$-way merge is the unique best pattern. Exercises 8 to 10, rated 39 to 49, ask for faster algorithms and for the growth of $A_1(n)$ and lead beyond the section, and Exercise 14 returns to the square-root buffers of the next part.
+The table of the 31 exercises of Section 5.4.9 stands in the last part of this chapter, and Exercises 3 and 5 to 14 belong to this part. Exercises 5 to 7 apply the dynamic program to concrete cases, such as the best tree for 23 runs under the two-disk rule in Exercise 6. Exercises 11 to 13 test the proof of Theorem C5.5.4.9.9, starting with the inequality of Step 4 and its cases of equality. Exercises 8 to 10, rated 39 to 49, ask for faster algorithms and for the growth of $A_1(n)$.
 
 ### Lean
 
-The Lean code has nothing yet on merge trees or on the degree path length, so the definitions and Theorems C5.5.4.9.6 to C5.5.4.9.10 are not stated there. A statement of Lemma C5.5.4.9.8 would be the natural first step, since it is pure arithmetic on functions of the naturals.
+The Lean code has nothing yet on merge trees or on the degree path length, so the definitions and Theorems C5.5.4.9.6 to C5.5.4.9.10 are not stated there. Lemma C5.5.4.9.8, pure arithmetic on functions of the naturals, is the natural first statement.
 
 ### Notes and history
 
