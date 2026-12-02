@@ -1,3 +1,3 @@
 # Why a machine language
 
-Section 1.3 opens the part of Chapter 1 that is about programs. It explains why the book writes its programs for an invented computer and its assembly language, and it introduces the two sections that define them: Section 1.3.1 for the machine MIX and Section 1.3.2 for its assembly language MIXAL. This chapter gives the reasons, the limits of the choice, and a way to study the two sections.
+To count the steps of a program exactly, the program must be written in instructions whose times are known, and that is why Section 1.3 opens the part of Chapter 1 about programs by choosing an invented computer. This chapter gives the reasons for the choice, what it costs, and a way to read the two sections that follow: Section 1.3.1 for the machine MIX and Section 1.3.2 for its assembly language MIXAL.
