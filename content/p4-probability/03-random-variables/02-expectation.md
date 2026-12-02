@@ -13,13 +13,11 @@ reviewed_by: []
 
 ### Statement
 
-The expectation of a random variable is the average of its values, weighted by the probabilities, and it is the number that an analysis of an algorithm reports first. What makes it computable is linearity: the mean of a sum is the sum of the means, with no assumption of independence. A count written as a sum of indicators therefore has a mean that can be found without knowing its distribution, and the section uses this on three counts of a random permutation.
+The expectation of a random variable is the average of its values, weighted by the probabilities, and it is the number that an analysis of an algorithm reports first. Its main property is linearity: the mean of a sum is the sum of the means, with no assumption of independence. So a count written as a sum of indicators has a mean that can be found without its distribution, as three counts of a random permutation show.
 
 **Definition P4.3.19 (expectation).** For a random variable $X$ on a finite probability space, $\mathrm{E}[X] = \sum_{\omega \in \Omega} \Pr(\omega) X(\omega)$.
 
 **Theorem P4.3.20 (the expectation by values).** $\mathrm{E}[X] = \sum_{v} v \Pr(X = v)$, where $v$ runs over the values of $X$. More generally, $\mathrm{E}[f(X)] = \sum_v f(v) \Pr(X = v)$.
-
-The proof groups the outcomes by the value of $X$.
 
 *Proof.* Group the outcomes by the value of $X$. The outcomes of the cell $\{X = v\}$ all contribute $\Pr(\omega) f(v)$, and the weights of the cell add to $\Pr(X = v)$. $\square$
 
@@ -28,8 +26,6 @@ The proof groups the outcomes by the value of $X$.
 **Example P4.3.22.** For the sum $S$ of two dice, the table of Example P4.3.2 gives $\mathrm{E}[S] = \frac{2 \cdot 1 + 3 \cdot 2 + \cdots + 12 \cdot 1}{36} = \frac{252}{36} = 7$. For the maximum $M_2$ of two dice, $\mathrm{E}[M_2] = \frac{1 \cdot 1 + 2 \cdot 3 + 3 \cdot 5 + 4 \cdot 7 + 5 \cdot 9 + 6 \cdot 11}{36} = \frac{161}{36} \approx 4.47$.
 
 **Theorem P4.3.23 (linearity).** For random variables $X$, $Y$ on the same space and real numbers $a$, $b$, $\mathrm{E}[aX + bY] = a \mathrm{E}[X] + b \mathrm{E}[Y]$. The variables need not be independent.
-
-Linearity is the distributive law applied to a sum over outcomes.
 
 *Proof.* $\mathrm{E}[aX + bY] = \sum_\omega \Pr(\omega) (a X(\omega) + b Y(\omega)) = a \sum_\omega \Pr(\omega) X(\omega) + b \sum_\omega \Pr(\omega) Y(\omega)$. $\square$
 
@@ -55,13 +51,11 @@ Lean: Mathlib proves this as `ProbabilityTheory.IndepFun.integral_mul_eq_mul_int
 
 **Example P4.3.29 (the converse is false).** Let $X$ be uniform on $\{-1, 0, 1\}$ and $Y = X^2$. Then $\mathrm{E}[X Y] = \mathrm{E}[X^3] = 0$ and $\mathrm{E}[X] \mathrm{E}[Y] = 0$, but $X$ and $Y$ are not independent: $\Pr(X = 1, Y = 0) = 0$ while $\Pr(X = 1) \Pr(Y = 0) = \frac19$.
 
-For a variable with values $0, 1, \dots, N$ the mean can also be found from the probabilities of the events $X \ge k$, which are sometimes simpler than those of $X = k$.
+For integer values the probabilities $\Pr(X \ge k)$ also give the mean, and they are often simpler than those of $X = k$.
 
 **Theorem P4.3.30 (tail sums).** Let $X$ take values in $\{0, 1, \dots, N\}$. Then $\mathrm{E}[X] = \sum_{k=1}^{N} \Pr(X \ge k)$.
 
-The idea is that an integer $x$ is a count of the thresholds $k$ that it reaches.
-
-*Proof.* For an integer $x$ with $0 \le x \le N$, $x = \sum_{k=1}^{N} [x \ge k]$. Apply this to $X(\omega)$, multiply by $\Pr(\omega)$ and add over $\omega$. The order of the two sums can be exchanged, since both are finite. The sum over $\omega$ of $\Pr(\omega) [X(\omega) \ge k]$ is $\Pr(X \ge k)$. $\square$
+*Proof.* An integer counts the thresholds that it reaches: for an integer $x$ with $0 \le x \le N$, $x = \sum_{k=1}^{N} [x \ge k]$. Apply this to $X(\omega)$, multiply by $\Pr(\omega)$ and add over $\omega$. The order of the two sums can be exchanged, since both are finite. The sum over $\omega$ of $\Pr(\omega) [X(\omega) \ge k]$ is $\Pr(X \ge k)$. $\square$
 
 **Example P4.3.31.** For the maximum of two dice, $\Pr(M_2 \ge k) = 1 - \left(\frac{k-1}{6}\right)^2$. The sum for $k = 1, \dots, 6$ is $1 + \frac{35}{36} + \frac{32}{36} + \frac{27}{36} + \frac{20}{36} + \frac{11}{36} = \frac{161}{36}$, the same as in Example P4.3.22.
 
@@ -77,7 +71,7 @@ The limit $\frac1p$ is the mean of the waiting time with no limit on the number 
 
 ### Proof
 
-Two moves carry the section. The first writes the variable as a sum over outcomes and exchanges the order of two finite sums. The second writes a count as a sum of indicators and applies linearity; it needs no knowledge of how the indicators depend on each other, so it works where the distribution of the count is hard to find. The mean number of fixed points is $1$ for every $n$, although the distribution of that count changes with $n$ in a complicated way.
+Two moves carry the section. The first writes the variable as a sum over outcomes and exchanges the order of two finite sums. The second writes a count as a sum of indicators and applies linearity; it ignores how the indicators depend on each other, so it works where the distribution of the count is hard to find. The mean number of fixed points is $1$ for every $n$, although its distribution changes with $n$.
 
 ### Examples
 
@@ -87,7 +81,7 @@ Two moves carry the section. The first writes the variable as a sum over outcome
 
 ### Exercises
 
-Exercises 1 to 3 compute a mean in two ways, and Exercises 4 and 6 apply the indicator method to new counts. Exercise 5 asks for the two properties of Example P4.3.29, Exercise 7 uses Theorem P4.3.32, and Exercise 8 proves the formula behind Example P4.3.36.
+Exercises 1 to 3 compute a mean in two ways, Exercises 4 and 6 apply indicators to new counts, and Exercises 5, 7 and 8 return to Examples P4.3.29, P4.3.33 and P4.3.36.
 
 1. [M15] Find $\mathrm{E}[M_2]$ for the maximum of two dice by values, and by tail sums.
 2. [M20] Find the mean number of fixed points of a permutation of $5$ elements by a list of the $120$ permutations, and by linearity.
@@ -100,8 +94,8 @@ Exercises 1 to 3 compute a mean in two ways, and Exercises 4 and 6 apply the ind
 
 ### Lean
 
-The Lean files prove that the finite average is additive and that the average of a constant is that constant, which is Theorem P4.3.23 for a uniform finite space, and they define the average over the permutations of $n$ elements as the sum divided by $n!$. They also define the mean of a probability generating function as its derivative at $1$. For a general measure, Mathlib proves additivity of the integral and the product rule for independent functions. The mean number of fixed points and of inversions is not stated in Lean.
+The Lean files prove Theorem P4.3.23 for a uniform finite space (the average is additive and keeps constants), define the average over the permutations of $n$ elements as the sum divided by $n!$, and define the mean of a probability generating function as its derivative at $1$. For a general measure, Mathlib proves additivity of the integral and the product rule for independent functions. The mean numbers of fixed points and of inversions are not stated in Lean.
 
 ### Notes and history
 
-The expectation is the oldest idea of the subject. Huygens (1657) defined the value of a game as the weighted mean of its prizes, before the notion of probability was in common use. The method of indicators, with linearity, is the standard way to find a mean in the analysis of algorithms, and TAOCP Sections 1.2.10, 5.1.1 and 5.2.1 contain its first uses in the book. A scan that keeps the largest entry seen so far changes its current maximum exactly at the left-to-right maxima other than the first entry, so the mean number of changes is $H_n - 1$. This is the count that Section 1.2.10 analyses for its algorithm for the maximum. The order follows `GKP94` Section 8.2 and `MiUp17` Sections 2.1 and 2.2, with different examples.
+The expectation is one of the oldest ideas of the subject: Huygens (1657) defined the value of a game as the weighted mean of its prizes, before the notion of probability was in common use. The method of indicators, with linearity, is the standard way to find a mean in the analysis of algorithms, and TAOCP Sections 1.2.10, 5.1.1 and 5.2.1 use it. A scan that keeps the largest entry seen so far changes its current maximum exactly at the left-to-right maxima other than the first entry, so the mean number of changes is $H_n - 1$. Section 1.2.10 analyses this count for its algorithm for the maximum. The order follows `GKP94` Section 8.2 and `MiUp17` Sections 2.1 and 2.2, with different examples.

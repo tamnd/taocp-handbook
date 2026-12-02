@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Two events are independent when knowing one does not change the probability of the other. Independence is what allows an algorithm that makes several random choices to be analysed choice by choice, with probabilities multiplied. The definition is stated with a product, so that it needs no conditional probability and has no trouble with an event of probability $0$. For a family of events the right condition is subtler than for a pair, and the smallest examples below show why: a family can have independent pairs and still not be independent as a whole.
+Two events are independent when knowing one does not change the probability of the other. Independence lets an algorithm with several random choices be analysed choice by choice. The definition uses a product, so it needs no conditional probability and allows events of probability $0$. For a family the condition is subtler, because a family can have independent pairs and still not be independent as a whole.
 
 **Definition P4.2.15 (independent events).** Two events $A$ and $B$ are independent if $\Pr(A \cap B) = \Pr(A) \Pr(B)$.
 
@@ -21,17 +21,17 @@ If $\Pr(B) > 0$, the condition says $\Pr(A \mid B) = \Pr(A)$: the information th
 
 **Example P4.2.16.** Throw two dice. Let $A$ be "the red die is even" and $B$ be "the sum is even". Then $\Pr(A) = \Pr(B) = \frac12$. The event $A \cap B$ has the outcomes with both dice even, and $9$ of them, so $\Pr(A \cap B) = \frac{9}{36} = \frac14$. The events are independent.
 
-**Example P4.2.17.** Let $\sigma$ be a uniform permutation of $\{1, 2, 3\}$. Let $A$ be "$\sigma_1 < \sigma_2$" and $B$ be "$\sigma_2 < \sigma_3$". Each has probability $\frac12$, but $A \cap B$ is only the permutation $123$, so $\Pr(A \cap B) = \frac16 \ne \frac14$. The events are not independent: given $A$, only $123$, $132$ and $231$ remain, and just one of them has $\sigma_2<\sigma_3$, so $\Pr(B \mid A) = \frac13$. Let $A'$ be "$\sigma_1 = 1$" and $B'$ be "$\sigma_2 = 2$". Then $\Pr(A') = \Pr(B') = \frac13$, and $\Pr(A' \cap B') = \frac16$, while $\frac19$ would be the product.
+**Example P4.2.17.** Let $\sigma$ be a uniform permutation of $\{1, 2, 3\}$. Let $A$ be "$\sigma_1 < \sigma_2$" and $B$ be "$\sigma_2 < \sigma_3$". Each has probability $\frac12$, but $A \cap B$ is only the permutation $123$, so $\Pr(A \cap B) = \frac16 \ne \frac14$. The events are not independent; indeed $\Pr(B \mid A) = \frac13$. Let $A'$ be "$\sigma_1 = 1$" and $B'$ be "$\sigma_2 = 2$". Then $\Pr(A') = \Pr(B') = \frac13$, and $\Pr(A' \cap B') = \frac16$, while $\frac19$ would be the product.
 
 **Definition P4.2.18 (independent family).** Events $A_1, \dots, A_n$ are mutually independent if $\Pr(A_J) = \prod_{j \in J} \Pr(A_j)$ for every set $J \subseteq \{1, \dots, n\}$, where $A_J = \bigcap_{j \in J} A_j$. They are pairwise independent if the condition holds for the sets $J$ with two elements.
 
-For $n$ events the condition for mutual independence has $2^n - n - 1$ equations, one for each set $J$ with at least two elements, and none of them can be dropped.
+For $n$ events the condition for mutual independence has $2^n - n - 1$ equations, one for each set $J$ with at least two elements, and the next two examples show that neither the pairs nor the triple can be spared.
 
-**Example P4.2.19 (pairwise but not mutual).** Every pair passes and the triple fails. Choose two bits $x$, $y$ uniformly, so there are four outcomes. Let $A$ be "$x = 1$", $B$ be "$y = 1$" and $C$ be "$x \ne y$". Each event has probability $\frac12$. Each pair, for example $A \cap C = \{10\}$, has probability $\frac14$. So the events are pairwise independent. But $A \cap B \cap C$ is empty, so $\Pr(A \cap B \cap C) = 0 \ne \frac18$. They are not mutually independent.
+**Example P4.2.19 (pairwise but not mutual).** Choose two bits $x$, $y$ uniformly, so there are four outcomes. Let $A$ be "$x = 1$", $B$ be "$y = 1$" and $C$ be "$x \ne y$". Each event has probability $\frac12$. Each pair, for example $A \cap C = \{10\}$, has probability $\frac14$. So the events are pairwise independent. But $A \cap B \cap C$ is empty, so $\Pr(A \cap B \cap C) = 0 \ne \frac18$. They are not mutually independent.
 
-**Example P4.2.20 (the triple product holds, the pairs do not).** The triple passes and a pair fails. Let $\Omega = \{1, \dots, 8\}$ be uniform, with $A = \{1,2,3,4\}$, $B = \{1,5,6,7\}$ and $C = \{1,2,5,8\}$. Then $\Pr(A \cap B \cap C) = \Pr(\{1\}) = \frac18 = \frac12 \cdot \frac12 \cdot \frac12$. But $\Pr(A \cap B) = \frac18$ while the product is $\frac14$. The equation for the triple alone is not enough.
+**Example P4.2.20 (the triple product holds, the pairs do not).** Let $\Omega = \{1, \dots, 8\}$ be uniform, with $A = \{1,2,3,4\}$, $B = \{1,5,6,7\}$ and $C = \{1,2,5,8\}$. Then $\Pr(A \cap B \cap C) = \Pr(\{1\}) = \frac18 = \frac12 \cdot \frac12 \cdot \frac12$. But $\Pr(A \cap B) = \frac18$ while the product is $\frac14$. The equation for the triple alone is not enough.
 
-Independence should not depend on whether an event or its complement is named. The proof splits $E$ into $E \cap A_n$ and $E \cap \overline{A_n}$, of which the first is known.
+Independence should not depend on whether an event or its complement is named; the proof splits each intersection along the replaced event, and one piece is known.
 
 **Theorem P4.2.21 (complements).** Let $A_1, \dots, A_n$ be mutually independent. Then the events obtained by replacing any of them by its complement are also mutually independent.
 
@@ -52,21 +52,21 @@ $$\Pr(A_1 \cup \cdots \cup A_n) = 1 - \prod_{i=1}^{n} (1 - p_i), \qquad \Pr(\ove
 
 Lean: Mathlib proves `Real.add_one_le_exp`, which says $x + 1 \le e^x$ (proved in Mathlib). Put $x = -p$ for the inequality used above.
 
-**Example P4.2.25.** Ten independent events have the probability $\frac1{20}$ each. The probability that at least one occurs is $1 - (\frac{19}{20})^{10} \approx 0.4013$. The union bound of Chapter 1 gives $\frac12$, valid without independence, and the bound $1 - e^{-1/2} \approx 0.3935$ from the theorem is a lower bound for the probability of the union, so the exact value lies between $0.3935$ and $0.5$.
+**Example P4.2.25.** Ten independent events have the probability $\frac1{20}$ each. The probability that at least one occurs is $1 - (\frac{19}{20})^{10} \approx 0.4013$. The union bound of Chapter 1 gives $\frac12$, valid without independence, and the bound $1 - e^{-1/2} \approx 0.3935$ from the theorem is a lower bound for the probability of the union.
 
 **Example P4.2.26.** Three fair coins are tossed. The probability of at least one head is $1 - (\frac12)^3 = \frac78$.
 
-Independence can also hold only after some information is given.
+Independence can also hold only once some information is given.
 
 **Definition P4.2.27 (conditional independence).** Events $A$ and $B$ are independent given $C$, with $\Pr(C) > 0$, if $\Pr(A \cap B \mid C) = \Pr(A \mid C) \Pr(B \mid C)$.
 
-**Example P4.2.28.** Conditional independence does not imply independence. One of two coins is chosen at random. Coin $F$ is fair. Coin $G$ shows a head with probability $\frac34$. The chosen coin is tossed twice. Given the coin, the two tosses are independent. The probability of a head on the first toss is $\frac12 \cdot \frac12 + \frac12 \cdot \frac34 = \frac58$. The probability of two heads is $\frac12 \cdot \frac14 + \frac12 \cdot \frac9{16} = \frac{13}{32}$, while the product $\frac{25}{64}$ is smaller. So the two tosses are independent given the coin, but they are not independent. The first toss tells something about the coin, and the coin tells something about the second toss.
+**Example P4.2.28.** One of two coins is chosen at random. Coin $F$ is fair. Coin $G$ shows a head with probability $\frac34$. The chosen coin is tossed twice. Given the coin, the two tosses are independent. The probability of a head on the first toss is $\frac12 \cdot \frac12 + \frac12 \cdot \frac34 = \frac58$. The probability of two heads is $\frac12 \cdot \frac14 + \frac12 \cdot \frac9{16} = \frac{13}{32}$, while the product $\frac{25}{64}$ is smaller. So the two tosses are independent given the coin, but they are not independent. The first toss tells something about the coin, and the coin tells something about the second toss.
 
 **Example P4.2.29.** In the coin example, given two heads the coin is $G$ with probability $\frac{1/2 \cdot 9/16}{13/32} = \frac{9}{13}$. A third head has then the probability $\frac{35/128}{13/32} = \frac{35}{52}$ given two heads. This is above $\frac58 = \frac{32.5}{52}$, because the evidence has raised the weight of coin $G$.
 
 ### Proof
 
-The proof of Theorem P4.2.21 shows the method for a family: split the event along one factor and use the product rule for the rest.  The examples of pairwise independence show why the definition of a family needs one equation for each subset. An algorithm that draws its random bits one after another needs the mutual form. A hashing scheme that needs only the pairs, as in Chapter 7, can use the weaker form and save random bits.
+The proof of Theorem P4.2.21 shows the method for a family: split the event along one factor and use the product rule for the rest. The examples of pairwise independence show why the definition of a family needs one equation for each subset. An algorithm that draws its random bits one after another needs the mutual form. A hashing scheme that needs only the pairs, as in Chapter 7, can use the weaker form and save random bits.
 
 ### Examples
 
@@ -76,7 +76,7 @@ The proof of Theorem P4.2.21 shows the method for a family: split the event alon
 
 ### Exercises
 
-Exercises 1 and 3 test the definition, and Exercises 2, 5 and 6 are checks by listing. Exercise 4 and Exercise 7 use Theorems P4.2.21 and P4.2.24, and Exercise 8 continues Example P4.2.28.
+Exercises 1 and 3 test the definition, Exercises 2, 5 and 6 are checks by listing, Exercises 4 and 7 use Theorems P4.2.21 and P4.2.24, and Exercise 8 continues Example P4.2.28.
 
 1. [M10] The events $A$ and $B$ are independent with $\Pr(A) = \frac13$ and $\Pr(B) = \frac14$. Find $\Pr(A \cup B)$ and $\Pr(A \,\triangle\, B)$.
 2. [M15] Prove that the three events of Example P4.2.30 are pairwise independent and not mutually independent, by listing the eight words.
@@ -89,8 +89,8 @@ Exercises 1 and 3 test the definition, and Exercises 2, 5 and 6 are checks by li
 
 ### Lean
 
-Mathlib defines independence of two sets, and of a family of sets, with respect to a measure. It proves that two measurable sets are independent exactly when the measure of the intersection is the product of the measures (proved in Mathlib), which is Definition P4.2.15 for measures, and it has the inequality $x + 1 \le e^x$ used in Theorem P4.2.24. The finite form of this section, with uniform weights on a finite type, is not stated in Lean.
+Mathlib defines independence of two sets and of a family of sets for a measure, and proves that two measurable sets are independent exactly when the measure of the intersection is the product of the measures, which is Definition P4.2.15 for measures; it also has the inequality $x + 1 \le e^x$ used in Theorem P4.2.24 (proved in Mathlib). The finite form, with uniform weights on a finite type, is not stated in Lean.
 
 ### Notes and history
 
-The definition by a product is due to the early writers on chance, and de Moivre used it in 1718. The distinction between pairwise and mutual independence is due to Bernstein, who gave an example with four outcomes in 1927, and Example P4.2.19 is of this kind. Conditional independence, as in the example of the two coins, is the base of many models of data, where the observations are independent only given a hidden cause. The content follows `GKP94` Section 8.1 and `MiUp17` Section 1.2, with different examples.
+The definition by a product goes back to the early writers on chance; de Moivre used it in 1718. The distinction between pairwise and mutual independence is usually credited to Bernstein, whose textbook of 1927 gave an example with four outcomes, of the kind of Example P4.2.19. Conditional independence, as with the two coins, underlies many models of data in which observations are independent only given a hidden cause. The content follows `GKP94` Section 8.1 and `MiUp17` Section 1.2, with different examples.

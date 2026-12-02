@@ -13,21 +13,19 @@ reviewed_by: []
 
 ### Statement
 
-Often the distribution of a cost is out of reach and only its mean and variance are known. They still limit how likely a large deviation is. The bounds are weak, but they hold for every random variable, and they suffice for many arguments. Markov's inequality uses the mean alone, Chebyshev's uses the variance as well, and an example for each shows that it cannot be improved. Both are then applied to the number of left-to-right maxima in a permutation of $1000$ keys.
+When only the mean and the variance of a cost are known, they still limit how likely a large deviation is. The bounds are weak, but they hold for every random variable and suffice for many arguments. Markov's inequality uses the mean, Chebyshev's the variance as well, each is sharp, and both are applied to the number of left-to-right maxima in a permutation of $1000$ keys.
 
 **Theorem P4.3.56 (Markov).** Let $X \ge 0$ be a random variable and let $a > 0$. Then $\Pr(X \ge a) \le \dfrac{\mathrm{E}[X]}{a}$.
-
-The idea is to compare $X$ with a step function that is easier to average.
 
 *Proof.* At each outcome, $a [X \ge a] \le X$: if $X < a$ the left side is $0$ and $X \ge 0$, and if $X \ge a$ the left side is $a \le X$. Take the mean of both sides. By monotonicity (Theorem P4.3.24) and linearity, $a \Pr(X \ge a) \le \mathrm{E}[X]$. $\square$
 
 Lean: Mathlib proves the form $\varepsilon \cdot \mu\{ \varepsilon \le f \} \le \int f$ for a nonnegative integrable $f$ as `MeasureTheory.mul_meas_ge_le_integral_of_nonneg` (proved in Mathlib).
 
-**Example P4.3.57.** For one die, $\mathrm{E}[R] = \frac72$, so $\Pr(R \ge 5) \le \frac{7/2}{5} = \frac7{10}$. The true value is $\frac13$. For two dice and the sum, $\Pr(S \ge 10) \le \frac{7}{10}$, and the true value is $\frac16$. The bound is weak because it uses only the mean, and a bound of $\frac7{10}$ is a long way from $\frac13$.
+**Example P4.3.57.** For one die, $\mathrm{E}[R] = \frac72$, so $\Pr(R \ge 5) \le \frac{7/2}{5} = \frac7{10}$. The true value is $\frac13$. For two dice and the sum, $\Pr(S \ge 10) \le \frac{7}{10}$, and the true value is $\frac16$. The bound is weak because it uses only the mean.
 
-**Example P4.3.58 (sharpness).** Markov's bound is attained by a variable that sits at $0$ or at $a$. Let $X = a$ with probability $p$ and $X = 0$ otherwise. Then $\mathrm{E}[X] = a p$ and $\Pr(X \ge a) = p = \frac{\mathrm{E}[X]}{a}$. For $a = 6$ and $p = \frac13$ the mean is $2$, and the bound $\frac26 = \frac13$ is reached. So no better bound can hold for all variables with the same mean and the same $a$.
+**Example P4.3.58 (sharpness).** Let $X = a$ with probability $p$ and $X = 0$ otherwise. Then $\mathrm{E}[X] = a p$ and $\Pr(X \ge a) = p = \frac{\mathrm{E}[X]}{a}$. For $a = 6$ and $p = \frac13$ the mean is $2$, and the bound $\frac26 = \frac13$ is reached. So no better bound can hold for all variables with the same mean and the same $a$.
 
-A bound on the distance from the mean follows by applying Markov's inequality to a square.
+Markov's inequality applied to a square bounds the distance from the mean.
 
 **Theorem P4.3.59 (Chebyshev).** Let $X$ have the mean $\mu$ and the variance $\sigma^2$, and let $t > 0$. Then $\Pr(|X - \mu| \ge t) \le \dfrac{\sigma^2}{t^2}$.
 
@@ -37,7 +35,7 @@ Lean: Mathlib proves Chebyshev's inequality as `ProbabilityTheory.meas_ge_le_var
 
 **Example P4.3.60.** For the sum $S$ of two dice, $\mu = 7$ and $\sigma^2 = \frac{35}{6}$. For $t = 4$ the bound is $\frac{35}{96} \approx 0.365$, and the true probability of $|S - 7| \ge 4$ is $\frac{1 + 2 + 2 + 1}{36} = \frac16$. For $t = 3$ the bound is $\frac{35}{54} \approx 0.648$ and the true value is $\frac{12}{36} = \frac13$.
 
-**Example P4.3.61 (sharpness).** Chebyshev's bound is also attained, by a variable with three values. Let $0 < \sigma \le t$ and $p = \frac{\sigma^2}{t^2} \le 1$. Let $X = t$ and $X = -t$ with probability $\frac p2$ each, and $X = 0$ otherwise. Then $\mu = 0$, $\mathrm{Var}[X] = p t^2 = \sigma^2$, and $\Pr(|X| \ge t) = p = \frac{\sigma^2}{t^2}$. For $\sigma^2 = \frac14$ and $t = 1$ this is the variable that is $\pm 1$ with probability $\frac18$ each. So Chebyshev's bound cannot be improved for all variables with a given variance.
+**Example P4.3.61 (sharpness).** Let $0 < \sigma \le t$ and $p = \frac{\sigma^2}{t^2} \le 1$. Let $X = t$ and $X = -t$ with probability $\frac p2$ each, and $X = 0$ otherwise. Then $\mu = 0$, $\mathrm{Var}[X] = p t^2 = \sigma^2$, and $\Pr(|X| \ge t) = p = \frac{\sigma^2}{t^2}$. For $\sigma^2 = \frac14$ and $t = 1$ this is the variable that is $\pm 1$ with probability $\frac18$ each. So Chebyshev's bound cannot be improved for all variables with a given variance.
 
 Chebyshev's inequality gives a first form of the law of large numbers for tosses of a coin.
 
@@ -51,7 +49,7 @@ Chebyshev's inequality gives a first form of the law of large numbers for tosses
 
 ### Proof
 
-Markov's inequality compares $X$ with $a$ times the indicator of $\{X \ge a\}$, and Chebyshev's inequality is Markov's inequality for the square of the distance from the mean. Squaring is what brings the variance into the bound, and the same method with a higher power would bring in a higher moment. The sharpness examples show that no argument that uses only the mean, or only the mean and the variance, can give more.
+Markov's inequality compares $X$ with $a$ times the indicator of $\{X \ge a\}$, and Chebyshev's inequality is Markov's inequality for the square of the distance from the mean. Squaring brings in the variance, and a higher power would bring in a higher moment. The sharpness examples show that no argument that uses only the mean, or only the mean and the variance, can give more.
 
 ### Examples
 
@@ -61,7 +59,7 @@ Markov's inequality compares $X$ with $a$ times the indicator of $\{X \ge a\}$, 
 
 ### Exercises
 
-Exercises 1 to 3 apply and test the two inequalities on small cases, and Exercise 5 asks for the extremal variable of Chebyshev's inequality at an arbitrary mean. Exercises 4 and 6 compare the bounds with exact values, and Exercises 7 and 8 use them as in Examples P4.3.64 and P4.3.63.
+Exercises 1 to 3 try the inequalities on small cases, Exercise 5 gives the extremal variable of Chebyshev's inequality for any mean, Exercises 4 and 6 compare the bounds with exact values, and Exercises 7 and 8 follow Examples P4.3.64 and P4.3.63.
 
 1. [M10] A random variable $X \ge 0$ has the mean $2$. Bound $\Pr(X \ge 6)$ and give a variable for which the bound is reached.
 2. [M15] For the sum of two dice, find the Chebyshev bound and the exact value of $\Pr(|S - 7| \ge 3)$.

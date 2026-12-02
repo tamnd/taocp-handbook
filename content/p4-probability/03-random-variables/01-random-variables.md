@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A cost is a function of the input, so when the input is an outcome of a probability space, the cost is a function on that space. Calling such a function a random variable lets the rules of probability act on it. The section treats three things: the distribution of a variable, which says how likely each value is; the indicator, which is the form that a yes or no question takes; and independence of two variables, which is what makes the variance of a sum simple.
+A cost is a function of the input, so when the input is an outcome of a probability space, the cost is a function on that space, a random variable. What matters is its distribution, how likely each value is; the indicator makes a yes or no question into such a variable, and independence of two variables is what later makes the variance of a sum simple.
 
 **Definition P4.3.1 (random variable).** A random variable on a finite probability space $(\Omega, \Pr)$ is a function $X : \Omega \to \mathbb{R}$. For a real number $v$, the event $\{X = v\}$ is the set $\{\omega : X(\omega) = v\}$, and $\Pr(X = v)$ is its probability. The distribution of $X$ is the table of the numbers $\Pr(X = v)$ for the values $v$ that $X$ takes.
 
@@ -21,7 +21,7 @@ A cost is a function of the input, so when the input is an outcome of a probabil
 
 **Example P4.3.3.** Let $\sigma$ be a uniform permutation of $\{1, 2, 3\}$ and let $L$ be the number of left-to-right maxima: the positions $k$ with $\sigma_k > \sigma_j$ for all $j < k$. The permutations $123, 132, 213, 231, 312, 321$ have $L = 3, 2, 2, 2, 1, 1$. So $\Pr(L = 1) = \frac26$, $\Pr(L = 2) = \frac36$ and $\Pr(L = 3) = \frac16$.
 
-A function of a random variable is again a random variable, and its distribution follows from that of the original: probabilities of the values that have the same image are added.
+The distribution of a function of $X$ follows from that of $X$: add the probabilities of the values with the same image.
 
 **Theorem P4.3.4 (the law of a function).** Let $X$ be a random variable and let $f : \mathbb{R} \to \mathbb{R}$. Then $f(X)$ is a random variable and $\Pr(f(X) = w) = \sum_{v : f(v) = w} \Pr(X = v)$.
 
@@ -31,7 +31,7 @@ A function of a random variable is again a random variable, and its distribution
 
 **Example P4.3.6.** Throw two dice. The minimum of the two numbers is $1, 2, \dots, 6$ with the probabilities $\frac{11}{36}, \frac9{36}, \frac7{36}, \frac5{36}, \frac3{36}, \frac1{36}$. The reason is that the minimum is at least $k$ exactly when both numbers are at least $k$, which has $(7 - k)^2$ outcomes, and the difference $(7 - k)^2 - (6 - k)^2 = 13 - 2k$ counts the outcomes with minimum $k$. The maximum has the probabilities $\frac1{36}, \frac3{36}, \dots, \frac{11}{36}$ in the reverse order.
 
-Yes or no questions are the simplest random variables, and the next definition makes them numbers that can be added.
+The simplest random variables answer a yes or no question.
 
 **Definition P4.3.7 (indicator).** For an event $A$, the indicator is the random variable $I_A$ with $I_A(\omega) = [\omega \in A]$.
 
@@ -41,7 +41,7 @@ Yes or no questions are the simplest random variables, and the next definition m
 
 **Theorem P4.3.10 (rules for indicators).** For events $A$ and $B$: $I_{A \cap B} = I_A I_B$, $I_{\overline{A}} = 1 - I_A$ and $I_{A \cup B} = I_A + I_B - I_A I_B$.
 
-*Proof.* Each formula is an equation between functions on $\Omega$, so compare the two sides at an outcome $\omega$. The product $[\omega \in A][\omega \in B]$ is $1$ exactly when both brackets are $1$. The complement rule is $[\omega \notin A] = 1 - [\omega \in A]$. The third formula follows from the first two: $I_{A \cup B} = 1 - (1 - I_A)(1 - I_B)$. $\square$
+*Proof.* Compare the two sides at each outcome $\omega$. The product $[\omega \in A][\omega \in B]$ is $1$ exactly when both brackets are $1$. The complement rule is $[\omega \notin A] = 1 - [\omega \in A]$. The third formula follows from the first two: $I_{A \cup B} = 1 - (1 - I_A)(1 - I_B)$. $\square$
 
 Independence of variables asks that probabilities multiply for every pair of values.
 
@@ -61,17 +61,17 @@ Independence of variables asks that probabilities multiply for every pair of val
 
 ### Proof
 
-The proofs of this section have one form. A statement about a random variable is a statement about the partition of $\Omega$ into the sets $\{X = v\}$, and the sum rule for disjoint events turns a sum over values into a sum over outcomes and back. Independence of two variables is a product rule on the cells of the two partitions. The proof of Theorem P4.3.14 shows that merging cells keeps the product rule, which is why independence survives a function.
+Each proof here reads a statement about a random variable as one about the partition of $\Omega$ into the sets $\{X = v\}$, and the sum rule for disjoint events turns a sum over values into a sum over outcomes and back. Independence of two variables is a product rule on the cells of the two partitions. The proof of Theorem P4.3.14 shows that merging cells keeps the product rule, which is why independence survives a function.
 
 ### Examples
 
 **Example P4.3.17 (the product of two dice).** The product $R B$ of two dice takes $18$ different values. The value $12$ has the pairs $(2, 6)$, $(3, 4)$, $(4, 3)$, $(6, 2)$, so $\Pr(R B = 12) = \frac4{36} = \frac19$.
 
-**Example P4.3.18 (minimum and maximum).** The minimum $M_1$ and the maximum $M_2$ of two dice are not independent. The pair $(M_1, M_2) = (2, 5)$ has the two outcomes $(2, 5)$ and $(5, 2)$, so its probability is $\frac2{36} = \frac1{18}$. The product $\Pr(M_1 = 2) \Pr(M_2 = 5) = \frac9{36} \cdot \frac9{36} = \frac1{16}$ is different, so independence fails.
+**Example P4.3.18 (minimum and maximum).** The minimum $M_1$ and the maximum $M_2$ of two dice are not independent. The pair $(M_1, M_2) = (2, 5)$ has the two outcomes $(2, 5)$ and $(5, 2)$, so its probability is $\frac2{36} = \frac1{18}$. The product $\Pr(M_1 = 2) \Pr(M_2 = 5) = \frac9{36} \cdot \frac9{36} = \frac1{16}$ is different.
 
 ### Exercises
 
-Exercises 1, 5, 6 and 8 are computations of distributions and Exercise 2 does the same for inversions. Exercises 3 and 4 prove the rules for indicators and a reformulation of independence by sets, and Exercise 7 generalizes Example P4.3.16.
+Exercises 1, 2, 5, 6 and 8 compute distributions. Exercise 3 extends the rules for indicators, Exercise 4 restates independence with sets of values, and Exercise 7 generalizes Example P4.3.16.
 
 1. [M10] Find $\Pr(R B = 12)$ for two dice and the number of different values of $R B$.
 2. [M20] Find the distribution of the number of inversions of a uniform permutation of $\{1, 2, 3, 4\}$, and check that the probabilities add to $1$.
@@ -84,8 +84,8 @@ Exercises 1, 5, 6 and 8 are computations of distributions and Exercise 2 does th
 
 ### Lean
 
-In the Lean files a finite probability space is a finite type with uniform weights, a random variable is a function to the rationals, its average is the sum of its values divided by the number of outcomes, and the probability of an event is the average of its indicator. For a general measure, Mathlib defines independence of two random variables. The law of a function, Theorem P4.3.4, is not stated in Lean.
+In the Lean files a finite probability space is a finite type with uniform weights, a random variable is a function to the rationals, its average is the plain mean of its values, and the probability of an event is the average of its indicator. For a general measure, Mathlib defines independence of two random variables. The law of a function, Theorem P4.3.4, is not stated in Lean.
 
 ### Notes and history
 
-The word random variable and the idea of the distribution go back to the work of Chebyshev, Markov and Lyapunov in the nineteenth century, who treated sums of independent variables. The indicator is the Iverson bracket of P2 Chapter 1 applied to an event, and it is the tool that makes most counts in the analysis of algorithms into sums. The definition of independence by cells is the one in `GKP94` Section 8.2. The numbers in the examples are new.
+The idea of a random variable and its distribution grew out of the work of Chebyshev, Markov and Lyapunov on sums of independent variables, around the turn of the twentieth century. The indicator is the Iverson bracket of P2 Chapter 1 applied to an event, and it turns most counts in the analysis of algorithms into sums. The definition of independence by cells is the one in `GKP94` Section 8.2.
