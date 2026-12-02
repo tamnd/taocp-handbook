@@ -16,15 +16,15 @@ reviewed_by: []
 
 **Exercise 5.1-3.** The rows $(r, a, b)$ with $r = 391a + 299b$ start as $(391, 1, 0)$ and $(299, 0, 1)$. Then $q = 1$ gives $(92, 1, -1)$; $q = 3$ gives $(23, -3, 4)$; $q = 4$ gives $(0, 13, -17)$. So $\gcd(391, 299) = 23$ with $a = -3$ and $b = 4$. Check: $-1173 + 1196 = 23$, and the last row gives $391 = 17 \cdot 23$ and $299 = 13 \cdot 23$.
 
-**Exercise 5.1-4.** The number $kg$, with $g = \gcd(m, n)$, is a common divisor that every common divisor divides. For $k = 0$ both sides are $0$. Let $k > 0$. It divides $km$ and $kn$. By Bézout, $g = am + bn$, so $kg = a(km) + b(kn)$, and each common divisor of $km$ and $kn$ divides this combination, that is $kg$. When $m$ and $n$ are not both $0$, $kg$ is positive, so rule (iv) makes it the largest common divisor; when $m = n = 0$ both sides are $0$.
+**Exercise 5.1-4.** The number $kg$, with $g = \gcd(m, n)$, is a common divisor that every common divisor divides. For $k = 0$ both sides are $0$, so let $k > 0$. Since $g$ divides $m$ and $n$, the number $kg$ divides $km$ and $kn$. By Bézout, $g = am + bn$, so $kg = a(km) + b(kn)$, and each common divisor of $km$ and $kn$ divides this combination, that is $kg$. When $m$ and $n$ are not both $0$, $kg$ is positive, so rule (iv) makes it the largest common divisor; when $m = n = 0$ both sides are $0$.
 
-A second proof: the run of Euclid's algorithm on $(km, kn)$ is the run on $(m, n)$ with every number multiplied by $k$, since $(km) \bmod (kn) = k (m \bmod n)$ for $k > 0$ (Section 4.3).
+A second proof: the run of Euclid's algorithm on $(km, kn)$ is the run on $(m, n)$ with every number multiplied by $k$, since $(km) \bmod (kn) = k (m \bmod n)$ for $k > 0$ (Section 4.3); so the last nonzero number of the run is $k$ times the last nonzero number of the run on $(m, n)$, that is $k \gcd(m, n)$.
 
 **Exercise 5.1-5.** A gcd is a minimum of exponents and an lcm a maximum, so check one prime at a time (Section 5.2). Fix a prime $p$ and let $x$, $y$, $z$ be the exponents of $p$ in $a$, $b$, $c$. The exponent of $p$ in $\gcd(ab, bc, ca)$ is $\min(x + y, y + z, z + x)$. The least of the three pairwise sums leaves out the largest of $x$, $y$, $z$, so it equals $x + y + z - \max(x, y, z)$. Hence the exponent of $p$ in $abc / \gcd(ab, bc, ca)$ is $\max(x, y, z)$, the exponent in $\operatorname{lcm}(a, b, c)$, for each $p$, and the two numbers are equal.
 
 For the example take $a = 4$, $b = 6$, $c = 10$. Then $\gcd(a, b, c) = 2$ and $\operatorname{lcm}(a, b, c) = 60$, with product $120$, but $abc = 240$. The formula gives $240 / \gcd(24, 60, 40) = 240 / 4 = 60$.
 
-**Exercise 5.1-6.** Every amount is $6i + 15j = 3(2i + 5j)$ with $i, j \ge 0$, so the question is which $k = 2i + 5j$ occur. The values $k = 0$ and $k = 2$ occur. The values $k = 1$ and $k = 3$ do not: $j = 0$ leaves an odd $k$ that is not $2i$, and $j \ge 1$ gives $k \ge 5$. Each even $k$ is $2i$ and each odd $k \ge 5$ is $5 + 2i$, so $k$ can be any nonnegative integer except $1$ and $3$, and the machine takes exactly the multiples of $3$ except $3$ and $9$. From $0$ to $60$ these are $0, 6, 12, 15, 18, 21, \dots, 57, 60$.
+**Exercise 5.1-6.** Every amount is $6i + 15j = 3(2i + 5j)$ with $i, j \ge 0$, so the question is which $k = 2i + 5j$ occur. The values $k = 0$ and $k = 2$ occur, but $k = 1$ and $k = 3$ do not: $j = 0$ leaves an odd $k$ that is not $2i$, and $j \ge 1$ gives $k \ge 5$. Each even $k$ is $2i$ and each odd $k \ge 5$ is $5 + 2i$, so $k$ can be any nonnegative integer except $1$ and $3$, and the machine takes exactly the multiples of $3$ except $3$ and $9$. From $0$ to $60$ these are $0, 6, 12, 15, 18, 21, \dots, 57, 60$.
 
 **Exercise 5.1-7.** The coefficients grow along the run, and those of the final zero row are exactly $n/g$ and $m/g$ up to sign, which bounds the row before. Number the rows $0, 1, \dots, t + 1$, with $r_0 = m$, $r_1 = n$, $r_t = g$ and $r_{t+1} = 0$. Row $j + 1$ is row $j - 1$ minus $q_j$ times row $j$, with $q_j = \lfloor r_{j-1} / r_j \rfloor \ge 1$; the output is $(a_t, b_t)$.
 
@@ -32,7 +32,7 @@ First, the signs alternate and the sizes grow. The column $a$ starts $a_0 = 1$, 
 
 Second, the last row. The number $D_j = a_j b_{j+1} - a_{j+1} b_j$ is $1$ for $j = 0$, and each pass changes its sign, since $a_{j+2} = a_j - q a_{j+1}$ and $b_{j+2} = b_j - q b_{j+1}$. So $D_t = \pm 1$, and $\gcd(a_{t+1}, b_{t+1}) = 1$. Now $a_{t+1} m + b_{t+1} n = r_{t+1} = 0$. Divide by $g$: $a_{t+1} (m/g) = -b_{t+1} (n/g)$, with $m/g \perp n/g$. So $n/g \mid a_{t+1}$ by the corollary on cancelling a coprime factor. Write $a_{t+1} = c \, n/g$; then $b_{t+1} = -c \, m/g$, and $c$ divides the coprime numbers $a_{t+1}$ and $b_{t+1}$, so $c = \pm 1$. Hence $|a_{t+1}| = n/g$ and $|b_{t+1}| = m/g$.
 
-Together, $|a_t| \le |a_{t+1}| = n/g$ and $|b_t| \le |b_{t+1}| = m/g$. The run on $(1517, 943)$ in Section 5.1 ends with the row $(-23, 37)$ and outputs $(5, -8)$, and $5 \le 943/23 = 41$, $8 \le 1517/23 = 66$. The bounds hold for each pair $m > n > 0$ with $m < 700$.
+Together, $|a_t| \le |a_{t+1}| = n/g$ and $|b_t| \le |b_{t+1}| = m/g$. The run on $(1517, 943)$ in Section 5.1 ends with the row $(-23, 37)$ and outputs $(5, -8)$; here $g = 41$, $n/g = 23$ and $m/g = 37$, and $5 \le 23$, $8 \le 37$. The bounds hold for each pair $m > n > 0$ with $m < 700$.
 
 ### Section 5.2: Primes and factorization
 
@@ -53,13 +53,15 @@ Each final zero needs a factor $2$ and a factor $5$, so the number of zeros is $
 $$\nu_3 = 674 + 224 + 74 + 24 + 8 + 2 = 1006.$$
 So the number of zeros is $\min(\lfloor 2017/2 \rfloor, 1006) = \min(1008, 1006) = 1006$, as direct computation of $2024!$ confirms.
 
-**Exercise 5.2-6.** The digit form of Legendre's formula with $p = 2$ says $\nu_2(n!) = n - s_2(n)$, because $p - 1 = 1$. The value is $n - 1$ exactly when $s_2(n) = 1$, that is when $n$ has a single $1$ digit in binary. So the answer is the powers of $2$: $n = 1, 2, 4, 8, \dots$.
+**Exercise 5.2-6.** A $1$ digit in place $i$ contributes $2^{i-k}$ to the $k$th term of Legendre's formula, and these contributions add up to $2^i - 1$. Write $n = \sum_i b_i 2^i$ with binary digits $b_i$. Then $\lfloor n/2^k \rfloor = \sum_{i \ge k} b_i 2^{i-k}$, since the digits below place $k$ add up to less than $2^k$. Summing over $k \ge 1$ and exchanging the sums,
+$$\nu_2(n!) = \sum_{k \ge 1} \left\lfloor \frac{n}{2^k} \right\rfloor = \sum_{i} b_i \sum_{k=1}^{i} 2^{i-k} = \sum_i b_i (2^i - 1) = n - s_2(n).$$
+This is the digit form of Legendre's formula for $p = 2$, where $p - 1 = 1$. The value is $n - 1$ exactly when $s_2(n) = 1$, that is when $n$ has a single $1$ digit in binary. So the answer is the powers of $2$: $n = 1, 2, 4, 8, \dots$.
 
 **Exercise 5.2-7.** The exponent of $p$ is a sum of terms $0$ or $1$ that stops at $p^k \le 2n$. By Legendre's formula,
 $$\nu_p\binom{2n}{n} = \nu_p((2n)!) - 2\nu_p(n!) = \sum_{k \ge 1} \left( \left\lfloor \frac{2n}{p^k} \right\rfloor - 2 \left\lfloor \frac{n}{p^k} \right\rfloor \right).$$
 For each real $x$, $\lfloor 2x \rfloor - 2\lfloor x \rfloor$ is $0$ or $1$: write $x = \lfloor x \rfloor + f$ with $0 \le f < 1$, and the value is $\lfloor 2f \rfloor$. So each term of the sum is $0$ or $1$. A term with $p^k > 2n$ is $0 - 0 = 0$. So $e$ is at most the number of $k \ge 1$ with $p^k \le 2n$, and then $p^e \le 2n$. Check: $\binom{20}{10} = 184756 = 2^2 \cdot 11 \cdot 13 \cdot 17 \cdot 19$, and each prime power is at most $20$.
 
-**Exercise 5.2-8.** Divisors pair off as $d$ and $n/d$, and only a divisor that is its own partner breaks the pairing. The map $d \mapsto n/d$ sends the set of positive divisors to itself, and applying it twice gives $d$ back. A divisor is paired with itself exactly when $d = n/d$, that is $d^2 = n$. So the other divisors come in pairs, and the number of divisors is odd if and only if some $d$ has $d^2 = n$. A second proof: the number of divisors $\prod_p (e_p + 1)$ is odd exactly when each $e_p$ is even.
+**Exercise 5.2-8.** Divisors pair off as $d$ and $n/d$, and only a divisor that is its own partner breaks the pairing. The map $d \mapsto n/d$ sends the set of positive divisors to itself, and applying it twice gives $d$ back. A divisor is paired with itself exactly when $d = n/d$, that is $d^2 = n$. So the other divisors come in pairs, and the number of divisors is odd if and only if some $d$ has $d^2 = n$. A second proof: the number of divisors $\prod_p (e_p + 1)$ is odd exactly when each $e_p$ is even, that is when $n$ is a square.
 
 ### Section 5.3: Congruences
 
@@ -83,7 +85,7 @@ For $105 = 3 \cdot 5 \cdot 7$, Law D says that $x^2 \equiv 1 \pmod{105}$ holds e
 $$x \equiv 1, 29, 34, 41, 64, 71, 76, 104 \pmod{105}.$$
 For example $29 \equiv -1 \pmod 3$, $29 \equiv -1 \pmod 5$ and $29 \equiv 1 \pmod 7$, and $29^2 = 841 = 8 \cdot 105 + 1$. They come in pairs $x$ and $105 - x$.
 
-**Exercise 5.3-8.** They say $r \mid a - b$ and $s \mid a - b$, that is $a - b$ is a common multiple of $r$ and $s$. By the theorem of Section 5.1 on the gcd times the lcm, the common multiples of $r$ and $s$ are exactly the multiples of $\operatorname{lcm}(r, s)$. So the two congruences hold together if and only if $\operatorname{lcm}(r, s) \mid a - b$. When $r \perp s$, $\operatorname{lcm}(r, s) = rs/\gcd(r, s) = rs$, which is Law D.
+**Exercise 5.3-8.** The two congruences say $r \mid a - b$ and $s \mid a - b$, that is $a - b$ is a common multiple of $r$ and $s$. By the theorem of Section 5.1 on the gcd times the lcm, the common multiples of $r$ and $s$ are exactly the multiples of $\operatorname{lcm}(r, s)$. So the two congruences hold together if and only if $\operatorname{lcm}(r, s) \mid a - b$. When $r \perp s$, $\operatorname{lcm}(r, s) = rs/\gcd(r, s) = rs$, which is Law D.
 
 ### Section 5.4: The theorems of Fermat, Euler and Wilson
 
@@ -93,11 +95,11 @@ For example $29 \equiv -1 \pmod 3$, $29 \equiv -1 \pmod 5$ and $29 \equiv 1 \pmo
 
 **Exercise 5.4-3.** Euler's theorem with $\varphi(100) = 40$ would do, but a shorter cycle exists: $7^2 = 49$ and $7^4 = 2401 \equiv 1 \pmod{100}$. Since $2026 = 506 \cdot 4 + 2$, $7^{2026} \equiv 7^2 = 49 \pmod{100}$. The last two digits are $49$.
 
-**Exercise 5.4-4.** Apply Fermat to each prime factor; the exponent $1104$ is a common multiple of $4$, $12$ and $16$. Let $a \perp 1105$. Then $a$ is coprime to each of $5$, $13$ and $17$. Fermat gives $a^4 \equiv 1 \pmod 5$, $a^{12} \equiv 1 \pmod{13}$ and $a^{16} \equiv 1 \pmod{17}$. The exponent $1104$ is a multiple of $4$, $12$ and $16$: $1104 = 4 \cdot 276 = 12 \cdot 92 = 16 \cdot 69$. So $a^{1104} \equiv 1$ modulo each of the three primes. The primes are pairwise coprime, so Law D, applied twice, gives $a^{1104} \equiv 1 \pmod{1105}$. A composite number with this property is called a Carmichael number. Check: all $\varphi(1105) = 4 \cdot 12 \cdot 16 = 768$ residues $a$ coprime to $1105$ satisfy $a^{1104} \equiv 1$.
+**Exercise 5.4-4.** Apply Fermat to each prime factor, and join the results by Law D. Let $a \perp 1105$. Then $a$ is coprime to each of $5$, $13$ and $17$. Fermat gives $a^4 \equiv 1 \pmod 5$, $a^{12} \equiv 1 \pmod{13}$ and $a^{16} \equiv 1 \pmod{17}$. The exponent $1104$ is a multiple of $4$, $12$ and $16$: $1104 = 4 \cdot 276 = 12 \cdot 92 = 16 \cdot 69$. So $a^{1104} \equiv 1$ modulo each of the three primes. The primes are pairwise coprime, so Law D, applied twice, gives $a^{1104} \equiv 1 \pmod{1105}$. A composite number with this property is called a Carmichael number. Check: all $\varphi(1105) = 4 \cdot 12 \cdot 16 = 768$ residues $a$ coprime to $1105$ satisfy $a^{1104} \equiv 1$.
 
 **Exercise 5.4-5.** The product formula limits the primes that can divide $n$. Let $\varphi(n) = 12$ and $p \mid n$. Then $p - 1$ divides $\varphi(n)$ by the product formula, so $p - 1 \in \{1, 2, 3, 4, 6, 12\}$ and $p \in \{2, 3, 5, 7, 13\}$. Also $p^2 \mid n$ forces $p \mid 12$, so only $2$ and $3$ can be squared.
 
-If $5 \mid n$, then $n = 5m$ with $5 \perp m$ and $\varphi(m) = 3$. No $m$ has $\varphi(m) = 3$: the value is $1$ for $m \le 2$ and even for $m \ge 3$. So $5 \nmid n$.
+If $5 \mid n$, then $n = 5m$ with $5 \perp m$, since $5^2 \nmid n$, and $\varphi(m) = 3$. No $m$ has $\varphi(m) = 3$: the value is $1$ for $m \le 2$ and even for $m \ge 3$. So $5 \nmid n$.
 
 If $13 \mid n$, then $n = 13m$ with $\varphi(m) = 1$, so $m \in \{1, 2\}$ and $n \in \{13, 26\}$. If $7 \mid n$ and $13 \nmid n$, then $n = 7m$ with $\varphi(m) = 2$ and $m$ built from $2$ and $3$: $m \in \{3, 4, 6\}$, and $n \in \{21, 28, 42\}$. Otherwise $n = 2^a 3^b$. With $a, b \ge 1$, $\varphi(n) = 2^{a-1} \cdot 2 \cdot 3^{b-1} = 2^a 3^{b-1} = 12$ gives $a = 2$, $b = 2$, $n = 36$. With $b = 0$, $\varphi(n) = 2^{a-1}$ is a power of $2$; with $a = 0$, $\varphi(n) = 2 \cdot 3^{b-1}$ is not $12$. So the answer is $n \in \{13, 21, 26, 28, 36, 42\}$. Among $n \le 200$ these are the only six values with $\varphi(n) = 12$.
 

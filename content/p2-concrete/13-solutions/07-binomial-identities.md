@@ -26,7 +26,7 @@ since $(-1)^{k-1}(-1)^{n-k-1} = (-1)^n$. Sum over $0 \le k \le n$ and use the co
 
 **Exercise 7.1-5.** With $r = m = n = 0$ and $s = 1$ the left side has the one term $\binom00\binom10 = 1$, and the right side is $\binom{2}{1} = 2$. In the proof, $N = 2$ and the right side counts the sets $\{1\}$ and $\{2\}$. For $X = \{1\}$ the element of rank $1$ is $x = 1$, and $k = x - s - 1 = -1$. This value lies outside the range $0 \le k \le r$ of the sum. So the step that fails is the claim $k \ge n - s \ge 0$, which needs $n \ge s$: the set $\{1\}$ is not counted on the left.
 
-**Exercise 7.1-6.** Put $j = n - k$. Then $(-1)^k = (-1)^{n-j}$, $\binom{n}{k} = \binom{n}{j}$ and $\binom{2n-k}{n} = \binom{n+j}{n}$, so the sum is
+**Exercise 7.1-6.** The index $k$ sits in an upper index with a minus sign, so reverse the order of summation; then it runs upward, and the sum is an instance of the negated form. Put $j = n - k$. Then $(-1)^k = (-1)^{n-j}$, $\binom{n}{k} = \binom{n}{j}$ and $\binom{2n-k}{n} = \binom{n+j}{n}$, so the sum is
 $$\sum_j \binom{n}{j}\binom{n+j}{n}(-1)^{n-j}.$$
 The negated form of Vandermonde's convolution with $r = n$, $s = n$ and the lower index $n$ gives $\binom{n}{n-n} = \binom{n}{0} = 1$.
 

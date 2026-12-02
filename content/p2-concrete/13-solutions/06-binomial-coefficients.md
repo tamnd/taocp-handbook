@@ -38,7 +38,7 @@ The even factors are $2 \cdot 1, 2 \cdot 2, \dots, 2 \cdot n$, with product $2^n
 $$\frac{\binom{n}{k+1}}{\binom{n}{k}} = \frac{n!}{(k + 1)!\,(n - k - 1)!} \cdot \frac{k!\,(n - k)!}{n!} = \frac{n - k}{k + 1}.$$
 The ratio is greater than $1$ when $n - k > k + 1$, that is $k < (n - 1)/2$; it equals $1$ when $k = (n - 1)/2$; and it is less than $1$ when $k > (n - 1)/2$. So the row increases strictly up to $k = \lfloor n/2 \rfloor$ and then decreases strictly, with one tie between $k = (n - 1)/2$ and $k + 1 = (n + 1)/2$ when $n$ is odd. The largest entry is $\binom{n}{\lfloor n/2 \rfloor}$, which equals $\binom{n}{\lceil n/2 \rceil}$. Row $10$ has its largest entry $\binom{10}{5} = 252$; row $9$ has the two largest entries $\binom{9}{4} = \binom{9}{5} = 126$.
 
-**Exercise 6.2-4.** A path through $(3, 2)$ splits there into two paths. The first goes from $(0, 0)$ to $(3, 2)$ in $5$ steps, $2$ of them up, so there are $\binom{5}{2} = 10$ choices. The second part goes $3$ right and $2$ up, again $\binom{5}{2} = 10$ choices. The product is $100$, which is less than half of all $210$ paths.
+**Exercise 6.2-4.** A path through $(3, 2)$ splits there into two paths, which can be chosen independently. The first goes from $(0, 0)$ to $(3, 2)$ in $5$ steps, $2$ of them up, so there are $\binom{5}{2} = 10$ choices. The second goes from $(3, 2)$ to $(6, 4)$, $3$ steps right and $2$ up, again $\binom{5}{2} = 10$ choices. The product is $100$, which is less than half of all $210$ paths.
 
 **Exercise 6.2-5.** Multiply out $\binom{r}{4} = r(r - 1)(r - 2)(r - 3)/24$: $r(r - 1) = r^2 - r$ and $(r - 2)(r - 3) = r^2 - 5r + 6$, so the product is $r^4 - 6r^3 + 11r^2 - 6r$, and
 $$\binom{r}{4} = \frac{r^4 - 6r^3 + 11r^2 - 6r}{24}.$$
@@ -58,7 +58,7 @@ At $r = 4$: $(256 - 384 + 176 - 24)/24 = 1$. At $r = 5$: $(625 - 750 + 275 - 30)
 $$(2x - 3)^4 = \sum_{k=0}^{4} \binom{4}{k}(2x)^k(-3)^{4-k} = 16x^4 - 96x^3 + 216x^2 - 216x + 81.$$
 The coefficients are $1 \cdot 16$, $4 \cdot 8 \cdot (-3)$, $6 \cdot 4 \cdot 9$, $4 \cdot 2 \cdot (-27)$ and $1 \cdot 81$. Check at $x = 1$: $(-1)^4 = 1 = 16 - 96 + 216 - 216 + 81$.
 
-**Exercise 6.3-4.** The values at $k = 1, 2, 3$ give $c = 1$, then $8 = b + 2c$, so $b = 6$, then $27 = a + 3b + 3c$, so $a = 6$. Both sides are polynomials of degree $3$ in $k$ that agree at $k = 0, 1, 2, 3$, so they are equal:
+**Exercise 6.3-4.** Since $\binom{k}{j} = 0$ for $0 \le k < j$, the values at $k = 1, 2, 3$ bring in one unknown at a time: they give $c = 1$, then $8 = b + 2c$, so $b = 6$, then $27 = a + 3b + 3c$, so $a = 6$. Both sides are polynomials of degree $3$ in $k$ that agree at $k = 0, 1, 2, 3$, so they are equal:
 $$k^3 = 6\binom{k}{3} + 6\binom{k}{2} + \binom{k}{1}.$$
 Sum over $0 \le k \le n$ with upper summation:
 $$\sum_{k=0}^{n} k^3 = 6\binom{n + 1}{4} + 6\binom{n + 1}{3} + \binom{n + 1}{2}.$$

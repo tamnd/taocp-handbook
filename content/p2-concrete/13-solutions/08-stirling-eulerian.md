@@ -12,7 +12,7 @@ reviewed_by: []
 
 **Exercise 8.1-1.** Each entry of row $7$ comes from row $6$, which is $0, 1, 31, 90, 65, 15, 1$. The recurrence ${7 \brace k} = k{6 \brace k} + {6 \brace k-1}$ gives ${7 \brace 1} = 1$, ${7 \brace 2} = 2 \cdot 31 + 1 = 63$, ${7 \brace 3} = 3 \cdot 90 + 31 = 301$, ${7 \brace 4} = 4 \cdot 65 + 90 = 350$, ${7 \brace 5} = 5 \cdot 15 + 65 = 140$, ${7 \brace 6} = 6 \cdot 1 + 15 = 21$ and ${7 \brace 7} = 1$. So the row $n = 7$ is $0, 1, 63, 301, 350, 140, 21, 1$, with the sum $877$.
 
-**Exercise 8.1-2.** Only the term $0^n$ of the explicit formula vanishes for $n \ge 1$. With $m = 3$ it gives $6{n \brace 3} = 3^n - 3 \cdot 2^n + 3 \cdot 1^n - 0^n$. For $n \ge 1$ the last term is $0$, so ${n \brace 3} = \frac16(3^n - 3 \cdot 2^n + 3)$. For $n = 4$ this is $\frac16(81 - 48 + 3) = 6$, as in the table.
+**Exercise 8.1-2.** The explicit formula with $m = 3$ has four terms, and for $n \ge 1$ the last of them vanishes. The formula gives $6{n \brace 3} = 3^n - 3 \cdot 2^n + 3 \cdot 1^n - 0^n$. For $n \ge 1$ the last term is $0$, so ${n \brace 3} = \frac16(3^n - 3 \cdot 2^n + 3)$. For $n = 4$ this is $\frac16(81 - 48 + 3) = 6$, as in the table.
 
 **Exercise 8.1-3.** An assignment is a function from the $5$ people to the $3$ rooms, and no room stays empty exactly when the function is onto. By the explicit formula there are $3!{5 \brace 3} = 6 \cdot 25 = 150$ such functions. The formula $3^5 - 3 \cdot 2^5 + 3 = 150$ gives the same number directly.
 
@@ -84,5 +84,5 @@ For $N = 4$ this is $4 + 10 = 14 = 0 + 1 + 4 + 9$.
 
 **Exercise 8.4-6.** Symmetry gives a second form of the sum, and adding the two forms removes $k$. By the symmetry, $\sum_k k\left\langle {n \atop k} \right\rangle = \sum_k (n-1-k)\left\langle {n \atop k} \right\rangle$. Add the two forms: $2\sum_k k\left\langle {n \atop k} \right\rangle = (n-1)\sum_k \left\langle {n \atop k} \right\rangle = (n-1)\,n!$. So the sum is $\frac{n!\,(n-1)}{2}$, and the mean number of ascents is $\frac{n-1}{2}$. Another way: each of the $n - 1$ places is an ascent in exactly half of the permutations, since the swap of the two entries at that place changes an ascent there into a descent.
 
-**Exercise 8.4-7.** The second identity needs the values $m!{4 \brace m}$ for $m = 0, \dots, 4$ are $0$, $1$, $14$, $36$ and $24$. The second identity with $n = 4$ and $k = 1$ is
+**Exercise 8.4-7.** The second identity needs the values $m!{4 \brace m}$ for $m = 0, \dots, 4$, which are $0$, $1$, $14$, $36$ and $24$. The second identity with $n = 4$ and $k = 1$ is
 $$\left\langle {4 \atop 1} \right\rangle = \sum_m m!{4 \brace m}\binom{4-m}{1}(-1)^{3-m} = 1 \cdot 3 - 14 \cdot 2 + 36 \cdot 1 - 24 \cdot 0 = 3 - 28 + 36 = 11.$$
