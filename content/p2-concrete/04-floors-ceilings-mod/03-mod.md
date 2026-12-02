@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Divide an integer $x$ by a positive integer $y$ and a quotient and a remainder come out. Angles, clock times and memory addresses all reduce in this way, and they are not always integers or positive. The remedy is to define the remainder $x \bmod y$ for all real numbers $x$ and $y$, with no condition on the signs and a value also for $y = 0$. One formula does it, and the floor of Section 4.2 does all the work. The general form pays off in the distributive law $c(x \bmod y) = (cx) \bmod (cy)$, which moves freely between integers and reals.
+Divide an integer $x$ by a positive integer $y$ and a quotient and a remainder come out. Angles, clock times and memory addresses all reduce in this way, but angles are not integers and offsets can be negative, so the remedy is to define the remainder $x \bmod y$ for all real numbers $x$ and $y$, with no condition on the signs and a value also for $y = 0$. One formula does it, and the floor of Section 4.2 does all the work. The general form pays off in the distributive law $c(x \bmod y) = (cx) \bmod (cy)$, which moves freely between integers and reals.
 
 **Definition P2.4.42 (mod).** Let $x$ and $y$ be real. If $y \ne 0$, then
 
@@ -35,7 +35,7 @@ In particular $x \bmod y = x$ when $0 \le x < y$, and $|x \bmod y| < |y|$.
 
 Lean: `TAOCP.floor_mul_add_kmod` states $y \lfloor x/y \rfloor + x \bmod y = x$; for $y > 0$ the range is `Int.sub_floor_div_mul_nonneg` and `Int.sub_floor_div_mul_lt` (proved in Mathlib). The range for $y < 0$ is not yet stated for `TAOCP.kmod`.
 
-*Proof.* Multiply the bracket for $x/y$ by $y$, and reverse the inequalities when $y$ is negative. The first claim is the definition. Let $q = \lfloor x/y \rfloor$, so $0 \le x/y - q < 1$. If $y > 0$, multiply by $y$: $0 \le x - qy < y$. If $y < 0$, multiplication by $y$ reverses the inequalities: $y < x - qy \le 0$. If $0 \le x < y$, then $\lfloor x/y \rfloor = 0$ and $x \bmod y = x$. $\square$
+*Proof.* The idea is to multiply the bracket for $x/y$ by $y$. The first claim is the definition. Let $q = \lfloor x/y \rfloor$, so $0 \le x/y - q < 1$. If $y > 0$, multiply by $y$: $0 \le x - qy < y$. If $y < 0$, multiplication by $y$ reverses the inequalities: $y < x - qy \le 0$. If $0 \le x < y$, then $\lfloor x/y \rfloor = 0$ and $x \bmod y = x$. $\square$
 
 The range and the multiple of $y$ pin the remainder down, and this is the form to use in proofs.
 
@@ -80,7 +80,7 @@ Lean: `TAOCP.kmod_intCast_natCast` states that `kmod a d` is `a % d` (the remain
 
 *Proof.* The quotient $\lfloor a/b \rfloor$ is an integer, so $a - b\lfloor a/b \rfloor$ is an integer. For $b > 0$ this is the theorem on integer quotients of Section 4.2. Lean's `Int.fdiv a b` is defined as the floor of $a/b$ for $b \ne 0$ and as $0$ for $b = 0$, and `Int.fmod a b` is $a - b \cdot$ `Int.fdiv a b`, which is the definition of this section in both cases. $\square$
 
-**Example P2.4.53.** Programming languages differ for negative operands. For the pairs $(a, b) = (7, 3), (-7, 3), (7, -3), (-7, -3)$, the operation of this section gives the remainders $1, 2, -2, -1$. Lean's `Int.emod` (the operator `%` on `Int`, also used by Mathlib) gives $1, 2, 1, 2$: its remainder is never negative. The truncating remainder `Int.tmod`, which is the `%` of C and Java, gives $1, -1, 1, -1$: its remainder has the sign of $a$. All three agree when $a \ge 0$ and $b > 0$.
+**Example P2.4.53.** Three remainders are in common use, and four pairs of signs tell them apart. For the pairs $(a, b) = (7, 3), (-7, 3), (7, -3), (-7, -3)$, the operation of this section gives the remainders $1, 2, -2, -1$. Lean's `Int.emod` (the operator `%` on `Int`, also used by Mathlib) gives $1, 2, 1, 2$: its remainder is never negative. The truncating remainder `Int.tmod`, which is the `%` of C and Java, gives $1, -1, 1, -1$: its remainder has the sign of $a$. All three agree when $a \ge 0$ and $b > 0$.
 
 Sums and nested remainders reduce to the characterization, since each step changes a number by a multiple of $z$.
 
@@ -91,11 +91,11 @@ Sums and nested remainders reduce to the characterization, since each step chang
 
 Lean: for integers, `Int.add_emod`, `Int.emod_emod_of_dvd` and `Int.fmod_fmod_of_dvd` (proved in Lean core).
 
-*Proof.* Both parts check that two numbers differ by a multiple of $z$ and then invoke part 3 of the characterization. If $z = 0$, both parts say $x + x' = x + x'$ and $x = x$. Let $z \ne 0$. For part 1, $x - x \bmod z$ and $x' - x' \bmod z$ are integer multiples of $z$, so the two numbers $x + x'$ and $x \bmod z + x' \bmod z$ differ by a multiple of $z$. Part 3 of the characterization gives equal remainders. For part 2, $x - x \bmod mz$ is an integer multiple of $mz$, so it is an integer multiple of $z$; part 3 of the characterization again gives the claim. $\square$
+*Proof.* If $z = 0$, both parts say $x + x' = x + x'$ and $x = x$. Let $z \ne 0$. For part 1, $x - x \bmod z$ and $x' - x' \bmod z$ are integer multiples of $z$, so the two numbers $x + x'$ and $x \bmod z + x' \bmod z$ differ by a multiple of $z$. Part 3 of the characterization gives equal remainders. For part 2, $x - x \bmod mz$ is an integer multiple of $mz$, so it is an integer multiple of $z$; part 3 of the characterization again gives the claim. $\square$
 
 ### Proof
 
-The definition of $x \bmod y$ is one line, and each law of this section follows from the bracket $0 \le x/y - \lfloor x/y \rfloor < 1$ of Section 4.2. The theorem on the range multiplies the bracket by $y$; the characterization adds uniqueness; the distributive law notes that the quotient $x/y$ does not change when both numbers are multiplied by $c$. The value $x \bmod 0 = x$ is the one that keeps the distributive law true for $c = 0$ and for $y = 0$, and it agrees with Lean's convention $x/0 = 0$.
+Each law of this section comes from the bracket $0 \le x/y - \lfloor x/y \rfloor < 1$ of Section 4.2, multiplied by $y$, or from the fact that $x/y$ does not change when both numbers are multiplied by $c \ne 0$. The value $x \bmod 0 = x$ is the one that keeps the distributive law true for $c = 0$ and for $y = 0$, and it agrees with Lean's convention $x/0 = 0$.
 
 A remainder is determined by two facts: the difference $x - r$ is a multiple of $y$, and $r$ lies in the half open interval $J_y$. Each law about sums, products or nested remainders checks the first fact and reads off the second.
 
@@ -111,7 +111,7 @@ A remainder is determined by two facts: the difference $x - r$ is a multiple of 
 
 ### Exercises
 
-Exercises 1 and 2 are drills with the signs of the operands, and Exercises 6 and 10 use the distributive law to avoid a computation. Exercises 3, 4 and 9 relate $x \bmod y$ to $(-x) \bmod y$, to the fractional part and to the ceiling. Exercise 5 asks for a proof for integers and a counterexample for reals, Exercise 7 is the estimate behind Euclid's algorithm, and Exercise 8 introduces the sawtooth function.
+Exercises 1 and 2 drill the signs and come first. Exercises 3, 4, 9 and 10 are short proofs that test the characterization and the distributive law, and Exercise 6 uses that law to turn a remainder of decimals into one of integers. Exercise 5 marks where the integer rules stop holding for reals. Exercise 7 is the estimate behind the speed of Euclid's algorithm, and Exercise 8 introduces the sawtooth function, from which the Dedekind sums of Section 4.4 are built.
 
 1. [05] Find $13 \bmod 5$, $(-13) \bmod 5$, $13 \bmod (-5)$, $(-13) \bmod (-5)$ and $13 \bmod 0$.
 
@@ -135,10 +135,10 @@ Exercises 1 and 2 are drills with the signs of the operands, and Exercises 6 and
 
 ### Lean
 
-TAOCP/Notation defines the operation of this section in a field with a linear order and a floor function, exactly by the formula of the definition. It proves that the operation unfolds to that formula, that $x \bmod 0 = x$, that $y \lfloor x/y \rfloor + x \bmod y = x$, and that for a natural divisor it agrees with the integer remainder `Int.emod`. The fractional part is Mathlib's, with the lemmas that $x = \lfloor x \rfloor + \{x\}$ and $0 \le \{x\} < 1$ and its behaviour under adding an integer.
+TAOCP/Notation defines the operation by the formula of the definition, in any linearly ordered field with a floor function, and proves that $x \bmod 0 = x$, that $y \lfloor x/y \rfloor + x \bmod y = x$, and that for a natural divisor the operation agrees with the integer remainder `Int.emod`. The fractional part and its basic laws are Mathlib's.
 
-Lean core has two remainders on the integers, and only one of them is $a \bmod b$. The remainder written `%` is never negative, so it differs from $a \bmod b$ when $b < 0$. The remainder of floor division, `Int.fmod`, is $a \bmod b$ for all integers $a$ and $b$, and agrees with `%` when $b \ge 0$. The range of the remainder for $y < 0$, the characterization and the distributive law are not yet stated for the operation of TAOCP/Notation, only for the integer remainders of the library.
+Lean core has two remainders on the integers, and only one of them is $a \bmod b$. The remainder written `%` is never negative, so it differs from $a \bmod b$ when $b < 0$ and $b$ does not divide $a$. The remainder of floor division, `Int.fmod`, is $a \bmod b$ for all integers $a$ and $b$, and agrees with `%` when $b \ge 0$. The range of the remainder for $y < 0$, the characterization and the distributive law are not yet stated for the operation of TAOCP/Notation, only for the integer remainders of the library.
 
 ### Notes and history
 
-Gauss introduced congruences in 1801, and the remainder of a division is as old as arithmetic. The binary operation $x \bmod y$ for all real arguments is younger. TAOCP 1.2.4 defines it by the formula of this section, with the convention $x \bmod 0 = x$, and points out the distributive law; GKP94, Section 3.4, studies the operation further. The sign conventions of programming languages were settled one language at a time. Most hardware divides with truncation, so C and Java give the remainder the sign of the dividend, while Python, Haskell (`mod`) and Lean's `Int.fmod` follow the floor and the sign of the divisor, as this section does.
+Gauss introduced congruences in 1801, and the remainder of a division is as old as arithmetic. The binary operation $x \bmod y$ for all real arguments is younger. TAOCP 1.2.4 defines it by the formula of this section, with the convention $x \bmod 0 = x$, and points out the distributive law; GKP94, Section 3.4, studies the operation further. Most hardware divides with truncation, so C and Java give the remainder the sign of the dividend, while Python, Haskell (`mod`) and Lean's `Int.fmod` follow the floor and the sign of the divisor, as this section does.

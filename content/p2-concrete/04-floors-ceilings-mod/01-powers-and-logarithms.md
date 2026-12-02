@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Counting the digits of a number, the halvings of a binary search or the growth of a running time all lead to the equation $b^x = y$ with $x$ unknown, and to ask for $x$ one must first know what $b^x$ means when $x$ is not a whole number. The meaning is built in three steps. Integer exponents need only the field operations. Rational exponents need roots, and roots need the completeness of the real numbers: each nonempty set of reals with an upper bound has a least upper bound. Real exponents need a limit. At each step the new definition agrees with the old one where both apply, and the laws of exponents stay true. The logarithm is then the inverse function of $x \mapsto b^x$.
+Counting the digits of a number or the halvings of a binary search leads to the equation $b^x = y$ with $x$ unknown, and to solve it one must first know what $b^x$ means when $x$ is not a whole number. The meaning is built in three steps. Integer exponents need only the field operations. Rational exponents need roots, and roots need the completeness of the real numbers: each nonempty set of reals with an upper bound has a least upper bound. Real exponents need a limit. At each step the new definition agrees with the old one where both apply, and the laws of exponents stay true. The logarithm is then the inverse function of $x \mapsto b^x$.
 
 **Definition P2.4.1 (integer powers).** Let $b$ be a number and $n$ an integer. For $n \ge 0$ the power $b^n$ is $1$ when $n = 0$ and $b^{n-1} \cdot b$ when $n > 0$. For $n < 0$ and $b \ne 0$ the power is $b^n = 1/b^{-n}$. The number $b$ is the *base* and $n$ is the *exponent*. In particular $0^0 = 1$.
 
@@ -31,19 +31,19 @@ for all $b, c$ when $m, n \ge 0$, and for $b, c \ne 0$ when $m$ or $n$ is negati
 
 Lean: Mathlib `pow_add`, `pow_mul` and `mul_pow` for natural exponents, and `zpow_add₀`, `zpow_mul` and `mul_zpow` for integer exponents and a nonzero base (proved in Mathlib).
 
-*Proof.* The idea is to prove the laws for natural exponents by induction on the recursive definition, and then to reach negative exponents by moving every negative power to the other side of an equation. First let $m, n \ge 0$. The first law holds for $n = 0$, and $b^{m+n+1} = b^{m+n} b = b^m b^n b = b^m b^{n+1}$, so it holds for all $n$ by induction. The second law follows from the first by induction on $n$: $(b^m)^{n+1} = b^{mn} b^m = b^{mn + m}$. The third law uses the commutative law: $(bc)^{n+1} = b^n c^n bc = b^{n+1} c^{n+1}$. Now let $b, c \ne 0$. The definition gives $b^{-n} = 1/b^n$ for every integer $n$, also for $n < 0$. For the first law with $m \ge 0 > n$ and $m + n \ge 0$, the natural case gives $b^{m+n} b^{-n} = b^m$, so $b^{m+n} = b^m / b^{-n} = b^m b^n$. The other cases of signs reduce to the natural case in the same way, by moving the negative powers to the other side. The second and third laws for negative exponents follow from $1/(xy) = (1/x)(1/y)$. $\square$
+*Proof.* Induction on the recursive definition gives the natural case, and negative powers are then moved to the other side of each equation. First let $m, n \ge 0$. The first law holds for $n = 0$, and $b^{m+n+1} = b^{m+n} b = b^m b^n b = b^m b^{n+1}$, so it holds for all $n$ by induction. The second law follows from the first by induction on $n$: $(b^m)^{n+1} = b^{mn} b^m = b^{mn + m}$. The third law uses the commutative law: $(bc)^{n+1} = b^n c^n bc = b^{n+1} c^{n+1}$. Now let $b, c \ne 0$. The definition gives $b^{-n} = 1/b^n$ for every integer $n$, also for $n < 0$. For the first law with $m \ge 0 > n$ and $m + n \ge 0$, the natural case gives $b^{m+n} b^{-n} = b^m$, so $b^{m+n} = b^m / b^{-n} = b^m b^n$. The other cases of signs reduce to the natural case in the same way. The second and third laws for negative exponents follow from $1/(xy) = (1/x)(1/y)$. $\square$
 
-A root such as $b^{1/q}$ is a number whose $q$th power is $b$, and the definition below says exactly that, for positive $b$ only.
+A root $b^{1/q}$ should be a number whose $q$th power is $b$, and for positive $b$ that is the definition.
 
 **Definition P2.4.5 (rational powers).** Let $b > 0$ be real and let $r = p/q$ be rational with integers $p$ and $q \ge 1$. The power $b^{p/q}$ is the unique real $y > 0$ with $y^q = b^p$. In particular $b^{1/q}$ is the positive $q$th root of $b$.
 
 Lean: Mathlib defines `b ^ x` for real `b` and `x` (`Real.rpow`); `Real.rpow_intCast` and `Real.rpow_natCast` show that it agrees with the integer power, and `Real.pow_rpow_inv_natCast` shows that $b^{1/q}$ is the $q$th root (proved in Mathlib).
 
-**Example P2.4.6.** The power $8^{2/3}$ is $4$, because $4 > 0$ and $4^3 = 64 = 8^2$. Likewise $27^{-1/3} = \frac{1}{3}$, because $\bigl(\frac{1}{3}\bigr)^3 = \frac{1}{27} = 27^{-1}$. The fraction need not be in lowest terms, and the answer does not depend on how it is written: $8^{4/6}$ is the positive $y$ with $y^6 = 8^4 = 4096$, and this is again $4$.
+**Example P2.4.6.** The power $8^{2/3}$ is $4$, because $4 > 0$ and $4^3 = 64 = 8^2$. Likewise $27^{-1/3} = \frac{1}{3}$, because $\bigl(\frac{1}{3}\bigr)^3 = \frac{1}{27} = 27^{-1}$. The fraction need not be in lowest terms: $8^{4/6}$ is the positive $y$ with $y^6 = 8^4 = 4096$, and this is again $4$.
 
 **Example P2.4.7.** The hypothesis $b > 0$ cannot be dropped. For $b = -8$ the fraction $\frac{1}{3}$ suggests the value $-2$, since $(-2)^3 = -8$. The same number written $\frac{2}{6}$ asks for $y$ with $y^6 = (-8)^2 = 64$, which gives $y = 2$ for $y > 0$ or $y = -2$. No single choice gives a function of the rational number $r$ that keeps all the laws of exponents.
 
-The root must exist, be unique and not depend on the fraction chosen, and the laws must be checked again.
+For $b > 0$ three things need proof: the root exists, it is unique, and it does not depend on how the fraction is written. Then the laws must be checked again.
 
 **Theorem P2.4.8 (laws of rational exponents).** The power $b^{p/q}$ is well defined: there is exactly one $y > 0$ with $y^q = b^p$, and $y$ depends only on the number $p/q$. For $b, c > 0$ and rational $r$ and $s$,
 
@@ -71,19 +71,19 @@ Lean: `Real.rpow`, with `Real.rpow_def_of_pos` ($b^x = e^{x \ln b}$ for $b > 0$,
 
 Lean: `Real.rpow_add`, `Real.rpow_mul`, `Real.mul_rpow`, `Real.strictMono_rpow_of_base_gt_one` and `Real.continuous_const_rpow` (proved in Mathlib).
 
-*Proof.* Let $b > 1$. The key fact is that $b^{1/n} \to 1$ as $n \to \infty$; it makes the rational powers just below and just above $x$ close together, and everything else is squeezing. Write $b^{1/n} = 1 + t_n$ with $t_n > 0$. Bernoulli's inequality $(1 + t)^n \ge 1 + nt$ for $t \ge 0$, which follows by induction on $n$, gives $b \ge 1 + n t_n$, so $0 < t_n \le (b - 1)/n$.
+*Proof.* Let $b > 1$. The key fact is that $b^{1/n} \to 1$ as $n \to \infty$, so that rational powers just below and just above $x$ are close; the rest is squeezing. Write $b^{1/n} = 1 + t_n$ with $t_n > 0$. Bernoulli's inequality $(1 + t)^n \ge 1 + nt$ for $t \ge 0$, which follows by induction on $n$, gives $b \ge 1 + n t_n$, so $0 < t_n \le (b - 1)/n$.
 
 Let $x$ be real and let $r \le x \le s$ be rationals with $s - r \le 1/n$. Then $0 \le b^s - b^r = b^r (b^{s-r} - 1) \le b^s t_n$. So the least upper bound of the $b^r$ with $r \le x$ equals the greatest lower bound of the $b^s$ with $s \ge x$. The product law follows: for rationals $r \le x$ and $r' \le y$, $b^r b^{r'} = b^{r+r'} \le b^{x+y}$, so $b^x b^y \le b^{x+y}$; the same argument with rationals above $x$ and $y$ gives $b^x b^y \ge b^{x+y}$. For $x < y$, choose rationals $x < r < s < y$; then $b^x \le b^r < b^s \le b^y$. For continuity at $x$, $|b^{x+h} - b^x| = b^x |b^h - 1|$, and for $|h| \le 1/n$ this is at most $b^x \max(t_n, 1 - b^{-1/n}) \le b^x t_n$, which tends to $0$. For the limits, $b^n = (1 + (b-1))^n \ge 1 + n(b-1) \to \infty$, and $b^{-n} = 1/b^n \to 0$. The intermediate value theorem now shows that each $y > 0$ is a value $b^x$. The law $(b^x)^y = b^{xy}$ holds for rational $y$ by the rational laws and continuity in $x$; for real $y$ it follows by continuity in $y$. The law for $(bc)^x$ follows in the same way. The cases $b = 1$ and $b < 1$ reduce to $b > 1$ by the definition. $\square$
 
-The bijection $x \mapsto b^x$ onto the positive reals has an inverse, which answers the question "to which power must $b$ be raised?"
+A bijection has an inverse, and the inverse of $x \mapsto b^x$ answers the question "to which power must $b$ be raised to give $y$?"
 
 **Definition P2.4.13 (logarithm).** Let $b > 0$ with $b \ne 1$, and let $y > 0$. The *logarithm* of $y$ to the base $b$ is the unique real number $x = \log_b y$ with $b^x = y$.
 
 Lean: `Real.logb b y`, defined as $\ln y / \ln b$; `Real.rpow_logb` states $b^{\log_b y} = y$ (proved in Mathlib).
 
-**Example P2.4.14.** The values $\log_2 1024 = 10$ and $\log_{10} 0.001 = -3$ read off the exponent directly, and $\log_{1/2} 8 = -3$ because $\bigl(\frac{1}{2}\bigr)^{-3} = 8$. A logarithm is an exponent: the question "$\log_b y = ?$" is the question "to which power must $b$ be raised to give $y$?".
+**Example P2.4.14.** The values $\log_2 1024 = 10$ and $\log_{10} 0.001 = -3$ read off the exponent directly, and $\log_{1/2} 8 = -3$ because $\bigl(\frac{1}{2}\bigr)^{-3} = 8$; a base below $1$ turns large numbers into negative logarithms.
 
-**Example P2.4.15.** Bounds on a logarithm come from comparing powers. From $2^{10} = 1024 > 10^3$ it follows that $10 \log_{10} 2 > 3$, so $\log_{10} 2 > 0.3$. In the same way $2^{13} = 8192 < 10^4$ gives $\log_{10} 2 < \frac{4}{13} = 0.3077$. To five places, $\log_{10} 2 = 0.30103$, so two comparisons already fix the first digit after the point.
+**Example P2.4.15.** Bounds on a logarithm come from comparing powers. From $2^{10} = 1024 > 10^3$ it follows that $10 \log_{10} 2 > 3$, so $\log_{10} 2 > 0.3$. In the same way $2^{13} = 8192 < 10^4$ gives $\log_{10} 2 < \frac{4}{13} = 0.3077$. To five places, $\log_{10} 2 = 0.30103$, so two comparisons of integers already fix the first two digits after the point.
 
 Since $b^{u+v} = b^u b^v$, the logarithm turns products into sums.
 
@@ -95,7 +95,7 @@ For $b > 1$ the function $\log_b$ is strictly increasing and continuous on the p
 
 Lean: `Real.logb_mul`, `Real.logb_rpow`, `Real.logb_self_eq_one`, `Real.logb_lt_logb_iff`, and for the natural logarithm `Real.log_mul`, `Real.log_rpow` and `Real.log_pow` (proved in Mathlib).
 
-*Proof.* Each law is a law of exponents seen from the other side. Let $u = \log_b x$ and $v = \log_b y$. Then $b^{u+v} = b^u b^v = xy$, so $\log_b(xy) = u + v$. Also $b^{cu} = (b^u)^c = x^c$, so $\log_b(x^c) = cu$. The values at $1$ and $b$ come from $b^0 = 1$ and $b^1 = b$. The inverse of a strictly increasing continuous bijection from $\mathbb{R}$ onto the positive reals is strictly increasing and continuous. For $b < 1$, $\log_b y = -\log_{1/b} y$. $\square$
+*Proof.* Read each law of exponents backwards. Let $u = \log_b x$ and $v = \log_b y$. Then $b^{u+v} = b^u b^v = xy$, so $\log_b(xy) = u + v$. Also $b^{cu} = (b^u)^c = x^c$, so $\log_b(x^c) = cu$. The values at $1$ and $b$ come from $b^0 = 1$ and $b^1 = b$. The inverse of a strictly increasing continuous bijection from $\mathbb{R}$ onto the positive reals is strictly increasing and continuous. For $b < 1$, $\log_b y = -\log_{1/b} y$. $\square$
 
 Three bases are used so often that they have names.
 
@@ -125,17 +125,17 @@ Logarithms count the digits of a number, and here the floor of the next section 
 
 Lean: `Nat.length_digits` states `(b.digits n).length = Nat.log b n + 1` for $b > 1$ and $n \ne 0$; `Nat.log b n` is $\lfloor \log_b n \rfloor$, with `Nat.pow_log_le_self` and `Nat.lt_pow_succ_log_self`, and `Real.floor_logb_natCast` connects `Real.logb` to the integer logarithm (proved in Mathlib).
 
-*Proof.* The idea is to bound a $d$-digit number between its smallest and largest values, which are $b^{d-1}$ and $b^d - 1$, and then to take logarithms. A number with the $d$ digits $a_{d-1} \ldots a_1 a_0$ in radix $b$ is $\sum_{0 \le j < d} a_j b^j$ with $0 \le a_j < b$. If $a_{d-1} \ge 1$, it is at least $b^{d-1}$. It is at most $\sum_{0 \le j < d} (b-1) b^j = b^d - 1 < b^d$. So $b^{d-1} \le n < b^d$, and there is only one such $d$ because the intervals $[b^{d-1}, b^d)$ are disjoint. Take logarithms: $d - 1 \le \log_b n < d$, which says $d - 1 = \lfloor \log_b n \rfloor$. For the ceiling, $n < b^d$ means $n + 1 \le b^d$, and $b^{d-1} \le n$ means $b^{d-1} < n + 1$. So $d - 1 < \log_b(n+1) \le d$, which says $d = \lceil \log_b(n+1) \rceil$. $\square$
+*Proof.* A $d$-digit number lies between $b^{d-1}$ and $b^d - 1$; take logarithms of these bounds. A number with the $d$ digits $a_{d-1} \ldots a_1 a_0$ in radix $b$ is $\sum_{0 \le j < d} a_j b^j$ with $0 \le a_j < b$. If $a_{d-1} \ge 1$, it is at least $b^{d-1}$. It is at most $\sum_{0 \le j < d} (b-1) b^j = b^d - 1 < b^d$. So $b^{d-1} \le n < b^d$, and there is only one such $d$ because the intervals $[b^{d-1}, b^d)$ are disjoint. Take logarithms: $d - 1 \le \log_b n < d$, which says $d - 1 = \lfloor \log_b n \rfloor$. For the ceiling, $n < b^d$ means $n + 1 \le b^d$, and $b^{d-1} \le n$ means $b^{d-1} < n + 1$. So $d - 1 < \log_b(n+1) \le d$, which says $d = \lceil \log_b(n+1) \rceil$. $\square$
 
 ### Proof
 
-Each law for real exponents is reduced to the law for rational exponents, which is reduced to the law for integer exponents, which is a matter of induction. Two facts about the real numbers do the work between the steps. Completeness gives the roots, and so the rational powers. The estimate $b^{1/n} - 1 \le (b-1)/n$, from Bernoulli's inequality, shows that the rational powers below $x$ and the rational powers above $x$ squeeze one number between them, and so gives the real powers with their continuity.
+Each law for real exponents is reduced to the law for rational exponents, which is reduced to the law for integer exponents, which is a matter of induction. Between the steps, completeness gives the roots and so the rational powers, and the estimate $b^{1/n} - 1 \le (b-1)/n$, from Bernoulli's inequality, shows that the rational powers below $x$ and the rational powers above $x$ squeeze one number between them, and so gives the real powers with their continuity.
 
 A shorter route, the one Mathlib takes, defines $\ln$ first as an integral or as the inverse of the exponential series, and then sets $b^x = e^{x \ln b}$. The laws of exponents then follow from the single law $e^{u+v} = e^u e^v$. The route of this section needs no series and no integrals, and it shows why $b^x$ for irrational $x$ is the number that rational exponents approximate.
 
 ### Examples
 
-**Example P2.4.22.** The binary digits of $\lg 3$ can be found by repeated squaring, and the example shows that a logarithm needs no table. Since $3 = 2 \cdot 1.5$, $\lg 3 = 1 + \lg 1.5$, and $\lg 1.5$ lies in $[0, 1)$. For a number $y$ in $[1, 2)$ write $\lg y = 0.c_1 c_2 c_3 \ldots$ in binary. Then $\lg(y^2) = 2 \lg y = c_1 . c_2 c_3 \ldots$, so $c_1 = 1$ exactly when $y^2 \ge 2$. In that case replace $y$ by $y^2/2$, whose binary logarithm is $0.c_2 c_3 \ldots$; otherwise replace $y$ by $y^2$. Start with $y = 1.5$:
+**Example P2.4.22.** A logarithm needs no table: the binary digits of $\lg 3$ come out of repeated squaring. Since $3 = 2 \cdot 1.5$, $\lg 3 = 1 + \lg 1.5$, and $\lg 1.5$ lies in $[0, 1)$. For a number $y$ in $[1, 2)$ write $\lg y = 0.c_1 c_2 c_3 \ldots$ in binary. Then $\lg(y^2) = 2 \lg y = c_1 . c_2 c_3 \ldots$, so $c_1 = 1$ exactly when $y^2 \ge 2$. In that case replace $y$ by $y^2/2$, whose binary logarithm is $0.c_2 c_3 \ldots$; otherwise replace $y$ by $y^2$. Start with $y = 1.5$:
 
 | step | $y^2$ | bit | new $y$ |
 |---|---|---|---|
@@ -156,11 +156,11 @@ So $\lg 1.5 = 0.10010101\ldots_2$, and the eight bits give $\frac{1}{2} + \frac{
 
 **Example P2.4.25.** All logarithms are proportional, by the change of base: for each $b > 1$, $\log_b n = \ln n / \ln b$. So a running time of $5 \lg n$ steps is the same as $7.213 \ln n$ steps, and statements about the growth of a logarithm, such as $\log_b n / n \to 0$, do not depend on the base. That is why the base is often left out of a logarithm inside $O$-notation.
 
-**Example P2.4.26.** The restriction to positive bases matters. The laws of exponents fail for a negative base with rational exponents, as the example after the definition of rational powers shows. They also fail for complex exponents with a careless choice of branch: the formula $(b^x)^y = b^{xy}$ with $b = e^{2\pi i}$, $x = 1$ and $y = \frac{1}{2}$ suggests $1 = 1^{1/2} = e^{\pi i} = -1$. With positive bases and real exponents, as here, no such trouble arises.
+**Example P2.4.26.** Example P2.4.7 showed the laws of exponents failing for a negative base with rational exponents. They also fail for complex exponents with a careless choice of branch: the formula $(b^x)^y = b^{xy}$ with $b = e^{2\pi i}$, $x = 1$ and $y = \frac{1}{2}$ suggests $1 = 1^{1/2} = e^{\pi i} = -1$. With positive bases and real exponents, as here, no such trouble arises.
 
 ### Exercises
 
-Exercises 1, 2 and 9 drill the definitions and laws. Exercise 3 asks for a proof of irrationality, and Exercise 4 then uses the value of $\lg 3$ to compare two large powers, with an error estimate. Exercises 5 and 6 are about the number of digits of a power and of a square, and Exercise 7 repeats the squaring method of Example P2.4.22 on a new number. Exercise 8 is the limit on which the proof of Theorem P2.4.12 rests.
+Start with Exercises 1, 2 and 9, which drill the laws. Exercises 4 to 7 compute with logarithms: comparing two powers, counting digits by Theorem P2.4.21, and extracting bits as in Example P2.4.22; Exercise 4 also asks how accurate a logarithm must be to decide a comparison. Exercise 3 explains why such computations never end, and Exercise 8 is a limit of the same kind as $b^{1/n} \to 1$, on which the proof of Theorem P2.4.12 rests.
 
 1. [10] Find $16^{3/4}$, $27^{-2/3}$, $\log_3 \frac{1}{81}$ and $\log_4 32$.
 
@@ -182,9 +182,9 @@ Exercises 1, 2 and 9 drill the definitions and laws. Exercise 3 asks for a proof
 
 ### Lean
 
-Mathlib proves every result of this section, but in a different order. It defines the real power through the exponential function, as $e^{x \ln b}$ for $b > 0$, and gets the laws of exponents from the single law for $e^{u+v}$; the integer powers, the logarithm to the base $b$, the change of base and the digit count of Theorem P2.4.21 are all in the library, the last stated with the integer logarithm.
+Mathlib proves the theorems of this section by the shorter route through $e^{x \ln b}$ described above, and it states the digit count of Theorem P2.4.21 with the integer logarithm.
 
-What is not stated in Lean is the construction used here, $b^x$ as a least upper bound of rational powers (Definition P2.4.9, the counterpart of equations 1.2.2(7) and 1.2.2(8)). That the two definitions give the same function is a short exercise, from the continuity of the library power in $x$ and the density of the rationals,.
+What is not stated in Lean is the construction used here, $b^x$ as a least upper bound of rational powers (Definition P2.4.9, the counterpart of equations 1.2.2(7) and 1.2.2(8)). That the two definitions give the same function is a short exercise, from the continuity of the library power in $x$ and the density of the rationals.
 
 ### Notes and history
 
