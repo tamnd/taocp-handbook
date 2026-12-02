@@ -509,7 +509,7 @@ The invariant is that every common divisor of $u,v$ over $\mathbb Z$ reduces to 
 
 The last example runs the whole chain of Berlekamp's method by hand, with every number small enough to check.
 
-**Example C4.4.6.2.27 (factoring a polynomial over $\mathbb F_2$ by hand).** Over $\mathbb F_2$ let $u=x^8+x^7+x^5+x^4+x^3+1$. The squarefree split, the matrix $Q$, the null space and Berlekamp's splitting give $u=(x+1)(x^2+x+1)^2(x^3+x+1)$.
+**Example C4.4.6.2.27 (factoring a polynomial over $\mathbb F_2$ by hand, added by C4).** Over $\mathbb F_2$ let $u=x^8+x^7+x^5+x^4+x^3+1$. The squarefree split, the matrix $Q$, the null space and Berlekamp's splitting give $u=(x+1)(x^2+x+1)^2(x^3+x+1)$.
 
 Node: 4.6.2-ex-f2 · Lean: not yet stated
 
