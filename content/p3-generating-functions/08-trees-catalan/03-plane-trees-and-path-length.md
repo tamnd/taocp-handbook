@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A file system, an outline and the parse tree of an expression are trees in which a node has any number of children, in a fixed order. Section 8.1 called them plane trees, and the cycle lemma counted them by their degrees. This section does two things with them. It shows that they are binary trees in disguise, by a change of viewpoint that costs nothing and that TAOCP uses to store any tree in the two links of a binary node. It then measures a tree by the sum of the distances of its nodes from the root, the quantity that is the cost of a search when the tree is a search tree, and finds the exact total of that cost over all trees of a given size.
+A file system, an outline and the parse tree of an expression are trees in which a node has any number of children, in a fixed order. Section 8.1 called them plane trees, and the cycle lemma counted them by their degrees. They are binary trees in disguise, by a change of viewpoint that costs nothing and that TAOCP uses to store any tree in the two links of a binary node. Once that is seen, the natural measure of a tree as a search structure, the sum of the distances of its nodes from the root, turns out to have an exact total over all trees of a given size, and the same total serves binary trees and plane trees.
 
 A *plane forest* is an ordered list of plane trees, possibly empty, and its *size* is the number of its nodes. A plane tree is a root together with a plane forest of subtrees.
 
@@ -48,7 +48,7 @@ The last statement follows by removing the root of a plane tree, which leaves a 
 
 The forests are also Dyck words. Write the word of a node as $U$, then the words of its children, then $D$.
 
-**Definition P3.8.86 (the word of a forest).** For a plane tree $T$ with the children forest $G$ let $w(T) = U\,w(G)\,D$, and for a forest $F = (T_1, \dots, T_r)$ let $w(F) = w(T_1)\cdots w(T_r)$. The *depth* of a node is its distance from its root in the forest, with the roots at depth $1$.
+**Definition P3.8.86 (the word of a forest).** For a plane tree $T$ with the children forest $G$ let $w(T) = U\,w(G)\,D$, and for a forest $F = (T_1, \dots, T_r)$ let $w(F) = w(T_1)\cdots w(T_r)$. The *depth* of a node of a forest is one more than its distance from the root of its tree, so that the roots are at depth $1$.
 
 Lean: no statement in the project (not yet stated).
 
@@ -105,7 +105,7 @@ Lean: no statement in the project (not yet stated).
 
 **Example P3.8.103.** For $n = 4$: $I_4 = 256 - 13 \cdot 14 = 74$ and $E_4 = 256 - 70 = 186 = 74 + 8 \cdot 14$.
 
-The mean of $I$ over the $C_n$ trees is $4^n/C_n - (3n+1)$, which grows like $n^{3/2}$ and not like $n \log n$ as it does for balanced trees. A tree drawn at random is far from balanced. The balanced trees have the least path length.
+The mean of $I$ over the $C_n$ trees is $4^n/C_n - (3n+1)$. Stirling's formula gives $C_n \sim 4^n/(\sqrt{\pi}\,n^{3/2})$, so the mean grows like $\sqrt{\pi}\,n^{3/2}$ and not like $n \log n$ as it does for balanced trees. A tree drawn at random is far from balanced. The balanced trees have the least path length.
 
 **Theorem P3.8.104 (the least path length).** Every binary tree of size $n \ge 1$ has $I(T) \ge \sum_{j=1}^{n} \lfloor \lg j \rfloor$, and equality holds for the tree whose nodes fill the levels in order, each level completely before the next begins. For $n = 2^k - 1$ the bound is $(k - 2)2^k + 2$.
 
@@ -113,7 +113,7 @@ Lean: no statement in the project (not yet stated).
 
 **Example P3.8.105.** For $n = 7 = 2^3 - 1$ the bound is $\sum \lfloor \lg j \rfloor = 0 + 1 + 1 + 2 + 2 + 2 + 2 = 10 = (3-2)\cdot 8 + 2$, and the full tree with three levels has $0 + 2 \cdot 1 + 4 \cdot 2 = 10$.
 
-**Example P3.8.106.** For $n = 4$ the bound is $0 + 1 + 1 + 2 = 4$, reached by a root with two children and one grandchild, and the other binary trees of size $4$ have a larger $I$ (the chain has $6$).
+**Example P3.8.106.** For $n = 4$ the bound is $0 + 1 + 1 + 2 = 4$. It is reached by the four trees in which the root has two children and one of them has a child, so the tree of the theorem is not the only one with the least path length; the other ten trees of size $4$ have a larger $I$, up to $6$ for a chain.
 
 The last total concerns the plane trees, not the binary trees, and its form is the same.
 
@@ -127,7 +127,7 @@ Lean: no statement in the project (not yet stated).
 
 ### Proof
 
-The rotation theorem is an induction on the size, as for $\varphi$. The size of $\rho(T)$ is the size of $T$: for $T = (L, R)$ the forest has the first tree with $1 + |\rho(L)|$ nodes and the rest has $|\rho(R)|$, so $|\rho(T)| = 1 + |L| + |R|$ by the hypothesis. A non-empty plane forest $F = (T_1, \dots, T_r)$ is $\rho(L, R)$ for exactly one pair: the first tree of $\rho(L, R)$ is a root over $\rho(L)$, so $\rho(L)$ is the forest of children of $T_1$, and $\rho(R)$ is $(T_2, \dots, T_r)$. By the induction hypothesis on the smaller sizes there is exactly one $L$ and exactly one $R$ with these images. So $F$ has exactly one preimage, and $\rho$ is a one-to-one map onto. The empty forest is the image of $\varnothing$ only. The count is $C_n$ by Theorem (the number of binary trees) of Section 8.1, and a plane tree with $n+1$ nodes is its root with a forest of size $n$. $\square$
+The rotation theorem is an induction on the size, as for $\varphi$. The size of $\rho(T)$ is the size of $T$: for $T = (L, R)$ the forest has the first tree with $1 + |\rho(L)|$ nodes and the rest has $|\rho(R)|$, so $|\rho(T)| = 1 + |L| + |R|$ by the hypothesis. A non-empty plane forest $F = (T_1, \dots, T_r)$ is $\rho(L, R)$ for exactly one pair: the first tree of $\rho(L, R)$ is a root over $\rho(L)$, so $\rho(L)$ is the forest of children of $T_1$, and $\rho(R)$ is $(T_2, \dots, T_r)$. By the induction hypothesis on the smaller sizes there is exactly one $L$ and exactly one $R$ with these images. So $F$ has exactly one preimage, and $\rho$ is a one-to-one map onto. The empty forest is the image of $\varnothing$ only. The count is $C_n$ by Theorem P3.8.4, and a plane tree with $n+1$ nodes is its root with a forest of size $n$. $\square$
 
 For the theorem on forests and Dyck words, first $w(\rho(T)) = \varphi(T)$ by induction: $w(\rho(\varnothing))$ is the empty word, and for $T = (L, R)$ the first tree of $\rho(T)$ is a root over $\rho(L)$, so $w(\rho(T)) = U\,w(\rho(L))\,D\,w(\rho(R)) = U\varphi(L)D\varphi(R) = \varphi(T)$. Since $\rho$ is a one-to-one map onto the forests of size $n$ and $\varphi$ is a one-to-one map onto the Dyck words of semilength $n$ (Section 8.2), the map $w = \varphi \circ \rho^{-1}$ is a one-to-one map onto the Dyck words. For the depth, let a node be at depth $d$ and look at the letters written before its $U$. Each ancestor of the node has had its $U$ written and not its $D$, since the $D$ of an ancestor comes after all the words of its descendants. Every other node has either its whole pair $U \dots D$ before the $U$ of this node or none of it. So the height just after the $U$ is the number of ancestors plus $1$, which is $d$. $\square$
 
@@ -165,12 +165,12 @@ By the computation above, $(1-s)/s^2 = \sum_n (4^n - \binom{2n}{n})z^n$, so $[z^
 
 ### Exercises
 
-Exercises 1 and 2 turn a binary tree into a forest and count forests with a given number of trees. Exercises 3 and 4 use the reflection of the ballot theorem for other thresholds and for the area under a path. Exercises 5, 6 and 7 concern the least and the greatest path length, and exercise 8 asks for the checks of the totals for small trees.
+Exercises 1 and 2 turn a binary tree into a forest and count forests with a given number of trees. Exercise 3 uses the reflection of the ballot theorem for another threshold, and Exercise 4 counts the returns of a path to the ground, which leads to a mean that stays bounded as $n$ grows. Exercises 5, 6 and 7 concern the least and the greatest path length, and exercise 8 asks for the checks of the totals for small trees.
 
 1. [10] Find the plane forest $\rho(T)$ for $T = ((\bullet, \varnothing), \bullet)$ and for $T = (\bullet, (\bullet, \bullet))$, and write down the Dyck word of each forest.
 2. [M25] Show that the number of plane forests of size $n$ with exactly $k$ trees is $\frac{k}{2n-k}\binom{2n-k}{n}$ for $1 \le k \le n$. Hint: delete the last $D$ of every tree of the word of the forest, and use the ballot theorem. Check $n = 4$: $5, 5, 3, 1$.
 3. [M22] Show that the number of words of $n$ letters $U$ and $n$ letters $D$ in which no prefix has more $D$'s than $U$'s plus $1$ is $\binom{2n}{n} - \binom{2n}{n+2}$, and that this is $C_{n+1}$.
-4. [M25] Show that the sum, over all Dyck words of semilength $n$, of the sums of their heights after each of the $2n$ steps is $4^n - \binom{2n}{n} - nC_n$. Check $n = 3$.
+4. [M25] A *return* of a Dyck word is a step after which the height is $0$. Show that the total number of returns, over all Dyck words of semilength $n \ge 1$, is $\frac{3}{2n+1}\binom{2n+1}{n-1}$, and that the mean number of returns is $\frac{3n}{n+2}$, which tends to $3$. Check $n = 3$. Hint: a word with $k$ returns is the word of a forest of $k$ trees.
 5. [M20] Show that $\sum_{j=1}^{n}\lfloor \lg j\rfloor = (n+1)q - 2^{q+1} + 2$ for $q = \lfloor \lg n \rfloor$.
 6. [M25] Show that a binary tree with $m \ge 2$ empty subtrees (that is, with $m - 1$ nodes) has $E(T) \ge mq + 2(m - 2^q)$ for $q = \lfloor \lg m \rfloor$, with equality for some tree.
 7. [M20] Show that the maximum of $I(T)$ over binary trees of size $n \ge 1$ is $n(n-1)/2$, and that exactly $2^{n-1}$ trees reach it.
@@ -184,4 +184,4 @@ Mathlib has the Dyck words, the binary trees and the bijection between them, `Dy
 
 TAOCP describes the rotation in Section 2.3.2, where a tree is stored as a binary tree by the two links of first child and next sibling, and it treats the number of trees and the path length in Sections 2.3.4.4 and 2.3.4.5. A binary search tree built from keys inserted in random order is not a uniformly chosen shape, and its mean internal path length is of order $n \log n$ (Section 6.2.2), where the mean over all shapes in this section is of order $n^{3/2}$.
 
-The ballot theorem was stated by Bertrand in 1887, and the proof by reflection is due to Andre in the same year. The same reflection counts the paths of Exercise 3, and the cycle lemma of Section 8.1 gives another proof of the ballot theorem.
+The ballot theorem was stated by Bertrand in 1887, and André proved it in the same year by a one-to-one correspondence of the bad orders of counting; the exchange of the letters up to the first tie, as in the proof above, is the form in which that idea is usually taught. The same reflection counts the paths of Exercise 3, and the cycle lemma of Section 8.1 gives another proof of the ballot theorem.

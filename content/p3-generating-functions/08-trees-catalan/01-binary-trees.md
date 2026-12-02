@@ -162,7 +162,7 @@ For the corollary, a $k$-branching tree with $n$ internal nodes has $m = kn + 1$
 
 ### Exercises
 
-Exercise 1 trains the reading of a degree word. Exercises 2 and 3 count special families of binary and ternary trees, 4 and 5 use the equation $B = 1 + zB^2$ with a second marker, and 6 extends the cycle lemma to the form that Section 8.3 needs for the paths with several returns to the ground.
+Exercise 1 trains the reading of a degree word. Exercises 2 and 3 count special families of binary and ternary trees, 4 and 5 use the equation $B = 1 + zB^2$ with a second marker, and 6 extends the cycle lemma to words with sum $-k$, the form that counts forests of $k$ trees.
 
 1. [10] Decide which of the words $(2,0,2,0,0)$, $(2,0,0,0)$, $(1,2,0,0,0)$, $(1,2,0,0)$ and $(0,0)$ are degree words of plane trees, and draw the trees of those that are.
 2. [M15] Let a binary tree have no node with exactly one child. Show that its size is odd, and that the number of such trees of size $2m + 1$ is $C_m$. Check that for size $7$ the count is $5$.
