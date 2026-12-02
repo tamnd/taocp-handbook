@@ -115,7 +115,7 @@ What each part of a companion section does:
 4. **Algorithms and programs.** Every algorithm, MIX or MMIX program and cost analysis of the section that the map has as a node. Each item is a block (see the list below).
 5. **The exercises.** A table with the number, the rating, the kind and the Lean status of each exercise, and a short guide to the order in which to do them. The table has no text of the exercises.
 6. **Lean.** The Lean statements of the main results, with the choices of fidelity that the reader must know.
-7. **Notes and history.** Where the results come from, other proofs, later work, open questions and errata.
+7. **Notes and history.** Where the results come from, other proofs, later work and open questions.
 
 A block of the part Definitions, results and proofs has these parts, in this order:
 
@@ -143,7 +143,9 @@ What each part of a solution does:
 3. **Solution.** A full solution, with every step that a student at the level of the rating needs. For a rating of 30 or more, a plan comes first. If the solution is not the answer of the book, say how it differs and why.
 4. **Check.** How the reader can test the answer: small cases, a lab run, a limit or a special value.
 5. **Lean.** The statement and the status.
-6. **Remarks.** Other forms of the result, links to other exercises, and the errata note when there is one.
+6. **Remarks.** Other forms of the result and links to other exercises.
+
+These lists say what a block or a solution contains and in what order. They are not labels to print in front of paragraphs; section 7 says how to write them.
 
 ## 5. Statements and Node lines
 
@@ -197,17 +199,68 @@ The P volumes have exercises of their own, under an `### Exercises` heading or i
 1. [M20] Show by induction that the sum of the first $n$ odd numbers is $n^2$.
 ```
 
-## 7. The writing rules
+## 7. The voice
 
-The text follows ASD-STE100 technical English.
+Write as a good mathematician writes for students: in the voice of *Concrete Mathematics*, of Knuth's own exposition, of a careful set of lecture notes. The reader should feel led through an argument by someone who understands it and wants it understood, not handed a list of facts. Exactness comes first, so every claim is true and every number has been checked by hand or with a program; within that, write to be understood. The model is the chapter on Section 5.2.5 in C5 (`content/c5-sorting/s5_2_5-sorting-by-distribution/`) with the solution of Exercise 5.2.5-6 in X3 (`content/x3-solutions-vol3/s5_2_5/6.md`). Read them before you write.
 
-1. Write short sentences, with one idea in one sentence.
-2. Use the active voice. Do not use "we".
-3. Do not use an em dash or an en dash. Use a comma, a colon or a new sentence.
-4. Do not break a line in the middle of a sentence. Write each paragraph on one line.
-5. Do not add a page break.
-6. Write math in `$...$` and `$$...$$`. Use the notation of the book, so that the reader can move between the two books.
-7. Do not use the words of the banned list of `thb/check.py`.
+The lists of section 4 say what a block contains and in what order: a statement, an explanation, an example, a proof. They are contents, not labels. Use a run-in such as *Proof.* where a reader expects one, but do not put a label on every paragraph; let the first sentence of a paragraph say what it is doing.
+
+The rules below each come with a pair of lines. The line marked Before is taken from the handbook as it was; the line marked After shows the same content in the voice that the handbook asks for.
+
+1. **Motivate before you define.** Say what a definition is for, what problem it solves, or what goes wrong without it, and only then state it. A lead-in paragraph before a bold statement is the place for this.
+   - Before: "Fix a radix $M\ge2$ and a length $p\ge1$. A key is a $p$-tuple $a=(a_1,\ldots,a_p)$ with $0\le a_i<M$." (the first words of the block)
+   - After: "The ideas above need two things made precise: what sorted means for a key made of digits, and what one pass does." (then the definition)
+2. **Let the length of a sentence follow the thought.** Join facts that depend on each other with "so", "hence", "because", "but", "now", and keep a short sentence for a point that deserves to stand alone. A paragraph of flat declaratives of the same length reads like a parts list.
+   - Before: "A pile receives records at its end and is read from its front. Linking the records of a pile in the order of arrival makes it a queue. The $M$ piles of a pass are joined into one list by $M-1$ link changes at most."
+   - After: "Give each record a link field and each pile a pointer to its front and a pointer to its back; then adding a record to a pile changes one link, joining the $M$ piles into one list changes at most $M-1$ more, and no record ever moves."
+3. **Say why a proof works before or while giving it.** Point at the one idea that carries the proof, and say why the statement has the form it has.
+   - Before: "*Plan.* Induction on $k$."
+   - After: "The statement carries more than the final claim, and it has to: the order that pass $k$ preserves within a pile is the order that pass $k-1$ produced, so the induction needs a hypothesis about ties as well as about sortedness."
+4. **Do not announce the structure.** The headings show the plan. Begin with the mathematics, not with "This chapter defines ..., proves ..., and counts ...", "It then ..." or "This chapter has one part".
+   - Before: "This part of the chapter defines the piles and the lexicographic order, proves that the radix list sort is correct and stable, and counts its steps."
+   - After: "The method has one surprising feature: to sort three-digit numbers, distribute first on the units digit, then on the tens, and only at the end on the hundreds, so that the digit that matters most is looked at last."
+5. **Write contents, not labels.** No *Explanation.*, *Plan.*, *Example 1.*, *Example 2.* in front of paragraphs. Say what the example is for in its first sentence.
+   - Before: "*Example 1.* $N=8$, $M=10$, $p=3$ (the hand run below): 24 appends, at most $27$ link changes for joins, 30 pile clearings."
+   - After: "For the decimal run below, with $N=8$, $M=10$ and $p=3$, the theorem predicts 24 appends, 30 pile clearings and at most 7 link changes per join."
+6. **Choose examples that teach.** One worked example shows the mechanism. Add a second only when it shows something new: an edge case, a limit, or what fails when a hypothesis is dropped.
+   - Before: "*Example 2.* With $M=2$, $p=3$: $(0,1,1)<(1,0,0)$, the numbers 3 and 4."
+   - After: "Now leave out pass 1. The single pass on the first digit returns $(1,2),(1,1),(2,1),(2,0)$, which is right on the leading digit and wrong in both ties, because nothing has arranged the ties yet."
+7. **Say what a number means.** After a computed value, tell the reader what it shows.
+   - Before: "The mean for $M=10$, $N=16$ is $10\cdot0.9^{16}=1.853$."
+   - After: "The mean is $10\cdot0.9^{16}\approx1.853$, so even with more records than piles a pass usually leaves one or two piles empty, and it uses all ten piles with probability only about $0.070$."
+8. **Connect the blocks.** A section is one argument. Before a new block, say in a sentence why it comes next, often as the question that the last block raised.
+   - Before: "... which is sorted on the first digit only." (followed at once by the bold head of the next theorem)
+   - After: "So queues give correctness for free; the next question is what the passes cost, counted in the operations that a linked implementation performs."
+9. **Keep bookkeeping out of the prose.** No "(partial)", "at the time of writing", "Each name was found in the source of Mathlib", no talk of the status of the text, no "the book's program". Name an item of the book by its number.
+   - Before: "It then finds the exact mean number of empty piles, which is the only input dependent term of the book's program."
+   - After: "The running time of a pass depends on the keys through one quantity only, the number of empty piles."
+10. **Write the Lean part for the reader.** In a few sentences, say what the Lean file proves and in what model, what it leaves out, and why the difference matters to the reader. The Lean names belong on the Node lines and in the table of exercises; name one in the prose only when the name is the point.
+    - Before: "One pass puts the records into queues and hooks the queues together (`TAOCP.S5_2_5.queues`, `TAOCP.S5_2_5.hook`, `TAOCP.S5_2_5.distribute`, `TAOCP.S5_2_5.radixPass`), and `TAOCP.S5_2_5.radix` makes $p$ passes."
+    - After: "Because piles are lists, the cost it proves, $p(N+M)$ steps, counts appends and visits to piles rather than link changes or memory references, so it supports Theorem C5.5.2.5.3 in outline and says nothing about the timing of Program 5.2.5R."
+11. **Give a sentence a real subject and an active verb.** Do not report what was done; say what is true, or tell the reader what to do.
+    - Before: "The two values were compared with a complete count of all $M^N$ ways to place $N$ records in $M$ piles, in exact fractions."
+    - After: "For larger cases, list all $M^N$ placements with a short program and count in exact fractions."
+12. **Make a check something the reader can do, and explain it.** Prefer a case small enough for hand work, and say why the result is right, not only that two numbers agree.
+    - Before: "Brute force over the $4^4=256$ assignments gives the counts $24,144,84,4$ of $256$, which are the same fractions."
+    - After: "Two of the counts can be seen without any formula: the $24$ placements that use every pile are the $4!$ permutations, and the $4$ that use only one pile put all records in it."
+13. **In a solution, lead with the idea.** Say what makes the problem easy, then carry it out.
+    - Before: "(a) Place the $(N+1)$st record. Each pile is chosen with probability $1/M$."
+    - After: "Everything follows from watching the records arrive one at a time." And later: "The mean and the variance need only the derivatives at $z=1$, and there the factor $1-z$ vanishes. That is the whole point."
+14. **Guide the reader through the exercises.** Above the table, say which exercises to do first, which ones test the proofs of the section, and which ones lead further. Do not describe the columns of the table.
+    - Before: "The table lists the 18 exercises of Section 5.2.5. The ratings and markers come from the map. The Topic column gives the subject in one phrase."
+    - After: "Exercise 4, with stacks in place of queues, is the best test of the proof of Theorem C5.5.2.5.2, and Exercise 11 counts what is lost when passes are left out."
+
+These rules hold without exception:
+
+1. Do not write "we", "us" or "our". Use "let", "consider", an imperative, or a subject such as "the proof" or "the reader".
+2. Do not use an em dash or an en dash. Use a comma, a semicolon, a colon or a new sentence.
+3. Write each paragraph on one line, and do not break a line in the middle of a sentence. Do not add a page break.
+4. Write math in `$...$` and `$$...$$`, in the notation of the book, so that the reader can move between the two books.
+5. Use plain words. Do not use the words of the banned list of `thb/check.py`, and do not praise a result; show why it matters.
+6. Follow the rule of own words (section 1). Cite the published book by the numbers of its items, and do not refer to any copy or file of its text.
+7. Do not mention an error of the book. Write the correct statement and go on.
+8. Keep the Node lines in the forms of section 5, directly after their statements. `thb check` reads them.
+9. Make every claim true and check every number, by hand or with a program, before the text goes into a pull request.
 
 ## 8. Check and build
 
