@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- P4 Chapter 9, Markov chains and the statement of an average, is drafted.
 - P3 Chapter 6, Permutations: cycles, inversions and records, is drafted.
 - P4 Chapter 5, The uniform permutation and its statistics, is drafted.
 - P3 Chapter 5, The symbolic method, is drafted.
