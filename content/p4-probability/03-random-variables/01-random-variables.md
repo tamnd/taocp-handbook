@@ -6,20 +6,22 @@ requires: [P2.1, P2.6, P4.1, P4.2]
 level: prereq
 kind: prereq
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## Random variables
 
 ### Statement
 
-A cost is a function of the input. When the input is an outcome of a probability space, the cost is a function on that space. This section gives the function a name and studies what it can do: its distribution, its indicator form for yes and no questions, and its independence from another such function.
+A cost is a function of the input, so when the input is an outcome of a probability space, the cost is a function on that space. Calling such a function a random variable lets the rules of probability act on it. The section treats three things: the distribution of a variable, which says how likely each value is; the indicator, which is the form that a yes or no question takes; and independence of two variables, which is what makes the variance of a sum simple.
 
 **Definition P4.3.1 (random variable).** A random variable on a finite probability space $(\Omega, \Pr)$ is a function $X : \Omega \to \mathbb{R}$. For a real number $v$, the event $\{X = v\}$ is the set $\{\omega : X(\omega) = v\}$, and $\Pr(X = v)$ is its probability. The distribution of $X$ is the table of the numbers $\Pr(X = v)$ for the values $v$ that $X$ takes.
 
 **Example P4.3.2.** Throw two dice and let $S$ be the sum. The values $2, 3, \dots, 12$ have the probabilities $\frac1{36}, \frac2{36}, \frac3{36}, \frac4{36}, \frac5{36}, \frac6{36}, \frac5{36}, \frac4{36}, \frac3{36}, \frac2{36}, \frac1{36}$. They add to $1$, because the events $\{S = v\}$ are disjoint and cover $\Omega$.
 
 **Example P4.3.3.** Let $\sigma$ be a uniform permutation of $\{1, 2, 3\}$ and let $L$ be the number of left-to-right maxima: the positions $k$ with $\sigma_k > \sigma_j$ for all $j < k$. The permutations $123, 132, 213, 231, 312, 321$ have $L = 3, 2, 2, 2, 1, 1$. So $\Pr(L = 1) = \frac26$, $\Pr(L = 2) = \frac36$ and $\Pr(L = 3) = \frac16$.
+
+A function of a random variable is again a random variable, and its distribution follows from that of the original: probabilities of the values that have the same image are added.
 
 **Theorem P4.3.4 (the law of a function).** Let $X$ be a random variable and let $f : \mathbb{R} \to \mathbb{R}$. Then $f(X)$ is a random variable and $\Pr(f(X) = w) = \sum_{v : f(v) = w} \Pr(X = v)$.
 
@@ -29,15 +31,19 @@ A cost is a function of the input. When the input is an outcome of a probability
 
 **Example P4.3.6.** Throw two dice. The minimum of the two numbers is $1, 2, \dots, 6$ with the probabilities $\frac{11}{36}, \frac9{36}, \frac7{36}, \frac5{36}, \frac3{36}, \frac1{36}$. The reason is that the minimum is at least $k$ exactly when both numbers are at least $k$, which has $(7 - k)^2$ outcomes, and the difference $(7 - k)^2 - (6 - k)^2 = 13 - 2k$ counts the outcomes with minimum $k$. The maximum has the probabilities $\frac1{36}, \frac3{36}, \dots, \frac{11}{36}$ in the reverse order.
 
+Yes or no questions are the simplest random variables, and the next definition makes them numbers that can be added.
+
 **Definition P4.3.7 (indicator).** For an event $A$, the indicator is the random variable $I_A$ with $I_A(\omega) = [\omega \in A]$.
 
 **Example P4.3.8.** For the event "the sum of two dice is $7$" the indicator takes the value $1$ with probability $\frac16$ and the value $0$ with probability $\frac56$.
 
-**Example P4.3.9.** In the space of the permutations of $\{1, \dots, n\}$, let $A_i$ be "$\sigma_i = i$". The number of fixed points is the sum $I_{A_1} + \cdots + I_{A_n}$ of indicators. This way of writing a count as a sum of indicators is the main tool of Section 3.2.
+**Example P4.3.9.** In the space of the permutations of $\{1, \dots, n\}$, let $A_i$ be "$\sigma_i = i$". The number of fixed points is the sum $I_{A_1} + \cdots + I_{A_n}$ of indicators. Writing a count as a sum of indicators is the main tool of Section 3.2.
 
 **Theorem P4.3.10 (rules for indicators).** For events $A$ and $B$: $I_{A \cap B} = I_A I_B$, $I_{\overline{A}} = 1 - I_A$ and $I_{A \cup B} = I_A + I_B - I_A I_B$.
 
-*Proof.* Compare the two sides at an outcome $\omega$. The product $[\omega \in A][\omega \in B]$ is $1$ exactly when both brackets are $1$. The complement rule is $[\omega \notin A] = 1 - [\omega \in A]$. The third formula follows from the first two: $I_{A \cup B} = 1 - (1 - I_A)(1 - I_B)$. $\square$
+*Proof.* Each formula is an equation between functions on $\Omega$, so compare the two sides at an outcome $\omega$. The product $[\omega \in A][\omega \in B]$ is $1$ exactly when both brackets are $1$. The complement rule is $[\omega \notin A] = 1 - [\omega \in A]$. The third formula follows from the first two: $I_{A \cup B} = 1 - (1 - I_A)(1 - I_B)$. $\square$
+
+Independence of variables asks that probabilities multiply for every pair of values.
 
 **Definition P4.3.11 (independent variables).** Random variables $X$ and $Y$ on the same space are independent if $\Pr(X = a, Y = b) = \Pr(X = a) \Pr(Y = b)$ for all real numbers $a$ and $b$. Here $\Pr(X = a, Y = b)$ is the probability of the event $\{X = a\} \cap \{Y = b\}$.
 
@@ -55,15 +61,17 @@ A cost is a function of the input. When the input is an outcome of a probability
 
 ### Proof
 
-All proofs of this section have the same form. A statement about a random variable is a statement about a partition of $\Omega$ into the sets $\{X = v\}$. The sum rule for disjoint events turns a sum over values into a sum over outcomes and the other way. The independence of two variables is a product rule on the cells of the two partitions. The proof of Theorem P4.3.14 also shows that a combination of the cells of a partition keeps the product rule, and this is the reason why independence survives a function.
+The proofs of this section have one form. A statement about a random variable is a statement about the partition of $\Omega$ into the sets $\{X = v\}$, and the sum rule for disjoint events turns a sum over values into a sum over outcomes and back. Independence of two variables is a product rule on the cells of the two partitions. The proof of Theorem P4.3.14 shows that merging cells keeps the product rule, which is why independence survives a function.
 
 ### Examples
 
 **Example P4.3.17 (the product of two dice).** The product $R B$ of two dice takes $18$ different values. The value $12$ has the pairs $(2, 6)$, $(3, 4)$, $(4, 3)$, $(6, 2)$, so $\Pr(R B = 12) = \frac4{36} = \frac19$.
 
-**Example P4.3.18 (minimum and maximum).** The minimum $M_1$ and the maximum $M_2$ of two dice are not independent. The pair $(M_1, M_2) = (2, 5)$ has the two outcomes $(2, 5)$ and $(5, 2)$, so its probability is $\frac2{36} = \frac1{18}$. The product $\Pr(M_1 = 2) \Pr(M_2 = 5) = \frac9{36} \cdot \frac9{36} = \frac1{16}$ is different.
+**Example P4.3.18 (minimum and maximum).** The minimum $M_1$ and the maximum $M_2$ of two dice are not independent. The pair $(M_1, M_2) = (2, 5)$ has the two outcomes $(2, 5)$ and $(5, 2)$, so its probability is $\frac2{36} = \frac1{18}$. The product $\Pr(M_1 = 2) \Pr(M_2 = 5) = \frac9{36} \cdot \frac9{36} = \frac1{16}$ is different, so independence fails.
 
 ### Exercises
+
+Exercises 1, 5, 6 and 8 are computations of distributions and Exercise 2 does the same for inversions. Exercises 3 and 4 prove the rules for indicators and a reformulation of independence by sets, and Exercise 7 generalizes Example P4.3.16.
 
 1. [M10] Find $\Pr(R B = 12)$ for two dice and the number of different values of $R B$.
 2. [M20] Find the distribution of the number of inversions of a uniform permutation of $\{1, 2, 3, 4\}$, and check that the probabilities add to $1$.
@@ -76,8 +84,8 @@ All proofs of this section have the same form. A statement about a random variab
 
 ### Lean
 
-The finite probability space of the project is a finite type with the uniform average. A random variable on it is a function `α → ℚ` and its average is `TAOCP.avg`. The probability of an event is `TAOCP.prob`, which is the average of the indicator, as in Theorem P4.3.10. For a general measure, Mathlib has `ProbabilityTheory.IndepFun` for the independence of two random variables. The project has no declaration for the law of a function.
+In the Lean files a finite probability space is a finite type with uniform weights, a random variable is a function to the rationals, its average is the sum of its values divided by the number of outcomes, and the probability of an event is the average of its indicator. For a general measure, Mathlib defines independence of two random variables. The law of a function, Theorem P4.3.4, is not stated in Lean.
 
 ### Notes and history
 
-The word random variable and the idea of the distribution go back to the work of Chebyshev, Markov and Lyapunov in the nineteenth century, who treated sums of independent variables. The indicator is the Iverson bracket of P2 Chapter 1 applied to an event, and it is the tool that makes most counts in the analysis of algorithms into sums. The definition of independence by cells is the one in `GKP94` Section 8.2. The examples use own numbers.
+The word random variable and the idea of the distribution go back to the work of Chebyshev, Markov and Lyapunov in the nineteenth century, who treated sums of independent variables. The indicator is the Iverson bracket of P2 Chapter 1 applied to an event, and it is the tool that makes most counts in the analysis of algorithms into sums. The definition of independence by cells is the one in `GKP94` Section 8.2. The numbers in the examples are new.
