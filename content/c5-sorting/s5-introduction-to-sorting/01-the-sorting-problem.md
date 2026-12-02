@@ -107,7 +107,7 @@ The idea of the proof is to break every tie by the position in the input. Then t
 
 Now $\mathrm{pos}(j)=1+\#\{i : i\prec j\}$, by the definition of $\prec$. In a finite linear order, for each $m=0,\ldots,N-1$ exactly one element has $m$ elements below it: list the elements as $x_1\prec x_2\prec\cdots\prec x_N$, and $x_t$ has $t-1$ elements below it. So $\mathrm{pos}$ is a bijection onto $\{1,\ldots,N\}$ and $p(t)=x_t$.
 
-The permutation $p$ meets (1): for $t<N$ we have $p(t)\prec p(t+1)$, so $K_{p(t)}\le K_{p(t+1)}$, and (1) follows by transitivity of $\le$. It meets (2): if $s<t$ and $K_{p(s)}=K_{p(t)}$, then $p(s)\prec p(t)$ forces $p(s)<p(t)$.
+The permutation $p$ meets (1): for $t<N$ the relation $p(t)\prec p(t+1)$ holds, so $K_{p(t)}\le K_{p(t+1)}$, and (1) follows by transitivity of $\le$. It meets (2): if $s<t$ and $K_{p(s)}=K_{p(t)}$, then $p(s)\prec p(t)$ forces $p(s)<p(t)$.
 
 For uniqueness, let $q$ be any stable sorting permutation. For $t<N$, (1) gives $K_{q(t)}\le K_{q(t+1)}$. If the two keys differ, then $q(t)\prec q(t+1)$. If they are equal, (2) gives $q(t)<q(t+1)$, so again $q(t)\prec q(t+1)$. Hence $q(1)\prec q(2)\prec\cdots\prec q(N)$, and $q$ lists every index once. A finite linear order has only one increasing listing, so $q=p$. $\blacksquare$
 
