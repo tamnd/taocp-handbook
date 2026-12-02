@@ -13,13 +13,13 @@ reviewed_by: []
 
 ### Statement
 
-To find a mean or a variance, the full distribution is more than is needed. The series of Definition P4.4.1 gives both by two derivatives at $z = 1$, which is the method of TAOCP Section 1.2.10, and when the series is a product of simple factors, the mean and the variance are sums over the factors. That is how the number of left-to-right maxima and the number of inversions of a permutation can be analysed without listing permutations. The same tools handle the binomial, geometric and Poisson laws, and the logarithm of the series leads to the cumulants, which add for independent variables.
+A mean or a variance needs less than the full distribution. The series of Definition P4.4.1 gives both by two derivatives at $z = 1$, which is the method of TAOCP Section 1.2.10, and when the series is a product of simple factors they are sums over the factors. So the number of left-to-right maxima and the number of inversions of a permutation are analysed with no list of permutations.
 
 **Theorem P4.4.21 (the mean and the variance by derivatives).** Let $X$ be a variable with values in $\{0, 1, 2, \dots\}$ and series $G = G_X$. Then $\mathrm{E}[X] = G'(1)$ and $\mathrm{E}[X(X - 1)] = G''(1)$. If $\mathrm{E}[X^2]$ is finite,
 $$\mathrm{Var}[X] = G''(1) + G'(1) - G'(1)^2.$$
 When $X$ takes infinitely many values, $G'(1)$ means the limit of $G'(z)$ for $z \to 1$ from below.
 
-*Proof.* The point is that the derivatives bring down the factors $k$ and $k(k-1)$ that appear in the moments. For $0 \le z < 1$ the series may be differentiated term by term, so $G'(z) = \sum_{k \ge 1} k p_k z^{k-1}$ and $G''(z) = \sum_{k \ge 2} k (k - 1) p_k z^{k-2}$. Each term is non-negative and does not decrease when $z$ grows. So the sum does not decrease, and it tends to the sum of the terms at $z = 1$, which is $\sum k p_k = \mathrm{E}[X]$ in the first case and $\sum k (k - 1) p_k = \mathrm{E}[X(X-1)]$ in the second. (When $X$ has finitely many values this is the value of the polynomial.) Then $\mathrm{E}[X^2] = G''(1) + G'(1)$, and Theorem P4.3.38 gives $\mathrm{Var}[X] = \mathrm{E}[X^2] - \mathrm{E}[X]^2$. $\square$
+*Proof.* The derivatives bring down the factors $k$ and $k(k-1)$ of the moments. For $0 \le z < 1$ the series may be differentiated term by term, so $G'(z) = \sum_{k \ge 1} k p_k z^{k-1}$ and $G''(z) = \sum_{k \ge 2} k (k - 1) p_k z^{k-2}$. Each term is non-negative and does not decrease when $z$ grows. So the sum does not decrease, and it tends to the sum of the terms at $z = 1$, which is $\sum k p_k = \mathrm{E}[X]$ in the first case and $\sum k (k - 1) p_k = \mathrm{E}[X(X-1)]$ in the second. (When $X$ has finitely many values this is the value of the polynomial.) Then $\mathrm{E}[X^2] = G''(1) + G'(1)$, and Theorem P4.3.38 gives $\mathrm{Var}[X] = \mathrm{E}[X^2] - \mathrm{E}[X]^2$. $\square$
 
 Lean: the project defines `TAOCP.S1_2_10.mean` as $G'(1)$ for a polynomial over $\mathbb{Q}$ and `TAOCP.S1_2_10.var` as $G''(1) + G'(1) - G'(1)^2$, and proves `TAOCP.S1_2_10.eq10_mean`, which says that the mean is the sum of $k$ times the coefficient. Mathlib has `Polynomial.derivative` and `Polynomial.derivative_mul`.
 
@@ -27,24 +27,24 @@ Lean: the project defines `TAOCP.S1_2_10.mean` as $G'(1)$ for a polynomial over 
 
 **Example P4.4.23 (the indicator).** For $G(z) = q + pz$, $G'(1) = p$ and $G''(1) = 0$. So $\mathrm{Var} = 0 + p - p^2 = pq$.
 
-For a sum of independent variables the derivative rules combine with the product rule, and the result is that means and variances add.
+With the product rule, the derivatives show that means and variances add.
 
 **Theorem P4.4.24 (a product of series).** Let $X$ and $Y$ be independent with series $G$ and $H$. Then the mean of $X + Y$ is $G'(1) + H'(1)$, and the variance is the sum of the two variances.
 
-*Proof.* Differentiate the product $GH$ of Theorem P4.4.7 once and twice, and evaluate at $1$, where $G$ and $H$ equal $1$. The product rule gives $(GH)' = G'H + GH'$, and at $z = 1$ with $G(1) = H(1) = 1$ the value is $G'(1) + H'(1)$. For the variance, differentiate again: $(GH)'' = G''H + 2G'H' + GH''$, so $(GH)''(1) = G''(1) + 2G'(1)H'(1) + H''(1)$. Then $(GH)''(1) + (GH)'(1) - (GH)'(1)^2 = G''(1) + 2 G'(1) H'(1) + H''(1) + G'(1) + H'(1) - (G'(1) + H'(1))^2$. The squared sum is $G'(1)^2 + 2 G'(1) H'(1) + H'(1)^2$. The cross terms cancel and the rest is $\mathrm{Var}[X] + \mathrm{Var}[Y]$. $\square$
+*Proof.* By Theorem P4.4.7 the series of $X + Y$ is $GH$. Differentiate: $(GH)' = G'H + GH'$, and at $z = 1$ with $G(1) = H(1) = 1$ the value is $G'(1) + H'(1)$. For the variance, differentiate again: $(GH)'' = G''H + 2G'H' + GH''$, so $(GH)''(1) = G''(1) + 2G'(1)H'(1) + H''(1)$. Then $(GH)''(1) + (GH)'(1) - (GH)'(1)^2 = G''(1) + 2 G'(1) H'(1) + H''(1) + G'(1) + H'(1) - (G'(1) + H'(1))^2$. The squared sum is $G'(1)^2 + 2 G'(1) H'(1) + H'(1)^2$. The cross terms cancel and the rest is $\mathrm{Var}[X] + \mathrm{Var}[Y]$. $\square$
 
 **Example P4.4.25 (the binomial law).** The series $(q + pz)^n$ has the mean $np$ and the variance $npq$, by $n$ applications of this theorem to $q + pz$. Directly, $G'(1) = np (q + p)^{n-1} = np$ and $G''(1) = n(n-1) p^2$, so $\mathrm{Var} = n(n-1) p^2 + np - n^2 p^2 = np - np^2 = npq$.
 
 **Example P4.4.26 (three indicators).** The indicators of probability $\frac12$, $\frac13$, $\frac14$ have the product series $\frac{6 + 11z + 6z^2 + z^3}{24}$ (Example P4.4.19). The mean is $\frac{11 + 12 + 3}{24} = \frac{13}{12}$, which is also $\frac12 + \frac13 + \frac14$, as the theorem says. The variance is $\frac14 + \frac29 + \frac3{16} = \frac{36 + 32 + 27}{144} = \frac{95}{144}$.
 
-The variance is the second of a sequence of quantities that add for independent variables. Since the series of a sum is a product, its logarithm is a sum, and the coefficients of the logarithm are what add.
+The logarithm turns the product of two series into a sum, so its coefficients add for independent variables; the variance is the second of them.
 
 **Definition P4.4.27 (the cumulants).** Let $X$ have finitely many values. The function $M(t) = G_X(e^t) = \mathrm{E}[e^{tX}]$ has $M(0) = 1$, so $\ln M(t)$ is a power series in $t$. Its coefficients define the cumulants $\kappa_r$ by
 $$\ln G_X(e^t) = \sum_{r \ge 1} \kappa_r \frac{t^r}{r!}.$$
 
 **Theorem P4.4.28 (the first cumulants).** $\kappa_1 = \mathrm{E}[X]$, $\kappa_2 = \mathrm{Var}[X]$ and $\kappa_3 = \mathrm{E}[(X - \mu)^3]$ with $\mu = \mathrm{E}[X]$. For independent $X$ and $Y$, $\kappa_r(X + Y) = \kappa_r(X) + \kappa_r(Y)$ for every $r$.
 
-*Proof.* The first three cumulants come from expanding the logarithm to third order, and additivity from the fact that the logarithm turns a product into a sum. Write $m_r = \mathrm{E}[X^r]$, so $M(t) = 1 + u$ with $u = m_1 t + m_2 \frac{t^2}{2} + m_3 \frac{t^3}{6} + \cdots$. Then $\ln(1 + u) = u - \frac{u^2}2 + \frac{u^3}3 - \cdots$. The coefficient of $t$ is $m_1$. The coefficient of $t^2$ is $\frac{m_2}{2} - \frac{m_1^2}{2}$, so $\kappa_2 = m_2 - m_1^2$. The coefficient of $t^3$ is $\frac{m_3}{6} - \frac{m_1 m_2}{2} + \frac{m_1^3}{3}$, so $\kappa_3 = m_3 - 3 m_1 m_2 + 2 m_1^3$. Expanding $\mathrm{E}[(X - \mu)^3] = m_3 - 3 \mu m_2 + 3 \mu^2 m_1 - \mu^3$ with $\mu = m_1$ gives the same number. For a sum, $G_{X+Y}(e^t) = G_X(e^t) G_Y(e^t)$ by the product rule, and the logarithm of a product is the sum of the logarithms. Comparing coefficients gives the additivity. $\square$
+*Proof.* Expand the logarithm to the third order. Write $m_r = \mathrm{E}[X^r]$, so $M(t) = 1 + u$ with $u = m_1 t + m_2 \frac{t^2}{2} + m_3 \frac{t^3}{6} + \cdots$. Then $\ln(1 + u) = u - \frac{u^2}2 + \frac{u^3}3 - \cdots$. The coefficient of $t$ is $m_1$. The coefficient of $t^2$ is $\frac{m_2}{2} - \frac{m_1^2}{2}$, so $\kappa_2 = m_2 - m_1^2$. The coefficient of $t^3$ is $\frac{m_3}{6} - \frac{m_1 m_2}{2} + \frac{m_1^3}{3}$, so $\kappa_3 = m_3 - 3 m_1 m_2 + 2 m_1^3$. Expanding $\mathrm{E}[(X - \mu)^3] = m_3 - 3 \mu m_2 + 3 \mu^2 m_1 - \mu^3$ with $\mu = m_1$ gives the same number. For a sum, $G_{X+Y}(e^t) = G_X(e^t) G_Y(e^t)$ by the product rule, and the logarithm of a product is the sum of the logarithms. Comparing coefficients gives the additivity. $\square$
 
 **Example P4.4.29 (the indicator).** For $G(z) = q + pz$, $\kappa_3 = \mathrm{E}[(X - p)^3] = p q^3 - q p^3 = pq (q^2 - p^2) = pq (q - p)$. For $p = \frac13$ this is $\frac29 \cdot \frac13 = \frac2{27}$. The binomial law with $n = 6$ and $p = \frac13$ has $\kappa_3 = 6 \cdot \frac2{27} = \frac49$, and the sum $\sum_k (k - 2)^3 \Pr(X = k)$ over the seven probabilities gives the same $\frac49$, which is positive because the long tail of the law lies on the right.
 
@@ -56,7 +56,7 @@ Two statistics of a permutation now serve as examples.
 $$G_{L_n}(z) = \prod_{k=1}^{n} \frac{z + k - 1}{k} = \frac{z (z + 1) \cdots (z + n - 1)}{n!}.$$
 The coefficient of $z^k$ is $\frac1{n!} {n \brack k}$, where ${n \brack k}$ is the number of permutations with $k$ maxima. The mean is $H_n$ and the variance is $H_n - H_n^{(2)}$.
 
-*Proof.* The idea is to write the count as a sum of independent indicators and use the product rule. By Theorem P4.3.52 the number of maxima is the sum of independent indicators $J_1, \dots, J_n$ with $\Pr(J_k = 1) = \frac1k$. The series of $J_k$ is $\frac{k - 1}{k} + \frac1k z$. The product rule gives the formula. By the theorem on products, the mean is $\sum \frac1k = H_n$ and the variance is $\sum \frac1k \left(1 - \frac1k\right) = H_n - H_n^{(2)}$. $\square$
+*Proof.* By Theorem P4.3.52 the number of maxima is the sum of independent indicators $J_1, \dots, J_n$ with $\Pr(J_k = 1) = \frac1k$. The series of $J_k$ is $\frac{k - 1}{k} + \frac1k z$. The product rule gives the formula. By the theorem on products, the mean is $\sum \frac1k = H_n$ and the variance is $\sum \frac1k \left(1 - \frac1k\right) = H_n - H_n^{(2)}$. $\square$
 
 Lean: the project has the series of the number of changes of the maximum in Algorithm 1.2.10M, which is one less than the number of left-to-right maxima, as `TAOCP.S1_2_10.pgf`. It proves the mean $H_n - 1$ of the number of changes as `TAOCP.S1_2_10.eq14` and the variance $H_n - H_n^{(2)}$ as `TAOCP.S1_2_10.eq16_var`. Mathlib has `harmonic`, and `Nat.stirlingFirst` for the Stirling numbers of the first kind.
 
@@ -70,7 +70,7 @@ The same method applies to inversions, with a different coding of the permutatio
 $$G_{I_n}(z) = \prod_{k=1}^{n} \frac{1 + z + \cdots + z^{k-1}}{k}.$$
 The mean is $\frac{n(n-1)}{4}$, the variance is $\frac{n(n-1)(2n+5)}{72}$, and $\kappa_3 = 0$.
 
-*Proof.* Again the count is a sum of independent variables, now uniform ones. By Exercise 3.3-5 the number of inversions is $c_1 + \cdots + c_n$, where the $c_k$ are independent and $c_k$ is uniform on $\{0, \dots, k - 1\}$. The series of $c_k$ is $\frac{1 + z + \cdots + z^{k-1}}{k}$, and the product rule gives the formula. The variable $c_k$ has the mean $\frac{k-1}{2}$, so the mean of the sum is $\sum_k \frac{k - 1}{2} = \frac{n(n-1)}{4}$. The variance of $c_k$ is $\frac{k^2 - 1}{12}$, and the sum is the value of Exercise 3.3-5. The third cumulant of each $c_k$ is $0$ by Example P4.4.30, and the cumulants add. $\square$
+*Proof.* By Exercise 3.3-5 the number of inversions is $c_1 + \cdots + c_n$, where the $c_k$ are independent and $c_k$ is uniform on $\{0, \dots, k - 1\}$. The series of $c_k$ is $\frac{1 + z + \cdots + z^{k-1}}{k}$, and the product rule gives the formula. The variable $c_k$ has the mean $\frac{k-1}{2}$, so the mean of the sum is $\sum_k \frac{k - 1}{2} = \frac{n(n-1)}{4}$. The variance of $c_k$ is $\frac{k^2 - 1}{12}$, and the sum is the value of Exercise 3.3-5. The third cumulant of each $c_k$ is $0$ by Example P4.4.30, and the cumulants add. $\square$
 
 **Example P4.4.35 (five keys).** The product $(1)(1 + z)(1 + z + z^2)(1 + z + z^2 + z^3)(1 + z + \cdots + z^4)$ has the coefficients $1, 4, 9, 15, 20, 22, 20, 15, 9, 4, 1$, of sum $120$. A list of the $120$ permutations gives the same counts. The mean is $5$ and the variance is $\frac{25}{6}$. For $n = 6$ the mean is $\frac{15}2$ and the variance is $\frac{85}{12}$.
 
@@ -108,7 +108,7 @@ The Poisson law arises as a limit of the binomial law.
 
 **Theorem P4.4.48 (the Poisson limit of the binomial law).** For fixed $\mu > 0$ and $k \ge 0$, $\binom nk \left(\frac\mu n\right)^k \left(1 - \frac\mu n\right)^{n-k} \to e^{-\mu} \frac{\mu^k}{k!}$ when $n \to \infty$.
 
-*Proof.* Split the binomial probability into factors that each have a limit. Write it as $\frac{\mu^k}{k!} \cdot \frac{n (n - 1) \cdots (n - k + 1)}{n^k} \cdot \left(1 - \frac\mu n\right)^n \cdot \left(1 - \frac\mu n\right)^{-k}$. The second factor is $\prod_{j=0}^{k-1} \left(1 - \frac jn\right)$, which tends to $1$. The fourth factor tends to $1$. The third factor tends to $e^{-\mu}$, which is the standard limit of $\left(1 + \frac xn\right)^n$. $\square$
+*Proof.* Split the probability into four factors, each with a limit: $\frac{\mu^k}{k!} \cdot \frac{n (n - 1) \cdots (n - k + 1)}{n^k} \cdot \left(1 - \frac\mu n\right)^n \cdot \left(1 - \frac\mu n\right)^{-k}$. The second factor is $\prod_{j=0}^{k-1} \left(1 - \frac jn\right)$, which tends to $1$. The fourth factor tends to $1$. The third factor tends to $e^{-\mu}$, which is the standard limit of $\left(1 + \frac xn\right)^n$. $\square$
 
 **Example P4.4.49 (the speed of the limit).** For $\mu = 3$ and $k = 2$ the limit is $\frac92 e^{-3} \approx 0.224042$. The binomial probability is $0.233474$ for $n = 10$, $0.225153$ for $n = 100$ and $0.224154$ for $n = 1000$.
 
@@ -116,7 +116,7 @@ The Poisson law arises as a limit of the binomial law.
 
 ### Proof
 
-The method is to find the series of a count as a product, and then to read the mean and the variance off the factors, with no list of cases. The proofs for the number of maxima and the number of inversions both rest on a bijection (the relative ranks, Theorem P4.3.51) that turns a statistic of a permutation into a sum of independent variables. The general lesson is to look for a coding of the objects by independent coordinates in which the statistic is a sum.
+The proofs for the number of maxima and the number of inversions both rest on a bijection (the relative ranks, Theorem P4.3.51) that turns a statistic of a permutation into a sum of independent variables, whose series is then a product. The general lesson is to look for a coding of the objects by independent coordinates in which the statistic is a sum.
 
 The mean and the variance add for independent variables, and so do all the cumulants. The third central moment adds too, but the fourth does not: the fourth cumulant is $\kappa_4 = \mathrm{E}[(X - \mu)^4] - 3 \mathrm{Var}[X]^2$, and this quantity, not the fourth central moment, is the one that adds.
 
@@ -128,7 +128,7 @@ The mean and the variance add for independent variables, and so do all the cumul
 
 ### Exercises
 
-Exercises 1, 2 and 4 apply the derivative rules to a coin, to the maxima of a permutation and to the geometric law. Exercises 3 and 10 use the product formula for inversions. Exercises 5, 7 and 9 prove coefficient formulas, the parity of a Poisson variable and a recurrence for Stirling numbers from the series. Exercise 6 asks for the fourth cumulant, and Exercise 8 for the lack of memory of the geometric law and its converse.
+Exercises 1, 2 and 4 apply the derivative rules, and Exercises 3 and 10 the product for inversions. Exercises 5, 7 and 9 draw coefficients, a parity and a recurrence from a series. Exercise 6 is about the fourth cumulant, and Exercise 8 characterizes the geometric law.
 
 1. [10] Find the mean and the variance of the number of heads in $10$ tosses of a coin with head probability $\frac15$ from the series.
 2. [M15] Find the mean and the variance of the number of left-to-right maxima of a permutation of $8$ keys, as exact fractions.
@@ -143,7 +143,7 @@ Exercises 1, 2 and 4 apply the derivative rules to a coin, to the maxima of a pe
 
 ### Lean
 
-For a polynomial over the rationals, the project defines the mean as $G'(1)$ and the variance as $G''(1) + G'(1) - G'(1)^2$, and proves the rules for the product of two series. For the number of changes of the maximum in Algorithm 1.2.10M it proves the mean $H_n - 1$ and the variance $H_n - H_n^{(2)}$. Mathlib has the harmonic numbers, the Stirling numbers of the first kind, the derivative of a polynomial and the moment generating function of a real random variable. The cumulant of a real function is defined in the project, with no theorem about it, and the series of the number of inversions has no Lean declaration.
+For a polynomial over the rationals, the project defines the mean as $G'(1)$ and the variance as $G''(1) + G'(1) - G'(1)^2$, and proves the rules for the product of two series. For the number of changes of the maximum in Algorithm 1.2.10M it proves the mean $H_n - 1$ and the variance $H_n - H_n^{(2)}$. Mathlib has the harmonic numbers, the Stirling numbers of the first kind, the derivative of a polynomial and the moment generating function of a real random variable. The project defines the cumulant of a real function but proves nothing about it, and has no series of the number of inversions.
 
 ### Notes and history
 
