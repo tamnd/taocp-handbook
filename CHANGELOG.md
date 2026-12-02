@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- Sections P8.1.1 to P8.1.4 are rewritten in the voice of a mathematics text.
 - The solutions of Part P8 are rewritten in the voice of a mathematics text.
 - The solutions of Part P4 are rewritten in the voice of a mathematics text.
 - Sections P7.10.1 to P7.10.4 are rewritten in the voice of a mathematics text.
