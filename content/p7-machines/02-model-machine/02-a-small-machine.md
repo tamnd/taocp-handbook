@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-The proofs of this volume start on a machine small enough to follow completely, with eight instructions, one accumulator and sixteen cells. It stands in for MIX until chapter 3.
+The proofs of this volume start on S8, a machine small enough to run by hand, which stands in for MIX until chapter 3.
 
 **Definition P7.2.13 (the machine S8).** The state of S8 is an accumulator $A$, a program counter $p$ and a memory of sixteen cells $M[0], \dots, M[15]$. Each of $A$ and the cells holds an integer from $-999$ to $999$. A word $w \ge 0$ is an instruction: its *operation* is $\lfloor w / 100 \rfloor$ and its *address* is $a = w \bmod 100$. At the start $A = 0$ and $p = 0$. The eight operations are:
 
@@ -36,7 +36,7 @@ Lean: the project has no model of S8. The MIX model of chapter 3 is `TAOCP.MIX.S
 
 **Example P7.2.15.** With $A = 5$, $M[3] = 4$, the word $403$ (SUB $3$) gives $A = 1$. The word $303$ (ADD $3$) gives $A = 9$. With $A = 600$ and $M[3] = 500$ the word $303$ makes a fault, since $1100 > 999$.
 
-A first program should do something that has a result and a cost to prove: multiplication by repeated addition. S8 has no multiply instruction, so it adds $x$ to a running product $y$ times, counting $y$ down in a cell.
+S8 has no multiplication, so the first program multiplies by repeated addition, counting $y$ down in a cell.
 
 **Definition P7.2.16 (the program $\mathrm{T}$).** The program T multiplies $x$ by $y$, with $y \ge 0$, by $y$ additions. Its cells are:
 
@@ -56,7 +56,7 @@ The cells $9, 10, 11$ hold $0$.
 
 **Theorem P7.2.17 (correctness and time of T).** Let $x$ and $y$ be integers with $y \ge 0$ and $|xy| \le 999$ and $|x| \le 999$. The program T halts with $M[14] = xy$ and uses $14y + 4$ units of time.
 
-The proof pairs an invariant, which says what the loop has done after each pass, with a variant, which says that the loop must end. The invariant is that the product so far is $x$ times the number of passes made.
+The proof pairs an invariant, saying that the product so far is $x$ times the number of passes made, with a variant that forces the loop to end.
 
 *Proof.* Name $y_0 = y$ the initial value of cell $13$. The *invariant* at the cell $0$ is: $M[13] = r$ with $0 \le r \le y_0$ and $M[14] = x (y_0 - r)$, and the cells $12$ and $15$ still hold $x$ and $1$.
 
@@ -70,7 +70,7 @@ Lean: not yet stated, because the project has no model of S8. The same proof for
 
 ### Examples
 
-The trace runs T with $x = 7$ and $y = 2$. The cells hold $[113, 608, 415, 213, 114, 312, 214, 500, 0, 0, 0, 0, 7, 2, 0, 1]$, and the table gives, after each instruction, the instruction executed, the value of $A$, the next $p$ and the clock.
+The trace runs T with $x = 7$ and $y = 2$ from the cells $[113, 608, 415, 213, 114, 312, 214, 500, 0, 0, 0, 0, 7, 2, 0, 1]$, one instruction to a row.
 
 | step | $p$ | instruction | $A$ after | next $p$ | clock |
 |---|---|---|---|---|---|
@@ -96,13 +96,13 @@ The trace runs T with $x = 7$ and $y = 2$. The cells hold $[113, 608, 415, 213, 
 
 At the end $M[14] = 14 = 7 \cdot 2$ and the clock is $32 = 14 \cdot 2 + 4$. The invariant shows at the end of each pass, in rows 8 and 16: $M[13] = 1$ and $M[14] = 7 = 7 \cdot (2 - 1)$, then $M[13] = 0$ and $M[14] = 14$.
 
-Other inputs test the formula $14y + 4$. For $x = 7$ and $y = 3$ the run takes $46$ units and gives $21$. For $x = 5$ and $y = 0$ it takes $4$ units and gives $0$, the case where the loop body never runs. For $x = 9$ and $y = 1$ it takes $18$ units and gives $9$. All three agree with the formula.
+Other inputs test the formula $14y + 4$. For $x = 7$ and $y = 3$ the run takes $46$ units and gives $21$. For $x = 5$ and $y = 0$ it takes $4$ units and gives $0$, the case where the loop body never runs. For $x = 9$ and $y = 1$ it takes $18$ units and gives $9$.
 
 The hypothesis $|xy| \le 999$ matters. With $x = 600$ and $y = 2$, the first ADD gives $600$ and the second gives $1200 > 999$, so the machine faults in the second pass and the product is not computed.
 
 ### Exercises
 
-Exercises 1 and 2 are drills on the instructions, and exercise 3 runs T on a negative $x$. Exercises 4, 5 and 9 ask for programs of the same size as T. Exercises 6 to 8 test the proof of the theorem: what stays fixed, and what goes wrong when $y$ is negative or the product too large. Exercises 10 and 11 count what S8 can represent.
+Exercises 1 to 3 are drills, and 4, 5 and 9 ask for programs of the size of T. Exercises 6 to 8 test the proof of the theorem, and 10 and 11 count what S8 can represent.
 
 1. [10] Write the words of the instructions LDA 5, ADD 12, JN 3 and HLT.
 2. [10] What does the word $709$ do when $A = -4$? When $A = 0$?
@@ -118,7 +118,7 @@ Exercises 1 and 2 are drills on the instructions, and exercise 3 runs T on a neg
 
 ### Lean
 
-The project has no Lean model of S8. For MIX it has the corresponding kind of statement, a triple that gives the exact time of a piece of code between an entry and an exit. Chapter 12 proves one for the MIX program of the maximum, and the statement has the shape of the theorem above: a precondition, a postcondition, and a time that is a formula in the data.
+The project has no Lean model of S8. For MIX it has triples, which give the exact time of a piece of code between an entry and an exit, and chapter 12 proves one for the program of the maximum with the shape of the theorem above: a precondition, a postcondition, and a time that is a formula in the data.
 
 ### Notes and history
 

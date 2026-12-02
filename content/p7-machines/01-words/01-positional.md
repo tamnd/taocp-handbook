@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A machine word is a row of places, each holding one digit. To say what a word contains, the row needs a meaning as a number, and each number in range should have exactly one row.
+A machine word is a row of places, each holding one digit, and the row needs a meaning as a number.
 
 **Definition P7.1.1 (radix representation).** Let $b \ge 2$ be an integer, the *radix*. A row of digits $d_{k-1} d_{k-2} \dots d_0$ with $0 \le d_i < b$ for each $i$ represents the number $\sum_{i=0}^{k-1} d_i b^i$. The digit $d_0$ is the *least significant* digit and $d_{k-1}$ is the *most significant* digit. The row has *width* $k$.
 
@@ -29,17 +29,15 @@ How many numbers fit in a word of width $k$, and can two rows mean the same numb
 
 Lean: Mathlib `Nat.ofDigits_lt_base_pow_length` for the bound; the project states the bound for a MIX word as `TAOCP.MIX.Word.mag_lt` (`w.mag < b ^ 5`).
 
-The bound is a geometric sum; uniqueness and existence follow by splitting off the last digit with division by $b$, which lowers the width from $k$ to $k-1$.
+*Proof.* The bound is a geometric sum. Each digit is at most $b - 1$, so the number is at most $(b-1) \sum_{i=0}^{k-1} b^i = b^k - 1$. It is at least $0$.
 
-*Proof.* The bound. Each digit is at most $b - 1$, so the number is at most $(b-1) \sum_{i=0}^{k-1} b^i = b^k - 1$, by the sum of a geometric series. It is at least $0$.
-
-Uniqueness and existence together, by induction on $k$. For $k = 0$ the only row is the empty row, and the only number in the range $0 \le n \le 0$ is $0$. Let $k \ge 1$ and let $0 \le n \le b^k - 1$. Write $n = qb + r$ with $0 \le r < b$ (division with remainder). Then $q \le (b^k - 1)/b < b^{k-1}$, so $q \le b^{k-1} - 1$. Any row for $n$ has the form $d_{k-1} \dots d_1 d_0$ with $n = b \cdot \sum_{i \ge 1} d_i b^{i-1} + d_0$. Since $0 \le d_0 < b$, the uniqueness of the division gives $d_0 = r$ and $\sum_{i \ge 1} d_i b^{i-1} = q$. The row $d_{k-1} \dots d_1$ has width $k - 1$ and represents $q$, and by the induction hypothesis there is exactly one such row. So there is exactly one row for $n$. $\square$
+Uniqueness and existence come together, by induction on $k$, with division by $b$ splitting off the last digit. For $k = 0$ the only row is the empty row, and the only number in the range $0 \le n \le 0$ is $0$. Let $k \ge 1$ and let $0 \le n \le b^k - 1$. Write $n = qb + r$ with $0 \le r < b$ (division with remainder). Then $q \le (b^k - 1)/b < b^{k-1}$, so $q \le b^{k-1} - 1$. Any row for $n$ has the form $d_{k-1} \dots d_1 d_0$ with $n = b \cdot \sum_{i \ge 1} d_i b^{i-1} + d_0$. Since $0 \le d_0 < b$, the uniqueness of the division gives $d_0 = r$ and $\sum_{i \ge 1} d_i b^{i-1} = q$. The row $d_{k-1} \dots d_1$ has width $k - 1$ and represents $q$, and by the induction hypothesis there is exactly one such row. So there is exactly one row for $n$. $\square$
 
 **Corollary P7.1.5 (number of digits).** A positive integer $n$ needs exactly $\lfloor \log_b n \rfloor + 1$ digits, when its most significant digit must not be $0$.
 
 *Proof.* The width $k$ is the least integer with $n \le b^k - 1$, that is, $n < b^k$. The least $k$ with $b^k > n$ is $\lfloor \log_b n \rfloor + 1$. $\square$
 
-The same splitting is a method: the last digit is the remainder, and the rest of the number is the quotient.
+The same splitting gives an algorithm.
 
 **Algorithm P7.1.6 (conversion by division).** Input: $n \ge 0$ and the radix $b$. Output: the digits of $n$.
 
@@ -49,13 +47,11 @@ The same splitting is a method: the last digit is the remainder, and the rest of
 
 The invariant of the loop is that the original number equals $n b^i + \sum_{j < i} d_j b^j$. It holds at the start with $i = 0$. One step replaces $n$ by $q$ with $n = qb + r$, and $n b^i + \dots = q b^{i+1} + r b^i + \dots$, so it holds again. The loop stops because $n$ falls strictly while it is positive. At the end $n = 0$ and the invariant says that the original number equals $\sum d_j b^j$.
 
-From digits back to the number, powers of $b$ can be avoided.
-
 **Algorithm P7.1.7 (Horner evaluation).** The value of a row is computed by $v \leftarrow 0$, then $v \leftarrow v b + d$ for each digit $d$ from the most significant to the least significant. After $m$ digits, $v$ is the number that the first $m$ digits represent. This is the form that a machine uses: it needs $k$ multiplications and $k$ additions, and no powers.
 
 Lean: the project defines the value of a five-byte magnitude in this form as `TAOCP.MIX.horner5`, with `TAOCP.MIX.horner_lt` as the proof that a Horner step keeps the bound.
 
-When one radix is a power of another, conversion needs no arithmetic.
+When one radix is a power of the other, conversion works on small groups of digits.
 
 **Proposition P7.1.8 (change of radix by grouping).** Let $c = b^m$. A row in radix $b$ of width $k = mt$ represents the same number as the row of width $t$ in radix $c$ whose digits are the groups of $m$ consecutive digits of the first row.
 
@@ -63,7 +59,7 @@ When one radix is a power of another, conversion needs no arithmetic.
 
 ### Examples
 
-For conversion by division take $n = 2024$ and $b = 7$. The steps are $2024 = 289 \cdot 7 + 1$, $289 = 41 \cdot 7 + 2$, $41 = 5 \cdot 7 + 6$, $5 = 0 \cdot 7 + 5$. The remainders are $1, 2, 6, 5$ from the first step to the last, so the row is $5\,6\,2\,1$, with the last remainder most significant. The last column of the table is the invariant.
+For conversion by division take $n = 2024$ and $b = 7$. The steps are $2024 = 289 \cdot 7 + 1$, $289 = 41 \cdot 7 + 2$, $41 = 5 \cdot 7 + 6$, $5 = 0 \cdot 7 + 5$. Read from the last to the first, the remainders give the row $5\,6\,2\,1$. The last column of the table is the invariant.
 
 | step | $n$ before | $q$ | $r$ | $i$ after | $q \cdot 7^{i} + \sum d_j 7^j$ |
 |---|---|---|---|---|---|
@@ -95,7 +91,7 @@ Exercises 1, 2 and 7 are drills. Exercises 3 to 6 test the proofs above, and exe
 
 ### Lean
 
-Mathlib already has the digits of a number, least significant first, and the value of a list of digits; it proves that the value of the digits of $n$ is $n$ and that each digit is below the radix, so the project restates neither. The project adds the MIX word, whose magnitude is computed in Horner form and proved below $b^5$ for a general radix $b$.
+Mathlib has the digits of a number, least significant first, and proves that their value is $n$ and that each digit is below the radix; the project restates neither. It adds the MIX word, whose magnitude is computed in Horner form and proved below $b^5$ for every radix $b$.
 
 ### Notes and history
 

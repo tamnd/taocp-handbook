@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A word of $k$ places holds $b^k$ rows, and a program wants some of them to mean negative numbers. Three readings are in use; they differ at the edge of the range, where an addition can fail, so the section also finds when a sum leaves the range.
+A word of $k$ places holds $b^k$ rows, and a program wants some of them to mean negative numbers. Three readings are in use, and they differ at the edge of the range, where a sum can leave it.
 
 **Definition P7.1.9 (sign and magnitude).** A word is a sign $s \in \{+, -\}$ and a row of $k$ digits that represents a magnitude $m$ with $0 \le m \le b^k - 1$. Its value is $m$ for $s = +$ and $-m$ for $s = -$. The values $+0$ and $-0$ are two words with the same value $0$.
 
@@ -27,11 +27,11 @@ Lean: Mathlib has `Int.toNat`, `Int.natAbs`, and the type `Fin (2 ^ n)` with the
 
 *Proof.* The first claim is the definition. For the twos complement, the rows with $u < 2^{n-1}$ give $0, \dots, 2^{n-1} - 1$, and the rows with $u \ge 2^{n-1}$ give $u - 2^n$ from $-2^{n-1}$ to $-1$. These $2^n$ values are distinct, so each has one row. For the ones complement, $u < 2^{n-1}$ gives $0, \dots, 2^{n-1} - 1$ and $u \ge 2^{n-1}$ gives $u - 2^n + 1$ from $-(2^{n-1} - 1)$ to $0$. The row of all zeros and the row of all ones both have value $0$. $\square$
 
-Twos complement has one zero but is asymmetric, since $-2^{n-1}$ has no positive partner. What it buys is that addition of rows is addition modulo $2^n$, with no case on the signs.
+Twos complement is worth its asymmetric range, because addition of rows is then addition modulo $2^n$, with no case on the signs.
 
 **Theorem P7.1.13 (twos complement is arithmetic modulo $2^n$).** Let $x$ and $y$ be integers in the twos complement range, with rows $u_x \equiv x$ and $u_y \equiv y \pmod{2^n}$. The row $(u_x + u_y) \bmod 2^n$ has the twos complement value $x + y$ when $x + y$ is in the range. When $x + y$ is out of the range, the value of this row is $x + y \pm 2^n$, the one that falls in the range.
 
-*Proof.* Only the class of the sum modulo $2^n$ matters, because a value is fixed by its class. The row $u$ of an integer $x$ in the range satisfies $u \equiv x \pmod{2^n}$, since $u = x$ or $u = x + 2^n$. So $(u_x + u_y) \bmod 2^n \equiv x + y \pmod{2^n}$. The value of a row is the unique integer in the range $[-2^{n-1}, 2^{n-1} - 1]$ that is congruent to it modulo $2^n$. If $x + y$ is in the range, it is this integer. The sum $x + y$ is between $-2^n$ and $2^n - 2$, so if it is out of the range, adding or subtracting $2^n$ brings it into the range. $\square$
+*Proof.* A value is fixed by its class modulo $2^n$. The row $u$ of an integer $x$ in the range satisfies $u \equiv x \pmod{2^n}$, since $u = x$ or $u = x + 2^n$. So $(u_x + u_y) \bmod 2^n \equiv x + y \pmod{2^n}$. The value of a row is the unique integer in the range $[-2^{n-1}, 2^{n-1} - 1]$ that is congruent to it modulo $2^n$. If $x + y$ is in the range, it is this integer. The sum $x + y$ is between $-2^n$ and $2^n - 2$, so if it is out of the range, adding or subtracting $2^n$ brings it into the range. $\square$
 
 **Definition P7.1.14 (overflow).** The sum of two words *overflows* when the integer $x + y$ is not a value of the word.
 
@@ -51,9 +51,9 @@ Lean: `TAOCP.MIX.Word` (the structure with `sign`, `b1` to `b5`), `TAOCP.MIX.Wor
 
 ### Examples
 
-With 8 bits, the row $10110100$ has $u = 180 \ge 128$, so its twos complement value is $180 - 256 = -76$, and in ones complement the same row has the value $180 - 255 = -75$. The two readings differ by one on every row whose top bit is $1$. The row of $-77$ is $256 - 77 = 179 = 10110011$, and the rule gives the same: the inversion of $77 = 01001101$ is $10110010 = 178$, and $178 + 1 = 179$.
+With 8 bits, the row $10110100$ has $u = 180 \ge 128$, so its twos complement value is $180 - 256 = -76$ and its ones complement value is $180 - 255 = -75$. The two readings differ by one on every row whose top bit is $1$. The row of $-77$ is $256 - 77 = 179 = 10110011$, and the negation rule agrees: the inversion of $77 = 01001101$ is $10110010 = 178$, and $178 + 1 = 179$.
 
-The table for 4 bits, whose range is $-8$ to $7$, lists the sum of the values, the row of the result and its value.
+With 4 bits the range is $-8$ to $7$, and the table tests the sign rule on seven sums.
 
 | $x$ | $y$ | $x + y$ | value of the result row | overflow |
 |---|---|---|---|---|
@@ -65,15 +65,15 @@ The table for 4 bits, whose range is $-8$ to $7$, lists the sum of the values, t
 | $-8$ | $-1$ | $-9$ | 7 | yes |
 | 3 | $-5$ | $-2$ | $-2$ | no |
 
-In each row with overflow the two operands have the same sign and the result has the other sign. The row $-6 + (-2)$ is the edge case: the sum is exactly $-8$, which is in the range, so there is no overflow.
+In each row with overflow the two operands have the same sign and the result has the other sign, and the row $-6 + (-2)$ is the edge case: its sum $-8$ is in the range.
 
-The sum $100 + 50 = 150$ is out of the range $-128$ to $127$. The row of the result is $150 \bmod 256 = 150$, with the value $150 - 256 = -106$, and the overflow rule agrees: both operands are positive and the result is negative.
+With 8 bits the sum $100 + 50 = 150$ is above $127$, and the result row $150 \bmod 256 = 150$ has the value $150 - 256 = -106$, negative as the rule says.
 
-For MIX overflow take $b = 64$ and the word with sign $+$ and all five bytes $63$, so its value is $64^5 - 1 = 1073741823$. Adding $5$ gives $1073741828 \ge 64^5$. The magnitude of the result is $1073741828 \bmod 1073741824 = 4$, the sign is $+$, and the flag is set, so the result is the word $+\,0\,0\,0\,0\,4$ with overflow. Sign and magnitude has a case of its own: in the same radix, the word $-0$ plus the integer $0$ gives the sum $0$, which has no sign, so the result keeps the old sign $-$ and the flag is clear.
+For MIX overflow take $b = 64$ and the word with sign $+$ and all five bytes $63$, so its value is $64^5 - 1 = 1073741823$. Adding $5$ gives $1073741828 \ge 64^5$. The magnitude of the result is $1073741828 \bmod 1073741824 = 4$ and the sign is $+$, so the result is the word $+\,0\,0\,0\,0\,4$ with the flag set. Sign and magnitude also has a case of its own: the word $-0$ plus the integer $0$ gives the sum $0$, which has no sign, so the result keeps the old sign $-$ and the flag is clear.
 
 ### Exercises
 
-Exercises 1, 2 and 6 are drills. Exercises 3 to 5 test the ranges and the negation rule, exercise 7 gives the carry form of the sign rule, and exercises 8 to 10 turn to MIX.
+Exercises 1, 2 and 6 are drills, and 3 to 5 test the ranges and the negation rule. Exercise 7 gives the carry form of the sign rule, 8 and 9 turn to MIX, and 10 compares the adders.
 
 1. [10] What are the twos complement and the ones complement values of the 8 bit row $11111111$?
 2. [10] Write $-100$ as an 8 bit twos complement row.
@@ -88,7 +88,7 @@ Exercises 1, 2 and 6 are drills. Exercises 3 to 5 test the ranges and the negati
 
 ### Lean
 
-The core library defines the twos complement value of a bit vector, and the sum of bit vectors as the sum modulo $2^n$; the project does not state the overflow rule. For MIX it proves that a word has absolute value below $b^5$ and that an integer $r$ with $|r| < b^5$ converts to a word of value $r$. The overflow flag of an addition is computed as the test $b^5 \le |w + v|$.
+The core library defines the twos complement value of a bit vector and the sum modulo $2^n$; the overflow rule is not stated. For MIX the project proves that a word has absolute value below $b^5$ and that an integer $r$ with $|r| < b^5$ converts to a word of value $r$; the overflow flag of an addition is the test $b^5 \le |w + v|$.
 
 ### Notes and history
 

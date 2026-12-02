@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A program has a result and a cost, the time and the space of a run. The last section counted the time of the program T by adding the cost of each pass; this section makes that count a definition and finds the form of it that later chapters use for loops.
+A program has a result and a cost, the time and the space of a run, and the time of T in the last section was already a sum of the costs of the instructions executed.
 
 **Definition P7.2.18 (cost of an instruction).** A *cost function* $\tau$ gives to each instruction a number of time units $\tau \ge 1$. The *time* of a halting run that executes the instructions $I_1, \dots, I_m$ in this order is $\tau(I_1) + \cdots + \tau(I_m)$. The instruction HLT is counted.
 
@@ -31,13 +31,13 @@ A loop executes the same instruction many times, so time is better counted by ad
 
 Lean: `TAOCP.CompMethod.cost_eq_sum_visits` and `TAOCP.CompMethod.cost_steps_eq_sum_count` (proved in the project, for a cost that is constant on the sets $L_a$ of states at the address $a$); `TAOCP.CompMethod.visits` counts the visits to a set of states.
 
-*Proof.* The idea is to add the same terms grouped by address. Group the $m$ terms $\tau(I_i)$ by the address $p_i$. The terms with the address $a$ are $N_a$ in number and each is $\tau_a$ when the program is not changed during the run. So their sum is $N_a \tau_a$. Each term is in exactly one group, so the sum of the groups is the time. The same grouping of the number $m = \sum_i 1$ gives $\sum_a N_a$. $\square$
+*Proof.* Group the $m$ terms $\tau(I_i)$ by the address $p_i$. The terms with the address $a$ are $N_a$ in number and each is $\tau_a$ when the program is not changed during the run. So their sum is $N_a \tau_a$. Each term is in exactly one group, so the sum of the groups is the time. The same grouping of the number $m = \sum_i 1$ gives $\sum_a N_a$. $\square$
 
-The frequencies are tied to each other, which makes them computable without running the program.
+The frequencies are not independent of each other.
 
-**Theorem P7.2.23 (the flow law).** Take a halting run that starts at the address $s$ and stops at the HLT at the address $h$. For an address $a$, let $in(a)$ be the number of times that control enters $a$ from another instruction, and $out(a)$ the number of times that control leaves $a$ for another instruction. Then $N_a = in(a) + [a = s]$ and $N_a = out(a) + [a = h]$. So $in(a) + [a = s] = out(a) + [a = h]$.
+**Theorem P7.2.23 (the flow law).** Take a halting run that starts at the address $s$ and stops at the HLT at the address $h$. For an address $a$, let $in(a)$ be the number of times that control enters $a$ from an instruction, and $out(a)$ the number of times that control leaves $a$ for an instruction. Then $N_a = in(a) + [a = s]$ and $N_a = out(a) + [a = h]$. So $in(a) + [a = s] = out(a) + [a = h]$.
 
-*Proof.* Count the executions of $a$ by how each one begins, and again by how each one ends. Each execution of $a$ is either the first instruction of the run or it follows an execution of another instruction. In the first case $a = s$ and there is one such execution. In the second it is counted in $in(a)$. Each execution of $a$ is either the last instruction of the run, or it is followed by another instruction, which is counted in $out(a)$. The last instruction of a halting run is a HLT, and so it is the one at $h$. $\square$
+*Proof.* Count the executions of $a$ by how each one begins, and again by how each one ends. Each execution of $a$ is either the first instruction of the run or it follows the execution of an instruction. In the first case $a = s$ and there is one such execution. In the second it is counted in $in(a)$. Each execution of $a$ is either the last instruction of the run, or it is followed by an instruction, which is counted in $out(a)$. The last instruction of a halting run is a HLT, and so it is the one at $h$. $\square$
 
 The flow law is the *Kirchhoff law* of the program: the flow into a node is the flow out of it, with one unit put in at the start and one taken out at the end. Chapter 10 uses it to find the frequencies of a program without a trace.
 
@@ -59,11 +59,11 @@ The flow graph for $y = 2$ has these edges with their counts: $0 \to 1$ three ti
 
 The time $14 y + 4$ for $y = 0, 1, \dots, 9$ is $4, 18, 32, 46, 60, 74, 88, 102, 116, 130$.
 
-A change of the cost function changes the costs and leaves the frequencies alone. Let the cost be $3$ for LDA, STA, ADD, SUB, $2$ for the jumps and $1$ for HLT. One pass of T then costs $3 + 2 + 3 + 3 + 3 + 3 + 3 + 2 = 22$ and the final test costs $3 + 2 + 1 = 6$, so the time is $22 y + 6$.
+Another cost function changes only the costs, not the frequencies. Let the cost be $3$ for LDA, STA, ADD, SUB, $2$ for the jumps and $1$ for HLT. One pass of T then costs $3 + 2 + 3 + 3 + 3 + 3 + 3 + 2 = 22$ and the final test costs $3 + 2 + 1 = 6$, so the time is $22 y + 6$.
 
 ### Exercises
 
-Exercises 1, 3 and 5 compute times from frequencies, and exercises 4 and 9 apply the flow law to T. Exercises 2, 7 and 10 prove bounds on time and frequency, and exercises 8 and 11 concern the space of S8 and the length of its runs.
+Exercises 1, 3 and 5 compute times from frequencies, 4 and 9 apply the flow law to T, and 2, 7 and 10 prove bounds. Exercises 8 and 11 concern space and the length of runs.
 
 1. [10] Use the frequencies to find the time of the maximum program of the answer to exercise 2.2-4 for $M[12] = 9$, $M[13] = 4$.
 2. [M15] Let each cost be between $1$ and $2$. Prove that a halting run of $m$ steps has the time $T$ with $m \le T \le 2m$.
@@ -79,7 +79,7 @@ Exercises 1, 3 and 5 compute times from frequencies, and exercises 4 and 9 apply
 
 ### Lean
 
-The project defines the cost of a run as the sum of a cost function over its states, and proves that it adds over two runs in a row, that it is the sum over the visits to each set of addresses, and that the number of steps is the sum of the counts. For MIX it defines the time of an instruction and proves the times of loads, stores, comparisons, jumps and MOVE. The clock advances by this time at each step, and a program starts with the clock at $0$.
+The project defines the cost of a run as a sum over its states, proves that it adds over two runs in a row, and proves the theorem on time above for a cost that depends only on the address. For MIX it proves the times of loads, stores, comparisons, jumps and MOVE; the clock advances by the time of each instruction and starts at $0$.
 
 ### Notes and history
 
