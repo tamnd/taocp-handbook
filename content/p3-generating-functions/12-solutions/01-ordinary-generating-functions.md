@@ -32,7 +32,7 @@ reviewed_by: []
 
 **Exercise 1.2-2.** Since $\binom{n}{k}$ has the generating function $z^k/(1-z)^{k+1}$, write $n^3 = 6\binom{n}{3} + 6\binom{n}{2} + \binom{n}{1}$. For $n = 4$ the right side is $6 \cdot 4 + 6 \cdot 6 + 4 = 64$, and for $n = 3$ it is $6 + 18 + 3 = 27$. The generating function is then $\frac{6z^3}{(1-z)^4} + \frac{6z^2}{(1-z)^3} + \frac{z}{(1-z)^2} = \frac{6z^3 + 6z^2 (1 - z) + z (1-z)^2}{(1-z)^4} = \frac{z + 4z^2 + z^3}{(1-z)^4}$. The expansion is $z + 8z^2 + 27z^3 + 64z^4 + \cdots$.
 
-**Exercise 1.2-3.** The first sequence repeats one block of three terms: one period has the generating function $1 + 2z$, and repeating with the period $3$ multiplies by $1 + z^3 + z^6 + \cdots$. So the generating function is $(1 + 2z)/(1 - z^3)$, and its expansion is $1 + 2z + z^3 + 2z^4 + \cdots$. The second sequence has the generating function $1/(1 - z^3)$.
+**Exercise 1.2-3.** The first sequence repeats the block $1, 2, 0$: one period has the generating function $1 + 2z$, and repeating with the period $3$ multiplies by $1 + z^3 + z^6 + \cdots$. So the generating function is $(1 + 2z)/(1 - z^3)$, and its expansion is $1 + 2z + z^3 + 2z^4 + \cdots$. The second sequence has the generating function $1/(1 - z^3)$.
 
 **Exercise 1.2-4.** By the example of Section 1.2, $1/(1 - 3z)^2 = \sum 3^n (n + 1) z^n$. Multiplication by $z^2$ gives $[z^n] z^2/(1-3z)^2 = 3^{n-2}(n - 1)$ for $n \ge 2$ and $0$ for $n \in \{0, 1\}$. The values for $n = 0, \dots, 7$ are $0, 0, 1, 6, 27, 108, 405, 1458$.
 
@@ -42,13 +42,13 @@ reviewed_by: []
 
 **Exercise 1.2-7.** By the table, $(1-z)^{-3}$ has the coefficient $\binom{n+2}{2}$. Replacing $z$ by $-z$ multiplies the coefficient of $z^n$ by $(-1)^n$, so $1/(1+z)^3$ has the coefficient $(-1)^n \binom{n+2}{2}$. The values for $n = 0, \dots, 6$ are $1, -3, 6, -10, 15, -21, 28$.
 
-**Exercise 1.2-8.** Division by $1 - z$ forms partial sums. The generating function of $n^2$ is $z(1+z)/(1-z)^3$. Division by $1-z$ gives $z(1 + z)/(1-z)^4$ for the partial sums $s_n = \sum_{k=0}^{n} k^2$. Its coefficient is $\binom{n+2}{3} + \binom{n+1}{3} = \frac{n(n+1)(2n+1)}{6}$, as in the example of Section 1.2. For the cubes, the generating function of $n^3$ is $z(1 + 4z + z^2)/(1-z)^4$ (Exercise 1.2-2), and the partial sums have $z(1 + 4z + z^2)/(1-z)^5$. The coefficient is $\binom{n+3}{4} + 4\binom{n+2}{4} + \binom{n+1}{4}$, a polynomial in $n$ that expands to $\bigl(n(n+1)/2\bigr)^2$. The values for $n = 0, \dots, 7$ are $0, 1, 9, 36, 100, 225, 441, 784$, which are the squares of the triangular numbers $0, 1, 3, 6, 10, 15, 21, 28$.
+**Exercise 1.2-8.** Division by $1 - z$ forms partial sums. The generating function of $n^2$ is $z(1+z)/(1-z)^3$. Division by $1-z$ gives $z(1 + z)/(1-z)^4$ for the partial sums $s_n = \sum_{k=0}^{n} k^2$. Its coefficient is $\binom{n+2}{3} + \binom{n+1}{3} = \frac{(n+1)n}{6}\bigl((n+2) + (n-1)\bigr) = \frac{n(n+1)(2n+1)}{6}$, as in the example of Section 1.2. For the cubes, the generating function of $n^3$ is $z(1 + 4z + z^2)/(1-z)^4$ (Exercise 1.2-2), and the partial sums have $z(1 + 4z + z^2)/(1-z)^5$. The coefficient is $\binom{n+3}{4} + 4\binom{n+2}{4} + \binom{n+1}{4}$. The three terms share the factor $(n+1)n/24$, and what remains is $(n+3)(n+2) + 4(n+2)(n-1) + (n-1)(n-2) = 6n^2 + 6n$, so the sum is $\bigl(n(n+1)/2\bigr)^2$. The values for $n = 0, \dots, 7$ are $0, 1, 9, 36, 100, 225, 441, 784$, which are the squares of the triangular numbers $0, 1, 3, 6, 10, 15, 21, 28$.
 
 **Exercise 1.2-9.** By definition $F(z) (1 - z - z^2) = z$, so $F = z + zF + z^2 F$, and comparing coefficients gives the recurrence. For $n = 1$ the coefficient of $z^n$ says $F_1 = 1 + F_0$ with $F_0 = 0$, so $F_1 = 1$. For $n \ge 2$ it says $F_n = F_{n-1} + F_{n-2}$, which is the recurrence of the Fibonacci numbers.
 
 ### Section 1.3: Counting with series
 
-**Exercise 1.3-1.** The count is $[z^{12}] (z + \cdots + z^6)^3 = [z^9] (1 - z^6)^3 (1 - z)^{-3}$. Only $1$ and $-3z^6$ of the first factor matter, so the count is $\binom{11}{2} - 3\binom{5}{2} = 55 - 30 = 25$. The count is the same for the sum $9$, because $x \mapsto 7 - x$ on each die maps the sum $s$ to the sum $21 - s$.
+**Exercise 1.3-1.** The count is $[z^{12}] (z + \cdots + z^6)^3 = [z^9] (1 - z^6)^3 (1 - z)^{-3}$. Only $1$ and $-3z^6$ of the first factor matter, so the count is $\binom{11}{2} - 3\binom{5}{2} = 55 - 30 = 25$, and listing the $216$ throws gives $25$ too. The count is the same for the sum $9$, because $x \mapsto 7 - x$ on each die maps the sum $s$ to the sum $21 - s$.
 
 **Exercise 1.3-2.** Each of the three parts has the generating function $z/(1-z)$, so the generating function is $(z/(1-z))^3$, and the count is $[z^3] (1-z)^{-3} = \binom{5}{2} = 10$. Four of the compositions are $1 + 1 + 4$, $1 + 4 + 1$, $2 + 2 + 2$ and $1 + 2 + 3$. The ten compositions are the three arrangements of $\{1, 1, 4\}$, the six of $\{1, 2, 3\}$ and the single $2 + 2 + 2$.
 
@@ -58,7 +58,7 @@ reviewed_by: []
 
 **Exercise 1.3-5.** A string with no three consecutive $1$'s is a list of blocks $0$, $10$, $110$, with weights $1$, $2$, $3$, followed by a tail that is empty, $1$ or $11$ (weights $0$, $1$, $2$); the string is cut after each $0$, and the tail is what follows the last $0$. The generating function is $(1 + z + z^2)/(1 - z - z^2 - z^3)$. Its coefficients for $n = 0, \dots, 8$ are $1, 2, 4, 7, 13, 24, 44, 81, 149$, and for every length $n \le 8$ they equal the number of such strings. For $n = 3$, only $111$ is excluded among $8$ strings, and $8 - 1 = 7$.
 
-**Exercise 1.3-6.** The values for $n = 0, \dots, 12$ are $1, 1, 2, 3, 4, 5, 7, 8, 10, 12, 14, 16, 19$. The nearest integer to $(n + 3)^2 / 12$ gives the same list, for example $n = 12$: $225/12 = 18.75$ rounds to $19$, and $n = 6$: $81/12 = 6.75$ rounds to $7$.
+**Exercise 1.3-6.** The series is $1/((1-z)(1-z^2)(1-z^3))$, and the dynamic program of Exercise 1.3-4 gives its coefficients for $n = 0, \dots, 12$: $1, 1, 2, 3, 4, 5, 7, 8, 10, 12, 14, 16, 19$. The nearest integer to $(n + 3)^2 / 12$ gives the same list, for example $n = 12$: $225/12 = 18.75$ rounds to $19$, and $n = 6$: $81/12 = 6.75$ rounds to $7$.
 
 **Exercise 1.3-7.** Parts at least $2$ have the generating function $A(z) = z^2 + z^3 + \cdots = z^2/(1 - z)$, so the generating function is $1/(1 - A) = (1 - z)/(1 - z - z^2)$. Section 1.1 gives $1/(1 - z - z^2) = \sum F_{n+1} z^n$, and multiplication by $1 - z$ gives the coefficient $F_{n+1} - F_n = F_{n-1}$ for $n \ge 1$. The compositions of $6$ are $6$, $4 + 2$, $2 + 4$, $3 + 3$ and $2 + 2 + 2$, five of them, and $F_5 = 5$.
 

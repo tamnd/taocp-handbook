@@ -106,7 +106,7 @@ Exercises 1 and 2 are hand computations. Exercises 3 and 4 apply the quadratic m
 4. [M22] Derive the generating function of the large Schröder numbers, and find $S_5 = 394$ by the recurrence $S_n = S_{n-1} + \sum_{k=0}^{n-1} S_k S_{n-1-k}$.
 5. [M22] Prove that $C = 1/(1 - zC)$ and use it to count the Dyck paths of length $8$ by the number of blocks, where a block is a primitive path with no return to $0$ inside it. The counts for $1, 2, 3, 4$ blocks are $5, 5, 3, 1$.
 6. [M24] Prove that $C_n = \binom{2n}{n} - \binom{2n}{n+1}$, and check it for $n = 5$.
-7. [M25] Prove that $C_n \ge 2^n$ for $n \ge 1$ by the ratio $C_{n+1}/C_n$, and check it for $n = 6$.
+7. [M25] Prove that $C_n \ge 2^{n-1}$ for $n \ge 1$ and that $C_n \ge 2^n$ for $n \ge 5$ by the ratio $C_{n+1}/C_n$, and check both for $n = 6$.
 8. [M25] Prove that $[z^n] C^2 = C_{n+1}$ and that $[z^n] C^3 = \frac{3}{2n+3}\binom{2n+3}{n}$ for $n \le 4$ by computing the series.
 9. [M26] Prove that the number of binary trees with $n$ leaves where every inner node has two children is $C_{n-1}$, and find the number for $n = 5$.
 10. [M24] Prove that $M_n = \sum_{k} \binom{n}{2k} C_k$ for the Motzkin numbers, and check it for $n = 4$ and $n = 5$.
