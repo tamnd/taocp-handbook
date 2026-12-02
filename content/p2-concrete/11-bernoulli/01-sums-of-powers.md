@@ -23,7 +23,7 @@ with the rule $0^0 = 1$. So $S_0(n) = n$. The sum stops at $n - 1$, while Chapte
 
 **Example P2.11.3.** $S_3(4) = 0 + 1 + 8 + 27 = 36$ and $S_4(5) = 0 + 1 + 16 + 81 + 256 = 354$.
 
-The perturbation method sums $(k+1)^{m+1} - k^{m+1}$ in two ways, by telescoping and by the binomial theorem, and solves for $S_m$.
+Summing $(k+1)^{m+1} - k^{m+1}$ in two ways gives a recurrence in $m$.
 
 **Theorem P2.11.4 (the recurrence for power sums).** For every $m \ge 0$ and $n \ge 0$,
 $$(m+1)S_m(n) = n^{m+1} - \sum_{j=0}^{m-1}\binom{m+1}{j}S_j(n).$$
@@ -72,7 +72,7 @@ Lean: not stated.
 
 **Example P2.11.13.** In the table, $S_5(n)$ starts with $\frac16n^6 - \frac12n^5$ and $S_6(n)$ starts with $\frac17n^7 - \frac12n^6$. For $m = 1$ the polynomial $\frac12n^2 - \frac12n$ has no other term.
 
-In the table, odd $m \ge 3$ gives polynomials in $n(n-1)$ and even $m$ gives the factor $2n - 1$. One symmetry explains both.
+In the table, odd $m$ gives polynomials in $n(n-1)$ and even $m \ge 2$ gives the factor $2n - 1$. One symmetry explains both.
 
 **Theorem P2.11.14 (symmetry of the power sums).** For every $m \ge 1$, as polynomials,
 $$S_m(1 - x) = (-1)^{m+1}S_m(x).$$
@@ -101,7 +101,7 @@ A telescoping sum gives the recurrence and the polynomial, the change of basis g
 
 ### Exercises
 
-Exercises 1 and 2 practise the recurrence and the table, Exercises 3 and 7 use the table for identities, and Exercises 5 and 8 use falling powers. Exercise 4 tests the symmetry, Exercise 6 finds the polynomial $g$ that the corollary promises, and Exercises 9 and 10 rest on the first two terms and on uniqueness.
+Exercises 1 to 3 and 7 practise the recurrence and the table, and Exercises 5 and 8 use falling powers. Exercises 4 and 6 test the symmetry and the corollary, and Exercises 9 and 10 rest on the first two terms and on uniqueness.
 
 1. [10] Compute $S_3(5)$ and $S_4(6)$ by addition and by the table.
 2. [M15] Use the recurrence for power sums to find $S_4(n)$ from $S_0, \dots, S_3$.
@@ -120,6 +120,6 @@ Mathlib proves Faulhaber's formula, the closed form of Section 11.2, and the cha
 
 ### Notes and history
 
-The sums of the first powers are very old, and the sum of the cubes is in the work of Aryabhata around the year 500. Johann Faulhaber printed formulas up to a high exponent in 1631, and Jakob Bernoulli gave the rule for every exponent in his *Ars conjectandi* (1713).
+The sums of the first powers are very old, and the sum of the cubes is in the work of Aryabhata around the year 500. Johann Faulhaber printed formulas up to a high exponent in 1631, and Jakob Bernoulli gave the rule for every exponent in his *Ars conjectandi* (1713). The closed form of Section 11.2 now bears Faulhaber's name.
 
 TAOCP does not print the table of the power sums. It obtains the closed form from Euler's summation formula with $f(x) = x^m$. The proofs here follow GKP94 Section 6.5, with the symmetry and the factors added.

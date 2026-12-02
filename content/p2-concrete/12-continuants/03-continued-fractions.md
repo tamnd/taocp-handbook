@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A continued fraction writes a number as a nest of quotients, and its partial values are quotients of continuants. Euclid's algorithm on two integers computes the continued fraction of their quotient, and the integers are continuants of the quotients of the algorithm. Both facts give short proofs of results on approximation, on the length of Euclid's algorithm and on inverses modulo $a$.
+A continued fraction writes a number as a nest of quotients, and its partial values are quotients of continuants. Euclid's algorithm on two integers computes the continued fraction of their quotient, and the integers, divided by their gcd, are continuants of the quotients of the algorithm.
 
 **Definition P2.12.32 (the finite continued fraction).** For a real number $a_0$ and positive real numbers $a_1, \dots, a_n$ let
 $$[a_0] = a_0, \qquad [a_0; a_1, \dots, a_n] = a_0 + \cfrac{1}{[a_1; a_2, \dots, a_n]} \quad (n \ge 1).$$
@@ -23,7 +23,7 @@ The numbers $a_i$ are the *partial quotients*. The *convergents* of $[a_0; a_1, 
 
 **Example P2.12.34.** $[1; 2, 2, 2] = 1 + \cfrac{1}{2 + \cfrac{1}{2 + \cfrac12}} = 1 + \cfrac{1}{2 + \frac25} = 1 + \dfrac{5}{12} = \dfrac{17}{12}$.
 
-The nest is awkward to evaluate from the inside, but the convergents can be found from the left, one quotient at a time.
+The convergents can also be found from the left, one quotient at a time.
 
 **Method (the convergents by the recurrence).** Let $a_0, a_1, \dots$ be given. Set $p_{-1} = 1$, $q_{-1} = 0$, $p_0 = a_0$, $q_0 = 1$, and for $n \ge 1$
 $$p_n = a_np_{n-1} + p_{n-2}, \qquad q_n = a_nq_{n-1} + q_{n-2}.$$
@@ -33,7 +33,7 @@ Here is the run for $[3; 7, 15, 1, 292]$.
 $$\begin{array}{c|ccccc} n & 0 & 1 & 2 & 3 & 4 \\ \hline a_n & 3 & 7 & 15 & 1 & 292 \\ p_n & 3 & 22 & 333 & 355 & 103993 \\ q_n & 1 & 7 & 106 & 113 & 33102 \end{array}$$
 For example, $p_2 = 15 \cdot 22 + 3 = 333$ and $q_2 = 15 \cdot 7 + 1 = 106$. The convergents $3$, $22/7$, $333/106$, $355/113$ and $103993/33102$ are the well known approximations of $\pi$, which has the expansion $[3; 7, 15, 1, 292, \dots]$.
 
-The recurrence is correct, and $p_m$ and $q_m$ are continuants.
+The recurrence works because $p_m$ and $q_m$ are continuants.
 
 **Theorem P2.12.35 (convergents and continuants).** Let $a_0$ be real and let $a_1, \dots, a_n$ be positive reals. Put $p_m = K(a_0, \dots, a_m)$ and $q_m = K(a_1, \dots, a_m)$ for $0 \le m \le n$, and $p_{-1} = 1$, $q_{-1} = 0$. Then
 $$[a_0; a_1, \dots, a_m] = \frac{p_m}{q_m} \quad (0 \le m \le n),$$
@@ -41,13 +41,13 @@ $$p_m = a_mp_{m-1} + p_{m-2}, \quad q_m = a_mq_{m-1} + q_{m-2}, \quad \begin{pma
 
 Lean: not stated.
 
-*Proof.* The matrix identity and the recurrences come from Section 12.2; the quotient needs induction along the nest. The matrix identity is Theorem P2.12.20 for the list $a_0, \dots, a_m$. Its entries are $K(a_0, \dots, a_m)$, $K(a_0, \dots, a_{m-1})$, $K(a_1, \dots, a_m)$ and $K(a_1, \dots, a_{m-1})$. For $m = 0$ these are $a_0$, $1$, $1$, $0$. The recurrences are the recurrence of the continuant at the end of the list. For the quotient, the claim is that $[c_1; c_2, \dots, c_r] = K(c_1, \dots, c_r)/K(c_2, \dots, c_r)$ for every list with $c_2, \dots, c_r > 0$. Induction on $r$. For $r = 1$ both sides are $c_1$. For $r \ge 2$ the definition and the induction hypothesis give
+*Proof.* Only the quotient needs a new argument, an induction along the nest. The matrix identity is Theorem P2.12.20 for the list $a_0, \dots, a_m$. Its entries are $K(a_0, \dots, a_m)$, $K(a_0, \dots, a_{m-1})$, $K(a_1, \dots, a_m)$ and $K(a_1, \dots, a_{m-1})$. For $m = 0$ these are $a_0$, $1$, $1$, $0$. The recurrences are the recurrence of the continuant at the end of the list. For the quotient, the claim is that $[c_1; c_2, \dots, c_r] = K(c_1, \dots, c_r)/K(c_2, \dots, c_r)$ for every list with $c_2, \dots, c_r > 0$. Induction on $r$. For $r = 1$ both sides are $c_1$. For $r \ge 2$ the definition and the induction hypothesis give
 $$[c_1; c_2, \dots, c_r] = c_1 + \frac{K(c_3, \dots, c_r)}{K(c_2, \dots, c_r)} = \frac{c_1K(c_2, \dots, c_r) + K(c_3, \dots, c_r)}{K(c_2, \dots, c_r)},$$
 and the numerator is $K(c_1, \dots, c_r)$ by the recurrence from the front. The denominator is positive, since a continuant of positive numbers is positive by Euler's rule. $\square$
 
 **Example P2.12.36.** For $[3; 7, 16]$: $p_2 = K(3, 7, 16) = 3 \cdot 7 \cdot 16 + 3 + 16 = 355$ and $q_2 = K(7, 16) = 7 \cdot 16 + 1 = 113$. This is the fraction $355/113$ of Example P2.12.33.
 
-The determinant of the matrix product relates neighbouring convergents, and the signs of their differences place the convergents on the two sides of the value.
+The determinant of the matrix product gives the differences of neighbouring convergents.
 
 **Theorem P2.12.37 (neighbouring convergents).** For $n \ge 0$,
 $$p_nq_{n-1} - p_{n-1}q_n = (-1)^{n-1}, \qquad p_nq_{n-2} - p_{n-2}q_n = (-1)^na_n \quad (n \ge 1).$$
@@ -65,11 +65,11 @@ $$\left|x - \frac{p_m}{q_m}\right| \le \frac{1}{q_mq_{m+1}}.$$
 
 Lean: Mathlib `GenContFract.abs_sub_convs_le` for the expansion `GenContFract.of v` of a number $v$ (proved in Mathlib).
 
-*Proof.* The second difference formula says that each chain moves in one direction, and the first says that the chains lie on opposite sides. By the second difference formula, $p_m/q_m - p_{m-2}/q_{m-2}$ has the sign $(-1)^m$ for $m \ge 2$, so the even chain increases and the odd chain decreases. By the first difference formula, $p_{m+1}/q_{m+1} - p_m/q_m$ has the sign $(-1)^m$. So an odd convergent is above the even convergent before it and above the even convergent after it. Let $e = p_{2i}/q_{2i}$ be even and $o = p_{2j+1}/q_{2j+1}$ be odd. If $j \ge i$, then $o > p_{2j}/q_{2j} \ge e$. If $j < i$, then $o \ge p_{2i-1}/q_{2i-1} > e$. So every odd convergent is above every even convergent. The number $x$ is the last convergent, so it belongs to one of the two chains, and it is at least all even and at most all odd convergents. So for $m < n$, $x$ lies between $p_m/q_m$ and $p_{m+1}/q_{m+1}$. The distance of these two is $1/(q_mq_{m+1})$, which bounds $|x - p_m/q_m|$. $\square$
+*Proof.* The second difference formula makes each chain monotone, and the first puts the chains on opposite sides. By the second difference formula, $p_m/q_m - p_{m-2}/q_{m-2}$ has the sign $(-1)^m$ for $m \ge 2$, so the even chain increases and the odd chain decreases. By the first difference formula, $p_{m+1}/q_{m+1} - p_m/q_m$ has the sign $(-1)^m$. So an odd convergent is above the even convergent before it and above the even convergent after it. Let $e = p_{2i}/q_{2i}$ be even and $o = p_{2j+1}/q_{2j+1}$ be odd. If $j \ge i$, then $o > p_{2j}/q_{2j} \ge e$. If $j < i$, then $o \ge p_{2i-1}/q_{2i-1} > e$. So every odd convergent is above every even convergent. The number $x$ is the last convergent, so it belongs to one of the two chains, and it is at least all even and at most all odd convergents. So for $m < n$, $x$ lies between $p_m/q_m$ and $p_{m+1}/q_{m+1}$. The distance of these two is $1/(q_mq_{m+1})$, which bounds $|x - p_m/q_m|$. $\square$
 
 **Example P2.12.40.** For $x = [3; 7, 15, 1, 292] = 103993/33102$ the bound for $m = 3$ is $1/(113 \cdot 33102) < 2.7 \cdot 10^{-7}$. The convergents surround $x$ in the order $333/106 < x < 355/113 < 22/7$, that is $3.14151 < 3.14159265 < 3.14159292 < 3.14286$.
 
-Euclid's algorithm is the second source of continued fractions: each division $r_{i-1} = c_ir_i + r_{i+1}$ peels the first quotient off $r_{i-1}/r_i$, so the quotients of the algorithm are the partial quotients of $a/b$.
+Euclid's algorithm produces continued fractions too: each division $r_{i-1} = c_ir_i + r_{i+1}$ peels the first quotient $c_i$ off $r_{i-1}/r_i$.
 
 **Method (the continued fraction of $a/b$).** Run Euclid's algorithm on $(a, b)$ and write the quotients of the divisions. The list of quotients is the list of partial quotients of $a/b$, by Theorem P2.12.41.
 
@@ -91,7 +91,7 @@ by the recurrence from the front. The quotient $a/b$ is $K(c_1, \dots, c_n)/K(c_
 
 **Example P2.12.43.** For $(1071, 462)$ the quotients are $2, 3, 7$ and $d = 21$. Indeed $K(2, 3, 7) = 51$ and $K(3, 7) = 22$, and $21 \cdot 51 = 1071$ and $21 \cdot 22 = 462$.
 
-Since $a$ and $b$ are continuants of the quotients, many divisions force large numbers, and the smallest quotients give the smallest continuants, which are Fibonacci numbers.
+Since $a$ and $b$ are multiples of continuants of the quotients, many divisions force large numbers.
 
 **Corollary P2.12.44 (Lamé's theorem from continuants).** If Euclid's algorithm on $a > b \ge 1$ does $n$ divisions, then $a \ge F_{n+2}$ and $b \ge F_{n+1}$. The pair $(F_{n+2}, F_{n+1})$ is the smallest pair with $n$ divisions.
 
@@ -108,13 +108,13 @@ $$b\,K(c_1, \dots, c_{n-1}) \equiv (-1)^{n+1} \pmod a.$$
 
 Lean: not stated.
 
-*Proof.* The idea is to apply the determinant identity to the list $c_1, \dots, c_n$, whose two continuants are $a$ and $b$. Here $d = 1$, so $a = K(c_1, \dots, c_n)$ and $b = K(c_2, \dots, c_n)$. Corollary P2.12.21 for this list says $aK(c_2, \dots, c_{n-1}) - K(c_1, \dots, c_{n-1})b = (-1)^n$. So $bK(c_1, \dots, c_{n-1}) = aK(c_2, \dots, c_{n-1}) - (-1)^n \equiv (-1)^{n+1} \pmod a$. $\square$
+*Proof.* Here $d = 1$, so $a = K(c_1, \dots, c_n)$ and $b = K(c_2, \dots, c_n)$. Corollary P2.12.21 for the list $c_1, \dots, c_n$ says $aK(c_2, \dots, c_{n-1}) - K(c_1, \dots, c_{n-1})b = (-1)^n$. So $bK(c_1, \dots, c_{n-1}) = aK(c_2, \dots, c_{n-1}) - (-1)^n \equiv (-1)^{n+1} \pmod a$. $\square$
 
 **Example P2.12.47.** For $(415, 93)$, $n = 4$ and $K(4, 2, 6) = 58$. Then $93 \cdot 58 = 5394 = 13 \cdot 415 - 1$, which is $\equiv -1 = (-1)^5$. So the inverse of $93$ modulo $415$ is $-58 \equiv 357$, and $93 \cdot 357 = 33201 = 80 \cdot 415 + 1$.
 
 ### Proof
 
-The matrix form gives the results on convergents, and induction along Euclid's algorithm gives the results on rational numbers. The determinant gives the identity for neighbouring convergents, and its sign gives the alternation. Lamé's theorem holds because the Fibonacci numbers are the continuants of the smallest possible quotients.
+The matrix form gives the results on convergents, and induction along Euclid's algorithm gives the results on rational numbers. Lamé's theorem holds because the Fibonacci numbers are the continuants of the smallest possible quotients.
 
 ### Examples
 
@@ -124,7 +124,7 @@ The matrix form gives the results on convergents, and induction along Euclid's a
 
 ### Exercises
 
-Exercises 1, 2 and 8 are computations with expansions, and Exercise 7 tests Lamé's theorem on a small case. Exercises 3, 5 and 6 prove properties of $q_n$ and of the convergents from the recurrence and the determinant, and Exercise 4 asks when two expansions of one rational number exist. Exercise 9 treats a family of square roots, and Exercise 10 uses Corollary P2.12.46.
+Exercises 1, 2, 7 and 8 are computations, Exercises 3 to 6 prove facts about convergents and expansions, and Exercises 9 and 10 apply the theory to square roots and to inverses.
 
 1. [10] Find the continued fraction of $1071/462$ and check that the continuants give back $1071$ and $462$ after the multiplication by the gcd.
 2. [10] Find the convergents of $[2; 1, 2, 1, 1, 4]$ and the value of the fraction.
@@ -139,7 +139,7 @@ Exercises 1, 2 and 8 are computations with expansions, and Exercise 7 tests Lam�
 
 ### Lean
 
-Mathlib develops continued fractions and the expansion of a real number, and proves that the expansion is finite if and only if the number is rational. It proves the first identity of the theorem on neighbouring convergents, and the bound on the position of the convergents of the expansion of a number. Continuants as polynomials, Euclid's algorithm as a continued fraction and the inverse modulo $a$ are not stated.
+Mathlib develops continued fractions and the expansion of a real number, and proves that the expansion is finite if and only if the number is rational. It proves the first identity of the theorem on neighbouring convergents, and the bound on the position of the convergents. Continuants as polynomials, Euclid's algorithm as a continued fraction and the inverse modulo $a$ are not stated.
 
 ### Notes and history
 

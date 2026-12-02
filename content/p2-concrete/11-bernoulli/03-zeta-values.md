@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-The Bernoulli numbers were defined by an algebraic recurrence, yet they also give the values of the zeta function at the even integers and the correction terms of Euler's summation formula. The first use follows from a product formula for the sine, and yields bounds on the size of the numbers. The second is proved here for polynomials, and the general form is stated with a pointer to C1 and P5.
+Numbers defined by a formal power series also give the values of the zeta function at the even integers and the correction terms of Euler's summation formula. The first use follows from a product formula for the sine and bounds the Bernoulli numbers; the second is proved here for polynomials, and the general form is stated with a pointer to C1 and P5.
 
 **Definition P2.11.34 (the zeta function).** For an integer $s \ge 2$, $\zeta(s) = \sum_{n \ge 1}n^{-s}$. Chapter 9 shows that the series converges.
 
@@ -21,13 +21,11 @@ The Bernoulli numbers were defined by an algebraic recurrence, yet they also giv
 
 **Example P2.11.36.** The values approach $1$ as $s$ grows, because the terms after the first are of the order $2^{-s}$: $\zeta(10) = 1.000994\ldots$ and $\zeta(20) = 1.00000095\ldots$.
 
-The formula for $\zeta(2k)$ needs one fact from analysis, the partial fraction series of the cotangent, taken from P0 without proof.
-
 **Black box (the cotangent series of Euler, P0 Chapter 6).** For every real $x$ that is not an integer,
 $$\pi\cot\pi x = \frac1x + \sum_{k \ge 1}\frac{2x}{x^2 - k^2}.$$
 This is the logarithmic derivative of Euler's product $\sin\pi x = \pi x\prod_{k \ge 1}\bigl(1 - \frac{x^2}{k^2}\bigr)$. Lean: Mathlib `Real.tendsto_euler_sin_prod` for the product, and `cot_series_rep` for the series in the form $\pi\cot(\pi x) = \frac1x + \sum_{n \ge 1}\bigl(\frac1{x-n} + \frac1{x+n}\bigr)$ (proved in Mathlib).
 
-Expanded in powers of $x$, this series has zeta values as coefficients, and the generating function of Section 11.2 has Bernoulli numbers; comparing the two gives the theorem.
+Expanded in powers of $x$, this series has the zeta values as coefficients.
 
 **Theorem P2.11.37 (the values of $\zeta$ at even arguments, TAOCP eqs. 1.2.7(6) and 1.2.7(7)).** For every integer $k \ge 1$,
 $$\zeta(2k) = \frac{(-1)^{k+1}B_{2k}(2\pi)^{2k}}{2\,(2k)!}.$$
@@ -63,7 +61,7 @@ Lean: not stated.
 
 By the bounds, $|B_{2n}|/(2n)!$ lies between $2(2\pi)^{-2n}$ and $4(2\pi)^{-2n}$, so the series $\sum B_{2n}z^{2n}/(2n)!$ has the radius of convergence $2\pi$. The numbers $|B_{2n}|$ themselves grow faster than any power $c^{2n}$, because $(2n)!$ does. So the terms $B_{2j}/(2jn^{2j})$ of the asymptotic series for $H_n$ in Section 9.1 grow without bound as $j$ grows, and the series diverges for every $n$.
 
-Euler's summation formula is the second use of the Bernoulli numbers. For a polynomial it is Faulhaber's formula in another form, and the proof reduces to that case.
+For a polynomial, Euler's summation formula is Faulhaber's formula in another form.
 
 **Theorem P2.11.43 (Euler's summation formula for polynomials).** Let $f$ be a polynomial and $a < b$ integers. Then
 $$\sum_{a \le k < b}f(k) = \int_a^bf(x)\,dx + \sum_{j \ge 1}\frac{B_j}{j!}\bigl(f^{(j-1)}(b) - f^{(j-1)}(a)\bigr).$$
@@ -77,9 +75,9 @@ because $\frac{m!}{j!(m+1-j)!} = \frac1{m+1}\binom{m+1}{j}$. This is Faulhaber's
 
 **Example P2.11.44.** For $f(x) = x^3$ on $[0, 4)$: $\int_0^4x^3\,dx = 64$, $-\frac12(f(4) - f(0)) = -32$, $\frac{B_2}{2!}(f'(4) - f'(0)) = \frac1{12}\cdot48 = 4$, and the term with $B_4$ is $\frac{B_4}{4!}(f'''(4) - f'''(0)) = 0$. The sum is $64 - 32 + 4 = 36 = 0 + 1 + 8 + 27$.
 
-**Example P2.11.45.** This polynomial does not vanish at the lower end, so both boundary terms count. For $f(x) = x(x-1)$ on $[0, 5)$: the left side is $0 + 0 + 2 + 6 + 12 = 20$. The integral is $\frac{125}{3} - \frac{25}{2} = \frac{175}{6}$, then $-\frac12(f(5) - f(0)) = -10$ and $\frac1{12}(f'(5) - f'(0)) = \frac1{12}(9 + 1) = \frac56$. The sum is $\frac{175}{6} - 10 + \frac56 = 20$.
+**Example P2.11.45.** Here $f'(0) = -1$, so a boundary term at the lower end counts. For $f(x) = x(x-1)$ on $[0, 5)$: the left side is $0 + 0 + 2 + 6 + 12 = 20$. The integral is $\frac{125}{3} - \frac{25}{2} = \frac{175}{6}$, then $-\frac12(f(5) - f(0)) = -10$ and $\frac1{12}(f'(5) - f'(0)) = \frac1{12}(9 + 1) = \frac56$. The sum is $\frac{175}{6} - 10 + \frac56 = 20$.
 
-For a function that is not a polynomial the series of boundary terms does not stop, and a remainder takes its place.
+For other functions the series does not stop, and a remainder takes its place.
 
 **Remark P2.11.46 (the general formula).** Let $f$ have a continuous derivative of order $2p$ on $[a, b]$. Then
 $$\sum_{a \le k < b}f(k) = \int_a^bf(x)\,dx - \frac12\bigl(f(b) - f(a)\bigr) + \sum_{j=1}^{p}\frac{B_{2j}}{(2j)!}\bigl(f^{(2j-1)}(b) - f^{(2j-1)}(a)\bigr) + R_p,$$
@@ -91,7 +89,7 @@ with the coefficients $-\frac{B_{2j}}{2j}$ of $n^{-2j}$. For $n = 10$ the terms 
 
 ### Proof
 
-The theorem on $\zeta(2k)$ compares two expansions of $\pi x\cot\pi x$, one from partial fractions and one from the generating function of Section 11.2. Euler's formula for polynomials is Faulhaber's formula in another form: for $f(x) = x^m$ every boundary term at $0$ vanishes, and what remains at $n$ is the Faulhaber term. In the general formula the boundary terms stay, and the remainder is small if the derivatives are small.
+Both proofs compare two expansions: of $\pi x\cot\pi x$, from partial fractions and from the generating function, and of $S_m(n)$, from Euler's formula and from Faulhaber's. In the general formula the boundary terms stay, and the remainder is small if the derivatives are small.
 
 ### Examples
 
@@ -101,7 +99,7 @@ The theorem on $\zeta(2k)$ compares two expansions of $\pi x\cot\pi x$, one from
 
 ### Exercises
 
-Exercises 2, 3 and 9 apply the theorem on $\zeta(2k)$ with the table of Example P2.11.38, and Exercise 6 sums zeta values. Exercise 1 returns to the product for the sine, Exercises 4 and 5 test the bounds on the Bernoulli numbers, Exercise 7 checks Euler's formula on a polynomial, and Exercise 8 uses the series for $H_n$ numerically.
+Exercises 2, 3, 6 and 9 apply the formula for $\zeta(2k)$, and Exercise 1 returns to the sine product. Exercises 4 and 5 test the bounds on $B_{2k}$, and Exercises 7 and 8 try Euler's formula on a polynomial and on $H_n$.
 
 1. [M15] Show that the coefficient of $x^2$ in $\frac{\sin\pi x}{\pi x}$ gives $\zeta(2) = \frac{\pi^2}{6}$ if the coefficient of $x^2$ in the product $\prod_k(1 - x^2/k^2)$ is $-\sum_k k^{-2}$.
 2. [M20] Prove that $\sum_{k \ge 1}\frac1{(2k-1)^{2m}} = (1 - 2^{-2m})\zeta(2m)$, and find the sum for $m = 2$.
@@ -115,7 +113,7 @@ Exercises 2, 3 and 9 apply the theorem on $\zeta(2k)$ with the table of Example 
 
 ### Lean
 
-Mathlib proves the values of $\zeta$ at the even integers, over the reals and the complex numbers, with the special cases $\frac{\pi^2}{6}$ and $\frac{\pi^4}{90}$. It also proves Euler's sine product and the cotangent series, so the black box of this section is available there. Euler's summation formula in the form of this section and the bounds on the Bernoulli numbers are not stated.
+Mathlib proves the values of $\zeta$ at the even integers, over the reals and the complex numbers, with the special cases $\frac{\pi^2}{6}$ and $\frac{\pi^4}{90}$. It also proves Euler's sine product and the cotangent series, the black box of this section. Euler's summation formula in the form of this section and the bounds on the Bernoulli numbers are not stated.
 
 ### Notes and history
 
