@@ -1,6 +1,6 @@
 # Permutation groups and actions
 
-Shuffling a deck, relabeling the vertices of a graph and rearranging the records of a file are all permutations, and the permutations of a set form a group. Chapter 1 met the six permutations of three letters; the question here is what can be said about all of them at once. Writing a permutation as disjoint cycles gives its order, its parity and its conjugacy class at a glance, and counting the permutations of each cycle type needs one short argument. The fewest exchanges that sort a permutation is $n$ minus its number of cycles, so the cycle form also measures disorder.
+Shuffling a deck, relabeling the vertices of a graph and rearranging the records of a file are all permutations, and the permutations of a set form a group. Chapter 1 met the six permutations of three letters; the question here is what can be said about all of them at once. Writing a permutation as disjoint cycles gives its order, its parity and its conjugacy class at a glance, and counting the permutations of each cycle type needs one short argument. The least number of exchanges that sorts a permutation is $n$ minus its number of cycles, so the cycle form also measures disorder.
 
 The second idea is the action of a group on a set, which is how a group of symmetries is used. Counting the points that an element leaves fixed gives the number of orbits, and this one lemma counts necklaces, bracelets and colorings of a cube without listing them. The same method shows that a group whose order is divisible by a prime $p$ has an element of order $p$.
 

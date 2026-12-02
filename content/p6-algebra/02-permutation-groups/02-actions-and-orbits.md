@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Groups seldom appear alone; they appear as the symmetries of something, the rotations of a necklace or the relabelings of a set. To count the objects that such a group cannot tell apart, one needs a language for "the group moves the points", and that is an action. The section defines an action, the orbit and the stabilizer of a point, and shows that the size of an orbit is the index of a stabilizer. From this comes Burnside's counting lemma, which counts orbits by counting fixed points, and the lemma is applied to necklaces and to the colorings of a cube. The last part proves Cauchy's theorem: if a prime $p$ divides the order of a group, the group has an element of order $p$.
+Groups usually appear as the symmetries of something, such as the rotations of a necklace. To count the objects that such a group cannot tell apart, one needs a language for "the group moves the points", and that is an action. The size of an orbit is the index of a stabilizer, and from this Burnside's lemma counts the orbits by counting fixed points.
 
 **Definition P6.2.49 (action).** Let $G$ be a group and $X$ a set. An action of $G$ on $X$ is a rule that sends each pair $(g, x)$ to an element $g \cdot x$ of $X$, such that $e \cdot x = x$ and $(gh) \cdot x = g \cdot (h \cdot x)$ for all $g, h \in G$ and $x \in X$.
 
@@ -23,8 +23,6 @@ Groups seldom appear alone; they appear as the symmetries of something, the rota
 
 **Example P6.2.52 (the action of a group on itself).** Every group $G$ acts on the set $G$ by the left product $g \cdot x = gx$, and by the conjugation $g \cdot x = gxg^{-1}$. For the conjugation, $(gh) \cdot x = ghx h^{-1} g^{-1} = g \cdot (h \cdot x)$. The map $x \mapsto xg$ is not an action in this form, since it reverses the order of the product. The map $x \mapsto x g^{-1}$ is one.
 
-An action is the same thing as a homomorphism to a group of permutations.
-
 **Proposition P6.2.53 (an action is a homomorphism).** Let $G$ act on $X$. For each $g$ the map $x \mapsto g \cdot x$ is a permutation of $X$, and the map $G \to \operatorname{Sym}(X)$ that sends $g$ to this permutation is a homomorphism. Conversely, each homomorphism $G \to \operatorname{Sym}(X)$ defines an action.
 
 *Proof.* The map $x \mapsto g\cdot x$ has the inverse $x \mapsto g^{-1} \cdot x$, since $g^{-1} \cdot (g \cdot x) = (g^{-1} g) \cdot x = e \cdot x = x$, and the same in the other order. The second rule says that the permutation of $gh$ is the composite of the permutations of $g$ and $h$, which is the homomorphism property. For the converse put $g \cdot x = \phi(g)(x)$. $\square$
@@ -33,7 +31,7 @@ An action is the same thing as a homomorphism to a group of permutations.
 
 **Example P6.2.55 (the units acting on the residues).** The group $(\mathbb{Z}/7)^{\times}$ acts on $\mathbb{Z}/7$ by $g \cdot x = gx$. The element $3$ gives the permutation $0 \to 0$, $1 \to 3 \to 2 \to 6 \to 4 \to 5 \to 1$, a cycle of length $6$ on the nonzero residues.
 
-Two questions can be asked about a point: where the group sends it, and which elements leave it fixed.
+Two questions can be asked about a point: where the group sends it, and what fixes it.
 
 **Definition P6.2.56 (orbit, stabilizer, fixed points).** Let $G$ act on $X$ and let $x \in X$. The orbit of $x$ is $G \cdot x = \{g \cdot x : g \in G\}$. The stabilizer of $x$ is $G_x = \{g \in G : g \cdot x = x\}$. For $g \in G$ the set of fixed points of $g$ is $X^g = \{x \in X : g \cdot x = x\}$.
 
@@ -49,7 +47,7 @@ Two questions can be asked about a point: where the group sends it, and which el
 
 **Example P6.2.61 (orbits of conjugation).** The orbits of the conjugation action of $G$ on itself are the conjugacy classes. For $G = S_3$ they are $\{e\}$, the three transpositions and the two $3$-cycles, by the theorem on cycle types. The stabilizer of $x$ is the centralizer $C(x) = \{g : gx = xg\}$.
 
-Cosets of the stabilizer are the link between the two questions: two elements send $x$ to the same place exactly when they differ by an element of the stabilizer.
+The cosets of the stabilizer link the two questions.
 
 **Theorem P6.2.62 (orbit and stabilizer).** Let $G$ act on $X$ and $x \in X$. The map $g G_x \mapsto g \cdot x$ is a well defined bijection from the set of left cosets of $G_x$ onto the orbit $G \cdot x$. So $|G \cdot x| = [G : G_x]$, and if $G$ is finite, $|G| = |G \cdot x| \cdot |G_x|$.
 
@@ -67,7 +65,7 @@ Lean: `MulAction.card_orbit_mul_card_stabilizer_eq_card_group` states $|\text{or
 
 **Example P6.2.66 (stabilizers of pairs).** The stabilizer of $\{1, 2\}$ in $S_4$ is $\{e, (1\ 2), (3\ 4), (1\ 2)(3\ 4)\}$. With $g = (2\ 3)$ the pair $\{1, 3\} = g \cdot \{1, 2\}$ has the stabilizer $g G_x g^{-1} = \{e, (1\ 3), (2\ 4), (1\ 3)(2\ 4)\}$.
 
-**Example P6.2.67 (rotations of the square).** The cyclic group of order $4$ acts on the word $0101$ with the stabilizer $\{0, 2\}$. The word $1010$ is in the same orbit, and its stabilizer is the same group, since $\mathbb{Z}/4$ is commutative: in a commutative group the conjugates of a subgroup are the subgroup itself.
+**Example P6.2.67 (rotations of the square).** The cyclic group of order $4$ acts on the word $0101$ with the stabilizer $\{0, 2\}$. The word $1010$ is in the same orbit, and its stabilizer is the same group, since in the commutative group $\mathbb{Z}/4$ conjugation changes nothing.
 
 Applied to conjugation, the theorem splits a group into its center and classes whose sizes divide the order.
 
@@ -80,7 +78,7 @@ $$|G| = |Z(G)| + \sum_{i = 1}^{r} [G : C(x_i)].$$
 
 **Example P6.2.70 (the class equation of $A_4$).** Conjugation by the elements of $A_4$ alone gives the classes of the sizes $1, 3, 4, 4$: the identity, the three products of two transpositions, and two classes of four $3$-cycles each. So $12 = 1 + 3 + 4 + 4$. The $3$-cycles $(1\ 2\ 3)$ and $(1\ 3\ 2)$ are conjugate in $S_4$ but not in $A_4$, so a class of $S_4$ can split in a subgroup.
 
-Counting orbits needs one more ingredient, a double count of the pairs that are fixed.
+Counting orbits starts from a double count.
 
 **Lemma P6.2.71 (counting fixed points).** Let $G$ be finite and act on the finite set $X$. Then $\sum_{g \in G} |X^g| = \sum_{x \in X} |G_x|$.
 
@@ -95,15 +93,15 @@ $$\frac{1}{|G|} \sum_{g \in G} |X^g|.$$
 
 Lean: `MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group` states that the sum of the sizes of the fixed sets equals the number of orbits times $|G|$ (proved in Mathlib).
 
-*Proof.* The idea is that every orbit contributes exactly $|G|$ to the sum of the stabilizer sizes. By the lemma the sum equals $\sum_{x} |G_x|$. By the theorem on orbit and stabilizer, $|G_x| = |G| / |G \cdot x|$. Group the points by orbit. An orbit $O$ has $|O|$ points, each with $|G_x| = |G|/|O|$, so the points of $O$ add $|G|$ to the sum. So the sum is $|G|$ times the number of orbits. $\square$
+*Proof.* Each orbit contributes exactly $|G|$ to the sum of the stabilizer sizes. By the lemma the sum equals $\sum_{x} |G_x|$. By the theorem on orbit and stabilizer, $|G_x| = |G| / |G \cdot x|$. Group the points by orbit. An orbit $O$ has $|O|$ points, each with $|G_x| = |G|/|O|$, so the points of $O$ add $|G|$ to the sum. So the sum is $|G|$ times the number of orbits. $\square$
 
 **Example P6.2.75 (necklaces of four beads, two colors).** The group $\mathbb{Z}/4$ of the rotations acts on the $16$ colorings. The sizes of the fixed sets are $16, 2, 4, 2$, as above. The number of orbits is $(16 + 2 + 4 + 2) / 4 = 6$, which agrees with the list of the six orbits. A coloring is fixed by a rotation if and only if it is constant on the cycles of the rotation, so the fixed set of a rotation with $c$ cycles has $k^c$ elements for $k$ colors.
 
-**Example P6.2.76 (necklaces of six beads, three colors).** The rotations of the six positions have $6, 1, 2, 3, 2, 1$ cycles for the shifts $0, 1, 2, 3, 4, 5$. With three colors the sum of $3^c$ is $729 + 3 + 9 + 27 + 9 + 3 = 780$, and $780 / 6 = 130$. The six rotations give $130$ necklaces. If the reflections are also allowed, the group has $12$ elements (the dihedral group of order $12$), and the number of bracelets is $92$.
+**Example P6.2.76 (necklaces of six beads, three colors).** The rotations of the six positions have $6, 1, 2, 3, 2, 1$ cycles for the shifts $0, 1, 2, 3, 4, 5$. With three colors the sum of $3^c$ is $729 + 3 + 9 + 27 + 9 + 3 = 780$, and $780 / 6 = 130$ necklaces. If the reflections are also allowed, the group has $12$ elements (the dihedral group of order $12$), and the number of bracelets is $92$.
 
 **Example P6.2.77 (the six reflections).** The reflections of a hexagon of positions fall in two kinds. Three of them fix two opposite positions and swap the other four in two pairs, so they have $4$ cycles. Three of them swap the six positions in three pairs, so they have $3$ cycles. For three colors the fixed sets have the sizes $81$ and $27$. The sum for the twelve elements is $780 + 3 \cdot 81 + 3 \cdot 27 = 1104$, and $1104 / 12 = 92$.
 
-**Example P6.2.78 (the faces of a cube).** The rotation group of a cube has $24$ elements and acts on the six faces. Counting colorings up to rotation needs only the number of cycles of each rotation on the faces, and by their action on the faces the elements are as follows.
+**Example P6.2.78 (the faces of a cube).** The rotation group of a cube has $24$ elements and acts on the six faces. By Example P6.2.75 only the number of cycles of each rotation on the faces matters.
 
 | Kind of rotation | Number | Cycles on the faces |
 |---|---|---|
@@ -115,15 +113,15 @@ Lean: `MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group` states that the
 
 By the lemma of Burnside the number of colorings with $k$ colors, up to rotation, is
 $$\frac{k^6 + 3 k^4 + 12 k^3 + 8 k^2}{24}.$$
-For $k = 2, 3, 4$ the values are $10$, $57$ and $240$. Generating the $24$ rotations and counting the orbits of all $2^6$ and all $3^6$ colorings directly gives the same values $10$ and $57$.
+For $k = 2, 3, 4$ the values are $10$, $57$ and $240$. A direct count of the orbits of the $2^6$ and the $3^6$ colorings under the $24$ rotations gives $10$ and $57$ again.
 
-The last theorem of the section needs the groups whose order is a power of a prime, because their orbits have sizes that are powers of that prime.
+When $|G|$ is a power of a prime $p$, so is every orbit size, and fixed points can be counted modulo $p$.
 
 **Definition P6.2.79 (p-group).** Let $p$ be a prime. A finite group is a $p$-group when its order is a power of $p$.
 
 **Example P6.2.80 (small p-groups).** The groups $\mathbb{Z}/8$, $\mathbb{Z}/2 \times \mathbb{Z}/4$ and the symmetry group of a square are $2$-groups of order $8$. The group $\mathbb{Z}/9$ is a $3$-group.
 
-**Example P6.2.81 (a group that is not a p-group).** The group $S_3$ has order $6$, so it is not a $p$-group for any prime. The group $\mathbb{Z}/6$ has the same order.
+**Example P6.2.81 (a group that is not a p-group).** The group $S_3$ has order $6$, so it is not a $p$-group for any prime.
 
 **Proposition P6.2.82 (fixed points of a p-group).** Let a $p$-group $G$ act on a finite set $X$, and let $X^G = \{x : g \cdot x = x \text{ for all } g\}$. Then $|X| \equiv |X^G| \pmod p$.
 
@@ -131,9 +129,9 @@ The last theorem of the section needs the groups whose order is a power of a pri
 
 **Example P6.2.83 (a group of order 9 on 7 points).** A group of order $9$ acts on a set of $7$ points. Then $|X^G| \equiv 7 \equiv 1 \pmod 3$, so there is at least one fixed point.
 
-**Example P6.2.84 (a group of order 4 on 6 points).** A group of order $4$ acts on $6$ points. Then $|X^G| \equiv 0 \pmod 2$, which allows zero fixed points, and the action can indeed have none: let $\mathbb{Z}/4$ act with the generator as the permutation $(1\ 2\ 3\ 4)(5\ 6)$. The orbits have the sizes $4$ and $2$.
+**Example P6.2.84 (a group of order 4 on 6 points).** A group of order $4$ acts on $6$ points. Then $|X^G| \equiv 0 \pmod 2$, and the action can indeed have no fixed point: let $\mathbb{Z}/4$ act with the generator as the permutation $(1\ 2\ 3\ 4)(5\ 6)$. The orbits have the sizes $4$ and $2$.
 
-Cauchy's theorem follows by letting a cyclic group of prime order permute a set of tuples whose size is divisible by $p$ and counting its fixed points modulo $p$.
+For Cauchy's theorem, let a cyclic group of order $p$ permute a set of tuples whose size is divisible by $p$, and count the fixed points modulo $p$.
 
 **Theorem P6.2.85 (Cauchy).** Let $G$ be a finite group and $p$ a prime that divides $|G|$. Then $G$ has an element of order $p$. More exactly, the number of solutions of $x^p = e$ is divisible by $p$.
 
@@ -143,11 +141,9 @@ Lean: `exists_prime_orderOf_dvd_card` states that a prime that divides the order
 
 **Example P6.2.86 ($S_4$).** The number of $x \in S_4$ with $x^2 = e$ is $10$, which is divisible by $2$, and the number with $x^3 = e$ is $9$, which is divisible by $3$. Elements of order $2$ and $3$ exist: $(1\ 2)$ and $(1\ 2\ 3)$.
 
-**Example P6.2.87 ($\mathbb{Z}/12$).** The group has $2$ solutions of $x^2 = 0$, which are $0$ and $6$, and $3$ solutions of $x^3 = 0$, which are $0, 4, 8$. Both numbers are divisible by the prime. There is no solution of $5x = 0$ other than $0$, and $5$ does not divide $12$.
+**Example P6.2.87 ($\mathbb{Z}/12$).** The group has $2$ solutions of $2x = 0$, which are $0$ and $6$, and $3$ solutions of $3x = 0$, which are $0, 4, 8$; each count is divisible by its prime. There is no solution of $5x = 0$ other than $0$, and $5$ does not divide $12$.
 
 ### Examples
-
-The three examples apply Burnside's lemma to necklaces, bracelets and conjugacy classes.
 
 **Example P6.2.88 (the necklaces of five beads).** The rotations of five positions have $5, 1, 1, 1, 1$ cycles. With two colors the sum is $32 + 4 \cdot 2 = 40$, and $40 / 5 = 8$ necklaces. With three colors the sum is $243 + 4 \cdot 3 = 255$, and $255 / 5 = 51$.
 
@@ -157,7 +153,7 @@ The three examples apply Burnside's lemma to necklaces, bracelets and conjugacy 
 
 ### Exercises
 
-Exercises 1 to 3 check the definitions on small actions and are the ones to do first. Exercises 4 to 6 apply Burnside's lemma, Exercises 7 and 8 use the fixed-point congruence for $p$-groups, and Exercises 9 and 10 ask about subgroups and elements of small order. Exercises 11 and 12 lead further: cosets as an action, and the number of orbits of a cyclic subgroup.
+Do Exercises 1 to 3 first, on the definitions. Exercises 4 to 6 apply Burnside's lemma, 7 and 8 the congruence for $p$-groups, and 9 and 10 ask about subgroups and elements of small order; 11 and 12 lead further, to the action on cosets and the orbits of a cyclic subgroup.
 
 1. [M15] Prove that the rule $g \cdot x = x g^{-1}$ is an action of $G$ on $G$, and that the rule $g \cdot x = xg$ is an action only if $G$ is commutative.
 2. [M15] List the orbits and the stabilizers of the action of $(\mathbb{Z}/7)^{\times}$ on $\mathbb{Z}/7$ by $g \cdot x = gx$.
@@ -174,8 +170,8 @@ Exercises 1 to 3 check the definitions on small actions and are the ones to do f
 
 ### Lean
 
-Mathlib has actions of a group on a type, with orbits and stabilizers. It proves the orbit-stabilizer theorem as an equality of cardinalities and as a bijection between the orbit and the cosets of the stabilizer, Burnside's lemma in the form "the sum of the fixed-point counts is the number of orbits times $|G|$", and Cauchy's theorem in the form of an element of prime order. The class equation, the congruence for $p$-groups and the counts have no Lean statement here.
+Mathlib proves the orbit-stabilizer theorem, as an equality of sizes and as a bijection, Burnside's lemma in the form $\sum_g |X^g| = |G|$ times the number of orbits, and Cauchy's theorem. For the class equation and the congruence for $p$-groups the proofs above are the reference.
 
 ### Notes and history
 
-The lemma that is called the lemma of Burnside was known to Cauchy and to Frobenius before Burnside printed it in 1897. Polya used it in 1937 for the enumeration of chemical compounds, in the form that gives the generating function by the cycle index. P3 treats this form. The proof of the theorem of Cauchy by the cyclic shift of tuples is due to McKay in 1959. TAOCP Section 1.3.3 counts the cycles of a product of permutations, which is the count of the orbits of a cyclic group. `Sho09` treats the group actions in the chapter on abstract algebra.
+The lemma that is called the lemma of Burnside was known to Cauchy and to Frobenius before Burnside printed it in 1897. Polya used it in 1937 for the enumeration of chemical compounds, in the form that gives the generating function by the cycle index. P3 treats this form. The proof of the theorem of Cauchy by the cyclic shift of tuples is due to McKay in 1959. TAOCP Section 1.3.3 counts the cycles of a product of permutations, which is the count of the orbits of a cyclic group. `Sho09` also treats group actions.
