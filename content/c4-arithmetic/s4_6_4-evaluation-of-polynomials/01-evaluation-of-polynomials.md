@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Horner's rule evaluates a polynomial of degree $n$ with $n$ multiplications and $n$ additions, and for a long time that looked like the end of the question. Section 4.6.4 shows that it is not, in two directions. If one polynomial is to be evaluated many times, its coefficients can be replaced in advance by the parameters of a scheme with fewer multiplications: 3 for degree 4, 4 for degree 6, and $\lfloor n/2\rfloor+2$ for every degree $n\ge3$. And a count of the free parameters of such schemes proves that not much more can be saved: a chain that works for all polynomials of degree $n$ needs at least $\lfloor n/2\rfloor+1$ multiplications and $n$ additions. The same point of view handles sums that seem to need many operations, namely determinants, the Hadamard and Fourier transforms and interpolation, and it leads to bilinear forms, where the cheapest scheme is measured by the rank of a three-index array. For the product of two polynomials modulo a third, $p$, that rank is known exactly, as $2n-q$ for $q$ distinct irreducible factors of $p$ (Winograd's theorem). The section uses the division of polynomials of Section 4.6.1 (chapter C4.4.6.1), factorization over a field (Section 4.6.2, chapter C4.4.6.2), addition chains (Section 4.6.3) and linear algebra (P2).
+Horner's rule evaluates a polynomial of degree $n$ with $n$ multiplications and $n$ additions, and for a long time that looked like the end of the question. Section 4.6.4 shows that it is not, in two directions. If one polynomial is to be evaluated many times, its coefficients can be replaced in advance by the parameters of a scheme with fewer multiplications: 3 for degree 4, 4 for degree 6, and $\lfloor n/2\rfloor+2$ for every degree $n\ge3$. And a count of the free parameters of such schemes proves that not much more can be saved: a chain that works for all polynomials of degree $n$ needs at least $\lfloor n/2\rfloor+1$ multiplications and $n$ additions. The same point of view handles sums that seem to need many operations, namely determinants, the Hadamard and Fourier transforms and interpolation, and it leads to bilinear forms, where the cheapest scheme is measured by the rank of a three-index array. For the product of two polynomials modulo a third, $p$, that rank is known exactly, as $2n-q$ for $q$ distinct irreducible factors of $p$ (Winograd's theorem). The section uses the division of polynomials of Section 4.6.1 (chapter C4.4.6.1), finite fields (P6), factorization over a field (Section 4.6.2), addition chains (Section 4.6.3) and linear algebra (P2).
 
 ### The ideas
 
@@ -31,8 +31,6 @@ A set of $s$ bilinear forms in $x_1,\dots,x_m$ and $y_1,\dots,y_n$ is an $m\time
 
 A product of polynomials is a Chinese remainder problem. The product $x(u)y(u)$ is known from its residues modulo pairwise coprime factors of a polynomial of degree $\deg x+\deg y$, and a residue modulo a linear factor costs one product. The best choice of factors gives the exact rank.
 
-Where the book leaves a proof to an exercise, this chapter either gives a proof of its own or names the exercise and cites the result.
-
 ### Definitions, results and proofs
 
 Every scheme of the first part computes a remainder, so the fact that a remainder gives the value comes first.
@@ -41,7 +39,7 @@ Every scheme of the first part computes a remainder, so the fact that a remainde
 
 Node: 4.6.4-thm-remainder · Lean: `Polynomial.mod_X_sub_C_eq_C_eval`, from Mathlib (it states `p % (X - C a) = C (p.eval a)` over a field)
 
-Because the divisor may be any monic polynomial that vanishes at $x_0$, a scheme for $u(x_0)$ is a choice of divisor. Degree 1 gives Horner's rule. A divisor of degree 2 with the roots $z_0$ and $\bar z_0$ gives the complex-point scheme below, and $x^2-x_0^2$ gives the second-order rule. Monic divisors suffice for all of them, and division by a monic polynomial in a general ring needs no division of coefficients (Section 4.6.1).
+The theorem makes a scheme for $u(x_0)$ a choice of divisor that vanishes at $x_0$. Monic divisors suffice for every scheme below, and division by a monic polynomial in a general ring needs no division of coefficients (Section 4.6.1).
 
 A synthetic division shows that the remainder is the value. Dividing $u=2x^4-5x^3+7x-3$ by $x-3$ leaves the quotient $2x^3+x^2+3x+16$ and the remainder $45$, and indeed $u(3)=162-135+21-3=45$.
 
@@ -65,7 +63,7 @@ Dividing by $x^2-x_0^2$ instead splits the polynomial by the parity of its expon
 
 Node: 4.6.4-(4) · Lean: not yet stated
 
-This is the division by $x^2-x_0^2$ of the remainder principle. The chains for $P$ and for $Q$ do not depend on each other, so a machine with two arithmetic units runs them in parallel, and $u(-x)$ costs one more addition. Exercise 4.6.4-5 asks for the operation count of the rule.
+The chains for $P$ and for $Q$ do not depend on each other, so a machine with two arithmetic units runs them in parallel, and $u(-x)$ costs one more addition. Exercise 4.6.4-5 asks for the operation count of the rule.
 
 At $x=2$ the two halves give $u(2)$ and $u(-2)$ at once. Let $u=2x^5-x^4+3x^3+x^2-4x+7$. Then $t=4$, $P(t)=-t^2+t+7=-5$ and $Q(t)=2t^2+3t-4=40$. So $u(2)=-5+2\cdot40=75$ and $u(-2)=-5-80=-85$. Direct evaluation gives the same two numbers.
 
@@ -167,19 +165,17 @@ The lower bounds rest on one fact about polynomial maps: they cannot raise dimen
 
 Node: 4.6.4-lem-params · Lean: not yet stated
 
-Polynomial maps cannot raise dimension: $s$ real numbers cannot give $s+1$ independent polynomial values. Without the polynomial condition the lemma is false, because there are continuous maps of a line onto a plane. The proof below counts monomials, and this is also what Exercise 4.6.4-28 asks for.
+Without the polynomial condition the lemma is false, because there are continuous maps of a line onto a plane. The proof below counts monomials, and this is also what Exercise 4.6.4-28 asks for.
 
 For $s=1$ the relation can be seen at once. Take $f_0=\alpha$ and $f_1=\alpha^2$. Then $g(y_0,y_1)=y_1-y_0^2$ is a nonzero polynomial with $g(f_0,f_1)=0$. For $s=2$ and $(f_0,f_1,f_2)=(\alpha_1,\alpha_2,\alpha_1\alpha_2)$ the polynomial $y_2-y_0y_1$ works.
 
 *Proof.* The monomials in $y_0,\dots,y_s$ of degree at most $d$ number about $d^{s+1}$, but the polynomials in $\alpha_1,\dots,\alpha_s$ that they turn into live in a space of dimension about $d^s$, so for large $d$ a dependence must exist. Let $D\ge1$ bound the degrees of all $f_i$. For an integer $d\ge1$, consider the monomials $y_0^{e_0}\cdots y_s^{e_s}$ with $e_0+\dots+e_s\le d$. There are $\binom{d+s+1}{s+1}$ of them, a polynomial of degree $s+1$ in $d$. Substituting $y_i=f_i(\alpha)$ turns each of them into a polynomial in $\alpha_1,\dots,\alpha_s$ of degree at most $dD$. These lie in the rational vector space of polynomials of degree at most $dD$ in $s$ variables, whose dimension $\binom{dD+s}{s}$ is a polynomial of degree $s$ in $d$. For large $d$ the first number exceeds the second, so the substituted monomials are linearly dependent over $\mathbb Q$. A nontrivial dependence, multiplied by a common denominator, is a nonzero integer polynomial $g$ with $g(f_0,\dots,f_s)=0$ as a polynomial, and so for all real $\alpha$. For a chain with $s$ parameter steps, any $s+1$ of the coefficients $q_j$ are integer polynomials in $\alpha_1,\dots,\alpha_s$, which gives the second sentence.
 
-Special parameter values, such as zeros, will have to be treated as separate cases, and the next lemma says that finitely many cases cost nothing.
+The proof of Theorem A below sets aside the parameter values that would make a division by zero, and the next lemma lets it add these finitely many cases back at no cost in freedom.
 
 **Lemma C4.4.6.4.13 (a finite union keeps the freedom, TAOCP Exercise 4.6.4-29).** If each of $R_1,\dots,R_m\subseteq\mathbb R^{n+1}$ has at most $t$ degrees of freedom, then $R_1\cup\dots\cup R_m$ has at most $t$ degrees of freedom.
 
 Node: 4.6.4-lem-union · Lean: not yet stated
-
-The proof of Theorem A below sets aside the parameter values that would make a division by zero, and this lemma lets it add the cases back at no cost in freedom.
 
 Two coordinate lines of the plane are the simplest instance. The sets $R_1=\{(q_1,q_0):q_1=0\}$ and $R_2=\{(q_1,q_0):q_0=0\}$ of $\mathbb R^2$ have at most 1 degree of freedom (the polynomials $q_1$ and $q_0$ vanish on them). Their union has at most 1 as well: the product $q_1q_0$ is a nonzero polynomial that vanishes on it.
 
@@ -195,7 +191,7 @@ Both kinds of multiplication count. Between multiplications the chain is linear,
 
 The first chain of Definition C4.4.6.4.11 shows how loose the bound $2m+1$ can be. It has $m=2$ multiplications. Its linear forms are $S_1=S_2=\alpha_1+x$, $S_3=\alpha_2$, $S_4=\mu_1$ and $S_5=\alpha_3+\mu_2$, with $\mu_1=S_1S_2$ and $\mu_2=S_3S_4$. Here $T_1=T_2=x$, $\beta_1=\beta_2=\alpha_1$, $T_3=0$, $\beta_3=\alpha_2$, $T_4=\mu_1$, $\beta_4=0$, $T_5=\mu_2$, $\beta_5=\alpha_3$. The theorem gives at most 4 degrees of freedom, while the exact value is 3, as the example above shows. The sharper bound of Exercise 4.6.4-30 is $2m_c+m_p+\delta_{0,m_c}=2\cdot1+1+0=3$ with $m_c=1$ chain multiplication and $m_p=1$ parameter multiplication.
 
-*Proof.* The proof gives the bound $2m+1$, by showing that the chain depends on its parameters only through the parameter parts of $2m+1$ linear forms. Let $\mu_1,\dots,\mu_m$ be the multiplication steps in order. A step that is not a multiplication adds or subtracts earlier values, or adds a parameter to an earlier value. So by induction every value of the chain is an integer combination of $x$, the $\mu_i$ with smaller index and the parameters. A multiplication step has two factors, and each factor is of this form. Write $\mu_i=S_{2i-1}\times S_{2i}$ and $u=S_{2m+1}$. Split each $S_j=T_j+\beta_j$, where $T_j$ is an integer combination of $x$ and of the $\mu$ and $\beta_j$ is an integer combination of the parameters. For a parameter multiplication $\alpha\times\lambda_k$ one factor is $\alpha$ and has $T=0$. By induction on $i$, $\mu_i$ is a polynomial with integer coefficients in $x$ and $\beta_1,\dots,\beta_{2i}$. So $u$ is a polynomial in $x$ and $\beta_1,\dots,\beta_{2m+1}$ with integer coefficients, and every coefficient $q_j$ is an integer polynomial in $\beta_1,\dots,\beta_{2m+1}$. The $\beta_j$ are linear in the parameters, so $R$ lies in the set of vectors obtained when the $\beta_j$ range freely over $\mathbb R$. By Lemma C4.4.6.4.12 this set has at most $2m+1$ degrees of freedom, and so has $R$.
+*Proof.* Let $\mu_1,\dots,\mu_m$ be the multiplication steps in order. A step that is not a multiplication adds or subtracts earlier values, or adds a parameter to an earlier value. So by induction every value of the chain is an integer combination of $x$, the $\mu_i$ with smaller index and the parameters. A multiplication step has two factors, and each factor is of this form. Write $\mu_i=S_{2i-1}\times S_{2i}$ and $u=S_{2m+1}$. Split each $S_j=T_j+\beta_j$, where $T_j$ is an integer combination of $x$ and of the $\mu$ and $\beta_j$ is an integer combination of the parameters. For a parameter multiplication $\alpha\times\lambda_k$ one factor is $\alpha$ and has $T=0$. By induction on $i$, $\mu_i$ is a polynomial with integer coefficients in $x$ and $\beta_1,\dots,\beta_{2i}$. So $u$ is a polynomial in $x$ and $\beta_1,\dots,\beta_{2m+1}$ with integer coefficients, and every coefficient $q_j$ is an integer polynomial in $\beta_1,\dots,\beta_{2m+1}$. The $\beta_j$ are linear in the parameters, so $R$ lies in the set of vectors obtained when the $\beta_j$ range freely over $\mathbb R$. By Lemma C4.4.6.4.12 this set has at most $2m+1$ degrees of freedom, and so has $R$.
 
 Additions bound the freedom as well, by an argument that turns the chain inside out.
 
@@ -207,7 +203,7 @@ The proof reverses the roles: the additions become the gates, and the products b
 
 A chain with two additions shows how the ratios arise. Take the chain $\lambda_1=\alpha_1\times x$, $\lambda_2=\lambda_1+x$, $\lambda_3=\alpha_2\times\lambda_2$, $\lambda_4=\lambda_3+x$. It has $q=2$ additions. It computes $u=(\alpha_1\alpha_2+\alpha_2+1)x$. The operands of the first addition are $T_1=\alpha_1x$ and $T_2=x$, so $A_1=\alpha_1$, $A_2=1$, $\beta_1=A_2/A_1=1/\alpha_1$, and $\lambda_2=\alpha_1(x+\beta_1x)$. Replace $\lambda_2$ by $\kappa_1=x+\beta_1x$. The operands of the second addition are $T_3=\alpha_2\alpha_1\kappa_1$ and $T_4=x$, so $A_3=\alpha_1\alpha_2$ and $\beta_2=1/(\alpha_1\alpha_2)$, and $\lambda_4=A_3(\kappa_1+\beta_2x)$. With $\beta_3=A_3=\alpha_1\alpha_2$ one gets $u=\beta_3(x+\beta_1x+\beta_2x)$. For $\alpha_1=2$, $\alpha_2=3$ the three values are $\beta_1=\frac12$, $\beta_2=\frac16$, $\beta_3=6$ and both formulas give $u=10x$.
 
-*Proof.* The proof is by induction on $q$. Collecting monomials turns each addition into a ratio of two monomials, which is one free number, and the case of a vanishing coefficient is set aside with the union lemma. Call a monomial any product of $\pm1$, of $x$, of parameters and of the values of addition steps. Let $\kappa_1,\dots,\kappa_q$ be the addition and subtraction steps in order, counting the parameter steps $\alpha_j+\lambda_k$ and $\alpha_j-\lambda_k$ among them. Between two such steps the chain only multiplies, so every value of the chain is a monomial, and the sign of a step $(-\lambda_j)\circ\lambda_k$ goes into the factor $\pm1$. So $\kappa_i=T_{2i-1}\pm T_{2i}$ with monomials $T_j$, and the result is a monomial $u=T_{2q+1}$. Write $T_j=A_jB_j$, where $A_j$ collects the factor $\pm1$ and the parameters and $B_j$ collects the powers of $x$ and of the $\kappa$. For $q=0$ the result is $\pm$ a product of parameters times a fixed power $x^k$. Then $q_iq_j=0$ on $R$ for all $i\ne j$, so $R$ has at most 1 degree of freedom. Now let $q\ge1$ and split $R$ into the part $R'$ where every $A_{2i-1}$ is nonzero and the parts $R_i$ where $A_{2i-1}=0$. On $R'$, treat $i=1,\dots,q$ in this order. Put $\beta_i=A_{2i}/A_{2i-1}$ and $\kappa_i'=B_{2i-1}\pm\beta_iB_{2i}$, so $\kappa_i=A_{2i-1}\kappa_i'$. Replace $\kappa_i$ by $A_{2i-1}\kappa_i'$ in every later monomial. This moves powers of $A_{2i-1}$ into the later $A_j$, which stay nonzero, and leaves only $x$ and the $\kappa'$ in the later $B_j$. At the end $u=\beta_{q+1}B_{2q+1}$ with $\beta_{q+1}=A_{2q+1}$. By induction on $i$, each $\kappa_i'$ is a polynomial with integer coefficients in $x$ and $\beta_1,\dots,\beta_i$. So every coefficient of $u$ is an integer polynomial in the $q+1$ numbers $\beta_1,\dots,\beta_{q+1}$, and Lemma C4.4.6.4.12 gives at most $q+1$ degrees of freedom for $R'$. On $R_i$ one has $T_{2i-1}=0$, so $\kappa_i=\pm T_{2i}$ and the step $\kappa_i$ can be dropped: each later use of $\kappa_i$ uses the operand of $T_{2i}$ instead. A sign can be moved from one operand to the other of a product, $a+(-b)$ is $a-b$, and $(-a)-b$ is $-(a+b)$. So every later value becomes $\pm$ the value of a chain with $q-1$ additions, and $R_i$ lies in $R''\cup(-R'')$ for the result set $R''$ of that chain. By induction $R''$ has at most $q$ degrees of freedom, and so has $-R''$, since $f(y)$ can be replaced by $f(-y)$. By Lemma C4.4.6.4.13 the union $R'\cup R_1\cup\dots\cup R_q$ has at most $q+1$ degrees of freedom.
+*Proof.* Induct on $q$. Call a monomial any product of $\pm1$, of $x$, of parameters and of the values of addition steps. Let $\kappa_1,\dots,\kappa_q$ be the addition and subtraction steps in order, counting the parameter steps $\alpha_j+\lambda_k$ and $\alpha_j-\lambda_k$ among them. Between two such steps the chain only multiplies, so every value of the chain is a monomial, and the sign of a step $(-\lambda_j)\circ\lambda_k$ goes into the factor $\pm1$. So $\kappa_i=T_{2i-1}\pm T_{2i}$ with monomials $T_j$, and the result is a monomial $u=T_{2q+1}$. Write $T_j=A_jB_j$, where $A_j$ collects the factor $\pm1$ and the parameters and $B_j$ collects the powers of $x$ and of the $\kappa$. For $q=0$ the result is $\pm$ a product of parameters times a fixed power $x^k$. Then $q_iq_j=0$ on $R$ for all $i\ne j$, so $R$ has at most 1 degree of freedom. Now let $q\ge1$ and split $R$ into the part $R'$ where every $A_{2i-1}$ is nonzero and the parts $R_i$ where $A_{2i-1}=0$. On $R'$, treat $i=1,\dots,q$ in this order. Put $\beta_i=A_{2i}/A_{2i-1}$ and $\kappa_i'=B_{2i-1}\pm\beta_iB_{2i}$, so $\kappa_i=A_{2i-1}\kappa_i'$. Replace $\kappa_i$ by $A_{2i-1}\kappa_i'$ in every later monomial. This moves powers of $A_{2i-1}$ into the later $A_j$, which stay nonzero, and leaves only $x$ and the $\kappa'$ in the later $B_j$. At the end $u=\beta_{q+1}B_{2q+1}$ with $\beta_{q+1}=A_{2q+1}$. By induction on $i$, each $\kappa_i'$ is a polynomial with integer coefficients in $x$ and $\beta_1,\dots,\beta_i$. So every coefficient of $u$ is an integer polynomial in the $q+1$ numbers $\beta_1,\dots,\beta_{q+1}$, and Lemma C4.4.6.4.12 gives at most $q+1$ degrees of freedom for $R'$. On $R_i$ one has $T_{2i-1}=0$, so $\kappa_i=\pm T_{2i}$ and the step $\kappa_i$ can be dropped: each later use of $\kappa_i$ uses the operand of $T_{2i}$ instead. A sign can be moved from one operand to the other of a product, $a+(-b)$ is $a-b$, and $(-a)-b$ is $-(a+b)$. So every later value becomes $\pm$ the value of a chain with $q-1$ additions, and $R_i$ lies in $R''\cup(-R'')$ for the result set $R''$ of that chain. By induction $R''$ has at most $q$ degrees of freedom, and so has $-R''$, since $f(y)$ can be replaced by $f(-y)$. By Lemma C4.4.6.4.13 the union $R'\cup R_1\cup\dots\cup R_q$ has at most $q+1$ degrees of freedom.
 
 The two bounds together limit every scheme that works for all polynomials of one degree.
 
@@ -215,7 +211,7 @@ The two bounds together limit every scheme that works for all polynomials of one
 
 Node: Theorem 4.6.4C · Lean: not yet stated
 
-The theorem concerns polynomials whose coefficients are independent parameters. Computers hold rational numbers, for which it does not apply: by Exercise 4.6.4-42, a polynomial of degree $n$ with integer coefficients can be evaluated with at most $2\lfloor\sqrt n\rfloor$ multiplications if the number of additions does not matter, and rational coefficients reduce to this case after clearing denominators. In practice the bounds describe all reasonable schemes.
+The theorem concerns polynomials whose coefficients are algebraically independent. Computers hold rational numbers, for which it does not apply: by Exercise 4.6.4-42, a polynomial of degree $n$ with integer coefficients can be evaluated with at most $2\lfloor\sqrt n\rfloor$ multiplications if the number of additions does not matter, and rational coefficients reduce to this case after clearing denominators. In practice the bounds describe all reasonable schemes.
 
 The bounds can be compared with known schemes in degrees 4 and 3. For $n=4$ the theorem needs at least $3$ multiplications and $4$ additions. The scheme of the fourth-degree theorem uses 3 multiplications and 5 additions, so the multiplication bound is met. For $n=3$ the bounds are $2$ multiplications and $3$ additions, and Horner's rule uses $3$ and $3$, which leaves a gap of one multiplication.
 
@@ -229,7 +225,7 @@ Node: 4.6.4-thm-horner-optimal · Lean: not yet stated
 
 Horner's rule uses exactly $n$ multiplications and $n$ additions, so it is optimal in both counts when no preparation of the coefficients is allowed. The adapted schemes escape the bound because their parameters are computed from the coefficients beforehand. Borodin proved later that Horner's rule is essentially the only scheme with $2n$ operations. The theorem and this result are cited here and not proved.
 
-The contrast with the adapted scheme is concrete in degree 4. For the polynomial $2x^4-5x^3+7x-3$ Horner's rule uses 4 multiplications and 4 additions. By the theorem no scheme that works for every coefficient vector uses 3 multiplications. The adapted scheme of the fourth-degree theorem uses 3 only because its parameters were computed from the coefficients.
+The contrast with the adapted scheme is concrete in degree 4. For the polynomial $2x^4-5x^3+7x-3$ Horner's rule uses 4 multiplications and 4 additions. By the theorem no scheme that works for every coefficient vector uses 3 multiplications, while the adapted scheme of Theorem C4.4.6.4.7 does it for this one polynomial.
 
 Division is not an operation of a polynomial chain, so the next identity lies outside the bounds above, and it shows that division can pay.
 
@@ -237,7 +233,7 @@ Division is not an operation of a polynomial chain, so the next identity lies ou
 
 Node: 4.6.4-ex-geometric · Lean: not yet stated
 
-Without division the sum $x^n+\dots+1$ is a polynomial like any other. With one division, the power $x^{n+1}$ is the only expensive part, and addition chains make it cheap. Exercise 4.6.4-43 asks for a method without division that needs about three times as many operations.
+With one division, the power $x^{n+1}$ is the only expensive part, and addition chains make it cheap. Exercise 4.6.4-43 asks for a method without division that needs about three times as many operations.
 
 For $n=6$ and $x=2$ the power is the whole cost: $x^7=128$ costs $l(7)=4$ multiplications, by the addition chain $1,2,3,6,7$ that gives $x^2,x^3,x^6,x^7$. Then $(128-1)/(2-1)=127=1+2+4+8+16+32+64$.
 
@@ -299,7 +295,7 @@ The smallest cases show the signs. For $n=1$, $m_1=2$ the transform of $F=(F(0),
 
 Yates's layers use the sharing of partial sums to cut the cost of the transform from order $N^2$ to order $N\log N$.
 
-**Theorem C4.4.6.4.23 (Yates's layered scheme, TAOCP eqs. 4.6.4-(39) and (40)).** Let $F$ be an array of $2^n$ numbers with bit indices $(t_1,\dots,t_n)$, $t_1$ the most significant bit. One layer maps an array $X$ to the array $X'$ with $X'(\sigma,t_1,\dots,t_{n-1})=X(t_1,\dots,t_{n-1},0)+(-1)^{\sigma}X(t_1,\dots,t_{n-1},1)$, for $\sigma\in\{0,1\}$ placed as the new most significant bit. After $n$ layers the array holds $f(s_1,\dots,s_n)$ at the index $(s_1,\dots,s_n)$. The cost is $n2^n$ additions and subtractions. The general case: if $f(s_1,\dots,s_n)=\sum_tg_1(s_1,\dots,s_n,t_1)\,g_2(s_2,\dots,s_n,t_2)\cdots g_n(s_n,t_n)\,F(t_1,\dots,t_n)$, then the $n$ layers $f_k$ with $f_0=F$ and $f_k=\sum_{t_{n-k+1}}g_{n-k+1}(s_{n-k+1},\dots,s_n,t_{n-k+1})\,f_{k-1}$ (as in the book's scheme (40)) give $f=f_n$ with at most $N(m_1+\cdots+m_n)$ multiplications and $N\big((m_1-1)+\cdots+(m_n-1)\big)$ additions, in place of about $N^2$ of each, where $N=m_1\cdots m_n$.
+**Theorem C4.4.6.4.23 (Yates's layered scheme, TAOCP eqs. 4.6.4-(39) and (40)).** Let $F$ be an array of $2^n$ numbers with bit indices $(t_1,\dots,t_n)$, $t_1$ the most significant bit. One layer maps an array $X$ to the array $X'$ with $X'(\sigma,t_1,\dots,t_{n-1})=X(t_1,\dots,t_{n-1},0)+(-1)^{\sigma}X(t_1,\dots,t_{n-1},1)$, for $\sigma\in\{0,1\}$ placed as the new most significant bit. After $n$ layers the array holds $f(s_1,\dots,s_n)$ at the index $(s_1,\dots,s_n)$. The cost is $n2^n$ additions and subtractions. The general case: if $f(s_1,\dots,s_n)=\sum_tg_1(s_1,\dots,s_n,t_1)\,g_2(s_2,\dots,s_n,t_2)\cdots g_n(s_n,t_n)\,F(t_1,\dots,t_n)$, then the $n$ layers $f_k$ with $f_0=F$ and $f_k=\sum_{t_{n-k+1}}g_{n-k+1}(s_{n-k+1},\dots,s_n,t_{n-k+1})\,f_{k-1}$ (the scheme of eq. 4.6.4-(40)) give $f=f_n$ with at most $N(m_1+\cdots+m_n)$ multiplications and $N\big((m_1-1)+\cdots+(m_n-1)\big)$ additions, in place of about $N^2$ of each, where $N=m_1\cdots m_n$.
 
 Node: 4.6.4-thm-yates · Lean: not yet stated
 
@@ -315,7 +311,7 @@ Interpolation turns the question around: given values at points, find the polyno
 
 Node: 4.6.4-(41) · Lean: `Lagrange.interpolate`, `Lagrange.eq_interpolate` and `Lagrange.eval_interpolate_at_node`, from Mathlib
 
-The Lagrange polynomial of node $k$ is $1$ at $x_k$ and $0$ at the other nodes, so $u^{[n]}$ has the right values. The method is simple and costs order $n^2$ for one evaluation. The count assumes the products are formed as stated: for each node, $n$ subtractions for the numerator, $n$ for the denominator, $2(n-1)$ multiplications for the two products, one division and one multiplication by $y_k$; the $n+1$ terms give $n$ additions.
+The method is simple and costs order $n^2$ for one evaluation. The count assumes the products are formed as stated: for each node, $n$ subtractions for the numerator, $n$ for the denominator, $2(n-1)$ multiplications for the two products, one division and one multiplication by $y_k$; the $n+1$ terms give $n$ additions.
 
 Three points on a parabola give a check. Take $n=2$ and the points $0,1,2$ with values $1,3,7$. The three terms at $x=3$ are $1\cdot\frac{(3-1)(3-2)}{(0-1)(0-2)}=1$, $3\cdot\frac{(3-0)(3-2)}{(1-0)(1-2)}=-9$ and $7\cdot\frac{(3-0)(3-1)}{(2-0)(2-1)}=21$, so $u^{[2]}(3)=13$. The polynomial is $x^2+x+1$ and $u(3)=13$. The count for $n=2$ is $2$ additions, $12$ subtractions, $9$ multiplications and $3$ divisions.
 
@@ -351,7 +347,7 @@ Interpolation over a finite field has an unexpected use: a secret can be shared 
 
 Node: 4.6.4-thm-shamir · Lean: not yet stated
 
-The theorem rests on the uniqueness of interpolation over a field. With $n+1$ shares the polynomial is determined, and with $n$ shares every candidate secret still fits exactly one polynomial, so no candidate is favoured.
+The theorem rests on the uniqueness of interpolation over a field: with $n$ shares every candidate secret still fits exactly one polynomial, so no candidate is favoured.
 
 A small prime shows both halves of the claim. Let $p=23$, $n=2$ and $u=7+3x+11x^2$. The shares at $x=2,5,9,14$ are $(2,11)$, $(5,21)$, $(9,5)$ and $(14,20)$. Interpolation through any three of them gives the polynomial $u$ and the secret $7$. The two shares $(2,11)$ and $(5,21)$ together with each of the $23$ possible secrets $N'$ give $23$ different polynomials through $(0,N')$, $(2,11)$ and $(5,21)$, so every secret is equally possible.
 
@@ -375,7 +371,7 @@ The rows of $A$ are indexed by $a,b,c,d$, the rows of $B$ by $A,B,C,D$, and the 
 
 Two entries of the tensor can be read off the matrices. The entry at $(a,A,z_{11})$ is $1$. The matrices give $\sum_la_{1l}b_{1l}c_{1l}$ with the first rows $(1,0,1,0,0,-1,-1)$, $(1,0,0,1,-1,1,0)$ and $(1,1,0,0,0,0,0)$ of $A$, $B$ and $C$: only $l=1$ contributes, so the sum is $1$. The entry at $(a,C,z_{12})$ is also $1$. The first row of $A$, the third row of $B$, $(0,0,0,-1,1,-1,1)$, and the second row of $C$, $(1,0,1,0,1,1,0)$, give a nonzero term only for $l=6$, namely $(-1)(-1)(1)=1$.
 
-*Proof.* The scheme of Theorem C4.4.6.4.21 is a normal scheme: each of $P_1,\dots,P_7$ is a linear form in $a,b,c,d$ times a linear form in $A,B,C,D$, and each entry of the product is a sum of the $P_l$. Column $l$ of $A$ and of $B$ holds the coefficients of the two forms of $P_l$: $P_1=a\cdot A$, $P_2=b\cdot B$, $P_3=(a+b-c-d)\cdot D$, $P_4=d\cdot(A-B-C+D)$, $P_5=(c+d)\cdot(C-A)$, $P_6=(c+d-a)\cdot(A-C+D)$ and $P_7=(c-a)\cdot(C-D)$, the same product as $s_3t_3$. Row $k$ of $C$ holds the coefficients of entry $k$ in the $P_l$: $z_{11}=P_1+P_2$, $z_{12}=P_1+P_3+P_5+P_6$, $z_{21}=P_1-P_4+P_6+P_7$ and $z_{22}=P_1+P_5+P_6+P_7$, as in the proof of Theorem C4.4.6.4.21. So the normal scheme computes the four forms, which is the correctness condition $t_{ijk}=\sum_la_{il}b_{jl}c_{kl}$ of Definition C4.4.6.4.28. A direct check of $t_{ijk}=\sum_la_{il}b_{jl}c_{kl}$ over all $4\cdot4\cdot4=64$ triples agrees.
+*Proof.* The scheme of Theorem C4.4.6.4.21 is a normal scheme: each of $P_1,\dots,P_7$ is a linear form in $a,b,c,d$ times a linear form in $A,B,C,D$, and each entry of the product is a sum of the $P_l$. Column $l$ of $A$ and of $B$ holds the coefficients of the two forms of $P_l$: $P_1=a\cdot A$, $P_2=b\cdot B$, $P_3=(a+b-c-d)\cdot D$, $P_4=d\cdot(A-B-C+D)$, $P_5=(c+d)\cdot(C-A)$, $P_6=(c+d-a)\cdot(A-C+D)$ and $P_7=(c-a)\cdot(C-D)$, the same product as $s_3t_3$. Row $k$ of $C$ holds the coefficients of entry $k$ in the $P_l$: $z_{11}=P_1+P_2$, $z_{12}=P_1+P_3+P_5+P_6$, $z_{21}=P_1-P_4+P_6+P_7$ and $z_{22}=P_1+P_5+P_6+P_7$, as in the proof of Theorem C4.4.6.4.21. So the normal scheme computes the four forms, and by Definition C4.4.6.4.28 this is the condition $t_{ijk}=\sum_la_{il}b_{jl}c_{kl}$ for all $4\cdot4\cdot4=64$ triples.
 
 **Lemma C4.4.6.4.30 (a lower bound from three flattenings, TAOCP Lemma T).** Let $(A,B,C)$ be a realization of an $m\times n\times s$ tensor $(t_{ijk})$ with $r$ products. Write $(t_{i(jk)})$ for the $m\times ns$ matrix with entries $t_{ijk}$ in row $i$ and column $\langle j,k\rangle$, and similarly $(t_{j(ik)})$ and $(t_{k(ij)})$. Then $\operatorname{rank}A\ge\operatorname{rank}(t_{i(jk)})$, $\operatorname{rank}B\ge\operatorname{rank}(t_{j(ik)})$ and $\operatorname{rank}C\ge\operatorname{rank}(t_{k(ij)})$. So $r\ge\max\big(\operatorname{rank}(t_{i(jk)}),\operatorname{rank}(t_{j(ik)}),\operatorname{rank}(t_{k(ij)})\big)$.
 
@@ -407,7 +403,7 @@ The remainder modulo $u^5-u=u(u^4-1)$ is built from the residues modulo $u$ and 
 
 With small integer coefficients the formulas can be checked against the product. Let $x=(1,2,-1)$ and $y=(3,0,2,-2)$. The product has the coefficients $(3,6,-1,2,-6,2)$. The cyclic convolution of $(1,2,-1,0)$ and $y$ is $w=(-3,8,-1,2)$. The formulas give $z_0=3$, $z_1=8-(-1)(-2)=6$, $z_2=-1$, $z_3=2$, $z_4=-3-3=-6$ and $z_5=2$.
 
-*Proof.* Write $xy=\sum_{k=0}^5z_ku^k$. Modulo $u^4-1$ one has $u^4\equiv1$ and $u^5\equiv u$, so $w_0=z_0+z_4$, $w_1=z_1+z_5$, $w_2=z_2$ and $w_3=z_3$. The constant term is $z_0=x_0y_0$ and the top term is $z_5=x_2y_3$. So $z_4=w_0-x_0y_0$ and $z_1=w_1-x_2y_3$. This is the claim. The same formula follows from the rules of Theorem C4.4.6.4.31 with $p=u^5-u=u(u^4-1)$; the direct proof is shorter.
+*Proof.* Write $xy=\sum_{k=0}^5z_ku^k$. Modulo $u^4-1$ one has $u^4\equiv1$ and $u^5\equiv u$, so $w_0=z_0+z_4$, $w_1=z_1+z_5$, $w_2=z_2$ and $w_3=z_3$. The constant term is $z_0=x_0y_0$ and the top term is $z_5=x_2y_3$. So $z_4=w_0-x_0y_0$ and $z_1=w_1-x_2y_3$. This is the claim.
 
 **Definition C4.4.6.4.33 (cyclic convolution, TAOCP eqs. 4.6.4-(63) and (67)).** The cyclic convolution of $(x_0,\dots,x_{n-1})$ and $(y_0,\dots,y_{n-1})$ is the vector $w$ with $w_k=\sum_{i+j\equiv k\ (\mathrm{mod}\ n)}x_iy_j$, which is the coefficient vector of $x(u)y(u)\bmod(u^n-1)$. Its tensor has $t_{ijk}=1$ if $i+j\equiv k\pmod n$ and $0$ otherwise. It satisfies $t_{i,j,k}=t_{k,-j,i}$ with indices modulo $n$. So if $(A,B,C)$ is a realization, $(C,B',A)$ is one, where $B'$ has the rows of $B$ in the order $j\mapsto-j$.
 
@@ -471,7 +467,7 @@ A quartic with a zero coefficient shows the loop. Let $u=2x^4-5x^3+0x^2+7x-3$ an
 
 Correctness follows from the invariant: before the loop $a=u_n$, which is the invariant for $j=n$. One pass turns $a_{j+1}$ into $a_{j+1}x+u_j$, which is the invariant for $j$. At $j=0$ the invariant is $u(x)$. The values of $a$ are also the coefficients of the quotient of $u$ by $x-x_0$ (this is the remainder theorem above).
 
-The cost is $n$ multiplications and $n$ additions. Theorem C4.4.6.4.17 on the optimality of Horner's rule (cited, not proved here) says that no scheme with fewer multiplications or fewer additions exists for a general $u$ of degree $n$ when the scheme uses only the field operations and takes the coefficients as inputs.
+The cost is $n$ multiplications and $n$ additions, and by Theorem C4.4.6.4.17 no scheme that takes the coefficients as inputs does better in either count.
 
 Dividing again and again by $x-x_0$ is Horner's rule repeated, and it gives the shift of the argument.
 
@@ -491,7 +487,7 @@ SHIFT(c[0..n], x0):
   return c
 ```
 
-What each pass leaves behind is this: after pass $k$ the entries $c_0,\dots,c_k$ are final, and $c_k,\dots,c_n$ are the coefficients of the quotient of $u$ after $k+1$ divisions.
+What each pass leaves behind is this: after pass $k$ the entries $c_0,\dots,c_k$ are final, and $c_{k+1},\dots,c_n$ are the coefficients of the quotient of $u$ after $k+1$ divisions.
 
 A cubic shifted by $2$ shows the passes. Let $u=x^3+2x^2-3x+4$, so $c=(4,-3,2,1)$, and $x_0=2$. Pass 0 gives $c_2=2+2\cdot1=4$, $c_1=-3+2\cdot4=5$, $c_0=4+2\cdot5=14$, so $c=(14,5,4,1)$. Pass 1 gives $c_2=4+2=6$ and $c_1=5+2\cdot6=17$, so $c=(14,17,6,1)$. Pass 2 gives $c_2=6+2=8$, so $c=(14,17,8,1)$. Hence $u(x+2)=x^3+8x^2+17x+14$. Check at $x=1$: $u(3)=27+18-9+4=40$ and $1+8+17+14=40$.
 
@@ -507,9 +503,7 @@ The adapted scheme of degree 4 splits into a preparation, which is paid once, an
 
 Node: 4.6.4-alg-preconditioning · Lean: not yet stated
 
-The computation of the $\alpha_j$ is paid once for the polynomial. Each later value $u(x)$ saves one multiplication relative to Horner's rule.
-
-Preparation and evaluation are separate routines, so that the first is paid once.
+Preparation and evaluation are separate routines, so that the first is paid once and each call of the second saves one multiplication over Horner's rule.
 
 ```text
 ADAPT(u[0..4]):
@@ -529,8 +523,6 @@ The point of ADAPT is that afterwards the identity $u(x)=((y+x+\alpha_2)y+\alpha
 
 A quartic with $u_4=3$ shows the preparation and two evaluations. Let $u=3x^4-3x^3+15x^2-9x+9$. Then $u_3/u_4=-1$, so $\alpha_0=\frac12(-1-1)=-1$. Next $b=5-(-1)\cdot0=5$, $\alpha_1=-3-(-1)\cdot5=2$, $\alpha_2=5-4=1$ and $\alpha_3=3-2\cdot3=-3$. So $\alpha=(-1,2,1,-3,3)$. At $x=2$: $y=(2-1)\cdot2+2=4$ and $u(2)=((4+2+1)\cdot4-3)\cdot3=75$. At $x=-3$: $y=(-4)(-3)+2=14$ and $u(-3)=((14-3+1)\cdot14-3)\cdot3=495$. Direct values: $u(2)=48-24+60-18+9=75$ and $u(-3)=243+81+135+27+9=495$.
 
-Correctness is the identity of Theorem C4.4.6.4.7, and the run above shows it at two points.
-
 ADAPT costs 4 divisions, one halving, one doubling and 3 multiplications, and each call of EVAL costs 3 multiplications and 5 additions. Horner's rule needs 4 multiplications, so after $m$ values the adapted scheme has saved $m$ multiplications and paid the cost of ADAPT once. The division by $u_4$ makes the scheme unsuitable when $|u_4|$ is tiny.
 
 **Algorithm C4.4.6.4.40 (interpolation in Newton's form).** The input is distinct points $x_0,\dots,x_n$ and values $y_0,\dots,y_n$. The output is the coefficients $\alpha_0,\dots,\alpha_n$ of the Newton form and a routine that gives the value at any $x$.
@@ -539,7 +531,7 @@ Node: 4.6.4-alg-interpolation · Lean: not yet stated
 
 The table of divided differences is stored in one array. Pass $k$ turns the entries $j\ge k$ into the divided differences of order $k$. The entry $k$ is then final.
 
-The table is built in place, and the nested evaluation is Horner's rule with shifted nodes.
+The nested evaluation that follows the table is Horner's rule with shifted nodes.
 
 ```text
 NEWTON_COEFFS(x[0..n], y[0..n]):
@@ -560,8 +552,6 @@ The table is correct pass by pass: after pass $k$ the polynomial $\alpha_k(x-x_0
 
 The points and values of Theorem C4.4.6.4.25 show the passes. Let the points be $0,1,3,4$ and the values $2,-1,5,11$. The array starts as $(2,-1,5,11)$. Pass 1 divides by $x_j-x_{j-1}$, namely $1,2,1$ for $j=1,2,3$ taken in the order $3,2,1$: entry 3 becomes $(11-5)/1=6$, entry 2 becomes $(5-(-1))/2=3$, entry 1 becomes $(-1-2)/1=-3$, giving $(2,-3,3,6)$. Pass 2 divides by $x_j-x_{j-2}$, namely $3-0=3$ and $4-1=3$: entry 3 becomes $(6-3)/3=1$, entry 2 becomes $(3-(-3))/3=2$, giving $(2,-3,2,1)$. Pass 3 divides by $x_3-x_0=4$: entry 3 becomes $(1-2)/4=-\frac14$. So $\alpha=(2,-3,2,-\frac14)$. Value at $t=2$: $v=-\frac14$, then $-\frac14(2-3)+2=\frac94$, then $\frac94(2-1)-3=-\frac34$, then $-\frac34\cdot2+2=\frac12$. The polynomial is $2-3x+2x(x-1)-\frac14x(x-1)(x-3)$. At the four points it gives $2$, $-1$, $5$ and $11$. At $t=2$ Lagrange's formula also gives $\frac12$.
 
-The update is the recurrence of Theorem C4.4.6.4.25. The routine NEWTON_VALUE is Horner's rule with the shifted nodes.
-
 The coefficients cost $\frac12(n^2+n)$ divisions and $n^2+n$ subtractions; $n$ multiplications and $2n$ additions per value. For $n=3$ this is 6 divisions and 12 subtractions, then 3 multiplications and 6 additions.
 
 Evaluating one polynomial at many points raises the question whether the shared structure of the remainders can be used.
@@ -570,7 +560,7 @@ Evaluating one polynomial at many points raises the question whether the shared 
 
 Node: 4.6.4-alg-fast-multipoint · Lean: not yet stated
 
-The method is standard. The section mentions fast multipoint evaluation only as a goal, and the time bound below is cited without proof. By the remainder theorem $f(p)=f\bmod(x-p)$. If $g$ divides $h$, then $f\bmod g=(f\bmod h)\bmod g$. So $f$ is first reduced modulo the product of all $x-p_i$, and then the remainder is reduced modulo the products of two halves, and so on down to the factors $x-p_i$.
+Section 4.6.4 names fast multipoint evaluation only as a goal, and the remainder tree is the usual way to reach it. By the remainder theorem $f(p)=f\bmod(x-p)$. If $g$ divides $h$, then $f\bmod g=(f\bmod h)\bmod g$. So $f$ is first reduced modulo the product of all $x-p_i$, and then the remainder is reduced modulo the products of two halves, and so on down to the factors $x-p_i$.
 
 A remainder tree is built from the bottom and then descended, reducing the remainder at each node.
 
@@ -604,8 +594,6 @@ Node: 4.6.4-(69) · Lean: not yet stated
 
 The cyclic convolution of length 4 is the product in $\mathbb Q[u]/(u^4-1)$, and $u^4-1=(u-1)(u+1)(u^2+1)$. The residue of the product modulo $u-1$ is $x(1)y(1)$, one multiplication. The residue modulo $u+1$ is $x(-1)y(-1)$, one more. Modulo $u^2+1$ the residues are $a+bu$ and $c+du$ with $a=x_0-x_2$, $b=x_1-x_3$, $c=y_0-y_2$, $d=y_1-y_3$, and their product is $(ac-bd)+(ad+bc)u$. The identities $ac-bd=(a-b)c+b(c-d)$ and $ad+bc=(a+b)d+b(c-d)$ give it with the three products $(a-b)c$, $(a+b)d$ and $b(c-d)$. The Chinese remainder theorem joins the three residues. Its constants $\frac14$ and $\frac12$ are put into the factors that depend on $x$ alone, which are formed once.
 
-The only multiplications are the five by factors that depend on $x$, which are formed once.
-
 ```text
 CONV4(x, y):            # f1..f5 depend on x only and are prepared once
   f1 := (x0 + x1 + x2 + x3)/4
@@ -634,7 +622,7 @@ The scheme uses 5 multiplications by quantities that depend on $x$ only, and 15 
 
 A side-by-side run on one quartic shows what the adapted scheme saves.
 
-**Example C4.4.6.4.43 (Horner's rule and the scheme of Motzkin on one quartic).** The polynomial $u=2x^4+10x^3+14x^2+6x+8$ at $x=3$, once by Algorithm C4.4.6.4.37 and once by the adapted scheme of Theorem C4.4.6.4.7.
+**Example C4.4.6.4.43 (Horner's rule and the scheme of Motzkin on one quartic, added by C4).** The polynomial $u=2x^4+10x^3+14x^2+6x+8$ at $x=3$, once by Algorithm C4.4.6.4.37 and once by the adapted scheme of Theorem C4.4.6.4.7.
 
 Node: 4.6.4-ex-horner-run · Lean: not yet stated
 
@@ -729,10 +717,10 @@ The exercises fall into groups, and the first group is the place to begin. Exerc
 
 ### Lean
 
-The Lean files of the project say nothing yet about Section 4.6.4, so what can be stated formally rests on Mathlib. Mathlib has the remainder on division by $X-a$ as the value at $a$, the Taylor shift with its coefficients and value, the value of a polynomial as a sum over its coefficients, Lagrange interpolation with its characterizing properties, the Vandermonde determinant, the permanent and the product rule for determinants. These cover the remainder theorem, the shift, Lagrange's formula and the permanent, but they count nothing, since Mathlib does not measure the cost of evaluating a polynomial. Polynomial chains, the bounds on their freedom, tensor rank, the scheme of Strassen and Winograd and Horner's scheme as a program are not formalized, so every cost claim in this chapter rests on the proofs given in it.
+No Lean file treats Section 4.6.4, so what is stated formally comes from Mathlib: the remainder on division by $X-a$ as the value at $a$, the Taylor shift with its coefficients and value, the value of a polynomial as a sum over its coefficients, Lagrange interpolation with its characterizing properties, the Vandermonde determinant, the permanent and the product rule for determinants. These cover the objects of the remainder theorem, the shift, Lagrange's formula and the permanent, but they count nothing, since Mathlib does not measure the cost of evaluating a polynomial. Polynomial chains, the bounds on their freedom, tensor rank, the scheme of Strassen and Winograd and Horner's scheme as a program are not formalized, so no operation count of this chapter has a formal proof.
 
 ### Notes and history
 
-Most of the results above are proved in full: the remainder rule, the schemes of Theorems C4.4.6.4.2 to C4.4.6.4.4 and the Taylor shift, the quartic, sextic and Pan schemes, the criterion of Theorem E, Lemmas C4.4.6.4.12 and C4.4.6.4.13, the bound $2m+1$ of Theorem M, Theorem A, the scheme of Strassen and Winograd for $2\times2$ matrices, Yates's layers, Lagrange's and Newton's forms, Shamir's sharing, Lemma T, the three rules for products of polynomials, the scheme for the cyclic convolution of length 4, and Theorem W with its corollary over an infinite field. The following are cited without proof: the sharpening of Theorem M to $2m$ (Exercise 4.6.4-30), on which the multiplication bound of Theorem C rests for even $n$; the theorem of Eve behind the shift in Theorem E (Exercise 4.6.4-23); the optimality of Horner's rule (Exercise 4.6.4-38) with Borodin's uniqueness result; and the fast form of the remainder tree.
+Four results that the main line of the chapter uses are cited without proof: the sharpening of Theorem M to $2m$ (Exercise 4.6.4-30), on which the multiplication bound of Theorem C rests for even $n$; the theorem of Eve behind the shift in Theorem E (Exercise 4.6.4-23); the optimality of Horner's rule (Exercise 4.6.4-38) with Borodin's uniqueness result; and the time bound of the fast remainder tree.
 
 The degree-of-freedom bound is due to Motzkin (1954) and the bound on additions to Belaga (1958). Pan proved the optimality of Horner's rule (1962), Eve the theorem used for the shift in Theorem E (1964), Winograd the inner-product scheme (1967) and the rank theorem (1975), and Strassen the scheme for $2\times2$ matrices (1968). The layered sums go back to Yates (1937) and the sharing of a secret to Shamir (1979).
