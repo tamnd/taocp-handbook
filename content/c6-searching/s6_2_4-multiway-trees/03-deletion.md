@@ -15,19 +15,19 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A key that leaves a node may leave it too small. The repair is the mirror of the split: a node with too few keys takes a key from a rich neighbour, or it joins its neighbour. A join takes a key from the parent, so the parent may become too small, and the repair goes up. This part gives the algorithm, proves that the rules of the B-tree hold again after a deletion, and runs it by hand on the tree of the previous file. Exercise 6.2.4-6 asks for this algorithm in the book. The deletion of a key from a node that is not a bottom node is first turned into the deletion of its successor.
+A key that leaves a node may leave it too small. The repair is the mirror of the split: a node with too few keys takes a key from a rich neighbour, or it joins its neighbour. A join takes a key from the parent, so the parent may become too small, and the repair goes up. This part gives the algorithm, proves that the rules of the B-tree hold again after a deletion, and runs it by hand on the tree of the previous file. The deletion of a key from a node that is not a bottom node is first turned into the deletion of its successor.
 
 ### The ideas
 
-**Keys leave only from bottom nodes.** If the key $K$ stands in a branch node that is not a bottom node, the next key in symmetric order is the smallest key of the subtree right of $K$. It stands in a bottom node. Copy it over $K$ and delete the copy from the bottom node. The tree still has its symmetric order, because the successor lies between the keys that were the neighbours of $K$.
+Keys leave only from bottom nodes. If the key $K$ stands in a branch node that is not a bottom node, the next key in symmetric order is the smallest key of the subtree right of $K$, and it stands in a bottom node. Copy it over $K$ and delete the copy from the bottom node. The tree still has its symmetric order, because the successor lies between the keys that were the neighbours of $K$.
 
-**Underflow.** Let $c=\lceil m/2\rceil$. A node that is not the root needs at least $c-1$ keys. After the removal of one key, the node may have $c-2$. Look at a sibling next to it, which has the same parent.
+Let $c=\lceil m/2\rceil$. A node that is not the root needs at least $c-1$ keys, and after the removal of one key the node may have $c-2$. This is an underflow, and the repair looks at a sibling next to the node, with the same parent.
 
-**Transfer.** If the sibling has more than $c-1$ keys, move one key from the sibling to the parent, and the old separator from the parent down to the small node. The sizes of the three nodes stay within the bounds, and the repair stops.
+If the sibling has more than $c-1$ keys, move one key from the sibling to the parent, and the old separator from the parent down to the small node. The sizes of the three nodes stay within the bounds, and the repair stops. This is a transfer.
 
-**Merge.** If the sibling has exactly $c-1$ keys, put the small node, the separator and the sibling into one node. The parent loses the separator. This node has $2c-2$ keys, and it fits in a node because $2c-2\le m-1$.
+If the sibling has exactly $c-1$ keys, put the small node, the separator and the sibling into one node. The parent loses the separator. The new node has $2c-2$ keys, and it fits in a node because $2c-2\le m-1$. This is a merge.
 
-**The root.** The root may have a single key. If a merge takes this key, the root has no key and one child. The child becomes the root, and the tree is one level lower.
+The root may have a single key. If a merge takes this key, the root has no key and one child. The child becomes the root, and the tree is one level lower.
 
 ### Definitions, results and proofs
 
@@ -38,11 +38,9 @@ A key that leaves a node may leave it too small. The repair is the mirror of the
 
 Node: 6.2.4-lem-underflow · Lean: not yet stated
 
-*Explanation.* The lemma says that a repair never makes a node too small or too large. In case 2 the merged node is valid, so the only damage is in $z$, which lost the key $s$ and the child $y$.
+A repair never makes a node too small or too large. In case 2 the merged node is valid, so the only damage is in $z$, which lost the key $s$ and the child $y$.
 
-*Example.* Order $m=5$, $c=3$. The node $x=[62]$ has $1=c-2$ keys, and its right sibling is $y=[83\ 88\ 90\ 95]$ with $4$ keys. The separator in $z$ is $s=77$. The transfer gives $x=[62\ 77]$, $y=[88\ 90\ 95]$, and the key $83$ goes to $z$ in place of $77$.
-
-*Example.* Same order. The node $x=[95]$ has $1$ key, and its left sibling is $y=[62\ 77]$ with $2=c-1$ keys. The separator is $s=83$. The merge gives $[62\ 77\ 83\ 95]$, which has $4=2c-2=m-1$ keys.
+Take order $m=5$, $c=3$. The node $x=[62]$ has $1=c-2$ keys, and its right sibling is $y=[83\ 88\ 90\ 95]$ with $4$ keys. The separator in $z$ is $s=77$. The transfer gives $x=[62\ 77]$, $y=[88\ 90\ 95]$, and the key $83$ goes to $z$ in place of $77$. In the same order the node $x=[95]$ has $1$ key, and its left sibling is $y=[62\ 77]$ with $2=c-1$ keys. The separator is $s=83$. The merge gives $[62\ 77\ 83\ 95]$, which has $4=2c-2=m-1$ keys.
 
 *Proof.* Case 1: the key counts are $c-2+1=c-1$ and $q-1\ge c-1$. The transfer changes the key $s$ of $z$ to another key, so $z$ has the same size. The symmetric order holds: the keys of $x$ are less than $s$, and $s$ is less than the keys of $y$ that stay; the new separator is the smallest key of $y$, so it is smaller than all the other keys of $y$ and larger than $s$. The same holds if $y$ is the left sibling, with the largest key of $y$.
 
@@ -52,11 +50,9 @@ Case 2: the number of keys of the merged node is $(c-2)+1+(c-1)=2c-2$. Since $c=
 
 Node: 6.2.4-thm-delete-correct · Lean: not yet stated
 
-*Proof plan.* The first phase removes the key from a bottom node. The second phase is a loop that goes up from this node. The invariant says that all nodes obey the rules, except the current node $x$, which has $c-2$ keys. The lemma shows that a transfer ends the loop with a valid tree and a merge moves the fault to the parent.
+The first phase removes the key from a bottom node. The second phase is a loop that goes up from this node, with the invariant that all nodes obey the rules, except the current node $x$, which has $c-2$ keys. The lemma shows that a transfer ends the loop with a valid tree and a merge moves the fault to the parent. The proof is the proof of the insertion turned upside down: the insertion repairs a node that is too large by a split, and the deletion repairs a node that is too small by a merge.
 
-*Explanation.* The proof is the proof of the insertion turned upside down: the insertion repairs a node that is too large by a split, and the deletion repairs a node that is too small by a merge.
-
-*Example.* In the tree of order $5$ with the root $[44]$, delete a key whose bottom node has $3$ keys: no repair is needed. In the second example of the lemma, the merge makes the parent lose a key, and the parent may be too small in its turn, as the run below shows.
+In the tree of order $5$ with the root $[44]$, delete a key whose bottom node has $3$ keys: no repair is needed. In the second example of the lemma, the merge makes the parent lose a key, and the parent may be too small in its turn, as the run below shows.
 
 *Proof.* Phase one. If $K$ is in a bottom node $x$, remove it. If $K$ is the key $t$ of a node $x$ that is not a bottom node, let $w$ be the bottom node reached from the child $P_t$ of $x$ by following the first child at every level. The first key of $w$ is the successor of $K$ in symmetric order, because all keys of the subtree of $P_t$ are larger than $K$, and the first key of $w$ is the least of them. Copy this key to the place of $K$ in $x$. The symmetric order of $x$ is kept, since the successor is larger than $K_{t-1}$ and smaller than $K_{t+1}$. Remove the first key of $w$ and let $w$ be the current node. Now the tree obeys the rules of the B-tree, except that the bottom node may have $c-2$ keys, and in the case where the root is a bottom node, the root may have no key, which the rules allow for the empty tree.
 
@@ -74,9 +70,7 @@ The level of $x$ decreases by one in every pass, so the loop stops. The keys of 
 
 Node: 6.2.4-alg-delete · Lean: not yet stated
 
-*The idea.* Find $K$ with a stack of the path. If $K$ is not in a bottom node, replace it by its successor, which is the first key of the leftmost bottom node under the right subtree. Remove the key from the bottom node. Then repair the path from the bottom to the top by transfers and merges.
-
-*The steps.*
+Find $K$ with a stack of the path. If $K$ is not in a bottom node, replace it by its successor, which is the first key of the leftmost bottom node under the right subtree. Remove the key from the bottom node. Then repair the path from the bottom to the top by transfers and merges.
 
 ```text
 function btree_delete(K, root, m):
@@ -131,13 +125,9 @@ function btree_delete(K, root, m):
     return root
 ```
 
-After a merge the parent $z$ becomes the current node, and the loop tests its size.
+After a merge the parent $z$ becomes the current node, and the loop tests its size. At the head of the repair loop, all nodes obey the rules of the B-tree except $x$, which has $c-2$ keys, and the stack holds the ancestors of $x$ with the index of the child on the path. At the first pass $x$ is the bottom node that lost a key. Each pass pops the stack, so the loop ends, and the proof of correctness is in the theorem above.
 
-*Invariant.* At the head of the repair loop, all nodes obey the rules except $x$, which has $c-2$ keys, and the stack holds the ancestors of $x$ with the index of the child on the path. At the first pass $x$ is the bottom node that lost a key.
-
-*Termination.* Each pass pops the stack. The proof of correctness is in the theorem above.
-
-*A worked run.* Order $m=5$, so $c=3$ and a node needs at least $2$ keys. The start is the tree of $18$ keys of the previous file, with $9$ nodes and the height $3$: `[44] / [17 29] [71 88] / [9 12] [21 26] [33 38] [51 56 62] [77 83] [90 95]`. The deletions are made one after the other.
+Take order $m=5$, so $c=3$ and a node needs at least $2$ keys. The start is the tree of $18$ keys of the previous file, with $9$ nodes and the height $3$: `[44] / [17 29] [71 88] / [9 12] [21 26] [33 38] [51 56 62] [77 83] [90 95]`. The deletions are made one after the other.
 
 | step | key | what happens | tree after the deletion |
 |---|---|---|---|
@@ -148,11 +138,9 @@ After a merge the parent $z$ becomes the current node, and the loop tests its si
 | 5 | $88$ | bottom node $[88\ 90\ 95]$ keeps $2$ keys, no repair | `[29 44 83] / [9 17 21 26] [33 38] [62 77] [90 95]` |
 | 6 | $90$ | node $[95]$ has $1$ key and is the last child, so the left sibling $[62\ 77]$ with $2$ keys is used: merge into $[62\ 77\ 83\ 95]$ with the separator $83$ | `[29 44] / [9 17 21 26] [33 38] [62 77 83 95]` |
 
-Each tree was checked against the rules of the B-tree with a program. The tree has $9$ nodes at the start, and $9,6,5,5,5,4$ nodes after the steps $1$ to $6$. A seventh deletion, of $44$, replaces it in the root by the successor $62$, which leaves $[77\ 83\ 95]$ with $3$ keys and gives `[29 62] / [9 17 21 26] [33 38] [77 83 95]`.
+The tree has $9$ nodes at the start, and $9,6,5,5,5,4$ nodes after the steps $1$ to $6$. A seventh deletion, of $44$, replaces it in the root by the successor $62$, which leaves $[77\ 83\ 95]$ with $3$ keys and gives `[29 62] / [9 17 21 26] [33 38] [77 83 95]`.
 
-*Cost.* The descent to the bottom node reads at most $l$ nodes. The repair reads one sibling per level, so at most $l-1$ more. The algorithm writes only nodes that it has read, so it writes at most $2l-1$ nodes. A merge frees a node, and each merge removes one key from the parent, so the number of merges is at most $l-1$ for the repair, plus the drop of the root. For a large order the repair is rare: a node has at least $c-1$ keys and the deletion needs a repair only when the node is at the lower limit.
-
-*Remark on the concatenation.* Exercise 6.2.4-7 asks for the concatenation of two B-trees, which is the next use of the merge.
+The descent to the bottom node reads at most $l$ nodes. The repair reads one sibling per level, so at most $l-1$ more. The algorithm writes only nodes that it has read, so it writes at most $2l-1$ nodes. A merge frees a node, and each merge removes one key from the parent, so the repair makes at most $l-1$ merges, and the root drops at most once. For a large order the repair is rare: a node has at least $c-1$ keys and the deletion needs a repair only when the node is at the lower limit. Exercise 6.2.4-7 asks for the concatenation of two B-trees, which is the next use of the merge.
 
 ### The exercises
 
@@ -160,7 +148,7 @@ The table of the $10$ exercises of Section 6.2.4 is in the fourth file. Exercise
 
 ### Lean
 
-The deletion and its correctness are not stated in Lean yet.
+The deletion and its correctness are not yet stated in Lean, so the proofs above are the only argument for them.
 
 ### Notes and history
 

@@ -15,17 +15,17 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A B-tree wastes space when its nodes are only half full. This part measures the waste for two orders of insertion. A random order is analysed by an exact Markov chain on the shapes of the tree. The ascending order is analysed by a direct count. Then the part defines the B* tree, which keeps every node at least about two thirds full by moving keys to a sibling before it splits, and the variant that keeps all records in the leaves. The last section is the table of the $10$ exercises of 6.2.4.
+A B-tree wastes space when its nodes are only half full. This part measures the waste for two orders of insertion. A random order is analysed by an exact Markov chain on the shapes of the tree, and the ascending order by a direct count. Then the part defines the B* tree, which keeps every node at least about two thirds full by moving keys to a sibling before it splits, and the variant that keeps all records in the leaves. The last section is the table of the $10$ exercises of 6.2.4.
 
 ### The ideas
 
-**Fill and cost.** The fill of a tree is $N/(p(m-1))$ for $N$ keys and $p$ nodes: the part of the room that holds a key. A low fill means more nodes, more pages on the disk, and a taller tree.
+The fill of a tree is $N/(p(m-1))$ for $N$ keys and $p$ nodes, the part of the room that holds a key. A low fill means more nodes, more pages on the disk, and a taller tree.
 
-**Shapes are enough.** The splits depend only on how many keys each node holds. The key values do not matter. So the tree can be followed as a shape, and a random order of the keys gives a random walk on the shapes.
+The splits depend only on how many keys each node holds, and the key values do not matter. So the tree can be followed as a shape, and a random order of the keys gives a random walk on the shapes.
 
-**Ascending keys leave half-empty nodes.** If the keys come in ascending order, every split happens at the right edge of the tree and the left half stays as it is for ever. So all nodes except those of the right edge keep the number of keys that a split gives them.
+If the keys come in ascending order, every split happens at the right edge of the tree and the left half stays as it is for ever. So all nodes except those of the right edge keep the number of keys that a split gives them, and the nodes are half empty.
 
-**Delay the split.** An overfull node can give a key to a sibling that has room. Only when the sibling is full too, the two nodes and the separator are cut into three nodes of about two thirds each.
+To delay a split, let an overfull node give a key to a sibling that has room. Only when the sibling is full too, the two nodes and the separator are cut into three nodes of about two thirds each.
 
 ### Definitions, results and proofs
 
@@ -33,24 +33,20 @@ A B-tree wastes space when its nodes are only half full. This part measures the 
 
 Node: 6.2.4-lem-markov · Lean: not yet stated
 
-*Proof plan.* The algorithm compares keys and nothing else. So the shape after $N$ insertions is a function of the relative order of the first $N$ keys. The last key has a random rank that is independent of that order. The rank picks one of the $N+1$ gaps, and the gaps are the leaves.
+The algorithm compares keys and nothing else, so the shape after $N$ insertions is a function of the relative order of the first $N$ keys. The last key has a random rank that is independent of that order, and the rank picks one of the $N+1$ gaps, which are the leaves. The lemma turns the average over $(N+1)!$ orders into a sum over shapes with exact fractions. The number of shapes is far smaller than the number of orders, so the computation reaches $N=40$.
 
-*Explanation.* The lemma turns the average over $(N+1)!$ orders into a sum over shapes with exact fractions. The number of shapes is far smaller than the number of orders, so the computation reaches $N=40$.
-
-*Example.* Order $m=3$ and $N=4$. The shape is a root with $1$ key and two bottom nodes with $2$ keys and $1$ key. The new key falls into the bottom node with $2$ keys with the probability $3/5$, which makes it overfull and splits it, so the root gets a second key and the tree has $4$ nodes. It falls into the other bottom node with the probability $2/5$ and the tree keeps $3$ nodes. The mean number of nodes is $\tfrac35\cdot4+\tfrac25\cdot3=\tfrac{18}{5}$.
-
-*Example.* Order $m=5$ and $N=4$. The tree is one node with $4$ keys, which has $5$ gaps, so the probability is $5/5=1$. The fifth key splits the root and the tree has $3$ nodes with probability $1$.
+Take order $m=3$ and $N=4$. The shape is a root with $1$ key and two bottom nodes with $2$ keys and $1$ key. The new key falls into the bottom node with $2$ keys with the probability $3/5$, which makes it overfull and splits it, so the root gets a second key and the tree has $4$ nodes. It falls into the other bottom node with the probability $2/5$ and the tree keeps $3$ nodes. The mean number of nodes is $\tfrac35\cdot4+\tfrac25\cdot3=\tfrac{18}{5}$. Take order $m=5$ and $N=4$. The tree is one node with $4$ keys, which has $5$ gaps, so the probability is $5/5=1$. The fifth key splits the root and the tree has $3$ nodes with probability $1$.
 
 *Proof.* The test of the algorithm in each node compares the new key with the keys of that node. So if two orders of the first $N$ keys have the same relative order, the two trees have the same shape and corresponding nodes. In a random permutation of $N+1$ keys, the relative order of the first $N$ keys and the rank of the last key among all are independent, and the rank is uniform on $1,\ldots,N+1$. The rank $j$ means that the last key lies in the $j$-th gap of the first $N$ keys in symmetric order. The tree has $N+1$ leaves by the leaves lemma of the first file, and the $j$-th leaf is that gap. A bottom node with $k_b$ keys has $k_b+1$ leaves under it. So the key falls into $b$ with the probability $(k_b+1)/(N+1)$, and the insertion in $b$ gives the new shape as the algorithm says. $\square$
 
-*The exact table.* The expected number of nodes $\bar p_N$ and the expected height $\bar l_N$ are sums over the shapes. By the lemma on the count of splits, the expected number of splits is $\bar p_N-\bar l_N$. The exact values for $m=3$ are these fractions.
+The expected number of nodes $\bar p_N$ and the expected height $\bar l_N$ are sums over the shapes. By the lemma on the count of splits, the expected number of splits is $\bar p_N-\bar l_N$. The exact values for $m=3$ are these fractions. The value $46/7$ for $N=8$ is the mean of the number of nodes over the $8!$ orders of eight keys.
 
 | $N$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
 | nodes | $1$ | $1$ | $3$ | $3$ | $18/5$ | $4$ | $37/7$ | $46/7$ |
 | splits | $0$ | $0$ | $1$ | $1$ | $8/5$ | $2$ | $20/7$ | $26/7$ |
 
-The value $46/7$ was checked by building the tree for each of the $8!$ orders. The values for larger $N$ come from the chain, in exact fractions that were rounded to four places. In the last column $p$ is the mean number of nodes, so the column is $N/(\bar p(m-1))$ and not the mean of the fill.
+The values for larger $N$ come from the chain, in exact fractions rounded to four places. In the last column $p$ is the mean number of nodes, so the column is $N/(\bar p(m-1))$ and not the mean of the fill.
 
 | $m$ | $N$ | nodes | splits | splits per key | fill $N/(p(m-1))$ |
 |---|---|---|---|---|---|
@@ -67,21 +63,17 @@ The value $46/7$ was checked by building the tree for each of the $8!$ orders. T
 
 The splits per key stay below the bound $1/(c-1)$ of the corollary, which is $1$, $1/2$ and $1/3$ for $m=3,5,7$.
 
-*The asymptotic result.* A. Yao proved that for large $N$ and $m$ the mean number of nodes of the tree built from random keys is $N/(m\ln2)+O(N/m^2)$, so the fill tends to $\ln2\approx0.693$ (Acta Informatica 9 (1978), 159 to 170). The proof is long and is not given here. The table shows fills of $0.65$ to $0.70$ for small $m$ and $N$. An experiment with $m=121$ and $N=5000$ random keys without overflow gave $62$ nodes, a fill of $5000/(62\cdot120)\approx0.672$, and the formula gives $5000/(121\ln2)\approx59.6$ nodes.
+A. Yao proved that for large $N$ and $m$ the mean number of nodes of the tree built from random keys is $N/(m\ln2)+O(N/m^2)$, so the fill tends to $\ln2\approx0.693$ (Acta Informatica 9 (1978), 159 to 170). The proof is long and is not given here. The table shows fills from $0.56$ to $0.70$ for small $m$ and $N$. For $m=121$ and $N=5000$ the formula gives $5000/(121\ln2)\approx59.6$ nodes.
 
 **Theorem C6.6.2.4.14 (ascending insertion).** Insert $1,2,\ldots,N$ in this order into the empty B-tree of order $m$ with the algorithm of the second file. Let $c=\lceil m/2\rceil$, and let the tree have $p$ nodes and height $l$. Every branch node that is not on the right edge, the path from the root to the rightmost bottom node, has exactly $c-1$ keys. So $N=(c-1)(p-l)+S$, where $S$ is the number of keys on the right edge and $l\le S\le l(m-1)$. The fill tends to $(c-1)/(m-1)$ as $N$ grows.
 
 Node: 6.2.4-thm-ascending · Lean: not yet stated
 
-*Proof plan.* Show that only the right edge is ever changed. A node that leaves the edge was split, and a split leaves its left half with $c-1$ keys. Then count the keys.
+Only the right edge is ever changed. A node that leaves the edge was split, and a split leaves its left half with $c-1$ keys, so counting the keys gives the formula. For odd $m$ the limit is $1/2$: the tree is half empty. For even $m$ it is $(m-2)/(2m-2)$, which is lower. The ascending order is the usual order of a file that is sorted before loading, so a loader that inserts one by one wastes half the pages.
 
-*Explanation.* For odd $m$ the limit is $1/2$: the tree is half empty. For even $m$ it is $(m-2)/(2m-2)$, which is lower. The ascending order is the usual order of a file that is sorted before loading, so a loader that inserts one by one wastes half the pages.
+Take order $m=3$ and the keys $1,\ldots,10$. The tree has $8$ nodes and the height $3$, as in the ascending run of the second file, and the right edge holds the keys $S=10-1\cdot(8-3)=5$. Take order $m=7$ and $N=1000$. Then $c-1=3$ and $p=331$. The height is $5$, and $1000=3\cdot(331-5)+22$, so $S=22$ and $5\le22\le30$.
 
-*Example.* Order $m=3$ and the keys $1,\ldots,10$: the tree has $8$ nodes and the height $3$, as in the ascending run of the second file. The right edge holds the keys $S=10-1\cdot(8-3)=5$.
-
-*Example.* Order $m=7$ and $N=1000$. Then $c-1=3$ and $p=331$. The height is $5$, and $1000=3\cdot(331-5)+22$, so $S=22$ and $5\le22\le30$.
-
-*Proof.* Claim: at each moment, all changes of the tree during an insertion are in nodes of the right edge. The key to insert is larger than all keys in the tree, so the descent follows the last child at every level and ends in the rightmost bottom node. All the nodes on the path are on the edge. A split of an edge node $x$ gives a left half $x'$ with $c-1$ keys, in the place of $x$, and a right half $y$ that becomes the last child of the parent. So $y$ is on the edge, $x'$ is not, and the parent, which is on the edge, receives the key $K_c$ at its right end. If $x$ is the root, the new root is on the edge, $y$ is its last child, and $x'$ is not on the edge. Hence a node that is not on the edge was the left half of a split and has not been changed since: its key count is $c-1$.
+*Proof.* The claim is that at each moment, all changes of the tree during an insertion are in nodes of the right edge. The key to insert is larger than all keys in the tree, so the descent follows the last child at every level and ends in the rightmost bottom node. All the nodes on the path are on the edge. A split of an edge node $x$ gives a left half $x'$ with $c-1$ keys, in the place of $x$, and a right half $y$ that becomes the last child of the parent. So $y$ is on the edge, $x'$ is not, and the parent, which is on the edge, receives the key $K_c$ at its right end. If $x$ is the root, the new root is on the edge, $y$ is its last child, and $x'$ is not on the edge. Hence a node that is not on the edge was the left half of a split and has not been changed since: its key count is $c-1$.
 
 There is exactly one edge node at each level, so $l$ edge nodes and $p-l$ other nodes. The other nodes hold $(c-1)(p-l)$ keys, and the edge holds $S$ keys. Each edge node has at least $1$ key at the end of an insertion, since the root has one and the others have at least $m-c\ge c-1\ge1$, and at most $m-1$, which gives $l\le S\le l(m-1)$. So $p=l+(N-S)/(c-1)$. The height is $l\le1+\log_c\frac{N+1}{2}$ by the height theorem, so $S$ and $l$ are $O(m\log N)$, and $N/(p(m-1))\to(c-1)/(m-1)$. $\square$
 
@@ -106,23 +98,17 @@ The table gives the numbers of nodes of ascending insertion and their fill.
 
 Node: 6.2.4-def-bstar · Lean: not yet stated
 
-*Explanation.* The lower limit is about $2m/3$ instead of $m/2$. The root may be larger than the other nodes, up to $2r$ keys, because a root with $2r+1$ keys splits into two nodes of $r$ keys, which are the least size. For $m=3,4,5$ the numbers are $r=1,2,2$. For $m=3$ and $m=5$, $r+1=c$ and $2r+1=m$, so the B* trees of these orders are the B-trees of the same orders. Only the insertion algorithm differs.
+The lower limit is about $2m/3$ instead of $m/2$. The root may be larger than the other nodes, up to $2r$ keys, because a root with $2r+1$ keys splits into two nodes of $r$ keys, which are the least size. For $m=3,4,5$ the numbers are $r=1,2,2$. For $m=3$ and $m=5$, $r+1=c$ and $2r+1=m$, so the B* trees of these orders are the B-trees of the same orders, and only the insertion algorithm differs.
 
-*Example.* Order $m=7$, so $r=4$. The root $[40]$ has two children $[10\ 15\ 20\ 25]$ and $[50\ 55\ 60\ 65\ 70]$, with $4$ and $5$ keys, between $r=4$ and $m-1=6$. The height is $2$ and $N=10$.
-
-*Example.* Order $m=7$ again. One node with $8=2r$ keys is a B* tree, with the root as the only node. It is not a B-tree of order $7$, whose root has at most $6$ keys.
+Take order $m=7$, so $r=4$. The root $[40]$ has two children $[10\ 15\ 20\ 25]$ and $[50\ 55\ 60\ 65\ 70]$, with $4$ and $5$ keys, between $r=4$ and $m-1=6$. The height is $2$ and $N=10$. In the same order, one node with $8=2r$ keys is a B* tree, with the root as the only node. It is not a B-tree of order $7$, whose root has at most $6$ keys.
 
 **Theorem C6.6.2.4.16 (B* insertion keeps the rules).** Let $T$ be a B* tree of order $m$, and let $K$ be a new key. The algorithm below gives a B* tree of order $m$ with the keys of $T$ and $K$. A B* tree of height $l$ with $N$ keys has $2(r+1)^{l-1}\le N+1\le m^l$.
 
 Node: 6.2.4-thm-bstar · Lean: not yet stated
 
-*Proof plan.* Check the sizes in the three repairs: the shift, the three-way split, and the split of the root. The bound on the height is the proof of the height theorem with $c$ replaced by $r+1$.
+A shift moves keys without changing the number of nodes, and a three-way split replaces two nodes by three. So the number of nodes grows more slowly than in a B-tree. The proof checks the sizes in the three repairs, the shift, the three-way split and the split of the root, and the bound on the height is the proof of the height theorem with $c$ replaced by $r+1$.
 
-*Explanation.* A shift moves keys without changing the number of nodes, and a three-way split replaces two nodes by three. So the number of nodes grows more slowly than in a B-tree.
-
-*Example.* In order $5$, with $r=2$, a node with $5$ keys next to a node with $3$ keys shifts into two nodes of $4$ keys, and next to a node with $4$ keys it makes three nodes of $2,3,3$ keys.
-
-*Example.* In order $7$, with $r=4$, a node with $7$ keys and a full sibling of $6$ keys give $13+1=14$ keys, and the three nodes get $4,4,4$ keys, with two keys moving up to the parent.
+In order $5$, with $r=2$, a node with $5$ keys next to a node with $3$ keys shifts into two nodes of $4$ keys, and next to a node with $4$ keys it makes three nodes of $2,3,3$ keys. In order $7$, with $r=4$, a node with $7$ keys and a full sibling of $6$ keys give $13+1=14$ keys, and the three nodes get $4,4,4$ keys, with two keys moving up to the parent.
 
 *Proof.* At the head of the loop, all nodes obey the rules except the current node $x$, which has $m$ keys if it is not the root, and $2r+1$ keys if it is the root. This holds after the key is put into a bottom node, if the bottom node was full. If $x$ has no excess, the loop stops.
 
@@ -142,9 +128,7 @@ The height bound. Let $a_j$ be the number of nodes on level $j$. The root has at
 
 Node: 6.2.4-alg-bstar-insert · Lean: not yet stated
 
-*The idea.* Put $K$ into its bottom node as in a B-tree. If a non-root node now has $m$ keys, look at one sibling. If the sibling has room, even the keys of the two nodes out. If not, cut the two nodes and the separator into three nodes. In both cases the parent changes at most by one key, and the repair goes up only when the parent is too large.
-
-*The steps.*
+Put $K$ into its bottom node as in a B-tree. If a non-root node now has $m$ keys, look at one sibling. If the sibling has room, even the keys of the two nodes out. If not, cut the two nodes and the separator into three nodes. In both cases the parent changes at most by one key, and the repair goes up only when the parent is too large.
 
 ```text
 function bstar_insert(K, root, m):
@@ -174,11 +158,9 @@ function bstar_insert(K, root, m):
         x <- z
 ```
 
-*Invariant.* At the head of the loop, all nodes obey the rules of the B* tree except $x$, which has one key too many (as in the proof of the theorem). The stack holds the ancestors of $x$.
+At the head of the loop, all nodes obey the rules of the B* tree except $x$, which has one key too many, as in the proof of the theorem, and the stack holds the ancestors of $x$. Each pass pops the stack, and the root ends the loop.
 
-*Termination.* Each pass pops the stack, and the root ends the loop.
-
-*A worked run.* Order $m=5$, so $r=2$, a node has up to $4$ keys, and the root up to $4$ keys. The tree starts empty and the keys are inserted in this order: $50,20,80,30,60,10,70,40,90,25,35,45,55,65,15,5$. Rows without an event are plain insertions.
+Take order $m=5$, so $r=2$, a node has up to $4$ keys, and the root up to $4$ keys. The tree starts empty and the keys are inserted in this order: $50,20,80,30,60,10,70,40,90,25,35,45,55,65,15,5$. Rows without an event are plain insertions.
 
 | key | event | nodes | tree after the insertion |
 |---|---|---|---|
@@ -192,9 +174,9 @@ function bstar_insert(K, root, m):
 | 55 | $[55\ 60\ 70\ 80\ 90]$ has $5$ keys, it has no right sibling and its left sibling is full: three-way split gives $2,3,3$ keys and sends $40$ and $60$ up | 5 | `[25 40 60] / [10 20] [30 35] [45 50 55] [70 80 90]` |
 | 65, 15, 5 | none | 5 | `[25 40 60] / [5 10 15 20] [30 35] [45 50 55] [65 70 80 90]` |
 
-The program that checks the rules of the B* tree after each insertion accepts all these trees. The B-tree of order $5$ built by the same keys has $5$ nodes too, because the B* trees of order $5$ are B-trees. For larger orders the difference is clear, as the next table shows.
+The B-tree of order $5$ built by the same keys has $5$ nodes too, because the B* trees of order $5$ are B-trees. For larger orders the difference is clear, as the next table shows.
 
-*Cost.* The descent reads $l$ nodes. Each level that overflows reads one sibling, and the root does not, so at most $2l-1$ nodes are read. Each overflow at a non-root level writes at most $3$ nodes, and the split of the root writes $3$, so at most $3l$ nodes are written. A three-way split writes $3$ nodes where a B-tree split writes $2$, but it happens less often, since the nodes are filled up before a split.
+The descent reads $l$ nodes. Each level that overflows reads one sibling, and the root does not, so at most $2l-1$ nodes are read. Each overflow at a non-root level writes at most $3$ nodes, and the split of the root writes $3$, so at most $3l$ nodes are written. A three-way split writes $3$ nodes where a B-tree split writes $2$, but it happens less often, since the nodes are filled up before a split.
 
 The table gives the number of nodes after ascending insertion of the keys $1,\ldots,N$ into a B tree and into a B* tree of the same order. The fill is $N/(p(m-1))$. The B* fills are close to $r/(m-1)$, which is $2/3$ for $m=7$ and $m=121$, $5/8$ for $m=9$ and $3/5$ for $m=11$.
 
@@ -210,13 +192,11 @@ The table gives the number of nodes after ascending insertion of the keys $1,\ld
 
 Node: 6.2.4-def-leaf-variant · Lean: not yet stated
 
-*Explanation.* This is the B+-tree. Most systems also link each leaf page to the next one in key order, so that the file can be read in order without the branch nodes. Branch nodes hold only keys, not records, so a branch node can have many children even if records are long. The price is that every search reads a leaf page, and the keys that are separators are stored twice.
+This is the B+-tree. Most systems also link each leaf page to the next one in key order, so that the file can be read in order without the branch nodes. Branch nodes hold only keys, not records, so a branch node can have many children even if records are long. The price is that every search reads a leaf page, and the keys that are separators are stored twice.
 
-*Example.* Take $m=5$, $M=3$ and the keys $2,5,8,11,14,17,20,23$. The leaf pages are $[2\ 5\ 8]$, $[11\ 14]$ and $[17\ 20\ 23]$, and the root has the separators $11$ and $17$. In the search for $14$ only the separator $11$ is not larger than $14$, so $i=1$ and the leaf page is $[11\ 14]$. In the search for $17$ the separators $11$ and $17$ are not larger, so $i=2$ and the page $[17\ 20\ 23]$.
+Take $m=5$, $M=3$ and the keys $2,5,8,11,14,17,20,23$. The leaf pages are $[2\ 5\ 8]$, $[11\ 14]$ and $[17\ 20\ 23]$, and the root has the separators $11$ and $17$. In the search for $14$ only the separator $11$ is not larger than $14$, so $i=1$ and the leaf page is $[11\ 14]$. In the search for $17$ the separators $11$ and $17$ are not larger, so $i=2$ and the page $[17\ 20\ 23]$. Take $m=3$, $M=2$ and the leaf pages $[1\ 2]$, $[4\ 5]$, $[7\ 8]$, $[10\ 11]$. The root has the separator $7$, and its children have the separators $4$ and $10$. The search for $5$ takes the left child, where $i=1$ since $4\le5$, so it reads the page $[4\ 5]$. The search for $9$ takes the right child, where $i=0$, so the page $[7\ 8]$ and the key is absent.
 
-*Example.* Take $m=3$, $M=2$ and the leaf pages $[1\ 2]$, $[4\ 5]$, $[7\ 8]$, $[10\ 11]$. The root has the separator $7$, and its children have the separators $4$ and $10$. The search for $5$ takes the left child, where $i=1$ since $4\le5$, so it reads the page $[4\ 5]$. The search for $9$ takes the right child, where $i=0$, so the page $[7\ 8]$ and the key is absent.
-
-*Height.* If the tree has $L$ leaf pages and $l$ levels of branch nodes, the proof of the height theorem with $a_l=L$ gives $2c^{l-1}\le L\le m^l$. A search reads $l+1$ pages.
+If the tree has $L$ leaf pages and $l$ levels of branch nodes, the proof of the height theorem with $a_l=L$ gives $2c^{l-1}\le L\le m^l$. A search reads $l+1$ pages.
 
 ### The exercises
 
@@ -237,7 +217,7 @@ The table lists the $10$ exercises of Section 6.2.4. The Solution column names t
 
 ### Lean
 
-The Markov chain, the ascending theorem and the B* tree are not stated in Lean yet.
+The Markov chain, the ascending theorem and the B* tree are not yet stated in Lean, so the proofs above are the only argument for them.
 
 ### Notes and history
 
