@@ -15,7 +15,7 @@ reviewed_by: []
 
 ### Overview
 
-A node of a tree may have any number of children, but a node of a computer word has room for a fixed number of links. Section 2.3.2 of TAOCP resolves the mismatch with two links for each node, one to the first child and one to the next sibling, and the result is a binary tree. Every forest gives exactly one such binary tree, and every binary tree comes from exactly one forest, so the whole equipment of Section 2.3.1, the orders, the stacks and the threads, works on forests without change. The section closes with an application, the symbolic derivative of a formula, in which the formula is a tree and the program rewrites it. The reader needs the words of Section 2.3 and the orders of Section 2.3.1.
+A node of a tree may have any number of children, but a node stored in computer memory has room for a fixed number of links. Section 2.3.2 of TAOCP resolves the mismatch with two links for each node, one to the first child and one to the next sibling, and the result is a binary tree. Every forest gives exactly one such binary tree, and every binary tree comes from exactly one forest, so the whole equipment of Section 2.3.1, the orders, the stacks and the threads, works on forests without change. The section closes with an application, the symbolic derivative of a formula, in which the formula is a tree and the program rewrites it. The reader needs the words of Section 2.3 and the orders of Section 2.3.1.
 
 ### The ideas
 
@@ -103,7 +103,7 @@ The agreement seen in the table for the running forest is no accident, and the p
 
 Node: Theorem 2.3.2A · Lean: not yet stated
 
-A program for the preorder of the binary tree therefore also gives the preorder of the forest, with no change, and the inorder walk, with a stack or with threads as in Section 2.3.1, gives the postorder of the forest. One program serves both pictures. For the running forest the two equal pairs of lists are in the table above.
+A program for the preorder of the binary tree therefore also gives the preorder of the forest, with no change, and the inorder walk, with a stack or with threads as in Section 2.3.1, gives the postorder of the forest, as the table of the running forest shows.
 
 *Proof.* Use induction on the number of nodes. For an empty forest both sides are empty. Let $F$ have the first root $u$, the subforest $F_1$ and the remaining trees $F_2$. By the definition, $B(F)$ has the root $u$, the left subtree $B(F_1)$ and the right subtree $B(F_2)$. The preorder of $B(F)$ is $u$, then the preorder of $B(F_1)$, then the preorder of $B(F_2)$. By induction these are $u$, then the preorder of $F_1$, then the preorder of $F_2$. This is the preorder of $F$. The inorder of $B(F)$ is the inorder of $B(F_1)$, then $u$, then the inorder of $B(F_2)$. By induction these are the postorder of $F_1$, then $u$, then the postorder of $F_2$, and this is the postorder of $F$. $\square$
 
@@ -113,7 +113,7 @@ Since $B$ is a bijection, it also answers a counting question.
 
 Node: 2.3.2-def-count · Lean: not yet stated
 
-The first claim follows from the bijection $B$, and the second from the fact that a tree is a root over a forest. For the sizes $0$ to $8$ the counts are $1, 1, 2, 5, 14, 42, 132, 429, 1430$ for both forests and binary trees, and the formula $\binom{2n}{n}/(n + 1)$ gives the same numbers: for $n = 4$ it is $70/5 = 14$. The derivation of the formula is the subject of Section 2.3.4.4.
+The first claim follows from the bijection $B$, and the second from the fact that a tree is a root over a forest. The formula gives the counts $1, 1, 2, 5, 14, 42, 132, 429, 1430$ listed under the ideas: for $n = 4$ it is $70/5 = 14$, so there are $14$ forests with four nodes and $14$ trees with five. The derivation of the formula is the subject of Section 2.3.4.4.
 
 ### Algorithms and programs
 
@@ -177,7 +177,7 @@ Exercises 1 to 3 are the place to begin: they ask for the inverse correspondence
 
 ### Lean
 
-The Lean files do not reach Section 2.3.2, so nothing here is stated formally. The binary side is Mathlib's `Tree` type, and the forest side can be lists of rose trees. The bijection is then a pair of functions defined by structural recursion, and the theorem on orders is the induction of the proof above. The derivative would need a type of formulas as well, and the cost of copying subtrees would need a model of memory, which is left out.
+The Lean files do not reach Section 2.3.2, so nothing here is stated formally. For the binary side Mathlib has a type of binary trees, each either empty or a node with a label and two subtrees; the forest side can be a list of trees, each a root with a list of trees. The bijection is then a pair of functions defined by structural recursion, and the theorem on orders is the induction of the proof above. The derivative would need a type of formulas as well, and the cost of copying subtrees would need a model of memory, which is left out.
 
 ### Notes and history
 

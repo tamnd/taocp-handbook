@@ -19,7 +19,7 @@ A family tree, a table of contents, the nesting of a formula: all of these have 
 
 ### The ideas
 
-Everything rests on one recursive definition: a tree is a root and a row of trees. Hence a statement about all trees is proved by induction on the number of nodes. The proof takes off the root and applies the statement to the subtrees, which have fewer nodes.
+Everything rests on one recursive definition: a tree is a root and a row of trees. Hence a statement about all trees can be proved by induction on the number of nodes. The proof takes off the root and applies the statement to the subtrees, which have fewer nodes.
 
 All the examples of the chapter use one tree of eleven nodes. Its root is $P$, with three children $Q$, $R$, $S$ in this order. The node $Q$ has the children $T$ and $U$, and $U$ has one child $X$. The node $R$ has no child. The node $S$ has the children $V$ and $W$, and $W$ has the children $Y$ and $Z$. Drawn with the root on top and the leaves below, which suits the words "subtree" and "deep", it looks like this.
 
@@ -83,7 +83,7 @@ The parentheses and the Dewey numbers are tied together by a single left to righ
 | ) | 1 3 |  |
 | ) | 1 |  |
 
-The stack never holds more than four counters, which is why the deepest nodes $X$, $Y$, $Z$ have four numbers in their names. At the end it holds the single counter $1$, the number of trees in the forest. The scan makes one stack operation for each symbol, so it reads the string once.
+The stack holds one counter for each part of the Dewey number being built, so it never holds more than four, the length of the names of the deepest nodes $X$, $Y$, $Z$. At the end it holds the single counter $1$, the number of trees in the forest. The scan makes one stack operation for each symbol, so it reads the string once.
 
 ### Definitions, results and proofs
 
@@ -113,11 +113,9 @@ In the running example the nodes other than $P$ fall into the three sets $\{Q, T
 
 The tree has six leaves ($T$, $X$, $R$, $V$, $Y$, $Z$) and height $3$. The degrees add to $3 + 2 + 0 + 1 + 0 + 0 + 2 + 0 + 2 + 0 + 0 = 10$, one less than the number of nodes, and the next result shows that this is no accident. At the other extreme, a tree with one node has a root and no subtree, so its degree and its height are $0$, and a chain of three nodes, $A$ above $B$ above $C$, has the levels $0$, $1$, $2$.
 
-Each node except the root is a child of exactly one other node, so the number of nodes should exceed the total of the degrees by exactly the root. That is the content of the result, and the induction removes the root.
+Each node except the root is a child of exactly one other node, and the degree of a node counts its children, so the degrees should add to the number of nodes less the root: a tree with $n$ nodes has degrees that add to $n - 1$.
 
-A tree with $n$ nodes has degrees that add to $n - 1$.
-
-*Proof.* The root removal gives the induction. For $n = 1$ the only degree is $0$. Let $n > 1$. The root has degree $m$ and subtrees with $n_1, \ldots, n_m$ nodes, with $n_1 + \cdots + n_m = n - 1$. By induction the degrees of the nodes of $T_i$ add to $n_i - 1$, so the sum for the whole tree is $m + \sum_i (n_i - 1) = m + (n - 1) - m = n - 1$. $\square$ In the running example this gives $10 = 11 - 1$, as the table shows.
+*Proof.* Induct on $n$ and take off the root. For $n = 1$ the only degree is $0$. Let $n > 1$. The root has degree $m$ and subtrees with $n_1, \ldots, n_m$ nodes, with $n_1 + \cdots + n_m = n - 1$. By induction the degrees of the nodes of $T_i$ add to $n_i - 1$, so the sum for the whole tree is $m + \sum_i (n_i - 1) = m + (n - 1) - m = n - 1$. $\square$ In the running example this gives $10 = 11 - 1$, as the table shows.
 
 A tree also needs the language of kinship, because the algorithms of the next sections talk about the parent of a node, its children and its ancestors all the time.
 
@@ -280,7 +278,7 @@ The first exercises test the definitions directly. Exercises 1 and 2 count the t
 
 ### Lean
 
-None of the definitions of this section is stated in Lean yet; they are plain finite combinatorics, and the work lies in the algorithms of the later sections. Mathlib has an inductive type of binary trees in the form of Definition C2.2.3.5, either empty or a node with a left and a right subtree, and its Catalan numbers count the binary trees with $n$ nodes. A tree with any number of children is a different type, and it would be defined as a root with a list of trees.
+None of the definitions of this section is stated in Lean yet. A model would not start from nothing: Mathlib has a type of binary trees, each either empty or a node with a label and a left and a right subtree, which is Definition C2.2.3.5 with a label at each node, and it proves that the number of such trees with $n$ nodes and no labels is the Catalan number $\binom{2n}{n}/(n + 1)$, the sequence $1, 1, 2, 5, 14, \ldots$ listed after that definition. A tree with any number of children needs a different type, a root with a list of trees.
 
 ### Notes and history
 
