@@ -21,13 +21,9 @@ The method is for binary computers. If the keys are the numbers $0,\ldots,2^n-1$
 
 ### The ideas
 
-**One bit at a time.** A partition on bit $b$ puts the records whose key has bit $b$ equal to $0$ before those with bit $b$ equal to $1$. Then each part has the same leading bits, so the next partition uses bit $b+1$.
+A partition on bit $b$ puts the records whose key has bit $b$ equal to $0$ before those whose bit $b$ is $1$. After it, all keys in one part agree on their first $b$ bits, so the next partition of that part looks at bit $b+1$, and the sort is a recursion on the bits from left to right. It stops in a part with at most one record, or when the bits run out, and then all keys of the part are equal.
 
-**Stopping.** A part with at most one record is in place. Bits run out after the last one, and then all keys of the part are equal.
-
-**No pivot choice.** For keys that are a permutation of $0,\ldots,2^n-1$ every partition splits its part exactly in half. The tree of partitions is a complete binary tree, and its shape does not depend on the input.
-
-**Counting by position.** Let a part have $k$ records with bit $0$. After the partition they fill the first $k$ positions, and each exchange moves one record with bit $1$ out of these positions. So the number of exchanges is the number of records with bit $1$ among the first $k$ positions.
+Because the pivot is a bit and not a key, nothing depends on a lucky choice. When the keys are a permutation of $0,\ldots,2^n-1$, every partition splits its part exactly in half, so the tree of partitions is a complete binary tree whatever the input order. Only the exchanges depend on the order, and they are easy to count by position: if a part has $k$ records with bit $0$, these fill the first $k$ positions at the end, and each exchange moves one record with bit $1$ out of those positions, so the number of exchanges is the number of records with bit $1$ among the first $k$ positions.
 
 ### Definitions, results and proofs
 
@@ -35,11 +31,7 @@ The method is for binary computers. If the keys are the numbers $0,\ldots,2^n-1$
 
 Node: 5.2.2-def-bit-partition · Lean: not yet stated
 
-*Explanation.* Unlike a partition by a pivot key, no record stays in place for good. The part is split, and each side is partitioned on the next bit.
-
-*Example 1.* The keys $5,2,7,0$ in $3$ bits are $101,010,111,000$. A partition on bit $1$ gives $0,2,7,5$ with $i=3$, since $0,2$ have leading bit $0$.
-
-*Example 2.* A part whose keys all have bit $b$ equal to $1$ is already partitioned, with $i=l$.
+Unlike a partition by a pivot key, no record is fixed in its final place by the step. The part is split in two, and each side is partitioned on the next bit. For instance, the keys $5,2,7,0$ in $3$ bits are $101,010,111,000$, and a partition on bit $1$ gives $0,2,7,5$ with $i=3$, since $0$ and $2$ have leading bit $0$. A part whose keys all have bit $b$ equal to $1$ is already partitioned, with $i=l$.
 
 **Theorem C5.5.2.2.16 (keys that are a permutation, TAOCP Section 5.2.2).** Let the keys be a permutation of $0,1,\ldots,N-1$ with $N=2^n$, sorted by the algorithm below with $m=n$. (a) For every input, the algorithm makes exactly $N-1$ partitions of parts of two or more records. (b) Every partition of a part of $s$ records inspects between $s$ and $s+1$ bits, so the total number of bit inspections lies between $Nn$ and $Nn+N-1$. (c) For a random permutation, the mean number of exchanges is exactly $\frac14Nn=\frac14N\lg N$. Exercise 5.2.2-35 asks for these counts.
 
@@ -51,11 +43,9 @@ Node: 5.2.2-thm-radix-permutation · Lean: not yet stated
 
 (c) A part of $s=2^c$ records has $s/2$ records with bit $0$, and at the end they fill the left half. Each exchange moves one record with bit $1$ out of the left half, so the number of exchanges is the number of records with bit $1$ in the first $s/2$ positions. The values in the part are in random order. The action of the partition depends only on the pattern of the bits, and it moves records by a permutation of positions fixed by the pattern. So, given the pattern, the order of the values inside each half after the partition is again uniform. Hence each part is a random permutation of its set of keys. Each of the $s/2$ positions holds a $1$ with probability $\frac12$, so the mean is $s/4$ exchanges. The sizes at each level add up to $N$, so each of the $n$ levels adds $N/4$ on the average, and the total is $\frac14Nn$. $\square$
 
-*Example 1.* For $N=4$ the mean number of exchanges is $2$, and for $N=8$ it is $6$. These are the values found by running the algorithm on all $4!$ and $8!$ orders.
+Part (c) gives $\frac14\cdot4\cdot2=2$ exchanges on the average for $N=4$ and $\frac14\cdot8\cdot3=6$ for $N=8$, the exact means over all $4!$ and $8!$ orders in the table below. The file $5,2,7,0,6,3,1,4$ makes $7$ partitions, $27$ bit inspections and $8$ exchanges, as the run below shows, and the bounds of part (b) are $24\le27\le31$.
 
-*Example 2.* The file $5,2,7,0,6,3,1,4$ makes $7$ partitions, $27$ bit inspections and $8$ exchanges, as the run below shows. The bounds are $24\le27\le31$.
-
-The table gives exact results for all orders for $N=2,4,8$, with the least and the largest numbers of bit inspections. The sample rows are means over $4000$ random orders, and they are not exact.
+The table gives the exact means over all orders for $N=2,4,8$, with the least and the largest numbers of bit inspections. The rows marked sample are means over $4000$ random orders, so they are close to the exact values and not equal to them.
 
 | $N$ | mean exchanges | $\frac14N\lg N$ | least inspections | largest inspections | mean inspections |
 |---|---|---|---|---|---|
@@ -66,7 +56,7 @@ The table gives exact results for all orders for $N=2,4,8$, with the least and t
 | 64 (sample) | 96.16 | 96 | | | $384+31.44$ |
 | 256 (sample) | 511.92 | 512 | | | $2048+127.50$ |
 
-The exact rows and the samples agree with the next result, which gives the extra parts $7.5,31.5,127.5$ for $N=16,64,256$.
+The next result gives the exact mean, and its extra part is $7.5$, $31.5$ and $127.5$ for $N=16,64,256$, close to the sample rows.
 
 **Mean number of inspections (added by the handbook).** For a random permutation of $0,\ldots,N-1$ with $N=2^n$, the mean number of bit inspections is exactly $N\lg N+\frac12(N-1)$.
 
@@ -76,11 +66,11 @@ The exact rows and the samples agree with the next result, which gives the extra
 
 Node: 5.2.2-thm-radix-random · Lean: not yet stated
 
-*Proof plan.* The proof has three steps, and it is long, so the plain statement of each step and its place is given here. Step 1 is the recurrence: a partition splits the part by the number $k$ of keys with leading bit $0$, which has the binomial law with $p=\frac12$, and then the two parts are independent random files. The mean number of exchanges in a partition is the mean of $k(N-k)/N$, which is $(N-1)/4$. Step 2 is the binomial transform of exercise 5.2.2-36, which turns the recurrences into sums with the factor $1/(2^{k-1}-1)$ (exercise 5.2.2-38). In step 2 the free term of the recurrence for $E_N$ is $a_N=(N-1)/4$ for $N\ge2$ and $a_0=a_1=0$, its binomial transform is $\frac14$ at every $k\ge2$, and this gives $E_N=\frac14(U_N+N-1)$. The free term $a_N=1$ of the recurrence for $S_N$ has the transform $k-1$, which gives $S_N=1+V_N-U_N$. Step 3 is the asymptotic step, eqs. 5.2.2-(38) to 5.2.2-(48). The sum $U_N$ differs by $O(1)$ from $T_N=\sum_{j\ge1}\bigl(2^je^{-N/2^j}-2^j+N\bigr)$ (exercise 5.2.2-47). An integral of the gamma function writes $T_N$ as a contour integral, and moving the contour to the right picks up a double pole at $z=-1$, a simple pole at $z=0$ and simple poles at $z=-1+2\pi ik/\ln2$ for $k\ne0$. The result is $T_N/N=\lg N+(\gamma-1)/\ln2-\frac12+\delta(N)+2/N+O(N^{-M})$ for every $M$, and the poles with $k\ne0$ give the periodic term $\delta$. Exercise 5.2.2-48 does the same for $V_N$, and the difference gives $S_N\sim N/\ln2$. Exercise 5.2.2-54 gives a second route, by a contour integral around the points $2,\ldots,N$.
+The proof is long, so only its three steps are outlined here. The first step is the recurrence: a partition splits the part by the number $k$ of keys with leading bit $0$, which has the binomial law with $p=\frac12$, and then the two parts are independent random files. The mean number of exchanges in a partition is the mean of $k(N-k)/N$, which is $(N-1)/4$. The second step is the binomial transform of exercise 5.2.2-36, which turns the recurrences into sums with the factor $1/(2^{k-1}-1)$ (exercise 5.2.2-38). Here the free term of the recurrence for $E_N$ is $a_N=(N-1)/4$ for $N\ge2$ and $a_0=a_1=0$, its binomial transform is $\frac14$ at every $k\ge2$, and this gives $E_N=\frac14(U_N+N-1)$. The free term $a_N=1$ of the recurrence for $S_N$ has the transform $k-1$, which gives $S_N=1+V_N-U_N$. The third step is asymptotic, and it follows eqs. 5.2.2-(38) to 5.2.2-(48). The sum $U_N$ differs by $O(1)$ from $T_N=\sum_{j\ge1}\bigl(2^je^{-N/2^j}-2^j+N\bigr)$ (exercise 5.2.2-47). An integral of the gamma function writes $T_N$ as a contour integral, and moving the contour to the right picks up a double pole at $z=-1$, a simple pole at $z=0$ and simple poles at $z=-1+2\pi ik/\ln2$ for $k\ne0$. The result is $T_N/N=\lg N+(\gamma-1)/\ln2-\frac12+\delta(N)+2/N+O(N^{-M})$ for every $M$, and the poles with $k\ne0$ give the periodic term $\delta$. Exercise 5.2.2-48 does the same for $V_N$, and the difference gives $S_N\sim N/\ln2$. Exercise 5.2.2-54 gives another way to the same expansions: it writes the alternating sum itself as a contour integral around the points $2,\ldots,N$.
 
-*Check of step 2.* The two solutions, and the forms with $U_N$ and $V_N$, agree with the recurrences for all $N\le40$, with exact fractions. The first values are $S_2=2$, $S_3=10/3$, $S_4=100/21$ and $E_2=\frac12$, $E_3=\frac76$, $E_4=\frac{41}{21}$.
+The smallest case shows the recurrence and the sum meeting. For $N=2$ the recurrence reads $S_2=1+\frac12(S_0+2S_1+S_2)=1+\frac12S_2$, so $S_2=2$, and the sum for $S_2$ has the single term $k=2$, which is $\frac{1\cdot2}{1}=2$. In the same way the recurrences give $S_3=10/3$, $S_4=100/21$ and $E_2=\frac12$, $E_3=\frac76$, $E_4=\frac{41}{21}$, and the sums give the same fractions.
 
-*Check of step 3.* The table gives the values from the recurrences (floating point for $N\ge100$). The ratio $S_N/N$ approaches $1/\ln2=1.4427$ from below, and the last column shows $E_N-\frac14N\lg N$ per key, which approaches $c=-0.02749$.
+The table gives the values of $S_N$ and $E_N$ for larger $N$. The ratio $S_N/N$ approaches $1/\ln2=1.4427$ from below, and the last column shows $E_N-\frac14N\lg N$ per key, which approaches $c=-0.02749$.
 
 | $N$ | $S_N$ | $S_N/N$ | $E_N$ | $E_N/(\frac14N\lg N)$ | $(E_N-\frac14N\lg N)/N$ |
 |---|---|---|---|---|---|
@@ -97,9 +87,7 @@ So for random keys radix exchange needs about $1.44N$ partitions, against $\frac
 
 Node: 5.2.2-alg-radix-exchange · Lean: not yet stated
 
-*The idea.* Partition on the leading bit, then on the next bit in each half, and so on.
-
-*The steps.*
+The method partitions on the leading bit, then on the next bit in each half, and so on.
 
 ```text
 push (1, N, 1)
@@ -116,7 +104,7 @@ while the stack is not empty:
     push (l, i - 1, b + 1)
 ```
 
-*A worked run.* Take the keys $5,2,7,0,6,3,1,4$ with $m=3$.
+Take the keys $5,2,7,0,6,3,1,4$ with $m=3$.
 
 | part | bit | inspections | exchanges | file after the partition |
 |---|---|---|---|---|
@@ -128,7 +116,7 @@ while the stack is not empty:
 | (5,6) | 3 | 3 | 0 | 0 1 2 3 4 5 7 6 |
 | (7,8) | 3 | 2 | 1 | 0 1 2 3 4 5 6 7 |
 
-The totals are $7$ partitions, $27$ inspections and $8$ exchanges. A second run, on keys that are not a permutation, uses the six-bit keys $44,21,63,18,52,30,9,35$.
+The totals are $7$ partitions, $27$ inspections and $8$ exchanges. A second run uses six-bit keys that are not a permutation, namely $44,21,63,18,52,30,9,35$.
 
 | part | bit | inspections | exchanges | file after the partition |
 |---|---|---|---|---|
@@ -142,13 +130,13 @@ The totals are $7$ partitions, $27$ inspections and $8$ exchanges. A second run,
 
 Here the parts split unevenly at some bits, and the totals are $7$ partitions, $28$ inspections and $7$ exchanges.
 
-*Correctness.* Invariant: when a part $(l,r,b)$ is popped, all its keys have the same leading $b-1$ bits, and every key in an earlier position, outside the part, has a smaller prefix, and every key in a later position has a larger prefix. A partition on bit $b$ keeps the invariant for both halves. A part of one record, or a part that has used all $m$ bits (so all keys in it are equal), is in order. Each partition ends with a block of zeros followed by a block of ones: the scan up passes the zeros, the scan down passes the ones, and every exchange replaces a one on the left and a zero on the right by a zero and a one.
+The invariant is this: when a part $(l,r,b)$ is popped, all its keys have the same leading $b-1$ bits, and every key in an earlier position, outside the part, has a smaller prefix, and every key in a later position has a larger prefix. A partition on bit $b$ keeps the invariant for both halves. A part of one record, or a part that has used all $m$ bits (so all keys in it are equal), is in order. Each partition ends with a block of zeros followed by a block of ones: the scan up passes the zeros, the scan down passes the ones, and every exchange replaces a one on the left and a zero on the right by a zero and a one.
 
-*Cost.* For the keys $0,\ldots,N-1$ the number of partitions is exactly $N-1$. In general each bit level has at most $N/2$ parts of two or more records, so there are at most $mN/2$ partitions. The inspections per partition are the size of the part or one more, so about $N$ per level. With many equal keys the method makes a partition for each of the $m$ bits and each part of equal keys, which is slow, and exercise 5.2.2-40 asks for a remedy.
+As for the cost, for the keys $0,\ldots,N-1$ the number of partitions is exactly $N-1$. In general each bit level has at most $N/2$ parts of two or more records, so there are at most $mN/2$ partitions. The inspections per partition are the size of the part or one more, so about $N$ per level. With many equal keys the method makes a partition for each of the $m$ bits and each part of equal keys, which is slow, and exercise 5.2.2-40 asks for a remedy.
 
 ### The exercises
 
-The table lists the exercises 34 to 56 of Section 5.2.2. The Solution column says that X3 has no solution of these exercises yet. The exercises 34 to 41 and 55 and 56 concern programs and their costs, 42 to 52 and 54 the mathematical tools of the analysis, and 53 the case of biased bits.
+These are exercises 34 to 56 of Section 5.2.2. Exercises 34 to 41 start the reader on the programs and their costs. Exercise 35 is the one to do first, since it carries out the counts of the first theorem above. Exercises 36 to 38 build the binomial transform and use it to reach the two sums of the second theorem, and exercises 39 to 41 compare radix exchange with quicksort, deal with equal keys and partition into three blocks. Exercises 42 to 52 and 54 supply the tools of the analysis: a tail bound for quicksort, Euler's constant, the gamma function and contour integrals, and the asymptotic expansions of the sums. Exercise 53 asks for the case of biased random bits, and exercises 55 and 56 return to quicksort with the median of three as pivot, first as a change of program and then as an analysis. No solutions of these exercises are in the handbook yet.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -178,7 +166,7 @@ The table lists the exercises 34 to 56 of Section 5.2.2. The Solution column say
 
 ### Lean
 
-The file `TAOCP/V3/S5_2_2.lean` of tamnd/taocp-lean at main (commit 978c0ec), described in the Lean paragraph of the first part, has bubble sort and quicksort only, so the items of this part and its exercises are not stated in Lean yet.
+The Lean development of this section covers bubble sort and quicksort, as the first two parts describe. The partition on a bit, the radix exchange algorithm and its counts are not yet stated in Lean, and neither are the exercises of this part.
 
 ### Notes and history
 
