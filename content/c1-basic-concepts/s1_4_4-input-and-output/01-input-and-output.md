@@ -19,7 +19,7 @@ An input or output unit is slow. A block of a tape takes thousands of u to move,
 
 The methods build on each other. The plain method starts a read and waits. A second area lets the next block be read while the program works on the last one, but the block must be copied from the second area to the work area. Buffer swapping removes the copy: the program works in the area that was read, and the next read goes into the other one. The circle of buffers generalizes this to any number $N$ of areas. It rests on two small actions of the program, ASSIGN and RELEASE, and on a short service routine that starts the transfers. The same algorithm serves for input and for output, and only the starting value of one counter differs.
 
-One model of a unit is used for all formulas. A transfer of one block takes $T$ u from its start. The instruction IN or OUT takes $1$ u of the processor and starts the transfer; if the unit is still busy with an earlier transfer when it runs, the processor waits until the unit is ready and then starts the new one. The instruction JBUS jumps if the unit is busy when the instruction starts, and JRED jumps if it is ready; each takes $1$ u. The runs quoted in the chapter were made on a simulator of MIX with this model of the units.
+All the formulas rest on one model of a unit. A transfer of one block takes $T$ u from its start. The instruction IN or OUT takes $1$ u of the processor and starts the transfer; if the unit is still busy with an earlier transfer when it runs, the processor waits until the unit is ready and then starts the new one. The instruction JBUS jumps if the unit is busy when the instruction starts, and JRED jumps if it is ready; each takes $1$ u. Every time quoted below is the time of a run on a simulator of MIX with this model of the units.
 
 ### The ideas
 
@@ -85,9 +85,13 @@ Let a block have $F = 40$ words and $T = 600$, and let the work on a block be a 
 
 *Proof that the sequence of the instructions is right.* Let the IN of the area AHEAD start at $s$. Until the unit is ready, the area AHEAD is changed by the unit, so the MOVE must not run. The JBUS loop ends only when the unit is ready, so the MOVE runs after the end of the transfer. The next IN comes after the MOVE and overwrites AHEAD only after the copy is complete. The first IN comes before the loop and has no earlier use of the area. By induction the pass $k$ of the loop copies the block $k$. The sum $3600$ confirms it for the run. $\square$
 
-The time per block of this loop is the next statement.
+The copy has a price, and the time per block shows where it is paid.
 
-The time from one IN to the next is $\max(C, T) + 1 + (1 + 2F)$, where $C$ is the time from the start of an IN to the start of the next JBUS, counting the IN itself, the work, the loop control and the ENT1. For $F = 40$ this is $\max(C, T) + 82$.
+The time from one IN to the next is
+
+$$\max(C, T) + 1 + (1 + 2F),$$
+
+where $C$ is the time from the start of an IN to the start of the next JBUS, counting the IN itself, the work, the loop control and the ENT1. For $F = 40$ this is $\max(C, T) + 82$.
 
 Node: 1.4.4-(3) · Lean: not yet stated
 
@@ -144,7 +148,7 @@ The time has the same shape as that of reading ahead: the larger of the processo
 
 *Proof of the time.* Let $C$ be the time that the processor spends on one block when it does not wait, from the start of one IN of the routine to the start of the next one. Let $s$ be the start of an IN. The next JBUS starts at $s + C - 1$. If $s + C - 1 \ge s + T$, it finds the unit ready, and the next IN starts at $s + C$. Otherwise the JBUS loop runs until the JBUS that starts at $s + T$ falls through, and the next IN starts at $s + T + 1$. So the time of a block is $\max(C, T + 1)$. For the program of the example each word costs $8$ u in GETW with the call (JMP $1$, STJ $2$, LDA $2$, JAN $1$, INC6 $1$, JMP $1$) and $7 + 2d$ u in the main loop (ADD $2$, STA $2$, ENT1 $1$, the $2d$ of the passes, DEC4 $1$, J4P $1$), which is $15 + 2d$. The call that finds the end word also runs JBUS ($1$ u if it does not wait), IN ($1$), LD6N ($2$), LDA ($2$) and JMP GOUT ($1$), which is $7$ u more. So $C = 10(15 + 2d) + 7$. For $d = 2$ this is $197$, and the time is $T + 1 = 301$. For $d = 100$ it is $2157 > 301$, and the time is $2157$. The simulator gives these values. $\square$
 
-Swapping is for input; output has its own routine, and the next form separates the program from the transfer through ASSIGN and RELEASE.
+The routine GETW mixes the work of the program with the control of the unit. The next form separates the two: the program sees only ASSIGN and RELEASE, and the transfers happen behind them. It is shown here for output.
 
 **Output through the buffering routines (equation (5) of the section, TAOCP Section 1.4.4).** A program that sends a line image to the output unit takes a free buffer with ASSIGN, puts the data of the line in the buffer, and gives the buffer back with RELEASE. For a line image of $F$ words at the address LINE, the sequence is JMP ASSIGN, MOVE LINE(F) and JMP RELEASE. ASSIGN returns the address of the buffer in the register I1, which is the destination of MOVE.
 
@@ -334,7 +338,7 @@ Node: 1.4.4-thm-two-buffers · Lean: not yet stated
 
 If the work is longer than the transfer, the program has no wait, and two buffers are enough for the unit to keep up. If the work is shorter, the unit is always busy after the first RELEASE, and two buffers are enough to keep it so. More buffers help only when the work between two ASSIGN actions changes much from one time to the next, so that the buffers store up the results of the short times for the long ones.
 
-Let $T = 40$, $a = 10$, $b = 20$ and $K = 5$, so $C = 30 < T$. The formula gives $a + KT = 210$, and the recurrences of the proof below, run for $N = 2$, give $210$. With $T = 25$ the formula gives $\max(4 \cdot 30 + 10 + 25, 150) = 155$, and the recurrences give $155$. With $N = 1$ they give $250$ for $T = 40$ and $175$ for $T = 25$, which are longer. To test the formula beyond these cases, draw $T \le 60$, $a, b \le 40$ and $K \le 9$ at random: in $20000$ draws the recurrences with $N = 2$ never disagree with the formula.
+Let $T = 40$, $a = 10$, $b = 20$ and $K = 5$, so $C = 30 < T$. The formula gives $a + KT = 210$, and the recurrences of the proof below, run for $N = 2$, give $210$. With $T = 25$ the formula gives $\max(4 \cdot 30 + 10 + 25, 150) = 155$, and the recurrences give $155$. With $N = 1$ they give $250$ for $T = 40$ and $175$ for $T = 25$, which are longer. Beyond these cases, run the recurrences for every integer choice of $1 \le T \le 60$, $0 \le a, b \le 40$ and $1 \le K \le 9$: in all $907740$ cases they give the formula with $N = 2$, and they give the same time with $N = 3$ and with $N = 5$, so the extra buffers gain nothing when the work is constant.
 
 The proof turns the process into recurrences for the times of the actions, and then solves them separately in the two cases.
 
@@ -355,7 +359,7 @@ When the work is not constant, a third buffer can pay. The next table gives the 
 | 3 | 6300 | 0 |
 | 4 | 6300 | 0 |
 
-The work changes much in this program, and the third buffer removes all the wait of the program. The fourth buffer gives nothing more, since the program does not wait with three. Past that point, extra buffers buy nothing.
+The work changes much in this program, and the third buffer removes all the wait of the program. The fourth buffer gives nothing more, since the program does not wait with three.
 
 ### The exercises
 

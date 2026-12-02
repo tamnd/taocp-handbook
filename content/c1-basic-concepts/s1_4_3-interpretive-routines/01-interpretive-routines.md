@@ -91,7 +91,7 @@ Node: none · Lean: not yet stated
 
 The theorem is the reason for the table. With a chain of comparisons, the time of an operation would depend on its place in the chain.
 
-For the interpreter of the next program the loop takes $11$ u: LDA, STA, LD2 and LD3 take $2$ u each, and INC6, the jump through the table and the jump in the table take $1$ u each. The operations add their own times: ADD $7$ u, MUL $15$ u, SETC $3$ u, DECJ $8$ u when the jump is taken and $6$ u when it is not, and HALT $1$ u. So ADD takes $18$ u, MUL $26$ u, SETC $14$ u, DECJ $19$ u or $17$ u, and HALT $12$ u. The two kinds of DECJ differ by $2$ u only because of the extra ENT6; the dispatch is the same.
+For the interpreter of the next program the loop takes $11$ u: LDA, STA, LD2 and LD3 take $2$ u each, and INC6, the jump through the table and the jump in the table take $1$ u each. The operations add their own times: ADD $7$ u, MUL $15$ u, SETC $3$ u, DECJ $8$ u when the jump is taken and $6$ u when it is not, and HALT $1$ u. So ADD takes $18$ u, MUL $26$ u, SETC $14$ u, DECJ $19$ u or $17$ u, and HALT $12$ u. The two kinds of DECJ differ by $2$ u because a taken jump runs ENT6 and JMP CYCLE after JANP, while the other case goes back from JANP itself; the dispatch is the same.
 
 The proof splits an item's time at the jump through the table, because everything before that jump is independent of the item.
 
@@ -99,9 +99,9 @@ The proof splits an item's time at the jump through the table, because everythin
 
 ### Algorithms and programs
 
-The program below is the interpreter that the results above describe. It keeps the interpreted program in the words $100$ to $104$, the value $V$ in the cell $90$ and the count $C$ in the cell $91$, and the interpreted counter $P$ in rI6.
+The results above describe an interpreter in general; here is one in full, for the language of five items, so that every count can be checked on a run.
 
-**Program C1.1.4.3.4 (an interpreter for the five items).** The loop at CYCLE loads the item at $P$, stores a copy in INST, loads the number $a$ in rI2 and the code in rI3, adds $1$ to rI6 and jumps through TABLE,3. The table holds the five jumps to the five routines.
+**Program C1.1.4.3.4 (an interpreter for the five items).** The program has the interpreted program in the words $100$ to $104$, the value $V$ in the cell $90$ and the count $C$ in the cell $91$. The interpreted counter $P$ is in rI6. The loop at CYCLE loads the item at $P$, stores a copy in INST, loads the number $a$ in rI2 and the code in rI3, adds $1$ to rI6 and jumps through TABLE,3. The table holds the five jumps to the five routines.
 
 Node: none · Lean: not yet stated
 
@@ -142,7 +142,7 @@ INST  CON  0
 
 Two routines need a word of explanation. A MIX multiplication leaves the low half of the product in rX, so MUL stores rX; this is right only while the product fits in $5$ bytes, which holds for this language as long as $V$ stays small. DECJ leaves the counter at the next item when $C$ is not positive after the decrement, which is what the test JANP does, and otherwise it puts the number $a$ from rI2 into rI6.
 
-Run in a simulator of MIX from START, the program takes $223$ u, and the state at each pass of the loop is the state of the table above. The loop was entered at the times $1, 19, 33, 59, 78, 104, 123, 149, 168, 194$ and $211$, counted from the start, and HALT ran from $211$ to $223$. These times add up from the costs of the theorem: each is the previous time plus the cost of the item just run, for instance $1 + 18 = 19$ for ADD and $19 + 14 = 33$ for SETC.
+Run in a simulator of MIX from START, the program takes $223$ u, and the state at each pass of the loop is the state of the table above. The loop is entered at the times $1, 19, 33, 59, 78, 104, 123, 149, 168, 194$ and $211$, counted from the start, and HALT runs from $211$ to $223$. These times add up from the costs of the theorem: each is the previous time plus the cost of the item just run, for instance $1 + 18 = 19$ for ADD and $19 + 14 = 33$ for SETC.
 
 The correctness proof is an induction on the passes of the loop, and its invariant says that the interpreted state is held in the cells where the program looks for it.
 
