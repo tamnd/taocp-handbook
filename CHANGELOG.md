@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- The solutions of Part P5 are rewritten in the voice of a mathematics text.
 - The solutions of Part P1, Chapters 1 to 5, are rewritten in the voice of a mathematics text.
 - The solutions of Part P3 are rewritten in the voice of a mathematics text.
 - Sections P5.2.1 to P5.3.3 are rewritten in the voice of a mathematics text.
