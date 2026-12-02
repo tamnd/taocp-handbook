@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A sum with $H_k$ in the summand has two standard attacks. The first is summation by parts (Section 3.2), with $H_k$ as the factor that gets a difference: $\Delta H_k = \frac{1}{k+1}$ is simple. The second is a recurrence in $n$ for the whole sum. This section applies the first to the sums of $H_k$ with a polynomial weight and the second to the sums with binomial weights. Section 3.2 proved the first two theorems below as examples of summation by parts. They are restated here with short proofs, because the rest of the chapter and TAOCP use them in this form.
+A sum with $H_k$ in the summand looks hopeless, because $H_k$ has no closed form. Two ideas get around that. Summation by parts (Section 3.2) lets the difference fall on $H_k$, where it is harmless: $\Delta H_k = \frac{1}{k+1}$ often cancels against a factor of the other part. This handles polynomial and binomial weights. A recurrence in $n$ for the whole sum handles weights $\binom nk x^k$. Section 3.2 proved the first two theorems below as examples; they are restated with short proofs, because TAOCP uses them in this form.
 
 **Theorem P2.9.13 (the sum of the harmonic numbers, TAOCP eq. 1.2.7(8)).** For every integer $n \ge 0$,
 $$\sum_{k=1}^{n} H_k = (n+1)H_n - n.$$
@@ -25,6 +25,8 @@ $$\sum_{0 \le k < n+1} H_k = (n+1)H_{n+1} - \sum_{0 \le k < n+1} (k+1)\cdot\frac
 Since $H_{n+1} = H_n + \frac{1}{n+1}$, the right side is $(n+1)H_n + 1 - (n+1) = (n+1)H_n - n$. $\square$
 
 **Example P2.9.14.** For $n = 4$ the sum is $1 + \frac32 + \frac{11}{6} + \frac{25}{12} = \frac{12 + 18 + 22 + 25}{12} = \frac{77}{12}$, and the formula gives $5 \cdot \frac{25}{12} - 4 = \frac{125 - 48}{12} = \frac{77}{12}$. For $n = 6$ the formula gives $7 \cdot \frac{49}{20} - 6 = \frac{223}{20}$.
+
+With a binomial weight the cancellation is the absorption identity of Chapter 6.
 
 **Theorem P2.9.15 (binomial weights, TAOCP eq. 1.2.7(9)).** For all integers $m \ge 0$ and $n \ge 0$,
 $$\sum_{0 \le k < n} \binom{k}{m} H_k = \binom{n}{m+1}\Bigl(H_n - \frac{1}{m+1}\Bigr).$$
@@ -39,14 +41,18 @@ Here $H_0 = 0$. The absorption identity $\frac{1}{k+1}\binom{k+1}{m+1} = \frac{1
 
 **Example P2.9.17.** The weight $k$ gives $\sum_{k=1}^n kH_k = \frac{n(n+1)}{2}H_n - \frac{n(n-1)}{4}$. For this, take $m = 1$ and $n + 1$ in place of $n$: $\sum_{0 \le k \le n} kH_k = \binom{n+1}{2}\bigl(H_{n+1} - \frac12\bigr)$, and put $H_{n+1} = H_n + \frac{1}{n+1}$. For $n = 4$ it gives $10 \cdot \frac{25}{12} - 3 = \frac{107}{6}$, and the direct sum is $1 + 3 + \frac{11}{2} + \frac{25}{3} = \frac{107}{6}$.
 
+Even $H_n$ itself is a binomial sum, and the proof is a recurrence in $n$.
+
 **Theorem P2.9.18 (the alternating sum for $H_n$).** For every integer $n \ge 1$,
 $$H_n = \sum_{k=1}^{n}(-1)^{k+1}\frac{1}{k}\binom{n}{k}.$$
 
 Lean: not stated.
 
-*Proof.* Call the right side $T_n$. For $n \ge 2$, Pascal's rule splits $\binom nk = \binom{n-1}{k} + \binom{n-1}{k-1}$, so $T_n = T_{n-1} + \sum_{k=1}^n(-1)^{k+1}\frac1k\binom{n-1}{k-1}$, where $T_{n-1}$ is the part with $\binom{n-1}{k}$ (the term $k = n$ vanishes). Absorption gives $\frac1k\binom{n-1}{k-1} = \frac1n\binom nk$. So the second sum is $\frac1n\sum_{k=1}^n(-1)^{k+1}\binom nk = \frac1n\bigl(1 - (1-1)^n\bigr) = \frac1n$, by the binomial theorem. Then $T_n = T_{n-1} + \frac1n$ with $T_1 = 1$, and $T_n = H_n$ by induction. $\square$
+*Proof.* The right side satisfies $T_n = T_{n-1} + \frac1n$. Call the right side $T_n$. For $n \ge 2$, Pascal's rule splits $\binom nk = \binom{n-1}{k} + \binom{n-1}{k-1}$, so $T_n = T_{n-1} + \sum_{k=1}^n(-1)^{k+1}\frac1k\binom{n-1}{k-1}$, where $T_{n-1}$ is the part with $\binom{n-1}{k}$ (the term $k = n$ vanishes). Absorption gives $\frac1k\binom{n-1}{k-1} = \frac1n\binom nk$. So the second sum is $\frac1n\sum_{k=1}^n(-1)^{k+1}\binom nk = \frac1n\bigl(1 - (1-1)^n\bigr) = \frac1n$, by the binomial theorem. Then $T_n = T_{n-1} + \frac1n$ with $T_1 = 1$, and $T_n = H_n$ by induction. $\square$
 
 **Example P2.9.19.** For $n = 3$ the sum is $3 - \frac32 + \frac13 = \frac{11}{6} = H_3$. For $n = 4$ it is $4 - 3 + \frac43 - \frac14 = \frac{25}{12} = H_4$.
+
+A weight $x^k$ extends the idea, with $x=-1$ as a separate case.
 
 **Theorem P2.9.20 (the binomial transform of $H_k$, TAOCP eq. 1.2.7(10)).** Let $x$ be a number with $x \ne -1$. For every integer $n \ge 0$,
 $$\sum_{k}\binom nk x^k H_k = (1+x)^n\Bigl(H_n - \sum_{k=1}^{n}\frac{1}{k(1+x)^k}\Bigr).$$
@@ -54,7 +60,7 @@ For $x = -1$ and $n \ge 1$, the value of the sum is $-\frac1n$.
 
 Lean: not stated.
 
-*Proof.* Let $S_n$ be the sum. For $n \ge 1$ use Pascal's rule on $\binom nk$:
+*Proof.* Pascal's rule splits the binomial and $H_k = H_{k-1} + \frac1k$ splits the summand, which gives a first-order recurrence. Let $S_n$ be the sum. For $n \ge 1$ use Pascal's rule on $\binom nk$:
 $$S_n = \sum_k\binom{n-1}{k}x^kH_k + \sum_k\binom{n-1}{k-1}x^kH_k = S_{n-1} + \sum_k\binom{n-1}{k-1}x^k\Bigl(H_{k-1} + \frac1k\Bigr).$$
 The part with $H_{k-1}$ is $x\sum_k\binom{n-1}{k-1}x^{k-1}H_{k-1} = xS_{n-1}$. The part with $\frac1k$ is, by absorption, $\frac1n\sum_{k\ge1}\binom nk x^k = \frac{(1+x)^n - 1}{n}$. So
 $$S_n = (1+x)S_{n-1} + \frac{(1+x)^n - 1}{n}.$$
@@ -62,11 +68,11 @@ For $x = -1$ this gives $S_n = -\frac1n$ for $n \ge 1$. For $x \ne -1$ put $S_n 
 
 **Example P2.9.21.** For $x = 1$ and $n = 4$ the sum is $\sum_k\binom4kH_k = 4 + 9 + \frac{22}{3} + \frac{25}{12} = \frac{269}{12}$. The formula gives $16\bigl(\frac{25}{12} - \frac12 - \frac18 - \frac1{24} - \frac1{64}\bigr)$. Here $\frac12 + \frac18 + \frac1{24} + \frac1{64} = \frac{96 + 24 + 8 + 3}{192} = \frac{131}{192}$ and $\frac{25}{12} - \frac{131}{192} = \frac{400 - 131}{192} = \frac{269}{192}$, so $16 \cdot \frac{269}{192} = \frac{269}{12}$.
 
-**Example P2.9.22.** For $x = -1$ and $n = 3$: $-3 \cdot 1 + 3 \cdot \frac32 - \frac{11}{6} = -3 + \frac92 - \frac{11}{6} = -\frac13$.
+**Example P2.9.22.** For $n = 3$: $-3 \cdot 1 + 3 \cdot \frac32 - \frac{11}{6} = -3 + \frac92 - \frac{11}{6} = -\frac13$.
 
 ### Proof
 
-Both methods are the standard ones for sums that contain a number with no closed form. Summation by parts moves the difference from $H_k$ to the other factor, where $\frac{1}{k+1}$ cancels against $k+1$ and leaves a plain sum. The recurrence in $n$ uses Pascal's rule to split the sum and the identity $H_k = H_{k-1} + \frac1k$ to split the summand. The same two ideas solve most sums with $H_k$ in them.
+Summation by parts moves the difference from $H_k$ to the other factor, where $\frac{1}{k+1}$ cancels against $k+1$. The recurrence in $n$ splits the binomial by Pascal's rule and the summand by $H_k = H_{k-1} + \frac1k$, and absorption collapses the rest.
 
 ### Examples
 
@@ -75,6 +81,8 @@ Both methods are the standard ones for sums that contain a number with no closed
 **Example P2.9.24.** The values of $\sum_{k=1}^nH_k$ for $n = 1, \dots, 6$ are $1$, $\frac52$, $\frac{13}{3}$, $\frac{77}{12}$, $\frac{87}{10}$ and $\frac{223}{20}$. Each is $(n+1)H_n - n$.
 
 ### Exercises
+
+Exercises 1, 4 and 7 check the theorems on small cases. Exercises 2, 3 and 8 are summations by parts: choose which factor takes the difference. Exercise 6 reruns Theorem P2.9.20 with another $x$. Exercises 5 and 9 relate the alternating sum for $H_n$ to other sums, the second through binomial inversion (Section 7.2).
 
 1. [10] Evaluate $\sum_{k=1}^{6}H_k$ with the first theorem and check it by adding.
 2. [M15] Prove that $\sum_{k=1}^nkH_k = \frac{n(n+1)}{2}H_n - \frac{n(n-1)}{4}$.
@@ -88,7 +96,7 @@ Both methods are the standard ones for sums that contain a number with no closed
 
 ### Lean
 
-Mathlib has `harmonic` and `harmonic_succ`, but no lemma for the sums of this section. A Lean proof of $\sum_{k=1}^nH_k = (n+1)H_n - n$ is a short induction on $n$ with `harmonic_succ`, and `Finset.sum_range_succ`. The binomial weights need `Nat.choose` with `Nat.succ_mul_choose_eq` for the absorption.
+Mathlib has the harmonic numbers and their step, but no lemma for the sums of this section. The first theorem is a short induction on $n$ in Lean; the binomial weights also need the absorption step relating $(k+1)\binom{k}{m}$ to $\binom{k+1}{m+1}$.
 
 ### Notes and history
 
