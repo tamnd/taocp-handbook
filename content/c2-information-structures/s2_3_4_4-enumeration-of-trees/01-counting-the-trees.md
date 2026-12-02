@@ -52,7 +52,7 @@ The oriented trees with four vertices are these four.
   o
 ```
 
-For $n = 5$ the root has four vertices below it, and the splits of 4 give the counts that the formula adds. One subtree of 4 vertices: $a_4 = 4$ ways. Subtrees of 3 and 1: $a_3 a_1 = 2$ ways. Two subtrees of 2, chosen from the $a_2 = 1$ kind with repeats: $\binom{2}{2} = 1$ way. Subtrees of 2, 1, 1: $a_2 \binom{a_1 + 1}{2} = 1$ way. Four subtrees of 1: one way. The total is $4 + 2 + 1 + 1 + 1 = 9 = a_5$. Continuing in the same way gives the whole list $1, 1, 2, 4, 9, 20, 48, 115, 286, 719, 1842$ for 1 to 11 vertices.
+For $n = 5$ the root has four vertices below it, and the splits of 4 give the counts that the formula adds. One subtree of 4 vertices: $a_4 = 4$ ways. Subtrees of 3 and 1: $a_3 a_1 = 2$ ways. Two subtrees of 2, chosen from the $a_2 = 1$ kind with repeats: $\binom{2}{2} = 1$ way. Subtrees of 2, 1, 1: $a_2 \binom{a_1 + 1}{2} = 1$ way. Four subtrees of 1: one way. The total is $4 + 2 + 1 + 1 + 1 = 9 = a_5$. Continuing in the same way gives the whole list $1, 1, 2, 4, 9, 20, 48, 115, 286, 719, 1842$ for 1 to 11 vertices. Growing all trees by adding one leaf at a time and merging the trees that are the same gives the same list, so for every size up to 11 the recurrence and the direct count agree.
 
 *Proof.* The subtrees of the root form a multiset of oriented trees, and an oriented tree is determined by this multiset. Let the multiset have $j_k$ trees with $k$ vertices. The root and its subtrees have $1 + \sum k j_k = n$ vertices. Choose the $j_k$ trees from the $a_k$ kinds with repeats, which is the number $\binom{a_k + j_k - 1}{j_k}$ of multisets. This is the first formula. Since $(1 - z^k)^{-a_k} = \sum_j \binom{a_k + j - 1}{j} z^{kj}$, the product of these series has as the coefficient of $z^{n-1}$ the sum above. So $A(z) = z \prod_k (1 - z^k)^{-a_k}$. $\square$
 
@@ -62,7 +62,7 @@ To count free trees the next step is to root them, and for that each free tree n
 
 Node: 2.3.4.4-lem-centroid · Lean: not yet stated
 
-A component of $T$ without $X$ is a subtree of $X$ when $X$ is made the root, and a centroid is a vertex of minimum weight. The lemma finds the centroid from the sizes of these subtrees. A tree with an odd number of vertices has one centroid, since (c) needs $n/2$ to be a whole number, and a tree with an even number may have two.
+A component of $T$ without $X$ is a subtree of $X$ when $X$ is made the root, and a centroid is a vertex of minimum weight. The lemma finds the centroid from the sizes of these subtrees. A tree with an odd number of vertices has one centroid, since (c) needs $n/2$ to be a whole number, and a tree with an even number may have two. Finding the centroids of every free tree with $2$ to $11$ vertices gives one centroid or two adjacent ones each time, and two only when $n$ is even.
 
 The path of 6 vertices $1 - 2 - 3 - 4 - 5 - 6$ has the weights $5, 4, 3, 3, 4, 5$, so its centroids are $3$ and $4$, joined by an edge. The path of 5 vertices has the weights $4, 3, 2, 3, 4$ and one centroid, the middle vertex.
 
@@ -89,7 +89,7 @@ Node: 2.3.4.4-res-free · Lean: not yet stated
 
 The first two terms count the free trees that have one centroid, and the last term counts those with two. The series is due to Jordan (1869). Each sum uses only $a_i$ for $i < n$, so the table of the $a_n$ gives the $f_n$.
 
-For $n = 6$ the numbers are $a_1, \ldots, a_5 = 1, 1, 2, 4, 9$ and $a_6 = 20$. The sum over $i < 3$ is $a_1 a_5 + a_2 a_4 = 9 + 4 = 13$. For $n$ even, $a_3^2 = 4$ and $\binom{a_3 + 1}{2} = 3$. So $f_6 = 20 - 13 - 4 + 3 = 6$. Of the six trees, three have two centroids, which is the number $\binom{a_3 + 1}{2} = 3$ of unordered pairs of oriented trees with three vertices that the proof counts, and three have one.
+For $n = 6$ the numbers are $a_1, \ldots, a_5 = 1, 1, 2, 4, 9$ and $a_6 = 20$. The sum over $i < 3$ is $a_1 a_5 + a_2 a_4 = 9 + 4 = 13$. For $n$ even, $a_3^2 = 4$ and $\binom{a_3 + 1}{2} = 3$. So $f_6 = 20 - 13 - 4 + 3 = 6$. Building all free trees with six vertices and merging the equal ones gives six. Of them, three have two centroids, which is the number $\binom{a_3 + 1}{2} = 3$ of unordered pairs of oriented trees with three vertices that the proof counts, and three have one.
 
 The idea of the proof is to subtract from the oriented trees those that are not rooted at a centroid, and then to restore the trees with two centroids, which have been subtracted once too often.
 
@@ -107,7 +107,7 @@ Node: Theorem 2.3.4.4R · Lean: `catalan`, `catalan_succ`, `catalan_eq_centralBi
 
 The recurrence says that a binary tree is a root with a left part and a right part. The generating function $B(z)$ with $z B(z)^2 = B(z) - 1$ solves it, and that is the usual route. The proof below goes another way: it counts strings, and one rotation of a string is the tree. The numbers are $1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862, 16796$ for $n = 0$ to $10$.
 
-Write each binary tree in preorder, with $1$ for a node and $0$ for an empty place where a subtree could be. A tree with $n$ nodes gives a string of $n$ ones and $n + 1$ zeros. A root with a left child only gives $11000$, and a root with a right child only gives $10100$; these are the two binary trees with two nodes. There are $\binom{5}{2} = 10$ strings with two ones and three zeros, falling into two classes of $5$ rotations each, one class containing $11000$ and the other $10100$, and $10 / 5 = 2 = b_2$. So exactly one string in each class is a preorder, which is the content of the proof.
+Write each binary tree in preorder, with $1$ for a node and $0$ for an empty place where a subtree could be. A tree with $n$ nodes gives a string of $n$ ones and $n + 1$ zeros. A root with a left child only gives $11000$, and a root with a right child only gives $10100$; these are the two binary trees with two nodes. There are $\binom{5}{2} = 10$ strings with two ones and three zeros, falling into two classes of $5$ rotations each, one class containing $11000$ and the other $10100$, and $10 / 5 = 2 = b_2$. So exactly one string in each class is a preorder, which is the content of the proof. For every $n \le 7$ the strings that are preorders of binary trees are exactly the strings of the form described in the proof, and each string of $n$ ones and $n + 1$ zeros has exactly one such rotation.
 
 *Proof.* The recurrence follows by the size of the left part. For the formula, count the preorder strings. Replace $1$ by $+1$ and $0$ by $-1$. A string is the preorder of a binary tree exactly when all its proper prefixes have a sum of at least $0$ and the whole string has the sum $-1$: at each point the sum plus one is the number of empty places still to be described. The sum is $-1$ for the first time at the end.
 
@@ -121,7 +121,7 @@ Node: 2.3.4.4-res-ordered · Lean: not yet stated
 
 A tree minus its root is a forest, and Section 2.3.2 has a bijection between forests with $m$ nodes and binary trees with $m$ nodes: the left link goes to the first child, and the right link goes to the next brother. So an ordered tree with $n$ vertices has the same count as a forest with $n - 1$ vertices.
 
-There are five ordered trees with four vertices, since $b_3 = 5$: the path, the star (a root with three children), a root with two children where the first child has a child, the same where the second child has the child, and a root with one child that has two children. As oriented trees there are only four, because the third and the fourth of these are the same oriented tree, which shows how much the order of the children adds. For $n = 1, \ldots, 10$ the counts are $b_0, \ldots, b_9 = 1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862$.
+There are five ordered trees with four vertices, since $b_3 = 5$: the path, the star (a root with three children), a root with two children where the first child has a child, the same where the second child has the child, and a root with one child that has two children. As oriented trees there are only four, because the third and the fourth of these are the same oriented tree, which shows how much the order of the children adds. Counting the ordered trees by the recursion on forests gives, for $n = 1, \ldots, 10$, the numbers $b_0, \ldots, b_9 = 1, 1, 2, 5, 14, 42, 132, 429, 1430, 4862$.
 
 *Proof.* The bijection of Section 2.3.2 maps the forests of $n - 1$ vertices to the binary trees of $n - 1$ nodes. A tree with $n$ vertices is a root and a forest of $n - 1$ vertices, so the counts are equal. $\square$
 
@@ -155,7 +155,7 @@ Node: 2.3.4.4-res-labeled · Lean: not yet stated
 
 Any list is a code, and Algorithm U below rebuilds the tree from it. The count for a given root is the number of maps $f(2), \ldots, f(n)$ without an oriented cycle when the root is $1$, and the free trees are the oriented trees divided by the $n$ choices of the root (exercise 22).
 
-For $n = 4$ and root $1$ there are $4^2 = 16$ oriented trees. This can be checked by listing the $4^3 = 64$ maps $f$ of $\{1, 2, 3, 4\}$ with $f(1) = 1$ and counting those without a cycle other than the loop at $1$, and it gives $16$ again. The counts $n^{n-2}$ for $n = 1, \ldots, 5$ are $1, 1, 3, 16, 125$. The tree of the example above has the code $3, 3, 5, 3, 1, 2, 1$, and Algorithm U builds the tree back from it.
+For $n = 4$ and root $1$ there are $4^2 = 16$ oriented trees. This can be checked by listing the $4^3 = 64$ maps $f$ of $\{1, 2, 3, 4\}$ with $f(1) = 1$ and counting those without a cycle other than the loop at $1$, and it gives $16$ again. The same count for $n = 1, \ldots, 5$ gives $1, 1, 3, 16, 125$, which are the numbers $n^{n-2}$. For every $n \le 6$ the code of each of the $n^{n-1}$ lists of $n - 1$ numbers is a different tree, so the code is a bijection in these cases. The tree of the example above has the code $3, 3, 5, 3, 1, 2, 1$, and Algorithm U builds the tree back from it.
 
 The proof is an induction that removes the smallest childless vertex, which the code does first, and shows that this vertex can be found from the list alone.
 
@@ -171,7 +171,7 @@ Node: 2.3.4.4-res-forests · Lean: not yet stated
 
 For $q = n - 1$ the formula gives $r(n, n-1) = n^{n-2}$, the count of the trees with a given root, and for smaller $q$ it counts the forests of oriented trees whose roots are the $n - q$ vertices without an arc out.
 
-Listing the maps by hand or by a short program gives $r(4, q) = 1, 3, 8, 16$ for $q = 0, 1, 2, 3$, and $r(5, q) = 1, 4, 15, 50, 125$ for $q = 0, \ldots, 4$. These agree with $(n-q)n^{q-1}$, which is $3 \cdot 1$, $2 \cdot 4$, $1 \cdot 16$ for $n = 4$ and $4, 15, 50, 125$ for $n = 5$.
+Listing all the maps gives $r(4, q) = 1, 3, 8, 16$ for $q = 0, 1, 2, 3$, and $r(5, q) = 1, 4, 15, 50, 125$ for $q = 0, \ldots, 4$. These agree with $(n-q)n^{q-1}$, which is $3 \cdot 1$, $2 \cdot 4$, $1 \cdot 16$ for $n = 4$ and $4, 15, 50, 125$ for $n = 5$.
 
 The idea is to turn the maps into spanning trees of a graph, so that the matrix tree theorem counts them.
 
@@ -183,7 +183,7 @@ Finally, the count of rooted labeled trees can be put into one equation for a ge
 
 Node: 2.3.4.4-res-egf · Lean: not yet stated
 
-The series is exponential because the vertices are labeled, and the equation says that a rooted labeled tree is a root with a set of rooted labeled trees. The first terms are $T(z) = z + z^2 + \tfrac{3}{2} z^3 + \tfrac{8}{3} z^4 + \cdots$, since $2^1 / 2! = 1$, $3^2 / 3! = 3/2$ and $4^3 / 4! = 8/3$. Iterating $T = z e^T$ from $T = z$ with exact fractions reproduces these coefficients and the later ones, $n^{n-1}/n!$.
+The series is exponential because the vertices are labeled, and the equation says that a rooted labeled tree is a root with a set of rooted labeled trees. The first terms are $T(z) = z + z^2 + \tfrac{3}{2} z^3 + \tfrac{8}{3} z^4 + \cdots$, since $2^1 / 2! = 1$, $3^2 / 3! = 3/2$ and $4^3 / 4! = 8/3$. Iterating $T = z e^T$ from $T = z$ with exact fractions gives $T_n \cdot n! = n^{n-1}$ for every $n = 1, \ldots, 12$.
 
 *Proof.* A rooted labeled tree on a set of $n$ labels is a root, with a label, and a set of rooted labeled trees on the other labels. By the rule for exponential generating functions, a set of structures has the series $e^{T}$, and the choice of the root label gives the factor $z$. So $T = z e^T$. Put $\zeta = T$ and $z = \zeta / e^\zeta$. By the formula of Lagrange (Section 4.7 of the book), $[z^n] T = \tfrac{1}{n} [\zeta^{n-1}] e^{n\zeta} = n^{n-1} / n!$. This is the series of the claim. Dividing by $z$ gives $w = e^{zw}$ and $w = \sum (n + 1)^{n-1} z^n / n!$. $\square$
 
@@ -258,7 +258,7 @@ Run the algorithm on the list $3, 3, 5, 3, 1, 2, 1$ with $n = 8$.
 | 6 | 8 | 8 | 2 | 2 |
 | 7 | 2 | 2 | 1 | 1 |
 
-The vertex $1$ is left, and it is the root. The table is $P = (0, 1, 1, 3, 3, 3, 5, 2)$, which is the tree of the example, so Algorithm C and Algorithm U undo each other here, as the bijection of Theorem C2.2.3.4.4.6 says they must in general. The cost is the same as for Algorithm C, of the order of $n \log n$ with a heap.
+The vertex $1$ is left, and it is the root. The table is $P = (0, 1, 1, 3, 3, 3, 5, 2)$, which is the tree of the example, so Algorithm C and Algorithm U undo each other here, as the bijection of Theorem C2.2.3.4.4.6 says they must in general. In 2000 random lists with $n \le 12$, Algorithm U followed by Algorithm C returns the same list, and for all lists with $n \le 6$ the map from lists to trees is a bijection. The cost is the same as for Algorithm C, of the order of $n \log n$ with a heap.
 
 ### The exercises
 

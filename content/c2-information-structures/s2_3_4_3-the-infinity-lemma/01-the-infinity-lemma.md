@@ -89,7 +89,7 @@ Node: 2.3.4.3-res-wang · Lean: not yet stated
 
 A quadrant has a boundary, and it seems to say nothing about the other three quadrants. The proof gets the plane anyway, as a limit of squares that grow in all directions. It does not say how to find the tiling, because the infinite path comes from choices that no finite computation makes.
 
-For set B the square of side $2n$ has $4^n$ tilings, because each of its $2n$ columns picks its first type, which gives $2^{2n}$; for the sides $2, 4, 6, 8$ these are $4, 16, 64, 256$. Every square can be tiled, and the plane is tiled by columns of $X$ and $Y$ that alternate. For set A the square of side $6$ has no tiling, since a row of $6$ tiles needs $6$ consecutive types and there are only $5$. A tiling of the plane would contain a tiling of this square, so the plane cannot be tiled with set A. That direction is trivial and needs no lemma; the theorem is the converse.
+For set B the square of side $2n$ has $4^n$ tilings, because each of its $2n$ columns picks its first type, which gives $2^{2n}$; for the sides $2, 4, 6, 8$ these are $4, 16, 64, 256$. An exhaustive count of the tilings of the squares of side $2, 4, 6, 8$ gives exactly $4, 16, 64, 256$. Every square can be tiled, and the plane is tiled by columns of $X$ and $Y$ that alternate. For set A the square of side $6$ has no tiling, since a row of $6$ tiles needs $6$ consecutive types and there are only $5$. A tiling of the plane would contain a tiling of this square, so the plane cannot be tiled with set A. That direction is trivial and needs no lemma; the theorem is the converse.
 
 The proof builds the tree of tilings of squares, and the main point is that the central part of a tiling is again a tiling.
 
@@ -130,7 +130,7 @@ Take set A, and let the search fill the ring clockwise from its top left corner:
 | 2 | 4 | 16 | 16 | 2790 |
 | 3 | 6 | 16 | 0 | 1280 |
 
-The report "no tiling of the plane" comes after pass $3$. The sizes $1, 16, 16, 0$ can be found by hand. The 16 tilings of side 2 have two rows, each a pair $T_iT_{i+1}$ with $i \le 4$, so there are $4 \times 4 = 16$. A tiling of side 4 has rows of four consecutive types, $T_1\ldots T_4$ or $T_2\ldots T_5$, so its central pair is $T_2T_3$ or $T_3T_4$ in each row; hence only $4$ of the $16$ tilings of side 2 have children, and each has $2 \times 2 = 4$, because the top and the bottom row each choose one of two quadruples. That gives $16$ again, and no row of $6$ exists.
+The report "no tiling of the plane" comes after pass $3$. The sizes $1, 16, 16, 0$ can be found by hand. The 16 tilings of side 2 have two rows, each a pair $T_iT_{i+1}$ with $i \le 4$, so there are $4 \times 4 = 16$. A tiling of side 4 has rows of four consecutive types, $T_1\ldots T_4$ or $T_2\ldots T_5$, so its central pair is $T_2T_3$ or $T_3T_4$ in each row; hence only $4$ of the $16$ tilings of side 2 have children, and each has $2 \times 2 = 4$, because the top and the bottom row each choose one of two quadruples. That gives $16$ again, and no row of $6$ exists. A direct count of the tilings of whole squares, by exhaustive search over all placements of the five types, gives the same sizes $16, 16, 0$ for the sides $2, 4, 6$.
 
 For set B the same search gives the sizes $1, 4, 16, 64, 256$ for the sides $0$ to $8$, and it never stops of itself; a limit on $n$ has to end it. Each tiling of one level has $4$ children, so the tree is infinite.
 

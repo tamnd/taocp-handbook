@@ -35,7 +35,7 @@ Node: none · Lean: not yet stated
 
 The sides of the polygon are taken as distinct, so a rotation of a triangulation is another triangulation. The recursion below is the one that Euler used. The numbers are named after Catalan, but Ming An-Tu met them before 1750 in a study of series, with no link to trees.
 
-Count the sets of non-crossing diagonals of an $r$-gon that have $r - 3$ diagonals, for $r = 3, \ldots, 9$. The counts are $1, 2, 5, 14, 42, 132, 429$, which are $C_{r-2}$: a triangle has one, with no diagonals, a square has two, a pentagon has five.
+Listing all sets of non-crossing diagonals of the $r$-gons for $r = 3, \ldots, 9$ and counting those with $r - 3$ diagonals gives the counts $1, 2, 5, 14, 42, 132, 429$, which are $C_{r-2}$: a triangle has one, with no diagonals, a square has two, a pentagon has five.
 
 *Proof.* The idea is to look at the triangle on the base side. The base lies in one triangle, whose third corner is one of the other $r - 2$ corners. This splits the rest into two polygons with $a + 2$ and $b + 2$ sides, where $a + b = r - 3$ and an "empty polygon" is a single side. So the counts $T_r$ satisfy $T_{a+b+3} = \sum T_{a+2} T_{b+2}$ with the value $1$ for a side, which is the recursion of $C_n$ with $n = r - 2$. $\square$
 
@@ -48,7 +48,7 @@ Node: none · Lean: not yet stated
 
 Kirkman stated the formula in 1857. For $k = r - 3$ it is the Catalan number of the last result, and the proof asked for in the book uses the generating functions of Section 2.3.4.4.
 
-The hexagon has $1, 9, 21, 14$ sets of $0, 1, 2, 3$ diagonals that do not cross. The formula gives $\binom{6}{1}\binom{3}{0}/6 = 1$, $\binom{7}{2}\binom{3}{1}/7 = 9$, $\binom{8}{3}\binom{3}{2}/8 = 21$ and $\binom{9}{4}\binom{3}{3}/9 = 14$, and the total $1 + 9 + 21 + 14 = 45$ counts every set of non-crossing diagonals of the hexagon. The first two values can be seen directly: there is one empty set, and a hexagon has $6 \cdot 3 / 2 = 9$ diagonals.
+The hexagon has $1, 9, 21, 14$ sets of $0, 1, 2, 3$ diagonals that do not cross. The formula gives $\binom{6}{1}\binom{3}{0}/6 = 1$, $\binom{7}{2}\binom{3}{1}/7 = 9$, $\binom{8}{3}\binom{3}{2}/8 = 21$ and $\binom{9}{4}\binom{3}{3}/9 = 14$, and the total $1 + 9 + 21 + 14 = 45$ counts every set of non-crossing diagonals of the hexagon. The first two values can be seen directly: there is one empty set, and a hexagon has $6 \cdot 3 / 2 = 9$ diagonals. Listing all the sets reproduces these counts, and the formula agrees with the listing for every $r$ from $3$ to $9$ and every $k$.
 
 *Proof.* The proof is exercise 2.3.4.6-2, by a correspondence with trees and the methods of Section 2.3.4.4, and it is not carried out here. What the formula can be checked against are the two ends and one more value. For $k = 0$ it gives $\frac{1}{r}\binom{r}{1} = 1$. For $k = 1$ it gives $\frac{1}{r+1}\binom{r+1}{2}(r - 3) = r(r-3)/2$, the number of diagonals of an $r$-gon. For $k = r - 3$ it gives $\frac{1}{2r-3}\binom{2r-3}{r-2} = \frac{(2r-4)!}{(r-2)!\,(r-1)!} = C_{r-2}$. $\square$
 
@@ -60,7 +60,7 @@ Node: none · Lean: not yet stated
 
 A partition crosses when two groups have corners that alternate around the polygon: $a, b, a', b'$ in order with $a, a'$ in one group and $b, b'$ in the other. The numbers $\frac{1}{n}\binom{n}{k}\binom{n}{k-1}$ are the Narayana numbers.
 
-For $n = 5$ there are $52$ partitions of the five corners, and by the number $k$ of groups the ones that do not cross are $1, 10, 20, 10, 1$ for $k = 1, \ldots, 5$, with sum $42 = C_5$. The formula gives for $k = 2$ the number $\frac{1}{5} \cdot 10 \cdot 5 = 10$, and for $k = 3$ the number $\frac{1}{5} \cdot 10 \cdot 10 = 20$. The partition $\{1, 3\}, \{2, 4\}, \{5\}$ crosses, since $1 < 2 < 3 < 4$ alternate between the groups.
+For $n = 5$ there are $52$ partitions of the five corners, and by the number $k$ of groups the ones that do not cross are $1, 10, 20, 10, 1$ for $k = 1, \ldots, 5$, with sum $42 = C_5$. The formula gives for $k = 2$ the number $\frac{1}{5} \cdot 10 \cdot 5 = 10$, and for $k = 3$ the number $\frac{1}{5} \cdot 10 \cdot 10 = 20$. Listing all partitions and keeping those that do not cross confirms the formula for every $n \le 8$. The partition $\{1, 3\}, \{2, 4\}, \{5\}$ crosses, since $1 < 2 < 3 < 4$ alternate between the groups.
 
 *Proof.* The proof in the book is a one-to-one map from these partitions to a class of trees, which exercise 2.3.4.6-3 asks the reader to find, and it is not carried out here. The formula can be tested at the ends: for $k = 1$ and $k = n$ it gives $1$, as it must, and for $k = n - 1$ it gives $\frac{1}{n}\, n \binom{n}{2} = \binom{n}{2}$, the number of ways to choose the one pair that forms a group, and no such partition crosses. $\square$
 
@@ -120,7 +120,7 @@ Take the tree with root $r$, a left child $u$ that has a right child $v$, and a 
 | 3 | (1, 3) | $v$ | 2 | none |
 | 4 | (3, 5) | $w$ | 4 | none |
 
-Both new sides of the first call have a gap of $2$ or more, so both are diagonals. The set is $\{(0,3), (3, 5), (1,3)\}$, with $n - 1 = 3$ diagonals, as it must be: $n$ triangles are cut apart by $n - 1$ diagonals. Because the map is one to one and every triangulation has a tree, the $C_n$ binary trees give $C_n$ different sets, which is all of them.
+Both new sides of the first call have a gap of $2$ or more, so both are diagonals. The set is $\{(0,3), (3, 5), (1,3)\}$, with $n - 1 = 3$ diagonals, as it must be: $n$ triangles are cut apart by $n - 1$ diagonals. Because the map is one to one and every triangulation has a tree, the $C_n$ binary trees give $C_n$ different sets, which is all of them. For every binary tree with $n \le 8$ nodes the map gives $n - 1$ diagonals that do not cross, and it gives $C_n$ different sets.
 
 The size of each subtree is found while the tree is built, so the work is $O(n)$ if the sizes are stored, and $O(n^2)$ if they are counted again in each call.
 

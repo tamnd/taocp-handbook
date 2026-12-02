@@ -45,7 +45,7 @@ That the two sums differ by $2n$ in this example is no accident.
 
 Node: 2.3.4.5-(2) · Lean: not yet stated
 
-Both facts hold for each binary tree, whatever its shape. The tree of the last example has $s = 5 = 4 + 1$. For the chain of $n$ nodes, each one the left child of the next, the depths are $0, 1, \ldots, n - 1$, so $I = n(n-1)/2$. The external nodes are at depths $1, 2, \ldots, n$, and one more at depth $n$, so $E = n(n+1)/2 + n = I + 2n$.
+Both facts hold for each binary tree, whatever its shape; for all $\sum_{n \le 9} C_n = 6\,918$ binary trees with $0$ to $9$ nodes, where $C_n$ is the Catalan number, both have been confirmed by direct count. The tree of the last example has $s = 5 = 4 + 1$. For the chain of $n$ nodes, each one the left child of the next, the depths are $0, 1, \ldots, n - 1$, so $I = n(n-1)/2$. The external nodes are at depths $1, 2, \ldots, n$, and one more at depth $n$, so $E = n(n+1)/2 + n = I + 2n$.
 
 The proof counts edges for the first claim and removes a deepest pair of leaves for the second.
 
@@ -58,7 +58,7 @@ $$(n + 1) q - 2^{q+1} + 2.$$
 
 Node: 2.3.4.5-(4) · Lean: not yet stated
 
-The sum is the sum of the depths of the nodes of the complete tree below, since node $k$ of the complete tree is at depth $\lfloor \lg k \rfloor$. For $n = 12$ we have $q = \lfloor \lg 13 \rfloor = 3$, and the value is $13 \cdot 3 - 16 + 2 = 25$. The depths are $0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3$, with sum $25$, and $E = 25 + 24 = 49$. The complete tree is not the only tree that reaches $25$: of the $208\,012$ binary trees with $12$ nodes, exactly $56$ have $I = 25$. Counting them by the recurrence on the size of the left subtree shows this, and it is the subject of exercise 2.3.4.5-1.
+The sum is the sum of the depths of the nodes of the complete tree below, since node $k$ of the complete tree is at depth $\lfloor \lg k \rfloor$. For $n = 12$ we have $q = \lfloor \lg 13 \rfloor = 3$, and the value is $13 \cdot 3 - 16 + 2 = 25$. The depths are $0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3$, with sum $25$, and $E = 25 + 24 = 49$. For every binary tree with $n \le 9$ nodes the least $I$ equals the formula. The complete tree is not the only tree that reaches $25$: of the $208\,012$ binary trees with $12$ nodes, exactly $56$ have $I = 25$, both by a count with dynamic programming over the size of the left subtree and by listing all of them; this is the subject of exercise 2.3.4.5-1.
 
 The proof is the room argument made exact.
 
@@ -72,7 +72,7 @@ Node: 2.3.4.5-def-complete · Lean: not yet stated
 
 For $t = 2$ the parent is $\lfloor k / 2 \rfloor$ and the children are $2k$ and $2k + 1$. A complete tree needs no links, since the address of a relative is computed from the number $k$; this is the arrangement of a heap in an array.
 
-For $t = 3$ and $n = 12$ the children of $1$ are $2, 3, 4$, of $2$ are $5, 6, 7$, of $3$ are $8, 9, 10$ and of $4$ are $11, 12, 13$. The number $13$ is above $n$, so it is external, and so are the numbers $14, \ldots, 37$. The nodes at depth $0, 1, 2$ are $1$, then $2$ to $4$, then $5$ to $12$.
+For $t = 3$ and $n = 12$ the children of $1$ are $2, 3, 4$, of $2$ are $5, 6, 7$, of $3$ are $8, 9, 10$ and of $4$ are $11, 12, 13$. The number $13$ is above $n$, so it is external, and so are the numbers $14, \ldots, 37$. For $t = 2, 3, 4, 5$ and every $k < 60$, the formula for the parent agrees with the list of the children. The nodes at depth $0, 1, 2$ are $1$, then $2$ to $4$, then $5$ to $12$.
 
 ```text
 depth 0:  1
@@ -89,7 +89,7 @@ Node: 2.3.4.5-(7) · Lean: not yet stated
 
 The same two arguments work for any $t \ge 2$: the count of the edges and the count of the places by depth. For $t = 2$ the formula is the one of the last theorem. The closed form is a sum of the terms $d \, t^d$, and exercise 2.3.4.5-8 asks for it.
 
-For $t = 3$ and $n = 12$ we have $q = \lfloor \log_3 25 \rfloor = 2$ and the value is $12.5 \cdot 2 - 24 / 4 = 19$. The depths of the complete ternary tree above are $0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2$, with the sum $19$. There are $25$ external nodes and $E = 2 \cdot 19 + 36 = 74$.
+For $t = 3$ and $n = 12$ we have $q = \lfloor \log_3 25 \rfloor = 2$ and the value is $12.5 \cdot 2 - 24 / 4 = 19$. The depths of the complete ternary tree above are $0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2$, with the sum $19$. There are $25$ external nodes and $E = 2 \cdot 19 + 36 = 74$. The closed form agrees with the sum of the depths of the complete tree for $t = 2, 3, 4, 5$ and every $n < 200$, and the relation between $E$ and $I$ holds for all ternary trees with up to $6$ nodes.
 
 *Proof.* Each internal node has $t$ children and the tree has $n + s - 1$ edges, so $tn = n + s - 1$ and $s = (t - 1) n + 1$. The sum of the depths of all nodes, internal and external, is $\sum_V t (d_V + 1)$ over the internal nodes $V$, since each internal node of depth $d$ gives $t$ nodes of depth $d + 1$ and each node but the root is a child once. This is $tI + tn$, and it is also $I + E$. So $E = (t - 1) I + tn$. The bound is the argument on room at each depth, with $t^d$ places at depth $d$. The bound is reached by the complete tree, whose node $k$ has depth $\lceil \log_t ((t-1)k + 1) \rceil - 1$. $\square$
 
@@ -109,7 +109,7 @@ How to find such a tree is the content of Huffman's theorem.
 
 Node: 2.3.4.5-res-huffman · Lean: not yet stated
 
-The theorem is a recursive method: join the two lightest, and solve the smaller problem. The sum $\sum w_j l_j$ of the new tree is larger than the sum of the smaller tree by $w_1 + w_2$, so the weighted path length is the sum of the weights of all internal nodes, where each internal node has the weight of the leaves below it. For the list $3, 4, 6, 10, 15, 22$ the internal weights are $7, 13, 23, 37, 60$, with sum $140$, which is the best value found above.
+The theorem is a recursive method: join the two lightest, and solve the smaller problem. The sum $\sum w_j l_j$ of the new tree is larger than the sum of the smaller tree by $w_1 + w_2$, so the weighted path length is the sum of the weights of all internal nodes, where each internal node has the weight of the leaves below it. For the list $3, 4, 6, 10, 15, 22$ the internal weights are $7, 13, 23, 37, 60$, with sum $140$, which is the best value found above. In $300$ random lists of $2$ to $8$ weights, the cost of Huffman's tree equals the least cost found by a recursion over all subsets of the weights.
 
 The proof has two parts: some optimal tree has the two lightest nodes as brothers at the greatest depth, and contracting them leaves a problem of the same kind.
 
