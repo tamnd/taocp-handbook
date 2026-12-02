@@ -4,6 +4,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Added
+- P4 Chapter 5, The uniform permutation and its statistics, is drafted.
+
 ### Changed
 - The solutions of Part P2, Chapters 9 to 12, are rewritten in the voice of a mathematics text.
 - The solutions of Part P2, Chapters 5 to 8, are rewritten in the voice of a mathematics text.
