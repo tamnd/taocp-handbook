@@ -22,7 +22,7 @@ reviewed_by: []
 
 **Exercise 7.1-6.** The choice of $j$ as the first repeat makes the earlier pointers distinct. If two of $p_0, \dots, p_{j-1}$ were equal, the later of the two would be a repeat at an index below $j$. So $p_0, \dots, p_{j-1}$ are distinct, and $i$ is unique. The tail is $p_0, \dots, p_{i-1}$, of length $i$, and the cycle is $p_i, \dots, p_{j-1}$, of length $j - i$.
 
-**Exercise 7.1-7.** Each pass costs $5u$ and the rest $6u$, so the time is $5n + 6$, which is $6u, 11u, 56u, 506u$.
+**Exercise 7.1-7.** Each pass costs $5u$ and the rest $6u$, so the time is $5n + 6$, which is $6u, 11u, 56u, 506u$ for $n = 0, 1, 10, 100$.
 
 **Exercise 7.1-8.** Put `ENT2 0` before the loop and `INC2 1` after the `ADD`. Each is $1u$. The time is $5n + 6 + 1 + n = 6n + 7$. For $n = 0$ the program runs `ENT2 0` and stops at `J1Z`, so the time is $6 + 1 = 7 = 6 \cdot 0 + 7$.
 
@@ -53,7 +53,9 @@ The invariant at LOOP is that $\text{rI1} = a_k$ for some $k \le n$. Each pass b
 
 **Exercise 7.2-3.** The algorithm writes only $\text{LINK}(p)$. With $p = a_i$ and $r = a_{i+1}$, $\text{LINK}(r)$ keeps the value $a_{i+2}$, and a program that holds $r$ may read it. The chain from $\text{head}$ is now $a_1, \dots, a_i, a_{i+2}, \dots, a_n$, and since the $a_k$ were distinct it does not contain $r$.
 
-**Exercise 7.2-4.** | pass $k$ | $p$ | $r$ | $q$ | action of the pass |
+**Exercise 7.2-4.**
+
+| pass $k$ | $p$ | $r$ | $q$ | action of the pass |
 |---|---|---|---|---|
 | 0 | 60 | $\Lambda$ | | start |
 | 1 | 62 | 60 | 62 | $\text{LINK}(60) \leftarrow 0$ |
@@ -96,7 +98,7 @@ The new head is $64$ and the chain is $64, 62, 60$ with the items $3, 2, 1$. The
 
 **Exercise 7.3-2.** The first allocation returns $2$ and the list is $4, 6, 8, 10, 12$. The second returns $4$ and the list is $6, 8, 10, 12$. Free($2$) sets $\text{LINK}(2) = 6$ and $\text{AVAIL} = 2$, with the list $2, 6, 8, 10, 12$. The last allocation returns $2$ and the list is $6, 8, 10, 12$. The three results are $2, 4, 2$.
 
-**Exercise 7.3-3.** The list starts as $s, s+2, \dots$. If after $a$ allocations it is $s + 2a, s + 2a + 2, \dots$, the next allocation returns $s + 2a$ and leaves the list from $s + 2a + 2$. So the $k$-th allocation returns $s + 2(k - 1)$.
+**Exercise 7.3-3.** Induction on $a$. The list starts as $s, s+2, \dots$. If after $a$ allocations it is $s + 2a, s + 2a + 2, \dots$, the next allocation returns $s + 2a$ and leaves the list from $s + 2a + 2$. So the $k$-th allocation returns $s + 2(k - 1)$.
 
 **Exercise 7.3-4.** ALLOC takes $7u$ and FREE takes $6u$, so the two take $13u$.
 
@@ -108,7 +110,7 @@ The new head is $64$ and the chain is $64, 62, 60$ with the items $3, 2, 1$. The
 
 **Exercise 7.3-8.** Three allocations on the new pool return $2, 4, 6$. After them all three are in use, and free($4$), free($2$), free($6$) in this order give the list $6, 2, 4, 8, 10, 12$, so three allocations return $6, 2, 4$.
 
-**Exercise 7.3-9.** Let $\pi_1, \dots, \pi_k$ be any nodes in any order. Allocate all $N$ nodes, so that the list is empty, and free $\pi_k, \pi_{k-1}, \dots, \pi_1$ in this order. The available list is $\pi_1, \dots, \pi_k$, so every order of every set of free nodes can occur. A program that depends on a particular order depends on the history of all frees.
+**Exercise 7.3-9.** Let $\pi_1, \dots, \pi_k$ be any distinct nodes of the pool, in any order. Allocate until the available list is empty and free $\pi_k, \pi_{k-1}, \dots, \pi_1$ in this order. The available list is $\pi_1, \dots, \pi_k$, so every order of every set of free nodes can occur. A program that depends on a particular order depends on the history of all frees.
 
 **Exercise 7.3-10.** All three nodes are lost. They are not on the available list, and the only pointer that reached the first node is gone, so no chain from a pointer of the program reaches any of the three.
 
@@ -152,7 +154,7 @@ The time is $2 + 1 + 2 + 2 + 1 + 1 + 2 = 11u$, and the node is in $\text{rI1}$.
 
 **Exercise 7.4-7.** Separated means $F \cap G = \emptyset$, and the footprint is the set of the nodes of the chain, so there is no common node. A list is separated from itself if $F \cap F = F = \emptyset$. By Exercise 7.4-4, $|xs| = 0$.
 
-**Exercise 7.4-8.** If both lists are empty, $p = r = \Lambda$ and $xs = ys = [\,]$. Otherwise let the common footprint $F$ have $|F| = n \ge 1$ elements and let $r = a_k \in F$. The chain from $r$ is $a_k, \dots, a_n$ by the theorem on shared nodes, so the footprint of the second list has $n - k + 1$ elements. This equals $|F| = n$ only if $k = 1$. So $r = a_1 = p$, and the theorem on determinism gives $xs = ys$.
+**Exercise 7.4-8.** If both lists are empty, $p = r = \Lambda$ and $xs = ys = [\,]$. Otherwise the common footprint $F$ has $n \ge 1$ elements, and $r$, the first node of the second list, lies in $G = F$, say $r = a_k$. The chain from $r$ is $a_k, \dots, a_n$ by the theorem on shared nodes, so the footprint of the second list has $n - k + 1$ elements. This equals $|F| = n$ only if $k = 1$. So $r = a_1 = p$, and the theorem on determinism gives $xs = ys$.
 
 **Exercise 7.4-9.** Here $a_1 = 20$ and $l = \text{LINK}_h(20) = 12$. So $h'(24) = (5, 12)$ and $h'(20) = (7, 24)$, and $h'$ is equal to $h$ elsewhere. The list at $20$ is $20, 24, 12, 16$ with the items $[7, 5, 3, 9]$.
 
@@ -162,9 +164,9 @@ The time is $2 + 1 + 2 + 2 + 1 + 1 + 2 = 11u$, and the node is in $\text{rI1}$.
 
 **Exercise 7.4-12.** Let $h''$ be $h$ with the address $p = a_1$ removed from the domain. Claim: $\text{list}(\text{LINK}_h(p), \text{tl}(xs), h'')$ holds with the footprint $F \setminus \{p\}$, and a list of $h$ with a footprint that does not contain $p$ is a list of $h''$ with the same items. Proof: the sequence $a_2, \dots, a_n$ has its addresses in $\text{dom}(h'')$, since only $a_1$ was removed and the $a_j$ are distinct. The items and links of these nodes are the same in $h''$ as in $h$. The head is $\text{LINK}_h(a_1) = a_2$ (or $\Lambda$ if $n = 1$). The second claim is the frame property, as $h''$ agrees with $h$ outside $\{p\}$. A list whose footprint contains $p$, such as the list at $p$ itself, may become undefined.
 
-**Exercise 7.4-13.** The invariant keeps two separated lists, the part reversed and the part to do. Let $h_k$ be the heap after $k$ passes, so $h_0 = h$ and $h_{k+1} = h_k[a_{k+1}.\text{link} := r_k]$. Then $h_k = h[a_1.\text{link} := \Lambda][a_2.\text{link} := a_1] \cdots [a_k.\text{link} := a_{k-1}]$ for $k \ge 1$. With $r_k = a_k$ ($r_0 = \Lambda$) and $p_k = a_{k+1}$ ($p_n = \Lambda$), the invariant is that $\text{list}(r_k, [x_k, \dots, x_1], h_k)$ and $\text{list}(p_k, [x_{k+1}, \dots, x_n], h_k)$ hold and are separated, with the footprints $\{a_1, \dots, a_k\}$ and $\{a_{k+1}, \dots, a_n\}$. For $k = 0$ this is the hypothesis. Pass $k + 1$ updates the link of $a_{k+1}$ to $r_k$. This address is outside the footprint of the first list, so by the frame property that list survives, and $a_{k+1}$ with the link $a_k$ heads $[x_{k+1}, x_k, \dots, x_1]$ on $\{a_1, \dots, a_{k+1}\}$. It is also outside $\{a_{k+2}, \dots, a_n\}$, so the list $[x_{k+2}, \dots, x_n]$ at $a_{k+2}$ is unchanged, and the footprints are still disjoint. For $k = n$ the result is $\text{list}(a_n, [x_n, \dots, x_1], h_n)$ on the same footprint $F$. The heap $h_n$ differs from $h$ only at addresses of $F$, so it agrees with $h$ outside $F$.
+**Exercise 7.4-13.** The invariant keeps two separated lists, the part reversed and the part to do. Let $h_k$ be the heap after $k$ passes, so $h_0 = h$ and $h_{k+1} = h_k[a_{k+1}.\text{link} := r_k]$. Then $h_k = h[a_1.\text{link} := \Lambda][a_2.\text{link} := a_1] \cdots [a_k.\text{link} := a_{k-1}]$ for $k \ge 1$. With $r_k = a_k$ ($r_0 = \Lambda$) and $p_k = a_{k+1}$ ($p_n = \Lambda$), the invariant is that $\text{list}(r_k, [x_k, \dots, x_1], h_k)$ and $\text{list}(p_k, [x_{k+1}, \dots, x_n], h_k)$ hold and are separated, with the footprints $\{a_1, \dots, a_k\}$ and $\{a_{k+1}, \dots, a_n\}$. For $k = 0$ this is the hypothesis. Pass $k + 1$ updates the link of $a_{k+1}$ to $r_k$. This address is outside the footprint of the first list, so by the frame property that list survives, and $a_{k+1}$ with the link $r_k$ heads $[x_{k+1}, x_k, \dots, x_1]$ on $\{a_1, \dots, a_{k+1}\}$. It is also outside $\{a_{k+2}, \dots, a_n\}$, so the tail $[x_{k+2}, \dots, x_n]$ at $a_{k+2}$ (Exercise 7.4-5) is unchanged, and the footprints are still disjoint. For $k = n$ the result is $\text{list}(a_n, [x_n, \dots, x_1], h_n)$ on the same footprint $F$. The heap $h_n$ differs from $h$ only at addresses of $F$, so it agrees with $h$ outside $F$.
 
-**Exercise 7.4-14.** Let $A$ be the footprint of the available list and $U = P \setminus A$ the set in use. By Exercise 7.4-5, after an allocation that returns $a_1$, the available list is the list at $\text{LINK}(a_1)$ with the footprint $A \setminus \{a_1\}$, and $U$ becomes $U \cup \{a_1\}$, so one address moves from $A$ to $U$. For free($x$) with $x \in U$, the update $h[x.\text{link} := \text{AVAIL}]$ leaves the available list as it was, since $x \notin A$, and $x$ now heads a list with the footprint $A \cup \{x\}$, so $U$ loses $x$. In both cases $A$ is the footprint of the new available list and $U = P \setminus A$, so $A \cap U = \emptyset$ after each operation.
+**Exercise 7.4-14.** Let $A$ be the footprint of the available list and $U = P \setminus A$ the set in use. By Exercise 7.4-5, after an allocation that returns $a_1$, the available list is the list at $\text{LINK}(a_1)$ with the footprint $A \setminus \{a_1\}$, and $U$ becomes $U \cup \{a_1\}$, so one address moves from $A$ to $U$. For free($x$) with $x \in U$, the update $h[x.\text{link} := \text{AVAIL}]$ leaves the available list as it was, by the frame property, since $x \notin A$, and $x$ now heads a list with the footprint $A \cup \{x\}$, so $U$ loses $x$. In both cases $A$ is the footprint of the new available list and $U = P \setminus A$, so $A \cap U = \emptyset$ after each operation.
 
 **Exercise 7.4-15.** The condition $G \ne F$ allows overlap. Take the list at $20$ ($F = \{20, 12, 16\}$) and the list at $12$ ($G = \{12, 16\}$), so $G \ne F$. The insertion after $a_2 = 12$ in the first list, with $q = 24$ and $x = 5$, writes $\text{LINK}(12) \leftarrow 24$. In $h'$ the chain from $12$ is $12, 24, 16$, with the items $[3, 5, 9]$. So $\text{list}(12, [3, 9], h')$ fails, and the second list is changed by the insertion.
 
