@@ -43,7 +43,7 @@ Repeating one experiment $n$ times is the case in which all the factors are equa
 
 **Example P4.1.45.** For $n = 3$ trials of a fair coin the eight sequences have the weight $\frac18$ each. The event "$H$ at the first trial and $T$ at the last" has two sequences, $HHT$ and $HTT$, so its probability is $\frac14$. This equals $\frac12 \cdot \frac12$, the probability of the first trial times the probability of the last, since the middle trial is free.
 
-The most important question about independent trials with two outcomes is how many successes occur.
+The first question to ask about independent trials with two outcomes is how many successes occur.
 
 **Theorem P4.1.46 (the binomial law).** In the space of $n$ trials with success probability $p$ and $q = 1 - p$, the probability of exactly $k$ successes is
 $$b(n, k; p) = \binom nk p^k q^{n-k}, \qquad 0 \le k \le n.$$
@@ -89,7 +89,7 @@ In particular, if $n(n-1) \ge 2m \ln 2$, then the probability of a repeat is at 
 
 Lean: not yet stated in the project. Mathlib has `Real.add_one_le_exp`, which is the inequality $1 + x \le e^x$ of the proof.
 
-The left bound is the union bound of Section 1.2 applied to the events "two given samples agree". The right bound replaces each factor $1 - \frac im$ of the product by the larger number $e^{-i/m}$, so the product becomes one exponential.
+The left bound is the union bound of Section 1.2 applied to the events "two given draws agree". The right bound replaces each factor $1 - \frac im$ of the product by the number $e^{-i/m}$, which is at least as large, so the product becomes one exponential.
 
 *Proof.* The left bound is the union bound. Let $A_{ij}$, for $i < j$, be the event $x_i = x_j$, so $\Pr(A_{ij}) = \frac1m$ by the product rule: after $x_i$ is fixed, $x_j$ has one value out of $m$. A repeat is the union of the $\binom n2$ events, so the probability of a repeat is at most $\binom n2 \frac1m = \frac{n(n-1)}{2m}$.
 
@@ -126,7 +126,7 @@ Exercises 1 and 2 apply the binomial law to a fair coin, and Exercises 3 and 4 p
 
 ### Lean
 
-Mathlib has the pieces that the proofs use: the binomial theorem for a commutative semiring, the number of $k$-subsets of a finite set, the sum over a product of two finite sets, the distributive law for two sums, and the inequality $1 + x \le e^x$. The project has no declaration for the binomial law or for the birthday bound. A statement in the finite form would take sequences of booleans with the weight $p^{h} q^{n-h}$, where $h$ is the number of true values, and would prove that the sequences with exactly $k$ true values have total weight $\binom nk p^k q^{n-k}$.
+Mathlib has the pieces that the proofs use: the binomial theorem $(x + y)^n = \sum_{k} x^k y^{n-k} \binom nk$ for a commutative semiring, the number of $k$-subsets of a finite set, the sum over a product of two finite sets, the distributive law for two sums, and the inequality $1 + x \le e^x$. The project has no declaration for the binomial law or for the birthday bound. A statement in the finite form would take sequences of booleans with the weight $p^{h} q^{n-h}$, where $h$ is the number of true values, and would prove that the sequences with exactly $k$ true values have total weight $\binom nk p^k q^{n-k}$.
 
 ### Notes and history
 

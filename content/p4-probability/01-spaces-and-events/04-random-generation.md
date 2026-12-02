@@ -45,7 +45,7 @@ The choice sequence $(j_n, j_{n-1}, \dots, j_2)$ lies in $\{1..n\} \times \{1..n
 
 Lean: not yet stated in the project.
 
-Step $i$ decides which entry ends in position $i$ and never touches that position again.
+Step $i$ fixes the entry that ends in position $i$, and no later step touches that position.
 
 **Example P4.1.68 (a hand run).** Let $a = (\mathsf a, \mathsf b, \mathsf c, \mathsf d)$ and let the choices be $j_4 = 3$, $j_3 = 1$, $j_2 = 2$.
 
@@ -154,7 +154,7 @@ Exercises 1 and 2 are hand runs of the two shuffles. Exercise 3 repeats the proo
 
 ### Lean
 
-The finite average of the project is the model of this section: a statement about an algorithm on a random permutation is a statement about the average over the permutations of $n$ objects, whose divisor is $n!$. For a generating function, the project also proves the mean and the variance of the number of changes of Algorithm 1.2.10M, which Chapter 4 uses.
+The finite average of the project is the model of this section: a statement about an algorithm on a random permutation is a statement about the average over the permutations of $n$ objects, whose divisor is $n!$. From the generating function, the project also proves the mean and the variance of the number of changes of Algorithm 1.2.10M, which Chapter 4 uses.
 
 Mathlib has the tools for the bijection arguments: equivalent finite types have the same cardinality, and the number of permutations is known. The uniform law of the shuffle has no declaration in the project; a statement would define the shuffle on sequences of choices and prove by the induction above that it is a bijection onto the permutations.
 

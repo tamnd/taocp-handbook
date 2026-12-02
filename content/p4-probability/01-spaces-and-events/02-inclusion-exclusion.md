@@ -55,7 +55,7 @@ Again one outcome at a time reduces everything to an inequality between three nu
 
 **Example P4.1.28.** For the fixed points of a permutation of four elements, $S_1 = 1$ and $S_1 - S_2 = \frac12$. The probability of at least one fixed point is $\frac58$, and $\frac12 \le \frac58 \le 1$. The union bound is weak here, because the events overlap a great deal.
 
-**Example P4.1.29.** The union bound is sharp when there is no overlap. A hash table has $20$ slots and a random key lands in each slot with probability $\frac{1}{20}$. The union bound says that the probability that a key lands in one of the $3$ marked slots is at most $3 \cdot \frac{1}{20} = \frac{3}{20}$. The slots are disjoint events, so the exact value is $\frac{3}{20}$ and the bound is attained, as it is whenever the events are disjoint.
+**Example P4.1.29.** The union bound is sharp when there is no overlap. A hash table has $20$ slots and a random key lands in each slot with probability $\frac{1}{20}$. The union bound says that the probability that a key lands in one of the $3$ marked slots is at most $3 \cdot \frac{1}{20} = \frac{3}{20}$. The slots are disjoint events, so the exact value is $\frac{3}{20}$ and the bound is attained. By the proof of the theorem, the union bound is attained exactly when no outcome of positive weight lies in two of the events, so in particular whenever the events are disjoint.
 
 The formula now gives a classical result: when $n$ letters are put at random into $n$ addressed envelopes, how likely is it that no letter reaches its own envelope?
 
@@ -105,7 +105,7 @@ Exercise 1 applies the formula to given intersection sizes. Exercises 2 to 4 use
 
 ### Lean
 
-Mathlib proves the inclusion and exclusion formula for the cardinality of a finite union, and the union bound for a measure. Fixed-point-free permutations are the derangements, which Mathlib counts by a recurrence and proves equal in number to them. The project has no Lean statement of the derangement probability.
+Mathlib proves the inclusion and exclusion formula for the cardinality of a finite union, and the union bound for a measure. The permutations without a fixed point are the derangements; Mathlib defines their number by a recurrence and proves that it counts them. The project has no Lean statement of the derangement probability.
 
 ### Notes and history
 

@@ -43,7 +43,7 @@ The counting rule turns a question about probability into a question about count
 
 **Example P4.1.8.** Choose a $2$-subset of $\{1, \dots, 10\}$ with equal probability from the $\binom{10}{2} = 45$ subsets. It has two consecutive elements $\{k, k+1\}$ for nine values of $k$, so the probability of consecutive elements is $\frac{9}{45} = \frac15$. The sum is even exactly when the two elements have the same parity, which happens for $\binom52 + \binom52 = 20$ pairs, so that probability is $\frac{20}{45} = \frac49$.
 
-Five rules hold in every probability space, uniform or not, and each comes from additivity over disjoint sets.
+Five rules hold in every probability space, uniform or not, and all five come from three facts: the weights are not negative, they add to $1$, and the probability is additive over disjoint sets.
 
 **Theorem P4.1.9 (the rules of probability).** Let $(\Omega, \Pr)$ be a probability space and let $A$ and $B$ be events.
 
@@ -59,9 +59,9 @@ Lean: `TAOCP.avg_add` for the additivity of the finite average, and Mathlib `Fin
 
 **Example P4.1.10.** Rule 5 corrects for outcomes counted twice. In the space of the two dice, let $A$ be "the red die shows $6$" and $B$ be "the sum is at least $10$". Then $\Pr(A) = \frac{6}{36}$, $\Pr(B) = \frac{6}{36}$ and $A \cap B = \{(6,4), (6,5), (6,6)\}$ has the probability $\frac{3}{36}$. Rule 5 gives $\Pr(A \cup B) = \frac{6 + 6 - 3}{36} = \frac14$. Counting the union directly gives $6 + 3 = 9$ outcomes, the six of $A$ and the three of $B$ that are not in $A$, and $\frac{9}{36} = \frac14$.
 
-**Example P4.1.11.** Rule 3 is useful when the complement is easier to count. Take the event "the product of the two dice is odd". Both dice must show an odd number, so there are $3 \cdot 3 = 9$ outcomes and the probability is $\frac14$. The product is even with probability $1 - \frac14 = \frac34$.
+**Example P4.1.11.** Rule 3 is useful when the complement is easier to count. Take the event "the product of the two dice is odd". Both dice must show an odd number, so there are $3 \cdot 3 = 9$ outcomes and the probability is $\frac14$. The product is even with probability $1 - \frac14 = \frac34$, and no direct count of the $27$ outcomes with an even product is needed.
 
-Two models of random input occur throughout the volume, and both are uniform or built from coin tosses.
+Two models of random input occur throughout the volume: $n$ distinct keys in random order, and a sequence of coin tosses.
 
 **Definition P4.1.12 (the space of permutations).** For $n \ge 1$, the space $\mathfrak{S}_n$ has as outcomes the $n!$ permutations $\sigma = (\sigma_1, \dots, \sigma_n)$ of the numbers $1, \dots, n$, each with the weight $\frac{1}{n!}$. This is the model of TAOCP Section 1.2.10, in which $n$ distinct keys arrive in random order. Only the relative order of the keys matters, so the keys are the numbers $1, \dots, n$.
 
@@ -89,7 +89,7 @@ Every proof in this section is a statement about sums over subsets, and it uses 
 
 ### Exercises
 
-Exercises 1 to 3 apply the definitions to dice and to a weighted space, and Exercise 2 is to be proved from the rules rather than by counting. Exercises 4 and 5 use the two models of this section, and Exercises 6 and 7 are counting problems in a uniform space. Exercise 8 turns an increasing chain of events into a sum of disjoint pieces.
+Exercises 1 and 3 apply the definitions to dice and to a weighted space, and Exercise 2 derives a new rule from the rules of Theorem P4.1.9 rather than by counting. Exercises 4 and 5 use the two models of this section, and Exercises 6 and 7 are counting problems in a uniform space. Exercise 8 turns an increasing chain of events into a sum of disjoint pieces.
 
 1. [10] Two fair dice are thrown. Find the probability that the product of the two numbers is even.
 2. [M15] Show that $\Pr(A \mathbin{\triangle} B) = \Pr(A) + \Pr(B) - 2\Pr(A \cap B)$ for events $A$ and $B$, where $A \mathbin{\triangle} B$ is the set of outcomes in exactly one of the two events.
