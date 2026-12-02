@@ -29,13 +29,13 @@ Section 4.3.2 showed that a product of residues costs one small product per modu
 
 **Definition C4.4.3.3.9 (the parameters of the level $k$).** Let $q_0=1$ and $q_{k+1}=3q_k-1$, so $q_k=\tfrac12(3^k+1)$. Let $p_k=18q_k+8$. At level $k$ the method multiplies numbers of $p_k$ bits and uses the six moduli $m_i=2^{e_i}-1$ with the exponents $6q_k-1$, $6q_k+1$, $6q_k+2$, $6q_k+3$, $6q_k+5$, $6q_k+7$.
 
-Node: 4.3.3-def-modular-levels · Lean: not yet stated
+Node: 4.3.3-def-modular-levels · Lean: `TAOCP.S4_3_3.qmod`, `TAOCP.S4_3_3.qmod_closed`, `TAOCP.S4_3_3.modP`, `TAOCP.S4_3_3.modP_eq`
 
 *Examples.* For $k=0$: $q_0=1$, $p_0=26$ and the exponents are $5,7,8,9,11,13$. For $k=1$: $q_1=2$, $p_1=44$ and the exponents are $11,13,14,15,17,19$. The first values of $p_k$ are $26,44,98,260,746$, and $p_k=3^{k+2}+17$.
 
 **Theorem C4.4.3.3.10 (the reduction of a product to six smaller products, TAOCP Section 4.3.3, eqs. (22) to (25)).** The six exponents are pairwise coprime (Exercise 4.3.3-6), and the product $m$ of the six moduli exceeds $2^{2p_k}$. For $k\ge1$, the product of two $p_k$-bit numbers is determined by six products of numbers with fewer than $p_{k-1}$ bits and by $O(p_k\log p_k)$ other operations. So the time $t_k$ for $p_k$ bits satisfies $t_k=6t_{k-1}+O(p_k\log p_k)$, and the time for $n$ bits is $O(n^{\log_36})$, which is $O(n^{1.631})$.
 
-Node: 4.3.3-thm-modular-step · Lean: not yet stated
+Node: 4.3.3-thm-modular-step · Lean: `TAOCP.S4_3_3.six_pairwise_coprime_qmod`, `TAOCP.S4_3_3.modular_bound` (partial)
 
 *Proof.* Pairwise coprimality of the exponents is Exercise 4.3.3-6. Pairwise coprime exponents give pairwise coprime moduli by the gcd lemma of Section 4.3.2 ($\gcd(2^e-1,2^f-1)=2^{\gcd(e,f)}-1$). Next, $\sum e_i=36q_k+17$, and $\prod(2^{e_i}-1)>2^{\sum e_i}\bigl(1-\sum2^{-e_i}\bigr)\ge2^{36q_k+17}\cdot\tfrac12=2^{36q_k+16}=2^{2p_k}$, since $\sum2^{-e_i}<\tfrac12$ (the smallest exponent is $5$ and $2^{-5}+2^{-7}+2^{-8}+2^{-9}+2^{-11}+2^{-13}<0.05$). So for $u,v<2^{p_k}$ the product $uv<2^{2p_k}<m$ is the unique number in $[0,m)$ with the six residues $u_iv_i\bmod m_i$. Each residue $u_i=u\bmod m_i$ is found by adding the $e_i$-bit blocks of $u$ (casting out, as in Section 4.3.2), which takes $O(p_k)$ operations. The six products $u_iv_i$ are products of numbers of at most $6q_k+7$ bits, and $6q_k+7=18q_{k-1}+1<p_{k-1}$ because $q_k=3q_{k-1}-1$. The reduction $u_iv_i\bmod m_i$ takes $O(p_k)$ operations. The last step is the conversion of the six residues into the binary number, and the theorem on the conversion below does it in $O(p_k\log p_k)$ operations. Summing, $t_k=6t_{k-1}+O(p_k\log p_k)$. Solving this recurrence for the bound $O(n^{\log_36})$ is Exercise 4.3.3-7, with $p_k=3^{k+2}+17$. For $n$ bits choose $k$ with $p_{k-1}<n\le p_k$, so $p_k<3n$. $\square$
 
@@ -116,7 +116,7 @@ The exercises of this file are Exercise 4.3.3-6 (the exponents are coprime in pa
 
 ### Lean
 
-Nothing of this file is stated in the handbook's Lean project yet. For the gcd of numbers $2^e-1$ Mathlib has `Nat.pow_sub_one_gcd_pow_sub_one`, which states $\gcd(a^b-1,a^c-1)=a^{\gcd(b,c)}-1$. The reduction theorem, the lemma and the algorithm are not yet stated.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_3_3.lean`, in the namespace `TAOCP.S4_3_3`. All its theorems are proved, with no `sorry`. The levels of the method are `qmod` (with $2q_k=3^k+1$ as `qmod_closed`) and `modP` for the sizes $p_k=18q_k+8$. The theorem `six_pairwise_coprime_qmod` proves that the six exponents are relatively prime in pairs (Exercise 4.3.3-6), and `modular_bound` is the abstract form of the time bound of Exercise 4.3.3-7. The reduction of a product to six smaller products is therefore only partly covered. The lemma on the inverse of $2^e-1$, the conversion of residues and the algorithm are left out. Mathlib has `Nat.pow_sub_one_gcd_pow_sub_one`, the gcd of numbers of the form $a^b-1$. The folders `TAOCP/Problems/S4_3_3` and `TAOCP/Solutions/S4_3_3` state and prove exercise 6 of this part.
 
 ### Notes and history
 

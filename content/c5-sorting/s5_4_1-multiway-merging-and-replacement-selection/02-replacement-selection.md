@@ -34,7 +34,7 @@ This part defines the method with run tags, proves that it writes ascending runs
 
 **Definition C5.5.4.1.6 (replacement selection, TAOCP Section 5.4.1).** Let $K_1,K_2,\ldots,K_N$ be the input keys, $N\ge1$, and let $P\ge1$ be the number of slots in memory. Replacement selection of capacity $P$ starts with the first $\min(P,N)$ keys in memory, each with the tag 1. It then repeats the following step. Take the pair $(r,K)$ of least (tag, key) from memory, breaking ties by slot, and write $K$ to the output as a member of run $r$. If input remains, read the next key $x$ into the slot of the written pair, with the tag $r$ if $x\ge K$ and the tag $r+1$ if $x<K$. If no input remains, the slot becomes empty. The method stops when the memory is empty. The runs are the groups of output keys with equal tag.
 
-Node: 5.4.1-def-repl · Lean: not yet stated
+Node: 5.4.1-def-repl · Lean: `TAOCP.S5_4_1.runs`, `TAOCP.S5_4_1.St.step` (partial)
 
 *Explanation.* The tag $r+1$ marks a key that cannot join run $r$. The rule $x\ge K$, not $x>K$, lets equal keys stay in the run. The least pair always has the smallest tag in memory, so run $r$ is finished before run $r+1$ writes anything.
 
@@ -44,7 +44,7 @@ Node: 5.4.1-def-repl · Lean: not yet stated
 
 **Lemma C5.5.4.1.7 (the runs of replacement selection, TAOCP Section 5.4.1).** Let replacement selection of capacity $P$ run on $N\ge1$ keys. Then the following four facts hold. (a) Every input key is written exactly once. (b) The pairs written form a nondecreasing sequence in the order (tag, key). So the keys of each run are in ascending order, and the tags of the written pairs run through $1,2,\ldots,R$ without a gap, where $R$ is the number of runs. (c) Every run except the last has at least $P$ keys. (d) The number of runs satisfies $1\le R\le\lfloor(N-1)/P\rfloor+1$.
 
-Node: 5.4.1-lem-runs · Lean: not yet stated
+Node: 5.4.1-lem-runs · Lean: `TAOCP.S5_4_1.runs_sorted`, `TAOCP.S5_4_1.runs_perm`, `TAOCP.S5_4_1.runs_length_ge` (partial)
 
 *Explanation.* Part (b) says that the output is a list of sorted runs, which is what the first phase needs. Part (c) says that no run except the last is shorter than a plain sort of one memory load, so the method is never worse than that one. Part (d) turns this into a bound on the number of runs.
 
@@ -70,7 +70,7 @@ Let $m$ be the least tag in memory. Claim: every tag in memory is $m$ or $m+1$, 
 
 **Algorithm C5.5.4.1.8 (replacement selection on a tree of losers, TAOCP Section 5.4.1).** Input: a stream of keys $K_1,\ldots,K_N$ and the capacity $P\ge1$. Output: the runs of Definition C5.5.4.1.6, one after the other.
 
-Node: Algorithm 5.4.1R · Lean: not yet stated
+Node: Algorithm 5.4.1R · Lean: `TAOCP.S5_4_1.runs`, `TAOCP.S5_4_1.St.step` (partial)
 
 *The idea.* Use the tree of losers of Part 1 on the $P$ pairs of memory, with the order (tag, key, slot). The champion is the pair to write. After a write, replace the champion's pair by the new one and update the tree along one path.
 
@@ -132,14 +132,14 @@ The table lists the exercises 11 to 18 of Section 5.4.1. The ratings and markers
 | 5.4.1-12 | 46 | M | a detailed count of how often each part of the selection algorithm is executed | not yet stated | X3, Exercise 5.4.1-12 |
 | 5.4.1-13 | 13 |  | why the second run of replacement selection is usually longer than the first | not yet stated | X3, Exercise 5.4.1-13 |
 | 5.4.1-14 | 25 | ▶ HM | the mean length of the last two runs, by the snowplow picture | not yet stated | X3, Exercise 5.4.1-14 |
-| 5.4.1-15 | 20 |  | true or false: the final run never has more than $P$ records | not yet stated | X3, Exercise 5.4.1-15 |
+| 5.4.1-15 | 20 |  | true or false: the final run never has more than $P$ records | `TAOCP.S5_4_1.Ex15.solved` | X3, Exercise 5.4.1-15 |
 | 5.4.1-16 | 26 | M | a condition for the file to be fully sorted in one pass, and its probability for a random permutation | not yet stated | X3, Exercise 5.4.1-16 |
 | 5.4.1-17 | 20 |  | the output when the input keys are in decreasing order | not yet stated | X3, Exercise 5.4.1-17 |
 | 5.4.1-18 | 22 | ▶ | what happens when the method is applied again to its own output file | not yet stated | X3, Exercise 5.4.1-18 |
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 sorting file yet, so none of the statements of this part is stated in Lean. A statement of Lemma C5.5.4.1.7 would define the method as a function on lists of pairs of natural numbers and prove the invariant of the proof by induction on the number of steps.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_4_1.lean`, in the namespace `TAOCP.S5_4_1` (see Part 1 for the merge). It has no `sorry`. Replacement selection with memory for $P$ records is the function `TAOCP.S5_4_1.runs`, built from the step `TAOCP.S5_4_1.St.step` on a state with the records of the current run and those that wait for the next run. It picks the smallest key by a plain search and has no tree of losers or run numbers, so the Node lines say "partial". For $P \ge 1$ the file proves that every run is increasing (`TAOCP.S5_4_1.runs_sorted`), that the runs together are a permutation of the input (`TAOCP.S5_4_1.runs_perm`), and that every run but the last has at least $P$ records (`TAOCP.S5_4_1.runs_length_ge`). The empty input gives no run (`TAOCP.S5_4_1.runs_nil`). Exercises 5.4.1-7 (in Part 1) and 5.4.1-15 are stated and proved (`TAOCP.S5_4_1.Ex7.solved`, `TAOCP.S5_4_1.Ex15.solved`). The statement of Exercise 5.4.1-15 denies the claim, and `TAOCP.S5_4_1.Ex15.solved` proves the denial. Left out: the run numbers of Algorithm C5.5.4.1.8 and the other exercises.
 
 ### Notes and history
 

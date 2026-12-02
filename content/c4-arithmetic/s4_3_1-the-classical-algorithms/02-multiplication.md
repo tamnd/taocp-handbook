@@ -27,7 +27,7 @@ The classical product of an $m$-place integer and an $n$-place integer multiplie
 
 **Theorem C4.4.3.1.6 (the bounds of the inner step, TAOCP eq. 4.3.1-(1)).** In the classical product below, each value $t=u_iv_j+w_{i+j}+k$ satisfies $0\le t<b^2$, and each carry satisfies $0\le k<b$.
 
-Node: 4.3.1-(1) · Lean: not yet stated
+Node: 4.3.1-(1) · Lean: `TAOCP.S4_3_1.rowAdd_spec` (partial)
 
 *Explanation.* The bounds fix the size of the registers: a two-place register holds $t$, and a one-place register holds the carry. They are the reason why the product of two places, plus two more places, never needs a third place.
 
@@ -39,7 +39,7 @@ Node: 4.3.1-(1) · Lean: not yet stated
 
 **Algorithm C4.4.3.1.7 (classical multiplication of nonnegative integers, TAOCP Algorithm 4.3.1M).** Input: $u=(u_{m-1}\ldots u_0)_b$ and $v=(v_{n-1}\ldots v_0)_b$. Output: $w=(w_{m+n-1}\ldots w_0)_b=uv$.
 
-Node: Algorithm 4.3.1M · Lean: not yet stated
+Node: Algorithm 4.3.1M · Lean: `TAOCP.S4_3_1.mulDigits`, `TAOCP.S4_3_1.mulDigits_spec`
 
 *The idea.* Clear the low part of the result. For each place $v_j$ of the multiplier, add the row $u\cdot v_j\,b^j$ into $w$ with a carry that runs along the row. The carry that leaves the top of the row goes into the place $w_{j+m}$, which no earlier row has touched.
 
@@ -145,7 +145,7 @@ The exercises of this file are Exercise 4.3.1-13 (a program for multiplication b
 
 ### Lean
 
-Nothing of this file is stated in Lean yet. A statement would be that the output list of the algorithm has `Nat.ofDigits b w = Nat.ofDigits b u * Nat.ofDigits b v`.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_3_1.lean`, in the namespace `TAOCP.S4_3_1`. Algorithm M is `mulDigits`, built from the rows `rowAdd` and `mulFrom`. The theorem `mulDigits_spec` proves that the product of $m$ digits and $n$ digits has $m+n$ digits, each in range, and that its value is the product of the two values. This is Exercise 4.3.1-14, stated and proved in `TAOCP/Problems/S4_3_1/Ex14.lean` and `TAOCP/Solutions/S4_3_1/Ex14.lean`. The bounds of the inner step are only partly covered: `rowAdd_spec` proves that a row gives digits in range for a carry below $b$, and it does not state $t<b^2$ as such. The table of a run, the cost theorem and the MIX program are left out. The other statements of the file are listed in Part 1 of this section.
 
 ### Notes and history
 

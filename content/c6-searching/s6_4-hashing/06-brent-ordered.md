@@ -198,7 +198,7 @@ The table of all $78$ exercises of Section 6.4 is in the last file of this chapt
 
 ### Lean
 
-Brent's rule and ordered hashing are not stated in Lean yet.
+The file `TAOCP/V3/S6_4.lean` of tamnd/taocp-lean at main (commit 978c0ec) leaves out Brent's variation. Brent's rule and ordered hashing are not stated in Lean yet.
 
 ### Notes and history
 

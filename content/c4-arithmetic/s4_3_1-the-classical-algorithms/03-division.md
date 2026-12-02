@@ -33,7 +33,7 @@ It never undershoots (Theorem 4.3.1A). It can overshoot by a lot when $v_{n-1}$ 
 
 **Definition C4.4.3.1.11 (the estimate of a quotient place, TAOCP eq. 4.3.1-(2)).** With $U$ and $V$ as above and $U<bV$, put $q=\lfloor U/V\rfloor$ and $\hat q=\min(\lfloor(u_nb+u_{n-1})/v_{n-1}\rfloor,\,b-1)$.
 
-Node: 4.3.1-(2) · Lean: not yet stated
+Node: 4.3.1-(2) · Lean: `TAOCP.S4_3_1.qhat`
 
 *Explanation.* The condition $U<bV$ gives $q\le b-1$. The numerator $x=u_nb+u_{n-1}$ is the number formed by the two leading places of $U$, and it equals $\lfloor U/b^{n-1}\rfloor$. The estimate is the quotient of $x$ by the leading place $w=v_{n-1}$ of $V$, cut at $b-1$.
 
@@ -41,7 +41,7 @@ Node: 4.3.1-(2) · Lean: not yet stated
 
 **Theorem C4.4.3.1.12 (the estimate never undershoots, TAOCP Theorem 4.3.1A).** In the setting of the definition, $\hat q\ge q$.
 
-Node: Theorem 4.3.1A · Lean: not yet stated
+Node: Theorem 4.3.1A · Lean: `TAOCP.S4_3_1.quot_le_qhat`
 
 *Proof.* If $\hat q=b-1$, then $q\le b-1=\hat q$. Otherwise $\hat q=\lfloor x/w\rfloor$. Suppose $q\ge\hat q+1$. Then $U\ge(\hat q+1)V\ge(\hat q+1)\,w\,b^{n-1}$. Also $U<(x+1)b^{n-1}$, since $x=\lfloor U/b^{n-1}\rfloor$. Together, $(\hat q+1)w<x+1$, so $(\hat q+1)w\le x$ and $\hat q+1\le x/w$. Since $\hat q+1$ is an integer, $\hat q+1\le\lfloor x/w\rfloor=\hat q$, a contradiction. $\square$
 
@@ -49,7 +49,7 @@ This proof argues by contradiction. The book bounds $u-\hat qv$ from above direc
 
 **Theorem C4.4.3.1.13 (the estimate after scaling, TAOCP Theorem 4.3.1B).** If in addition $v_{n-1}\ge\lfloor b/2\rfloor$, then $\hat q-2\le q\le\hat q$.
 
-Node: Theorem 4.3.1B · Lean: not yet stated
+Node: Theorem 4.3.1B · Lean: `TAOCP.S4_3_1.trial_quotient_bounds`
 
 *Proof.* The upper bound is Theorem 4.3.1A. For the lower bound let $k=\lfloor x/(w+1)\rfloor$. From $V<(w+1)b^{n-1}$ and $U\ge x\,b^{n-1}$ it follows that $U/V>x/(w+1)\ge k$, so $q\ge k$. Suppose $\hat q\ge k+3$. From $\hat q\le\lfloor x/w\rfloor$ it follows that $x\ge\hat qw\ge(k+3)w$. From $k=\lfloor x/(w+1)\rfloor$ it follows that $x\le(k+1)(w+1)-1$. Together, $(k+3)w\le(k+1)(w+1)-1=kw+k+w$, so $2w\le k$. But $k\le\hat q-3\le b-4$. So $2w\le b-4$, and $w\le b/2-2<\lfloor b/2\rfloor$, which contradicts the assumption. Hence $\hat q\le k+2\le q+2$. $\square$
 
@@ -59,7 +59,7 @@ This proof compares $\hat q$ with the lower estimate $\lfloor x/(w+1)\rfloor$. T
 
 **Lemma C4.4.3.1.14 (the scaling, TAOCP exercise 4.3.1-23).** Let $V$ have $n$ places with $w=v_{n-1}\ge1$ and let $d=\lfloor b/(w+1)\rfloor$. Then $dV$ has $n$ places, and its leading place is at least $\lfloor b/2\rfloor$.
 
-Node: 4.3.1-lem-scaling · Lean: not yet stated
+Node: 4.3.1-lem-scaling · Lean: `TAOCP.S4_3_1.normalize_bounds` (partial)
 
 *Proof.* The book states the lemma and leaves its proof to Exercise 4.3.1-23; the proof here is the handbook's own. From $d(w+1)\le b$ it follows that $dV<d(w+1)b^{n-1}\le b^n$. The leading place of $dV$ is at least $dw$, since $V\ge wb^{n-1}$. Put $h=\lfloor b/2\rfloor$. If $w\ge h$, then $dw\ge w\ge h$, because $d\ge1$. If $w\le h-1$, suppose $dw\le h-1$. Then $d\le(h-1)/w$. Also $d+1>b/(w+1)$ by the floor, and $b\ge2h$. So $(h-1+w)(w+1)>wb\ge2hw$. Expanding, $w^2-hw+h-1>0$, which is $(w-1)(w-h+1)>0$. For $1\le w\le h-1$ the first factor is $\ge0$ and the second is $\le0$, so the product is not positive. This is a contradiction, so $dw\ge h$. $\square$
 
@@ -67,7 +67,7 @@ Node: 4.3.1-lem-scaling · Lean: not yet stated
 
 **Lemma C4.4.3.1.15 (the test with the second place, TAOCP exercises 4.3.1-19 and 4.3.1-20).** Let $V$ satisfy $w\ge\lfloor b/2\rfloor$, let $U<bV$, let $x=u_nb+u_{n-1}$, and let $\hat r=x-\hat qw$ for a trial value $\hat q\le b-1$. (a) If $\hat q\,v_{n-2}>b\hat r+u_{n-2}$, then $q<\hat q$. (b) If $\hat q\,v_{n-2}\le b\hat r+u_{n-2}$, or $\hat r\ge b$, then $q\ge\hat q-1$.
 
-Node: 4.3.1-lem-second-place · Lean: not yet stated
+Node: 4.3.1-lem-second-place · Lean: `TAOCP.S4_3_1.quot_lt_of_test`, `TAOCP.S4_3_1.trial_eq_or_succ` (partial)
 
 *Proof.* The book leaves the two parts to Exercises 4.3.1-19 and 4.3.1-20. (a) Put $V_2=wb+v_{n-2}$ and $U_3=xb+u_{n-2}$, the numbers of the two and three leading places. The hypothesis, with $\hat qw=x-\hat r$, gives $\hat qV_2=b(x-\hat r)+\hat qv_{n-2}>bx+u_{n-2}=U_3$, so $\hat qV_2\ge U_3+1$. Then $\hat qV\ge\hat qV_2b^{n-2}\ge(U_3+1)b^{n-2}>U$, since $U<(U_3+1)b^{n-2}$. So $q<\hat q$. (b) If $\hat r\ge b$, then $x=\hat qw+\hat r\ge\hat qw+b$, and $x/(w+1)\ge(\hat qw+b)/(w+1)=\hat q+(b-\hat q)/(w+1)>\hat q$ since $\hat q<b$. As $U/V>x/(w+1)$ (from the proof of Theorem 4.3.1B), $q\ge\hat q$. If $\hat q\,v_{n-2}\le b\hat r+u_{n-2}$ then $\hat qV_2\le U_3$. From $V<(V_2+1)b^{n-2}$ it follows that $\hat qV<\hat qV_2b^{n-2}+\hat qb^{n-2}\le U_3b^{n-2}+\hat qb^{n-2}\le U+\hat qb^{n-2}$. So $U>\hat qV-\hat qb^{n-2}$, and $U/V>\hat q-\hat qb^{n-2}/V\ge\hat q-\hat q/(wb)>\hat q-1$, because $V\ge wb^{n-1}$ and $\hat q<b$ and $w\ge1$. Hence $q\ge\hat q-1$. $\square$
 
@@ -166,7 +166,7 @@ The exercises of this file are Exercise 4.3.1-16 (short division), Exercise 4.3.
 
 ### Lean
 
-Nothing of this file is stated in Lean yet. The final identity $u=qv+r$ with $r<v$ is the content of `Nat.div_add_mod` and `Nat.mod_lt` of the core library, applied to the numbers $\texttt{Nat.ofDigits}\ b\ u$ and $\texttt{Nat.ofDigits}\ b\ v$. The estimate and Theorems 4.3.1A and 4.3.1B are not yet stated.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_3_1.lean`, in the namespace `TAOCP.S4_3_1`. The trial quotient is `qhat`, and the quotient is taken over $\mathbb Z$ for a dividend and divisor given by their leading digits and a tail of $k$ digits (`withTail`). Theorem 4.3.1A is `quot_le_qhat`, and Theorem 4.3.1B is `trial_quotient_bounds`. The scaling lemma is only partly covered: `normalize_bounds` proves the inequality $\lfloor b/2\rfloor\le vd<(v+1)d\le b$ for a single place $v$ (Exercise 4.3.1-23), and not the statement about $dV$ with $n$ places. For the test with the second place, `quot_lt_of_test` is part (a) and `trial_eq_or_succ` is the case of part (b) without the condition on $\hat r\ge b$. Short division is `divShort`, proved correct by `divShort_spec` (Exercise 4.3.1-16). Exercises 17 to 21 are proved as `quot_top_eq`, `quot_ge_lower`, `quot_lt_of_test`, `trial_eq_or_succ` and `trial_wrong_remainder`. Algorithm D as a whole, with the normalization and add-back steps, and the MIX program are left out. All theorems are proved, with no `sorry`. The folders `TAOCP/Problems/S4_3_1` and `TAOCP/Solutions/S4_3_1` hold exercises 16 to 21 and 23 of this part.
 
 ### Notes and history
 

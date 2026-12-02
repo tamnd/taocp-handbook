@@ -34,7 +34,7 @@ This part of the chapter proves the information bound and the exact worst case o
 
 **Definition C5.5.3.1.1 (comparison tree and S(n), TAOCP Section 5.3.1).** A comparison tree for $n$ distinct keys $K_1,\ldots,K_n$ is a finite binary tree in which each internal node holds a pair $i:j$ with $i\ne j$, and each leaf holds a permutation $a_1a_2\ldots a_n$ of $\{1,\ldots,n\}$. The left subtree of $i:j$ is for the case $K_i<K_j$ and the right subtree for $K_i>K_j$. The tree sorts if for every input order, the leaf reached holds the permutation with $K_{a_1}<\cdots<K_{a_n}$. The number of comparisons for an input is the depth of the leaf it reaches. $S(n)$ is the least height of a tree that sorts $n$ keys.
 
-Node: 5.3.1-def-tree · Lean: not yet stated
+Node: 5.3.1-def-tree · Lean: `TAOCP.S5_3_1.CTree`, `TAOCP.S5_3_1.CTree.Sorts` (partial)
 
 *Explanation.* Only the keys $K_i$ as given at the start are compared, never the keys that moved to a new place. A comparison already settled by earlier answers is redundant, and a tree with a redundant comparison has a subtree that no input reaches. Such a tree can be shortened, so $S(n)$ is also the least height without redundant comparisons.
 
@@ -44,7 +44,7 @@ Node: 5.3.1-def-tree · Lean: not yet stated
 
 **Theorem C5.5.3.1.2 (the information bound and binary insertion, TAOCP eq. 5.3.1(1) and (3)).** (a) $S(n)\ge\lceil\lg n!\rceil$. (b) Binary insertion, which inserts the $k$th key into the sorted first $k-1$ keys by binary search, makes at most $B(n)=\sum_{k=1}^{n}\lceil\lg k\rceil=n\lceil\lg n\rceil-2^{\lceil\lg n\rceil}+1$ comparisons, and this number is reached.
 
-Node: 5.3.1-(1) · Lean: not yet stated
+Node: 5.3.1-(1) · Lean: `TAOCP.S5_3_1.CTree.Sorts.factorial_le_two_pow_height`, `TAOCP.S5_3_1.CTree.Sorts.clog_factorial_le_height`, `TAOCP.S5_3_1.binaryInsertion_eq_sum`, `TAOCP.S5_3_1.binaryInsertion_add_pow` (partial)
 
 *Plan.* Count the leaves for (a). Count the comparisons of one insertion and sum the geometric part for (b).
 
@@ -84,7 +84,7 @@ Node: 5.3.1-(25) · Lean: not yet stated
 
 **Theorem C5.5.3.1.5 (the sequence t and the cost of the insertion phase, TAOCP eq. 5.3.1(12) to (16)).** Let $t_0=t_1=1$ and $t_k=2^k-t_{k-1}$. Then $t_k=(2^{k+1}+(-1)^k)/3$, and $w_k=t_0+\cdots+t_{k-1}=\lfloor2^{k+1}/3\rfloor$. In Algorithm C5.5.3.1.9, when $h$ keys $b_j$ are inserted, the key $b_j$ with $t_{k-1}<j\le t_k$ meets at most $2^k-1$ keys in the part of the chain it searches, so it costs at most $k$ comparisons. The insertion phase costs at most $G(h)=kh-w_k$ comparisons, for $t_{k-1}\le h\le t_k$.
 
-Node: 5.3.1-(13) · Lean: not yet stated
+Node: 5.3.1-(13) · Lean: `TAOCP.S5_3_1.tSeq_eq`, `TAOCP.S5_3_1.wSeq_eq` (partial)
 
 *Plan.* Solve the recurrence. Count the keys that can lie below $a_j$ for the chain bound. Sum by parts.
 
@@ -100,7 +100,7 @@ For the sum, the keys $b_j$ with $2\le j\le h$ in the group $k$ number $t_k-t_{k
 
 **Theorem C5.5.3.1.6 (the bound F(n), TAOCP eq. 5.3.1(14) to (19)).** Define $F(0)=F(1)=0$ and $F(n)=\lfloor n/2\rfloor+F(\lfloor n/2\rfloor)+G(\lceil n/2\rceil)$. Algorithm C5.5.3.1.9 makes at most $F(n)$ comparisons, and $F(n)=\sum_{k=1}^{n}\lceil\lg(3k/4)\rceil$.
 
-Node: 5.3.1-(19) · Lean: not yet stated
+Node: 5.3.1-(19) · Lean: `TAOCP.S5_3_1.F`, `TAOCP.S5_3_1.F_eq_sum` (partial)
 
 *Plan.* The recurrence counts the three phases. Then show by induction on $n$ that the difference $F(n)-F(n-1)$ is $f(n)=\lceil\lg(3n/4)\rceil$.
 
@@ -124,7 +124,7 @@ Node: 5.3.1-(20) · Lean: not yet stated
 
 **Theorem C5.5.3.1.8 (least external path length and the mean, TAOCP eq. 5.3.1(34) to (36)).** (a) Among the binary trees with $N\ge2$ leaves in which each internal node has two children, the least sum of the depths of the leaves is $(q+1)N-2^q$ with $q=\lceil\lg N\rceil$, reached when $2^q-N$ leaves are at depth $q-1$ and $2N-2^q$ at depth $q$. (b) Hence every comparison sort of $n$ keys has a mean number of comparisons (over all $n!$ orders) of at least $\lg N+(1+\theta-2^\theta)$ with $N=n!$ and $\theta=\lceil\lg N\rceil-\lg N$, which is at least $\lg n!$ and at most $\lg n!+0.0861$.
 
-Node: 5.3.1-(34) · Lean: not yet stated
+Node: 5.3.1-(34) · Lean: `TAOCP.S5_3_1.BTree.epl_ge`, `TAOCP.S5_3_1.BTree.epl_bal`, `TAOCP.S5_3_1.CTree.Sorts.total_cost_ge` (partial)
 
 *Plan.* An exchange argument gives two adjacent levels. Counting by the Kraft sum fixes the numbers on the levels. Then calculus on $\theta$.
 
@@ -290,19 +290,19 @@ The table lists the 36 exercises of Section 5.3.1. The ratings and markers come 
 | 5.3.1-10 | 25 | ▶ M | Mean cost for keys that are 0 or 1 | not yet stated | not yet in X3 |
 | 5.3.1-11 | 27 | HM | S_m(n) is n lg m + O(1) | not yet stated | not yet in X3 |
 | 5.3.1-12 | 25 | ▶ M | Sorting with ties by comparison trees (Bouricius) | not yet stated | not yet in X3 |
-| 5.3.1-13 | 28 | M | Proof of the difference formula (17) for F(n) | not yet stated | not yet in X3 |
-| 5.3.1-14 | 24 | M | Closed form for the sum (19) | not yet stated | not yet in X3 |
+| 5.3.1-13 | 28 | M | Proof of the difference formula (17) for F(n) | `TAOCP.S5_3_1.Ex13.solved` | not yet in X3 |
+| 5.3.1-14 | 24 | M | Closed form for the sum (19) | `TAOCP.S5_3_1.Ex14.solved` | not yet in X3 |
 | 5.3.1-15 | 21 | M | Asymptotic B(n) and F(n) up to O(log n) | not yet stated | not yet in X3 |
 | 5.3.1-16 | 26 | HM | F(n) exceeds the information bound for n at least 22 (Hwang and Lin) | not yet stated | not yet in X3 |
 | 5.3.1-17 | 20 | M | Proof of the two forms (29) | not yet stated | not yet in X3 |
 | 5.3.1-18 | 20 |  | Whether an efficiency 12!/2^29 line would prove S(12)=29 | not yet stated | not yet in X3 |
 | 5.3.1-19 | 40 |  | A heuristic rule for choosing the next comparison | not yet stated | not yet in X3 |
-| 5.3.1-20 | 26 | ▶ M | Trees of least external path length have leaves on two levels | not yet stated | not yet in X3 |
-| 5.3.1-21 | 21 | M | Balance conditions on the subtree sizes of a tree | not yet stated | not yet in X3 |
+| 5.3.1-20 | 26 | ▶ M | Trees of least external path length have leaves on two levels | `TAOCP.S5_3_1.Ex20.solved` | not yet in X3 |
+| 5.3.1-21 | 21 | M | Balance conditions on the subtree sizes of a tree | `TAOCP.S5_3_1.Ex21.solved` | not yet in X3 |
 | 5.3.1-22 | 24 | M | Trees of least external path length from the subtree sizes | not yet stated | not yet in X3 |
 | 5.3.1-23 | 10 |  | Multiple list insertion has O(n) mean time, and the lower bound | not yet stated | not yet in X3 |
 | 5.3.1-24 | 27 |  | A six-element tree with leaves on levels 10 and 11 (Picard) | not yet stated | not yet in X3 |
-| 5.3.1-25 | 11 |  | External nodes on level 13 for seven elements | not yet stated | not yet in X3 |
+| 5.3.1-25 | 11 |  | External nodes on level 13 for seven elements | `TAOCP.S5_3_1.Ex25.solved` | not yet in X3 |
 | 5.3.1-26 | 42 | M | A seven-element procedure of least mean cost | not yet stated | not yet in X3 |
 | 5.3.1-27 | 20 | ▶ | A tree for three keys with unequal probabilities | not yet stated | not yet in X3 |
 | 5.3.1-28 | 40 |  | A MIX program that sorts five keys fastest | not yet stated | not yet in X3 |
@@ -317,7 +317,7 @@ The table lists the 36 exercises of Section 5.3.1. The ratings and markers come 
 
 ### Lean
 
-A search of the `TAOCP` folder of the Lean project (server3) for comparison tree, merge insertion and minimum comparison finds no file on this topic. Mathlib defines `Nat.clog`, the ceiling of the logarithm, in `Mathlib/Data/Nat/Log.lean`, so the number $\lceil\lg n\rceil$ can be stated as `Nat.clog 2 n`, but the bounds of this chapter are not in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_3_1.lean`, in the namespace `TAOCP.S5_3_1`. It has no `sorry`. A comparison tree on $n$ records is `TAOCP.S5_3_1.CTree`, the inputs are the permutations of `Fin n`, and `TAOCP.S5_3_1.CTree.Sorts` says that two different inputs reach different leaves. A tree that sorts has at least $n!$ leaves and height at least $\lceil\lg n!\rceil$ (`TAOCP.S5_3_1.CTree.Sorts.factorial_le_two_pow_height`, `TAOCP.S5_3_1.CTree.Sorts.clog_factorial_le_height`), and `TAOCP.S5_3_1.CTree.Sorts.total_cost_ge` is the bound on the total cost over all inputs. The worst case of binary insertion has the closed form of `TAOCP.S5_3_1.binaryInsertion_eq_sum` and `TAOCP.S5_3_1.binaryInsertion_add_pow`. The count $F(n)$ of merge insertion is defined by its recurrence as `TAOCP.S5_3_1.F`. The file proves the formulas for $t_k$ and $w_k$ (`TAOCP.S5_3_1.tSeq_eq`, `TAOCP.S5_3_1.wSeq_eq`), the sum $F(n)=\sum\lceil\lg(3k/4)\rceil$ (`TAOCP.S5_3_1.F_eq_sum`), and the closed form (`TAOCP.S5_3_1.F_succ_eq_iff`, `TAOCP.S5_3_1.F_closed`). For extended binary trees (`TAOCP.S5_3_1.BTree`) it proves the bound on the external path length (`TAOCP.S5_3_1.BTree.epl_ge`), the balanced tree that reaches it (`TAOCP.S5_3_1.BTree.bal`, `TAOCP.S5_3_1.BTree.epl_bal`), and the description of the minimal trees (`TAOCP.S5_3_1.BTree.minimal_iff`). The Node lines with "partial" are weaker than the item: merge insertion itself is not defined, only its comparison count, so nothing says that the algorithm sorts or makes at most $F(n)$ comparisons. Exercises 5.3.1-13, 14, 20, 21 and 25 are stated and proved (`TAOCP.S5_3_1.Ex13.solved`, `TAOCP.S5_3_1.Ex14.solved`, `TAOCP.S5_3_1.Ex20.solved`, `TAOCP.S5_3_1.Ex21.solved`, `TAOCP.S5_3_1.Ex25.solved`, files in `TAOCP/Solutions/S5_3_1/`). Left out: the efficiency of a partial order, the exact values of $S(n)$ for small $n$, Algorithm M, and the other exercises.
 
 ### Notes and history
 

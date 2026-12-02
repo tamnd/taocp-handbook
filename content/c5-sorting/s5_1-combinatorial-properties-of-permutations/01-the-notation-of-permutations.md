@@ -113,7 +113,7 @@ The opening text of Section 5.1 has no exercise. The exercises of the section ar
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 file yet. Mathlib has the permutations of a finite type as `Equiv.Perm`, the count `Fintype.card_perm`, the sign `Equiv.Perm.sign` with the rules `Equiv.Perm.sign_mul` and `Equiv.Perm.sign_inv`, and the cycle type `Equiv.Perm.cycleType`. The definition of the sign in Mathlib is not the formula $(-1)^{n-c}$ but a homomorphism to the units of the integers, so the theorem of this chapter is a statement about inversions that has to be proved as a bridge. The items of this chapter are not stated in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has no file for the opening text of Section 5.1, so the items of this chapter are not stated in Lean yet. The next sections have files: `TAOCP/V3/S5_1_1.lean` for the inversions of a permutation, as `TAOCP.S5_1_1.inv`, and `TAOCP/V3/S5_1_2.lean`, `TAOCP/V3/S5_1_3.lean` and `TAOCP/V3/S5_1_4.lean`. They are described in the Lean paragraphs of those chapters. Mathlib has the permutations of a finite type as `Equiv.Perm`, the count `Fintype.card_perm`, the sign `Equiv.Perm.sign` with the rules `Equiv.Perm.sign_mul` and `Equiv.Perm.sign_inv`, and the cycle type `Equiv.Perm.cycleType`. The definition of the sign in Mathlib is not the formula $(-1)^{n-c}$ but a homomorphism to the units of the integers, so the theorem of this chapter is a statement about inversions that has to be proved as a bridge.
 
 ### Notes and history
 

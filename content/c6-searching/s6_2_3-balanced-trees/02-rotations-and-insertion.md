@@ -49,7 +49,7 @@ Node: 6.2.3-def-double-rotation · Lean: not yet stated
 
 **Lemma C6.6.2.3.10 (a rotation keeps the order).** A single or a double rotation of a binary search tree gives a binary search tree with the same keys, and the same symmetric order.
 
-Node: 6.2.3-lem-rotation-order · Lean: not yet stated
+Node: 6.2.3-lem-rotation-order · Lean: `TAOCP.S6_2_3.balL_inorder` (partial)
 
 *Proof.* Let $a=+1$ and write the subtree as `A(α,B(β,γ))`, where $\alpha,\beta,\gamma$ are subtrees. Its symmetric order is $\alpha,A,\beta,B,\gamma$. After the single rotation the subtree is `B(A(α,β),γ)`, with the symmetric order $\alpha,A,\beta,B,\gamma$. The case $a=-1$ is the mirror image. A double rotation is two single rotations. $\square$
 
@@ -102,7 +102,7 @@ In the bracket form of this part, a node with a nonzero factor carries `[-]` or 
 
 **Algorithm C6.6.2.3.12 (rotate the heavy side).** Input: a node $A$ with the factor $h\in\{-1,+1\}$ whose subtree on the side $h$ is two levels higher than the other side, and the child $B=\text{link}(h,A)$. Output: the new root of the subtree, with the factors of $A$, $B$ and $P$ set.
 
-Node: 6.2.3-alg-repair · Lean: not yet stated
+Node: 6.2.3-alg-repair · Lean: `TAOCP.S6_2_3.BTree.balL` (partial)
 
 *The idea.* If the child leans the same way, one rotation lifts it. If the child leans the other way, the grandchild $P$ is lifted by two rotations. The case of a child with the factor $0$ cannot happen after an insertion, but it can after a deletion, so the algorithm handles it.
 
@@ -141,7 +141,7 @@ function rotate_heavy(A, h):
 
 **Algorithm C6.6.2.3.13 (search and insertion in a balanced tree).** Input: a nonempty balanced tree with a header node $H$ whose right link is the root, and a key $K$. Output: the node of $K$ if it was in the tree, otherwise the tree with a new node for $K$, balanced. The header holds the height of the tree in a field $H.height$.
 
-Node: Algorithm 6.2.3A · Lean: not yet stated
+Node: Algorithm 6.2.3A · Lean: `TAOCP.S6_2_3.BTree.ins` (partial)
 
 *The idea.* The search goes down the tree and remembers $S$, the last node seen with a nonzero factor, and its parent $T$. When the new node is linked, the factors from $S$ downwards are set to the side of the path. Then the three rules of the theorem apply at $S$.
 
@@ -392,7 +392,7 @@ The table of all $33$ exercises of Section 6.2.3 is in the fifth file. Exercises
 
 ### Lean
 
-Mathlib has no balanced tree of this kind. A search of the Mathlib sources for the name AVL found no file. The rotations, the insertion and the theorem are not stated in Lean yet.
+The file `TAOCP/V3/S6_2_3.lean` of tamnd/taocp-lean at main (commit 978c0ec) has Algorithm A as the pure function `TAOCP.S6_2_3.BTree.ins`. It rebalances with `TAOCP.S6_2_3.BTree.balL` and `TAOCP.S6_2_3.BTree.balR`, which do a single or a double rotation. The rotations keep the symmetric order (`TAOCP.S6_2_3.balL_inorder`, `TAOCP.S6_2_3.balR_inorder`) and the balance (`TAOCP.S6_2_3.balL_spec`, `TAOCP.S6_2_3.balR_spec`). Insertion keeps the tree balanced and raises the height by at most one (`TAOCP.S6_2_3.ins_spec`). It also keeps the symmetric order sorted and adds exactly the new key (`TAOCP.S6_2_3.ins_inorder_sorted`, `TAOCP.S6_2_3.mem_inorder_ins`, `TAOCP.S6_2_3.ins_correct`). These statements are partial for the nodes of this part: the Lean code compares heights and does not store balance factors, it does not count the rotations, and it does not state when the height grows. The separate definitions of the rotations, the example run and the MIX program are not stated.
 
 ### Notes and history
 

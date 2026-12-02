@@ -213,7 +213,7 @@ The table lists the 13 exercises of Section 5.2. The ratings and markers come fr
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this chapter are not stated in Lean yet. Mathlib states what a sort must achieve for lists. The theorem `List.perm_insertionSort` says that the result is a permutation of the input, and `List.pairwise_insertionSort` says that it is sorted (file `Mathlib/Data/List/Sort.lean`). A statement of the stable rank and of the counting algorithms is still to be written.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has no file for the opening text of Section 5.2, so the items of this chapter are not stated in Lean yet. The sections that follow have files, `TAOCP/V3/S5_2_1.lean` to `TAOCP/V3/S5_2_5.lean`, and the sorts in them are stated as functions on lists or arrays, with the theorems that the result is a sorted permutation of the input (for example `TAOCP.S5_2_1.isort_sorted` and `TAOCP.S5_2_1.isort_perm`). Mathlib states the same for its insertion sort: `List.perm_insertionSort` says that the result is a permutation of the input, and `List.pairwise_insertionSort` says that it is sorted (file `Mathlib/Data/List/Sort.lean`). A statement of the stable rank and of the counting algorithms of this chapter is still to be written.
 
 ### Notes and history
 

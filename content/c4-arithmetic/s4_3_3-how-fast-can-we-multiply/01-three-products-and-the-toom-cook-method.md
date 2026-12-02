@@ -31,7 +31,7 @@ Let $T(n)$ be the number of elementary operations that a method needs to multipl
 
 **Theorem C4.4.3.3.1 (the identity of three products, TAOCP Section 4.3.3, eq. (2)).** Let $u=2^nU_1+U_0$ and $v=2^nV_1+V_0$ with $0\le U_0,U_1,V_0,V_1<2^n$. Then $uv=(2^{2n}+2^n)U_1V_1+2^n(U_1-U_0)(V_0-V_1)+(2^n+1)U_0V_0$.
 
-Node: 4.3.3-eq-three-products · Lean: not yet stated
+Node: 4.3.3-eq-three-products · Lean: `TAOCP.S4_3_3.karatsuba_identity`, `TAOCP.S4_3_3.karatsuba_ring`
 
 *Proof.* The right side is $2^{2n}U_1V_1+2^n\bigl(U_1V_1+(U_1-U_0)(V_0-V_1)+U_0V_0\bigr)+U_0V_0$. The inner sum is $U_1V_1+U_1V_0-U_1V_1-U_0V_0+U_0V_1+U_0V_0=U_1V_0+U_0V_1$. So the right side is $2^{2n}U_1V_1+2^n(U_1V_0+U_0V_1)+U_0V_0=uv$. $\square$
 
@@ -39,7 +39,7 @@ Node: 4.3.3-eq-three-products · Lean: not yet stated
 
 **Theorem C4.4.3.3.2 (the cost of the three-product recursion, TAOCP Section 4.3.3, eqs. (3) to (5)).** Let $T$ be a nondecreasing function with $T(2n)\le3T(n)+cn$ for all $n\ge1$, where the constant $c$ satisfies $T(2)\le c$. Then $T(2^k)\le c(3^k-2^k)$ for $k\ge1$, and $T(n)<3c\,n^{\lg3}$ for every $n\ge2$.
 
-Node: 4.3.3-thm-split-cost · Lean: not yet stated
+Node: 4.3.3-thm-split-cost · Lean: `TAOCP.S4_3_3.costBound_succ`, `TAOCP.S4_3_3.costBound_closed`, `TAOCP.S4_3_3.kcost_le_rpow` (partial)
 
 *Proof.* For $k=1$ the claim is $T(2)\le c(3-2)=c$. If it holds for $k$, then $T(2^{k+1})\le3c(3^k-2^k)+c2^k=c(3^{k+1}-2\cdot2^k)=c(3^{k+1}-2^{k+1})$. For $n\ge2$ let $k=\lceil\lg n\rceil$. Then $T(n)\le T(2^k)<c\,3^k$, and $3^k<3\cdot3^{\lg n}=3n^{\lg3}$ because $k<\lg n+1$. $\square$
 
@@ -55,7 +55,7 @@ Node: Theorem 4.3.3A · Lean: not yet stated
 
 **Theorem C4.4.3.3.4 (interpolation by differences, TAOCP Section 4.3.3, eqs. (14) to (19)).** Let $W(x)$ be a polynomial of degree less than $m$. Define the falling powers $x^{\underline k}=x(x-1)\cdots(x-k+1)$. Then $W(x)=\sum_{k<m}a_kx^{\underline k}$ with $a_k=\Delta^kW(0)/k!$, where $\Delta W(x)=W(x+1)-W(x)$. If the coefficients of $W$ are integers, then every $a_k$ is an integer, and if they are nonnegative, every $a_k$ is nonnegative.
 
-Node: 4.3.3-thm-newton-interp · Lean: not yet stated
+Node: 4.3.3-thm-newton-interp · Lean: `TAOCP.S4_3_3.toom3_newton`, `TAOCP.S4_3_3.toom3_interpolation` (partial)
 
 *Proof.* The falling powers form a basis of the polynomials of degree below $m$, since $x^{\underline k}$ has degree $k$ and leading coefficient 1. Next, $\Delta x^{\underline j}=j\,x^{\underline{j-1}}$, so $\Delta^kx^{\underline j}=j^{\underline k}x^{\underline{j-k}}$. At $x=0$ the value $0^{\underline{j-k}}$ is 0 unless $j=k$, and it is 1 for $j=k$. So $\Delta^kW(0)=k!\,a_k$. Write $W(x)=\sum_lW_lx^l$ and note $x^l=\sum_k{l\brace k}x^{\underline k}$ with the Stirling numbers of the second kind (Section 1.2.6 of TAOCP). Then $a_k=\sum_lW_l{l\brace k}$, an integer, and nonnegative when all $W_l\ge0$. $\square$
 
@@ -75,7 +75,7 @@ Here $q_{k+1}=r_kq_k$ turns $(2r_k+1)q_k$ into $(2+1/r_k)q_{k+1}$, and $q_kr_k^2
 
 **Algorithm C4.4.3.3.6 (the recursive product by three half-size products).** Input: nonnegative integers $u,v<2^N$ with $N$ a power of 2. Output: $uv$.
 
-Node: 4.3.3-alg-split · Lean: not yet stated
+Node: 4.3.3-alg-split · Lean: `TAOCP.S4_3_3.kmulK`, `TAOCP.S4_3_3.kmul`, `TAOCP.S4_3_3.kmulK_eq`, `TAOCP.S4_3_3.kmul_eq`
 
 *The idea.* Apply the identity. Take the absolute values of the two differences, since each is below $2^h$ in size and so fits in $h$ bits, and fix the sign at the end.
 
@@ -146,7 +146,7 @@ where the column after pass $j$ lists $a[j],\ldots,a[4]$ and the first entry of 
 
 **Algorithm C4.4.3.3.8 (the recursive Toom-Cook product with growing splitting).** Input: $n$-bit numbers $u,v$. Output: $uv$. The algorithm works with two sequences defined by $Q_0=Q_1=4$, $R_0=R_1=2$, and for $k\ge1$: $Q_{k+1}=Q_k+R_k$ and $R_k=\lfloor\sqrt{Q_k}\rfloor$ (so $R_{k+1}=\lfloor\sqrt{Q_{k+1}}\rfloor$). Put $q_k=2^{Q_k}$ and $r_k=2^{R_k}$. Then $q_{k+1}=r_kq_k$ for $k\ge1$.
 
-Node: 4.3.3-alg-toom · Lean: not yet stated
+Node: 4.3.3-alg-toom · Lean: `TAOCP.S4_3_3.tQ`, `TAOCP.S4_3_3.tR`, `TAOCP.S4_3_3.tq`, `TAOCP.S4_3_3.tr`, `TAOCP.S4_3_3.tq_ineq` (partial)
 
 *The table.* The first values are
 
@@ -202,7 +202,7 @@ The exercises of this file are Exercise 4.3.3-1 (the identity in radix 10), Exer
 
 ### Lean
 
-Nothing of this file is stated in the handbook's Lean project yet. The identity of three products, the cost recurrence and TAOCP Theorems 4.3.3A and 4.3.3B are not yet stated.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_3_3.lean`, in the namespace `TAOCP.S4_3_3`. All its theorems are proved, with no `sorry`. The identity of three products is `karatsuba_identity` over $\mathbb Z$ and `karatsuba_ring` over any commutative ring. The recursive product is `kmulK`, for numbers below $2^{2^k}$, and `kmul` for arbitrary numbers, and `kmulK_eq` and `kmul_eq` prove that they compute $uv$. The cost is stated in a fixed model of digit operations, not for an arbitrary nondecreasing $T$. In that model `costBound_succ` is the recurrence $T(2n)=3T(n)+8n$, `costBound_closed` gives the closed form, and `kcost_le_rpow` bounds the cost by $27m^{\lg3}$ for inputs of $m$ bits, so Theorem 4.3.3.3.2 is only partly covered. Toom-Cook is covered for $r=2$ only: `toom3_newton` and `toom3_interpolation` recover the product polynomial from its values at $0,\ldots,4$, and `toom3_example` checks the worked example. Of Algorithm T the file has the tables `tQ`, `tR`, `tq` and `tr` and the inequality `tq_ineq`, not the algorithm itself. Theorems 4.3.3A and 4.3.3B are not stated. The folders `TAOCP/Problems/S4_3_3` and `TAOCP/Solutions/S4_3_3` state and prove exercises 1, 2, 3, 6 and 9 of this section. Of these, exercises 1, 2 and 3 belong to this part.
 
 ### Notes and history
 

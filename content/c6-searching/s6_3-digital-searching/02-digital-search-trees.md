@@ -31,7 +31,7 @@ A trie spends a node of $M$ cells on a prefix, and most of the cells are empty. 
 
 **Definition C6.6.3.6 (digital search tree).** A digital search tree over the keys of a finite set $S$ of distinct bit strings is a binary tree with one key of $S$ in each node and every key of $S$ in some node, such that a node at depth $l$ with the key $x$ has in its left subtree only keys whose bit $l+1$ is $0$ and in its right subtree only keys whose bit $l+1$ is $1$.
 
-Node: 6.3-def-dst · Lean: not yet stated
+Node: 6.3-def-dst · Lean: `TAOCP.S6_3.Dst`
 
 *Explanation.* The root is at depth $0$. Both subtrees of a node at depth $l$ are examined by the bit $l+1$, so the rule uses the depth and not the key of the node. A tree is made from a sequence of keys by inserting them in order into the empty tree by the algorithm below.
 
@@ -65,7 +65,7 @@ Node: 6.3-lem-dst-gf · Lean: not yet stated
 
 **Algorithm C6.6.3.8 (search in a digital search tree).** Input: a digital search tree with the root `root`, and a key $K=a_1a_2\cdots$ of bits. Output: the node of $K$, or "absent".
 
-Node: 6.3-alg-dst-search · Lean: not yet stated
+Node: 6.3-alg-dst-search · Lean: `TAOCP.S6_3.Dst.search`
 
 *The idea.* At the node $x$ at depth $l$, test $K$ against the key of $x$. If they are equal, stop. Otherwise go left or right by the bit $a_{l+1}$.
 
@@ -103,7 +103,7 @@ function dst_search(K, root):
 
 **Algorithm C6.6.3.9 (insertion in a digital search tree).** Input: a digital search tree and a key $K$ not in it. Output: the tree with $K$ in a new node.
 
-Node: 6.3-alg-dst-insert · Lean: not yet stated
+Node: 6.3-alg-dst-insert · Lean: `TAOCP.S6_3.Dst.ins`
 
 *The idea.* Search as above, and put the new node at the empty link where the search stops.
 
@@ -135,7 +135,7 @@ The table of the $45$ exercises of Section 6.3 is in the sixth file.
 
 ### Lean
 
-The digital search tree and its algorithms are not stated in Lean yet.
+The file `TAOCP/V3/S6_3.lean` of tamnd/taocp-lean at main (commit 978c0ec) has the digital search tree for keys that are lists of bits as `TAOCP.S6_3.Dst`. The functions `TAOCP.S6_3.Dst.search` and `TAOCP.S6_3.Dst.ins` are the search and the insertion. The file proves that a search finds exactly the keys of the tree (`TAOCP.S6_3.Dst.search_iff`), that insertion adds exactly the new key (`TAOCP.S6_3.Dst.keys_ins`, `TAOCP.S6_3.Dst.wf_ins`), and that a tree built from a prefix-free list finds exactly its keys (`TAOCP.S6_3.Dst.search_ofList`). A search inspects at most one node more than the key has bits (`TAOCP.S6_3.Dst.cost_le`), and a tree of keys of at most $n$ bits has at most $n+1$ levels (`TAOCP.S6_3.Dst.height_le`). The generating function of the levels is not stated.
 
 ### Notes and history
 

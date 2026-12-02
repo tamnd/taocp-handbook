@@ -193,7 +193,7 @@ Exercises 1 to 6 concern binary search, 7 to 11 the uniform search, 12 and 13 Sh
 
 ### Lean
 
-The Fibonacci numbers are `Nat.fib` in Mathlib. The Fibonacci tree, the algorithm and the closed form of the theorem are not stated in Lean yet.
+The file `TAOCP/V3/S6_2_1.lean` of tamnd/taocp-lean at main (commit 978c0ec) does not state Fibonacci search or interpolation search. It uses the Fibonacci numbers `Nat.fib` of Mathlib for the number of leaves of the Thue trees (Exercise 6.2.1-28, see the first file of the section). The Fibonacci tree, the algorithms and the closed form of the theorem of this part are not stated in Lean yet.
 
 ### Notes and history
 

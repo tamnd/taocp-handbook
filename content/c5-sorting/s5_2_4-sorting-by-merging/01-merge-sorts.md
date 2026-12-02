@@ -34,7 +34,7 @@ This part of the chapter proves the exact mean cost of one merge, and then the c
 
 **Definition C5.5.2.4.1 (merge, TAOCP Section 5.2.4).** Let $x_1\le\cdots\le x_m$ and $y_1\le\cdots\le y_n$ be two ordered files, with $m,n\ge0$. A merge of them is the ordered file $z_1\le\cdots\le z_{m+n}$ that holds all their records. The merge is stable if, among records with equal keys, the records of $x$ come first, and each file keeps its own order.
 
-Node: 5.2.4-def-merge · Lean: not yet stated
+Node: 5.2.4-def-merge · Lean: `TAOCP.S5_2_4.merge`, `TAOCP.S5_2_4.merge_sorted`, `TAOCP.S5_2_4.merge_perm`, `TAOCP.S5_2_4.merge_filter_key`
 
 *Explanation.* Stability decides the case $x_i=y_j$: the record of $x$ is output first.
 
@@ -44,7 +44,7 @@ Node: 5.2.4-def-merge · Lean: not yet stated
 
 **Theorem C5.5.2.4.2 (the mean cost of a merge, TAOCP Exercise 5.2.4-2).** Let each of the $\binom{m+n}{m}$ ways to interleave the $m$ records of $x$ and the $n$ records of $y$ be equally likely. Then the mean number of comparisons of Algorithm C5.5.2.4.5 is $m+n-\frac m{n+1}-\frac n{m+1}$.
 
-Node: 5.2.4-thm-merge-mean · Lean: not yet stated
+Node: 5.2.4-thm-merge-mean · Lean: `TAOCP.S5_2_4.Ex2.statement`
 
 *Plan.* The cost is $m+n-t$. Find $E[t]$ by the tail probabilities.
 
@@ -56,7 +56,7 @@ Node: 5.2.4-thm-merge-mean · Lean: not yet stated
 
 **Theorem C5.5.2.4.3 (the cost of straight merge sort, TAOCP Section 5.2.4).** (a) If $N=2^k$, Algorithm C5.5.2.4.6 makes at least $\frac N2\lg N$ and at most $N\lg N-N+1$ comparisons, and both bounds are reached. (b) For every $N$, the largest number of comparisons is given by $c(1)=0$ and $c(N)=c(2^q)+c(N-2^q)+N-1$ for $2^q<N\le2^{q+1}$, with $c(2^q)$ from part (a). In the binary form $N=2^{e_1}+\cdots+2^{e_t}$ with $e_1>\cdots>e_t$, it is $1-2^{e_t}+\sum_{k=1}^{t}(e_k+k-1)2^{e_k}$.
 
-Node: 5.2.4-thm-merge-cost · Lean: not yet stated
+Node: 5.2.4-thm-merge-cost · Lean: `TAOCP.S5_2_4.mcost_le_clog`, `TAOCP.S5_2_4.Ex14.statement` (partial)
 
 *Plan.* Count the cost pass by pass with the bounds $\min(m,n)\le$ cost $\le m+n-1$ of one merge.
 
@@ -72,7 +72,7 @@ For the closed form, induct on the number $t$ of ones in $N$. For $t=1$ the form
 
 **Theorem C5.5.2.4.4 (passes of the merge sorts, TAOCP Section 5.2.4).** (a) Algorithm C5.5.2.4.6 makes $\lceil\lg N\rceil$ passes. (b) If the input has $r\ge1$ runs, Algorithm C5.5.2.4.7 makes at most $\lceil\lg r\rceil$ passes. (c) In both algorithms the comparisons of one pass are at most the number of records minus the number of merges, and the total is the sum over the passes.
 
-Node: 5.2.4-thm-passes · Lean: not yet stated
+Node: 5.2.4-thm-passes · Lean: `TAOCP.S5_2_4.bpasses_eq_clog` (partial)
 
 *Proof.* (a) After $j$ passes the run length is $2^j$, and the passes stop when $2^j\ge N$. (b) A pass turns $r$ runs into at most $\lceil r/2\rceil$ runs, because each pair becomes one run (or fewer, if merged runs join). By induction $\lceil\lceil r/2\rceil/2\rceil=\lceil r/4\rceil$, so after $j$ passes there are at most $\lceil r/2^j\rceil$ runs, and this is 1 for $j=\lceil\lg r\rceil$. (c) A merge of $m$ and $n$ records costs at most $m+n-1$, and a pass has one merge per pair. $\square$
 
@@ -84,7 +84,7 @@ Node: 5.2.4-thm-passes · Lean: not yet stated
 
 **Algorithm C5.5.2.4.5 (two-way merge, TAOCP Algorithm 5.2.4M).** Input: ordered files $x_1..x_m$ and $y_1..y_n$. Output: the stable merge $z$.
 
-Node: Algorithm 5.2.4M · Lean: not yet stated
+Node: Algorithm 5.2.4M · Lean: `TAOCP.S5_2_4.merge`, `TAOCP.S5_2_4.cmps`, `TAOCP.S5_2_4.min_le_cmps`, `TAOCP.S5_2_4.cmps_succ_le`
 
 *The idea.* Compare the two front keys, output the smaller (the one of $x$ on a tie), and advance. When a file ends, copy the rest of the other.
 
@@ -109,7 +109,7 @@ procedure Merge(x, m, y, n):
 
 **Algorithm C5.5.2.4.6 (straight two-way merge sort, TAOCP Algorithm 5.2.4S).** Input: $R_1..R_N$. Output: the records sorted stably.
 
-Node: Algorithm 5.2.4S · Lean: not yet stated
+Node: Algorithm 5.2.4S · Lean: `TAOCP.S5_2_4.bsort`, `TAOCP.S5_2_4.bsort_sorted`, `TAOCP.S5_2_4.bsort_perm`, `TAOCP.S5_2_4.bsort_filter_key`, `TAOCP.S5_2_4.bpasses_eq_clog`
 
 *The idea.* View the file as runs of length $p=1$. Merge each pair of neighbouring runs (the last run may be shorter, or alone, and then it is copied). Double $p$ until $p\ge N$.
 
@@ -236,32 +236,32 @@ The table lists the 23 exercises of Section 5.2.4. The ratings and markers come 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
 | 5.2.4-1 | 21 |  | a $k$-way merge | not yet stated | X3, Exercise 5.2.4-1 |
-| 5.2.4-2 | 24 | M | the mean and spread of the comparison count of a merge | not yet stated | X3, Exercise 5.2.4-2 |
-| 5.2.4-3 | 20 | ▶ | updating: a merge that discards records with a key found in the other file | not yet stated | X3, Exercise 5.2.4-3 |
+| 5.2.4-2 | 24 | M | the mean and spread of the comparison count of a merge | `TAOCP.S5_2_4.Ex2.statement` | X3, Exercise 5.2.4-2 |
+| 5.2.4-3 | 20 | ▶ | updating: a merge that discards records with a key found in the other file | `TAOCP.S5_2_4.Ex3.solved` | X3, Exercise 5.2.4-3 |
 | 5.2.4-4 | 21 |  | merge sorting and tree selection sorting | not yet stated | X3, Exercise 5.2.4-4 |
 | 5.2.4-5 | 21 | ▶ | the two indices never meet in two steps of natural merge | not yet stated | X3, Exercise 5.2.4-5 |
 | 5.2.4-6 | 22 |  | a permutation sorted by natural merge in two passes although it has many runs | not yet stated | X3, Exercise 5.2.4-6 |
-| 5.2.4-7 | 16 |  | the exact number of passes of straight merge | not yet stated | X3, Exercise 5.2.4-7 |
+| 5.2.4-7 | 16 |  | the exact number of passes of straight merge | `TAOCP.S5_2_4.Ex7.solved` | X3, Exercise 5.2.4-7 |
 | 5.2.4-8 | 22 |  | why the run counters work when $N$ is not a power of 2 | not yet stated | X3, Exercise 5.2.4-8 |
 | 5.2.4-9 | 24 |  | a MIX program for straight merge and its counts | not yet stated | X3, Exercise 5.2.4-9 |
 | 5.2.4-10 | 25 |  | straight merge in $\frac32N$ locations | not yet stated | X3, Exercise 5.2.4-10 |
-| 5.2.4-11 | 21 |  | whether list merge is stable | not yet stated | X3, Exercise 5.2.4-11 |
+| 5.2.4-11 | 21 |  | whether list merge is stable | `TAOCP.S5_2_4.Ex11.solved` | X3, Exercise 5.2.4-11 |
 | 5.2.4-12 | 22 | ▶ | list merge started with the runs of the input | not yet stated | X3, Exercise 5.2.4-12 |
 | 5.2.4-13 | 34 | ▶ M | the average time of list merge, and the time on a table of 16 keys | not yet stated | X3, Exercise 5.2.4-13 |
-| 5.2.4-14 | 24 | M | the largest number of comparisons of list merge from the binary form of $N$ | not yet stated | X3, Exercise 5.2.4-14 |
+| 5.2.4-14 | 24 | M | the largest number of comparisons of list merge from the binary form of $N$ | `TAOCP.S5_2_4.Ex14.statement` | X3, Exercise 5.2.4-14 |
 | 5.2.4-15 | 20 |  | list merge without redundant stores of links | not yet stated | X3, Exercise 5.2.4-15 |
 | 5.2.4-16 | 28 |  | a list merge by three-way merging | not yet stated | X3, Exercise 5.2.4-16 |
-| 5.2.4-17 | 20 |  | online merge sort with ordered subfiles of sizes given by the binary form of $N$ | not yet stated | X3, Exercise 5.2.4-17 |
+| 5.2.4-17 | 20 |  | online merge sort with ordered subfiles of sizes given by the binary form of $N$ | `TAOCP.S5_2_4.Ex17.statement` | X3, Exercise 5.2.4-17 |
 | 5.2.4-18 | 40 |  | merging two runs in linear time with a fixed small extra space | not yet stated | X3, Exercise 5.2.4-18 |
 | 5.2.4-19 | 26 |  | a railway network of $n$ stacks and all $2^n!$ permutations | not yet stated | X3, Exercise 5.2.4-19 |
 | 5.2.4-20 | 47 |  | how many stacks are needed for all permutations | not yet stated | X3, Exercise 5.2.4-20 |
-| 5.2.4-21 | 23 |  | counting inversions by list merge | not yet stated | X3, Exercise 5.2.4-21 |
+| 5.2.4-21 | 23 |  | counting inversions by list merge | `TAOCP.S5_2_4.Ex21.solved` | X3, Exercise 5.2.4-21 |
 | 5.2.4-22 | 28 |  | merge sort on keys of several words | not yet stated | X3, Exercise 5.2.4-22 |
 | 5.2.4-23 | 30 | M | the top-down recurrence $c(N)=c(\lceil N/2\rceil)+c(\lfloor N/2\rfloor)+f$ | not yet stated | X3, Exercise 5.2.4-23 |
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 file yet, and a search of its `TAOCP` folder for sorting found nothing, so the items of this part are not stated in Lean yet. The Lean core library defines the stable merge `List.merge` and the top-down merge sort `List.mergeSort` (file `Init/Data/List/Sort/Basic.lean`), and proves `List.mergeSort_perm` and `List.pairwise_mergeSort` (file `Init/Data/List/Sort/Lemmas.lean`), so the output of a merge sort is a sorted permutation of its input. Mathlib has `List.insertionSort` (file `Mathlib/Data/List/Sort.lean`), and the floor and ceiling logarithms `Nat.log` and `Nat.clog` (file `Mathlib/Data/Nat/Log.lean`), which state the pass count $\lceil\lg N\rceil$. The straight, natural and list merge sorts of this part, and the cost theorems, were not found in either library.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_2_4.lean`, in the namespace `TAOCP.S5_2_4`. It has no `sorry`. Records are elements of a type with a key into a linear order, as in Section 5.2.1. The file defines the two-way merge `TAOCP.S5_2_4.merge` with its comparison count `TAOCP.S5_2_4.cmps`, the top-down merge sort `TAOCP.S5_2_4.msort`, and the bottom-up merge sort `TAOCP.S5_2_4.bsort` (passes `TAOCP.S5_2_4.passRuns`, `TAOCP.S5_2_4.bu`). It proves that the merge of sorted lists is sorted, a permutation of the concatenation, and stable (`TAOCP.S5_2_4.merge_sorted`, `TAOCP.S5_2_4.merge_perm`, `TAOCP.S5_2_4.merge_filter_key`). The comparison count of a merge is between $\min(m,n)$ and $m+n-1$, and both bounds are reached (`TAOCP.S5_2_4.min_le_cmps`, `TAOCP.S5_2_4.cmps_succ_le`, `TAOCP.S5_2_4.exists_cmps_min`, `TAOCP.S5_2_4.exists_cmps_max`). Both sorts return a sorted, stable permutation of the input (`TAOCP.S5_2_4.msort_sorted`, `TAOCP.S5_2_4.msort_perm`, `TAOCP.S5_2_4.msort_filter_key`, `TAOCP.S5_2_4.bsort_sorted`, `TAOCP.S5_2_4.bsort_perm`, `TAOCP.S5_2_4.bsort_filter_key`). The top-down sort makes at most $N\lceil\lg N\rceil-2^{\lceil\lg N\rceil}+1$ comparisons (`TAOCP.S5_2_4.mcost_le_clog`), and the bottom-up sort makes $\lceil\lg N\rceil$ passes (`TAOCP.S5_2_4.bpasses_eq_clog`). The inversion count is computed during the top-down sort (`TAOCP.S5_2_4.msortInv_eq_invs`). The update merge is `TAOCP.S5_2_4.mergeU`, described by `TAOCP.S5_2_4.mem_mergeU` and `TAOCP.S5_2_4.mergeU_sorted`. Exercises 5.2.4-3, 7, 11 and 21 are stated and proved (`TAOCP.S5_2_4.Ex3.solved`, `TAOCP.S5_2_4.Ex7.solved`, `TAOCP.S5_2_4.Ex11.solved`, `TAOCP.S5_2_4.Ex21.solved`, files in `TAOCP/Solutions/S5_2_4/`). Exercises 2, 14 and 17 are only stated (`TAOCP.S5_2_4.Ex2.statement`, `TAOCP.S5_2_4.Ex14.statement`, `TAOCP.S5_2_4.Ex17.statement`, files in `TAOCP/Problems/S5_2_4/`), with no proof yet. Exercise 14 uses the list-merge model `TAOCP.S5_2_4.lsort` and its cost `TAOCP.S5_2_4.lcost`, and Exercise 17 uses the online sort `TAOCP.S5_2_4.onlineState`. The Node lines with "partial" name statements weaker than the item: the bounds of Theorem C5.5.2.4.3 are proved for the top-down sort only, and only part (a) of Theorem C5.5.2.4.4 is stated. Left out: Algorithm N (natural merge), Algorithm L on linked records, the MIX programs and their times, and the other exercises.
 
 
 ### Notes and history

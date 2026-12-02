@@ -33,7 +33,7 @@ In the text, a binary tree is written in bracket form. The empty tree is `.`. A 
 
 **Definition C6.6.2.3.1 (height and balance factor).** Let $T$ be a binary tree. The external nodes are the empty subtrees. The level of a node is the number of links from the root. The height $h(T)$ is the largest level of an external node. So $h(.)=0$ and $h(k(L,R))=1+\max(h(L),h(R))$. The balance factor of a node with the subtrees $L$ and $R$ is $h(R)-h(L)$.
 
-Node: 6.2.3-def-height · Lean: not yet stated
+Node: 6.2.3-def-height · Lean: `TAOCP.S6_2_3.BTree.height`
 
 *Example.* The tree `30(20(10,25),50(40,70))` has seven nodes. Each of the four leaves has two empty subtrees, so $h=1$ for a leaf. The nodes $20$ and $50$ have height $2$, the root has height $3$, and all balance factors are $0$.
 
@@ -41,7 +41,7 @@ Node: 6.2.3-def-height · Lean: not yet stated
 
 **Definition C6.6.2.3.2 (balanced tree).** A binary tree is balanced if every node has a balance factor in $\{-1,0,+1\}$. A balanced tree is also called an AVL tree.
 
-Node: 6.2.3-def-balanced · Lean: not yet stated
+Node: 6.2.3-def-balanced · Lean: `TAOCP.S6_2_3.BTree.IsBalanced`
 
 *Example.* The tree `40(20(10,.),60(50,70))` is balanced. The node $20$ has the balance factor $-1$, and the nodes $60$ and $40$ have $0$. Its height is $3$.
 
@@ -49,7 +49,7 @@ Node: 6.2.3-def-balanced · Lean: not yet stated
 
 **Definition C6.6.2.3.3 (Fibonacci tree).** The Fibonacci tree $T_h$ is defined by $T_0=.$, $T_1$ a single node, and for $h\ge2$ the tree $T_h$ with a root, the subtree $T_{h-1}$ on the left and the subtree $T_{h-2}$ on the right.
 
-Node: 6.2.3-def-fibonacci-tree · Lean: not yet stated
+Node: 6.2.3-def-fibonacci-tree · Lean: `TAOCP.S6_2_3.BTree.fibTree`
 
 *Example.* $T_2$ is `b(a,.)` and $T_3$ is `c(b(a,.),d)`. They have $2$ and $4$ nodes.
 
@@ -57,7 +57,7 @@ Node: 6.2.3-def-fibonacci-tree · Lean: not yet stated
 
 **Lemma C6.6.2.3.4 (Fibonacci trees are balanced).** For $h\ge0$ the tree $T_h$ is balanced, has the height $h$, and has exactly $F_{h+2}-1$ nodes, where $F_0=0$, $F_1=1$, $F_{k+2}=F_{k+1}+F_k$.
 
-Node: 6.2.3-lem-fibonacci-tree · Lean: not yet stated
+Node: 6.2.3-lem-fibonacci-tree · Lean: `TAOCP.S6_2_3.fibTree_spec`
 
 *Proof.* The claim is clear for $h=0$ ($0$ nodes, $F_2-1=0$) and $h=1$ ($1$ node, $F_3-1=1$). For $h\ge2$, assume it for $h-1$ and $h-2$. The subtrees of the root are balanced and have the heights $h-1$ and $h-2$, so the root has the balance factor $-1$ and the height is $1+(h-1)=h$. The number of nodes is $1+(F_{h+1}-1)+(F_h-1)=F_{h+2}-1$. $\square$
 
@@ -67,7 +67,7 @@ Node: 6.2.3-lem-fibonacci-tree · Lean: not yet stated
 
 **Lemma C6.6.2.3.5 (the fewest nodes for a height, added by C6).** A balanced tree of height $h$ has at least $F_{h+2}-1$ nodes, and the Fibonacci tree $T_h$ has exactly $F_{h+2}-1$ nodes.
 
-Node: 6.2.3-lemma-minimum-tree · Lean: not yet stated
+Node: 6.2.3-lemma-minimum-tree · Lean: `TAOCP.S6_2_3.theorem_A`
 
 *Example.* A balanced tree of height $5$ has at least $F_7-1=12$ nodes. So a balanced tree with $11$ nodes has the height $4$ at most.
 
@@ -78,7 +78,7 @@ Node: 6.2.3-lemma-minimum-tree · Lean: not yet stated
 **Theorem C6.6.2.3.6 (height of a balanced tree, TAOCP Theorem 6.2.3A).** Let a balanced tree have $N$ internal nodes and the height $h$. Then
 $$\lg(N+1)\le h<1.4405\,\lg(N+2)-0.3277.$$
 
-Node: Theorem 6.2.3A · Lean: not yet stated
+Node: Theorem 6.2.3A · Lean: `TAOCP.S6_2_3.height_lt_logb` (partial)
 
 *Explanation.* A balanced tree is never much taller than the complete tree. The factor $1.4405$ means that a search in it makes at most about $44$ percent more comparisons than the best tree, up to a small constant.
 
@@ -170,27 +170,7 @@ The table of all $33$ exercises of Section 6.2.3 is in the fifth file. Exercises
 
 ### Lean
 
-Mathlib has the Fibonacci numbers as `Nat.fib` with the recurrence `Nat.fib_add_two`. The next block defines the least number of nodes of a balanced tree of height $h$ by its recurrence, and proves the form $\text{minNodes}(h)+1=F_{h+2}$ used in the proof of the theorem. The block compiles with the Mathlib of the project, and the last line checks $\text{minNodes}(7)=33=F_9-1$. The definitions of the balanced tree and of the height are not stated in Lean yet.
-
-```lean
-def minNodes : ℕ → ℕ
-  | 0 => 0
-  | 1 => 1
-  | (h + 2) => minNodes (h + 1) + minNodes h + 1
-
-theorem minNodes_add_one : ∀ h : ℕ, minNodes h + 1 = Nat.fib (h + 2)
-  | 0 => by simp [minNodes]
-  | 1 => by decide
-  | (h + 2) => by
-    have h1 : minNodes (h + 1) + 1 = Nat.fib (h + 3) := minNodes_add_one (h + 1)
-    have h0 := minNodes_add_one h
-    have e : Nat.fib (h + 2 + 2) = Nat.fib (h + 2) + Nat.fib (h + 3) := Nat.fib_add_two
-    rw [e]
-    simp only [minNodes]
-    omega
-
-example : minNodes 7 = 33 := by decide
-```
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S6_2_3.lean`, in the namespace `TAOCP.S6_2_3`. Every statement in it is proved, with no `sorry`. The type `TAOCP.S6_2_3.BTree` has a label at each internal node, with `TAOCP.S6_2_3.BTree.height` (zero for the empty tree), `TAOCP.S6_2_3.BTree.size` and `TAOCP.S6_2_3.BTree.IsBalanced`. The Fibonacci tree of the book of height $h$ is `TAOCP.S6_2_3.BTree.fibTree h`. The file proves that it is balanced with $F_{h+2}-1$ nodes (`TAOCP.S6_2_3.fibTree_spec`), that a balanced tree of height $h$ has at least $F_{h+2}-1$ nodes (`TAOCP.S6_2_3.fib_le_size_succ`), and that this is the least size for the height (`TAOCP.S6_2_3.theorem_A`). The bound $h<\log_\varphi(N+2)+\log_\varphi\sqrt5-2$ is `TAOCP.S6_2_3.height_lt_logb`, and $N+1\le 2^h$ is `TAOCP.S6_2_3.size_succ_le_two_pow`. The Node line of Theorem 6.2.3A says "partial" because the Lean bounds are in this form, not as $1.4405\lg(N+2)-0.3277$. The counting by height and the table are not stated. The other parts say what else the file has: rotations and insertion in the second part, and weight balance in the fifth. Deletion, rank, concatenation and splitting, 2-3 trees, splay trees and treaps are left out. The exercises stated in Lean are 6.2.3-3, 4, 5, 10 and 24, in `TAOCP/Problems/S6_2_3/`. Exercises 4 and 24 have proofs in `TAOCP/Solutions/S6_2_3/`. Exercises 3, 5 and 10 are only stated. The Node lines of this section that have no Lean name say "not yet stated".
 
 ### Notes and history
 

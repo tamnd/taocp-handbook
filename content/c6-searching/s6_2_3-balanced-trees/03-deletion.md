@@ -156,7 +156,7 @@ The table of all exercises of Section 6.2.3 is in the fifth file.
 
 ### Lean
 
-The deletion of a balanced tree is not stated in Lean yet.
+The file `TAOCP/V3/S6_2_3.lean` of tamnd/taocp-lean at main (commit 978c0ec) leaves out deletion from a balanced tree. It is not stated in Lean yet.
 
 ### Notes and history
 

@@ -31,7 +31,7 @@ A search tree of 6.2 compares the argument with whole keys. A trie reads the arg
 
 **Definition C6.6.3.1 (trie).** Let $M\ge2$, let $S$ be a finite set of strings over $\{0,\ldots,M-1\}$ none of which is a prefix of another, and let all strings of $S$ agree in their first $l$ digits; the trie $T(S,l)$ is empty if $S=\emptyset$, is a leaf holding the key if $|S|=1$, and is, if $|S|\ge2$, an internal node of level $l$ with $M$ subtrees $T(S_0,l+1),\ldots,T(S_{M-1},l+1)$ where $S_d$ is the set of strings of $S$ whose digit $l+1$ is $d$; the trie of $S$ is $T(S,0)$.
 
-Node: 6.3-def-trie · Lean: not yet stated
+Node: 6.3-def-trie · Lean: `TAOCP.S6_3.Trie`
 
 *Explanation.* An internal node is an array of $M$ cells indexed by a digit. Each cell holds a pointer to a subtree, a key, or the mark "empty". An internal node exists only where at least two keys share the prefix read so far, so the number of internal nodes is the number of prefixes shared by at least two keys, counting the empty prefix.
 
@@ -55,7 +55,7 @@ Node: 6.3-lem-trie-cost · Lean: not yet stated
 
 **Algorithm C6.6.3.3 (trie search).** Input: a trie with the root `root` over the digits $0,\ldots,M-1$, and a key $K=a_1\cdots a_n$. Output: "found" or "absent". A cell `node[x][d]` is empty, a pointer to a node, or a key.
 
-Node: 6.3-alg-trie-search · Lean: not yet stated
+Node: 6.3-alg-trie-search · Lean: `TAOCP.S6_3.Trie.search`
 
 *The idea.* Walk down from the root, taking the digit of the level as the index. If the cell is empty, the prefix read is in no key. If the cell holds a key, one comparison decides.
 
@@ -95,7 +95,7 @@ function trie_search(K, root):
 
 **Algorithm C6.6.3.4 (trie insertion).** Input: a trie and a key $K$ that is not in it. Output: the trie of $S\cup\{K\}$.
 
-Node: 6.3-alg-trie-insert · Lean: not yet stated
+Node: 6.3-alg-trie-insert · Lean: `TAOCP.S6_3.Trie.ins`
 
 *The idea.* Search for $K$. If the search ends at an empty cell, put $K$ there. If it ends at a leaf holding a key $K'$, replace the leaf by a new node, and repeat while $K$ and $K'$ have the same next digit, so that each shared digit makes one node.
 
@@ -161,7 +161,7 @@ The table of the $45$ exercises of Section 6.3 is in the sixth file.
 
 ### Lean
 
-The trie and its algorithms are not stated in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S6_3.lean`, in the namespace `TAOCP.S6_3`. Every statement in it is proved, with no `sorry`. Keys are lists of digits over an alphabet. The type `TAOCP.S6_3.Trie` has null links, leaves that hold a whole key, and nodes with one link for each digit. The function `TAOCP.S6_3.Trie.search` is the search of Algorithm T, and `TAOCP.S6_3.Trie.ins` is insertion, which pushes two keys down until their digits differ (`TAOCP.S6_3.Trie.split`). The invariant `TAOCP.S6_3.Trie.WF` says that every key below a path starts with that path and that every node has a key below it. The file proves that a search finds exactly the keys of the trie (`TAOCP.S6_3.Trie.search_iff`). It also proves that insertion adds exactly the new key (`TAOCP.S6_3.Trie.keys_ins`, `TAOCP.S6_3.Trie.wf_ins`), that a trie built from a prefix-free list finds exactly the keys of the list (`TAOCP.S6_3.Trie.search_ofList`), and that its depth is at most the longest key length (`TAOCP.S6_3.Trie.depth_le`). Insertion needs that no key is a prefix of another, which is `TAOCP.S6_3.PrefixFree`. The packed trie, the counts of nodes and inspections, and the mean costs are not stated. The other parts say what else the file has: digital search trees in the second part and the exercises in the sixth. Patricia is left out. The Node lines of this section that have no Lean name say "not yet stated".
 
 ### Notes and history
 

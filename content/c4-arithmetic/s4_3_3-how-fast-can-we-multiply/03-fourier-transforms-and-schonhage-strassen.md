@@ -169,7 +169,7 @@ Exercise 4.3.3-8 asks whether the bit reversal in the transform can be ignored. 
 
 ### Lean
 
-The statements of this file are not yet stated in Lean. Every Node line above says so.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_3_3.lean`, in the namespace `TAOCP.S4_3_3`. All its theorems are proved, with no `sorry`. Little of this part is covered. The only theorem about the transform is `dft_power`, which is Exercise 4.3.3-9: replacing $\omega$ by $\omega^q$ in the transform gives the transform at the index $(qs)\bmod K$. It is stated and proved in `TAOCP/Problems/S4_3_3/Ex9.lean` and `TAOCP/Solutions/S4_3_3/Ex9.lean`. The definitions, the convolution theorems, the ring $\mathbb Z/(2^m+1)$, the precision theorem and the two algorithms have no Lean name, so every Node line above says that it is not yet stated.
 
 ### Notes and history
 

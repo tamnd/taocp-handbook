@@ -29,7 +29,7 @@ Open addressing keeps every key in the table itself, with no links. A key that f
 
 **Definition C6.6.4.21 (open addressing, TAOCP Section 6.4).** A table of $M$ cells holds the keys. A *probe sequence* of a key $K$ is a permutation $p_0(K),p_1(K),\ldots,p_{M-1}(K)$ of the cell numbers $\{0,\ldots,M-1\}$ with $p_0(K)=h(K)$. To search for $K$, probe $p_0,p_1,\ldots$ until a cell holds $K$ (success) or is empty (failure). To insert an absent $K$, put it in the empty cell where the search failed. A *linear probe sequence* is $p_j(K)=(h(K)+j)\bmod M$.
 
-Node: 6.4-def-open · Lean: not yet stated
+Node: 6.4-def-open · Lean: `TAOCP.S6_4.search`
 
 *Explanation.* The insertion rule makes the search rule correct: the cells before the cell of a key in its own sequence were occupied when the key was inserted, and keys never move, so they are still occupied. The search for a key therefore never meets an empty cell before it finds the key.
 
@@ -157,7 +157,7 @@ Node: 6.4-thm-one-empty-cell · Lean: not yet stated
 
 **Algorithm C6.6.4.28 (linear probing: search and insert, after TAOCP Algorithm 6.4L).** Input: the table `T[0..M-1]` (empty cells hold `nil`), the number $N$ of occupied cells with $N<M$, a key $K$ and the hash function $h$. Output: the cell of $K$. If $K$ was absent, it is inserted, and $N$ grows by $1$.
 
-Node: Algorithm 6.4L · Lean: not yet stated
+Node: Algorithm 6.4L · Lean: `TAOCP.S6_4.probeL` (partial)
 
 *The idea.* Walk forward from $h(K)$ over occupied cells. The first empty cell is the place of $K$ if $K$ is absent.
 
@@ -213,7 +213,7 @@ The table of all $78$ exercises of Section 6.4 is in the last file of this chapt
 
 ### Lean
 
-Linear probing and Theorems 6.4P and 6.4K are not stated in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S6_4.lean`, in the namespace `TAOCP.S6_4`. Every statement in it is proved, with no `sorry`. It models open addressing with the cells `ZMod M`, a table as a map `ZMod M → Option α`, and a probe sequence `p k t` for each key. The functions `TAOCP.S6_4.search`, `TAOCP.S6_4.put` and `TAOCP.S6_4.build` follow Algorithms L and D. Linear probing is the probe sequence `TAOCP.S6_4.probeL h`, which tries the cells $h(k)-t$. The invariant `TAOCP.S6_4.Good` says that every key sits at a cell of its own sequence and that all earlier cells of the sequence are occupied. The induction `TAOCP.S6_4.build_spec` shows that insertion keeps it. From it the file proves that after at most $M$ insertions a search succeeds exactly for the keys inserted (`TAOCP.S6_4.algL_found_iff`), and that an absent key ends at an empty cell while the table is not full (`TAOCP.S6_4.algL_vacant`). The model fills all $M$ cells, so the overflow rule of Algorithm L at $N=M-1$ is not modelled. For the counting of hash sequences, the number of sequences of $N$ addresses that leave cell $0$ empty satisfies $M f(M,N)=(M-N)M^N$ (`TAOCP.S6_4.lp_empty_count_mul`), and as a probability $f(M,N)=(1-N/M)M^N$ (`TAOCP.S6_4.lp_empty_prob`). Theorem 6.4P, the carry sequence, Theorem 6.4K and the programs are not stated. The Node lines of this section that have no Lean name say "not yet stated". The other parts say what else the file has: deletion in the fourth part and uniform probing in the fifth.
 
 ### Notes and history
 

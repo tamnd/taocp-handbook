@@ -40,7 +40,7 @@ The last part allows equal keys. The mean number of runs of a multiset needs onl
 
 **Definition C5.5.1.3.1 (run, descent and Eulerian number, TAOCP Section 5.1.3, eq. (1)).** Let $a_1a_2\ldots a_n$ be a sequence of numbers with $n\ge1$. A descent is an index $j$ with $1\le j<n$ and $a_j>a_{j+1}$. A run is a maximal block $a_i\ldots a_j$ with $a_l\le a_{l+1}$ for $i\le l<j$. The sequence is cut into runs by the descents, so it has one run more than it has descents. For $n\ge0$ and $k\ge0$ the Eulerian number $\left\langle{n\atop k}\right\rangle$ is the number of permutations of $\{1,\ldots,n\}$ with exactly $k$ descents. For $n=0$ the empty permutation has no descent, so $\left\langle{0\atop k}\right\rangle=\delta_{k0}$.
 
-Node: 5.1.3-def-run · Lean: not yet stated
+Node: 5.1.3-def-run · Lean: `TAOCP.S5_1_3.des`, `TAOCP.S5_1_3.asc`, `TAOCP.S5_1_3.eulerian` (partial)
 
 *Explanation.* For distinct numbers a run is a maximal increasing block. With equal numbers allowed (the last part of the chapter) the block may stay level. The word "ascending" is used for both. The Eulerian number counts permutations with $k$ descents and so with $k+1$ runs.
 
@@ -50,7 +50,7 @@ Node: 5.1.3-def-run · Lean: not yet stated
 
 **Theorem C5.5.1.3.2 (recurrence, symmetry and sum, TAOCP Section 5.1.3, eqs. (2) to (7)).** For $n\ge1$ and every integer $k$: (a) $\left\langle{n\atop k}\right\rangle=(k+1)\left\langle{n-1\atop k}\right\rangle+(n-k)\left\langle{n-1\atop k-1}\right\rangle$. (b) $\left\langle{n\atop k}\right\rangle=\left\langle{n\atop n-1-k}\right\rangle$. (c) $\sum_k\left\langle{n\atop k}\right\rangle=n!$, $\left\langle{n\atop0}\right\rangle=1$ and $\left\langle{n\atop n-1}\right\rangle=1$, $\left\langle{n\atop n}\right\rangle=0$.
 
-Node: 5.1.3-thm-recurrence · Lean: not yet stated
+Node: 5.1.3-thm-recurrence · Lean: `TAOCP.S5_1_3.eulerianRecurrence` (stated only), `TAOCP.S5_1_3.eulerian_symm`, `TAOCP.S5_1_3.sum_eulerian` (partial)
 
 *Explanation.* Part (a) says that a table of the numbers is built row by row, with a weight $k+1$ on the entry above and a weight $n-k$ on the entry above and to the left. Table 1 is made this way.
 
@@ -112,7 +112,7 @@ Node: 5.1.3-thm-euler · Lean: not yet stated
 
 **Theorem C5.5.1.3.5 (mean and variance of the number of runs, TAOCP Section 5.1.3, eqs. (14) and (15)).** Let $R$ be the number of runs of a random permutation of $\{1,\ldots,n\}$, all $n!$ permutations equally likely. Then the mean of $R$ is $(n+1)/2$ for $n\ge1$, and the variance of $R$ is $(n+1)/12$ for $n\ge2$.
 
-Node: 5.1.3-thm-moments · Lean: not yet stated
+Node: 5.1.3-thm-moments · Lean: `TAOCP.S5_1_3.two_mul_sum_runs` (partial)
 
 *Explanation.* The number of runs is $1+\sum_{j=1}^{n-1}I_j$, where $I_j=1$ if $a_j>a_{j+1}$ and $I_j=0$ otherwise. The mean and the variance need only the chance that one pair, and two overlapping pairs, are in a given order.
 
@@ -339,7 +339,7 @@ The table lists the 29 exercises of Section 5.1.3. The ratings and markers come 
 | 5.1.3-14 | 18 | M | the symmetry map applied to one given permutation | not yet stated | not yet in X3 |
 | 5.1.3-15 | 21 | ▶ M | the mean number of alternating runs | not yet stated | not yet in X3 |
 | 5.1.3-16 | 30 | M | a recurrence for alternating runs, and their variance | not yet stated | not yet in X3 |
-| 5.1.3-17 | 25 | M | binary sequences with a given number of runs | not yet stated | not yet in X3 |
+| 5.1.3-17 | 25 | M | binary sequences with a given number of runs | `TAOCP.S5_1_3.Ex17.statement` | not yet in X3 |
 | 5.1.3-18 | 28 | M | sequences with bounded entries, by descents and by distinct values | not yet stated | not yet in X3 |
 | 5.1.3-19 | 26 | ▶ M | nonattacking rooks below the main diagonal | not yet stated | not yet in X3 |
 | 5.1.3-20 | 21 | ▶ M | the number of readings and its link to runs | not yet stated | not yet in X3 |
@@ -355,7 +355,7 @@ The table lists the 29 exercises of Section 5.1.3. The ratings and markers come 
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this chapter are not stated in Lean yet. A search of Mathlib for the Eulerian numbers found only the unrelated Eulerian paths of graphs (in `Mathlib/Combinatorics/SimpleGraph/Trails.lean`), so the numbers of this chapter are not in Lean yet. Two facts used in the proofs are there. The symmetry of binomial coefficients is `Nat.choose_symm`, and the sum of a row of Pascal's triangle is `Nat.sum_range_choose`, which says that the sum of `n.choose m` for `m` in `range (n + 1)` is `2 ^ n`. The bound `Real.exp_one_gt_d9` gives $e>2.7182818283$ (file `Mathlib/Analysis/Complex/ExponentialBounds.lean`), which is the kind of numerical fact the value $L_1=e-1$ needs.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_1_3.lean`, in the namespace `TAOCP.S5_1_3`. It defines the descents and ascents of a word as `TAOCP.S5_1_3.des` and `TAOCP.S5_1_3.asc`, and the Eulerian number as `TAOCP.S5_1_3.eulerian`, the number of permutations of `Fin n` with exactly $k$ descents. It proves the symmetry as `TAOCP.S5_1_3.eulerian_symm`, the sum $n!$ of a row as `TAOCP.S5_1_3.sum_eulerian`, and the mean number of runs as `TAOCP.S5_1_3.two_mul_sum_runs`, in the form $2\sum(\text{descents}+1)=(n+1)\,n!$. The recurrence is only stated, as the proposition `TAOCP.S5_1_3.eulerianRecurrence`, and has no proof in the file. Runs are not defined there: the file counts descents, and the run count $k+1$ is only said in a comment. The Node lines that are weaker than the book say "partial". The file leaves out the identity of Li Shan-Lan, the formula of Euler, the variance, the generating function, the runs of infinite sequences, the asymptotics, multisets, MacMahon's theorem and both algorithms. The exercise 5.1.3-17 is stated as `TAOCP.S5_1_3.Ex17.statement` in `TAOCP/Problems/S5_1_3/Ex17.lean`, and it has no solution file yet. The Node lines that have no Lean name say "not yet stated". Mathlib has the Eulerian paths of graphs only, which are unrelated to these numbers.
 
 ### Notes and history
 

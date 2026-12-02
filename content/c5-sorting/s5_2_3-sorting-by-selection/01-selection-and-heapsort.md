@@ -36,7 +36,7 @@ This part of the chapter proves the lower bound of $n-1$ comparisons for the lar
 
 **Definition C5.5.2.3.1 (heap order in an array, TAOCP eq. 5.2.3(3)).** Let $K_1,\ldots,K_N$ be keys in an array. The parent of position $j\ge2$ is $\lfloor j/2\rfloor$, and the children of position $j$ are $2j$ and $2j+1$, when they are at most $N$. The array is a heap if $K_{\lfloor j/2\rfloor}\ge K_j$ for $2\le j\le N$. The array of $N$ positions with these parent links is the heap-shaped tree of size $N$. The subtree of position $l$ has the positions $l$, its children, their children, and so on. Its size is written $s_l$, and its height is the number of edges on the longest path from $l$ down. The empty array and a single key are heaps.
 
-Node: 5.2.3-def-heap · Lean: not yet stated
+Node: 5.2.3-def-heap · Lean: `TAOCP.S5_2_3.IsHeap`
 
 *Explanation.* The tree is not stored with pointers. The position number gives the parent and the children by arithmetic. The largest key of a heap is at position 1. The keys of the subtree of any position $l$ are all at most $K_l$.
 
@@ -60,7 +60,7 @@ Node: Lemma 5.2.3M · Lean: not yet stated
 
 **Theorem C5.5.2.3.3 (the mean cost of straight selection, TAOCP eq. 5.2.3(1) and (2)).** Let straight selection (Algorithm C5.5.2.3.13) run on a random permutation of $N$ different keys. In the pass over the first $j$ keys, let an update be a step that replaces the running maximum by a larger key. (a) The first $j-1$ keys after the pass are in random order. (b) The pass makes on average $H_j-1$ updates, where $H_j=1+\frac12+\cdots+\frac1j$. (c) The total number of updates $B_N$ over all passes has the mean $(N+1)H_N-2N$. The number of comparisons is always $N(N-1)/2$.
 
-Node: 5.2.3-(1) · Lean: not yet stated
+Node: 5.2.3-(1) · Lean: `TAOCP.S5_2_3.ssort_cmp` (partial)
 
 *Plan.* Part (a) is a count of preimages. Part (b) is a sum of probabilities. Part (c) adds the means with the sum of harmonic numbers.
 
@@ -144,7 +144,7 @@ Node: 5.2.3-cor-promotions · Lean: not yet stated
 
 **Theorem C5.5.2.3.9 (the build costs at most 2N minus 2 nu(N) comparisons, added in this handbook).** The build of Algorithm C5.5.2.3.16 on any array of $N$ keys uses at most $2N-2\nu(N)$ comparisons of keys and at most $N-\nu(N)$ promotions.
 
-Node: 5.2.3-thm-build · Lean: not yet stated
+Node: 5.2.3-thm-build · Lean: `TAOCP.S5_2_3.heapify_heap`, `TAOCP.S5_2_3.heapifyAux_cmp_le` (partial)
 
 *Plan.* Bound one sift by the height of its position, then sum with Lemma C5.5.2.3.4.
 
@@ -156,7 +156,7 @@ Node: 5.2.3-thm-build · Lean: not yet stated
 
 **Theorem C5.5.2.3.10 (the selection phase, TAOCP eq. 5.2.3(8)).** The selection phase of Algorithm C5.5.2.3.16 uses at most $2\sum_{m=1}^{N-1}\lfloor\lg m\rfloor=2\bigl(Nq-2^{q+1}+2\bigr)$ comparisons, where $q=\lfloor\lg(N-1)\rfloor$ for $N\ge2$. The whole heapsort uses at most $2N-2\nu(N)+2(Nq-2^{q+1}+2)\le2N\lg N+2N$ comparisons for $N\ge2$.
 
-Node: 5.2.3-(8) · Lean: not yet stated
+Node: 5.2.3-(8) · Lean: `TAOCP.S5_2_3.selAux_cmp_le`, `TAOCP.S5_2_3.heapsort_cmp_le` (partial)
 
 *Proof.* The selection phase makes the sifts for the heap sizes $m=N-1,\ldots,1$ at position 1. The sift in a heap of $m$ positions costs at most $2\lfloor\lg m\rfloor$ comparisons, since the height of the root is $\lfloor\lg m\rfloor$ (Lemma C5.5.2.3.4 with $l=1$, and the proof of Theorem C5.5.2.3.9). Sum over $m$. For $n=N-1$ and $q=\lfloor\lg n\rfloor$, the number of $m\le n$ with $\lfloor\lg m\rfloor\ge j$ is $n-2^j+1$ for $1\le j\le q$, so $\sum_{m\le n}\lfloor\lg m\rfloor=\sum_{j=1}^{q}(n-2^j+1)=q(n+1)-(2^{q+1}-2)=Nq-2^{q+1}+2$. Since $q\le\lg N$ and $2^{q+1}\ge2$, this is at most $N\lg N$, and the whole heapsort uses at most $2N-2\nu(N)+2N\lg N$ comparisons. $\square$
 
@@ -186,7 +186,7 @@ Node: 5.2.3-lem-leftist · Lean: not yet stated
 
 **Algorithm C5.5.2.3.13 (straight selection, TAOCP Algorithm 5.2.3S).** Input: an array $K_1,\ldots,K_N$. Output: the array sorted into increasing order.
 
-Node: Algorithm 5.2.3S · Lean: not yet stated
+Node: Algorithm 5.2.3S · Lean: `TAOCP.S5_2_3.ssort`, `TAOCP.S5_2_3.ssort_sorted`, `TAOCP.S5_2_3.ssort_perm` (partial)
 
 *The idea.* Find the largest of the first $j$ keys, exchange it with $K_j$, and then sort the first $j-1$ keys.
 
@@ -257,7 +257,7 @@ leaves:           41 17  63 29  8 54  36 72
 
 **Algorithm C5.5.2.3.16 (heapsort, TAOCP Algorithm 5.2.3H).** Input: an array $K_1,\ldots,K_N$. Output: the array sorted into increasing order.
 
-Node: Algorithm 5.2.3H · Lean: not yet stated
+Node: Algorithm 5.2.3H · Lean: `TAOCP.S5_2_3.heapsort`, `TAOCP.S5_2_3.heapsort_sorted`, `TAOCP.S5_2_3.heapsort_perm`
 
 *The idea.* The procedure `SiftDown(l, r)` takes a key that may be too small at position $l$ and moves it down inside $K_l,\ldots,K_r$, so that the subtree of $l$ is a heap if the subtrees of $2l$ and $2l+1$ were heaps. The build calls it for $l=\lfloor N/2\rfloor,\ldots,1$. The selection phase exchanges the root with the last key of the heap and sifts the new root.
 
@@ -397,7 +397,7 @@ The table lists the 38 exercises of Section 5.2.3. The ratings and markers come 
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.2.3-1 | 10 |  | whether straight selection is stable | not yet stated | X3, Exercise 5.2.3-1 |
+| 5.2.3-1 | 10 |  | whether straight selection is stable | `TAOCP.S5_2_3.Ex1.solved` | X3, Exercise 5.2.3-1 |
 | 5.2.3-2 | 15 |  | why the largest key is selected first, not the smallest | not yet stated | X3, Exercise 5.2.3-2 |
 | 5.2.3-3 | 21 | M | the first pass leaves a random permutation, and the mean number of updates | not yet stated | X3, Exercise 5.2.3-3 |
 | 5.2.3-4 | 25 | ▶ M | skipping the test of equal positions, and how often the positions are equal | not yet stated | X3, Exercise 5.2.3-4 |
@@ -412,13 +412,13 @@ The table lists the 38 exercises of Section 5.2.3. The ratings and markers come 
 | 5.2.3-13 | 20 |  | a two-way branch in the sift when a sentinel key lies behind the heap | not yet stated | X3, Exercise 5.2.3-13 |
 | 5.2.3-14 | 10 |  | queues and stacks as special priority queues | not yet stated | X3, Exercise 5.2.3-14 |
 | 5.2.3-15 | 22 | ▶ M | a table of primes made with a priority queue and no division | not yet stated | X3, Exercise 5.2.3-15 |
-| 5.2.3-16 | 20 |  | inserting a key into a heap | not yet stated | X3, Exercise 5.2.3-16 |
-| 5.2.3-17 | 20 |  | whether insertion and the build by sifting create the same heap | not yet stated | X3, Exercise 5.2.3-17 |
+| 5.2.3-16 | 20 |  | inserting a key into a heap | `TAOCP.S5_2_3.Ex16.solved` | X3, Exercise 5.2.3-16 |
+| 5.2.3-17 | 20 |  | whether insertion and the build by sifting create the same heap | `TAOCP.S5_2_3.Ex17.solved` | X3, Exercise 5.2.3-17 |
 | 5.2.3-18 | 21 | ▶ | a sift that does not compare the moving key in the main loop | not yet stated | X3, Exercise 5.2.3-18 |
 | 5.2.3-19 | 21 |  | deleting a given element of a heap | not yet stated | X3, Exercise 5.2.3-19 |
 | 5.2.3-20 | 20 | M | the sizes of the special subtrees of a heap | not yet stated | X3, Exercise 5.2.3-20 |
 | 5.2.3-21 | 24 | M | the sizes of the nonspecial subtrees of a heap | not yet stated | X3, Exercise 5.2.3-21 |
-| 5.2.3-22 | 20 | ▶ | which permutations of five keys the heap build changes to a given arrangement | not yet stated | X3, Exercise 5.2.3-22 |
+| 5.2.3-22 | 20 | ▶ | which permutations of five keys the heap build changes to a given arrangement | `TAOCP.S5_2_3.Ex22.solved` | X3, Exercise 5.2.3-22 |
 | 5.2.3-23 | 28 | M | the length of a sift is at most $\lfloor\lg(r/l)\rfloor$, and the maximum total scan | not yet stated | X3, Exercise 5.2.3-23 |
 | 5.2.3-24 | 24 | M | the standard deviation of the total scan of the heap build | not yet stated | X3, Exercise 5.2.3-24 |
 | 5.2.3-25 | 20 | M | the mean cost of the first sift of the selection phase when $N=2^{n+1}-1$ | not yet stated | X3, Exercise 5.2.3-25 |
@@ -438,7 +438,7 @@ The table lists the 38 exercises of Section 5.2.3. The ratings and markers come 
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 file yet, and a search of its `TAOCP` folder for heapsort, merge sort and sorting found nothing, so the items of this part are not stated in Lean yet. Mathlib has the harmonic numbers as `harmonic : ℕ → ℚ` (file `Mathlib/NumberTheory/Harmonic/Defs.lean`), with `harmonic_succ`, and the floor and ceiling logarithms `Nat.log` and `Nat.clog` (file `Mathlib/Data/Nat/Log.lean`). They state the objects of Theorem C5.5.2.3.3 and of the height $\lfloor\lg(N/l)\rfloor$. A heap-shaped tree, the sift, and the leftist tree were not found there.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_2_3.lean`, in the namespace `TAOCP.S5_2_3`. Straight selection is run on a list compared through a key: `TAOCP.S5_2_3.ssort` returns the sorted list and the number of comparisons. The file proves that the result is sorted and a permutation of the input (`TAOCP.S5_2_3.ssort_sorted`, `TAOCP.S5_2_3.ssort_perm`), that the count is exactly $n(n-1)/2$ (`TAOCP.S5_2_3.ssort_cmp`), and that the method is not stable (`TAOCP.S5_2_3.ssort_not_stable`). Heapsort is run on an array, a function from the naturals read at the places $1$ to $n$. The heap order is `TAOCP.S5_2_3.IsHeap`, the sift is `TAOCP.S5_2_3.siftdown` with `TAOCP.S5_2_3.siftdown_spec`, the heap creation is `TAOCP.S5_2_3.heapify` with `TAOCP.S5_2_3.heapify_heap`, and the sort is `TAOCP.S5_2_3.heapsort` with `TAOCP.S5_2_3.heapsort_sorted` and `TAOCP.S5_2_3.heapsort_perm`. The comparisons are bounded by `TAOCP.S5_2_3.heapifyAux_cmp_le` for the build, `TAOCP.S5_2_3.selAux_cmp_le` for the selection phase and `TAOCP.S5_2_3.heapsort_cmp_le` for the whole sort, which is at most $3n(\lfloor\lg n\rfloor+1)$. These bounds are weaker than the ones in the book, and the Node lines say "partial". Insertion into a heap is `TAOCP.S5_2_3.heapInsert` with `TAOCP.S5_2_3.heapInsert_heap` and `TAOCP.S5_2_3.heapInsertMoves_le`. The file leaves out the operation counts of the programs, the mean cost of the passes, the number of heaps, the uniform build, tournament selection and leftist trees. The exercises 5.2.3-1, 16, 17 and 22 are stated in `TAOCP/Problems/S5_2_3/` as `TAOCP.S5_2_3.Ex1.statement`, `TAOCP.S5_2_3.Ex16.statement`, `TAOCP.S5_2_3.Ex17.statement` and `TAOCP.S5_2_3.Ex22.statement`, and all four are proved in `TAOCP/Solutions/S5_2_3/` as `TAOCP.S5_2_3.Ex1.solved` and so on. The Node lines that have no Lean name say "not yet stated". Mathlib has the harmonic numbers `harmonic` (file `Mathlib/NumberTheory/Harmonic/Defs.lean`) and the logarithms `Nat.log` and `Nat.clog` (file `Mathlib/Data/Nat/Log.lean`).
 
 ### Notes and history
 

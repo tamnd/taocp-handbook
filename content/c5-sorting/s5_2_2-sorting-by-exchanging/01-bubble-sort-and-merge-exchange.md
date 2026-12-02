@@ -43,7 +43,7 @@ Node: 5.2.2-def-exchange-sort · Lean: not yet stated
 
 **Theorem C5.5.2.2.2 (one pass lowers the inversion table, TAOCP Section 5.2.2).** Let $b_v$ be the number of entries larger than $v$ and to the left of $v$ in a permutation. One pass of bubble sort, which compares $a_j$ with $a_{j+1}$ for $j=1,2,\ldots$ and swaps when $a_j>a_{j+1}$, changes the table so that each $b_v>0$ becomes $b_v-1$, and each $b_v=0$ stays $0$. The number of swaps in the pass is the number of $v$ with $b_v>0$.
 
-Node: 5.2.2-thm-bubble-passes · Lean: not yet stated
+Node: 5.2.2-thm-bubble-passes · Lean: `TAOCP.S5_2_2.invCount_pass` (partial)
 
 *Explanation.* This is the key to the analysis. It turns the passes into a simple operation on the table.
 
@@ -55,7 +55,7 @@ Node: 5.2.2-thm-bubble-passes · Lean: not yet stated
 
 **Theorem C5.5.2.2.3 (passes, exchanges and comparisons of bubble sort, TAOCP Section 5.2.2).** Run bubble sort with BOUND as in the algorithm below, on a permutation of $n$ distinct keys with inversion table $b$. (a) The number of passes is $A=1+\max_vb_v$, and $P(A\le k)=k^{n-k}k!/n!$ for $1\le k\le n$. (b) The number of exchanges is $B=\sum_vb_v$, with mean $n(n-1)/4$. (c) After $r\ge1$ passes, BOUND is $\max\{b_v+v:b_v\ge r\}-r$, or $0$ if no $b_v\ge r$, and the number of comparisons is $C=(n-1)+\sum_{r\ge1}\max(\mathrm{BOUND}_r-1,0)$.
 
-Node: 5.2.2-thm-bubble-comparisons · Lean: not yet stated
+Node: 5.2.2-thm-bubble-comparisons · Lean: `TAOCP.S5_2_2.totalSwaps_eq_invCount`, `TAOCP.S5_2_2.passes_le` (partial)
 
 *Proof plan.* Parts (a) and (b) follow from the previous theorem. Part (c) is the statement of exercise 5.2.2-5, and its proof is not repeated here. The distribution of $A$ is a count of tables.
 
@@ -114,7 +114,7 @@ The counts $c(N)$ for $N=2,\ldots,16$ are $1,3,5,9,12,16,19,26,31,37,41,48,53,59
 
 **Algorithm C5.5.2.2.6 (bubble sort with a bound, TAOCP Section 5.2.2).** Input: records $R_1,\ldots,R_n$. Output: the records in order. The sort is stable, since it swaps only when $K_j>K_{j+1}$.
 
-Node: 5.2.2-alg-bubble · Lean: not yet stated
+Node: 5.2.2-alg-bubble · Lean: `TAOCP.S5_2_2.bubbleSort`, `TAOCP.S5_2_2.bubbleSort_sorted`, `TAOCP.S5_2_2.bubbleSort_perm`, `TAOCP.S5_2_2.bubbleSort_stable`
 
 *The idea.* Sweep from left to right and swap each pair out of order. Remember the place $t$ of the last swap, since everything behind it is final.
 
@@ -192,12 +192,12 @@ The table lists the exercises 1 to 16 of Section 5.2.2. The ratings and markers 
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.2.2-1 | 20 | M | the effect of exchanging an inverted pair on the number of inversions | not yet stated | X3, Exercise 5.2.2-1 |
-| 5.2.2-2 | 25 | ▶ M | the least number of exchanges that sorts a permutation | not yet stated | X3, Exercise 5.2.2-2 |
-| 5.2.2-3 | 10 |  | stability of bubble sort | not yet stated | X3, Exercise 5.2.2-3 |
+| 5.2.2-1 | 20 | M | the effect of exchanging an inverted pair on the number of inversions | `TAOCP.S5_2_2.Ex1.statement` | X3, Exercise 5.2.2-1 |
+| 5.2.2-2 | 25 | ▶ M | the least number of exchanges that sorts a permutation | `TAOCP.S5_2_2.Ex2.statement` | X3, Exercise 5.2.2-2 |
+| 5.2.2-3 | 10 |  | stability of bubble sort | `TAOCP.S5_2_2.Ex3.solved` | X3, Exercise 5.2.2-3 |
 | 5.2.2-4 | 23 | M | the probability that the last bound is $1$ in bubble sort | not yet stated | X3, Exercise 5.2.2-4 |
 | 5.2.2-5 | 25 | M | the value of BOUND after $r$ passes from the inversion table | not yet stated | X3, Exercise 5.2.2-5 |
-| 5.2.2-6 | 22 | M | the number of passes from the inverse permutation | not yet stated | X3, Exercise 5.2.2-6 |
+| 5.2.2-6 | 22 | M | the number of passes from the inverse permutation | `TAOCP.S5_2_2.Ex6.statement` | X3, Exercise 5.2.2-6 |
 | 5.2.2-7 | 28 | M | the standard deviation of the number of passes | not yet stated | X3, Exercise 5.2.2-7 |
 | 5.2.2-8 | 24 | M | the count of inversion tables used for the mean number of comparisons | not yet stated | X3, Exercise 5.2.2-8 |
 | 5.2.2-9 | 48 | M | passes and comparisons of the cocktail shaker sort | not yet stated | X3, Exercise 5.2.2-9 |
@@ -211,7 +211,7 @@ The table lists the exercises 1 to 16 of Section 5.2.2. The ratings and markers 
 
 ### Lean
 
-None of the items of this section is stated in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_2_2.lean`, in the namespace `TAOCP.S5_2_2`. For this part it models bubble sort on a list compared through a key. A pass is `TAOCP.S5_2_2.pass`, the sort is `TAOCP.S5_2_2.bubbleSort`, and `TAOCP.S5_2_2.invCount` counts the inversions. The file proves that a pass lowers the inversion count by its number of exchanges (`TAOCP.S5_2_2.invCount_pass`), that the sort returns a sorted permutation of the input (`TAOCP.S5_2_2.bubbleSort_sorted`, `TAOCP.S5_2_2.bubbleSort_perm`), that the exchanges of all passes are as many as the inversions (`TAOCP.S5_2_2.totalSwaps_eq_invCount`), that the number of passes is at most one more than the inversions (`TAOCP.S5_2_2.passes_le`), and that the sort is stable (`TAOCP.S5_2_2.bubbleSort_stable`). The Node lines that are weaker than the book say "partial": the file does not state the inversion table, the number of passes as $1+\max b_v$, the distribution of the passes, or the count of comparisons. It has no exchange sort in general, no zero-one principle and no merge exchange. The exercises 5.2.2-1, 2, 3 and 6 are stated in `TAOCP/Problems/S5_2_2/` as `TAOCP.S5_2_2.Ex1.statement`, `TAOCP.S5_2_2.Ex2.statement`, `TAOCP.S5_2_2.Ex3.statement` and `TAOCP.S5_2_2.Ex6.statement`. Only exercise 3 is proved, as `TAOCP.S5_2_2.Ex3.solved` in `TAOCP/Solutions/S5_2_2/Ex3.lean`. The Node lines that have no Lean name say "not yet stated".
 
 ### Notes and history
 

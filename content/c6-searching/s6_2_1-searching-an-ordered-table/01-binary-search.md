@@ -33,7 +33,7 @@ When the keys are in order, one probe can cut the table in half. This part gives
 
 **Definition C6.6.2.1.1 (the binary tree of order $N$).** The tree $T_N$ of binary search is built by the rule: $T_0$ is one external node. For $N\ge1$ the root of $T_N$ is the internal node $\lceil N/2\rceil$. Its left subtree is $T_{\lceil N/2\rceil-1}$. Its right subtree is $T_{\lfloor N/2\rfloor}$ with all internal labels increased by $\lceil N/2\rceil$.
 
-Node: 6.2.1-def-binary-tree · Lean: not yet stated
+Node: 6.2.1-def-binary-tree · Lean: `TAOCP.S6_2_1.bsTree`
 
 *Explanation.* The left half has the keys below the middle and the right half the keys above it. The two halves have $\lceil N/2\rceil-1$ and $\lfloor N/2\rfloor$ keys, so they differ in size by at most one.
 
@@ -43,7 +43,7 @@ Node: 6.2.1-def-binary-tree · Lean: not yet stated
 
 **Lemma C6.6.2.1.2 (the tree of binary search).** The comparisons of the algorithm on a table of $N$ keys follow the tree $T_N$. That is, the first probe is the root of $T_N$, and the later probes follow the subtrees.
 
-Node: 6.2.1-lem-tree · Lean: not yet stated
+Node: 6.2.1-lem-tree · Lean: `TAOCP.S6_2_1.sum_count_eq` (partial)
 
 *Explanation.* This lemma connects the program to the tree, so the theorems about trees apply to the program.
 
@@ -53,7 +53,7 @@ Node: 6.2.1-lem-tree · Lean: not yet stated
 
 **Theorem C6.6.2.1.3 (the number of comparisons of binary search).** Let $k$ be the integer with $2^{k-1}\le N<2^k$, that is $k=\lfloor\lg N\rfloor+1$. A successful search makes at least $1$ and at most $k=\lceil\lg(N+1)\rceil$ comparisons. If $N=2^k-1$, every failed search makes $k$ comparisons. If $2^{k-1}\le N<2^k-1$, a failed search makes $k-1$ or $k$ comparisons.
 
-Node: Theorem 6.2.1B · Lean: not yet stated
+Node: Theorem 6.2.1B · Lean: `TAOCP.S6_2_1.count_le_log` (partial)
 
 *Explanation.* The worst case is $\lfloor\lg N\rfloor+1$, which equals $\lceil\lg(N+1)\rceil$, the bound of 6.2. So binary search is the best possible in the worst case.
 
@@ -137,7 +137,7 @@ Node: 6.2.1-(4) · Lean: not yet stated
 
 **Algorithm C6.6.2.1.6 (binary search).** Input: keys $K_1<\cdots<K_N$ in an array and an argument $K$. Output: the position $i$ with $K_i=K$, or failure.
 
-Node: Algorithm 6.2.1B · Lean: not yet stated
+Node: Algorithm 6.2.1B · Lean: `TAOCP.S6_2_1.search`
 
 *The idea.* Keep the window $l..u$ of positions that can still hold $K$. Probe the middle of the window.
 
@@ -219,7 +219,7 @@ The table of all $30$ exercises of Section 6.2.1 is at the end of the third file
 
 ### Lean
 
-Mathlib has `Nat.log` and `Nat.clog`. The tree $T_N$, the theorem on the least path length and the means of binary search are not stated in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S6_2_1.lean`, in the namespace `TAOCP.S6_2_1`. Every statement in it is proved, with no `sorry`. The function `TAOCP.S6_2_1.search` is Algorithm B on a table `K` with a range $(a, u]$, and it returns the place found, the number of comparisons and the final range. The file proves that it finds the key exactly when the key is in the table (`TAOCP.S6_2_1.search_found_iff`), that a failed search ends with an empty range around the key (`TAOCP.S6_2_1.search_fail`), and that a search of $N$ keys makes at most $\lfloor\lg N\rfloor+1$ comparisons (`TAOCP.S6_2_1.count_le_log`). The form for a strictly increasing array is `TAOCP.S6_2_1.finSearch`. The tree $T_N$ is `TAOCP.S6_2_1.bsTree` on the type `TAOCP.S6_2_1.BT`. The file proves that the numbers of comparisons over all keys add up to the internal path length plus $N$ (`TAOCP.S6_2_1.sum_count_eq`), that the external path length is the internal one plus $2N$ (`TAOCP.S6_2_1.BT.epl_eq`), and that the means of the successful and failed searches are tied together (`TAOCP.S6_2_1.mean_relation`). Those results are partial: the file has no theorem on the least path length and no closed form for the means. The MIX program is left out. The exercises stated in Lean are 6.2.1-1, 3, 8 (part a), 20 (part a), 25 and 28, in `TAOCP/Problems/S6_2_1/`, and each has a proof in `TAOCP/Solutions/S6_2_1/`. Exercise 3 is about the tree `TAOCP.S6_2_1.chain3`, Exercise 25 uses the level polynomials `TAOCP.S6_2_1.BT.A` and `TAOCP.S6_2_1.BT.B` (`TAOCP.S6_2_1.BT.B_eq`, `TAOCP.S6_2_1.var_relation`), and Exercise 28 uses the Thue trees `TAOCP.S6_2_1.thue`. The Node lines of this part that have no Lean name say "not yet stated".
 
 ### Notes and history
 

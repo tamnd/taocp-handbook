@@ -33,7 +33,7 @@ The first part of Section 6.1 assumed that every record is equally likely to be 
 
 **Definition C6.6.1.9 (the mean cost of a search under a distribution).** Let record $R_k$ at position $k$ be wanted with probability $p_k$, where $p_k\ge0$ and $p_1+\cdots+p_N=1$. The mean number of comparisons of a successful sequential search is $C_N=p_1+2p_2+\cdots+Np_N$.
 
-Node: 6.1-(3) · Lean: not yet stated
+Node: 6.1-(3) · Lean: `TAOCP.S6_1.expCost`, `TAOCP.S6_1.expCost_eq_sum_seqCost`
 
 *Explanation.* The number $C_N$ is the mean of the variable $C$ of the first part, taken over the distribution. For the uniform distribution it is $(N+1)/2$, the value of Eq. (2) of that part. The formula uses the positions in the table, so $C_N$ changes when the records are rearranged.
 
@@ -41,7 +41,7 @@ Node: 6.1-(3) · Lean: not yet stated
 
 **Theorem C6.6.1.10 (the best order).** Among all orders of the records, $C_N$ is least when $p_1\ge p_2\ge\cdots\ge p_N$. An order is a minimum if and only if its probabilities form a non-increasing sequence.
 
-Node: 6.1-(4) · Lean: `Antivary.sum_smul_le_sum_smul_comp_perm`, from Mathlib
+Node: 6.1-(4) · Lean: `TAOCP.S6_1.expCost_le_comp_perm`, `TAOCP.S6_1.exists_antitone_optimal`
 
 *Explanation.* This is the rearrangement inequality for the weights $1,2,\ldots,N$. The proof here is by exchange. The Lean line names the Mathlib lemma of the inequality, whose statement is for a general sum of products, so the step from it to $C_N$ is a choice of the two sequences.
 
@@ -51,7 +51,7 @@ Node: 6.1-(4) · Lean: `Antivary.sum_smul_le_sum_smul_comp_perm`, from Mathlib
 
 **Theorem C6.6.1.11 (the geometric and the wedge distribution).** (a) For $p_k=2^{-k}$ with $1\le k\le N-1$ and $p_N=2^{1-N}$, the mean is $C_N=2-2^{1-N}$. (b) For $p_k=c\,(N+1-k)$ with $c=2/(N(N+1))$, the mean is $C_N=(N+2)/3$.
 
-Node: 6.1-(5) · Lean: not yet stated
+Node: 6.1-(5) · Lean: `TAOCP.S6_1.expCost_binary` (partial)
 
 *Explanation.* Part (a) is the case where the mean stays below $2$ however large the table is. Part (b) is the wedge, where the probabilities fall in a straight line. A good order then saves a third of the time of the random order, since $(N+2)/3$ is about $\frac23$ of $(N+1)/2$ when $N$ is large: $(N+2)/3\div((N+1)/2)\to2/3$. The probabilities of part (a) sum to $1$ because $\sum_{k=1}^{N-1}2^{-k}=1-2^{1-N}$ and $p_N=2^{1-N}$. The probabilities of part (b) sum to $c\cdot N(N+1)/2=1$.
 
@@ -160,7 +160,7 @@ Exercise 6.1-7 is the mean for the geometric distribution, a sum of the kind of 
 
 ### Lean
 
-The project tamnd/taocp-lean has no file for Chapter 6. Mathlib has the rearrangement inequality as `Monovary.sum_smul_comp_perm_le_sum_smul` and `Antivary.sum_smul_le_sum_smul_comp_perm` (in `Mathlib/Algebra/Order/Rearrangement.lean`), the harmonic number `harmonic`, and the bounds `log_add_one_le_harmonic` and `harmonic_le_one_add_log` (in `Mathlib/NumberTheory/Harmonic/Bounds.lean`). The statements of this part about $C_N$ are not stated in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S6_1.lean`, in the namespace `TAOCP.S6_1` (see Part 1). It has no `sorry`. The mean cost $C_N=\sum(i+1)p_i$ under the probabilities $p_0,\ldots,p_{N-1}$ is `TAOCP.S6_1.expCost`, and `TAOCP.S6_1.expCost_eq_sum_seqCost` links it to the search on a list. Decreasing probabilities give the least cost (`TAOCP.S6_1.expCost_le_comp_perm`, `TAOCP.S6_1.exists_antitone_optimal`), and reversing an arrangement sends the cost $C$ to $N+1-C$ (`TAOCP.S6_1.expCost_comp_rev`, `TAOCP.S6_1.expCost_le_rev`). The geometric distribution has mean $2-2^{-n}$ for $n+1$ records (`TAOCP.S6_1.expCost_binary`). The wedge distribution is not stated, so that Node line says "partial". Exercises 6.1-7 and 6.1-10 are stated and proved (`TAOCP.S6_1.Ex7.solved`, `TAOCP.S6_1.Ex10.solved`), and so are 6.1-14, the rearrangement inequality for real numbers, and 6.1-16, the order of tests by the ratio $T/(1-p)$ (`TAOCP.S6_1.Ex14.solved`, `TAOCP.S6_1.Ex16.solved`). The Node line of Theorem C6.6.1.12 still names the Mathlib harmonic number `harmonic` and its bounds `log_add_one_le_harmonic` and `harmonic_le_one_add_log`, because the project file has no Zipf statement. Left out: Zipf's law, the $a$-$b$ law, and the distributions of Schwartz and Yule.
 
 ### Notes and history
 

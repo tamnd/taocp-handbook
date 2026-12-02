@@ -181,7 +181,7 @@ The table lists the 33 exercises of Section 6.2.3. The Solution column names the
 
 ### Lean
 
-The balanced trees of this section are not stated in Lean yet. The Fibonacci count of the minimal trees is in the first file.
+The file `TAOCP/V3/S6_2_3.lean` of tamnd/taocp-lean at main (commit 978c0ec) has the weight of a tree as `TAOCP.S6_2_3.BTree.weight`, which is the number of external nodes. It has the strengthened condition of Exercise 6.2.3-24 as `TAOCP.S6_2_3.BTree.WeightBalanced2`, and the proof that only perfect trees satisfy it is in `TAOCP/Solutions/S6_2_3/Ex24.lean`. The weight-balanced trees of the definition in this part, their height and the 2-3 trees are not stated in Lean yet. The first file of the section describes the rest of the Lean code.
 
 ### Notes and history
 

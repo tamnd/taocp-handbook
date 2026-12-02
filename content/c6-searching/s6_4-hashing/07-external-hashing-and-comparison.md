@@ -214,7 +214,7 @@ The table lists the 78 exercises of Section 6.4, with the exercises on all the m
 
 ### Lean
 
-External hashing and the carry theorem are not stated in Lean yet.
+External hashing and the carry theorem are not stated in Lean yet. The exercises 6.4-20, 24 and 29 are stated in `TAOCP/Problems/S6_4/`. Exercise 20 says that for $M=2^m$ the probes $h-t(t+1)/2$ for $0\le t<M$ are a permutation of the cells, and it is proved as `TAOCP.S6_4.quadratic_bijective` in `TAOCP/Solutions/S6_4/Ex20.lean`. Only the first part is stated, not the comparison of MIX programs. Exercises 24 and 29 are only stated. The third file of the section describes the rest of the Lean code in `TAOCP/V3/S6_4.lean` of tamnd/taocp-lean at main (commit 978c0ec).
 
 ### Notes and history
 

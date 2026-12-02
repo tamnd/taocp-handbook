@@ -33,7 +33,7 @@ Section 4.5 is a short text that argues for exact rational arithmetic, and Secti
 
 **Definition C4.4.5.1.1 (a fraction in lowest terms, TAOCP Section 4.5.1).** Two integers $u$ and $v$ are relatively prime, written $u\perp v$, if $\gcd(u,v)=1$. A rational number is written as the pair $(u/u')$ with $u'>0$ and $u\perp u'$. The number zero is written $(0/1)$. The notation $(u/u')$ is the pair, and $u/u'$ is its value.
 
-Node: 4.5.1-def-fraction · Lean: not yet stated
+Node: 4.5.1-def-fraction · Lean: `TAOCP.S4_5_1.reduce`, `TAOCP.S4_5_1.reduce_coprime`, `TAOCP.S4_5_1.reduce_value` (partial)
 
 *Explanation.* Every pair $(a/b)$ with $b\ne0$ gives a rational number $a/b$. The definition picks one pair for each value. The reduced pair of $a/b$ is found by the rule of the next paragraph: change the signs if $b<0$, then divide both parts by $d=\gcd(a,b)$. The facts that this works are: the quotients $a/d$ and $b/d$ are relatively prime (the content of Exercise 4.5.1-2), and the pair with the property is unique.
 
@@ -48,7 +48,7 @@ Uniqueness. Let $(u/u')$ and $(v/v')$ be two fractions with the same value. Then
 - (a) Put $d_1=\gcd(u,v')$ and $d_2=\gcd(u',v)$. Then $w=(u/d_1)(v/d_2)$ and $w'=(u'/d_2)(v'/d_1)$ satisfy $w'>0$, $w\perp w'$ and $w/w'=(u/u')(v/v')$.
 - (b) Put $d_1=\gcd(u',v')$, $t=u(v'/d_1)+v(u'/d_1)$ and $d_2=\gcd(t,d_1)$. Then $w=t/d_2$ and $w'=(u'/d_1)(v'/d_2)$ satisfy $w'>0$, $w\perp w'$ and $w/w'=u/u'+v/v'$. If $d_1=1$ then $d_2=1$, $t=uv'+u'v$ and $w'=u'v'$.
 
-Node: 4.5.1-thm-lowest-terms · Lean: not yet stated
+Node: 4.5.1-thm-lowest-terms · Lean: `TAOCP.S4_5_1.mulF_value`, `TAOCP.S4_5_1.addF_value` (partial)
 
 *Explanation.* The theorem says that the recommended formulas need no final reduction. Part (a) is the content of Exercise 4.5.1-3 with the second multiplication method of the section, and part (b) is the content of Exercise 4.5.1-6. The difference $u/u'-v/v'$ is the sum with $v$ replaced by $-v$. The quotient $(u/u')\div(v/v')$ with $v\ne0$ is the product of $(u/u')$ and the fraction $(\operatorname{sgn}(v)\,v'/|v|)$, so part (a) covers it. A zero factor is no problem: if $u=0$ then $u'=1$, so $d_1=\gcd(0,v')=v'$ and $d_2=\gcd(1,v)=1$, giving $w=0$ and $w'=v'/v'=1$.
 
@@ -80,7 +80,7 @@ Node: 4.5.1-def-slash · Lean: not yet stated
 
 **Algorithm C4.4.5.1.4 (product of two fractions, TAOCP Section 4.5.1).** Input: fractions $(u/u')$ and $(v/v')$. Output: the fraction $(w/w')$ equal to their product.
 
-Node: 4.5.1-alg-mul · Lean: not yet stated
+Node: 4.5.1-alg-mul · Lean: `TAOCP.S4_5_1.mulF`, `TAOCP.S4_5_1.mulF_value` (partial)
 
 *The idea.* Cross reduction. Only $u$ against $v'$ and $u'$ against $v$ can cancel.
 
@@ -102,7 +102,7 @@ return (w / w')
 
 **Algorithm C4.4.5.1.5 (sum of two fractions, TAOCP Section 4.5.1).** Input: fractions $(u/u')$ and $(v/v')$. Output: the fraction $(w/w')$ equal to $u/u'+v/v'$. The difference is the same with $v$ negated.
 
-Node: 4.5.1-alg-add · Lean: not yet stated
+Node: 4.5.1-alg-add · Lean: `TAOCP.S4_5_1.addF`, `TAOCP.S4_5_1.addF_value` (partial)
 
 *The idea.* Take the gcd $d_1$ of the denominators. If it is $1$, the plain formula is in lowest terms. If not, form the numerator $t$ over the least common denominator and remove $\gcd(t,d_1)$.
 
@@ -170,11 +170,11 @@ The table lists the 16 exercises of Section 4.5.1. The ratings come from the map
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 4.5.1-1 | 15 |  | K1 | not yet stated | X2, Exercise 4.5.1-1 |
-| 4.5.1-2 | 15 | M | K1 | not yet stated | X2, Exercise 4.5.1-2 |
+| 4.5.1-1 | 15 |  | K1 | `TAOCP.S4_5_1.Ex1.solved` | X2, Exercise 4.5.1-1 |
+| 4.5.1-2 | 15 | M | K1 | `TAOCP.S4_5_1.Ex2.solved` | X2, Exercise 4.5.1-2 |
 | 4.5.1-3 | 20 | M | K1 | not yet stated | X2, Exercise 4.5.1-3 |
 | 4.5.1-4 | 11 |  | K1 | not yet stated | X2, Exercise 4.5.1-4 |
-| 4.5.1-5 | 10 |  | K1 | not yet stated | X2, Exercise 4.5.1-5 |
+| 4.5.1-5 | 10 |  | K1 | `TAOCP.S4_5_1.Ex5.solved` | X2, Exercise 4.5.1-5 |
 | 4.5.1-6 | 23 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.1-6 |
 | 4.5.1-7 | 22 | M | K1 | not yet stated | X2, Exercise 4.5.1-7 |
 | 4.5.1-8 | 22 | ▶ | K1 | not yet stated | X2, Exercise 4.5.1-8 |
@@ -191,7 +191,7 @@ Exercises 4.5.1-1 to 4.5.1-7 treat the formulas of the theorem: the comparison o
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 2 file for this section. Lean core has the representation of the definition: the structure `Rat` in `Init/Data/Rat/Basic.lean` has the fields `num`, `den`, `den_nz` and `reduced`, where `reduced` says `Nat.Coprime num.natAbs den`: this is the definition of a fraction in lowest terms. The lemmas `Rat.add_num_den`, `Rat.mul_num_den'`, `Rat.num_div_eq_of_coprime` and `Rat.den_div_eq_of_coprime` are in `Mathlib/Data/Rat/Lemmas.lean`: they relate the pair of a sum or a product to the plain formulas, and the last two say that $(a/b)$ with $b>0$ and $a\perp b$ has numerator $a$ and denominator $b$. The two-gcd formulas of the theorem are not stated in Lean in Mathlib or in the project.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_5_1.lean`, in the namespace `TAOCP.S4_5_1`. It has no `sorry`. It defines `reduce`, the division of a pair by the gcd of its entries, and proves `reduce_coprime` (the entries are then relatively prime) and `reduce_value` (the value is unchanged). It defines `mulF` and `addF`, the product and sum formulas with the gcds $d_1$ and $d_2$ of the theorem, and proves `mulF_value` and `addF_value`: each pair has the value of the product or the sum in $\mathbb{Q}$. These are partial. The Lean statements do not say that the denominator of the result is positive or that the result is in lowest terms, and the uniqueness of the lowest terms is not stated. The quotient method and the mediant rounding rule (1) are not stated. Exercises 4.5.1-1, 4.5.1-2 and 4.5.1-5 are stated in `TAOCP/Problems/S4_5_1/` and proved in `TAOCP/Solutions/S4_5_1/`, as `TAOCP.S4_5_1.Ex1.solved`, `TAOCP.S4_5_1.Ex2.solved` and `TAOCP.S4_5_1.Ex5.solved`. The other exercises are not stated. Lean core has the structure `Rat` with the fields `num`, `den`, `den_nz` and `reduced`, where `reduced` says `Nat.Coprime num.natAbs den`.
 
 ### Notes and history
 

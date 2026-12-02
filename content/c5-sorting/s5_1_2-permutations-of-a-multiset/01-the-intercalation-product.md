@@ -38,7 +38,7 @@ The chapter keeps the order of the book and gives each result a proof. The only 
 
 **Definition C5.5.1.2.1 (multiset and its permutations, TAOCP Section 5.1.2).** A multiset $M$ is a collection of letters in which a letter may occur several times. Write $n_x$ for the number of times that the letter $x$ occurs in $M$, and $n=\sum_x n_x$ for the size. A permutation (also called an arrangement) of $M$ is a word of length $n$ in which each letter $x$ occurs exactly $n_x$ times. The null permutation $\epsilon$ is the word of length $0$, the arrangement of the empty multiset.
 
-Node: 5.1.2-def-multiset · Lean: not yet stated
+Node: 5.1.2-def-multiset · Lean: `TAOCP.S5_1_2.content`
 
 *Explanation.* A set is a multiset with every $n_x=1$, and then the definition gives the usual permutations. The letters come from a set with a fixed linear order $<$. Two arrangements are equal when they are equal as words.
 
@@ -48,7 +48,7 @@ Node: 5.1.2-def-multiset · Lean: not yet stated
 
 **Theorem C5.5.1.2.2 (the number of arrangements, TAOCP Section 5.1.2, eq. (3)).** The number of arrangements of a multiset with $n$ letters, where the letter $x$ occurs $n_x$ times, is $\dfrac{n!}{\prod_x n_x!}$.
 
-Node: 5.1.2-thm-count · Lean: not yet stated
+Node: 5.1.2-thm-count · Lean: `TAOCP.S5_1_2.card_words`
 
 *Explanation.* The number is the multinomial coefficient. It is an integer, and it equals the number of ways to choose which positions hold the first letter, then which of the remaining positions hold the second, and so on.
 
@@ -439,12 +439,12 @@ The table lists the 24 exercises of Section 5.1.2. The ratings and markers come 
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.1.2-1 | 05 | M | whether the intercalation of two arrangements is an arrangement of the union | not yet stated | not yet in X3 |
+| 5.1.2-1 | 05 | M | whether the intercalation of two arrangements is an arrangement of the union | `TAOCP.S5_1_2.Ex1.solved` | not yet in X3 |
 | 5.1.2-2 | 10 |  | the intercalation with the two factors in the other order | not yet stated | not yet in X3 |
 | 5.1.2-3 | 13 | M | whether two arrangements that commute must have no common letter | not yet stated | not yet in X3 |
 | 5.1.2-4 | 11 | M | the canonical factorization when the order of the letters is reversed | not yet stated | not yet in X3 |
 | 5.1.2-5 | 23 | M | what remains of the theorem of the columns when the strict inequality is weakened | not yet stated | not yet in X3 |
-| 5.1.2-6 | 15 | M | words of two letters with a given number of letters $a$ preceded by $b$ | not yet stated | not yet in X3 |
+| 5.1.2-6 | 15 | M | words of two letters with a given number of letters $a$ preceded by $b$ | `TAOCP.S5_1_2.Ex6.statement` | not yet in X3 |
 | 5.1.2-7 | 21 | M | the words of the corollary on adjacent pairs, split by their first letter | not yet stated | not yet in X3 |
 | 5.1.2-8 | 20 | ▶ | all factorizations of an arrangement into two factors | not yet stated | not yet in X3 |
 | 5.1.2-9 | 33 |  | programs for the factorizations of the first and third theorems | not yet stated | not yet in X3 |
@@ -454,19 +454,19 @@ The table lists the 24 exercises of Section 5.1.2. The ratings and markers come 
 | 5.1.2-13 | 21 | M | arrangements of six letters with two forbidden adjacent pairs | not yet stated | not yet in X3 |
 | 5.1.2-14 | 30 | M | the inverse of an arrangement of a multiset by exchanging the rows | not yet stated | not yet in X3 |
 | 5.1.2-15 | 25 | ▶ M | a digraph criterion for an arrangement to be a cycle | not yet stated | not yet in X3 |
-| 5.1.2-16 | 35 | M | the generating function of the inversions of a multiset as a $z$-multinomial coefficient | not yet stated | not yet in X3 |
-| 5.1.2-17 | 24 | M | the mean and the deviation of the inversions of a multiset | not yet stated | not yet in X3 |
-| 5.1.2-18 | 30 | M | the index and the inversions of a multiset arrangement | not yet stated | not yet in X3 |
+| 5.1.2-16 | 35 | M | the generating function of the inversions of a multiset as a $z$-multinomial coefficient | `TAOCP.S5_1_2.Ex16.solved` | not yet in X3 |
+| 5.1.2-17 | 24 | M | the mean and the deviation of the inversions of a multiset | `TAOCP.S5_1_2.Ex17.statement` | not yet in X3 |
+| 5.1.2-18 | 30 | M | the index and the inversions of a multiset arrangement | `TAOCP.S5_1_2.Ex18.statement` | not yet in X3 |
 | 5.1.2-19 | 28 | HM | the Möbius function of arrangements and its sum over left factors | not yet stated | not yet in X3 |
 | 5.1.2-20 | 33 | ▶ HM | a proof of the master theorem of MacMahon by the Möbius function | not yet stated | not yet in X3 |
 | 5.1.2-21 | 21 | M | arrangements in which each letter is at least the previous one minus $d$ | not yet stated | not yet in X3 |
 | 5.1.2-22 | 30 | M | pairs of arrangements and a weight sum over a multiset | not yet stated | not yet in X3 |
-| 5.1.2-23 | 23 | M | the strands of recombined bases, even against odd differences | not yet stated | not yet in X3 |
+| 5.1.2-23 | 23 | M | the strands of recombined bases, even against odd differences | `TAOCP.S5_1_2.Ex23.statement` | not yet in X3 |
 | 5.1.2-24 | 27 |  | sorting two-line arrays with respect to a relation on unordered pairs | not yet stated | not yet in X3 |
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this chapter are not stated in Lean yet. Mathlib has three related facts. The multinomial coefficient is `Nat.multinomial s f`, and `Nat.multinomial_spec` says that `(∏ i ∈ s, (f i)!) * multinomial s f = (∑ i ∈ s, f i)!`. This is the arithmetic of the counting argument of Theorem C5.5.1.2.2, in which the number of arrangements is multiplied by $\prod n_x!$ to give $n!$. The unsigned Stirling numbers of the first kind are `Nat.stirlingFirst`, defined by its recurrence (file `Mathlib/Combinatorics/Enumerative/Stirling.lean`), which gives the first row of Table 2. The limit of the sequence $n!/(\sqrt{2n}\,(n/e)^n)$ is `Stirling.tendsto_stirlingSeq_sqrt_pi` (file `Mathlib/Analysis/SpecialFunctions/Stirling.lean`), the first step of the proof of Theorem C5.5.1.2.16. A search of Mathlib for the intercalation of multiset arrangements, for the canonical factorization and for the two-line form found nothing, and the first correction term of Stirling's formula was not looked for.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_1_2.lean`, in the namespace `TAOCP.S5_1_2`. It has no `sorry`. An arrangement of a multiset is a word `Fin n → Fin m`, and `content` counts the places that hold a letter. The file defines the number of inversions of a word (`inv`), the $q$-integers and $q$-factorials (`qInt`, `qFact`) and the generating function of the inversions over the words of a given content (`genFun`). Its main theorem is `genFun_mul_prod`, the $q$-multinomial theorem, which is the content of Exercise 5.1.2-16. From it follows `card_words`, which says that the number of words with a given content is the multinomial coefficient `Nat.multinomial`: this is Theorem C5.5.1.2.2. The intercalation product, the canonical factorization, the factorization into primes, the columns and adjacent pairs, the size of the multinomial coefficient and the three algorithms are not stated. Exercises 5.1.2-1 and 5.1.2-16 are stated in `TAOCP/Problems/S5_1_2/` and proved in `TAOCP/Solutions/S5_1_2/`, as `TAOCP.S5_1_2.Ex1.solved` and `TAOCP.S5_1_2.Ex16.solved`. Exercises 5.1.2-6, 5.1.2-17, 5.1.2-18 and 5.1.2-23 are only stated, as `statement` in the namespace `TAOCP.S5_1_2.Ex<n>`. The other exercises are not stated. Mathlib has the multinomial coefficient as `Nat.multinomial`, with `Nat.multinomial_spec`, and the Stirling numbers of the first kind as `Nat.stirlingFirst`. A search of Mathlib for the intercalation of multiset arrangements, for the canonical factorization and for the two-line form found nothing.
 
 ### Notes and history
 

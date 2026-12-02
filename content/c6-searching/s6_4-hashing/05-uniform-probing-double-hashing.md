@@ -53,7 +53,7 @@ Node: 6.4-(32) · Lean: not yet stated
 **Theorem C6.6.4.38 (exact costs of uniform probing, TAOCP eqs. 6.4(32) and 6.4(34)).** In uniform probing with $N<M$ keys in the table, the mean number of probes of an unsuccessful search is $C'_N=\dfrac{M+1}{M+1-N}$. The mean number of probes of a successful search is
 $$C_N=\frac1N\sum_{n=0}^{N-1}C'_n=\frac{M+1}{N}\big(H_{M+1}-H_{M+1-N}\big).$$
 
-Node: 6.4-(34) · Lean: not yet stated
+Node: 6.4-(34) · Lean: `TAOCP.S6_4.mean_uCost` and `TAOCP.S6_4.meanSucc_eq` (partial)
 
 *Explanation.* With $\alpha=N/M$ and $M$ large the two costs are near $\frac1{1-\alpha}$ and $\frac1\alpha\ln\frac1{1-\alpha}$. Both stay finite for $\alpha<1$, and a table with one empty cell gives $C'_{M-1}=\frac{M+1}{2}$.
 
@@ -105,7 +105,7 @@ Let $T_m(A)=\Pr[\text{the first }m\text{ entries of }\pi\text{ lie in }A]=\sum_{
 
 **Definition C6.6.4.40 (double hashing, the probe sequence of TAOCP Algorithm 6.4D).** Let $M$ be prime (or let $h_2$ be coprime to $M$). Two hash functions give $h_1(K)\in\{0,\ldots,M-1\}$ and $h_2(K)\in\{1,\ldots,M-1\}$. The probe sequence of $K$ is $p_j=(h_1(K)+j\,h_2(K))\bmod M$ for $j=0,1,\ldots$.
 
-Node: 6.4-def-double · Lean: not yet stated
+Node: 6.4-def-double · Lean: `TAOCP.S6_4.probeD`
 
 *Explanation.* The step $h_2(K)$ depends on the key, so two keys that collide at the first probe go separate ways at the second probe, unless they also share $h_2$. The condition on $h_2$ is what makes the sequence a permutation. TAOCP Algorithm 6.4D steps downward, $i\leftarrow i-c$, with a wrap below $0$. The direction does not change the costs.
 
@@ -115,7 +115,7 @@ Node: 6.4-def-double · Lean: not yet stated
 
 **Proposition C6.6.4.41 (the sequence is a permutation).** The cells $p_0,\ldots,p_{M-1}$ are all different iff $\gcd(h_2,M)=1$.
 
-Node: 6.4-thm-double-perm · Lean: not yet stated
+Node: 6.4-thm-double-perm · Lean: `TAOCP.S6_4.covers_probeD` (partial)
 
 *Explanation.* This is the condition in the definition. For a prime $M$ every value $1\le h_2<M$ is allowed, and for $M=2^m$ every odd value.
 
@@ -129,7 +129,7 @@ Node: 6.4-thm-double-perm · Lean: not yet stated
 
 **Algorithm C6.6.4.42 (double hashing: search and insert, after TAOCP Algorithm 6.4D).** Input: the table `T[0..M-1]` with $N\le M-1$ keys, a key $K$ and the functions $h_1,h_2$. Output: the cell of $K$, after the insertion if $K$ was absent.
 
-Node: Algorithm 6.4D · Lean: not yet stated
+Node: Algorithm 6.4D · Lean: `TAOCP.S6_4.probeD` (partial)
 
 *The idea.* Walk along the arithmetic progression $h_1,h_1+h_2,\ldots$ taken modulo $M$.
 
@@ -223,7 +223,7 @@ The table of all $78$ exercises of Section 6.4 is in the last file of this chapt
 
 ### Lean
 
-Uniform probing, double hashing and Theorem 6.4U are not stated in Lean yet.
+The file `TAOCP/V3/S6_4.lean` of tamnd/taocp-lean at main (commit 978c0ec) has double hashing as the probe sequence `TAOCP.S6_4.probeD h₁ h₂`, which tries the cells $h_1(k)-t\,h_2(k)$. If every $h_2(k)$ is prime to $M$, the sequence reaches every cell (`TAOCP.S6_4.covers_probeD`), and a search then succeeds exactly for the keys inserted (`TAOCP.S6_4.algD_found_iff`). The Lean statement of the proposition on the permutation is only this one direction, so its Node line says "partial". For uniform probing, `TAOCP.S6_4.sum_uCost` shows that the total number of probes of an unsuccessful search over all $\binom MN$ sets of occupied cells is $\binom{M+1}N$. This gives the mean $(M+1)/(M+1-N)$ (`TAOCP.S6_4.mean_uCost`) and the mean $\frac{M+1}N(H_{M+1}-H_{M-N+1})$ of a successful search (`TAOCP.S6_4.meanSucc_eq`), with the harmonic numbers `harmonic` of Mathlib. These two are stated for equally likely sets of occupied cells with the probes taken in a fixed order, so the Node line of the theorem says "partial". Theorem 6.4U, the program and the clustering results are not stated.
 
 ### Notes and history
 

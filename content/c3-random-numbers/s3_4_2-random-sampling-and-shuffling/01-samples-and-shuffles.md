@@ -41,7 +41,7 @@ Node: none · Lean: not yet stated
 
 **Theorem C3.3.4.2.2 (each sample and each shuffle is uniform, TAOCP Section 3.4.2).** (a) Selection sampling (Algorithm C3.3.4.2.4) gives a uniform sample of $n$ from $N$, and it never reads beyond record $N$. (b) Reservoir sampling (Algorithm C3.3.4.2.5) applied to a file of $T\ge n$ records gives a uniform sample of $n$ from $T$, whatever $T$ is. (c) The exchange shuffle (Algorithm C3.3.4.2.6) applied to $t$ objects gives a uniform permutation, provided the integers $k$ drawn are independent and uniform on their ranges.
 
-Node: 3.4.2-thm-uniform · Lean: not yet stated
+Node: 3.4.2-thm-uniform · Lean: `TAOCP.S3_4_2.prob_eq_uniform`, `TAOCP.S3_4_2.stateS_inv`, `TAOCP.S3_4_2.Rout_uniform`, `TAOCP.S3_4_2.shufflePerm_bijective`
 
 *Explanation.* The three parts are the correctness of the three algorithms, which follow in the next part. Part (a) is the content of two exercises of the section: Exercise 3.4.2-7 for the uniform law and Exercise 3.4.2-2 for the bound on the records read. Their solutions are in X2, and this chapter checks part (a) on a small case only. Parts (b) and (c) are inductions, on the records read and on the places that remain.
 
@@ -67,7 +67,7 @@ Node: none · Lean: not yet stated
 
 **Algorithm C3.3.4.2.4 (selection sampling, TAOCP Algorithm 3.4.2S).** Input: a file of $N$ records in order and $0\le n\le N$. Output: the $n$ records of a uniform sample, in the order of the file.
 
-Node: Algorithm 3.4.2S · Lean: not yet stated
+Node: Algorithm 3.4.2S · Lean: `TAOCP.S3_4_2.runS`, `TAOCP.S3_4_2.stateS`
 
 *The idea.* At record $t$, when $m$ records are already taken, $n-m$ are still wanted among the $N-t+1$ records that remain, so take the record with the probability $(n-m)/(N-t+1)$.
 
@@ -100,7 +100,7 @@ The sample is records $2,3,6$, and the algorithm stops with $m=3$, so record $7$
 
 **Algorithm C3.3.4.2.5 (reservoir sampling, TAOCP Algorithm 3.4.2R).** Input: a file of unknown length $T\ge n$ and $n>0$. Output: the records of a uniform sample of $n$ records, in the order of the file.
 
-Node: Algorithm 3.4.2R · Lean: not yet stated
+Node: Algorithm 3.4.2R · Lean: `TAOCP.S3_4_2.Rout`, `TAOCP.S3_4_2.runR`
 
 *The idea.* The records that may end in the sample are kept in a reservoir (an auxiliary file) and a table $I[1..n]$ holds the positions of the current sample in the reservoir. A record that is skipped is never stored. At the end, one pass over the reservoir copies the records of the table. When the records are short the reservoir is not needed (Exercise 3.4.2-10).
 
@@ -138,7 +138,7 @@ The reservoir holds the records $1,2,4,5,7,9$ in places $1$ to $6$. The final ta
 
 **Algorithm C3.3.4.2.6 (the exchange shuffle, TAOCP Algorithm 3.4.2P).** Input: an array $X[1..t]$. Output: the same objects in a uniform random order.
 
-Node: Algorithm 3.4.2P · Lean: not yet stated
+Node: Algorithm 3.4.2P · Lean: `TAOCP.S3_4_2.shufflePerm`, `TAOCP.S3_4_2.shuffle`
 
 *The idea.* For $j=t,t-1,\ldots,2$ choose a random place $k$ between $1$ and $j$ and exchange $X[k]$ with $X[j]$. After the step the place $j$ is final.
 
@@ -203,7 +203,7 @@ The solutions of all the exercises are in X2, and the links are in the table.
 
 ### Lean
 
-The project tamnd/taocp-lean has no file for Chapter 3 of Volume 2 (its Problems folder holds sections of Chapter 1 only), so none of the results here is stated in Lean yet. The finite statements are the natural first ones: the identity $\binom{t+1}n=\frac{t+1}{t+1-n}\binom tn$ used in the proof of part (b), and the bijection between the paths $(k_t,\ldots,k_2)$ and the permutations of $t$ objects.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S3_4_2.lean`, in the namespace `TAOCP.S3_4_2`. All its theorems are proved, with no `sorry`. Algorithm P is modelled by `shufflePerm`, the permutation of places produced by a choice sequence, and `shuffle` applies it to an array. The theorem `shufflePerm_bijective` says that each of the $t!$ permutations comes from exactly one choice sequence (see also `card_choice` and `existsUnique_choice`). Algorithm S is `runS` on a list of uniform numbers and `stateS` in the stopping form. The theorem `count_runS` says that it selects exactly $n$ records, `stateS_inv` and `stateS_snd_eq` say that it never reads past record $N$, and `prob_eq_uniform` says that each $n$-subset has probability $1/\binom Nn$. A probability is a count here: `wt` is the weight of a decision sequence, and `expect` and `prob` sum the weights. The mean number of records read is `expect_inspected`, equal to $(N+1)n/(n+1)$. Algorithm R is modelled by the multiset `Rout` of all choice sequences, and `Rout_count` and `Rout_uniform` say that each $n$-subset of the first $n+r$ records is the final sample with probability $1/\binom{n+r}n$. The file also proves the same for Floyd's method (`Fout_count`, `Fout_uniform`). The uniform random numbers are not given as a measure. The limit on the shuffles that a generator can reach, the generating function and the deviation estimates are left out. The folders `TAOCP/Problems/S3_4_2` and `TAOCP/Solutions/S3_4_2` state and prove exercises 2, 5, 7, 9 and 17 of this section: `Ex2` is the bound on the records read, `Ex5` the mean number of records read, `Ex7` the uniform law of Algorithm S, `Ex9` the trace of Algorithm R on the 20 records, and `Ex17` the correctness of Floyd's method.
 
 ### Notes and history
 

@@ -32,7 +32,7 @@ This part of the chapter defines the piles and the lexicographic order, proves t
 
 **Definition C5.5.2.5.1 (pile and lexicographic order, TAOCP Section 5.2.5).** Fix a radix $M\ge2$ and a length $p\ge1$. A key is a $p$-tuple $a=(a_1,\ldots,a_p)$ with $0\le a_i<M$. The lexicographic order is $a<b$ if and only if there is a $j$ with $a_i=b_i$ for $i<j$ and $a_j<b_j$. A pile is a queue of records: records are added at its end and the pile is read from its front. A pass on digit $k$ is the following: take the records in the current order, and add each to the pile that has the number of its digit $a_{p+1-k}$. Then join the piles $0,1,\ldots,M-1$ in this order.
 
-Node: 5.2.5-def-pocket · Lean: not yet stated
+Node: 5.2.5-def-pocket · Lean: `TAOCP.S5_2_5.digit`, `TAOCP.S5_2_5.queues`, `TAOCP.S5_2_5.hook` (partial)
 
 *Explanation.* Digit $k$ counts from the right: pass 1 uses $a_p$, and pass $p$ uses $a_1$. If a key is a number in radix $M$, the lexicographic order is the order of the numbers.
 
@@ -42,7 +42,7 @@ Node: 5.2.5-def-pocket · Lean: not yet stated
 
 **Theorem C5.5.2.5.2 (the radix list sort is correct and stable, TAOCP Section 5.2.5).** Let a list of $N$ records with $p$-digit keys be passed through the passes on digits $1,2,\ldots,p$. After pass $k$ the list is sorted on the $k$ lowest digits $(a_{p+1-k},\ldots,a_p)$ in lexicographic order, and records with equal $k$ lowest digits are in their original order. After pass $p$ the list is sorted on the key, and the sort is stable.
 
-Node: 5.2.5-thm-radix-correct · Lean: not yet stated
+Node: 5.2.5-thm-radix-correct · Lean: `TAOCP.S5_2_5.radix_sorted`, `TAOCP.S5_2_5.radix_perm`, `TAOCP.S5_2_5.radix_filter`
 
 *Plan.* Induction on $k$.
 
@@ -54,7 +54,7 @@ Node: 5.2.5-thm-radix-correct · Lean: not yet stated
 
 **Theorem C5.5.2.5.3 (the cost of the radix list sort, TAOCP Section 5.2.5).** Algorithm C5.5.2.5.4 with Algorithm C5.5.2.5.5 makes $p$ passes. Each pass makes $N$ appends to piles and at most $M-1$ link changes to join the piles, and it clears $M$ piles. The sort needs $N$ link fields and $2M$ pile pointers, and it moves no record.
 
-Node: 5.2.5-thm-radix-cost · Lean: not yet stated
+Node: 5.2.5-thm-radix-cost · Lean: `TAOCP.S5_2_5.passSizes_eq`, `TAOCP.S5_2_5.radixCost_eq` (partial)
 
 *Proof.* The count follows from the steps of the two algorithms: each record is appended once per pass, the join looks at each of the $M$ piles once and changes one link for each non-empty pile after the first, and no record is copied. $\square$
 
@@ -66,7 +66,7 @@ Node: 5.2.5-thm-radix-cost · Lean: not yet stated
 
 **Algorithm C5.5.2.5.4 (radix list sort, TAOCP Algorithm 5.2.5R).** Input: a linked list of records with $p$-digit keys in radix $M$, with head $H$. Output: a list in sorted order, with head $H$.
 
-Node: Algorithm 5.2.5R · Lean: not yet stated
+Node: Algorithm 5.2.5R · Lean: `TAOCP.S5_2_5.radixPass`, `TAOCP.S5_2_5.radix`, `TAOCP.S5_2_5.algR`, `TAOCP.S5_2_5.algR_sorted` (partial)
 
 *The idea.* In each pass walk down the list once and append each record to the queue of its digit. Then join the queues.
 
@@ -98,7 +98,7 @@ A second run with $M=4$, $p=2$ and the keys $13,6,11,2,15,9,6',4$, written in ba
 
 **Algorithm C5.5.2.5.5 (hooking up the queues, TAOCP Algorithm 5.2.5H).** Input: $M$ queues with arrays `front` and `back`. Output: the head of one list that has the queues in the order $0,\ldots,M-1$.
 
-Node: Algorithm 5.2.5H · Lean: not yet stated
+Node: Algorithm 5.2.5H · Lean: `TAOCP.S5_2_5.hook`, `TAOCP.S5_2_5.distribute_eq` (partial)
 
 *The idea.* Walk over the piles in order, and join the back of the last non-empty pile to the front of the next non-empty pile.
 
@@ -190,16 +190,16 @@ The table lists the 18 exercises of Section 5.2.5. The ratings and markers come 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
 | 5.2.5-1 | 20 | ▶ | N-area distribution sort and whether it improves the radix sort | not yet stated | not yet in X3 |
-| 5.2.5-2 | 13 |  | Stability of the radix list sort | not yet stated | not yet in X3 |
+| 5.2.5-2 | 13 |  | Stability of the radix list sort | `TAOCP.S5_2_5.Ex2.solved` | not yet in X3 |
 | 5.2.5-3 | 15 |  | Why hooking gives the right back pointer when pile 0 is empty | not yet stated | not yet in X3 |
-| 5.2.5-4 | 23 | ▶ | Piles kept as stacks instead of queues | not yet stated | not yet in X3 |
+| 5.2.5-4 | 23 | ▶ | Piles kept as stacks instead of queues | `TAOCP.S5_2_5.Ex4.solved` | not yet in X3 |
 | 5.2.5-5 | 20 |  | Eight-byte keys in the MIX program | not yet stated | not yet in X3 |
 | 5.2.5-6 | 24 | M | Generating function for the number of empty piles | not yet stated | not yet in X3 |
 | 5.2.5-7 | 20 |  | Comparison with radix exchange sort | not yet stated | not yet in X3 |
-| 5.2.5-8 | 20 | ▶ | Keys in two's complement notation | not yet stated | not yet in X3 |
+| 5.2.5-8 | 20 | ▶ | Keys in two's complement notation | `TAOCP.S5_2_5.Ex8.solved` | not yet in X3 |
 | 5.2.5-9 | 20 |  | Keys in signed magnitude notation | not yet stated | not yet in X3 |
 | 5.2.5-10 | 30 |  | Most significant digit first with linked memory | not yet stated | not yet in X3 |
-| 5.2.5-11 | 16 |  | Inversions left when some passes are omitted | not yet stated | not yet in X3 |
+| 5.2.5-11 | 16 |  | Inversions left when some passes are omitted | `TAOCP.S5_2_5.Ex11.solved` | not yet in X3 |
 | 5.2.5-12 | 24 |  | MacLaren's in-place rearrangement | not yet stated | not yet in X3 |
 | 5.2.5-13 | 40 |  | An O(N) sort with O(sqrt N) extra memory | not yet stated | not yet in X3 |
 | 5.2.5-14 | 22 |  | Playing cards cannot be sorted into decreasing order in two passes | not yet stated | not yet in X3 |
@@ -211,7 +211,7 @@ The table lists the 18 exercises of Section 5.2.5. The ratings and markers come 
 
 ### Lean
 
-A search of the `TAOCP` folder of the Lean project (server3) for the word radix finds no file on this topic. Mathlib defines the Stirling numbers of the second kind as `Nat.stirlingSecond` (file `Mathlib/Combinatorics/Enumerative/Stirling.lean`), which is the number ${N\brace j}$ of Theorem C5.5.2.5.6. The project has Stirling number results of Volume 1 only. A search of the Mathlib folder `Mathlib/Combinatorics` and of the project found no statement of the radix list sort, of its stability, or of the mean number of empty piles, so these are not in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_2_5.lean`, in the namespace `TAOCP.S5_2_5`. It has no `sorry`. A record has a natural number as key, read in base $M$ with the least significant digit first (`TAOCP.S5_2_5.digit`), and a pile is a list. One pass puts the records into queues and hooks the queues together (`TAOCP.S5_2_5.queues`, `TAOCP.S5_2_5.hook`, `TAOCP.S5_2_5.distribute`, `TAOCP.S5_2_5.radixPass`), and `TAOCP.S5_2_5.radix` makes $p$ passes. A pass is a stable permutation (`TAOCP.S5_2_5.distribute_perm`, `TAOCP.S5_2_5.distribute_filter`), and `TAOCP.S5_2_5.distribute_pairwise` is the key step of the correctness proof. For keys below $M^p$ the result is sorted, a permutation of the input, and stable (`TAOCP.S5_2_5.radix_sorted`, `TAOCP.S5_2_5.radix_perm`, `TAOCP.S5_2_5.radix_filter`). The cost is $p$ passes of $N$ records, and `TAOCP.S5_2_5.radixCost_eq` gives $p(N+M)$ steps. Table 1 of the book is checked by `TAOCP.S5_2_5.table1_sorted`. The Node lines with "partial" are weaker than the item: the keys are numbers and not digit tuples, and the cost counts steps of a list model, not links and memory references. Exercises 5.2.5-2, 4, 8 and 11 are stated and proved (`TAOCP.S5_2_5.Ex2.solved`, `TAOCP.S5_2_5.Ex4.solved`, `TAOCP.S5_2_5.Ex8.solved`, `TAOCP.S5_2_5.Ex11.solved`, files in `TAOCP/Solutions/S5_2_5/`). They use `TAOCP.S5_2_5.algR`, `TAOCP.S5_2_5.stackRadix` and `TAOCP.S5_2_5.radixSigned`. Left out: the linked representation, the MIX program, the mean number of empty piles, MacLaren's method, Tamminen's theorem, and the other exercises.
 
 ### Notes and history
 

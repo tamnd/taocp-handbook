@@ -243,7 +243,7 @@ The table of all exercises of Section 6.2.3 is in the fifth file.
 
 ### Lean
 
-The rank field and the algorithms of this part are not stated in Lean yet.
+The file `TAOCP/V3/S6_2_3.lean` of tamnd/taocp-lean at main (commit 978c0ec) leaves out the rank field, concatenation and splitting. They are not stated in Lean yet.
 
 ### Notes and history
 

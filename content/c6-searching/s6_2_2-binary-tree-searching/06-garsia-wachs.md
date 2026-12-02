@@ -214,7 +214,7 @@ Exercises 6.2.2-40 to 6.2.2-45 of the table in the third file concern the algori
 
 ### Lean
 
-The external-weight problem and the algorithm are not stated in Lean yet.
+The file `TAOCP/V3/S6_2_2.lean` of tamnd/taocp-lean at main (commit 978c0ec) leaves out the external-weight problem. It and the algorithm of this part are not stated in Lean yet.
 
 ### Notes and history
 

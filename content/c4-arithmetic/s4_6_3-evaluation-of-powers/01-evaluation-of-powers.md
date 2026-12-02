@@ -37,7 +37,7 @@ Section 4.6.3 asks how few multiplications are needed to compute $x^n$ for a kno
 
 **Definition C4.4.6.3.1 (addition chain and its length, TAOCP eqs. 4.6.3-(1), (2) and the text after them).** An addition chain for a positive integer $n$ is a sequence of integers $1=a_0,a_1,\dots,a_r=n$ such that each $a_i$ with $i\ge1$ is a sum $a_j+a_k$ with $k\le j<i$. The number $r$ is the length of the chain. The least length of a chain for $n$ is written $l(n)$.
 
-Node: 4.6.3-def-addition-chain · Lean: not yet stated
+Node: 4.6.3-def-addition-chain · Lean: `TAOCP.S4_6_3.IsAddChain`, `TAOCP.S4_6_3.HasChain`, `TAOCP.S4_6_3.ell`
 
 A chain describes a computation of $x^n$. The entry $a_i$ stands for the power $x^{a_i}$, and the step $a_i=a_j+a_k$ is the product $x^{a_j}\cdot x^{a_k}$. A chain of length $r$ is a computation with $r$ products, and every computation by products of powers of $x$ is a chain. So $l(n)$ is the least number of products that give $x^n$ by this kind of computation. The values are $l(1)=0$, $l(2)=1$, $l(3)=l(4)=2$. The entry $a_1$ is always $2$, and $a_2$ is $2$, $3$ or $4$ in a chain that has no repeated entry.
 
@@ -53,7 +53,7 @@ Proof. The claim holds for $i=0$. If $a_j,a_k\le 2^{i-1}$ for all indices below 
 
 **Theorem C4.4.6.3.4 (cost of the binary method, TAOCP eqs. 4.6.3-(5), (10)).** For every $n\ge1$, $l(n)\le\lambda(n)+\nu(n)-1$, where $\lambda(n)=\lfloor\lg n\rfloor$ and $\nu(n)$ is the number of one bits of $n$. The left-to-right binary method computes $x^n$ with exactly $\lambda(n)+\nu(n)-1$ products.
 
-Node: 4.6.3-thm-binary-cost · Lean: not yet stated
+Node: 4.6.3-thm-binary-cost · Lean: `TAOCP.S4_6_3.binChain`, `TAOCP.S4_6_3.hasChain_binChain`, `TAOCP.S4_6_3.ell_le`
 
 The two functions satisfy $\lambda(1)=0$, $\lambda(2m)=\lambda(2m+1)=\lambda(m)+1$ and $\nu(1)=1$, $\nu(2m)=\nu(m)$, $\nu(2m+1)=\nu(m)+1$. The proof builds the chain from these three rules.
 
@@ -359,7 +359,7 @@ Theorem G proves $l^0(2^n-1)\le n-1+l^0(n)$. Hence (49) holds for every $n$ with
 
 **Algorithm C4.4.6.3.27 (the right-to-left binary method, TAOCP Algorithm 4.6.3A).** Input: an element $x$ of a set with an associative product, and an integer $n\ge1$. Output: $x^n$.
 
-Node: Algorithm 4.6.3A · Lean: not yet stated
+Node: Algorithm 4.6.3A · Lean: `TAOCP.S4_6_3.algA`, `TAOCP.S4_6_3.algA_pow`, `TAOCP.S4_6_3.algA_count`, `TAOCP.S4_6_3.algA_final_z`
 
 The method reads the bits of $n$ from the low end. It keeps a running square $z=x^{2^i}$ and a partial answer $y$ that is the product of the squares at the one bits seen so far.
 
@@ -573,7 +573,7 @@ Cost. The cost grows fast with $r$ (the number of ascending chains of length $r$
 
 **Analysis C4.4.6.3.35 (the shortest chains for $n$ up to 50, added by C4, computed by a program).** For each $n\le50$: $l(n)$ from the search above, the costs of the left-to-right binary method, of the factor method and of the power tree, and a shortest chain found by the search.
 
-Node: 4.6.3-ex-table · Lean: not yet stated
+Node: 4.6.3-ex-table · Lean: `TAOCP.S4_6_3.ellTable`, `TAOCP.S4_6_3.ell_table` (partial)
 
 The columns "binary", "factor" and "power tree" are $\lambda(n)+\nu(n)-1$, $F(n)$ and the level of $n$ in the tree.
 
@@ -638,7 +638,7 @@ The table lists the 43 exercises of Section 4.6.3. The ratings and the marks are
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 4.6.3-1 | 15 |  | K3 | not yet stated | X2, Exercise 4.6.3-1 |
+| 4.6.3-1 | 15 |  | K3 | `TAOCP.S4_6_3.Ex1.solved` | X2, Exercise 4.6.3-1 |
 | 4.6.3-2 | 24 |  | K6 | not yet stated | X2, Exercise 4.6.3-2 |
 | 4.6.3-3 | 22 | ▶ | K3 | not yet stated | X2, Exercise 4.6.3-3 |
 | 4.6.3-4 | 20 | M | K3 | not yet stated | X2, Exercise 4.6.3-4 |
@@ -653,7 +653,7 @@ The table lists the 43 exercises of Section 4.6.3. The ratings and the marks are
 | 4.6.3-13 | 21 | M | K3 | not yet stated | X2, Exercise 4.6.3-13 |
 | 4.6.3-14 | 29 | M | K1 | not yet stated | X2, Exercise 4.6.3-14 |
 | 4.6.3-15 | 43 | M | K8 | not yet stated | X2, Exercise 4.6.3-15 |
-| 4.6.3-16 | 15 | HM | K1 | not yet stated | X2, Exercise 4.6.3-16 |
+| 4.6.3-16 | 15 | HM | K1 | `TAOCP.S4_6_3.Ex16.solved` | X2, Exercise 4.6.3-16 |
 | 4.6.3-17 | 25 | M | K5 | not yet stated | X2, Exercise 4.6.3-17 |
 | 4.6.3-18 | 24 | HM | K4 | not yet stated | X2, Exercise 4.6.3-18 |
 | 4.6.3-19 | 23 | M | K1 | not yet stated | X2, Exercise 4.6.3-19 |
@@ -667,7 +667,7 @@ The table lists the 43 exercises of Section 4.6.3. The ratings and the marks are
 | 4.6.3-27 | 23 | M | K3 | not yet stated | X2, Exercise 4.6.3-27 |
 | 4.6.3-28 | 33 | HM | K1 | not yet stated | X2, Exercise 4.6.3-28 |
 | 4.6.3-29 | 49 | M | K9 | not yet stated | X2, Exercise 4.6.3-29 |
-| 4.6.3-30 | 20 |  | K3 | not yet stated | X2, Exercise 4.6.3-30 |
+| 4.6.3-30 | 20 |  | K3 | `TAOCP.S4_6_3.Ex30.solved` | X2, Exercise 4.6.3-30 |
 | 4.6.3-31 | 46 | M | K9 | not yet stated | X2, Exercise 4.6.3-31 |
 | 4.6.3-32 | 30 | M | K1 | not yet stated | X2, Exercise 4.6.3-32 |
 | 4.6.3-33 | 15 |  | K3 | not yet stated | X2, Exercise 4.6.3-33 |
@@ -686,11 +686,7 @@ How to work through them. Start with the exercises that run the methods of the s
 
 ### Lean
 
-The project tamnd/taocp-lean has no file for Section 4.6.3, so every Lean status in this chapter is "not yet stated". Mathlib has no addition chains and no function $l(n)$, so none of the theorems of the chapter has a Mathlib statement. Mathlib has the pieces that match the first part of the section. Each name below was found by `grep` in the Mathlib source and compiled with `#check`.
-
-The right-to-left binary method exists as a definition: `npowBinRec` takes an exponent `k` and a base and runs a tail-recursive loop (`npowBinRec.go`) that keeps an accumulator and a repeated square, as the algorithm of this chapter does. The lemma `npowBinRec.go_spec` relates the loop to the plain recursion `npowRec'`, and `npowRec_eq_npowBinRec` states that the two ways of computing a power in a semigroup with a one are equal. These statements are about the value of the power, not about the number of products, so the cost $\lambda(n)+\nu(n)-1$ has no Lean statement.
-
-The bit length and the binary digits are in `Nat.log` with `Nat.pow_log_le_self` and `Nat.lt_pow_succ_log_self`, which give $2^{\lfloor\lg n\rfloor}\le n<2^{\lfloor\lg n\rfloor+1}$ when the base is $2$ (so $\lambda(n)=$ `Nat.log 2 n`), together with `Nat.log_pow` and `Nat.log_eq_iff`. The bits of a number are `Nat.bits`, and `Nat.digits` with `Nat.ofDigits_digits` gives the digits in a base and the sum back to the number, which is what the $2^k$-ary method uses. The Fibonacci numbers of Theorem A are `Nat.fib`, with `Nat.fib_add_two` for the recurrence and `Nat.fib_two_mul` for the doubling formula.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_6_3.lean`, in the namespace `TAOCP.S4_6_3`. It has no `sorry`. The number of one bits is `nu`. The right-to-left binary method is `algA` on any monoid. The file proves that it computes the power (`algA_pow`), that the register $z$ ends as $x^{2^{\lambda(n)}}$ (`algA_final_z`) and that it uses $\lambda(n)+\nu(n)-1$ multiplications (`algA_count`, stated as the count plus one equal to $\lambda(n)+\nu(n)$ to avoid subtraction). An addition chain is `IsAddChain`, a list with the newest element first, so the chain of the book is read backwards. The relation `HasChain n r` says that a chain with $r$ steps ends at $n$, and `ell` is the length $l(n)$ of a shortest chain. The file proves the lower bound `clog_le_ell`, the bound `ell_le` of the binary method (with `binChain` and `hasChain_binChain`), and `ell_two_pow`. A table of $l(n)$ for $1\le n\le32$ is proved by an exhaustive search checked by `decide +kernel` (`ell_table`, `ell_31`), so the table node is partial: the handbook table goes up to $n=50$ and has more columns. Addition-subtraction chains are defined as `IsAddSubChain`. Exercises 4.6.3-1, 4.6.3-16 and 4.6.3-30 are stated in `TAOCP/Problems/S4_6_3/` and proved in `TAOCP/Solutions/S4_6_3/`, as `TAOCP.S4_6_3.Ex1.solved`, `TAOCP.S4_6_3.Ex16.solved` and `TAOCP.S4_6_3.Ex30.solved`. The other exercises are not stated. The left-to-right method, the factor method, the power tree, star chains, the Fibonacci bound of Theorem A and the theorems on $l(n)$ for numbers with few one bits, Theorems B to H, are not stated. Mathlib has no addition chains and no function $l(n)$.
 
 ### Notes and history
 
