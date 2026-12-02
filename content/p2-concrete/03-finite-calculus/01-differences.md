@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A sum of $n$ terms is usually harder to handle than the difference of two values, and the aim of finite calculus is to turn the first into the second. Calculus does this with the antiderivative; the discrete version needs an operator that plays the part of $d/dx$, and functions on which it acts as simply as $d/dx$ acts on $x^m$. Both are built here, and the fundamental theorem at the end shows that they do the job.
+A sum of $n$ terms is usually harder to handle than the difference of two values, and the aim of finite calculus is to turn the first into the second. Calculus does this with the antiderivative; the discrete version needs an operator that plays the part of $d/dx$, and functions on which it acts as simply as $d/dx$ acts on $x^m$. The fundamental theorem at the end shows that they do the job.
 
 Throughout, a function is a map $f$ from a set $D$ of real or complex numbers to the complex numbers, where $D$ contains $x + 1$ for each $x \in D$. The main cases are $D = \mathbb{Z}$, $D = \mathbb{R}$, and $D$ equal to a coset $x_0 + \mathbb{Z}$.
 
@@ -68,7 +68,7 @@ Lean: Mathlib `descPochhammer_eval_eq_ascPochhammer` (the shift form), `ascPochh
 
 The proposition is equation 1.2.5(20). The quotient $x!/(x-m)!$ in equation 1.2.5(21) uses the factorial of a noninteger, which is the gamma function: $x! = \Gamma(x+1)$, treated in P5. Integer exponents are all that this chapter needs, and for those the products above suffice.
 
-The derivative rule for $x^m$ also holds for negative $m$, and sums such as $\sum 1/((k+1)(k+2))$ will need exponents below zero. The definition is not a free choice: it is the only one that keeps the law of exponents, as the remarks after Theorem P2.3.12 explain.
+Sums such as $\sum 1/((k+1)(k+2))$ need exponents below zero, and the definition below is the one that keeps the law of exponents of Theorem P2.3.12.
 
 **Definition P2.3.9 (falling powers with negative exponents).** Let $m \ge 1$ be an integer and let $x$ be a number that is not one of $-1, -2, \dots, -m$. Then
 
@@ -80,7 +80,7 @@ Lean: not yet stated; Mathlib has `descPochhammer` only for exponents in $\mathb
 
 **Example P2.3.10.** The first cases are $x^{\underline{-1}} = 1/(x+1)$ and $x^{\underline{-2}} = 1/((x+1)(x+2))$. For $x = 3$ these are $1/4$ and $1/20$. For $x = 0$ the definition gives $0^{\underline{-m}} = 1/m!$. So $0^{\underline{m}}$ is $1$ for $m = 0$ and $0$ for $m > 0$, but it is $1/m!$ for $m < 0$.
 
-**Example P2.3.11.** Multiply $x^{\underline{3}} = x(x-1)(x-2)$ by $(x-3)^{\underline{-2}} = 1/((x-2)(x-1))$. The product is $x = x^{\underline{1}}$, and $1 = 3 + (-2)$. The next theorem proves this law in general. The plain rule $x^{\underline{m}} x^{\underline{n}} = x^{\underline{m+n}}$ fails: $x^{\underline{1}} x^{\underline{1}} = x^2$, but $x^{\underline{2}} = x^2 - x$. The second factor has to start where the first one stopped.
+**Example P2.3.11.** Multiply $x^{\underline{3}} = x(x-1)(x-2)$ by $(x-3)^{\underline{-2}} = 1/((x-2)(x-1))$. The product is $x = x^{\underline{1}}$, and $1 = 3 + (-2)$. The next theorem proves this law in general. The plain rule $x^{\underline{m}} x^{\underline{n}} = x^{\underline{m+n}}$ fails: $x^{\underline{1}} x^{\underline{1}} = x^2$, but $x^{\underline{2}} = x^2 - x$.
 
 **Theorem P2.3.12 (law of exponents for falling powers).** For all integers $m$ and $n$,
 
@@ -130,7 +130,7 @@ Lean: `TAOCP.binom r k` in TAOCP/Notation (tamnd/taocp-lean main), for $r$ in a 
 
 Lean: Mathlib `fwdDiff_choose` and `Nat.choose_succ_succ'` for natural numbers, `Ring.choose_succ_succ` in a binomial ring (proved in Mathlib).
 
-*Proof.* The case $m \ge 1$ is the previous theorem divided by $m!$. For $m \ge 1$, $\Delta \binom{x}{m} = m \, x^{\underline{m-1}}/m! = x^{\underline{m-1}}/(m-1)! = \binom{x}{m-1}$. For $m = 0$ both sides are $0$, since $\binom{x}{0} = 1$ is constant and $\binom{x}{-1} = 0$. For $m < 0$ both sides are $0$. $\square$
+*Proof.* For $m \ge 1$, divide the previous theorem by $m!$: $\Delta \binom{x}{m} = m \, x^{\underline{m-1}}/m! = x^{\underline{m-1}}/(m-1)! = \binom{x}{m-1}$. For $m = 0$ both sides are $0$, since $\binom{x}{0} = 1$ is constant and $\binom{x}{-1} = 0$. For $m < 0$ both sides are $0$. $\square$
 
 The corollary is the addition formula for binomial coefficients, Pascal's rule, here proved for every upper index $x$.
 
@@ -166,9 +166,9 @@ In particular $\sum_{0 \le k < n} k^{\underline{m}} = n^{\underline{m+1}}/(m+1)$
 
 Lean: for $m \ge 0$ and natural numbers, the form with binomial coefficients is Mathlib `Nat.sum_Icc_choose`, and the case $m = 1$ is `Finset.sum_range_id_mul_two` (both proved in Mathlib). The case $m < 0$ is not yet stated.
 
-*Proof.* The function $x^{\underline{m+1}}/(m+1)$ is an indefinite sum of $x^{\underline{m}}$, and the fundamental theorem does the rest. By the theorem on the difference of a falling power, $g(x) = x^{\underline{m+1}}/(m+1)$ satisfies $\Delta g(x) = x^{\underline{m}}$. For $m \ge 0$ this holds at every integer. For $m < -1$ the falling powers $x^{\underline{m}}$ and $x^{\underline{m+1}}$ are defined at every integer $x \ge 0$, and that is the range used when $a \ge 0$. $\square$
+*Proof.* By the theorem on the difference of a falling power, $g(x) = x^{\underline{m+1}}/(m+1)$ satisfies $\Delta g(x) = x^{\underline{m}}$, and the fundamental theorem does the rest. For $m \ge 0$ this holds at every integer. For $m < -1$ the falling powers $x^{\underline{m}}$ and $x^{\underline{m+1}}$ are defined at every integer $x \ge 0$, and that is the range used when $a \ge 0$. $\square$
 
-The case $m = -1$ is the exception, just as $\int x^{-1} \, dx$ is for integrals: the division by $m + 1$ breaks down, and Section 3.2 fills the gap with the harmonic numbers. The same idea applied to binomial coefficients gives the two sums over the upper index that TAOCP needs.
+The case $m = -1$ is the exception, as $\int x^{-1} \, dx$ is for integrals, and Section 3.2 fills the gap with the harmonic numbers. The same idea applied to binomial coefficients gives the two sums over the upper index that TAOCP needs.
 
 **Corollary P2.3.23 (sums over the upper index).** Let $r$ be a number and let $m, n \ge 0$ be integers. Then
 
@@ -206,13 +206,13 @@ For $n = 3$ the sum is $\frac{1}{2} + \frac{1}{6} + \frac{1}{12} = \frac{3}{4}$,
 
 **Example P2.3.26.** Find $\sum_{1 \le k \le n} k(k+1)$. The term is the rising power $k^{\overline{2}}$. By the proposition on falling and rising powers, $k^{\overline{2}} = (k+1)^{\underline{2}}$, so the sum is $\sum_{2 \le j \le n+1} j^{\underline{2}}$ with $j = k + 1$. The corollary gives $\frac{(n+2)^{\underline{3}} - 2^{\underline{3}}}{3} = \frac{(n+2)(n+1)n}{3}$, since $2^{\underline{3}} = 0$. For $n = 3$: $2 + 6 + 12 = 20 = 5 \cdot 4 \cdot 3/3$.
 
-**Example P2.3.27.** The second identity of the last corollary needs the form $\binom{r+k}{k}$, so the coefficient is first rewritten by symmetry. Find $\sum_{0 \le k \le n} \binom{k+3}{3}$. Here $\binom{k+3}{3} = \binom{k+3}{k}$ for integers $k \ge 0$, so the second identity of the corollary on sums over the upper index with $r = 3$ gives $\binom{n+4}{n} = \binom{n+4}{4}$. For $n = 2$: $1 + 4 + 10 = 15 = \binom{6}{4}$. With $r = 1/2$ the same identity gives $\binom{1/2}{0} + \binom{3/2}{1} + \binom{5/2}{2} = \binom{7/2}{2}$, that is $1 + \frac{3}{2} + \frac{15}{8} = \frac{35}{8}$, which is true; the upper index need not be an integer.
+**Example P2.3.27.** Symmetry brings a sum into the form of the last corollary. Find $\sum_{0 \le k \le n} \binom{k+3}{3}$. Here $\binom{k+3}{3} = \binom{k+3}{k}$ for integers $k \ge 0$, so the second identity of the corollary on sums over the upper index with $r = 3$ gives $\binom{n+4}{n} = \binom{n+4}{4}$. For $n = 2$: $1 + 4 + 10 = 15 = \binom{6}{4}$. With $r = 1/2$ the same identity gives $\binom{1/2}{0} + \binom{3/2}{1} + \binom{5/2}{2} = \binom{7/2}{2}$, that is $1 + \frac{3}{2} + \frac{15}{8} = \frac{35}{8}$, which is true; the upper index need not be an integer.
 
 **Example P2.3.28.** Let $c \ne 1$. Since $\Delta c^x = (c-1) c^x$, the function $c^x/(c - 1)$ is an indefinite sum of $c^x$, and $\sum_{a \le k < b} c^k = \frac{c^b - c^a}{c - 1}$. For $c = 3$, $a = 2$, $b = 5$: $9 + 27 + 81 = 117 = (243 - 9)/2$.
 
 ### Exercises
 
-Exercises 1 and 2 drill the definitions, and Exercises 3, 7, 8 and 12 each ask for one sum by the recipe of the Examples. Exercises 4, 6 and 11 test the foundations: what $\Delta f = g$ determines, why the negative powers are defined as they are, and where part 4 of Proposition P2.3.4 fails on the real line. Exercises 5, 9 and 10 lead further, to a falling power at $1/2$, an infinite series and the backward difference.
+Exercises 1 and 2 drill the definitions, and Exercises 3, 7, 8 and 12 each ask for one sum by the recipe of the Examples. Exercise 4 solves the simplest difference equations. Exercises 6 and 11 test the foundations: why the negative powers are defined as they are, and how little $\Delta g$ determines on the real line. Exercises 5, 9 and 10 lead further, to a falling power at $1/2$, an infinite series and the backward difference.
 
 1. [10] Compute $6^{\underline{4}}$, $6^{\overline{4}}$, $(-2)^{\underline{3}}$ and $4^{\underline{-2}}$.
 2. [12] Write $1/x$ as a falling power of $x - 1$, and use the theorem on the difference of a falling power to find $\Delta(1/x)$. Check the result directly.
@@ -231,7 +231,7 @@ Exercises 1 and 2 drill the definitions, and Exercises 3, 7, 8 and 12 each ask f
 
 Mathlib has the difference operator with a step $h$; this chapter uses $h = 1$. It proves linearity, the difference of a constant, the difference of a binomial coefficient on the natural numbers and the telescoping sum. Falling and rising powers are there as polynomials over any ring, with the law of exponents for nonnegative exponents and the link between the two kinds, and the two sums over the upper index are proved for natural numbers.
 
-Mathlib has nothing with a negative exponent, since its falling powers are indexed by the natural numbers, and no definite sum with the sign rule for $a > b$. The project library tamnd/taocp-lean supplies the binomial coefficient of TAOCP 1.2.6(3) for an upper index in a field and an integer lower index, with a bridge to the Mathlib coefficient, but it states none of the theorems of this section, so the identities with a noninteger upper index have no Lean statement.
+Mathlib has no falling power with a negative exponent, since its falling powers are indexed by the natural numbers, and no definite sum with the sign rule for $a > b$. The project library tamnd/taocp-lean supplies the binomial coefficient of TAOCP 1.2.6(3) for an upper index in a field and an integer lower index, with a bridge to the Mathlib coefficient, but it states none of the theorems of this section.
 
 ### Notes and history
 

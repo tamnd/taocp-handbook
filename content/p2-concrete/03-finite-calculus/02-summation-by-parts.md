@@ -67,7 +67,7 @@ $$\sum_{0 \le k < n} k^{\underline{m}} = \begin{cases} \dfrac{n^{\underline{m+1}
 
 Lean: Mathlib `harmonic_succ` gives the difference (proved in Mathlib); the case $m = -1$ of the sum is `harmonic` itself, by `harmonic_eq_sum_Icc`.
 
-*Proof.* The harmonic numbers are an indefinite sum of $x^{\underline{-1}}$ by their very definition. Indeed $\Delta H_x = H_{x+1} - H_x = \frac{1}{x+1}$ by the definition, and $\frac{1}{x+1} = x^{\underline{-1}}$ by the definition of negative falling powers. The fundamental theorem gives the sum from $a$ to $b$. For $m = -1$ and $a = 0$ it gives $H_n - H_0 = H_n$. $\square$
+*Proof.* $\Delta H_x = H_{x+1} - H_x = \frac{1}{x+1}$ by the definition, and $\frac{1}{x+1} = x^{\underline{-1}}$ by the definition of negative falling powers. The fundamental theorem gives the sum from $a$ to $b$. For $m = -1$ and $a = 0$ it gives $H_n - H_0 = H_n$. $\square$
 
 In calculus, $\int_1^x t^{m} \, dt$ is $\frac{x^{m+1} - 1}{m+1}$ for $m \ne -1$ and $\ln x$ for $m = -1$. The theorem is the discrete twin, and this is the sense in which $H_x$ is the discrete logarithm. Note that $x^{\underline{-1}}$ is $\frac{1}{x+1}$ and not $\frac{1}{x}$; the shift is why the sum of $\frac{1}{k}$ for $1 \le k \le n$ appears as a sum over $0 \le k < n$.
 
@@ -129,7 +129,7 @@ For $k x^k$ the factor $k$ is differenced to $1$, and the new sum is geometric. 
 
 ### Examples
 
-**Example P2.3.40.** Find $\sum_{0 \le k < n} k^2 2^k$. Take $u(k) = k^2$ and $\Delta v(k) = 2^k$, so $v(k) = 2^k$ and $\Delta u(k) = 2k + 1$. Then
+**Example P2.3.40.** A square factor takes two rounds of the rule. Find $\sum_{0 \le k < n} k^2 2^k$. Take $u(k) = k^2$ and $\Delta v(k) = 2^k$, so $v(k) = 2^k$ and $\Delta u(k) = 2k + 1$. Then
 
 $$\sum_{0 \le k < n} k^2 2^k = n^2 2^n - \sum_{0 \le k < n} (2k + 1) 2^{k+1} = n^2 2^n - 4 \sum_{0 \le k < n} k 2^k - 2(2^n - 1).$$
 
@@ -147,13 +147,13 @@ $$\sum_{0 \le k < n} k H_k = \frac{n^{\underline{2}}}{2} H_n - \sum_{0 \le k < n
 
 because $(k+1)^{\underline{2}} = (k+1) k$. For $n = 3$: $0 + 1 \cdot 1 + 2 \cdot \frac{3}{2} = 4$, and $3 \cdot (\frac{11}{6} - \frac{1}{2}) = 3 \cdot \frac{4}{3} = 4$.
 
-**Example P2.3.43.** The choice of parts matters, and a bad choice makes the sum worse. In $\sum k 2^k$, take $u(k) = 2^k$ and $\Delta v(k) = k$. Then $v(k) = \frac{k^{\underline{2}}}{2}$, $\Delta u(k) = 2^k$, and the new sum is $\sum \frac{(k+1)k}{2} 2^k$, which has a polynomial of higher degree. The rule of thumb is to difference the factor that becomes simpler.
+**Example P2.3.43.** A bad choice of parts makes the sum worse. In $\sum k 2^k$, take $u(k) = 2^k$ and $\Delta v(k) = k$. Then $v(k) = \frac{k^{\underline{2}}}{2}$, $\Delta u(k) = 2^k$, and the new sum is $\sum \frac{(k+1)k}{2} 2^k$, which has a polynomial of higher degree. The rule of thumb is to difference the factor that becomes simpler.
 
 **Example P2.3.44.** A numerical check of Theorem P2.3.38 in its second form, equation 1.2.7(9), with $m = 2$ and $n = 4$: $\sum_{0 \le k \le 4} \binom{k}{2} H_k = H_2 + 3 H_3 + 6 H_4 = \frac{3}{2} + \frac{11}{2} + \frac{25}{2} = \frac{39}{2}$. The formula gives $\binom{5}{3} (H_5 - \frac{1}{3}) = 10 \bigl(\frac{137}{60} - \frac{20}{60}\bigr) = 10 \cdot \frac{117}{60} = \frac{39}{2}$.
 
 ### Exercises
 
-Exercises 1 and 2 drill the product rule and its quotient version. Exercises 3, 4 and 5 are sums of an exponential or alternating term times a polynomial, solved as in Examples P2.3.40 and P2.3.41; Exercise 4 adds a limit. Exercises 6 to 9 involve harmonic numbers; Exercise 7 is the hardest, since the difference of $H_k^2$ brings back the sum of $H_k$ and the sum of $\frac{1}{k}$. Exercise 10 sums $k\binom{k}{m}$, which needs the choice of parts but no harmonic number. Exercise 11 uses the rule in a different way, as a bound, which is how Abel used it in analysis.
+Exercises 1 and 2 drill the product rule and its quotient version. Exercises 3, 4 and 5 are sums of an exponential or alternating term times a polynomial, solved as in Examples P2.3.40 and P2.3.41; Exercise 4 adds a limit. Exercises 6 to 9 involve harmonic numbers, and Exercise 7, the sum of $H_k^2$, is the hardest. Exercise 10 sums $k\binom{k}{m}$, which needs the choice of parts but no harmonic number. Exercise 11 uses the rule in a different way, as a bound, which is how Abel used it in analysis.
 
 1. [10] Use the rule for the difference of a product to find $\Delta(x^2 2^x)$.
 2. [M15] Prove the rule for the difference of a quotient: $\Delta \frac{u}{v} = \frac{v \, \Delta u - u \, \Delta v}{v \, E v}$, where $v(x) v(x+1) \ne 0$.
@@ -171,7 +171,7 @@ Exercises 1 and 2 drill the product rule and its quotient version. Exercises 3, 
 
 Mathlib proves the product rule in its third form and proves summation by parts. Its version differences the first factor and uses the partial sums of the second, which is the theorem of this section with $v(k) = \sum_{0 \le j < k} g(j)$. Mathlib also defines the harmonic numbers as rational numbers, with their recurrence, their sum formula and the bounds by the logarithm that Example P2.3.34 proves by grouping. All of this is proved. The project library tamnd/taocp-lean adds the harmonic number of order $r$, with a bridge to the Mathlib definition at order $1$.
 
-The sums of this section, those of $k x^k$, of $H_k$ and of $\binom{k}{m} H_k$, which include equations 1.2.7(8) and 1.2.7(9), have no Lean statement yet.
+The sums of $k x^k$, $H_k$ and $\binom{k}{m} H_k$, among them equations 1.2.7(8) and 1.2.7(9), have no Lean statement yet.
 
 ### Notes and history
 
