@@ -20,7 +20,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 **Exercise 8.1-5.** A pass moves one $n$ from $r$ to $q$. The invariant is $m = qn + r$ and $r \ge 0$. Initially $q = 0$ and $r = m$, so $m = 0 \cdot n + m$ and $r \ge 0$. A pass runs only when $r \ge n$. It gives $q' n + r' = (q + 1) n + (r - n) = qn + r = m$ and $r' = r - n \ge 0$. At exit $r < n$, so $m = qn + r$ with $0 \le r < n$.
 
-**Exercise 8.1-6.** The parity of the sum cannot change. The invariant is the parity of the sum of the numbers on the board. A step removes $a$ and $b$, which contribute $a + b$, and adds $|a - b|$. Since $|a - b| \equiv a - b \equiv a + b \pmod 2$, the parity of the sum is the same after the step. At the start the sum is $n(n + 1)/2$, and at the end there is one number, equal to the sum. So its parity is the parity of $n(n+1)/2$. For $n = 7$ the sum is $28$, which is even, so the last number is even and cannot be $1$.
+**Exercise 8.1-6.** The invariant is the parity of the sum of the numbers on the board. A step removes $a$ and $b$, which contribute $a + b$, and adds $|a - b|$. Since $|a - b| \equiv a - b \equiv a + b \pmod 2$, the parity of the sum is the same after the step. At the start the sum is $n(n + 1)/2$, and at the end there is one number, equal to the sum. So its parity is the parity of $n(n+1)/2$. For $n = 7$ the sum is $28$, which is even, so the last number is even and cannot be $1$.
 
 **Exercise 8.1-7.** A pass changes $s + n$ only by a multiple of $9$. The loop is the one of Example P1.8.11, with the invariant $s + n \equiv N \pmod 9$. Initially $s + n = N$. In a pass write $n = 10q + d$ with $0 \le d \le 9$. The new values are $s' = s + d$ and $n' = q$, so $s' + n' = s + d + q = (s + 10q + d) - 9q = s + n - 9q$, which has the same residue mod $9$. At exit $n = 0$, so $s = S(N) \equiv N \pmod 9$. So $9 \mid N$ iff $9 \mid S(N)$, since $N$ and $S(N)$ have the same residue.
 
@@ -28,13 +28,13 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 **Exercise 8.1-9.** The principle is an induction on the number of passes. Let $P(k)$ be the statement "if the state $s_k$ exists, then $I(s_k)$". For the base case, $P(0)$ says $I(s_0)$, which is the initialization condition. For the step, let $P(k)$ hold and let $s_{k+1}$ exist. Then pass $k + 1$ ran, so the test was true in the state $s_k$, and $s_k$ exists, so $I(s_k)$ holds by $P(k)$. The maintenance condition applied to $s_k$ gives $I(s_{k+1})$. So $P(k + 1)$ holds. By induction $P(k)$ holds for all $k$. The maintenance condition is used in the step, and the initialization in the base case.
 
-**Exercise 8.1-10.** One pass uses $v$ to make the new $u$, so the invariant must describe $v$ as well as $u$. It is $u = F_k$ and $v = F_{k+1}$, with $0 \le k \le n$. Initially $k = 0$, $u = 0 = F_0$ and $v = 1 = F_1$. A pass runs when $k < n$, and gives $u' = v = F_{k+1}$, $v' = u + v = F_k + F_{k+1} = F_{k+2}$ and $k' = k + 1$. At exit $k = n$, so $u = F_n$. For the claim "$u = F_k$" alone, take a state with $k = 3$, $u = 2 = F_3$ and $v = 7$. The claim holds, and after one pass $u' = 7$ and $k' = 4$ but $F_4 = 3$, so the claim fails. So the claim is not maintained.
+**Exercise 8.1-10.** One pass uses $v$ to make the new $u$, so the invariant must describe $v$ as well as $u$. It is $u = F_k$ and $v = F_{k+1}$, with $0 \le k \le n$. Initially $k = 0$, $u = 0 = F_0$ and $v = 1 = F_1$. A pass runs when $k < n$, and gives $u' = v = F_{k+1}$, $v' = u + v = F_k + F_{k+1} = F_{k+2}$ and $k' = k + 1$. At exit $k = n$, so $u = F_n$. For the claim "$u = F_k$" alone, take a state with $k = 3$, $u = 2 = F_3$ and $v = 7$. The claim holds, and after one pass $u' = 7$ and $k' = 4$ but $F_4 = 3$, so the claim is not maintained.
 
 ### Section 8.2: Variants and termination
 
 **Exercise 8.2-1.** The exit test names the quantity that falls. For the sum loop, $\mu = n + 1 - i$, which is a natural number since $i \le n + 1$ is in the invariant, and which falls by $1$. For the power loop, $\mu = e$, since $\lfloor e/2 \rfloor < e$ for $e > 0$. For the doubling loop, $\mu = y$, since a pass gives $y - 1$ or $y / 2$ with $y > 0$ (in the second case $y$ is even and positive, so $y / 2 < y$). For the division loop, $\mu = r$, since $r \ge n > 0$ gives $r - n < r$ and $r - n \ge 0$.
 
-**Exercise 8.2-2.** After $t$ passes $e = \lfloor n / 2^t \rfloor$, by induction on $t$ ($\lfloor \lfloor n/2^t \rfloor / 2 \rfloor = \lfloor n / 2^{t+1} \rfloor$). The loop exits at the first $t$ for which $\lfloor n / 2^t \rfloor = 0$, which is the first $t$ with $2^t > n$. That $t$ is $\lfloor \log_2 n \rfloor + 1$. For $n = 13$, $2^3 = 8 \le 13 < 16 = 2^4$, so $t = 4$.
+**Exercise 8.2-2.** Each pass drops the last binary digit of $e$. After $t$ passes $e = \lfloor n / 2^t \rfloor$, by induction on $t$ ($\lfloor \lfloor n/2^t \rfloor / 2 \rfloor = \lfloor n / 2^{t+1} \rfloor$). The loop exits at the first $t$ for which $\lfloor n / 2^t \rfloor = 0$, which is the first $t$ with $2^t > n$. That $t$ is $\lfloor \log_2 n \rfloor + 1$. For $n = 13$, $2^3 = 8 \le 13 < 16 = 2^4$, so $t = 4$.
 
 **Exercise 8.2-3.** The invariant is $n \equiv N \pmod 2$. At exit $n = 0$, so $N$ is even. So the loop is partially correct for the postcondition "$N$ is even". It is totally correct for the precondition "$N$ is a natural number and $N$ is even": then $n$ takes the values $N, N - 2, \dots, 0$, and the variant $n$ falls and is a natural number while the invariant holds and $n \ne 0$ (an even natural number that is not $0$ is at least $2$, so $n - 2 \ge 0$).
 
@@ -50,7 +50,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 **Exercise 8.2-9.** No single number falls at each pass, but a pair does. The pair $(x, y)$ falls in the lexicographic order of $\mathbb N \times \mathbb N$: a pass with $y > 0$ keeps $x$ and lowers $y$, and a pass with $y = 0$ lowers $x$ (and sets $y$ to the new $x$). The invariant $x, y \ge 0$ holds. So the loop ends. Let $T(n)$ be the number of passes from $(n, n)$. From $(x, x)$ with $x \ge 1$ the loop makes $x$ passes that bring $y$ to $0$, and one pass that takes $(x, 0)$ to $(x - 1, x - 1)$, which is $x + 1$ passes. So $T(n) = T(n - 1) + n + 1$ and $T(0) = 0$, and $T(n) = \sum_{x=1}^{n} (x + 1) = n(n+1)/2 + n = n(n + 3)/2$. For $n = 3$ this is $9$.
 
-**Exercise 8.2-10.** From $n = 7$ one pass gives $22$, which is larger, so $n$ does not fall. The number of binary digits of $7$ is $3$ and of $22 = 10110_2$ is $5$, so it rises too.
+**Exercise 8.2-10.** One odd step raises both. From $n = 7$ one pass gives $22$, which is larger, so $n$ does not fall. The number of binary digits of $7$ is $3$ and of $22 = 10110_2$ is $5$, so it rises too.
 
 ### Section 8.3: Euclid's algorithm and numbered assertions
 
