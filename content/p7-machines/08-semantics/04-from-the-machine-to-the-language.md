@@ -14,19 +14,27 @@ reviewed_by: []
 
 ### Statement
 
-A language is useful if a machine can run its programs. A *compiler* turns a statement into the program of a machine, and it is *correct* if the machine program does what the semantics of the statement says. This section builds a compiler from a fragment of the while language to the machine S8 of chapter 2, and it proves it correct, with the big step relation as the specification. The result is small, and its proof has the shape of every proof of a compiler.
+The semantics of the last two sections says what a statement means; a machine can only run its words. A *compiler* turns a statement into a program of the machine, and it is *correct* if the machine program does what the semantics of the statement says. This section compiles a fragment of the while language into the machine S8 of chapter 2 and proves the compiler correct, with the big step relation as the specification. The proof is an induction on a derivation, with one case for each rule.
+
+The examples below need more than $16$ cells, so the machine is enlarged first.
 
 **Definition P7.8.50 (the machine S8 with $N$ cells).** The machine S8 of chapter 2 has $16$ cells. Here it has $N \le 100$ cells, with the same state (the accumulator $A$, the counter $p$, the cells $M[0], \dots, M[N-1]$), the same eight operations, the same times and the same faults. All the examples use $N = 20$. The operations used below are LDA, STA, ADD, SUB, JMP, JZ and JN, with the words $100 + a$, $200 + a$, $300 + a$, $400 + a$, $500 + a$, $600 + a$ and $700 + a$. The word $0$ is HLT.
 
 **Example P7.8.51.** The words $117$, $319$ and $217$ are LDA $17$, ADD $19$ and STA $17$. From $A = 5$, $M[17] = 6$ and $M[19] = 1$, they give $A = 6$, then $A = 7$, then $M[17] = 7$.
 
+S8 has no multiplication and only one accumulator, so the compiler takes a fragment that its instructions can express.
+
 **Definition P7.8.52 (the fragment).** An *operand* is a variable or a numeral. A *simple expression* is an operand $o$, or $o_1 + o_2$, or $o_1 - o_2$. A *simple test* is $e = 0$, $e \ne 0$ or $e < 0$ with a simple expression $e$. The *fragment* is the set of statements whose assignments have a simple expression on the right and whose tests are simple tests. The test $e \ne 0$ means $\neg(e = 0)$ and $e = 0$ means $e = 0$ with the numeral $0$. The big step relation is that of Section 3.
 
 **Example P7.8.53.** $P_{\text{sum}}$ is in the fragment: $y := 0$ has an operand on the right, the test $x \ne 0$ is simple, and the body has the simple expressions $y + x$ and $x - 1$.
 
-**Example P7.8.54.** $x := x \cdot y$ is not in the fragment, since the language of S8 has no multiplication. The test $x < y$ is not simple, but $x - y < 0$ is, and it has the same value.
+**Example P7.8.54.** $x := x \cdot y$ is not in the fragment, since S8 has no multiplication. The test $x < y$ is not simple, but $x - y < 0$ is, and it has the same value.
+
+The code refers to variables and numerals by cell.
 
 **Definition P7.8.55 (the layout).** A *layout* gives a cell $\text{cell}(x)$ for each variable $x$ of the program, and a cell $\text{cell}(n)$ for each numeral $n$ of the program, so that all these cells are distinct and are outside the code. The cell of a numeral holds the numeral. The code of $S$ starts at the address $s$.
+
+The jump targets of a conditional and a loop depend on the lengths of their parts, so the length is defined together with the code.
 
 **Definition P7.8.56 (the compiler).** Let $\text{ld}(e)$ be the code that puts the value of the simple expression $e$ in $A$: for an operand $o$ it is the one word $100 + \text{cell}(o)$, and for $o_1 \pm o_2$ it is $100 + \text{cell}(o_1)$ followed by $300 + \text{cell}(o_2)$ (for $+$) or $400 + \text{cell}(o_2)$ (for $-$). Let $\ell(e) \in \{1, 2\}$ be its length. The code $\text{code}(S, s)$ and its length $\text{len}(S)$ are defined by recursion.
 
@@ -38,9 +46,9 @@ A language is useful if a machine can run its programs. A *compiler* turns a sta
 | if $c$ then $S_1$ else $S_2$ | $\text{ld}(e)$; $J\ t_1$; JMP $t_2$; $\text{code}(S_1, a_1)$; JMP $z$; $\text{code}(S_2, a_2)$ | $\ell(e) + 3 + \text{len}(S_1) + \text{len}(S_2)$ |
 | while $c$ do $S_1$ | $\text{ld}(e)$; $J\ t_1$; JMP $t_2$; $\text{code}(S_1, a_1)$; JMP $s$ | $\ell(e) + 3 + \text{len}(S_1)$ |
 
-In the last two rows $c$ is a simple test on $e$. $J$ is JZ for the tests $e = 0$ and $e \ne 0$, and JN for $e < 0$. The addresses are, for the conditional, $a_1 = s + \ell(e) + 2$, $a_2 = a_1 + \text{len}(S_1) + 1$ and $z = a_2 + \text{len}(S_2)$, and for the loop, $a_1 = s + \ell(e) + 2$ and $z = a_1 + \text{len}(S_1) + 1$. The targets are $(t_1, t_2) = (a_1, a_2)$ for the tests $e = 0$ and $e < 0$ of the conditional, and $(a_2, a_1)$ for $e \ne 0$. For the loop, $(t_1, t_2) = (a_1, z)$ for $e = 0$ and $e < 0$ and $(z, a_1)$ for $e \ne 0$. In words: the first jump is taken exactly when $A = 0$ (or $A < 0$), the second jump is always taken if the first is not, and the first target is the part that runs if the jump condition holds.
+In the last two rows $c$ is a simple test on $e$. $J$ is JZ for the tests $e = 0$ and $e \ne 0$, and JN for $e < 0$. The addresses are, for the conditional, $a_1 = s + \ell(e) + 2$, $a_2 = a_1 + \text{len}(S_1) + 1$ and $z = a_2 + \text{len}(S_2)$, and for the loop, $a_1 = s + \ell(e) + 2$ and $z = a_1 + \text{len}(S_1) + 1$. The targets are $(t_1, t_2) = (a_1, a_2)$ for the tests $e = 0$ and $e < 0$ of the conditional, and $(a_2, a_1)$ for $e \ne 0$. For the loop, $(t_1, t_2) = (a_1, z)$ for $e = 0$ and $e < 0$ and $(z, a_1)$ for $e \ne 0$. In words, the first jump is taken exactly when $A = 0$ (or $A < 0$), the second jump is taken whenever the first is not, and the first target is the part that runs if the jump condition holds.
 
-**Example P7.8.57.** At $s = 0$, with $\text{cell}(s) = 16$, $\text{cell}(n) = 17$, $\text{cell}(0) = 18$, $\text{cell}(1) = 19$: the statement $s := n - 1$ has the code $117, 419, 216$ and $\text{len} = 3$. The conditional $\text{if } n < 0 \text{ then } s := 0 \text{ else } s := 1$ has the code
+**Example P7.8.57.** A conditional shows the layout of the code: test, two jumps, the then part and a jump over the else part. At $s = 0$, with $\text{cell}(s) = 16$, $\text{cell}(n) = 17$, $\text{cell}(0) = 18$, $\text{cell}(1) = 19$: the statement $s := n - 1$ has the code $117, 419, 216$ and $\text{len} = 3$. The conditional $\text{if } n < 0 \text{ then } s := 0 \text{ else } s := 1$ has the code
 
 | address | word | meaning |
 |---|---|---|
@@ -55,13 +63,17 @@ In the last two rows $c$ is a simple test on $e$. $J$ is JZ for the tests $e = 0
 
 and $\text{len} = 1 + 3 + 2 + 2 = 8$. The end of the code is the address $8$.
 
-**Example P7.8.58.** The loop $\text{while } n < 0 \text{ do } n := n + 1$ at $s = 0$ has the code $117, 703, 507, 117, 319, 217, 500$ with $\text{len} = 1 + 3 + 3 = 7$. The jump JN $3$ enters the body, JMP $7$ leaves, and the last word JMP $0$ goes back to the test.
+**Example P7.8.58.** In a loop the last word jumps back to the test. The loop $\text{while } n < 0 \text{ do } n := n + 1$ at $s = 0$ has the code $117, 703, 507, 117, 319, 217, 500$ with $\text{len} = 1 + 3 + 3 = 7$. The jump JN $3$ enters the body, JMP $7$ leaves, and the last word JMP $0$ goes back to the test.
+
+Two notions are needed: that the machine holds the values of the semantics, and a condition that keeps it from faulting.
 
 **Definition P7.8.59 (a matching state).** Let $\sigma$ be a state and $Q$ a state of S8. The state $Q$ *matches* $\sigma$ at $s$ if $M[\text{cell}(x)] = \sigma(x)$ for each variable $x$ of the program, $M[\text{cell}(n)] = n$ for each numeral, and the cells of $\text{code}(S, s)$ hold the code. The state $Q$ is *at* an address $q$ if $p = q$. A *safe* derivation is one in which the value of each simple expression that the rules evaluate is in $[-999, 999]$.
 
+A derivation of the semantics gives a run of the machine to the end of the code.
+
 **Theorem P7.8.60 (correctness of the compiler).** Let $S$ be in the fragment, and let $\langle S, \sigma \rangle \Downarrow \tau$ have a safe derivation. Let $Q$ be a state of S8 that matches $\sigma$ at $s$ and is at $s$, with any $A$. Then S8 run from $Q$ reaches, with no fault and after a finite number of steps, a state $Q'$ that is at $s + \text{len}(S)$, that matches $\tau$, and that has the same code and the same numeral cells as $Q$.
 
-*Proof.* The proof is by induction on the height of the derivation. Call the claim $\text{C}(S, \sigma, \tau)$. No instruction of the code writes a cell other than $\text{cell}(x)$ of a STA, so the code cells and the numeral cells are never changed, since the layout puts them outside the cells of the variables. The rest is proved case by case.
+*Proof.* The induction runs on the height of the derivation, so the claim holds for each premise of a rule. First, the only instructions of the code that write are the STA words, and they write cells of variables, which the layout keeps apart from the code and the numerals, so the code cells and the numeral cells are never changed. The rest is proved case by case.
 
 *skip* ($\tau = \sigma$, $\text{len} = 0$). The state $Q$ is already at $s + 0$ and matches $\tau$.
 
@@ -92,7 +104,7 @@ and $\text{len} = 1 + 3 + 2 + 2 = 8$. The end of the code is the address $8$.
 | 10 | 217 | STA 17 |
 | 11 | 502 | JMP 2 |
 
-The word at $12$ is HLT, which the user writes. The run from $x = 3$: the table gives the cells $16$ and $17$ on each arrival at the address $2$ and the time.
+The word at $12$ is HLT, which the user writes. For the run from $x = 3$, the next table gives the cells $16$ and $17$ on each arrival at the address $2$, with the time.
 
 | arrival | $M[16]$ | $M[17]$ | time |
 |---|---|---|---|
@@ -101,21 +113,25 @@ The word at $12$ is HLT, which the user writes. The run from $x = 3$: the table 
 | 3 | 5 | 1 | 38 |
 | 4 | 6 | 0 | 55 |
 
-On the last arrival the test finds $0$: LDA $2$, JZ $1$ (taken), HLT $1$, so the run ends at the time $59$. The result $M[16] = 6 = 3 \cdot 4 / 2$ is the big step result, and the time is $17 \cdot 3 + 8 = 59$.
+On the last arrival the test finds $0$: LDA $2$, JZ $1$ (taken), HLT $1$, so the run ends at the time $59$. The result $M[16] = 6 = 3 \cdot 4 / 2$ is the big step result, and the time is $17 \cdot 3 + 8 = 59$: each of the three passes takes $17$ units, and $4 + 4$ more are spent on the start and on the last test.
 
-**Example P7.8.62.** The conditional above, run with $n = -4$: LDA gives $A = -4$, JN $3$ is taken since $A < 0$, and the then-part LDA $18$, STA $16$ sets $M[16] = 0$, then JMP $8$. The time is $2 + 1 + 2 + 2 + 1 = 8$. With $n = 4$: LDA, JN not taken ($1$), JMP $6$ ($1$), LDA $19$, STA $16$ ($4$): total $2 + 1 + 1 + 4 = 8$ also, and $M[16] = 1$.
+**Example P7.8.62.** The two branches of the conditional above cost the same time. Run with $n = -4$: LDA gives $A = -4$, JN $3$ is taken since $A < 0$, and the then-part LDA $18$, STA $16$ sets $M[16] = 0$, then JMP $8$. The time is $2 + 1 + 2 + 2 + 1 = 8$. With $n = 4$: LDA, JN not taken ($1$), JMP $6$ ($1$), LDA $19$, STA $16$ ($4$): total $2 + 1 + 1 + 4 = 8$ also, and $M[16] = 1$.
 
-**Remark P7.8.63 (what the theorem does not say).** The theorem gives one direction: a derivation gives a machine run. It does not say that a machine that halts has a derivation behind it. The other direction holds, by the determinism of the machine and by the theorem on the divergence of Section 3. A statement that diverges in the semantics never reaches $s + \text{len}(S)$ on the machine: the machine runs for ever, or it faults when a value leaves $[-999, 999]$, as for $\text{while } x = 0 \text{ do } y := y + 1$. The proof is an induction on the length of the machine run. The theorem also needs the safety: without it, the machine faults on an ADD that gives more than $999$, where the semantics has no limit.
+**Remark P7.8.63 (what the theorem does not say).** The theorem gives one direction: a derivation gives a machine run. It does not say that a machine that reaches the end of the code has a derivation behind it, and that converse is not proved here; Exercise 12 treats loops. A statement that diverges in the semantics has no derivation, so the theorem says nothing about it, for example $\text{while } x = 0 \text{ do } y := y + 1$ from $x = 0$. The theorem also needs the safety: the machine faults on an ADD that gives more than $999$, where the semantics has no limit.
 
 ### Examples
 
-**The safety is needed.** Let $s := n + n$ with $n = 600$. The value in the semantics is $1200$. On S8, LDA $17$ gives $A = 600$ and ADD $17$ would give $1200$, which is out of $[-999, 999]$. The machine faults, and the semantics has a result. The derivation is not safe, so the theorem does not apply.
+The first two cases show why the hypotheses are there, and the third what the theorem leaves out.
 
-**The layout is needed.** Suppose $\text{cell}(x)$ is the address of a word of the code, for example the address $3$ in the program above. A STA to $x$ changes an instruction. The theorem fails: the code is not the code any more. This is why the layout puts the cells of the variables outside the code.
+**The safety is needed.** Let $s := n + n$ with $n = 600$. The value in the semantics is $1200$. On S8, LDA $17$ gives $A = 600$ and ADD $17$ would give $1200$, which is out of $[-999, 999]$. The machine faults and the semantics has a result; the derivation is not safe, so the theorem does not apply.
 
-**Running time.** The time of the compiled code does not follow from the theorem. For the loop $\text{while } n < 0 \text{ do } n := n + 1$ above, from $n = -3$, one pass takes $2 + 1 + 2 + 2 + 2 + 1 = 10$ and three passes take $30$. The last test takes LDA $2$, JN not taken $1$, JMP $1$, and the HLT $1$, so the total is $35$. A proof of the time needs a count of the same kind as the count of the steps in Section 2.
+**The layout is needed.** Suppose $\text{cell}(x)$ is the address of a word of the code, for example the address $3$ in the program above. A STA to $x$ changes an instruction, so the code is no longer the code that the theorem speaks of. This is why the layout puts the cells of the variables outside the code.
+
+**Running time.** The theorem says nothing about time. For the loop $\text{while } n < 0 \text{ do } n := n + 1$ above, from $n = -3$, one pass takes $2 + 1 + 2 + 2 + 2 + 1 = 10$ and three passes take $30$. The last test takes LDA $2$, JN not taken $1$, JMP $1$, and the HLT $1$, so the total is $35$. A proof of the time needs a count of the same kind as the count of steps in Section 2.
 
 ### Exercises
+
+Exercises 1 to 3 compile small statements by hand, and 4 to 6 count lengths and times. Exercise 7 writes out a case of the proof, 8 and 9 ask why the layout and the safety are needed, and 10 and 11 vary the compiler. Exercise 12 goes towards the converse that Remark P7.8.63 leaves open.
 
 1. [10] Compile $s := n - 1$ at $s = 5$ with the layout of the example. Does the address $s$ of the code change the words?
 2. [15] Compile $\text{if } n < 0 \text{ then } s := 0 \text{ else } s := 1$ at the address $s = 3$. Give the words.
@@ -132,8 +148,8 @@ On the last arrival the test finds $0$: LDA $2$, JZ $1$ (taken), HLT $1$, so the
 
 ### Lean
 
-The project has no Lean model of S8 or of the compiler. A model has the step function of chapter 2 as a function on a structure with the fields $A$, $p$ and the memory, and the compiler as a function from statements to lists of words. The correctness theorem is then a statement about the iterate of the step function, proved by induction on the derivation. The nearest object of the project is the MIX model, with `TAOCP.MIX.State`, `State.step` and `State.run`.
+The project has no Lean model of S8 or of the compiler. Such a model takes the step function of chapter 2 on a structure with the fields $A$, $p$ and the memory, and the compiler as a function from statements to lists of words; the correctness theorem is then a statement about iterates of the step function, proved by induction on the derivation. The nearest model in the project is the one of the MIX machine.
 
 ### Notes and history
 
-The proof of a compiler by the induction on a derivation of the source language is the method of the first proofs of compiler correctness, in the late 1960s, and it is the method of the verified compilers of the last decades. The proof here is small because the language and the machine are small, and the same three tasks occur in a large one: a relation between the states of the source and of the target, a statement of what the code does between two addresses, and an induction on the source derivation.
+Proving a compiler correct by induction on a derivation of the source language is the method of the first proofs of compiler correctness, in the late 1960s, and of the verified compilers of recent decades. The proof here is short because the language and the machine are small, but the same three tasks occur in a large one: a relation between the states of the source and the target, a statement of what the code does between two addresses, and an induction on the source derivation.
