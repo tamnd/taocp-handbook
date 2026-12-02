@@ -4,32 +4,32 @@ sources: [ADKU24]
 requires: []
 level: guide
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## Reading the output of print axioms
 
-A Lean proof rests on the rules of the Lean kernel and on a list of axioms. The command `#print axioms` shows the list for one theorem. It is the fastest way to see whether a proof is clean. The project runs it on every solution (spec 14.1, row Q2), but you can run it yourself.
+A Lean proof rests on the rules of the Lean kernel and on a list of axioms. The command `#print axioms` shows the list for one theorem, which makes it the fastest way to see whether a proof is clean. The project runs it on every solution (spec 14.1, row Q2), but nothing stops you from running it yourself.
 
 ### The command and its output
 
-You write the command after the theorem, in the same file or in a file that imports it:
+Write the command after the theorem, in the same file or in a file that imports it:
 
 ```lean
 #print axioms TAOCP.S1_2_6.Ex42.solved
 ```
 
-Lean answers in one of two forms. Either "the theorem does not depend on any axioms", or "the theorem depends on axioms" followed by a list in square brackets. The output for a typical proof that uses Mathlib is:
+Lean answers in one of two forms: either "the theorem does not depend on any axioms", or "the theorem depends on axioms" followed by a list in square brackets. For a typical proof that uses Mathlib the output looks like this:
 
 ```
 'TAOCP.S1_2_6.Ex42.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-This line is an illustration, and that solution may not exist yet. The form of the line is what Lean prints.
+The theorem named here is only an example, and its solution may not exist. What the line shows is the form of what Lean prints.
 
 ### The three standard axioms
 
-Almost every proof in Mathlib uses three axioms. The project accepts exactly these three for the status `proved`.
+Almost every proof in Mathlib uses three axioms, and the project accepts exactly these three for the status `proved`.
 
 | Axiom | What it says, in plain words |
 |---|---|
@@ -37,7 +37,7 @@ Almost every proof in Mathlib uses three axioms. The project accepts exactly the
 | `Classical.choice` | from a proof that a type has an element, you can pick an element |
 | `Quot.sound` | two elements that are related are equal in the quotient by the relation |
 
-From `Classical.choice`, Lean derives the law of the excluded middle: every statement is true or false. From `Quot.sound`, it derives that two functions with the same values are equal. Ordinary mathematics uses both facts all the time, often without notice. So a list with some or all of these three is normal.
+From `Classical.choice`, Lean derives the law of the excluded middle: every statement is true or false. From `Quot.sound`, it derives that two functions with the same values are equal. Ordinary mathematics uses both facts constantly, often without notice, so a list containing some or all of the three is normal.
 
 ### What other entries mean
 
@@ -48,9 +48,9 @@ From `Classical.choice`, Lean derives the law of the excluded middle: every stat
 | a name with `_native` in it | the proof uses compiled evaluation (Section 4.5) | `proved-native` |
 | any other name | the proof uses a new axiom | rejected by CI (spec 09.2) |
 
-A named hypothesis does not show up here. It is a hypothesis of the theorem, not an axiom, so it is in the statement, where you can read it (Section 4.6).
+A named hypothesis does not appear in this list. It is a hypothesis of the theorem and not an axiom, so it stands in the statement, where you can read it (Section 4.6).
 
-**Example P0.4.23.** Here are four small theorems and the output of `#print axioms` for each, run with Lean v4.36.0, the version that the project uses:
+**Example P0.4.23.** Four small theorems show the possible outputs. The outputs below come from Lean v4.36.0, the version that the project uses:
 
 ```lean
 theorem t1 : 2 + 2 = 4 := rfl
@@ -66,10 +66,10 @@ theorem t5 (n : Nat) : n + 0 = n := by sorry
 't5' depends on axioms: [sorryAx]
 ```
 
-The proof of `t1` and of `t3` is a computation in the kernel, and it needs no axiom. The excluded middle in `t2` needs all three. And `t5` is not proved at all, even though Lean accepts the file with a warning.
+The proofs of `t1` and `t3` are computations in the kernel and need no axiom. The excluded middle in `t2` needs all three. And `t5` is not proved at all, even though Lean accepts the file with a warning.
 
-**Example P0.4.24.** Suppose that you read a solution file, and its theorem has the list `[propext, Classical.choice, Quot.sound, TAOCP.myFact]`. The file declares a new axiom called `myFact`. Such a proof proves nothing until `myFact` is proved. The CI of the project fails on a new `axiom`, so this cannot happen in the main tree. But it can happen in a file that somebody sends you, so the check is worth the ten seconds.
+**Example P0.4.24.** Suppose that a solution file you are reading gives its theorem the list `[propext, Classical.choice, Quot.sound, TAOCP.myFact]`. The file then declares a new axiom called `myFact`, and the proof proves nothing until `myFact` is proved. The CI of the project fails on a new `axiom`, so this cannot happen in the main tree; but it can happen in a file that somebody sends you, and the check takes ten seconds.
 
 ### What the check does not tell you
 
-A clean list says that the proof is complete. It does not say that the statement is the right one. That is the job of the fidelity battery (Section 5.4). The two checks together give the status of a node.
+A clean list says that the proof is complete. It does not say that the statement is the right one; that is the job of the fidelity battery (Section 5.4). The two checks together give the status of a node.
