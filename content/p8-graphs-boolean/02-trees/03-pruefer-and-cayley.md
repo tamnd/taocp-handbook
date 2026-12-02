@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-How many trees are there on the vertex set $\{1, \dots, n\}$? The vertices carry names, so two trees with the same shape and different names are different trees. For $n = 3$ there are $3$: the path with the middle vertex $1$, $2$ or $3$. For $n = 4$ there are $16$, for $n = 5$ there are $125$. The pattern is $n^{n-2}$, and this section proves it by a code that turns a tree into a word of $n - 2$ letters and back, so that counting trees becomes counting words.
+How many trees are there on the vertex set $\{1, \dots, n\}$? The vertices carry names, so two trees with the same shape and different names are different trees. For $n = 3$ there are $3$: the path with the middle vertex $1$, $2$ or $3$. For $n = 4$ there are $16$, for $n = 5$ there are $125$. The pattern is $n^{n-2}$, and this section proves it by a code that turns a tree into a word of $n - 2$ letters and back, so that trees can be counted as words.
 
 **Definition P8.2.41 (Prüfer code).** Let $T$ be a tree on the vertices $\{1, \dots, n\}$ with $n \ge 2$. Its *Prüfer code* is the word $w_1 w_2 \cdots w_{n-2}$ built as follows. For $i = 1, \dots, n - 2$ take the leaf of the current tree with the smallest label, let $w_i$ be its neighbour, and delete the leaf. After $n - 2$ steps two vertices and one edge are left, and the code does not record them.
 
@@ -52,7 +52,7 @@ The four words $11, 22, 33, 44$ give the four stars, and the other $12$ words gi
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The idea is that $v$ is written once for each of its edges that is removed together with a leaf at the other end, and all its edges but one are removed this way. Each edge of $T$ is removed in one of the steps, as the edge of the deleted leaf, or it is the last edge. Consider a vertex $v$. If $v$ is deleted at step $i$, it is a leaf at that time. Its other edges went in earlier steps, and in each of them $v$ was the neighbour that was written. After step $i$ the vertex $v$ is gone and is not written again. So $v$ occurs $d(v) - 1$ times. If $v$ is not deleted in the steps $1, \dots, n - 2$, then it is one of the two vertices that remain, and its last edge is the final edge. Its other $d(v) - 1$ edges went earlier, with $v$ written each time. $\square$
+*Proof.* Each time $v$ is written, one of its edges goes, and all its edges but the last go this way. Each edge of $T$ is removed in one of the steps, as the edge of the deleted leaf, or it is the last edge. Consider a vertex $v$. If $v$ is deleted at step $i$, it is a leaf at that time. Its other edges went in earlier steps, and in each of them $v$ was the neighbour that was written. After step $i$ the vertex $v$ is gone and is not written again. So $v$ occurs $d(v) - 1$ times. If $v$ is not deleted in the steps $1, \dots, n - 2$, then it is one of the two vertices that remain, and its last edge is the final edge. Its other $d(v) - 1$ edges went earlier, with $v$ written each time. $\square$
 
 **Example P8.2.45.** In Example P8.2.42 the code $4, 4, 4, 5, 6, 6$ has $4$ three times, $5$ once, $6$ twice. The degrees of $T$ are $d(4) = 4$, $d(5) = 2$, $d(6) = 3$, and all other vertices have degree $1$.
 
@@ -62,7 +62,7 @@ Lean: not yet stated in Mathlib.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The smallest letter missing from the word must be the first leaf deleted, and this decides the first edge and reduces the problem to one vertex fewer. So the claim is proved by induction on $n$, for any vertex set $V$ of $n$ integers. For $n = 2$ there is one tree and one empty word. Let $n \ge 3$ and let $w = w_1 \cdots w_{n-2}$ be a word over $V$. Let $\ell$ be the smallest element of $V$ that does not occur in $w$. It exists, since $w$ has $n - 2 < n$ letters.
+*Proof.* The smallest vertex missing from the word must be the first leaf deleted, so it decides the first edge and leaves a problem with one vertex fewer. Hence the proof is an induction on $n$, for any vertex set $V$ of $n$ integers. For $n = 2$ there is one tree and one empty word. Let $n \ge 3$ and let $w = w_1 \cdots w_{n-2}$ be a word over $V$. Let $\ell$ be the smallest element of $V$ that does not occur in $w$. It exists, since $w$ has $n - 2 < n$ letters.
 
 First, there is at most one tree. Let $T$ be a tree with code $w$. By Lemma P8.2.44 the leaves of $T$ are the vertices that do not occur in $w$, so $\ell$ is the smallest leaf, and the first step deletes $\ell$ and writes $w_1$. So $\ell w_1$ is an edge of $T$, and $w_2 \cdots w_{n-2}$ is the code of the tree $T - \ell$ on $V \setminus \{\ell\}$. By induction there is at most one such tree, so $T$ is determined.
 
@@ -118,7 +118,7 @@ $$\sum_T \prod_{v} x_v^{d_T(v)} = x_1 x_2 \cdots x_n\,(x_1 + x_2 + \cdots + x_n)
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* Each tree contributes a monomial that is read off its code. By the lemma the monomial of $T$ is $x_1 \cdots x_n$ times the monomial $x_{w_1} \cdots x_{w_{n-2}}$ of its code, and the codes are all words. The sum over all words of $x_{w_1} \cdots x_{w_{n-2}}$ is $(x_1 + \cdots + x_n)^{n-2}$. $\square$
+*Proof.* By the lemma the monomial of $T$ is $x_1 \cdots x_n$ times the monomial $x_{w_1} \cdots x_{w_{n-2}}$ of its code, and the codes are all words. The sum over all words of $x_{w_1} \cdots x_{w_{n-2}}$ is $(x_1 + \cdots + x_n)^{n-2}$. $\square$
 
 **Example P8.2.54.** For $n = 3$ the right side is $x_1 x_2 x_3 (x_1 + x_2 + x_3)$. The three trees are the paths with the middle vertex $v$, with the monomials $x_v^2 x_a x_b$. The sum of the three is the right side.
 
@@ -132,7 +132,7 @@ Lean: not yet stated in Mathlib.
 
 ### Exercises
 
-Exercises 1 and 2 run the code and its inverse by hand. Exercises 3 to 5 count trees with conditions on leaves and degrees by counting words. Exercises 6 to 9 apply the formula to edges, forests, isomorphism classes and rooted trees.
+Exercises 1 and 2 run the code and its inverse by hand. Exercises 3 to 5 read leaves and degrees off the code. Exercises 6 to 9 apply the formula to edges, forests, isomorphism classes and rooted trees.
 
 1. [10] Find the Prüfer code of the tree on $\{1, \dots, 7\}$ with the edges $12, 23, 34, 45, 56, 67$.
 2. [10] Find the tree on $\{1, \dots, 7\}$ with the code $4, 4, 2, 6, 6$.

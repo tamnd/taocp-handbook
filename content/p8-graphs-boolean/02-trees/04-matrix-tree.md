@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-The number of spanning trees of a graph is the value of a determinant. The determinant is built from the degrees and the adjacencies, so a combinatorial count becomes linear algebra. This section proves the theorem, and then uses the eigenvalues of the matrix to count the spanning trees of the complete graph, of the complete bipartite graph, and of the cycle. The graphs of this section may have parallel edges but no loop. A loop lies in no spanning tree and does not matter. Theorem P8.2.7 holds for such graphs with the same proof, where a pair of parallel edges counts as a cycle.
+The number of spanning trees of a graph is the value of a determinant. The determinant is built from the degrees and the adjacencies, so a combinatorial count becomes linear algebra. Once the theorem is proved, the eigenvalues of the matrix count the spanning trees of the complete graph, of the complete bipartite graph, and of the cycle. The graphs of this section may have parallel edges but no loop. A loop lies in no spanning tree and does not matter. Theorem P8.2.7 holds for such graphs with the same proof, where a pair of parallel edges counts as a cycle.
 
 **Definition P8.2.58 (Laplacian matrix).** Let $G$ be a loopless graph on the vertices $1, \dots, n$. Its *Laplacian matrix* is the $n \times n$ matrix $L = D - A$, where $D$ is the diagonal matrix of the degrees and $A$ is the adjacency matrix, with $A_{uv}$ the number of edges between $u$ and $v$.
 
@@ -83,9 +83,9 @@ Lean: not yet stated in Mathlib.
 $$\det L_r = \sum_{|F| = n-1} \det N_r[F] \det\bigl(N_r[F]^T\bigr) = \sum_F \bigl(\det N_r[F]\bigr)^2.$$
 By Lemma P8.2.69 each term is $1$ if $F$ is a spanning tree and $0$ otherwise. So the sum is $\tau(G)$. If $m < n - 1$ the sum is empty, $\det L_r = 0$, and $\tau(G) = 0$, as it should be. $\square$
 
-**Example P8.2.73.** For the graph $D$, delete the row and column $1$ of the matrix of Example P8.2.60. The result is $\begin{pmatrix} 3 & -1 & -1 \\ -1 & 2 & 0 \\ -1 & 0 & 2 \end{pmatrix}$, with the determinant $3 \cdot 4 - (-1)(-2) + (-1)(2) = 12 - 2 - 2 = 8$. This agrees with $\tau(D) = 8$ of Section 2.2. Deleting another row and column gives $8$ again: all sixteen cofactors $(-1)^{r+s}\det L(r,s)$ of this $L$ equal $8$, as Exercise 3 asserts in general.
+**Example P8.2.73.** For the graph $D$, delete the row and column $1$ of the matrix of Example P8.2.60. The result is $\begin{pmatrix} 3 & -1 & -1 \\ -1 & 2 & 0 \\ -1 & 0 & 2 \end{pmatrix}$, with the determinant $3 \cdot 4 - (-1)(-2) + (-1)(2) = 12 - 2 - 2 = 8$. This agrees with $\tau(D) = 8$ of Section 2.2. In fact all sixteen cofactors $(-1)^{r+s}\det L(r,s)$ equal $8$, as Exercise 2.4-3 asserts for every connected graph.
 
-**Example P8.2.74.** For the complete graph $K_4$ the matrix $L = 4I - J$, where $J$ is the all-ones matrix. Delete the row and the column $4$ to get $\begin{pmatrix} 3 & -1 & -1 \\ -1 & 3 & -1 \\ -1 & -1 & 3 \end{pmatrix}$. Its determinant is $3(9 - 1) + 1(-3 - 1) - 1(1 + 3) = 24 - 4 - 4 = 16 = 4^2$, the value of Cayley.
+**Example P8.2.74.** For the complete graph $K_4$, $L = 4I - J$, where $J$ is the all-ones matrix. Delete the row and the column $4$ to get $\begin{pmatrix} 3 & -1 & -1 \\ -1 & 3 & -1 \\ -1 & -1 & 3 \end{pmatrix}$. Its determinant is $3(9 - 1) + 1(-3 - 1) - 1(1 + 3) = 24 - 4 - 4 = 16 = 4^2$, the value of Cayley.
 
 **Corollary P8.2.75 (eigenvalue form).** Let $\lambda_1, \dots, \lambda_n$ be the eigenvalues of $L$ with multiplicity, and $\lambda_n = 0$. Then $\tau(G) = \dfrac{1}{n}\lambda_1 \cdots \lambda_{n-1}$.
 

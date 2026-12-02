@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A tree is a connected graph without a cycle. The definition asks for two things at once, and a count of the edges can stand in for either one: a graph with $n$ vertices is a tree exactly when it is connected and has $n - 1$ edges, and also exactly when it has no cycle and has $n - 1$ edges. The section proves this, then shows that a tree has two leaves, that two vertices are joined by a unique path, and that every tree has a centre of one or two vertices. In this chapter all graphs are simple, except in Sections 2.2 and 2.4, and $n$ is the number of vertices.
+A tree is a connected graph without a cycle. The definition asks for two things, and a count of the edges can stand in for either: a graph with $n$ vertices is a tree exactly when it is connected and has $n - 1$ edges, and also exactly when it has no cycle and has $n - 1$ edges. The section proves this, then shows that a tree has two leaves, that two vertices are joined by a unique path, and that every tree has a centre of one or two vertices. In this chapter all graphs are simple, except in Sections 2.2 and 2.4, and $n$ is the number of vertices.
 
 **Definition P8.2.1 (tree and forest).** A *forest* is a graph without a cycle. A *tree* is a connected forest. A *leaf* of a tree is a vertex of degree $1$. A *bridge* of a graph is an edge whose removal increases the number of components.
 
@@ -55,11 +55,11 @@ Most proofs about trees are inductions that remove a leaf, which needs a leaf to
 
 Lean: not yet stated in this form. The nearest result in Mathlib is `SimpleGraph.IsTree.card_edgeFinset`.
 
-*Proof.* The ends of a longest path are leaves, since otherwise the path could grow or a cycle would close. A tree with two vertices is connected, so it has an edge and a path. Take a path $v_0, v_1, \dots, v_k$ with the largest number of edges, $k \ge 1$. A neighbour of $v_0$ outside the path would extend the path, and a neighbour $v_i$ with $i \ge 2$ would close the cycle $v_0, v_1, \dots, v_i, v_0$. So $v_0$ has the only neighbour $v_1$, and it is a leaf. The same holds for $v_k$, and $v_0 \ne v_k$. For the second claim, let $\ell$ be a leaf and $T' = T - \ell$. The graph $T'$ has no cycle, since such a cycle would lie in $T$. A path in $T$ between two vertices of $T'$ does not pass through $\ell$, since an inner vertex of a path has two neighbours on the path. So the path lies in $T'$ and $T'$ is connected. $\square$
+*Proof.* The ends of a longest path are leaves, since otherwise the path could grow or a cycle would close. With $n \ge 2$ vertices the tree has an edge, so paths exist. Take a path $v_0, v_1, \dots, v_k$ with the largest number of edges, $k \ge 1$. A neighbour of $v_0$ outside the path would extend the path, and a neighbour $v_i$ with $i \ge 2$ would close the cycle $v_0, v_1, \dots, v_i, v_0$. So $v_0$ has the only neighbour $v_1$, and it is a leaf. The same holds for $v_k$, and $v_0 \ne v_k$. For the second claim, let $\ell$ be a leaf and $T' = T - \ell$. The graph $T'$ has no cycle, since such a cycle would lie in $T$. A path in $T$ between two vertices of $T'$ does not pass through $\ell$, since an inner vertex of a path has two neighbours on the path. So the path lies in $T'$ and $T'$ is connected. $\square$
 
 **Example P8.2.5.** The tree $T$ has the five leaves $1, 2, 3, 7, 8$. Delete $1$: the rest is a tree on seven vertices, with the leaves $2, 3, 7, 8$.
 
-**Example P8.2.6.** A path has exactly two leaves, its ends, while a star $K_{1,r}$ has $r$ leaves, so the number of leaves ranges from $2$ to $n - 1$. Exercise 2.1-4 shows that a tree with exactly two leaves is a path.
+**Example P8.2.6.** A path has exactly two leaves, its ends, while a star $K_{1,r}$ has $r$ leaves, so for $n \ge 3$ the number of leaves ranges from $2$ to $n - 1$. Exercise 2.1-4 shows that a tree with exactly two leaves is a path.
 
 **Theorem P8.2.7 (the forms of a tree).** Let $G$ be a graph with $n \ge 1$ vertices. The following statements are equivalent.
 
@@ -75,7 +75,7 @@ Lean: not yet stated in this form. The nearest result in Mathlib is `SimpleGraph
 
 Lean: `SimpleGraph.isTree_iff_connected_and_card`, `SimpleGraph.isTree_iff_existsUnique_path`, `SimpleGraph.IsTree.card_edgeFinset`, `SimpleGraph.isAcyclic_iff_forall_adj_isBridge` and `SimpleGraph.isTree_iff_isAcyclic_and_ncard_edgeSet_add_one_eq_card` (proved in Mathlib).
 
-*Proof.* Removing a leaf loses one vertex and one edge, which gives the edge count of (a) by induction. Each of (b) to (e) is then shown equivalent to (a).
+*Proof.* Each form is compared with (a), and the edge count, which comes from removing a leaf, does most of the work.
 
 (a) implies (b): induction on $n$. For $n = 1$ the tree has no edge. For $n \ge 2$ delete a leaf, which exists by the lemma. The result is a tree on $n - 1$ vertices with $n - 2$ edges by induction, so $G$ has $n - 1$ edges.
 
@@ -103,7 +103,7 @@ Lean: `SimpleGraph.IsAcyclic.ncard_edgeSet_add_card_connectedComponent` (proved 
 
 ### Proof
 
-Peeling off all leaves at once shrinks a tree toward its middle, and the proof of Theorem P8.2.14 shows that this middle is the centre defined here.
+Peeling off all leaves at once shrinks a tree toward its middle; Theorem P8.2.14 shows that this middle is the centre defined next.
 
 **Definition P8.2.11 (eccentricity and centre).** In a connected graph $G$ the *distance* $d(u, v)$ is the number of edges of a shortest path from $u$ to $v$. The *eccentricity* $e(v)$ is the largest distance from $v$ to a vertex. The *centre* is the set of vertices with the smallest eccentricity, and this smallest value is the *radius*.
 
@@ -117,7 +117,7 @@ Lean: Mathlib `SimpleGraph.dist` and `SimpleGraph.diam`; the eccentricity and th
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* Deleting all leaves lowers every eccentricity by exactly $1$ and never deletes a centre vertex, so $T$ and the smaller tree have the same centre, and induction on $n$ finishes. For $n = 1$ the centre is the vertex, and for $n = 2$ it is both vertices, which are adjacent. Let $n \ge 3$ and let $T'$ be the tree that is left when all leaves of $T$ are deleted. It is a tree: it is acyclic, and it is connected since a path between two vertices of $T'$ has only inner vertices of degree at least $2$. It is not empty, since $n \ge 3$ gives a vertex that is not a leaf. The claim is that $e_T(v) = e_{T'}(v) + 1$ for each vertex $v$ of $T'$. First, a vertex $w$ farthest from $v$ in $T$ is a leaf: otherwise $w$ has a neighbour off the shortest path to $v$, and that neighbour is farther. Its only neighbour $p$ is not a leaf, since $T$ is not a single edge, so $p$ lies in $T'$, and $d(v, w) = d(v, p) + 1 \le e_{T'}(v) + 1$. Second, let $q$ be a vertex of $T'$ with $d(v, q) = e_{T'}(v)$. If $T'$ has one vertex, then $q = v$ and $T$ is a star, so $v$ has a leaf neighbour. If $T'$ has at least two vertices, the same argument inside $T'$ lets $q$ be a leaf of $T'$. Then $q$ has degree at least $2$ in $T$ and degree $1$ in $T'$, so $q$ has a neighbour that was deleted, a leaf $\ell$ of $T$. The path from $v$ to $q$ and the edge $q\ell$ give $d(v, \ell) = e_{T'}(v) + 1$. So $e_T(v) \ge e_{T'}(v) + 1$. A leaf $\ell$ of $T$ with neighbour $p$ has $e_T(\ell) = e_T(p) + 1$, since each path from $\ell$ goes through $p$, and $p$ has another neighbour, so $\ell$ is not in the centre. So the centre of $T$ is the centre of $T'$, and induction gives the claim. $\square$
+*Proof.* Deleting all leaves lowers each remaining eccentricity by exactly $1$ and removes no vertex of the centre, so the centre survives and induction on $n$ applies. For $n = 1$ the centre is the vertex, and for $n = 2$ it is both vertices, which are adjacent. Let $n \ge 3$ and let $T'$ be the tree that is left when all leaves of $T$ are deleted. It is a tree: it is acyclic, and it is connected since a path between two vertices of $T'$ has only inner vertices of degree at least $2$. It is not empty, since $n \ge 3$ gives a vertex that is not a leaf. The claim is that $e_T(v) = e_{T'}(v) + 1$ for each vertex $v$ of $T'$. First, a vertex $w$ farthest from $v$ in $T$ is a leaf: otherwise $w$ has a neighbour off the shortest path to $v$, and that neighbour is farther. Its only neighbour $p$ is not a leaf, since $T$ is not a single edge, so $p$ lies in $T'$, and $d(v, w) = d(v, p) + 1 \le e_{T'}(v) + 1$. Second, let $q$ be a vertex of $T'$ with $d(v, q) = e_{T'}(v)$. If $T'$ has one vertex, then $q = v$ and $T$ is a star, so $v$ has a leaf neighbour. If $T'$ has at least two vertices, the same argument inside $T'$ lets $q$ be a leaf of $T'$. Then $q$ has degree at least $2$ in $T$ and degree $1$ in $T'$, so $q$ has a neighbour that was deleted, a leaf $\ell$ of $T$. The path from $v$ to $q$ and the edge $q\ell$ give $d(v, \ell) = e_{T'}(v) + 1$. So $e_T(v) \ge e_{T'}(v) + 1$. A leaf $\ell$ of $T$ with neighbour $p$ has $e_T(\ell) = e_T(p) + 1$, since each path from $\ell$ goes through $p$, and $p$ has another neighbour, so $\ell$ is not in the centre. So the centre of $T$ is the centre of $T'$, and induction gives the claim. $\square$
 
 **Example P8.2.15.** For the tree $T$ the leaves $1, 2, 3, 7, 8$ go first and leave the path $4, 5, 6$. Then $4$ and $6$ go and leave $5$. The centre of $T$ is $\{5\}$ and the radius is $2$. The longest path in $T$ is $1, 4, 5, 6, 7$ with $4$ edges, twice the radius.
 
@@ -148,4 +148,4 @@ Mathlib proves the equivalent forms of Theorem P8.2.7 for simple graphs, includi
 
 ### Notes and history
 
-The equivalence of the forms of a tree is classical. The centre of a tree was found by Jordan in 1869, in a paper that also gives the peeling argument. The count of trees up to isomorphism, $1, 1, 1, 2, 3, 6, 11, 23, 47$ for $n = 1, \dots, 9$, is a famous sequence, and TAOCP Section 2.3.4.4 gives a generating function for it. TAOCP Section 2.3.4.1 introduces free trees, and `BoMu08` Chapter 4 proves the forms of a tree.
+The equivalence of the forms of a tree is classical. The centre of a tree was found by Jordan in 1869, in a paper that also gives the peeling argument. The count of trees up to isomorphism, $1, 1, 1, 2, 3, 6, 11, 23, 47$ for $n = 1, \dots, 9$, has a generating function in TAOCP Section 2.3.4.4. TAOCP Section 2.3.4.1 introduces free trees, and `BoMu08` Chapter 4 proves the forms of a tree.

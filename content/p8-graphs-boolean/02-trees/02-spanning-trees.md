@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A spanning tree of a graph is a tree that uses all vertices and some of the edges, a minimal way to keep all the vertices connected. A graph has a spanning tree exactly when it is connected, and a connected graph usually has many. How are they related, how many are there, and which one is cheapest? The section shows how to move from one spanning tree to another by exchanging one edge, how to count them by deleting and contracting an edge, and how to find one of least total weight by two greedy methods. In this section a graph may have parallel edges, because contraction creates them. A loop lies in no tree.
+A spanning tree of a graph is a tree that uses all vertices and some of the edges. A graph has a spanning tree exactly when it is connected, and a connected graph usually has many. How are they related, how many are there, and which one is cheapest? The answers are an exchange of one edge, a recurrence that deletes or contracts an edge, and two greedy methods. In this section a graph may have parallel edges, because contraction creates them. A loop lies in no tree.
 
 **Definition P8.2.19 (spanning tree).** A *spanning tree* of a graph $G$ is a subgraph of $G$ that has all vertices of $G$ and is a tree. The number of spanning trees of $G$ is $\tau(G)$. Two spanning trees are different when their edge sets are different, so parallel edges give different trees.
 
@@ -34,7 +34,7 @@ Lean: Mathlib `SimpleGraph.Connected` and `SimpleGraph.IsTree`; the statement it
 
 **Example P8.2.24.** In $C_4$ no edge is a bridge, and each of the four edges lies in $3$ of the $4$ spanning trees.
 
-The next theorem is the step that turns one spanning tree into another, one edge at a time.
+Spanning trees are related by exchanges of single edges.
 
 **Theorem P8.2.25 (exchange).** Let $T$ and $T'$ be spanning trees of $G$ and let $e$ be an edge of $T$ that is not in $T'$. Then there is an edge $f$ of $T'$ that is not in $T$ such that $T - e + f$ is a spanning tree.
 
@@ -46,7 +46,7 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.2.27.** In $D$ take $T = \{12, 13, 14\}$ and $T' = \{13, 23, 24\}$ and $e = 12$. The graph $T - 12$ has the components $\{1, 3, 4\}$ and $\{2\}$. The edges of $T'$ between them are $23$ and $24$. Both are not in $T$, and both work: $\{13, 14, 23\}$ and $\{13, 14, 24\}$ are trees.
 
-Counting spanning trees one by one is slow, but one edge reduces the count to two smaller graphs: the trees without the edge and the trees with it.
+To count spanning trees, fix one edge: the count splits into two counts in smaller graphs.
 
 **Theorem P8.2.28 (deletion and contraction).** Let $e$ be an edge of $G$ that is not a loop. The graph $G / e$ is obtained by joining the ends of $e$ into one vertex, deleting $e$, and deleting each loop that this creates, with the other edges kept. Then $\tau(G) = \tau(G - e) + \tau(G / e)$.
 
@@ -60,7 +60,7 @@ Lean: not yet stated in Mathlib.
 
 ### Proof
 
-Now let each edge have a cost. A weight is a number on each edge. The weight of a subgraph is the sum of the weights of its edges. A *minimum spanning tree* is a spanning tree of least weight.
+Now let each edge carry a number, its weight. The weight of a subgraph is the sum of the weights of its edges. A *minimum spanning tree* is a spanning tree of least weight.
 
 Both greedy algorithms rest on one lemma: a lightest edge leaving a set of vertices can safely be added.
 
@@ -92,7 +92,7 @@ K3. Stop when $F$ has $n - 1$ edges, or when no edge is left.
 
 The proof of correctness keeps the invariant that $F$ lies in some minimum spanning tree. At the start $F = \emptyset$ and the invariant holds. Suppose the edge $e = uv$ is added. Let $S$ be the vertex set of the component of $(V, F)$ that contains $u$. No edge of $F$ leaves $S$. Each edge that leaves $S$ and was seen before $e$ was rejected, which means that its ends were in one component at the time, and components only grow, so it does not leave $S$ now. So all edges that leave $S$ are $e$ or come later in the order, and $e$ has the least weight among them. By the cut lemma the invariant holds after the step. At the end $F$ has no cycle and connects the graph, since a rejected edge has its ends in one component, so $F$ is a spanning tree in a minimum spanning tree, hence equal to it. $\square$
 
-The sort takes $O(m \log m)$ steps. The test in K2 asks whether $u$ and $v$ have the same label in a table of component labels. With the standard union-find structure the $m$ tests and the $n - 1$ merges take $O(m \log n)$ steps in total. So the cost is $O(m \log m)$.
+As for the cost, the sort takes $O(m \log m)$ steps. The test in K2 asks whether $u$ and $v$ have the same label in a table of component labels. With the standard union-find structure the $m$ tests and the $n - 1$ merges take $O(m \log n)$ steps in total. So the cost is $O(m \log m)$.
 
 **Example P8.2.34.** On $W$, Algorithm K rejects only the edge $23$.
 
@@ -115,7 +115,7 @@ P2. While $S$ is not the set of all vertices: choose an edge of least weight wit
 
 Here too the invariant is that $F$ lies in a minimum spanning tree, and no edge of $F$ leaves $S$, because $F$ is a tree on $S$. Each step is an instance of the cut lemma. At the end $F$ has $n - 1$ edges and is connected, so it is a spanning tree. $\square$
 
-A naive search for the lightest leaving edge takes $O(m)$ steps and is repeated $n - 1$ times. If the best known edge to each vertex outside $S$ is kept in a table, each step takes $O(n)$ steps to scan the table and $O(\deg)$ to update it, so the total is $O(n^2)$. With a priority queue the total is $O(m \log n)$.
+The cost lies in finding the lightest leaving edge. A naive search for the lightest leaving edge takes $O(m)$ steps and is repeated $n - 1$ times. If the best known edge to each vertex outside $S$ is kept in a table, each step takes $O(n)$ steps to scan the table and $O(\deg)$ to update it, so the total is $O(n^2)$. With a priority queue the total is $O(m \log n)$.
 
 **Example P8.2.35.** On $W$ with $r = 1$, Algorithm P grows the tree one vertex at a time.
 
@@ -145,6 +145,8 @@ Lean: not yet defined in Mathlib.
 
 ### Exercises
 
+Exercises 1, 2 and 8 count spanning trees by hand, by a formula and by Theorem P8.2.28. Exercises 3 and 4 run the two algorithms on one weighted graph, and Exercises 5 to 7 prove further facts about minimum spanning trees and exchanges.
+
 1. [10] Count the spanning trees of the graph $H$ with the vertices $1, \dots, 5$ and the edges $12, 23, 34, 41, 15, 25$ (a square with a roof on the edge $12$).
 2. [M22] Let $\theta(a, b, c)$ be the graph made of three paths with $a$, $b$ and $c$ edges between two vertices $u$ and $v$, the paths having no other vertex in common. Show that $\tau(\theta(a, b, c)) = ab + bc + ca$. Which $\theta$ is the graph $H$ of Exercise 1?
 3. [10] Run Algorithm K on $K_4$ with the weights $w(12) = 3$, $w(13) = 1$, $w(14) = 4$, $w(23) = 2$, $w(24) = 5$, $w(34) = 6$. Give the table and the weight.
@@ -160,4 +162,4 @@ Mathlib defines trees and proves their equivalent forms, which suffices to state
 
 ### Notes and history
 
-Borůvka gave the first algorithm for the minimum spanning tree in 1926, in a paper about an electric network in Moravia. Jarník described the method that is now called after Prim in 1930, and Kruskal and Prim published their methods in 1956 and 1957. The cut lemma is the common reason why the two greedy methods work. TAOCP Section 2.3.4.1 treats spanning trees and fundamental cycles, and Chapter 7 uses the minimum spanning tree in problems of optimal connection. `BoMu08` Chapter 4 treats spanning trees and the minimum spanning tree.
+Borůvka gave the first algorithm for the minimum spanning tree in 1926, in a paper about an electric network in Moravia. Jarník described the method that is now called after Prim in 1930, and Kruskal and Prim published their methods in 1956 and 1957. The cut lemma is the common reason why the greedy methods work. TAOCP Section 2.3.4.1 treats spanning trees and fundamental cycles. `BoMu08` Chapter 4 treats spanning trees and the minimum spanning tree.
