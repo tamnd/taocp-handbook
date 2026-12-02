@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-The product of two series is a convolution, and a convolution is exactly what appears when pairs of objects are counted by the sum of their sizes: a pair of total size $n$ splits its size as $i$ and $n-i$ for one $i$. This observation turns the product of series into a counting tool, and it is the first form of the symbolic method of Chapter 5. To state it, the objects need a size.
+The product of two series is a convolution, which is exactly what appears when pairs of objects are counted by the sum of their sizes. This observation turns the product of series into a counting tool, and it is the first form of the symbolic method of Chapter 5. To state it, the objects need a size.
 
 **Definition P3.1.37 (a weighted set).** A *weighted set* is a set $A$ with a function $w : A \to \{0, 1, 2, \dots\}$, the *weight*, such that for each $n$ only finitely many elements have weight $n$. Let $a_n$ be the number of elements of weight $n$. The *generating function* of $A$ is $A(z) = \sum_{n \ge 0} a_n z^n = \sum_{x \in A} z^{w(x)}$.
 
@@ -21,7 +21,7 @@ The product of two series is a convolution, and a convolution is exactly what ap
 
 **Example P3.1.39.** Let $B$ be the set of the positive integers with $w(k) = k$, so that $b_n = 1$ for $n \ge 1$ and $b_0 = 0$. Then $B(z) = z/(1 - z)$. Let $C$ be the set of the even positive integers with $w(k) = k$. Then $C(z) = z^2/(1 - z^2)$.
 
-Two ways of combining sets matter most: taking a union and taking pairs. Each has a simple effect on the generating function.
+Two ways of combining sets matter most, the union and the set of pairs, and each has a simple effect on the generating function.
 
 **Theorem P3.1.40 (sum and product rules).** Let $A$ and $B$ be weighted sets.
 
@@ -36,7 +36,7 @@ Each rule turns a construction into algebra. The sum rule adds counts. The produ
 
 **Example P3.1.42.** Let $D$ be the set of the numbers $1$ to $6$ with weight equal to the number, the outcomes of one die. Then $D(z) = z + z^2 + \cdots + z^6$. The set of the outcomes of two dice is $D \times D$, and the weight of an outcome is the sum of the dice. So $[z^7] D(z)^2 = 6$ is the number of ordered outcomes with sum $7$.
 
-Pairs are not enough for the problems of this section, which ask for lists of any length, such as a sum written as an ordered list of parts. Lists are handled by the geometric series in the ring of series.
+The problems of this section need lists of any length, such as a sum written as an ordered list of parts, and lists are handled by the geometric series.
 
 **Theorem P3.1.43 (sequences).** Let $A$ be a weighted set with $a_0 = 0$ (no element of weight $0$). Let $\mathrm{Seq}(A)$ be the set of all finite lists $(x_1, \dots, x_k)$ with $k \ge 0$ and $x_i \in A$, with weight $w(x_1) + \cdots + w(x_k)$. The empty list has weight $0$. Then $\mathrm{Seq}(A)$ is a weighted set, and its generating function is
 $$\frac{1}{1 - A(z)}.$$
@@ -61,17 +61,21 @@ Lean: no name in the project; the power $A(z)^k$ is `HPow` on `PowerSeries` (pro
 
 ### Proof
 
-The rule for sequences is the hard one, because it sums infinitely many series. Its idea is that only finitely many of them reach any given coefficient, and that a telescoping product then shows the sum to be the inverse of $1 - A$.
+The sum and product rules of Theorem P3.1.40 are direct counts.
 
-*Proof.* Start with the sum and the product. For the union, the elements of weight $n$ in $A \cup B$ are those of $A$ and those of $B$, and the two groups have no common element, so the count is $a_n + b_n$. For the product, a pair $(x, y)$ of weight $n$ has $w(x) = i$ and $w(y) = n - i$ for exactly one $i$ with $0 \le i \le n$. For each $i$ there are $a_i b_{n-i}$ such pairs. So the count of weight $n$ is $\sum_{i=0}^{n} a_i b_{n-i}$, the coefficient of $z^n$ in $A(z)B(z)$. $\square$
+*Proof.* For the union, the elements of weight $n$ in $A \cup B$ are those of $A$ and those of $B$, and the two groups have no common element, so the count is $a_n + b_n$. For the product, a pair $(x, y)$ of weight $n$ has $w(x) = i$ and $w(y) = n - i$ for exactly one $i$ with $0 \le i \le n$. For each $i$ there are $a_i b_{n-i}$ such pairs. So the count of weight $n$ is $\sum_{i=0}^{n} a_i b_{n-i}$, the coefficient of $z^n$ in $A(z)B(z)$. $\square$
 
-*Proof.* Next, sequences. The lists of length $k$ are the $k$-fold product $A^k$ (the lists of length $0$ are one empty list, with generating function $1$). By the product rule their generating function is $A(z)^k$. The series $A(z)$ has order at least $1$, so $A(z)^k$ has order at least $k$ by Exercise 1.1-4. Hence $[z^n] A(z)^k = 0$ for $k > n$, and the number of lists of weight $n$ is the finite sum $\sum_{k=0}^{n} [z^n] A(z)^k$. Let $S_N = \sum_{k=0}^{N} A(z)^k$. Then $(1 - A(z)) S_N = 1 - A(z)^{N+1}$, a telescoping sum. The series $A(z)^{N+1}$ has order at least $N + 1$, so $[z^n] (1 - A) S_N = [n = 0]$ for $n \le N$. For $N \ge n$ the coefficient $[z^n] S_N$ is the number of lists of weight $n$. So the series $S = \sum_n (\text{number of lists of weight } n) z^n$ satisfies $[z^n] (1 - A) S = [n = 0]$ for every $n$, that is $(1 - A) S = 1$, and $S = 1/(1 - A)$. $\square$
+The rule for sequences, Theorem P3.1.43, sums infinitely many series. Only finitely many reach a given coefficient, and a telescoping sum shows the total to be the inverse of $1 - A$.
 
-*Proof.* Last, counting by parts. The first claim is the product rule applied $k$ times. For the second, replace $A$ by $uA$ in the theorem on sequences: the weight of the element $x$ becomes the monomial $u z^{w(x)}$, and the product rule is valid for series in $z$ whose coefficients are polynomials in $u$. The sum over $k$ of $u^k A(z)^k$ is the geometric series, and its coefficient of $u^k$ is $A(z)^k$. $\square$
+*Proof.* The lists of length $k$ are the $k$-fold product $A^k$ (the lists of length $0$ are one empty list, with generating function $1$). By the product rule their generating function is $A(z)^k$. The series $A(z)$ has order at least $1$, so $A(z)^k$ has order at least $k$ by Exercise 1.1-4. Hence $[z^n] A(z)^k = 0$ for $k > n$, and the number of lists of weight $n$ is the finite sum $\sum_{k=0}^{n} [z^n] A(z)^k$. Let $S_N = \sum_{k=0}^{N} A(z)^k$. Then $(1 - A(z)) S_N = 1 - A(z)^{N+1}$, a telescoping sum. The series $A(z)^{N+1}$ has order at least $N + 1$, so $[z^n] (1 - A) S_N = [n = 0]$ for $n \le N$. For $N \ge n$ the coefficient $[z^n] S_N$ is the number of lists of weight $n$. So the series $S = \sum_n (\text{number of lists of weight } n) z^n$ satisfies $[z^n] (1 - A) S = [n = 0]$ for every $n$, that is $(1 - A) S = 1$, and $S = 1/(1 - A)$. $\square$
+
+Counting by parts, Theorem P3.1.46, needs only a second variable in the same argument.
+
+*Proof.* The first claim is the product rule applied $k$ times. For the second, replace $A$ by $uA$ in the theorem on sequences: the weight of the element $x$ becomes the monomial $u z^{w(x)}$, and the product rule is valid for series in $z$ whose coefficients are polynomials in $u$. The sum over $k$ of $u^k A(z)^k$ is the geometric series, and its coefficient of $u^k$ is $A(z)^k$. $\square$
 
 ### Examples
 
-Four classical problems follow. In each, the first step is to find the weighted set of one building block.
+In each of the classical problems below, the first step is to find the weighted set of one building block.
 
 **Example P3.1.49 (compositions with restricted parts).** Take parts that are odd, $A(z) = z/(1 - z^2)$. The generating function of the compositions is $1/(1 - z/(1 - z^2)) = (1 - z^2)/(1 - z - z^2)$. The coefficients for $n = 1, \dots, 8$ are $1, 1, 2, 3, 5, 8, 13, 21$, so the number of compositions of $n$ into odd parts is $F_n$; listing all compositions of $n$ for $n \le 8$ gives the same counts. Now take parts at least $2$: $A(z) = z^2/(1 - z)$, and $1/(1 - A) = (1 - z)/(1 - z - z^2)$, with $0, 1, 1, 2, 3, 5, 8, 13$ for $n = 1, \dots, 8$. The number of compositions of $n$ into parts at least $2$ is $F_{n-1}$.
 
@@ -83,7 +87,7 @@ Four classical problems follow. In each, the first step is to find the weighted 
 
 ### Exercises
 
-Exercises 1, 2 and 6 are numerical. Exercises 3 to 5 build the generating function for a new restriction on parts, coins or strings, Exercises 7 and 8 prove formulas that the examples only state, and Exercise 9 carries the dice example to any number of dice.
+Exercises 1 and 2 are quick computations. Exercises 3 to 6 build the generating function for a new restriction on parts, coins or strings. Exercise 7 proves a count that Example P3.1.49 reads off from eight values, Exercise 8 derives Example P3.1.47 again from the series in two variables, and Exercise 9 carries the dice example to any number of dice.
 
 1. [M12] Find the number of ways to throw the sum $12$ with three dice.
 2. [M15] Find the number of compositions of $6$ into exactly $3$ parts, and list four of them.

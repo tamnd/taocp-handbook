@@ -23,7 +23,7 @@ Lean: `TAOCP.ogf a` for `a : ℕ → R`, with `TAOCP.S1_2_9.eq1` for the coeffic
 
 **Example P3.1.26.** The generating function of the Fibonacci numbers $F_0, F_1, F_2, \dots = 0, 1, 1, 2, 3, 5, \dots$ is $z/(1 - z - z^2)$. Section 1.1 showed that $1/(1 - z - z^2)$ has the coefficients $F_{n+1}$, and the factor $z$ shifts them by one place.
 
-Each way of building a new sequence from old ones should correspond to a way of building a series. The list below is the dictionary, and its entries are used in every later computation.
+Each way of building a new sequence from old ones should correspond to a way of building a series, and the next theorem gives the first entries of this dictionary.
 
 **Theorem P3.1.27 (the first operations).** Let $G(z) = \sum a_n z^n$ and $H(z) = \sum b_n z^n$. Let $\alpha, \beta, c$ be numbers and $m \ge 0$ an integer.
 
@@ -43,7 +43,7 @@ Rule 5 is why generating functions solve problems about sums: the sum $\sum_{k \
 
 **Example P3.1.29.** The sequence $3 \cdot 2^n - 5 (-1)^n$ has the generating function $3/(1 - 2z) - 5/(1 + z)$, by addition and scaling. The first terms are $-2, 11, 7, 29, 43, 101$, which agree with the direct values $3 \cdot 1 - 5 = -2$, $6 + 5 = 11$, $12 - 5 = 7$, $24 + 5 = 29$.
 
-With the rules in hand, a table of basic series lets one build most generating functions without further expansion.
+With the rules in hand, a short table of basic series yields many generating functions without any expansion.
 
 **Theorem P3.1.30 (known series).** The following series are the generating functions of the sequences on the right. Here $r$ is a natural number, and $m \ge 1$.
 
@@ -70,21 +70,21 @@ This is the list of known series of TAOCP Section 1.2.9, and each entry should b
 
 ### Proof
 
-Each rule rests on one remark. Rules 1 to 4 and 7 come straight from the definitions, rules 5 and 6 are rule 7 with the series $1/(1-z)$ and $1-z$, and the table is the theorems of Section 1.1 combined with these rules.
+Every rule of Theorem P3.1.27 is checked on the coefficient of $z^n$. Rules 1 to 4 and 7 come straight from the definitions, and rules 5 and 6 are products with $1/(1-z)$ and with $1-z$.
 
-*Proof.* Take the seven rules first. Rules 1 and 4 follow from the definitions: the coefficient of $z^n$ in $G(cz) = \sum a_k c^k z^k$ is $c^n a_n$. For rule 2, $z^m G(z) = \sum a_k z^{k+m}$, and the coefficient of $z^n$ is $a_{n-m}$ for $n \ge m$ and $0$ below. For rule 3, the numerator is $\sum_{k \ge m} a_k z^k$, and division by $z^m$ removes $m$ from each exponent, so the coefficient of $z^n$ is $a_{n+m}$. The division is exact, because the numerator has the factor $z^m$. Rule 7 is the definition of the product.
+*Proof.* Rules 1 and 4 follow from the definitions: the coefficient of $z^n$ in $G(cz) = \sum a_k c^k z^k$ is $c^n a_n$. For rule 2, $z^m G(z) = \sum a_k z^{k+m}$, and the coefficient of $z^n$ is $a_{n-m}$ for $n \ge m$ and $0$ below. For rule 3, the numerator is $\sum_{k \ge m} a_k z^k$, and division by $z^m$ removes $m$ from each exponent, so the coefficient of $z^n$ is $a_{n+m}$. The division is exact, because the numerator has the factor $z^m$. Rule 7 is the definition of the product.
 
 For rule 5, use rule 7 with $H = 1/(1-z)$, whose coefficients are all $1$: the coefficient of $z^n$ in $G H$ is $\sum_{k=0}^{n} a_k \cdot 1$. For rule 6, $(1 - z) G = G - zG$, and rule 2 gives the coefficient $a_n - a_{n-1}$. $\square$
 
-*Proof.* Now the table. The first row is the theorem on the geometric series of Section 1.1. The second row is the theorem on negative powers there. The third row is the binomial theorem $(1 + z)^r = \sum_n \binom{r}{n} z^n$, which is proved in P2 Chapter 6 and which has $\binom{r}{n} = 0$ for $n > r$. The fourth row follows from the second by rule 4 with $c = -1$.
+The table of Theorem P3.1.30 is assembled from the theorems of Section 1.1, the binomial theorem of P2 and the rules just proved.
+
+*Proof.* The first row is the theorem on the geometric series of Section 1.1. The second row is the theorem on negative powers there. The third row is the binomial theorem $(1 + z)^r = \sum_n \binom{r}{n} z^n$, which is proved in P2 Chapter 6 and which has $\binom{r}{n} = 0$ for $n > r$. The fourth row follows from the second by rule 4 with $c = -1$.
 
 For the fifth row, the second row with $m = k+1$ has the coefficient $\binom{n + k}{k}$ for $z^n$. Multiplication by $z^k$ moves it to $z^{n+k}$, so the coefficient of $z^n$ in $z^k/(1-z)^{k+1}$ is $\binom{n}{k}$.
 
 The sixth and seventh rows are definitions. The eighth row is the geometric series for the series $z^k$: $1/(1 - z^k) = \sum_j z^{kj}$, which has the coefficient $1$ at the multiples of $k$. $\square$
 
 ### Examples
-
-The examples show the dictionary at work in both directions: from a sequence to a closed form, from a closed form back to a sequence, and through partial sums and differences.
 
 **Example P3.1.33 (a closed form for a sequence).** Find the generating function of $\langle 3^n n \rangle$. Start from $n = \binom{n}{1}$ with the generating function $z/(1-z)^2$. By rule 4 with $c = 3$, the sequence $3^n n$ has the generating function $3z/(1 - 3z)^2$. To check, expand directly: $3z (1 + 6z + 27z^2 + \cdots) = 3z + 18z^2 + 81z^3 + \cdots$, and $3 \cdot 1 = 3$, $9 \cdot 2 = 18$, $27 \cdot 3 = 81$.
 
@@ -96,7 +96,7 @@ The examples show the dictionary at work in both directions: from a sequence to 
 
 ### Exercises
 
-Exercises 1, 3 and 7 are the quickest, and apply the table and the rules directly. Exercises 2, 4, 5 and 6 ask for a closed form or a sequence in the manner of the examples, and Exercise 6 adds a second differencing. Exercise 8 turns the rule for partial sums into a method for power sums, and Exercise 9 reads a recurrence off a generating function, the reverse of the way the Fibonacci series was found.
+Exercises 1, 3 and 7 apply the table and the rules directly. Exercises 2, 4, 5 and 6 ask for a closed form or a sequence in the manner of the examples, and Exercise 6 adds a second differencing. Exercise 8 turns the rule for partial sums into a method for power sums, and Exercise 9 reads a recurrence off a generating function, the reverse of the way the Fibonacci series was found.
 
 1. [M10] Find the generating function of $\langle 3 \cdot 2^n - 5(-1)^n \rangle$, as one fraction, and check three coefficients.
 2. [M15] Find the generating function of $\langle n^3 \rangle$ and check it for $n \le 4$.
@@ -110,7 +110,7 @@ Exercises 1, 3 and 7 are the quickest, and apply the table and the rules directl
 
 ### Lean
 
-The project proves the sum, the shifts, scaling, partial sums and convolution, and the known series of the table, in a field of characteristic $0$ where a series needs division by $n!$ or by $n$; it has also the series of $\ln(1+z)$. The row for $z^k/(1-z)^{k+1}$ has no statement of its own, since it follows from the series of $1/(1-z)^{k+1}$.
+The project proves the rules for the sum, the shifts, scaling, partial sums and convolution, and the known series of the table, in a field of characteristic $0$ where a series needs division by $n!$ or by $n$; it also proves the series of $\ln(1+z)$. The row for $z^k/(1-z)^{k+1}$ has no statement of its own, since it follows from the series of $1/(1-z)^{k+1}$.
 
 ### Notes and history
 
