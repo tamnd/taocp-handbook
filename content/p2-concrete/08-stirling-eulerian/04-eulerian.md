@@ -17,12 +17,12 @@ A permutation written as a list goes up at some places and down at others, and t
 
 **Definition P2.8.44 (ascent and Eulerian number).** Let $a_1 a_2 \dots a_n$ be a permutation of $\{1, \dots, n\}$ written as a list. An *ascent* is an index $j$ with $1 \le j < n$ and $a_j < a_{j+1}$, and a *descent* is an index $j$ with $1 \le j < n$ and $a_j > a_{j+1}$. For integers $n \ge 0$ and $k$, the *Eulerian number* $\left\langle {n \atop k} \right\rangle$ is the number of permutations of $\{1, \dots, n\}$ with exactly $k$ ascents.
 
-**Example P2.8.45.** Listing the six permutations of three elements shows the definition at work. The permutation $123$ has $2$ ascents, $321$ has none, and each of $132$, $213$, $231$ and $312$ has exactly one. So $\left\langle {3 \atop 0} \right\rangle = 1$, $\left\langle {3 \atop 1} \right\rangle = 4$ and $\left\langle {3 \atop 2} \right\rangle = 1$. The empty permutation has no ascent, so $\left\langle {0 \atop 0} \right\rangle = 1$.
+**Example P2.8.45.** For $n = 3$ the permutation $123$ has $2$ ascents, $321$ has none, and each of $132$, $213$, $231$ and $312$ has exactly one. So $\left\langle {3 \atop 0} \right\rangle = 1$, $\left\langle {3 \atop 1} \right\rangle = 4$ and $\left\langle {3 \atop 2} \right\rangle = 1$. The empty permutation has no ascent, so $\left\langle {0 \atop 0} \right\rangle = 1$.
 
 **Example P2.8.46.** A permutation of $n \ge 1$ elements has between $0$ and $n - 1$ ascents, so $\left\langle {n \atop k} \right\rangle = 0$ for $k < 0$ and for $k \ge n$. The nonzero part of the rows for $n\le6$ is
 $$\begin{array}{c|cccccc} n & k=0 & 1 & 2 & 3 & 4 & 5 \\ \hline 1 & 1 \\ 2 & 1 & 1 \\ 3 & 1 & 4 & 1 \\ 4 & 1 & 11 & 11 & 1 \\ 5 & 1 & 26 & 66 & 26 & 1 \\ 6 & 1 & 57 & 302 & 302 & 57 & 1 \end{array}$$
 
-Bigger rows need a recurrence, and the method is the same as for the Stirling numbers: build a permutation of $n$ elements by inserting the largest element into a smaller one.
+Bigger rows need a recurrence, found as for the Stirling numbers by inserting the largest element.
 
 **Theorem P2.8.47 (recurrence of the Eulerian numbers).** For every integer $n \ge 1$ and every integer $k$,
 $$\left\langle {n \atop k} \right\rangle = (k+1)\left\langle {n-1 \atop k} \right\rangle + (n-k)\left\langle {n-1 \atop k-1} \right\rangle.$$
@@ -37,7 +37,7 @@ The table is visibly symmetric, and a reflection explains why.
 
 Lean: not in Mathlib.
 
-*Proof.* Complementing each entry turns ascents into descents. The map \dots a_n \mapsto (n+1-a_1) \dots (n+1-a_n)$ is a one to one map of the permutations onto themselves, and it turns each ascent into a descent and each descent into an ascent. A permutation has $n - 1$ indices that are ascents or descents, so $k$ ascents become $n - 1 - k$ ascents. Each permutation has some number of ascents, so the row sum is $n!$. $\square$
+*Proof.* Complementing each entry turns ascents into descents. The map $a_1 \dots a_n \mapsto (n+1-a_1) \dots (n+1-a_n)$ is a one to one map of the permutations onto themselves, and it turns each ascent into a descent and each descent into an ascent. A permutation has $n - 1$ indices that are ascents or descents, so $k$ ascents become $n - 1 - k$ ascents. Each permutation has some number of ascents, so the row sum is $n!$. $\square$
 
 The link with $x^n$ needs one identity between binomial coefficients, which carries the inductive step of the theorem after it.
 
@@ -66,7 +66,7 @@ $$\left\langle {n \atop k} \right\rangle = \sum_{j=0}^{k}(-1)^j\binom{n+1}{j}(k+
 
 Lean: not in Mathlib.
 
-*Proof.* The idea is to substitute Worpitzky's identity for the powers $m^n$ and let Vandermonde's convolution collapse the sum. For $n = 0$ the right side is $1$ for $k = 0$ and $1 - 1 = 0$ for $k \ge 1$, as it should be. Let $n \ge 1$, and let $m \ge 1$ be an integer. Worpitzky's identity at $x = m$, with the symmetry and the change $j = n - 1 - k$, gives
+*Proof.* Substitute Worpitzky's identity for the powers $m^n$, and Vandermonde's convolution collapses the double sum to one term. For $n = 0$ the right side is $1$ for $k = 0$ and $1 - 1 = 0$ for $k \ge 1$, as it should be. Let $n \ge 1$, and let $m \ge 1$ be an integer. Worpitzky's identity at $x = m$, with the symmetry and the change $j = n - 1 - k$, gives
 $$m^n = \sum_j \left\langle {n \atop j} \right\rangle\binom{m+n-1-j}{n} = \sum_{j=0}^{m-1}\left\langle {n \atop j} \right\rangle\binom{m-1-j+n}{n},$$
 because for $j \ge m$ the upper index $m + n - 1 - j$ lies between $0$ and $n - 1$. Put this with $m = k + 1 - i$ into the right side of the theorem:
 $$\sum_{i=0}^{k}(-1)^i\binom{n+1}{i}\sum_{j=0}^{k-i}\left\langle {n \atop j} \right\rangle\binom{k-i-j+n}{n} = \sum_{j=0}^{k}\left\langle {n \atop j} \right\rangle\sum_{i=0}^{k-j}(-1)^i\binom{n+1}{i}\binom{k-j-i+n}{n}.$$
@@ -120,11 +120,11 @@ The recurrence comes from the insertion of the largest element, as for both kind
 
 ### Lean
 
-The notation file defines the Eulerian numbers on the natural numbers by the recurrence of this section. Its last case is the recurrence with $n+1$ and $k+1$ in place of $n$ and $k$, and the subtraction $n-k$ is truncated on the natural numbers; the file records that the truncation never changes the value. Mathlib has no Eulerian numbers of this kind, since its Eulerian names concern paths in graphs. The count of permutations by ascents, the symmetry, Worpitzky's identity and the link with the Stirling numbers are not yet stated.
+In Lean the Eulerian numbers are defined on the natural numbers by the recurrence of this section, with $n+1$ and $k+1$ in place of $n$ and $k$. The factor $n-k$ is then cut off at $0$, which never changes a value, because for $k > n$ the number it multiplies is $0$. Mathlib has no Eulerian numbers of this kind; its Eulerian names concern paths in graphs. Only the definition is there: the count by ascents, the symmetry, Worpitzky's identity and the link with the Stirling numbers are not proved.
 
 ### Notes and history
 
-Euler met these numbers in 1755 in the sums $\sum_k k^n z^k$, which are rational functions with the Eulerian numbers in the numerator: $\sum_{k \ge 0}(k+1)^n z^k = \sum_j \left\langle {n \atop j} \right\rangle z^j/(1-z)^{n+1}$. The count of permutations by ascents came much later, in the twentieth century. Julius Worpitzky proved his identity in 1883. The notation with angle brackets is the one of TAOCP Section 5.1.3, and GKP94 Section 6.2 uses it as well.
+Euler introduced these numbers in the eighteenth century, in his *Institutiones calculi differentialis* (1755), through the sums $\sum_k k^n z^k$, which are rational functions with the Eulerian numbers in the numerator: $\sum_{k \ge 0}(k+1)^n z^k = \sum_j \left\langle {n \atop j} \right\rangle z^j/(1-z)^{n+1}$. Their meaning as a count of permutations came early in the twentieth century, when Percy MacMahon, in his *Combinatory Analysis* (1915), showed that they count the permutations of $\{1, \dots, n\}$ by their descents; by the symmetry of this section, counting by ascents gives the same numbers. Julius Worpitzky proved his identity in 1883. The notation with angle brackets is the one of TAOCP Section 5.1.3, and GKP94 Section 6.2 uses it as well.
 
 TAOCP does not list the Eulerian numbers among the equations of Section 1.2.6; it uses them in Section 5.1.3, where the runs of a permutation and Worpitzky's identity appear. The table below, which ends the chapter, shows where each equation of Section 1.2.6 on Stirling numbers appears in P2.
 

@@ -20,7 +20,7 @@ $$\sum_k {n \brack k}{k \brace m}(-1)^{n-k} = [m = n], \qquad \sum_k {n \brace k
 
 Lean: not in Mathlib.
 
-*Proof.* The idea is to substitute one change of basis into the other and compare coefficients. Put the expansion of Section 8.2 into the expansion of Section 8.1:
+*Proof.* Going from one basis to the other and back must return the start, so substitute one change of basis into the other and compare coefficients. Put the expansion of Section 8.2 into the expansion of Section 8.1:
 $$x^n = \sum_k {n \brace k}x^{\underline{k}} = \sum_k {n \brace k}\sum_m {k \brack m}(-1)^{k-m}x^m = \sum_m \Bigl(\sum_k {n \brace k}{k \brack m}(-1)^{k-m}\Bigr)x^m.$$
 Two polynomials that agree for all real $x$ have the same coefficients, so the inner sum is $[m = n]$. The terms with $k$ outside $m \le k \le n$ are zero. If $m = n$ the signs $(-1)^{k-m}$ and $(-1)^{n-k}$ agree, and if $m \ne n$ both sums are zero, so the sign may be written $(-1)^{n-k}$. For the first identity, put the expansion of Section 8.1 into that of Section 8.2 in the same way:
 $$x^{\underline{n}} = \sum_k {n \brack k}(-1)^{n-k}\sum_m {k \brace m}x^{\underline{m}}.$$
@@ -95,7 +95,7 @@ For $m = 2$ the set $J$ has $j = 3$ or $j = 4$ elements. For $j = 3$ the partiti
 $$\sum_k \binom{m-n}{m+k}\binom{m+n}{n+k}{m+k \brace k} = {n \brack n-m},$$
 and the same identity with ${m+k \brack k}$ on the left and ${n \brace n-m}$ on the right. It expresses ${n \brack n-m}$ by the numbers ${m+k \brace k}$ of the theorem on polynomials. Its proof needs more of the theory of these polynomials than this chapter gives, and Exercise 4 checks the case $m = 1$.
 
-The duality between the kinds suggests extending both to negative arguments, in such a way that the two kinds are mirror images of each other. The definition below does this, and the theorem after it shows that the recurrences survive.
+Both recurrences can be run backward into negative arguments, and there the two kinds trade places: each becomes the other with its arguments negated and exchanged. The definition below takes this as its rule, and the theorem after it shows that the recurrences still hold.
 
 **Definition P2.8.34 (extended Stirling numbers).** For all integers $n$ and $k$, define ${n \brace k}$ and ${n \brack k}$ as follows. For $n \ge 0$ and $k \ge 0$ they are the numbers of Sections 8.1 and 8.2. For $n \le 0$ and $k \le 0$ let ${n \brace k} = {-k \brack -n}$ and ${n \brack k} = {-k \brace -n}$. In all other cases both are $0$. At $n = k = 0$ the two rules give the same value $1$, and on the rest of the axes they give $0$.
 
@@ -147,7 +147,7 @@ Orthogonality comes from the two changes of basis: going from powers to falling 
 
 ### Lean
 
-None of the identities of this section is in Mathlib. Each would be a statement about the two Stirling functions of Mathlib, or their aliases in the notation file, with sums over a range of natural numbers and signs in the integers, and none is yet stated. Orthogonality is the main step, and the other identities follow from it, from the recurrences and from the facts on binomial coefficients that Mathlib has. The extended numbers need new definitions on pairs of integers, because the Mathlib functions take natural numbers.
+None of the identities of this section is proved in Lean. Each is a statement about the two Stirling functions of Mathlib, with finite sums and signs in the integers. Orthogonality is the main step, and the other identities follow from it, from the recurrences and from the facts on binomial coefficients that Mathlib has. The extended numbers need new definitions on pairs of integers, because the Mathlib functions take natural numbers.
 
 ### Notes and history
 

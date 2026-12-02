@@ -17,9 +17,9 @@ Chapter 3 summed falling powers with ease and ordinary powers with difficulty, s
 
 **Definition P2.8.1 (set partition).** Let $S$ be a finite set. A *partition* of $S$ is a set of nonempty subsets of $S$, called *blocks*, such that each element of $S$ is in exactly one block. For integers $n \ge 0$ and $k$, the *Stirling number of the second kind* ${n \brace k}$ is the number of partitions of $\{1, 2, \dots, n\}$ into exactly $k$ blocks.
 
-A small case shows what the definition counts. The partitions of $\{1, 2, 3, 4\}$ into two blocks are $\{1\}\{2,3,4\}$, $\{2\}\{1,3,4\}$, $\{3\}\{1,2,4\}$, $\{4\}\{1,2,3\}$, $\{1,2\}\{3,4\}$, $\{1,3\}\{2,4\}$ and $\{1,4\}\{2,3\}$. So ${4 \brace 2} = 7$: three of the seven have two blocks of two elements, and four have a single element standing alone. A partition of $\{1,2,3,4\}$ into three blocks has exactly one block of two elements, and there are $\binom42 = 6$ choices for it, so ${4 \brace 3} = 6$.
+**Example P2.8.2.** A small case shows what the definition counts. The partitions of $\{1, 2, 3, 4\}$ into two blocks are $\{1\}\{2,3,4\}$, $\{2\}\{1,3,4\}$, $\{3\}\{1,2,4\}$, $\{4\}\{1,2,3\}$, $\{1,2\}\{3,4\}$, $\{1,3\}\{2,4\}$ and $\{1,4\}\{2,3\}$. So ${4 \brace 2} = 7$: three of the seven have two blocks of two elements, and four have a single element standing alone. A partition of $\{1,2,3,4\}$ into three blocks has exactly one block of two elements, and there are $\binom42 = 6$ choices for it, so ${4 \brace 3} = 6$.
 
-The edge cases fix the boundary of the table. The empty set has exactly one partition, the empty set of blocks, so ${0 \brace 0} = 1$. For $n \ge 1$ there is no partition into $0$ blocks, so ${n \brace 0} = 0$. There is no partition into $k > n$ blocks, because each block has an element, and there is none into $k < 0$ blocks. The rows for $n\le6$ are
+**Example P2.8.3.** The edge cases fix the boundary of the table. The empty set has exactly one partition, the empty set of blocks, so ${0 \brace 0} = 1$. For $n \ge 1$ there is no partition into $0$ blocks, so ${n \brace 0} = 0$. There is no partition into $k > n$ blocks, because each block has an element, and there is none into $k < 0$ blocks. The rows for $n\le6$ are
 $$\begin{array}{c|ccccccc} n & k=0 & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline 0 & 1 \\ 1 & 0 & 1 \\ 2 & 0 & 1 & 1 \\ 3 & 0 & 1 & 3 & 1 \\ 4 & 0 & 1 & 7 & 6 & 1 \\ 5 & 0 & 1 & 15 & 25 & 10 & 1 \\ 6 & 0 & 1 & 31 & 90 & 65 & 15 & 1 \end{array}$$
 
 To fill in the table without listing partitions, ask what happens to the last element.
@@ -38,7 +38,7 @@ $$x^n = \sum_k {n \brace k} x^{\underline{k}}.$$
 
 Lean: Mathlib `Nat.pow_eq_sum_stirlingSecond_mul_descFactorial`, for a natural number $x$ with `Nat.descFactorial` as the falling power (proved in Mathlib).
 
-*Proof.* The idea is to count functions in two ways, once directly and once by the partition of the domain that each function induces. First let $x$ be a positive integer, and count the functions $f$ from $\{1, \dots, n\}$ to $\{1, \dots, x\}$ in two ways. There are $x^n$ of them, since each of the $n$ elements has $x$ choices for its value. On the other hand, each $f$ defines a partition of $\{1, \dots, n\}$: two elements are in the same block when $f$ has the same value at them. If this partition has $k$ blocks, then $f$ gives distinct values to the $k$ blocks. Conversely, a partition into $k$ blocks and an assignment of distinct values to its blocks define one function. With the blocks in the order of their smallest elements, there are $x(x-1)\cdots(x-k+1) = x^{\underline{k}}$ assignments. So the number of functions is $\sum_k {n \brace k}x^{\underline{k}}$. Both sides of the identity are polynomials in $x$, and they agree at every positive integer, so they are the same polynomial (Section 6.4). $\square$
+*Proof.* Count the same functions twice, directly and by the partition of the domain that each one induces, then pass from the integers to all $x$. First let $x$ be a positive integer, and count the functions $f$ from $\{1, \dots, n\}$ to $\{1, \dots, x\}$ in two ways. There are $x^n$ of them, since each of the $n$ elements has $x$ choices for its value. On the other hand, each $f$ defines a partition of $\{1, \dots, n\}$: two elements are in the same block when $f$ has the same value at them. If this partition has $k$ blocks, then $f$ gives distinct values to the $k$ blocks. Conversely, a partition into $k$ blocks and an assignment of distinct values to its blocks define one function. With the blocks in the order of their smallest elements, there are $x(x-1)\cdots(x-k+1) = x^{\underline{k}}$ assignments. So the number of functions is $\sum_k {n \brace k}x^{\underline{k}}$. Both sides of the identity are polynomials in $x$, and they agree at every positive integer, so they are the same polynomial (Section 6.4). $\square$
 
 The numbers also have a closed form, an alternating sum, which comes from counting the functions that use every value of the target.
 
@@ -61,7 +61,7 @@ and ${n \brace 0} = 0$, while ${0 \brace 0} = 1$.
 
 Lean: Mathlib `Nat.stirlingSecond_one_right`, `Nat.stirlingSecond_succ_self_left`, `Nat.stirlingSecond_self` and `Nat.stirlingSecond_succ_zero` (proved in Mathlib); the value for $k = 2$ is not in Mathlib.
 
-*Proof.* Each value is a direct count. The only partition into one block is $\{S\}$, and the only partition into $n$ blocks is the partition into single elements. A partition into $n - 1$ blocks has exactly one block with two elements and $n - 2$ blocks with one element, so it is fixed by the choice of the block of two elements, and there are $\binom{n}{2}$ choices. For two blocks, the explicit formula with $m = 2$ gives $2{n \brace 2} = 2^n - 2$. A direct count gives the same: the block that contains $1$ is $\{1\}$ together with a subset of $\{2, \dots, n\}$ that is not the whole set, and there are $2^{n-1} - 1$ such subsets. The values for $k = 0$ are in the example after the definition. $\square$
+*Proof.* Each value is a direct count. The only partition into one block is $\{S\}$, and the only partition into $n$ blocks is the partition into single elements. A partition into $n - 1$ blocks has exactly one block with two elements and $n - 2$ blocks with one element, so it is fixed by the choice of the block of two elements, and there are $\binom{n}{2}$ choices. For two blocks, the explicit formula with $m = 2$ gives $2{n \brace 2} = 2^n - 2$. A direct count gives the same: the block that contains $1$ is $\{1\}$ together with a subset of $\{2, \dots, n\}$ that is not the whole set, and there are $2^{n-1} - 1$ such subsets. The values for $k = 0$ are in Example P2.8.3. $\square$
 
 ### Proof
 
@@ -77,7 +77,7 @@ Every proof above is a count. The recurrence follows the last element. The chang
 $$\sum_{0 \le x < N} x^3 = \frac{N^{\underline{4}}}{4} + N^{\underline{3}} + \frac{N^{\underline{2}}}{2}.$$
 For $N = 4$ the right side is $6 + 24 + 6 = 36 = 0 + 1 + 8 + 27$, as the direct sum requires.
 
-**Example P2.8.11.** The recurrence computes the table row by row, and one step of it is easy by hand. From the row $n = 4$, which is $0, 1, 7, 6, 1$, it gives ${5 \brace 3} = 3 \cdot 6 + 7 = 25$ and ${5 \brace 4} = 4 \cdot 1 + 6 = 10$.
+**Example P2.8.11.** The recurrence computes the table row by row. From the row $n = 4$, which is $0, 1, 7, 6, 1$, it gives ${5 \brace 3} = 3 \cdot 6 + 7 = 25$ and ${5 \brace 4} = 4 \cdot 1 + 6 = 10$.
 
 ### Exercises
 

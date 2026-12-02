@@ -17,17 +17,17 @@ Section 8.1 changed powers into falling powers. The reverse problem is to expand
 
 **Definition P2.8.12 (cycle).** Let $\pi$ be a permutation of a finite set $S$. The *cycle* of an element $a$ is the list $a, \pi(a), \pi(\pi(a)), \dots$, which returns to $a$ after a finite number of steps because $S$ is finite and $\pi$ is one to one. The cycles of $\pi$ split $S$ into disjoint sets. A cycle is written $(a\ \pi(a)\ \pi(\pi(a))\ \dots)$, and it can start at any of its elements. A cycle of one element is a *fixed point*.
 
-A small permutation shows the notation. The permutation of $\{1, \dots, 5\}$ with $\pi(1) = 3$, $\pi(2) = 1$, $\pi(3) = 2$, $\pi(4) = 5$ and $\pi(5) = 4$ has the cycles $(1\ 3\ 2)$ and $(4\ 5)$. The identity permutation of $\{1, \dots, n\}$ has $n$ cycles, all of them fixed points, and a permutation with one cycle moves every element.
+**Example P2.8.13.** A small permutation shows the notation. The permutation of $\{1, \dots, 5\}$ with $\pi(1) = 3$, $\pi(2) = 1$, $\pi(3) = 2$, $\pi(4) = 5$ and $\pi(5) = 4$ has the cycles $(1\ 3\ 2)$ and $(4\ 5)$. The identity permutation of $\{1, \dots, n\}$ has $n$ cycles, all of them fixed points, and a permutation with one cycle moves every element.
 
-Sorted by the number of cycles, the permutations of $\{1,2,3\}$ are as follows. A permutation of $\{1, 2, 3\}$ with one cycle is $(1\ 2\ 3)$ or $(1\ 3\ 2)$. The permutations with two cycles are $(1\ 2)(3)$, $(1\ 3)(2)$ and $(2\ 3)(1)$. The identity has three cycles. Together these are the $3! = 6$ permutations of the set.
+**Example P2.8.14.** Sorting the permutations of $\{1, 2, 3\}$ by their number of cycles prepares the definition that follows. A permutation of $\{1, 2, 3\}$ with one cycle is $(1\ 2\ 3)$ or $(1\ 3\ 2)$. The permutations with two cycles are $(1\ 2)(3)$, $(1\ 3)(2)$ and $(2\ 3)(1)$. The identity has three cycles. Together these are the $3! = 6$ permutations of the set.
 
 Counting permutations by cycles gives the numbers of the first kind.
 
 **Definition P2.8.15 (Stirling number of the first kind).** For integers $n \ge 0$ and $k$, the *Stirling number of the first kind* ${n \brack k}$ is the number of permutations of $\{1, \dots, n\}$ with exactly $k$ cycles. The empty permutation has no cycle, so ${0 \brack 0} = 1$, and ${n \brack k} = 0$ for $k > n$ and for $k < 0$, and also for $k = 0 < n$.
 
-The list for $\{1,2,3\}$ shows ${3 \brack 1} = 2$, ${3 \brack 2} = 3$ and ${3 \brack 3} = 1$. For $n = 4$ and $k = 2$ a permutation has either a cycle of three elements and a fixed point, with $4 \cdot 2 = 8$ choices, or two cycles of two elements, with $3$ choices. So ${4 \brack 2} = 11$.
+**Example P2.8.16.** The list of Example P2.8.14 shows ${3 \brack 1} = 2$, ${3 \brack 2} = 3$ and ${3 \brack 3} = 1$. For $n = 4$ and $k = 2$ a permutation has either a cycle of three elements and a fixed point, with $4 \cdot 2 = 8$ choices, or two cycles of two elements, with $3$ choices. So ${4 \brack 2} = 11$.
 
-The rows for $n\le6$ are
+**Example P2.8.17.** The rows for $n\le6$ are
 $$\begin{array}{c|ccccccc} n & k=0 & 1 & 2 & 3 & 4 & 5 & 6 \\ \hline 0 & 1 \\ 1 & 0 & 1 \\ 2 & 0 & 1 & 1 \\ 3 & 0 & 2 & 3 & 1 \\ 4 & 0 & 6 & 11 & 6 & 1 \\ 5 & 0 & 24 & 50 & 35 & 10 & 1 \\ 6 & 0 & 120 & 274 & 225 & 85 & 15 & 1 \end{array}$$
 Each row has the sum $n!$, since every permutation has some number of cycles.
 
@@ -36,7 +36,7 @@ $${n+1 \brack k} = n{n \brack k} + {n \brack k-1}.$$
 
 Lean: Mathlib `Nat.stirlingFirst_succ_succ`, and `TAOCP.stirling1_succ_succ` of TAOCP/Notation (tamnd/taocp-lean main), where `Nat.stirlingFirst` is defined by this recurrence (proved in Mathlib).
 
-*Proof.* The idea is again to follow the largest element, which is either a cycle by itself or sits after some other element in its cycle. Split the permutations $\pi$ of $\{1, \dots, n+1\}$ with $k$ cycles into two classes. In the first class $n + 1$ is a fixed point. Delete it; the result is a permutation of $\{1, \dots, n\}$ with $k - 1$ cycles, and each one arises once. So the first class has ${n \brack k-1}$ members. In the second class $\pi(i) = n + 1$ for some $i \le n$. Delete $n + 1$ from its cycle, that is, define $\sigma(i) = \pi(n+1)$ and $\sigma(j) = \pi(j)$ for the other $j \le n$. Then $\sigma$ is a permutation of $\{1, \dots, n\}$ with $k$ cycles. Conversely, from $\sigma$ and the choice of $i$ in $\{1, \dots, n\}$, put $n + 1$ in the cycle of $i$ right after $i$. So each $\sigma$ arises from exactly $n$ permutations $\pi$, and the second class has $n{n \brack k}$ members. The two classes give the recurrence. $\square$
+*Proof.* Follow the largest element again: it is either a cycle by itself or it sits right after some other element of its cycle. Split the permutations $\pi$ of $\{1, \dots, n+1\}$ with $k$ cycles into two classes. In the first class $n + 1$ is a fixed point. Delete it; the result is a permutation of $\{1, \dots, n\}$ with $k - 1$ cycles, and each one arises once. So the first class has ${n \brack k-1}$ members. In the second class $\pi(i) = n + 1$ for some $i \le n$. Delete $n + 1$ from its cycle, that is, define $\sigma(i) = \pi(n+1)$ and $\sigma(j) = \pi(j)$ for the other $j \le n$. Then $\sigma$ is a permutation of $\{1, \dots, n\}$ with $k$ cycles. Conversely, from $\sigma$ and the choice of $i$ in $\{1, \dots, n\}$, put $n + 1$ in the cycle of $i$ right after $i$. So each $\sigma$ arises from exactly $n$ permutations $\pi$, and the second class has $n{n \brack k}$ members. The two classes give the recurrence. $\square$
 
 The same recurrence, read as a statement about the coefficients of a product, expands the rising power.
 
@@ -65,7 +65,7 @@ The harmonic numbers also give the mean number of cycles.
 
 Lean: not in Mathlib.
 
-*Proof.* The idea is to differentiate $x^{\overline{n}}$ at $x=1$, where $p'(1)$ is the sum that is wanted. Let $p(x) = x^{\overline{n}} = \sum_k {n \brack k}x^k$. Then $p'(1) = \sum_k k{n \brack k}$. On the other hand $p(x) = \prod_{j=0}^{n-1}(x + j)$, and the product rule gives $p'(x) = p(x)\sum_{j=0}^{n-1}\frac{1}{x+j}$ for $x > 0$. At $x = 1$ this is $n!\,(1 + \frac12 + \cdots + \frac1n) = n!\,H_n$. $\square$
+*Proof.* The sum is a derivative at $x = 1$, and the product form of $x^{\overline{n}}$ makes that derivative easy to compute. Let $p(x) = x^{\overline{n}} = \sum_k {n \brack k}x^k$. Then $p'(1) = \sum_k k{n \brack k}$. On the other hand $p(x) = \prod_{j=0}^{n-1}(x + j)$, and the product rule gives $p'(x) = p(x)\sum_{j=0}^{n-1}\frac{1}{x+j}$ for $x > 0$. At $x = 1$ this is $n!\,(1 + \frac12 + \cdots + \frac1n) = n!\,H_n$. $\square$
 
 ### Proof
 
@@ -93,7 +93,7 @@ The recurrence follows the largest element, as in Section 8.1, but now the eleme
 
 ### Lean
 
-Mathlib defines the unsigned numbers of the first kind by the recurrence, and the book's numbers are unsigned too, so no sign adjustment is needed. The count of permutations by cycles, the expansion of the rising power and the formula with harmonic numbers are not yet stated formally. Stating ${n+1 \brack 2} = n!\,H_n$ uses the harmonic number of Mathlib, which agrees with the first-order harmonic number of the notation file, and Exercise 6 needs the second-order sum. Mathlib has both the rising and the falling power as polynomials.
+Mathlib defines the unsigned numbers of the first kind by the recurrence, the same numbers as here. It proves the recurrence and the simple values, but not the count of permutations by cycles, the expansion of the rising power or the formula ${n+1 \brack 2} = n!\,H_n$, so in Lean these numbers are not tied to cycles. The missing statements need no new definitions, since Mathlib has the harmonic numbers and the rising and falling powers as polynomials.
 
 ### Notes and history
 
