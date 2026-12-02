@@ -13,9 +13,11 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
+Induction climbs from the bottom: it starts at the least case and works upward. Well ordering looks from the other side. If a statement fails somewhere, then there is a first place where it fails, and a first failure is a very strong thing to know, because everything below it is fine. To use this idea one must be sure that "the first" exists, and that is what the principle below guarantees for the natural numbers.
+
 **Definition P1.5.12 (least element).** Let $S$ be a set of integers. An element $m \in S$ is a *least element* of $S$ if $m \le s$ for every $s \in S$. A least element is unique: if $m$ and $m'$ are both least, then $m \le m'$ and $m' \le m$, so $m = m'$.
 
-For example, the set $\{9, 4, 7\}$ has the least element $4$, and the set of the primes greater than $20$ has the least element $23$, since $21$ and $22$ are not prime. The set $\{-1, -2, -3, \dots\}$ of the negative integers has no least element, since $-k - 1 < -k$. The set $\{1/n : n \ge 1\}$ has no least element either, since $1/(n + 1) < 1/n$, although it has the lower bound $0$.
+The set $\{9, 4, 7\}$ has the least element $4$, and the set of the primes greater than $20$ has the least element $23$, since $21$ and $22$ are not prime. Some sets have none: the set $\{-1, -2, -3, \dots\}$ of the negative integers, since $-k - 1 < -k$, and the set $\{1/n : n \ge 1\}$, since $1/(n + 1) < 1/n$, although it has the lower bound $0$.
 
 **Axiom or theorem (the well-ordering principle).** Every nonempty set of natural numbers has a least element.
 
@@ -43,13 +45,15 @@ The number $q$ is the *quotient* and $r$ is the *remainder*. For $a = -17$ and $
 
 ### Proof
 
-The division theorem is the first use of well ordering that makes a number. The set $S$ of the proof is the set of all values $a - qb$ that are not negative. The remainder is its least element. The same plan serves in many proofs: *define the set of numbers that have a property, show that it is not empty, take the least element, and show that a smaller one exists if the least element lacks a second property*.
+The set $S$ in the proof of the division theorem is the set of all values $a - qb$ that are not negative, and the remainder is its least element. The same plan serves in many proofs: *define the set of numbers that have a property, show that it is not empty, take the least element, and show that a smaller one exists if the least element lacks a second property*.
+
+The next theorem uses the plan on a loop: why does it stop?
 
 **Theorem P1.5.17 (Euclid's algorithm ends).** Let $m$ and $n$ be natural numbers with $n > 0$. Consider the repeated step: let $r$ be the remainder of $m$ divided by $n$; if $r = 0$ stop; otherwise replace $(m, n)$ by $(n, r)$. The steps cannot go on forever.
 
-*Proof.* Suppose they go on forever, with the values $n = n_0 > n_1 > n_2 > \cdots$ of the second number before each step. Each $n_{i+1}$ is a remainder of a division by $n_i$, so $0 < n_{i+1} < n_i$ (it is not $0$, since the algorithm did not stop). The set $\{n_0, n_1, \dots\}$ of natural numbers is nonempty, so it has a least element $n_t$. But $n_{t+1} < n_t$ is in the set, a contradiction. $\square$
+*Proof.* The idea is to look at the sequence of second numbers, which decreases, and to apply well ordering to its set of values. Suppose the steps go on forever, with the values $n = n_0 > n_1 > n_2 > \cdots$ of the second number before each step. Each $n_{i+1}$ is a remainder of a division by $n_i$, so $0 < n_{i+1} < n_i$ (it is not $0$, since the algorithm did not stop). The set $\{n_0, n_1, \dots\}$ of natural numbers is nonempty, so it has a least element $n_t$. But $n_{t+1} < n_t$ is in the set, a contradiction. $\square$
 
-The proof gives also a bound: the number of steps is at most $n$, since each step lowers the second number by at least $1$ and it stays positive. The bound is poor, and Section 3 gives a good one.
+The proof also gives a bound: the number of steps is at most $n$, since each step lowers the second number by at least $1$ and it stays positive. The bound is poor, and Section 3 gives a good one.
 
 ### Examples
 
@@ -60,6 +64,8 @@ The proof gives also a bound: the number of steps is at most $n$, since each ste
 **Example P1.5.20 (the number of digits).** For each integer $n \ge 1$ the set of $m$ with $10^m > n$ is nonempty, so it has a least element $d$, and $10^{d-1} \le n < 10^d$. This $d$ is the number of digits of $n$ in base $10$. For $n = 2023$ it is $4$, and for $n = 10^6$ it is $7$.
 
 ### Exercises
+
+Exercises 1 and 2 test the definitions, 3, 6, 7 and 10 use the least counterexample, 4, 5 and 8 fill in parts of the theorems, and 9 asks for a faster bound on Euclid's algorithm than the one in the text.
 
 1. [10] Find a nonempty set of integers with no least element, and a nonempty set of rational numbers with no least element, and a set of positive rationals bounded below with no least element.
 2. [12] Find the quotient and remainder of the division of $a$ by $b$ for $(a, b) = (100, 7)$, $(-100, 7)$, $(0, 5)$ and $(3, 5)$.
@@ -74,7 +80,7 @@ The proof gives also a bound: the number of steps is at most $n$, since each ste
 
 ### Lean
 
-`Nat.find` gives the least element of a set given by a decidable property with a proof of nonemptiness: `Nat.find h` with `h : ∃ n, P n`, `Nat.find_spec h : P (Nat.find h)` and `Nat.find_min h : m < Nat.find h → ¬ P m`. This is the method of the least counterexample as a program. The division theorem is in the core as `Int.mul_ediv_add_emod`, and the statements `Nat.mod_lt` and `Nat.div_add_mod` do the same for the natural numbers.
+Given a decidable property and a proof that some number has it, Lean returns the least such number, together with the two facts on which every least-counterexample proof rests: it has the property, and no smaller number does. The division theorem is in the core library.
 
 ### Notes and history
 

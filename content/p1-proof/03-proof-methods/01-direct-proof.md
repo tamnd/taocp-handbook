@@ -13,17 +13,17 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-A direct proof starts from the assumptions and reaches the claim by steps. This section gives the form of a direct proof for each shape of a statement, and applies the forms to the first facts about integers.
+The simplest proof starts from what is given and walks, one justified step at a time, to what is wanted. A student who cannot write its first line is usually stuck on the form of the statement, not on its mathematics, and the form alone says what the first line must be.
 
-The proofs in this chapter use the integers $\mathbb{Z}$ with addition, subtraction and multiplication. The facts that the sum, the difference and the product of integers are integers, and the usual laws of the arithmetic, are taken as known.
+The integers $\mathbb{Z}$ serve as the ground. That the sum, difference and product of integers are integers, and the usual laws of arithmetic, are taken as known. Everything else, starting with parity and divisibility, has to be defined.
 
 **Definition P1.3.1 (even, odd, divides).** An integer $n$ is *even* if $n = 2k$ for some integer $k$, and *odd* if $n = 2k + 1$ for some integer $k$. An integer $a$ *divides* an integer $b$, written $a \mid b$, if $b = ak$ for some integer $k$. Then $b$ is a *multiple* of $a$.
 
 Lean: `Even n` is `∃ r, n = r + r`, `Odd n` is `∃ m, n = 2 * m + 1`, and `a ∣ b` is `∃ c, b = a * c` (Mathlib).
 
-**Example P1.3.2.** The integer $18 = 2 \cdot 9$ is even, and $-7 = 2 \cdot (-4) + 1$ is odd. Also $0 = 2 \cdot 0$ is even. The number $4 \mid 28$ since $28 = 4 \cdot 7$, and $5 \nmid 28$.
+**Example P1.3.2.** The integer $18 = 2 \cdot 9$ is even, and $-7 = 2 \cdot (-4) + 1$ is odd, so negative numbers fit the definition. Also $0 = 2 \cdot 0$ is even. The number $4 \mid 28$ since $28 = 4 \cdot 7$, and $5 \nmid 28$.
 
-**Example P1.3.3.** Every integer divides $0$, since $0 = a \cdot 0$. The integer $0$ divides only $0$, since $0 \cdot k = 0$. So the sentence "$a \mid b$" has a meaning for $a = 0$, and "$b / a$" does not.
+**Example P1.3.3.** Every integer divides $0$, since $0 = a \cdot 0$. The integer $0$ divides only $0$, since $0 \cdot k = 0$. This is why the sentence "$a \mid b$" keeps its meaning for $a = 0$, while "$b / a$" does not.
 
 **The forms of a direct proof.** The shape of the statement decides the first line of the proof.
 
@@ -39,9 +39,9 @@ Lean: `Even n` is `∃ r, n = r + r`, `Odd n` is `∃ m, n = 2 * m + 1`, and `a 
 
 Lean: the forms are the tactics `intro` (forms 1 and 3), `use` or `exact ⟨a, h⟩` (form 2), `constructor` (forms 4 and 5), `left` and `right` (form 6), `obtain ⟨a, h⟩ := h` (form 8) and `rcases h with h | h` (form 9).
 
-**Example P1.3.4.** Claim: for all integers $n$, if $n$ is even then $n^2$ is even. Following the forms: let $n$ be an arbitrary integer (form 1). Suppose $n$ is even (form 3). By the definition, $n = 2k$ for an integer $k$ (form 8). Then $n^2 = 4k^2 = 2(2k^2)$, and $2k^2$ is an integer, so $n^2$ is even.
+**Example P1.3.4.** Claim: for all integers $n$, if $n$ is even then $n^2$ is even. The proof reads off the forms. Let $n$ be an arbitrary integer (form 1). Suppose $n$ is even (form 3). By the definition, $n = 2k$ for an integer $k$ (form 8). Then $n^2 = 4k^2 = 2(2k^2)$, and $2k^2$ is an integer, so $n^2$ is even.
 
-**Example P1.3.5.** Claim: there is an integer $n$ with $n > 1$ and $n^2 = n + 6$. Form 2 asks for an element. Try $n = 3$: $3^2 = 9$ and $3 + 6 = 9$. So $n = 3$ works. For the other solution of the equation, $n = -2$, the condition $n > 1$ fails.
+**Example P1.3.5.** Claim: there is an integer $n$ with $n > 1$ and $n^2 = n + 6$. Form 2 asks for an element, so the work is to find one. Try $n = 3$: $3^2 = 9$ and $3 + 6 = 9$. So $n = 3$ works. The other solution of the equation, $n = -2$, fails the condition $n > 1$, so the condition matters.
 
 **Theorem P1.3.6 (parity).** For integers $a$ and $b$:
 
@@ -51,11 +51,11 @@ Lean: the forms are the tactics `intro` (forms 1 and 3), `use` or `exact ⟨a, h
 
 Lean: `Even.add`, `Even.mul_right`, `Odd.add_odd` and `Odd.mul` (Mathlib).
 
-*Proof.* Let $a = 2s$ or $2s + 1$ and $b = 2t$ or $2t + 1$, as the case needs. Rule 1: $a + b = 2(s + t)$ and $ab = 2(2st)$. Rule 2: let $a = 2s$ and $b = 2t + 1$. Then $a + b = 2(s + t) + 1$ and $ab = 2(2st + s)$. Rule 3: let $a = 2s + 1$ and $b = 2t + 1$. Then $a + b = 2(s + t + 1)$ and $ab = 4st + 2s + 2t + 1 = 2(2st + s + t) + 1$. In each case the number in brackets is an integer. $\square$
+*Proof.* Write each number in the form that its parity gives and compute; in every case the result is visibly $2m$ or $2m + 1$ with $m$ an integer. Let $a = 2s$ or $2s + 1$ and $b = 2t$ or $2t + 1$, as the case needs. For rule 1, $a + b = 2(s + t)$ and $ab = 2(2st)$. For rule 2, let $a = 2s$ and $b = 2t + 1$; then $a + b = 2(s + t) + 1$ and $ab = 2(2st + s)$. For rule 3, let $a = 2s + 1$ and $b = 2t + 1$; then $a + b = 2(s + t + 1)$ and $ab = 4st + 2s + 2t + 1 = 2(2st + s + t) + 1$. In each case the number in brackets is an integer. $\square$
 
-**Example P1.3.7.** For $a = 14$ and $b = 9$ rule 2 gives $a + b = 23 = 2 \cdot 11 + 1$ and $ab = 126 = 2 \cdot 63$. For $a = 7$ and $b = 5$ rule 3 gives $a + b = 12$ and $ab = 35 = 2 \cdot 17 + 1$.
+**Example P1.3.7.** Two instances show the rules at work. For $a = 14$ and $b = 9$ rule 2 gives $a + b = 23 = 2 \cdot 11 + 1$ and $ab = 126 = 2 \cdot 63$. For $a = 7$ and $b = 5$ rule 3 gives $a + b = 12$ and $ab = 35 = 2 \cdot 17 + 1$, so two odd numbers add to an even number but multiply to an odd one.
 
-**Example P1.3.8.** The theorem proves that the sum of two numbers has the same parity as the difference, since $a - b = a + (-b)$ and $-b$ has the same parity as $b$. Also $a + b$ is odd if and only if exactly one of $a$ and $b$ is odd. This is the exclusive or of Chapter 1.
+**Example P1.3.8.** The theorem has two quick consequences. The sum of two integers has the same parity as their difference, since $a - b = a + (-b)$ and $-b$ has the same parity as $b$. And $a + b$ is odd if and only if exactly one of $a$ and $b$ is odd, which is the exclusive or of Chapter 1.
 
 **Theorem P1.3.9 (properties of division).** For integers $a$, $b$, $c$:
 
@@ -65,11 +65,11 @@ Lean: `Even.add`, `Even.mul_right`, `Odd.add_odd` and `Odd.mul` (Mathlib).
 
 Lean: `dvd_trans` (rule 1), `dvd_add` and `Dvd.dvd.mul_right` (rule 2) (Mathlib), and `Int.le_of_dvd` and `Nat.le_of_dvd` for rule 3 in the case $b > 0$ (Lean core).
 
-*Proof.* Rule 1: let $b = ak$ and $c = b\ell$. Then $c = a(k\ell)$. Rule 2: let $b = ak$ and $c = a\ell$. Then $bx + cy = a(kx + \ell y)$. Rule 3: let $b = ak$. As $b \ne 0$, $k \ne 0$, so $|k| \ge 1$ and $|b| = |a||k| \ge |a|$. $\square$
+*Proof.* Unfold $\mid$ into an equation and collect the factor $a$. For rule 1, let $b = ak$ and $c = b\ell$; then $c = a(k\ell)$. For rule 2, let $b = ak$ and $c = a\ell$; then $bx + cy = a(kx + \ell y)$. For rule 3, let $b = ak$. Because $b \ne 0$, also $k \ne 0$, so $|k| \ge 1$ and $|b| = |a||k| \ge |a|$. $\square$
 
 **Example P1.3.10.** Since $6 \mid 12$ and $12 \mid 60$, rule 1 gives $6 \mid 60$. Since $7 \mid 21$ and $7 \mid 56$, rule 2 gives $7 \mid 3 \cdot 21 - 2 \cdot 56 = 63 - 112 = -49$, and indeed $-49 = 7 \cdot (-7)$.
 
-**Example P1.3.11.** Rule 2 is the basis of Euclid's algorithm. If $d$ divides $m$ and $n$ and $m = qn + r$, then $d \mid m - qn = r$. So the divisors of $m$ and $n$ divide $r$ too. Chapter 5 completes the argument.
+**Example P1.3.11.** Rule 2 is the basis of Euclid's algorithm. If $d$ divides $m$ and $n$ and $m = qn + r$, then $d \mid m - qn = r$. So every common divisor of $m$ and $n$ divides $r$ too. Chapter 5 completes the argument.
 
 **Proof by cases.** To prove $R$ from $P \vee Q$ a proof treats the case $P$ and the case $Q$ apart. The cases must cover all possibilities. They need not be disjoint.
 
@@ -77,27 +77,29 @@ Lean: `dvd_trans` (rule 1), `dvd_add` and `Dvd.dvd.mul_right` (rule 2) (Mathlib)
 
 Lean: `abs_add_le` (Mathlib).
 
-*Proof.* Recall that $|t| = t$ for $t \ge 0$ and $|t| = -t$ for $t < 0$, and that $-|t| \le t \le |t|$ for all $t$. Add the two inequalities for $x$ and for $y$: $-(|x| + |y|) \le x + y \le |x| + |y|$. For $x + y \ge 0$ the value $|x + y|$ is $x + y$, and the right inequality is the claim. For $x + y < 0$ the value is $-(x + y)$, and the left inequality gives $-(x + y) \le |x| + |y|$. $\square$
+*Proof.* The idea is to bound $x + y$ from both sides at once, and then to let the two cases of the absolute value pick the side that is needed. Recall that $|t| = t$ for $t \ge 0$ and $|t| = -t$ for $t < 0$, and that $-|t| \le t \le |t|$ for all $t$. Add the two inequalities for $x$ and for $y$: $-(|x| + |y|) \le x + y \le |x| + |y|$. For $x + y \ge 0$ the value $|x + y|$ is $x + y$, and the right inequality is the claim. For $x + y < 0$ the value is $-(x + y)$, and the left inequality gives $-(x + y) \le |x| + |y|$. $\square$
 
-**Example P1.3.13.** For $x = 3$ and $y = -5$: $|x + y| = 2 \le 8 = |x| + |y|$. For $x = 4$ and $y = 9$ the two sides are equal, $13$.
+**Example P1.3.13.** For $x = 3$ and $y = -5$ the inequality is strict: $|x + y| = 2 \le 8 = |x| + |y|$, because the two numbers pull in opposite directions. For $x = 4$ and $y = 9$ the two sides are equal, $13$, because the signs agree.
 
-**Example P1.3.14.** The proof by cases can also settle a statement about an integer. For all $n$, $n^2 + n$ is even: if $n$ is even, then $n^2$ and $n$ are even and the sum is even by rule 1. If $n$ is odd, then $n^2$ is odd by rule 3 of the parity theorem, so $n^2 + n$ is the sum of two odd numbers and is even. For $n = 0, \dots, 7$ the values of $n^2 + n$ are $0, 2, 6, 12, 20, 30, 42, 56$.
+**Example P1.3.14.** Cases also settle statements about integers. For all $n$, $n^2 + n$ is even. If $n$ is even, then $n^2$ and $n$ are even and the sum is even by rule 1. If $n$ is odd, then $n^2$ is odd by rule 3 of the parity theorem, so $n^2 + n$ is a sum of two odd numbers and is even. For $n = 0, \dots, 7$ the values of $n^2 + n$ are $0, 2, 6, 12, 20, 30, 42, 56$, all even, as the proof says they must be.
 
 ### Proof
 
-The forms of a direct proof come from the meaning of the quantifiers and the connectives of Chapter 1. They are not tricks, and a proof that uses them does not need a clever idea at its first step. A reader who does not know how to start should write the statement in logical form, as in Chapter 1, and then write the first line that the form asks for.
+The forms of a direct proof are not tricks. They come from the meaning of the quantifiers and connectives of Chapter 1, and a proof that follows them needs no clever idea at its first step. A reader who does not know how to start should write the statement in logical form, as in Chapter 1, and then write the first line that the form asks for.
 
-Notice what the proof of "$n$ even implies $n^2$ even" does not do. It does not choose a value for $n$. If a proof of a universal statement says "take $n = 4$" and checks the claim for $4$, it has proved a case, not the statement. Section 3 returns to this error.
+The proof of "$n$ even implies $n^2$ even" shows what a universal proof must not do: it never chooses a value for $n$. If a proof of a universal statement says "take $n = 4$" and checks the claim for $4$, it has proved a case, not the statement. Section 3 returns to this error.
 
 ### Examples
 
 **Example P1.3.15 (a chain of divisors).** Prove that if $a \mid b$ and $a \mid (b + 1)$, then $a = \pm 1$. By rule 2 of the division theorem, $a \mid (b + 1) - b = 1$. By rule 3, $|a| \le 1$, and $a \ne 0$ since $0 \nmid 1$. So $a = 1$ or $a = -1$.
 
-**Example P1.3.16 (the square mod 4).** For every integer $n$, $n^2 = 4q$ or $n^2 = 4q + 1$ for some $q$. If $n = 2k$, then $n^2 = 4k^2$. If $n = 2k + 1$, then $n^2 = 4k^2 + 4k + 1 = 4(k^2 + k) + 1$. A computer check of $n = 0, \dots, 99$ shows only the remainders $0$ and $1$ of $n^2$ modulo $4$, and the proof says that no other remainder can occur.
+**Example P1.3.16 (the square mod 4).** For every integer $n$, $n^2 = 4q$ or $n^2 = 4q + 1$ for some $q$. If $n = 2k$, then $n^2 = 4k^2$. If $n = 2k + 1$, then $n^2 = 4k^2 + 4k + 1 = 4(k^2 + k) + 1$. For $n = 0, \dots, 99$ the remainder of $n^2$ modulo $4$ is always $0$ or $1$, but a hundred cases are only evidence; the proof says that no other remainder can occur for any integer.
 
 **Example P1.3.17 (an inequality).** For real $x$ and $y$, $xy \le (x^2 + y^2) / 2$. The difference of the two sides is $(x^2 + y^2) / 2 - xy = (x - y)^2 / 2$, which is not negative, since a square of a real number is not negative. For $x = 3$ and $y = 5$ the two sides are $15$ and $17$. The same step, with $\sqrt{x}$ and $\sqrt{y}$ for $x, y \ge 0$, gives $\sqrt{xy} \le (x + y) / 2$.
 
 ### Exercises
+
+Start with Exercises 1, 2 and 8, which need only the first forms and the definitions of parity and divisibility; Exercises 3 and 4 practise proof by cases. Exercises 5, 6 and 10 combine cases with the remainders of squares and cubes, Exercise 7 writes out the two inequalities of Example P1.3.17 in full, and Exercise 9 shows what a finite check cannot prove.
 
 1. [10] Prove that the sum of an odd integer and an even integer is odd.
 2. [12] Prove that if $a \mid b$ and $a \mid c$, then $a \mid (b + c)$ and $a \mid bc$.
@@ -112,7 +114,7 @@ Notice what the proof of "$n$ even implies $n^2$ even" does not do. It does not 
 
 ### Lean
 
-A proof of a universal implication is a function: `theorem even_sq (n : ℤ) (h : Even n) : Even (n ^ 2)` is proved by `obtain ⟨k, hk⟩ := h` and `exact ⟨2 * k ^ 2, by subst hk; ring⟩`, which has the lines of the first example of this section. Mathlib has `Int.even_or_odd` for the case split on the parity, and `Int.emod_emod_of_dvd` for remainders. A claim about a bounded range, such as the table of $n^2 + n$ for $n = 0, \dots, 7$, is checked by `decide` on `Fin 8` or on `Finset.range 8`. The tactic `omega` proves linear claims about integers, such as $2023 \bmod 4 = 3$.
+A proof of a universal implication is a function from an arbitrary $n$ and a proof of the hypothesis to a proof of the conclusion. Written that way, the statement that an even integer has an even square is proved in two lines, one to unpack the witness $k$ and one to supply $2k^2$, which are the lines of Example P1.3.4. Mathlib supplies the case split on parity and the lemmas about remainders. A claim about a bounded range, such as the table of $n^2 + n$ for $n = 0, \dots, 7$, is checked by evaluation, and the tactic `omega` settles linear claims about integers, such as $2023 \bmod 4 = 3$.
 
 ### Notes and history
 

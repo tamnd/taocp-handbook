@@ -13,19 +13,23 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-The *natural numbers* are $0, 1, 2, \dots$, and every natural number is reached from $0$ by adding $1$ some number of times. Induction uses this fact. A property that holds for $0$ and passes from each number to the next holds for all of them.
+The *natural numbers* are $0, 1, 2, \dots$, and every natural number is reached from $0$ by adding $1$ some number of times. Induction turns that fact into a method of proof: a property that holds for $0$ and passes from each number to the next holds for all of them.
 
 **Theorem P1.4.1 (the principle of induction).** Let $P(n)$ be a statement about the natural number $n$. If $P(0)$ is true, and for every natural number $k$ the statement $P(k) \to P(k + 1)$ is true, then $P(n)$ is true for every natural number $n$.
 
 Lean: `Nat.rec` is the principle, the tactic `induction n with | zero => ... | succ k ih => ...` is the way to use it, and `Nat.le_induction` is the form with a base $a$ (Lean core and Mathlib).
 
-The principle is an axiom of the natural numbers in most treatments (the axiom of Peano), and Chapter 5 shows that it is equivalent to the well-ordering principle. A proof by induction has three parts.
+In most treatments the principle is an axiom of the natural numbers (the axiom of Peano), and Chapter 5 shows that it is equivalent to the well-ordering principle. In practice it fixes the shape of every proof that uses it, which has three parts.
 
 1. The *statement*: say what $P(n)$ is, in a sentence that does not use the proof.
 2. The *base case*: prove $P(0)$, or $P(a)$ for the first number $a$ of the claim.
 3. The *step*: let $k$ be a natural number (with $k \ge a$) and assume $P(k)$, the *induction hypothesis*. Prove $P(k + 1)$.
 
+Many claims begin at $1$ or at $4$, so the principle needs a form with a free starting point.
+
 **Definition P1.4.2 (the form with a base $a$).** If $P(a)$ is true, and $P(k) \to P(k + 1)$ for every $k \ge a$, then $P(n)$ is true for every $n \ge a$. The form with base $a$ follows from the form with base $0$ applied to the statement $Q(m) = P(a + m)$.
+
+In the first examples the step splits off the last term and applies the hypothesis to the rest.
 
 **Example P1.4.3 (the odd numbers).** Claim: for $n \ge 1$, $1 + 3 + 5 + \cdots + (2n - 1) = n^2$. Base: for $n = 1$ both sides equal $1$. Step: assume $1 + 3 + \cdots + (2k - 1) = k^2$. Then $1 + 3 + \cdots + (2k - 1) + (2k + 1) = k^2 + 2k + 1 = (k + 1)^2$. This is the claim for $k + 1$. For $n = 10$ the sum is $100$.
 
@@ -43,11 +47,13 @@ Lean: `Finset.sum_range_succ` is the lemma that peels the last term of a sum ove
 
 ### Proof
 
+The idea is to suppose that the property fails somewhere, look at the first failure, and see that the step contradicts it.
+
 *Proof of the principle from the definition of $\mathbb N$.* Suppose $P(0)$ and all $P(k) \to P(k + 1)$ hold, and suppose $P(n)$ fails for some $n$. The proof is by the well-ordering principle of Chapter 5: let $m$ be the least $n$ with $P(n)$ false. Then $m \ne 0$, so $m = k + 1$ for a natural number $k$, and $P(k)$ is true since $k < m$. The step gives $P(k + 1) = P(m)$, a contradiction. $\square$
 
-This proof uses the well-ordering principle, so it is not a proof from nothing. In a development from the axioms, one of the two is an axiom. Both are true, and each follows from the other (Chapter 5, Section 2).
+This is not a proof from nothing, because it uses the well-ordering principle. In a development from the axioms, one of the two is an axiom. Both are true, and each follows from the other (Chapter 5, Section 2).
 
-The step of an induction is an implication, and the proof of an implication assumes the hypothesis. The induction hypothesis $P(k)$ is *assumed*, not proved, in the step. This is not a circle: the proof of the step is valid for the general $k$, and the base case makes it a chain, as a row of dominoes falls when the first one is pushed and each one pushes the next.
+A common worry is that the step assumes what it is to prove. The step of an induction is an implication, and the proof of an implication assumes the hypothesis, so the induction hypothesis $P(k)$ is *assumed*, not proved, in the step. This is not a circle: the proof of the step is valid for the general $k$, and the base case makes it a chain, as a row of dominoes falls when the first one is pushed and each one pushes the next.
 
 ### Examples
 
@@ -59,17 +65,19 @@ The step of an induction is an implication, and the proof of an implication assu
 
 ### Pitfalls
 
-An induction proof can fail in four places, and each gives a false proof of a false claim or an incomplete proof of a true one.
+An induction proof can fail in four places. Each gives a false proof of a false claim or an incomplete proof of a true one.
 
-*A missing base case.* Let $P(n)$ be "$n^2 + n + 1$ is even". The step is true: $(k + 1)^2 + (k + 1) + 1 = (k^2 + k + 1) + 2(k + 1)$ is even if $k^2 + k + 1$ is. But $P(0)$ is false, since $1$ is odd, and the claim is false for every $n$, since $n^2 + n$ is even and $n^2 + n + 1$ is odd. The step alone proves nothing.
+The first is a missing base case. Let $P(n)$ be "$n^2 + n + 1$ is even". The step is true: $(k + 1)^2 + (k + 1) + 1 = (k^2 + k + 1) + 2(k + 1)$ is even if $k^2 + k + 1$ is. But $P(0)$ is false, since $1$ is odd, and the claim is false for every $n$, since $n^2 + n$ is even and $n^2 + n + 1$ is odd. The step alone proves nothing.
 
-*A step that fails at the first value.* The claim "all horses have the same color" of Chapter 3 has a step that fails from $n = 1$ to $n = 2$. The step must hold for every $k \ge a$, including the smallest.
+The second is a step that fails at the first value. The claim "all horses have the same color" of Chapter 3 has a step that fails from $n = 1$ to $n = 2$. The step must hold for every $k \ge a$, including the smallest.
 
-*A hypothesis that is used for the wrong $k$.* The step may use $P(k)$, but it may not use $P(k + 1)$. A proof of $P(k + 1)$ that uses $P(k + 1)$ is a circle.
+The third is a hypothesis used for the wrong $k$. The step may use $P(k)$, but it may not use $P(k + 1)$, and a proof of $P(k + 1)$ that uses $P(k + 1)$ is a circle.
 
-*A claim with an unbound variable.* In "$n^2 + n$ is even for $n \ge 0$", the statement $P(n)$ is about one $n$. A claim with two variables, such as "$m + n = n + m$ for all $m$ and $n$", needs a decision: the induction runs over one of them, and the other is held fixed.
+The fourth is a claim in more than one variable, with no choice of the variable of the induction. In "$n^2 + n$ is even for $n \ge 0$", the statement $P(n)$ is about one $n$. A claim with two variables, such as "$m + n = n + m$ for all $m$ and $n$", needs a decision: the induction runs over one of them, and the other is held fixed.
 
 ### Exercises
+
+Exercises 1 to 8 are standard sums, divisibilities and inequalities in rising order of difficulty. Exercise 9 asks for the necessity of a hypothesis, and Exercise 10 for the broken step in an induction that looks complete.
 
 1. [10] Prove by induction that $1 + 2 + \cdots + n = n(n + 1)/2$ for $n \ge 1$, and use it to find $1 + 2 + \cdots + 100$.
 2. [10] Prove that $2 + 4 + \cdots + 2n = n(n + 1)$ for $n \ge 1$.
@@ -84,7 +92,7 @@ An induction proof can fail in four places, and each gives a false proof of a fa
 
 ### Lean
 
-The tactic `induction n with | zero => _ | succ k ih => _` gives the base goal and the step goal with the hypothesis `ih`. For a base other than $0$, `Nat.le_induction` gives goals for `n = a` and for `n + 1` with `a ≤ n`. A sum over `Finset.range n` obeys `Finset.sum_range_succ`, which splits off the last term, and `simp [Finset.sum_range_succ]` followed by `ring` closes many formulas of this section.
+The induction tactic produces two goals, the base case and the step with the hypothesis in the context. For a base other than $0$, the form with a base $a$ gives the goal at $a$ and the step for $n \ge a$. A sum over a range of naturals splits off its last term by one rewriting lemma, and applying it with the simplifier followed by ring normalization closes many formulas of this section.
 
 ### Notes and history
 

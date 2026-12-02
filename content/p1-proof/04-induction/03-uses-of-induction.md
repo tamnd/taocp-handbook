@@ -13,11 +13,13 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-The index of the principle is a natural number, but the natural number need not be an index in the statement. A claim about finite sets can be proved by induction on the number of elements, a claim about boards by induction on the side, and a claim about a loop by induction on the number of passes. The method is the same: choose a *size* $n$ that is a natural number, prove the claim for the smallest size, and prove it for size $k + 1$ from size $k$.
+Many claims that a programmer needs to prove by induction have no index $n$ in them. They are about finite sets, about boards, about lines in the plane, or about what a loop has done. The principle still applies, because each of these has a natural number attached to it: the number of elements, the side of the board, the number of lines, the number of passes. The method is the same: choose a *size* $n$ that is a natural number, prove the claim for the smallest size, and prove it for size $k + 1$ from size $k$.
 
 **Definition P1.4.24 (induction on a size).** Let $\mathcal C$ be a class of objects, each with a size $|X| \in \mathbb N$. To prove that every object of $\mathcal C$ has a property, prove for each $n$ the statement $P(n)$: *every object of size $n$ has the property*. The proof by induction on $n$ has a base case, usually $n = 0$ or $n = 1$, and a step that builds an object of size $k + 1$ from one of size $k$, or *takes one apart*.
 
-A step that takes an object of size $k + 1$ apart and applies the hypothesis to a smaller piece is correct only if every object of size $k + 1$ has such a piece. The proof must say why.
+The step that takes an object apart has a hidden requirement: every object of size $k + 1$ must have a smaller piece to which the hypothesis applies. The proof must say why.
+
+The first example counts subsets. Singling out one element splits the subsets into two equal families, and that is the whole step.
 
 **Example P1.4.25 (the number of subsets).** Claim: a set with $n$ elements has $2^n$ subsets. Base: the empty set has one subset, itself, and $2^0 = 1$. Step: let $A$ have $k + 1$ elements and choose $a \in A$. The subsets of $A$ are of two kinds, those that do not contain $a$ and those that do. The first kind are the subsets of $A \setminus \{a\}$, which has $k$ elements, so there are $2^k$ of them. The second kind correspond one-to-one with the first kind: a subset $S$ that contains $a$ goes to $S \setminus \{a\}$. So there are $2^k$ of them too, and $2^k + 2^k = 2^{k+1}$ in all. For $n = 5$ the count is $2^5 = 32$.
 
@@ -27,23 +29,27 @@ Lean: `Finset.card_powerset : (Finset.powerset s).card = 2 ^ s.card` (Mathlib).
 
 **Example P1.4.27 (the regions of the plane).** Claim: $n$ lines in the plane, no two parallel and no three through a point, divide the plane into $(n^2 + n + 2)/2$ regions. Base: $n = 0$ gives $1$ region. Step: add a line $\ell$ to $k$ lines. The line $\ell$ meets each of the $k$ lines in a point, and these $k$ points are different, since no three lines are concurrent. They divide $\ell$ into $k + 1$ pieces, and each piece divides a region of the old picture in two. So the number of regions grows by $k + 1$: $(k^2 + k + 2)/2 + k + 1 = (k^2 + 3k + 4)/2 = ((k + 1)^2 + (k + 1) + 2)/2$. The numbers for $n = 0, \dots, 5$ are $1, 2, 4, 7, 11, 16$.
 
+The tiling of a board is a case where induction gives a construction and not only a count. The proof builds the tiling for side $2^{k+1}$ out of four tilings of side $2^k$, and the trick is to create the missing cells that the hypothesis needs.
+
 **Theorem P1.4.28 (tiling).** For every $n \ge 0$, a square board of side $2^n$ with one cell removed can be covered without overlap by L-shaped pieces of three cells. The number of pieces is $(4^n - 1)/3$.
 
-*Proof.* Base: $n = 0$. The board has one cell, which is removed, and no piece is needed. Step: take a board of side $2^{k+1}$ with one cell removed. Cut it into four boards of side $2^k$. One quarter contains the removed cell. Place one L-piece at the center of the board so that it covers one cell of each of the three other quarters, the cell next to the center. Now each quarter is a board of side $2^k$ with one cell removed (the removed cell or the cell of the piece). By the hypothesis each can be tiled. The number of pieces is $4 \cdot (4^k - 1)/3 + 1 = (4^{k+1} - 1)/3$. $\square$
+*Proof.* The idea is to cut the board into four quarters and to arrange that each quarter is again a board with one cell removed, so that the hypothesis applies to all four. Base: $n = 0$. The board has one cell, which is removed, and no piece is needed. Step: take a board of side $2^{k+1}$ with one cell removed. Cut it into four boards of side $2^k$. One quarter contains the removed cell. Place one L-piece at the center of the board so that it covers one cell of each of the three other quarters, the cell next to the center. Now each quarter is a board of side $2^k$ with one cell removed (the removed cell or the cell of the piece). By the hypothesis each can be tiled. The number of pieces is $4 \cdot (4^k - 1)/3 + 1 = (4^{k+1} - 1)/3$. $\square$
 
-The counting formula is a check, since $4^n - 1$ is divisible by $3$ (exercise 4.1-3). The side $2^n$ cannot be replaced by any side: for the side $3$, the board has $8$ cells after the removal, which is not a multiple of $3$, and for the side $5$ the board has $24$ cells, but a computer search finds that only $9$ of the $25$ cells give a tileable board.
+The counting formula is consistent, since $4^n - 1$ is divisible by $3$ (Exercise 3 of Section 1). The side $2^n$ cannot be replaced by an arbitrary side. For the side $3$ the board has $8$ cells after the removal, which is not a multiple of $3$, and the same holds for the side $6$, which leaves $35$. For the side $5$ the board has $24$ cells, a multiple of $3$, and yet an exhaustive search over all $25$ choices of the removed cell shows that only $9$ of them leave a board that can be tiled.
+
+Loops are the case that matters most for the rest of the book. A loop does the same thing repeatedly, so its behavior is an induction on the number of repetitions.
 
 **Definition P1.4.29 (a loop's passes).** A *pass* of a loop is one execution of its body. A claim about the state after $k$ passes is proved by induction on $k$: the base is the state before the first pass, and the step shows that one more pass takes a state with the property to a state with the property.
 
-**Example P1.4.30 (the loop for the squares).** Consider the loop, with $s \gets 0$, $t \gets 1$ at the start, whose body is: $s \gets s + t$; $t \gets t + 2$. Claim: after $k$ passes, $s = k^2$ and $t = 2k + 1$. Base: $k = 0$, $s = 0$, $t = 1$. Step: if $s = k^2$ and $t = 2k + 1$ before a pass, then after it $s = k^2 + 2k + 1 = (k + 1)^2$ and $t = 2k + 3 = 2(k + 1) + 1$. After $10$ passes $s = 100$ and $t = 21$. The loop gives the squares by additions only, and it is the loop form of the first example of Section 1.
+**Example P1.4.30 (the loop for the squares).** Consider the loop, with $s \gets 0$, $t \gets 1$ at the start, whose body is: $s \gets s + t$; $t \gets t + 2$. Claim: after $k$ passes, $s = k^2$ and $t = 2k + 1$. Base: $k = 0$, $s = 0$, $t = 1$. Step: if $s = k^2$ and $t = 2k + 1$ before a pass, then after it $s = k^2 + 2k + 1 = (k + 1)^2$ and $t = 2k + 3 = 2(k + 1) + 1$. After $10$ passes $s = 100$ and $t = 21$. The loop gives the squares by additions only, and it is the loop form of Example P1.4.3.
 
 **Example P1.4.31 (the product by additions).** Let a loop start with $r \gets 0$, $j \gets 0$, and let its body be $r \gets r + a$; $j \gets j + 1$, repeated while $j < b$. Claim: after $k$ passes $r = ka$ and $j = k$. The proof is the same. When the loop stops, $j = b$, so $r = ab$. This is the first instance of the method of invariants of Chapter 8: a statement that holds after every pass, and with the exit test gives the result.
 
 ### Proof
 
-For an induction on a size, the data of the proof are the *class*, the *size* and the *decomposition*. The decomposition is the step. In the examples above it is: remove an element of a set, remove a person from a group, remove a line, cut a board in four, or take one pass of a loop. A decomposition must be *total*: every object of size $k + 1$ must have it. For the lines it is the removal of any line, and the picture of the $k$ remaining lines still satisfies the assumptions (no two parallel, no three concurrent). For the board it is the cutting in four equal parts, which needs the side to be even.
+An induction on a size has three data: the *class*, the *size* and the *decomposition*. The decomposition is the step. In the examples above it is: remove an element of a set, remove a person from a group, remove a line, cut a board in four, or take one pass of a loop. A decomposition must be *total*: every object of size $k + 1$ must have it. For the lines it is the removal of any line, and the picture of the $k$ remaining lines still satisfies the assumptions (no two parallel, no three concurrent). For the board it is the cutting in four equal parts, which needs the side to be even.
 
-A mistake in the choice of the class is the usual source of false proofs. A proof for lines that adds a line to a picture of $k$ lines must be sure that every picture of $k + 1$ lines can be obtained in this way, and the order in which the lines are added must not matter.
+The usual source of false proofs is a mistake in the choice of the class. A proof for lines that adds a line to a picture of $k$ lines must be sure that every picture of $k + 1$ lines can be obtained in this way, and the order in which the lines are added must not matter.
 
 ### Examples
 
@@ -54,6 +60,8 @@ A mistake in the choice of the class is the usual source of false proofs. A proo
 **Example P1.4.34 (the sum of the digits).** Claim: a number written in base $10$ is congruent to the sum of its digits modulo $9$. Take the size to be the number of digits $n \ge 1$. Base: a number of one digit is its own digit sum. Step: a number with $k + 1$ digits has the form $10m + d$ with $m$ of $k$ digits and $d$ a digit. Since $10 \equiv 1 \pmod 9$, $10m + d \equiv m + d$, and $m$ is congruent to its digit sum. For $2024$: $2 + 0 + 2 + 4 = 8$ and $2024 = 9 \cdot 224 + 8$.
 
 ### Exercises
+
+Exercises 1, 2, 6 and 8 are counts by induction on the size, 3 and 4 are loop traces, 5 and 9 return to the geometric examples, 7 uses the digit sum, and 10 asks which step of a false proof breaks.
 
 1. [10] Prove by induction on $n$ that a set with $n$ elements has $2^n$ subsets, and find the number of subsets of $\{1, \dots, 8\}$ that have an even number of elements.
 2. [12] Prove that among $n$ people there are $n(n - 1)/2$ pairs, by induction on $n$, and find the number of diagonals of a convex polygon with $n$ sides, $n(n - 3)/2$.
@@ -68,7 +76,7 @@ A mistake in the choice of the class is the usual source of false proofs. A proo
 
 ### Lean
 
-For a claim about a finite set, `Finset.induction_on` is the principle on the number of elements: it gives the case of the empty set and the case of `insert a s` with `a ∉ s`. The statement `Finset.card_powerset` gives the number of subsets, and `Finset.card_insert_of_not_mem` gives the size of an insertion (the name has changed to `Finset.card_insert_of_notMem` in recent versions; check which one your version has). The tiling theorem is a statement that the project does not formalize.
+For a claim about a finite set, Mathlib's induction principle on finsets plays the role of induction on the number of elements: it gives the case of the empty set and the case of a set with one more element inserted. The count of subsets and the size of an insertion are lemmas of the library, and they carry the two steps of Example P1.4.25 in Lean. The tiling theorem is a geometric construction and is not proved in Lean here.
 
 ### Notes and history
 
