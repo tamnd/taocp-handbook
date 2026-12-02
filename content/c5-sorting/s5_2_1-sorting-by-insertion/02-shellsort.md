@@ -21,17 +21,11 @@ The cost depends on the list of gaps, and the analysis is hard. Three results ar
 
 ### The ideas
 
-**Chains.** For a gap $h$, the records at positions $c,c+h,c+2h,\ldots$ form a chain, for $c=1,\ldots,h$. An $h$-sort sorts each chain by straight insertion. A file is $h$-ordered when $K_i\le K_{i+h}$ for all $i$ with $i+h\le N$, that is, when every chain is sorted.
+For a gap $h$, the records at positions $c,c+h,c+2h,\ldots$ form a chain, for $c=1,\ldots,h$, and an $h$-sort sorts each chain by straight insertion. A file is $h$-ordered when $K_i\le K_{i+h}$ for all $i$ with $i+h\le N$, that is, when every chain is sorted. Since a pass is straight insertion on each chain, it makes as many moves as the chains have inversions, and every one of these is also an inversion of the file.
 
-**Moves are chain inversions.** An $h$-sort makes as many moves as the chains have inversions. Each move removes one inversion of a chain, and a chain inversion is an inversion of the file, so the sort never adds disorder that the chains did not have.
-
-**Orders keep.** A file that is $k$-ordered stays $k$-ordered after an $h$-sort. The work of an earlier pass is therefore not lost, and a later pass sees a file that is ordered for all earlier gaps.
-
-**Two orders limit the disorder.** A file that is $h'$-ordered and $h''$-ordered with $\gcd(h',h'')=1$ has $K_p\le K_q$ whenever $q-p$ is a nonnegative combination of $h'$ and $h''$. By the Frobenius bound every large number is such a combination, so only pairs of records that are close can be inverted. This is what makes the last passes cheap.
+Two facts make a sequence of passes better than its last pass alone. First, orders keep: a file that is $k$-ordered stays $k$-ordered after an $h$-sort, so a later pass sees a file that is ordered for all earlier gaps. Second, two orders limit the disorder. A file that is $h'$-ordered and $h''$-ordered with $\gcd(h',h'')=1$ has $K_p\le K_q$ whenever $q-p$ is a nonnegative combination of $h'$ and $h''$, and by the Frobenius bound every large number is such a combination, so only records that are close can be inverted. This is what makes the last passes cheap.
 
 ### Definitions, results and proofs
-
-The definition fixes the notion of order that every pass leaves behind.
 
 **Definition C5.5.2.1.9 (h-ordered file, TAOCP Section 5.2.1).** A file $K_1\ldots K_N$ is $h$-ordered if $K_i\le K_{i+h}$ for $1\le i\le N-h$. An $h$-sort of a file is the result of sorting each of its $h$ chains by straight insertion.
 
@@ -39,13 +33,13 @@ Node: 5.2.1-def-hsorted · Lean: not yet stated
 
 A $1$-ordered file is sorted. An $h$-sorted file is $h$-ordered, and $h$-sorting an $h$-ordered file moves nothing. The file $3,9,4,10,8,12,5$ is not $2$-ordered, since its first chain $3,4,8,5$ has $8>5$. Changing the last key gives the file $3,9,4,10,8,12,9$, which is $2$-ordered, with the chains $3,4,8,9$ and $9,10,12$. The file $2,1,4,3$ is $2$-ordered, with the chains $2,4$ and $1,3$, but it is not $1$-ordered. So an $h$-ordered file can be far from sorted when $h>1$.
 
-The proof that orders keep needs a statement about merging, and it is the technical heart of the section.
+That orders keep is the heart of the method, and its proof rests on a lemma about sorting two lists.
 
 **Lemma C5.5.2.1.10 (merging order, TAOCP Section 5.2.1, Lemma L).** Let $x_1,\ldots,x_{m+r}$ and $y_1,\ldots,y_{n+r}$ be numbers with $y_i\le x_{m+i}$ for $1\le i\le r$. Let $x'_1\le\cdots\le x'_{m+r}$ and $y'_1\le\cdots\le y'_{n+r}$ be the same numbers in sorted order. Then $y'_j\le x'_{m+j}$ for $1\le j\le r$.
 
 Node: 5.2.1-lem-merge-order · Lean: not yet stated
 
-In words, sorting two lists separately keeps the relation between a list and another list that lies behind an offset $m$. Take $m=1$, $r=2$, $x=(9,2,5)$, $y=(1,4)$. Then $y_1\le x_2$ and $y_2\le x_3$ hold, and after sorting $x'=(2,5,9)$ and $y'=(1,4)$, with $1\le5$ and $4\le9$. A second case with $m=0$, $r=2$, $x=(6,3)$, $y=(2,3)$ has $2\le6$ and $3\le3$; sorted, $x'=(3,6)$ and $y'=(2,3)$, and $2\le3$, $3\le6$.
+In words, if each $y_i$ is at most the element of $x$ that stands $m$ places further on, the same holds after both lists are sorted. Take $m=1$, $r=2$, $x=(9,2,5)$, $y=(1,4)$. Then $y_1\le x_2$ and $y_2\le x_3$ hold, and after sorting $x'=(2,5,9)$ and $y'=(1,4)$, with $1\le5$ and $4\le9$.
 
 *Proof.* The idea is to count how many $x$ lie below a given value. Fix $j\le r$ and let $v=y'_j$. At most $j-1$ of the $y$ are below $v$. For $i\le r$, if $x_{m+i}<v$ then $y_i\le x_{m+i}<v$, so the index $i$ is one of at most $j-1$. So at most $j-1$ of the $x_{m+1},\ldots,x_{m+r}$ are below $v$. Also at most $m$ of $x_1,\ldots,x_m$ are below $v$. So at most $m+j-1$ of the $x$ are below $v$. The $(m+j)$-th smallest, $x'_{m+j}$, is therefore not below $v$. $\square$
 
@@ -55,7 +49,7 @@ With the lemma the statement that orders keep can be proved by comparing two cha
 
 Node: 5.2.1-thm-keep-ordered · Lean: not yet stated
 
-The order for the gap $k$ survives every later pass, so a file in the course of Shellsort is ordered for all earlier gaps. For the $2$-ordered file $3,9,4,10,8,12,9$, the $3$-sort has the chains $(3,10,9)$, $(9,8)$, $(4,12)$, which sort to $(3,9,10)$, $(8,9)$, $(4,12)$. The file becomes $3,8,4,9,9,12,10$, and it is still $2$-ordered: $3\le4\le9\le10$ and $8\le9\le12$. The sorted file $1,2,3,4$ is $k$-ordered for each $k$, and every $h$-sort leaves it unchanged.
+The order for the gap $k$ survives every later pass, so a file in the course of Shellsort is ordered for all earlier gaps. For the $2$-ordered file $3,9,4,10,8,12,9$, the $3$-sort has the chains $(3,10,9)$, $(9,8)$, $(4,12)$, which sort to $(3,9,10)$, $(8,9)$, $(4,12)$. The file becomes $3,8,4,9,9,12,10$, and it is still $2$-ordered: $3\le4\le9\le10$ and $8\le9\le12$.
 
 *Proof.* The idea is that a $k$-order relates two chains, and the lemma says that sorting the chains keeps the relation. Let $k>0$ and take a position $i$ with $i+k\le N$. Let $a$ and $b$ in $1..h$ be the residues of $i$ and $i+k$ modulo $h$, and let $x=(x_1,x_2,\ldots)$ be the chain of residue $a$ and $z=(z_1,z_2,\ldots)$ the chain of residue $b$, before the sort. Put $c=(a+k-b)/h$, an integer. Since $k>0$ and $a-b>-h$, $c\ge0$. Position $a+(t-1)h$ of $x_t$ plus $k$ is $b+(t-1+c)h$, the position of $z_{t+c}$. So $k$-order gives $x_t\le z_{t+c}$ whenever $z_{t+c}$ exists.
 
@@ -63,11 +57,11 @@ Every $z_u$ with $u>c$ is of this form. Indeed its position $b+(u-1)h\le N$, and
 
 Theorem K says that a pass does not spoil earlier work. How much work a pass still has to do is a question about means, and the next theorem answers it for the simplest case of two passes.
 
-**Theorem C5.5.2.1.12 (the mean cost of two passes, TAOCP Section 5.2.1, Theorem H, in an explicit form).** Let a random file of $N$ distinct keys be $h$-sorted and then $1$-sorted. Write $N=qh+r$ with $0\le r<h$. The $h$-sort makes on average $\sum_c l_c(l_c-1)/4$ moves, where the $r$ chains of length $q+1$ and the $h-r$ chains of length $q$ give $r(q+1)q/4+(h-r)q(q-1)/4$. The $1$-sort then makes on average $$f(N,h)=\binom r2\frac{A_{2q+2}}{\binom{2q+2}{q+1}}+r(h-r)\frac{A_{2q+1}}{\binom{2q+1}{q}}+\binom{h-r}2\frac{A_{2q}}{\binom{2q}{q}}$$ moves, where $A_m=\lfloor m/2\rfloor2^{m-2}$ is the total number of inversions of the $2$-ordered permutations of $m$ elements, and $A_m=0$ for $m<2$.
+**Theorem C5.5.2.1.12 (the mean cost of two passes, TAOCP Section 5.2.1, Theorem H, with a formula added by C5).** Let a random file of $N$ distinct keys be $h$-sorted and then $1$-sorted. Write $N=qh+r$ with $0\le r<h$. The $h$-sort makes on average $\sum_c l_c(l_c-1)/4$ moves, where the $r$ chains of length $q+1$ and the $h-r$ chains of length $q$ give $r(q+1)q/4+(h-r)q(q-1)/4$. The $1$-sort then makes on average $$f(N,h)=\binom r2\frac{A_{2q+2}}{\binom{2q+2}{q+1}}+r(h-r)\frac{A_{2q+1}}{\binom{2q+1}{q}}+\binom{h-r}2\frac{A_{2q}}{\binom{2q}{q}}$$ moves, where $A_m=\lfloor m/2\rfloor2^{m-2}$ is the total number of inversions of the $2$-ordered permutations of $m$ elements, and $A_m=0$ for $m<2$.
 
 Node: 5.2.1-thm-average-h-ordered · Lean: not yet stated
 
-The plan of the proof has three steps. The $h$-sort of a uniform random file gives a uniform random $h$-ordered permutation. The inversions of an $h$-ordered permutation are the inversions between pairs of chains. Each pair of chains is a $2$-ordered permutation, and the number of such permutations and their total inversions are known.
+The proof reduces the $1$-sort to pairs of chains: after the $h$-sort the file is a uniform random $h$-ordered permutation, its inversions are those between two chains, and each pair of chains forms a $2$-ordered permutation, whose inversions are counted by $A_m$.
 
 *Proof.* The set of files with a given multiset of chain contents that sort to the same $h$-ordered permutation has one member for each choice of the order of each chain, and this number is the same for every $h$-ordered permutation, namely $\prod_c l_c!$. So the result of the $h$-sort is uniform among the $h$-ordered permutations, and the number of moves of the $h$-sort is the sum over chains of the mean $l(l-1)/4$.
 
@@ -150,7 +144,7 @@ Take the keys $89,42,55,98,93,77,13,69,41,16$ and the gaps $4,2,1$. The file has
 | 2 | 13 16 41 42 55 69 89 77 93 98 | 4 | 11 |
 | 1 | 13 16 41 42 55 69 77 89 93 98 | 1 | 10 |
 
-The total is $11$ moves, against $31$ for straight insertion. Note that the gap $4$ pass already removes much of the disorder, so the last pass, with gap $1$, has one move to make. The file after the gap $2$ is $4$-ordered and $2$-ordered: $13\le55$, $16\le69$, $41\le89$, $42\le77$, and so on, as Theorem K predicts.
+The total is $11$ moves, against $31$ for straight insertion. The file after the gap $2$ is $4$-ordered and $2$-ordered: $13\le55$, $16\le69$, $41\le89$, $42\le77$, and so on, as Theorem K predicts.
 
 The invariant is that after the pass with gap $g$ the file is $g$-ordered, and by the Theorem on ordered files it stays $g'$-ordered for every earlier gap $g'$. The pass with gap $g$ is straight insertion on each chain, so each chain is sorted. The last gap is $1$, so the file is sorted.
 
@@ -168,7 +162,7 @@ The gaps $4,2,1$ do worse than $5,3,1$, although they have the same number of pa
 
 ### The exercises
 
-Exercises 8 to 10 concern the program of Shellsort: its stability, the counts of its quantities on two sample runs, and the removal of idle work when the first test fails. Exercises 11 to 15 are the lattice paths of $2$-ordered permutations, where the area between a path and the staircase counts inversions, and they end in generating functions; they are the route to the formula for $A_m$ used in Theorem C5.5.2.1.12, so exercise 14 is the one to do first. Exercises 16 to 19 are the cost of Shellsort for gaps that divide each other, and the mean of the quantity $A$ for them. Exercises 20 to 27 are the theorems of this section: Theorem K from the Lemma (20), the Frobenius bound (21, the fact used in part (b) of the proof of Theorem P), the cost of a pass when the two next gaps are coprime (23), the proof that the exponent $3/2$ cannot be lowered (24), and a lower bound for any gap list (27). Exercises 28 and 29 ask for good gap lists for given $N$, and 30 and 31 for Pratt's list. Solutions are in X3 for the exercises 16 to 30.
+Exercise 14, the total number of inversions of the $2$-ordered permutations, is the one to do first, since it gives the formula for $A_m$ in Theorem C5.5.2.1.12; exercises 11 to 15 lead up to it through lattice paths, where the area between a path and the staircase counts inversions. Exercises 20, 21 and 23 test the proofs of this section: Theorem K from the Lemma, the Frobenius bound, and the cost of a pass after two coprime gaps, which is part (b) of the proof of Theorem P. Exercises 24 and 27 lead further, to the fact that the exponent $3/2$ cannot be lowered for the gaps of Theorem P and to a lower bound for any gap list. The others treat the program (8 to 10), gaps that divide each other (16 to 19) and the choice of gaps (28 to 31). Solutions are in X3 for the exercises 16 to 30.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|

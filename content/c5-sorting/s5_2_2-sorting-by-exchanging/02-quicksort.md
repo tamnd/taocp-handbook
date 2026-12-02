@@ -21,13 +21,13 @@ On random data the method needs about $2N\ln N$ comparisons, which is $1.39N\lg 
 
 ### The ideas
 
-**Partitioning.** Take the first key of the subfile as the pivot. Move a pointer $i$ up from the left until a key not below the pivot is found, and a pointer $j$ down from the right until a key not above the pivot is found. If the pointers have not met, swap the two keys and go on. When they meet, swap the pivot with the key at $j$.
+Take the first key of the subfile as the pivot. Move a pointer $i$ up from the left until it finds a key not below the pivot, and a pointer $j$ down from the right until it finds a key not above the pivot. If the pointers have not met, the two keys are each on the wrong side, so swap them and go on; when the pointers meet, swap the pivot with the key at $j$, and it is in its final place.
 
-**Sentinels.** The scan up needs a key at the right end that stops it. The scan down is stopped by the pivot itself. A subfile in the middle of the file has such a key to its right, because the pivot of an earlier step is at least as large as all the keys of the subfile. At the top level a key larger than all others is placed after the file.
+The scans test no bounds, so something must stop them. The scan down is stopped by the pivot itself. The scan up needs a key at the right end of the subfile that is not less than the pivot. Inside the file the pivot of an earlier step serves, because it is at least as large as every key of a subfile on its left, and at the top level a key larger than all others is placed after the file.
 
-**Random pivots.** If the keys are distinct and in random order, the pivot has rank $k$ with the same probability $1/N$ for each $k$, and each side is again in random order. This gives a recurrence for the mean cost.
+The analysis rests on one fact: if the keys are distinct and in random order, the pivot has rank $k$ with probability $1/N$ for each $k$, and each side is again in random order. So the mean cost satisfies a recurrence in $N$ alone.
 
-**The stack.** After a step there are two subfiles. Sort the smaller at once and keep the larger on the stack. Then each entry on the stack is at least twice as large as the subfile under work, and the stack stays short.
+After a step there are two subfiles, and one of them must wait on a stack. Sort the smaller at once and push the larger. The subfile under work is then at most half the size of the one it came from, so the subfiles at successive pushes shrink by a factor of two, and the stack stays short.
 
 ### Definitions, results and proofs
 
@@ -100,7 +100,7 @@ Node: 5.2.2-thm-stack-depth · Lean: not yet stated
 
 For $N=7$ the bound is $\lfloor\lg8\rfloor-1=2$, and the input $4,1,2,3,5,6,7$ reaches it: the first partition pushes $(5,7)$, and the partition of $(1,3)$ pushes $(1,2)$. For $N=3$ the bound is $1$. The input $2,1,3$ partitions into two subfiles of one key each, so nothing is pushed after the first entry, while $1,3,2$ pushes the subfile $3,2$ and reaches $1$.
 
-On equal keys the method as written still works. Both scans stop at keys equal to the pivot, so every pair of equal keys is exchanged and the splits are balanced. For $N=3,5,10$ equal keys cost $4,10,26$ comparisons. If the scans passed over keys equal to the pivot, the pointers would run to the ends of the subfile, every partition would split off one key, and the cost would be quadratic. Exercise 5.2.2-18 asks for the details.
+On equal keys the method as written still works. Both scans stop at every key equal to the pivot, so on a subfile of equal keys they exchange pair after pair, meet in the middle and split the subfile in half. For $N=3,5,10$ equal keys the sort costs $4,10,26$ comparisons. If the scans passed over keys equal to the pivot, then on equal keys the scan up would run at least to the end of the subfile and the scan down past the pivot, out of the subfile, and the partition would fail. Even with the pointers held inside the subfile, each partition would split off only the pivot, and the cost would be quadratic. Exercise 5.2.2-18 asks for the details.
 
 ### Algorithms and programs
 

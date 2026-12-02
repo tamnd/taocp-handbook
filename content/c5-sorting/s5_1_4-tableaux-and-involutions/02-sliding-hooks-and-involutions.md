@@ -16,7 +16,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-The correspondence of the first part answers the questions that can be put in terms of permutations and pairs of tableaux, but it leaves three questions open. What happens to the pair when a permutation is read backwards? How many tableaux does a given shape have? And how large is the number of involutions, which the correspondence reduced to a count of tableaux? A second way of deleting from a tableau, by sliding, answers the first through a dual tableau. The count by shape has a closed form, first as a determinant quotient and then as the hook length formula, and both are proved in full from the recurrence of Theorem C5.5.1.4.2. The size of the number of involutions comes from an integral and Laplace's method, with a table of exact values to test the formula. One short algorithm computes the longest increasing subsequence with the first row alone.
+The correspondence of the first part leaves three questions open. What happens to the pair when a permutation is read backwards? How many tableaux does a given shape have? And how large is the number of involutions, which the correspondence reduced to a count of tableaux? A second way of deleting from a tableau, by sliding, answers the first through a dual tableau. The count by shape has a closed form, first as a determinant quotient and then as the hook length formula, and both are proved in full from the recurrence of Theorem C5.5.1.4.2. The size of the number of involutions comes from an integral and Laplace's method, with a table of exact values to test the formula. One short algorithm computes the longest increasing subsequence with the first row alone.
 
 ### The ideas
 
@@ -63,7 +63,7 @@ Repeating the deletion until nothing is left records, for each entry, the corner
 
 Node: 5.1.4-def-dual · Lean: not yet stated
 
-The cells $(r,s)$ that leave the shape are the cells of the original shape in some order, since the shape loses one cell each time, so each cell is filled exactly once. The tableau $P$ is recovered from $P^S$ by the same procedure, with the order of the numbers reversed; this is a consequence of Theorem D(c) of the book, and it holds on every tableau that comes from a permutation with $n\le7$, as a short program shows.
+The cells $(r,s)$ that leave the shape are the cells of the original shape in some order, since the shape loses one cell each time, so each cell is filled exactly once. The tableau $P$ is recovered from $P^S$ by the same procedure, with the order of the numbers reversed; this is part (c) of Theorem D of TAOCP Section 5.1.4, and Exercise 5.1.4-14 asks for a more direct proof of it.
 
 For the tableau with the rows $1\,2\,6\,9$, $3\,5\,7$, $4\,8$, the nine deletions are in the table. The dual tableau $P^S$ has the rows $9\,8\,5\,4$, $7\,3\,1$ and $6\,2$.
 
@@ -87,11 +87,9 @@ What is the use of sliding for permutations? The next theorem says that sliding 
 
 Node: 5.1.4-thm-slide · Lean: not yet stated
 
-*Proof.* The proof is long, because it needs a close study of the bumping paths of the permutation with and without its smallest entry; Exercise 5.1.4-13 carries it out, and X3 has the solution (X3, Exercise 5.1.4-13). The statement is easy to test: run both sides on every permutation with $n\le7$. $\square$
+*Proof.* The proof is long, because it needs a close study of the bumping paths of the permutation with and without its smallest entry; Exercise 5.1.4-13 carries it out, and X3 has the solution (X3, Exercise 5.1.4-13). $\square$
 
 For $a=3\,1\,5\,2\,4$ the tableau is $P$ with the rows $1\,2\,4$ and $3\,5$. The hole moves right twice, and the sliding deletion gives the rows $2\,4$ and $3\,5$. This is the tableau of $3\,5\,2\,4$: insert 3 and 5, then 2 bumps 3, then 4 bumps 5, and the rows are $2\,4$ and $3\,5$. For $a=2\,4\,1\,3$ the tableau has the rows $1\,3$ and $2\,4$, and here the hole moves down first, because 2 below it is smaller than 3 to its right, and then right, so the sliding deletion gives the rows $2\,3$ and $4$. This is the tableau of $2\,4\,3$: insert 2 and 4, and then 3 bumps 4.
-
-Sliding is what lets the tableau $Q$ be tracked under reversal, and so completes the answer to the first question of the overview.
 
 **Theorem C5.5.1.4.16 (reading a permutation backwards, TAOCP Section 5.1.4, Theorem D(a)).** Let the permutation $a_1\ldots a_n$ of $\{1,\ldots,n\}$ correspond to $(P,Q)$. Then the reversed permutation $a_n\ldots a_1$ corresponds to $(P^T,Q')$, where $Q'$ is the transpose of the tableau that comes from $Q^S$ by replacing each entry $k$ by $n+1-k$.
 
@@ -99,7 +97,7 @@ Node: 5.1.4-thm-reversal · Lean: not yet stated
 
 The part that concerns $P$ is the older half, due to Schensted, and the part that concerns $Q$ is due to Schützenberger.
 
-*Proof.* No short proof is known. Exercise 5.1.4-5 proves that $P$ is transposed (X3, Exercise 5.1.4-5), and the other tableau then comes from the symmetry of Theorem C5.5.1.4.9 and Theorem C5.5.1.4.15 by induction on $n$. As with the previous theorem, the whole statement can be tested on every permutation with $n\le7$. $\square$
+*Proof.* No short proof is known. Exercise 5.1.4-5 proves that $P$ is transposed (X3, Exercise 5.1.4-5), and the other tableau then comes from the symmetry of Theorem C5.5.1.4.9 and Theorem C5.5.1.4.15 by induction on $n$. $\square$
 
 The permutation $3\,1\,5\,2\,4$ has $P$ with the rows $1\,2\,4$, $3\,5$ and $Q$ with the rows $1\,3\,5$, $2\,4$. Then $Q^S$ has the rows $5\,4\,2$ and $3\,1$. Replacing $k$ by $6-k$ gives the rows $1\,2\,4$ and $3\,5$, and the transpose has the rows $1\,3$, $2\,5$ and $4$. The reversed permutation $4\,2\,5\,1\,3$ has the pair $P^T$ and $Q'$, both with the rows $1\,3$, $2\,5$, $4$. A second case where $P$ and $Q$ differ shows the roles of the two tableaux: the permutation $3\,6\,1\,5\,2\,4$ has $P$ with the rows $1\,2\,4$, $3\,5$, $6$ and $Q$ with the rows $1\,2\,6$, $3\,4$, $5$, and then $Q^S$ has the rows $6\,5\,3$, $4\,1$, $2$. Replacing $k$ by $7-k$ gives the rows $1\,2\,4$, $3\,6$, $5$, and the transpose has the rows $1\,3\,5$, $2\,6$, $4$. The reversed permutation $4\,2\,5\,1\,6\,3$ has the pair $P^T$ with the rows $1\,3\,6$, $2\,5$, $4$ and $Q'$ with the rows $1\,3\,5$, $2\,6$, $4$.
 
@@ -155,13 +153,13 @@ With the lemma, the Frobenius formula turns into the hook length formula.
 
 Node: 5.1.4-thm-hook · Lean: `TAOCP.S5_1_4.HookLengthFormula` (stated only)
 
-The formula is easy to apply, and the proof below derives it from Theorem C5.5.1.4.18 by multiplying the lemma over the rows. A second proof, by a random walk over the hooks, follows it.
+The formula is easy to apply, and the proof below derives it from Theorem C5.5.1.4.18 by multiplying the lemma over the rows. A second argument, by a random walk over the hooks, is outlined after it.
 
 *Proof.* By Lemma C5.5.1.4.19 the product of the hook lengths in row $i$ is $l_i!/\prod_{k>i}(l_i-l_k)$. The product over all rows is $\prod l_i!/\prod_{i<k}(l_i-l_k)=\prod l_i!/\Delta(l)$. By Theorem C5.5.1.4.18, $f(\lambda)=n!\,\Delta(l)/\prod l_i!=n!/\prod h(i,j)$. $\square$
 
-*Proof.* The second proof is due to Greene, Nijenhuis and Wilf (Exercise 5.1.4-38). Its idea is to show that the formula satisfies the recurrence by exhibiting the ratios of its values as the probabilities of a random walk. Step 1 (reduction). Put $F(\lambda)=n!/\prod h(i,j)$, with $F$ of the empty shape equal to 1. By Theorem C5.5.1.4.2 and induction on $n$ it is enough to show $\sum_c F(\lambda-c)/F(\lambda)=1$, with the sum over the corners $c$ of $\lambda$. Step 2 (the walk). Choose a cell of $\lambda$ uniformly at random. While the current cell is not a corner, move to a cell chosen uniformly among the other cells of its hook. Each move goes right or down, so the walk stops, and it stops at a corner. Step 3 (the ratio). Removing the corner $c=(s,t)$ lowers by 1 the hook lengths of the cells $(i,t)$ with $i<s$ and $(s,j)$ with $j<t$, and changes no other hook. So $F(\lambda-c)/F(\lambda)=\frac1n\prod_{i<s}\bigl(1+\frac1{h(i,t)-1}\bigr)\prod_{j<t}\bigl(1+\frac1{h(s,j)-1}\bigr)$. Multiplied out, this is a sum over the sets $I$ of rows above $s$ and $J$ of columns left of $t$ of the terms $\frac1n\prod_{i\in I}\frac1{h(i,t)-1}\prod_{j\in J}\frac1{h(s,j)-1}$. Step 4 (the walk probabilities). By induction on $|I|+|J|$, the walk ends at $c$ and uses exactly the rows $I\cup\{s\}$ and the columns $J\cup\{t\}$ with the probability of the term for $(I,J)$. Summing over $I$ and $J$, the walk ends at $c$ with probability $F(\lambda-c)/F(\lambda)$. These probabilities add up to 1 over the corners, which is the claim of step 1.
+The second argument is due to Greene, Nijenhuis and Wilf. It shows that the formula satisfies the recurrence by exhibiting the ratios of its values as the probabilities of a random walk. Only its plan is given here, and Exercise 5.1.4-38 supplies the induction of step 4 (X3, Exercise 5.1.4-38). Step 1 (reduction). Put $F(\lambda)=n!/\prod h(i,j)$, with $F$ of the empty shape equal to 1. By Theorem C5.5.1.4.2 and induction on $n$ it is enough to show $\sum_c F(\lambda-c)/F(\lambda)=1$, with the sum over the corners $c$ of $\lambda$. Step 2 (the walk). Choose a cell of $\lambda$ uniformly at random. While the current cell is not a corner, move to a cell chosen uniformly among the other cells of its hook. Each move goes right or down, so the walk stops, and it stops at a corner. Step 3 (the ratio). Removing the corner $c=(s,t)$ lowers by 1 the hook lengths of the cells $(i,t)$ with $i<s$ and $(s,j)$ with $j<t$, and changes no other hook. So $F(\lambda-c)/F(\lambda)=\frac1n\prod_{i<s}\bigl(1+\frac1{h(i,t)-1}\bigr)\prod_{j<t}\bigl(1+\frac1{h(s,j)-1}\bigr)$. Multiplied out, this is a sum over the sets $I$ of rows above $s$ and $J$ of columns left of $t$ of the terms $\frac1n\prod_{i\in I}\frac1{h(i,t)-1}\prod_{j\in J}\frac1{h(s,j)-1}$. Step 4 (the walk probabilities). By induction on $|I|+|J|$, the walk ends at $c$ and uses exactly the rows $I\cup\{s\}$ and the columns $J\cup\{t\}$ with the probability of the term for $(I,J)$. Summing over $I$ and $J$, the walk ends at $c$ with probability $F(\lambda-c)/F(\lambda)$. These probabilities add up to 1 over the corners, which is the claim of step 1.
 
-For $(5,3,3,1)$ the hook lengths are in the table, with the product $8\cdot6\cdot5\cdot2\cdot1\cdot5\cdot3\cdot2\cdot4\cdot2\cdot1\cdot1=115200$, so $f=12!/115200=479001600/115200=4158$, the number found from Theorem C5.5.1.4.18 with far more arithmetic.
+For $(5,3,3,1)$ the hook lengths are in the table, with the product $8\cdot6\cdot5\cdot2\cdot1\cdot5\cdot3\cdot2\cdot4\cdot2\cdot1\cdot1=115200$, so $f=12!/115200=479001600/115200=4158$, the number found from Theorem C5.5.1.4.18.
 
 | Row | Hook lengths |
 |---|---|
@@ -171,8 +169,6 @@ For $(5,3,3,1)$ the hook lengths are in the table, with the product $8\cdot6\cdo
 | 4 | 1 |
 
 The shape $(4,2)$ has the hook lengths $5,4,2,1$ in row 1 and $2,1$ in row 2, with the product $80$, so $f=720/80=9$, as in the table of the first part.
-
-The formula settles the shapes that occur most often at once.
 
 **Corollary C5.5.1.4.21 (some shapes).** (a) The shapes $(n)$ and $(1,\ldots,1)$ have one tableau. (b) The hook shape $(n-k,1,\ldots,1)$ with $k$ rows of length 1 below the first row has $\binom{n-1}k$ tableaux. (c) The shape $(n,n)$ has $\frac1{n+1}\binom{2n}n$ tableaux, the Catalan number. Equivalently, it is the number of sequences of $n$ letters U and $n$ letters D in which no prefix has more D than U.
 
@@ -195,7 +191,7 @@ Node: 5.1.4-thm-asymptotic · Lean: not yet stated
 
 The argument has an exact part and an asymptotic part. The exact part gives the generating function and turns $t_n$ into an integral; the asymptotic part applies Laplace's method at the peak of the integrand and then expands the peak value. Together they give the leading factor, with a relative error that tends to 0. The constant $7/24$ comes from the next order of the same expansion. It is not derived here, and the table below checks it numerically.
 
-*Proof.* The leading factor comes first. Step 1 (exact). Let $X$ have the normal distribution with mean 1 and variance 1. Then $E\,e^{zX}=e^{z+z^2/2}$. The exponential generating function of the involutions is $\sum t_nz^n/n!=e^{z+z^2/2}$ (Corollary C5.5.1.4.10(c) gives the recurrence $t_n=t_{n-1}+(n-1)t_{n-2}$, and the series $g=e^{z+z^2/2}$ satisfies $g'=(1+z)g$, which is the same recurrence). Comparing the coefficients of $z^n$ gives
+*Proof of the leading factor.* Step 1 (exact). Let $X$ have the normal distribution with mean 1 and variance 1. Then $E\,e^{zX}=e^{z+z^2/2}$. The exponential generating function of the involutions is $\sum t_nz^n/n!=e^{z+z^2/2}$ (Corollary C5.5.1.4.10(c) gives the recurrence $t_n=t_{n-1}+(n-1)t_{n-2}$, and the series $g=e^{z+z^2/2}$ satisfies $g'=(1+z)g$, which is the same recurrence). Comparing the coefficients of $z^n$ gives
 $$t_n=E\,X^n=\frac1{\sqrt{2\pi}}\int_{-\infty}^{\infty}x^n e^{-(x-1)^2/2}\,dx.$$
 The part of the integral over $x<0$ is small: the integrand at $-y$ has the absolute value of the integrand at $y$ times $e^{-2y}$, and the mass at $y$ near $\sqrt n$ gets the factor $e^{-2y}\approx e^{-2\sqrt n}$.
 
@@ -211,7 +207,7 @@ The table lists $t_n$ (exact for $n=10,20,40$), the ratio of $t_n$ to the leadin
 | 20 | 23758664096 | 1.06006 | 0.99635 | 0.99516 |
 | 40 | 72682301192087742711233536 | 1.04349 | 0.99806 | 0.99749 |
 
-The first column of ratios tends to 1 slowly, and the Laplace value is already within one percent at $n=10$. For $n=80,160,320$ the first ratio is 1.03130, 1.02241 and 1.01598. The product of $\sqrt n$ and the excess of the first ratio over 1 is 0.263, 0.269, 0.275, 0.280, 0.283 and 0.286 for $n=10,20,40,80,160,320$, and it climbs towards $7/24=0.2917$, as the constant of the theorem predicts. For a very small case, $n=4$, the exact value is $t_4=10$ and the leading factor is $\frac1{\sqrt2}\,4^2e^{-2+2-1/4}=\frac{16}{\sqrt2}e^{-1/4}=8.81$, so the ratio is 1.135, and the formula is already of the right size.
+The first column of ratios tends to 1 slowly, and the Laplace value is already within one percent at $n=10$. For $n=80,160,320$ the first ratio is 1.03130, 1.02241 and 1.01598. The product of $\sqrt n$ and the excess of the first ratio over 1 is 0.263, 0.269, 0.275, 0.280, 0.283 and 0.286 for $n=10,20,40,80,160,320$, and it climbs towards $7/24=0.2917$, as the constant of the theorem predicts. For a very small case, $n=4$, the exact value is $t_4=10$ and the leading factor is $\frac1{\sqrt2}\,4^2e^{-2+2-1/4}=\frac{16}{\sqrt2}e^{-1/4}=8.81$, so the ratio is 1.135.
 
 ### Algorithms and programs
 
@@ -235,11 +231,11 @@ procedure LongestIncreasing(a, n):
 
 Take $a=5\,2\,8\,6\,3\,7\,1\,4$. The list $R$ after each step is $5$; $2$; $2\,8$; $2\,6$; $2\,3$; $2\,3\,7$; $1\,3\,7$; $1\,3\,4$, so the answer is 3. Notice that $R$ is not in general a subsequence of $a$: here $1\,3\,4$ is not, because 1 comes after 3. Only its length is the answer.
 
-The invariant is that after step $k$, $R$ is row 1 of the tableau of $a_1\ldots a_k$, so that the entry $R_t$ is the smallest last number of an increasing subsequence of length $t$ in $a_1\ldots a_k$. The reader can compare the answer and the list $R$ with Algorithm C5.5.1.4.11 on every permutation with $n\le7$. The cost is one search in $R$ per number, so $O(n\log n)$ comparisons with binary search.
+The invariant is that after step $k$, $R$ is row 1 of the tableau of $a_1\ldots a_k$, so that the entry $R_t$ is the smallest last number of an increasing subsequence of length $t$ in $a_1\ldots a_k$. The cost is one search in $R$ per number, so $O(n\log n)$ comparisons with binary search.
 
 ### The exercises
 
-Exercises 10 to 14 belong with the sliding deletion: 10 proves that the sliding deletion leaves a tableau, 13 proves Theorem C5.5.1.4.15, and 14 gives a more direct proof of part (c) of Theorem D. Exercises 17 and 18 extend Lemma C5.5.1.4.17, and 24 and 33 stay with the Vandermonde determinant. Exercise 20, on labelings of a tree, counts labelings of a tree, a cousin of the hook length formula. Exercises 34 to 39 go with hook lengths, among them the random walk of the second proof of Theorem C5.5.1.4.20, which is Exercise 38. Exercises 25, 26 and 32 belong with the involutions: 25 gives their generating function, and 26 and 32 supply the integrals behind Theorem C5.5.1.4.22. Exercises 28 and 29 carry the longest increasing subsequence further, to its mean length and to the chance that it is long. The last four, 41 to 44, apply permutations to the order of books on a shelf and to genomes, and need nothing from the proofs.
+Exercises 10 to 14 belong with the sliding deletion: 10 proves that the sliding deletion leaves a tableau, 13 proves Theorem C5.5.1.4.15, and 14 gives a more direct proof of part (c) of Theorem D; Exercise 30 extends the dual tableau to partially ordered sets. Exercises 17 and 18 extend Lemma C5.5.1.4.17, and 24 and 33 stay with the Vandermonde determinant. Exercise 20 counts the labelings of a tree, a cousin of the hook length formula. Exercises 34 to 39 go with hook lengths and plane partitions, among them the random walk of the second argument for Theorem C5.5.1.4.20, which is Exercise 38. Exercises 25, 26, 31 and 32 belong with the involutions: 25 gives their generating function, 31 counts the rook placements symmetric about both diagonals, and 26 and 32 supply the integrals behind Theorem C5.5.1.4.22. Exercises 28 and 29 carry the longest increasing subsequence further, to its mean length and to the chance that it is long, and Exercise 27 tells when one element lies above another in $Q$. The last four, 41 to 44, apply permutations to the order of books on a shelf and to genomes.
 
 ### Lean
 

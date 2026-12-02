@@ -21,13 +21,11 @@ Batcher's merge exchange compares records at larger distances, in a fixed patter
 
 ### The ideas
 
-**A pass carries the largest record.** In one pass the running maximum is carried to the right by successive swaps, so after the pass the largest record is in place. After $r$ passes the $r$ largest records are in place.
+In one pass of bubble sort the running maximum is carried to the right by successive swaps, so after the pass the largest record is in place, and after $r$ passes the $r$ largest are. That alone bounds the passes by $n$, but it does not say how many a given file needs. The inversion table does. For each value $v$, let $b_v$ be the number of larger entries to the left of $v$. One pass lowers every nonzero $b_v$ by exactly one and leaves each zero at zero, so the number of passes is one more than the largest $b_v$, the last pass being the one that finds nothing to swap.
 
-**The inversion table shrinks.** For each value $v$, let $b_v$ be the number of larger entries to the left of $v$. One pass lowers every nonzero $b_v$ by exactly one and leaves each zero at zero. So the number of passes is one more than the largest $b_v$, the last pass being the one that finds nothing to swap.
+The same table measures the comparisons. A pass need not look at the part of the file behind the last swap of the previous pass, since that part is sorted. The position of this last swap is called BOUND, and it too can be read off the inversion table, so the cost of bubble sort becomes a question about random inversion tables.
 
-**The bound.** A pass need not look at the part of the file behind the last swap of the previous pass, since that part is sorted. The position of this last swap is called BOUND, and it can be read off the inversion table.
-
-**A fixed pattern.** Batcher's method is a list of compare-exchange operations on fixed pairs of positions. To show that such a list sorts all inputs, it is enough to test it on inputs of zeros and ones.
+Batcher's method works differently: it is a list of compare-exchange operations on fixed pairs of positions, chosen before the data is seen. For such a list there is a strong shortcut in proofs. To show that it sorts all inputs, it is enough to show that it sorts all inputs of zeros and ones.
 
 ### Definitions, results and proofs
 
@@ -96,9 +94,9 @@ The lemma reduces a check over $N!$ inputs to a check over $2^N$ inputs, and a p
 
 Node: 5.2.2-thm-merge-exchange · Lean: not yet stated
 
-*Proof.* The proof of correctness is long, and only its plan is given. The rounds for $p\ge2$ compare only positions at an even distance, so they act on the records at even positions and on those at odd positions separately, and the proof reduces to the round for $p=1$ on a $2$-ordered file. Section 5.2.2 draws a $2$-ordered file as a lattice path, as in Section 5.2.1. The phases of the round for $p=1$ fold the path about the diagonal and then about lines below it, and the last fold leaves the path of the sorted file. Exercise 5.2.2-10 proves the folding steps.
+The proof of correctness is long, and only its plan is given here. The rounds for $p\ge2$ compare only positions at an even distance, so they act on the records at even positions and on those at odd positions separately, and the proof reduces to the round for $p=1$ on a $2$-ordered file. Section 5.2.2 draws a $2$-ordered file as a lattice path, as in Section 5.2.1. The phases of the round for $p=1$ fold the path about the diagonal and then about lines below it, and the last fold leaves the path of the sorted file. Exercise 5.2.2-10 proves the folding steps. Section 5.3.4 proves correctness in another way, through Batcher's merging networks and the zero-one principle. By the lemma, for one given $N$ a direct test needs only the $2^N$ inputs of zeros and ones, $256$ in place of $8!=40320$ for $N=8$.
 
-The count is a direct sum over the rounds, and the idea is to count the compare-exchanges of each round. Let $N=2^t$ and take the round for $p=2^k$, $0\le k<t$. Its first phase compares $i$ with $i+p$ for the $i<N-p$ whose bit $k$ is $0$, and there are $N/2$ of them. Its later phases have $r=p$ and $d=q-p$ for $q=2^{t-1},2^{t-2},\ldots,2p$. Since $N-q$ is a multiple of $2p$, the positions $i<N-q+p$ whose bit $k$ is $1$ number $(N-q)/2$. So the round makes $$\frac N2+\sum_{j=k+1}^{t-1}\frac{N-2^j}2=\frac{(t-1-k)N}2+2^k$$ comparisons, and the sum over $k=0,\ldots,t-1$ is $\frac N2\binom t2+2^t-1=(t^2-t+4)2^{t-2}-1$. This closed form is the subject of exercise 5.2.2-14. For $2^{t-1}<N\le2^t$ the algorithm has the same $t$ and the same phases as for $2^t$, and each phase uses only the positions $i<N-d$, which are among those for $2^t$. So $c(N)\le c(2^t)<\frac14\cdot2^t(t^2-t+4)<\frac12N(t^2-t+4)$. $\square$
+*Proof.* The count is proved in full, as a direct sum over the rounds. Let $N=2^t$ and take the round for $p=2^k$, $0\le k<t$. Its first phase compares $i$ with $i+p$ for the $i<N-p$ whose bit $k$ is $0$, and there are $N/2$ of them. Its later phases have $r=p$ and $d=q-p$ for $q=2^{t-1},2^{t-2},\ldots,2p$. Since $N-q$ is a multiple of $2p$, the positions $i<N-q+p$ whose bit $k$ is $1$ number $(N-q)/2$. So the round makes $$\frac N2+\sum_{j=k+1}^{t-1}\frac{N-2^j}2=\frac{(t-1-k)N}2+2^k$$ comparisons, and the sum over $k=0,\ldots,t-1$ is $\frac N2\binom t2+2^t-1=(t^2-t+4)2^{t-2}-1$. This closed form is the subject of exercise 5.2.2-14. For $2^{t-1}<N\le2^t$ the algorithm has the same $t$ and the same phases as for $2^t$, and each phase uses only the positions $i<N-d$, which are among those for $2^t$. So $c(N)\le c(2^t)<\frac14\cdot2^t(t^2-t+4)<\frac12N(t^2-t+4)$. $\square$
 
 For $N=8$ the algorithm makes $19$ comparisons, and the formula gives $(9-3+4)\cdot2-1=19$. For $N=2$ it makes $1$ comparison, and $(1-1+4)/2-1=1$. The counts $c(N)$ for $N=2,\ldots,16$ are $1,3,5,9,12,16,19,26,31,37,41,48,53,59,63$, and $c(32)=191$. The formula $(t^2-t+4)2^{t-2}-1$ gives $1,5,19,63,191$ for $t=1,\ldots,5$, as found. The least possible number of comparisons for $N=8$ is $\lceil\lg8!\rceil=16$, and the method uses $19$.
 
@@ -172,7 +170,7 @@ Take $N=8$ and $44,21,63,18,52,30,9,71$. The table shows each phase with its pai
 
 The run has $19$ comparisons ($4+4+2+4+2+3$), which is $c(8)$.
 
-Correctness is the theorem above, with the checks described there. The invariant behind it is that after the rounds for $p=2^{t-1},\ldots,p_0$ the file is $p_0$-ordered, so that after the round for $p=1$ it is sorted. The run shows it: after the first two rounds the file is $2$-ordered, with the chains $9,44,52,63$ and $18,21,30,71$ in the positions of even and odd index.
+Correctness is Theorem C5.5.2.2.5. The invariant behind it is that after the rounds for $p=2^{t-1},\ldots,p_0$ the file is $p_0$-ordered, so that after the round for $p=1$ it is sorted. The run shows it: after the first two rounds the file is $2$-ordered, with the chains $9,44,52,63$ and $18,21,30,71$ in the positions of even and odd index.
 
 The cost is $c(N)$ comparisons for every input, with $c(2^t)=(t^2-t+4)2^{t-2}-1$, and $O(N(\lg N)^2)$ in general. The number of exchanges depends on the input. The mean number of exchanges for $N=2,\ldots,8$ is $1/2,7/6,7/3,49/15,71/15,433/70,124/15$ and the largest is $1,2,5,6,10,13,19$.
 

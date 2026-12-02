@@ -41,7 +41,7 @@ The definition fixes the order in which the records are taken. Other orders are 
 
 Two numbers, to be defined next, decide the cost of the sort: how many records go to the front, and how many pairs are out of order.
 
-**Definition C5.5.2.1.2 (new minima and inversions of a key sequence).** For keys $K_1,\ldots,K_N$, a position $j\ge2$ is a new minimum if $K_j<K_i$ for all $i<j$. The number of new minima is $A$. The number of inversions is $B$, the number of pairs $i<j$ with $K_i>K_j$.
+**Definition C5.5.2.1.2 (new minima and inversions of a key sequence, added by C5).** For keys $K_1,\ldots,K_N$, a position $j\ge2$ is a new minimum if $K_j<K_i$ for all $i<j$. The number of new minima is $A$. The number of inversions is $B$, the number of pairs $i<j$ with $K_i>K_j$.
 
 Node: 5.2.1-def-minima · Lean: `TAOCP.S5_2_1.invs`
 
@@ -100,7 +100,7 @@ How close to optimal is this? The table compares the worst-case count with $\lce
 
 The saving in comparisons is large and grows with $N$: at $N=1000$ binary insertion needs 8977 comparisons in the worst case where straight insertion needs 250742 on average. The remaining question is whether the moves can be reduced, and the answer is to let the block grow at both ends.
 
-**Theorem C5.5.2.1.5 (moves of two-way insertion).** Let two-way insertion sort $N$ distinct keys, with the first key as the pivot. The number of moves of records is the number of inversions among the keys larger than the pivot, plus the number of pairs among the keys smaller than the pivot that arrive in increasing order. For a random order of the keys the mean is $(N-1)(N-2)/6$.
+**Theorem C5.5.2.1.5 (moves of two-way insertion, added by C5).** Let two-way insertion sort $N$ distinct keys, with the first key as the pivot. The number of moves of records is the number of inversions among the keys larger than the pivot, plus the number of pairs among the keys smaller than the pivot that arrive in increasing order. For a random order of the keys the mean is $(N-1)(N-2)/6$.
 
 Node: 5.2.1-thm-two-way-moves · Lean: not yet stated
 
@@ -112,7 +112,7 @@ For $N=3$ the means are $1/3$ for two-way and $3/2$ for straight insertion. The 
 
 A choice of side that depends on the data does better, though it needs a different calculation.
 
-**The shorter side.** Let each new record go into the circular block and shift the records on the shorter side of its place. For a random order of $N$ distinct keys the mean number of moves is $$\sum_{j=2}^N\frac1j\Bigl\lfloor\frac{(j-1)^2}4\Bigr\rfloor=\frac{N^2}8+O(N).$$
+**The shorter side (added by the handbook).** Let each new record go into the circular block and shift the records on the shorter side of its place. For a random order of $N$ distinct keys the mean number of moves is $$\sum_{j=2}^N\frac1j\Bigl\lfloor\frac{(j-1)^2}4\Bigr\rfloor=\frac{N^2}8+O(N).$$
 
 *Proof.* When record $j$ arrives, the number $k$ of smaller keys among the $j-1$ earlier ones is uniform on $0,\ldots,j-1$, and the shorter side has $\min(k,j-1-k)$ records. For $m=j-1$, $\sum_{k=0}^m\min(k,m-k)=\lfloor m^2/4\rfloor$: for even $m=2h$ the sum is $2\binom h2+h=h^2$, and for odd $m=2h+1$ it is $2\binom{h+1}2=h^2+h$. Each term $\lfloor(j-1)^2/4\rfloor/j$ differs from $j/4$ by $O(1)$, and $\sum_{j\le N}j/4=N^2/8+O(N)$. $\square$
 
@@ -190,7 +190,7 @@ The invariant of the search is that the place of $x$ in the sorted prefix is alw
 
 The search takes between $\lfloor\lg j\rfloor$ and $\lceil\lg j\rceil$ comparisons for record $j$. The total is at most $N\lceil\lg N\rceil-2^{\lceil\lg N\rceil}+1$ by Theorem C5.5.2.1.4. The shift takes $j-lo$ moves, which is the number of larger earlier records, so the total is $B$ moves again.
 
-**Algorithm C5.5.2.1.8 (two-way insertion with a fixed pivot, a variant of TAOCP Section 5.2.1).** Input: records $R_1,\ldots,R_N$ with distinct or equal keys. Output: the records in order in a circular array $S$ of $N$ cells.
+**Algorithm C5.5.2.1.8 (two-way insertion with a fixed pivot, a variant added by the handbook of the method of TAOCP Section 5.2.1).** Input: records $R_1,\ldots,R_N$ with distinct or equal keys. Output: the records in order in a circular array $S$ of $N$ cells.
 
 Node: 5.2.1-alg-two-way · Lean: not yet stated
 

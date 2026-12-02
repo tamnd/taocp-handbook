@@ -16,7 +16,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A Young tableau is a table of different numbers in rows of weakly decreasing length, with every row and every column increasing. It looks like a toy, yet the pairs of tableaux of one shape are in one-to-one correspondence with the permutations, and this has consequences far beyond the toy. Inverting a permutation swaps the two tableaux of its pair, and the permutations equal to their own inverses are the ones whose two tableaux coincide. That gives the number of involutions at once, and it connects the shape of the tableaux to the longest increasing subsequence, a quantity that every analysis of insertion sorting has to meet.
+A Young tableau is a table of different numbers in rows of weakly decreasing length, with every row and every column increasing. The pairs of tableaux of one shape are in one-to-one correspondence with the permutations. Inverting a permutation swaps the two tableaux of its pair, and the permutations equal to their own inverses are the ones whose two tableaux coincide. That gives the number of involutions at once, and it connects the shape of the tableaux to the longest increasing subsequence.
 
 Two procedures carry the whole theory: insertion of a number into a tableau by bumping, and the deletion that undoes it. This chapter defines the tableau, counts the tableaux of a shape by a recurrence, builds the correspondence of Theorem C5.5.1.4.6 from the two procedures, and proves its symmetry, Theorem C5.5.1.4.9, by following the first row of each tableau and then handling the other rows by induction. The corollary that closes the proofs counts the involutions and shows that the squares of the numbers of tableaux of each shape add up to $n!$.
 
@@ -24,7 +24,7 @@ Two procedures carry the whole theory: insertion of a number into a tableau by b
 
 A shape is a list of row lengths $n_1\ge n_2\ge\cdots\ge n_m>0$, and a tableau of this shape is a filling of the cells by $n=n_1+\cdots+n_m$ different numbers that increase along each row to the right and down each column.
 
-To insert a number $x$, put it in row 1 in place of the smallest entry that is larger than $x$. That entry is bumped down into row 2 and treated the same way. If a row has no entry larger than the number that arrives, the number goes to the end of the row, and the process stops. The rule is forced by the wish to keep rows increasing while changing as little as possible, and it adds exactly one cell to the shape, at the end of a row.
+To insert a number $x$, put it in row 1 in place of the smallest entry that is larger than $x$. That entry is bumped down into row 2 and treated the same way. If a row has no entry larger than the number that arrives, the number goes to the end of the row, and the process stops. The rule keeps every row increasing, and it adds exactly one cell to the shape, at the end of a row.
 
 A procedure that adds a cell can be undone if the cell is known. Run the steps backwards: the entry in that cell moves up into the row above, where it replaces the largest entry that is smaller than it, and so on up to row 1. The entry that leaves row 1 is the number that was inserted.
 
@@ -33,8 +33,6 @@ Now insert $a_1,a_2,\ldots,a_n$ into an empty tableau in this order, and record 
 Why does exchanging the two tableaux invert the permutation? The number that an element finds in row 1 depends only on the longest increasing chain that ends at it, and that chain length is symmetric in the two lines of the two-line array of the permutation. That is the heart of the symmetry, and it settles row 1; the other rows then follow because they are the same construction applied to the numbers that were bumped.
 
 ### Definitions, results and proofs
-
-Everything rests on a precise notion of shape and tableau, so these come first.
 
 **Definition C5.5.1.4.1 (tableau and shape, TAOCP Section 5.1.4).** A shape of size $n\ge0$ is a sequence of integers $\lambda=(n_1,\ldots,n_m)$ with $n_1\ge n_2\ge\cdots\ge n_m\ge1$ and $n_1+\cdots+n_m=n$. The cell $(i,j)$ lies in row $i$ and column $j$, and it belongs to the shape if $1\le i\le m$ and $1\le j\le n_i$. A tableau of shape $\lambda$ on a set $X$ of $n$ different numbers puts each element of $X$ in one cell of the shape, so that $T_{ij}<T_{i,j+1}$ and $T_{ij}<T_{i+1,j}$ whenever both cells belong to the shape. A cell of the shape is a corner if neither $(i,j+1)$ nor $(i+1,j)$ belongs to the shape. The empty shape has the empty tableau, and $n=0$ is allowed.
 
@@ -160,7 +158,7 @@ The correspondence is a bijection, but it is not yet clear why the two tableaux 
 
 Node: 5.1.4-lem-classes · Lean: not yet stated
 
-The chain form is what matters. It depends on the columns of the array only through the relation "$q_j<q_i$ and $p_j<p_i$", and that relation does not change when the two lines of the array are exchanged; this is the fact that Theorem C5.5.1.4.9 uses. The number of classes is the length of row 1, so it is also the length of the longest increasing chain of $p$. The proof follows the first row as it evolves.
+The chain form is what matters. It depends on the columns of the array only through the relation "$q_j<q_i$ and $p_j<p_i$", and that relation does not change when the two lines of the array are exchanged; this is the fact that Theorem C5.5.1.4.9 uses. The number of classes is the length of row 1, so it is also the length of the longest increasing chain of $p$.
 
 *Proof.* Induction on $i$. Suppose that after the insertions $1,\ldots,i-1$ the entry in column $c$ of row 1 is $R_c$, the latest inserted element of class $c$, and $R_1<\cdots<R_m$. A later element of a class lands in an occupied column and replaces a larger entry, so the elements of a class decrease in time. Now insert $p_i$. Let $m'$ be the number of entries $R_c$ smaller than $p_i$. Then $p_i$ lands in column $m'+1$, so $c_i=m'+1$. Let $j<i$ with $p_j<p_i$. Then $R_{c_j}\le p_j<p_i$, because $R_{c_j}$ is $p_j$ or a later, smaller element of its class. So $c_j\le m'$. If $m'\ge1$, then $R_{m'}$ is an element $j<i$ with $p_j<p_i$ and $c_j=m'$. So $\max\{c_j\}=m'$. The chain form follows by induction from the same recurrence. For the last claim: the first element of class $t$ appends a cell to row 1 and records its $q$ there, and later elements of the class add no cell to row 1. The entry that remains in column $t$ is the last element of the class, the smallest. $\square$
 
@@ -252,7 +250,9 @@ The input of the backward example above gives $a=2\,4\,1\,3$. The cells of $Q=\b
 
 The invariant is that before step $k$, $P$ and $Q$ are the pair of the permutation $a_1\ldots a_k$ (on the numbers still present); the step is the backward half of the proof of Theorem C5.5.1.4.6. The cost is like that of Algorithm C5.5.1.4.11: at most $n$ deletions with at most one search per row of $P$ each, in all $O(n^2)$ steps by scanning the rows, and fewer with a binary search.
 
-The tables below hold the numbers that the theory predicts. The first fills the table of $f(\lambda)$ by Theorem C5.5.1.4.2, one size at a time, and shows all shapes for $n=5$ and $n=6$.
+#### Table 1: the number of tableaux of each shape
+
+The table of $f(\lambda)$ is filled by Theorem C5.5.1.4.2, one size at a time. For $n=5$ and $n=6$ it shows all shapes.
 
 | $n$ | Shapes and the number $f(\lambda)$ of tableaux |
 |---|---|
@@ -261,7 +261,9 @@ The tables below hold the numbers that the theory predicts. The first fills the 
 
 The squares of the entries add to $1+16+25+36+25+16+1=120=5!$ for $n=5$, and to $1+25+81+100+25+256+100+25+81+25+1=720=6!$ for $n=6$, as Corollary C5.5.1.4.10(a) requires.
 
-The second table lists, for each $n$, the number of shapes, the sum of the numbers $f(\lambda)$ and the sum of their squares, and compares them with $t_n$ from the recurrence of Corollary C5.5.1.4.10(c) and with $n!$.
+#### Table 2: sum of squares and involutions
+
+For each $n$ the table lists the number of shapes, the sum of the numbers $f(\lambda)$ and the sum of their squares, and compares them with $t_n$ from the recurrence of Corollary C5.5.1.4.10(c) and with $n!$.
 
 | $n$ | Shapes | Largest $f(\lambda)$ | $\sum f(\lambda)$ | $t_n$ | $\sum f(\lambda)^2$ | $n!$ |
 |---|---|---|---|---|---|---|
@@ -280,7 +282,7 @@ The columns $\sum f(\lambda)$ and $t_n$ agree, which is part (b), and so do $\su
 
 ### The exercises
 
-Start with Exercise 1, which carries out the correspondence on a nine-column array, and Exercise 2, which proves the chain description of the class of a column from Lemma C5.5.1.4.7; between them they test whether the insertion rule and the classes are understood. Exercises 5 and 7 test the symmetry: the reversed permutation gives the transposed tableau, so the first column measures the longest decreasing subsequence just as row 1 measures the longest increasing one. Exercise 6 asks what the odd columns of the tableau of an involution say about the permutation, and Exercises 8 and 9 use shapes to build permutations with no long monotone subsequence. Exercises 3 and 4 look at the correspondence from the side of a table of lines and of exchanges of neighbours, and Exercise 4, rated 30, is the hardest of this group. The exercises from 10 on belong with the next chapter and are guided there.
+Start with Exercise 1, which carries out the correspondence on a nine-column array, and Exercise 2, which proves the chain description of the class of a column from Lemma C5.5.1.4.7. Exercises 5 and 7 read a permutation backwards: the reversed permutation gives the transposed tableau, so the first column measures the longest decreasing subsequence just as row 1 measures the longest increasing one. Exercise 6 asks what the odd columns of the tableau of an involution say about the permutation, and Exercises 8 and 9 build and count the permutations of $n^2$ elements with no monotone subsequence longer than $n$. Exercises 3 and 4 look at the correspondence from the side of a table of lines and of exchanges of neighbours, and Exercise 4, rated 30, is the hardest of this group. The exercises from 10 on belong with the next chapter and are guided there.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|

@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Earlier sections of the book met permutations in three places: when they were constructed, when their cycles and products were needed, and when their runs were studied. Section 5.1 begins by saying that permutations are the data of a sort, and it adds further properties before turning to files with equal elements. Its opening page has little new mathematics, so this chapter does the useful thing with it: it fixes the exact terms that the later chapters use, proves the one theorem that links two ways of looking at a permutation, and gives the cycle algorithm and the tables that the later counts can be checked against.
+Earlier sections of the book met permutations in three places: when they were constructed, when their cycles and products were needed, and when their runs were studied. Section 5.1 begins by saying that permutations are the data of a sort, and it adds further properties before turning to files with equal elements. Its opening page has little new mathematics, so this chapter fixes the exact terms that the later chapters use, proves the one theorem that links two ways of looking at a permutation, and gives the cycle algorithm and tables of small cases for the later counts.
 
 ### The ideas
 
@@ -37,7 +37,7 @@ The count holds because $a_1$ can be chosen in $n$ ways, then $a_2$ in $n-1$ way
 
 Regarded as functions, permutations can be composed, undone and decomposed into loops, and these three operations need names before any statistic can be defined.
 
-**Definition C5.5.1.2 (inverse, product, cycles and sign, TAOCP Section 5.1).** The inverse $a^{-1}$ of $a$ satisfies $a^{-1}(a(i))=i$ for all $i$. The product $a\circ b$ is the permutation $i\mapsto a(b(i))$. A cycle of $a$ is a list $(i_1\,i_2\ldots i_k)$ with $a(i_1)=i_2$, $a(i_2)=i_3$, $\ldots$, $a(i_k)=i_1$, where the elements are different. Each element lies in exactly one cycle, which has length $1$ for a fixed point. If $a$ has $c$ cycles, its sign is $\operatorname{sgn}(a)=(-1)^{n-c}$. A permutation with $a\circ a$ equal to the identity is an involution.
+**Definition C5.5.1.2 (inverse, product, cycles and sign, TAOCP Section 5.1, added by C5 as a block).** The inverse $a^{-1}$ of $a$ satisfies $a^{-1}(a(i))=i$ for all $i$. The product $a\circ b$ is the permutation $i\mapsto a(b(i))$. A cycle of $a$ is a list $(i_1\,i_2\ldots i_k)$ with $a(i_1)=i_2$, $a(i_2)=i_3$, $\ldots$, $a(i_k)=i_1$, where the elements are different. Each element lies in exactly one cycle, which has length $1$ for a fixed point. If $a$ has $c$ cycles, its sign is $\operatorname{sgn}(a)=(-1)^{n-c}$. A permutation with $a\circ a$ equal to the identity is an involution.
 
 Node: 5.1-def-inverse-product · Lean: not yet stated
 
@@ -49,7 +49,7 @@ The cycles show how the sign behaves. For $a$ the path is $1\to3\to4\to5\to2\to1
 
 The sign has been defined by cycles, but a sort never sees cycles; it sees pairs out of order. The next theorem says that the two descriptions give the same number.
 
-**Theorem C5.5.1.3 (the sign is the parity of the inversions).** For every permutation $a$ of $\{1,\ldots,n\}$ with $c$ cycles and $\operatorname{inv}(a)$ inversions, $(-1)^{n-c}=(-1)^{\operatorname{inv}(a)}$. Here an inversion is a pair $i<j$ with $a_i>a_j$ (Section 5.1.1 studies the number of inversions).
+**Theorem C5.5.1.3 (the sign is the parity of the inversions, added by C5).** For every permutation $a$ of $\{1,\ldots,n\}$ with $c$ cycles and $\operatorname{inv}(a)$ inversions, $(-1)^{n-c}=(-1)^{\operatorname{inv}(a)}$. Here an inversion is a pair $i<j$ with $a_i>a_j$ (Section 5.1.1 studies the number of inversions).
 
 Node: 5.1-thm-sign-inversions · Lean: not yet stated
 
@@ -69,7 +69,7 @@ Let $d(a)$ be the parity of $\operatorname{inv}(a)+(n-c(a))$. By the two facts, 
 
 The cycles are cheap to find, and doing it once by hand gives the sign without counting a single inversion.
 
-**Algorithm C5.5.1.4 (the cycles and the sign of a permutation).** Input: a permutation $a_1\ldots a_n$. Output: its cycles and its sign.
+**Algorithm C5.5.1.4 (the cycles and the sign of a permutation, added by C5).** Input: a permutation $a_1\ldots a_n$. Output: its cycles and its sign.
 
 Node: 5.1-alg-cycles · Lean: not yet stated
 

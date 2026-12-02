@@ -21,11 +21,9 @@ The scan gets shorter if the records are first dealt into $M$ lists by the leadi
 
 ### The ideas
 
-**Insert from the right.** Take the records from $R_{N-1}$ down to $R_1$. The sorted list holds $R_{j+1},\ldots,R_N$, and $R_j$ is placed in it by a scan from the smallest key. The scan passes the later records that are smaller than $R_j$. So the number of comparisons for $R_j$ is the number of later smaller keys plus one, and the plus one is missing when $R_j$ is larger than every later key and the scan runs off the end.
+A linked list can be scanned in one direction only, from its first and smallest key, so it is natural to take the records from $R_{N-1}$ down to $R_1$. When $R_j$ comes, the sorted list holds $R_{j+1},\ldots,R_N$, and the scan passes the later records that are smaller than $R_j$. So the number of comparisons for $R_j$ is the number of later smaller keys plus one, and the plus one is missing when $R_j$ is larger than every later key and the scan runs off the end. These records, larger than all later ones, are the right-to-left maxima; if $A$ is their number without the last record, the comparisons are $B+(N-1)-A$, with $B$ the number of inversions. This is the count of straight insertion with $A$ mirrored, and it has the same mean $N(N-1)/4+N-H_N$.
 
-**Right-to-left maxima.** The records that are larger than all later records are the right-to-left maxima. Their number, without the last record, is $A$. The comparisons are $B+(N-1)-A$, with $B$ the number of inversions. This has the form of straight insertion, with a mirrored $A$, and the same mean $N(N-1)/4+N-H_N$.
-
-**Several lists.** Deal the records into $M$ lists by $\lfloor MK/K_{\max}\rfloor$ or a similar rule that keeps the lists in key order, and insert each record into its own list. The scan lengths depend on the list sizes only, and the lists are joined at the end by walking through them in order.
+The scans are long because a single list holds every record. Deal the records instead into $M$ lists by $\lfloor MK/K_{\max}\rfloor$ or a similar rule that keeps the lists in key order, and insert each record into its own list. The scan lengths then depend on the list sizes only, and at the end the lists are joined by walking through them in order.
 
 ### Definitions, results and proofs
 
@@ -43,7 +41,7 @@ For the keys $37,12,48,20,25,6,31$ there are $B=12$ inversions and one right-to-
 
 With the cost of one list known, the cost of $M$ lists is a mean over the sizes of the lists.
 
-**Theorem C5.5.2.1.17 (the mean cost of multiple lists, TAOCP Section 5.2.1, with the harmonic sum in closed form).** Let $N$ keys be independent, each falling in list $k$ with probability $1/M$, and let each list be sorted by list insertion. The mean number of inversions is $E[B]=N(N-1)/(4M)$, and the mean number of comparisons is $$N(N-1)/(4M)+N-M\,\mathcal H,\qquad\mathcal H=\sum_{k=1}^N\frac{1-q^k}k,\ q=1-\frac1M.$$ For $N/M$ large, $\mathcal H=H_N-\ln M+o(1)$.
+**Theorem C5.5.2.1.17 (the mean cost of multiple lists, TAOCP Section 5.2.1, with the harmonic sum added by C5).** Let $N$ keys be independent, each falling in list $k$ with probability $1/M$, and let each list be sorted by list insertion. The mean number of inversions is $E[B]=N(N-1)/(4M)$, and the mean number of comparisons is $$N(N-1)/(4M)+N-M\,\mathcal H,\qquad\mathcal H=\sum_{k=1}^N\frac{1-q^k}k,\ q=1-\frac1M.$$ For $N/M$ large, $\mathcal H=H_N-\ln M+o(1)$.
 
 Node: 5.2.1-thm-multiple-lists-mean · Lean: not yet stated
 
