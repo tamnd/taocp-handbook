@@ -15,55 +15,55 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-How many nodes does a trie of $N$ random keys have, and how many digits does a search read? This part answers both questions. First it shows that the nodes of a binary trie are the partitioning stages of radix exchange sort, so that the analysis of the trie is also the analysis of that sort. Then it solves the recurrences in two separate steps. The generating function step turns each recurrence into an exact alternating sum. The asymptotic step turns the sum into a contour integral and reads the answer from its residues. Each result has a table of exact values next to it.
+A trie of $N$ random keys has how many nodes, and a search in it reads how many digits? Two facts make the questions easy to attack. First, the nodes of a binary trie are exactly the partitioning stages of radix exchange sort, so the same numbers also count the work of that sort. Second, the recurrences for the means have a self-similar form, which a Poisson transform turns into a functional equation that can be solved in one line. The solution is an exact alternating sum, and a contour integral turns the sum into an asymptotic formula by residues. Tables of exact values stand beside each result, so that the reader can see the formula and the numbers agree.
 
 ### The ideas
 
-**The model.** The $N$ keys have independent digits, each digit uniform over $\{0,\ldots,M-1\}$, and the digit strings are long enough that the keys are distinct. Then the number of keys that go to a given subtree of the root is a binomial variable with the parameters $N$ and $1/M$, and the subtree is again a random trie of that many keys.
+The model is the usual one. The $N$ keys have independent digits, each uniform over $\{0,\ldots,M-1\}$, and the strings are long enough for the keys to be distinct. Then the number of keys that go to a given subtree of the root is binomial with the parameters $N$ and $1/M$, and the subtree is again a random trie of that many keys. This is what makes recurrences possible.
 
-**Three costs.** $A_N$ is the mean number of internal nodes. $C_N$ is the mean total number of digit inspections of the $N$ successful searches, so $C_N/N$ is the mean cost of a successful search. $U_N$ is the mean number of digits read by a failing search for a random argument, for $M=2$. All three are $0$ for $N\le1$.
+Three costs are studied. $A_N$ is the mean number of internal nodes. $C_N$ is the mean total number of digit inspections of the $N$ successful searches, so $C_N/N$ is the mean cost of a successful search. $U_N$ is the mean number of digits read by a failing search for a random argument, for $M=2$. All three are $0$ for $N\le1$.
 
-**The generating function step.** Multiply a recurrence of the form $x_N=t_N+\sum_k(\ldots)x_k$ by $e^{-z}z^N/N!$ and add. The sum over $N$ turns the binomial coefficients into a functional equation $\tilde x(z)=\tau(z)+M\tilde x(z/M)$ for the function $\tilde x(z)=e^{-z}\sum x_Nz^N/N!$. This equation is solved by a series in $z/M^j$, and a coefficient extraction gives $x_N$ as a finite alternating sum.
+The recurrences have the shape $x_N=t_N+\sum_k(\ldots)x_k$ with binomial weights. Multiply by $e^{-z}z^N/N!$ and add over $N$: the sum over $N$ turns the binomial weights into a functional equation $\tilde x(z)=\tau(z)+M\tilde x(z/M)$ for the function $\tilde x(z)=e^{-z}\sum x_Nz^N/N!$. The equation is solved by a series in $z/M^j$, and a coefficient extraction gives $x_N$ as a finite alternating sum.
 
-**The asymptotic step.** An alternating sum $\sum(-1)^n\binom Nn f(n)$ is a contour integral of $f(s)$ times a beta function. Moving the contour to the right replaces the integral by residues. The residue at $s=1$ gives the main term. The poles at the points $1+2\pi ik/\ln M$ give a series of tiny oscillating terms.
+Such a sum is useless for large $N$, since its terms are huge and cancel, but it is the integral of $f(s)$ times a beta function around the integers $2,\ldots,N$. Moving the contour to the right replaces the integral by residues. The residue at $s=1$ gives the main term, and the poles at the points $1+2\pi ik/\ln M$ give a series of tiny oscillating terms.
 
 ### Definitions, results and proofs
+
+The three costs need a precise definition, with the convention for a failing search.
 
 **Definition C6.6.3.15 (random trie).** A random $M$-ary trie of $N$ keys is the trie of $N$ keys whose digits are independent and uniform over $\{0,\ldots,M-1\}$; $A_N$ is the mean number of its internal nodes, $C_N$ is the mean of the sum over its keys of the number of digits read to find the key, and, for $M=2$, $U_N$ is the mean number of digits read by a search for a further random key that is not in the trie.
 
 Node: 6.3-def-random-trie · Lean: not yet stated
 
-*Explanation.* By the lemma of the first file, $C_N$ is the sum over the internal nodes of the number of keys below the node. A trie with $0$ or $1$ key has no internal node, so $A_0=A_1=C_0=C_1=U_0=U_1=0$. For a failing search the digit read at the last internal node is the last digit read, and the empty cell or the single leaf that follows costs no further digit.
+By Lemma C6.6.3.2, $C_N$ is the sum over the internal nodes of the number of keys below the node. A trie with $0$ or $1$ key has no internal node, so $A_0=A_1=C_0=C_1=U_0=U_1=0$. In a failing search the digit read at the last internal node is the last digit read, because the empty cell or the single leaf that follows costs no further digit.
 
-*Example.* For $N=2$ and $M=2$ the first digits of the two keys differ with probability $\frac12$. Then the trie has one internal node. If they agree, the trie has a node and its subtree is again a random trie of $2$ keys. So $A_2=1+\frac12A_2$ and $A_2=2$. Each key is read at every node, so $C_2=2A_2=4$.
+For $N=2$ and $M=2$ the first digits of the two keys differ with probability $\frac12$, and then the trie has one internal node. If they agree, the trie has a root and its only subtree is again a random trie of $2$ keys. So $A_2=1+\frac12A_2$ and $A_2=2$. Each key is read at every node, so $C_2=2A_2=4$. For $M=4$ the first digits agree with probability $\frac14$, so $A_2=1+\frac14A_2$ and $A_2=\frac43$; this is the recurrence below with $A_2=1+M^{-1}A_2$.
 
-*Example.* For $N=2$ and $M=4$ the first digits agree with probability $\frac14$, so $A_2=1+\frac14A_2$ and $A_2=\frac43$. By the recurrence below, $A_2=1+M^{-1}A_2$ is the same equation.
+Before solving the recurrences, the connection with sorting shows that the numbers are worth the effort.
 
 **Theorem C6.6.3.16 (trie and radix exchange).** For a set $S$ of $N$ distinct bit strings, the subfiles with at least two records that radix exchange sort partitions correspond one to one to the internal nodes of the binary trie of $S$, a subfile of $m$ records to a node with $m$ keys below it, so that the number of partitioning stages is the number of internal nodes and the number of bit inspections, when each stage inspects one bit of each record of its subfile, is the sum over the keys of the digits read by the trie search for the key.
 
 Node: 6.3-thm-radix-exchange · Lean: not yet stated
 
-*Explanation.* The sorting method looks at the first bit and splits the file into the records with $0$ and those with $1$, then does the same with each part on the next bit, and stops on a part with fewer than two records. The theorem says that this recursion is the shape of the trie. So $A_N$ and $C_N$ computed below are, for random keys, the mean number of partitioning stages and the mean number of bit inspections of radix exchange.
+The sorting method looks at the first bit and splits the file into the records with $0$ and those with $1$, then does the same with each part on the next bit, and stops on a part with fewer than two records. The theorem says that this recursion has the shape of the trie. So $A_N$ and $C_N$, computed below, are for random keys the mean number of partitioning stages and the mean number of bit inspections of radix exchange.
 
-*Proof plan.* Both objects are defined by the same recursion on the level and on the set. Induction on the size of the set gives the bijection, and a count of the stages that a key takes part in gives the inspections.
+Run radix exchange on the six keys of the first file, $10110100$, $00101110$, $10010011$, $01100101$, $10111001$, $00101001$. The stages, each with the prefix of its subfile and its size, are $\varepsilon:6$, $0:3$, $00:2$, $001:2$, $0010:2$, $00101:2$, $1:3$, $10:3$, $101:2$, $1011:2$. There are $10$ stages, the $10$ internal nodes of the trie, and the sizes add to $27$, the number of digit inspections of the trie for the six keys. For $\{000,001,011,110\}$ the stages are $\varepsilon:4$, $0:3$, $00:2$, so there are $3$ stages, $3$ internal nodes and $4+3+2=9$ inspections, as in the first file.
 
-*Example.* Run radix exchange on the six keys of the first file, $10110100$, $00101110$, $10010011$, $01100101$, $10111001$, $00101001$. The stages, with the prefix of the subfile and its size, are $\varepsilon:6$, $0:3$, $00:2$, $001:2$, $0010:2$, $00101:2$, $1:3$, $10:3$, $101:2$, $1011:2$. These are $10$ stages, the $10$ internal nodes of the trie. The sizes add to $27$, the number of digit inspections of the trie for the six keys.
+The proof is the observation that the sort and the trie are built by the same recursion on the level and on the set of records.
 
-*Example.* For $\{000,001,011,110\}$ the stages are $\varepsilon:4$, $0:3$, $00:2$. There are $3$ stages, $3$ internal nodes, and $4+3+2=9$ inspections, as in the first file.
+*Proof.* Radix exchange sort of a set $S$ at the level $l$, where all records of $S$ agree in the first $l$ bits, does nothing if $|S|\le1$. Otherwise it is one stage on the bit $l+1$ with $|S|$ inspections, and it applies the sort at the level $l+1$ to $S_0$ and to $S_1$, the records with the bit $l+1$ equal to $0$ and to $1$. The trie $T(S,l)$ is empty or a leaf if $|S|\le1$, and otherwise it is an internal node with the subtrees $T(S_0,l+1)$ and $T(S_1,l+1)$. The two recursions have the same shape, so by induction on $|S|$ the stages of the sort are the internal nodes of the trie, each with the same set of records. Each internal node of $T(S,l)$ contributes $|S|$ to the sum of the sizes, so this sum is the sum over the keys of the number of internal nodes above each key, and by Lemma C6.6.3.2 that number is the number of digits read in the search for the key. $\square$
 
-*Proof.* Radix exchange sort of a set $S$ at the level $l$, where all records of $S$ agree in the first $l$ bits, does nothing if $|S|\le1$. Otherwise it is one stage on the bit $l+1$ with $|S|$ inspections, and it applies the sort at the level $l+1$ to $S_0$ and to $S_1$, the records with the bit $l+1$ equal to $0$ and to $1$. The trie $T(S,l)$ of the definition is empty or a leaf if $|S|\le1$, and otherwise it is an internal node with the subtrees $T(S_0,l+1)$ and $T(S_1,l+1)$. The two recursions have the same shape. By induction on $|S|$, the stages of the sort are the internal nodes of the trie, each with the same set of records. Each internal node of $T(S,l)$ contributes $|S|$ to the sum of the sizes, so the sum of the sizes is the sum over the keys of the number of internal nodes above each key. By the lemma of the first file this number is the number of digits read in the search for the key. $\square$
+The exact means come from the recurrences, and they are best stated first as sums.
 
 **Theorem C6.6.3.17 (exact values for tries).** For $N\ge0$ the means of a random $M$-ary trie are $A_N=\sum_{n\ge2}(-1)^n\binom Nn\frac{n-1}{1-M^{1-n}}$ and $C_N=\sum_{n\ge2}(-1)^n\binom Nn\frac{n}{1-M^{1-n}}$, and for $M=2$ also $U_N=\sum_{n\ge2}(-1)^n\binom Nn\frac{n-1}{1-2^{-n}}$.
 
 Node: 6.3-thm-trie-exact · Lean: not yet stated
 
-*Explanation.* These are the exact values, as fractions, for each $N$. The denominators $1-M^{1-n}$ are the reason why the answers have the factor $1/\ln M$ later.
+These are exact values, fractions for each $N$. The denominators $1-M^{1-n}$ are the reason that the asymptotic answers carry a factor $1/\ln M$.
 
-*Proof plan.* (1) Write the recurrences. (2) Move to the Poisson functions $\tilde a$, $\tilde c$, $\tilde u$, which satisfy a functional equation with one unknown. (3) Solve it by a series. (4) Expand in powers of $z$ and read the coefficients back.
+For $M=2$ and $N=2$ the sum has one term, $n=2$: it is $\frac{1}{1-\frac12}=2$ for $A_2$, $\frac{2}{1/2}=4$ for $C_2$ and $\frac1{1-\frac14}=\frac43$ for $U_2$, which agree with the values found by hand above and with the table below. For $N=3$ there are two terms. For $A_3$ they give $\binom32\frac1{1/2}-\binom33\frac{2}{3/4}=6-\frac83=\frac{10}3$; for $C_3$, $\frac{3\cdot2}{1/2}-\frac{3}{3/4}=12-4=8$; for $U_3$, $3\cdot\frac1{3/4}-\frac{2}{7/8}=4-\frac{16}7=\frac{12}7$. The terms are large against the results, and this foreshadows why the sum is a poor way to compute for large $N$.
 
-*Example.* For $M=2$ and $N=2$ the sum has one term, $n=2$, and it is $\binom22\frac{1}{1-\frac12}=2$ for $A_2$, $\frac{2}{1/2}=4$ for $C_2$ and $\frac1{1-\frac14}=\frac43$ for $U_2$. These are the values found directly in the examples above and below.
-
-*Example.* For $M=2$ and $N=3$ the terms are $n=2$ and $n=3$. For $A_3$: $\binom32\frac1{1/2}-\binom33\frac{2}{3/4}=6-\frac83=\frac{10}3$. For $C_3$: $\frac{3\cdot2}{1/2}-\frac{3}{3/4}=12-4=8$. For $U_3$: $3\cdot\frac1{3/4}-\frac{2}{7/8}=4-\frac{16}7=\frac{12}7$. These agree with the table below.
+The idea of the proof is that a Poisson transform turns the binomial weights of a recurrence into a change of scale, $z\mapsto z/M$, so the recurrence becomes an equation in one unknown function that iteration solves; the coefficients of the solution are then read back.
 
 *Proof.* Step 1, the recurrences. The first digit sends each key to one of $M$ subtrees, and the number of keys in a given subtree is $k$ with the probability $\binom Nk(M-1)^{N-k}M^{-N}$. Each of the $M$ subtrees is a random trie of $k$ keys, and the trie has one more internal node, the root, if $N\ge2$. So $A_N=[N\ge2]+M\sum_k\binom Nk(M-1)^{N-k}M^{-N}A_k$. The same argument, with the $N$ keys that pass the root, gives $C_N=N[N\ge2]+M\sum_k\binom Nk(M-1)^{N-k}M^{-N}C_k$. For $M=2$ and a failing search, the first digit of the argument chooses a subtree, and its size is binomial with the parameters $N$ and $\frac12$, so $U_N=[N\ge2]+2^{-N}\sum_k\binom NkU_k$. These equations hold also for $N=0$ and $N=1$ because all the values vanish there.
 
@@ -73,17 +73,17 @@ Step 3, the solution. Repeating the equation $j$ times gives $\tilde a(z)=\sum_{
 
 Step 4, the coefficients. The expansion of $g$ is $g(z)=\sum_{n\ge2}(-1)^n\frac{n-1}{n!}z^n$, because $1-e^{-z}-ze^{-z}$ has the coefficient $(-1)^n\bigl(\frac1{(n-1)!}-\frac1{n!}\bigr)$. The expansion of $h$ is $h(z)=\sum_{n\ge2}(-1)^n\frac n{n!}z^n$. Then $\sum_iM^i(z/M^i)^n=z^n/(1-M^{1-n})$ gives $\tilde a(z)=\sum_{n\ge2}(-1)^n\frac{z^n}{n!}\frac{n-1}{1-M^{1-n}}$. Since $\sum_N\binom Nn z^N e^{-z}/N!=z^n/n!$, multiplying by $e^z$ gives $\sum_NA_N\frac{z^N}{N!}=\sum_N\frac{z^N}{N!}\sum_n\binom Nn(-1)^n\frac{n-1}{1-M^{1-n}}$, and the coefficients of $z^N/N!$ are the formula for $A_N$. The cases $C_N$ and $U_N$ are the same, with $n$ for $n-1$ and, for $U_N$, with $\sum_i2^{-in}=1/(1-2^{-n})$. $\square$
 
+The exact sums give the right numbers for small $N$, and the next theorem says how they grow.
+
 **Theorem C6.6.3.18 (asymptotic values for tries).** For $M\ge2$ and $N\to\infty$, with $L=\ln M$ and $\chi_k=2\pi ik/L$, the means are $A_N=N/L-1/(M-1)+N\delta_A(N)+\eta_A(N)$ with $\eta_A(N)=O(1)$, and $C_N=N\bigl(\log_MN+\gamma/L+\tfrac12\bigr)+N\delta_C(N)+O(1)$, and for $M=2$ also $U_N=\lg N+\frac{\gamma-1}{\ln2}+\frac12+\delta_U(N)+O(1/N)$, where each $\delta$ is a series over $k\ne0$ of terms of size $|\Gamma(\chi_k)|$ times a power of $|\chi_k|$, so a function of $\log_MN$ with period $1$ and tiny amplitude.
 
 Node: 6.3-thm-trie-asymptotic · Lean: not yet stated
 
-*Explanation.* A trie of $N$ keys has about $N/\ln M$ nodes, which is $1.4427N$ for bits, and the search for a key reads about $\log_MN+\gamma/L+\frac12$ digits. The constants of the three formulas are $\kappa=\gamma/\ln2+\frac12\approx1.33275$ for $C_N/N$ and $\lambda=\frac{\gamma-1}{\ln2}+\frac12\approx-0.10995$ for $U_N$. The functions $\delta$ are so small that a table of the sums shows only the main terms. Their size is computed below.
+A trie of $N$ keys has about $N/\ln M$ nodes, which is $1.4427N$ for bits, and the search for a key reads about $\log_MN+\gamma/L+\frac12$ digits. For $M=2$ the constants are $\kappa=\gamma/\ln2+\frac12\approx1.33275$ for $C_N/N$ and $\lambda=\frac{\gamma-1}{\ln2}+\frac12\approx-0.10995$ for $U_N$. The functions $\delta$ are so small that a table of the sums shows only the main terms; their size is computed after the proof.
 
-*Proof plan.* (1) The alternating sums of the previous theorem are the integral of a function $f(s)$ times a beta function around the integers $2,\ldots,N$. (2) Open the contour. The sum is then the sum of the residues at the other poles. (3) The poles are at $s=0$ and $s=1$ and at the points $1+\chi_k$ where $1-M^{1-s}$ vanishes. Compute the residues at $s=1$ and $s=0$, which give the main terms and the constants. (4) The poles with $k\ne0$ give the oscillating terms. The circle at infinity gives nothing, by a decay estimate shown in Step 2. The passage from the exact residue series to the asymptotic form uses $B(N+1,-s)=\Gamma(-s)N^{s}(1+O(1/N))$ at each fixed $s$. (5) This estimate is not uniform in $k$, so Step 5 splits the series at $|y|=N^{1/3}$: Stirling's formula handles the small $|y|$, and a product bound handles the large $|y|$.
+For $M=2$ and $N=1000$ the nodes give $A_N=1441.7$ against $N/\ln2-1=1441.70$. The deviation $A_N-N/\ln2+1$ is about $1\cdot10^{-3}$, and the amplitude of $N\delta_A$ at this size is $1.6\cdot10^{-3}$, so the oscillation accounts for it. For the cost, $C_N/N=11.2978$ against $\lg N+\kappa=11.2985$. The difference $-7\cdot10^{-4}$ is the $O(1)$ term divided by $N$, and that term is $-\frac1{2\ln2}=-0.7213$, which comes from $\psi(N)=\ln N-\frac1{2N}+\cdots$ in Step 3 below.
 
-*Example.* For $M=2$ and $N=1000$: $A_N=1441.7$ against $N/\ln2-1=1441.70$. The deviation $A_N-N/\ln2+1$ is about $1\cdot10^{-3}$, and the amplitude of $N\delta_A$ at this size is $1.6\cdot10^{-3}$.
-
-*Example.* For $M=2$ and $N=1000$: $C_N/N=11.2978$ against $\lg N+\kappa=11.2985$. The difference $-7\cdot10^{-4}$ is the $O(1)$ term divided by $N$. The $O(1)$ term is $-\frac1{2\ln2}=-0.7213$, which comes from $\psi(N)=\ln N-\frac1{2N}+\cdots$ in step 3 below.
+The idea of the proof is to read the alternating sum as a sum of residues, and to see that the poles of $f$ other than $s=0,1$ carry the oscillation. The main terms come from the residues at $s=0$ and $s=1$, the oscillating terms from the poles at $1+\chi_k$ where $1-M^{1-s}$ vanishes, and the circle at infinity contributes nothing. The only delicate point is that the approximation of the beta function by $\Gamma(-s)N^s$ is not uniform in $k$, so the series is split at $|y|=N^{1/3}$.
 
 *Proof.* Step 1, the contour. Let $f$ be analytic in the half plane $\mathrm{Re}\,s>-\frac12$ except at poles, and let $B(N+1,-s)=N!\,\Gamma(-s)/\Gamma(N+1-s)$. Since $\Gamma(-s)/\Gamma(N+1-s)=1/\bigl((-s)(1-s)\cdots(N-s)\bigr)$, the function $B(N+1,-s)$ has simple poles at $s=0,1,\ldots,N$ and no other poles, and the residue at $s=n$ is $-(-1)^n\binom Nn$. So $\mathrm{Res}_{s=n}\,f(s)B(N+1,-s)=-(-1)^n\binom Nnf(n)$ if $f$ is analytic at $n$. The sum $S=\sum_{n=2}^N(-1)^n\binom Nnf(n)$ is the negative of the sum of the residues at $n=2,\ldots,N$.
 
@@ -95,9 +95,9 @@ Step 4, the other poles. The function $1-M^{1-s}$ has its other zeros at $s=1+\c
 
 Step 5, uniformity in $k$. Write $s=1+iy$ with $y=2\pi k/L$, and compare the exact term $\frac{iy}L B(N+1,-1-iy)$ with the term $\frac{iy}L\Gamma(-1-iy)N^{1+iy}$ of $N\delta_A(N)$. For $|y|\le N^{1/3}$, Stirling's formula gives $\ln\Gamma(N+1)-\ln\Gamma(N-iy)=(1+iy)\ln N+O\bigl((1+y^2)/N\bigr)$ uniformly, so the two terms differ by $O\bigl(N\,|y|(1+y^2)|\Gamma(-1-iy)|/N\bigr)$. Since $|\Gamma(-1-iy)|$ decays like $e^{-\pi|y|/2}$, the sum of these differences over $k$ is $O(1)$. For $|y|>N^{1/3}$, bound the two terms one at a time. The product $\Gamma(N-iy)=\Gamma(-1-iy)\prod_{j=-1}^{N-1}(j-iy)$ gives $\bigl|\frac{iy}LB(N+1,-1-iy)\bigr|=\frac{N}{L\sqrt{1+y^2}}\prod_{j=1}^{N-1}\frac j{\sqrt{j^2+y^2}}$. Each factor is at most $1$, and at most $2^{-1/2}$ when $j\le|y|$, so the term is at most $\frac N{L|y|}2^{-\min(\lfloor|y|\rfloor,N-1)/2}$. For $|y|\ge N$ use $j/\sqrt{j^2+y^2}\le j/|y|$ instead, which gives the bound $N!/(L|y|^N)$, summable over $k$ for $N\ge2$. The sum over $|y|>N^{1/3}$ is then $O\bigl(N2^{-N^{1/3}/2}\bigr)+O\bigl(N!\,N^{1-N}\bigr)$, which tends to $0$. The terms of $N\delta_A$ with $|y|>N^{1/3}$ are $O\bigl(N|y|^{-1/2}e^{-\pi|y|/2}\bigr)$ and their sum also tends to $0$. So the exact residue series and $N\delta_A(N)$ differ by $\eta_A(N)=O(1)$. The same argument, with $B(N+1,-1-\chi_k)$ and $B(N+1,-\chi_k)$, gives the $O(1)$ for $C_N$ and the $O(1/N)$ for $U_N$, where the factor $N$ is absent. $\square$
 
-The size of the oscillation is found from $|\Gamma(iy)|^2=\pi/(y\sinh\pi y)$. For $M=2$ the first pair of poles has $y=2\pi/\ln2=9.0647$, and $|\Gamma(iy)|=5.452\cdot10^{-7}$. The pair $k=\pm1$ gives the amplitudes $1.56\cdot10^{-6}$ for $A_N/N$, $1.57\cdot10^{-6}$ for $C_N/N$ and $1.43\cdot10^{-5}$ for $U_N$. The pairs with $|k|\ge2$ are smaller by a factor of about $e^{-\pi y/2}$ or more: the pair $k=\pm2$ is $4.7\cdot10^{-7}$ times the pair $k=\pm1$. So $|\delta_A(N)|\le1.564\cdot10^{-6}$ and $|\delta_C(N)|\le1.574\cdot10^{-6}$, and both bounds are reached to three digits near $N=2^{30}$. The values are computed from the formulas and checked against the recurrences, for example $A_N-N/\ln2+1$ is $-3.5\cdot10^{-4}$, $-2.3\cdot10^{-4}$, $1.1\cdot10^{-3}$, $-4.6\cdot10^{-3}$ for $N=10,100,1000,3000$, while $N\cdot1.56\cdot10^{-6}$ is $4.7\cdot10^{-3}$ at $N=3000$. For $N=10$ and $100$ the relative error of the beta function, of order $y^2/N$ with $y^2\approx82$, is larger than the oscillation. The exact residue series agrees with the deviation to all the digits shown, and $\eta_A(N)$ is $-3.5\cdot10^{-4}$ at $N=10$, stays below $8\cdot10^{-5}$ in absolute value for $N\ge100$, and for large $N$ oscillates with the amplitude $6.5\cdot10^{-5}$, close to $\frac{y^2}2$ times the amplitude of $\delta_A$. For $M=4$ and $M=16$ the oscillation is far larger, because $y=2\pi/\ln M$ is smaller: the ratio $A_N/N$ for $M=16$ is $0.3198$, $0.3311$, $0.3597$ at $N=10,100,1000$, against $1/\ln16=0.3607$ and a correction of $-\frac1{15N}$.
+How small is the oscillation? Its size follows from $|\Gamma(iy)|^2=\pi/(y\sinh\pi y)$. For $M=2$ the first pair of poles has $y=2\pi/\ln2=9.0647$ and $|\Gamma(iy)|=5.452\cdot10^{-7}$, and the pair $k=\pm1$ gives the amplitudes $1.56\cdot10^{-6}$ for $A_N/N$, $1.57\cdot10^{-6}$ for $C_N/N$ and $1.43\cdot10^{-5}$ for $U_N$. The pairs with $|k|\ge2$ are smaller by a factor of about $e^{-\pi y/2}$ or more; the pair $k=\pm2$ is $4.7\cdot10^{-7}$ times the pair $k=\pm1$. So $|\delta_A(N)|\le1.564\cdot10^{-6}$ and $|\delta_C(N)|\le1.574\cdot10^{-6}$, and both bounds are sharp to three digits, because the pair $k=\pm1$ runs through its full amplitude in every period of $\lg N$. In practice the oscillation is invisible in the table, and the exact values show it only through the deviation $A_N-N/\ln2+1$, which is $-3.5\cdot10^{-4}$, $-2.3\cdot10^{-4}$, $1.1\cdot10^{-3}$, $-4.6\cdot10^{-3}$ for $N=10,100,1000,3000$, while $N\cdot1.56\cdot10^{-6}$ is $4.7\cdot10^{-3}$ at $N=3000$. For $N=10$ and $100$ the relative error of the beta function, of order $y^2/N$ with $y^2\approx82$, is larger than the oscillation. The remainder $\eta_A(N)$ is $-3.5\cdot10^{-4}$ at $N=10$, stays below $8\cdot10^{-5}$ in absolute value for $N\ge100$, and for large $N$ oscillates with the amplitude $6.5\cdot10^{-5}$, close to $\frac{y^2}2$ times the amplitude of $\delta_A$. For $M=4$ and $M=16$ the oscillation is far larger, because $y=2\pi/\ln M$ is smaller: the ratio $A_N/N$ for $M=16$ is $0.3198$, $0.3311$, $0.3597$ at $N=10,100,1000$, against $1/\ln16=0.3607$ and a correction of $-\frac1{15N}$.
 
-**The exact values and the main terms, $M=2$.** The columns are $\kappa=\gamma/\ln2+\frac12\approx1.33275$ and $\lambda=\frac{\gamma-1}{\ln2}+\frac12\approx-0.10995$. The values are computed from the recurrences with exact fractions. The fractions that have a denominator up to $1000$ are shown exactly.
+The first table below gives exact values for $M=2$, with $\kappa=\gamma/\ln2+\frac12\approx1.33275$ and $\lambda=\frac{\gamma-1}{\ln2}+\frac12\approx-0.10995$. The exact fractions come from the recurrence of Algorithm C6.6.3.20, and a value is written as a fraction when its denominator is at most $1000$. The columns $N/\ln2$, $\lg N+\kappa$ and $\lg N+\lambda$ are the main terms of the theorem, and the table shows how close they are, already for $N$ below $30$.
 
 | $N$ | $A_N$ | $N/\ln2$ | $C_N/N$ | $\lg N+\kappa$ | $U_N$ | $\lg N+\lambda$ |
 |---|---|---|---|---|---|---|
@@ -117,7 +117,7 @@ The size of the oscillation is found from $|\Gamma(iy)|^2=\pi/(y\sinh\pi y)$. Fo
 | 25 | 35.0672 | 36.0674 | 5.9475 | 5.9766 | 4.5625 | 4.5339 |
 | 30 | 42.2809 | 43.2809 | 6.2155 | 6.2396 | 4.8208 | 4.7969 |
 
-For large $N$ the table is computed by the recurrences in floating point.
+For larger $N$ the recurrences are evaluated in floating point, and the agreement improves.
 
 | $N$ | $A_N/N$ | $1/\ln2$ | $C_N/N$ | $\lg N+\kappa$ | $U_N$ | $\lg N+\lambda$ |
 |---|---|---|---|---|---|---|
@@ -129,13 +129,13 @@ For $M=4$ the ratio $A_N/N$ is $0.69157$, $0.71688$, $0.72079$ at $N=10,100,1000
 
 ### Algorithms and programs
 
+The two algorithms of this part are the sorting method whose stages the trie counts, and the computation that produced the table.
+
 **Algorithm C6.6.3.19 (radix exchange).** Input: an array $R[lo..hi]$ of records whose keys agree in their first $l$ bits. Output: the array sorted by the bits $l+1,l+2,\ldots$.
 
 Node: 6.3-alg-radix-exchange · Lean: not yet stated
 
-*The idea.* Move the records with the bit $l+1$ equal to $0$ to the left and those with $1$ to the right by two pointers, then sort both parts on the next bit.
-
-*The steps.*
+Move the records with the bit $l+1$ equal to $0$ to the left and those with $1$ to the right by two pointers that approach each other, then sort both parts on the next bit.
 
 ```text
 function radix_exchange(R, lo, hi, l):
@@ -150,21 +150,17 @@ function radix_exchange(R, lo, hi, l):
     radix_exchange(R, i,  hi, l+1)
 ```
 
-*Invariant.* At the head of the outer loop, the records $R[lo..i-1]$ have the bit $l+1$ equal to $0$ and the records $R[j+1..hi]$ have it equal to $1$. At the exit $i>j$, and the two zones cover the whole array, so $i=j+1$. The two calls then act on the zero part and on the one part.
+The invariant is that, at the head of the outer loop, the records $R[lo..i-1]$ have the bit $l+1$ equal to $0$ and the records $R[j+1..hi]$ have it equal to $1$. At the exit $i>j$, and the two zones cover the whole array, so $i=j+1$; the two calls then act on the zero part and on the one part. The pointers move towards each other, so the loop ends. If all bits are equal, the call at the next level is on the whole file, but the keys are distinct and the level cannot grow beyond their length.
 
-*Termination.* The pointers move towards each other, and the parts are smaller than the file when both bits occur. If all the bits are equal the call is on the whole file at the next level. Since the keys are distinct, the level grows at most to their length.
+Take the records $000,001,011,110$ at the level $0$. The bits $l+1$ are $0,0,0,1$. The pointer $i$ moves to position $3$ and $j$ moves from $3$ to $2$, so the pointers cross with no swap and the parts are $[0..2]$ and $[3..3]$. On $[0..2]$ at the level $1$ the bits are $0,0,1$, so $i$ stops at $2$ and $j$ moves to $1$, and the parts are $[0..1]$ and $[2..2]$. On $[0..1]$ at the level $2$ the bits are $0,1$, so $i=1$ and $j=0$, and the parts are single records. There were three stages with sizes $4,3,2$, as in the example of Theorem C6.6.3.16.
 
-*A worked run.* Take the records $000,001,011,110$ at the level $0$. The bits $l+1$ are $0,0,0,1$. The pointer $i$ moves to position $3$ and $j$ moves from $3$ to $2$, so the pointers cross with no swap. The parts are $[0..2]$ and $[3..3]$. On $[0..2]$ at the level $1$ the bits are $0,0,1$, so $i$ stops at $2$ and $j$ moves to $1$. The parts are $[0..1]$ and $[2..2]$. On $[0..1]$ at the level $2$ the bits are $0,1$, so $i=1$, $j=0$. The parts are single records. There were three stages with sizes $4,3,2$, as in the example of the theorem.
-
-*Cost.* Each stage inspects each record of its subfile once, plus at most one extra inspection where the pointers meet. By the theorem the mean total is $C_N\approx N\lg N+1.33N$, and the number of stages is $A_N\approx N/\ln2$.
+Each stage inspects each record of its subfile once, plus at most one extra inspection where the pointers meet. By the theorem the mean total is $C_N\approx N\lg N+1.33N$, and the number of stages is $A_N\approx N/\ln2$.
 
 **Algorithm C6.6.3.20 (exact means from the recurrence).** Input: $M$ and $N_{\max}$. Output: $A_N$ for $N\le N_{\max}$ as fractions.
 
 Node: 6.3-alg-trie-exact · Lean: not yet stated
 
-*The idea.* The recurrence contains $A_N$ on both sides, with the weight $M^{1-N}$. Move it to the left.
-
-*The steps.*
+The recurrence contains $A_N$ on both sides, with the weight $M^{1-N}$, so move that term to the left and divide.
 
 ```text
 A[0] <- 0;  A[1] <- 0
@@ -173,11 +169,11 @@ for N <- 2 to Nmax:
     A[N] <- (1 + s / M^(N-1)) / (1 - 1 / M^(N-1))
 ```
 
-*Invariant.* After the pass for $N$, $A[0..N]$ are the exact means for $0,\ldots,N$ keys. The values for $C_N$ and $U_N$ are made in the same way, with $N$ in place of $1$ in the first case.
+After the pass for $N$, the entries $A[0..N]$ are the exact means for $0,\ldots,N$ keys. The values of $C_N$ and $U_N$ are made in the same way, with $N$ in place of $1$ in the first case.
 
-*A worked run.* For $M=2$ and $N=2$: $s=\binom20\cdot1\cdot0+\binom21\cdot1\cdot0=0$, so $A_2=\frac{1}{1-\frac12}=2$. For $N=3$: $s=\binom32\cdot1\cdot A_2=6$ and the other terms vanish, so $A_3=\frac{1+6/4}{1-1/4}=\frac{5/2}{3/4}=\frac{10}3$. For $N=4$: $s=\binom42A_2+\binom43A_3=12+\frac{40}3=\frac{76}3$, so $A_4=\frac{1+\frac{76}{24}}{1-\frac18}=\frac{100}{24}\cdot\frac87=\frac{100}{21}$. These are the entries of the table.
+For $M=2$ and $N=2$ the sum is $s=\binom20\cdot1\cdot0+\binom21\cdot1\cdot0=0$, so $A_2=\frac{1}{1-\frac12}=2$. For $N=3$, $s=\binom32\cdot1\cdot A_2=6$ and the other terms vanish, so $A_3=\frac{1+6/4}{1-1/4}=\frac{5/2}{3/4}=\frac{10}3$. For $N=4$, $s=\binom42A_2+\binom43A_3=12+\frac{40}3=\frac{76}3$, so $A_4=\frac{1+\frac{76}{24}}{1-\frac18}=\frac{100}{24}\cdot\frac87=\frac{100}{21}$. These are the entries of the table.
 
-*Cost.* The pass for $N$ uses $N$ terms, so the table up to $N_{\max}$ costs $O(N_{\max}^2)$ multiplications of numbers with growing denominators. The exact value is the alternating sum of the theorem, which has big terms that cancel, so the recurrence is the safe way to compute a value.
+The pass for $N$ uses $N$ terms, so the table up to $N_{\max}$ costs $O(N_{\max}^2)$ multiplications of numbers with growing denominators. The alternating sum of Theorem C6.6.3.17 has large terms that cancel, so the recurrence is the safe way to compute a value.
 
 ### The exercises
 
@@ -185,8 +181,8 @@ The table of the $45$ exercises of Section 6.3 is in the sixth file.
 
 ### Lean
 
-The file `TAOCP/V3/S6_3.lean` of tamnd/taocp-lean at main (commit 978c0ec) leaves out the mean costs of the section. The recurrences and the theorems of this part are not stated in Lean yet.
+The Lean file for this section does not cover the mean costs. The recurrences, the exact sums and the asymptotic formulas have no Lean statement, so the numbers of this file rest on the proofs above and on the exact computations behind the tables.
 
 ### Notes and history
 
-The link between the trie and radix exchange sort is used in the analysis of the sorting method of 5.2.2. The method of this part, a Poisson transform for the exact formula and a Mellin or contour integral for the asymptotic form, is the method of P5. The oscillating terms with a period of $1$ in $\log_MN$ are typical of all the recurrences that split a file in a fixed ratio. The text of the section says that the two oscillating functions of the binary trie are always less than $10^{-6}$ in absolute value. This is too small: the pair $k=\pm1$ alone has the amplitude $1.573\cdot10^{-6}$ for the cost of a search and $1.564\cdot10^{-6}$ for the number of nodes, so the right bound is $1.6\cdot10^{-6}$. The smaller bound $1.73\cdot10^{-7}$ of the analysis of radix exchange in 5.2.2 is for a function with the factor $\Gamma(-1-\chi_k)$ and no factor $\chi_k$, so it does not transfer.
+The link between the trie and radix exchange sort is used in the analysis of the sorting method of Section 5.2.2. The method of this part, a Poisson transform for the exact formula and a Mellin or contour integral for the asymptotic form, is the method of P5. The oscillating terms with period $1$ in $\log_MN$ are typical of all the recurrences that split a file in a fixed ratio. For the binary trie the two oscillating functions are below $1.6\cdot10^{-6}$ in absolute value, as the pair $k=\pm1$ shows.
