@@ -63,7 +63,7 @@ For the extreme cases, pass $j$ makes at most $j-1$ comparisons, since there are
 
 For the means, the mean of $B$ is $N(N-1)/4$ by the theorem of Section 5.1.1 on the mean number of inversions, and the same theorem gives the variance. Position $j$ is a new minimum when $K_j$ is the least of $K_1,\ldots,K_j$. This holds for $1$ of the $j$ equally likely places of the least key, so the probability is $1/j$, and $E[A]=\sum_{j=2}^N1/j=H_N-1$. The mean of the comparisons follows by linearity. $\square$
 
-For small $N$ the formulas can be checked by running the sort on all $N!$ orders with exact fractions; the table gives the results, which agree with the formulas.
+For small $N$ the table gives the exact means over all $N!$ orders, and they agree with the formulas.
 
 | $N$ | $E[B]$ | $E[A]$ | $E[B+N-1-A]$ | $\operatorname{Var}(B)$ |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ Node: 5.2.1-thm-two-way-moves · Lean: not yet stated
 
 Straight insertion has the mean $N(N-1)/4$ moves, and the ratio of the two means, $2(N-2)/(3N)$, tends to $2/3$, so the variant with a fixed pivot saves one third of the moves. The theorem counts moves only.
 
-For $N=3$ the means are $1/3$ for two-way and $3/2$ for straight insertion. The six orders $123,132,213,231,312,321$ give $0,1,0,0,1,0$ moves of the two-way method, so the mean is $2/6=1/3$. For $132$ the keys $3,2$ above the pivot $1$ are an inversion, and for $312$ the keys $1,2$ below the pivot $3$ arrive in increasing order. For $N=8$ the mean is $7\cdot6/6=7$, against $14$ for straight insertion, and the exact means found by running the method on all orders for $N=2,\ldots,8$ are $0,1/3,1,2,10/3,5,7$, as the formula says.
+For $N=3$ the means are $1/3$ for two-way and $3/2$ for straight insertion. The six orders $123,132,213,231,312,321$ give $0,1,0,0,1,0$ moves of the two-way method, so the mean is $2/6=1/3$. For $132$ the keys $3,2$ above the pivot $1$ are an inversion, and for $312$ the keys $1,2$ below the pivot $3$ arrive in increasing order. For $N=8$ the mean is $7\cdot6/6=7$, against $14$ for straight insertion, and the exact means over all orders for $N=2,\ldots,8$ are $0,1/3,1,2,10/3,5,7$, as the formula says.
 
 *Proof.* The idea is to split the keys at the pivot and count each side as a smaller insertion sort. A key larger than the pivot goes to the upper block, and it shifts the earlier keys of the upper block that are larger than it, so each such pair is an inversion. A key smaller than the pivot goes to the lower block and shifts the earlier keys of the lower block that are smaller, so each such pair arrives in increasing order. This is the first claim. If the pivot has rank $r$ among the $N$ keys, the upper block gets $a=N-r$ keys and the lower block $b=r-1$ keys, and each block receives its keys in a random relative order. A random order of $m$ keys has $m(m-1)/4$ inversions in the mean, and the same mean number of increasing pairs, since reversing the order exchanges the two kinds of pair. So the mean number of moves is $(a(a-1)+b(b-1))/4$. All ranks $r$ are equally likely, so $a$ takes each value $0,\ldots,N-1$ once, and $b=N-1-a$. Then $$\frac1N\sum_{a=0}^{N-1}\frac{a(a-1)+b(b-1)}4=\frac1{2N}\sum_{a=0}^{N-1}a(a-1)=\frac1{2N}\cdot\frac{N(N-1)(N-2)}3=\frac{(N-1)(N-2)}6.\ \square$$
 
@@ -116,7 +116,7 @@ A choice of side that depends on the data does better, though it needs a differe
 
 *Proof.* When record $j$ arrives, the number $k$ of smaller keys among the $j-1$ earlier ones is uniform on $0,\ldots,j-1$, and the shorter side has $\min(k,j-1-k)$ records. For $m=j-1$, $\sum_{k=0}^m\min(k,m-k)=\lfloor m^2/4\rfloor$: for even $m=2h$ the sum is $2\binom h2+h=h^2$, and for odd $m=2h+1$ it is $2\binom{h+1}2=h^2+h$. Each term $\lfloor(j-1)^2/4\rfloor/j$ differs from $j/4$ by $O(1)$, and $\sum_{j\le N}j/4=N^2/8+O(N)$. $\square$
 
-For $N=4,5,6,7$ the means are $5/6,49/30,79/30,823/210$, the same as by running the rule on all orders, against $1,2,10/3,5$ for the fixed pivot. For $N=1000$ the mean is $124626.0$, against $166167$ for the fixed pivot and $249750$ for straight insertion, so the shorter side saves half of the moves of straight insertion, the fixed pivot a third.
+For $N=4,5,6,7$ the means are $5/6,49/30,79/30,823/210$, the exact means over all orders, against $1,2,10/3,5$ for the fixed pivot. For $N=1000$ the mean is $124626.0$, against $166167$ for the fixed pivot and $249750$ for straight insertion, so the shorter side saves half of the moves of straight insertion, the fixed pivot a third.
 
 ### Algorithms and programs
 
@@ -247,7 +247,7 @@ Exercises 1 and 2 are the place to start: they test the stability of straight in
 
 ### Lean
 
-The Lean file models straight insertion on a list of records that are compared through a key, with the new record placed behind the records of equal key. It proves that the result is sorted and a permutation of the input, that the sort is stable, and that the number of moves equals the number of inversions of the list. For a permutation of `Fin n` it proves the mean number of moves, $n(n-1)/4$, and the maximum in the form $2B\le n(n-1)$. So the Lean statement of Theorem C5.5.2.1.3 covers the moves and their mean, and nothing about comparisons: the file has no new minima, no count of comparisons and no mean of $A$ with harmonic numbers. Binary insertion and two-way insertion are not in it either. Exercises 1, 2 and 7 are stated, and 1 and 2 are proved, Exercise 2 by comparing the sort with Mathlib's `List.insertionSort`; Exercise 7 is a statement only.
+The Lean file models straight insertion on a list of records that are compared through a key, with the new record placed behind the records of equal key. It proves that the result is sorted and a permutation of the input, that the sort is stable, and that the number of moves equals the number of inversions of the list. For a permutation of $n$ elements it proves the mean number of moves, $n(n-1)/4$, and the maximum in the form $2B\le n(n-1)$. So the Lean statement of Theorem C5.5.2.1.3 covers the moves and their mean, and nothing about comparisons: the file has no new minima, no count of comparisons and no mean of $A$ with harmonic numbers. Binary insertion and two-way insertion are not in it either. Exercises 1, 2 and 7 are stated, and 1 and 2 are proved, Exercise 2 by comparing the sort with the insertion sort of Mathlib; Exercise 7 is a statement only.
 
 ### Notes and history
 

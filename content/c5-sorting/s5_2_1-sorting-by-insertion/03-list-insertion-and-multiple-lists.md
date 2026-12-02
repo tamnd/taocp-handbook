@@ -51,7 +51,7 @@ The cost of a list with $n$ records is $n(n-1)/4+n-H_n$ by the theorem above, an
 
 *Proof.* The list sizes are binomial, $n\sim\mathrm{Bin}(N,p)$, with $p=1/M$, and each list has $E[n]=Np$ and $E[n(n-1)]=N(N-1)p^2$. Over $M$ lists, $\sum E[n(n-1)/4]=M\cdot N(N-1)p^2/4=N(N-1)/(4M)$, and $\sum n=N$. For the harmonic part let $g_N(p)=E[H_n]$. Since $H_n=\sum_{k\le n}1/k$ and $\frac d{dp}$ of the binomial probability of $n$ is $N(P_{N-1}(n-1)-P_{N-1}(n))$, summation by parts gives $g_N'(p)=N\,E_{N-1}[H_{n+1}-H_n]=N\,E_{N-1}[1/(n+1)]$, where $n\sim\mathrm{Bin}(N-1,p)$. Next, $E_{N-1}[1/(n+1)]=\sum_n\binom{N-1}n\frac{p^nq^{N-1-n}}{n+1}=\frac1{Np}\sum_n\binom N{n+1}p^{n+1}q^{N-1-n}=\frac{1-q^N}{Np}$. So $g_N'(p)=(1-q^N)/p$ with $q=1-p$. Since $g_N(0)=0$, integrate: $\frac{1-q^N}p=\sum_{k=0}^{N-1}q^k$, so $g_N(p)=\int_0^p\sum_{k=0}^{N-1}(1-x)^kdx=\sum_{k=1}^N\frac{1-q^k}k$. This is $\mathcal H$, and the mean cost per list is $E[n(n-1)/4+n-H_n]$; summing over $M$ lists gives the formula. For the limit, $\sum_{k\le N}q^k/k\to-\ln(1-q)=\ln M$ when $q^N\to0$, with a tail $\sum_{k>N}q^k/k<q^{N+1}/((N+1)(1-q))$. $\square$
 
-The exact means are in the table, next to the value $H_N-\ln M$ of the asymptotic step. The identity for $\mathcal H$ was also checked against the direct sum over the binomial for $(N,M)=(5,2),(8,3),(10,4)$.
+The exact means are in the table, next to the value $H_N-\ln M$ of the asymptotic step.
 
 | $N$ | $M$ | $E[B]$ | $\mathcal H$ | $H_N-\ln M$ | mean comparisons |
 |---|---|---|---|---|---|
@@ -146,7 +146,7 @@ Exercises 32 to 36 are about list insertion itself: the final links of the run a
 
 ### Lean
 
-The Lean files have no list insertion and no multiple lists, so the results of this part are not stated in Lean. Mathlib has the harmonic numbers `harmonic` (file `Mathlib/NumberTheory/Harmonic/Defs.lean`) and the bounds `log_add_one_le_harmonic` and `harmonic_le_one_add_log` (file `Mathlib/NumberTheory/Harmonic/Bounds.lean`), which are what the asymptotic step of Theorem C5.5.2.1.17 would use. The binomial identity `Nat.sum_range_choose` is in `Mathlib/Data/Nat/Choose/Sum.lean`.
+The Lean files have no list insertion and no multiple lists, so the results of this part are not stated in Lean. Mathlib has the harmonic numbers and the bounds $\ln(n+1)\le H_n\le1+\ln n$, which are what the asymptotic step of Theorem C5.5.2.1.17 would use, and it has the binomial identity for the sum of a row of Pascal's triangle.
 
 ### Notes and history
 
