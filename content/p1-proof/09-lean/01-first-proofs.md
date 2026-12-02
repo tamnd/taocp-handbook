@@ -13,16 +13,16 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-**Statements and proofs.** A Lean theorem has the form
+Every proof in Lean is written in one shape. A theorem has the form
 ```text
 theorem name (x : A) (h : P x) : Q x := by
   tactic
   tactic
 ```
 
-The part before the colon lists the *hypotheses*, the part after it is the *statement*, and the lines after `by` are the *proof*. A proof is a list of *tactics*. Each tactic changes the *goal*, the statement that remains to be proved, or it closes the goal. The proof is complete when no goal is left. A proposition `p : Prop` is a statement, and a proof of `p` is an object that the kernel checks. An implication `p → q` is proved by a function that turns a proof of `p` into a proof of `q`, and this is why the tactic that proves an implication is `intro`.
+The part before the colon lists the *hypotheses*, the part after it is the *statement*, and the lines after `by` are the *proof*. A proof is a list of *tactics*. Each tactic changes the *goal*, the statement that remains to be proved, or it closes the goal, and the proof is complete when no goal is left. A proposition `p : Prop` is a statement, and a proof of `p` is an object that the kernel checks. An implication `p → q` is proved by a function that turns a proof of `p` into a proof of `q`, and this is why the tactic that proves an implication is `intro`: it introduces the argument of that function.
 
-**The tactics of this chapter.** Each tactic corresponds to a step of a proof in Chapter 3.
+Each tactic below is one step of a proof in Chapter 3.
 
 - `intro h` assumes the antecedent of an implication, or a variable of a `∀`, and names it `h`. Pattern syntax such as `intro ⟨hp, hq⟩` takes a conjunction apart.
 - `exact t` closes the goal with the proof term `t`.
@@ -37,7 +37,9 @@ The part before the colon lists the *hypotheses*, the part after it is the *stat
 - `decide` closes a goal by computing its truth value, when the goal is a statement about small numbers.
 - `rfl`, `rw [h]`, `subst`, `have`, `show` and `exact absurd h h'` are the equality and bookkeeping tools.
 
-**Example P1.9.1 (conjunction, disjunction, implication).** The three proofs below prove the swap of a conjunction, the swap of a disjunction, and the contrapositive.
+The first three proofs are the smallest ones that use `intro`, `cases` and `exact`: the swap of a conjunction, the swap of a disjunction, and the contrapositive.
+
+**Example P1.9.1 (conjunction, disjunction, implication).**
 ```lean
 theorem and_swap' (p q : Prop) : p ∧ q → q ∧ p := by
   intro ⟨hp, hq⟩
@@ -54,13 +56,13 @@ theorem contra' (p q : Prop) : (p → q) → (¬q → ¬p) := by
   exact hnq (h hp)
 ```
 
-The first proof assumes `p ∧ q` and takes it apart into `hp` and `hq`, and then builds `q ∧ p` with the anonymous constructor `⟨hq, hp⟩`. The second proof has two cases, one for each side of the disjunction. The third proof assumes `p → q` as `h`, assumes `¬q` as `hnq`, and assumes `p` as `hp`, because `¬p` means `p → False`, so the goal after two `intro` is `False`. This is the proof by contrapositive of Chapter 3, step for step.
+The first proof assumes `p ∧ q`, takes it apart into `hp` and `hq`, and builds `q ∧ p` with the anonymous constructor `⟨hq, hp⟩`. The second proof has two cases, one for each side of the disjunction, and each case rebuilds the disjunction on the other side. The third proof assumes `p → q` as `h`, assumes `¬q` as `hnq`, and assumes `p` as `hp`. The third assumption is possible because `¬p` means `p → False`: after `h` and `hnq` the goal `¬p` is still an implication, so `intro` can assume `p`, and the goal becomes `False`, which `hnq (h hp)` proves. This is the proof by contrapositive of Chapter 3, step for step.
 
 ### Proof
 
-**Reading a proof state.** When a tactic fails, or when one is lost, put the cursor after a tactic and read the state: the hypotheses above the line and the goal below it. A proof is the way from the state at the start to a state with no goal. The skill is the same as in a proof on paper, where one keeps track of what is known and what remains to be shown.
+When a tactic fails, or when the proof is lost, put the cursor after a tactic and read the state: the hypotheses above the line and the goal below it. A proof is the way from the state at the start to a state with no goal.
 
-**Classical reasoning.** The logic of Lean accepts a proof by cases on any statement `p`, with `by_cases h : p`, and the law of double negation. A proof that uses them is a classical proof. The De Morgan law $\lnot(p \land q) \to \lnot p \lor \lnot q$ needs them, and the proof by contradiction is `Classical.byContradiction`, whose argument is a proof of `False` from `¬p`. In Mathlib the tactic `by_contra` does the same.
+Some of the laws of logic cannot be proved by building a term from the hypotheses alone. The logic of Lean accepts a proof by cases on any statement `p`, with `by_cases h : p`, and the law of double negation; a proof that uses them is a classical proof. The De Morgan law $\lnot(p \land q) \to \lnot p \lor \lnot q$ needs them, and so does the proof by contradiction, which is `Classical.byContradiction`, whose argument is a proof of `False` from `¬p`. In Mathlib the tactic `by_contra` does the same.
 
 **Example P1.9.2 (De Morgan).**
 ```lean
@@ -82,9 +84,9 @@ theorem demorgan_and (p q : Prop) : ¬(p ∧ q) → ¬p ∨ ¬q := by
 theorem dne (p : Prop) (h : ¬¬p) : p := Classical.byContradiction h
 ```
 
-The first theorem is an equivalence, so `constructor` makes two goals, one for each direction. In the second direction the pattern `⟨hnp, hnq⟩` takes the conjunction apart and the next `intro h` assumes `p ∨ q`, so that the goal is `False`. The second theorem uses `by_cases` on `p`: if `p` holds, then `q` must fail, since `p ∧ q` would hold. The third theorem is the law of double negation, and the proof is the proof by contradiction.
+The first theorem is an equivalence, so `constructor` makes two goals, one for each direction. In the second direction the pattern `⟨hnp, hnq⟩` takes the conjunction apart and the name `h` then assumes `p ∨ q`, so that the goal is `False`. The second theorem splits on `p` with `by_cases`: if `p` holds, then `q` must fail, since `p ∧ q` would contradict the hypothesis, and if `p` fails the left side of the conclusion holds. The third theorem is the law of double negation, and its proof is the proof by contradiction.
 
-**Quantifiers.** A statement `∀ n, P n` is a function that gives a proof of `P n` for each `n`, so a proof starts with `intro n`. A statement `∃ n, P n` is proved with a witness. The negation of a quantifier is exchanged as in Chapter 1.
+Quantifiers follow the same pattern. A statement `∀ n, P n` is a function that gives a proof of `P n` for each `n`, so a proof starts with `intro n`. A statement `∃ n, P n` is proved with a witness. The negation of a quantifier is exchanged as in Chapter 1.
 ```lean
 example : ∃ n : Nat, n * n = 49 := ⟨7, by decide⟩
 
@@ -96,9 +98,9 @@ theorem not_exists' (P : Nat → Prop) : (¬∃ n, P n) ↔ ∀ n, ¬P n := by
     exact h n hn
 ```
 
-In the first line the witness is `7` and the proof of `7 * 7 = 49` is by `decide`. In the second theorem the proof of the first direction uses a hypothesis `h` that turns a witness into `False`, and the second direction takes the existence statement apart.
+In the first line the witness is `7` and the proof of `7 * 7 = 49` is by `decide`. In the second theorem the first direction uses a hypothesis `h` that turns a witness into `False`, so a witness `n` with `hn` is fed to it, and the second direction takes the existence statement apart and applies the universal statement to its witness.
 
-**Arithmetic.** The tactic `omega` proves the facts about divisibility and remainders that Chapter 3 proved by hand. The tactic `decide` proves a fact about specific numbers by computation.
+The tactic `omega` proves the facts about divisibility and remainders that Chapter 3 proved by hand, and `decide` proves a fact about specific numbers by computation.
 ```lean
 theorem sum_even (a b : Nat) (ha : ∃ k, a = 2 * k) (hb : ∃ k, b = 2 * k) :
     ∃ k, a + b = 2 * k := by
@@ -112,11 +114,13 @@ example : Nat.gcd 544 119 = 17 := by decide
 example (x y : Nat) (h : x < y) : ¬ y ≤ x := by omega
 ```
 
-The first theorem is the fact that the sum of two even numbers is even, with the definition of even as `∃ k, a = 2 * k`. The proof takes the two witnesses `i` and `j`, and gives `i + j` as a witness for the sum. The goal `a + b = 2 * (i + j)` follows from `hi` and `hj` by `omega`. The last line shows that `Nat.gcd 544 119 = 17`, the example of Chapter 5, is closed by `decide`.
+The first theorem is the fact that the sum of two even numbers is even, with the definition of even as `∃ k, a = 2 * k`. The proof takes the two witnesses `i` and `j`, and gives `i + j` as a witness for the sum; the goal `a + b = 2 * (i + j)` follows from `hi` and `hj` by `omega`. The remaining lines are one-line facts: a remainder, a power, and the example of Chapter 5, `Nat.gcd 544 119 = 17`, which `decide` closes by computation.
 
 ### Examples
 
-**Example P1.9.3 (a product of odd numbers).** The tactic `omega` does not multiply two variables, so a proof that the product of two odd numbers is odd must take the algebra apart by hand: $(2i + 1)(2j + 1) = 2(2ij + i + j) + 1$.
+The tactic `omega` is limited to linear arithmetic: it does not multiply two variables. So a proof that the product of two odd numbers is odd must take the algebra apart by hand, as on paper: $(2i + 1)(2j + 1) = 2(2ij + i + j) + 1$.
+
+**Example P1.9.3 (a product of odd numbers).**
 ```lean
 theorem odd_mul (a b : Nat) (ha : ∃ k, a = 2 * k + 1) (hb : ∃ k, b = 2 * k + 1) :
     ∃ k, a * b = 2 * k + 1 := by
@@ -129,9 +133,11 @@ theorem odd_mul (a b : Nat) (ha : ∃ k, a = 2 * k + 1) (hb : ∃ k, b = 2 * k +
   omega
 ```
 
-The witness is `2 * i * j + i + j`, as on paper. The tactic `subst` replaces `a` and `b` by the formulas, `simp` expands the products, and `omega` finishes after the one fact that `i * (2 * j) = 2 * (i * j)`, which `Nat.mul_left_comm` gives.
+The witness is `2 * i * j + i + j`, as on paper. The tactic `subst` replaces `a` and `b` by the formulas, `simp` expands the products, and `omega` finishes once it is given the one fact that `i * (2 * j) = 2 * (i * j)`, which `Nat.mul_left_comm` supplies.
 
-**Example P1.9.4 (the squares modulo 4).** A square leaves the remainder $0$ or $1$ on division by $4$. Chapter 3 proved this by two cases, $n$ even and $n$ odd. The Lean proof uses four cases, one for each remainder of $n$ on division by $4$.
+Chapter 3 proved that a square leaves the remainder $0$ or $1$ on division by $4$ with two cases, $n$ even and $n$ odd. The Lean proof uses four cases, one for each remainder of $n$ on division by $4$, because that remainder is all that a library lemma needs.
+
+**Example P1.9.4 (the squares modulo 4).**
 ```lean
 theorem sq_mod_four (n : Nat) : n * n % 4 = 0 ∨ n * n % 4 = 1 := by
   have h : n % 4 < 4 := Nat.mod_lt n (by decide)
@@ -141,11 +147,13 @@ theorem sq_mod_four (n : Nat) : n * n % 4 = 0 ∨ n * n % 4 = 1 := by
   rcases (by omega : r = 0 ∨ r = 1 ∨ r = 2 ∨ r = 3) with rfl | rfl | rfl | rfl <;> simp
 ```
 
-The lemma `Nat.mul_mod` reduces the problem to the remainder `n % 4`, which has four values. The tactic `generalize` replaces `n % 4` by a variable `r` with `h : r < 4`, and `omega` proves that `r` is one of $0, 1, 2, 3$, and `rcases` makes the four cases, each closed by `simp`.
+The lemma `Nat.mul_mod` reduces the problem to the remainder `n % 4`, which has four values. The tactic `generalize` replaces `n % 4` by a variable `r` with `h : r < 4`, `omega` proves that `r` is one of $0, 1, 2, 3$, and `rcases` makes the four cases, each closed by `simp`.
 
 **Example P1.9.5 (what the kernel rejects).** If one writes `exact hp` where `hq` is needed, Lean reports a type mismatch and shows the two statements. If a case of `cases` is missing, Lean reports an unsolved goal. These messages are the use of the tool: they point at the gap in the argument.
 
 ### Exercises
+
+Exercises 1 to 6 are laws of logic from Chapter 3, each a few lines with `intro`, `exact` and `cases`. Exercises 7 and 10 ask which direction of an equivalence needs classical reasoning. Exercises 8 and 9 repeat the arithmetic of Examples P1.9.3 and P1.9.4 with other moduli.
 
 1. [10] Prove `p ∧ q → p`.
 2. [10] Prove `(p → q) → (q → r) → (p → r)`.
@@ -160,7 +168,7 @@ The lemma `Nat.mul_mod` reduces the problem to the remainder `n % 4`, which has 
 
 ### Lean
 
-The core of Lean has the tactics of this section. The library Mathlib adds many more. The names that are used most are `by_contra` (proof by contradiction), `push_neg` (move a negation through quantifiers), `ring` (equalities of polynomials), `norm_num` (numerals), `linarith` and `nlinarith` (linear and some nonlinear inequalities), and `interval_cases` (a case for each value in a range). A file that uses them starts with `import Mathlib`. The statements of this chapter that use only the core need no import.
+The core of Lean has the tactics of this section, and the library Mathlib adds many more. The ones used most are `by_contra` (proof by contradiction), `push_neg` (move a negation through quantifiers), `ring` (equalities of polynomials), `norm_num` (numerals), `linarith` and `nlinarith` (linear and some nonlinear inequalities), and `interval_cases` (a case for each value in a range). A file that uses them starts with `import Mathlib`; the statements of this chapter that use only the core need no import.
 
 ### Notes and history
 
