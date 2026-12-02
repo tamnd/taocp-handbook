@@ -39,7 +39,7 @@ The ring $S$ may be $\mathbb Z$, $\mathbb Q$, the integers mod $m$, or a ring of
 
 Node: 4.6-note-operations · Lean: not yet stated
 
-The product by the rule above takes $(r+1)(s+1)$ multiplications of coefficients for degrees $r$ and $s$. The fast products of Section 4.3.3 apply to polynomials too, and Exercise 4.6-5 asks for the method of Karatsuba modulo $2$. Modulo $2$ the product of $x^2+x+1$ by $x+1$ is $x^3+x^2+x+x^2+x+1=x^3+1$. In binary notation the same digits $111$ and $11$ give $10101$, with carries. Over $\mathbb Z$ the product has the coefficients $1,2,2,1$, and the middle coefficients are the sums that the carries would have moved.
+The product by the rule above takes $(r+1)(s+1)$ multiplications of coefficients for degrees $r$ and $s$. The fast products of Section 4.3.3 apply to polynomials too, and Exercise 4.6-5 asks for the method of Karatsuba modulo $2$. In the product of $x^2+x+1$ by $x+1$ above, the middle coefficients $2,2$ over $\mathbb Z$ are the sums that binary carries would have moved, and modulo $2$ they vanish, leaving $x^3+x^2+x+x^2+x+1=x^3+1$.
 
 **Theorem C4.4.6.1.3 (division with remainder, TAOCP eq. 4.6.1(1)).** Let $S$ be a field, $u,v$ polynomials over $S$ with $v\ne0$. There is exactly one pair $(q,r)$ of polynomials with $u=qv+r$ and $\deg r<\deg v$. Write $r=u\bmod v$.
 
@@ -61,7 +61,7 @@ For primitivity, the polynomial $6x^2+10x+15$ is primitive, because each of the 
 
 Node: Lemma 4.6.1G · Lean: not yet stated
 
-The lemma says that a prime of $S$ cannot divide all coefficients of a product unless it divides all coefficients of one factor, and so the coefficient ring of the gcd computation behaves like a field of fractions. The proof looks at the first coefficient of each factor that the prime misses. For $u=2x+3$ and $v=3x+2$ over $\mathbb Z$ the product $6x^2+13x+6$ is primitive. With $p=2$ the proof takes $j=0$ (the smallest index with $u_j$ odd, $u_0=3$) and $k=1$ (the smallest index with $v_k$ odd, since $v_0=2$ is even and $v_1=3$). Then the coefficient of $x^{1}$ in the product is $u_0v_1+u_1v_0=9+4=13$, which is odd.
+The lemma says that a prime of $S$ cannot divide all coefficients of a product unless it divides all coefficients of one factor; this is what lets the content of a product split as the product of the contents in the next lemma. The proof looks at the first coefficient of each factor that the prime misses. For $u=2x+3$ and $v=3x+2$ over $\mathbb Z$ the product $6x^2+13x+6$ is primitive. With $p=2$ the proof takes $j=0$ (the smallest index with $u_j$ odd, $u_0=3$) and $k=1$ (the smallest index with $v_k$ odd, since $v_0=2$ is even and $v_1=3$). Then the coefficient of $x^{1}$ in the product is $u_0v_1+u_1v_0=9+4=13$, which is odd.
 
 *Proof.* Let $u,v$ be primitive and $p$ a prime. Let $j$ be the smallest index with $p\nmid u_j$ and $k$ the smallest with $p\nmid v_k$. They exist because $u,v$ are primitive. The coefficient of $x^{j+k}$ in $uv$ is $u_jv_k+\sum_{i<j}u_iv_{j+k-i}+\sum_{i>j}u_iv_{j+k-i}$. In the first sum $u_i$ is divisible by $p$, since $i<j$. In the second sum $j+k-i<k$, so $v_{j+k-i}$ is divisible by $p$. The term $u_jv_k$ is not divisible by $p$ since $p$ is prime. So $p$ does not divide the coefficient of $x^{j+k}$. As $p$ was arbitrary, $uv$ is primitive. $\blacksquare$
 
@@ -355,7 +355,7 @@ Each pass costs a pseudo-division and at most $n$ exact divisions by $gh^{\delta
 
 ### The exercises
 
-The table lists the 5 exercises of Section 4.6 and the 27 exercises of Section 4.6.1, with their ratings, marks and kinds.
+Start with the hand computations: Exercises 4.6-1 to 4.6-3 on the arithmetic of Section 4.6, and Exercises 4.6.1-1 and 4.6.1-2, a pseudo-division and a gcd modulo $7$. Exercises 4.6.1-7 to 4.6.1-10, on units, irreducibility over $\mathbb Z$ and $\mathbb Q$, a test of coprimality and unique factorization, test the definitions and Gauss's lemma. The subresultant part is tested by Exercises 4.6.1-11 to 4.6.1-15: the matrix of the subresultant theorem, the Sylvester criterion, eq. 4.6.1(28), the factor $\ell(v)$ in a pseudo-remainder and Hadamard's inequality; Exercise 4.6.1-24 carries out the general step that the proof above leaves out. Exercises 4.6.1-21 and 4.6.1-25 bound and then improve the running time of Algorithm C, and Exercises 4.6.1-22 and 4.6.1-23 return to Sturm's theorem. Exercises 4.6.1-17 to 4.6.1-20, on string polynomials, matrices and approximate gcds, lead furthest from the section.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
@@ -392,17 +392,9 @@ The table lists the 5 exercises of Section 4.6 and the 27 exercises of Section 4
 | 4.6.1-26 | 26 | ▶ M | K5 | not yet stated | X2, Exercise 4.6.1-26 |
 | 4.6.1-27 | 23 | M | K3 | not yet stated | X2, Exercise 4.6.1-27 |
 
-Exercises 4.6-1 to 4.6-3 are hand computations with the rules of the section: arithmetic modulo 10, a true or false check on degrees, and a bound for the product coefficients. Exercises 4.6-4 and 4.6-5 speed up the product modulo 2 by packing coefficients into words and by Karatsuba's method.
-
-In Section 4.6.1 the first exercises are computations. Exercises 1 and 2 are a pseudo-division and a gcd modulo 7, Exercise 3 is the extended Euclid algorithm over a field, and Exercises 4 and 5 are the average behavior of Euclid's algorithm modulo $p$ and the chance that two polynomials are coprime. Exercise 6 asks whether the binary gcd of Section 4.5.2 carries over to polynomials. Exercises 7 to 10 are about units, irreducibility over $\mathbb Z$ and $\mathbb Q$, a Bezout-type test of coprimality and unique factorization of polynomials.
-
-The subresultant theory fills the middle. Exercises 11, 12 and 24 work with the matrix of the subresultant proof, and Exercise 12 is the Sylvester criterion. Exercise 13 is eq. 4.6.1(28), and Exercise 14 finds a factor $\ell(v)$ in a pseudo-remainder. Exercise 15 proves Hadamard's inequality and Exercise 16 shows that a nonzero multivariate polynomial rarely vanishes on a random point. Exercise 21 bounds the running time of Algorithm C, and Exercise 25 improves it.
-
-The rest reaches beyond the section. Exercises 17 to 19 take division to string polynomials and to matrices, and Exercise 20 asks for an investigation of approximate gcds. Exercises 22 and 23 are Sturm's theorem and its case with all roots real, Exercise 26 gives the polynomial analog of best approximation by continued fractions, and Exercise 27 speeds up a division with zero remainder.
-
 ### Lean
 
-The Lean files of the project do not cover Section 4.6 or Section 4.6.1, but Mathlib has statements that match several items. It has division by a monic polynomial with its uniqueness, and over a field the fact that the remainder has smaller degree than the divisor. It has Gauss's lemma and the multiplicativity of content, under hypotheses on the coefficient ring that its source states. It defines the Sylvester matrix and the resultant, and it proves that over a field the resultant is zero exactly when one polynomial is nonzero and the two are not coprime, which is the criterion of this section. For a monic first polynomial it gives the version over a general commutative ring. It defines the Sturm sequence and proves algebraic properties of it, but not the counting theorem of Sturm. Pseudo-division, the subresultant sequence and Hadamard's inequality for determinants are not in Lean, so the algorithms of this section and the bounds for their coefficients rest on the proofs above.
+This handbook proves nothing of Sections 4.6 and 4.6.1 in Lean: no statement, algorithm or exercise of the chapter has a Lean counterpart. The division theorem, Gauss's lemma, the subresultant theorem, the coefficient bound of eq. 4.6.1(26), the resultant criterion and Sturm's theorem rest on the proofs given here, and each run of an algorithm can be checked against the identity stated with it, such as $27u=qv+r$ for the pseudo-division.
 
 ### Notes and history
 

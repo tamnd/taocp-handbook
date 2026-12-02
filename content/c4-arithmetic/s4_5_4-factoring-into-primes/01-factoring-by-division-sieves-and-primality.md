@@ -16,7 +16,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-The oldest way to factor $N$ is to divide it by $2,3,5,\dots$ until what remains is $1$ or is known to be prime. It costs about $\sqrt p$ divisions when the two largest prime factors are near $p$, and the section first measures how often that is bad by studying the largest prime factor of a random integer. For large $N$ that is far too slow, so the section turns to methods that find a prime factor $p$ in about $\sqrt p$ steps or fewer by working modulo $N$: Pollard's rho method, which waits for a pseudorandom sequence to repeat modulo $p$; Fermat's difference of squares, with sieves, which is quick when $N=uv$ with $u$ and $v$ close; and the search for a congruence $x^2\equiv y^2\pmod N$, through the continued fraction of $\sqrt{kN}$ or through random squares. Deciding that a number is prime needs no factoring at all. Fermat's theorem has a converse when $n-1$ is factored, a strengthening of it errs with probability at most $1/4$ per trial, and the test of Agrawal, Kayal and Saxena is deterministic and runs in polynomial time. The section closes with the RSA scheme and with the Lucas-Lehmer test for $2^q-1$, whose proof is short enough to give in full. The reader needs the gcd, continued fractions, Fermat's theorem and the order of an element. The notation $x\perp y$ means $\gcd(x,y)=1$, and $\lg$ is the logarithm to base $2$.
+The oldest way to factor $N$ is to divide it by $2,3,5,\dots$ until what remains is $1$ or is known to be prime. If $p_{t-1}\le p_t$ are the two largest prime factors of $N$, the divisions run up to about $\max(p_{t-1},\sqrt{p_t})$, so the cost depends on how large prime factors of a random integer are, and the section studies that first. For large $N$ trial division is far too slow, and the faster methods work modulo $N$: Pollard's rho method waits about $\sqrt p$ steps for a pseudorandom sequence to repeat modulo a prime factor $p$; Fermat's difference of squares, with sieves, is quick when $N=uv$ with $u$ and $v$ close; and a congruence $x^2\equiv y^2\pmod N$, found through the continued fraction of $\sqrt{kN}$ or through random squares, splits $N$ in general. Deciding that a number is prime needs no factoring at all. Fermat's theorem has a converse when $n-1$ is factored, a strengthening of it errs with probability at most $1/4$ per trial, and the test of Agrawal, Kayal and Saxena is deterministic and runs in polynomial time. The section also covers the RSA scheme and ends with the Lucas-Lehmer test for $2^q-1$, proved in full. The reader needs the gcd, continued fractions, Fermat's theorem and the order of an element. The notation $x\perp y$ means $\gcd(x,y)=1$, and $\lg$ is the logarithm to base $2$.
 
 ### The ideas
 
@@ -84,7 +84,7 @@ Node: 4.5.4-alg-rho-lemma · Lean: not yet stated
 
 *Proof.* The rho method keeps one checkpoint, $y_{\ell(m)-1}$, and compares each new term with it, so the lemma has to show that the checkpoint falls on the cycle and that the new term is a full period past it. Take $m=2^e-1+\lambda$. Since $\lambda\le M\le2^e$, $m\le2^{e+1}-1<2^{e+1}$, and $2^e\le m$ because $\lambda\ge1$. Hence $\ell(m)=2^e$ and the checkpoint is $y_{2^e-1}$. The index $2^e-1\ge M-1\ge\mu$, so $y_{2^e-1}$ lies on the cycle. Also $m-(2^e-1)=\lambda$, so $y_m=y_{2^e-1}$. Finally $2^e<2M$, because the least power of $2$ that is at least $M$ is less than $2M$, and $\lambda\le M$, so $m<2M+M=3M$. $\square$
 
-So the method finds the repeat within $3M$ steps, where $M$ is about the larger of the preperiod and the period. A random function on $p$ points has $M$ of order $\sqrt p$, and for $x\mapsto x^2+1$ modulo a prime $p$ this is the reason for the cost $O(\sqrt p)$ of Algorithm C4.4.5.4.23. The run of that algorithm on $N=2021$ shows the lemma at work.
+The first repeat of the sequence is $y_{\mu+\lambda}=y_\mu$, and $M\le\mu+\lambda$, so one stored value finds a repeat within three times as many steps as a table of all the values would. The run of Algorithm C4.4.5.4.23 on $N=2021$ shows the lemma at work.
 
 Pollard's method looks for a factor by chance. Fermat's method looks for it by structure, and its idea is a different way to write $N$.
 
@@ -134,15 +134,15 @@ Node: 4.5.4-thm-strong-test · Lean: not yet stated
 
 *Proof of the first claim.* The test follows the chain of squarings from $x^q$ up to $x^{n-1}$ and uses the fact that in a field the only square roots of $1$ are $\pm1$. Let $y_j=x^{2^jq}\bmod n$ for $0\le j\le k$. By Fermat's theorem $y_k=x^{n-1}\equiv1$. Let $j$ be the least index with $y_j\equiv1$. If $j=0$, then $x^q\equiv1$ and $n$ passes. If $j\ge1$, then $y_{j-1}^2\equiv1$ and $y_{j-1}\not\equiv1$. In the field $\mathbb Z/n$ the equation $u^2=1$ has only the roots $\pm1$, so $y_{j-1}\equiv-1$ with $j-1<k$, and $n$ passes. $\square$
 
-The bound for composites is quoted; Exercise 4.5.4-22 asks for its proof. Over all odd composites $n<3000$ the largest value of the ratio (number of passing bases among $1\le x<n$)$/n$ is $450/1891=0.2380$, reached at $n=1891=31\cdot61$, below $1/4$ as the theorem says. For a random base the error is thus at most $1/4$ per trial, and $25$ random bases leave an error of at most $(1/4)^{25}\approx8.9\cdot10^{-16}$ for any odd composite.
+The bound for composites is quoted; Exercise 4.5.4-22 asks for its proof. It says that the number $c$ of passing bases $x$ in $1\le x<n$ satisfies $4c<n$. Since $c$ is an integer, $4c\le n-1$, so a base drawn at random from the $n-1$ values $1\le x<n$ lets a composite pass with probability at most $1/4$. That probability can equal $1/4$: the composite $n=9$ passes only for $x=1$ and $x=8$, two of its eight bases, while $c=2<9/4$. Larger composites stay well inside the bound; over all odd composites $n<3000$ the largest value of $c/n$ is $450/1891\approx0.2380$, at $n=1891=31\cdot61$. With $25$ independent random bases a composite survives with probability at most $(1/4)^{25}\approx8.9\cdot10^{-16}$.
 
-The tests so far are either probabilistic or need a factorization. The next theorem is the one that removes both limits, at the price of a proof that is too long to give here.
+The tests so far are either probabilistic or need a factorization. The next theorem removes both limits.
 
 **Theorem C4.4.5.4.12 (primality in polynomial time, AKS, TAOCP 4.5.4 Theorem A).** Let $n>1$ and $r$ be integers with $\gcd(n,r)=1$, and suppose that $n$ has order greater than $(\lg n)^2$ modulo $r$. Then $n$ is prime exactly when $(z+a)^n\equiv z^n+a$ in the ring $(\mathbb Z/n)[z]/(z^r-1)$ for every integer $a$ in the range $0\le a\le\sqrt r\,\lg n$.
 
 Node: Theorem 4.5.4A · Lean: not yet stated
 
-This is the theorem of Agrawal, Kayal and Saxena (2002), quoted without proof. The two small cases below show how the condition on $r$ is used and what a failure looks like.
+Its proof is too long to give here. Two small cases show how the condition on $r$ is used and what a failure looks like.
 
 For the prime $n=31$, $\lg^2 31=24.54$. Take $r=29$: the order of $31\equiv2$ modulo $29$ is $28>24.54$, and the range is $a\le\sqrt{29}\cdot\lg31=26.7$, so $a\le26$. The congruence holds for all $0\le a\le26$, as the theorem says it must for a prime.
 
@@ -226,13 +226,13 @@ Node: Theorem 4.5.4L · Lean: `lucas_lehmer_sufficiency`, `lucas_lehmer_necessit
 
 The two directions need different ideas. For sufficiency, a zero at the end of the sequence forces $\omega$ to have order exactly $2^q$ modulo any prime factor $p$ of $M$, and that order is too large to fit in a group of $p^2-1$ elements. For necessity, the prime $M$ makes $\mathbb Z/M[\sqrt3]$ a field with $M^2$ elements, and the Frobenius map there computes $\omega^{(M+1)/2}$ exactly.
 
-*Proof of sufficiency.* Let $L_{q-2}\equiv0$, that is $V_{2^{q-2}}\equiv0\pmod M$. Suppose that $M$ is composite and let $p$ be its least prime factor, so $p^2\le M$, and in fact $p^2<M$ because $M$ is not a square ($M\equiv3\pmod4$). Let $R=(\mathbb Z/p)[\sqrt3]=\mathbb Z/p[t]/(t^2-3)$, a ring with $p^2$ elements, and let $R^\times$ be its group of units, with at most $p^2-1$ elements. The element $\omega=2+\sqrt3$ is a unit of $R$, since $\omega\cdot(2-\sqrt3)=1$. From $\omega^{2^{q-2}}+\omega^{-2^{q-2}}\equiv0$ it follows that $\omega^{2^{q-1}}=-1$ and $\omega^{2^q}=1$ in $R$. Since $-1\ne1$ in $R$ ($p$ is odd, because $M$ is odd), the order of $\omega$ is exactly $2^q$. The order divides $|R^\times|\le p^2-1$. So $2^q\le p^2-1<M<2^q$, a contradiction, and $M$ is prime.
+*Proof of sufficiency.* Let $L_{q-2}\equiv0$, that is $V_{2^{q-2}}\equiv0\pmod M$. Suppose that $M$ is composite and let $p$ be its least prime factor, so $p^2\le M$, and in fact $p^2<M$ because $M$ is not a square ($M\equiv3\pmod4$). Let $R=(\mathbb Z/p)[\sqrt3]=\mathbb Z/p[t]/(t^2-3)$, a ring with $p^2$ elements, and let $R^\times$ be its group of units, with at most $p^2-1$ elements. The element $\omega=2+\sqrt3$ is a unit of $R$, since $\omega\cdot(2-\sqrt3)=1$. From $\omega^{2^{q-2}}+\omega^{-2^{q-2}}\equiv0$ it follows that $\omega^{2^{q-1}}=-1$ and $\omega^{2^q}=1$ in $R$. Since $-1\ne1$ in $R$ ($p$ is odd, because $M$ is odd), the order of $\omega$ is exactly $2^q$. The order divides $|R^\times|\le p^2-1$. So $2^q\le p^2-1<M<2^q$, a contradiction, and $M$ is prime. $\square$
 
 *Proof of necessity.* Let $M$ be prime. Since $q\ge3$, $M=2^q-1\equiv7\pmod8$, and $2^q\equiv2\pmod3$ because $q$ is odd, so $M\equiv1\pmod3$. By Euler's criterion $2^{(M-1)/2}\equiv1\pmod M$, since $2$ is a square modulo a prime $M\equiv7\pmod8$. By quadratic reciprocity, with $M\equiv3\pmod4$ and $3\equiv3\pmod4$, $\bigl(\frac3M\bigr)=-\bigl(\frac M3\bigr)=-\bigl(\frac13\bigr)=-1$. So $3$ is a non-residue modulo $M$, the ring $F=\mathbb Z/M[\sqrt3]$ is a field with $M^2$ elements, and the Frobenius map $u\mapsto u^M$ fixes $\mathbb Z/M$ and sends $\sqrt3$ to $\sqrt3\cdot3^{(M-1)/2}=-\sqrt3$. Hence $(1+\sqrt3)^M=1-\sqrt3$ and $(1+\sqrt3)^{M+1}=(1-\sqrt3)(1+\sqrt3)=1-3=-2$. Also $(1+\sqrt3)^2=4+2\sqrt3=2\omega$, so $(1+\sqrt3)^{M+1}=(2\omega)^{(M+1)/2}=2^{(M+1)/2}\omega^{(M+1)/2}$, and $2^{(M+1)/2}\equiv2$ by the criterion above. So $2\omega^{(M+1)/2}=-2$ and $\omega^{(M+1)/2}=-1$. With $(M+1)/2=2^{q-1}$ this says $\omega^{2^{q-1}}=-1$, and therefore $\omega^{2^{q-2}}+\omega^{-2^{q-2}}=\omega^{-2^{q-2}}(\omega^{2^{q-1}}+1)=0$. So $V_{2^{q-2}}\equiv0$ and $L_{q-2}\equiv0\pmod M$. $\square$
 
 ### Algorithms and programs
 
-The algorithms follow the order of the section: trial division, the two methods of Pollard and Fermat with a bit-parallel sieve, the primality tests, the two methods that build a congruence of squares, and the Lucas-Lehmer test.
+Trial division comes first, made cheaper by a wheel that never divides by a multiple of $2$ or $3$.
 
 **Algorithm C4.4.5.4.22 (trial division by a wheel, TAOCP 4.5.4 first method).** Input: an integer $N\ge2$. Output: the prime factors of $N$ with multiplicity.
 
@@ -302,7 +302,7 @@ The run takes $N=2021$, $x_0=2$ and $x\mapsto x^2+1$.
 | 7 | 1555 | 677 | 1 |
 | 8 | 910 | 1555 | 43 |
 
-At $m=8$, $910-1555=-645=-3\cdot5\cdot43$, so $\gcd(645,2021)=43$ and $2021=43\cdot47$. The lemma predicts this index. Modulo $43$ the sequence is $2,5,26,32,36,7,7,\dots$, with preperiod $\mu=5$ and period $\lambda=1$, so $M=\max(\mu+1,\lambda)=6$, $2^e=8$, and $m=2^e-1+\lambda=8$. Modulo $47$ the sequence has $\mu=8$ and $\lambda=4$, and the lemma would need $m=19$ there, so the factor $43$ comes first. Which prime is found first depends only on which period is shorter.
+At $m=8$, $910-1555=-645=-3\cdot5\cdot43$, so $\gcd(645,2021)=43$ and $2021=43\cdot47$. The lemma predicts this index. Modulo $43$ the sequence is $2,5,26,32,36,7,7,\dots$, with preperiod $\mu=5$ and period $\lambda=1$, so $M=\max(\mu+1,\lambda)=6$, $2^e=8$, and $m=2^e-1+\lambda=8$. Modulo $47$ the sequence has $\mu=8$ and $\lambda=4$, and the lemma would need $m=19$ there, so the factor $43$ comes first.
 
 Each pass costs one multiplication, one reduction and one gcd. By Lemma C4.4.5.4.6 the number of passes for a prime factor $p$ is below $3M$, and $M$ is of order $\sqrt p$ for a random map. So the method finds a factor $p\le\sqrt N$ in $O(\sqrt p)$ passes, about $N^{1/4}$ when $N=pq$ with $p\approx q$. The result $g=N$ is possible when all prime factors collide at the same pass, and then the run starts again with another $x_0$ or another polynomial.
 
@@ -426,7 +426,7 @@ When no factorization of $n-1$ is available, the practical test is the strong pr
 
 Node: Algorithm 4.5.4P · Lean: `Nat.ProbablePrime` (the Fermat test only; the strong test is not yet stated)
 
-Write $n-1=2^kq$ with $q$ odd and square $x^q$ up to $k-1$ times. A prime passes by Theorem C4.4.5.4.11, and a composite fails for at least $3/4$ of the bases.
+Write $n-1=2^kq$ with $q$ odd and square $x^q$ up to $k-1$ times. A prime passes by Theorem C4.4.5.4.11. A composite passes for at most $(n-1)/4$ bases in $1\le x<n$, two of which are $x=1$ and $x=n-1$, so it passes for at most $(n-9)/4$ of the $n-3$ bases allowed here and fails for more than $3/4$ of them.
 
 ```text
 find k, q with n - 1 = 2^k * q, q odd
@@ -444,7 +444,7 @@ At the top of the loop $y=x^{2^jq}\bmod n$ with $0\le j<k$ and $y\ne1$. A value 
 
 The number $n=561$ with $x=2$ has $k=4$ and $q=35$, and the values of $y$ are $263,166,67,1$. The last square gives $y=1$ while $67\ne-1$, so $561$ is composite, although it is a Carmichael number that passes every Fermat test with a base coprime to it. This is the point of the strong test. Next $n=2047=23\cdot89$ with $x=2$: $2046=2\cdot1023$, so $k=1$, $q=1023$ and $2^{1023}\equiv1$, and the test says "probably prime". Here $2$ is a strong liar, and a second base would be needed. For the prime $n=97$, $96=2^5\cdot3$. Base $2$ gives $y=8,64,22,96$ and stops at $96=n-1$, and base $5$ gives $28,8,64,22,96$ and also stops. The Fermat number $F_5=2^{32}+1$ shows that a base can be blind while another sees: $2^{F_5-1}\equiv1$, but $5^{F_5-1}\bmod F_5=2179108346\ne1$, so $F_5$ is composite, as $F_5=641\cdot6700417$.
 
-The cost is one modular exponentiation of about $\lg n$ squarings, and at most $k$ further squarings. For $25$ random bases the error is at most $(1/4)^{25}\approx8.9\cdot10^{-16}$.
+The cost is one modular exponentiation of about $\lg n$ squarings, and at most $k$ further squarings. For $25$ independent random bases the error is below $(1/4)^{25}\approx8.9\cdot10^{-16}$.
 
 The next two algorithms return to factoring and build the congruence of squares of Lemma C4.4.5.4.13, the first from the continued fraction of $\sqrt N$ and the second from random draws.
 
@@ -556,13 +556,7 @@ Algorithm C4.4.5.4.22 splits each factor. For $131585$ the divisions by $2,3$ fa
 
 ### The exercises
 
-Exercises 4.5.4-1 to 4.5.4-3 are the place to start; they are trial division, and they fix the cost model that the rest of the section improves on. Exercises 4.5.4-5 to 4.5.4-7 do the same for Fermat's method and its sieve, and Exercise 4.5.4-8 treats the sieve of Eratosthenes. The analysis of the rho method is Exercise 4.5.4-4, with a harder companion in 4.5.4-21; they test the reading of Lemma C4.4.5.4.6.
-
-For primality, Exercise 4.5.4-9 characterizes the Carmichael numbers through $\lambda(n)$ and so sharpens Definition C4.4.5.4.10. Exercise 4.5.4-22 asks for the proof of the bound $1/4$ that Theorem C4.4.5.4.11 only quotes, and Exercises 4.5.4-23 and 4.5.4-24 take up the Jacobi symbol and a test of Adleman. Proofs of primality are the subject of Exercises 4.5.4-10, 4.5.4-15, 4.5.4-17, 4.5.4-26 and 4.5.4-27: Selfridge's test, the sequences of Lucas and Lehmer, the size of a certificate, Pocklington's test and numbers of the form $5\cdot2^n+1$. Exercise 4.5.4-16, on whether there are infinitely many Mersenne primes, is open.
-
-The methods built on congruences of squares are the largest group: Exercises 4.5.4-11 to 4.5.4-14, 4.5.4-28 to 4.5.4-31, 4.5.4-36 and 4.5.4-37 work with the continued fraction method and Dixon's method, and Exercise 4.5.4-14 supplies the fact about primes dividing $d_n$ that Algorithm C4.4.5.4.29 uses. Exercise 4.5.4-18 asks about the second largest prime factor, and Exercises 4.5.4-19 and 4.5.4-20 about the $p-1$ and $p+1$ methods of Pollard. Exercise 4.5.4-25 concerns Riemann's formula for $\pi(x)$.
-
-The cryptographic exercises are 4.5.4-32 to 4.5.4-35, 4.5.4-43 to 4.5.4-45 and 4.5.4-47, on the schemes of RSA and Rabin and on attacks on them, with Exercise 4.5.4-46 on Adleman's method for discrete logarithms. Exercises 4.5.4-38 and 4.5.4-39 are on useless primes and chains of primes. Exercise 4.5.4-40 is Shamir's fast factoring on a machine with unit-cost arithmetic, 4.5.4-41 the method of Lagarias, Miller and Odlyzko for computing $\pi(N^3)$, and 4.5.4-42 a method of Lenstra for divisors in a residue class; these lead furthest from the section.
+Start with Exercises 4.5.4-1 to 4.5.4-3 on trial division, which fix the cost model that the rest of the section improves on, and then 4.5.4-5 to 4.5.4-7 on Fermat's method and its sieve. Exercise 4.5.4-4 tests the reading of Lemma C4.4.5.4.6 on the rho method. Exercise 4.5.4-22 is the proof of the bound $1/4$ that Theorem C4.4.5.4.11 only quotes, and Exercise 4.5.4-9 characterizes the Carmichael numbers through $\lambda(n)$; both belong with the primality tests, as do the certificates of Exercises 4.5.4-10, 4.5.4-17 and 4.5.4-26. Exercise 4.5.4-14 supplies the fact about the primes dividing $d_n$ that Algorithm C4.4.5.4.29 uses, and Exercises 4.5.4-11 to 4.5.4-13 and 4.5.4-28 to 4.5.4-31 work further with congruences of squares. The cryptographic Exercises 4.5.4-32 to 4.5.4-35 and 4.5.4-43 to 4.5.4-47, and the methods of Shamir, of Lagarias, Miller and Odlyzko, and of Lenstra in Exercises 4.5.4-40 to 4.5.4-42, lead furthest from the section; Exercise 4.5.4-16, on whether there are infinitely many Mersenne primes, is open.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
@@ -616,9 +610,7 @@ The cryptographic exercises are 4.5.4-32 to 4.5.4-35, 4.5.4-43 to 4.5.4-45 and 4
 
 ### Lean
 
-The Lean files of the project do not cover this section, but Mathlib has a good deal of the number theory behind it. It proves the unique factorization of a positive integer into primes (Definition C4.4.5.4.1), defines the function $\pi(x)$ without its asymptotic law, and proves Lucas's converse of Fermat's theorem together with its reverse, so that a prime is exactly a number that has a witness of the kind in Theorem C4.4.5.4.9. It defines Carmichael numbers and Fermat pseudoprimes, proves that $561$ and $1105$ are Carmichael numbers and that a Carmichael number has at least three prime factors, and proves Fermat's and Euler's theorems and quadratic reciprocity, which are the tools of the proofs above. The Lucas-Lehmer test is proved in both directions for the recurrence $L_{k+1}=L_k^2-2$ of Definition C4.4.5.4.20, together with the fact that a prime $2^p-1$ has a prime exponent $p$.
-
-Everything algorithmic is missing, and so is every probabilistic or asymptotic statement: the rho method, Fermat's difference of squares, the strong probable prime test with its bound $1/4$, the theorem of Agrawal, Kayal and Saxena, Dixon's method, the continued fraction method, the correctness of the RSA and Rabin schemes, the asymptotic law for $\pi(x)$ and the distribution of the largest prime factor. For the reader this means that the exact statements of the section, the converse of Fermat's theorem and the Lucas-Lehmer test, can be relied on in Lean, while the cost estimates rest on the proofs and the quoted theorems of this chapter.
+The Lean statements named on the Node lines come from Mathlib, and they cover the exact number theory of the section: the unique factorization of Definition C4.4.5.4.1, Lucas's converse of Fermat's theorem in both directions (Theorem C4.4.5.4.9), Carmichael numbers and Fermat pseudoprimes, Fermat's and Euler's theorems, and the Lucas-Lehmer test in both directions for the recurrence $L_{k+1}=L_k^2-2$, with the fact that a prime $2^q-1$ has a prime exponent. The factoring methods, the strong test with its bound $1/4$, the theorem of Agrawal, Kayal and Saxena, the public-key schemes and the asymptotic laws have no Lean statement in this handbook. So the two exact tests of the section can be checked in Lean, while every cost estimate rests on the proofs and the quoted theorems of this chapter.
 
 ### Notes and history
 
