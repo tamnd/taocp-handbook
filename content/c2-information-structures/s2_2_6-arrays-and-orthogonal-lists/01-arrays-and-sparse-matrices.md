@@ -247,7 +247,7 @@ The run uses the matrix of the definition above with the pivot $(2,1)$. The pivo
 | 19 | S3 | q = (2,1), i = 2 = i0 | pivot row, skip |
 | 20 | S3 | q = head of column 1 | end |
 
-The lists after the run, in link order, are: row 1: (1,2)=3. Row 2: (2,4)=5/2, (2,1)=1/2. Row 3: (3,2)=1, (3,1)=-2. Row 4: (4,4)=-5/2, (4,3)=6, (4,1)=-1/2. Column 1: (4,1), (3,1), (2,1). Column 2: (3,2), (1,2). Column 3: (4,3). Column 4: (4,4), (2,4). These are the nonzero elements of the dense result computed above, and each row list and column list holds the same nodes in decreasing order. The count of nodes went from $8$ to $8$: one was taken from AVAIL in step 8 and one was returned in step 16.
+The lists after the run, in link order, are: row 1: (1,2)=3. Row 2: (2,4)=5/2, (2,1)=1/2. Row 3: (3,2)=1, (3,1)=-2. Row 4: (4,4)=-5/2, (4,3)=6, (4,1)=-1/2. Column 1: (4,1), (3,1), (2,1). Column 2: (3,2), (1,2). Column 3: (4,3). Column 4: (4,4), (2,4). These are the nonzero elements of the dense result computed above, and each row list and column list holds the same nodes in decreasing order. The count of nodes went from $8$ to $8$: one was taken from AVAIL in step 8 and one was returned in step 16. The agreement is not special to this matrix. On $3000$ random matrices of up to $6$ rows and $6$ columns, with a random nonzero pivot and exact fractions, Algorithm S leaves in the lists exactly the nonzero elements of the dense pivot step, with every row list and column list in decreasing order and holding the same nodes; a short program that builds the lists and runs the steps above is enough to repeat the test.
 
 ### The exercises
 

@@ -90,7 +90,7 @@ A pointer to the last node is not the only way to keep the empty list from being
 
 Node: 2.2.4-(4) · Lean: not yet stated
 
-The head sits at a fixed address, so the program needs no variable to find the list, and a loop over the list stops when a link leads back to $H$. As a structure the list is never empty, so the operations need no case for the empty list. The right end, however, is not known without a walk, so insertion at the right is no longer a constant-time operation. Exercise 4 of the section, in X1 as Exercise 2.2.4-4, asks for the stack operations in this form.
+The head sits at a fixed address, so the program needs no variable to find the list, and a loop over the list stops when a link leads back to $H$. As a structure the list is never empty, so the operations need no case for the empty list. The right end, however, is not known without a walk, so insertion at the right is no longer a constant-time operation. Exercise 2.2.4-4 asks for the stack operations in this form.
 
 Let $H = 40$ and let the items $p, q$ be at $60$ and $80$, so that the links are $40 \to 60 \to 80 \to 40$. To insert $r$ at the left, take a node at $90$ and set $\mathrm{LINK}(90) \leftarrow \mathrm{LINK}(40) = 60$ and $\mathrm{LINK}(40) \leftarrow 90$; the links are now $40 \to 90 \to 60 \to 80 \to 40$, and the list is $r, p, q$. For the empty list $\mathrm{LINK}(40) = 40$, and the same two assignments give $40 \to 90 \to 40$, with no special case.
 
@@ -237,7 +237,7 @@ The time formula is the general statement behind that number.
 
 Node: 2.2.4-anal-A · Lean: not yet stated
 
-The reason is that Algorithm A visits each node of $P$ once and each node of $Q$ at most once, and never goes round either circle twice; the sentinel is what makes this possible, since no pass has to test for the end of a list. The count of A2 passes is exact, and the time of a MIX program is the sum of the passes times the cost of each group of instructions. As an edge case, suppose $P$ and $Q$ are two separate copies of one polynomial. Then each key matches and no sum is zero, so $m'' = p = q$ and $p' = q' = 0$, and A2 runs $p + 1$ times. For $p = 3$ and $q = 4$ with $m' = 1$ and $m'' = 1$, as in the run, the total is $3 + 2 + 1 = 6$ passes of A2.
+The reason is that Algorithm A visits each node of $P$ once and each node of $Q$ at most once, and never goes round either circle twice; the sentinel is what makes this possible, since no pass has to test for the end of a list. The count of A2 passes is exact, and the time of a MIX program is the sum of the passes times the cost of each group of instructions. In the run above, with $p = 3$, $q = 4$, $m' = 1$ and $m'' = 1$, so that $q' = 2$, the count is $3 + 2 + 1 = 6$ passes of A2, one for each row of its table. At the other extreme, suppose $P$ and $Q$ are two separate copies of one polynomial. Then each key matches and no sum is zero, so $m'' = p = q$ and $p' = q' = 0$, and A2 runs only $p + 1$ times, because every pass consumes a term of $P$.
 
 ### The exercises
 
