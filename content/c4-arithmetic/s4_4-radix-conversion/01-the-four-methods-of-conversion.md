@@ -31,7 +31,7 @@ A number written in radix $b$ is to be written in radix $B$. The integer part an
 
 **Definition C4.4.4.1 (the conversion problem).** Let $b,B\ge2$ be integers. A number $x\ge0$ is given by its radix-$b$ digits, $x=\sum_{i\le m}u_ib^i$ with $0\le u_i<b$, where $i$ runs over a finite set of integers and the digits $u_i$ with $i<0$ are the fractional digits. Radix conversion finds the digits $U_j$, $0\le U_j<B$, with $x=\sum_jU_jB^j$, or, when the radix-$B$ form is infinite or too long, the digits of a rounded value with a stated number $M$ of places after the radix point. The integer part $\lfloor x\rfloor$ and the fraction part $\{x\}=x-\lfloor x\rfloor$ are converted apart, and the digits are joined at the radix point.
 
-Node: 4.4-def-conversion · Lean: not yet stated
+Node: 4.4-def-conversion · Lean: `TAOCP.S4_4.val`, `TAOCP.S4_4.fracVal`
 
 *Explanation.* The sign is handled outside the conversion, and only nonnegative numbers enter. The mixed-radix generalization, where the radix changes from place to place, is Exercise 4.4-1 and Exercise 4.4-2.
 
@@ -39,7 +39,7 @@ Node: 4.4-def-conversion · Lean: not yet stated
 
 **Theorem C4.4.4.2 (which fractions have a finite form).** Let $x=p/q$ with $\gcd(p,q)=1$ and $q\ge1$. The number $x$ has a terminating radix-$B$ form $(0.U_{-1}\ldots U_{-M})_B$ if and only if every prime factor of $q$ divides $B$.
 
-Node: 4.4-thm-terminating · Lean: not yet stated
+Node: 4.4-thm-terminating · Lean: `TAOCP.S4_4.Ex4.statement` (partial)
 
 *Explanation.* Only the primes of the reduced denominator matter, not their powers: $1/16$ terminates in radix 2 just as $1/2$ does. A terminating radix-$b$ fraction has a denominator that divides a power of $b$, and Exercise 4.4-4 asks what this says about the passage from radix $b$ to radix $B$.
 
@@ -72,7 +72,7 @@ The integer column always terminates. In the fraction columns Theorem C4.4.4.2 d
 
 **Theorem C4.4.4.4 (an integer from the left by a fraction, TAOCP eqs. 4.4-(2) and 4.4-(3)).** Let $B\ge2$, $n\ge1$, and let $w>B^n$ be an integer. For an integer $0\le u<B^n$ let $wu=B^nq+r$ with $0\le r<B^n$. Then the first $n$ radix-$B$ digits of the fraction $(q+1)/w$ are the $n$ digits of $u$, padded with leading zeros, and $(q+1)/w<1$.
 
-Node: 4.4-(3) · Lean: not yet stated
+Node: 4.4-(3) · Lean: `TAOCP.S4_4.fracDigitsNat`, `TAOCP.S4_4.val_fracDigitsNat` (partial)
 
 *Explanation.* The fraction $(q+1)/w$ is $u/B^n$ plus a small excess $(B^n-r)/(wB^n)$. The condition $w>B^n$ keeps the excess below one unit of the $n$th place, since $B^n-r\le B^n<w$, so the excess never changes a digit of $u$. The fraction $(q+1)/w$ is a single-word quantity when $w$ is the word size, so the loop is $n$ multiplications by $B$ with no division. A leading digit is not lost, but $n$ must be fixed before the start. The method needs $u<B^n$ with $B^n<w$ and so applies to numbers of up to $\log_Bw$ digits.
 
@@ -84,7 +84,7 @@ Node: 4.4-(3) · Lean: not yet stated
 
 **Algorithm C4.4.4.5 (the integer by repeated division by $B$).** Input: an integer $u\ge0$, given in radix $b$, and the radix $B$. Output: the digits $U_0,U_1,\ldots,U_{M-1}$ of $u$ in radix $B$, lowest first.
 
-Node: 4.4-alg-int-division · Lean: not yet stated
+Node: 4.4-alg-int-division · Lean: `TAOCP.S4_4.divDigits`, `TAOCP.S4_4.val_divDigits`, `TAOCP.S4_4.divDigits_lt`
 
 *The idea.* The remainder of $u$ on division by $B$ is its lowest radix-$B$ digit. The quotient has the remaining digits.
 
@@ -119,7 +119,7 @@ The digits from the last pass to the first are $1,7,5,0$, so $1000=(1750)_8$.
 
 **Algorithm C4.4.4.6 (the integer by evaluating its digit polynomial in the new radix).** Input: the digits $u_m,\ldots,u_1,u_0$ of an integer in radix $b$. Output: the radix-$B$ digits of $u=\sum u_ib^i$, found with the arithmetic of radix $B$.
 
-Node: 4.4-alg-int-multiplication · Lean: not yet stated
+Node: 4.4-alg-int-multiplication · Lean: `TAOCP.S4_4.horner`, `TAOCP.S4_4.hornerB`, `TAOCP.S4_4.val_hornerB`, `TAOCP.S4_4.hornerB_eq`
 
 *The idea.* Horner's rule evaluates the polynomial with $m$ multiplications by $b$ and $m$ additions. Each partial value is an integer in radix $B$.
 
@@ -150,7 +150,7 @@ int_by_horner(u[m], ..., u[0], b):
 
 **Algorithm C4.4.4.7 (the fraction by repeated multiplication by $B$).** Input: a fraction $0\le u<1$, exact in radix $b$, the radix $B$ and the number $M$ of places wanted. Output: the digits $U_{-1},\ldots,U_{-M}$ of the value $u$ rounded to $M$ places, as a carry bit and $M$ digits.
 
-Node: 4.4-alg-frac-multiplication · Lean: not yet stated
+Node: 4.4-alg-frac-multiplication · Lean: `TAOCP.S4_4.mulDigits`, `TAOCP.S4_4.mulDigits_spec`, `TAOCP.S4_4.roundNum` (partial)
 
 *The idea.* The integer part of $uB$ is the first digit after the point. The fraction part $\{uB\}$ has the rest.
 
@@ -193,7 +193,7 @@ A second run shows the carry. Take $u=0.999$, $B=2$, $M=8$. After 8 passes the d
 
 **Algorithm C4.4.4.8 (the fraction by evaluating its digit polynomial in $1/b$).** Input: the digits $u_{-1},\ldots,u_{-m}$ of a fraction in radix $b$. Output: its value in radix $B$, found with the arithmetic of radix $B$.
 
-Node: 4.4-alg-frac-division · Lean: not yet stated
+Node: 4.4-alg-frac-division · Lean: `TAOCP.S4_4.fracVal`, `TAOCP.S4_4.fracVal_mul_pow`, `TAOCP.S4_4.fracVal_eq_sum` (partial)
 
 *The idea.* Horner's rule in the variable $1/b$ starts from the last digit and divides by $b$ at each pass.
 
@@ -244,7 +244,7 @@ The exercises of this file are Exercise 4.4-1 and Exercise 4.4-2 (mixed radices)
 
 ### Lean
 
-Mathlib has `Nat.digits`, the list of the radix-$b$ digits of a natural number with the lowest digit first, and the lemmas used in this file: `Nat.digits_def'` (for $b>1$ and $n>0$, `b.digits n = n % b :: b.digits (n / b)`, which is one pass of the division method), `Nat.ofDigits_cons` (`ofDigits b (hd :: tl) = hd + b * ofDigits b tl`, one Horner step), `Nat.ofDigits_digits` (`ofDigits b (b.digits n) = n`), `Nat.digits_ofDigits` and `Nat.digits_lt_base`. The statements of the four conversion algorithms, of the terminating theorem and of the integer-from-the-left theorem are not yet stated in this project.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_4.lean`, in the namespace `TAOCP.S4_4`. All its theorems are proved, with no `sorry`. A digit list is a list of natural numbers, and `val` is the value of an integer with the least significant digit first. A fraction is a list with the first digit after the point first, and `fracVal` is its value in $\mathbb Q$. The four methods are pure functions on these lists. Method 1a is `divDigits`, with `val_divDigits`, `divDigits_lt`, `divDigits_last` (no leading zero) and `length_divDigits` (the number of digits is $\lfloor\log_Bu\rfloor+1$), and `divDigits_eq_digits` shows that it agrees with `Nat.digits`. Method 1b is `horner` and, with the arithmetic in radix $B$, `hornerB`, proved correct by `horner_eq_val`, `val_hornerB` and `hornerB_eq`. Method 2a is `mulDigits` on an exact rational, with `mulDigits_spec`, `val_mulDigits` and the remainder `mulRem`. It gives the truncation, and the rounding to $M$ places is `roundNum`, so the carry bit of the algorithm is not modelled. Method 2b is `fracVal`, proved equal to the integer value over $b^m$ by `fracVal_mul_pow`. The integer-from-the-left theorem is covered only through the loop of program (4): `val_fracDigitsNat` says that its digits are the integer $\lfloor B^nx/w\rfloor$ for $x<w$. The terminating theorem is covered by Exercise 4.4-4, stated in `TAOCP.S4_4.Ex4.statement` for the form $a/b^k$, which is the same condition on the prime factors of $b$ and $B$. The file also has the mixed radix versions of the first two methods (`mrDiv`, `mrVal_mrDiv`, `mrHornerB`, `mrVal_mrHornerB`). The table of examples, the hardware count, the MIX programs and the cycle counts are left out. The folders `TAOCP/Problems/S4_4` and `TAOCP/Solutions/S4_4` state and prove exercises 3, 4 and 7. Exercise 3 (the fewest places within a tolerance) is `taranto` with `taranto_spec`, and Exercise 7 is a bound on $\lfloor ux\rfloor$ for $x$ near $\alpha$.
 
 ### Notes and history
 

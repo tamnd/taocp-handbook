@@ -124,7 +124,7 @@ Exercise 6.1-11 derives the limit by the stationary distribution of the lists, w
 
 ### Lean
 
-The project tamnd/taocp-lean has no file for Chapter 6. The statements of this part, including the limit of the move-to-front rule, are not stated in Lean yet.
+The file `TAOCP/V3/S6_1.lean` of tamnd/taocp-lean at main (commit 978c0ec) covers the plain sequential search and the best fixed order (see Parts 1 and 2), but not the move-to-front rule. The statements of this part, including its limiting mean, are not stated in Lean yet.
 
 ### Notes and history
 

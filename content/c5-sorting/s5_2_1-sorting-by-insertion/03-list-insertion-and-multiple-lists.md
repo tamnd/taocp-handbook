@@ -146,7 +146,7 @@ The table lists the exercises 32 to 44 of Section 5.2.1, in order. The ratings a
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this chapter are not stated in Lean yet. Mathlib has the harmonic numbers `harmonic` (file `Mathlib/NumberTheory/Harmonic/Defs.lean`) and the bounds `log_add_one_le_harmonic` and `harmonic_le_one_add_log` (file `Mathlib/NumberTheory/Harmonic/Bounds.lean`), which give the asymptotic step $H_N\approx\ln N$ up to a constant. The binomial identity `Nat.sum_range_choose` is in `Mathlib/Data/Nat/Choose/Sum.lean`. The sums of this chapter are not stated.
+The file `TAOCP/V3/S5_2_1.lean` of tamnd/taocp-lean at main (commit 978c0ec), described in the Lean paragraph of the first part, has no list insertion and no multiple lists, so the items of this part are not stated in Lean yet. Mathlib has the harmonic numbers `harmonic` (file `Mathlib/NumberTheory/Harmonic/Defs.lean`) and the bounds `log_add_one_le_harmonic` and `harmonic_le_one_add_log` (file `Mathlib/NumberTheory/Harmonic/Bounds.lean`). The binomial identity `Nat.sum_range_choose` is in `Mathlib/Data/Nat/Choose/Sum.lean`.
 
 ### Notes and history
 

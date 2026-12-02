@@ -51,7 +51,7 @@ Node: Lemma 3.2.1.2Q · Lean: not yet stated
 
 **Lemma C3.3.2.1.2.3 (the first zero of $(a^n-1)/(a-1)$, TAOCP Lemma 3.2.1.2R).** Let $p$ be a prime and $e\ge1$, with $e\ge2$ when $p=2$. Let $a\ge2$ and $S_n=1+a+\cdots+a^{n-1}=(a^n-1)/(a-1)$. The least positive $n$ with $S_n\equiv0 \pmod{p^e}$ exists and equals $p^e$ if and only if $a\equiv1 \pmod p$ for $p>2$, or $a\equiv1 \pmod 4$ for $p=2$.
 
-Node: Lemma 3.2.1.2R · Lean: not yet stated
+Node: Lemma 3.2.1.2R · Lean: `TAOCP.S3_2_1_2.geomS_pow_dvd_iff`, `TAOCP.S3_2_1_2.geomS_dvd_iff` (partial)
 
 *Explanation.* For such an $a$ the exponent of $p$ in $S_n$ is the exponent of $p$ in $n$. So $S_n$ is a multiple of $p^e$ if and only if $p^e\mid n$. This is the engine of Theorem 3.2.1.2A. Without the condition, the first zero comes earlier or never.
 
@@ -63,7 +63,7 @@ Conversely suppose $p>2$ and $p\nmid a-1$. If $p\mid a$ then $S_n\equiv1 \pmod p
 
 **Theorem C3.3.2.1.2.4 (full period, TAOCP Theorem 3.2.1.2A).** The sequence $X_{n+1}=(aX_n+c) \bmod m$ with $0\le a,c,X_0<m$ has period $m$ if and only if three conditions hold: (i) $c$ is prime to $m$; (ii) $b=a-1$ is a multiple of every prime that divides $m$; (iii) $b$ is a multiple of $4$ if $4\mid m$. When they hold, the period is $m$ for every $X_0$.
 
-Node: Theorem 3.2.1.2A · Lean: not yet stated
+Node: Theorem 3.2.1.2A · Lean: `TAOCP.S3_2_1_2.theoremA`, `TAOCP.S3_2_1_2.lcgPeriod_eq_of_conditions` (partial)
 
 *Explanation.* The conditions are easy to test and they leave room for many multipliers when $m$ has a high power of one prime. If $m$ is squarefree and odd, (ii) forces $a\equiv1 \pmod m$ and so $a=1$. For $m=3^e$ the conditions are $a\equiv1 \pmod 3$ and $c$ not a multiple of $3$.
 
@@ -160,7 +160,7 @@ Exercises 3.2.1.2-1 to 3.2.1.2-6 apply Theorem C3.3.2.1.2.4 to single moduli. Ex
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 2 file for this section. Nothing is stated in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S3_2_1_2.lean`, in the namespace `TAOCP.S3_2_1_2`. It defines the sequence as `lcg` and its period as `lcgPeriod`, and it states Theorem 3.2.1.2A as `theoremA`, a proposition that is only stated. The direction from the three conditions to the period $m$ is proved as `lcgPeriod_eq_of_conditions`, with the conditions packed in `TheoremAConditions`. The necessity half is not proved. Lemma 3.2.1.2R is proved in the form that matters for the sufficiency: `geomS_pow_dvd_iff` says that $p^k$ divides $1+a+\cdots+a^{n-1}$ if and only if $p^k\mid n$, and `geomS_dvd_iff` gives the same for a modulus $m$. The first zero of the sum and the converse part of the lemma are left out. Lemma 3.2.1.2P, Lemma 3.2.1.2Q and everything about orders and $\lambda(m)$ (Theorems 3.2.1.2B, C and D) are not stated. The folders `TAOCP/Problems/S3_2_1_2` and `TAOCP/Solutions/S3_2_1_2` state exercises 1 to 4 of this section. Exercises 1, 2 and 4 are proved. Exercise 3, on the modulus $10^e$ with $a \bmod 20=1$, is only stated. No statement in these files uses `sorry`.
 
 ### Notes and history
 

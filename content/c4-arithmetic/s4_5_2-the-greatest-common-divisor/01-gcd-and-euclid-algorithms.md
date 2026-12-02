@@ -113,7 +113,7 @@ Step 4: both series $\sum\mu(d)d^{-2}$ and $\sum m^{-2}$ converge absolutely, so
 - $|u_1|\le v/g$ and $|u_2|\le u/g$.
 - Every integer solution of $ux+vy=g$ has the form $x=u_1+k\,v/g$, $y=u_2-k\,u/g$ with $k\in\mathbb Z$.
 
-Node: 4.5.2-thm-unique-cofactors · Lean: not yet stated
+Node: 4.5.2-thm-unique-cofactors · Lean: `TAOCP.S4_5_2.extGcd_bezout`, `TAOCP.S4_5_2.extLoop_last` (partial)
 
 *Explanation.* The coefficients of the extended algorithm do not grow. They stay below the input, in absolute value, and the algorithm needs no long arithmetic if the inputs are single-precision. The pair that remains in the second vector at the end is a free by-product: it is the cofactor pair of the zero combination, $u(v/g)-v(u/g)=0$. The last claim says that the algorithm returns one solution of the equation and that the others differ by a multiple of this pair.
 
@@ -161,7 +161,7 @@ The numbers $100$ and $37$ are relatively prime. A second run, $A=1547$ and $C=1
 
 **Algorithm C4.4.5.2.9 (Euclid's algorithm by remainders, TAOCP Algorithm 4.5.2A).** Input: integers $u,v\ge0$. Output: $\gcd(u,v)$. For arbitrary integers use $|u|$ and $|v|$.
 
-Node: Algorithm 4.5.2A · Lean: `Nat.gcd`, `Nat.gcd_rec`, from the core library of Lean
+Node: Algorithm 4.5.2A · Lean: `TAOCP.S4_5_2.euclid`, `TAOCP.S4_5_2.euclid_eq_gcd`, `TAOCP.S4_5_2.euclidSteps`
 
 *The idea.* Drop Euclid's dislike of $0$ and $1$. Replace $(u,v)$ by $(v,u\bmod v)$ until the second number is zero.
 
@@ -219,7 +219,7 @@ DONE  LDA  U        1     rA <- u
 
 **Algorithm C4.4.5.2.11 (the extended algorithm, TAOCP Algorithm 4.5.2X).** Input: integers $u,v\ge0$. Output: a triple $(u_1,u_2,u_3)$ with $uu_1+vu_2=u_3=\gcd(u,v)$.
 
-Node: Algorithm 4.5.2X · Lean: `Nat.xgcd`, `Nat.gcdA`, `Nat.gcdB`, `Nat.gcd_eq_gcd_ab`, from Mathlib
+Node: Algorithm 4.5.2X · Lean: `TAOCP.S4_5_2.extLoop`, `TAOCP.S4_5_2.extGcd`, `TAOCP.S4_5_2.extGcd_eq`, `TAOCP.S4_5_2.extGcd_bezout`
 
 *The idea.* Run Algorithm C4.4.5.2.9 on the third coordinates. Keep with each number $u_3$ and $v_3$ the coefficients that write it as a combination of the inputs $u$ and $v$. When the algorithm subtracts $q$ times a number, it subtracts $q$ times the coefficients too. Mathlib implements the same recursion as `Nat.xgcd`, with the result `Nat.gcdA` and `Nat.gcdB`.
 
@@ -314,7 +314,7 @@ The general solution is $x=112-41t$, $y=5-2t$, $z=19t-51$ for all integers $t$. 
 
 **Algorithm C4.4.5.2.14 (the binary gcd, TAOCP Algorithm 4.5.2B).** Input: positive integers $u$ and $v$. Output: $\gcd(u,v)$. The method uses only subtraction, halving and a parity test.
 
-Node: Algorithm 4.5.2B · Lean: not yet stated
+Node: Algorithm 4.5.2B · Lean: `TAOCP.S4_5_2.binGcd`, `TAOCP.S4_5_2.binGcd_eq_gcd`
 
 *The idea.* Four facts on positive integers drive it. First, if $u$ and $v$ are both even then $\gcd(u,v)=2\gcd(u/2,v/2)$ (identity of Theorem C4.4.5.2.2 with $w=2$). Second, if $u$ is even and $v$ is odd then $\gcd(u,v)=\gcd(u/2,v)$ (no factor 2 in the gcd). Third, $\gcd(u,v)=\gcd(u-v,v)$. Fourth, if both are odd then $u-v$ is even and $|u-v|<\max(u,v)$. So one removes the common powers of $2$, counts them in $k$, and then replaces the larger of two odd numbers by the odd part of their difference.
 
@@ -398,7 +398,7 @@ Each pass of the first loop costs $20$ cycles, each halving with its `JAE` costs
 
 **Analysis C4.4.5.2.16 (the cost of the binary gcd, TAOCP Section 4.5.2, Eqs. (32) to (66)).** The model of Brent, the limits of the number of subtractions and of halvings for random inputs, and the worst case.
 
-Node: 4.5.2-thm-binary-cost · Lean: not yet stated
+Node: 4.5.2-thm-binary-cost · Lean: `TAOCP.S4_5_2.binSteps`, `TAOCP.S4_5_2.binSteps_le` (partial)
 
 *The idea.* Take two odd numbers $u>v$ with $\lfloor\lg u\rfloor=m$ and $\lfloor\lg v\rfloor=n$. A subtract-and-shift cycle forms $u-v$ and shifts it right until it is odd. The difference $u-v$ of two random odd numbers has random low bits, so it is an odd multiple of $2^k$ with probability $2^{-k}$ for $k\ge1$: this is the same as to say that the test "is $t$ even" is a fair coin. Brent's model takes this coin as exact, and it takes $u,v$ so large that the ratio $X=v/u$ is a real number with a continuous distribution.
 
@@ -491,22 +491,22 @@ The table lists the 42 exercises of Section 4.5.2. The ratings and markers come 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 4.5.2-1 | 21 | M | K1 | not yet stated | X2, Exercise 4.5.2-1 |
-| 4.5.2-2 | 22 | M | K1 | not yet stated | X2, Exercise 4.5.2-2 |
-| 4.5.2-3 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.2-3 |
-| 4.5.2-4 | 21 | M | K1 | not yet stated | X2, Exercise 4.5.2-4 |
+| 4.5.2-2 | 22 | M | K1 | `TAOCP.S4_5_2.Ex2.solved` | X2, Exercise 4.5.2-2 |
+| 4.5.2-3 | 23 | M | K1 | `TAOCP.S4_5_2.Ex3.statement` | X2, Exercise 4.5.2-3 |
+| 4.5.2-4 | 21 | M | K1 | `TAOCP.S4_5_2.Ex4.solved` | X2, Exercise 4.5.2-4 |
 | 4.5.2-5 | 26 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.2-5 |
 | 4.5.2-6 | 22 | M | K7 | not yet stated | X2, Exercise 4.5.2-6 |
 | 4.5.2-7 | 20 | M | K7 | not yet stated | X2, Exercise 4.5.2-7 |
 | 4.5.2-8 | 25 | ▶ M | K1 | not yet stated | X2, Exercise 4.5.2-8 |
-| 4.5.2-9 | 18 |  | K3 | not yet stated | X2, Exercise 4.5.2-9 |
-| 4.5.2-10 | 24 | ▶ HM | K1 | not yet stated | X2, Exercise 4.5.2-10 |
-| 4.5.2-11 | 22 | M | K3 | not yet stated | X2, Exercise 4.5.2-11 |
+| 4.5.2-9 | 18 |  | K3 | `TAOCP.S4_5_2.Ex9.solved` | X2, Exercise 4.5.2-9 |
+| 4.5.2-10 | 24 | ▶ HM | K1 | `TAOCP.S4_5_2.Ex10.statement` | X2, Exercise 4.5.2-10 |
+| 4.5.2-11 | 22 | M | K3 | `TAOCP.S4_5_2.Ex11.statement` | X2, Exercise 4.5.2-11 |
 | 4.5.2-12 | 24 | M | K3 | not yet stated | X2, Exercise 4.5.2-12 |
 | 4.5.2-13 | 23 | HM | K1 | not yet stated | X2, Exercise 4.5.2-13 |
 | 4.5.2-14 | 25 | ▶ HM | K3 | not yet stated | X2, Exercise 4.5.2-14 |
-| 4.5.2-15 | 21 | M | K3 | not yet stated | X2, Exercise 4.5.2-15 |
-| 4.5.2-16 | 22 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.2-16 |
-| 4.5.2-17 | 20 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.2-17 |
+| 4.5.2-15 | 21 | M | K3 | `TAOCP.S4_5_2.Ex15.solved` | X2, Exercise 4.5.2-15 |
+| 4.5.2-16 | 22 | ▶ M | K5 | `TAOCP.S4_5_2.Ex16.solved` | X2, Exercise 4.5.2-16 |
+| 4.5.2-17 | 20 | ▶ M | K5 | `TAOCP.S4_5_2.Ex17.solved` | X2, Exercise 4.5.2-17 |
 | 4.5.2-18 | 24 | ▶ M | K5 | not yet stated | X2, Exercise 4.5.2-18 |
 | 4.5.2-19 | 21 |  | K3 | not yet stated | X2, Exercise 4.5.2-19 |
 | 4.5.2-20 | 37 | M | K3 | not yet stated | X2, Exercise 4.5.2-20 |
@@ -530,14 +530,14 @@ The table lists the 42 exercises of Section 4.5.2. The ratings and markers come 
 | 4.5.2-38 | 32 | ▶ M | K5 | not yet stated | not yet written |
 | 4.5.2-39 | 28 | ▶ M | K5 | not yet stated | not yet written |
 | 4.5.2-40 | 25 | ▶ M | K1 | not yet stated | not yet written |
-| 4.5.2-41 | 22 | M | K3 | not yet stated | not yet written |
-| 4.5.2-42 | 30 | M | K3 | not yet stated | not yet written |
+| 4.5.2-41 | 22 | M | K3 | `TAOCP.S4_5_2.Ex41.solved` | not yet written |
+| 4.5.2-42 | 30 | M | K3 | `TAOCP.S4_5_2.Ex42.solved` | not yet written |
 
 Exercises 4.5.2-1 to 4.5.2-4 treat the identities of the gcd and the lcm. Exercise 4.5.2-5 is the balanced ternary variant of the binary method, and Exercise 4.5.2-9 is a hand calculation with the binary method and the extended method. Exercises 4.5.2-6 to 4.5.2-8 give the statistics of the quantities in Program C4.4.5.2.15, and Exercises 4.5.2-10 to 4.5.2-14 treat the probability that two integers are coprime and the mean of related functions. Exercises 4.5.2-15 to 4.5.2-19 extend Algorithm C4.4.5.2.11: the final vectors, division modulo $m$, the inverse modulo a power of $2$, the extension of Lehmer's method, and linear equations. Exercises 4.5.2-20 to 4.5.2-30 and 4.5.2-35 to 4.5.2-37 deal with the analysis of the binary method: the exact probability of a cycle, the asymptotic mean, the model of Brent, the longest path and the worst case. Exercises 4.5.2-31 to 4.5.2-34 are research problems. Exercises 4.5.2-38 to 4.5.2-40 are variants of Algorithm C4.4.5.2.14 for large numbers, with cofactors, and for hardware. Exercises 4.5.2-41 and 4.5.2-42 are two closed forms with the gcd.
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 2 file for this section. Mathlib has most of the first half of the section, and the names below were checked in the source of Lean core and Mathlib. The function `Nat.gcd` and the relation `Nat.Coprime` are the gcd and the relation $\perp$. The lemma `Nat.gcd_rec` states $\gcd(m,n)=\gcd(n\bmod m,m)$, and `Nat.gcd_mul_lcm` states $\gcd(m,n)\cdot\operatorname{lcm}(m,n)=mn$ (both are in Lean core, in `Init/Data/Nat/Gcd.lean` and `Init/Data/Nat/Lcm.lean`). In `Mathlib/Data/Int/GCD.lean` the definitions `Nat.xgcdAux`, `Nat.xgcd`, `Nat.gcdA` and `Nat.gcdB` are the extended algorithm with the same recursion as the algorithm of this chapter, and `Nat.xgcd_val` links them. The theorem `Nat.gcd_eq_gcd_ab` states $\gcd(x,y)=x\cdot\texttt{gcdA}+y\cdot\texttt{gcdB}$, and `Int.gcd_eq_gcd_ab` does the same for integers. The theorem `Int.gcd_dvd_iff` says that $\gcd(a,b)\mid n$ if and only if $n=ax+by$ for some integers $x,y$, which is the second half of Bézout's theorem. For Dirichlet's theorem, `hasSum_zeta_two` (in `Mathlib/NumberTheory/ZetaValues.lean`) is the sum of the reciprocal squares, and `ArithmeticFunction.moebius` with `ArithmeticFunction.moebius_mul_coe_zeta` is the function of Möbius and the identity of Step 1 of the proof. The binary algorithm, the method of Lehmer, the analysis of Brent, the method for linear equations and the MIX programs are not stated in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_5_2.lean`, in the namespace `TAOCP.S4_5_2`. It has no `sorry`. It works on natural numbers. Euclid's algorithm by remainders is `euclid`, proved equal to `Nat.gcd` as `euclid_eq_gcd`, and `euclidSteps` counts the division steps. The file proves the Fibonacci bound on the number of steps (`fib_le_of_euclidSteps`, `euclidSteps_fib`, `euclidSteps_lt`). The binary algorithm is `binGcd`, proved equal to `Nat.gcd` as `binGcd_eq_gcd`, and `binSteps_le` bounds its recursive calls by the sum of the bit lengths of the two numbers. This is far weaker than the analysis of Brent, so that node is marked partial. The extended algorithm is `extLoop` and `extGcd`: `extGcd_eq` shows that it returns `Nat.gcd`, `Nat.gcdA` and `Nat.gcdB`, and `extGcd_bezout` is the Bézout identity. The theorem `extLoop_last` gives the last cofactors up to a sign, but it does not give the sign as a power of $-1$ in the number of steps. Division modulo $m$ is `modDiv` with `modDiv_spec`. Exercises 4.5.2-2, 4.5.2-4, 4.5.2-9, 4.5.2-15, 4.5.2-16, 4.5.2-17, 4.5.2-41 and 4.5.2-42 are stated in `TAOCP/Problems/S4_5_2/` and proved in `TAOCP/Solutions/S4_5_2/`, as `solved` in the namespace `TAOCP.S4_5_2.Ex<n>`. Exercises 4.5.2-3, 4.5.2-10 and 4.5.2-11 are only stated, as `statement` of the same namespaces. The statement of Exercise 4.5.2-10 includes the limit $6/\pi^2$ for the probability of Theorem D, but Theorem D itself has no Lean name here. Euclid's original method, the algorithm for $n$ numbers, the linear equations, Lehmer's method and the MIX programs are not stated. Mathlib has the rest of the first half of the section. The function `Nat.gcd` and the relation `Nat.Coprime` are the gcd and the relation $\perp$, and `Nat.gcd_rec` states $\gcd(m,n)=\gcd(n\bmod m,m)$. The theorems `Nat.gcd_eq_gcd_ab` and `Int.gcd_eq_gcd_ab` state Bézout's identity, and `Int.gcd_dvd_iff` is its second half.
 
 ### Notes and history
 

@@ -105,7 +105,7 @@ The table lists the $45$ exercises of Section 6.3, with the ratings and the mark
 
 ### Lean
 
-The comparison is not stated in Lean yet.
+The comparison is not stated in Lean yet. The exercises 6.3-6, 7 and 8 are stated in `TAOCP/Problems/S6_3/`. Exercise 6 gives the digital search tree of the fifteen 4-bit keys and its internal path length $37$, and Exercise 8 is the variant that shifts the argument (`TAOCP.S6_3.Dst.searchS`, `TAOCP.S6_3.Dst.insS`) and is correct for keys of equal length. Both have proofs in `TAOCP/Solutions/S6_3/`. Exercise 7, that the largest internal path length over all insertion orders of those keys is $38$, is only stated. The first file of the section describes the rest of the Lean code.
 
 ### Notes and history
 

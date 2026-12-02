@@ -4,6 +4,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Changed
+- The Lean paragraphs of Sections 4.3.3 to 6.4 name the Lean files and theorems now in taocp-lean, and the paragraphs of the Sections of Volumes 2 and 3 that already had one are refreshed.
+
 ## v0.0.14 - 2026-12-02
 
 ### Fixed

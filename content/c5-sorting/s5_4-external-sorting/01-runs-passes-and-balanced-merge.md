@@ -176,7 +176,7 @@ The table lists the 4 exercises of Section 5.4. The ratings and markers come fro
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this part are not stated in Lean yet. The only fact that the proofs use beyond arithmetic is the rule $\lceil\lceil r/a\rceil/b\rceil=\lceil r/(ab)\rceil$ for natural numbers, which the proof of Lemma C5.5.4.4 derives from the meaning of the ceiling. A Lean statement would take the pass count as the least $j$ with $S\le P^j$.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has no file for the introduction to Section 5.4, so the items of this part are not stated in Lean yet. The file `TAOCP/V3/S5_4_1.lean` covers the merging and replacement selection of Section 5.4.1. The only fact that the proofs use beyond arithmetic is the rule $\lceil\lceil r/a\rceil/b\rceil=\lceil r/(ab)\rceil$ for natural numbers, which the proof of Lemma C5.5.4.4 derives from the meaning of the ceiling. A Lean statement would take the pass count as the least $j$ with $S\le P^j$.
 
 ### Notes and history
 

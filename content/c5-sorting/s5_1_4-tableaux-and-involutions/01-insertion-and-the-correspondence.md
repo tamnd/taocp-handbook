@@ -36,7 +36,7 @@ This part of the chapter defines the tableau and its shape, counts the tableaux 
 
 **Definition C5.5.1.4.1 (tableau and shape, TAOCP Section 5.1.4).** A shape of size $n\ge0$ is a sequence of integers $\lambda=(n_1,\ldots,n_m)$ with $n_1\ge n_2\ge\cdots\ge n_m\ge1$ and $n_1+\cdots+n_m=n$. The cell $(i,j)$ lies in row $i$ and column $j$, and it belongs to the shape if $1\le i\le m$ and $1\le j\le n_i$. A tableau of shape $\lambda$ on a set $X$ of $n$ different numbers puts each element of $X$ in one cell of the shape, so that $T_{ij}<T_{i,j+1}$ and $T_{ij}<T_{i+1,j}$ whenever both cells belong to the shape. A cell of the shape is a corner if neither $(i,j+1)$ nor $(i+1,j)$ belongs to the shape. The empty shape has the empty tableau, and $n=0$ is allowed.
 
-Node: 5.1.4-def-tableau · Lean: not yet stated
+Node: 5.1.4-def-tableau · Lean: `TAOCP.S5_1_4.SYT`, `TAOCP.S5_1_4.numSYT`, `TAOCP.S5_1_4.IsStd` (partial)
 
 *Explanation.* Removing a corner cell from a shape gives a shape again, and adding a cell at the end of a row (so that the rows stay in order of length) gives a shape. The smallest entry of a tableau is in cell $(1,1)$. The largest entry is in a corner.
 
@@ -60,7 +60,7 @@ Node: 5.1.4-thm-count-recurrence · Lean: not yet stated
 
 **Algorithm C5.5.1.4.3 (insertion into a tableau by bumping, TAOCP Section 5.1.4).** Input: a tableau $P$ and a number $x$ that is not in $P$. Output: a tableau that has the entries of $P$ and $x$, and a corner cell $(s,t)$ of its shape, the only cell that was added.
 
-Node: 5.1.4-alg-insert · Lean: not yet stated
+Node: 5.1.4-alg-insert · Lean: `TAOCP.S5_1_4.bump`, `TAOCP.S5_1_4.insertAt`
 
 *The idea.* Put $x$ in row 1 in place of the smallest entry that is larger than $x$, and send that entry to row 2, and so on. The number that is bumped from a row is always larger than the number that bumped it.
 
@@ -133,7 +133,7 @@ For the appended cell $(s,t)$: all entries of row $s$ are smaller than $x_s$. If
 
 **Theorem C5.5.1.4.6 (the correspondence between permutations and pairs of tableaux, TAOCP Section 5.1.4, Theorem A).** Consider the two-line arrays $\begin{pmatrix}q_1&\cdots&q_n\\p_1&\cdots&p_n\end{pmatrix}$ with $q_1<\cdots<q_n$ and with $p_1,\ldots,p_n$ different. These arrays are in one-to-one correspondence with the pairs $(P,Q)$ of tableaux of the same shape, where $P$ has the entries $\{p_i\}$ and $Q$ has the entries $\{q_i\}$. In particular (with $q_i=i$) the permutations of $\{1,\ldots,n\}$ are in one-to-one correspondence with the pairs of tableaux of the same shape on $\{1,\ldots,n\}$.
 
-Node: 5.1.4-thm-correspondence · Lean: not yet stated
+Node: 5.1.4-thm-correspondence · Lean: `TAOCP.S5_1_4.RSBijection` (stated only)
 
 *Explanation.* The first tableau $P$ is what the insertion produces, and $Q$ records in which order the cells appeared. The theorem is named after Robinson, who had it in a different form in 1938, and Schensted, who found it again with insertion in 1961.
 
@@ -200,7 +200,7 @@ For the other rows, use Lemma C5.5.1.4.8. In $A$, a class with indices $i_1<\cdo
 
 **Corollary C5.5.1.4.10 (involutions and the sum of squares, TAOCP Section 5.1.4, Corollary B).** For $n\ge0$ let $t_n$ be the number of permutations of $\{1,\ldots,n\}$ equal to their own inverse (involutions). Then: (a) $\sum_\lambda f(\lambda)^2=n!$, over the shapes $\lambda$ of size $n$. (b) $t_n=\sum_\lambda f(\lambda)$, the number of all tableaux on $\{1,\ldots,n\}$. (c) $t_0=t_1=1$ and $t_n=t_{n-1}+(n-1)t_{n-2}$ for $n\ge2$.
 
-Node: 5.1.4-cor-involutions · Lean: not yet stated
+Node: 5.1.4-cor-involutions · Lean: `TAOCP.S5_1_4.SumSquares`, `TAOCP.S5_1_4.InvolutionCount` (stated only)
 
 *Explanation.* Part (a) counts the permutations in two ways, and it is a first check on the numbers $f(\lambda)$. Part (b) says that a permutation is its own inverse exactly when its two tableaux are equal. Part (c) is the usual recurrence for involutions, and it gives the numbers of the table.
 
@@ -218,7 +218,7 @@ Node: 5.1.4-cor-involutions · Lean: not yet stated
 
 **Algorithm C5.5.1.4.11 (the pair of tableaux of a permutation).** Input: a sequence $a_1\ldots a_n$ of different numbers. Output: the tableaux $P$ and $Q$ of Theorem C5.5.1.4.6.
 
-Node: 5.1.4-alg-forward · Lean: not yet stated
+Node: 5.1.4-alg-forward · Lean: `TAOCP.S5_1_4.rs`
 
 *The idea.* Run Algorithm C5.5.1.4.3 for each number, and write the position $k$ in the cell that it adds.
 
@@ -298,14 +298,14 @@ The table lists the 44 exercises of Section 5.1.4. The ratings and markers come 
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.1.4-1 | 16 |  | the pair of tableaux of a given two-line array of nine columns | not yet stated | X3, Exercise 5.1.4-1 |
+| 5.1.4-1 | 16 |  | the pair of tableaux of a given two-line array of nine columns | `TAOCP.S5_1_4.Ex1.solved` | X3, Exercise 5.1.4-1 |
 | 5.1.4-2 | 21 | M | the class of a column as the longest chain of columns that increase in both lines | not yet stated | X3, Exercise 5.1.4-2 |
 | 5.1.4-3 | 24 | ▶ M | the correspondence built by a table of lines, each line made from the one above | not yet stated | X3, Exercise 5.1.4-3 |
 | 5.1.4-4 | 30 | ▶ M | interchanges of neighbours that keep the tableau $P$, and the converse | not yet stated | X3, Exercise 5.1.4-4 |
-| 5.1.4-5 | 22 | ▶ M | the tableau of the reversed permutation is the transpose | not yet stated | X3, Exercise 5.1.4-5 |
-| 5.1.4-6 | 26 | M | the number of odd columns of the tableau of an involution | not yet stated | X3, Exercise 5.1.4-6 |
-| 5.1.4-7 | 20 | M | the length of row 1 and of the first column as longest monotone subsequences | not yet stated | X3, Exercise 5.1.4-7 |
-| 5.1.4-8 | 18 | M | permutations of $n^2$ elements with no monotone subsequence longer than $n$ | not yet stated | X3, Exercise 5.1.4-8 |
+| 5.1.4-5 | 22 | ▶ M | the tableau of the reversed permutation is the transpose | `TAOCP.S5_1_4.Ex5.statement` | X3, Exercise 5.1.4-5 |
+| 5.1.4-6 | 26 | M | the number of odd columns of the tableau of an involution | `TAOCP.S5_1_4.Ex6.statement` | X3, Exercise 5.1.4-6 |
+| 5.1.4-7 | 20 | M | the length of row 1 and of the first column as longest monotone subsequences | `TAOCP.S5_1_4.Ex7.statement` | X3, Exercise 5.1.4-7 |
+| 5.1.4-8 | 18 | M | permutations of $n^2$ elements with no monotone subsequence longer than $n$ | `TAOCP.S5_1_4.Ex8.solved` | X3, Exercise 5.1.4-8 |
 | 5.1.4-9 | 24 | M | the exact number of such permutations | not yet stated | X3, Exercise 5.1.4-9 |
 | 5.1.4-10 | 20 | M | the sliding deletion leaves a tableau | not yet stated | X3, Exercise 5.1.4-10 |
 | 5.1.4-11 | 20 |  | restoring the tableau from the two final indices of the sliding deletion | not yet stated | X3, Exercise 5.1.4-11 |
@@ -326,12 +326,12 @@ The table lists the 44 exercises of Section 5.1.4. The ratings and markers come 
 | 5.1.4-26 | 21 | HM | the integral of $x^t\exp(-2x^2/\sqrt n)$ over the real line | not yet stated | X3, Exercise 5.1.4-26 |
 | 5.1.4-27 | 24 | M | when one element lies above another in $Q$ | not yet stated | X3, Exercise 5.1.4-27 |
 | 5.1.4-28 | 43 | M | the mean length of the longest increasing subsequence | not yet stated | X3, Exercise 5.1.4-28 |
-| 5.1.4-29 | 25 | HM | the probability of a long increasing subsequence | not yet stated | X3, Exercise 5.1.4-29 |
+| 5.1.4-29 | 25 | HM | the probability of a long increasing subsequence | `TAOCP.S5_1_4.Ex29.statement` | X3, Exercise 5.1.4-29 |
 | 5.1.4-30 | 41 | M | the dual labeling of a partially ordered set | not yet stated | X3, Exercise 5.1.4-30 |
 | 5.1.4-31 | 30 | HM | rook placements that are symmetric about both diagonals | not yet stated | X3, Exercise 5.1.4-31 |
 | 5.1.4-32 | 21 | HM | the involution number as a moment of a normal variable | not yet stated | X3, Exercise 5.1.4-32 |
-| 5.1.4-33 | 25 | M | whether a ratio of Vandermonde determinants is an integer | not yet stated | X3, Exercise 5.1.4-33 |
-| 5.1.4-34 | 25 |  | a shape with a hook of length $ab$ has a hook of length $a$ | not yet stated | X3, Exercise 5.1.4-34 |
+| 5.1.4-33 | 25 | M | whether a ratio of Vandermonde determinants is an integer | `TAOCP.S5_1_4.Ex33.statement` | X3, Exercise 5.1.4-33 |
+| 5.1.4-34 | 25 |  | a shape with a hook of length $ab$ has a hook of length $a$ | `TAOCP.S5_1_4.Ex34.statement` | X3, Exercise 5.1.4-34 |
 | 5.1.4-35 | 30 | ▶ | plane partitions and a correspondence with hook arrays | not yet stated | X3, Exercise 5.1.4-35 |
 | 5.1.4-36 | 27 | HM | reverse plane partitions and the hook formula | not yet stated | X3, Exercise 5.1.4-36 |
 | 5.1.4-37 | 20 | M | the generating function of all plane partitions | not yet stated | X3, Exercise 5.1.4-37 |
@@ -345,7 +345,7 @@ The table lists the 44 exercises of Section 5.1.4. The ratings and markers come 
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this part are not stated in Lean yet. Mathlib has the Young diagram as a structure `YoungDiagram` (file `Mathlib/Combinatorics/Young/YoungDiagram.lean`) with the transpose and the row lengths `YoungDiagram.rowLen`, and the semistandard tableau `SemistandardYoungTableau` (file `Mathlib/Combinatorics/Young/SemistandardTableau.lean`), which has weakly increasing rows, so it is not the tableau of this chapter, where all entries differ. The insertion, the correspondence and the count of the standard tableaux were not found there. The number of permutations of a finite type is `Fintype.card_perm`, which gives the value $n!$ of Corollary C5.5.1.4.10(a).
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_1_4.lean`, in the namespace `TAOCP.S5_1_4`. It takes shapes from Mathlib's `YoungDiagram`. It defines the standard tableaux of a shape as `TAOCP.S5_1_4.SYT`, their number as `TAOCP.S5_1_4.numSYT`, and the hook length as `TAOCP.S5_1_4.hook`. Row insertion is `TAOCP.S5_1_4.bump` and `TAOCP.S5_1_4.insertAt` on tableaux written as lists of rows, and `TAOCP.S5_1_4.rs` gives the insertion tableau and the recording tableau of a word. The correspondence, the sum of squares and the count of involutions are only stated, as the propositions `TAOCP.S5_1_4.RSBijection`, `TAOCP.S5_1_4.SumSquares` and `TAOCP.S5_1_4.InvolutionCount`, and the file has no proof of them. What is proved is the count of the tableaux of a one-row shape, of a one-column shape and of the shape $(2,1)$, as `TAOCP.S5_1_4.numSYT_rectangle_one_left`, `TAOCP.S5_1_4.numSYT_rectangle_one_right` and `TAOCP.S5_1_4.numSYT_hookShape`. The tableaux in Lean are the standard ones, on the numbers $0,\ldots,n-1$. The Node lines that are weaker than the book say "partial". The file leaves out the counting recurrence, the deletion, the inverse of insertion, the lemmas on the classes and the bumped array, and the symmetry. The exercises 5.1.4-1, 5, 6, 7, 8, 29, 33 and 34 are stated in `TAOCP/Problems/S5_1_4/` as `TAOCP.S5_1_4.Ex1.statement` and so on. Exercise 34 is stated for a hook of length $4b$ only. Two have a proof in `TAOCP/Solutions/S5_1_4/`: `TAOCP.S5_1_4.Ex1.solved`, which checks the tableaux by computation, and `TAOCP.S5_1_4.Ex8.solved`. The other six are stated only. The Node lines that have no Lean name say "not yet stated".
 
 ### Notes and history
 

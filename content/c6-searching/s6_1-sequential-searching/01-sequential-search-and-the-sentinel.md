@@ -33,7 +33,7 @@ Section 6.1 opens with the search that reads the records in order. The text give
 
 **Definition C6.6.1.1 (the cost numbers $C$ and $S$ of a sequential search).** In a search of a table of $N\ge1$ records for the argument $K$, let $C$ be the number of comparisons of $K$ with a key, as the plain loop makes them, and let $S=1$ if the search succeeds and $S=0$ if it fails. Under the plain loop, a success at position $i$ has $C=i$ and $S=1$, and a failure has $C=N$ and $S=0$.
 
-Node: 6.1-(1) · Lean: not yet stated
+Node: 6.1-(1) · Lean: `TAOCP.S6_1.seqSearch`, `TAOCP.S6_1.seqCost`, `TAOCP.S6_1.seqCost_of_search` (partial)
 
 *Explanation.* The pair $(C,S)$ is all that the running time of the programs of this part depends on. The sentinel loops of this part make $C+1-S$ comparisons, and the formulas below are written in the $C$ and $S$ of the plain loop.
 
@@ -41,7 +41,7 @@ Node: 6.1-(1) · Lean: not yet stated
 
 **Theorem C6.6.1.2 (the mean cost of a successful search).** If the $N$ keys are equally likely to be the argument, the mean of $C$ in a successful search is $(N+1)/2$, and the variance of $C$ is $(N^2-1)/12$. The standard deviation is $\sqrt{(N^2-1)/12}$, which is $N/\sqrt{12}\,(1+O(1/N^2))\approx0.289N$.
 
-Node: 6.1-(2) · Lean: not yet stated
+Node: 6.1-(2) · Lean: `TAOCP.S6_1.mean_seqCost`, `TAOCP.S6_1.variance_uniform` (partial)
 
 *Explanation.* The mean says that a successful search reads half of the table on the average. The deviation is of the order of $N$ itself, so single searches differ much from the mean. The variance is that of the uniform distribution on $\{1,\ldots,N\}$.
 
@@ -223,7 +223,7 @@ The order of work: do Exercise 6.1-2 first, then Exercises 6.1-3 and 6.1-4, whic
 
 ### Lean
 
-The project tamnd/taocp-lean has no file for Chapter 6, so none of the statements of this part is stated in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S6_1.lean`, in the namespace `TAOCP.S6_1`. It has no `sorry`. It defines the sequential search `TAOCP.S6_1.seqSearch` on a list and the number of key comparisons `TAOCP.S6_1.seqCost`. It proves that the search returns the first match and `none` exactly for an absent key (`TAOCP.S6_1.seqSearch_eq_some_iff`, `TAOCP.S6_1.seqSearch_eq_none_iff`), that a success at the record with index $i$, counted from 0, makes $i+1$ comparisons (`TAOCP.S6_1.seqCost_of_search`), and that on a list without repetitions the mean over equally likely keys is $(N+1)/2$ (`TAOCP.S6_1.mean_seqCost`). The variance $(N^2-1)/12$ is `TAOCP.S6_1.variance_uniform`. The Node lines with "partial" are weaker than the item: the failure case and the approximation of the standard deviation are not stated. Exercises 6.1-1 and 6.1-7 are stated and proved (`TAOCP.S6_1.Ex1.solved`, `TAOCP.S6_1.Ex7.solved`, files in `TAOCP/Solutions/S6_1/`), and so are 6.1-10, 6.1-14 and 6.1-16 (`TAOCP.S6_1.Ex10.solved`, `TAOCP.S6_1.Ex14.solved`, `TAOCP.S6_1.Ex16.solved`), which belong to the other parts. Left out: the MIX programs and their times, the sentinel search, and the search in an ordered table.
 
 ### Notes and history
 

@@ -31,7 +31,7 @@ Section 4.3 of TAOCP asks how to compute with integers that do not fit in one ma
 
 **Definition C4.4.3.1.1 (an $n$-place integer, TAOCP Section 4.3.1).** Let $b\ge2$ be an integer, the radix. An $n$-place integer is a nonnegative integer $u<b^n$, written $u=(u_{n-1}\ldots u_1u_0)_b=\sum_{i=0}^{n-1}u_ib^i$ with each place $u_i$ in $\{0,\ldots,b-1\}$. The places $u_0$ and $u_{n-1}$ are the least and the most significant place. The three primitive operations on places are the sum of two places with a carry, the product of two places as a two-place number, and the quotient and remainder of a two-place number by a place when the quotient is below $b$.
 
-Node: 4.3.1-def-multiprecision · Lean: not yet stated
+Node: 4.3.1-def-multiprecision · Lean: `TAOCP.S4_3_1.val`, `TAOCP.S4_3_1.Digits`, `TAOCP.S4_3_1.val_lt`
 
 *Explanation.* Every integer $u$ with $0\le u<b^n$ has exactly one such form, by the uniqueness of the radix expansion in Section 4.1. A leading place may be zero, so an $n$-place integer is also an $(n+1)$-place integer. The choice of $b$ does not change the number, only the grouping of its digits: if $b'=b^k$, the places of radix $b'$ are the blocks of $k$ consecutive places of radix $b$ (TAOCP eq. 4.1-(5)).
 
@@ -41,7 +41,7 @@ Node: 4.3.1-def-multiprecision · Lean: not yet stated
 
 **Algorithm C4.4.3.1.2 (addition of nonnegative integers, TAOCP Algorithm 4.3.1A).** Input: two $n$-place integers $u=(u_{n-1}\ldots u_0)_b$ and $v=(v_{n-1}\ldots v_0)_b$. Output: the $(n+1)$-place integer $w=(w_n\ldots w_0)_b=u+v$, where $w_n\in\{0,1\}$ is the final carry.
 
-Node: Algorithm 4.3.1A · Lean: not yet stated
+Node: Algorithm 4.3.1A · Lean: `TAOCP.S4_3_1.addDigits`, `TAOCP.S4_3_1.addDigits_spec`
 
 *The idea.* Add the places from the right. Keep a carry $k\in\{0,1\}$. At each place add the two digits and the carry, keep the low digit, and send the high part on as the next carry.
 
@@ -107,7 +107,7 @@ $$T=10n+K+5\ \text{cycles}.$$
 
 **Algorithm C4.4.3.1.4 (subtraction of nonnegative integers, TAOCP Algorithm 4.3.1S).** Input: two $n$-place integers $u\ge v$. Output: the $n$-place integer $w=u-v$.
 
-Node: Algorithm 4.3.1S · Lean: not yet stated
+Node: Algorithm 4.3.1S · Lean: `TAOCP.S4_3_1.subDigits`, `TAOCP.S4_3_1.subDigits_spec`
 
 *The idea.* Subtract from the right with a borrow $k\in\{-1,0\}$. When a place gives a negative value, add $b$ and pass a borrow of $-1$ to the next place.
 
@@ -171,7 +171,7 @@ The table of all 43 exercises of Section 4.3.1 is in the last file of this chapt
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 2 file for this section. The statements are about finite lists of digits and are within reach of Mathlib: `Nat.digits` and `Nat.ofDigits` give the digit lists, and `Nat.ofDigits_digits` is the uniqueness of the expansion. Nothing of this file is stated in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_3_1.lean`, in the namespace `TAOCP.S4_3_1`. A number is a list of radix-$b$ digits with the least significant digit first, and `val` gives its value, with `Digits` saying that every entry is below $b$. Algorithm A is `addDigits`, built on the carry loop `addLoop`, and `addDigits_spec` proves that it returns $n$ digits in range and a final carry of $0$ or $1$ with the right value. Algorithm S is `subDigits`, and `subDigits_spec` proves it correct when $v\le u$. The theorem `subDigits_complement` covers the fix-up after a borrow (Exercise 4.3.1-12). All theorems of the file are proved, with no `sorry`. The same file also covers multiplication, division and mixed radix, as described in the other parts of this section. The MIX programs and their running times are left out. The folders `TAOCP/Problems/S4_3_1` and `TAOCP/Solutions/S4_3_1` state and prove exercises 2, 4, 9, 11, 12, 14, 16, 17, 18, 19, 20, 21, 23 and 43. In this part the exercises that apply are 2 (column addition, `colAdd_spec`), 4 (Algorithm A is valid), 11 (comparison, `cmpDigits_spec`) and 12 (the fix-up after a borrow).
 
 ### Notes and history
 

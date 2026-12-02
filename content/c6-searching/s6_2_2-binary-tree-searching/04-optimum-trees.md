@@ -176,7 +176,7 @@ The table of all $49$ exercises of Section 6.2.2 is in the third file. Exercises
 
 ### Lean
 
-The weights, the cost and the dynamic program are not stated in Lean yet.
+The file `TAOCP/V3/S6_2_2.lean` of tamnd/taocp-lean at main (commit 978c0ec) leaves out the optimum trees. The weights, the cost and the dynamic program of this part are not stated in Lean yet.
 
 ### Notes and history
 

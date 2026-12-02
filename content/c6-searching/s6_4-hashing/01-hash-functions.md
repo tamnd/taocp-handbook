@@ -280,7 +280,7 @@ The table of all $78$ exercises of Section 6.4 is in the last file of this chapt
 
 ### Lean
 
-The hash functions, Theorem 6.4S and the family of tables are not stated in Lean yet.
+The file `TAOCP/V3/S6_4.lean` of tamnd/taocp-lean at main (commit 978c0ec) has no statement on hash functions. The hash functions, Theorem 6.4S and the family of tables of this part are not stated in Lean yet. The third file of the section describes what the file has on open addressing.
 
 ### Notes and history
 

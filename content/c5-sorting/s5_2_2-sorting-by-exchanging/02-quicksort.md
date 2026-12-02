@@ -138,7 +138,7 @@ The partition made $11=N+1$ comparisons and $2$ exchanges, which agrees with the
 
 **Algorithm C5.5.2.2.14 (quicksort with a stack, TAOCP Section 5.2.2).** Input: records $R_1,\ldots,R_N$ and a sentinel at position $N+1$ with a key not less than any other. Output: the records in order. The sort is not stable.
 
-Node: 5.2.2-alg-quicksort · Lean: not yet stated
+Node: 5.2.2-alg-quicksort · Lean: `TAOCP.S5_2_2.quicksort`, `TAOCP.S5_2_2.quicksort_sorted`, `TAOCP.S5_2_2.quicksort_perm` (partial)
 
 *The idea.* Partition the file, keep the larger side for later, and go on with the smaller side.
 
@@ -203,7 +203,7 @@ The table lists the exercises 17 to 33 of Section 5.2.2. The Solution column nam
 
 ### Lean
 
-None of the items of this section is stated in Lean yet.
+The file `TAOCP/V3/S5_2_2.lean` of tamnd/taocp-lean at main (commit 978c0ec), described in the Lean paragraph of the first part, has a quicksort on lists, `TAOCP.S5_2_2.quicksort`, which splits at the head into the smaller keys and the others. It proves that the result is a sorted permutation of the input (`TAOCP.S5_2_2.quicksort_sorted`, `TAOCP.S5_2_2.quicksort_perm`). The mean cost is modelled there by the recurrence `TAOCP.S5_2_2.QuickRecurrence`, in which each split costs $n-1$ comparisons, and the theorem `TAOCP.S5_2_2.quickRecurrence_iff` shows that its only solution is `TAOCP.S5_2_2.quickMean`, $2(n+1)H_n-4n$. This is not the count of Theorem C5.5.2.2.10, which uses the scans with a sentinel, so that Node line has no Lean name. The partition by two scans, the stack, the worst case and the exercises of this part are not stated in Lean yet. The Node line of Algorithm C5.5.2.2.14 says "partial", since the Lean quicksort works on lists and has no stack.
 
 ### Notes and history
 

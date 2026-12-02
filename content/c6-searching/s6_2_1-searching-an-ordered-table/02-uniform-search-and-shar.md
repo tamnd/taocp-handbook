@@ -32,7 +32,7 @@ Binary search keeps three numbers: the two limits of the window and the probe. T
 **Definition C6.6.2.1.9 (the table of steps).** For $N\ge1$ let $k=\lfloor\lg N\rfloor$. The table of steps is
 $$\delta_j=\Bigl\lfloor\frac{N+2^{j-1}}{2^j}\Bigr\rfloor\qquad(1\le j\le k+2).$$
 
-Node: 6.2.1-def-delta · Lean: not yet stated
+Node: 6.2.1-def-delta · Lean: `TAOCP.S6_2_1.delta`
 
 *Explanation.* The first number $\delta_1=\lfloor(N+1)/2\rfloor$ is the first probe. The last number $\delta_{k+2}$ is $0$.
 
@@ -179,7 +179,7 @@ The table of all $30$ exercises of Section 6.2.1 is at the end of the third file
 
 ### Lean
 
-The three methods of this part are not stated in Lean yet. Mathlib has `Nat.log` and `Nat.clog`.
+The file `TAOCP/V3/S6_2_1.lean` of tamnd/taocp-lean at main (commit 978c0ec) states only the table of steps of this part: `TAOCP.S6_2_1.delta` is $\delta_j$, and `TAOCP.S6_2_1.sum_delta` proves that $\delta_1,\ldots,\delta_{\lfloor\lg N\rfloor+2}$ add up to $N$ (Exercise 6.2.1-8 part a, proved in `TAOCP/Solutions/S6_2_1/Ex8.lean`). The uniform search, Shar's search, the programs and the other results of this part are not stated in Lean. The first file of the section describes the rest of the Lean code.
 
 ### Notes and history
 

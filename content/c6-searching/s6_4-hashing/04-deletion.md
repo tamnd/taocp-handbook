@@ -29,7 +29,7 @@ Deleting a key from an open-addressing table is not as simple as marking its cel
 
 **Definition C6.6.4.30 (valid table).** A table filled by linear probing is *valid* if for every key $K$ in the cell $c$ all the cells from $h(K)$ up to $c$ (going forward, cyclically) are occupied.
 
-Node: 6.4-def-valid · Lean: not yet stated
+Node: 6.4-def-valid · Lean: `TAOCP.S6_4.Good`
 
 *Explanation.* A search for a key that is in a valid table finds it, because the search goes through exactly the cells from $h(K)$ to the cell of $K$, and none of them is empty. Every table that insertion produces is valid, because the cells before the place of a key were occupied when the key was inserted, and cells do not become empty.
 
@@ -154,7 +154,7 @@ The table of all $78$ exercises of Section 6.4 is in the last file of this chapt
 
 ### Lean
 
-The deletion rules are not stated in Lean yet.
+The file `TAOCP/V3/S6_4.lean` of tamnd/taocp-lean at main (commit 978c0ec) leaves out deletion, and so Algorithm R and the dead cells are not stated in Lean. Its invariant `TAOCP.S6_4.Good` is the definition of a valid table, for any probe sequences. The third file of the section describes the rest of the Lean code.
 
 ### Notes and history
 

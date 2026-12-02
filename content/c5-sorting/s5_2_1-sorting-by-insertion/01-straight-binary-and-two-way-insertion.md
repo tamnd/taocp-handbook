@@ -35,7 +35,7 @@ Straight insertion is the right method for short files and for files that are ne
 
 **Definition C5.5.2.1.1 (insertion sort, TAOCP Section 5.2.1).** An insertion sort of records $R_1,\ldots,R_N$ with keys $K_1,\ldots,K_N$ is a method that, for $j=2,\ldots,N$, takes the sorted copy of $R_1,\ldots,R_{j-1}$ and puts $R_j$ into it. It is stable when $R_j$ goes behind all records with a key equal to $K_j$.
 
-Node: 5.2.1-def-insertion · Lean: not yet stated
+Node: 5.2.1-def-insertion · Lean: `TAOCP.S5_2_1.ins`, `TAOCP.S5_2_1.isort`
 
 *Explanation.* The definition fixes the order in which the records are taken. Other orders are possible, but they are not insertion sorts in this section.
 
@@ -45,7 +45,7 @@ Node: 5.2.1-def-insertion · Lean: not yet stated
 
 **Definition C5.5.2.1.2 (new minima and inversions of a key sequence, added by C5).** For keys $K_1,\ldots,K_N$, a position $j\ge2$ is a new minimum if $K_j<K_i$ for all $i<j$. The number of new minima is $A$. The number of inversions is $B$, the number of pairs $i<j$ with $K_i>K_j$.
 
-Node: 5.2.1-def-minima · Lean: not yet stated
+Node: 5.2.1-def-minima · Lean: `TAOCP.S5_2_1.invs` (partial)
 
 *Explanation.* Position $1$ is not counted, since it has no earlier key. The quantity $A$ is the number of records that go to the front of the sorted part.
 
@@ -55,7 +55,7 @@ Node: 5.2.1-def-minima · Lean: not yet stated
 
 **Theorem C5.5.2.1.3 (the cost of straight insertion, TAOCP Section 5.2.1).** Straight insertion of $N$ distinct keys moves $B$ records in the scan loops, and it makes $B+(N-1)-A$ comparisons of keys. The smallest cost is $N-1$ comparisons and no move, for a sorted file. The largest cost is $\binom N2$ comparisons and $\binom N2$ moves, for the reversed file. For a random order of the keys, with all $N!$ orders equally likely, $$E[B]=\frac{N(N-1)}4,\qquad E[A]=H_N-1,\qquad E[B+N-1-A]=\frac{N(N-1)}4+N-H_N,$$ and $\operatorname{Var}(B)=N(N-1)(2N+5)/72$.
 
-Node: 5.2.1-thm-straight-cost · Lean: not yet stated
+Node: 5.2.1-thm-straight-cost · Lean: `TAOCP.S5_2_1.moves_eq_invs`, `TAOCP.S5_2_1.moves_ofFn`, `TAOCP.S5_2_1.mean_moves`, `TAOCP.S5_2_1.two_mul_moves_le` (partial)
 
 *Explanation.* The mean number of comparisons is about $N^2/4$, and the standard deviation of $B$ is about $N^{3/2}/6$. So for large $N$ the cost of a single sort is close to its mean, and the method is slow for large files.
 
@@ -126,7 +126,7 @@ For $N=4,5,6,7$ the means are $5/6,49/30,79/30,823/210$, the same as by running 
 
 **Algorithm C5.5.2.1.6 (straight insertion, TAOCP Section 5.2.1).** Input: records $R_1,\ldots,R_N$ in an array with keys $K_1,\ldots,K_N$. Output: the array in order, with equal keys in input order.
 
-Node: 5.2.1-alg-straight · Lean: not yet stated
+Node: 5.2.1-alg-straight · Lean: `TAOCP.S5_2_1.isort`, `TAOCP.S5_2_1.isort_sorted`, `TAOCP.S5_2_1.isort_perm`, `TAOCP.S5_2_1.isort_filter_key` (partial)
 
 *The idea.* Take the records from left to right. Lift record $j$ out of the array, shift each larger record of the sorted prefix one place right, and drop the lifted record into the gap.
 
@@ -245,17 +245,17 @@ The table lists the first 7 exercises of Section 5.2.1. The ratings and markers 
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.2.1-1 | 10 |  | stability of straight insertion | not yet stated | not yet in X3 |
-| 5.2.1-2 | 11 |  | replacing the non-strict test of straight insertion by a strict one | not yet stated | not yet in X3 |
+| 5.2.1-1 | 10 |  | stability of straight insertion | `TAOCP.S5_2_1.Ex1.solved` | not yet in X3 |
+| 5.2.1-2 | 11 |  | replacing the non-strict test of straight insertion by a strict one | `TAOCP.S5_2_1.Ex2.solved` | not yet in X3 |
 | 5.2.1-3 | 30 | ▶ | the shortest program for straight insertion | not yet stated | not yet in X3 |
 | 5.2.1-4 | 20 | ▶ M | the least and the greatest running time of the program for straight insertion | not yet stated | not yet in X3 |
 | 5.2.1-5 | 27 | ▶ M | the generating function of the running time of straight insertion | not yet stated | not yet in X3 |
 | 5.2.1-6 | 23 |  | two-way insertion in a space of $N+1$ records | not yet stated | not yet in X3 |
-| 5.2.1-7 | 20 | M | the mean of the sum of $\lvert a_j-j\rvert$ over a random permutation | not yet stated | not yet in X3 |
+| 5.2.1-7 | 20 | M | the mean of the sum of $\lvert a_j-j\rvert$ over a random permutation | `TAOCP.S5_2_1.Ex7.statement` | not yet in X3 |
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this chapter are not stated in Lean yet. Mathlib has straight insertion as a function on lists: `List.insertionSort` and its step `List.orderedInsert`, with the theorems `List.perm_insertionSort` (the result is a permutation of the input), `List.pairwise_insertionSort` (the result is sorted) and `List.orderedInsert_length` (all in `Mathlib/Data/List/Sort.lean`). The harmonic numbers are `harmonic` in `Mathlib/NumberTheory/Harmonic/Defs.lean`. The counts of comparisons and moves of this chapter are not stated in Mathlib.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_2_1.lean`, in the namespace `TAOCP.S5_2_1`. It models straight insertion on a list of records that are compared through a key. The function `TAOCP.S5_2_1.ins` puts a record behind the records of equal key, `TAOCP.S5_2_1.isort` is the sort, `TAOCP.S5_2_1.invs` counts the inversions of a list, and `TAOCP.S5_2_1.moves` counts the records that move. The file proves that the result is sorted and a permutation of the input, as `TAOCP.S5_2_1.isort_sorted` and `TAOCP.S5_2_1.isort_perm`, that the sort is stable, as `TAOCP.S5_2_1.isort_filter_key`, and that the number of moves is the number of inversions, as `TAOCP.S5_2_1.moves_eq_invs`. For a permutation of `Fin n` it proves `TAOCP.S5_2_1.moves_ofFn` (the moves are the inversions $\mathrm{inv}$ of Section 5.1.1), the mean $n(n-1)/4$ as `TAOCP.S5_2_1.mean_moves`, and the maximum as `TAOCP.S5_2_1.two_mul_moves_le`, in the form $2B\le n(n-1)$. The Node lines that are weaker than the book say "partial": the file has no new minima, no count of comparisons, and no mean of $A$ with harmonic numbers. It also leaves out binary insertion and two-way insertion. The exercises 5.2.1-1, 2 and 7 of this part are stated in `TAOCP/Problems/S5_2_1/` as `TAOCP.S5_2_1.Ex1.statement`, `TAOCP.S5_2_1.Ex2.statement` and `TAOCP.S5_2_1.Ex7.statement`. The first two are proved in `TAOCP/Solutions/S5_2_1/` as `TAOCP.S5_2_1.Ex1.solved` and `TAOCP.S5_2_1.Ex2.solved`, and the exercise 7 is stated only. Exercise 2 compares `isort` with Mathlib's `List.insertionSort`. The Node lines that have no Lean name say "not yet stated".
 
 ### Notes and history
 

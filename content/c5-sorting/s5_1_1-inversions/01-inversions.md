@@ -35,7 +35,7 @@ The book prints one table, $I_n(k)$ for $n\le6$, and states the formulas without
 
 **Definition C5.5.1.1.1 (inversion and inversion table, TAOCP Section 5.1.1).** Let $a_1a_2\ldots a_n$ be a permutation of $\{1,\ldots,n\}$. An inversion is a pair of positions $i<k$ with $a_i>a_k$. The inversion table is the list $b_1b_2\ldots b_n$, where $b_j$ is the number of entries to the left of the entry $j$ that are larger than $j$. The number of inversions is $\operatorname{inv}(a)$.
 
-Node: 5.1.1-def-inversion · Lean: not yet stated
+Node: 5.1.1-def-inversion · Lean: `TAOCP.S5_1_1.inversions`, `TAOCP.S5_1_1.inv`, `TAOCP.S5_1_1.invTable`
 
 *Explanation.* Each inversion $(a_i,a_k)$ with $i<k$ is counted in $b_{a_k}$ and in no other entry, so $\operatorname{inv}(a)=b_1+\cdots+b_n$. A permutation has no inversion if and only if it is the identity $12\ldots n$, and it has $\binom n2$ inversions if and only if it is $n\ldots21$.
 
@@ -45,7 +45,7 @@ Node: 5.1.1-def-inversion · Lean: not yet stated
 
 **Theorem C5.5.1.1.2 (the table is a one-to-one code, TAOCP Section 5.1.1, eqs. (2) and (3)).** For $n\ge1$, the map from a permutation to its inversion table is a one-to-one map of the $n!$ permutations of $\{1,\ldots,n\}$ onto the $n!$ tuples $b_1\ldots b_n$ of integers with $0\le b_j\le n-j$.
 
-Node: 5.1.1-thm-table-bijection · Lean: not yet stated
+Node: 5.1.1-thm-table-bijection · Lean: `TAOCP.S5_1_1.invTable_lt`, `TAOCP.S5_1_1.invTable_injective`, `TAOCP.S5_1_1.invTableEquiv`
 
 *Explanation.* The theorem says that the $b_j$ can be chosen freely and independently inside their ranges. The count $\prod_{j=1}^{n}(n-j+1)=n!$ agrees with the number of permutations. For $n=3$ the six tables $000,010,100,200,110,210$ belong to the permutations $123,132,213,231,312,321$ in this order.
 
@@ -69,7 +69,7 @@ Node: 5.1.1-def-inverse · Lean: not yet stated
 
 **Theorem C5.5.1.1.4 (Rothe: a permutation and its inverse have the same number of inversions, TAOCP Section 5.1.1).** For every permutation $a$ with inverse $a'$, $\operatorname{inv}(a')=\operatorname{inv}(a)$.
 
-Node: 5.1.1-thm-rothe · Lean: not yet stated
+Node: 5.1.1-thm-rothe · Lean: `TAOCP.S5_1_1.inv_symm`
 
 *Explanation.* The inversions of $a$ are pairs of positions, and those of $a'$ are pairs of values of $a$. The proof pairs the two kinds one for one. The permutations $4\,7\,2\,6\,1\,5\,3$ and $5\,3\,7\,1\,6\,4\,2$ both have $13$ inversions, and $2\,5\,1\,4\,3$ and $3\,1\,5\,4\,2$ both have $5$.
 
@@ -95,7 +95,7 @@ The plan of the analysis is as follows. First, the number $I_n(k)$ of permutatio
 
 **Theorem C5.5.1.1.5 (Rodrigues, TAOCP Section 5.1.1, eqs. (6) to (8)).** Let $I_n(k)$ be the number of permutations of $\{1,\ldots,n\}$ with $k$ inversions and $G_n(z)=\sum_kI_n(k)z^k$. Then $$G_n(z)=(1+z+\cdots+z^{n-1})\cdots(1+z)(1)=\prod_{m=1}^{n}\frac{1-z^m}{1-z},$$ and $I_n\!\left(\binom n2-k\right)=I_n(k)$ for all $k$.
 
-Node: 5.1.1-thm-rodrigues · Lean: not yet stated
+Node: 5.1.1-thm-rodrigues · Lean: `TAOCP.S5_1_1.genFun_eq_prod` (partial)
 
 *Explanation.* The product has $n$ factors, one for each entry of the inversion table, and the factor of $b_j$ is the sum of $z^{b}$ over its range $0\le b\le n-j$. The symmetry says that the list $I_n(0),I_n(1),\ldots$ reads the same from both ends.
 
@@ -163,7 +163,7 @@ Node: 5.1.1-thm-pentagonal-formula · Lean: not yet stated
 
 **Theorem C5.5.1.1.8 (mean and variance of the number of inversions, TAOCP Section 5.1.1, eqs. (11) to (13)).** For a random permutation of $n$ elements, with all $n!$ outcomes equally likely, the number of inversions has the generating function $g_n(z)=h_1(z)\cdots h_n(z)$ with $h_m(z)=(1+z+\cdots+z^{m-1})/m$. Its mean is $n(n-1)/4$ and its variance is $n(2n+5)(n-1)/72$.
 
-Node: 5.1.1-thm-moments · Lean: not yet stated
+Node: 5.1.1-thm-moments · Lean: `TAOCP.S5_1_1.mean_inv` (partial)
 
 *Explanation.* The factor $h_m$ belongs to a number that is uniform on $\{0,1,\ldots,m-1\}$. The inversion table entry $b_j$ is uniform on $\{0,\ldots,n-j\}$ and the entries are independent, so the number of inversions is a sum of $n$ independent uniform numbers.
 
@@ -410,21 +410,21 @@ The table lists the 29 exercises of Section 5.1.1. The ratings and markers come 
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.1.1-1 | 10 |  | the table of a given permutation and the permutation of a given table | not yet stated | X3, Exercise 5.1.1-1 |
+| 5.1.1-1 | 10 |  | the table of a given permutation and the permutation of a given table | `TAOCP.S5_1_1.Ex1.solved` | X3, Exercise 5.1.1-1 |
 | 5.1.1-2 | 20 | M | a recurrence for the inversion table of the Josephus order | not yet stated | X3, Exercise 5.1.1-2 |
-| 5.1.1-3 | 18 |  | the table with entries $n-j-b_j$ | not yet stated | X3, Exercise 5.1.1-3 |
+| 5.1.1-3 | 18 |  | the table with entries $n-j-b_j$ | `TAOCP.S5_1_1.Ex3.solved` | X3, Exercise 5.1.1-3 |
 | 5.1.1-4 | 20 | ▶ | building a permutation from an inversion table | not yet stated | X3, Exercise 5.1.1-4 |
 | 5.1.1-5 | 35 |  | a construction faster than quadratic time | not yet stated | X3, Exercise 5.1.1-5 |
 | 5.1.1-6 | 26 | ▶ | an $n\log n$ method for the inversion table | not yet stated | X3, Exercise 5.1.1-6 |
-| 5.1.1-7 | 20 |  | three other inversion tables and their bounds | not yet stated | X3, Exercise 5.1.1-7 |
-| 5.1.1-8 | 24 | M | relations between the tables of a permutation and of its inverse | not yet stated | X3, Exercise 5.1.1-8 |
-| 5.1.1-9 | 21 | ▶ M | involutions in terms of two tables | not yet stated | X3, Exercise 5.1.1-9 |
+| 5.1.1-7 | 20 |  | three other inversion tables and their bounds | `TAOCP.S5_1_1.Ex7.solved` | X3, Exercise 5.1.1-7 |
+| 5.1.1-8 | 24 | M | relations between the tables of a permutation and of its inverse | `TAOCP.S5_1_1.Ex8.solved` | X3, Exercise 5.1.1-8 |
+| 5.1.1-9 | 21 | ▶ M | involutions in terms of two tables | `TAOCP.S5_1_1.Ex9.solved` | X3, Exercise 5.1.1-9 |
 | 5.1.1-10 | 20 | HM | the diameter of the truncated octahedron | not yet stated | X3, Exercise 5.1.1-10 |
-| 5.1.1-11 | 25 | M | inversion sets as transitive sets of pairs | not yet stated | X3, Exercise 5.1.1-11 |
+| 5.1.1-11 | 25 | M | inversion sets as transitive sets of pairs | `TAOCP.S5_1_1.Ex11.solved` | X3, Exercise 5.1.1-11 |
 | 5.1.1-12 | 28 | M | the lattice of permutations by inversion sets | not yet stated | X3, Exercise 5.1.1-12 |
-| 5.1.1-13 | 23 | M | inversions in a residue class modulo $m$ | not yet stated | X3, Exercise 5.1.1-13 |
-| 5.1.1-14 | 24 | M | Franklin's correspondence and the pentagonal numbers | not yet stated | X3, Exercise 5.1.1-14 |
-| 5.1.1-15 | 23 | M | partitions into at most $n$ parts | not yet stated | X3, Exercise 5.1.1-15 |
+| 5.1.1-13 | 23 | M | inversions in a residue class modulo $m$ | `TAOCP.S5_1_1.Ex13.solved` | X3, Exercise 5.1.1-13 |
+| 5.1.1-14 | 24 | M | Franklin's correspondence and the pentagonal numbers | `TAOCP.S5_1_1.Ex14.solved` | X3, Exercise 5.1.1-14 |
+| 5.1.1-15 | 23 | M | partitions into at most $n$ parts | `TAOCP.S5_1_1.Ex15.solved` | X3, Exercise 5.1.1-15 |
 | 5.1.1-16 | 25 | M | Euler's identities by partitions | not yet stated | X3, Exercise 5.1.1-16 |
 | 5.1.1-17 | 20 |  | inverting the correspondence of MacMahon | not yet stated | X3, Exercise 5.1.1-17 |
 | 5.1.1-18 | 30 | M | inversions in a sequence of biased random integers | not yet stated | X3, Exercise 5.1.1-18 |
@@ -437,12 +437,12 @@ The table lists the 29 exercises of Section 5.1.1. The ratings and markers come 
 | 5.1.1-25 | 30 | ▶ M | the correspondence of Foata and Schützenberger | not yet stated | X3, Exercise 5.1.1-25 |
 | 5.1.1-26 | 25 | M | the correlation of the inversions and the index | not yet stated | X3, Exercise 5.1.1-26 |
 | 5.1.1-27 | 37 | M | the joint generating function of inversions and index | not yet stated | X3, Exercise 5.1.1-27 |
-| 5.1.1-28 | 25 | ▶ | total displacement against inversions | not yet stated | X3, Exercise 5.1.1-28 |
-| 5.1.1-29 | 28 |  | inversions of a product | not yet stated | X3, Exercise 5.1.1-29 |
+| 5.1.1-28 | 25 | ▶ | total displacement against inversions | `TAOCP.S5_1_1.Ex28.statement` | X3, Exercise 5.1.1-28 |
+| 5.1.1-29 | 28 |  | inversions of a product | `TAOCP.S5_1_1.Ex29.solved` | X3, Exercise 5.1.1-29 |
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 file yet, so the items of this chapter are not stated in Lean yet. Mathlib has two related facts. The definition `Equiv.Perm.signAux` (file `Mathlib/GroupTheory/Perm/Sign.lean`) is the product of $-1$ over the pairs of positions $x_2<x_1$ of `Fin n` with $\sigma x_1\le\sigma x_2$. Since $\sigma$ is one to one, these pairs are the inversions of $\sigma$, so `signAux` is $(-1)^{\operatorname{inv}(\sigma)}$ by its definition. The pentagonal number theorem is `Pentagonal.tprod_one_sub_pow` (file `Mathlib/Combinatorics/Enumerative/Pentagonal/Ring.lean`). It carries hypotheses on multipliability and summability, so it applies to the series of Euler in this chapter after those hypotheses are shown. No inversion table, count $I_n(k)$ or index was found in Mathlib.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_1_1.lean`, in the namespace `TAOCP.S5_1_1`. It has no `sorry`. A permutation is an element of `Equiv.Perm (Fin n)`, with places and values numbered from $0$. The file defines the inversions (`inversions`), their number (`inv`) and the inversion table (`invTable`), indexed by the values as in the book. It proves that the table lies in the box of the legal tables (`invTable_le`, `invTable_lt`) and determines the permutation (`invTable_injective`, `invTableEquiv`, a bijection onto the box). It proves that the number of inversions is the sum of the table (`inv_eq_sum_invTable`), Rothe's observation `inv_symm`, the generating function `genFun_eq_prod` and the mean `mean_inv`. Two nodes are partial. The generating function is stated in the product form $(1+\cdots+z^{n-1})\cdots(1+z)(1)$ over the natural numbers, not as a quotient of products of $1-z^k$. For the moments, the mean $n(n-1)/4$ is stated, and the variance is not. The recurrence for $I_n(k)$, the pentagonal formula, the normal limit, the index, MacMahon's theorem, the Foata and Schützenberger theorem, the distance in the graph of exchanges and the three algorithms are not stated. Exercises 5.1.1-1, 5.1.1-3, 5.1.1-7, 5.1.1-8, 5.1.1-9, 5.1.1-11, 5.1.1-13, 5.1.1-14, 5.1.1-15 and 5.1.1-29 are stated in `TAOCP/Problems/S5_1_1/` and proved in `TAOCP/Solutions/S5_1_1/`, as `solved` in the namespace `TAOCP.S5_1_1.Ex<n>`. Exercise 5.1.1-28 is only stated, as `TAOCP.S5_1_1.Ex28.statement`. The other exercises are not stated. Mathlib has no inversions of a permutation.
 
 ### Notes and history
 

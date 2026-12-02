@@ -31,7 +31,7 @@ A binary search tree keeps a table in linked nodes. The search starts at the roo
 
 **Definition C6.6.2.2.1 (binary search tree).** A binary search tree is a binary tree in which every node holds a key, the keys are distinct, and for every node $v$ all keys of the left subtree of $v$ are smaller than the key of $v$ and all keys of the right subtree are larger. A missing child is a null link.
 
-Node: 6.2.2-def-bst · Lean: not yet stated
+Node: 6.2.2-def-bst · Lean: `TAOCP.S6_2_2.BTree.IsBST`
 
 *Explanation.* The condition holds at every node, not only between a node and its two children. A tree with the keys $5$ at the root, $3$ as its left child and $4$ as the right child of $3$ is a binary search tree. The tree with $5$ at the root, $3$ as its left child and $6$ as the right child of $3$ is not, because $6>5$ stands in the left subtree of $5$.
 
@@ -41,7 +41,7 @@ Node: 6.2.2-def-bst · Lean: not yet stated
 
 **Theorem C6.6.2.2.2 (the algorithm is correct).** Let a binary search tree and an argument $K$ be given. The search and insertion algorithm below returns the node of $K$ if $K$ is in the tree. Otherwise it adds a node with the key $K$ and the tree stays a binary search tree. The number of comparisons is $l+1$ when $K$ is in a node on level $l$ (the root is on level $0$), and it is the level of the new node when $K$ is inserted.
 
-Node: 6.2.2-thm-bst-correct · Lean: not yet stated
+Node: 6.2.2-thm-bst-correct · Lean: `TAOCP.S6_2_2.BTree.search_eq_true_iff`
 
 *Explanation.* The theorem is the base of the section. It says that the search and the insertion are the same walk, and that the cost of a key is the depth of its node.
 
@@ -51,7 +51,7 @@ Node: 6.2.2-thm-bst-correct · Lean: not yet stated
 
 **Theorem C6.6.2.2.3 (symmetric order).** For a binary search tree, the walk "left subtree, node, right subtree" visits the keys in increasing order.
 
-Node: 6.2.2-thm-inorder · Lean: not yet stated
+Node: 6.2.2-thm-inorder · Lean: `TAOCP.S6_2_2.BTree.sorted_keys`
 
 *Explanation.* This is what makes the tree a sorted table. The same fact is the base of the sort by insertion at the end of this part.
 
@@ -65,7 +65,7 @@ Node: 6.2.2-thm-inorder · Lean: not yet stated
 
 **Algorithm C6.6.2.2.4 (search and insertion in a binary tree).** Input: a nonempty binary search tree with the root `root` and an argument $K$. Output: the node with the key $K$, found or new.
 
-Node: Algorithm 6.2.2T · Lean: not yet stated
+Node: Algorithm 6.2.2T · Lean: `TAOCP.S6_2_2.BTree.insert`
 
 *The idea.* Go down from the root. After each comparison go to the left or to the right child. If that link is null, put a new node there.
 
@@ -173,7 +173,7 @@ The table of all $49$ exercises of Section 6.2.2 is in the third file.
 
 ### Lean
 
-The tree, the algorithm and the walk are not stated in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S6_2_2.lean`, in the namespace `TAOCP.S6_2_2`. Every statement in it is proved, with no `sorry`. The type `TAOCP.S6_2_2.BTree` is a binary tree with a key at each internal node. The functions `TAOCP.S6_2_2.BTree.insert` and `TAOCP.S6_2_2.BTree.search` are Algorithm T as pure functions, and `TAOCP.S6_2_2.BTree.cost` counts the comparisons. The search-tree property is `TAOCP.S6_2_2.BTree.IsBST`. The file proves that insertion keeps it (`TAOCP.S6_2_2.BTree.isBST_insert`), that search succeeds exactly for the keys of a search tree (`TAOCP.S6_2_2.BTree.search_eq_true_iff`), that a tree built from a list finds exactly the keys of the list (`TAOCP.S6_2_2.BTree.search_ofList`), and that the keys in symmetric order increase strictly (`TAOCP.S6_2_2.BTree.sorted_keys`). It also has the internal and external path lengths with $E=I+2n$ (`TAOCP.S6_2_2.BTree.epl_eq`). The later parts say what else the file has: the random tree in the second part and deletion in the third. The optimum trees, the entropy bounds and the Garsia and Wachs algorithm are left out, and so are the MIX programs and tree sort. The exercises stated in Lean are 6.2.2-1, 7, 14, 15 and 16, in `TAOCP/Problems/S6_2_2/`. Exercises 1, 14 and 15 have proofs in `TAOCP/Solutions/S6_2_2/`. Exercises 7 and 16 are only stated. The Node lines of this section that have no Lean name say "not yet stated".
 
 ### Notes and history
 

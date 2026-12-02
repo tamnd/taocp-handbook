@@ -185,7 +185,7 @@ The exercises of the whole section are in the table. The Solution column names t
 
 ### Lean
 
-The statements of this file are not yet stated in Lean. Every Node line above says so.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_3_3.lean`, in the namespace `TAOCP.S4_3_3`. All its theorems are proved, with no `sorry`. Nothing of this part is stated in the file: the reciprocal by Newton's iteration, the cost of division and the iterative array have no Lean name, so every Node line above says that it is not yet stated.
 
 ### Notes and history
 

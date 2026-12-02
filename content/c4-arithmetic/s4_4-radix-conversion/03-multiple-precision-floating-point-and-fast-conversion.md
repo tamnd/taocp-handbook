@@ -31,7 +31,7 @@ The earlier files convert numbers that fit in a machine word. This file treats t
 
 **Theorem C4.4.4.16 (the round trip is the identity when the middle format is fine enough).** Let $b,B\ge2$ and $p,P\ge1$ be integers with $B^{P-1}\ge b^p$. Let $\operatorname{round}_b(x,p)$ be the nearest number of $p$ digits of radix $b$ to $x$, with unbounded exponent range. Then $\operatorname{round}_b(\operatorname{round}_B(u,P),p)=u$ for every positive number $u$ of $p$ digits of radix $b$.
 
-Node: 4.4-thm-exactness · Lean: not yet stated
+Node: 4.4-thm-exactness · Lean: `TAOCP.S4_4.roundtrip`, `TAOCP.S4_4.roundtrip_sharp` (partial)
 
 *Explanation.* The theorem is the "if" half of Exercise 4.4-18. The converse is a theorem of Matula. If $\log_Bb$ is irrational and the exponent range is unlimited, the round trip is the identity for all $u$ only if $B^{P-1}\ge b^p$. The theorem above needs no assumption about the logarithm. In the standard case $b=2$ and $B=10$, the condition reads $10^{P-1}\ge2^p$: a 24-bit binary number needs $P=9$ decimal digits, because $10^8\ge2^{24}=16777216$ and $10^7<2^{24}$. A 53-bit number needs $P=17$, because $10^{16}\ge2^{53}\approx9.007\cdot10^{15}>10^{15}$.
 
@@ -157,7 +157,7 @@ Exercise 4.4-13 asks for a MIX routine that converts a multiple-precision fracti
 
 ### Lean
 
-The statements of this file are not yet stated in Lean. For integers, the digit lists of Mathlib relate to the first file through `Nat.ofDigits_digits` and `Nat.digits_ofDigits`, but there is no statement of the block method, of the floating point conversion or of the round trip.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_4.lean`, in the namespace `TAOCP.S4_4`. All its theorems are proved, with no `sorry`. The round trip is covered for fractions with a fixed number of places, not for floating point numbers: `roundtrip` says that a fraction $a/b^m$ rounded to $M$ places in radix $B$ and back to $m$ places in radix $b$ is $a$ again when $b^m\le B^M$, and `roundtrip_sharp` says that the bound cannot be lowered. The theorem `taranto_roundtrip` gives the same with the procedure of Exercise 4.4-3. The conversion by blocks, the floating point conversion and the fast conversion by splitting are not stated. The other statements of the file are described in Part 1 of this section.
 
 ### Notes and history
 

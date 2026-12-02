@@ -223,7 +223,7 @@ The table of all $78$ exercises of Section 6.4 is in the last file of this chapt
 
 ### Lean
 
-Separate chaining and coalesced chaining are not stated in Lean yet.
+The file `TAOCP/V3/S6_4.lean` of tamnd/taocp-lean at main (commit 978c0ec) leaves out chaining. Separate chaining and coalesced chaining are not stated in Lean yet.
 
 ### Notes and history
 

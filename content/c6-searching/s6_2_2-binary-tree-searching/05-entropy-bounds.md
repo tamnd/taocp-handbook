@@ -218,7 +218,7 @@ The table of all $49$ exercises of Section 6.2.2 is in the third file. Exercises
 
 ### Lean
 
-Mathlib has the function `Real.negMulLog`, which is $-x\ln x$, and the concavity of the logarithm as `strictConcaveOn_log_Ioi`. Jensen's inequality for a concave function is `ConcaveOn.le_map_sum`. The entropy $H$ in base $2$ of this file, the two lemmas and the two theorems are not stated in Lean yet.
+The file `TAOCP/V3/S6_2_2.lean` of tamnd/taocp-lean at main (commit 978c0ec) leaves out the entropy bounds. The entropy $H$ in base $2$ of this part, the two lemmas and the two theorems are not stated in Lean yet.
 
 ### Notes and history
 

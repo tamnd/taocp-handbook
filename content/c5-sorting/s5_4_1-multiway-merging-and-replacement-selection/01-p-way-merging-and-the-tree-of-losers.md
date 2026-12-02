@@ -34,7 +34,7 @@ The part defines the $P$-way merge and the tree of losers, proves that one updat
 
 **Definition C5.5.4.1.1 (P-way merge, TAOCP Section 5.4.1).** Let $\rho_0,\ldots,\rho_{P-1}$ be $P\ge1$ runs, each sorted in ascending order. The $P$-way merge of them is the run that holds every record of every $\rho_q$ once, produced by this rule: output the front record of the run whose front key is least, and break a tie in favour of the run with the smaller index $q$. A run that is empty has no front record.
 
-Node: 5.4.1-def-pway · Lean: not yet stated
+Node: 5.4.1-def-pway · Lean: `TAOCP.S5_4_1.pmerge` (partial)
 
 *Explanation.* The rule of ties makes the merge stable: records with equal keys leave in the order of the run index, and inside one run in the order of the run. The merge of $P=1$ run is a copy, and the merge of $P$ runs with $n_q$ records each has $n_0+\cdots+n_{P-1}$ records.
 
@@ -44,7 +44,7 @@ Node: 5.4.1-def-pway · Lean: not yet stated
 
 **Definition C5.5.4.1.2 (tree of losers, TAOCP Section 5.4.1).** Let $P\ge2$. Number the leaves $P,P+1,\ldots,2P-1$ and the internal nodes $1,\ldots,P-1$. Node $t$ has the children $2t$ and $2t+1$, and the parent of node $m\ge2$ is $\lfloor m/2\rfloor$. Leaf $P+q$ belongs to slot $q$ and holds the front key $k_q$ of run $\rho_q$, or $\infty$ if the run is empty. Compare slots by the pair $(k_q,q)$ in lexicographic order, written $a\prec b$, with $\infty$ above every real key. The winner of a leaf is its slot. The winner of an internal node is the $\prec$-least of the winners of its two children, and the other one is the loser of the node. The tree of losers stores the loser $L[t]$ of each internal node $t=1,\ldots,P-1$ and the champion $c$, which is the winner of node 1.
 
-Node: 5.4.1-def-loser-tree · Lean: not yet stated
+Node: 5.4.1-def-loser-tree · Lean: `TAOCP.S5_4_1.Tourn`, `TAOCP.S5_4_1.Tourn.head?` (partial)
 
 *Explanation.* The tree has $P-1$ internal nodes and each stores one slot, so the whole tree holds $P-1$ slot numbers and the champion. Every slot except the champion is the loser of exactly one match, the match in which it first lost. The champion is the slot whose front key is the next output of the merge.
 
@@ -54,7 +54,7 @@ Node: 5.4.1-def-loser-tree · Lean: not yet stated
 
 **Lemma C5.5.4.1.3 (replacing the champion, TAOCP Section 5.4.1).** Let $(L,c)$ be the tree of losers for the front keys $k_0,\ldots,k_{P-1}$. Change the key of the champion slot $c$ to a new value. Then run the update: put $q\leftarrow c$ and $t\leftarrow\lfloor(P+c)/2\rfloor$. While $t\ge1$, compare $L[t]$ with $q$ in the order $\prec$ with the new key of slot $c$. If $L[t]\prec q$, swap $L[t]$ and $q$. Then put $t\leftarrow\lfloor t/2\rfloor$. At the end put $c\leftarrow q$. Then $(L,c)$ is the tree of losers for the new keys. The loop runs $\lfloor\lg(P+c)\rfloor$ times, with one comparison each, and $\lfloor\lg(P+c)\rfloor\le\lceil\lg P\rceil$.
 
-Node: 5.4.1-lem-replace · Lean: not yet stated
+Node: 5.4.1-lem-replace · Lean: `TAOCP.S5_4_1.Tourn.head_pop`, `TAOCP.S5_4_1.Tourn.pop_height` (partial)
 
 *Explanation.* The update walks from the leaf of the old champion to the root. At each node the carried slot $q$ plays against the stored loser, the smaller one keeps going up, and the larger one stays at the node. The same loop appears as pseudocode in Algorithm C5.5.4.1.5.
 
@@ -76,7 +76,7 @@ The number of iterations is the number of nodes on the path from leaf $P+c$ to n
 
 **Theorem C5.5.4.1.4 (cost of a P-way merge with the tree, TAOCP Section 5.4.1).** Merge $P\ge2$ runs with $n$ records in all, using the tree of losers. The tree is built with $P-1$ comparisons. Each output record is followed by one update of Lemma C5.5.4.1.3 that costs at most $\lceil\lg P\rceil$ comparisons. So the merge costs at most $(P-1)+n\lceil\lg P\rceil$ comparisons of pairs. If $P$ is a power of 2, the cost is exactly $(P-1)+n\lg P$.
 
-Node: 5.4.1-thm-merge-cost · Lean: not yet stated
+Node: 5.4.1-thm-merge-cost · Lean: `TAOCP.S5_4_1.pmerge_cost_le` (partial)
 
 *Explanation.* The first term is the build cost and does not grow with $n$. The merge of long runs costs $\lg P$ per record, against $P-1$ for a plain scan of the fronts. For $P=2$, the cost is 1 per record, as in an ordinary two-way merge.
 
@@ -105,7 +105,7 @@ If $P=2^m$, the leaves are $2^m,\ldots,2^{m+1}-1$, all of depth $m$, so each upd
 
 **Algorithm C5.5.4.1.5 (P-way merge with a tree of losers, added by the handbook).** Input: $P\ge2$ sorted runs $\rho_0,\ldots,\rho_{P-1}$. Output: their $P$-way merge.
 
-Node: 5.4.1-alg-p-way · Lean: not yet stated
+Node: 5.4.1-alg-p-way · Lean: `TAOCP.S5_4_1.pmerge`, `TAOCP.S5_4_1.pmerge_sorted`, `TAOCP.S5_4_1.pmerge_perm` (partial)
 
 *The idea.* Build the tree of losers on the front keys. Then output the champion and replace its key by the next key of its run, until the champion has the key $\infty$.
 
@@ -161,20 +161,20 @@ The table lists the exercises 1 to 10 of Section 5.4.1. The ratings and markers 
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
-| 5.4.1-1 | 10 |  | the fourth step of the four-way merge example that opens the section | not yet stated | X3, Exercise 5.4.1-1 |
+| 5.4.1-1 | 10 |  | the fourth step of the four-way merge example that opens the section | `TAOCP.S5_4_1.Ex1.solved` | X3, Exercise 5.4.1-1 |
 | 5.4.1-2 | 12 |  | the changes to the tree of losers when one front key is replaced by a much larger key | not yet stated | X3, Exercise 5.4.1-2 |
-| 5.4.1-3 | 16 |  | the output of four-way replacement selection on the words of a sentence, in alphabetic order | not yet stated | X3, Exercise 5.4.1-3 |
+| 5.4.1-3 | 16 |  | the output of four-way replacement selection on the words of a sentence, in alphabetic order | `TAOCP.S5_4_1.Ex3.solved` | X3, Exercise 5.4.1-3 |
 | 5.4.1-4 | 16 |  | four-way natural selection on the same sentence, with a reservoir of 4 records | not yet stated | X3, Exercise 5.4.1-4 |
 | 5.4.1-5 | 00 |  | true or false: the tree method works only if $P$ is a power of 2 or a sum of two powers of 2 | not yet stated | X3, Exercise 5.4.1-5 |
 | 5.4.1-6 | 15 |  | the small changes that make the selection algorithm valid for every $P\ge1$ | not yet stated | X3, Exercise 5.4.1-6 |
-| 5.4.1-7 | 17 |  | what the selection algorithm does when there is no input | not yet stated | X3, Exercise 5.4.1-7 |
+| 5.4.1-7 | 17 |  | what the selection algorithm does when there is no input | `TAOCP.S5_4_1.Ex7.solved` | X3, Exercise 5.4.1-7 |
 | 5.4.1-8 | 20 |  | why a real key equal to the sentinel $\infty$ can break the algorithm, and how to avoid a true $\infty$ | not yet stated | X3, Exercise 5.4.1-8 |
 | 5.4.1-9 | 23 | ▶ | making some runs ascending and others descending, as a function of the run counter | not yet stated | X3, Exercise 5.4.1-9 |
 | 5.4.1-10 | 26 |  | why the starting losers need not match an actual tournament, when the build sets them in an arbitrary order | not yet stated | X3, Exercise 5.4.1-10 |
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 sorting file yet, so none of the statements of this part is stated in Lean. The statement of Lemma C5.5.4.1.3 would need a model of the tree as a function on the node numbers, and the proof is an induction along the path. The count $\lfloor\lg(P+c)\rfloor$ would use the binary logarithm on natural numbers, `Nat.log 2`, which is a core function.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_4_1.lean`, in the namespace `TAOCP.S5_4_1`. It has no `sorry`. For this part it models the selection tree as a binary tree whose leaves hold the input runs (`TAOCP.S5_4_1.Tourn`), with the champion `TAOCP.S5_4_1.Tourn.head?` (ties go to the left subtree) and the removal of the champion `TAOCP.S5_4_1.Tourn.pop`, which also returns the number of matches played. This is not the tree of losers with its numbered nodes, so the Node lines for it say "partial". The file proves that the champion is the smallest record, that removing it keeps the other records, and that the runs stay increasing (`TAOCP.S5_4_1.Tourn.head_pop`), and that a removal plays at most as many matches as the height (`TAOCP.S5_4_1.Tourn.pop_height`). The balanced tree of $P$ leaves (`TAOCP.S5_4_1.build`) has height at most $\lceil\lg P\rceil$ (`TAOCP.S5_4_1.height_build_le`). The $P$-way merge `TAOCP.S5_4_1.pmerge` returns an increasing permutation of the concatenation of the runs (`TAOCP.S5_4_1.pmerge_sorted`, `TAOCP.S5_4_1.pmerge_perm`) with at most $\lceil\lg P\rceil$ matches per output record (`TAOCP.S5_4_1.pmerge_cost_le`). Exercises 5.4.1-1, 3 and 7 are stated and proved (`TAOCP.S5_4_1.Ex1.solved`, `TAOCP.S5_4_1.Ex3.solved`, `TAOCP.S5_4_1.Ex7.solved`, files in `TAOCP/Solutions/S5_4_1/`). Part 2 uses the same file for replacement selection. Left out: the loser pointers and the node numbering of the tree of losers, the mean path length, and the other exercises.
 
 ### Notes and history
 

@@ -62,7 +62,7 @@ Node: 4.3.1-note-signed · Lean: not yet stated
 
 **Mixed radix addition.** Let the place $j$ have its own radix $b_j$, with $0\le u_j,v_j<b_j$ (TAOCP Section 4.1, Exercise 4.3.1-9). The addition algorithm changes in two lines: $w_j=s\bmod b_j$ and $k=\lfloor s/b_j\rfloor$ with $s=u_j+v_j+k$. The carry is again $0$ or $1$, because $s\le2b_j-1$.
 
-Node: 4.3.1-ex-mixed-radix · Lean: not yet stated
+Node: 4.3.1-ex-mixed-radix · Lean: `TAOCP.S4_3_1.addMixed`, `TAOCP.S4_3_1.addMixed_spec`
 
 *Example.* A time of day is a number with radixes $b_0=60$ (seconds), $b_1=60$ (minutes), $b_2=24$ (hours). Add $13{:}45{:}50$ and $9{:}20{:}35$. Seconds: $50+35=85=1\cdot60+25$, so $w_0=25$ and the carry is $1$. Minutes: $45+20+1=66=1\cdot60+6$, so $w_1=6$ and the carry is $1$. Hours: $13+9+1=23<24$, so $w_2=23$ and no carry out. The result is $23{:}06{:}25$. In seconds, $49550+33635=83185=23\cdot3600+6\cdot60+25$.
 
@@ -118,7 +118,7 @@ The table lists the 43 exercises of Section 4.3.1. The kind and the solution lin
 
 ### Lean
 
-Nothing of this file is stated in Lean yet. The mean of the carries is a finite sum, and its closed form is the sum of a geometric series, which Mathlib has as `geom_sum_eq`. The chain of the carries is not yet stated.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_3_1.lean`, in the namespace `TAOCP.S4_3_1`. The mixed radix addition is `addMixed`, with `valMixed` for the value. The theorem `addMixed_spec` proves that the loop returns digits each below its base and a final carry of $0$ or $1$, with the value of the sum. This is Exercise 4.3.1-9, stated and proved in `TAOCP/Problems/S4_3_1/Ex9.lean` and `TAOCP/Solutions/S4_3_1/Ex9.lean`. Exercises 11 and 12 on comparison and on the fix-up after a borrow are in `cmpDigits_spec` and `subDigits_complement`. The distribution and the mean of the carries (equations 4.3.1-(5) and 4.3.1-(6)) and the radix complement note are not stated in Lean. The other statements of the file are listed in Part 1 of this section.
 
 ### Notes and history
 

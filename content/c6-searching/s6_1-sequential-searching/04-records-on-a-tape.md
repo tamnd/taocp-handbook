@@ -133,7 +133,7 @@ The groups of the earlier parts are: 6.1-1 to 6.1-6 in the first file, 6.1-7 to 
 
 ### Lean
 
-Mathlib has the rearrangement inequality, `Monovary.sum_smul_comp_perm_le_sum_smul` and `Antivary.sum_smul_le_sum_smul_comp_perm`, but Theorem C6.6.1.24 has weights that are partial sums of the lengths, so it is not a direct instance of them. Theorem C6.6.1.24 is not stated in Lean yet.
+The file `TAOCP/V3/S6_1.lean` of tamnd/taocp-lean at main (commit 978c0ec) has the order of tests by the ratio $T/(1-p)$ (`TAOCP.S6_1.testCost`, `TAOCP.S6_1.testCost_le_of_perm`) but no statement of the tape order. Mathlib has the rearrangement inequality, `Monovary.sum_smul_comp_perm_le_sum_smul` and `Antivary.sum_smul_le_sum_smul_comp_perm`, but Theorem C6.6.1.24 has weights that are partial sums of the lengths, so it is not a direct instance of them. Theorem C6.6.1.24 is not stated in Lean yet.
 
 ### Notes and history
 

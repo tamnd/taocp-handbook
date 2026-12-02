@@ -31,7 +31,7 @@ The tree of the last file has a bad worst case. This part shows that the bad ord
 
 **Definition C6.6.2.2.7 (random tree).** Let $n\ge0$ and let a set of $n$ keys be given. A random tree on these keys is the binary search tree built by Algorithm T from a permutation of the keys, where all $n!$ permutations have the same probability. The tree of the empty permutation is the empty tree.
 
-Node: 6.2.2-def-random-tree · Lean: not yet stated
+Node: 6.2.2-def-random-tree · Lean: `TAOCP.S6_2_2.BTree.ofList`
 
 *Explanation.* The probability of a tree $T$ is the number of permutations that build $T$, divided by $n!$. The probabilities of different trees are not equal. The mean costs below are means over this probability, and over the choice of the key or the gap.
 
@@ -54,7 +54,7 @@ Node: 6.2.2-lem-root · Lean: not yet stated
 **Theorem C6.6.2.2.9 (the mean cost of a random tree).** Let $C_N$ be the mean number of comparisons of a successful search for a key chosen at random among the $N$ keys of a random tree, and $C'_N$ the mean number for an unsuccessful search for a gap chosen at random among the $N+1$ gaps. Then
 $$C'_N=2H_{N+1}-2,\qquad C_N=2\Bigl(1+\frac1N\Bigr)H_N-3\quad(N\ge1),\qquad\text{where }H_n=1+\tfrac12+\cdots+\tfrac1n.$$
 
-Node: 6.2.2-thm-mean · Lean: not yet stated
+Node: 6.2.2-thm-mean · Lean: `TAOCP.S6_2_2.BTree.meanSuccessful_eq` (partial)
 
 *Explanation.* The value $C'_N$ grows by $2/(N+1)$ when a key is added. So both means grow like $2\ln N$, which is $2\ln2\cdot\lg N\approx1.386\lg N$, not like $N$.
 
@@ -117,7 +117,7 @@ The table of all $49$ exercises of Section 6.2.2 is in the third file. Exercises
 
 ### Lean
 
-Mathlib has the harmonic numbers as `harmonic`, with `log_add_one_le_harmonic` and `harmonic_le_one_add_log`. The random tree and the theorem on its mean are not stated in Lean yet.
+The file `TAOCP/V3/S6_2_2.lean` of tamnd/taocp-lean at main (commit 978c0ec) builds the random tree as `TAOCP.S6_2_2.BTree.ofList` applied to each order of the keys $0,\ldots,n-1$ in `TAOCP.S6_2_2.BTree.orders`. It proves that the sum of the internal path lengths over all $n!$ orders is $n!$ times the closed form of Section 5.2.2 (`TAOCP.S6_2_2.BTree.sum_ipl_orders`), and that the mean number of comparisons of a successful search is $C_N=2(1+1/N)H_N-3$ for $N\ge1$ (`TAOCP.S6_2_2.BTree.meanSuccessful_eq`, with the harmonic numbers `harmonic` of Mathlib). The Lean theorem covers $C_N$ only, not $C'_N$, so its Node line says "partial". The lemma on the root and the table are not stated. Exercise 6.2.2-7 is stated in `TAOCP/Problems/S6_2_2/Ex7.lean` without a proof.
 
 ### Notes and history
 

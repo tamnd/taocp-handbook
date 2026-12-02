@@ -159,7 +159,7 @@ Let the rows of length exactly $j$ be $k_1<\cdots<k_r$ ($r=r_j$). They are conse
 
 **Theorem C5.5.1.4.20 (the hook length formula, TAOCP Section 5.1.4, Theorem H).** For a shape $\lambda$ of size $n$, $f(\lambda)=n!/\prod h(i,j)$, with the product over all cells $(i,j)$ of $\lambda$.
 
-Node: 5.1.4-thm-hook · Lean: not yet stated
+Node: 5.1.4-thm-hook · Lean: `TAOCP.S5_1_4.HookLengthFormula` (stated only)
 
 *Explanation.* The formula is easy to apply. The proof below derives it from Theorem C5.5.1.4.18. A second proof by a random walk over the hooks is given after it as a plan.
 
@@ -180,7 +180,7 @@ Node: 5.1.4-thm-hook · Lean: not yet stated
 
 **Corollary C5.5.1.4.21 (some shapes).** (a) The shapes $(n)$ and $(1,\ldots,1)$ have one tableau. (b) The hook shape $(n-k,1,\ldots,1)$ with $k$ rows of length 1 below the first row has $\binom{n-1}k$ tableaux. (c) The shape $(n,n)$ has $\frac1{n+1}\binom{2n}n$ tableaux, the Catalan number. Equivalently, it is the number of sequences of $n$ letters U and $n$ letters D in which no prefix has more D than U.
 
-Node: 5.1.4-cor-shapes · Lean: not yet stated
+Node: 5.1.4-cor-shapes · Lean: `TAOCP.S5_1_4.numSYT_rectangle_one_left`, `TAOCP.S5_1_4.numSYT_rectangle_one_right`, `TAOCP.S5_1_4.numSYT_hookShape`, `TAOCP.S5_1_4.CatalanTwoRows` (partial)
 
 *Explanation.* Part (c) is the ballot problem: a tableau of shape $(n,n)$ lists, for $k=1,\ldots,2n$, whether $k$ is in the first or in the second row.
 
@@ -223,7 +223,7 @@ For $n=80,160,320$ the first ratio is 1.03130, 1.02241 and 1.01598. The product 
 
 **Algorithm C5.5.1.4.23 (the length of the longest increasing subsequence).** Input: a sequence $a_1\ldots a_n$ of different numbers. Output: the length of its longest increasing subsequence.
 
-Node: 5.1.4-alg-lis · Lean: not yet stated
+Node: 5.1.4-alg-lis · Lean: `TAOCP.S5_1_4.lis`, `TAOCP.S5_1_4.Schensted` (stated only)
 
 *The idea.* Row 1 of the tableau of Theorem C5.5.1.4.6 can be kept without the other rows. By Lemma C5.5.1.4.7 row 1 has one entry for each class, and the number of classes is the length of the longest increasing chain. Only the first row is needed, so each number costs one search.
 
@@ -251,7 +251,7 @@ The 44 exercises of Section 5.1.4 are listed with their ratings and markers in t
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 file yet, so no item of this part is stated in Lean. Mathlib has the determinant of the Vandermonde matrix, `Matrix.det_vandermonde`, which is the product of the differences $\prod_i\prod_{j>i}(v_j-v_i)$, so it is $\Delta$ up to the sign $(-1)^{\binom m2}$. It has the Catalan numbers `catalan` with `catalan_eq_centralBinom_div`, which gives the count $\frac1{n+1}\binom{2n}n$ of Corollary C5.5.1.4.21(c). A search of Mathlib found no hook length formula, no sliding deletion and no count of involutions by tableaux.
+The file `TAOCP/V3/S5_1_4.lean` of tamnd/taocp-lean at main (commit 978c0ec), described in the Lean paragraph of the first part, covers this part only in part. It states the hook length formula as `TAOCP.S5_1_4.HookLengthFormula`, the count of the two-row shapes by the Catalan number as `TAOCP.S5_1_4.CatalanTwoRows`, and the theorem on the longest increasing subsequence as `TAOCP.S5_1_4.Schensted`, with the length defined as `TAOCP.S5_1_4.lis`. These three are propositions with no proof in the file. The sliding deletion, the dual tableau, the Vandermonde lemma, the formula of Frobenius, the hook lemma and the asymptotics are not in Lean. Mathlib has `Matrix.det_vandermonde`, which is $\Delta$ up to the sign $(-1)^{\binom m2}$, and `catalan_eq_centralBinom_div`, which gives the count $\frac1{n+1}\binom{2n}n$ of Corollary C5.5.1.4.21(c).
 
 ### Notes and history
 

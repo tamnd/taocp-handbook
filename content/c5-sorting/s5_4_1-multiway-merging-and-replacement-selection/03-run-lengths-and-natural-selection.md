@@ -235,7 +235,7 @@ The table lists the exercises 19 to 30 of Section 5.4.1. The ratings and markers
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 3 sorting file yet, and it has no probability model of random permutations for this part, so none of the statements is stated in Lean. Part (a) of Theorem C5.5.4.1.11 is a statement about every finite list and could be stated without probability, as an inequality between the number of descents of the written sequence, the capacity and the number of runs.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S5_4_1.lean`, which covers replacement selection in general (see Part 2) but none of the items of this part. It has no probability model of random permutations and no natural selection with a reservoir, so the Node lines of this part say "not yet stated". Part (a) of Theorem C5.5.4.1.11 is a statement about every finite list and could be stated without probability.
 
 ### Notes and history
 

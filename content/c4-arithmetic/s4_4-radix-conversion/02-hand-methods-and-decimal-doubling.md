@@ -207,7 +207,7 @@ The exercises of this file are Exercise 4.4-10 (halving a binary-coded decimal n
 
 ### Lean
 
-The statements of this file are not yet stated in Lean. Mathlib has the congruence $a\equiv b\pmod n$ as `Nat.ModEq` and the list lemmas of `Nat.digits` named in the first file, but not the theorems above.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_4.lean`, in the namespace `TAOCP.S4_4`. All its theorems are proved, with no `sorry`. None of the results of this part is stated in it: the doubling of a packed decimal number, casting out nines and the hand algorithms have no Lean name, so every Node line above says that it is not yet stated. The conversion methods of the file are described in Part 1 of this section.
 
 ### Notes and history
 

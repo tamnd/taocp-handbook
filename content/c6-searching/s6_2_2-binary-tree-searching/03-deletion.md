@@ -65,7 +65,7 @@ So the new root is uniform. In every way that leads to the root $j$, the new lef
 
 **Algorithm C6.6.2.2.12 (deletion from a binary search tree).** Input: a binary search tree and a link $Q$ that points to the node to be deleted. Output: the tree without this node. The algorithm changes the link $Q$.
 
-Node: Algorithm 6.2.2D · Lean: not yet stated
+Node: Algorithm 6.2.2D · Lean: `TAOCP.S6_2_2.BTree.deleteRoot`
 
 *The idea.* If the node has no right child, the left child takes its place. Otherwise find the smallest node $S$ of the right subtree, cut it out of the right subtree, and put it in the place of the deleted node.
 
@@ -182,7 +182,7 @@ The table lists the 49 exercises of Section 6.2.2, with the exercises on optimum
 
 ### Lean
 
-The deletion and the theorem of Hibbard are not stated in Lean yet.
+The file `TAOCP/V3/S6_2_2.lean` of tamnd/taocp-lean at main (commit 978c0ec) has Algorithm D as `TAOCP.S6_2_2.BTree.deleteRoot`, and `TAOCP.S6_2_2.BTree.delete` finds the key first. The variant with step D1.5 is `TAOCP.S6_2_2.BTree.deleteRoot'` and `TAOCP.S6_2_2.BTree.delete'`. The file proves that deletion keeps the search-tree property (`TAOCP.S6_2_2.BTree.isBST_delete`), that it removes exactly the key (`TAOCP.S6_2_2.BTree.mem_keys_delete`), and that step D1.5 never makes the internal path length larger (`TAOCP.S6_2_2.BTree.ipl_delete'_le`). Theorem 6.2.2H of Hibbard and the lemma on cutting out the smallest key are not stated. Exercises 6.2.2-14 and 15 are stated and proved in `TAOCP/Problems/S6_2_2/` and `TAOCP/Solutions/S6_2_2/`. Exercise 16, that deletion is commutative, is only stated.
 
 ### Notes and history
 

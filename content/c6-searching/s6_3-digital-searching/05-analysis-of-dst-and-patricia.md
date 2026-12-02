@@ -237,7 +237,7 @@ The table of the $45$ exercises of Section 6.3 is in the sixth file.
 
 ### Lean
 
-The recurrences and the theorems of this part are not stated in Lean yet.
+The file `TAOCP/V3/S6_3.lean` of tamnd/taocp-lean at main (commit 978c0ec) leaves out the mean costs of digital search trees and of Patricia. The recurrences and the theorems of this part are not stated in Lean yet.
 
 ### Notes and history
 

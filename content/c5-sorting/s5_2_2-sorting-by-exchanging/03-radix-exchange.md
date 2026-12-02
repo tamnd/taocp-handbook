@@ -178,7 +178,7 @@ The table lists the exercises 34 to 56 of Section 5.2.2. The Solution column say
 
 ### Lean
 
-None of the items of this section is stated in Lean yet.
+The file `TAOCP/V3/S5_2_2.lean` of tamnd/taocp-lean at main (commit 978c0ec), described in the Lean paragraph of the first part, has bubble sort and quicksort only, so the items of this part and its exercises are not stated in Lean yet.
 
 ### Notes and history
 

@@ -43,7 +43,7 @@ Node: 4.5.3-def-cf · Lean: not yet stated
 
 **Definition C4.4.5.3.2 (the continuant polynomials, TAOCP Eq. 4.5.3-(4)).** Put $K_0()=1$, $K_1(x_1)=x_1$ and for $n\ge2$ $K_n(x_1,\dots,x_n)=x_1K_{n-1}(x_2,\dots,x_n)+K_{n-2}(x_3,\dots,x_n)$.
 
-Node: 4.5.3-def-continuant · Lean: not yet stated
+Node: 4.5.3-def-continuant · Lean: `TAOCP.S4_5_3.cont`, `TAOCP.S4_5_3.cont_nil`, `TAOCP.S4_5_3.cont_single`, `TAOCP.S4_5_3.cont_cons_cons`
 
 *Explanation.* The first values are $K_2=x_1x_2+1$ and $K_3=x_1x_2x_3+x_1+x_3$. Euler's rule: $K_n(x_1,\dots,x_n)$ is the sum of all the products obtained from $x_1x_2\cdots x_n$ by striking out any number of disjoint pairs of neighbours $x_jx_{j+1}$. The number of terms is $F_{n+1}$, because the choices of the struck pairs correspond to tilings of a row of $n$ cells by single cells and dominoes. The rule shows two things at once: all coefficients are $0$ or $1$, and every variable occurs, so $K_n$ increases in each variable. Exercise 4.5.3-32 states the same rule with Morse code sequences.
 
@@ -53,7 +53,7 @@ Node: 4.5.3-def-continuant · Lean: not yet stated
 
 **Theorem C4.4.5.3.3 (continuants and continued fractions, TAOCP Eqs. 4.5.3-(5) to (9)).** For $n\ge1$: (a) $\mathrm{cf}(x_1,\dots,x_n)=K_{n-1}(x_2,\dots,x_n)/K_n(x_1,\dots,x_n)$. (b) $K_n(x_1,\dots,x_n)=K_n(x_n,\dots,x_1)$, and $K_n(x_1,\dots,x_n)=x_nK_{n-1}(x_1,\dots,x_{n-1})+K_{n-2}(x_1,\dots,x_{n-2})$ for $n\ge2$. (c) $K_n(x_1,\dots,x_n)K_n(x_2,\dots,x_{n+1})-K_{n+1}(x_1,\dots,x_{n+1})K_{n-1}(x_2,\dots,x_n)=(-1)^n$. (d) With $q_k=K_k(x_1,\dots,x_k)$: $\mathrm{cf}(x_1,\dots,x_n)=\frac1{q_0q_1}-\frac1{q_1q_2}+\cdots+\frac{(-1)^{n-1}}{q_{n-1}q_n}$.
 
-Node: 4.5.3-(5) · Lean: not yet stated
+Node: 4.5.3-(5) · Lean: `TAOCP.S4_5_3.cont_reverse`, `TAOCP.S4_5_3.cont_identity`, `TAOCP.S4_5_3.cont_cons_dropLast` (partial)
 
 *Explanation.* Part (a) says that the continued fraction is a ratio of continuants. Part (b) says that one can add the last variable instead of the first. Part (c) says that the numerator and denominator in (a) are coprime when all $x_k$ are integers: any common divisor divides $\pm1$. Part (d) writes the fraction as an alternating sum, which gives the error bound below.
 
@@ -83,7 +83,7 @@ Node: 4.5.3-thm-euclid-cf · Lean: not yet stated
 
 **Theorem C4.4.5.3.6 (the worst case, TAOCP Theorem 4.5.3F).** Let $n\ge1$. Among the pairs of integers $u>v>0$ for which Euclid's algorithm needs exactly $n$ division steps, the smallest $u$ is $u=F_{n+2}$, and the pair is $(F_{n+2},F_{n+1})$.
 
-Node: Theorem 4.5.3F · Lean: not yet stated
+Node: Theorem 4.5.3F · Lean: `TAOCP.S4_5_3.lame`, `TAOCP.S4_5_3.divSteps_fib`, `TAOCP.S4_5_3.isLeast_fib_dividend`, `TAOCP.S4_5_3.isLeast_fib_divisor`
 
 *Explanation.* This is the first practical use of the Fibonacci numbers, and it is due to de Lagny. The Fibonacci numbers are the worst inputs because every quotient is $1$, the smallest possible value, except the last quotient that must be $2$.
 
@@ -102,7 +102,7 @@ Node: Theorem 4.5.3F · Lean: not yet stated
 
 **Corollary C4.4.5.3.7 (the worst case in terms of $N$, TAOCP Corollary 4.5.3L).** If $0\le v<N$, Euclid's algorithm on $(u,v)$ needs at most $\log_\varphi\bigl((3-\varphi)N\bigr)$ division steps, where $\varphi=(1+\sqrt5)/2$. The bound is $2.078\ln N+0.672$ to three digits.
 
-Node: Corollary 4.5.3L · Lean: not yet stated
+Node: Corollary 4.5.3L · Lean: `TAOCP.S4_5_3.divSteps_lt_logb`, `TAOCP.S4_5_3.divSteps_le_floor_logb`
 
 *Explanation.* Theorem C4.4.5.3.6 bounds the size of the input in terms of the steps. The corollary turns it around. The bound holds for all $u$, because only $v$ and $u\bmod v$ matter after the first step.
 
@@ -243,9 +243,9 @@ The table lists the 51 exercises of Section 4.5.3. The ratings and markers come 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 4.5.3-1 | 20 | ▶ | K7 | not yet stated | X2, Exercise 4.5.3-1 |
-| 4.5.3-2 | 21 | M | K3 | not yet stated | X2, Exercise 4.5.3-2 |
-| 4.5.3-3 | 21 | M | K3 | not yet stated | X2, Exercise 4.5.3-3 |
-| 4.5.3-4 | 20 | M | K1 | not yet stated | X2, Exercise 4.5.3-4 |
+| 4.5.3-2 | 21 | M | K3 | `TAOCP.S4_5_3.Ex2.solved` | X2, Exercise 4.5.3-2 |
+| 4.5.3-3 | 21 | M | K3 | `TAOCP.S4_5_3.Ex3.statement` | X2, Exercise 4.5.3-3 |
+| 4.5.3-4 | 20 | M | K1 | `TAOCP.S4_5_3.Ex4.solved` | X2, Exercise 4.5.3-4 |
 | 4.5.3-5 | 25 | HM | K1 | not yet stated | X2, Exercise 4.5.3-5 |
 | 4.5.3-6 | 23 | M | K1 | not yet stated | X2, Exercise 4.5.3-6 |
 | 4.5.3-7 | 26 | M | K3 | not yet stated | X2, Exercise 4.5.3-7 |
@@ -269,18 +269,18 @@ The table lists the 51 exercises of Section 4.5.3. The ratings and markers come 
 | 4.5.3-25 | 25 | HM | K3 | not yet stated | X2, Exercise 4.5.3-25 |
 | 4.5.3-26 | 23 | M | K1 | not yet stated | not yet written |
 | 4.5.3-27 | 21 | M | K1 | not yet stated | not yet written |
-| 4.5.3-28 | 23 | M | K1 | not yet stated | not yet written |
+| 4.5.3-28 | 23 | M | K1 | `TAOCP.S4_5_3.Ex28.solved` | not yet written |
 | 4.5.3-29 | 23 | M | K1 | not yet stated | not yet written |
 | 4.5.3-30 | 32 | ▶ HM | K7 | not yet stated | not yet written |
 | 4.5.3-31 | 35 | ▶ M | K7 | not yet stated | not yet written |
-| 4.5.3-32 | 20 |  | K1 | not yet stated | not yet written |
+| 4.5.3-32 | 20 |  | K1 | `TAOCP.S4_5_3.Ex32.solved` | not yet written |
 | 4.5.3-33 | 32 | M | K1 | not yet stated | not yet written |
 | 4.5.3-34 | 40 | HM | K1 | not yet stated | not yet written |
 | 4.5.3-35 | 41 | HM | K7 | not yet stated | not yet written |
 | 4.5.3-36 | 25 | M | K3 | not yet stated | not yet written |
 | 4.5.3-37 | 38 | M | K1 | not yet stated | not yet written |
 | 4.5.3-38 | 25 | M | K1 | not yet stated | not yet written |
-| 4.5.3-39 | 25 | ▶ M | K3 | not yet stated | not yet written |
+| 4.5.3-39 | 25 | ▶ M | K3 | `TAOCP.S4_5_3.Ex39.solved` | not yet written |
 | 4.5.3-40 | 28 | ▶ M | K1 | not yet stated | not yet written |
 | 4.5.3-41 | 40 | M | K9 | not yet stated | not yet written |
 | 4.5.3-42 | 30 | M | K1 | not yet stated | not yet written |
@@ -298,7 +298,7 @@ Exercises 4.5.3-1 and 4.5.3-30 to 4.5.3-31 concern programs and variants of Eucl
 
 ### Lean
 
-The project tamnd/taocp-lean has no Volume 2 file for this section. Mathlib has a theory of continued fractions in `Mathlib/Algebra/ContinuedFractions`. The structure `GenContFract` is a generalized continued fraction, `GenContFract.of` builds the regular expansion of a number by the process $X\mapsto1/X-\lfloor1/X\rfloor$, and `GenContFract.terminates_iff_rat` states that the expansion of $v$ ends if and only if $v$ is rational (Theorem C4.4.5.3.5, last claim). The theorem `GenContFract.determinant` is the determinant formula $A_nB_{n+1}-B_nA_{n+1}=\prod(-a_i)$, which has the shape of Theorem C4.4.5.3.3(c). For the Fibonacci numbers `Nat.fib_add_two`, `Nat.fib_coprime_fib_succ` and `Nat.fib_gcd` are in `Mathlib/Data/Nat/Fib/Basic.lean`. The continuant polynomials $K_n$ as such, Theorem F, Lemma M, the Gauss-Kuzmin law and the averages are not stated in Lean yet.
+The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V2/S4_5_3.lean`, in the namespace `TAOCP.S4_5_3`. It has no `sorry`. The function `divSteps u v` counts the division steps of Algorithm 4.5.2A with the arguments in the order of the book. The file proves Lamé's theorem as `lame`, the exact Fibonacci case as `divSteps_fib`, and Theorem F as `isLeast_fib_dividend` and `isLeast_fib_divisor`. Corollary L is `divSteps_lt_logb` and `divSteps_le_floor_logb`. The continuant $K_n$ is `cont`, a function on a list of elements of a commutative ring. The file proves the symmetry (`cont_reverse`), Eq. (8) in two forms (`cont_det`, `cont_identity`), the matrix product that Exercise 2 asks for (`cmProd_eq`), Euler's splitting (`cont_append`) and the Morse code sum (`cont_eq_sum_morse`, `card_morse`). The node of Eq. (5) is partial: parts (a) and (d), the continued fraction as a ratio of continuants and its alternating sum, are not stated. Exercises 4.5.3-2, 4.5.3-4, 4.5.3-28, 4.5.3-32 and 4.5.3-39 are stated in `TAOCP/Problems/S4_5_3/` and proved in `TAOCP/Solutions/S4_5_3/`, as `solved` in the namespace `TAOCP.S4_5_3.Ex<n>`. Exercise 4.5.3-3 is only stated, as `TAOCP.S4_5_3.Ex3.statement`. The regular continued fraction of a real number, Lemma M, the Gauss-Kuzmin law, Theorems W and E and the averages are not stated. Mathlib has a theory of continued fractions in `Mathlib/Algebra/ContinuedFractions`: `GenContFract.of` builds the regular expansion, and `GenContFract.terminates_iff_rat` states that the expansion of $v$ ends if and only if $v$ is rational. The Fibonacci facts `Nat.fib_coprime_fib_succ` and `Nat.fib_gcd` are in `Mathlib/Data/Nat/Fib/Basic.lean`.
 
 ### Notes and history
 
