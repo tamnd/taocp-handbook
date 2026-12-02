@@ -49,7 +49,7 @@ Node: 4.3.1-(5) · Lean: not yet stated
 
 *Proof.* The entry $(s,s')$ of $M(t)$ is the chance of passing from the carry $s$ to the carry $s'$, times $t$ when $s'=1$. The product of $n$ entries along a path of carries is the chance of the path times $t^{\text{(number of 1s)}}$. Summing over all end states gives $P_n(t)$. For $K=0$ every carry is $0$, and the chance of each step is $1-p_0=(b+1)/(2b)$. $\square$
 
-The book gives the same law through a generating function in two variables, where one variable marks the carries and the other the number of places; the matrix form is the handbook's. For $b=3$ and $n=3$ the chance of no carry is $(4/6)^3=8/27=216/729$, and the counts of the $3^6=729$ pairs of three-place base-$3$ numbers with $K=0,1,2,3$ carries are $216,216,189,108$. For $b=10$ and $n=2$, the counts out of $10^4$ pairs are $3025,4500,2475$ for $K=0,1,2$. Both sets of counts can be had from the matrix or by listing all pairs, and the two ways agree.
+The book gives the same law through a generating function in two variables, eq. 4.3.1-(5), where one variable marks the carries and the other the number of places. For $b=3$ and $n=3$ the chance of no carry is $(4/6)^3=8/27=216/729$, and the counts of the $3^6=729$ pairs of three-place base-$3$ numbers with $K=0,1,2,3$ carries are $216,216,189,108$. For $b=10$ and $n=2$, the counts out of $10^4$ pairs are $3025,4500,2475$ for $K=0,1,2$. Both sets of counts can be had from the matrix or by listing all pairs, and the two ways agree.
 
 The second moment of $P_n(t)$ gives the variance. In exact fractions, for $b=10$, the difference $\operatorname{Var}K_n-\frac{11}{36}n$ is $-0.0648148148\ldots=-7/108$ to ten digits for $n=10,20,40$. This matches the exact variance of eq. 4.3.1-(7), whose linear part is $\frac n4\bigl(1+\frac2{b-1}\bigr)$ and whose constant part is $-\frac{2b+1}{4(b-1)^2}$, that is $-\frac{21}{324}=-\frac7{108}$ for $b=10$. The slope $\frac{11}{36}=\frac{b+1}{4(b-1)}$ is the variance per place of a stationary chain with carry chance $\frac12$ and correlation $1/b$ between neighbours. So for random data the number of carries is tightly grouped around $n/2$, and a typical run of the program is within about $\sqrt n$ of the mean.
 
@@ -75,7 +75,7 @@ A time of day is a number with radixes $b_0=60$ (seconds), $b_1=60$ (minutes) an
 
 ### The exercises
 
-Exercises 4.3.1-2, 4.3.1-4, 4.3.1-9, 4.3.1-11 and 4.3.1-12 are the ones that belong to addition and subtraction, and Exercises 4.3.1-13 to 4.3.1-15 to multiplication. Exercises 4.3.1-16 to 4.3.1-23 test the proofs of the division section, with 4.3.1-22 giving the add-back. Exercises 4.3.1-31 to 4.3.1-33 lead on to other number systems, and Exercise 4.3.1-1 asks for a historical study.
+Exercises 4.3.1-2, 4.3.1-4, 4.3.1-9, 4.3.1-11 and 4.3.1-12 are the ones that belong to addition and subtraction, and Exercises 4.3.1-13 to 4.3.1-15 to multiplication. Exercises 4.3.1-16 to 4.3.1-23 test the proofs of the division section, with 4.3.1-22 giving the add-back. Exercises 4.3.1-31 to 4.3.1-33 lead on to balanced ternary, the radix $2i$ and square roots, and Exercise 4.3.1-1 asks for a historical study.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|

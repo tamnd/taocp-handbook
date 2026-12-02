@@ -37,7 +37,7 @@ Node: 4.3.1-def-multiprecision · Lean: `TAOCP.S4_3_1.val`, `TAOCP.S4_3_1.Digits
 
 Every integer $u$ with $0\le u<b^n$ has exactly one such form, by the uniqueness of the radix expansion in Section 4.1. A leading place may be zero, so an $n$-place integer is also an $(n+1)$-place integer. The choice of $b$ changes the grouping of the digits and not the number: if $b'=b^k$, the places of radix $b'$ are the blocks of $k$ consecutive places of radix $b$ (TAOCP eq. 4.1-(5)).
 
-The number $70586$ shows the grouping. It is the $5$-place integer $(7,0,5,8,6)_{10}$. In radix $100$ it is the $3$-place integer $(7,5,86)_{100}$, since $70586=7\cdot100^2+5\cdot100+86$. In radix $256$ it is $(1,19,186)_{256}$, since $19\cdot256=4864$ and $65536+4864+186=70586$. The three forms have $5$, $3$ and $3$ places and the same value.
+The number $70586$ shows the grouping. It is the $5$-place integer $(7,0,5,8,6)_{10}$. In radix $100$ it is the $3$-place integer $(7,5,86)_{100}$, since $70586=7\cdot100^2+5\cdot100+86$. In radix $256$ it is $(1,19,186)_{256}$, since $70586=1\cdot256^2+19\cdot256+186$, with $19\cdot256=4864$ and $65536+4864+186=70586$. The three forms have $5$, $3$ and $3$ places and the same value.
 
 ### Algorithms and programs
 

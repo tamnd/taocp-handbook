@@ -29,7 +29,7 @@ The bound on $t$ is what fixes the size of the registers, so it is stated first.
 
 **Theorem C4.4.3.1.6 (the bounds of the inner step, TAOCP eq. 4.3.1-(1)).** In the classical product below, each value $t=u_iv_j+w_{i+j}+k$ satisfies $0\le t<b^2$, and each carry satisfies $0\le k<b$.
 
-Node: 4.3.1-(1) · Lean: `TAOCP.S4_3_1.rowAdd_spec`
+Node: 4.3.1-(1) · Lean: `TAOCP.S4_3_1.rowAdd_spec` (partial)
 
 A two-place register holds $t$, and a one-place register holds the carry. For $b=10$ the worst case is $u_i=v_j=w_{i+j}=k=9$, which gives $t=81+9+9=99=b^2-1$, with the new place $9$ and the new carry $9<b$. The bound is attained, so no smaller register would do.
 
@@ -136,7 +136,7 @@ At INN, CARRY holds the carry $k$ of the algorithm and the toggle is off. Write 
 The clearing loop takes $4m+1$ cycles and the set-up `ENN2`, `JOV` takes $2$. Each row costs $4$ for its entry (`ENT3`, `ENN1`, and `STZ` with $2$) and $4$ for its exit (`STX`, `INC2`, `J2N`), that is $8n$ in all. One inner pass costs $2+2+2+2+10+1+2+2+1+2+2+1+1+1=31$ cycles, plus one cycle for each `INCA` or `INCX`. Let $K$ be the total number of wraps over all passes. Then
 $$T=4m+3+8n+31mn+K.$$
 
-To trace the program, take byte size $100$, $b=10^{10}$, $m=n=2$, $u=(u_0,u_1)=(9999999999,3)$ and $v=(v_0,v_1)=(9999999999,2)$. The product is $(4b-1)(3b-1)=12b^2-7b+1$, which is $11b^2+(b-7)b+1$, so the program leaves $w=(w_0,w_1,w_2,w_3)=(1,9999999993,11,0)$ with $K=2$ and $T=8+3+16+124+2=153$. The digit $b-1$ in both numbers forces wraps in the first row, which is why the run is a good test.
+To trace the program, take byte size $100$, $b=10^{10}$, $m=n=2$, $u=(u_0,u_1)=(9999999999,3)$ and $v=(v_0,v_1)=(9999999999,2)$. The product is $(4b-1)(3b-1)=12b^2-7b+1$, which is $11b^2+(b-7)b+1$, so the program leaves $w=(w_0,w_1,w_2,w_3)=(1,9999999993,11,0)$ with $K=2$ and $T=8+3+16+124+2=153$. The digits $b-1$ make the second addition wrap once in each row, so the trace exercises the correction of the high part.
 
 ### The exercises
 

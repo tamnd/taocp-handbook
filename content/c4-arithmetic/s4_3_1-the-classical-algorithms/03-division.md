@@ -61,9 +61,9 @@ It remains to show that a scaling factor with this effect always exists.
 
 **Lemma C4.4.3.1.14 (the scaling, TAOCP exercise 4.3.1-23).** Let $V$ have $n$ places with $w=v_{n-1}\ge1$ and let $d=\lfloor b/(w+1)\rfloor$. Then $dV$ has $n$ places, and its leading place is at least $\lfloor b/2\rfloor$.
 
-Node: 4.3.1-lem-scaling · Lean: `TAOCP.S4_3_1.normalize_bounds`
+Node: 4.3.1-lem-scaling · Lean: `TAOCP.S4_3_1.normalize_bounds` (partial)
 
-The factor $d$ is the largest one that keeps $dV$ within $n$ places, so it makes the leading place as large as possible; the claim is that this is at least $\lfloor b/2\rfloor$. The book leaves the proof to Exercise 4.3.1-23, and the proof below is the handbook's own.
+The factor $d$ is the largest one that keeps $dV$ within $n$ places, so it makes the leading place as large as possible; the claim is that this is at least $\lfloor b/2\rfloor$. The book leaves the proof to Exercise 4.3.1-23.
 
 *Proof.* From $d(w+1)\le b$ it follows that $dV<d(w+1)b^{n-1}\le b^n$. The leading place of $dV$ is at least $dw$, since $V\ge wb^{n-1}$. Put $h=\lfloor b/2\rfloor$. If $w\ge h$, then $dw\ge w\ge h$, because $d\ge1$. If $w\le h-1$, suppose $dw\le h-1$. Then $d\le(h-1)/w$. Also $d+1>b/(w+1)$ by the floor, and $b\ge2h$. So $(h-1+w)(w+1)>wb\ge2hw$. Expanding, $w^2-hw+h-1>0$, which is $(w-1)(w-h+1)>0$. For $1\le w\le h-1$ the first factor is $\ge0$ and the second is $\le0$, so the product is not positive. This is a contradiction, so $dw\ge h$. $\square$
 
@@ -73,9 +73,9 @@ Scaling makes the error at most $2$. A cheap test with the next place of the div
 
 **Lemma C4.4.3.1.15 (the test with the second place, TAOCP exercises 4.3.1-19 and 4.3.1-20).** Let $V$ satisfy $w\ge\lfloor b/2\rfloor$, let $U<bV$, let $x=u_nb+u_{n-1}$, and let $\hat r=x-\hat qw$ for a trial value $\hat q\le b-1$. (a) If $\hat q\,v_{n-2}>b\hat r+u_{n-2}$, then $q<\hat q$. (b) If $\hat q\,v_{n-2}\le b\hat r+u_{n-2}$, or $\hat r\ge b$, then $q\ge\hat q-1$.
 
-Node: 4.3.1-lem-second-place · Lean: `TAOCP.S4_3_1.quot_lt_of_test`, `TAOCP.S4_3_1.trial_eq_or_succ`
+Node: 4.3.1-lem-second-place · Lean: `TAOCP.S4_3_1.quot_lt_of_test`, `TAOCP.S4_3_1.trial_eq_or_succ` (partial)
 
-Part (a) compares $\hat q$ times the two leading places of $V$ with the three leading places of $U$, which is a sharper version of the same estimate and so can detect an overshoot. The book leaves the two parts to Exercises 4.3.1-19 and 4.3.1-20, and the proofs here are the handbook's own.
+Part (a) compares $\hat q$ times the two leading places of $V$ with the three leading places of $U$, which is a sharper version of the same estimate and so can detect an overshoot. The book leaves the two parts to Exercises 4.3.1-19 and 4.3.1-20.
 
 *Proof.* (a) Put $V_2=wb+v_{n-2}$ and $U_3=xb+u_{n-2}$, the numbers of the two and three leading places. The hypothesis, with $\hat qw=x-\hat r$, gives $\hat qV_2=b(x-\hat r)+\hat qv_{n-2}>bx+u_{n-2}=U_3$, so $\hat qV_2\ge U_3+1$. Then $\hat qV\ge\hat qV_2b^{n-2}\ge(U_3+1)b^{n-2}>U$, since $U<(U_3+1)b^{n-2}$. So $q<\hat q$. (b) If $\hat r\ge b$, then $x=\hat qw+\hat r\ge\hat qw+b$, and $x/(w+1)\ge(\hat qw+b)/(w+1)=\hat q+(b-\hat q)/(w+1)>\hat q$ since $\hat q<b$. As $U/V>x/(w+1)$ (from the proof of Theorem 4.3.1B), $q\ge\hat q$. If $\hat q\,v_{n-2}\le b\hat r+u_{n-2}$ then $\hat qV_2\le U_3$. From $V<(V_2+1)b^{n-2}$ it follows that $\hat qV<\hat qV_2b^{n-2}+\hat qb^{n-2}\le U_3b^{n-2}+\hat qb^{n-2}\le U+\hat qb^{n-2}$. So $U>\hat qV-\hat qb^{n-2}$, and $U/V>\hat q-\hat qb^{n-2}/V\ge\hat q-\hat q/(wb)>\hat q-1$, because $V\ge wb^{n-1}$ and $\hat q<b$ and $w\ge1$. Hence $q\ge\hat q-1$. $\square$
 
@@ -166,7 +166,7 @@ DIG    STA   U,3(1:5)   u'[i+j] <- |A|
 
 A pass costs $2+10+2+2+1+2+1+2+2+1+1+1=27$ cycles, plus $1$ for each wrap (`INCX` after `JNOV`), plus $4$ for each borrow (`SUB WM1`, `DECA`, `INCX`). The set-up costs $4$ cycles (`ENN1`, `ENT3`, and `STZ` with $2$). With $K$ wraps and $B$ borrows over the $n+1$ passes the time is $T=4+27(n+1)+K+4B$.
 
-To trace the program, take byte size $100$, $b=10^{10}$, $n=2$, $j=0$ in I2, $\hat q=b-1$ and WM1 $=b-1$, with $u'=(u'_0,u'_1,u'_2)=(3,2,7)$ and $v'=(v'_0,v'_1,v'_2)=(9999999999,5,0)$. The window $7b^2+2b+3$ minus $(b-1)(6b-1)$ is $b^2+9b+2$, so the program leaves $(u'_0,u'_1,u'_2)=(2,9,1)$ with CARRY $=0$. Place by place, $(b-1)^2=(b-2)b+1$ gives the digit $2$ with high part $b-2$; then $5(b-1)=4b+(b-5)$ plus the carry $b-2$ wraps (one wrap) and the digit $2$ is subtracted with a borrow (one borrow), giving the digit $9$; the last place gives $1$. So $K=1$, $B=1$ and $T=4+81+1+4=90$.
+To trace the program, take byte size $100$, $b=10^{10}$, $n=2$, $j=0$ in I2, $\hat q=b-1$ and WM1 $=b-1$, with $u'=(u'_0,u'_1,u'_2)=(3,2,7)$ and $v'=(v'_0,v'_1,v'_2)=(9999999999,5,0)$. The window $7b^2+2b+3$ minus $(b-1)(6b-1)$ is $b^2+9b+2$, so the program leaves $(u'_0,u'_1,u'_2)=(2,9,1)$ with CARRY $=0$. Place by place: $(b-1)^2=(b-2)b+1$, and $3-1$ gives the digit $2$ with the carry $b-2$; next $5(b-1)=4b+(b-5)$, and the low part $b-5$ plus the carry $b-2$ wraps once, to $b-7$, which exceeds $u'_1=2$, so a borrow leaves the digit $2-(b-7)+b=9$ with the carry $6$; last, $7-6$ gives $1$. So $K=1$, $B=1$ and $T=4+81+1+4=90$.
 
 ### The exercises
 
