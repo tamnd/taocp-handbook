@@ -78,7 +78,7 @@ Lean: no statement in the project (not yet stated).
 
 **Example P4.5.49 (the limit).** The sum $\sum_{k \ge 1} \frac1{k!}$ is $e - 1 \approx 1.718$, and for $n = 5$ the mean $\frac{103}{60} \approx 1.717$ is already within $0.002$ of it. So the first run of a long random list has fewer than two keys on average, and the average run over the whole list has about two, since $n / R_n \approx 2$.
 
-The descents of a list with repeated keys need a rule of their own. A file of records often has equal keys, and a count of the possible arrangements of such a file needs a rule. Let a multiset have $m_1$ copies of the value $1$, $m_2$ copies of the value $2$, and so on up to $m_s$ copies of the value $s$, with $n = m_1 + \cdots + m_s$. An arrangement is a word of length $n$ with $m_i$ letters equal to $i$. A descent of a word is a position $j$ with $w_j > w_{j+1}$.
+Everything so far assumed distinct keys, but a real file often has equal ones, and then two questions change: how many different inputs there are, and how often the list goes down. Let a multiset have $m_1$ copies of the value $1$, $m_2$ copies of the value $2$, and so on up to $m_s$ copies of the value $s$, with $n = m_1 + \cdots + m_s$. An arrangement is a word of length $n$ with $m_i$ letters equal to $i$. A descent of a word is a position $j$ with $w_j > w_{j+1}$.
 
 **Theorem P4.5.50 (arrangements of a multiset).** The number of arrangements is the multinomial coefficient $\dfrac{n!}{m_1!\, m_2! \cdots m_s!}$. For a uniform arrangement the mean number of descents is
 $$\frac{n-1}{2}\Bigl(1 - \frac{\sum_i m_i(m_i-1)}{n(n-1)}\Bigr).$$

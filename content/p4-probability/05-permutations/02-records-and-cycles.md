@@ -105,7 +105,7 @@ Exercises 1 and 2 are done by hand from the definitions. Exercises 3 and 4 use t
 
 ### Lean
 
-Mathlib has the Stirling numbers of the first kind and the recurrence that defines them, and a type of permutations with cycle types. The project has the series and the mean of the number of changes of the maximum in Algorithm 1.2.10M, which is one less than the number of left-to-right maxima. The correspondence $\Phi$, the law of the number of cycles, the law of the length of the cycle of an element and the mean number of cycles of a given length are not stated in the project, so the proofs above are the only proofs of them here.
+Mathlib has the Stirling numbers of the first kind and the recurrence that defines them, and a type of permutations with cycle types. The project has the series, the mean and the variance of the number of changes of the maximum in Algorithm 1.2.10M, which is one less than the number of left-to-right maxima. The correspondence $\Phi$, the law of the number of cycles, the law of the length of the cycle of an element and the mean number of cycles of a given length are not stated in the project, so the proofs above are the only proofs of them here.
 
 ### Notes and history
 

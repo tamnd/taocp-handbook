@@ -51,7 +51,7 @@ For $r = 1$ this is $\mathrm{E}[F_n] = 1$, and for $r = 2$ it is $\frac12\mathrm
 
 **Example P4.5.63 (a poor shuffle).** A deck of $52$ cards is shuffled by a method that makes every arrangement equally likely, and the number of cards in their original place is $F_{52}$. Its mean is $1$ and its standard deviation is $1$, so by Chebyshev's inequality (Theorem P4.3.59) the probability of $6$ or more cards in place is at most $\frac{1}{25}$, and the exact probability is smaller by far, below $0.0006$.
 
-The moments of $F_n$ are those of a Poisson variable of mean $1$ (Theorem P4.4.45), and so is the limit of the law.
+A Poisson variable of mean $1$ has the series $e^{z-1}$ (Theorem P4.4.45), every derivative of which is $1$ at $z = 1$, so its factorial moments $\mathrm{E}\binom{X}{r}$ are all $\frac1{r!}$. The factorial moments of $F_n$ agree with these up to the order $n$, and the law of $F_n$ approaches the Poisson law as well.
 
 **Theorem P4.5.64 (the Poisson limit).** For every fixed $k \ge 0$ and every $n \ge k$,
 $$\left|\Pr(F_n = k) - \frac{e^{-1}}{k!}\right| < \frac{1}{k!\,(n - k + 1)!},$$
@@ -115,7 +115,7 @@ The mean number of stages with a real exchange is $\sum_{m=2}^n \bigl(1 - \frac1
 
 **Example P4.5.73 (a hundred keys).** For $n = 100$ the comparisons number $4950$ and the mean number of updates is $101 H_{100} - 200 \approx 323.9$, so the data-dependent work is a small fraction of the whole, about $6.5$ percent of the comparisons. This is why the running time of selection sort hardly varies with the input.
 
-The stages are not independent, and the example shows it: the variance of the total number of updates is not the sum of the variances of the stages. For $n = 3$ the stage variances are $\frac14$ for $m = 2$ and $H_3 - H_3^{(2)} = \frac{17}{36}$ for $m = 3$, with the sum $\frac{13}{18}$, whereas the six totals $3, 2, 1, 1, 0, 1$ have the variance $\frac83 - \frac{16}{9} = \frac89$. The difference is twice the covariance of the two stage counts, which is $\frac12 - \frac56 \cdot \frac12 = \frac1{12}$, positive, because a large count in the first stage means that the key moved to the front is still out of order for the second.
+Each stage sees a uniform arrangement, but the stages are not independent, and the three keys of Example P4.5.72 already show it: the variance of the total number of updates is not the sum of the variances of the stages. For $n = 3$ the stage variances are $\frac14$ for $m = 2$ and $H_3 - H_3^{(2)} = \frac{17}{36}$ for $m = 3$, with the sum $\frac{13}{18}$, whereas the six totals $3, 2, 1, 1, 0, 1$ have the variance $\frac83 - \frac{16}{9} = \frac89$. The difference is twice the covariance of the two stage counts, which is $\frac12 - \frac56 \cdot \frac12 = \frac1{12}$. It is positive because many updates in the first stage mean that the keys stood nearly in increasing order, and the exchange leaves much of that order for the next scan: on $1\,2\,3$ the first stage updates twice and moves nothing, and the second stage then scans $1\,2$ and updates once more. So the mean of the total is the sum of the stage means, by linearity, while its variance needs the joint law of the stages, which the bijection of the proof does not describe.
 
 ### Counting patterns
 
@@ -145,7 +145,7 @@ The proofs of the section use two counts. One is the count of permutations that 
 
 Exercises 1, 3 and 5 use the laws and the counts directly. Exercise 2 and Exercise 8 use the factorial moments, in opposite directions, and Exercise 7 uses the pattern theorem. Exercise 4 is on the extremes and Exercise 6 on the stages of selection sort.
 
-1. [10] From the counts $44, 45, 20, 10, 0, 1$ of Example (five keys) find the mean, the variance and $\mathrm{E}[F^3]$ of the number of fixed points of a permutation of five keys.
+1. [10] From the counts $44, 45, 20, 10, 0, 1$ of Example P4.5.59 find the mean, the variance and $\mathrm{E}[F^3]$ of the number of fixed points of a permutation of five keys.
 2. [M15] Prove that $\mathrm{E}[F_n^4] = 15$ for $n \ge 4$, from the factorial moments, and check $n = 4$ from the counts $9, 8, 6, 0, 1$.
 3. [M20] Prove that $n D_{n-1} = D_n + (-1)^{n-1}$, and use it to show that $\Pr(F_n = 1) - \Pr(F_n = 0) = \frac{(-1)^{n-1}}{n!}$.
 4. [M20] Prove that the probability that the largest and the smallest of $n$ keys stand next to each other is $\frac2n$, and that the probability that the first key is the largest or the smallest is also $\frac2n$.
@@ -160,4 +160,4 @@ The project proves that its selection sort sorts, returns a permutation of its i
 
 ### Notes and history
 
-The problem of the number of matches is the problème des rencontres, treated by Montmort at the beginning of the eighteenth century, and the limit of its law as the first appearance of the Poisson law of mean $1$ is classical. The factorial moments of the number of fixed points, and the fact that they equal the factorial moments of a Poisson variable, were used to prove the limit by the method of moments. TAOCP Section 5.2.3 analyses selection sort by the number of updates of the running maximum, and Section 5.1.4 treats the Young tableaux, the shapes by which a permutation can be read as a pair of tableaux and the longest increasing subsequence as the length of a row; they are the subject of C5 and are not needed here. The text follows `SeFl13` Section 7.5 and `GKP94` Section 8.2, with own examples.
+The problem of the number of matches is the problème des rencontres, treated by Montmort at the beginning of the eighteenth century, and the Poisson limit of its law is classical. Because the factorial moments of $F_n$ equal those of the Poisson law up to the order $n$, the limit also follows from the method of moments. TAOCP Section 5.2.3 analyses selection sort by the number of updates of the running maximum. Section 5.1.4 pairs each permutation with two Young tableaux of the same shape, and the length of the first row is the longest increasing subsequence; that theory needs nothing from probability beyond this chapter and is the subject of C5 Section 5.1.4. The text follows `SeFl13` Section 7.5 and `GKP94` Section 8.2, with own examples.
