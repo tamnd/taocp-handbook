@@ -13,19 +13,21 @@ reviewed_by: []
 
 ### Statement
 
-The change of $z$ to $cz$ in Chapter 1 is a special case of a general operation: put a series $H(z)$ in place of $z$ in a series $G$. The operation is not always defined for formal series, because $\sum a_k H(z)^k$ is an infinite sum of series. It is defined when the sum has only finitely many terms that contribute to each coefficient. This holds when $H$ has constant term $0$.
+Replacing $z$ by $cz$, as in Chapter 1, is a special case of a more general step: put a series $H(z)$ in place of $z$ in a series $G$. For formal series this is not always possible, because $\sum a_k H(z)^k$ is an infinite sum of series, and an infinite sum of series has no meaning unless only finitely many terms contribute to each coefficient. That happens when $H$ has constant term $0$, which is the condition that the definition imposes.
 
 **Definition P3.2.22 (composition).** Let $G(z) = \sum a_k z^k$ and let $H(z) = \sum_{n \ge 1} h_n z^n$ be a series with constant term $0$. The *composition* of $G$ and $H$ is the series
 $$G(H(z)) = \sum_{k \ge 0} a_k H(z)^k, \qquad [z^n]\, G(H(z)) = \sum_{k=0}^{n} a_k\, [z^n] H(z)^k.$$
 It is also written $G \circ H$.
 
-*Explanation.* The sum is well defined because $H^k$ has order at least $k$ (Exercise 1.1-4), so $[z^n] H^k = 0$ for $k > n$. A coefficient of $G \circ H$ is therefore a finite sum, and it uses only $a_0, \dots, a_n$ and $h_1, \dots, h_n$.
-
 Lean: `PowerSeries.subst` in recent Mathlib, under the condition that the constant coefficient of `H` is nilpotent (proved in Mathlib); the project does not state the composition of general series.
+
+The sum is well defined because $H^k$ has order at least $k$ (Exercise 1.1-4), so $[z^n] H^k = 0$ for $k > n$. A coefficient of $G \circ H$ is therefore a finite sum, and it uses only $a_0, \dots, a_n$ and $h_1, \dots, h_n$.
 
 **Example P3.2.23.** Let $G = 1/(1-z)$ and $H = z + z^2$. Then $G \circ H = \sum (z + z^2)^k = 1 + (z + z^2) + (z^2 + 2z^3 + z^4) + (z^3 + 3z^4 + \cdots) + \cdots$. The coefficients up to $z^4$ are $1, 1, 2, 3, 5$, because $G \circ H = 1/(1 - z - z^2)$, the generating function of the Fibonacci numbers $F_{n+1}$. For example $[z^3] = 0 + 0 + 2 + 1 = 3$, from $k = 2$ with $2$ and $k = 3$ with $1$.
 
-**Example P3.2.24.** Let $G = 1/(1-z)$ and $H = z/(1-z)$. Then $G \circ H = 1/(1 - z/(1-z)) = (1-z)/(1-2z) = 1 + z + 2z^2 + 4z^3 + \cdots$, the generating function of the compositions of an integer from Section 1.3. The substitution $z \to z/(1-z)$ is the substitution of the weight of a part for $z$.
+**Example P3.2.24.** Let $G = 1/(1-z)$ and $H = z/(1-z)$. Then $G \circ H = 1/(1 - z/(1-z)) = (1-z)/(1-2z) = 1 + z + 2z^2 + 4z^3 + \cdots$, the generating function of the compositions of an integer from Section 1.3. The substitution $z \to z/(1-z)$ puts the weight of one part, any positive integer, in place of $z$.
+
+What makes composition useful is that it respects the ring operations and the derivative, so a known identity stays true after a substitution.
 
 **Theorem P3.2.25 (rules for the composition).** Let $H$ and $K$ be series with constant term $0$, and let $G$, $G_1$, $G_2$ be series.
 
@@ -37,11 +39,13 @@ Lean: `PowerSeries.subst` in recent Mathlib, under the condition that the consta
 
 Lean: no statement in the project; the project has no statement of these rules.
 
-*Explanation.* Rules 1 to 3 say that the substitution of $H$ is a ring homomorphism. This is why an identity between series stays true after a substitution: a reader may replace $z$ by $z^2$, by $-z$ or by $z/(1-z)$ in any identity of Chapters 1 and 2.
+Rules 1 to 3 say that substituting $H$ is a ring homomorphism. This is why an identity between series survives a substitution: $z$ may be replaced by $z^2$, by $-z$ or by $z/(1-z)$ in any identity of Chapters 1 and 2.
 
 **Example P3.2.26.** The identity $(1-z)\cdot\frac{1}{1-z} = 1$ becomes, with $H = z^2$, $(1 - z^2)\cdot\frac{1}{1-z^2} = 1$. With $H = z/(1-z)$ it becomes $(1 - \frac{z}{1-z}) \cdot \frac{1-z}{1-2z} = 1$, because $\frac{1}{1 - H} = \frac{1-z}{1-2z}$ and $1 - H = \frac{1 - 2z}{1-z}$.
 
-**Example P3.2.27.** Chain rule: $G = 1/(1-z)$ and $H = z + z^2$. Then $G' \circ H = 1/(1-z-z^2)^2$, $H' = 1 + 2z$, and $(G \circ H)' = (1 + 2z)/(1 - z - z^2)^2$, the derivative found in Section 2.1.
+**Example P3.2.27.** Take $G = 1/(1-z)$ and $H = z + z^2$ in the chain rule. Then $G' \circ H = 1/(1-z-z^2)^2$, $H' = 1 + 2z$, and $(G \circ H)' = (1 + 2z)/(1 - z - z^2)^2$, which is the derivative found in Section 2.1.
+
+With the chain rule, the exponential can be applied to a series, and its relation to the logarithm carries over.
 
 **Theorem P3.2.28 (exponential and logarithm of a series).** For a series $H$ with $h_0 = 0$ let $e^{H} = E \circ H$. Then
 
@@ -55,6 +59,8 @@ Lean: no statement in the project, because Mathlib has no logarithm of a general
 
 **Example P3.2.30.** The series $e^{z/(1-z)}$ has the coefficients $1, 1, \frac32, \frac{13}{6}, \frac{73}{24}, \dots$ and $n!$ times them are the integers $1, 1, 3, 13, 73, 501, 4051$. Chapter 4 shows that these numbers count the ways to split $n$ labelled things into ordered lists.
 
+A second use of substitution is to cut a series into pieces by the residue of the index. The simplest cut is into even and odd terms.
+
 **Definition P3.2.31 (even and odd parts).** For $G(z) = \sum a_n z^n$ the *even part* is $G_{\mathrm{ev}}(z) = \sum a_{2n} z^{2n}$ and the *odd part* is $G_{\mathrm{odd}}(z) = \sum a_{2n+1} z^{2n+1}$.
 
 **Theorem P3.2.32 (bisection).** $G_{\mathrm{ev}}(z) = \frac12 (G(z) + G(-z))$ and $G_{\mathrm{odd}}(z) = \frac12 (G(z) - G(-z))$.
@@ -63,14 +69,16 @@ Lean: `TAOCP.S1_2_9.eq12_even` and `TAOCP.S1_2_9.eq12_odd` (proved in the Lean p
 
 **Example P3.2.33.** For $G = 1/(1 - z - z^2)$ with the coefficients $F_{n+1}$: $G(-z) = 1/(1 + z - z^2)$. The sum is $\frac{(1 + z - z^2) + (1 - z - z^2)}{(1-z^2)^2 - z^2} = \frac{2(1 - z^2)}{1 - 3z^2 + z^4}$. So $\sum F_{2n+1} z^{2n} = (1 - z^2)/(1 - 3z^2 + z^4)$. With $w = z^2$: $\sum_n F_{2n+1} w^n = (1 - w)/(1 - 3w + w^2) = 1 + 2w + 5w^2 + 13w^3 + 34w^4 + \cdots$.
 
-**Example P3.2.34.** For $F(z) = z/(1 - z - z^2)$ the odd and even parts give $\sum_n F_{2n} w^n = w/(1 - 3w + w^2) = w + 3w^2 + 8w^3 + 21w^4 + \cdots$, by the same computation: $\frac12(F(z) + F(-z)) = z^2/(1 - 3z^2 + z^4)$.
+**Example P3.2.34.** For $F(z) = z/(1 - z - z^2)$ the same computation gives the even part $\frac12(F(z) + F(-z)) = z^2/(1 - 3z^2 + z^4)$, and so $\sum_n F_{2n} w^n = w/(1 - 3w + w^2) = w + 3w^2 + 8w^3 + 21w^4 + \cdots$.
+
+For a modulus $m$ larger than $2$ the same idea works with the complex $m$th roots of unity in place of $-1$.
 
 **Theorem P3.2.35 (filter by roots of unity).** Let $m \ge 1$, let $\omega = e^{2\pi i/m}$, and let $G$ be a series with complex coefficients. For $0 \le r < m$,
 $$\sum_{n \equiv r \ (\mathrm{mod}\ m)} a_n z^n = \frac1m \sum_{j=0}^{m-1} \omega^{-jr}\, G(\omega^j z).$$
 
 Lean: `TAOCP.S1_2_9.eq13` (proved in the Lean project).
 
-*Explanation.* The theorem is the bisection for $m = 2$ with $\omega = -1$. For larger $m$ the series on the right is a sum of $m$ series obtained by the change $z \to \omega^j z$, and the sums of roots of unity kill all the terms of $G$ except the ones at $n \equiv r$. The result has real coefficients if $G$ has, even though the proof uses complex numbers.
+For $m = 2$ and $\omega = -1$ this is the bisection. In general the right side is a sum of $m$ series obtained by the change $z \to \omega^j z$, and the sums of roots of unity cancel every term of $G$ except those with $n \equiv r$. If $G$ has real coefficients so does the result, although the proof passes through complex numbers.
 
 **Example P3.2.36.** For $G = (1 + z)^n$, $m = 3$ and $r = 0$, the sum of the binomial coefficients $\binom{n}{k}$ with $3 \mid k$ is $\frac13\bigl(2^n + (1 + \omega)^n + (1 + \omega^2)^n\bigr)$ at $z = 1$. Since $1 + \omega = e^{i\pi/3}$, this is $\frac13 (2^n + 2 \cos \frac{n\pi}{3})$. For $n = 6$ it is $\frac13 (64 + 2) = 22 = 1 + 20 + 1$, and for $n = 7$ it is $\frac13 (128 + 1) = 43 = 1 + 35 + 7$.
 
@@ -78,13 +86,15 @@ Lean: `TAOCP.S1_2_9.eq13` (proved in the Lean project).
 
 ### Proof
 
-*Truncation.* Let $\equiv$ mean equality of the coefficients of $z^0, \dots, z^N$. The coefficient $[z^n] (G \circ H)$ uses only $a_0, \dots, a_n$ and $H$. So if $G_1 \equiv G_2$ then $G_1 \circ H \equiv G_2 \circ H$, and in particular $G \circ H \equiv \sum_{k \le N} a_k H^k$. Also if $H_1 \equiv H_2$ then $G \circ H_1 \equiv G \circ H_2$, because $H_1^k \equiv H_2^k$ for each $k$ by the rule for the product.
+The composition is an infinite sum, so each rule is checked on a finite piece. The device is truncation: the coefficients of $G \circ H$ up to $z^N$ depend only on a polynomial in $H$, and for polynomials the rules are those of evaluation in a commutative ring. The filter is a separate argument, a geometric sum over roots of unity.
 
-*Rules for the composition.* For rule 1, the definition is linear in $G$. For rule 2 let $N \ge 0$ and let $P_1$ and $P_2$ be the polynomials of the terms of degree at most $N$ of $G_1$ and $G_2$. For polynomials, $(P_1 P_2)(H) = P_1(H) P_2(H)$ is the rule for the evaluation of a polynomial in a commutative ring. The product $P_1 P_2$ and $G_1 G_2$ have the same coefficients up to $z^N$. So by truncation the two sides of rule 2 agree up to $z^N$, for each $N$. For rule 3, apply rule 2 to $G \cdot (1/G) = 1$: $(G \circ H)((1/G) \circ H) = 1 \circ H = 1$. For rule 4, take first $G = z^k$: $(H^k)' = k H^{k-1} H' = (G' \circ H) H'$ by the rule of the power. By linearity the rule holds for each polynomial. The coefficient of $z^n$ on each side uses only $a_0, \dots, a_{n+1}$, so the rule holds for each series. For rule 5, let $P$ be the polynomial of the terms of $G$ up to degree $N$. Then $G \circ H \equiv P(H)$ up to $z^N$. Composition with $K$ keeps the equivalence up to $z^N$ since $K$ has constant term $0$, so $(G \circ H) \circ K \equiv P(H) \circ K = P(H \circ K)$ by rules 1 and 2, and this is $\equiv G \circ (H \circ K)$. The constant term of $H \circ K$ is $0$ since the composition has only positive powers of $K$. $\square$
+*Proof.* First the truncation. Let $\equiv$ mean equality of the coefficients of $z^0, \dots, z^N$. The coefficient $[z^n] (G \circ H)$ uses only $a_0, \dots, a_n$ and $H$. So if $G_1 \equiv G_2$ then $G_1 \circ H \equiv G_2 \circ H$, and in particular $G \circ H \equiv \sum_{k \le N} a_k H^k$. Also if $H_1 \equiv H_2$ then $G \circ H_1 \equiv G \circ H_2$, because $H_1^k \equiv H_2^k$ for each $k$ by the rule for the product.
 
-*Exponential and logarithm.* For rule 1 of the theorem, the chain rule gives $(E \circ H)' = (E' \circ H) H' = (E \circ H) H'$. For rule 2, let $Q = e^{H_1 + H_2} / (e^{H_1} e^{H_2})$. The series $e^{H}$ has constant term $1$, so the quotient exists. By the rules of the derivative, Let $A$ be the numerator and $B$ the denominator. By rule 1, both satisfy $Y' = (H_1' + H_2') Y$. So $A'B - AB' = (H_1' + H_2')(AB - AB) = 0$, and $Q' = (A'B - AB')/B^2 = 0$. So $Q$ is constant, and $Q = 1$ since the constant term of $Q$ is $1$. For rule 3, let $K = e^{\ln G}/G$. Then $K' = \frac{(\ln G)'\, e^{\ln G}}{G} - \frac{e^{\ln G} G'}{G^2} = \frac{G'}{G} \cdot \frac{e^{\ln G}}{G} - \frac{e^{\ln G} G'}{G^2} = 0$, and $K$ has constant term $1$, so $K = 1$. For the second claim, $\ln e^H = \int (e^H)'/e^H = \int H' = H$, by the fundamental theorem and $h_0 = 0$. $\square$
+*Proof.* Now the rules for the composition. For rule 1, the definition is linear in $G$. For rule 2 let $N \ge 0$ and let $P_1$ and $P_2$ be the polynomials of the terms of degree at most $N$ of $G_1$ and $G_2$. For polynomials, $(P_1 P_2)(H) = P_1(H) P_2(H)$ is the rule for the evaluation of a polynomial in a commutative ring. The product $P_1 P_2$ and $G_1 G_2$ have the same coefficients up to $z^N$. So by truncation the two sides of rule 2 agree up to $z^N$, for each $N$. For rule 3, apply rule 2 to $G \cdot (1/G) = 1$: $(G \circ H)((1/G) \circ H) = 1 \circ H = 1$. For rule 4, take first $G = z^k$: $(H^k)' = k H^{k-1} H' = (G' \circ H) H'$ by the rule of the power. By linearity the rule holds for each polynomial. The coefficient of $z^n$ on each side uses only $a_0, \dots, a_{n+1}$, so the rule holds for each series. For rule 5, let $P$ be the polynomial of the terms of $G$ up to degree $N$. Then $G \circ H \equiv P(H)$ up to $z^N$. Composition with $K$ keeps the equivalence up to $z^N$ since $K$ has constant term $0$, so $(G \circ H) \circ K \equiv P(H) \circ K = P(H \circ K)$ by rules 1 and 2, and this is $\equiv G \circ (H \circ K)$. The constant term of $H \circ K$ is $0$ since the composition has only positive powers of $K$. $\square$
 
-*Bisection and the filter.* The series $G(\omega z)$ has the coefficient $\omega^n a_n$ at $z^n$ by rule 4 of the first operations. So the right side of the filter has the coefficient $\frac1m a_n \sum_{j=0}^{m-1} \omega^{j(n - r)}$. Let $d = n - r$. If $m \mid d$ then $\omega^{d} = 1$ and the sum is $m$. If $m \nmid d$ then $\omega^d \ne 1$ is a root of $x^m = 1$, and $\sum_{j=0}^{m-1} (\omega^d)^j = \frac{(\omega^d)^m - 1}{\omega^d - 1} = 0$. So the coefficient is $a_n$ if $n \equiv r \pmod m$ and $0$ otherwise. For $m = 2$ and $r = 0, 1$ this is the bisection. $\square$
+*Proof.* For the exponential and the logarithm, each part is again a derivative that vanishes. For rule 1 of the theorem, the chain rule gives $(E \circ H)' = (E' \circ H) H' = (E \circ H) H'$. For rule 2, let $A = e^{H_1 + H_2}$ and $B = e^{H_1} e^{H_2}$, and let $Q = A/B$. The series $e^{H}$ has constant term $1$, so the quotient exists. By rule 1 and the product rule, both $A$ and $B$ satisfy $Y' = (H_1' + H_2') Y$. So $A'B - AB' = (H_1' + H_2')(AB - AB) = 0$, and $Q' = (A'B - AB')/B^2 = 0$. So $Q$ is constant, and $Q = 1$ since the constant term of $Q$ is $1$. For rule 3, let $K = e^{\ln G}/G$. Then $K' = \frac{(\ln G)'\, e^{\ln G}}{G} - \frac{e^{\ln G} G'}{G^2} = \frac{G'}{G} \cdot \frac{e^{\ln G}}{G} - \frac{e^{\ln G} G'}{G^2} = 0$, and $K$ has constant term $1$, so $K = 1$. For the second claim, $\ln e^H = \int (e^H)'/e^H = \int H' = H$, by the fundamental theorem and $h_0 = 0$. $\square$
+
+*Proof.* For the bisection and the filter, the idea is that $\omega^n$ summed over the $m$th roots of unity vanishes unless $\omega^n = 1$. The series $G(\omega z)$ has the coefficient $\omega^n a_n$ at $z^n$ by rule 4 of the first operations. So the right side of the filter has the coefficient $\frac1m a_n \sum_{j=0}^{m-1} \omega^{j(n - r)}$. Let $d = n - r$. If $m \mid d$ then $\omega^{d} = 1$ and the sum is $m$. If $m \nmid d$ then $\omega^d \ne 1$ is a root of $x^m = 1$, and $\sum_{j=0}^{m-1} (\omega^d)^j = \frac{(\omega^d)^m - 1}{\omega^d - 1} = 0$. So the coefficient is $a_n$ if $n \equiv r \pmod m$ and $0$ otherwise. For $m = 2$ and $r = 0, 1$ this is the bisection. $\square$
 
 ### Examples
 
@@ -98,6 +108,8 @@ Lean: `TAOCP.S1_2_9.eq13` (proved in the Lean project).
 
 ### Exercises
 
+Exercises 1 and 2 test composition and the chain rule on small cases. Exercises 3 to 5 use bisection and the filter, and Exercise 9 proves a recurrence that Example P3.2.39 only states. Exercise 6 iterates the substitution $z \to z/(1-z)$, Exercise 7 asks for an inverse under composition, and Exercise 8 for the proof that the exponential undoes the logarithm.
+
 1. [M12] Find the first five coefficients of $e^{z + z^2}$ from the definition of the composition, and check them against $e^z e^{z^2}$.
 2. [M15] Prove the chain rule $(G \circ H)' = (G' \circ H) H'$ for $G = z^k$ and then for a polynomial $G$.
 3. [M20] Find $\sum_n F_{2n+1} w^n$ and check the first six coefficients.
@@ -110,10 +122,10 @@ Lean: `TAOCP.S1_2_9.eq13` (proved in the Lean project).
 
 ### Lean
 
-Mathlib has `PowerSeries.subst` for the composition, defined when the constant coefficient of the inner series is nilpotent. The bisection and the filter are `TAOCP.S1_2_9.eq12_even`, `TAOCP.S1_2_9.eq12_odd` and `TAOCP.S1_2_9.eq13` in the project. The project has no statements for the associativity of the composition, the chain rule or the identities $e^{\ln G} = G$ and $\ln e^H = H$.
+Mathlib has a composition of power series, defined when the constant coefficient of the inner series is nilpotent. The project proves the bisection and the filter. It has no statements for the associativity of the composition, the chain rule, or the laws $e^{\ln G} = G$ and $\ln e^H = H$.
 
 ### Notes and history
 
-TAOCP states the change of $z$ as operation D, eq. 1.2.9(11), and the extraction of the terms $a_{mn}$ by the roots of unity as eqs. 1.2.9(12) and 1.2.9(13). The notation $e^H$ for the exponential of a series is used throughout Section 1.2.9 and in Section 2.3.4.4. This section proves the rules for the composition by truncation, so that no question of convergence arises. The tool of truncation is the usual way to show that an identity of polynomials holds for series.
+TAOCP states the change of $z$ as operation D, eq. 1.2.9(11), and the extraction of the terms $a_{mn}$ by the roots of unity as eqs. 1.2.9(12) and 1.2.9(13). The notation $e^H$ for the exponential of a series is used throughout Section 1.2.9 and in Section 2.3.4.4. The rules for the composition are proved here by truncation, so that no question of convergence arises, and the same device shows that an identity between polynomials holds for series.
 
-The substitution $z \to z/(1-z)$ of the second example is the algebraic form of the principle of the sequence construction of Section 1.3.
+The substitution $z \to z/(1-z)$ of Example P3.2.24 is the algebraic form of the sequence construction of Section 1.3.
