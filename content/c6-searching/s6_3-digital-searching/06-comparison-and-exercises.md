@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Three structures answer the same question, and the question for this part is which of them to use. The part sets their cost constants side by side, weighs them against the methods of 6.2 and 6.4, and guides the reader through the exercises of Section 6.3.
+Three structures answer the same question, so the question that remains is which of them to use. Their cost constants differ by a few bits at most, and the choice turns as much on space, on the order of the keys and on the number of whole keys compared as on speed; the same points decide between digital searching and the methods of Sections 6.2 and 6.4.
 
 ### The ideas
 
@@ -55,7 +55,7 @@ If the keys are fixed and memory is large, the packed trie needs one table acces
 
 ### The exercises
 
-The table lists the $45$ exercises of Section 6.3, with the ratings and the markers of the book. They fall into groups that follow the order of the section, and it helps to take a group at a time.
+Start with Exercise 6.3-6, which builds a digital search tree of fifteen keys by hand, and with 6.3-1 to 6.3-4 on the trie; they test the definitions before any analysis. Exercises 6.3-17 to 6.3-25 test the method of the fourth file, and 6.3-33 and 6.3-34 lead to the closed form and the asymptotic form of Theorem C6.6.3.27. The exercises follow the order of the section, so it helps to take a group at a time.
 
 Exercises 6.3-1 to 6.3-4 concern the trie: its leaves, insertion, deletion and the packing of its table. Exercise 6.3-5 orders the families of the forest form for the fastest search. Exercises 6.3-6 to 6.3-9 study digital search trees, and 6.3-10 asks for the longest prefix of an argument that occurs in the file. Exercises 6.3-11 and 6.3-12 are on deletion from a digital search tree, and 6.3-13 combines the trie with the digital search tree for $M$-ary digits.
 
@@ -113,7 +113,7 @@ Exercise 6.3-36 compares how often the small tree shapes arise under different a
 
 ### Lean
 
-The comparison is not stated in Lean yet. Three exercises are: 6.3-6, 6.3-7 and 6.3-8. Exercise 6.3-6 builds the digital search tree of the fifteen 4-bit keys and gives its internal path length $37$, and Exercise 6.3-8 is the variant that shifts the argument along the path and is correct for keys of equal length. Both have complete proofs. Exercise 6.3-7, that the largest internal path length over all insertion orders of those keys is $38$, is stated and not yet proved. The first file of the section describes the rest of the Lean code.
+The comparison of the constants has no Lean statement, but three exercises do: 6.3-6, 6.3-7 and 6.3-8. Exercise 6.3-6 builds the digital search tree of the fifteen 4-bit keys and gives its internal path length $37$, and Exercise 6.3-8 is the variant that shifts the argument along the path and is correct for keys of equal length. Both have complete proofs. Exercise 6.3-7, that the largest internal path length over all insertion orders of those keys is $38$, is stated without a proof. The first file of the section describes the rest of the Lean code.
 
 ### Notes and history
 

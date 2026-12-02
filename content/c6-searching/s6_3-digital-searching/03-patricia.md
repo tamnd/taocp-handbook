@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Wherever two keys of a binary trie share a long prefix, the trie has a chain of nodes with one empty subtree, and each of them reads a bit and decides nothing. Patricia removes these nodes. Each branch node stores the position of the bit that it tests, and the search jumps from one tested position to the next. The result has $N$ leaves and exactly $N-1$ branch nodes, so its space is that of a digital search tree, while the keys sit in the leaves as in a trie. This part defines the tree, shows that it is the squeezed trie, proves that the search is correct both for a whole key and for a prefix of one, and gives the insertion.
+Wherever two keys of a binary trie share a long prefix, the trie has a chain of nodes with one empty subtree, and each of them reads a bit and decides nothing. Patricia removes these nodes. Each branch node stores the position of the bit that it tests, and the search jumps from one tested position to the next. The result has $N$ leaves and exactly $N-1$ branch nodes, so its space is that of a digital search tree, while the keys sit in the leaves as in a trie. Because the skipped bits are never read, a search must end with one comparison of whole keys, and the same walk can tell whether any key begins with a given prefix.
 
 ### The ideas
 

@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A trie spends a node of $M$ cells on a prefix, and most of the cells are empty. The digital search tree goes the other way and keeps the shape of the binary search tree of Section 6.2.2: each node holds one key and two links, so $N$ keys take $N$ nodes. Only the rule of the branch changes. At a node of depth $l$ the search follows the left link if bit $l+1$ of the argument is $0$ and the right link if it is $1$, so the bits of the argument steer, and the key of the node is used only to test for equality. This part defines the tree, proves an identity for the generating functions of its levels that the analysis of the fifth file needs, and gives the search and the insertion.
+A trie spends a node of $M$ cells on a prefix, and most of the cells are empty. The digital search tree goes the other way and keeps the shape of the binary search tree of Section 6.2.2: each node holds one key and two links, so $N$ keys take $N$ nodes. Only the rule of the branch changes. At a node of depth $l$ the search follows the left link if bit $l+1$ of the argument is $0$ and the right link if it is $1$, so the bits of the argument steer, and the key of the node is used only to test for equality. The price is that the order of insertion now shapes the tree, and the analysis of random trees in the fifth file starts from one identity, which ties the depths of the empty links to the depths of the nodes.
 
 ### The ideas
 
