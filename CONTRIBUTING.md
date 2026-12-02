@@ -29,13 +29,13 @@ The handbook is a companion to *The Art of Computer Programming*. It is not a co
 4. Draw each figure new from the data.
 5. The leak guard checks each change. A change that it stops does not merge.
 
-## The writing rules
+## The voice
 
-The text follows ASD-STE100 technical English.
+Write as a good mathematician writes for students: motivate before you define, say why a proof works, choose examples that teach, and connect the steps into one argument. Section 7 of `docs/guide.md` gives the rules with examples, and the chapter on Section 5.2.5 in C5 is the model. These rules hold without exception:
 
-1. Write short sentences. Use one idea in one sentence.
-2. Use the active voice. Do not use "we".
-3. Do not use an em dash or an en dash. Use a comma, a colon or a new sentence.
-4. Do not break a line in the middle of a sentence. Write each paragraph on one line.
-5. Do not add a page break.
-6. Write math in `$...$` and `$$...$$`. Use the notation of the book, so that a reader can move between the two books.
+1. Do not write "we", "us" or "our".
+2. Do not use an em dash or an en dash. Use a comma, a semicolon, a colon or a new sentence.
+3. Write each paragraph on one line, and do not break a line in the middle of a sentence. Do not add a page break.
+4. Write math in `$...$` and `$$...$$`. Use the notation of the book, so that a reader can move between the two books.
+5. Do not use the words of the banned list of `thb/check.py`.
+6. Do not mention an error of the book. Write the correct statement.
