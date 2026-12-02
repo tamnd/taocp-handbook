@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-The binary search of Section 6.2.1 needs an array, and an array is a poor home for a table that grows. A linked tree removes the difficulty: the search starts at the root and goes left or right after each comparison, and when it falls off the tree at a null link, a new node can be hung on that very link. So the loop that searches the table is also the loop that extends it. This part defines the tree, gives the algorithm with a run by hand and a MIX program, shows how bad the worst orders of arrival are, and proves that a walk in symmetric order lists the keys in increasing order, which turns the tree into a sort. The part uses the tree of 6.2 only as a picture.
+The binary search of Section 6.2.1 needs an array, and an array is a poor home for a table that grows. A linked tree removes the difficulty: the search starts at the root and goes left or right after each comparison, and when it falls off the tree at a null link, a new node can be hung on that very link. So the loop that searches the table is also the loop that extends it. Two questions follow: how deep the tree can grow, which depends on the order in which the keys arrive, and how to read the keys back in order, which turns the tree into a sort.
 
 ### The ideas
 
@@ -29,7 +29,7 @@ Finally, visit the left subtree, then the node, then the right subtree. Since th
 
 ### Definitions, results and proofs
 
-The first question is what a search tree is. The condition on every node must hold for the whole subtree and not only for the two children, and this is easy to get wrong.
+The order property has to hold for whole subtrees, not only between a node and its two children, and that is the point most easily missed.
 
 **Definition C6.6.2.2.1 (binary search tree).** A binary search tree is a binary tree in which every node holds a key, the keys are distinct, and for every node $v$ all keys of the left subtree of $v$ are smaller than the key of $v$ and all keys of the right subtree are larger. A missing child is a null link.
 
@@ -47,7 +47,7 @@ Node: 6.2.2-thm-bst-correct · Lean: `TAOCP.S6_2_2.BTree.search_eq_true_iff`
 
 The theorem says that search and insertion are the same walk, and that the cost of a key is the depth of its node. In the tree of nine keys a search for $29$ goes $41,17,29$, makes $3$ comparisons, and $29$ is on level $2$. A search for $45$ goes $41,66,52$ and then leaves $52$ to the left, so a node with the key $45$ goes on the left link of $52$, on level $3$, after $3$ comparisons.
 
-The proof follows the search with an interval that shrinks. At every moment, all keys that could equal $K$ lie in the subtree of the current node, and all keys of that subtree lie in an open interval fixed by the nodes passed so far.
+The proof follows the search with an interval that shrinks: every key that could equal $K$ lies in the subtree of the current node, and that subtree lies in an open interval fixed by the nodes passed so far.
 
 *Proof.* Let $p$ be the node of the loop. At each pass, every key in the tree that is equal to $K$ is in the subtree of $p$, and all keys of the subtree of $p$ lie in an open interval $(a,b)$ that contains $K$, where $a$ and $b$ are keys of nodes on the path from the root, or $\mp\infty$. At the start $p$ is the root and the interval is $(-\infty,\infty)$. If $K<K_p$ then $K$ cannot be in the right subtree of $p$ nor equal to $K_p$, so only the left subtree remains, and its keys lie in $(a,K_p)$. The case $K>K_p$ is the same on the right. Each pass moves down one level, so the loop ends. If the loop ends with $K=K_p$, the key is found, and $p$ is on the level equal to the number of passes minus $1$. If the loop ends at a null link, then the subtree where $K$ must be is empty, so $K$ is not in the tree. The new node is a leaf on the null link. Its key $K$ lies in the interval $(a,b)$ of the parent, and it is smaller than the parent's key when it hangs on the left, and larger when it hangs on the right. So all conditions of the definition still hold. The number of comparisons is one for each node on the path, which is the level of the new node, because the parent is on the level one less and has been compared too. $\square$
 
@@ -64,8 +64,6 @@ The proof is a direct induction on the subtrees, because the definition of the t
 *Proof.* Induction on the number of nodes. An empty tree gives an empty list. Let the tree have the root $r$, the left subtree $L$ and the right subtree $R$. By induction the walk lists the keys of $L$ in increasing order, then $K_r$, then the keys of $R$ in increasing order. All keys of $L$ are smaller than $K_r$ and all keys of $R$ are larger. So the whole list is increasing, and it holds each key once. $\square$
 
 ### Algorithms and programs
-
-The algorithm is a loop that goes down from the root, and the pseudocode is as short as the idea.
 
 **Algorithm C6.6.2.2.4 (search and insertion in a binary tree).** Input: a nonempty binary search tree with the root `root` and an argument $K$. Output: the node with the key $K$, found or new.
 
@@ -90,7 +88,7 @@ function tree_search_insert(K, root):
 
 The invariant is the one in the proof above: at the head of the loop, $K$ is in the tree only inside the subtree of $p$.
 
-To see the algorithm at work, insert the keys $41,17,66,8,29,52,90,23,35$ in this order into the empty tree, the first key becoming the root. The numbers of comparisons are $0,1,1,2,2,2,2,3,3$ in this order: $17$ and $66$ meet only $41$, then $8$, $29$, $52$ and $90$ each meet two keys, and $23$ and $35$ meet $41,17,29$. The sum is $16$ comparisons, and the tree is the tree of the nine keys of the definition. The sum of the levels of all its nodes plus $9$ is $25$, so a search for a random key of the nine takes $25/9\approx2.78$ comparisons on the mean, which is the mean of the numbers of comparisons $1,2,2,3,3,3,3,4,4$ of the nine keys.
+To see the algorithm at work, insert the keys $41,17,66,8,29,52,90,23,35$ in this order into the empty tree, the first key becoming the root. The numbers of comparisons are $0,1,1,2,2,2,2,3,3$ in this order: $17$ and $66$ meet only $41$, then $8$, $29$, $52$ and $90$ each meet two keys, and $23$ and $35$ meet $41,17,29$. The sum is $16$ comparisons, and the tree is the tree of the nine keys of the definition. The sum of the levels of all its nodes plus $9$ is $25$, so a search for a random key of the nine takes $25/9\approx2.78$ comparisons on the mean.
 
 The cost of a key is the level of its node plus one, so the question is how deep a tree can get. In the best case the tree has about $\lg N$ levels. In the worst case it is a path: inserting $1,2,\ldots,8$ in this order makes the comparisons $0,1,\ldots,7$, which is $28$ in all, and the last key needs $7$. Increasing order is not the only bad one. Inserting $1,9,2,8,3,7,4,6,5$ makes a tree that goes right, left, right, left, and so on, and it needs $0+1+\cdots+8=36$ comparisons for nine keys. Both orders are bad, and both are special; the next file shows that a random order is good.
 

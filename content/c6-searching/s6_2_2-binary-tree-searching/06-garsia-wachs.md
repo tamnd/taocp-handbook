@@ -31,7 +31,7 @@ After the merge, the sum goes to the left, past every smaller weight. The merge 
 
 Node: 6.2.2-def-external-only · Lean: not yet stated
 
-For $q=(2,1,1)$ there are two trees. The tree with the root split $\{q_0\},\{q_1,q_2\}$ has the levels $(1,2,2)$ and cost $2+2+2=6$. The other tree has the levels $(2,2,1)$ and cost $4+2+1=7$. The least cost is $6$.  For $q=(1,5,1,5)$ the levels $(2,2,2,2)$ give $24$, the levels $(1,3,3,2)$ give $1+15+3+10=29$, the levels $(2,3,3,1)$ give $2+15+3+5=25$, the levels $(3,3,2,1)$ give $3+15+2+5=25$ and the levels $(1,2,3,3)$ give $1+10+3+15=29$. The least cost is $24$, and here the balanced tree wins.
+For $q=(2,1,1)$ there are two trees. The tree with the root split $\{q_0\},\{q_1,q_2\}$ has the levels $(1,2,2)$ and cost $2+2+2=6$. The other tree has the levels $(2,2,1)$ and cost $4+2+1=7$. The least cost is $6$. For $q=(1,5,1,5)$ the levels $(2,2,2,2)$ give $24$, the levels $(1,3,3,2)$ give $1+15+3+10=29$, the levels $(2,3,3,1)$ give $2+15+3+5=25$, the levels $(3,3,2,1)$ give $3+15+2+5=25$ and the levels $(1,2,3,3)$ give $1+10+3+15=29$. The least cost is $24$, and here the balanced tree wins.
 
 The first tool is a way of computing the cost from the internal nodes, and it is what makes merging a natural operation.
 
@@ -187,7 +187,7 @@ function merge_round(L, lev):
     return s
 ```
 
-The scan here is a plain left-to-right search for the first good pair. TAOCP organizes the same work differently, with a working array that is kept 2-descending and a recursive call of its combining subroutine whenever a new weight breaks that condition, and the merges it makes are the same.
+The scan here is a plain left-to-right search for the first good pair. TAOCP organizes the same work differently: it keeps a working array 2-descending, each weight larger than the weight two places to its right, and calls its combining subroutine, recursively, whenever a new weight breaks that condition. The pair it merges is then the first good pair of the whole list, so its merges are those of the plain scan.
 
 The entries of $L$ have disjoint sets whose union is $\{0,\ldots,n\}$, and the weight of an entry is the sum of $q_j$ over its set. For each leaf $j$, `lev[j]` is the depth of $j$ in the merge tree of its entry. The variable `cost` is the sum of the sums made so far, which by the lemma on node weights, applied to each entry, is the sum of $q_jl_j$ over all leaves with the current depths. At the end $L$ has one entry, `lev` holds the levels of the merge tree, and `cost` is $\sum_jq_jl_j$. The theorem above shows that these levels are those of a tree of least cost, and the last lemma shows that Phase 3 builds such a tree. The scan always finds a pair: for the last two entries, $i=m-2$ gives $L[m-2].w\le L[m].w=\infty$, so the list shrinks by one entry in each round.
 

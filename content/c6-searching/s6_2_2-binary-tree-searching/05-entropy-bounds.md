@@ -15,11 +15,11 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-The dynamic program of the last file finds the least cost of a tree, but it does not say how large that cost is, and for a table too big for a program of quadratic time one would like to know at least what to expect. Two bounds need only the weights. The entropy $H$ of the weights is a lower bound up to a correction term, and $H+2-P$ is an upper bound, where $P$ is the total weight of the keys. Both have full proofs here, and the proof of the upper bound builds a tree that costs at most this much and needs no table at all. The part uses the cost of a tree and the weights of the last file.
+The dynamic program of the last file finds the least cost of a tree, but it does not say how large that cost is, and for a table too big for a program of quadratic time one would like to know at least what to expect. Two bounds need only the weights. The entropy $H$ of the weights is a lower bound up to a correction term, and $H+2-P$ is an upper bound, where $P$ is the total weight of the keys. The proof of the upper bound builds a tree that costs at most this much and needs no table at all.
 
 ### The ideas
 
-A search tree turns the weights into yes and no questions, and its cost is the mean number of questions asked. Information theory says that no scheme can use fewer questions on the mean than the entropy of the weights, which is why the entropy is the natural lower bound.
+A search tree is a scheme of questions, and its cost is the mean number of questions asked. Information theory says that no scheme of yes and no questions can do better on the mean than the entropy of the weights, so the entropy is the natural lower bound; but a comparison has three outcomes, and the keys, at which a search stops, cost a correction.
 
 To turn this into a proof for search trees, two facts about sums over nodes are needed. The cost of a tree is the sum, over the internal nodes, of the weight of the subtree below the node: a weight on level $l$ is counted once for each internal node above it. And the entropy of the leaves of a tree is the sum, over the internal nodes, of the weight of the node times the entropy of the choice that the node makes, with nothing left over, because the logarithms of the inner weights cancel in pairs. So both quantities are sums over the same nodes, and they can be compared node by node.
 
@@ -75,7 +75,7 @@ $$C\ge H-P\lg\frac{eH}{2P}.$$
 
 Node: Theorem 6.2.2B · Lean: not yet stated
 
-The bound holds for every tree with these weights, in any left to right order of the weights, and it is useful when $H$ is large. When all weight is on the gaps, it says $C\ge H$, which is the bound of information theory. When the weight is on the keys, the bound is smaller by $P\lg(eH/2P)$, because a key stops the search at a node and a gap does not. For the weights of the worked run, $H=3.0558$, $P=\frac{18}{27}=\frac23$, and $2P/e=0.49\le H$. The bound is $3.0558-\frac23\lg(e\cdot3.0558\cdot\frac34)=1.2964$, while the least cost is $57/27=2.1111$. For the ten words of the experiment below, $P=1$, $H=3.0397$, and the bound is $3.0397-\lg(e\cdot3.0397/2)=0.9931$, while the least cost is $2.5$. So when all the weight is on the keys the bound is far from the truth, and the table at the end of this part shows how the gap grows.
+The bound holds for every tree with these weights, in any left to right order of the weights, and it is useful when $H$ is large. When all weight is on the gaps, it says $C\ge H$, which is the bound of information theory. When the weight is on the keys, the bound is smaller by $P\lg(eH/2P)$, because a key stops the search at a node and a gap does not. For the weights of the worked run, $H=3.0558$, $P=\frac{18}{27}=\frac23$, and $2P/e=0.49\le H$. The bound is $3.0558-\frac23\lg(e\cdot3.0558\cdot\frac34)=1.2964$, while the least cost is $57/27=2.1111$. For the ten words of the experiment below, $P=1$, $H=3.0397$, and the bound is $3.0397-\lg(e\cdot3.0397/2)=0.9931$, while the least cost is $2.5$. So when all the weight is on the keys the bound is far from the truth.
 
 The proof counts the cost and the entropy over the same nodes. Each internal node of the search tree is given a third, middle child for its key, so that the tree becomes ternary with the keys and the gaps as leaves, and Lemma 6.2.2E applies to it.
 
@@ -104,7 +104,7 @@ $$C\le H+2-P.$$
 
 Node: Theorem 6.2.2M · Lean: not yet stated
 
-The proof builds a tree that keeps the left to right order and has cost at most $H+2-P$, so the best tree can only be better. The tree is the one that the algorithm below computes. Together with the last theorem, the least cost lies in a band above the lower bound of width about $2-P+P\lg(eH/2P)$, and for $P=0$ the band is $H\le C\le H+2$. For the weights of the worked run, $H+2-P=3.0558+2-0.6667=4.3892$; the least cost is $2.1111$ and the tree of the algorithm below has cost $60/27=2.2222$. For $n=7$ with $p_k=0$ and eight gaps of weight $\frac18$, $H=3$ and the bound is $5$, while the least cost is $3$, so the bound is generous when the weights are equal.
+The proof builds a tree in the left to right order with cost at most $H+2-P$, the tree that the algorithm below computes, so the best tree can only be better. Together with the last theorem, the least cost lies in a band above the lower bound of width about $2-P+P\lg(eH/2P)$, and for $P=0$ the band is $H\le C\le H+2$. For the weights of the worked run, $H+2-P=3.0558+2-0.6667=4.3892$; the least cost is $2.1111$ and the tree of the algorithm below has cost $60/27=2.2222$. For $n=7$ with $p_k=0$ and eight gaps of weight $\frac18$, $H=3$ and the bound is $5$, while the least cost is $3$, so the bound is generous when the weights are equal.
 
 The idea of the proof is to place the weights on a line, give each gap the point at its middle, and name each point by the shortest binary string whose cell contains it and no other point. The bits of the strings then give a tree, and the length of a string is controlled by the gap around its point.
 
@@ -131,8 +131,6 @@ The proof is constructive, so it is also an algorithm, and it needs no table of 
 **Algorithm C6.6.2.2.24 (the midpoint tree, from the proof of TAOCP Theorem 6.2.2M).** Input: integer weights $p_1,\ldots,p_n\ge0$ and $q_0,\ldots,q_n\ge0$ with $q_0>0$, $q_n>0$ and no zero triple $(q_{k-1},p_k,q_k)$, with total $W$. Output: a binary search tree whose cost is less than $W(H+2-P)$ in weight units.
 
 Node: 6.2.2-alg-midpoint-tree · Lean: not yet stated
-
-The point $s_k$ is the middle of the gap $k$ on a line of length $W$, the bit string $\sigma_k$ names a cell that holds only this point, and the key $k$ sits where the strings of its two neighbours first differ.
 
 ```text
 function midpoint_tree(p[1..n], q[0..n]):
@@ -166,9 +164,9 @@ For a run, take $n=5$, $p=(4,2,6,1,5)$ and $q=(1,3,0,2,1,2)$, with $W=27$. Befor
 | 4 | 0.722 | 1011 | $[\frac{11}{16},\frac34)$ | $[\frac58,\frac34)$ holds $s_3$ |
 | 5 | 0.963 | 11 | $[\frac34,1)$ | $[\frac12,1)$ holds $s_3$ |
 
-The common prefixes of neighbours give $\alpha_1=\mathtt{00}$ (length $2$), $\alpha_2=\mathtt{0}$ (length $1$), $\alpha_3$ empty (length $0$), $\alpha_4=\mathtt{101}$ (length $3$), $\alpha_5=\mathtt1$ (length $1$). The call build$(0,5)$ picks the key $3$ with the least length $0$. On the left, build$(0,2)$ picks key $2$ (length $1$, against $2$ for key $1$) and then build$(0,1)$ gives the key $1$. On the right, build$(3,5)$ picks the key $5$ (length $1$, against $3$) and then build$(3,4)$ gives the key $4$. The tree has the key $3$ at the root, the key $2$ and then the key $1$ on the left, and the key $5$ and then the key $4$ on the right. The keys on levels $0,1,2,1,2$ for $3,2,1,5,4$ cost $6\cdot1+2\cdot2+4\cdot3+5\cdot2+1\cdot3=35$. The gaps $0,\ldots,5$ are on levels $3,3,2,3,3,2$ and cost $1\cdot3+3\cdot3+0\cdot2+2\cdot3+1\cdot3+2\cdot2=25$. The total is $60$, so the cost is $60/27=2.2222$, against the least cost $57/27=2.1111$ and the bound $4.3892$. The tree is within $5.3$ percent of the optimum, and the optimum is not always reached.
+The common prefixes of neighbours give $\alpha_1=\mathtt{00}$ (length $2$), $\alpha_2=\mathtt{0}$ (length $1$), $\alpha_3$ empty (length $0$), $\alpha_4=\mathtt{101}$ (length $3$), $\alpha_5=\mathtt1$ (length $1$). The call build$(0,5)$ picks the key $3$ with the least length $0$. On the left, build$(0,2)$ picks key $2$ (length $1$, against $2$ for key $1$) and then build$(0,1)$ gives the key $1$. On the right, build$(3,5)$ picks the key $5$ (length $1$, against $3$) and then build$(3,4)$ gives the key $4$. The tree has the key $3$ at the root, the key $2$ and then the key $1$ on the left, and the key $5$ and then the key $4$ on the right. The keys on levels $0,1,2,1,2$ for $3,2,1,5,4$ cost $6\cdot1+2\cdot2+4\cdot3+5\cdot2+1\cdot3=35$. The gaps $0,\ldots,5$ are on levels $3,3,2,3,3,2$ and cost $1\cdot3+3\cdot3+0\cdot2+2\cdot3+1\cdot3+2\cdot2=25$. The total is $60$, so the cost is $60/27=2.2222$, against the least cost $57/27=2.1111$ and the bound $4.3892$. So the tree comes within $5.3$ percent of the optimum but misses it.
 
-For the time, the strings $\sigma_k$ need $|\sigma_k|$ tests of two neighbours each, so the work for the strings is $O(\sum_k|\sigma_k|)$. The calls of build cost $O(n)$ per level of the tree with a scan for the least $\alpha$, and a sparse table or a stack of the $\alpha$ values makes the whole build $O(n)$. The method needs no table of size $n^2$, and its tree is not always optimum, as the run shows.
+For the time, the strings $\sigma_k$ need $|\sigma_k|$ tests of two neighbours each, so the work for the strings is $O(\sum_k|\sigma_k|)$. The calls of build cost $O(n)$ per level of the tree with a scan for the least $\alpha$, and a sparse table or a stack of the $\alpha$ values makes the whole build $O(n)$.
 
 **Experiment (ten words).** To see how the bounds behave on a natural input, take ten words in the order of the alphabet with their frequencies in a text of $100$ words: and 14, are 3, but 5, for 9, had 2, not 6, of 16, that 8, the 22, was 15. All weight is on the keys, $q_k=0$, so $P=1$. The table compares three trees, with the weighted cost per $100$ words.
 
@@ -180,7 +178,7 @@ For the time, the strings $\sigma_k$ need $|\sigma_k|$ tests of two neighbours e
 
 The levels start at $0$ for the root and a key on level $l$ costs $l+1$ comparisons. The frequencies fall in the order the, of, was, and, for, that, not, but, are, had. The entropy of the weights is $H=3.0397$, so Theorem 6.2.2B gives $C\ge0.9931$ and Theorem 6.2.2M gives $C\le4.0397$. The three trees lie in this band, which is wide, because the lower bound is far below the true cost when all the weight is on the keys. The tree of falling frequency is $8.4$ percent above the optimum and the tree of middle keys is $30$ percent above it, so putting the frequent words near the root matters more than keeping the tree balanced.
 
-**Table (the bounds for five sets of weights).** The table below collects the bounds for five sets of weights, to show how the band behaves. The columns: $W$ is the total weight, $C$ is the least cost in weight units, $C/W$ is the mean, $H$ is the entropy, $P$ is the probability of success, "low" is $H-P\lg(eH/2P)$ (and $H$ for $P=0$), "high" is $H+2-P$, and "mid" is the cost of the midpoint tree. Set A is the worked run. Set B is the ten words. Set C has eight gap weights $(6,2,3,9,4,1,5,8)$ and no key weights, which is the case of the next file. Set D has seven keys and eight gaps, all of weight $1$. Set E has the same eight gaps and no key weights.
+**Table (the bounds for five sets of weights).** The columns: $W$ is the total weight, $C$ is the least cost in weight units, $C/W$ is the mean, $H$ is the entropy, $P$ is the probability of success, "low" is $H-P\lg(eH/2P)$ (and $H$ for $P=0$), "high" is $H+2-P$, and "mid" is the cost of the midpoint tree. Set A is the worked run. Set B is the ten words. Set C has eight gap weights $(6,2,3,9,4,1,5,8)$ and no key weights, which is the case of the next file. Set D has seven keys and eight gaps, all of weight $1$. Set E has the same eight gaps and no key weights.
 
 | set | $n$ | $W$ | $C$ | $C/W$ | $H$ | $P$ | low | high | mid $/W$ |
 |---|---|---|---|---|---|---|---|---|---|
@@ -212,11 +210,11 @@ For these weights the cost is below $H$ for every $m\ge3$, so Theorem 6.2.2B can
 
 ### The exercises
 
-The table of all $49$ exercises of Section 6.2.2 is in the third file. Exercises 6.2.2-34 to 6.2.2-39 concern the entropy and the two theorems of this part. The solutions are in X3.
+The table of all $49$ exercises of Section 6.2.2 is in the third file. Exercises 6.2.2-34 to 6.2.2-39 concern the entropy and the two theorems of this part. Exercise 6.2.2-35 is the inequality of Lemma C6.6.2.2.20 and Exercise 6.2.2-38 the case of equal points, so both test the proofs above; Exercise 6.2.2-39 compares the Huffman tree, which keeps no order, with the same entropy.
 
 ### Lean
 
-The Lean file does not treat the entropy bounds. The entropy in base $2$, the two lemmas and the two theorems of this part are not stated in it, so the statements here rest on the proofs above and on the numerical tables, which can be recomputed with a short program.
+The Lean file does not treat the entropy bounds. The entropy in base $2$, the two lemmas and the two theorems of this part are not stated in it, so the statements here rest on the proofs above.
 
 ### Notes and history
 

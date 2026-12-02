@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-When the keys are not equally likely, the best tree is not the balanced one: a key that is asked for often should stand near the root, even at the price of deeper leaves elsewhere. To make this precise, give each key and each gap a weight and define the cost of a tree as the weighted number of comparisons. The best tree of a range of keys is built from best trees of two smaller ranges, and this recurrence gives a dynamic program of cubic time. A further fact, that the best roots move to the right as the range grows, cuts the time to quadratic. The part ends with a table of costs and roots for five keys, worked out by hand.
+When the keys are not equally likely, the best tree is not the balanced one: a key that is asked for often should stand near the root, even at the price of deeper leaves elsewhere. To make this precise, give each key and each gap a weight and define the cost of a tree as the weighted number of comparisons. The best tree of a range of keys is built from best trees of two smaller ranges, and this recurrence gives a dynamic program of cubic time. A further fact, that the best roots move to the right as the range grows, cuts the time to quadratic.
 
 ### The ideas
 
@@ -23,11 +23,9 @@ The key $k$ is asked for with the weight $p_k$. A search that fails in the gap $
 
 The tree of a range of the table, from the gap $i$ to the gap $j$ with the keys $i+1,\ldots,j$ between them, has a root $k$ and two subtrees on the smaller ranges $i..k-1$ and $k..j$. If the whole tree is best, so is each subtree, because the two choices do not interact; this is the recurrence that makes dynamic programming possible.
 
-Looking at all roots of every range costs too much. But if a range grows by a gap on the right, a best root does not move to the left, and likewise for a gap added on the left it does not move right. So the roots to test in a range lie between the best roots of the two ranges that are one shorter, and the program has far fewer roots to look at.
+Looking at all roots of every range costs too much. But if a range grows by a gap on the right, a best root does not move to the left, and likewise for a gap added on the left it does not move right. So the roots to test in a range lie between the best roots of the two ranges that are one shorter.
 
 ### Definitions, results and proofs
-
-The definitions fix the weights of a range and the cost of a tree on it.
 
 **Definition C6.6.2.2.14 (weights and cost).** Let $n\ge0$. Let there be given nonnegative numbers $p_1,\ldots,p_n$ and $q_0,\ldots,q_n$. For $0\le i\le j\le n$ let $w(i,j)=q_i+p_{i+1}+q_{i+1}+\cdots+p_j+q_j$. For a binary search tree $T$ on the keys $1,\ldots,n$ let $\ell(k)$ be the level of the node $k$ and let $\ell'(j)$ be the level of the external node of the gap $j$ (between the keys $j$ and $j+1$). A tree with the least cost is optimum, and $c(i,j)$ is the least cost of a tree on the keys $i+1,\ldots,j$ with the weights $p_{i+1},\ldots,p_j$ and $q_i,\ldots,q_j$. The cost of $T$ is
 $$C(T)=\sum_{k=1}^np_k(\ell(k)+1)+\sum_{j=0}^nq_j\,\ell'(j).$$
@@ -38,20 +36,18 @@ If all $q_j=0$ and all $p_k=\frac1n$, the cost is the mean number of comparisons
 
 An edge case is the range with no key: for $i=j$ the tree has no key and one gap on level $0$, so $c(i,i)=0$, although $w(i,i)=q_i$. For $n=1$ with $p_1=3$ and $q_0=q_1=1$ the only tree has the cost $3\cdot1+1\cdot1+1\cdot1=5=w(0,1)$, so $c(0,1)=5$.
 
-The cost of a tree is easy to state but hard to minimize directly. The next lemma shows how it splits at the root.
+Minimizing the cost over all trees at once is hopeless, but the cost splits at the root.
 
 **Lemma C6.6.2.2.15 (the recurrence of the cost).** Let $c(i,i)=0$. For $0\le i<j\le n$ a root $k$ gives a best tree exactly when it reaches the minimum in
 $$c(i,j)=w(i,j)+\min_{i<k\le j}\bigl(c(i,k-1)+c(k,j)\bigr).$$
 
 Node: 6.2.2-lem-cost-recurrence · Lean: not yet stated
 
-The cost of a tree is the weight of the whole range plus the costs of the two subtrees, because every node and every gap lies one level lower in the tree than in its subtree, and each level costs the weight once. Take $p=(4,1)$ and $q=(1,0,2)$ again, with $i=0$ and $j=2$. Here $w(0,2)=1+4+0+1+2=8$. For the root $k=1$ the right range is $1..2$ with the one key $2$, and $c(1,2)=w(1,2)=0+1+2=3$, so $c(0,0)+c(1,2)=3$ and the total is $8+3=11$. For the root $k=2$ the left range is $0..1$ with the key $1$, and $c(0,1)=w(0,1)=1+4+0=5$, so the total is $8+5=13$. These are the two costs found above. For $n=1$ the recurrence gives $c(0,1)=w(0,1)+c(0,0)+c(1,1)=5+0+0=5$.
-
-The proof is a bookkeeping of levels: moving a subtree under a root adds one to the level of each of its nodes and gaps, which adds its total weight to its cost.
+The cost of a tree is the weight of the whole range plus the costs of the two subtrees, because every node and every gap lies one level lower in the tree than in its subtree, and each level costs the weight once; the proof is this bookkeeping of levels. Take $p=(4,1)$ and $q=(1,0,2)$ again, with $i=0$ and $j=2$. Here $w(0,2)=1+4+0+1+2=8$. For the root $k=1$ the right range is $1..2$ with the one key $2$, and $c(1,2)=w(1,2)=0+1+2=3$, so $c(0,0)+c(1,2)=3$ and the total is $8+3=11$. For the root $k=2$ the left range is $0..1$ with the key $1$, and $c(0,1)=w(0,1)=1+4+0=5$, so the total is $8+5=13$. These are the two costs found above. For $n=1$ the recurrence gives $c(0,1)=w(0,1)+c(0,0)+c(1,1)=5+0+0=5$.
 
 *Proof.* Let $T$ be a tree on the keys $i+1,\ldots,j$ with the root $k$, the left subtree $A$ on the keys $i+1,\ldots,k-1$ and the right subtree $B$ on the keys $k+1,\ldots,j$. The gaps of $A$ are $i,\ldots,k-1$ and the gaps of $B$ are $k,\ldots,j$. The root takes one comparison, so it costs $p_k$. Each key and each gap of $A$ or $B$ lies one level deeper in $T$ than in the subtree, so it costs its weight more than in the subtree. Hence $C(T)=p_k+C(A)+w(i,k-1)+C(B)+w(k,j)$. The weights $p_k$, $w(i,k-1)$ and $w(k,j)$ cover the keys $i+1,\ldots,j$ and the gaps $i,\ldots,j$ once each, so their sum is $w(i,j)$. So $C(T)=w(i,j)+C(A)+C(B)$. The choices of $A$ and $B$ are independent, so for a fixed root $k$ the least cost is $w(i,j)+c(i,k-1)+c(k,j)$, reached when $A$ and $B$ are best trees of their ranges. The least over $k$ is $c(i,j)$. A root $k$ belongs to a best tree exactly when its value is the least. For $i=j$ the tree has only a gap on level $0$, so the cost is $0$. $\square$
 
-To speed up the program, the structure of $c$ itself is needed. The inequality below is the one property of $c$ that the next theorem uses.
+The recurrence alone gives a program of cubic time. The speed-up rests on one property of $c$ itself.
 
 **Lemma C6.6.2.2.16 (the quadrangle inequality).** For $0\le i\le i'\le j\le j'\le n$,
 $$c(i,j)+c(i',j')\le c(i,j')+c(i',j).$$
@@ -116,8 +112,6 @@ The proof works for the smallest best root, and the same argument with the large
 
 ### Algorithms and programs
 
-The theorem turns the recurrence into a program that fills a table by the length of the range.
-
 **Algorithm C6.6.2.2.18 (the optimum tree by dynamic programming).** Input: $n\ge1$ and the weights $p_1,\ldots,p_n$, $q_0,\ldots,q_n$. Output: the costs $c(i,j)$ and the smallest best roots $r(i,j)$ for all ranges, so the optimum tree for $0..n$.
 
 Node: Algorithm 6.2.2K · Lean: not yet stated
@@ -172,11 +166,11 @@ The cubic form tests all roots of every range, which is $\sum_{d=1}^nd(n-d+1)=\b
 
 ### The exercises
 
-Exercises 6.2.2-18 to 6.2.2-33 of the table in the third file concern the weights and the optimum tree. The best preparation is to repeat the hand run above with five weights of your own: fill the two tables, count the tests that the bounds of the theorem save, and read off the tree.
+Exercises 6.2.2-18 to 6.2.2-33 of the table in the third file concern the weights and the optimum tree. Exercise 6.2.2-23 asks for an optimum tree by reasoning alone and is a good first test of the recurrence. Exercises 6.2.2-22 and 6.2.2-30, that the range of roots tested is never empty and the inequality the program needs, test the proofs of this part, and Exercises 6.2.2-25 and 6.2.2-27 lead further, to the sets of all best roots.
 
 ### Lean
 
-The Lean file does not treat optimum trees. The weights, the cost, the recurrence and the dynamic program are not stated in it, so the proofs of this part rest on the text alone, and the numbers of the hand run can be confirmed by a short program that tries all trees.
+The Lean file does not treat optimum trees. The weights, the cost, the recurrence and the dynamic program are not stated in it, so the proofs of this part rest on the text alone.
 
 ### Notes and history
 
