@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-To count the elements of a set without listing them, a proof compares the set with one whose size is known, and the comparison is a bijection. The section makes "size" exact, derives from it the three rules of counting that every later chapter uses, and ends with the pigeonhole principle, which says that a set cannot be mapped into a smaller set with no repeat.
+To count the elements of a set without listing them, a proof compares the set with one whose size is known, and the comparison is a bijection. The three rules of counting that every later chapter uses come from this one idea, and so does the pigeonhole principle: a set cannot be mapped into a smaller set with no repeat.
 
 **Definition P1.2.46 (finite set, size).** A set $A$ is *finite* with *size* $n$, written $|A| = n$, when there is a bijection from $\{1, 2, \dots, n\}$ onto $A$. The empty set has size $0$. A set that is not finite is *infinite*.
 

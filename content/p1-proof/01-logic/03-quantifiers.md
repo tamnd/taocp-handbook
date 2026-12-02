@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-Truth tables handle statements about one fixed situation. Most statements of mathematics instead speak about all the elements of a set or about some element of it, and no finite table can list an infinite set. Two quantifiers say "for all" and "there exists"; with them a statement about infinitely many cases is still one statement with one truth value. The section also settles two questions that cause many errors: how to deny a quantified statement, and what changes when two quantifiers are written in the other order.
+Truth tables handle statements about one fixed situation. Most statements of mathematics instead speak about all the elements of a set or about some element of it, and no finite table can list an infinite set. Two quantifiers say "for all" and "there exists"; with them a statement about infinitely many cases is still one statement with one truth value. Two questions about them cause many errors: how to deny a quantified statement, and what changes when two quantifiers trade places.
 
 **Definition P1.1.35 (predicate).** Let $D$ be a set. A *predicate* $P(x)$ on $D$ is a sentence with a free variable $x$ such that $P(a)$ is a statement for each $a \in D$. The set $D$ is the *domain* of the variable. A predicate with two variables $P(x, y)$ is defined in the same way on a domain for each variable.
 
@@ -27,7 +27,7 @@ Lean: a predicate on `α` is a function `α → Prop` (Lean core).
 
 Lean: `∀ x : α, P x`, `∃ x : α, P x` and `∃! x : α, P x` (Lean core and Mathlib).
 
-**Example P1.1.39.** Over the integers, $\forall x\ (x^2 \ge x)$ is true, since $x^2 - x = x(x-1)$ is the product of two consecutive integers, and that is never negative. For the same reason $\exists x\ (x^2 < x)$ is false. Over the real numbers the picture changes: $x = 1/2$ has $x^2 < x$, so the second statement is true there and the first is false.
+**Example P1.1.39.** Over the integers, $\forall x\ (x^2 \ge x)$ is true, since $x^2 - x = x(x-1)$ is the product of two consecutive integers, and that is never negative. For the same reason $\exists x\ (x^2 < x)$ is false. Over the real numbers $x = 1/2$ has $x^2 < x$, so the second statement is true there and the first is false. The formula is the same and the truth value is not, because the domain is part of the statement.
 
 **Example P1.1.40.** The statement $\forall n \in \mathbb{N}\ (1 + 3 + \cdots + (2n - 1) = n^2)$, with the empty sum $0$ for $n = 0$, has a universal quantifier over an infinite domain, so no table can check it; Chapter 4 proves it by induction. The statement $\exists! x \in \mathbb{N}\ (x^2 = 4)$ is true, since only $x = 2$ works, but over $\mathbb{Z}$ it is false, since $x = -2$ also works.
 
@@ -39,7 +39,7 @@ A quantifier uses up its variable, and the difference between a variable that is
 
 **Example P1.1.43.** In $\forall x\ \exists y\ (y > x)$ over $\mathbb{N}$ there are two bound variables and no free one, so it is a statement, and it is true.
 
-To prove a statement false, a proof must deny it, and the denial of a quantified statement is the first thing that nested quantifiers make hard. The rule is simple: the denial exchanges the quantifier and moves the negation inside.
+To prove a statement false, a proof must deny it, and with nested quantifiers the denial is easy to get wrong unless it follows a rule.
 
 **Theorem P1.1.44 (denial of a quantified statement).** For every predicate $P$ on a domain $D$:
 
@@ -72,7 +72,7 @@ Lean: `forall_comm` and `exists_comm` for rule 3 (Mathlib); rule 1 is `fun ⟨y,
 
 **Example P1.1.49.** On $\mathbb{N}$, "$\forall x\, \exists y\, (y > x)$" is true (take $y = x + 1$) and "$\exists y\, \forall x\, (y > x)$" is false, since $x = y$ breaks it. The first statement says that no largest number exists and the second says that one does.
 
-Last, the quantifiers must be combined with the connectives of Section 1. Some of the combinations hold as equivalences, some only as one-way implications, and the counterexamples show where a careless exchange fails.
+Last, the quantifiers meet the connectives of Section 1. Some combinations are equivalences and some hold in one direction only, and a counterexample marks each place where a careless exchange fails.
 
 **Theorem P1.1.50 (quantifiers with connectives).** For predicates $P$ and $Q$ on $D$:
 
@@ -102,7 +102,7 @@ A domain can be empty, and then the two quantifiers behave in a way that needs c
 
 **Example P1.1.54 (the definition of a limit).** A sequence $a_0, a_1, \dots$ of real numbers has the limit $L$ when $\forall \varepsilon > 0\ \exists N \in \mathbb{N}\ \forall n \ge N\ (|a_n - L| < \varepsilon)$. The denial is $\exists \varepsilon > 0\ \forall N\ \exists n \ge N\ (|a_n - L| \ge \varepsilon)$, obtained by applying the denial rule three times. For $a_n = (-1)^n$ and $L = 0$ the value $\varepsilon = 1/2$ makes the denial true, since $|a_n - 0| = 1 \ge 1/2$ for all $n$. So the sequence $(-1)^n$ does not tend to $0$.
 
-**Example P1.1.55 (counting relations).** Let $D = E = \{1, 2, 3\}$. A predicate $P(x, y)$ is a choice of T or F for each of the $9$ pairs, so there are $2^9 = 512$ of them. For $\forall x\, \exists y\, P(x, y)$ each of the three rows must have at least one T, and a row has $2^3 - 1 = 7$ such choices, so there are $7^3 = 343$ predicates. For $\exists y\, \forall x\, P(x, y)$ some column must be all T. Inclusion and exclusion over the three columns gives $3 \cdot 2^6 - 3 \cdot 2^3 + 1 = 192 - 24 + 1 = 169$. So $169$ of the $343$ predicates with the weaker statement also have the stronger one. This is what Rule 1 of the theorem on the order of quantifiers requires: a predicate with a column that is all T has a T in every row, so the $169$ form a part of the $343$.
+**Example P1.1.55 (counting relations).** Let $D = E = \{1, 2, 3\}$. A predicate $P(x, y)$ is a choice of T or F for each of the $9$ pairs, so there are $2^9 = 512$ of them. For $\forall x\, \exists y\, P(x, y)$ each of the three rows must have at least one T, and a row has $2^3 - 1 = 7$ such choices, so there are $7^3 = 343$ predicates. For $\exists y\, \forall x\, P(x, y)$ some column must be all T. Inclusion and exclusion over the three columns gives $3 \cdot 2^6 - 3 \cdot 2^3 + 1 = 192 - 24 + 1 = 169$. These $169$ are among the $343$, as Rule 1 of Theorem P1.1.47 requires, since a column that is all T puts a T in every row.
 
 **Example P1.1.56 (the claims of Section 1.2.1).** Each claim that TAOCP Section 1.2.1 proves by induction has the form $\forall n \ge 1\ P(n)$. For eq. 1.2.1(1), $P(n)$ is the equation of Example P1.1.40 for the sum of the first $n$ odd numbers. For eq. 1.2.1(3), $P(n)$ is the bound $F_n \le \phi^{n-1}$ on the Fibonacci numbers, with $\phi = (1 + \sqrt 5)/2$. The denial of the second claim is $\exists n \ge 1\ (F_n > \phi^{n-1})$, so one value of $n$ would refute it. At $n = 6$ the claim reads $8 \le \phi^5 \approx 11.09$, which is true, so $n = 6$ is not a counterexample. The properties of an algorithm in Section 1.1 have the same shape with the inputs as the domain. The output property for Algorithm 1.1E reads $\forall m \ge 1\ \forall n \ge 1$ (the output on $(m, n)$ is $\gcd(m, n)$), and its denial names one bad pair of inputs.
 

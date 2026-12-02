@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-An algorithm turns inputs into outputs, a hash function turns keys into places, and a sum over an index turns each index into a term. All three are functions, and what a proof needs to know about them is whether two inputs can share an output and whether every output is reached. The section defines functions and their composition, names those two questions as injectivity and surjectivity, and proves that a function that answers yes to both is exactly one that can be undone.
+An algorithm turns inputs into outputs, a hash function turns keys into places, and a sum over an index turns each index into a term. All three are functions, and what a proof needs to know about them is whether two inputs can share an output and whether every output is reached. A function for which the answers are no and yes is exactly one that can be undone.
 
 **Definition P1.2.22 (function).** Let $A$ and $B$ be sets. A *function* $f$ from $A$ to $B$, written $f : A \to B$, assigns to each $a \in A$ exactly one element $f(a) \in B$. The set $A$ is the *domain* and $B$ is the *codomain*. Two functions $f, g : A \to B$ are equal when $f(a) = g(a)$ for all $a \in A$. A function is a set of pairs: its *graph* is $\{(a, f(a)) : a \in A\} \subseteq A \times B$.
 
@@ -102,7 +102,7 @@ Lean: `Set.image_union`, `Set.preimage_union`, `Set.preimage_inter`, `Set.image_
 
 The proofs follow the definitions step by step. An argument about injectivity opens with "let $f(a) = f(a')$", and an argument about surjectivity opens with "let $b \in B$". These two openings are the openings of a proof of a statement with $\forall$, and the next chapters use them again.
 
-The theorem on the inverse is the first place where a proof *builds* a function: it defines $g(b)$ as the unique $a$ with $f(a) = b$. The construction uses both properties of a bijection: surjectivity gives that $a$ exists, and injectivity gives that it is unique.
+The theorem on the inverse is the first place where a proof *builds* a function: it defines $g(b)$ as the unique $a$ with $f(a) = b$, and it needs both halves of bijectivity to do so.
 
 ### Examples
 

@@ -19,11 +19,11 @@ A proof can only speak about sentences that are definitely true or definitely fa
 
 Lean: the type `Prop` holds the statements of Lean, and `True` and `False` are the two constant statements (Lean core).
 
-**Example P1.1.2.** "$17$ is prime" is a statement, and its truth value is T. "$2^{10} = 1000$" is a statement with truth value F, since $2^{10} = 1024$. A false statement is still a statement, since the definition asks for a definite truth value, not for the value T.
+**Example P1.1.2.** "$17$ is prime" is a statement, and its truth value is T. "$2^{10} = 1000$" is a statement with truth value F, since $2^{10} = 1024$. A false statement is still a statement: the definition asks for a definite truth value, not for T.
 
 **Example P1.1.3.** "Close the door" is not a statement, and neither is "$n$ is even" while $n$ has no value. Give $n$ the value $6$ and the sentence becomes the true statement "$6$ is even". Sentences of this kind are the predicates of Section 3.
 
-Each connective is defined by saying exactly when the compound statement is true, in terms of the truth values of its parts and nothing else.
+A connective must fix the truth value of the compound from the truth values of its parts alone, so each one is defined by a table.
 
 **Definition P1.1.4 (connectives).** Let $P$ and $Q$ be statements. The statement $\neg P$ (not $P$) is true when $P$ is false. The statement $P \wedge Q$ ($P$ and $Q$) is true when both are true. The statement $P \vee Q$ ($P$ or $Q$) is true when at least one is true. The statement $P \to Q$ ($P$ implies $Q$, or if $P$ then $Q$) is false exactly when $P$ is true and $Q$ is false. The statement $P \leftrightarrow Q$ ($P$ if and only if $Q$) is true exactly when $P$ and $Q$ have the same truth value. The table gives all five.
 
@@ -108,6 +108,6 @@ Lean states a proposition as a term of `Prop`, and for statements about finitely
 
 ### Notes and history
 
-The truth table in its present form is due to Wittgenstein and to Post, who wrote it in 1921 and 1922, but the idea of connectives with fixed truth values goes back to Frege and to Boole. The Sheffer stroke of Exercise 6 is named for Sheffer, who showed in 1913 that one connective is enough; Peirce had found the same fact earlier in unpublished notes.
+The truth table in its present form is due to Wittgenstein and to Post, who both published it in 1921, but the idea of connectives with fixed truth values goes back to Frege and to Boole. The Sheffer stroke of Exercise 6 is named for Sheffer, who showed in 1913 that one connective is enough; Peirce had found the same fact earlier in unpublished notes.
 
 TAOCP Section 1.1 uses these connectives in the conditions of its steps, and the "if" of a step is an implication that the algorithm acts on only when the hypothesis is true. Velleman, *How to Prove It*, Chapter 1, and Lehman, Leighton and Meyer, *Mathematics for Computer Science*, Chapter 3, treat the same material with other examples.

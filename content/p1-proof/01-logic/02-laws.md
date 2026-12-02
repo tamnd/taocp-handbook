@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-A proof often replaces a statement by another that says the same thing and is easier to use: a hypothesis becomes a case distinction, a denial is pushed inside a bracket. Such a replacement is safe only if "says the same thing" has an exact meaning, and a table is too slow to check it every time. So the section defines the meaning, lists the laws that justify the common replacements, and then shows how a calculation with the laws takes the place of a table.
+A proof often replaces a statement by another that says the same thing and is easier to use: a hypothesis becomes a case distinction, a denial is pushed inside a bracket. Such a replacement is safe only if "says the same thing" has an exact meaning, and it is practical only if a short list of laws can do the work of a table.
 
 **Definition P1.1.19 (logical equivalence).** Two statement forms $A$ and $B$ in the variables $P_1, \dots, P_n$ are *logically equivalent*, written $A \equiv B$, when they have the same truth value in each of the $2^n$ rows of the table. Equivalently, $A \leftrightarrow B$ is a tautology.
 
@@ -40,7 +40,7 @@ The laws that follow are used without comment in every later chapter.
 
 Lean: `not_not`, `and_comm`, `or_comm`, `and_assoc`, `or_assoc`, `and_or_left`, `or_and_left`, `not_and_or`, `not_or`, `and_self`, `or_self`, `and_imp` (rule 10); each is in Mathlib or Lean core.
 
-*Proof.* Every law is a comparison of two columns of a table with at most eight rows, so the proof is mechanical. The few cases below are written out because their tables are harder to read than the others: the first De Morgan law, the second distributive law, absorption and exportation. For the distributive law and absorption the idea is to split on the value of $P$ instead of listing rows, so that one case is settled at once.
+*Proof.* Every law is a comparison of two columns of a table with at most eight rows, so the proof is mechanical. Four cases with less obvious tables are written out: the first De Morgan law, the second distributive law, absorption and exportation. For the distributive law and absorption the idea is to split on the value of $P$ instead of listing rows, so that one case is settled at once.
 
 De Morgan, first law. The form $\neg(P \wedge Q)$ has the values F, T, T, T in the rows TT, TF, FT, FF. The form $\neg P \vee \neg Q$ has the values F or F, F or T, T or F, T or T, which are F, T, T, T. The columns agree.
 
@@ -84,7 +84,7 @@ Lean: no name; for a given form the tactic `tauto` proves the equivalence of the
 
 All the laws of this section have the same proof, a table with at most eight rows, and the list need not be memorized. Three groups cover it. Some laws leave the structure alone: commutative, associative, idempotent and double negation. The De Morgan and distributive laws move a negation or a connective inside a bracket. A third group removes an implication. A proof then reads as a calculation, each line equivalent to the line before, with the law named at each step.
 
-A calculation by laws is short for small forms, and a table is safer when the pattern of the form is unclear. Replacement is what permits a calculation to change a part of a form without looking at the whole.
+A calculation by laws is short for small forms, and a table is safer when the pattern of the form is unclear. Replacement lets a calculation change a part of a form without looking at the whole.
 
 ### Examples
 

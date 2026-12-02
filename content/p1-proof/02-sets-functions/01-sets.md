@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-Everything that follows speaks of collections: the keys in a file, the divisors of a number, the inputs of an algorithm. A set is the collection for which it is simplest to say when two are the same, since it is determined by its members and by nothing else. The section fixes the notation, defines the operations that build new sets from old ones, and gives the one method by which equations between sets are proved: follow an arbitrary element.
+Everything that follows speaks of collections: the keys in a file, the divisors of a number, the inputs of an algorithm. A set is the collection for which it is simplest to say when two are the same, since it is determined by its members and by nothing else. That is why one method proves nearly every equation between sets: follow an arbitrary element.
 
 **Definition P1.2.1 (set, member).** A *set* is determined by the objects that belong to it, its *elements* or *members*. Write $x \in A$ when $x$ is an element of $A$, and $x \notin A$ when it is not. Two sets are equal when they have the same elements: $A = B$ means $\forall x\ (x \in A \leftrightarrow x \in B)$. A set is written by a list, $\{1, 2, 3\}$, or by a property, $\{x \in D : P(x)\}$. The order of a list and the repeats in it do not matter: $\{1, 2, 2, 3\} = \{3, 1, 2\}$.
 
@@ -33,7 +33,7 @@ Lean: `A ⊆ B` and `∅` for `Set α`; `Set.Subset.antisymm` proves $A = B$ fro
 
 **Example P1.2.6.** The empty set is a subset of every set $A$. The statement $\forall x\ (x \in \emptyset \to x \in A)$ is true, since the hypothesis is false for every $x$ (Chapter 1, Section 1). The sets $\emptyset$ and $\{\emptyset\}$ are different: $\emptyset \subseteq \{\emptyset\}$ is true, $\emptyset \in \{\emptyset\}$ is true, and $\{\emptyset\} \subseteq \emptyset$ is false.
 
-The definition of equality and the definition of subset fit together in one theorem, and it is the tool that most of this chapter uses.
+The two definitions fit together in the theorem that most of this chapter uses.
 
 **Theorem P1.2.7 (equality by two inclusions).** For sets $A$ and $B$, $A = B$ if and only if $A \subseteq B$ and $B \subseteq A$.
 
@@ -79,7 +79,7 @@ Lean: `Set.union_comm`, `Set.inter_comm`, `Set.inter_union_distrib_left`, `Set.u
 
 **Example P1.2.14.** For $A = \{1, \dots, 6\}$, $B = \{4, 5, 6, 7, 8\}$ and $C = \{2, 4, 6, 8\}$ the set $A \cap (B \cup C)$ is $A \cap \{2, 4, 5, 6, 7, 8\} = \{2, 4, 5, 6\}$, and $(A \cap B) \cup (A \cap C) = \{4, 5, 6\} \cup \{2, 4, 6\} = \{2, 4, 5, 6\}$. The two agree, as the distributive law says.
 
-**Example P1.2.15.** For the same $A$, $B$ and $C$, $A \setminus (B \cup C) = \{1, 2, 3, 4, 5, 6\} \setminus \{2, 4, 5, 6, 7, 8\} = \{1, 3\}$, and $(A \setminus B) \cap (A \setminus C) = \{1, 2, 3\} \cap \{1, 3, 5\} = \{1, 3\}$.
+**Example P1.2.15.** For the same $A$, $B$ and $C$, $A \setminus (B \cup C) = \{1, 2, 3, 4, 5, 6\} \setminus \{2, 4, 5, 6, 7, 8\} = \{1, 3\}$, and $(A \setminus B) \cap (A \setminus C) = \{1, 2, 3\} \cap \{1, 3, 5\} = \{1, 3\}$, as rule 4 says.
 
 Finally, sets can be combined into pairs, which is how a function, a relation and a point of the plane are all described.
 
