@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-This section writes a small imperative language as an inductive type and gives it an evaluator. The language has the shape that chapter 8 describes: integer expressions, tests, assignment, sequence, a conditional and a loop. The section defines its own copy, so that a reader can run it without the other chapter.
+To prove a program correct, a program must be a value that a theorem can talk about. This section therefore writes a small imperative language as an inductive type and gives it an evaluator. The language has the shape that chapter 8 describes: integer expressions, tests, assignment, sequence, a conditional and a loop. The section defines its own copy, so that it runs without the other chapter.
 
 **Definition P7.11.9 (state).** A *state* maps each variable name to an integer. In Lean, `abbrev Var := String` and `abbrev St := Var → Int`. The state `s.set x v` is the state `s` with the value of `x` changed to `v`. All other variables keep their value.
 
@@ -34,7 +34,7 @@ theorem St.set_other (s : St) {x y : Var} (v : Int) (h : y ≠ x) :
   simp [St.set, h]
 ```
 
-The first theorem says that a variable that was just set has the new value, and the second says that the other variables do not change. Both are proved by `simp` after the definition is unfolded.
+The first theorem says that a variable that was just set has the new value, and the second says that the other variables do not change. Every later proof uses these two facts about assignment; `simp` proves both once the definition is unfolded.
 
 **Definition P7.11.11 (syntax).** The *expressions* `AExp` are the numbers `num`, the variables `var`, and the sum, difference and product of two expressions. The *tests* `BExp` are `lt` (less than), `eq` (equal) and `not`. The *commands* `Com` are `skip`, `assign x a`, `seq c d` (first `c`, then `d`), `ite b c d` (if `b` then `c` else `d`) and `loop b c` (while `b` do `c`).
 
@@ -63,6 +63,8 @@ inductive Com where
 
 The language uses the word `loop` and not `while`, because `while` is a keyword of Lean.
 
+Expressions and tests have no side effects, so their evaluation is a plain recursion.
+
 **Definition P7.11.13 (evaluation of expressions).** The value of an expression in a state is defined by recursion on the expression. A number is its own value, a variable has the value that the state gives, and an operation applies the operation to the values of the two parts. A test is evaluated in the same way and gives a `Bool`.
 
 **Example P7.11.14.** In the state with `x` equal to $5$, the expression $3 + 4 \cdot x$ has the value $3 + 20 = 23$. The test $x < 3$ is false in the same state.
@@ -81,7 +83,9 @@ def BExp.eval (s : St) : BExp → Bool
   | .not b => !(b.eval s)
 ```
 
-**Definition P7.11.15 (execution with fuel).** A loop may not stop, and a function of Lean must stop. The function `Com.exec n c s` therefore takes a number `n` of *fuel*. It returns `some s'` when the command `c` run in the state `s` stops with the state `s'` after using at most `n` units of fuel, and `none` when the fuel is not enough. Each command except `skip` and `assign` passes `n - 1` to its parts. With no fuel, every command gives `none`.
+A loop may fail to stop, but a function of Lean must stop, so commands cannot simply be run by a recursive function. The remedy is to hand the function a budget.
+
+**Definition P7.11.15 (execution with fuel).** The function `Com.exec n c s` takes a number `n` of *fuel*. It returns `some s'` when the command `c` run in the state `s` stops with the state `s'` after using at most `n` units of fuel, and `none` when the fuel is not enough. Each command except `skip` and `assign` passes `n - 1` to its parts. With no fuel, every command gives `none`.
 
 **Example P7.11.16.** The command `skip` with fuel $1$ returns the state it got. The command `skip` with fuel $0$ returns `none`, and so does every other command with fuel $0$.
 
@@ -121,9 +125,9 @@ The loop runs six rounds for $n = 6$. The values of `(i, s)` at the head of the 
 
 ### Examples
 
-**The minimum fuel.** Let $f(n)$ be the least fuel for which `sumProg` stops on `start n`. A run of Lean for $n = 0, 1, \dots, 7$ gives $3, 5, 6, 7, 8, 9, 10, 11$, and for $n = -3$ it gives $3$. So $f(n) = n + 4$ for $n \ge 1$, and $f(n) = 3$ for $n \le 0$. The two assignments and the `seq` nodes use $3$ units before the loop test is reached, and each round of the loop uses one more.
+The fuel needed by the sum program can be read off exactly. Let $f(n)$ be the least fuel for which `sumProg` stops on `start n`. A run of Lean for $n = 0, 1, \dots, 7$ gives $3, 5, 6, 7, 8, 9, 10, 11$, and for $n = -3$ it gives $3$. So $f(n) = n + 4$ for $n \ge 1$, and $f(n) = 3$ for $n \le 0$. The two assignments and the `seq` nodes use $3$ units before the loop test is reached, and each round of the loop uses one more.
 
-**A program with a conditional.** The absolute value is the command `ite (lt (var "x") (num 0)) (assign "x" (sub (num 0) (var "x"))) skip`. With `x` equal to $-4$ the test is true and `x` becomes $0 - (-4) = 4$. With `x` equal to $9$ the test is false and `x` stays $9$.
+A conditional program is the absolute value, which is the command `ite (lt (var "x") (num 0)) (assign "x" (sub (num 0) (var "x"))) skip`. With `x` equal to $-4$ the test is true and `x` becomes $0 - (-4) = 4$. With `x` equal to $9$ the test is false and `x` stays $9$.
 
 ### Exercises
 
@@ -138,7 +142,7 @@ The loop runs six rounds for $n = 6$. The values of `(i, s)` at the head of the 
 
 ### Lean
 
-The definitions of this section are written for this chapter and are not in the project `taocp-lean`. The project has a model of a real machine, the MIX of chapter 3, with a step function and a run function in the same style: the function `TAOCP.MIX.State.run` takes a number of steps and a state, and it is defined by recursion on the number, as `Com.exec` is defined by recursion on the fuel. Section 12.1 reads it. The fuel of `Com.exec` counts the depth of the evaluation. The count of the steps of `State.run` is the number of instructions run. It is not the time of the program: the time is the field `time` of the state, to which each step adds the time of its instruction.
+The definitions of this section are written for this chapter and are not in the project `taocp-lean`. The project has a model of a real machine, the MIX of chapter 3, in the same style: the function `TAOCP.MIX.State.run` takes a number of steps and a state, and it is defined by recursion on the number, as `Com.exec` is defined by recursion on the fuel. Section 12.1 reads it. The fuel of `Com.exec` counts the depth of the evaluation. The count of the steps of `State.run` is the number of instructions run. It is not the time of the program: the time is the field `time` of the state, to which each step adds the time of its instruction.
 
 ### Notes and history
 
