@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Every counting argument of the last four chapters had the same two parts: a description of the objects as built from smaller objects, and a translation of the description into a statement about series. Chapter 1 translated a pair into a product and a list into $1/(1-A)$; Chapter 4 translated a pair of structures on disjoint sets of labels into the product of exponential series. To see what the translations have in common, the objects have to be given a name and a size, and the ways of building have to be listed. This section does that, and Section 5.2 proves the translations.
+Every counting argument of the last four chapters had the same two parts: a description of the objects as built from smaller objects, and a translation of the description into a statement about series. Chapter 1 translated a pair into a product and a list into $1/(1-A)$; Chapter 4 translated a pair of structures on disjoint sets of labels into the product of exponential series. To see what the translations have in common, the objects have to be given a name and a size, and the ways of building have to be listed; the translations themselves can then be proved once for all, in Section 5.2.
 
 The objects need nothing but a size and a finiteness condition, which is the weighted set of Section 1.3 under a name that suits constructions.
 
@@ -80,7 +80,7 @@ The second family is for labelled objects. Recall from Chapter 4 that a labelled
 **Definition P3.5.14 (the labelled constructions).** Let $\mathcal A$ be a labelled class with no structure on the empty set, that is, $a_0 = 0$. For a finite set $S$ of labels:
 
 1. $\mathrm{Seq}_k(\mathcal A)[S]$ is the set of lists $\bigl((S_1, \alpha_1), \dots, (S_k, \alpha_k)\bigr)$ in which $S_1, \dots, S_k$ are pairwise disjoint with union $S$ and $\alpha_i \in \mathcal A[S_i]$. The class $\mathrm{Seq}(\mathcal A)$ is the union over all $k \ge 0$; the case $k = 0$ contributes one structure on $S = \emptyset$ and none otherwise.
-2. $\mathrm{Set}_k(\mathcal A)[S]$ is the set of the sets $\{(S_1, \alpha_1), \dots, (S_k, \alpha_k)\}$ of such pairs. The class $\mathrm{Set}(\mathcal A)$ is the union over all $k \ge 0$.
+2. $\mathrm{Set}_k(\mathcal A)[S]$ is the set of the sets $\{(S_1, \alpha_1), \dots, (S_k, \alpha_k)\}$ of such pairs. The class $\mathrm{Set}(\mathcal A)$ is the union over all $k \ge 0$, and $\mathrm{Set}_{\ge 1}(\mathcal A)$ the union over all $k \ge 1$; in the same way $\mathrm{Seq}_{\ge 1}(\mathcal A)$ is the union of the $\mathrm{Seq}_k(\mathcal A)$ with $k \ge 1$.
 3. For $k \ge 1$, $\mathrm{Cyc}_k(\mathcal A)[S]$ is the set of the lists of item 1 taken up to rotation, and $\mathrm{Cyc}(\mathcal A)$ is the union over all $k \ge 1$.
 
 Lean: no statement in the project (not yet stated). Mathlib has `Cycle`, which models the rotation of the third item.

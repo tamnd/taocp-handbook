@@ -28,7 +28,7 @@ By the proposition of Section 5.1, a class is determined up to isomorphism by it
 **Lemma P3.5.26 (infinite products).** Let $F_1, F_2, \dots$ be series such that $F_n - 1$ has order at least $n$, that is, $[z^j]F_n = [j = 0]$ for $j < n$. For each $m$ the coefficient $[z^m]\,F_1 F_2 \cdots F_N$ is the same for all $N \ge m$. Call this common value the coefficient of $z^m$ in the series $\prod_{n \ge 1} F_n$. Then:
 
 1. $\prod_{n \ge 1} F_n \cdot \prod_{n \ge 1} G_n = \prod_{n \ge 1} F_n G_n$ for two such families.
-2. If all $F_n$ have constant term $1$, then $\ln \prod_{n \ge 1} F_n = \sum_{n \ge 1} \ln F_n$, where the sum on the right has finitely many nonzero terms in each coefficient.
+2. $\ln \prod_{n \ge 1} F_n = \sum_{n \ge 1} \ln F_n$ (each $F_n$ has constant term $1$, so its logarithm is defined), where the sum on the right has finitely many nonzero terms in each coefficient.
 
 Lean: no statement in the project (not yet stated).
 
@@ -62,12 +62,13 @@ The multiset and powerset series can be put in a second form, which is the one t
 
 **Theorem P3.5.33 (exponential forms).** For a class $\mathcal A$ with no object of size $0$,
 $$\mathrm{MSet}(\mathcal A)(z) = \exp\Bigl(\sum_{k \ge 1} \frac{A(z^k)}{k}\Bigr), \qquad \mathrm{PSet}(\mathcal A)(z) = \exp\Bigl(\sum_{k \ge 1} \frac{(-1)^{k-1} A(z^k)}{k}\Bigr).$$
+With a variable $u$ that marks the number of components (counted with multiplicity), the two series are $\exp\bigl(\sum_{k \ge 1} u^kA(z^k)/k\bigr)$ and $\exp\bigl(\sum_{k \ge 1} (-1)^{k-1}u^kA(z^k)/k\bigr)$.
 
 Lean: no statement in the project (not yet stated).
 
 In the labelled case the sets will have the series $\exp \widehat A$, and here the first term $k = 1$ of the sum is $A(z)$. The terms with $k \ge 2$ are the correction that the symmetry of equal components makes necessary.
 
-**Example P3.5.34 (pairs).** Take the coefficient of $u^2$ in the version of the theorem for multisets with $u$ marking the number of components, $\exp\bigl(\sum_k u^k A(z^k)/k\bigr)$. It is $\tfrac12 A(z)^2 + \tfrac12 A(z^2)$. So the multisets of two components have the series $\tfrac12\bigl(A(z)^2 + A(z^2)\bigr)$, and the sets of two components $\tfrac12\bigl(A(z)^2 - A(z^2)\bigr)$. The reading is direct: the ordered pairs $(x, y)$ count each pair $\{x, y\}$ with $x \ne y$ twice and each pair $\{x, x\}$ once; the pairs with $x = x$ have the series $A(z^2)$. For $\mathcal A = \mathcal Z + \mathcal Z$ the first is $\tfrac12(4z^2 + 2z^2) = 3z^2$, and the multisets of size $2$ are $\mathsf{aa}, \mathsf{ab}, \mathsf{bb}$.
+**Example P3.5.34 (pairs).** Take the coefficient of $u^2$ in the marked series of the multisets, $\exp\bigl(\sum_k u^k A(z^k)/k\bigr)$. It is $\tfrac12 A(z)^2 + \tfrac12 A(z^2)$. So the multisets of two components have the series $\tfrac12\bigl(A(z)^2 + A(z^2)\bigr)$, and the sets of two components $\tfrac12\bigl(A(z)^2 - A(z^2)\bigr)$. The reading is direct: the ordered pairs $(x, y)$ count each pair $\{x, y\}$ with $x \ne y$ twice and each pair $\{x, x\}$ once; the pairs with $x = x$ have the series $A(z^2)$. For $\mathcal A = \mathcal Z + \mathcal Z$ the first is $\tfrac12(4z^2 + 2z^2) = 3z^2$, and the multisets of size $2$ are $\mathsf{aa}, \mathsf{ab}, \mathsf{bb}$.
 
 **Example P3.5.35 (distinct and odd parts).** Euler's theorem says that the partitions of $n$ into distinct parts and the partitions of $n$ into odd parts are equinumerous. Item 3 gives $\prod (1 + z^n)$ for the first. For the second, the class of the odd integers has $a_n = [n \text{ odd}]$, so $\prod_{n \text{ odd}}(1 - z^n)^{-1}$. These products are equal, since $1 + z^n = (1 - z^{2n})/(1 - z^n)$ and the factors $1 - z^{2n}$ cancel against the even factors of the denominator. For $n = 8$ there are $6$ partitions in each class: $8$, $71$, $62$, $53$, $521$, $431$ with distinct parts, and $71$, $53$, $5111$, $3311$, $311111$, $11111111$ with odd parts.
 
@@ -119,7 +120,7 @@ For item 3, a multiset $m$ is a family $(m_n)_{n \ge 1}$, where $m_n$ is the res
 
 For item 4, write $\mathrm{Cyc}_k(\mathcal A)$ as the set of the orbits of the rotation $\rho(x_1, \dots, x_k) = (x_2, \dots, x_k, x_1)$ on $\mathrm{Seq}_k(\mathcal A)$. The rotation preserves the size, so the cycles of size $n$ are the orbits in the set $X_n$ of the lists of length $k$ and size $n$. Three steps give the count.
 
-First, a counting formula for orbits. Let $F_r$ be the number of lists $x \in X_n$ with $\rho^r(x) = x$, for $0 \le r < k$. Since $\rho^k$ is the identity, the set $\{r : \rho^r(x) = x\}$ of $x$ has $k/|O|$ elements for the orbit $O$ of $x$: the map $r \mapsto \rho^r(x)$ from $\{0, \dots, k-1\}$ onto $O$ has all its fibres of the same size, because $\rho^r(x) = \rho^s(x)$ if and only if $\rho^{r-s}(x) = x$. Count the pairs $(r, x)$ with $\rho^r(x) = x$ in two ways:
+First, a counting formula for orbits. Let $F_r$ be the number of lists $x \in X_n$ with $\rho^r(x) = x$, for $0 \le r < k$. Since $\rho^k$ is the identity, the orbit of $x$ is $O = \{\rho^r(x) : 0 \le r < k\}$, and the set $H = \{r : \rho^r(x) = x\}$ of $x$ has $k/|O|$ elements. Indeed, the map $r \mapsto \rho^r(x)$ from $\{0, \dots, k-1\}$ onto $O$ has all its fibres of the size $|H|$: since $\rho^r(x) = \rho^s(x)$ if and only if $\rho^{r-s}(x) = x$, with $r - s$ taken modulo $k$, the fibre over $\rho^s(x)$ is the set of the $s + h$ modulo $k$ with $h \in H$, which has $|H|$ elements. So $k = |O|\,|H|$. Count the pairs $(r, x)$ with $\rho^r(x) = x$ in two ways:
 $$\sum_{r=0}^{k-1} F_r = \sum_{x \in X_n} \frac{k}{|O(x)|} = k \sum_{O} \sum_{x \in O}\frac{1}{|O|} = k \cdot \#\{\text{orbits}\}.$$
 So the number of cycles of size $n$ is $\frac1k\sum_r F_r$.
 
@@ -135,7 +136,7 @@ The exponential forms follow by taking logarithms, with the lemma to cross to th
 
 *Proof.* By the lemma, $\ln\prod_{n \ge 1}(1 - z^n)^{-a_n} = \sum_{n \ge 1}a_n\ln\frac1{1 - z^n}$, because $\ln(F^{-1}) = -\ln F$ and $\ln F^{a} = a\ln F$ for $F = 1 - z^n$ by Theorem P3.2.28. Now $\ln\frac1{1-z^n} = \sum_{j \ge 1}z^{nj}/j$ by Definition P3.2.11 with $z$ replaced by $z^n$ (the composition of Definition P3.2.22). Interchange the sums, which is allowed because the term $z^{nj}$ has order $nj$ and only finitely many $(n, j)$ have $nj \le m$:
 $$\sum_{n \ge 1}a_n\sum_{j \ge 1}\frac{z^{nj}}{j} = \sum_{j \ge 1}\frac1j\sum_{n \ge 1}a_nz^{nj} = \sum_{j \ge 1}\frac{A(z^j)}{j}.$$
-Since $e^{\ln G} = G$ for $G$ with constant term $1$ (Theorem P3.2.28), $\mathrm{MSet}(\mathcal A) = \exp\sum_j A(z^j)/j$. For sets, $\ln(1 + z^n) = \sum_{j \ge 1}(-1)^{j-1}z^{nj}/j$ gives the same computation with the signs. For the two components example, the coefficient of $u^2$ in $\exp(uA + u^2A(z^2)/2 + \cdots)$ is $\tfrac12A^2 + \tfrac12A(z^2)$ since $u^2$ arises from $(uA)^2/2$ and from $u^2A(z^2)/2$. $\square$
+Since $e^{\ln G} = G$ for $G$ with constant term $1$ (Theorem P3.2.28), $\mathrm{MSet}(\mathcal A) = \exp\sum_j A(z^j)/j$. For sets, $\ln(1 + z^n) = \sum_{j \ge 1}(-1)^{j-1}z^{nj}/j$ gives the same computation with the signs. To mark the components, give a multiset of $j$ objects of size $n$ the weight $u^jz^{nj}$; the count of item 3 of Theorem P3.5.29 then gives the factor $(1 - uz^n)^{-a_n}$ (or $(1 + uz^n)^{a_n}$ for sets), a series in $z$ whose coefficients are polynomials in $u$, and the computation above with $uz^n$ in place of $z^n$ turns $\sum_j z^{nj}/j$ into $\sum_j u^jz^{nj}/j$ and $A(z^j)$ into $u^jA(z^j)$. For the two components example, the coefficient of $u^2$ in $\exp(uA + u^2A(z^2)/2 + \cdots)$ is $\tfrac12A^2 + \tfrac12A(z^2)$ since $u^2$ arises from $(uA)^2/2$ and from $u^2A(z^2)/2$. $\square$
 
 The labelled dictionary needs the labelled product of Chapter 4 and one fact about symmetry.
 
@@ -185,4 +186,4 @@ The project has no statement about classes or constructions. Mathlib has the pie
 
 The partition products are due to Euler (1748), who also proved the theorem on distinct and odd parts by the cancellation shown in the example on distinct and odd parts. The count of necklaces by an average over rotations is a special case of the counting lemma that Pólya used in 1937; Chapter 10 treats it for any group of symmetries. The identity $\sum_{d \mid n}\varphi(d) = n$ used in the example of one kind of bead is due to Gauss.
 
-The labelled dictionary is the form that the theory takes in the language of species, in which Set, Cyc and Seq are operations on species with the series $e^x$, $\ln\frac1{1-x}$ and $\frac1{1-x}$; unlabelled cycles and sets have the cycle index series for their full description, which is why the unlabelled formulas of this section contain the terms $A(z^k)$. TAOCP Section 2.3.4.4 uses the method of the first block for trees, in the form that Section 5.3 states with a description of the tree.
+The labelled dictionary is the form that the theory takes in the language of species, in which Set, Cyc and Seq are operations on species with the series $e^x$, $\ln\frac1{1-x}$ and $\frac1{1-x}$; unlabelled cycles and sets have the cycle index series for their full description, which is why the unlabelled formulas of this section contain the terms $A(z^k)$.

@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-The dictionary of Section 5.2 is used in one way: describe the objects as a combination of the constructions, then replace each construction by its formula. This section does it four times, on families of increasing difficulty: compositions, where the description is a list of lists; words that avoid a pattern, where the description is an equation between classes that has to be found; binary strings, counted by runs and by ones; and trees, where the description refers to the class itself and the series is a solution of an equation.
+The dictionary of Section 5.2 is used in one way: describe the objects as a combination of the constructions, then replace each construction by its formula. The families below need more of the dictionary one after the other: compositions, where the description is a list of lists; words that avoid a pattern, where the description is an equation between classes that has to be found; binary strings, counted by runs and by ones; and trees, where the description refers to the class itself and the series is a solution of an equation.
 
 Start with compositions, which Chapter 1 counted by a product of series. The description is a list of parts, each part a nonempty list of atoms; the parts may be restricted, and a variable $u$ marks their number.
 
@@ -54,7 +54,7 @@ The proof finds two descriptions of the same class, the words that contain $p$ f
 
 **Example P3.5.54.** For $p = 10$, $c(z) = 1$ and the denominator is $z^2 + 1 - 2z = (1 - z)^2$, so $s_n = n + 1$. The words that avoid $10$ are the words $0^a1^b$, one for each $a$ with $0 \le a \le n$.
 
-The patterns $1011$ and $1010$ of the last examples have the same length and the same alphabet, and give different series: that is the content of the theorem, and it is the reason why a word that overlaps itself is harder to find. Exercise 5 compares two patterns of length $3$.
+The patterns $1011$ and $1010$ of the last examples have the same length and the same alphabet, and give different series, because $1010$ overlaps itself at the shift $2$ and $1011$ only at the shift $3$: the counts agree up to length $5$, but $53$ words of length $6$ avoid $1010$ and only $52$ avoid $1011$. Occurrences of a pattern that overlaps itself tend to come in clusters, so for the same total number of occurrences fewer words contain one, and Exercise 10 turns this into a longer expected wait for $1010$. Exercise 5 compares two patterns of length $3$.
 
 Binary strings come next, counted by the number of runs (maximal blocks of equal letters) and by the number of ones.
 
@@ -86,7 +86,7 @@ Lean: no statement in the project (not yet stated).
 1. $B = 1 + zB^2$, so $B = C$ and $b_n = \dfrac1{n+1}\dbinom{2n}{n}$.
 2. $T = \dfrac{z}{1 - T}$, so $T = zC$ and $t_n = C_{n-1} = \dfrac1n\dbinom{2n-2}{n-1}$ for $n \ge 1$.
 
-Lean: no statement in the project (not yet stated). Mathlib has `catalan` and `catalanSeries` (proved in Mathlib), which give the numbers and the equation $C = 1 + zC^2$.
+Lean: no statement in the project (not yet stated). Mathlib has `catalan` and `PowerSeries.catalanSeries`, with the equation $C^2z + 1 = C$ as `PowerSeries.catalanSeries_sq_mul_X_add_one` (proved in Mathlib).
 
 The description of a binary tree is a recursion, and so the series satisfies an equation instead of being given by a formula. The equation is the one that Chapter 3 derived from a recurrence by cutting at the root; here it is written down at once from the description.
 
@@ -161,10 +161,10 @@ Exercises 1 and 2 count compositions, and 3 to 6 apply the theorem on forbidden 
 
 ### Lean
 
-None of the statements of this section is in the project. Mathlib has `catalan` with the closed form `catalan_eq_centralBinom_div` and the series `catalanSeries`, which is the equation $C^2z + 1 = C$ that the proof of the theorem on trees uses. The compositions have no counterpart in the project.
+None of the statements of this section is in the project. Mathlib has `catalan` with the closed form `catalan_eq_centralBinom_div` and the series `PowerSeries.catalanSeries`, together with the equation $C^2z + 1 = C$ that the proof of the theorem on trees uses, `PowerSeries.catalanSeries_sq_mul_X_add_one`. The compositions have no counterpart in the project.
 
 ### Notes and history
 
-The method of the forbidden pattern is due to Guibas and Odlyzko (1981), who gave the formula with the autocorrelation polynomial. The expected waiting time of exercise 10 is a classical consequence, and the surprising fact that it depends on how the pattern overlaps itself is the reason why the patterns $11$ and $10$ have the waiting times $6$ and $4$ in a fair sequence of coin tosses.
+The method of the forbidden pattern is due to Guibas and Odlyzko (1981), who gave the formula with the autocorrelation polynomial. The expected waiting time of exercise 10 follows from it, and since the waiting time depends on how the pattern overlaps itself, the patterns $11$ and $10$, each of which occurs at a given place with probability $1/4$, have the waiting times $6$ and $4$ in a fair sequence of coin tosses.
 
-The description of a binary tree and of a plane tree by an equation is the oldest use of the symbolic method; the identity $t_n = C_{n-1}$ is the statement that the plane trees with $n$ nodes and the binary trees with $n - 1$ nodes are equinumerous, and Chapter 8 treats the Catalan family. TAOCP Section 2.3.4.4 counts trees by series in the same spirit; the equation $T = z\,e^T$ for labelled trees, and the method of Lagrange inversion that solves it, come in Chapter 9.
+The identity $t_n = C_{n-1}$ is the statement that the plane trees with $n$ nodes and the binary trees with $n - 1$ nodes are equinumerous, and Chapter 8 treats the Catalan family. TAOCP Section 2.3.4.4 counts trees by series in the same spirit; the equation $T = z\,e^T$ for labelled trees, and the method of Lagrange inversion that solves it, come in Chapter 9.
