@@ -24,6 +24,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - Sections 4.5.1 to 4.5.3 are rewritten in the voice of a mathematics text.
 - Sections 4.3.2 to 4.4 are rewritten in the voice of a mathematics text.
 - Section 4.6.3 is rewritten in the voice of a mathematics text.
+- Sections 3.3.2 to 3.3.4 are rewritten in the voice of a mathematics text.
 
 ### Fixed
 - The remark of the solution of Exercise 4.3.3-5 separates the bound it derives from the sharper bound (21) of Section 4.3.3.
