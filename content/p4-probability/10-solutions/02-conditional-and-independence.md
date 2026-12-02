@@ -10,17 +10,17 @@ reviewed_by: []
 
 ### Section 2.1: Conditional probability
 
-**Exercise 2.1-1.** The event "the red die is even" has $18$ outcomes. Of these, $(2, 6)$, $(4, 4)$ and $(6, 2)$ have the sum $8$. So the probability is $\frac{3}{18} = \frac16$.
+**Exercise 2.1-1.** The event "the red die is even" has $18$ outcomes. Of these, $(2, 6)$, $(4, 4)$ and $(6, 2)$ have the sum $8$. So the probability is $\frac{3}{18} = \frac16$. A list of the $36$ outcomes agrees.
 
 **Exercise 2.1-2.** The permutations with $\sigma_1 < \sigma_2$ are $123$, $132$ and $231$. Only $123$ has $\sigma_2 < \sigma_3$. So the probability is $\frac13$.
 
-**Exercise 2.1-3.** The cases are $BB$, $BG$, $GB$, $GG$ with probability $\frac14$ each. "At least one boy" leaves $BB$, $BG$, $GB$, and one of the three is $BB$, so the probability is $\frac13$. "The older is a boy" leaves $BB$ and $BG$, so the probability is $\frac12$. The first event contains the case $GB$, in which the older child is a girl. This case lowers the share of $BB$ in the first event.
+**Exercise 2.1-3.** The cases are $BB$, $BG$, $GB$, $GG$ with probability $\frac14$ each. "At least one boy" leaves $BB$, $BG$, $GB$, and one of the three is $BB$, so the probability is $\frac13$. "The older is a boy" leaves $BB$ and $BG$, so the probability is $\frac12$. They differ because the first condition also admits $GB$, in which the older child is a girl, and this extra case lowers the share of $BB$.
 
 **Exercise 2.1-4.** The denominator $\Pr(B)$ is fixed, so the rules for $\Pr$ carry over. By the definition, $\Pr(A \cup C \mid B) = \Pr((A \cup C) \cap B) / \Pr(B)$. The set $(A \cup C) \cap B$ is the union of $A \cap B$ and $C \cap B$, and the intersection of these two is $A \cap C \cap B$. The rule for a union of two events gives $\Pr(A \cap B) + \Pr(C \cap B) - \Pr(A \cap C \cap B)$. Divide by $\Pr(B)$ to get the formula. If $A \subseteq A'$, then $A \cap B \subseteq A' \cap B$, so $\Pr(A \cap B) \le \Pr(A' \cap B)$. Divide by $\Pr(B) > 0$.
 
 **Exercise 2.1-5.** Multiply the conditional probabilities of the cards in order. The first card has any suit. The second must avoid its suit: $\frac{39}{51}$. The third must avoid the two suits: $\frac{26}{50}$. The fourth must have the last suit: $\frac{13}{49}$. The product is $\frac{39 \cdot 26 \cdot 13}{51 \cdot 50 \cdot 49} = \frac{2197}{20825} \approx 0.105$. Counting subsets gives $13^4 = 28561$ hands with four different suits out of $\binom{52}{4} = 270725$, and $\frac{28561}{270725} = \frac{2197}{20825}$.
 
-**Exercise 2.1-6.** The question asks for $\Pr(F \mid T)$ from $\Pr(T \mid F)$. Let $F$ be "the item has the fault" and $T$ be "the test is positive". By the rule of Bayes the probability of $F$ given $T$ is $\frac{\frac1{50} \cdot \frac{19}{20}}{\frac1{50} \cdot \frac{19}{20} + \frac{49}{50} \cdot \frac1{10}} = \frac{0.019}{0.117} = \frac{19}{117} \approx 0.162$.
+**Exercise 2.1-6.** Let $F$ be "the item has the fault" and $T$ be "the test is positive". The rule of Bayes turns the given $\Pr(T \mid F)$ into $\Pr(F \mid T) = \frac{\frac1{50} \cdot \frac{19}{20}}{\frac1{50} \cdot \frac{19}{20} + \frac{49}{50} \cdot \frac1{10}} = \frac{0.019}{0.117} = \frac{19}{117} \approx 0.162$.
 
 **Exercise 2.1-7.** The inequality $\Pr(A \mid B) > \Pr(A)$ means $\Pr(A \cap B) > \Pr(A) \Pr(B)$, because $\Pr(B) > 0$. The inequality $\Pr(B \mid A) > \Pr(B)$ means $\Pr(A \cap B) > \Pr(A) \Pr(B)$ in the same way, because $\Pr(A) > 0$. The two conditions are the same.
 
@@ -36,9 +36,9 @@ reviewed_by: []
 
 **Exercise 2.2-4.** Distribute the intersection with $C$ over the union. Write $p_A$, $p_B$, $p_C$ for the three probabilities. Then $\Pr((A \cup B) \cap C) = \Pr(A \cap C) + \Pr(B \cap C) - \Pr(A \cap B \cap C) = p_C (p_A + p_B - p_A p_B)$. The factor in brackets is $\Pr(A \cup B)$, because $\Pr(A \cap B) = p_A p_B$. So $\Pr((A \cup B) \cap C) = \Pr(A \cup B) \Pr(C)$.
 
-**Exercise 2.2-5.** The permutations with $\sigma_1 < \sigma_2$ are $12$ of $24$, the permutations with $\sigma_3 < \sigma_4$ are $12$ of $24$, and those with both are $6$ of $24$. So $\Pr(A \cap B) = \frac14 = \frac12 \cdot \frac12$. The reason is that the relative order of $\sigma_1, \sigma_2$ and the relative order of $\sigma_3, \sigma_4$ are fixed by two independent choices: the set $\{\sigma_1, \sigma_2\}$ and the two orders.
+**Exercise 2.2-5.** Each of $\sigma_1 < \sigma_2$ and $\sigma_3 < \sigma_4$ holds for $12$ of the $24$ permutations, and both hold for the $6$ permutations $1234$, $1324$, $1423$, $2314$, $2413$, $3412$. So $\Pr(A \cap B) = \frac14 = \frac12 \cdot \frac12$. The reason is that exchanging $\sigma_1$ with $\sigma_2$, or $\sigma_3$ with $\sigma_4$, permutes the four combinations of the two orders, so all four are equally likely.
 
-**Exercise 2.2-6.** The event "red is $3$" has probability $\frac16$. The joint probability with "sum is $s$" is $\frac1{36}$ for $4 \le s \le 9$, because one blue value fits, and $0$ otherwise. Independence needs $\Pr(\text{sum} = s) \cdot \frac16$ to be the joint probability. For $4 \le s \le 9$ this needs $\Pr(\text{sum} = s) = \frac16$, which holds only for $s = 7$. For the other $s$ the joint probability is $0$, while $\Pr(\text{sum} = s) > 0$ gives a positive product. So $s = 7$ is the only value.
+**Exercise 2.2-6.** The event "red is $3$" has probability $\frac16$. The joint probability with "sum is $s$" is $\frac1{36}$ for $4 \le s \le 9$, because one blue value fits, and $0$ otherwise. Independence needs $\Pr(\text{sum} = s) \cdot \frac16$ to be the joint probability. For $4 \le s \le 9$ this needs $\Pr(\text{sum} = s) = \frac16$, which holds only for $s = 7$. For the other $s$ the joint probability is $0$ but the product is positive. So $s = 7$ is the only value, as a list over $s = 2, \dots, 12$ confirms.
 
 **Exercise 2.2-7.** By Theorem P4.2.24 the probability that none occurs is at most $e^{-n \cdot (1/n)} = e^{-1}$, so the probability that at least one occurs is at least $1 - e^{-1}$. For $n \ge 2$ the probability that none occurs is $(1 - \frac1n)^n > 0$, so the probability of at least one is less than $1$. For $n = 10$ it is $1 - 0.9^{10} \approx 0.6513$, and $1 - e^{-1} \approx 0.6321$.
 
@@ -70,9 +70,9 @@ reviewed_by: []
 
 **Exercise 2.4-3.** The hand has $2$ of the $4$ aces and $3$ of the $48$ other cards, so the probability is $\binom42 \binom{48}3 / \binom{52}5 = \frac{6 \cdot 17296}{2598960} = \frac{2162}{54145} \approx 0.0399$.
 
-**Exercise 2.4-4.** The probabilities of Theorem P4.2.55 add to $1$ over $k = 0, \dots, m$, since the events "exactly $k$ red balls" are disjoint and cover the space. Multiply by $\binom nm$ to get $\sum_k \binom rk \binom b{m-k} = \binom{r+b}{m}$. For the sum, take $r = 5$, $b = 7$ and $m = 4$. The value is $\binom{12}4 = 495$. The terms add up to the same value: $1 \cdot 35 + 5 \cdot 35 + 10 \cdot 21 + 10 \cdot 7 + 5 \cdot 1 = 495$.
+**Exercise 2.4-4.** The probabilities of Theorem P4.2.55 add to $1$ over $k = 0, \dots, m$, since the events "exactly $k$ red balls" are disjoint and cover the space. Multiply by $\binom nm$ to get $\sum_k \binom rk \binom b{m-k} = \binom{r+b}{m}$. For the sum, take $r = 5$, $b = 7$ and $m = 4$. The value is $\binom{12}4 = 495$. Directly, $1 \cdot 35 + 5 \cdot 35 + 10 \cdot 21 + 10 \cdot 7 + 5 \cdot 1 = 495$.
 
-**Exercise 2.4-5.** The proof of the formula is in Theorem P4.2.59. For $n = 10$ and $m = 4$ the largest label is at most $8$ exactly when the sample is a subset of $\{1, \dots, 8\}$. There are $\binom84 = 70$ such subsets, so the probability is $\frac{70}{210} = \frac13$. The sum $\frac{1 + 4 + 10 + 20 + 35}{210} = \frac{70}{210}$ agrees.
+**Exercise 2.4-5.** A sample whose largest label is $t$ consists of $t$ and $m - 1$ labels from $\{1, \dots, t - 1\}$, so $\binom{t-1}{m-1}$ of the $\binom nm$ equally likely samples have it, and the probability is $\binom{t-1}{m-1} / \binom nm$. The largest label is one of $m, \dots, n$, so these probabilities add to $1$, which is the sum formula. For $n = 10$ and $m = 4$ the largest label is at most $8$ exactly when the sample is a subset of $\{1, \dots, 8\}$. There are $\binom84 = 70$ such subsets, so the probability is $\frac{70}{210} = \frac13$. The sum $\frac{1 + 4 + 10 + 20 + 35}{210} = \frac{70}{210}$ agrees.
 
 **Exercise 2.4-6.** The ordered samples with the two given balls $u \ne v$ at the positions $j$ and $j'$ are the sequences of $m - 2$ distinct labels from the other $n - 2$ balls, so there are $(n - 2)^{\underline{m-2}}$ of them. There are $r (r - 1)$ choices of two different red balls for the two positions. The probability is $\frac{r (r - 1) (n - 2)^{\underline{m-2}}}{n^{\underline m}} = \frac{r (r - 1)}{n (n - 1)}$. For $r = 5$ and $n = 8$ the value is $\frac{20}{56} = \frac5{14}$.
 
