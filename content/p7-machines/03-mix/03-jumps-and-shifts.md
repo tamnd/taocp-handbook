@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-The groups of the last section change registers and memory and leave the counter $p$ to run on by one. This section covers the instructions that change $p$, the instructions that move the bytes of the registers, the block copy, and the two instructions that convert between a number and its decimal characters.
+The groups of the last section leave the counter $p$ to run on by one, so a program built from them alone runs straight through. Choice and repetition need instructions that change $p$. This section covers them, then the shifts, the block copy, and the two instructions that convert between a number and its decimal characters.
 
 **Definition P7.3.40 (jump).** A *jump* with the target $M$ replaces $p$ by $M$, when its condition holds. When the jump is taken, the register J gets the address of the instruction that would have run next, that is the old $p + 1$, with the sign plus. The instruction JSJ is the exception: it jumps and leaves J as it is. The conditions are these.
 
@@ -47,7 +47,7 @@ Lean: the cases are in `TAOCP.MIX.State.execJump`. The project states no theorem
 
 **Theorem P7.3.45 (complementary jumps).** In each of the pairs (JL, JGE), (JE, JNE), (JG, JLE), and (JAN, JANN), (JAZ, JANZ), (JAP, JANP) for each register, exactly one of the two instructions jumps. So if the instruction JGE T is followed by JL T on the same CI, the second always jumps after a first that did not.
 
-*Proof.* The comparison indicator holds exactly one of *less*, *equal*, *greater*. The first of a pair jumps for one case or two cases, and the second for the other cases. The same holds for the sign of a value: it is $<0$, $=0$ or $>0$. $\square$
+*Proof.* Each test names a set of the three states of the indicator, and the two tests of a pair name complementary sets. The comparison indicator holds exactly one of *less*, *equal*, *greater*. The first of a pair jumps for one case or two cases, and the second for the other cases. The same holds for the sign of a value: it is $<0$, $=0$ or $>0$. $\square$
 
 **Example P7.3.46.** CI is *equal*. JL does not jump and JGE jumps. JE jumps and JNE does not. JG does not jump and JLE jumps. Exactly one of each pair.
 
@@ -68,9 +68,9 @@ Lean: `TAOCP.MIX.Word.shiftLeftA`, `TAOCP.MIX.Word.shiftRightA`, `TAOCP.MIX.Word
 
 **Theorem P7.3.48 (shifts are arithmetic).** Let $m$ be the magnitude of A and $N = m\,b^5 + m_X$ the magnitude of the row A X. SLA by $k$ gives the magnitude $m\,b^k \bmod b^5$. SRA by $k$ gives $\lfloor m / b^k \rfloor$. SLAX by $k$ gives $N b^k \bmod b^{10}$. SRAX by $k$ gives $\lfloor N / b^k \rfloor$. SLC by $k$ with $r = k \bmod 10$ gives $(N b^r \bmod b^{10}) + \lfloor N / b^{10-r} \rfloor$.
 
-*Proof.* In radix $b$ a left shift by $k$ places is the product with $b^k$, and the places that pass the left end are the digits of the multiple of $b^5$, or of $b^{10}$, that the remainder removes. A right shift by $k$ places drops the $k$ low digits, which is the floor of the quotient by $b^k$. For the turn, write $N$ as the row $n_1 n_2 \dots n_{10}$. The number $N b^r \bmod b^{10}$ is the row $n_{r+1} \dots n_{10} 0 \dots 0$ with $r$ zeros, and $\lfloor N / b^{10-r} \rfloor$ is the row $n_1 \dots n_r$ as a number, which is below $b^r$. The sum is the row $n_{r+1} \dots n_{10} n_1 \dots n_r$. $\square$
+*Proof.* A shift is a multiplication or a division by a power of $b$. In radix $b$ a left shift by $k$ places is the product with $b^k$, and the places that pass the left end are the digits of the multiple of $b^5$, or of $b^{10}$, that the remainder removes. A right shift by $k$ places drops the $k$ low digits, which is the floor of the quotient by $b^k$. For the turn, write $N$ as the row $n_1 n_2 \dots n_{10}$. The number $N b^r \bmod b^{10}$ is the row $n_{r+1} \dots n_{10} 0 \dots 0$ with $r$ zeros, and $\lfloor N / b^{10-r} \rfloor$ is the row $n_1 \dots n_r$ as a number, which is below $b^r$. The sum is the row $n_{r+1} \dots n_{10} n_1 \dots n_r$. $\square$
 
-**Example P7.3.49.** Take $b = 64$ and the row A X $= (+\,|\,3\,|\,1\,|\,4\,|\,1\,|\,5\,|)\,(-\,|\,9\,|\,2\,|\,6\,|\,5\,|\,3\,|)$. SLAX $2$ gives $(+\,|\,4\,|\,1\,|\,5\,|\,9\,|\,2\,|)\,(-\,|\,6\,|\,5\,|\,3\,|\,0\,|\,0\,|)$. SRAX $3$ gives $(+\,|\,0\,|\,0\,|\,0\,|\,3\,|\,1\,|)\,(-\,|\,4\,|\,1\,|\,5\,|\,9\,|\,2\,|)$. SLC $4$ gives $(+\,|\,5\,|\,9\,|\,2\,|\,6\,|\,5\,|)\,(-\,|\,3\,|\,3\,|\,1\,|\,4\,|\,1\,|)$. SLA $1$ on A alone gives $+\,|\,1\,|\,4\,|\,1\,|\,5\,|\,0$ and SRA $2$ on A alone gives $+\,|\,0\,|\,0\,|\,3\,|\,1\,|\,4$.
+**Example P7.3.49.** Each of the shifts below starts from the same row, and the signs stay where they are. Take $b = 64$ and the row A X $= (+\,|\,3\,|\,1\,|\,4\,|\,1\,|\,5\,|)\,(-\,|\,9\,|\,2\,|\,6\,|\,5\,|\,3\,|)$. SLAX $2$ gives $(+\,|\,4\,|\,1\,|\,5\,|\,9\,|\,2\,|)\,(-\,|\,6\,|\,5\,|\,3\,|\,0\,|\,0\,|)$. SRAX $3$ gives $(+\,|\,0\,|\,0\,|\,0\,|\,3\,|\,1\,|)\,(-\,|\,4\,|\,1\,|\,5\,|\,9\,|\,2\,|)$. SLC $4$ gives $(+\,|\,5\,|\,9\,|\,2\,|\,6\,|\,5\,|)\,(-\,|\,3\,|\,3\,|\,1\,|\,4\,|\,1\,|)$. SLA $1$ on A alone gives $+\,|\,1\,|\,4\,|\,1\,|\,5\,|\,0$ and SRA $2$ on A alone gives $+\,|\,0\,|\,0\,|\,3\,|\,1\,|\,4$.
 
 **Theorem P7.3.50 (rotations).** SLC by $10$ is the identity. SRC by $k$ equals SLC by $10 - (k \bmod 10)$. If SLC by $k$ is followed by SRC by $k$, the row is the same as before.
 
@@ -78,19 +78,23 @@ Lean: `TAOCP.MIX.Word.shiftLeftA`, `TAOCP.MIX.Word.shiftRightA`, `TAOCP.MIX.Word
 
 **Example P7.3.51.** The row $3\,1\,4\,1\,5\,9\,2\,6\,5\,3$ under SRC $4$ gives $2\,6\,5\,3\,3\,1\,4\,1\,5\,9$, the same as SLC $6$. The time of each shift is $2u$ and does not depend on $M$.
 
+MOVE copies a block in one instruction, and the order of its single steps decides what happens when source and destination overlap.
+
 **Definition P7.3.52 (MOVE).** The instruction MOVE $M(F)$ copies $F$ words, one after the other, from the cells $M, M + 1, \dots$ to the cells $d, d + 1, \dots$, where $d$ is the value of I1 when the instruction starts. After the copy I1 holds $d + F$. The byte $F$ is a number from $0$ to $b - 1$, not a field specification. The time is $1 + 2F$ units.
 
 Lean: `TAOCP.MIX.State.moveWords` copies the words one at a time, and `TAOCP.MIX.State.execMove` adds $F$ to I1. The time is `TAOCP.MIX.Instr.time_move`.
 
 **Theorem P7.3.53 (MOVE on blocks that do not overlap or that overlap on the safe side).** Let $s = d - M$. If $s \le 0$ or $s \ge F$, then after MOVE the cell $d + k$ holds the old contents of the cell $M + k$ for $0 \le k < F$.
 
-*Proof.* If $s \ge F$ the blocks are disjoint, and no write changes a cell that a later step reads. If $s = 0$ nothing changes. Let $s < 0$. At step $k$ the cell $M + k$ is read. It could have been written by a step $j$ with $d + j = M + k$, that is $j = k - s > k$. This step has not run yet, so the cell holds its old contents. $\square$
+*Proof.* The question is whether a step reads a cell that an earlier step has written. If $s \ge F$ the blocks are disjoint, and no write changes a cell that a later step reads. If $s = 0$ nothing changes. Let $s < 0$. At step $k$ the cell $M + k$ is read. It could have been written by a step $j$ with $d + j = M + k$, that is $j = k - s > k$. This step has not run yet, so the cell holds its old contents. $\square$
 
 **Theorem P7.3.54 (MOVE with an overlap, the smear).** If $0 < s < F$, then after MOVE the cell $d + k$ holds the old contents of the cell $M + (k \bmod s)$ for $0 \le k < F$.
 
-*Proof.* By strong induction on $k$. For $k < s$ the cell $M + k$ has not been written, since the steps before $k$ write the cells $d, \dots, d + k - 1$, which start at $M + s > M + k$. So step $k$ copies the old contents of $M + k$, and $k \bmod s = k$. For $k \ge s$ the cell $M + k = d + (k - s)$ was written at step $k - s$, and the step $k$ reads it after that. By the hypothesis that holds for $k - s$, this cell holds the old contents of $M + ((k - s) \bmod s) = M + (k \bmod s)$. The step $k$ copies it. $\square$
+*Proof.* After the first $s$ steps every step reads a cell that an earlier step has written, so the first $s$ words repeat. The proof is a strong induction on $k$. For $k < s$ the cell $M + k$ has not been written, since the steps before $k$ write the cells $d, \dots, d + k - 1$, which start at $M + s > M + k$. So step $k$ copies the old contents of $M + k$, and $k \bmod s = k$. For $k \ge s$ the cell $M + k = d + (k - s)$ was written at step $k - s$, and the step $k$ reads it after that. By the hypothesis that holds for $k - s$, this cell holds the old contents of $M + ((k - s) \bmod s) = M + (k \bmod s)$. The step $k$ copies it. $\square$
 
 **Example P7.3.55.** The cells $1000$ to $1004$ hold $1, 2, 3, 4, 5$. With I1 $= 1001$ the instruction MOVE $1000(3)$ has $s = 1$, $F = 3$. Every new cell holds the old contents of the cell $1000$ since $k \bmod 1 = 0$. The cells become $1, 1, 1, 1, 5$ and I1 becomes $1004$. The time is $1 + 6 = 7$. With I1 $= 999$ the same instruction has $s = -1$ and gives the cells $999$ to $1004$ as $1, 2, 3, 3, 4, 5$, a correct copy.
+
+Numbers are kept in radix $b$ and printed in radix $10$, and NUM and CHAR convert between the two.
 
 **Definition P7.3.56 (NUM and CHAR).** The instruction NUM ($C = 5$, $F = 0$) reads the ten bytes of A X as ten decimal digits, each byte counting as its value modulo $10$, and it puts the number of these digits in A, with the sign of A. If the number is at least $b^5$, OV goes on and A holds the number modulo $b^5$. The instruction CHAR ($F = 1$) takes the magnitude of A as a number with ten decimal digits and puts the character code $30 + d$ of each digit $d$ in a byte: the first five in A and the last five in X. The signs stay. Each takes $10u$.
 
@@ -100,7 +104,7 @@ Lean: `TAOCP.MIX.Word.num`, `TAOCP.MIX.Word.numeric` (the number that the bytes 
 
 **Theorem P7.3.58 (NUM undoes CHAR).** For each value of A, NUM run after CHAR gives A the same magnitude and the same sign, and OV is not set.
 
-*Proof.* The magnitude $m$ of A is below $b^5 \le 100^5 = 10^{10}$, so CHAR writes its ten decimal digits $d_1 \dots d_{10}$ with leading zeros. The code of $d_i$ is $30 + d_i$, and $(30 + d_i) \bmod 10 = d_i$. NUM reads these digits and forms $\sum d_i 10^{10-i} = m$. Since $m < b^5$, there is no overflow. The sign of A stays through both. $\square$
+*Proof.* Ten decimal digits are enough for every word. The magnitude $m$ of A is below $b^5 \le 100^5 = 10^{10}$, so CHAR writes its ten decimal digits $d_1 \dots d_{10}$ with leading zeros. The code of $d_i$ is $30 + d_i$, and $(30 + d_i) \bmod 10 = d_i$. NUM reads these digits and forms $\sum d_i 10^{10-i} = m$. Since $m < b^5$, there is no overflow. The sign of A stays through both. $\square$
 
 **Definition P7.3.59 (input and output).** The instructions IN, OUT, IOC, JBUS and JRED ($C = 34$ to $38$) work with the devices numbered from $0$ to $20$: tapes, disks, a card reader, a card punch, a printer and others. Each device has a block of fixed size, for example $100$ words for a tape and $24$ words for the printer. The time of an instruction is $1u$, and the device works in parallel with the program. A later instruction on the same device waits until it is free. The model of the project does not run these instructions and stops with the fault *io*.
 
@@ -112,11 +116,13 @@ Lean: `TAOCP.MIX.Fault.io`, the reason of the stop in `TAOCP.MIX.State.exec` for
 
 **A count loop.** The two instructions ENT1 $10$ and then a loop of DEC1 $1$ and J1P $L$, where $L$ is the cell of the DEC1, run ENT1 once and the pair ten times. The time is $1 + 10(1 + 1) = 21$ units. The last J1P does not jump, since I1 is $0$. The register J holds the address after the last J1P that jumped, which is the address of the cell after J1P.
 
-**Shifts as multiplication.** A holds $+5$. SLA $2$ gives $5 \cdot 64^2 = 20480$. SLA $5$ gives $5 \cdot 64^5 \bmod 64^5 = 0$, so the value $5$ is lost with no sign of it in OV. Shifts do not set OV. A program that wants to know must test.
+**Shifts as multiplication.** A holds $+5$. SLA $2$ gives $5 \cdot 64^2 = 20480$. SLA $5$ gives $5 \cdot 64^5 \bmod 64^5 = 0$, so the value $5$ is lost with no sign of it in OV. Shifts do not set OV. A program that needs to know must test.
 
 **MOVE as a fill.** The cell $1000$ holds a word $w$ and the cells $1001$ to $1060$ are free. Put I1 $= 1001$ and run MOVE $1000(60)$. Here $s = 1$, so every new cell holds $w$. The time is $1 + 120 = 121$ for a fill of $60$ cells, two units for each cell and one for the call.
 
 ### Exercises
+
+Exercises 1 to 5, 8, 10 and 12 trace jumps, shifts, MOVE and CHAR on concrete data, and Exercise 9 asks for a program. Exercises 6, 7 and 11 prove properties of shifts and of the conversion pair.
 
 1. [10] The instruction JMP in the cell $3020$ jumps to $3500$. What do $p$ and J hold afterwards for $b = 64$?
 2. [10] A holds $-0$. Which of JAN, JAZ, JAP, JANN, JANZ and JANP jump?
@@ -133,8 +139,8 @@ Lean: `TAOCP.MIX.Fault.io`, the reason of the stop in `TAOCP.MIX.State.exec` for
 
 ### Lean
 
-The jumps, shifts and MOVE are in `TAOCP/MIX/Semantics.lean`: `State.jump`, `State.execJump`, `State.execRegJump`, `State.execShift`, `State.moveWords`, `State.execMove`, `State.execSpecial`. The pure functions on words are in `TAOCP/MIX/Ops.lean`. The project checks a few of these by `decide` in `TAOCP/MIX/Examples.lean`, for example the shifts and MOVE on small data. It states no theorem on the overlap of MOVE, nor on NUM and CHAR as inverse functions. Input and output are not run.
+The Lean model defines the jumps, the shifts and rotations, MOVE as a copy word by word, and NUM and CHAR, and it checks shifts and MOVE on small data by computation. The theorems on the toggle, on the overlap of MOVE and on NUM as the inverse of CHAR are not proved in Lean, and the input and output instructions are not run.
 
 ### Notes and history
 
-The jump that saves the return address in a register, and the shifts and rotations on a row of bytes, were common on the machines of the time. MOVE is a block copy in one instruction, which is rare on the machines of today. The smear of an overlapping MOVE is not an error of the machine. It is the result of copying word by word, and a program can use it to fill a block, as the example shows.
+The jump that saves the return address in a register, and the shifts and rotations on a row of bytes, were common on the machines of the time. MOVE is a block copy in one instruction. The smear of an overlapping MOVE follows from copying word by word, and a program can use it to fill a block, as the example shows.
