@@ -19,7 +19,7 @@ A machine is hard to program in the numbers of its own words. Section 1.3.2 give
 
 Two programs show the language at work. The first finds the largest of $n$ numbers, and its running time depends on the data through the quantity $A$ of Section 1.2.10, the number of times that the largest value so far changes. The second finds the first 500 primes by trial division and prints them, and it needs a table, literal constants and the output instructions. In both, the time is the sum over the lines of the time of the instruction times the number of runs of the line, so an analysis comes down to finding the number of runs of each line.
 
-The reader needs the machine of Section 1.3.1, the notation of Section 1.1 and the integers of Section 1.2.4. The listings below solve the two problems by the methods of the section but are written for the handbook, so their times differ from those of Knuth's listings. Each count is derived from the structure of the loops, and the totals for the table of primes also agree with a direct count of the divisions that the algorithm makes for $L=500$.
+The reader needs the machine of Section 1.3.1, the notation of Section 1.1 and the integers of Section 1.2.4. The listings below solve the two problems by the methods of the section but are written for the handbook, so their times differ from those of Knuth's listings. Every frequency follows from the structure of the loops, in terms of a few counts that depend on the data. For the table of $500$ primes these counts are $1784$ odd candidates, $1286$ of them composite, and $9538$ trial divisions, of which $5812$ fall on the $498$ odd primes and $3726$ on the composites.
 
 ### The ideas
 
@@ -102,7 +102,7 @@ Addresses are seldom a single number: a program wants $T+N*2$ or $*+7$. The lang
 
 Node: 1.3.2-def-expression · Lean: `TAOCP.MIX.Asm.Expr`, `TAOCP.MIX.Asm.Ctx.expr`, `TAOCP.MIX.Asm.Ctx.atom`, `TAOCP.MIX.Asm.Ctx.apply`
 
-Because there is no precedence, $2 + 3 * 4$ is not $14$ but $20$: the sum is formed first. A programmer who wants the other order writes the product first, $3 * 4 + 2$. The double slash gives a fraction as a word. The point is at the left of the word, so $1//4$ is the word with the value one fourth of $b^5$. The colon makes a field code from two numbers, which is how an F-part is written.
+Because there is no precedence, $2 + 3 * 4$ is not $14$ but $20$: the sum is formed first. A programmer who wants the other order writes the product first, $3 * 4 + 2$. The double slash gives the fraction $a/c$ as a word. The point is at the left of the word, so $1//4$ is the word with the value one fourth of $b^5$. The colon makes a field code from two numbers, which is how an F-part is written.
 
 Let the location counter be $3005$ at the line, with $N = 5$ and $T = 1000$. The table shows the value of each expression with its steps, so that the left to right order can be seen at work.
 
@@ -229,9 +229,7 @@ Node: 1.3.2-def-local · Lean: `TAOCP.MIX.Asm.localKind`, `TAOCP.MIX.Asm.Syms.lo
 
 Most labels of a program are used in one place a few lines away, for a short jump or a loop. A local symbol lets the programmer reuse the same short name in many places. The letters B and F stand for backward and forward, and they say which of the lines $d$H is meant. A line that defines $d$H and also uses $d$F, as the first line of the fragment below does, refers to the next line $d$H and not to itself.
 
-In the fragment of the ORIG example, the line at $100$ is 2H and has the address 2F. The nearest 2H below it is the line at $103$, so the word at $100$ has the address $103 = 1 \cdot 64 + 39$. The line JMP 2B at $102$ has the nearest 2H above it at $100$, so its address is $100 = 1 \cdot 64 + 36$. In the first example the line J1P 1B at $3004$ has the nearest 1H at $3002$, which is the address $46\;58$.
-
-Each case is settled by finding the nearest line of the right name in the right direction. For 2F at $100$, the only line below $100$ with the field 2H is the one at $103$, so the value is $103$. For 2B at $102$, the lines above $102$ with 2H are at $100$ only, since the line at $103$ is below, so the value is $100$. For 1B at $3004$, the only line 1H is at $3002$.
+In the fragment of the ORIG example, the line at $100$ is 2H and has the address 2F. The nearest 2H below it is the line at $103$, so the word at $100$ has the address $103 = 1 \cdot 64 + 39$. The line JMP 2B at $102$ has the nearest 2H above it at $100$, so its address is $100 = 1 \cdot 64 + 36$. The line at $103$ is also 2H, but it lies below $102$, so the direction letter B excludes it. In the first example the line J1P 1B at $3004$ has the nearest 1H at $3002$, which is the address $46\;58$.
 
 One restriction remains, and the assembler needs it: it concerns names that are used before their definition.
 
@@ -241,9 +239,7 @@ Node: 1.3.2-def-future · Lean: `TAOCP.MIX.Asm.pass1`, `TAOCP.MIX.Asm.slotWord`
 
 When the assembler reads the lines from the first to the last, a future reference has no value yet. If such a symbol were an operand, the value of the expression would have to wait, and if it were in an ORIG line, the counter would not be known and the values of all the next symbols would have to wait as well. The rule rules out both, and the next theorem says what it buys.
 
-The line JMP DONE, which comes before the line DONE, is correct. The lines ENT1 DONE-2 and CON DONE are not correct if DONE is not yet defined, because the symbol is an operand in the first one and the address of a CON line in the second one. The line ORIG DONE before the definition of DONE is not correct, and the line ORIG DONE after the definition is correct.
-
-Each case follows from the rule. A lone future symbol in the $A$-part of JMP is allowed. In an expression, a CON address or an ORIG address it is not.
+The line JMP DONE, which comes before the line DONE, is correct. The lines ENT1 DONE-2 and CON DONE are not correct if DONE is not yet defined, because the symbol is an operand in the first one and the address of a CON line in the second one. The line ORIG DONE before the definition of DONE is not correct, and the line ORIG DONE after the definition is correct, since DONE is then a defined symbol and no longer a future reference.
 
 The rules on symbols, expressions and future references were chosen for one purpose, and that purpose can be stated as a theorem.
 
@@ -283,9 +279,7 @@ Node: 1.3.2-def-end · Lean: `TAOCP.MIX.Asm.assemble`, `TAOCP.MIX.Asm.Source.pro
 
 The line END does two things. It says where the loader must start the program, and it tells the assembler that no more lines follow, so the assembler may make the words that it owes. The start is often the first instruction, but it need not be: the first example has its words of data after the code, and the start is the label BEG.
 
-In the first example, END BEG has the W-value $3000$, whose $(4:5)$ field is $3000$, so the program starts at $3000$. The assembler adds one word for the literal $10$ at $3011$. In the program of primes, END BEGIN starts at $3000$ and the three literals take $3032$ to $3034$.
-
-In the first example the lines make the words $3000$ to $3010$ and the literal makes $3011$, so the first location after the inserted word is $3012$.
+In the first example, END BEG has the W-value $3000$, whose $(4:5)$ field is $3000$, so the program starts at $3000$. The assembler adds one word for the literal $10$ at $3011$. Since the lines make the words $3000$ to $3010$ and the literal makes $3011$, a symbol in the field LOC of this END line would have the value $3012$. In the program of primes, END BEGIN starts at $3000$ and the three literals take $3032$ to $3034$.
 
 ### Algorithms and programs
 
@@ -345,7 +339,7 @@ The answer is rA $= 9$ and $\mathrm{rI}_2 = 3$, which is the place of the number
 
 That the subroutine is correct rests on an invariant about the moment when control reaches LOOP. Let $k$ be the value of $\mathrm{rI}_1$ when control arrives at LOOP, before DEC1. The invariant is that for $1 \le k \le n$ at that moment, rA is the largest of $X[k], \ldots, X[n]$, and $\mathrm{rI}_2$ is the largest index $j$ with $k \le j \le n$ and $X[j]$ equal to rA. Induction on the arrivals at LOOP proves it.
 
-At the first arrival $k = n$, the lines at $3001$ and $3002$ have set $\mathrm{rI}_2 = n$ and $\mathrm{rA} = X[n]$, and the invariant holds. Suppose that it holds for $k$. The line DEC1 makes $\mathrm{rI}_1 = k - 1$. If $k - 1 = 0$, the line J1Z jumps to EX, and the invariant for $k = 1$ says that rA is the largest of all $n$ numbers and $\mathrm{rI}_2$ is the largest index of it, which is the answer. Otherwise the line CMPA compares rA with $X[k - 1]$. If $\mathrm{rA} \ge X[k - 1]$, JGE goes back, rA and $\mathrm{rI}_2$ do not change, and the invariant holds for $k - 1$: the largest value is still rA, and the largest index of it is still $\mathrm{rI}_2$, since a tie with $X[k - 1]$ has a smaller index. If $\mathrm{rA} < X[k - 1]$, the lines at $3007$ and $3008$ set $\mathrm{rI}_2 = k - 1$ and $\mathrm{rA} = X[k - 1]$, and the invariant holds for $k - 1$ since $X[k - 1]$ is now the strict largest and has the only index. The jump JMP LOOP goes back.
+*Proof.* At the first arrival $k = n$, the lines at $3001$ and $3002$ have set $\mathrm{rI}_2 = n$ and $\mathrm{rA} = X[n]$, and the invariant holds. Suppose that it holds for $k$. The line DEC1 makes $\mathrm{rI}_1 = k - 1$. If $k - 1 = 0$, the line J1Z jumps to EX, and the invariant for $k = 1$ says that rA is the largest of all $n$ numbers and $\mathrm{rI}_2$ is the largest index of it, which is the answer. Otherwise the line CMPA compares rA with $X[k - 1]$. If $\mathrm{rA} \ge X[k - 1]$, JGE goes back, rA and $\mathrm{rI}_2$ do not change, and the invariant holds for $k - 1$: the largest value is still rA, and the largest index of it is still $\mathrm{rI}_2$, since a tie with $X[k - 1]$ has a smaller index. If $\mathrm{rA} < X[k - 1]$, the lines at $3007$ and $3008$ set $\mathrm{rI}_2 = k - 1$ and $\mathrm{rA} = X[k - 1]$, and the invariant holds for $k - 1$ since $X[k - 1]$ is now the strict largest and has the only index. The jump JMP LOOP goes back.
 
 The register $\mathrm{rI}_1$ decreases at each pass, so the loop stops after $n$ arrivals at LOOP. The first instruction STJ stores the return address in the line EX, so the last jump goes back to the caller. $\square$
 
@@ -383,7 +377,7 @@ The second program is a trial division, and the division must be shown correct a
 
 Node: Algorithm 1.3.2P · Lean: not yet stated
 
-Each odd candidate is divided by the odd primes already in the table, in order, and a prime that divides it settles the question at once. The loop also stops without a factor when the quotient is no larger than the divisor.
+Each odd candidate is divided by the odd primes already in the table, in order, and a prime that divides it settles the question at once. The loop also stops without a factor when the quotient is no larger than the divisor. Since the candidates are odd and the division by $2$ is skipped, no division by an even number is ever made.
 
 ```text
 FirstPrimes(L):                          -- L >= 2
@@ -403,15 +397,13 @@ IsPrime(n, P):                           -- n >= 5 odd, P holds the primes < n
     k := k + 1
 ```
 
-The test of the quotient is what ends the loop for a prime. If $q \le p$ for a divisor $p$ with a nonzero remainder, then $n < (p + 1)^2$, and a composite $n$ would have a prime factor not larger than $p$, which the earlier divisions have excluded. So the algorithm never divides by an even number, and it never needs a square root.
+The test of the quotient is what ends the loop for a prime. If $q \le p$ for a divisor $p$ with a nonzero remainder, then $n < (p + 1)^2$, and a composite $n$ would have a prime factor not larger than $p$, which the earlier divisions have excluded. So the quotient, which the division yields anyway, takes the place of a square root.
 
 The table starts as $2, 3$. For $n = 5$, the divisor $P[2] = 3$ gives $q = 1$ and $r = 2$, so $q \le 3$ and $5$ is prime. For $n = 9$, $q = 3$ and $r = 0$, so $9$ is not prime. For $n = 13$, the divisor $3$ gives $q = 4 > 3$ and $r = 1$, so $k$ becomes $3$, and the divisor $5$ gives $q = 2 \le 5$, so $13$ is prime. The case $13$ shows that the loop may need more than one divisor before the quotient test succeeds. For $L = 500$ the last entry is $P[500] = 3571$.
 
 The idea is that the table holds every prime below the candidate, so a composite candidate is caught by its least prime factor, and a prime is recognized as soon as the quotient is at most the divisor, because $n < (p + 1)^2$ leaves no room for a factor above $p$. The proof has four parts, an invariant of the outer loop and three facts about IsPrime. Let $\pi(x)$ be the number of primes $\le x$.
 
 *Proof.* First, the invariant. At each test of the condition $j < L$, the number $n$ is odd with $n \ge 3$, the table $P[1], \ldots, P[j]$ holds the primes $\le n$ in increasing order, and $j = \pi(n)$. This holds at the first test, with $n = 3$ and the table $2, 3$. Let it hold for $n$, with $j < L$. The number $n + 1$ is even and larger than $2$, so it is not prime. Hence the primes $\le n + 2$ are those $\le n$, with $n + 2$ added if $n + 2$ is prime. By the second and third parts below, IsPrime$(n + 2, P)$ returns true if and only if $n + 2$ is prime, and then the loop body appends it. So the invariant holds at the next test.
-
-(1) The invariant. At each test of the condition $j < L$, the number $n$ is odd with $n \ge 3$, the table $P[1], \ldots, P[j]$ holds the primes $\le n$ in increasing order, and $j = \pi(n)$. This holds at the first test, with $n = 3$ and the table $2, 3$. Let it hold for $n$, with $j < L$. The number $n + 1$ is even and larger than $2$, so it is not prime. Hence the primes $\le n + 2$ are those $\le n$, with $n + 2$ added if $n + 2$ is prime. By parts (2) and (3) below, IsPrime$(n + 2, P)$ returns true if and only if $n + 2$ is prime, and then the loop body appends it. So the invariant holds at the next test.
 
 Second, a zero remainder. Let $n \ge 5$ be odd, with all primes below $n$ in the table. If $r = 0$ for the divisor $p = P[k]$, then $p$ divides $n$ and $1 < p < n$, since $p$ is in the table and $n$ is not. So $n$ is composite, and the answer false is right.
 
@@ -487,7 +479,9 @@ A run with a small table shows the mechanism of the loops. Let $PL = 8$, so the 
 
 The values are $E = 8$ (the odd numbers $5, 7, \ldots, 19$), $D = 11$ (the lines of the table) and $c = 2$ (the numbers $9$ and $15$). The frequencies of the lines are $1$ for the five lines to $3004$, $8$ for NEXT and ENT3, $11$ for the five lines at TRY, $9$ for CMPA and JG, and $7$ for the four lines of FOUND. The time up to the fall into PRINT is $6 + 8 \cdot 2 + 11 \cdot 16 + 9 \cdot 3 + 7 \cdot 6 = 267$ u, and the table at the end is $2, 3, 5, 7, 11, 13, 17, 19$.
 
-The program follows Algorithm 1.3.2P. The first four lines put $2$ in $\mathrm{TAB}[1]$, $j = 1$ in $\mathrm{rI}_1$ and $n = 3$ in $\mathrm{rI}_2$, and JMP FOUND then stores $3$ as $\mathrm{TAB}[2]$ with $j = 2$, which completes the first line of FirstPrimes. The four lines at FOUND add one to $\mathrm{rI}_1$, store $\mathrm{rI}_2$ at $\mathrm{TAB} + \mathrm{rI}_1$ and test $j < L$: JL NEXT goes on to the next candidate, and otherwise control falls into PRINT. The line NEXT adds $2$ to $n$, and ENT3 sets $k = 1$.
+That the program computes the table of Algorithm 1.3.2P and prints it in $25$ lines is seen by matching its lines with the steps of the algorithm, first the setup, then the test of a candidate, then the printing.
+
+*Proof.* The first four lines put $2$ in $\mathrm{TAB}[1]$, $j = 1$ in $\mathrm{rI}_1$ and $n = 3$ in $\mathrm{rI}_2$, and JMP FOUND then stores $3$ as $\mathrm{TAB}[2]$ with $j = 2$, which completes the first line of FirstPrimes. The four lines at FOUND add one to $\mathrm{rI}_1$, store $\mathrm{rI}_2$ at $\mathrm{TAB} + \mathrm{rI}_1$ and test $j < L$: JL NEXT goes on to the next candidate, and otherwise control falls into PRINT. The line NEXT adds $2$ to $n$, and ENT3 sets $k = 1$.
 
 The lines at TRY are the loop of IsPrime. INC3 increases $k$, so the first divisor is $\mathrm{TAB}[2] = 3$. With $\mathrm{rA} = 0$ and $\mathrm{rX} = n$, the division by $\mathrm{TAB}[k]$ cannot overflow since $0 < \mathrm{TAB}[k]$, and it gives $q$ in rA and $r$ in rX. The line JXZ goes to NEXT if $r = 0$, which is the answer false. The lines CMPA and JG compare $q$ with the divisor. If $q$ is larger, JG goes back to TRY for the next divisor, and otherwise control falls into FOUND, which is the answer true.
 
@@ -499,7 +493,7 @@ With the program in hand, its time is a sum of products, and only three counts d
 
 Node: 1.3.2-anal-progP · Lean: not yet stated
 
-The division is the main cost: $12 \cdot 9538 = 114456$ u of the $183932$ u, which is about $62$ percent. The quantities $E$ and $c$ follow from the primes, and the count $D$ is found by running the algorithm. The count $D$ has no simple formula: the number of divisions for a prime $n$ is the number of odd primes up to the first one with $q \le p$, and for a composite it is the place of its smallest prime factor among the odd primes.
+The division is the main cost: $12 \cdot 9538 = 114456$ u of the $183932$ u, which is about $62$ percent. The quantities $E$ and $c$ follow from the primes alone, but $D$ has no simple formula and is a sum over the candidates: the number of divisions for a prime $n$ is the number of odd primes up to the first one with $q \le p$, and for a composite it is the place of its smallest prime factor among the odd primes.
 
 For $PL = 8$, the formula gives $6 \cdot 8 + 2 \cdot 8 + 19 \cdot 11 - 3 \cdot 2 = 48 + 16 + 209 - 6 = 267$, which agrees with the run above. For $PL = 500$, the formula gives $3000 + 3568 + 181222 - 3858 = 183932$.
 
@@ -535,7 +529,7 @@ The Lean development contains a model of the MIXAL assembler. A program is a lis
 
 The model differs from this chapter in several places. Because it reads twice, it does not state the theorem that one pass is enough. A symbol that is used and never defined is an error in the model, where the END line of this chapter adds a word with the content $0$. The model checks that every value fits in $b^5$, but it has no theorem about future references.
 
-For Program 1.3.2M the Lean files hold Knuth's listing at the addresses $3000$ to $3009$, not the listing of this chapter, and they show that the assembler turns the same program written as MIXAL lines into those words for $b = 64$ and for $b = 100$. They prove, for $1 \le n < 2000$, that the subroutine returns to its caller with the largest value in rA and its largest index in $\mathrm{rI}_2$, and that it takes $5 + 5n + 3A$ u, or $6 + 5n + 3A$ u with the call, where $A$ counts the changes of the largest value. Over the $n!$ orders of $n$ distinct numbers the mean time is then $5n + 2 + 3H_n$, by the count of changes of Section 1.2.10. The bound on $n$ keeps the data below the program, and the proofs use the program logic of the Lean development.
+For Program 1.3.2M the Lean files hold Knuth's listing at the addresses $3000$ to $3009$, not the listing of this chapter, and they show that the assembler turns the same program written as MIXAL lines into those words for $b = 64$ and for $b = 100$. They prove, for $1 \le n < 2000$, that the subroutine returns to its caller with the largest value in rA and its largest index in $\mathrm{rI}_2$, and that it takes $5 + 5n + 3A$ u, or $6 + 5n + 3A$ u with the call, where $A$ counts the changes of the largest value. Over the $n!$ orders of $n$ distinct numbers the mean time is then $5n + 2 + 3H_n$, by the count of changes of Section 1.2.10. The bound on $n$ keeps the data below the program, and the proofs use the program logic of the Lean development. The development also has a maximum program of its own, which runs in $6n + 3A$ u, and a general theorem that links a program to the algorithm that it implements.
 
 The listing of this chapter, with its time $5n + 4A + 3$, is not in the Lean files, and neither are the variance of the time, the theorem that one pass is enough, Program 1.3.2P and its running time.
 
