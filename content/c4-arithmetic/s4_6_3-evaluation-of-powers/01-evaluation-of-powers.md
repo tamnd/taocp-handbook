@@ -563,7 +563,7 @@ return chain, sorted                                         # ends with 2^A + x
 
 After round $i$, $c=2^{A-y_{i+1}}+x\sum_{j\le i}2^{y_j-y_{i+1}}$, as shown in the proof of Theorem F, and after round $v$ it is $2^A+xy$.
 
-For $x=3$, $y=5$, $A=5$ we have $x=2^1+2^0$ and $y=2^2+2^0$, so $n=32+15=47$. The powers up to $2^{A-y_1}=2^3$ are $1,2,4,8$, and after $2^{x_1}=2$ the number $2+1=3$ is written. Then $c=8$. Round $1$: $c=8+3=11$, then double $y_1-y_2=2$ times: $22,44$. Round $2$: $c=44+3=47$, and $y_2-y_3=0$ doublings. The sorted chain is $1,2,3,4,8,11,22,44,47$ with $8=5+2+2-1$ steps. The binary methods use $5+5-1=9$ steps for $47$, and $l(47)=8$, so this chain is a shortest one.
+Take $x=3$, $y=5$, $A=5$, so that $x=2^1+2^0$ and $y=2^2+2^0$ and $n=32+15=47$. The powers up to $2^{A-y_1}=2^3$ are $1,2,4,8$, and after $2^{x_1}=2$ the number $2+1=3$ is written. Then $c=8$. Round $1$: $c=8+3=11$, then double $y_1-y_2=2$ times: $22,44$. Round $2$: $c=44+3=47$, and $y_2-y_3=0$ doublings. The sorted chain is $1,2,3,4,8,11,22,44,47$ with $8=5+2+2-1$ steps. The binary methods use $5+5-1=9$ steps for $47$, and $l(47)=8$, so this chain is a shortest one.
 
 The cost is $(A-y_1)+(u-1)+\sum_i(1+y_i-y_{i+1})=A+u+v-1$.
 
