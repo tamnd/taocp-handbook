@@ -25,7 +25,7 @@ None of this needs convergence. A formal power series is a sequence of coefficie
 
 Each operation on sequences has a partner on series, and each partner is verified by looking at one coefficient. Adding sequences adds the series. Shifting the index multiplies by a power of $z$. A convolution of two sequences is the product of the series. The factor $c^n$ in the $n$th term is the change $z \to cz$, the factor $n$ is the operator $z\,d/dz$, and division by $n$ is an integral. Because of this dictionary a sum such as $\sum_{k \le n} a_k$ becomes the product with $1/(1-z)$, and a statement about all $n$ at once becomes one equation between functions.
 
-The table of series is the working set, and its entries are not independent. Each is obtained from earlier ones: the exponential from a differential equation, the Stirling series from their recurrences, and the series with a more general exponent from Lagrange's theorem. The proofs below keep to that order, so that later entries use only earlier ones.
+The table of series is the working set, and its entries are not independent: the exponential comes from a differential equation, the Stirling series from their recurrences, and the two series with a more general exponent from Lagrange's theorem, whose proof needs Cauchy's formula for a coefficient from the end of the table.
 
 ### Definitions, results and proofs
 
@@ -37,7 +37,7 @@ $$G(z) = a_0 + a_1 z + a_2 z^2 + \cdots = \sum_{n \ge 0} a_n z^n.$$
 
 Node: TA07MBSY30 · Lean: `TAOCP.ogf`, `TAOCP.S1_2_9.eq1`
 
-Because two series are equal when all coefficients agree, the map from sequences to series is one to one, since $[z^n]G = a_n$ by definition of equality, and $G$ carries the sequence and nothing else. Series are added and multiplied by the rules for polynomials, so they form a ring, and a series with constant term $1$ has an inverse in that ring. The Fibonacci numbers $0, 1, 1, 2, 3, 5, \ldots$ give the series $z + z^2 + 2z^3 + 3z^4 + 5z^5 + \cdots = z/(1 - z - z^2)$ of Section 1.2.8, a first example where a sequence with a recurrence has a series with a closed form.
+Distinct sequences give distinct series, so $G$ carries the sequence and nothing else. Series are added and multiplied by the rules for polynomials, so they form a ring, and a series with constant term $1$ has an inverse in that ring. The Fibonacci numbers $0, 1, 1, 2, 3, 5, \ldots$ give the series $z + z^2 + 2z^3 + 3z^4 + 5z^5 + \cdots = z/(1 - z - z^2)$ of Section 1.2.8, a first example where a sequence with a recurrence has a series with a closed form.
 
 The first operation is the simplest, and it says that the passage from sequences to series respects linear combinations.
 
@@ -81,7 +81,7 @@ $$\frac1{1-z} = 1 + z + z^2 + \cdots.$$
 
 Node: TAT7S423VY · Lean: `TAOCP.S1_2_9.eq5`
 
-This is the series of the constant sequence $1, 1, 1, \ldots$ and the most used entry of the table. The change $z \to cz$ turns it into the series $1/(1 - cz)$ of $1, c, c^2, \ldots$. For $z = \frac12$ the partial sums of $1 + \frac12 + \frac14 + \cdots$ approach $2 = 1/(1 - \frac12)$, and for $c = 3$ the series is $1/(1 - 3z) = 1 + 3z + 9z^2 + \cdots$.
+This is the series of the constant sequence $1, 1, 1, \ldots$ and the most used entry of the table. The change $z \to cz$ turns it into the series $1/(1 - cz)$ of $1, c, c^2, \ldots$; for $c = 3$ it is $1/(1 - 3z) = 1 + 3z + 9z^2 + \cdots$. Where the series converges the formal identity is also one between numbers: at $z = \frac12$ the partial sums of $1 + \frac12 + \frac14 + \cdots$ approach $2 = 1/(1 - \frac12)$.
 
 *Proof.* The idea is to shift the series and subtract it from itself. Let $G$ be the series of $1, 1, 1, \ldots$. By eq. (3), $zG$ is the series of $0, 1, 1, \ldots$, so $(1 - z)G$ has the coefficients $1, 0, 0, \ldots$ and $(1 - z)G = 1$. The series $1 - z$ has constant term $1$, so it has an inverse, and that inverse is $G$. $\square$
 
@@ -217,7 +217,7 @@ $$\ln \frac1{1-z} = z + \tfrac12 z^2 + \tfrac13 z^3 + \cdots = \sum_{k \ge 1} \f
 
 Node: TAXVG6PSGJ · Lean: `TAOCP.S1_2_9.lnInvOneSub`, `TAOCP.S1_2_9.eq17`, `TAOCP.S1_2_9.eq17_real`
 
-The logarithm of a series with constant term $1$ is the series with constant term $0$ whose derivative is $G'/G$. For $G = 1/(1-z)$ this derivative is $1/(1-z)$, so the logarithm is the integral of eq. (5). At $z = \frac12$ the value is $\ln 2 = 0.693147$, and the first four terms of the series already give $0.6823$.
+The logarithm of a series with constant term $1$ is the series with constant term $0$ whose derivative is $G'/G$. At $z = \frac12$ the value is $\ln 2 = 0.693147$, and the first four terms of the series already give $0.6823$.
 
 *Proof.* The idea is that two series with the same constant term and the same derivative are equal. Since $\ln \frac1{1-z} = -\ln (1-z)$ and the derivative of $\ln (1-z)$ is $-1/(1-z)$, the left side has derivative $\frac{1}{1-z}$. By eq. (15) the integral of $\sum z^n$ is $\sum z^{k}/k$, which also has derivative $1/(1-z)$. Both sides have constant term $0$, so they are equal. $\square$
 
@@ -289,7 +289,7 @@ $$(e^z - 1)^n = z^n + \frac1{n+1} \Bigl\{ {n+1 \atop n} \Bigr\} z^{n+1} + \cdots
 
 Node: TAZVKN94SN · Lean: `TAOCP.S1_2_9.eq23`, `TAOCP.S1_2_9.coeff_exp_sub_one_pow`
 
-The numbers $\{k, n\}$ are the Stirling numbers of the second kind, the numbers of partitions of a $k$-element set into $n$ nonempty subsets. The theorem says that $(e^z-1)^n / n!$ is their exponential generating function in $k$, and the first two terms displayed are the start of the sum (exercise 1.2.9-5). For $n = 2$ one finds $(e^z - 1)^2 = z^2 + z^3 + \frac7{12} z^4 + \cdots$, since $\{2, 2\} = 1$, $\{3, 2\} = 3$ and $\{4, 2\} = 7$ give $2! \cdot \{k, 2\} / k!$ equal to $1$, $\frac66 = 1$ and $\frac{14}{24} = \frac7{12}$. The second term of the displayed form is $\frac13 \{3, 2\} = 1$, which agrees.
+The numbers $\{k, n\}$ are the Stirling numbers of the second kind, the numbers of partitions of a $k$-element set into $n$ nonempty subsets. The theorem says that $(e^z-1)^n / n!$ is their exponential generating function in $k$, and the first two terms displayed are the start of the sum (exercise 1.2.9-5). For $n = 2$ one finds $(e^z - 1)^2 = z^2 + z^3 + \frac7{12} z^4 + \cdots$, since $\{2, 2\} = 1$, $\{3, 2\} = 3$ and $\{4, 2\} = 7$ give $2! \cdot \{k, 2\} / k!$ equal to $1$, $\frac66 = 1$ and $\frac{14}{24} = \frac7{12}$.
 
 *Proof.* The idea is that both sides satisfy the same first order differential equation in $z$ with the same starting value, which determines them step by step in $n$. Let $M_n(z) = \sum_k \{k, n\} z^k / k!$. The recurrence $\{k+1, n\} = n \{k, n\} + \{k, n-1\}$ and eq. (14) give $M_n' = \sum_k \{k+1, n\} z^k/k! = n M_n + M_{n-1}$. Put $N_n = (e^z - 1)^n / n!$. Its derivative is $e^z (e^z - 1)^{n-1} / (n-1)! = ((e^z - 1) + 1)(e^z-1)^{n-1}/(n-1)! = n N_n + N_{n-1}$. So both sequences obey the same equation. For $n = 0$, $M_0 = 1 = N_0$ since $\{k, 0\} = 0$ for $k > 0$. Suppose $M_{n-1} = N_{n-1}$ for some $n \ge 1$. Then $M_n$ and $N_n$ both solve $y' = n y + N_{n-1}$ with $y(0) = 0$. Their difference $D$ has $D' = nD$ and $D(0) = 0$, so each coefficient of $D$ is $0$ by induction on the degree. Hence $M_n = N_n$, which is the claim. $\square$
 
@@ -333,7 +333,7 @@ $$z (z + 1) \cdots (z + n - 1) = \sum_k \Bigl[ {n \atop k} \Bigr] z^k.$$
 
 Node: TAHV8R3EM0 · Lean: `TAOCP.S1_2_9.eq27`
 
-This is an identity between polynomials, and it says that the Stirling numbers of the first kind are the coefficients of the rising power of $z$. For $n = 3$ one has $z (z+1)(z+2) = z^3 + 3z^2 + 2z$. The coefficients $[3, 3] = 1$, $[3, 2] = 3$ and $[3, 1] = 2$ are the numbers of permutations of three objects with three, two and one cycle, and they add up to $3! = 6$.
+For $n = 3$ one has $z (z+1)(z+2) = z^3 + 3z^2 + 2z$. The coefficients $[3, 3] = 1$, $[3, 2] = 3$ and $[3, 1] = 2$ are the numbers of permutations of three objects with three, two and one cycle, and they add up to $3! = 6$.
 
 *Proof.* The proof is an induction on $n$ that multiplies by one more factor. For $n = 0$ the product is $1 = [0, 0]$. Suppose that the identity holds for $n$, and multiply by $(z + n)$. The coefficient of $z^k$ in $(z + n) \sum_j [n, j] z^j$ is $[n, k-1] + n [n, k]$, which is $[n+1, k]$ by the recurrence of the first kind. $\square$
 
@@ -387,7 +387,7 @@ $$[z^n] G(z) = \frac1{2\pi i} \oint_{|z| = r} \frac{G(z)\,dz}{z^{n+1}}.$$
 
 Node: TA5HXMXEAY · Lean: not yet stated
 
-An integral over a circle picks one coefficient out of the function, which is why it is used mostly to estimate coefficients. As a test, let $G = 1/(1 - z - z^2)$ and $n = 3$, and take $r = 0.4$, which is smaller than the radius of convergence $1/\phi = 0.618$. A numerical integral with 4000 equally spaced points on the circle gives $3.000000$ to six places, and $[z^3] G = F_4 = 3$.
+An integral over a circle picks one coefficient out of the function, which is why it is used mostly to estimate coefficients. For a numerical test let $G = 1/(1 - z - z^2)$ and $n = 3$, and take $r = 0.4$, which is smaller than the radius of convergence $1/\phi = 0.618$. The average of $G(z) z^{-3}$ over $4000$ equally spaced points of the circle is $3.000000$ to six places, and $[z^3] G = F_4 = 3$; the agreement is so close because such an average differs from $a_3$ only by the terms $a_{3 + 4000j} r^{4000j}$ with $j \ge 1$.
 
 *Proof.* The idea is that the integral of a power of $z$ over a circle around $0$ vanishes unless the power is $-1$. For $|z| = r < |z_0|$ the series converges uniformly, so the integral of the sum is the sum of the integrals. The integral of $z^m$ over the circle is $0$ for each integer $m \ne -1$, since $z^m$ has the antiderivative $z^{m+1}/(m+1)$. For $m = -1$ the parametrization $z = r e^{i\theta}$ gives $\int_{-\pi}^{\pi} (r e^{i\theta})^{-1} d(r e^{i\theta}) = i \int_{-\pi}^{\pi} d\theta = 2\pi i$. Hence $\oint G(z) z^{-n-1} dz = \sum_k a_k \oint z^{k - n - 1} dz = 2\pi i \, a_n$. $\square$
 
@@ -419,7 +419,7 @@ $$G(z) = 1 + h_1 z + h_2 z^2 + \cdots = \sum_{k \ge 0} h_k z^k.$$
 
 Node: TAZJA16JA6 · Lean: `TAOCP.S1_2_9.hSeries`, `TAOCP.S1_2_9.hh`
 
-This is the series of the sequence $h_0, h_1, h_2, \ldots$ with the numbers $x_1, \ldots, x_n$ as parameters. Its constant term is $1$, so its logarithm exists, and that is what makes the next step possible. For $n = 1$ and $x_1 = 1$ one has $h_m = 1$ and $G = 1/(1-z)$, and for $x = (1, 2, 3)$ one has $G = 1 + 6z + 25 z^2 + 90 z^3 + 301 z^4 + 966 z^5 + \cdots$.
+The numbers $x_1, \ldots, x_n$ are parameters of the series. Its constant term is $1$, so its logarithm exists, and eq. (37) rests on that. For $n = 1$ and $x_1 = 1$ one has $h_m = 1$ and $G = 1/(1-z)$, and for $x = (1, 2, 3)$ one has $G = 1 + 6z + 25 z^2 + 90 z^3 + 301 z^4 + 966 z^5 + \cdots$.
 
 **Theorem C1.1.2.9.36 (the product form, TAOCP eq. 1.2.9(36)).**
 
@@ -427,7 +427,7 @@ $$G(z) = \frac1{(1 - x_1 z)(1 - x_2 z) \cdots (1 - x_n z)}.$$
 
 Node: TAZRSZ59NG · Lean: `TAOCP.S1_2_9.eq36`
 
-The product form shows that $G$ is $1$ over a polynomial in $z$ of degree at most $n$. By eq. (5) with the change $z \to x_k z$, each factor $1/(1 - x_k z)$ generates the powers of $x_k$, and the product of the $n$ series collects, for each monomial, one term of the sum. For $x = (1, 2, 3)$ the product $1/((1-z)(1-2z)(1-3z)) = 1 + 6z + 25z^2 + 90z^3 + \cdots$ agrees with the series above, and its coefficient of $z^2$ is $h_2 = 25$.
+The product form shows that $G$ is $1$ over a polynomial in $z$ of degree at most $n$. For $x = (1, 2, 3)$ the product $1/((1-z)(1-2z)(1-3z)) = 1 + 6z + 25z^2 + 90z^3 + \cdots$ agrees with the series above.
 
 *Proof.* The idea is that choosing a power of $x_k$ from each factor is the same as choosing a monomial. By eq. (5) with $z \to x_k z$, $1/(1 - x_k z) = \sum_{e \ge 0} x_k^e z^e$. By eq. (9) for a finite product, the coefficient of $z^m$ in the product of the $n$ series is the sum of $x_1^{e_1} \cdots x_n^{e_n}$ over all $e_1 + \cdots + e_n = m$, so it contains each monomial of degree $m$ once. A product $x_{j_1} \cdots x_{j_m}$ with $j_1 \le \cdots \le j_m$ is the monomial with exponents $e_i$ equal to the number of $j$'s equal to $i$, so the sum is $h_m$. $\square$
 
@@ -439,7 +439,7 @@ $$\ln G(z) = \ln \frac1{1 - x_1 z} + \cdots + \ln \frac1{1 - x_n z} = \sum_{k \g
 
 Node: TAWHSX3VCR · Lean: `TAOCP.S1_2_9.derivative_hSeries`
 
-The logarithm turns a product into a sum, and each logarithm is a series by eq. (17) with $x_j z$ in place of $z$. The sum over $j$ of the coefficient $x_j^k/k$ is $S_k / k$, so the logarithm of $G$ is written with the power sums alone. For $x = (1, 2, 3)$ the coefficient of $z$ in $\ln G$ is $S_1 = 6$, and that of $z^2$ is $S_2/2 = 7$; a direct expansion confirms this, since $\ln (1 + 6z + 25z^2 + \cdots) = 6z + 25z^2 - \frac12 (6z)^2 + \cdots = 6z + 7z^2 + \cdots$.
+So the logarithm of $G$ is written with the power sums alone, and the coefficient of $z^k$ is $S_k/k$. For $x = (1, 2, 3)$ the coefficient of $z$ in $\ln G$ is $S_1 = 6$, and that of $z^2$ is $S_2/2 = 7$; a direct expansion confirms this, since $\ln (1 + 6z + 25z^2 + \cdots) = 6z + 25z^2 - \frac12 (6z)^2 + \cdots = 6z + 7z^2 + \cdots$.
 
 *Proof.* The logarithm of a product of series with constant term $1$ is the sum of the logarithms, since both sides have constant term $0$ and the derivative of the logarithm of $G$ is $G'/G$, which is additive over products by the product rule. Then eq. (17) gives $\ln \frac1{1 - x_j z} = \sum_k x_j^k z^k / k$, and the sum over $j$ is $\sum_k S_k z^k / k$. $\square$
 
@@ -463,7 +463,7 @@ $$h_n = \frac1n (S_1 h_{n-1} + S_2 h_{n-2} + \cdots + S_n h_0).$$
 
 Node: TA27DQ7W0M · Lean: `TAOCP.S1_2_9.eq39`
 
-The recurrence computes $h_n$ from the earlier values and is cheaper than the sum over partitions. It also works in the other direction, giving $S_n$ from the $h$'s: $S_1 = h_1$, $S_2 = 2h_2 - h_1^2$ and $S_3 = 3h_3 - 3h_1 h_2 + h_1^3$ (exercise 1.2.9-11). It is one form of Newton's identities between power sums and symmetric functions. For $x = (1, 2, 3)$ with $S = 6, 14, 36, 98$ one finds $h_1 = 6$, $h_2 = \frac12 (6 \cdot 6 + 14) = 25$, $h_3 = \frac13 (6 \cdot 25 + 14 \cdot 6 + 36) = \frac{270}3 = 90$, $h_4 = \frac14 (6 \cdot 90 + 14 \cdot 25 + 36 \cdot 6 + 98) = \frac{1204}4 = 301$ and $h_5 = 966$. The values agree with those from the product form.
+The recurrence also works in the other direction, giving $S_n$ from the $h$'s: $S_1 = h_1$, $S_2 = 2h_2 - h_1^2$ and $S_3 = 3h_3 - 3h_1 h_2 + h_1^3$ (exercise 1.2.9-11). It is one form of Newton's identities between power sums and symmetric functions. For $x = (1, 2, 3)$ with $S = 6, 14, 36, 98$ one finds $h_1 = 6$, $h_2 = \frac12 (6 \cdot 6 + 14) = 25$, $h_3 = \frac13 (6 \cdot 25 + 14 \cdot 6 + 36) = \frac{270}3 = 90$, $h_4 = \frac14 (6 \cdot 90 + 14 \cdot 25 + 36 \cdot 6 + 98) = \frac{1204}4 = 301$ and $h_5 = 966$. The values agree with those from the product form.
 
 *Proof.* The idea is to differentiate the logarithm of eq. (37), which removes the logarithm and leaves a product with $G$. From eq. (37), $\ln G(z) = \sum S_k z^k / k$, and differentiating gives $G'(z)/G(z) = \sum_{k \ge 1} S_k z^{k-1}$, so $G'(z) = G(z) \sum_{k \ge 1} S_k z^{k-1}$. The coefficient of $z^{n-1}$ on the left is $n h_n$ by eq. (14). On the right it is $\sum_{k=1}^n S_k h_{n-k}$ by eq. (6). Divide by $n$. $\square$
 
@@ -506,11 +506,11 @@ Exercises 1.2.9-4, 9, 1 and 2 are the place to start, since each is a direct use
 
 ### Lean
 
-The Lean file for this section states most of the table of series, and it does so for formal power series over a ring, or over the rationals where a division is needed, so that no identity needs a condition of convergence. That is the model used throughout this chapter. The file leaves out the generalized binomial series (eq. (21)), the series with $x = e^{zx^t}$ (eq. (30)), the notation for a coefficient (eq. (31)), Cauchy's formula (eq. (32)) and the formula for the symmetric functions through the power sums (eq. (38)); Lagrange's theorem and Cauchy's formula have no counterpart in the Mathlib library in the form needed here. The handbook proves these five on paper only.
+The Lean file for this section states most of the table of series, and it does so for formal power series over a ring, or over the rationals where a division is needed, so that no identity needs a condition of convergence, as in the proofs above. The file leaves out the generalized binomial series (eq. (21)), the series with $x = e^{zx^t}$ (eq. (30)), the notation for a coefficient (eq. (31)), Cauchy's formula (eq. (32)) and the formula for the symmetric functions through the power sums (eq. (38)); Lagrange's theorem and Cauchy's formula have no counterpart in the Mathlib library in the form needed here, so these five rest on the proofs in the text alone.
 
 Where the Lean statement differs from the one in this chapter, the differences are small, but a reader comparing the two should know them. Equations that divide by $1 - z$ or by $z^m$ (the shift of eq. (4), and eqs. (5), (16), (20) and (28)) are stated without the division, as a product equal to $1$ or to $z^n$. The product of eq. (9) is stated for finitely many factors. The binomial convolution of eq. (10) has no statement of its own and appears inside eq. (11). Eq. (12) is stated over the rationals and eq. (13) over the complex numbers. For several of the series, among them the exponential and the logarithms, the file also states the analytic form for real $x$ with $|x| < 1$. Eq. (19) is stated as a formal series only for a natural exponent, and for a real exponent as a convergent sum, so the formal series with a real exponent is not covered. For eq. (29) the file states that the series of $B_k/k!$ times $e^z - 1$ is $z$, and not the recurrence for the $B_k$ that follows from it. The symmetric functions are set up in the opposite order from the text: the product of eq. (36) is the definition, its coefficients give $h_m$, and eq. (37) is stated in its differentiated form.
 
-The statement the file names as one about the coefficient notation says only that $[z^n]\,G(z)/(1-z)$ is the partial sum $a_0 + \cdots + a_n$; it is a use of the notation, not its definition, so it is not attached to eq. (31).
+The notation $[z^n]$ of eq. (31) occurs in the file only in a use, the statement that $[z^n]\,G(z)/(1-z)$ is the partial sum $a_0 + \cdots + a_n$, which is eq. (7) read one coefficient at a time.
 
 ### Notes and history
 
