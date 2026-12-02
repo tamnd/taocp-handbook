@@ -15,17 +15,17 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A new key is added to a balanced tree where its search ends, as in Section 6.2.2. The tree may then fail to be balanced, but only at one node, and a single or a double rotation of that node and a child or grandchild repairs it. A rotation changes at most three links and keeps the symmetric order. This part defines the rotations, proves that one rotation always suffices after an insertion, gives the algorithm of search and insertion, runs it by hand on ten keys, and gives exact tables over all orders of insertion.
+Insert a new key into a balanced tree where its search ends, as in Section 6.2.2, and the tree may stop being balanced. The surprise is how little can go wrong: the balance fails at one node only, and a single or a double rotation at that node repairs it, changing at most three links and leaving the order of the keys alone. This part defines the rotations, proves that one rotation always suffices after an insertion, turns the proof into an algorithm and a MIX program, runs the algorithm by hand on eleven keys, and tabulates what happens over all orders of insertion.
 
 ### The ideas
 
-**A rotation lifts a child.** A rotation takes a node $A$ and its child $B$, makes $B$ the parent of $A$, and moves one subtree of $B$ to $A$. The symmetric order of the keys is not changed, because the moved subtree lies between the keys of $B$ and $A$.
+A rotation lifts a child above its parent. It takes a node $A$ and its child $B$, makes $B$ the parent of $A$, and hands one subtree of $B$ over to $A$. The symmetric order of the keys survives, because the subtree that moves lies between the keys of $B$ and $A$.
 
-**Only one node can be wrong.** A new node changes the height of the nodes above it. A node on the path whose factor was $0$ only changes its factor to $\pm1$. The first node above with a nonzero factor either becomes balanced, or breaks. All nodes above it keep their heights, if it does not break, or get their heights back after the rotation.
+Only one node can go wrong. A new node adds a level to the nodes above it, but a node whose factor was $0$ merely changes its factor to $\pm1$ and keeps the balance. So the trouble can start only at the lowest node on the path whose factor was already nonzero, call it $S$: either the new level levels it out, or it breaks. If it breaks and is repaired by a rotation, the subtree of $S$ gets back the height it had before the insertion, so the nodes above $S$ never notice.
 
-**Two shapes of the fault.** The new node went into the high subtree of the broken node on the outer side or on the inner side. The outer side needs a single rotation. The inner side needs a double rotation, which is two single rotations.
+The fault has two shapes. The new node went into the high subtree of $S$ on the outer side, and one rotation cures it; or it went in on the inner side, and the cure is a double rotation, which is two single rotations in a row.
 
-**Remember one node and its parent.** The repair happens at the lowest node of the path with a nonzero factor, called $S$. The algorithm remembers $S$ and the parent $T$ of $S$ while it goes down, so no stack is needed.
+Finally, a stack is not needed. The repair happens at $S$ and changes a link of the parent $T$ of $S$, so the algorithm remembers just $S$ and $T$ while it goes down.
 
 ### Definitions, results and proofs
 
@@ -35,27 +35,27 @@ In this part the direction $a$ is $-1$ for left and $+1$ for right. A node $P$ h
 
 Node: 6.2.3-def-rotation · Lean: not yet stated
 
-*Example.* Take `20(10,40(30,50))` with $A=20$ and $B=40$ on the side $a=+1$. The rotation makes $40$ the root, $20$ its left child, and the subtree $30$ the right child of $20$. The result is `40(20(10,30),50)`.
+Take `20(10,40(30,50))` with $A=20$ and $B=40$ on the side $a=+1$. The rotation makes $40$ the root, $20$ its left child, and the subtree $30$ the right child of $20$, giving `40(20(10,30),50)`. Rotating this tree back, with $A=40$ and $B=20$ on the side $a=-1$, returns `20(10,40(30,50))`, so the two rotations undo each other.
 
-*Example.* Take `40(20(10,30),50)` with $A=40$ and $B=20$ on the side $a=-1$. The rotation gives back `20(10,40(30,50))`. The two rotations undo each other.
+The inner fault needs a rotation of the child first, to turn it into an outer fault.
 
 **Definition C6.6.2.3.9 (double rotation).** Let $A$ be a node, $B=\text{link}(a,A)$ and $P=\text{link}(-a,B)$. The double rotation of $A$ toward the side $a$ first does the single rotation of $B$ toward the side $-a$, which lifts $P$ above $B$, and then does the single rotation of $A$ toward the side $a$, which lifts $P$ above $A$.
 
 Node: 6.2.3-def-double-rotation · Lean: not yet stated
 
-*Example.* Take `20(10,60(40(30,50),70))`, with $A=20$, $B=60$, $P=40$ and $a=+1$. The first rotation gives `20(10,40(30,60(50,70)))`. The second gives `40(20(10,30),60(50,70))`.
+Take `20(10,60(40(30,50),70))`, with $A=20$, $B=60$, $P=40$ and $a=+1$. The first rotation gives `20(10,40(30,60(50,70)))` and the second gives `40(20(10,30),60(50,70))`, with $P=40$ on top. The tree `60(20(10,40(30,50)),70)` with $A=60$, $B=20$, $P=40$ and $a=-1$ is the mirror image, and it ends in the same tree.
 
-*Example.* Take `60(20(10,40(30,50)),70)` with $A=60$, $B=20$, $P=40$ and $a=-1$. The result is `40(20(10,30),60(50,70))`. This is the mirror image of the first example.
+Rotations are useful only if they leave the tree a search tree.
 
 **Lemma C6.6.2.3.10 (a rotation keeps the order).** A single or a double rotation of a binary search tree gives a binary search tree with the same keys, and the same symmetric order.
 
-Node: 6.2.3-lem-rotation-order · Lean: `TAOCP.S6_2_3.balL_inorder` (partial)
+Node: 6.2.3-lem-rotation-order · Lean: `TAOCP.S6_2_3.balL_inorder`
 
-*Proof.* Let $a=+1$ and write the subtree as `A(α,B(β,γ))`, where $\alpha,\beta,\gamma$ are subtrees. Its symmetric order is $\alpha,A,\beta,B,\gamma$. After the single rotation the subtree is `B(A(α,β),γ)`, with the symmetric order $\alpha,A,\beta,B,\gamma$. The case $a=-1$ is the mirror image. A double rotation is two single rotations. $\square$
+*Proof.* The point is that a rotation only regroups three subtrees and two keys, and does not reorder them. Let $a=+1$ and write the subtree as `A(α,B(β,γ))`, where $\alpha,\beta,\gamma$ are subtrees. Its symmetric order is $\alpha,A,\beta,B,\gamma$. After the single rotation the subtree is `B(A(α,β),γ)`, with the symmetric order $\alpha,A,\beta,B,\gamma$. The case $a=-1$ is the mirror image. A double rotation is two single rotations. $\square$
 
-*Example.* In the first example of the double rotation the order $10,20,30,40,50,60,70$ is the same before and after.
+In the first example of the double rotation the order $10,20,30,40,50,60,70$ is the same before and after, and for `20(10,40(30,50))` and `40(20(10,30),50)` the order is $10,20,30,40,50$ in both.
 
-*Example.* For `20(10,40(30,50))` the order is $10,20,30,40,50$, and for `40(20(10,30),50)` too.
+Now the main point: after an insertion the damage is confined to $S$, and one rotation mends it.
 
 **Theorem C6.6.2.3.11 (one rotation is enough after an insertion).** Let a balanced tree have a new node $Q$ attached as the child of the node where the search ended. Let $S$ be the lowest node on the path from the root to $Q$ that had a nonzero balance factor before the insertion, or the root if there is none. Let $a$ be the side of $S$ on which the path goes. Then the tree is repaired by the following rules, and afterwards it is balanced.
 1. If the factor of $S$ was $0$, set it to $a$. The height of the tree grows by $1$.
@@ -64,15 +64,11 @@ Node: 6.2.3-lem-rotation-order · Lean: `TAOCP.S6_2_3.balL_inorder` (partial)
 
 Node: 6.2.3-thm-rotation · Lean: not yet stated
 
-In all cases at most one rotation is made, and the balance factors of the nodes strictly between $S$ and $Q$ are set to the side of the path.
+In all cases at most one rotation is made, and the balance factors of the nodes strictly between $S$ and $Q$ are set to the side of the path. Since the repair never changes the height of the subtree of $S$ in rules 2 and 3, the nodes above $S$ need no work. Deletion, treated in the next part, does not have this property.
 
-*Explanation.* The theorem says that an insertion can break the balance at one place only, and that the repair leaves the height of the damaged subtree as it was. So the nodes above $S$ never need work. The deletion of the next part does not have this property.
+In the hand run below, the key $10$ is inserted into `50[-](30(20,40),70)`. The node $50$ has the factor $-1$ and is $S$. The path goes left, so $a=-1$, and $\text{link}(a,S)=30$ has the new factor $-1$, which is rule 3 with a single rotation. Inserting $42$ into `30[+](20(10,25),50[-](40[+](.,45),70))` shows the other kind: $S=40$ has the factor $+1$ and the path goes right to $45$, then left to $42$, so $R=45$ has the new factor $-1=-a$ and the repair is a double rotation.
 
-*Example.* In the hand run below, the key $10$ is inserted into `50[-](30(20,40),70)`. The node $50$ has the factor $-1$ and is $S$. The path goes left, so $a=-1$, and $\text{link}(a,S)=30$ has the new factor $-1$. This is rule 3 with a single rotation.
-
-*Example.* Inserting $42$ into `30[+](20(10,25),50[-](40[+](.,45),70))` has $S=40$ with the factor $+1$ and the path going right to $45$, then left to $42$. The node $40$ is $S$ and $R=45$ has the new factor $-1=-a$, so this is a double rotation.
-
-*Proof.* The nodes strictly between $S$ and $Q$ had the factor $0$ before, by the choice of $S$. A node with the factor $0$ whose subtree on the path side gains one level gains one level too, and its factor becomes $\pm1$ on the path side. The new node $Q$ gains one level, from the empty tree of height $0$ to a node of height $1$. So by induction each node strictly between $S$ and $Q$, and $R$ if $R\ne Q$, gains one level and gets the factor of the side of the path. The same holds for $Q$ itself, which has the factor $0$.
+*Proof.* There are two things to prove: what the insertion does to the factors on the path, and what each rule does at $S$. The nodes strictly between $S$ and $Q$ had the factor $0$ before, by the choice of $S$. A node with the factor $0$ whose subtree on the path side gains one level gains one level too, and its factor becomes $\pm1$ on the path side. The new node $Q$ gains one level, from the empty tree of height $0$ to a node of height $1$. So by induction each node strictly between $S$ and $Q$, and $R$ if $R\ne Q$, gains one level and gets the factor of the side of the path. The same holds for $Q$ itself, which has the factor $0$.
 
 Rules 1 and 2. If $S$ had the factor $0$, then $S$ is the root and no node on the path had a nonzero factor. The subtree of $S$ on the side $a$ gained one level, so $S$ gains one level and its factor is $a$. All the other nodes on the path are the nodes strictly below $S$, which are balanced as shown. If $S$ had the factor $-a$, the side $-a$ was higher by one, so the gain of the side $a$ makes the two sides equal, and $S$ keeps its height and gets the factor $0$. The nodes above $S$ keep their heights and their factors.
 
@@ -84,6 +80,8 @@ Case $-1$. The node $R=B$ has the left subtree with the root $P$ of height $h+1$
 
 In both cases the subtree has the height $h+2$ after the repair, as it had before the insertion, so the nodes above $S$ are unchanged. $\square$
 
+The double rotation is the only place where the new factors depend on a case, so they are worth tabulating.
+
 **Table (the new factors after a double rotation).** With the direction $a$ and the factor of $P$ before the rotation, the factors of $A$ and $B$ after it are as follows, and $P$ gets $0$.
 
 | factor of $P$ | new factor of $A$ | new factor of $B$ |
@@ -92,21 +90,19 @@ In both cases the subtree has the height $h+2$ after the repair, as it had befor
 | $0$ | $0$ | $0$ |
 | $-a$ | $0$ | $a$ |
 
-*Example.* For $a=+1$ the tree `1[+](.,3[-](2,.))` has $P=2$ with the factor $0$. The double rotation gives `2(1,3)`.
-
-*Example.* The tree `2[+](1,5[-](3[+](.,4),6))` has $A=2$, $B=5$ and $P=3$ with the factor $+1=a$. The double rotation gives `3(2[-](1,.),5(4,6))`, and $A=2$ has the factor $-1=-a$. The tree `2[+](1,5[-](4[-](3,.),6))` has $P=4$ with the factor $-1=-a$. The result is `4(2(1,3),5[+](.,6))`, and $B=5$ has the factor $+1=a$.
+For $a=+1$ the tree `1[+](.,3[-](2,.))` has $P=2$ with the factor $0$, and the double rotation gives `2(1,3)`: the middle row. The tree `2[+](1,5[-](3[+](.,4),6))` has $A=2$, $B=5$ and $P=3$ with the factor $+1=a$, and the rotation gives `3(2[-](1,.),5(4,6))`, where $A=2$ has the factor $-1=-a$: the first row. The tree `2[+](1,5[-](4[-](3,.),6))` has $P=4$ with the factor $-1=-a$, and the result is `4(2(1,3),5[+](.,6))`, where $B=5$ has the factor $+1=a$: the last row.
 
 ### Algorithms and programs
 
 In the bracket form of this part, a node with a nonzero factor carries `[-]` or `[+]` after its key, and a factor $0$ is not written.
 
+The repair is the same code for a single and for a double rotation, so it is written once, as a function of the heavy side.
+
 **Algorithm C6.6.2.3.12 (rotate the heavy side).** Input: a node $A$ with the factor $h\in\{-1,+1\}$ whose subtree on the side $h$ is two levels higher than the other side, and the child $B=\text{link}(h,A)$. Output: the new root of the subtree, with the factors of $A$, $B$ and $P$ set.
 
-Node: 6.2.3-alg-repair · Lean: `TAOCP.S6_2_3.BTree.balL` (partial)
+Node: 6.2.3-alg-repair · Lean: `TAOCP.S6_2_3.BTree.balL`
 
-*The idea.* If the child leans the same way, one rotation lifts it. If the child leans the other way, the grandchild $P$ is lifted by two rotations. The case of a child with the factor $0$ cannot happen after an insertion, but it can after a deletion, so the algorithm handles it.
-
-*The steps.*
+If the child leans the same way, one rotation lifts it. If it leans the other way, the grandchild $P$ is lifted by two rotations. A child with the factor $0$ cannot occur after an insertion, but it can after a deletion, so the algorithm handles it as well.
 
 ```text
 function rotate_heavy(A, h):
@@ -133,19 +129,15 @@ function rotate_heavy(A, h):
     return P
 ```
 
-*Invariant.* The symmetric order of the subtree does not change, by the lemma. When the call is made with the heights of the theorem above, the subtree is balanced afterwards and the factors are correct.
+The symmetric order of the subtree does not change, by the lemma, and when the call is made with the heights of the theorem above, the subtree is balanced afterwards and the factors are correct. The case of a child with the factor $0$ needs a separate look. Let the shrunk side of $A$ have the height $m$. The child $B$ has the height $m+2$, and its two subtrees have the height $m+1$ each. After the single rotation, $A$ has the subtrees of heights $m$ and $m+1$, so its height is $m+2$ and its factor is $h$. The node $B$ has $A$ on the side $-h$ with the height $m+2$ and its old outer subtree of height $m+1$ on the side $h$, so its factor is $-h$ and its height is $m+3$, which is the height of $A$ before. These are the factors $(h,-h)$ of the code. The call makes at most $4$ link assignments and $3$ factor assignments, whatever the size of the tree.
 
-*The case of a child with the factor $0$.* Let the shrunk side of $A$ have the height $m$. The child $B$ has the height $m+2$, and its two subtrees have the height $m+1$ each. After the single rotation, $A$ has the subtrees of heights $m$ and $m+1$, so its height is $m+2$ and its factor is $h$. The node $B$ has $A$ on the side $-h$ with the height $m+2$ and its old outer subtree of height $m+1$ on the side $h$, so its factor is $-h$ and its height is $m+3$, which is the height of $A$ before. These are the factors $(h,-h)$ of the code.
-
-*Cost.* The call makes at most $4$ link assignments and $3$ factor assignments, whatever the size of the tree.
+With the repair in hand, the insertion itself is a descent that remembers where to repair.
 
 **Algorithm C6.6.2.3.13 (search and insertion in a balanced tree).** Input: a nonempty balanced tree with a header node $H$ whose right link is the root, and a key $K$. Output: the node of $K$ if it was in the tree, otherwise the tree with a new node for $K$, balanced. The header holds the height of the tree in a field $H.height$.
 
-Node: Algorithm 6.2.3A · Lean: `TAOCP.S6_2_3.BTree.ins` (partial)
+Node: Algorithm 6.2.3A · Lean: `TAOCP.S6_2_3.BTree.ins`
 
-*The idea.* The search goes down the tree and remembers $S$, the last node seen with a nonzero factor, and its parent $T$. When the new node is linked, the factors from $S$ downwards are set to the side of the path. Then the three rules of the theorem apply at $S$.
-
-*The steps.*
+The search goes down the tree and remembers $S$, the last node seen with a nonzero factor, and its parent $T$. When the new node is linked, the factors from $S$ downwards are set to the side of the path, and then the three rules of the theorem apply at $S$.
 
 ```text
 function avl_insert(H, K):
@@ -171,9 +163,9 @@ function avl_insert(H, K):
     return Q
 ```
 
-*Invariant.* At the start of each pass of the first loop, $S$ is the lowest node on the path from the root to $P$ whose factor is nonzero, or the root if there is none, and $T$ is the parent of $S$, or $H$. The loop that sets the factors changes only nodes with the factor $0$ before, because they lie strictly below $S$.
+At the start of each pass of the first loop, $S$ is the lowest node on the path from the root to $P$ whose factor is nonzero, or the root if there is none, and $T$ is the parent of $S$, or $H$. The loop that sets the factors changes only nodes whose factor was $0$ before, because they lie strictly below $S$. The first loop follows one path and ends at a missing link or at $K$, the second loop follows the same path from the child of $S$ to $Q$, and the theorem above shows that the three rules leave a balanced tree.
 
-*Why it terminates and is correct.* The first loop follows one path and ends at a missing link or at $K$. The second loop follows the same path from the child of $S$ to $Q$. The theorem above shows that the three rules leave a balanced tree.
+The next run shows each of the rules at work.
 
 **Example C6.6.2.3.14 (a run of eleven insertions, added by C6).** Insert the keys $50,30,70,20,40,10,25,45,42,47,60$ in this order into the empty tree with the algorithm above.
 
@@ -195,23 +187,21 @@ The first key makes the root. The table shows, for each later key, the nodes $S$
 | 47 | 50 | 30 | 3, double rotation | `30[+](20(10,25),45(42[-](40,.),50(47,70)))` |
 | 60 | 30 | $H$ | 3, single rotation | `45(30(20(10,25),42[-](40,.)),50[+](47,70[-](60,.)))` |
 
-Four steps in detail. Insert $40$ into `50[-](30[-](20,.),70)`. The search starts with $S=50$. At $P=50$ it goes left to $30$, whose factor is $-1$, so $T=50$ and $S=30$. At $P=30$ it goes right and finds a missing link. Since $a_S=+1=-b(S)$, rule 2 sets the factor of $30$ to $0$.
+Four steps repay a closer look. Insert $40$ into `50[-](30[-](20,.),70)`. The search starts with $S=50$. At $P=50$ it goes left to $30$, whose factor is $-1$, so $T=50$ and $S=30$. At $P=30$ it goes right and finds a missing link. Since $a_S=+1=-b(S)$, rule 2 sets the factor of $30$ to $0$, and the damage is absorbed with no rotation.
 
-Insert $10$ into `50[-](30(20,40),70)`. The nodes $30$ and $20$ have the factor $0$, so $S=50$ stays. The new node is on the left of $20$. The loop sets the factors of $30$ and $20$ to $-1$. Now $b(S)=-1=a_S$ and $R=30$ has the factor $-1=a_S$, so a single rotation lifts $30$.
+Insert $10$ into `50[-](30(20,40),70)`. The nodes $30$ and $20$ have the factor $0$, so $S=50$ stays. The new node is on the left of $20$, and the loop sets the factors of $30$ and $20$ to $-1$. Now $b(S)=-1=a_S$ and $R=30$ has the factor $-1=a_S$, so a single rotation lifts $30$.
 
 Insert $42$ into `30[+](20(10,25),50[-](40[+](.,45),70))`. The path is $30,50,40,45$ and then the left link of $45$. The last nodes with a nonzero factor are $40$ and its parent $50$, so $S=40$ and $T=50$. The new node is the left child of $45$, so $R=45$ gets the factor $-1=-a_S$ and a double rotation is made with $P=42$, the new node. The factor of $P$ is $0$, so both $40$ and $45$ get $0$.
 
-Insert $60$ into `30[+](20(10,25),45(42[-](40,.),50(47,70)))`. The factors of $45$, $50$ and $70$ are all $0$ at the start, so $S=30$ with the factor $+1$. The loop sets $45$ to $+1$, $50$ to $+1$ and $70$ to $-1$. Since $R=45$ has the factor $+1=a_S$, a single rotation of $30$ is made, and $45$ becomes the root. The tree has $11$ nodes and the height $4$. The four rotations of the run are one for each of the keys $10$, $42$, $47$ and $60$.
+Insert $60$ into `30[+](20(10,25),45(42[-](40,.),50(47,70)))`. The factors of $45$, $50$ and $70$ are all $0$ at the start, so $S=30$ with the factor $+1$. The loop sets $45$ to $+1$, $50$ to $+1$ and $70$ to $-1$. Since $R=45$ has the factor $+1=a_S$, a single rotation of $30$ is made, and $45$ becomes the root. The tree has $11$ nodes and the height $4$, and the four rotations of the run are one for each of the keys $10$, $42$, $47$ and $60$.
 
-*Cost.* The first loop makes one comparison per level, so at most $h<1.4405\lg(N+2)-0.3277$ comparisons by the height theorem. The second loop sets at most $h-1$ factors. The repair makes at most one call of the rotation, which has constant cost. So the worst case is $O(\log N)$ for $N$ nodes. The space is one node per key, with two bits for the factor, and no stack.
+The cost follows the height. The first loop makes one comparison per level, so at most $h<1.4405\lg(N+2)-0.3277$ comparisons by the height theorem. The second loop sets at most $h-1$ factors, and the repair makes at most one call of the rotation, which has constant cost. So the worst case is $O(\log N)$ for $N$ nodes, and the space is one node per key, with two bits for the factor and no stack.
 
 **Program C6.6.2.3.15 (search and insertion in a balanced tree, TAOCP Program 6.2.3A).** A MIX program for the algorithm above, written for this handbook. Input: the key $K$ in the word `K`, and a nonempty tree. Output: a jump to `FOUND` with $\mathrm{rI1}$ set to the node of $K$, or the tree with a new node for $K$, balanced, and a stop at `EXIT`.
 
 Node: Program 6.2.3A · Lean: not yet stated
 
-*The memory.* A node at the address $P$ takes four full words. The word $P-1$ holds the left link, $P$ the key, $P+1$ the right link and $P+2$ the factor, which is $-1$, $0$ or $+1$. A null link is $0$. So the link on the side $a$ is the word $P+a$, and one index register reaches both links. The header `HEAD` is used like a node: the word `HEAD+1` holds the address of the root, so the root is the right link of the header. The word `HEIGHT` holds the height of the tree. The word `AVAIL` holds the address of the first free node, and the free nodes are chained through their words $P-1$. The words `QQ` and `AA` are temporary. The registers hold $\mathrm{rA}=K$, $\mathrm{rI1}=P$, $\mathrm{rI2}=Q$ and later $R$, $\mathrm{rI3}=S$, $\mathrm{rI4}=T$, $\mathrm{rI5}=a$, and $\mathrm{rI6}$ is a scratch register. The times are $2u$ for loads, stores and compares, and $1u$ for `ENT`, `ENN`, `INC`, `DEC` and the jumps.
-
-*The steps.*
+A node at the address $P$ takes four full words. The word $P-1$ holds the left link, $P$ the key, $P+1$ the right link and $P+2$ the factor, which is $-1$, $0$ or $+1$. A null link is $0$. So the link on the side $a$ is the word $P+a$, and one index register reaches both links. The header `HEAD` is used like a node: the word `HEAD+1` holds the address of the root, so the root is the right link of the header. The word `HEIGHT` holds the height of the tree. The word `AVAIL` holds the address of the first free node, and the free nodes are chained through their words $P-1$. The words `QQ` and `AA` are temporary. The registers hold $\mathrm{rA}=K$, $\mathrm{rI1}=P$, $\mathrm{rI2}=Q$ and later $R$, $\mathrm{rI3}=S$, $\mathrm{rI4}=T$, $\mathrm{rI5}=a$, and $\mathrm{rI6}$ is a scratch register. The times are $2u$ for loads, stores and compares, and $1u$ for `ENT`, `ENN`, `INC`, `DEC` and the jumps.
 
 ```text
 START   LDA   K         1      rA <- K
@@ -329,17 +319,19 @@ FIXT    CMP3  1,4       R      is S = RLINK(T)?
 EXIT    ...             1
 ```
 
-The counts are those of an insertion. Here $C=C_1+C_2$ is the number of key comparisons of the search, with $C_1$ turns to the left and $C_2$ turns to the right. $D$ is the number of times $S$ moves down. $A=1$ if $Q$ is a left child. $L=1$ if $K$ is smaller than the key of $S$. $F=F_1+F_2$ is the number of nodes strictly between $S$ and $Q$, by the side of their turns. $G$, $Z$ and $R=R_1+R_2$ are $1$ for rule 1, rule 2 and rule 3 of the theorem, with $R_1$ for a single and $R_2$ for a double rotation. $E_0$, $E_1$, $E_2$ are $1$ when the old factor of $P$ in a double rotation is $0$, $a$ or $-a$. $U=1$ when a rotation is made and $S$ is the right child of $T$.
+The counts in the right column are those of an insertion. Here $C=C_1+C_2$ is the number of key comparisons of the search, with $C_1$ turns to the left and $C_2$ turns to the right. $D$ is the number of times $S$ moves down. $A=1$ if $Q$ is a left child. $L=1$ if $K$ is smaller than the key of $S$. $F=F_1+F_2$ is the number of nodes strictly between $S$ and $Q$, by the side of their turns. $G$, $Z$ and $R=R_1+R_2$ are $1$ for rule 1, rule 2 and rule 3 of the theorem, with $R_1$ for a single and $R_2$ for a double rotation. $E_0$, $E_1$, $E_2$ are $1$ when the old factor of $P$ in a double rotation is $0$, $a$ or $-a$. $U=1$ when a rotation is made and $S$ is the right child of $T$.
 
-*A worked run.* Take the tree `20[+](.,30)` with the height $2$ and $K=40$. The search compares with $20$ and $30$ and goes right twice, so $C=C_2=2$, $C_1=0$ and $D=0$, since $30$ has the factor $0$. The new node is a right child, so $A=0$, and $L=0$. The node $30$ is between $S=20$ and $Q$, so $F=F_2=1$. The factor of $30$ becomes $+1=a$, so a single rotation is made, and $U=1$ because $S$ is the root, the right link of the header. The result is `30(20,40)`. The formula below gives $12\cdot2+12\cdot1+41+27-1=103$ units, and a simulation of the program gives the same.
+The program follows the algorithm in order. The lines up to `DOWN` are the first loop, with $T$, $S$ and $P$ in $\mathrm{rI4}$, $\mathrm{rI3}$ and $\mathrm{rI1}$. The lines from `ADJ` to `DONE` are the loop that sets the factors, and the lines from `DONE` to `GROW` are rules 1 and 2. The single and the double rotation follow the function `rotate_heavy` for the cases $B(R)=a$ and $B(R)=-a$, and `FIXT` puts the new root of the subtree on the correct link of $T$.
 
-*Correctness.* The lines up to `DOWN` are the first loop of the algorithm, with $T$, $S$ and $P$ in $\mathrm{rI4}$, $\mathrm{rI3}$ and $\mathrm{rI1}$. The lines from `ADJ` to `DONE` are the loop that sets the factors. The lines from `DONE` to `GROW` are the rules 1 and 2. The single rotation and the double rotation follow the function `rotate_heavy` for the cases $B(R)=a$ and $B(R)=-a$, and `FIXT` puts the new root of the subtree on the correct link of $T$. A simulation of the program on $58887$ random insertions into trees of up to $40$ keys gave the same trees and the same factors as a direct program, and the per line counts above held in every run.
+To see the counts at work, take the tree `20[+](.,30)` with the height $2$ and $K=40$. The search compares with $20$ and $30$ and goes right twice, so $C=C_2=2$, $C_1=0$ and $D=0$, since $30$ has the factor $0$. The new node is a right child, so $A=0$, and $L=0$. The node $30$ is between $S=20$ and $Q$, so $F=F_2=1$. The factor of $30$ becomes $+1=a$, so a single rotation is made, and $U=1$ because $S$ is the root, the right link of the header. The result is `30(20,40)`, and the formula below gives $12\cdot2+12\cdot1+41+27-1=103$ units.
 
-*Cost.* Summing the times by the counts gives
+Summing the times by the counts gives
 $$12C+2D+12F+A-L+41$$
 units, plus $5$ for rule 1, plus $3$ for rule 2, plus $27-U$ for a single rotation, and plus $44-U$, $51-U$ or $49-U$ for a double rotation with the old factor of $P$ equal to $0$, $a$ or $-a$. Since $C\le h$ and $F\le C-1$, the time is at most about $24h$ plus a constant, which is $O(\log N)$ by the height theorem.
 
-**Table (what the $N$th insertion does).** Insert the keys $1,\ldots,N$ in one of the $N!$ orders, all orders equally likely. The table shows the share of the orders for which the last key needs no rotation, a single rotation, or a double rotation. It was computed by a program that builds the tree for every order with the algorithm above, and it counts $N!$ orders for each $N$.
+How often does an insertion actually rotate? Insert the keys $1,\ldots,N$ in one of the $N!$ orders, all orders equally likely. The table gives the share of the orders for which the last key needs no rotation, a single rotation, or a double rotation, counted over all $N!$ orders with the algorithm above.
+
+**Table (what the $N$th insertion does).**
 
 | $N$ | no rotation | single rotation | double rotation |
 |---|---|---|---|
@@ -352,9 +344,11 @@ units, plus $5$ for rule 1, plus $3$ for rule 2, plus $27-U$ for a single rotati
 | 8 | 5/7 | 1/7 | 1/7 |
 | 9 | 13/21 | 4/21 | 4/21 |
 
-The program also checked, for every order with at most $9$ keys, that no insertion makes more than one rotation, and that the tree is balanced after each step. For $N=4$ the tree of the first three keys is the complete tree of three nodes, because it is the only balanced tree with three nodes. All its factors are $0$, so $S$ is the root and rule 1 applies, with no rotation.
+The shares show that a rotation is the exception, and that single and double rotations are equally frequent. No insertion for at most $9$ keys makes more than one rotation, and the tree is balanced after each step. For $N=4$ the tree of the first three keys is the complete tree of three nodes, because it is the only balanced tree with three nodes. All its factors are $0$, so $S$ is the root and rule 1 applies, with no rotation.
 
-**Table (the shapes are not equally likely).** For $N=5$ there are $6$ balanced trees but the orders do not give each of them $120/6=20$ times. For $N=6$ there are $4$ balanced trees. The shapes and the number of the $N!$ orders that give them are as follows.
+A second effect is that the balanced trees are not equally likely. For $N=5$ there are $6$ balanced trees but the orders do not give each of them $120/6=20$ times, and for $N=6$ there are $4$ balanced trees. The shapes and the number of the $N!$ orders that give them are as follows.
+
+**Table (the shapes are not equally likely).**
 
 | $N$ | tree | orders |
 |---|---|---|
@@ -371,7 +365,9 @@ The program also checked, for every order with at most $9$ keys, that no inserti
 
 The orders that give the two most common trees for $N=6$ include the sorted order $1,\ldots,6$, which gives `4(2(1,3),5(.,6))`. The sums are $120$ and $720$.
 
-**Table (the mean cost of a successful search).** Let $I$ be the internal path length of the tree, the sum of the levels of the nodes. A successful search for a key at level $l$ makes $l+1$ comparisons, so the mean over the keys is $1+I/N$. The table shows the mean of this number over all $N!$ orders, for the balanced tree, for the plain tree of Section 6.2.2, and the least possible value, which is reached by the complete tree.
+Does the balancing pay for itself in the mean cost of a search? Let $I$ be the internal path length of the tree, the sum of the levels of the nodes. A successful search for a key at level $l$ makes $l+1$ comparisons, so the mean over the keys is $1+I/N$. The table shows the mean of this number over all $N!$ orders, for the balanced tree, for the plain tree of Section 6.2.2, and the least possible value, which is reached by the complete tree.
+
+**Table (the mean cost of a successful search).**
 
 | $N$ | balanced | plain | least |
 |---|---|---|---|
@@ -384,16 +380,16 @@ The orders that give the two most common trees for $N=6$ include the sorted orde
 | 8 | 2.6696 | 3.1152 | 2.6250 |
 | 9 | 2.8042 | 3.2866 | 2.7778 |
 
-For $N\le6$ the mean equals the least value. Every tree has at least the least value, so every tree reached then has the least path length. The balanced tree gives up little, and its worst case is bounded.
+For $N\le6$ the mean equals the least value, and since every tree has at least the least value, every tree reached then has the least path length. For larger $N$ the balanced tree gives up little against the least value, it beats the plain tree for every $N\ge3$, and its worst case is bounded.
 
 ### The exercises
 
-The table of all $33$ exercises of Section 6.2.3 is in the fifth file. Exercises 6.2.3-1, 6.2.3-2, 6.2.3-5, 6.2.3-11, 6.2.3-12 and 6.2.3-19 concern the rotations and the insertion.
+The table of all $33$ exercises of Section 6.2.3 is in the fifth file. Exercises 6.2.3-1, 6.2.3-2, 6.2.3-5, 6.2.3-11, 6.2.3-12 and 6.2.3-19 concern the rotations and the insertion, and are the ones to do after this part.
 
 ### Lean
 
-The file `TAOCP/V3/S6_2_3.lean` of tamnd/taocp-lean at main (commit 978c0ec) has Algorithm A as the pure function `TAOCP.S6_2_3.BTree.ins`. It rebalances with `TAOCP.S6_2_3.BTree.balL` and `TAOCP.S6_2_3.BTree.balR`, which do a single or a double rotation. The rotations keep the symmetric order (`TAOCP.S6_2_3.balL_inorder`, `TAOCP.S6_2_3.balR_inorder`) and the balance (`TAOCP.S6_2_3.balL_spec`, `TAOCP.S6_2_3.balR_spec`). Insertion keeps the tree balanced and raises the height by at most one (`TAOCP.S6_2_3.ins_spec`). It also keeps the symmetric order sorted and adds exactly the new key (`TAOCP.S6_2_3.ins_inorder_sorted`, `TAOCP.S6_2_3.mem_inorder_ins`, `TAOCP.S6_2_3.ins_correct`). These statements are partial for the nodes of this part: the Lean code compares heights and does not store balance factors, it does not count the rotations, and it does not state when the height grows. The separate definitions of the rotations, the example run and the MIX program are not stated.
+The Lean file states Algorithm A as a pure function on trees that carry heights, not balance factors. It proves that the rotations keep the symmetric order and the balance, that insertion keeps the tree balanced and raises its height by at most one, and that the symmetric order stays sorted and gains exactly the new key. What it does not state is what this part adds to those facts: the counts of rotations, the rule for when the height grows, the separate definitions of the rotations, the example run and the MIX program. So the Lean proof covers the correctness of the insertion in outline, and the reader has to take the cost analysis from the text.
 
 ### Notes and history
 
-The rotations and the repair after an insertion are due to G. M. Adelson-Velsky and E. M. Landis (1962). The description with the node $S$ and its parent $T$ avoids a stack. The tables of this part come from the exhaustive program. The text of Section 6.2.3 of TAOCP adds three things. It reports tests with random keys for trees of $100$ to $2000$ nodes. It describes a rough model of C. C. Foster (1965), which treats the factors of the nodes as independent and finds that a node of a large tree has the factor $0$ with a chance near $0.649$. And it notes that for small trees, with at most $15$ keys, the single and the double rotations are equally frequent.
+The rotations and the repair after an insertion are due to G. M. Adelson-Velsky and E. M. Landis (1962). The description with the node $S$ and its parent $T$ avoids a stack. The tables of this part count all $N!$ orders, so a short program that builds the trees in every order reproduces them. The text of Section 6.2.3 of TAOCP adds three things. It reports tests with random keys for trees of $100$ to $2000$ nodes. It describes a rough model of C. C. Foster (1965), which treats the factors of the nodes as independent and finds that a node of a large tree has the factor $0$ with a chance near $0.649$. And it notes that for small trees, with at most $15$ keys, the single and the double rotations are equally frequent.

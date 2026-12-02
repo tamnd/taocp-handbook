@@ -15,17 +15,15 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A balanced tree can hold a linear list instead of a table of keys. The nodes carry no search key. The position of an item in the list is the number of items before it in the symmetric order, plus one. A count in each node, the rank, lets the algorithms find the $k$th item and insert at the $k$th place in $O(\log N)$ steps. This part defines the rank, proves how the rotations change it, gives the algorithms of access and insertion by position, runs them by hand, and gives the join and the split of lists with proofs that both take $O(\log N)$ steps.
+A linear list stored in an array can be read at the $k$th place in one step but costs $N$ steps to insert into; a linked list is the reverse. A balanced tree can do both in $O(\log N)$ steps, if its nodes hold no search key at all and the order of the list is the symmetric order of the tree. The position of an item is then the number of items before it, plus one, and a count stored in each node, the rank, lets the algorithms find the $k$th item and insert at the $k$th place by going down one path. This part defines the rank, shows how rotations change it, gives access and insertion by position and runs them by hand, and then goes on to the join and the split of lists, both in $O(\log N)$ steps.
 
 ### The ideas
 
-**One count per node.** Each node stores one more number than the factor: the size of its left subtree, plus one. The count tells how many items of the subtree come up to and including the node itself.
+Each node stores one number beyond its balance factor: the size of its left subtree plus one. This tells how many items of the subtree come up to and including the node itself, so it is the position of the node in the list of its own subtree.
 
-**Access by counting.** At a node with rank $r$, the wanted position $k$ is the node itself if $k=r$, lies in the left subtree if $k<r$, and lies in the right subtree at the position $k-r$ if $k>r$.
+Access then follows the counts. At a node of rank $r$, the wanted position $k$ is the node itself if $k=r$, lies in the left subtree if $k<r$, and lies in the right subtree at the position $k-r$ if $k>r$. Insertion at a position follows the same path. Each node where the path goes left gets a rank larger by one, because its left subtree gains an item, and then the factors are repaired as in the insertion of the last part.
 
-**Insertion by position.** The new item follows the same path as the access. Each node where the path goes left gets a rank larger by one. Then the factors are repaired as in the insertion of the last part.
-
-**The rank is local.** The rank of a node depends on its left subtree only. So a rotation changes the rank of at most one node.
+The repair must keep the ranks right, and this is cheap because the rank of a node depends on its left subtree only. A rotation changes the left subtree of at most two nodes, so it changes the rank of at most one.
 
 ### Definitions, results and proofs
 
@@ -33,37 +31,33 @@ A balanced tree can hold a linear list instead of a table of keys. The nodes car
 
 Node: 6.2.3-def-rank · Lean: not yet stated
 
-*Explanation.* The rank of a node is its position in the list of its own subtree, counted from $1$.
+In the tree with the root $b$, the left child $a$ and the right child $c$, the ranks are $\operatorname{rank}(b)=2$, $\operatorname{rank}(a)=1$ and $\operatorname{rank}(c)=1$. In the path $p(q(r,\Lambda),\Lambda)$ the root $p$ has the left subtree of size $2$, so $\operatorname{rank}(p)=3$, while $q$ has rank $2$ and $r$ has rank $1$. A node with no left subtree always has rank $1$, whatever lies to its right.
 
-*Example.* In the tree with the root $b$, the left child $a$ and the right child $c$, the ranks are $\operatorname{rank}(b)=2$, $\operatorname{rank}(a)=1$ and $\operatorname{rank}(c)=1$.
-
-*Example.* In the path $p(q(r,\Lambda),\Lambda)$ the root $p$ has the left subtree of size $2$, so $\operatorname{rank}(p)=3$. The node $q$ has rank $2$ and the node $r$ has rank $1$.
+How a rotation changes the ranks is the one fact that the algorithms need.
 
 **Lemma C6.6.2.3.19 (rank under rotation).** Let $A$ have the right child $B$, and let the left rotation make $B$ the parent of $A$. Then the new rank of $B$ is $\operatorname{rank}(A)+\operatorname{rank}(B)$ and the rank of $A$ is unchanged. Let $A$ have the left child $B$, and let the right rotation make $B$ the parent of $A$. Then the new rank of $A$ is $\operatorname{rank}(A)-\operatorname{rank}(B)$ and the rank of $B$ is unchanged. The ranks of all other nodes are unchanged.
 
 Node: 6.2.3-lem-rank-rotation · Lean: not yet stated
 
-*Example.* Take the left rotation of $a(\Lambda,b(\Lambda,c))$ with $\operatorname{rank}(a)=1$ and $\operatorname{rank}(b)=1$. The result is $b(a,c)$ and $\operatorname{rank}(b)=2=1+1$.
+The left rotation of $a(\Lambda,b(\Lambda,c))$, with $\operatorname{rank}(a)=1$ and $\operatorname{rank}(b)=1$, gives $b(a,c)$ with $\operatorname{rank}(b)=2=1+1$. The right rotation of $c(b(a,\Lambda),\Lambda)$, with $\operatorname{rank}(c)=3$ and $\operatorname{rank}(b)=2$, gives $b(a,c)$ with $\operatorname{rank}(c)=1=3-2$. The two examples are the same rotation read in opposite directions.
 
-*Example.* Take the right rotation of $c(b(a,\Lambda),\Lambda)$. The ranks are $\operatorname{rank}(c)=3$ and $\operatorname{rank}(b)=2$. The result is $b(a,c)$ and $\operatorname{rank}(c)=1=3-2$.
-
-*Proof.* Name the subtrees. In the left rotation, $A$ has the left subtree $\alpha$ and the right child $B$, and $B$ has the subtrees $\beta$ and $\gamma$. After the rotation $B$ has the left child $A$, which has the subtrees $\alpha$ and $\beta$. The left subtree of $A$ is still $\alpha$, so its rank does not change. The left subtree of $B$ is now $A$ with $\alpha$ and $\beta$, of size $|\alpha|+1+|\beta|$. So the new rank of $B$ is $|\alpha|+|\beta|+2$. Now $\operatorname{rank}(A)=|\alpha|+1$ and $\operatorname{rank}(B)=|\beta|+1$, and their sum is $|\alpha|+|\beta|+2$.
+*Proof.* The proof names the subtrees and counts. In the left rotation, $A$ has the left subtree $\alpha$ and the right child $B$, and $B$ has the subtrees $\beta$ and $\gamma$. After the rotation $B$ has the left child $A$, which has the subtrees $\alpha$ and $\beta$. The left subtree of $A$ is still $\alpha$, so its rank does not change. The left subtree of $B$ is now $A$ with $\alpha$ and $\beta$, of size $|\alpha|+1+|\beta|$. So the new rank of $B$ is $|\alpha|+|\beta|+2$. Now $\operatorname{rank}(A)=|\alpha|+1$ and $\operatorname{rank}(B)=|\beta|+1$, and their sum is $|\alpha|+|\beta|+2$.
 
 In the right rotation, $A$ has the right subtree $\gamma$ and the left child $B$, and $B$ has the subtrees $\alpha$ and $\beta$. After the rotation $A$ has the left subtree $\beta$, so its new rank is $|\beta|+1$. The old rank of $A$ was $|\alpha|+1+|\beta|+1$ and the rank of $B$ is $|\alpha|+1$. The difference is $|\beta|+1$. The left subtree of $B$ is still $\alpha$.
 
 Every other node keeps its left subtree, or keeps the same set of nodes in it, because a rotation only reorders the nodes $A$ and $B$ among themselves. $\square$
 
-*Remark.* A double rotation is two single rotations, so the lemma applies twice, in the order of the rotations.
+A double rotation is two single rotations, so the lemma applies twice, in the order of the rotations.
 
 ### Algorithms and programs
+
+The first algorithm shows that the rank is enough to find an item.
 
 **Algorithm C6.6.2.3.20 (access by position, TAOCP Algorithm 6.2.3B).** Input: a tree with ranks and a position $k$ with $1\le k\le N$. Output: the node at the position $k$.
 
 Node: Algorithm 6.2.3B · Lean: not yet stated
 
-*The idea.* Subtract the ranks of the nodes where the path goes right.
-
-*The steps.*
+Subtract the ranks of the nodes where the path goes right, so that $k$ is always the position inside the current subtree.
 
 ```text
 function select(root, k):
@@ -74,28 +68,28 @@ function select(root, k):
         else: k <- k - P.rank;  P <- P.right
 ```
 
-*Invariant.* At the top of each pass, the wanted node is the $k$th node, in symmetric order, of the subtree of $P$.
+At the top of each pass, the wanted node is the $k$th node, in symmetric order, of the subtree of $P$.
 
-*Hand run.* The tree of the last row of the table of the insertion by position, below, is
+The tree of the last row of the table of the insertion by position, below, is
 
 `a{3}(d{1}(.,f{1}),b{2}(e{1},c{1}(.,g{1})))`
 
-with the rank in braces. Its symmetric order is $d,f,a,e,b,c,g$. For $k=5$: the root $a$ has rank $3$, and $5>3$, so $k=2$ and the path goes right to $b$. The rank of $b$ is $2=k$, so the answer is $b$. This is the fifth item. For $k=2$: the root has rank $3>2$, the path goes left to $d$ of rank $1$, and $2>1$ gives $k=1$ at the right child $f$ of rank $1$. The answer is $f$, the second item.
+with the rank in braces. Its symmetric order is $d,f,a,e,b,c,g$. For $k=5$: the root $a$ has rank $3$, and $5>3$, so $k=2$ and the path goes right to $b$. The rank of $b$ is $2=k$, so the answer is $b$, the fifth item. For $k=2$: the root has rank $3>2$, the path goes left to $d$ of rank $1$, and $2>1$ gives $k=1$ at the right child $f$ of rank $1$. The answer is $f$, the second item.
 
-*Cost.* One pass per level, so at most $h$ passes, where $h<1.4405\lg(N+2)$ by the theorem of the height. The number of nodes visited for each position of the tree above is in the table.
+Each pass takes one level, so there are at most $h$ passes, where $h<1.4405\lg(N+2)$ by the theorem of the height. The number of nodes visited for each position of the tree above is in the table.
 
 | position | 1 | 2 | 3 | 4 | 5 | 6 | 7 | total |
 |---|---|---|---|---|---|---|---|---|
 | item | $d$ | $f$ | $a$ | $e$ | $b$ | $c$ | $g$ | |
 | nodes visited | 2 | 3 | 1 | 3 | 2 | 3 | 4 | 18 |
 
+The item at the root is found at once and the deepest one in four steps, so the mean cost for this tree is $18/7$ nodes. Insertion uses the same descent.
+
 **Algorithm C6.6.2.3.21 (insertion by position, TAOCP Algorithm 6.2.3C).** Input: a nonempty balanced tree with ranks, a new node $Q$ with the rank $1$, the factor $0$ and two null links, and a position $k$ with $1\le k\le N+1$. Output: the tree in which $Q$ is the $k$th item, balanced, with the correct ranks and factors.
 
 Node: Algorithm 6.2.3C · Lean: not yet stated
 
-*The idea.* The descent is the descent of the access algorithm, except that the new node may go to the place right after a position, so the test is $k\le$ rank. When the path goes left at a node, the left subtree gains a node, so the rank of the node grows by $1$. Then the factors from $S$ down are set as in the insertion of the last part, with the same descent of positions.
-
-*The steps.*
+The descent is that of the access algorithm, except that the new node goes to the place right after the position $k-1$, so the test is $k\le$ rank. When the path goes left at a node, the left subtree gains a node, so the rank of the node grows by $1$. Then the factors from $S$ down are set as in the insertion of the last part, with the same descent of positions.
 
 ```text
 function insert_at(H, k, Q):
@@ -123,11 +117,9 @@ function insert_at(H, k, Q):
         replace S by new as the child of T
 ```
 
-Here `rotate_heavy_rank` is `rotate_heavy` of the insertion, with the rank change of the lemma after each single rotation: left rotation $\operatorname{rank}(B)\leftarrow\operatorname{rank}(B)+\operatorname{rank}(A)$, right rotation $\operatorname{rank}(A)\leftarrow\operatorname{rank}(A)-\operatorname{rank}(B)$.
+Here `rotate_heavy_rank` is `rotate_heavy` of the insertion, with the rank change of the lemma after each single rotation: left rotation $\operatorname{rank}(B)\leftarrow\operatorname{rank}(B)+\operatorname{rank}(A)$, right rotation $\operatorname{rank}(A)\leftarrow\operatorname{rank}(A)-\operatorname{rank}(B)$. After the descent, the rank of every node of the tree is correct, because each node with a new item in its left subtree gained $1$ and no other node changed its left subtree, and after each rotation the lemma restores the correct ranks.
 
-*Invariant.* After the descent, the rank of every node of the tree is correct, because each node with a new item in its left subtree gained $1$ and no other node changed its left subtree. After each rotation the lemma restores the correct ranks.
-
-*Hand run.* Start with the list $a$ and insert $b$ at the position $2$, $c$ at $3$, $d$ at $1$, $e$ at $3$, $f$ at $2$ and $g$ at $7$. Each tree is written with the rank and the factor in braces, in the form $x\{r\}$, with a sign after the rank when the factor is nonzero.
+For a hand run, start with the list $a$ and insert $b$ at the position $2$, $c$ at $3$, $d$ at $1$, $e$ at $3$, $f$ at $2$ and $g$ at $7$. Each tree is written with the rank and the factor in braces, in the form $x\{r\}$, with a sign after the rank when the factor is nonzero.
 
 | step | tree | rotation |
 |---|---|---|
@@ -142,17 +134,15 @@ Look at the step of $c$. The descent starts at $a$ with the rank $1$. Since $3>1
 
 In the step of $f$ the root $b$ has the rank $4$ and the factor $-1$. The position $2$ is at most $4$, so the rank of $b$ becomes $5$ and the path goes left to $a$. The rank of $a$ is $2$ and the position $2$ is at most $2$, so the rank of $a$ becomes $3$ and the path goes left to $d$. The rank of $d$ is $1$ and $2>1$, so $f$ becomes the right child of $d$. The root $b$ is now two levels too high on the left, and its left child $a$ has the factor $-1$, so a right rotation is made. By the lemma the rank of $b$ becomes $5-3=2$ and the rank of $a$ stays $3$. These are the values in the table.
 
-The symmetric order after each step is $a,b$; $a,b,c$; $d,a,b,c$; $d,a,e,b,c$; $d,f,a,e,b,c$; $d,f,a,e,b,c,g$.
+The symmetric order after each step is $a,b$; $a,b,c$; $d,a,b,c$; $d,a,e,b,c$; $d,f,a,e,b,c$; $d,f,a,e,b,c,g$. The descent has at most $h$ passes and the rotation is a constant number of changes, so the cost is $O(h)=O(\log N)$.
 
-*Cost.* The descent has at most $h$ passes and the rotation is a constant number of changes. The cost is $O(h)=O(\log N)$.
+Lists can also be cut and glued. Gluing two balanced trees with one extra node is the basic operation, and everything else is built from it.
 
 **Algorithm C6.6.2.3.22 (join of two lists, added by C6).** Input: a balanced tree $L$ with the height $h_L$ and $n_L$ nodes, one extra node $M$, and a balanced tree $R$ with the height $h_R$. All three carry correct ranks and factors. The list is $L$, then $M$, then $R$. Output: a balanced tree for this list, with correct ranks and factors, and its height.
 
 Node: 6.2.3-alg-join · Lean: not yet stated
 
-*The idea.* If the heights differ by at most $1$, make $M$ the root with the children $L$ and $R$. Otherwise go down the right edge of $L$, or the left edge of $R$, until the heights are close, attach $M$ there, and repair the factors on the way back with one rotation at most. The heights of the subtrees on the way down follow from the factors, so no height is stored in the nodes. The rank changes only on the left edge of $R$, where the whole of $L$ and $M$ joins the left subtree.
-
-*The steps.*
+If the heights differ by at most $1$, make $M$ the root with the children $L$ and $R$. Otherwise go down the right edge of $L$, or the left edge of $R$, until the heights are close, attach $M$ there, and repair the factors on the way back with one rotation at most. The heights of the subtrees on the way down follow from the factors, so no height is stored in the nodes. The rank changes only on the left edge of $R$, where the whole of $L$ and $M$ joins the left subtree.
 
 ```text
 function join(L, hL, nL, M, R, hR):            # returns (tree, height)
@@ -184,9 +174,9 @@ Here $[\,\cdot\,]$ is $1$ for a true condition and $0$ otherwise, and `rotate_he
 
 Node: 6.2.3-thm-join · Lean: not yet stated
 
-*Example.* With $L=$ `4(2,6(5,7))`, the heights $h_L=3$ and $h_R=1$ give the height $3$ in the hand run below, which is $\max(h_L,h_R)$.
+For $L=$ `4(2,6(5,7))` with $h_L=3$ and $h_R=1$, the hand run below gives the height $3$, which is $\max(h_L,h_R)$, so the upper bound of the theorem is not always reached.
 
-*Proof.* Induction on $|h_L-h_R|$. If the difference is at most $1$, the tree $M(L,R)$ is balanced, the factor of $M$ is $h_R-h_L$, the rank of $M$ is $n_L+1$, no other node changes, and the height is $\max(h_L,h_R)+1$.
+*Proof.* The idea is induction on $|h_L-h_R|$: one recursive call lowers the difference, and the repair at the return is the rotation that the deletion theorem already analyzed. If the difference is at most $1$, the tree $M(L,R)$ is balanced, the factor of $M$ is $h_R-h_L$, the rank of $M$ is $n_L+1$, no other node changes, and the height is $\max(h_L,h_R)+1$.
 
 Let $h_L>h_R+1$; the other case is the mirror image, with the one change that every item of $L$ and $M$ goes into the left subtree of $R$, so its rank grows by $n_L+1$. The tree $L$ is not empty. Its subtrees have the heights $h_l$ and $h_r$ computed from its factor, and $h_r\ge h_L-2\ge h_R$. The right subtree has $n_L-\operatorname{rank}(L)$ nodes. The difference $h_r-h_R$ is smaller than $h_L-h_R$, so by induction the call returns a correct tree $X$ with the height $h_x\in\{h_r,h_r+1\}$. The rank of $L$ is unchanged, because its left subtree is unchanged. If $h_x-h_l\le1$, the node $L$ is balanced with the factor $h_x-h_l\ge-1$, and its height $1+\max(h_l,h_x)$ is $h_L$ or $h_L+1$.
 
@@ -194,17 +184,15 @@ Otherwise $h_x-h_l=2$. Since $h_x\le h_r+1\le h_l+2$, this forces $h_r=h_l+1=h_L
 
 Each call lowers the difference of the heights by $1$ or $2$ and stops when it is at most $1$, so there are at most $|h_L-h_R|$ recursive calls, each of constant cost. $\square$
 
-*Hand run.* Let $L=$ `4(2,6(5,7))`, of height $3$ with $n_L=5$, let $M=8$ and let $R=9$, of height $1$. The heights differ by $2$, so the call goes down to the right child `6(5,7)`, of height $2$ and with $5-2=3$ nodes. Here the heights are $2$ and $1$, so $8$ becomes the root of `8[-](6(5,7),9)`, with the rank $4$ and the height $3$. At the node $4$ the left subtree has the height $h_l=1$, so $h_x-h_l=2$ and a rotation is needed. The factor of $8$ is $-1$, the inner case, so a double rotation lifts $6$. The result is `6(4(2,5),8(7,9))` with the ranks $4$, $2$, $1$, $1$, $2$, $1$, $1$ for $6,4,2,5,8,7,9$, of height $3$, and its symmetric order is $2,4,5,6,7,8,9$.
+Let $L=$ `4(2,6(5,7))`, of height $3$ with $n_L=5$, let $M=8$ and let $R=9$, of height $1$. The heights differ by $2$, so the call goes down to the right child `6(5,7)`, of height $2$ and with $5-2=3$ nodes. Here the heights are $2$ and $1$, so $8$ becomes the root of `8[-](6(5,7),9)`, with the rank $4$ and the height $3$. At the node $4$ the left subtree has the height $h_l=1$, so $h_x-h_l=2$ and a rotation is needed. The factor of $8$ is $-1$, the inner case, so a double rotation lifts $6$. The result is `6(4(2,5),8(7,9))` with the ranks $4$, $2$, $1$, $1$, $2$, $1$, $1$ for $6,4,2,5,8,7,9$, of height $3$, and its symmetric order is $2,4,5,6,7,8,9$. To test the algorithm, write the pseudocode as a program and compare each result with a direct check of the balance, the factors, the ranks and the order, on random trees.
 
-*Test.* A program mirrored the pseudocode. It joined $20000$ pairs of random balanced trees of up to $60$ nodes each, and checked the balance, the factors, the ranks, the symmetric order and the height bound of the theorem in each result. No result failed.
+The split turns the join around: it cuts a tree at a position and rebuilds both pieces by joins.
 
 **Algorithm C6.6.2.3.24 (split of a list, added by C6).** Input: a balanced tree $T$ with the height $h_T$, correct ranks and factors, and a number $k$ with $0\le k\le|T|$. Output: a balanced tree $L$ of the first $k$ items, a balanced tree $R$ of the other items, and their heights.
 
 Node: 6.2.3-alg-split · Lean: not yet stated
 
-*The idea.* Go down by the ranks as in the access algorithm. The node at each level goes to the right part if the cut is to its left, and to the left part otherwise. On the way back, join the node with its subtree on the far side of the cut and with the piece that comes back from below.
-
-*The steps.*
+Go down by the ranks as in the access algorithm. The node at each level goes to the right part if the cut is to its left, and to the left part otherwise. On the way back, join the node with its subtree on the far side of the cut and with the piece that comes back from below.
 
 ```text
 function split(T, hT, k):                      # returns (L, hL, R, hR)
@@ -221,29 +209,29 @@ function split(T, hT, k):                      # returns (L, hL, R, hR)
         return (Y, hy, R2, h2)
 ```
 
+The split makes about $h$ joins, and each join costs the difference of two heights, so a crude bound is $O(h^2)$. The next theorem says that the differences telescope.
+
 **Theorem C6.6.2.3.25 (the split costs $O(\log N)$, added by C6).** The split returns balanced trees with correct ranks and factors for the first $k$ items and for the others. Each of them has a height at most $h_T$, and the time is $O(h_T)$, which is $O(\log N)$ for $N$ nodes.
 
 Node: 6.2.3-thm-split · Lean: not yet stated
 
-*Example.* For the last tree of the hand run of the insertion by position, `a{3+}(d{1+}(.,f{1}),b{2+}(e{1},c{1+}(.,g{1})))`, with the list $d,f,a,e,b,c,g$, and $k=4$, the root $a$ has the rank $3\le4$, so it goes to the left part with `d(.,f)`. The call on `b(e,c(.,g))` with $k=1$ sends $b$ to the right part with `c(.,g)`, and the call on $e$ with $k=1$ gives $L=e$ and an empty right part. The joins give the right part `c(b,g)` and the left part `a(d(.,f),e)`, with the lists $d,f,a,e$ and $b,c,g$.
+Take the last tree of the hand run of the insertion by position, `a{3+}(d{1+}(.,f{1}),b{2+}(e{1},c{1+}(.,g{1})))`, with the list $d,f,a,e,b,c,g$, and $k=4$. The root $a$ has the rank $3\le4$, so it goes to the left part with `d(.,f)`. The call on `b(e,c(.,g))` with $k=1$ sends $b$ to the right part with `c(.,g)`, and the call on $e$ with $k=1$ gives $L=e$ and an empty right part. The joins give the right part `c(b,g)` and the left part `a(d(.,f),e)`, with the lists $d,f,a,e$ and $b,c,g$.
 
-*Proof.* Correctness. By induction on the height, using the theorem on the join. In the branch $k<r$ the wanted cut lies in the left subtree $A$. The piece $L_1$ holds the first $k$ items, and the piece $L_2$ holds the other $r-1-k$ items of $A$, which come before $T$ and the subtree $B$. The other branch is the mirror image, with $r-1$ items in $A$.
+*Proof.* Correctness is an induction on the height using the theorem on the join; the time needs a telescoping sum. In the branch $k<r$ the wanted cut lies in the left subtree $A$. The piece $L_1$ holds the first $k$ items, and the piece $L_2$ holds the other $r-1-k$ items of $A$, which come before $T$ and the subtree $B$. The other branch is the mirror image, with $r-1$ items in $A$.
 
 Heights. Claim: each part returned by a call on a tree of height $x$ has a height at most $x$. This holds for the empty tree. In the branch $k\ge r$ the left part is the join of $A$, of height $h_l$, with a piece of height at most $h_r$, by induction. The theorem on the join gives the height at most $\max(h_l,h_r)+1=h_T$. The right part comes from the call on $B$ and has a height at most $h_r<h_T$. The other branch is symmetric.
 
 Time. The calls go down one path, so there are at most $h_T$ calls, each with a constant amount of work besides its join. Look at the joins that build the left part, at the nodes $v_1,v_2,\ldots,v_s$ of the path where the branch $k\ge r$ is taken, from the bottom up. At $v_i$ the join takes the left subtree $A_i$ of $v_i$, of height $a_i$, and the left part $Y_{i-1}$ built at $v_{i-1}$, of height $y_{i-1}$, with $y_0=0$. The nodes of the path between $v_{i-1}$ and $v_i$ take the other branch and pass the left part up unchanged. The result $Y_i$ has the height $y_i\ge\max(a_i,y_{i-1})$ by the theorem on the join. The cost of the join is at most $c\,(|a_i-y_{i-1}|+1)$ for a constant $c$. If $a_i\ge y_{i-1}$ this is at most $c\,(y_i-y_{i-1}+1)$. If $a_i<y_{i-1}$, then $y_{i-1}$ is at most the height of the right subtree of $v_i$, which exceeds $a_i$ by at most $1$, so the cost is at most $2c$. In both cases the cost is at most $c\,(y_i-y_{i-1}+2)$. The sum over $i$ telescopes to at most $c\,(y_s+2s)\le c\,(h_T+2h_T)$. The joins of the right part are the mirror image. So the whole split takes $O(h_T)$ steps, and the height theorem gives $O(\log N)$. $\square$
 
-*Test.* The same program split $4000$ random balanced trees of up to $600$ nodes at a random place, and Fibonacci trees of the heights up to $13$, with random mirror images, at many places. It checked both parts as for the join, and counted the calls of the split and of the join together. The count never exceeded $2.7$ times the height of the tree.
-
-*Cost.* The split and the join both take $O(\log N)$ steps. With the join, a deletion of the first node of the second list gives the extra node $M$, so two lists can be joined with no extra node, also in $O(\log N)$ steps.
+Fibonacci trees, split at many places, are the test worth running, since they are the trees in which every height difference is as unfavorable as it can be. The split and the join together take $O(\log N)$ steps, and a join of two lists with no spare node follows by taking the first node of the second list as $M$, so two lists can be concatenated in $O(\log N)$ steps as well.
 
 ### The exercises
 
-The table of all exercises of Section 6.2.3 is in the fifth file.
+The table of all exercises of Section 6.2.3 is in the fifth file. The ones on lists with ranks start from the hand runs of this part: carry the insertion by position through a different order of insertions, and join and split the trees of the runs at other places.
 
 ### Lean
 
-The file `TAOCP/V3/S6_2_3.lean` of tamnd/taocp-lean at main (commit 978c0ec) leaves out the rank field, concatenation and splitting. They are not stated in Lean yet.
+The Lean file for this section does not cover the rank field, concatenation or splitting. A formal version would add a size to each node of the existing tree type, prove the lemma on the ranks under rotation, and then state the join and the split as functions with the theorems above as specifications.
 
 ### Notes and history
 
