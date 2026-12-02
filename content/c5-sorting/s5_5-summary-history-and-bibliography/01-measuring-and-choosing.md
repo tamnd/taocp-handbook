@@ -16,51 +16,51 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-No sorting method wins in every situation. The size of the file, the length of the records, the need for a stable result, the order of the input and the kind of memory all change the answer. This part measures eight internal methods in one cost model, proves exact counts for three of them, and turns the numbers into a guide.
-
-The measuring is done by programs of the handbook on stated inputs. The numbers describe the model. They are not the running time on a real machine, and a table of this kind can be reversed by a change of the machine. The guide says so where it matters.
+No sorting method wins in every situation. The size of the file, the length of the records, the need for a stable result, the order of the input and the kind of memory each change the answer, so a choice has to rest on numbers: counts of eight internal methods in one cost model, exact for three of them, and rules of choice read off the tables. The counts come from programs run on stated inputs and describe the model; on a real machine the ratio of a move to a comparison can differ and reverse a rule.
 
 ### The ideas
 
-**Two counts.** A comparison sort spends its time on key comparisons and on moving records. Counting both gives a view that does not depend on the machine. A weight $w$ for the move turns the two counts into one cost.
+A comparison sort spends its time on two things, comparing keys and moving records. Counting both gives a view that does not depend on the machine, and a weight $w$ for a move turns the two counts into one cost, $C+wM$.
 
-**Long records change the order.** If a move costs many times a comparison, the method with the fewest moves wins, even if it makes many comparisons. Straight selection moves each record at most once per round, and it wins for small files and long records.
+The weight decides the winner. If a move costs many times a comparison, the method with the fewest moves wins even when it compares a great deal; straight selection exchanges at most once per round, so it is the method for small files of long records.
 
-**Random input hides the extremes.** Averages over random keys do not show how a method treats sorted or reversed input. A second table gives these two inputs.
+Averages over random keys hide the extremes, because they say nothing about how a method treats a file that is already sorted or exactly reversed. A second table therefore gives those two inputs.
 
-**Exact counts are possible for simple methods.** Selection, top-down merging and the radix sort of fixed key length have counts that depend on little more than $N$.
+Finally, simple methods have counts that depend on almost nothing but $N$. Selection, top-down merging and the radix sort of fixed key length are of this kind, and for them a short argument gives the count exactly.
 
 ### Definitions, results and proofs
+
+The operations must be fixed before any count is compared: an exchange is three moves, not one, and a write into a buffer is a move like any other.
 
 **Definition C5.5.5.1 (the cost model of the measuring runs).** A run sorts an array of $N$ records with integer keys. The count $C$ is the number of key comparisons. The count $M$ is the number of record moves, where a move is a write of a whole record into a cell of the array, of a buffer or of a hold place, and an exchange of two records counts as $3$ moves. A method with no key comparison, the radix sort, has $C=0$. The cost with weight $w$ is $C+wM$, and for the radix sort the digit work $6N+300$ is added, as the text of Table 3 says.
 
 Node: 5.5-def-cost-model · Lean: not yet stated
 
-*Example 1.* Straight insertion on the keys $5,2,9$. The step for the key $2$ loads $2$ (one move), compares it with $5$ (one comparison), shifts $5$ (one move), and stores $2$ at the front (one move). So this step has $C=1$ and $M=3$. The step for the key $9$ loads it (one move), compares it with $5$ (one comparison), finds that $5$ is not greater, and stores $9$ back (one move), so $C=1$, $M=2$. The total is $C=2$, $M=5$.
+Take straight insertion on the keys $5,2,9$. The step for the key $2$ loads it (one move), compares it with $5$ (one comparison), shifts $5$ (one move) and stores $2$ at the front (one move), so it has $C=1$ and $M=3$. The step for $9$ loads it, compares it with $5$, finds that $5$ is not greater and stores $9$ back, so $C=1$ and $M=2$. The total is $C=2$ and $M=5$; the moves outnumber the comparisons because every step pays a load and a store besides the shifts. An exchange behaves the same way: it uses the hold place once and writes two cells, so sorting $3,1$ by one exchange has $C=1$ and $M=3$.
 
-*Example 2.* An exchange of two records, as in selection and quicksort, is $3$ moves, one into the hold place and two into the cells. Sorting $3,1$ by one exchange has $C=1$ and $M=3$ in the model of straight selection.
+With the counts defined, three of them can be found exactly, without any measurement.
 
 **Theorem C5.5.5.2 (exact counts in the model, added by the handbook).** (a) Straight selection on $N$ records makes $C=N(N-1)/2$ comparisons on every input, and $M\le3(N-1)$. (b) Top-down merge sort on $N=2^n$ records makes exactly $M=nN$ moves on every input, and $\frac N2n\le C\le nN-N+1$. (c) The radix sort with $d$ digit passes makes $C=0$ and $M=dN$ on every input.
 
 Node: 5.5-thm-exact-counts · Lean: not yet stated
 
-*Plan.* Count the work of one round, one merge level and one pass.
+In each case the work divides into units, a round, a merge level or a pass, whose cost is easy to count, and the proof adds them up. Only the comparisons of the merge sort get a lower and an upper bound, because the comparisons of a merge stop when one run is exhausted, and that depends on the keys.
 
-*Proof.* (a) Round $i$, for $i=1,\ldots,N-1$, finds the smallest of the records $i,\ldots,N$ with $N-i$ comparisons. The sum is $N(N-1)/2$. A round exchanges at most once, so there are at most $N-1$ exchanges and $M\le3(N-1)$. (b) The method splits the array in halves down to single records, and then merges. A merge of two runs of length $h$ writes $2h$ records, one per record, and the merges of one level write $N$ records. There are $n$ levels, so $M=nN$. A merge of two runs of length $h$ needs at least $h$ comparisons, when one run is all smaller than the other, and at most $2h-1$, because each comparison but the last puts one record in place and the last record needs none. Level $k$, for $k=1,\ldots,n$, has $N/2^k$ merges with $h=2^{k-1}$. So the least count is $\sum_kN/2=nN/2$ and the greatest count is $\sum_k(N/2^k)(2^k-1)=nN-(N-1)$. (c) Each pass writes each record once and compares no key. $\square$
+*Proof.* (a) Round $i$, for $i=1,\ldots,N-1$, finds the smallest of the records $i,\ldots,N$ with $N-i$ comparisons. The sum is $N(N-1)/2$. A round exchanges at most once, so there are at most $N-1$ exchanges and $M\le3(N-1)$. (b) The method splits the array in halves down to single records, and then merges. A merge of two runs of length $h$ writes $2h$ records, one move per record, and the merges of one level write $N$ records. There are $n$ levels, so $M=nN$. A merge of two runs of length $h$ needs at least $h$ comparisons, when one run is all smaller than the other, and at most $2h-1$, because each comparison puts one record in place and the last record is copied without one. Level $k$, for $k=1,\ldots,n$, has $N/2^k$ merges with $h=2^{k-1}$. So the least count is $\sum_kN/2=nN/2$ and the greatest count is $\sum_k(N/2^k)(2^k-1)=nN-(N-1)$. (c) Each pass writes each record once and compares no key. $\square$
 
-*Example 1.* $N=6$ in the run of Algorithm C5.5.5.3 below: straight selection made $C=15=6\cdot5/2$ and $M=12\le15$. Part (b) needs $N$ a power of 2, so it does not apply to this run. The merge sort on the first eight keys of the same generator and seed, the six keys of the run and then $519197$ and $221401$, made $M=24=3\cdot8$ and $C=15$, which is between $12$ and $8\cdot3-7=17$. The radix sort made $M=18=3\cdot6$.
+The run of Algorithm C5.5.5.3 below has $N=6$, and straight selection made $C=15=6\cdot5/2$ and $M=12\le15$, as part (a) says. Part (b) needs $N$ a power of 2, so take the first eight keys of the same generator and seed, the six keys of the run and then $519197$ and $221401$. The merge sort made $M=24=3\cdot8$ and $C=15$, which lies between $12$ and $8\cdot3-7=17$. The radix sort on the six keys made $M=18=3\cdot6$.
 
-*Example 2.* $N=256$ and $n=8$: the merge sort makes $M=2048$ and $1024\le C\le1793$. Table 2 has $C=1024$ for the sorted and the reversed input, which is the least count. Table 1 has $C=1728.8$ for random keys, which is between the bounds.
+For a larger case, $N=256$ and $n=8$, the merge sort makes $M=2048$ and $1024\le C\le1793$. Table 2 has $C=1024$ for the sorted and the reversed input, which is the least count, and Table 1 has $C=1728.8$ for random keys, which is near the greatest. So random keys leave the merge sort close to its worst comparison count, and ordered input brings it to its best.
 
 ### Algorithms and programs
+
+The tables below are produced by one procedure, and the procedure has to be exact, so that every reader gets the same numbers: the keys come from a fixed generator, and every counter lives inside the method being measured.
 
 **Algorithm C5.5.5.3 (the measuring run).** Input: a method $A$ from the eight of Table 1, a size $N$, a number $r$ of repeats, a base seed $s_0$. Output: the average $\bar C$ and $\bar M$ over the $r$ inputs.
 
 Node: 5.5-alg-measure · Lean: not yet stated
 
-*The idea.* The keys come from a fixed generator, so every reader gets the same inputs. Each method works on a copy, with the counters inside the method, and the result is checked to be the sorted input.
-
-*The steps.*
+Each method works on a copy of the input, adds to the counters at each comparison and move, and has its output checked against the sorted input.
 
 ```text
 procedure Generate(N, s):
@@ -79,7 +79,7 @@ procedure Measure(A, N, r, s0):
     return (totalC / r, totalM / r)
 ```
 
-*A worked run.* The seed is $20250101$ and $N=6$. The generator gives $x_1=69069\cdot20250101+1\bmod2^{32}=2789854770$ and $x_1\gg12=681116$. The next two steps give $748618$ and $225$. The six keys are $681116,\ 748618,\ 225,\ 928720,\ 214752,\ 624774$. Method: straight insertion.
+To see the counters at work, take the seed $20250101$ and $N=6$. The generator gives $x_1=69069\cdot20250101+1\bmod2^{32}=2789854770$ and $x_1\gg12=681116$, and the next two steps give $748618$ and $225$. The six keys are $681116,\ 748618,\ 225,\ 928720,\ 214752,\ 624774$, and the method is straight insertion.
 
 | Step | Key loaded | Comparisons | Moves | Array after the step |
 |---|---|---|---|---|
@@ -89,19 +89,17 @@ procedure Measure(A, N, r, s0):
 | 4 | 214752 | 4 | 5 | 225, 214752, 681116, 748618, 928720, 624774 |
 | 5 | 624774 | 4 | 5 | 225, 214752, 624774, 681116, 748618, 928720 |
 
-The totals are $C=12$ and $M=18$. The same six keys under the other methods give $C=10$ and $M=20$ for Shellsort, $14$ and $24$ for bubble, $15$ and $12$ for selection, $17$ and $30$ for heapsort, $25$ and $18$ for quicksort, $11$ and $16$ for merge, $0$ and $18$ for radix. All eight outputs equal the sorted list $225,\ 214752,\ 624774,\ 681116,\ 748618,\ 928720$.
+The totals are $C=12$ and $M=18$. The same six keys under the other methods give $C=10$ and $M=20$ for Shellsort, $14$ and $24$ for bubble, $15$ and $12$ for selection, $17$ and $30$ for heapsort, $25$ and $18$ for quicksort, $11$ and $16$ for merge, $0$ and $18$ for radix. All eight outputs equal the sorted list $225,\ 214752,\ 624774,\ 681116,\ 748618,\ 928720$. Even on six keys the spread is visible: selection moves least among the comparison methods, quicksort compares most, and radix never compares.
 
-*Correctness.* Invariant of the loop over $i$: the counters hold the sums of the first $i$ runs, and the sorted check has passed for each of them. The counts are added only inside the methods, so they count the operations of the rules of Definition C5.5.5.1. The run is exact, since the inputs and the methods have no random choice.
+The loop keeps one invariant: after $i$ runs, the counters hold the sums over those runs, and the sorted check has passed for each. The counters change only inside the methods, so they count exactly the operations of Definition C5.5.5.1, and since neither the inputs nor the methods make a random choice, a run can be repeated with the same result. One run costs the time of the method on $N$ keys; the sorted check adds $O(N\log N)$ and the generator $O(N)$.
 
-*Cost.* One run costs the time of the method on $N$ keys, and the sorted check costs $O(N\log N)$. The generator takes $O(N)$.
-
-*The methods.* Straight insertion shifts each record left past larger keys. Shellsort is insertion with the gaps $3h+1$, that is $1,4,13,40,\ldots$ below $N$. Bubble sort passes over the array and exchanges adjacent records that are out of order, and it stops at the last exchange of the pass. Straight selection exchanges the smallest remaining record with the record at the front. Heapsort builds a heap and then moves the root to its final cell, with the sift of the held record. Quicksort takes the median of the first, middle and last key as pivot, partitions with two pointers, and recurses on the smaller part first. The merge sort splits in halves, sorts them, and merges, with a buffer of $N$ records. The radix sort uses $3$ passes of base $100$ on the six-digit key, by counting, from the least digit. Three conventions fix the exact counts. The median of three always counts $3$ comparisons. An exchange in the partition counts $3$ moves even when the two pointers meet at one cell. The merge sort counts only the writes into the buffer, and the copy back into the array is not counted.
+The eight methods are used in the following forms, and the exact counts depend on these conventions. Straight insertion shifts each record left past larger keys. Shellsort is insertion with the gaps $3h+1$, that is $1,4,13,40,\ldots$ below $N$. Bubble sort passes over the array, exchanges adjacent records that are out of order, and stops at the last exchange of the pass. Straight selection exchanges the smallest remaining record with the record at the front. Heapsort builds a heap and then moves the root to its final cell, with the sift of the held record. Quicksort takes the median of the first, middle and last key as pivot, partitions with two pointers, and recurses on the smaller part first. The merge sort splits in halves, sorts them, and merges, with a buffer of $N$ records. The radix sort uses $3$ passes of base $100$ on the six-digit key, by counting, from the least digit. Three conventions fix the counts: the median of three always counts $3$ comparisons; an exchange in the partition counts $3$ moves even when the two pointers meet at one cell; and the merge sort counts only the writes into the buffer, so the copy back into the array is free.
 
 ### Tables
 
 #### Table 1: average counts on random keys
 
-The inputs are $r=40$ files for $N=16$, $r=20$ for $N=256$ and $r=5$ for $N=4096$, with the generator of Algorithm C5.5.5.3 and the seeds $20250101+i$ for $i=0,\ldots,r-1$. Each entry is the mean of $C$ or of $M$. The numbers are from a python3 program.
+The inputs are $r=40$ files for $N=16$, $r=20$ for $N=256$ and $r=5$ for $N=4096$, with the generator of Algorithm C5.5.5.3 and the seeds $20250101+i$ for $i=0,\ldots,r-1$. Each entry is the mean of $C$ or of $M$, from a python3 program.
 
 | Method | $C$ at 16 | $M$ at 16 | $C$ at 256 | $M$ at 256 | $C$ at 4096 | $M$ at 4096 |
 |---|---|---|---|---|---|---|
@@ -114,7 +112,7 @@ The inputs are $r=40$ files for $N=16$, $r=20$ for $N=256$ and $r=5$ for $N=4096
 | merge, top down | 46.0 | 64.0 | 1728.8 | 2048.0 | 43965.0 | 49152.0 |
 | radix, base 100, 3 passes | 0.0 | 48.0 | 0.0 | 768.0 | 0.0 | 12288.0 |
 
-For $N=4096$ the ratio of $C$ to $N\lg N=49152$ is $1.63$ for Shellsort, $1.74$ for heapsort, $1.45$ for quicksort and $0.89$ for the merge sort. The ratio of $C$ to $N^2$ is $0.249$ for insertion, which is near $1/4$, and $0.499$ for bubble, near $1/2$.
+The table separates the quadratic methods from the others at once. For $N=4096$ the ratio of $C$ to $N\lg N=49152$ is $1.63$ for Shellsort, $1.74$ for heapsort, $1.45$ for quicksort and $0.89$ for the merge sort, so these four stay within a small factor of $N\lg N$. The ratio of $C$ to $N^2$ is $0.249$ for insertion and $0.499$ for bubble, near $1/4$ and $1/2$, which are the leading constants of their mean counts.
 
 #### Table 2: sorted and reversed input, $N=256$
 
@@ -148,6 +146,8 @@ The cost is $C+wM$ with $w=1,4,16$, from the averages of Table 1. For the radix 
 
 #### Table 4: the properties of the measured methods
 
+Speed is not the only thing that separates the methods; stability and extra space decide a choice as often, and Table 4 gathers them.
+
 | Method | Stable | Extra space | Worst case | Section |
 |---|---|---|---|---|
 | straight insertion | yes | none | order $N^2$ | 5.2.1 |
@@ -159,26 +159,26 @@ The cost is $C+wM$ with $w=1,4,16$, from the averages of Table 1. For the radix 
 | merge, top down | yes | a buffer of $N$ records | order $N\log N$ | 5.2.4 |
 | radix, base 100 | yes | a buffer of $N$ records and 100 counters | order $N$ for fixed key length | 5.2.5 |
 
-The rows for stability are about the programs of this chapter. Selection with exchanges is not stable, because an exchange moves the record at the front behind equal keys.
+The entries on stability describe the programs of this part. Selection with exchanges is not stable, because an exchange carries the record at the front behind keys equal to it.
 
 ### A guide to choosing a method
 
-The rules read the tables above and the summary of the methods in Chapter 5. They apply to one file in memory. Each rule names the number it comes from.
+The rules below read the tables above and apply to one file in memory. Each names the number it rests on.
 
 1. **Very small files.** For $N$ near $16$ and cheap moves, the merge sort has the least cost (Table 3, $w=1$), and straight insertion is within $60$ percent of it and is the shortest program. If a move is $4$ or more times as costly as a comparison, straight selection wins at $N=16$ (Table 3, $w=4$ and $w=16$), because it makes at most $N-1$ exchanges. For $N$ of about five or six records, merge insertion of Section 5.3.1 makes the fewest comparisons, and it can be written as straight-line code.
-2. **Short fixed-length keys and large $N$.** The radix sort has the least cost for $N=4096$ at every weight (Table 3). It needs a buffer of $N$ records, and its cost grows with the number of digits. It is not the best at $N=16$ (Table 3, with the digit work). Use it when the keys are integers or short strings. A radix sort on linked lists, Section 5.2.5, avoids the buffer.
-3. **General keys, no extra memory.** Quicksort has the least cost among the comparison methods of Table 3 at $N=4096$ for $w\ge4$, and heapsort costs $1.31$ times as much at $w=1$ and $1.46$ times as much at $w=16$. Heapsort has a guaranteed order $N\log N$, and quicksort does not, so a file that may be chosen by an adversary is a case for heapsort, or for quicksort with a better choice of pivot. The median of three makes a bad file unlikely and does not make it impossible.
+2. **Short fixed-length keys and large $N$.** The radix sort has the least cost for $N=4096$ at every weight (Table 3). It needs a buffer of $N$ records, and its cost grows with the number of digits, so it is not the best at $N=16$, where the digit work dominates (Table 3). Use it when the keys are integers or short strings. A radix sort on linked lists, Section 5.2.5, avoids the buffer.
+3. **General keys, no extra memory.** Quicksort has the least cost among the comparison methods of Table 3 at $N=4096$ for $w\ge4$, and heapsort costs $1.31$ times as much at $w=1$ and $1.46$ times as much at $w=16$. Heapsort has a guaranteed order $N\log N$ and quicksort does not, so a file that an adversary may choose is a case for heapsort, or for quicksort with a better choice of pivot. The median of three makes a bad file unlikely and does not make it impossible.
 4. **A stable result.** Use the merge sort, a list merge of Section 5.2.4, or the radix sort. Straight insertion is stable and costs $N^2/4$ comparisons, so it fits only small files. Quicksort, heapsort and Shellsort are not stable.
-5. **Nearly sorted input.** Straight insertion makes $C=255$ and $M=510$ on the sorted file with $N=256$, which is the fewest comparisons of the comparison methods of Table 2, equal to bubble sort, and its work grows with the number of inversions. Heapsort gains nothing from the order: it makes $3452$ comparisons on the sorted file against $3310.6$ on random files. The merge sort makes $1024$ comparisons against $1728.8$, the least count of Theorem C5.5.5.2(b), but its moves stay at $2048$ (Table 2 against Table 1).
-6. **Long records.** Compare the cost with large $w$. Selection has the fewest moves of the comparison methods (Table 1), and quicksort has the fewest moves of the $N\log N$ methods. For records much longer than keys, sort a file of keys with links or indexes and move the records once: the list sorts of Chapter 5, or the keysort of Section 5.4.9.
-7. **Many comparisons at the same time.** If hardware can make many comparisons in one step, the sorting networks of Section 5.3.4, such as the networks of Batcher, win over the methods above, which compare one pair at a time.
-8. **A file larger than the memory.** The methods above do not apply. Use the merging of Section 5.4 with the pattern for the device: polyphase for tapes in Section 5.4.2, the radix distribution of Section 5.4.7, and the buffers, forecasting and trees of Section 5.4.9 for disks.
+5. **Nearly sorted input.** Straight insertion makes $C=255$ and $M=510$ on the sorted file with $N=256$, which ties bubble sort for the fewest comparisons of the comparison methods in Table 2, and its work grows with the number of inversions. Heapsort gains nothing from the order: it makes $3452$ comparisons on the sorted file against $3310.6$ on random files. The merge sort makes $1024$ comparisons against $1728.8$, the least count of Theorem C5.5.5.2(b), but its moves stay at $2048$ (Table 2 against Table 1).
+6. **Long records.** Compare the cost at a large $w$. Selection has the fewest moves of the comparison methods (Table 1), and quicksort has the fewest moves of the $N\log N$ methods. For records much longer than keys, sort a file of keys with links or indexes and move each record once: use the list sorts of Chapter 5, or the keysort of Section 5.4.9.
+7. **Many comparisons at the same time.** If the hardware can make many comparisons in one step, the sorting networks of Section 5.3.4, such as Batcher's, beat the methods above, which compare one pair at a time.
+8. **A file larger than the memory.** The methods above do not apply. Merge, with the pattern that suits the device: polyphase for tapes (Section 5.4.2), the radix distribution of Section 5.4.7, and the buffers, forecasting and trees of Section 5.4.9 for disks.
 
-The weights in Table 3 are three samples. The real ratio of a move to a comparison depends on the machine and on the length of the record, and the guide changes where the lines of the table cross.
+The weights in Table 3 are three samples. The true ratio of a move to a comparison depends on the machine and on the length of the record, and the rules change where the lines of the table cross.
 
 ### The exercises
 
-The table lists the 5 exercises of Section 5.5. The ratings and markers come from the map. The Topic column gives the subject in one phrase. X3 has no solution of this section yet.
+Exercise 1 is a one-line summary of the whole chapter and the right place to start; Exercise 2 then applies the timing table to a concrete choice, and Exercise 4 asks which of the methods in that table are parsimonious. Exercises 3 and 5 lead further: the first is a research-level construction of a stable sort in minimum storage, the second a call for a benchmark with non-random keys.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -190,8 +190,8 @@ The table lists the 5 exercises of Section 5.5. The ratings and markers come fro
 
 ### Lean
 
-A search of the `TAOCP` folder of the Lean project for the cost counts of sorting methods finds no file on the measured methods. The results of this part are counts of programs of the handbook, and they are not in Lean yet.
+The Lean library has no file on the cost counts of the measured sorting methods, so the definition, the theorem and the measuring run of this part are stated and proved on paper only. The tables are the output of a program, which is evidence for the model and not a proof about it. Theorem C5.5.5.2 is the part most within reach of a formal proof, since each count is a sum over rounds, levels or passes.
 
 ### Notes and history
 
-The method of measuring the number of key comparisons and the number of moves of records separately is the usual way to compare sorting programs when the machine is not fixed. The next file tells how the methods came about.
+Counting key comparisons and record moves separately is the usual way to compare sorting programs when the machine is not fixed, and the weight $w$ is the single parameter that carries the machine into the comparison. The next part tells how the methods came about.
