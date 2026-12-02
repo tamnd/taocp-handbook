@@ -6,23 +6,27 @@ requires: [P1, P2.1]
 level: prereq
 kind: prereq
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## The perturbation method
 
 ### Statement
 
-The perturbation method finds a closed form for a sum $S_n = \sum_{k=0}^{n} a_k$ from one identity. Write $S_{n+1}$ in two ways: split off the last term, and split off the first term. The second way gives a sum of the shifted terms $a_{k+1}$. If $a_{k+1}$ can be written with $a_k$, the identity becomes an equation for $S_n$. This section applies the method to the geometric sum, the arithmetic sum, the sum $\sum k x^k$ and the sums of powers.
+Most closed forms for sums are not found by guessing but by a small trick that turns the sum into the solution of an equation. Write the next partial sum $S_{n+1}$ in two ways: once by splitting off its last term, and once by splitting off its first term. The second way produces a sum of shifted terms $a_{k+1}$, and if each $a_{k+1}$ can be expressed through $a_k$, the sum $S_n$ appears on both sides and can be solved for. This is the perturbation method, and the section applies it to the geometric sum, the arithmetic sum, the sum $\sum k x^k$ and the sums of powers.
 
-In this section $n \ge 0$ is an integer, $x$ is a real or complex number, and $0^0 = 1$.
+Throughout, $n \ge 0$ is an integer, $x$ is a real or complex number, and $0^0 = 1$.
+
+The method rests on a single identity, which is just the two ways of cutting a sum written side by side.
 
 **Proposition P2.2.19 (perturbation identity).** For every sequence $a_0, a_1, \dots$ and every $n \ge 0$, with $S_n = \sum_{k=0}^{n} a_k$,
 $$S_n + a_{n+1} = a_0 + \sum_{k=0}^{n} a_{k+1}.$$
 
 Lean: Mathlib `Finset.sum_range_succ` and `Finset.sum_range_succ'` (proved in Mathlib), the two ways to split off a term of $\sum_{k < n+1}$.
 
-*Proof.* Both sides equal $S_{n+1}$. The left side is the recursive definition of the sum: the last term is split off. For the right side, split the range $0 \le k \le n + 1$ into $k = 0$ and $1 \le k \le n + 1$, and shift the index of the second part with the corollary on shift and reflection of Section 1.2: $\sum_{k=1}^{n+1} a_k = \sum_{k=0}^{n} a_{k+1}$. $\square$
+*Proof.* Both sides equal $S_{n+1}$. The left side is the recursive definition of the sum, which splits off the last term. For the right side, split the range $0 \le k \le n + 1$ into $k = 0$ and $1 \le k \le n + 1$, and shift the index of the second part with the corollary on shift and reflection of Section 1.2: $\sum_{k=1}^{n+1} a_k = \sum_{k=0}^{n} a_{k+1}$. $\square$
+
+The simplest sum for which the shifted term is a multiple of the original is the geometric sum: each term is $x$ times the one before.
 
 **Theorem P2.2.20 (geometric sum).** For $x \ne 1$ and every number $a$,
 $$\sum_{k=0}^{n} a x^k = a\,\frac{1 - x^{n+1}}{1 - x}.$$
@@ -30,7 +34,7 @@ For $x = 1$ the sum is $a(n+1)$.
 
 Lean: Mathlib `geom_sum_eq` (proved in Mathlib), in the form $\sum_{i < n} x^i = (x^n - 1)/(x - 1)$ for $x \ne 1$, and `geom_sum_mul` for $(\sum_{i<n} x^i)(x - 1) = x^n - 1$ in every ring.
 
-*Proof.* Let $S_n = \sum_{k=0}^{n} a x^k$. Here $a_{k+1} = x\, a_k$. The perturbation identity and the distributive law give
+*Proof.* Perturb the sum, and note that the shifted sum is $x$ times the sum itself. Let $S_n = \sum_{k=0}^{n} a x^k$. Here $a_{k+1} = x\, a_k$. The perturbation identity and the distributive law give
 $$S_n + a x^{n+1} = a + \sum_{k=0}^{n} a x^{k+1} = a + x S_n.$$
 So $(1 - x) S_n = a - a x^{n+1}$. Divide by $1 - x \ne 0$. For $x = 1$ all $n + 1$ terms are $a$. $\square$
 
@@ -38,16 +42,20 @@ So $(1 - x) S_n = a - a x^{n+1}$. Divide by $1 - x \ne 0$. For $x = 1$ all $n + 
 
 Lean: Mathlib `tsum_geometric_of_lt_one` (proved in Mathlib) for $0 \le x < 1$, and `tsum_geometric_of_abs_lt_one` for $|x| < 1$.
 
-*Proof.* By the theorem, $\sum_{k=0}^{n} x^k = \frac{1}{1 - x} - \frac{x^{n+1}}{1 - x}$. Since $|x| < 1$, $x^{n+1} \to 0$ as $n \to \infty$, so the partial sums tend to $\frac{1}{1-x}$. For the definition of an infinite sum by two limits in Section 1.1 the sum has only nonnegative indices, so this one limit is the whole condition. P5 treats the convergence of such sums in general. $\square$
+*Proof.* The partial sums are known exactly, so only the limit has to be taken. By the theorem, $\sum_{k=0}^{n} x^k = \frac{1}{1 - x} - \frac{x^{n+1}}{1 - x}$. Since $|x| < 1$, $x^{n+1} \to 0$ as $n \to \infty$, so the partial sums tend to $\frac{1}{1-x}$. In the definition of an infinite sum by two limits in Section 1.1 this sum has only nonnegative indices, so this one limit is the whole condition. P5 treats the convergence of such sums in general. $\square$
+
+The arithmetic sum, where consecutive terms differ by a constant, does not fit the pattern of a multiple, and a different trick is quicker: add the sum to itself written backwards.
 
 **Theorem P2.2.22 (arithmetic sum).** For all numbers $a$ and $b$,
 $$\sum_{k=0}^{n} (a + b k) = (n+1)\Bigl(a + \frac{b n}{2}\Bigr) = a(n+1) + \frac{b\, n(n+1)}{2}.$$
 
 Lean: Mathlib `Finset.sum_range_id_mul_two` (proved in Mathlib) for the case $a = 0$, $b = 1$; the general case follows with `Finset.sum_add_distrib` and `Finset.mul_sum`.
 
-*Proof.* Let $S$ be the sum. The reflection $k \mapsto n - k$ of Section 1.2 gives $S = \sum_{k=0}^{n} (a + b(n - k))$. Add the two forms term by term, with the law for the sum of two families: $2S = \sum_{k=0}^{n} (2a + b n) = (n+1)(2a + bn)$. Divide by $2$. $\square$
+*Proof.* The idea is that a term and its mirror image add up to a constant. Let $S$ be the sum. The reflection $k \mapsto n - k$ of Section 1.2 gives $S = \sum_{k=0}^{n} (a + b(n - k))$. Add the two forms term by term, with the law for the sum of two families: $2S = \sum_{k=0}^{n} (2a + b n) = (n+1)(2a + bn)$. Divide by $2$. $\square$
 
-The perturbation identity for $\sum_{k=0}^{n} k$ alone gives $S_n + (n + 1) = 0 + S_n + (n + 1)$, which holds for every $S_n$ and says nothing. The method fails on this sum. The way out is to perturb the sum of the next power. With $Q_n = \sum_{k=0}^{n} k^2$ the identity gives $Q_n + (n+1)^2 = \sum_{k=0}^{n} (k^2 + 2k + 1) = Q_n + 2 \sum_{k=0}^{n} k + (n + 1)$. Now $Q_n$ cancels, and $\sum_{k=0}^{n} k = \frac{(n+1)^2 - (n+1)}{2} = \frac{n(n+1)}{2}$, the case $a = 0$, $b = 1$ of the theorem. The proposition on power sums below makes this trick general.
+The perturbation identity does not always help, and the failure points to the right move. For $\sum_{k=0}^{n} k$ alone it gives $S_n + (n + 1) = 0 + S_n + (n + 1)$, which holds for every $S_n$ and says nothing, since the sum cancels from both sides. The way out is to perturb the sum of the next power. With $Q_n = \sum_{k=0}^{n} k^2$ the identity gives $Q_n + (n+1)^2 = \sum_{k=0}^{n} (k^2 + 2k + 1) = Q_n + 2 \sum_{k=0}^{n} k + (n + 1)$. Now $Q_n$ cancels, and what is left is a formula for $\sum_{k=0}^{n} k = \frac{(n+1)^2 - (n+1)}{2} = \frac{n(n+1)}{2}$, the case $a = 0$, $b = 1$ of the theorem. The proposition on power sums below makes this trick general.
+
+Between the two kinds of sums lies $\sum k x^k$, in which the shifted term is a combination of the original term and a geometric term.
 
 **Theorem P2.2.23 (the sum $\sum k x^k$).** For $x \ne 1$,
 $$\sum_{k=0}^{n} k x^k = \frac{x - (n+1) x^{n+1} + n x^{n+2}}{(1 - x)^2}.$$
@@ -55,16 +63,18 @@ For $x = 1$ the sum is $n(n+1)/2$.
 
 Lean: not in Mathlib in this finite form; the infinite form $\sum_{k \ge 0} k x^k = x/(1-x)^2$ for $|x| < 1$ is `tsum_coe_mul_geometric_of_norm_lt_one` (proved in Mathlib).
 
-*Proof.* Let $S_n = \sum_{k=0}^{n} k x^k$. Here $a_{k+1} = (k + 1) x^{k+1} = x \cdot k x^k + x \cdot x^k$. The perturbation identity, the sum of two families and the geometric sum give
+*Proof.* The shifted term splits into a multiple of the original term and a geometric term, and the geometric sum is known. Let $S_n = \sum_{k=0}^{n} k x^k$. Here $a_{k+1} = (k + 1) x^{k+1} = x \cdot k x^k + x \cdot x^k$. The perturbation identity, the sum of two families and the geometric sum give
 $$S_n + (n+1) x^{n+1} = 0 + x S_n + x \sum_{k=0}^{n} x^k = x S_n + \frac{x (1 - x^{n+1})}{1 - x}.$$
 So $(1 - x) S_n = \frac{x - x^{n+2}}{1 - x} - (n+1) x^{n+1}$. Put the right side over the denominator $1 - x$: the numerator is $x - x^{n+2} - (n+1) x^{n+1} + (n+1) x^{n+2} = x - (n+1) x^{n+1} + n x^{n+2}$. Divide by $1 - x$ once more. The case $x = 1$ is the arithmetic sum. $\square$
+
+Now the sums of powers of the index. The sum of squares needs the cubes to be perturbed, as the remark above explained.
 
 **Theorem P2.2.24 (sum of squares).** For $n \ge 0$,
 $$\sum_{k=0}^{n} k^2 = \frac{n(n+1)(2n+1)}{6}.$$
 
 Lean: Mathlib `sum_range_pow` (proved in Mathlib) gives every power sum through the Bernoulli numbers; the case of squares then needs a computation with `bernoulli` at $0$, $1$, $2$.
 
-*Proof.* Perturb $C_n = \sum_{k=0}^{n} k^3$. Since $(k+1)^3 = k^3 + 3k^2 + 3k + 1$, the perturbation identity gives
+*Proof.* Perturb $C_n = \sum_{k=0}^{n} k^3$, so that the cubes cancel and the squares are left. Since $(k+1)^3 = k^3 + 3k^2 + 3k + 1$, the perturbation identity gives
 $$C_n + (n+1)^3 = 0 + C_n + 3 \sum_{k=0}^{n} k^2 + 3 \sum_{k=0}^{n} k + (n+1).$$
 Cancel $C_n$ and use the arithmetic sum: $3 \sum_{k=0}^{n} k^2 = (n+1)^3 - \frac{3n(n+1)}{2} - (n+1)$. The right side is $(n+1)\bigl(n^2 + 2n + 1 - \frac{3n}{2} - 1\bigr) = (n+1) \frac{2n^2 + n}{2} = \frac{n(n+1)(2n+1)}{2}$. Divide by $3$. $\square$
 
@@ -73,9 +83,11 @@ $$\sum_{k=0}^{n} k^3 = \Bigl(\frac{n(n+1)}{2}\Bigr)^2 = (n?)^2.$$
 
 Lean: Mathlib `sum_range_pow` (proved in Mathlib) for the general power sum; the identity for cubes is not stated in Mathlib under its own name.
 
-*Proof.* Perturb $\sum_{k=0}^{n} k^4$. Since $(k+1)^4 = k^4 + 4k^3 + 6k^2 + 4k + 1$, the fourth powers cancel as in the last proof, and
+*Proof.* Perturb $\sum_{k=0}^{n} k^4$, and use the two previous theorems for the lower powers. Since $(k+1)^4 = k^4 + 4k^3 + 6k^2 + 4k + 1$, the fourth powers cancel as in the last proof, and
 $$(n+1)^4 = 4 \sum_{k=0}^{n} k^3 + 6 \sum_{k=0}^{n} k^2 + 4 \sum_{k=0}^{n} k + (n + 1).$$
 By the two theorems above, $6 \sum k^2 + 4 \sum k + (n+1) = n(n+1)(2n+1) + 2n(n+1) + (n+1) = (n+1)(2n^2 + 3n + 1) = (n+1)^2 (2n + 1)$. So $4 \sum_{k=0}^{n} k^3 = (n+1)^2 \bigl((n+1)^2 - (2n+1)\bigr) = (n+1)^2 n^2$. Divide by $4$. $\square$
+
+The pattern of the last two proofs is the same for every power, and the next proposition states it once and for all.
 
 **Proposition P2.2.26 (power sums).** For $m \ge 0$ let $S_m(n) = \sum_{k=0}^{n} k^m$, with $S_0(n) = n + 1$. Then
 $$(n+1)^{m+1} = \sum_{j=0}^{m} \binom{m+1}{j} S_j(n).$$
@@ -83,15 +95,13 @@ So $S_m(n)$ is a polynomial in $n$ of degree $m + 1$ with leading coefficient $\
 
 Lean: Mathlib `sum_range_pow` (proved in Mathlib), Faulhaber's formula for $\sum_{k < n} k^p$ with the Bernoulli numbers `bernoulli`; the binomial theorem is `add_pow`.
 
-*Proof.* Perturb $S_{m+1}(n)$. By the binomial theorem of P1, $(k + 1)^{m+1} = \sum_{j=0}^{m+1} \binom{m+1}{j} k^j$, so the perturbation identity and the interchange of two finite sums give
+*Proof.* The identity comes from perturbing $S_{m+1}(n)$ and expanding by the binomial theorem; the statement on degrees then follows by strong induction. By the binomial theorem of P1, $(k + 1)^{m+1} = \sum_{j=0}^{m+1} \binom{m+1}{j} k^j$, so the perturbation identity and the interchange of two finite sums give
 $$S_{m+1}(n) + (n+1)^{m+1} = 0^{m+1} + \sum_{j=0}^{m+1} \binom{m+1}{j} S_j(n).$$
 Here $0^{m+1} = 0$, and the term $j = m + 1$ on the right is $S_{m+1}(n)$, which cancels. This proves the identity. For the second claim use strong induction on $m$. For $m = 0$, $S_0(n) = n + 1$ has degree $1$ and leading coefficient $1$. For $m \ge 1$, the identity gives $(m+1) S_m(n) = (n+1)^{m+1} - \sum_{j=0}^{m-1} \binom{m+1}{j} S_j(n)$. By the induction hypothesis each $S_j(n)$ with $j < m$ has degree $j + 1 \le m$. So the right side has degree $m + 1$ with leading coefficient $1$, and $S_m(n)$ has degree $m + 1$ with leading coefficient $\frac{1}{m+1}$. $\square$
 
 ### Proof
 
-Every proof of this section has three steps. First, apply the perturbation identity to a sum. Second, write the shifted term $a_{k+1}$ as a combination of terms whose sums are known, and of the sum itself. Third, solve the resulting linear equation for the unknown sum. The method works when the sum itself appears on the right with a coefficient other than $1$, as in the geometric sum with the coefficient $x$. When the coefficient is $1$, the sum cancels; then the identity gives a lower sum instead, and the right move is to perturb a higher sum, as in the proofs for the squares, the cubes and the power sums.
-
-The arithmetic sum has a second proof by reflection. Both proofs are short, and the reflection proof shows a fact that the perturbation hides: the terms $a + bk$ and $a + b(n - k)$ have the same average for every $k$, so the sum is the number of terms times the average of the first and the last term.
+Every proof here applies the perturbation identity, writes the shifted term $a_{k+1}$ through terms whose sums are known and the sum itself, and solves the linear equation for the unknown sum. When the sum appears on the right with a coefficient other than $1$, as in the geometric sum, the equation can be solved at once. When the coefficient is $1$ the sum cancels, so the right move is to perturb a higher sum, as for squares, cubes and power sums. The arithmetic sum also has a proof by reflection: $a + bk$ and $a + b(n - k)$ add up to $2a + bn$ for every $k$, so the sum is the number of terms times the average of the first and the last term.
 
 ### Examples
 
@@ -107,6 +117,8 @@ For $n = 4$ the sum is $0 + \frac12 + \frac24 + \frac38 + \frac4{16} = \frac{13}
 
 ### Exercises
 
+Exercises 1 to 3 are direct applications of the geometric and the $\sum k x^k$ formulas, with Exercise 3 at $x = -1$. Exercises 4 to 6 repeat the perturbation of a higher sum for $k^2 x^k$ and for fourth powers, and Exercise 5 reduces to the cubes and squares. Exercises 7 and 8 give proofs by other means, by induction for the cubes and by limits for the infinite sum. Exercise 9 asks the reader to find which sum to perturb when the terms are harmonic numbers, and Exercise 10 gives a second proof of the sum of cubes by a counting argument on a square.
+
 1. [M10] Find $\sum_{k=0}^{n} 3^k$ in closed form.
 2. [M20] Prove that $\sum_{k=0}^{n} k\, 3^k = \frac{(2n - 1)\, 3^{n+1} + 3}{4}$.
 3. [M20] Prove that $\sum_{k=0}^{n} (-1)^k k = \frac{(2n+1)(-1)^n - 1}{4}$.
@@ -120,11 +132,7 @@ For $n = 4$ the sum is $0 + \frac12 + \frac24 + \frac38 + \frac4{16} = \frac{13}
 
 ### Lean
 
-Mathlib states the geometric sum as `geom_sum_eq`, over a division ring: for $x \ne 1$, $\sum_{i \in \mathrm{range}\, n} x^i = (x^n - 1)/(x - 1)$. The form without division, `geom_sum_mul`, holds in every ring and gives the identity $(\sum_{i<n} x^i)(x - 1) = x^n - 1$, which is the second step of the perturbation proof. Partial sums over an interval $m \le i < n$ are `geom_sum_Ico`. The infinite sums are `tsum_geometric_of_lt_one` and `tsum_coe_mul_geometric_of_norm_lt_one`.
-
-The perturbation identity is the pair `Finset.sum_range_succ` and `Finset.sum_range_succ'`: the first splits off the last term of $\sum_{i < n+1} f(i)$, and the second splits off the first term and shifts the rest. A Lean proof of the theorem on $\sum k x^k$ follows the text: rewrite the sum for $n + 1$ in both ways, then close the linear equation with `field_simp` and `ring`.
-
-For the power sums, Mathlib proves Faulhaber's formula `sum_range_pow` with the Bernoulli numbers `bernoulli`, a topic of Chapter 11. The proposition on power sums of this section is the recurrence behind it. The sum of squares and the sum of cubes have no own names in Mathlib, and a proof by `Finset.sum_range_succ`, induction and `ring` is three lines.
+Mathlib states the geometric sum over a division ring and in a division-free form that holds in every ring, which is the step of the perturbation proof just before the division; it also has the sum over an interval of indices and the two infinite sums above. The perturbation identity is the pair of lemmas that split a sum over a range at its last and at its first term, and a Lean proof of the theorem on $\sum k x^k$ follows the text. For power sums Mathlib proves Faulhaber's formula with the Bernoulli numbers, a topic of Chapter 11, and Proposition P2.2.26 is the recurrence behind it. Squares and cubes have no names there; an induction closed by ring arithmetic proves each.
 
 ### Notes and history
 
