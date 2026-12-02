@@ -27,7 +27,7 @@ An algorithm can fail in two different ways, and each failure needs its own proo
 
 Correctness is not the only question, because a good algorithm also uses few steps. The book counts how often each step runs, first in the worst case and then on the average. For Euclid's algorithm the number of divisions is at most about $2 \lg n$, and the average for a fixed $n$ grows like a constant times $\ln n$.
 
-The five properties are stated in words, and a theorem about all algorithms needs a definition in sets. Take a set $Q$ of states and a function $f$ from $Q$ to $Q$. A run is the sequence $x, f(x), f(f(x)), \ldots$, and it stops when it reaches an output state. This is the model of the Lean code of the project. It leaves out effectiveness, which the last definition of the section supplies: when the states are strings of letters and each step replaces one string by another, each step is something a person can do with pencil and paper.
+The five properties are stated in words, and a theorem about all algorithms needs a definition in sets. Take a set $Q$ of states and a function $f$ from $Q$ to $Q$. A run is the sequence $x, f(x), f(f(x)), \ldots$, and it stops when it reaches an output state; the Lean code of this chapter uses the same model. The model leaves out effectiveness, which the last definition of the section supplies: when the states are strings of letters and each step replaces one string by another, each step is something a person can do with pencil and paper.
 
 The order of this chapter is the order of the book, with one difference. The book gives the idea of the correctness proof in words and leaves the details to Section 1.2.1 and the exercises; here the proofs of correctness and of the bound on the number of steps are written out.
 
@@ -89,7 +89,9 @@ $$\langle 1071, 462\rangle,\ \langle 1071, 462, 147\rangle,\ \langle 462, 147\ra
 
 It stops in $6$ steps with the output $\langle 21\rangle$, and indeed $\gcd(1071, 462) = 21$: $1071 = 3^2 \cdot 7 \cdot 17$ and $462 = 2 \cdot 3 \cdot 7 \cdot 11$.
 
-*Proof.* The function $f$ leaves each $\langle d\rangle$ fixed, so $(Q, I, \Omega, f)$ is a computational method. To show that every computation stops, give each state a weight that falls at each step: $w\langle m, n\rangle = 2n$, $w\langle m, n, r\rangle = 2r + 1$ and $w\langle d\rangle = 0$. A step from $\langle m, n\rangle$ goes to the weight $2(m \bmod n) + 1 \le 2(n - 1) + 1 < 2n$. A step from $\langle m, n, r\rangle$ goes to the weight $0$ when $r = 0$, and to the weight $2r < 2r + 1$ when $r > 0$. So the weight gets smaller at each step until the state is in $\Omega$, and a sequence of nonnegative integers that gets smaller at each step has at most $w(x) + 1$ members, so the computation from each input reaches $\Omega$. That the output is $\gcd(m, n)$ is the correctness proof of Algorithm 1.1E below. $\square$
+One run that stops says nothing about the others, so it remains to prove that this quadruple is a computational method and that it is an algorithm. The idea for the second part is to give each state a weight, a nonnegative integer that falls at every step.
+
+*Proof.* The function $f$ leaves each $\langle d\rangle$ fixed, so $(Q, I, \Omega, f)$ is a computational method. To show that every computation stops, take the weights $w\langle m, n\rangle = 2n$, $w\langle m, n, r\rangle = 2r + 1$ and $w\langle d\rangle = 0$. A step from $\langle m, n\rangle$ goes to the weight $2(m \bmod n) + 1 \le 2(n - 1) + 1 < 2n$. A step from $\langle m, n, r\rangle$ goes to the weight $0$ when $r = 0$, and to the weight $2r < 2r + 1$ when $r > 0$. So the weight gets smaller at each step until the state is in $\Omega$, and a sequence of nonnegative integers that gets smaller at each step has at most $w(x) + 1$ members, so the computation from each input reaches $\Omega$. That the output is $\gcd(m, n)$ is the correctness proof of Algorithm 1.1E below. $\square$
 
 What remains is effectiveness. A function that is only said to exist is no use to a person with pencil and paper, so the last definition of the section restricts the step to something visibly mechanical, the replacement of one piece of a string by another.
 
@@ -105,7 +107,7 @@ A one-rule example shows the mechanism. Let $A = \{a, b\}$ and $N = 1$, with $\t
 
 $$(abba, 0),\ (aba, 0),\ (aa, 0),\ (aa, 1),$$
 
-so the output is the string $aa$ after $3$ steps. In general the method removes all the letters $b$, and a string with $t$ letters $b$ takes $t + 1$ steps.
+so the output is the string $aa$ after $3$ steps. In general the method removes all the letters $b$, and a string with $t$ letters $b$ takes $t + 1$ steps; in particular it stops on every input, so it is an algorithm.
 
 *Proof.* Let $t$ be the number of letters $b$ in $\sigma$. At the rule $0$, a step with $t > 0$ removes one $b$ and stays at the rule $0$, and a step with $t = 0$ goes to the output state. So from $(\sigma, 0)$ the computation reaches $(\sigma', 1)$ in exactly $t + 1$ steps, where $\sigma'$ is $\sigma$ with its letters $b$ removed. $\square$
 
@@ -119,7 +121,7 @@ Node: TAAY27CDTK · Lean: `TAOCP.S1_1.E.method`, `TAOCP.S1_1.E.terminates`, `TAO
 
 Divide $m$ by $n$. If the remainder is $0$, then $n$ divides $m$, and $n$ is the answer. If not, the pair $(n, r)$ has the same greatest common divisor as $(m, n)$ and a smaller second member, so do the same thing again with $(n, r)$.
 
-The pseudocode of this chapter stands first, and the Lean definition from tamnd/taocp-lean, in the source form of the command `knuth_algorithm`, stands beside it. Each line of the pseudocode is one label of the Lean code.
+The pseudocode below is followed by the Lean definition from tamnd/taocp-lean, in the source form of the command `knuth_algorithm`. Each line of the pseudocode is one label of the Lean code, so the two can be read line by line.
 
 ```text
 Euclid(m, n):                  -- m >= 1, n >= 1
@@ -156,35 +158,37 @@ The same input in Lean, run for the eight steps that the table takes (three divi
 -- 21
 ```
 
-The correctness proof rests on one lemma, the fact stated in the ideas: if $n \ge 1$ and $r = m \bmod n$, then $\gcd(m, n) = \gcd(n, r)$.
+Why is the answer right? The run shows the pair shrinking while its greatest common divisor stays $21$, and the proof turns that observation into an invariant. It rests on the fact used in the ideas, which needs a statement of its own.
 
-*Proof.* Write $m = qn + r$ with $q = \lfloor m/n \rfloor$. If $d$ divides $m$ and $n$, then $d$ divides $m - qn = r$. If $d$ divides $n$ and $r$, then $d$ divides $qn + r = m$. So the pairs $(m, n)$ and $(n, r)$ have the same common divisors, and hence the same greatest common divisor. When $r = 0$, read $\gcd(n, 0)$ as $n$. $\square$
+*Lemma.* If $n \ge 1$ and $r = m \bmod n$, then $\gcd(m, n) = \gcd(n, r)$.
+
+*Proof.* The idea is that $r$ differs from $m$ by a multiple of $n$, so a divisor of $n$ cannot tell them apart. Write $m = qn + r$ with $q = \lfloor m/n \rfloor$. If $d$ divides $m$ and $n$, then $d$ divides $m - qn = r$. If $d$ divides $n$ and $r$, then $d$ divides $qn + r = m$. So the pairs $(m, n)$ and $(n, r)$ have the same common divisors, and hence the same greatest common divisor. When $r = 0$, read $\gcd(n, 0)$ as $n$. $\square$
 
 Let $m_0$ and $n_0$ be the inputs. The invariant is
 
 $$m \ge 1, \quad n \ge 1, \quad \gcd(m, n) = \gcd(m_0, n_0) \qquad \text{at the start of each pass.}$$
 
-It is true at the first pass, since then $m = m_0$ and $n = n_0$. Suppose it is true at the start of a pass that does not return. Then $r \ne 0$, the new pair is $(n, r)$ with $n \ge 1$ and $r \ge 1$, and $\gcd(n, r) = \gcd(m, n) = \gcd(m_0, n_0)$ by the lemma, so the invariant is true at the start of the next pass. When a pass returns, $r = 0$, so $n$ divides $m$ and $\gcd(m, n) = n$. By the invariant, the value $n$ that the algorithm returns is $\gcd(m_0, n_0)$. The Lean theorems for correctness and for the stop on each input prove the same two facts.
+It is true at the first pass, since then $m = m_0$ and $n = n_0$. Suppose it is true at the start of a pass that does not return. Then $r \ne 0$, the new pair is $(n, r)$ with $n \ge 1$ and $r \ge 1$, and $\gcd(n, r) = \gcd(m, n) = \gcd(m_0, n_0)$ by the lemma, so the invariant is true at the start of the next pass. When a pass returns, $r = 0$, so $n$ divides $m$ and $\gcd(m, n) = n$. By the invariant, the value $n$ that the algorithm returns is $\gcd(m_0, n_0)$.
 
-The algorithm also stops, and for a separate reason. At each pass that does not return, the new value of $n$ is $r$, and $0 < r < n$. So $n$ is a positive integer that gets smaller at each pass, and a strictly decreasing sequence of positive integers that starts at $n_0$ has at most $n_0$ members. Hence the algorithm stops after at most $n_0$ passes.
+That proves the answer right whenever the algorithm stops, but not that it stops, and the reason it stops is a different one. At each pass that does not return, the new value of $n$ is $r$, and $0 < r < n$. So $n$ is a positive integer that gets smaller at each pass, and a strictly decreasing sequence of positive integers that starts at $n_0$ has at most $n_0$ members. Hence the algorithm stops after at most $n_0$ passes. The Lean file proves both facts, the correct output and the stop on every input, as theorems.
 
-For the cost, let $k$ be the number of passes, that is, the number of divisions. The division and the test each run $k$ times, and the shift runs $k - 1$ times. The bound $k \le n_0$ is weak, and a second look at the remainders improves it. Write $r_{-1} = m_0$, $r_0 = n_0$, and let $r_1, r_2, \ldots, r_k$ be the remainders, so that $r_{j+1} = r_{j-1} \bmod r_j$ and $r_k = 0$. The point is that every two passes at least halve the number.
+For the cost, let $k$ be the number of passes, that is, the number of divisions. The division and the test each run $k$ times, and the shift runs $k - 1$ times. The bound $k \le n_0$ is weak, and a second look at the remainders improves it. Write $r_{-1} = m_0$, $r_0 = n_0$, and let $r_1, r_2, \ldots, r_k$ be the remainders, so that $r_{j+1} = r_{j-1} \bmod r_j$ and $r_k = 0$. A remainder may be more than half of the number before it, but then the next quotient is $1$ and the next remainder is the difference, which is small; so every two passes at least halve the remainder.
 
-**Claim.** If $m_0 \ge n_0$, then $r_{j+1} < r_{j-1}/2$ for $0 \le j < k$.
+*Claim.* If $m_0 \ge n_0$, then $r_{j+1} < r_{j-1}/2$ for $0 \le j < k$.
 
 *Proof.* If $r_j \le r_{j-1}/2$, then $r_{j+1} < r_j \le r_{j-1}/2$. If $r_j > r_{j-1}/2$, then the quotient of $r_{j-1}$ by $r_j$ is $1$ (since $r_j \le r_{j-1} < 2r_j$; for $j = 0$ this uses $m_0 \ge n_0$), so $r_{j+1} = r_{j-1} - r_j < r_{j-1}/2$. $\square$
 
-So $r_{2i} < n_0/2^i$ for each $i \ge 1$ with $2i \le k$. The remainder $r_{k-1}$ is at least $1$. Let $i = \lfloor (k-1)/2 \rfloor$. If $i \ge 1$, then $1 \le r_{k-1} \le r_{2i} < n_0/2^i$, so $2^i < n_0$ and $i < \lg n_0$. If $i = 0$, then $i \le \lg n_0$ too. In both cases $(k-2)/2 \le i \le \lg n_0$, so
+Applying the claim $i$ times, starting from $r_0 = n_0$, gives $r_{2i} < n_0/2^i$ for each $i \ge 1$ with $2i \le k$. The remainder $r_{k-1}$ is at least $1$. Let $i = \lfloor (k-1)/2 \rfloor$. If $i \ge 1$, then $1 \le r_{k-1} \le r_{2i} < n_0/2^i$, so $2^i < n_0$ and $i < \lg n_0$. If $i = 0$, then $i \le \lg n_0$ too. In both cases $(k-2)/2 \le i \le \lg n_0$, so
 
 $$k \le 2 \lg n_0 + 2 \qquad \text{when } m_0 \ge n_0.$$
 
 When $m_0 < n_0$, the first pass only swaps the two numbers (its remainder is $m_0$), so $k \le 2 \lg m_0 + 3$. For $(m_0, n_0) = (13, 8)$ the remainders are $5, 3, 2, 1, 0$, so $k = 5$ against the bound $2 \lg 8 + 2 = 8$. This pair is not an accident: Section 4.5.3 shows that the worst case is a pair of consecutive Fibonacci numbers, for which $k$ is about $\log_\phi n_0 \approx 1.44 \lg n_0$.
 
-The bound also explains a small saving. A first step before the loop could swap $m$ and $n$ when $m < n$.
+The case $m_0 < n_0$ cost one extra division, spent only on putting the larger number first, and a step before the loop can save it.
 
-**Example C1.1.1.7 (the swap step E0, TAOCP Algorithm 1.1E).** A first step can be put before the loop: if $m < n$, swap $m$ and $n$. This changes the cost and not the result.
+**Example C1.1.1.7 (the swap step E0, TAOCP Algorithm 1.1E).** A first step can be put before the loop: if $m < n$, swap $m$ and $n$. This saves one division when $m < n$, and it changes the cost and not the result.
 
-Without it, the first division when $m < n$ does nothing but put the larger number first. For $(m, n) = (462, 1071)$ the first pass has $r = 462$ and gives the pair $(1071, 462)$, so the algorithm makes $4$ divisions; with the swap step first, it makes the $3$ divisions of the run above. The output is the same because $\gcd(m, n) = \gcd(n, m)$.
+Without the swap, the first division when $m < n$ has the quotient $0$ and the remainder $m$, so it does nothing but exchange the two numbers. For $(m, n) = (462, 1071)$ the first pass has $r = 462$ and gives the pair $(1071, 462)$, so the algorithm makes $4$ divisions; with the swap step first, it makes the $3$ divisions of the run above. The output is the same because $\gcd(m, n) = \gcd(n, m)$.
 
 The remaining question is the average cost. The bound above is a worst case, and the book asks how many divisions a typical input needs.
 
@@ -202,11 +206,11 @@ For $n = 4$: $D(1, 4) = 2$ (the pairs $(1, 4)$ and $(4, 1)$), $D(2, 4) = 2$, $D(
 |---|---|---|---|---|---|---|---|
 | $T_n$ | $1$ | $3/2$ | $2$ | $2$ | $13/6$ | $20/7$ | $11/4$ |
 
-The column $n = 5$ is left to exercise 1.1-6. The values grow slowly, and the worst-case bound explains why.
+The column $n = 5$ is left to exercise 1.1-6. A lower bound comes for free: the input $m = n$ takes one division and every $m < n$ takes at least two, so $T_n \ge 2 - 1/n$.
 
 The cost of each step follows from $k = D(m, n)$: the division runs $k$ times, the test runs $k$ times and the shift runs $k - 1$ times. So the average number of runs of the division and of the test is $T_n$, and the average for the shift is $T_n - 1$.
 
-By the cost bound of Algorithm 1.1E, $D(m, n) \le 2 \lg n + 3$ for each $m \le n$, so $T_n \le 2 \lg n + 3$. The truth is smaller by a constant factor: Section 4.5.3 finds that the main term of $T_n$ is $(12 \ln 2/\pi^2) \ln n$, which is about $0.843 \ln n$. The proof of that result uses continued fractions and is out of the reach of Chapter 1.
+The values in the table grow slowly, and not steadily, since $T_7 > T_8$. The worst-case bound explains the slow growth: by the cost bound of Algorithm 1.1E, $D(m, n) \le 2 \lg n + 3$ for each $m \le n$, so $T_n \le 2 \lg n + 3$. The truth is smaller by a constant factor: Section 4.5.3 finds that the main term of $T_n$ is $(12 \ln 2/\pi^2) \ln n$, which is about $0.843 \ln n$. The proof of that result uses continued fractions and is out of the reach of Chapter 1.
 
 ### The exercises
 
