@@ -72,7 +72,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.15 - 2026-12-02
 
 ### Changed
-- Sections P5.1.1 to P5.1.3 are rewritten in the voice of a mathematics text.
 - The writer's guide now asks for the voice of a mathematics text (section 7, "The voice"), and Section 5.2.5 of C5 and the solution of Exercise 5.2.5-6 in X3 are rewritten in it as the model.
 - The Lean paragraphs of Sections 4.3.3 to 6.4 name the Lean files and theorems now in taocp-lean, and the paragraphs of the Sections of Volumes 2 and 3 that already had one are refreshed.
 - Sections 5 to 6.2.1 are rewritten in the voice of a mathematics text.
@@ -456,7 +455,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X2: solutions of the exercises 31 to 44 of Section 3.5.
 
 ### Changed
-- Sections P5.1.1 to P5.1.3 are rewritten in the voice of a mathematics text.
 
 - P8: Chapter 3, Digraphs, oriented trees and acyclic graphs, with 40 exercises and solutions.
 - P6: Chapter 4, Euclid's algorithm, continued fractions and the resultant, with 29 exercises and solutions.
@@ -523,7 +521,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P4 Chapter 2: conditional probability and independence, the checks of a matrix product and of a polynomial identity by a random choice, urns and the hypergeometric law, with 32 exercises and their solutions.
 
 ### Changed
-- Sections P5.1.1 to P5.1.3 are rewritten in the voice of a mathematics text.
 
 - Audit X1 Section 2.2.6: fix the MIX program of exercise 15 (CMP5 field bug, END address, HLT), the wrong claims in 4, 9, 11, 13, 17 and 24, and the copied letter maps of 8; replace random tests by exact checks; set status checked.
 - C2 Sections 2.3.4.4 and 2.3.4.5: three statements now end with their display, so each Node line follows its statement.
@@ -648,7 +645,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P2 Chapter 12 Continuants: continuant polynomials and Euler's rule, the matrix form, continued fractions and Euclid's algorithm, with 28 exercises and their solutions.
 
 ### Changed
-- Sections P5.1.1 to P5.1.3 are rewritten in the voice of a mathematics text.
 - X1: audit of Section 2.3.3: operand names and the end test in Exercise 3, own algorithms in Exercises 6, 11 and 17, a two-invariant proof in Exercise 13, a precise proof plan in Exercise 14, a complete multiplication algorithm in Exercise 15, both tested on a model of Algorithm A, and exkind fixes.
 - X1: audit of Section 2.3.2: new DIV and PWR routines tested in a MIX model, a full simplification program for Exercise 17, exact checks, and marker fixes.
 - P7: audit of Chapters 2 to 4 (the 1u class of codes 34 to 55, the complementary jumps of Theorem P7.3.45, the rule that POP does not restore rJ in Theorem P7.4.47 and the two level call, the X values of Exercise 3.4-4, wording and the pronoun we).
@@ -731,7 +727,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - X1: solutions of the exercises 1 to 13 of Section 1.2.9.
 
 ### Changed
-- Sections P5.1.1 to P5.1.3 are rewritten in the voice of a mathematics text.
 
 - X1: Sections 1.2.5 and 1.2.7 audited: checks and remarks corrected, the task of 1.2.7-20 states the convergence it needs, the book's example in 1.2.5-12 replaced, and loose numbers in 1.2.7 fixed.
 - X1: Sections 1.2.2 and 1.2.3 audited: checks, remarks and Lean descriptions corrected, the book's examples replaced, and hints that gave the answer away regraded.
@@ -745,7 +740,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## v0.0.5 - 2026-12-01
 
 ### Changed
-- Sections P5.1.1 to P5.1.3 are rewritten in the voice of a mathematics text.
 
 - Volume C1: the Node lines and the Lean sections of Sections 1.2.2 to 1.2.5, 1.2.9 to 1.2.11, 1.3.1 and 1.3.2 now name the declarations of taocp-lean, and note where a Lean statement is weaker.
 
@@ -765,7 +759,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - C1: the draft of Section 1.3.3, applications to permutations: cycle form and products, Algorithms A and B with Programs A and B and their running times, inverse in place (Algorithms I and J), and the statistics of cycles and fixed points.
 
 ### Changed
-- Sections P5.1.1 to P5.1.3 are rewritten in the voice of a mathematics text.
 
 - C1: the Lean part of the Node lines of Sections 1.1, 1.2.1, 1.2.6 and 1.2.7 now names the declarations that exist on tamnd/taocp-lean main (with "partial" where the Lean statement is weaker), the exercise tables of Sections 1.2.1 and 1.2.4 name the solved theorems, and the names for Algorithm 1.1E are corrected to `TAOCP.S1_1.E.method`, `TAOCP.S1_1.E.terminates` and `TAOCP.S1_1.E.correct`.
 
@@ -878,7 +871,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - README, CONTRIBUTING, SECURITY and the licences: MIT for the builder and CC BY-SA 4.0 for the text.
 
 ### Changed
-- Sections P5.1.1 to P5.1.3 are rewritten in the voice of a mathematics text.
 
 - The third part of a companion section is now "Definitions, results and proofs". In this part and in "Algorithms and programs", each item is a block, and its Node line comes directly after its statement.
 - The writer's guide describes the blocks of the parts Definitions, results and proofs and Algorithms and programs, the forms of a Node line, the coverage rule and `thb coverage`.
