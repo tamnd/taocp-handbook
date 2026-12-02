@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-Why does induction on the natural numbers work? Because one cannot descend through the naturals for ever. The same reason would justify an induction on any set with a relation of the same kind, and it would also show that a process ends if each step goes down in such a set. The relations that have this property are the well-founded ones.
+Induction on the natural numbers works because no one can descend through them for ever. Any relation with this property supports an induction of its own, and a process ends if each of its steps goes down in it.
 
 **Definition P1.7.37 (well-founded relation).** A relation $\prec$ on a set $A$ is *well-founded* if there is no infinite sequence $a_0, a_1, a_2, \dots$ in $A$ with $a_{i+1} \prec a_i$ for all $i$. Such a sequence is an *infinite descending chain*.
 
@@ -23,7 +23,7 @@ Lean: `WellFounded r` and `WellFoundedLT α` (Lean core and Mathlib), and `WellF
 
 **Theorem P1.7.39 (the minimal element form).** A relation $\prec$ on $A$ is well-founded iff every nonempty subset $S \subseteq A$ has a *minimal element*, an $m \in S$ such that no $s \in S$ has $s \prec m$.
 
-*Proof.* Each direction is a contrapositive in which a missing minimal element is traded for a chain, or a chain for a missing minimal element. Let $\prec$ be well-founded, and suppose that a nonempty $S$ has no minimal element. Choose $a_0 \in S$. Since $a_0$ is not minimal, there is $a_1 \in S$ with $a_1 \prec a_0$, and so on. This is an infinite descending chain, a contradiction. (The choices are made one after the other, the step that the principle of dependent choice allows.) Conversely, let every nonempty subset have a minimal element, and let $a_0, a_1, \dots$ be a descending chain. The set $\{a_0, a_1, \dots\}$ has a minimal element $a_k$, but $a_{k+1} \prec a_k$ lies in the set, a contradiction. $\square$
+*Proof.* Each direction turns a failure of one form into a failure of the other. Let $\prec$ be well-founded, and suppose that a nonempty $S$ has no minimal element. Choose $a_0 \in S$. Since $a_0$ is not minimal, there is $a_1 \in S$ with $a_1 \prec a_0$, and so on. This is an infinite descending chain, a contradiction. (The choices are made one after the other, the step that the principle of dependent choice allows.) Conversely, let every nonempty subset have a minimal element, and let $a_0, a_1, \dots$ be a descending chain. The set $\{a_0, a_1, \dots\}$ has a minimal element $a_k$, but $a_{k+1} \prec a_k$ lies in the set, a contradiction. $\square$
 
 For the relation $<$ on $\mathbb N$ this is the well-ordering principle of Chapter 5.
 
@@ -47,7 +47,7 @@ The same proof works for the triples and for the $k$-tuples, by induction on $k$
 
 ### Proof
 
-**Termination by a measure.** To prove that a process ends, find a well-founded set $(A, \prec)$ and a *measure* $\mu$ that maps each state of the process to an element of $A$, so that each step takes a state $s$ to a state $s'$ with $\mu(s') \prec \mu(s)$. An infinite run would give an infinite descending chain, so the process ends. For many processes the set is $(\mathbb N, <)$, and the measure is a quantity that is a natural number and falls at each step. The variant of a loop in Chapter 8 is this measure. The examples below show how to choose the set when no single number falls.
+**Termination by a measure.** To prove that a process ends, find a well-founded set $(A, \prec)$ and a *measure* $\mu$ that maps each state of the process to an element of $A$, so that each step takes a state $s$ to a state $s'$ with $\mu(s') \prec \mu(s)$. An infinite run would give an infinite descending chain, so the process ends. For many processes the set is $(\mathbb N, <)$, and the measure is a quantity that is a natural number and falls at each step. The variant of a loop in Chapter 8 is this measure.
 
 **Example P1.7.44 (Euclid).** For Algorithm 1.1E on $(m, n)$ the measure is $n$. A pass takes $(m, n)$ with $n \ge 1$ to $(n, m \bmod n)$, and $m \bmod n < n$.
 
@@ -67,7 +67,7 @@ The same proof works for the triples and for the $k$-tuples, by induction on $k$
 
 ### Exercises
 
-Exercises 1 and 2 concern the definition. Exercise 3 asks for a loop and a measure of the reader's own, and Exercises 4, 5 and 8 take the Ackermann function from hand evaluation to a general proof. Exercises 6, 7 and 10 prove well-foundedness from the theorems of the text, and Exercise 9 shows that the lexicographic order gives no bound on the length of a run.
+Exercises 1 and 2 test the definition, and Exercise 3 asks for a measure. Exercises 4, 5 and 8 take the Ackermann function from hand evaluation to proofs of its formulas. Exercises 6, 7 and 10 build on the theorems of the text, and Exercise 9 asks how long a run of a lexicographic descent can be.
 
 1. [10] Decide which of the relations are well-founded: $<$ on $\mathbb N$, $>$ on $\mathbb N$, $<$ on the non-negative reals, $\mid$ (proper divisor) on the positive integers.
 2. [12] Prove that a subset of a well-founded set with the restricted relation is well-founded.
@@ -82,7 +82,7 @@ Exercises 1 and 2 concern the definition. Exercise 3 asks for a loop and a measu
 
 ### Lean
 
-In Lean, being well-founded is a property of a relation, and a theorem turns it into the induction principle of this section. A recursive function that ends by a measure is written with a clause that names the measure, and a second clause proves the decrease when Lean cannot. The Ackermann function is the standard test, with the pair of arguments as the measure. Lean will not accept a termination claim that has no proof, as for the Collatz rule.
+In Lean, being well-founded is a property of a relation, and a theorem turns it into the induction principle of this section. A recursive function that ends by a measure is written with a clause that names the measure, and a second clause proves the decrease when Lean cannot. The Ackermann function is the standard test, with the pair of arguments as the measure.
 
 ### Notes and history
 

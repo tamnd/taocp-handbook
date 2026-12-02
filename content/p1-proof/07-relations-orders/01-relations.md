@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-Mathematics talks constantly about pairs of objects that stand in some relation, such as one number dividing another or one task preceding another. To reason about all such statements at once, it helps to forget what the relation means and keep only which pairs it holds for. That is a set of pairs, and a function turns out to be a special case.
+One number divides another, one task precedes another. To reason about all such statements at once, forget what the relation means and keep only the pairs it holds for.
 
 **Definition P1.7.1 (relation).** A *relation* from a set $A$ to a set $B$ is a subset $R \subseteq A \times B$. A relation *on* $A$ is a subset of $A \times A$. Write $a \mathrel{R} b$ for $(a, b) \in R$. A function $f : A \to B$ is a relation in which each $a$ has exactly one $b$ with $a \mathrel{R} b$.
 
@@ -35,17 +35,17 @@ Lean: the classes `Std.Refl`, `Std.Irrefl`, `Std.Symm` and `Std.Antisymm` (Lean 
 
 Antisymmetric is not the opposite of symmetric. The relation $=$ is both. The empty relation is both symmetric and antisymmetric, and it is not reflexive on a nonempty set.
 
-How many relations are there? The count is a first exercise in turning a property into a choice for each pair, and it shows how sharply the properties cut down the possibilities.
+How many relations are there? Each pair is a yes-or-no choice, and a property such as reflexivity fixes some of the choices or ties them together.
 
 **Theorem P1.7.5 (counting relations).** On a set with $n$ elements there are $2^{n^2}$ relations, $2^{n^2 - n}$ reflexive relations and $2^{n(n+1)/2}$ symmetric relations.
 
-*Proof.* The idea is to count the independent yes-or-no choices that make up a relation. A relation is a subset of the $n^2$ pairs, and a set with $n^2$ elements has $2^{n^2}$ subsets (Chapter 4). A reflexive relation contains the $n$ pairs $(a, a)$ and is free on the other $n^2 - n$. A symmetric relation is determined by the choice, for each of the $n$ pairs $(a, a)$ and each of the $n(n - 1)/2$ unordered pairs $\{a, b\}$ with $a \ne b$, of whether it is in. These are $n + n(n - 1)/2 = n(n + 1)/2$ choices. $\square$
+*Proof.* A relation is a subset of the $n^2$ pairs, and a set with $n^2$ elements has $2^{n^2}$ subsets (Chapter 4). A reflexive relation contains the $n$ pairs $(a, a)$ and is free on the other $n^2 - n$. A symmetric relation is determined by the choice, for each of the $n$ pairs $(a, a)$ and each of the $n(n - 1)/2$ unordered pairs $\{a, b\}$ with $a \ne b$, of whether it is in. These are $n + n(n - 1)/2 = n(n + 1)/2$ choices. $\square$
 
 For $n = 1, 2, 3, 4$ the numbers of relations are $2, 16, 512, 65536$, of reflexive relations $1, 4, 64, 4096$, and of symmetric relations $2, 8, 64, 1024$.
 
 **Definition P1.7.6 (inverse and composition).** The *inverse* of $R \subseteq A \times B$ is $R^{-1} = \{(b, a) : (a, b) \in R\}$. The *composition* of $R \subseteq A \times B$ and $S \subseteq B \times C$ is $S \circ R = \{(a, c) : \text{there is } b \text{ with } a \mathrel{R} b \text{ and } b \mathrel{S} c\}$.
 
-**Example P1.7.7.** Let $R = \{(1, 2), (2, 3)\}$ on $\{1, 2, 3\}$. Then $R \circ R = \{(1, 3)\}$, the only way to follow two steps, and $R^{-1} = \{(2, 1), (3, 2)\}$. Composition gives a way to say transitivity without elements: a relation $R$ is transitive iff $R \circ R \subseteq R$, because if $a \mathrel{R} b \mathrel{R} c$ then $(a, c) \in R \circ R$ and must be in $R$.
+**Example P1.7.7.** Let $R = \{(1, 2), (2, 3)\}$ on $\{1, 2, 3\}$. Then $R \circ R = \{(1, 3)\}$ and $R^{-1} = \{(2, 1), (3, 2)\}$. Composition gives a way to say transitivity without elements: a relation $R$ is transitive iff $R \circ R \subseteq R$, because if $a \mathrel{R} b \mathrel{R} c$ then $(a, c) \in R \circ R$ and must be in $R$.
 
 **Definition P1.7.8 (equivalence relation).** A relation on $A$ is an *equivalence relation* if it is reflexive, symmetric and transitive. The *class* of $a$ is $[a] = \{x \in A : x \mathrel{R} a\}$.
 
@@ -53,7 +53,7 @@ For $n = 1, 2, 3, 4$ the numbers of relations are $2, 16, 512, 65536$, of reflex
 
 Lean: `Int.ModEq n a b` with the notation `a ≡ b [ZMOD n]`, and `Int.ModEq.refl`, `Int.ModEq.symm`, `Int.ModEq.trans` (Mathlib); `Setoid` is the structure of an equivalence relation.
 
-**Example P1.7.10 (same gcd).** On $\{1, \dots, 12\}$ let $a \sim b$ iff $\gcd(a, 12) = \gcd(b, 12)$. The classes are $\{1, 5, 7, 11\}$, $\{2, 10\}$, $\{3, 9\}$, $\{4, 8\}$, $\{6\}$ and $\{12\}$, six classes, one for each divisor of $12$, so the relation sorts the numbers by the value of a function and the classes are what that function cannot tell apart.
+**Example P1.7.10 (same gcd).** On $\{1, \dots, 12\}$ let $a \sim b$ iff $\gcd(a, 12) = \gcd(b, 12)$. The classes are $\{1, 5, 7, 11\}$, $\{2, 10\}$, $\{3, 9\}$, $\{4, 8\}$, $\{6\}$ and $\{12\}$, six classes, one for each divisor of $12$.
 
 **Definition P1.7.11 (partition).** A *partition* of $A$ is a set of nonempty subsets of $A$, the *blocks*, that are pairwise disjoint and have union $A$.
 
@@ -71,21 +71,21 @@ Conversely let $\mathcal P$ be a partition and define $a \sim b$ iff some block 
 
 ### Proof
 
-Proofs about relations are mostly checks of the five laws, each with its own opening move. For reflexivity take $a$ and show $a \mathrel{R} a$; for symmetry take $a \mathrel{R} b$ and show $b \mathrel{R} a$; for transitivity take $a \mathrel{R} b$ and $b \mathrel{R} c$ and show $a \mathrel{R} c$. To prove that a relation is not an equivalence relation, give a counterexample to one of the three.
+Proofs about relations are mostly checks of the properties of Definition P1.7.3, each with its own opening move. For reflexivity take $a$ and show $a \mathrel{R} a$; for symmetry take $a \mathrel{R} b$ and show $b \mathrel{R} a$; for transitivity take $a \mathrel{R} b$ and $b \mathrel{R} c$ and show $a \mathrel{R} c$. To prove that a relation is not an equivalence relation, give a counterexample to one of the three.
 
 A function defined on classes needs a further check. A rule that takes the class $[a]$ and computes with a representative $a$ defines a function of the class only if the value does not depend on the representative. For congruence mod $n$ the rule $[a] + [b] = [a + b]$ is well defined: if $a \equiv a'$ and $b \equiv b'$ then $a + b \equiv a' + b'$, since $n \mid (a - a') + (b - b')$. The rule "$[a]^2$" is well defined, and so is the rule "$[a]$ is the number $a \bmod n$". The rule that sends $[a]$ to the number of digits of $a$ is not, since $a$ and $a+n$ are in the same class and can have different numbers of digits.
 
 ### Examples
 
-**Example P1.7.16 (a false proof).** Here is an attractive argument that symmetry and transitivity imply reflexivity: $a \mathrel{R} b$ gives $b \mathrel{R} a$, and then $a \mathrel{R} b \mathrel{R} a$ gives $a \mathrel{R} a$. The error is that some $a$ may have no $b$ with $a \mathrel{R} b$, and then the argument never starts. The empty relation on a nonempty set is symmetric and transitive and not reflexive. The argument is right for each $a$ that is related to something.
+**Example P1.7.16 (a false proof).** A tempting argument claims that symmetry and transitivity imply reflexivity: $a \mathrel{R} b$ gives $b \mathrel{R} a$, and then $a \mathrel{R} b \mathrel{R} a$ gives $a \mathrel{R} a$. The error is that some $a$ may have no $b$ with $a \mathrel{R} b$, and then the argument never starts. The empty relation on a nonempty set is symmetric and transitive and not reflexive. The argument is right for each $a$ that is related to something.
 
 **Example P1.7.17 (the relation of a function).** For a function $f : A \to B$ the relation $a \sim a'$ iff $f(a) = f(a')$ is an equivalence relation on $A$. Its classes are the nonempty fibers $f^{-1}(\{b\})$. For $f(a) = \gcd(a, 12)$ these are the six classes above. For the function $f : \mathbb Z \to \mathbb Z$, $f(a) = a^2$, the classes are $\{0\}$ and $\{a, -a\}$.
 
-**Example P1.7.18 (the closure of a cycle).** Let $R = \{(1, 2), (2, 3), (3, 1)\}$. Then $R^+$ contains all nine pairs: $R^2 = \{(1, 3), (2, 1), (3, 2)\}$ and $R^3 = \{(1, 1), (2, 2), (3, 3)\}$. The closure of a cycle is the whole relation on its elements, including the pairs $(a, a)$, because going once around the cycle returns to the start.
+**Example P1.7.18 (the closure of a cycle).** Let $R = \{(1, 2), (2, 3), (3, 1)\}$. Then $R^+$ contains all nine pairs: $R^2 = \{(1, 3), (2, 1), (3, 2)\}$ and $R^3 = \{(1, 1), (2, 2), (3, 3)\}$. The closure of a cycle is the whole relation on its elements, including the pairs $(a, a)$.
 
 ### Exercises
 
-Exercises 1 and 2 test the five laws on relations of this chapter. Exercises 3 and 8 prove that given relations are equivalence relations, Exercise 6 lists them on three elements as partitions, and Exercise 4 counts reflexive and symmetric relations. Exercises 5 and 7 are about composition and closure. Exercises 9 and 10 check that arithmetic on classes is well defined and that a preorder gives a partial order on classes.
+Exercises 1 and 2 are warm-ups on the properties and on the divisibility relation. Exercises 3 and 8 prove that given relations are equivalence relations, and Exercises 4 and 6 count relations on three elements. Exercises 5 and 7 are about composition and closure, and Exercises 9 and 10 ask what can be defined on classes.
 
 1. [10] Decide which of reflexive, symmetric, antisymmetric and transitive hold for the relation "$a \mid b$" on the positive integers, on the nonzero integers, and the relation "$a < b$" on the real numbers.
 2. [12] List the pairs of the relation "$a \mid b$" on $\{1, \dots, 6\}$ and check that it has $14$ pairs.
@@ -100,7 +100,7 @@ Exercises 1 and 2 test the five laws on relations of this chapter. Exercises 3 a
 
 ### Lean
 
-In Lean a relation on a type is a function from two elements to a statement, and each of the five properties is a predicate on it. An equivalence relation bundles the three proofs, and a type with an equivalence relation has a quotient type whose elements are the classes, which is how arithmetic modulo $n$ is built. The transitive closure is an inductive relation: a single step is a path, and a path may be extended by one step.
+In Lean a relation on a type is a function from two elements to a statement, and each property is a predicate on it. An equivalence relation bundles the three proofs, and a type with an equivalence relation has a quotient type whose elements are the classes. The transitive closure is an inductive relation: a single step is a path, and a path may be extended by one step.
 
 ### Notes and history
 

@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-Numbers are not the only things built one step at a time. A list is built by putting a new first item on a shorter list, and a tree by joining two smaller trees under a new node. The definition below says in general what such a construction is, and the clause that closes it is the one that makes proofs possible: an object belongs to the set only if finitely many uses of the rules produce it.
+Numbers are not the only things built one step at a time: a list is built by putting a new first item on a shorter list, and a tree by joining two smaller trees under a new node. In the general definition the closing clause is the one that makes proofs possible.
 
 **Definition P1.6.12 (a recursively defined set).** A set is defined recursively by *constructors*: a list of rules of the form "this is an element" (base rules) and "if $x_1, \dots, x_k$ are elements, so is $c(x_1, \dots, x_k)$" (step rules), together with the clause that *nothing else is an element*. The elements are exactly the objects that are built by finitely many uses of the rules.
 
@@ -21,7 +21,7 @@ Numbers are not the only things built one step at a time. A list is built by put
 
 Lean: the type `List α` with the constructors `List.nil` and `List.cons` (Lean core).
 
-A function out of a recursively defined set is defined by giving one equation for each constructor, and the equations then cover every object exactly once. Three functions on lists show the pattern, and the third has a cost that the examples will return to.
+A function out of such a set needs one equation for each constructor, and then every object is covered exactly once.
 
 **Definition P1.6.14 (functions on lists).** A function on lists is defined by one case for each constructor.
 
@@ -31,15 +31,15 @@ A function out of a recursively defined set is defined by giving one equation fo
 
 Lean: `List.length`, `List.append` (written `++`) and `List.reverse`, with `List.length_append`, `List.reverse_append`, `List.reverse_reverse` and `List.append_assoc` for the laws below.
 
-**Example P1.6.15.** The equations are rewriting rules that peel one letter at a time: $\mathrm{app}([1, 2], [3]) = [1, 2, 3]$, and $\mathrm{rev}([1, 2, 3]) = \mathrm{app}(\mathrm{rev}([2, 3]), [1]) = \mathrm{app}(\mathrm{app}(\mathrm{rev}([3]), [2]), [1]) = [3, 2, 1]$, in which each letter in turn is moved to the end of what follows it.
+**Example P1.6.15.** The equations are rewriting rules that peel one letter at a time: $\mathrm{app}([1, 2], [3]) = [1, 2, 3]$, and $\mathrm{rev}([1, 2, 3]) = \mathrm{app}(\mathrm{rev}([2, 3]), [1]) = \mathrm{app}(\mathrm{app}(\mathrm{rev}([3]), [2]), [1]) = [3, 2, 1]$.
 
 **Theorem P1.6.16 (the principle of structural induction for lists).** Let $P(x)$ be a statement about lists. If $P(\mathrm{nil})$ holds, and for all $a \in A$ and lists $x$ the statement $P(x) \to P(\mathrm{cons}(a, x))$ holds, then $P(x)$ holds for every list $x$.
 
 Lean: the tactic `induction xs with | nil => ... | cons a xs ih => ...` (Lean core).
 
-*Proof.* Every list has a length $n \ge 0$ (the number of uses of $\mathrm{cons}$), so ordinary induction on $n$ is available. Prove by induction on $n$ that $P(x)$ holds for each list of length $n$. For $n = 0$ the list is $\mathrm{nil}$. A list of length $n + 1$ is $\mathrm{cons}(a, x)$ with $x$ of length $n$, for which $P(x)$ holds by the hypothesis of the induction, and the step gives $P(\mathrm{cons}(a, x))$. $\square$
+*Proof.* Every list has a length $n \ge 0$ (the number of uses of $\mathrm{cons}$). Prove by induction on $n$ that $P(x)$ holds for each list of length $n$. For $n = 0$ the list is $\mathrm{nil}$. A list of length $n + 1$ is $\mathrm{cons}(a, x)$ with $x$ of length $n$, for which $P(x)$ holds by the hypothesis of the induction, and the step gives $P(\mathrm{cons}(a, x))$. $\square$
 
-With the principle in hand, the algebra of lists can be settled. The five laws below say that append is associative with an empty list at its end, that length counts, and that reversing twice does nothing. They are proved in an order in which each law is used by the next, and each proof follows the single idea that the induction runs on the first argument of $\mathrm{app}$, the argument that the definition takes apart.
+With the principle in hand, the algebra of lists can be settled. In every proof below the induction runs on $x$, the argument that the definitions take apart.
 
 **Theorem P1.6.17 (laws of lists).** For all lists $x, y, z$:
 
@@ -71,16 +71,16 @@ Lean: `inductive BTree | leaf : BTree | node : BTree → BTree → BTree`, with 
 
 **Theorem P1.6.20 (structural induction for trees).** If $P(\bullet)$ holds, and $P(L) \wedge P(R) \to P(\mathrm{node}(L, R))$ for all trees $L$ and $R$, then $P(T)$ holds for every tree $T$.
 
-*Proof.* The idea is strong induction on the number of nodes (internal and leaves) of $T$. The subtrees $L$ and $R$ of $\mathrm{node}(L, R)$ have fewer nodes than the tree, so the strong hypothesis applies to both, and the step of the statement then gives the result for the tree. A tree with one node is a leaf, the base. $\square$
+*Proof.* Use strong induction on the number of nodes (internal and leaves) of $T$. The subtrees $L$ and $R$ of $\mathrm{node}(L, R)$ have fewer nodes than the tree, so the strong hypothesis applies to both, and the step gives $P(\mathrm{node}(L, R))$; a tree that is not a node is the leaf, and $P(\bullet)$ holds. $\square$
 
 **Theorem P1.6.21 (counting in trees).** For every tree $T$: $\ell(T) = i(T) + 1$ and $\ell(T) \le 2^{h(T)}$.
 
-*Proof.* By structural induction. For the leaf: $1 = 0 + 1$ and $1 \le 2^0$. For $\mathrm{node}(L, R)$ with the hypothesis for $L$ and $R$, the first equation adds up the two parts, and the second uses that the larger height governs:
+*Proof.* By structural induction. For the leaf: $1 = 0 + 1$ and $1 \le 2^0$. For $\mathrm{node}(L, R)$ with the hypothesis for $L$ and $R$:
 
 - $\ell = \ell(L) + \ell(R) = (i(L) + 1) + (i(R) + 1) = (1 + i(L) + i(R)) + 1 = i + 1$;
 - $\ell = \ell(L) + \ell(R) \le 2^{h(L)} + 2^{h(R)} \le 2 \cdot 2^{\max(h(L), h(R))} = 2^{1 + \max(h(L), h(R))} = 2^h$. $\square$
 
-**Example P1.6.22.** The tree $\mathrm{node}(\mathrm{node}(\bullet, \bullet), \bullet)$ has $3$ leaves, $2$ internal nodes and height $2$, and $3 = 2 + 1$ and $3 \le 2^2$. The number of trees with $n$ internal nodes is $1, 1, 2, 5, 14, 42, 132, 429$ for $n = 0, \dots, 7$. These are the Catalan numbers, and each is the sum over the possible sizes of the left subtree of the product of the counts for the two subtrees; for instance $5 = 1\cdot2 + 1\cdot1 + 2\cdot1$.
+**Example P1.6.22.** The tree $\mathrm{node}(\mathrm{node}(\bullet, \bullet), \bullet)$ has $3$ leaves, $2$ internal nodes and height $2$, and $3 = 2 + 1$ and $3 \le 2^2$. The number of trees with $n$ internal nodes is $1, 1, 2, 5, 14, 42, 132, 429$ for $n = 0, \dots, 7$. These are the Catalan numbers, and a sum over the size of the left subtree gives each from the earlier ones, as in $5 = 1\cdot2 + 1\cdot1 + 2\cdot1$.
 
 ### Proof
 
@@ -94,13 +94,13 @@ A proof that gets stuck usually lacks a lemma. In law 4 the base case needs $\ma
 
 **Example P1.6.23 (the number of nodes).** A tree has $\ell + i = 2i + 1$ nodes in all. So a tree with $10$ leaves has $9$ internal nodes and $19$ nodes in all. Since $\ell \le 2^h$, a tree with $n$ leaves has height at least $\lceil \log_2 n \rceil$; for $n = 10$ the height is at least $4$, because $2^3 = 8 < 10$.
 
-**Example P1.6.24 (the reverse takes quadratic time).** The definition of $\mathrm{rev}$ calls $\mathrm{app}$ on the list $\mathrm{rev}(x)$ of the tail, so the number of cons steps that $\mathrm{app}$ performs to reverse a list of $n$ elements is $0 + 1 + \cdots + (n - 1) = n(n - 1)/2$, by the formula of Chapter 4. For $n = 100$ it is $4950$. An accumulator repairs this: $\mathrm{rv}(\mathrm{nil}, y) = y$ and $\mathrm{rv}(\mathrm{cons}(a, x), y) = \mathrm{rv}(x, \mathrm{cons}(a, y))$, with $\mathrm{rev}(x) = \mathrm{rv}(x, \mathrm{nil})$, and it takes one step for each element. Its correctness is the statement $\mathrm{rv}(x, y) = \mathrm{app}(\mathrm{rev}(x), y)$ for all $x$ and $y$, a stronger claim in the sense of Chapter 4, Section 2. The plain claim $\mathrm{rv}(x, \mathrm{nil}) = \mathrm{rev}(x)$ cannot be proved by induction on $x$, because the second argument changes from $\mathrm{nil}$ to something else after one step, and the hypothesis would not apply.
+**Example P1.6.24 (the reverse takes quadratic time).** The definition of $\mathrm{rev}$ calls $\mathrm{app}$ on the list $\mathrm{rev}(x)$ of the tail, so the number of cons steps that $\mathrm{app}$ performs to reverse a list of $n$ elements is $0 + 1 + \cdots + (n - 1) = n(n - 1)/2$, by the formula of Chapter 4. For $n = 100$ it is $4950$. An accumulator repairs this: $\mathrm{rv}(\mathrm{nil}, y) = y$ and $\mathrm{rv}(\mathrm{cons}(a, x), y) = \mathrm{rv}(x, \mathrm{cons}(a, y))$, with $\mathrm{rev}(x) = \mathrm{rv}(x, \mathrm{nil})$, and it takes one step for each element. Its correctness is the statement $\mathrm{rv}(x, y) = \mathrm{app}(\mathrm{rev}(x), y)$ for all $x$ and $y$, a stronger claim in the sense of Chapter 4, Section 2. The plain claim $\mathrm{rv}(x, \mathrm{nil}) = \mathrm{rev}(x)$ cannot be proved by induction on $x$, because after one step the second argument is no longer $\mathrm{nil}$.
 
 **Example P1.6.25 (arithmetic expressions).** The expressions built from numbers and the operations $+$ and $\times$ are a recursively defined set: a number is an expression, and if $e$ and $f$ are expressions so are $(e + f)$ and $(e \times f)$. Claim: each expression has an equal number of left and right brackets, and the number of operators is one less than the number of numbers. Both are proved by structural induction, as for trees: the second is the law $\ell = i + 1$ where the numbers are the leaves and the operators are the internal nodes.
 
 ### Exercises
 
-Exercise 1 evaluates the definitions, and Exercises 2 to 4 and 6 prove the laws of lists in increasing difficulty. Exercises 5, 7 and 9 treat trees. Exercise 8 tests the idea of a stronger claim, and Exercise 10 asks for an induction whose hypothesis carries two properties at once.
+After the hand computation of Exercise 1, Exercises 2 to 4 and 6 practise structural induction on the laws of lists, and Exercises 5, 7 and 9 on trees. Exercise 8 tests the idea of a stronger claim, and Exercise 10 asks for an induction on a new recursive set.
 
 1. [10] Compute $\mathrm{app}([1, 2], [3, 4])$, $\mathrm{rev}([1, 2, 3, 4])$ and $\mathrm{len}([5, 6, 7])$ from the definitions.
 2. [12] Prove law 1: $\mathrm{app}(x, \mathrm{nil}) = x$.
