@@ -15,7 +15,7 @@ reviewed_by: []
 
 ### Overview
 
-The techniques of Section 1.4 were found by many people at about the same time, mostly while the first stored-program computers were being built. A history of them is therefore a list of independent steps, and the exact first step of each is often unknown. Section 1.4.5 of the book collects the best documented steps and the papers that describe them. What follows takes one technique at a time and says what each source is good for. It names only sources whose title, place and year are given in full, and it says "described in" where the first use of an idea is not documented. The section states no theorem, and a reader who wants the full list of papers should turn to the section of the book.
+The techniques of Section 1.4 were found by many people at about the same time, mostly while the first stored-program computers were being built. A history of them is therefore a list of independent steps, and the exact first step of each is often unknown. Section 1.4.5 of the book collects the best documented steps and the papers that describe them. For each technique the useful question is which source a reader should open first, and where the first use of an idea is not documented the honest claim is that a paper describes it, not that the paper invented it. The section states no theorem, and the full list of papers is in the section of the book.
 
 ### Notes and history
 
