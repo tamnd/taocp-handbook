@@ -1,6 +1,6 @@
 # Asymptotic series and expansions
 
-Chapter 1 gave a language for one-term statements such as $f = O(g)$ and $f \sim g$. A reader who analyses an algorithm wants more: a formula with several terms, each smaller than the one before, and an error that is known. The tool is the asymptotic expansion, a series whose partial sums approximate a function better and better as the variable grows, even when the series diverges for every value of the variable. Such series are not a curiosity, since the standard integrals produce them.
+Chapter 1 gave a language for one-term statements such as $f = O(g)$ and $f \sim g$. A reader who analyses an algorithm wants more: a formula with several terms, each smaller than the one before, and an error that is known. The tool is the asymptotic expansion, a series whose partial sums approximate a function better and better as the variable grows, even when the series diverges for every value of the variable.
 
 The expansions are defined against a scale of comparison functions, and the coefficients turn out to be unique. A convergent series in $1/x$ is a special case, and the series for the integrals $e^x \int_x^\infty e^{-t}\,dt/t$ and $\int_0^\infty e^{-xt}\,dt/(1+t^2)$ are the first examples of a divergent series that is still an expansion. Stopping such a series at its smallest term gives an error smaller than that term, and for $x = 10$ the size of that term is computed.
 

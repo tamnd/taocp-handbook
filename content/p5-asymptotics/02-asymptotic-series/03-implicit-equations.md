@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A cost formula is often given implicitly. A table of size $n$ is chosen as the least $x$ with $x \ln x \ge n$, or a recurrence such as $a_{n+1} = a_n + 1/a_n$ has no closed form, and yet one wants the size of the quantity to several terms with a proved error. The method has two steps. A crude bound is proved from the equation; then the bound is put back into the equation, which returns a better one, and this is repeated.
+A cost formula is often given implicitly. A table of size $n$ is chosen as the least $x$ with $x \ln x \ge n$, or a recurrence such as $a_{n+1} = a_n + 1/a_n$ has no closed form, and yet its size is wanted to several terms with a proved error. The method has two steps. A crude bound is proved from the equation; then the bound is put back into the equation, which returns a better one, and this is repeated.
 
 **Definition P5.2.43 (bootstrapping).** *Bootstrapping* is the method that solves an equation $x = \Phi(x, n)$ for $x = x(n)$ as $n \to \infty$ as follows. First prove a crude estimate $x = x_0(n) + O(\delta_0(n))$ from the equation, for example by monotonicity. Then put $x_0 + O(\delta_0)$ in place of $x$ on the right side. If $\Phi$ is smooth, the right side is $x_1(n) + O(\delta_1(n))$ with $\delta_1$ smaller than $\delta_0$. Repeat until the error is as small as the problem needs.
 
@@ -32,7 +32,7 @@ Lean: the project has no definition of $W$, and Mathlib has none.
 
 **Example P5.2.48.** $W(2e^2) = 2$ since $2 e^2$ is the value of $x e^x$ at $x = 2$. The function $x e^x$ increases for $x \ge 0$ from $0$ to $\infty$, so $W$ is well defined and increasing.
 
-For large $n$ the equation $x + \ln x = \ln n$ is the one of Example P5.2.45, and bootstrapping gives the following expansion in $L_1 = \ln n$ and $L_2 = \ln\ln n$.
+For $x = W(n)$ the equation is $x + \ln x = \ln n$, that of Example P5.2.45 with $\ln n$ in place of $n$, so bootstrapping applies.
 
 **Theorem P5.2.49 (the Lambert function for large $n$).** Let $L_1 = \ln n$ and $L_2 = \ln\ln n$. As $n \to \infty$
 $$W(n) = L_1 - L_2 + \frac{L_2}{L_1} + \frac{L_2(L_2 - 2)}{2 L_1^2} + O\!\left(\frac{L_2^3}{L_1^3}\right).$$
@@ -73,8 +73,6 @@ For $W$, the crude bound $L_1 - L_2 \le W \le L_1$ makes $u = \ln W/L_1$ small, 
 
 For the next round use $\ln(1 - u) = -u - \frac{u^2}{2} + O(u^3)$ and the new value of $\ell$. Now $u = \ell/L_1 = \frac{L_2}{L_1} - \frac{L_2}{L_1^2} + O\bigl(\frac{L_2^2}{L_1^3}\bigr)$ and $u^2 = \frac{L_2^2}{L_1^2} + O\bigl(\frac{L_2^2}{L_1^3}\bigr)$. Then $\ell = L_2 - \frac{L_2}{L_1} + \frac{L_2}{L_1^2} - \frac{L_2^2}{2L_1^2} + O\bigl(\frac{L_2^3}{L_1^3}\bigr)$, and $x = L_1 - \ell = L_1 - L_2 + \frac{L_2}{L_1} - \frac{L_2}{L_1^2} + \frac{L_2^2}{2L_1^2} + O\bigl(\frac{L_2^3}{L_1^3}\bigr)$. The two terms of order $L_1^{-2}$ combine to $\frac{L_2^2 - 2L_2}{2L_1^2}$. $\square$
 
-The root of $x \ln x = n$ is $n/W(n)$, so only a quotient has to be expanded.
-
 *Proof of the root of $x\ln x = n$.* Put $\ell = \ln x$. Then $x = e^\ell$ and the equation is $\ell e^\ell = n$, so $\ell = W(n)$ and $x = e^{W(n)} = n/W(n)$. Write $W = L_1(1 - v)$. The theorem on $W$ gives $v = \frac{L_2}{L_1} - \frac{L_2}{L_1^2} + O(L_2^2/L_1^3)$. Then $\frac{1}{1 - v} = 1 + v + v^2 + O(v^3) = 1 + \frac{L_2}{L_1} - \frac{L_2}{L_1^2} + \frac{L_2^2}{L_1^2} + O\bigl(\frac{L_2^3}{L_1^3}\bigr)$, which gives the stated terms after multiplication by $n/L_1$. $\square$
 
 For the recurrence, $s_n$ grows by $2$ at each step plus a correction $1/s_n$, and the corrections sum to a logarithm plus a convergent series.
@@ -83,13 +81,13 @@ For the recurrence, $s_n$ grows by $2$ at each step plus a correction $1/s_n$, a
 
 ### Examples
 
-**Example P5.2.58 (a loop with a floor).** A loop doubles $x$, starting from $x = 1$, until $x \ln x \ge n$. The number of doublings is $\lceil \log_2 x(n) \rceil$, and $\log_2 x(n) = \log_2 n - \log_2 \ln n + \frac{L_2}{L_1 \ln 2} + \cdots$. For $n = 10^6$ the value is $\log_2 87\,847.5 = 16.42$. The first two terms give $19.93 - 3.79 = 16.14$, and the third term $\frac{L_2}{L_1 \ln 2} = 0.27$ gives $16.42$.
+**Example P5.2.58 (a loop with a floor).** A loop doubles $x$, from $x = 1$, until $x \ln x \ge n$. The number of doublings is $\lceil \log_2 x(n) \rceil$, and $\log_2 x(n) = \log_2 n - \log_2 \ln n + \frac{L_2}{L_1 \ln 2} + \cdots$. For $n = 10^6$ the value is $\log_2 87\,847.5 = 16.42$. The first two terms give $19.93 - 3.79 = 16.14$, and the third term $\frac{L_2}{L_1 \ln 2} = 0.27$ gives $16.42$.
 
 **Example P5.2.59 (a root of $\tan$).** The $k$-th positive root of $\tan x = x$ is near $q = (k + \frac12)\pi$. Put $x = q - \varepsilon$. Then $\tan x = \cot \varepsilon$ and $\cot\varepsilon = q - \varepsilon$, so $\varepsilon \approx 1/q$. A second round gives $x_k = q - \frac1q - \frac{2}{3q^3} - \frac{13}{15 q^5} - \cdots$. For $k = 5$ the root is $17.2207553$ and the three-term sum is $17.2207553$, with error $-3.0 \cdot 10^{-9}$.
 
 ### Exercises
 
-Exercises 1, 2 and 5 repeat the method on a cubic, on $x + \ln x = n$ and on the roots of $\tan x = x$, each with a numerical test. Exercise 3 asks for one more round of the Lambert expansion, Exercise 6 applies the theorem on $x \ln x = n$ to $x^x = n$, and Exercise 7 studies a fixed-point iteration for $W$. Exercises 4 and 8 extend the recurrence of Theorem P5.2.55.
+Exercises 1, 2 and 5 repeat the method, each with a numerical test. Exercise 3 asks for one more round of the Lambert expansion, Exercise 6 applies the theorem on $x \ln x = n$ to $x^x = n$, and Exercise 7 studies a fixed-point iteration for $W$. Exercises 4 and 8 extend the recurrence of Theorem P5.2.55.
 
 1. [M15] Find the first three terms of the root of $x^3 + 2x = n$ and check at $n = 1000$.
 2. [M20] Show that the root of $x + \ln x = n$ is $n - \ln n + \frac{\ln n}{n} + \frac{\ln^2 n}{2n^2} - \frac{\ln n}{n^2} + O(\ln^3 n/n^3)$ and test at $n = 1000$.
@@ -102,7 +100,7 @@ Exercises 1, 2 and 5 repeat the method on a cubic, on $x + \ln x = n$ and on the
 
 ### Lean
 
-The project has no statement on the implicit equations of this section, and Mathlib has no Lambert function. That $W(n)$ is well defined rests on $x e^x$ being increasing for $x \ge 0$, which follows in Lean from the monotonicity of the exponential in Mathlib. The expansions have no Lean statement.
+The project has no statement on the implicit equations of this section, and Mathlib has no Lambert function. The first step, that $x e^x$ increases for $x \ge 0$, follows in Lean from the monotonicity of the exponential in Mathlib.
 
 ### Notes and history
 

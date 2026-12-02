@@ -14,9 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-The sum $\sum_{k=a}^{b} f(k)$ is close to $\int_a^b f$ plus half of the two end values, as in the trapezoid rule. The error of that rule is a short series in the derivatives of $f$ at the two ends, with the Bernoulli numbers as coefficients. The formula below has an exact remainder, and the next theorem says when the remainder is smaller than the first term left out.
-
-Here $a < b$ are integers and $f$ is real with as many continuous derivatives on $[a, b]$ as the statement needs. The functions $B_m$ and $\bar B_m$ are those of Section 3.1.
+The sum $\sum_{k=a}^{b} f(k)$ differs from the trapezoid value $\int_a^b f + \frac{f(a) + f(b)}{2}$ by a series in the derivatives of $f$ at the ends, with Bernoulli numbers as coefficients and an exact remainder. Here $a < b$ are integers and $f$ is real with as many continuous derivatives on $[a, b]$ as the statement needs. The functions $B_m$ and $\bar B_m$ are those of Section 3.1.
 
 **Definition P5.3.21 (end term).** For $j \ge 1$ the *end term* of $f$ on $[a, b]$ is
 $$T_j(f; a, b) = \frac{B_{2j}}{(2j)!}\,\bigl(f^{(2j-1)}(b) - f^{(2j-1)}(a)\bigr).$$
@@ -24,8 +22,6 @@ $$T_j(f; a, b) = \frac{B_{2j}}{(2j)!}\,\bigl(f^{(2j-1)}(b) - f^{(2j-1)}(a)\bigr)
 **Example P5.3.22.** For $f(x) = x^3$ on $[0, 7]$: $T_1 = \frac{1}{12}\,(f'(7) - f'(0)) = \frac{147}{12} = 12.25$, and $T_2 = -\frac{1}{720}\,(f'''(7) - f'''(0)) = 0$, since $f''' = 6$ is constant. All later end terms are $0$.
 
 **Example P5.3.23.** For $f(x) = 1/x$ on $[1, 10]$: $f'(x) = -x^{-2}$, so $T_1 = \frac1{12}(-0.01 + 1) = 0.0825$. Also $f'''(x) = -6x^{-4}$, so $T_2 = -\frac{1}{720}(-0.0006 + 6) = -0.0083325$.
-
-The formula is proved by integrating by parts against the periodic Bernoulli functions, one derivative at a time, so the remainder after $p$ steps is the integral that is left.
 
 **Theorem P5.3.24 (Euler-Maclaurin summation formula).** Let $p \ge 1$ and let $f$ have $p$ continuous derivatives on $[a, b]$. Then
 $$\sum_{k=a}^{b} f(k) = \int_a^b f(x)\,dx + \frac{f(a) + f(b)}{2} + \sum_{j=2}^{p} \frac{B_j}{j!}\,\bigl(f^{(j-1)}(b) - f^{(j-1)}(a)\bigr) + R_p,$$
@@ -38,7 +34,7 @@ Lean: the case $p = 1$ in the form for $\sum_{k=a}^{b-1}$ is `TAOCP.S1_2_11.eq3_
 
 **Example P5.3.26.** For $f(x) = 1/x$ on $[1, 10]$ the integral is $\ln 10 = 2.3025851$, the end values give $0.55$, and $T_1 = 0.0825$. With $p = 2$ the sum of these three is $2.9350851$, and $H_{10} = 2.9289683$, so $R_2 = -0.0061168$. With $p = 4$ the sum is $2.9350851 - 0.0083325 = 2.9267526$, so $R_4 = 0.0022157$. The remainder is smaller by the factor $2.8$ and has changed sign.
 
-The sign change is the general pattern, and the next theorem says when it happens. It also gives a bound that needs no sign condition.
+The next theorem explains the change of sign.
 
 **Theorem P5.3.27 (size of the remainder).** Let $m \ge 1$ and let $f$ have $2m + 2$ continuous derivatives on $[a, b]$. Then:
 
@@ -49,9 +45,9 @@ The sign change is the general pattern, and the next theorem says when it happen
 
 **Example P5.3.28.** For $f(x) = \ln x$ on $[1, 10]$, $f^{(4)} = -6x^{-4} < 0$ and $f^{(6)} = -120 x^{-6} < 0$, so $s = -1$ for $m = 1$. Item 3 applies. Here $R_2 = 0.0022691$ (the sum of $\ln k$ minus the right side with $p = 2$) and $T_2 = 0.0027750$, so $\theta = 0.8177$. Both have the sign $(-1)^1 \cdot (-1) = +1$.
 
-**Example P5.3.29.** For $f(x) = x^{-2}$ on $[1, 10]$, $f^{(4)} = 120x^{-6} > 0$ and $f^{(6)} > 0$, so $s = +1$. With $m = 1$: $R_2 = -0.0217323$ and $T_2 = -0.0333330$, so $\theta = 0.6520$, and both have the sign $(-1)^1 = -1$. With $m = 1$ item 4 gives only $|R_2| \le \frac{2\zeta(2)}{4\pi^2}\int_1^{10} 6x^{-4}\,dx = 0.0833 \cdot 1.998 = 0.1665$, which is true but about eight times the actual size.
+**Example P5.3.29.** For $f(x) = x^{-2}$ on $[1, 10]$, $f^{(4)} = 120x^{-6} > 0$ and $f^{(6)} > 0$, so $s = +1$. With $m = 1$: $R_2 = -0.0217323$ and $T_2 = -0.0333330$, so $\theta = 0.6520$, and both have the sign $(-1)^1 = -1$. Item 4 with $p = 2$ gives only $|R_2| \le \frac{2\zeta(2)}{4\pi^2}\int_1^{10} 6x^{-4}\,dx = 0.0833 \cdot 1.998 = 0.1665$, which is true but about eight times the actual size.
 
-For sums such as $H_N$ the interval has no right end, and the contribution of the left end becomes an unknown constant.
+For sums such as $H_N$ the interval has no right end, and the left end contributes a constant.
 
 **Theorem P5.3.30 (the form for an interval that ends at infinity).** Let $m \ge 1$ and let $N_0$ be an integer. Let $f$ have $2m + 4$ continuous derivatives on $[N_0, \infty)$. Assume that
 
@@ -69,7 +65,7 @@ and $E_N = \theta_N\,\dfrac{B_{2m+2}}{(2m+2)!}\,f^{(2m+1)}(N)$ with $0 \le \thet
 
 ### Proof
 
-The trapezoid identity on each unit interval gives $p = 1$, and one integration by parts turns $p$ into $p + 1$, because $\bar B_{p+1}' = (p+1)\bar B_p$ and the boundary terms are end terms.
+One integration by parts turns $p$ into $p + 1$, and its boundary terms are end terms.
 
 *Proof of Theorem P5.3.24.* Step 1, the case $p = 1$. For an integer $k$ integrate by parts over $[k, k+1]$ with $u = x - k - \frac12$ and $v = f$:
 $$\int_k^{k+1} \bigl(x - k - \tfrac12\bigr) f'(x)\,dx = \Bigl[\bigl(x - k - \tfrac12\bigr) f(x)\Bigr]_k^{k+1} - \int_k^{k+1} f(x)\,dx = \frac{f(k) + f(k+1)}{2} - \int_k^{k+1} f(x)\,dx.$$
@@ -81,8 +77,6 @@ Here $\bar B_{p+1}(a) = \bar B_{p+1}(b) = B_{p+1}$. Divide by $p!$ and multiply 
 $$R_p = (-1)^{p+1} \frac{B_{p+1}}{(p+1)!}\bigl(f^{(p)}(b) - f^{(p)}(a)\bigr) + R_{p+1}.$$
 If $p + 1$ is even then $(-1)^{p+1} = 1$. If $p + 1 \ge 3$ is odd then $B_{p+1} = 0$. In both cases $(-1)^{p+1} B_{p+1} = B_{p+1}$, so the first term on the right is the term $j = p + 1$ of the sum, and the formula for $p$ becomes the formula for $p + 1$. By induction the formula holds for every $p$. The form for $\sum_{k=a}^{b-1}$ follows by subtracting $f(b)$ from both sides. $\square$
 
-Write $R_{2m}$ as an integral against $\bar B_{2m+2} - B_{2m+2}$, whose sign is known from Theorem P5.3.16, and compare with the next end term.
-
 *Proof of Theorem P5.3.27.* Item 1: the identity of Step 2 for $p = 2m$ has $B_{2m+1} = 0$, so $R_{2m} = R_{2m+1}$. For $p = 2m + 1$ it gives $R_{2m+1} = T_{m+1} + R_{2m+2}$, since $(-1)^{2m+2} = 1$. Together, $R_{2m} = T_{m+1} + R_{2m+2}$. Next $T_{m+1} = \frac{B_{2m+2}}{(2m+2)!}\int_a^b f^{(2m+2)}\,dx$ and $R_{2m+2} = -\frac{1}{(2m+2)!}\int_a^b \bar B_{2m+2} f^{(2m+2)}\,dx$. The sum of these two is the integral formula of item 1.
 
 Item 2: by item 3 of Theorem P5.3.16 with $r = m + 1$, $(-1)^{m+1}(\bar B_{2m+2} - B_{2m+2}) \ge 0$. With $s f^{(2m+2)} \ge 0$ the integral in item 1 has the sign $(-1)^{m+1} s$ or is $0$, so $R_{2m}$ has the sign $-(-1)^{m+1}s = (-1)^m s$ or is $0$. The sign of $B_{2m+2}$ is $(-1)^m$ by Theorem P5.3.13, and $\int f^{(2m+2)}$ has the sign $s$, so $T_{m+1}$ has the sign $(-1)^m s$ or is $0$.
@@ -91,7 +85,7 @@ Item 3: apply item 2 with $m + 1$ in place of $m$. It shows that $R_{2m+2}$ has 
 
 Item 4: $|R_p| \le \frac{1}{p!}\max|\bar B_p| \int |f^{(p)}|$, and $\max|\bar B_p| \le 2\,p!\,\zeta(p)/(2\pi)^p$ by item 4 of Theorem P5.3.16. $\square$
 
-Split $R_{2m}$ at $N$. The left part gives the constant $K$, and the right part is $E_N$, bounded by letting the right end in Theorem P5.3.27 item 3 go to infinity.
+Split $R_{2m}$ at $N$: the left part gives $K$, and the right part is $E_N$.
 
 *Proof of Theorem P5.3.30.* Write $R_{2m}[u, v]$ and $T_j[u, v]$ for the quantities of the interval $[u, v]$. By Theorem P5.3.24 on $[N_0, N]$,
 $$\sum_{k=N_0}^{N} f(k) = \int_{N_0}^N f + \frac{f(N_0) + f(N)}{2} + \sum_{j=1}^m T_j[N_0, N] + R_{2m}[N_0, N].$$
@@ -107,7 +101,7 @@ This is the formula of the theorem. For the bound on $E_N$, fix $N$ and let $M >
 
 ### Exercises
 
-Exercises 1 and 2 are exact computations for polynomials, where the remainder vanishes, and Exercise 3 uses the tail form for an exponential. Exercises 4 and 5 test the remainder bounds on concrete functions. Exercise 6 reads the formula as an error expansion for the trapezoid rule. Exercises 7 and 8 probe the limits of the formula.
+Exercises 1 and 2 are exact for polynomials, 3 and 6 treat an exponential and the trapezoid rule, 4 and 5 test the remainder bounds, and 7 and 8 probe the limits of the formula.
 
 1. [M20] Use Theorem P5.3.24 with $p = 5$ to find $\sum_{k=0}^{10} k^4$, and check the value $25333$.
 2. [M22] Derive the form of Theorem P5.3.24 for $\sum_{k=a}^{b-1}$, and use it with $p = 3$ for $f(x) = x^2$, $a = 0$, $b = 5$.
@@ -120,8 +114,8 @@ Exercises 1 and 2 are exact computations for polynomials, where the remainder va
 
 ### Lean
 
-The Lean file proves the first step of the formula, for a function with one continuous derivative: the integration by parts over one unit interval, and the identity $\sum_{1 \le k < n} f(k) = \int_1^n f - \frac{f(n) - f(1)}{2} + \int_1^n (\{x\} - \frac12) f'(x)\,dx$.
+The Lean file proves the first step of the formula, for a function with one continuous derivative: the integration by parts over one unit interval, and the identity $\sum_{1 \le k < n} f(k) = \int_1^n f - \frac{f(n) - f(1)}{2} + \int_1^n (\{x\} - \frac12) f'(x)\,dx$. The higher orders, the sign theorem and the tail form have no Lean statement.
 
 ### Notes and history
 
-The formula is named for Euler and Maclaurin, who found it in the first half of the eighteenth century. The remainder in terms of the periodic Bernoulli functions is what makes the error of a truncation computable.
+Euler and Maclaurin both found the formula in the first half of the eighteenth century. The remainder in terms of the periodic Bernoulli functions makes the error of a truncation computable, and item 3 of Theorem P5.3.27 is the usual way to use the formula for sums such as $H_n$.

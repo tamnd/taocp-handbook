@@ -14,9 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-The sum $\sum_{k<n} k^{m-1}$ is a polynomial in $n$, and the Euler-Maclaurin formula extends the idea to smooth functions. Both need one family of polynomials, whose properties follow from a single generating function. Made periodic, they can be bounded for the remainders of Section 3.2.
-
-The generating series are formal power series in $t$ as in P3, and they converge for $|t| < 2\pi$ by Theorem P5.3.16.
+Sums of powers and the Euler-Maclaurin formula rest on one family of polynomials, which made periodic also bound the remainders of Section 3.2. The series in $t$ are formal power series of P3; by Theorem P5.3.16 they converge for $|t| < 2\pi$.
 
 **Definition P5.3.1 (Bernoulli polynomial).** The *Bernoulli polynomials* $B_m(x)$, $m \ge 0$, are the polynomials that satisfy
 $$\frac{t\,e^{xt}}{e^t - 1} = \sum_{m \ge 0} B_m(x)\,\frac{t^m}{m!}.$$
@@ -28,7 +26,7 @@ Lean: the project proves `TAOCP.S1_2_11.eq4_bernoulli`, the series of $B_m/m!$ t
 
 **Example P5.3.3.** The first are $B_0(x) = 1$, $B_1(x) = x - \frac12$, $B_2(x) = x^2 - x + \frac16$, $B_3(x) = x^3 - \frac32 x^2 + \frac12 x$ and $B_4(x) = x^4 - 2x^3 + x^2 - \frac1{30}$. Also $B_5(x) = x^5 - \frac52 x^4 + \frac53 x^3 - \frac16 x$.
 
-The summation formula uses item 3, which turns a sum into a difference, and item 6, which makes each integral vanish.
+All six rules below come from the generating function, and items 2 and 5 drive Section 3.2.
 
 **Theorem P5.3.4 (rules of the Bernoulli polynomials).** For $m \ge 0$:
 
@@ -41,7 +39,7 @@ The summation formula uses item 3, which turns a sum into a difference, and item
 
 Lean: item 2 is `TAOCP.S1_2_11.eq9_bernoulli`, and item 5 for $m \ge 2$ is `TAOCP.S1_2_11.bernoulli_poly_zero_one`.
 
-**Example P5.3.5.** Item 3 with $m = 3$ and $x = 4$: $B_3(5) - B_3(4) = 3 \cdot 16 = 48$. Directly, $B_3(5) = 125 - 37.5 + 2.5 = 90$ and $B_3(4) = 64 - 24 + 2 = 42$, and $90 - 42 = 48$.
+**Example P5.3.5.** Item 3 with $m = 3$ and $x = 4$: $B_3(5) - B_3(4) = 3 \cdot 16 = 48$, and $B_3(5) = 125 - 37.5 + 2.5 = 90$ and $B_3(4) = 64 - 24 + 2 = 42$, and $90 - 42 = 48$.
 
 **Example P5.3.6.** Item 4 with $m = 2$ and $x = \frac14$: $B_2(\frac34) = \frac9{16} - \frac34 + \frac16 = -\frac{1}{48}$, and $B_2(\frac14) = \frac1{16} - \frac14 + \frac16 = -\frac1{48}$, the same number, as $(-1)^2 = 1$ requires.
 
@@ -51,13 +49,13 @@ Lean: item 2 is `TAOCP.S1_2_11.eq9_bernoulli`, and item 5 for $m \ge 2$ is `TAOC
 
 **Example P5.3.9.** For $m = 5$ and $n = 10$: $B_5 = 0$ and $B_5(10) = 100000 - 25000 + \frac{5000}{3} - \frac{10}{6} = 76665$, so $\sum_{k=0}^{9} k^4 = 76665/5 = 15333$.
 
-The summation formula integrates over many unit intervals, so the polynomial is repeated with period $1$.
+Section 3.2 integrates over many unit intervals, so the polynomial is made periodic.
 
 **Definition P5.3.10 (periodic Bernoulli function).** For $m \ge 1$ the function $\bar B_m(x) = B_m(x - \lfloor x \rfloor)$ is the *periodic Bernoulli function*. It has period $1$ and agrees with $B_m(x)$ on $[0, 1)$.
 
 **Example P5.3.11.** $\bar B_1(x) = \{x\} - \frac12$ is the sawtooth with the jump $1$ at each integer: $\bar B_1(0.3) = -0.2$ and $\bar B_1(2.8) = 0.3$. It is not continuous.
 
-**Example P5.3.12.** $\bar B_2(x) = \{x\}^2 - \{x\} + \frac16$ is continuous since $B_2(1) = B_2(0)$. It has the values $\frac16$ at the integers and $-\frac1{12}$ at the half integers, for example $\bar B_2(2.5) = 0.25 - 0.5 + 0.1667 = -\frac{1}{12}$. The same holds for every $\bar B_m$ with $m \ge 2$, by item 5 of Theorem P5.3.4.
+**Example P5.3.12.** $\bar B_2(x) = \{x\}^2 - \{x\} + \frac16$ is continuous since $B_2(1) = B_2(0)$, with the values $\frac16$ at the integers and $-\frac1{12}$ at the half integers, for example $\bar B_2(2.5) = 0.25 - 0.5 + 0.1667 = -\frac{1}{12}$.
 
 **Theorem P5.3.13 (Fourier series).** For $m \ge 2$ and all real $x$,
 $$\bar B_m(x) = -\frac{m!}{(2\pi i)^m} \sum_{k \ne 0} \frac{e^{2\pi i k x}}{k^m}.$$
@@ -68,7 +66,7 @@ $$\bar B_{2r}(x) = (-1)^{r+1}\,\frac{2\,(2r)!}{(2\pi)^{2r}} \sum_{k \ge 1} \frac
 
 **Example P5.3.15.** For $r = 2$ the formula for $B_4$ gives $-\frac{1}{30} = -\frac{2 \cdot 24}{(2\pi)^4}\zeta(4)$, so $\zeta(4) = \frac{(2\pi)^4}{30 \cdot 48} = \frac{\pi^4}{90}$. For $r = 3$, $\frac1{42} = \frac{2 \cdot 720}{(2\pi)^6}\zeta(6)$ gives $\zeta(6) = \frac{\pi^6}{945}$.
 
-The remainders of Section 3.2 are integrals of $\bar B_m$, so its size must be bounded. The Fourier series does this, since $1 \le \zeta(2r) \le 2$.
+The remainders of Section 3.2 need bounds on $\bar B_m$, and the Fourier series gives them.
 
 **Theorem P5.3.16 (bounds).** For $r \ge 1$ and all real $x$:
 
@@ -79,7 +77,7 @@ The remainders of Section 3.2 are integrals of $\bar B_m$, so its size must be b
 
 **Example P5.3.17.** For $r = 5$, $|B_{10}| = 0.0757576$ is above the lower bound $2 \cdot 10!/(2\pi)^{10} = 0.0756823$ and far below the upper bound $0.1514$. The ratio to the lower bound is $1.00099$, and for $r = 10$ it is $1.00000095$.
 
-**Example P5.3.18.** For $r = 2$ the polynomial $B_4(x) - B_4 = x^2(1-x)^2$ is at least $0$ on $[0, 1]$, as item 3 requires with $(-1)^2 = 1$. Its largest value is $\frac1{16}$ at $x = \frac12$, and $(2 - 2^{-3})|B_4| = \frac1{16}$, so the upper bound of item 3 is attained here, and the bound of item 2 is attained at the integers.
+**Example P5.3.18.** For $r = 2$ the polynomial $B_4(x) - B_4 = x^2(1-x)^2$ is at least $0$ on $[0, 1]$, as item 3 requires with $(-1)^2 = 1$. Its largest value is $\frac1{16}$ at $x = \frac12$, and $(2 - 2^{-3})|B_4| = \frac1{16}$, so the upper bound of item 3 is attained.
 
 ### Proof
 
@@ -103,9 +101,9 @@ The bracket is $0$ since $B_m(1) = B_m(0)$ (Theorem P5.3.4 item 5) and $e^{-2\pi
 
 For $m \ge 2$ the function $\bar B_m$ is continuous (Theorem P5.3.4 item 5) and has period $1$, and $\sum_k |c_k^{(m)}| < \infty$ since $\sum 1/k^m < \infty$. A continuous periodic function whose Fourier coefficients are absolutely summable is the uniform limit of its Fourier series. This gives the first formula. For the second, pair the terms $k$ and $-k$: $e^{2\pi i k x} + e^{-2\pi i k x} = 2\cos 2\pi k x$, and $(2\pi i)^{2r} = (-1)^r (2\pi)^{2r}$. Put $x = 0$ for $B_{2r}$. $\square$
 
-Items 1, 2 and 4 estimate the cosine series by absolute values, but the sharp constant in item 3 needs its minimum.
+Items 1, 2 and 4 bound the cosine series termwise; the constant of item 3 needs its minimum.
 
-*Proof of Theorem P5.3.16.* Write $c_r = 2\,(2r)!/(2\pi)^{2r}$ and $S(x) = \sum_{k \ge 1} \cos(2\pi k x)/k^{2r}$. Item 1: $|B_{2r}| = c_r\,\zeta(2r)$ by Theorem P5.3.13, and $1 \le \zeta(2r) \le \zeta(2) = \pi^2/6 < 2$, with $\zeta(2r) \to 1$. Item 2: $|\bar B_{2r}(x)| \le c_r \sum_k |\cos 2\pi k x|/k^{2r} \le c_r \zeta(2r) = |B_{2r}|$. Item 3: by Theorem P5.3.13, $(-1)^r(\bar B_{2r}(x) - B_{2r}) = c_r\,(\zeta(2r) - S(x))$. Since $-\zeta(2r) \le S(x) \le \zeta(2r)$, this lies between $0$ and $2 c_r \zeta(2r) = 2|B_{2r}|$. For the constant $2 - 2^{1-2r}$ it is enough to show that $S(x) \ge S(\frac12) = -(1 - 2^{1-2r})\zeta(2r)$. For $r = 1$, $S = \pi^2 \bar B_2$ is a parabola on $[0,1]$ with its minimum at $\frac12$. For $r \ge 2$ let $g_s(\theta) = \sum_{k \ge 1} \sin(k\theta)/k^s$ for odd $s \ge 3$. Then $S'(x) = -2\pi\,g_{2r-1}(2\pi x)$, and $S$ decreases on $[0, \frac12]$ if $g_s \ge 0$ on $[0, \pi]$. By Theorem P5.3.13 with $m = 3$, $g_3(2\pi x) = \frac{2\pi^3}{3} B_3(x) = \frac{2\pi^3}{3}\,x(x - \tfrac12)(x - 1) \ge 0$ on $[0, \frac12]$. Termwise differentiation gives $g_{s+2}'' = -g_s$, so if $g_s \ge 0$ on $[0, \pi]$ then $g_{s+2}$ is concave there with $g_{s+2}(0) = g_{s+2}(\pi) = 0$, hence $g_{s+2} \ge 0$. Since $S(1-x) = S(x)$, the minimum of $S$ is at $x = \frac12$. Item 4: the same estimate as item 2, applied to the first formula of Theorem P5.3.13. $\square$
+*Proof of Theorem P5.3.16.* Write $c_r = 2\,(2r)!/(2\pi)^{2r}$ and $S(x) = \sum_{k \ge 1} \cos(2\pi k x)/k^{2r}$. Item 1: $|B_{2r}| = c_r\,\zeta(2r)$ by Theorem P5.3.13, and $1 \le \zeta(2r) \le \zeta(2) = \pi^2/6 < 2$, with $\zeta(2r) \to 1$. Item 2: $|\bar B_{2r}(x)| \le c_r \sum_k |\cos 2\pi k x|/k^{2r} \le c_r \zeta(2r) = |B_{2r}|$. Item 3: by Theorem P5.3.13, $(-1)^r(\bar B_{2r}(x) - B_{2r}) = c_r\,(\zeta(2r) - S(x)) \ge 0$, and the upper bound follows from $S(x) \ge S(\frac12) = -(1 - 2^{1-2r})\zeta(2r)$. For $r = 1$, $S = \pi^2 \bar B_2$ is a parabola on $[0,1]$ with its minimum at $\frac12$. For $r \ge 2$ let $g_s(\theta) = \sum_{k \ge 1} \sin(k\theta)/k^s$ for odd $s \ge 3$. Then $S'(x) = -2\pi\,g_{2r-1}(2\pi x)$, and $S$ decreases on $[0, \frac12]$ if $g_{2r-1} \ge 0$ on $[0, \pi]$. By Theorem P5.3.13 with $m = 3$, $g_3(2\pi x) = \frac{2\pi^3}{3} B_3(x) = \frac{2\pi^3}{3}\,x(x - \tfrac12)(x - 1) \ge 0$ on $[0, \frac12]$. Termwise differentiation gives $g_{s+2}'' = -g_s$, so if $g_s \ge 0$ on $[0, \pi]$ then $g_{s+2}$ is concave there with $g_{s+2}(0) = g_{s+2}(\pi) = 0$, hence $g_{s+2} \ge 0$. Since $S(1-x) = S(x)$, the minimum of $S$ is at $x = \frac12$. Item 4: the same estimate as item 2, applied to the first formula of Theorem P5.3.13. $\square$
 
 ### Examples
 
@@ -115,7 +113,7 @@ Items 1, 2 and 4 estimate the cosine series by absolute values, but the sharp co
 
 ### Exercises
 
-Exercises 1, 3, 5 and 8 compute with the rules and the Fourier formula. Exercises 2 and 4 prove symmetry at $x = \frac12$, 6 gives the growth of $B_{2r}$, and 7 checks a bound.
+Exercises 1, 3, 5 and 8 compute with the rules, Exercises 2 and 4 concern $x = \frac12$, and 6 and 7 test Theorems P5.3.13 and P5.3.16.
 
 1. [M20] Find $B_6(x)$ from item 1 of Theorem P5.3.4 and check that $B_6(\frac12) = -\frac{31}{1344}$.
 2. [M22] Prove that $B_m(\frac12) = -(1 - 2^{1-m}) B_m$ for $m \ge 0$, by comparing the series of $B_m(x)$ and $B_m(x + \frac12)$ with the series of $B_m(2x)$. Check $m = 4$.
@@ -128,8 +126,8 @@ Exercises 1, 3, 5 and 8 compute with the rules and the Fourier formula. Exercise
 
 ### Lean
 
-The Lean file uses the Bernoulli numbers and polynomials of Mathlib, with $B_1 = -\frac12$ as here. It proves the generating-function identity, the derivative rule, and $B_m(1) = B_m(0)$ for $m \ge 2$.
+The Lean file uses Mathlib's Bernoulli numbers and polynomials, with $B_1 = -\frac12$ as here. It proves the generating-function identity, the derivative rule, and $B_m(1) = B_m(0)$ for $m \ge 2$; the Fourier series and the bounds have no Lean statement.
 
 ### Notes and history
 
-The numbers $B_m$ come from the work of Jacob Bernoulli on sums of powers, printed in his Ars Conjectandi in 1713. Euler linked them to $\zeta(2r)$ after 1735.
+The numbers $B_m$ come from the work of Jacob Bernoulli on sums of powers, printed in his Ars Conjectandi in 1713, after his death. Euler linked them to $\zeta(2r)$ after 1735.
