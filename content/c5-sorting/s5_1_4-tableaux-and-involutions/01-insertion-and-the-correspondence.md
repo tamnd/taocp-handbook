@@ -252,7 +252,7 @@ The input of the backward example above gives $a=2\,4\,1\,3$. The cells of $Q=\b
 
 The invariant is that before step $k$, $P$ and $Q$ are the pair of the permutation $a_1\ldots a_k$ (on the numbers still present); the step is the backward half of the proof of Theorem C5.5.1.4.6. The cost is like that of Algorithm C5.5.1.4.11: at most $n$ deletions with at most one search per row of $P$ each, in all $O(n^2)$ steps by scanning the rows, and fewer with a binary search.
 
-The tables below hold the numbers that the theory predicts, so that the reader can test a program against them. The first fills the table of $f(\lambda)$ by Theorem C5.5.1.4.2, one size at a time, and shows all shapes for $n=5$ and $n=6$.
+The tables below hold the numbers that the theory predicts. The first fills the table of $f(\lambda)$ by Theorem C5.5.1.4.2, one size at a time, and shows all shapes for $n=5$ and $n=6$.
 
 | $n$ | Shapes and the number $f(\lambda)$ of tableaux |
 |---|---|
@@ -276,7 +276,7 @@ The second table lists, for each $n$, the number of shapes, the sum of the numbe
 | 9 | 30 | 216 | 2620 | 2620 | 362880 | 362880 |
 | 10 | 42 | 768 | 9496 | 9496 | 3628800 | 3628800 |
 
-The columns $\sum f(\lambda)$ and $t_n$ agree, which is part (b), and so do $\sum f(\lambda)^2$ and $n!$, which is part (a). A reader can go further with a short program: build the pair for every permutation with $n\le7$, check that Algorithm C5.5.1.4.12 returns the permutation, that the inverse permutation gives $(Q,P)$, and that the two tableaux have the same shape; and test the formula of Lemma C5.5.1.4.7 for the class of each entry on all permutations with $n\le6$.
+The columns $\sum f(\lambda)$ and $t_n$ agree, which is part (b), and so do $\sum f(\lambda)^2$ and $n!$, which is part (a).
 
 ### The exercises
 
@@ -331,9 +331,9 @@ Start with Exercise 1, which carries out the correspondence on a nine-column arr
 
 ### Lean
 
-The Lean file for this section takes shapes from Mathlib's `YoungDiagram` and works with standard tableaux, the fillings by the numbers $0,\ldots,n-1$, so statements about tableaux on an arbitrary set of numbers are not covered. It defines the tableaux of a shape and their number, the hook length, row insertion on tableaux written as lists of rows, and the pair of tableaux of a word. The correspondence, the sum of squares and the count of involutions appear as propositions only, with no proof, so Theorems C5.5.1.4.6 and C5.5.1.4.9 and Corollary C5.5.1.4.10 are not proved in Lean. What is proved is the count of tableaux for three small families of shapes: a single row, a single column and the shape $(2,1)$. The counting recurrence, the deletion, the inverse of insertion and the two lemmas on classes and the bumped array are not in the file.
+The Lean file for this section takes shapes from Mathlib's Young diagrams and works with standard tableaux, the fillings by the numbers $0,\ldots,n-1$, so statements about tableaux on an arbitrary set of numbers are not covered. It defines the tableaux of a shape and their number, the hook length, row insertion on tableaux written as lists of rows, and the pair of tableaux of a word. The correspondence, the sum of squares and the count of involutions appear as propositions only, with no proof, so Theorems C5.5.1.4.6 and C5.5.1.4.9 and Corollary C5.5.1.4.10 are not proved in Lean. What is proved is the count of tableaux for three small families of shapes: a single row, a single column and the shape $(2,1)$. The counting recurrence, the deletion, the inverse of insertion and the two lemmas on classes and the bumped array are not in the file.
 
-Eight exercises (1, 5, 6, 7, 8, 29, 33 and 34) have statements in the problem files. Exercise 34 is stated for a hook of length $4b$ only, which is a special case of the exercise. Exercise 1 is solved by a checked computation of the tableaux, and Exercise 8 has a proof; the other six are statements alone.
+Eight exercises (1, 5, 6, 7, 8, 29, 33 and 34) have statements in the problem files. Exercise 34 is stated for a hook of length $4b$ only, which is a special case of the exercise. Exercise 1 is solved by a direct computation of the tableaux, and Exercise 8 has a proof; the other six are statements alone.
 
 ### Notes and history
 
