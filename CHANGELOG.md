@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Fixed
+- X3: audit of Section 5.5 (the answer to 2 checked against the sample runs of Table 1, which show that the formula for multiple list insertion leaves out overhead; the redundant comparison of Algorithm 5.2.2Q shown on every input in 4, with the table recomputed and smallest examples for each method; the open status of 5 with exact sources, including the skewed-key rule of the Sort Benchmark; the checks of 3 rerun with exhaustive merges; copied wording removed from the tasks of 1 and 5).
 - X3: audit of the solutions of Sections 5.4.4, 5.4.5 and 5.4.6.
 
 ## v0.0.13 - 2026-12-02
