@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-The groups of the last section leave the counter $p$ to run on by one, so a program built from them alone runs straight through. Choice and repetition need instructions that change $p$. This section covers them, then the shifts, the block copy, and the two instructions that convert between a number and its decimal characters.
+The groups of the last section leave the counter $p$ to run on by one, so a program built from them alone runs straight through; choice and repetition need the jumps, which change $p$. Beside them MIX has instructions that move the bytes within the registers, copy a block, and convert between a number and its decimal characters.
 
 **Definition P7.3.40 (jump).** A *jump* with the target $M$ replaces $p$ by $M$, when its condition holds. When the jump is taken, the register J gets the address of the instruction that would have run next, that is the old $p + 1$, with the sign plus. The instruction JSJ is the exception: it jumps and leaves J as it is. The conditions are these.
 
@@ -47,7 +47,7 @@ Lean: the cases are in `TAOCP.MIX.State.execJump`. The project states no theorem
 
 **Theorem P7.3.45 (complementary jumps).** In each of the pairs (JL, JGE), (JE, JNE), (JG, JLE), and (JAN, JANN), (JAZ, JANZ), (JAP, JANP) for each register, exactly one of the two instructions jumps. So if the instruction JGE T is followed by JL T on the same CI, the second always jumps after a first that did not.
 
-*Proof.* Each test names a set of the three states of the indicator, and the two tests of a pair name complementary sets. The comparison indicator holds exactly one of *less*, *equal*, *greater*. The first of a pair jumps for one case or two cases, and the second for the other cases. The same holds for the sign of a value: it is $<0$, $=0$ or $>0$. $\square$
+*Proof.* There are always exactly three cases, and the two tests of a pair jump on complementary sets of them. The comparison indicator holds exactly one of *less*, *equal*, *greater*. The first of a pair jumps for one case or two cases, and the second for the other cases. The same holds for the sign of a value: it is $<0$, $=0$ or $>0$. $\square$
 
 **Example P7.3.46.** CI is *equal*. JL does not jump and JGE jumps. JE jumps and JNE does not. JG does not jump and JLE jumps. Exactly one of each pair.
 

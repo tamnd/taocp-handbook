@@ -65,7 +65,7 @@ Lean: the project has no theorem on this program. Its example program `TAOCP.MIX
 | 16 | $3006$ | STA $1999$ | $10$ | $0$ | $22$ |
 | 17 | $3007$ | HLT | $10$ | $0$ | $23$ |
 
-The sum is $10$ and the clock is $23 = 4 \cdot 4 + 7$. At the cell $3003$ the invariant reads: I1 $= 4$, A $= 0$; I1 $= 3$, A $= 3$; I1 $= 2$, A $= 13$; I1 $= 1$, A $= 6$. In each case A is the sum $x_{k+1} + \dots + x_n$ for $k = $ I1, so the table is consumed from the top.
+The sum is $10$ and the clock is $23 = 4 \cdot 4 + 7$. At the cell $3003$ the invariant reads: I1 $= 4$, A $= 0$; I1 $= 3$, A $= 3$; I1 $= 2$, A $= 13$; I1 $= 1$, A $= 6$. In each case A is the sum $x_{k+1} + \dots + x_n$ for $k = $ I1.
 
 **Example P7.3.64 (a table that overflows).** The table has $n = 2$, $x_1 = 1073741823$ and $x_2 = 1$. The hypothesis $|x_1| + |x_2| < b^5$ fails. The program reads $x_2$, then $x_1$, and the second ADD gives the true sum $1073741824 = b^5$. A becomes $+0$, OV goes on, and the time is $15 = 4 \cdot 2 + 7$ as before. The time does not depend on the sum, but the value does: without the hypothesis the theorem on the value fails.
 
@@ -148,7 +148,7 @@ The third program copies a block and is the shortest of the three; it is then co
 | $3004$ | J1P $3001$ | $1$ | |
 | $3005$ | HLT | $1$ | |
 
-**Theorem P7.3.72 (time of L, and the comparison).** The program L copies the cells $1000, \dots, 999 + n$ to $2000, \dots, 1999 + n$ and takes $6n + 2$ units. The program C takes $2n + 3$ units. So $6n + 2 - (2n + 3) = 4n - 1$, and C is faster for each $n$ from $1$ to $63$, and it uses three cells of code against six.
+**Theorem P7.3.72 (time of L, and the comparison).** The program L copies the cells $1000, \dots, 999 + n$ to $2000, \dots, 1999 + n$ and takes $6n + 2$ units. The program C takes $2n + 3$ units. So $6n + 2 - (2n + 3) = 4n - 1$, and C is faster for each $n$ that one MOVE can copy, $1 \le n \le b - 1$, that is from $1$ to $63$ for $b = 64$; it also uses three cells of code against six.
 
 *Proof.* The loop copies one word per pass and counts I1 down. At I1 $= k$ it copies the cell $999 + k$ to the cell $1999 + k$. The values $k = n, n - 1, \dots, 1$ cover the $n$ cells of the block. The cells $3001$ to $3004$ run $n$ times, with the time $2 + 2 + 1 + 1 = 6$ each, and ENT1 and HLT run once. The time is $6n + 2$. $\square$
 
@@ -164,9 +164,7 @@ The third program copies a block and is the shortest of the three; it is then co
 
 ### Examples
 
-The loop of S has the shape of the sum program of the Lean project: load a count, run a body, decrement, test with J1P. The next two paragraphs compare that program with S and then ask what overflow costs.
-
-**A program that loops on a count.** In the project the body adds one of three cells and takes $4u$ per round, and the whole run takes $17u$. The formula $4n + 7$ at $n = 3$ gives $19$. The project program has ENT1 in place of LD1 and has no J1Z, so it is $2u$ shorter; comparing the two listings cell by cell confirms the difference.
+**A program that loops on a count.** The loop of S has the shape of the sum program of the Lean project: load a count, run a body, decrement, test with J1P. In the project the body adds one of three cells and takes $4u$ per round, and the whole run takes $17u$. The formula $4n + 7$ at $n = 3$ gives $19$. The project program has ENT1 in place of LD1 and has no J1Z, so it is $2u$ shorter; comparing the two listings cell by cell confirms the difference.
 
 **The cost of overflow.** In S an overflow costs no time. The flag is only a record. A program that must detect overflow can run JOV after the loop, which adds $1u$.
 
@@ -187,7 +185,7 @@ Exercises 1, 2, 4, 7 and 10 compute times and run the programs by hand. Exercise
 
 ### Lean
 
-The Lean project checks a loop sum of three cells by computation: its result and its time of $17u$. A proof of a program of this kind, with an invariant and a time given as a formula, is the program that finds the largest of $n$ words in chapter 12. The programs S, D, C and L are not proved in Lean; a reader who wants to run them there writes the cells as instructions, puts them in a program and runs it.
+The Lean project checks a loop sum of three cells by computation: its result and its time of $17u$. Chapter 12 proves a program of this kind, the one that finds the largest of $n$ words, with an invariant and a time given as a formula. The programs S, D, C and L are not proved in Lean; a reader who wants to run them there writes the cells as instructions, puts them in a program and runs it.
 
 ### Notes and history
 

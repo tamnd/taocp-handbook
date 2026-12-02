@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A program can use only what the machine holds, so the first task is to list the places that hold numbers and to bound what each can hold. Arithmetic can leave a bound, and the machine needs a rule for that case; the section ends with it. The list is the state $q$ of chapter 2 for MIX.
+A program can use only what the machine holds, so the first task is to list the places that hold numbers, bound what each can hold, and say what happens when a sum leaves its bound. The list is the state $q$ of chapter 2 for MIX.
 
 **Definition P7.3.1 (the state of MIX).** A MIX machine with byte size $b$ has these parts.
 
@@ -55,7 +55,7 @@ Lean: `TAOCP.MIX.ByteSize` is the class of the byte sizes $b$ with $64 \le b \le
 
 Lean: `TAOCP.MIX.Word.mag_lt`, `TAOCP.MIX.Half.mag_lt`, `TAOCP.MIX.Word.abs_value_lt` and `TAOCP.MIX.Half.natAbs_value_lt`.
 
-**Example P7.3.8.** The bounds are attained, so a sum can leave them: add $1$ to the largest word, of value $1073741823$, and the true sum $1073741824$ is not a value of a word. The machine keeps the low part and raises a flag, as the next definition and theorem say.
+**Example P7.3.8.** The bounds are attained, so a sum can leave them: add $1$ to the largest word, of value $1073741823$, and the true sum $1073741824$ is not a value of a word. The machine then keeps the low part and raises a flag.
 
 **Definition P7.3.9 (the sum with a flag).** Let $w$ be a word with value $x$ and let $v$ be an integer. Put $r = x + v$. The *sum with a flag* of $w$ and $v$ is the word with the magnitude $|r| \bmod b^5$ and the flag that is *true* when $|r| \ge b^5$. The sign of the result is $+$ for $r > 0$, $-$ for $r < 0$, and the sign of $w$ for $r = 0$.
 
@@ -63,7 +63,7 @@ Lean: `TAOCP.MIX.Word.addInt` returns the pair of the word and the flag. The sig
 
 **Theorem P7.3.10 (the overflow rule).** The instructions ADD and SUB, and INCA and DECA, replace A by the sum with a flag of A and the integer $v$, and they switch OV on when the flag is true. They never switch OV off. If the flag is false, the new value of A is $x + v$.
 
-*Proof.* The first claim is the definition of the instructions in the model. The last claim holds because reduction modulo $b^5$ does nothing to a sum that fits: when $|r| < b^5$ the magnitude $|r| \bmod b^5$ is $|r|$ and the sign is the sign of $r$, so the value is $r$, except for $r = 0$, where both signs give the value $0$. $\square$
+*Proof.* The first claim is the definition of the instructions in the model. For the last, reduction modulo $b^5$ does nothing to a sum that fits: when $|r| < b^5$ the magnitude $|r| \bmod b^5$ is $|r|$ and the sign is the sign of $r$, so the value is $r$, except for $r = 0$, where both signs give the value $0$. $\square$
 
 Lean: `TAOCP.MIX.Word.value_ofInt` is the last claim: the word of an integer $r$ with $|r| < b^5$ has the value $r$. The model sets `ov := s.ov || o` in `TAOCP.MIX.State.execAdd` and `TAOCP.MIX.State.addReg`, so a flag never turns OV off.
 
@@ -73,7 +73,7 @@ Lean: `TAOCP.MIX.Word.value_ofInt` is the last claim: the word of an integer $r$
 
 **Theorem P7.3.13 (no overflow for opposite signs).** If $x$ and $v$ are not both positive and not both negative, that is $xv \le 0$, then the sum of $x$ and $v$ does not overflow.
 
-*Proof.* A sum of opposite signs lies between its terms, so it is no larger in magnitude than the larger term. If $x \ge 0 \ge v$ then $v \le x + v \le x$, so $|x + v| \le \max(|x|, |v|) < b^5$ because both are values of the words (an integer $v$ that comes from a word of the memory has $|v| < b^5$). The case $x \le 0 \le v$ is the same. $\square$
+*Proof.* A sum of terms of opposite signs lies between them. If $x \ge 0 \ge v$ then $v \le x + v \le x$, so $|x + v| \le \max(|x|, |v|) < b^5$ because both are values of the words (an integer $v$ that comes from a word of the memory has $|v| < b^5$). The case $x \le 0 \le v$ is the same. $\square$
 
 **Example P7.3.14.** A zero result shows how its sign is chosen. A holds $+1073741823$ and the cell holds $-1073741823$. The sum is $0$, no overflow. Since $r = 0$, the sign of the result is the sign of A: the result is $+0$. If A holds $-5$ and the cell holds $+5$, the result is $-0$. Both have the value $0$.
 
@@ -89,9 +89,9 @@ Lean: `TAOCP.MIX.Program.init`, with `TAOCP.MIX.Program.init_time` and `TAOCP.MI
 
 ### Examples
 
-**Two additions in a row.** Overflow can recur, and the toggle then shows nothing new. Let $b = 64$ and consider the machine with A $= +\,|\,0\,|\,0\,|\,0\,|\,0\,|\,9$, X $= -\,|\,1\,|\,2\,|\,3\,|\,4\,|\,5$, I1 $= +\,|\,0\,|\,10$, the other index registers $+0$, J $= +\,|\,0\,|\,0$, OV off, CI equal, $p = 3000$ and $t = 0$. Its values are $9$ for A, $-(64^4 + 2 \cdot 64^3 + 3 \cdot 64^2 + 4 \cdot 64 + 5) = -17314053$ for X and $10$ for I1. Now add the word with the value $1073741820$ twice. The first sum is $9 + 1073741820 = 1073741829 \ge b^5$, so A holds the magnitude $5$ and OV is on. The second sum is $5 + 1073741820 = 1073741825$, so A holds $1$ and OV stays on. After the two additions the value of A is $1$ and OV is on, while the true sum $2147483649$ is $2 b^5 + 1$. The machine keeps the sum modulo $b^5$, and the toggle records only that something was lost, not how much.
+**Two additions in a row.** Two overflows show what the toggle cannot record. Let $b = 64$ and consider the machine with A $= +\,|\,0\,|\,0\,|\,0\,|\,0\,|\,9$, X $= -\,|\,1\,|\,2\,|\,3\,|\,4\,|\,5$, I1 $= +\,|\,0\,|\,10$, the other index registers $+0$, J $= +\,|\,0\,|\,0$, OV off, CI equal, $p = 3000$ and $t = 0$. Its values are $9$ for A, $-(64^4 + 2 \cdot 64^3 + 3 \cdot 64^2 + 4 \cdot 64 + 5) = -17314053$ for X and $10$ for I1. Now add the word with the value $1073741820$ twice. The first sum is $9 + 1073741820 = 1073741829 \ge b^5$, so A holds the magnitude $5$ and OV is on. The second sum is $5 + 1073741820 = 1073741825$, so A holds $1$ and OV stays on. The true sum $2147483649$ is $2 b^5 + 1$: the machine keeps it modulo $b^5$, and the toggle records only that something was lost, not how much.
 
-**The sign of zero.** A word has two zeros, and a test must not tell them apart. Start with A $= -3$. Run SUB with a cell of value $-3$. The result is $0$ and A has the sign minus: $-0$. A jump instruction that tests the sign of A, as JAN does, treats $-0$ as zero, because the test uses the value, so JAN does not jump and JAZ jumps. The next section lists the jumps.
+**The sign of zero.** A word has two zeros, and the tests do not tell them apart. Start with A $= -3$. Run SUB with a cell of value $-3$. The result is $0$ and A has the sign minus: $-0$. A jump instruction that tests the sign of A, as JAN does, treats $-0$ as zero, because the test uses the value, so JAN does not jump and JAZ jumps. The next section lists the jumps.
 
 ### Exercises
 
@@ -108,8 +108,8 @@ Exercises 1 to 4 and 8 compute with words, through overflow and a zero result; E
 
 ### Lean
 
-The Lean model defines the word and the half word by sign and magnitude, the state with the parts of the table above, and the memory as a function on 4000 cells. It proves the bounds on the magnitudes and the exact value of an integer that fits in a word, and its sum with a flag can switch the toggle on but never off. The statements on the sign of a zero sum and on opposite signs are not proved in Lean.
+The Lean model defines the word and the half word by sign and magnitude and the state with the parts of the table above. It proves the bounds on the magnitudes and the exact value of an integer that fits in a word, and its addition can switch the toggle on but never off. The statements on the sign of a zero sum and on opposite signs are not proved in Lean.
 
 ### Notes and history
 
-MIX copies the shape of the computers of the early 1960s: a word of sign and magnitude, an accumulator with an extension register, and index registers. The byte size is left open so that a program works on a binary and on a decimal machine, and the model takes it as a parameter within the bounds of this section. The start state is a convention of the model, which MIX leaves open.
+MIX copies the shape of the computers of the early 1960s: a word of sign and magnitude, an accumulator with an extension register, and index registers. The byte size is left open so that a program works on a binary and on a decimal machine, and the model takes it as a parameter within the bounds of this section.

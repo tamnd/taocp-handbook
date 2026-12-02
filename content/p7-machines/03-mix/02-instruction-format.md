@@ -20,7 +20,7 @@ An instruction of MIX is a word of the memory, so program and data share the sam
 
 Lean: `TAOCP.MIX.Instr` is the structure with `sign`, `aa`, `i`, `f` and `c`. The functions are `TAOCP.MIX.Word.decode` and `TAOCP.MIX.Instr.encode`, the signed address is `TAOCP.MIX.Instr.addr`, and `TAOCP.MIX.Instr.mk'` builds an instruction from a signed address.
 
-**Example P7.3.19.** With $b = 64$ the instruction that loads A from the cell $2000 + \text{rI2}$ with the field $(0:3)$ has $AA = 2000 = 31 \cdot 64 + 16$, $I = 2$, $F = 8 \cdot 0 + 3 = 3$ and $C = 8$. Its word is $+\,|\,31\,|\,16\,|\,2\,|\,3\,|\,8$.
+**Example P7.3.19.** With $b = 64$ the instruction that loads A from the cell $2000 + \text{rI2}$ with the field $(0:3)$ has $AA = 2000 = 31 \cdot 64 + 16$, $I = 2$, $F = 8 \cdot 0 + 3 = 3$ and $C = 8$. Its word is $+\,|\,31\,|\,16\,|\,2\,|\,3\,|\,8$. In the listings of this chapter it is written LDA $2000,2(0:3)$: the name, the address, the index after a comma, and the field in parentheses, with the index left out when it is $0$ and the field left out when it is the usual one for the instruction.
 
 **Example P7.3.20.** The instruction that stores X into the field $(2:2)$ of the cell $-100 + \text{rI4}$ has $AA = 100 = 1 \cdot 64 + 36$, the sign $-$, $I = 4$, $F = 8 \cdot 2 + 2 = 18$ and $C = 31$. Its word is $-\,|\,1\,|\,36\,|\,4\,|\,18\,|\,31$.
 
