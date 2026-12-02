@@ -37,7 +37,7 @@ A sort of long records should avoid moving them until their order is known, so t
 
 Node: 5.2-def-table-sort · Lean: not yet stated
 
-The table costs $N$ extra words and the links cost one field in each record, and in return no long record is moved during the sort; a later pass reads the records in order through the table or the chain. Take the keys $K_1\ldots K_5=30,10,50,20,40$. An address table sort gives $T=2\,4\,1\,5\,3$, since $K_2=10$, $K_4=20$, $K_1=30$, $K_5=40$, $K_3=50$. A list sort gives $f=2$ and the links $\ell_1=5$, $\ell_2=4$, $\ell_3=0$, $\ell_4=1$, $\ell_5=3$, and the chain from $f=2$ is $2,4,1,5,3$, the same order as in $T$. So the two outputs carry the same information in different forms.
+The table costs $N$ extra words and the links cost one field in each record, and in return no long record is moved during the sort; a later pass reads the records in order through the table or the chain. Take the keys $K_1\ldots K_5=30,10,50,20,40$. An address table sort gives $T=2\,4\,1\,5\,3$, since $K_2=10$, $K_4=20$, $K_1=30$, $K_5=40$, $K_3=50$. A list sort gives $f=2$ and the links $\ell_1=5$, $\ell_2=4$, $\ell_3=0$, $\ell_4=1$, $\ell_5=3$, and the chain from $f=2$ is $2,4,1,5,3$, the same order as in $T$.
 
 Both outputs, and both counting methods, depend on a precise answer to the question of equal keys. The stable rank gives it.
 
@@ -114,7 +114,7 @@ A short program that runs over all $N!$ orders confirms the formula for small $N
 | 7 | 21 | 21/2 |
 | 8 | 28 | 14 |
 
-For $N=8$ the formula gives $8\cdot7/4=14$, so the file of the worked run, with $B=11$, is a little better than average. On average the first branch runs half the time, which is as one expects when each test is a fair coin.
+For $N=8$ the formula gives $8\cdot7/4=14$, so the file of the worked run, with $B=11$, is a little better than average.
 
 If the keys come from a small range, counting by comparison is wasteful, because the keys themselves can serve as addresses.
 
@@ -173,7 +173,7 @@ for i <- 1 to N:
         R[j] <- t;  T[j] <- j
 ```
 
-Take $N=8$ and the records $H,B,E,D,A,G,C,F$ with the keys $53,12,71,40,9,66,25,38$. An address table sort gives $T=5,2,7,8,4,1,6,3$. For $i=1$, put $t=H$ aside. Then $R_1\leftarrow R_5=A$, $R_5\leftarrow R_4=D$, $R_4\leftarrow R_8=F$, $R_8\leftarrow R_3=E$, $R_3\leftarrow R_7=C$, $R_7\leftarrow R_6=G$, and $T_6=1=i$ stops the loop. Then $R_6\leftarrow t=H$. The array is $A,B,C,F,D,H,G,E$, with keys $9,12,25,38,40,53,66,71$. Place $2$ has $T_2=2$ and is skipped, and every later $T_i$ equals $i$. This permutation has one long cycle $1,5,4,8,3,7,6$ and one fixed point, which makes the run a good picture of the whole method.
+Take $N=8$ and the records $H,B,E,D,A,G,C,F$ with the keys $53,12,71,40,9,66,25,38$. An address table sort gives $T=5,2,7,8,4,1,6,3$. For $i=1$, put $t=H$ aside. Then $R_1\leftarrow R_5=A$, $R_5\leftarrow R_4=D$, $R_4\leftarrow R_8=F$, $R_8\leftarrow R_3=E$, $R_3\leftarrow R_7=C$, $R_7\leftarrow R_6=G$, and $T_6=1=i$ stops the loop. Then $R_6\leftarrow t=H$. The array is $A,B,C,F,D,H,G,E$, with keys $9,12,25,38,40,53,66,71$. Place $2$ has $T_2=2$ and is skipped, and every later $T_i$ equals $i$. This permutation has one long cycle $1,5,4,8,3,7,6$ and one fixed point.
 
 The invariant is that when the outer loop reaches $i$, each place $j<i$ has $T_j=j$ and holds its final record, and the table restricted to the places not yet finished is still a permutation of them. The inner loop walks the cycle through $i$. At each step the record that belongs in place $j$ is read from place $T_j$, whose own content has been saved before, or is saved in $t$ at the start. The cycle closes when $T_j=i$, and then the saved record $t$ is the one that belongs in place $j$. So every place of the cycle is final when the loop ends. The inner loop stops because each round finishes one place.
 
@@ -205,4 +205,4 @@ Nothing in this section is stated in Lean yet. The Lean files begin with Section
 
 ### Notes and history
 
-The costs here are counts of operations in pseudocode, not times of MIX programs, so a frequency in this section is a number of executions of a step and the reader who wants running times in units of the machine must go to the book. The five classes of method named above organise the rest of Chapter 5. Counting by comparison is rarely the best method for a general file, but distribution counting is the basic pass of the radix methods of Section 5.2.5, where it is repeated once for each digit.
+The costs here are counts of steps of the pseudocode, not times of MIX programs; running times in units of the machine are in Section 5.2. The five classes of method named above organise the rest of Chapter 5. Counting by comparison is rarely the best method for a general file, but distribution counting is the basic pass of the radix methods of Section 5.2.5, where it is repeated once for each digit.

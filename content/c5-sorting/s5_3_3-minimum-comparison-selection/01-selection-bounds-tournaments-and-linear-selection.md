@@ -16,7 +16,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Sorting finds the $t$th largest of $n$ keys in about $n\lg n$ comparisons, and the largest alone needs only $n-1$. Section 5.3.3 asks how the least cost grows between these two extremes. The answer for $t=2$ is exact, and a knock-out tournament reaches it. For larger $t$ the section proves a lower bound by counting the leaves of the comparison tree, gets upper bounds from tournaments that keep a reserve of keys, and ends with a method whose cost is linear in $n$ for every $t$. It builds on the comparison trees and merge insertion of Section 5.3.1 and on the notion of a partial order from Section 5.2.3.
+Sorting finds the $t$th largest of $n$ keys in about $n\lg n$ comparisons, and the largest alone needs only $n-1$. Section 5.3.3 asks how the least cost grows between these two extremes. The answer for $t=2$ is exact, and a knock-out tournament reaches it. For larger $t$ the section proves a lower bound by counting the leaves of the comparison tree, gets upper bounds from tournaments that keep a reserve of keys, and ends with a method whose cost is linear in $n$ for every $t$. It builds on the comparison trees, partial orders and merge insertion of Section 5.3.1 and on the tournaments of Section 5.2.3.
 
 ### The ideas
 
@@ -193,7 +193,7 @@ The input $X=12,7,19,4,15,9$ with $n=6$ has an odd number of keys in the second 
 | 2 | $12:19$, and 15 has no partner | 19, 15 | `beat[19]`=4, 12 |
 | 3 | $19:15$ | 19 | `beat[19]`=4, 12, 15 |
 
-The champion is 19 after $3+1+1=5$ comparisons. The list `beat[19]` is $4,12,15$. The second loop compares $4:12$, which keeps 12, and $12:15$, which keeps 15. The result is $(19,15)$ with $5+2=7$ comparisons, which equals the bound $6-2+\lceil\lg6\rceil=7$, so Table 1 is right that $V_2(6)=7$.
+The champion is 19 after $3+1+1=5$ comparisons. The list `beat[19]` is $4,12,15$. The second loop compares $4:12$, which keeps 12, and $12:15$, which keeps 15. The result is $(19,15)$ with $5+2=7$ comparisons, which equals the bound $6-2+\lceil\lg6\rceil=7$ and the value $V_2(6)=7$ of Table 1.
 
 The invariant is that at the start of each round every key of the list `round` is unbeaten, and every key that is not in the list has lost at least one comparison. Every key $k$ that lost is in the list `beat[w]` of the key $w$ that beat it first. The second largest key is beaten only by the largest, so it is in `beat[champion]`. The loops stop because each round shortens the list.
 
@@ -431,7 +431,7 @@ The column "counting bound" is the exact value of $n-t+\lceil\lg\binom{n}{t-1}\r
 
 Each row shows the largest cost of LinearSelect with $b=60$ over six random permutations with random $t$ (seed 5, python3), so it is a typical cost and not a worst case. Every output was checked against the sorted input. The costs lie far below the bound of Theorem L, which is a worst-case guarantee proved with generous constants.
 
-The counting bound for the median can be read off asymptotically. The exact value is $n-t+\lceil\lg\binom{n}{t-1}\rceil$. For $n=2m+1$ and $t=m+1$ this is $m+\lceil\lg\binom{2m+1}{m}\rceil$. Stirling's formula gives $\lg\binom{2m}{m}=2m-\tfrac12\lg(\pi m)+O(1/m)$, and $\binom{2m+1}{m}=\binom{2m}{m}\frac{2m+1}{m+1}$ adds $\lg\frac{2m+1}{m+1}=1+O(1/m)$. With $n=2m+1$ this gives $V_{m+1}(n)\ge\tfrac32n-\tfrac12\lg n+O(1)$. So the median needs at least $\tfrac32n-\tfrac12\lg n+O(1)$ comparisons, and Theorem L shows $15n$ suffice, so $V_{\lceil n/2\rceil}(n)=\Theta(n)$ and the constant lies between $1.5$ and $15$. Replacement selection (11) gives about $\tfrac12n\lg n$, which is larger than $15n$ once $n$ exceeds about $2^{31}$.
+The counting bound for the median can be read off asymptotically. The exact value is $n-t+\lceil\lg\binom{n}{t-1}\rceil$. For $n=2m+1$ and $t=m+1$ this is $m+\lceil\lg\binom{2m+1}{m}\rceil$. Stirling's formula gives $\lg\binom{2m}{m}=2m-\tfrac12\lg(\pi m)+O(1/m)$, and $\binom{2m+1}{m}=\binom{2m}{m}\frac{2m+1}{m+1}$ adds $\lg\frac{2m+1}{m+1}=1+O(1/m)$. With $n=2m+1$ this gives $V_{m+1}(n)\ge\tfrac32n-\tfrac12\lg n+O(1)$. So the median needs at least $\tfrac32n-\tfrac12\lg n+O(1)$ comparisons, and Theorem L shows $15n$ suffice, so $V_{\lceil n/2\rceil}(n)=\Theta(n)$ and the constant lies between $1.5$ and $15$. Replacement selection (11) gives about $\tfrac12n\lg n$, which is larger than $15n$ once $n$ exceeds about $2^{30}$.
 
 ### The exercises
 

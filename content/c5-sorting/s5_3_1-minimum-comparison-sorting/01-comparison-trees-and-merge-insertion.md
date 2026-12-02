@@ -16,7 +16,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-The methods of Sections 5.2.1 to 5.2.4 are judged by the number of comparisons they make, so one wants to know the least number that any method can make. Section 5.3.1 answers for the worst case: a sorting method that only compares keys is a binary tree, the number of comparisons for an input is the depth of a leaf, and the worst case is the height of the tree. Counting leaves gives a lower bound, and the rest of the section measures how near the best known methods come to it. Binary insertion and the merge insertion of Ford and Johnson are the two methods analysed here; the section also needs the notion of a partial order known after some comparisons, and it uses it to show that certain comparisons cannot start a short procedure. The reader needs the permutations of Section 5.1 and the sorts of Sections 5.2.1 and 5.2.4.
+The methods of Sections 5.2.1 to 5.2.4 are judged by the number of comparisons they make, so one wants to know the least number that any method can make. Section 5.3.1 answers for the worst case: a sorting method that only compares keys is a binary tree, the number of comparisons for an input is the depth of a leaf, and the worst case is the height of the tree. Counting leaves gives a lower bound, and the rest of the section measures how near binary insertion and the merge insertion of Ford and Johnson come to it. Where they fall short, the partial order known after some comparisons shows that certain comparisons cannot start a short procedure. The reader needs the permutations of Section 5.1 and the sorts of Sections 5.2.1 and 5.2.4.
 
 ### The ideas
 
@@ -38,13 +38,13 @@ Only the keys $K_i$ as given at the start are compared, never keys that have mov
 
 For $n=2$ the tree with the root $1:2$ and the two leaves $12$ and $21$ sorts, so $S(2)=1$. For $n=3$ take the root $1:2$. On $K_1<K_2$ compare $2:3$; if $K_2<K_3$ the leaf is $123$, else compare $1:3$ with leaves $132$ and $312$. On $K_1>K_2$ compare $1:3$; if $K_1<K_3$ the leaf is $213$, else compare $2:3$ with leaves $231$ and $321$. The leaves are at depths $2,3,3,3,3,2$, so the height is 3 and the mean depth is $16/6=8/3$. The tree has six leaves, one for each order, and no tree with fewer could sort three keys.
 
-That last remark is the information bound, and the proof is a count of leaves. The same section asks what a concrete method achieves, and binary insertion is the simplest to count, so the two results come together.
+That last remark, made general, is the information bound. Binary insertion is the simplest method to count, so it comes with the bound as the first measure of how near a method can get.
 
 **Theorem C5.5.3.1.2 (the information bound and binary insertion, TAOCP eq. 5.3.1(1) and (3)).** (a) $S(n)\ge\lceil\lg n!\rceil$. (b) Binary insertion, which inserts the $k$th key into the sorted first $k-1$ keys by binary search, makes at most $B(n)=\sum_{k=1}^{n}\lceil\lg k\rceil=n\lceil\lg n\rceil-2^{\lceil\lg n\rceil}+1$ comparisons, and this number is reached.
 
 Node: 5.3.1-(1) · Lean: `TAOCP.S5_3_1.CTree.Sorts.factorial_le_two_pow_height`, `TAOCP.S5_3_1.CTree.Sorts.clog_factorial_le_height`, `TAOCP.S5_3_1.binaryInsertion_eq_sum`, `TAOCP.S5_3_1.binaryInsertion_add_pow`
 
-Part (a) is a counting argument, because a tree can distinguish no more inputs than it has leaves. Part (b) adds up the cost of the $n$ insertions and sums the part of the sum that is geometric.
+Part (a) holds because a tree can tell apart no more inputs than it has leaves. Part (b) adds up the costs of the $n$ insertions, which are constant on blocks between powers of two.
 
 *Proof.* (a) A tree of height $h$ has at most $2^h$ leaves, by induction on $h$: a tree of height 0 is one leaf, and the two subtrees of the root have height at most $h-1$. A sorting tree has at least $n!$ leaves, since two inputs in different orders cannot reach the same leaf. So $2^{S(n)}\ge n!$, and $S(n)$ is an integer.
 
@@ -52,7 +52,7 @@ Part (a) is a counting argument, because a tree can distinguish no more inputs t
 
 For $n=5$ the bound is $\lceil\lg120\rceil=7$ and $B(5)=0+1+2+2+3=8$, so binary insertion loses one comparison already at five keys. At $n=8$ the loss is again one, $B(8)=8\cdot3-8+1=17$ against $\lceil\lg8!\rceil=\lceil15.3\rceil=16$, and it grows, to 8 comparisons at $n=21$, as Table 1 shows.
 
-Beyond the worst case, one needs a way to say how good a partial state of knowledge is. This is what decides which comparisons a short procedure may use.
+To decide which comparisons a short procedure may use, one needs a measure of how good a partial state of knowledge is.
 
 **Definition C5.5.3.1.3 (efficiency of a partial order, TAOCP eq. 5.3.1(22)).** Let $G$ be a directed acyclic graph on the $n$ keys, in which an arc $x\to y$ means that $K_x<K_y$ is known. $T(G)$ is the number of permutations of $\{1,\ldots,n\}$ assigned to the vertices so that the number of $x$ is below the number of $y$ for each arc. If $G$ was reached after $k$ comparisons, its efficiency is $E(G)=n!/(2^kT(G))$.
 
@@ -66,7 +66,7 @@ How the efficiency behaves along a tree is what makes it useful, and three rules
 
 Node: 5.3.1-(25) · Lean: not yet stated
 
-The idea of (a) is that a comparison splits the consistent permutations into two classes, and the larger class has at least half of them. For (b), the values given to $G'$ and to $G''$ can be chosen independently once the set of values for $G'$ is chosen. For (c), follow the heavier child from $G$ down to a leaf, since by (a) the efficiency cannot go up along this walk and at the leaf it is known.
+A comparison splits the consistent permutations into two classes, and the larger holds at least half of them; that is (a), and (c) follows the larger class from $G$ down to a leaf, where the efficiency is known. Part (b) holds because two parts with no arc between them can be numbered independently once the set of values for each is chosen.
 
 *Proof.* (a) Each permutation consistent with $G$ has either $K_i<K_j$ or $K_i>K_j$, so it is counted in exactly one of $T(G_1)$ and $T(G_2)$. If $T(G_1)\ge T(G_2)$, then $T(G_1)\ge T(G)/2$, so $E(G_1)=n!/(2^{k+1}T(G_1))\le n!/(2^kT(G))=E(G)$.
 
@@ -76,7 +76,7 @@ The idea of (a) is that a comparison splits the consistent permutations into two
 
 For $n=5$ and $K=7$ every graph reached must have $E\ge120/128=15/16$. The graph of two pairs $a<b$, $c<d$ on four of the keys plus a lone key has $T=120/4=30$ and $k=2$, and $E=120/(4\cdot30)=1$, so it passes. For $n=6$ and $K=10$ the threshold is $720/1024=45/64\approx0.7031$, and now the rule excludes something. Table 4 shows that comparing the small key of one pair with the large key of another, after three pairs have been formed, gives a child with efficiency $0.6$, which is below the threshold. So no sort of six keys in ten comparisons may make that comparison after the three pairs, and the search for such a sort has one fewer branch to try.
 
-Binary insertion wastes comparisons because its chains have the wrong length. Merge insertion chooses the order of the insertions to avoid this, and the order is governed by a sequence that has to be understood first.
+Binary insertion wastes comparisons because its chains have the wrong length. Merge insertion avoids this by the order of its insertions, and that order is governed by a sequence.
 
 **Theorem C5.5.3.1.5 (the sequence t and the cost of the insertion phase, TAOCP eq. 5.3.1(12) to (16)).** Let $t_0=t_1=1$ and $t_k=2^k-t_{k-1}$. Then $t_k=(2^{k+1}+(-1)^k)/3$, and $w_k=t_0+\cdots+t_{k-1}=\lfloor2^{k+1}/3\rfloor$. In Algorithm C5.5.3.1.9, when $h$ keys $b_j$ are inserted, the key $b_j$ with $t_{k-1}<j\le t_k$ meets at most $2^k-1$ keys in the part of the chain it searches, so it costs at most $k$ comparisons. The insertion phase costs at most $G(h)=kh-w_k$ comparisons, for $t_{k-1}\le h\le t_k$.
 
@@ -92,7 +92,7 @@ For the sum, the keys $b_j$ with $2\le j\le h$ in the group $k$ number $t_k-t_{k
 
 Table 2 lists $t_k=1,1,3,5,11,21,43,\ldots$ and $w_k=0,1,2,5,10,21,42,\ldots$. As a check of the formula for $G$, take $h=4$: since $t_2=3\le4\le t_3=5$, $G(4)=3\cdot4-w_3=12-5=7$, which is the cost of $b_3$ and $b_2$ (two each) and of $b_4$ (three), $2+2+3=7$.
 
-The insertion phase is only one of three. The whole algorithm calls itself on the larger keys, so its cost is a recurrence, and the recurrence has a closed form.
+The insertion phase is one of three, and the algorithm calls itself on the larger keys, so its whole cost is a recurrence.
 
 **Theorem C5.5.3.1.6 (the bound F(n), TAOCP eq. 5.3.1(14) to (19)).** Define $F(0)=F(1)=0$ and $F(n)=\lfloor n/2\rfloor+F(\lfloor n/2\rfloor)+G(\lceil n/2\rceil)$. Algorithm C5.5.3.1.9 makes at most $F(n)$ comparisons, and $F(n)=\sum_{k=1}^{n}\lceil\lg(3k/4)\rceil$.
 
@@ -106,19 +106,17 @@ For the sum, first note that $f(n)=k$ if and only if $2^{k-1}<3n/4\le2^k$, that 
 
 For $n=5$ the sum is $F(5)=\lceil\lg\frac34\rceil+\lceil\lg\frac32\rceil+\lceil\lg\frac94\rceil+\lceil\lg3\rceil+\lceil\lg\frac{15}4\rceil=0+1+2+2+2=7$, which is the information bound. The recurrence and the sum agree at $n=12$: $F(12)=F(11)+\lceil\lg9\rceil=26+4=30$, and the recurrence gives $6+F(6)+G(6)=6+10+14=30$, with $G(6)=4\cdot6-w_4=24-10=14$ since $t_3=5\le6\le t_4=11$.
 
-With $F(n)$ in hand, compare it with the information bound.
+Now $F(n)$ can be compared with the information bound.
 
 **Theorem C5.5.3.1.7 (merge insertion is optimal for some n, TAOCP eq. 5.3.1(20)).** $S(n)=F(n)=\lceil\lg n!\rceil$ for $n=1,\ldots,11$ and for $n=20,21$. For the other $n\le33$ the bound $F(n)$ is larger than $\lceil\lg n!\rceil$, and these two bounds alone do not decide $S(n)$. Computer searches give $S(n)$ for $n=12,13,14,15$ and 22 (Table 1).
 
 Node: 5.3.1-(20) · Lean: not yet stated
 
-The reason for the sandwich is that $\lceil\lg n!\rceil\le S(n)\le F(n)$, so equality of the outer terms settles $S(n)$.
-
-*Proof.* Theorem C5.5.3.1.2(a) gives $S(n)\ge\lceil\lg n!\rceil$, and Theorem C5.5.3.1.6 gives $S(n)\le F(n)$. For the listed $n$, Table 1 (with $\lceil\lg n!\rceil$ computed as the bit length of $n!-1$ and $F(n)$ from the sum) shows the two numbers equal. $\square$
+*Proof.* Theorem C5.5.3.1.2(a) gives $S(n)\ge\lceil\lg n!\rceil$, and Theorem C5.5.3.1.6 gives $S(n)\le F(n)$, so $S(n)$ is settled wherever the outer terms are equal. For the listed $n$, Table 1 (with $\lceil\lg n!\rceil$ computed as the bit length of $n!-1$ and $F(n)$ from the sum) shows the two numbers equal. $\square$
 
 So $S(5)=7$ and $S(11)=26$. The case $n=21$ shows how much merge insertion gains: $\lceil\lg21!\rceil=66=F(21)$, so $S(21)=66$, while binary insertion needs $B(21)=74$, eight comparisons more.
 
-The same leaf count bounds the mean number of comparisons, because the mean is a sum of depths. The question is the least sum of depths of a binary tree with a given number of leaves.
+The same leaf count bounds the mean, which is a sum of depths divided by $n!$, so the question becomes the least sum of depths of a binary tree with a given number of leaves.
 
 **Theorem C5.5.3.1.8 (least external path length and the mean, TAOCP eq. 5.3.1(34) to (36)).** (a) Among the binary trees with $N\ge2$ leaves in which each internal node has two children, the least sum of the depths of the leaves is $(q+1)N-2^q$ with $q=\lceil\lg N\rceil$, reached when $2^q-N$ leaves are at depth $q-1$ and $2N-2^q$ at depth $q$. (b) Hence every comparison sort of $n$ keys has a mean number of comparisons (over all $n!$ orders) of at least $\lg N+(1+\theta-2^\theta)$ with $N=n!$ and $\theta=\lceil\lg N\rceil-\lg N$, which is at least $\lg n!$ and at most $\lg n!+0.0861$.
 
@@ -130,7 +128,7 @@ A tree of least sum has its leaves on two adjacent levels, since a leaf that is 
 
 (b) The mean number of comparisons of a tree with $N=n!$ leaves is the sum of depths divided by $N$, at least $q+1-2^q/N$. With $q=\lg N+\theta$ this is $\lg N+1+\theta-2^\theta$. The function $g(\theta)=1+\theta-2^\theta$ has $g(0)=g(1)=0$, and $g'(\theta)=1-2^\theta\ln2$ is zero at $2^\theta=1/\ln2$, where $g=1-(1+\ln\ln2)/\ln2=0.0860713\ldots$, the maximum. $\square$
 
-For $n=3$ one has $N=6$, $q=3$ and the least sum $4\cdot6-8=16$, which the tree built above reaches, with leaves at depths 2 and 3: $2+2+3\cdot4=16$. For $n=4$ one has $N=24$, $q=5$ and the least sum $6\cdot24-32=112$, a mean of $112/24=4.667$ against $\lg24=4.585$, so the extra cost over the pure information count is under a tenth of a comparison, as the theorem says it must be.
+For $n=3$ one has $N=6$, $q=3$ and the least sum $4\cdot6-8=16$, which the tree built above reaches, with leaves at depths 2 and 3: $2+2+3\cdot4=16$. For $n=4$ one has $N=24$, $q=5$ and the least sum $6\cdot24-32=112$, a mean of $112/24=4.667$ against $\lg24=4.585$, less than a tenth of a comparison above the information count, as (b) requires.
 
 ### Algorithms and programs
 
@@ -140,7 +138,7 @@ Merge insertion puts the pieces together.
 
 Node: Algorithm 5.3.1M · Lean: not yet stated
 
-Compare the keys in pairs, and sort the larger keys of the pairs by the same method. The larger keys, in order, together with the smaller partner of the first one, form a sorted chain. The other smaller keys are then inserted into the chain, in the order of Theorem C5.5.3.1.5, and each is searched only among the keys known to lie below its larger partner.
+Compare the keys in pairs, and sort the larger keys of the pairs by the same method. The larger keys, in order, with the smaller partner of the first one, form a sorted chain. The other smaller keys are inserted in the order of Theorem C5.5.3.1.5, each searched only among the keys known to lie below its larger partner.
 
 ```text
 procedure MergeInsert(X[1..n]):
@@ -178,7 +176,7 @@ The second run has $n=5$, an odd number, and the input $4,1,5,2,3$, and shows th
 
 The correctness proof rests on an invariant at the head of each pass of the `for j` loop: the chain is sorted, holds $b_1$, all of $A$, and every $b_i$ with $i$ in a group already done or with $i>j$ in the current group; and each such $b_i$ with $i\le m$ lies before $a_i$. The key $b_j$ is smaller than $a_j$, so it belongs before $a_j$, and the search among the keys before $a_j$ puts it in its place. When the loops end, every $b_j$ with $j\le h$ is in the chain. The groups cover $j=2,\ldots,h$ in the order $t_{k-1}<j\le t_k$, and the loop stops because $t_k$ grows until it reaches $h$.
 
-The cost is at most $F(n)$ comparisons, by Theorem C5.5.3.1.6. A run of the algorithm over all $n!$ inputs for $n\le10$ finds that the largest number of comparisons is $F(n)$ in each case, namely $0,1,3,5,7,10,13,16,19,22$, so the bound is not only an upper bound but is reached.
+The cost is at most $F(n)$ comparisons, by Theorem C5.5.3.1.6, and the bound is reached: a run of the algorithm over all $n!$ inputs for $n\le10$ finds the largest counts $0,1,3,5,7,10,13,16,19,22$, which are $F(n)$.
 
 ### Tables
 
@@ -270,7 +268,7 @@ There are 12 comparisons between keys of different pairs: 3 of a small key with 
 
 ### The exercises
 
-Exercise 1 is the best first test of the definitions, since it asks for trees for four keys by two methods, and Exercises 5 to 12 take the same ideas to ties and to keys with few values. Exercises 13, 14, 20 and 21 are the proofs of this section that are stated in Lean, so they are the ones to read beside the proofs above: 13 and 14 prove the difference formula and the closed form of $F(n)$, and 20 and 21 prove that trees of least external path length have their leaves on two levels. Exercises 15 and 16 compare $B(n)$ and $F(n)$ with the information bound for large $n$, and 18 and 19 look at the efficiency and at rules for choosing a comparison. Exercises 24 to 28 and 34 to 36 are open-ended or difficult and lead beyond the section.
+Exercise 1 is the best first test of the definitions, since it asks for trees for four keys by two methods, and Exercises 5 to 12 take the same ideas to ties and to keys with few values. Exercises 13, 14, 20 and 21 belong beside the proofs above: 13 and 14 prove the difference formula and the closed form of $F(n)$, and 20 and 21 prove that trees of least external path length have their leaves on two levels. Exercises 15 and 16 compare $B(n)$ and $F(n)$ with the information bound for large $n$, and 18 and 19 look at the efficiency and at rules for choosing a comparison. Exercises 24 to 28 and 34 to 36 are open-ended or difficult and lead beyond the section.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -313,9 +311,9 @@ Exercise 1 is the best first test of the definitions, since it asks for trees fo
 
 ### Lean
 
-The Lean file models a comparison tree on $n$ records as a tree whose inputs are the permutations of $n$ indices, and it proves what the first part of this section needs: a tree that sorts has at least $n!$ leaves, hence height at least $\lceil\lg n!\rceil$, and the total cost over all inputs obeys the same bound, which is the leaf count in the form used for the mean. It proves the closed form of the worst case of binary insertion, the formulas for $t_k$ and $w_k$, and the sum formula for $F(n)$ with its closed form, where $F$ is defined by its recurrence. For extended binary trees it proves the bound on the external path length, the balanced tree that reaches it, and a description of the minimal trees. Exercises 13, 14, 20, 21 and 25 are stated and proved as well.
+The Lean file models a comparison tree on $n$ records as a tree whose inputs are the permutations of $n$ indices, and it proves what the first part of this section needs: a tree that sorts has at least $n!$ leaves, hence height at least $\lceil\lg n!\rceil$, and the total cost over all inputs obeys the same bound, which is the leaf count in the form used for the mean. It proves the worst case of binary insertion, the formulas for $t_k$ and $w_k$, and the sum formula for $F(n)$, with $F$ defined by its recurrence. For extended binary trees it proves the bound on the external path length, the balanced tree that reaches it, and a description of the minimal trees. Exercises 13, 14, 20, 21 and 25 are stated and proved as well.
 
-Three things are left out. Merge insertion itself is not defined, only its comparison count, so no theorem says that the algorithm sorts or that it makes at most $F(n)$ comparisons; for Theorems C5.5.3.1.5 and C5.5.3.1.6 the Lean file therefore proves the arithmetic and not the algorithm. The efficiency of a partial order and the exact values of $S(n)$ for small $n$ are not stated, so Table 1 and Table 4 rest on the computer runs described above and not on proof in Lean.
+Merge insertion itself is not defined, only its comparison count, so for Theorems C5.5.3.1.5 and C5.5.3.1.6 the Lean file proves the arithmetic and not that the algorithm sorts within $F(n)$ comparisons. The efficiency of a partial order and the exact values of $S(n)$ for small $n$ are not stated, so Table 1 and Table 4 rest on the computer runs described above and not on proof in Lean.
 
 ### Notes and history
 

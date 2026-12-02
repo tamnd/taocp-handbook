@@ -22,27 +22,27 @@ Section 5.3.2 asks for the least number of comparisons that merge a sorted file 
 
 Merging is a comparison tree of a special kind. The keys $A_1<\cdots<A_m$ and $B_1<\cdots<B_n$ are known to be sorted, so only comparisons $A_i:B_j$ carry information, and the possible outcomes are the ways to interleave the two files, of which there are $\binom{m+n}{m}$.
 
-To prove that many comparisons are needed, let an adversary choose the input while the method is running. Fix an interleaving $W$ in which the two files alternate as much as possible. A method that is correct on $W$ must have compared every pair of neighbours of $W$ that come from different files, because exchanging two such neighbours gives a different interleaving that all other comparisons cannot tell from $W$. The number of such neighbour pairs is then a lower bound. For files of unequal size one fixed $W$ is not enough, and the adversary has to promise in advance that the remaining input splits into two independent merges; the section does this with a set of patterns, and the handbook states the result and checks it by exhaustive search for small sizes.
+To prove that many comparisons are needed, let an adversary choose the input while the method is running. Fix an interleaving $W$ in which the two files alternate as much as possible. A method that is correct on $W$ must have compared every pair of neighbours of $W$ that come from different files, because exchanging two such neighbours gives a different interleaving that all other comparisons cannot tell from $W$. The number of such neighbour pairs is then a lower bound. For files of unequal size one fixed $W$ is not enough, and the adversary has to promise in advance how the rest of the input splits into two independent merges.
 
-When $n$ is much larger than $m$ the alternation is wasted on the long file, and a different method pays. Compare $A_m$ with the key $B_{n+1-2^t}$, where $2^t$ is about $n/m$. A "smaller" answer throws away $2^t$ keys of $B$ for the price of one comparison. A "greater" answer places $A_m$ among $2^t$ possible positions, and a binary search of $t$ comparisons finds the right one. The worst case is $m+\lfloor n/2^t\rfloor-1+tm$ comparisons.
+When $n$ is much larger than $m$ the alternation is wasted on the long file, and a different method pays. Compare $A_m$ with the key $B_{n+1-2^t}$, where $2^t$ is about $n/m$. A "smaller" answer sends $2^t$ keys of $B$ to the output for the price of one comparison. A "greater" answer places $A_m$ among $2^t$ possible positions, and a binary search of $t$ comparisons finds the right one. The worst case is $m+\lfloor n/2^t\rfloor-1+tm$ comparisons.
 
 ### Definitions, results and proofs
 
-Everything below depends on how a merging algorithm is modelled, since the definition fixes which comparisons exist and how many leaves a tree needs.
+The model comes first, since it fixes which comparisons exist and how many leaves a tree needs.
 
 **Definition C5.5.3.2.1 (merging and M(m,n), TAOCP Section 5.3.2).** Let $A_1<\cdots<A_m$ and $B_1<\cdots<B_n$ be two sorted files of $m+n$ different keys. A merging algorithm compares keys $A_i:B_j$ only. Comparisons inside one file are never needed, because their result is known. The tree of the algorithm has one leaf for each interleaving of the two files, which is a word of $m$ letters A and $n$ letters B, and so it has $\binom{m+n}{m}$ leaves. $M(m,n)$ is the least height of such a tree, which is the least number of comparisons in the worst case. Set $M(0,n)=M(m,0)=0$.
 
 Node: 5.3.2-def-merging · Lean: not yet stated
 
-The tree ends at a leaf only when the order of all $m+n$ keys is fixed. Two interleavings that give the same answers on a whole path would reach the same leaf, so a correct tree separates them, and that is why the number of leaves is exactly the number of interleavings. For $m=n=1$ the only test is $A_1:B_1$, with the two leaves AB and BA, so $M(1,1)=1$. For $m=1$ and $n=2$ there are three interleavings, ABB, BAB and BBA; one comparison has only two outcomes, so $M(1,2)\ge2$, and the tree that tests $A_1:B_1$ and then $A_1:B_2$ when $A_1>B_1$ has height 2, so $M(1,2)=2$. Here a lower bound from counting and an upper bound from a tree agree.
+The tree ends at a leaf only when the order of all $m+n$ keys is fixed. Two interleavings that give the same answers on a whole path reach the same leaf, so a correct tree has one leaf for each interleaving. For $m=n=1$ the only test is $A_1:B_1$, with the two leaves AB and BA, so $M(1,1)=1$. For $m=1$ and $n=2$ there are three interleavings, ABB, BAB and BBA; one comparison has only two outcomes, so $M(1,2)\ge2$, and the tree that tests $A_1:B_1$ and then $A_1:B_2$ when $A_1>B_1$ has height 2, so $M(1,2)=2$, the counting bound met by a tree.
 
-The next theorem collects the simple bounds of this kind. Counting leaves gives a lower bound and the ordinary merge an upper bound, and three easy symmetries relate neighbouring sizes.
+For all sizes, counting leaves gives a lower bound and the ordinary merge an upper bound, and three easy facts relate neighbouring sizes.
 
 **Theorem C5.5.3.2.2 (first bounds, TAOCP eqs. 5.3.2(9), (10), (11) and the information bound).** For $m,n\ge1$ the following hold. (a) $\lceil\lg\binom{m+n}{m}\rceil\le M(m,n)\le m+n-1$. (b) $M(m,n)=M(n,m)$. (c) $M(m,n)\le M(m,n+1)$. (d) $M(k+m,n)\le M(k,n)+M(m,n)$ for $k\ge1$.
 
 Node: 5.3.2-(10) · Lean: not yet stated
 
-Part (a) is the pair of bounds that the section tries to close. Parts (c) and (d) are tools for the rest of the section: (c) says that adding keys never makes merging easier, and (d) says that a long file can be merged in pieces. For example, the exact table below has $M(3,4)=6\le M(3,5)=7$, and $M(3,6)=7\le M(2,6)+M(1,6)=6+3=9$, so (d) is far from tight there.
+Part (a) is the gap that the section tries to close, and (c) and (d) are tools: (c) says that adding keys never makes merging easier, and (d) says that a long file can be merged in pieces. For example, the exact table below has $M(3,4)=6\le M(3,5)=7$, and $M(3,6)=7\le M(2,6)+M(1,6)=6+3=9$, so (d) is far from tight there.
 
 *Proof.* (a) A binary tree of height $h$ has at most $2^h$ leaves, and the merging tree has $\binom{m+n}{m}$ of them, so $2^{M(m,n)}\ge\binom{m+n}{m}$. For the upper bound, compare the two smallest keys not yet output and output the smaller one. Each comparison puts one key in its final place, and when one file is empty the other is output with no comparison. The last key is never placed by a comparison, so there are at most $m+n-1$ comparisons.
 
@@ -52,7 +52,7 @@ Part (a) is the pair of bounds that the section tries to close. Parts (c) and (d
 
 (d) Let the file $A$ have $k+m$ keys. Merge $A_1,\ldots,A_k$ with $B$ by an optimal algorithm, and then $A_{k+1},\ldots,A_{k+m}$ with $B$ by another. The place of every $A_i$ among the $B_j$ is then known, and the order inside $A$ was known at the start, so the interleaving is known after at most $M(k,n)+M(m,n)$ comparisons. $\square$
 
-Part (a) leaves a gap, and the adversary closes it for files of nearly equal size. The idea is to choose the input after seeing how the method behaves, and the best choice is the interleaving that alternates as much as possible.
+For files of nearly equal size the adversary closes the gap, with the interleaving that alternates as much as possible.
 
 **Theorem C5.5.3.2.3 (merging files of nearly equal size, TAOCP eqs. 5.3.2(5), (6) and Theorem M).** (a) $M(m,m)=2m-1$ for $m\ge1$. (b) $M(m,m+1)=2m$ for $m\ge0$. (c) $M(m,n)\ge2m$ for all $n>m$.
 
@@ -66,7 +66,7 @@ The key claim is this: if $X$ is a key $A_i$ and $Y$ is a key $B_j$ and they are
 
 In $W$ the pairs of neighbours from different files are $(B_1,A_1),(A_1,B_2),(B_2,A_2),\ldots,(B_m,A_m),(A_m,B_{m+1})$. That is $2m$ pairs, and they give $2m$ different comparisons, so the path has length at least $2m$, which is (c). When $n=m$, the same word without $B_{m+1}$ has the $2m-1$ pairs $(B_1,A_1),\ldots,(B_m,A_m)$, so $M(m,m)\ge2m-1$. The upper bounds $M(m,m)\le2m-1$ and $M(m,m+1)\le2m$ are part (a) of the theorem on first bounds. $\square$
 
-For $m=n=3$ the word is $B_1<A_1<B_2<A_2<B_3<A_3$, and its five neighbour pairs are $B_1{:}A_1$, $A_1{:}B_2$, $B_2{:}A_2$, $A_2{:}B_3$, $B_3{:}A_3$. Any correct method makes these five comparisons on this input, so $M(3,3)=5$, the value of the exact table below. Here the information bound $\lceil\lg20\rceil=5$ is also exact, so the adversary and the counting agree. At larger sizes they do not: for $m=n=8$ the information bound is $\lceil\lg12870\rceil=14$ but the adversary gives $2m-1=15$, and for $m=n=16$ the bound is $\lceil\lg601080390\rceil=30$ and the adversary gives 31. The difference stays small at these sizes but grows without limit, since $\lg\binom{2m}{m}=2m-\tfrac12\lg m+O(1)$.
+For $m=n=3$ the word is $B_1<A_1<B_2<A_2<B_3<A_3$, and its five neighbour pairs are $B_1{:}A_1$, $A_1{:}B_2$, $B_2{:}A_2$, $A_2{:}B_3$, $B_3{:}A_3$. Any correct method makes these five comparisons on this input, so $M(3,3)=5$, the value of the exact table below. Here the information bound $\lceil\lg20\rceil=5$ is also exact, but at larger sizes it falls behind: for $m=n=8$ the information bound is $\lceil\lg12870\rceil=14$ but the adversary gives $2m-1=15$, and for $m=n=16$ the bound is $\lceil\lg601080390\rceil=30$ and the adversary gives 31. The difference stays small at these sizes but grows without limit, since $\lg\binom{2m}{m}=2m-\tfrac12\lg m+O(1)$.
 
 The adversary proves more as the sizes drift apart, but one fixed word no longer suffices.
 
@@ -74,9 +74,9 @@ The adversary proves more as the sizes drift apart, but one fixed word no longer
 
 Node: Theorem 5.3.2K · Lean: not yet stated
 
-So the ordinary merge stays optimal as long as the shorter file is at least about twice as long as the difference of the sizes; the limits on $m$ cannot be dropped, as the examples after the proof show. The upper bound $2m+d-1=m+n-1$ is the ordinary merge. The lower bound has a longer argument, and only its structure is given here.
+So the ordinary merge stays optimal as long as the shorter file is at least about twice as long as the difference of the sizes; the limits on $m$ cannot be dropped, as the examples after the proof show. The upper bound $2m+d-1=m+n-1$ is the ordinary merge; the lower bound needs a stronger adversary, and its argument is outlined.
 
-*Proof outline.* After each comparison the adversary gives an answer and promises that the rest of the input splits into two separate merges, one wholly below the other. A split costs at least the sum of the two parts, because the adversary plays the two smaller games side by side and a comparison across the cut has a known answer. Write $L(m,n)$ for the bound that this adversary forces. Then $L(m,n)\le M(m,n)$, and the adversary is built so that $L(m,m)=2m-1$ and $L(m,m+1)=2m$, as in the previous theorem. The claim $L(m,m+d)\ge2m+d-1$ for $d\le4$ follows by induction. Let the first comparison be $A_i:B_j$. Reversing the order of all keys maps the problem to itself, so assume $i\le\lceil m/2\rceil$.
+*Proof outline.* After each comparison the adversary gives an answer and promises that the rest of the input splits into two separate merges, one wholly below the other; some strategies add constraints at the cut. A split costs at least the sum of the two parts, because the adversary plays the two smaller games side by side and a comparison across the cut has a known answer. Write $L(m,n)$ for the bound that this adversary forces. Then $L(m,n)\le M(m,n)$, and the adversary is built so that $L(m,m)=2m-1$ and $L(m,m+1)=2m$, as in the previous theorem. The claim $L(m,m+d)\ge2m+d-1$ for $d\le4$ follows by induction. Let the first comparison be $A_i:B_j$. Reversing the order of all keys maps the problem to itself, so assume $i\le\lceil m/2\rceil$.
 
 If $j\le i$, the adversary answers $A_i>B_j$ and splits the input into the merge of $A_1,\ldots,A_{i-1}$ with $B_1,\ldots,B_i$ and the merge of $A_i,\ldots,A_m$ with $B_{i+1},\ldots,B_{m+d}$. The answer is consistent, since $B_j$ lies in the lower part. The sizes are $(i-1,i)$ and $(m',m'+d-1)$ with $m'=m+1-i$, so the bound is $1+(2i-2)+(2m'+d-2)=2m+d-1$, by Theorem C5.5.3.2.3 and induction on $d$.
 
@@ -92,7 +92,7 @@ At the other extreme, when one file is very short, exact formulas exist, and the
 
 Node: 5.3.2-(16) · Lean: not yet stated
 
-Merging one key is binary search, which explains the first formula; its proof is Exercise 5.3.2-7. The formula for $M(2,n)$ comes from the recurrence of Exercise 5.3.2-12, which counts the comparisons that sort two keys with chains of known bounds, and from the solution of that recurrence; the handbook does not prove it but checks it. A short program finds $M(2,n)$ for $2\le n\le30$ by searching all comparison trees: for each set of interleavings still possible it tries every comparison $A_i:B_j$ and asks whether both answers can be finished in the number of comparisons that remain. For $m=1$ and $n\le10$ it finds $1,2,2,3,3,3,3,4,4,4$, which equals $\lceil\lg(n+1)\rceil$, and for $m=2$ it finds the values of Table 4 below, which agree with the formula for every $n$ from 2 to 30.
+Merging one key is binary search, which explains the first formula; its proof is Exercise 5.3.2-7. The formula for $M(2,n)$ comes from the recurrence of Exercise 5.3.2-12, which counts the comparisons that sort two keys with chains of known bounds, and from the solution of that recurrence, which is not proved here. A short program finds $M(2,n)$ for $2\le n\le30$ by searching all comparison trees: for each set of interleavings still possible it tries every comparison $A_i:B_j$ and asks whether both answers can be finished in the number of comparisons that remain. For $m=1$ and $n\le10$ it finds $1,2,2,3,3,3,3,4,4,4$, which equals $\lceil\lg(n+1)\rceil$, and for $m=2$ it finds the values of Table 4 below, which agree with the formula for every $n$ from 2 to 30.
 
 ### Algorithms and programs
 
@@ -102,7 +102,7 @@ For unequal sizes the ordinary merge wastes comparisons, since it examines the l
 
 Node: Algorithm 5.3.2H · Lean: not yet stated
 
-The method always works on the largest keys. If $A$ is the shorter file, compare its last key $A_m$ with the key $B_{n+1-2^t}$, where $t=\lfloor\lg(n/m)\rfloor$. If $A_m$ is smaller, the $2^t$ keys $B_{n+1-2^t},\ldots,B_n$ lie above every key of $A$, and they go to the output at the cost of one comparison. Otherwise $B_{n+1-2^t}<A_m$, and the place of $A_m$ is one of $2^t$ positions, which a binary search finds in $t$ comparisons. The choice of $t$ balances the two cases, so that neither a long run of cheap block moves nor a long run of searches can be forced too often.
+The method always works on the largest keys. If $A$ is the shorter file, compare its last key $A_m$ with the key $B_{n+1-2^t}$, where $t=\lfloor\lg(n/m)\rfloor$. If $A_m$ is smaller, the $2^t$ keys $B_{n+1-2^t},\ldots,B_n$ lie above every key of $A$, and they go to the output at the cost of one comparison. Otherwise $B_{n+1-2^t}<A_m$, and the place of $A_m$ is one of $2^t$ positions, which a binary search finds in $t$ comparisons.
 
 ```text
 procedure BlockMerge(A[1..m], B[1..n]):
@@ -134,11 +134,11 @@ Take $A=6,15,22$ and $B=1,3,4,8,9,12,13,16,17,19,20,24$, so $m=3$ and $n=12$. Ea
 
 Then $m=0$, and the keys $1,3,4$ left in $B$ go to the output. Read from the smallest, the output is $1,3,4,6,8,9,12,13,15,16,17,19,20,22,24$, and the cost is $3+1+2+1+2=9$ comparisons. The information bound for $m=3$, $n=12$ is $\lceil\lg\binom{15}{3}\rceil=\lceil\lg455\rceil=9$, so this input is handled at the bound, whereas the worst case for these sizes is $H(3,12)=3+3-1+2\cdot3=11$.
 
-A second run shows what happens when the files have equal length, where $t=0$ and the method degenerates into the ordinary merge, and where the exchange of names occurs. Let $A=2,4,7$ and $B=1,5,6$. Round 1 compares $7:B_3=6$, which is greater, and since $t=0$ there is no search, so 7 goes to the output and $m=2$. Round 2 compares $4:B_3=6$, smaller, so 6 goes out and $n=2$. Round 3 compares $4:B_2=5$, smaller, so 5 goes out and $n=1$. Now $m=2>n=1$, so the names are exchanged: the new $A$ is $(1)$ with $m=1$, the new $B$ is $(2,4)$ with $n=2$, and $t=1$. Round 4 compares $1:B_1=2$, smaller, so the two keys 2 and 4 go out and $n=0$. The loop stops, and the key 1 left in $A$ goes out. The cost is 4 comparisons for 6 keys, below the worst case $H(3,3)=5$.
+A second run, on files of equal length, shows the exchange of names: while $t=0$ each round is a step of the ordinary merge, but once the files become unequal a block can leave at once. Let $A=2,4,7$ and $B=1,5,6$. Round 1 compares $7:B_3=6$, which is greater, and since $t=0$ there is no search, so 7 goes to the output and $m=2$. Round 2 compares $4:B_3=6$, smaller, so 6 goes out and $n=2$. Round 3 compares $4:B_2=5$, smaller, so 5 goes out and $n=1$. Now $m=2>n=1$, so the names are exchanged: the new $A$ is $(1)$ with $m=1$, the new $B$ is $(2,4)$ with $n=2$, and $t=1$. Round 4 compares $1:B_1=2$, smaller, so the two keys 2 and 4 go out and $n=0$. The loop stops, and the key 1 left in $A$ goes out. The cost is 4 comparisons for 6 keys, below the worst case $H(3,3)=5$.
 
 The invariant at the head of the loop is that `out` holds the largest keys of the input in order, that every key of `out` is larger than every key of $A[1..m]$ and $B[1..n]$, and that these two files are the remaining keys, still sorted. At the start `out` is empty. In the first branch $A_m<B_p\le B_{p+1}\le\cdots\le B_n$, so the keys $B_p,\ldots,B_n$ are above $A_m$ and hence above all keys of $A$, and also above the smaller keys of $B$, so they are the largest keys left. In the second branch $B_p<A_m$, so $j\ge p$, and the keys $B_{j+1},\ldots,B_n$ and $A_m$ are the largest: $A_m$ is above $B_1,\ldots,B_j$ and above $A_1,\ldots,A_{m-1}$, and below $B_{j+1},\ldots,B_n$. The binary search is over the $2^t$ values $p,p+1,\ldots,n$ of $j$, which takes exactly $t$ comparisons when each comparison halves the range, and none when $t=0$. Each round removes at least one key from $A$ or $B$, so the loop stops, and the final `put` moves keys that are all below the keys already in `out`.
 
-It remains to count the comparisons. Write $H(m,n)$ for the largest number of comparisons that BlockMerge makes on files of sizes $m\le n$. The next theorem gives it in closed form, and the proof is an induction on one round of the loop: a round either discards $2^t$ keys of $B$ at cost 1, or removes $A_m$ at cost $1+t$, and in each case the new $t$ is related to the old one in a way that makes the check an inequality between values of $H$.
+It remains to count the comparisons. Write $H(m,n)$ for the largest number of comparisons that BlockMerge makes on files of sizes $m\le n$. The proof of its closed form is an induction on one round of the loop: a round either discards $2^t$ keys of $B$ at cost 1, and then the new $t$ is the old $t$ or one less, or removes $A_m$ at cost $1+t$, and then the new $t$ is the old $t$ or more, so each case comes down to an inequality between values of $H$.
 
 **Theorem C5.5.3.2.7 (cost of the binary merge, TAOCP eqs. 5.3.2(17) to (19)).** For $1\le m\le n$ and $t=\lfloor\lg(n/m)\rfloor$, BlockMerge makes at most $H(m,n)=m+\lfloor n/2^t\rfloor-1+tm$ comparisons. The worst case equals this value in all 84 cases $m\le8$, $m\le n\le14$ that the program ran over all $\binom{m+n}{m}$ interleavings. Also $H(m,2n+\epsilon)=H(m,n)+m$ for $m\le n$ and $\epsilon\in\{0,1\}$.
 
@@ -146,7 +146,7 @@ Node: 5.3.2-(19) · Lean: not yet stated
 
 For $H(3,12)=3+\lfloor12/4\rfloor-1+2\cdot3=11$, as in the run above, and $H(3,24)=H(3,12)+3=14$, since $t=3$ and $3+\lfloor24/8\rfloor-1+9=14$; doubling the long file costs exactly one more comparison for each key of the short file. When the files are nearly equal the method is no better than the ordinary merge: $H(5,7)=5+\lfloor7/1\rfloor-1+0=11$, because $t=\lfloor\lg1.4\rfloor=0$, and this is $m+n-1$.
 
-*Proof.* Put $H(0,n)=H(m,0)=0$. Write $n=m2^t+r$ with $0\le r<m2^t$ and $q=\lfloor r/2^t\rfloor$, so that $0\le q\le m-1$ and $H(m,n)=2m-1+q+tm$. First, $H(m,n)$ does not decrease when $n$ grows. Inside a range of one $t$ the term $\lfloor n/2^t\rfloor$ grows with $n$, and when $n$ passes from $m2^{t+1}-1$ to $m2^{t+1}$ the value goes from $3m-2+tm$ to $3m-1+tm$.
+*Proof.* Put $H(0,n)=H(m,0)=0$. Write $n=m2^t+r$ with $0\le r<m2^t$ and $q=\lfloor r/2^t\rfloor$, so that $0\le q\le m-1$ and $H(m,n)=2m-1+q+tm$. First, $H(m,n)$ does not decrease when $n$ grows. Inside a range of one $t$ the term $\lfloor n/2^t\rfloor$ grows with $n$, and when $n$ passes from $m2^{t+1}-1$ to $m2^{t+1}$ the value goes from $(m-1)+(2m-1)+tm$ to $(m-1)+m+(t+1)m$, that is from $3m-2+tm$ to $3m-1+tm$.
 
 Case 1: $A_m<B_p$. The new sizes are $m$ and $n'=n-2^t$, with cost $1+H(m,n')$. If $q\ge1$, then $n'=m2^t+(r-2^t)$ has the same $t$ and $q'=q-1$, so $1+H(m,n')=H(m,n)$. If $q=0$ and $m=1$, then $n'<2^t$ and $H(1,n')\le(t-1)+1$, so $1+H(1,n')\le t+1=H(1,n)$. If $q=0$ and $m\ge2$, then $n'=(m-1)2^t+r\ge m2^{t-1}$, so the new $t$ is $t-1$, with $n'=m2^{t-1}+r'$ and $r'=(m-2)2^{t-1}+r$, and $q'=\lfloor r'/2^{t-1}\rfloor=m-2+\lfloor r/2^{t-1}\rfloor\le m-1$ since $r<2^t$. Then $H(m,n')=2m-1+q'+(t-1)m\le2m-1+(m-1)+(t-1)m=2m-2+tm$, while $H(m,n)=2m-1+tm$ since $q=0$, so $1+H(m,n')\le H(m,n)$. The only case in which $n'<m$ is $t=0$ and $n=m$, and then the roles are exchanged and the cost is $1+H(m-1,m)=2m-1=H(m,m)$, as $H(m-1,m)=2m-2$.
 
@@ -154,7 +154,7 @@ Case 2: $B_p<A_m$. The cost is $1+t$ and the new sizes are $m-1$ and $n''$ with 
 
 For the last statement, if $n$ becomes $2n+\epsilon$ then $\lg(n/m)$ grows by 1 up to the floor, so $t$ becomes $t+1$, and $\lfloor(2n+\epsilon)/2^{t+1}\rfloor=\lfloor n/2^t\rfloor$, so $H$ grows by $m$. $\square$
 
-To test the theorem, a program ran BlockMerge on all interleavings of every case $1\le m\le8$, $m\le n\le14$, checked that each output is sorted, and compared the largest cost with $H(m,n)$. All 84 cases agree.
+In the 84 runs over all interleavings named in the theorem, every output was also checked to be sorted.
 
 The closed form is hard to read, so the next result rewrites it in terms of $\lg(n/m)$ and shows that it is nearly a smooth function.
 
@@ -173,8 +173,6 @@ Node: 5.3.2-(21) · Lean: not yet stated
 The proof is Exercise 5.3.2-17. A program checked the inequality for $1\le m\le39$ and $m\le n<200$ and found no counterexample. The largest value of $(H-\lceil\lg\binom{m+n}{m}\rceil)/m$ in that range is $0.8$, reached at $m=5$ for $n=80$ and for $n=160,161,162,163$, so the bound with $\min(m,n)$ has some room but not much.
 
 ### Tables
-
-The tables compare the exact values, the binary merge and the formulas for small sizes. All were computed by program.
 
 #### Table 1: exact values of M(m,n)
 
@@ -208,7 +206,7 @@ $H(m,n)=m+\lfloor n/2^t\rfloor-1+tm$ with $t=\lfloor\lg(n/m)\rfloor$, and each v
 
 #### Table 3: where the binary merge is not optimal
 
-Comparing Tables 1 and 2 shows that the binary merge is optimal in most small cases, and it fails in the following pairs $(m,n)$ with $m\le n$, where $H(m,n)>M(m,n)$. In every other case with $m\le7$ and $m\le n\le10$ the two values are equal. In each failure $M(m,n)$ is equal to the information bound or exceeds it by one, so the loss is a single comparison.
+Comparing Tables 1 and 2 shows that the binary merge is optimal in most small cases, and it fails in the following pairs $(m,n)$ with $m\le n$, where $H(m,n)>M(m,n)$. In every other case with $m\le7$ and $m\le n\le10$ the two values are equal. In each failure the binary merge loses exactly one comparison, and $M(m,n)$ is the information bound or one more.
 
 | $m$ | $n$ | $\lceil\lg\binom{m+n}{m}\rceil$ | $M(m,n)$ | $H(m,n)$ |
 |---|---|---|---|---|
@@ -274,7 +272,7 @@ Here $\theta=\lg(n/m)-t$, the main term is $m(1+2^\theta-\theta+\lg(n/m))$, and 
 
 ### The exercises
 
-Exercise 1 relates $M(m,n)$ to sorting, and Exercise 7 proves the formula for $M(1,n)$, so both are good first steps; Exercises 2 and 3 connect merging one key to binary trees and to the adversary. Exercises 5 and 19 prove monotonicity and halving properties of $M$ in the style of the proof of the first bounds, and Exercise 6 tests whether the proof outline of Theorem C5.5.3.2.4 can be shortened. The three exercises 8, 9 and 10 ask for explicit merging methods for $(2,8)$, $(3,6)$ and $(5,9)$ that beat the binary merge, and they show concretely what Table 3 records. Exercise 12 sets up the recurrence behind $M(2,n)$ and Exercise 17 proves the bound of Theorem C5.5.3.2.9. The rest are research problems or variations: average cases (18, 22), a variant of the binary merge (24) and the matrix search of Exercise 25. X3 has solutions of Exercises 1 to 12.
+Exercise 1 relates $M(m,n)$ to sorting, and Exercise 7 proves the formula for $M(1,n)$, so both are good first steps; Exercises 2 and 3 connect merging one key to binary trees and to the adversary. Exercise 5 proves that the adversary value is monotone and Exercise 19 a halving property of $M$, in the style of the proof of the first bounds, and Exercise 6 tests whether the proof outline of Theorem C5.5.3.2.4 can be shortened. The three exercises 8, 9 and 10 ask for explicit merging methods for $(2,8)$, $(3,6)$ and $(5,9)$ that beat the binary merge, and they show concretely what Table 3 records. Exercise 12 sets up the recurrence behind $M(2,n)$ and Exercise 17 proves the bound of Theorem C5.5.3.2.9. The rest are research problems or variations: average cases (18, 22), a variant of the binary merge (24) and the matrix search of Exercise 25.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -306,7 +304,7 @@ Exercise 1 relates $M(m,n)$ to sorting, and Exercise 7 proves the formula for $M
 
 ### Lean
 
-None of the results of this section is stated in Lean yet, so every Node line above reads "not yet stated". The one piece of Lean that applies is the logarithm: Mathlib defines the ceiling of a binary logarithm as `Nat.clog 2`, which is the form that the information bound $\lceil\lg\binom{m+n}{m}\rceil$ would take. A Lean statement would have to model merging as a tree of comparisons between elements of two sorted lists, and then the bounds of this section would be statements about the height of such trees.
+No result of this section is in Lean. A statement would model merging as a tree of comparisons between the elements of two sorted lists, and the bounds above would become statements about the height of such trees; the information bound $\lceil\lg\binom{m+n}{m}\rceil$ would use `Nat.clog 2`, the ceiling of the binary logarithm in Mathlib.
 
 ### Notes and history
 

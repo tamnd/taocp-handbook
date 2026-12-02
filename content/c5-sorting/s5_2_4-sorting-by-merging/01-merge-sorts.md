@@ -16,7 +16,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Merging joins two ordered files into one ordered file, and its work is proportional to the total length of the files. Merge sorting exploits this: join longer and longer ordered pieces until one piece is left. Because every level of joining costs about $N$ comparisons and the number of levels is about $\lg N$, a merge sort needs at most about $N\lg N$ comparisons for every input, and it is stable. The section needs only the stable sorts of Section 5.2.1 and a little counting with binomial coefficients. The three sorts below differ in how the ordered pieces are chosen, and the exact cost of each follows from the cost of one merge.
+Merging joins two ordered files into one ordered file, and its work is proportional to the total length of the files. Merge sorting exploits this: join longer and longer ordered pieces until one piece is left. Because every level of joining costs about $N$ comparisons and the number of levels is about $\lg N$, a merge sort needs at most about $N\lg N$ comparisons for every input, and it is stable. The section needs only the stable sorts of Section 5.2.1 and a little counting with binomial coefficients.
 
 ### The ideas
 
@@ -46,7 +46,7 @@ The merge makes $m+n-t$ comparisons, where $t$ is the length of the rest, so the
 
 *Proof.* The rest $t$ is the number of records at the end of the merged order that all come from the same file. The event that $t\ge k$ with the rest from $x$ means that the last $k$ places hold records of $x$. The other $m-k$ records of $x$ go to any of the $m+n-k$ earlier places, so the probability is $\binom{m+n-k}{n}/\binom{m+n}{n}$. Sum over $k=1,\ldots,m$: $\sum_{k=1}^{m}\binom{m+n-k}{n}=\sum_{j=n}^{m+n-1}\binom jn=\binom{m+n}{n+1}$. The ratio $\binom{m+n}{n+1}/\binom{m+n}{n}=\frac m{n+1}$ is the mean of the part of $t$ that comes from $x$. In the same way the part from $y$ has mean $\frac n{m+1}$. The last record belongs to one file only, so the two cases are disjoint, and $E[t]=\frac m{n+1}+\frac n{m+1}$. $\square$
 
-For $m=n=2$ the formula gives $4-\frac23-\frac23=\frac83$. This can be checked by hand: the six interleavings $xxyy,xyxy,xyyx,yxxy,yxyx,yyxx$ cost $2,3,3,3,3,2$ comparisons, the sum is 16, and $16/6=\frac83$. For $m=1$, $n=3$ the formula gives $4-\frac14-\frac32=\frac94$, which says that a single record merged into three costs about one comparison more than half the maximum. Table 1 below lists more values.
+For $m=n=2$ the formula gives $4-\frac23-\frac23=\frac83$. This can be checked by hand: the six interleavings $xxyy,xyxy,xyyx,yxxy,yxyx,yyxx$ cost $2,3,3,3,3,2$ comparisons, the sum is 16, and $16/6=\frac83$. For $m=1$, $n=3$ the formula gives $4-\frac14-\frac32=\frac94$, which is $\frac34$ below the worst case of 3 comparisons. Table 1 below lists more values.
 
 Now to the sorts themselves. The straight merge sort has a cost that can be bounded pass by pass, using the fact that one merge of runs of lengths $m$ and $n$ costs between $\min(m,n)$ and $m+n-1$.
 
@@ -176,7 +176,7 @@ Node: Program 5.2.4L · Lean: not yet stated
 | passes | $\lceil\lg N\rceil$ |
 | comparisons per pass | at most $N-1$ |
 | link stores per pass | about $N$ |
-| time on average (Section 5.2.4) | $10N\lg N+4.92N$ units, small spread |
+| time on average (book) | $10N\lg N+4.92N$ units, small spread |
 
 According to Section 5.2.4, the program is about 10 to 20 percent faster than the sequential merge sorts of Algorithms C5.5.2.4.6 and C5.5.2.4.7 and needs $N$ link fields in place of $N$ extra records.
 
@@ -199,7 +199,7 @@ Each row merges all $\binom{m+n}{m}$ interleavings of $m$ and $n$ records. The m
 
 #### Table 2: the merge sorts for $N\le9$
 
-The table comes from running both sorts on all $N!$ permutations. The straight sort is bottom-up (Algorithm C5.5.2.4.6). The natural sort is Algorithm C5.5.2.4.7, and its counts are the comparisons of its merges, without the scans that find the runs. The column "formula" is the closed form of Theorem C5.5.2.4.3(b). The column "top-down" is $N\lceil\lg N\rceil-2^{\lceil\lg N\rceil}+1$, which is the largest count when each file is cut in two halves (Exercise 5.2.4-23); it differs from the bottom-up count only for $N=5$ and $N=9$. The last column is $\lceil\lg N!\rceil$, the number of comparisons that no method can beat in the worst case (Section 5.3.1), so the gap between it and the largest count of the straight sort shows how far merging is from the lower bound for small $N$.
+The table comes from running both sorts on all $N!$ permutations. The straight sort is bottom-up (Algorithm C5.5.2.4.6). The natural sort is Algorithm C5.5.2.4.7, and its counts are the comparisons of its merges, without the scans that find the runs. The column "formula" is the closed form of Theorem C5.5.2.4.3(b). The column "top-down" is $N\lceil\lg N\rceil-2^{\lceil\lg N\rceil}+1$, which is the largest count when each file is cut in two halves (Exercise 5.2.4-23); it differs from the bottom-up count only for $N=5$ and $N=9$. The last column is $\lceil\lg N!\rceil$, the number of comparisons that no method can beat in the worst case (Section 5.3.1).
 
 | $N$ | most (straight) | formula | top-down | mean (straight) | mean (natural) | mean passes (natural) | most passes (natural) | $\lceil\lg N!\rceil$ |
 |---|---|---|---|---|---|---|---|---|
@@ -215,7 +215,7 @@ The table comes from running both sorts on all $N!$ permutations. The straight s
 
 ### The exercises
 
-Exercise 7 on the number of passes and Exercise 2 on the mean cost of a merge are the best tests of the first two theorems, and Exercise 14 asks for the formula of Theorem C5.5.2.4.3(b) for the list merge sort. Exercise 23 turns to the top-down recurrence, which explains the column of Table 2 that differs from the formula at $N=5$ and $N=9$. Exercises 3, 11 and 21 are short and use the merge directly: updating, stability of the list merge, and counting inversions. Exercises 5, 6 and 8 concern details of the natural merge, and Exercises 9, 10, 13 and 15 are about programs and storage. Exercises 19 and 20, on stacks, lead away from merging toward permutations that stacks can produce, and Exercise 18 asks for a merge in linear time with a small fixed extra space, which is a difficult problem.
+Exercise 7 on the number of passes and Exercise 2 on the mean cost of a merge are the best tests of the first two theorems, and Exercise 14 asks for the formula of Theorem C5.5.2.4.3(b) for the list merge sort. Exercise 23 turns to the top-down recurrence, which explains the column of Table 2 that differs from the formula at $N=5$ and $N=9$. Exercises 3, 11 and 21 are short and use the merge directly: updating, stability of the list merge, and counting inversions. Exercises 5, 6 and 8 concern details of the natural merge, and Exercises 9, 10, 13 and 15 are about programs and storage. Exercises 19 and 20, on stacks, lead away from merging toward permutations that stacks can produce, and Exercise 18 asks for a merge in linear time with a small fixed extra space.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -247,8 +247,8 @@ Exercise 7 on the number of passes and Exercise 2 on the mean cost of a merge ar
 
 The Lean file models records as elements of a type with a key in a linear order, and sorts as functions on lists. It proves that the merge of two sorted lists is sorted, is a permutation of the two lists together, and is stable, and that its comparison count lies between $\min(m,n)$ and $m+n-1$, with both bounds attained. It proves the same three properties for a top-down merge sort and for the bottom-up sort of Algorithm C5.5.2.4.6, and it proves that the top-down sort makes at most $N\lceil\lg N\rceil-2^{\lceil\lg N\rceil}+1$ comparisons and that the bottom-up sort makes $\lceil\lg N\rceil$ passes. Exercises 3, 7, 11 and 21 are stated and proved, while Exercises 2, 14 and 17 are stated only.
 
-The difference from the text matters in two places. The comparison bound of Theorem C5.5.2.4.3 is proved for the top-down sort, which is a different algorithm from the bottom-up sort when $N$ is not a power of two, and of Theorem C5.5.2.4.4 only part (a) is stated. The natural merge sort, the list merge sort on linked records and the MIX program are not in the Lean file, and neither are the exercises not named above, so what is machine checked is the correctness of merging and of the two array sorts and their pass counts.
+The difference from the text matters in two places. The comparison bound of Theorem C5.5.2.4.3 is proved for the top-down sort, which is a different algorithm from the bottom-up sort when $N$ is not a power of two, and of Theorem C5.5.2.4.4 only part (a) is stated. The natural merge sort, the list merge sort on linked records and the MIX program are not in the Lean file.
 
 ### Notes and history
 
-Merge sorting is one of the first methods proposed for computer sorting, and von Neumann described it in 1945. The costs in this section are counts of steps, not times of MIX programs, so a reader who wants running times in the units of the machine must go to Program 5.2.4L. The railway network of Exercise 5.2.4-19 gives a picture of merging with stacks. The merge sorts are the base of the external sorting of Section 5.4.
+Merge sorting is one of the first methods proposed for computer sorting, and von Neumann described it in 1945. The costs here are counts of steps, not times of MIX programs; running times in units of the machine are in Program 5.2.4L. The railway network of Exercise 5.2.4-19 gives a picture of merging with stacks. The merge sorts are the base of the external sorting of Section 5.4.
