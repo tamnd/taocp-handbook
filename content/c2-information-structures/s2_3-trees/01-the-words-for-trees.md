@@ -15,13 +15,13 @@ reviewed_by: []
 
 ### Overview
 
-A tree is a set of nodes with one root, where the nodes other than the root fall into smaller trees. Section 2.3 of TAOCP defines this notion, adds an order among the subtrees, defines the binary tree as a different notion, and gives the terms of the family tree for talking about both. The section also shows that a tree can be written in several ways: a diagram, nested sets, nested parentheses, an indented list and a list of Dewey decimal numbers. It ends with the arithmetic formula as a tree and with the Lists of Section 2.3.5, which allow sharing and so are more than trees. Section 2.3 uses the partial orders of Section 2.2.3 and the stack of Section 2.2.1. The sections after it use its words in every line.
+A family tree, a table of contents, the nesting of a formula: all of these have one thing at the top and smaller structures of the same kind below it, and Section 2.3 gives that picture an exact meaning. A tree is a root together with a row of smaller trees; an ordered tree remembers the order of that row; a binary tree is a different object, in which every node has a left place and a right place, either of which may be empty. The section also supplies the vocabulary of kinship (parent, child, ancestor) and the Dewey numbers that name each node by its path from the root. It ends with the arithmetic formula as a tree, and with the Lists of Section 2.3.5, which may share parts and so are more than trees. The reader needs the partial orders of Section 2.2.3 and the stack of Section 2.2.1, and every later section of the chapter uses these words in each line.
 
 ### The ideas
 
-**One recursive definition.** A tree is a root and a row of trees. Each statement about trees is proved by induction on the number of nodes. The proof removes the root and looks at the subtrees, which have fewer nodes.
+Everything rests on one recursive definition: a tree is a root and a row of trees. Hence a statement about all trees is proved by induction on the number of nodes. The proof takes off the root and applies the statement to the subtrees, which have fewer nodes.
 
-**The running example.** This chapter uses one tree with eleven nodes. Its root is $P$. The root has three children $Q$, $R$, $S$ in this order. The node $Q$ has the children $T$ and $U$, and $U$ has one child $X$. The node $R$ has no child. The node $S$ has the children $V$ and $W$, and $W$ has the children $Y$ and $Z$. The diagram has the root on top and the leaves below. Most charts drawn by hand grow downward, and the words "subtree" and "deep" fit this direction.
+All the examples of the chapter use one tree of eleven nodes. Its root is $P$, with three children $Q$, $R$, $S$ in this order. The node $Q$ has the children $T$ and $U$, and $U$ has one child $X$. The node $R$ has no child. The node $S$ has the children $V$ and $W$, and $W$ has the children $Y$ and $Z$. Drawn with the root on top and the leaves below, which suits the words "subtree" and "deep", it looks like this.
 
 ```text
                  P
@@ -33,13 +33,13 @@ A tree is a set of nodes with one root, where the nodes other than the root fall
           X                Y   Z
 ```
 
-**Four more forms of the same tree.** Nested parentheses write each node, and then its children in a bracket:
+The same tree can be written in other ways, and each way suits a different purpose. Nested parentheses give each node followed by the bracket of its children:
 
 ```text
 P(Q(T U(X)) R S(V W(Y Z)))
 ```
 
-The indented list puts each node on its own line, with two more spaces for each level:
+The indented list, which is how a file system is usually shown, puts each node on its own line with two more spaces for each level:
 
 ```text
 P
@@ -55,9 +55,9 @@ P
       Z
 ```
 
-The nested sets give each node the set of the nodes of its own subtree, the node included. The set of $P$ holds all eleven nodes. The set of $Q$ is $\{Q, T, U, X\}$ and the set of $U$ is $\{U, X\}$. The set of $R$ is $\{R\}$. The set of $S$ is $\{S, V, W, Y, Z\}$ and the set of $W$ is $\{W, Y, Z\}$. The leaves give one-element sets. Any two of these eleven sets are disjoint, or one holds the other. A program checked all $121$ pairs. The last form is the list of Dewey decimal numbers, which the definition of Dewey decimal notation below defines.
+Nested sets attach to each node the set of nodes of its own subtree, the node included. The set of $P$ holds all eleven nodes, the set of $Q$ is $\{Q, T, U, X\}$, that of $U$ is $\{U, X\}$, that of $S$ is $\{S, V, W, Y, Z\}$, that of $W$ is $\{W, Y, Z\}$, and each leaf gives a one-element set. Any two of these sets are disjoint, or one contains the other, and this is exactly the property that makes a family of sets a tree. The last form, the Dewey numbers, is defined below.
 
-**One scan turns parentheses into Dewey numbers.** The scan keeps a stack of counters. Each counter counts the children read so far in one open bracket. A label adds one to the top counter, and the whole stack, read from bottom to top, is the Dewey number of the label. An open bracket pushes a counter $0$. A close bracket pops one counter. The stack starts as the single counter $0$. The table is the scan of the parentheses of the running example. The column "stack" shows the counters after the symbol is read.
+The parentheses and the Dewey numbers are tied together by a single left to right scan. The scan keeps a stack of counters, one for each open bracket, and each counter holds the number of children read so far in that bracket. Reading a label adds one to the top counter, and the whole stack, read from bottom to top, is the Dewey number of the label. An open bracket pushes a counter $0$, a close bracket pops one, and the stack starts as the single counter $0$. For the parentheses of the running example, the table shows the stack after each symbol.
 
 | Symbol | Stack after the symbol | Dewey number of the label |
 |---|---|---|
@@ -83,17 +83,19 @@ The nested sets give each node the set of the nodes of its own subtree, the node
 | ) | 1 3 |  |
 | ) | 1 |  |
 
-The stack has at most four counters, and the deepest nodes $X$, $Y$, $Z$ have four numbers in their Dewey names. At the end the stack holds the single counter $1$, which is the number of trees in the forest. The scan reads the string once and does one stack operation per symbol.
+The stack never holds more than four counters, which is why the deepest nodes $X$, $Y$, $Z$ have four numbers in their names. At the end it holds the single counter $1$, the number of trees in the forest. The scan makes one stack operation for each symbol, so it reads the string once.
 
 ### Definitions, results and proofs
+
+Before anything can be proved about trees, the word has to be made exact, and the definition has to avoid circularity even though it uses trees to define trees.
 
 **Definition C2.2.3.1 (tree, degree, level, TAOCP Section 2.3).** A tree is a finite nonempty set $T$ of nodes with two properties. One node of $T$ is the root. The other nodes of $T$ fall into $m \ge 0$ disjoint sets $T_1, \ldots, T_m$, and each of these is a tree. The trees $T_1, \ldots, T_m$ are the subtrees of the root. The number $m$ is the degree of the root. A node of degree $0$ is a leaf, also called a terminal node. The level of a node is $0$ for the root, and it is $k + 1$ for a node that has level $k$ in a subtree of the root. The height of the tree is the largest level.
 
 Node: 2.3-def-tree · Lean: not yet stated
 
-*Explanation.* The definition uses trees to define trees, but the sets $T_i$ are smaller than $T$, so the definition ends. A tree is never empty: it has a root. The root has no parent. Each other node is the root of a subtree of a subtree of $\ldots$ of the tree, and it sits at the end of exactly one chain of such steps from the root. The number of steps is its level. Exercise 3 asks the proof that the path from a node up to the root is unique. The proof is by induction on the number of nodes, as most proofs on trees are.
+The circle is harmless because each $T_i$ is smaller than $T$, so the recursion ends at trees whose root has degree $0$. A tree is never empty, since it has a root, and the root has no parent. Every other node is the root of a subtree of a subtree of $\ldots$ of the tree, reached from the root by exactly one chain of such steps, and the number of steps is its level. Exercise 3 asks for the proof that this chain is unique, and the proof is an induction on the number of nodes, as most proofs on trees are.
 
-*Example 1.* The running example is a tree with root $P$. The nodes other than $P$ fall into three sets: $\{Q, T, U, X\}$, $\{R\}$ and $\{S, V, W, Y, Z\}$. Each is a tree. The root of the first is $Q$, and the rest of it falls into $\{T\}$ and $\{U, X\}$. So $P$ has degree $3$, $Q$ has degree $2$, $U$ has degree $1$, and $T$ and $R$ are leaves. The table gives all eleven nodes. The Dewey numbers are defined below. The level of a node is the length of its Dewey number minus one.
+In the running example the nodes other than $P$ fall into the three sets $\{Q, T, U, X\}$, $\{R\}$ and $\{S, V, W, Y, Z\}$, each of which is a tree. The first has root $Q$, and the rest of it falls into $\{T\}$ and $\{U, X\}$. So $P$ has degree $3$, $Q$ has degree $2$, $U$ has degree $1$, and $T$ and $R$ are leaves. The table lists all eleven nodes with the Dewey numbers defined below; the level of a node is the length of its Dewey number minus one.
 
 | Node | Dewey number | Level | Degree |
 |---|---|---|---|
@@ -109,27 +111,33 @@ Node: 2.3-def-tree · Lean: not yet stated
 | $Y$ | 1.3.2.1 | 3 | 0 |
 | $Z$ | 1.3.2.2 | 3 | 0 |
 
-The tree has six leaves ($T$, $X$, $R$, $V$, $Y$, $Z$) and height $3$. The degrees add to $3 + 2 + 0 + 1 + 0 + 0 + 2 + 0 + 2 + 0 + 0 = 10$, which is one less than the number of nodes.
+The tree has six leaves ($T$, $X$, $R$, $V$, $Y$, $Z$) and height $3$. The degrees add to $3 + 2 + 0 + 1 + 0 + 0 + 2 + 0 + 2 + 0 + 0 = 10$, one less than the number of nodes, and the next result shows that this is no accident. At the other extreme, a tree with one node has a root and no subtree, so its degree and its height are $0$, and a chain of three nodes, $A$ above $B$ above $C$, has the levels $0$, $1$, $2$.
 
-*Example 2.* A tree with one node has a root and no subtree, so its degree is $0$ and its height is $0$. A tree with three nodes in a chain, $A$ above $B$ above $C$, has root $A$ with one subtree $\{B, C\}$, whose root $B$ has one subtree $\{C\}$. The levels are $0$, $1$, $2$.
+Each node except the root is a child of exactly one other node, so the number of nodes should exceed the total of the degrees by exactly the root. That is the content of the result, and the induction removes the root.
 
-*Result (the number of links).* A tree with $n$ nodes has degrees that add to $n - 1$. *Proof.* Induction on $n$. For $n = 1$ the only degree is $0$. Let $n > 1$. The root has degree $m$ and subtrees with $n_1, \ldots, n_m$ nodes, with $n_1 + \cdots + n_m = n - 1$. The degrees of the nodes of the subtree $T_i$ add to $n_i - 1$ by induction. The sum for the whole tree is $m + \sum_i (n_i - 1) = m + (n - 1) - m = n - 1$. $\square$ In the running example this gives $10 = 11 - 1$, as the table shows.
+A tree with $n$ nodes has degrees that add to $n - 1$.
+
+*Proof.* The root removal gives the induction. For $n = 1$ the only degree is $0$. Let $n > 1$. The root has degree $m$ and subtrees with $n_1, \ldots, n_m$ nodes, with $n_1 + \cdots + n_m = n - 1$. By induction the degrees of the nodes of $T_i$ add to $n_i - 1$, so the sum for the whole tree is $m + \sum_i (n_i - 1) = m + (n - 1) - m = n - 1$. $\square$ In the running example this gives $10 = 11 - 1$, as the table shows.
+
+A tree also needs the language of kinship, because the algorithms of the next sections talk about the parent of a node, its children and its ancestors all the time.
 
 **Definition C2.2.3.2 (the family words, TAOCP Section 2.3).** Let $Y$ be a node and let $X$ be the root of one of the subtrees of $Y$. Then $Y$ is the parent of $X$, and $X$ is a child of $Y$. Two children of the same parent are siblings. The ancestors of $X$ are the parent of $X$, the parent of that parent, and so on up to the root. The descendants of $X$ are the nodes of the subtree of $X$ other than $X$. When a node counts as its own ancestor and descendant, the words are inclusive, and otherwise they are proper.
 
 Node: 2.3-def-family · Lean: not yet stated
 
-*Explanation.* The words come from the lineal chart of a family, where each person has at most one drawn parent. The root is the only node with no parent. Each other node has exactly one parent. A pedigree, which shows the ancestors of one person, may show the same person twice, so it is a tree only if a person in the role of one parent is a node of its own. The relations of the table below are the ones that the algorithms of the next sections use most.
+The words come from the lineal chart of a family, in which each person has at most one drawn parent. The root is the only node with no parent, and each other node has exactly one. A pedigree, which shows the ancestors of one person, may show the same person twice, so it is a tree only when each appearance is treated as a node of its own.
 
-*Example.* In the running example the children of $P$ are $Q$, $R$, $S$, and they are siblings. The parent of $Y$ is $W$. The proper ancestors of $Y$ are $W$, $S$ and $P$, and the inclusive ancestors are $Y$, $W$, $S$ and $P$. The descendants of $S$ are $V$, $W$, $Y$ and $Z$. The descendants of $Q$ are $T$, $U$ and $X$. The sibling of $V$ is $W$. The nodes $T$ and $V$ are first cousins, since their parents $Q$ and $S$ are siblings. All of these were read from the parent table of the tree by a program.
+In the running example the children of $P$ are $Q$, $R$, $S$, and they are siblings. The parent of $Y$ is $W$. The proper ancestors of $Y$ are $W$, $S$ and $P$, and the inclusive ancestors are $Y$, $W$, $S$ and $P$. The descendants of $S$ are $V$, $W$, $Y$ and $Z$, and those of $Q$ are $T$, $U$ and $X$. The sibling of $V$ is $W$, and $T$ and $V$ are first cousins because their parents $Q$ and $S$ are siblings.
+
+So far the subtrees of a node have been a set. A computer, however, stores them in some order, and the order cannot be avoided.
 
 **Definition C2.2.3.3 (ordered tree and forest, TAOCP Section 2.3).** A tree is ordered when its subtrees $T_1, \ldots, T_m$ come in a fixed order, and the order is part of the tree. Two ordered trees are the same only if the roots have the same degree and the subtrees agree in order, one by one. A forest is an ordered set of zero or more disjoint trees. In this book, trees are ordered unless the text says otherwise.
 
 Node: 2.3-def-ordered · Lean: not yet stated
 
-*Explanation.* A computer stores the subtrees in some order, and the order cannot be avoided. So the ordered tree is the normal case. A forest and a tree are almost the same thing. If the root of a tree is deleted, the subtrees form a forest. If one new node is placed above the trees of a forest, the result is a tree. The first operation applied to the running example gives the forest of three trees $Q(T\ U(X))$, $R$ and $S(V\ W(Y\ Z))$ with $10$ nodes.
+For that reason the ordered tree is the normal case. A tree and a forest are almost the same thing: deleting the root of a tree leaves a forest, and placing one new node above the trees of a forest gives a tree. The first operation applied to the running example gives the forest of three trees $Q(T\ U(X))$, $R$ and $S(V\ W(Y\ Z))$, which has $10$ nodes.
 
-*Example.* A tree with four nodes is a root and a forest of three nodes. There are five such forests, so there are five ordered trees with four nodes. They are drawn below.
+To see what the order adds, count the trees with four nodes. Such a tree is a root over a forest of three nodes, and there are five of these forests, so there are five ordered trees with four nodes, drawn below.
 
 ```text
 (a)       (b)       (c)       (d)       (e)
@@ -142,25 +150,29 @@ Node: 2.3-def-ordered · Lean: not yet stated
                                            x
 ```
 
-The trees (b) and (c) are different ordered trees: in (b) the leaf comes first, in (c) the node with a child comes first. As unordered trees they are the same, so there are only four unordered trees with four nodes. A program listed all ordered trees with $n$ nodes for $n = 1, \ldots, 7$ and found $1, 1, 2, 5, 14, 42, 132$ of them. The unordered counts are $1, 1, 2, 4, 9, 20, 48$.
+The trees (b) and (c) differ as ordered trees: in (b) the leaf comes first, in (c) the node with a child comes first. As unordered trees they are the same, so there are only four unordered trees with four nodes. For $n = 1, \ldots, 7$ nodes, listing the trees gives $1, 1, 2, 5, 14, 42, 132$ ordered trees and $1, 1, 2, 4, 9, 20, 48$ unordered ones, and the ordered counts are the Catalan numbers, which Section 2.3.4.4 derives.
+
+The Dewey decimal notation gives each node a name that records the whole path to it.
 
 **Definition C2.2.3.4 (Dewey decimal notation, TAOCP Section 2.3).** In a forest, the root of the $k$th tree gets the number $k$. If a node has the number $\alpha$ and degree $m$, its children get $\alpha.1, \alpha.2, \ldots, \alpha.m$, in the order of the subtrees.
 
 Node: 2.3-def-dewey · Lean: not yet stated
 
-*Explanation.* The number of a node is the list of child numbers on the way from the root. Four facts follow, each by induction on the level. First, the number of the parent of $\alpha.k$ is $\alpha$. Second, the numbers of the ancestors of a node are the prefixes of its number. Third, the level of a node is the number of its parts minus one in a tree, where the root has the number $1$. Fourth, sort the numbers by comparing their first parts, then their second parts, and so on, with a shorter number before every longer number that starts with it. This order lists the nodes in preorder: first the root, then the first subtree in preorder, then the second subtree, and so on. Proof of the fourth fact by induction on the size: the root $1$ comes first because it is a prefix of all other numbers. Any other number starts with $1.k$ for one $k$, and the numbers that start with $1.k$ are exactly the nodes of the subtree $T_k$, with $1.k$ in place of the root number. Those blocks for $k = 1, 2, \ldots, m$ come in this order, and inside each block the order is preorder by induction. $\square$ A finite nonempty set of numbers of the form $1.a_1.\cdots.a_k$, with $k \ge 0$ and positive parts, is the Dewey notation of a tree when it holds with each number $\alpha.m$ also $\alpha.(m-1)$ for $m > 1$ and $\alpha$ for $m = 1$. Exercise 14 asks to prove this.
+The number of a node is the list of child numbers on the way from the root, and four facts follow, each by induction on the level. The parent of $\alpha.k$ has the number $\alpha$. The ancestors of a node have the prefixes of its number as their numbers. In a tree, where the root has the number $1$, the level of a node is the number of parts of its number minus one. And if the numbers are sorted by comparing first parts, then second parts, and so on, with a shorter number before every longer number that starts with it, the nodes come out in preorder: the root, then the first subtree in preorder, then the second, and so on.
 
-*Example 1.* The numbers of the running example are in the table above. Listed in sorted order they are $1$, $1.1$, $1.1.1$, $1.1.2$, $1.1.2.1$, $1.2$, $1.3$, $1.3.1$, $1.3.2$, $1.3.2.1$, $1.3.2.2$. This is the order $P, Q, T, U, X, R, S, V, W, Y, Z$, which is the order of the indented list and of the nodes in the parenthesis string. A program sorted the numbers and found this order. The proper ancestors of $1.3.2.1$ are the prefixes $1.3.2$, $1.3$ and $1$, which are $W$, $S$ and $P$.
+The fourth fact is the one with content, and the idea of its proof is that a subtree occupies a block of consecutive numbers. The root $1$ comes first because it is a prefix of all the others. Any other number starts with $1.k$ for one $k$, and the numbers that start with $1.k$ are exactly those of the subtree $T_k$, with $1.k$ in place of the root number. The blocks for $k = 1, 2, \ldots, m$ come in this order, and inside each block the order is preorder by induction on the size. $\square$ Conversely, a finite nonempty set of numbers $1.a_1.\cdots.a_k$ with $k \ge 0$ and positive parts is the Dewey notation of a tree when it contains, with each number $\alpha.m$, the number $\alpha.(m-1)$ if $m > 1$ and $\alpha$ if $m = 1$. Exercise 14 asks for the proof.
 
-*Example 2.* A table with two rows and three columns is a tree of nine nodes. The root is the table. It has two children, the rows, and each row has three children, the entries. The entry in row 2, column 3 has the number $1.2.3$. The tree keeps the rows as subtrees, but the columns are not subtrees of anything, so the tree shows the rows and does not show the columns.
+In the running example the numbers, in sorted order, are $1$, $1.1$, $1.1.1$, $1.1.2$, $1.1.2.1$, $1.2$, $1.3$, $1.3.1$, $1.3.2$, $1.3.2.1$, $1.3.2.2$. This is the order $P, Q, T, U, X, R, S, V, W, Y, Z$, which is the order of the indented list and of the labels in the parenthesis string. The proper ancestors of $1.3.2.1$ are the prefixes $1.3.2$, $1.3$ and $1$, which are $W$, $S$ and $P$.
+
+Dewey numbers also show what a tree can and cannot express. A table with two rows and three columns is a tree of nine nodes: the table is the root, the rows are its two children, and each row has three entries as children. The entry in row 2, column 3 has the number $1.2.3$. The rows are subtrees, but no column is a subtree of anything, so the tree remembers the rows and forgets the columns.
+
+A tree has no empty case and no way to say which side a lone subtree is on. The binary tree is built to say both.
 
 **Definition C2.2.3.5 (binary tree, TAOCP Section 2.3).** A binary tree is a finite set of nodes that is either empty, or it has a root and two disjoint binary trees, the left subtree and the right subtree of the root.
 
 Node: 2.3-def-binary · Lean: not yet stated
 
-*Explanation.* A binary tree is not a special case of a tree. It is a different notion. It can be empty, and a tree cannot. A node with one subtree must say whether the subtree is on the left or on the right, and a tree has no such choice. The definition is the type of a pointer structure with two links, which Section 2.3.1 uses.
-
-*Example.* The binary trees with three nodes are the five below, drawn with the root on top.
+A binary tree is therefore not a special case of a tree but a different notion: it can be empty, and a node with one subtree must say whether the subtree is on the left or on the right. The definition is the type of a pointer structure with two links, which Section 2.3.1 uses. The binary trees with three nodes are the five below, drawn with the root on top.
 
 ```text
 (a)       (b)       (c)       (d)       (e)
@@ -171,13 +183,15 @@ x         x          x          x           x
     x     x                     x       x
 ```
 
-In (a) the root has only a right child, and that child has only a right child. In (b) the root has a right child that has a left child. In (c) the root has two children. In (d) the root has a left child that has a right child. In (e) the root has a left child that has a left child. A program that lists all binary trees with $n$ nodes found $1, 1, 2, 5, 14, 42, 132, 429$ of them for $n = 0, \ldots, 7$. These are the same numbers as the ordered trees with $n + 1$ nodes. A one-to-one map between the two classes is the main subject of Section 2.3.2.
+In (a) the root has only a right child, and that child has only a right child. In (b) the root has a right child that has a left child. In (c) the root has two children. In (d) the root has a left child that has a right child. In (e) the root has a left child that has a left child. For $n = 0, \ldots, 7$ nodes there are $1, 1, 2, 5, 14, 42, 132, 429$ binary trees, which are the numbers of ordered trees with $n + 1$ nodes. A one-to-one map between the two classes is the main subject of Section 2.3.2.
+
+The smallest case of the difference between trees and binary trees is the next one.
 
 **Example C2.2.3.6 (two binary trees that are one tree, TAOCP eq. 2.3(1)).** A root with one node on its left and a root with one node on its right are two different binary trees, and as trees both have a root with one child.
 
 Node: 2.3-(1) · Lean: not yet stated
 
-*Explanation.* The first of the two has the root with an empty right subtree. The second has the root with an empty left subtree. The two sets of nodes are the same, but the subtrees differ. This is the smallest case of the rule that a binary tree has more information than the tree of its nodes.
+The first has the root with an empty right subtree, the second the root with an empty left subtree. The two sets of nodes are the same but the subtrees differ, so a binary tree carries more information than the tree on its nodes.
 
 ```text
     x             x
@@ -185,7 +199,9 @@ Node: 2.3-(1) · Lean: not yet stated
   x                 x
 ```
 
-*Example.* Forget the difference between left and right in the five binary trees with three nodes. Four of them, (a), (b), (d) and (e), become the chain of three nodes, and (c) becomes the root with two children. So the chain has four binary versions and the root with two children has one, and $4 + 1 = 5$ agrees with the list.
+Counting makes the loss exact. Forget left and right in the five binary trees with three nodes. Four of them, (a), (b), (d) and (e), become the chain of three nodes, and (c) becomes the root with two children. So the chain has four binary versions and the root with two children has one, and $4 + 1 = 5$ agrees with the list.
+
+The most common tree in a program is the one that a formula makes.
 
 **Example C2.2.3.7 (a formula as a tree, TAOCP eq. 2.3(2)).** The formula $p(q + r/s) - t$ has an operator at each internal node and a name at each leaf. The subtraction is the root, and its children are the product and $t$. The product has the children $p$ and the sum. The sum has the children $q$ and the quotient, and the quotient has the children $r$ and $s$.
 
@@ -203,7 +219,7 @@ Node: 2.3-(2) · Lean: not yet stated
           r   s
 ```
 
-*Explanation.* The order of the operations is in the tree, so the formula needs no brackets. The tree has nine nodes, five leaves and four operators. The leaves are the names $p, q, r, s, t$ and the operators have degree $2$. A postorder walk, which visits the children before the node, gives $p\ q\ r\ s\ /\ +\ *\ t\ -$, and Section 2.3.1 defines the walk. Read with a stack, this string computes the value. Take $p = 2$, $q = 3$, $r = 8$, $s = 4$ and $t = 1$. The state of the stack after each symbol is in the table, which a program checked.
+The tree holds the order of the operations, so the formula needs no brackets. It has nine nodes: five leaves, the names $p, q, r, s, t$, and four operators of degree $2$. A postorder walk, which visits the children before the node (Section 2.3.1 defines it), gives $p\ q\ r\ s\ /\ +\ *\ t\ -$, and a stack evaluates this string: a name pushes its value, and an operator replaces the top two values by the result. With $p = 2$, $q = 3$, $r = 8$, $s = 4$ and $t = 1$ the stack goes through the states of the table.
 
 | Symbol | Stack after the symbol |
 |---|---|
@@ -217,15 +233,17 @@ Node: 2.3-(2) · Lean: not yet stated
 | $t$ | 10, 1 |
 | $-$ | 9 |
 
-The value is $2(3 + 8/4) - 1 = 9$. The tree and the string have the same information, since a string of this form has only one tree.
+The value is $2(3 + 8/4) - 1 = 9$. Since a string of this form determines a single tree, the string and the tree hold the same information.
+
+Not every structure of the programs is a tree, and the last definition of the section marks the boundary.
 
 **Definition C2.2.3.8 (List, TAOCP eq. 2.3(3)).** An atom is an object of the universe of the program that is not a List. A List is a finite sequence of zero or more elements, and each element is an atom or a List. The index notation $L[i]$ is the $i$th element of $L$, and $L[i, j]$ means $(L[i])[j]$.
 
 Node: 2.3-(3) · Lean: not yet stated
 
-*Explanation.* A forest is a special case of a List, with the Lists as the trees. The big difference is that Lists may overlap: the same sub-List may be an element of two Lists, and a List may contain itself. The overlap cannot be drawn as a tree, since the trees of a forest are disjoint. Section 2.3.5 studies Lists and their storage.
+A forest is a special case of a List, with Lists as the trees. The difference is that Lists may overlap: the same sub-List may be an element of two Lists, and a List may contain itself. This cannot be drawn as a tree, because the trees of a forest are disjoint. Section 2.3.5 studies Lists and their storage.
 
-*Example.* Let $L = (a, (b, (c)), (), d)$. It has four elements: the atom $a$, the List $(b, (c))$, the empty List $()$ and the atom $d$. Then $L[2] = (b, (c))$, $L[2, 2] = (c)$, $L[2, 2, 1] = c$ and $L[4] = d$. The tree of $L$ has the List $L$ as the root with four children. Below the root it has the List $(b, (c))$ with the children $b$ and $(c)$, and $(c)$ has the child $c$. The tree has $8$ nodes: $L$, $a$, $(b, (c))$, $b$, $(c)$, $c$, $()$ and $d$. A program checked the indices by a nested array. For the List $M = (a, M)$, the element $M[2]$ is $M$ again. It has infinitely many levels, so it is not a tree.
+Let $L = (a, (b, (c)), (), d)$. It has four elements: the atom $a$, the List $(b, (c))$, the empty List $()$ and the atom $d$. Then $L[2] = (b, (c))$, $L[2, 2] = (c)$, $L[2, 2, 1] = c$ and $L[4] = d$. The tree of $L$ has $L$ as the root with four children, the List $(b, (c))$ has the children $b$ and $(c)$, and $(c)$ has the child $c$, so the tree has $8$ nodes: $L$, $a$, $(b, (c))$, $b$, $(c)$, $c$, $()$ and $d$. For the List $M = (a, M)$, by contrast, the element $M[2]$ is $M$ again, so it has infinitely many levels and is not a tree.
 
 ### Algorithms and programs
 
@@ -233,7 +251,7 @@ Section 2.3 has no algorithm. The scan of the parentheses in The ideas is a smal
 
 ### The exercises
 
-The table has the 22 exercises of Section 2.3. The Kind column is the kind that X1 gives to its solution.
+The first exercises test the definitions directly. Exercises 1 and 2 count the trees on three labeled nodes, ordered and unordered, and Exercise 3 proves the unique path to the root, the model for the later proofs. Exercises 4, 5, 6, 7, 13 and 17 are on the words and the Dewey numbers: levels, siblings, cousins, the path of a node and the parent of a node. Exercises 8 and 9 are one-line tests of the definition of the binary tree, and Exercise 15 gives names to the nodes of a binary tree. Exercises 10, 11 and 12 turn to nested sets and partial orders, and Exercise 11 extends trees to infinite sets. Exercise 14 proves the closed-set form of Dewey notation. Exercise 16 draws two formulas, and Exercises 18 and 19 are on the index notation of Lists. Exercise 20 shows that a 0-2-tree has an odd number of nodes and links the 0-2-trees to binary trees, a step toward Section 2.3.2. Exercise 21 counts the leaves from the degrees, and Exercise 22 draws a binary tree by splitting a rectangle.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
@@ -260,12 +278,10 @@ The table has the 22 exercises of Section 2.3. The Kind column is the kind that 
 | 2.3-21 | 22 | M | K3 | not yet stated | X1, Exercise 2.3-21 |
 | 2.3-22 | 21 | ▶ | informal | not yet stated | X1, Exercise 2.3-22 |
 
-Exercises 1 and 2 count the trees on three labeled nodes, ordered and unordered, and they are the first test of the definitions. Exercise 3 proves the unique path to the root, the model of the later proofs. Exercises 4, 5, 6, 7, 13 and 17 are on the words and the Dewey numbers: levels, siblings, cousins, the path of a node and the parent of a node. Exercises 8 and 9 are one-line tests of the definition of the binary tree. Exercises 10, 11 and 12 are on nested sets and partial orders, and exercise 11 extends trees to infinite sets. Exercise 14 proves the closed-set form of Dewey notation. Exercise 15 gives names to the nodes of a binary tree. Exercise 16 draws two formulas. Exercises 18 and 19 are on the index notation of Lists. Exercise 20 shows that a 0-2-tree has an odd number of nodes and links the 0-2-trees to binary trees, a step toward Section 2.3.2. Exercise 21 counts the leaves from the degrees. Exercise 22 draws a binary tree by a split of a rectangle.
-
 ### Lean
 
-The repository tamnd/taocp-lean has no declaration for Section 2.3, so no item here is stated in Lean. Mathlib has a type `Tree` of binary trees, in the form of this section: the empty tree, and a node with a left and a right subtree. It also has the function `catalan`, which counts the binary trees with $n$ nodes. The chapter does not use these names in a proof. A tree with any number of children is a different type, and it would be defined as a root with a list of trees.
+None of the definitions of this section is stated in Lean yet; they are plain finite combinatorics, and the work lies in the algorithms of the later sections. Mathlib has an inductive type of binary trees in the form of Definition C2.2.3.5, either empty or a node with a left and a right subtree, and its Catalan numbers count the binary trees with $n$ nodes. A tree with any number of children is a different type, and it would be defined as a root with a list of trees.
 
 ### Notes and history
 
-The word tree was used for these graphs by Cayley in 1857, who counted them. The drawings with the root at the top came from the habit of writing downward. The book says that its author changed from a root at the bottom to a root at the top after two years of work. The Dewey decimal notation takes its name from the library scheme of the nineteenth century, and the method of numbering the sections of the book is an example of it. The count of $2.3.4.4$ gives the numbers $1, 1, 2, 5, 14, 42, \ldots$ of this chapter in closed form.
+Cayley used the word tree for these graphs in 1857, when he counted them. The picture with the root on top comes from the habit of writing downward, and the book remarks that its author moved from the root at the bottom to the root at the top after long work. The Dewey decimal notation takes its name from the library scheme of the nineteenth century, and the numbering of the sections of the book is an example of it. Section 2.3.4.4 gives the numbers $1, 1, 2, 5, 14, 42, \ldots$ of this section in closed form.
