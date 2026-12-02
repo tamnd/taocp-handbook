@@ -31,7 +31,7 @@ The type matters most for subtraction and division, which behave differently in 
 
 **Example P0.4.1.** In `ℕ`, subtraction cannot go below 0, so `3 - 5 = 0`; in `ℤ`, `3 - 5 = -2`. Division in `ℕ` rounds down: `7 / 2 = 3`. This is the first thing to check when a statement about binomial coefficients contains $n - k$. The project writes such statements over `ℤ` or `ℚ`, or it says why the subtraction cannot go below 0 (spec 06.1).
 
-**Example P0.4.2.** In Lean, division by zero gives zero: `(5 : ℚ) / 0 = 0`. This is a convention, not a theorem of arithmetic, but it is a convenient one. It makes Knuth's rule $x \bmod 0 = x$ come out by itself: the project defines `TAOCP.kmod x y` as $x - y\lfloor x/y \rfloor$, and for $y = 0$ this is $x - 0 = x$.
+**Example P0.4.2.** In Lean, division by zero gives zero: `(5 : ℚ) / 0 = 0`. This is a convention, not a theorem of arithmetic: it makes division defined everywhere, so that a statement needs no side condition $y \ne 0$ merely to make sense. It also makes Knuth's rule $x \bmod 0 = x$ come out by itself: the project defines `TAOCP.kmod x y` as $x - y\lfloor x/y \rfloor$, and for $y = 0$ this is $x - 0 = x$.
 
 ### Functions
 
@@ -39,7 +39,7 @@ A function from `ℕ` to `ℚ` has the type `ℕ → ℚ`. Lean applies a functi
 
 **Example P0.4.3.** Mathlib defines the harmonic numbers as a function `harmonic : ℕ → ℚ`, so `harmonic 3` is $H_3 = 1 + \frac12 + \frac13 = \frac{11}{6}$.
 
-**Example P0.4.4.** `Nat.fib 10` is the Fibonacci number $F_{10} = 55$. Mathlib's function takes only natural numbers, so the project adds `TAOCP.fibInt : ℤ → ℤ` for Knuth's $F_n$ with negative $n$.
+**Example P0.4.4.** A function of Mathlib can be narrower than Knuth's. `Nat.fib 10` is the Fibonacci number $F_{10} = 55$, but `Nat.fib` takes only natural numbers, so the project adds `TAOCP.fibInt : ℤ → ℤ` for Knuth's $F_n$ with negative $n$.
 
 ### Theorems
 
@@ -54,7 +54,7 @@ Read it as: "For every natural number $n$, the sum of $\binom{n}{m}$ over $m$ fr
 
 ### Quantifiers and connectives
 
-Claims are built from a handful of connectives, which correspond to the logical words of an ordinary proof.
+A claim with more than one clause is built from the logical words of an ordinary proof, and Lean has one symbol for each.
 
 | Lean | Meaning |
 |---|---|
@@ -68,7 +68,7 @@ Claims are built from a handful of connectives, which correspond to the logical 
 
 **Example P0.4.5.** Mathlib has the theorem `Nat.exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Nat.Prime p`. It reads: "for every $n$, there is a prime $p$ with $n \le p$". Since $n$ is arbitrary, this says that there are infinitely many primes.
 
-**Example P0.4.6.** The statement `∀ n : ℕ, 0 < n → n.factorial ≥ n` reads: "for every natural number $n$, if $n > 0$ then $n! \ge n$". The arrow after a hypothesis means "if ... then".
+**Example P0.4.6.** A hypothesis appears as the left side of an arrow. The statement `∀ n : ℕ, 0 < n → n.factorial ≥ n` reads: "for every natural number $n$, if $n > 0$ then $n! \ge n$".
 
 ### Sums and products
 
@@ -81,6 +81,6 @@ theorem Finset.sum_range_id_mul_two (n : ℕ) :
 
 The left side is the sum $0 + 1 + \cdots + (n-1)$ doubled, and the claim is that it equals $n(n-1)$. The subtraction $n - 1$ is taken in `ℕ`, so for $n = 0$ it is $0$ and both sides are 0.
 
-**Example P0.4.7.** For $n = 5$, the left side is $(0+1+2+3+4) \cdot 2 = 20$ and the right side is $5 \cdot 4 = 20$.
+**Example P0.4.7.** A small case is the quickest check that you have read a statement correctly. For $n = 5$, the left side is $(0+1+2+3+4) \cdot 2 = 20$ and the right side is $5 \cdot 4 = 20$.
 
-**Example P0.4.8.** Knuth writes sums such as $\sum_{1 \le k \le n} a_k$. In Lean this is `∑ k ∈ Finset.Icc 1 n, a k`, where `Finset.Icc 1 n` is the set $\{1, \ldots, n\}$. Always check the range of a sum: `range n` starts at 0 and stops before $n$, while `Icc 1 n` starts at 1 and stops at $n$.
+**Example P0.4.8.** The commonest slip in translating a sum is its range. Knuth writes sums such as $\sum_{1 \le k \le n} a_k$. In Lean this is `∑ k ∈ Finset.Icc 1 n, a k`, where `Finset.Icc 1 n` is the set $\{1, \ldots, n\}$. Always check the range of a sum: `range n` starts at 0 and stops before $n$, while `Icc 1 n` starts at 1 and stops at $n$.

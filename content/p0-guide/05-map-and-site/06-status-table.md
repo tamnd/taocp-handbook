@@ -9,7 +9,7 @@ reviewed_by: []
 ---
 ## The status table
 
-The status table is the first item of the learner kit (spec 11.6). For each chapter of TAOCP it shows how many items the project has stated, checked and proved. The builder of the handbook writes it at each release from the records, and nobody types a number into it.
+Before you start a chapter of TAOCP with the handbook, it helps to know how much of it the project can vouch for. The status table, the first item of the learner kit (spec 11.6), answers that: for each chapter it shows how many items the project has stated, checked and proved. The builder of the handbook writes it at each release from the records, and nobody types a number into it.
 
 ### The layout
 
@@ -33,7 +33,7 @@ A cell of the form $a / b / c$ gives three counts: $a$ nodes in all, $b$ of them
 2. Look at the date. Each table gives the edition of the map that it was built from, and a table from an older release can be months behind the site.
 3. Compare with the site. The page `/levels/` shows the same counts from the same records, and if the table of a release and the site differ, the site is newer.
 
-**Example P0.5.24.** Volumes 1 to 4B have 5,359 exercises (Chapter 2). Suppose that a table shows 4,000 of them at least `faithful`, 3,000 `proved`, 200 `proved-native` and 100 `proved-mod` (invented numbers). The correct summary is "3,000 proved, 200 proved with compiled evaluation, 100 proved under named hypotheses, out of 5,359". The summary "3,300 proved" is wrong.
+**Example P0.5.24.** The first rule matters most in a summary of the whole book. The edition `c97f505` of the map has 5,372 exercise nodes, one for each exercise of Volumes 1 to 4B that its index found. Suppose that a table built from it shows 4,000 of them at least `faithful`, 3,000 `proved`, 200 `proved-native` and 100 `proved-mod` (invented numbers). The correct summary is "3,000 proved, 200 proved with compiled evaluation, 100 proved under named hypotheses, out of 5,372". The summary "3,300 proved" hides what 300 of the proofs trust, and so it is wrong.
 
 ### Things to try
 

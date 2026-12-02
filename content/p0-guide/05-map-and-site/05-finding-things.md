@@ -9,7 +9,7 @@ reviewed_by: []
 ---
 ## Finding things on the site
 
-The site shows the map, the Lean files and the handbook together. Every page that names an item of TAOCP gives its section and its number, so that you can go back to the book, and no page holds the text of the book. The pages that a reader uses most are these (spec 12.3).
+The site shows the map, the Lean files and the handbook together, so that an item of TAOCP leads to its statement, its proof and its commentary. Every page that names an item gives its section and its number, so that you can go back to the book, and no page holds the text of the book. The pages that a reader uses most are these (spec 12.3).
 
 ### The main pages
 
@@ -29,18 +29,20 @@ The site shows the map, the Lean files and the handbook together. Every page tha
 
 The home page has a row of doors, one for each kind of visitor: a reader of the book, a student, a teacher, a Lean user, a person who found an error, and a program.
 
+Two common errands show how the pages fit together.
+
 **Example P0.5.18.** You are reading Section 1.2.6 and want to try exercise 10. Go to `/ex/1.2.6/10/`. The page shows the rating M25, the triangle that marks a recommended exercise, the kind and the status. The hints are folded; open them one at a time, as Section 3.3 suggests. The full solution is behind one more click.
 
 **Example P0.5.19.** You see the Lean name `TAOCP.S1_2_6.eq21` in a handbook section and want to know what uses it. Search for the name and the search finds the node. Its page has the list "used by", with each node and its status.
 
 ### Following a path
 
-The reading paths of Section 3.2 are on the site at `/learn/paths/`. Each path is a list of chapters with a checkbox for each.
+A longer course of study needs more than single pages. The reading paths of Section 3.2 are on the site at `/learn/paths/`, each as a list of chapters with a checkbox for each.
 
 **Example P0.5.20.** A reader on the Volume 1 course path opens `/learn/paths/`, chooses that path, and sees P0 Ch. 1 to 3, then P2 Ch. 1 to 8, then P7 Ch. 1 to 7, then the companion chapters. Each line links to the chapter in the handbook.
 
-**Example P0.5.21.** A reader who knows *Concrete Mathematics* chooses the path for such readers. It skips P2, which that reader already knows, and starts with P0 and P7.
+**Example P0.5.21.** A path can also skip what a reader already has. A reader who knows *Concrete Mathematics* chooses the path for such readers. It skips P2, which that reader already knows, and starts with P0 and P7.
 
 ### What a page never does
 
-A page never claims more than the status (spec 12.6). "Solved" on an exercise page means `proved` or `proved-native`, and a `proved-native` node always shows its label. Every number on the site comes from a record that a program wrote. A page of the handbook that is not `reviewed` carries a banner saying that it is a draft.
+Whatever page you land on, one rule holds: it never claims more than the status (spec 12.6). "Solved" on an exercise page means `proved` or `proved-native`, and a `proved-native` node always shows its label. Every number on the site comes from a record that a program wrote. A page of the handbook that is not `reviewed` carries a banner saying that it is a draft.

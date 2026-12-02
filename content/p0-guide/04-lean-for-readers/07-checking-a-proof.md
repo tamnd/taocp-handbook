@@ -19,11 +19,11 @@ You do not have to take the site's word for anything. The Lean files are public,
 4. Build the project: `lake build`. This compiles the files of `TAOCP`. When it ends with no error, the Lean kernel on your machine has checked every proof in the main tree.
 5. Check the escape hatches: `sh scripts/scan.sh`. It looks for `sorry`, a new `axiom`, `native_decide` and the other forbidden forms outside the allowed files. It prints nothing and exits with code 0 when the tree is clean.
 
-The project is pinned to Lean v4.36.0 and Mathlib v4.36.0 (spec 09.3). The file `lean-toolchain` holds the version, and `lake-manifest.json` holds the exact commit of Mathlib. Leave both alone: a different version of Mathlib may rename lemmas, and then some files do not build.
+The steps rely on fixed versions of Lean and Mathlib. The project is pinned to Lean v4.36.0 and Mathlib v4.36.0 (spec 09.3). The file `lean-toolchain` holds the version, and `lake-manifest.json` holds the exact commit of Mathlib. Leave both alone: a different version of Mathlib may rename lemmas, and then some files do not build.
 
 ### Checking one theorem
 
-To check one theorem, write a small file at the top of the folder, for example `Check.lean`:
+A full build checks everything; usually you want one theorem, and for that you write a small file at the top of the folder, for example `Check.lean`:
 
 ```lean
 import TAOCP
@@ -38,11 +38,11 @@ The command `#eval` computes a value, and a computation is a good way to see why
 
 **Example P0.4.32.** Knuth defines $x \bmod y$ so that the result has the sign of $y$. So $7 \bmod -3 = 7 - (-3)\lfloor 7/(-3) \rfloor = 7 - (-3)(-3) = -2$, and the line `#eval TAOCP.kmod (7 : ℚ) (-3)` prints `-2`. The integer `%` of Lean is `Int.emod`, whose result is never negative, so `(7 : ℤ) % (-3) = 1`. Lean also has `Int.fmod`, and `Int.fmod 7 (-3)` gives `-2`, as Knuth does. That is why the project has its own `TAOCP.kmod`.
 
-**Example P0.4.33.** For a positive divisor the three agree: $-7 \bmod 3 = -7 - 3\lfloor -7/3 \rfloor = -7 - 3(-3) = 2$, and `(-7 : ℤ) % 3` and `Int.fmod (-7) 3` are also 2. The lemma `TAOCP.kmod_intCast_natCast` states that `TAOCP.kmod` and `%` agree when the divisor is a natural number.
+**Example P0.4.33.** The difference lies only in the sign of the divisor. For a positive divisor the three agree: $-7 \bmod 3 = -7 - 3\lfloor -7/3 \rfloor = -7 - 3(-3) = 2$, and `(-7 : ℤ) % 3` and `Int.fmod (-7) 3` are also 2. The lemma `TAOCP.kmod_intCast_natCast` states that `TAOCP.kmod` and `%` agree when the divisor is a natural number.
 
 ### What to do when a build fails
 
-A failed build on the pinned versions is a bug of the project. Note the file, the line and the error, and open an issue in `tamnd/taocp-lean`. Section 3.6 says how to report a mistake in the handbook itself.
+On the pinned versions every file should build, so a failure there is a bug of the project and not of your machine. Note the file, the line and the error, and open an issue in `tamnd/taocp-lean`. Section 3.6 says how to report a mistake in the handbook itself.
 
 ### Things to try
 

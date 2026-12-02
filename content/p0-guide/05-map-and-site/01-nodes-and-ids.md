@@ -49,11 +49,11 @@ The spec also writes references in a shorter form, such as `1.2.6-eq21` and `1.1
 
 **Example P0.5.1.** A reader of Section 1.2.6 meets a reference to equation (21). On the site, a search for `1.2.6-(21)` finds the node, and its page shows the tag, the Lean name `TAOCP.S1_2_6.eq21` and the status. The three names belong together: the book number, the reference and the Lean name.
 
-**Example P0.5.2.** Suppose that a later printing adds a new exercise before exercise 10, so that the old exercise 10 becomes exercise 11. The reference of the node changes to `1.2.6-11`, and so does the field that records the printing, but the tag stays the same. A link that uses the tag still goes to the right node.
+**Example P0.5.2.** The tag earns its place when the book changes. Suppose that a later printing adds a new exercise before exercise 10, so that the old exercise 10 becomes exercise 11. The reference of the node changes to `1.2.6-11`, and so does the field that records the printing, but the tag stays the same. A link that uses the tag still goes to the right node.
 
 ### What a node file holds
 
-A node is a small file of data in `blueprint/nodes/` of the repository `tamnd/taocp`. Here is a real node of the edition `c97f505`, the node of exercise 1.2.6-10:
+Behind the two names is a small file of data in `blueprint/nodes/` of the repository `tamnd/taocp`, and reading one real file is the quickest way to see what the map knows about an item. Here is the node of exercise 1.2.6-10 in the edition `c97f505`:
 
 ```yaml
 tag: TAFN06QKX0
@@ -70,7 +70,7 @@ printing: V1 3rd ed.
 
 The tag and the reference name the node. The kind says that it is an exercise, and the volume, the section and the number place it in the book. The rating is copied from the book. The pages give where the section and its answers are, and the printing says which copy of the book the record was read from (Section 1.4). The file holds no text of the exercise.
 
-Further fields are added to a node as the work on it goes on (spec 08.3). The full form looks like this, with invented values:
+That is all the map knows about an exercise before anyone works on it. Further fields are added as the work goes on (spec 08.3), and the full form looks like this, with invented values:
 
 ```yaml
 exkind: K1
@@ -83,6 +83,8 @@ lean:
 ```
 
 The `exkind` is the kind of exercise of Section 2.5. The `summary` describes the exercise in at most two sentences, in the project's own words, and never quotes the book. The `uses` field lists the tags of the nodes that its proof uses (Section 5.3), and the `lean` field gives the Lean names of Section 4.3. A K1 exercise has no `answer`. The status is not in the file: a program computes it, and nobody writes it by hand.
+
+Two kinds of node lack some of these fields, and each lacks them for a reason.
 
 **Example P0.5.3.** A node of kind `informal` has no `lean` field and no `exkind`. Its file gives a reason why no faithful statement exists, and two people accept the reason. An exercise that asks for an opinion, such as "which algorithm of this chapter do you like best", is `informal`.
 

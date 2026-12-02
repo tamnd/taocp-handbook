@@ -24,9 +24,9 @@ A black box is a debt: the reader must trust it, and the Lean proofs that use it
 
 The handbook never uses a black box to skip a proof that it can give. A result that the prerequisite volumes prove is not a black box, however long its proof.
 
-**Example P0.6.1.** Stirling's formula, $n! \sim \sqrt{2\pi n}\,(n/e)^n$, is used all over TAOCP, and it is not a black box. P5 proves it, and Mathlib has it: the theorem `Stirling.tendsto_stirlingSeq_sqrt_pi` says that $n!/(\sqrt{2n}\,(n/e)^n)$ tends to $\sqrt{\pi}$.
+**Example P0.6.1.** A result used everywhere is not for that reason a black box. Stirling's formula, $n! \sim \sqrt{2\pi n}\,(n/e)^n$, is used all over TAOCP, and it is not a black box. P5 proves it, and Mathlib has it: the theorem `Stirling.tendsto_stirlingSeq_sqrt_pi` says that $n!/(\sqrt{2n}\,(n/e)^n)$ tends to $\sqrt{\pi}$.
 
-**Example P0.6.2.** The Euler-Maclaurin formula with an explicit remainder gives, among much else, $H_n = \ln n + \gamma + \frac{1}{2n} - \frac{1}{12n^2} + \epsilon_n$ with $0 < \epsilon_n < \frac{1}{120n^4}$. For $n = 10$ the four main terms give 2.9289674, while $H_{10} = 2.9289683$. The difference is $8.29 \times 10^{-7}$, just below $\frac{1}{120 \cdot 10^4} = 8.33 \times 10^{-7}$, so the bound is nearly sharp. P5 proves the formula in the handbook, but Mathlib has no Euler-Maclaurin formula. The Lean side may therefore need it as a named hypothesis until somebody proves it in Lean, and then it is a black box for Lean and not for the reader.
+**Example P0.6.2.** The two sides of a black box can part ways. The Euler-Maclaurin formula with an explicit remainder gives, among much else, $H_n = \ln n + \gamma + \frac{1}{2n} - \frac{1}{12n^2} + \epsilon_n$ with $0 < \epsilon_n < \frac{1}{120n^4}$. For $n = 10$ the four main terms give 2.9289674, while $H_{10} = 2.9289683$. The difference is $8.29 \times 10^{-7}$, just below $\frac{1}{120 \cdot 10^4} = 8.33 \times 10^{-7}$, so the bound is nearly sharp. P5 proves the formula in the handbook, but Mathlib has no Euler-Maclaurin formula. The Lean side may therefore need it as a named hypothesis until somebody proves it in Lean, and then it is a black box for Lean and not for the reader.
 
 ### Black boxes and trust
 

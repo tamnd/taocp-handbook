@@ -25,11 +25,11 @@ Lean answers in one of two forms: either "the theorem does not depend on any axi
 'TAOCP.S1_2_6.Ex42.solved' depends on axioms: [propext, Classical.choice, Quot.sound]
 ```
 
-The theorem named here is only an example, and its solution may not exist. What the line shows is the form of what Lean prints.
+The theorem named here stands for any solution, and this one may not exist; the line shows only the form of the answer.
 
 ### The three standard axioms
 
-Almost every proof in Mathlib uses three axioms, and the project accepts exactly these three for the status `proved`.
+The three names in that line are not a warning. Almost every proof in Mathlib uses them, and the project accepts exactly these three for the status `proved`.
 
 | Axiom | What it says, in plain words |
 |---|---|
@@ -40,6 +40,8 @@ Almost every proof in Mathlib uses three axioms, and the project accepts exactly
 From `Classical.choice`, Lean derives the law of the excluded middle: every statement is true or false. From `Quot.sound`, it derives that two functions with the same values are equal. Ordinary mathematics uses both facts constantly, often without notice, so a list containing some or all of the three is normal.
 
 ### What other entries mean
+
+Anything else in the list changes the status, and each kind of entry has its own meaning.
 
 | Entry in the list | Meaning | Status |
 |---|---|---|
@@ -68,7 +70,7 @@ theorem t5 (n : Nat) : n + 0 = n := by sorry
 
 The proofs of `t1` and `t3` are computations in the kernel and need no axiom. The excluded middle in `t2` needs all three. And `t5` is not proved at all, even though Lean accepts the file with a warning.
 
-**Example P0.4.24.** Suppose that a solution file you are reading gives its theorem the list `[propext, Classical.choice, Quot.sound, TAOCP.myFact]`. The file then declares a new axiom called `myFact`, and the proof proves nothing until `myFact` is proved. The CI of the project fails on a new `axiom`, so this cannot happen in the main tree; but it can happen in a file that somebody sends you, and the check takes ten seconds.
+**Example P0.4.24.** The check matters most for a file from outside the project. Suppose that a solution file you are reading gives its theorem the list `[propext, Classical.choice, Quot.sound, TAOCP.myFact]`. The file then declares a new axiom called `myFact`, and the proof proves nothing until `myFact` is proved. The CI of the project fails on a new `axiom`, so this cannot happen in the main tree; but it can happen in a file that somebody sends you, and ten seconds settle it.
 
 ### What the check does not tell you
 

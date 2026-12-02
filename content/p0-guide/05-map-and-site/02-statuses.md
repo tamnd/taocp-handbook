@@ -30,9 +30,9 @@ The status of a node tells a reader how far the project has come with it. A prog
 
 A typical formal node moves down the list: `unclassified`, then `unstated`, then `stated`, then `faithful`, then one of the proved statuses. The other statuses are ends of their own.
 
-**Example P0.5.5.** Exercise 1.2.6-5 asks why a fact about powers of 11 holds (Section 2.6). Its node starts as `unclassified`. A role proposes the kind K1 and a person accepts it, so the node becomes `unstated`. The `stater` role writes the problem file, and the node becomes `stated`. After the fidelity battery and a signature it is `faithful`, and when the solution file builds with a clean list of axioms it is `proved`.
+**Example P0.5.5.** One exercise followed from start to finish shows who moves a node at each step. Exercise 1.2.6-5 asks why a fact about powers of 11 holds (Section 2.6). Its node starts as `unclassified`. A role proposes the kind K1 and a person accepts it, so the node becomes `unstated`. The `stater` role writes the problem file, and the node becomes `stated`. After the fidelity battery and a signature it is `faithful`, and when the solution file builds with a clean list of axioms it is `proved`.
 
-**Example P0.5.6.** A node can also move back. If a person changes the statement of a `faithful` node, the node returns to `stated` and the battery runs again. If a node that a proof uses loses its proof, the node that uses it drops from `proved` to `proved-mod`.
+**Example P0.5.6.** Because the status is computed and not written, a node can also move back. If a person changes the statement of a `faithful` node, the node returns to `stated` and the battery runs again. If a node that a proof uses loses its proof, the node that uses it drops from `proved` to `proved-mod`.
 
 ### Statuses that need care
 
@@ -48,4 +48,4 @@ Finally, `proved-native` and `proved-mod` are proofs, but each trusts something 
 
 **Example P0.5.7.** Suppose that the site shows 120 exercises of Section 1.2 as `proved`, 3 as `proved-native` and 2 as `proved-mod`. A sentence such as "125 exercises of Section 1.2 are proved" breaks the rules, because it hides what the last five proofs trust. A correct sentence is "120 proved, 3 proved with compiled evaluation, 2 proved under named hypotheses". These counts are invented.
 
-**Example P0.5.8.** In the handbook, a companion section never claims more than the status of its node (spec 11.3). If the node of a theorem is `stated`, the section may give a proof in words, but it says that the Lean proof is not done.
+**Example P0.5.8.** The same rule binds the prose of the handbook. A companion section never claims more than the status of its node (spec 11.3). If the node of a theorem is `stated`, the section may give a proof in words, but it says that the Lean proof is not done.
