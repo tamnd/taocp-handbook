@@ -6,29 +6,31 @@ requires: [P1, P2.3, P2.6]
 level: prereq
 kind: prereq
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## Orthogonality and binomial inversion
 
 ### Statement
 
-This section solves one kind of equation. A sequence $f(0), f(1), f(2), \dots$ is not known, but the sums $g(n) = \sum_k \binom{n}{k} f(k)$ are known for each $n \ge 0$. The answer is a formula for $f$ in terms of $g$, and it rests on one identity, the orthogonality relation. The same identity gives the $n$th difference of a function as a sum, and it shows that the $r$th difference of a polynomial of degree $r$ is a constant.
+Often a sequence $f(0), f(1), f(2), \dots$ is unknown, but the sums $g(n) = \sum_k \binom{n}{k} f(k)$ can be measured for each $n \ge 0$, and the task is to get $f$ back. Everything here rests on one identity, the orthogonality relation, which solves that task, gives the $n$th difference of a function as a sum, and shows that the $r$th difference of a polynomial of degree $r$ is a constant.
 
 **Theorem P2.7.18 (orthogonality).** Let $r$ be a nonnegative integer and let $n$ be an integer. Then
 $$\sum_k \binom{r}{k}\binom{k}{n}(-1)^{r-k} = [n = r].$$
 
 Lean: not in Mathlib in this form; the case $n = 0$ is `Int.alternating_sum_range_choose` (proved in Mathlib).
 
-*Proof.* This is the negated form of Section 7.1 with $s = 0$. The right side of that form is $\binom{0}{n-r}$, which is $1$ for $n = r$ and $0$ otherwise. $\square$
+*Proof.* This is the negated form of Section 7.1 with $s = 0$, whose right side is $\binom{0}{n-r}$, and that is $1$ for $n = r$ and $0$ otherwise. $\square$
 
-The sign $(-1)^{r-k}$ may also be written $(-1)^{k-r}$, since $r - k$ and $k - r$ have the same parity. The name comes from linear algebra. Let $P$ be the matrix with the entry $\binom{i}{j}$ in row $i$ and column $j$, for $0 \le i, j \le N$, and let $Q$ be the matrix with the entry $(-1)^{i-j}\binom{i}{j}$. The theorem says $QP = I$, the identity matrix. So $Q$ is the inverse of $P$.
+The sign $(-1)^{r-k}$ may also be written $(-1)^{k-r}$, since $r - k$ and $k - r$ have the same parity. The name comes from linear algebra. Let $P$ be the matrix with the entry $\binom{i}{j}$ in row $i$ and column $j$, for $0 \le i, j \le N$, and let $Q$ be the matrix with the entry $(-1)^{i-j}\binom{i}{j}$. The theorem says $QP = I$, the identity matrix, so $Q$ is the inverse of $P$. Multiplying by $P$ is the operation to be undone, so it gets a name.
 
 **Definition P2.7.19 (binomial transform).** Let $f(0), f(1), f(2), \dots$ be a sequence of numbers. Its *binomial transform* is the sequence $g$ with $g(n) = \sum_k \binom{n}{k} f(k)$ for each $n \ge 0$. The sum has the terms $0 \le k \le n$, so it is finite.
 
 **Example P2.7.20.** For $f(k) = 1$ the binomial theorem gives $g(n) = \sum_k \binom{n}{k} = 2^n$. For $f(k) = x^k$ it gives $g(n) = (1 + x)^n$. In this sense the binomial transform adds $1$ to the base of a power.
 
 **Example P2.7.21.** For $f(k) = [k = 1]$ the sum has one term, and $g(n) = \binom{n}{1} = n$. For $f(k) = [k = 2]$, $g(n) = \binom{n}{2}$. So $f = (0, 1, 2, 0, 0, \dots)$ has the transform $g(n) = n + 2\binom{n}{2} = n^2$.
+
+Orthogonality says that the alternating transform undoes the transform; the proof substitutes one formula into the other and lets orthogonality kill every term but one.
 
 **Theorem P2.7.22 (binomial inversion).** Let $f$ and $g$ be sequences indexed by the nonnegative integers. Then $g(n) = \sum_k \binom{n}{k} f(k)$ for every $n \ge 0$ if and only if $f(n) = \sum_k \binom{n}{k}(-1)^{n-k} g(k)$ for every $n \ge 0$.
 
@@ -39,6 +41,8 @@ $$\sum_k \binom{n}{k}(-1)^{n-k}\sum_j \binom{k}{j} f(j) = \sum_j f(j)\sum_k \bin
 by orthogonality with $r = n$. For the converse, assume the second set of equations and compute in the same way:
 $$\sum_k \binom{n}{k}\sum_j \binom{k}{j}(-1)^{k-j} g(j) = \sum_j g(j)(-1)^{n-j}\sum_k \binom{n}{k}\binom{k}{j}(-1)^{n-k}.$$
 Here $(-1)^{k-j} = (-1)^{n-j}(-1)^{n-k}$, because $(n - j) + (n - k) = (k - j) + 2(n - k)$. Orthogonality makes the inner sum $[j = n]$, and the sign is then $(-1)^0 = 1$. So the right side is $g(n)$. $\square$
+
+The alternating transform has a second meaning: the $n$th power of the difference operator $\Delta$ of Chapter 3 is exactly such a sum.
 
 **Definition P2.7.23 (repeated difference).** Let $f$ be a function on the real numbers, or on the integers. Chapter 3 defines $\Delta f(x) = f(x+1) - f(x)$. Define $\Delta^0 f = f$ and $\Delta^{m+1} f = \Delta(\Delta^m f)$ for $m \ge 0$. The function $\Delta^m f$ is the *$m$th difference* of $f$.
 
@@ -51,9 +55,11 @@ $$\Delta^n f(x) = \sum_k \binom{n}{k}(-1)^{n-k} f(x + k).$$
 
 Lean: Mathlib `fwdDiff_iter_eq_sum_shift` (proved in Mathlib), with the step $h$ of `fwdDiff h` equal to $1$.
 
-*Proof.* Use induction on $n$. For $n = 0$ both sides are $f(x)$. Assume the formula for $n$. Then
+*Proof.* Each difference adds one layer, and the addition formula keeps the coefficients in shape. Use induction on $n$. For $n = 0$ both sides are $f(x)$. Assume the formula for $n$. Then
 $$\Delta^{n+1} f(x) = \Delta^n f(x+1) - \Delta^n f(x) = \sum_k \binom{n}{k}(-1)^{n-k} f(x+1+k) - \sum_k \binom{n}{k}(-1)^{n-k} f(x+k).$$
 In the first sum put $k - 1$ in place of $k$, so it becomes $\sum_k \binom{n}{k-1}(-1)^{n+1-k} f(x+k)$. In the second sum write $-(-1)^{n-k} = (-1)^{n+1-k}$. The coefficient of $f(x+k)$ is then $\left(\binom{n}{k-1} + \binom{n}{k}\right)(-1)^{n+1-k}$, which is $\binom{n+1}{k}(-1)^{n+1-k}$ by the addition formula. $\square$
+
+Inverting the difference formula shows that a function value is a binomial transform of its differences.
 
 **Theorem P2.7.27 (Newton's forward formula).** For every function $f$, every $x$ and every integer $n \ge 0$,
 $$f(x + n) = \sum_k \binom{n}{k}\Delta^k f(x).$$
@@ -62,6 +68,8 @@ Lean: Mathlib `shift_eq_sum_fwdDiff_iter` (proved in Mathlib).
 
 *Proof.* Fix $x$ and put $g(n) = f(x + n)$ and $F(k) = \Delta^k f(x)$. The difference formula says $F(n) = \sum_k \binom{n}{k}(-1)^{n-k} g(k)$ for every $n \ge 0$. Binomial inversion turns this into $g(n) = \sum_k \binom{n}{k} F(k)$, which is the claim. $\square$
 
+For a polynomial the differences stop, and the last nonzero one is a constant that carries the leading coefficient, because each $\Delta$ lowers the degree by one and multiplies the top coefficient by the old degree.
+
 **Theorem P2.7.28 (difference of a polynomial).** Let $r \ge 0$ be an integer and let $p(x) = b_0 + b_1 x + \cdots + b_r x^r$ be a polynomial with real coefficients. Then $\Delta^r p(x) = r!\, b_r$ for every $x$, and $\Delta^m p = 0$ for every $m > r$. In particular
 $$\sum_k \binom{r}{k}(-1)^{r-k} p(k) = r!\, b_r.$$
 
@@ -69,12 +77,16 @@ Lean: Mathlib `Polynomial.fwdDiff_iter_degree_eq_factorial`, `fwdDiff_iter_eq_fa
 
 *Proof.* For $j \ge 1$ the binomial theorem gives $\Delta x^j = (x+1)^j - x^j = j x^{j-1} + (\text{terms of degree less than } j - 1)$, and $\Delta x^0 = 0$. So if $q$ is a polynomial of degree at most $d$ with the coefficient $c$ at $x^d$, and $d \ge 1$, then $\Delta q$ is a polynomial of degree at most $d - 1$ with the coefficient $d\,c$ at $x^{d-1}$. If $d = 0$, then $q$ is a constant and $\Delta q = 0$. Apply this $m$ times, for $m \le r$: the function $\Delta^m p$ is a polynomial of degree at most $r - m$ with the coefficient $r(r-1)\cdots(r-m+1)\, b_r$ at $x^{r-m}$. For $m = r$ this is the constant $r!\, b_r$, and one more difference gives $0$. The last formula is the difference formula with $n = r$ and $x = 0$. $\square$
 
+An alternating sum whose summand is a polynomial in $k$ times $\binom rk(-1)^k$ needs only the degree and the top coefficient of that polynomial. This gives a sum with a free step $t$.
+
 **Corollary P2.7.29 (a sum with a free step).** For every integer $r \ge 0$ and all real $s$ and $t$,
 $$\sum_k \binom{r}{k}\binom{s - kt}{r}(-1)^k = t^r.$$
 
 Lean: not in Mathlib in this form.
 
 *Proof.* The function $p(k) = \binom{s-kt}{r} = \frac{1}{r!}(s - kt)(s - kt - 1)\cdots(s - kt - r + 1)$ is a polynomial in $k$ of degree at most $r$. Each of its $r$ factors has the coefficient $-t$ at $k$, so the coefficient of $k^r$ is $(-t)^r/r!$. Write $(-1)^k = (-1)^r(-1)^{r-k}$. The theorem on the difference of a polynomial gives the sum $(-1)^r \cdot r! \cdot (-t)^r/r! = t^r$. $\square$
+
+Inversion also solves a counting problem. Classify the permutations of $n$ things by the set of elements they move: the total $n!$ is then a binomial transform of the number of permutations that move everything, and inversion gives that number.
 
 **Definition P2.7.30 (derangement).** A *derangement* of a finite set $S$ is a permutation $\pi$ of $S$ with $\pi(i) \ne i$ for every $i \in S$, that is, a permutation with no fixed point. Let $D_n$ be the number of derangements of $\{1, 2, \dots, n\}$. The empty permutation of the empty set has no fixed point, so $D_0 = 1$.
 
@@ -89,6 +101,8 @@ Lean: Mathlib `card_derangements_eq_numDerangements` and `numDerangements_sum` (
 
 *Proof.* Sort the $n!$ permutations of $\{1, \dots, n\}$ by the set $M$ of the elements that they move. A permutation that moves exactly the elements of $M$ is the identity on the complement of $M$, and on $M$ it is a derangement of $M$. Conversely each derangement of $M$, extended by the identity, gives such a permutation. A derangement of a set with $k$ elements is a derangement of $\{1, \dots, k\}$ after a renaming, so there are $D_k$ of them. There are $\binom{n}{k}$ sets $M$ with $k$ elements, so $n! = \sum_k \binom{n}{k} D_k$. Binomial inversion with $g(n) = n!$ and $f(k) = D_k$ gives the first formula for $D_n$. For the second, $\binom{n}{k}k! = n!/(n-k)!$, and the index $j = n - k$ gives $D_n = \sum_{j=0}^{n} (-1)^j n!/j!$. $\square$
 
+Since $\binom nk=n^{\underline k}/k!$, the same relation expresses $n!$ in falling powers of $n$, and the coefficients are the partial sums of $e^{-1}$.
+
 **Corollary P2.7.34 (factorials in falling powers).** Let $a_k = \sum_{j=0}^{k} (-1)^j/j!$. Then $n! = \sum_k a_k\, n^{\underline{k}}$ for every integer $n \ge 0$. The numbers $a_k$ are the only numbers with this property.
 
 Lean: not in Mathlib.
@@ -97,9 +111,9 @@ Lean: not in Mathlib.
 
 ### Proof
 
-The proofs of this section are one idea used four times. Orthogonality says that the matrices $\left(\binom{i}{j}\right)$ and $\left((-1)^{i-j}\binom{i}{j}\right)$ are inverse to each other. So an equation of the form "$g$ is the binomial transform of $f$" can be solved for $f$, and the solution is the alternating transform of $g$. The proof is always the same: put one formula into the other, change the order of the two finite sums, and let orthogonality kill every term but one.
+The proofs of this section are one idea used four times. Orthogonality says that the matrices $\left(\binom{i}{j}\right)$ and $\left((-1)^{i-j}\binom{i}{j}\right)$ are inverse to each other, so an equation of the form "$g$ is the binomial transform of $f$" can be solved for $f$, and the solution is the alternating transform of $g$. The proof is always the same: put one formula into the other, change the order of the two finite sums, and let orthogonality kill every term but one.
 
-The difference formula is the case where $f$ is the sequence of differences of a function. Newton's forward formula is its inverse. The theorem on polynomials uses one more fact: each difference lowers the degree of a polynomial by one and multiplies the top coefficient by the degree. The corollary with a free step $t$ is an example of the general method: if the summand is a polynomial in $k$ times $\binom{r}{k}(-1)^k$, then only the degree and the top coefficient of the polynomial matter. For derangements the method runs the other way: a count of all permutations by their fixed points gives the binomial transform of $D_n$, and inversion gives $D_n$.
+The difference formula is the case where the transformed sequence consists of differences of a function, and Newton's forward formula is its inverse. The theorem on polynomials adds that each difference lowers the degree by one, and the corollary with a free step shows the general method: only the degree and the top coefficient of the polynomial part of the summand matter. For derangements a count of all permutations by their fixed points gives the binomial transform of $D_n$, and inversion gives $D_n$.
 
 ### Examples
 
@@ -117,6 +131,8 @@ The difference formula is the case where $f$ is the sequence of differences of a
 
 ### Exercises
 
+Exercises 1 to 3 are about derangements: Exercise 1 computes one value in two ways, and Exercises 2 and 3 prove recurrences, the second by a count on the image of one element. Exercises 4 to 6 use inversion and the theorem on polynomials, and are best done by finding the degree and the top coefficient before any summing. Exercise 7 reads the counts of partial derangements as an average, and Exercise 8 turns the formula for $D_n$ into an approximation with an error bound.
+
 1. [10] Compute $D_6$ from the formula of the theorem on derangements, and check it with the recurrence of Exercise 2.
 2. [M15] Prove that $D_n = n D_{n-1} + (-1)^n$ for every $n \ge 1$.
 3. [M20] Prove that $D_{n+1} = n(D_n + D_{n-1})$ for every $n \ge 1$ by a count. Look at the element that the derangement sends to $n + 1$.
@@ -128,12 +144,12 @@ The difference formula is the case where $f$ is the sequence of differences of a
 
 ### Lean
 
-Mathlib has the difference operator as `fwdDiff h f`, with the notation `Δ_[h] f`, for a function on an additive monoid. The difference formula is `fwdDiff_iter_eq_sum_shift`, and Newton's forward formula is `shift_eq_sum_fwdDiff_iter`, which Mathlib calls the Gregory-Newton formula. The theorem on polynomials is `fwdDiff_iter_eq_factorial` for $x^n$, `Polynomial.fwdDiff_iter_degree_eq_factorial` for a polynomial of degree $n$, and `Polynomial.fwdDiff_iter_eq_zero_of_degree_lt` for the higher differences. The theorem on derangements is `card_derangements_eq_numDerangements` together with `numDerangements_sum`, and the limit $D_n/n! \to 1/e$ is `numDerangements_tendsto_inv_e`.
+Mathlib has the difference operator and proves the difference formula, Newton's forward formula (there called the Gregory-Newton formula), the theorem on polynomials with the vanishing of the higher differences, and the count of derangements with its sum formula. It also proves the limit $D_n/n! \to 1/e$.
 
-Orthogonality and binomial inversion with integer lower indices are not in Mathlib in this form, and they are not yet stated with `TAOCP.binom` of TAOCP/Notation (tamnd/taocp-lean main). Mathlib states the alternating row sum $\sum_m (-1)^m\binom{n}{m} = [n = 0]$ as `Int.alternating_sum_range_choose`, over the integers, because the sum has negative terms.
+Orthogonality and binomial inversion with integer lower indices are not in Mathlib in this form, and they have no statement for the book's coefficient. Mathlib has only the alternating row sum $\sum_m (-1)^m\binom{n}{m} = [n = 0]$, which it states over the integers because the sum has negative terms.
 
 ### Notes and history
 
-Binomial inversion goes back to the calculus of finite differences of the eighteenth century, and Newton's forward formula is in Newton's work on interpolation of the 1670s. Euler counted the derangements in 1753, and the problem is older: Pierre Rémond de Montmort posed it in 1708 as a problem about a card game, and Nicolaus Bernoulli solved it. The inclusion and exclusion principle gives the formula for $D_n$ in one step; P3 has that principle. The proof here uses inversion instead, because inversion is the subject of this section.
+Binomial inversion goes back to the calculus of finite differences of the eighteenth century, and Newton's forward formula is in Newton's work on interpolation of the 1670s. Euler counted the derangements in 1753, and the problem is older: Pierre Rémond de Montmort posed it in 1708 as a problem about a card game, and Nicolaus Bernoulli solved it. The inclusion and exclusion principle gives the formula for $D_n$ in one step, and P3 has that principle; the proof above uses inversion instead, because inversion is the subject here.
 
-TAOCP states orthogonality as eq. 1.2.6(33), the theorem on polynomials as eq. 1.2.6(34) and the corollary with a free step as eq. 1.2.6(35). Eqs. 1.2.6(31) and 1.2.6(32) are the expansion of $n!$ in falling powers, which the corollary on factorials proves here by a count of derangements. Volume 3 meets the same numbers in the analysis of sorting, where the number of fixed points of a random permutation has mean $1$ (Exercise 7). The difference operator returns in Chapter 8, where the $m$th difference of $x^n$ at $0$ gives the Stirling numbers of the second kind, and in Chapter 11, where it gives the Bernoulli numbers. GKP94 Section 5.3 develops the same tricks under the heading of the inversion of sums, and its Section 2.6 is the finite calculus of Chapter 3.
+TAOCP states orthogonality as eq. 1.2.6(33), the theorem on polynomials as eq. 1.2.6(34) and the corollary with a free step as eq. 1.2.6(35). Eqs. 1.2.6(31) and 1.2.6(32) are the expansion of $n!$ in falling powers, which the corollary on factorials proves by a count of derangements. Volume 3 meets the same numbers in the analysis of sorting, where the number of fixed points of a random permutation has mean $1$ (Exercise 7). The difference operator returns in Chapter 8, where the $m$th difference of $x^n$ at $0$ gives the Stirling numbers of the second kind, and in Chapter 11, where it gives the Bernoulli numbers. GKP94 Section 5.3 develops the same tricks under the heading of the inversion of sums, and its Section 2.6 is the finite calculus of Chapter 3.
