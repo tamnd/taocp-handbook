@@ -4,6 +4,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Fixed
+- X3: audit of the solutions of Sections 5.4.4, 5.4.5 and 5.4.6.
+
 ## v0.0.13 - 2026-12-02
 
 ### Added
