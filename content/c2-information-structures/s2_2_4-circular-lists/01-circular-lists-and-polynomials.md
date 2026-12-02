@@ -15,39 +15,39 @@ reviewed_by: []
 
 ### Overview
 
-A circular list is a linked list in which the last node points to the first node. No node has the link $\Lambda$, so a program has no natural place to stop, and it must stop when it comes back to its starting node. In exchange, the list has no first or last node in the structure, and a pointer to any node reaches all the others. Section 2.2.4 of TAOCP uses this for two things. A circular list with a pointer to its last node is a queue with one pointer, and it can be erased or joined to another circular list in constant time. A circular list with a sentinel node is the right form for a polynomial: the sentinel ends every pass and removes the case of the empty polynomial.
+Make the last node of a linked list point to the first, and the list has no end. No node holds the link $\Lambda$, so a loop along the links never stops by itself and must stop when it returns to the node where it began. In exchange, a pointer to any node reaches all the others, and the structure no longer has a first or a last node of its own. Two uses make the exchange worthwhile. A circular list with a pointer to its last node is a queue that needs one pointer instead of two, and it can be erased or joined to another circular list in constant time. A circular list with a sentinel node is the natural form of a polynomial, because the sentinel ends every pass over the terms and removes the case of the empty polynomial.
 
 ### The ideas
 
-**A circle has no end.** In a circular list the link of the last node is the address of the first node. A loop that walks along the links never meets $\Lambda$. The loop must test for the node where it started, or for a special node.
+Start with the pointer. Let PTR hold the address of the last node of a circular list. Then $\mathrm{LINK}(\mathrm{PTR})$ is the first node, so one pointer gives access to both ends, and inserting at the right end is inserting at the left end followed by one move of PTR. The two pointers F and R of a linear queue are replaced by one.
 
-**A pointer to the last node gives both ends.** Let PTR be the address of the last node. Then $\mathrm{LINK}(\mathrm{PTR})$ is the first node. Insertion at the right end is insertion at the left end followed by a move of PTR by one node. So one pointer does the work of the two pointers F and R of a linear queue.
+The price is the empty list, which has no last node and so needs a value of its own. If PTR is $\Lambda$ for the empty list, each of the three operations needs one extra test; without the test, deleting the last node leaves PTR pointing at a node that is already free.
 
-**The empty list needs its own value.** If PTR is $\Lambda$ for the empty list, each of the three operations needs one added test. Without the test, the deletion of the last node leaves PTR on a free node.
+Closedness pays off in the next place. Interchanging two link values merges two circles into one, or cuts one circle into two, and that costs the same for circles of any length. Erasing a circle, which means putting all its nodes on the stack of free nodes, is one such interchange with AVAIL, and joining two lists is another. Neither operation looks at a single node of the list it moves.
 
-**Erase and join are constant time.** The swap of two link values merges two circles into one, or cuts one circle into two. An erase puts a whole circle on the free-node stack with one swap, and a join of two lists is one swap. Neither depends on the length.
+A list head is the other way to avoid the empty list. It is a node that is always present, and the list is empty when the head links to itself, so the operations need no special case. The cost is that the right end is no longer one step away.
 
-**A list head replaces the test for the empty list.** A special node, the list head, is in each list. The list is empty when the head links to itself. The price is that the right end is no longer one step away.
-
-**A sentinel ends each pass over a polynomial.** A polynomial is a circular list of terms in decreasing order, with a sentinel node whose key is smaller than any term. Two polynomials end at the same moment: when the two sentinels meet. A pass of Algorithm A over the two lists needs no test for the end of a list.
+Polynomials use a head that is also a sentinel. A polynomial is a circular list of terms in decreasing order of key, ended by a node whose key is smaller than that of any term. Two polynomials then reach their ends at the same moment, when the two sentinels are compared, and a pass of Algorithm A over both lists never has to ask whether a list has run out.
 
 ### Definitions, results and proofs
+
+The first definition fixes what is stored and where PTR points, since every later operation depends on it.
 
 **Definition C2.2.2.4.1 (a circular list with a pointer to the last node, TAOCP eq. 2.2.4(1)).** A circular list of $n \ge 1$ items has nodes $N_1, \ldots, N_n$ with $\mathrm{LINK}(N_i) = \mathrm{LOC}(N_{i+1})$ for $i < n$ and $\mathrm{LINK}(N_n) = \mathrm{LOC}(N_1)$. The variable PTR holds $\mathrm{LOC}(N_n)$. The empty list has $\mathrm{PTR} = \Lambda$.
 
 Node: 2.2.4-(1) · Lean: not yet stated
 
-*Explanation.* The list is read from the left end $N_1 = \mathrm{LINK}(\mathrm{PTR})$ to the right end $N_n = \mathrm{PTR}$. For $n = 1$ the one node links to itself. A loop over the whole list starts at $\mathrm{LINK}(\mathrm{PTR})$ and stops after it has used the node PTR.
+The list is read from its left end $N_1 = \mathrm{LINK}(\mathrm{PTR})$ to its right end $N_n = \mathrm{PTR}$. For $n = 1$ the one node links to itself, and a loop over the whole list starts at $\mathrm{LINK}(\mathrm{PTR})$ and stops after it has used the node PTR. As a concrete case, let PTR $= 130$ and let the links be $130 \to 120 \to 100 \to 110 \to 130$, with the items $w$ at $120$, $x$ at $100$, $y$ at $110$ and $z$ at $130$. The list from the left is $w, x, y, z$, and its left end is $\mathrm{LINK}(130) = 120$.
 
-*Example.* Let PTR $= 130$ and let the links be $130 \to 120 \to 100 \to 110 \to 130$, with the items $w$ at $120$, $x$ at $100$, $y$ at $110$ and $z$ at $130$. The list from the left is $w, x, y, z$. The left end is $\mathrm{LINK}(130) = 120$.
+Now the operations. Inserting at the left puts a new node between PTR and the old left end, and inserting at the right is the same step followed by a move of PTR. Deleting at the left unhooks the node after PTR.
 
 **Definition C2.2.2.4.2 (insert at left, insert at right, delete at left, TAOCP Section 2.2.4, operations a, b, c).** Let the list be nonempty. Insert $y$ at left: take a node $P$, $\mathrm{INFO}(P) \leftarrow y$, $\mathrm{LINK}(P) \leftarrow \mathrm{LINK}(\mathrm{PTR})$, $\mathrm{LINK}(\mathrm{PTR}) \leftarrow P$. Insert $y$ at right: insert at left, then $\mathrm{PTR} \leftarrow P$. Delete at left into $y$: $P \leftarrow \mathrm{LINK}(\mathrm{PTR})$, $y \leftarrow \mathrm{INFO}(P)$, $\mathrm{LINK}(\mathrm{PTR}) \leftarrow \mathrm{LINK}(P)$, return $P$. For $\mathrm{PTR} = \Lambda$ the insertion sets $\mathrm{PTR} \leftarrow \mathrm{LINK}(P) \leftarrow P$ and the deletion signals UNDERFLOW. After a deletion, if $P = \mathrm{PTR}$, the list was a single node, and the program sets $\mathrm{PTR} \leftarrow \Lambda$.
 
 Node: 2.2.4-ops-abc · Lean: not yet stated
 
-*Explanation.* The new node is put between PTR and the old left end. If the program then moves PTR to $P$, the node becomes the right end. This is the whole difference between the left insertion and the right insertion. The three operations together give the output-restricted deque of Section 2.2.1: left insertion and left deletion give a stack, and right insertion and left deletion give a queue.
+The only difference between the two insertions is whether PTR moves to the new node. Together the three operations give the output-restricted deque of Section 2.2.1: left insertion with left deletion is a stack, and right insertion with left deletion is a queue.
 
-*Example.* Start with the empty list. The table shows the state after each operation. The nodes are taken from the addresses $100, 110, 120, 130$ in this order. Freed nodes are not used again in this run.
+The table follows one list from empty to empty and back to the underflow test. The nodes are taken from the addresses $100, 110, 120, 130$ in this order, and freed nodes are not used again.
 
 | Operation | PTR | List from the left | Links |
 |---|---|---|---|
@@ -62,51 +62,55 @@ Node: 2.2.4-ops-abc · Lean: not yet stated
 | delete at left, $y = z$ | $\Lambda$ | empty | none |
 | delete at left | $\Lambda$ | empty | UNDERFLOW |
 
-In the fourth row, the node $w$ is put between PTR $= 110$ and the old left end $100$, and PTR does not change. In the last deletion with data, $P = 130 = \mathrm{PTR}$, so the list had one node and PTR becomes $\Lambda$. A program without this step would leave PTR on a node that is on the free list.
+Row four is the instructive one: the node $w$ goes between PTR $= 110$ and the old left end $100$, and PTR does not change, so $w$ is a new left end. In the last deletion that returns data, $P = 130 = \mathrm{PTR}$, so the list had one node and PTR must become $\Lambda$. A program that omits this step leaves PTR on a node that is on the free list, and the next insertion would link a live node into the free chain.
+
+Erasing a list is the first place where the circle pays for itself. All nodes of the circle are already chained together, so the only work is to splice that chain in front of the free chain.
 
 **Definition C2.2.2.4.3 (erase a circular list, TAOCP eq. 2.2.4(2)).** If $\mathrm{PTR} \ne \Lambda$, interchange the values of AVAIL and $\mathrm{LINK}(\mathrm{PTR})$. Then set $\mathrm{PTR} \leftarrow \Lambda$. The interchange is $P \leftarrow \mathrm{AVAIL}$, $\mathrm{AVAIL} \leftarrow \mathrm{LINK}(\mathrm{PTR})$, $\mathrm{LINK}(\mathrm{PTR}) \leftarrow P$.
 
 Node: 2.2.4-(2) · Lean: not yet stated
 
-*Explanation.* After the interchange, AVAIL names the old left end. The chain from AVAIL goes round the circle to PTR, and the link of PTR then leads to the old free chain. So all nodes of the circle are on the free chain. The interchange is valid for PTR at any node of the circle, since the circle is closed.
+After the interchange AVAIL names the old left end, the chain from AVAIL goes round the circle to PTR, and the link of PTR leads to the old free chain. So every node of the circle is on the free chain, and the interchange is valid for PTR at any node of the circle because the circle is closed. For instance, let the list be $a, b, c$ with PTR at the node of $c$, and let the free chain be $f \to g \to \Lambda$ with AVAIL at $f$. After the interchange $\mathrm{AVAIL} = a$ and $\mathrm{LINK}(c) = f$, so the free chain is $a \to b \to c \to f \to g$.
 
-*Example.* Let the list be $a, b, c$ with PTR at the node of $c$, and let the free chain be $f \to g \to \Lambda$ with AVAIL at $f$. After the interchange, $\mathrm{AVAIL} = a$, $\mathrm{LINK}(c) = f$, and the free chain from AVAIL is $a \to b \to c \to f \to g$. The check by a program gave this chain.
+In MIX, with $\mathrm{LINK} = (0{:}2)$ and the links of AVAIL and PTR in their $(4{:}5)$ fields, the code `LD1 PTR(4:5)`, `J1Z DONE`, `LDA AVAIL`, `LDX 0,1(LINK)`, `STA 0,1(LINK)`, `STX AVAIL`, `STZ PTR` takes $2 + 1 + 2 + 2 + 2 + 2 + 2 = 13u$ for a nonempty list, however long.
 
-*Cost.* In MIX, with $\mathrm{LINK} = (0{:}2)$ and the links of AVAIL and PTR in their $(4{:}5)$ fields, the code `LD1 PTR(4:5)`, `J1Z DONE`, `LDA AVAIL`, `LDX 0,1(LINK)`, `STA 0,1(LINK)`, `STX AVAIL`, `STZ PTR` takes $2 + 1 + 2 + 2 + 2 + 2 + 2 = 13u$ for a nonempty list, however long.
+The same interchange joins two lists, and, applied to two nodes of one circle, it cuts the circle in two.
 
 **Definition C2.2.2.4.4 (join two circular lists, TAOCP eq. 2.2.4(3)).** Let $\mathrm{PTR}_1$ and $\mathrm{PTR}_2$ point to two disjoint circular lists $L_1$ and $L_2$. If $\mathrm{PTR}_2 \ne \Lambda$: if $\mathrm{PTR}_1 \ne \Lambda$, interchange $\mathrm{LINK}(\mathrm{PTR}_1)$ and $\mathrm{LINK}(\mathrm{PTR}_2)$; then $\mathrm{PTR}_1 \leftarrow \mathrm{PTR}_2$ and $\mathrm{PTR}_2 \leftarrow \Lambda$. The list $L_2$ is then at the right of $L_1$.
 
 Node: 2.2.4-(3) · Lean: not yet stated
 
-*Explanation.* Each circle has one link that comes back to its left end. The swap sends the right end of $L_1$ to the left end of $L_2$, and the right end of $L_2$ to the left end of $L_1$. The two circles become one circle. The same swap on two nodes of one circle cuts it into two circles. So the swap is also the split of a circular list.
+Each circle has one link that comes back to its left end. The interchange sends the right end of $L_1$ to the left end of $L_2$, and the right end of $L_2$ to the left end of $L_1$, so the two circles become one. Let $L_1 = a, b, c$ with $\mathrm{PTR}_1$ at $c$ and $L_2 = d, e$ with $\mathrm{PTR}_2$ at $e$. Before, $\mathrm{LINK}(c) = a$ and $\mathrm{LINK}(e) = d$; after the interchange $\mathrm{LINK}(c) = d$ and $\mathrm{LINK}(e) = a$, so a walk from $a$ gives $a, b, c, d, e$ and then $a$ again, and $\mathrm{PTR}_1$ is at $e$.
 
-*Example.* Let $L_1 = a, b, c$ with $\mathrm{PTR}_1$ at $c$ and $L_2 = d, e$ with $\mathrm{PTR}_2$ at $e$. Before: $\mathrm{LINK}(c) = a$ and $\mathrm{LINK}(e) = d$. After the swap: $\mathrm{LINK}(c) = d$ and $\mathrm{LINK}(e) = a$. Walking from $a$ gives $a, b, c, d, e$ and then $a$ again, and $\mathrm{PTR}_1$ is at $e$. For the split, start from the circle $a, b, c, d, e$ with $\mathrm{PTR}_1$ at $c$ and $\mathrm{PTR}_2$ at $e$. The same swap gives the circles $a, b, c$ and $d, e$. In MIX the join of two nonempty lists takes $2 + 1 + 2 + 1 + 2 + 2 + 2 + 2 + 2 + 2 = 18u$ with the code `LD2 PTR2(4:5)`, `J2Z DONE`, `LD1 PTR1(4:5)`, `J1Z MOVE`, `LDA 0,1(LINK)`, `LDX 0,2(LINK)`, `STX 0,1(LINK)`, `STA 0,2(LINK)`, and `MOVE ST2 PTR1(4:5)`, `STZ PTR2`.
+Run the same interchange on the circle $a, b, c, d, e$ with $\mathrm{PTR}_1$ at $c$ and $\mathrm{PTR}_2$ at $e$ and it undoes the join: the circles are again $a, b, c$ and $d, e$. So the interchange is also the split of a circular list, and that is why Exercise 3 treats the two together. In MIX the join of two nonempty lists takes $2 + 1 + 2 + 1 + 2 + 2 + 2 + 2 + 2 + 2 = 18u$ with the code `LD2 PTR2(4:5)`, `J2Z DONE`, `LD1 PTR1(4:5)`, `J1Z MOVE`, `LDA 0,1(LINK)`, `LDX 0,2(LINK)`, `STX 0,1(LINK)`, `STA 0,2(LINK)`, and `MOVE ST2 PTR1(4:5)`, `STZ PTR2`.
+
+A pointer to the last node is not the only way to keep the empty list from being a special case. A head node does it more simply, at a price that the next definition makes visible.
 
 **Definition C2.2.2.4.5 (a circular list with a list head, TAOCP eq. 2.2.4(4)).** A list head is a node that belongs to the list but holds no item. The list with $n$ items has $n + 1$ nodes: the head $H$ and the items $N_1, \ldots, N_n$, with $\mathrm{LINK}(H) = \mathrm{LOC}(N_1)$ and $\mathrm{LINK}(N_n) = \mathrm{LOC}(H)$. The list is empty when $\mathrm{LINK}(H) = \mathrm{LOC}(H)$.
 
 Node: 2.2.4-(4) · Lean: not yet stated
 
-*Explanation.* The head is at a fixed address, so the program needs no variable to find the list. The loop over the list stops when the link leads back to $H$. The list is never empty as a structure, so the operations need no case for the empty list. The right end is not known without a walk, so insertion at the right is no longer a constant-time operation. Exercise 4 of the section, in X1 as Exercise 2.2.4-4, asks for the stack operations in this form.
+The head sits at a fixed address, so the program needs no variable to find the list, and a loop over the list stops when a link leads back to $H$. As a structure the list is never empty, so the operations need no case for the empty list. The right end, however, is not known without a walk, so insertion at the right is no longer a constant-time operation. Exercise 4 of the section, in X1 as Exercise 2.2.4-4, asks for the stack operations in this form.
 
-*Example.* Let $H = 40$ and the items $p, q$ be at $60$ and $80$. The links are $40 \to 60 \to 80 \to 40$. Insert $r$ at the left: take a node at $90$, $\mathrm{LINK}(90) \leftarrow \mathrm{LINK}(40) = 60$, $\mathrm{LINK}(40) \leftarrow 90$. The links are $40 \to 90 \to 60 \to 80 \to 40$, and the list is $r, p, q$. For the empty list $\mathrm{LINK}(40) = 40$, and the same two assignments give $40 \to 90 \to 40$, with no special case.
+Let $H = 40$ and let the items $p, q$ be at $60$ and $80$, so that the links are $40 \to 60 \to 80 \to 40$. To insert $r$ at the left, take a node at $90$ and set $\mathrm{LINK}(90) \leftarrow \mathrm{LINK}(40) = 60$ and $\mathrm{LINK}(40) \leftarrow 90$; the links are now $40 \to 90 \to 60 \to 80 \to 40$, and the list is $r, p, q$. For the empty list $\mathrm{LINK}(40) = 40$, and the same two assignments give $40 \to 90 \to 40$, with no special case.
+
+For polynomials the head does a second job: it is also the sentinel that ends every pass. The next definition says what a term looks like and how the keys are ordered.
 
 **Definition C2.2.2.4.6 (the node of a polynomial term, TAOCP eq. 2.2.4(5)).** A polynomial in $x$, $y$, $z$ with integer coefficients is a circular list of nodes. A node has a coefficient COEF, a key ABC, and a link LINK. A term $c\,x^A y^B z^C$ has COEF $= c \ne 0$ and $\mathrm{ABC} = A b^2 + B b + C$, with $0 \le A, B, C < b$. Along the links the keys of the terms decrease. The last node is the sentinel with $\mathrm{ABC} = -1$ and $\mathrm{COEF} = 0$, and its link goes to the first term. The polynomial is named by a pointer to the sentinel.
 
 Node: 2.2.4-(5) · Lean: not yet stated
 
-*Explanation.* The numeric order of ABC is the order of the triples $(A, B, C)$ read as words, since each of $A, B, C$ is less than $b$. The sentinel has a key lower than every term. The zero polynomial is the sentinel alone, linked to itself. The sentinel also serves as the head of the circular list, so no polynomial is empty as a structure.
-
-*Example.* Let $b = 100$. The polynomial $x^3 - 3x^2y + 4y^2 + 5$ has the terms with the keys $300$, $210$, $20$, and $0$ and the coefficients $1$, $-3$, $4$, $5$. The list is: sentinel $\to (300, 1) \to (210, -3) \to (20, 4) \to (0, 5) \to$ sentinel. The zero polynomial is the sentinel with a link to itself.
+Because each of $A, B, C$ is less than $b$, the numeric order of ABC is the order of the triples $(A, B, C)$ read as words, and the sentinel's key is lower than that of every term. The zero polynomial is the sentinel alone, linked to itself, so no polynomial is empty as a structure. With $b = 100$, the polynomial $x^3 - 3x^2y + 4y^2 + 5$ has the terms with the keys $300$, $210$, $20$ and $0$ and the coefficients $1$, $-3$, $4$, $5$, and the list is: sentinel $\to (300, 1) \to (210, -3) \to (20, 4) \to (0, 5) \to$ sentinel.
 
 ### Algorithms and programs
+
+Adding two polynomials is a merge of two sorted lists, and the sentinels make it a merge with no end tests.
 
 **Algorithm C2.2.2.4.7 (add polynomial $P$ to polynomial $Q$, TAOCP Algorithm 2.2.4A).** The input is two polynomials in the form above, named by pointers $P$ and $Q$ to their sentinels. The polynomial $P$ does not change. The polynomial $Q$ is replaced by the sum $Q + P$. Pointers $Q_1$ and $Q_2$ are used inside the algorithm.
 
 Node: Algorithm 2.2.4A · Lean: not yet stated
 
-*The idea.* Both lists are in decreasing order of key. The algorithm walks down both lists at once, as in the merge of two sorted lists. It compares the key of the current term of $P$ with the key of the current term of $Q$. A larger $Q$ term is passed. An equal key means that the coefficients are added, and a zero sum removes the node. A larger $P$ term is a new term, and a node for it is put in $Q$. The pointer $Q_1$ stays one node behind $Q$, because a singly linked list can change a link only when the node before is known.
-
-*The steps.*
+Both lists are in decreasing order of key, so the algorithm walks down both at once and compares the current terms. A larger $Q$ term is passed over. An equal key means that the coefficients are added, and a zero sum removes the node. A larger $P$ term has no partner in $Q$, so a node for it is inserted into $Q$. The pointer $Q_1$ stays one node behind $Q$ because a singly linked list can change a link only when the node before it is known.
 
 ```text
 A1: P := LINK(P); Q1 := Q; Q := LINK(Q)
@@ -124,11 +128,11 @@ A5: take a node Q2 from AVAIL; COEF(Q2) := COEF(P); ABC(Q2) := ABC(P)
     P := LINK(P); go to A2
 ```
 
-*Invariant.* Let $P_{\text{done}}$ be the terms of $P$ that the algorithm has passed, let $Q_{\text{orig}}$ be the original $Q$, and let $S = P_{\text{done}} + Q_{\text{orig}}$. At each entry to A2: (i) $Q = \mathrm{LINK}(Q_1)$; (ii) the nodes of $Q$ from the first term to $Q_1$ are the nonzero terms of $S$ whose key is larger than $\mathrm{ABC}(Q)$, in decreasing order; (iii) the nodes from $Q$ to the sentinel are nodes of $Q_{\text{orig}}$ that the algorithm did not change.
+To see why this is correct, say what the lists hold at each return to A2. Let $P_{\text{done}}$ be the terms of $P$ that the algorithm has passed, let $Q_{\text{orig}}$ be the original $Q$, and let $S = P_{\text{done}} + Q_{\text{orig}}$. At each entry to A2: (i) $Q = \mathrm{LINK}(Q_1)$; (ii) the nodes of $Q$ from the first term to $Q_1$ are the nonzero terms of $S$ whose key is larger than $\mathrm{ABC}(Q)$, in decreasing order; (iii) the nodes from $Q$ to the sentinel are nodes of $Q_{\text{orig}}$ that the algorithm did not change.
 
-*Why it holds.* At the start $P_{\text{done}}$ is empty, the first part of (ii) is empty, and $Q$ is the first term. An advance in A2 moves the node $Q$ to the first part, and the terms of $S$ above the new $Q$ are those above the old $Q$ and the old $Q$ itself. A match in A3 adds two coefficients. If the sum is not zero, the node joins the first part. If it is zero, A4 drops the node, which is right since the term of $S$ is zero. A5 puts the term of $P$, which is above $\mathrm{ABC}(Q)$, at the end of the first part. In every case the passed $P$ term has a key at least as large as $\mathrm{ABC}(Q)$ at the time, and $Q$ only moves toward smaller keys, so the passed terms of $S$ with keys above the new $Q$ are all in the first part. The loop stops when the keys of both sentinels meet, both $-1$. Then $P_{\text{done}} = P$, and the first part holds all terms of $S = P + Q_{\text{orig}}$.
+At the start $P_{\text{done}}$ is empty, the first part of (ii) is empty, and $Q$ is the first term. An advance in A2 moves the node $Q$ into the first part, and the terms of $S$ above the new $Q$ are those above the old $Q$ together with the old $Q$ itself. A match in A3 adds two coefficients; if the sum is not zero the node joins the first part, and if it is zero A4 drops the node, which is right because that term of $S$ is zero. A5 puts the term of $P$, whose key is above $\mathrm{ABC}(Q)$, at the end of the first part. In every case the passed term of $P$ has a key at least as large as $\mathrm{ABC}(Q)$ at that moment, and $Q$ only moves toward smaller keys, so all passed terms of $S$ with keys above the new $Q$ are in the first part. The loop stops when both sentinels meet, with both keys equal to $-1$. Then $P_{\text{done}} = P$, and the first part holds all terms of $S = P + Q_{\text{orig}}$.
 
-*Run.* Let $b = 100$. Let $P = 3x^2y + 2xz - 3$ with the keys $210, 101, 0$ and let $Q = x^3 - 3x^2y + 4y^2 + 5$ with the keys $300, 210, 20, 0$. The table shows each pass of A2, the terms compared, and the list $Q$ after the step that follows. A term is written as (key, coefficient).
+For a run, let $b = 100$, let $P = 3x^2y + 2xz - 3$ with the keys $210, 101, 0$, and let $Q = x^3 - 3x^2y + 4y^2 + 5$ with the keys $300, 210, 20, 0$. The table shows each pass of A2, the terms compared, and the list $Q$ after the action; a term is written as (key, coefficient). The run meets all three possible outcomes of a comparison, and it includes a cancellation and an insertion.
 
 | A2 pass | $\mathrm{ABC}(P)$ | $\mathrm{ABC}(Q)$ | Action | List $Q$ after the action |
 |---|---|---|---|---|
@@ -139,17 +143,17 @@ A5: take a node Q2 from AVAIL; COEF(Q2) := COEF(P); ABC(Q2) := ABC(P)
 | 5 | 0 | 0 | equal, $-3 + 5 = 2$, A3 keeps | $(300,1), (101,2), (20,4), (0,2)$ |
 | 6 | $-1$ | $-1$ | equal, sentinels, stop | $(300,1), (101,2), (20,4), (0,2)$ |
 
-The sum is $x^3 + 2xz + 4y^2 + 2$. In pass 2 the deleted node returns to AVAIL and $Q_1$ stays at the node $300$. In pass 3, $Q_1$ is the node $300$, and the new node goes between it and the node $20$. The run was checked with a program that follows the links.
+The sum is $x^3 + 2xz + 4y^2 + 2$. In pass 2 the deleted node returns to AVAIL and $Q_1$ stays at the node $300$; in pass 3, $Q_1$ is still the node $300$, and the new node goes between it and the node $20$.
 
-*Cost.* Let $m'$ be the number of keys that match and whose sum is zero, $m''$ the number that match and whose sum is not zero, $p'$ the number of terms of $P$ whose key is not in $Q$, and $q'$ the number of terms of $Q$ whose key is not in $P$. Then $P$ has $p = m' + m'' + p'$ terms and $Q$ has $q = m' + m'' + q'$ terms. Each pass of A2 either advances $Q$ or consumes a term of $P$, and the sentinel pass consumes the last one. The passes of A2 number $p + q' + 1$. A3 runs $m' + m'' + 1$ times, A4 runs $m'$ times and A5 runs $p'$ times. The result has $q + p' - m'$ terms. In the run above, $p = 3$, $q = 4$, $m' = 1$, $m'' = 1$, $p' = 1$, $q' = 2$, so A2 runs $3 + 2 + 1 = 6$ times, A3 runs $3$ times, A4 once, A5 once, and the result has $4 + 1 - 1 = 4$ terms. All these counts agree with the table.
+Now count the passes. Let $m'$ be the number of keys that match and whose sum is zero, $m''$ the number that match and whose sum is not zero, $p'$ the number of terms of $P$ whose key is not in $Q$, and $q'$ the number of terms of $Q$ whose key is not in $P$. Then $P$ has $p = m' + m'' + p'$ terms and $Q$ has $q = m' + m'' + q'$ terms. Each pass of A2 either advances $Q$ or consumes a term of $P$, and the sentinel pass consumes the last one, so the passes of A2 number $p + q' + 1$. A3 runs $m' + m'' + 1$ times, A4 runs $m'$ times and A5 runs $p'$ times, and the result has $q + p' - m'$ terms. In the run above $p = 3$, $q = 4$, $m' = 1$, $m'' = 1$, $p' = 1$ and $q' = 2$, so A2 runs $3 + 2 + 1 = 6$ times, A3 runs $3$ times, A4 once and A5 once, and the result has $4 + 1 - 1 = 4$ terms, as the table shows.
+
+Multiplication reuses all of this. A product is a sum of shifted multiples of one factor, and Algorithm A already adds a polynomial into another.
 
 **Algorithm C2.2.2.4.8 (multiply, TAOCP Algorithm 2.2.4M).** The input is three polynomials $M$, $P$, $Q$. The algorithm replaces $Q$ by $Q + M \times P$.
 
 Node: Algorithm 2.2.4M · Lean: not yet stated
 
-*The idea.* The product $M \times P$ is the sum, over the terms $c\,x^a y^b z^c$ of $M$, of $P$ with each key raised by the key of the term and each coefficient multiplied by $c$. Each such partial product is added to $Q$ by Algorithm A, with two changes: the key of a term of $P$ is $\mathrm{ABC}(P) + \mathrm{ABC}(M)$ and the coefficient is $\mathrm{COEF}(P) \cdot \mathrm{COEF}(M)$, except that the sentinel of $P$ keeps the key $-1$.
-
-*The steps.*
+The product $M \times P$ is the sum, over the terms $c\,x^a y^b z^c$ of $M$, of $P$ with each key raised by the key of the term and each coefficient multiplied by $c$. Each such partial product is added to $Q$ by Algorithm A, with two changes: the key of a term of $P$ is read as $\mathrm{ABC}(P) + \mathrm{ABC}(M)$ and the coefficient as $\mathrm{COEF}(P) \cdot \mathrm{COEF}(M)$, except that the sentinel of $P$ keeps the key $-1$. Nothing is copied, because the shifted values are computed as the passes read them.
 
 ```text
 M1: M := LINK(M); if ABC(M) < 0 stop
@@ -159,18 +163,20 @@ M2: run Algorithm A on Q and P, with
     go to M1
 ```
 
-*Invariant.* After the cycles for the first $t$ terms of $M$, $Q$ is $Q_{\text{orig}}$ plus the product of $P$ with the sum of these $t$ terms. The exponent sums must stay below $b$, so that the key of a product term is the sum of two keys without a carry from one field to the next.
+After the cycles for the first $t$ terms of $M$, $Q$ is $Q_{\text{orig}}$ plus the product of $P$ with the sum of these $t$ terms. For the key of a product term to be the sum of two keys, the exponent sums must stay below $b$, so that no carry passes from one field to the next.
 
-*Run.* Let $b = 100$. Let $M = x + y$ with the keys $100, 10$, let $P = x^2 - xy + y^2$ with the keys $200, 110, 20$, and let $Q = 0$. The table shows $Q$ after each cycle.
+Let $b = 100$, $M = x + y$ with the keys $100, 10$, $P = x^2 - xy + y^2$ with the keys $200, 110, 20$, and $Q = 0$. The table shows $Q$ after each cycle.
 
 | Cycle | Term of $M$ | Terms added | $Q$ after the cycle | Cancelled |
 |---|---|---|---|---|
 | 1 | $x$ (key 100) | $x^3, -x^2y, xy^2$ | $x^3 - x^2y + xy^2$ | 0 |
 | 2 | $y$ (key 10) | $x^2y, -xy^2, y^3$ | $x^3 + y^3$ | 2 |
 
-In cycle 2 the pass of Algorithm A meets the keys $210$ and $120$ with the sums $-1 + 1 = 0$ and $1 - 1 = 0$, so two nodes return to AVAIL, and the new term $y^3$ is inserted. The final $Q$ is $x^3 + y^3$, which is the product $(x + y)(x^2 - xy + y^2)$. The cycle counts of A2, A3, A4, A5 and the final lists were checked with a program that runs the algorithm on linked nodes.
+In cycle 2 the pass of Algorithm A meets the keys $210$ and $120$ with the sums $-1 + 1 = 0$ and $1 - 1 = 0$, so two nodes return to AVAIL, and the new term $y^3$ is inserted. The final $Q$ is $x^3 + y^3$, which is indeed $(x + y)(x^2 - xy + y^2)$.
 
-*Cost.* A cycle of M is one run of Algorithm A with the polynomial $P$ and the current $Q$. If $M$ has $\mu$ terms, the time is at most $\mu$ runs of A, each with at most $p + q_{\max} + 1$ passes of A2, where $q_{\max}$ is the largest size of $Q$. The algorithm never copies $P$. The values $ABC(M) + ABC(P)$ and the product of coefficients are computed in the passes.
+A cycle of M is one run of Algorithm A with the polynomial $P$ and the current $Q$. If $M$ has $\mu$ terms, the time is at most $\mu$ runs of A, each with at most $p + q_{\max} + 1$ passes of A2, where $q_{\max}$ is the largest size of $Q$ during the computation.
+
+To turn the cost of Algorithm A into a time, the algorithm must be coded for a real machine. The MIX program below does that, and its time depends on the four counts $m'$, $m''$, $p'$, $q'$ and on nothing else.
 
 **Program C2.2.2.4.9 (Algorithm A in MIX, TAOCP Program 2.2.4A).** A node has two words. Word 0 holds the sign and the bytes $A$, $B$, $C$ in its field $(0{:}3)$, which is ABC, and the link in its field $(4{:}5)$. Word 1 holds COEF. The base of the keys is $b = 64$, the byte size. The sentinel has the sign $-$ and $A = B = 0$, $C = 1$, so $\mathrm{ABC} = -1$, and $\mathrm{COEF} = 0$. The program is a subroutine, called by `JMP ADD` with $P$ in rI4 and $Q$ in rI5. The register rI6 is $Q_1$ and rI3 is $Q_2$. At the exit rI4 and rI5 point again to the two sentinels. AVAIL is a word that holds the first free node, linked through the field $(4{:}5)$ of word 0.
 
@@ -219,23 +225,23 @@ A5    LD3  AVAIL         A5: Q2 <= AVAIL
 9H    JMP  *             exit
 ```
 
-*Notes on the program.* The instruction `LDA 0,4` loads the whole word 0 of $P$, so the field $(0{:}3)$ of rA is ABC(P), and `CMPA 0,5(ABC)` compares that field with ABC(Q). The same word, stored whole by `STA 0,3` in step A5, gives the new node its ABC; the next instruction then replaces the link. The test `JAN` in A3 jumps only for the sentinel, whose word 0 is negative and not zero. Every term has the sign $+$, so `JAN` does not jump for a term.
+Two details of the coding deserve a word. The instruction `LDA 0,4` loads the whole word 0 of $P$, so the field $(0{:}3)$ of rA is ABC(P) and `CMPA 0,5(ABC)` compares that field with ABC(Q). In step A5 the same word, stored whole by `STA 0,3`, gives the new node its ABC, and the next instruction replaces the link. The test `JAN` in A3 jumps only for the sentinel, whose word 0 is negative and not zero, and since every term has the sign $+$ it does not jump for a term.
 
-*Time.* Count each path once. A pass of A2 that moves $Q$ costs $8u$. A key that matches with a nonzero sum costs $3 + 12 + 4 = 19u$: the compare, step A3 with the move of $Q_1$ and $Q$, and the advance of $P$ at NEXTP. A key that matches with a zero sum costs $3 + 8 + 12 + 4 = 27u$, and a new term of $P$ costs $4 + 19 + 4 = 27u$. The entry, the first advance of $P$, the last compare of the two sentinels and the exit cost $14u$. So the time from ADD to the exit is $(27m' + 19m'' + 27p' + 8q' + 14)u$. The formula was checked against a MIX simulator on $400$ random pairs of polynomials, and the sum was right in each case.
+To get the running time, count each path once. A pass of A2 that moves $Q$ costs $8u$. A key that matches with a nonzero sum costs $3 + 12 + 4 = 19u$: the compare, step A3 with the move of $Q_1$ and $Q$, and the advance of $P$ at NEXTP. A key that matches with a zero sum costs $3 + 8 + 12 + 4 = 27u$, and a new term of $P$ costs $4 + 19 + 4 = 27u$. The entry, the first advance of $P$, the last compare of the two sentinels and the exit cost $14u$. So the time from ADD to the exit is $(27m' + 19m'' + 27p' + 8q' + 14)u$.
 
-*Run.* Take the polynomials of the run of Algorithm A, with the same exponents and $b = 64$: $P = 3x^2y + 2xz - 3$ and $Q = x^3 - 3x^2y + 4y^2 + 5$. The counts are $m' = 1$, $m'' = 1$, $p' = 1$ and $q' = 2$, so the time is $27 + 19 + 27 + 16 + 14 = 103u$. The simulator gives $103u$ and the list $Q$ with the terms $x^3$, $2xz$, $4y^2$ and $2$.
+Take the polynomials of the run of Algorithm A, with the same exponents and $b = 64$: $P = 3x^2y + 2xz - 3$ and $Q = x^3 - 3x^2y + 4y^2 + 5$. The counts are $m' = 1$, $m'' = 1$, $p' = 1$ and $q' = 2$, so the time is $27 + 19 + 27 + 16 + 14 = 103u$, and the result is the list with the terms $x^3$, $2xz$, $4y^2$ and $2$.
+
+The time formula is the general statement behind that number.
 
 **Analysis C2.2.2.4.10 (the cost of Algorithm A, TAOCP Section 2.2.4).** The time of Algorithm A is a sum of fixed amounts for the passes of A2, the runs of A3, A4 and A5, and a fixed amount for the start. The numbers of passes are $p + q' + 1$, $m' + m'' + 1$, $m'$ and $p'$. So the time is linear in $p + q$. For the program above the time is $(27m' + 19m'' + 27p' + 8q' + 14)u$. The storage in use at the end is $q + p' - m' + 1$ nodes of $Q$, counting the sentinel.
 
 Node: 2.2.4-anal-A · Lean: not yet stated
 
-*Explanation.* Algorithm A visits each node of $P$ once and each node of $Q$ at most once. It does not loop round either circle twice. The count of passes of A2 is exact, and the time of a MIX program is the sum of the passes times the cost of each instruction group. The sentinel is needed so that no pass tests for the end of a list.
-
-*Example.* For $p = 3$ and $q = 4$ with $m' = 1$, $m'' = 1$, the total is $3 + 2 + 1 = 6$ passes of A2, as in the run. If $P$ and $Q$ are two separate copies of one polynomial, then each key matches and no sum is zero, so $m'' = p = q$, $p' = q' = 0$, and A2 runs $p + 1$ times.
+The reason is that Algorithm A visits each node of $P$ once and each node of $Q$ at most once, and never goes round either circle twice; the sentinel is what makes this possible, since no pass has to test for the end of a list. The count of A2 passes is exact, and the time of a MIX program is the sum of the passes times the cost of each group of instructions. As an edge case, suppose $P$ and $Q$ are two separate copies of one polynomial. Then each key matches and no sum is zero, so $m'' = p = q$ and $p' = q' = 0$, and A2 runs $p + 1$ times. For $p = 3$ and $q = 4$ with $m' = 1$ and $m'' = 1$, as in the run, the total is $3 + 2 + 1 = 6$ passes of A2.
 
 ### The exercises
 
-The table has the 18 exercises of Section 2.2.4. The Kind column is the kind that X1 gives to its solution.
+Exercises 1 to 5 and 18 concern the circular list itself: the empty list, the join of two lists, the stack with a list head, reversal, and a list that can be walked both ways with one link. Start with these, because they test the definitions at the beginning of the section. Exercises 6 to 10 and 17 are about polynomial lists: diagrams of two lists (6), the reason for the decreasing order and for the trailing pointer $Q_1$ (7 and 8), the case of two pointers to one list (9), other limits on the exponents (10), and the gain of a circle over a straight list (17). Exercises 11 to 16 build a small package of MIX subroutines for polynomials around Program A, with the time of the product in Exercise 16. Do 11, 13 and 14 first, then 15 and 16.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
@@ -258,12 +264,10 @@ The table has the 18 exercises of Section 2.2.4. The Kind column is the kind tha
 | 2.2.4-17 | 22 | ▶ | informal | not yet stated | X1, Exercise 2.2.4-17 |
 | 2.2.4-18 | 25 | ▶ | K5 | not yet stated | X1, Exercise 2.2.4-18 |
 
-Exercises 1 to 5 and 18 are on the circular list: the empty list, the join of two lists (the split of one circle in the join example is the case of exercise 3), the stack with a list head, reversal, and a list that can be walked both ways with one link. Exercises 6 to 10 and 17 are on the polynomial lists: diagrams of two lists (6), the reason for the decreasing order and for the trailing pointer $Q_1$ (7 and 8), the case of two pointers to one list (9), other limits on the exponents (10), and the gain of a circle over a straight list (17). Exercises 11 to 16 build a small package of MIX subroutines for polynomials around Program A, with the time of the product in exercise 16. Do 11, 13 and 14 first, then 15 and 16.
-
 ### Lean
 
-The repository tamnd/taocp-lean has no declaration for Chapter 2, so nothing here is stated in Lean. A model of a circular list needs a finite set of nodes and a link function that is a cyclic permutation of the nodes of the list. The join and the split are then the product of that permutation with a transposition of two nodes. No Mathlib name is claimed here.
+Nothing in this section is stated in Lean yet. A faithful model of a circular list would take a finite set of nodes and a link function that is a cyclic permutation of the nodes of the list. In that model the join and the split are both the product of the permutation with a transposition of two nodes, which is the algebraic reason why one interchange does both jobs.
 
 ### Notes and history
 
-The book treats the polynomial package as an example of linked allocation with many lists in memory at the same time, and it gives the polynomial algorithms as a base for the exercises. The time of a MIX program for Algorithm A depends on the four counts $m'$, $m''$, $p'$ and $q'$ only, as the program above shows; the constants depend on the coding. The sentinel with key $-1$ is a list head that also serves as the stop signal of every pass.
+TAOCP presents the polynomial package as an example of linked allocation with many lists in memory at once, and uses it as the base for a series of exercises. The time of the MIX program for Algorithm A depends only on the four counts $m'$, $m''$, $p'$ and $q'$, as the formula above shows; the constants depend on how the program is coded. The sentinel with key $-1$ is a list head that also serves as the stop signal of every pass.
