@@ -13,11 +13,15 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
+Numbers are not the only things built one step at a time. A list is built by putting a new first item on a shorter list, and a tree by joining two smaller trees under a new node. The definition below says in general what such a construction is, and the clause that closes it is the one that makes proofs possible: an object belongs to the set only if finitely many uses of the rules produce it.
+
 **Definition P1.6.12 (a recursively defined set).** A set is defined recursively by *constructors*: a list of rules of the form "this is an element" (base rules) and "if $x_1, \dots, x_k$ are elements, so is $c(x_1, \dots, x_k)$" (step rules), together with the clause that *nothing else is an element*. The elements are exactly the objects that are built by finitely many uses of the rules.
 
 **Definition P1.6.13 (lists).** Let $A$ be a set (of *letters*). The set $A^*$ of *lists* over $A$ is defined by two rules: the *empty list* $\mathrm{nil}$ is a list, and if $a \in A$ and $x$ is a list then $\mathrm{cons}(a, x)$ is a list. Write $[a_1, \dots, a_n]$ for $\mathrm{cons}(a_1, \mathrm{cons}(a_2, \dots \mathrm{cons}(a_n, \mathrm{nil})))$.
 
 Lean: the type `List α` with the constructors `List.nil` and `List.cons` (Lean core).
+
+A function out of a recursively defined set is defined by giving one equation for each constructor, and the equations then cover every object exactly once. Three functions on lists show the pattern, and the third has a cost that the examples will return to.
 
 **Definition P1.6.14 (functions on lists).** A function on lists is defined by one case for each constructor.
 
@@ -27,13 +31,15 @@ Lean: the type `List α` with the constructors `List.nil` and `List.cons` (Lean 
 
 Lean: `List.length`, `List.append` (written `++`) and `List.reverse`, with `List.length_append`, `List.reverse_append`, `List.reverse_reverse` and `List.append_assoc` for the laws below.
 
-**Example P1.6.15.** $\mathrm{app}([1, 2], [3]) = [1, 2, 3]$ and $\mathrm{rev}([1, 2, 3]) = \mathrm{app}(\mathrm{rev}([2, 3]), [1]) = \mathrm{app}(\mathrm{app}(\mathrm{rev}([3]), [2]), [1]) = [3, 2, 1]$.
+**Example P1.6.15.** The equations are rewriting rules that peel one letter at a time: $\mathrm{app}([1, 2], [3]) = [1, 2, 3]$, and $\mathrm{rev}([1, 2, 3]) = \mathrm{app}(\mathrm{rev}([2, 3]), [1]) = \mathrm{app}(\mathrm{app}(\mathrm{rev}([3]), [2]), [1]) = [3, 2, 1]$, in which each letter in turn is moved to the end of what follows it.
 
 **Theorem P1.6.16 (the principle of structural induction for lists).** Let $P(x)$ be a statement about lists. If $P(\mathrm{nil})$ holds, and for all $a \in A$ and lists $x$ the statement $P(x) \to P(\mathrm{cons}(a, x))$ holds, then $P(x)$ holds for every list $x$.
 
 Lean: the tactic `induction xs with | nil => ... | cons a xs ih => ...` (Lean core).
 
-*Proof.* Every list has a length $n \ge 0$ (the number of uses of $\mathrm{cons}$). Prove by induction on $n$ that $P(x)$ holds for each list of length $n$. For $n = 0$ the list is $\mathrm{nil}$. A list of length $n + 1$ is $\mathrm{cons}(a, x)$ with $x$ of length $n$, for which $P(x)$ holds by the hypothesis of the induction, and the step gives $P(\mathrm{cons}(a, x))$. $\square$
+*Proof.* Every list has a length $n \ge 0$ (the number of uses of $\mathrm{cons}$), so ordinary induction on $n$ is available. Prove by induction on $n$ that $P(x)$ holds for each list of length $n$. For $n = 0$ the list is $\mathrm{nil}$. A list of length $n + 1$ is $\mathrm{cons}(a, x)$ with $x$ of length $n$, for which $P(x)$ holds by the hypothesis of the induction, and the step gives $P(\mathrm{cons}(a, x))$. $\square$
+
+With the principle in hand, the algebra of lists can be settled. The five laws below say that append is associative with an empty list at its end, that length counts, and that reversing twice does nothing. They are proved in an order in which each law is used by the next, and each proof follows the single idea that the induction runs on the first argument of $\mathrm{app}$, the argument that the definition takes apart.
 
 **Theorem P1.6.17 (laws of lists).** For all lists $x, y, z$:
 
@@ -43,7 +49,7 @@ Lean: the tactic `induction xs with | nil => ... | cons a xs ih => ...` (Lean co
 4. $\mathrm{rev}(\mathrm{app}(x, y)) = \mathrm{app}(\mathrm{rev}(y), \mathrm{rev}(x))$;
 5. $\mathrm{rev}(\mathrm{rev}(x)) = x$.
 
-*Proof.* Each by structural induction on $x$, using the definitions.
+*Proof.* Each law is proved by structural induction on $x$, using the definitions; in each case the induction hypothesis is the law for the shorter list $x$.
 
 1. For $x = \mathrm{nil}$: $\mathrm{app}(\mathrm{nil}, \mathrm{nil}) = \mathrm{nil}$. For $\mathrm{cons}(a, x)$: $\mathrm{app}(\mathrm{cons}(a, x), \mathrm{nil}) = \mathrm{cons}(a, \mathrm{app}(x, \mathrm{nil})) = \mathrm{cons}(a, x)$ by the hypothesis.
 2. For $x = \mathrm{nil}$ both sides equal $\mathrm{app}(y, z)$. For $\mathrm{cons}(a, x)$ both sides are $\mathrm{cons}(a, \mathrm{app}(\mathrm{app}(x, y), z))$ and $\mathrm{cons}(a, \mathrm{app}(x, \mathrm{app}(y, z)))$, which are equal by the hypothesis.
@@ -51,7 +57,7 @@ Lean: the tactic `induction xs with | nil => ... | cons a xs ih => ...` (Lean co
 4. For $\mathrm{nil}$: $\mathrm{rev}(y) = \mathrm{app}(\mathrm{rev}(y), \mathrm{nil})$ by law 1. For $\mathrm{cons}(a, x)$: $\mathrm{rev}(\mathrm{cons}(a, \mathrm{app}(x, y))) = \mathrm{app}(\mathrm{rev}(\mathrm{app}(x, y)), [a]) = \mathrm{app}(\mathrm{app}(\mathrm{rev}(y), \mathrm{rev}(x)), [a])$, which by law 2 is $\mathrm{app}(\mathrm{rev}(y), \mathrm{app}(\mathrm{rev}(x), [a])) = \mathrm{app}(\mathrm{rev}(y), \mathrm{rev}(\mathrm{cons}(a, x)))$.
 5. For $\mathrm{nil}$ it is immediate. For $\mathrm{cons}(a, x)$: $\mathrm{rev}(\mathrm{rev}(\mathrm{cons}(a, x))) = \mathrm{rev}(\mathrm{app}(\mathrm{rev}(x), [a])) = \mathrm{app}(\mathrm{rev}([a]), \mathrm{rev}(\mathrm{rev}(x))) = \mathrm{app}([a], x) = \mathrm{cons}(a, x)$, by law 4 and the hypothesis. $\square$
 
-The order of the laws is the order of their proofs: law 4 uses laws 1 and 2, and law 5 uses law 4.
+Law 4 uses laws 1 and 2, and law 5 uses law 4, which is why the laws stand in this order.
 
 **Definition P1.6.18 (full binary trees).** The set of *binary trees* is defined by two rules: a *leaf* $\bullet$ is a tree, and if $L$ and $R$ are trees, then the *node* $\mathrm{node}(L, R)$ is a tree. A node is an *internal node*, and $L$ and $R$ are its *left* and *right subtrees*.
 
@@ -65,34 +71,36 @@ Lean: `inductive BTree | leaf : BTree | node : BTree → BTree → BTree`, with 
 
 **Theorem P1.6.20 (structural induction for trees).** If $P(\bullet)$ holds, and $P(L) \wedge P(R) \to P(\mathrm{node}(L, R))$ for all trees $L$ and $R$, then $P(T)$ holds for every tree $T$.
 
-*Proof.* By strong induction on the number of nodes (internal and leaves) of $T$: the subtrees $L$ and $R$ of $\mathrm{node}(L, R)$ have fewer nodes than the tree, so the strong hypothesis applies to both. $\square$
+*Proof.* The idea is strong induction on the number of nodes (internal and leaves) of $T$. The subtrees $L$ and $R$ of $\mathrm{node}(L, R)$ have fewer nodes than the tree, so the strong hypothesis applies to both, and the step of the statement then gives the result for the tree. A tree with one node is a leaf, the base. $\square$
 
 **Theorem P1.6.21 (counting in trees).** For every tree $T$: $\ell(T) = i(T) + 1$ and $\ell(T) \le 2^{h(T)}$.
 
-*Proof.* By structural induction. For the leaf: $1 = 0 + 1$ and $1 \le 2^0$. For $\mathrm{node}(L, R)$ with the hypothesis for $L$ and $R$:
+*Proof.* By structural induction. For the leaf: $1 = 0 + 1$ and $1 \le 2^0$. For $\mathrm{node}(L, R)$ with the hypothesis for $L$ and $R$, the first equation adds up the two parts, and the second uses that the larger height governs:
 
 - $\ell = \ell(L) + \ell(R) = (i(L) + 1) + (i(R) + 1) = (1 + i(L) + i(R)) + 1 = i + 1$;
 - $\ell = \ell(L) + \ell(R) \le 2^{h(L)} + 2^{h(R)} \le 2 \cdot 2^{\max(h(L), h(R))} = 2^{1 + \max(h(L), h(R))} = 2^h$. $\square$
 
-**Example P1.6.22.** The tree $\mathrm{node}(\mathrm{node}(\bullet, \bullet), \bullet)$ has $3$ leaves, $2$ internal nodes and height $2$, and $3 = 2 + 1$ and $3 \le 2^2$. The number of trees with $n$ internal nodes is $1, 1, 2, 5, 14, 42, 132, 429$ for $n = 0, \dots, 7$ (the Catalan numbers, computed by a program that counts the choices of the sizes of the subtrees).
+**Example P1.6.22.** The tree $\mathrm{node}(\mathrm{node}(\bullet, \bullet), \bullet)$ has $3$ leaves, $2$ internal nodes and height $2$, and $3 = 2 + 1$ and $3 \le 2^2$. The number of trees with $n$ internal nodes is $1, 1, 2, 5, 14, 42, 132, 429$ for $n = 0, \dots, 7$. These are the Catalan numbers, and each is the sum over the possible sizes of the left subtree of the product of the counts for the two subtrees; for instance $5 = 1\cdot2 + 1\cdot1 + 2\cdot1$.
 
 ### Proof
 
-A proof by structural induction has the plan: *name the principle and the statement; one case for each constructor; in the case of a constructor with subobjects, assume the statement for each subobject*. The base cases are the constructors without subobjects (nil, leaf). The proof is correct because every object is built in finitely many steps, and so the principle follows from the induction on the number of steps, as shown for lists.
+A proof by structural induction has one case for each constructor, and in the case of a constructor with subobjects it assumes the statement for each subobject. The method is correct because every object is built in finitely many steps, as shown for lists.
 
-The choice of the object of the induction matters. The laws above are proved by induction on $x$, the first argument of $\mathrm{app}$, and not on $y$, because the definition of $\mathrm{app}$ recurses on the first argument. An induction on $y$ would not unfold the definition. A rule: *induct on the argument that the function recurses on*.
+The choice of the object of the induction matters. The laws above are proved by induction on $x$, the first argument of $\mathrm{app}$, and not on $y$, because the definition of $\mathrm{app}$ recurses on the first argument; an induction on $y$ would never unfold the definition. The rule is to induct on the argument that the function recurses on.
 
-An *auxiliary lemma* is often needed, as law 1 for law 4. If a proof by induction gets stuck on an expression that the definitions do not simplify, find the lemma that simplifies it and prove the lemma first.
+A proof that gets stuck usually lacks a lemma. In law 4 the base case needs $\mathrm{app}(\mathrm{rev}(y), \mathrm{nil}) = \mathrm{rev}(y)$, which the definitions do not give; when an expression refuses to simplify, find the lemma that simplifies it and prove the lemma first.
 
 ### Examples
 
-**Example P1.6.23 (the number of nodes).** A tree has $\ell + i = 2i + 1$ nodes in all. So a tree with $10$ leaves has $9$ internal nodes and $19$ nodes in all. Since $\ell \le 2^h$, a tree with $n$ leaves has height at least $\lceil \log_2 n \rceil$. For $n = 10$ the height is at least $4$.
+**Example P1.6.23 (the number of nodes).** A tree has $\ell + i = 2i + 1$ nodes in all. So a tree with $10$ leaves has $9$ internal nodes and $19$ nodes in all. Since $\ell \le 2^h$, a tree with $n$ leaves has height at least $\lceil \log_2 n \rceil$; for $n = 10$ the height is at least $4$, because $2^3 = 8 < 10$.
 
-**Example P1.6.24 (the reverse takes quadratic time).** The definition of $\mathrm{rev}$ calls $\mathrm{app}$ on a list of the length of $\mathrm{rev}(x)$, so the number of cons steps that $\mathrm{app}$ performs to reverse a list of $n$ elements is $0 + 1 + \cdots + (n - 1) = n(n - 1)/2$, by the formula of Chapter 4. For $n = 100$ it is $4950$. A better definition uses an *accumulator*: $\mathrm{rv}(\mathrm{nil}, y) = y$ and $\mathrm{rv}(\mathrm{cons}(a, x), y) = \mathrm{rv}(x, \mathrm{cons}(a, y))$, with $\mathrm{rev}(x) = \mathrm{rv}(x, \mathrm{nil})$. Its correctness is the statement $\mathrm{rv}(x, y) = \mathrm{app}(\mathrm{rev}(x), y)$ for all $x$ and $y$, a stronger claim in the sense of Chapter 4, Section 2: the plain claim $\mathrm{rv}(x, \mathrm{nil}) = \mathrm{rev}(x)$ cannot be proved by induction on $x$ since the second argument changes.
+**Example P1.6.24 (the reverse takes quadratic time).** The definition of $\mathrm{rev}$ calls $\mathrm{app}$ on the list $\mathrm{rev}(x)$ of the tail, so the number of cons steps that $\mathrm{app}$ performs to reverse a list of $n$ elements is $0 + 1 + \cdots + (n - 1) = n(n - 1)/2$, by the formula of Chapter 4. For $n = 100$ it is $4950$. An accumulator repairs this: $\mathrm{rv}(\mathrm{nil}, y) = y$ and $\mathrm{rv}(\mathrm{cons}(a, x), y) = \mathrm{rv}(x, \mathrm{cons}(a, y))$, with $\mathrm{rev}(x) = \mathrm{rv}(x, \mathrm{nil})$, and it takes one step for each element. Its correctness is the statement $\mathrm{rv}(x, y) = \mathrm{app}(\mathrm{rev}(x), y)$ for all $x$ and $y$, a stronger claim in the sense of Chapter 4, Section 2. The plain claim $\mathrm{rv}(x, \mathrm{nil}) = \mathrm{rev}(x)$ cannot be proved by induction on $x$, because the second argument changes from $\mathrm{nil}$ to something else after one step, and the hypothesis would not apply.
 
-**Example P1.6.25 (arithmetic expressions).** The expressions built from numbers and the operations $+$ and $\times$ are a recursively defined set: a number is an expression, and if $e$ and $f$ are expressions so are $(e + f)$ and $(e \times f)$. Claim: each expression has an equal number of left and right brackets, and the number of operators is one less than the number of numbers. Both are proved by structural induction, as for trees: the second is the law $\ell = i + 1$ where the numbers are the leaves.
+**Example P1.6.25 (arithmetic expressions).** The expressions built from numbers and the operations $+$ and $\times$ are a recursively defined set: a number is an expression, and if $e$ and $f$ are expressions so are $(e + f)$ and $(e \times f)$. Claim: each expression has an equal number of left and right brackets, and the number of operators is one less than the number of numbers. Both are proved by structural induction, as for trees: the second is the law $\ell = i + 1$ where the numbers are the leaves and the operators are the internal nodes.
 
 ### Exercises
+
+Exercise 1 evaluates the definitions, and Exercises 2 to 4 and 6 prove the laws of lists in increasing difficulty. Exercises 5, 7 and 9 treat trees. Exercise 8 tests the idea of a stronger claim, and Exercise 10 asks for an induction whose hypothesis carries two properties at once.
 
 1. [10] Compute $\mathrm{app}([1, 2], [3, 4])$, $\mathrm{rev}([1, 2, 3, 4])$ and $\mathrm{len}([5, 6, 7])$ from the definitions.
 2. [12] Prove law 1: $\mathrm{app}(x, \mathrm{nil}) = x$.
@@ -107,7 +115,7 @@ An *auxiliary lemma* is often needed, as law 1 for law 4. If a proof by inductio
 
 ### Lean
 
-For lists, `induction xs with | nil => simp | cons a xs ih => simp [ih]` proves many of the laws above, and `simp` knows `List.length_append`, `List.reverse_append` and `List.reverse_reverse`. For a new type of trees the statement `inductive BTree` with the two constructors produces the induction principle, and the proof of $\ell = i + 1$ is `induction t with | leaf => ... | node l r ihl ihr => ...` with the functions `leaves` and `internal` defined by the equations of the text. The exact script depends on the definitions, so write the two functions first and test the script in the version that you use.
+Lean states the principle of structural induction for every inductive type, so a list or a tree needs only its declaration, and a law is proved by an induction with one case for each constructor. For lists the library knows the laws of length, append and reverse, so the simplifier finishes many cases. The exact script for the tree laws depends on the definitions, so write the functions first and test the script in the version in use.
 
 ### Notes and history
 
