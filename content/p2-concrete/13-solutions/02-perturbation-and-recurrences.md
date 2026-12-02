@@ -90,12 +90,12 @@ So $(n?)^2 = M_n = \sum_{k=1}^{n} k^3$.
 $$\phi^{n+1} = F_n \phi^2 + F_{n-1} \phi = F_n (\phi + 1) + F_{n-1} \phi = (F_n + F_{n-1}) \phi + F_n = F_{n+1} \phi + F_n.$$
 The proof uses only $\phi^2 = \phi + 1$, which $\hat\phi$ also satisfies. Subtract the two identities: $\phi^n - \hat\phi^n = F_n (\phi - \hat\phi) = F_n \sqrt5$, which is Binet's formula for $n \ge 1$; for $n = 0$ both sides are $0$. Finally $\phi^{10} = 55\phi + 34 = 55 \cdot 1.6180340 + 34 = 122.992$, to three decimals.
 
-**Exercise 2.3-8.** The roots are complex. Here $\chi(z) = z^2 - 2z + 2$, with the roots $r = 1 + i$ and $s = 1 - i$, and $r - s = 2i$. The theorem on two distinct roots holds for complex roots with the same proof, and gives $A = \frac{1}{2i}$, $B = -\frac{1}{2i}$. So $x_n = \frac{(1+i)^n - (1-i)^n}{2i}$. Write $1 \pm i = \sqrt2\, e^{\pm i\pi/4}$. Then $(1 + i)^n - (1 - i)^n = 2^{n/2} (e^{in\pi/4} - e^{-in\pi/4}) = 2^{n/2} \cdot 2i \sin(n\pi/4)$, and $x_n = 2^{n/2} \sin(n\pi/4)$. Indeed $x_2 = 2$ and $2 \sin(\pi/2) = 2$; $x_4 = 2x_3 - 2x_2 = 4 - 4 = 0$ and $\sin \pi = 0$.
+**Exercise 2.3-8.** The roots are complex, and their polar form turns the solution into a sine. Here $\chi(z) = z^2 - 2z + 2$, with the roots $r = 1 + i$ and $s = 1 - i$, and $r - s = 2i$. The theorem on two distinct roots holds for complex roots with the same proof, and gives $A = \frac{1}{2i}$, $B = -\frac{1}{2i}$. So $x_n = \frac{(1+i)^n - (1-i)^n}{2i}$. Write $1 \pm i = \sqrt2\, e^{\pm i\pi/4}$. Then $(1 + i)^n - (1 - i)^n = 2^{n/2} (e^{in\pi/4} - e^{-in\pi/4}) = 2^{n/2} \cdot 2i \sin(n\pi/4)$, and $x_n = 2^{n/2} \sin(n\pi/4)$. Indeed $x_2 = 2$ and $2 \sin(\pi/2) = 2$; $x_4 = 2x_3 - 2x_2 = 4 - 4 = 0$ and $\sin \pi = 0$.
 
-**Exercise 2.3-9.** Squaring a Lucas number gives the Lucas number of twice the index. By Exercise 2.3-3 and $\phi \hat\phi = -1$,
+**Exercise 2.3-9.** Squaring a Lucas number of even index gives the Lucas number of twice the index, plus $2$. By Exercise 2.3-3 and $\phi \hat\phi = -1$,
 $$L_m^2 = (\phi^m + \hat\phi^m)^2 = \phi^{2m} + \hat\phi^{2m} + 2(\phi\hat\phi)^m = L_{2m} + 2(-1)^m.$$
 So $L_{2m} = L_m^2 - 2$ for even $m$. Prove $y_k = L_{2^{k+1}}$ by induction on $k$. For $k = 0$, $y_0 = 3 = L_2$. If $y_k = L_{2^{k+1}}$, then $y_{k+1} = L_{2^{k+1}}^2 - 2 = L_{2^{k+2}}$, since $m = 2^{k+1}$ is even. Indeed $y_1 = 7 = L_4$ and $y_2 = 47 = L_8$.
 
-**Exercise 2.3-10.** The quantity $D_n = x_{n+1} x_{n-1} - x_n^2$ is multiplied by $-q$ at every step. Use the rule for $x_{n+2}$ and for $x_{n+1}$:
+**Exercise 2.3-10.** The quantity $D_n = x_{n+1} x_{n-1} - x_n^2$, for $n \ge 1$, is multiplied by $-q$ at every step. Use the rule for $x_{n+2}$ and for $x_{n+1}$:
 $$D_{n+1} = x_{n+2} x_n - x_{n+1}^2 = (p x_{n+1} + q x_n) x_n - x_{n+1} (p x_n + q x_{n-1}) = q x_n^2 - q x_{n+1} x_{n-1} = -q D_n.$$
 So $D_n = (-q)^{n-1} D_1$ by induction, and $D_1 = x_2 x_0 - x_1^2$. For the Fibonacci numbers $q = 1$ and $D_1 = F_2 F_0 - F_1^2 = -1$, so $F_{n+1} F_{n-1} - F_n^2 = (-1)^{n-1} (-1) = (-1)^n$.

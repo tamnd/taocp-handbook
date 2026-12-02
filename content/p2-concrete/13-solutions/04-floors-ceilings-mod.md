@@ -48,7 +48,7 @@ reviewed_by: []
 
 **Exercise 4.2-9.** Apply part 2 of Theorem P2.4.35 with $k = 2$ to the real number $y = \sqrt{x} \ge 0$: $\lfloor \sqrt{\lfloor y \rfloor} \rfloor = \lfloor \sqrt{y} \rfloor = \lfloor x^{1/4} \rfloor$.
 
-**Exercise 4.2-10.** First let $x \ge 0$ and $n = \lfloor x \rfloor$. Then $n^2 \le x^2 < (n+1)^2$, so $\lfloor x^2 \rfloor \ge n^2$, with equality if and only if $x^2 < n^2 + 1$, that is $x < \sqrt{n^2 + 1}$. Now let $x < 0$, and let $m \ge 1$ with $-m \le x < -m + 1$, so $\lfloor x \rfloor^2 = m^2$. Then $(m-1)^2 < x^2 \le m^2$, so $\lfloor x^2 \rfloor \le m^2$, with equality if and only if $x^2 = m^2$, that is $x = -m$. The solutions are the $x$ in $\bigcup_{n \ge 0} [n, \sqrt{n^2 + 1})$ and the negative integers.
+**Exercise 4.2-10.** Squaring keeps the order of nonnegative numbers and reverses it for negative ones, so the two signs need separate arguments. First let $x \ge 0$ and $n = \lfloor x \rfloor$. Then $n^2 \le x^2 < (n+1)^2$, so $\lfloor x^2 \rfloor \ge n^2$, with equality if and only if $x^2 < n^2 + 1$, that is $x < \sqrt{n^2 + 1}$. Now let $x < 0$, and let $m \ge 1$ with $-m \le x < -m + 1$, so $\lfloor x \rfloor^2 = m^2$. Then $(m-1)^2 < x^2 \le m^2$, so $\lfloor x^2 \rfloor \le m^2$, with equality if and only if $x^2 = m^2$, that is $x = -m$. The solutions are the $x$ in $\bigcup_{n \ge 0} [n, \sqrt{n^2 + 1})$ and the negative integers.
 
 ### Section 4.3: The mod operation
 
@@ -64,9 +64,9 @@ reviewed_by: []
 
 **Exercise 4.3-6.** By Theorem P2.4.50 with $c = 10$, $10\,(3.7 \bmod 0.4) = 37 \bmod 4 = 1$. So $3.7 \bmod 0.4 = 0.1$. Check: $3.7 = 9 \cdot 0.4 + 0.1$.
 
-**Exercise 4.3-7.** If $y \le x/2$, then $x \bmod y < y \le x/2$ by Theorem P2.4.45. If $y > x/2$, then $1 \le x/y < 2$, so $\lfloor x/y \rfloor = 1$ and $x \bmod y = x - y < x - x/2 = x/2$. In the algorithm of Euclid this means that each number at least halves after two steps.
+**Exercise 4.3-7.** Compare $ with /2$. If $y \le x/2$, then $x \bmod y < y \le x/2$ by Theorem P2.4.45. If $y > x/2$, then $1 \le x/y < 2$, so $\lfloor x/y \rfloor = 1$ and $x \bmod y = x - y < x - x/2 = x/2$. In the algorithm of Euclid this means that each number at least halves after two steps.
 
-**Exercise 4.3-8.** If $x$ is an integer, then $-x$ and $x + 1$ are integers, and all three values of the sawtooth function are $0$. Let $x$ not be an integer. Then $-x$ is not an integer, and Exercise 4.3-3 with $y = 1$ gives $(-x) \bmod 1 = 1 - x \bmod 1$. So $((-x)) = 1 - x \bmod 1 - \frac{1}{2} = -\bigl(x \bmod 1 - \frac{1}{2}\bigr) = -((x))$. Also $x + 1$ is not an integer and $(x + 1) \bmod 1 = x \bmod 1$ by part 1 of Theorem P2.4.46, so $((x + 1)) = ((x))$.
+**Exercise 4.3-8.** Both laws reduce to facts about the remainder by $1$. If $x$ is an integer, then $-x$ and $x + 1$ are integers, and all three values of the sawtooth function are $0$. Let $x$ not be an integer. Then $-x$ is not an integer, and Exercise 4.3-3 with $y = 1$ gives $(-x) \bmod 1 = 1 - x \bmod 1$. So $((-x)) = 1 - x \bmod 1 - \frac{1}{2} = -\bigl(x \bmod 1 - \frac{1}{2}\bigr) = -((x))$. Also $x + 1$ is not an integer and $(x + 1) \bmod 1 = x \bmod 1$ by part 1 of Theorem P2.4.46, so $((x + 1)) = ((x))$.
 
 **Exercise 4.3-9.** By the definition and part 5 of Theorem P2.4.30, $(-x) \bmod y = -x - y\lfloor -x/y \rfloor = -x + y \lceil x/y \rceil$.
 
@@ -76,7 +76,7 @@ reviewed_by: []
 
 **Exercise 4.4-1.** The parts are $\lfloor (100 + k)/7 \rfloor$ for $0 \le k < 7$: $14, 14, 14, 14, 14, 15, 15$. Since $100 \bmod 7 = 2$, two parts are $15$, and $5 \cdot 14 + 2 \cdot 15 = 100$.
 
-**Exercise 4.4-2.** Each term is a difference of two floors, so the sum telescopes. Hermite's identity with $m = 2$ and $x = n/2^{k+1}$ gives $\lfloor n/2^{k+1} + \frac{1}{2} \rfloor = \lfloor n/2^k \rfloor - \lfloor n/2^{k+1} \rfloor$. The left side is the term $\lfloor (n + 2^k)/2^{k+1} \rfloor$. Choose $K$ with $2^K > n$. For $k \ge K$ the term is $0$, since $0 \le n + 2^k < 2^{k+1}$. The sum for $0 \le k < K$ telescopes to $\lfloor n \rfloor - \lfloor n/2^K \rfloor = n - 0 = n$. Check $n = 6$: $\lfloor 7/2 \rfloor + \lfloor 8/4 \rfloor + \lfloor 10/8 \rfloor + \lfloor 14/16 \rfloor = 3 + 2 + 1 + 0 = 6$.
+**Exercise 4.4-2.** Each term is a difference of two floors, so the sum telescopes. Hermite's identity (Theorem P2.4.59) with two terms and $x = n/2^{k+1}$ gives $\lfloor n/2^{k+1} + \frac{1}{2} \rfloor = \lfloor n/2^k \rfloor - \lfloor n/2^{k+1} \rfloor$. The left side is the term $\lfloor (n + 2^k)/2^{k+1} \rfloor$. Choose $K$ with $2^K > n$. For $k \ge K$ the term is $0$, since $0 \le n + 2^k < 2^{k+1}$. The sum for $0 \le k < K$ telescopes to $\lfloor n \rfloor - \lfloor n/2^K \rfloor = n - 0 = n$. Check $n = 6$: $\lfloor 7/2 \rfloor + \lfloor 8/4 \rfloor + \lfloor 10/8 \rfloor + \lfloor 14/16 \rfloor = 3 + 2 + 1 + 0 = 6$.
 
 **Exercise 4.4-3.** The two sums differ by one at each non-square. By part 6 of Theorem P2.4.30, $\lceil \sqrt{k} \rceil = \lfloor \sqrt{k} \rfloor + [\sqrt{k} \notin \mathbb{Z}]$, and $\sqrt{k}$ is an integer exactly when $k$ is a perfect square. So the difference of the two sums is the number of $k$ in $[0, n)$ that are not squares. The squares in $[0, n)$ are $j^2$ with $0 \le j < \sqrt{n}$, that is $0 \le j \le \lceil \sqrt{n} \rceil - 1$ by part 3; there are $\lceil \sqrt{n} \rceil$ of them. So the difference is $n - \lceil \sqrt{n} \rceil$. Check $n = 10$: the sum of the ceilings is $0 + 1 + 2 + 2 + 2 + 3 + 3 + 3 + 3 + 3 = 22$, and $16 + 10 - 4 = 22$.
 
@@ -84,9 +84,9 @@ reviewed_by: []
 
 **Exercise 4.4-5.** Here $m = 12$, $n = 8$, $x = 5$ and $d = 4$. Theorem P2.4.65 gives $4 \lfloor 5/4 \rfloor + \frac{11 \cdot 7}{2} + \frac{3}{2} = 4 + 38.5 + 1.5 = 44$. Term by term, $\lfloor (8k + 5)/12 \rfloor$ for $k = 0, \ldots, 11$ is $0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 7, 7$, with the sum $44$.
 
-**Exercise 4.4-6.** Write $m = dm'$ and $n = dn'$ with $\gcd(m', n') = 1$, as in the proof of Theorem P2.4.65. Then $m \mid nk$ if and only if $m' \mid n'k$, if and only if $m' \mid k$, by the fact from Chapter 5 used in that proof. The multiples of $m'$ in $[0, m)$ are $0, m', \ldots, (d-1)m'$, and there are $d$ of them. For $n = 0$ the claim says that all $m$ numbers are multiples of $m$, which agrees with $\gcd(m, 0) = m$.
+**Exercise 4.4-6.** Divide out the common factor. Write $m = dm'$ and $n = dn'$ with $\gcd(m', n') = 1$, as in the proof of Theorem P2.4.65. Then $m \mid nk$ if and only if $m' \mid n'k$, if and only if $m' \mid k$, by the fact from Chapter 5 used in that proof. The multiples of $m'$ in $[0, m)$ are $0, m', \ldots, (d-1)m'$, and there are $d$ of them. For $n = 0$ the claim says that all $m$ numbers are multiples of $m$, which agrees with $\gcd(m, 0) = m$.
 
-**Exercise 4.4-7.** By Theorem P2.4.36, $\lfloor n/k \rfloor$ is the number of multiples of $k$ among $1, \ldots, n$. So $\sum_{1 \le k \le n} \lfloor n/k \rfloor = \sum_{1 \le k \le n} \sum_{1 \le j \le n} [k \mid j] = \sum_{1 \le j \le n} \sum_{1 \le k \le n} [k \mid j] = \sum_{1 \le j \le n} \tau(j)$, since each divisor of $j \le n$ is at most $n$. For $n = 10$: $10 + 5 + 3 + 2 + 2 + 1 + 1 + 1 + 1 + 1 = 27$, and $\tau(1), \ldots, \tau(10)$ are $1, 2, 2, 3, 2, 4, 2, 4, 3, 4$, with the sum $27$.
+**Exercise 4.4-7.** Count the pairs $(k, j)$ with $k \mid j$ in two orders. By Theorem P2.4.36, $\lfloor n/k \rfloor$ is the number of multiples of $k$ among $1, \ldots, n$. So $\sum_{1 \le k \le n} \lfloor n/k \rfloor = \sum_{1 \le k \le n} \sum_{1 \le j \le n} [k \mid j] = \sum_{1 \le j \le n} \sum_{1 \le k \le n} [k \mid j] = \sum_{1 \le j \le n} \tau(j)$, since each divisor of $j \le n$ is at most $n$. For $n = 10$: $10 + 5 + 3 + 2 + 2 + 1 + 1 + 1 + 1 + 1 = 27$, and $\tau(1), \ldots, \tau(10)$ are $1, 2, 2, 3, 2, 4, 2, 4, 3, 4$, with the sum $27$.
 
 **Exercise 4.4-8.** By part 5 of Theorem P2.4.30, $\lceil (nk + x)/m \rceil = -\lfloor ((-n)k + (-x))/m \rfloor$. Apply Theorem P2.4.65 to $-n$ and $-x$; the greatest common divisor of $m$ and $-n$ is $d$. The sum is
 
@@ -96,7 +96,7 @@ Check $m = 4$, $n = 6$, $x = 1$: the terms $\lceil 1/4 \rceil, \lceil 7/4 \rceil
 
 **Exercise 4.4-9.** Write $\lfloor x + 2k/n \rfloor = \lfloor (2k + nx)/n \rfloor$. This is Theorem P2.4.65 with the modulus $n$, the multiplier $2$ and the real number $nx$. Since $n$ is odd, $\gcd(n, 2) = 1$, and the sum is $\lfloor nx \rfloor + \frac{(n-1)(2-1)}{2} + 0 = \lfloor nx \rfloor + \frac{n-1}{2}$. Check $n = 3$, $x = 0$: $0 + 0 + 1 = 1$.
 
-**Exercise 4.4-10.** Let $a = \lfloor \sqrt{n} \rfloor$ and $\theta = \sqrt{n} - a$, so $0 \le \theta < 1$ and $n = (a + \theta)^2$. Theorem P2.4.63 gives $S(n) = na - \frac{a^3}{3} - \frac{a^2}{2} - \frac{a}{6}$. Expand $na = a^3 + 2a^2\theta + a\theta^2$, $\frac{2}{3} n^{3/2} = \frac{2}{3}(a^3 + 3a^2\theta + 3a\theta^2 + \theta^3)$ and $\frac{n}{2} = \frac{1}{2}(a^2 + 2a\theta + \theta^2)$. Then
+**Exercise 4.4-10.** Split $\sqrt{n}$ into its integer and fractional parts and expand the exact formula. Let $a = \lfloor \sqrt{n} \rfloor$ and $\theta = \sqrt{n} - a$, so $0 \le \theta < 1$ and $n = (a + \theta)^2$. Theorem P2.4.63 gives $S(n) = na - \frac{a^3}{3} - \frac{a^2}{2} - \frac{a}{6}$. Expand $na = a^3 + 2a^2\theta + a\theta^2$, $\frac{2}{3} n^{3/2} = \frac{2}{3}(a^3 + 3a^2\theta + 3a\theta^2 + \theta^3)$ and $\frac{n}{2} = \frac{1}{2}(a^2 + 2a\theta + \theta^2)$. Then
 
 $$R(n) = S(n) - \frac{2}{3} n^{3/2} + \frac{n}{2} = a\Bigl(\theta - \theta^2 - \frac{1}{6}\Bigr) + \frac{\theta^2}{2} - \frac{2\theta^3}{3}.$$
 
