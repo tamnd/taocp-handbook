@@ -8,7 +8,7 @@ reviewed_by: []
 ---
 ## Solutions to Chapter 12: Proofs about MIX programs in Lean
 
-The numbers of the solutions that count time were computed by a program that follows the table of `Instr.time` and the instruction list of Section 12.3.
+The times below add the times of the instructions, from the table of `Instr.time` and the instruction list of Section 12.3.
 
 ### Section 12.1: The MIX model
 
@@ -18,7 +18,7 @@ The numbers of the solutions that count time were computed by a program that fol
 
 **Exercise 12.1-3.** For $b = 64$ the magnitude is $3 \cdot 64 + 5 = 197$, so the value is $-197$. For $b = 100$ it is $3 \cdot 100 + 5 = 305$, so the value is $-305$.
 
-**Exercise 12.1-4.** *Claim:* `State.run (m + n) s = State.run n (State.run m s)`. By induction on `m`, for all `s`. For `m = 0` both sides are `State.run n s`, since `State.run 0 s = s`. For `m + 1`, `run (m + 1 + n) s` equals `run (m + n) s.step` by the equation of `run` (after the rewrite of `m + 1 + n` as `(m + n) + 1`). By the hypothesis for the state `s.step` this is `run n (run m s.step)`, and `run (m + 1) s = run m s.step` by the equation again, so it is `run n (run (m+1) s)`. For the second claim, `run 1 s = run 0 s.step = s.step`.
+**Exercise 12.1-4.** The claim is `State.run (m + n) s = State.run n (State.run m s)`, and `run` recurses on its first argument, so induct on `m`, for all `s`. For `m = 0` both sides are `State.run n s`, since `State.run 0 s = s`. For `m + 1`, `run (m + 1 + n) s` equals `run (m + n) s.step` by the equation of `run` (after the rewrite of `m + 1 + n` as `(m + n) + 1`). By the hypothesis for the state `s.step` this is `run n (run m s.step)`, and `run (m + 1) s = run m s.step` by the equation again, so it is `run n (run (m+1) s)`. For the second claim, `run 1 s = run 0 s.step = s.step`.
 
 **Exercise 12.1-5.** `ENT1 0` takes $1$, `LDA 1000,1` takes $2$, `ADD 1001,1` takes $2$, `STA 1002` takes $2$ and `MUL 1003` takes $10$. The sum is $17$.
 
@@ -57,7 +57,7 @@ The numbers of the solutions that count time were computed by a program that fol
 
 ### Section 12.3: A worked proof
 
-**Exercise 12.3-1.** For $X = (3, 9, 4, 9, 2)$ and $n = 5$ the set of changes is $\{4\}$, so `changes X 5 = 1`. The time is $6 \cdot 5 + 3 \cdot 1 = 33$, and with the HLT it is $34$. A run of the program by a simulation of the twelve instructions gives the same numbers, with the final rI2 $= 4$ and rA $= 9$.
+**Exercise 12.3-1.** For $X = (3, 9, 4, 9, 2)$ and $n = 5$ the set of changes is $\{4\}$, so `changes X 5 = 1`. The time is $6 \cdot 5 + 3 \cdot 1 = 33$, and with the HLT it is $34$. A run of the twelve instructions on this table gives the same numbers, with the final rI2 $= 4$ and rA $= 9$.
 
 **Exercise 12.3-2.** For $(5, 4, 3, 2, 1)$ each $k = 1, \dots, 4$ is a change, so the time is $30 + 12 = 42$. For $(1, 2, 3, 4, 5)$ there is no change, so the time is $30$.
 
@@ -67,8 +67,8 @@ The numbers of the solutions that count time were computed by a program that fol
 
 **Exercise 12.3-5.** Take $m = 2$ and $n = m + 1 = 3$, the claim `Best X 3 2 3`. (1) $2 < 3$. (2) $3 \le 3$. (3) For each $i$ with $2 < i \le 3$, that is $i = 3$, the value of $X_3$ is at most the value of $X_3$. (4) There is no $i$ with $3 < i \le 3$, so the last condition holds with no case to check.
 
-**Exercise 12.3-6.** Let the values be distinct. The word $X_k$ with $k < n$ is a change if it is the largest of the $n - k + 1$ words $X_k, \dots, X_n$. In a random order this has the probability $1/(n - k + 1)$. The mean of $A$ is $\sum_{k=1}^{n-1} 1/(n-k+1) = 1/2 + 1/3 + \dots + 1/n = H_n - 1$. The mean time is $6n + 3(H_n - 1)$. For $n = 5$, $H_5 = 137/60$, so $6 \cdot 5 + 3 \cdot 77/60 = 30 + 77/20 = 677/20 = 33.85$. A program that ran the twelve instructions on all $120$ permutations gave the total mean $677/20$, and it gave $27/2$, $41/2$, $109/4$ for $n = 2, 3, 4$, which are the values of the formula.
+**Exercise 12.3-6.** By linearity of the mean, add the probabilities of the changes. Let the values be distinct. The word $X_k$ with $k < n$ is a change if it is the largest of the $n - k + 1$ words $X_k, \dots, X_n$. In a random order this has the probability $1/(n - k + 1)$. The mean of $A$ is $\sum_{k=1}^{n-1} 1/(n-k+1) = 1/2 + 1/3 + \dots + 1/n = H_n - 1$. The mean time is $6n + 3(H_n - 1)$. For $n = 5$, $H_5 = 137/60$, so $6 \cdot 5 + 3 \cdot 77/60 = 30 + 77/20 = 677/20 = 33.85$. Running the twelve instructions on all $120$ permutations of $1, \dots, 5$ gives the total mean $677/20$, and the permutations of $1, \dots, n$ give $27/2$, $41/2$, $109/4$ for $n = 2, 3, 4$, the values of the formula.
 
-**Exercise 12.3-7.** With `JG`, the jump goes to $3009$ only if rA is larger than $X_k$. Run on $X = (3, 9, 4, 9, 2)$: setup rI3 $= 4$, rI2 $= 5$, rA $= 2$. At $k = 4$: $2 < 9$, no jump, so rI2 $= 4$, rA $= 9$. At $k = 3$: $9 > 4$, jump. At $k = 2$: $9 > 9$ is false, no jump, so rI2 $= 2$, rA $= 9$. At $k = 1$: $9 > 3$, jump. The result is rI2 $= 2$ and rA $= 9$. The changes are at $k = 4$ and $k = 2$, so $A = 2$ and the time is $30 + 6 = 36$.
+**Exercise 12.3-7.** With `JG`, the jump goes to $3009$ only if rA is larger than $X_k$. Run on $X = (3, 9, 4, 9, 2)$: setup rI3 $= 4$, rI2 $= 5$, rA $= 2$. At $k = 4$: $2 < 9$, no jump, so rI2 $= 4$, rA $= 9$. At $k = 3$: $9 > 4$, jump. At $k = 2$: $9 > 9$ is false, no jump, so rI2 $= 2$, rA $= 9$. At $k = 1$: $9 > 3$, jump. The result is rI2 $= 2$ and rA $= 9$. The changes are at $k = 4$ and $k = 2$, so $A = 2$ and the time is $30 + 6 = 36$, or $37$ with the HLT.
 
 **Exercise 12.3-8.** For $1 \le k \le n \le 1999$ the number $1000 + k$ is at least $1001$ and at most $2999$, so it is less than $4000$ and it is a cell. It is also less than $3000$, so it is none of the cells $3000$ to $3011$ of the code.
