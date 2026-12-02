@@ -151,10 +151,10 @@ Begin with exercises 1 to 6, which apply Theorem C3.3.2.1.2.4 to single moduli a
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
-| 3.2.1.2-1 | 10 |  | K3 | not yet stated | X2, Exercise 3.2.1.2-1 |
-| 3.2.1.2-2 | 10 |  | K2 | not yet stated | X2, Exercise 3.2.1.2-2 |
-| 3.2.1.2-3 | 13 |  | K1 | not yet stated | X2, Exercise 3.2.1.2-3 |
-| 3.2.1.2-4 | 20 | M | K3 | not yet stated | X2, Exercise 3.2.1.2-4 |
+| 3.2.1.2-1 | 10 |  | K3 | `TAOCP.S3_2_1_2.Ex1.solved` | X2, Exercise 3.2.1.2-1 |
+| 3.2.1.2-2 | 10 |  | K2 | `TAOCP.S3_2_1_2.Ex2.solved` | X2, Exercise 3.2.1.2-2 |
+| 3.2.1.2-3 | 13 |  | K1 | `TAOCP.S3_2_1_2.Ex3.statement` | X2, Exercise 3.2.1.2-3 |
+| 3.2.1.2-4 | 20 | M | K3 | `TAOCP.S3_2_1_2.Ex4.solved` | X2, Exercise 3.2.1.2-4 |
 | 3.2.1.2-5 | 14 |  | K3 | not yet stated | X2, Exercise 3.2.1.2-5 |
 | 3.2.1.2-6 | 20 | ▶ | K3 | not yet stated | X2, Exercise 3.2.1.2-6 |
 | 3.2.1.2-7 | 23 | ▶ M | K3 | not yet stated | X2, Exercise 3.2.1.2-7 |
