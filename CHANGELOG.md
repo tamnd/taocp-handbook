@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- Sections 2.1 to 2.2.3 are rewritten in the voice of a mathematics text.
 - Sections 2.3.3 to 2.3.4.2 are rewritten in the voice of a mathematics text.
 - Sections 2.3.5 to 2.4 are rewritten in the voice of a mathematics text.
 - Sections 2.3 to 2.3.2 are rewritten in the voice of a mathematics text.
