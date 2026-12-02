@@ -73,7 +73,7 @@ Euclid's algorithm needs only one more fact, and it is a small one.
 
 Node: 4.5.2-(13) · Lean: `Nat.gcd_rec`, from the core library of Lean
 
-This lemma is the whole reason why Euclid's algorithm is correct. In Lean the library lemma says $\gcd(m,n)=\gcd(n\bmod m,m)$, which is the statement here with $q=\lfloor n/m\rfloor$ and the two numbers in the other order.
+This lemma is the whole reason why Euclid's algorithm is correct: any multiple of $v$ may be taken away from $u$, and the best choice is the one that leaves the smallest remainder.
 
 With $u=5922$, $v=3374$ and $q=1$ the gcd is $\gcd(5922,3374)=\gcd(3374,2548)$. With $q=2$ the pair is $(3374,5922-6748)=(3374,-826)$, whose gcd is $\gcd(3374,826)$. Both equal $14$, and the second pair is smaller.
 
@@ -97,7 +97,7 @@ Before any algorithm, one fact about numbers explains why it pays to stop a gcd 
 
 Node: Theorem 4.5.2D · Lean: not yet stated
 
-The theorem makes "random integers" precise as the pairs in a large square. The proof below is Exercise 4.5.2-10, in the form of inclusion and exclusion with the Möbius function. A heuristic gives the number at once, without proof: suppose a probability $p$ that $u\perp v$ exists. Then $\gcd(u,v)=d$ if and only if $d\mid u$, $d\mid v$ and $u/d\perp v/d$, which has probability $\frac1d\cdot\frac1d\cdot p$. The probabilities for all $d$ add to $1$, so $p\sum_{d\ge1}d^{-2}=1$, and $p=6/\pi^2$ because $\sum d^{-2}=\pi^2/6$ (Section 1.2.7). The same argument says that the probability of $\gcd(u,v)=d$ is $6/(\pi^2d^2)$. Mathlib has the two ingredients of the proof, the sum of reciprocal squares and the identity $\mu*\zeta=1$, but the theorem itself is not formalised.
+The theorem makes "random integers" precise as the pairs in a large square. The proof below is Exercise 4.5.2-10, in the form of inclusion and exclusion with the Möbius function. A heuristic gives the number at once, without proof: suppose a probability $p$ that $u\perp v$ exists. Then $\gcd(u,v)=d$ if and only if $d\mid u$, $d\mid v$ and $u/d\perp v/d$, which has probability $\frac1d\cdot\frac1d\cdot p$. The probabilities for all $d$ add to $1$, so $p\sum_{d\ge1}d^{-2}=1$, and $p=6/\pi^2$ because $\sum d^{-2}=\pi^2/6$ (Section 1.2.7). The same argument says that the probability of $\gcd(u,v)=d$ is $6/(\pi^2d^2)$.
 
 For $n=10$ the formula gives $q_{10}=100-25-9-4+1-1+1=63$. The terms are $\mu(k)\lfloor10/k\rfloor^2$ for $k=1,2,3,5,6,7,10$, and $k=4,8,9$ contribute nothing because $\mu=0$ there. A direct count of the pairs with $u\perp v$ also gives $63$, so $q_{10}/100=0.63$. For larger $n$ the ratio settles down quickly.
 
@@ -108,9 +108,9 @@ For $n=10$ the formula gives $q_{10}=100-25-9-4+1-1+1=63$. The terms are $\mu(k)
 | $1000$ | $608383$ | $0.6084$ |
 | $3000$ | $5472375$ | $0.6080$ |
 
-By $n=3000$ the ratio agrees with the limit $0.6079$ to four digits.
+The limit is $0.6079$ to four digits, and by $n=3000$ the ratio is within $0.00012$ of it, well inside the error bound $2(1+\ln n)/n$ of the proof below.
 
-*Proof.* The proof has four steps; the idea is to detect $\gcd=1$ by the sum $\sum_{d\mid g}\mu(d)$ and to exchange the order of summation.
+*Proof.* The idea is to detect $\gcd=1$ by the sum $\sum_{d\mid g}\mu(d)$ and to exchange the order of summation.
 
 Step 1: for $g\ge1$, $\sum_{d\mid g}\mu(d)=1$ if $g=1$ and $0$ if $g>1$. Let $g$ have $r$ distinct prime factors. Only squarefree divisors $d$ count, and they correspond to the subsets of the $r$ primes, with $\mu(d)=(-1)^{|{\rm subset}|}$. So the sum is $\sum_{j=0}^r(-1)^j\binom rj=(1-1)^r$, which is $1$ for $r=0$ and $0$ otherwise.
 
@@ -145,7 +145,7 @@ For the last claim, if $ux+vy=g$ then $u(x-u_1)+v(y-u_2)=0$, so $(u/g)(x-u_1)=-(
 
 ### Algorithms and programs
 
-The history of the gcd is the history of these algorithms, and the oldest comes first.
+Lemma C4.4.5.2.4 drives most of the algorithms below, and they differ mainly in how they choose the multiple to subtract. Euclid's own method comes first.
 
 **Algorithm C4.4.5.2.8 (Euclid's original method, TAOCP Algorithm 4.5.2E).** Input: integers $A,C>1$. Output: $\gcd(A,C)$.
 
@@ -468,7 +468,7 @@ Now $v=1421<10^4$ and Algorithm C4.4.5.2.9 finishes in $4$ divisions: $24041\bmo
 
 The invariant is about the matrix and the shadow values. Let $(u,v)$ be the pair at the start of a round and $\hat u,\hat v$ the leading digits as above. After $s$ steps of the inner loop, (i) the pair of Euclid's algorithm after $s$ steps on $(u,v)$ is $(Au+Bv,\ Cu+Dv)$, where $A,B,C,D$ are the entries of the product of the $s$ step matrices; (ii) the shadow values satisfy $\hat u_s=A\hat u+B\hat v$ and $\hat v_s=C\hat u+D\hat v$, since the same matrix acts on them. Let $\delta,\delta'$ in $[0,1)$ be the fractional parts of $u/b^k$ and $v/b^k$ at the start. Then $(Au+Bv)/b^k=\hat u_s+A\delta+B\delta'$. The entries $A$ and $B$ have opposite signs or are zero, and so do $C$ and $D$, so $A\delta+B\delta'$ lies between $B$ and $A$, and $C\delta+D\delta'$ between $D$ and $C$. Hence the true ratio after $s$ steps lies between the two corner ratios $(\hat u_s+B)/(\hat v_s+D)$ and $(\hat u_s+A)/(\hat v_s+C)$, in one order or the other according to the signs of the entries. If both corner ratios have the same floor $q$, the true ratio has this floor, because the floor is monotone. So each emulated quotient is a true quotient, and the matrix is the correct product. A round does at least one true step or else a full division, so the pair decreases, and the loop ends when $v<b^p$. The bounds $0\le\hat u+A\le b^p$ and the like follow from the formulas above and keep all values in single precision.
 
-A round performs about as many Euclid steps as the digits $p$ allow, with one set of four long-by-short products. So the number of long operations falls by a factor of about $p$ against Euclid's method; with $p$ of $10$ digits about $12$ steps join in one round.
+A round performs as many Euclid steps as the $p$ leading digits can decide, with one set of four long-by-short products. Since a Euclid step consumes about half a decimal digit on the average, and the corner pairs part company before all $p$ digits are used, a round makes somewhat fewer than $p$ steps: for random inputs of $100$ decimal digits and $p=10$ it makes about $8$. So the number of long operations falls by a factor of nearly $p$ against Euclid's method.
 
 **Example C4.4.5.2.18 (the three methods on one pair, added by C4).** The pair $u=5922$ and $v=3374$ with the three algorithms.
 
