@@ -16,59 +16,63 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A tape unit that reads backwards removes the rewind between two merge phases: the phase that has just written a tape ends at the end of the tape, and the next phase can start there and read towards the beginning. The price is paid in the order of the keys. A run that is read backwards delivers its keys in the opposite order, so every merge turns an ascending run into a descending run and the other way round. The rest of the section is the bookkeeping of this effect: which runs must be ascending and which descending when the initial runs are written, how many runs each tape must hold, and what the merge costs.
+A tape unit that reads backwards removes the rewind between two merge phases: the phase that has just written a tape ends at the end of the tape, and the next phase can start there and read towards the beginning. The saving has a cost in the order of the keys. A run read backwards delivers its keys in the opposite order, so a merge turns an ascending run into a descending run and the other way round. Everything in this part follows from that one fact. It decides which runs must be ascending and which descending when the initial runs are written, how many runs each tape must hold, and what the merge costs.
 
-This part of the chapter has four steps. It defines the label of a run and shows that a backward merge flips it. It proves that the backward polyphase merge keeps its tapes in step and proves a parity rule, added by the handbook, for the perfect distributions. It runs the merge by hand on real keys, and it compares its cost with the cost of the forward merge. It then treats the backward cascade merge, where the leftover runs are copied. In the last step it describes any merge pattern by a sequence of vectors, proves the lower bound on the cost of a pattern, gives a preorder merge that is close to the bound, and tabulates the exact optimum cost found by a search. All tables are computed by python3.
+The first question is what the flip does to the polyphase merge, whose tapes keep old runs under new ones. The answer is a rule of alternation that survives every phase, and a parity rule that says which tape ends with the sorted file. The cascade merge asks for a different repair, because its leftover runs would keep the wrong label, and copying them costs one pass per phase. Finally the order of the merges themselves can be treated as a tree, and the tree gives a bound that no pattern on $T$ tapes can beat, together with a preorder merge that stays close to it.
 
 ### The ideas
 
-**A backward merge flips the label.** Write a run as ascending (label A) or descending (label D). Reading it backwards gives the opposite order. All runs of one merge must reach the merge in the same order, and the output, written forward, has the order in which the keys came out. So a merge of A runs makes a D run and a merge of D runs makes an A run.
+**A backward merge flips the label.** Call a run ascending (label A) or descending (label D) as it is written. Reading it backwards gives the opposite order, and all runs of one merge must reach the merge in the same order. The output is written forward in the order in which its keys came out, so a merge of A runs makes a D run and a merge of D runs makes an A run.
 
-**Polyphase needs alternating tapes.** In the polyphase merge a tape that is not emptied keeps its old runs under the new ones. The runs on one tape must therefore alternate A and D from the bottom up, and the top runs of all tapes must carry the same label. The handbook proves that one phase keeps this property.
+**Polyphase needs alternating tapes.** A tape that is not emptied in a polyphase phase keeps its old runs under the new ones, and the next phase reads those old runs. So the runs on one tape must alternate A and D from the bottom up, and the top runs of all tapes must carry the same label. One phase keeps this property.
 
-**The parity of the counts is forced.** If every tape alternates and every tape ends with A on top, the first run of a tape is A when its count is odd and D when its count is even. The perfect distributions have exactly one odd count, and this tape is the tape where the last run lands. The handbook proves this by the parity of the generalised Fibonacci numbers.
+**The parity of the counts is forced.** If every tape alternates and ends with A on top, the first run of a tape is A when its count is odd and D when it is even. The perfect distributions have exactly one odd count, except at one level in every $T$, and the odd tape is where the last run lands. The reason is the parity of the generalised Fibonacci numbers.
 
-**Cascade copies.** A cascade phase leaves the last tape with runs that have not been merged. Forward, they stay. Backward, they would keep the old label, so the handbook copies them with one-way merges. Then each phase handles every run once, and the cost is the number of phases times the number of runs.
+**Cascade copies.** A cascade phase leaves the last tape with runs that have not been merged. Forward, they stay where they are. Backward, they would keep their old label and spoil the next phase, so one-way merges copy them. Each phase then handles every run once, and the cost is the number of phases times the number of runs.
 
-**Patterns are trees.** A merge pattern is a tree of merges. A sequence of vectors, one for each merge, says which tapes give runs and which tape receives the result. The cost is the sum of the depths of the leaves, and the least cost of a tree with leaves of degree at most $T-1$ is a lower bound for every pattern.
+**Patterns are trees.** A merge pattern is a tree of merges. One vector per merge says which tapes give runs and which tape receives the result. The cost is the sum of the depths of the leaves, and the least such sum for trees with at most $T-1$ children per node bounds every pattern from below.
 
 ### Definitions, results and proofs
+
+The first definition fixes what a stack of runs is and what a label means, because everything after it depends on the direction of reading.
 
 **Definition C5.5.4.4.1 (backward reading, label of a run, TAOCP Section 5.4.4).** A tape holds a stack of runs. The run written last is on top. Writing is always forward. A backward merge reads the top run of each of $k$ input tapes starting from its last key, merges the keys in the order in which they arrive and writes the result forward as one run on top of an other tape. A run has the label A if its keys ascend from left to right as written, and the label D if they descend. A dummy run has no keys and may take either label.
 
 Node: 5.4.4-def-backward · Lean: not yet stated
 
-*Explanation.* A forward merge reads the keys in the order written, so a run of label A arrives ascending and the output is an ascending run. A backward merge reads the last key first, so a run of label A arrives descending.
+A forward merge reads keys in the order written, so a run of label A arrives ascending and the output is ascending. A backward merge reads the last key first, so a run of label A arrives descending. Take two runs on top of two tapes, $3,9,14$ and $5,8,12$, both of label A. Backward reading delivers $14,9,3$ and $12,8,5$, and a merge that always takes the larger front key outputs $14,12,9,8,5,3$, a run of label D. In the opposite case the runs $17,11,2$ and $19,10,1$ of label D arrive as $2,11,17$ and $1,10,19$. Taking the smaller front key gives $1,2,10,11,17,19$, a run of label A.
 
-*Example 1.* Two runs lie on top of two tapes: $3,9,14$ and $5,8,12$, both of label A. The backward reading delivers $14,9,3$ and $12,8,5$. A merge that always takes the larger front key outputs $14,12,9,8,5,3$. Written in this order the output is a run of label D.
-
-*Example 2.* Two runs of label D lie on top: $17,11,2$ and $19,10,1$. The backward reading delivers $2,11,17$ and $1,10,19$. The merge that always takes the smaller front key outputs $1,2,10,11,17,19$, which is a run of label A.
+The two examples show a pattern that holds in general.
 
 **Lemma C5.5.4.4.2 (a backward merge flips the label).** The runs that enter one backward merge must have the same label, and the output has the opposite label.
 
 Node: 5.4.4-lem-flip · Lean: not yet stated
 
-*Plan.* The label fixes the order of arrival. The output order is the order of selection.
+The key idea is that the label fixes the order of arrival, and the output order is the order of selection.
 
 *Proof.* A run of label A arrives in descending order and a run of label D arrives in ascending order. A merge picks the front key that comes first in one common order, which is "larger first" for descending streams and "smaller first" for ascending streams. If an input of label A met an input of label D, the two streams would run in opposite directions, and no single rule would give a sorted output. Let all inputs have the label A. Then the output leaves in descending order and is written forward in that order, so it is a run of label D. For the label D the same argument gives the label A. $\square$
 
-*Check.* In Example 1 the inputs have the label A and the output has the label D. In Example 2 it is the other way round.
+The first example above has A inputs and a D output, and the second has the reverse, as the lemma says.
+
+One merge is not yet a phase. A phase makes several merges, and each merge reads the runs left by the one before it, so the labels must be followed through the whole phase.
 
 **Lemma C5.5.4.4.3 (alternating tapes stay in step).** Let $P=T-1$ tapes be the input tapes of a polyphase phase, with $a_1,\ldots,a_P\ge1$ runs, and let the output tape be empty. Assume that the runs of each input tape alternate in label from bottom to top and that all top runs have the same label $x$. Let $m=\min a_i$ and let the phase make $m$ merges. Then after the phase the following hold. (a) Every tape that is not empty alternates. (b) The output tape holds $m$ runs, with the label $\bar x$ at the bottom (the opposite of $x$), alternating upward. (c) All non-empty tapes have the same top label $x'$, and $x'=x$ if $m$ is even and $x'=\bar x$ if $m$ is odd.
 
 Node: 5.4.4-lem-sync · Lean: not yet stated
 
-*Plan.* Follow the labels of the tops through the $m$ merges. The inputs and the output flip together.
+The key idea is to follow the labels of the tops through the $m$ merges, where the inputs and the output flip together.
 
 *Proof.* Merge number $1$ takes the tops of all input tapes, which have the label $x$, and writes a run of label $\bar x$. After it, each input tape that still holds a run shows the run below the old top, which has the label $\bar x$ by alternation. Merge number 2 therefore reads runs of label $\bar x$ and writes a run of label $x$. By induction merge number $j$ reads the label $x$ for odd $j$ and $\bar x$ for even $j$, and it writes the other label. So the output tape receives $\bar x,x,\bar x,\ldots$, which is (b). The inputs lose their top runs, so what is left of each input tape is a lower part of an alternating stack, which proves (a) for them. After $m$ merges the tops of the surviving input tapes have the label $x$ for even $m$ and $\bar x$ for odd $m$. The last written run of the output tape has the label $\bar x$ for odd $m$ and $x$ for even $m$, the same label. This is (c). The tape of the smallest count has become empty. $\square$
 
-*Check.* With $m=2$ and the top label A, the output holds D at the bottom and A on top, and the inputs end with A on top, as in phase 1 of the second worked run below, where $m=2$ and the three top labels after the phase are all A.
+With $m=2$ and the top label A, the output holds D at the bottom and A on top, and the inputs end with A on top. Phase 1 of the second worked run below is of this kind, with the three top labels all A after the phase.
+
+The lemma keeps the phases in step, but it does not say what label the tapes must start with. For that the counts of the perfect distributions have to be known modulo 2, and they turn out to follow a simple period.
 
 **Theorem C5.5.4.4.4 (parity of the perfect distributions, added by the handbook).** Let $P\ge2$, $T=P+1$, and let $t_0=1$, $t_n=t_{n-1}+\cdots+t_{n-P}$ for $n\ge1$, with $t_k=0$ for $k<0$. The level-$n$ perfect distribution, for $n\ge1$, puts $a_i(n)=\sum_{j=1}^{P-i}t_{n-j}$ runs on the tape of rank $i$, where $i=0,\ldots,P-1$ and rank 0 is the largest count, and it leaves the output tape empty. Put $r=n\bmod T$. Then the following hold. (a) $t_k$ is odd if and only if $k\bmod T\in\{0,1\}$, for all $k\ge1-P$. (b) If $r\ne1$, exactly one of $a_0(n),\ldots,a_{P-1}(n)$ is odd, namely the one of rank $j^*$, where $j^*=0$ for $r=0$ and $j^*=T-r$ for $r\ge2$. If $r=1$, all $P$ counts are odd. (c) In a polyphase merge started on this distribution and continued for $n$ phases, the last run lands on the tape of rank $j^*$ for $r\ne1$, and on the tape that was empty at the start for $r=1$. (d) Give every tape the top label A. If $r\ne1$, the last run has the label A. If $r=1$, give every tape the top label D, and the last run has the label A.
 
 Node: 5.4.4-thm-parity · Lean: not yet stated
 
-*Plan.* The recurrence gives a period $T$ for the parity of $t_k$. The sums $a_i(n)$ then contain a known number of odd terms. Each phase moves every tape up by one rank, which locates the last tape. The number of odd phases gives the final label by Lemma C5.5.4.4.3.
+The key idea is that the recurrence gives the parity of $t_k$ the period $T$, so each sum $a_i(n)$ contains a known number of odd terms. Every phase moves each tape up by one rank, which locates the last tape, and the number of odd phases gives the final label through Lemma C5.5.4.4.3.
 
 *Proof.* (a) For $k\ge1$ the recurrence gives $t_{k+1}=t_k+\cdots+t_{k-P+1}=2t_k-t_{k-P}$, so $t_m\equiv t_{m-T}\pmod 2$ for all $m\ge2$. The first values are $t_0=1$, $t_1=1$, $t_j=2^{j-1}$ for $2\le j\le P$, so $t_2,\ldots,t_P$ are even, and $t_T=t_{P+1}=2^P-1$ is odd. So $t_0,\ldots,t_{T-1}$ are odd, odd, even, $\ldots$, even, and $t_T,t_{T+1}$ are odd by the congruence with $t_0,t_1$. The congruence repeats this block with the period $T$. The values $t_k=0$ for $1-P\le k\le-1$ are even, and their residues modulo $T$ are $2,\ldots,T-1$, in agreement with the rule.
 
@@ -81,21 +85,19 @@ Node: 5.4.4-thm-parity · Lean: not yet stated
 
 (d) By Lemma C5.5.4.4.3 every phase keeps the tapes in step, and the common top label flips exactly when the number of merges of the phase is odd. The phase from level $k$ to $k-1$ makes $t_{k-1}$ merges, which is odd if and only if $(k-1)\bmod T\in\{0,1\}$ by (a). So the number of flips is $f(n)=\#\{j:0\le j<n,\ j\bmod T\in\{0,1\}\}$. Write $n=qT+r$. Then $f(n)=2q+\min(r,2)$, which is even for $r\ne1$ and odd for $r=1$. So the last run has the label of the start when $r\ne1$, and the opposite label when $r=1$. $\square$
 
-*Check.* For $T=4$ ($P=3$) the numbers $t_n$ are $1,1,2,4,7,13,24,44$ and the odd ones sit at $n=0,1,4,5$, which is $n\bmod4\in\{0,1\}$. For $n=2$ the counts are $a_0=t_2=2$, $a_1=t_1+t_0=2$, $a_2=t_1=1$. Only rank 2 is odd, and $j^*=T-2=2$. A program ran the label simulation of the phases for $T=4,5,6$ and all levels $1\le n\le13$. In each run the last tape and the last label were as the theorem says. The rule (a) and the counts in (b) were also checked for $T=3,\ldots,9$.
+For $T=4$ ($P=3$) the numbers $t_n$ are $1,1,2,4,7,13,24,44$ and the odd ones sit at $n=0,1,4,5$, which is $n\bmod4\in\{0,1\}$. At level $n=2$ the counts are $a_0=t_2=2$, $a_1=t_1+t_0=2$, $a_2=t_1=1$, so only rank 2 is odd, and $j^*=T-2=2$.
 
-*Example 1.* For $T=5$, $n=7$: $r=2$, $j^*=3$. The counts are $a_0=t_7=56$, then $52$, $44$ and $a_3=t_6=29$. Only 29 is odd, and the last run lands on the tape of rank 3.
-
-*Example 2.* For $T=5$, $n=6$: $r=1$. The counts are $29,27,23,15$ and all are odd. With the top label D on each tape the last run, which lands on the tape that was empty, has the label A.
+For $T=5$ and $n=7$ one has $r=2$ and $j^*=3$. The counts are $a_0=t_7=56$, then $52$, $44$ and $a_3=t_6=29$, so only 29 is odd and the last run lands on the tape of rank 3. For $T=5$ and $n=6$ one has $r=1$ and the counts $29,27,23,15$ are all odd. With the top label D on each tape the last run, which lands on the tape that was empty, has the label A.
 
 ### Algorithms and programs
+
+With the starting labels settled, the polyphase merge can be run as it stands, only reading backwards.
 
 **Algorithm C5.5.4.4.5 (backward polyphase merge, TAOCP Section 5.4.4).** Input: a perfect distribution of level $n$ on $P=T-1$ tapes, with the labels of the runs set as in Theorem C5.5.4.4.4. Output: one run of label A.
 
 Node: 5.4.4-alg-backward · Lean: not yet stated
 
-*The idea.* Do the polyphase merge of the forward case, but let every merge read its inputs backwards and write forward. Because the top of every tape is the end of the last phase, no tape is rewound. The labels decide the bottom run of each tape: A where the count is odd and D where it is even.
-
-*The steps.*
+The algorithm is the forward polyphase merge in which every merge reads its inputs backwards and writes forward. The top of every tape is where the last phase ended, so no tape is rewound. The labels decide the bottom run of each tape: A where the count is odd and D where it is even.
 
 ```text
 procedure BackPolyphase(n, x0):
@@ -114,9 +116,9 @@ procedure BackPolyphase(n, x0):
     return the only run
 ```
 
-*Invariant.* At the head of the loop the input tapes hold $a_i(k)$ runs each, every tape alternates, all tops have the same label, and the output tape is empty. At the start this is the distribution. A phase keeps it by Lemma C5.5.4.4.3 and by the rank rule in the proof of Theorem C5.5.4.4.4. When $k=0$ one run remains, with label A by part (d) of the theorem.
+At the head of the loop the input tapes hold $a_i(k)$ runs each, every tape alternates, all tops have the same label, and the output tape is empty. At the start this is the distribution. A phase keeps it by Lemma C5.5.4.4.3 and by the rank rule in the proof of Theorem C5.5.4.4.4, so when $k=0$ one run remains, with label A by part (d) of the theorem.
 
-*A worked run on real keys.* Take $T=4$ and level $n=2$, which has the counts $(1,2,2)$ for the tapes T1, T2, T3 and $S=5$ runs. The top label is A. A tape with an odd count starts with A at the bottom and a tape with an even count starts with D. The runs are written bottom to top.
+A small run on real keys shows the labels at work. Take $T=4$ and level $n=2$, which has the counts $(1,2,2)$ for the tapes T1, T2, T3 and $S=5$ runs. The top label is A, a tape with an odd count starts with A at the bottom and a tape with an even count starts with D, and the runs are written bottom to top.
 
 | Moment | T1 | T2 | T3 | T4 |
 |---|---|---|---|---|
@@ -126,7 +128,7 @@ procedure BackPolyphase(n, x0):
 
 Phase 1 merges the three tops, A[3,9,14], A[5,8,12] and A[4,7,16], read backwards, into one run of label D. Phase 2 merges the three D runs, read backwards, into the sorted run of label A. The cost is $3+5=8$ run-weights, where the weight of a run is the number of initial runs below it.
 
-A second run keeps only the labels and the weights. Take $T=4$ and level $n=3$ with $S=9$ runs. The tapes T1, T2, T3 hold $3,4,2$ runs. The count 3 of T1 is the only odd one and it has the rank 1 in the sorted list $(4,3,2)$, which agrees with $j^*=T-3=1$. So T1 is the final tape.
+Real keys hide the pattern, so the second run keeps only the labels and the weights. Take $T=4$ and level $n=3$ with $S=9$ runs. The tapes T1, T2, T3 hold $3,4,2$ runs. The count 3 of T1 is the only odd one and it has the rank 1 in the sorted list $(4,3,2)$, which agrees with $j^*=T-3=1$, so T1 is the final tape.
 
 | Moment | T1 | T2 | T3 | T4 |
 |---|---|---|---|---|
@@ -135,21 +137,19 @@ A second run keeps only the labels and the weights. Take $T=4$ and level $n=3$ w
 | After phase 2 (1 merge into T3, cost 5) | empty | D | D5 | D3 |
 | After phase 3 (1 merge into T1, cost 9) | A9 | empty | empty | empty |
 
-The labels are listed from the bottom to the top, and a subscript is the weight of a run when it is more than 1. In phase 1 the smallest count is 2, so there are $m=2$ merges. The first merge reads the three tops A, A, A and writes D3. The second merge reads the three runs below them, which are D, D, D, and writes A3. After the phase the tops are A on T1, A on T2 and A on T4, as Lemma C5.5.4.4.3 says for an even $m$. In phase 2 the smallest count is 1. The merge reads A, A and A3 and writes D5. In phase 3 it reads D, D5 and D3 and writes A9. The total cost is $6+5+9=20$.
+The labels are listed from the bottom to the top, and a subscript is the weight of a run when it is more than 1. In phase 1 the smallest count is 2, so there are $m=2$ merges. The first merge reads the three tops A, A, A and writes D3, and the second reads the three runs below them, which are D, D, D, and writes A3. After the phase the tops are A on T1, A on T2 and A on T4, as Lemma C5.5.4.4.3 says for an even $m$. In phase 2 the smallest count is 1, and the merge reads A, A and A3 and writes D5. In phase 3 it reads D, D5 and D3 and writes A9. The total cost is $6+5+9=20$.
 
-*Dummy runs.* If the number of initial runs $S$ is not a perfect number, the handbook fills the distribution of the next level with dummy runs of no keys. A dummy takes the label that keeps its tape alternating. Where the dummies sit changes the cost, and the best places are the subject of Exercise 5.4.4-5.
+If the number $S$ of initial runs is not a perfect number, the distribution of the next level is filled with dummy runs that have no keys. A dummy takes the label that keeps its tape alternating. Where the dummies sit changes the cost, and Exercise 5.4.4-5 asks for the best places.
 
-*Cost.* In each phase the backward polyphase merge takes as many runs from each tape as the forward polyphase merge on the same counts, and Proposition C5.5.4.4.6 shows that the runs have the same weights. So the merge costs are equal, and only the rewinds are missing. The next table gives, for the perfect distributions, the counts, the label of the start, the total merge cost, and the rewinding that the forward polyphase merge needs on the same data.
+The tables below suggest that the backward merge costs no more than the forward one, and the next result says why.
 
 **Proposition C5.5.4.4.6 (the cost of the backward polyphase merge, added by the handbook).** For a perfect distribution the backward polyphase merge has the same merge cost as the forward polyphase merge on the same counts, and it has no rewinding. The forward merge also rewinds the tapes between the phases.
 
 Node: 5.4.4-prop-cost · Lean: not yet stated
 
-*Plan.* Show by induction on the phases that all runs on one tape have the same weight, in both executions.
+The key idea is an induction on the phases showing that all runs on one tape have the same weight, in both executions.
 
 *Proof.* Both executions start from the same counts, and every initial run has the weight 1. Suppose that before a phase the two executions have the same count on each tape, and that on each tape all runs have one weight, the same in both executions. The phase makes $m$ merges, where $m$ is the least count on the input tapes, in both executions. Each merge takes one run from each input tape, the forward merge from the front and the backward merge from the end. Each run of tape $i$ has the weight $w_i$, so each merge writes a run of the weight $\sum_iw_i$ on the output tape, and the phase costs $m\sum_iw_i$ in both executions. After the phase the output tape holds $m$ runs of one weight, each input tape keeps runs of its old weight, and the counts are again the same in both executions. By induction every phase has the same cost in both executions, so the merge costs are equal. The rewinds of the forward merge are extra operations that the backward merge does not have. $\square$
-
-*Check.* The program ran both merges on every row of Table 1 and found equal merge costs in all of them.
 
 ### Tables
 
@@ -189,13 +189,13 @@ In each row exactly one count is odd, except in the rows with $n\bmod T=1$ where
 
 ### Algorithms and programs, continued
 
+The cascade merge needs a different repair for the flip. Its phases leave runs unmerged on one tape, and these must be brought to the right label.
+
 **Algorithm C5.5.4.4.7 (backward cascade merge with copying, TAOCP Section 5.4.4).** Input: a perfect cascade distribution on $P=T-1$ tapes, all initial runs of label A. Output: one run.
 
 Node: 5.4.4-alg-cascade · Lean: not yet stated
 
-*The idea.* A cascade phase merges $P$ ways until the shortest tape is empty, then $P-1$ ways until the next tape is empty, and so on. The merged runs go onto the tapes that became empty. The runs left on the last tape are not merged, so they would keep the old label. The handbook copies them to the last empty tape by one-way merges. Then every run of the file is read once and written once in each phase, and every run flips its label.
-
-*The steps.*
+A cascade phase merges $P$ ways until the shortest tape is empty, then $P-1$ ways until the next tape is empty, and so on, and the merged runs go onto the tapes that became empty. The runs left on the last tape are not merged, so they would keep the old label. The algorithm copies them to the last empty tape by one-way merges. Then every run of the file is read once and written once in each phase, and every run flips its label.
 
 ```text
 procedure BackCascade(tapes):
@@ -210,17 +210,17 @@ procedure BackCascade(tapes):
         copy the runs of the last tape of in, one by one, onto out    # one-way merges
 ```
 
-*Invariant.* At the head of the outer loop all runs have the same label, because every run of the previous phase was read in a merge or a copy and so flipped. The initial label is A.
+At the head of the outer loop all runs have the same label, because every run of the previous phase was read in a merge or a copy and so flipped. The initial label is A.
 
 **Proposition C5.5.4.4.8 (cost of the backward cascade, added by the handbook).** If the distribution is perfect for $n$ phases, or is filled up with dummy runs to the next perfect size, the backward cascade merge of $S$ runs has the merge cost $nS$. The last run has the label A if $n$ is even. If $n$ is odd, a rewind of the input tapes before the last merge, which then reads forward, gives the label A.
 
 Node: 5.4.4-prop-cascade · Lean: not yet stated
 
-*Plan.* Each phase moves every run once. There are $n$ phases.
+The key idea is that each phase moves every run exactly once, and there are $n$ phases.
 
 *Proof.* In a phase the loop ends when no tape of the input set is left, so every run that was on a tape at the start of the phase has been read in one merge or one copy. The merge writes a run of the weight of its inputs, and the copy writes a run of the same weight, so the weight written in the phase is the total weight $S$ of the file. The dummy runs have no weight. There are $n$ phases for a perfect distribution of $n$ phases. The label flips once in each phase for every run, so after $n$ phases it is A if $n$ is even and D if $n$ is odd. In the odd case the last merge, which reads one run from each tape, is done in the forward direction after rewinding the input tapes. A forward merge does not flip the label, so the label stays A. $\square$
 
-*A worked run.* Take $T=4$ and the perfect distribution $(3,2,1)$ with $S=6$ runs of label A, and $n=2$ phases. Phase 1: the first three-way merge takes the single run of the third tape and writes a run of weight 3 on T4. The second merge, now two-way, takes the tops of T1 and T2, weights 1 and 1, and writes a run of weight 2 on T3. The tape T2 is now empty. The third tape T1 holds one run, which is copied onto T2. The weights written are $3+2+1=6$, and all three runs have the label D. Phase 2 merges the runs of weight 3, 2 and 1 into one run of weight 6, label A. The cost is $6+6=12=2\cdot6$. The forward cascade merge needs no copy and costs 11 on the same data, one less.
+Take $T=4$ and the perfect distribution $(3,2,1)$ with $S=6$ runs of label A, and $n=2$ phases. In phase 1 the first three-way merge takes the tops of all three tapes and writes a run of weight 3 on T4. The second merge, now two-way, takes the tops of T1 and T2, weights 1 and 1, and writes a run of weight 2 on T3, and T2 is then empty. The tape T1 holds one run, which is copied onto T2. The weights written are $3+2+1=6$, and all three runs have the label D. Phase 2 merges the runs of weight 3, 2 and 1 into one run of weight 6, label A. The cost is $6+6=12=2\cdot6$, whereas the forward cascade merge needs no copy and costs 11 on the same data, one less.
 
 #### Table 2: the cost of the cascade merge, forward and backward, for $T=4$
 
@@ -231,9 +231,9 @@ Node: 5.4.4-prop-cascade · Lean: not yet stated
 | 4 | 31 | 112 | 124 |
 | 5 | 70 | 315 | 350 |
 
-The forward costs come from a program that runs the cascade merge on the tapes. The backward costs are $nS$. The gap grows with $S$, since every phase copies a part of the file. For $T=4$ the sizes of the perfect distributions are $3,6,14,31,70,157,353$ for $1,2,\ldots,7$ phases.
+The backward costs are $nS$ by Proposition C5.5.4.4.8, and the forward costs are the work of the cascade merge run on the tapes. The gap grows with $S$, since every phase copies a part of the file. For $T=4$ the sizes of the perfect distributions are $3,6,14,31,70,157,353$ for $1,2,\ldots,7$ phases.
 
-For sizes that are not perfect the program filled the distribution of the next perfect size with dummies: the real runs fill the places of the tape with the largest count, then of the tape with the next count, and so on, each tape from the bottom, and the dummy runs take the places that are left, on the tops of the tapes. It measured the cost, the number of runs that must be rewound for odd $n$ (the largest tape weight), and the number of phases.
+For sizes that are not perfect, the distribution of the next perfect size is filled with dummies. The real runs fill the places of the tape with the largest count, then of the tape with the next count, and so on, each tape from the bottom, and the dummy runs take the places that are left, on the tops of the tapes. The table gives the cost, the number of runs that must be rewound for odd $n$ (the largest tape weight), and the number of phases.
 
 | $S$ | phases | cost | rewind (runs) |
 |---|---|---|---|
@@ -246,23 +246,25 @@ For sizes that are not perfect the program filled the distribution of the next p
 
 ### Definitions, results and proofs, continued
 
-A merge pattern is easier to study when it is run in reverse: start with the last run and cut it apart. In the reverse run each step takes the top run of one tape and replaces it by $k$ smaller runs, one on each of $k$ other tapes.
+A merge pattern is easier to study when it is run in reverse: start with the last run and cut it apart. In the reverse run each step takes the top run of one tape and replaces it by $k$ smaller runs, one on each of $k$ other tapes. The definition records such a run by the change it makes to the counts on the tapes.
 
 **Definition C5.5.4.4.9 (merge pattern by vectors, TAOCP eq. 5.4.4-(2)).** A merge pattern on $T$ tapes is a sequence of integer vectors $y^{(0)},y^{(1)},\ldots,y^{(q)}$ of length $T$ with these properties. (i) $y^{(0)}$ has one entry 1 and all others 0. (ii) For $i\ge1$ the vector $y^{(i)}$ has exactly one entry $-1$, at least one entry $+1$ and all other entries 0. (iii) Every partial sum $v^{(i)}=y^{(0)}+\cdots+y^{(i)}$ has no negative entry. The entry $v^{(i)}_j$ is the number of runs on tape $j$ in the reverse run after $i$ steps. Step $i$ is the merge with the tape of the entry $-1$ as the output and the tapes of the entries $+1$ as the inputs. The final vector $v^{(q)}$ gives the initial runs, and their number $S$ is $1+\sum_{i}(\text{number of entries }+1\text{ in }y^{(i)}-1)$. The cost of the pattern is the sum over the merges of the number of initial runs below the merged run.
 
 Node: 5.4.4-def-pattern · Lean: not yet stated
 
-*Explanation.* Because each tape is a stack, the counts alone fix which run is cut at each step. The step $i$ cuts the top run of the tape with $-1$, and puts the pieces on top of the tapes with $+1$. So the vectors fix the merge tree. The conditions (ii) and (iii) say that a merge has one output tape and that no tape is asked for a run that it does not hold. The cost is the number of the passes of each initial run: it counts one for each merge that lies above it, which is the depth of its leaf in the tree.
+Because each tape is a stack, the counts alone fix which run is cut at each step. Step $i$ cuts the top run of the tape with $-1$ and puts the pieces on top of the tapes with $+1$, so the vectors fix the merge tree. Condition (ii) says that a merge has one output tape, and (iii) says that no tape is asked for a run that it does not hold. The cost counts one for each merge that lies above an initial run, which is the depth of its leaf in the tree.
 
-*Example 1.* Take $T=3$ with the tapes A, B, C and the vectors $y^{(0)}=(0,1,0)$, $y^{(1)}=(1,-1,1)$, $y^{(2)}=(-1,1,1)$. The partial sums are $(0,1,0)$, $(1,0,1)$, $(0,1,2)$. All are non-negative. The final run was on B. Step 1 cuts it into one run on A and one on C. Step 2 cuts the run of A into one run on B and one on C. So there are three initial runs, two on C and one on B. The merge order is the reverse: first merge the runs of B and the top run of C into A, then merge the run on A and the run on C into B. The cost is $2+3=5$.
+Take $T=3$ with the tapes A, B, C and the vectors $y^{(0)}=(0,1,0)$, $y^{(1)}=(1,-1,1)$, $y^{(2)}=(-1,1,1)$. The partial sums are $(0,1,0)$, $(1,0,1)$, $(0,1,2)$, all non-negative, and the final run was on B. Step 1 cuts it into one run on A and one on C, and step 2 cuts the run of A into one run on B and one on C. So there are three initial runs, two on C and one on B. The merge order is the reverse: first merge the runs of B and the top run of C into A, then merge the run on A and the run on C into B. The cost is $2+3=5$.
 
-*Example 2.* The vectors $(0,1,0)$, $(1,-1,0)$ describe a copy: the final run is on B, and step 1 moves it to A. The pattern has $S=1$ initial run and cost 1. The vectors $(0,1,0)$, $(-1,1,1)$ are not valid, because the partial sum $(-1,2,1)$ has a negative entry.
+The vectors $(0,1,0)$, $(1,-1,0)$ describe a copy: the final run is on B, and step 1 moves it to A, so the pattern has $S=1$ initial run and cost 1. The vectors $(0,1,0)$, $(-1,1,1)$ are not valid, because the partial sum $(-1,2,1)$ has a negative entry.
+
+Since every pattern is a tree, a lower bound for trees is a lower bound for patterns. The tree bound is the least external path length of Section 2.3.4.5.
 
 **Lemma C5.5.4.4.10 (the least external path length, TAOCP eq. 5.4.4-(9)).** Let $d\ge2$, $n\ge1$ and $q=\lceil\log_dn\rceil$. A tree with $n$ leaves in which every node has at most $d$ children has the sum of the depths of its leaves at least $L_d(n)=nq-\lfloor(d^q-n)/(d-1)\rfloor$, and a tree with this sum exists.
 
 Node: 5.4.4-(9) · Lean: not yet stated
 
-*Plan.* Use Kraft's inequality to turn the problem into one on the multiset of depths. Move depths together by exchange until they differ by at most 1. Count how many leaves can lie one level higher.
+The key idea is Kraft's inequality, which turns the problem into one about the multiset of depths. Exchanges then push the depths together until they differ by at most 1, and a count shows how many leaves can lie one level higher.
 
 *Proof.* The depths $l_1,\ldots,l_n$ of the leaves of a tree with at most $d$ children per node satisfy $\sum d^{-l_i}\le1$ (Kraft's inequality, since a node at depth $l$ takes the part $d^{-l}$ of the unit interval and the parts of different leaves do not overlap). Conversely, any integer sequence with this property is the sequence of depths of such a tree, by building the tree level by level. So the minimum of $\sum l_i$ over trees is the minimum of $\sum l_i$ over the integer sequences with $\sum d^{-l_i}\le1$.
 
@@ -272,23 +274,25 @@ If $h\ge q+1$ the sum is at least $nh-n\ge nq\ge L_d(n)$. If $h=q$ the sum is at
 
 For the existence take $h=q$ and $k=\lfloor(d^q-n)/(d-1)\rfloor$. Because $d^{q-1}<n$, the inequality $d^q-n<(d-1)n$ holds, so $k<n$ and $0\le k\le n$ holds, and the Kraft sum is at most 1 by the choice of $k$. By the converse of Kraft's inequality a tree with these depths exists. $\square$
 
-*Check.* For $d=2$ and $n=5$: $q=3$ and $L_2(5)=15-\lfloor3/1\rfloor=12$. The depths $(2,2,2,3,3)$ have the sum 12 and the Kraft sum $3/4+2/8=1$, so a tree exists. For $d=3$ and $n=7$: $q=2$ and $L_3(7)=14-\lfloor2/2\rfloor=13$, with one leaf at depth 1 and six leaves at depth 2, and the Kraft sum is $1/3+6/9=1$. For $n=1$ the tree is one leaf, $q=0$ and $L_d(1)=0$.
+For $d=2$ and $n=5$ one gets $q=3$ and $L_2(5)=15-\lfloor3/1\rfloor=12$. The depths $(2,2,2,3,3)$ have the sum 12 and the Kraft sum $3/4+2/8=1$, so a tree exists. For $d=3$ and $n=7$ one gets $q=2$ and $L_3(7)=14-\lfloor2/2\rfloor=13$, with one leaf at depth 1 and six leaves at depth 2, and the Kraft sum is $1/3+6/9=1$. For $n=1$ the tree is one leaf, $q=0$ and $L_d(1)=0$.
+
+The bound for patterns follows at once.
 
 **Theorem C5.5.4.4.11 (lower bound on the cost of a merge pattern, TAOCP eq. 5.4.4-(9)).** Let $T\ge3$ and let $K_T(n)$ be the least cost of a merge pattern on $T$ tapes with $n$ initial runs. Then $K_T(n)\ge nq-\lfloor((T-1)^q-n)/(T-2)\rfloor$ with $q=\lceil\log_{T-1}n\rceil$.
 
 Node: 5.4.4-(9) · Lean: not yet stated
 
-*Plan.* The merge tree has at most $T-1$ children per node. The cost is the sum of the leaf depths. Apply Lemma C5.5.4.4.10 with $d=T-1$.
+The key idea is that the merge tree has at most $T-1$ children per node and the cost is the sum of the leaf depths, so Lemma C5.5.4.4.10 applies with $d=T-1$.
 
 *Proof.* In a pattern each merge has one output tape and at least one input tape, and the input tapes differ from the output tape, so a merge has at most $T-1$ inputs. The pattern is a tree whose internal nodes are the merges and whose leaves are the initial runs, and every node has at most $T-1$ children. The cost counts every merge once for each leaf below it, so it is the sum of the depths of the leaves. By Lemma C5.5.4.4.10 with $d=T-1$ this sum is at least $L_{T-1}(n)$. $\square$
 
-*Check.* For $T=3$ and $n=5$ the bound is 12. The exact search below gives $K_3(5)=12$.
+For $T=3$ and $n=5$ the bound is 12, and the exact search below gives $K_3(5)=12$.
 
 ### Tables, continued
 
 #### Table 3: the exact least cost $K_T(n)$ against the bound
 
-The values of $K_T(n)$ come from a shortest-path search in the reverse run. A state is the stack of run weights on each tape. The start state is one run of weight $n$ on the first tape. A step takes the top run of weight $w$ of one tape, cuts it into $k$ parts of positive weights with $1\le k\le\min(T-1,w)$, and puts the parts on top of $k$ other tapes, at the cost $w$. The goal is a state in which all weights are 1. The model does not check the labels of the runs, only the stack order. The search is exact within the cost limit 60.
+The value $K_T(n)$ is the length of a shortest path in the reverse run. A state is the stack of run weights on each tape, and the start state is one run of weight $n$ on the first tape. A step takes the top run of weight $w$ of one tape, cuts it into $k$ parts of positive weights with $1\le k\le\min(T-1,w)$, and puts the parts on top of $k$ other tapes, at the cost $w$. The goal is a state in which all weights are 1. The model does not check the labels of the runs, only the stack order. The paths are searched up to the cost 60, which covers every entry.
 
 | $n$ | $K_3(n)$ | bound | $K_4(n)$ | bound | $K_5(n)$ | bound |
 |---|---|---|---|---|---|---|
@@ -309,17 +313,17 @@ The values of $K_T(n)$ come from a shortest-path search in the reverse run. A st
 
 The bound is reached for all $n\le6$ when $T=4$ and for all $n\le9$ when $T=5$. For $T=3$ it is reached at $n=1,2,3,5,6,10,11$. The gap is at most 2 in this range.
 
-*Check.* For $T=4$ and $n=12$ a pattern of cost 30 exists. Put 6 runs on T1, 4 on T2 and 2 on T3, and leave T4 empty. The merges are, in order: the tops of T1, T2, T3 onto T4 (weight 3); the top of T1 onto T4 by a one-way merge (weight 1); the tops of T1, T2, T3 onto T4 (weight 3); the tops of T1, T2, T4 onto T3 (weight $1+1+3=5$); the tops of T1, T2 onto T3 (weight 2); the tops of T1, T4, T3 onto T2 (weight $1+1+2=4$); the tops of T4, T2, T3 onto T1 (weight $3+4+5=12$). Every merge finds its runs on the tops of the tapes, and the cost is $3+1+3+5+2+4+12=30$.
+For $T=4$ and $n=12$ a pattern of cost 30 exists. Put 6 runs on T1, 4 on T2 and 2 on T3, and leave T4 empty. The merges are, in order: the tops of T1, T2, T3 onto T4 (weight 3); the top of T1 onto T4 by a one-way merge (weight 1); the tops of T1, T2, T3 onto T4 (weight 3); the tops of T1, T2, T4 onto T3 (weight $1+1+3=5$); the tops of T1, T2 onto T3 (weight 2); the tops of T1, T4, T3 onto T2 (weight $1+1+2=4$); the tops of T4, T2, T3 onto T1 (weight $3+4+5=12$). Every merge finds its runs on the tops of the tapes, and the cost is $3+1+3+5+2+4+12=30$.
 
 ### Algorithms and programs, continued
+
+The search is exact but explodes quickly. A merge that meets the bound up to a linear term, and that needs no search, comes from the preorder numbering of a tree.
 
 **Algorithm C5.5.4.4.12 (preorder merge, TAOCP Section 5.4.4).** Input: $S$ initial runs, all on tape A in the order in which they are written, and $T\ge3$ tapes. Output: one run on tape B.
 
 Node: 5.4.4-alg-preorder · Lean: not yet stated
 
-*The idea.* Build a tree of least path length, call its $d=T-1$ children per node the "line" of the node, give each node the name of a tape, and number the internal nodes in preorder. Then the merges, done from the highest number down to 1, always find the run they need on top of its tape.
-
-*The steps.*
+The algorithm builds a tree of least path length and calls the $d=T-1$ children of a node its line. It gives each node the name of a tape and numbers the internal nodes in preorder. Then the merges, done from the highest number down to 1, always find the run they need on top of its tape.
 
 ```text
 procedure PreorderMerge(S, T):
@@ -343,9 +347,9 @@ procedure PreorderMerge(S, T):
         write the result on top of the tape (line) of node j
 ```
 
-*Invariant.* Before the merge $j$, for each child of node $j$ the run of this child is on top of its line. Reason: run the numbering in the reverse direction, from the node 1. When the node $i$ is cut, its children are put on tapes that differ from each other and from its own line, so each child is alone on top of its line. The node $i+1$ in the preorder is the first child of $i$, or, if $i$ has no internal child, the next sibling of the nearest ancestor that has one. In both cases it is on top of its line, because the pieces that were put on that line after it was put there belong to the subtrees of the earlier siblings, and those pieces have been cut up by then. The only pieces that stay on a line are the leaves on tape A. A node of line A that is not a root is a first child, which is cut right after its parent and before any leaf has been put on A below it. So no leaf covers a node of line A. A program checked this for $2\le S<300$ and $T=3,\ldots,7$ by playing the reverse run with stacks, and it found no violation.
+The point to check is that before the merge $j$, the run of each child of node $j$ is on top of its line. Play the numbering in the reverse direction, from the node 1. When the node $i$ is cut, its children are put on tapes that differ from each other and from its own line, so each child is alone on top of its line. The node $i+1$ in the preorder is the first child of $i$, or, if $i$ has no internal child, the next sibling of the nearest ancestor that has one. In both cases it is on top of its line, because the pieces that were put on that line after it was put there belong to the subtrees of the earlier siblings, and those pieces have been cut up by then. The only pieces that stay on a line are the leaves on tape A. A node of line A that is not a root is a first child, which is cut right after its parent and before any leaf has been put on A below it, so no leaf covers a node of line A.
 
-*A worked run.* Take $S=5$ and $T=3$. The tree of least path length has two levels of binary joins. After step 2 the tree is the following, with the line of each node and with leaves written as $\to$ A.
+Take $S=5$ and $T=3$. The tree of least path length has two levels of binary joins. After step 2 the tree is the following, with the line of each node and with leaves written as $\to$ A.
 
 | Node | Line | Children |
 |---|---|---|
@@ -357,7 +361,7 @@ procedure PreorderMerge(S, T):
 | 6 | B | leaf on A, node 7 |
 | 7 | C | leaf on A |
 
-The vectors, in the order of the tapes A, B, C, are $y^{(0)}=(0,1,0)$, then for the nodes 1 to 7 in order: $(1,-1,1)$, $(-1,1,1)$, $(1,-1,0)$, $(1,0,-1)$, $(1,1,-1)$, $(1,-1,1)$, $(1,0,-1)$. The partial sums are $(0,1,0)$, $(1,0,1)$, $(0,1,2)$, $(1,0,2)$, $(2,0,1)$, $(3,1,0)$, $(4,0,1)$, $(5,0,0)$, all non-negative, and the last one has all five runs on A. The leaves at the depths $3,3,2,3,4$ in the preorder are the runs $r_1,\ldots,r_5$, written in this order on tape A. With the final label A a leaf at an odd depth has the label D and a leaf at an even depth has the label A. So the labels of $r_1,\ldots,r_5$ are D, D, A, D, A. The merges run from node 7 down to node 1:
+The vectors, in the order of the tapes A, B, C, are $y^{(0)}=(0,1,0)$, then for the nodes 1 to 7 in order: $(1,-1,1)$, $(-1,1,1)$, $(1,-1,0)$, $(1,0,-1)$, $(1,1,-1)$, $(1,-1,1)$, $(1,0,-1)$. The partial sums are $(0,1,0)$, $(1,0,1)$, $(0,1,2)$, $(1,0,2)$, $(2,0,1)$, $(3,1,0)$, $(4,0,1)$, $(5,0,0)$, all non-negative, and the last one has all five runs on A. The leaves at the depths $3,3,2,3,4$ in the preorder are the runs $r_1,\ldots,r_5$, written in this order on tape A. With the final label A a leaf at an odd depth has the label D and a leaf at an even depth has the label A, so the labels of $r_1,\ldots,r_5$ are D, D, A, D, A. The merges run from node 7 down to node 1:
 
 | Merge | Reads | Writes | Label | Cost |
 |---|---|---|---|---|
@@ -371,7 +375,7 @@ The vectors, in the order of the tapes A, B, C, are $y^{(0)}=(0,1,0)$, then for 
 
 Every merge reads runs of the same label, as Lemma C5.5.4.4.2 requires. The total cost is $1+2+3+1+1+2+5=15$, the sum of the depths $3+3+2+3+4$. The bound of Theorem C5.5.4.4.11 is 12 and $K_3(5)=12$, so this pattern is not optimal, but it needs no search.
 
-*Cost.* The cost of the pattern is the sum of the depths of the leaves, with the one-way nodes counted. Step 1 is the method of Huffman for $d$-ary trees (Exercise 2.3.4.5-10) with all weights 1, so the tree of step 1 has the least depth sum $L_d(S)$ of Lemma C5.5.4.4.10; a program check of the handbook confirms the value $L_d(S)$ for $T=3,\ldots,7$ and $2\le S<400$. A leaf gets a one-way node exactly when its line is not A, which is the case for every leaf that is not the first child of a node with a line other than A, and the one-way node adds 1 to the depth of this leaf only. So the cost is $L_{T-1}(S)$ plus the number of leaves whose line is not A, which is at most $L_{T-1}(S)+S$. Hence the preorder merge costs $S\log_{T-1}S+O(S)$.
+The cost of a pattern is the sum of the depths of the leaves, with the one-way nodes counted. Step 1 is the method of Huffman for $d$-ary trees (Exercise 2.3.4.5-10) with all weights 1, so the tree of step 1 has the least depth sum $L_d(S)$ of Lemma C5.5.4.4.10. A leaf gets a one-way node exactly when its line is not A, which is the case for every leaf that is not the first child of a node with a line other than A, and the one-way node adds 1 to the depth of this leaf only. So the cost is $L_{T-1}(S)$ plus the number of leaves whose line is not A, which is at most $L_{T-1}(S)+S$. Hence the preorder merge costs $S\log_{T-1}S+O(S)$.
 
 #### Table 4: the cost of the preorder merge against the bound
 
@@ -390,7 +394,7 @@ Every merge reads runs of the same label, as Lemma C5.5.4.4.2 requires. The tota
 
 ### The exercises
 
-The table lists the 26 exercises of Section 5.4.4. The ratings and markers come from the map, and the topic is given in one phrase. X3 has no solution of this section yet.
+The 26 exercises of Section 5.4.4 fall into three groups. Exercises 5.4.4-1 to 5.4.4-5 and 5.4.4-11 deal with backward reading itself: the sentinel, the distributions, the placement of dummies, and why the labels must alternate in a $(T-1)$-way merge. Exercises 5.4.4-6 to 5.4.4-10 and 5.4.4-12 to 5.4.4-16 turn to merge patterns, from the vector form of a tree through the lower bound, the table of $K_T(n)$ and the preorder merge to trees that use two-way merging only. The rest, from 5.4.4-17 on, deal with the cascade, with reading in forward order, and with the stages and phases of a pattern. No solution of this section has been written yet.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -423,8 +427,8 @@ The table lists the 26 exercises of Section 5.4.4. The ratings and markers come 
 
 ### Lean
 
-A search of the `TAOCP` folder of the Lean project (server3) for tape merging, polyphase and orientation finds no file for Section 5.4.4. Mathlib defines `Nat.clog`, the ceiling of the logarithm, in `Mathlib/Data/Nat/Log.lean`, so $\lceil\log_{T-1}n\rceil$ is `Nat.clog (T-1) n`. The parity theorem would need the generalised Fibonacci numbers as a function on the natural numbers and an induction on the phases. The bound of Theorem C5.5.4.4.11 would use Kraft's inequality, which is not stated for trees in the project. None of the statements of this part is stated in Lean yet.
+This part has no Lean counterpart, so its numbers rest on the proofs and the exact computations above. A formal version would need the generalised Fibonacci numbers as a function on the natural numbers, with the parity theorem proved by induction on the phases. The lower bound would use the ceiling of a logarithm, which Mathlib already provides, together with Kraft's inequality for trees, which the project does not yet state.
 
 ### Notes and history
 
-The vector and tree forms of a merge pattern and the preorder merge are due to R. M. Karp, as the section reports, and the lower bound (9) is the least external path length of Section 2.3.4.5. The handbook proves the lower bound by the least external path length of a tree and checks the exact optimum by a search of its own. The parity rule of Theorem C5.5.4.4.4 and the cost $nS$ of the backward cascade merge are added by the handbook, with proofs here. The oscillating sort of the next section avoids rewinding by a different method.
+The vector and tree forms of a merge pattern and the preorder merge are due to R. M. Karp, and the lower bound (9) is the least external path length of Section 2.3.4.5. The handbook proves the bound through that path length and finds the exact optimum by a search of its own. The parity rule of Theorem C5.5.4.4.4 and the cost $nS$ of the backward cascade merge are additions of the handbook, proved here. The oscillating sort of the next section avoids rewinding by a different method.
