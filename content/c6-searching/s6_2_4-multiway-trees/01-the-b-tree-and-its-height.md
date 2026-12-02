@@ -130,7 +130,7 @@ The table of the $10$ exercises of Section 6.2.4 is in the fourth file.
 
 ### Lean
 
-The B-tree and its search are not yet stated in Lean, so the bounds of this part rest on the proofs in the text.
+No Lean file treats the B-tree or its search, so the bounds of this part rest on the proofs in the text.
 
 ### Notes and history
 

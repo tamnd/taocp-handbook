@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Balancing the heights of subtrees is one way to keep a search tree shallow, but it is not the only one, and the others show what the height rule is really doing. The weight-balanced tree bounds the ratio of the sizes of the two subtrees at each node and ignores their heights. The 2-3 tree gives up the binary shape: a node holds one or two keys and has two or three children, and all leaves lie at the same depth, so the tree grows only at the root. Each has its own bound on the height and its own repair after an insertion. The part ends with the table of the exercises of Section 6.2.3.
+Balancing the heights of subtrees is one way to keep a search tree shallow, but it is not the only one. The weight-balanced tree bounds the ratio of the sizes of the two subtrees at each node and ignores their heights. The 2-3 tree gives up the binary shape: a node holds one or two keys and has two or three children, and all leaves lie at the same depth, so the tree grows only at the root. Each has its own bound on the height and its own repair after an insertion. The part ends with the table of the exercises of Section 6.2.3.
 
 ### The ideas
 
@@ -44,7 +44,7 @@ Each step down keeps less than $1/\sqrt2$ of the external nodes, so two steps at
 
 *Proof.* The idea is that each node hands less than a fixed fraction of its external nodes to either child, and a path of length $h-1$ must then end in a subtree that is too small to exist. Let a node have $l'$ external nodes on the left and $r'$ on the right. From $l'/r'<\sqrt2+1$ follows $l'/(l'+r')<(\sqrt2+1)/(\sqrt2+2)=1/\sqrt2$. The same holds for $r'$, by the symmetry of the condition. So each child has less than $1/\sqrt2$ of the external nodes of its parent. The root has $N+1$ external nodes. Let $h\ge2$ and take an internal node $v$ on the level $h-1$, counting the root as level $0$. It exists because the height is $h$, and its subtree has at least $2$ external nodes. Going down $h-1$ steps from the root gives $2<(N+1)\,2^{-(h-1)/2}$. So $2^{(h+1)/2}<N+1$ and $h<2\lg(N+1)-1$. For $h=1$ the tree has $N=1$ and the bound holds with equality. $\square$
 
-Height balance and weight balance give different families of trees, and counting the trees of each family for $N$ nodes shows how different. A height-balanced tree is counted if every node has subtrees whose heights differ by at most $1$, and both counts come from a recurrence over the size of the left subtree, evaluated in exact integers.
+Height balance and weight balance give different families of trees, and counting the trees of each family for $N$ nodes shows how different. A height-balanced tree is counted if every node has subtrees whose heights differ by at most $1$, and both counts come from a recurrence over the size of the left subtree.
 
 | $N$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -129,7 +129,7 @@ A split replaces a node of three keys by two nodes of one key and sends one key 
 
 ### The exercises
 
-Most of the exercises of Section 6.2.3 belong to the earlier files, on the height, the rotations, deletion and lists. Exercise 6.2.3-24 asks about a stronger weight condition, and it is the one that belongs to this part: it is a good test of the proof of Theorem C6.6.2.3.27, because it shows how little room the condition leaves.
+Most of the exercises of Section 6.2.3 belong to the earlier files, on the height, the rotations, deletion and lists. Exercise 6.2.3-24 asks about a stronger weight condition, and it belongs to this part: it strengthens the weight condition until only perfect trees satisfy it.
 
 | Exercise | Rating | Markers | Solution |
 |---|---|---|---|

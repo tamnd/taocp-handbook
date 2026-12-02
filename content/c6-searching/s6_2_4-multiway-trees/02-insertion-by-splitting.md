@@ -154,7 +154,7 @@ A second run uses $m=3$, so $c=2$, and the keys $1,2,\ldots,10$ in ascending ord
 
 The final tree has $8$ nodes and the height $3$, and $5$ splits were made. A tree of order $3$ is the two-three tree of 6.2.3, and the splits are the splits of the two-three tree.
 
-An insertion reads at most $l$ nodes. It writes at most $2s+1$ nodes if it makes $s$ splits: each split writes the left half and the new right half, and the last parent, or the new root, is written once more. Since $s\le l$, the number of writes is at most $2l+1$. For most insertions $s=0$ and one node is written. The mean number of splits is less than $1/(c-1)$ per insertion by the corollary: for $m=199$ it is less than $1/99$. The next file has exact means for random orders.
+An insertion reads at most $l$ nodes. It writes at most $2s+1$ nodes if it makes $s$ splits: each split writes the left half and the new right half, and the last parent, or the new root, is written once more. Since $s\le l$, the number of writes is at most $2l+1$. For most insertions $s=0$ and one node is written. The mean number of splits is less than $1/(c-1)$ per insertion by the corollary: for $m=199$ it is less than $1/99$. The fourth file has exact means for random orders.
 
 ### The exercises
 
@@ -162,7 +162,7 @@ The table of the $10$ exercises of Section 6.2.4 is in the fourth file. Exercise
 
 ### Lean
 
-The insertion and its correctness are not yet stated in Lean, so the proofs above are the only argument for them.
+No Lean file treats the insertion or its correctness, so the proofs above are the only argument for them.
 
 ### Notes and history
 

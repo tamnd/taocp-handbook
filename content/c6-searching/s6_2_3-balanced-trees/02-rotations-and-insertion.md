@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Insert a new key into a balanced tree where its search ends, as in Section 6.2.2, and the tree may stop being balanced. The surprise is how little can go wrong: the balance fails at one node only, and a single or a double rotation at that node repairs it, changing at most three links and leaving the order of the keys alone. This part defines the rotations, proves that one rotation always suffices after an insertion, turns the proof into an algorithm and a MIX program, runs the algorithm by hand on eleven keys, and tabulates what happens over all orders of insertion.
+Insert a new key into a balanced tree where its search ends, as in Section 6.2.2, and the tree may stop being balanced. The surprise is how little can go wrong: the balance needs repair at one node only, and a single or a double rotation at that node repairs it, changing at most three links and leaving the order of the keys alone. This part defines the rotations, proves that one rotation always suffices after an insertion, turns the proof into an algorithm and a MIX program, runs the algorithm by hand on eleven keys, and tabulates what happens over all orders of insertion.
 
 ### The ideas
 
@@ -344,7 +344,7 @@ How often does an insertion actually rotate? Insert the keys $1,\ldots,N$ in one
 | 8 | 5/7 | 1/7 | 1/7 |
 | 9 | 13/21 | 4/21 | 4/21 |
 
-The shares show that a rotation is the exception, and that single and double rotations are equally frequent. No insertion for at most $9$ keys makes more than one rotation, and the tree is balanced after each step. For $N=4$ the tree of the first three keys is the complete tree of three nodes, because it is the only balanced tree with three nodes. All its factors are $0$, so $S$ is the root and rule 1 applies, with no rotation.
+In every row single and double rotations are equally frequent, and for most $N$ most insertions make no rotation at all. No insertion for at most $9$ keys makes more than one rotation, and the tree is balanced after each step. For $N=4$ the tree of the first three keys is the complete tree of three nodes, because it is the only balanced tree with three nodes. All its factors are $0$, so $S$ is the root and rule 1 applies, with no rotation.
 
 A second effect is that the balanced trees are not equally likely. For $N=5$ there are $6$ balanced trees but the orders do not give each of them $120/6=20$ times, and for $N=6$ there are $4$ balanced trees. The shapes and the number of the $N!$ orders that give them are as follows.
 

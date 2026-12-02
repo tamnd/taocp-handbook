@@ -133,7 +133,7 @@ The descent makes at most $h$ comparisons, the successor search at most $h$ more
 | 7 | 35280 | 12240 | 17/49 = 0.3469 |
 | 8 | 322560 | 96480 | 67/224 = 0.2991 |
 
-The means are small and irregular: for $N=2$, $3$ and $6$ no deletion ever rotates, and for $N=4$ the mean is $0.375$. In the worst case the picture changes. The Fibonacci tree is the thinnest balanced tree, so there is no slack: the hand run above showed a repair that shortens its subtree and passes the message up. For each key of $T_h$, run the deletion and count the rotations; the largest count over the keys is as follows.
+The means are small and irregular: for $N=2$, $3$ and $6$ no deletion ever rotates. In the worst case the picture changes. The Fibonacci tree is the thinnest balanced tree, so there is no slack: the hand run above showed a repair that shortens its subtree and passes the message up. For each key of $T_h$, run the deletion and count the rotations; the largest count over the keys is as follows.
 
 **Table (the worst case, the Fibonacci tree).**
 
@@ -146,7 +146,7 @@ The largest count is $\lfloor(h-1)/2\rfloor$ for $3\le h\le11$, so the number of
 
 ### The exercises
 
-The table of all exercises of Section 6.2.3 is in the fifth file. Those on deletion ask the reader to carry the walk of this part through trees such as $T_5$ above, which is the best way to see the rotations on many levels.
+The table of all exercises of Section 6.2.3 is in the fifth file. For those on deletion, delete each key of $T_5$ in turn, count the rotations, and compare the largest count with the table above.
 
 ### Lean
 

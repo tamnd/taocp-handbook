@@ -41,7 +41,7 @@ Consider `30(20(10,25),50(40,70))`, with seven nodes. Each of its four leaves ha
 
 Node: 6.2.3-def-balanced · Lean: `TAOCP.S6_2_3.BTree.IsBalanced`
 
-The tree `40(20(10,.),60(50,70))` is balanced: the node $20$ has the balance factor $-1$, and the nodes $60$ and $40$ have $0$. Its height is $3$. The path `10(.,20(.,30))` is not balanced, because the root has the balance factor $+2$. Balance has to hold at every node, and a single bad node is enough to fail, as the tree `50(30(20,.),70)` shows by passing: it is balanced at $50$, whose subtrees have heights $2$ and $1$, and at $30$, whose subtrees have heights $1$ and $0$.
+The tree `40(20(10,.),60(50,70))` is balanced: the node $20$ has the balance factor $-1$, and the nodes $60$ and $40$ have $0$. Its height is $3$. The path `10(.,20(.,30))` is not balanced, because the root has the balance factor $+2$, although the factors of the other two nodes are allowed. The tree `50(30(20,.),70)` is balanced, and it is as lopsided as the rule permits: the subtrees of $50$ have heights $2$ and $1$, and those of $30$ have heights $1$ and $0$.
 
 The tallest balanced trees are built by always making the subtrees as unequal as the rule permits.
 
@@ -55,7 +55,7 @@ The first trees are $T_2=$ `b(a,.)` and $T_3=$ `c(b(a,.),d)`, with $2$ and $4$ n
 
 Node: 6.2.3-lem-fibonacci-tree · Lean: `TAOCP.S6_2_3.fibTree_spec`
 
-*Proof.* The recurrence for the sizes is the recurrence of the Fibonacci numbers shifted by one and decreased by one, so an induction on $h$ with two base cases does it. The claim is clear for $h=0$ ($0$ nodes, $F_2-1=0$) and $h=1$ ($1$ node, $F_3-1=1$). For $h\ge2$, assume it for $h-1$ and $h-2$. The subtrees of the root are balanced and have the heights $h-1$ and $h-2$, so the root has the balance factor $-1$ and the height is $1+(h-1)=h$. The number of nodes is $1+(F_{h+1}-1)+(F_h-1)=F_{h+2}-1$. $\square$
+*Proof.* The sizes $s_h$ obey $s_h=1+s_{h-1}+s_{h-2}$, so the numbers $s_h+1$ obey the Fibonacci recurrence, and an induction on $h$ with two base cases does it. The claim is clear for $h=0$ ($0$ nodes, $F_2-1=0$) and $h=1$ ($1$ node, $F_3-1=1$). For $h\ge2$, assume it for $h-1$ and $h-2$. The subtrees of the root are balanced and have the heights $h-1$ and $h-2$, so the root has the balance factor $-1$ and the height is $1+(h-1)=h$. The number of nodes is $1+(F_{h+1}-1)+(F_h-1)=F_{h+2}-1$. $\square$
 
 For instance $T_4$ has $F_6-1=7$ nodes, as listed above, and $T_6$ has $F_8-1=20$ nodes: $T_5$ has $12$, $T_4$ has $7$, and $1+12+7=20$.
 
@@ -95,7 +95,7 @@ The table shows how close the two bounds come in practice. For each $N$ the leas
 | 100000 | 17 | 23 | 23.60 |
 | 1000000 | 20 | 28 | 28.38 |
 
-Even in the worst case a balanced tree of a million nodes needs $28$ levels against the $20$ of the complete tree. The bound is not exact, because $F_{h+2}-1$ jumps: for $N=1000$ the Fibonacci tree $T_{14}$ has $F_{16}-1=986$ nodes, and $T_{15}$ needs $F_{17}-1=1596$.
+Even in the worst case a balanced tree of a million nodes has only $28$ levels, against the $20$ of the complete tree. The bound is not exact, because $F_{h+2}-1$ jumps: for $N=1000$ the Fibonacci tree $T_{14}$ has $F_{16}-1=986$ nodes, and $T_{15}$ needs $F_{17}-1=1596$.
 
 The sizes of balanced trees of height $h$ fill the range from $F_{h+2}-1$ to $2^h-1$. How many balanced trees are there? The last column of the next table is the answer $B_h$, which the theorem after it explains.
 
@@ -123,7 +123,7 @@ For instance $B_2(z)=z\cdot z\,(z+2)=2z^2+z^3$, which lists the trees `b(a,.)`, 
 
 *Proof.* The idea is to classify a tree by the heights of its two subtrees and multiply, since the subtrees are chosen independently. A tree of height $h+1\ge2$ has a root with two balanced subtrees. The height of the tree is one more than the larger subtree height, so the pair of subtree heights is $(h,h)$, $(h,h-1)$ or $(h-1,h)$, and no other pair is allowed. A tree of $n$ nodes in total has $n-1$ nodes in the subtrees. Summing the products of the generating functions gives $B_{h+1}=z\bigl(B_h^2+2B_hB_{h-1}\bigr)$. Setting $z=1$ gives the recurrence of the numbers. $\square$
 
-The recurrence gives the polynomial of the first height for which the counts by size become interesting:
+At height $4$ the counts by size are spread over nine sizes:
 $$B_4(z)=16z^7+32z^8+44z^9+60z^{10}+70z^{11}+56z^{12}+28z^{13}+8z^{14}+z^{15},$$
 with the coefficient sum $315=B_4$. The smallest exponent $7=F_6-1$ is the size of $T_4$, and its coefficient $16$ says that there are $16$ balanced trees of that size and height, not only the Fibonacci tree.
 

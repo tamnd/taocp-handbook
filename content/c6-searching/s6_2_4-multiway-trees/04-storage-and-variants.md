@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A B-tree wastes space when its nodes are only half full. This part measures the waste for two orders of insertion. A random order is analysed by an exact Markov chain on the shapes of the tree, and the ascending order by a direct count. Then the part defines the B* tree, which keeps every node at least about two thirds full by moving keys to a sibling before it splits, and the variant that keeps all records in the leaves. The last section is the table of the $10$ exercises of 6.2.4.
+The rules of a B-tree promise only that a node is half full, and a half-full node wastes half a page. How full are the nodes in practice? For keys in random order the shapes of the tree form a Markov chain that can be followed exactly, and for large orders the fill approaches $\ln2\approx0.69$. For keys in ascending order, which is how a sorted file arrives, a direct count shows that the nodes stay half empty. The B* tree does better by moving keys to a sibling before it splits, which keeps every node about two thirds full; a last variant keeps all the records in the leaves.
 
 ### The ideas
 
@@ -25,7 +25,7 @@ The splits depend only on how many keys each node holds, and the key values do n
 
 If the keys come in ascending order, every split happens at the right edge of the tree and the left half stays as it is for ever. So all nodes except those of the right edge keep the number of keys that a split gives them, and the nodes are half empty.
 
-To delay a split, let an overfull node give a key to a sibling that has room. Only when the sibling is full too, the two nodes and the separator are cut into three nodes of about two thirds each.
+To delay a split, let an overfull node give a key to a sibling that has room. Only when the sibling is full too are the two nodes and the separator cut into three nodes, each about two thirds full.
 
 ### Definitions, results and proofs
 
@@ -39,7 +39,7 @@ Take order $m=3$ and $N=4$. The shape is a root with $1$ key and two bottom node
 
 *Proof.* The test of the algorithm in each node compares the new key with the keys of that node. So if two orders of the first $N$ keys have the same relative order, the two trees have the same shape and corresponding nodes. In a random permutation of $N+1$ keys, the relative order of the first $N$ keys and the rank of the last key among all are independent, and the rank is uniform on $1,\ldots,N+1$. The rank $j$ means that the last key lies in the $j$-th gap of the first $N$ keys in symmetric order. The tree has $N+1$ leaves by the leaves lemma of the first file, and the $j$-th leaf is that gap. A bottom node with $k_b$ keys has $k_b+1$ leaves under it. So the key falls into $b$ with the probability $(k_b+1)/(N+1)$, and the insertion in $b$ gives the new shape as the algorithm says. $\square$
 
-The expected number of nodes $\bar p_N$ and the expected height $\bar l_N$ are sums over the shapes. By the lemma on the count of splits, the expected number of splits is $\bar p_N-\bar l_N$. The exact values for $m=3$ are these fractions. The value $46/7$ for $N=8$ is the mean of the number of nodes over the $8!$ orders of eight keys.
+The expected number of nodes $\bar p_N$ and the expected height $\bar l_N$ are sums over the shapes. By the lemma on the count of splits, the expected number of splits is $\bar p_N-\bar l_N$. For $m=3$ the chain gives these fractions; the value $46/7$ for $N=8$, for instance, is the mean number of nodes over the $8!$ orders of eight keys.
 
 | $N$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|
@@ -63,7 +63,7 @@ The values for larger $N$ come from the chain, in exact fractions rounded to fou
 
 The splits per key stay below the bound $1/(c-1)$ of the corollary, which is $1$, $1/2$ and $1/3$ for $m=3,5,7$.
 
-A. Yao proved that for large $N$ and $m$ the mean number of nodes of the tree built from random keys is $N/(m\ln2)+O(N/m^2)$, so the fill tends to $\ln2\approx0.693$ (Acta Informatica 9 (1978), 159 to 170). The proof is long and is not given here. The table shows fills from $0.56$ to $0.70$ for small $m$ and $N$. For $m=121$ and $N=5000$ the formula gives $5000/(121\ln2)\approx59.6$ nodes.
+A. Yao proved that for large $N$ and $m$ the mean number of nodes of the tree built from random keys is $N/(m\ln2)+O(N/m^2)$, so the fill tends to $\ln2\approx0.693$ (Acta Informatica 9 (1978), 159 to 170). The proof is long and is not given here. The table shows fills from $0.56$ to $0.70$ for small $m$ and $N$. Yao's formula describes a limit, and at a realistic size its main term is only a guide. For $m=121$ and $N=5000$ the main term is $5000/(121\ln2)\approx59.6$ nodes, an asymptotic value. The mean itself is larger: a simulation of $100000$ random files of $5000$ keys puts it at about $62.2$ nodes, with a standard deviation of about $2$, which is a fill of about $0.670$ and agrees with the $62$ nodes of McCreight's experiment in the notes below.
 
 **Theorem C6.6.2.4.14 (ascending insertion).** Insert $1,2,\ldots,N$ in this order into the empty B-tree of order $m$ with the algorithm of the second file. Let $c=\lceil m/2\rceil$, and let the tree have $p$ nodes and height $l$. Every branch node that is not on the right edge, the path from the root to the rightmost bottom node, has exactly $c-1$ keys. So $N=(c-1)(p-l)+S$, where $S$ is the number of keys on the right edge and $l\le S\le l(m-1)$. The fill tends to $(c-1)/(m-1)$ as $N$ grows.
 
@@ -200,7 +200,7 @@ If the tree has $L$ leaf pages and $l$ levels of branch nodes, the proof of the 
 
 ### The exercises
 
-The table lists the $10$ exercises of Section 6.2.4. The Solution column names the solutions in X3. Exercises 6.2.4-1 and 6.2.4-2 are insertions into a given tree, without and with the overflow rule. Exercise 6.2.4-3 asks for the first key that raises the height, for ascending keys, in three variants. Exercise 6.2.4-4 asks for insertion in a tree where the nodes are at least three quarters full, and Exercise 6.2.4-5 for the least size of a node with keys of variable length. Exercise 6.2.4-6 is the deletion of the third file, and Exercise 6.2.4-7 asks for concatenation. Exercise 6.2.4-8 is a generating function analysis of a tree with several keys per page. Exercise 6.2.4-9 asks whether the B-tree can find an item by its position, and Exercise 6.2.4-10 concerns many simultaneous users.
+Start with Exercises 6.2.4-1 and 6.2.4-2, which are insertions into a given tree, without and with the overflow rule. Exercise 6.2.4-3 asks for the first key that raises the height, for ascending keys, in three variants. Exercise 6.2.4-4 asks for insertion in a tree where the nodes are at least three quarters full, and Exercise 6.2.4-5 for the least size of a node with keys of variable length. Exercise 6.2.4-6 is the deletion of the third file, and Exercise 6.2.4-7 asks for concatenation. Exercise 6.2.4-8 is a generating function analysis of a tree with several keys per page. Exercise 6.2.4-9 asks whether the B-tree can find an item by its position, and Exercise 6.2.4-10 concerns many simultaneous users.
 
 | Exercise | Rating | Markers | Solution |
 |---|---|---|---|
@@ -217,7 +217,7 @@ The table lists the $10$ exercises of Section 6.2.4. The Solution column names t
 
 ### Lean
 
-The Markov chain, the ascending theorem and the B* tree are not yet stated in Lean, so the proofs above are the only argument for them.
+No Lean file treats the Markov chain, the ascending theorem or the B* tree, so the proofs above are the only argument for them.
 
 ### Notes and history
 

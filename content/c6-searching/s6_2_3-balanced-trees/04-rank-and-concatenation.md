@@ -184,7 +184,7 @@ Otherwise $h_x-h_l=2$. Since $h_x\le h_r+1\le h_l+2$, this forces $h_r=h_l+1=h_L
 
 Each call lowers the difference of the heights by $1$ or $2$ and stops when it is at most $1$, so there are at most $|h_L-h_R|$ recursive calls, each of constant cost. $\square$
 
-Let $L=$ `4(2,6(5,7))`, of height $3$ with $n_L=5$, let $M=8$ and let $R=9$, of height $1$. The heights differ by $2$, so the call goes down to the right child `6(5,7)`, of height $2$ and with $5-2=3$ nodes. Here the heights are $2$ and $1$, so $8$ becomes the root of `8[-](6(5,7),9)`, with the rank $4$ and the height $3$. At the node $4$ the left subtree has the height $h_l=1$, so $h_x-h_l=2$ and a rotation is needed. The factor of $8$ is $-1$, the inner case, so a double rotation lifts $6$. The result is `6(4(2,5),8(7,9))` with the ranks $4$, $2$, $1$, $1$, $2$, $1$, $1$ for $6,4,2,5,8,7,9$, of height $3$, and its symmetric order is $2,4,5,6,7,8,9$. To test the algorithm, write the pseudocode as a program and compare each result with a direct check of the balance, the factors, the ranks and the order, on random trees.
+Let $L=$ `4(2,6(5,7))`, of height $3$ with $n_L=5$, let $M=8$ and let $R=9$, of height $1$. The heights differ by $2$, so the call goes down to the right child `6(5,7)`, of height $2$ and with $5-2=3$ nodes. Here the heights are $2$ and $1$, so $8$ becomes the root of `8[-](6(5,7),9)`, with the rank $4$ and the height $3$. At the node $4$ the left subtree has the height $h_l=1$, so $h_x-h_l=2$ and a rotation is needed. The factor of $8$ is $-1$, the inner case, so a double rotation lifts $6$. The result is `6(4(2,5),8(7,9))` with the ranks $4$, $2$, $1$, $1$, $2$, $1$, $1$ for $6,4,2,5,8,7,9$, of height $3$, and its symmetric order is $2,4,5,6,7,8,9$.
 
 The split turns the join around: it cuts a tree at a position and rebuilds both pieces by joins.
 
@@ -223,7 +223,7 @@ Heights. Claim: each part returned by a call on a tree of height $x$ has a heigh
 
 Time. The calls go down one path, so there are at most $h_T$ calls, each with a constant amount of work besides its join. Look at the joins that build the left part, at the nodes $v_1,v_2,\ldots,v_s$ of the path where the branch $k\ge r$ is taken, from the bottom up. At $v_i$ the join takes the left subtree $A_i$ of $v_i$, of height $a_i$, and the left part $Y_{i-1}$ built at $v_{i-1}$, of height $y_{i-1}$, with $y_0=0$. The nodes of the path between $v_{i-1}$ and $v_i$ take the other branch and pass the left part up unchanged. The result $Y_i$ has the height $y_i\ge\max(a_i,y_{i-1})$ by the theorem on the join. The cost of the join is at most $c\,(|a_i-y_{i-1}|+1)$ for a constant $c$. If $a_i\ge y_{i-1}$ this is at most $c\,(y_i-y_{i-1}+1)$. If $a_i<y_{i-1}$, then $y_{i-1}$ is at most the height of the right subtree of $v_i$, which exceeds $a_i$ by at most $1$, so the cost is at most $2c$. In both cases the cost is at most $c\,(y_i-y_{i-1}+2)$. The sum over $i$ telescopes to at most $c\,(y_s+2s)\le c\,(h_T+2h_T)$. The joins of the right part are the mirror image. So the whole split takes $O(h_T)$ steps, and the height theorem gives $O(\log N)$. $\square$
 
-Fibonacci trees, split at many places, are the test worth running, since they are the trees in which every height difference is as unfavorable as it can be. The split and the join together take $O(\log N)$ steps, and a join of two lists with no spare node follows by taking the first node of the second list as $M$, so two lists can be concatenated in $O(\log N)$ steps as well.
+The split and the join together take $O(\log N)$ steps. A join of two lists with no spare node follows: delete the first node of the second list and use it as $M$, so two lists can be concatenated in $O(\log N)$ steps as well.
 
 ### The exercises
 
@@ -231,7 +231,7 @@ The table of all exercises of Section 6.2.3 is in the fifth file. The ones on li
 
 ### Lean
 
-The Lean file for this section does not cover the rank field, concatenation or splitting. A formal version would add a size to each node of the existing tree type, prove the lemma on the ranks under rotation, and then state the join and the split as functions with the theorems above as specifications.
+No Lean file treats the rank field, concatenation or splitting, so the proofs above are the only argument for them.
 
 ### Notes and history
 

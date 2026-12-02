@@ -148,7 +148,7 @@ The table of the $10$ exercises of Section 6.2.4 is in the fourth file. Exercise
 
 ### Lean
 
-The deletion and its correctness are not yet stated in Lean, so the proofs above are the only argument for them.
+No Lean file treats the deletion or its correctness, so the proofs above are the only argument for them.
 
 ### Notes and history
 

@@ -15,21 +15,19 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A method that searches an ordered table by comparing the argument with one key at a time looks, at first sight, like a program, and different programs look hard to compare. Draw every such method as a binary tree and the difficulty goes away. The cost of a search becomes the length of a path, the mean costs of success and failure turn out to be tied by a simple relation, and a counting argument shows that no method can do better than $\lceil\lg(N+1)\rceil$ comparisons in the worst case. The later sections of 6.2 apply these results to each method they study.
+Methods that search an ordered table by comparing the argument with one key at a time look like programs, and programs are hard to compare. Drawn as binary trees, they become easy to compare. The cost of a search becomes the length of a path, the mean costs of success and failure are tied by a simple relation, and a counting argument shows that no method can do better than $\lceil\lg(N+1)\rceil$ comparisons in the worst case. The later sections of 6.2 apply these results to each method they study.
 
 ### The ideas
 
-After the test of $K$ against $K_i$ the search knows one of three things: $K<K_i$, $K=K_i$ or $K>K_i$. The first and the last cut the table and the search goes on; the middle one ends it. Everything the method does next depends only on this outcome, so the whole behaviour of the method on all arguments is a tree of decisions.
+After the test of $K$ against $K_i$ the search knows one of three things: $K<K_i$, $K=K_i$ or $K>K_i$. The first and the last cut the table and the search goes on; the middle one ends it. What the method does next depends only on the outcomes so far, so its behaviour on all arguments is a tree of decisions.
 
 To draw it, put a round node for each key and a square node for each gap between keys. The root is the first key compared; the left child is the key compared next after a "less" outcome, and the right child the key compared after a "greater" outcome. A path from the root to a node is then the list of comparisons that led there.
 
 Two numbers describe such a tree. The internal path length is the sum of the depths of the round nodes, and it measures the successful searches; the external path length is the sum of the depths of the square nodes, and it measures the failures. These are not independent: they differ by exactly $2N$, so the mean cost of a success and the mean cost of a failure fix each other.
 
-The lower bound comes from counting. A binary tree has at most $2^d$ nodes at depth $d$, so a tree of height $h$ has at most $2^h$ square nodes, while a table of $N$ keys has $N+1$ gaps, each of which must be a different square node. Hence $2^h\ge N+1$.
+The lower bound comes from counting: a tree of height $h$ has at most $2^h$ square nodes, and a table of $N$ keys has $N+1$ gaps, each a different square node. Hence $2^h\ge N+1$.
 
 ### Definitions, results and proofs
-
-First the tree has to be defined so that every binary tree is a method and every method is a tree.
 
 **Definition C6.6.2.1 (a search by comparisons).** Let $K_1<K_2<\cdots<K_N$ be the keys of a table, and let $K_0=-\infty$ and $K_{N+1}=+\infty$. A search by comparisons is a binary tree with $N$ internal nodes. The internal nodes carry the labels $1,\ldots,N$, and the external nodes carry the labels $0,\ldots,N$. Both kinds are numbered in symmetric order. Read from left to right, the nodes are the external node $0$, the internal node $1$, the external node $1$, the internal node $2$, the external node $2$, and so on up to the internal node $N$ and the external node $N$. For an argument $K$ the search starts at the root. At the internal node $i$ it compares $K$ with $K_i$. If $K<K_i$ it goes to the left child, if $K>K_i$ to the right child, and if $K=K_i$ it stops with success. At the external node $j$ it stops with failure.
 
@@ -37,9 +35,9 @@ Node: 6.2-def-comparison-search · Lean: not yet stated
 
 A method that never repeats a comparison whose outcome is already known is a tree of this kind, so the definition loses no generality. Take $N=3$ and the keys $10,20,30$, and the tree with root $2$, left child $1$ and right child $3$. The argument $25$ goes right at the root because $25>20$, then left at the node $3$ because $25<30$, and ends at the external node $2$, the gap between $K_2=20$ and $K_3=30$, after $2$ comparisons. The argument $20$ stops at the root after one comparison.
 
-The tree with root $1$, right child $2$ and right child $3$ of that node shows the other extreme: it is the sequential search of Section 6.1. The argument $5$ ends after one comparison at the external node $0$, and the argument $35$ after three comparisons at the external node $3$.
+The tree with root $1$, right child $2$ and right child $3$ of that node is the other extreme, the sequential search of Section 6.1. The argument $5$ ends after one comparison at the external node $0$, and the argument $35$ after three comparisons at the external node $3$.
 
-The next lemma says that the symmetric numbering does what it was designed to do, whatever the shape of the tree.
+The symmetric numbering does what it was designed to do, whatever the shape of the tree.
 
 **Lemma C6.6.2.2 (the symmetric order gives a correct search).** For every binary tree with $N$ internal nodes, numbered in symmetric order as above, the search ends at the external node $j$ if and only if $K_j<K<K_{j+1}$, and it ends at the internal node $i$ if and only if $K=K_i$.
 
@@ -51,13 +49,13 @@ The proof follows a search down the tree with an invariant that says which inter
 
 *Proof.* Claim, for every subtree $S$ of the tree. Let the symmetric order give $S$ the internal labels $a+1,\ldots,b$ and the external labels $a,\ldots,b$. If a search argument reaches the root of $S$, then $K_a<K<K_{b+1}$ and $K\ne K_i$ for $i\le a$ or $i>b$. For the whole tree, $a=0$ and $b=N$, and the claim is true because $K_0=-\infty$ and $K_{N+1}=\infty$. Now let $S$ have the root $i$. In the symmetric order the left subtree of $S$ has the internal labels $a+1,\ldots,i-1$ and the external labels $a,\ldots,i-1$, and the right subtree has the internal labels $i+1,\ldots,b$ and the external labels $i,\ldots,b$. If $K<K_i$, the search goes left, and $K_a<K<K_i$ holds, which is the claim for the left subtree with the new upper end $b'=i-1$, since $K_{b'+1}=K_i$. If $K>K_i$ it goes right and $K_i<K<K_{b+1}$ holds. If $K=K_i$ the search stops at $i$. An external subtree has $a=b$ and it is the external node $a$, and the claim says $K_a<K<K_{a+1}$. This proves the two "only if" parts. For the "if" parts, note that every search stops, because each comparison moves one level down a finite tree. The conditions $K=K_i$ for $1\le i\le N$ and $K_j<K<K_{j+1}$ for $0\le j\le N$ exclude each other and cover every $K$. So if $K_j<K<K_{j+1}$, the search cannot end at another node, and it ends at the external node $j$. The same holds for $K=K_i$. $\blacksquare$
 
-Now the costs. A successful search pays for the nodes on its path, a failed one for the same, and the two kinds of path length are tied by a fact that holds for every binary tree.
+Now the costs. The two path lengths are tied by a fact that holds for every binary tree.
 
 **Theorem C6.6.2.3 (the two path lengths).** Let a binary tree have $N$ internal nodes and let $I$ and $E$ be the sum of the depths of its internal nodes and of its external nodes. The root has depth $0$. Then $E=I+2N$.
 
 Node: 6.2-thm-path-length · Lean: not yet stated
 
-This is the fact of Section 2.3.4.5 for trees, proved here from the way a tree is built from two subtrees. The tree with root $2$ and children $1$ and $3$ has the internal depths $0,1,1$, so $I=2$, and its four external nodes have depth $2$, so $E=8=2+2\cdot3$. The tree of the sequential search has $I=0+1+2=3$ and external depths $1,2,3,3$, so $E=9=3+6$. Two quite different shapes obey the same law.
+This is the fact of Section 2.3.4.5 for trees, proved here from the way a tree is built from two subtrees. The tree with root $2$ and children $1$ and $3$ has the internal depths $0,1,1$, so $I=2$, and its four external nodes have depth $2$, so $E=8=2+2\cdot3$. The tree of the sequential search has $I=0+1+2=3$ and external depths $1,2,3,3$, so $E=9=3+6$.
 
 *Proof.* The idea is induction on the root: hanging two subtrees under a new root pushes every node down one level. For $N=0$ the tree is one external node of depth $0$, and $E=0=I+0$. Let $N\ge1$ and let the root have the subtrees $L$ and $R$ with $N_L$ and $N_R$ internal nodes, $N_L+N_R=N-1$. Every node of $L$ is one level deeper in the whole tree than in $L$. So $I=I_L+N_L+I_R+N_R$, since the root has depth $0$ and each of the $N-1$ other internal nodes gains one level. In the same way $E=E_L+(N_L+1)+E_R+(N_R+1)$, because a tree with $N_L$ internal nodes has $N_L+1$ external nodes. By the induction hypothesis $E_L=I_L+2N_L$ and $E_R=I_R+2N_R$. So $E=I_L+I_R+2N_L+2N_R+N_L+N_R+2=I+2N_L+2N_R+2=I+2(N-1)+2=I+2N$. $\blacksquare$
 
@@ -107,11 +105,11 @@ At the top of each pass, $K_a<K<K_{b+1}$ for the numbers $a$ and $b$ of the lemm
 
 ### The exercises
 
-The exercises of Section 6.2 are set with its subsections, and the files of Sections 6.2.1 and 6.2.2 list them. Those that ask for an optimum tree or for the mean cost of a particular method use Theorems C6.6.2.3 and C6.6.2.4 at every step.
+The exercises of Section 6.2 are set with its subsections, and the files of Sections 6.2.1 and 6.2.2 list them.
 
 ### Lean
 
-Lean does not treat this part. A formal version would model the tree as an inductive type, prove the path-length identity by the same induction on the root, and then derive Hibbard's relation and the counting bound from it, using the integer logarithm for the bound.
+No Lean file treats this part, so the tree model, the path-length identity, Hibbard's relation and the lower bound rest on the proofs above.
 
 ### Notes and history
 
