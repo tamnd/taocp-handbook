@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Chapter 1 defined a homomorphism as a map that respects the product. This section studies what a homomorphism loses and what it keeps. The part that it loses is the kernel. The kernel is a subgroup of a special kind, a normal subgroup, and the cosets of a normal subgroup form a new group, the quotient. The first isomorphism theorem says that the quotient by the kernel is the image. The section ends with the theorem of Cayley, which shows that permutation groups contain all finite groups, and with a first look at groups that are given by generators.
+A homomorphism usually forgets something: the sign keeps only the parity of a permutation, and reduction modulo $n$ cannot tell $x$ from $x + n$. What is forgotten is the kernel, and what remains, the image, is the group obtained by dividing the kernel out.
 
 **Definition P6.2.91 (kernel and image).** Let $f: G \to H$ be a homomorphism. The kernel of $f$ is $\ker f = \{g \in G : f(g) = e_H\}$. The image of $f$ is $\operatorname{im} f = \{f(g) : g \in G\}$.
 
@@ -23,11 +23,13 @@ Chapter 1 defined a homomorphism as a map that respects the product. This sectio
 
 **Proposition P6.2.94 (kernel and image).** The kernel of $f$ is a subgroup of $G$, the image of $f$ is a subgroup of $H$, and $f$ is injective if and only if $\ker f = \{e\}$.
 
-*Proof.* The set $\ker f$ holds $e$, and for $a, b$ in it $f(ab^{-1}) = f(a) f(b)^{-1} = e$. The set $\operatorname{im} f$ holds $e = f(e)$, and $f(a) f(b)^{-1} = f(ab^{-1})$. If $f$ is injective, then $f(g) = e = f(e)$ gives $g = e$. If $\ker f = \{e\}$ and $f(a) = f(b)$, then $f(ab^{-1}) = e$, so $ab^{-1} = e$ and $a = b$. $\square$
+*Proof.* Everything follows from $f(ab^{-1}) = f(a) f(b)^{-1}$. The set $\ker f$ holds $e$, and for $a, b$ in it $f(ab^{-1}) = f(a) f(b)^{-1} = e$. The set $\operatorname{im} f$ holds $e = f(e)$, and $f(a) f(b)^{-1} = f(ab^{-1})$. If $f$ is injective, then $f(g) = e = f(e)$ gives $g = e$. If $\ker f = \{e\}$ and $f(a) = f(b)$, then $f(ab^{-1}) = e$, so $ab^{-1} = e$ and $a = b$. $\square$
 
-**Example P6.2.95 (a kernel of order 4).** Let $S_4$ act on the three partitions of $\{1, 2, 3, 4\}$ into two pairs: $P_1 = \{\{1,2\},\{3,4\}\}$, $P_2 = \{\{1,3\},\{2,4\}\}$, $P_3 = \{\{1,4\},\{2,3\}\}$. This gives a homomorphism $\rho: S_4 \to S_3$. Its kernel is the set of the permutations that fix each of the three partitions, namely $V = \{e, (1\ 2)(3\ 4), (1\ 3)(2\ 4), (1\ 4)(2\ 3)\}$. A program that tests all $24$ permutations finds exactly these four.
+**Example P6.2.95 (a kernel of order 4).** Let $S_4$ act on the three partitions of $\{1, 2, 3, 4\}$ into two pairs: $P_1 = \{\{1,2\},\{3,4\}\}$, $P_2 = \{\{1,3\},\{2,4\}\}$, $P_3 = \{\{1,4\},\{2,3\}\}$. This gives a homomorphism $\rho: S_4 \to S_3$. Its kernel is the set of the permutations that fix each of the three partitions, namely $V = \{e, (1\ 2)(3\ 4), (1\ 3)(2\ 4), (1\ 4)(2\ 3)\}$. Testing all $24$ permutations of $\{1, 2, 3, 4\}$ finds exactly these four.
 
 **Example P6.2.96 (a map with a trivial kernel).** The map $\mathbb{Z}/4 \to S_4$ that sends $k$ to the $k$-th power of $(1\ 2\ 3\ 4)$ is a homomorphism with the kernel $\{0\}$.
+
+Not every subgroup is a kernel, because a kernel is closed under conjugation.
 
 **Definition P6.2.97 (normal subgroup).** A subgroup $N$ of $G$ is normal, written $N \trianglelefteq G$, when $gng^{-1} \in N$ for all $g \in G$ and $n \in N$.
 
@@ -39,33 +41,39 @@ Chapter 1 defined a homomorphism as a map that respects the product. This sectio
 
 Lean: `MonoidHom.normal_ker` is the instance that says that a kernel is normal, and `Subgroup.normal_of_index_eq_two` says that a subgroup of index $2$ is normal (proved in Mathlib).
 
-*Proof.* If (a) holds, then $gNg^{-1} \subseteq N$ and, with $g^{-1}$, $g^{-1} N g \subseteq N$, so $N \subseteq gNg^{-1}$. This is (b). The statement (b) gives $gN = gNg^{-1} g = Ng$, which is (c). The statement (c) gives $gng^{-1} \in Ng g^{-1} = N$, which is (a). For a commutative group $gng^{-1} = n$. For a kernel, $f(gng^{-1}) = f(g) f(n) f(g)^{-1} = e$ when $f(n) = e$. For the index $2$, the left cosets of $N$ are $N$ and $G \setminus N$, and the right cosets are also $N$ and $G \setminus N$, so (c) holds. $\square$
+*Proof.* The forms are proved in a circle, (a) to (b) to (c) to (a). If (a) holds, then $gNg^{-1} \subseteq N$ and, with $g^{-1}$, $g^{-1} N g \subseteq N$, so $N \subseteq gNg^{-1}$. This is (b). The statement (b) gives $gN = gNg^{-1} g = Ng$, which is (c). The statement (c) gives $gng^{-1} \in Ng g^{-1} = N$, which is (a). For a commutative group $gng^{-1} = n$. For a kernel, $f(gng^{-1}) = f(g) f(n) f(g)^{-1} = e$ when $f(n) = e$. For the index $2$, the left cosets of $N$ are $N$ and $G \setminus N$, and the right cosets are also $N$ and $G \setminus N$, so (c) holds. $\square$
 
 **Example P6.2.101 (index 2).** The group $A_n$ has the index $2$ in $S_n$, and the cosets are the even and the odd permutations. The subgroup $\langle 2 \rangle = \{0, 2, 4, 6, 8, 10\}$ of $\mathbb{Z}/12$ has the index $2$, and it is normal as $\mathbb{Z}/12$ is commutative.
 
 **Example P6.2.102 (a subgroup of index 3 that is not normal).** The subgroup $\{e, (1\ 2)\}$ of $S_3$ has the index $3$. The left coset $(1\ 3)\{e, (1\ 2)\} = \{(1\ 3), (1\ 3)(1\ 2)\} = \{(1\ 3), (1\ 2\ 3)\}$ differs from the right coset $\{e, (1\ 2)\}(1\ 3) = \{(1\ 3), (1\ 2)(1\ 3)\} = \{(1\ 3), (1\ 3\ 2)\}$.
 
+Normality is what makes the product of two cosets well defined.
+
 **Theorem P6.2.103 (the quotient group).** Let $N \trianglelefteq G$. The rule $(aN)(bN) = (ab)N$ is well defined on the set $G/N$ of the left cosets, and it makes $G/N$ a group of order $[G : N]$. The map $\pi: G \to G/N$, $g \mapsto gN$, is a homomorphism onto $G/N$ with the kernel $N$.
 
 Lean: the quotient group is `G ⧸ N` for a normal subgroup `N`, and `QuotientGroup.mk'` is the map $\pi$ (proved in Mathlib).
 
-*Proof.* Let $aN = a'N$ and $bN = b'N$, so $a' = an_1$ and $b' = bn_2$ with $n_1, n_2 \in N$. Then $a'b' = a n_1 b n_2 = ab (b^{-1} n_1 b) n_2$, and $b^{-1} n_1 b \in N$ since $N$ is normal. So $a'b' \in abN$ and the product is well defined. The associative law, the identity $N$ and the inverse $a^{-1}N$ of $aN$ are inherited from $G$. The map $\pi$ is a homomorphism by the rule, it is onto, and $\pi(g) = N$ if and only if $g \in N$. $\square$
+*Proof.* The only thing to prove is that the product does not depend on the representatives; the group laws are then inherited. Let $aN = a'N$ and $bN = b'N$, so $a' = an_1$ and $b' = bn_2$ with $n_1, n_2 \in N$. Then $a'b' = a n_1 b n_2 = ab (b^{-1} n_1 b) n_2$, and $b^{-1} n_1 b \in N$ since $N$ is normal. So $a'b' \in abN$ and the product is well defined. The associative law, the identity $N$ and the inverse $a^{-1}N$ of $aN$ are inherited from $G$. The map $\pi$ is a homomorphism by the rule, it is onto, and $\pi(g) = N$ if and only if $g \in N$. $\square$
 
 **Example P6.2.104 ($\mathbb{Z}/12$ modulo $\langle 4 \rangle$).** The subgroup $N = \{0, 4, 8\}$ has the four cosets $\{0, 4, 8\}$, $\{1, 5, 9\}$, $\{2, 6, 10\}$ and $\{3, 7, 11\}$. The quotient is cyclic of order $4$, generated by the coset of $1$, and the product of cosets is the sum of residues modulo $4$.
 
 **Example P6.2.105 ($S_n$ modulo $A_n$).** The quotient $S_n/A_n$ has the two elements $A_n$ and $(1\ 2)A_n$, and the product of the odd coset with itself is the even coset. The quotient is the group of order $2$.
 
+Every homomorphism factors through the quotient by its kernel, and the factor is injective.
+
 **Theorem P6.2.106 (the first isomorphism theorem).** Let $f: G \to H$ be a homomorphism. The map $\bar f: G/\ker f \to \operatorname{im} f$, $\bar f(g \ker f) = f(g)$, is a well defined isomorphism. So $G/\ker f \cong \operatorname{im} f$ and $|G| = |\ker f| \cdot |\operatorname{im} f|$ for a finite $G$.
 
 Lean: `QuotientGroup.quotientKerEquivRange` is the isomorphism of $G/\ker\varphi$ with the range of $\varphi$ (proved in Mathlib).
 
-*Proof.* Let $K = \ker f$. Then $g K = g' K$ if and only if $g^{-1} g' \in K$, which is $f(g) = f(g')$. This shows that $\bar f$ is well defined, and also that it is injective. It is a homomorphism, since $\bar f(gK \cdot g'K) = f(gg') = f(g) f(g')$. It is onto $\operatorname{im} f$ by definition. The count is the theorem of Lagrange, $|G| = [G : K] |K|$. $\square$
+*Proof.* Let $K = \ker f$; it is normal by Proposition P6.2.100, so $G/K$ is a group by Theorem P6.2.103. One computation gives both well definedness and injectivity: $g K = g' K$ if and only if $g^{-1} g' \in K$, which is $f(g) = f(g')$. This shows that $\bar f$ is well defined, and also that it is injective. It is a homomorphism, since $\bar f(gK \cdot g'K) = f(gg') = f(g) f(g')$. It is onto $\operatorname{im} f$ by definition. The count is the theorem of Lagrange, $|G| = [G : K] |K|$. $\square$
 
 **Example P6.2.107 ($S_4/V \cong S_3$).** The kernel of $\rho: S_4 \to S_3$ is $V$, of order $4$. By the theorem the image has $24/4 = 6$ elements, so $\rho$ is onto $S_3$, and $S_4/V \cong S_3$. The subgroup $V$ is a normal subgroup of order $4$, and the quotient is not commutative.
 
 **Example P6.2.108 ($A_4/V \cong \mathbb{Z}/3$).** The restriction of $\rho$ to $A_4$ has the kernel $V$, since $V \subseteq A_4$. The image has $12/4 = 3$ elements, so it is a subgroup of $S_3$ of order $3$, which is $A_3$, and $A_4/V \cong \mathbb{Z}/3$.
 
 **Example P6.2.109 (units modulo a product).** Let $\gcd(m, n) = 1$. The map $(\mathbb{Z}/mn)^{\times} \to (\mathbb{Z}/m)^{\times} \times (\mathbb{Z}/n)^{\times}$, $x \mapsto (x \bmod m, x \bmod n)$, is a homomorphism. Its kernel is the set of the $x$ with $m \mid x - 1$ and $n \mid x - 1$, which is $mn \mid x - 1$, so $x = 1$. So it is injective. For $m = 3$ and $n = 7$ both sides have $12$ elements, and the map is an isomorphism. Chapter 5 shows this for all coprime $m$ and $n$.
+
+Up to isomorphism, every group is a group of permutations.
 
 **Theorem P6.2.110 (Cayley).** Let $G$ be a group. The map $\lambda: G \to \operatorname{Sym}(G)$, where $\lambda_g(x) = gx$, is an injective homomorphism. So $G$ is isomorphic to a subgroup of $\operatorname{Sym}(G)$, and a group of order $n$ is isomorphic to a subgroup of $S_n$.
 
@@ -77,13 +85,15 @@ Lean: `MulAction.toPermHom` is the homomorphism of an action to the permutations
 
 **Example P6.2.112 ($S_3$ in $S_6$).** In the embedding of $S_3$ in $S_6$ the identity goes to the identity, each of the three transpositions goes to a product of three disjoint $2$-cycles, and each of the two $3$-cycles goes to a product of two disjoint $3$-cycles. In general an element of order $k$ goes to a permutation with $|G|/k$ cycles of length $k$, since each orbit of $\langle g \rangle$ on $G$ is a coset and has $k$ elements.
 
+The last definition names the subgroups that a few elements build.
+
 **Definition P6.2.113 (generating set).** Let $S$ be a subset of a group $G$. The subgroup generated by $S$, written $\langle S \rangle$, is the smallest subgroup of $G$ that contains $S$. It is the set of the products $s_1^{\epsilon_1} \cdots s_r^{\epsilon_r}$ with $s_i \in S$ and $\epsilon_i = \pm 1$, including the empty product $e$.
 
-**Example P6.2.114 (generators of $S_4$ and $A_4$).** The permutations $(1\ 2)$ and $(1\ 2\ 3\ 4)$ generate $S_4$. The permutations $(1\ 2\ 3)$ and $(2\ 3\ 4)$ generate $A_4$, which has $12$ elements. Both claims were checked by listing all products.
+**Example P6.2.114 (generators of $S_4$ and $A_4$).** The permutations $(1\ 2)$ and $(1\ 2\ 3\ 4)$ generate $S_4$. The permutations $(1\ 2\ 3)$ and $(2\ 3\ 4)$ generate $A_4$, which has $12$ elements. Listing all products of the generators gives $24$ and $12$ permutations.
 
 **Example P6.2.115 (a cyclic and a non-cyclic case).** The set $S = \{4, 6\}$ in $\mathbb{Z}/12$ generates $\{0, 2, 4, \dots, 10\}$, since $6 - 4 = 2$. The set $\{(1\ 2), (3\ 4)\}$ in $S_4$ generates a group of order $4$, as the two elements commute.
 
-**Example P6.2.116 (a sliding puzzle).** A board with $2 \times 3$ cells holds five numbered tiles and one blank. A move slides a tile into the blank. A state is a bijection from the six cells to the labels $\{0, 1, \dots, 5\}$, where $0$ is the blank. A move exchanges the contents of the blank cell and a neighbor, so it multiplies the state by a transposition of the cells. After $m$ moves the sign of the state has changed by $(-1)^m$. Color the cells like a chessboard. Each move changes the color of the cell of the blank, so the blank is on a cell of the starting color after an even number of moves. Thus, for each position of the blank, the reachable states are in one coset of $A_6$, which means at most $60$ of the $120$ arrangements of the five tiles. With six positions of the blank the number of reachable states is at most $360$. A search by a program from the start $1, 2, 3, 4, 5, 0$ reaches exactly $360$ of the $720$ states. So the half of the states that the parity allows is all reachable.
+**Example P6.2.116 (a sliding puzzle).** The sign gives an invariant for a sliding puzzle. A board with $2 \times 3$ cells holds five numbered tiles and one blank. A move slides a tile into the blank. A state is a bijection from the six cells to the labels $\{0, 1, \dots, 5\}$, where $0$ is the blank. A move exchanges the contents of the blank cell and a neighbor, so it multiplies the state by a transposition of the cells. After $m$ moves the sign of the state has changed by $(-1)^m$. Color the cells like a chessboard. Each move changes the color of the cell of the blank, so the blank is on a cell of the starting color after an even number of moves. Thus, for each position of the blank, the reachable states are in one coset of $A_6$, which means at most $60$ of the $120$ arrangements of the five tiles. With six positions of the blank the number of reachable states is at most $360$. A search from the start $1, 2, 3, 4, 5, 0$ reaches exactly $360$ of the $720$ states, so the half of the states that the parity allows is all reachable.
 
 The same argument, with a board of $4 \times 4$ cells, proves that at most half of the arrangements of the classical fifteen puzzle can be reached.
 
@@ -96,6 +106,8 @@ The same argument, with a board of $4 \times 4$ cells, proves that at most half 
 **Example P6.2.119 (a homomorphism from $S_3$ to $\mathbb{Z}/6$).** The image of a homomorphism $S_3 \to \mathbb{Z}/6$ is commutative, so the kernel holds all commutators and so $A_3$. So it factors through $S_3/A_3 \cong \mathbb{Z}/2$. The image of a transposition has order at most $2$, so it is $0$ or $3$. There are exactly two homomorphisms.
 
 ### Exercises
+
+Exercises 1 to 3 test the definitions of normal subgroup and quotient, 4 to 6 the first isomorphism theorem, and 7 and 8 return to Cayley's embedding and to $A_4/V$. Exercises 9 to 12 lead further, to commutators, centers, groups of order $p^2$ and counts of homomorphisms.
 
 1. [M15] Which of these subgroups are normal: $\langle (1\ 2) \rangle$ in $S_4$, $A_4$ in $S_4$, $\langle (1\ 2\ 3) \rangle$ in $A_4$?
 2. [M20] Prove that a subgroup of index $2$ is normal, and that the intersection of normal subgroups is normal.
@@ -112,8 +124,8 @@ The same argument, with a board of $4 \times 4$ cells, proves that at most half 
 
 ### Lean
 
-The kernel of a homomorphism is `MonoidHom.ker`, and `MonoidHom.normal_ker` says that it is normal. The class `Subgroup.Normal` is the normal subgroup, and `Subgroup.normal_of_index_eq_two` is the case of the index $2$. The quotient group is `G ⧸ N`. The first isomorphism theorem is `QuotientGroup.quotientKerEquivRange`. The action of a group on a type gives a homomorphism to the permutations, `MulAction.toPermHom`, and for the action of a group on its own set this is the map of Cayley. The group `alternatingGroup` is the kernel of `Equiv.Perm.sign`, and `Equiv.Perm.closure_isSwap` states that the swaps generate the whole symmetric group.
+Mathlib has kernels, normal subgroups, quotient groups and the first isomorphism theorem. It proves that a kernel is normal and that a subgroup of index $2$ is normal, and it turns an action into a homomorphism to the permutations, which for the left product of a group on itself is Cayley's map.
 
 ### Notes and history
 
-The normal subgroup and the quotient group are due to Galois, who used the normal subgroups in 1832 to study the roots of polynomial equations, and to Holder, who defined the quotient group in 1889. The theorem of Cayley is from 1854. The invariant of the sliding puzzle is the argument that Johnson and Story gave in 1879 for the "fifteen puzzle". TAOCP Section 5.1.1 studies the inversions as a measure of disorder, and Section 7.2.1.2 of Volume 4 generates all permutations by exchanges. `Sho09` covers the first isomorphism theorem in the chapter on abstract algebra, and Chapter 3 of this volume proves the same theorem for rings.
+The normal subgroup and the quotient group are due to Galois, who used the normal subgroups in 1832 to study the roots of polynomial equations, and to Holder, who defined the quotient group in 1889. The theorem of Cayley is from 1854. The invariant of the sliding puzzle is the argument that Johnson and Story gave in 1879 for the "fifteen puzzle". TAOCP Section 5.1.1 studies the inversions as a measure of disorder, and Section 7.2.1.2 of Volume 4 generates all permutations by exchanges. `Sho09` covers the first isomorphism theorem, and Chapter 3 of this volume proves it for rings.
