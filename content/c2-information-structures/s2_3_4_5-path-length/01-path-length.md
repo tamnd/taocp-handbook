@@ -45,7 +45,7 @@ That the two sums differ by $2n$ in this example is no accident.
 
 Node: 2.3.4.5-(2) · Lean: not yet stated
 
-Both facts hold for each binary tree, whatever its shape; for all $\sum_{n \le 9} C_n = 6\,918$ binary trees with $0$ to $9$ nodes, where $C_n$ is the Catalan number, both have been confirmed by direct count. The tree of the last example has $s = 5 = 4 + 1$. For the chain of $n$ nodes, each one the left child of the next, the depths are $0, 1, \ldots, n - 1$, so $I = n(n-1)/2$. The external nodes are at depths $1, 2, \ldots, n$, and one more at depth $n$, so $E = n(n+1)/2 + n = I + 2n$.
+Both facts hold for each binary tree, whatever its shape, and a direct count confirms them for all $\sum_{n \le 9} C_n = 6\,918$ binary trees with $0$ to $9$ nodes, where $C_n$ is the Catalan number. The tree of the last example has $s = 5 = 4 + 1$. For the chain of $n$ nodes, each one the left child of the next, the depths are $0, 1, \ldots, n - 1$, so $I = n(n-1)/2$. The external nodes are at depths $1, 2, \ldots, n$, and one more at depth $n$, so $E = n(n+1)/2 + n = I + 2n$.
 
 The proof counts edges for the first claim and removes a deepest pair of leaves for the second.
 
@@ -58,7 +58,7 @@ $$(n + 1) q - 2^{q+1} + 2.$$
 
 Node: 2.3.4.5-(4) · Lean: not yet stated
 
-The sum is the sum of the depths of the nodes of the complete tree below, since node $k$ of the complete tree is at depth $\lfloor \lg k \rfloor$. For $n = 12$ we have $q = \lfloor \lg 13 \rfloor = 3$, and the value is $13 \cdot 3 - 16 + 2 = 25$. The depths are $0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3$, with sum $25$, and $E = 25 + 24 = 49$. For every binary tree with $n \le 9$ nodes the least $I$ equals the formula. The complete tree is not the only tree that reaches $25$: of the $208\,012$ binary trees with $12$ nodes, exactly $56$ have $I = 25$, both by a count with dynamic programming over the size of the left subtree and by listing all of them; this is the subject of exercise 2.3.4.5-1.
+The sum is the sum of the depths of the nodes of the complete tree below, since node $k$ of the complete tree is at depth $\lfloor \lg k \rfloor$. For $n = 12$ the formula has $q = \lfloor \lg 13 \rfloor = 3$, and the value is $13 \cdot 3 - 16 + 2 = 25$. The depths are $0, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 3$, with sum $25$, and $E = 25 + 24 = 49$. For each $n \le 12$, the least $I$ over all binary trees with $n$ nodes equals the formula. The complete tree is not the only tree that reaches $25$: of the $208\,012$ binary trees with $12$ nodes, exactly $56$ have $I = 25$, both by a count with dynamic programming over the size of the left subtree and by listing all of them; this is the subject of exercise 2.3.4.5-1.
 
 The proof is the room argument made exact.
 
@@ -66,7 +66,7 @@ The proof is the room argument made exact.
 
 Nothing in this argument depends on having two children, and the next definition makes the same tree for any number.
 
-**Definition C2.2.3.4.5.4 (complete t-ary tree, TAOCP Section 2.3.4.5).** A $t$-ary tree is either empty or a root with $t$ ordered $t$-ary subtrees. The complete $t$-ary tree with $n$ internal nodes has them numbered $1, \ldots, n$ level by level and from left to right. The parent of node $k > 1$ is $\lceil (k - 1) / t \rceil = \lfloor (k + t - 2) / t \rfloor$. The children of node $k$ are the numbers $t(k - 1) + 2, \ldots, tk + 1$ that are at most $n$. The numbers above $n$ in this range, up to $tn + 1$, are the external nodes.
+**Definition C2.2.3.4.5.4 (complete t-ary tree, TAOCP Section 2.3.4.5).** A $t$-ary tree is either empty or a root with $t$ ordered $t$-ary subtrees. The complete $t$-ary tree with $n$ internal nodes has them numbered $1, \ldots, n$ level by level and from left to right. The parent of node $k > 1$ is $\lceil (k - 1) / t \rceil = \lfloor (k + t - 2) / t \rfloor$. The children of node $k$ are the numbers $t(k - 1) + 2, \ldots, tk + 1$ that are at most $n$. The numbers above $n$ in these ranges, from $n + 1$ up to $tn + 1$, are the external nodes, so there are $(t - 1) n + 1$ of them.
 
 Node: 2.3.4.5-def-complete · Lean: not yet stated
 
@@ -89,7 +89,7 @@ Node: 2.3.4.5-(7) · Lean: not yet stated
 
 The same two arguments work for any $t \ge 2$: the count of the edges and the count of the places by depth. For $t = 2$ the formula is the one of the last theorem. The closed form is a sum of the terms $d \, t^d$, and exercise 2.3.4.5-8 asks for it.
 
-For $t = 3$ and $n = 12$ we have $q = \lfloor \log_3 25 \rfloor = 2$ and the value is $12.5 \cdot 2 - 24 / 4 = 19$. The depths of the complete ternary tree above are $0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2$, with the sum $19$. There are $25$ external nodes and $E = 2 \cdot 19 + 36 = 74$. The closed form agrees with the sum of the depths of the complete tree for $t = 2, 3, 4, 5$ and every $n < 200$, and the relation between $E$ and $I$ holds for all ternary trees with up to $6$ nodes.
+For $t = 3$ and $n = 12$ the formula has $q = \lfloor \log_3 25 \rfloor = 2$ and the value is $12.5 \cdot 2 - 24 / 4 = 19$. The depths of the complete ternary tree above are $0, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 2$, with the sum $19$. There are $25$ external nodes and $E = 2 \cdot 19 + 36 = 74$. The closed form agrees with the sum of the depths of the complete tree for $t = 2, 3, 4, 5$ and every $n < 200$, and the relation between $E$ and $I$ holds for all ternary trees with up to $6$ nodes.
 
 *Proof.* Each internal node has $t$ children and the tree has $n + s - 1$ edges, so $tn = n + s - 1$ and $s = (t - 1) n + 1$. The sum of the depths of all nodes, internal and external, is $\sum_V t (d_V + 1)$ over the internal nodes $V$, since each internal node of depth $d$ gives $t$ nodes of depth $d + 1$ and each node but the root is a child once. This is $tI + tn$, and it is also $I + E$. So $E = (t - 1) I + tn$. The bound is the argument on room at each depth, with $t^d$ places at depth $d$. The bound is reached by the complete tree, whose node $k$ has depth $\lceil \log_t ((t-1)k + 1) \rceil - 1$. $\square$
 
@@ -157,7 +157,7 @@ There are $m - 1$ passes, and each pass makes at most two comparisons, so fewer 
 
 ### The exercises
 
-Exercise 1 is the best start: it asks for the number of trees with $12$ internal nodes and the least $I$, which is $56$ as above, and for how many of them differ from the complete tree, which is $55$. Exercise 3 characterizes the depths of the external nodes by $\sum 2^{-l_j} = 1$, which the run of Algorithm H satisfies, and exercise 4 shows that an optimal tree can keep the weights in sorted order from left to right. Exercises 6 to 8 carry the formulas of Theorems C2.2.3.4.5.2 and C2.2.3.4.5.5 to $t$-ary trees, exercise 9 is the identity between the sum of the internal weights and the weighted path length, and exercises 2 and 10 run Huffman's method on the weights $1, 4, 9, \ldots, 100$ for two and for three children. Exercise 13 turns Algorithm H into a program with fewer than $2m$ comparisons, for weights that may be negative; exercise 15 changes the cost function, and exercises 14, 16 and 17 are the deeper results on Huffman forests and their partial sums. Exercise 5 finds the average of $I$ over all binary trees by a generating function, and its first values can be checked by hand: for $n = 4$ the numbers of trees with $I = 4, 5, 6$ are $4, 2, 8$, and $I$ has no other value.
+Exercise 1 is the best start: it asks how many binary trees with $12$ internal nodes have the least $I$, and how many of them differ from the complete tree, and the proof of Theorem C2.2.3.4.5.3 says which levels such a tree must fill. Exercise 3 characterizes the depths of the external nodes by $\sum 2^{-l_j} = 1$, which the run of Algorithm H satisfies, and exercise 4 shows that an optimal tree can keep the weights in sorted order from left to right. Exercises 6 to 8 carry the formulas of Theorems C2.2.3.4.5.2 and C2.2.3.4.5.5 to $t$-ary trees, exercise 9 is the identity between the sum of the internal weights and the weighted path length, and exercises 2 and 10 run Huffman's method on the weights $1, 4, 9, \ldots, 100$ for two and for three children. Exercise 13 turns Algorithm H into a program with fewer than $2m$ comparisons, for weights that may be negative; exercise 15 changes the cost function, and exercises 14, 16 and 17 are the deeper results on Huffman forests and their partial sums. Exercise 5 finds the average of $I$ over all binary trees by a generating function, and its first values can be checked by hand: for $n = 4$ the numbers of trees with $I = 4, 5, 6$ are $4, 2, 8$, and $I$ has no other value.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|

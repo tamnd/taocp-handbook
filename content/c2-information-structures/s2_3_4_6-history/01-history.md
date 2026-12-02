@@ -52,7 +52,7 @@ The hexagon has $1, 9, 21, 14$ sets of $0, 1, 2, 3$ diagonals that do not cross.
 
 *Proof.* The proof is exercise 2.3.4.6-2, by a correspondence with trees and the methods of Section 2.3.4.4, and it is not carried out here. What the formula can be checked against are the two ends and one more value. For $k = 0$ it gives $\frac{1}{r}\binom{r}{1} = 1$. For $k = 1$ it gives $\frac{1}{r+1}\binom{r+1}{2}(r - 3) = r(r-3)/2$, the number of diagonals of an $r$-gon. For $k = r - 3$ it gives $\frac{1}{2r-3}\binom{2r-3}{r-2} = \frac{(2r-4)!}{(r-2)!\,(r-1)!} = C_{r-2}$. $\square$
 
-Groups of corners instead of diagonals give the second family.
+Groups of corners instead of diagonals give the third family.
 
 **Result (non-crossing partitions, TAOCP exercise 2.3.4.6-3).** The number of partitions of the corners of a convex $n$-gon into $k$ nonempty groups, such that the polygons of the groups do not cross, is $\frac{1}{n}\binom{n}{k}\binom{n}{k-1}$. The sum over $k$ is the Catalan number $C_n$.
 

@@ -89,7 +89,7 @@ Node: 2.3.4.3-res-wang · Lean: not yet stated
 
 A quadrant has a boundary, and it seems to say nothing about the other three quadrants. The proof gets the plane anyway, as a limit of squares that grow in all directions. It does not say how to find the tiling, because the infinite path comes from choices that no finite computation makes.
 
-For set B the square of side $2n$ has $4^n$ tilings, because each of its $2n$ columns picks its first type, which gives $2^{2n}$; for the sides $2, 4, 6, 8$ these are $4, 16, 64, 256$. An exhaustive count of the tilings of the squares of side $2, 4, 6, 8$ gives exactly $4, 16, 64, 256$. Every square can be tiled, and the plane is tiled by columns of $X$ and $Y$ that alternate. For set A the square of side $6$ has no tiling, since a row of $6$ tiles needs $6$ consecutive types and there are only $5$. A tiling of the plane would contain a tiling of this square, so the plane cannot be tiled with set A. That direction is trivial and needs no lemma; the theorem is the converse.
+For set B the square of side $2n$ has $4^n$ tilings, because each of its $2n$ columns picks its first type, which gives $2^{2n}$; for the sides $2, 4, 6, 8$ these are $4, 16, 64, 256$, and an exhaustive count of the tilings of these squares gives the same numbers. Every square can be tiled, and the plane is tiled by columns of $X$ and $Y$ that alternate. For set A the square of side $6$ has no tiling, since a row of $6$ tiles needs $6$ consecutive types and there are only $5$. A tiling of the plane would contain a tiling of this square, so the plane cannot be tiled with set A. That direction is trivial and needs no lemma; the theorem is the converse.
 
 The proof builds the tree of tilings of squares, and the main point is that the central part of a tiling is again a tiling.
 
@@ -122,7 +122,7 @@ The invariant is that after the pass for $n$, the list $L$ holds each tiling of 
 
 *Proof.* A tiling of side $2n$ restricts to exactly one tiling of side $2n - 2$, which is in the old $L$ by the invariant. The pass tries all fillings of the ring around it, and it checks each cell against the cells that touch it and are already filled, so it accepts exactly the tilings that restrict to $x$. Different pairs $(x, \text{ring})$ give different tilings. If the search stops at $n$, then no square of side $2n$ can be tiled, so the plane cannot be tiled. If the plane can be tiled, each $L$ has a tiling, and the search never stops. $\square$
 
-Take set A, and let the search fill the ring clockwise from its top left corner: the top row from left to right, the right column downward, the bottom row from right to left, and the left column upward. In each cell it tries the types in the order $T_1, \ldots, T_5$ and goes back when no type fits. The last column counts these tries.
+Take set A, and let the search fill the ring clockwise from its top left corner: the top row from left to right, the right column downward, the bottom row from right to left, and the left column upward. In each cell it tries the types in the order $T_1, \ldots, T_5$ and goes back when no type fits. The search is deterministic, and the last column counts its tries, one for each test of a type in a cell; in pass $1$, for instance, the four cells take $5 + 25 + 20 + 100 = 150$ tries.
 
 | pass $n$ | side | tilings in old $L$ | tilings in new $L$ | tries |
 |---|---|---|---|---|
@@ -138,7 +138,7 @@ The work for level $n$ is at most the size of level $n - 1$ times $k^{8n-4}$, wh
 
 ### The exercises
 
-Exercise 1 asks for the root and the arcs of the tree of sequences, which is the proof of the corollary above, and it is the place to start. Exercises 2 and 3 probe the limits of the tiling theorem: with turns allowed the plane can always be tiled, and with infinitely many types the reduction can fail. Exercise 4 turns Algorithm W into a decision test under an assumption that does not hold in general, and exercise 5 builds a set of 92 types that tiles the plane in no periodic way. Exercise 6 combines the lemma with van der Waerden's theorem to get a finite form of it, exercise 7 shows that the same method cannot give an infinite progression, and exercise 8 is Kruskal's theorem on trees. Markers are those of the book, M for mathematics and ▶ for a recommended exercise; the Kind column is the kind that X1 gives to its solution.
+Exercise 1 asks for the root and the arcs of the tree of sequences, which is the proof of the corollary above, and it is the place to start. Exercises 2 and 3 probe the limits of the tiling theorem: exercise 2 shows that with turns allowed any type tiles the plane, and exercise 3 asks whether the reduction from the quadrant to the plane survives infinitely many types. Exercise 4 turns Algorithm W into a decision test under an assumption that does not hold in general, and exercise 5 builds a set of 92 types that tiles the plane in no periodic way. Exercise 6 combines the lemma with van der Waerden's theorem to get a finite form of it, exercise 7 asks whether the same method gives an infinite progression, and exercise 8 is Kruskal's theorem on trees.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
