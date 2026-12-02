@@ -7,6 +7,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ### Changed
 - The writer's guide now asks for the voice of a mathematics text (section 7, "The voice"), and Section 5.2.5 of C5 and the solution of Exercise 5.2.5-6 in X3 are rewritten in it as the model.
 - The Lean paragraphs of Sections 4.3.3 to 6.4 name the Lean files and theorems now in taocp-lean, and the paragraphs of the Sections of Volumes 2 and 3 that already had one are refreshed.
+- Sections 5 to 6.2.1 are rewritten in the voice of a mathematics text.
 
 ## v0.0.14 - 2026-12-02
 
