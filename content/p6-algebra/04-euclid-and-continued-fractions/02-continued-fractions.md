@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-The quotients of Euclid's algorithm form a continued fraction, which Chapter 12 of P2 reached through the continuants. This section starts from the matrix of one step and proves three results: a rational number has exactly two expansions, the convergents are best approximations, and a fraction that approximates well enough is a convergent. A square root, expanded in integer arithmetic, ends the section.
+The quotients of Euclid's algorithm form a continued fraction, which Chapter 12 of P2 reached through the continuants. The matrix of one step gives a second start, and from it three results: a rational number has exactly two expansions, the convergents are best approximations, and a fraction that approximates well enough is a convergent.
 
 **Definition P6.4.24 (simple continued fraction).** For an integer $a_0$ and positive integers $a_1, \dots, a_n$ the simple continued fraction is $[a_0; a_1, \dots, a_n] = a_0 + \cfrac{1}{a_1 + \cfrac{1}{\ddots + \cfrac{1}{a_n}}}$. The integers $a_i$ are the partial quotients. For positive real numbers $a_1, \dots, a_n$ the same formula defines $[a_0; a_1, \dots, a_n]$ as a real number.
 
@@ -36,17 +36,17 @@ Each pass splits $x_k$ into its integer part $a_k$ and a remainder in $[0, 1)$. 
 
 **Example P6.4.28 (the expansion of a rational number).** For $x = 7919/2310$ the algorithm gives $x_0 = 7919/2310$ and $a_0 = 3$, then $x_1 = 2310/989$ and $a_1 = 2$, then $x_2 = 989/332$ and $a_2 = 2$, then $x_3 = 332/325$ and $a_3 = 1$, then $x_4 = 325/7$ and $a_4 = 46$, then $x_5 = 7/3$ and $a_5 = 2$, then $x_6 = 3$ and $a_6 = 3$. So $7919/2310 = [3; 2, 2, 1, 46, 2, 3]$. The $a_k$ are the quotients of Euclid's algorithm on $(7919, 2310)$, and the numerators and denominators of the $x_k$ are the consecutive remainders.
 
-**Example P6.4.29 (a negative number).** The floor rounds down, so only $a_0$ is negative. For $x = -47/13$ the integer part is $\lfloor x \rfloor = -4$, and $x - (-4) = 5/13$. Then $13/5 = 2 + 3/5$, $5/3 = 1 + 2/3$, $3/2 = 1 + 1/2$ and $2 = 2$. So $-47/13 = [-4; 2, 1, 1, 2]$.
+**Example P6.4.29 (a negative number).** Only $a_0$ can be negative, since each later complete quotient exceeds $1$. For $x = -47/13$ the integer part is $\lfloor x \rfloor = -4$, and $x - (-4) = 5/13$. Then $13/5 = 2 + 3/5$, $5/3 = 1 + 2/3$, $3/2 = 1 + 1/2$ and $2 = 2$. So $-47/13 = [-4; 2, 1, 1, 2]$.
 
 **Theorem P6.4.30 (rational numbers).** A real number has a finite expansion if and only if it is rational. Each rational number has exactly two finite expansions with $a_i \ge 1$ for $i \ge 1$. One ends with $a_n \ge 2$ or has $n = 0$, and the other is obtained by replacing the last term $a_n$ by the two terms $a_n - 1, 1$.
 
-*Proof.* The first claim is Euclid's algorithm in disguise, and the second rests on $a_n = (a_n - 1) + 1/1$. A finite continued fraction is a rational number, by evaluation from the inside. Conversely, let $x = a/b$ with $b \ge 1$. The algorithm computes $x_{k+1} = 1/(x_k - a_k)$. If $x_k = u/v$ with $v \ge 1$, then $x_k - a_k = (u - a_k v)/v$ with $0 \le u - a_k v < v$, so $x_{k+1} = v/(u - a_k v)$ when this is defined. The denominators of the $x_k$ form a strictly decreasing sequence of positive integers. So the algorithm ends with an integer $x_n = a_n$.
+*Proof.* The first claim is Euclid's algorithm in disguise; the second holds because the leading term of an expansion is forced to be $\lfloor x \rfloor$. A finite continued fraction is a rational number, by evaluation from the inside. Conversely, let $x = a/b$ with $b \ge 1$. The algorithm computes $x_{k+1} = 1/(x_k - a_k)$. If $x_k = u/v$ with $v \ge 1$, then $x_k - a_k = (u - a_k v)/v$ with $0 \le u - a_k v < v$, so $x_{k+1} = v/(u - a_k v)$ when this is defined. The denominators of the $x_k$ form a strictly decreasing sequence of positive integers. So the algorithm ends with an integer $x_n = a_n$.
 
 For the count of expansions, first note that $[a_0; \dots, a_n, 1] = [a_0; \dots, a_n + 1]$, since $a_n + 1/1 = a_n + 1$. So each rational number with an expansion ending in $a_n \ge 2$ has a second expansion ending in $a_n - 1, 1$, and each expansion ending in $1$ with $n \ge 1$ comes from one ending in a larger number. It remains to show that two expansions with the last term at least $2$ (or of length $1$) are equal. Let $x = [a_0; a_1, \dots, a_n] = [b_0; b_1, \dots, b_m]$ with $a_n, b_m \ge 2$ when $n, m \ge 1$. The tail $t = [a_1; a_2, \dots, a_n]$ satisfies $t > 1$. For $n = 1$ this is $a_1 \ge 2$, and for $n \ge 2$ it is $a_1 + (\text{a positive number}) > 1$. So $0 < 1/t < 1$ and $a_0 = \lfloor x \rfloor$. The same holds for $b_0$, so $a_0 = b_0$. If $n = 0$ then $x$ is an integer, and $m = 0$, since for $m \ge 1$ the number $x - b_0 = 1/[b_1; \dots, b_m]$ lies strictly between $0$ and $1$. Otherwise $n, m \ge 1$, and $[a_1; \dots, a_n] = 1/(x - a_0) = [b_1; \dots, b_m]$. Induction on $n + m$ gives the equality of the tails. $\square$
 
 **Example P6.4.31 (two expansions).** The algorithm always returns the first of the two forms. $7919/2310 = [3; 2, 2, 1, 46, 2, 3] = [3; 2, 2, 1, 46, 2, 2, 1]$. The integer $5$ is $[5]$ and also $[4; 1]$. The fraction $17/5$ is $[3; 2, 2]$ and $[3; 2, 1, 1]$.
 
-Cutting an expansion off after $k$ terms gives a rational approximation, which the next definition computes term by term.
+Cutting an expansion off after $a_k$ gives a rational approximation, computed term by term as follows.
 
 **Definition P6.4.32 (convergents).** For the expansion $[a_0; a_1, \dots, a_n]$ define $p_{-1} = 1$, $q_{-1} = 0$, $p_0 = a_0$, $q_0 = 1$ and, for $k \ge 1$, $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$. The fraction $p_k / q_k$ is the $k$-th convergent.
 
@@ -64,23 +64,23 @@ For instance $p_4 = 46 \cdot 24 + 17 = 1121$ and $q_4 = 46 \cdot 7 + 5 = 327$.
 
 **Theorem P6.4.35 (convergents).** For real $a_0$ and positive real $a_1, \dots, a_n$ the following hold. (a) $[a_0; a_1, \dots, a_k] = p_k / q_k$ for $0 \le k \le n$. (b) $p_k q_{k-1} - p_{k-1} q_k = (-1)^{k-1}$ for $0 \le k \le n$. (c) For integer partial quotients, $\gcd(p_k, q_k) = 1$ and $1 = q_0 \le q_1 < q_2 < \cdots$.
 
-*Proof.* A determinant of matrices gives (b) and (c); (a) is a separate induction. Put $M_k = \begin{pmatrix} p_k & p_{k-1} \\ q_k & q_{k-1} \end{pmatrix}$. Then $M_0 = \begin{pmatrix} a_0 & 1 \\ 1 & 0 \end{pmatrix}$ has the columns $(p_0, q_0) = (a_0, 1)$ and $(p_{-1}, q_{-1}) = (1, 0)$. The recurrences say $M_k = M_{k-1} \begin{pmatrix} a_k & 1 \\ 1 & 0 \end{pmatrix}$ for $k \ge 1$. Indeed the first column of the product is $a_k (p_{k-1}, q_{k-1}) + (p_{k-2}, q_{k-2})$ and the second column is $(p_{k-1}, q_{k-1})$. So $M_k = \prod_{i=0}^{k} \begin{pmatrix} a_i & 1 \\ 1 & 0 \end{pmatrix}$ in this order. Each factor has the determinant $-1$, so $\det M_k = p_k q_{k-1} - p_{k-1} q_k = (-1)^{k+1}$, which is (b). Part (b) shows that a common divisor of $p_k$ and $q_k$ divides $\pm 1$, and so (c) for the gcd. The denominators satisfy $q_1 = a_1 \ge 1 = q_0$ and $q_k = a_k q_{k-1} + q_{k-2} > q_{k-1}$ for $k \ge 2$, since $q_{k-2} \ge 1$ for $k \ge 2$.
+*Proof.* A product of matrices gives (b) and (c). Put $M_k = \begin{pmatrix} p_k & p_{k-1} \\ q_k & q_{k-1} \end{pmatrix}$. Then $M_0 = \begin{pmatrix} a_0 & 1 \\ 1 & 0 \end{pmatrix}$ has the columns $(p_0, q_0) = (a_0, 1)$ and $(p_{-1}, q_{-1}) = (1, 0)$. The recurrences say $M_k = M_{k-1} \begin{pmatrix} a_k & 1 \\ 1 & 0 \end{pmatrix}$ for $k \ge 1$. Indeed the first column of the product is $a_k (p_{k-1}, q_{k-1}) + (p_{k-2}, q_{k-2})$ and the second column is $(p_{k-1}, q_{k-1})$. So $M_k = \prod_{i=0}^{k} \begin{pmatrix} a_i & 1 \\ 1 & 0 \end{pmatrix}$ in this order. Each factor has the determinant $-1$, so $\det M_k = p_k q_{k-1} - p_{k-1} q_k = (-1)^{k+1}$, which is (b). Part (b) shows that a common divisor of $p_k$ and $q_k$ divides $\pm 1$, and so (c) for the gcd. The denominators satisfy $q_1 = a_1 \ge 1 = q_0$ and $q_k = a_k q_{k-1} + q_{k-2} > q_{k-1}$ for $k \ge 2$, since $q_{k-2} \ge 1$ for $k \ge 2$.
 
 For (a), the formula $[a_0; \dots, a_k] = p_k/q_k$ holds for $k = 0$ and $k = 1$: $a_0 = a_0 / 1$ and $a_0 + 1/a_1 = (a_1 a_0 + 1)/a_1$. The statement for $k$ and for all real positive $a_i$ implies it for $k + 1$: the number $[a_0; \dots, a_k, a_{k+1}]$ equals $[a_0; \dots, a_{k-1}, a_k + 1/a_{k+1}]$. So it equals $(a' p_{k-1} + p_{k-2}) / (a' q_{k-1} + q_{k-2})$ with $a' = a_k + 1/a_{k+1}$, where the numbers $p_{k-1}, p_{k-2}, q_{k-1}, q_{k-2}$ do not depend on $a_k$. Multiply the numerator and the denominator by $a_{k+1}$. The numerator is $a_{k+1} (a_k p_{k-1} + p_{k-2}) + p_{k-1} = a_{k+1} p_k + p_{k-1} = p_{k+1}$, and the denominator is $q_{k+1}$ in the same way. $\square$
 
 **Example P6.4.36 (the determinant).** In the table of $7919/2310$, $p_4 q_3 - p_3 q_4 = 1121 \cdot 7 - 24 \cdot 327 = 7847 - 7848 = -1 = (-1)^3$. Also $p_6 q_5 - p_5 q_6 = 7919 \cdot 661 - 2266 \cdot 2310 = 5234459 - 5234460 = -1 = (-1)^5$.
 
-Convergents two places apart differ by a multiple of $a_k$, and the sign of the difference fixes the order in which the convergents approach $x$.
+The same identity, applied to convergents two places apart, fixes the order in which they approach $x$.
 
 **Corollary P6.4.37 (the order of the convergents).** For $k \ge 2$, $p_k q_{k-2} - p_{k-2} q_k = (-1)^k a_k$. So the even convergents increase and the odd convergents decrease.
 
-*Proof.* Expanding $p_k$ and $q_k$ by their recurrences reduces the claim to the determinant identity. Substitute $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$. The product is $a_k (p_{k-1} q_{k-2} - p_{k-2} q_{k-1}) = a_k (-1)^{k-2}$ by part (b) of the theorem. Dividing by $q_k q_{k-2} > 0$ gives $p_k / q_k - p_{k-2}/q_{k-2} = (-1)^k a_k / (q_k q_{k-2})$, which is positive for even $k$ and negative for odd $k$. $\square$
+*Proof.* Substitute $p_k = a_k p_{k-1} + p_{k-2}$ and $q_k = a_k q_{k-1} + q_{k-2}$. The product is $a_k (p_{k-1} q_{k-2} - p_{k-2} q_{k-1}) = a_k (-1)^{k-2}$ by part (b) of the theorem. Dividing by $q_k q_{k-2} > 0$ gives $p_k / q_k - p_{k-2}/q_{k-2} = (-1)^k a_k / (q_k q_{k-2})$, which is positive for even $k$ and negative for odd $k$. $\square$
 
 **Example P6.4.38 (the order).** For $7919/2310$ the convergents are $3$, $7/2 = 3.5$, $17/5 = 3.4$, $24/7 \approx 3.4285714$, $1121/327 \approx 3.4281346$, $2266/661 \approx 3.4281392$ and $7919/2310 \approx 3.4281385$. The even ones, at the positions $0, 2, 4, 6$, increase: $3 < 3.4 < 3.4281346 < 3.4281385$. The odd ones, at the positions $1, 3, 5$, decrease: $3.5 > 3.4285714 > 3.4281392$. Each odd convergent lies above $x$ and each even one lies below $x$ or equals it.
 
 ### Proof
 
-How good is a convergent? For the expansion of $x$ put $x_0 = x$ and $x_{k+1} = 1/(x_k - a_k)$; the complete quotients give the error of $p_k/q_k$ exactly.
+How good is a convergent? The complete quotients $x_k$ of Algorithm P6.4.27, with $x_0 = x$, give the error of $p_k/q_k$ exactly.
 
 **Lemma P6.4.39 (the error of a convergent).** If $x_{k+1}$ is defined, then $x = (x_{k+1} p_k + p_{k-1}) / (x_{k+1} q_k + q_{k-1})$, and $x - p_k/q_k = (-1)^k / (q_k (x_{k+1} q_k + q_{k-1}))$.
 
@@ -92,7 +92,7 @@ How good is a convergent? For the expansion of $x$ put $x_0 = x$ and $x_{k+1} = 
 
 **Example P6.4.41 (accuracy).** For $x = 7919/2310$ and $k = 3$ the bound is nearly attained: $x - 24/7 = (7919 \cdot 7 - 24 \cdot 2310) / (2310 \cdot 7) = (55433 - 55440)/16170 = -1/2310 \approx -4.329 \cdot 10^{-4}$. The sign is $(-1)^3$. The bound is $1/(7 \cdot 327) \approx 4.369 \cdot 10^{-4}$.
 
-The error scaled by the denominator, $|qx - p|$, is another measure, and by it too the convergents are best among the denominators below the next one.
+In the measure $|qx - p|$, no fraction with a denominator below $q_{k+1}$ comes closer to $x$ than $p_k/q_k$.
 
 **Theorem P6.4.42 (best approximation).** Let $x$ have the convergents $p_k / q_k$ and let $0 \le k < n$ for a finite expansion. Let $p, q$ be integers with $1 \le q < q_{k+1}$. Then $|q x - p| \ge |q_k x - p_k|$.
 
@@ -100,7 +100,7 @@ The error scaled by the denominator, $|qx - p|$, is another measure, and by it t
 
 **Example P6.4.43 (best approximation).** Let $x = 7919/2310$, and take $k = 3$ with $q_3 = 7$ and $q_4 = 327$. Over all integers $p$ and all $q$ with $7 \le q \le 326$, the least value of $|q x - p|$ is $|7x - 24| = 7/2310 \approx 0.00303$, and it is reached only at $q = 7$. For example $q = 14$ gives $|14x - 48| = 14/2310 \approx 0.00606$, and $q = 21$ gives $21/2310 \approx 0.00909$. For $k = 1$ and $2 \le q \le 4$ the least value is $|2x - 7| = 332/2310 \approx 0.1437$.
 
-The last question is the converse: which fractions are convergents? A fraction whose error beats $1/(2q^2)$ must be one.
+Conversely, a fraction whose error is below $1/(2q^2)$ must be a convergent.
 
 **Theorem P6.4.44 (Legendre).** Let $x$ be real and let $p/q$ be a fraction with $q \ge 1$ and $|x - p/q| < 1/(2q^2)$. Then $p/q$, reduced to lowest terms, is a convergent of $x$.
 
@@ -110,13 +110,13 @@ The last question is the converse: which fractions are convergents? A fraction w
 
 ### Examples
 
-A square root has an infinite expansion, but each complete quotient keeps a form that integer arithmetic can handle.
+For a square root, each complete quotient keeps a form that integer arithmetic can handle.
 
 **Example P6.4.46 (a square root).** For a non-square integer $d$ write $x_k = (m_k + \sqrt d) / d_k$ with $m_0 = 0$ and $d_0 = 1$. Then $a_k = \lfloor x_k \rfloor$, and $m_{k+1} = a_k d_k - m_k$ and $d_{k+1} = (d - m_{k+1}^2) / d_k$.
 
-*Proof of the recurrence.* The work is to show that $d_{k+1}$ is an integer. The complete quotient is $x_{k+1} = 1/(x_k - a_k)$, and $x_k - a_k = (\sqrt d - m_{k+1}) / d_k$ with $m_{k+1} = a_k d_k - m_k$. So $x_{k+1} = d_k / (\sqrt d - m_{k+1}) = d_k (\sqrt d + m_{k+1}) / (d - m_{k+1}^2)$, and $d_{k+1} = (d - m_{k+1}^2)/d_k$. To see that $d_{k+1}$ is an integer, assume that $d_k$ divides $d - m_k^2$. This holds for $k = 0$, since $d_0 = 1$. Then $d - m_{k+1}^2 = d - m_k^2 + 2 a_k d_k m_k - a_k^2 d_k^2$ is a multiple of $d_k$, so $d_{k+1}$ is an integer. Also $d - m_{k+1}^2 = d_k d_{k+1}$, so $d_{k+1}$ divides $d - m_{k+1}^2$, and the assumption holds for $k + 1$. $\square$
+*Proof of the recurrence.* The complete quotient is $x_{k+1} = 1/(x_k - a_k)$, and $x_k - a_k = (\sqrt d - m_{k+1}) / d_k$ with $m_{k+1} = a_k d_k - m_k$. So $x_{k+1} = d_k / (\sqrt d - m_{k+1}) = d_k (\sqrt d + m_{k+1}) / (d - m_{k+1}^2)$, and $d_{k+1} = (d - m_{k+1}^2)/d_k$. To see that $d_{k+1}$ is an integer, assume that $d_k$ divides $d - m_k^2$. This holds for $k = 0$, since $d_0 = 1$. Then $d - m_{k+1}^2 = d - m_k^2 + 2 a_k d_k m_k - a_k^2 d_k^2$ is a multiple of $d_k$, so $d_{k+1}$ is an integer. Also $d - m_{k+1}^2 = d_k d_{k+1}$, so $d_{k+1}$ divides $d - m_{k+1}^2$, and the assumption holds for $k + 1$. $\square$
 
-For $d = 23$ the recurrence gives the table below, and the pairs $(m_k, d_k)$ repeat with period four from $k = 1$.
+For $d = 23$ the recurrence gives the following table.
 
 | $k$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -124,13 +124,13 @@ For $d = 23$ the recurrence gives the table below, and the pairs $(m_k, d_k)$ re
 | $d_k$ | 1 | 7 | 2 | 7 | 1 | 7 | 2 | 7 | 1 |
 | $a_k$ | 4 | 1 | 3 | 1 | 8 | 1 | 3 | 1 | 8 |
 
-The expansion is $\sqrt{23} = [4; 1, 3, 1, 8, 1, 3, 1, 8, \dots]$ with the period $1, 3, 1, 8$. The theorem of Lagrange says that the expansion of $\sqrt d$ is periodic after the first term; it is not proved here. The first convergents are $4$, $5$, $19/4$, $24/5$ and $211/44$. The convergent $24/5$ at the end of the first period satisfies $24^2 - 23 \cdot 5^2 = 576 - 575 = 1$, and the convergent $1151/240$ at the end of the second period satisfies $1151^2 - 23 \cdot 240^2 = 1324801 - 1324800 = 1$.
+The expansion is $\sqrt{23} = [4; 1, 3, 1, 8, 1, 3, 1, 8, \dots]$ with the period $1, 3, 1, 8$. By a theorem of Lagrange, not proved here, the expansion of $\sqrt d$ is periodic after the first term. The first convergents are $4$, $5$, $19/4$, $24/5$ and $211/44$. The convergent $24/5$ at the end of the first period satisfies $24^2 - 23 \cdot 5^2 = 576 - 575 = 1$, and the convergent $1151/240$ at the end of the second period satisfies $1151^2 - 23 \cdot 240^2 = 1324801 - 1324800 = 1$.
 
 **Example P6.4.47 (a convergent as an inverse).** The determinant identity inverts residues, as the extended algorithm does. The fraction $7919/2310$ has $p_5 q_6 - p_6 q_5 = 2266 \cdot 2310 - 7919 \cdot 661 = 1$. So $-661 \cdot 7919 \equiv 1$ modulo $2310$. Since $7919 \equiv 989$ and $-661 \equiv 1649$ modulo $2310$, the number $1649$ is the inverse of $989$ modulo $2310$. Indeed $989 \cdot 1649 = 1630861 = 706 \cdot 2310 + 1$.
 
 ### Exercises
 
-Exercises 1 to 3 are hand expansions and an approximation by convergents. Exercises 4 to 6 concern the recurrences: a square root, the growth of the denominators, and a symmetry of continuants. Exercises 7 to 9 test the proofs of the section.
+Exercises 1 to 3 are hand computations. Exercises 4 to 6 use the recurrences: a square root, the growth of the denominators, and a symmetry of continuants. Exercises 7 to 9 test the proofs of the section.
 
 1. [M15] Expand $1234/567$ and $-29/12$ as continued fractions, and give the convergents of the first.
 2. [M15] Give both expansions of $19/7$ and of $7$. Evaluate $[2; 1, 1, 4]$ as a fraction.
@@ -144,7 +144,7 @@ Exercises 1 to 3 are hand expansions and an approximation by convergents. Exerci
 
 ### Lean
 
-Mathlib has the generalized continued fraction `GenContFract` with its expansion `GenContFract.of` and convergents `GenContFract.convs`. The theorem of Legendre is there as `Real.exists_rat_eq_convergent`: for a rational $q$ with $|\xi - q| < 1/(2 \cdot \mathrm{den}(q)^2)$ it gives an index $n$ with $q$ equal to `Real.convergent` $\xi$ $n$. Mathlib does not state the theorems on two expansions and on best approximation in the form given here.
+Mathlib expands a real number as a generalized continued fraction (`GenContFract.of`) with its convergents, and proves the theorem of Legendre (`Real.exists_rat_eq_convergent`): a rational $q$ with $|\xi - q| < 1/(2 \cdot \mathrm{den}(q)^2)$ is a convergent of $\xi$. Mathlib does not state the theorems on two expansions and on best approximation in the form given here.
 
 ### Notes and history
 

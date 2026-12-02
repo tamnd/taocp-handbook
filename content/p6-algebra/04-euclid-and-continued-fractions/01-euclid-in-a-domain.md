@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-Section 3.3 proved that a Euclidean domain has a gcd for each pair, and that Euclid's algorithm finds it. The question now is the cost: how many divisions the algorithm makes, and how large the Bezout coefficients are. The same three lines serve the integers and a polynomial ring $F[x]$, so the algorithm is stated once, for an arbitrary Euclidean domain, and run on both. All rings in this section are commutative with $1$.
+Section 3.3 proved that a Euclidean domain has a gcd for each pair, and that Euclid's algorithm finds it. The question now is the cost: how many divisions the algorithm makes, and how large the Bezout coefficients are. The same three lines serve $\mathbb{Z}$ and $F[x]$, so the algorithm is stated once, for any Euclidean domain. All rings in this section are commutative with $1$.
 
 **Definition P6.4.1 (remainder sequence).** Let $R$ be a Euclidean domain with the norm $N$, and let $a, b \in R$ with $b \ne 0$. A remainder sequence of $(a, b)$ is a list $r_0 = a$, $r_1 = b$, $r_2, \dots, r_{n+1} = 0$ with $r_{i+1} = r_{i-1} - q_i r_i$ for $1 \le i \le n$, where $r_i \ne 0$ for $i \le n$ and $N(r_{i+1}) < N(r_i)$ whenever $r_{i+1} \ne 0$. The number $n$ is the number of divisions, and $q_1, \dots, q_n$ are the quotients.
 
@@ -21,7 +21,7 @@ Section 3.3 proved that a Euclidean domain has a gcd for each pair, and that Euc
 
 **Example P6.4.3 (polynomials).** In $\mathbb{Q}[x]$ take $a = x^3 - 1$ and $b = x^2 - 1$. Then $a = x \cdot b + (x - 1)$, and $b = (x + 1)(x - 1) + 0$. The remainder sequence is $x^3 - 1, x^2 - 1, x - 1, 0$, the quotients are $x$ and $x + 1$, and $n = 2$.
 
-In a general Euclidean domain the quotient and the remainder of a division need not be unique, so the remainder sequence need not be either. The two cases of this section are free of the problem: in $\mathbb{Z}$ the nonnegative remainder is unique, and in $F[x]$ so is the division with remainder of Section 3.2.
+In a general Euclidean domain the quotient and the remainder need not be unique, so neither is the remainder sequence. In $\mathbb{Z}$ the nonnegative remainder is unique, and in $F[x]$ so is the division with remainder of Section 3.2.
 
 **Algorithm P6.4.4 (Euclid).** The input is $a, b$ in a Euclidean domain. The output is a gcd of $a$ and $b$.
 
@@ -32,15 +32,15 @@ euclid(a, b):
     return a
 ```
 
-*Proof of correctness.* The idea is that one pass changes the pair but not the ideal that it generates. The pair $(a, b)$ and the pair $(b, a - qb)$ generate the same ideal, because each element of the second pair is a combination of the elements of the first, and conversely $a = (a - qb) + qb$. So the ideal $(a, b)$ never changes, and $(a_0, b_0)$ denotes its value at the start. The norm of $b$ falls at each pass, since the new $b$ is a remainder, so the loop ends. At the end $b = 0$ and $(a, 0) = (a)$. So $(a) = (a_0, b_0)$ and $a$ is a gcd. $\square$
+*Proof of correctness.* One pass changes the pair but not the ideal that it generates. The pair $(a, b)$ and the pair $(b, a - qb)$ generate the same ideal, because each element of the second pair is a combination of the elements of the first, and conversely $a = (a - qb) + qb$. So the ideal $(a, b)$ never changes; call the input $(a_0, b_0)$. The norm of $b$ falls at each pass, since the new $b$ is a remainder, so the loop ends. At the end $b = 0$ and $(a, 0) = (a)$. So $(a) = (a_0, b_0)$ and $a$ is a gcd. $\square$
 
 **Example P6.4.5 (the run on integers).** The pair $(1547, 1001)$ goes through $(1001, 546)$, $(546, 455)$, $(455, 91)$ and $(91, 0)$. The result is $91 = 7 \cdot 13$, which is right: $1547 = 7 \cdot 13 \cdot 17$ and $1001 = 7 \cdot 11 \cdot 13$.
 
-**Example P6.4.6 (the run over $\mathbb{Z}/7$).** Let $a = x^4 + 2x^3 + 5x^2 + 5x + 1$ and $b = x^4 + 3x^3 + 4x^2 + 6x + 4$ in $\mathbb{Z}/7[x]$. The divisions are $a = 1 \cdot b + (6x^3 + x^2 + 6x + 4)$, then $b = (6x + 3)(6x^3 + x^2 + 6x + 4) + (6x + 6)$, then $6x^3 + x^2 + 6x + 4 = (x^2 + 5x + 3)(6x + 6) + 0$. The last nonzero remainder is $6x + 6 = 6(x + 1)$. The monic gcd is $x + 1$. The factorizations $a = (x + 1)(x^2 + 3x + 3)(x + 5)$ and $b = (x + 1)(x^2 + 2)(x + 2)$, confirm it: the other factors differ.
+**Example P6.4.6 (the run over $\mathbb{Z}/7$).** Let $a = x^4 + 2x^3 + 5x^2 + 5x + 1$ and $b = x^4 + 3x^3 + 4x^2 + 6x + 4$ in $\mathbb{Z}/7[x]$. The divisions are $a = 1 \cdot b + (6x^3 + x^2 + 6x + 4)$, then $b = (6x + 3)(6x^3 + x^2 + 6x + 4) + (6x + 6)$, then $6x^3 + x^2 + 6x + 4 = (x^2 + 5x + 3)(6x + 6) + 0$. The last nonzero remainder is $6x + 6 = 6(x + 1)$. The monic gcd is $x + 1$. The factorizations $a = (x + 1)(x^2 + 3x + 3)(x + 5)$ and $b = (x + 1)(x^2 + 2)(x + 2)$ confirm it: the other factors differ.
 
-A gcd is defined only up to a unit, so a convention is needed: the nonnegative gcd in $\mathbb{Z}$ and the monic gcd in $F[x]$. The notation $\gcd(a, b)$ means this normalized element.
+A gcd is defined only up to a unit, so $\gcd(a, b)$ means the nonnegative gcd in $\mathbb{Z}$ and the monic gcd in $F[x]$.
 
-Euclid's algorithm returns only the gcd, but the Bezout coefficients are what invert residues and solve linear congruences. They come at the price of carrying two more numbers through each division.
+The Bezout coefficients, which invert residues and solve linear congruences, cost two more numbers carried through each division.
 
 **Algorithm P6.4.7 (the extended algorithm).** The input is $a, b$ in a Euclidean domain. The output is $d = \gcd(a, b)$ and $s, t$ with $sa + tb = d$. The algorithm keeps two rows $(r, s, t)$ and the invariant $r = sa + tb$ for each row.
 
@@ -106,25 +106,23 @@ binary_gcd(a, b):
 
 **Example P6.4.13 (a run).** Take $(a, b) = (840, 546)$. Both are even, so $(a, b, k) = (420, 273, 1)$, and halving $a$ twice gives $105$. In the main loop $a = 105 < b = 273$, so $b = 168$, and halving three times gives $b = 21$. Then $a > b$, so $a = 84$, and halving twice gives $a = 21$. Now $a = b = 21$ and the result is $21 \cdot 2 = 42$, which is $\gcd(840, 546)$. The main loop took two passes.
 
-Each pass subtracts and then halves, so it cuts one of the two numbers by more than half; that bounds the number of passes.
-
 **Proposition P6.4.14 (cost of the binary gcd).** The main loop of the binary gcd does at most $\log_2(ab)$ passes, where $a$ and $b$ are the odd numbers at the start of the loop.
 
-*Proof.* The product $ab$ is the quantity to watch. At a pass with $a > b$ the new $a$ is at most $(a - b)/2 < a/2$, and $b$ does not change, so the product falls by a factor larger than $2$. The same holds for $b > a$. The product stays at least $1$. After $t$ passes it is at most $ab / 2^t$ and at least $1$, so $2^t \le ab$ and $t \le \log_2(ab)$. $\square$
+*Proof.* Watch the product $ab$. At a pass with $a > b$ the new $a$ is at most $(a - b)/2 < a/2$, and $b$ does not change, so the product falls by a factor larger than $2$. The same holds for $b > a$. The product stays at least $1$. After $t$ passes it is at most $ab / 2^t$ and at least $1$, so $2^t \le ab$ and $t \le \log_2(ab)$. $\square$
 
 **Example P6.4.15 (the count).** For the odd pair $(105, 273)$ of Example P6.4.13 the product is $28665$ and $\log_2 28665 \approx 14.8$, so at most $14$ passes can occur, but the run used $2$. The product fell from $28665$ to $2205$ and then to $441$.
 
 ### Proof
 
-A division with quotient $1$ shrinks the numbers least, and the Fibonacci numbers are the pairs where every quotient is $1$. The theorem says that they are the worst case.
+A division with quotient $1$ shrinks the pair least, and on consecutive Fibonacci numbers every quotient but the last is $1$. The theorem of Lamé shows that they are the worst case.
 
 **Theorem P6.4.16 (Lamé).** Let $a > b \ge 1$ be integers, and let Euclid's algorithm on $(a, b)$ do $n$ divisions. Then $b \ge F_{n+1}$ and $a \ge F_{n+2}$, with the Fibonacci numbers $F_1 = F_2 = 1$.
 
-*Proof.* Induct on $n$, peeling off the first division, since the rest of the run is a run on the pair $(b, r)$. For $n = 1$ the algorithm does one division, so $b \ge 1 = F_2$ and $a > b$ gives $a \ge 2 = F_3$. Let $n \ge 2$. The first division replaces $(a, b)$ by $(b, r)$ with $0 < r < b$, where $r > 0$ since a second division follows. The pair $(b, r)$ takes $n - 1$ divisions. By the induction hypothesis $b \ge F_{n+1}$ and $r \ge F_n$. Then $a = qb + r \ge b + r \ge F_{n+1} + F_n = F_{n+2}$, since $q \ge 1$ for $a > b$. $\square$
+*Proof.* Induct on $n$: after the first division, the rest of the run is a run on $(b, r)$. For $n = 1$ the algorithm does one division, so $b \ge 1 = F_2$ and $a > b$ gives $a \ge 2 = F_3$. Let $n \ge 2$. The first division replaces $(a, b)$ by $(b, r)$ with $0 < r < b$, where $r > 0$ since a second division follows. The pair $(b, r)$ takes $n - 1$ divisions. By the induction hypothesis $b \ge F_{n+1}$ and $r \ge F_n$. Then $a = qb + r \ge b + r \ge F_{n+1} + F_n = F_{n+2}$, since $q \ge 1$ for $a > b$. $\square$
 
 **Corollary P6.4.17 (the count of divisions).** If $a > b \ge 1$ and Euclid's algorithm does $n$ divisions, then $n \le 1 + \log_\varphi b$, where $\varphi = (1 + \sqrt 5)/2$.
 
-*Proof.* The Fibonacci numbers grow at least as fast as the powers of $\varphi$, and this converts the theorem into a logarithm. The inequality $F_k \ge \varphi^{k - 2}$ holds for $k = 1$ and $k = 2$, since $F_1 = 1 \ge \varphi^{-1}$ and $F_2 = 1 = \varphi^0$. If it holds for $k$ and $k + 1$, then $F_{k+2} = F_{k+1} + F_k \ge \varphi^{k-1} + \varphi^{k-2} = \varphi^{k-2}(\varphi + 1) = \varphi^k$, since $\varphi^2 = \varphi + 1$. By the theorem $b \ge F_{n+1} \ge \varphi^{n-1}$, so $n - 1 \le \log_\varphi b$. $\square$
+*Proof.* The Fibonacci numbers grow at least as fast as the powers of $\varphi$. The inequality $F_k \ge \varphi^{k - 2}$ holds for $k = 1$ and $k = 2$, since $F_1 = 1 \ge \varphi^{-1}$ and $F_2 = 1 = \varphi^0$. If it holds for $k$ and $k + 1$, then $F_{k+2} = F_{k+1} + F_k \ge \varphi^{k-1} + \varphi^{k-2} = \varphi^{k-2}(\varphi + 1) = \varphi^k$, since $\varphi^2 = \varphi + 1$. By the theorem $b \ge F_{n+1} \ge \varphi^{n-1}$, so $n - 1 \le \log_\varphi b$. $\square$
 
 **Example P6.4.18 (the worst case).** The consecutive Fibonacci numbers $(144, 89)$ give ten divisions, with quotients $1, 1, 1, 1, 1, 1, 1, 1, 1, 2$ and remainders $55, 34, 21, 13, 8, 5, 3, 2, 1, 0$. So $n = 10$, $F_{11} = 89 = b$ and $F_{12} = 144 = a$, and the bound of the theorem is met with equality. The corollary gives $n \le 1 + \ln 89 / \ln \varphi \approx 1 + 9.33 = 10.33$, so $n \le 10$.
 
@@ -144,7 +142,7 @@ A division with quotient $1$ shrinks the numbers least, and the Fibonacci number
 
 ### Exercises
 
-Exercises 1 to 3 and 9 are hand runs of the plain and the extended algorithm. Exercise 4 compares two coefficient fields, and Exercise 5 relates $\gcd(x^m - 1, x^n - 1)$ to the gcd of the exponents. Exercises 6 and 7 test the cost results, and Exercise 8 runs the binary gcd. Exercise 10 extends the Bezout identity to many numbers.
+Exercises 1 to 3, 8 and 9 are hand runs of the three algorithms. Exercise 4 compares two coefficient fields, Exercise 5 relates $\gcd(x^m - 1, x^n - 1)$ to the exponents, and Exercises 6 and 7 test the cost results. Exercise 10 extends the Bezout identity to many numbers.
 
 1. [M15] Run Euclid's algorithm on $(2331, 1443)$. List the quotients and the remainders, and give $\gcd$.
 2. [M20] Find $\gcd(247, 91)$ and integers $s, t$ with $247 s + 91 t = \gcd(247, 91)$, by the extended algorithm. Give the table of the rows.
@@ -159,7 +157,8 @@ Exercises 1 to 3 and 9 are hand runs of the plain and the extended algorithm. Ex
 
 ### Lean
 
-Mathlib has the class `EuclideanDomain`, with a gcd and the Bezout identity for every instance (`EuclideanDomain.gcd`, `EuclideanDomain.gcd_eq_gcd_ab`). For the natural numbers and the integers it has the extended algorithm `Nat.xgcd`, with coefficients `Nat.gcdA` and `Nat.gcdB`, and the identities `Nat.gcd_eq_gcd_ab` and `Int.gcd_eq_gcd_ab`. The identity $\gcd(F_m, F_n) = F_{\gcd(m, n)}$ for the Fibonacci numbers `Nat.fib` is `Nat.fib_gcd`.
+Mathlib proves the Bezout identity in every Euclidean domain (`EuclideanDomain.gcd_eq_gcd_ab`), and over $\mathbb{N}$ and $\mathbb{Z}$ it computes the coefficients by the extended algorithm `Nat.xgcd`. It also proves $\gcd(F_m, F_n) = F_{\gcd(m, n)}$ (`Nat.fib_gcd`) and that neighbouring Fibonacci numbers are coprime (`Nat.fib_coprime_fib_succ`).
+
 ### Notes and history
 
 Euclid's algorithm is in Book VII of the *Elements*, in a subtractive form. TAOCP treats the algorithm and the binary method in Section 4.5.2, the worst case in Section 4.5.3, and the polynomial case in Section 4.6.1. The theorem of Lamé dates from 1844. `Sho09` covers the algorithm and its extended form, and `GaGe13` gives the cost bounds for polynomials, each in its chapter on Euclid's algorithm. The proposition on small coefficients is the usual argument on degrees. The proof of the theorem of Lamé is by induction on the number of divisions, which differs from the proof by continuants in Chapter 12 of P2.
