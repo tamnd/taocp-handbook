@@ -124,18 +124,18 @@ For $M=5$ with independent $h_1$ and $h_2$ (each of the $5\cdot4$ pairs equally 
 | 3 | 483/400 = 1.2075 | 37/30 = 1.2333 |
 | 4 | 43037/32000 = 1.3449 | 57/40 = 1.425 |
 
-For $M=1009$ (prime), averaging the mean successful cost over $10$ random tables per row with the seed $7$ gives the following.
+For larger tables no exact value is known, and the numbers below come from a simulation: for $M=1009$ (prime), the mean successful cost averaged over $100000$ random tables, with standard errors at most $0.0002$ in the Brent column and at most $0.0016$ in the plain column.
 
 | $N$ | $\alpha$ | Brent | plain double hashing |
 |---|---|---|---|
-| 504 | 0.50 | 1.288 | 1.39 |
-| 807 | 0.80 | 1.584 | 1.985 |
-| 908 | 0.90 | 1.796 | 2.527 |
-| 958 | 0.95 | 1.969 | 3.115 |
-| 998 | 0.99 | 2.226 | 4.505 |
-| 1008 | 1.00 | 2.365 | 5.918 |
+| 504 | 0.50 | 1.2854 | 1.3843 |
+| 807 | 0.80 | 1.5975 | 2.0059 |
+| 908 | 0.90 | 1.7994 | 2.5463 |
+| 958 | 0.95 | 1.9660 | 3.1200 |
+| 998 | 0.99 | 2.2229 | 4.4494 |
+| 1008 | 1.00 | 2.3898 | 6.0104 |
 
-The plain column is close to the uniform value $\frac{1}{\alpha}\ln\frac1{1-\alpha}$. The Brent column grows slowly, so the saving is small for a table that is half full and large near full. Brent's analysis gives a limit of about $2.49$ for a full table as $M\to\infty$. The full table with $M=1009$ is still below it, and two random tables with $M=10007$ and the same seed give $2.461$.
+The plain column is within $0.005$ of the exact cost $\frac{M+1}{N}(H_{M+1}-H_{M+1-N})$ of uniform probing in every row, as the previous file leads one to expect. The Brent column grows slowly, so the saving is small for a table that is half full and large near full. Brent's analysis gives the asymptotic series $1+\frac\alpha2+\frac{\alpha^3}4+\frac{\alpha^4}{15}-\frac{\alpha^5}{18}+\cdots$ for $M\to\infty$, with a limit of about $2.49$ for a full table. At $\alpha=0.5$ its terms up to $\alpha^9$ give $1.2863$, and a simulation of $4000$ tables with $M=10007$ gives $1.2864$; near $\alpha=1$ the series converges too slowly to be summed this way. The full table with $M=1009$ is still well below the limit, and the same $4000$ tables with $M=10007$ give $2.4622$ (standard error $0.0003$) when full, closer to it.
 
 **Algorithm C6.6.4.52 (insertion into an ordered hash table).** Input: the ordered table, a key $K$ not in it. Output: the table with $K$ inserted.
 

@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-When the table lives on a disk, the unit of cost is a page access, and a page holds several records. External hashing makes each hash cell a bucket of $b$ records and uses linear probing on the buckets. The identity that turns the total displacement of the records into a sum of carries is proved first. The stationary costs for $b=1,2,5,10$ show how fast the cost falls when $b$ grows, and the methods of the chapter are then set side by side on one table of $1000$ cells. The table of all the exercises of Section 6.4 closes the file.
+When the table lives on a disk, the unit of cost is a page access, and a page holds several records. External hashing makes each hash cell a bucket of $b$ records and uses linear probing on the buckets. The carries of linear probing come back, now with $b$ records allowed to stay in each bucket, and their stationary law shows how fast the cost falls as $b$ grows: with $b=10$ a table that is nine-tenths full needs about $1.34$ page reads for a successful search, against $5.5$ probes for $b=1$. With all the costs in hand, the methods of the chapter can be set side by side on one table of $1000$ cells.
 
 ### The ideas
 
@@ -60,7 +60,7 @@ Iterating the chain until it settles gives the stationary costs below (the left 
 | 5 | 1.0307 / 1.1562 | 1.2891 / 3.1871 | 1.7767 / 10.6687 |
 | 10 | 1.0047 / 1.0358 | 1.1098 / 1.9870 | 1.3446 / 5.7087 |
 
-The values of $C$ agree with TAOCP Table 4, which comes from eq. 6.4(61), $C\approx1+t_b(\alpha)+t_{2b}(\alpha)+t_{3b}(\alpha)+\cdots$, with $t_n$ as in the next example. TAOCP exercise 6.4-55 derives eq. 6.4(61) from a bucket form of the Schay and Spruth model.
+The values of $C$ agree with TAOCP Table 4, which comes from eq. 6.4(61), $C\approx1+t_b(\alpha)+t_{2b}(\alpha)+t_{3b}(\alpha)+\cdots$, with $t_n$ as defined next. TAOCP exercise 6.4-55 derives eq. 6.4(61) from a bucket form of the Schay and Spruth model.
 
 Let $B$ be a Poisson number with the mean $\lambda=\alpha b$. The number $t_b(\alpha)=E[(B-b)^+]/\lambda$ is the function $t_b$ of TAOCP eq. 6.4(56). In separate chaining with buckets of size $b$ it is the mean fraction of the records that overflow their bucket, and a failed search there makes $\alpha b\,t_b(\alpha)$ extra accesses on the mean (TAOCP eq. 6.4(57) and Table 2). The values are below.
 
@@ -106,18 +106,18 @@ Each step costs one bucket read, and the mean costs are those of the stationary 
 
 Node: 6.4-def-compare · Lean: not yet stated
 
-The conventions differ by one probe for the separate chaining column, so it is compared with the others by adding the one probe at the head. The Brent column comes from the simulation of the previous file (a table with $M=1009$ cells at the same load factors), since it has no exact formula. The columns follow, with $\alpha=N/M$.
+The conventions differ by one probe for the separate chaining column, so it is compared with the others by adding the one probe at the head. Brent's rule has no exact formula, so its column comes from the simulation of the previous file: the mean over $100000$ random tables of $M=1009$ cells at the same load factors, with standard error at most $0.0002$. The columns follow, with $\alpha=N/M$.
 
 | $N$ | separate $C$ | separate $C'$ | coalesced $C$ | coalesced $C'$ | linear $C$ | linear $C'$ | uniform $C$ | uniform $C'$ | Brent $C$ (simulated) |
 |---|---|---|---|---|---|---|---|---|---|
-| 500 | 1.2495 | 0.500 | 1.3036 | 1.1789 | 1.4960 | 2.4882 | 1.3847 | 1.9980 | 1.288 |
-| 800 | 1.3995 | 0.800 | 1.5662 | 1.5863 | 2.9414 | 12.3236 | 2.0063 | 4.9801 | 1.584 |
-| 900 | 1.4495 | 0.900 | 1.6746 | 1.8097 | 5.1014 | 41.0123 | 2.5461 | 9.9109 | 1.796 |
-| 950 | 1.4745 | 0.950 | 1.7337 | 1.9433 | 8.3603 | 110.1039 | 3.1270 | 19.6275 | 1.969 |
+| 500 | 1.2495 | 0.500 | 1.3036 | 1.1789 | 1.4960 | 2.4882 | 1.3847 | 1.9980 | 1.2854 |
+| 800 | 1.3995 | 0.800 | 1.5662 | 1.5863 | 2.9414 | 12.3236 | 2.0063 | 4.9801 | 1.5975 |
+| 900 | 1.4495 | 0.900 | 1.6746 | 1.8097 | 5.1014 | 41.0123 | 2.5461 | 9.9109 | 1.7994 |
+| 950 | 1.4745 | 0.950 | 1.7337 | 1.9433 | 8.3603 | 110.1039 | 3.1270 | 19.6275 | 1.9660 |
 
 At $N=900$ linear probing needs $41$ probes for a failed search and uniform probing needs $9.9$, while coalesced chaining needs $1.81$ node reads and separate chaining $0.9$ node reads. The price of chaining is the memory for the links.
 
-Which method to choose depends on what the table holds. Separate chaining and coalesced chaining need a link field in each record, and they allow the load factor above $1$ (separate chaining). Linear probing has the simplest code and the best locality, and its cost grows as $(1-\alpha)^{-2}$ for a failed search, so it needs a table that is not nearly full. Double hashing is near uniform probing with no extra storage, and Brent's rule or ordered hashing lower the cost of a search when the table is nearly full, at a cost on insertion. The external table with buckets of $b$ records reduces the number of page accesses to near $1$ for the load factors that are used in practice.
+Which method to choose depends on what the table holds. Separate chaining and coalesced chaining need a link field in each record, and separate chaining also allows a load factor above $1$. Linear probing has the simplest code and the best locality, and its cost grows as $(1-\alpha)^{-2}$ for a failed search, so it needs a table that is not nearly full. Double hashing is near uniform probing with no extra storage, and Brent's rule or ordered hashing lower the cost of a search when the table is nearly full, at a cost on insertion. The external table with buckets of $b$ records reduces the number of page accesses to near $1$ for the load factors that are used in practice.
 
 ### The exercises
 

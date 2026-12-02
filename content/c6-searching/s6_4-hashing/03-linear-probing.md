@@ -15,15 +15,15 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Chaining spends memory on links. Open addressing spends none: every key lives in the table itself, and a key that finds its hash cell taken tries other cells in a fixed order, its *probe sequence*. The simplest order is linear probing, which tries the cells $h,h+1,h+2,\ldots$ taken cyclically. Its cost is governed by one effect, clustering, and the surprise of the analysis is that the exact mean costs have a closed form even though the clusters are random. They are $\frac12(1+Q_0)$ and $\frac12(1+Q_1)$ for two sums $Q_r$ that tend to $\frac12(1+\frac1{1-\alpha})$ and $\frac12(1+\frac1{(1-\alpha)^2})$ as the table grows. The proof starts from a fact that looks too good to be true, that the total cost of a set of insertions does not depend on the order in which the keys arrive.
+Chaining spends memory on links. Open addressing spends none: every key lives in the table itself, and a key that finds its hash cell taken tries other cells in a fixed order, its *probe sequence*. The simplest order is linear probing, which tries the cells $h,h+1,h+2,\ldots$ taken cyclically. Its cost is governed by one effect, clustering, and the surprise of the analysis is that the exact mean costs have a closed form even though the clusters are random. They are $\frac12(1+Q_0)$ and $\frac12(1+Q_1)$ for two sums with $Q_0\to\frac1{1-\alpha}$ and $Q_1\to\frac1{(1-\alpha)^2}$ as the table grows, so the costs tend to $\frac12(1+\frac1{1-\alpha})$ and $\frac12(1+\frac1{(1-\alpha)^2})$. The proof starts from a fact that is not obvious at first sight: the total cost of a set of insertions does not depend on the order in which the keys arrive.
 
 ### The ideas
 
-**The table is the structure.** There are $M$ cells and at most $M-1$ keys, so a search for an absent key always meets an empty cell. A search stops at a cell with the key (success) or at an empty cell (failure), so an empty cell plays the part of the end of a list.
+Without links the table itself must tell a search where to stop. There are $M$ cells and at most $M-1$ keys, so a search for an absent key always meets an empty cell; a search stops at a cell with the key (success) or at an empty cell (failure), and an empty cell plays the part of the end of a list.
 
-**Runs.** The occupied cells form *runs*, maximal blocks of consecutive occupied cells. A key whose hash cell is in a run must go to the first empty cell after the run, so a long run attracts keys in proportion to its length, and two runs merge when a key fills the cell between them. This is the *primary clustering* of linear probing, and it is why the cost grows so fast near $\alpha=1$.
+The occupied cells form *runs*, maximal blocks of consecutive occupied cells, and the runs are what make linear probing slow. A key whose hash cell is in a run must go to the first empty cell after the run, so a run of length $L$ catches a new key with probability $(L+1)/M$, and two runs merge when a key fills the cell between them. Long runs therefore grow faster than short ones. This is the *primary clustering* of linear probing, and it is why the cost grows so fast near $\alpha=1$.
 
-**Order does not matter.** The set of occupied cells, and the total number of steps that the keys took, depend only on how many keys hash to each cell, not on the order of the keys. So the analysis can count the keys that hash to each cell and follow how many are carried from one cell to the next.
+The runs are random and depend on the order of arrival, which seems to make an exact count hopeless. But the set of occupied cells, and the total number of steps that the keys took, depend only on how many keys hash to each cell, not on their order. So the analysis can count the keys that hash to each cell and follow how many are carried from one cell to the next.
 
 ### Definitions, results and proofs
 
@@ -37,7 +37,7 @@ The insertion rule makes the search rule correct. The cells before the cell of a
 
 Let $M=5$ and $h(K)=K\bmod5$ with linear probing. Insert $7,12,2$. The key $7$ goes to the cell $2$. The key $12$ has $h=2$, finds the cell $2$ taken, and goes to the cell $3$. The key $2$ probes $2,3$ and goes to the cell $4$. A search for $17$ ($h=2$) probes $2,3,4$ and then $0$, which is empty, so it fails after $4$ probes. The cyclic order matters at the end of the table. With $M=6$ and $h(K)=K\bmod6$, insert $11,17,5$: the key $11$ goes to the cell $5$, the key $17$ has $h=5$, wraps around and goes to the cell $0$, and the key $5$ probes $5,0$ and goes to the cell $1$, so its probe sequence is $5,0,1,2,3,4$.
 
-The first thing to understand is why the order of insertion could not matter, since in the example the keys end in different cells for different orders.
+Inserted in another order, the same keys can end in different cells. Yet the cost of the table does not change, and that is the first theorem.
 
 **Theorem C6.6.4.22 (order independence; TAOCP Theorem 6.4P).** Let $N<M$ keys with the hash values $a_1,\ldots,a_N$ be inserted into an empty table by linear probing. Both the set of occupied cells and the total displacement $\sum_j(\text{place of key }j-a_j)\bmod M$ are the same for every order in which the keys are inserted. So the mean cost $C_N$ of a successful search, which is $1+{}$(total displacement)${}/N$, does not depend on the order.
 

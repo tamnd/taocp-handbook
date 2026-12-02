@@ -19,11 +19,11 @@ Two keys with the same hash value must both be stored somewhere, and the most di
 
 ### The ideas
 
-**One list per hash value.** Separate chaining makes $M$ lists. If the hash values are uniform, the lists have mean length $N/M$, and a search costs about the length of one list. The table puts no limit on $N$, and $\alpha>1$ is allowed.
+Separate chaining makes $M$ lists, one for each hash value. If the hash values are uniform, the lists have mean length $N/M$, and a search costs about the length of one list. Nothing in the table limits $N$, so the load factor $\alpha=N/M$ may exceed $1$.
 
-**The cell as a node.** Coalesced chaining keeps the nodes in the table. A new key whose cell is taken goes to the free cell with the largest address, found by a pointer $R$ that falls from the top of the table, and the new cell is linked at the end of the chain that the key joins. A key that hashes into a cell of another chain joins that chain, so chains coalesce. The table can hold $M$ keys.
+Coalesced chaining uses the cells themselves as nodes. A new key whose cell is taken goes to the free cell with the largest address, found by a pointer $R$ that falls from the top of the table, and is linked at the end of the chain it joins. A key may hash into a cell of another chain, and then it joins that chain, so chains coalesce. The table holds at most $M$ keys.
 
-**Why the formulas are exact.** For separate chaining the position of a key in its list is one plus a count of earlier keys with the same hash value, and the mean of a count is a sum of probabilities. For coalesced chaining the cost of the key $n+1$ depends on how the earlier keys joined; the trick is to follow one quantity, the total cost of searches over all $M$ starting cells, which changes by a simple amount at each insertion and so satisfies a recurrence of order one.
+Both analyses are exact. In separate chaining the position of a key in its list is one plus a count of earlier keys with the same hash value, and the mean of a count is a sum of probabilities. In coalesced chaining the cost of a key depends on how the earlier keys joined, so the analysis follows one quantity instead, the total cost of unsuccessful searches over all $M$ starting cells; its mean satisfies a recurrence of order one.
 
 ### Definitions, results and proofs
 
@@ -41,7 +41,7 @@ With $M=2$ and $N=2$ there are four hash sequences $(1,1),(1,2),(2,1),(2,2)$, ea
 
 Node: 6.4-(19) · Lean: not yet stated
 
-Both are exact for every $M\ge1$ and $N\ge0$, and both are linear in $\alpha$. At $\alpha=1$ a successful search costs $1.5-1/(2M)$ probes, and at $\alpha=2$ it costs $2-1/(2M)$. For $M=11$ the exact values are as follows.
+Both are exact for every $M\ge1$ and $N\ge0$, and both are linear in $\alpha$. At $\alpha=1$ a successful search costs $1.5-1/(2M)$ probes, and at $\alpha=2$ it costs $2-1/(2M)$. The unsuccessful cost $N/M$ counts the nodes of the list, so an empty list costs nothing. If instead the lists are kept apart inside the table, the first cell is always probed: an empty first cell costs one probe and a list of $k\ge1$ keys costs $k$. The mean unsuccessful cost is then $E\max(1,L_v)=(1-1/M)^N+N/M\approx e^{-\alpha}+\alpha$, the count of eq. (18) (exercise 34), while the successful cost stays the same. For $M=11$ the exact values are as follows.
 
 | $N$ | $C'_N=N/M$ | $C_N=1+(N-1)/(2M)$ |
 |---|---|---|
@@ -50,7 +50,7 @@ Both are exact for every $M\ge1$ and $N\ge0$, and both are linear in $\alpha$. A
 | 22 | 2.0000 | 1.9545 |
 | 33 | 3.0000 | 2.4545 |
 
-So a table with three times as many keys as cells still finds a key in about $2.5$ probes, which is why separate chaining degrades so gently. A check that can be done by hand: for $M=3$ and $N=3$, summing the successful costs of all $3$ keys over the $27$ hash sequences gives $27\cdot3\cdot C_3=81\cdot\frac43=108$.
+So a table with three times as many keys as cells still finds a key in about $2.5$ probes: the cost grows linearly in $\alpha$ and has no pole at $\alpha=1$, unlike the methods of the later files. A check that can be done by hand: for $M=3$ and $N=3$, summing the successful costs of all $3$ keys over the $27$ hash sequences gives $27\cdot3\cdot C_3=81\cdot\frac43=108$.
 
 *Proof.* The idea is to count by linearity of expectation. The unsuccessful search for a key with the hash value $v$ visits all the nodes of the list $v$. The list $v$ has the length $L_v$, the number of keys $K_j$ with $h(K_j)=v$. For a uniform $v$, the mean is $\frac1M\sum_vE(L_v)=\frac1M\,E(\sum_vL_v)=N/M$, because the lengths add up to $N$.
 
@@ -213,9 +213,9 @@ LOOP    CMPX K
         JMP  LOOP
 ```
 
-The code up to and including the test for an empty cell costs $23$ units, because the division takes $12$; each further cell on the chain costs $10$ more. So the time is $16+10c$ units when the key is found in the $c$-th cell, $19+10c$ when the chain ends after $c$ probes, and $23$ when the first cell is empty. On the table above the simulator gives $26$ for the key $34$ (1 probe), $36$ for $89$ (2 probes), $39$ for $18$ (hash cell 8, chain $8\to7$, 2 probes, fails), $29$ for $50$ (1 probe, fails) and $23$ for $3$ (cell $4$, empty).
+The code through `JXZ` costs $23$ units, $12$ of them for the division, and that is the whole time when the first cell is empty. Each cell then costs $3$ units for the comparison, $3$ for the test of the link and $4$ for following it, $10$ in all. So the time is $23+10(c-1)+3=16+10c$ units when the key is found in the $c$-th cell and $23+10(c-1)+6=19+10c$ when the chain ends after $c$ probes. On the table above the MIX simulator gives $26$ for the key $34$ (1 probe), $36$ for $89$ (2 probes), $39$ for $18$ (hash cell 8, chain $8\to7$, 2 probes, fails), $29$ for $50$ (1 probe, fails) and $23$ for $3$ (cell $4$, empty).
 
-Program 6.4C of the book also inserts. It counts $C$, the number of probes; $A$, which is $1$ when the hash cell is used; $S$, which is $1$ for a success; $S1$, which is $1$ for a success at the first probe; and $T$, the number of cells that the pointer $R$ passes in an insertion. The search takes $(7C+4A+17-3S+2S1)u$, and an insertion takes $(8A+4T+4)u$ more. For an unsuccessful search in a random table, $A$ has the mean $\alpha$ and $C$ has the mean $C'_N$ of eq. (15). For a successful search, $A=1$ and $S1$ has the mean $1-\frac{N-1}{2M}$ (eq. (17), exercise 42). Since $R$ passes each cell at most once while the table fills, the mean of $T$ over $N$ insertions is at most $M/N=1/\alpha$.
+Program 6.4C of the book also inserts. It counts $C$, the number of probes; $A$, which is $1$ when the hash cell is used; $S$, which is $1$ for a success; $S1$, which is $1$ for a success at the first probe; and $T$, the number of times an insertion decreases the pointer $R$. The search takes $(7C+4A+17-3S+2S1)u$, and an insertion takes $(8A+4T+4)u$ more. For an unsuccessful search in a random table, $A$ has the mean $\alpha$ and $C$ has the mean $C'_N$ of eq. (15). For a successful search, $A=1$ and $S1$ has the mean $1-\frac{N-1}{2M}$ (eq. (17), exercise 42). When the table holds $\alpha M$ keys, an insertion decreases $R$ about $\alpha e^\alpha$ times on the mean (exercise 41). The total is easier: $R$ passes each cell at most once, so all $N$ insertions together decrease $R$ at most $M$ times, and for a full table the two agree, because $\int_0^1\alpha e^\alpha\,d\alpha=1$.
 
 ### The exercises
 
@@ -223,7 +223,7 @@ The table of all $78$ exercises of Section 6.4 is at the end of the last file of
 
 ### Lean
 
-The Lean file for Section 6.4 leaves out chaining: neither separate nor coalesced chaining has a statement, so the formulas of this file rest on the proofs above and on the exhaustive checks for small tables. The third file describes what Lean does contain, which concerns open addressing.
+The Lean file for Section 6.4 leaves out chaining, so the formulas of this file rest on the proofs above and the exhaustive checks for small tables. Its open-addressing part is described in the third file.
 
 ### Notes and history
 

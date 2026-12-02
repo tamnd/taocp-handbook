@@ -19,13 +19,13 @@ A hash function turns a key into the number of a cell, so that a search can star
 
 ### The ideas
 
-**A function and a rule.** The function $h$ sends every key to one of $M$ cells; what to do when two keys land in the same cell is the business of the later files. For a fixed set of keys a function without collisions exists, but finding it is a search problem of its own, so a program uses a fast function that is good on average.
+A hashing method has two parts: a function $h$ that sends every key to one of $M$ cells, and a rule for two keys that land in the same cell, which is the business of the later files. For a fixed set of keys a function without collisions exists, but finding it is a search problem of its own, so a program uses a fast function that is good on average.
 
-**Bad moduli.** The remainder $K\bmod M$ keeps only what $M$ lets through. If $M$ has a large common factor with the gaps between keys, only a few cells are ever used. If $M$ divides $r\pm1$, where $r$ is the radix of the characters, the remainder merely adds up the characters, and every permutation of a word gets the same cell.
+The remainder $K\bmod M$ is the obvious choice, and its failures come from the arithmetic of $M$. If $M$ has a large common factor with the gaps between keys, only a few cells are ever used. If $M$ divides $r\pm1$, where $r$ is the radix of the characters, the remainder merely adds up the characters, with alternating signs for $r+1$, so many permutations of a word land in its cell.
 
-**Multiplication.** Write $\{x\}$ for $x-\lfloor x\rfloor$. The function $\lfloor M\{AK/w\}\rfloor$, with a multiplier $A$ near $0.618w$, sends consecutive keys to points that are well apart. The reason is the theorem on three gaps below.
+Multiplication avoids the division. Write $\{x\}$ for $x-\lfloor x\rfloor$. The function $\lfloor M\{AK/w\}\rfloor$, with a multiplier $A$ near $0.618w$, sends consecutive keys to points that are well apart, and the theorem on three gaps below explains why.
 
-**Tables.** For a key of several characters, a table of random values for each position makes the collision probability of any two keys exactly $1/M$, whatever the keys are.
+Both functions treat the key as one number. For a key of several characters there is a construction that needs no number theory at all: a table of random values for each position makes the collision probability of any two keys exactly $1/M$, whatever the keys are.
 
 ### Definitions, results and proofs
 
@@ -37,7 +37,7 @@ Node: 6.4-(1) · Lean: not yet stated
 
 The load factor is the one parameter that the analyses of the next files use. For the open methods $\alpha$ stays below $1$, since the keys must fit in the cells; chaining allows $\alpha>1$.
 
-With $M=9$ and $h(K)=K\bmod9$, the keys $20,31,47$ go to the cells $2,4,2$, so $20$ and $47$ collide, and the load factor is $3/9=1/3$. Collisions are not rare events. If five keys fall independently and uniformly into $M=7$ cells, the probability of no collision is $7\cdot6\cdot5\cdot4\cdot3/7^5=2520/16807\approx0.150$, so with a load factor of only $5/7$ a collision is already about six times as likely as not, and every method needs a rule for it.
+With $M=9$ and $h(K)=K\bmod9$, the keys $20,31,47$ go to the cells $2,4,2$, so $20$ and $47$ collide, and the load factor is $3/9=1/3$. Collisions are not rare events. If five keys fall independently and uniformly into $M=7$ cells, the probability of no collision is $7\cdot6\cdot5\cdot4\cdot3/7^5=2520/16807\approx0.150$, so with a load factor of only $5/7$ a collision is already more than five times as likely as not, and every method needs a rule for it.
 
 How good is the remainder, the simplest function? It is good unless the modulus is badly chosen, and the next result says exactly how it can be bad.
 
@@ -45,13 +45,13 @@ How good is the remainder, the simplest function? It is good unless the modulus 
 
 Node: 6.4-(2) · Lean: not yet stated
 
-The first claim says that if keys come in an arithmetic progression, a modulus that shares a factor $g$ with the step wastes a fraction $1-1/g$ of the table. The second says that a modulus dividing $r-1$ or $r+1$ makes all permutations of the digits collide. A prime that divides neither $r^k-a$ nor $r^k+a$ for small $k$ and $a$ avoids both traps, which is why primes are the usual choice.
+The first claim says that if keys come in an arithmetic progression, a modulus that shares a factor $g$ with the step wastes a fraction $1-1/g$ of the table. The second says that a modulus dividing $r-1$ makes all permutations of the digits collide, and a modulus dividing $r+1$ all permutations that move each digit among the places of the same parity. A prime that divides neither $r^k-a$ nor $r^k+a$ for small $k$ and $a$ avoids both traps, which is why primes are the usual choice.
 
-Take the ten keys $8,16,\ldots,80$, so $d=8$ and $K_0=8$. For $M=16$ the gcd is $g=8$ and $M/g=2$; the cells are $8,0,8,0,\ldots$ and only two of the sixteen are used. For $M=17$ we have $g=1$, and the ten keys go to ten different cells, $8,16,7,15,6,14,5,13,4,12$. For the second claim, let $r=256$ and $M=17$, so $r\equiv1\pmod{17}$. The two-letter keys AB and BA have the codes $65\cdot256+66=16706$ and $66\cdot256+65=16961$, and both leave the remainder $12$. With $r=100$ and $M=101$ we have $r\equiv-1$, and the keys $1234$ and $2345$, with digit pairs $12\,34$ and $23\,45$, both have the remainder $22$, because $34-12=45-23$.
+Take the ten keys $8,16,\ldots,80$, so $d=8$ and $K_0=8$. For $M=16$ the gcd is $g=8$ and $M/g=2$; the cells are $8,0,8,0,\ldots$ and only two of the sixteen are used. For $M=17$ the gcd is $g=1$, and the ten keys go to ten different cells, $8,16,7,15,6,14,5,13,4,12$. For the second claim, let $r=256$ and $M=17$, so $r\equiv1\pmod{17}$. The two-letter keys AB and BA have the codes $65\cdot256+66=16706$ and $66\cdot256+65=16961$, and both leave the remainder $12$. With $r=100$ and $M=101$, $r\equiv-1$, and the keys $1234$ and $2345$, with digit pairs $12\,34$ and $23\,45$, both have the remainder $22$, because $34-12=45-23$.
 
 *Proof.* The idea is to turn the question about remainders into one about divisibility. For $j,j'\ge0$, $K_j\equiv K_{j'}\pmod M$ iff $M$ divides $(j-j')d$ iff $M/g$ divides $(j-j')\,d/g$. Since $\gcd(M/g,d/g)=1$, this holds iff $M/g$ divides $j-j'$. So the values repeat with period $M/g$ and are different inside a period. Each value is $\equiv K_0\pmod g$ because $g$ divides both $M$ and $d$. There are exactly $M/g$ numbers in $\{0,\ldots,M-1\}$ with this property, and a period has $M/g$ different values, so a period holds all of them. For the digits: if $r\equiv1$ then $r^i\equiv1$, and if $r\equiv-1$ then $r^i\equiv(-1)^i$; sum the congruences. $\square$
 
-Division needs a division, which was slow on the machines of the book. Multiplication is the alternative, and it needs a little care with the multiplier.
+The remainder costs a division instruction, the slowest arithmetic operation on most machines, MIX among them. Multiplication is the alternative, and it needs a little care with the multiplier.
 
 **Definition C6.6.4.3 (the multiplication method, TAOCP eq. 6.4(4)).** Let $w$ be the word size and let $A$ be an integer with $\gcd(A,w)=1$. The hash function with the table size $M$ is $h(K)=\lfloor M\{AK/w\}\rfloor=\lfloor M\,(AK\bmod w)/w\rfloor$. For $w=2^b$ and $M=2^m$ it is the number made by the $m$ leading bits of the $b$-bit number $AK\bmod w$.
 
@@ -110,7 +110,7 @@ For $\theta=\tau\approx0.6180340$ the table lists, for each $n$, the lengths of 
 | 7 | 0.1459 $\times$ 5, 0.0902 $\times$ 3 | 0.1459 |
 | 8 | 0.1459 $\times$ 4, 0.0902 $\times$ 4, 0.0557 $\times$ 1 | 0.1459 |
 
-Each row has at most three lengths, and the last column is the largest length of its row: the new point always splits a longest segment, and the longest lengths are used up before the shorter ones appear. A program that runs through $n\le3000$ for $\theta=\sqrt2-1$, $\sqrt3-1$ and $\tau$ finds at most three lengths each time and the next point in a longest segment each time.
+Each row has at most three lengths, and the last column is the largest length of its row: the new point always splits a longest segment. The same holds far beyond the table: for every $n\le3000$ and each of $\theta=\sqrt2-1$, $\sqrt3-1$ and $\tau$ there are at most three lengths, and the next point falls in a longest segment.
 
 The proof follows the neighbours of one point at a time; it is not the proof of the book. Wrap the segment into a circle $\mathbb R/\mathbb Z$ with the $n+1$ points $0,\theta,\ldots,n\theta$, which has the same $n+1$ segments. Two numbers decide everything: $\delta_p$, the smallest distance from $0$ to a point on its right (reached by $p\theta$), and $\delta_q$, the smallest distance on its left (reached by $q\theta$). The proof first shows $p+q>n$, and then finds the right neighbour of each $j\theta$ in three cases.
 
@@ -132,7 +132,7 @@ Every $j$ in $[0,n]$ falls in one case, so every segment has one of the three le
 
 For the next point put $j=n+1-p$, so $(n+1)\theta\equiv j\theta+\delta_p$. If $p+q>n+1$, then $n-p<j<q$, so $j$ is in case (c); the segment on the right of $j\theta$ has the length $\delta_p+\delta_q>\delta_p$ and holds the new point, and this length is the largest. If $p+q=n+1$, there are no segments of case (c), and $j=q$ is in case (b), with a segment of length $\delta_q$ to its right. If $\delta_p<\delta_q$, the new point falls in this segment, which is the largest. If $\delta_p>\delta_q$, the new point at $q\theta+\delta_p$ is beyond the right end of that segment (the point $0$, at distance $\delta_q$), so it falls in the segment to the right of $0$, which has length $\delta_p$ (case (a) with $j=0$) and is the largest. $\square$
 
-The theorem is exact for an irrational $\theta$, while $A/w$ is rational. So the use of $\tau$ in a real table is a design rule, and a program has to measure how well it works.
+The theorem is exact for an irrational $\theta$, while $A/w$ is rational. So the use of $\tau$ in a real table is a design rule, and how well it works has to be measured on real keys.
 
 **Definition C6.6.4.6 (Fibonacci hashing, TAOCP eq. 6.4(7)).** Let $A$ be the odd integer nearest to $\tau w$ (the integer nearest to $\tau w$ that is coprime to $w$). The multiplication method with this $A$ is *Fibonacci hashing*.
 
@@ -156,9 +156,9 @@ Let $M=5$, $s=3$ (the symbols $a,b,c$ are $0,1,2$), $l=2$, $T_1=(2,4,1)$ and $T_
 
 Node: TADH06GN8Q · Lean: not yet stated
 
-The probability is over the choice of the tables and holds for every pair of keys, so no file of keys is bad for most choices of the tables. This is the property of a universal family, due to Carter and Wegman.
+The probability is over the choice of the tables and holds for every pair of keys. So for every file of $N$ different keys, however it was chosen, the expected number of colliding pairs is $\binom N2/M$, exactly as for a random function. This is the property of a universal family, due to Carter and Wegman.
 
-For $M=5$, $s=3$, $l=2$ there are $5^6=15625$ choices of the tables, and each of the $\binom92=36$ pairs of different keys collides for exactly $3125=15625/5$ of them, as a program that counts all $36$ pairs confirms. A pair that is easy to follow by hand is $x=bc$ and $y=bb$, which differ in the second position only. Fix $T_1$ and the entry $T_2[1]$; the keys collide iff $T_2[2]\equiv T_2[1]\pmod5$, which holds for one of the five values of $T_2[2]$.
+For $M=5$, $s=3$, $l=2$ there are $5^6=15625$ choices of the tables, and each of the $\binom92=36$ pairs of different keys collides for exactly $3125=15625/5$ of them, as a count over all $36$ pairs shows. A pair that is easy to follow by hand is $x=bc$ and $y=bb$, which differ in the second position only. Fix $T_1$ and the entry $T_2[1]$; the keys collide iff $T_2[2]\equiv T_2[1]\pmod5$, which holds for one of the five values of $T_2[2]$.
 
 *Proof.* The idea is to let one entry of the tables move while all the others stay fixed. The keys differ in some position $j$. Fix all the entries of the tables except $T_j[x_j]$. This entry appears in $h(x)$ and not in $h(y)$, since $y_j\ne x_j$ and the other positions use other tables. So $h(x)-h(y)\equiv T_j[x_j]-c\pmod M$, where $c$ is a constant made of the fixed entries. The entry $T_j[x_j]$ is uniform and independent of the fixed ones, and exactly one of its $M$ values gives $T_j[x_j]\equiv c$. So the probability is $1/M$ for each fixed choice of the other entries, and hence in total. $\square$
 
@@ -178,7 +178,7 @@ Node: TADVF8YT03 · Lean: not yet stated
 
 No division by an integer can promise this for every pair of keys that differ in a few bits, such as the keys that a noisy line produces. The price is that the function suits hardware better than software. The two keys above differ in $3$ bits and have the values $219\ne436$. The bound $6$ cannot be raised, because $K\oplus P$ differs from $K$ in exactly $7$ bits, as $P$ has $7$ terms, and $h(K\oplus P)=h(K)$.
 
-The proof rests on the roots of $P$. Over the field of $16$ elements, $P$ vanishes at $\alpha,\alpha^2,\ldots,\alpha^6$, where $\alpha$ has order $15$. A polynomial with at most six terms cannot vanish at all six points, by a Vandermonde determinant.
+The proof rests on the roots of $P$. Over the field of $16$ elements, $P$ vanishes at $\alpha,\alpha^2,\ldots,\alpha^6$, where $\alpha$ has order $15$. A nonzero polynomial with at most six terms, each of degree below $15$, cannot vanish at all six points, by a Vandermonde determinant.
 
 *Proof.* Let $m_1=x^4+x+1$, which is irreducible and primitive, and let $\alpha$ be a root of $m_1$ in the field with $16$ elements, so that $\alpha$ has order $15$. Let $m_3=x^4+x^3+x^2+x+1$ and $m_5=x^2+x+1$. A direct multiplication over the field of two elements gives $m_1m_3m_5=P$. The roots of $m_1$ are $\alpha^j$ for $j\in\{1,2,4,8\}$, those of $m_3$ are $\alpha^j$ for $j\in\{3,6,12,9\}$ and those of $m_5$ are $\alpha^j$ for $j\in\{5,10\}$, because the map $z\mapsto z^2$ permutes the roots of an irreducible polynomial over the field of two elements. So $P(\alpha^j)=0$ for $j=1,\ldots,6$.
 
@@ -188,7 +188,7 @@ Each of the $9948=\sum_{w=1}^6\binom{15}w$ bit patterns of weight at most six le
 
 ### Algorithms and programs
 
-The four functions above are short programs. Each is given with its invariant and a run.
+Each of the four functions is a loop of a few lines, and its invariant says what part of the key has been absorbed so far.
 
 **Algorithm C6.6.4.11 (the hash of a string by division).** Input: a string $x_1\ldots x_l$ of numbers in $[0,r)$ and a table size $M$. Output: $(\sum_i x_ir^{l-i})\bmod M$.
 
@@ -256,7 +256,7 @@ The table of all $78$ exercises of Section 6.4 is at the end of the last file of
 
 ### Lean
 
-The Lean file for Section 6.4 has no statement on hash functions, so nothing in this file is proved by machine: the results above rest on the proofs given here and on the program checks quoted with them. Lean has so far taken up only the open-addressing part of the section, which the third file describes.
+The Lean file for Section 6.4 has no statement on hash functions, so nothing in this file is proved by machine: the results above rest on the proofs given here and on the exhaustive checks quoted with them. The Lean material of the section concerns open addressing, and the third file describes it.
 
 ### Notes and history
 

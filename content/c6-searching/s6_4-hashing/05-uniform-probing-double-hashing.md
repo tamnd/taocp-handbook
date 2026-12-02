@@ -19,11 +19,11 @@ Linear probing makes long runs because two keys that meet at one cell follow the
 
 ### The ideas
 
-**Random permutations.** If the probe sequence of every key is a uniform random permutation of the $M$ cells, chosen independently of the other keys, then after $N$ insertions the occupied cells are a uniform random $N$-subset. The cost of the next insertion is the position of the first empty cell in a random permutation.
+Suppose the probe sequence of every key is a uniform random permutation of the $M$ cells, chosen independently of the other keys. Then no key remembers where the others went, and after $N$ insertions the occupied cells are a uniform random $N$-subset. The cost of the next insertion is the position of the first empty cell in a random permutation.
 
-**One identity does the work.** The probability that the first $m$ cells of a random permutation are all occupied has a closed form, and the sum of these probabilities over $m$ has a closed sum, by the hockey stick identity.
+That position is easy to average. The probability that the first $m$ cells of a random permutation are all occupied is a ratio of two binomial coefficients, and the sum of these probabilities over $m$ has a closed form by the hockey stick identity; this one identity gives both mean costs.
 
-**A cheaper source of permutations.** A key does not need a full random permutation. If $M$ is prime, the $M(M-1)$ sequences $h_1,h_1+h_2,h_1+2h_2,\ldots$ are permutations that are easy to compute. They are not all the permutations, so the costs differ a little from the uniform ones. If the second value $h_2$ is a function of $h_1$, two keys with the same $h_1$ follow the same sequence for ever, and this *secondary clustering* costs more.
+A program cannot afford a full random permutation for each key, and it does not need one. If $M$ is prime, the $M(M-1)$ sequences $h_1,h_1+h_2,h_1+2h_2,\ldots$ are permutations that are easy to compute. They are not all the permutations, so the costs differ a little from the uniform ones. If the second value $h_2$ is a function of $h_1$, two keys with the same $h_1$ follow the same sequence for ever, and this *secondary clustering* costs more.
 
 ### Definitions, results and proofs
 
@@ -71,9 +71,9 @@ With $\alpha=N/M$ and $M$ large the two costs are near $\frac1{1-\alpha}$ and $\
 | 100 | 99 | 50.5000 | 100.0000 | 3.7720 | 4.6517 |
 | 1000 | 900 | 9.9109 | 10.0000 | 2.5461 | 2.5584 |
 
-The asymptotic formulas are good until the table is nearly full: at $M=100$ they are within $2\%$ at $\alpha=0.5$ and off by a factor of $2$ at $N=99$, where the exact value $50.5$ is the one-empty-cell value $(M+1)/2$.
+The asymptotic formulas are good until the table is nearly full: at $M=100$ both are within $2\%$ of the exact values at $\alpha=0.5$, but at $N=99$ the formula $\frac1{1-\alpha}$ for a failure is off by a factor of $2$, where the exact value $50.5$ is the one-empty-cell value $(M+1)/2$.
 
-*Proof.* Look at the insertion of a key into a table with $N$ occupied cells. For the moment the occupied set is a fixed set $S$ of $N$ cells, and the probe sequence $\pi=(\pi_1,\pi_2,\ldots)$ of the key is a uniform permutation. The key probes cells until it meets one outside $S$, so the number of probes is the number of indices $m\ge0$ with $\pi_1,\ldots,\pi_m\in S$ (the index $m=0$ counts the probe that finds the empty cell). The probability that the first $m$ entries of $\pi$ lie in $S$ is $\binom Nm\big/\binom Mm$, because the set of the first $m$ entries is uniform among the $m$-subsets of the cells. So the mean number of probes, whatever $S$ is, is $\sum_{m=0}^N\binom Nm/\binom Mm=\frac{M+1}{M+1-N}$ by the lemma. A search for a key that is not in the table makes the same probes as the insertion would, so its mean is the same. For the successful search, a key that was inserted as the $(n+1)$-th still needs the probes that its insertion needed, since no key moves, and that is $C'_n$ on the mean. Averaging over $n=0,\ldots,N-1$ gives $C_N=\frac1N\sum_{n<N}\frac{M+1}{M+1-n}=\frac{M+1}N\big(H_{M+1}-H_{M+1-N}\big)$. $\square$
+*Proof.* Look at the insertion of a key into a table with $N$ occupied cells. For the moment the occupied set is a fixed set $S$ of $N$ cells, and the probe sequence $\pi=(\pi_1,\pi_2,\ldots)$ of the key is a uniform permutation. The key probes cells until it meets one outside $S$, so the number of probes is the least $k\ge1$ with $\pi_k\notin S$. The idea is to write this number as a count: $\pi_1,\ldots,\pi_m$ all lie in $S$ exactly for $m=0,1,\ldots,k-1$, so the number of probes is the number of indices $m\ge0$ with $\pi_1,\ldots,\pi_m\in S$, and its mean is the sum of the probabilities of these events. The probability that the first $m$ entries of $\pi$ lie in $S$ is $\binom Nm\big/\binom Mm$, because the set of the first $m$ entries is uniform among the $m$-subsets of the cells. So the mean number of probes, whatever $S$ is, is $\sum_{m=0}^N\binom Nm/\binom Mm=\frac{M+1}{M+1-N}$ by the lemma. A search for a key that is not in the table makes the same probes as the insertion would, so its mean is the same. For the successful search, a key that was inserted as the $(n+1)$-th still needs the probes that its insertion needed, since no key moves, and that is $C'_n$ on the mean. Averaging over $n=0,\ldots,N-1$ gives $C_N=\frac1N\sum_{n<N}\frac{M+1}{M+1-n}=\frac{M+1}N\big(H_{M+1}-H_{M+1-N}\big)$. $\square$
 
 No condition on the set $S$ entered the proof of $C'_N$, so the unsuccessful cost is the same for any occupied set of $N$ cells. The next question is what the model really needs: is it the full set of $M!$ equally likely permutations, or something weaker?
 
@@ -184,18 +184,18 @@ Node: 6.4-(28) · Lean: not yet stated
 
 The derivation is in the book, and the numbers below test the formulas. A key that finds a key with the same $h_1$ on its way follows the same path, so the keys with the same $h_1$ form a train along one sequence. This is the secondary clustering. It is weaker than the primary clustering of linear probing, where keys with different $h_1$ also join.
 
-For small tables the costs can be listed exactly over all the functions $h_2$ of $h_1$, each function equally likely. For $M=7$ the exact costs of the insertion of the key number $N+1$ are $1,\ 8/7,\ 397/294,\ 6809/4116=1.65428$ for $N=0,\ldots,3$, against $1.60091$ for independent $h_2$ and $1.60000$ for uniform probing. For $M=5$ the values are $1,\ 6/5,\ 153/100,\ 4179/2000=2.0895$, against $2$ for independent $h_2$. For large tables a simulation of $M=10007$ (a prime) with $20$ tables for each load factor, the unsuccessful cost estimated from $20000$ random probes in each table, gives the next table. In each row the first two numbers are the simulated unsuccessful and successful costs, and the formula is next to them.
+For small tables the costs can be listed exactly over all the functions $h_2$ of $h_1$, each function equally likely. For $M=7$ the exact costs of the insertion of the key number $N+1$ are $1,\ 8/7,\ 397/294,\ 6809/4116=1.65428$ for $N=0,\ldots,3$, against $1.60091$ for independent $h_2$ and $1.60000$ for uniform probing. For $M=5$ the values are $1,\ 6/5,\ 153/100,\ 4179/2000=2.0895$, against $2$ for independent $h_2$. For large tables only simulation is practical. The next table is a simulation with $M=10007$ (a prime) and $4000$ random tables for each model; in each table $N=\alpha M$ keys were inserted, $C$ is the mean cost of their insertions and $C'$ the mean cost of $2000$ unsuccessful searches with random hash values. The standard errors are at most $0.0006$ for $C$ and at most $0.004$ for $C'$, and the formula stands next to each simulated value.
 
 | $\alpha$ | model | $C'$ simulated | $C'$ formula | $C$ simulated | $C$ formula |
 |---|---|---|---|---|---|
-| 0.5 | independent $h_2$ | 1.997 | 2.000 | 1.382 | 1.386 |
-| 0.5 | $h_2$ from $h_1$ | 2.200 | 2.193 | 1.442 | 1.443 |
-| 0.8 | independent $h_2$ | 5.006 | 5.000 | 2.008 | 2.012 |
-| 0.8 | $h_2$ from $h_1$ | 5.777 | 5.809 | 2.203 | 2.209 |
-| 0.9 | independent $h_2$ | 9.972 | 10.000 | 2.549 | 2.558 |
-| 0.9 | $h_2$ from $h_1$ | 11.394 | 11.403 | 2.848 | 2.853 |
+| 0.5 | independent $h_2$ | 1.9993 | 2.0000 | 1.3865 | 1.3863 |
+| 0.5 | $h_2$ from $h_1$ | 2.1927 | 2.1931 | 1.4431 | 1.4431 |
+| 0.8 | independent $h_2$ | 5.0001 | 5.0000 | 2.0120 | 2.0118 |
+| 0.8 | $h_2$ from $h_1$ | 5.8071 | 5.8094 | 2.2092 | 2.2094 |
+| 0.9 | independent $h_2$ | 9.9855 | 10.0000 | 2.5575 | 2.5584 |
+| 0.9 | $h_2$ from $h_1$ | 11.3885 | 11.4026 | 2.8509 | 2.8526 |
 
-The agreement to two or three digits supports the formulas, but a simulation is not a proof of them. The secondary clustering is visible: at $\alpha=0.9$ a failure costs about $11.4$ probes instead of $10$.
+The formulas are limits as $M\to\infty$, and the simulated values agree with them to within $0.015$; the largest gap, at $\alpha=0.9$ with independent $h_2$, is the finite size of the table, since the exact uniform value for $M=10007$ and $N=9006$ is $10008/1002=9.988$. Agreement of this kind supports the formulas but does not prove them. The secondary clustering is plain to see: at $\alpha=0.9$ a failure costs about $11.4$ probes instead of $10$.
 
 ### The exercises
 

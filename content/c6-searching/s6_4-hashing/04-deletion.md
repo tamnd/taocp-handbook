@@ -19,11 +19,11 @@ Deleting a key from an open-addressing table looks like the easiest operation: e
 
 ### The ideas
 
-**An empty cell ends a search.** A search stops at the first empty cell. If a key sits after a gap made by a deletion, the search for that key stops too early and wrongly reports that the key is absent.
+The trouble comes from the stop rule. A search stops at the first empty cell, so if a key sits after a gap made by a deletion, the search for that key stops too early and wrongly reports that the key is absent.
 
-**Two cures.** The first cure keeps the cell in use with a *dead* marker, so a search goes over it. It works with any probe sequence, but the dead cells stay and slow down the failures. The second cure, for linear probing only, moves back the keys that follow in the run, so that no gap is left that the path of a key crosses.
+One cure keeps the cell in use with a *dead* marker, which a search goes over. It works with any probe sequence, but the dead cells stay and slow down the failures. The other cure, for linear probing only, moves back the keys that follow in the run, so that no gap is left on the path of any key.
 
-**The result is a table that was never touched.** After the move-back rule, the occupied cells are those of a table built without the deleted key. So the costs of the last file are still the costs of the table.
+The move-back rule does more than keep searches correct. After it, the occupied cells are those of a table built without the deleted key, so the costs of the last file are still the costs of the table.
 
 ### Definitions, results and proofs
 
@@ -35,7 +35,7 @@ Node: 6.4-def-valid · Lean: `TAOCP.S6_4.Good`
 
 A search for a key of a valid table finds it, because the search goes through exactly the cells from $h(K)$ to the cell of $K$, and none of them is empty. Every table that insertion produces is valid, because the cells before the place of a key were occupied when the key was inserted, and cells do not become empty.
 
-Let $M=7$ and $h(K)=K\bmod7$. The table with $1,8,15$ in the cells $1,2,3$ is valid. If $8$ is removed by marking the cell $2$ empty, the table is no longer valid: the key $15$ is in the cell $3$, and the path from $h(15)=1$ goes through the empty cell $2$, so a search for $15$ stops at the cell $2$ and reports failure. The same happens for $1$ in the cell $1$ and $15$ in the cell $3$ with the cell $2$ empty, while the table with $15$ in the cell $2$ and $1$ in the cell $1$ is valid.
+Let $M=7$ and $h(K)=K\bmod7$. The table with $1,8,15$ in the cells $1,2,3$ is valid. If $8$ is removed by marking the cell $2$ empty, the table is no longer valid: the key $15$ is in the cell $3$, and the path from $h(15)=1$ goes through the empty cell $2$, so a search for $15$ stops at the cell $2$ and reports failure. Moving $15$ back into the cell $2$ repairs it: the table with $1$ in the cell $1$ and $15$ in the cell $2$ is valid, and this repair is what the move-back rule below does in general.
 
 A valid table has more structure than the way it was built: it is determined, as a set of cells, by the hash values alone.
 
@@ -55,19 +55,19 @@ Node: TA97Y9XE4Q · Lean: not yet stated
 
 A deletion therefore costs no quality. This is special to linear probing: with a probe sequence that depends on a second hash function, the keys that follow a key in its sequence need not lie in its run, and no such local rule exists.
 
-In the worked run below, the deletion of $11$ from nine keys gives a table of eight keys. The keys $24,37,12,25$ with the hash values $11,11,12,12$, built alone, occupy $\{11,12,0,1\}$, the same cells that they occupy after the deletion. For a stronger test, a program deleted every key from the table of every hash sequence, for $(M,N)=(5,4),(6,4),(7,5),(6,5)$. These are $130599$ pairs of a sequence and a deleted key, and in every one the final table is valid and has the occupied set of the remaining keys.
+In the worked run below, the deletion of $11$ from nine keys gives a table of eight keys. The keys $24,37,12,25$ with the hash values $11,11,12,12$, built alone, occupy $\{11,12,0,1\}$, the same cells that they occupy after the deletion. The small cases can be settled completely: for $(M,N)=(5,4),(6,4),(7,5),(6,5)$ there are $130599$ pairs of a hash sequence and a key to delete, and in every one the final table is valid and has the occupied set of the remaining keys.
 
-The proof tracks the hole. The algorithm walks forward from the hole $j$ with a cell $i$, and a key at $i$ either stays, when its path does not contain the hole, or moves into the hole, which then jumps to $i$. The invariant is that, apart from the hole, every cell of every path is occupied, and the only keys whose paths contain the hole lie beyond $i$. When $i$ reaches an empty cell, no key can be left whose path contains the hole, because that path would contain the empty cell.
+The proof tracks the hole. The algorithm walks forward from the hole $j$ with a cell $i$, and a key at $i$ either stays, when its path does not contain the hole, or moves into the hole, which then jumps to $i$. The invariant is the one stated with the algorithm: (a) every cell other than the hole $j$ that lies on the path of a key is occupied, and (b) every occupied cell $c$ strictly between $j$ and $i$ holds a key whose hash value lies in $(j,c]$, so that its path avoids the hole. When $i$ reaches an empty cell, a key whose path still contained the hole would have to lie beyond $i$, and its path would then pass the empty cell $i$, which (a) forbids.
 
-*Proof.* At the start $i=j$ and no cell lies strictly between them. The table is valid except for the hole $j$, which lies on the paths of some of the keys that follow in the run, and these keys lie beyond $i$.
+*Proof.* At the start $i=j$, so (b) says nothing, and (a) holds because the table was valid and only the cell $j$ has been emptied.
 
-Take a round. Let the cell $i$ hold the key $K$ with the hash value $r$. The path of $K$ is the cyclic interval $[r,i]$.
+Take a round, in which $i$ moves forward by one cell. Suppose first that the new cell $i$ holds the key $K$ with the hash value $r$. The path of $K$ is the cyclic interval $[r,i]$.
 
-If $r\in(j,i]$, the path of $K$ does not contain $j$, since $r$ comes after $j$ in the cyclic order from $j$. All the cells of the path were occupied before, and none is the hole, so the path is still full, and the invariant extends to the cell $i$.
+If $r\in(j,i]$, the path $[r,i]$ lies inside $(j,i]$ and does not contain $j$. Nothing moves, so (a) still holds, and (b) now holds for the cell $i$ as well.
 
-If $r\notin(j,i]$, the path $[r,i]$ contains $j$. Move $K$ to the cell $j$. Its new path is the interval $[r,j]$, and all its cells are occupied: the cells of $[r,j)$ were occupied because the only hole is $j$, and $j$ is now filled. The cell $i$ is the new hole. The keys strictly between the old $j$ and $i$ have paths $[r',c]$ with $r'\in(j,c]$, so they contain neither $j$ nor $i$. A key beyond $i$ whose path contained the old hole $j$ contains $i$ as well, since the path runs on past $i$, so the only keys whose paths contain the hole lie beyond the new $i$.
+If $r\notin(j,i]$, then $r$ lies in the cyclic interval $(i,j]$, so going forward from $r$ one meets $j$ before $i$, and the path $[r,i]$ contains $j$. Move $K$ to the cell $j$. Its new path is $[r,j]$, a part of the old one: the cells of $[r,j)$ are occupied by (a), and $j$ is now filled. The cell $i$ becomes the hole, and the algorithm sets $j\leftarrow i$. A cell on a path other than the new hole was either occupied before, and still is, or was the old hole, which is now filled, so (a) holds for the new hole. Since $j=i$ again, (b) says nothing.
 
-When the cell $i$ is empty, the loop stops. A key whose path contained the hole would lie beyond $i$, and its path would then contain the empty cell $i$, but all the cells of a path other than the hole are occupied. So no path contains the hole, and the table is valid. By the theorem on carries, a valid table with given hash values has a unique set of occupied cells. The table that linear probing builds from the remaining keys is valid and has the same hash values, so it has the same occupied set. The cost statement follows, since the cost $C_n$ is a function of the carry sequence, which is the same. $\square$
+Suppose now that the new cell $i$ is empty, so that the loop stops. Let a key in the cell $c$ have a path $[r,c]$ that contains $j$. The cell $c$ is not $j$ or $i$, which are empty, and by (b) it is not strictly between $j$ and $i$, so $c$ comes after $i$ in the cyclic order from $j$. A path that contains $j$ and ends at $c$ contains every cell from $j$ to $c$, the empty cell $i$ among them, and (a) forbids that. So no path contains the hole, every path is full, and the table is valid. By the theorem on carries, a valid table with given hash values has a unique set of occupied cells. The table that linear probing builds from the remaining keys is valid and has the same hash values, so it has the same occupied set. The cost statement follows, since the cost $C_n$ is a function of the carry sequence, which is the same. $\square$
 
 The second cure keeps the keys where they are and marks the cell.
 
