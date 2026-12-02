@@ -15,49 +15,51 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A binary search tree keeps a table in linked nodes. The search starts at the root and goes left or right after each comparison, as in the tree of 6.2. When the search fails, the program is at a null link, and a new node can be put there. So one loop searches the table and extends it. This part defines the tree, gives the algorithm with a run by hand, shows the worst orders of the keys, and proves that a walk in symmetric order lists the keys in increasing order. The walk gives a sort.
+The binary search of Section 6.2.1 needs an array, and an array is a poor home for a table that grows. A linked tree removes the difficulty: the search starts at the root and goes left or right after each comparison, and when it falls off the tree at a null link, a new node can be hung on that very link. So the loop that searches the table is also the loop that extends it. Two questions follow: how deep the tree can grow, which depends on the order in which the keys arrive, and how to read the keys back in order, which turns the tree into a sort.
 
 ### The ideas
 
-**Order in the tree.** Every key in the left subtree of a node is smaller than the key of the node. Every key in the right subtree is larger. A search needs only this property.
+Everything rests on one property of the tree: every key in the left subtree of a node is smaller than the key of the node, and every key in the right subtree is larger. A search needs nothing else, because one comparison at a node rules out a whole subtree.
 
-**The search is the insertion.** A failed search ends at a null link. Put the new node on that link. The tree of the search for the new key before the insertion is the path to the new node afterwards.
+A failed search ends at a null link, and the new key belongs there: the path that the failed search followed is the path to the new node afterwards. Search and insertion are therefore the same walk, and the cost of a key is its depth.
 
-**The tree depends on the order of arrival.** The same keys in another order give another tree. The first key is always the root.
+The depth depends on the order of arrival. The first key is always the root, and the same keys in another order give another tree, so the cost of the method can only be discussed for a given order, or on the mean over all orders, which is the subject of the next file.
 
-**A walk gives a sort.** Visit the left subtree, then the node, then the right subtree. The keys come out in increasing order.
+Finally, visit the left subtree, then the node, then the right subtree. Since the left keys are all smaller and the right keys all larger, the keys come out in increasing order, and so the tree is also a sorting device.
 
 ### Definitions, results and proofs
+
+The order property has to hold for whole subtrees, not only between a node and its two children, and that is the point most easily missed.
 
 **Definition C6.6.2.2.1 (binary search tree).** A binary search tree is a binary tree in which every node holds a key, the keys are distinct, and for every node $v$ all keys of the left subtree of $v$ are smaller than the key of $v$ and all keys of the right subtree are larger. A missing child is a null link.
 
 Node: 6.2.2-def-bst · Lean: `TAOCP.S6_2_2.BTree.IsBST`
 
-*Explanation.* The condition holds at every node, not only between a node and its two children. A tree with the keys $5$ at the root, $3$ as its left child and $4$ as the right child of $3$ is a binary search tree. The tree with $5$ at the root, $3$ as its left child and $6$ as the right child of $3$ is not, because $6>5$ stands in the left subtree of $5$.
+Compare two small trees. The tree with $5$ at the root, $3$ as its left child and $4$ as the right child of $3$ is a binary search tree. The tree with $5$ at the root, $3$ as its left child and $6$ as the right child of $3$ is not, although $6>3$ is right at the node $3$: the key $6$ stands in the left subtree of $5$, and $6>5$.
 
-*Example.* The keys $41,17,66,8,29,52,90,23,35$ form a binary search tree with the root $41$. The left child of $41$ is $17$, with the children $8$ and $29$, and $29$ has the children $23$ and $35$. The right child of $41$ is $66$, with the children $52$ and $90$.
+A larger example will serve through the rest of this part. The keys $41,17,66,8,29,52,90,23,35$ form a binary search tree with the root $41$. The left child of $41$ is $17$, with the children $8$ and $29$, and $29$ has the children $23$ and $35$. The right child of $41$ is $66$, with the children $52$ and $90$. At the other extreme, the keys $1,2,3,4$ can form the tree in which $2$ is the right child of $1$, $3$ the right child of $2$ and $4$ the right child of $3$. It is a binary search tree with one node on each level, and it is what a search tree becomes when the keys arrive in increasing order.
 
-*Example.* The keys $1,2,3,4$ form a binary search tree in which $1$ is the root, $2$ is the right child of $1$, $3$ is the right child of $2$ and $4$ is the right child of $3$. It has one node on each level.
+The algorithm below has to be shown correct, and the cost has to be tied to the shape of the tree.
 
 **Theorem C6.6.2.2.2 (the algorithm is correct).** Let a binary search tree and an argument $K$ be given. The search and insertion algorithm below returns the node of $K$ if $K$ is in the tree. Otherwise it adds a node with the key $K$ and the tree stays a binary search tree. The number of comparisons is $l+1$ when $K$ is in a node on level $l$ (the root is on level $0$), and it is the level of the new node when $K$ is inserted.
 
 Node: 6.2.2-thm-bst-correct · Lean: `TAOCP.S6_2_2.BTree.search_eq_true_iff`
 
-*Explanation.* The theorem is the base of the section. It says that the search and the insertion are the same walk, and that the cost of a key is the depth of its node.
+The theorem says that search and insertion are the same walk, and that the cost of a key is the depth of its node. In the tree of nine keys a search for $29$ goes $41,17,29$, makes $3$ comparisons, and $29$ is on level $2$. A search for $45$ goes $41,66,52$ and then leaves $52$ to the left, so a node with the key $45$ goes on the left link of $52$, on level $3$, after $3$ comparisons.
 
-*Example.* In the tree of the nine keys $41,17,\ldots,35$, a search for $29$ goes $41,17,29$ and makes $3$ comparisons, and $29$ is on level $2$. A search for $45$ goes $41,66,52$, then leaves $52$ to the left, so a node with the key $45$ goes on the left link of $52$, on level $3$, after $3$ comparisons.
+The proof follows the search with an interval that shrinks: every key that could equal $K$ lies in the subtree of the current node, and that subtree lies in an open interval fixed by the nodes passed so far.
 
-*Proof.* Let $p$ be the node of the loop. Claim: at each pass, every key in the tree that is equal to $K$ is in the subtree of $p$, and all keys of the subtree of $p$ lie in an open interval $(a,b)$ that contains $K$, where $a$ and $b$ are keys of nodes on the path from the root, or $\mp\infty$. At the start $p$ is the root, and the interval is $(-\infty,\infty)$. If $K<K_p$ then $K$ cannot be in the right subtree of $p$ nor equal to $K_p$, so only the left subtree remains, and its keys lie in $(a,K_p)$. The case $K>K_p$ is the same on the right. Each pass moves down one level, so the loop ends. If the loop ends with $K=K_p$, the key is found, and $p$ is on the level equal to the number of passes minus $1$. If the loop ends at a null link, then the subtree where $K$ must be is empty, so $K$ is not in the tree. The new node is a leaf on the null link. Its key $K$ lies in the interval $(a,b)$ of the parent, and it is smaller than the parent's key when it hangs on the left, and larger when it hangs on the right. So all conditions of the definition still hold. The number of comparisons is one for each node on the path, which is the level of the new node, because the parent is on the level one less and has been compared too. $\square$
+*Proof.* Let $p$ be the node of the loop. At each pass, every key in the tree that is equal to $K$ is in the subtree of $p$, and all keys of the subtree of $p$ lie in an open interval $(a,b)$ that contains $K$, where $a$ and $b$ are keys of nodes on the path from the root, or $\mp\infty$. At the start $p$ is the root and the interval is $(-\infty,\infty)$. If $K<K_p$ then $K$ cannot be in the right subtree of $p$ nor equal to $K_p$, so only the left subtree remains, and its keys lie in $(a,K_p)$. The case $K>K_p$ is the same on the right. Each pass moves down one level, so the loop ends. If the loop ends with $K=K_p$, the key is found, and $p$ is on the level equal to the number of passes minus $1$. If the loop ends at a null link, then the subtree where $K$ must be is empty, so $K$ is not in the tree. The new node is a leaf on the null link. Its key $K$ lies in the interval $(a,b)$ of the parent, and it is smaller than the parent's key when it hangs on the left, and larger when it hangs on the right. So all conditions of the definition still hold. The number of comparisons is one for each node on the path, which is the level of the new node, because the parent is on the level one less and has been compared too. $\square$
+
+The next result is what makes the tree a sorted table, and it also gives the sort at the end of this part.
 
 **Theorem C6.6.2.2.3 (symmetric order).** For a binary search tree, the walk "left subtree, node, right subtree" visits the keys in increasing order.
 
 Node: 6.2.2-thm-inorder · Lean: `TAOCP.S6_2_2.BTree.sorted_keys`
 
-*Explanation.* This is what makes the tree a sorted table. The same fact is the base of the sort by insertion at the end of this part.
+On the tree of nine keys the walk gives $8,17,23,29,35,41,52,66,90$. On the path with keys $1,2,3,4$ it visits $1,2,3,4$, since the left subtree of every node is empty; so the walk is correct however bad the shape.
 
-*Example.* The walk on the tree of the nine keys gives $8,17,23,29,35,41,52,66,90$.
-
-*Example.* For the tree of the keys $1,2,3,4$ the walk visits $1,2,3,4$: the left subtree of every node is empty.
+The proof is a direct induction on the subtrees, because the definition of the tree is itself a statement about the left and right subtrees.
 
 *Proof.* Induction on the number of nodes. An empty tree gives an empty list. Let the tree have the root $r$, the left subtree $L$ and the right subtree $R$. By induction the walk lists the keys of $L$ in increasing order, then $K_r$, then the keys of $R$ in increasing order. All keys of $L$ are smaller than $K_r$ and all keys of $R$ are larger. So the whole list is increasing, and it holds each key once. $\square$
 
@@ -67,9 +69,7 @@ Node: 6.2.2-thm-inorder · Lean: `TAOCP.S6_2_2.BTree.sorted_keys`
 
 Node: Algorithm 6.2.2T · Lean: `TAOCP.S6_2_2.BTree.insert`
 
-*The idea.* Go down from the root. After each comparison go to the left or to the right child. If that link is null, put a new node there.
-
-*The steps.*
+After each comparison the algorithm goes to the left or to the right child, and if that link is null it puts a new node there. A nonempty tree is required only to keep the loop short.
 
 ```text
 function tree_search_insert(K, root):
@@ -86,19 +86,19 @@ function tree_search_insert(K, root):
             p <- rlink[p]
 ```
 
-*Invariant.* The one of the proof above: at the head of the loop, $K$ is in the tree only inside the subtree of $p$.
+The invariant is the one in the proof above: at the head of the loop, $K$ is in the tree only inside the subtree of $p$.
 
-*A worked run.* Insert the keys $41,17,66,8,29,52,90,23,35$ in this order into the empty tree (the first key becomes the root, as the algorithm needs a nonempty tree). The comparisons of the keys are $0,1,1,2,2,2,2,3,3$ in this order: the key $17$ meets $41$ only, $66$ meets $41$ only, $8$ meets $41$ and $17$, $29$ meets $41$ and $17$, $52$ meets $41$ and $66$, $90$ meets $41$ and $66$, $23$ meets $41,17,29$, and $35$ meets $41,17,29$. The sum is $16$ comparisons. The tree is the tree of the nine keys of the definition. The sum of the levels of all its nodes plus $9$ is $25$, so a search for a random key of the nine takes $25/9\approx2.78$ comparisons on the mean.
+To see the algorithm at work, insert the keys $41,17,66,8,29,52,90,23,35$ in this order into the empty tree, the first key becoming the root. The numbers of comparisons are $0,1,1,2,2,2,2,3,3$ in this order: $17$ and $66$ meet only $41$, then $8$, $29$, $52$ and $90$ each meet two keys, and $23$ and $35$ meet $41,17,29$. The sum is $16$ comparisons, and the tree is the tree of the nine keys of the definition. The sum of the levels of all its nodes plus $9$ is $25$, so a search for a random key of the nine takes $25/9\approx2.78$ comparisons on the mean.
 
-*Cost.* The comparisons are the level of the node plus one. In the best case the tree has about $\lg N$ levels. In the worst case it is a path. The insertion of the keys $1,2,\ldots,8$ in this order makes the comparisons $0,1,\ldots,7$, which is $28$ in all, and the last key needs $7$. The insertion of $1,9,2,8,3,7,4,6,5$ makes a tree that goes right, left, right, left, and so on. It needs $0+1+\cdots+8=36$ comparisons for nine keys. Both orders are bad. The next file proves that a random order is good.
+The cost of a key is the level of its node plus one, so the question is how deep a tree can get. In the best case the tree has about $\lg N$ levels. In the worst case it is a path: inserting $1,2,\ldots,8$ in this order makes the comparisons $0,1,\ldots,7$, which is $28$ in all, and the last key needs $7$. Increasing order is not the only bad one. Inserting $1,9,2,8,3,7,4,6,5$ makes a tree that goes right, left, right, left, and so on, and it needs $0+1+\cdots+8=36$ comparisons for nine keys. Both orders are bad, and both are special; the next file shows that a random order is good.
+
+The program for a real machine counts the cost in time units, and its comparison count $C$ is exactly the quantity just discussed.
 
 **Program C6.6.2.2.5 (search and insertion in MIX).** Input: the argument $K$ in the word `K`, and a nonempty tree. Output: control reaches `DONE` with $\mathrm{rI1}$ pointing to the node of $K$, found or new.
 
 Node: Program 6.2.2T · Lean: not yet stated
 
-*The memory.* A node at the address $P$ takes two words. The word $P$ holds the key, a full signed word. The word $P+1$ holds the left link in the bytes $(1{:}2)$ and the right link in the bytes $(3{:}4)$, and the byte $5$ is not used. A null link is $0$. The word `ROOT` holds the address of the root. The word `AVAIL` holds the address of the first free node, and the free nodes are chained through their left links. The program is written for this handbook; the times are $2u$ for loads, stores and `CMPA`, and $1u$ for `ENT`, `JMP` and the jumps.
-
-*The steps.*
+A node at the address $P$ takes two words. The word $P$ holds the key, a full signed word. The word $P+1$ holds the left link in the bytes $(1{:}2)$ and the right link in the bytes $(3{:}4)$, and the byte $5$ is not used. A null link is $0$. The word `ROOT` holds the address of the root. The word `AVAIL` holds the address of the first free node, and the free nodes are chained through their left links. The times are $2u$ for loads, stores and `CMPA`, and $1u$ for `ENT`, `JMP` and the jumps.
 
 ```text
 LEFT    EQU   1:2
@@ -133,19 +133,19 @@ DONE    ...
 
 Here $C$ is the number of key comparisons, $S=1$ for a success and $S=0$ for a failure, $C_1$ and $C_2$ count the passes that go left and right, and a star marks the lines of the insertion, which run at most once.
 
-*A worked run.* Take the tree with the root $41$ and the left child $17$, and $K=17$. The program runs `LDA`, `LD1`, then `CMPA`, `JE`, `JL` at the root, then `LD2` and `J2NZ` at `GOLEFT`, `ENT1` and `JMP`, then `CMPA` and `JE` at $17$. The time is $2+2+(2+1+1)+(2+1+1+1)+(2+1)=16$ units. Here $C=2$ and $S=1$, and the formula below gives $9\cdot2-4+2=16$.
+For a short run, take the tree with the root $41$ and the left child $17$, and $K=17$. The program runs `LDA`, `LD1`, then `CMPA`, `JE`, `JL` at the root, then `LD2` and `J2NZ` at `GOLEFT`, `ENT1` and `JMP`, then `CMPA` and `JE` at $17$. The time is $2+2+(2+1+1)+(2+1+1+1)+(2+1)=16$ units. Here $C=2$ and $S=1$, and the formula derived below gives $9\cdot2-4+2=16$.
 
-*Correctness.* The loop is the loop of the algorithm above. At `LOOP` the register $\mathrm{rI1}$ holds the node $p$ of the invariant, and $\mathrm{rA}$ holds $K$ all the time. A null child is found by the test of $\mathrm{rI2}$, and then the new node is linked on that side.
+The register $\mathrm{rI1}$ holds the node $p$ of the invariant at `LOOP`, and $\mathrm{rA}$ holds $K$ throughout, so the loop is the loop of the algorithm. A null child shows up as a zero in $\mathrm{rI2}$, and then the new node is linked on that side.
 
-*Cost.* The passes that go down number $C-1$ in both cases: a success visits $C$ nodes and stops at the last, and a failure visits $C$ nodes and stops at a null link of the last. The passes that do not stop at an equal key number $C_1+C_2=C-S$. The search takes $4+(2+1)C+(C-S)+3(C_1+C_2)+2(C-1)=9C-4S+2$ units. An insertion adds $15u$ on the left side and $14u$ on the right side. For a random tree the mean of $C$ is about $2\ln N\approx1.386\lg N$, as the next file shows.
+To count the time, notice that the passes that go down number $C-1$ in both cases: a success visits $C$ nodes and stops at the last, and a failure visits $C$ nodes and stops at a null link of the last. The passes that do not stop at an equal key number $C_1+C_2=C-S$. The search takes $4+(2+1)C+(C-S)+3(C_1+C_2)+2(C-1)=9C-4S+2$ units. An insertion adds $15u$ on the left side and $14u$ on the right side. For a random tree the mean of $C$ is about $2\ln N\approx1.386\lg N$, as the next file shows.
+
+The tree also gives a sort: build the tree, then walk it.
 
 **Algorithm C6.6.2.2.6 (tree sort, added by C6).** Input: keys $a_1,\ldots,a_N$ with $N\ge1$. Output: the keys in increasing order.
 
 Node: 6.2.2-alg-tree-sort · Lean: not yet stated
 
-*The idea.* Insert the keys one by one with the search and insertion algorithm. Then do the walk in symmetric order.
-
-*The steps.*
+Insert the keys one by one with the search and insertion algorithm, and then do the walk in symmetric order.
 
 ```text
 function tree_sort(a[1..N]):
@@ -161,20 +161,18 @@ function walk(p):
     walk(llink[p]); append key[p] to output; walk(rlink[p])
 ```
 
-*Invariant.* After the $t$-th insertion the tree is a binary search tree that holds the distinct keys among $a_1,\ldots,a_t$. The walk is correct by the theorem on symmetric order.
+After the $t$-th insertion the tree is a binary search tree that holds the distinct keys among $a_1,\ldots,a_t$, and the walk is correct by the theorem on symmetric order. For the keys $9,4,12,2,6,11,15,5$ in this order, the tree has the root $9$. Its left child is $4$, with the children $2$ and $6$, and $5$ is the left child of $6$. Its right child is $12$, with the children $11$ and $15$. The walk gives $2,4,5,6,9,11,12,15$.
 
-*A worked run.* Take the keys $9,4,12,2,6,11,15,5$ in this order. The tree has the root $9$. Its left child is $4$, with the children $2$ and $6$, and $5$ is the left child of $6$. Its right child is $12$, with the children $11$ and $15$. The walk gives $2,4,5,6,9,11,12,15$.
-
-*Cost.* The insertion of the $(j+1)$-th key takes at most $j$ comparisons, so the insertions take at most $N(N-1)/2$ comparisons. For a random order the next file shows about $2N\ln N$. The walk visits each node once. If equal keys occur, the algorithm of this part skips a second key. To sort records with equal keys, send an equal key to the right, as if it were larger. The order of the equal records is then the order of arrival, and the sort is stable, but many equal keys make the tree deep.
+The insertion of the $(j+1)$-th key takes at most $j$ comparisons, so the insertions take at most $N(N-1)/2$ comparisons, the same count as straight insertion in the worst case. For a random order the next file shows about $2N\ln N$. The walk visits each node once. The algorithm as written skips a second copy of a key. To sort records with equal keys, send an equal key to the right, as if it were larger; the equal records then come out in the order of arrival, so the sort is stable, but many equal keys make the tree deep.
 
 ### The exercises
 
-The table of all $49$ exercises of Section 6.2.2 is in the third file.
+All $49$ exercises of Section 6.2.2 are in the table of the third file. Exercises 6.2.2-1 and 6.2.2-2 belong with this part: the first removes the requirement of a nonempty tree, and the second threads the links so that the walk needs no stack.
 
 ### Lean
 
-The Lean code of tamnd/taocp-lean at main (commit 978c0ec) has the file `TAOCP/V3/S6_2_2.lean`, in the namespace `TAOCP.S6_2_2`. Every statement in it is proved, with no `sorry`. The type `TAOCP.S6_2_2.BTree` is a binary tree with a key at each internal node. The functions `TAOCP.S6_2_2.BTree.insert` and `TAOCP.S6_2_2.BTree.search` are Algorithm T as pure functions, and `TAOCP.S6_2_2.BTree.cost` counts the comparisons. The search-tree property is `TAOCP.S6_2_2.BTree.IsBST`. The file proves that insertion keeps it (`TAOCP.S6_2_2.BTree.isBST_insert`), that search succeeds exactly for the keys of a search tree (`TAOCP.S6_2_2.BTree.search_eq_true_iff`), that a tree built from a list finds exactly the keys of the list (`TAOCP.S6_2_2.BTree.search_ofList`), and that the keys in symmetric order increase strictly (`TAOCP.S6_2_2.BTree.sorted_keys`). It also has the internal and external path lengths with $E=I+2n$ (`TAOCP.S6_2_2.BTree.epl_eq`). The later parts say what else the file has: the random tree in the second part and deletion in the third. The optimum trees, the entropy bounds and the Garsia and Wachs algorithm are left out, and so are the MIX programs and tree sort. The exercises stated in Lean are 6.2.2-1, 7, 14, 15 and 16, in `TAOCP/Problems/S6_2_2/`. Exercises 1, 14 and 15 have proofs in `TAOCP/Solutions/S6_2_2/`. Exercises 7 and 16 are only stated. The Node lines of this section that have no Lean name say "not yet stated".
+The Lean file works in a model where a tree is a binary tree with a key at each internal node, and search, insertion and cost (the number of comparisons) are pure functions on it. It proves that insertion keeps the search-tree property, that search succeeds exactly for the keys of a search tree, that a tree built from a list holds exactly the keys of the list, and that the keys in symmetric order increase strictly. It also states the relation $E=I+2n$ between the external and internal path lengths. Because the model is functional, nothing about links, free storage or the timing of the MIX program is proved, and neither the tree sort nor the program is stated. The later files say what the same file proves about the random tree and about deletion. Exercises 6.2.2-1, 14 and 15 are stated and proved, and Exercises 7 and 16 are stated without proof.
 
 ### Notes and history
 
-The algorithm needs a nonempty tree only to keep the loop short. Exercise 6.2.2-1 asks how to remove this limit, and Exercise 6.2.2-2 asks for the version with threaded links, where the walk needs no stack. The tree sort is a cousin of the insertion sort of Chapter 5 with a tree in place of the list.
+The tree sort is a cousin of the insertion sort of Chapter 5 with a tree in place of the list: both insert keys one at a time into a sorted structure, and the tree makes each insertion cheap on the mean, where the list makes it linear.
