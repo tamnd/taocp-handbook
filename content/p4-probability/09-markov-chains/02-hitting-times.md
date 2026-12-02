@@ -18,12 +18,12 @@ The cost of a randomized algorithm is usually a waiting time: the number of step
 **Definition P4.9.26 (hitting time).** Let $X_0, X_1, \dots$ be a Markov chain on the finite set $S$ and let $A \subseteq S$ be non-empty. The hitting time of $A$ is $T_A$, the least $n \ge 0$ with $X_n \in A$. For a state $s$ write $\Pr_s$ for the chain started at $s$. The event $\{T_A > n\}$ says $X_0, \dots, X_n \notin A$, so it concerns a path of finite length, and its probability is $\Pr_s(T_A > n)$. The expected hitting time is
 $$E_s[T_A] = \sum_{n \ge 0} \Pr_s(T_A > n) \in [0, \infty].$$
 
-When $T_A$ is finite with probability $1$ this is the tail sum of Theorem P4.3.30, and when it is not, the sum is infinite and the mean is infinite, which is the right answer. Let $Q$ be the part of $P$ outside $A$, the table $Q(s,t) = P(s,t)$ for $s, t \notin A$. The paths that stay outside $A$ for $n$ steps have the weight of $Q^n$, so
+This is the tail sum of Theorem P4.3.30, carried over to a waiting time that has no upper bound. When $T_A$ is finite with probability $1$ the sum is the limit of the means of $\min(T_A, N)$ as $N \to \infty$, and when it is not, the sum is infinite and the mean is infinite, which is the right answer. Let $Q$ be the part of $P$ outside $A$, the table $Q(s,t) = P(s,t)$ for $s, t \notin A$. The paths that stay outside $A$ for $n$ steps have the weight of $Q^n$, so
 $$\Pr_s(T_A > n) = \sum_{t \notin A} Q^n(s,t).$$
 
 **Example P4.9.27 (idle and busy).** In the printer queue of Section 9.1 let $A = \{\text{busy}\}$. From idle, $\Pr(T_A > n) = (\frac34)^n$, since the queue must stay idle $n$ times in a row. Then $E_{\text{idle}}[T_A] = \sum_n (\frac34)^n = 4$, the mean of a geometric waiting time with success probability $\frac14$ (Theorem P4.3.32).
 
-**Example P4.9.28 (waiting for three tails).** In the gap chain of Section 9.1 let $A = \{3\}$ and start at $0$. The chain reaches $3$ when three tails come in a row, so $T_A$ is the waiting time for the pattern $\mathsf{TTT}$. Its mean is $14$, as Theorem P4.4.89 gives for a pattern of three equal tosses and as the theorem below recomputes.
+**Example P4.9.28 (waiting for three tails).** In the gap chain of Section 9.1 let $A = \{3\}$ and start at $0$. The chain reaches $3$ when three tails come in a row, so $T_A$ is the waiting time for the pattern $\mathsf{TTT}$. Its mean is $14$, as Corollary P4.4.89 gives for a pattern of three equal tosses and as the theorem below recomputes.
 
 The mean of $T_A$ is a sum over all times, but each step can be handled by looking one step ahead: from a state outside $A$ the chain makes one step and then waits the hitting time from the new state. This gives equations, and the work is to show that they have only one solution.
 
@@ -125,7 +125,7 @@ Theorem P4.9.29 is the one proof that all the results of the section use. Its co
 
 ### Lean
 
-The project has no theory of hitting times, and none of the statements of this section has a Lean statement in it. Mathlib has no finite theory of Markov chains either, but it has the tools that the proofs use for a function on a finite type: the geometric series, matrix powers, and the sum over a finite type. The statements above are of the type that Section 9.4 calls the finite form, with exact fractions, which a program can verify by solving the linear system on a small example, as this section did.
+The project has no theory of hitting times, and none of the statements of this section has a Lean statement in it. Mathlib has no finite theory of Markov chains either, but it has the tools that the proofs use for a function on a finite type: the geometric series, matrix powers, and the sum over a finite type. The statements above are of the type that Section 9.4 calls the finite form, with exact fractions, which a program can verify by solving the linear system on a small example, as the examples of this section do.
 
 ### Notes and history
 

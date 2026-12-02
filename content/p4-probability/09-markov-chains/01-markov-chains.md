@@ -1,7 +1,7 @@
 ---
 title: Markov chains and stationary distributions
 sources: [MiUp17, SeFl13, Knu97]
-reads_with: [MiUp17:7.1, MiUp17:7.2, MiUp17:7.3, SeFl13:1]
+reads_with: [MiUp17:7.1, MiUp17:7.2, MiUp17:7.3]
 requires: [P2.1, P2.6, P4.1, P4.2, P4.3]
 level: prereq
 kind: prereq
@@ -75,7 +75,9 @@ Existence says nothing about uniqueness or about convergence, and both can fail.
 
 To measure how far two distributions are apart, use the total variation distance $\|\mu - \nu\| = \frac12 \sum_s |\mu(s) - \nu(s)|$. It lies between $0$ and $1$ for distributions, because $\sum_s |\mu(s) - \nu(s)| \le \sum_s \mu(s) + \sum_s \nu(s) = 2$.
 
-**Theorem P4.9.14 (a step brings distributions together).** Let $R$ be a transition matrix on $S$ with $m = |S|$ states and all entries at least $\delta \ge 0$. For distributions $\mu, \nu$ on $S$, $\|\mu R - \nu R\| \le (1 - m \delta) \|\mu - \nu\|$.
+**Lemma P4.9.14 (a step brings distributions together).** Let $R$ be a transition matrix on $S$ with $m = |S|$ states and all entries at least $\delta \ge 0$. For distributions $\mu, \nu$ on $S$, $\|\mu R - \nu R\| \le (1 - m \delta) \|\mu - \nu\|$.
+
+Node: none · Lean: not yet stated
 
 *Proof.* Put $d = \mu - \nu$. Then $\sum_s d(s) = 0$, so $\sum_s d(s) \delta = 0$ and
 $$(dR)(t) = \sum_s d(s) R(s,t) = \sum_s d(s) \left( R(s,t) - \delta \right).$$
@@ -83,21 +85,21 @@ Every $R(s,t) - \delta$ is at least $0$, so by the triangle inequality $|(dR)(t)
 $$\sum_t |(dR)(t)| \le \sum_s |d(s)| (1 - m\delta).$$
 Halve both sides. $\square$
 
-Lean: no statement in the project (not yet stated).
-
 **Theorem P4.9.15 (convergence for regular chains).** Let $P$ be a regular transition matrix on a finite set $S$ with $|S| = m$, let $P^k$ have all entries at least $\delta > 0$, and let $c = 1 - m\delta$. Then $P$ has exactly one stationary distribution $\pi$, all entries of $\pi$ are positive, and for every initial distribution $\mu_0$ and every $n$,
 $$\|\mu_0 P^n - \pi\| \le c^{\lfloor n/k \rfloor}.$$
 In particular $\Pr(X_n = t) \to \pi(t)$ for every start.
 
-*Proof.* The idea is to apply Theorem P4.9.14 to the matrix $P^k$ and use that a further step of $P$ never moves two distributions apart. Write $n = jk + r$ with $0 \le r < k$. Then $P^n = (P^k)^j P^r$. Applying Theorem P4.9.14 $j$ times with $R = P^k$ and once more with $R = P^r$ and $\delta = 0$ gives, for any two distributions,
+*Proof.* The idea is to apply Lemma P4.9.14 to the matrix $P^k$ and use that a further step of $P$ never moves two distributions apart. Write $n = jk + r$ with $0 \le r < k$. Then $P^n = (P^k)^j P^r$. Applying Lemma P4.9.14 $j$ times with $R = P^k$ and once more with $R = P^r$ and $\delta = 0$ gives, for any two distributions,
 $$\|\mu P^n - \nu P^n\| \le c^j \|\mu - \nu\| \le c^j.$$
-Since $m \delta \le \sum_t P^k(s,t) = 1$, we have $0 \le c < 1$. Take $\nu = \mu P$: the distances $\|\mu P^n - \mu P^{n+1}\|$ are at most $c^{\lfloor n/k \rfloor}$, a series with finite sum. So for each $t$ the numbers $(\mu P^n)(t)$ form a Cauchy sequence, and there is a limit $\pi(t)$. The limit is a distribution, and $\pi P = \lim \mu P^{n+1} = \pi$. If $\rho$ is any stationary distribution, then $\rho = \rho P^n \to \pi$, so $\rho = \pi$, which is the uniqueness. Finally $\pi = \pi P^k$ gives $\pi(t) = \sum_s \pi(s) P^k(s,t) \ge \delta \sum_s \pi(s) = \delta > 0$. The bound is the displayed estimate with $\nu = \pi$, since $\pi P^n = \pi$. $\square$
+Since $0 < m \delta \le \sum_t P^k(s,t) = 1$, the factor satisfies $0 \le c < 1$. Take $\nu = \mu P$: the distances $\|\mu P^n - \mu P^{n+1}\|$ are at most $c^{\lfloor n/k \rfloor}$, a series with finite sum. So for each $t$ the numbers $(\mu P^n)(t)$ form a Cauchy sequence, and there is a limit $\pi(t)$. The limit is a distribution, and $\pi P = \lim \mu P^{n+1} = \pi$. If $\rho$ is any stationary distribution, then $\rho = \rho P^n \to \pi$, so $\rho = \pi$, which is the uniqueness. Finally $\pi = \pi P^k$ gives $\pi(t) = \sum_s \pi(s) P^k(s,t) \ge \delta \sum_s \pi(s) = \delta > 0$. The bound is the displayed estimate with $\nu = \pi$, since $\pi P^n = \pi$. $\square$
 
 Lean: no statement in the project (not yet stated).
 
 **Example P4.9.16 (idle and busy, the rate).** Here $k = 1$ and $\delta = \frac14$, so $c = 1 - 2 \cdot \frac14 = \frac12$, and Theorem P4.9.15 says $\|\mu_0 P^n - \pi\| \le 2^{-n}$. The truth is faster: $P^n(\text{idle}, \text{idle}) = \frac23 + \frac13 \left( \frac14 \right)^n$, so the distance from $\pi$ for a queue that starts idle is $\frac13 4^{-n}$. The bound of Theorem P4.9.15 is safe and not sharp, which is typical, since it uses only the smallest entry.
 
 **Example P4.9.17 (what fails without regularity).** The chain on $\{0, 1\}$ that always switches, with $P = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, has the stationary distribution $(\frac12, \frac12)$ and is not regular, since $P^n$ alternates between the identity matrix and $P$. A chain started at $0$ is at $0$ at every even time, so its law does not converge. The chain on $\{0, 1\}$ with $P = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}$ stays where it is, and every distribution is stationary, so uniqueness fails.
+
+The two failures are the only ones. Many texts state the convergence theorem for a finite chain that is irreducible, meaning that every state can be reached from every state (Exercise 8), and aperiodic, meaning that for every state $s$ the times $n$ with $P^n(s,s) > 0$ have greatest common divisor $1$. For a finite chain these two conditions together are equivalent to regularity, a standard fact of number theory and graphs that this section states without proof and does not use: the switching chain is irreducible with period $2$, and the chain that stays put is aperiodic but not irreducible. Every chain of this chapter whose convergence is claimed is shown to be regular directly, by a positive power.
 
 Theorem P4.9.15 identifies the long run law of a chain but not yet the probabilities of events that depend on the whole future. The next problem has such an event: a player bets one unit at a time and stops on reaching a goal or on going broke. The probability of reaching the goal is a limit of probabilities of finite paths, which is how the chain handles it.
 
@@ -129,7 +131,7 @@ Lean: no statement in the project (not yet stated).
 
 ### Proof
 
-The three theorems with long proofs share one idea, that a statement about the future of the chain is a statement about the entries of a power of $P$, and a limit is a statement about what the powers do. Theorem P4.9.4 puts the weights of paths into the matrix product. Theorem P4.9.15 then uses only that every row of $P^k$ is a probability vector with entries bounded below, and Theorem P4.9.14 turns this into a contraction that shrinks all distances by a fixed factor. Theorem P4.9.21 replaces the infinite game by the limit of $P^n(i, N)$, and the first-step equation $h = P h$ is the same product written for the first step instead of the last.
+The three theorems with long proofs share one idea, that a statement about the future of the chain is a statement about the entries of a power of $P$, and a limit is a statement about what the powers do. Theorem P4.9.4 puts the weights of paths into the matrix product. Theorem P4.9.15 then uses only that every row of $P^k$ is a probability vector with entries bounded below, and Lemma P4.9.14 turns this into a contraction that shrinks all distances by a fixed factor. Theorem P4.9.21 replaces the infinite game by the limit of $P^n(i, N)$, and the first-step equation $h = P h$ is the same product written for the first step instead of the last.
 
 ### Examples
 
@@ -154,4 +156,4 @@ The project states averages over finite sets and has no theory of Markov chains,
 
 ### Notes and history
 
-Markov introduced the chains that carry his name in 1906, to show that the law of large numbers does not need independence, and in 1913 he counted vowels and consonants in a poem as an example. The gambler's ruin is older: the problem of the division of the stake and its relatives were treated by Pascal and Fermat in 1654 and by Huygens in 1657, and the solution for unequal chances is due to de Moivre. The contraction argument for regular chains rests on the idea of Doeblin, that a lower bound on the entries of a power forces the chain to forget its start. The order follows `MiUp17` Sections 7.1 to 7.3, with different examples. The next section applies the same matrix methods to the expected time to reach a state.
+Markov introduced the chains that carry his name in 1906, to show that the law of large numbers does not need independence, and in 1913 he counted vowels and consonants in a poem as an example. The gambler's ruin is older: the problem of the division of the stake and its relatives were treated by Pascal and Fermat in 1654 and by Huygens in 1657, and the ruin problem with unequal chances, which Huygens posed, was solved in general by de Moivre and others early in the eighteenth century. The contraction argument for regular chains rests on the idea of Doeblin, that a lower bound on the entries of a power forces the chain to forget its start. The order follows `MiUp17` Sections 7.1 to 7.3, with different examples. The next section applies the same matrix methods to the expected time to reach a state.

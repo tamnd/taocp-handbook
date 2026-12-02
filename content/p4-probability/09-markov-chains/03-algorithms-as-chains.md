@@ -1,7 +1,7 @@
 ---
 title: Algorithms as Markov chains
 sources: [MiUp17, SeFl13, Knu97]
-reads_with: [MiUp17:7.1, MiUp17:7.2, SeFl13:1]
+reads_with: [MiUp17:7.1, MiUp17:7.3]
 requires: [P2.1, P2.6, P4.1, P4.2, P4.3]
 level: prereq
 kind: prereq
@@ -89,7 +89,7 @@ Lean: no statement in the project (not yet stated).
 
 For the linear congruential generator the theorem has a clear reading, together with the conditions for a full period of TAOCP Theorem 3.2.1.2A: $c$ is prime to $m$, $a - 1$ is a multiple of every prime factor of $m$, and of $4$ when $4 \mid m$. Under these conditions the period is $m$ from every start, so $f$ is a permutation whose cycle through $x_0$ has $m$ elements, hence a single cycle. The chain is then irreducible and has the uniform distribution as its only stationary distribution. In the language of the book, a full period is the statement that the generator visits all residues equally often, and the third part of the theorem says that this is the only kind of randomness that the generator promises. A test such as the serial test of Section 3.3.2, which looks at pairs of consecutive values, sees at once that only $m$ of the $m^2$ pairs occur.
 
-Lean: Theorem 3.2.1.2A has its sufficiency half in the project: the sequence is `TAOCP.S3_2_1_2.lcg`, its period `TAOCP.S3_2_1_2.lcgPeriod`, the three conditions are `TAOCP.S3_2_1_2.TheoremAConditions`, and `TAOCP.S3_2_1_2.lcgPeriod_eq_of_conditions` proves that under them the period is `m` for every start below `m`. The statement of the necessity is `TAOCP.S3_2_1_2.theoremA`. The project has nothing on the chain of the generator.
+Lean: Theorem 3.2.1.2A has its sufficiency half in the project: the sequence is `TAOCP.S3_2_1_2.lcg`, its period `TAOCP.S3_2_1_2.lcgPeriod`, the three conditions are `TAOCP.S3_2_1_2.TheoremAConditions`, and `TAOCP.S3_2_1_2.lcgPeriod_eq_of_conditions` proves that under them the period is `m` for every start below `m`. The whole theorem, the converse included, is stated as the proposition `TAOCP.S3_2_1_2.theoremA` and is not yet proved. The project has nothing on the chain of the generator.
 
 **Example P4.9.59 (the full cycle).** For $m = 16$, $a = 5$, $c = 3$: $c$ is prime to $16$, $a - 1 = 4$ is a multiple of $2$ and of $4$, so the conditions hold and the chain is irreducible with the uniform stationary distribution. The $16$ pairs $(x, 5x + 3 \bmod 16)$ are the only pairs of consecutive values.
 
@@ -101,7 +101,7 @@ The three results of the section have one thing in common: the structure of the 
 
 ### Examples
 
-**Example P4.9.61 (a loop with a restart).** A program draws a random bit and, if it is $1$, increments a counter; if it is $0$ it resets the counter to $0$, and it stops when the counter reaches $3$. Its state is the counter, and its expected number of draws is $14$, the value for $k = 3$ of Theorem P4.9.49. The conclusion for the programmer is that the expected cost of a restart rule that is as harsh as this one grows by a factor $2$ for each additional required success.
+**Example P4.9.61 (a loop with a restart).** A program draws a random bit and, if it is $1$, increments a counter; if it is $0$ it resets the counter to $0$, and it stops when the counter reaches $3$. Its state is the counter, and its expected number of draws is $14$, the value for $k = 3$ of Theorem P4.9.49. The conclusion for the programmer is that the expected cost of a restart rule that is as harsh as this one roughly doubles with each additional required success, since $2^{k+2} - 2$ is a little more than twice $2^{k+1} - 2$.
 
 **Example P4.9.62 (a short period).** For $m = 12$, $a = 5$, $c = 0$ the map $x \mapsto 5x \bmod 12$ has eight cycles: $(0)$, $(1\ 5)$, $(2\ 10)$, $(3)$, $(4\ 8)$, $(6)$, $(7\ 11)$ and $(9)$. The conditions of Theorem 3.2.1.2A fail, since $c = 0$ is not prime to $12$, and from $x_0 = 1$ the generator has the period $2$.
 
