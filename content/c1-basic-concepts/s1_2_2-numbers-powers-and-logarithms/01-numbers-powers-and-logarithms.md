@@ -27,11 +27,9 @@ Read the squeeze backwards and it produces logarithms. Given $y$, choose the int
 
 The last idea is that squaring doubles a logarithm. If $1 \le x < 10$, then $\log_{10} x$ lies in $[0, 1)$, and the first binary digit of a number in $[0,1)$ is $1$ exactly when the number is at least $\tfrac12$. Squaring $x$ doubles the logarithm, so that digit is $1$ exactly when $x^2 \ge 10$, and dividing by $10$ then removes it. Repeating the step gives all the bits. The invariant of eq. 1.2.2(19), proved by induction as in Section 1.2.1, is what makes this correct.
 
-The order of this chapter differs a little from the order of the book. The uniqueness of the expansion comes first, then the laws for integer powers, then the existence of roots, which the book states without proof. The existence of the logarithm and the laws for real exponents are proved in full.
-
 ### Definitions, results and proofs
 
-The first block fixes the number systems and the interval notation that the rest of the book assumes.
+Everything starts from the number systems that the rest of the book takes for granted, and from a notation for intervals that cannot be confused with a pair of numbers.
 
 **Definition C1.1.2.2.1 (the number systems, TAOCP Section 1.2.2).** The integers are $\ldots, -2, -1, 0, 1, 2, \ldots$. A rational number is a quotient $p/q$ of two integers with $q > 0$. A real number is a number that a decimal expansion names (see eq. 1.2.2(1) below). A complex number is $z = x + iy$ with $x$ and $y$ real and $i^2 = -1$. For real $u \le v$, the closed interval $[u \ldotp\ldotp v]$ is the set of $x$ with $u \le x \le v$, the open interval $(u \ldotp\ldotp v)$ is the set with $u < x < v$, and the two half-open intervals $[u \ldotp\ldotp v)$ and $(u \ldotp\ldotp v]$ keep one end point. The end point $-\infty$ or $\infty$ is allowed on an open end.
 
@@ -53,7 +51,6 @@ Three examples show what the definition admits. The fraction $3/8$ has the expan
 
 **Theorem C1.1.2.2.3 (the bounds of a decimal expansion, TAOCP eq. 1.2.2(2)).** Let $x$ be a real number. For each integer $k \ge 0$ let $t_k = n + d_1/10 + \cdots + d_k/10^k$ (so $t_0 = n$). Each real number $x$ has exactly one such expansion. The expansion $x = n + 0.d_1 d_2 \ldots$ means that
 $$t_k \le x < t_k + \frac{1}{10^k} \qquad \text{for each } k \ge 0.$$
-
 
 Node: TA6FMM8TYB · Lean: `TAOCP.S1_2_2.eq2`
 
@@ -97,6 +94,8 @@ Upward, the rule builds each positive power from the one before it by one multip
 
 With $b = 2$ the upward rule gives $2^1 = 2$, $2^2 = 4$, $2^3 = 8$, and the downward rule gives $2^{-1} = 2^0/2 = 1/2$, $2^{-2} = 2^{-1}/2 = 1/4$, $2^{-3} = 1/8 = 0.125$. For $b = 3/2$ and $n = 4$ the power is $81/16 = 5.0625$. A negative base shows that the recursion does not need $b>0$: for $-3$ it gives $(-3)^{-3} = ((-3)^{-2})/(-3) = (1/9)/(-3) = -1/27$, because $(-3)^3 = -27$.
 
+A recursion fixes each value, but it does not yet say how two powers combine. That is what makes powers worth having, and for integer exponents it follows from the recursion alone.
+
 **Theorem C1.1.2.2.6 (the laws of exponents for integers, TAOCP eq. 1.2.2(5)).** Let $b > 0$ and let $x$ and $y$ be integers. Then
 $$b^{x+y} = b^x b^y, \qquad (b^x)^y = b^{xy}.$$
 
@@ -128,7 +127,7 @@ For example, $8^{2/3}$ is the cube root of $8^2 = 64$, which is $4$. The value $
 
 *Proof of the laws for rational exponents.* The trick is a common denominator and a common root: with one number $c$, both exponents become integer powers of $c$, and the integer laws apply. Write two rational numbers with a common denominator $D$: $x = P/D$ and $y = R/D$. Let $c = b^{1/D^2}$, the positive number with $c^{D^2} = b$. Then $b^{P/D} = c^{DP}$, since $(c^{DP})^D = c^{D^2 P} = b^P$. In the same way $b^{R/D} = c^{DR}$, and $b^{(P+R)/D} = c^{D(P+R)}$. So the first law holds: $b^x b^y = c^{DP} c^{DR} = c^{D(P+R)} = b^{x+y}$ by the integer law. For the second law, $(b^x)^y = (c^{DP})^{R/D}$. The positive number $c^P$ satisfies $(c^P)^D = c^{PD}$, so $(c^{DP})^{1/D} = c^P$, and then $(c^{DP})^{R/D} = (c^P)^R = c^{PR}$. On the other side, $b^{xy} = b^{PR/D^2} = c^{PR}$, because $(c^{PR})^{D^2} = (c^{D^2})^{PR} = b^{PR}$. The two sides agree. $\square$
 
-Now the step that needs the decimal expansion of an exponent.
+Roots cover every rational exponent, but $2^{\sqrt2}$ still has no meaning. For an irrational exponent the decimal expansion of the exponent does the work, through the bounds of eq. 1.2.2(2).
 
 **Definition C1.1.2.2.8 (real powers, TAOCP eq. 1.2.2(7)).** Let $b > 1$ and let $x = n + 0.d_1 d_2 \ldots$ be a real number, with $t_k$ as in eq. 1.2.2(2). Then $b^x$ is the unique real number that satisfies the bounds below. For $b = 1$ the power is $b^x = 1$. For $0 < b < 1$ the power is $b^x = (1/b)^{-x}$.
 $$b^{t_k} \le b^x < b^{t_k + 10^{-k}} \qquad \text{for each } k \ge 0.$$
@@ -158,7 +157,9 @@ Hence the width of the $k$th interval is $b^{t_k}(b^{10^{-k}} - 1) \le b^{n+1}(b
 
 A sequence of nested closed intervals of widths that go to zero has exactly one common point, by the completeness of the real numbers. This point is $b^x$. If $x$ is itself rational, the rational power $b^x$ lies in all the intervals, because $t_k \le x < t_k + 10^{-k}$ and $b^r$ is strictly increasing in rational $r$; so the new definition agrees with the old one. $\square$
 
-The laws of exponents for real exponents come next. The key is to describe $b^x$ in another way, as a least upper bound of rational powers, because suprema respect products. Let $b > 1$. The number $b^x$ equals the least upper bound of the set of $b^r$ with $r$ rational and $r \le x$. Indeed, each such $b^r$ is at most $b^x$: if $r < x$, then $r < t_k$ for large $k$, since $t_k \ge x - 10^{-k}$, and $b^r \le b^{t_k} \le b^x$; if $r = x$ the two numbers are equal. And the numbers $b^{t_k}$ themselves come as close to $b^x$ as the width of the interval allows. With this fact the laws follow. For the first law, the set of the sums $r + s$ with $r \le x$ and $s \le y$ rational contains each rational $q < x + y$ (split $q$ as $r + s$ with $r$ slightly below $x$, using $y - (q - x) > 0$ room). So $b^x b^y = \sup b^r \cdot \sup b^s = \sup b^{r+s} = b^{x+y}$. The first step uses that a product of two suprema of positive sets is the supremum of the products. For the second law, with $x > 0$, first prove $(b^x)^r = b^{xr}$ for rational $r = p/q$: $(b^x)^p = b^{xp}$ by the first law applied $p$ times, and $(b^{xp/q})^q = b^{xp}$ by the first law applied $q$ times, so $b^{xp/q}$ is the $q$th root of $(b^x)^p$. For real $y$, both $(b^x)^y$ and $b^{xy}$ are suprema: $(b^x)^y = \sup (b^x)^r = \sup b^{xr}$ over rational $r \le y$, and $b^{xy} = \sup b^s$ over rational $s \le xy$. Each $b^{xr}$ is at most $b^{xy}$, since $xr \le xy$ and $b^t$ is increasing in real $t$ (by the first law and $b^t > 1$ for $t > 0$). Conversely each rational $s < xy$ has a rational $r$ with $s/x < r < y$, so $b^s \le b^{xr}$. The two suprema agree. The cases $x < 0$, $x = 0$ and $b < 1$ reduce to this one by $b^{-x} = 1/b^x$ and by the definition $b^x = (1/b)^{-x}$.
+The laws of exponents must now be carried over to real exponents, and the proofs for rational exponents do not help, because an irrational exponent has no common denominator with anything. What helps is a second description of $b^x$ that respects products: for $b > 1$, the number $b^x$ is the least upper bound of the powers $b^r$ with $r$ rational and $r \le x$. Each such $b^r$ is at most $b^x$: if $r < x$, then $r < t_k$ for large $k$, since $t_k > x - 10^{-k}$, and so $b^r \le b^{t_k} \le b^x$; if $r = x$ the two numbers are equal. And the rational powers $b^{t_k}$, with $t_k \le x$, come within the width of the $k$th interval of $b^x$, which tends to zero. Rational exponents just below a rational $q$ give the same supremum, because $b^{q - 10^{-k}} = b^q / b^{10^{-k}}$ and $b^{10^{-k}} \to 1$ by the bound above; so for every real $z$ the supremum of $b^r$ over rational $r < z$ is also $b^z$.
+
+*Proof of the laws for real exponents.* Let $b > 1$. For the first law, every rational $r \le x$ and $s \le y$ give $r + s \le x + y$, so $b^{r+s} \le b^{x+y}$. Conversely, each rational $q < x + y$ is such a sum: since $q - y < x$, there is a rational $r$ with $q - y < r < x$, and then $s = q - r < y$. So the products $b^r b^s = b^{r+s}$ have the supremum $b^{x+y}$, and since the least upper bound of the products of two sets of positive numbers is the product of their least upper bounds, $b^x b^y = b^{x+y}$. For the second law let $x > 0$, so that $b^x > 1$. First take a rational $r = p/q$ with $q > 0$; then $(b^{xp/q})^q = b^{xp}$ by the first law applied $q$ times, and $b^{xp} = (b^x)^p$ by the first law applied $|p|$ times, so $b^{xp/q}$ is the $q$th root of $(b^x)^p$, that is, $(b^x)^r = b^{xr}$. For real $y$, both sides are suprema: $(b^x)^y$ is the supremum of $(b^x)^r = b^{xr}$ over rational $r \le y$, and $b^{xy}$ is the supremum of $b^s$ over rational $s \le xy$. Each $b^{xr}$ is at most $b^{xy}$, because $xr \le xy$ and $b^t$ is increasing in real $t$ (for $t < u$ the first law gives $b^u = b^t b^{u-t}$, and $b^{u-t} \ge b^{t_k} > 1$ for a truncation $t_k > 0$ of $u - t$). Conversely each rational $s < xy$ has a rational $r$ with $s/x < r < y$, so $b^s \le b^{xr}$, and the rational $s < xy$ already have the supremum $b^{xy}$. The two suprema agree. The cases $x < 0$, $x = 0$ and $b < 1$ reduce to this one by $b^{-x} = 1/b^x$ and by the definition $b^x = (1/b)^{-x}$. $\square$
 
 The squeeze is also a way to compute. The next example uses it on the number $2$, and it prepares the value of $\log_{10} 2$.
 
@@ -201,6 +202,8 @@ The value gives quick estimates. Since $10^{0.30103} \approx 2$, the number $2^{
 
 *Proof that $\log_{10} 2$ is irrational.* The argument is the one for $\sqrt2$, with prime factors in place of parity. Suppose $\log_{10} 2 = p/q$ with positive integers $p$ and $q$. Then $10^{p/q} = 2$, so $10^p = 2^q$. The left side is divisible by $5$ and the right side is not, since its only prime factor is $2$. This is a contradiction. $\square$
 
+Each law of exponents, read through the logarithm, becomes a rule for computing with logarithms. The first law gives the rule for a product.
+
 **Theorem C1.1.2.2.12 (the logarithm of a product, TAOCP eq. 1.2.2(11)).** Let $b > 0$, $b \ne 1$, $x > 0$ and $y > 0$. Then
 $$\log_b(xy) = \log_b x + \log_b y.$$
 
@@ -211,6 +214,8 @@ The logarithm turns a product into a sum, which was the reason tables of logarit
 For instance $\log_{10} 6 = \log_{10} 2 + \log_{10} 3 = 0.30103 + 0.47712 = 0.77815$, and a direct computation gives $\log_{10} 6 = 0.778151\ldots$. In base $2$, $\log_2 12 = \log_2 3 + \log_2 4 = 1.58496 + 2 = 3.58496$.
 
 *Proof.* The law of exponents gives the result as soon as the logarithms are named. Let $u = \log_b x$ and $v = \log_b y$, so that $b^u = x$ and $b^v = y$. By the first law of exponents, $xy = b^u b^v = b^{u+v}$. So $b$ to the power $u + v$ is $xy$. By uniqueness of the logarithm, $\log_b(xy) = u + v$. $\square$
+
+The second law, $(b^x)^y = b^{xy}$, gives the rule for a power in the same way.
 
 **Theorem C1.1.2.2.13 (the logarithm of a power, TAOCP eq. 1.2.2(12)).** Let $b > 0$, $b \ne 1$, $c > 0$ and let $y$ be real. Then
 $$\log_b(c^y) = y \log_b c.$$
@@ -232,6 +237,8 @@ Node: TAR1FK2HA8 · Lean: `TAOCP.S1_2_2.eq13`
 Binary logarithms count halvings: a number of size $n$ that is halved at each step reaches $1$ in about $\lg n$ steps. For this reason $\lg$ measures the depth of a binary tree, the number of comparisons in a binary search, and the number of bits of an integer. A $\log$ with no base is rare in the book; it appears mostly where a change of base alters only a constant factor, as inside $O$-notation.
 
 Here $\lg 32 = 5$, $\lg 1024 = 10$, $\lg(1/8) = -3$ and $\lg 1000 = 9.9658\ldots$ (a little below $10$, since $2^{10} = 1024$ is a little above $1000$). A positive integer $N$ has $\lfloor \lg N \rfloor + 1$ bits; for $N = 1000$ that is $10$ bits, since $2^9 = 512 \le 1000 < 1024 = 2^{10}$.
+
+Printed tables gave $\log_{10}$, calculus prefers $\ln$, and an analysis of algorithms wants $\lg$. The third rule says that one logarithm is enough.
 
 **Theorem C1.1.2.2.15 (the change of the base, TAOCP eq. 1.2.2(14)).** Let $b, c > 0$ with $b \ne 1$ and $c \ne 1$, and let $x > 0$. Then
 $$\log_c x = \frac{\log_b x}{\log_b c}.$$
@@ -330,7 +337,7 @@ Take $x = 3$, so $n = 0$ and $z = 3$. The table lists $x_k$ (exact up to $k = 5$
 | 7 | 11.7901845777386 | 1 | 1.17901845777386 | 0.4765625 | 0.00056 |
 | 8 | 1.39008452377145 | 0 | 1.39008452377145 | 0.4765625 | 0.00056 |
 
-The first eight bits of $\log_{10} 3$ are $0\,1\,1\,1\,1\,0\,1\,0$. The last column never drops below $0$ and stays below $2^{-k}$, as the proof below shows; it stays put on a pass that produces a $0$ and shrinks on a pass that produces a $1$. Pass $k = 3$ checks the invariant, since $x_3 = 3^8/10^3 = 6.561$.
+The first eight bits of $\log_{10} 3$ are $0\,1\,1\,1\,1\,0\,1\,0$. The last column never drops below $0$ and stays below $2^{-k}$, as the proof below shows; it stays put on a pass that produces a $0$ and shrinks on a pass that produces a $1$. Eight squarings have fixed $\log_{10} 3$ to within $2^{-8} \approx 0.0039$, a little better than two decimal places.
 
 *Proof of correctness.* The invariant is the statement of eq. 1.2.2(19): after pass $k$, $1 \le z = x^{2^k}/10^{2^k s_k} < 10$, where $s_k = n + b_1/2 + \cdots + b_k/2^k$. The theorem above proves that the invariant holds at the start ($k = 0$) and is kept by each pass. Now take the logarithm to the base $10$ of the invariant: $0 \le 2^k (\log_{10} x - s_k) < 1$. So
 $$s_k \le \log_{10} x < s_k + \frac{1}{2^k}.$$
@@ -344,7 +351,7 @@ The computed bits give $\log_{10} x$ with an error below $2^{-K} + 2c$. Exercise
 
 ### The exercises
 
-Start with exercises 1.2.2-1 to 4, which are quick checks of the definitions: the smallest positive rational, a tail of nines, a negative power and a negative fractional power. Exercises 1.2.2-12, 14, 15, 16, 17, 18, 20 and 21 are short drills on the rules of the logarithm, and exercise 14 is the proof of eq. 1.2.2(12) that appears above. The proofs that the book leaves out are the content of exercises 7, 9, 13 and 8: the laws for integer exponents, the laws for rational exponents, Bernoulli's bound that squeezes a real power, and the existence of the root. This chapter proves each of them in its own form, so the reader can compare. Exercises 10 and 11 concern $\log_{10} 2$, showing that it is irrational and that no finite number of digits of the exponent decides the digits of the power. Exercises 19, 22 and 30 apply the logarithm to the size of a number, to the approximation $\lg x \approx \ln x + \log_{10} x$ and to a simplification, and exercise 29 is a calculus problem about the best base. The last group, exercises 24 to 28, goes with the computation of logarithms: 24 moves the method of eq. 1.2.2(18) to base $2$, 25 and 26 give a second method with shifts and additions and its error, 27 is the error bound of the squaring method, whose first form is proved in this chapter, and 28 is the matching method for the power $b^x$.
+Exercises 1.2.2-1 to 4 take a minute each and are worth doing first, because each one tests a fine point of a definition: that there is no smallest positive rational, the ban on a tail of nines, and the meaning of a negative exponent. The rules of the logarithm become automatic only with practice, and exercises 15 to 18, 20 and 21 supply it; exercise 18 is the place to notice that a change of base gives the factor $1/\lg 8 = 1/3$. The proofs of this chapter are best tested on the exercises that ask for them, so try exercise 7 (the integer laws), exercise 9 (rational exponents), exercise 13 (the bound that squeezes a real power) and exercise 8 (roots, built digit by digit) before reading the proofs above; exercise 8 asks for a proof different from the one given here. Exercise 11 is the one to do after Example C1.1.2.2.11, since it turns the remark about $1.999$ and $2.000$ into a count of digits. Exercise 22 shows why $\lg x$ is close to $\ln x + \log_{10} x$, and exercise 23 proves the rule for a product a second time, from the area under $1/u$. Exercise 27 is the error analysis given at the end of the algorithm, with separate bounds for rounding down and up; exercise 24 moves the squaring method to base $2$, and exercises 25, 26 and 28 lead further, to methods for logarithms and powers that use only shifts, additions and subtractions, in the line of Briggs described in the notes.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
@@ -381,13 +388,13 @@ Start with exercises 1.2.2-1 to 4, which are quick checks of the definitions: th
 
 ### Lean
 
-The Lean file for this section states the bounds of eq. (2), the laws of exponents, the logarithm rules, the bound of eq. (16), and the invariant of eq. (19), and it defines the loop of eq. (18). It works inside Mathlib's real numbers, so several definitions of the handbook are replaced by Mathlib's, and the differences matter when the Lean statement is read as a proof of the book's claim.
+The Lean file for this section proves the bounds of eq. (2), the laws of exponents for integer and for real exponents, the existence and uniqueness of positive roots, the rules of the logarithm, the bound of eq. (16) and the invariant of eq. (19), and it defines the loop of eq. (18). It works with the real numbers, powers and logarithms of Mathlib, which are built differently from those of this chapter, so each statement has to be read with that difference in mind.
 
-For the powers, Mathlib's real power is defined through the exponential and the logarithm, not by the squeeze of eq. (7). Lean therefore proves that this power lies between the two bounds of the squeeze, and that the integer power agrees with the recursion of eq. (4), but it does not state that only one number lies between all the bounds, so it does not state the definition of the book in full. In the same way the logarithm is Mathlib's, defined as a quotient of natural logarithms, and Lean states that power and logarithm are inverse, without stating existence and uniqueness as such. The rules for the logarithm of a product and of a power are proved for every base and every positive argument, which is more general than the handbook's $b > 0$, $b \ne 1$. Mathlib's natural logarithm is defined for all nonzero reals through the absolute value, and $\log 0 = 0$, so each statement keeps the hypothesis $0 < x$ where it matters.
+Mathlib defines the real power of a positive base as $b^x = e^{x \ln b}$, not by the squeeze of eq. (7). Lean proves that this power lies between the two bounds of the squeeze and that the integer power agrees with the recursion of eq. (4), but it does not prove that only one number lies between all the bounds, so the definition of the book is not proved equivalent in full. Mathlib's logarithm to the base $b$ is the quotient $\ln x/\ln b$, and Lean proves that it inverts the power, without stating existence and uniqueness as separate facts. The rules for the logarithm of a product and of a power hold in Lean for every base $b$, which is more than the handbook's $b > 0$, $b \ne 1$ allows, because both sides are divided by the same number $\ln b$ and Mathlib takes a quotient by $0$ to be $0$. Mathlib's natural logarithm is defined at every real number, with the value $\ln|x|$ at a negative $x$ and the value $0$ at $0$, so each statement keeps the hypothesis $0 < x$ where it matters.
 
-Three statements are weaker than the text. For eq. (2), Lean has the two bounds with $\lfloor 10^k x \rfloor / 10^k$ and not the uniqueness of the expansion. For eq. (16), it gives the integer $m = \lfloor 10^k x \rfloor$ with the two bounds and does not say that $m$ is the only such integer. For eq. (17), it states the bound $0 \le \log_{10} x - s_k < 2^{-k}$ that eq. (19) yields, where $s_k$ is the sum of $n$ and the first $k$ bits, and it does not define the infinite expansion. The invariant of eq. (19) is stated twice, once from a start value $x_0$ in $[1, 10)$ and once in the form of the book with $x_0 = x/10^n$.
+Three more statements are weaker than the text. For eq. (2), Lean has the two bounds with $\lfloor 10^k x \rfloor / 10^k$ and not the uniqueness of the expansion. For eq. (16), it gives the integer $m = \lfloor 10^k x \rfloor$ with the two bounds and does not say that $m$ is the only such integer. For eq. (17), it states the bound $0 \le \log_{10} x - s_k < 2^{-k}$ that eq. (19) yields, where $s_k$ is the sum of $n$ and the first $k$ bits, and it does not define the infinite expansion. The invariant of eq. (19) is stated twice, once from a start value $x_0$ in $[1, 10)$ and once in the form of the book with $x_0 = x/10^n$.
 
-The loop of eq. (18) works on real numbers, so it is not computable and has no run with `#eval`. The number systems and intervals, the expansion of eq. (1) with its uniqueness, and the two numerical facts of eqs. (8) and (10) are not stated in Lean at all. Exercises 1 to 4, 7 to 23, 29 and 30 have statements and solutions in the Lean repository, and the table gives the name of each solved theorem; exercises 5, 6 and 24 to 28 have none.
+The loop of eq. (18) works on exact real numbers, so Lean cannot run it on an example such as the run for $x = 3$ above. The number systems and intervals, the expansion of eq. (1) with its uniqueness, and the two numerical facts of eqs. (8) and (10) are not stated in Lean at all. Exercises 1 to 4, 7 to 23, 29 and 30 have statements and solutions in the Lean repository, and the table gives the name of each solved theorem; exercises 5, 6 and 24 to 28 have none.
 
 ### Notes and history
 
