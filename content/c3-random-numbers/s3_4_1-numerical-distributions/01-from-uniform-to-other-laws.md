@@ -15,23 +15,23 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A computer supplies one kind of randomness, independent numbers uniform on $[0,1)$, and a program usually wants something else: a choice among a few cases, a normal deviate, an exponential waiting time, a Poisson count. Section 3.4.1 shows how to manufacture each of these from the uniform source, and the question that decides between methods is always the same: how many uniform numbers, logarithms and square roots does one output cost. The section treats a choice among finitely many values (including Walker's alias method), the two general devices for a continuous law (inverting the distribution function and rejection), the normal law by four methods (polar, rectangle-wedge-tail, odd-even and ratio), and the exponential, gamma and integer laws (binomial, Poisson, geometric). It needs the laws of Section 3.3.1 only through the word "uniform", and Section 3.4.2 uses its random integers.
+A computer supplies independent numbers uniform on $[0,1)$, and a program usually wants something else: a choice among a few cases, a normal deviate, an exponential waiting time, a Poisson count. Section 3.4.1 makes each of these from the uniform source, and methods are compared by what one output costs in uniform numbers, logarithms and square roots. The section treats a choice among finitely many values (including Walker's alias method), the two general devices for a continuous law (inverting the distribution function and rejection), the normal law by four methods (polar, rectangle-wedge-tail, odd-even and ratio), and the exponential, gamma and integer laws (binomial, Poisson, geometric). It needs the laws of Section 3.3.1 only through the word "uniform", and Section 3.4.2 uses its random integers.
 
 ### The ideas
 
-The cleanest transformation is the one that costs a single uniform number: if $F$ is a distribution function, then $F^{-1}(U)$ has the law $F$. It is exact, but it needs $F^{-1}$ in a usable form, and for most laws of interest (the normal law is the standard example) no such form exists. Something else is needed.
+The cleanest transformation is the one that costs a single uniform number: if $F$ is a distribution function, then $F^{-1}(U)$ has the law $F$. It is exact, but it needs $F^{-1}$ in a usable form, and for most laws of interest (the normal law is the standard example) no such form exists.
 
-A picture helps. A point that is uniform in a region of the plane has a first coordinate whose density is the length of the vertical cut of the region, so a density and a region under its graph carry the same information. To sample a density it is therefore enough to sample points uniformly under its graph, and that can be done by throwing points into a simple region that contains the graph and keeping those that fall under it. This is the rejection method. The polar method and the ratio method are two cleverly chosen regions, one a disc in the plane of two normal coordinates and the other a region in the plane of $(u,v)$ whose ratio $v/u$ is the deviate.
+A point that is uniform in a region of the plane has a first coordinate whose density is the length of the vertical cut of the region, so to sample a density it is enough to sample a point uniformly under its graph. That can be done by throwing points into a simple region that contains the graph and keeping those that fall under it, which is the rejection method. The polar method and the ratio method are two choices of region: a disc, and a region of the $(u,v)$ plane whose ratio $v/u$ is the deviate.
 
 A second idea is to cut a law into easy parts. A density of the form $\sum_ip_if_i$ is sampled by choosing $i$ with probability $p_i$ and then sampling $f_i$. The rectangle-wedge-tail method slices the half-normal density into rectangles (sampled uniformly), wedges (nearly linear, sampled by a cheap comparison) and a tail. Walker's alias method does the same for a finite law: it cuts $k$ probabilities into $k$ pieces of equal size, each holding at most two values, so that one uniform number and one comparison suffice.
 
-A third idea removes the transcendental functions. A rejection test $U\le e^{-h}$ seems to need an exponential, but the length of a decreasing chain of uniform numbers has an even length with probability exactly $e^{-h}$, and a chain needs only comparisons. Carried further, the exponential law itself can be produced from comparisons and a short table of constants.
+A third idea removes the transcendental functions. A rejection test $U\le e^{-h}$ seems to need an exponential, but a decreasing chain of uniform numbers below $h$ has even length with probability exactly $e^{-h}$, and a chain needs only comparisons. Carried further, the exponential law itself comes from comparisons and a short table of constants.
 
-Every method has a price, the mean number of uniform numbers per output together with the logarithms, square roots and table lookups, and the means below are computed exactly and set beside simulations. Each simulation drew $300\,000$ outputs, unless the text says otherwise, from a Mersenne Twister started afresh as `random.Random(341)`. To test a simulated law against the exact one, a continuous law was cut into $k$ cells of equal probability (the cell of $x$ is $\lfloor kF(x)\rfloor$), a discrete law into the classes named in the text with the tail in the last class, and a chi-square statistic was formed. A $p$-value that is not small means that the sample gives no reason to doubt the law.
+The price of a method is the mean number of uniform numbers per output, with the logarithms, square roots and table lookups; the means below are exact and stand beside simulations. Each simulation draws $300\,000$ outputs, unless the text says otherwise, from a fresh Mersenne Twister `random.Random(341)`. Its law is compared with the exact one by a chi-square statistic: a continuous law in $k$ cells of equal probability (the cell of $x$ is $\lfloor kF(x)\rfloor$), a discrete law in the classes named in the text, the last class holding the tail. A $p$-value that is not small gives no reason to doubt the law.
 
 ### Definitions, results and proofs
 
-The first result covers continuous and finite laws in one statement, and it is the basis of the table search for a finite law.
+The inverse needs care where $F$ jumps or stays flat, so the theorem defines it by an infimum, and then one statement serves continuous and finite laws alike.
 
 **Theorem C3.3.4.1.1 (the inverse of the distribution function, TAOCP Section 3.4.1).** Let $F$ be a distribution function, that is, non-decreasing, right continuous, with limits $0$ and $1$. For $0<u<1$ put $F^{-1}(u)=\inf\{x:F(x)\ge u\}$. If $U$ is uniform on $(0,1)$, then $X=F^{-1}(U)$ satisfies $\Pr(X\le x)=F(x)$ for every $x$.
 
@@ -55,7 +55,7 @@ Let $f(x)=\sqrt{2/\pi}\,e^{-x^2/2}$ for $x>0$ (the half-normal law) and $g(x)=e^
 
 *Proof.* Look at one round first. For a set $B$, $\Pr(Y\in B\text{ and accept})=\int_Bg(y)\frac{f(y)}{c\,g(y)}dy=\frac1c\int_Bf$, because given $Y=y$ the acceptance probability is $\Pr(U\le f(y)/(cg(y)))=f(y)/(cg(y))\le1$. With $B$ the whole set the acceptance probability of a round is $1/c$. The rounds are independent, so the first accepted round is number $r$ with probability $(1-1/c)^{r-1}/c$, and its mean is $c$. The law of $X$ is the law of $Y$ in an accepted round: $\Pr(X\in B)=\frac{\frac1c\int_Bf}{1/c}=\int_Bf$. $\blacksquare$
 
-The remaining laws of the section are built from these two devices and from sums of exponential deviates. Four of them are fixed here.
+Four more laws of the section need names before their generators can be given.
 
 **Definition C3.3.4.1.3 (the beta, binomial, Poisson and geometric laws, TAOCP Section 3.4.1).** The beta law with parameters $a,b>0$ has the density $x^{a-1}(1-x)^{b-1}/B(a,b)$ on $(0,1)$. The binomial law $(t,p)$ gives $n$ the probability $\binom tnp^n(1-p)^{t-n}$ for $0\le n\le t$. The Poisson law with mean $\mu$ gives $n\ge0$ the probability $e^{-\mu}\mu^n/n!$. The geometric law with success probability $p$ gives $n\ge1$ the probability $p(1-p)^{n-1}$.
 
@@ -63,9 +63,9 @@ Node: 3.4.1-def-others · Lean: not yet stated
 
 Each of these has a short generator. The binomial law is the number of successes in $t$ independent trials of probability $p$, so draw $t$ uniform numbers and count those below $p$. The geometric law is the number of trials up to and including the first success, and $X=\lceil\ln U/\ln(1-p)\rceil$ produces it (Exercise 3.4.1-17 studies the law). The Poisson and beta laws need the two theorems that follow.
 
-The binomial law $(6,0.3)$ by $6$ comparisons per output, $300\,000$ outputs, in the classes $0$ to $6$, gave chi-square $4.7$ on $6$ degrees of freedom, $p=0.579$. The geometric law with $p=0.3$ by the logarithm, in the classes $1$ to $11$ and $\ge12$, gave $12.7$ on $11$ degrees of freedom, $p=0.311$.
+For the binomial law $(6,0.3)$, made by $6$ comparisons per output, $300\,000$ outputs in the classes $0$ to $6$ gave chi-square $4.7$ on $6$ degrees of freedom, $p=0.579$. For the geometric law with $p=0.3$, made by the logarithm, the classes $1$ to $11$ and $\ge12$ gave $12.7$ on $11$ degrees of freedom, $p=0.311$.
 
-The Poisson law first. Its generator multiplies uniform numbers until the product falls below $e^{-\mu}$, and the proof reads the product as a clock.
+The Poisson generator multiplies uniform numbers until the product falls below $e^{-\mu}$, and the proof reads the product as a clock.
 
 **Theorem C3.3.4.1.4 (the Poisson law by a product, TAOCP Section 3.4.1).** Let $U_1,U_2,\ldots$ be independent uniform numbers and $N$ the largest $n\ge0$ with $U_1U_2\cdots U_n>e^{-\mu}$ (the empty product is $1$). Then $N$ has the Poisson law with mean $\mu$. The mean number of uniform numbers used is $\mu+1$.
 
@@ -77,7 +77,7 @@ Take $\mu=0.7$, so $e^{-\mu}=0.4966$. The numbers $0.83,0.61,0.52$ give the prod
 
 *Proof.* The proof compares two functions of $\mu$ that have the same derivative and the same value at $0$. The variable $S_n=E_1+\cdots+E_n$ with $E_i=-\ln U_i$ has the density $x^{n-1}e^{-x}/(n-1)!$: the exponential law has the density $e^{-x}$, and the density of a sum is the convolution, which gives this form by induction. Put $G_n(\mu)=\Pr(S_n<\mu)=\int_0^\mu x^{n-1}e^{-x}dx/(n-1)!$. Then $N\ge n$ iff $S_n<\mu$, so $\Pr(N\ge n)=G_n(\mu)$. Let $H_n(\mu)=\sum_{k\ge n}e^{-\mu}\mu^k/k!$. Its derivative is $\sum_{k\ge n}\big(-e^{-\mu}\mu^k/k!+e^{-\mu}\mu^{k-1}/(k-1)!\big)=e^{-\mu}\mu^{n-1}/(n-1)!$, because the sum telescopes. This equals $G_n'(\mu)$, and $G_n(0)=H_n(0)=0$ for $n\ge1$, so $G_n=H_n$. Therefore $\Pr(N=n)=\Pr(N\ge n)-\Pr(N\ge n+1)=e^{-\mu}\mu^n/n!$. The number of uniform numbers is $N+1$, with mean $\mu+1$. $\blacksquare$
 
-For the beta law the same idea of reading structure off a sum applies, now with a change of variables.
+The beta law comes from two gamma deviates, by way of their sum and their ratio.
 
 **Theorem C3.3.4.1.5 (the beta law from two gamma deviates, TAOCP Section 3.4.1).** Let $X$ and $Y$ be independent with the gamma densities $x^{a-1}e^{-x}/\Gamma(a)$ and $y^{b-1}e^{-y}/\Gamma(b)$ on $(0,\infty)$. Then $X/(X+Y)$ has the beta law with parameters $a,b$, and it is independent of $X+Y$.
 
@@ -91,9 +91,7 @@ For $a=2$, $b=3$ take the uniform numbers $0.5,0.8$ for $X=-\ln(0.5\cdot0.8)=0.9
 
 ### Algorithms and programs
 
-The normal law comes first, because it tests the general devices hardest: the polar and ratio methods choose a region, the rectangle-wedge-tail method cuts the density, and the odd-even method avoids every transcendental function. Numbers in the runs are rounded to four places.
-
-The polar method is the quickest to understand, because the plane does the work.
+The normal law comes first, by four methods that between them use all three ideas: the polar and ratio methods choose a region, the rectangle-wedge-tail method cuts the density, and the odd-even method avoids every transcendental function. Numbers in the runs are rounded to four places.
 
 **Algorithm C3.3.4.1.6 (the polar method for normal deviates, TAOCP Algorithm 3.4.1P).** Input: a source of uniform numbers. Output: two independent normal deviates with mean $0$ and variance $1$.
 
@@ -110,7 +108,7 @@ F <- sqrt(-2 ln(S) / S)
 return (V1 F, V2 F)
 ```
 
-In a run, the first pair of uniform numbers is $(0.95,0.90)$, so $V_1=0.90$, $V_2=0.80$ and $S=1.45\ge1$: the point lies outside the disc and is rejected. The second pair is $(0.62,0.35)$, with $V_1=0.24$, $V_2=-0.30$, $S=0.1476$, $F=\sqrt{-2\ln0.1476/0.1476}=5.0916$, and the output is $(1.2220,-1.5275)$. As a check on the output, $1.2220^2+1.5275^2=3.8265=-2\ln0.1476$, as the construction requires.
+In a run, the first pair of uniform numbers is $(0.95,0.90)$, so $V_1=0.90$, $V_2=0.80$ and $S=1.45\ge1$: the point lies outside the disc and is rejected. The second pair is $(0.62,0.35)$, with $V_1=0.24$, $V_2=-0.30$, $S=0.1476$, $F=\sqrt{-2\ln0.1476/0.1476}=5.0916$, and the output is $(1.2220,-1.5275)$. As a check, $1.2220^2+1.5275^2=3.8265=-2\ln0.1476$, the squared length that the construction prescribes.
 
 The correctness proof follows the three steps of the idea. In a round, $(V_1,V_2)$ is uniform in the square $[-1,1)^2$, so given $S<1$ it is uniform in the unit disc. In polar coordinates $(r,\theta)$ the area element is $r\,dr\,d\theta$, so the density of $(r,\theta)$ on the disc is $r/\pi$ on $0\le r\le1$, $0\le\theta<2\pi$. This is a product, so $r$ and $\theta$ are independent, $\theta$ is uniform, and $S=r^2$ has $\Pr(S\le s)=s$: it is uniform on $(0,1)$. Put $R^2=-2\ln S$. Then $\Pr(R^2>t)=\Pr(S<e^{-t/2})=e^{-t/2}$, so $R$ has the density $re^{-r^2/2}$ on $r>0$. The output is $(R\cos\theta,R\sin\theta)$, since $V_1/\sqrt S=\cos\theta$. The pair $(R,\theta)$ has the density $re^{-r^2/2}/(2\pi)$, and the area element $r\,dr\,d\theta=dx\,dy$ turns this into $\frac1{2\pi}e^{-(x^2+y^2)/2}$ on the plane, which is the product of two normal densities. $\blacksquare$
 
@@ -233,7 +231,7 @@ For correctness, the interval $[a_{j-1},a_j)$ has the half-normal mass $2^{-j}$ 
 
 With $t=30$ the exact mean number of rounds of the repeat loop is $1.1620$, and the mean number of uniform numbers in the loop is $2.5395$, plus the random bits of the choice of $j$ (about $2$). A simulation of $300\,000$ outputs, with one uniform number for each bit, used $1.1611$ rounds and $2.5384$ uniform numbers in the loop per output and gave chi-square $17.7$ on $19$ degrees of freedom against the half-normal law, $p=0.545$.
 
-The same two ideas, a split by powers of $2$ and a minimum of uniform numbers, give the exponential law without a logarithm.
+A split by powers of $2$, as in the odd-even method, together with minima of uniform numbers gives the exponential law without a logarithm.
 
 **Algorithm C3.3.4.1.11 (the exponential law with a few comparisons, TAOCP Algorithm 3.4.1S).** Input: a mean $\mu$ and the table $Q_k=\frac{\ln2}{1!}+\cdots+\frac{(\ln2)^k}{k!}$. Output: an exponential deviate with mean $\mu$.
 
@@ -299,7 +297,7 @@ if v < P_j: return j
 return Y_j
 ```
 
-Take $k=5$ and $p=(7,1,5,6,1)/20$, so $q=(\frac74,\frac14,\frac54,\frac32,\frac14)$. One table for this law is $P=(1,\frac14,\frac14,\frac34,\frac14)$ and $Y=(0,2,0,2,3)$; the entry $Y_0$ is never used, since $P_0=1$. Adding up where each value appears shows that the table is exact: The value $0$ comes from its own cell and from the cell $2$, with the probability $\frac15\big(1+\frac34\big)=\frac7{20}$. The value $2$ comes from its own cell and from the cells $1$ and $3$, with $\frac15\big(\frac14+\frac34+\frac14\big)=\frac5{20}$. The value $3$ gets $\frac15\big(\frac34+\frac34\big)=\frac6{20}$, and the values $1$ and $4$ get $\frac15\cdot\frac14=\frac1{20}$ each. Sampling with $U=0.83$ gives $u=4.15$, $j=4$ and $v=0.15<\frac14$, so the output is $4$. With $U=0.47$, $u=2.35$, $j=2$ and $v=0.35\ge\frac14$, so the output is $Y_2=0$.
+Take $k=5$ and $p=(7,1,5,6,1)/20$, so $q=(\frac74,\frac14,\frac54,\frac32,\frac14)$. One table for this law is $P=(1,\frac14,\frac14,\frac34,\frac14)$ and $Y=(0,2,0,2,3)$; the entry $Y_0$ is never used, since $P_0=1$. Adding up where each value appears shows that the table is exact. The value $0$ comes from its own cell and from the cell $2$, with the probability $\frac15\big(1+\frac34\big)=\frac7{20}$. The value $2$ comes from its own cell and from the cells $1$ and $3$, with $\frac15\big(\frac14+\frac34+\frac14\big)=\frac5{20}$. The value $3$ gets $\frac15\big(\frac34+\frac34\big)=\frac6{20}$, and the values $1$ and $4$ get $\frac15\cdot\frac14=\frac1{20}$ each. Sampling with $U=0.83$ gives $u=4.15$, $j=4$ and $v=0.15<\frac14$, so the output is $4$. With $U=0.47$, $u=2.35$, $j=2$ and $v=0.35\ge\frac14$, so the output is $Y_2=0$.
 
 The cell $j=\lfloor kU\rfloor$ is uniform on $\{0,\ldots,k-1\}$, and given $j$ the fraction $v$ is uniform on $[0,1)$. So the sampler returns $i$ with the probability $\frac1k\big(P_i+\sum_{j:Y_j=i}(1-P_j)\big)$, and the output has the law $p$ exactly when this sum is $q_i=kp_i$ for every $i$. Exercise 3.4.1-7 builds tables that meet this condition. A simulation of $300\,000$ draws with the table above gave chi-square $2.2$ on $4$ degrees of freedom, $p=0.693$. $\blacksquare$
 
@@ -307,7 +305,7 @@ The tables take $O(k)$ operations, once. Each draw then uses one uniform number,
 
 ### Costs and comparisons
 
-The table puts the costs side by side; each row is exact or comes from an integral, and the simulations above agree with it.
+Each row of the table is exact or comes from an integral, and the simulations above agree with it.
 
 | Method | Uniform numbers per output | Other work per output |
 |---|---|---|
@@ -325,7 +323,7 @@ The best choice depends on the machine: a method with a table and comparisons wi
 
 ### The exercises
 
-Do the exercises in the order of the table. Exercises 3.4.1-1 to 3.4.1-4 use uniform numbers directly and through the maximum of two of them, and make a good start. Exercises 3.4.1-5 to 3.4.1-8 treat mixtures, a rejection loop and the alias method, and Exercise 3.4.1-7 supplies the tables that Algorithm C3.3.4.1.13 assumes. Exercises 3.4.1-9 to 3.4.1-12 prove the facts that the rectangle-wedge-tail and odd-even methods rest on, so they are the natural companions of those two algorithms. Exercises 3.4.1-13 to 3.4.1-15 treat linear maps and sums of normal and other deviates. Exercises 3.4.1-16 to 3.4.1-19 give gamma, geometric and negative binomial deviates, and Exercises 3.4.1-20 and 3.4.1-21 count the cost of the ratio method with the sharper tests. The later exercises extend the methods to other laws and to points on an ellipsoid.
+Start with Exercises 3.4.1-1 to 3.4.1-4, which use uniform numbers directly and through the maximum of two of them. Exercise 3.4.1-7 builds the tables that Algorithm C3.3.4.1.13 assumes, and Exercises 3.4.1-9 to 3.4.1-12 prove the facts on which the rectangle-wedge-tail and odd-even methods rest. Exercises 3.4.1-5, 3.4.1-6 and 3.4.1-8 treat mixtures and a rejection loop, Exercises 3.4.1-13 to 3.4.1-15 linear maps and sums of deviates, and Exercises 3.4.1-16 to 3.4.1-19 gamma, geometric and negative binomial deviates. Exercises 3.4.1-20 and 3.4.1-21 count the cost of the ratio method with the sharper tests, and the later exercises lead to other laws and to points on an ellipsoid.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
@@ -365,10 +363,10 @@ Do the exercises in the order of the table. Exercises 3.4.1-1 to 3.4.1-4 use uni
 
 ### Lean
 
-The arguments of this chapter concern densities, integrals and independent real random variables, so a Lean statement of the continuous results (the inverse method, rejection, the polar and ratio methods) would need measure theory, and the proofs above stand without a formal counterpart. The finite parts are the natural ones to formalize first: that an alias table is exact for given rational probabilities, which is the sum check of the worked run in general, and that the parity chain of Algorithm C3.3.4.1.10 has probability $e^{-h}$, which is a power series identity.
+No result of this chapter is stated in Lean. The continuous results (the inverse method, rejection, the polar and ratio methods) concern densities and independent real random variables and would need measure theory, so the proofs above stand without a formal counterpart. The finite parts come first: that an alias table is exact for given rational probabilities, which is the sum check of the worked run in general, and that the parity chain of Algorithm C3.3.4.1.10 has probability $e^{-h}$, a power series identity.
 
 ### Notes and history
 
 The rejection method goes back to von Neumann: it first appears in a letter of his from May 1947, of which a facsimile was printed in 1987 in a special issue of *Los Alamos Science* in memory of Stanislaw Ulam. The rectangle-wedge-tail method is due to Marsaglia, the odd-even method to Forsythe with a better choice of intervals by Ahrens and Dieter, the ratio method to Kinderman and Monahan, the polar method to Box, Muller and Marsaglia, and the alias method to Walker.
 
-Two facts are left to exercises of the section: the tail loop of the rectangle-wedge-tail method (Exercise 3.4.1-11) and the existence and construction of the alias tables (Exercise 3.4.1-7). The six-strip version of the rectangle-wedge-tail method is a simplification for hand work, and the $32$-cell constants of the book come from the construction of Exercise 3.4.1-10. Every simulation quoted here drew its uniform numbers from a Mersenne Twister started afresh with seed $341$, so the simulations test the algorithms and not the generators of Section 3.2.
+Two facts are left to exercises of the section: the tail loop of the rectangle-wedge-tail method (Exercise 3.4.1-11) and the existence and construction of the alias tables (Exercise 3.4.1-7). The six-strip version of the rectangle-wedge-tail method is a simplification for hand work, and the $32$-cell constants of the book come from the construction of Exercise 3.4.1-10. Since the simulations draw from a Mersenne Twister, they test the algorithms and not the generators of Section 3.2.

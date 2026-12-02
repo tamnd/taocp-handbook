@@ -19,9 +19,9 @@ What should it mean for an infinite sequence to be random? Section 3.5 of TAOCP 
 
 ### The ideas
 
-A definition that looks only at limiting frequencies of tuples, as R1 does, says nothing about the beginning of a sequence, so it accepts a sequence whose first million terms are all zero. The natural repair is to demand every property that a typical sequence has, but that is far too much: for any given sequence, "differs from this sequence somewhere" holds with probability one, and the given sequence fails it. Demanding that every subsequence be $\infty$-distributed fails for a similar reason, since every sequence of reals has a monotone subsequence, and a monotone subsequence converges and cannot be spread over $[0,1)$.
+A definition that looks only at limiting frequencies of tuples, as R1 does, says nothing about the beginning of a sequence, so it accepts a sequence whose first million terms are all zero. A first repair is to demand every property that a typical sequence has, but that is far too much: for any given sequence, "differs from this sequence somewhere" holds with probability one, and the given sequence fails it. Demanding that every subsequence be $\infty$-distributed fails for a similar reason, since every sequence of reals has a monotone subsequence, and a monotone subsequence converges and cannot be spread over $[0,1)$.
 
-What goes wrong in both cases is that the selection may look at the terms it selects. The cure is to let only subsequences chosen without looking at the term itself count, and to make the selection effective, so that only countably many selections remain. There are countably many algorithms and uncountably many sequences, so a sequence can pass every computable test; the price is that such a sequence cannot itself be computable.
+In both cases the test is chosen with the sequence in view: the property names the sequence, and the monotone subsequence is picked by looking at its terms. The cure is to let only subsequences chosen without looking at the term itself count, and to make the selection effective, so that only countably many selections remain. There are countably many algorithms and uncountably many sequences, so a sequence can pass every computable test; the price is that such a sequence cannot itself be computable.
 
 Finally, a construction shows that the demands can be met for any finite list of rules. The next term is placed in the cell that the rules indicate, where a cell records which subsequences the term will join, and its value is the next element of a perfectly balanced sequence assigned to that cell. Every selected subsequence is then a union of balanced pieces.
 
@@ -89,7 +89,7 @@ The definition quantifies over all properties, including those that mention one 
 
 Node: none · Lean: not yet stated
 
-The proof uses the easy infinite form of the lemma of Erdős and Szekeres: every infinite sequence of reals has a monotone subsequence.
+The proof uses the easy infinite form of the lemma of Erdős and Szekeres: every infinite sequence of reals has a monotone subsequence. In the sequence $0.5,0.2,0.8,0.1,0.9,0.3,\ldots$ the terms $0.5,0.8,0.9,\ldots$, each the first later term larger than the one before, increase.
 
 *Proof.* Every infinite sequence of reals has an infinite monotone subsequence: call an index $n$ a peak if $U_n\ge U_m$ for all $m>n$. If there are infinitely many peaks they form a non-increasing subsequence. Otherwise after the last peak every index $n$ has some later $m$ with $U_m>U_n$, and one builds a strictly increasing subsequence. A bounded monotone subsequence converges to a limit $L$. If it were $1$-distributed, the frequency of its terms in $[0,x)$ would be $x$ for every $x$; but for $x\ne L$ the terms are eventually all below $x$ or all at least $x$, so the frequency is $0$ or $1$, not $x$ for $0<x<1$. $\blacksquare$
 
@@ -139,7 +139,7 @@ Correctness is the theorem that follows. Each term costs $m$ rule evaluations an
 
 Node: Theorem 3.5W · Lean: not yet stated
 
-The infinite form in the book handles countably many rules by deepening the cell structure as $n$ grows, and it is quoted here without proof.
+The infinite form in the book handles countably many rules by deepening the cell structure as $n$ grows and letting each cell of depth $r$ take a fixed quota of terms before the next rule is consulted. It is quoted here without proof.
 
 In the run above, $m=2$ and the bound is $2^{m-1}=2$. Over all prefixes of the $4000$ terms and all dyadic intervals with $r\le4$, the largest deviation is $\frac{15}8$ for each of the two selected subsequences, close to the bound, and at the end of the run it is $1$. A second run uses three rules (all terms, even $n$, and $U_{n-1}<\frac12$) for $6000$ terms, with the bound $2^{3-1}=4$. With $r\le3$ the largest deviations over all prefixes are $\frac{27}8$, $\frac74$ and $\frac74$ for the three selected subsequences, and the deviations at the end of the run are $2$, $1$ and $1$.
 

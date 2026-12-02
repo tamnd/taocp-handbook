@@ -57,7 +57,7 @@ Node: Definition 3.5C · Lean: not yet stated
 
 The conditions are not redundant: Proposition C3.3.5.13 gives a sequence that is $1$-distributed and not $2$-distributed. Theorem C3.3.5.11 quotes the existence of $\infty$-distributed sequences.
 
-The order $k$ is monotone, as it should be.
+A higher order is a stronger condition.
 
 **Proposition C3.3.5.4 (lower orders, TAOCP remark after Definition 3.5B).** A $k$-distributed sequence is $j$-distributed for $1\le j\le k$.
 
@@ -109,7 +109,7 @@ The pair $(U_j,U_{j+k})$ is a function of the window of length $k+1$, so order $
 
 *Proof.* The idea is to read each sum in $C$ as an average of a function of the window. By Theorem C3.3.5.6 with $f=x_1x_{k+1}$, $f=x_1$, $f=x_{k+1}$, $f=x_1^2$, $f=x_{k+1}^2$ the averages tend to $\frac14,\frac12,\frac12,\frac13,\frac13$. Dividing numerator and denominator by $N^2$, the numerator tends to $\frac14-\frac14=0$ and the denominator to $\frac13-\frac14=\frac1{12}>0$. $\blacksquare$
 
-The remaining results concern subsequences and existence, and they are quoted. A subsequence along an arithmetic progression of indices is the natural question: does an $\infty$-distributed sequence stay $\infty$-distributed when only every $m$th term is kept?
+The remaining results concern subsequences and existence, and they are quoted. The first question concerns a subsequence along an arithmetic progression of indices: does an $\infty$-distributed sequence stay $\infty$-distributed when only every $m$th term is kept?
 
 **Theorem C3.3.5.9 (residue classes, Niven and Zuckerman, TAOCP Theorem 3.5C).** An $\infty$-distributed sequence is $(m,k)$-distributed for all positive integers $m$ and $k$, where $(m,k)$-distributed means that for every residue $j$ and every box $B$ as above, $\Pr(U_n,\ldots,U_{n+k-1}\in B\text{ and }n\equiv j\pmod m)=\mathrm{vol}(B)/m$.
 
@@ -165,7 +165,7 @@ The properties of this sequence are the main example of the file: it is as equid
 
 Node: none · Lean: not yet stated
 
-For every $n<5000$ and $r\le7$ the largest deviation $|\nu-n/2^r|$ is $\frac{127}{128}\le1$. In the box $[0,\frac12)\times[\frac12,1)$ the pairs $(V_n,V_{n+1})$ lie $2048$ times among the first $4095$ pairs, the frequency $0.5001$ against $0.25$.
+A direct count agrees with both claims. For every $n<5000$ and $r\le7$ the largest deviation $|\nu-n/2^r|$ is $\frac{127}{128}\le1$. In the box $[0,\frac12)\times[\frac12,1)$ the pairs $(V_n,V_{n+1})$ lie $2048$ times among the first $4095$ pairs, the frequency $0.5001$ against $0.25$.
 
 *Proof.* The count of a cell is a count of residues, and the pairs fail by parity. The cell with the binary prefix $b_1\ldots b_r$ contains $V_k$ exactly when the low $r$ bits of $k$ are $b_r\ldots b_1$, that is, when $k\equiv c\pmod{2^r}$ for one residue $c$. In $\{0,\ldots,n-1\}$ the number of such $k$ is $\lfloor n/2^r\rfloor$ or $\lfloor n/2^r\rfloor+1$, so the deviation from $n/2^r$ is less than $1$. Theorem C3.3.5.5 with $k=1$ gives equidistribution. For the pairs: $V_n<\frac12$ exactly when the low bit of $n$ is $0$, and then $n+1$ is odd, so $V_{n+1}\ge\frac12$. Thus $V_n<\frac12\le V_{n+1}$ for every even $n$ and for no odd $n$, and the frequency of the box $[0,\frac12)\times[\frac12,1)$ is $\frac12$, not $\frac14$. $\blacksquare$
 
@@ -175,7 +175,7 @@ The table of the $44$ exercises of Section 3.5 closes the third file of this sec
 
 ### Lean
 
-The arguments of this file are limits of frequencies and Riemann integrals, so a Lean statement would need a theory of densities of sets of integers, and no result has one. The finite statements come first: the counting bound of Proposition C3.3.5.13 for each fixed $r$, and the sandwich step in the proof of Theorem C3.3.5.5.
+No result of this file is stated in Lean. Its arguments are limits of frequencies and Riemann integrals, so a Lean statement would need a theory of densities of sets of integers. The finite statements come first: the counting bound of Proposition C3.3.5.13 for each fixed $r$, and the sandwich step in the proof of Theorem C3.3.5.5.
 
 ### Notes and history
 

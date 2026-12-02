@@ -19,7 +19,7 @@ Two problems on finite sets ask for a uniform choice that is not a number. One i
 
 ### The ideas
 
-A sample is a subset and the records arrive in order, so the natural way to build it is to decide record by record whether to take it. The probability of taking record $t$ cannot be a constant: it must depend on how many records are already taken and how many remain, so that a sample that is behind in its count catches up. With the right rule the final subset is uniform, and each record ends in it with probability $n/N$, although the rule changes from record to record. Exercise 3.4.2-3 asks how both statements can hold; its solution is in X2.
+A sample is a subset and the records arrive in order, so it is built by deciding record by record whether to take it. The probability of taking record $t$ cannot be a constant: it must depend on how many records are already taken and how many remain, so that a sample that is behind in its count catches up. With the right rule the final subset is uniform, and each record ends in it with probability $n/N$, although the rule changes from record to record. Exercise 3.4.2-3 asks how both statements can hold; its solution is in X2.
 
 When $N$ is not known, the decisions cannot depend on how many records remain, and a different invariant takes over: after $t$ records, keep a uniform sample of those $t$. Record $t+1$ then enters with probability $n/(t+1)$ and, if it enters, takes the place of a random member of the sample, and the sample of the first $t+1$ records is uniform again.
 
@@ -35,11 +35,11 @@ An algorithm may take record $t$ with different probabilities along the way, so 
 
 Node: none · Lean: not yet stated
 
-A uniform sample contains every record with the probability $n/N$, because $\binom{N-1}{n-1}/\binom Nn=n/N$. The converse fails, which is why the definition speaks of subsets and not of single records.
+A uniform sample contains every record with the probability $n/N$, because $\binom{N-1}{n-1}/\binom Nn=n/N$. The converse fails: for $N=4$ and $n=2$, a choice of $\{1,2\}$ or $\{3,4\}$ with probability $\frac12$ each puts every record in the sample with probability $\frac12$ and never gives the other four subsets. So the definition speaks of subsets and not of single records.
 
 For $N=5$ and $n=2$ the sample space has $10$ subsets, each with the probability $\frac1{10}$, and record $4$ lies in $4$ of them, so it is chosen with probability $\frac4{10}=\frac25=n/N$. For $t=3$ the $6$ orders each have probability $\frac16$.
 
-The three algorithms below are correct in this sense, and the next theorem says so for all three at once.
+The next theorem proves the three algorithms below correct in this sense.
 
 **Theorem C3.3.4.2.2 (each sample and each shuffle is uniform, TAOCP Section 3.4.2).** (a) Selection sampling (Algorithm C3.3.4.2.4) gives a uniform sample of $n$ from $N$, and it never reads beyond record $N$. (b) Reservoir sampling (Algorithm C3.3.4.2.5) applied to a file of $T\ge n$ records gives a uniform sample of $n$ from $T$, whatever $T$ is. (c) The exchange shuffle (Algorithm C3.3.4.2.6) applied to $t$ objects gives a uniform permutation, provided the integers $k$ drawn are independent and uniform on their ranges.
 
@@ -70,8 +70,6 @@ For a $16$-bit state, $m=2^{16}=65\,536$, and $8!=40\,320<m$ but $9!=362\,880>m$
 *Proof.* The first $U$ determines all later $U$ by the recurrence. All $k$ are functions of the $U$, so the final order is a function of $U_1$. A function on a set of at most $m$ elements has at most $m$ values. $\blacksquare$
 
 ### Algorithms and programs
-
-The three algorithms follow the order of the ideas: selection sampling, reservoir sampling and the shuffle.
 
 **Algorithm C3.3.4.2.4 (selection sampling, TAOCP Algorithm 3.4.2S).** Input: a file of $N$ records in order and $0\le n\le N$. Output: the $n$ records of a uniform sample, in the order of the file.
 
@@ -136,7 +134,7 @@ Take $n=2$, a file of $9$ records, and the random integers $3,1,2,6,2,5,1$ for t
 | 8 | 5 | skip | (3, 5) | 5 |
 | 9 | 1 | stored in place 6, replaces entry 1 | (6, 5) | 6 |
 
-The reservoir holds the records $1,2,4,5,7,9$ in places $1$ to $6$. The final table points to places $5$ and $6$, so the sample is the records $7$ and $9$. Notice that the replaced records $4$ and $5$ stay in the reservoir, which is why its size $m$ grows even though the sample does not.
+The reservoir holds the records $1,2,4,5,7,9$ in places $1$ to $6$. The final table points to places $5$ and $6$, so the sample is the records $7$ and $9$. The replaced records $1,2,4,5$ stay in the reservoir, which is why its size $m$ grows to $6$ while the sample keeps $2$.
 
 By part (b) of Theorem C3.3.4.2.2 the table always points to a uniform $n$-subset of the records read. The records of the reservoir that no entry of $I$ points to are exactly the records that were replaced. The final pass keeps the $n$ pointed records, and the sort puts them in the order of the file.
 
@@ -165,17 +163,17 @@ Take $t=5$, $X=\mathrm{abcde}$ and the numbers $0.63,0.12,0.91,0.40$.
 | 3 | 0.91 | 3 | ebcad |
 | 2 | 0.40 | 1 | becad |
 
-The result is $\mathrm{becad}$. At $j=3$ the place $k=3=j$ and the exchange does nothing, which is a legitimate outcome that the shuffle must be able to produce. The index $k$ comes from the leading digits of $U$; Exercise 3.4.1-3 asks whether a remainder modulo $j$ would do as well.
+The result is $\mathrm{becad}$. At $j=3$ the place $k=3=j$ and the exchange does nothing. The index $k$ comes from the leading digits of $U$; Exercise 3.4.1-3 asks whether a remainder modulo $j$ would do as well.
 
 Correctness is part (c) of Theorem C3.3.4.2.2, and the invariant is this: before the step for $j$, the places $j+1,\ldots,t$ hold their final objects and the places $1,\ldots,j$ hold the other objects, so the exchange puts a uniformly chosen one of the remaining objects in place $j$. The cost is $t-1$ uniform numbers, $t-1$ multiplications and at most $t-1$ exchanges, in place.
 
-The listings of paths used for the examples of Theorem C3.3.4.2.2 check the three algorithms by hand, and the next item gathers them.
+Listing every path of a small case gives an exact check on all three algorithms.
 
 **Example C3.3.4.2.7 (the three algorithms on small cases, TAOCP Section 3.4.2).** The listing of every random path for the cases of the examples of Theorem C3.3.4.2.2 is a check of the three algorithms: $N=5$, $n=2$ for Algorithm C3.3.4.2.4 (all $10$ subsets with the probability $\frac1{10}$, summed to $1$), $n=2$, $T=5$ for Algorithm C3.3.4.2.5 ($60$ paths, $6$ for each subset) and $t=4$ for Algorithm C3.3.4.2.6 ($24$ paths, $24$ orders).
 
 Node: 3.4.2-ex-run · Lean: not yet stated
 
-A check by listing paths is exact and needs no simulation. It proves nothing for larger cases, but it catches a wrong probability at a single record. Replace $(n-m)/(N-t+1)$ in selection sampling by the constant $n/N$, so that each of the $5$ records is taken independently with probability $\frac25$. The subset $\{1,2\}$ then has the probability $\big(\frac25\big)^2\big(\frac35\big)^3=0.03456$, not $0.1$, and the number taken is $2$ only with the probability $\binom52\cdot0.03456=0.3456$. So the constant rule is wrong both in the law and in the size of the sample, and the listing shows it at once.
+Such a check needs no simulation. It proves nothing for larger cases, but it catches a wrong probability at a single record. Replace $(n-m)/(N-t+1)$ in selection sampling by the constant $n/N$, so that each of the $5$ records is taken independently with probability $\frac25$. The subset $\{1,2\}$ then has the probability $\big(\frac25\big)^2\big(\frac35\big)^3=0.03456$, not $0.1$, and the number taken is $2$ only with the probability $\binom52\cdot0.03456=0.3456$. So the constant rule is wrong both in the law and in the size of the sample, and the listing shows it at once.
 
 ### The exercises
 
@@ -205,8 +203,8 @@ Start with Exercise 3.4.2-3, the question that the ideas above pose, and then Ex
 
 ### Lean
 
-The Lean file works in a counting model: a probability is a count of decision sequences divided by the number of all of them, and the uniform random numbers are not given as a measure. In this model the file proves that each of the $t!$ permutations comes from exactly one choice sequence of the exchange shuffle. For selection sampling it proves that exactly $n$ records are chosen, that the loop never reads past record $N$, that each $n$-subset has probability $1/\binom Nn$, and that the mean number of records read is $(N+1)n/(n+1)$. For reservoir sampling it proves that every $n$-subset of the first $n+r$ records is the final sample with probability $1/\binom{n+r}n$, and it proves the same for Floyd's method. Beyond the three algorithms, Exercises 3.4.2-2, 3.4.2-5, 3.4.2-7, 3.4.2-9 and 3.4.2-17 are stated and proved: the bound on the records read, their mean number, the uniform law of selection sampling, the trace of reservoir sampling on $20$ records, and the correctness of Floyd's method. The limit on the shuffles that a generator can reach, the generating function of the reservoir size and the deviation estimates are left out, and so is any claim about real-valued uniform numbers, so the Lean results describe the algorithms for a perfect source of choices, which is what Theorem C3.3.4.2.2 assumes.
+The Lean file works in a finite model, in which a probability is a sum of weights of decision sequences and no measure on the real numbers appears. In this model the file proves that each of the $t!$ permutations comes from exactly one choice sequence of the exchange shuffle. For selection sampling it proves that exactly $n$ records are chosen, that the loop never reads past record $N$, that each $n$-subset has probability $1/\binom Nn$, and that the mean number of records read is $(N+1)n/(n+1)$. For reservoir sampling it proves that every $n$-subset of the first $n+r$ records is the final sample with probability $1/\binom{n+r}n$, and it proves the same for Floyd's method. Beyond the three algorithms, Exercises 3.4.2-2, 3.4.2-5, 3.4.2-7, 3.4.2-9 and 3.4.2-17 are stated and proved: the bound on the records read, their mean number, the uniform law of selection sampling, the trace of reservoir sampling on $20$ records, and the correctness of Floyd's method. The limit on the shuffles that a generator can reach, the generating function of the reservoir size and the deviation estimates are left out.
 
 ### Notes and history
 
-The book credits selection sampling to Fan, Muller and Rezucha and independently to Jones, reservoir sampling to Waterman, and the exchange shuffle to Fisher and Yates (in words) and to Durstenfeld (as a program). The limit on the number of shuffles that a generator can reach is a remark of the section, attributed there to Saliĭ. The proof of part (a) of Theorem C3.3.4.2.2 by telescoping is a direct count of one path, and Exercises 3.4.2-2 and 3.4.2-7 treat the same two claims.
+The book credits selection sampling to Fan, Muller and Rezucha and independently to Jones, reservoir sampling to Waterman, and the exchange shuffle to Fisher and Yates (in words) and to Durstenfeld (as a program). The limit on the number of shuffles that a generator can reach is a remark of the section, attributed there to Saliĭ.

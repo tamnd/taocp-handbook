@@ -71,7 +71,7 @@ Node: none · Lean: not yet stated
 
 The first statement is a counting argument and is proved here. The second is a standard fact of the theory, quoted without proof; the book of Li and Vitányi (1993) treats it.
 
-For $N=32$ and $c=3$ there are at most $2^{29}-1=536870911$ programs shorter than $29$ bits, so at least $4294967296-536870911=3758096385$ strings, a share of at least $87.5\%$, are $3$-incompressible. For $c=5$ the share is at least $96.875\%$, namely $4160749569$ strings.
+For $N=32$ and $c=3$ there are at most $2^{29}-1=536870911$ programs shorter than $29$ bits, so at least $4294967296-536870911=3758096385$ strings, a share of $\frac78+2^{-32}$, just above $87.5\%$, are $3$-incompressible. For $c=5$ the count is at least $4294967296-134217727=4160749569$, a share of $\frac{31}{32}+2^{-32}$, just above $96.875\%$.
 
 *Proof.* For the first statement, a string that is not $c$-incompressible has a program of fewer than $N-c$ bits. The number of binary programs of length less than $N-c$ is $\sum_{\ell=0}^{N-c-1}2^\ell=2^{N-c}-1$, and each program prints at most one string. So at most $2^{N-c}-1$ strings are compressible, and at least $2^N-2^{N-c}+1$ are not. $\blacksquare$
 
