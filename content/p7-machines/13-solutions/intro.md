@@ -1,3 +1,3 @@
 # Solutions
 
-This chapter has a full solution of each exercise of the volume, one file per chapter. Exercise $k$ of Section $c.s$ is called Exercise $c.s$-$k$. Try an exercise for some time before you read its solution. Each solution gives the steps that a reader at the level of the rating needs, and a check by a small case where one is useful. Every number in a solution was computed by a program.
+Every exercise of the volume has a solution here, one file for each chapter. Exercise $k$ of Section $c.s$ is called Exercise $c.s$-$k$. Work on an exercise before you read its solution, which teaches most to a reader who has met the difficulty. Each solution states its idea and then carries it out in the steps that the rating calls for, with a check on a small case where one helps.
