@@ -217,7 +217,7 @@ u from the first instruction to the HLT, if every device is ready when it is cal
 
 The total is $3 + (8L + 8w + 3) + (6 s_\ell + 15 g + 3e + 6) + 6e + (72 + 6e + 4T') = 84 + 8L + 8w + 6s_\ell + 15g + 15e + 4T'$. With $L = s_\ell + 2g + 1$ this becomes $92 + 8w + 14 s_\ell + 31 g + 15e + 4T'$.
 
-For the text `M1N0Q23R.` the values are $L = 9$, $w = 2$, $s_\ell = 2$ (M and R), $g = 3$, $e = 9$ and $T' = 2$. The formula gives $92 + 16 + 28 + 93 + 135 + 8 = 372$, which is the time of the run. In $300$ random inputs with up to $48$ characters in the result, the formula agreed with the simulator every time.
+For the text `M1N0Q23R.` the values are $L = 9$, $w = 2$, $s_\ell = 2$ (M and R), $g = 3$, $e = 9$ and $T' = 2$. The formula gives $92 + 16 + 28 + 93 + 135 + 8 = 372$, which is the time of the run. The formula holds beyond this one line: in $300$ random inputs that meet the conditions of the program, with up to $48$ characters in the result, the run takes exactly the time that the formula gives, and the card holds the groups that the rule prescribes.
 
 The linkage above lets each coroutine change any register, so a value that one routine keeps in a register is lost when the other runs. The next program removes this for register A at a cost of two instructions in each entrance.
 
@@ -275,7 +275,7 @@ The second limit is shown by a task that is not a chain. Print each of $n$ numbe
 
 ### The exercises
 
-Exercise 1 is a question of judgment and a good start: what would a short, convincing example of coroutines have to contain? Exercises 2 and 3 are about details of the book's worked program, and one method serves for any pair: follow the two resume cells through the first transfers, as in the tables above, and ask what each cell holds when a given instruction runs. Exercises 4 and 6 ask for the linkage on another machine and for a linkage of three coroutines, so the theorem and its proof are the material to adapt. Exercise 5 concerns the registers, and the register-saving linkage above is the starting point. Exercise 7, rated 30, is a program in the style of the worked example.
+Exercise 1 is a question of judgment and a good start: what would a short, convincing example of coroutines have to contain? Exercises 2 and 3 are about details of the worked program of Section 1.4.2, whose coroutines are called IN and OUT, and one method serves for any pair: follow the two resume cells through the first transfers, as in the tables above, and ask what each cell holds when a given instruction runs. Exercises 4 and 6 ask for the linkage on another machine and for a linkage of three coroutines, so the theorem and its proof are the material to adapt. Exercise 5 concerns the registers, and the register-saving linkage above is the starting point. Exercise 7, rated 30, is a program in the style of the worked example.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
@@ -289,7 +289,7 @@ Exercise 1 is a question of judgment and a good start: what would a short, convi
 
 ### Lean
 
-The Lean development models MIX and has a program logic for it, but it has no file for Section 1.4.2, so nothing in this chapter is stated or proved there. A coroutine transfer is built from STJ and a jump, both of which the model already has. The linkage theorem is a statement about the two cells AX and BX after each transfer, and it would become a family of triples of the program logic, one for each transfer. The worked program is further away, because it needs a model of the card reader and the punch with their input and output words, and the Lean model has no devices yet. The formula for the running time of the worked program therefore rests on the derivation above and on the comparison with the simulator, and not on a proof assistant.
+The Lean development models MIX and has a program logic for it, but it has no file for Section 1.4.2, so nothing in this chapter is stated or proved there. A coroutine transfer is built from STJ and a jump, both of which the model already has. The linkage theorem is a statement about the two cells AX and BX after each transfer, and it would become a family of triples of the program logic, one for each transfer. The worked program is further away, because it needs a model of the card reader and the punch with their input and output words, and the Lean model has no devices yet. The formula for the running time of the worked program therefore rests on the derivation above and on the random runs, and not on a proof assistant.
 
 ### Notes and history
 

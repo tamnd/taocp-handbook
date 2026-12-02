@@ -17,7 +17,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 Suppose the same dozen instructions are needed in twenty places of a program. Writing them twenty times wastes memory, and a subroutine avoids that: the dozen instructions are written once, and each of the twenty places jumps to them and is jumped back to afterwards. The difficulty is the return. The subroutine does not know which of the twenty places called it, so the caller must hand over the address to return to. MIX does this with the jump register rJ, which every taken jump fills with the address of the next instruction, and with one instruction, STJ, that copies rJ into the subroutine's own last instruction. Section 1.4.1 works this out, and then asks of every subroutine what it saves and what it costs: the answer to the first question is a count of memory words, and the answer to the second is a count of cycles. It also says how a subroutine must be described, so that a caller never needs to read its code, and it shows three places to pass arguments: registers, fixed cells, and the words after the call. Extra entrances, extra exits, the limit on nested calls and a four-step method for writing a long program complete the section.
 
-The section builds on the registers, the jump instructions and STJ of Section 1.3.1 and on the language of Section 1.3.2. Its running example is the subroutine for the largest of $n$ words that Section 1.3.2 also uses. This chapter gives that subroutine its own listing, and every count about it was checked by running the listing.
+The section builds on the registers, the jump instructions and STJ of Section 1.3.1 and on the language of Section 1.3.2. Its running example is the subroutine for the largest of $n$ words that Section 1.3.2 also uses. Here it gets a listing of its own with fixed addresses, so that every count about it can be followed instruction by instruction.
 
 ### The ideas
 
@@ -51,7 +51,7 @@ Node: 1.4.1-thm-linkage · Lean: not yet stated
 
 The proof also gives the cost of the linkage: the call, the instruction STJ and the exit jump take $1$, $2$ and $1$ u.
 
-To see the theorem at work, let a caller have JMP ABS at the address $101$, where ABS is the subroutine of the specification example below. At the entrance rJ is $102$, and the first instruction of ABS, STJ EXIT, turns the cell EXIT into a jump to $102$. A run of MIX confirms it: after the return the next instruction to run is the one at $102$.
+To see the theorem at work, let a caller have JMP ABS at the address $101$, where ABS is the subroutine of the specification example below. At the entrance rJ is $102$, and the first instruction of ABS, STJ EXIT, turns the cell EXIT into a jump to $102$, so after the return the next instruction to run is the one at $102$, the instruction after the call.
 
 With the mechanism settled, the first question of the section is what a subroutine saves. The answer depends on three numbers, the length $k$ of the code, the number $m$ of places that use it, and the length of a call.
 
@@ -72,7 +72,7 @@ The form of the answer shows when a subroutine pays. The saving is positive if a
 | 4 | $-3$ | 0 | 3 | 6 | 9 | 12 | 15 | 18 |
 | 5 | $-3$ | 1 | 5 | 9 | 13 | 17 | 21 | 25 |
 
-A two-word block needs five places before it gains anything, while a block of five words gains already at the second place. For a concrete case take $k = 3$ and $m = 6$. The three words LDA A, ADD B and STA C in six places take $18$ words. With a subroutine they take $6$ call words, $3$ words of code, one STJ and one exit, which is $11$ words, and $18 - 11 = 7 = 5 \cdot 2 - 3$.
+A two-word block needs five places before it gains anything, while a block of five words or more gains already at the second place. For a concrete case take $k = 3$ and $m = 6$. The three words LDA A, ADD B and STA C in six places take $18$ words. With a subroutine they take $6$ call words, $3$ words of code, one STJ and one exit, which is $11$ words, and $18 - 11 = 7 = 5 \cdot 2 - 3$.
 
 Space is bought with time, and the next theorem prices it. The idea is that the body of the subroutine is the very code that the copy would have contained, so only the linkage adds time.
 
@@ -128,7 +128,7 @@ Take the subroutine MAXN of the next part, add the two lines, and change its lin
 
 ### Algorithms and programs
 
-The subroutines below make the counts concrete. Their listings were written for this handbook and their times were checked by running them. The data lie in the words $X+1, \ldots, X+n$, with X $= 1000$, and the subroutines start at the address $3000$. The first one is the largest of $n$ words, and the others are variations of its linkage.
+The subroutines below make the counts concrete, and each time stated for them is the sum of the times of the instructions on the path that the run takes. The data lie in the words $X+1, \ldots, X+n$, with X $= 1000$, and the subroutines start at the address $3000$. The first one is the largest of $n$ words, and the others are variations of its linkage.
 
 **Program C1.1.4.1.8 (the largest of n words, TAOCP eq. 1.4.1(1)).** The subroutine MAXN has the calling sequence ENT3 n and JMP MAXN, with $n \ge 1$. At the exit rA holds the largest of $X[1], \ldots, X[n]$, rI2 holds the smallest index of a word with that value, rI1 $= n$ and rI3 $= 0$. It also changes rJ, the comparison indicator and the cell EXIT, and nothing else. A second entrance MAX100 does ENT3 100 and falls into MAXN.
 
@@ -197,7 +197,7 @@ The listing relies on the fact that ENT3 is not a jump, so it leaves rJ as the c
 
 *Proof.* The instruction ENT3 100 sets rI3 to $100$ and does not change rJ, rA or the indicator. Then the body is the one of MAXN with $n = 100$, and the correctness of MAXN gives the correctness of MAX100. The time is the time of MAXN for $n = 100$, plus $1$ u. $\square$
 
-The claim was also tested. In $50$ random sets of $100$ words in $X[1], \ldots, X[100]$, the call JMP MAX100 at $100$ returned to $101$ each time, with the largest word in rA and its smallest index in rI2. The call ENT3 4 with JMP MAXN, run on $50$ random sets of $4$ words, did the same work for $n=4$.
+The two doors agree in practice as well. In $50$ random sets of $100$ words in $X[1], \ldots, X[100]$, the call JMP MAX100 at $100$ returns to $101$ every time, with the largest word in rA and its smallest index in rI2, and in $50$ random sets of $4$ words the call ENT3 4 with JMP MAXN does the same for $n=4$.
 
 A second extra entrance cannot fall through into MAXN, since only one entrance can sit directly before it. It must jump, and the jump must not disturb rJ.
 
@@ -209,7 +209,7 @@ A plain JMP would put the address of the next word of MAX50 in rJ, and STJ would
 
 *Proof.* The call JMP MAX50 makes rJ the address after the call. Neither ENT3 nor JSJ changes it, so at MAXN the STJ stores the address of the caller, and the rest is the proof of the previous program. $\square$
 
-With all three entrances in place, $50$ random data sets of the right size were run through each of the calls JMP MAX100, JMP MAX50 and ENT3 4 with JMP MAXN. Every run returned with the largest value in rA and its smallest index in rI2.
+With all three entrances in place, in $50$ random data sets of the right size for each of the calls JMP MAX100, JMP MAX50 and ENT3 4 with JMP MAXN, every call returns to the word after it with the largest value in rA and its smallest index in rI2.
 
 The argument has so far travelled in a register. The next program shows the third home for arguments, the word after the call, and here the subroutine must use the return address as a pointer before it can use it as a return.
 
@@ -221,7 +221,7 @@ The first instruction STJ *+1 stores rJ in the address part of the next instruct
 
 *Proof.* At the entrance rJ is the address $p+1$ of the word after the call, which holds the argument. The instruction STJ *+1 changes the address part of the instruction at the next address, so that this instruction is ENT1 $p+1$. It sets rI1 to $p+1$, and the load reads the argument, which is the word at $p+1$ when index 1 is added to the address $0$. Then the increase gives $p+2$, and the store ST1 EXIT(0:2) makes the exit a jump to $p + 2$. After this the subroutine runs as MAXN with rI3 $= n$. So the return goes to $p+2$, as the calling sequence requires. $\square$
 
-Take the call at $100$ and the word CON 5 at $101$. After STJ the instruction ENT1 holds $101$, so rI1 becomes $101$ and LD3 0,1 gives rI3 $= 5$. After INC1 1 the register rI1 is $102$, and the exit jump goes to $102$, past the argument word. On $50$ random data sets of five words, every run halted at $102$, where the halt instruction follows the argument, with the correct maximum.
+Take the call at $100$ and the word CON 5 at $101$. After STJ the instruction ENT1 holds $101$, so rI1 becomes $101$ and LD3 0,1 gives rI3 $= 5$. After INC1 1 the register rI1 is $102$, and the exit jump goes to $102$, past the argument word. In $50$ random data sets of five words, with a halt instruction at $102$, every run halts there with the largest word in rA and its smallest index in rI2.
 
 The method suits a subroutine with many arguments, and it is the one a compiler generates most easily. It combines badly with the multiple entrances of the previous programs, because an extra entrance would have to put the argument word in place, which is a harder job. That is why the book prefers the earlier form when the arguments are few.
 
@@ -243,7 +243,7 @@ The section uses a stronger test for its second exit, in which the largest value
 
 *Proof.* The index part of the cell EXIT is $3$, and STJ changes only the sign and the address bytes, so the index stays. At the exit the effective address is the stored address $p+1$ plus rI3. If the largest value is not positive, the test leaves rI3 $= 0$ and the jump is to $p+1$. Otherwise ENT3 1 sets rI3 to $1$, and the jump is to $p+2$. $\square$
 
-In $50$ random data sets for each entrance, and in as many sets with no positive value, with values from $-9$ to $9$, the listing with the three entrances and the two exits halted at the first place after the call whenever the largest value was not positive, and at the second place whenever it was positive. The return place is thus an argument of the subroutine: for several places, the caller lists them in the order that the subroutine will take, and the subroutine chooses an offset. This is the same method as the arguments after the call.
+In $50$ random data sets for each entrance, and in as many sets with no positive value, with values from $-9$ to $9$, the listing with the three entrances and the two exits halts at the first place after the call whenever the largest value is not positive, and at the second place whenever it is positive. The return place is thus an argument of the subroutine: for several places, the caller lists them in the order that the subroutine will take, and the subroutine chooses an offset. This is the same method as the arguments after the call.
 
 All the linkages so far store the return address in one cell of the subroutine. The last result of the section draws the consequence of that fact.
 
@@ -269,7 +269,7 @@ EXITB  JMP  *          3008
 FLAG   CON  1          3009
 ```
 
-The cell EXITA holds a jump to $101$ after the first entrance and a jump to $3008$ after the second, so the address $101$ is lost. In a run of $2000$ steps the program does not halt: after the second call of B, control passes between the exits at $3002$ and $3008$ for ever and never returns to the main program. A recursive scheme needs a stack for the return addresses; Chapter 8 of the book treats it, and Chapter 2 gives the stack.
+The cell EXITA holds a jump to $101$ after the first entrance and a jump to $3008$ after the second, so the address $101$ is lost. After the second call of B the flag is $0$, so B leaves at once, and EXITB still jumps to $3002$, the place after the call of B in A. From then on no STJ runs again: EXITA jumps to $3008$ and EXITB jumps to $3002$, so control passes between the two exits for ever and never returns to the main program, and a run of $2000$ steps ends in exactly this cycle. A recursive scheme needs a stack for the return addresses; Chapter 8 of the book treats it, and Chapter 2 gives the stack.
 
 ### The exercises
 
@@ -293,6 +293,6 @@ The Lean development has a model of the MIX machine and a program logic with fra
 
 Storing the return address in the text of the subroutine is the oldest way to link a closed subroutine. The first book on the preparation of programs for a stored-program computer, by Wilkes, Wheeler and Gill (1951), is built on a library of such subroutines for the EDSAC. The part of the section on the writing of a long program was written by its author in 1964, and a note in the book says that he later added the practice of structured documentation, which he calls literate programming.
 
-Later machines do not keep return addresses in the code. A program that changes itself is hard to read, because the text on the page is not the program that runs, and it is hard to prove correct. It cannot be shared by several users at once, since each user needs a private copy of the code, and it cannot be kept in a read-only memory. The book says that the machine MMIX keeps this information in registers and in a special array, and exercise 7 asks for these reasons.
+Later machines do not keep return addresses in the code. A program that changes itself is hard to read, because the text on the page is not the program that runs, and it is hard to prove correct. It cannot be shared by several users at once, since each user needs a private copy of the code, and it cannot be kept in a read-only memory. The book says that the machine MMIX keeps this information in registers and in a special array.
 
 For the method of top-down design, the section cites the book of Dijkstra, *Structured Programming* (1972), and the paper of Wirth in *Communications of the ACM* 14 (1971), pages 221 to 227. The section turns the method into a two-direction process: a sketch from the top, then the code from the bottom, then a look at all the calls of each subroutine, then a test. The author allows a full restart after the third step, and he warns that the restart must not go on for ever.
