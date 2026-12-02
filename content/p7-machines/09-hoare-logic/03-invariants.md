@@ -34,7 +34,7 @@ Then $\{P\}\ T ; W\ \{Q\}$ is valid. If the three triples are derivable, so is t
 
 *Proof.* Three rules in turn. From check 2 the loop rule gives $\{I\}\,W\,\{I \wedge \neg B\}$. Consequence with check 3 gives $\{I\}\,W\,\{Q\}$. Composition with check 1 gives $\{P\}\,T ; W\,\{Q\}$. Each step is a rule, so derivations of the premises give a derivation of the conclusion. $\square$
 
-Check 1 says that the invariant is true when the loop begins, check 2 that a pass keeps it true, and check 3 that when the test fails it is strong enough to give the result. A proof of a loop is a search for an $I$ that passes all three, and a failing check tells what to change. If check 1 fails, $I$ is too strong for the start. If check 3 fails, $I$ is too weak for the result. Check 2 can fail either way, because strengthening $I$ strengthens the postcondition of the body and also the precondition.
+Check 1 says that the invariant is true when the loop begins, check 2 that a pass keeps it true, and check 3 that when the test fails it is strong enough to give the result. A proof of a loop is a search for an $I$ that passes all three, and a failing check tells what to change. If check 1 fails, $I$ is too strong for the start. If check 3 fails, $I$ is too weak for the result. Check 2 can fail either way, because $I$ is both the precondition and the postcondition of the body: a stronger $I$ is harder to restore but gives the body more to start from. In Example P7.9.30 the conjunct $i = 0$ makes $I$ too strong for check 2, while in Example P7.9.28 the assertion $x \ge 0$ fails check 2 and the stronger $x \ge 0 \wedge \exists k\,(x = 2k)$ passes it.
 
 **Example P7.9.30 (too weak, too strong).** Take $\mathrm{W}_1$ of Section 1, with $Q$ the assertion $2s = n(n+1)$. The choice $I = \mathit{true}$ passes checks 1 and 2 and fails check 3, since $\mathit{true} \wedge i \ge n$ does not give $Q$. The choice $I = (2s = i(i+1))$ also fails check 3, because the exit gives only $i \ge n$ and not $i = n$. The choice $I = (2s = i(i+1) \wedge i = 0)$ passes check 1 and fails check 2, since after one pass $i = 1$. The right choice is $I = (2s = i(i+1) \wedge 0 \le i \le n)$.
 
@@ -110,7 +110,7 @@ A run refutes a wrong invariant. For D, the choice $I' = (m = qn + r \wedge r < 
 
 ### Exercises
 
-Exercises 1, 3 and 7 ask which check fails for a given invariant. Exercises 2, 4, 5 and 8 ask for an invariant for a loop with a clear postcondition. Exercises 6 and 9 have a different shape of loop or need a table, and exercise 10 proves the identity behind the invariant of E.
+Exercises 3 and 7 ask which check fails when a conjunct of an invariant is left out. Exercises 1, 2, 4, 5 and 8 ask for an invariant for a loop with a clear postcondition. Exercises 6 and 9 have a different shape of loop or need a table, and exercise 10 proves the identity behind the invariant of E.
 
 1. [10] Give an invariant for $\texttt{while } i < n \texttt{ do } i := i + 1 \texttt{ od}$ that proves $i = n$ at the exit from a start with $i \le n$.
 2. [15] Prove $\{n \ge 0\}\ f := 1 ; i := 1 ; \texttt{while } i \le n \texttt{ do } f := f i ; i := i + 1 \texttt{ od}\ \{f = n!\}$ with an invariant.
@@ -125,7 +125,7 @@ Exercises 1, 3 and 7 ask which check fails for a given invariant. Exercises 2, 4
 
 ### Lean
 
-In the loop rule of the Lean model of MIX the invariant is a family indexed by the number $k$ of passes still to come. The body takes the invariant for $k+1$ passes to the one for $k$, and the exit takes the one for $0$ passes to the postcondition. This is the three checks with the variant written into the invariant. The identity used in the proof of E is `Nat.gcd_rec` of the Lean library, up to the order of its arguments. Chapter 11 proves a sum loop in Lean.
+In the loop rule of the Lean model of MIX the invariant is a family indexed by the number $k$ of passes still to come. The body takes the invariant for $k+1$ passes to the one for $k$, and the exit takes the one for $0$ passes to the postcondition. These are the three checks with the variant written into the invariant. The identity used in the proof of E is in the Lean library, up to the order of its arguments. Chapter 11 proves a sum loop in Lean with an invariant.
 
 ### Notes and history
 

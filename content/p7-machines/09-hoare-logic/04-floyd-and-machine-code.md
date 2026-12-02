@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A machine program has no while and no if, only cells, a program counter and jumps, so the rules of Section 2 do not apply to it as they stand. Floyd's method does. It puts an assertion at some of the cells and checks the straight pieces of code between them,, and the loop invariant becomes the assertion at a cell on the cycle. Here it is applied on the machine S8 of chapter 2 to the multiplication T of chapter 2 and to a new program G for the greatest common divisor.
+A machine program has no while and no if, only cells, a program counter and jumps, so the rules of Section 2 do not apply to it as they stand. Floyd's method does. It puts an assertion at some of the cells and checks the straight pieces of code between them, and the loop invariant becomes the assertion at a cell on the cycle. Here it is applied on the machine S8 of chapter 2 to the multiplication T of chapter 2 and to a new program G for the greatest common divisor.
 
 **Definition P7.9.36 (assertion on a machine state).** A state of S8 is the triple of the accumulator $A$, the cells $M[0], \dots, M[15]$ and the program counter $p$. An *assertion at the cell $c$* is a formula about $A$ and the cells, with logical variables allowed. It is *true at a visit of $c$* when the state has $p = c$ and the formula holds, before the instruction of $c$ runs.
 
@@ -120,4 +120,4 @@ The machine form of the method is the core of the Lean model of MIX. Its triple 
 
 ### Notes and history
 
-The method of assertions at cut points is Floyd's (1967). Section 1.2.1 of TAOCP uses the same method on Algorithm 1.1E: assertions at the steps of a flow chart, and a check of each path. Hoare's rules of Section 2 are the same idea in the form of a program text. In a machine language the cut points are labels of the program. The programs T and G are the handbook's own, designed for S8.
+The method of assertions at cut points is Floyd's (1967). Section 1.2.1 of TAOCP uses the same method on Algorithm 1.1E: assertions at the steps of a flow chart, and a check of each path. Hoare's rules of Section 2 are the same idea in the form of a program text. In a machine language the cut points are labels of the program, and a long program has an assertion at each label that a jump can reach. The programs T and G are the handbook's own, designed for S8.

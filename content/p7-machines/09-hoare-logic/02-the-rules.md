@@ -84,7 +84,7 @@ Read the table from the bottom: line 8 is the postcondition, each assignment giv
 
 The backward form is not a matter of taste: the forward form that looks natural is false.
 
-**Example P7.9.24 (a rule that is not sound).** The rule $\vdash \{P\}\ x := e\ \{P[e/x]\}$, with the substitution in the postcondition, is wrong. Take $P = (x = 0)$ and the assignment $x := 1$. The rule gives $\{x = 0\}\ x := 1\ \{1 = 0\}$, and the postcondition is $\mathit{false}$. The state $x = 0$ ends in $x = 1$, so the triple is not valid.
+**Example P7.9.24 (a rule that is not sound).** The rule $\vdash \{P\}\ x := e\ \{P[e/x]\}$, with the substitution in the postcondition, is wrong. Take $P = (x = 0)$ and the assignment $x := 1$. The rule gives $\{x = 0\}\ x := 1\ \{1 = 0\}$, and the postcondition is $\mathit{false}$. The state $x = 0$ satisfies the precondition and ends in $x = 1$, so the triple is not valid.
 
 **Derived rule (the one armed conditional).** The program $\texttt{if } B \texttt{ then } S \texttt{ fi}$ stands for $\texttt{if } B \texttt{ then } S \texttt{ else skip fi}$. From $\vdash \{P \wedge B\}\,S\,\{Q\}$ and $P \wedge \neg B \Rightarrow Q$ it follows that $\vdash \{P\}\ \texttt{if } B \texttt{ then } S \texttt{ fi}\ \{Q\}$. For the second branch, skip has the triple $\{Q\}\,\texttt{skip}\,\{Q\}$ and consequence turns $P \wedge \neg B$ into $Q$.
 
@@ -92,7 +92,7 @@ The backward form is not a matter of taste: the forward form that looks natural 
 
 ### Examples
 
-Three short derivations, read from the bottom as the assignment rule asks. First, prove $\{x = 3\}\ y := x + 1 ; z := 2y\ \{z = 8\}$. The postcondition $z = 8$ with $z := 2y$ gives the precondition $2y = 8$. This with $y := x + 1$ gives $2(x + 1) = 8$, which is $x = 3$. It is the given precondition, so the triple is derivable.
+Three short derivations, read from the bottom as the assignment rule asks. First, prove $\{x = 3\}\ y := x + 1 ; z := 2y\ \{z = 8\}$. The postcondition $z = 8$ with $z := 2y$ gives the precondition $2y = 8$. This with $y := x + 1$ gives $2(x + 1) = 8$, which is $x = 3$. It is the given precondition, so the triple is derivable, and the run from $x = 3$ indeed gives $y = 4$ and $z = 8$.
 
 Second, a derivation that needs consequence: prove $\{x \ge 0\}\ y := x + 1\ \{y > 0\}$. The assignment rule gives $\{x + 1 > 0\}\ y := x + 1\ \{y > 0\}$. The implication $x \ge 0 \Rightarrow x + 1 > 0$ holds on the integers, so consequence gives the triple. This is where facts about the integers enter a derivation.
 
@@ -100,7 +100,7 @@ Third, part of the loop rule on $\mathrm{W}_1$. The body is $i := i + 1 ; s := s
 
 ### Exercises
 
-Exercises 1, 2, 3 and 7 practise substitution and the assignment rule. Exercises 4 and 8 ask why the forward rule and the renaming of bound variables are traps. Exercises 5, 6 and 9 derive new rules from the six and are the best preparation for Section 3. Exercise 10 is about every program and the variables it assigns.
+Exercises 1, 2, 3 and 7 practise substitution and the assignment rule. Exercises 4 and 8 ask why the forward rule and the renaming of bound variables are traps. Exercises 5, 6 and 9 derive new rules from the six and are the best preparation for Section 3. Exercise 10 shows that an assertion on variables that a program never assigns passes through it unchanged.
 
 1. [10] Compute $P[e/x]$ for $P = (x \le y \wedge y < 2x)$ and $e = y - 1$, and for $e = x + y$.
 2. [15] Derive $\{x = x_0 \wedge y = y_0\}\ x := x + y ; y := x - y ; x := x - y\ \{x = y_0 \wedge y = x_0\}$.
@@ -119,4 +119,4 @@ The Lean model of the machine MIX has composition, consequence (strengthening th
 
 ### Notes and history
 
-The system descends from Hoare (1969), whose assignment axiom is already in the backward form used here. The forward rule of Floyd is harder to apply, since it needs an existential quantifier for the old value of the variable. The soundness proof follows the usual shape of Apt, de Boer and Olderog, with the induction on the derivation of the big step relation instead of a fixed point. The completeness of the system is a different matter, and it holds only relatively. By a theorem of Cook (1978), if the assertion language is expressive enough to state the strongest postcondition of each program, and if every true implication of arithmetic is allowed in the rule of consequence, then each valid triple is derivable. This volume does not prove the theorem.
+The system descends from Hoare (1969), whose assignment axiom is already in the backward form used here. The forward rule of Floyd is harder to apply, since it needs an existential quantifier for the old value of the variable. The soundness proof follows the usual shape of Apt, de Boer and Olderog, with the induction on the derivation of the big step relation instead of a fixed point. Completeness is a different matter, and it holds only relative to the assertion language. By a theorem of Cook (1978), if that language is expressive, which means that for each assertion $P$ and program $S$ the strongest postcondition of $P$ under $S$ is again an assertion, and if every assertion true in the integers is taken as an axiom, so that the rule of consequence may use any true implication, then each valid triple is derivable. The rule of consequence of this section, whose premises are implications between assertions in the sense of Section 1, already uses all true implications, and the language of Section 1, with $+$, $\times$ and quantifiers over the integers, is expressive. This volume does not prove the theorem.

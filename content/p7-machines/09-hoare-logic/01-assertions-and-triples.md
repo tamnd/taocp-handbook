@@ -103,7 +103,7 @@ Each final state satisfies the postcondition of its specification: $15 = 5 \cdot
 
 Now a loop that sometimes never ends. Take $\{x \ge 0\}\ \texttt{while } x \ne 5 \texttt{ do } x := x + 1 \texttt{ od}\ \{x = 5\}$. A run from $x = 2$ ends with $x = 5$. A run from $x = 7$ does not stop, so it lies outside the claim and is never a counterexample, however long it runs. The triple is valid.
 
-Last, strongest and weakest. Let $S$ be $x := x + 2$. For the precondition $x \ge 0$ the strongest valid postcondition is $x \ge 2$. For the postcondition $x \le 10$ the weakest valid precondition is $x \le 8$. The first is the image of the set $x \ge 0$ under the assignment and the second is its preimage of $x \le 10$. Section 2 of chapter 10 turns the second into a rule.
+Last, strongest and weakest. Let $S$ be $x := x + 2$. For the precondition $x \ge 0$ the strongest valid postcondition is $x \ge 2$. For the postcondition $x \le 10$ the weakest valid precondition is $x \le 8$. The first is the image of the set $x \ge 0$ under the assignment and the second is the preimage of the set $x \le 10$. Section 2 of chapter 10 turns the second into a rule.
 
 ### Exercises
 
