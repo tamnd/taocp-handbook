@@ -1,0 +1,11 @@
+# The uniform permutation and its statistics
+
+A sorting method is run on keys in some order, and the order that the analysis assumes is the one in which every arrangement of $n$ distinct keys is equally likely. What the method then does, how many keys it moves, how many times it compares, how often it changes its mind about the largest key, is a function of the arrangement, and so a random variable on the space of Definition P4.1.12. This chapter studies the functions that matter: the number of inversions, the left-to-right maxima, the cycles, the descents, the fixed points, the position of the largest key.
+
+The tool is the same in every section: find a coding of the permutations by independent coordinates, or by a growth rule that adds one key at a time, and read the statistic off the coding. For inversions the coding is the inversion table, and the number of inversions is the sum of its entries, which are independent and uniform. For cycles it is a rearrangement of the cycles that turns them into left-to-right maxima, so that the two statistics have the same law. For descents there is no independent coding, and the law comes from a recurrence that inserts the largest key into a random gap. For fixed points the tool is a count of the permutations that fix a given set.
+
+Section 5.1 builds the inversion table, derives the law of the number of inversions and applies it to the cost of straight insertion and of bubble sort. Section 5.2 proves the correspondence of cycles and maxima and finds the law of the number of cycles and of the lengths of the cycles. Section 5.3 treats ascents, descents and runs, with the mean and the variance of their number, and counts the arrangements of a multiset. Section 5.4 finds the law of the number of fixed points, shows that it approaches the Poisson law of mean $1$, locates the largest and the smallest key, and counts what selection sort does.
+
+The chapter serves TAOCP Sections 5.1.1 to 5.1.3 for the statistics themselves, Section 1.3.3 for the cycles, and Sections 5.2.1 to 5.2.3 for the average costs of insertion, exchange and selection sorting. The tableaux of Section 5.1.4 are only named, with a pointer to C5.
+
+The chapter assumes Chapters 1 to 4 of this volume, and from P2 the Stirling and Eulerian numbers of Chapter 8 and the harmonic numbers of Chapter 9.
