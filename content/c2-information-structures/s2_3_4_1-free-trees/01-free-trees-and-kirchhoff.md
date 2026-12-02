@@ -46,7 +46,7 @@ Take the graph $G$ with the six vertices $a, b, c, d, e, f$ and the seven edges 
                          triangle is d, e, f)
 ```
 
-The only walk of length $3$ from $a$ to $d$ is $(a, b, c, d)$, and it is a path; the other path from $a$ to $d$ is $(a, c, d)$. The only cycles are $(a, b, c, a)$ and $(d, e, f, d)$, up to the choice of the start and the direction: a cycle cannot use the edge $cd$, because leaving the triangle by $cd$ gives no way back. The graph is connected.
+The only walk of length $3$ from $a$ to $d$ is $(a, b, c, d)$, and it is a path; the other path from $a$ to $d$ is $(a, c, d)$. The only cycles are $(a, b, c, a)$ and $(d, e, f, d)$, up to the choice of the start and the direction. A cycle cannot use the edge $cd$, because $cd$ is the only edge between the two triangles and a cycle that crossed it would need a second edge to cross back; so a cycle stays inside one triangle, and with three distinct vertices and $r \ge 3$ it is that triangle. The graph is connected.
 
 **Definition C2.2.3.4.1.2 (free tree).** A free tree is a connected graph with no cycle.
 
@@ -54,7 +54,7 @@ Node: 2.3.4.1-def-free-tree · Lean: `SimpleGraph.IsTree`, from Mathlib
 
 A free tree has no root and no order. The trees of Section 2.3 are free trees with a chosen root and an order of the children, and any vertex of a free tree can be made the root, which gives an oriented tree (Section 2.3.4.2). The definition allows an infinite graph, but the rest of the chapter is on finite graphs.
 
-Delete the edges $ac$ and $df$ from $G$. The graph with the edges $ab, bc, cd, de, ef$ is a path of six vertices, and it is a free tree. Delete $bc$ and $de$ instead, and the edges $ab, ac, cd, ef, df$ also form a free tree. In general a tree on all six vertices has five edges and must keep $cd$, which is the only link between the triangles, and each triangle must lose exactly one of its three edges. So $G$ has $3 \times 3 = 9$ free trees that use all six vertices.
+Delete the edges $ac$ and $df$ from $G$. The graph with the edges $ab, bc, cd, de, ef$ is a path of six vertices, and it is a free tree. Delete $bc$ and $de$ instead, and the edges $ab, ac, cd, ef, df$ also form a free tree. In general a tree on all six vertices has five edges, so it drops two of the seven. It must keep $cd$, the only link between the triangles, and each triangle must lose at least one edge to break its cycle, so each triangle loses exactly one. Conversely, each of the $3 \times 3$ ways to drop one edge from each triangle leaves five edges and no cycle, which is a free tree by condition (d) of Theorem A below. So $G$ has exactly $9$ free trees that use all six vertices.
 
 Every proof about trees on the following pages removes a leaf and goes on by induction, so the existence of a leaf comes first.
 
@@ -89,8 +89,6 @@ Let $T$ be the graph on $\{1, \ldots, 5\}$ with the edges $12, 23, 24, 45$. It s
 (d) $\Rightarrow$ (e). Induction on $n$. For $n = 1$ the graph is one vertex. For $n > 1$ it has $n - 1 \ge 1$ edges and no cycle, so it has a leaf $L$ joined to $V$. The graph $G'$ without $L$ has no cycle and $n - 2$ edges, so it is connected by induction. The vertex $L$ is joined to $V$ in $G'$, so $G$ is connected.
 
 (e) $\Rightarrow$ (a). Suppose that $G$ is connected with $n - 1$ edges and has a cycle. Delete an edge of a cycle: the graph stays connected, as in (b) $\Rightarrow$ (a). Repeat while a cycle exists. The process ends, since the number of edges falls. It ends with a connected graph without a cycle and with fewer than $n - 1$ edges. This is a free tree, so by (a) $\Rightarrow$ (d) it has exactly $n - 1$ edges. This is a contradiction, so $G$ had no cycle at the start. $\square$
-
-The proof is in the order (a), (c), (b), then (d), (e), which differs from the order of the book.
 
 Now to the application. A flow chart is a graph with a direction on each edge, and the first thing to say is what Kirchhoff's law asks of the counts.
 
@@ -144,7 +142,7 @@ Node: 2.3.4.1-(6) · Lean: not yet stated
 The matrix of the coefficients is the transpose of the matrix of the fundamental cycles, the matrix that lists, for each cycle, its arrows with signs. From the cycles above:
 $$E_1 = E_0, \quad E_7 = E_0, \quad E_2 = E_0 - E_5 + E_6 + E_8,$$
 $$E_3 = E_5 - E_8, \quad E_4 = E_0 - E_5 + E_6.$$
-These solve the equations of the chart, which a check at the boxes with a law written above shows. At the box $B$ the law says $E_2 = E_4 + E_8$; the right side is $E_0 - E_5 + E_6 + E_8$, which equals the left side. At $C$ the law $E_3 + E_8 = E_5$ is the formula for $E_3$. At $A$ the law says $E_1 + E_6 = E_2 + E_3$: the left side is $E_0 + E_6$, and the right side is $E_0 - E_5 + E_6 + E_8 + E_5 - E_8 = E_0 + E_6$.
+To see that these formulas really solve the law, check them at the three boxes whose equations were written out above. At the box $B$ the law says $E_2 = E_4 + E_8$; the right side is $E_0 - E_5 + E_6 + E_8$, which equals the left side. At $C$ the law $E_3 + E_8 = E_5$ is the formula for $E_3$. At $A$ the law says $E_1 + E_6 = E_2 + E_3$: the left side is $E_0 + E_6$, and the right side is $E_0 - E_5 + E_6 + E_8 + E_5 - E_8 = E_0 + E_6$.
 
 **Definition C2.2.3.4.1.9 (the start condition, TAOCP eq. 2.3.4.1(7)).** The run starts once and stops once, so $E_0 = 1$.
 
@@ -160,7 +158,7 @@ Node: Theorem 2.3.4.1K · Lean: not yet stated
 
 The first half is the count of the free choices and follows from the previous theorem. The second half says that the law of Kirchhoff together with nonnegative integer counts and connectedness tells exactly which count vectors are possible. The law alone allows counts that no run has, and the two examples below show how.
 
-In the chart above, take $(E_5, E_6, E_8) = (0, 0, 1)$. Then $E_3 = E_5 - E_8 = -1 < 0$, and this is no accident: each entry into $C$ leaves by $e_5$, so each run has $E_5 = E_3 + E_8 \ge E_8$, and no run takes $e_8$ more often than $e_5$. Now take $(E_5, E_6, E_8) = (2, 1, 1)$, where the formulas give $E_1 = 1$, $E_2 = 1$, $E_3 = 1$, $E_4 = 0$, $E_5 = 2$, $E_6 = 1$, $E_7 = 1$, $E_8 = 1$. All are nonnegative, and the walk $S, A, C, D, A, B, C, D, T$ has these counts: $e_1$ once, $e_3$ once, $e_5$ twice, $e_6$ once, $e_2$ once, $e_8$ once, $e_7$ once, and $e_4$ never. Over all $5^3 = 125$ choices of $(E_5, E_6, E_8)$ in $\{-1, \ldots, 3\}^3$, exactly $29$ give nonnegative counts, and each of these $29$ is the count vector of a run.
+In the chart above, take $(E_5, E_6, E_8) = (0, 0, 1)$. Then $E_3 = E_5 - E_8 = -1 < 0$, and this is no accident: each entry into $C$ leaves by $e_5$, so each run has $E_5 = E_3 + E_8 \ge E_8$, and no run takes $e_8$ more often than $e_5$. Now take $(E_5, E_6, E_8) = (2, 1, 1)$, where the formulas give $E_1 = 1$, $E_2 = 1$, $E_3 = 1$, $E_4 = 0$, $E_5 = 2$, $E_6 = 1$, $E_7 = 1$, $E_8 = 1$. All are nonnegative, and the walk $S, A, C, D, A, B, C, D, T$ has these counts: $e_1$ once, $e_3$ once, $e_5$ twice, $e_6$ once, $e_2$ once, $e_8$ once, $e_7$ once, and $e_4$ never. The runs of at most $16$ arrows have $39$ different count vectors, and each of them is given by the formulas. Over all $5^3 = 125$ choices of $(E_5, E_6, E_8)$ in $\{-1, \ldots, 3\}^3$, exactly $29$ give nonnegative counts, and each of these $29$ is the count vector of a run.
 
 Nonnegativity does not suffice without connectedness, as a second chart shows: $S \to A$, $A \to B$, $A \to T$, $B \to C$, $C \to B$, $B \to T$. The counts $E = (1, 0, 1, 1, 1, 0)$ for these six arrows are nonnegative and obey the law at each box, with $e_0$ added. The cycle $B \to C \to B$ is taken once, but no run reaches $B$, so no run has these counts. The arrows with a positive count are $e_1, e_3, e_4, e_5$, and they do not form a connected graph that contains Start and the cycle.
 

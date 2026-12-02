@@ -27,7 +27,7 @@ Where does a tree come from, in a graph that has a trail? Take an Eulerian trail
 
 The converse is the theorem of van Aardenne-Ehrenfest and de Bruijn. Take any oriented tree of a balanced graph, walk along the arcs, and keep the tree arc of each vertex for the very last. The walk cannot get stuck before all arcs are used. A trail is therefore a tree together with an order for the other arcs out of each vertex, and counting these pairs counts the trails.
 
-A game of patience gives the tree a use outside graph theory. In the game of clock, 52 cards are dealt in 13 piles of four. Make a directed graph on the 13 piles: each of the 12 outer piles gets one arc, to the pile whose number is the face value of its bottom card, and the centre pile (the kings) gets no arc. The game is won exactly when this graph is an oriented tree with the centre pile as the root (exercise 16). Over 200000 random deals the game was won in 7.7 percent, close to $1/13$.
+A game of patience gives the tree a use outside graph theory. In the game of clock, 52 cards are dealt in 13 piles of four. Make a directed graph on the 13 piles: each of the 12 outer piles gets one arc, to the pile whose number is the face value of its bottom card, and the centre pile (the kings) gets no arc. The game is won exactly when this graph is an oriented tree with the centre pile as the root (exercise 16). In 200000 random deals the result of play agrees with this test every time, and 7.7 percent of the deals are won, close to $1/13$.
 
 ### Definitions, results and proofs
 
@@ -40,7 +40,7 @@ c : a  d
 d : b  c
 ```
 
-Each vertex has the in-degree equal to the out-degree. The out-degrees of $a, b, c, d$ are $1, 2, 2, 2$.
+Each vertex has as many arcs in as out, the out-degrees of $a, b, c, d$ being $1, 2, 2, 2$, and this balance is what the theorems on trails below will need.
 
 The graphs of Section 2.3.4.1 forbid loops and double edges, but for flow charts and for trails both must be allowed, so the definition of a walk has to be made again for arcs.
 
@@ -62,7 +62,7 @@ The arcs $bc$, $ca$, $db$ of $D$ form an oriented tree with root $a$, a chain, s
 d ---> b ---> c ---> a
 ```
 
-The arcs $bc$, $ca$, $dc$ form another one with root $a$, in which both $b$ and $d$ point to $c$, and the arcs $bd$, $ca$, $dc$ form a third. There are no more, and the count is short. The vertex $c$ must take the arc $ca$, because $cd$ leads to $d$ and from $d$ the arcs return to $c$ or pass through $b$, which closes a cycle in each case. Then $b$ and $d$ choose freely among two arcs each, and of these four choices only $(bd, db)$ fails, since it is an oriented cycle. So $D$ has exactly $3$ oriented trees with root $a$, and by the same count $3$ for each of the roots $b$, $c$ and $d$.
+The arcs $bc$, $ca$, $dc$ form another one with root $a$, in which both $b$ and $d$ point to $c$, and the arcs $bd$, $ca$, $dc$ form a third. There are no more, and the count is short. The vertex $c$ must take the arc $ca$, because $cd$ leads to $d$ and from $d$ the arcs return to $c$ or pass through $b$, which closes a cycle in each case. Then $b$ and $d$ choose freely among two arcs each, and of these four choices only $(bd, db)$ fails, since it is an oriented cycle. So $D$ has exactly $3$ oriented trees with root $a$. The other roots are quicker, because $a$ has only the arc $ab$: for each of the roots $b$, $c$ and $d$ there are $2 \times 2 = 4$ choices for the two remaining vertices, and exactly one of them closes a cycle, namely $(cd, dc)$, $(bd, db)$ and $(bc, ca)$ with $ab$. So every root of $D$ has exactly $3$ oriented trees, as Theorem C2.2.3.4.2.5 below says it must.
 
 Condition (c) can be replaced by the absence of cycles, which is easier to check.
 
@@ -99,7 +99,7 @@ root 3:           root 6:
 
 *Proof.* Part (1) is a count, and part (2) uses the uniqueness of simple paths in a free tree. (1) An oriented tree on $n$ vertices has $n - 1$ arcs, and by (c) its graph is connected. By condition (e) of Theorem 2.3.4.1A, a connected graph with $n - 1$ edges is a free tree. (The graph has no loop, since a loop at $V \ne R$ would be $e[V]$ and would leave $V$ with no path to $R$; and no double edge, since this would give a second path or an oriented cycle of length 2.)
 
-(2) Let $\{V, V'\}$ be an edge. If the simple path from $V$ to $R$ does not pass through $V'$, then $V', V$ followed by this path is a simple path from $V'$ to $R$. By the uniqueness of simple paths in a free tree it is the path of $V'$, so the edge is directed from $V'$ to $V$. If the path of $V$ starts with the edge, and the path of $V'$ also starts with it, then both paths pass through both vertices, and a path would contain $V$ twice. So each edge gets exactly one direction. Each vertex $V \ne R$ gets exactly one arc out, namely the first edge of its path, and $R$ gets none. The paths give (c). $\square$
+(2) Let $\{V, V'\}$ be an edge, and let $P$ and $P'$ be the simple paths from $V$ and from $V'$ to $R$. If $P$ passes through $V'$, its part from $V$ to $V'$ is a simple path between the two, so by uniqueness it is the edge itself, and $P$ starts with the edge. If $P$ does not pass through $V'$, then $V'$ followed by $P$ is a simple path from $V'$ to $R$, so by uniqueness it is $P'$, and $P'$ starts with the edge. So at least one of $P$ and $P'$ starts with the edge. Both cannot: if $P'$ began $V', V$, its part from $V$ on would be a simple path from $V$ to $R$ that avoids $V'$, hence equal to $P$, which then could not start with $V'$. So each edge gets exactly one direction. Each vertex $V \ne R$ gets exactly one arc out, namely the first edge of $P$, and $R$ gets none, since its path is empty. For (c), the rest of $P$ after its first edge is a simple path from the next vertex to $R$, hence that vertex's own path, so following the arcs from $V$ traces $P$ and reaches $R$. $\square$
 
 The graph $D$ has trees, so what about trails? The first result is the theorem of Good, which says when a trail exists.
 
@@ -141,7 +141,7 @@ Lemma E and Theorem D match trails with trees, so the next question is how many 
 
 Node: 2.3.4.2-res-count · Lean: not yet stated
 
-If a trail and its rotations are seen as one trail, the factor $m$ goes away. The factor $\prod_V (\sigma_V - 1)!$ appears for each tree: one trail for each way to order the non-tree arcs at each vertex. In $D$ there are $t = 3$ trees for each root, and the out-degrees are $1, 2, 2, 2$, so $\prod (\sigma - 1)! = 1$ and the number of trails is $7 \times 3 \times 1 = 21$. A second graph has the vertices $0, 1$ and the four arcs $00$, $01$, $10$, $11$. It has one tree for each root and $\sigma = 2, 2$, so $4 \times 1 \times 1 = 4$ trails, the four rotations of the cycle that spells $0011$. For the graph of the strings of $3$ bits (4 vertices, 8 arcs) each vertex has $\sigma = 2$ and there are $t = 2$ trees for each root, so the count is $8 \times 2 = 16$.
+If a trail and its rotations are seen as one trail, the factor $m$ goes away. The factor $\prod_V (\sigma_V - 1)!$ appears for each tree: one trail for each way to order the non-tree arcs at each vertex. In $D$ there are $t = 3$ trees for each root, and the out-degrees are $1, 2, 2, 2$, so $\prod (\sigma - 1)! = 1$ and the number of trails is $7 \times 3 \times 1 = 21$. A second graph has the vertices $0, 1$ and the four arcs $00$, $01$, $10$, $11$. It has one tree for each root and $\sigma = 2, 2$, so $4 \times 1 \times 1 = 4$ trails, the four rotations of the cycle that spells $0011$. For the graph of the strings of $3$ bits (4 vertices, 8 arcs) each vertex has $\sigma = 2$ and there are $t = 2$ trees for each root, so the count is $8 \times 2 = 16$: these are the $8$ rotations of each of the two cycles of bits $00010111$ and $00011101$ in which every string of $3$ bits appears once.
 
 *Proof.* The idea is a bijection between trails that start with a fixed arc and pairs of a tree and an order of the arcs at each vertex. Fix the arc $e_1$ with $\operatorname{init}(e_1) = R$. Take an Eulerian trail that starts with $e_1$. By Lemma E, the last exits form a tree $T$ with root $R$. For each vertex, the trail uses its arcs out in some order. At $V \ne R$ the tree arc $e[V]$ is the last in this order, and the other $\sigma_V - 1$ arcs come before it in any order. At $R$ the arc $e_1$ is first and the other $\sigma_R - 1$ arcs come in any order. So the trail gives a tree and an order at each vertex, with $\prod (\sigma_V - 1)!$ choices of the orders for a fixed tree.
 
@@ -186,7 +186,7 @@ while cur != 0:
 
 Let the path from $j$ to the old root be $v_0 = j, v_1, \ldots, v_k$. The invariant is that at the start of the pass with $\text{cur} = v_i$, the values are $\text{prev} = v_{i-1}$ (and $0$ for $i = 0$), $P[v_t] = v_{t-1}$ for $t < i$ with $P[v_0] = 0$, and all other entries of $P$ are as in the input.
 
-*Proof.* At the start $i = 0$, and nothing has changed. A pass reads $\text{next} = P[v_i] = v_{i+1}$ (or $0$ if $i = k$), sets $P[v_i] := v_{i-1}$, and moves on, which restores the invariant for $i + 1$. When $\text{cur}$ is $0$, $i = k + 1$. Each edge $\{v_t, v_{t+1}\}$ is now stored as the arc of $v_{t+1}$ and not of $v_t$, so the set of edges is the same. The vertex $j$ has $P[j] = 0$, and each other vertex has one arc and a path to $j$. $\square$
+*Proof.* At the start $i = 0$, and nothing has changed. A pass reads $\text{next} = P[v_i] = v_{i+1}$ (or $0$ if $i = k$), sets $P[v_i] := v_{i-1}$, and moves on, which restores the invariant for $i + 1$. When $\text{cur}$ is $0$, $i = k + 1$. Each edge $\{v_t, v_{t+1}\}$ is now stored as the arc of $v_{t+1}$ and not of $v_t$, so the set of edges is the same. The vertex $j$ has $P[j] = 0$, and each other vertex $V$ has one arc. Following the arcs from $V$ reaches $j$: if $V = v_t$, the arcs now lead $v_t, v_{t-1}, \ldots, v_0 = j$; if $V$ is off the path, its arcs in the input led to the old root $v_k$, so they first meet the path at some $v_t$, all arcs before that point are unchanged, and from $v_t$ the walk goes on to $j$. So the new table is an oriented tree with root $j$ on the same edges. $\square$
 
 Take the tree with $P = (3, 3, 0, 2, 2, 5, 3)$ for the vertices $1, \ldots, 7$ (the tree of the example above with root $3$) and $j = 6$.
 
