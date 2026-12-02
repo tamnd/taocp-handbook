@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-Most of the claims that a programmer needs to prove by induction have no index $n$ in them. They are about finite sets, about boards, about lines in the plane, or about what a loop has done. The principle still applies, because each of these has a natural number attached to it: the number of elements, the side of the board, the number of lines, the number of passes. The method is the same: choose a *size* $n$ that is a natural number, prove the claim for the smallest size, and prove it for size $k + 1$ from size $k$.
+Many claims that a programmer needs to prove by induction have no index $n$ in them. They are about finite sets, about boards, about lines in the plane, or about what a loop has done. The principle still applies, because each of these has a natural number attached to it: the number of elements, the side of the board, the number of lines, the number of passes. The method is the same: choose a *size* $n$ that is a natural number, prove the claim for the smallest size, and prove it for size $k + 1$ from size $k$.
 
 **Definition P1.4.24 (induction on a size).** Let $\mathcal C$ be a class of objects, each with a size $|X| \in \mathbb N$. To prove that every object of $\mathcal C$ has a property, prove for each $n$ the statement $P(n)$: *every object of size $n$ has the property*. The proof by induction on $n$ has a base case, usually $n = 0$ or $n = 1$, and a step that builds an object of size $k + 1$ from one of size $k$, or *takes one apart*.
 
@@ -27,11 +27,9 @@ Lean: `Finset.card_powerset : (Finset.powerset s).card = 2 ^ s.card` (Mathlib).
 
 **Example P1.4.26 (the handshakes).** Claim: among $n$ people, if each two shake hands once, there are $n(n - 1)/2$ handshakes. Base: $n = 1$ has $0 = 1 \cdot 0/2$. Step: add a person to a group of $k$. The new person shakes hands with each of the $k$, so there are $k$ new handshakes, and $k(k - 1)/2 + k = (k + 1)k/2$. For $n = 10$ the count is $45$, and for $n = 20$ it is $190$.
 
-
-
 **Example P1.4.27 (the regions of the plane).** Claim: $n$ lines in the plane, no two parallel and no three through a point, divide the plane into $(n^2 + n + 2)/2$ regions. Base: $n = 0$ gives $1$ region. Step: add a line $\ell$ to $k$ lines. The line $\ell$ meets each of the $k$ lines in a point, and these $k$ points are different, since no three lines are concurrent. They divide $\ell$ into $k + 1$ pieces, and each piece divides a region of the old picture in two. So the number of regions grows by $k + 1$: $(k^2 + k + 2)/2 + k + 1 = (k^2 + 3k + 4)/2 = ((k + 1)^2 + (k + 1) + 2)/2$. The numbers for $n = 0, \dots, 5$ are $1, 2, 4, 7, 11, 16$.
 
-The tiling of a board is the best-known case where induction gives a construction and not only a count. The proof builds the tiling for side $2^{k+1}$ out of four tilings of side $2^k$, and the trick is to create the missing cells that the hypothesis needs.
+The tiling of a board is a case where induction gives a construction and not only a count. The proof builds the tiling for side $2^{k+1}$ out of four tilings of side $2^k$, and the trick is to create the missing cells that the hypothesis needs.
 
 **Theorem P1.4.28 (tiling).** For every $n \ge 0$, a square board of side $2^n$ with one cell removed can be covered without overlap by L-shaped pieces of three cells. The number of pieces is $(4^n - 1)/3$.
 
@@ -54,8 +52,6 @@ An induction on a size has three data: the *class*, the *size* and the *decompos
 The usual source of false proofs is a mistake in the choice of the class. A proof for lines that adds a line to a picture of $k$ lines must be sure that every picture of $k + 1$ lines can be obtained in this way, and the order in which the lines are added must not matter.
 
 ### Examples
-
-
 
 **Example P1.4.32 (a false proof: all points are on one line).** Claim: any $n$ points in the plane lie on one line. Base: $n = 1$ and $n = 2$ are true. Step: take $k + 1$ points, with the hypothesis for $k$. The first $k$ lie on a line $\ell$ and the last $k$ lie on a line $\ell'$. The two lines share $k - 1$ points, so they are equal if $k - 1 \ge 2$, and all the points are on one line. The error is at $k = 2$, with three points: the two lines share only one point, so they need not be equal. The proof has a gap at the first step beyond the base $n = 2$, and the claim is false for three points that are not collinear.
 

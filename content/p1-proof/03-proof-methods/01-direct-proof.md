@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-The simplest way to prove something is to start from what is given and walk, one justified step at a time, to what is wanted. A student who is stuck at the first line of such a walk is usually stuck on the form of the statement, not on its mathematics, because the form says what the first line must be. So this section lists, for each shape of statement, what a direct proof begins with and how it ends, and then uses the list on the first facts about integers.
+The simplest proof starts from what is given and walks, one justified step at a time, to what is wanted. A student who cannot write its first line is usually stuck on the form of the statement, not on its mathematics, and the form alone says what the first line must be.
 
 The integers $\mathbb{Z}$ serve as the ground. That the sum, difference and product of integers are integers, and the usual laws of arithmetic, are taken as known. Everything else, starting with parity and divisibility, has to be defined.
 
@@ -21,15 +21,11 @@ The integers $\mathbb{Z}$ serve as the ground. That the sum, difference and prod
 
 Lean: `Even n` is `∃ r, n = r + r`, `Odd n` is `∃ m, n = 2 * m + 1`, and `a ∣ b` is `∃ c, b = a * c` (Mathlib).
 
-
-
 **Example P1.3.2.** The integer $18 = 2 \cdot 9$ is even, and $-7 = 2 \cdot (-4) + 1$ is odd, so negative numbers fit the definition. Also $0 = 2 \cdot 0$ is even. The number $4 \mid 28$ since $28 = 4 \cdot 7$, and $5 \nmid 28$.
 
 **Example P1.3.3.** Every integer divides $0$, since $0 = a \cdot 0$. The integer $0$ divides only $0$, since $0 \cdot k = 0$. This is why the sentence "$a \mid b$" keeps its meaning for $a = 0$, while "$b / a$" does not.
 
-
-
-**The forms of a direct proof.**
+**The forms of a direct proof.** The shape of the statement decides the first line of the proof.
 
 1. To prove $\forall x \in D\ P(x)$: write "let $x \in D$ be arbitrary" and prove $P(x)$. The letter $x$ must not have a value that was chosen earlier.
 2. To prove $\exists x \in D\ P(x)$: give an element $a$ of $D$ and prove $P(a)$.
@@ -43,13 +39,9 @@ Lean: `Even n` is `∃ r, n = r + r`, `Odd n` is `∃ m, n = 2 * m + 1`, and `a 
 
 Lean: the forms are the tactics `intro` (forms 1 and 3), `use` or `exact ⟨a, h⟩` (form 2), `constructor` (forms 4 and 5), `left` and `right` (form 6), `obtain ⟨a, h⟩ := h` (form 8) and `rcases h with h | h` (form 9).
 
-
-
 **Example P1.3.4.** Claim: for all integers $n$, if $n$ is even then $n^2$ is even. The proof reads off the forms. Let $n$ be an arbitrary integer (form 1). Suppose $n$ is even (form 3). By the definition, $n = 2k$ for an integer $k$ (form 8). Then $n^2 = 4k^2 = 2(2k^2)$, and $2k^2$ is an integer, so $n^2$ is even.
 
-**Example P1.3.5.** Claim: there is an integer $n$ with $n > 1$ and $n^2 = n + 6$. Form 2 asks for an element, so the work is to find one. Try $n = 3$: $3^2 = 9$ and $3 + 6 = 9$. So $n = 3$ works. The equation has a second solution, $n = -2$.
-
-
+**Example P1.3.5.** Claim: there is an integer $n$ with $n > 1$ and $n^2 = n + 6$. Form 2 asks for an element, so the work is to find one. Try $n = 3$: $3^2 = 9$ and $3 + 6 = 9$. So $n = 3$ works. The other solution of the equation, $n = -2$, fails the condition $n > 1$, so the condition matters.
 
 **Theorem P1.3.6 (parity).** For integers $a$ and $b$:
 
@@ -59,13 +51,11 @@ Lean: the forms are the tactics `intro` (forms 1 and 3), `use` or `exact ⟨a, h
 
 Lean: `Even.add`, `Even.mul_right`, `Odd.add_odd` and `Odd.mul` (Mathlib).
 
-*Proof.* The idea is to write each number in the form that its parity gives, $2s$ or $2s + 1$, and to compute: in every case the result is visibly of the form $2m$ or $2m + 1$ with $m$ an integer. For rule 1, $a + b = 2(s + t)$ and $ab = 2(2st)$. For rule 2, let $a = 2s$ and $b = 2t + 1$; then $a + b = 2(s + t) + 1$ and $ab = 2(2st + s)$. For rule 3, let $a = 2s + 1$ and $b = 2t + 1$; then $a + b = 2(s + t + 1)$ and $ab = 4st + 2s + 2t + 1 = 2(2st + s + t) + 1$. In each case the number in brackets is an integer. $\square$
+*Proof.* Write each number in the form that its parity gives and compute; in every case the result is visibly $2m$ or $2m + 1$ with $m$ an integer. Let $a = 2s$ or $2s + 1$ and $b = 2t$ or $2t + 1$, as the case needs. For rule 1, $a + b = 2(s + t)$ and $ab = 2(2st)$. For rule 2, let $a = 2s$ and $b = 2t + 1$; then $a + b = 2(s + t) + 1$ and $ab = 2(2st + s)$. For rule 3, let $a = 2s + 1$ and $b = 2t + 1$; then $a + b = 2(s + t + 1)$ and $ab = 4st + 2s + 2t + 1 = 2(2st + s + t) + 1$. In each case the number in brackets is an integer. $\square$
 
 **Example P1.3.7.** Two instances show the rules at work. For $a = 14$ and $b = 9$ rule 2 gives $a + b = 23 = 2 \cdot 11 + 1$ and $ab = 126 = 2 \cdot 63$. For $a = 7$ and $b = 5$ rule 3 gives $a + b = 12$ and $ab = 35 = 2 \cdot 17 + 1$, so two odd numbers add to an even number but multiply to an odd one.
 
 **Example P1.3.8.** The theorem has two quick consequences. The sum of two integers has the same parity as their difference, since $a - b = a + (-b)$ and $-b$ has the same parity as $b$. And $a + b$ is odd if and only if exactly one of $a$ and $b$ is odd, which is the exclusive or of Chapter 1.
-
-
 
 **Theorem P1.3.9 (properties of division).** For integers $a$, $b$, $c$:
 
@@ -81,11 +71,7 @@ Lean: `dvd_trans` (rule 1), `dvd_add` and `Dvd.dvd.mul_right` (rule 2) (Mathlib)
 
 **Example P1.3.11.** Rule 2 is the basis of Euclid's algorithm. If $d$ divides $m$ and $n$ and $m = qn + r$, then $d \mid m - qn = r$. So every common divisor of $m$ and $n$ divides $r$ too. Chapter 5 completes the argument.
 
-
-
 **Proof by cases.** To prove $R$ from $P \vee Q$ a proof treats the case $P$ and the case $Q$ apart. The cases must cover all possibilities. They need not be disjoint.
-
-
 
 **Theorem P1.3.12 (the triangle inequality).** For real numbers $x$ and $y$, $|x + y| \le |x| + |y|$.
 
@@ -105,8 +91,6 @@ The proof of "$n$ even implies $n^2$ even" shows what a universal proof must not
 
 ### Examples
 
-
-
 **Example P1.3.15 (a chain of divisors).** Prove that if $a \mid b$ and $a \mid (b + 1)$, then $a = \pm 1$. By rule 2 of the division theorem, $a \mid (b + 1) - b = 1$. By rule 3, $|a| \le 1$, and $a \ne 0$ since $0 \nmid 1$. So $a = 1$ or $a = -1$.
 
 **Example P1.3.16 (the square mod 4).** For every integer $n$, $n^2 = 4q$ or $n^2 = 4q + 1$ for some $q$. If $n = 2k$, then $n^2 = 4k^2$. If $n = 2k + 1$, then $n^2 = 4k^2 + 4k + 1 = 4(k^2 + k) + 1$. For $n = 0, \dots, 99$ the remainder of $n^2$ modulo $4$ is always $0$ or $1$, but a hundred cases are only evidence; the proof says that no other remainder can occur for any integer.
@@ -115,7 +99,7 @@ The proof of "$n$ even implies $n^2$ even" shows what a universal proof must not
 
 ### Exercises
 
-Exercises 1, 2 and 8 practise the first forms on parity and divisibility, and Exercises 3 and 4 are proofs by cases. Exercises 5, 6 and 10 combine cases with the remainders of squares and cubes, and Exercise 7 repeats the inequality of Example P1.3.17 for a different pair of quantities. Exercise 9 is a warning about what a finite check can and cannot show.
+Start with Exercises 1, 2 and 8, which need only the first forms and the definitions of parity and divisibility; Exercises 3 and 4 practise proof by cases. Exercises 5, 6 and 10 combine cases with the remainders of squares and cubes, Exercise 7 writes out the two inequalities of Example P1.3.17 in full, and Exercise 9 shows what a finite check cannot prove.
 
 1. [10] Prove that the sum of an odd integer and an even integer is odd.
 2. [12] Prove that if $a \mid b$ and $a \mid c$, then $a \mid (b + c)$ and $a \mid bc$.

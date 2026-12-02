@@ -39,13 +39,9 @@ Lean: `Finset.sum_range_succ` is the lemma that peels the last term of a sum ove
 
 **Example P1.4.5 (the geometric sum).** Claim: for $n \ge 0$ and $r \ne 1$, $1 + r + r^2 + \cdots + r^n = (r^{n+1} - 1)/(r - 1)$. Base: $n = 0$ gives $1 = (r - 1)/(r - 1)$. Step: the sum up to $k + 1$ is $(r^{k+1} - 1)/(r - 1) + r^{k+1} = (r^{k+1} - 1 + r^{k+2} - r^{k+1})/(r - 1) = (r^{k+2} - 1)/(r - 1)$. For $r = 2$ and $n = 9$ the sum is $1023 = 2^{10} - 1$.
 
-
-
 **Example P1.4.6 (a divisibility).** Claim: for $n \ge 0$, $5 \mid 2^{2n+1} + 3^{2n+1}$. Base: $2 + 3 = 5$. Step: if $2^{2k+1} + 3^{2k+1} = 5m$, then $2^{2k+3} + 3^{2k+3} = 4 \cdot 2^{2k+1} + 9 \cdot 3^{2k+1} = 4(2^{2k+1} + 3^{2k+1}) + 5 \cdot 3^{2k+1} = 5(4m + 3^{2k+1})$. For $n = 1$ the number is $8 + 27 = 35 = 5 \cdot 7$.
 
-
-
-**Example P1.4.7 (an inequality with a base other than $0$).** Claim: for $n \ge 4$, $3^n > n^3$. Base: $81 > 64$. Step: assume $3^k > k^3$ with $k \ge 4$. Then $3^{k+1} > 3k^3$. Also $(k + 1)^3 = k^3 + 3k^2 + 3k + 1$, and $3k^2 + 3k + 1 \le 2k^3$ for $k \ge 4$, since $2k^3 \ge 8k^2 = 3k^2 + 5k^2$ and $5k^2 \ge 3k + 1$. So $3k^3 \ge (k + 1)^3$ and $3^{k+1} > (k + 1)^3$. The claim is true for $n = 0, 1, 2$ ($1 > 0$, $3 > 1$, $9 > 8$) and false for $n = 3$, where $27 = 27$. So the base cannot be moved below $4$: the step needs $k \ge 4$, and the claim fails at $3$, although it holds for every $n$ except $3$.
+**Example P1.4.7 (an inequality with a base other than $0$).** Claim: for $n \ge 4$, $3^n > n^3$. Base: $81 > 64$. Step: assume $3^k > k^3$ with $k \ge 4$. Then $3^{k+1} > 3k^3$. Also $(k + 1)^3 = k^3 + 3k^2 + 3k + 1$, and $3k^2 + 3k + 1 \le 2k^3$ for $k \ge 4$, since $2k^3 \ge 8k^2 = 3k^2 + 5k^2$ and $5k^2 \ge 3k + 1$. So $3k^3 \ge (k + 1)^3$ and $3^{k+1} > (k + 1)^3$. The claim is true for $n = 0, 1, 2$ ($1 > 0$, $3 > 1$, $9 > 8$) and false for $n = 3$, where $27 = 27$. So the base cannot be moved below $4$, although the claim holds for every $n$ except $3$.
 
 **Example P1.4.8 (Bernoulli's inequality).** Claim: for a real $x \ge -1$ and $n \ge 0$, $(1 + x)^n \ge 1 + nx$. Base: $1 \ge 1$. Step: $(1 + x)^{k+1} = (1 + x)(1 + x)^k \ge (1 + x)(1 + kx) = 1 + (k + 1)x + kx^2 \ge 1 + (k + 1)x$. The first inequality multiplies the hypothesis by $1 + x \ge 0$.
 
@@ -60,8 +56,6 @@ This is not a proof from nothing, because it uses the well-ordering principle. I
 A common worry is that the step assumes what it is to prove. The step of an induction is an implication, and the proof of an implication assumes the hypothesis, so the induction hypothesis $P(k)$ is *assumed*, not proved, in the step. This is not a circle: the proof of the step is valid for the general $k$, and the base case makes it a chain, as a row of dominoes falls when the first one is pushed and each one pushes the next.
 
 ### Examples
-
-
 
 **Example P1.4.9 (sum of cubes).** Claim: $1^3 + 2^3 + \cdots + n^3 = (n(n + 1)/2)^2$ for $n \ge 1$. Base: $1 = 1$. Step: the sum up to $k + 1$ is $(k(k + 1)/2)^2 + (k + 1)^3 = (k + 1)^2 (k^2/4 + k + 1) = (k + 1)^2 (k + 2)^2 / 4$. The sum of the first $n$ cubes is the square of the sum of the first $n$ numbers. For $n = 3$: $1 + 8 + 27 = 36 = 6^2$.
 
@@ -79,7 +73,7 @@ The second is a step that fails at the first value. The claim "all horses have t
 
 The third is a hypothesis used for the wrong $k$. The step may use $P(k)$, but it may not use $P(k + 1)$, and a proof of $P(k + 1)$ that uses $P(k + 1)$ is a circle.
 
-The fourth is a claim with a variable that nobody has decided about. In "$n^2 + n$ is even for $n \ge 0$", the statement $P(n)$ is about one $n$. A claim with two variables, such as "$m + n = n + m$ for all $m$ and $n$", needs a decision: the induction runs over one of them, and the other is held fixed.
+The fourth is a claim in more than one variable, with no choice of the variable of the induction. In "$n^2 + n$ is even for $n \ge 0$", the statement $P(n)$ is about one $n$. A claim with two variables, such as "$m + n = n + m$ for all $m$ and $n$", needs a decision: the induction runs over one of them, and the other is held fixed.
 
 ### Exercises
 

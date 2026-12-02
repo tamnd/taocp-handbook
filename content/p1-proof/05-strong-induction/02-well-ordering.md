@@ -25,19 +25,13 @@ Lean: `Nat.find` with `Nat.find_spec` and `Nat.find_min`; `WellFounded.min` and 
 
 The principle fails for other sets. The set of integers has no least element, and the set of positive rationals has none either: for each $x > 0$ the number $x/2$ is positive and smaller.
 
-
-
 **Theorem P1.5.13 (the three principles are equivalent).** Weak induction, strong induction and well ordering imply each other.
 
 *Proof.* Weak induction implies strong induction (Section 1). Strong induction implies well ordering: let $S$ be a set of natural numbers with no least element, and let $P(n)$ be "$n \notin S$". Let $k$ be a natural number and assume $P(j)$ for all $j < k$. If $k \in S$, then $k$ is a least element, since no smaller number is in $S$, which contradicts the choice of $S$. So $k \notin S$. By strong induction $S$ has no element, that is, $S$ is empty. So a nonempty set has a least element. Well ordering implies weak induction: this is the proof of Chapter 4, Section 1. $\square$
 
-
-
 **Definition P1.5.14 (the method of the least counterexample).** To prove $P(n)$ for all $n \ge a$ by well ordering, suppose it is false for some $n$. The set $C = \{n \ge a : P(n) \text{ is false}\}$ is nonempty, so it has a least element $m$. Show that $m$ cannot exist: either $P(m)$ is true after all, or a smaller element of $C$ exists.
 
 **Example P1.5.15.** Claim: $n < 2^n$ for $n \ge 0$. Suppose it is false, and let $m$ be the least $n$ with $n \ge 2^n$. Since $0 < 1$, $m \ge 1$. The number $m - 1$ is smaller than $m$, so $m - 1 < 2^{m-1}$, which gives $m \le 2^{m-1}$. Then $2^m = 2 \cdot 2^{m-1} \ge 2m \ge m + 1 > m$, which contradicts $m \ge 2^m$.
-
-
 
 **Theorem P1.5.16 (the division theorem).** Let $a$ and $b$ be integers with $b > 0$. There are unique integers $q$ and $r$ with $a = qb + r$ and $0 \le r < b$.
 
@@ -62,8 +56,6 @@ The next theorem uses the plan on a loop: why does it stop?
 The proof also gives a bound: the number of steps is at most $n$, since each step lowers the second number by at least $1$ and it stays positive. The bound is poor, and Section 3 gives a good one.
 
 ### Examples
-
-
 
 **Example P1.5.18 ($\sqrt 2$ by least denominator).** Suppose $\sqrt 2$ is rational. Then the set $S$ of positive integers $q$ such that $q\sqrt 2$ is an integer is nonempty. Let $q$ be its least element and $p = q\sqrt 2$. Since $1 < \sqrt 2 < 2$, $q < p < 2q$. Let $q' = p - q$. Then $0 < q' < q$, and $q'\sqrt 2 = p\sqrt 2 - q\sqrt 2 = 2q - p$ is an integer. So $q' \in S$ is smaller than $q$, a contradiction. This is a proof without the notion of lowest terms.
 

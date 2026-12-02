@@ -19,13 +19,9 @@ Some statements resist a direct attack. The hypothesis may give too little to st
 
 Lean: `not_imp_not` and the tactic `contrapose!` (Mathlib).
 
-
-
 **Example P1.3.19.** Claim: for an integer $n$, if $n^2$ is even then $n$ is even. A direct proof has no start: the hypothesis $n^2 = 2k$ does not give $n$ at once. The contrapositive says: if $n$ is odd, then $n^2$ is odd. This is rule 3 of the parity theorem, since $n^2 = n \cdot n$ is a product of two odd numbers.
 
 **Example P1.3.20.** Claim: for an integer $n$, if $3n + 2$ is even then $n$ is even. The contrapositive says that if $n$ is odd then $3n + 2$ is odd. Let $n = 2k + 1$. Then $3n + 2 = 6k + 5 = 2(3k + 2) + 1$, which is odd.
-
-
 
 **Definition P1.3.21 (the method of contradiction).** To prove a statement $P$, suppose $\neg P$ and derive a contradiction, that is, a statement and its denial. The rule is: if $\neg P \to (R \wedge \neg R)$ is true for some statement $R$, then $P$ is true. To prove $P \to Q$ by contradiction, suppose $P$ and $\neg Q$ together and derive a contradiction.
 
@@ -35,8 +31,6 @@ Lean: `by_contra h` and `absurd`; the rule is `by_contradiction` or `Classical.b
 
 **Example P1.3.23.** Claim: the sum of a rational number and an irrational number is irrational. Let $r$ be rational and $x$ be irrational, and suppose $r + x$ is rational. Then $x = (r + x) - r$ is the difference of two rational numbers, so it is rational. This contradicts the choice of $x$.
 
-
-
 **Definition P1.3.24 (rational, irrational).** A real number is *rational* if it equals $p/q$ for integers $p$ and $q$ with $q \ne 0$. A real number that is not rational is *irrational*.
 
 Lean: `Rat` and the predicate `Irrational` (Mathlib); `irrational_sqrt_two` states that $\sqrt 2$ is irrational.
@@ -44,8 +38,6 @@ Lean: `Rat` and the predicate `Irrational` (Mathlib); `irrational_sqrt_two` stat
 **Example P1.3.25.** The numbers $3/4$ and $-7$ and $0.125 = 1/8$ are rational, and so is $0.333\ldots = 1/3$. The number $\sqrt 2$ is irrational, and the next theorem proves it.
 
 **Example P1.3.26.** The sum and the product of two rational numbers are rational, since $p/q + r/s = (ps + qr)/(qs)$ and $(p/q)(r/s) = (pr)/(qs)$, with $qs \ne 0$. Each rational number can be written in *lowest terms*, with $p$ and $q$ having no common factor larger than $1$, by dividing out a common factor.
-
-
 
 **Theorem P1.3.27 (irrationality of $\sqrt 2$).** The real number $\sqrt 2$ is irrational.
 
@@ -57,8 +49,6 @@ Lean: `irrational_sqrt_two` (Mathlib).
 
 **Example P1.3.29.** The argument must fail for $\sqrt 4$, since $\sqrt 4 = 2$ is rational, and it does fail. The step "$p^2 = 4q^2$ implies $p$ even" is true, but then $p = 2k$ gives $k^2 = q^2$, with no contradiction.
 
-
-
 **Theorem P1.3.30 (infinitely many primes).** For every finite list of primes $p_1, \dots, p_n$ there is a prime that is not in the list. So there are infinitely many primes.
 
 Lean: `Nat.exists_infinite_primes` (Mathlib).
@@ -67,7 +57,7 @@ Lean: `Nat.exists_infinite_primes` (Mathlib).
 
 **Example P1.3.31.** For the list $2, 3, 5, 7, 11, 13$ the number $N = 30031 = 59 \cdot 509$ is not prime, but its smallest divisor $59$ is a prime outside the list. The proof gives a new prime, not a claim that $N$ is prime.
 
-**Example P1.3.32.** For the list $2, 3, 5$ the number $N = 31$ is prime and is new. For the list $2, 3, 5, 7$ the number is $211$, which is prime. The number $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1$ is the first in this sequence that is not prime,.
+**Example P1.3.32.** For the list $2, 3, 5$ the number $N = 31$ is prime and is new. For the list $2, 3, 5, 7$ the number is $211$, which is prime. The number $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1$ is the first in this sequence that is not prime.
 
 Statements of uniqueness have a form of their own, because "exactly one" is two claims in one.
 
@@ -78,8 +68,6 @@ Lean: `∃! x, P x`, with `ExistsUnique` and the constructor `⟨a, ha, fun y hy
 **Example P1.3.34.** The equation $3x + 5 = 11$ has exactly one real solution. Existence: $x = 2$ works. Uniqueness: if $3x + 5 = 11$ and $3y + 5 = 11$, then $3x = 3y$, so $x = y$.
 
 **Example P1.3.35.** A binary operation $\ast$ on a set $S$ has at most one *identity* $e$, with $e \ast s = s = s \ast e$ for all $s$. If $e$ and $e'$ are both identities, then $e = e \ast e' = e'$, where the first equation uses that $e'$ is an identity and the second uses that $e$ is.
-
-
 
 **Theorem P1.3.36 (a nonconstructive existence).** There are irrational numbers $a$ and $b$ such that $a^b$ is rational.
 
@@ -99,8 +87,6 @@ Each method has a target. A proof by contradiction must derive a contradiction, 
 
 ### Examples
 
-
-
 **Example P1.3.39 (a proof that cannot be direct).** Claim: there is no pair of integers $x, y$ with $x^2 - y^2 = 2$. Suppose there is a pair. Then $(x - y)(x + y) = 2$. The integers $x - y$ and $x + y$ have the same parity, since their difference is $2y$. If both are odd, the product is odd. If both are even, the product is a multiple of $4$. In neither case is the product $2$. A search over $-100 \le x, y \le 100$ finds no pair, and the proof shows that no larger values help.
 
 **Example P1.3.40 ($\log_{10} 2$).** The number $\log_{10} 2$ is irrational. If $\log_{10} 2 = p/q$ with positive integers $p$ and $q$, then $10^{p/q} = 2$ and $10^p = 2^q$. The left side is $2^p 5^p$ and has a factor $5$, and the right side has no factor $5$. This is a contradiction. The proof uses the fact that each integer larger than $1$ has a prime factorization with the primes unique, which Chapter 5 proves.
@@ -109,7 +95,7 @@ Each method has a target. A proof by contradiction must derive a contradiction, 
 
 ### Exercises
 
-Exercises 1 and 2 are first uses of the contrapositive and of contradiction, 3, 4, 6 and 9 are irrationality proofs, 5, 7 and 10 repeat the parity and prime arguments in new settings, and 8 is a uniqueness proof.
+Exercises 1 and 2 are first uses of the two methods. Exercises 3, 4, 6 and 9 are irrationality proofs, and the second half of Exercise 9 needs more than the pattern of Theorem P1.3.27. Exercises 5, 7 and 10 carry the parity and prime arguments into new settings, and Exercise 8 is a uniqueness proof in the manner of Example P1.3.35.
 
 1. [10] Prove by the contrapositive that if $5n + 3$ is odd, then $n$ is even.
 2. [12] Prove by contradiction that there is no largest integer.
