@@ -7,20 +7,20 @@ requires: [P1]
 level: prereq
 kind: prereq
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## The Prüfer code and the formula of Cayley
 
 ### Statement
 
-How many trees are there on the vertex set $\{1, \dots, n\}$? The vertices carry names, so two trees with the same shape and different names are different trees. For $n = 3$ there are $3$: the path with the middle vertex $1$, $2$ or $3$. For $n = 4$ there are $16$, for $n = 5$ there are $125$. The pattern is $n^{n-2}$, and this section proves it by a code that turns a tree into a word of $n - 2$ letters and back.
+How many trees are there on the vertex set $\{1, \dots, n\}$? The vertices carry names, so two trees with the same shape and different names are different trees. For $n = 3$ there are $3$: the path with the middle vertex $1$, $2$ or $3$. For $n = 4$ there are $16$, for $n = 5$ there are $125$. The pattern is $n^{n-2}$, and this section proves it by a code that turns a tree into a word of $n - 2$ letters and back, so that counting trees becomes counting words.
 
 **Definition P8.2.41 (Prüfer code).** Let $T$ be a tree on the vertices $\{1, \dots, n\}$ with $n \ge 2$. Its *Prüfer code* is the word $w_1 w_2 \cdots w_{n-2}$ built as follows. For $i = 1, \dots, n - 2$ take the leaf of the current tree with the smallest label, let $w_i$ be its neighbour, and delete the leaf. After $n - 2$ steps two vertices and one edge are left, and the code does not record them.
 
 Lean: not yet defined in Mathlib.
 
-**Example P8.2.42.** *The tree $T$ of Section 2.1.* The tree has the edges $14, 24, 34, 45, 56, 67, 68$. The steps are as follows.
+**Example P8.2.42.** The tree $T$ of Section 2.1 has the edges $14, 24, 34, 45, 56, 67, 68$. The code is computed as follows.
 
 | step | smallest leaf | neighbour written | tree left |
 |---|---|---|---|
@@ -33,7 +33,7 @@ Lean: not yet defined in Mathlib.
 
 The code is $4, 4, 4, 5, 6, 6$. The two vertices that remain, $6$ and $8$, form the last edge.
 
-**Example P8.2.43.** *Trees on four vertices.* The program computes the code of all $16$ trees on $\{1, 2, 3, 4\}$. Each of the $16$ words of length $2$ over $\{1, 2, 3, 4\}$ occurs once. The table lists the word and the tree that it gives.
+**Example P8.2.43.** Computing the code of all $16$ trees on $\{1, 2, 3, 4\}$ gives each of the $16$ words of length $2$ over $\{1, 2, 3, 4\}$ exactly once, which is the theorem below for $n = 4$. The table lists each word with its tree.
 
 | code | edges | code | edges |
 |---|---|---|---|
@@ -46,13 +46,13 @@ The code is $4, 4, 4, 5, 6, 6$. The two vertices that remain, $6$ and $8$, form 
 | 23 | 12, 23, 34 | 43 | 14, 23, 34 |
 | 24 | 12, 24, 34 | 44 | 14, 24, 34 |
 
-The four words $11, 22, 33, 44$ give the four stars. The other $12$ words give paths.
+The four words $11, 22, 33, 44$ give the four stars, and the other $12$ words give paths.
 
 **Lemma P8.2.44 (degrees from the code).** In the Prüfer code of a tree $T$ on $\{1, \dots, n\}$ each vertex $v$ occurs $d(v) - 1$ times. So the leaves are the vertices that do not occur.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* Each edge of $T$ is removed in one of the steps, as the edge of the deleted leaf, or it is the last edge. Consider a vertex $v$. If $v$ is deleted at step $i$, it is a leaf at that time. Its other edges went in earlier steps, and in each of them $v$ was the neighbour that was written. After step $i$ the vertex $v$ is gone and is not written again. So $v$ occurs $d(v) - 1$ times. If $v$ is not deleted in the steps $1, \dots, n - 2$, then it is one of the two vertices that remain, and its last edge is the final edge. Its other $d(v) - 1$ edges went earlier, with $v$ written each time. $\square$
+*Proof.* The idea is that $v$ is written once for each of its edges that is removed together with a leaf at the other end, and all its edges but one are removed this way. Each edge of $T$ is removed in one of the steps, as the edge of the deleted leaf, or it is the last edge. Consider a vertex $v$. If $v$ is deleted at step $i$, it is a leaf at that time. Its other edges went in earlier steps, and in each of them $v$ was the neighbour that was written. After step $i$ the vertex $v$ is gone and is not written again. So $v$ occurs $d(v) - 1$ times. If $v$ is not deleted in the steps $1, \dots, n - 2$, then it is one of the two vertices that remain, and its last edge is the final edge. Its other $d(v) - 1$ edges went earlier, with $v$ written each time. $\square$
 
 **Example P8.2.45.** In Example P8.2.42 the code $4, 4, 4, 5, 6, 6$ has $4$ three times, $5$ once, $6$ twice. The degrees of $T$ are $d(4) = 4$, $d(5) = 2$, $d(6) = 3$, and all other vertices have degree $1$.
 
@@ -62,11 +62,11 @@ Lean: not yet stated in Mathlib.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The claim is proved for a vertex set $V$ of $n$ integers, by induction on $n$. For $n = 2$ there is one tree and one empty word. Let $n \ge 3$ and let $w = w_1 \cdots w_{n-2}$ be a word over $V$. Let $\ell$ be the smallest element of $V$ that does not occur in $w$. It exists, since $w$ has $n - 2 < n$ letters.
+*Proof.* The smallest letter missing from the word must be the first leaf deleted, and this decides the first edge and reduces the problem to one vertex fewer. So the claim is proved by induction on $n$, for any vertex set $V$ of $n$ integers. For $n = 2$ there is one tree and one empty word. Let $n \ge 3$ and let $w = w_1 \cdots w_{n-2}$ be a word over $V$. Let $\ell$ be the smallest element of $V$ that does not occur in $w$. It exists, since $w$ has $n - 2 < n$ letters.
 
-*At most one tree.* Let $T$ be a tree with code $w$. By Lemma P8.2.44 the leaves of $T$ are the vertices that do not occur in $w$, so $\ell$ is the smallest leaf, and the first step deletes $\ell$ and writes $w_1$. So $\ell w_1$ is an edge of $T$, and $w_2 \cdots w_{n-2}$ is the code of the tree $T - \ell$ on $V \setminus \{\ell\}$. By induction there is at most one such tree, so $T$ is determined.
+First, there is at most one tree. Let $T$ be a tree with code $w$. By Lemma P8.2.44 the leaves of $T$ are the vertices that do not occur in $w$, so $\ell$ is the smallest leaf, and the first step deletes $\ell$ and writes $w_1$. So $\ell w_1$ is an edge of $T$, and $w_2 \cdots w_{n-2}$ is the code of the tree $T - \ell$ on $V \setminus \{\ell\}$. By induction there is at most one such tree, so $T$ is determined.
 
-*At least one tree.* The word $w_2 \cdots w_{n-2}$ is a word over $V \setminus \{\ell\}$, since $\ell$ does not occur in $w$. By induction it is the code of a tree $T'$ on $V \setminus \{\ell\}$. Let $T = T' + \ell w_1$, a tree on $V$. By Lemma P8.2.44 the leaves of $T'$ are the vertices of $V \setminus \{\ell\}$ that do not occur in $w_2 \cdots w_{n-2}$. The leaves of $T$ are $\ell$ and the leaves of $T'$ other than $w_1$, which are the vertices of $V$ that do not occur in $w$. So the smallest leaf of $T$ is $\ell$, the first step of the code deletes it and writes $w_1$, and the rest of the code is the code of $T'$, that is $w_2 \cdots w_{n-2}$. So $T$ has the code $w$. $\square$
+Second, there is at least one tree. The word $w_2 \cdots w_{n-2}$ is a word over $V \setminus \{\ell\}$, since $\ell$ does not occur in $w$. By induction it is the code of a tree $T'$ on $V \setminus \{\ell\}$. Let $T = T' + \ell w_1$, a tree on $V$. By Lemma P8.2.44 the leaves of $T'$ are the vertices of $V \setminus \{\ell\}$ that do not occur in $w_2 \cdots w_{n-2}$. The leaves of $T$ are $\ell$ and the leaves of $T'$ other than $w_1$, which are the vertices of $V$ that do not occur in $w$. So the smallest leaf of $T$ is $\ell$, the first step of the code deletes it and writes $w_1$, and the rest of the code is the code of $T'$, that is $w_2 \cdots w_{n-2}$. So $T$ has the code $w$. $\square$
 
 The proof is an algorithm for the inverse, which keeps a table of the degrees.
 
@@ -78,7 +78,7 @@ D2. For $i = 1, \dots, n - 2$: let $\ell$ be the smallest vertex with $c(\ell) =
 
 D3. Two vertices have $c = 1$. Output the edge between them.
 
-**Example P8.2.48.** *Decoding $3, 3, 1, 5, 5, 2$ with $n = 8$.* The counts are $c(1) = 2$, $c(2) = 2$, $c(3) = 3$, $c(5) = 3$, and $1$ for $4, 6, 7, 8$.
+**Example P8.2.48.** Decode $3, 3, 1, 5, 5, 2$ with $n = 8$. The counts are $c(1) = 2$, $c(2) = 2$, $c(3) = 3$, $c(5) = 3$, and $1$ for $4, 6, 7, 8$.
 
 | step | smallest vertex with $c = 1$ | edge | new counts |
 |---|---|---|---|
@@ -89,7 +89,7 @@ D3. Two vertices have $c = 1$. Output the edge between them.
 | 5 | 7 | 7 5 | $c(5) = 1$ |
 | 6 | 5 | 5 2 | $c(2) = 1$ |
 
-At the end $c(2) = c(8) = 1$ and the last edge is $28$. The tree has the edges $34, 36, 13, 15, 57, 25, 28$. A program confirms that its code is $3, 3, 1, 5, 5, 2$.
+At the end $c(2) = c(8) = 1$ and the last edge is $28$. The tree has the edges $34, 36, 13, 15, 57, 25, 28$. Encoding this tree again gives $3, 3, 1, 5, 5, 2$.
 
 Algorithm D takes $O(n^2)$ steps if each smallest vertex is searched from the start. A single pointer $p$ that moves up gives $O(n)$: when the decrease makes $c(w_i) = 1$ for a vertex $w_i < p$, that vertex is smaller than all other vertices with $c = 1$, since the vertices below $p$ with $c = 1$ were used already, so it is the next vertex taken without a search. The same trick makes the encoding take $O(n)$ steps.
 
@@ -105,20 +105,20 @@ Lean: not yet stated in Mathlib.
 
 *Proof.* By Lemma P8.2.44 and Theorem P8.2.47 the trees correspond to the words in which $i$ occurs $d_i - 1$ times. The sum of the exponents is $n - 2$, so the number of words is the multinomial coefficient. $\square$
 
-**Example P8.2.51.** For $n = 6$ and the degrees $(3, 2, 2, 1, 1, 1)$ the count is $4! / (2!\, 1!\, 1!) = 12$. A program that lists all $1296$ trees finds $12$ of them with these degrees. For the star at vertex $1$, $d = (n - 1, 1, \dots, 1)$ and the count is $(n-2)!/(n-2)! = 1$.
+**Example P8.2.51.** For $n = 6$ and the degrees $(3, 2, 2, 1, 1, 1)$ the count is $4! / (2!\, 1!\, 1!) = 12$. Among the $1296$ trees on six vertices, exactly $12$ have these degrees. For the star at vertex $1$, $d = (n - 1, 1, \dots, 1)$ and the count is $(n-2)!/(n-2)! = 1$.
 
-**Example P8.2.52.** Sum the counts of Corollary P8.2.50 over the three shapes of tree on $5$ labelled vertices. the degrees of the path, in some order, are $(2, 2, 2, 1, 1)$ with count $3!/(1!\,1!\,1!) = 6$ for each of the $\binom{5}{2} = 10$ choices of the leaves, which gives $60$. The star gives $5$. The degrees $(3, 2, 1, 1, 1)$ have count $3!/(2!\,1!) = 3$ for each of the $5 \cdot 4 = 20$ choices of the places of $3$ and $2$, which gives $60$. The total is $60 + 5 + 60 = 125 = 5^3$.
+**Example P8.2.52.** Sum the counts of Corollary P8.2.50 over the three shapes of tree on $5$ labelled vertices, as a check on $5^3$. The degrees of the path, in some order, are $(2, 2, 2, 1, 1)$ with count $3!/(1!\,1!\,1!) = 6$ for each of the $\binom{5}{2} = 10$ choices of the leaves, which gives $60$. The star gives $5$. The degrees $(3, 2, 1, 1, 1)$ have count $3!/(2!\,1!) = 3$ for each of the $5 \cdot 4 = 20$ choices of the places of $3$ and $2$, which gives $60$. The total is $60 + 5 + 60 = 125 = 5^3$.
 
 ### Proof
 
-Corollary P8.2.50 also gives a generating function.
+Corollary P8.2.50 can be packed into a single polynomial that records the degrees of all vertices at once.
 
 **Corollary P8.2.53 (the tree polynomial).** Over all trees $T$ on $\{1, \dots, n\}$,
 $$\sum_T \prod_{v} x_v^{d_T(v)} = x_1 x_2 \cdots x_n\,(x_1 + x_2 + \cdots + x_n)^{n-2}.$$
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* By the lemma the monomial of $T$ is $x_1 \cdots x_n$ times the monomial $x_{w_1} \cdots x_{w_{n-2}}$ of its code, and the codes are all words. The sum over all words of $x_{w_1} \cdots x_{w_{n-2}}$ is $(x_1 + \cdots + x_n)^{n-2}$. $\square$
+*Proof.* Each tree contributes a monomial that is read off its code. By the lemma the monomial of $T$ is $x_1 \cdots x_n$ times the monomial $x_{w_1} \cdots x_{w_{n-2}}$ of its code, and the codes are all words. The sum over all words of $x_{w_1} \cdots x_{w_{n-2}}$ is $(x_1 + \cdots + x_n)^{n-2}$. $\square$
 
 **Example P8.2.54.** For $n = 3$ the right side is $x_1 x_2 x_3 (x_1 + x_2 + x_3)$. The three trees are the paths with the middle vertex $v$, with the monomials $x_v^2 x_a x_b$. The sum of the three is the right side.
 
@@ -126,11 +126,13 @@ Lean: not yet stated in Mathlib.
 
 ### Examples
 
-**Example P8.2.56.** *Trees with a given leaf.* The trees on $\{1, \dots, n\}$ in which vertex $1$ is a leaf correspond to the words over $\{2, \dots, n\}$, so there are $(n-1)^{n-2}$ of them. For $n = 5$ this is $64$, and a program finds that $64$ of the $125$ trees have vertex $1$ as a leaf.
+**Example P8.2.56.** The trees on $\{1, \dots, n\}$ in which vertex $1$ is a leaf correspond to the words over $\{2, \dots, n\}$, so there are $(n-1)^{n-2}$ of them. For $n = 5$ this is $64$, and listing the $125$ trees confirms that $64$ of them have vertex $1$ as a leaf.
 
-**Example P8.2.57.** *Trees through an edge.* Each tree has $n - 1$ edges and there are $\binom{n}{2}$ possible edges, all equivalent by symmetry. So each edge is in $(n-1) n^{n-2} / \binom{n}{2} = 2 n^{n-3}$ trees. For $n = 5$ this is $50$, and for $n = 6$ it is $432$, as a program confirms.
+**Example P8.2.57.** Each tree has $n - 1$ edges and there are $\binom{n}{2}$ possible edges, all equivalent by symmetry. So each edge is in $(n-1) n^{n-2} / \binom{n}{2} = 2 n^{n-3}$ trees. For $n = 5$ this is $50$ and for $n = 6$ it is $432$, and listing the trees confirms both.
 
 ### Exercises
+
+Exercises 1 and 2 run the code and its inverse by hand. Exercises 3 to 5 count trees with conditions on leaves and degrees by counting words. Exercises 6 to 9 apply the formula to edges, forests, isomorphism classes and rooted trees.
 
 1. [10] Find the Prüfer code of the tree on $\{1, \dots, 7\}$ with the edges $12, 23, 34, 45, 56, 67$.
 2. [10] Find the tree on $\{1, \dots, 7\}$ with the code $4, 4, 2, 6, 6$.
@@ -144,7 +146,7 @@ Lean: not yet stated in Mathlib.
 
 ### Lean
 
-Mathlib has no statement of the formula of Cayley and no definition of the Prüfer code. The correctness of the coding and of Algorithm D, the formula, and the refinements are not stated in the project, and this section marks them as not stated.
+Mathlib has neither the formula of Cayley nor the Prüfer code, so the bijection, the correctness of Algorithm D and the refinements have no formal counterpart yet.
 
 ### Notes and history
 

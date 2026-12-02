@@ -7,14 +7,14 @@ requires: [P1]
 level: prereq
 kind: prereq
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## The matrix-tree theorem
 
 ### Statement
 
-The number of spanning trees of a graph is the value of a determinant. The determinant is built from the degrees and the adjacencies, and it turns a hard count into linear algebra. This section proves the theorem, and then uses the eigenvalues of the matrix to count the spanning trees of the complete graph, of the complete bipartite graph, and of the cycle. The graphs of this section may have parallel edges but no loop. A loop lies in no spanning tree and does not matter. Theorem P8.2.7 holds for such graphs with the same proof, where a pair of parallel edges counts as a cycle.
+The number of spanning trees of a graph is the value of a determinant. The determinant is built from the degrees and the adjacencies, so a combinatorial count becomes linear algebra. This section proves the theorem, and then uses the eigenvalues of the matrix to count the spanning trees of the complete graph, of the complete bipartite graph, and of the cycle. The graphs of this section may have parallel edges but no loop. A loop lies in no spanning tree and does not matter. Theorem P8.2.7 holds for such graphs with the same proof, where a pair of parallel edges counts as a cycle.
 
 **Definition P8.2.58 (Laplacian matrix).** Let $G$ be a loopless graph on the vertices $1, \dots, n$. Its *Laplacian matrix* is the $n \times n$ matrix $L = D - A$, where $D$ is the diagonal matrix of the degrees and $A$ is the adjacency matrix, with $A_{uv}$ the number of edges between $u$ and $v$.
 
@@ -46,7 +46,7 @@ Lean: `SimpleGraph.lapMatrix_toLinearMap₂'` states a quadratic form that is th
 
 ### Proof
 
-The proof needs a formula for the determinant of a product of two non-square matrices.
+The factorisation $L = NN^T$ involves non-square matrices, so the proof needs a determinant formula for their product.
 
 **Theorem P8.2.66 (Cauchy and Binet).** Let $A$ be a $k \times m$ matrix and $B$ an $m \times k$ matrix. For a set $S$ of $k$ indices from $\{1, \dots, m\}$ let $A_S$ be the square matrix of the columns of $A$ in $S$ and $B^S$ the square matrix of the rows of $B$ in $S$. Then
 $$\det(AB) = \sum_{|S| = k} \det(A_S)\det(B^S).$$
@@ -67,9 +67,9 @@ $$\det(AB) = \sum_S \det B^S \sum_\tau \operatorname{sgn}\tau \prod_i A_{i s_{\t
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* Suppose that $F$ is not a spanning tree. A graph on $n$ vertices with $n - 1$ edges that is connected is a tree, so $(V, F)$ is not connected. Let $C$ be a component that does not contain $r$. Add the rows of $N_r[F]$ that belong to the vertices of $C$. An edge of $F$ with both ends in $C$ gives $+1 - 1 = 0$, and an edge of $F$ with no end in $C$ gives $0$. No edge of $F$ has exactly one end in $C$, since $C$ is a component. So the sum of these rows is the zero row, the rows are dependent, and the determinant is $0$.
+*Proof.* Suppose first that $F$ is not a spanning tree. A graph on $n$ vertices with $n - 1$ edges that is connected is a tree, so $(V, F)$ is not connected. Let $C$ be a component that does not contain $r$. Add the rows of $N_r[F]$ that belong to the vertices of $C$. An edge of $F$ with both ends in $C$ gives $+1 - 1 = 0$, and an edge of $F$ with no end in $C$ gives $0$. No edge of $F$ has exactly one end in $C$, since $C$ is a component. So the sum of these rows is the zero row, the rows are dependent, and the determinant is $0$.
 
-Suppose that $F$ is a spanning tree. Induction on $n$. For $n = 1$ the matrix is empty with determinant $1$. For $n \ge 2$ the tree has two leaves, and one of them, $\ell$, is not $r$. The row of $\ell$ in $N_r[F]$ has exactly one non-zero entry, $\pm 1$, in the column of the edge $e$ at $\ell$. Expand the determinant along this row. The cofactor is the determinant of the matrix of the tree $F - e$ on the vertices without $\ell$, with the row $r$ removed, which is $\pm 1$ by induction. So $\det N_r[F] = \pm 1$. $\square$
+Now suppose that $F$ is a spanning tree. Induction on $n$. For $n = 1$ the matrix is empty with determinant $1$. For $n \ge 2$ the tree has two leaves, and one of them, $\ell$, is not $r$. The row of $\ell$ in $N_r[F]$ has exactly one non-zero entry, $\pm 1$, in the column of the edge $e$ at $\ell$. Expand the determinant along this row. The cofactor is the determinant of the matrix of the tree $F - e$ on the vertices without $\ell$, with the row $r$ removed, which is $\pm 1$ by induction. So $\det N_r[F] = \pm 1$. $\square$
 
 **Example P8.2.70.** For $K_3$ and $r = 3$, delete the row $3$ of the $N$ of Example P8.2.62 and take the columns $\{e_1, e_2\}$, a spanning tree: $\det\begin{pmatrix}1&1\\-1&0\end{pmatrix} = 1$. The columns $\{e_1, e_3\}$ give $\det\begin{pmatrix}1&0\\-1&1\end{pmatrix} = 1$, and $\{e_2, e_3\}$ gives $\det\begin{pmatrix}1&0\\0&1\end{pmatrix} = 1$. All three pairs are spanning trees of the triangle.
 
@@ -79,13 +79,13 @@ Suppose that $F$ is a spanning tree. Induction on $n$. For $n = 1$ the matrix is
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* Orient the edges. By Lemma P8.2.64, $L_r = N_r N_r^T$, since deleting the row and the column $r$ of $NN^T$ gives the product of $N_r$ and its transpose. Apply Theorem P8.2.66 with $k = n - 1$:
+*Proof.* The idea is to write $L_r$ as $N_rN_r^T$ and to apply Cauchy and Binet, so that each term is the square of a minor that is $\pm 1$ or $0$. Orient the edges. By Lemma P8.2.64, $L_r = N_r N_r^T$, since deleting the row and the column $r$ of $NN^T$ gives the product of $N_r$ and its transpose. Apply Theorem P8.2.66 with $k = n - 1$:
 $$\det L_r = \sum_{|F| = n-1} \det N_r[F] \det\bigl(N_r[F]^T\bigr) = \sum_F \bigl(\det N_r[F]\bigr)^2.$$
 By Lemma P8.2.69 each term is $1$ if $F$ is a spanning tree and $0$ otherwise. So the sum is $\tau(G)$. If $m < n - 1$ the sum is empty, $\det L_r = 0$, and $\tau(G) = 0$, as it should be. $\square$
 
-**Example P8.2.73.** *The graph $D$.* Delete the row and column $1$ of the matrix of Example P8.2.60. The result is $\begin{pmatrix} 3 & -1 & -1 \\ -1 & 2 & 0 \\ -1 & 0 & 2 \end{pmatrix}$, with the determinant $3 \cdot 4 - (-1)(-2) + (-1)(2) = 12 - 2 - 2 = 8$. This agrees with $\tau(D) = 8$ of Section 2.2. Deleting another row and column gives $8$ again, as the program checks for all sixteen cofactors.
+**Example P8.2.73.** For the graph $D$, delete the row and column $1$ of the matrix of Example P8.2.60. The result is $\begin{pmatrix} 3 & -1 & -1 \\ -1 & 2 & 0 \\ -1 & 0 & 2 \end{pmatrix}$, with the determinant $3 \cdot 4 - (-1)(-2) + (-1)(2) = 12 - 2 - 2 = 8$. This agrees with $\tau(D) = 8$ of Section 2.2. Deleting another row and column gives $8$ again: all sixteen cofactors $(-1)^{r+s}\det L(r,s)$ of this $L$ equal $8$, as Exercise 3 asserts in general.
 
-**Example P8.2.74.** *The complete graph $K_4$.* The matrix $L = 4I - J$, where $J$ is the all-ones matrix. Delete the row and the column $4$ to get $\begin{pmatrix} 3 & -1 & -1 \\ -1 & 3 & -1 \\ -1 & -1 & 3 \end{pmatrix}$. Its determinant is $3(9 - 1) + 1(-3 - 1) - 1(1 + 3) = 24 - 4 - 4 = 16 = 4^2$, the value of Cayley.
+**Example P8.2.74.** For the complete graph $K_4$ the matrix $L = 4I - J$, where $J$ is the all-ones matrix. Delete the row and the column $4$ to get $\begin{pmatrix} 3 & -1 & -1 \\ -1 & 3 & -1 \\ -1 & -1 & 3 \end{pmatrix}$. Its determinant is $3(9 - 1) + 1(-3 - 1) - 1(1 + 3) = 24 - 4 - 4 = 16 = 4^2$, the value of Cayley.
 
 **Corollary P8.2.75 (eigenvalue form).** Let $\lambda_1, \dots, \lambda_n$ be the eigenvalues of $L$ with multiplicity, and $\lambda_n = 0$. Then $\tau(G) = \dfrac{1}{n}\lambda_1 \cdots \lambda_{n-1}$.
 
@@ -95,15 +95,17 @@ Lean: not yet stated in Mathlib.
 
 ### Examples
 
-**Example P8.2.76.** *The complete graph.* $L = nI - J$. The vector $\mathbf 1$ has $L\mathbf 1 = 0$. A vector $x$ with sum $0$ has $Jx = 0$ and $Lx = nx$. These vectors form a space of dimension $n - 1$. So the eigenvalues are $0$ and $n$ with multiplicity $n - 1$, and the corollary gives $\tau(K_n) = n^{n-1}/n = n^{n-2}$. This is a second proof of the formula of Cayley.
+**Example P8.2.76.** The complete graph has $L = nI - J$. The vector $\mathbf 1$ has $L\mathbf 1 = 0$. A vector $x$ with sum $0$ has $Jx = 0$ and $Lx = nx$. These vectors form a space of dimension $n - 1$. So the eigenvalues are $0$ and $n$ with multiplicity $n - 1$, and the corollary gives $\tau(K_n) = n^{n-1}/n = n^{n-2}$. This is a second proof of the formula of Cayley.
 
-**Example P8.2.77.** *The complete bipartite graph.* Let the sides have $m$ and $n$ vertices. A vector $(x, 0)$ with the sum of $x$ zero has the eigenvalue $n$, since each vertex of the first side has degree $n$ and no vertex of the second side is affected. So $n$ has multiplicity $m - 1$. In the same way $(0, y)$ gives the eigenvalue $m$ with multiplicity $n - 1$. The vector $(n \mathbf 1_m, -m \mathbf 1_n)$ has the eigenvalue $m + n$, and $\mathbf 1$ has $0$. That makes $m + n$ eigenvalues. So $\tau(K_{m,n}) = \dfrac{1}{m+n} n^{m-1} m^{n-1}(m + n) = m^{n-1} n^{m-1}$. For $K_{2,3}$ this is $12$, and for $K_{3,3}$ it is $81$, as the program confirms by listing the spanning trees.
+**Example P8.2.77.** For the complete bipartite graph let the sides have $m$ and $n$ vertices. A vector $(x, 0)$ with the sum of $x$ zero has the eigenvalue $n$, since each vertex of the first side has degree $n$ and no vertex of the second side is affected. So $n$ has multiplicity $m - 1$. In the same way $(0, y)$ gives the eigenvalue $m$ with multiplicity $n - 1$. The vector $(n \mathbf 1_m, -m \mathbf 1_n)$ has the eigenvalue $m + n$, and $\mathbf 1$ has $0$. That makes $m + n$ eigenvalues. So $\tau(K_{m,n}) = \dfrac{1}{m+n} n^{m-1} m^{n-1}(m + n) = m^{n-1} n^{m-1}$. For $K_{2,3}$ this is $12$, and for $K_{3,3}$ it is $81$, and listing the spanning trees confirms both.
 
-**Example P8.2.78.** *The cycle.* Delete one vertex of $C_n$. The matrix $L_r$ has $2$ on the diagonal, $-1$ on the two next diagonals, and size $n - 1$. Let $D_k$ be the determinant of this matrix of size $k$. Expansion along the first row gives $D_k = 2D_{k-1} - D_{k-2}$, with $D_1 = 2$ and $D_2 = 3$. So $D_k = k + 1$ and $\tau(C_n) = D_{n-1} = n$.
+**Example P8.2.78.** For the cycle, delete one vertex of $C_n$. The matrix $L_r$ has $2$ on the diagonal, $-1$ on the two next diagonals, and size $n - 1$. Let $D_k$ be the determinant of this matrix of size $k$. Expansion along the first row gives $D_k = 2D_{k-1} - D_{k-2}$, with $D_1 = 2$ and $D_2 = 3$. So $D_k = k + 1$ and $\tau(C_n) = D_{n-1} = n$.
 
-**Example P8.2.79.** *The wheel with four spokes.* The hub $5$ is joined to the four vertices $1, 2, 3, 4$ of a cycle. Delete the hub: $L_5 = \begin{pmatrix} 3 & -1 & 0 & -1 \\ -1 & 3 & -1 & 0 \\ 0 & -1 & 3 & -1 \\ -1 & 0 & -1 & 3 \end{pmatrix}$. This is a circulant matrix, and its eigenvalues are $3 - 2\cos(\pi k / 2)$ for $k = 0, 1, 2, 3$, that is $1, 3, 5, 3$. So $\tau = 1 \cdot 3 \cdot 5 \cdot 3 = 45$. The program counts $45$ spanning trees.
+**Example P8.2.79.** In the wheel with four spokes the hub $5$ is joined to the four vertices $1, 2, 3, 4$ of a cycle. Delete the hub: $L_5 = \begin{pmatrix} 3 & -1 & 0 & -1 \\ -1 & 3 & -1 & 0 \\ 0 & -1 & 3 & -1 \\ -1 & 0 & -1 & 3 \end{pmatrix}$. This is a circulant matrix, and its eigenvalues are $3 - 2\cos(\pi k / 2)$ for $k = 0, 1, 2, 3$, that is $1, 3, 5, 3$. So $\tau = 1 \cdot 3 \cdot 5 \cdot 3 = 45$. Listing the subsets of $4$ of the $8$ edges that form a tree also gives $45$.
 
 ### Exercises
+
+Exercises 1, 2, 4 and 7 compute $\tau$ from the determinant. Exercise 3 shows that the choice of the deleted vertex does not matter, Exercises 5 and 6 find eigenvalues of the octahedron and of the cube, and Exercise 8 combines the theorem with a count from Section 2.3.
 
 1. [10] Compute $\tau(D)$ for the graph $D$ of Example P8.2.60 by deleting the row and the column $3$.
 2. [M15] Compute $\tau(K_{2,3})$ by the determinant, with the vertices $a_1, a_2, b_1, b_2, b_3$ and the row $a_1$ deleted.
@@ -116,7 +118,7 @@ Lean: not yet stated in Mathlib.
 
 ### Lean
 
-Mathlib defines the Laplacian matrix `SimpleGraph.lapMatrix` and proves facts about its quadratic form and its kernel. The multiplicativity of the determinant `Matrix.det_mul` is there. The formula of Cauchy and Binet, the matrix-tree theorem, and the eigenvalue form are not stated in Mathlib, and this section marks them as not stated.
+Mathlib defines the Laplacian matrix of a simple graph and proves facts about its quadratic form and its kernel, and it has the multiplicativity of the determinant for square matrices. The formula of Cauchy and Binet, the matrix-tree theorem and the eigenvalue form are not proved there.
 
 ### Notes and history
 

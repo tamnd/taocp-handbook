@@ -7,14 +7,14 @@ requires: [P1]
 level: prereq
 kind: prereq
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## Characterisations of trees
 
 ### Statement
 
-A tree is a connected graph without a cycle. The definition says two things at once, and this section shows that each of them can be replaced by a count of the edges. A graph with $n$ vertices is a tree exactly when it is connected and has $n - 1$ edges, and also exactly when it has no cycle and has $n - 1$ edges. The section also proves that a tree has two leaves, that two vertices of a tree have a unique path, and that every tree has a centre of one or two vertices. In this chapter all graphs are simple, except in Section 2.4, and $n$ is the number of vertices.
+A tree is a connected graph without a cycle. The definition asks for two things at once, and a count of the edges can stand in for either one: a graph with $n$ vertices is a tree exactly when it is connected and has $n - 1$ edges, and also exactly when it has no cycle and has $n - 1$ edges. The section proves this, then shows that a tree has two leaves, that two vertices are joined by a unique path, and that every tree has a centre of one or two vertices. In this chapter all graphs are simple, except in Sections 2.2 and 2.4, and $n$ is the number of vertices.
 
 **Definition P8.2.1 (tree and forest).** A *forest* is a graph without a cycle. A *tree* is a connected forest. A *leaf* of a tree is a vertex of degree $1$. A *bridge* of a graph is an edge whose removal increases the number of components.
 
@@ -22,9 +22,9 @@ Lean: Mathlib `SimpleGraph.IsAcyclic` and `SimpleGraph.IsTree` (defined in Mathl
 
 **Example P8.2.2.** The path $P_5$ with the edges $12, 23, 34, 45$ is a tree. Its leaves are $1$ and $5$. The star $K_{1,4}$ with centre $0$ and the edges $01, 02, 03, 04$ is a tree with four leaves.
 
-**Example P8.2.3.** The cycle $C_4$ is connected but has a cycle, so it is not a tree. The graph on $\{1, \dots, 5\}$ with the edges $12, 23, 45$ has no cycle, so it is a forest. It is not connected, since $\{1, 2, 3\}$ and $\{4, 5\}$ are its two components, so it is not a tree.
+**Example P8.2.3.** The cycle $C_4$ is connected but has a cycle, so it is not a tree. The graph on $\{1, \dots, 5\}$ with the edges $12, 23, 45$ has no cycle, so it is a forest, but $\{1, 2, 3\}$ and $\{4, 5\}$ are its two components, so it is not a tree.
 
-The tree $T$ below on eight vertices is used in all sections of this chapter. Its adjacency table and a drawing follow.
+The tree $T$ below on eight vertices returns in every section of this chapter.
 
 ```
     1   2   3
@@ -49,15 +49,17 @@ The tree $T$ below on eight vertices is used in all sections of this chapter. It
 | 7 | 6 | 1 |
 | 8 | 6 | 1 |
 
+Most proofs about trees are inductions that remove a leaf, which needs a leaf to exist and the rest to stay a tree.
+
 **Lemma P8.2.4 (two leaves).** A tree with $n \ge 2$ vertices has at least two leaves. A tree with a deleted leaf is a tree.
 
 Lean: not yet stated in this form. The nearest result in Mathlib is `SimpleGraph.IsTree.card_edgeFinset`.
 
-*Proof.* Since the tree is connected and has two vertices, it has an edge, so it has a path. Take a path $v_0, v_1, \dots, v_k$ with the largest number of edges, $k \ge 1$. A neighbour of $v_0$ outside the path would extend the path, and a neighbour $v_i$ with $i \ge 2$ would close the cycle $v_0, v_1, \dots, v_i, v_0$. So $v_0$ has the only neighbour $v_1$, and it is a leaf. The same holds for $v_k$, and $v_0 \ne v_k$. For the second claim, let $\ell$ be a leaf and $T' = T - \ell$. The graph $T'$ has no cycle, since a cycle of $T'$ is a cycle of $T$. A path in $T$ between two vertices of $T'$ does not pass through $\ell$, since an inner vertex of a path has two neighbours on the path. So the path lies in $T'$ and $T'$ is connected. $\square$
+*Proof.* The ends of a longest path are leaves, since otherwise the path could grow or a cycle would close. A tree with two vertices is connected, so it has an edge and a path. Take a path $v_0, v_1, \dots, v_k$ with the largest number of edges, $k \ge 1$. A neighbour of $v_0$ outside the path would extend the path, and a neighbour $v_i$ with $i \ge 2$ would close the cycle $v_0, v_1, \dots, v_i, v_0$. So $v_0$ has the only neighbour $v_1$, and it is a leaf. The same holds for $v_k$, and $v_0 \ne v_k$. For the second claim, let $\ell$ be a leaf and $T' = T - \ell$. The graph $T'$ has no cycle, since such a cycle would lie in $T$. A path in $T$ between two vertices of $T'$ does not pass through $\ell$, since an inner vertex of a path has two neighbours on the path. So the path lies in $T'$ and $T'$ is connected. $\square$
 
 **Example P8.2.5.** The tree $T$ has the five leaves $1, 2, 3, 7, 8$. Delete $1$: the rest is a tree on seven vertices, with the leaves $2, 3, 7, 8$.
 
-**Example P8.2.6.** A path has exactly two leaves, its ends. A star $K_{1,r}$ has $r$ leaves. Exercise 2.1-4 shows that a tree with exactly two leaves is a path.
+**Example P8.2.6.** A path has exactly two leaves, its ends, while a star $K_{1,r}$ has $r$ leaves, so the number of leaves ranges from $2$ to $n - 1$. Exercise 2.1-4 shows that a tree with exactly two leaves is a path.
 
 **Theorem P8.2.7 (the forms of a tree).** Let $G$ be a graph with $n \ge 1$ vertices. The following statements are equivalent.
 
@@ -73,7 +75,9 @@ Lean: not yet stated in this form. The nearest result in Mathlib is `SimpleGraph
 
 Lean: `SimpleGraph.isTree_iff_connected_and_card`, `SimpleGraph.isTree_iff_existsUnique_path`, `SimpleGraph.IsTree.card_edgeFinset`, `SimpleGraph.isAcyclic_iff_forall_adj_isBridge` and `SimpleGraph.isTree_iff_isAcyclic_and_ncard_edgeSet_add_one_eq_card` (proved in Mathlib).
 
-*Proof.* (a) implies (b): induction on $n$. For $n = 1$ the tree has no edge. For $n \ge 2$ delete a leaf, which exists by the lemma. The result is a tree on $n - 1$ vertices with $n - 2$ edges by induction, so $G$ has $n - 1$ edges.
+*Proof.* Removing a leaf loses one vertex and one edge, which gives the edge count of (a) by induction. Each of (b) to (e) is then shown equivalent to (a).
+
+(a) implies (b): induction on $n$. For $n = 1$ the tree has no edge. For $n \ge 2$ delete a leaf, which exists by the lemma. The result is a tree on $n - 1$ vertices with $n - 2$ edges by induction, so $G$ has $n - 1$ edges.
 
 (b) implies (a): suppose $G$ is connected with $n - 1$ edges and has a cycle. Delete one edge of a cycle. The graph stays connected, because a walk that used the edge can go around the rest of the cycle. Repeat while a cycle remains. The process stops with a connected graph without a cycle, a tree, which has fewer than $n - 1$ edges. This contradicts (a) implies (b). So $G$ has no cycle.
 
@@ -95,11 +99,11 @@ Lean: `SimpleGraph.IsAcyclic.ncard_edgeSet_add_card_connectedComponent` (proved 
 
 **Example P8.2.9.** A forest with $20$ vertices and $14$ edges has $20 - 14 = 6$ components. A tree with $8$ vertices has $7$ edges: in $T$ the degrees $1, 1, 1, 4, 2, 3, 1, 1$ sum to $14$.
 
-**Example P8.2.10.** Take $5$ vertices and the $4$ edges $12, 23, 31, 45$. The graph has $n - 1$ edges and is not a tree: it is not connected, and it has a cycle. Statements (b) and (c) of the theorem are not equivalent to the tree property without the second condition.
+**Example P8.2.10.** Take $5$ vertices and the $4$ edges $12, 23, 31, 45$. The graph has $n - 1$ edges and is not a tree: it is not connected, and it has a cycle. So statements (b) and (c) need their second condition.
 
 ### Proof
 
-The centre of a tree is the part that is farthest from all leaves. The proof peels the leaves.
+Peeling off all leaves at once shrinks a tree toward its middle, and the proof of Theorem P8.2.14 shows that this middle is the centre defined here.
 
 **Definition P8.2.11 (eccentricity and centre).** In a connected graph $G$ the *distance* $d(u, v)$ is the number of edges of a shortest path from $u$ to $v$. The *eccentricity* $e(v)$ is the largest distance from $v$ to a vertex. The *centre* is the set of vertices with the smallest eccentricity, and this smallest value is the *radius*.
 
@@ -113,19 +117,21 @@ Lean: Mathlib `SimpleGraph.dist` and `SimpleGraph.diam`; the eccentricity and th
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* Induction on $n$. For $n = 1$ the centre is the vertex, and for $n = 2$ it is both vertices, which are adjacent. Let $n \ge 3$ and let $T'$ be the tree that is left when all leaves of $T$ are deleted. It is a tree: it is acyclic, and it is connected since a path between two vertices of $T'$ has only inner vertices of degree at least $2$. It is not empty, since $n \ge 3$ gives a vertex that is not a leaf. The claim is that $e_T(v) = e_{T'}(v) + 1$ for each vertex $v$ of $T'$. First, a vertex $w$ farthest from $v$ in $T$ is a leaf: otherwise $w$ has a neighbour off the shortest path to $v$, and that neighbour is farther. Its only neighbour $p$ is not a leaf, since $T$ is not a single edge, so $p$ lies in $T'$, and $d(v, w) = d(v, p) + 1 \le e_{T'}(v) + 1$. Second, let $q$ be a vertex of $T'$ with $d(v, q) = e_{T'}(v)$. If $T'$ has one vertex, then $q = v$ and $T$ is a star, so $v$ has a leaf neighbour. If $T'$ has at least two vertices, the same argument inside $T'$ lets $q$ be a leaf of $T'$. Then $q$ has degree at least $2$ in $T$ and degree $1$ in $T'$, so $q$ has a neighbour that was deleted, a leaf $\ell$ of $T$. The path from $v$ to $q$ and the edge $q\ell$ give $d(v, \ell) = e_{T'}(v) + 1$. So $e_T(v) \ge e_{T'}(v) + 1$. A leaf $\ell$ of $T$ with neighbour $p$ has $e_T(\ell) = e_T(p) + 1$, since each path from $\ell$ goes through $p$, and $p$ has another neighbour, so $\ell$ is not in the centre. So the centre of $T$ is the centre of $T'$, and induction gives the claim. $\square$
+*Proof.* Deleting all leaves lowers every eccentricity by exactly $1$ and never deletes a centre vertex, so $T$ and the smaller tree have the same centre, and induction on $n$ finishes. For $n = 1$ the centre is the vertex, and for $n = 2$ it is both vertices, which are adjacent. Let $n \ge 3$ and let $T'$ be the tree that is left when all leaves of $T$ are deleted. It is a tree: it is acyclic, and it is connected since a path between two vertices of $T'$ has only inner vertices of degree at least $2$. It is not empty, since $n \ge 3$ gives a vertex that is not a leaf. The claim is that $e_T(v) = e_{T'}(v) + 1$ for each vertex $v$ of $T'$. First, a vertex $w$ farthest from $v$ in $T$ is a leaf: otherwise $w$ has a neighbour off the shortest path to $v$, and that neighbour is farther. Its only neighbour $p$ is not a leaf, since $T$ is not a single edge, so $p$ lies in $T'$, and $d(v, w) = d(v, p) + 1 \le e_{T'}(v) + 1$. Second, let $q$ be a vertex of $T'$ with $d(v, q) = e_{T'}(v)$. If $T'$ has one vertex, then $q = v$ and $T$ is a star, so $v$ has a leaf neighbour. If $T'$ has at least two vertices, the same argument inside $T'$ lets $q$ be a leaf of $T'$. Then $q$ has degree at least $2$ in $T$ and degree $1$ in $T'$, so $q$ has a neighbour that was deleted, a leaf $\ell$ of $T$. The path from $v$ to $q$ and the edge $q\ell$ give $d(v, \ell) = e_{T'}(v) + 1$. So $e_T(v) \ge e_{T'}(v) + 1$. A leaf $\ell$ of $T$ with neighbour $p$ has $e_T(\ell) = e_T(p) + 1$, since each path from $\ell$ goes through $p$, and $p$ has another neighbour, so $\ell$ is not in the centre. So the centre of $T$ is the centre of $T'$, and induction gives the claim. $\square$
 
-**Example P8.2.15.** *The centre of $T$.* The leaves $1, 2, 3, 7, 8$ go first and leave the path $4, 5, 6$. Then $4$ and $6$ go and leave $5$. The centre of $T$ is $\{5\}$ and the radius is $2$. The longest path in $T$ is $1, 4, 5, 6, 7$ with $4$ edges, twice the radius.
+**Example P8.2.15.** For the tree $T$ the leaves $1, 2, 3, 7, 8$ go first and leave the path $4, 5, 6$. Then $4$ and $6$ go and leave $5$. The centre of $T$ is $\{5\}$ and the radius is $2$. The longest path in $T$ is $1, 4, 5, 6, 7$ with $4$ edges, twice the radius.
 
 **Example P8.2.16.** For $P_6$ the peeling gives $\{1, 6\}$ first, then $\{2, 5\}$, and leaves $\{3, 4\}$, the centre found above.
 
 ### Examples
 
-**Example P8.2.17.** *Counting small trees.* A program lists all trees on $n$ labelled vertices and sorts them into isomorphism classes. The number of classes for $n = 1, \dots, 7$ is $1, 1, 1, 2, 3, 6, 11$. For $n = 5$ the three classes are the path, the star and the tree with the degrees $(3, 2, 1, 1, 1)$. For $n = 6$ the six classes have the degree sequences $(2,2,2,2,1,1)$, $(3,2,2,1,1,1)$ twice, $(3,3,1,1,1,1)$, $(4,2,1,1,1,1)$ and $(5,1,1,1,1,1)$.
+**Example P8.2.17.** Listing all trees on $n$ labelled vertices and sorting them into isomorphism classes gives $1, 1, 1, 2, 3, 6, 11$ classes for $n = 1, \dots, 7$. For $n = 5$ the three classes are the path, the star and the tree with the degrees $(3, 2, 1, 1, 1)$. For $n = 6$ the six classes have the degree sequences $(2,2,2,2,1,1)$, $(3,2,2,1,1,1)$ twice, $(3,3,1,1,1,1)$, $(4,2,1,1,1,1)$ and $(5,1,1,1,1,1)$.
 
-**Example P8.2.18.** *A graph with $n$ edges.* A connected graph with $n$ vertices and $n$ edges has exactly one cycle. Exercise 2.1-8 asks for a proof. The triangle with a pendant edge, which has $4$ vertices and $4$ edges, is an example.
+**Example P8.2.18.** A connected graph with $n$ vertices and $n$ edges has exactly one cycle; Exercise 2.1-8 asks for a proof. The triangle with a pendant edge, which has $4$ vertices and $4$ edges, is an example.
 
 ### Exercises
+
+Exercises 1 to 3 apply the theorem and its corollary to small cases. Exercises 4 and 5 use the longest-path argument of the lemma, Exercise 6 is a finite classification, and Exercises 7 and 8 reach trees with prescribed degrees and the claim of Example P8.2.18.
 
 1. [10] Which of these graphs on $\{1, \dots, 5\}$ are trees: (a) the edges $12, 23, 34, 45$; (b) the edges $12, 23, 31, 45$; (c) the edges $15, 25, 35, 45$; (d) the edges $12, 23, 34, 45, 51$?
 2. [M15] Let $F$ be a forest with $20$ vertices and $14$ edges. How many components does it have? Show that a forest with $n$ vertices and $c$ components has $n - c$ edges.
@@ -138,7 +144,7 @@ Lean: not yet stated in Mathlib.
 
 ### Lean
 
-Mathlib has the forms of Theorem P8.2.7 under the names listed there, and the lemma `SimpleGraph.IsTree.card_edgeFinset` gives the count $n - 1$ of the edges. The existence of two leaves, the centre theorem, and the count of trees up to isomorphism are not in Mathlib in this form, and this section marks them as not stated.
+Mathlib proves the equivalent forms of Theorem P8.2.7 for simple graphs, including the edge count $n - 1$ of a tree. The existence of two leaves, Jordan's theorem on the centre and the count of trees up to isomorphism are not proved there in this form.
 
 ### Notes and history
 
