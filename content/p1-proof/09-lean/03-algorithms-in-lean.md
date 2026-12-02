@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-Chapter 8 proved loops correct with an invariant and a variant. Lean has an exact counterpart of both, and it is easiest to see with the loop written as a function. A loop that changes the variables $r, b, e$ and ends when $e = 0$ is a function whose arguments are the variables, and whose recursive call has the new values. Lean accepts such a function only if it ends, and it asks for the *variant* of Chapter 8: the clause `termination_by` names a quantity of the arguments, and the quantity must fall at each call. When Lean cannot prove the fall, the clause `decreasing_by` gives the proof.
+Chapter 8 proved loops correct with an invariant and a variant, and both have a counterpart in Lean once the loop is written as a function. A loop that changes the variables $r, b, e$ and ends when $e = 0$ is a function whose arguments are the variables, and whose recursive call has the new values. Lean accepts such a function only if it ends, and it asks for the *variant* of Chapter 8: the clause `termination_by` names a quantity of the arguments, and the quantity must fall at each call. When Lean cannot prove the fall, the clause `decreasing_by` gives the proof.
 
 Euclid's algorithm is the first case. The variant is `n`, and the fall is the fact `m % n < n` for `n > 0`, which is the lemma `Nat.mod_lt`.
 
@@ -25,7 +25,7 @@ termination_by n
 decreasing_by exact Nat.mod_lt _ (Nat.pos_of_ne_zero (by assumption))
 ```
 
-The evaluation `#eval euclid 544 119` prints `17` and `#eval euclid 1147 851` prints `37`, the answers of Chapters 5 and 8. The tactic `decide` cannot prove `euclid 544 119 = 17`, since Lean does not unfold a function defined by a variant during that check, and `#eval` is the tool for a test.
+The evaluation `#eval euclid 544 119` prints `17` and `#eval euclid 1147 851` prints `37`, the answers of Chapters 5 and 8. The tactic `decide` cannot prove `euclid 544 119 = 17`: a function defined by well-founded recursion, as every function with a variant is, does not reduce when `decide` evaluates the statement in the kernel. So `#eval`, which runs compiled code, is the tool for a test. (The library's `Nat.gcd` is computed by a routine built into the kernel, which is why `decide` closes the example of Section 1.)
 
 A test is not a proof, and the theorem that follows says that the function computes the gcd of the library. The proof is the proof of Chapter 8: strong induction on the variant `n`, with the key lemma of Chapter 5, which is `Nat.gcd_rec` in core: `Nat.gcd_rec m n : Nat.gcd m n = Nat.gcd (n % m) m`.
 ```lean
@@ -47,7 +47,7 @@ In the case `n = 0` the function returns `m`, and `Nat.gcd m 0 = m`. In the othe
 
 ### Proof
 
-The invariant principle of Chapter 8 can be stated in Lean once and for all, for any state and any step function, so that each later loop only has to supply its invariant. The function `run step s0 k` is the state after `k` passes.
+The invariant principle of Chapter 8 can be stated in Lean once and for all, for any state and any step function, so that for each later loop only the initialization and the maintenance remain to be proved. The function `run step s0 k` is the state after `k` passes.
 ```lean
 def run {S : Type} (step : S → S) (s0 : S) : Nat → S
   | 0 => s0
@@ -81,7 +81,7 @@ theorem sumLoop_inv (k : Nat) :
 
 The proof applies the principle with the invariant written as a function. The first goal is the initialization, closed by `rfl`, since $2 \cdot 0 + 1 = 1 \cdot 1$. The second goal is the maintenance. After ten passes, `#eval run sumStep (0, 1) 10` prints `(55, 11)`, and the invariant gives $2 \cdot 55 + 11 = 121 = 11^2$.
 
-The power loop has three variables, and the proof has to follow the whole structure of Chapter 8: the invariant is the value of the function, the variant is `e`, and the fall is the fact `e / 2 < e` for `e > 0`, which `omega` proves. The statement is stated for a function with an accumulator, the form in which a loop is naturally written in Lean.
+The power loop of Chapter 8 becomes a function with an accumulator `r`, the form in which a loop is naturally written in Lean. Its variant is `e`, and the fall is the fact `e / 2 < e` for `e > 0`, which `omega` proves.
 ```lean
 def powLoop (r b e : Nat) : Nat :=
   if e = 0 then r
@@ -121,13 +121,13 @@ The theorem is the invariant $r\, b^e = x^n$ of Chapter 8, stated for the functi
 
 **Example P1.9.13 (reading the project's file for Section 1.2.1).** The file for Section 1.2.1 states the extended algorithm with the steps E1 to E4, and a label `done` for the end. It defines the predicate `AlgInv m n`, which gives one clause for each label. These clauses are the numbered assertions of Chapter 8. It proves `algInv_step`, which says that a step takes a state that satisfies the assertions to a state that satisfies them (the step condition of the method of assertions), and `inductiveAssertions`, the induction on the number of steps (the invariant principle). It defines a variant `phi`, with the theorem `phi_step_lt` that it falls at each step that is not at E1 or at the end, and the theorem `halts_of_algInv`, which says that the algorithm stops from every state that satisfies the assertions. The two final theorems are `algorithmE_halts`, the termination for every input with `n > 0`, and `algorithmE_correct`, which says that at the end `d = gcd(m, n)` and `am + bn = d`. All these names are in the namespace `TAOCP.S1_2_1`. The four pieces of the proof of Chapter 8, the invariant principle, the assertions, the variant and the conclusion, each have a theorem in the file.
 
-The last example shows what the demand for a variant means in practice, since Lean refuses what Chapter 8 could not prove.
+The demand for a variant cuts both ways: Lean refuses a loop that never ends, and also a loop whose end nobody can prove.
 
 **Example P1.9.14 (a function that Lean rejects).** The function `def bad (n : Nat) : Nat := bad (n + 1)` is refused: Lean reports that it cannot show that the recursion ends. The refusal is correct, since the loop never stops. The same message appears for the Collatz process, for which no variant is known, unless the definition is given a bound on the number of passes.
 
 ### Exercises
 
-Exercises 1 and 2 run and define loops, and compare their output with the numbers of Chapters 5 and 8. Exercises 3 to 5 prove small facts about the functions of the text. Exercise 6 turns the key lemma of Chapter 5 into a Lean statement, and Exercises 4, 7 and 8 define and verify two loops of Chapter 8 and a recurrence. Exercises 9 and 10 apply the invariant principle to Euclid's algorithm on pairs and prove the principle of induction of TAOCP.
+Exercises 1 and 2 run and define loops, and compare their output with the numbers of Chapters 5 and 8. Exercises 3 and 5 prove small facts about the functions of the text, and Exercise 6 is the key lemma of Chapter 5 in Lean. Exercises 4, 7 and 8 define and prove two loops of Chapter 8 and a recurrence, and Exercises 9 and 10 apply the invariant principle to Euclid's algorithm on pairs and prove the principle of induction of TAOCP.
 
 1. [10] Evaluate `euclid 2024 1024` and `powLoop 1 2 10` with `#eval`, and compare with Chapters 5 and 8.
 2. [12] Define `divLoop n q r` that subtracts `n` from `r` while `0 < n` and `n ≤ r`, and adds one to `q`, with `termination_by r`, and evaluate `divLoop 7 0 100`.

@@ -57,7 +57,7 @@ theorem oddSum_sq (n : Nat) : oddSum n = n * n := by
 
 Plain induction gives the hypothesis only for the number just before; strong induction gives it for all smaller numbers, which a proof needs when the step goes back by more than one. In Lean it is `induction n using Nat.strongRecOn with | _ n ih => ...`, where `ih : ∀ m, m < n → P m`. In Mathlib the same principle is called `Nat.strong_induction_on`, and that is the name the project's files use.
 
-The postage proof of Chapter 5 is the standard example. For stamps of $3$ and $5$, every amount $n \ge 8$ has the form $3a + 5b$. The proof has three base cases, $8$, $9$ and $10$, and a step that goes back by $3$, which lands on an amount that is at least $8$ and smaller than $n$.
+The postage proof of Chapter 5 is the standard example. For stamps of $3$ and $5$, every amount $n \ge 8$ has the form $3a + 5b$. The proof has three base cases, $8$, $9$ and $10$, and for $n \ge 11$ a step that goes back by $3$.
 ```lean
 theorem stamps (n : Nat) (h : 8 ≤ n) : ∃ a b, n = 3 * a + 5 * b := by
   induction n using Nat.strongRecOn with
@@ -74,7 +74,7 @@ theorem stamps (n : Nat) (h : 8 ≤ n) : ∃ a b, n = 3 * a + 5 * b := by
 
 The proof uses `by_cases` for the three base cases $8, 9, 10$, and gives the witnesses `(1, 1)`, `(3, 0)` and `(0, 2)`. In the other case, `n - 3 ≥ 8` and `n - 3 < n`, so the hypothesis `ih` gives `a` and `b` for `n - 3`, and `omega` closes the goal for `n` with `a + 1` and `b`. The two `by omega` after `ih (n - 3)` prove the two side conditions `n - 3 < n` and `8 ≤ n - 3`.
 
-Lists and trees are not numbers, and for them the right form is structural induction: for a recursive type, `induction` makes one goal for each constructor, and the goal for a constructor with recursive arguments has a hypothesis for each. Lists have the constructors `nil` and `cons`. The functions of Chapter 6 are defined in the same way, and the definitions below are written out so that the proofs are the ones of Chapter 6, although the standard library has `List.append` and `List.reverse`.
+Lists and trees are not numbers, and for them the right form is structural induction: for a recursive type, `induction` makes one goal for each constructor, and the goal for a constructor with recursive arguments has a hypothesis for each. Lists have the constructors `nil` and `cons`. The standard library has `List.append` and `List.reverse`, but the definitions below are written out so that the proofs are the ones of Chapter 6.
 ```lean
 def app : List α → List α → List α
   | [], ys => ys
@@ -115,7 +115,7 @@ theorem rev_rev (xs : List α) : rev (rev xs) = xs := by
 
 In the proof of `rev_app` the base case is `rev (app [] ys) = app (rev ys) (rev [])`, which needs `app_nil` because `rev []` is `[]`. The step uses the hypothesis for `xs` and the associativity of `app`. The final theorem `rev_rev` follows from `rev_app`. This is the order of Chapter 6: the lemmas first, then the theorem.
 
-A recursive type that is not in the library is declared with `inductive`, and the same tactic proves its theorems. The binary trees below have the fact of Chapter 6 that a tree has one more leaf than it has nodes.
+A recursive type that is not in the library is declared with `inductive`, and the same tactic proves its theorems. For the binary trees below, the theorem is the fact of Chapter 6 that a tree has one more leaf than it has nodes.
 ```lean
 inductive Tree where
   | leaf : Tree

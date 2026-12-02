@@ -38,8 +38,6 @@ The variant needs the invariant. A pass may lower a quantity only while the stat
 - The square root loop: $\mu = n - a^2$. The invariant gives $a^2 \le n$, so $\mu \ge 0$, and a pass raises $a$, so $\mu$ falls.
 - Euclid's loop of Chapter 5: $\mu = n$. A pass takes $(m, n)$ to $(n, m \bmod n)$ with $m \bmod n < n$.
 
-In the sum, division and square root loops it is the invariant that keeps $\mu$ from going negative; in the power and multiplication loops $e$ and $y$ are natural numbers to begin with.
-
 **Example P1.8.19 (a loop that ends for some starts only).** The loop *while $n \ne 0$ do $n \gets n - 2$* has the invariant "$n \equiv N \pmod 2$", where $N$ is the start. At exit $n = 0$, so $N$ is even, and partial correctness for the postcondition "$N$ is even" holds. The loop exits iff $N$ is even and $N \ge 0$. For an odd $N$ the values $N, N - 2, \dots$ never reach $0$. The natural quantity $n$ is not a variant, since it is not bounded below when $N < 0$ or $N$ is odd. The loop is totally correct for the precondition "$N$ is a natural number and $N$ is even".
 
 When one counter falls slowly and another is reset, no single natural number may fall at every pass, and a pair compared lexicographically does the work.
@@ -70,7 +68,7 @@ The same argument covers recursion without a loop. A recursive function ends whe
 
 ### Exercises
 
-Exercises 1 to 5 are hand work: finding variants, running the Collatz and reset loops, and checking the counts of the text. Exercises 6 and 7 prove two loops of the section, and Exercises 8 and 9 prove the bound that a natural variant gives and the count for the loop whose variant is a pair. Exercise 10 asks why the two obvious quantities fail for the Collatz loop.
+Exercises 1 to 5 find variants for the loops of Section 1, count passes, and run the Collatz and reset loops by hand. Exercises 6 and 7 are complete proofs of two loops, invariant and variant together. Exercises 8 and 9 prove the bound that a natural variant gives and the count for the loop whose variant is a pair, and Exercise 10 asks why the two obvious quantities fail for the Collatz loop.
 
 1. [10] Give a variant for each loop of Section 1: the sum loop, the power loop, the doubling loop and the division loop.
 2. [12] Prove that the power loop for $n \ge 1$ makes exactly $\lfloor \log_2 n \rfloor + 1$ passes, using the variant $e$, and check $n = 13$.

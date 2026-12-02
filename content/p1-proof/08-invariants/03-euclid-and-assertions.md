@@ -39,8 +39,6 @@ The proof above uses one assertion, at the head of the loop. For a longer algori
 
 **Definition P1.8.27 (assertion on an arrow).** Draw the algorithm as boxes joined by arrows. An *assertion* is a statement about the values of the variables that is attached to an arrow. A set of assertions, one on each arrow, is *consistent* if three conditions hold. The entry condition: the assertion on the arrow that enters the algorithm follows from the precondition. The step condition: for each box, and for each state in which the assertion on an arrow into the box holds, the state after the box has run satisfies the assertion on the arrow that is followed (a box that tests a condition has two exits, and the assertion on each exit may use the result of the test). The exit condition: the assertion on the arrow that leaves the algorithm implies the postcondition.
 
-Each condition is local, a statement about one box, and together they give a statement about the whole run.
-
 **Theorem P1.8.28 (the method of assertions).** If a set of assertions is consistent, then whenever a computation passes an arrow, the assertion on that arrow is true. In particular, if the computation stops, the postcondition is true.
 
 *Proof.* Let $x_0, x_1, x_2, \dots$ be the successive states with the arrow on which the computation stands. Induct on $k$: the assertion on the arrow of $x_k$ holds in the state of $x_k$. For $k = 0$ it is the entry condition. For the step from $k$ to $k + 1$, the box that runs is the box after the arrow of $x_k$, and the step condition for this box gives the assertion on the next arrow. The exit condition then gives the postcondition at the last state. $\square$
@@ -49,7 +47,7 @@ The proof is the invariant principle with one invariant for each arrow, and the 
 
 The theorem gives partial correctness only. To show that the computation stops, find a variant on the cutting arrows, as in Section 2.
 
-Euclid's algorithm has an extended form that also finds the coefficients of Bezout, and its proof needs the method in full, because the loop carries six variables. Algorithm 1.2.1E finds numbers $a$ and $b$ with $am + bn = \gcd(m, n)$ as well as the gcd. In the pseudocode of this handbook it reads as follows.
+The extended form of Euclid's algorithm needs the method in full, because its loop carries six variables. Algorithm 1.2.1E finds numbers $a$ and $b$ with $am + bn = \gcd(m, n)$ as well as the gcd. In the pseudocode of this handbook it reads as follows.
 
 ```text
 ExtEuclid(m, n):                         -- m >= 1, n >= 1
@@ -99,7 +97,7 @@ For initialization, one of $u$ and $v$ is odd after the first loop, and each pas
 
 ### Exercises
 
-Exercises 1 and 2 run the two Euclid algorithms with a check of the invariant at each row, and Exercises 3 and 4 repeat one step of the proofs by hand. Exercises 5 and 6 are about the binary algorithm. Exercise 7 asks for a failure of the method: assertions that meet the entry and exit conditions and still lie. Exercise 8 is an induction on the coefficients, Exercise 9 asks for assertions for a new loop, and Exercise 10 bounds the number of divisions with the variant.
+Exercises 1 and 2 run the two Euclid algorithms with a check of the invariant at each row, and Exercises 3 and 4 repeat one step of the proofs by hand. Exercises 5 and 6 are about the binary algorithm. Exercise 7 shows why the step condition cannot be left out. Exercise 8 is an induction on the coefficients, Exercise 9 asks for assertions for a new loop, and Exercise 10 bounds the number of divisions with the variant.
 
 1. [10] Run Algorithm 1.1E on $(2024, 1024)$, writing $(m, n, r)$ at each pass, and check that $\gcd(m, n)$ is the same in each row.
 2. [12] Run the extended algorithm on $(391, 299)$ and write the six variables at the head of the loop at each pass. Check both equations in each row.
