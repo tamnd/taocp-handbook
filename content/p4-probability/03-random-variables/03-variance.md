@@ -6,14 +6,14 @@ requires: [P2.1, P2.6, P2.9, P4.1, P4.2]
 level: prereq
 kind: prereq
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## Variance
 
 ### Statement
 
-The mean of a cost does not say how much the cost varies from run to run. Two algorithms can have the same mean cost and different spread. The variance measures the spread by the mean square of the distance from the mean. This section defines the variance and the covariance, proves the rule for the variance of a sum, and computes the variance of the number of fixed points, of left-to-right maxima and of inversions in a random permutation.
+The mean of a cost does not say how much the cost varies from run to run: two algorithms can have the same mean and very different spread. The variance is the mean square of the distance from the mean. The variance of a sum needs the covariances of the terms as well as their variances, and that rule gives the variance of the number of fixed points, of left-to-right maxima and of inversions in a random permutation.
 
 **Definition P4.3.37 (variance).** Let $\mu = \mathrm{E}[X]$. The variance of $X$ is $\mathrm{Var}[X] = \mathrm{E}[(X - \mu)^2]$. The standard deviation is $\sqrt{\mathrm{Var}[X]}$.
 
@@ -37,19 +37,25 @@ Lean: Mathlib proves this form as `ProbabilityTheory.variance_eq_sub` (proved in
 $$\mathrm{Var}[X_1 + \cdots + X_n] = \sum_{i} \mathrm{Var}[X_i] + 2 \sum_{i < j} \mathrm{Cov}[X_i, X_j].$$
 If the variables are pairwise independent, the covariances are $0$, and the variance of the sum is the sum of the variances.
 
+Centre every variable first; then the variance of the sum is the mean of a square.
+
 *Proof.* Let $Y_i = X_i - \mathrm{E}[X_i]$. The mean of $\sum Y_i$ is $0$, so the variance of $\sum X_i$ is $\mathrm{E}[(\sum Y_i)^2] = \sum_i \mathrm{E}[Y_i^2] + 2 \sum_{i < j} \mathrm{E}[Y_i Y_j]$. The term $\mathrm{E}[Y_i^2]$ is $\mathrm{Var}[X_i]$. The term $\mathrm{E}[Y_i Y_j] = \mathrm{E}[X_i X_j] - \mathrm{E}[X_i] \mathrm{E}[X_j]$ is the covariance. For independent $X_i, X_j$ it is $0$ by Theorem P4.3.27. $\square$
 
 Lean: Mathlib proves the case of two independent variables as `ProbabilityTheory.IndepFun.variance_add` (proved in Mathlib).
 
 **Example P4.3.45.** The number of heads in $n$ tosses of a coin with head probability $p$ is a sum of $n$ independent indicators, so its variance is $n p (1 - p)$. For $n = 3$ and $p = \frac12$ the value is $\frac34$, and a list of the eight words agrees: the counts $0, 1, 2, 3$ occur $1, 3, 3, 1$ times, $\mathrm{E}[X^2] = 3$, and $3 - \frac94 = \frac34$. The sum of two dice has the variance $2 \cdot \frac{35}{12} = \frac{35}{6}$.
 
-**Example P4.3.46 (pairwise is enough).** Let $x_1, x_2$ be two independent bits. The three variables $x_1$, $x_2$ and $x_1 \oplus x_2$ are pairwise independent (Example P4.2.19) and each has the variance $\frac14$. Their sum is $0, 2, 2, 2$ on the four outcomes, with mean $\frac32$ and $\mathrm{E}[\text{sum}^2] = 3$, so the variance is $3 - \frac94 = \frac34 = 3 \cdot \frac14$. The three variables are not mutually independent, and the formula holds all the same.
+**Example P4.3.46 (pairwise is enough).** The proof used independence only for pairs, so a pairwise independent family will do. Let $x_1, x_2$ be two independent bits. The three variables $x_1$, $x_2$ and $x_1 \oplus x_2$ are pairwise independent (Example P4.2.19) and each has the variance $\frac14$. Their sum is $0, 2, 2, 2$ on the four outcomes, with mean $\frac32$ and $\mathrm{E}[\text{sum}^2] = 3$, so the variance is $3 - \frac94 = \frac34 = 3 \cdot \frac14$. The sum rule holds although the three are not mutually independent.
+
+The indicators of fixed points are dependent, so covariances enter.
 
 **Theorem P4.3.47 (the variance of the number of fixed points).** For $n \ge 2$, the number $F$ of fixed points of a uniform permutation has $\mathrm{Var}[F] = 1$.
 
 *Proof.* Write $F = \sum_i I_i$ with $I_i = I_{A_i}$. Each has variance $\frac1n (1 - \frac1n)$. For $i \ne j$ the product $I_i I_j$ is the indicator of "both are fixed", with probability $\frac{(n-2)!}{n!} = \frac1{n(n-1)}$. So $\mathrm{Cov}[I_i, I_j] = \frac1{n(n-1)} - \frac1{n^2} = \frac{1}{n^2 (n-1)}$. By Theorem P4.3.44, $\mathrm{Var}[F] = n \cdot \frac{n - 1}{n^2} + 2 \binom n2 \cdot \frac{1}{n^2 (n - 1)} = \frac{n - 1}{n} + \frac1n = 1$. $\square$
 
 **Example P4.3.48.** For $n = 4$ the counts $0, 1, 2, 4$ occur $9, 8, 6, 1$ times, so $\mathrm{E}[F^2] = \frac{8 + 24 + 16}{24} = 2$ and $\mathrm{Var}[F] = 2 - 1 = 1$. For $n = 5$ the counts $0, 1, 2, 3, 5$ occur $44, 45, 20, 10, 1$ times, and the same computation gives $1$. For $n = 3$ the counts $0, 1, 3$ occur $2, 3, 1$ times, and $\mathrm{E}[F^2] = \frac{3 + 9}{6} = 2$. So the variance is $1$ also for $n = 3$.
+
+For left-to-right maxima the covariances vanish, and the reason is a description of a permutation by relative ranks.
 
 **Definition P4.3.49 (relative rank).** For a permutation $\sigma$ of $\{1, \dots, n\}$ and $1 \le k \le n$, the relative rank $r_k$ is the number of indices $j \le k$ with $\sigma_j \le \sigma_k$. So $1 \le r_k \le k$, and $r_k = k$ exactly when $\sigma_k$ is a left-to-right maximum.
 
@@ -67,7 +73,7 @@ Lean: Mathlib proves the case of two independent variables as `ProbabilityTheory
 
 ### Proof
 
-The method of this section is to write the count as a sum of indicators, to find the covariances of the indicators, and to add. The covariance of two indicators is $\Pr(A \cap B) - \Pr(A) \Pr(B)$, so the variance of a count depends on the probabilities of pairs. In the case of the fixed points the covariances are small and positive and their sum is exactly what makes the variance $1$. In the case of the left-to-right maxima the covariances are $0$, and the bijection of relative ranks is the reason. The same method gives the variance of the number of inversions through the inversion table, as Exercise 3.3-5 shows.
+The method is to write the count as a sum of indicators, find the covariances of the indicators, and add. The covariance of two indicators is $\Pr(A \cap B) - \Pr(A) \Pr(B)$, so the variance of a count depends on the probabilities of pairs. For the fixed points the covariances are small and positive, and they bring the variance up to exactly $1$. For left-to-right maxima they are $0$, because of the bijection of relative ranks. The same method gives the variance of the number of inversions through the inversion table, as Exercise 3.3-5 shows.
 
 ### Examples
 
@@ -76,6 +82,8 @@ The method of this section is to write the count as a sum of indicators, to find
 **Example P4.3.55 (collisions of a hash).** Hash $3$ keys into $4$ slots. The collision indicators of the three pairs are pairwise independent: for two different pairs the three keys involved share one key, and the probability that all three keys fall in the same slot is $\frac1{16} = \frac14 \cdot \frac14$. So the variance of the number of collisions is $3 \cdot \frac14 \cdot \frac34 = \frac9{16}$. A list of the $64$ assignments gives the mean $\frac34$ and the variance $\frac9{16}$.
 
 ### Exercises
+
+Exercises 1 to 3 and 6 compute variances, Exercise 4 checks Example P4.3.46, Exercise 7 computes covariances, and Exercises 5 and 8 prove independence first and then deduce a variance.
 
 1. [M10] Find the variance of one die and of the sum of two dice, and check the second by the distribution of Example P4.3.2.
 2. [M15] Prove $\mathrm{Var}[aX + b] = a^2 \mathrm{Var}[X]$ and evaluate it for $X$ the number on a die, $a = 2$, $b = 3$.
@@ -88,8 +96,8 @@ The method of this section is to write the count as a sum of indicators, to find
 
 ### Lean
 
-Mathlib has `ProbabilityTheory.variance` and proves the computational form as `ProbabilityTheory.variance_eq_sub`. It proves the sum rule for two independent variables as `ProbabilityTheory.IndepFun.variance_add`. The project defines the mean and the variance of a generating function in `TAOCP.S1_2_10.mean` and `TAOCP.S1_2_10.var`, and proves the combination of two generating functions in `TAOCP.S1_2_10.theoremA_var`. The project has no declaration for the variance of the number of left-to-right maxima.
+Mathlib defines the variance and proves the computational form of Theorem P4.3.38 and the sum rule for two independent variables (proved in Mathlib). The Lean files of the project define the mean and variance of a probability generating function and prove how both behave under products. The variance of the number of left-to-right maxima is not stated in Lean.
 
 ### Notes and history
 
-The name standard deviation is due to Karl Pearson (1893) and the name variance to Fisher (1918). The idea of measuring the spread by a mean square is older, from Gauss and Laplace. The variance of a sum of independent variables is the basis of the early proofs of the law of large numbers. The variance of the number of left-to-right maxima, $H_n - H_n^{(2)}$, is the kind of result that Section 1.2.10 obtains from generating functions, and Chapter 4 of this volume derives it again in that way. The text follows `GKP94` Section 8.2 and `MiUp17` Section 3.1, with own examples.
+The name standard deviation is due to Karl Pearson (1894), and the name variance to Fisher (1918). The idea of measuring the spread by a mean square is older, from Gauss and Laplace. The variance of a sum of independent variables underlies the early proofs of the law of large numbers. The variance of the number of left-to-right maxima, $H_n - H_n^{(2)}$, is the kind of result that Section 1.2.10 obtains from generating functions, and Chapter 4 of this volume derives it again in that way. The order follows `GKP94` Section 8.2 and `MiUp17` Section 3.1, with different examples.

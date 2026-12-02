@@ -6,14 +6,14 @@ requires: [P2.1, P2.6, P2.9, P4.1, P4.2]
 level: prereq
 kind: prereq
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## Expectation
 
 ### Statement
 
-The expectation of a random variable is the average of its values, weighted by the probabilities. It is the number that an analysis of an algorithm reports first. Its main property is linearity, which holds without any assumption of independence. This section defines the expectation, proves linearity, and uses it to find the mean of three counts of a random permutation.
+The expectation of a random variable is the average of its values, weighted by the probabilities, and it is the number that an analysis of an algorithm reports first. Its main property is linearity: the mean of a sum is the sum of the means, with no assumption of independence. So a count written as a sum of indicators has a mean that can be found without its distribution, as three counts of a random permutation show.
 
 **Definition P4.3.19 (expectation).** For a random variable $X$ on a finite probability space, $\mathrm{E}[X] = \sum_{\omega \in \Omega} \Pr(\omega) X(\omega)$.
 
@@ -39,6 +39,8 @@ Lean: the project proves the additivity of the finite average as `TAOCP.avg_add`
 
 **Example P4.3.26 (inversions).** An inversion is a pair $i < j$ with $\sigma_i > \sigma_j$. For a fixed pair, exchanging the entries at the positions $i$ and $j$ is a bijection between the permutations with an inversion at $(i, j)$ and those without one, so the probability of an inversion is $\frac12$. There are $\binom n2$ pairs, so the mean number of inversions is $\frac{n(n-1)}{4}$. For $n = 4$ the distribution $1, 3, 5, 6, 5, 3, 1$ for $0, \dots, 6$ inversions gives $\frac{72}{24} = 3$, and the formula gives $\frac{4 \cdot 3}{4} = 3$.
 
+Linearity says nothing about a product; for that independence is needed.
+
 **Theorem P4.3.27 (the product rule).** If $X$ and $Y$ are independent, then $\mathrm{E}[XY] = \mathrm{E}[X] \mathrm{E}[Y]$.
 
 *Proof.* By Theorem P4.3.20 applied to $XY$ as a function of the pair, $\mathrm{E}[XY] = \sum_{a, b} a b \Pr(X = a, Y = b)$. By independence this is $\sum_{a, b} a \Pr(X = a) b \Pr(Y = b) = \left(\sum_a a \Pr(X = a)\right) \left(\sum_b b \Pr(Y = b)\right)$. $\square$
@@ -49,9 +51,11 @@ Lean: Mathlib proves this as `ProbabilityTheory.IndepFun.integral_mul_eq_mul_int
 
 **Example P4.3.29 (the converse is false).** Let $X$ be uniform on $\{-1, 0, 1\}$ and $Y = X^2$. Then $\mathrm{E}[X Y] = \mathrm{E}[X^3] = 0$ and $\mathrm{E}[X] \mathrm{E}[Y] = 0$, but $X$ and $Y$ are not independent: $\Pr(X = 1, Y = 0) = 0$ while $\Pr(X = 1) \Pr(Y = 0) = \frac19$.
 
+For integer values the probabilities $\Pr(X \ge k)$ also give the mean, and they are often simpler than those of $X = k$.
+
 **Theorem P4.3.30 (tail sums).** Let $X$ take values in $\{0, 1, \dots, N\}$. Then $\mathrm{E}[X] = \sum_{k=1}^{N} \Pr(X \ge k)$.
 
-*Proof.* For an integer $x$ with $0 \le x \le N$, $x = \sum_{k=1}^{N} [x \ge k]$. Apply this to $X(\omega)$, multiply by $\Pr(\omega)$ and add over $\omega$. The order of the two sums can be exchanged, since both are finite. The sum over $\omega$ of $\Pr(\omega) [X(\omega) \ge k]$ is $\Pr(X \ge k)$. $\square$
+*Proof.* An integer counts the thresholds that it reaches: for an integer $x$ with $0 \le x \le N$, $x = \sum_{k=1}^{N} [x \ge k]$. Apply this to $X(\omega)$, multiply by $\Pr(\omega)$ and add over $\omega$. The order of the two sums can be exchanged, since both are finite. The sum over $\omega$ of $\Pr(\omega) [X(\omega) \ge k]$ is $\Pr(X \ge k)$. $\square$
 
 **Example P4.3.31.** For the maximum of two dice, $\Pr(M_2 \ge k) = 1 - \left(\frac{k-1}{6}\right)^2$. The sum for $k = 1, \dots, 6$ is $1 + \frac{35}{36} + \frac{32}{36} + \frac{27}{36} + \frac{20}{36} + \frac{11}{36} = \frac{161}{36}$, the same as in Example P4.3.22.
 
@@ -67,7 +71,7 @@ The limit $\frac1p$ is the mean of the waiting time with no limit on the number 
 
 ### Proof
 
-The proofs use two moves. The first is to write the variable as a sum over outcomes and to exchange the order of two finite sums. The second is to write a count as a sum of indicators and to apply linearity. The second move needs no knowledge of the joint behaviour of the indicators, which is the reason why it solves problems where the distribution of the count is hard to find. The mean of the number of fixed points is $1$ for every $n$, although the distribution of the count depends on $n$ in a complex way.
+Two moves carry the section. The first writes the variable as a sum over outcomes and exchanges the order of two finite sums. The second writes a count as a sum of indicators and applies linearity; it ignores how the indicators depend on each other, so it works where the distribution of the count is hard to find. The mean number of fixed points is $1$ for every $n$, although its distribution changes with $n$.
 
 ### Examples
 
@@ -76,6 +80,8 @@ The proofs use two moves. The first is to write the variable as a sum over outco
 **Example P4.3.36 (empty slots).** Hash $n = 4$ keys into $m = 4$ slots. A given slot stays empty with probability $\left(\frac34\right)^4$, so the mean number of empty slots is $4 \left(\frac34\right)^4 = \frac{81}{64}$. A list of the $256$ assignments agrees.
 
 ### Exercises
+
+Exercises 1 to 3 compute a mean in two ways, Exercises 4 and 6 apply indicators to new counts, and Exercises 5, 7 and 8 return to Examples P4.3.29, P4.3.33 and P4.3.36.
 
 1. [M15] Find $\mathrm{E}[M_2]$ for the maximum of two dice by values, and by tail sums.
 2. [M20] Find the mean number of fixed points of a permutation of $5$ elements by a list of the $120$ permutations, and by linearity.
@@ -88,8 +94,8 @@ The proofs use two moves. The first is to write the variable as a sum over outco
 
 ### Lean
 
-The finite average is `TAOCP.avg`, and the project proves `TAOCP.avg_add` and `TAOCP.avg_const`. The average over the permutations of `Fin n` is `TAOCP.avg_perm`, which says that the average is the sum divided by $n!$. The mean of a probability generating function is the declaration `TAOCP.S1_2_10.mean`, with the value $G'(1)$ for a polynomial $G$. For a general measure, Mathlib proves `MeasureTheory.integral_add` and `ProbabilityTheory.IndepFun.integral_mul_eq_mul_integral`. The project has no declaration for the mean number of fixed points or of inversions.
+The Lean files prove Theorem P4.3.23 for a uniform finite space (the average is additive and keeps constants), define the average over the permutations of $n$ elements as the sum divided by $n!$, and define the mean of a probability generating function as its derivative at $1$. For a general measure, Mathlib proves additivity of the integral and the product rule for independent functions. The mean numbers of fixed points and of inversions are not stated in Lean.
 
 ### Notes and history
 
-The expectation is the oldest idea of the subject. Huygens (1657) defined the value of a game as the weighted mean of its prizes, before the notion of probability was in common use. The method of indicators, with linearity, is the standard way to find a mean in the analysis of algorithms, and TAOCP Sections 1.2.10, 5.1.1 and 5.2.1 contain its first uses in the book. A scan that keeps the largest entry seen so far changes its current maximum exactly at the left-to-right maxima other than the first entry, so the mean number of changes is $H_n - 1$. This is the count that Section 1.2.10 analyses for its algorithm for the maximum. The text follows the order of `GKP94` Section 8.2 and `MiUp17` Sections 2.1 and 2.2, with own examples.
+The expectation is one of the oldest ideas of the subject: Huygens (1657) defined the value of a game as the weighted mean of its prizes, before the notion of probability was in common use. The method of indicators, with linearity, is the standard way to find a mean in the analysis of algorithms, and TAOCP Sections 1.2.10, 5.1.1 and 5.2.1 use it. A scan that keeps the largest entry seen so far changes its current maximum exactly at the left-to-right maxima other than the first entry, so the mean number of changes is $H_n - 1$. Section 1.2.10 analyses this count for its algorithm for the maximum. The order follows `GKP94` Section 8.2 and `MiUp17` Sections 2.1 and 2.2, with different examples.
