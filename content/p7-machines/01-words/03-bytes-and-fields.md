@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A program often needs a part of a word: one byte, the address part of an instruction, or the sign with the first bytes. A *field* names such a part. This section defines the field of a MIX word, gives its extraction by division and remainder, and proves the laws of load and store.
+A program often needs a part of a word: one byte, the address part of an instruction, or the sign with the first bytes. A *field* names such a part, and because a word is a number in radix $b$, one division and one remainder cut it out.
 
 **Definition P7.1.18 (positions and fields).** The positions of a MIX word are numbered $0$ to $5$ from the left. Position $0$ is the sign, and positions $1$ to $5$ are the bytes $b_1, \dots, b_5$. A *field* is a pair $(L:R)$ with $0 \le L \le R \le 5$. It names the positions $L, L+1, \dots, R$. The *first byte position* is $f = \max(L, 1)$, the *length* is $\ell = R + 1 - f$ bytes, and the *shift* is $\sigma = 5 - R$, the number of bytes to the right of the field.
 
@@ -22,6 +22,8 @@ A program often needs a part of a word: one byte, the address part of an instruc
 **Example P7.1.20.** The code of a field in an instruction is $F = 8L + R$. So $(0:5)$ has the code $5$, $(1:5)$ has $13$, $(3:4)$ has $28$ and $(0:0)$ has $0$. The code is unique because $R \le 5 < 8$.
 
 Lean: `TAOCP.MIX.Field` (the structure with `L`, `R`), `Field.code`, `Field.decode`, `Field.first`, `Field.len`, `Field.shift`, with `TAOCP.MIX.Field.decode_code` (the decode of the code is the field) and `Field.code_lt` (the code is below 64).
+
+Division by $b^{\sigma}$ drops the bytes to the right of the field, and reduction modulo $b^{\ell}$ drops those to the left.
 
 **Definition P7.1.21 (the value of a field).** Let $w$ be a word with magnitude $m$. The *field magnitude* of $(L:R)$ is $\lfloor m / b^{\sigma} \rfloor \bmod b^{\ell}$. The *field sign* is the sign of $w$ if $L = 0$ and $+$ otherwise. The *field value* is the field magnitude with the field sign.
 
@@ -45,13 +47,15 @@ Lean: `TAOCP.MIX.Word.load` and `TAOCP.MIX.Word.store`, with the magnitude `TAOC
 
 Lean: `TAOCP.MIX.Word.load_store` (proved in the project).
 
+The store formula has three pieces, above, in and below the field, and the load sees only the middle one.
+
 *Proof.* Let $A = \lfloor m_d / b^{\sigma+\ell} \rfloor b^{\sigma+\ell}$, $F = m_s \bmod b^{\ell}$ and $C = m_d \bmod b^{\sigma}$. The new magnitude is $A + F b^{\sigma} + C$. Here $C < b^{\sigma}$ and $F < b^{\ell}$. Dividing by $b^{\sigma}$ gives $A / b^{\sigma} + F$, since $A$ is a multiple of $b^{\sigma}$ and $C < b^{\sigma}$. Then $A / b^{\sigma}$ is a multiple of $b^{\ell}$, so the remainder modulo $b^{\ell}$ is $F$, because $F < b^{\ell}$. The sign follows from the definition of the field sign, applied to the sign of the result. $\square$
 
 **Theorem P7.1.26 (store keeps the rest).** The store changes no byte outside the field. Precisely, the new magnitude and $m_d$ have the same quotient by $b^{\sigma+\ell}$ and the same remainder modulo $b^{\sigma}$.
 
 Lean: `TAOCP.MIX.Word.store_high` and `TAOCP.MIX.Word.store_low` (proved in the project).
 
-*Proof.* The new magnitude is $A + F b^{\sigma} + C$ with $F b^{\sigma} + C < b^{\sigma+\ell}$, since $F \le b^{\ell} - 1$ and $C \le b^{\sigma} - 1$ give $F b^{\sigma} + C \le b^{\sigma+\ell} - 1$. So the quotient by $b^{\sigma+\ell}$ is $A / b^{\sigma+\ell}$, which is the quotient of $m_d$. The remainder modulo $b^{\sigma}$ is $C$, since $A + F b^{\sigma}$ is a multiple of $b^{\sigma}$. $\square$
+*Proof.* The new field is too small to disturb either neighbour. The new magnitude is $A + F b^{\sigma} + C$ with $F b^{\sigma} + C < b^{\sigma+\ell}$, since $F \le b^{\ell} - 1$ and $C \le b^{\sigma} - 1$ give $F b^{\sigma} + C \le b^{\sigma+\ell} - 1$. So the quotient by $b^{\sigma+\ell}$ is $A / b^{\sigma+\ell}$, which is the quotient of $m_d$. The remainder modulo $b^{\sigma}$ is $C$, since $A + F b^{\sigma}$ is a multiple of $b^{\sigma}$. $\square$
 
 **Corollary P7.1.27 (whole word).** The load of $(0:5)$ is the word itself, and the store into $(0:5)$ gives the source word.
 
@@ -65,15 +69,17 @@ Lean: `TAOCP.MIX.Half`, `Half.mag`, `Half.mag_lt`, `Word.fitsHalf`, `Word.toHalf
 
 ### Examples
 
-**Load.** Take $b = 64$ and the word $-\,|\,17\,|\,0\,|\,5\,|\,63\,|\,2$ with magnitude $17 \cdot 64^4 + 0 + 5 \cdot 64^2 + 63 \cdot 64 + 2 = 285237186$. The field $(2:4)$ has $\sigma = 1$ and $\ell = 3$. The field magnitude is $\lfloor 285237186 / 64 \rfloor \bmod 64^3$, and the bytes $0, 5, 63$ give $0 \cdot 4096 + 5 \cdot 64 + 63 = 383$. The field $(0:2)$ has the sign, so its value is $-(17 \cdot 64 + 0) = -1088$. The field $(4:4)$ has the value $63$. The field $(3:5)$ has the bytes $5, 63, 2$ and the value $5 \cdot 4096 + 63 \cdot 64 + 2 = 24514$. The field $(1:5)$ has the plus sign and the value $285237186$.
+For the load take $b = 64$ and the word $-\,|\,17\,|\,0\,|\,5\,|\,63\,|\,2$ with magnitude $17 \cdot 64^4 + 0 + 5 \cdot 64^2 + 63 \cdot 64 + 2 = 285237186$. The field $(2:4)$ has $\sigma = 1$ and $\ell = 3$. The field magnitude is $\lfloor 285237186 / 64 \rfloor \bmod 64^3$, and the bytes $0, 5, 63$ give $0 \cdot 4096 + 5 \cdot 64 + 63 = 383$. The field $(0:2)$ has the sign, so its value is $-(17 \cdot 64 + 0) = -1088$. The field $(4:4)$ has the value $63$. The field $(3:5)$ has the bytes $5, 63, 2$ and the value $5 \cdot 4096 + 63 \cdot 64 + 2 = 24514$. The field $(1:5)$ has the plus sign and the value $285237186$, so the sign enters only when the field starts at position $0$.
 
-**Store.** Let $s = +\,|\,1\,|\,2\,|\,3\,|\,4\,|\,5$ and $d = -\,|\,9\,|\,9\,|\,9\,|\,9\,|\,9$. Store into $(3:4)$: $\ell = 2$, $\sigma = 1$. The two low bytes of $s$ are $4, 5$. They go to the positions $3$ and $4$. The result is $-\,|\,9\,|\,9\,|\,4\,|\,5\,|\,9$, and the sign of $d$ stays. Store into $(0:2)$: $\ell = 2$, $\sigma = 3$. The low bytes $4, 5$ go to the positions $1$ and $2$, and the sign of $s$ is taken, so the result is $+\,|\,4\,|\,5\,|\,9\,|\,9\,|\,9$. Store into $(2:3)$: the result is $-\,|\,9\,|\,4\,|\,5\,|\,9\,|\,9$.
+For the store let $s = +\,|\,1\,|\,2\,|\,3\,|\,4\,|\,5$ and $d = -\,|\,9\,|\,9\,|\,9\,|\,9\,|\,9$. Store into $(3:4)$: $\ell = 2$, $\sigma = 1$. The two low bytes $4, 5$ of $s$ go to the positions $3$ and $4$. The result is $-\,|\,9\,|\,9\,|\,4\,|\,5\,|\,9$, and the sign of $d$ stays. Store into $(0:2)$: $\ell = 2$, $\sigma = 3$. The low bytes $4, 5$ go to the positions $1$ and $2$, and the sign of $s$ is taken, so the result is $+\,|\,4\,|\,5\,|\,9\,|\,9\,|\,9$. Store into $(2:3)$: the result is $-\,|\,9\,|\,4\,|\,5\,|\,9\,|\,9$.
 
-**The formula.** For the first store, $m_d = 9 \cdot 64^4 + 9 \cdot 64^3 + 9 \cdot 64^2 + 9 \cdot 64 + 9$ and $\sigma + \ell = 3$. So $A = \lfloor m_d / 64^3 \rfloor \cdot 64^3 = (9 \cdot 64 + 9) \cdot 64^3 = 153354240$. The two low bytes of $s$ are $4, 5$, so $m_s \bmod 64^2 = 4 \cdot 64 + 5 = 261$, and $261 \cdot 64^{\sigma} = 16704$. The low part is $C = m_d \bmod 64 = 9$. The sum is $153354240 + 16704 + 9 = 153370953$. Its bytes are $9, 9, 4, 5, 9$.
+The formula checks the first store. Here $m_d = 9 \cdot 64^4 + 9 \cdot 64^3 + 9 \cdot 64^2 + 9 \cdot 64 + 9$ and $\sigma + \ell = 3$. So $A = \lfloor m_d / 64^3 \rfloor \cdot 64^3 = (9 \cdot 64 + 9) \cdot 64^3 = 153354240$. The low bytes of $s$ give $m_s \bmod 64^2 = 4 \cdot 64 + 5 = 261$, and $261 \cdot 64^{\sigma} = 16704$. The low part is $C = m_d \bmod 64 = 9$. The sum is $153354240 + 16704 + 9 = 153370953$, whose bytes are $9, 9, 4, 5, 9$.
 
-**Half word.** With $b = 64$ a half word holds a magnitude up to $4095$. The word $+\,0\,0\,0\,4\,5$ fits, with magnitude $4 \cdot 64 + 5 = 261$. The word $+\,0\,0\,1\,0\,0$ does not fit, since $b_3 = 1$.
+For a half word with $b = 64$ the magnitude is at most $4095$. The word $+\,0\,0\,0\,4\,5$ fits, with magnitude $4 \cdot 64 + 5 = 261$. The word $+\,0\,0\,1\,0\,0$ does not fit, since $b_3 = 1$.
 
 ### Exercises
+
+Exercises 1 to 4 are drills on the formulas, and 5 to 7 test the proofs of load and store. Exercise 9 asks when a load followed by a store restores the word.
 
 1. [10] Give $\sigma$, $\ell$ and $F = 8L + R$ for the fields $(1:1)$, $(1:3)$, $(2:5)$ and $(0:3)$.
 2. [10] With $b = 64$, find the value of the field $(1:2)$ of the word $+\,3\,7\,0\,0\,1$.
@@ -89,7 +95,7 @@ Lean: `TAOCP.MIX.Half`, `Half.mag`, `Half.mag_lt`, `Word.fitsHalf`, `Word.toHalf
 
 ### Lean
 
-The fields are `TAOCP.MIX.Field`, and the definitions of load and store are `TAOCP.MIX.Word.load` and `TAOCP.MIX.Word.store` in `TAOCP/MIX/Field.lean`. The theorems `Word.mag_load`, `Word.sign_load`, `Word.value_load`, `Word.mag_store`, `Word.sign_store`, `Word.fieldMag_store`, `Word.load_store`, `Word.store_high`, `Word.store_low`, `Word.load_whole` and `Word.store_whole` are proved in the project, all in the namespace `TAOCP.MIX`. The extraction by division and remainder is the definition of `Word.fieldMag`, so the theorem on the digits of the positions has no separate statement. The step from the word to the fields uses `TAOCP.MIX.Word.mag_lt`, the bound of section 1.
+The project defines load and store in `TAOCP/MIX/Field.lean` and proves the laws of this section: load after store, the store keeps the rest, and the whole word. The field magnitude is defined by division and remainder, so the theorem on the digits of the positions has no separate statement.
 
 ### Notes and history
 

@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A program has a result and a cost. The cost of a run is its time and its space. This section defines both for a stored program machine and gives the rule that the later chapters use to find the time of a loop.
+A program has a result and a cost, the time and the space of a run, and the time of T in the last section was already a sum of the costs of the instructions executed.
 
 **Definition P7.2.18 (cost of an instruction).** A *cost function* $\tau$ gives to each instruction a number of time units $\tau \ge 1$. The *time* of a halting run that executes the instructions $I_1, \dots, I_m$ in this order is $\tau(I_1) + \cdots + \tau(I_m)$. The instruction HLT is counted.
 
@@ -21,7 +21,9 @@ Lean: `TAOCP.MIX.Instr.time` gives the cost of a MIX instruction in the unit $u$
 
 **Example P7.2.19.** In S8 the costs are $\tau(\mathrm{LDA}) = \tau(\mathrm{STA}) = \tau(\mathrm{ADD}) = \tau(\mathrm{SUB}) = 2$ and $\tau(\mathrm{JMP}) = \tau(\mathrm{JZ}) = \tau(\mathrm{JN}) = \tau(\mathrm{HLT}) = 1$. The two instructions LDA $13$ and HLT in a row cost $3$.
 
-**Example P7.2.20.** In MIX, `Instr.time_load` says that each load (the operation codes $8$ to $23$) takes $2u$, `Instr.time_jump` says that each instruction with a code from $34$ to $55$ takes $1u$ (the input and output instructions, the jumps and the address transfers), and `Instr.time_move` says that MOVE with $F$ words takes $1 + 2F$ units.
+**Example P7.2.20.** In MIX each load (the operation codes $8$ to $23$) takes $2u$, each instruction with a code from $34$ to $55$ takes $1u$ (the input and output instructions, the jumps and the address transfers), and MOVE with $F$ words takes $1 + 2F$ units.
+
+A loop executes the same instruction many times, so time is better counted by address.
 
 **Definition P7.2.21 (frequency).** Let a halting run have its instructions at the addresses $p_1, \dots, p_m$. The *frequency* $N_a$ of the address $a$ is the number of $i$ with $p_i = a$.
 
@@ -31,9 +33,11 @@ Lean: `TAOCP.CompMethod.cost_eq_sum_visits` and `TAOCP.CompMethod.cost_steps_eq_
 
 *Proof.* Group the $m$ terms $\tau(I_i)$ by the address $p_i$. The terms with the address $a$ are $N_a$ in number and each is $\tau_a$ when the program is not changed during the run. So their sum is $N_a \tau_a$. Each term is in exactly one group, so the sum of the groups is the time. The same grouping of the number $m = \sum_i 1$ gives $\sum_a N_a$. $\square$
 
-**Theorem P7.2.23 (the flow law).** Take a halting run that starts at the address $s$ and stops at the HLT at the address $h$. For an address $a$, let $in(a)$ be the number of times that control enters $a$ from another instruction, and $out(a)$ the number of times that control leaves $a$ for another instruction. Then $N_a = in(a) + [a = s]$ and $N_a = out(a) + [a = h]$. So $in(a) + [a = s] = out(a) + [a = h]$.
+The frequencies are not independent of each other.
 
-*Proof.* Each execution of $a$ is either the first instruction of the run or it follows an execution of another instruction. In the first case $a = s$ and there is one such execution. In the second it is counted in $in(a)$. Each execution of $a$ is either the last instruction of the run, or it is followed by another instruction, which is counted in $out(a)$. The last instruction of a halting run is a HLT, and so it is the one at $h$. $\square$
+**Theorem P7.2.23 (the flow law).** Take a halting run that starts at the address $s$ and stops at the HLT at the address $h$. For an address $a$, let $in(a)$ be the number of times that control enters $a$ from an instruction, and $out(a)$ the number of times that control leaves $a$ for an instruction. Then $N_a = in(a) + [a = s]$ and $N_a = out(a) + [a = h]$. So $in(a) + [a = s] = out(a) + [a = h]$.
+
+*Proof.* Count the executions of $a$ by how each one begins, and again by how each one ends. Each execution of $a$ is either the first instruction of the run or it follows the execution of an instruction. In the first case $a = s$ and there is one such execution. In the second it is counted in $in(a)$. Each execution of $a$ is either the last instruction of the run, or it is followed by an instruction, which is counted in $out(a)$. The last instruction of a halting run is a HLT, and so it is the one at $h$. $\square$
 
 The flow law is the *Kirchhoff law* of the program: the flow into a node is the flow out of it, with one unit put in at the start and one taken out at the end. Chapter 10 uses it to find the frequencies of a program without a trace.
 
@@ -45,19 +49,21 @@ The flow law is the *Kirchhoff law* of the program: the flow into a node is the 
 
 ### Examples
 
-**The frequencies of T.** For an input $y \ge 0$, the frequencies are $N_0 = N_1 = y + 1$, $N_2 = \dots = N_7 = y$ and $N_8 = 1$. The costs are $2, 1, 2, 2, 2, 2, 2, 1, 1$ for the cells $0$ to $8$. The time is
+The frequencies of T show the theorem on time at work. For an input $y \ge 0$, the frequencies are $N_0 = N_1 = y + 1$, $N_2 = \dots = N_7 = y$ and $N_8 = 1$. The costs are $2, 1, 2, 2, 2, 2, 2, 1, 1$ for the cells $0$ to $8$. The time is
 $$2(y+1) + (y+1) + y(2 + 2 + 2 + 2 + 2 + 1) + 1 = 14 y + 4.$$
 The number of steps is $2(y + 1) + 6y + 1 = 8y + 3$. For $y = 2$ this is $19$, as many rows as the trace of the last section.
 
-**The flow law on T.** At the cell $0$: control is put in at the start, once, and enters from the cell $7$ $y$ times, so $N_0 = y + 1$. It leaves $0$ for the cell $1$ every time, $out(0) = y + 1$. At the cell $1$: $in(1) = y + 1$, and the exits are $y$ to the cell $2$ and $1$ to the cell $8$. At the cell $8$: $in(8) = 1$ and $[8 = h] = 1$, so $in(8) = out(8) + 1$ with $out(8) = 0$.
+The flow law holds on T cell by cell. At the cell $0$: control is put in at the start, once, and enters from the cell $7$ $y$ times, so $N_0 = y + 1$. It leaves $0$ for the cell $1$ every time, $out(0) = y + 1$. At the cell $1$: $in(1) = y + 1$, and the exits are $y$ to the cell $2$ and $1$ to the cell $8$. At the cell $8$: $in(8) = 1$ and $[8 = h] = 1$, so $in(8) = out(8) + 1$ with $out(8) = 0$.
 
 The flow graph for $y = 2$ has these edges with their counts: $0 \to 1$ three times, $1 \to 2$ twice, $1 \to 8$ once, $2 \to 3$, $3 \to 4$, $4 \to 5$, $5 \to 6$, $6 \to 7$ twice each and $7 \to 0$ twice. At each node the sum of the counts into it, plus one at the start node, equals the sum out of it, plus one at the end node.
 
-**Time for several inputs.** The time $14 y + 4$ for $y = 0, 1, \dots, 9$ is $4, 18, 32, 46, 60, 74, 88, 102, 116, 130$.
+The time $14 y + 4$ for $y = 0, 1, \dots, 9$ is $4, 18, 32, 46, 60, 74, 88, 102, 116, 130$.
 
-**Another cost function.** Let the cost be $3$ for LDA, STA, ADD, SUB, $2$ for the jumps and $1$ for HLT. One pass of T then costs $3 + 2 + 3 + 3 + 3 + 3 + 3 + 2 = 22$ and the final test costs $3 + 2 + 1 = 6$. The time is $22 y + 6$. The frequencies do not change, only the costs.
+Another cost function changes only the costs, not the frequencies. Let the cost be $3$ for LDA, STA, ADD, SUB, $2$ for the jumps and $1$ for HLT. One pass of T then costs $3 + 2 + 3 + 3 + 3 + 3 + 3 + 2 = 22$ and the final test costs $3 + 2 + 1 = 6$, so the time is $22 y + 6$.
 
 ### Exercises
+
+Exercises 1, 3 and 5 compute times from frequencies, 4 and 9 apply the flow law to T, and 2, 7 and 10 prove bounds. Exercises 8 and 11 concern space and the length of runs.
 
 1. [10] Use the frequencies to find the time of the maximum program of the answer to exercise 2.2-4 for $M[12] = 9$, $M[13] = 4$.
 2. [M15] Let each cost be between $1$ and $2$. Prove that a halting run of $m$ steps has the time $T$ with $m \le T \le 2m$.
@@ -73,8 +79,8 @@ The flow graph for $y = 2$ has these edges with their counts: $0 \to 1$ three ti
 
 ### Lean
 
-The cost of a run as a sum is `TAOCP.CompMethod.cost`, defined for a method `M`, a function `τ` on the states and a start state, with `cost_zero`, `cost_add`, `cost_indicator`, `cost_of_mem_Ω`, `cost_eq_sum_visits` and `cost_steps_eq_sum_count`. The time of a MIX instruction is `TAOCP.MIX.Instr.time`, with the theorems `Instr.time_load`, `Instr.time_store`, `Instr.time_cmp`, `Instr.time_jump` and `Instr.time_move`. The clock advances by this amount at each step, which is the line `time := s.time + ins.time` in `TAOCP.MIX.State.step`. The theorem `TAOCP.MIX.Program.init_time` says that a program starts with the clock at $0$.
+The project defines the cost of a run as a sum over its states, proves that it adds over two runs in a row, and proves the theorem on time above for a cost that depends only on the address. For MIX it proves the times of loads, stores, comparisons, jumps and MOVE; the clock advances by the time of each instruction and starts at $0$.
 
 ### Notes and history
 
-The count of the frequency of each instruction is the method of TAOCP Section 1.3.2 and of the analyses of Section 1.2.10, where the running time is a sum of frequencies times costs. Kirchhoff's law of the electric network is the law of the flow here, and TAOCP uses its name in the same sense. The units of time of MIX are the unit $u$, and chapter 4 gives the costs $\upsilon$ and $\mu$ of MMIX.
+The count of the frequency of each instruction is the method of TAOCP Section 1.3.2 and of the analyses of Section 1.2.10, where the running time is a sum of frequencies times costs. Kirchhoff's law of the electric network is the law of the flow here, and TAOCP uses its name in the same sense. The unit of time of MIX is $u$, and chapter 4 gives the costs $\upsilon$ and $\mu$ of MMIX.
