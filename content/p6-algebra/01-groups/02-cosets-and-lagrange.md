@@ -13,13 +13,15 @@ reviewed_by: []
 
 ### Statement
 
-A subgroup cuts its group into equal pieces. This section proves that statement and draws its main consequence: the order of a subgroup divides the order of the group. The consequences for numbers are the theorems of Fermat and Euler. The section also defines the order of an element and proves the product formula for two subgroups.
+A subgroup cuts its group into pieces of equal size, so the order of a subgroup divides the order of the group. Applied to the units modulo $n$, this one counting rule gives the theorems of Fermat and Euler.
 
 **Definition P6.1.35 (coset).** Let $H$ be a subgroup of a group $G$ and let $a \in G$. The left coset of $H$ with representative $a$ is $aH = \{ah : h \in H\}$. In an additive group the coset is written $a + H$.
 
-**Example P6.1.36 (cosets in $\mathbb{Z}/12$).** Let $H = \{0, 4, 8\}$ in $\mathbb{Z}/12$. The cosets are $0 + H = \{0, 4, 8\}$, $1 + H = \{1, 5, 9\}$, $2 + H = \{2, 6, 10\}$ and $3 + H = \{3, 7, 11\}$. Then $4 + H = H$ and $5 + H = 1 + H$. The four cosets cover $\mathbb{Z}/12$ and no two share an element.
+**Example P6.1.36 (cosets in $\mathbb{Z}/12$).** Let $H = \{0, 4, 8\}$ in $\mathbb{Z}/12$. The cosets are $0 + H = \{0, 4, 8\}$, $1 + H = \{1, 5, 9\}$, $2 + H = \{2, 6, 10\}$ and $3 + H = \{3, 7, 11\}$. Then $4 + H = H$ and $5 + H = 1 + H$. The four cosets cover $\mathbb{Z}/12$ and are disjoint.
 
 **Example P6.1.37 (cosets in the units modulo 15).** Let $H = \{1, 4\}$ in $(\mathbb{Z}/15)^{\times}$. It is a subgroup, since $4 \cdot 4 = 16 \equiv 1$. The cosets are $1H = \{1, 4\}$, $2H = \{2, 8\}$, $7H = \{7, 13\}$ and $11H = \{11, 14\}$, because $2 \cdot 4 = 8$, $7 \cdot 4 = 28 \equiv 13$ and $11 \cdot 4 = 44 \equiv 14$. The group has eight elements and the four cosets have two each.
+
+In both examples each element lies in exactly one coset, and all cosets have the size of $H$; this always happens.
 
 **Lemma P6.1.38 (the cosets partition the group).** Let $H \le G$.
 
@@ -30,7 +32,7 @@ A subgroup cuts its group into equal pieces. This section proves that statement 
 
 Lean: Mathlib `QuotientGroup.leftRel_apply` gives the relation $x^{-1}y \in H$, and `Subgroup.card_eq_card_quotient_mul_card_subgroup` is the counting statement (both proved in Mathlib).
 
-*Proof.* (i) $a = ae$ and $e \in H$. (ii) Suppose $aH = bH$. Then $b \in bH = aH$, so $b = ah$ for some $h \in H$, and $a^{-1}b = h \in H$. Conversely let $a^{-1}b = h_0 \in H$. Each element $bh$ of $bH$ equals $a(h_0 h)$, and $h_0 h \in H$, so $bH \subseteq aH$. Also $a = b h_0^{-1}$, so in the same way $aH \subseteq bH$. (iii) Suppose $x \in aH \cap bH$. Then $x = ah = bh'$ for some $h, h' \in H$, so $a^{-1}b = h h'^{-1} \in H$, and $aH = bH$ by (ii). (iv) The map is onto by the definition of $aH$. If $ah = ah'$, then $h = h'$ by cancellation. $\square$
+Part (ii), the test for equal cosets, carries the rest. *Proof.* (i) $a = ae$ and $e \in H$. (ii) Suppose $aH = bH$. Then $b \in bH = aH$, so $b = ah$ for some $h \in H$, and $a^{-1}b = h \in H$. Conversely let $a^{-1}b = h_0 \in H$. Each element $bh$ of $bH$ equals $a(h_0 h)$, and $h_0 h \in H$, so $bH \subseteq aH$. Also $a = b h_0^{-1}$, so in the same way $aH \subseteq bH$. (iii) Suppose $x \in aH \cap bH$. Then $x = ah = bh'$ for some $h, h' \in H$, so $a^{-1}b = h h'^{-1} \in H$, and $aH = bH$ by (ii). (iv) The map is onto by the definition of $aH$. If $ah = ah'$, then $h = h'$ by cancellation. $\square$
 
 **Definition P6.1.39 (index).** The number of different left cosets of $H$ in $G$ is the index $[G : H]$.
 
@@ -42,11 +44,15 @@ Lean: Mathlib `QuotientGroup.leftRel_apply` gives the relation $x^{-1}y \in H$, 
 
 Lean: `Subgroup.card_subgroup_dvd_card` for the divisibility, and `Subgroup.index_mul_card` for the equation $[G : H] \cdot |H| = |G|$ (both proved in Mathlib).
 
-*Proof.* By the lemma the cosets of $H$ cover $G$, they are pairwise disjoint, and each has $|H|$ elements. So $|G|$ is the number of cosets times $|H|$. $\square$
+*Proof.* Count $G$ coset by coset. By the lemma the cosets of $H$ cover $G$, they are pairwise disjoint, and each has $|H|$ elements. So $|G|$ is the number of cosets times $|H|$. $\square$
 
-**Example P6.1.43 (subgroups of $S_3$).** The group $S_3$ has $6$ elements. A subgroup has order $1$, $2$, $3$ or $6$, and cannot have order $4$ or $5$. A search shows that all four orders occur: the subgroup $\{123\}$, three subgroups of order $2$ such as $\{123, 213\}$, one subgroup of order $3$, namely $\{123, 231, 312\}$, and $S_3$ itself, six subgroups in all.
+The theorem rules out most subgroup orders, but its converse is false.
 
-**Example P6.1.44 (a group with no subgroup of a given order).** The group $(\mathbb{Z}/15)^{\times}$ has order $8$. A subgroup of order $3$ or $5$ cannot exist. The group $\mathbb{Z}/12$ has a subgroup for each divisor of $12$, as Section 1.3 shows. In general the converse of Lagrange's theorem fails: a group of order $n$ need not have a subgroup of each order that divides $n$. The group $A_4$ of order $12$ has no subgroup of order $6$. That fact is not needed in this volume.
+**Example P6.1.43 (subgroups of $S_3$).** The group $S_3$ has $6$ elements. A subgroup has order $1$, $2$, $3$ or $6$, and cannot have order $4$ or $5$. All four orders occur: the subgroup $\{123\}$, three subgroups of order $2$ such as $\{123, 213\}$, one subgroup of order $3$, namely $\{123, 231, 312\}$, and $S_3$ itself, six subgroups in all.
+
+**Example P6.1.44 (a group with no subgroup of a given order).** The group $(\mathbb{Z}/15)^{\times}$ has order $8$. A subgroup of order $3$ or $5$ cannot exist. The group $\mathbb{Z}/12$ has a subgroup for each divisor of $12$, as Section 1.3 shows. A group of order $n$ need not have a subgroup of each order that divides $n$. The group $A_4$ of order $12$ has no subgroup of order $6$.
+
+Applied to the powers of one element, the theorem says more.
 
 **Definition P6.1.45 (order of an element).** The order of $a \in G$ is the least integer $d \ge 1$ with $a^d = e$, written $\operatorname{ord}(a)$, or $\infty$ if no such integer exists.
 
@@ -58,29 +64,33 @@ Lean: `Subgroup.card_subgroup_dvd_card` for the divisibility, and `Subgroup.inde
 
 Lean: Mathlib `orderOf_dvd_iff_pow_eq_one` and `Nat.card_zpowers` (proved in Mathlib), with `orderOf` as the Lean name of the order.
 
-*Proof.* If $d \mid k$, say $k = dq$, then $a^k = (a^d)^q = e$. Conversely write $k = dq + r$ with $0 \le r < d$. Then $e = a^k = (a^d)^q a^r = a^r$, so $r = 0$ by the minimality of $d$. Next, if $a^i = a^j$ with $0 \le i < j < d$, then $a^{j-i} = e$ with $0 < j - i < d$, which contradicts the minimality of $d$. So the $d$ elements are distinct. Each power $a^k$ equals $a^{k \bmod d}$ by the first part, so $\langle a \rangle = \{e, a, \dots, a^{d-1}\}$. For a finite group, the powers $a, a^2, \dots$ cannot all be distinct, so $a^i = a^j$ for some $i < j$, and $a^{j-i} = e$. $\square$
+The powers repeat with period $d$: divide by $d$, and the minimality of $d$ kills the remainder. *Proof.* If $d \mid k$, say $k = dq$, then $a^k = (a^d)^q = e$. Conversely write $k = dq + r$ with $0 \le r < d$. Then $e = a^k = (a^d)^q a^r = a^r$, so $r = 0$ by the minimality of $d$. Next, if $a^i = a^j$ with $0 \le i < j < d$, then $a^{j-i} = e$ with $0 < j - i < d$, which contradicts the minimality of $d$. So the $d$ elements are distinct. Each power $a^k$ equals $a^{k \bmod d}$ by the first part, so $\langle a \rangle = \{e, a, \dots, a^{d-1}\}$. For a finite group, the powers $a, a^2, \dots$ cannot all be distinct, so $a^i = a^j$ for some $i < j$, and $a^{j-i} = e$. $\square$
 
 **Corollary P6.1.49 (the order divides the order of the group).** Let $G$ be finite. Then $\operatorname{ord}(a)$ divides $|G|$, and $a^{|G|} = e$ for each $a \in G$.
 
 Lean: `orderOf_dvd_card` and `pow_card_eq_one` (proved in Mathlib).
 
-*Proof.* The subgroup $\langle a \rangle$ has $\operatorname{ord}(a)$ elements, so $\operatorname{ord}(a) \mid |G|$ by the theorem of Lagrange, and the first lemma gives $a^{|G|} = e$. $\square$
+*Proof.* The subgroup $\langle a \rangle$ has $\operatorname{ord}(a)$ elements, so $\operatorname{ord}(a) \mid |G|$ by the theorem of Lagrange, and the lemma on powers and the order gives $a^{|G|} = e$. $\square$
 
 **Example P6.1.50 (the corollary).** In $(\mathbb{Z}/15)^{\times}$ every element has order $1$, $2$ or $4$, and each of $1, 2, 4$ divides $8$. So $a^8 \equiv 1 \pmod{15}$ for $a = 2, 4, 7, 8, 11, 13, 14$. For $a = 7$: the powers are $7, 4, 13, 1$, and $7^8 = 1$.
 
-**Example P6.1.51 (a corollary of the corollary).** A group of order $5$ has an element of order $5$ if and only if it has an element other than $e$: an element $a \ne e$ has order $d > 1$ dividing $5$, so $d = 5$. So every group of prime order $p$ is generated by any element other than $e$. The groups of prime order are cyclic. They have only two subgroups, $\{e\}$ and the whole group.
+**Example P6.1.51 (a corollary of the corollary).** A group of order $5$ has an element of order $5$ if and only if it has an element other than $e$: an element $a \ne e$ has order $d > 1$ dividing $5$, so $d = 5$. So every group of prime order $p$ is generated by any element other than $e$, hence cyclic, and has only the subgroups $\{e\}$ and the whole group.
+
+In the group of units modulo $n$ the corollary is a statement about integers.
 
 **Theorem P6.1.52 (Euler and Fermat).** Let $n \ge 2$ and $\gcd(a, n) = 1$. Then $a^{\varphi(n)} \equiv 1 \pmod n$. If $p$ is a prime, then $a^{p-1} \equiv 1 \pmod p$ for $p \nmid a$, and $a^p \equiv a \pmod p$ for every integer $a$.
 
 Lean: `ZMod.pow_totient` for a unit of `ZMod n` and `ZMod.pow_card_sub_one_eq_one` for a nonzero element of `ZMod p` (both proved in Mathlib); a statement on natural numbers is `Nat.ModEq.pow_totient`.
 
-*Proof.* The residue of $a$ lies in the group $(\mathbb{Z}/n)^{\times}$ of order $\varphi(n)$, so the corollary gives $a^{\varphi(n)} \equiv 1$. For a prime $p$ we have $\varphi(p) = p - 1$, since each of $1, \dots, p-1$ is coprime to $p$. If $p \mid a$, then both sides of $a^p \equiv a$ are $0$ modulo $p$. Otherwise multiply $a^{p-1} \equiv 1$ by $a$. $\square$
+*Proof.* The residue of $a$ lies in the group $(\mathbb{Z}/n)^{\times}$ of order $\varphi(n)$, so the corollary gives $a^{\varphi(n)} \equiv 1$. For a prime $p$, $\varphi(p) = p - 1$, since each of $1, \dots, p-1$ is coprime to $p$. If $p \mid a$, then both sides of $a^p \equiv a$ are $0$ modulo $p$. Otherwise multiply $a^{p-1} \equiv 1$ by $a$. $\square$
 
 **Example P6.1.53 (Euler).** Compute $3^{100} \bmod 35$. Here $\varphi(35) = 24$ and $\gcd(3, 35) = 1$, so $3^{24} \equiv 1$. Then $3^{100} = (3^{24})^4 \cdot 3^4 \equiv 81 \equiv 11 \pmod{35}$.
 
-**Example P6.1.54 (the last two digits).** $\varphi(100) = 40$, and the group of units modulo $100$ has $7^4 = 2401 \equiv 1$. So $7^{2026} = (7^4)^{506} \cdot 7^2 \equiv 49 \pmod{100}$. The last two digits are $49$. Note that the order of $7$ is $4$, a divisor of $\varphi(100) = 40$ that is smaller than $40$.
+**Example P6.1.54 (the last two digits).** $\varphi(100) = 40$, and the group of units modulo $100$ has $7^4 = 2401 \equiv 1$. So $7^{2026} = (7^4)^{506} \cdot 7^2 \equiv 49 \pmod{100}$. The last two digits are $49$; the order $4$ of $7$, a proper divisor of $\varphi(100) = 40$, does the work.
 
 **Example P6.1.55 (an inverse by Fermat).** In $\mathbb{Z}/101$ the inverse of $5$ is $5^{99}$, since $5^{100} \equiv 1$. A computation gives $5^{99} \equiv 81$, and $5 \cdot 81 = 405 = 4 \cdot 101 + 1$.
+
+Lagrange's theorem also counts products of two subgroups.
 
 **Definition P6.1.56 (product of two subsets).** For subgroups $H$ and $K$ of $G$ the set $HK$ is $\{hk : h \in H, k \in K\}$.
 
@@ -88,11 +98,13 @@ Lean: `ZMod.pow_totient` for a unit of `ZMod n` and `ZMod.pow_card_sub_one_eq_on
 
 **Example P6.1.58 ($HK$ is all of the group).** Let $H = \{0, 4, 8\}$ and $K = \{0, 3, 6, 9\}$. Then $H \cap K = \{0\}$ and $H + K$ has $12$ elements, so it is $\mathbb{Z}/12$.
 
+Here $|HK| = |H||K|$ because $H \cap K = \{0\}$; a larger intersection costs exactly its size.
+
 **Proposition P6.1.59 (the product formula).** Let $H$ and $K$ be subgroups of a finite group $G$. Then $|HK| \cdot |H \cap K| = |H| \cdot |K|$.
 
 Lean: no Mathlib name is given for this form.
 
-*Proof.* Consider the map $f : H \times K \to HK$ with $f(h, k) = hk$. It is onto by the definition of $HK$. Fix $x = h_0 k_0$ in $HK$ and let $(h, k)$ be a pair with $hk = x$. Put $t = h_0^{-1} h$, which is in $H$. From $hk = h_0 k_0$ we get $t = h_0^{-1} h = k_0 k^{-1}$, which is in $K$. So $t \in H \cap K$, and $(h, k) = (h_0 t, t^{-1} k_0)$. Conversely each $t \in H \cap K$ gives the pair $(h_0 t, t^{-1} k_0)$ of $H \times K$ with the product $h_0 t t^{-1} k_0 = x$, and different $t$ give different pairs. So each $x \in HK$ has exactly $|H \cap K|$ preimages, and $|H||K| = |H \cap K| \cdot |HK|$. $\square$
+Count the pairs $(h, k)$ by their product: each element of $HK$ comes from exactly $|H \cap K|$ pairs. *Proof.* Consider the map $f : H \times K \to HK$ with $f(h, k) = hk$. It is onto by the definition of $HK$. Fix $x = h_0 k_0$ in $HK$ and let $(h, k)$ be a pair with $hk = x$. Put $t = h_0^{-1} h$, which is in $H$. From $hk = h_0 k_0$ it follows that $t = h_0^{-1} h = k_0 k^{-1}$, which is in $K$. So $t \in H \cap K$, and $(h, k) = (h_0 t, t^{-1} k_0)$. Conversely each $t \in H \cap K$ gives the pair $(h_0 t, t^{-1} k_0)$ of $H \times K$ with the product $h_0 t t^{-1} k_0 = x$, and different $t$ give different pairs. So each $x \in HK$ has exactly $|H \cap K|$ preimages, and $|H||K| = |H \cap K| \cdot |HK|$. $\square$
 
 **Theorem P6.1.60 (the tower of indices).** Let $G$ be finite and $K \le H \le G$. Then $[G : K] = [G : H] \cdot [H : K]$.
 
@@ -104,13 +116,15 @@ Lean: `Subgroup.relIndex_mul_index` states $K.\mathrm{relIndex}\ H \cdot H.\math
 
 ### Examples
 
-**Example P6.1.62 (cosets and a congruence).** The cosets of $n\mathbb{Z}$ in $\mathbb{Z}$ are the residue classes modulo $n$, and the condition $a^{-1}b \in H$ in part (ii) of the lemma is $b - a \in n\mathbb{Z}$, which is $a \equiv b \pmod n$. So the lemma on cosets holds for congruences, and part (iii) says that two residue classes are equal or disjoint.
+**Example P6.1.62 (cosets and a congruence).** The cosets of $n\mathbb{Z}$ in $\mathbb{Z}$ are the residue classes modulo $n$, and the condition $a^{-1}b \in H$ in part (ii) of the lemma is $b - a \in n\mathbb{Z}$, which is $a \equiv b \pmod n$, so part (iii) says that two residue classes are equal or disjoint.
 
 **Example P6.1.63 (the exponent that is not needed).** Fermat's theorem needs only the order $p - 1$ of the group of units. Take $p = 13$ and $a = 10$. The powers of $10$ modulo $13$ are $10, 9, 12, 3, 4, 1$, so $\operatorname{ord}(10) = 6$, which divides $12$. Also $10^{12} = (10^6)^2 \equiv 1$.
 
-**Example P6.1.64 (a prime test by the order).** Suppose that $2^{n-1} \not\equiv 1 \pmod n$. Then $n$ is not a prime, by Fermat's theorem. For $n = 91$ the number $2^{90} \bmod 91$ is $64$, not $1$, so $91$ is composite. Indeed $91 = 7 \cdot 13$. The converse fails: $2^{340} \equiv 1 \pmod{341}$ although $341 = 11 \cdot 31$. Chapter 6 treats this.
+**Example P6.1.64 (a prime test by the order).** Suppose that $2^{n-1} \not\equiv 1 \pmod n$. Then $n$ is not a prime, by Fermat's theorem. For $n = 91$ the number $2^{90} \bmod 91$ is $64$, not $1$, so $91$ is composite. Indeed $91 = 7 \cdot 13$. The converse fails: $2^{340} \equiv 1 \pmod{341}$ although $341 = 11 \cdot 31$, so the test can prove that $n$ is composite but never that it is prime.
 
 ### Exercises
+
+Start with Exercise 1, which lists cosets by hand, and Exercises 2, 3 and 7 on small groups. Exercises 4, 5, 6 and 12 apply the theorems of Fermat and Euler, and Exercise 9 needs only Lagrange's theorem. Exercises 8, 10 and 11 go further: subgroups of index $2$, Wilson's theorem and the index of an intersection.
 
 1. [M15] List the left cosets of $H = \{1, 11\}$ in $(\mathbb{Z}/12)^{\times}$, and then the cosets of $H = \{1, 4\}$ in $(\mathbb{Z}/15)^{\times}$ and check that the four cosets partition the group.
 2. [M20] Prove that a group of order $4$ is either cyclic or has $a^2 = e$ for all $a$.
@@ -127,8 +141,8 @@ Lean: `Subgroup.relIndex_mul_index` states $K.\mathrm{relIndex}\ H \cdot H.\math
 
 ### Lean
 
-Cosets in Mathlib are the elements of the quotient type `G ⧸ H`, and the relation behind it is `QuotientGroup.leftRel`. The theorem of Lagrange has two forms: `Subgroup.card_subgroup_dvd_card` for the divisibility and `Subgroup.index_mul_card` for the equation with the index. The order of an element is `orderOf`, and `orderOf_dvd_card` and `pow_card_eq_one` are the corollaries of this section. Fermat's theorem is `ZMod.pow_card_sub_one_eq_one`, and Euler's theorem for the units of `ZMod n` is `ZMod.pow_totient`. The project does not need its own definitions for any of these.
+Mathlib has this section, except the product formula in this form. Its cosets are the classes of the relation of part (ii) of the lemma, and it states Lagrange's theorem both as a divisibility and as an equation with the index.
 
 ### Notes and history
 
-Lagrange proved a special case of the theorem for the group of permutations of the roots of a polynomial in 1771. The form for general finite groups is from the nineteenth century. Fermat stated his theorem in a letter of 1640 without proof, and Euler published the first proof in 1736 and the general theorem for $\varphi(n)$ in 1763. The proof by cosets, in which the theorems of Fermat and Euler are the case of the unit group, is the one given by all texts of algebra, and it is also the proof of `Sho09`. TAOCP uses the theorem in Section 3.2.1.2, where the period of a linear congruential sequence modulo a prime divides $p - 1$, and in Section 4.5.4, where the tests of primality start from Fermat's theorem.
+Lagrange proved a special case in 1771, for the permutations of the roots of a polynomial. Fermat stated his theorem in a letter of 1640 without proof; Euler gave a proof in 1736 and the general theorem for $\varphi(n)$ in 1763. The general form for finite groups is from the nineteenth century, and `Sho09` gives the same proof by cosets. TAOCP uses the theorem in Section 3.2.1.2, where the period of the sequence $X_{n+1} = aX_n \bmod p$ with $p$ prime and $p \nmid aX_0$ is the order of $a$ and so divides $p - 1$, and in Section 4.5.4, where the tests of primality start from Fermat's theorem.
