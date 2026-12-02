@@ -34,7 +34,7 @@ The inverse in the definition is there for the sake of the second rule of an act
 
 Lean: no statement in the project (not yet stated).
 
-Without the inverse the rule would reverse products, as the exercises show. With it, the lemma costs one line, and so the whole theory below is the theory of orbits of this action: a necklace is an orbit of $G$ on $R^D$.
+Without the inverse the rule would reverse products, as Exercise 1 shows. With it, the lemma costs one line, and so the whole theory below is the theory of orbits of this action: a necklace is an orbit of $G$ on $R^D$.
 
 The lemma of Burnside asks for the size of the fixed set $(R^D)^g$ of each $g$. A colouring is fixed by $g$ when moving it by $g$ changes nothing, which can only happen if positions that $g$ carries into one another carry the same colour. Those groups of positions are the cycles of $g$.
 
@@ -74,7 +74,7 @@ When $w(x) = 1$ the right side is the mean of $|X^g|$ and the theorem is the lem
 $$\frac{(1+z)^4 + 2(1 + z^4) + (1 + 2z^2 + z^4)}{4} = \frac{4 + 4z + 8z^2 + 4z^3 + 4z^4}{4} = 1 + z + 2z^2 + z^3 + z^4,$$
 so there are $1, 1, 2, 1, 1$ necklaces with $0, 1, 2, 3, 4$ black beads, six in all. The two necklaces with two black beads are $0011$ and $0101$.
 
-**Example P3.10.14.** For the action of $S_3$ on the nine colourings of three positions by $\{0, 1\}$, take the weight $z^{\text{ones}}$ again. The identity fixes everything, with weight $(1 + z)^3$. A transposition fixes the colourings that agree on the two swapped positions: weight $(1 + z^2)(1 + z)$. A $3$-cycle fixes only $000$ and $111$: weight $1 + z^3$. The mean is $\frac16\bigl((1+z)^3 + 3(1 + z)(1 + z^2) + 2(1 + z^3)\bigr) = \frac16(6 + 6z + 6z^2 + 6z^3) = 1 + z + z^2 + z^3$: one necklace for each number of ones, as it must be for three indistinguishable positions.
+**Example P3.10.14.** For the action of $S_3$ on the eight colourings of three positions by $\{0, 1\}$, take the weight $z^{\text{ones}}$ again. The identity fixes everything, with weight $(1 + z)^3$. A transposition fixes the colourings that agree on the two swapped positions: weight $(1 + z^2)(1 + z)$. A $3$-cycle fixes only $000$ and $111$: weight $1 + z^3$. The mean is $\frac16\bigl((1+z)^3 + 3(1 + z)(1 + z^2) + 2(1 + z^3)\bigr) = \frac16(6 + 6z + 6z^2 + 6z^3) = 1 + z + z^2 + z^3$: one orbit for each number of ones, as it must be when every rearrangement of the three positions is allowed.
 
 ### Proof
 
@@ -90,11 +90,11 @@ For the fixed colourings, the idea is that the condition $g \cdot f = f$ relates
 
 *Proof of the lemma on fixed colourings.* Suppose $g \cdot f = f$. Then $f(g^{-1} \cdot d) = f(d)$ for every position $d$; replacing $d$ by $g \cdot d$ gives $f(d) = f(g \cdot d)$. By induction $f(d) = f(g^j \cdot d)$ for all $j \ge 0$, and since $g$ has finite order, every negative power is a positive one as well. So $f$ is constant on the cycle of $d$. Conversely, if $f$ is constant on cycles, then $d$ and $g^{-1} \cdot d$ are in the same cycle, so $f(g^{-1} \cdot d) = f(d)$ and $g \cdot f = f$. A colouring that is constant on the $c(g)$ cycles is given by choosing one colour for each cycle, independently, which can be done in $|R|^{c(g)}$ ways. $\square$
 
-*Proof of the theorem on colourings.* By the lemma on the induced action, $G$ acts on $X = R^D$, so Theorem P6.2.74 says that the number of orbits is $\frac{1}{|G|}\sum_g |X^g|$, and by the lemma on fixed colourings $|X^g| = k^{c(g)}$. $\square$
+*Proof of the theorem on colourings.* By the lemma on the induced action, $G$ acts on $X = R^D$, so Theorem P6.2.74 says that the number of orbits is $\frac{1}{|G|}\sum_g |X^g|$, and by the lemma on fixed colourings $|X^g| = k^{c(g)}$. The proof of the weighted theorem below, with $w = 1$, proves Theorem P6.2.74 again, so the argument is complete within this section. $\square$
 
 For the weighted statement the proof of the lemma of Burnside carries over with the weight kept in each term; the proof below does that, and it also proves the lemma again, by taking $w = 1$.
 
-*Proof of the weighted theorem.* Count the pairs $(g, x)$ with $g \cdot x = x$ and give the pair the value $w(x)$. Adding the values by $g$ first gives the right side times $|G|$. Adding by $x$ first, each point $x$ lies in the pairs $(g, x)$ with $g \in G_x$, and there are $|G_x|$ of them, so the total is $\sum_{x \in X} |G_x|\,w(x)$. For a point $x$ in an orbit $O$, Theorem P6.2.62 gives $|G_x| = |G|/|O|$, and $w(x) = w(O)$. The points of $O$ therefore add $|O| \cdot \frac{|G|}{|O|} w(O) = |G|\,w(O)$. Summing over the orbits, the total is $|G| \sum_{O} w(O)$. Both ways of adding give the same total, so
+*Proof of the weighted theorem.* Count the pairs $(g, x)$ with $g \cdot x = x$ and give the pair the value $w(x)$. Adding the values by $g$ first gives the right side times $|G|$. Adding by $x$ first, each point $x$ lies in the pairs $(g, x)$ with $g \in G_x$, and there are $|G_x|$ of them, so the total is $\sum_{x \in X} |G_x|\,w(x)$. For a point $x$ in an orbit $O$, the size of $G_x$ follows from the orbit and stabilizer theorem, Theorem P6.2.62, whose proof is short enough to repeat. Send the left coset $gG_x$ to the point $g \cdot x$. Two elements give the same point, $g \cdot x = h \cdot x$, exactly when $(h^{-1}g) \cdot x = x$, that is, when $h^{-1}g \in G_x$, that is, when $gG_x = hG_x$; so the map is well defined and one to one, and it is onto $O = G \cdot x$ by the definition of an orbit. The left cosets of $G_x$ split $G$ into classes of $|G_x|$ elements each, so there are $|G|/|G_x|$ of them, and hence $|O| = |G|/|G_x|$, or $|G_x| = |G|/|O|$. Also $w(x) = w(O)$. The points of $O$ therefore add $|O| \cdot \frac{|G|}{|O|} w(O) = |G|\,w(O)$. Summing over the orbits, the total is $|G| \sum_{O} w(O)$. Both ways of adding give the same total, so
 $$\sum_{g \in G} \sum_{x \in X^g} w(x) = |G| \sum_{O \in \mathcal O} w(O).$$
 Division by $|G|$ is allowed because $A$ contains the rationals. $\square$
 
