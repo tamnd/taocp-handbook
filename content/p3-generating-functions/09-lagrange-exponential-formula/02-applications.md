@@ -31,7 +31,7 @@ The number $a_n$ of trees of size $n$ satisfies an equation that comes straight 
 
 Lean: no statement in the project (not yet stated).
 
-The equation is a root (the factor $z$) and $m$ subtrees (the factor $A^m$), with $1$ for the leaf. The equation is not yet solved. A quadratic has a solution formula, as in Section 3.3, but a cubic is not so easy, and this is where Lagrange's theorem helps. Put $T = A - 1$. Then $T = z(1+T)^m$, which is the equation $T = z\varphi(T)$ with $\varphi = (1+z)^m$. More generally, the powers of $B$ can be found just as easily.
+The equation is a root (the factor $z$) and $m$ subtrees (the factor $A^m$), with $1$ for the leaf. The equation is not yet solved. A quadratic has a solution formula, as in Section 3.3, but a cubic is not so easy, and this is where Lagrange's theorem helps. Put $T = A - 1$. Then $T = z(1+T)^m$, which is the equation $T = z\varphi(T)$ with $\varphi = (1+z)^m$. Lagrange's theorem gives more than the coefficients of the solution: it gives those of every power of it, with any integer exponent, and the extra generality costs nothing.
 
 **Theorem P3.9.21 (powers of the series $B_t$).** Let $t \ge 1$ be an integer. The equation $B = 1 + zB^t$ has exactly one series solution $B_t$. For every integer $r$ (positive, zero or negative) and every $n \ge 1$,
 $$[z^n]\,B_t(z)^r = \frac rn\binom{tn+r-1}{n-1},$$
@@ -39,7 +39,7 @@ and $[z^0]B_t^r = 1$. For $r \ge 1$ this equals $\dfrac{r}{tn+r}\dbinom{tn+r}{n}
 
 Lean: no statement in the project (not yet stated).
 
-The series $B_t$ is the generalized binomial series of Section 1.2.9, and $B_2$ is the Catalan series of Section 3.3. The theorem says that all its powers have coefficients of the same shape, with the exponent $r$ as a factor.
+The series $B_t$ is the generalized binomial series of TAOCP Section 1.2.9, and $B_2$ is the Catalan series of Section 3.3. The theorem says that all its powers have coefficients of the same shape, with the exponent $r$ as a factor.
 
 **Example P3.9.22.** For $t = 2$ and $r = 1$ the formula gives $[z^n]B_2 = \frac1n\binom{2n}{n-1}$, which is $1, 2, 5, 14$ for $n = 1, \dots, 4$. For $r = 2$ it gives $[z^n]B_2^2 = \frac2n\binom{2n+1}{n-1}$, which is $2, 5, 14$ for $n = 1, 2, 3$, so that $B_2^2 = 1 + 2z + 5z^2 + 14z^3 + \cdots$, the Catalan series shifted by one place. That is no accident: from $B = 1 + zB^2$ it follows that $B^2 = (B-1)/z$.
 
@@ -94,7 +94,7 @@ The first part counts a forest whatever its roots are, and the second prescribes
 
 **Example P3.9.34.** Take $n = 3$ and $k = 2$. The forests have one edge, so there are $3$ edges, each with $2$ choices of the root of the edge, so $6 = \binom21 3^1$. With roots $\{1, 2\}$ the count is $2 \cdot 3^0 = 2$: vertex $3$ hangs from $1$ or from $2$.
 
-Part 4 of Lagrange's theorem has a use that part 2 does not. It gives the number of sequences of rooted trees.
+Part 4 of Lagrange's theorem earns its place on the sequences of rooted trees: part 2 leads there to a sum, and part 4 to a single term.
 
 **Theorem P3.9.35 (sequences of rooted trees).** The series $1/(1 - R)$ has the coefficients $[z^n]\frac{1}{1-R(z)} = \dfrac{n^n}{n!}$. Hence the number of sequences of rooted trees on disjoint label sets with union $\{1, \dots, n\}$ is $n^n$.
 

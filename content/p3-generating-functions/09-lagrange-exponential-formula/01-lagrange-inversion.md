@@ -59,7 +59,7 @@ The lemma is the formal version of the integral $\frac1{2\pi i}\oint H^k H'\,dz$
 
 **Example P3.9.10.** For $H = z$ the lemma says that $\operatorname{res} z^k = 1$ for $k = -1$ and $0$ for the other $k$, which is the definition of the residue.
 
-Now the theorem itself.
+With the residue lemma in hand, the theorem can be stated in all its forms at once.
 
 **Theorem P3.9.11 (Lagrange inversion).** Let the coefficients lie in a field of characteristic $0$, and let $\varphi$ be a series with $\varphi(0) \ne 0$.
 
@@ -113,7 +113,7 @@ The series $U'/U$ has no negative powers, so the residue is $1$. $\square$
 
 The idea of the proof of Lagrange's theorem is to put $z = H(T)$ in reverse. The series $F(T(w))$ in the variable $w$ has the coefficient $c_n$ that is wanted. Put $w = H(z)$, which turns $T(w)$ back into $z$, differentiate, and divide by $H^n$; then the residue picks out $c_n$ from the whole sum, because the residue lemma kills every other power.
 
-*Proof of Lagrange's theorem.* Part 1. Let $H = z/\varphi$. It has $H(0) = 0$ and $H'(0) = 1/\varphi(0) \ne 0$, so by the existence theorem it has an inverse $K$ with $H(K) = z$ and $K(H) = z$. Now $H(K) = K/\varphi(K)$ by the rule for the inverse of a composition (Theorem P3.2.25, part 3), so $K/\varphi(K) = z$, that is $K = z\varphi(K)$, and $K$ is a solution. If $T$ is any series with $T(0) = 0$ and $T = z\varphi(T)$, then $[z^n]T = [z^{n-1}]\varphi(T)$, and the right side involves only $t_1, \dots, t_{n-1}$ because $\varphi(T) = \sum_j \varphi_jT^j$ and $[z^{n-1}]T^j$ is built from coefficients of $T$ with index at most $n - 1$. So the coefficients of $T$ are determined one after another, and the solution is unique, which means $T = K$.
+*Proof of Lagrange's theorem.* Part 1. Let $H = z/\varphi$. It has $H(0) = 0$ and $H'(0) = 1/\varphi(0) \ne 0$, so by the existence theorem it has an inverse $K$ with $H(K) = z$ and $K(H) = z$. Now $H(K) = K\cdot(1/\varphi)(K) = K/\varphi(K)$ by the rules for a product and for an inverse under composition (Theorem P3.2.25, parts 2 and 3), so $K/\varphi(K) = z$, that is $K = z\varphi(K)$, and $K$ is a solution. If $T$ is any series with $T(0) = 0$ and $T = z\varphi(T)$, then $[z^n]T = [z^{n-1}]\varphi(T)$, and the right side involves only $t_1, \dots, t_{n-1}$ because $\varphi(T) = \sum_j \varphi_jT^j$ and $[z^{n-1}]T^j$ is built from coefficients of $T$ with index at most $n - 1$. So the coefficients of $T$ are determined one after another, and the solution is unique, which means $T = K$.
 
 Part 2. Let $T$ be the series of part 1, and let $H = z/\varphi$, so that $T$ is the inverse of $H$ and $T(H(z)) = z$. Write $F(T(w)) = \sum_{k \ge 0}c_kw^k$, so that $c_n$ is the coefficient wanted, and call this series $G(w)$. Then $G(H(z)) = F(T(H(z))) = F(z)$ by associativity. By the chain rule (Theorem P3.2.25, part 4),
 $$F'(z) = G'(H(z))\,H'(z) = \sum_{k \ge 1}k\,c_k\,H(z)^{k-1}H'(z).$$

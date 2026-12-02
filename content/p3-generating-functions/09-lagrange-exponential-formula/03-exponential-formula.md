@@ -55,9 +55,9 @@ The recurrence says that the block of the label $n$ has some size $k$, that its 
 
 **Example P3.9.45.** For the Bell numbers, $a_k = 1$ and $f_n = \sum_{k=1}^n\binom{n-1}{k-1}f_{n-k}$. Then $f_5 = f_4 + 4f_3 + 6f_2 + 4f_1 + f_0 = 15 + 20 + 12 + 4 + 1 = 52$, and $f_6 = 52 + 5\cdot15 + 10\cdot5 + 10\cdot2 + 5\cdot1 + 1 = 203$.
 
-**Example P3.9.46.** Let the pieces be the graphs on $\{1,2,3\}$ and suppose $f_1 = 1$, $f_2 = 2$, $f_3 = 8$ are the numbers of all graphs. The second formula gives $a_1 = 1$, $a_2 = 2 - \binom10a_1f_1 = 2 - 1 = 1$ and $a_3 = 8 - \binom20a_1f_2 - \binom21a_2f_1 = 8 - 2 - 2 = 4$. These are the numbers of connected graphs: the single vertex, the single edge, and the three paths and the triangle.
+**Example P3.9.46.** The second formula recovers the connected graphs from all graphs. On $1$, $2$ and $3$ labels there are $f_1 = 1$, $f_2 = 2$ and $f_3 = 8$ graphs. The second formula gives $a_1 = 1$, $a_2 = 2 - \binom10a_1f_1 = 2 - 1 = 1$ and $a_3 = 8 - \binom20a_1f_2 - \binom21a_2f_1 = 8 - 2 - 2 = 4$. These are the numbers of connected graphs: the single vertex, the single edge, and the three paths and the triangle.
 
-The first use is the one that gives the chapter its example: the connected graphs.
+Graphs are the classic case: all graphs are trivial to count, one choice per pair of vertices, and the connected ones are not.
 
 **Theorem P3.9.47 (connected graphs).** Let $g_n = 2^{\binom n2}$ be the number of graphs on $\{1, \dots, n\}$ and $c_n$ the number of connected ones. Then $\sum g_nz^n/n! = \exp\bigl(\sum_{n \ge 1}c_nz^n/n!\bigr)$, and
 $$c_n = g_n - \sum_{k=1}^{n-1}\binom{n-1}{k-1}c_k\,g_{n-k}.$$
@@ -116,13 +116,13 @@ For the count, expand $F = \sum_kA^k/k!$ by the multinomial theorem. The power $
 
 ### Examples
 
-The three restrictions of the cycle lengths mentioned after the theorem each give a series.
+Restricting the cycle lengths to a set $J$ turns the theorem into a closed series for many classical families of permutations.
 
 The permutations with no fixed point, the derangements, have $J = \{2, 3, \dots\}$ and the series $\exp\bigl(\ln\frac1{1-z} - z\bigr) = \frac{e^{-z}}{1-z}$ of Section 4.1. The permutations with all cycles of odd length have $J = \{1, 3, 5, \dots\}$ and $\sum_{j\text{ odd}}z^j/j = \frac12\ln\frac{1+z}{1-z}$, so the series is $\sqrt{(1+z)/(1-z)}$. Its coefficients times $n!$ are $1, 1, 1, 3, 9, 45, 225, 1575, 11025$ for $n = 0, \dots, 8$. For $n = 4$ these are the identity and the eight $3$-cycles, $1 + 8 = 9$; for $n = 3$ they are the identity and the two $3$-cycles, $3$.
 
 The permutations whose order divides $2$ are the involutions of Section 4.2, with $J = \{1, 2\}$ and the series $e^{z + z^2/2}$. The same step with $J = \{1, 3\}$ gives the permutations with $\sigma^3 = \mathrm{id}$, with the series $e^{z + z^3/3}$ (Exercise 5).
 
-The ordered partitions and the sets of connected pieces have a different feature: a structure on the set of the pieces enters through $b_k$. A function from $\{1, \dots, n\}$ to itself is a set of connected pieces, and a connected piece has a single cycle in its graph, with a rooted tree attached at each vertex of the cycle. The cycle is a cyclic arrangement of $k$ rooted trees, and a cyclic arrangement of $k$ objects has $(k-1)!$ ways, so the series of the connected functions is $\sum_kR^k/k = \ln\frac1{1-R}$, and the exponential formula gives $\exp\bigl(\ln\frac1{1-R}\bigr) = \frac1{1-R}$ for all functions. This is the series of Section 9.2, and it explains why $n^n$ is also the number of sequences of rooted trees. For $n = 3$ the connected functions have the series $R + \frac12R^2 + \frac13R^3$ with $R = z + z^2 + \frac32z^3 + \cdots$, whose coefficient of $z^3$ is $\frac32 + 1 + \frac13 = \frac{17}6$, so there are $17$ connected functions on $3$ points.
+The weights $b_k$ have their best use when the pieces themselves are arranged. A function from $\{1, \dots, n\}$ to itself is a set of connected pieces, and a connected piece has a single cycle in its graph, with a rooted tree attached at each vertex of the cycle. The cycle is a cyclic arrangement of $k$ rooted trees, and a cyclic arrangement of $k$ objects has $(k-1)!$ ways, so the exponential formula with $a_j = r_j$ and $b_k = (k-1)!$ gives the series $\sum_k(k-1)!R^k/k! = \ln\frac1{1-R}$ of the connected functions. A second use, with $b_k = 1$ and the connected functions as pieces, gives $\exp\bigl(\ln\frac1{1-R}\bigr) = \frac1{1-R}$ for all functions. This is the series of Section 9.2, and it explains why $n^n$ is also the number of sequences of rooted trees. For $n = 3$ the connected functions have the series $R + \frac12R^2 + \frac13R^3$ with $R = z + z^2 + \frac32z^3 + \cdots$, whose coefficient of $z^3$ is $\frac32 + 1 + \frac13 = \frac{17}6$, so there are $17$ connected functions on $3$ points.
 
 ### Exercises
 
