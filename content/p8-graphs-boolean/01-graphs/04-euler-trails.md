@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-Can the edges of a graph be traced in one pass, each exactly once? This is the oldest question of graph theory, and Euler answered it with a test on the degrees alone. The section proves the test and gives an algorithm that builds the walk. In this section a graph may have loops and parallel edges, so a walk is a list $v_0, e_1, v_1, \dots, e_k, v_k$ in which the edge $e_i$ has the ends $v_{i-1}$ and $v_i$. A *trail* is a walk in which no edge occurs twice. The results of Sections 1.1 and 1.3 on trails carry over to this form with the same proofs.
+Can the edges of a graph be traced in one pass, each exactly once? This is the oldest question of graph theory, and Euler answered it with a test on the degrees alone. Here a graph may have loops and parallel edges, so a walk is a list $v_0, e_1, v_1, \dots, e_k, v_k$ in which the edge $e_i$ has the ends $v_{i-1}$ and $v_i$. A *trail* is a walk in which no edge occurs twice. The results of Sections 1.1 and 1.3 on trails carry over to this form with the same proofs.
 
 **Definition P8.1.85 (Euler trail, Euler circuit).** An *Euler trail* of a graph $G$ is a trail that contains each edge of $G$ exactly once. An *Euler circuit* is a closed Euler trail. A graph with an Euler circuit is *Eulerian*.
 
@@ -94,7 +94,7 @@ For the graph $B$ above and $s = 1$ the rule takes the smallest neighbour first,
 | 3 | 3 | 3 | 3, 4, 5, 1, 6, 5, 3 | 1, 2, 3, 4, 5, 1, 6, 5, 3, 1 |
 | 4 to 10 | 4 to 10 | | none | 1, 2, 3, 4, 5, 1, 6, 5, 3, 1 |
 
-At step 1 the walk from $1$ takes the edges $12$, $23$ and $31$, and it stops at $1$ for the first time. At step 3 the walk from $3$ takes $34, 45, 51, 16, 65, 53$ and stops at $3$. The result has nine edges, namely $12, 23, 34, 45, 51, 16, 65, 53, 31$, the nine edges of $B$, each once. Running the same rule gives the same list.
+At step 1 the walk from $1$ takes the edges $12$, $23$ and $31$, and it stops at $1$ for the first time. At step 3 the walk from $3$ takes $34, 45, 51, 16, 65, 53$ and stops at $3$. The result has nine edges, namely $12, 23, 34, 45, 51, 16, 65, 53, 31$, the nine edges of $B$, each once.
 
 The correctness proof rests on an invariant. After each step, every vertex has an even number of unused edges, and $T$ is a closed trail from $s$ that uses the used edges. At the start the claim holds, since all degrees are even and $T$ has no edge. In step 2 let the walk from $x$ run. Suppose it enters a vertex $y \ne x$. The edges used at $y$ by the walk so far are an odd number of edge-ends: two for each earlier pass and one for this entry. The number of unused edges at $y$ was even before the walk, so now it is odd, hence at least $1$, and the walk can leave $y$. So the walk stops only when it returns to $x$, and it stops since there are finitely many edges. It is a closed trail, so it uses an even number of edge-ends at each vertex, and the number of unused edges at each vertex stays even. Replacing one entry $x$ of $T$ by $C$, which starts and ends at $x$, keeps $T$ a closed trail. When $p$ has passed the end of $T$, the list $T$ has been scanned in full. Let $x$ be a vertex on the final $T$ and look at its last entry in $T$. When $p$ stood at this entry, $x$ had no unused edge: otherwise a closed trail $C$ would have been built, and it would have put a further entry $x$ after the position $p$, since $C$ ends with $x$, and the entry would not be the last. Unused edges never come back, so $x$ has no unused edge at the end. Now suppose an edge is unused at the end. By the argument of the proof of the theorem, some unused edge has an end on $T$, because $T$ is a closed trail and all edges lie in one component. That end has an unused edge, which contradicts the claim just shown. So all edges are used, and $T$ is an Euler circuit.
 
@@ -110,7 +110,7 @@ The cost is linear. Each unused edge is marked once, and each entry of $T$ is vi
 
 ### Exercises
 
-Exercises 1 and 2 apply the degree test, and Exercise 6 runs the algorithm. Exercise 3 generalises the second claim to $2k$ odd vertices, Exercise 4 uses the circuit to show that there is no bridge, and Exercise 5 counts the circuits of the graphs of Example P8.1.95.
+Do Exercises 1 and 2 first, which apply the degree test, and Exercise 6, which runs the algorithm by hand. Exercise 3 generalises the second claim to $2k$ odd vertices, Exercise 4 uses the circuit to show that there is no bridge, and Exercise 5 counts the circuits of the graphs of Example P8.1.95.
 
 1. [10] For which $n$ does $K_n$ have an Euler circuit? For which $m$ and $n$ does $K_{m,n}$ have one?
 2. [M15] A museum has the plan of a $2 \times 3$ block of rooms with a door in each interior wall and one door to the outside from each of the four corner rooms. Decide whether a walk exists that passes each door exactly once, by building the graph of the rooms and the outside.
@@ -125,4 +125,4 @@ Mathlib defines an Eulerian walk of a simple graph as a trail through every edge
 
 ### Notes and history
 
-Euler solved the problem of the seven bridges of Königsberg in 1736, and he gave the necessity of the degree condition. The sufficiency was announced by him and proved by Hierholzer in a paper of 1873, in the form of the splicing method that this section gives. TAOCP Section 2.3.4.2 uses the Euler circuit of a directed graph, which Chapter 3 treats, and Section 7.2.1 uses the circuits of the cube and of the de Bruijn graph. `BoMu08` Chapter 2 proves Euler's theorem and Fleury's algorithm.
+Euler solved the problem of the seven bridges of Königsberg in 1736, and he gave the necessity of the degree condition. The sufficiency was announced by him and proved by Hierholzer in a paper of 1873, in the form of the splicing method that this section gives. TAOCP Section 2.3.4.2 uses the Euler circuit of a directed graph, which Chapter 3 treats, and the de Bruijn cycles of Section 7.2.1.1 are Euler circuits of such a graph. `BoMu08` Section 3.3 proves Euler's theorem and gives Fleury's algorithm.

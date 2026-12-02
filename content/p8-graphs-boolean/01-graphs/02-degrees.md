@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-Count, at each vertex, the edges that meet it. Adding these numbers over all vertices counts every edge twice, once at each end, and this observation yields many of the first results of graph theory. It raises a converse: given a list of numbers, is there a simple graph with exactly these degrees?
+Count, at each vertex, the edges that meet it. Adding these numbers over all vertices counts every edge twice, once at each end, and many of the first results of graph theory follow from this. It raises a converse: given a list of numbers, is there a simple graph with exactly these degrees?
 
 **Definition P8.1.27 (degree).** The *degree* $d(v)$ of a vertex $v$ of a graph is the number of edges incident with $v$, where a loop counts twice. A vertex of degree $0$ is *isolated*, and a vertex of degree $1$ is a *leaf*. The *minimum degree* is $\delta(G)$ and the *maximum degree* is $\Delta(G)$. In a simple graph $d(v) = |N(v)|$.
 
@@ -34,7 +34,7 @@ Lean: `SimpleGraph.sum_degrees_eq_twice_card_edges` and `SimpleGraph.even_card_o
 
 The lemma is a necessary condition on a list of degrees; the next example shows that it is not sufficient.
 
-**Example P8.1.32.** No simple graph has the degrees $(3, 3, 3, 1)$. The sum is $10$, even, so the lemma allows it, but three vertices of degree $3$ in a graph of four vertices are adjacent to all others, so the fourth vertex has degree at least $3$. A graph with degrees $(3, 2, 2)$ does not exist, since the sum is $7$, odd. In the graph $M$ with a loop, the sum $8$ is even as the lemma demands.
+**Example P8.1.32.** No simple graph has the degrees $(3, 3, 3, 1)$. The sum is $10$, even, so the lemma allows it, but three vertices of degree $3$ in a graph of four vertices are adjacent to all others, so the fourth vertex has degree at least $3$. A graph with degrees $(3, 2, 2)$ does not exist, since the sum is $7$, odd.
 
 **Definition P8.1.33 (degree sequence).** The *degree sequence* of a graph with $n$ vertices is the list of its degrees in non-increasing order, $d_1 \ge d_2 \ge \dots \ge d_n$. A list of non-negative integers is *graphical* when it is the degree sequence of a simple graph.
 
@@ -48,7 +48,7 @@ Even a graphical list is constrained: degrees cannot all be different.
 
 Lean: not yet stated in this form. The nearest result in Mathlib is `SimpleGraph.degree_lt_card_verts`, which gives the bound $d(v) < n$ for each vertex.
 
-*Proof.* The pigeonhole principle applies, once the set of possible degrees is seen to be one value smaller than it first looks. In a simple graph with $n$ vertices each degree is in $\{0, 1, \dots, n-1\}$. A vertex of degree $0$ and a vertex of degree $n - 1$ cannot both be present: the second is adjacent to all others, including the first. So $n$ vertices have degrees in a set of $n - 1$ values, and by the pigeonhole principle two of them agree. $\square$
+*Proof.* Fewer degrees are possible than it first seems, because $0$ and $n - 1$ cannot both occur. In a simple graph with $n$ vertices each degree is in $\{0, 1, \dots, n-1\}$. A vertex of degree $0$ and a vertex of degree $n - 1$ cannot both be present: the second is adjacent to all others, including the first. So $n$ vertices have degrees in a set of $n - 1$ values, and by the pigeonhole principle two of them agree. $\square$
 
 **Example P8.1.37.** In $H$ the vertices $1$, $2$ and $4$ all have degree $2$. The proposition promises one pair, and here three vertices coincide.
 
@@ -62,7 +62,7 @@ Which lists are graphical? The test below reduces a list of $n$ numbers to a lis
 
 Lean: not yet stated in Mathlib. The nearest result in Mathlib is `SimpleGraph.sum_degrees_eq_twice_card_edges`, which gives the necessary condition of an even sum.
 
-*Proof.* The test says that a vertex of largest degree may be joined to the $d_1$ vertices of next largest degree. One direction is a construction; the other is an exchange argument: take a realisation in which this joining holds as far as possible, and swap two edges to show it holds fully. If $d_1 > n - 1$ the vertex of degree $d_1$ needs more neighbours than the other $n - 1$ vertices, so the list is not graphical. Let $d_1 \le n - 1$ and let the vertices be $v_1, \dots, v_n$. Put $S = \{v_2, \dots, v_{d_1 + 1}\}$, the $d_1$ vertices of largest degree after $v_1$.
+*Proof.* The point is that a vertex of largest degree may always be joined to the $d_1$ vertices of next largest degree: if a realisation that comes as close to this as possible fell short, an exchange of two edges would come closer. If $d_1 > n - 1$ the vertex of degree $d_1$ needs more neighbours than the other $n - 1$ vertices, so the list is not graphical. Let $d_1 \le n - 1$ and let the vertices be $v_1, \dots, v_n$. Put $S = \{v_2, \dots, v_{d_1 + 1}\}$, the $d_1$ vertices of largest degree after $v_1$.
 
 Suppose first that $d'$ is graphical. Let $G'$ be a simple graph on $v_2, \dots, v_n$ with degrees $d'$, so that $v_i$ has degree $d_i - 1$ for $v_i \in S$ and $d_i$ for the others. Add the vertex $v_1$ and the $d_1$ edges from $v_1$ to $S$. The new graph is simple, $v_1$ has degree $d_1$, and each vertex of $S$ has degree $d_i$ again.
 
@@ -70,11 +70,11 @@ Now suppose that the list is graphical. Among all simple graphs on $v_1, \dots, 
 
 The theorem gives an algorithm: sort, delete $d_1$, subtract $1$ from the next $d_1$ entries, repeat. The list is graphical if and only if the process ends with the empty list or a list of zeros, and it is not graphical if an entry becomes negative or if some $d_1 > n - 1$.
 
-**Example P8.1.40.** Take $(3, 3, 2, 2, 2)$. Delete the first $3$ and subtract from the next three: $(2, 1, 1, 2)$, sorted $(2, 2, 1, 1)$. Delete $2$: $(1, 0, 1)$, sorted $(1, 1, 0)$. Delete $1$: $(0, 0)$. The list is graphical. Reading the steps backward builds a graph on the vertices $1, \dots, 5$, named in the order of the list: the first step joins $1$ to $2, 3, 4$. the second joins $2$ to $5$ and $3$, the third joins $5$ to $4$. The graph has the edges $12, 13, 14, 23, 25, 45$. It has a triangle, so it is not $K_{2,3}$, which also has the degrees $(3, 3, 2, 2, 2)$. A list can have several graphs.
+**Example P8.1.40.** Take $(3, 3, 2, 2, 2)$. Delete the first $3$ and subtract from the next three: $(2, 1, 1, 2)$, sorted $(2, 2, 1, 1)$. Delete $2$: $(1, 0, 1)$, sorted $(1, 1, 0)$. Delete $1$: $(0, 0)$. The list is graphical. Reading the steps backward builds a graph on the vertices $1, \dots, 5$, named in the order of the list: the first step joins $1$ to $2, 3, 4$, the second joins $2$ to $5$ and $3$, and the third joins $5$ to $4$. The graph has the edges $12, 13, 14, 23, 25, 45$. It has a triangle, so it is not $K_{2,3}$, which also has the degrees $(3, 3, 2, 2, 2)$. A list can have several graphs.
 
 **Example P8.1.41.** Take $(4, 4, 3, 2, 1)$, whose sum $14$ is even. Delete $4$ and subtract from the next four: $(3, 2, 1, 0)$. Delete $3$ and subtract from the next three: $(1, 0, -1)$. An entry is negative, so the list is not graphical. For $n = 1, \dots, 7$ entries the test accepts $1, 2, 4, 11, 31, 102, 342$ lists, and these are exactly the numbers of different degree sequences of simple graphs found by listing all graphs on $n$ vertices.
 
-**Example P8.1.42.** A graph with the degree sequence $(5, 4, 3, 2, 2, 2)$ has the adjacency table below. The table realises a list that the test accepts.
+**Example P8.1.42.** A graph with the degree sequence $(5, 4, 3, 2, 2, 2)$ has the adjacency table below.
 
 | vertex | neighbours | degree |
 |---|---|---|
@@ -105,13 +105,13 @@ Lean: not yet stated. The necessary part is `SimpleGraph.sum_degrees_eq_twice_ca
 
 **Example P8.1.49.** In a bipartite graph the degrees on the two sides have the same sum, because each edge has one end on each side. In $K_{m,n}$ the sum of the degrees on the side of $m$ is $mn$, and on the side of $n$ it is $nm$. For the graph with parts $\{a_1, a_2, a_3\}$, $\{b_1, b_2\}$ and the edges $a_1 b_1, a_2 b_1, a_2 b_2, a_3 b_2$ both sums are $4$.
 
-**Example P8.1.50.** Consider the simple graphs on $\{1, \dots, n\}$ in which every degree is even. Their numbers for $n = 2, \dots, 6$ are $1, 2, 8, 64, 1024$, found by listing all graphs, and these are $2^{\binom{n-1}{2}}$. Exercise 1.2-8 proves it.
+**Example P8.1.50.** A listing of all graphs shows that the simple graphs on $\{1, \dots, n\}$ with every degree even number $1, 2, 8, 64, 1024$ for $n = 2, \dots, 6$, which is $2^{\binom{n-1}{2}}$. Exercise 1.2-8 proves it.
 
 **Example P8.1.51.** The list $(4, 3, 3, 2, 2, 1, 1)$ has the sum $16$ and seven entries. Delete $4$: $(2, 2, 1, 1, 1, 1)$. Delete $2$: $(1, 0, 1, 1, 1)$, sorted $(1, 1, 1, 1, 0)$. Delete $1$: $(0, 1, 1, 0)$, sorted $(1, 1, 0, 0)$. Delete $1$: $(0, 0, 0)$. The list is graphical, and it has $8$ edges, one for each unit of the deleted entries: $4 + 2 + 1 + 1 = 8$.
 
 ### Exercises
 
-Exercises 1 and 3 need only the definitions and the argument of Example P8.1.32, and Exercise 4 practises the test. Exercises 5 and 8 prove what the examples only observe, and Exercises 2, 6 and 7 apply the handshake lemma.
+Begin with Exercises 1, 3 and 4, on the definitions, the argument of Example P8.1.32 and the test. Exercises 2 and 6 apply the handshake lemma, 5 and 8 prove what the examples only observe, and 7 looks ahead to Section 1.3.
 
 1. [10] Give the degree sequence of $K_{m,n}$ and of the graph $C_n$ with one added chord. Check the handshake lemma for each.
 2. [M15] A simple graph has $9$ vertices, each of degree $5$ or $6$. Prove that it has at least five vertices of degree $6$ or at least six vertices of degree $5$.
@@ -124,7 +124,7 @@ Exercises 1 and 3 need only the definitions and the argument of Example P8.1.32,
 
 ### Lean
 
-Mathlib proves the handshake lemma and its corollary, and it has regular graphs and the circulant graphs on the integers modulo $n$ used in the construction above. It has no test for graphical lists, so the theorem of Havel and Hakimi and the existence theorem for regular graphs are not stated in Lean.
+Mathlib proves the handshake lemma and its corollary, and it has regular graphs and the circulant graphs on the integers modulo $n$ that the construction above uses. It has no test for graphical lists; the theorem of Havel and Hakimi, the existence theorem for regular graphs and Proposition P8.1.36 are not stated in Lean.
 
 ### Notes and history
 

@@ -76,13 +76,13 @@ The drawing of $K_{2,3}$ shows only some of the six edges, so here is its table.
 
 Lean: `SimpleGraph.card_edgeFinset_top_eq_card_choose_two` for the first claim, and `SimpleGraph.card_edgeFinset_le_card_choose_two` for the bound $m \le \binom{n}{2}$ of a simple graph (proved in Mathlib).
 
-*Proof.* The edge counts follow from the definitions, and the last count is a count of subsets. An edge of $K_n$ is a two-element subset of $\{1, \dots, n\}$, and there are $\binom{n}{2}$ of them. The path has the edges $i(i+1)$ for $i = 1, \dots, n-1$. The cycle $C_n$ has one more edge, $1n$, which is not an edge of $P_n$ when $n \ge 3$. The edges of $K_{m,n}$ are the pairs $(a_i, b_j)$, which are $m \cdot n$ in number. A simple graph on the set $\{1, \dots, n\}$ is a subset of the set of the $\binom{n}{2}$ pairs, and a set with $N$ elements has $2^N$ subsets. $\square$
+*Proof.* An edge of $K_n$ is a two-element subset of $\{1, \dots, n\}$, and there are $\binom{n}{2}$ of them. The path has the edges $i(i+1)$ for $i = 1, \dots, n-1$. The cycle $C_n$ has one more edge, $1n$, which is not an edge of $P_n$ when $n \ge 3$. The edges of $K_{m,n}$ are the pairs $(a_i, b_j)$, which are $m \cdot n$ in number. A simple graph on the set $\{1, \dots, n\}$ is a subset of the set of the $\binom{n}{2}$ pairs, and a set with $N$ elements has $2^N$ subsets. $\square$
 
-**Example P8.1.14.** $K_5$ has $10$ edges. There are $2^{10} = 1024$ simple graphs on $\{1, 2, 3, 4, 5\}$, and listing all subsets of the ten pairs confirms the count.
+**Example P8.1.14.** $K_5$ has $10$ edges. There are $2^{10} = 1024$ simple graphs on $\{1, 2, 3, 4, 5\}$.
 
 **Example P8.1.15.** $K_{3,4}$ has $12$ edges. On the set $\{1, 2, 3\}$ there are $2^3 = 8$ simple graphs: the empty graph, three graphs with one edge, three with two edges, and the triangle.
 
-Two graphs can differ only in the names of their vertices. The complement and the isomorphism make this precise.
+Two graphs can differ only in the names of their vertices. Isomorphism makes this precise, and the complement, defined first, will help to tell graphs apart.
 
 **Definition P8.1.16 (complement).** The *complement* $\overline{G}$ of a simple graph $G$ has the same vertices as $G$, and two vertices are adjacent in $\overline{G}$ exactly when they are different and not adjacent in $G$.
 
@@ -142,7 +142,7 @@ Lean: not yet stated; the isomorphism is `SimpleGraph.Iso`, and the complement o
 
 ### Exercises
 
-Exercises 1 and 2 use only the definitions of complement and size. Exercises 3 and 5 generalise the labelled counts of the examples, Exercise 4 proves the table entries for $n = 3$ and $n = 4$, and Exercise 6 asks for the isomorphism of Example P8.1.26.
+Start with Exercises 1 and 2, which need only the definitions of complement and size. Exercises 3 and 5 turn the labelled counts of the examples into formulas, Exercise 4 proves the table entries for $n = 3$ and $n = 4$ by hand, and Exercise 6 makes the isomorphism of Example P8.1.26 explicit.
 
 1. [10] Draw the complement of $P_4$ and of $K_{1,3}$. Which of the two is isomorphic to its own complement?
 2. [M15] A graph $G$ has $n$ vertices. Show that $G$ and $\overline{G}$ have together $\binom{n}{2}$ edges. For which $n$ can a simple graph have as many edges as its complement?
@@ -153,10 +153,10 @@ Exercises 1 and 2 use only the definitions of complement and size. Exercises 3 a
 
 ### Lean
 
-Mathlib covers the simple graphs of this section: a simple graph there is a symmetric, irreflexive adjacency relation on a type of vertices, so its edges are unordered pairs, which can be counted when the graph is finite. The complement, induced subgraphs and isomorphisms of the text have direct counterparts.
+In Mathlib a simple graph is a symmetric, irreflexive adjacency relation on a type of vertices, so its edges are unordered pairs. Complements, induced subgraphs and isomorphisms have direct counterparts, and Mathlib proves the size of $K_n$ and the bound $m \le \binom{n}{2}$; the invariants of Proposition P8.1.22 are not stated there.
 
-The graph with parallel edges and loops of the first definition has no counterpart in Mathlib. The definition of this section stays on paper, and the later chapters use it only where they say so.
+The graph with loops and parallel edges of the first definition has no counterpart in Mathlib, so it stays on paper.
 
 ### Notes and history
 
-TAOCP Section 2.3.4 starts from the definitions of a graph, a path and a cycle that this section gives, with a slightly different form: it allows a multigraph in some places and a simple graph in others. The terms of this chapter follow `BoMu08`, Chapters 1 and 2. The table of Section 1.1 can be rebuilt by listing the subsets of the pairs and keeping the smallest relabelling of each.
+TAOCP Section 2.3.4 starts from the definitions of a graph, a path and a cycle that this section gives, with a slightly different form: it allows a multigraph in some places and a simple graph in others. The terms of this chapter follow `BoMu08`, Chapters 1 and 2.

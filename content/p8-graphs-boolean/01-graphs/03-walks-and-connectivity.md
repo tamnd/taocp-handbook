@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-Most questions on graphs ask whether one can get from one vertex to another along edges, how short the way can be, or how many ways there are. In a simple graph such a way, a walk, is a list of vertices, and the section uses this form. Walks split a graph into pieces, force a connected graph to have many edges, decide when the vertices fall into two groups, and are counted by the powers of a matrix.
+Many questions on graphs ask whether one can get from one vertex to another along edges, how short the way can be, or how many ways there are. In a simple graph such a way, a walk, is a list of vertices. Walks split a graph into components, force a connected graph on $n$ vertices to have at least $n - 1$ edges, decide when the vertices fall into two groups, and are counted by the powers of a matrix.
 
 **Definition P8.1.52 (walk, trail, path, cycle).** A *walk* of length $k \ge 0$ from $u$ to $v$ in a simple graph is a list of vertices $v_0, v_1, \dots, v_k$ with $v_0 = u$, $v_k = v$, and $v_{i-1} v_i$ an edge for $1 \le i \le k$. A walk is *closed* when $u = v$. A *trail* is a walk in which no edge occurs twice. A *path* is a walk in which no vertex occurs twice. A *cycle* is a closed walk of length $k \ge 3$ in which the vertices $v_0, \dots, v_{k-1}$ are different. A cycle of odd length is *odd*.
 
@@ -34,7 +34,7 @@ Lean: Mathlib `SimpleGraph.Walk`, `SimpleGraph.Walk.IsTrail`, `SimpleGraph.Walk.
 
 Lean: `SimpleGraph.Walk.toPath` and `SimpleGraph.Walk.bypass` (proved in Mathlib).
 
-*Proof.* If a walk repeats a vertex, the part between the two visits can be cut out, and the walk gets shorter. Let $W = v_0, \dots, v_k$ be a shortest walk from $u$ to $v$. Suppose $v_i = v_j$ with $i < j$. Then $v_0, \dots, v_i, v_{j+1}, \dots, v_k$ is a walk from $u$ to $v$, because $v_i v_{j+1} = v_j v_{j+1}$ is an edge (if $j = k$ the walk $v_0, \dots, v_i$ already ends at $v$), and it has length $k - (j - i) < k$. This contradicts the choice of $W$, so no vertex repeats. A walk exists, so a shortest one exists. $\square$
+*Proof.* If a walk repeats a vertex, the part between the two visits can be cut out, and the walk gets shorter. Let $W = v_0, \dots, v_k$ be a shortest walk from $u$ to $v$. Suppose $v_i = v_j$ with $i < j$. Then $v_0, \dots, v_i, v_{j+1}, \dots, v_k$ is a walk from $u$ to $v$ of length $k - (j - i) < k$: its one new step, from $v_i$ to $v_{j+1}$, is the edge $v_j v_{j+1}$, and when $j = k$ there is no new step and the walk $v_0, \dots, v_i$ ends at $v_i = v_k = v$. This contradicts the choice of $W$, so no vertex repeats. A walk exists, so a shortest one exists. $\square$
 
 **Example P8.1.56.** In $H$ the walk $1, 2, 3, 1, 3, 4, 5$ of length $6$ has the repeated vertices $1$ and $3$. Cutting the loop $3, 1, 3$ gives $1, 2, 3, 4, 5$, a path of length $4$.
 
@@ -48,7 +48,7 @@ Lean: `SimpleGraph.Reachable`, `SimpleGraph.Connected` and `SimpleGraph.Connecte
 
 Lean: `SimpleGraph.Reachable.refl`, `SimpleGraph.Reachable.symm` and `SimpleGraph.Reachable.trans` give the three laws, and `SimpleGraph.reachableSetoid` is the equivalence relation (proved in Mathlib).
 
-*Proof.* The three laws come from the walk of length $0$, the reversal of a walk and the joining of two walks. The one-vertex list $v$ is a walk of length $0$, so $v \sim v$. The reverse of a walk from $u$ to $v$ is a walk from $v$ to $u$. If $W$ goes from $u$ to $v$ and $W'$ goes from $v$ to $w$, then $W$ followed by $W'$, with the common vertex $v$ written once, goes from $u$ to $w$. So $\sim$ is reflexive, symmetric and transitive. If $uv$ is an edge, the list $u, v$ is a walk, so $u \sim v$. $\square$
+*Proof.* The one-vertex list $v$ is a walk of length $0$, so $v \sim v$. The reverse of a walk from $u$ to $v$ is a walk from $v$ to $u$. If $W$ goes from $u$ to $v$ and $W'$ goes from $v$ to $w$, then $W$ followed by $W'$, with the common vertex $v$ written once, goes from $u$ to $w$. So $\sim$ is reflexive, symmetric and transitive. If $uv$ is an edge, the list $u, v$ is a walk, so $u \sim v$. $\square$
 
 **Example P8.1.60.** The graph $T$ of two disjoint triangles $\{1, 2, 3\}$ and $\{4, 5, 6\}$ has the two classes $\{1, 2, 3\}$ and $\{4, 5, 6\}$, so $c(T) = 2$. The graph $C_6$ has $c = 1$.
 
@@ -64,7 +64,7 @@ Lean: `SimpleGraph.Reachable.refl`, `SimpleGraph.Reachable.symm` and `SimpleGrap
 
 Lean: `SimpleGraph.Connected.card_vert_le_card_edgeSet_add_one` for the connected case (proved in Mathlib).
 
-*Proof.* Build $G$ edge by edge and watch the number of components. Add the edges one at a time to the graph with the vertex set $V$ and no edge. That graph has $c = n$. Adding one edge $uv$ lowers the number of components by at most $1$, as follows. If $u \sim v$ before, no walk is new: a walk in the new graph that uses $uv$ can use the old walk from $u$ to $v$ instead, so the classes stay the same. If $u \not\sim v$ before, the classes of $u$ and of $v$ merge into one class, since each vertex of one class is linked to $u$ and each of the other to $v$, and no other classes change. So $c$ drops by $1$. After $m$ edges, $c \ge n - m$. $\square$
+*Proof.* Build $G$ edge by edge, starting from the graph on $V$ with no edge, which has $c = n$, and watch the number of components. Adding one edge $uv$ lowers it by at most $1$. If $u \sim v$ before, no walk is new: a walk in the new graph that uses $uv$ can use the old walk from $u$ to $v$ instead, so the classes stay the same. If $u \not\sim v$ before, the classes of $u$ and of $v$ merge into one class, since each vertex of one class is linked to $u$ and each of the other to $v$, and no other classes change. So $c$ drops by $1$. After $m$ edges, $c \ge n - m$. $\square$
 
 **Example P8.1.63.** $H$ has $n = 5$, $m = 5$ and $c = 1$, and $5 \ge 5 - 1$. Here the bound is slack, but a path $P_5$ has $m = 4 = n - 1$ and meets it.
 
@@ -114,7 +114,7 @@ Lean: not yet stated in Mathlib in this form; `SimpleGraph.isBipartite_iff_foral
 
 Lean: `SimpleGraph.isBipartite_iff_forall_walk_even_length`, for the form with closed walks (proved in Mathlib; the older name `two_colorable_iff_forall_loop_even` is deprecated there).
 
-*Proof.* In a bipartite graph each step of a walk changes the part, which forces closed walks to be even; conversely, the parity of the distance from a root gives the parts. Let $(A, B)$ be a bipartition and let $v_0, \dots, v_k = v_0$ be a closed walk. Each step changes the part, so $v_i$ is in the same part as $v_0$ exactly when $i$ is even. Since $v_k = v_0$ the number $k$ is even. So no closed walk of odd length exists, and no odd cycle.
+*Proof.* Parity does the work both ways: each step of a walk changes the part, and conversely the parity of the distance from a root defines the parts. Let $(A, B)$ be a bipartition and let $v_0, \dots, v_k = v_0$ be a closed walk. Each step changes the part, so $v_i$ is in the same part as $v_0$ exactly when $i$ is even. Since $v_k = v_0$ the number $k$ is even. So no closed walk of odd length exists, and no odd cycle.
 
 Conversely, let $G$ have no odd cycle. By the lemma it has no closed walk of odd length. In each component choose a vertex $r$, and put a vertex $v$ of the component in $A$ if the shortest walk from $r$ to $v$ has even length and in $B$ if it has odd length. Let $uv$ be an edge, with $u, v$ in the same component of $r$. Let $P$ and $Q$ be shortest walks from $r$ to $u$ and from $r$ to $v$. The closed walk $P$, $uv$, reverse of $Q$ has length $|P| + 1 + |Q|$. This length is even, so $|P|$ and $|Q|$ have different parities, and $u$ and $v$ lie in different parts. Each edge has its ends in one component, so $(A, B)$ is a bipartition. $\square$
 
@@ -157,7 +157,7 @@ Lean: not yet stated; the count of walks is `SimpleGraph.adjMatrix_pow_apply_eq_
 0 0 0 1 0          0 0 1 0 1          1 1 0 2 0
 ```
 
-The entry $(A^3)_{13} = 4$ counts the walks $1, 2, 1, 3$ and $1, 3, 1, 3$ and $1, 3, 2, 3$ and $1, 3, 4, 3$. The entry $(A^3)_{15} = 1$ counts the walk $1, 3, 4, 5$. The trace of $A^3$ is $2 + 2 + 2 + 0 + 0 = 6$, so $H$ has one triangle. Listing the walks confirms every entry.
+The entry $(A^3)_{13} = 4$ counts the walks $1, 2, 1, 3$ and $1, 3, 1, 3$ and $1, 3, 2, 3$ and $1, 3, 4, 3$. The entry $(A^3)_{15} = 1$ counts the walk $1, 3, 4, 5$. The trace of $A^3$ is $2 + 2 + 2 + 0 + 0 = 6$, so $H$ has one triangle.
 
 **Example P8.1.81.** For $K_4$ the matrix $A$ is $J - I$ with $J$ the matrix of ones. A computation gives $\operatorname{tr}(A^3) = 24$, so $K_4$ has $24 / 6 = 4$ triangles, as $\binom{4}{3} = 4$.
 
@@ -179,7 +179,7 @@ The edges $12, 14$ join $A$ to $B$, the edges $23, 25, 34, 45$ join $B$ to $A$. 
 
 ### Exercises
 
-Exercises 1 and 2 test the definitions of trail, path and distance. Exercises 3, 4 and 8 are about connectedness, 5 and 7 about bipartite and 2-regular graphs, and 6 about closed walks and the adjacency matrix.
+Start with Exercises 1 and 2, on the definitions. Exercises 3, 4 and 8 practise arguments about connectedness, 5 and 7 about bipartite and 2-regular graphs, and Exercise 6 counts closed walks with the matrix.
 
 1. [10] In $H$, find a trail that is not a path and a closed trail that is not a cycle.
 2. [M15] Prove the triangle inequality $\operatorname{dist}(u, w) \le \operatorname{dist}(u, v) + \operatorname{dist}(v, w)$.
@@ -196,4 +196,4 @@ Mathlib defines walks, trails, paths, cycles and components, and proves the shor
 
 ### Notes and history
 
-The words walk, trail, path and cycle are not the same in every book. Some books call a path what this volume calls a walk, and some call a trail a chain. TAOCP Section 2.3.4 defines a path and a cycle in a graph and the term connected, in the sense of this section. The characterisation of bipartite graphs is due to König (1936). `BoMu08` treats the same topics in Chapters 1 and 2. The count of walks by powers of the adjacency matrix is a standard tool of algebraic graph theory.
+The words walk, trail, path and cycle are not the same in every book. TAOCP Section 2.3.4.1 calls a walk of this section a path and a path a simple path, while its cycles and its connected graphs are those of this section; in the tradition of Berge a walk is a chain, a trail a simple chain and a path an elementary chain. The characterisation of bipartite graphs is due to König (1936). `BoMu08` treats walks and connection in Section 3.1.
