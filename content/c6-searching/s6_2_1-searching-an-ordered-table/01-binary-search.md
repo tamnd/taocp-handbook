@@ -19,7 +19,7 @@ When the keys are in order, one probe can cut the table in half, and that is the
 
 ### The ideas
 
-Keep a window. The search holds two numbers $l$ and $u$ with the property that the argument, if it is in the table at all, stands at a position from $l$ to $u$. It probes the middle position of the window; a "less" outcome moves $u$ to just below the probe, and a "greater" outcome moves $l$ to just above it.
+The search keeps a window: two numbers $l$ and $u$ with the property that the argument, if it is in the table at all, stands at a position from $l$ to $u$. It probes the middle position of the window; a "less" outcome moves $u$ to just below the probe, and a "greater" outcome moves $l$ to just above it.
 
 Seen as a tree of the model of 6.2, the method has the middle key at the root and the trees of the two halves below it. Such a tree is as full as a binary tree can be: its external nodes lie on two adjacent levels. That is the property that makes it optimal, because the cost of a failed search is the depth of an external node, and the sum of the depths of $N+1$ external nodes is least when the nodes are as close to the root as possible. The sum then has a closed form, and Hibbard's relation of 6.2 turns the formula for failures into one for successes.
 
@@ -90,7 +90,7 @@ For $N=6$, $k=2$, $C_6=3-(8-4)/6=3-\frac23=\frac73$ and $C'_6=4-8/7=\frac{20}7$.
 
 *Proof.* The formula for $C'_N$ is $E_{\min}$ divided by $N+1$, and the formula for $C_N$ follows from Hibbard's relation; the bound on $\epsilon'$ is a calculus exercise in one variable. By the theorem on the least external path length, with $m=\lfloor\lg(N+1)\rfloor$ and $E=E_{\min}$ (the tree $T_N$ attains it), $C'_N=E/(N+1)=m+2-2^{m+1}/(N+1)$. If $N+1$ is not a power of $2$, then $m=k$. If $N+1=2^{k+1}$, then $m=k+1$ and this formula gives $k+3-2^{k+2}/2^{k+1}=k+1$, and the formula with $k$ gives $k+2-2^{k+1}/2^{k+1}=k+1$, the same value. So $C'_N=k+2-2^{k+1}/(N+1)$ in every case. Hibbard's relation of 6.2 gives $C_N=(1+1/N)C'_N-1=\frac{N+1}{N}\bigl(k+2\bigr)-\frac{2^{k+1}}{N}-1=k+1+\frac{k+2-2^{k+1}}{N}$, which is the stated form. For the error, let $\theta=(N+1)/2^k$, so that $1<\theta\le2$ (because $2^k\le N<2^{k+1}$). Then $\lg(N+1)=k+\lg\theta$ and $\epsilon'=2-2/\theta-\lg\theta$. This is $0$ at $\theta=1$ and at $\theta=2$. Its derivative $2/\theta^2-1/(\theta\ln2)$ is zero at $\theta=2\ln2$, where $\epsilon'=2-1/\ln2-\lg(2\ln2)\approx0.08607<0.0861$. The function increases before that point and decreases after it, so $0\le\epsilon'<0.0861$. The last claim follows from the theorem on the least $E$ and from Hibbard's relation, which is increasing in $C'_N$. $\blacksquare$
 
-The table gives the exact values. Each entry was obtained by running the algorithm on all $N$ keys for the successes and on all $N+1$ gaps for the failures, and each agrees with the formulas above.
+The table gives the exact values. A short program that runs the algorithm on all $N$ keys and on all $N+1$ gaps reproduces every entry, and so do the formulas above.
 
 | $N$ | $C_N$ | $C'_N$ | $C_N$ decimal | $C'_N$ decimal |
 |---|---|---|---|---|
@@ -135,7 +135,7 @@ The table gives the exact values. Each entry was obtained by running the algorit
 | 39 | 4 7/13 | 5 2/5 | 4.5385 | 5.4000 |
 | 40 | 4 23/40 | 5 18/41 | 4.5750 | 5.4390 |
 
-The table shows the jumps that the formulas predict: $C'_N$ is an integer exactly when $N=2^k-1$, where the tree is perfect, and $C_N$ is an integer only at $N=1,4,11,26$ in this range, so neither mean is a smooth function of $N$.
+The table also shows where the means are whole numbers: $C'_N$ is an integer exactly when $N=2^k-1$, where the tree is perfect, and $C_N$ is an integer only at $N=1,4,11,26$ in this range.
 
 ### Algorithms and programs
 
@@ -199,7 +199,7 @@ The instructions LDA, STA, LD3, CMPA and the shift SRB take $2u$ each, and the o
 
 For $K=63$ in the $N=11$ table above there are $3$ comparisons and a success, so the time is $19\cdot3-6+5=56u$. For $K=30$ there are $3$ comparisons and a failure, so the time is $19\cdot3+5=62u$.
 
-*Analysis.* Let $C$ be the number of comparisons and $S=1$ for a success, otherwise $0$. The set-up takes $2u$. Each of the $C-S$ passes that continue takes $19u$. A successful last pass takes $3+2+2+2+2+2+2+1=16u$, because the branch stops after JE. A failed search adds a last window test of $3u$. So the time is $2+19(C-S)+16S+3(1-S)=19C-6S+5$. With the means of the theorem, the mean time is $19C_N-1$ for a success and $19C'_N+5$ for a failure, about $19\lg N-20$ and $19\lg N+5$ units. For $N=11$ the means are $C_{11}=3$ and $C'_{11}=\frac{11}3$, so a success takes $19\cdot3-1=56u$ on the mean and a failure $19\cdot\frac{11}3+5=\frac{224}{3}u\approx74.7u$. A short simulation of the program on every argument for $1\le N\le40$ confirms the formula $19C-6S+5$.
+In general the time depends only on the number $C$ of comparisons and on $S$, which is $1$ for a success and $0$ otherwise. The set-up takes $2u$. Each of the $C-S$ passes that continue takes $19u$. A successful last pass takes $3+2+2+2+2+2+2+1=16u$, because the branch stops after JE. A failed search adds a last window test of $3u$. So the time is $2+19(C-S)+16S+3(1-S)=19C-6S+5$. With the means of the theorem, the mean time is $19C_N-1$ for a success and $19C'_N+5$ for a failure, about $19\lg N-20$ and $19\lg N+5$ units. For $N=11$ the means are $C_{11}=3$ and $C'_{11}=\frac{11}3$, so a success takes $19\cdot3-1=56u$ on the mean and a failure $19\cdot\frac{11}3+5=\frac{224}{3}u\approx74.7u$. A short simulation of the program on every argument for $1\le N\le40$ confirms the formula $19C-6S+5$.
 
 The program of the book is a little tighter, and the comparison shows how much a rearrangement of the loop can save.
 
@@ -209,7 +209,7 @@ Node: 6.2.1-(5) · Lean: not yet stated
 
 That program computes and stores the midpoint first, and it detects an empty window by comparing $l$ with the stored value, which exceeds $l$ exactly when $u<l$. It tests "greater or equal" with one jump and tests equality only on that branch. The update $l\leftarrow i+1$ sits just before the midpoint code, so the branch for "greater" runs into the next pass without a jump. A pass then costs $9u$ for the midpoint and the window test, $7u$ for loading $i$ and comparing $K$ with $K_i$, and $2u$ for either branch, $18u$ in all, one unit less than the program above.
 
-*Derivation.* Let $C_1$ and $C_2$ be the numbers of outcomes "greater or equal" and "less", so $C=C_1+C_2$. The midpoint and the window test run $C+1-S$ times at $9u$, the comparison $C$ times at $7u$, the "less" branch $C_2$ times at $2u$, the equality test $C_1$ times at $1u$, the update of $l$ $C_1-S$ times at $1u$, and the set-up $3u$ once. The sum is $3+9(C+1-S)+7C+2C_2+C_1+(C_1-S)=18C-10S+12$. With $S=1$ and the mean $C_N\approx\lg N-1$ this is $18C_N+2\approx18\lg N-16$. With $S=0$ and $C'_N\approx\lg N$ it is $18C'_N+12\approx18\lg N+12$. On a MIX without the binary shift the shift becomes a multiplication by one half, which takes $8u$ more on each of the $C+1-S$ passes through the midpoint, so the time is then $(26C-18S+20)u$.
+The time follows by counting how often each part of the loop runs. Let $C_1$ and $C_2$ be the numbers of outcomes "greater or equal" and "less", so $C=C_1+C_2$. The midpoint and the window test run $C+1-S$ times at $9u$, the comparison $C$ times at $7u$, the "less" branch $C_2$ times at $2u$, the equality test $C_1$ times at $1u$, the update of $l$ $C_1-S$ times at $1u$, and the set-up $3u$ once. The sum is $3+9(C+1-S)+7C+2C_2+C_1+(C_1-S)=18C-10S+12$. With $S=1$ and the mean $C_N\approx\lg N-1$ this is $18C_N+2\approx18\lg N-16$. With $S=0$ and $C'_N\approx\lg N$ it is $18C'_N+12\approx18\lg N+12$. On a MIX without the binary shift the shift becomes a multiplication by one half, which takes $8u$ more on each of the $C+1-S$ passes through the midpoint, so the time is then $(26C-18S+20)u$.
 
 Compared with the program above, which takes $19C-6S+5$, the program of the book is faster for a success only when $19C_N-1>18C_N+2$, that is $C_N>3$, so it loses for $N\le10$ by the table. For a failure the comparison is $19C'_N+5$ against $18C'_N+12$, and the first is smaller while $C'_N<7$.
 
@@ -219,7 +219,7 @@ All $30$ exercises of Section 6.2.1 are in the table at the end of the third fil
 
 ### Lean
 
-The Lean file for this section proves the search itself and the link between comparisons and path length, but not the optimality of the tree. It defines Algorithm B on a table with a half-open range, returning the place found, the number of comparisons and the final range. It proves that the search finds the key exactly when the key is in the table (`TAOCP.S6_2_1.search_found_iff`), that a failed search ends with an empty range around the key (`TAOCP.S6_2_1.search_fail`), and that a search of $N$ keys makes at most $\lfloor\lg N\rfloor+1$ comparisons (`TAOCP.S6_2_1.count_le_log`). It also builds the tree $T_N$ and proves that the comparisons over all keys add up to the internal path length plus $N$, that the external path length is the internal one plus $2N$, and that the two means are tied together by Hibbard's relation. What is missing is the theorem on the least path length and the closed forms of the means, which is why those Node lines say "not yet stated", and the MIX programs are left out. A reader who wants the cost of the programs must rely on the calculations above, which were checked by simulation. The exercises stated in Lean are 6.2.1-1, 3, 8 (part a), 20 (part a), 25 and 28.
+The Lean file for this section proves the search itself and the link between comparisons and path length, but not the optimality of the tree. It defines Algorithm B on a table with a half-open range, returning the place found, the number of comparisons and the final range. It proves that the search finds the key exactly when the key is in the table, that a failed search ends with an empty range around the key, and that a search of $N$ keys makes at most $\lfloor\lg N\rfloor+1$ comparisons. It also builds the tree $T_N$ and proves that the comparisons over all keys add up to the internal path length plus $N$, that the external path length is the internal one plus $2N$, and that the two means are tied together by Hibbard's relation. The theorem on the least path length, the closed forms of the means and the MIX programs are left out, so the optimality of binary search and the running times rest on the proofs and the counts above. The exercises stated in Lean are 6.2.1-1, 3, 8 (part a), 20 (part a), 25 and 28.
 
 ### Notes and history
 

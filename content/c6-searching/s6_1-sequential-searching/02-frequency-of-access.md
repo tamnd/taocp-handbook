@@ -27,7 +27,7 @@ The mean has a second form, $\sum_{n=0}^{N-1}(1-P_n)$ with $P_n=p_1+\cdots+p_n$:
 
 What matters about a distribution is how heavy its head is. The geometric one has a bounded mean. Zipf's law gives a mean near $N/\ln N$, much below $N/2$. The laws with an exponent $\theta$ between $0$ and $1$ have a mean that is the fixed fraction $\theta/(\theta+1)$ of $N$.
 
-The asymptotic forms and the exact values differ widely for $N$ of a few hundred, because the correction terms shrink slowly, like $N^{-\theta}$ with $\theta$ near $0.14$. The table of exact values at the end of the part makes the gap visible.
+The asymptotic forms and the exact values differ widely for $N$ of a few hundred, because the correction terms shrink slowly, like $N^{-\theta}$ with $\theta$ near $0.14$. The table of exact values below makes the gap visible.
 
 ### Definitions, results and proofs
 

@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Everything in Chapter 5 rests on a few words: record, key, sorted, stable. Chapter 5 begins with the reasons for studying sorting and a short story of its use in a compiler, and then fixes these words so that every later section can use them without comment. This section gives them an exact form, proves what the opening text leaves to the reader, and ends with the simplest method that works under all the definitions. Only finite sets and counting are needed, as in P3 and P4.
+Everything in Chapter 5 rests on a few words: record, key, sorted, stable. The opening text of the chapter begins with the reasons for studying sorting and a short story of its use in a compiler, and then fixes these words so that every later section can use them without comment. This section gives them an exact form, proves what the opening text leaves to the reader, and ends with the simplest method that works under all the definitions. Only finite sets and counting are needed, as in P3 and P4.
 
 ### The ideas
 
@@ -25,7 +25,7 @@ Everything in Chapter 5 rests on a few words: record, key, sorted, stable. Chapt
 
 **Stability gives a formula.** Under a stable sort the place of a record is fixed by a count, the number of records that must stand before it, called its rank. The count settles at once that the stable answer exists and is unique, and it is the basis of sorting by counting, which Section 5.2 studies in detail.
 
-**How many ties are possible?** For a fixed list of keys the stable answer is one permutation. Turned around, a given permutation is the stable answer for many different patterns of ties. The number of such patterns is a power of two, and the sum over all permutations is the number of weak orderings, which ties the problem to the runs of Section 5.1.3.
+**How many tie patterns give one answer?** For a fixed list of keys the stable answer is one permutation. Turned around, a given permutation is the stable answer for many different patterns of ties. The number of such patterns is a power of two, and the sum over all permutations is the number of weak orderings, which ties the problem to the runs of Section 5.1.3.
 
 ### Definitions, results and proofs
 
@@ -232,7 +232,7 @@ Exercises 5-1 to 5-3 test the definitions: 5-1 is the uniqueness half of Theorem
 
 ### Lean
 
-None of the definitions and theorems of this chapter is stated in Lean yet, so nothing here is machine checked. The tools are ready in Mathlib: permutations of a finite type are `Equiv.Perm`, and `Fintype.card_perm` gives their number as the factorial of the size, which is the count behind the sums of Table 2. When the statements are written, Theorem C5.5.8 is the natural first one, since its proof uses nothing beyond finite orders.
+No definition or theorem of this section has a Lean statement, so every result here rests on the proofs above. Mathlib already has what a formal version needs: the permutations of a finite type, and the theorem that there are $N!$ of them, which is the count behind the sums of Table 2. Theorem C5.5.8 would be the natural first statement, since its proof uses nothing beyond finite orders.
 
 ### Notes and history
 

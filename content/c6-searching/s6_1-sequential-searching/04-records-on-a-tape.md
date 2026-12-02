@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-On a tape the time to pass a record depends on its length, so the number of comparisons is no longer the whole cost: a search for a record must read everything in front of it. The mean search time is then a sum of probabilities times lengths read, and the rule "likely records first" can fail, because a likely record that is very long delays every record behind it. Theorem C6.6.1.24 gives the right rule: an order is best if and only if the ratios $p_i/L_i$ of probability to length fall. The proof splits the cost into pairs of records, and a lemma that breaks ties by a small change of the probabilities completes the picture. The last table lists all the exercises of the section.
+On a tape the time to pass a record depends on its length, so the number of comparisons is no longer the whole cost: a search for a record must read everything in front of it. The mean search time is then a sum of probabilities times lengths read, and the rule "likely records first" can fail, because a likely record that is very long delays every record behind it. Theorem C6.6.1.24 gives the right rule: an order is best if and only if the ratios $p_i/L_i$ of probability to length fall. The proof splits the cost into pairs of records, and a lemma that breaks ties by a small change of the probabilities completes the picture.
 
 ### The ideas
 
@@ -65,7 +65,7 @@ When ratios tie, many orders are optimal. A small change of the probabilities re
 
 Node: 6.1-(21) · Lean: not yet stated
 
-For such a $p'$ the best order is unique. The proof below does not need an explicit choice of the perturbation, but one is $p_i(\epsilon)=p_i+\epsilon^i-(\epsilon+\epsilon^2+\cdots+\epsilon^N)/N$ for a small $\epsilon>0$, Eq. 6.1-(21). It gives a second proof of the converse half of Theorem C6.6.1.24: for the perturbed vector no two ratios are equal, so only one order has falling ratios and it is the unique optimum, and as $\epsilon\to0$ that order stays optimal by continuity. The proof of Theorem C6.6.1.24 above does not need the lemma.
+For such a $p'$ the best order is unique. The proof below does not need an explicit choice of the perturbation, but one is $p_i(\epsilon)=p_i+\epsilon^i-(\epsilon+\epsilon^2+\cdots+\epsilon^N)/N$ for a small $\epsilon>0$, Eq. 6.1-(21). Section 6.1 uses such a perturbation to get rid of equal ratios, so that one order is strictly best. The proof of Theorem C6.6.1.24 above handles equal ratios directly, because a pair of records with equal ratios contributes the same amount in either order, and so it does not need the lemma.
 
 Take $N=2$, $L=(1,1)$ and $p=(\frac12,\frac12)$. Both orders cost $\frac32$, a tie. The vector $p'=(0.51,0.49)$ has the costs $0.51+0.98=1.49$ and $0.49+1.02=1.51$, which differ. For $N=3$ with $L=(1,1,1)$ and $p=(\frac13,\frac13,\frac13)$ all six costs are $2$, and the vector $p'=(0.35,0.33,0.32)$ gives the six costs $1.97,1.98,1.99,2.01,2.02,2.03$, all different.
 
@@ -94,13 +94,13 @@ For the records $X,Y,Z$ with $(p,L)=(\frac12,5),(\frac3{10},2),(\frac15,1)$ the 
 | $Y$ | $\frac3{10}$ | 2 | $\frac3{20}$ | 3 | $\frac9{10}$ |
 | $X$ | $\frac12$ | 5 | $\frac1{10}$ | 8 | $4$ |
 
-The cost is $\frac15+\frac9{10}+4=\frac{51}{10}$. After the sort the ratios fall along the output, so by Theorem C6.6.1.24 the output is a minimum; the ratios are defined because $L_i>0$ and the sort stops. The method needs $N$ divisions and a sort of $N$ numbers, so $O(N\log N)$ comparisons, and evaluating the cost $T$ of the result takes $N$ additions and products with the prefix sums.
+The cost is $\frac15+\frac9{10}+4=\frac{51}{10}$. After the sort the ratios fall along the output, so by Theorem C6.6.1.24 the output is a minimum. Every ratio is defined, since each $L_i$ is positive. The method needs $N$ divisions and a sort of $N$ numbers, so $O(N\log N)$ comparisons, and evaluating the cost $T$ of the result takes $N$ additions and products with the prefix sums.
 
 The decomposition of the proof gives a second way to compute the same cost. For the order $ZYX$ the fixed part is $\sum p_kL_k=\frac52+\frac35+\frac15=3.3$, and the pair terms are $L_Zp_Y=0.3$, $L_Zp_X=0.5$ and $L_Yp_X=1.0$, so the total is $3.3+1.8=5.1$, as before.
 
 ### The exercises
 
-The table lists all 22 exercises of Section 6.1. Exercises 6.1-1 to 6.1-6 belong to the first file, 6.1-7 to 6.1-10 to the second and 6.1-11 to 6.1-13 to the third. Of the rest, Exercise 6.1-14 (the rearrangement inequality) and Exercise 6.1-16 (the order of tests by the ratio $T/(1-p)$) are closest in spirit to Theorem C6.6.1.24, since each is an exchange argument.
+Exercises 6.1-1 to 6.1-6 go with the first file, 6.1-7 to 6.1-10 with the second and 6.1-11 to 6.1-13 with the third. The rest grow out of Theorem C6.6.1.24, and the best start is with the two pure exchange arguments: Exercise 6.1-14, the rearrangement inequality, and Exercise 6.1-16, the order of tests by the ratio $T/(1-p)$. Exercise 6.1-15 puts subroutines on a tape with independent requests, so that a search reads up to the last wanted one, and Exercise 6.1-17 schedules jobs with deadlines so that the largest lateness is as small as possible. Exercises 6.1-18 to 6.1-20 turn to catenated searches, where the cost of the next search depends on where the last one ended: they lead to the organ-pipe order, to costs with $d(i,j)+d(j,i)$ constant, and to a circular list. Exercise 6.1-21 places numbers on the vertices of the $n$-cube, and Exercise 6.1-22, on the $1000$ nearest records, is a good occasion for a priority queue.
 
 | Exercise | Rating | Markers | Solution |
 |---|---|---|---|
