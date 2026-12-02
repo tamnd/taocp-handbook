@@ -39,7 +39,7 @@ Node: 3.1-def-uniform · Lean: not yet stated
 
 The definition says that every string of $n$ picks is equally likely, which is the exact form of "each draw is fair and none influences another". A distribution is taken to be uniform unless the text says otherwise. For real numbers, Section 3.2 turns an integer pick $X$ from $\{0, \ldots, m-1\}$ into the fraction $X/m$ in $[0,1)$.
 
-A fair die is a uniform pick from $\{1, \ldots, 6\}$, and two throws are independent and uniform when each of the $36$ pairs has chance $\tfrac1{36}$. To see what the condition excludes, take $S=\{0,1,2\}$ and the sequence $U_0=0$, $U_1=1$, $U_2=2$, $U_3=0$, and so on without end. Each single term is perfectly spread over the long run, but the sequence is not independent, since the chance of the pair $(0, 0)$ at the places $0$ and $1$ is $0$ and not $\tfrac19$.
+A fair die is a uniform pick from $\{1, \ldots, 6\}$, and two throws are independent and uniform when each of the $36$ pairs has chance $\tfrac1{36}$. To see what the condition excludes, take $S=\{0,1,2\}$ and the sequence $U_0=0$, $U_1=1$, $U_2=2$, $U_3=0$, and so on without end. Over the long run each value fills exactly a third of the places, but the sequence is not independent, since the chance of the pair $(0, 0)$ at the places $0$ and $1$ is $0$ and not $\tfrac19$.
 
 The two odd facts of the ideas follow from the definition at once.
 
@@ -69,7 +69,7 @@ The first rule that the book examines was proposed with the hope that the middle
 
 Node: 3.1-def-middle-square · Lean: not yet stated
 
-Von Neumann proposed the rule about 1946. It is easy to code and it is poor, as the following runs show. Take $b=10$, $k=2$ and $X_0=2916$. The square is $2916^2=8503056$, which written with eight digits is $08503056$, and the middle four digits are $5030$. Next, $5030^2=25300900$ has the middle $3009$. Then $3009^2=9054081 \to 09054081$ has the middle $0540$, which is the number $540$. Finally $540^2=291600 \to 00291600$ has the middle $2916$. The sequence is $2916, 5030, 3009, 540, 2916, \ldots$, a loop of length $4$ that starts at once, with no tail to speak of.
+Von Neumann proposed the rule about 1946. It is easy to code and it is poor, as the following runs show. Take $b=10$, $k=2$ and $X_0=2916$. The square is $2916^2=8503056$, which written with eight digits is $08503056$, and the middle four digits are $5030$. Next, $5030^2=25300900$ has the middle $3009$. Then $3009^2=9054081 \to 09054081$ has the middle $0540$, which is the number $540$. Finally $540^2=291600 \to 00291600$ has the middle $2916$. The sequence is $2916, 5030, 3009, 540, 2916, \ldots$, a loop of length $4$ that starts at once, with no tail.
 
 A start can also fall into a loop of length $1$. From $X_0=1329$ the squares are $1329^2=01766241$, $7662^2=58706244$, $7062^2=49871844$ and $8718^2=76003524$, so the sequence is $1329, 7662, 7062, 8718, 35, 12, 1, 0, 0, \ldots$. Here $35^2=1225 \to 00001225$ has the middle $0012$, $12^2=144 \to 00000144$ has the middle $0001$, and $1^2=1$ has the middle $0000$. Zero maps to zero, so the sequence has dropped to zero after seven steps and stays there.
 
@@ -88,13 +88,13 @@ How common are the bad endings? A program that follows the rule from each of the
 
 The counts add up to $6291+1968+1360+130+104+86+60+1=10000$. More than three starts in five, $6291$ of them, end in the same loop of length $4$, and $1968$ end at zero, so the method has very few endings to offer. The loop of length $1$ at $3792$ is reached only from $3792$ itself: $3792^2=14379264$ has the middle $3792$ again.
 
-That every start ends in a loop is no accident of the middle-square rule. It holds for any rule on any finite set, and the proof gives the sharp bound on the length of tail and loop together.
+That every start ends in a loop is no accident of the middle-square rule. It holds for any rule on any finite set, and the proof also bounds the length of tail and loop together.
 
 **Theorem C3.3.1.5 (a rule on a finite set ends in a loop, TAOCP Section 3.1, exercise 3.1-6).** Let $S$ be a set with $m$ elements, let $f:S\to S$ be any function, and let $X_0\in S$ with $X_{n+1}=f(X_n)$. Then there are integers $\mu\ge0$ and $\lambda\ge1$ such that $X_0, \ldots, X_{\mu+\lambda-1}$ are all different and $X_{n+\lambda}=X_n$ for each $n\ge\mu$. Also $\mu+\lambda\le m$, and $\lambda$ is the least period of the sequence from the place $\mu$ on.
 
 Node: 3.1-thm-cycle · Lean: not yet stated
 
-The number $\mu$ is the length of the tail and $\lambda$ the length of the loop, or the period. The theorem holds for any rule, however complicated, so Algorithm 3.1K below must loop too, whether or not anyone has found its fixed point. The standard library of Lean has the period of a point under a map, but not the decomposition into tail and loop for a function on a finite type.
+The number $\mu$ is the length of the tail and $\lambda$ the length of the loop, or the period. The theorem holds for any rule, however complicated, so Algorithm 3.1K below must loop too, whether or not anyone has found its fixed point.
 
 Take $S=\{0,\ldots,9\}$ and $f(x) = (x^2+1) \bmod 10$, and start at $X_0=3$. The values are $3, 0, 1, 2, 5, 6, 7, 0$, so $X_7=X_1$, which gives $\mu=1$, $\lambda=6$, and $\mu+\lambda=7\le10$. Here the sequence meets seven of the ten values before it closes.
 
@@ -241,7 +241,7 @@ Start with exercises 1 and 22, which ask which physical methods give a fair digi
 
 ### Lean
 
-The results of this section have no formal counterpart in the Lean files, so the Node lines above carry no Lean names. A formal version would model the sequence as the iterates of a function on a finite type. The standard library knows the period of a point under such a map, which is what the loop theorem needs for its last claim, but not the splitting into tail and loop. The table of the eight loops of the four-digit middle-square method is a finite computation over $10000$ starts, so a Lean proof of it would rest on compiled evaluation and not on an argument that a reader could follow by hand. Algorithm 3.1K is likewise left out, since its stages are specified by arithmetic on ten-digit numbers that the hand runs above exercise directly.
+The results of this section have no formal counterpart in the Lean files, so the Node lines above carry no Lean names. A formal version would model the sequence as the iterates of a function on a finite type. The standard library knows the period of a point under such a map, which is what the loop theorem needs for its last claim, but not the splitting into tail and loop. The table of the eight loops of the four-digit middle-square method is a finite computation over $10000$ starts, so a Lean proof of it would rest on compiled evaluation and not on an argument that a reader could follow by hand. Algorithm 3.1K and its fixed point have no formal version either, so they rest on the hand runs above.
 
 ### Notes and history
 

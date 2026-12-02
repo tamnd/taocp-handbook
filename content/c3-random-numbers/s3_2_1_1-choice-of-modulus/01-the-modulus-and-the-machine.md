@@ -25,13 +25,13 @@ For $m=w+1$ the same two halves still help. Write the product as $aX=qw+r$ with 
 
 The cheap modulus has a price. If $d$ divides $m$, then $X_n \bmod d$ is itself a linear congruential sequence with modulus $d$. With $d=2^k$ the low $k$ bits repeat with a period of at most $2^k$, which is poor for the low bits and harmless for the high bits. When $m=w\pm1$ the divisors of $m$ are odd and not powers of $2$, so the low bits have no short period. The residues mod the small prime factors of $m$ can still be poor: for $m=2^{32}+1=641\cdot6700417$ the residues mod $641$ form a sequence with period at most $641$. That is why the prime factors of $w\pm1$ are tabulated.
 
-A prime modulus is another option. For $w=2^{31}$ the largest prime below $w$ is $2^{31}-1=2147483647$ itself. The largest prime below $2^e$ is $65521=2^{16}-15$ for $e=16$ and $4294967291=2^{32}-5$ for $e=32$.
+A prime modulus is another option. For $w=2^{31}$ the largest prime below $w$ is $w-1=2^{31}-1=2147483647$ itself. The largest prime below $2^e$ is $65521=2^{16}-15$ for $e=16$ and $4294967291=2^{32}-5$ for $e=32$.
 
 ### Definitions, results and proofs
 
 The modulus $w+1$ comes first, because its remainder trick shows the pattern in its simplest form: the product is split into two halves, and the congruence $w\equiv-1$ turns the split into a difference.
 
-**Theorem C3.3.2.1.1.1 (the remainder mod $w+1$ by the two halves, TAOCP Section 3.2.1.1).** Let $0\le a,X<w$ and write $aX=qw+r$ with $0\le r<w$. Then $aX=q(w+1)+(r-q)$ with $-w\le r-q<w$. So the remainder of $aX$ mod $w+1$ is $r-q$ when $r-q\ge0$ and $r-q+(w+1)$ when $r-q<0$. In the second case the result lies in $1\ldots w$, and it equals $w$ exactly when $r-q=-1$.
+**Theorem C3.3.2.1.1.1 (the remainder mod $w+1$ by the two halves, TAOCP Section 3.2.1.1).** Let $0\le a,X<w$ and write $aX=qw+r$ with $0\le r<w$. Then $aX=q(w+1)+(r-q)$ with $-(w-2)\le r-q\le w-1$, so that $-w<r-q<w$. So the remainder of $aX$ mod $w+1$ is $r-q$ when $r-q\ge0$ and $r-q+(w+1)$ when $r-q<0$. In the second case the result lies in $1\ldots w$, and it equals $w$ exactly when $r-q=-1$.
 
 Node: 3.2.1.1-thm-w-plus-1 · Lean: not yet stated
 
@@ -41,7 +41,7 @@ Take $w=10^5$, $a=97531$ and $X=99002$. Then $aX=9655764062=96557\cdot10^5+64062
 
 The proof has one idea: $q$ is at most $w-2$ because $aX$ is at most $(w-1)^2$, and that bound keeps $r-q$ inside the range of a word.
 
-*Proof.* First, $q(w+1)+(r-q)=qw+q+r-q=qw+r=aX$. The bounds: $0\le q\le w-1$ because $aX\le(w-1)^2=w(w-2)+1$, which gives $q\le w-2$, and $0\le r\le w-1$. So $r-q\ge-(w-2)>-w$ and $r-q\le w-1<w$. A number congruent to $r-q$ mod $w+1$ and in $0\ldots w$ is the remainder. If $r-q\ge0$ then $r-q\le w-1$ is in range. If $r-q<0$ then $r-q+w+1\ge w+1-(w-2)=3>0$ and $r-q+w+1\le w$, so it is in range too. The value is $w$ when $r-q=-1$. $\blacksquare$
+*Proof.* First, $q(w+1)+(r-q)=qw+q+r-q=qw+r=aX$. For the bounds, $0\le aX\le(w-1)^2=w(w-2)+1<w(w-1)$, so $0\le q\le w-2$, and $0\le r\le w-1$. Hence $r-q\ge-(w-2)>-w$ and $r-q\le w-1<w$. A number congruent to $r-q$ mod $w+1$ and in $0\ldots w$ is the remainder. If $r-q\ge0$ then $r-q\le w-1$ is in range. If $r-q<0$ then $r-q+w+1\ge w+1-(w-2)=3>0$ and $r-q+w+1\le w$, so it is in range too. The value is $w$ when $r-q=-1$. $\blacksquare$
 
 With $w-1$ in place of $w+1$ the signs change, and so does the danger: a sum can overflow where a difference could not.
 
@@ -109,7 +109,7 @@ The exponent $e$ stands in the middle column. In the row $e=32$, $2^{32}+1=641\c
 | $3^2 \cdot 21649 \cdot 513239$ | 11 | $11^2 \cdot 23 \cdot 4093 \cdot 8779$ |
 | $3^3 \cdot 7 \cdot 11 \cdot 13 \cdot 37 \cdot 101 \cdot 9901$ | 12 | $73 \cdot 137 \cdot 99990001$ |
 
-*Proof.* Each row is a product of primes that multiplies out to the number in its header, and a reader can confirm a row by multiplying. The primes themselves are found by trial division, which is practical by hand only for the smallest ones. For the most used modulus, $2147483647$ has no divisor from $2$ to $46340$, and $46341^2>2147483647$, so it is prime. $\blacksquare$
+*Proof.* Each row is a product of primes that multiplies out to the number in its header, and a reader can confirm a row by multiplying. Every factor in the table is below $2^{31}$, and $46341^2>2^{31}-1$, so a factor is prime as soon as no integer from $2$ to $46340$ divides it, and each listed factor passes this test. For the most used modulus, $2147483647$ has no divisor from $2$ to $46340$, so it is prime. $\blacksquare$
 
 ### Algorithms and programs
 
@@ -194,7 +194,7 @@ The exercises are about the programs of this section and their variants. Exercis
 
 ### Lean
 
-None of the results of this section has a Lean statement yet, so the Node lines carry no Lean names. A formal version of the remainder tricks would state the identity $aX=q(w+1)+(r-q)$ over the integers, with $q$ and $r$ the quotient and remainder of $aX$ by $w$, and it would prove the bounds of Theorem C3.3.2.1.1.1. That covers the arithmetic only. The two MIX programs depend on a model of registers, shifts and the overflow toggle, and no such model exists for this volume, so their correctness on the machine rests on the hand runs above.
+None of the results of this section has a Lean statement, so the Node lines carry no Lean names. A formal version of the remainder tricks would state the identity $aX=q(w+1)+(r-q)$ over the integers, with $q$ and $r$ the quotient and remainder of $aX$ by $w$, and it would prove the bounds of Theorem C3.3.2.1.1.1. That covers the arithmetic only. The two MIX programs depend on a model of registers, shifts and the overflow toggle, and no such model exists for this volume, so their correctness on the machine rests on the hand runs above.
 
 ### Notes and history
 

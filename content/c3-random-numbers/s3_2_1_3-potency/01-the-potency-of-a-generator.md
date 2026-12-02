@@ -142,7 +142,7 @@ Do exercises 1 to 4 first: they apply the definition to single multipliers. Exer
 
 ### Lean
 
-Nothing in this section is formalized yet, and the MIX program has no formal model, so its correctness rests on the hand run above.
+No result of this section has a formal proof, and the MIX program has no formal model, so its correctness rests on the hand run above.
 
 ### Notes and history
 

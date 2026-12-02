@@ -63,7 +63,7 @@ Node: 3.2.1-def-period · Lean: not yet stated
 
 A linear congruential sequence has the form $X_{n+1}=f(X_n)$ on the finite set $\{0,\ldots,m-1\}$, so the loop theorem gives $\lambda\le m$ and $\mu+\lambda\le m$. A useful sequence has a long period, and the best possible case is $\lambda=m$. The sequence $m=12$, $a=2$, $c=1$, $X_0=0$ is $0, 1, 3, 7, 15 \bmod 12=3, 7, 3, \ldots$, with $\mu=2$ and $\lambda=2$: two starting values are never seen again. The sequence $m=16$, $a=5$, $c=3$, $X_0=1$ above has $\mu=0$ and $\lambda=16=m$.
 
-Since the theory asks over and over when $a-1$ is divisible by a prime, and for its powers (Section 3.2.1.3), the book gives it a letter.
+The theory asks over and over whether $a-1$ is divisible by a prime or by a power of a prime (Section 3.2.1.3), so the number $a-1$ gets a letter of its own.
 
 **Definition C3.3.2.1.5 (the number $b$, TAOCP eq. 3.2.1(4)).** The letter $b$ stands for $a-1$ in the whole chapter.
 
@@ -125,7 +125,7 @@ For $m=10$, $a=3$, $c=1$, $X_0=2$ the sequence $2, 7, 2, \ldots$ has $\mu=0$ and
 
 ### Algorithms and programs
 
-The section has no algorithm of the book's own, but the jump formula is already one in disguise.
+Section 3.2.1 states no algorithm, but the jump formula is already one in disguise.
 
 **Algorithm C3.3.2.1.10 (jump ahead $k$ steps, TAOCP eq. 3.2.1(6) used as a program).** The input is $m$, $a$, $c$, $X_n$ and an integer $k\ge0$. The output is $X_{n+k}$, computed with at most $2\lceil\log_2(k+1)\rceil$ compositions of steps and without the $k$ intermediate terms.
 
