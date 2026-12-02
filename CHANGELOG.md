@@ -9,6 +9,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P4 Chapter 5, The uniform permutation and its statistics, is drafted.
 - P3 Chapter 5, The symbolic method, is drafted.
 - P3 Chapter 9, Lagrange inversion and the exponential formula, is drafted.
+- P3 Chapter 7, Set partitions and integer partitions, is drafted.
 
 ### Changed
 - The solutions to Part P7, Chapters 7 and 8, are rewritten in the voice of a mathematics text.
