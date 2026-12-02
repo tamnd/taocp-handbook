@@ -26,19 +26,19 @@ The last part allows equal keys. The mean number of runs of a multiset needs onl
 
 ### The ideas
 
-**Descent and run.** A descent of $a_1a_2\ldots a_n$ is an index $j<n$ with $a_j>a_{j+1}$. Cutting the sequence at each descent gives the runs, so for $n\ge1$ the number of runs is the number of descents plus 1.
+Runs are awkward to count directly, because a run is a long block, but descents are local. A descent of $a_1a_2\ldots a_n$ is an index $j<n$ with $a_j>a_{j+1}$, and cutting the sequence at each descent gives the runs, so for $n\ge1$ the number of runs is the number of descents plus 1. From here on the section counts descents.
 
-**Insertion.** Put the largest key $n$ into a permutation of $n-1$ keys, in each of the $n$ gaps. A gap at the end of a run (a descent gap, or the end of the word) keeps the number of descents, and every other gap adds one. This is the recurrence.
+The recurrence comes from building a permutation one key at a time. Put the largest key $n$ into a permutation of $n-1$ keys, in each of the $n$ gaps. A gap at the end of a run (a descent gap, or the end of the word) keeps the number of descents, and every other gap adds one.
 
-**Order patterns.** A sequence of $n$ numbers from $\{1,\ldots,m\}$ has a stable sorting permutation. The sequence is determined by that permutation together with a nondecreasing list of values that is strict at the descents. Counting such lists gives binomial coefficients, and summing over the permutations gives $m^n$.
+The recurrence fills the table but gives no formula, and for a formula one needs a second view. A sequence of $n$ numbers from $\{1,\ldots,m\}$ has a stable sorting permutation, and the sequence is determined by that permutation together with a nondecreasing list of values that is strict at the descents. Counting such lists gives a binomial coefficient that depends only on the number of descents, and summing over the permutations gives $m^n$. This identity is the source of the formula of Euler and of the generating function.
 
-**Generating function and singularities.** The series $\sum L_kz^k$ is a ratio of two entire functions. The coefficients of such a function are governed by its poles, and each pole contributes a geometric term.
+The lengths of the runs in a long random sequence lead to analysis. The series $\sum L_kz^k$ turns out to be a ratio of two entire functions, and the coefficients of such a function are governed by its poles: each pole contributes a geometric term, and the pole nearest to the origin after $z=1$ sets the speed at which $L_k$ approaches 2.
 
-**Equal keys.** The mean number of runs is found by counting descents pair by pair. The symmetry of MacMahon pairs each arrangement with a partner through a map on the two-line form of Section 5.1.2.
+With equal keys, the mean number of runs is again a sum over neighbouring pairs, so it needs only the chance that two neighbours are equal. The symmetry of MacMahon is harder, because reversing the keys no longer works, and it pairs each arrangement with a partner through a map on the two-line form of Section 5.1.2.
 
 ### Definitions, results and proofs
 
-The first definition fixes descents, runs and the Eulerian numbers.
+Since runs are counted through descents, the definition names both, and counts permutations by descents.
 
 **Definition C5.5.1.3.1 (run, descent and Eulerian number, TAOCP Section 5.1.3, eq. (1)).** Let $a_1a_2\ldots a_n$ be a sequence of numbers with $n\ge1$. A descent is an index $j$ with $1\le j<n$ and $a_j>a_{j+1}$. A run is a maximal block $a_i\ldots a_j$ with $a_l\le a_{l+1}$ for $i\le l<j$. The sequence is cut into runs by the descents, so it has one run more than it has descents. For $n\ge0$ and $k\ge0$ the Eulerian number $\left\langle{n\atop k}\right\rangle$ is the number of permutations of $\{1,\ldots,n\}$ with exactly $k$ descents. For $n=0$ the empty permutation has no descent, so $\left\langle{0\atop k}\right\rangle=\delta_{k0}$.
 
@@ -133,15 +133,15 @@ The identity of Li Shan-Lan, summed over $m$ with the weights $t^me^{mx}$, turns
 
 *Proof.* The idea is to sum the proof of Theorem C5.5.1.3.4(b) over $n$, and then to change variables. Put $A_n(t)=\sum_k\left\langle{n\atop k}\right\rangle t^{n-k}$. The proof of Theorem C5.5.1.3.4(b) shows $A_n(t)=(1-t)^{n+1}\sum_{m\ge0}m^nt^m$ for $n\ge1$, and the same holds for $n=0$ with $0^0=1$ and $A_0=1$.
 
-The generating function step. $\sum_n A_n(t)\frac{x^n}{n!(1-t)^{n+1}}=\sum_{m\ge0}t^m\sum_n\frac{(mx)^n}{n!}=\sum_{m\ge0}t^me^{mx}=\frac1{1-te^x}$. Replace $x$ by $(1-t)y$: $\sum_nA_n(t)y^n/n!=(1-t)/(1-te^{(1-t)y})$. Both sides have, for each $n$, a rational function of $t$ as the coefficient of $y^n$, so this is an identity of rational functions in $t$.
+Sum over $n$ with the weight $x^n/(n!(1-t)^{n+1})$ and sum over $m$ first: $\sum_n A_n(t)\frac{x^n}{n!(1-t)^{n+1}}=\sum_{m\ge0}t^m\sum_n\frac{(mx)^n}{n!}=\sum_{m\ge0}t^me^{mx}=\frac1{1-te^x}$. Replace $x$ by $(1-t)y$: $\sum_nA_n(t)y^n/n!=(1-t)/(1-te^{(1-t)y})$. Both sides have, for each $n$, a rational function of $t$ as the coefficient of $y^n$, so this is an identity of rational functions in $t$.
 
-The change of variable. Let $E_n(z)=\sum_k\left\langle{n\atop k}\right\rangle z^k$. Then $A_n(t)=t^nE_n(1/t)$. Put $t=1/z$ and $y=zx$: $\sum_nE_n(z)\,x^n/n!=(1-1/z)/(1-z^{-1}e^{(1-1/z)zx})=(z-1)/(z-e^{(z-1)x})$, which is the claim. $\square$
+It remains to pass from $A_n(t)$, which marks a permutation with $k$ descents by $t^{n-k}$, to the polynomial that marks it by $z^k$. Let $E_n(z)=\sum_k\left\langle{n\atop k}\right\rangle z^k$. Then $A_n(t)=t^nE_n(1/t)$. Put $t=1/z$ and $y=zx$: $\sum_nE_n(z)\,x^n/n!=(1-1/z)/(1-z^{-1}e^{(1-1/z)zx})=(z-1)/(z-e^{(z-1)x})$, which is the claim. $\square$
 
 To see the formula give a coefficient, find the coefficient of $x^2/2!$ in $(1-z)/(e^{(z-1)x}-z)$. Put $w=z-1$. Then $e^{wx}-z=-w+wx+w^2x^2/2+w^3x^3/6+\cdots$, so the quotient is $-w/(w(x-1)+w^2x^2/2+\cdots)=1/(1-x-wx^2/2-w^2x^3/6-\cdots)$. The coefficient of $x^2$ is $1+w/2=(1+z)/2$. Multiplying by $2!$ gives $1+z$, which is $E_2(z)$ (row 2 of Table 1). At $z=1$ the quotient is the limit $w\to0$ of $1/(1-x-\cdots)$, which is $1/(1-x)$. The coefficient of $x^n/n!$ is then $n!$, and this is Theorem C5.5.1.3.2(c).
 
 #### The length of a run: the exact step
 
-The first run of a random sequence has length at least $m$ exactly when its first $m$ keys increase, and this gives its mean length as a sum. For the later runs, counting the runs among the first $m$ keys gives an exact formula, and Theorem C5.5.1.3.6 turns it into a generating function. The asymptotic step is separate and comes after the table.
+The first run of a random sequence has length at least $m$ exactly when its first $m$ keys increase, and this gives its mean length as a sum. For the later runs, counting the runs among the first $m$ keys gives an exact formula, and Theorem C5.5.1.3.6 turns it into a generating function. How fast the mean lengths approach 2 is a question about that function, and it needs complex analysis.
 
 **Definition C5.5.1.3.7 (random infinite sequence, TAOCP Section 5.1.3).** A random infinite sequence of distinct numbers is a sequence $a_1,a_2,\ldots$ in which, for every $n$, each of the $n!$ relative orders of $a_1,\ldots,a_n$ has probability $1/n!$. Let $T_k$ be the total length of the first $k$ runs, with $T_0=0$, and let $L_k=E(T_k-T_{k-1})$ be the mean length of the $k$-th run.
 
@@ -196,9 +196,9 @@ Node: 5.1.3-thm-asymptotic · Lean: not yet stated
 
 Table 3 below gives the first four pairs of roots. The main term of $L_n-2$ is $2r_1^{-n}\cos n\theta_1$ with $r_1\approx8.0756$, so the error shrinks by a factor of about 8 at each step, and its sign changes in a pattern set by the angle $\theta_1\approx1.1783$ radians. The roots are simple, as the proof shows. That these are all the roots, with distinct moduli, was checked by computer and by plotting the curves $e^{x-1}\cos y=x$, $e^{x-1}\sin y=y$ for $z=x+iy$, but it is not proved here.
 
-*Proof.* The idea is to subtract the principal part at each pole and to bound the remainder by the distance to the next pole. The residues come first. Put $w=z-1$. At $z=1$ the denominator is $e^w-1-w=w^2/2+w^3/6+\cdots$ and the numerator $z(1-e^{z-1})=-(1+w)(w+w^2/2+\cdots)$, so $L(z)\sim-2/w$: a simple pole with the principal part $-2/(z-1)$. At a root $z_k\ne1$ the denominator has the derivative $e^{z_k-1}-1=z_k-1\ne0$ and the numerator is $z_k(1-z_k)$, so $L(z)\sim-z_k/(z-z_k)$. The functions $2z/(1-z)$ and $z/(z_k-z)$ have the same principal parts, and their coefficients of $z^n$ for $n\ge1$ are $2$ and $z_k^{-n}$. The conjugate root gives $\bar z_k^{-n}$, and $z_k^{-n}+\bar z_k^{-n}=2r_k^{-n}\cos n\theta_k$.
+*Proof.* The idea is to subtract the principal part at each pole and to bound the remainder by the distance to the next pole. The residues come first. Bringing the two terms of Theorem C5.5.1.3.8(c) over a common denominator gives $L(z)=z(1-e^{z-1})/(e^{z-1}-z)$. Put $w=z-1$. At $z=1$ the denominator is $e^w-1-w=w^2/2+w^3/6+\cdots$ and the numerator $z(1-e^{z-1})=-(1+w)(w+w^2/2+\cdots)$, so $L(z)\sim-2/w$: a simple pole with the principal part $-2/(z-1)$. At a root $z_k\ne1$ the denominator has the derivative $e^{z_k-1}-1=z_k-1\ne0$ and the numerator is $z_k(1-z_k)$, so $L(z)\sim-z_k/(z-z_k)$. The functions $2z/(1-z)$ and $z/(z_k-z)$ have the same principal parts, and their coefficients of $z^n$ for $n\ge1$ are $2$ and $z_k^{-n}$. The conjugate root gives $\bar z_k^{-n}$, and $z_k^{-n}+\bar z_k^{-n}=2r_k^{-n}\cos n\theta_k$.
 
-The bound. Let $R_M(z)=L(z)-2z/(1-z)-\sum_{k\le M}\bigl(z/(z_k-z)+z/(\bar z_k-z)\bigr)$. It has no pole in $|z|<r_{M+1}$, so it is analytic in a disk of radius $r_{M+1}$ and its Taylor coefficients are $O(\rho^{-n})$ for every $\rho<r_{M+1}$. Apply the same to $R_{M+1}$, which is analytic in $|z|<r_{M+2}$ with $r_{M+2}>r_{M+1}$: the coefficients of $R_M$ differ from those of $R_{M+1}$ by the two terms $2r_{M+1}^{-n}\cos n\theta_{M+1}$, so they are $O(r_{M+1}^{-n})$. $\square$
+What is left after the principal parts is bounded by the next pole. Let $R_M(z)=L(z)-2z/(1-z)-\sum_{k\le M}\bigl(z/(z_k-z)+z/(\bar z_k-z)\bigr)$. It has no pole in $|z|<r_{M+1}$, so it is analytic in a disk of radius $r_{M+1}$ and its Taylor coefficients are $O(\rho^{-n})$ for every $\rho<r_{M+1}$. Apply the same to $R_{M+1}$, which is analytic in $|z|<r_{M+2}$ with $r_{M+2}>r_{M+1}$: the coefficients of $R_M$ differ from those of $R_{M+1}$ by the two terms $2r_{M+1}^{-n}\cos n\theta_{M+1}$, so they are $O(r_{M+1}^{-n})$. $\square$
 
 For $n=6$ and $M=1$: $r_1^{-6}\approx3.6\times10^{-6}$ and $\cos6\theta_1\approx0.706$, so $2r_1^{-6}\cos6\theta_1\approx5.1\times10^{-6}$, which matches the entry 2.0000050926 of Table 2. The case $n=4$ shows why one pair of roots is not always enough. Here the angle $4\theta_1=4.7132$ is near $3\pi/2=4.7124$, so $\cos4\theta_1\approx0$ and the first pair gives almost exactly 2, namely 2.0000003889. The gap $L_4-2.0000003889\approx3.85\times10^{-5}$ comes from the other pairs: the second pair gives $2.4\times10^{-5}$, and the pairs 2 to 4 together give $3.5\times10^{-5}$.
 
@@ -309,7 +309,7 @@ The first row is symmetric around 3 runs, as Theorem C5.5.1.3.11 says. The other
 
 ### The exercises
 
-Exercises 1 to 5 are about the Eulerian numbers themselves: the alternating-sum formula, its variants and congruences. Exercises 7 and 8 to 11 turn to the number of runs, asking whether it is asymptotically normal and what the first runs of a long sequence look like, and exercises 12 to 14 are about multisets and the symmetry map. Exercises 15 and 16 count alternating runs, and 17 to 22 relate runs to binary sequences, rooks and readings. Exercises 23 to 29 reach the long runs, the roots $z_m$ and some further counts. Exercise 6 is a false proof to be diagnosed.
+Exercises 1 to 5 are about the Eulerian numbers themselves: the alternating-sum formula, its variants and congruences. Exercise 7 asks whether the number of runs is asymptotically normal, exercises 8 to 11 study the lengths of the first runs of a long sequence, and exercises 12 to 14 are about multisets and the symmetry map. Exercises 15 and 16 count alternating runs, and 17 to 22 relate runs to binary sequences, rooks and readings. Exercises 23 and 28 carry the analysis of Theorem C5.5.1.3.9 further, to the long runs and to the size of the roots $z_m$, and exercises 24 to 27 and 29 are further counts. Exercise 6 is a false proof to be diagnosed.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|

@@ -20,23 +20,21 @@ When letters may repeat, the usual product of permutations (apply one, then the 
 
 With it the theory of cycles carries over to multisets. Every arrangement is a product of cycles, two rules on the last letter of each cycle make the product unique, and the cycles with no repeated letter play the role of primes. Each factorization gives a way to count arrangements, and a count can often be made in two ways, once through the columns and once through the primes. The agreement of the two is an identity between sums of binomial coefficients, which the tables below check.
 
-The only tool beyond the definitions is a lemma that says which arrangements are left factors of a given one. Once it is proved, the three main theorems follow in a few lines each.
+The only tool beyond the definitions is a lemma that says which arrangements are left factors of a given one. It turns each question about factorizations into a question about the first cycle, and the factorization theorems are proved by splitting off that cycle and using induction on the length.
 
 ### The ideas
 
-**Two-line form.** Fix a linear order on the letters. Write the multiset in sorted order as the top row and the arrangement under it. The columns are the pairs (top letter, bottom letter). For a multiset, the bottom letters under one top letter keep their left to right order, and the product uses exactly this order.
+A permutation of a set can be read as a map, but an arrangement of a multiset cannot, since a letter that occurs twice does not say which copy it is. The way out is to keep the arrangement with its two-line form. Fix a linear order on the letters, write the multiset in sorted order as the top row, and write the arrangement under it. The columns are the pairs (top letter, bottom letter), and the bottom letters under one top letter keep their left to right order. That order is the only extra information a multiset needs, and the product is built to respect it.
 
-**Intercalation.** To multiply two arrangements, put their two-line forms side by side and sort the columns by top letter, never changing the order of equal tops. So under each letter, the product shows the bottom letters of the first factor, then those of the second. Every law of the product is a consequence of this one rule.
+To multiply two arrangements, put their two-line forms side by side and sort the columns by top letter, never changing the order of equal tops. Under each letter the product then shows the bottom letters of the first factor, followed by those of the second. Every law of the product, associativity and cancellation among them, follows from this one rule.
 
-**Cycles and the walk.** A cycle is the arrangement with the columns $x_1\to x_2\to\cdots\to x_n\to x_1$. To find the shortest left factor of an arrangement that contains a given letter, start at that letter and follow, under each top letter, the first bottom letter not yet used, until the walk comes back. The columns the walk used form a cycle.
+Cycles come next, because a product is only useful if things can be factored. A cycle is the arrangement with the columns $x_1\to x_2\to\cdots\to x_n\to x_1$. To find the shortest left factor of an arrangement that contains a given letter, start at that letter and follow, under each top letter, the first bottom letter not yet used, until the walk comes back; the columns the walk used form a cycle. Everything else rests on this walk. Starting it at the smallest letter, again and again, gives the canonical factorization. Writing the canonical cycles one after another, without parentheses, gives a second arrangement whose adjacent pairs record the columns of the first. And for a cycle with no repeated letter, the walks from its different letters coincide, which is why the factorization into such cycles, the primes, is unique up to the order of factors that share no letter.
 
-**Three theorems.** Starting the walk at the smallest letter gives the canonical factorization. Writing its cycles one after another, without parentheses, gives a second arrangement whose adjacent pairs match the columns of the first. And since walks from different letters of a cycle with no repeated letter coincide, the factorization into primes is unique up to the order of factors that share no letter.
-
-**Counting.** The columns give one count: choose, for each top letter, which bottom letters go under it. The primes give another: arrange prime factors of the right kinds. Equating the two gives the identities.
+The payoff is counting in two ways. The columns give one count: choose, for each top letter, which bottom letters go under it. The primes give another: arrange prime factors of the right kinds. Equating the two gives identities between sums of binomial coefficients that are awkward to prove directly.
 
 ### Definitions, results and proofs
 
-The first definition fixes the objects, and the first theorem counts them.
+Before any product can be defined, the objects have to be fixed and counted.
 
 **Definition C5.5.1.2.1 (multiset and its permutations, TAOCP Section 5.1.2).** A multiset $M$ is a collection of letters in which a letter may occur several times. Write $n_x$ for the number of times that the letter $x$ occurs in $M$, and $n=\sum_x n_x$ for the size. A permutation (also called an arrangement) of $M$ is a word of length $n$ in which each letter $x$ occurs exactly $n_x$ times. The null permutation $\epsilon$ is the word of length $0$, the arrangement of the empty multiset.
 
@@ -54,7 +52,7 @@ This is the multinomial coefficient. It counts the ways to choose the positions 
 
 *Proof.* The idea is to make the letters distinct and then undo the damage. Give each copy of a letter its own subscript. There are $n!$ words that use each subscripted letter once. Erasing the subscripts maps every such word to an arrangement of $M$. The words that map to a given arrangement arise by placing the $n_x$ subscripts of the letter $x$ on its $n_x$ positions, which can be done in $n_x!$ ways, independently for different letters. So every arrangement has exactly $\prod_x n_x!$ preimages, and $n!=(\text{number of arrangements})\cdot\prod_x n_x!$. $\blacksquare$
 
-Now the product itself.
+An arrangement of a multiset cannot be applied to a letter, so the product cannot be composition. It is built instead from the columns of the two-line form.
 
 **Definition C5.5.1.2.3 (two-line form and intercalation, TAOCP Section 5.1.2, eqs. (4) to (5)).** Fix a linear order on the letters. Let $\pi=\pi_1\ldots\pi_n$ be an arrangement of $M$, and let $t_1\le\cdots\le t_n$ be the letters of $M$ in nondecreasing order. The two-line form of $\pi$ has the top row $t_1\ldots t_n$ and the bottom row $\pi_1\ldots\pi_n$. Its columns are the pairs $(t_i,\pi_i)$. For a letter $x$ the group $G_x(\pi)$ is the word of the bottom letters under the top letter $x$, read from left to right. The intercalation $\alpha\star\beta$ of an arrangement $\alpha$ of $M_1$ and an arrangement $\beta$ of $M_2$ is the arrangement whose two-line form is found by putting the columns of $\alpha$ and the columns of $\beta$ side by side and sorting them by the top letter, with equal top letters keeping their order (a stable sort).
 
@@ -144,7 +142,7 @@ For $\pi=$ `bdcabcab` the smallest letter is $a$ and $\gamma_a=(b\,c\,c\,a)$. Th
 
 Uniqueness, by induction on $n$. For $n=0$ the only representation is the empty one. Let $\pi=\gamma_1\star\cdots\star\gamma_t$ be a representation with the stated conditions and $n>0$. All the letters of the product are at least $y_1$, because $y_1\le y_i$ and $y_i<x_{ij}$. So $y_1$ is the smallest letter of $\pi$. The first cycle is a left factor of $\pi$ of the form $(x_{11}\ldots x_{1n_1}\,y_1)$ with $x_{1j}\ne y_1$. By Lemma C5.5.1.2.7(d) it equals $\gamma_{y_1}$. By the left cancellation of Theorem C5.5.1.2.4(d), the product of the other cycles is the $\rho$ above, and the induction shows that its representation is unique. $\blacksquare$
 
-The canonical cycles can be written out in a row, and the result is again an arrangement, with a remarkable property.
+The canonical cycles can be written out in a row, and the result is again an arrangement, whose adjacent pairs record the columns of the first.
 
 **Theorem C5.5.1.2.9 (the columns and the adjacent pairs, TAOCP Section 5.1.2, Theorem B).** For an arrangement $\pi$ with the canonical factorization $\gamma_1\star\cdots\star\gamma_t$ of Theorem C5.5.1.2.8, let $\pi'$ be the word found by writing the cycles one after another, as words $x_{i1}\ldots x_{in_i}y_i$, with no parentheses and no product signs. Then $\pi\mapsto\pi'$ is a one-to-one map of the arrangements of a multiset $M$ onto the arrangements of $M$, and: (a) $\pi$ and $\pi'$ have the same first letter. (b) For all letters $x<y$, the number of columns with top letter $y$ and bottom letter $x$ in the two-line form of $\pi$ is equal to the number of positions $i$ with $\pi'_i=y$ and $\pi'_{i+1}=x$.
 
@@ -280,7 +278,7 @@ Node: 5.1.2-cor-columns · Lean: not yet stated
 
 The first count chooses the columns. The second uses the primes $(a\,b)$, $(a\,c)$, $(b\,c)$, $(a\,b\,c)$ and $(a\,c\,b)$ and Theorem C5.5.1.2.14. That the two agree is an identity between sums of products of binomial coefficients, which would be tedious to prove directly.
 
-Take $(A,B,C)=(3,3,4)$ and $m=1$. Formula (1) gives $\binom31\binom{3}{2}\binom{4}{2}=3\cdot3\cdot6=54$. In formula (2), the term $k=0$ is $5!/(1!\,2!\,2!\,0!\,0!)=30$ and the term $k=1$ is $4!/(0!\,1!\,1!\,1!\,1!)=24$, and $30+24=54$. For $(A,B,C)=(4,3,5)$ and $m=1$, formula (1) gives $\binom41\binom{3}{2}\binom{5}{2}=4\cdot3\cdot10=120$. In formula (2), the term $k=0$ has $p=1$, $q=3$, $r=2$, $u=0$, $v=0$ and is $6!/(1!\,3!\,2!)=60$, and the term $k=1$ has $p=0$, $q=2$, $r=1$, $u=1$, $v=1$ and is $5!/(2!\,1!\,1!\,1!)=60$. The sum is $120$. The second example has a sum with two nonzero terms of equal size, which makes a good test that no term was dropped.
+Take $(A,B,C)=(3,3,4)$ and $m=1$. Formula (1) gives $\binom31\binom{3}{2}\binom{4}{2}=3\cdot3\cdot6=54$. In formula (2), the term $k=0$ is $5!/(1!\,2!\,2!\,0!\,0!)=30$ and the term $k=1$ is $4!/(0!\,1!\,1!\,1!\,1!)=24$, and $30+24=54$. For $(A,B,C)=(4,3,5)$ and $m=1$, formula (1) gives $\binom41\binom{3}{2}\binom{5}{2}=4\cdot3\cdot10=120$. In formula (2), the term $k=0$ has $p=1$, $q=3$, $r=2$, $u=0$, $v=0$ and is $6!/(1!\,3!\,2!)=60$, and the term $k=1$ has $p=0$, $q=2$, $r=1$, $u=1$, $v=1$ and is $5!/(2!\,1!\,1!\,1!)=60$. The sum is $120$.
 
 *Proof.* Counts by columns. Let $\pi$ be an arrangement with no column $(x,x)$ and $m$ columns $(a,b)$. Write $n_{xy}$ for the number of columns $(x,y)$. The top letter $a$ occurs $A$ times, so $n_{ab}+n_{ac}=A$ and $n_{ab}=m$, hence $n_{ac}=A-m$. The bottom letter $b$ occurs $B$ times, so $n_{ab}+n_{cb}=B$, hence $n_{cb}=B-m$. Then $n_{ca}=C-n_{cb}=C-B+m$, from the top letter $c$. The bottom letter $a$ occurs $A$ times, so $n_{ba}=A-n_{ca}=A+B-C-m$. Finally $n_{bc}=B-n_{ba}=C-A+m$. So all nine counts are fixed by $A,B,C,m$. Under the top letters $a$ choose which of the $A$ columns have the bottom letter $b$ ($\binom Am$ ways, the others get $c$). Under the top letters $b$ choose which of the $B$ columns have the bottom letter $c$ ($\binom{B}{C-A+m}$ ways, the others get $a$). Under the top letters $c$ choose which of the $C$ columns have the bottom letter $b$ ($\binom{C}{B-m}$ ways, the others get $a$). The three choices are independent and different choices give different arrangements. This is formula (1).
 
@@ -415,7 +413,7 @@ The cutting loop reads each letter of $\omega$ once, and the smallest letter of 
 
 ### The exercises
 
-Exercises 1 to 3 are drill on the laws of the product, and 4 and 5 ask for the canonical factorization and the theorem of the columns in variants. Exercises 6, 7, 12 and 13 are counts by columns and pairs, in the style of Corollary C5.5.1.2.10. Exercises 8 to 11 and 15 turn to factorizations and cycles, and exercise 14 gives the inverse of an arrangement. Exercises 16 to 18 treat the inversions of a multiset, which extends Section 5.1.1, and exercises 19 to 24 reach the Möbius function, the master theorem of MacMahon and further counts. No solutions are yet published in X3.
+Exercises 1 to 3 are drill on the laws of the product, and 4 and 5 ask for the canonical factorization and the theorem of the columns in variants. Exercises 6, 7, 12 and 13 are counts by columns and pairs, in the style of Corollary C5.5.1.2.10. Exercises 8 to 11 and 15 turn to factorizations and cycles, and exercise 14 gives the inverse of an arrangement. Exercises 16 to 18 treat the inversions of a multiset, which extends Section 5.1.1, and exercises 19 to 24 reach the Möbius function, the master theorem of MacMahon and further counts.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|

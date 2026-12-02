@@ -19,8 +19,6 @@ An inversion of a permutation is a pair of entries that are out of order: a larg
 
 Section 5.1.1 gets it in three moves. A table of $n$ small numbers, one for each value, codes the permutation and adds up to the number of inversions. Because the entries of the table can be chosen independently, the count of permutations with exactly $k$ inversions has a product for its generating function, and from the product come an exact formula, a mean, a variance and a normal limit. Finally the inversions are set beside the index of MacMahon, a second statistic with the same distribution and a symmetric joint distribution with the first.
 
-The book prints one table of the counts, for $n\le6$, and states its formulas with little derivation. Here every formula is proved, and the tables run longer.
-
 ### The ideas
 
 For each value $j$, count the entries that are larger than $j$ and stand to the left of $j$. The list $b_1\ldots b_n$ of these counts is the inversion table. The entry $b_j$ lies between $0$ and $n-j$, since only $n-j$ values are larger than $j$, and the sum of the entries is the number of inversions, because every inversion is counted once, at its smaller entry.
@@ -29,11 +27,11 @@ The coding is one to one. Given a table with $0\le b_j\le n-j$, insert the value
 
 The analysis then has two stages, kept apart because they use different tools. The first stage is exact. It turns the product into a recurrence for the counts, a formula with about $1.6\sqrt k$ terms, the mean and the variance, and no limit is taken. The second stage lets $n$ grow: the number of inversions is a sum of independent bounded terms whose spread is far larger than any one of them, so a normal limit holds, and for a fixed $k$ the leading term of the count can be read from the first term of the exact formula.
 
-The index of a permutation is the sum of the positions $j$ with $a_j>a_{j+1}$. It does not look like the number of inversions, yet sorting $n$-tuples of integers by a stable sort shows that the two statistics have the same generating function. The pair of them is symmetric, which is a finer statement.
+The index of a permutation is the sum of the positions $j$ with $a_j>a_{j+1}$. It does not look like the number of inversions, yet sorting $n$-tuples of integers by a stable sort shows that the two statistics have the same generating function. A finer statement holds as well: the number of permutations with $p$ inversions and index $q$ equals the number with $q$ inversions and index $p$.
 
 ### Definitions, results and proofs
 
-Everything in the section hangs on one definition, which names the objects and fixes the table.
+An inversion is a pair of positions, but the table that codes a permutation counts them by value, so the definition fixes both.
 
 **Definition C5.5.1.1.1 (inversion and inversion table, TAOCP Section 5.1.1).** Let $a_1a_2\ldots a_n$ be a permutation of $\{1,\ldots,n\}$. An inversion is a pair of positions $i<k$ with $a_i>a_k$. The inversion table is the list $b_1b_2\ldots b_n$, where $b_j$ is the number of entries to the left of the entry $j$ that are larger than $j$. The number of inversions is $\operatorname{inv}(a)$.
 
@@ -65,7 +63,7 @@ The inverse of a permutation will be needed next, both because the table is inde
 
 Node: 5.1.1-def-inverse · Lean: not yet stated
 
-The inverse tells for each value where it stands: $a'_j$ is the position of the value $j$ in $a$. Hence the inverse of the inverse is $a$. The two quantities $b_j$, an entry count by value, and $a'_j$, a position by value, are both indexed by the value, which is why the inverse and the table are so often used together.
+The inverse tells for each value where it stands: $a'_j$ is the position of the value $j$ in $a$. Hence the inverse of the inverse is $a$. The two quantities $b_j$, an entry count by value, and $a'_j$, a position by value, are both indexed by the value.
 
 For $a=4\,7\,2\,6\,1\,5\,3$ the value $1$ stands at position $5$, the value $2$ at position $3$, and so on, so $a'=5\,3\,7\,1\,6\,4\,2$. Going back, the value $1$ stands at position $4$ of $a'$, the value $2$ at position $7$, the value $3$ at position $2$, and so on, which returns $4\,7\,2\,6\,1\,5\,3$. For the smaller permutation $2\,5\,1\,4\,3$ the inverse is $3\,1\,5\,4\,2$.
 
@@ -91,7 +89,7 @@ A picture of the same fact is the board of dots. Put a dot in row $i$ and column
 
 #### The generating function step
 
-The first question about the distribution is exact: how many permutations of $n$ elements have $k$ inversions? Write $I_n(k)$ for that number. The theorem of Rodrigues says that it is the coefficient of $z^k$ in a product of $n$ simple polynomials. The product then gives a recurrence and a symmetry, a classical series for $\prod(1-z^m)$ turns it into a sum of binomial coefficients with about $1.6\sqrt k$ terms, and the product form of the probability generating function gives the mean and the variance. Each of these is an identity between power series, and no limit is taken; the limits come under the next heading.
+The first question about the distribution is exact: how many permutations of $n$ elements have $k$ inversions? Write $I_n(k)$ for that number. Since the entries of the inversion table are free, the answer is the coefficient of $z^k$ in a product of $n$ simple polynomials, and every exact fact below is read off that product as an identity between power series.
 
 **Theorem C5.5.1.1.5 (Rodrigues, TAOCP Section 5.1.1, eqs. (6) to (8)).** Let $I_n(k)$ be the number of permutations of $\{1,\ldots,n\}$ with $k$ inversions and $G_n(z)=\sum_kI_n(k)z^k$. Then $$G_n(z)=(1+z+\cdots+z^{n-1})\cdots(1+z)(1)=\prod_{m=1}^{n}\frac{1-z^m}{1-z},$$ and $I_n\!\left(\binom n2-k\right)=I_n(k)$ for all $k$.
 
@@ -187,7 +185,7 @@ Node: 5.1.1-thm-normal · Lean: not yet stated
 
 The average number of inversions is about $n^2/4$ and the spread is about $n^{3/2}/6$. So the spread is small against the mean for large $n$, but large against the number of entries. For a fixed $k$ the number of permutations with $k$ inversions grows like a polynomial of degree $k$ in $n$.
 
-For $n=10$ the mean is $22.5$ and $s_{10}=\sqrt{10\cdot25\cdot9/72}=\sqrt{31.25}\approx5.590$. The exact value of $P(X_{10}\le18)$ is $0.2422$, and the normal value with the correction of one half is $\Phi\bigl((18.5-22.5)/5.590\bigr)=0.2371$, so the normal curve is already within $0.005$ at $n=10$. For the second claim take $k=3$ and $n=100$: the exact count is $I_{100}(3)=\binom{101}3-100=166550$, against $100^3/3!\approx166666.7$, a ratio of $0.9993$.
+For $n=10$ the mean is $22.5$ and $s_{10}=\sqrt{10\cdot25\cdot9/72}=\sqrt{31.25}\approx5.590$. The exact value of $P(X_{10}\le18)$ is $0.2422$, and the normal value with the correction of one half is $\Phi\bigl((18.5-22.5)/5.590\bigr)=0.2371$. The gap of about $0.005$ at $m=18$ is the largest over all $m$, so the normal curve is already a fair guide at $n=10$. For the second claim take $k=3$ and $n=100$: the exact count is $I_{100}(3)=\binom{101}3-100=166550$, against $100^3/3!\approx166666.7$, a ratio of $0.9993$.
 
 *Proof.* The number $X_n$ is the sum of the $n$ independent numbers $b_1,\ldots,b_n$, where $b_j$ is uniform on $\{0,\ldots,n-j\}$. Each centered number satisfies $|b_j-Eb_j|\le n$. From Theorem C5.5.1.1.8, $s_n^2=n(2n+5)(n-1)/72=\frac{n^3}{36}\bigl(1+\frac3{2n}-\frac5{2n^2}\bigr)$, so $s_n\sim n^{3/2}/6$ and $s_n/n\to\infty$. Fix $\varepsilon>0$. For $n$ large, $\varepsilon s_n>n$, so the event $|b_j-Eb_j|>\varepsilon s_n$ is empty for all $j$. Hence the sum in the condition of Lindeberg is zero for large $n$, and the central limit theorem of Lindeberg for triangular arrays gives the normal limit. For the second claim, the formula of Theorem C5.5.1.1.7 holds for $n\ge k$. Its first term is $\binom{n+k-2}{k}=n^k/k!+O(n^{k-1})$. Every other term is $O(n^{k-2})$, and the number of terms does not depend on $n$. So $I_n(k)=n^k/k!+O(n^{k-1})$. $\blacksquare$
 
@@ -209,11 +207,11 @@ Table 5 has two parts. The first compares $P(X_{10}\le m)$, computed exactly fro
 | 100 | 4949 | 0.9898 | 166550 | 0.9993 | 4244525 | 1.0187 |
 | 1000 | 499499 | 0.9990 | 166665500 | 1.0000 | 41749457750 | 1.0020 |
 
-The ratios tend to $1$, but slowly for the larger $k$, because the neglected terms are only one power of $n$ smaller. The same slowness shows in the variance: its ratio to $n^3/36$ is $1+3/(2n)-5/(2n^2)$, which is $1.1250$ for $n=10$, $1.0148$ for $n=100$ and $1.0015$ for $n=1000$.
+The ratios tend to $1$ at the rate $1/n$, and the proof says why. The first term $\binom{n+k-2}k$ equals $\frac{n^k}{k!}\bigl(1+\frac{k(k-3)}{2n}+O(n^{-2})\bigr)$, and the other terms are $O(n^{k-2})$, so the ratio is $1+k(k-3)/(2n)+O(n^{-2})$. That is $1-1/n$ for $k=2$ and $1+2/n$ for $k=4$, which is why these columns approach $1$ from below and from above, while for $k=3$ the term in $1/n$ vanishes and the column is closest to $1$. The variance converges at the same rate: its ratio to $n^3/36$ is $1+3/(2n)-5/(2n^2)$, which is $1.1250$ for $n=10$, $1.0148$ for $n=100$ and $1.0015$ for $n=1000$.
 
 #### The index and the second statistic
 
-The number of inversions is not the only natural measure of disorder. A cruder one looks only at neighbours, and weighs each descent by its position.
+The number of inversions is not the only natural measure of disorder. A second one looks only at neighbours, and weighs each descent by its position.
 
 **Definition C5.5.1.1.10 (the index of a permutation, TAOCP Section 5.1.1).** A descent of the permutation $a_1\ldots a_n$ is a position $j$ with $1\le j<n$ and $a_j>a_{j+1}$. The index of $a$, written $\operatorname{ind}(a)$, is the sum of its descents. The generating function of the index is $H_n(z)=\sum_az^{\operatorname{ind}(a)}$, summed over the $n!$ permutations of $\{1,\ldots,n\}$.
 
@@ -297,7 +295,7 @@ The distance from $123$ to $321$ is $3=\binom32$, and $D(123,321)=3$, since all 
 
 ### Algorithms and programs
 
-The coding of Theorem C5.5.1.1.2 is useful only if both directions can be computed fast. The first algorithm goes from a permutation to its table, and the surprise is that this can be done in $O(n\log n)$ steps, although the table has $n$ entries that each count over a quadratic set of pairs.
+The coding of Theorem C5.5.1.1.2 is most useful when both directions can be computed fast. The first algorithm goes from a permutation to its table, and the surprise is that this takes only $O(n\log n)$ steps, although there may be about $n^2/2$ inversions to count.
 
 **Algorithm C5.5.1.1.14 (the inversion table by merging, added by C5).** Input: a permutation $a_1\ldots a_n$ in a work array $w$. Output: the table $b_1\ldots b_n$, and $w$ sorted.
 
@@ -388,7 +386,7 @@ The invariant is that when the loop is at $j$, the counter $c$ holds the number 
 
 ### The exercises
 
-Start with exercises 1 and 3, which are drill on the table and its complement, and exercise 4, which is Algorithm C5.5.1.1.15 as a programming task. Exercise 6 is the faster method for the table that the merging algorithm answers, and exercises 7 to 9 vary the table, replacing the count of larger entries on the left by other counts and asking for their bounds. Exercises 14 to 16 prove the identities of Euler and Franklin that Theorem C5.5.1.1.7 used without proof, and exercises 17 and 22 to 27 are the route to the index and to the construction of Foata and Schützenberger; exercise 25 supplies the map $f$ that the proof of Theorem C5.5.1.1.12 assumes. Exercise 29 asks about the inversions of a product of permutations and is a good test of whether Theorem C5.5.1.1.4 is understood.
+Start with exercises 1 and 3, which are drill on the table and its complement, and exercise 4, which is Algorithm C5.5.1.1.15 as a programming task. Exercise 6 is the faster method for the table that the merging algorithm answers, Exercise 7 varies the table, replacing the count of larger entries on the left by other counts and asking for their bounds, and exercises 8 and 9 relate the tables of a permutation and of its inverse and use them to describe involutions. Exercises 14 to 16 prove the identities of Euler and Franklin that Theorem C5.5.1.1.7 used without proof, and exercises 17 and 22 to 27 are the route to the index and to the construction of Foata and Schützenberger; exercise 25 supplies the map $f$ that the proof of Theorem C5.5.1.1.12 assumes. Exercise 29 compares the inversions of a product of two permutations with those of its factors.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
