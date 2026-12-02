@@ -1,7 +1,5 @@
 # The table of black boxes and the table of errata
 
-This chapter describes two tables that come with each release of the handbook. The table of black boxes lists the results that the handbook uses without proof. The table of errata lists the errors in TAOCP that the project has found, with the state of each one. Both tables are part of the learner kit (spec 11.6, items 2 and 7).
+A reader who trusts a book needs to know where the trust rests, and the handbook can fall short of a complete argument in two places. It may use a result without proof, because the proof lies outside what its volumes teach; and the book it follows may, like any long book, print a claim that a careful check shows to be false. Every release of the handbook therefore comes with two tables. The table of black boxes lists the results that the handbook uses without proof, so that you know which conclusions are conditional. The table of errata lists the errors in TAOCP that the project has found, with the state of each one. Both belong to the learner kit (spec 11.6, items 2 and 7).
 
-Section 6.1 explains what a black box is and why there are few of them. Section 6.2 describes the table of black boxes. Section 6.3 lists the first rows that the project expects. Section 6.4 describes the table of errata and the rule that decides when an erratum becomes public. Section 6.5 says how both tables are made and how a reader checks that a table is current.
-
-At milestone S1 both tables are empty. The examples use invented rows, and each example says so.
+A program writes both tables from records, so a reader can check either one against its sources. Both are empty for now, so the examples use invented rows, and each example says so.

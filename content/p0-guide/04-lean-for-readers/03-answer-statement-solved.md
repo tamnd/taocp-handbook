@@ -4,12 +4,12 @@ sources: [Knu97]
 requires: []
 level: guide
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## What answer, statement and solved mean
 
-Every exercise of TAOCP with formal content gets a namespace with up to three names: `answer`, `statement` and `solved`. Each name makes one promise to a reader. This section says what each promise is and what it is not.
+A proof is worth exactly as much as the claim it proves. Every exercise of TAOCP with formal content gets a namespace with up to three names, `answer`, `statement` and `solved`, and each name makes one promise to the reader; once you know the three promises, and what none of them covers, you know how far a Lean file deserves your trust.
 
 ### The three names
 
@@ -19,7 +19,7 @@ Every exercise of TAOCP with formal content gets a namespace with up to three na
 | `statement` | the problem file | a `Prop`: the claim of the exercise, with `answer` in it | the claim says what the book says |
 | `solved` | the solution file | `theorem solved : statement` | the Lean kernel checked a proof of the claim |
 
-The kind of the exercise (Section 2.5) fixes which names occur:
+Which names occur depends on the kind of the exercise (Section 2.5):
 
 | Kind | `answer` | `statement` | `solved` |
 |---|---|---|---|
@@ -32,21 +32,23 @@ The kind of the exercise (Section 2.5) fixes which names occur:
 
 ### The promise of `statement`
 
-A statement is a precise claim. It can be wrong in two ways. It can be false, and then no proof exists. Or it can be true but say something other than the book. The second error is the dangerous one, because a proof does not find it. A proof of a wrong statement is a correct proof of the wrong thing.
+A statement is a precise claim, and it can go wrong in two ways. It can be false, and then no proof exists. Or it can be true but say something other than the book. The second failure is the dangerous one, because a proof does not reveal it: a proof of the wrong statement is a correct proof of the wrong thing.
 
-So each statement goes through the fidelity battery before its status becomes `faithful` (spec 06.6, and Section 5.4 of this guide). Only after that does the promise hold. The statement is then pinned. If it changes, its status goes back to `stated`, and the battery runs again.
+For that reason each statement goes through the fidelity battery before its status becomes `faithful` (spec 06.6, and Section 5.4 of this guide), and only then does the promise hold. The statement is then pinned. If it changes, its status goes back to `stated` and the battery runs again.
 
-**Example P0.4.17.** An exercise asks to prove a fact for every byte size of MIX. A statement that proves it only for byte size 64 is weaker than the book. Check F1 looks for a parameter that the book lets vary but the statement fixes.
+A weakened statement usually looks faithful at first sight, and the simplest way to weaken one is to fix what the book lets vary.
 
-**Example P0.4.18.** An exercise asks to prove a bound $a_n \le 2^n$ for $n \ge 1$. A statement with the hypothesis $n \ge 1$ and the extra hypothesis $n \le 10$ is true and easy, but it is not the book's claim. Check F5 catches this: a model writes the Lean statement back in English, and a second reader compares the two.
+**Example P0.4.17.** Suppose an exercise asks for a proof of a fact for every byte size of MIX. A statement that proves it only for byte size 64 is weaker than the book. Check F1 looks for exactly this, a parameter that the book lets vary and the statement fixes.
+
+**Example P0.4.18.** An extra hypothesis is harder to spot than a fixed parameter. Suppose an exercise asks for a proof of the bound $a_n \le 2^n$ for $n \ge 1$. A statement with the hypothesis $n \ge 1$ and the extra hypothesis $n \le 10$ is true and easy, but it is not the book's claim. A proof cannot show this, but check F5 can: a model writes the Lean statement back in English, and a second reader compares the two.
 
 ### The promise of `answer`
 
-For K2 to K4 and K8, the `answer` is the value that the exercise asks for. The battery checks it in three ways. F2 computes small cases by brute force and compares. F3 compares with Knuth's answer in the book. F4 checks that the answer is in closed form: it uses only an allowed list of functions, and it does not just repeat the quantity that it should give.
+For K2 to K4 and K8, the `answer` is the value that the exercise asks for, and the battery tests it three ways. F2 computes small cases by brute force and compares them. F3 compares the answer with Knuth's. F4 checks that the answer is in closed form: it may use only an allowed list of functions, and it may not merely repeat the quantity that it should give.
 
-**Example P0.4.19.** For the quantity $\sum_{0 \le k \le n} k\binom{n}{k}$, the answer $n2^{n-1}$ is in closed form. The answer `fun n => ∑ k ∈ Finset.range (n + 1), k * n.choose k` is true but empty: it is the quantity itself. F4 rejects it.
+**Example P0.4.19.** For the quantity $\sum_{0 \le k \le n} k\binom{n}{k}$, the answer $n2^{n-1}$ is in closed form. The answer `fun n => ∑ k ∈ Finset.range (n + 1), k * n.choose k` is true but empty, since it is the quantity itself, and F4 rejects it.
 
-**Example P0.4.20.** For a K2 exercise, the answer is `true` or `false`. Take the claim "if $n$ is prime, then $2^n - 1$ is prime". The statement has the form
+**Example P0.4.20.** An exercise of kind K2 asks whether a claim holds, so its answer is `true` or `false`, and the statement has to work for either value. Take the claim "if $n$ is prime, then $2^n - 1$ is prime". The statement has the form
 
 ```lean
 def answer : Bool := false
@@ -54,14 +56,16 @@ def statement : Prop :=
   (∀ n : ℕ, Nat.Prime n → Nat.Prime (2 ^ n - 1)) ↔ answer = true
 ```
 
-The answer is `false`, because $2^{11} - 1 = 2047 = 23 \cdot 89$. The statement is then "the claim is equivalent to `false = true`", which says that the claim is false. A proof of `solved` must show this, for example with the counterexample $n = 11$.
+The answer is `false`, because $2^{11} - 1 = 2047 = 23 \cdot 89$. The statement then reads "the claim is equivalent to `false = true`", which says that the claim is false, and a proof of `solved` must show this, for example with the counterexample $n = 11$.
 
 ### The promise of `solved`
 
-`solved` is a theorem in the solution file. Lean has checked it. Its type is exactly `statement`, so the proof proves the claim with the answer in it. A proof that uses a value other than `answer` does not type check.
+`solved` is a theorem in the solution file, and Lean has checked it. Its type is exactly `statement`, so the proof proves the claim with the answer in it; a proof that used any other value than `answer` would not type check.
 
-The promise has one more condition: the proof uses only the standard axioms. Section 4.4 shows how to check this. A proof that uses compiled evaluation is `proved-native` (Section 4.5). A proof that takes a published result as a hypothesis is `proved-mod` (Section 4.6). The handbook and the site never call these two just "proved".
+One more condition belongs to the promise: the proof uses only the standard axioms. Section 4.4 shows how to check this. A proof that uses compiled evaluation has the status `proved-native` (Section 4.5), and a proof that takes a published result as a hypothesis has the status `proved-mod` (Section 4.6). The handbook and the site never call these two just "proved".
+
+The wording of a page of the handbook follows from these promises.
 
 **Example P0.4.21.** When the status of an exercise is `proved`, the handbook prints the Lean statement and a link to the solution file. You can read the statement, look up the axioms, and trust the result as far as you trust the Lean kernel and the fidelity checks.
 
-**Example P0.4.22.** When the status is `stated`, there is a statement and no proof. The handbook may still give a proof in words. The text then says that the Lean proof is not done, and it never says "proved in Lean" (spec 11.3).
+**Example P0.4.22.** When the status is `stated`, there is a statement and no proof. The handbook may still give a proof in words, but then the text says that the Lean proof is not done, and it never says "proved in Lean" (spec 11.3).
