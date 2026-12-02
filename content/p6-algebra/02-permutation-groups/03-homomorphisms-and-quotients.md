@@ -71,7 +71,7 @@ Lean: `QuotientGroup.quotientKerEquivRange` is the isomorphism of $G/\ker\varphi
 
 **Example P6.2.108 ($A_4/V \cong \mathbb{Z}/3$).** The restriction of $\rho$ to $A_4$ has the kernel $V$, since $V \subseteq A_4$. The image has $12/4 = 3$ elements, so it is a subgroup of $S_3$ of order $3$, which is $A_3$, and $A_4/V \cong \mathbb{Z}/3$.
 
-**Example P6.2.109 (units modulo a product).** Let $\gcd(m, n) = 1$. The map $(\mathbb{Z}/mn)^{\times} \to (\mathbb{Z}/m)^{\times} \times (\mathbb{Z}/n)^{\times}$, $x \mapsto (x \bmod m, x \bmod n)$, is a homomorphism. Its kernel is the set of the $x$ with $m \mid x - 1$ and $n \mid x - 1$, which is $mn \mid x - 1$, so $x = 1$. So it is injective. For $m = 3$ and $n = 7$ both sides have $12$ elements, and the map is an isomorphism. Chapter 5 shows this for all coprime $m$ and $n$.
+**Example P6.2.109 (units modulo a product).** Let $\gcd(m, n) = 1$. The map $(\mathbb{Z}/mn)^{\times} \to (\mathbb{Z}/m)^{\times} \times (\mathbb{Z}/n)^{\times}$, $x \mapsto (x \bmod m, x \bmod n)$, is a homomorphism. Its kernel is the set of the $x$ with $m \mid x - 1$ and $n \mid x - 1$, which is $mn \mid x - 1$, so $x = 1$. So it is injective. For $m = 3$ and $n = 7$ both sides have $12$ elements, and the map is an isomorphism. The map is an isomorphism for all coprime $m$ and $n$, by the Chinese remainder theorem, which Example P6.3.102 meets for $m = 4$ and $n = 9$.
 
 Up to isomorphism, every group is a group of permutations.
 

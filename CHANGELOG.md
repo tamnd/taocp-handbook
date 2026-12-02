@@ -75,6 +75,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - Chapters 1 to 3 of P0 are rewritten in the voice of a mathematics text.
 
 ### Fixed
+- Part P6 no longer points to chapters it does not have.
 - The remark of the solution of Exercise 4.3.3-5 separates the bound it derives from the sharper bound (21) of Section 4.3.3.
 - The exercise table of Section 3.2.1.2 names the Lean statements of exercises 1 to 4.
 
