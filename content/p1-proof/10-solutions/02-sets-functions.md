@@ -40,7 +40,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 **Exercise 2.2-5.** Let $f(a) = f(a')$. Then $g(f(a)) = g(f(a'))$, so $a = a'$ since $g \circ f$ is injective. For an example with $g$ not injective, take $A = \{1\}$, $B = \{1, 2\}$, $C = \{1\}$, $f(1) = 1$, $g(1) = g(2) = 1$.
 
-**Exercise 2.2-6.** Suppose $f is not injective. There are $a \ne a'$ with $f(a) = f(a')$. Take $S = \{a\}$ and $S' = \{a'\}$. Then $S \cap S' = \emptyset$, so $f(S \cap S') = \emptyset$, but $f(S) \cap f(S') = \{f(a)\} \ne \emptyset$. So equality for all $S$ and $S'$ fails. By contraposition, equality for all pairs implies that $f$ is injective.
+**Exercise 2.2-6.** Two points with one image give two disjoint sets whose images meet. Suppose $f$ is not injective. There are $a \ne a'$ with $f(a) = f(a')$. Take $S = \{a\}$ and $S' = \{a'\}$. Then $S \cap S' = \emptyset$, so $f(S \cap S') = \emptyset$, but $f(S) \cap f(S') = \{f(a)\} \ne \emptyset$. So equality for all $S$ and $S'$ fails. By contraposition, equality for all pairs implies that $f$ is injective.
 
 **Exercise 2.2-7.** For $a \in A$: $a \in f^{-1}(\overline{T})$ iff $f(a) \in B \setminus T$ iff $f(a) \notin T$ iff $a \notin f^{-1}(T)$ iff $a \in \overline{f^{-1}(T)}$.
 

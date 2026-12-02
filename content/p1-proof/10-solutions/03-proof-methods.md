@@ -58,7 +58,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 **Exercise 3.3-2.** If $n = 2k$ then $n^2 + n = 2(2k^2 + k)$. If $n = 2k + 1$ then $n + 1 = 2(k + 1)$ and $n^2 + n = n(n + 1)$ is even. For $n^3 - n = (n - 1) n (n + 1)$ one of the three factors is a multiple of $3$: the remainders of $n - 1$, $n$, $n + 1$ mod $3$ are three consecutive values of a cycle, and one of them is $0$.
 
-**Exercise 3.3-3.** The error is the step "divide by $a - b$", since $a - b = 0$. A similar false proof of $0 = 1$ hides the zero in the same way: let $a = b$. Then $(a - b) \cdot 1 = 0 = (a - b) \cdot 0$, and "dividing by $a - b$" gives $1 = 0$.
+**Exercise 3.3-3.** The error is the step "divide by $a - b$", since $a - b = 0$. In a false proof of $0 = 1$ the zero can hide inside a logarithm: $1^0 = 1^1$, so taking logarithms gives $0 \cdot \log 1 = 1 \cdot \log 1$, and "comparing the exponents", which is dividing by $\log 1$, gives $0 = 1$. The error is the same division, since $\log 1 = 0$.
 
 **Exercise 3.3-4.** The claim is unchanged by the exchange of $a$ and $b$, so wlog $a \le b$. Then $\max(a, b) = b$ and $|a - b| = b - a$, so $(a + b + |a - b|)/2 = (a + b + b - a)/2 = b$.
 
