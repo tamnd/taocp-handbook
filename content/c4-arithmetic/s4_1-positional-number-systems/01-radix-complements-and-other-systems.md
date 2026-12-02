@@ -17,7 +17,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 A machine word is a string of digits, and the first question of arithmetic is what number such a string stands for. Positional notation answers it with a polynomial in the radix, and that answer leaves a surprising amount of freedom: the radix may be $10$, $2$, negative, complex or different at each place, the digits need not start at $0$, and a negative number can be held by a sign, by a complement, or by no extra mark at all. Section 4.1 of TAOCP surveys these choices. The usual ones are the radix $b$ with digits $0,\ldots,b-1$ and the three ways to hold a sign in a word. The unusual ones show that nothing is forced. The radix $-2$ needs no sign, the radix $2i$ writes every complex number with the digits $0$ to $3$, the radix $i-1$ writes every Gaussian integer with the digits $0$ and $1$, and balanced ternary, with the digits $-1$, $0$, $1$, makes the sign and the rounding of a number easy to read.
 
-Each system is useful only if every number of its kind has a string, and a known number of strings, so the proofs here settle existence and uniqueness, and each conversion becomes a short algorithm with an invariant, a hand run and a cost. The tools are the integer division of P2 and, for the radix $i-1$, a little of the Gaussian integers. Exercises 4.1-1 to 4.1-34 belong to this section.
+A system is useful only if every number of its kind has a string, and only one, so existence and uniqueness are the theorems, and the proof of existence is in each case a conversion algorithm. The reader needs the integer division of P2 and, for the radix $i-1$, a little about the Gaussian integers.
 
 ### The ideas
 
@@ -25,7 +25,7 @@ A string of digits is a polynomial evaluated at the radix: $a_m\ldots a_0$ stand
 
 The last digit decides everything. In the sum, every term except $a_0$ is a multiple of $b$, so $a_0\equiv n\pmod{|b|}$, and once $a_0$ is removed the rest of the string is a string for $(n-a_0)/b$. All the conversion algorithms below are this one remark, repeated.
 
-A complement notation is arithmetic modulo a power of the radix. In a word of $p$ digits, ten's complement works modulo $10^p$ and nines' complement modulo $10^p-1$, and the negative of $x$ is the word that gives $0$ when added to $x$ modulo the same number. Then one adder serves for both signs, which is the reason machines use it.
+A complement notation is arithmetic modulo a fixed number, a power of the radix or one less. In a word of $p$ digits, ten's complement works modulo $10^p$ and nines' complement modulo $10^p-1$, and the negative of $x$ is the word that gives $0$ when added to $x$ modulo the same number. Then one adder serves for both signs, which is the reason machines use it.
 
 A negative or complex radix hides the sign inside the digits. The weights $(-2)^k$ alternate in sign, so binary digits reach negative numbers. In the radix $2i$ one has $(2i)^2=-4$, so the digits at the even places form a number in the radix $-4$ and the digits at the odd places form another: the real and the imaginary parts are written separately.
 
@@ -35,15 +35,15 @@ A mixed radix changes the radix from place to place; division by the radix of th
 
 ### Definitions, results and proofs
 
-The first definition fixes the meaning of a digit string. Everything after it either restricts the radix and the digits or changes the way a sign is held.
+Everything in the section is a variation on one definition, the value of a digit string.
 
 **Definition C4.4.1.1 (positional notation, TAOCP eq. 4.1(1)).** Let $b$ be a number, called the radix, and let the digits $a_k$ be numbers taken from a set of digits. The string $(\ldots a_2a_1a_0.a_{-1}a_{-2}\ldots)_b$ stands for the number $\cdots+a_2b^2+a_1b+a_0+a_{-1}b^{-1}+a_{-2}b^{-2}+\cdots$. The dot is the radix point. The digit $a_k$ with large $k$ is more significant than the digit with small $k$, so $a_0$ at the left of the point is the least significant of the integer digits.
 
 Node: 4.1-(1) · Lean: not yet stated
 
-The familiar systems take $b$ an integer greater than $1$ and the digits $0\le a_k<b$. The systems below drop each of these assumptions in turn: the radix becomes negative, complex or non-constant, and the digit set changes with it. For a first example, $(101.011)_2=4+1+\tfrac14+\tfrac18=5\tfrac38=5.375$, and $(2F.8)_{16}=2\cdot16+15+\tfrac8{16}=47.5$, where the letter F is the digit fifteen.
+The familiar systems take $b$ an integer greater than $1$ and the digits $0\le a_k<b$; for instance $(101.011)_2=4+1+\tfrac14+\tfrac18=5\tfrac38=5.375$, and $(2F.8)_{16}=2\cdot16+15+\tfrac8{16}=47.5$, where the letter F is the digit fifteen.
 
-The next three definitions answer a practical question, how to put a negative number into a word of $p$ digits, and the first answer is the one people write.
+A machine must also put a negative number into a word of $p$ digits, and the first answer is the one people write.
 
 **Definition C4.4.1.2 (signed magnitude, TAOCP eq. 4.1(2)).** A word of $p$ digits and a sign holds the number $\pm(a_{p-1}\ldots a_0)_b$. The sign and the magnitude are separate.
 
@@ -51,7 +51,7 @@ Node: 4.1-(2) · Lean: not yet stated
 
 With $p=6$, the number $-4821$ is the sign "$-$" with the digits $004821$. The form has two zeros, $+0$ and $-0$, so a program that compares or tests for zero must handle both. Shifting the digits right divides the magnitude by $b$ and drops the remainder, so $-47$ shifted by one place is $-4$ in decimal: the shift rounds toward zero.
 
-Signed magnitude makes the adder test signs. Complement notation removes the test by doing all arithmetic modulo one fixed number.
+Signed magnitude makes the adder test signs, and a complement notation removes the test.
 
 **Definition C4.4.1.3 (ten's complement, TAOCP eq. 4.1(3)).** A word of $p$ decimal digits with no sign holds an integer $x$ with $-10^p/2\le x<10^p/2$ as the digit string of $x \bmod 10^p$. A word with leading digit $5,\ldots,9$ is read as negative.
 
@@ -59,13 +59,13 @@ Node: 4.1-(3) · Lean: not yet stated
 
 Because calculation is done modulo $10^p$, one adder adds and subtracts, and there is only one zero. The price is an asymmetric range: the word $500\ldots0$ stands for $-5\cdot10^{p-1}$, and its negative $+5\cdot10^{p-1}$ has no word, so changing $x$ to $-x$ can overflow. For $p=6$ the number $-4821$ is the word $10^6-4821=995179$. Adding $7000$ gives $995179+007000=1002179$; the carry out of the left end is dropped, and the word $002179$ is $+2179=7000-4821$.
 
-A right shift in this notation needs a rule for the new leftmost digit, and the rule shows how the rounding differs from signed magnitude.
+A right shift needs a rule for the new leftmost digit, and the rule decides how the shift rounds.
 
 **Theorem C4.4.1.4 (a shift to the right in ten's complement).** In ten's complement with $p$ digits, shifting the word of $x$ one place to the right, and putting the digit $0$ at the left if $x\ge0$ and the digit $9$ if $x<0$, gives the word of $\lfloor x/10\rfloor$.
 
 Node: 4.1-thm-tens-shift · Lean: not yet stated
 
-The proof compares the shifted word with the word of $\lfloor x/10\rfloor$, and for negative $x$ the point is that $10^p$ is a multiple of $10$, so it passes through the floor unchanged.
+For negative $x$ the whole point is that $10^p$ is a multiple of $10$, so it passes through the floor unchanged.
 
 *Proof.* If $x\ge0$ the word is $x$ itself, and the shift gives $\lfloor x/10\rfloor$. If $x<0$ the word is $W=10^p+x$. The shift drops the last digit and puts $9$ at the left, so the result is $\lfloor W/10\rfloor+9\cdot10^{p-1}$. Now $\lfloor(10^p+x)/10\rfloor=10^{p-1}+\lfloor x/10\rfloor$, because $10^p/10$ is an integer. The result is $10^p+\lfloor x/10\rfloor$, and this is the word of $\lfloor x/10\rfloor$. $\square$
 
@@ -79,13 +79,13 @@ Node: 4.1-(4) · Lean: not yet stated
 
 The word of a negative number in nines' complement is one less than its word in ten's complement (Exercise 4.1-5 asks why). There are two zeros, $00\ldots0$ and $99\ldots9$. The end-around carry is the rule of arithmetic modulo $w-1$ with $w=10^p$: a sum $s$ with $w\le s<2w$ has the word $s-w+1$, because $s-(w-1)=s-w+1$. With $p=6$, $-4821$ is $995178$, and adding $007000$ gives $1002178$; the carry $1$ moves to the right end and the word is $002179$, again $+2179$. The sum $-4821+4821$ gives $995178+004821=999999$, and this is the second zero.
 
-The same two constructions exist in every radix, and the apostrophe in their names tells which modulus is meant.
+The same two constructions exist in every radix.
 
 **Definition C4.4.1.6 (binary complement notations).** In a word of $n$ bits, two's complement arithmetic is modulo $2^n$ and ones' complement arithmetic is modulo $2^n-1$. The word of $-x$ is $2^n-x$ in two's complement, and $2^n-1-x$ in ones' complement, the word of $x$ with every bit flipped. In radix $3$ the twos' complement notation complements with respect to the word $(22\ldots2)_3=3^n-1$ of $n$ digits: the word of $-x$ is $3^n-1-x$, each trit $t$ replaced by $2-t$, and the arithmetic is modulo $3^n-1$.
 
 Node: 4.1-def-binary-complements · Lean: not yet stated
 
-These are the radix $2$ cases of the two notations above, and in both a machine that adds two words needs no sign test. "Two's" complements with respect to one power of $2$, "ones'" with respect to a row of ones, "twos'" with respect to a row of twos. With $n=8$ bits, $-37$ is $256-37=219=(11011011)_2$ in two's complement and $255-37=218=(11011010)_2$ in ones' complement. With $n=4$ trits, the twos' complement word of $5=(0012)_3$ is $(2210)_3=80-5=75$.
+These are the radix $2$ cases of the two notations above. "Two's" complements with respect to one power of $2$, "ones'" with respect to a row of ones, "twos'" with respect to a row of twos. With $n=8$ bits, $-37$ is $256-37=219=(11011011)_2$ in two's complement and $255-37=218=(11011010)_2$ in ones' complement. With $n=4$ trits, the twos' complement word of $5=(0012)_3$ is $(2210)_3=80-5=75$.
 
 Radices that are powers of one another are linked by a rule that needs no arithmetic at all, and it is why octal and hexadecimal are used to read binary.
 
@@ -97,7 +97,7 @@ Node: 4.1-(5) · Lean: not yet stated
 
 For instance $(3A7)_{16}=935$, which in binary is $0011\,1010\,0111$. The same bits grouped by two from the right are $11\,10\,10\,01\,11$, and this is $(32213)_4=3\cdot256+2\cdot64+2\cdot16+1\cdot4+3=935$. Going from radix $2$ to radix $16$ or $4$ needs no multiplication: the groups are copied.
 
-So far the radix has been positive. The next theorem asks how far the last-digit argument reaches, and the answer includes negative radices.
+So far the radix has been positive, but the last-digit argument never used the sign of $b$.
 
 **Theorem C4.4.1.8 (the digits of an integer, with a positive or a negative radix).** Let $b$ be an integer with $|b|\ge2$. If $b\le-2$, every integer $n$ has exactly one string $a_m\ldots a_0$ with $0\le a_k<|b|$ and $a_m\ne0$ (the empty string for $n=0$) such that $n=\sum a_kb^k$. If $b\ge2$, every integer $n\ge0$ has exactly one such string, and no negative integer has one.
 
@@ -109,9 +109,7 @@ Existence comes from the algorithm of the next part, so the proof must show that
 
 For the uniqueness, take two strings with the same value $n$, and pad the shorter one with zeros on the left. Every power $b^k$ with $k\ge1$ is a multiple of $|b|$, so $n\equiv a_0\pmod{|b|}$ for each string. As $0\le a_0<|b|$ the last digit is $n\bmod|b|$ and is the same in both. The strings without the last digit have the value $(n-a_0)/b$ and are shorter by one digit, so they are equal by induction on the length. If $b\ge2$ and $n<0$, every term of the sum is $\ge0$, so no string exists. $\square$
 
-A count confirms the theorem in a small case. In the radix $-2$ there are $256$ strings of $8$ digits, and evaluating them all gives $256$ distinct integers, from $-170$ to $85$. That interval holds exactly $256$ integers, so each of them has exactly one $8$-digit string.
-
-The negative radices themselves deserve names, because they behave differently from the positive ones in one visible respect.
+A small case shows the theorem at work. In the radix $-2$ the $256$ strings of $8$ digits have $256$ distinct values, from $-(2+8+32+128)=-170$ to $1+4+16+64=85$, and that interval holds exactly $256$ integers, so each of them has exactly one $8$-digit string.
 
 **Definition C4.4.1.9 (a negative radix).** The system of radix $-10$, the negadecimal system, writes the integers with the digits $0$ to $9$ and the weights $\ldots,-1000,100,-10,1$. The radix $-2$ is the negabinary system.
 
@@ -119,7 +117,7 @@ Node: 4.1-def-negative-base · Lean: not yet stated
 
 By the theorem every integer, positive, zero or negative, has a unique string without a sign. The digit $a_0$ is even or odd as $n$ is, as in radix $2$ or $10$. The sign of $n$ is not read from the leading digit but from the parity of the length: in radix $-2$ a string of length $m$ has the leading weight $(-2)^{m-1}$, and the lower places cannot outweigh it. So a string of odd length stands for a positive number and a string of even length for a negative number, and the strings of a given length fill an interval that is not centered at $0$.
 
-The sign has no simple digit rule, as the following pair shows.
+Negation, on the other hand, has no simple digit rule, as the following pair shows.
 
 **Example C4.4.1.10 (a number and its negative in the radix $-10$, compare TAOCP eq. 4.1(6) and (7)).** $2024=(18184)_{-10}$, since $10000-8000+100-80+4=2024$. And $-2024=(2036)_{-10}$, since $-2000+0-30+6=-2024$.
 
@@ -127,7 +125,7 @@ Node: 4.1-(6) · Lean: not yet stated
 
 The two strings have different lengths and share no digit place by place, so negating a number in a negative radix is not a digit-wise operation, unlike negation in balanced ternary below. The radix $-2$ behaves the same way: $37=(1100101)_{-2}$ since $64-32+4+1=37$, and $-37=(101111)_{-2}$ since $-32-8+4-2+1=-37$.
 
-A complex radix is the next step. The aim is to represent complex numbers with a small digit set and no sign, and the radix $2i$ does it by making the real and imaginary parts independent.
+A complex radix goes one step further: it writes complex numbers with a small digit set and no sign, and the radix $2i$ does so by keeping the real and the imaginary part apart.
 
 **Definition C4.4.1.11 (the quater-imaginary system, radix $2i$).** The string $(\ldots d_2d_1d_0.d_{-1}d_{-2}\ldots)_{2i}$ with the digits $d_k\in\{0,1,2,3\}$ stands for $\sum d_k(2i)^k$.
 
@@ -221,13 +219,13 @@ The proof reads the system as a mixed radix and counts: there are as many string
 
 *Proof.* The system is the mixed radix with $b_0=2,b_1=3,b_2=4,\ldots$, that is $b_{j-1}=j+1$, and the weight of the digit $c_j$ is $b_0\cdots b_{j-2}=j!$. Existence: put $c_1=n\bmod2$ and $n_1=\lfloor n/2\rfloor$, then $c_2=n_1\bmod3$ and $n_2=\lfloor n_1/3\rfloor$, and so on, until $n_k=0$. Then $n=c_1+2(c_2+3(c_3+\cdots))$, and the expansion of the nested form is the sum of the theorem. Uniqueness and the count: there are $2\cdot3\cdots(k+1)=(k+1)!$ strings with the digits $0\le c_j\le j$ ($j=1..k$). The values $\sum c_jj!$ are at most $\sum jj!=(k+1)!-1$ (a telescoping sum, $jj!=(j+1)!-j!$). Uniqueness follows as for the integer radix: $c_1\equiv n\pmod2$ fixes $c_1$, and the rest is the string of $(n-c_1)/2$ in the radices $3,4,\ldots$, one place shorter. So the $(k+1)!$ strings give $(k+1)!$ different values in $[0,(k+1)!-1]$, which are all the integers there. $\square$
 
-For example $1000=(1\,2\,1\,2\,2\,0)$ with the digits $c_6\ldots c_1$: $1\cdot720+2\cdot120+1\cdot24+2\cdot6+2\cdot2+0\cdot1=720+240+24+12+4=1000$. The condition $c_k\ne0$ on the leading digit is what makes the string unique, as the leading zero of an ordinary numeral does. The digit $c_j$ has weight $j!$ and bound $c_j\le j$.
+For example $1000=(1\,2\,1\,2\,2\,0)$ with the digits $c_6\ldots c_1$: $1\cdot720+2\cdot120+1\cdot24+2\cdot6+2\cdot2+0\cdot1=720+240+24+12+4=1000$. The condition $c_k\ne0$ plays the part of the rule against leading zeros in an ordinary numeral: without it, the string would be unique only up to zeros on the left.
 
 ### Algorithms and programs
 
-Every proof above says how to find the digits, and each conversion is the last-digit remark applied again. The first algorithm is the general one for an integer radix.
+Each existence proof above is a conversion in disguise, and written out, each conversion is a short loop with an invariant.
 
-**Algorithm C4.4.1.22 (the digits of an integer in an integer radix).** Input: an integer $n$ and an integer radix $b$ with $|b|\ge2$ ($n\ge0$ if $b>0$). Output: the digits $a_0,a_1,\ldots$ of $n$, least significant first.
+**Algorithm C4.4.1.22 (the digits of an integer in an integer radix, added by C4).** Input: an integer $n$ and an integer radix $b$ with $|b|\ge2$ ($n\ge0$ if $b>0$). Output: the digits $a_0,a_1,\ldots$ of $n$, least significant first.
 
 Node: 4.1-alg-digits · Lean: not yet stated
 
@@ -250,7 +248,7 @@ The number of steps is the number of digits, $\log_{|b|}|n|+O(1)$. For $b\ge2$ i
 
 The radix $2i$ reduces to two runs of the algorithm above, one for each part of the number.
 
-**Algorithm C4.4.1.23 (the digits of a Gaussian integer in the radix $2i$).** Input: integers $a,b$. Output: the digit string of $a+bi$ in the radix $2i$ with the digits $0$ to $3$.
+**Algorithm C4.4.1.23 (the digits of a Gaussian integer in the radix $2i$, added by C4).** Input: integers $a,b$. Output: the digit string of $a+bi$ in the radix $2i$ with the digits $0$ to $3$.
 
 Node: 4.1-alg-quater-digits · Lean: not yet stated
 
@@ -273,7 +271,7 @@ By the theorem on the real and the imaginary part, the interleaved string has th
 
 The radix $i-1$ needs one run, because each step removes one digit from the whole Gaussian integer at once.
 
-**Algorithm C4.4.1.24 (the digits of a Gaussian integer in the radix $i-1$).** Input: integers $a,b$. Output: the digits $0,1$ of $a+bi$, least significant first.
+**Algorithm C4.4.1.24 (the digits of a Gaussian integer in the radix $i-1$, added by C4).** Input: integers $a,b$. Output: the digits $0,1$ of $a+bi$, least significant first.
 
 Node: 4.1-alg-twindragon-digits · Lean: not yet stated
 
@@ -289,13 +287,13 @@ while (a, b) != (0, 0):
 return digits
 ```
 
-For $5+3i$ the successive pairs $(a,b)$ and digits $d$ are: $(5,3)\to d=0\to(-1,-4)$; $(-1,-4)\to1\to(-1,3)$; $(-1,3)\to0\to(2,-1)$; $(2,-1)\to1\to(-1,0)$; $(-1,0)\to1\to(1,1)$; $(1,1)\to0\to(0,-1)$; $(0,-1)\to1\to(0,1)$; $(0,1)\to1\to(1,0)$; $(1,0)\to1\to(0,0)$. The digits are $0,1,0,1,1,0,1,1,1$, so $5+3i=(111011010)_{i-1}$. Run on all the $6561$ Gaussian integers with $|a|,|b|\le40$, the algorithm always stops, each string gives the number back, and the longest string has $17$ digits.
+For $5+3i$ the successive pairs $(a,b)$ and digits $d$ are: $(5,3)\to d=0\to(-1,-4)$; $(-1,-4)\to1\to(-1,3)$; $(-1,3)\to0\to(2,-1)$; $(2,-1)\to1\to(-1,0)$; $(-1,0)\to1\to(1,1)$; $(1,1)\to0\to(0,-1)$; $(0,-1)\to1\to(0,1)$; $(0,1)\to1\to(1,0)$; $(1,0)\to1\to(0,0)$. The digits are $0,1,0,1,1,0,1,1,1$, so $5+3i=(111011010)_{i-1}$. Among the $6561$ Gaussian integers with $|a|,|b|\le40$ the longest string has $17$ digits.
 
 The invariant is $z_0=\sum_{j<k}d_j(i-1)^j+(i-1)^kz_k$. The step $z_{k+1}=(z_k-d_k)/(i-1)$ keeps it, and the division is exact since $d_k\equiv a+b$ makes $a-d+bi$ divisible by $i-1$. Termination is part (b) of the theorem on the structure of $S$. The number of steps is about $2\log_2|z|$, because the absolute value shrinks by about $\sqrt2$ at each step, and each step is a parity test with two additions and shifts. Exercises 4.1-16 to 4.1-18 study the radix $i-1$ and the radix $i+1$.
 
 Balanced ternary needs an adder, and the interesting point is that no table of sums beyond the choice of a carry is required.
 
-**Algorithm C4.4.1.25 (addition of two numbers in balanced ternary).** Input: two strings of $n$ trits $x_{n-1}\ldots x_0$ and $y_{n-1}\ldots y_0$. Output: a string of $n+1$ trits for $x+y$.
+**Algorithm C4.4.1.25 (addition of two numbers in balanced ternary, added by C4 as pseudocode).** Input: two strings of $n$ trits $x_{n-1}\ldots x_0$ and $y_{n-1}\ldots y_0$. Output: a string of $n+1$ trits for $x+y$.
 
 Node: 4.1-alg-balanced-add · Lean: not yet stated
 
@@ -328,7 +326,7 @@ Node: 4.1-ex-balanced-product · Lean: not yet stated
 
 The last algorithm is the mixed-radix conversion. It generalizes the first one by letting the divisor change at each step.
 
-**Algorithm C4.4.1.27 (conversion of an integer to a mixed radix).** Input: an integer $n\ge0$ and radices $b_0,\ldots,b_{m-1}$. Output: digits $a_0,\ldots,a_{m-1}$ and a rest $r$ with $n=\sum a_kb_0\cdots b_{k-1}+r\,b_0\cdots b_{m-1}$.
+**Algorithm C4.4.1.27 (conversion of an integer to a mixed radix, added by C4).** Input: an integer $n\ge0$ and radices $b_0,\ldots,b_{m-1}$. Output: digits $a_0,\ldots,a_{m-1}$ and a rest $r$ with $n=\sum a_kb_0\cdots b_{k-1}+r\,b_0\cdots b_{m-1}$.
 
 Node: 4.1-alg-mixed-digits · Lean: not yet stated
 
@@ -347,7 +345,7 @@ The invariant is $n_0=\sum_{j<k}a_jw_j+w_kn_k$ with $w_j=b_0\cdots b_{j-1}$, and
 
 ### The exercises
 
-Start with the drills on the systems of this chapter: Exercise 4.1-1 converts to the radix $-2$ with the algorithm above, Exercise 4.1-2 does the same for balanced ternary, and Exercise 4.1-5 asks for the relation between the two decimal complements that is used after Definition C4.4.1.5. Exercises 4.1-16 to 4.1-18 test the proofs about the radix $i-1$, and Exercise 4.1-18 is the covering theorem that the text leaves unproved. The rows rated 35 to 40 are long projects, to be taken after the rest.
+Start with the drills: Exercise 4.1-1 writes the integers from $-10$ to $10$ in the radix $-2$, Exercise 4.1-2 writes three numbers in four systems, among them the radix $-2$ and balanced ternary, and Exercise 4.1-5 asks why the two decimal complements of a negative number differ by $1$, the fact used after Definition C4.4.1.5. Exercise 4.1-11, an adder for the radix $-2$, is the companion of the balanced ternary adder. Exercises 4.1-16 to 4.1-18 go deeper into the radix $i-1$, and Exercise 4.1-18 is the covering theorem that the text leaves unproved. The rows rated 35 to 40 are long projects, to be taken after the rest.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
@@ -392,4 +390,4 @@ Nothing in this section has a Lean statement of its own. Mathlib does have the d
 
 ### Notes and history
 
-The history of numeration is in the book and is not repeated here. The text proves the statements for the integers, and it leaves the covering of $\mathbb C$ by the twindragon to Exercise 4.1-18.
+Section 4.1 of the book also tells the history of positional notation, from the Babylonian radix $60$ to the binary system of Leibniz and the first machines, and the reader will find it there.

@@ -17,9 +17,9 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 A fixed point number keeps its radix point where the programmer put it, so a program that handles both the mass of an electron and the speed of light must rescale by hand. A floating point number carries the position of the point with it: the pair $(e,f)$ of an exponent $e$ and a fraction $f$ stands for $f\,b^{e-q}$. Section 4.2.1 builds the four operations on such pairs. Addition is the long algorithm, multiplication and division are short, and normalization, which finishes every operation and does the rounding, is shared by all three.
 
-The question for each algorithm is how much work remains after the raw result is formed, and the answers are the results of this chapter. Addition returns the exact sum rounded once, as if it had been computed with unlimited digits. A product or a quotient needs at most one shift to the left before rounding, and only a product can need a shift to the right, after a rounding overflow. A sum of two numbers of the same sign needs no shift to the left and at most one to the right. Each result is proved and each algorithm is run by hand with $b=10$, $q=50$ and $p=4$. Exact rational arithmetic confirms the claim about addition on every pair of normalized numbers in five small formats, $(b,p)=(2,3),(2,4),(3,2),(4,2),(10,2)$.
+The question for each algorithm is how much work remains after the raw result is formed, and the answers are the results of this chapter. Addition returns the exact sum rounded once, as if it had been computed with unlimited digits. A product or a quotient needs at most one shift to the left before rounding, and only a product can need a shift to the right, after a rounding overflow. A sum of two numbers of the same sign needs no shift to the left and at most one to the right. Each result is proved and each algorithm is run by hand with $b=10$, $q=50$ and $p=4$.
 
-The MIX subroutines of the section are described by their memory, a short trace and their cost, without listings. Exercises 4.2.1-1 to 4.2.1-19 belong to this section.
+The MIX subroutines are described by their registers, a short trace and their cost, without listings.
 
 ### The ideas
 
@@ -34,8 +34,6 @@ One rounding is enough, and it must be only one. If every digit that the shift p
 Multiplication and division need little renormalization. The product of two fractions in $[1/b,1)$ lies in $[1/b^2,1)$, so one left shift is enough. The quotient is scaled by $1/b$ before the division so that it lies in the same interval.
 
 ### Definitions, results and proofs
-
-The first definition fixes what a pair means, and the three after it say which pairs are allowed, which are standard, and how they are ordered.
 
 **Definition C4.4.2.1.1 (floating point number, TAOCP eq. 4.2.1(1) and (2)).** Fix a base $b\ge2$, an excess $q$ and a number $p$ of digits. A floating point number is a pair $(e,f)$ with an integer exponent $e$ and a fraction $f$ with $|f|<1$ such that $b^pf$ is an integer. Its value is $f\,b^{e-q}$.
 
@@ -53,7 +51,7 @@ Node: 4.2.1-def-range · Lean: not yet stated
 
 The range is part of the format, like the base and the digit count. A routine must test it after the result is rounded and normalized, not before; the list of common faults below gives the reasons. Let $b=10$, $q=50$, $E=99$. The product of $(99,+.5000)$ and $(99,+.5000)$ has the raw exponent $99+99-50=148$ and the fraction $.25$, which needs no shift, so $148$ stays above $99$ and an exponent overflow is signalled. The product of $(1,+.1000)$ and $(1,+.1000)$ has the raw exponent $1+1-50=-48$, and an exponent underflow is signalled.
 
-Within the range, the representation is still not unique. The next definition picks one pair for each value.
+Within the range a value still has many pairs, and normalization picks one of them.
 
 **Definition C4.4.2.1.3 (normalized number, TAOCP eq. 4.2.1(5)).** A pair $(e,f)$ is called normalized when $1/b\le|f|<1$, that is, if the leading digit of $f$ is not zero. The number $0$ is normalized if its exponent is the smallest possible, $e=0$.
 
@@ -148,7 +146,7 @@ return (e, s * a')
 
 Take $b=10$, $p=4$, and four raw pairs, one for each way the algorithm can go. (1) $e=52$, $f=0.0004567891$: three shifts to the left give $a=.4567891$, $e=49$, and the rounding gives $.4568$, so the result is $(49,+.4568)$. (2) $e=52$, $f=3.77777$: $a\ge1$, so $a=.377777$, $e=53$, and the rounding gives $.3778$. (3) $e=52$, $f=0.99996$: $a=.99996$ is neither below $1/b$ nor at least $1$, and the rounding gives $1.0000$, a rounding overflow, so $a=.1000$ and $e=53$. (4) $e=52$, $f=-0.00001234$: four shifts to the left give $e=48$ and the exact $-.1234$.
 
-The invariant is that $s\,a\,b^{e}$ equals $f\,b^{e_0}$ up to the rounding already done, since each shift changes $a$ by a factor $b^{\pm1}$ and $e$ by $\mp1$. When the left loop ends, $1/b\le a<1$. A fraction overflow with $|f|<b$ gives $1/b\le a<1$ after one shift to the right. The rounding then gives $a'$ in $[1/b,1]$, since $1/b$ is a multiple of $b^{-p}$ and the rounding does not decrease below it. If $a'=1$ then the new $a$ is $1/b$ exactly, and the second rounding is exact, so the loop runs at most twice.
+The invariant is that $s\,a\,b^{e}$ equals $f\,b^{e_0}$ up to the rounding already done, since each shift changes $a$ by a factor $b^{\pm1}$ and $e$ by $\mp1$. When the left loop ends, $1/b\le a<1$. A fraction overflow with $|f|<b$ gives $1/b\le a<1$ after one shift to the right. The rounding then gives $a'$ in $[1/b,1]$, since $1/b$ is a multiple of $b^{-p}$ and rounding to the nearest multiple cannot go below it. If $a'=1$ then the new $a$ is $1/b$ exactly, and the second rounding is exact, so the loop runs at most twice.
 
 The cost is one shift per leading zero digit of $f$. By the theorems above, the raw fraction of a sum of numbers of the same sign needs no shift to the left, that of a product or a quotient at most one, and that of a sum of numbers of opposite signs at most $p$. A rounding overflow adds one shift to the right. Exercise 4.2.1-10 asks for one in a sum, and Exercise 4.2.1-12 proves that a quotient has none.
 
@@ -172,7 +170,7 @@ return normalize(e_u, f_w)
 
 Take base $10$, $p=4$. (1) $(50,+.1234)\oplus(48,+.5678)$: $d=2$, $f_v/100=.005678$, the sum is $.129078$ and the normalization rounds it to $.1291$, giving $(50,+.1291)$. (2) $(50,+.1000)\oplus(49,-.9990)$: $d=1$, $f_v/10=-.09990$, the sum $.00010$ is shifted left three places and the pair is $(47,+.1000)$, exact. (3) $(60,+.3000)\oplus(50,+.5000)$: $d=10\ge p+2=6$, so $f_w=f_u$ and the result is $(60,+.3000)$. (4) $(50,+.1234)\oplus(46,+.5000)$: $d=4$, the sum is $.12345$, a tie, and the rule picks the even last digit: $(50,+.1234)$. (5) $(50,+.1235)\oplus(46,+.5000)$: the sum $.12355$ is a tie and the last digit is made even: $(50,+.1236)$. The last two runs show that the tie rule decides the result in both directions.
 
-The aim is that the result is the exact sum $u+v$ rounded once. For $d\le p+1$ the shifted $f_vb^{-d}$ has at most $p+d\le2p+1$ digits, so the sum in the algorithm is exact and the call of normalization rounds it once. For $d\ge p+2$ let $t=|f_v|b^{-d}<b^{-p-2}$, and the claim is that $v$ is then too small to move the rounded result. If $u$ and $v$ have the same sign then $f_u<f_u+t<\min(1,f_u+b^{-p}/2)$ and the nearest multiple of $b^{-p}$ is $f_u$ with no tie. If the signs differ and $f_u-t\ge1/b$ the same holds from below. If $f_u=1/b$ and the exact sum falls below $1/b$, the grid of normalized numbers there has the spacing $b^{-p-1}$, and $t<b^{-p-2}\le b^{-p-1}/2$, so again $f_u$ is the nearest. So $f_w=f_u$ is the rounded sum in all cases. Running the algorithm on every pair of normalized numbers, of both signs, in the formats $(b,p,\text{exponent range})=(2,3,0..6)$, $(2,4,0..6)$, $(3,2,0..5)$, $(4,2,0..5)$ and $(10,2,0..3)$ and comparing with the exact sum rounded once, the two agree on all $3136+12544+5184+20736+518400$ pairs.
+The aim is that the result is the exact sum $u+v$ rounded once. For $d\le p+1$ the shifted $f_vb^{-d}$ has at most $p+d\le2p+1$ digits, so the sum in the algorithm is exact and the call of normalization rounds it once. For $d\ge p+2$ let $t=|f_v|b^{-d}<b^{-p-2}$, and the claim is that $v$ is then too small to move the rounded result. If $u$ and $v$ have the same sign then $f_u<f_u+t<\min(1,f_u+b^{-p}/2)$ and the nearest multiple of $b^{-p}$ is $f_u$ with no tie. If the signs differ and $f_u-t\ge1/b$ the same holds from below. If $f_u=1/b$ and the exact sum falls below $1/b$, the grid of normalized numbers there has the spacing $b^{-p-1}$, and $t<b^{-p-2}\le b^{-p-1}/2$, so again $f_u$ is the nearest. So $f_w=f_u$ is the rounded sum in all cases. Small formats can be checked pair by pair: in the formats $(b,p,\text{exponent range})=(2,3,0..6)$, $(2,4,0..6)$, $(3,2,0..5)$, $(4,2,0..5)$ and $(10,2,0..3)$ the algorithm returns the exact sum rounded once for all $3136+12544+5184+20736+518400$ pairs of normalized numbers of both signs.
 
 The cost is one comparison and one subtraction for the alignment, a shift of $d\le p+1$ places, one addition of $2p+1$ digits, and the cost of the normalization. When the accumulator is shorter than $2p+1$ digits a shorter sum is possible with care, and Exercise 4.2.1-5 asks for the proof. Exercises 4.2.1-4 and 4.2.1-8 ask for more runs, and Exercise 4.2.1-13 for the variant with directed rounding of interval arithmetic.
 
@@ -240,7 +238,7 @@ Most errors in floating point routines are not wrong formulas but small lapses i
 
 ### The exercises
 
-Exercises 4.2.1-1 to 4.2.1-3, rated 10 to 12, are quick drills to do first. Exercises 4.2.1-4 and 4.2.1-8 add more runs of the addition algorithm, and Exercise 4.2.1-5, on the length of the accumulator, is the best test of the proof that one rounding of the exact sum is enough. Exercises 4.2.1-10 to 4.2.1-12 take up the rounding overflow in sums, products and quotients, which is the finest point of the shift theorems. Exercises 4.2.1-14, 4.2.1-15 and 4.2.1-19 refer to the MIX subroutines and need their listings in the book.
+Start with the three drills: Exercise 4.2.1-1 writes two physical constants as normalized four-digit numbers with $b=100$ and $q=50$, Exercise 4.2.1-2 asks for the largest and the smallest positive numbers of a format, with and without normalization, and Exercise 4.2.1-3 explains why a normalized binary fraction needs one stored bit less. Exercises 4.2.1-4 and 4.2.1-8 add more runs of the addition algorithm, and Exercise 4.2.1-5, on the length of the accumulator, is the best test of the proof that one rounding of the exact sum is enough. Exercises 4.2.1-10 to 4.2.1-12 take up the rounding overflow in sums, products and quotients, which is the finest point of the shift theorems. Exercises 4.2.1-14, 4.2.1-15 and 4.2.1-19 refer to the MIX subroutines and need their listings in the book.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|

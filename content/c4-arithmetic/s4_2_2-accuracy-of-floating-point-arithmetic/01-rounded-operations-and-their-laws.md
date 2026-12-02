@@ -19,7 +19,7 @@ A floating point sum is the exact sum rounded to $p$ digits, and that one rule i
 
 Four groups of results follow. The laws that survive are the commutative law, the sign laws and monotonicity. The relative error of every operation is below half of $b^{1-p}$, which gives approximate forms of the laws that fail. The relations $\prec$, $\sim$, $\succ$ and $\approx$ with a tolerance $\epsilon$ compare numbers the way a program should compare them. And Theorems A to D are exact: the rounding error of $u\oplus v$ is itself a floating point number, Theorem B computes it with five more operations in every base, and Theorem C computes it with two when $b\le3$.
 
-The last part tracks the error through a calculation in two ways: unnormalized arithmetic, which keeps the leading zeros of a result as a sign of lost precision, and interval arithmetic, which keeps a rigorous lower and upper bound. Exercises 4.2.2-1 to 4.2.2-32 belong to this section.
+The last part tracks the error through a calculation in two ways: unnormalized arithmetic, which keeps the leading zeros of a result as a sign of lost precision, and interval arithmetic, which keeps a rigorous lower and upper bound.
 
 ### The ideas
 
@@ -178,7 +178,7 @@ The theorem names the error of $\oplus$ with five more operations: $u'$, $v''$, 
 
 The rounding to nearest is essential. Let $\mathrm{trunc}(x)$ be the float nearest to $x$ toward $0$, and use it in place of round. With $b=10$ and $p=3$, take $u=456$ and $v=-0.0789$. The sum $455.9211$ becomes $455$, and the error $0.9211$ has four digits, so no float holds it. With $v=+0.0789$ the error $0.0789$ is a float, but the formula gives $u'=455$, $v''=1$, $u\ominus u'=1$, $v\ominus v''=-0.921$ and a correction of $0.079$, which is wrong.
 
-If the larger operand is known, two operations are enough in the small bases.
+If the larger operand is known, two operations are enough when $b\le3$.
 
 **Theorem C4.4.2.2.13 (the exact error with two operations, TAOCP Theorem 4.2.2C, eq. 4.2.2-(47)).** If $b\le3$ and $|u|\ge|v|$ then $u+v=(u\oplus v)+\bigl((u\ominus(u\oplus v))\oplus v\bigr)$.
 
@@ -196,7 +196,7 @@ The proof uses only $e_u\ge e_v$, so the comparison $|u|\ge|v|$ can be replaced 
 
 Let $b=2$ and $p=4$ with $u=\tfrac{15}2=111.1_2$ and $v=\tfrac{13}{16}=0.1101_2$. Then $u+v=8.3125$, which rounds to $w=8$. Next $u\ominus w=-\tfrac12$ and $(-\tfrac12)\oplus v=\tfrac5{16}$, and the error is $u+v-w=\tfrac5{16}$. A second run, with a negative operand: $u=5$, $v=-\tfrac9{16}$. The sum $4.4375$ rounds to $w=4.5$, then $u\ominus w=\tfrac12$, and $\tfrac12\oplus v=-\tfrac1{16}$, the exact error.
 
-For larger bases the theorem fails. Take $b=10$, $p=2$, $u=0.98$, $v=0.97$. The sum $1.95$ is a tie and rounds to even, $w=2.0$. Then $u\ominus w=-1.02\to-1.0$ and $(-1.0)\oplus0.97=-0.03$, but the exact error is $1.95-2.0=-0.05$. Listing every pair of the format $(10,2)$ finds 60 failing pairs with the tie rule to even and 40 with the rule to odd. For $b=4$ the answer depends on the tie rule. With $p=2$, round to even and $u=v=3.75=3.3_4$, the sum $7.5$ rounds to $w=8$, then $u\ominus w=-4.25\to-4$, and $(-4)\oplus3.75=-0.25$, while the error is $-0.5$. With round to odd, which is the rule of Section 4.2.1 for $b=4$, the sum rounds to $7$, $u\ominus w=-3.25$ is exact, and the correction $0.5$ is right. The formats $(4,2)$ and $(4,3)$ with round to odd have no failing pair, so the bound $b\le3$ of the proof is not sharp for that rule.
+For larger bases the theorem fails. Take $b=10$, $p=2$, $u=0.98$, $v=0.97$. The sum $1.95$ is a tie and rounds to even, $w=2.0$. Then $u\ominus w=-1.02\to-1.0$ and $(-1.0)\oplus0.97=-0.03$, but the exact error is $1.95-2.0=-0.05$. Over the exponents $-1..3$, the format $(10,2)$ has $60$ failing pairs with $|u|\ge|v|$ under the tie rule to even and $40$ under the rule to odd. For $b=4$ the answer depends on the tie rule. With $p=2$, round to even and $u=v=3.75=3.3_4$, the sum $7.5$ rounds to $w=8$, then $u\ominus w=-4.25\to-4$, and $(-4)\oplus3.75=-0.25$, while the error is $-0.5$. With round to odd, which is the rule of Section 4.2.1 for $b=4$, the sum rounds to $7$, $u\ominus w=-3.25$ is exact, and the correction $0.5$ is right. The formats $(4,2)$ and $(4,3)$ with round to odd have no failing pair, so the bound $b\le3$ of the proof is not sharp for that rule.
 
 The last of the four theorems is of another kind. It says that adding and subtracting the same number cannot make a value drift.
 
@@ -204,7 +204,7 @@ The last of the four theorems is of another kind. It says that adding and subtra
 
 Node: 4.2.2-thm-D · Lean: not yet stated
 
-Adding $v$ and subtracting it again may change $u$ once, by the rounding of the first sum, but never a second time. The proof is a long case analysis by Reiser and Knuth that is not repeated here, so the evidence in this chapter is exhaustive enumeration. The table lists the formats in which every ordered pair of floats, with zero included, was tried, and no pair fails Theorem C4.4.2.2.14, Theorem C4.4.2.2.11, Theorem C4.4.2.2.12 or part (b) of Lemma C4.4.2.2.10.
+Adding $v$ and subtracting it again may change $u$ once, by the rounding of the first sum, but never a second time. The proof is a long case analysis by Reiser and Knuth and is not repeated here. In its place, small formats can be checked completely: in each format of the table, no ordered pair of floats, zero included, violates Theorem C4.4.2.2.14, Theorem C4.4.2.2.11, Theorem C4.4.2.2.12 or part (b) of Lemma C4.4.2.2.10.
 
 | $(b,p)$ | exponents | tie rule | floats | ordered pairs |
 |---|---|---|---|---|
@@ -218,7 +218,7 @@ Adding $v$ and subtracting it again may change $u$ once, by the rounding of the 
 
 Theorem C4.4.2.2.13 holds on every pair with $|u|\ge|v|$ in the formats with $b\le3$.
 
-A biased tie rule shows what the theorem excludes. Let $b=10$, $p=3$, $u=3.00$ and $v=0.045$, and let ties go up. The sum $3.045$ becomes $3.05$, and $3.05\ominus v=3.005$ becomes $3.01$. The next round gives $3.055\to3.06$ and $3.015\to3.02$, and the value grows by one unit in each round although the same number is added and subtracted. With the tie rule to even the first sum gives $3.04$, then $2.995\to3.00$, which is $u$ again, and every later round repeats $3.04$ and $3.00$. In the format $(2,4)$ with ties rounded away from zero, 532 pairs break the identity.
+A biased tie rule shows what the theorem excludes. Let $b=10$, $p=3$, $u=3.00$ and $v=0.045$, and let ties go up. The sum $3.045$ becomes $3.05$, and $3.05\ominus v=3.005$ becomes $3.01$. The next round gives $3.055\to3.06$ and $3.015\to3.02$, and the value grows by one unit in each round although the same number is added and subtracted. With the tie rule to even the first sum gives $3.04$, then $2.995\to3.00$, which is $u$ again, and every later round repeats $3.04$ and $3.00$. On positive numbers ties up and ties away from zero agree, but in general they differ. Take the $129$ floats of the format $(2,4)$ in the table above, with exponents $-2..5$, and round to the nearest element of $F$ with ties away from zero: then $532$ of the $16641$ ordered pairs $(u,v)$ break the identity, and with ties toward $+\infty$ the count is $615$.
 
 ### Algorithms and programs
 
