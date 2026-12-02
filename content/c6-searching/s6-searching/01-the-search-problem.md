@@ -39,7 +39,7 @@ Node: 6-def-search · Lean: not yet stated
 
 When the keys of a file repeat, the equal records are treated as a list that hangs from one key, so the definition loses nothing. The word table usually means a small file and the word file a large table, but no result depends on the difference.
 
-A table holds the records with keys $17$, $42$ and $5$, in this order of storage. The argument $K=42$ gives a successful search that returns the record at position $2$, and $K=40$ gives an unsuccessful one. If the program inserts $40$, the new table has four records and the next search for $40$ succeeds. A table of the words "stack", "queue" and "deque" with the argument "queue" is the same problem with word keys; only the test of equality changes.
+One small table shows all three outcomes. It holds the records with keys $17$, $42$ and $5$, in this order of storage. The argument $K=42$ gives a successful search that returns the record at position $2$, and $K=40$ gives an unsuccessful one. If the program inserts $40$, the new table has four records and the next search for $40$ succeeds. A table of the words "stack", "queue" and "deque" with the argument "queue" is the same problem with word keys; only the test of equality changes.
 
 The four ways of dividing the methods are independent, so one method belongs to four classes at once.
 
@@ -51,7 +51,7 @@ Section 6.1 treats the brute force methods, Section 6.2 the methods by compariso
 
 Binary search of a sorted array in memory is internal, static, by comparison and on the actual key. A table of surnames kept in a hash table, with a new surname put in its first free slot, is internal, dynamic and on a transformed key. A book index printed on paper is static, external and by comparison, because the reader uses alphabetic order; it shows that the classes describe a method and its store, not only a program.
 
-The first division already raises a question that has a numerical answer. With two sets of keys, is it worth sorting, or hashing, or is the plain double loop best? A small model decides it.
+Because searching and sorting can stand in for each other, the choice between them is a question with a numerical answer. With two sets of keys, is it worth sorting, or hashing, or is the plain double loop best? A small model decides it.
 
 **Theorem C6.6.3 (three tests of the inclusion $A\subseteq B$ in a cost model).** Let $A$ have $m\ge1$ keys and $B$ have $n\ge1$ keys, and let the three tests have the costs $T_1=mn$ (compare each key of $A$ with the keys of $B$ one by one), $T_2=2(m\lg m+n\lg n)$ (sort both sets, then one pass) and $T_3=12(m+n)$ (build a hash table of $B$, then look up each key of $A$). Then:
 
@@ -62,7 +62,7 @@ Node: 6-ex-subset · Lean: not yet stated
 
 The theorem turns the remark that a small problem wants the plain method and a large one the clever method into a statement with limits. The constants $2$ and $12$ are an assumption of the model: a step of sorting costs twice a step of comparing, and a step of hashing twelve times. Other machines have other constants, but the shape of the answer stays, with the plain method below a limit, the sort in a middle range and the hash table above it. The model ignores the size of memory, so it cannot show sorting coming back when $B$ no longer fits.
 
-Part (a) is a rewriting of an inequality, and part (b) compares two functions of one variable, whose crossing points are found by studying where $n-4\lg n$ changes sign.
+Part (a) comes from completing a product, since $mn<12(m+n)$ is the same as $(m-12)(n-12)<144$. In part (b) all three costs have the factor $n$, and after division the only comparison that is not linear is the sign of $n-4\lg n$, a function that falls and then rises.
 
 *Proof.* Part (a): $mn<12m+12n$ holds if and only if $mn-12m-12n+144<144$, and the left side is $(m-12)(n-12)$. If $m\le12$ and $n\le12$, the two factors are in $[-11,0]$, so the product is at most $121<144$. If $m\le12$ and $n>12$, the factor $m-12$ is not positive and $n-12$ is positive, so the product is at most $0<144$. The case $n\le12<m$ is the same by symmetry.
 
@@ -81,7 +81,7 @@ The two examples probe the edges of the theorem. For $m=13$ and $n=157$ part (a)
 
 ### Algorithms and programs
 
-Comparison of keys is not the only way to find a record: a name can be searched through a key computed from it. The Soundex code is the oldest example in the chapter.
+Comparison of keys is not the only way to find a record: a name can be searched through a key computed from it, and the Soundex code computes such a key from the sound of a surname.
 
 **Algorithm C6.6.4 (the Soundex code of a surname).** Input: a surname as a string of letters. Output: a string of one letter and three digits.
 
@@ -135,7 +135,7 @@ Chapter 6 opens without exercises. The exercises begin with Section 6.1, in the 
 
 ### Lean
 
-The results of this section are checked here by hand and by short programs, not in Lean. The cost model of Theorem C6.6.3 is a finite family of inequalities in two integer variables and the natural first candidate; the Soundex code is a function on strings, and its Lean version would have to fix the alphabet and the table of digits before anything could be proved about it.
+Nothing in this section is stated in Lean. Theorem C6.6.3 is a family of inequalities in two integer variables, and the Soundex code is a function on strings whose formal version would first have to fix the alphabet and the table of digits.
 
 ### Notes and history
 

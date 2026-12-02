@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A file ordered by its primary key answers a question about that key quickly and every other question slowly, since a query on a secondary attribute has to look at every record. The remedy is a structure indexed by the attribute itself. This file starts with the inverted list, which is such a structure, and with the merge that combines two lists for an AND query. It goes on to compound attributes, where a family of orderings of the attributes is shown to serve every partial query, and ends with the structures for points: the grid file, the k-d tree and the quadtree, each with a hand run of a range query. It uses the binary search trees of Section 6.2.2 and the B-trees of Section 6.2.4.
+A file ordered by its primary key answers a question about that key quickly and every other question slowly, since a query on a secondary attribute has to look at every record. The remedy is a structure indexed by the attribute itself: the inverted list, with a merge that combines two lists for an AND query; sorted copies of the file on compound attributes, where $\binom n{\lfloor n/2\rfloor}$ copies serve every partial query on $n$ attributes; and, for points, the grid file, the k-d tree and the quadtree. The file uses the binary search trees of Section 6.2.2 and the B-trees of Section 6.2.4.
 
 ### The ideas
 
@@ -100,7 +100,7 @@ How deep do such trees grow? For random points the answer is the one already kno
 
 Node: 6.5-thm-kd-random · Lean: not yet stated
 
-At each node only one coordinate is compared, and that comparison sees the same pattern of ranks as a comparison of keys in a binary search tree. The coordinates of a point may even depend on each other.
+The hypothesis asks nothing of the joint law of the coordinates: they may depend on each other, as long as each one alone is continuous.
 
 For $N=3$ the root is the first point. The other two points go to the same side when the coordinate $x_1$ of the root is the smallest or the largest of the three values of $x_1$, which has probability $2/3$, and to different sides with probability $1/3$; this is the same as for the binary search tree on $3$ keys. So the mean depth of the third insertion is $\frac13\cdot1+\frac23\cdot2=\frac53$ for every $k$, which agrees with the value $2(H_3-1)=2\cdot\frac56=\frac53$ for the binary search tree.
 
@@ -122,7 +122,7 @@ A range query shows the price of the larger node. In this tree the box $3\le x_1
 
 Node: 6.5-(3) · Lean: not yet stated
 
-For $k=1$ the quadtree is the binary search tree, and the formula becomes $2\ln N+O(1)$, the cost of an unsuccessful search of Section 6.2.2. Each extra dimension divides the depth, because a node splits its region into $2^k$ parts instead of $2$. The book states the result without proof and cites the two papers named in the notes, and this file does not prove it either.
+For $k=1$ the quadtree is the binary search tree, and the formula becomes $2\ln N+O(1)$, the cost of an unsuccessful search of Section 6.2.2. Each extra dimension divides the depth, because a node splits its region into $2^k$ parts instead of $2$. The proof, in the two papers named in the notes, is beyond this file.
 
 The first case that differs from the k-d tree is the third insertion, and it can be done exactly. The second and third points fall in the same quadrant of the root $p$ with probability $\sum_{\text{quadrants}}E[\text{volume}^2]=\prod_{i=1}^kE[p_i^2+(1-p_i)^2]=\left(\frac13+\frac13\right)^k=\left(\frac23\right)^k$. So the third point has depth $2$ with that probability and depth $1$ otherwise, and its mean depth is $1+(2/3)^k$: $5/3$ for $k=1$, $13/9$ for $k=2$ and $35/27$ for $k=3$. In the k-d tree the value is $5/3$ for every $k$, so the quadtree is already shallower for $k\ge2$.
 
@@ -200,7 +200,7 @@ The table of the 20 exercises of Section 6.5 is in the second file of this chapt
 
 ### Lean
 
-The results of this file are checked by hand and by short programs, not in Lean. A formal version would model inverted lists as lists of natural numbers, and the intersection algorithm, with its correctness and its bound of $p+q-1$ turns, would be the first thing to state. The probabilistic theorems on trees need a measure-theoretic setting, and the quadtree depth is quoted without proof, so both lie outside such a treatment.
+Nothing in this file is stated in Lean. The intersection algorithm and its bound of $p+q-1$ turns are statements about lists of natural numbers; the theorems on random trees need probability on $\mathbb R^k$.
 
 ### Notes and history
 

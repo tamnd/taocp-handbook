@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Inverted lists spend one list on every attribute value, which for a large file is a great deal of storage. The methods of this file see a record as a string of bits and trade a little accuracy for far less space. Superimposed coding replaces the attributes of a record by the OR of short random codes, so that a query for some attributes is a test of bits; it admits false drops, and their probability is computed exactly below for a simple random model. The Bloom filter applies the same idea to the primary keys of one file. Gustafson's mapping and combinatorial hashing send each record to one of a few memory locations so that a query with unspecified bits needs only a few of them, and a generalized trie answers the same queries by a search that splits at each unspecified bit. The last topic is the Steiner triple system, which reduces the number of lists of an inverted file for queries on pairs. The file uses the hashing of Section 6.4 and the tries of Section 6.3.
+Inverted lists spend one list on every attribute value, which for a large file is a great deal of storage. The methods of this file see a record as a string of bits and trade a little accuracy for far less space. Superimposed coding replaces the attributes of a record by the OR of short random codes, so that a query is a test of bits, at the price of false drops, whose probability is computed exactly below in a random model; the Bloom filter applies the same idea to the primary keys of one file. Gustafson's mapping and combinatorial hashing send each record to one of many lists so that a query with unspecified bits reads only some of them, and a generalized trie answers such queries by splitting at each unspecified bit. Steiner triple systems, last, reduce the number of lists that queries on pairs need. The file uses the hashing of Section 6.4 and the tries of Section 6.3.
 
 ### The ideas
 
@@ -43,7 +43,7 @@ How often does this happen? Under a random model the probability can be written 
 
 Node: 6.5-thm-false-drop · Lean: not yet stated
 
-The record codes are independent of the query codes, so the record plays the part of a record that has none of the query's attributes. The inner sum is the probability that the union of the $r$ record codes covers a given set of $u$ bits. The model lets two attributes of a record have the same code, whereas eq. 6.5(11) of the book uses $r$ distinct attributes and $q$ distinct query attributes; exercise 6.5-4 asks for the exact formulas in that model, so the numbers below are close to, but not the same as, numbers of that model.
+The record codes are independent of the query codes, so the record plays the part of a record that has none of the query's attributes. The inner sum is the probability that the union of the $r$ record codes covers a given set of $u$ bits. The model lets two attributes of a record have the same code, whereas eq. 6.5(11) of the book uses $r$ distinct attributes and $q$ distinct query attributes; exercise 6.5-4 asks for the exact formulas in that model, whose values are close to the ones below but not equal.
 
 The formula is easy to test in the smallest cases. For $n=4$, $k=1$, $r=1$, $q=1$ the value $u=1$ has probability $1$ and the inner sum is $1-\binom11\frac34=\frac14$; indeed the single record bit must equal the single query bit. For $n=4$, $k=2$, $r=1$, $q=1$ the value is $u=2$ and the inner sum is $1-2\cdot\frac{\binom32}{\binom42}+\frac{\binom22}{\binom42}=1-1+\frac16=\frac16$, which is $1/\binom42$, the probability that the record code equals the query code.
 
@@ -71,7 +71,7 @@ The same idea applies when the "record" is a whole file and the "attributes" are
 
 Node: 6.5-def-bloom · Lean: not yet stated
 
-This is superimposed coding with the whole file as one record. A key in the file is never declared absent, so an error can only be a false drop, a wasted search of the file. The filter pays when most search arguments are absent and a rejected argument costs nothing more.
+A key in the file is never declared absent, so an error can only be a false drop, a wasted search of the file. The filter pays when most search arguments are absent and a rejected argument costs nothing more.
 
 Let $M=8$ and $k=2$, with $h_1(K)=K\bmod8$ and $h_2(K)=\lfloor K/8\rfloor\bmod8$. The keys $3$ and $10$ set the bits $\{3,0\}$ and $\{2,1\}$. The argument $11$ has the bits $\{3,1\}$, both set, so the file is searched in vain: a false drop. The argument $19$ has the bits $\{3,2\}$, again both set, and again a false drop. The arguments $4$ and $5$ have the bits $\{4,0\}$ and $\{5,0\}$, and $b_4=b_5=0$, so both are declared absent.
 
@@ -83,7 +83,7 @@ Node: 6.5-thm-bloom · Lean: not yet stated
 
 The book gives the approximation $(1-e^{-kN/M})^k$. At the best $k$ the table is half full, and a rate of $2^{-k}$ costs $c=k/\ln2\approx1.443k$ bits per key. For $c=8$ the best real $k$ is $8\ln2=5.545$ and the rate is $2^{-5.545}=0.02142$; the integers next to it give $(1-e^{-5/8})^5=0.02168$ and $(1-e^{-6/8})^6=0.02158$, both a little above the real minimum, so $k=6$ is the better integer choice. For $c=16$ the best real $k$ is $11.090$ and the rate is $2^{-11.090}=0.000459$, and the integer $k=11$ gives $0.000459$ to three digits.
 
-The proof has two parts: the probability of a set bit comes from independent trials, and the minimum is found by a change of variable that exposes a symmetry.
+The probability of a set bit comes from independent trials. For the minimum, write the rate as a function of $x=e^{-k/c}$. The function to be maximized is then symmetric under $x\leftrightarrow1-x$, so $x=\frac12$ is a critical point, and a concavity argument on the sign of the derivative shows that it is the only one.
 
 *Proof.* Each of the $kN$ hash values hits a given bit with probability $1/M$, independently, so the bit stays $0$ with probability $(1-1/M)^{kN}$. Since $\ln(1-1/M)\approx-1/M$, this is about $e^{-kN/M}=e^{-k/c}$. An absent key tests $k$ bits; with each bit taken to be $1$ independently with probability $1-e^{-k/c}$, the rate is $f=(1-e^{-k/c})^k$.
 
@@ -122,13 +122,13 @@ The number identifies the subset (Theorem C6.6.5.16), so the records are kept in
 
 For $n=5$ and $k=2$: $\{0,1\}\mapsto\binom01+\binom12=0$, $\{0,2\}\mapsto0+\binom22=1$, $\{1,2\}\mapsto1+1=2$ and $\{0,3\}\mapsto0+\binom32=3$. For $n=12$ and $k=4$ the record with the positions $\{1,4,7,10\}$ goes to the list $\binom11+\binom42+\binom73+\binom{10}4=1+6+35+210=252$, and a query for $t=2$ attributes reads $\binom{10}2=45$ of the $\binom{12}4=495$ lists, that is $9.1\%$ of the file.
 
-That the numbering really gives each list a different number, with no gaps, is the content of the next theorem.
+The next theorem shows that the numbering has neither repeats nor gaps.
 
 **Theorem C6.6.5.16 (the numbering is a bijection, added by C6).** For $k\ge1$, the map $\{p_1<\dots<p_k\}\mapsto\sum_{i=1}^k\binom{p_i}i$ is a bijection from the $k$-subsets of $\{0,\dots,n-1\}$ onto $\{0,\dots,\binom nk-1\}$.
 
 Node: 6.5-thm-colex · Lean: not yet stated
 
-This is the combinatorial number system of exercise 1.2.6-56, which the book cites for this step. The number of a subset is its position when the subsets are ordered by the largest element first, then by the next largest, and so on. For $n=4$ and $k=2$ the six subsets $\{0,1\},\{0,2\},\{1,2\},\{0,3\},\{1,3\},\{2,3\}$ get $0,1,2,3,4,5$, and for $n=12$ and $k=4$ the $495$ subsets get each of $0,\dots,494$ exactly once, as the theorem says.
+This is the combinatorial number system of exercise 1.2.6-56, which the book cites for this step. The number of a subset is its position when the subsets are ordered by the largest element first, then by the next largest, and so on. For $n=4$ and $k=2$ the six subsets $\{0,1\},\{0,2\},\{1,2\},\{0,3\},\{1,3\},\{2,3\}$ get $0,1,2,3,4,5$, and for $n=12$ and $k=4$ the $495$ subsets get each of $0,\dots,494$ once, so the list number $252$ above is one of $495$.
 
 The idea of the proof is that the subsets with a given largest element form one block of consecutive numbers, and the blocks follow each other without a gap.
 
@@ -150,7 +150,7 @@ A good small mapping, used on each block of a record, gives a good large one. Th
 
 Node: 6.5-thm-partial-match · Lean: not yet stated
 
-The cost of a query is a product over the blocks. The book makes this point for its mapping 6.5(13) on blocks of $4$ bits, and exercise 6.5-6 asks for the mean of the product over all queries with $t$ specified bits.
+The book applies this to its mapping 6.5(13) on blocks of $4$ bits, and exercise 6.5-6 asks for the mean of the product over all queries with $t$ specified bits.
 
 Take eight fields, each hashed to $3$ bits, which gives $2^{24}=16{,}777{,}216$ lists. A query that gives five fields and leaves three free reads $2^{3\cdot3}=512$ lists; with $N=2^{24}$ records this is $N^{3/8}=2^9=512$, so about $512$ records are read when each list holds about one record. For a case small enough to list, take records of $6$ bits in two blocks of $3$ bits, each block mapped to its first two bits. The query $1{*}0\,{*}1{*}$ has $A_1=\{10,11\}$ and $A_2=\{01,11\}$, so it reads the $2\cdot2=4$ addresses $1001$, $1011$, $1101$, $1111$.
 
@@ -194,7 +194,7 @@ Blocks need not have size three. The $13$ blocks $B_i=\{(b+i)\bmod13: b\in\{0,1,
 
 ### Algorithms and programs
 
-A query with unspecified bits can also be answered by a tree that splits the file by single bits. The search follows one branch where the query gives the bit and both where it does not.
+A query with unspecified bits can also be answered by a tree that splits the file by single bits.
 
 **Algorithm C6.6.5.23 (basic query in a generalized trie, added by C6).** Input: a generalized binary trie of records of $m$ bits, in which each internal node names the bit position it tests, and each leaf holds a short list of records; a basic query $Q$ of $m$ symbols. Output: the records that match $Q$.
 
@@ -228,7 +228,7 @@ The answer is records $4$ and $6$, after $6$ of the $8$ records were tested. The
 
 The invariant is that the records in the subtrie of a node are exactly the records of the file that agree with the tests on the path to the node. If $Q$ has $0$ at the bit of a node, no record of the right subtrie matches, and if $Q$ has $1$, no record of the left subtrie matches, so the skipped subtries hold no answer. Every record that reaches a leaf is tested in full, and each call goes one level down, so the search stops.
 
-A query follows one branch at the nodes whose bit it specifies and two at the others, so the cost depends on how many of the tested bits are specified. For the $m$-d trie, which tests the bits of the $m$ attributes in rotation, the book quotes the result of Flajolet and Puech: when $k$ of the $m$ attributes are unspecified, the mean time of a partial match query is $\Theta(N^{k/m})$.
+The cost depends on how many of the tested bits the query specifies. For the $m$-d trie, which tests the bits of the $m$ attributes in rotation, the book quotes the result of Flajolet and Puech: when $k$ of the $m$ attributes are unspecified, the mean time of a partial match query is $\Theta(N^{k/m})$.
 
 The Bloom filter has a test of its own, which stops early. It reads the $k$ bits $b_{h_1(K)},\dots,b_{h_k(K)}$ in turn and stops at the first $0$. For an absent key in a table with a fraction $F$ of $1$ bits, it reads $j+1$ bits with probability $F^j(1-F)$ for $j<k-1$, and $k$ bits otherwise. The mean is $1+F+\dots+F^{k-1}=(1-F^k)/(1-F)$, which is less than $2$ in a half full table, so a rejection costs about two probes however large $k$ is.
 
@@ -244,7 +244,7 @@ For a file of $N=2^{24}$ records with $8$ fields and a query that gives $5$ of t
 
 ### The exercises
 
-Exercise 6.5-3 checks the false drop formula on a small table and is a good first step, followed by 6.5-6, the mean cost of a composite address as in Theorem C6.6.5.18, and 6.5-9, which builds a small triple system. Exercises 6.5-1 and 6.5-2 treat compound attributes, and 6.5-1 tests Theorem C6.6.5.3 against a different construction from the proof given here. Exercise 6.5-4 extends Theorem C6.6.5.12 to distinct attributes, 6.5-10 to 6.5-13 build triple and quadruple systems, 6.5-14 and 6.5-15 treat geometric trees and nearest codewords, and 6.5-16 gives codes with no false drops. Exercises 6.5-17 to 6.5-20 treat other hash functions and block designs, and 6.5-20 is a research problem.
+Exercise 6.5-3, a check of the false drop formula on a small table, is a good first step, followed by 6.5-6 on the mean cost of a composite address and 6.5-9, which builds a small triple system. Exercise 6.5-1 builds the orderings of Theorem C6.6.5.3 from lattice paths instead of symmetric chains, and 6.5-4 extends Theorem C6.6.5.12 to distinct attributes. Exercises 6.5-10 to 6.5-13 build triple and quadruple systems, 6.5-14 and 6.5-15 treat geometric trees and nearest codewords, 6.5-16 gives codes with no false drops, and 6.5-17 to 6.5-20 treat other hash functions and block designs, ending with a research problem.
 
 | Exercise | Rating | Markers | Solution |
 |---|---|---|---|
@@ -271,7 +271,7 @@ Exercise 6.5-3 checks the false drop formula on a small table and is a good firs
 
 ### Lean
 
-The results of this file are proved on paper, not in Lean. The finite statements, the bijection of Theorem C6.6.5.16, the counts of Theorem C6.6.5.22 and the product formula of Theorem C6.6.5.18, are the natural candidates for a formal version. The false drop and Bloom filter theorems concern random codes and real approximations, and would first need a finite probability space.
+Nothing in this file is stated in Lean. The bijection of Theorem C6.6.5.16, the counts of Theorem C6.6.5.22 and the product formula of Theorem C6.6.5.18 are finite statements; the false drop and Bloom filter theorems concern random codes and need a probability space first.
 
 ### Notes and history
 
