@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A good program is not written in one step. The writer starts with a statement of what the program must do, and replaces it by smaller and smaller steps, until each step is a line of the language. At each step the proof of the first steps stays valid. This is *refinement*. The spine texts of this volume (Apt, de Boer and Olderog; Gries) treat it at length. This section gives the idea on two examples.
+A good program is not written in one step. The writer starts with a statement of what the program must do and replaces it by smaller and smaller steps, until each step is a line of the language, and the proof of the earlier steps stays valid. This is *refinement*. The spine texts of this volume (Apt, de Boer and Olderog; Gries) treat it at length. This section refines control, on the integer square root, and then data, on a stack.
 
 **Definition P7.10.43 (specification).** A *specification* of a program is a pair $(P, Q)$ of assertions. A program $S$ *satisfies* $(P, Q)$ when $[P]\,S\,[Q]$ holds. The unknown part of a program as $\langle P, Q \rangle$ is a *hole*.
 
@@ -27,7 +27,7 @@ A good program is not written in one step. The writer starts with a statement of
 3. $\langle P, Q \rangle \leadsto x := e$ when $P \Rightarrow Q[e/x]$.
 4. $\langle P, Q \rangle \leadsto \texttt{while } B \texttt{ do } \langle I \wedge B \wedge t = t_0,\ I \wedge 0 \le t < t_0 \rangle \texttt{ od}$ when $P \Rightarrow I$, when $I \wedge \neg B \Rightarrow Q$, and when $I \wedge B \Rightarrow t \ge 0$. Here $t_0$ is a logical variable.
 
-*Proof.* Each step is a rule of chapter 9 or of Section 1, read from the bottom up. Step 1 is the rule of composition. Step 2 is the rule of the conditional. Step 3 is the rule of assignment with the rule of consequence. Step 4 is the rule of total correctness for the loop. $\square$
+*Proof.* The idea is to read a proof rule from its conclusion to its premises. Each step is a rule of chapter 9 or of Section 1 read in this way. Step 1 is the rule of composition. Step 2 is the rule of the conditional. Step 3 is the rule of assignment with the rule of consequence. Step 4 is the rule of total correctness for the loop. $\square$
 
 Step 4 has the three checks on the invariant $I$ and the variant $t$ in its side conditions. The refinement of a loop is the choice of $I$ and $t$ from $Q$. This is the work of Section 3 of chapter 9 and of Section 1 of this chapter.
 
@@ -42,7 +42,7 @@ while (r+1)*(r+1) <= n do
 od
 ```
 
-The side conditions of step 4: $n \ge 0$ gives $0^2 \le n$ after $r := 0$; the exit gives the postcondition; the body $r := r + 1$ from $I \wedge B$ gives $(r+1)^2 \le n$, which is $I$ for the new $r$, and $t$ falls by $1$. So the program is totally correct. It makes $\lfloor \sqrt n \rfloor$ passes and takes $2p + 2$ units of time, with $p = \lfloor \sqrt n \rfloor$. For $n = 100$ the number of passes is $10$ and the time is $22$. For $n = 1000$ it is $31$ passes and $64$ units.
+The side conditions of step 4: $n \ge 0$ gives $0^2 \le n$ after $r := 0$; the exit gives the postcondition; the body $r := r + 1$ from $I \wedge B$ gives $(r+1)^2 \le n$, which is $I$ for the new $r$, and $t$ falls by $1$. So the program is totally correct. It makes $\lfloor \sqrt n \rfloor$ passes and takes $2p + 2$ units of time, with $p = \lfloor \sqrt n \rfloor$. For $n = 100$ the number of passes is $10$ and the time is $22$. For $n = 1000$ it is $31$ passes and $64$ units. The loop tries each $r$ in turn, which is correct but slow for large $n$.
 
 **Example P7.10.47 (the integer square root, second development).** The same specification can be refined in another way. The idea is to replace the constant $r + 1$ in the postcondition by a variable $h$ and to bracket the root between a lower bound $l$ and an upper bound $h$. Take
 $$I = (0 \le l < h \wedge l^2 \le n < h^2).$$
@@ -61,7 +61,7 @@ r := l
 
 *Proof.* Let $d = h - l$. A pass replaces $d$ by $h - m$ or by $m - l$. Both are at most $\lceil d/2 \rceil$, since $m - l = \lfloor d/2 \rfloor$ and $h - m = \lceil d/2 \rceil$. Start with $d = n + 1$. After $k$ passes $d \le \lceil (n+1)/2^k \rceil$, and the loop stops when $d = 1$. This holds as soon as $2^k \ge n + 1$. Each pass costs $4$: the test of the loop, the assignment to $m$, the test of the conditional and one assignment. The initial assignments cost $2$, the last test costs $1$ and the final assignment $r := l$ costs $1$. So the time is $4p + 4$. $\square$
 
-**Example P7.10.49.** The numbers agree with runs. For $n = 100$ the loop makes $7$ passes, and the time is $32$. For $n = 99$: $6$ passes and $28$. For $n = 1000$: $9$ passes and $40$. For $n = 0$ no pass, and the time is $4$. The first development takes $22$, $20$ (for $n = 99$, $9$ passes), $64$ and $2$ for the same four inputs. The second development is slower for $n = 100$ and faster for $n = 1000$. The gain of the second development is in the growth: the first takes about $2 \sqrt n$ units and the second takes about $4 \log_2 n$.
+**Example P7.10.49.** The numbers can be checked by direct counts. For $n = 100$ the loop makes $7$ passes, and the time is $32$. For $n = 99$: $6$ passes and $28$. For $n = 1000$: $9$ passes and $40$. For $n = 0$ no pass, and the time is $4$. The first development takes $22$, $20$ (for $n = 99$, $9$ passes), $64$ and $2$ for the same four inputs. The second development is slower for $n = 100$ and faster for $n = 1000$. The gain of the second development is in the growth: the first takes about $2 \sqrt n$ units and the second takes about $4 \log_2 n$.
 
 **Data refinement.** The second use of refinement changes the data and not the control. A *stack of values* is an abstract object: a list $L$ with the operations *push* $v$ (put $v$ at the end), *pop* (remove the last value) and *empty?* (is $L$ the empty list?). A program that uses stacks can be proved with these operations only. The machine S8 has no lists. It has an array of cells. A *concrete* stack is a pair $(a, k)$ with an array $a[0..N-1]$ and a counter $k$, and the operations are
 
@@ -89,6 +89,8 @@ The proof is a *commuting diagram*: to apply the concrete operation and then $\a
 
 ### Exercises
 
+Exercises 1 to 3 practise the steps of the theorem, 4 to 6 run and analyse the two developments of the square root, and 7 and 8 treat data refinement and what a limit of the machine does to it.
+
 1. [10] Refine $\langle x \ge 0,\ y = 2x \rangle$ to an assignment. Say which step of the theorem you use.
 2. [15] Refine $\langle \mathit{true},\ z = \max(x, y) \rangle$ with a conditional and two assignments. Write the two holes that step 2 gives.
 3. [M20] Refine $\langle n \ge 0,\ f = n! \rangle$ with the technique "replace a constant by a variable". Give $I$, $t$ and the program.
@@ -100,8 +102,8 @@ The proof is a *commuting diagram*: to apply the concrete operation and then $\a
 
 ### Lean
 
-The project has no refinement calculus in Lean, so no refinement step can be checked as such. Chapter 11 builds the while language and chapter 12 gives proofs for MIX programs with `TAOCP.MIX.Triple`. The rule of consequence used in step 3 is `Triple.conseq`, and the rule `Triple.seq` is the rule of composition of step 1.
+Lean has no refinement calculus, so no refinement step is checked as such. Chapter 11 builds the while language, and chapter 12 proves facts about MIX programs with the triple of the MIX model. The rule of consequence used in step 3 and the rule of composition of step 1 are lemmas of that model.
 
 ### Notes and history
 
-The idea to build a program together with its proof, by steps from a specification, is the program of the books of Gries and of Apt, de Boer and Olderog, which this volume reads with. The word "refinement" for the replacement of a hole by a program is used in the same sense by both. The coupling of an abstract and a concrete data type by an abstraction function is the method of Hoare of 1972 for the proof of the correctness of data representations. The two developments of the square root are the writer's own examples, and the numbers were found by runs.
+The idea to build a program together with its proof, by steps from a specification, is the program of the books of Gries and of Apt, de Boer and Olderog, which this volume reads with. The word "refinement" for the replacement of a hole by a program is used in the same sense by both. The coupling of an abstract and a concrete data type by an abstraction function is the method of Hoare of 1972 for the proof of the correctness of data representations. The two developments of the square root are examples of the handbook, and their times agree with direct counts.

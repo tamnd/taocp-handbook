@@ -34,6 +34,8 @@ The first is the *weakest precondition* and the second is the *weakest liberal p
 
 The weakest precondition is the weakest in this sense: if $[P]\,S\,[Q]$ is valid then $P \Rightarrow \text{wp}(S, Q)$, and $[\text{wp}(S,Q)]\,S\,[Q]$ is valid itself.
 
+Since wp is determined by the run, it obeys one law for each construct, and these laws let a precondition be computed backwards from a postcondition.
+
 **Theorem P7.10.20 (the laws of wp).** For all assertions $Q, Q_1, Q_2$:
 
 1. $\text{wp}(\texttt{skip}, Q) = Q$.
@@ -42,7 +44,7 @@ The weakest precondition is the weakest in this sense: if $[P]\,S\,[Q]$ is valid
 4. $\text{wp}(\texttt{if } B \texttt{ then } S_1 \texttt{ else } S_2 \texttt{ fi}, Q) = (B \wedge \text{wp}(S_1, Q)) \vee (\neg B \wedge \text{wp}(S_2, Q))$.
 5. $\text{wp}(\texttt{while } B \texttt{ do } S \texttt{ od}, Q) = \exists k \ge 0\ H_k$, where $H_0 = \neg B \wedge Q$ and $H_{k+1} = H_0 \vee (B \wedge \text{wp}(S, H_k))$.
 
-*Proof.* (1) The run of skip ends in the start state. (2) The run ends in $\sigma[x \mapsto [\![e]\!]\sigma]$, which satisfies $Q$ exactly when $\sigma \models Q[e/x]$, by the substitution lemma of chapter 9. (3) $\sigma \in \text{wp}(S_1 ; S_2, Q)$ if and only if $S_1$ ends in a $\sigma'$ and then $S_2$ ends in $\tau \models Q$. This is the same as: $S_1$ ends in a $\sigma'$ that is in $\text{wp}(S_2, Q)$. (4) If $B$ is true in $\sigma$ the run is the run of $S_1$, and if $B$ is false it is the run of $S_2$. (5) Let $W$ be the loop. Show by induction on $k$: $\sigma \models H_k$ if and only if the run of $W$ from $\sigma$ stops after at most $k$ passes of the body and ends in a state of $Q$. For $k = 0$: at most $0$ passes means that $B$ is false at the start, and then the final state is $\sigma$, so $\sigma \models \neg B \wedge Q = H_0$. For $k + 1$: if $B$ is false the run stops with $0$ passes, which is the case $H_0$. If $B$ is true, one pass runs $S$ to a state $\sigma'$, and then $W$ from $\sigma'$ must stop within $k$ passes in $Q$, that is $\sigma' \models H_k$. This is $\sigma \in \text{wp}(S, H_k)$. A run that stops has a finite number of passes, so it is counted by some $k$. $\square$
+*Proof.* (1) The run of skip ends in the start state. (2) The run ends in $\sigma[x \mapsto [\![e]\!]\sigma]$, which satisfies $Q$ exactly when $\sigma \models Q[e/x]$, by the substitution lemma of chapter 9. (3) $\sigma \in \text{wp}(S_1 ; S_2, Q)$ if and only if $S_1$ ends in a $\sigma'$ and then $S_2$ ends in $\tau \models Q$. This is the same as: $S_1$ ends in a $\sigma'$ that is in $\text{wp}(S_2, Q)$. (4) If $B$ is true in $\sigma$ the run is the run of $S_1$, and if $B$ is false it is the run of $S_2$. (5) The idea is to sort the runs of the loop by their number of passes. Let $W$ be the loop. Show by induction on $k$: $\sigma \models H_k$ if and only if the run of $W$ from $\sigma$ stops after at most $k$ passes of the body and ends in a state of $Q$. For $k = 0$: at most $0$ passes means that $B$ is false at the start, and then the final state is $\sigma$, so $\sigma \models \neg B \wedge Q = H_0$. For $k + 1$: if $B$ is false the run stops with $0$ passes, which is the case $H_0$. If $B$ is true, one pass runs $S$ to a state $\sigma'$, and then $W$ from $\sigma'$ must stop within $k$ passes in $Q$, that is $\sigma' \models H_k$. This is $\sigma \in \text{wp}(S, H_k)$. A run that stops has a finite number of passes, so it is counted by some $k$. $\square$
 
 The assertion $H_k$ is "the loop stops in $Q$ within $k$ passes". The existential quantifier over $k$ is the place where the termination enters: the run must have a finite number of passes. For a loop with an invariant and a variant, the next theorem gives a simpler sufficient condition.
 
@@ -62,17 +64,17 @@ The assertion $H_k$ is "the loop stops in $Q$ within $k$ passes". The existentia
 
 Items (3) and (5) use determinism. For a program with more than one final state and the definition above, the conjunction law holds only as an implication from left to right (exercise 4).
 
-**Example P7.10.23 (calculation 1).** Let $S = x := x + 1 ; y := y \cdot x$ and $Q = (y \ge 10)$. Rule 3 then rule 2 twice: $\text{wp}(y := y \cdot x, y \ge 10) = (y x \ge 10)$, then $\text{wp}(x := x + 1, y x \ge 10) = (y (x + 1) \ge 10)$. A check on all pairs with $-6 \le x, y \le 6$ agrees with the run.
+**Example P7.10.23 (calculation 1).** Let $S = x := x + 1 ; y := y \cdot x$ and $Q = (y \ge 10)$. Rule 3 then rule 2 twice: $\text{wp}(y := y \cdot x, y \ge 10) = (y x \ge 10)$, then $\text{wp}(x := x + 1, y x \ge 10) = (y (x + 1) \ge 10)$. For all pairs with $-6 \le x, y \le 6$, the state satisfies this assertion exactly when the run of $S$ ends with $y \ge 10$.
 
 **Example P7.10.24 (calculation 2).** Let $S = \texttt{if } x < 0 \texttt{ then } y := -x \texttt{ else } y := x \texttt{ fi}$ and $Q = (y = 5)$. By rule 4 the result is $(x < 0 \wedge -x = 5) \vee (x \ge 0 \wedge x = 5)$, which is $x = -5 \vee x = 5$.
 
-**Example P7.10.25 (calculation 3, a loop).** Let $W = \texttt{while } i < n \texttt{ do } i := i + 1 \texttt{ od}$ and $Q = (i = n)$. Then $H_0 = (i \ge n \wedge i = n) = (i = n)$. For $H_1$: $B$ is $i < n$ and $\text{wp}(i := i + 1, H_0) = (i + 1 = n)$, so $H_1 = (i = n) \vee (i < n \wedge i + 1 = n) = (n - 1 \le i \le n)$. By induction $H_k = (n - k \le i \le n)$: the step is $H_{k+1} = (i = n) \vee (i < n \wedge n - k \le i + 1 \le n)$, which is $n - k - 1 \le i \le n$. The union over $k$ is $i \le n$. So $\text{wp}(W, i = n) = (i \le n)$. A run from each $(i, n)$ with $-8 \le i, n \le 8$ agrees.
+**Example P7.10.25 (calculation 3, a loop).** Let $W = \texttt{while } i < n \texttt{ do } i := i + 1 \texttt{ od}$ and $Q = (i = n)$. Then $H_0 = (i \ge n \wedge i = n) = (i = n)$. For $H_1$: $B$ is $i < n$ and $\text{wp}(i := i + 1, H_0) = (i + 1 = n)$, so $H_1 = (i = n) \vee (i < n \wedge i + 1 = n) = (n - 1 \le i \le n)$. By induction $H_k = (n - k \le i \le n)$: the step is $H_{k+1} = (i = n) \vee (i < n \wedge n - k \le i + 1 \le n)$, which is $n - k - 1 \le i \le n$. The union over $k$ is $i \le n$. So $\text{wp}(W, i = n) = (i \le n)$. For all $(i, n)$ with $-8 \le i, n \le 8$, the run stops with $i = n$ exactly when $i \le n$.
 
 **Example P7.10.26 (calculation 4, wp and wlp).** For $W = \texttt{while } x \ne 0 \texttt{ do } x := x - 1 \texttt{ od}$ and $Q = (x = 0)$: $H_0 = (x = 0)$ and $H_k = (0 \le x \le k)$. The union is $x \ge 0$, so $\text{wp}(W, Q) = (x \ge 0)$, as in the first Example of this section. By exercise 5, $\text{wlp} = \text{wp} \vee \neg\,\text{wp}(W, \mathit{true})$, and $\text{wp}(W, \mathit{true}) = (x \ge 0)$ as well, so $\text{wlp}(W, Q) = (x \ge 0) \vee (x < 0) = \mathit{true}$.
 
 **Definition P7.10.27 (a program as a solution of a specification).** To *solve* $[P]\ ?\ [Q]$ is to find a program $S$ with $P \Rightarrow \text{wp}(S, Q)$. A method of Gries is to compute $\text{wp}(S, Q)$ for a guess $S$ and to change the guess until the implication holds.
 
-**Example P7.10.28.** Solve $[\mathit{true}]\ ?\ [m \ge x \wedge m \ge y \wedge (m = x \vee m = y)]$. Try $m := x$. Then $\text{wp} = (x \ge x \wedge x \ge y \wedge \mathit{true}) = (x \ge y)$. This is not implied by $\mathit{true}$. Try $m := y$: the result is $y \ge x$. Neither is implied by $\mathit{true}$, but $x \ge y$ or $y \ge x$ is. So take the conditional with the two tests: $\texttt{if } x \ge y \texttt{ then } m := x \texttt{ else } m := y \texttt{ fi}$, and by rule 4 its wp is $(x \ge y \wedge x \ge y) \vee (x < y \wedge y \ge x)$, which is $\mathit{true}$. The guess was repaired by the shape of the failure.
+**Example P7.10.28.** Solve $[\mathit{true}]\ ?\ [m \ge x \wedge m \ge y \wedge (m = x \vee m = y)]$. Try $m := x$. Then $\text{wp} = (x \ge x \wedge x \ge y \wedge \mathit{true}) = (x \ge y)$. This is not implied by $\mathit{true}$. Try $m := y$: the result is $y \ge x$. Neither is implied by $\mathit{true}$, but the disjunction $x \ge y$ or $y \ge x$ is. So take the conditional with the two tests: $\texttt{if } x \ge y \texttt{ then } m := x \texttt{ else } m := y \texttt{ fi}$, and by rule 4 its wp is $(x \ge y \wedge x \ge y) \vee (x < y \wedge y \ge x)$, which is $\mathit{true}$. The guess was repaired by the shape of the failure.
 
 ### Examples
 
@@ -83,6 +85,8 @@ Items (3) and (5) use determinism. For a program with more than one final state 
 **Use of the excluded miracle.** The law $\text{wp}(S, \mathit{false}) = \mathit{false}$ says that a program cannot be forced to produce an impossible state. If the calculation of a wp for a postcondition that is $\mathit{false}$ gives anything but $\mathit{false}$, the calculation has an error. For $x := x + 1$ the wp of $\mathit{false}$ is $\mathit{false}[x + 1/x] = \mathit{false}$.
 
 ### Exercises
+
+Exercises 1 to 3 compute wp for given programs, 4 to 6 and 8 prove laws and the role of determinism, and 7 and 9 use wp to design and to check a program.
 
 1. [10] Compute $\text{wp}(x := 2x + 1,\ x > 9)$ and $\text{wp}(y := x ; x := y + 1,\ x = y + 1)$.
 2. [15] Compute $\text{wp}(\texttt{if } x > y \texttt{ then } x := x - y \texttt{ else } y := y - x \texttt{ fi},\ x + y \le 10)$.
@@ -96,7 +100,7 @@ Items (3) and (5) use determinism. For a program with more than one final state 
 
 ### Lean
 
-The project has no Lean definition of wp for the while language. The machine counterpart is the Lean triple `TAOCP.MIX.Triple`. It is defined by "for each state in $P$ there is a number of steps after which the state is in $Q$", which is the form of $P \Rightarrow \text{wp}$ for the semantics of the machine. Chapter 11 defines the while language in Lean, with `Com.exec`, but it does not define wp, so the laws of this section are not stated there.
+Lean has no definition of wp for the while language. The machine counterpart is the triple of the MIX model, which says that from each state in $P$ some number of steps leads to a state in $Q$. This is the form of $P \Rightarrow \text{wp}$ for the semantics of the machine. Chapter 11 defines the while language in Lean with its big step relation but not wp, so the laws of this section are not stated there.
 
 ### Notes and history
 
