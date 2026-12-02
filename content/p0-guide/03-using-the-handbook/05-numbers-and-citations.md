@@ -4,12 +4,12 @@ sources: [Knu97]
 requires: [P0.1]
 level: guide
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## Numbers and citations
 
-The handbook numbers its items so that you can cite each one exactly. TAOCP has its own numbers too. This section shows both kinds of number and how to write them.
+A citation is useful only if it leads to exactly one item. The handbook numbers its items so that each can be cited exactly, and TAOCP has numbers of its own, so a reader needs both systems and the way to write them.
 
 ### The numbers of the book
 
@@ -23,15 +23,15 @@ The handbook writes the items of TAOCP in Knuth's own forms (spec 07.5):
 | program | section and letter | Program 1.3.2P |
 | theorem, lemma, corollary | section and letter | Theorem 1.2.4F |
 
-Knuth reuses letters in different sections, so the section is always part of the name. Algorithm 2.3.1T and Algorithm 2.3.2T are different algorithms.
+Knuth reuses letters in different sections, so the section is always part of the name: Algorithm 2.3.1T and Algorithm 2.3.2T are different algorithms.
 
-**Example P0.3.18.** "Exercise 5.1.3-7" is exercise 7 at the end of Section 5.1.3, in Volume 3. "Eq. 5.1.3(7)" is the seventh numbered equation in the text of the same section. Do not mix them up.
+**Example P0.3.18.** "Exercise 5.1.3-7" is exercise 7 at the end of Section 5.1.3, in Volume 3, while "eq. 5.1.3(7)" is the seventh numbered equation in the text of the same section. Do not mix them up.
 
-**Example P0.3.19.** The sample exercises in the Notes on the Exercises of Volume 1 have no section. The project names them `V1-NE-1` to `V1-NE-4`. The exercises of Mathematical Preliminaries Redux in Volume 4B are named `MPR-1`, `MPR-2`, and so on.
+**Example P0.3.19.** The sample exercises in the Notes on the Exercises of Volume 1 have no section, so the project names them `V1-NE-1` to `V1-NE-4`. The exercises of Mathematical Preliminaries Redux in Volume 4B are named `MPR-1`, `MPR-2` and so on.
 
 ### The numbers of the handbook
 
-An item of the handbook has the number of its volume, its chapter and its place in the chapter. The builder `thb` writes these numbers. A writer never types them by hand.
+An item of the handbook has the number of its volume, its chapter and its place in the chapter. The builder `thb` writes these numbers, and a writer never types them by hand.
 
 | Volume | Form | Example |
 |---|---|---|
@@ -46,7 +46,7 @@ An item of the handbook has the number of its volume, its chapter and its place 
 
 ### How to cite
 
-To cite a result, give the number and the volume of the handbook, and the release when it matters. For a result of the book, give Knuth's number and the volume of TAOCP.
+To cite a result of the handbook, give its number and the volume, and the release when it matters. For a result of the book, give Knuth's number and the volume of TAOCP.
 
 **Example P0.3.22.** In a course note, write: "By Vandermonde's convolution (TAOCP eq. 1.2.6(21); see the handbook, P2 Ch. 7) the sum equals $\binom{r+s}{n}$." A reader of the note can find the identity in both books.
 
