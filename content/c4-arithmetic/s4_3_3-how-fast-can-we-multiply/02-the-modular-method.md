@@ -124,7 +124,7 @@ The method now has all its parts: the reduction by casting out (Section 4.3.2), 
 | 2 | 98 | at most 37 | $29,31,32,33,35,37$ |
 | 3 | 260 | at most 91 | $83,85,86,87,89,91$ |
 
-The same idea extends to $n$-bit numbers with a number of moduli that grows with $n$, which gives a time like that of the Toom-Cook algorithm. Its exponent $\log_36\approx1.631$ is worse than the exponent of the methods of the other files, so the modular method is of interest as an application of the residue system more than as a routine.
+With six moduli at every level the exponent is $\log_36\approx1.631$, worse than that of the methods of the other files. The same idea extends to $n$-bit numbers with a number of moduli that grows with $n$, which gives a time of the same kind as the bound (21) of the Toom-Cook algorithm, and TAOCP points out that the Toom-Cook algorithm is always the better of the two. So the modular method is of interest as an application of the residue system more than as a routine.
 
 ### The exercises
 

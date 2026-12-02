@@ -187,7 +187,7 @@ Exercise 4.4-10 asks for the halving of a binary-coded decimal number, Exercise 
 
 ### Lean
 
-Nothing in this part is formalised. The doubling of a packed decimal number, casting out nines and the hand algorithms have no Lean statement, so every Node line above says so. The Lean statements for the conversion methods themselves are described with the first file of this section.
+Nothing in this part is formalised. The doubling of a packed decimal number, casting out nines and the hand algorithms have no Lean statement. The Lean statements for the conversion methods themselves are described with the first file of this section.
 
 ### Notes and history
 

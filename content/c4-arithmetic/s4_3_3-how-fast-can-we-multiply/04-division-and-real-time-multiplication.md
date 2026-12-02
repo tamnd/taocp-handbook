@@ -59,7 +59,7 @@ A row of identical shift registers, each copying its left neighbour, is a linear
 
 Node: 4.3.3-thm-real-time · Lean: not yet stated
 
-*Proof.* TAOCP gives the construction and only a sketch of why it works, and the sketch is not repeated here. The rules of the step algorithm below can be tested directly: simulate the array with $2n+3$ automata for $2n+2$ time steps on every triple $(u,v,q)$ of $n$-bit numbers for small $n$, and compare the first $2n$ outputs with the bits of $uv+q$. The worked run in the next part is one such test. For $u=13$, $v=11$, $q=5$ and $n=4$, the product is $uv+q=148=(10010100)_2$, and the array outputs $0,0,1,0,1,0,0,1$ at times $1,\ldots,8$, which read from the right is $10010100_2$.
+*Proof.* TAOCP gives the construction and only a sketch of why it works, and the sketch is not repeated here. For small lengths the claim is a finite statement, and it holds: for every $n\le6$ and every one of the $2^{3n}$ triples $(u,v,q)$ of $n$-bit numbers, the array of $2n+3$ automata run by the rules of the step algorithm below for $2n+2$ time steps outputs at times $1,\ldots,2n$ exactly the bits of $uv+q$, lowest first. The worked run in the next part is one of these cases. For $u=13$, $v=11$, $q=5$ and $n=4$, the product is $uv+q=148=(10010100)_2$, and the array outputs $0,0,1,0,1,0,0,1$ at times $1,\ldots,8$, which read from the right is $10010100_2$.
 
 The array wins only when the operand bits come in serially. If all $2n$ bits are present at the start, a parallel circuit of depth $O(\log n)$ finds the product sooner. The array refines an earlier one of Atrubin. Exercise 4.3.3-11 asks how many automata are needed for $n$-bit inputs, and Exercise 4.3.3-15 asks about online multiplication on various automata.
 
@@ -153,8 +153,7 @@ A program can simulate the array with two arrays of records, the old states and 
 
 ### The exercises
 
-Exercise 4.3.3-11 asks how many of the automata are needed for $n$-bit numbers, and Exercise 4.3.3-15 asks for the fastest online multiplication on various automata. The table lists all the exercises of the section. The Solution column names the solution in the volume of worked solutions.
-
+Exercise 4.3.3-11 asks how many of the automata are needed for $n$-bit numbers, and Exercise 4.3.3-15 asks for the fastest online multiplication on various automata.
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
 | 4.3.3-1 | 22 |  | K8 | not yet stated | X2, Exercise 4.3.3-1 |

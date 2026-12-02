@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-The theory of the last file works for any pairwise coprime moduli, but a machine does not. The range $m=m_1\cdots m_r$ should be as large as possible for the work done, and each one-place operation should be cheap. Two rules serve these aims. The first takes the largest odd numbers below the word size that are pairwise coprime, which gives the biggest range for a given $r$. The second takes moduli of the form $2^e-1$, for which reduction is a shift and an end-around carry, and to use it the moduli must be known to be coprime, which needs a rule for $\gcd(2^e-1,2^f-1)$. This file proves that rule, proves that the operations on such residues are correct, and shows how a binary number is converted into its list.
+The theory of the last file works for any pairwise coprime moduli, but on a machine some choices are far better than others. The range $m=m_1\cdots m_r$ should be as large as possible for the work done, and each one-place operation should be cheap. Two rules serve these aims. The first takes the largest odd numbers below the word size that are pairwise coprime, which gives the biggest range for a given $r$. The second takes moduli of the form $2^e-1$, for which reduction is a shift and an end-around carry, and to use it the moduli must be known to be coprime, which needs a rule for $\gcd(2^e-1,2^f-1)$. The rule turns out to be $\gcd(2^e-1,2^f-1)=2^{\gcd(e,f)}-1$, and the operations on such residues and the conversion of a binary number into its list are as cheap as the shift suggests.
 
 ### The ideas
 
@@ -33,7 +33,7 @@ An ordinary remainder modulo $2^e-1$ wastes one pattern of the $e$ bits and make
 
 Node: 4.3.2-def-moduli-2k · Lean: not yet stated
 
-Modulo $2^3-1=7$ the relaxed residues are the $8$ numbers $0,\ldots,7$. The number $10$ has the single relaxed residue $3$, and $14$ has the two relaxed residues $0$ and $7$. Only the class of $0$ has two names, so $8$ values cover $7$ classes.
+Modulo $2^3-1=7$ the relaxed residues are the $8$ numbers $0,\ldots,7$. The number $10$ has the single relaxed residue $3$, and $14$ has the two relaxed residues $0$ and $7$. Only the class of $0$ has two names, so $8$ values cover $7$ classes. The change does not touch the Chinese remainder theorem C4.4.3.2.3, since a list of relaxed residues is still read modulo the $m_j$.
 
 **Lemma C4.4.3.2.7 (the gcd of two numbers of this form, TAOCP Section 4.3.2, eqs. (19) and (20)).** For positive integers $e,f$: $(2^e-1)\bmod(2^f-1)=2^{e\bmod f}-1$ and $\gcd(2^e-1,2^f-1)=2^{\gcd(e,f)}-1$. In particular $2^e-1$ and $2^f-1$ are coprime if and only if $e$ and $f$ are coprime.
 

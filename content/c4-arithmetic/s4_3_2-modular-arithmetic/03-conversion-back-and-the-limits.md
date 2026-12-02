@@ -35,7 +35,7 @@ Node: 4.3.2-cor-compare · Lean: not yet stated
 
 The residues carry no such order, so a comparison of two lists costs a conversion of both.
 
-The worked run of the conversion below gives $52$ the digits $(v_3,v_2,v_1)=(3,2,1)$ and $104$ the digits $(6,4,2)$. The comparison finds $3<6$, so $52<104$.
+The worked run of the conversion below gives $52$ the digits $(v_3,v_2,v_1)=(3,2,1)$ and $104$ the digits $(6,4,2)$. The comparison finds $3<6$, so $52<104$. When the top digits agree, the next digit decides. The residues of $19$ are $(1,4,5)$, with digits $v_1=1$, $v_2=(4-1)\cdot2\bmod5=1$, and $v_3=1$ from $(5-1)\cdot5\bmod7=6$ and $(6-1)\cdot3\bmod7=1$, so $19=(1\cdot5+1)\cdot3+1$. The residues of $23$ are $(2,3,2)$, with $v_1=2$, $v_2=(3-2)\cdot2=2$, and $v_3=1$ from $(2-2)\cdot5=0$ and $(0-2)\cdot3\bmod7=1$, so $23=(1\cdot5+2)\cdot3+2$. The digits $(1,1,1)$ and $(1,2,2)$ tie on $v_3$ and give $19<23$ by $v_2$.
 
 *Proof.* If $v_r\ne v'_r$, the number with the larger $v_r$ is larger, because the rest of each number is below $m_1\cdots m_{r-1}$, the weight of $v_r$. If $v_r=v'_r$, cancel that term and repeat with the next digit. $\square$
 
@@ -85,11 +85,11 @@ Take the moduli $(3,5,7)$. The constants are $c_{12}=2$ (since $2\cdot3\equiv1\p
 
 Then $u=(3\cdot5+2)\cdot3+1=52$. For the list $(2,4,6)$ the digits are $v_1=2$; $v_2=(4-2)\cdot2\bmod5=4$; and for $j=3$ the steps $(6-2)\cdot5\bmod7=6$ and $(6-4)\cdot3\bmod7=6$, so $v_3=6$. Then $u=(6\cdot5+4)\cdot3+2=104$, and indeed $104\equiv(2,4,6)$ and $104<105$. This list is the representation of $-1$, and the window $-52\le u\le52$ takes $104-105=-1$.
 
-After pass $j$ of the outer loop, $x_j=\sum_{i\le j}v_im_1\cdots m_{i-1}$ satisfies $0\le x_j<m_1\cdots m_j$ and $x_j\equiv u_i\pmod{m_i}$ for $i\le j$. Put $t_0=u_j$ and $t_k=(t_{k-1}-v_k)c_{kj}\bmod m_j$. By induction $t_k\equiv(u_j-x_k)(m_1\cdots m_k)^{-1}\pmod{m_j}$, since subtracting $v_k$ removes the term $v_km_1\cdots m_{k-1}$ and multiplying by $c_{kj}=m_k^{-1}$ divides by $m_k$. So the digit $v_j=t_{j-1}$ is the one value in $[0,m_j)$ that makes $x_j\equiv u_j\pmod{m_j}$. The congruences modulo $m_i$ for $i<j$ survive because the new term is a multiple of $m_i$, and the bound on $x_j$ follows from $v_j\le m_j-1$. The second loop is Horner's rule for the mixed-radix sum, and at $j=r$ the number $u=x_r$ lies in $[0,m)$.
+After pass $j$ of the outer loop, $x_j=\sum_{i\le j}v_im_1\cdots m_{i-1}$ satisfies $0\le x_j<m_1\cdots m_j$ and $x_j\equiv u_i\pmod{m_i}$ for $i\le j$. Put $t_0=u_j$ and $t_k=(t_{k-1}-v_k)c_{kj}\bmod m_j$. Then $t_k\equiv(u_j-x_k)(m_1\cdots m_k)^{-1}\pmod{m_j}$ for $0\le k<j$, by induction on $k$: subtracting $v_k$ removes the term $v_km_1\cdots m_{k-1}$, and multiplying by $c_{kj}=m_k^{-1}$ divides by $m_k$. In detail, for $k=0$ the claim is $t_0=u_j$, since $x_0=0$. If it holds for $k-1$, then $t_{k-1}-v_k\equiv(u_j-x_{k-1}-v_km_1\cdots m_{k-1})(m_1\cdots m_{k-1})^{-1}=(u_j-x_k)(m_1\cdots m_{k-1})^{-1}$, and the product with $c_{kj}=m_k^{-1}$ gives the claim for $k$. So the digit $v_j=t_{j-1}$ is $(u_j-x_{j-1})(m_1\cdots m_{j-1})^{-1}\bmod m_j$, the one value in $[0,m_j)$ that makes $x_j=x_{j-1}+v_jm_1\cdots m_{j-1}\equiv u_j\pmod{m_j}$. The congruences modulo $m_i$ for $i<j$ survive because the new term is a multiple of $m_i$, and the bound $x_j<m_1\cdots m_j$ follows from $x_{j-1}<m_1\cdots m_{j-1}$ and $v_j\le m_j-1$. The second loop is Horner's rule for the mixed-radix sum, and at $j=r$ the number $u=x_r$ lies in $[0,m)$.
 
 The inner step runs $1+2+\cdots+(r-1)=r(r-1)/2$ times, each a modular subtraction and a modular multiplication, and the second loop makes $r-1$ products of a growing number by a single-precision modulus. The total is $O(r^2)$ one-place operations. The constants $c_{ij}$ come from Euclid's extended algorithm (Section 4.5.2), once for the chosen moduli.
 
-The quadratic count drops to $r-1$ rounds in parallel: start with $(v_1,\ldots,v_r)\leftarrow(u_1,\ldots,u_r)$, and at time $j$ set $v_k\leftarrow(v_k-v_j)c_{jk}\bmod m_k$ for all $k>j$ at once. Exercise 4.3.2-7 rewrites the formulas with only $r-1$ constants.
+The quadratic count drops to $r-1$ rounds in parallel: start with $(v_1,\ldots,v_r)\leftarrow(u_1,\ldots,u_r)$, and at time $j$, for $j=1,\ldots,r-1$, set $v_k\leftarrow(v_k-v_j)c_{jk}\bmod m_k$ for all $k$ with $j<k\le r$ at once. The digit $v_j$ is final when time $j$ begins, since only the times $i<j$ change it. Exercise 4.3.2-7 rewrites the formulas with only $r-1$ constants.
 
 **Analysis C4.4.3.2.15 (the uses and limits of the system, TAOCP Section 4.3.2).** The ring operations take $O(r)$ one-place operations, the conversion back takes $O(r^2)$, and comparison, the test of overflow and division need the conversion or more. So the system pays when many exact additions, subtractions and multiplications of large integers run between two conversions, with few divisions, comparisons and tests of overflow. It does not pay for a single product of two numbers given in positional notation.
 
@@ -99,7 +99,7 @@ The reason is the count of one-place operations: the two conversions into the re
 
 The limits are the three operations left out. Exercise 4.3.2-12 shows that detecting overflow of a sum is as hard as comparing two numbers, and the theorem of Szabó says that a summary of one residue cannot replace the comparison. The quotient of two lists has no simple form in general. If the quotient is known to be exact and the divisor is coprime to every modulus, however, division is a product by the inverse of the divisor in each coordinate.
 
-With the moduli $(3,5,7)$, the list $(2,4,6)$ of $104$ divided by $13$ becomes $(2\cdot1,4\cdot2,6\cdot6)\bmod(3,5,7)=(2,3,1)$, the list of $8=104/13$, since the inverses of $13$ are $1,2,6$.
+With the moduli $(3,5,7)$, the list $(2,4,6)$ of $104$ divided by $13$ becomes $(2\cdot1,4\cdot2,6\cdot6)\bmod(3,5,7)=(2,3,1)$, the list of $8=104/13$, since the inverses of $13$ modulo $3,5,7$ are $1,2,6$: $13\equiv1\pmod3$, $13\cdot2=26\equiv1\pmod5$ and $13\cdot6=78\equiv1\pmod7$.
 
 ### The exercises
 

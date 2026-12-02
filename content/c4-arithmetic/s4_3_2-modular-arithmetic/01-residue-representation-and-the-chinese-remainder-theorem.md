@@ -92,7 +92,7 @@ Take the moduli $(3,5,7)$, $u=10$ with list $(1,0,3)$ and $v=12$ with list $(0,2
 
 The sum list $(1,2,1)$ is the list of $22$. The product list $(0,0,1)$ is the list of $15$, not of $120$: the product left the range $[0,105)$, and the list alone does not show it. This is the first sign of the weakness named in the introduction, that overflow is invisible.
 
-The coordinates do not interact, so the passes may run at the same time, and the whole list costs $O(r)$ operations. For a number of $n$ places in radix $b$, taking $r\approx n$ moduli below $b$ gives time linear in $n$ for all three operations, against $n^2$ for the product of Section 4.3.1. What the conversion into and out of the representation costs is the subject of the next two files.
+The algorithm is correct because after pass $j$ the entry $w_j$ is $(u\ \text{op}\ v)\bmod m_j$, by Theorem C4.4.3.2.2. The coordinates do not interact, so the passes may run at the same time, and the whole list costs $O(r)$ operations. For a number of $n$ places in radix $b$, taking $r\approx n$ moduli below $b$ gives time linear in $n$ for all three operations, against $n^2$ for the product of Section 4.3.1. What the conversion into and out of the representation costs is the subject of the next two files.
 
 ### The exercises
 
