@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A triple of chapter 9 holds for a program that never stops, because no final state exists to violate it, so a valid triple does not promise that a result will appear. The remedy is an integer that falls in each pass of a loop and cannot fall for ever.
+A triple of chapter 9 holds for a program that never stops, since no final state exists to violate it. The remedy is an integer that falls in each pass of a loop and cannot fall for ever.
 
 **Definition P7.10.1 (total correctness).** The *total correctness triple* $[P]\,S\,[Q]$ is *valid* when for each state $\sigma$ with $\sigma \models P$ there is a state $\tau$ with $\langle S, \sigma \rangle \to \tau$, and each such $\tau$ satisfies $Q$. By determinism the state $\tau$ is unique.
 
@@ -28,7 +28,7 @@ A triple of chapter 9 holds for a program that never stops, because no final sta
 
 So a proof of total correctness has two parts, done one after the other: the partial proof of chapter 9, and a proof of termination. Only the loop can fail to stop, since the other constructs run their parts once.
 
-A loop stops when some measure of the work left falls in each pass and cannot fall for ever. The measure need only behave on the states that the loop reaches, hence the invariant.
+A loop stops when some measure of the work left falls in each pass and cannot fall for ever. The measure need only behave on the states that the loop reaches, and the invariant describes those states.
 
 **Definition P7.10.5 (variant function).** Let $W$ be $\texttt{while } B \texttt{ do } S \texttt{ od}$ and $I$ an invariant. An integer expression $t$ is a *variant* for $I$ when
 
@@ -62,11 +62,11 @@ In words: at the head of a pass the variant is not negative, and the pass makes 
 
 For E the loop with $b' = a \bmod b$ has $0 \le b' < b$ when $b > 0$, so $b' \le b - 1$. For P with $n = 11$ the value of $k$ at the head is $11, 10, 5, 4, 2, 1, 0$, and the loop makes $6$ passes, since $1011$ has three ones and four digits. For D with $m = 23$, $n = 5$ it makes $4$ passes, and for E with $m = 119$, $n = 544$ it makes $5$.
 
-Some loops have no integer expression that falls in each pass, because a pass may raise one quantity while it lowers a more important one. A pair compared lexicographically covers this case.
+A pass may raise one quantity while it lowers a more important one. An integer variant must then weigh the two against each other, and a pair compared lexicographically does this without weights.
 
 **Definition P7.10.12 (lexicographic order).** On pairs of natural numbers, $(x', y') <_{\text{lex}} (x, y)$ means $x' < x$, or $x' = x$ and $y' < y$. This order is well founded: a descending chain has a first component that is a descending chain of natural numbers, so it is constant from some point on, and from there the second component descends.
 
-**Example P7.10.13.** $(2, 100) >_{\text{lex}} (1, 10^6) >_{\text{lex}} (1, 7) >_{\text{lex}} (0, 10^9)$.
+**Example P7.10.13.** $(2, 100) >_{\text{lex}} (1, 10^6) >_{\text{lex}} (1, 7) >_{\text{lex}} (0, 10^9)$. The first component decides, however large the second is.
 
 **Theorem P7.10.14 (the pair as a variant).** The rule of the loop holds with a variant that takes values in $\mathbb{N} \times \mathbb{N}$ with $<_{\text{lex}}$ in place of $\mathbb{N}$ with $<$.
 
@@ -76,7 +76,7 @@ Some loops have no integer expression that falls in each pass, because a pass ma
 
 $$\texttt{while } x > 0 \vee y > 0 \texttt{ do if } y > 0 \texttt{ then } y := y - 1 \texttt{ else } x := x - 1 ; y := N \texttt{ fi od}.$$
 
-No integer expression on $x$ and $y$ of a simple form falls in each pass. The pair $(x, y)$ does, with the invariant $x \ge 0 \wedge y \ge 0$ and the variant $(x, y)$. If $y > 0$ the pass takes $(x, y)$ to $(x, y - 1)$. If $y = 0$ then $x > 0$ and the pass takes $(x, 0)$ to $(x - 1, N)$, which is smaller in the first component. A run from $x = 2$, $y = 3$ with $N = 4$ makes $13 = y + x(N+1)$ passes, and from $x = 3$, $y = 0$ it makes $15$.
+An integer variant exists, but it must weigh $x$ against $y$ by a factor that depends on the reset $y := N$. The pair needs no weight: take the invariant $x \ge 0 \wedge y \ge 0$ and the variant $(x, y)$. If $y > 0$ the pass takes $(x, y)$ to $(x, y - 1)$. If $y = 0$ then $x > 0$ and the pass takes $(x, 0)$ to $(x - 1, N)$, which is smaller in the first component. A run from $x = 2$, $y = 3$ with $N = 4$ makes $13 = y + x(N+1)$ passes, and from $x = 3$, $y = 0$ it makes $15$.
 
 **An open case.** The loop $\texttt{while } n \ne 1 \texttt{ do if } n \bmod 2 = 0 \texttt{ then } n := n \operatorname{div} 2 \texttt{ else } n := 3n + 1 \texttt{ fi od}$ stops from $n = 7$ after $16$ passes and from $n = 27$ after $111$. Nobody knows an invariant and a variant that prove that it stops from each $n \ge 1$, and whether it does is an open problem.
 
@@ -104,7 +104,7 @@ Exercises 1 to 6 find variants for concrete loops, and 7 to 9 test the definitio
 
 ### Lean
 
-The loop rule of the Lean model of MIX is a total rule in the sense of this section. Its invariant is indexed by the number $k$ of passes still to run, so the index plays the part of the variant, and the conclusion puts the machine in a state at the exit after $\sum_{k < n} t_b(k) + t_e$ steps. Because a triple there asks for the existence of a number of steps, the statement that the program stops is part of every triple, and the theorem `Triple.halts` turns a triple whose exit holds HLT into a halted state. The well founded relations of P1 are the well founded relations of Lean.
+The loop rule of the Lean model of MIX is a total rule in the sense of this section. Its invariant is indexed by the number $k$ of passes still to run, so the index plays the part of the variant, and the conclusion puts the machine in a state at the exit after $\sum_{k < n} t_b(k) + t_e$ units of time. Because a triple there asks for the existence of a number of steps, the statement that the program stops is part of every triple, and the theorem `Triple.halts` turns a triple whose exit holds HLT into a halted state. The well founded relations of P1 are the well founded relations of Lean.
 
 ### Notes and history
 

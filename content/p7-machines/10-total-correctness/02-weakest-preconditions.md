@@ -34,7 +34,7 @@ The first is the *weakest precondition* and the second is the *weakest liberal p
 
 The weakest precondition is the weakest in this sense: if $[P]\,S\,[Q]$ is valid then $P \Rightarrow \text{wp}(S, Q)$, and $[\text{wp}(S,Q)]\,S\,[Q]$ is valid itself.
 
-Since wp is determined by the run, it obeys one law for each construct, and these laws let a precondition be computed backwards from a postcondition.
+The definition speaks of the whole run, but wp can be found construct by construct: there is one law for each, and the laws compute a precondition backwards from a postcondition.
 
 **Theorem P7.10.20 (the laws of wp).** For all assertions $Q, Q_1, Q_2$:
 
@@ -100,7 +100,7 @@ Exercises 1 to 3 compute wp for given programs, 4 to 6 and 8 prove laws and the 
 
 ### Lean
 
-Lean has no definition of wp for the while language. The machine counterpart is the triple of the MIX model, which says that from each state in $P$ some number of steps leads to a state in $Q$. This is the form of $P \Rightarrow \text{wp}$ for the semantics of the machine. Chapter 11 defines the while language in Lean with its big step relation but not wp, so the laws of this section are not stated there.
+The Lean library has no definition of wp for the while language. The machine counterpart is the triple of the MIX model, which says that from each state in $P$ some number of steps leads to a state in $Q$. This is the form of $P \Rightarrow \text{wp}$ for the semantics of the machine. Chapter 11 defines the while language in Lean with an execution function bounded by fuel, but not wp, so the laws of this section are not stated there.
 
 ### Notes and history
 

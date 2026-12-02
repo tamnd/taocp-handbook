@@ -61,7 +61,7 @@ r := l
 
 *Proof.* Let $d = h - l$. A pass replaces $d$ by $h - m$ or by $m - l$. Both are at most $\lceil d/2 \rceil$, since $m - l = \lfloor d/2 \rfloor$ and $h - m = \lceil d/2 \rceil$. Start with $d = n + 1$. After $k$ passes $d \le \lceil (n+1)/2^k \rceil$, and the loop stops when $d = 1$. This holds as soon as $2^k \ge n + 1$. Each pass costs $4$: the test of the loop, the assignment to $m$, the test of the conditional and one assignment. The initial assignments cost $2$, the last test costs $1$ and the final assignment $r := l$ costs $1$. So the time is $4p + 4$. $\square$
 
-**Example P7.10.49.** The numbers can be checked by direct counts. For $n = 100$ the loop makes $7$ passes, and the time is $32$. For $n = 99$: $6$ passes and $28$. For $n = 1000$: $9$ passes and $40$. For $n = 0$ no pass, and the time is $4$. The first development takes $22$, $20$ (for $n = 99$, $9$ passes), $64$ and $2$ for the same four inputs. The second development is slower for $n = 100$ and faster for $n = 1000$. The gain of the second development is in the growth: the first takes about $2 \sqrt n$ units and the second takes about $4 \log_2 n$.
+**Example P7.10.49.** For $n = 100$ the loop makes $7$ passes, and the time is $32$. For $n = 99$: $6$ passes and $28$. For $n = 1000$: $9$ passes and $40$. For $n = 0$ no pass, and the time is $4$. The first development takes $22$, $20$ (for $n = 99$, $9$ passes), $64$ and $2$ for the same four inputs. The second development is slower for $n = 100$ and faster for $n = 1000$. The gain of the second development is in the growth: the first takes about $2 \sqrt n$ units and the second takes about $4 \log_2 n$.
 
 **Data refinement.** The second use of refinement changes the data and not the control. A *stack of values* is an abstract object: a list $L$ with the operations *push* $v$ (put $v$ at the end), *pop* (remove the last value) and *empty?* (is $L$ the empty list?). A program that uses stacks can be proved with these operations only. The machine S8 has no lists. It has an array of cells. A *concrete* stack is a pair $(a, k)$ with an array $a[0..N-1]$ and a counter $k$, and the operations are
 
@@ -83,7 +83,7 @@ The proof is a *commuting diagram*: to apply the concrete operation and then $\a
 
 ### Examples
 
-**A trace of the stack.** Take $N = 3$ and the operations push $5$, push $7$, pop, push $2$, push $9$. The abstract list is $[5]$, $[5, 7]$, $[5]$, $[5, 2]$, $[5, 2, 9]$. The array $a$ is $(5, ?, ?)$, $(5, 7, ?)$, $(5, 7, ?)$, $(5, 2, ?)$, $(5, 2, 9)$ and the counter is $1, 2, 1, 2, 3$. The cell $a[1]$ keeps the old value $7$ after the pop, and the list does not show it. Another push would break the coupling invariant, since $k = 3 = N$. A random test of the invariant and the diagram on $2000$ runs of $30$ operations found no failure.
+**A trace of the stack.** Take $N = 3$ and the operations push $5$, push $7$, pop, push $2$, push $9$. The abstract list is $[5]$, $[5, 7]$, $[5]$, $[5, 2]$, $[5, 2, 9]$. The array $a$ is $(5, ?, ?)$, $(5, 7, ?)$, $(5, 7, ?)$, $(5, 2, ?)$, $(5, 2, 9)$ and the counter is $1, 2, 1, 2, 3$. The cell $a[1]$ keeps the old value $7$ after the pop, and the list does not show it. Another push would break the coupling invariant, since $k = 3 = N$. In $2000$ random runs of $30$ operations each, with no push at $k = N$, the invariant and the diagram hold after every operation.
 
 **A hole with a wrong side condition.** Take the hole $\langle n \ge 0,\ r^2 \le n < (r+1)^2 \rangle$ and the step $r := n$. Step 3 needs $n \ge 0 \Rightarrow n^2 \le n < (n+1)^2$. For $n = 2$, $n^2 = 4 > 2$. The step is wrong. The side condition caught it.
 
@@ -102,7 +102,7 @@ Exercises 1 to 3 practise the steps of the theorem, 4 to 6 run and analyse the t
 
 ### Lean
 
-Lean has no refinement calculus, so no refinement step is checked as such. Chapter 11 builds the while language, and chapter 12 proves facts about MIX programs with the triple of the MIX model. The rule of consequence used in step 3 and the rule of composition of step 1 are lemmas of that model.
+The Lean library has no refinement calculus, so no refinement step is checked as such. Chapter 11 builds the while language, and chapter 12 proves facts about MIX programs with the triple of the MIX model. The rule of consequence used in step 3 and the rule of composition of step 1 are lemmas of that model.
 
 ### Notes and history
 

@@ -58,9 +58,7 @@ The bound is sharp. The pair $(F_{p+2}, F_{p+1})$ takes exactly $p$ passes, beca
 
 **Theorem P7.10.37 (flow law, recalled).** Take a halting run of a machine program. Let $N_c$ be the number of times that the instruction at the cell $c$ runs, and let $\tau_c$ be its time. The time of the run is $\sum_c N_c \tau_c$. For each cell $c$, $N_c$ is the sum of the numbers of times that control comes to $c$ from the other cells, plus $1$ if $c$ is the first cell. This count is the *law of the flow*, or Kirchhoff's law: what flows into a cell flows out of it.
 
-This is Theorems P7.2.22 and P7.2.23 of chapter 2.
-
-The law reduces the frequencies to a few equations on the cells; the next two theorems apply it to T and G of chapter 9.
+The law combines Theorems P7.2.22 and P7.2.23 of chapter 2. It reduces the frequencies to a few equations on the cells, and the next two theorems apply it to the program T of chapter 2 and the program G of chapter 9.
 
 **Theorem P7.10.38 (time of T).** The program T of chapter 2 has the frequencies and the time of the table, for $y \ge 0$.
 
@@ -137,4 +135,4 @@ The triple of the Lean model of MIX carries the time of the code between its ent
 
 ### Notes and history
 
-TAOCP counts the time of a program by the frequency of each step and the cost of each instruction, as this section does, and it uses the law of the flow to find the frequencies of the steps. The bound of Lamé on the number of divisions of Euclid's algorithm is of 1844, and it is the first known use of the Fibonacci numbers in the analysis of an algorithm. For all $1 \le a, b \le 199$, a direct count of the subtractions of G gives $p + q = s(a, b) - 1$, and each time formula of this section agrees with the clock of a run on small inputs.
+TAOCP counts the time of a program by the frequency of each step and the cost of each instruction, as this section does, and it uses the law of the flow to find the frequencies of the steps. The bound of Lamé on the number of divisions of Euclid's algorithm is of 1844, and it is the first known use of the Fibonacci numbers in the analysis of an algorithm. For every pair $1 \le a, b \le 199$ the run of G makes exactly $s(a, b) - 1$ subtractions and halts with the clock at $9p + 13q + 6$, and for all inputs below $50$ the four loops take the times of Theorem P7.10.33.
