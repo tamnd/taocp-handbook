@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- Sections P7.3.1 to P7.3.4 are rewritten in the voice of a mathematics text.
 - Sections P7.7.1 to P7.7.4 are rewritten in the voice of a mathematics text.
 - Sections P2.11.1 to P2.12.3 are rewritten in the voice of a mathematics text.
 - Sections P5.1.1 to P5.1.3 are rewritten in the voice of a mathematics text.
