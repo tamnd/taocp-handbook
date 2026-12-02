@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-The operations of Section 2 need fresh nodes, and they free nodes that a program no longer uses. This section describes the pool from which the nodes come, the two operations on it, and the faults of a program that uses them badly. The pool has a fixed size of $N$ nodes of size $2$, and every node of the pool is, at each moment, in one of three states: free, in use or lost.
+The operations of Section 2 need fresh nodes, and they free nodes that a program no longer uses. Something must track the available nodes at a cost that does not grow with the size of the pool, and the answer is to link them into a list of their own. The pool has a fixed size of $N$ nodes of size $2$, and each node is free, in use or lost.
 
 **Definition P7.7.48 (the available space list).** The *available space list* is a singly linked list of the free nodes. A variable $\text{AVAIL}$ holds its first pointer, and $\text{AVAIL} = \Lambda$ means that no node is free. The nodes on this list are called *free*. A node that a program holds and uses is *in use*.
 
@@ -61,6 +61,8 @@ The time of ALLOC is $2 + 1 + 2 + 2 = 7u$ and the time of FREE is $2 + 2 + 2 = 6
 
 **Example P7.7.55.** This is the case of the example above: free($4$) then allocate returns $4$ and the list $8, 10, 12$ is back.
 
+A stack of free nodes is useful only if it stays a proper list whose length can be predicted, and one rule of use gives both.
+
 **Theorem P7.7.56 (conservation of nodes).** Let a program start with a full pool and use only the operations allocate and free(x), where each free applies to a node that the program got from an earlier allocate and has not freed since. Then at every moment the available space list is a proper list of distinct nodes of the pool, and the number of free nodes is $N - a + f$, where $a$ is the number of allocations that succeeded and $f$ is the number of calls of free so far.
 
 *Proof.* The first claim follows by induction on the number of operations. At the start the list is $s, s+2, \dots$, which is proper with distinct nodes. An allocation removes the first node of a proper list of distinct nodes, so the rest is still proper and distinct. A free($x$) applies to a node that is in use, so $x$ is not on the available list (a node is on the list or in use, and not both, by the rule of use), and the new list $x$ followed by the old list is proper, and its nodes are distinct. The count: the list starts with $N$ nodes, each allocation removes one, and each free adds one. $\square$
@@ -68,6 +70,8 @@ The time of ALLOC is $2 + 1 + 2 + 2 = 7u$ and the time of FREE is $2 + 2 + 2 = 6
 **Example P7.7.57.** Take the pool of $6$ nodes. After three allocations ($a = 3$) and one free ($f = 1$) there are $6 - 3 + 1 = 4$ free nodes. The list is $4, 8, 10, 12$.
 
 **Example P7.7.58.** If the program frees a node twice, the theorem does not apply. Free($4$) twice in a row: the first call gives $\text{LINK}(4) = 8$ and $\text{AVAIL} = 4$. The second call gives $\text{LINK}(4) = \text{AVAIL} = 4$ and $\text{AVAIL} = 4$. The node $4$ links to itself, and the nodes $8, 10, 12$ are lost.
+
+The theorem speaks only of the free nodes, and the two classic errors occur among the nodes in use.
 
 **Definition P7.7.59 (lost node and dangling pointer).** A node is *lost*, or *garbage*, if it is not free and no pointer that the program holds reaches it by a chain. A pointer is *dangling* if it points to a free node.
 
@@ -90,7 +94,7 @@ Here $\text{LAST}$ is the address of the last node of the pool. Free is the same
 
 **Theorem P7.7.64 (the lazy pool is exact).** The lazy pool returns the nodes of the pool in a valid way, and an overflow occurs only if all $N$ nodes are in use.
 
-*Proof.* At each moment each node of the pool is of one of three kinds. A node with an address $a \ge \text{POOLMAX}$ was never used. A node with $a < \text{POOLMAX}$ that is on the available list is free. A node with $a < \text{POOLMAX}$ that is not on the list is in use. The allocation takes from the available list first and then from the never used nodes, and it moves $\text{POOLMAX}$ past the node that it takes, so the three kinds stay as described. An overflow occurs when $\text{AVAIL} = \Lambda$ and $\text{POOLMAX} > \text{LAST}$. Then no node is free and no node is never used, so all $N$ nodes are in use. $\square$
+*Proof.* Classify the nodes by address and by membership in the available list: at each moment each node of the pool is of one of three kinds. A node with an address $a \ge \text{POOLMAX}$ was never used. A node with $a < \text{POOLMAX}$ that is on the available list is free. A node with $a < \text{POOLMAX}$ that is not on the list is in use. The allocation takes from the available list first and then from the never used nodes, and it moves $\text{POOLMAX}$ past the node that it takes, so the three kinds stay as described. An overflow occurs when $\text{AVAIL} = \Lambda$ and $\text{POOLMAX} > \text{LAST}$. Then no node is free and no node is never used, so all $N$ nodes are in use. $\square$
 
 ### Examples
 
@@ -115,6 +119,8 @@ The count of free nodes is $6 - 4 + 3 = 5$ at the end, as the theorem says, with
 
 ### Exercises
 
+Start with the hand computations, Exercises 1, 2, 4, 7, 10 and 11; the last three show the errors of a program at work. Exercises 3, 5, 6 and 12 test the proofs, Exercises 8, 9 and 13 ask what a program may assume about the order of the available list, and Exercises 14 to 16 lead to costs.
+
 1. [10] Give the available space list of the pool $2, 4, 6, 8, 10, 12$ after four allocations.
 2. [10] Run the sequence allocate, allocate, free(first), allocate on the pool of six nodes. Give the three results and the list after each step.
 3. [M15] Prove that after $a$ successful allocations and no free, the allocated nodes are $s, s+2, \dots, s + 2(a-1)$.
@@ -134,8 +140,8 @@ The count of free nodes is $6 - 4 + 3 = 5$ at the end, as the theorem says, with
 
 ### Lean
 
-The project has no model of the pool. A model has a heap as a map and the available list as a list of addresses, and it states the conservation theorem as an invariant of the pair. Section 4 gives the statements for the heap.
+The Lean project has no model of a pool of nodes, so nothing in this section is formalized. A model would take the heap as a map and the available list as a list of addresses, with the conservation theorem as an invariant of the pair; Section 4 gives the heap.
 
 ### Notes and history
 
-The available space list is the oldest method for the memory of a program that uses lists. The method of the lazy pool avoids the cost of the first linking. The faults of the lost node and of the dangling pointer are the reason why later systems collect the garbage by themselves, with the methods of Section 2.3.5 of Volume 1. A program in a language with such a collector cannot make a dangling pointer, and it pays with the time of the collector.
+The available space list is the oldest method for the memory of a program that uses lists, and the lazy pool avoids the cost of the first linking. The lost node and the dangling pointer are the reason why later systems collect garbage by themselves, with the methods of Section 2.3.5 of Volume 1. A program in a language with such a collector cannot make a dangling pointer, and it pays with the time of the collector.

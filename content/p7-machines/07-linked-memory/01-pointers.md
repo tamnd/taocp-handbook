@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A machine word holds a number. A program may read the number as a quantity, or it may read it as the address of another word. The second reading is the origin of every linked structure. This section fixes the words of that reading: the pointer, the null pointer, the node and the list. It proves the one fact about chains of links that all later sections use.
+A machine word holds a number, and a program may read that number as a quantity or as the address of another word. The second reading is the origin of every linked structure, and it needs a precise vocabulary: the pointer, the null pointer, the node and the list. A program that follows links may never stop, so the central result is a theorem on what a chain of links can look like in a finite memory.
 
 **Definition P7.7.1 (memory and pointer).** A *memory* of this chapter is a map $M$ from the addresses $1, 2, \dots, m$ to integers. The number $0$ is not an address. A *pointer* is an integer $p$ with $0 \le p \le m$. If $p \ge 1$ the pointer *points to* the word $M[p]$. The pointer $0$ is the *null pointer*, written $\Lambda$, and it points to no word. A program must never read or write $M[\Lambda]$.
 
@@ -40,9 +40,11 @@ A machine word holds a number. A program may read the number as a quantity, or i
 
 **Example P7.7.11.** Add the nodes $(30: 1, 32)$, $(32: 2, 34)$ and $(34: 3, 32)$. The chain from $30$ is $30, 32, 34, 32, 34, 32, \dots$ and it never reaches $\Lambda$. It is not a proper list.
 
+The chain from $30$ runs for ever by going round a cycle. In a finite memory that is the only way to run for ever, and a chain that has not stopped within $N$ steps never will.
+
 **Theorem P7.7.12 (the shape of a chain).** Let the memory have $N$ node addresses, and let every non-null $p_i$ of the chain $p_0, p_1, \dots$ be a node address. Then one of two cases holds. (a) Some $p_i$ with $i \le N$ is $\Lambda$. The chain is then a proper list of length at most $N$, and its pointers are distinct. (b) There are indices $i < j \le N$ with $p_i = p_j$. The chain is then periodic from $i$ on, $p_{i+t} = p_{j+t}$ for every $t \ge 0$, and it never reaches $\Lambda$.
 
-*Proof.* First, a repeat gives a period. If $p_s = p_t$ with $s < t$, then $p_{s+1} = \text{LINK}(p_s) = \text{LINK}(p_t) = p_{t+1}$, and by induction on $u$, $p_{s+u} = p_{t+u}$ for all $u \ge 0$.
+*Proof.* The ingredients are the pigeonhole principle and the fact that the next pointer depends only on the present one. First, a repeat gives a period. If $p_s = p_t$ with $s < t$, then $p_{s+1} = \text{LINK}(p_s) = \text{LINK}(p_t) = p_{t+1}$, and by induction on $u$, $p_{s+u} = p_{t+u}$ for all $u \ge 0$.
 
 Suppose none of $p_0, \dots, p_N$ is $\Lambda$. These are $N + 1$ values that are node addresses, and there are $N$ node addresses, so two are equal by the pigeonhole principle. This gives $i < j \le N$ with $p_i = p_j$, and the chain is periodic from $i$. Every value of the period $p_i, \dots, p_{j-1}$ is a node address and not $\Lambda$, so the chain never reaches $\Lambda$. This is case (b).
 
@@ -89,13 +91,15 @@ The invariant at the label LOOP is: $\text{rI1}$ points to a node of the list, a
 | 32 | 2 | 34 | start of the cycle |
 | 34 | 3 | 32 | end of the cycle |
 
-The head pointer of list A is $20$. The order of the addresses in memory ($12, 16, 20$) has no link to the order of the list ($20, 12, 16$). This is the main difference between a list and an array: the next item is given by a stored link, and not by the address plus one.
+The head pointer of list A is $20$. The order of the addresses in memory ($12, 16, 20$) is unrelated to the order of the list ($20, 12, 16$). That is what separates a list from an array: the next item is given by a stored link, not by the address plus one.
 
-**Two lists that share a node.** Let one list have the chain $20, 12, 16$ and a second list have the chain $40, 12, 16$, where the node at $40$ links to $12$. The two lists share the nodes $12$ and $16$. A change of $\text{INFO}(12)$ is seen from both lists. This is *sharing*. The next sections avoid it, or they say when they allow it.
+**Two lists that share a node.** Let one list have the chain $20, 12, 16$ and a second list have the chain $40, 12, 16$, where the node at $40$ links to $12$. The two lists share the nodes $12$ and $16$. A change of $\text{INFO}(12)$ is seen from both lists. This is *sharing*, and the later sections either avoid it or say when it is allowed.
 
-**The size of a pool.** A pool of $100$ nodes of size $2$ that starts at the address $101$ uses the addresses $101$ to $300$. The node addresses are the $100$ odd numbers $101, 103, \dots, 299$. By the lemma on overlap no two nodes overlap, and $N = 100$ in the theorem on the shape of a chain.
+**The size of a pool.** A pool of $100$ nodes of size $2$ that starts at the address $101$ uses the addresses $101$ to $300$. The node addresses are the $100$ odd numbers $101, 103, \dots, 299$. By the lemma on overlap no two nodes overlap, so $N = 100$ in the theorem on the shape of a chain.
 
 ### Exercises
+
+Start with the hand computations, Exercises 1, 2, 4 and 7. Exercises 3, 6 and 9 test the proofs, and Exercise 5 asks whether the bound $N$ can be improved. Exercises 8, 10 and 11 build on the sum program, and Exercise 12 leads further, to finding a cycle when $N$ is not known.
 
 1. [10] Let $M[40] = 5$, $M[41] = 44$, $M[44] = 8$, $M[45] = 0$, with nodes of size $2$. Give the chain from $40$, its length and its items.
 2. [10] A node of size $3$ starts at $a$. Give the addresses of its three words. Give all the addresses $b$ such that a node of size $3$ at $b$ overlaps it.
@@ -112,8 +116,8 @@ The head pointer of list A is $20$. The order of the addresses in memory ($12, 1
 
 ### Lean
 
-The project has no model of pointers. A model would take the memory as a function from `Nat` to `Int`, and the chain as a recursive function with a bound on the number of steps. The theorem on the shape of a chain would then use the pigeonhole principle of Mathlib on `Fin (N + 1)`. The MIX model of chapter 3 has the registers and the memory that the sum program needs: `TAOCP.MIX.State`, `State.step` and `State.run`.
+The Lean model of MIX has the registers, the memory and the timing that the sum program needs, but the project has no pointers, nodes or chains, so nothing in this section is formalized. A model would take the memory as a function from the natural numbers to the integers and the chain as a recursive function with a bound on the number of steps; the pigeonhole principle on $N + 1$ values would then give the theorem on the shape of a chain.
 
 ### Notes and history
 
-The idea of an address as a datum came with the machines that stored their program and their data in one memory. The idea of a list of nodes joined by links goes back to the early work on list processing in the middle of the 1950s. The shape of a chain in a finite memory is the rho shape, after the Greek letter. It is the basis of the cycle detection methods that Volume 2 studies with the random number generators.
+The idea of an address as a datum came with the machines that stored their program and their data in one memory, and lists of nodes joined by links go back to the early work on list processing in the middle of the 1950s. A chain in a finite memory has the shape of the Greek letter rho, a tail that leads into a cycle. Volume 2 uses this shape for cycle detection in random number generators.

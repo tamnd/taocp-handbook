@@ -6,14 +6,14 @@ requires: [P2.1, P2.6, P2.9, P4.1, P4.2]
 level: prereq
 kind: prereq
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## The inequalities of Markov and Chebyshev
 
 ### Statement
 
-The mean and the variance give a bound on the probability of a large deviation without any knowledge of the distribution. The bounds are weak, but they hold for every random variable, and they are enough for many arguments. This section proves the two bounds, shows that each is sharp, and uses them on the number of left-to-right maxima in a permutation of $1000$ keys.
+When only the mean and the variance of a cost are known, they still limit how likely a large deviation is. The bounds are weak, but they hold for every random variable and suffice for many arguments. Markov's inequality uses the mean, Chebyshev's the variance as well, each is sharp, and both are applied to the number of left-to-right maxima in a permutation of $1000$ keys.
 
 **Theorem P4.3.56 (Markov).** Let $X \ge 0$ be a random variable and let $a > 0$. Then $\Pr(X \ge a) \le \dfrac{\mathrm{E}[X]}{a}$.
 
@@ -21,9 +21,11 @@ The mean and the variance give a bound on the probability of a large deviation w
 
 Lean: Mathlib proves the form $\varepsilon \cdot \mu\{ \varepsilon \le f \} \le \int f$ for a nonnegative integrable $f$ as `MeasureTheory.mul_meas_ge_le_integral_of_nonneg` (proved in Mathlib).
 
-**Example P4.3.57.** For one die, $\mathrm{E}[R] = \frac72$, so $\Pr(R \ge 5) \le \frac{7/2}{5} = \frac7{10}$. The true value is $\frac13$. For two dice and the sum, $\Pr(S \ge 10) \le \frac{7}{10}$, and the true value is $\frac16$. The bound is weak, because it uses only the mean.
+**Example P4.3.57.** For one die, $\mathrm{E}[R] = \frac72$, so $\Pr(R \ge 5) \le \frac{7/2}{5} = \frac7{10}$. The true value is $\frac13$. For two dice and the sum, $\Pr(S \ge 10) \le \frac{7}{10}$, and the true value is $\frac16$. The bound is weak because it uses only the mean.
 
-**Example P4.3.58 (sharpness).** Let $X = a$ with probability $p$ and $X = 0$ otherwise. Then $\mathrm{E}[X] = a p$ and $\Pr(X \ge a) = p = \frac{\mathrm{E}[X]}{a}$. For $a = 6$ and $p = \frac13$ the mean is $2$, and the bound $\frac26 = \frac13$ is reached. So no better bound can hold for all variables with the same mean.
+**Example P4.3.58 (sharpness).** Let $X = a$ with probability $p$ and $X = 0$ otherwise. Then $\mathrm{E}[X] = a p$ and $\Pr(X \ge a) = p = \frac{\mathrm{E}[X]}{a}$. For $a = 6$ and $p = \frac13$ the mean is $2$, and the bound $\frac26 = \frac13$ is reached. So no better bound can hold for all variables with the same mean and the same $a$.
+
+Markov's inequality applied to a square bounds the distance from the mean.
 
 **Theorem P4.3.59 (Chebyshev).** Let $X$ have the mean $\mu$ and the variance $\sigma^2$, and let $t > 0$. Then $\Pr(|X - \mu| \ge t) \le \dfrac{\sigma^2}{t^2}$.
 
@@ -35,6 +37,8 @@ Lean: Mathlib proves Chebyshev's inequality as `ProbabilityTheory.meas_ge_le_var
 
 **Example P4.3.61 (sharpness).** Let $0 < \sigma \le t$ and $p = \frac{\sigma^2}{t^2} \le 1$. Let $X = t$ and $X = -t$ with probability $\frac p2$ each, and $X = 0$ otherwise. Then $\mu = 0$, $\mathrm{Var}[X] = p t^2 = \sigma^2$, and $\Pr(|X| \ge t) = p = \frac{\sigma^2}{t^2}$. For $\sigma^2 = \frac14$ and $t = 1$ this is the variable that is $\pm 1$ with probability $\frac18$ each. So Chebyshev's bound cannot be improved for all variables with a given variance.
 
+Chebyshev's inequality gives a first form of the law of large numbers for tosses of a coin.
+
 **Corollary P4.3.62 (the mean of tosses).** Let $X$ be the number of heads in $n$ tosses of a fair coin and let $\varepsilon > 0$. Then $\Pr\left(\left|\frac Xn - \frac12\right| \ge \varepsilon\right) \le \frac{1}{4 n \varepsilon^2}$.
 
 *Proof.* The mean of $X$ is $\frac n2$ and the variance is $\frac n4$ by Example P4.3.45. The event is $|X - \frac n2| \ge n \varepsilon$, and Chebyshev's inequality gives $\frac{n/4}{n^2 \varepsilon^2}$. $\square$
@@ -45,7 +49,7 @@ Lean: Mathlib proves Chebyshev's inequality as `ProbabilityTheory.meas_ge_le_var
 
 ### Proof
 
-Both proofs compare a variable with a step function. Markov's inequality compares $X$ with $a$ times the indicator of $\{X \ge a\}$. Chebyshev's inequality is Markov's inequality for the square of the distance from the mean. The squares make the bound depend on the variance, and a bound that uses a higher moment is possible by the same method. The sharpness examples show that no argument that uses only the mean, or only the mean and the variance, can give more.
+Markov's inequality compares $X$ with $a$ times the indicator of $\{X \ge a\}$, and Chebyshev's inequality is Markov's inequality for the square of the distance from the mean. Squaring brings in the variance, and a higher power would bring in a higher moment. The sharpness examples show that no argument that uses only the mean, or only the mean and the variance, can give more.
 
 ### Examples
 
@@ -54,6 +58,8 @@ Both proofs compare a variable with a step function. Markov's inequality compare
 **Example P4.3.66 (Chebyshev for a count).** For the same $F$ with $\sigma^2 = 1$, $\Pr(|F - 1| \ge t) \le \frac1{t^2}$. For $n = 5$ and $t = 2$ the bound is $\frac14$, and the event $F \ge 3$ has the true probability $\frac{10 + 1}{120} = \frac{11}{120}$.
 
 ### Exercises
+
+Exercises 1 to 3 try the inequalities on small cases, Exercise 5 gives the extremal variable of Chebyshev's inequality for any mean, Exercises 4 and 6 compare the bounds with exact values, and Exercises 7 and 8 follow Examples P4.3.64 and P4.3.63.
 
 1. [M10] A random variable $X \ge 0$ has the mean $2$. Bound $\Pr(X \ge 6)$ and give a variable for which the bound is reached.
 2. [M15] For the sum of two dice, find the Chebyshev bound and the exact value of $\Pr(|S - 7| \ge 3)$.
@@ -66,8 +72,8 @@ Both proofs compare a variable with a step function. Markov's inequality compare
 
 ### Lean
 
-The project has `TAOCP.avg` for the finite average and `TAOCP.prob` for the probability of a property. Mathlib proves Markov's inequality in the form `MeasureTheory.mul_meas_ge_le_integral_of_nonneg` and Chebyshev's inequality as `ProbabilityTheory.meas_ge_le_variance_div_sq`. The mean and the variance of a finite distribution through its generating function are `TAOCP.S1_2_10.mean` and `TAOCP.S1_2_10.var` in the project, with the formulas $G'(1)$ and $G''(1) + G'(1) - G'(1)^2$. The project has no declaration for the inequality of Chebyshev in the finite form with `TAOCP.avg`. A statement would say that the average of the indicator of $|X - \mu| \ge t$ is at most the average of $(X - \mu)^2$ divided by $t^2$, and it would follow from the pointwise inequality and `TAOCP.avg_add`.
+Mathlib proves both inequalities for general measures (proved in Mathlib). The Lean files of the project define the mean and the variance of a finite distribution through its generating function, with the formulas $G'(1)$ and $G''(1) + G'(1) - G'(1)^2$, but they do not state Chebyshev's inequality for the finite average. A statement would say that the average of the indicator of $|X - \mu| \ge t$ is at most the average of $(X - \mu)^2$ divided by $t^2$, and it would follow from the pointwise inequality and additivity of the average.
 
 ### Notes and history
 
-Chebyshev published his inequality in 1867 as a step toward the law of large numbers, and Bienaymé had stated it in 1853. The inequality that now has Markov's name is the simpler step on which the proof of Chebyshev's rests. In the analysis of algorithms, TAOCP reports a cost by its mean and its standard deviation, as in Section 1.2.10, and the inequality of Chebyshev turns these two numbers into a guarantee. Chapters 6 to 9 of this volume use the bounds in the analysis of hashing and of random walks. The text follows `GKP94` Section 8.2 and `MiUp17` Sections 3.1 to 3.3, with own examples.
+Chebyshev published his inequality in 1867 as a step toward the law of large numbers, and Bienaymé had stated it in 1853. The inequality that now has Markov's name is the simpler step on which the proof of Chebyshev's rests. In the analysis of algorithms, TAOCP reports a cost by its mean and its standard deviation, as in Section 1.2.10, and the inequality of Chebyshev turns these two numbers into a guarantee. Chapters 6 to 9 of this volume use the bounds in the analysis of hashing and of random walks. The order follows `GKP94` Section 8.2 and `MiUp17` Sections 3.1 to 3.3, with different examples.

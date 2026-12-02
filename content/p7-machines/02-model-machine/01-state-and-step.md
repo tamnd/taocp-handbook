@@ -13,6 +13,8 @@ reviewed_by: []
 
 ### Statement
 
+A proof about a program needs little of a machine: its state at each moment, a step to the next state, and states where it halts and stays.
+
 **Definition P7.2.1 (machine).** A *machine* is a set $Q$ of *states*, a subset $\Omega \subseteq Q$ of *halted* states, and a function $f : Q \to Q$, the *step*, with $f(q) = q$ for each $q \in \Omega$. The step of a halted state is the state itself.
 
 Lean: `TAOCP.CompMethod`, a structure with the fields `Q`, `I`, `Ω`, `f` and `fixes : ∀ q ∈ Ω, f q = q`. It has the set `I` of input states that the definition above leaves out.
@@ -29,17 +31,21 @@ Lean: `TAOCP.CompMethod.run`, with `run_zero`, `run_succ`, and `TAOCP.CompMethod
 
 **Example P7.2.6.** The second machine from $(0, 10)$ has the states $(0, 10)$, $(1, 10)$, $(2, 11)$, $(3, 13)$. It halts with length $3$ and the value $13$.
 
+Proofs about runs often cut a run in two.
+
 **Theorem P7.2.7 (two runs in a row).** For all $j, k \ge 0$, $f^{j+k}(q) = f^k(f^j(q))$.
 
 Lean: `TAOCP.CompMethod.run_add` (proved in the project).
 
-*Proof.* Induction on $j$. For $j = 0$ both sides are $f^k(q)$. Suppose the claim for $j$. Then $f^{j+1+k}(q) = f^{j+k+1}(q) = f(f^{j+k}(q))$, and by the hypothesis this is $f(f^k(f^j(q))) = f^{k+1}(f^j(q))$. This is $f^k(f(f^j(q))) = f^k(f^{j+1}(q))$, since both sides apply $f$ $k+1$ times to $f^j(q)$. $\square$
+*Proof.* Induction on $j$, moving one application of $f$ across the cut at a time. For $j = 0$ both sides are $f^k(q)$. Suppose the claim for $j$. Then $f^{j+1+k}(q) = f^{j+k+1}(q) = f(f^{j+k}(q))$, and by the hypothesis this is $f(f^k(f^j(q))) = f^{k+1}(f^j(q))$. This is $f^k(f(f^j(q))) = f^k(f^{j+1}(q))$, since both sides apply $f$ $k+1$ times to $f^j(q)$. $\square$
 
 **Theorem P7.2.8 (halted states stay).** If $f^j(q) \in \Omega$ then $f^k(q) = f^j(q)$ for all $k \ge j$. So the state at the end of a halting run does not depend on how many extra steps are made.
 
 Lean: `TAOCP.CompMethod.run_of_mem_Ω` and `TAOCP.CompMethod.run_eq_of_le`.
 
 *Proof.* Let $k = j + m$. By the previous theorem $f^k(q) = f^m(f^j(q))$. Since $f^j(q) \in \Omega$ and $f$ fixes each element of $\Omega$, $f^m(f^j(q)) = f^j(q)$ by induction on $m$. $\square$
+
+Stored program machines share one shape of step.
 
 **Definition P7.2.9 (the instruction cycle).** The state of a stored program machine has a register part, a memory $M$, and a program counter $p$. The step is the composition of three parts. *Fetch* reads the word $M[p]$. *Decode* splits the word into an operation and its operands. *Execute* changes the registers, the memory and the program counter by the rule of the operation, with the program counter set to $p + 1$ unless the operation jumps. A fault, for example an address outside the memory, leaves the machine in a halted state.
 
@@ -55,7 +61,7 @@ Lean: `TAOCP.MIX.State.fetch`, `TAOCP.MIX.Word.decode`, `TAOCP.MIX.State.exec` a
 
 ### Examples
 
-**Run of the second machine.** The table gives $f^k(0, 10)$.
+The table gives $f^k(0, 10)$ for the second machine. The state at $k = 4$ equals the state at $k = 3$, as the theorem on halted states says.
 
 | $k$ | state | in $\Omega$ |
 |---|---|---|
@@ -65,13 +71,13 @@ Lean: `TAOCP.MIX.State.fetch`, `TAOCP.MIX.Word.decode`, `TAOCP.MIX.State.exec` a
 | 3 | $(3, 13)$ | yes |
 | 4 | $(3, 13)$ | yes |
 
-The state at $k = 4$ equals the state at $k = 3$, as the theorem on halted states says.
+For two runs in a row take $j = 2$ and $k = 1$: $f^{3}(0, 10) = f^1(f^2(0, 10)) = f^1(2, 11) = (3, 13)$.
 
-**Two runs in a row.** With $j = 2$ and $k = 1$, $f^{3}(0, 10) = f^1(f^2(0, 10)) = f^1(2, 11) = (3, 13)$.
-
-**A run that does not halt.** Take $Q = \mathbb{N}$, $\Omega = \emptyset$ and $f(n) = n + 1$. No state is halted, so no run halts. A program that loops for ever is a machine of this type.
+Not every machine halts. Take $Q = \mathbb{N}$, $\Omega = \emptyset$ and $f(n) = n + 1$. No state is halted, so no run halts, and a program that loops for ever is a machine of this type.
 
 ### Exercises
+
+Exercises 3 to 5 test the laws of the run, and 8 and 10 study the runs of a finite machine.
 
 1. [10] The machine $Q = \{0, \dots, 9\}$, $f(n) = (n + 3) \bmod 10$ has $\Omega = \emptyset$. Does the run from $0$ visit every state? What is the run from $5$?
 2. [10] Show that $f(n) = n + 1$ on $\mathbb{N}$ is the step of a machine only when $\Omega$ is empty.
@@ -86,8 +92,8 @@ The state at $k = 4$ equals the state at $k = 3$, as the theorem on halted state
 
 ### Lean
 
-The machine of TAOCP 1.1 is `TAOCP.CompMethod` in `TAOCP/Algorithm/CompMethod.lean`. The run is `CompMethod.run`, and the halting is `CompMethod.Terminates`. The laws of this section are `CompMethod.run_add`, `CompMethod.run_succ`, `CompMethod.run_of_mem_Ω` and `CompMethod.run_eq_of_le`. The MIX machine refines this notion: its state is `TAOCP.MIX.State`, its step is `TAOCP.MIX.State.step`, its run is `TAOCP.MIX.State.run`, and `TAOCP.MIX.State.run_add` is the law of two runs in a row for it. The halted state is a state whose `status` is not `running`, and `TAOCP.MIX.State.step_of_ne_running` says that the step then does not change the state.
+The project states the machine of TAOCP Section 1.1, with its run and halting, and proves both laws of the run. The MIX machine refines it: its run satisfies the law of two runs in a row, and its step leaves a state unchanged once the status is not running.
 
 ### Notes and history
 
-The idea of a machine as a state and a step function goes back to Turing in 1936, who described the step by a table of rules. TAOCP Section 1.1 defines an algorithm as a computational method with a step and a set of final states, and the handbook uses the same form for the machines. The names fetch, decode and execute are the names of the classical stored program computer of the 1940s.
+The idea of a machine as a state and a step function goes back to Turing in 1936, who described the step by a table of rules. TAOCP Section 1.1 defines an algorithm as a computational method with a step and a set of final states, and the handbook uses the same form for the machines. The cycle is that of the stored program computer of von Neumann's 1945 EDVAC report; fetch, decode and execute are the usual names of its phases.

@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-Sections 1 to 3 argued about lists with pictures and with chains of pointers. This section gives a model in which each such argument is a statement about a function. The model has two aims. It must say what it means that a memory *contains* a list. It must say when an operation on one list cannot change another list. The second statement is the *frame* property, and every proof about a program with pointers needs it.
+Sections 1 to 3 argued about lists with pictures and with chains of pointers. A picture cannot say what it means that a memory *contains* a list, and it cannot say when an operation on one list leaves another list alone. The second question is the *frame* property, which every proof about a program with pointers has to answer. This section gives a model in which both questions become statements about a function.
 
 **Definition P7.7.65 (heap).** A *heap* is a finite partial map $h$ from addresses to nodes. A node is a pair $(x, l)$ of an item $x$ and a pointer $l$. The *domain* $\text{dom}(h)$ is the finite set of the addresses at which $h$ is defined, and it never contains $\Lambda$. For $a \in \text{dom}(h)$ write $\text{INFO}_h(a) = x$ and $\text{LINK}_h(a) = l$ if $h(a) = (x, l)$. Two updates are used. The *link update* $h[a.\text{link} := q]$ is the heap that is equal to $h$ except that $\text{LINK}(a) = q$, and it needs $a \in \text{dom}(h)$. The *extension* $h[q \mapsto (x, l)]$ is the heap with one more node at $q$, and it needs $q \notin \text{dom}(h)$.
 
@@ -30,15 +30,19 @@ Sections 1 to 3 argued about lists with pictures and with chains of pointers. Th
 
 **Theorem P7.7.71 (a pointer determines its list).** If $\text{list}(p, xs, h)$ and $\text{list}(p, ys, h)$ hold, then $xs = ys$ and the two footprints are equal.
 
-*Proof.* By induction on the length of $xs$. If $xs$ is empty, then $p = \Lambda$, and $ys$ is empty too, since $p = a_1$ would be an address for a nonempty list. If $xs$ is not empty, then $p = a_1 \ne \Lambda$, so $ys$ is not empty and $p = b_1$ for the addresses $b_i$ of the second statement. The item $x_1 = \text{INFO}_h(p) = y_1$. The rest of the list is $\text{list}(\text{LINK}_h(p), [x_2, \dots], h)$ and $\text{list}(\text{LINK}_h(p), [y_2, \dots], h)$, with the footprints without $a_1 = b_1 = p$. By the hypothesis of the induction the two rests are equal, with the same footprints. $\square$
+*Proof.* The links of $h$ leave no choice, so induction on the length of $xs$ compares the two lists node by node. If $xs$ is empty, then $p = \Lambda$, and $ys$ is empty too, since $p = a_1$ would be an address for a nonempty list. If $xs$ is not empty, then $p = a_1 \ne \Lambda$, so $ys$ is not empty and $p = b_1$ for the addresses $b_i$ of the second statement. The item $x_1 = \text{INFO}_h(p) = y_1$. The rest of the list is $\text{list}(\text{LINK}_h(p), [x_2, \dots], h)$ and $\text{list}(\text{LINK}_h(p), [y_2, \dots], h)$, with the footprints without $a_1 = b_1 = p$. By the hypothesis of the induction the two rests are equal, with the same footprints. $\square$
 
 **Example P7.7.72.** The statement $\text{list}(20, [7, 3, 9], h)$ holds, and no other list of items $ys$ satisfies $\text{list}(20, ys, h)$. If a program reads the list from the head $20$, the answer is the same each time.
+
+A program changes the heap as it runs, so the next question is which changes a list survives. The answer is every change outside its footprint.
 
 **Theorem P7.7.73 (frame property of a list).** If $\text{list}(p, xs, h)$ holds with the footprint $F$ and $h'$ is a heap with $F \subseteq \text{dom}(h')$ and $h'(a) = h(a)$ for each $a \in F$, then $\text{list}(p, xs, h')$ holds with the same footprint.
 
 *Proof.* The definition of $\text{list}$ mentions $h$ only through $\text{INFO}_h(a_i)$ and $\text{LINK}_h(a_i)$ for the $a_i$ in $F$ and through $a_i \in \text{dom}(h)$. All of these are the same in $h'$. $\square$
 
 **Example P7.7.74.** Let $h'$ be $h$ with the node $44$ changed to $(2, 16)$ and the node $12$ left as it was. The footprint of the list at $20$ is $\{20, 12, 16\}$ and $h'$ agrees with $h$ there. So $\text{list}(20, [7, 3, 9], h')$ holds. The list at $40$ has the footprint $\{40, 44\}$ and $h'$ changed the node $44$, so the list at $40$ is $\text{list}(40, [1, 2], h')$ no longer: its chain goes on to $16$.
+
+By the frame property, two lists on disjoint sets of nodes can be changed independently.
 
 **Definition P7.7.75 (separation).** Two lists $\text{list}(p, xs, h)$ and $\text{list}(r, ys, h)$ with the footprints $F$ and $G$ are *separated* if $F \cap G = \emptyset$.
 
@@ -52,13 +56,15 @@ Sections 1 to 3 argued about lists with pictures and with chains of pointers. Th
 
 **Example P7.7.79.** The lists at $20$ and $40$ of the second example of Section 1 share the nodes $12$ and $16$. In the heap this is $h(40) = (1, 12)$ with the chains $40, 12, 16$ and $20, 12, 16$. The common tail is $12, 16$ with the items $3, 9$.
 
+The insertion of Section 2 can now be proved in the model, together with what it leaves untouched.
+
 **Theorem P7.7.80 (insertion is correct in the heap).** Let $\text{list}(p, [x_1, \dots, x_n], h)$ hold with the addresses $a_1, \dots, a_n$ and the footprint $F$. Let $1 \le i \le n$, let $q \notin \text{dom}(h)$, $q \ne \Lambda$, and let $x$ be an item. Let $l = \text{LINK}_h(a_i)$ and
 
 $$h' = \bigl(h[q \mapsto (x, l)]\bigr)[a_i.\text{link} := q].$$
 
 Then (a) $\text{list}(p, [x_1, \dots, x_i, x, x_{i+1}, \dots, x_n], h')$ holds with the footprint $F \cup \{q\}$. (b) If $\text{list}(r, ys, h)$ is a list with a footprint $G$ with $G \cap F = \emptyset$, then $\text{list}(r, ys, h')$ holds. (c) The heaps $h$ and $h'$ differ only at the two addresses $q$ and $a_i$.
 
-*Proof.* (c) The extension changes the heap at $q$ only, and the link update changes it at $a_i$ only, which is in $\text{dom}(h)$.
+*Proof.* Part (c) is immediate, part (a) checks the definition of $\text{list}$ address by address, and part (b) follows from (c) and the frame property. (c) The extension changes the heap at $q$ only, and the link update changes it at $a_i$ only, which is in $\text{dom}(h)$.
 
 (a) Take the sequence $a_1, \dots, a_i, q, a_{i+1}, \dots, a_n$. Its addresses are distinct, since the $a_j$ are distinct and $q \notin \text{dom}(h)$, while each $a_j \in \text{dom}(h)$. All are in $\text{dom}(h')$. The links in $h'$: for $j \ne i$ the node $a_j$ is not changed, so $\text{LINK}_{h'}(a_j) = a_{j+1}$ (or $\Lambda$ for $j = n$). For $j = i$ the link is $q$, which is the next address in the new sequence. For $q$ the link is $l$, which is $a_{i+1}$ if $i < n$ and $\Lambda$ if $i = n$, which is the next address in the new sequence. The items: $\text{INFO}_{h'}(q) = x$ and the others are unchanged. So the definition is met.
 
@@ -86,6 +92,8 @@ Then (a) $\text{list}(p, [x_1, \dots, x_i, x, x_{i+1}, \dots, x_n], h')$ holds w
 
 ### Exercises
 
+Start with the hand computations, Exercises 1, 2, 6 and 9. Exercises 3 to 5, 7, 8 and 10 test the definitions and proofs, and Exercise 15 asks why separation must mean disjoint footprints. Exercises 11 to 14 and 16 lead further, each to a theorem of the same kind for another operation.
+
 1. [10] In the heap of the first example give $\text{list}(p, xs, h)$ for each pointer $p \in \{20, 12, 16, 40, 44, 0\}$.
 2. [15] Give a heap with five addresses in which $\text{list}(10, xs, h)$ holds for no $xs$.
 3. [M15] Prove that if $\text{list}(p, xs, h)$ holds with $p \ne \Lambda$, then $p \in \text{dom}(h)$, and $xs$ is not empty.
@@ -105,8 +113,8 @@ Then (a) $\text{list}(p, [x_1, \dots, x_i, x, x_{i+1}, \dots, x_n], h')$ holds w
 
 ### Lean
 
-The project has no model of the heap. A model can use `Nat` for the addresses, a finite map or the function type `Nat → Option (Int × Nat)` for the heap, and a recursive predicate for `list` on the list of items. The frame property and the correctness of the insertion are then theorems that `simp` and induction on the list prove. Chapter 11 shows the method on the while language, and Chapter 12 does it for the MIX program that the project has.
+The Lean project has no heap of nodes, so nothing in this section is formalized. A model would take the natural numbers for the addresses, a partial map to pairs of an integer and an address for the heap, and a recursive predicate on the list of items for $\text{list}$; the frame property and the correctness of the insertion would then follow by induction on that list. Chapter 11 shows the method on the while language, and Chapter 12 shows it for a MIX program.
 
 ### Notes and history
 
-The model of a memory as a partial map from addresses to values is the basis of the logics of programs with pointers. The rule of the frame, which says that an operation that writes the set $W$ leaves each structure outside $W$ as it was, is the idea behind the separation logic of the years around 2000. The handbook states it here for lists only, in the plain language of sets and maps.
+A memory modelled as a partial map from addresses to values is the basis of the logics of programs with pointers. The rule of the frame, which says that an operation that writes the set $W$ leaves each structure outside $W$ as it was, is the idea behind the separation logic of the years around 2000. Here it is stated for lists only, in the language of sets and maps.

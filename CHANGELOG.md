@@ -5,7 +5,18 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- Sections P6.4.1 to P6.4.3 are rewritten in the voice of a mathematics text.
+- Sections P7.1.1 to P7.2.3 are rewritten in the voice of a mathematics text.
+- Sections P6.3.1 to P6.3.3 are rewritten in the voice of a mathematics text.
+- Sections P7.4.1 to P7.4.4 are rewritten in the voice of a mathematics text.
+- Sections P6.2.1 to P6.2.3 are rewritten in the voice of a mathematics text.
+- Sections P7.8.1 to P7.8.4 are rewritten in the voice of a mathematics text.
+- Sections P6.1.1 to P6.1.3 are rewritten in the voice of a mathematics text.
+- Sections P4.2.1 to P4.3.4 are rewritten in the voice of a mathematics text.
+- Sections P7.3.1 to P7.3.4 are rewritten in the voice of a mathematics text.
+- Sections P7.7.1 to P7.7.4 are rewritten in the voice of a mathematics text.
 - Sections P2.11.1 to P2.12.3 are rewritten in the voice of a mathematics text.
+- Sections P5.1.1 to P5.1.3 are rewritten in the voice of a mathematics text.
 - Sections P4.4.1 to P4.4.4 are rewritten in the voice of a mathematics text.
 - Sections P3.1.1 to P3.2.3 are rewritten in the voice of a mathematics text.
 - Sections P3.3.1 to P3.4.3 are rewritten in the voice of a mathematics text.
@@ -65,6 +76,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - Chapters 1 to 3 of P0 are rewritten in the voice of a mathematics text.
 
 ### Fixed
+- Part P6 no longer points to chapters it does not have.
 - The remark of the solution of Exercise 4.3.3-5 separates the bound it derives from the sharper bound (21) of Section 4.3.3.
 - The exercise table of Section 3.2.1.2 names the Lean statements of exercises 1 to 4.
 

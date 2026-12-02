@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-This section defines the rings that the volume uses and the vocabulary to compare them. It separates the elements that have an inverse from the elements that divide zero, defines the integral domains and the fields, and proves that the residues modulo a prime form a field. It then studies the characteristic, which gives the map $x \mapsto x^p$ and a new proof of the theorem of Fermat. All rings in this volume are commutative and have an identity for the product, unless the text says otherwise.
+In $\mathbb{Z}$ one cannot always divide; in $\mathbb{Z}/7$ one can divide by every nonzero element, and in $\mathbb{Z}/6$ one cannot even cancel a factor. Units, zero divisors, domains and fields sort out these cases. The residues modulo a prime form a field, and in prime characteristic the map $x \mapsto x^p$ respects the sum, which gives a new proof of the theorem of Fermat. All rings in this volume are commutative and have an identity for the product, unless the text says otherwise.
 
 **Definition P6.3.1 (ring).** A ring is a set $R$ with two operations, the sum $a + b$ and the product $ab$, and two elements $0$ and $1$, such that these rules hold. The set $R$ is a commutative group under the sum with the identity $0$. The product is associative and commutative, and $1 a = a$ for all $a$. The product distributes over the sum: $a(b + c) = ab + ac$.
 
@@ -21,15 +21,17 @@ This section defines the rings that the volume uses and the vocabulary to compar
 
 **Example P6.3.3 (rings of numbers).** The sets $\mathbb{Q}$ and $\mathbb{R}$ are rings. The set $\mathbb{Z}[i]$ of the numbers $a + bi$ with $a, b \in \mathbb{Z}$ is a ring, the Gaussian integers, since the sum and the product of two such numbers are such numbers: $(a + bi)(c + di) = (ac - bd) + (ad + bc) i$.
 
-A ring that is not commutative is the set of the $2 \times 2$ matrices with integer entries. It is not used in this volume.
+A ring that is not commutative is the set of the $2 \times 2$ matrices with integer entries; this volume does not use such rings.
+
+The axioms say nothing about $0a$ or $(-a)(-b)$; distributivity settles both.
 
 **Proposition P6.3.4 (first rules).** In each ring, $0 a = 0$, $(-1) a = -a$ and $(-a)(-b) = ab$.
 
-*Proof.* From $0 a = (0 + 0) a = 0a + 0a$ and the cancellation in the group $(R, +)$ follows $0a = 0$. Then $0 = (1 + (-1)) a = a + (-1) a$, so $(-1) a = -a$. Last, $(-a)(-b) = (-1) a (-1) b = (-1)(-1) ab$, and $(-1)(-1) = -(-1) = 1$. $\square$
+*Proof.* From $0 a = (0 + 0) a = 0a + 0a$ and cancellation in the group $(R, +)$ follows $0a = 0$. Then $0 = (1 + (-1)) a = a + (-1) a$, so $(-1) a = -a$. Last, $(-a)(-b) = (-1) a (-1) b = (-1)(-1) ab$, and $(-1)(-1) = -(-1) = 1$. $\square$
 
 **Example P6.3.5 (the rules in $\mathbb{Z}/7$).** In $\mathbb{Z}/7$, $(-1) \cdot 3 = 6 = -3$ and $(-3)(-5) = 4 \cdot 2 = 8 = 1 = 3 \cdot 5 \bmod 7$. Here $3 \cdot 5 = 15 \equiv 1$.
 
-**Example P6.3.6 (a ring with $0 = 1$).** If $0 = 1$ in a ring, then $a = 1a = 0a = 0$ for all $a$, so the ring has one element. This is the ring $\mathbb{Z}/1$. All other rings have $0 \ne 1$.
+**Example P6.3.6 (a ring with $0 = 1$).** If $0 = 1$ in a ring, then $a = 1a = 0a = 0$ for all $a$, so the ring has one element, like $\mathbb{Z}/1$. All other rings have $0 \ne 1$.
 
 **Definition P6.3.7 (unit, group of units).** An element $a$ of a ring $R$ is a unit when some $b \in R$ has $ab = 1$. The set of the units is written $R^{\times}$.
 
@@ -41,11 +43,13 @@ A ring that is not commutative is the set of the $2 \times 2$ matrices with inte
 
 *Proof.* The product of two units $a, a'$ with $ab = 1$, $a'b' = 1$ is a unit, since $(aa')(bb') = 1$. The element $1$ is a unit. If $ab = 1$, then $b$ is a unit with the inverse $a$. The product is associative and commutative in $R$. $\square$
 
+Next come the zero divisors, which defeat cancellation.
+
 **Definition P6.3.11 (zero divisor, integral domain, field).** A nonzero element $a$ of a ring $R$ is a zero divisor when $ab = 0$ for some nonzero $b \in R$. A ring is an integral domain, or a domain, when $0 \ne 1$ and it has no zero divisors. A ring is a field when $0 \ne 1$ and each nonzero element is a unit.
 
 **Example P6.3.12 (a ring with zero divisors).** In $\mathbb{Z}/6$ the elements $2$ and $3$ are zero divisors, since $2 \cdot 3 = 6 = 0$, and $4$ is also one, since $4 \cdot 3 = 12 = 0$. The ring $\mathbb{Z}/6$ is not a domain.
 
-**Example P6.3.13 (domains and fields).** The rings $\mathbb{Z}$ and $\mathbb{Z}[i]$ are domains, and neither is a field: $2$ is not a unit in $\mathbb{Z}$, and $2$ is not a unit in $\mathbb{Z}[i]$. The rings $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{Z}/7$ are fields.
+**Example P6.3.13 (domains and fields).** The rings $\mathbb{Z}$ and $\mathbb{Z}[i]$ are domains, and neither is a field: $2$ is a unit in neither. The rings $\mathbb{Q}$, $\mathbb{R}$ and $\mathbb{Z}/7$ are fields.
 
 **Proposition P6.3.14 (fields and domains).** Each field is a domain. In a domain, $ab = ac$ and $a \ne 0$ give $b = c$.
 
@@ -59,7 +63,7 @@ A ring that is not commutative is the set of the $2 \times 2$ matrices with inte
 
 Lean: Mathlib has `ZMod n` for the ring $\mathbb{Z}/n$; the field instance for a prime is `ZMod.instField`, which requires the fact `Fact (Nat.Prime p)` (proved in Mathlib).
 
-*Proof.* If $\gcd(a, n) = 1$, the theorem of Bezout gives $u, v$ with $ua + vn = 1$, so $ua \equiv 1 \pmod n$ and $a$ is a unit. If $d = \gcd(a, n) > 1$ and $a \ne 0$, then $b = n/d$ is a nonzero residue, since $0 < b < n$, and $ab = (a/d) n \equiv 0$. So $a$ is a zero divisor. Conversely, if $a$ is a unit, then $\gcd(a, n)$ divides $ua + vn = 1$, so it is $1$. A unit is not a zero divisor: from $ab = 0$ follows $b = a^{-1} ab = 0$. If $n$ is prime, each $a$ with $0 < a < n$ has $\gcd(a, n) = 1$, so the ring is a field, and a field is a domain. If $n = rs$ with $1 < r, s < n$, then $rs = 0$ and the ring is not a domain, so it is not a field. $\square$
+*Proof.* Bezout's identity gives the units, and the cofactor $n/d$ the zero divisors. If $\gcd(a, n) = 1$, the theorem of Bezout gives $u, v$ with $ua + vn = 1$, so $ua \equiv 1 \pmod n$ and $a$ is a unit. If $d = \gcd(a, n) > 1$ and $a \ne 0$, then $b = n/d$ is a nonzero residue, since $0 < b < n$, and $ab = (a/d) n \equiv 0$. So $a$ is a zero divisor. Conversely, if $a$ is a unit, then $\gcd(a, n)$ divides $ua + vn = 1$, so it is $1$. A unit is not a zero divisor: from $ab = 0$ follows $b = a^{-1} ab = 0$. If $n$ is prime, each $a$ with $0 < a < n$ has $\gcd(a, n) = 1$, so the ring is a field, and a field is a domain. If $n = rs$ with $1 < r, s < n$, then $rs = 0$ and the ring is not a domain, so it is not a field. $\square$
 
 **Example P6.3.18 (the classification for $n = 12$ and $n = 15$).** In $\mathbb{Z}/12$ the $4$ units are $1, 5, 7, 11$ and the $7$ zero divisors are $2, 3, 4, 6, 8, 9, 10$, and $4 + 7 + 1 = 12$ with the element $0$. In $\mathbb{Z}/15$ there are $8$ units and $6$ zero divisors $3, 5, 6, 9, 10, 12$, with $8 + 6 + 1 = 15$.
 
@@ -67,11 +71,11 @@ Lean: Mathlib has `ZMod n` for the ring $\mathbb{Z}/n$; the field instance for a
 
 **Theorem P6.3.20 (finite domains).** A finite domain is a field.
 
-*Proof.* Let $a \ne 0$. The map $x \mapsto ax$ on the finite set $R$ is injective by cancellation, so it is onto. So $ax = 1$ for some $x$. $\square$
+*Proof.* Let $a \ne 0$. The map $x \mapsto ax$ of the finite set $R$ to itself is injective by cancellation, and an injective map of a finite set to itself is onto. So $ax = 1$ for some $x$. $\square$
 
 **Example P6.3.21 (the necessity of finiteness).** The ring $\mathbb{Z}$ is an infinite domain that is not a field. The map $x \mapsto 2x$ is injective and not onto.
 
-**Example P6.3.22 (the ring $\mathbb{Z}/p$ again).** For a prime $p$ the map $x \mapsto 3x$ on $\mathbb{Z}/7$ sends $0, 1, \dots, 6$ to $0, 3, 6, 2, 5, 1, 4$, a permutation. The value $1$ is taken at $x = 5$, the inverse of $3$.
+**Example P6.3.22 (the ring $\mathbb{Z}/p$ again).** The map $x \mapsto 3x$ on $\mathbb{Z}/7$ sends $0, 1, \dots, 6$ to $0, 3, 6, 2, 5, 1, 4$, a permutation. The value $1$ is taken at $x = 5$, the inverse of $3$.
 
 **Definition P6.3.23 (characteristic).** The characteristic of a ring $R$ is the least $n \ge 1$ with $n \cdot 1 = 1 + \dots + 1 = 0$ ($n$ terms), and it is $0$ when no such $n$ exists.
 
@@ -85,13 +89,15 @@ Lean: `CharP.char_is_prime_or_zero` (proved in Mathlib).
 
 *Proof.* Let the characteristic be $n = rs$ with $1 < r, s < n$. Then $(r \cdot 1)(s \cdot 1) = n \cdot 1 = 0$, so $r \cdot 1 = 0$ or $s \cdot 1 = 0$ in a domain, which contradicts the minimality of $n$. The case $n = 1$ gives $1 = 0$, which a domain does not allow. $\square$
 
+In prime characteristic the middle binomial coefficients $\binom{p}{k}$ vanish, which makes the $p$th power additive.
+
 **Theorem P6.3.27 (the map $x \mapsto x^p$).** Let $R$ be a commutative ring of prime characteristic $p$. Then $(a + b)^p = a^p + b^p$ for all $a, b \in R$. So the map $x \mapsto x^p$ respects the sum and the product.
 
 Lean: `add_pow_char` (proved in Mathlib).
 
 *Proof.* By the binomial theorem $(a + b)^p = \sum_{k} \binom{p}{k} a^k b^{p - k}$. For $0 < k < p$ the number $\binom{p}{k} = p!/(k!(p - k)!)$ is divisible by $p$, since $p$ divides the numerator and does not divide the denominator, which has only factors smaller than $p$. In characteristic $p$ these terms are zero. $\square$
 
-**Example P6.3.28 (the power $(x + 1)^5$ modulo $5$).** In the ring of polynomials with coefficients in $\mathbb{Z}/5$, the binomial coefficients $1, 5, 10, 10, 5, 1$ reduce to $1, 0, 0, 0, 0, 1$, so $(x + 1)^5 = x^5 + 1$. A computer algebra system gives the same result.
+**Example P6.3.28 (the power $(x + 1)^5$ modulo $5$).** In the ring of polynomials with coefficients in $\mathbb{Z}/5$, the binomial coefficients $1, 5, 10, 10, 5, 1$ reduce to $1, 0, 0, 0, 0, 1$, so $(x + 1)^5 = x^5 + 1$.
 
 **Example P6.3.29 (the theorem of Fermat).** Let $a \in \mathbb{Z}/p$. By induction on $a$, $a^p = a$: it holds for $0$ and $1$, and $(a + 1)^p = a^p + 1 = a + 1$. So $a^p = a$ for each residue $a$, which is the theorem of Fermat in the form of Chapter 1. For $p = 7$ and $a = 3$: $3^7 = 2187 = 312 \cdot 7 + 3$.
 
@@ -119,6 +125,8 @@ Lean: `add_pow_char` (proved in Mathlib).
 
 ### Exercises
 
+Start with Exercises 1 to 5; Exercise 3 proves in general what Exercise 2 checks in two rings. Exercises 6 and 12 use the map $x \mapsto x^p$ and homomorphisms out of $\mathbb{Z}/n$, and Exercises 7 to 11 lead further, the last to a ring where factorization is not unique.
+
 1. [M15] Prove that in each ring $0 a = 0$, $(-1)a = -a$ and $(-a)(-b) = ab$, and that $a(b - c) = ab - ac$.
 2. [M15] List the units and the zero divisors of $\mathbb{Z}/12$ and of $\mathbb{Z}/15$ and check that each nonzero element is exactly one of the two.
 3. [M20] Prove that a nonzero element of a finite ring is a unit or a zero divisor, and that it is not both.
@@ -134,8 +142,8 @@ Lean: `add_pow_char` (proved in Mathlib).
 
 ### Lean
 
-Mathlib has the classes `CommRing`, `IsDomain` and `Field`, the units `Rˣ`, and the ring `ZMod n`. The characteristic is the class `CharP R p`, and `CharP.char_is_prime_or_zero` states that the characteristic of a domain is $0$ or a prime. The identity $(x + y)^p = x^p + y^p$ is `add_pow_char`. A ring homomorphism is `R →+* S`.
+Three results of the section are theorems of Mathlib, with its residue ring as the model of $\mathbb{Z}/n$: the residues modulo a prime form a field, a domain has characteristic zero or a prime, and $(x + y)^p = x^p + y^p$ in prime characteristic. The rest, including the theorem on finite domains, is proved on paper only.
 
 ### Notes and history
 
-The word ring is from Hilbert, who wrote of a number ring in 1897, and the abstract definition is from Fraenkel in 1914. The field $\mathbb{Z}/p$ appears in the work of Gauss on congruences, and the abstract field is from Weber in 1893. The proof of the theorem of Fermat by $(a + 1)^p = a^p + 1$ is one of the oldest proofs. TAOCP Section 4.3.2 uses the ring $\mathbb{Z}/m$ for modular arithmetic with several moduli, and Section 4.6 works over a field or over $\mathbb{Z}$. `Sho09` treats rings in the chapter on abstract algebra, and `GaGe13` gives the basic definitions in an appendix and in the chapter on the Euclidean algorithm.
+The word ring comes from the Zahlring, the number ring, of Hilbert's report of 1897, and Fraenkel gave an axiomatic definition in 1914. The arithmetic of $\mathbb{Z}/p$ is in the work of Gauss on congruences, and Weber gave an abstract definition of a field in 1893. The proof of the theorem of Fermat by $(a + 1)^p = a^p + 1$ is Euler's first proof, of 1736. TAOCP Section 4.3.2 uses the ring $\mathbb{Z}/m$ for modular arithmetic with several moduli, and Section 4.6 works over a field or over $\mathbb{Z}$. `Sho09` treats rings in the chapter on abstract algebra, and `GaGe13` gives the basic definitions in an appendix and in the chapter on the Euclidean algorithm.
