@@ -14,9 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-Most instructions advance the program counter by $4$, because an instruction is a tetra. A program needs loops and subroutines, so some instructions must set it otherwise: the branches, the probable branches, the jumps, and the pair PUSHJ and POP that calls a subroutine and returns from it. A subroutine also needs GET and PUT to look after its return address, and they are treated here as well.
-
-A loop closes by a conditional change of the counter, and that is the job of a branch.
+Most instructions advance the program counter by $4$, because an instruction is a tetra. Loops and subroutines need instructions that set it otherwise: the branches, the probable branches, the jumps, and the pair PUSHJ and POP that calls a subroutine and returns from it, helped by GET and PUT for the return address.
 
 **Definition P7.4.37 (branch).** A *branch* has the form B$xx$ $\$X$,Label. The test $xx$ is one of N (the signed value of $\$X$ is negative), Z (zero), P (positive), OD (odd), NN (not negative), NZ (not zero), NP (not positive) and EV (even). Let $a$ be the address of the branch. If the test holds, the next instruction is at $a + 4d$, where $d$ is the offset of the label. If the test fails, the next instruction is at $a + 4$. The offset is stored in the bytes YZ. In the forward form of the instruction, $d = YZ$. In the backward form, whose operation code is that of the forward form plus $1$, $d = YZ - 2^{16}$. Hence $d$ is in $[-2^{16}, 2^{16} - 1]$.
 
@@ -28,7 +26,7 @@ A fast machine guesses a branch before it knows the outcome, and the guess is wh
 
 **Example P7.4.40.** The code of PBZ is $\#52$. With $\$1 = 0$, the instruction BZ $\$1$,Lab costs $3\upsilon$ and PBZ $\$1$,Lab costs $\upsilon$. With $\$1 = 5$, BZ costs $\upsilon$ and PBZ costs $3\upsilon$. In both cases the next instruction is the same: the guess changes the time and not the result.
 
-Which form is better for the branch that closes a loop depends on the number of passes, and the theorem gives the cost.
+Which form should close a loop depends on the number of passes.
 
 **Theorem P7.4.41 (the loop branch).** Let a loop body run $n \ge 1$ times and let it end with a branch to its first instruction that is taken $n - 1$ times and not taken once. The cost of this branch is $(3n - 2)\upsilon$ if it is a B$xx$ and $(n + 2)\upsilon$ if it is a PB$xx$. The probable branch is cheaper for $n \ge 3$, the two are equal for $n = 2$, and the plain branch is cheaper for $n = 1$.
 
@@ -48,13 +46,13 @@ The instruction POP $k$,YZ, for $k = 0$ or $k = 1$, removes the top entry of the
 
 **Example P7.4.46.** Let rL $= 6$ and the registers $\$0, \dots, \$5$ hold $10, 11, 12, 13, 14, 15$. The instruction PUSHJ $\$2$,Sub saves $10, 11$ and $X = 2$. The callee has rL $= 6 - 2 - 1 = 3$ and its registers $\$0, \$1, \$2$ hold $13, 14, 15$. The old $\$2 = 12$ is not passed. If the callee changes $\$0$ to $99$ and runs POP $1$,$0$, the caller has rL $= 3$ and $\$0, \$1, \$2$ hold $10, 11, 99$. With POP $0$,$0$ instead, the caller has rL $= 2$, and $\$0, \$1$ hold $10, 11$.
 
-The stack is useful because a call cannot damage the registers of its caller, as the next theorem states.
+The point of the stack is that a call cannot change the registers that the caller keeps below $\$X$.
 
 **Theorem P7.4.47 (frames are preserved).** Let PUSHJ $\$X$,Sub run in a state with rL $= l > X$ and local registers $a_0, \dots, a_{l-1}$. Suppose the run of Sub ends with the POP that matches this PUSHJ, with $k = 1$ and with the register $\$0$ of the callee holding $v$ at that moment. Then after the POP, rL $= X + 1$, the registers $\$0, \dots, \$(X-1)$ hold $a_0, \dots, a_{X-1}$, the register $\$X$ holds $v$, and the program counter is $\text{rJ} + 4\,\text{YZ}$, where rJ is the value at the moment of the POP. POP does not restore rJ, and every PUSHJ of the callee changes it. So this value of rJ is the address after the PUSHJ only if rJ holds at the POP the value that it had when the callee started: the callee runs no PUSHJ and no PUT to rJ, or it saves rJ with GET and puts it back with PUT before the POP.
 
 *Proof.* The idea is that matched calls and returns nest like brackets. The stack is a last in first out structure, and a POP removes the top entry. Between the PUSHJ and its matching POP, every other PUSHJ adds an entry and every POP removes one, and by the matching the stack is the same as after the given PUSHJ when the matching POP runs. So the top entry at that moment is the one that this PUSHJ made, with the saved $a_0, \dots, a_{X-1}$ and the number $X$. The rules of POP then give the values of the claim. A run of Sub cannot change the saved registers, because no instruction reads or writes a saved entry. The last sentence follows from the rule of PUSHJ that rJ is $a + 4$ when the callee starts.
 
-One thing the stack does not save is rJ, and a procedure that calls another is the case in which this matters.
+The stack does not save rJ, and this matters for a procedure that calls another.
 
 **Theorem P7.4.48 (the return address).** Let a procedure A run a PUSHJ for a procedure B, and let the instruction after that PUSHJ be POP $0$,$0$. Let A not save and restore rJ. Then the POP does not return to the caller of A.
 
@@ -62,7 +60,7 @@ One thing the stack does not save is rJ, and a procedure that calls another is t
 
 The remedy is a pair of special instructions: GET $\$k$,rJ copies rJ in a local register, and PUT rJ,$\$k$ copies it back. Each costs $\upsilon$. A procedure that runs a PUSHJ keeps rJ in a local register below the one of the PUSHJ, and it puts it back before its POP.
 
-**Example P7.4.49.** This is the remedy in code. A calls B:
+**Example P7.4.49.** In code, A calls B:
 
 | step | instruction | effect |
 |---|---|---|

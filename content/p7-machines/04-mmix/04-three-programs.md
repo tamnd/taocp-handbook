@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-The instructions of the last three sections become useful when they are put together into programs whose results and costs can be proved. Three small ones serve: the sum of a table, the count of the one bits of a word, and a recursive greatest common divisor, written in MMIXAL. Each comes with its registers, a proof of its result, a trace and its cost in $\upsilon$ and $\mu$ by P7.4.21. The proofs use the method of chapter 2: an invariant at the head of the loop, a variant that falls, and a count of the executions of each instruction.
+Three small programs in MMIXAL put the instructions of the last three sections to work: the sum of a table, the count of the one bits of a word, and a recursive greatest common divisor. For each, the result and the cost in $\upsilon$ and $\mu$ of P7.4.21 are proved by the method of chapter 2: an invariant at the head of the loop, a variant that falls, and a count of the executions of each instruction.
 
 A line of a program has a label (or none), the instruction and a remark; the assembler of chapter 5 ignores the remark. A label names the address of the line, and the last line of a program is only a label for the instruction that follows.
 
@@ -35,7 +35,7 @@ The program reads the table from its end, so that one register serves as both of
 
 **Theorem P7.4.51 (correctness and cost of S).** Let $n \ge 0$ and let no partial sum of $x_n, x_n + x_{n-1}, \dots$ leave the signed range. At Done, $\$2 = x_1 + \dots + x_n$. The cost is $(4n + 5)\upsilon + n\mu$.
 
-*Proof.* The invariant says what the partial sum is at each pass, and the variant says why the loop stops. For $n = 0$ the instructions $1$ to $3$ run, the BZ is taken, and $\$2 = 0$ is the empty sum. The cost is $\upsilon + \upsilon + 3\upsilon = 5\upsilon$, which is the formula for $n = 0$. Let $n \ge 1$. The *invariant* at line 4 is: $\$3 = 8k$ with $1 \le k \le n$ and $\$2 = x_{k+1} + \dots + x_n$. At the first arrival $k = n$, since $\$3 = 8n$, and $\$2 = 0$ is the empty sum. Take a pass with the invariant true. SUB gives $\$3 = 8(k-1)$. LDO loads the octa at $a + 8(k-1)$, which is $x_k$. ADD gives $\$2 = x_k + \dots + x_n$. If $k - 1 > 0$ the branch is taken and the invariant holds with $k - 1$. If $k - 1 = 0$ the branch is not taken and $\$2 = x_1 + \dots + x_n$. The *variant* $\$3$ falls by $8$ in each pass and it is a nonnegative multiple of $8$, so the loop ends after exactly $n$ passes. Count the cost. Lines $1$ to $3$ cost $3\upsilon$ for $n \ge 1$ (the BZ is not taken). Each pass costs $\upsilon + (\mu + \upsilon) + \upsilon = 3\upsilon + \mu$ before the branch. The branch costs $\upsilon$ in each of $n - 1$ passes and $3\upsilon$ in the last. The total is $3 + 3n + (n - 1) + 3 = 4n + 5$ in $\upsilon$ and $n$ in $\mu$.
+*Proof.* For $n = 0$ the instructions $1$ to $3$ run, the BZ is taken, and $\$2 = 0$ is the empty sum. The cost is $\upsilon + \upsilon + 3\upsilon = 5\upsilon$, which is the formula for $n = 0$. Let $n \ge 1$. The *invariant* at line 4 is: $\$3 = 8k$ with $1 \le k \le n$ and $\$2 = x_{k+1} + \dots + x_n$. At the first arrival $k = n$, since $\$3 = 8n$, and $\$2 = 0$ is the empty sum. Take a pass with the invariant true. SUB gives $\$3 = 8(k-1)$. LDO loads the octa at $a + 8(k-1)$, which is $x_k$. ADD gives $\$2 = x_k + \dots + x_n$. If $k - 1 > 0$ the branch is taken and the invariant holds with $k - 1$. If $k - 1 = 0$ the branch is not taken and $\$2 = x_1 + \dots + x_n$. The *variant* $\$3$ falls by $8$ in each pass and it is a nonnegative multiple of $8$, so the loop ends after exactly $n$ passes. Count the cost. Lines $1$ to $3$ cost $3\upsilon$ for $n \ge 1$ (the BZ is not taken). Each pass costs $\upsilon + (\mu + \upsilon) + \upsilon = 3\upsilon + \mu$ before the branch. The branch costs $\upsilon$ in each of $n - 1$ passes and $3\upsilon$ in the last. The total is $3 + 3n + (n - 1) + 3 = 4n + 5$ in $\upsilon$ and $n$ in $\mu$.
 
 Lean: no model. In the model of MIX the same shape of proof is `TAOCP.MIX.MaxExample.maxSpec`.
 
@@ -63,7 +63,7 @@ The last PBNZ is not taken and costs $3\upsilon$. The total $17\upsilon + 3\mu$ 
 
 **Example P7.4.53 (other inputs).** The edge cases are the empty table and the program without its guard. For $n = 0$ the cost is $5\upsilon$. For $n = 1$ it is $9\upsilon + \mu$. For $n = 100$ it is $405\upsilon + 100\mu$. If the guard BZ is removed, the cost for $n \ge 1$ is $(4n + 4)\upsilon + n\mu$, and for $n = 0$ the program fails: $\$3$ goes from $0$ to $-8$, and the loop reads below the table.
 
-The second program is a loop whose number of passes depends on the data, not on the width of the word.
+The second program makes one pass for each one bit of the word.
 
 **Program P7.4.54 (P, the number of one bits).** The register $\$0$ holds an octa $x$. The program puts the number of one bits of $x$ in $\$1$ and it destroys $\$0$.
 
@@ -85,7 +85,7 @@ The loop works because one AND removes exactly one bit.
 
 **Theorem P7.4.56 (correctness and cost of P).** Let $x$ have $k$ one bits, $0 \le k \le 64$. At Done, $\$1 = k$. The cost is $(4k + 4)\upsilon$ and no $\mu$.
 
-*Proof.* The variant is the number of ones in $\$0$, and the lemma shows that it falls by exactly $1$. The *invariant* at line 3 is: $\$0 \ne 0$ and $\$1 + (\text{the number of ones in } \$0) = k$. At the first arrival, $\$1 = 0$ and $\$0 = x \ne 0$. A pass adds $1$ to $\$1$, and by the lemma it clears one bit of $\$0$, so the sum stays $k$. If $\$0 \ne 0$ the branch is taken and the invariant holds again. Otherwise $\$0 = 0$, the number of ones in it is $0$ and $\$1 = k$. The *variant*, the number of ones of $\$0$, falls by $1$ in each pass, so there are exactly $k$ passes. If $x = 0$, the BZ is taken and $\$1 = 0 = k$. The cost for $x = 0$ is $\upsilon + 3\upsilon = 4\upsilon$. For $x \ne 0$ it is $\upsilon + \upsilon$ for lines $1$ and $2$, then $4\upsilon$ for each of the $k$ passes with a taken branch, and an extra $2\upsilon$ because the last PBNZ is not taken. The sum is $2 + 4k + 2 = 4k + 4$.
+*Proof.* The idea is that, by the lemma, each pass removes exactly one bit. The *invariant* at line 3 is: $\$0 \ne 0$ and $\$1 + (\text{the number of ones in } \$0) = k$. At the first arrival, $\$1 = 0$ and $\$0 = x \ne 0$. A pass adds $1$ to $\$1$, and by the lemma it clears one bit of $\$0$, so the sum stays $k$. If $\$0 \ne 0$ the branch is taken and the invariant holds again. Otherwise $\$0 = 0$, the number of ones in it is $0$ and $\$1 = k$. The *variant*, the number of ones of $\$0$, falls by $1$ in each pass, so there are exactly $k$ passes. If $x = 0$, the BZ is taken and $\$1 = 0 = k$. The cost for $x = 0$ is $\upsilon + 3\upsilon = 4\upsilon$. For $x \ne 0$ it is $\upsilon + \upsilon$ for lines $1$ and $2$, then $4\upsilon$ for each of the $k$ passes with a taken branch, and an extra $2\upsilon$ because the last PBNZ is not taken. The sum is $2 + 4k + 2 = 4k + 4$.
 
 **Example P7.4.57 (a trace of P).** Each pass removes the lowest one bit. Let $x = 180 = \#B4 = 10110100_2$, with $k = 4$. The state at the end of each pass is:
 
@@ -101,7 +101,7 @@ The last pass has the extra $2\upsilon$ of the branch that is not taken.
 
 **Example P7.4.58 (other inputs).** The extremes are the empty word and the full word. For $x = 0$ the cost is $4\upsilon$. For $x = 255$ it is $36\upsilon$. For $x = 2^{64} - 1$ it is $260\upsilon$. For $x = 2^{63}$ it is $8\upsilon$, and the program gives $1$.
 
-The third program uses the register stack: a recursion that needs no code to save its registers.
+The third program uses the register stack: a recursion that needs no code to save its local registers.
 
 **Program P7.4.59 (G, a recursive gcd).** The registers $\$0$ and $\$1$ hold two numbers $a, b \ge 0$ of the signed range. The program is a function. It returns $\gcd(a, b)$, with $\gcd(a, 0) = a$, in the register $\$0$ by POP $1$,$0$. A caller puts $a$ and $b$ in two registers $\$(X+1)$ and $\$(X+2)$, runs PUSHJ $\$X$,Gcd and finds the result in $\$X$.
 
@@ -125,7 +125,7 @@ The call is PUSHJ $\$3$, so the registers $\$0, \$1, \$2$ are saved, and the new
 
 Lean: no model.
 
-**Example P7.4.61 (a trace of G).** Let $a = 252$ and $b = 105$ with the caller SETL $\$1,252$, SETL $\$2,105$, PUSHJ $\$0$,Gcd. The levels are as follows. The clock is the time at which the level starts, with the three instructions of the caller already counted.
+**Example P7.4.61 (a trace of G).** Let $a = 252$ and $b = 105$ with the caller SETL $\$1,252$, SETL $\$2,105$, PUSHJ $\$0$,Gcd. The clock is the time at which the level starts, with the three instructions of the caller already counted.
 
 | level | $a$ | $b$ | $a \bmod b$ | starts at | calls at |
 |---|---|---|---|---|---|
@@ -140,13 +140,13 @@ Each level that calls takes $65\upsilon$ up to the PUSHJ and $5\upsilon$ after t
 
 ### Examples
 
-**An iterative gcd.** A loop does the work of G without the stack. The same function without recursion is: BZ $\$1$,Done; Loop DIV $\$2,\$0,\$1$; SET $\$0,\$1$; GET $\$1$,rR; PBNZ $\$1$,Loop; Done POP $1$,$0$. A pass costs $60\upsilon + \upsilon + \upsilon + \upsilon = 63\upsilon$ when the branch is taken (the DIV, the SET, the GET and the PBNZ). The total for $d$ divisions is $(63d + 3)\upsilon$ without the POP, and the POP costs $3\upsilon$ more. For $(252, 105)$ the loop costs $192\upsilon$ and the recursive version costs $7\upsilon$ more for each level.
+**An iterative gcd.** A loop does the work of G without the stack: BZ $\$1$,Done; Loop DIV $\$2,\$0,\$1$; SET $\$0,\$1$; GET $\$1$,rR; PBNZ $\$1$,Loop; Done POP $1$,$0$. A pass costs $60\upsilon + \upsilon + \upsilon + \upsilon = 63\upsilon$ when the branch is taken (the DIV, the SET, the GET and the PBNZ). The total for $d$ divisions is $(63d + 3)\upsilon$ without the POP, and the POP costs $3\upsilon$ more. For $(252, 105)$ the loop costs $192\upsilon$.
 
-**The price of recursion.** For $d = 3$ the recursive program costs $219\upsilon$ with the caller and $216\upsilon$ without it, and the iterative program with its POP costs $195\upsilon$ in the same count. The difference is $21\upsilon$, that is $7\upsilon$ for each level. Of these $7\upsilon$, the GET and PUT of rJ, the PUSHJ and the POP account for $6\upsilon$, and the last $\upsilon$ is that a level moves its arguments and its result with two SET instructions where the loop needs one.
+**The price of recursion.** For $d = 3$ the recursive program costs $219\upsilon$ with the caller and $216\upsilon$ without it, and the iterative program with its POP costs $195\upsilon$ in the same count. The difference is $21\upsilon$, that is $7\upsilon$ for each level. A level and a pass both run the DIV, the GET of rR and one branch at $\upsilon$. The level adds the GET and the PUT of rJ, the PUSHJ and the POP, which make $\upsilon + \upsilon + \upsilon + 3\upsilon = 6\upsilon$, and one SET more: it moves $b$ and the result with two SET instructions where the pass moves $b$ with one.
 
 ### Exercises
 
-Exercises 1, 2, 4, 5 and 7 are computations with the three programs. Exercises 3 and 6 prove facts behind P and G, exercise 9 counts the divisions of G on Fibonacci pairs, exercise 8 asks for a proof and a cost for the loop form of G, and exercise 10 asks how deep the register stack goes.
+Exercises 1, 2, 4, 5 and 7 are computations with the three programs; do them first. Exercises 3 and 6 prove the facts behind P and G, and exercises 8 to 10 lead further: the loop form of G, G on Fibonacci pairs and the depth of the register stack.
 
 1. [10] Give the cost of S for $n = 0, 1, 100$.
 2. [15] Give the cost of P for $x = \#FF$, $x = 2^{63}$ and $x = 2^{63} + 1$.
@@ -161,7 +161,7 @@ Exercises 1, 2, 4, 5 and 7 are computations with the three programs. Exercises 3
 
 ### Lean
 
-No Lean file models MMIX, so none of these programs is verified formally. The MIX files show the shape that such proofs take: a loop whose result and time are checked by evaluation, and a loop stated by an invariant (chapter 12). With a model of MMIX, the theorems of this section would become statements about a run of S, P or G.
+No Lean file models MMIX, so none of these programs is verified formally. The MIX files show the two shapes such proofs take, a loop whose result and time are checked by evaluation and a loop stated by an invariant (chapter 12), and a model of MMIX would treat S, P and G in the same way.
 
 ### Notes and history
 

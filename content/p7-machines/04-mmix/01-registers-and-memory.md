@@ -14,15 +14,13 @@ reviewed_by: []
 
 ### Statement
 
-The state of MMIX is its registers, its memory and its program counter. Three rules about them carry all later work: which general registers are real and which read as zero, how a number lies in memory, and how a short load becomes a 64 bit number.
-
-Instructions need somewhere to keep their operands, and the first question is how many registers exist and what a program may do with them.
+The state of MMIX is its registers, its memory and its program counter. Instructions keep their operands in registers, so the first questions are how many registers there are and which of them a program may use.
 
 **Definition P7.4.1 (general registers).** MMIX has $256$ *general registers* $\$0, \$1, \dots, \$255$. Each holds an *octabyte*, a word of $64$ bits, that is a number $v$ with $0 \le v < 2^{64}$. Two special registers, rL and rG, split the general registers into three kinds. The registers $\$k$ with $k < \text{rL}$ are *local*. The registers with $\text{rL} \le k < \text{rG}$ are *marginal*. The registers with $k \ge \text{rG}$ are *global*. The machine keeps $\text{rL} \le \text{rG}$ and $32 \le \text{rG} \le 255$.
 
 A program reads a local or global register as stored, and a marginal register as $0$. If an instruction writes a marginal register $\$k$, the machine first sets the registers $\$\text{rL}, \dots, \$(k-1)$ to $0$, then it sets rL to $k + 1$, and then it stores the value in $\$k$. Writing a global register changes only that register.
 
-**Example P7.4.2.** The rule for a marginal write is the least obvious, so follow it on numbers. Let rL $= 3$ and rG $= 250$. The registers $\$0, \$1, \$2$ are local, the registers $\$3, \dots, \$249$ are marginal and the registers $\$250, \dots, \$255$ are global. A read of $\$7$ gives $0$. After the instruction that sets $\$5$ to $9$, rL is $6$, the registers $\$3$ and $\$4$ hold $0$ and $\$5$ holds $9$. A read of $\$7$ still gives $0$.
+**Example P7.4.2.** The marginal write is the rule to follow on numbers. Let rL $= 3$ and rG $= 250$. The registers $\$0, \$1, \$2$ are local, the registers $\$3, \dots, \$249$ are marginal and the registers $\$250, \dots, \$255$ are global. A read of $\$7$ gives $0$. After the instruction that sets $\$5$ to $9$, rL is $6$, the registers $\$3$ and $\$4$ hold $0$ and $\$5$ holds $9$. A read of $\$7$ still gives $0$.
 
 **Example P7.4.3.** Writes to the other two kinds leave rL alone. With rL $= 6$ and rG $= 250$, an instruction that writes $\$2$ does not change rL. An instruction that writes $\$255$ does not change rL either. The register $\$255$ is global for every rG up to $255$.
 
@@ -36,7 +34,7 @@ Lean: no model. A model would give the registers as a function from `Fin 256` to
 
 Of the rest, rO and rS describe the stack of registers in memory, and rW to rZZ serve the trap and interrupt mechanism; the programs of this volume use none of them.
 
-Data outside the registers lives in memory, and the one question is how a multibyte number is laid out in it.
+In memory the question is how a number of several bytes is laid out.
 
 **Definition P7.4.6 (memory).** The memory of MMIX is a map from the *addresses* $0, 1, \dots, 2^{64} - 1$ to *bytes*, the numbers from $0$ to $255$. Write $M[a]$ for the byte at the address $a$. A *wyde* is $2$ bytes, a *tetra* is $4$ bytes and an *octa* is $8$ bytes. For $s \in \{1, 2, 4, 8\}$ and an address $a$, let $a' = a - (a \bmod s)$. The *unit of size $s$ at $a$* is the bytes $M[a'], M[a'+1], \dots, M[a'+s-1]$, and its value is
 $$M_s[a] = \sum_{i=0}^{s-1} M[a'+i]\, 256^{\,s-1-i}.$$
@@ -68,7 +66,7 @@ The loads copy the sign bit upward; the theorem says that this is the one signed
 
 *Proof.* If $v < 2^{8n-1}$ then $x = v$ lies in the range and is congruent to $v$. Otherwise $x = v - 2^{8n}$ is in $[-2^{8n-1}, 0)$ and is congruent to $v$. Two integers of the range that differ by a multiple of $2^{8n}$ are equal, since the range has length $2^{8n}$. For the bits: if $v < 2^{8n-1}$, the top bit of $v$ is $0$ and the octa is $v$, whose bits above $8n - 1$ are $0$. Otherwise the octa is $2^{64} + v - 2^{8n}$, which is $v$ plus the number $2^{64} - 2^{8n}$ with the bits $8n$ to $63$ set, and $v$ has $0$ there. Its bit $8n - 1$ is $1$, and so are all the high bits.
 
-A store followed by a load at the same place does not always return the register, and the theorem says when it does.
+A store followed by a load at the same place need not return the register.
 
 **Theorem P7.4.14 (store and load).** After STO of a register $r$ at an aligned address $a$, the instruction LDOU at $a$ gives $r$. After STB of $r$ at $a$, the instruction LDB at $a$ gives the octa $\text{sx}_1(r \bmod 256) \bmod 2^{64}$, and this octa equals $r$ if and only if the signed value of $r$ is in $[-128, 127]$.
 
@@ -88,7 +86,7 @@ Lean: no model of MMIX memory exists in the project. The MIX statement of the sa
 
 ### Exercises
 
-Exercises 1 to 3, 6 and 8 are hand computations; the others ask for proofs in the style of the theorems, and 5 and 10 use the alignment theorem.
+Exercises 1 to 3, 6 and 8 are hand computations to do first; the others ask for proofs, and 5 and 10 use the alignment theorem.
 
 1. [10] Which addresses does a load of an octa at $\#2005$ use? Give the aligned address and say whether the machine faults.
 2. [10] Store the octa $\#00FF00FF00FF00FF$ at $\#4000$. Give the byte at $\#4003$, the wyde at $\#4002$ and the tetra at $\#4004$.
