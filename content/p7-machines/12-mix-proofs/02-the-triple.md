@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-The logic of the project is in `TAOCP/MIX/Logic/Hoare.lean`. It differs from the logic of chapter 9 in three ways. The program is a piece of machine code with an entry and an exit address. The triple says what the time is, as an exact number. The triple also says which cells of the memory the code may write. This section reads the definitions and the rules.
+A proof about a MIX program has to say more than a proof about a while program: where the code starts and ends, how long it takes, and which cells it may change. The logic of the project, in `TAOCP/MIX/Logic/Hoare.lean`, differs from the logic of chapter 9 in exactly these three ways. The program is a piece of machine code with an entry and an exit address, the triple gives the time as an exact number, and it names the cells that the code may write.
 
 **Definition P7.12.17 (code and loaded code).** A piece of code is a list of pairs of an address and an instruction: `abbrev Code := List (ℕ × Instr)`. The code `c` is *loaded* in the memory `m`, written `c.Loaded m` (`Code.Loaded c m`), when each pair `(p, ins)` of `c` has `p < memSize` and the cell `p` of `m` decodes to `ins`. A state is *ready* at `e` for the code `c`, written `State.Ready c e s`, when the status is `running`, the program counter is `e` and the code is loaded.
 
@@ -37,17 +37,23 @@ The triple is a statement about a run from `e` to an arrival at `x`, and it says
 
 **Theorem P7.12.26 (the empty program, `Triple.refl`).** For every `c`, `W`, `P` and `e`, `Triple c W P e 0 e P`.
 
-*Proof.* Take `n = 0`. Then `State.run 0 s = s`, which is ready at `e`, has time `s.time + 0`, and agrees with itself by `Mem.Agree.refl`. The postcondition is `P s`, which is the hypothesis. $\blacksquare$
+*Proof.* Zero steps do nothing, so take `n = 0`. Then `State.run 0 s = s`, which is ready at `e`, has time `s.time + 0`, and agrees with itself by `Mem.Agree.refl`. The postcondition is `P s`, which is the hypothesis. $\blacksquare$
 
 **Example P7.12.27.** With `P` equal to "rA is $4$", the triple from $3000$ to $3000$ of time $0$ keeps "rA is $4$". It is the identity of the sequence rule.
 
+Pieces of code run one after another, and their triples add.
+
 **Theorem P7.12.28 (sequence, `Triple.seq`).** If `Triple c W P e t1 y R` and `Triple c W R y t2 x Q`, then `Triple c W P e (t1 + t2) x Q`.
+
+The proof joins the two runs with `State.run_add`; the times add, and agreement outside `W` passes from one run to the next.
 
 *Proof.* Let `s` be ready at `e` with `P s`. The first triple gives `n1` such that `s1 = run n1 s` is ready at `y`, with time `s.time + t1`, agreeing with `s` outside `W`, and with `R s1`. The second triple, applied to `s1`, gives `n2` such that `s2 = run n2 s1` is ready at `x`, with time `s1.time + t2`, agreeing with `s1` outside `W`, and with `Q s2`. By `State.run_add`, `run (n1 + n2) s = run n2 (run n1 s) = s2`. Its time is `s.time + t1 + t2`. The memory of `s2` agrees with that of `s1` and that of `s1` with that of `s` outside `W`, so `s2` agrees with `s` by `Mem.Agree.trans`. The postcondition is `Q s2`. $\blacksquare$
 
 **Example P7.12.29.** Two instructions at $3000$ and $3001$ take $1$ and $2$ units. If the first has the triple from $3000$ to $3001$ with time $1$ and the second from $3001$ to $3002$ with time $2$, the pair has time $3$. The assertion `R` between them is the state after the first instruction.
 
 **Example P7.12.30.** A sequence of the four instructions of the start of the program of section 3 has the times $1, 1, 2, 1$, so the triple of the whole has time $5$. The project writes it as three uses of `Triple.seq`.
+
+A triple may be too specific for the next step, and the consequence rule adjusts it.
 
 **Theorem P7.12.31 (consequence, `Triple.conseq`).** If `Triple c W P e t x Q`, and `P'` implies `P`, and `Q` implies `Q'`, and `W ⊆ W'`, then `Triple c W' P' e t x Q'`.
 
@@ -57,15 +63,21 @@ The triple is a statement about a run from `e` to an arrival at `x`, and it says
 
 **Example P7.12.33.** The project has the two special cases `Triple.pre` (change only the precondition) and `Triple.post` (change only the postcondition), and `Triple.time_eq`, which replaces the time `t` by a number `t'` that is equal to it. The last is used when the sum of two times has another form.
 
+Loops need a rule whose time is a sum over the rounds.
+
 **Theorem P7.12.34 (the loop, `Triple.loop`).** Let `I : ℕ → State b → Prop` be a family of properties. Suppose that for every `k`, `Triple c W (I (k+1)) h (tb k) h (I k)`, and that `Triple c W (I 0) h te x Q`. Then for every `n`, `Triple c W (I n) h ((∑ k ∈ range n, tb k) + te) x Q`.
 
-*Proof.* By induction on `n`. For `n = 0` the sum is empty, and the claim is the second hypothesis. For `n + 1`, the first hypothesis for `k = n` takes `I (n+1)` to `I n` in time `tb n`. The induction hypothesis takes `I n` to `Q` at `x` in time `∑ k ∈ range n, tb k + te`. The rule of the sequence gives the time `tb n + (∑ k ∈ range n, tb k + te)`, and the sum over `range (n+1)` is the sum over `range n` plus `tb n`, so the two times are equal. $\blacksquare$
+The proof is an induction on the number of rounds that remain.
+
+*Proof.* For `n = 0` the sum is empty, and the claim is the second hypothesis. For `n + 1`, the first hypothesis for `k = n` takes `I (n+1)` to `I n` in time `tb n`. The induction hypothesis takes `I n` to `Q` at `x` in time `∑ k ∈ range n, tb k + te`. The rule of the sequence gives the time `tb n + (∑ k ∈ range n, tb k + te)`, and the sum over `range (n+1)` is the sum over `range n` plus `tb n`, so the two times are equal. $\blacksquare$
 
 The index `k` is the number of iterations that are left. It is the variant of chapter 10, as a natural number that falls by one in each iteration. The invariant `I k` is the assertion at the head `h` of the loop. This is why the rule does not need a separate argument for the termination: the family is indexed by the number of rounds, and the proof for `n` rounds exists for each `n`.
 
 **Example P7.12.35.** A loop has $6$ units for each round, and $1$ for the exit. The sum over `n` rounds is $6n$, so the time is $6n + 1$. For $n = 4$ it is $25$.
 
 **Example P7.12.36.** The body takes `tb k = 6 + 3 * (if Change X n (k+1) then 1 else 0)`, as in the program of section 3. The sum over the rounds is $6n$ plus $3$ times the number of rounds with a change.
+
+A fact about cells that the code cannot write should survive the code.
 
 **Theorem P7.12.37 (the frame, `Triple.frame`).** Let `R` be a property of the memory that is kept by any change inside `W`, that is, `Mem.Agree W m m'` and `R m` imply `R m'`. If `Triple c W P e t x Q`, then `Triple c W (fun s => P s ∧ R s.mem) e t x (fun s => Q s ∧ R s.mem)`.
 
@@ -74,6 +86,8 @@ The index `k` is the number of iterations that are left. It is the variant of ch
 **Example P7.12.38.** With `W = ∅`, every property `R` of the memory is kept, since agreement outside the empty set is equality. A program with an empty write set keeps the input table as it is.
 
 **Example P7.12.39.** The project gives the special case `Triple.frame_cells`: if the cells of a set `K` are not in `W`, then the statement "the cell `k` holds `v k`, for all `k` in `K`" is kept. A program that writes only in the cell $1003$ keeps the cells $1000$ to $1002$.
+
+The rules so far combine triples; the instruction rule makes the first ones.
 
 **Definition P7.12.40 (the instruction rule, `Triple.instr`).** For one instruction `ins` at the address `e` of the code, the triple of time `ins.time` from `e` to `x` holds if for each ready state with `P s` the execution `(s.advance ins).exec ins` gives `ok s'` with `s'` ready at `x`, agreeing with `s` outside `W`, and with `Q s'`. The function `State.advance` moves the counter and adds the time of the instruction, as the step does. The project has rules for the groups of instructions that follow from it: `Triple.instr_next` (an instruction that is not a store, MOVE, a jump or HLT, which leaves the memory alone and goes to the next cell), `Triple.jmp`, `Triple.cmpJump_taken`, `Triple.cmpJump_not`, `Triple.regJump_taken` and `Triple.regJump_not` (the jumps, each with the time $1$) and `Triple.halts` (HLT at the exit).
 
@@ -87,13 +101,13 @@ The index `k` is the number of iterations that are left. It is the variant of ch
 
 **Example P7.12.45.** The soundness theorem is proved by induction on the derivation. Each case uses one theorem of this section: `seq` uses `Triple.seq`, `refl` uses `Triple.refl`, `conseq` uses `Triple.conseq` with `W ⊆ W`, `cases` uses `Triple.cases`, `ex` uses `Triple.exists`, `instr` uses `Triple.instr`, `loop` uses `Triple.loop` and `frame` uses `Triple.frame`.
 
-*Proof of `Derives.sound`.* By induction on the derivation. In each case the hypotheses of the rule are triples that the induction hypothesis gives, and the corresponding theorem gives the triple of the conclusion. For `refl` and `instr` there is no hypothesis triple. The eight cases agree with the eight theorems. $\blacksquare$
+*Proof.* Induct on the derivation. In each case the hypotheses of the rule are triples that the induction hypothesis gives, and the corresponding theorem gives the triple of the conclusion. For `refl` and `instr` there is no hypothesis triple. The eight cases agree with the eight theorems. $\blacksquare$
 
 ### Examples
 
-**A triple with a ghost variable.** The three instructions `LDA 1000`, `ADD 1000` and `STA 1000` at the cells $3000$ to $3002$ double the content of the cell $1000$, and they take $2 + 2 + 2 = 6$ units for every content. Let `v` be the value of the cell, with $2|v|$ below $b^5$ so that the sum does not overflow. The triple has the form `Triple c W (fun s => s.cell 1000 = v) 3000 6 3003 (fun s => s.cell 1000 = 2 * v)` with `W = {1000}`, for each `v`. The statement is this family of triples, a theorem with the parameter `v`. The rule `Triple.exists` does not merge them into one triple with the precondition `∃ v, s.cell 1000 = v`, since it needs one postcondition for all witnesses and this postcondition names `v`. The time $6$ does not depend on `v`, so one number serves for all `v`. A time that depends on `v` is a function of `v`, and then the statement is a family of triples, one for each `v`.
+A time that does not depend on the data still allows a result that does. The three instructions `LDA 1000`, `ADD 1000` and `STA 1000` at the cells $3000$ to $3002$ double the content of the cell $1000$, and they take $2 + 2 + 2 = 6$ units for every content. Let `v` be the value of the cell, with $2|v|$ below $b^5$ so that the sum does not overflow. The triple has the form `Triple c W (fun s => s.cell 1000 = v) 3000 6 3003 (fun s => s.cell 1000 = 2 * v)` with `W = {1000}`, for each `v`. The statement is this family of triples, a theorem with the parameter `v`. The rule `Triple.exists` does not merge them into one triple with the precondition `∃ v, s.cell 1000 = v`, since it needs one postcondition for all witnesses and this postcondition names `v`. The time $6$ does not depend on `v`, so one number serves for all `v`. A time that depends on `v` is a function of `v`, and then the statement is a family of triples, one for each `v`.
 
-**A loop with a count.** A loop takes $4$ units per round and $2$ units to leave. The rule `Triple.loop` with `tb k = 4` and `te = 2` gives the time $4n + 2$ for `n` rounds. For $n = 0$ the time is $2$ and for $n = 3$ it is $14$.
+A loop with a count shows the loop rule at work. A loop takes $4$ units per round and $2$ units to leave. The rule `Triple.loop` with `tb k = 4` and `te = 2` gives the time $4n + 2$ for `n` rounds. For $n = 0$ the time is $2$ and for $n = 3$ it is $14$.
 
 ### Exercises
 
@@ -108,7 +122,7 @@ The index `k` is the number of iterations that are left. It is the variant of ch
 
 ### Lean
 
-All names of this section are declarations of `TAOCP/MIX/Logic/Hoare.lean`, which has no `sorry`: `Code`, `Code.Loaded`, `Mem.Agree`, `Mem.Agree.refl`, `Mem.Agree.trans`, `Mem.Agree.mono`, `State.Ready`, `Triple`, `Triple.refl`, `Triple.seq`, `Triple.conseq`, `Triple.pre`, `Triple.post`, `Triple.time_eq`, `Triple.cases`, `Triple.exists`, `Triple.hyp`, `Triple.instr`, `Triple.instr_next`, `Triple.jmp`, `Triple.cmpJump_taken`, `Triple.cmpJump_not`, `Triple.regJump_taken`, `Triple.regJump_not`, `Triple.loop`, `Triple.frame`, `Triple.frame_cells`, `Triple.code_mono`, `Triple.code_pre`, `Triple.halts`, `Derives` and `Derives.sound`. The functions `State.fetch` and `State.advance` are in `TAOCP/MIX/Logic/Step.lean`. The statement of the loop rule in the source is
+All the definitions and theorems of this section are declarations of `TAOCP/MIX/Logic/Hoare.lean`, which has no `sorry`, except that `State.fetch` and `State.advance` are in `TAOCP/MIX/Logic/Step.lean`. The file also has the case split, the existential rule, the rule that puts facts independent of the state into the context (`Triple.hyp`), the two rules `Triple.code_mono` and `Triple.code_pre` that change the code, and the soundness theorem. The statement of the loop rule in the source is
 
 ```lean
 theorem loop {I : ℕ → State b → Prop} {h te : ℕ} {tb : ℕ → ℕ}
@@ -116,7 +130,7 @@ theorem loop {I : ℕ → State b → Prop} {h te : ℕ} {tb : ℕ → ℕ}
     ∀ n, Triple c W (I n) h ((∑ k ∈ range n, tb k) + te) x Q
 ```
 
-and it is the theorem `TAOCP.MIX.Triple.loop`. The proof in the source is the induction of the text, with the cases `zero` and `succ`. The name `exit` for the hypothesis and the letter `h` for the head are the names of the source.
+and it is the theorem `TAOCP.MIX.Triple.loop`. Its proof is the induction of the text, with the cases `zero` and `succ`. The name `exit` for the hypothesis and the letter `h` for the head are the names of the source.
 
 ### Notes and history
 

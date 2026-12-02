@@ -13,13 +13,15 @@ reviewed_by: []
 
 ### Statement
 
-The model of MIX in the project is a set of definitions about a state and a function that changes it. This section reads the definitions in the order that a reader needs them: the word, the instruction, the state, the step, the run and the time.
+A theorem about a machine program needs a machine that is a mathematical object. The model of MIX in the project is one: a state, and a function that changes it by one instruction. The definitions come in the order in which each needs the one before: the word, the instruction, the state, the step, the run and the time.
 
 **Definition P7.12.1 (the word).** In `TAOCP/MIX/Word.lean`, the structure `TAOCP.MIX.Word b` has a sign and five bytes `b1` to `b5`. A byte is a number below `b` (the type `Byte b` is `Fin b`). The sign is `Sign.plus` or `Sign.minus`. The magnitude `Word.mag` is the number $((((b_1 b + b_2) b + b_3) b + b_4) b + b_5)$, and the value `Word.value` is the magnitude with the sign, as an integer. The structure `Half b` has a sign and two bytes, and it is the type of an index register.
 
 **Example P7.12.2.** Let $b = 64$ and let the word be the sign minus with the bytes $0, 0, 0, 3, 5$. Its magnitude is $3 \cdot 64 + 5 = 197$, so its value is $-197$. With $b = 100$ the same bytes give $-305$. The words plus zero and minus zero have different fields and the same value $0$, so the equality of words in Lean is finer than the equality of values.
 
 **Example P7.12.3.** The number of words is $2 b^5$, with the two zeros counted twice. For $b = 64$ this is $2 \cdot 64^5 = 2147483648$, and the number of different values is one less, $2147483647$.
+
+A program is stored as words in memory, so an instruction has to be turned into a word and back.
 
 **Definition P7.12.4 (the instruction).** In `TAOCP/MIX/Instr.lean`, the structure `TAOCP.MIX.Instr` has the five parts of an instruction word: the sign `sign` of the address, of type `Sign`, and four natural numbers: the magnitude `aa` of the address, the index `i`, the modification `f` and the operation code `c`. The function `Word.decode` cuts a word into these parts, with $aa = b_1 b + b_2$. The function `Instr.encode` builds the word, and it cuts each part modulo `b`. The theorem `Instr.decode_encode` says that decoding the encoding gives the instruction back when each part fits, and `Word.encode_decode` says that encoding the decoding gives every word back. The function `Instr.mk'` builds an instruction from a signed address.
 
@@ -41,9 +43,11 @@ The model of MIX in the project is a set of definitions about a state and a func
 
 **Theorem P7.12.13 (the run is additive).** The project states it as `State.run_add`: for all `m`, `n` and `s`, `State.run (m + n) s = State.run n (State.run m s)`.
 
-*Proof.* By induction on `m`. For `m = 0` the left side is `State.run n s` and the right side is `State.run n (State.run 0 s) = State.run n s`. For the step, `run (m + 1 + n) s = run (m + n) s.step` by the equation of `run`, which is `run n (run m s.step)` by the hypothesis applied to the state `s.step`, which is `run n (run (m+1) s)`. $\blacksquare$
+*Proof.* Induct on `m`. For `m = 0` the left side is `State.run n s` and the right side is `State.run n (State.run 0 s) = State.run n s`. For the step, `run (m + 1 + n) s = run (m + n) s.step` by the equation of `run`, which is `run n (run m s.step)` by the hypothesis applied to the state `s.step`, which is `run n (run (m+1) s)`. $\blacksquare$
 
-The theorem lets a proof split a run in two pieces and reason about each. Section 2 uses it for the rule of the sequence.
+The idea is that `run` applies `step` one instruction at a time, so running $m$ steps and then $n$ steps is the same as running $m+n$. The theorem lets a proof split a run in two pieces and reason about each. Section 2 uses it for the rule of the sequence.
+
+Last, a theorem about running time needs a clock, and the clock runs on the cost of each instruction.
 
 **Definition P7.12.14 (the time of an instruction).** In `TAOCP/MIX/Timing.lean`, the function `Instr.time` gives the time of an instruction in units of `u`, from its code `c` and its modification `f`. The values are: $1$ for NOP ($c = 0$), $2$ for ADD and SUB ($c = 1, 2$), $10$ for MUL ($c = 3$), $12$ for DIV ($c = 4$), $10$ for NUM and CHAR ($c = 5$, $f = 0, 1$) and $1$ for the other values of $f$ with $c = 5$, among them HLT with $f = 2$, $2$ for the shifts ($c = 6$), $1 + 2f$ for MOVE ($c = 7$), $2$ for the loads and stores ($c = 8$ to $33$), $1$ for the jumps and the transfers ($c = 34$ to $55$), $2$ for the comparisons ($c = 56$ to $63$), and $1$ for any other code.
 
@@ -55,9 +59,9 @@ The time of `HLT` is $1$ in the model. A comment in the source explains the choi
 
 ### Examples
 
-**Reading one step by hand.** Let `s.pc = 3002`, let the cell $3002$ hold `LDA 1000,1` and let rI1 be $7$. The step reads the word, decodes it to $c = 8$, $f = 5$, address $1000$, index $1$. It adds $2$ to the time and sets `pc` to $3003$. The address is $M = 1000 + 7 = 1007$, so rA gets the word of the cell $1007$. If rI1 were $3000$, then $M = 4000$ is not a cell, and the step returns the status `fault .address`, with the time already increased by $2$ and with `pc = 3003`.
+To see the step function at work, read one step by hand. Let `s.pc = 3002`, let the cell $3002$ hold `LDA 1000,1` and let rI1 be $7$. The step reads the word, decodes it to $c = 8$, $f = 5$, address $1000$, index $1$. It adds $2$ to the time and sets `pc` to $3003$. The address is $M = 1000 + 7 = 1007$, so rA gets the word of the cell $1007$. If rI1 were $3000$, then $M = 4000$ is not a cell, and the step returns the status `fault .address`, with the time already increased by $2$ and with `pc = 3003`.
 
-**A run that faults.** The memory has the word `LDA 4000` at the cell $0$ and `pc = 0`. One step gives `fault .address`. The project has this as an example with `decide +kernel`. The status is then not `running`, so every later step leaves the state alone.
+A run can also end in a fault. The memory has the word `LDA 4000` at the cell $0$ and `pc = 0`. One step gives `fault .address`. The project has this as an example with `decide +kernel`. The status is then not `running`, so every later step leaves the state alone.
 
 ### Exercises
 
@@ -71,7 +75,7 @@ The time of `HLT` is $1$ in the model. A comment in the source explains the choi
 
 ### Lean
 
-The declarations of this section exist and are used in the project. Each is in a file without `sorry`: `TAOCP.MIX.Word`, `Half`, `Word.value`, `Word.mag` in `TAOCP/MIX/Word.lean`; `TAOCP.MIX.Instr`, `Word.decode`, `Instr.encode`, `Instr.decode_encode`, `Word.encode_decode` and `Instr.mk'` in `TAOCP/MIX/Instr.lean`; `State`, `Program`, `Program.init`, `Status`, `Fault`, `Mem` and `memSize` in `TAOCP/MIX/Machine.lean`; `State.step`, `State.run`, `Program.run`, `State.step_of_ne_running` and `State.run_add` in `TAOCP/MIX/Semantics.lean`; and `Instr.time` in `TAOCP/MIX/Timing.lean`. The model does not run the input and output instructions, nor the floating point operations with $F = 6$. They stop the machine with a fault. A theorem about a program that uses only the other instructions is complete.
+The model is spread over five files of `TAOCP/MIX`, none of which contains `sorry`. `Word.lean` has the words and halves with their magnitude and value, `Instr.lean` the instructions with `Instr.encode`, `Word.decode` and the two theorems that they undo each other, `Machine.lean` the state, the memory and the programs, `Semantics.lean` the step and the run with `State.step_of_ne_running` and `State.run_add`, and `Timing.lean` the time of an instruction. The model does not run the input and output instructions, nor the floating point operations with $F = 6$. They stop the machine with a fault. A theorem about a program that uses only the other instructions is complete.
 
 ### Notes and history
 
