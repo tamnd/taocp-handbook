@@ -7,20 +7,20 @@ requires: [P1]
 level: prereq
 kind: prereq
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Digraphs and tournaments
 
 ### Statement
 
-A digraph is a graph whose edges, called arcs, have a direction. The questions of Chapter 1 return in a new form. Which vertices can be reached from which? When is every vertex reachable from every other? The answers are more delicate than for graphs, because reachability is not symmetric. This section defines the terms, proves that the strong components split a digraph into an acyclic pattern, and studies the tournament, a digraph in which each two vertices are joined by one arc.
+Once the edges of a graph carry directions, the questions of Chapter 1 return in a harder form: which vertices can be reached from which, and when can every vertex be reached from every other? Since reachability is no longer symmetric, the answer is a structure: the strong components, inside which everything reaches everything, fit together in an acyclic pattern. In a tournament, with one arc between each two vertices, a directed path through all the vertices always exists.
 
 **Definition P8.3.1 (digraph).** A *digraph* $G$ is a finite set $V$ of vertices and a finite family of arcs. Each arc $a$ has a *tail* $t(a)$ and a *head* $h(a)$ in $V$, and it is drawn as an arrow from the tail to the head. Several arcs may have the same tail and head (parallel arcs), and a *loop* is an arc with the tail equal to the head. The *out-degree* $d^+(v)$ is the number of arcs with the tail $v$, and the *in-degree* $d^-(v)$ is the number of arcs with the head $v$. A loop counts once in each.
 
 Lean: Mathlib `Digraph` (defined in Mathlib) is a digraph without parallel arcs; `Quiver` allows parallel arcs.
 
-**Example P8.3.2.** The digraph $E$ has the vertices $1, \dots, 7$ and the nine arcs $1\to2$, $2\to3$, $3\to1$, $3\to4$, $4\to5$, $5\to6$, $6\to4$, $6\to7$, $1\to7$. Here is its table of out-neighbours and the degrees.
+**Example P8.3.2.** The digraph $E$ has the vertices $1, \dots, 7$ and the nine arcs $1\to2$, $2\to3$, $3\to1$, $3\to4$, $4\to5$, $5\to6$, $6\to4$, $6\to7$, $1\to7$. Its table of out-neighbours and degrees follows.
 
 | vertex | out-neighbours | $d^+$ | $d^-$ |
 |---|---|---|---|
@@ -59,6 +59,8 @@ Lean: Mathlib has strong connectivity of a quiver as `Quiver.IsStronglyConnected
 
 **Example P8.3.9.** The digraph $G$ is strongly connected: $1\to2\to4\to1$ reaches $1, 2, 4$ in a cycle, and $1\to3$, $3\to 4$ add $3$. The directed cycle on $n$ vertices is strongly connected, and the directed path on $n \ge 2$ vertices is not.
 
+Strong connectivity also has a test on subsets, which avoids listing walks.
+
 **Proposition P8.3.10 (strong components).** The relation "$u$ is reachable from $v$ and $v$ is reachable from $u$" is an equivalence relation on the vertices. Its classes are the *strong components*. A digraph is strongly connected if and only if each non-empty proper subset $S$ of the vertices has an arc that leaves $S$, that is, with the tail in $S$ and the head outside.
 
 Lean: Mathlib has this relation as `Quiver.stronglyConnectedSetoid` and its classes as `Quiver.StronglyConnectedComponent`. The test by leaving arcs is not in Lean yet.
@@ -71,7 +73,7 @@ Lean: Mathlib has this relation as `Quiver.stronglyConnectedSetoid` and its clas
 
 ### Proof
 
-The strong components fit together in an acyclic way.
+Shrink each strong component to a point. The arcs between the points can never lead back, because a cycle of components would let one walk from any of them to any other, and they would be one component.
 
 **Definition P8.3.13 (condensation).** The *condensation* of $G$ has one vertex for each strong component. It has an arc from the component $C$ to the component $C'$ if $C \ne C'$ and some arc of $G$ has its tail in $C$ and its head in $C'$.
 
@@ -101,7 +103,7 @@ Lean: not yet defined in Mathlib.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* Induction on $n$. For $n = 1$ the claim is clear. Let $T$ have $n \ge 2$ vertices, let $x$ be a vertex, and let $v_1 \to v_2 \to \dots \to v_{n-1}$ be a directed path through all vertices of $T - x$. If $x \to v_1$, put $x$ in front. If $v_{n-1} \to x$, put $x$ at the end. Otherwise $v_1 \to x$ and $x \to v_{n-1}$. Let $j$ be the least index with $x \to v_j$. Then $j \ge 2$ since $v_1 \to x$, and $x \to v_{j-1}$ fails, so $v_{j-1} \to x$ by the tournament property. The sequence $v_1, \dots, v_{j-1}, x, v_j, \dots, v_{n-1}$ is a directed path through all vertices. $\square$
+*Proof.* Remove a vertex, take a path through the rest by induction, and insert the vertex where the tournament property allows. For $n = 1$ the claim is clear. Let $T$ have $n \ge 2$ vertices, let $x$ be a vertex, and let $v_1 \to v_2 \to \dots \to v_{n-1}$ be a directed path through all vertices of $T - x$. If $x \to v_1$, put $x$ in front. If $v_{n-1} \to x$, put $x$ at the end. Otherwise $v_1 \to x$ and $x \to v_{n-1}$. Let $j$ be the least index with $x \to v_j$. Then $j \ge 2$ since $v_1 \to x$, and $x \to v_{j-1}$ fails, so $v_{j-1} \to x$ by the tournament property. The sequence $v_1, \dots, v_{j-1}, x, v_j, \dots, v_{n-1}$ is a directed path through all vertices. $\square$
 
 **Example P8.3.23.** Take the tournament on $\{1, 2, 3, 4\}$ with the arcs $1\to2$, $2\to3$, $3\to1$, $4\to1$, $2\to4$, $3\to4$. The triangle $1, 2, 3$ has the path $1, 2$, $3$ through the first three vertices. Now insert $x = 4$: the arc $4 \to 1$ shows that $4$ goes in front, and $4, 1, 2, 3$ is a path through all four vertices. Another path is $1, 2, 3, 4$, since $3 \to 4$. The path is not unique here.
 
@@ -117,11 +119,13 @@ Lean: not yet stated in Mathlib.
 
 ### Examples
 
-**Example P8.3.27.** *Counting.* For $n = 3$ a tournament is either transitive, with the scores $0, 1, 2$, or a directed triangle, with the scores $1, 1, 1$. So there are $2$ tournaments on $3$ vertices up to isomorphism, and $2$ sorted score sequences. For $n = 1, \dots, 5$ the numbers of tournaments up to isomorphism are $1, 1, 2, 4, 12$, and for $n = 1, \dots, 6$ the numbers of sorted score sequences are $1, 1, 2, 4, 9, 22$.
+**Example P8.3.27.** For $n = 3$ a tournament is either transitive, with the scores $0, 1, 2$, or a directed triangle, with the scores $1, 1, 1$. So there are $2$ tournaments on $3$ vertices up to isomorphism, and $2$ sorted score sequences. For $n = 1, \dots, 5$ the numbers of tournaments up to isomorphism are $1, 1, 2, 4, 12$, and for $n = 1, \dots, 6$ the numbers of sorted score sequences are $1, 1, 2, 4, 9, 22$.
 
-**Example P8.3.28.** *Strong digraphs.* The number of strongly connected digraphs without loops and parallel arcs on $n$ labelled vertices is $1, 1, 18, 1606$ for $n = 1, 2, 3, 4$. For $n = 3$ there are $2^6 = 64$ digraphs, of which $18$ are strongly connected.
+**Example P8.3.28.** The number of strongly connected digraphs without loops and parallel arcs on $n$ labelled vertices is $1, 1, 18, 1606$ for $n = 1, 2, 3, 4$. For $n = 3$ there are $2^6 = 64$ digraphs, of which $18$ are strongly connected.
 
 ### Exercises
+
+Start with Exercise 1, which uses every definition on one small digraph; Exercise 8 tests the condensation theorem, and Exercises 4 to 6 go further into tournaments.
 
 1. [10] Give the in-degree and the out-degree of each vertex of the digraph with the arcs $1\to2$, $1\to3$, $2\to3$, $3\to4$, $4\to2$, $4\to5$. List its strong components and draw the condensation.
 2. [M15] Let $n \ge 2$. Show that a digraph with an arc from each vertex to the next one, $v_1\to v_2\to\dots\to v_n$, and an arc $v_n \to v_1$ is strongly connected, and that removing any arc leaves a digraph that is weakly connected and not strongly connected.
@@ -134,8 +138,8 @@ Lean: not yet stated in Mathlib.
 
 ### Lean
 
-Mathlib has `Digraph` and `Quiver`. For quivers it has `Quiver.IsStronglyConnected` and the strong components as `Quiver.StronglyConnectedComponent`, the classes of `Quiver.stronglyConnectedSetoid`. The condensation, the theorem of Rédei and the facts about scores are not in Lean yet.
+Mathlib defines digraphs, with and without parallel arcs, and for quivers it has strong connectivity and the strong components. The condensation, the theorem of Rédei and the facts about scores are not in Lean yet.
 
 ### Notes and history
 
-The strong components and the condensation are old tools of the theory of automata and of the analysis of programs. The theorem of Rédei is from 1934. The names king and score come from the language of tournaments in which a game is played between each pair of players. TAOCP Section 2.3.4.2 gives the terms of a digraph. `BoMu08` Chapter 2 treats the digraphs and the tournaments.
+The strong components and the condensation are old tools of the theory of automata and of the analysis of programs. The theorem of Rédei is from 1934. The names king and score come from the language of tournaments in which a game is played between each pair of players. TAOCP Section 2.3.4.2 gives the terms of a digraph. `BoMu08` Chapters 1 and 2 treat the digraphs and the tournaments.
