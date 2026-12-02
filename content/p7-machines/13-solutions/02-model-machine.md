@@ -52,7 +52,7 @@ reviewed_by: []
 
 **Exercise 2.2-10.** A value of $A$ or of a cell is at most $999$ in size, and $2^{9} = 512 \le 999 < 1024 = 2^{10}$. So $2^{20}$ can be neither in a cell nor in $A$: a result outside $[-999, 999]$ is a fault. The largest power of $2$ that fits is $2^{9} = 512$.
 
-**Exercise 2.2-11.** The state is $A$, sixteen cells and $p$, each over a finite set. The accumulator and each cell have $1999$ values and $p$ has $16$ values for a machine that has not faulted, so there are $16 \cdot 1999^{17} \approx 2.08 \cdot 10^{57}$ states. The states of a run before it halts are pairwise different, so the run has at most that many steps. No computer can make so many steps, so the bound says nothing about the practical length of a run.
+**Exercise 2.2-11.** The state is $A$, sixteen cells and $p$, each over a finite set. The accumulator and each cell have $1999$ values and $p$ has $16$ values for a machine that has not faulted, so there are $16 \cdot 1999^{17} \approx 2.08 \cdot 10^{57}$ states. A run of $m$ steps that does not repeat a state has the pairwise different states $q_0, \dots, q_{m-1}$, none faulted, so $m$ is at most that number. No computer can make so many steps, so the bound says nothing about the practical length of a run.
 
 ### Section 2.3: Time and space
 
@@ -62,7 +62,7 @@ reviewed_by: []
 
 **Exercise 2.3-3.** For $y = 4$: $N_0 = N_1 = 5$, $N_2 = \dots = N_7 = 4$, $N_8 = 1$. The time is $2 \cdot 5 + 1 \cdot 5 + 4 \cdot (2 + 2 + 2 + 2 + 2 + 1) + 1 = 10 + 5 + 44 + 1 = 60 = 14 \cdot 4 + 4$.
 
-**Exercise 2.3-4.** The cell $1$ is executed $5$ times, each time entered from the cell $0$, so $in(1) = 5$. The first four executions leave to the cell $2$ and the last to the cell $8$, so $out(1) = 4 + 1 = 5$. Since the cell $1$ is neither the start nor the end, $in(1) = out(1)$, as the flow law says.
+**Exercise 2.3-4.** The cell $1$ is executed $5$ times, each time entered from the cell $0$, so $in(1) = 5$. The first four executions leave to the cell $2$ and the last to the cell $8$, so $out(1) = 4 + 1 = 5$. Hence $in(1) = out(1)$, which is the flow law for a cell that is neither the start nor the end.
 
 **Exercise 2.3-5.** A pass costs $4 + 1 + 3 + 4 + 4 + 3 + 4 + 1 = 24$ and the end costs $4 + 1 + 1 = 6$, so the time is $24 y + 6$.
 
