@@ -1,0 +1,9 @@
+# Pólya counting
+
+How many different necklaces can be strung from six beads in two colours? There are $2^6 = 64$ colourings of the six positions, but a necklace can be turned, so many colourings give the same necklace, and the count is $14$. Counting up to a symmetry is the problem of this chapter, and it is the problem behind a large part of enumeration: unlabelled graphs, unlabelled trees, the colourings of a cube, and the molecules of a given chemical formula are all objects counted up to a symmetry.
+
+The labelled counts of Chapter 4 do not help, because a labelled structure has no symmetry; the unlabelled count is the number of classes of labelled structures under relabelling, and the classes have different sizes. Burnside's lemma, proved in Section P6.2 and proved again in Section 10.1 with a weight in each term, counts the classes as an average of fixed points over the group, and the weight is what turns that average into a generating function. The result, the cycle index of a group, records how the symmetries cut the positions into cycles, and the theorem of Pólya says that substituting the colour series into it gives the series of the classes, with every colour weighted as the problem requires.
+
+The chapter then uses the theorem on the structures that were counted in the earlier chapters of this volume only after labelling or ordering. A multiset is a sequence with its order forgotten, so its series is a cycle index, and a rooted tree is a root with a multiset of rooted trees. The same functional equation, treated by the symbolic method of Chapter 5, counts the rooted trees, and one more identity, special to trees, passes from the rooted trees to the free ones.
+
+The chapter follows the part of TAOCP Section 2.3.4.4 that counts unlabelled trees, and the free trees of Section 2.3.4.1. It assumes the group actions of Section P6.2, which it states where it uses them, and the generating functions of Chapters 2 and 4.
