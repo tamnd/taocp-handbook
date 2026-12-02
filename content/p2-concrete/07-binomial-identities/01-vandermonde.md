@@ -15,7 +15,7 @@ reviewed_by: []
 
 Throughout this chapter $r$, $s$ and $x$ are real numbers unless the text says otherwise, and $k$, $m$ and $n$ are integers. The binomial coefficient $\binom{r}{k}$ is $r^{\underline{k}}/k!$ for $k \ge 0$ and $0$ for $k < 0$ (Section 6.2). A sum $\sum_k$ with no limits runs over all integers $k$; in every sum of this section only finitely many terms are not zero, so it is a finite sum in the sense of Section 1.1.
 
-When a quantity is built in two stages, a sum over all ways to split the total $n$ into $k$ and $n-k$ is called a convolution, and every identity in this section has that shape.
+When something of size $n$ is built from two parts, of sizes $k$ and $n-k$, the count is a sum over all the splits, and such a sum has a name.
 
 **Definition P2.7.1 (convolution).** Let $(a_k)$ and $(b_k)$ be two sequences of numbers indexed by the integers, with $a_k = b_k = 0$ for every $k < 0$. Their *convolution* is the sequence $(c_n)$ with $c_n = \sum_k a_k b_{n-k}$. The term with index $k$ is zero unless $0 \le k \le n$, so $c_n = a_0 b_n + a_1 b_{n-1} + \cdots + a_n b_0$ for $n \ge 0$, and $c_n = 0$ for $n < 0$.
 
@@ -23,26 +23,24 @@ When a quantity is built in two stages, a sum over all ways to split the total $
 
 **Example P2.7.3.** Let $a_k = \binom{2}{k}$ and $b_k = \binom{3}{k}$, so the nonzero terms are $1, 2, 1$ and $1, 3, 3, 1$. The convolution has $c_0 = 1$, $c_1 = 3 + 2 = 5$, $c_2 = 3 + 6 + 1 = 10$, $c_3 = 1 + 6 + 3 = 10$, $c_4 = 2 + 3 = 5$ and $c_5 = 1$. These are the numbers $\binom{5}{n}$: the convolution of rows $2$ and $3$ is row $5$, and the theorem below says that this is no accident.
 
-A count settles the theorem for nonnegative integers $r$ and $s$; to reach real numbers it needs the fact that a polynomial is determined by its values on a large enough set. Section 6.4 used this in one variable, where a nonzero polynomial has finitely many roots. The lemma states it for $d$ variables. A polynomial in $d$ variables is a finite sum of terms $c\, x_1^{e_1} \cdots x_d^{e_d}$ with real coefficients $c$ and exponents $e_i \ge 0$.
+A count proves the theorem below for nonnegative integers $r$ and $s$, and to reach real numbers it needs the fact that a polynomial is determined by its values on a large enough set. Section 6.4 used this in one variable; the lemma gives it for $d$ variables. A polynomial in $d$ variables is a finite sum of terms $c\, x_1^{e_1} \cdots x_d^{e_d}$ with real coefficients $c$ and exponents $e_i \ge 0$.
 
 **Lemma P2.7.4 (polynomial argument).** Let $P(x_1, \dots, x_d)$ be a polynomial with real coefficients, and let $T_1, \dots, T_d$ be infinite sets of real numbers. If $P(a_1, \dots, a_d) = 0$ for every choice of $a_1 \in T_1, \dots, a_d \in T_d$, then every coefficient of $P$ is zero. So $P(a_1, \dots, a_d) = 0$ for all real $a_1, \dots, a_d$.
 
 Lean: Mathlib `MvPolynomial.funext` is the case where every $T_i$ is the whole of an infinite domain, and `MvPolynomial.funext_set` is the case of this lemma with a set for each variable (proved in Mathlib).
 
-*Proof.* The idea is to peel off one variable at a time, using the one-variable fact at each step. Use induction on $d$. For $d = 1$ a nonzero polynomial of degree $e$ has at most $e$ roots (Section 6.4), while $P$ has infinitely many, the elements of $T_1$, so $P$ is the zero polynomial. Now let $d \ge 2$ and assume the lemma for $d - 1$ variables. Collect the terms of $P$ by the power of $x_d$: $P = \sum_{j=0}^{e} p_j(x_1, \dots, x_{d-1})\, x_d^j$, where each $p_j$ is a polynomial in $d - 1$ variables. Fix $a_1 \in T_1, \dots, a_{d-1} \in T_{d-1}$. The polynomial $Q(y) = \sum_j p_j(a_1, \dots, a_{d-1}) y^j$ in one variable vanishes at every $y \in T_d$, an infinite set, so the case $d = 1$ gives $p_j(a_1, \dots, a_{d-1}) = 0$ for each $j$. This holds for every choice of the $a_i$, so the induction hypothesis shows that each $p_j$ has only zero coefficients. The coefficients of $P$ are the coefficients of the $p_j$, so they are all zero. $\square$
-
-Now the main identity.
+*Proof.* Peel off one variable at a time: use induction on $d$, with the one-variable fact at each step. For $d = 1$ a nonzero polynomial of degree $e$ has at most $e$ roots (Section 6.4), while $P$ has infinitely many, the elements of $T_1$, so $P$ is the zero polynomial. Now let $d \ge 2$ and assume the lemma for $d - 1$ variables. Collect the terms of $P$ by the power of $x_d$: $P = \sum_{j=0}^{e} p_j(x_1, \dots, x_{d-1})\, x_d^j$, where each $p_j$ is a polynomial in $d - 1$ variables. Fix $a_1 \in T_1, \dots, a_{d-1} \in T_{d-1}$. The polynomial $Q(y) = \sum_j p_j(a_1, \dots, a_{d-1}) y^j$ in one variable vanishes at every $y \in T_d$, an infinite set, so the case $d = 1$ gives $p_j(a_1, \dots, a_{d-1}) = 0$ for each $j$. This holds for every choice of the $a_i$, so the induction hypothesis shows that each $p_j$ has only zero coefficients. The coefficients of $P$ are the coefficients of the $p_j$, so they are all zero. $\square$
 
 **Theorem P2.7.5 (Vandermonde's convolution).** For all real $r$ and $s$ and every integer $n$,
 $$\sum_k \binom{r}{k} \binom{s}{n-k} = \binom{r+s}{n}.$$
 
 Lean: Mathlib `Nat.add_choose_eq` for natural $r$ and $s$, and `Ring.add_choose_eq` for $r$ and $s$ in a binomial ring, which includes $\mathbb{Q}$ and $\mathbb{R}$ (proved in Mathlib). In the form with `TAOCP.binom` of TAOCP/Notation (tamnd/taocp-lean main), not yet stated.
 
-*Proof.* The idea is to count the same set of subsets in two ways, and then to let the polynomial argument remove the restriction to integers. If $n < 0$, then each term has $k < 0$ or $n - k < 0$, so each term is zero, and the right side is zero too. Let $n \ge 0$. First let $r$ and $s$ be nonnegative integers. Take a set $X$ with $r$ elements and a set $Y$ with $s$ elements, with no element in common. The right side counts the subsets of $X \cup Y$ with $n$ elements. Sort these subsets by $k$, the number of their elements in $X$. A subset with $k$ elements in $X$ is a choice of $k$ elements of $X$ and of $n - k$ elements of $Y$, and the two choices are free. So there are $\binom{r}{k}\binom{s}{n-k}$ such subsets, and the sum over $k$ counts each subset once. The identity holds for all nonnegative integers $r$ and $s$.
+*Proof.* Count the subsets of a union in two ways, then let the lemma remove the restriction to integers. If $n < 0$, then each term has $k < 0$ or $n - k < 0$, so each term is zero, and the right side is zero too. Let $n \ge 0$. First let $r$ and $s$ be nonnegative integers. Take a set $X$ with $r$ elements and a set $Y$ with $s$ elements, with no element in common. The right side counts the subsets of $X \cup Y$ with $n$ elements. Sort these subsets by $k$, the number of their elements in $X$. A subset with $k$ elements in $X$ is a choice of $k$ elements of $X$ and of $n - k$ elements of $Y$, and the two choices are free. So there are $\binom{r}{k}\binom{s}{n-k}$ such subsets, and the sum over $k$ counts each subset once. The identity holds for all nonnegative integers $r$ and $s$.
 
 Now fix $n \ge 0$. The left side is $\sum_{k=0}^{n} \binom{r}{k}\binom{s}{n-k}$, and each $\binom{r}{k} = r^{\underline{k}}/k!$ is a polynomial in $r$. So the left side is a polynomial in $r$ and $s$, and so is the right side $(r+s)^{\underline{n}}/n!$. Their difference is zero at every point of $T_1 \times T_2$, where $T_1 = T_2$ is the set of nonnegative integers. The lemma shows that the difference is the zero polynomial, so the identity holds for all real $r$ and $s$. $\square$
 
-The convolution has several relatives that look different but follow from it by three moves of Chapter 6: shifting the index, symmetry and negation of the upper index. The first shifts the index.
+The convolution has relatives that look different but follow from it by three moves of Chapter 6: a shift of the index, symmetry and negation of the upper index. A shift alone gives the first.
 
 **Corollary P2.7.6 (shifted indices).** For all real $r$ and $s$ and all integers $m$ and $n$,
 $$\sum_k \binom{r}{m+k}\binom{s}{n-k} = \binom{r+s}{m+n}.$$
@@ -97,7 +95,7 @@ Lean: not in Mathlib in this form; the case $m = 0$, $s = 0$ is `Nat.sum_Icc_cho
 
 The condition $n \ge s$ is used once: it makes $k \ge 0$ for every set $X$. Exercise 5 shows that the identity is false without it.
 
-The simplest instance reappears constantly.
+The case $r = s = n$ is the one met most often.
 
 **Corollary P2.7.11 (sum of squares of a row).** For every integer $n \ge 0$, $\sum_k \binom{n}{k}^2 = \binom{2n}{n}$.
 
@@ -107,27 +105,27 @@ Lean: Mathlib `Nat.sum_range_choose_sq` (proved in Mathlib).
 
 ### Proof
 
-Everything in this section rests on one counting fact: to choose $n$ things from two disjoint piles, choose some from the first pile and the rest from the second. The polynomial argument then carries the count from whole numbers to real numbers. It works because each binomial coefficient with a fixed lower index is a polynomial in its upper index, so it needs the lower indices to be fixed integers or to run over integers; it never applies to a lower index that leaves the integers.
+Everything in this section rests on one count, carried from whole numbers to real numbers by the polynomial argument. That argument works because a binomial coefficient with a fixed lower index is a polynomial in its upper index, so it needs the lower indices to be fixed integers or to run over integers; it never applies to a lower index that leaves the integers.
 
-In the relatives, a change of the summation index shifts the lower indices, symmetry replaces $k$ by $r-k$ in a lower index, which needs an upper index that is a nonnegative integer (hence the conditions on the corollaries), and negation moves a variable between the upper and the lower index at the cost of a sign. The negated form also uses the binomial theorem as $(1 - 1)^{p} = [p = 0]$ for an integer $p \ge 0$, a small fact that is the root of the inversion formulas of Section 7.2.
+Of the three moves that give the relatives, only symmetry has a condition: $\binom{r}{j} = \binom{r}{r-j}$ for every integer $j$ needs $r$ to be a nonnegative integer, and that is the source of the conditions on the corollaries. The negated form also uses the binomial theorem as $(1 - 1)^{p} = [p = 0]$ for an integer $p \ge 0$, a small fact that is the root of the inversion formulas of Section 7.2.
 
 To use the section on a given sum, look at where the index $k$ appears. If $k$ appears in the two lower indices with opposite signs, as $k$ and $n - k$, the sum is a convolution. If it appears in both lower indices with the same sign, try symmetry on a factor whose upper index is a nonnegative integer. If $k$ appears in an upper index, try negation to bring it down, or try the form with upper indices running. A factor $k$ or $\frac{1}{k+1}$ outside the coefficients goes away by absorption (Section 6.3). After each move, check the conditions of the identity that you plan to use, and test the result on a small case.
 
 ### Examples
 
-**Example P2.7.12.** A check by hand. Take $r = 5$, $s = 4$ and $n = 3$. The terms of the convolution are $\binom50\binom43 = 4$, $\binom51\binom42 = 30$, $\binom52\binom41 = 40$ and $\binom53\binom40 = 10$. Their sum is $84$, and $\binom93 = \frac{9 \cdot 8 \cdot 7}{6} = 84$.
+**Example P2.7.12.** For whole numbers the count can be followed term by term. Take $r = 5$, $s = 4$ and $n = 3$. The terms of the convolution are $\binom50\binom43 = 4$, $\binom51\binom42 = 30$, $\binom52\binom41 = 40$ and $\binom53\binom40 = 10$. Their sum is $84$, and $\binom93 = \frac{9 \cdot 8 \cdot 7}{6} = 84$.
 
-**Example P2.7.13.** Take $r = s = \frac12$ and $n = 2$. The coefficients are $\binom{1/2}{0} = 1$, $\binom{1/2}{1} = \frac12$ and $\binom{1/2}{2} = \frac{(1/2)(-1/2)}{2} = -\frac18$. The terms of the convolution are $-\frac18$, $\frac14$ and $-\frac18$, with the sum $0$. The right side is $\binom{1}{2} = 0$, so the identity holds for real upper indices, although no set has half an element.
+**Example P2.7.13.** Real upper indices are where the polynomial argument does the work. Take $r = s = \frac12$ and $n = 2$. The coefficients are $\binom{1/2}{0} = 1$, $\binom{1/2}{1} = \frac12$ and $\binom{1/2}{2} = \frac{(1/2)(-1/2)}{2} = -\frac18$. The terms of the convolution are $-\frac18$, $\frac14$ and $-\frac18$, with the sum $0$. The right side is $\binom{1}{2} = 0$ too, although no set has half an element.
 
 **Example P2.7.14.** Find $\sum_k k \binom{n}{k}^2$ for an integer $n \ge 1$. The extra factor goes by absorption, which gives $k\binom{n}{k} = n\binom{n-1}{k-1}$ for every integer $k$, and symmetry gives $\binom{n}{k} = \binom{n}{n-k}$. So the sum is $n \sum_k \binom{n-1}{k-1}\binom{n}{n-k}$. The lower indices $k - 1$ and $n - k$ have the constant sum $n - 1$, so the shifted form of the convolution gives $n\binom{2n-1}{n-1}$. For $n = 3$ the terms are $1 \cdot 9$, $2 \cdot 9$ and $3 \cdot 1$, with the sum $30$, and $3\binom52 = 30$.
 
 **Example P2.7.15.** Show that $\sum_{k=0}^{n} \binom{2k}{k}\binom{2n-2k}{n-k} = 4^n$. The upper indices move with $k$, so this is no convolution yet; a real upper index will make it one. Section 6.4 gives $\binom{-1/2}{k} = \left(-\frac14\right)^k\binom{2k}{k}$ for $k \ge 0$. So $\binom{2k}{k} = (-4)^k\binom{-1/2}{k}$, and the sum is
 $$\sum_k (-4)^k\binom{-1/2}{k}(-4)^{n-k}\binom{-1/2}{n-k} = (-4)^n\binom{-1}{n} = (-4)^n(-1)^n = 4^n,$$
-by the convolution with $r = s = -\frac12$ and the value $\binom{-1}{n} = (-1)^n$. For $n = 2$ the terms are $1 \cdot 6$, $2 \cdot 2$ and $6 \cdot 1$, with the sum $16$. The trick was to move the variable from the upper to the lower index.
+by the convolution with $r = s = -\frac12$ and the value $\binom{-1}{n} = (-1)^n$. For $n = 2$ the terms are $1 \cdot 6$, $2 \cdot 2$ and $6 \cdot 1$, with the sum $16$. The trick is to take $k$ out of the upper indices, at the price of the real upper index $-\frac12$.
 
-**Example P2.7.16.** Find $\sum_k \binom{n}{k}\binom{n}{k+1}$ for an integer $n \ge 1$. The upper index $n$ is a nonnegative integer. The form with indices running together, with $r = n$, $m = 0$ and $1$ in place of $n$, gives $\binom{2n}{n+1} = \binom{2n}{n-1}$. For $n = 3$ the terms are $1 \cdot 3$, $3 \cdot 3$ and $3 \cdot 1$, with the sum $15 = \binom62$.
+**Example P2.7.16.** Find $\sum_k \binom{n}{k}\binom{n}{k+1}$ for an integer $n \ge 1$. Here $k$ appears in both lower indices with the same sign, so symmetry is the move, and it is allowed because the upper index $n$ is a nonnegative integer. The form with indices running together, with $r = n$, $m = 0$ and $1$ in place of $n$, gives $\binom{2n}{n+1} = \binom{2n}{n-1}$. For $n = 3$ the terms are $1 \cdot 3$, $3 \cdot 3$ and $3 \cdot 1$, with the sum $15 = \binom62$.
 
-**Example P2.7.17.** The negated form with $r = 3$, $s = 2$ and $n = 4$ says $\sum_k \binom3k\binom{2+k}{4}(-1)^{3-k} = \binom21 = 2$. The terms for $k = 0, 1, 2, 3$ are $-\binom24 = 0$, $3\binom34 = 0$, $-3\binom44 = -3$ and $\binom54 = 5$. The sum is $2$.
+**Example P2.7.17.** A small case of the negated form shows how most of its terms vanish. With $r = 3$, $s = 2$ and $n = 4$ says $\sum_k \binom3k\binom{2+k}{4}(-1)^{3-k} = \binom21 = 2$. The terms for $k = 0, 1, 2, 3$ are $-\binom24 = 0$, $3\binom34 = 0$, $-3\binom44 = -3$ and $\binom54 = 5$. The sum is $2$.
 
 ### Exercises
 
@@ -146,7 +144,7 @@ Exercises 1 and 2 practice the convolution itself, and Exercise 7 extends it to 
 
 Mathlib proves Vandermonde's convolution in two settings. For natural numbers it sums over the pairs $(i, j)$ with $i + j = k$. For a binomial ring, a ring in which every element has binomial coefficients $\binom{r}{k}$ for natural $k$, it covers real upper indices, because $\mathbb{Q}$ and $\mathbb{R}$ are binomial rings. The sum of squares of a row and the polynomial argument for sets of values are in Mathlib too, so Lemma P2.7.4, Theorem P2.7.5 and Corollary P2.7.11 are proved there.
 
-What is missing is the book's coefficient itself, whose lower index is an integer and may be negative. The notation file of the taocp-lean project defines it over a field, with value zero for a negative lower index, and connects it to the natural-number coefficient. The shifted, running and negated forms need that integer lower index and are not stated in Lean. The distinction matters: with a natural upper index and truncated subtraction, a term such as $\binom{r-k}{m}$ with $k > r$ means something else, so these forms must be stated with the book's coefficient over $\mathbb{Q}$ or $\mathbb{R}$.
+What is missing is the book's coefficient, whose integer lower index may be negative. The notation file of the taocp-lean project defines it over a field, with value zero for a negative lower index, and connects it to the natural-number coefficient. The shifted, running and negated forms need that coefficient over $\mathbb{Q}$ or $\mathbb{R}$, and they are not stated in Lean; with natural numbers and truncated subtraction, a term such as $\binom{r-k}{m}$ with $k > r$ would mean something else.
 
 ### Notes and history
 

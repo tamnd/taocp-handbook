@@ -13,17 +13,17 @@ reviewed_by: []
 
 ### Statement
 
-Vandermonde's convolution of Section 7.1 adds products $\binom rk\binom s{n-k}$ in which the upper indices stay fixed. Sums that arise in counting trees and paths often have the form $\binom{r+tk}{k}$, with the upper index moving along with the lower one, and Vandermonde's convolution does not apply to them as it stands. The polynomials $A_n(x, t)$ defined below govern them. For $t = 0$ these are the binomial coefficients $\binom{x}{n}$, and the convolution formula for them is Vandermonde's; for $t = -2$ and $x = 1$ they are the Catalan numbers. This section proves the convolution formulas by counting sequences and by the polynomial argument, and proves Abel's binomial theorem, an identity of the same kind with powers in place of binomial coefficients.
+In Vandermonde's convolution of Section 7.1 the upper indices stay fixed. Sums that arise in counting trees and paths often have factors such as $\binom{r-tk}{k}$, whose upper index moves with $k$, and the polynomials $A_n(x, t)$ defined below govern them. For $t = 0$ these are the binomial coefficients $\binom{x}{n}$, and the convolution formula for them is Vandermonde's; for $t = -2$ and $x = 1$ they are the Catalan numbers. Abel's binomial theorem does the same for powers: in it the base of each power moves with the index.
 
 **Definition P2.7.41 (the polynomials A and B).** Let $n \ge 0$ be an integer. For real $x$ and $t$ define $A_0(x, t) = 1$ and, for $n \ge 1$,
 $$A_n(x, t) = \frac{x\,(x - nt - 1)(x - nt - 2)\cdots(x - nt - n + 1)}{n!}.$$
 Define also $B_n(x, t) = \binom{x - nt}{n}$. Both are polynomials in $x$ and $t$ of degree at most $n$. When $x \ne nt$, the factorial form of Section 6.2 gives $A_n(x, t) = \dfrac{x}{x - nt}\dbinom{x - nt}{n}$.
 
-**Example P2.7.42.** For $t = 0$ the definition gives $A_n(x, 0) = x(x-1)\cdots(x-n+1)/n! = \binom{x}{n}$, and also $B_n(x, 0) = \binom{x}{n}$. For $n = 3$ and $t = -1$ it gives $A_3(x, -1) = x(x+2)(x+1)/6 = \binom{x+2}{3}$.
+**Example P2.7.42.** Small values of $t$ show how the polynomials extend the binomial coefficients. For $t = 0$ the definition gives $A_n(x, 0) = x(x-1)\cdots(x-n+1)/n! = \binom{x}{n}$, and also $B_n(x, 0) = \binom{x}{n}$. For $n = 3$ and $t = -1$ it gives $A_3(x, -1) = x(x+2)(x+1)/6 = \binom{x+2}{3}$.
 
 **Example P2.7.43.** For $x = 1$ and $t = -2$ the definition gives $A_n(1, -2) = \frac{1}{2n+1}\binom{2n+1}{n}$. The first values are $1, 1, 2, 5, 14, 42$. These are the Catalan numbers $C_n = \frac{1}{n+1}\binom{2n}{n}$, and the two forms agree, because $\binom{2n+1}{n} = \frac{2n+1}{n+1}\binom{2n}{n}$. For $x = 1$ and $t = -3$ the values $A_n(1, -3) = \frac{1}{3n+1}\binom{3n+1}{n}$ are $1, 1, 3, 12, 55, 273$.
 
-Abel's identity is a binomial theorem in which the two arguments of the power shift by $kz$ as $k$ changes. Both sides are polynomials in $y$, so the proof differentiates in $y$ to lower $n$ by one, and then fixes the constant at a single point, where the result of Section 7.2 on differences of polynomials makes the sum vanish.
+Both sides of Abel's identity are polynomials in $y$, so the proof differentiates in $y$ to lower $n$ by one, and then fixes the constant at a single point, where the theorem of Section 7.2 on differences of polynomials makes the sum vanish.
 
 **Theorem P2.7.44 (Abel's identity).** For all real $x$, $y$ and $z$ and every integer $n \ge 0$,
 $$\sum_k \binom{n}{k}\, x(x - kz)^{k-1}(y + kz)^{n-k} = (x + y)^n.$$
@@ -57,7 +57,7 @@ For each integer $v$ let $p(v)$ be the largest $p$ with $s_p \le v$. It exists, 
 
 Let $v_0$ be the smallest $v$ with $p(v) \ge 0$. Then $p(v_0 + r - 1) = p(v_0 - 1) + m < m$ and $p(v_0 + r) = p(v_0) + m \ge m$. The map is increasing, so the low points in $\{0, 1, \dots, m-1\}$ are exactly $p(v_0), \dots, p(v_0 + r - 1)$. These are $r$ low points, so $r$ shifts are good. $\square$
 
-The cycle lemma turns a count of all sequences into a count of good ones: each of the $\binom mn$ sequences has $r$ good shifts, and each good sequence arises from $m$ pairs of a sequence and a shift.
+The cycle lemma turns a count of all sequences into a count of good ones, through the pairs of a sequence and a good shift.
 
 **Theorem P2.7.49 (count of good sequences).** Let $r \ge 1$, $u \ge 1$ and $n \ge 0$ be integers. The number of good sequences of length $r + un$ that contain $n$ terms equal to $1 - u$ and $r + un - n$ terms equal to $1$ is $A_n(r, -u) = \dfrac{r}{r + un}\dbinom{r + un}{n}$.
 
@@ -72,9 +72,9 @@ $$\sum_k A_k(r, t)\, A_{n-k}(s, t) = A_n(r + s, t).$$
 
 Lean: not in Mathlib.
 
-*Proof.* Both sides are polynomials in $r$, $s$ and $t$. By the polynomial argument of Section 7.1 it is enough to prove the identity for integers $r \ge 1$, $s \ge 1$ and $t = -u$ with $u \ge 1$. In that case the right side counts the good sequences with total $r + s$ and $n$ terms equal to $1 - u$. Let $c$ be such a sequence with the partial sums $s_0 = 0, s_1, \dots, s_M$. Every step up is exactly $+1$, and the walk starts at $0 < s$ and ends at $r + s > s$, so it takes the value $s$ at least once. Let $p$ be the last index with $s_p = s$. After $p$ the walk never takes the value $s$ again, and it ends above $s$, so $s_i > s$ for $i > p$. So the first $p$ terms form a good sequence with total $s$, and the remaining terms form a good sequence with total $r$. Conversely, put a good sequence with total $s$ in front of a good sequence with total $r$; the result is good, its total is $r + s$, and the last visit to the value $s$ is at the junction. So this split is a one to one correspondence. If the first part has $k$ terms equal to $1 - u$, the count of the previous theorem gives $A_k(s, -u)\,A_{n-k}(r, -u)$ choices. The sum over $k$ is symmetric in $r$ and $s$ after the change $k \mapsto n - k$, and this proves the identity. $\square$
+*Proof.* Both sides are polynomials in $r$, $s$ and $t$. By the polynomial argument of Section 7.1 it is enough to prove the identity for integers $r \ge 1$, $s \ge 1$ and $t = -u$ with $u \ge 1$. In that case the right side counts the good sequences with total $r + s$ and $n$ terms equal to $1 - u$. Let $c$ be such a sequence, of length $M = r + s + un$, and call its partial sums $h_0 = 0, h_1, \dots, h_M$ to keep them apart from $s$. Every step up is exactly $+1$, and the walk starts at $h_0 = 0 < s$ and ends at $h_M = r + s > s$, so it takes the value $s$ at least once. Let $p$ be the last index with $h_p = s$. After $p$ the walk never takes the value $s$ again, and since it climbs in steps of $1$ and ends above $s$, $h_i > s$ for $i > p$. So the first $p$ terms, whose partial sums are those of $c$, form a good sequence with total $s$, and the remaining terms, whose partial sums are $h_i - s$, form a good sequence with total $r$. Conversely, put a good sequence with total $s$ in front of a good sequence with total $r$; the result is good, its total is $r + s$, and the last visit to the value $s$ is at the junction. So this split is a one to one correspondence. If the first part has $k$ terms equal to $1 - u$, the count of the previous theorem gives $A_k(s, -u)\,A_{n-k}(r, -u)$ choices. The sum over $k$ is symmetric in $r$ and $s$ after the change $k \mapsto n - k$, and this proves the identity. $\square$
 
-The polynomials $B_n$ do not count good sequences, but they are sums of shifted copies of $A$, and the convolution of $A$ with $B$ follows by algebra from a relation between the two.
+The polynomials $B_n$ do not count good sequences, but absorption shows that $B_n - A_n$ is $-t$ times a shifted $B_{n-1}$, so $B_n$ is a sum of shifted copies of $A$, and the convolution of $A$ with $B$ follows by algebra.
 
 **Lemma P2.7.51 (from B to A).** For every integer $n \ge 1$ and all real $x$ and $t$,
 $$B_n(x, t) = A_n(x, t) - t\,B_{n-1}(x - t - 1, t),$$
@@ -85,6 +85,8 @@ Lean: not in Mathlib.
 *Proof.* Both sides of the first equation are polynomials in $x$ and $t$, so it is enough to prove it when $y = x - nt$ is not zero. Then $A_n(x, t) = \frac{x}{y}\binom{y}{n}$ and
 $$B_n(x, t) - A_n(x, t) = \binom{y}{n}\Bigl(1 - \frac{x}{y}\Bigr) = -t\,\frac{n}{y}\binom{y}{n} = -t\binom{y-1}{n-1},$$
 by absorption. Since $(x - t - 1) - (n-1)t = y - 1$, the last coefficient is $B_{n-1}(x - t - 1, t)$. The second equation follows by induction on $n$: for $n = 0$ both sides are $1$, and the first equation reduces the case $n$ to the case $n - 1$ with $x - t - 1$ in place of $x$. $\square$
+
+With this sum in place of $B_{n-k}$, the next convolution becomes a combination of convolutions of $A$.
 
 **Theorem P2.7.52 (convolution of A and B).** For all real $r$, $s$ and $t$ and every integer $n \ge 0$,
 $$\sum_k A_k(r, t)\, B_{n-k}(s, t) = B_n(r + s, t).$$
@@ -101,27 +103,25 @@ where the factor $\frac{r}{r - tk}$ means $1$ for $k = 0$ and the term means $A_
 
 ### Proof
 
-Abel's identity is proved by calculus on polynomials: the derivative in $y$ moves $n$ to $n - 1$, and one value of $y$ fixes the constant. The value $y = -x$ makes each term a polynomial in $k$ of low degree times $\binom{n}{k}(-1)^{n-k}$, so Section 7.2 kills the sum.
-
-The convolutions are proved by a count. The numbers $A_n(r, -u)$ count good sequences, by the cycle lemma, and a good sequence with total $r + s$ splits in one way at the last time its partial sums take the value $s$. This proves the convolution of $A$ for positive integers, and the polynomial argument of Section 7.1 extends it to all real $r$, $s$ and $t$. The convolution of $A$ and $B$ then follows by algebra, because $B_n$ is a sum of shifted copies of $A$.
+The section uses two kinds of proof. Abel's identity is algebra on polynomials in $y$, a derivative to lower $n$ and the differences of Section 7.2 to fix the constant. The convolutions are counts, valid at first only when $r$, $s$ and $-t$ are positive integers, and as with Vandermonde's convolution the polynomial argument of Section 7.1 removes that restriction; the convolution of $A$ and $B$ then needs only algebra.
 
 ### Examples
 
 **Example P2.7.53.** The convolution of $A$ with $r = s = 1$ and $t = -2$ gives $\sum_k C_k C_{n-k} = A_n(2, -2) = \frac{2}{2n+2}\binom{2n+2}{n} = C_{n+1}$, the recurrence of the Catalan numbers. For $n = 3$: $1 \cdot 5 + 1 \cdot 2 + 2 \cdot 1 + 5 \cdot 1 = 14$.
 
-**Example P2.7.54.** The convolution of $A$ and $B$ with $r = 1$, $s = 0$ and $t = -2$ gives $B_{n-k}(0, -2) = \binom{2n-2k}{n-k}$ and $B_n(1, -2) = \binom{2n+1}{n}$. So
+**Example P2.7.54.** The convolution of $A$ and $B$ mixes Catalan numbers with central binomial coefficients. With $r = 1$, $s = 0$ and $t = -2$ gives $B_{n-k}(0, -2) = \binom{2n-2k}{n-k}$ and $B_n(1, -2) = \binom{2n+1}{n}$. So
 $$\sum_k C_k\binom{2n-2k}{n-k} = \binom{2n+1}{n}.$$
 For $n = 2$ the terms are $1 \cdot 6 + 1 \cdot 2 + 2 \cdot 1 = 10 = \binom52$.
 
-**Example P2.7.55.** With $r = 1$, $s = 0$ and $t = -3$ the same theorem gives $\sum_k \frac{1}{2k+1}\binom{3k}{k}\binom{3n-3k}{n-k} = \binom{3n+1}{n}$, because $A_k(1, -3) = \frac{1}{3k+1}\binom{3k+1}{k} = \frac{1}{2k+1}\binom{3k}{k}$. For $n = 2$: $1 \cdot 15 + 1 \cdot 3 + 3 \cdot 1 = 21 = \binom72$.
+**Example P2.7.55.** The numbers $A_k(1, -3)$ of Example P2.7.43 obey the same kind of identity. With $r = 1$, $s = 0$ and $t = -3$ the same theorem gives $\sum_k \frac{1}{2k+1}\binom{3k}{k}\binom{3n-3k}{n-k} = \binom{3n+1}{n}$, because $A_k(1, -3) = \frac{1}{3k+1}\binom{3k+1}{k} = \frac{1}{2k+1}\binom{3k}{k}$. For $n = 2$: $1 \cdot 15 + 1 \cdot 3 + 3 \cdot 1 = 21 = \binom72$.
 
-**Example P2.7.56.** Abel's identity with $x = 1$, $z = -1$ and $y = n$ gives $\sum_k \binom{n}{k}(k+1)^{k-1}(n-k)^{n-k} = (n+1)^n$. For $n = 2$ the terms are $4$, $2$ and $3$, and the sum is $9 = 3^2$. For $n = 3$ the terms are $27$, $12$, $9$ and $16$, and the sum is $64 = 4^3$.
+**Example P2.7.56.** Abel's identity gives closed forms for sums of powers whose bases move with $k$. With $x = 1$, $z = -1$ and $y = n$ gives $\sum_k \binom{n}{k}(k+1)^{k-1}(n-k)^{n-k} = (n+1)^n$. For $n = 2$ the terms are $4$, $2$ and $3$, and the sum is $9 = 3^2$. For $n = 3$ the terms are $27$, $12$, $9$ and $16$, and the sum is $64 = 4^3$.
 
-**Example P2.7.57.** The good sequences with $r = 1$, $u = 2$ and $n = 3$ have length $7$, three terms $-1$ and four terms $1$. The count is $A_3(1, -2) = 5$, and each of the five sequences starts with $1$. After the first term comes one of $1,1,1,-1,-1,-1$, then $1,1,-1,1,-1,-1$, then $1,1,-1,-1,1,-1$, then $1,-1,1,1,-1,-1$ and then $1,-1,1,-1,1,-1$.
+**Example P2.7.57.** A list checks the count of good sequences in a small case. The good sequences with $r = 1$, $u = 2$ and $n = 3$ have length $7$, three terms $-1$ and four terms $1$. The count is $A_3(1, -2) = 5$, and each of the five sequences starts with $1$. After the first term comes one of $1,1,1,-1,-1,-1$, then $1,1,-1,1,-1,-1$, then $1,1,-1,-1,1,-1$, then $1,-1,1,1,-1,-1$ and then $1,-1,1,-1,1,-1$.
 
 ### Exercises
 
-Exercises 1, 2 and 5 compute with the definitions and with Abel's identity. Exercises 3 and 4 test the counting side: one lists good sequences and compares with the formula, the other asks which hypothesis of the cycle lemma fails. Exercises 6, 7 and 9 apply the two convolutions, and Exercise 8 uses good sequences to count balanced ones.
+Exercises 1, 2 and 5 compute with the definitions and with Abel's identity. Exercises 3 and 4 test the counting side, with a list of good sequences and a sequence that breaks a hypothesis of the cycle lemma. Exercises 6, 7 and 9 apply the two convolutions, and Exercise 8 uses good sequences to count balanced ones.
 
 1. [10] Write $A_3(x, 1)$ and $A_3(x, -1)$ as products of linear factors, and compute $A_3(5, 1)$.
 2. [M15] Check Abel's identity for $n = 2$ by an expansion of the three terms.
@@ -135,7 +135,7 @@ Exercises 1, 2 and 5 compute with the definitions and with Abel's identity. Exer
 
 ### Lean
 
-None of the results of this section is in Mathlib, except that Mathlib has the Catalan numbers with their recurrence and closed form, which gives Example P2.7.53. A formal statement should use the polynomial form of $A_n$ and $B_n$, which has no exception at $x = nt$. A formal proof of the convolution of $A$ would need the cycle lemma, a bijection on sequences and the polynomial argument, and none of these is available in Mathlib in a ready form.
+None of the results of this section is in Mathlib, except that Mathlib has the Catalan numbers with their recurrence and closed form, which gives Example P2.7.53. A formal statement should use the polynomial form of $A_n$ and $B_n$, which has no exception at $x = nt$. A formal proof of the convolution of $A$ would need the cycle lemma and a bijection on sequences, which Mathlib lacks, besides the polynomial argument, which it has.
 
 ### Notes and history
 

@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-The binomial coefficient counts words in two letters, and four questions go beyond it. How many words use more than two letters? Which partial sums of a row of Pascal's triangle have a closed form, given that the full row sums to $2^n$ but a partial row usually does not? Is there a polynomial in $q$ that counts subsets with a weight and becomes $\binom nk$ at $q=1$? And is there one notation that covers nearly every sum of this chapter? The answers are the multinomial coefficients, two special partial sums, the $q$-binomial coefficients and the hypergeometric series.
+The binomial coefficient counts words in two letters, and four questions go beyond it. How many words use more than two letters? Which partial sums of a row of Pascal's triangle have a closed form? Is there a polynomial in $q$ that counts subsets with a weight and becomes $\binom nk$ at $q=1$? And is there one notation that covers nearly every sum of this chapter? The answers are the multinomial coefficients, two special partial sums, the $q$-binomial coefficients and the hypergeometric series.
 
 **Definition P2.7.58 (multinomial coefficient).** Let $m \ge 1$ and let $k_1, \dots, k_m$ be nonnegative integers with the sum $n = k_1 + \cdots + k_m$. The *multinomial coefficient* is
 $$\binom{n}{k_1, k_2, \dots, k_m} = \frac{n!}{k_1!\,k_2! \cdots k_m!}.$$
@@ -21,7 +21,7 @@ For $m = 2$ it is the binomial coefficient: $\binom{n}{k, n-k} = \binom{n}{k}$.
 
 **Example P2.7.59.** The word AABC has $n = 4$ letters, with $k_1 = 2$ letters A, $k_2 = 1$ letter B and $k_3 = 1$ letter C. The multinomial coefficient is $\frac{4!}{2!\,1!\,1!} = 12$, and it counts the words with these letters: AABC, AACB, ABAC, ABCA, ACAB, ACBA, BAAC, BACA, BCAA, CAAB, CABA and CBAA.
 
-**Example P2.7.60.** The word BOOKKEEPER has $10$ letters: one B, two O, two K, three E, one P and one R. The number of words with the same letters is $\frac{10!}{2!\,2!\,3!} = \frac{3628800}{24} = 151200$.
+**Example P2.7.60.** Each repeated letter puts one factorial into the denominator. The word BOOKKEEPER has $10$ letters: one B, two O, two K, three E, one P and one R. The number of words with the same letters is $\frac{10!}{2!\,2!\,3!} = \frac{3628800}{24} = 151200$.
 
 The proof is the usual trick for counting with repetitions: tell identical letters apart, count all arrangements, and divide by the number of ways to permute the labels.
 
@@ -76,15 +76,15 @@ Lean: Mathlib `Nat.sum_range_choose_halfway` (proved in Mathlib).
 
 *Proof.* By symmetry, $\binom{2n+1}{k} = \binom{2n+1}{2n+1-k}$, and $k \mapsto 2n + 1 - k$ maps $\{0, \dots, n\}$ onto $\{n+1, \dots, 2n+1\}$. So the two halves of the row have the same sum. The full row has the sum $2^{2n+1}$, so each half has the sum $2^{2n} = 4^n$. $\square$
 
-**Remark P2.7.67 (partial sums in general).** For general $m$ and $n$ the partial sum $\sum_{k \le n}\binom{m}{k}$ has no closed form of the kind of this chapter. The two theorems above work because a linear factor, or the special upper index $-2$, makes the terms telescope or pair up. GKP94 Section 5.7 gives an algorithm that decides whether a partial sum of this kind telescopes.
+**Remark P2.7.67 (partial sums in general).** For general $m$ and $n$ the partial sum $\sum_{k \le n}\binom{m}{k}$ has no closed form of the kind of this chapter. GKP94 Section 5.7 gives an algorithm that decides whether a partial sum of this kind telescopes.
 
-For the third question, replace each integer $j$ in the factorial form by $1+q+\cdots+q^{j-1}$, which equals $(1-q^j)/(1-q)$. The result is a rational function that turns out to be a polynomial.
+For the third question, replace each integer $j$ in the factorial form by $1+q+\cdots+q^{j-1}$, which equals $(1-q^j)/(1-q)$. The result is a rational function of $q$.
 
 **Definition P2.7.68 (q-binomial coefficient).** Let $n \ge 0$ and $k$ be integers. For $0 \le k \le n$ the *$q$-binomial coefficient* is the rational function of $q$
 $$\binom{n}{k}_q = \frac{(1 - q^n)(1 - q^{n-1})\cdots(1 - q^{n-k+1})}{(1 - q)(1 - q^2)\cdots(1 - q^k)},$$
 and $\binom{n}{k}_q = 0$ for $k < 0$ and for $k > n$. In particular $\binom{n}{0}_q = \binom{n}{n}_q = 1$.
 
-**Example P2.7.69.** For $k = 1$ the definition gives $\binom{n}{1}_q = \frac{1 - q^n}{1 - q} = 1 + q + \cdots + q^{n-1}$. Its value at $q = 1$ is $n = \binom{n}{1}$.
+**Example P2.7.69.** The case $k = 1$ shows what replaces the integer $n$. For $k = 1$ the definition gives $\binom{n}{1}_q = \frac{1 - q^n}{1 - q} = 1 + q + \cdots + q^{n-1}$. Its value at $q = 1$ is $n = \binom{n}{1}$.
 
 **Example P2.7.70.** For $n = 4$ and $k = 2$ the definition gives
 $$\binom{4}{2}_q = \frac{(1 - q^4)(1 - q^3)}{(1 - q)(1 - q^2)} = (1 + q^2)(1 + q + q^2) = 1 + q + 2q^2 + q^3 + q^4.$$
@@ -119,13 +119,13 @@ Lean: not in Mathlib.
 
 *Proof.* Induction on $n$. For $n = 0$ both sides are $1$. Assume the identity for $n$ and multiply both sides by $1 + q^n x$. The coefficient of $x^k$ on the right becomes $\binom{n}{k}_q q^{\binom{k}{2}} + q^n\binom{n}{k-1}_q q^{\binom{k-1}{2}}$. Since $\binom{k-1}{2} = \binom{k}{2} - (k - 1)$, this is $q^{\binom{k}{2}}\left(\binom{n}{k}_q + q^{n+1-k}\binom{n}{k-1}_q\right)$, and the second $q$-Pascal rule for $n + 1$ makes it $q^{\binom{k}{2}}\binom{n+1}{k}_q$. $\square$
 
-For the fourth question, note that the ratio of consecutive terms in most sums of this chapter is a rational function of $k$. Such a series is called hypergeometric, and rising powers put all of them in one notation.
+For the fourth question, look at the ratio of consecutive terms: in most sums of this chapter it is a rational function of $k$, and a series with this property is called hypergeometric. Rising powers write such a series compactly.
 
 **Definition P2.7.74 (hypergeometric series).** Let $a$, $b$, $c$ and $z$ be real, and let $c$ be such that $c^{\overline{k}} \ne 0$ for the values of $k$ that occur. The *hypergeometric series* is
 $$F(a, b; c; z) = \sum_{k \ge 0}\frac{a^{\overline{k}}\, b^{\overline{k}}}{c^{\overline{k}}}\,\frac{z^k}{k!},$$
 with the rising powers $x^{\overline{k}} = x(x+1)\cdots(x+k-1)$ of Chapter 3. If $a = -n$ for an integer $n \ge 0$, then $a^{\overline{k}} = 0$ for $k > n$, the series is a finite sum, and only $c^{\overline{n}} \ne 0$ is needed. Otherwise the series is infinite, and P5 treats its convergence.
 
-**Example P2.7.75.** Since $1^{\overline{k}} = k!$, the definition gives $F(1, 1; 1; z) = \sum_{k \ge 0} z^k$, the geometric series, which converges to $\frac{1}{1 - z}$ for $|z| < 1$.
+**Example P2.7.75.** The two series met most often are both of this form. Since $1^{\overline{k}} = k!$, the definition gives $F(1, 1; 1; z) = \sum_{k \ge 0} z^k$, the geometric series, which converges to $\frac{1}{1 - z}$ for $|z| < 1$.
 
 **Example P2.7.76.** For an integer $n \ge 0$, $(-n)^{\overline{k}} = (-1)^k n^{\underline{k}}$, so $\frac{(-n)^{\overline{k}}}{k!} = (-1)^k\binom{n}{k}$. With $b = c$ this gives $F(-n, b; b; -z) = \sum_k \binom{n}{k}z^k = (1 + z)^n$, the binomial theorem.
 
@@ -142,17 +142,17 @@ Here both factors come from the rule $x^{\overline{j}}/j! = \binom{x + j - 1}{j}
 
 ### Proof
 
-The multinomial coefficient is proved by a count with labels, its product form by cancellation, the two partial sums by pairing and by telescoping, and the $q$-binomials by the $q$-Pascal rules, which reduce every question to an induction on $n$. The hypergeometric form of Vandermonde's convolution needs only a translation between rising powers and binomial coefficients.
+Two methods carry most of the section. Labels turn words with repeated letters into permutations, which gives the multinomial coefficients and their theorem. The $q$-Pascal rules turn every statement about $q$-binomials into an induction on $n$, the same induction that the addition formula supports at $q = 1$. The rest is computation.
 
 ### Examples
 
 **Example P2.7.78.** The coefficient of $x^2y^3z^4$ in $(x + y + z)^9$ is $\binom{9}{2, 3, 4} = \frac{9!}{2!\,3!\,4!} = 1260$. The product form gives the same number as $\binom{5}{2}\binom{9}{5} = 10 \cdot 126$.
 
-**Example P2.7.79.** The theorem with a linear factor, for $m = 4$ and $n = 1$, reads $\binom40(0 - 2) + \binom41(1 - 2) = -2\binom31$, that is, $-2 - 4 = -6$. For $m = -1$ it gives $\sum_{k \le n}(-1)^k\left(k + \frac12\right) = \frac12\binom{-2}{n} = \frac12(-1)^n(n+1)$.
+**Example P2.7.79.** The theorem with a linear factor holds for every upper index, positive or negative. For $m = 4$ and $n = 1$ it reads $\binom40(0 - 2) + \binom41(1 - 2) = -2\binom31$, that is, $-2 - 4 = -6$. For $m = -1$ it gives $\sum_{k \le n}(-1)^k\left(k + \frac12\right) = \frac12\binom{-2}{n} = \frac12(-1)^n(n+1)$.
 
 **Example P2.7.80.** The $3$-element subsets of $\{1, \dots, 5\}$ have the sums $6, 7, 8, 8, 9, 9, 10, 10, 11, 12$. After the shift by $\binom42 = 6$ they give the polynomial $1 + q + 2q^2 + 2q^3 + 2q^4 + q^5 + q^6 = \binom{5}{3}_q$, and this is also $\binom52_q$. The reason is that the definition is the quotient of $(1-q)(1-q^2)\cdots(1-q^n)$ by the two products for $k$ and for $n - k$, and this form is symmetric in $k$ and $n - k$.
 
-**Example P2.7.81.** The $q$-binomial theorem for $n = 2$ reads $(1 + x)(1 + qx) = 1 + (1 + q)x + q x^2$, with $\binom21_q = 1 + q$ and $q^{\binom22} = q$.
+**Example P2.7.81.** The smallest case of the $q$-binomial theorem shows where the factor $q^{\binom{k}{2}}$ comes from. For $n = 2$ it reads $(1 + x)(1 + qx) = 1 + (1 + q)x + q x^2$, with $\binom21_q = 1 + q$ and $q^{\binom22} = q$.
 
 **Example P2.7.82.** The theorem on hypergeometric series with $n = 2$, $b = \frac12$ and $c = \frac32$ gives the three terms $1$, $\frac{(-2)(1/2)}{3/2} = -\frac23$ and $\frac{(-2)(-1)(1/2)(3/2)}{(3/2)(5/2) \cdot 2!} = \frac15$ on the left side, with the sum $\frac{8}{15}$, and $\frac{1^{\overline{2}}}{(3/2)^{\overline{2}}} = \frac{2}{15/4} = \frac{8}{15}$ for the right side.
 
@@ -172,15 +172,15 @@ Exercises 1 and 2 count words and read off a coefficient, and Exercises 3 and 4 
 
 ### Lean
 
-Mathlib defines the multinomial coefficient and proves the product form (as the step that adds one part), the multinomial theorem and the half row of an odd row, so Theorems P2.7.61 to P2.7.63 and Corollary P2.7.66 are available there.
+Mathlib defines the multinomial coefficient and proves the product form (as the step that adds one part), the multinomial theorem and the half of an odd row.
 
-Mathlib defines the hypergeometric series but does not prove the value of $F(-n, b; c; 1)$, and it has neither the $q$-binomial coefficients nor the partial sums with a negative upper index. Those partial sums need the book's coefficient over the reals, because the upper index is negative or real.
+Mathlib defines the hypergeometric series but does not prove the value of $F(-n, b; c; 1)$, and it has neither the $q$-binomial coefficients nor the partial sums with a negative upper index.
 
 ### Notes and history
 
 Leibniz found the multinomial theorem near the end of the seventeenth century, and Abraham de Moivre published a proof in 1697. The $q$-binomial coefficients are due to Gauss (1808), who used them to evaluate quadratic Gauss sums, and they are also called Gaussian polynomials. The coefficient of $q^j$ in $\binom{n}{k}_q$ also counts the words with $k$ letters $1$ and $n - k$ letters $0$ that have exactly $j$ inversions, that is, $j$ pairs of a $1$ before a $0$; Volume 3 uses this fact for the inversions of permutations of a multiset. Gauss studied the hypergeometric series in a long paper of 1812, and the theorem on $F(-n, b; c; 1)$ is the finite case of his evaluation of $F(a, b; c; 1)$. GKP94 Sections 5.5 and 5.6 show that almost every identity of this chapter is a hypergeometric identity, and P3 continues that point of view.
 
-TAOCP states the partial sums as eqs. 1.2.6(36) to 1.2.6(38), the hypergeometric series as eq. 1.2.6(39), the $q$-binomials as eq. 1.2.6(40) and the multinomial coefficients as eqs. 1.2.6(41) to 1.2.6(43). The table closes the chapter: it gives the item of P2 that matches each equation of TAOCP 1.2 which the outline assigns to this chapter.
+TAOCP states the partial sums as eqs. 1.2.6(36) to 1.2.6(38), the hypergeometric series as eq. 1.2.6(39), the $q$-binomials as eq. 1.2.6(40) and the multinomial coefficients as eqs. 1.2.6(41) to 1.2.6(43). The table gives, for each equation of Section 1.2.6 treated in this chapter, the item that treats it.
 
 | TAOCP 1.2 | Result of P2 |
 |---|---|
