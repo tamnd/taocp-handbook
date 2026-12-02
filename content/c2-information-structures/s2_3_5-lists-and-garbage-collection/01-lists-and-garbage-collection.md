@@ -35,7 +35,7 @@ Everything that follows speaks about Lists, so the first step is to say precisel
 
 Node: 2.3.5-def-list · Lean: not yet stated
 
-The order of the sequence is the order of the elements. The name is what lets a List occur twice: the name $M$ among the elements of two Lists means the same List, not two copies. A recursive List has an endless expansion as a tree, so no finite tree is the same thing.
+The name is what separates a List from a tree. When the name $M$ appears among the elements of two Lists, both mean one and the same List, not two copies of it, so a change to $M$ is seen from both places; and when a List names itself, its expansion as a tree never ends, so no finite tree can stand for it.
 
 Let $P = (a, Q, b)$ and $Q = (c, P)$. The List $P$ has three elements: the atom $a$, the List $Q$ and the atom $b$. The List $Q$ has two elements: the atom $c$ and the List $P$. So $P$ contains $Q$ and $Q$ contains $P$. Expanded, $P$ is $a$, then $c$, then the whole of $P$ again, and so on without end. A program can store $P$ and $Q$ in a few nodes, but it cannot store the expansion, which is why Lists are stored as linked nodes and not as trees.
 
@@ -45,7 +45,7 @@ The next definition says how such nodes look in memory, and what the head is for
 
 Node: 2.3.5-(7) · Lean: not yet stated
 
-The head is never moved or deleted while its List exists. An element may be inserted at the front by changing RLINK in the head, and every pointer to the List stays right. The unused fields of the head can hold a reference count, a pointer to the last element, or a name.
+The head is never moved or deleted while its List exists, and that is its whole purpose: an element inserted at the front changes only RLINK in the head, so every pointer to the List stays right. The head also has fields that the chain does not need, and they can hold a reference count, a pointer to the last element, or a name.
 
 For the Lists $P$ and $Q$ above, the table gives the type T and the address of each node. A pointer to $P$ points at node 1, a pointer to $Q$ points at node 4, and the atoms $a$, $b$ and $c$ are in the words 11, 12 and 13.
 
@@ -84,7 +84,7 @@ The reference count of the head is the first answer to the question of when a no
 
 Node: 2.3.5-def-refcount · Lean: not yet stated
 
-The count is exact for Lists without recursion. For a recursive List the count includes a part that comes from the List itself, and no action from outside can ever remove that part.
+For Lists without recursion the count is exact, because every link into a head comes from outside the List and goes away when its owner does. A recursive List breaks this: part of its count comes from its own elements, and those elements are freed only when the count reaches $0$, so no action from outside can ever remove that part.
 
 Take $L = (a, L)$. It has one head, node 20, with one element that points back at node 20, and a variable X points at 20. The count is $2$, one from X and one from the element, and the table follows it as X is dropped.
 
@@ -102,7 +102,7 @@ Marking decides which nodes are live; what happens to the rest is the sweep.
 
 Node: 2.3.5-def-sweep · Lean: not yet stated
 
-After the sweep no node is marked, so the next collection starts clean. The free list holds the unmarked nodes in increasing order of address, because the scan goes down and each node is put in front. The time is proportional to the number of nodes in memory, not to the number of free nodes.
+Clearing the marks on the way means that the next collection starts clean, with no separate pass. Because the scan goes down and each free node is put in front, the free list comes out in increasing order of address. The price is that the sweep looks at every node of memory, live or not, so its time is proportional to the size of memory and not to the number of nodes it frees.
 
 The memory used in the next part has twelve nodes. Algorithm A there marks the nodes 1, 2, 3, 4, 5, 9 and 10, so the sweep has to free the five nodes 6, 7, 8, 11 and 12, and it uses ALINK as the free link.
 
@@ -207,7 +207,9 @@ The run lists the marked set at the start of each visit and the nodes that the v
 
 The set at the end is $\{1, 2, 3, 4, 5, 9, 10\}$. Visit 5 marks node 2, which has an address below $K = 5$, so $K_1 = 2$ and the scan goes back; that is the only setback, and it makes the scan cover the addresses 2 to 5 a second time. Visits 6 to 16 scan the rest of memory with no new node, and the algorithm stops at $K = 13$ after $16$ visits for $M = 12$.
 
-The bound $(N+1)M$ is nearly reached by a chain that alternates between the high and the low end of memory, because then each scan marks one node below its position and goes back to it, about $M/2$ times. Take $M$ even, node $M$ accessible, and ALINK links that go $M \to 1 \to M-1 \to 2 \to M-2 \to \cdots$. Running the algorithm on this chain gives $10, 18, 28, 40, 54, 130$ visits for $M = 4, 6, 8, 10, 12, 20$, which fit $M^2/4 + 3M/2$, so the time is of order $M^2$ with $N = M$.
+The bound $(N+1)M$ is quadratic, and a quadratic time really occurs when a chain jumps back and forth between the two ends of memory, so that the scan keeps finding new work behind it. Take $M = 2m$ even, node $M$ accessible, every node a link node, and ALINK links that go $M \to 1 \to M-1 \to 2 \to M-2 \to \cdots \to m+1 \to m$, with $\Lambda$ in every BLINK and in ALINK$(m)$. The first scan runs from 1 to $M$, marks node 1 at the end, and goes back: $M$ visits. For $j = 1, \ldots, m-1$ the next scan starts at $j$, marks $M-j$ above it, runs on to $M-j$, marks $j+1$ below, and goes back to $j+1$: $M-2j+1$ visits. The last scan runs from $m$ to $M$ and marks nothing: $m+1$ visits. The total is
+$$2m + \sum_{j=1}^{m-1}(2m-2j+1) + m + 1 = 3m + 1 + \sum_{i=1}^{m-1}(2i+1) = 3m + 1 + (m^2 - 1) = m^2 + 3m = \frac{M^2}4 + \frac{3M}2,$$
+which gives $10, 18, 28, 40, 54, 130$ visits for $M = 4, 6, 8, 10, 12, 20$. Here $N = M$, so the time is about a quarter of the bound $(N+1)M$, and of order $M^2$.
 
 Algorithm A pays for having no stack with repeated scans. Keeping a stack makes the work proportional to the number of marked nodes, and what is left is the problem of where to put it.
 
@@ -293,13 +295,13 @@ The first step marks nodes 3 and 9 and pushes both. The ring holds one entry, so
 
 The cost lies between $N$ and $(N + 1) M$ and depends on the shape of the structure, so the section gives no formula for it. It reports that a value such as $H = 50$ is enough in practice.
 
-A structure of Lists in the one-word format has a spare field in every head, and the next algorithm uses it for the stack.
+Algorithm C saves space by forgetting and pays with sweeps. For Lists in the one-word format there is a cheaper way out, because the stack can be hidden in the structure itself.
 
 **Algorithm C2.2.3.5.10 (marking with the stack in the list heads, TAOCP Algorithm 2.3.5D).** Input: Lists in the one-word format with list heads, and the heads that the variables point at. Output: the S bit is set in every node of every reachable List, and in every word of atomic information that the nodes point at.
 
 Node: Algorithm 2.3.5D · Lean: not yet stated
 
-Algorithm B needs a stack, and a List structure with list heads has a free field in each head: the field REF of a head is a reference count that the collector does not need. The collector chains the heads that still have to be walked through their REF fields, so the stack is spread across the memory and needs no room of its own.
+The field REF of a head holds a reference count, which a collector has no use for, so for the length of a collection it is a free field in every head. The collector chains the heads that still have to be walked through their REF fields, so the stack is spread across the memory and needs no room of its own.
 
 ```text
 D1: TOP := null.
@@ -365,7 +367,7 @@ E6: if T = null stop.
 
 The invariant says that the chain is the path. At each arrival at E2, the nodes on the chain from $T$ down, which are $T$, the node that its reversed link names, and so on to null, are exactly the nodes on the path from $P_0$ to $P$. Each node of the chain has one link that was reversed to name the node before it on the path, and that link is the ALINK if ATOM $= 1$ in the node and the BLINK if ATOM $= 0$. The values to be restored are the nodes that the path goes through, so a return step puts back the value that the node had.
 
-E4 and E5 push $P$ on the chain and move to the child. The reversed link holds the old $T$, and the old child address lies in the new $P$. E6 pops: $Q = T$, the chain moves to the old link value, and the saved child address $P$ goes back into the link. A node of the chain with ATOM $= 1$ returns to E5, because the ALINK subtree is done, and a node with ATOM $= 0$ has the BLINK subtree done, so E6 repeats and goes up again. By induction on the number of nodes in a subtree, after the walk of one subtree the fields of its nodes are restored and the state $(T, P)$ is the same as at its departure, so $P$ returns to $P_0$ and the fields have their old values.
+E4 and E5 push $P$ on the chain and move to the child. The reversed link holds the old $T$, and the old child address lies in the new $P$. E6 pops: $Q = T$, the chain moves to the old link value, and the saved child address $P$ goes back into the link. A node of the chain with ATOM $= 1$ returns to E5, because the ALINK subtree is done, and a node with ATOM $= 0$ has the BLINK subtree done, so E6 repeats and goes up again. These local facts combine into one claim, proved by induction on the number of nodes that the walk marks: if the algorithm arrives at E2 with $T = t$ and an unmarked $P = p$, then it later arrives at E6 with $T = t$ and $P = p$ again, every field of the nodes marked in between has its old value, and the fields of all other nodes are as they were. Indeed, if $p$ is an atom, E3 goes straight to E6. Otherwise E4 either finds ALINK$(p)$ null or marked and falls through to E5, or it pushes $p$ and walks the child; by induction that walk ends at E6 with $T = p$, and the pop restores ALINK$(p)$, clears ATOM$(p)$, sets $T = t$, $P = p$, and goes to E5. E5 does the same with BLINK, except that the pop leaves $T = t$, $P = p$ at E6. Applied to $t = \Lambda$ and $p = P_0$, the claim says that the algorithm stops at E6 with every field restored.
 
 The algorithm stops because each node is marked once and the walk down a link needs an unmarked target. Each node is visited at most three times: at the mark, after the return from the ALINK subtree, and after the return from the BLINK subtree. So the number of steps is at most proportional to the number of marked nodes.
 
@@ -390,7 +392,7 @@ The run starts with $P_0 = 1$ in the twelve-node memory above, where the atoms a
 
 To check a row against the invariant, take the row where $P = 2$ and $T = 5$. The path from node 1 is $1, 3, 5, 2$, and the chain is $T = 5$, then ALINK(5) $= 3$, then ALINK(3) $= 1$, then ALINK(1) $= \Lambda$. Read from $T$, the chain is the path read backward. The last row has no changes: ATOM, ALINK and BLINK are as in the table of the memory. The marked set is $\{1, 2, 3, 4, 5, 9, 10\}$, and node 1 is visited three times: at the mark, at the return to E5, and at the last return.
 
-An atom is visited once and a link node three times, so the time is proportional to $N$ with a bigger constant than Algorithm B. The space is the two bits of the nodes and three variables.
+An atom is visited once and a link node at most three times, so the time is proportional to $N$ with a bigger constant than Algorithm B. The space is the two bits of the nodes and three variables.
 
 Once the nodes are marked, the live ones can be packed into one block of memory, which is useful when nodes differ in size or when one large block is needed.
 
@@ -446,7 +448,7 @@ Exercises 1 and 2 ask what graph theory and threading say about Lists, and they 
 
 ### Lean
 
-None of the items of this section has a Lean statement yet, so the Node lines above say so. A faithful model would take memory to be a function from addresses to nodes, define reachability from the root set, and state that a marking algorithm ends with exactly the reachable nodes marked and with the old fields restored. The compaction has an equally clean statement: the rewritten memory is isomorphic to the old one on the marked nodes. The choice that matters most is whether the model keeps the fixed-size stack and the reversed links of Algorithms C and E, since a model that hides them proves the end result but says nothing about the space that these algorithms exist to save.
+No item of this section is stated in Lean, so every result above rests on the proofs and hand runs given here. A faithful model would take memory to be a function from addresses to nodes, define reachability from the root set, and state that a marking algorithm ends with exactly the reachable nodes marked and with the old fields restored. The compaction has an equally clean statement: the rewritten memory is isomorphic to the old one on the marked nodes. The choice that matters most is whether the model keeps the fixed-size stack and the reversed links of Algorithms C and E, since a model that hides them proves the end result but says nothing about the space that these algorithms exist to save.
 
 ### Notes and history
 

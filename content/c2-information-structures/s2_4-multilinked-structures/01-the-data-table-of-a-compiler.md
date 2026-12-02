@@ -23,7 +23,7 @@ Each declaration line has a positive level number and a name. A line with a high
 
 A name, however, does not identify an item, because the same name may stand for several items in different groups. A program writes a qualified reference, such as DAY OF INV, to say which one: the name comes first, followed by names of groups that hold it, from the inside to the outside, and the groups need not be the nearest ones.
 
-The three jobs are building the table, resolving a reference, and pairing the items of two groups. The second and third decide what the table must offer, so the builder is the program that is written last. To find all items called DAY, a program needs a link from the name to its items. To go from an item to its group, it needs a parent link. To walk down a group, it needs the first part and the next part. A set of links is complete when no algorithm has to search, and the five links of the section are complete for the second and third jobs.
+Of the three jobs, building the table happens once, while resolving references and pairing the items of two groups happen again and again as the program is compiled. So the last two decide what the table must offer, and the builder simply sets whatever links they ask for. To find all items called DAY, a program needs a link from the name to its items. To go from an item to its group, it needs a parent link. To walk down a group, it needs the first part and the next part. A set of links is complete when no algorithm has to search, and the five links of the section are complete for the second and third jobs.
 
 A link costs space, and a link that is left out makes the algorithms slower. The end of the section shows that when the table lies in consecutive memory, some links can be dropped at the price of a short search in one algorithm.
 
@@ -35,7 +35,7 @@ Before any table is designed, the declarations need rules that make every refere
 
 Node: 2.4-def-rules · Lean: not yet stated
 
-Rule (a) fixes the shape of the forest, and Algorithm A checks it. Rule (b) says when a reference is valid, and Algorithm B checks it. Rule (c) is a condition on the whole declaration. A level number does not have to count up by one: the level numbers $1, 3, 5$ and $1, 2, 3$ describe the same shape.
+The three rules work at different scales. Rule (a) is local, a condition on each group, so it fixes the shape of the forest and Algorithm A can check it line by line. Rule (b) concerns one reference at a time, and Algorithm B checks it each time a name is used. Rule (c) is a condition on the whole declaration, since it asks that every declared item can be reached by some reference. Only the order of the level numbers matters, not their size, so $1, 3, 5$ and $1, 2, 3$ describe the same shape.
 
 The declaration below has two groups, and it serves as the example for the rest of the section.
 
@@ -157,7 +157,7 @@ At the end the stack is INV9, ITEM13 and PRICE16, the table of the definition ab
 
 Now see what the check of A5 catches. Let the input be $(1, \mathrm{X})$, $(3, \mathrm{Y})$, $(5, \mathrm{Z})$, $(4, \mathrm{W})$. After the line Z the stack is $(1, \mathrm{X})$, $(3, \mathrm{Y})$, $(5, \mathrm{Z})$. The line W has level 4. A5 removes the entry $(5, \mathrm{Z})$ and the new top has level 3, which is lower than 4, so A5 reports the error. The groups of Y would have parts at the levels 5 and 4.
 
-A2, A3, A4, A6 and A7 each run once for each line. A5 runs once for each line that does not start a group, and once more for each entry that it pops. For the 16 lines above, the steps run $1 + 17 + 16 \cdot 4 + 13 = 95$ times: one for A1, 17 for A2 (16 lines and the final test), 16 each for A3, A4, A6 and A7, and 13 for A5. Of the 13, nine are first visits, one for each line that is not the first part of a group, and four are pops: one for HOUR4, one each for COST8 and ITEM5 at line 9, and one for DAY12 at line 13. The time is linear in the number of lines, since each pop is paid for by a push.
+A2, A3, A4, A6 and A7 each run once for each line. A5 runs once for each line that is not the first part of a group, and once more for each entry that it pops. For the 16 lines above, the steps run $1 + 17 + 16 \cdot 4 + 13 = 95$ times: one for A1, 17 for A2 (16 lines and the final test), 16 each for A3, A4, A6 and A7, and 13 for A5. Of the 13, nine are first visits, for the lines 4, 5, 7, 8, 9, 12, 13, 15 and 16, and four are pops: one for HOUR4, one each for COST8 and ITEM5 at line 9, and one for DAY12 at line 13. The time is linear in the number of lines, since each pop is paid for by a push.
 
 With the table built, the next algorithm uses it to resolve a qualified reference.
 
@@ -271,11 +271,11 @@ The groups of the run are ORD1 and INV9, and the Event column names the step tha
 
 The output has four pairs: $(\mathrm{DAY3}, \mathrm{DAY12})$, $(\mathrm{HOUR4}, \mathrm{HOUR11})$, $(\mathrm{CODE6}, \mathrm{CODE14})$ and $(\mathrm{QTY7}, \mathrm{QTY15})$, which are the four moves of the definition above. The group pair (WHEN2, WHEN10) is not output, since both have parts. The item COST8 searched the parts of ITEM13, found no COST, and is not output.
 
-The pointer $P$ makes each node of the tree of $\alpha$ the center of one preorder visit, and for each visit $Q$ may scan the parts of one group of $\beta$. So the time is at most the number of nodes of $\alpha$ times the largest number of parts in a group of $\beta$. The run above has 27 rows, and the largest group of $\beta$ has 3 parts. Algorithm C uses NAME, CHILD, SIB and PARENT, and it does not use PREV.
+The pointer $P$ meets each node of the tree of $\alpha$ at most once on its way down, in preorder, and for each such node $Q$ may scan the parts of one group of $\beta$. So the time is at most the number of nodes of $\alpha$ times the largest number of parts in a group of $\beta$. The run above has 27 rows, and the largest group of $\beta$ has 3 parts. Algorithm C uses NAME, CHILD, SIB and PARENT, and it does not use PREV.
 
 Algorithms B and C each leave some links idle, which raises the question of what the links are worth.
 
-**Analysis C2.2.4.7 (what each link buys, TAOCP Section 2.4).** The five links make a complete set for Algorithms B and C: when an algorithm needs another node, its address is in a link already. Each link answers one question. PREV gives the next node of the same name, and without it Algorithm B must search the table for the nodes of a name. PARENT gives the group of an item, and without it Algorithm B has no way up. NAME gives the name of a node in one step, and without it the tests in B6 and C3 compare names by other means. CHILD and SIB give the shape of the forest. The cost of the five links is five words in each node, which is 80 link fields for the 16 lines of the example.
+**Analysis C2.2.4.7 (what each link buys, TAOCP Section 2.4).** The five links make a complete set for Algorithms B and C: when an algorithm needs another node, its address is in a link already. Each link answers one question. PREV gives the next node of the same name, and without it Algorithm B must search the table for the nodes of a name. PARENT gives the group of an item, and without it Algorithm B has no way up. NAME gives the name of a node in one step, and without it the tests in B6 and C3 compare names by other means. CHILD and SIB give the shape of the forest. The cost of the five links is five link fields in each node, which is 80 fields for the 16 lines of the example.
 
 Node: 2.4-anal-links · Lean: not yet stated
 
@@ -287,15 +287,15 @@ Second, PARENT is the link that Algorithm B cannot do without. A stack of the pa
 
 Third, NAME could go. Without it, B6 and C3 can compare the names by a search of the Symbol Table, which makes the inner loops slower. The section notes that a compiler uses NAME in other places too, for example in messages.
 
-If the table has 16 nodes of 5 links, it has 80 fields. A table with the links PREV, PARENT, NAME and SIB and a 1-bit CHILD has 64 fields and 16 bits, and a table with the two links PREV and SCOPE of the next definition has 32 fields.
+For the 16 lines of the example, the remarks bring the 80 link fields down step by step: keeping PREV, PARENT, NAME and SIB with a 1-bit CHILD leaves 64 fields and 16 bits, and the next definition goes all the way down to the two links PREV and SCOPE, 32 fields in all.
 
-The two-link table is the extreme case, and it needs a definition of its own.
+The two-link table rests on one observation: in consecutive memory a group and everything inside it fill an interval of addresses, so one link that marks the end of the interval can do the work of the three tree links.
 
 **Definition C2.2.4.8 (the two-link table of the Data Table in consecutive memory, TAOCP exercises 2.4-12 to 2.4-14).** Store the nodes at consecutive addresses $1, 2, \ldots$ in the order of the lines. Each node has PREV, as before, and SCOPE, the address of the last elementary item of the group. For an elementary item, SCOPE$(P) = P$.
 
 Node: 2.4-def-scope · Lean: not yet stated
 
-A group occupies the lines from its own to the last line of its group, because the lines of a group follow it in preorder, so SCOPE of a group is the last line below it. The node $P$ lies below the node $Q$ if and only if $Q < P \le \mathrm{SCOPE}(Q)$. The links PARENT, CHILD and SIB are then replaced by tests on addresses and a short search.
+In preorder the parts of a group, and their parts in turn, follow the line of the group without a break, so a group occupies the lines from its own line to SCOPE, the last line below it. Hence the node $P$ lies below the node $Q$ if and only if $Q < P \le \mathrm{SCOPE}(Q)$, and the links PARENT, CHILD and SIB give way to tests on addresses and a short search.
 
 The SCOPE of each node of the 16 lines is in the table, where the numbers in parentheses are the positions.
 
@@ -336,7 +336,7 @@ Exercises 1 and 2, on the order of the lines and the time of Algorithm A, take a
 
 ### Lean
 
-None of the items of this section has a Lean statement yet, so the Node lines above say so. A faithful model would take a forest of declared items with a name for each, and a function from a qualified reference to the set of items that fit. Algorithm B would then be a program that computes this set, and its correctness would say that the set has the right size: zero, one, or more than one. The choice that matters is whether the model keeps the PREV and PARENT links, because a model that works on the forest directly proves the result but says nothing about the saving in search time that the links exist to give.
+No item of this section is stated in Lean, so the runs and proofs above are all the support the results have. A faithful model would take a forest of declared items with a name for each, and a function from a qualified reference to the set of items that fit. Algorithm B would then be a program on the links, and its correctness would say that it returns $\Lambda$ when the set is empty, the one item when the set has one element, and the error signal when it has more. The choice that matters is whether the model keeps the PREV and PARENT links, because a model that works on the forest directly proves the result but says nothing about the saving in search time that the links exist to give.
 
 ### Notes and history
 
