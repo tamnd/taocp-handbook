@@ -15,11 +15,11 @@ reviewed_by: []
 
 ### Overview
 
-To traverse a binary tree is to visit each node once, in an order that the program can follow with a small amount of memory. Section 2.3.1 of TAOCP defines three such orders, preorder, inorder and postorder, and then studies how to run them on a computer. Without links that point upward, a walk needs a stack of the nodes whose right subtrees wait. The threaded tree replaces the null links by links to the neighbors in inorder, and then the walk needs no stack. The section also gives the insertion of a node into a threaded tree, a test for two trees to have the same shape by their preorder, and the copy of a tree. This chapter uses the stack of Section 2.2.1, the linked nodes of Section 2.2.3 and the words of Section 2.3.
+A list has one natural order of its items, but a binary tree has several, and a program that works on a tree, whether it prints it, copies it or compares it with another, must choose one and follow it with little memory. Section 2.3.1 of TAOCP defines three orders, preorder, inorder and postorder, and then asks how a computer can run them. The links of a node point down, so a walk that has gone into a left subtree needs some way back, and the usual answer is a stack of the nodes whose turn will come later. The threaded tree gives a better answer: the null links, which are otherwise wasted, are made to point to the neighbors in inorder, and the walk then needs no stack at all. With threads come the insertion of a node, a test that two trees have the same shape by a single walk in preorder, and the copying of a tree. The section uses the stack of Section 2.2.1, the linked nodes of Section 2.2.3 and the words of Section 2.3.
 
 ### The ideas
 
-**One tree for the whole chapter.** The binary tree $B$ has ten nodes with the labels $a, c, f, h, k, m, p, r, t, w$. The root is $m$. The left subtree of $m$ has the root $f$, and the right subtree has the root $r$. The node $f$ has the left child $c$ and the right child $k$. The node $c$ has only a left child $a$. The node $k$ has only a left child $h$. The node $r$ has the left child $p$ and the right child $t$, and $t$ has only a right child $w$.
+All examples use one binary tree $B$ with ten nodes labeled $a, c, f, h, k, m, p, r, t, w$. The root is $m$. Its left subtree has the root $f$ and its right subtree the root $r$. The node $f$ has the left child $c$ and the right child $k$. The node $c$ has only a left child $a$, and $k$ has only a left child $h$. The node $r$ has the left child $p$ and the right child $t$, and $t$ has only a right child $w$.
 
 ```text
                   m
@@ -31,9 +31,9 @@ To traverse a binary tree is to visit each node once, in an order that the progr
       a       h                w
 ```
 
-The labels are in the order of the alphabet along the inorder walk. Section 6.2.2 of the book uses this to search a table, and here it only makes each order easy to read.
+The labels are in alphabetical order along the inorder walk, as in the search trees of Section 6.2.2, which makes each order easy to read.
 
-**Three orders from one rule.** Every order has the same recursion. The tree is empty, and there is nothing to visit, or the tree has a root and two subtrees. Preorder visits the root, then the left subtree, then the right subtree. Inorder visits the left subtree, the root, the right subtree. Postorder visits the left subtree, the right subtree, the root. The program of this chapter checked the three orders of $B$.
+The three orders differ only in when the root is visited. Each has the same recursion: an empty tree has nothing to visit, and a tree with a root and two subtrees visits the root and the two subtrees in some sequence. Preorder takes the root, the left subtree, the right subtree; inorder takes the left subtree, the root, the right subtree; postorder takes the left subtree, the right subtree, the root. For $B$ they give the three lists of the table.
 
 | Order | Nodes of $B$ in this order |
 |---|---|
@@ -41,11 +41,11 @@ The labels are in the order of the alphabet along the inorder walk. Section 6.2.
 | inorder | a c f h k m p r t w |
 | postorder | a c h k f p w t r m |
 
-In inorder each node comes after its left subtree and before its right subtree, so the inorder list shows the tree as the nodes would stand when projected onto a line. The mirror image of a tree reverses its inorder. The order that visits the root, then the right subtree, then the left subtree gives for $B$ the list $m\ r\ t\ w\ p\ f\ k\ h\ c\ a$, which is also the postorder read backward. The exercises of the section ask for this fact.
+In inorder each node comes after its left subtree and before its right subtree, so the inorder list is the tree flattened onto a line, with each node standing at its horizontal position in the drawing. The mirror image of a tree reverses its inorder. The order root, right subtree, left subtree gives for $B$ the list $m\ r\ t\ w\ p\ f\ k\ h\ c\ a$, which is the postorder read backward; the exercises of the section ask why.
 
-**Why a stack is needed.** A node has links to its children and no link to its parent. In inorder, after the left subtree of a node $u$ is done, the walk must come back to $u$. The only way to know $u$ is to remember it when the walk goes down. The nodes that wait are on the path from the root to the current node, so the memory that the walk needs is the height of the tree. A threaded tree keeps the way back in the links themselves.
+The difficulty of running these orders is the way back. A node has links to its children and none to its parent, yet in inorder the walk must return to a node $u$ when the left subtree of $u$ is finished, and the only way to know $u$ then is to have remembered it on the way down. The nodes that wait lie on the path from the root to the current node, so the memory needed is at most the height of the tree plus one node. A threaded tree keeps the way back in the links themselves.
 
-**The memory form.** A node has the fields LLINK, RLINK and INFO. A null subtree has the link $\Lambda$, which is $0$ in the programs below. The tree $B$ in memory, with the nodes at addresses of our own choice, is this table.
+To make this concrete, a node has the fields LLINK, RLINK and INFO, and a null subtree has the link $\Lambda$, which is $0$ in the programs below. The addresses in the table are chosen freely.
 
 | Node | Address | LLINK | RLINK |
 |---|---|---|---|
@@ -60,33 +60,39 @@ In inorder each node comes after its left subtree and before its right subtree, 
 | a | 88 | 0 | 0 |
 | t | 100 | 0 | 16 |
 
-The external pointer $T$ holds $40$. The tree has $10$ nodes and $20$ links, and only $9$ of the links are not null, since each node except the root has one parent. So the table has $11$ null links. This count is $n + 1$ for any tree with $n$ nodes, and it does not depend on the shape. The exercises of the section ask for it.
+The external pointer $T$ holds $40$. The tree has $10$ nodes and $20$ links, and only $9$ of the links are not null, because each node except the root has one parent. So $11$ links are null. In general a tree with $n$ nodes has $2n$ links, $n - 1$ of them in use, hence $n + 1$ null links whatever the shape, and the threaded tree puts these $n + 1$ links to work. The exercises of the section ask for this count.
 
 ### Definitions, results and proofs
+
+An order of the nodes is the first thing to fix, and since the three orders are recursive, the definition follows the structure of the tree.
 
 **Definition C2.2.3.1.1 (the three orders, TAOCP eqs. 2.3.1(3) to (5)).** Let $T$ be a binary tree. Its preorder, inorder and postorder are lists of its nodes. They are all empty when $T$ is empty. When $T$ has the root $u$, the left subtree $T_L$ and the right subtree $T_R$, the lists are: preorder $= u$, preorder of $T_L$, preorder of $T_R$; inorder $=$ inorder of $T_L$, $u$, inorder of $T_R$; postorder $=$ postorder of $T_L$, postorder of $T_R$, $u$. The word symmetric order is a name for inorder.
 
 Node: 2.3.1-def-orders · Lean: not yet stated
 
-*Explanation.* The recursion lists a tree of $n$ nodes in $n$ items, since the root and the nodes of the two subtrees are all different. Each order puts the nodes of a subtree in a block, one after another, with no other node inside, except that in inorder the root stands between the two blocks. So the position of a node tells nothing about its depth, but the blocks tell the shape.
+Because the root and the nodes of the two subtrees are all different, the recursion lists a tree of $n$ nodes in exactly $n$ places. In each order the nodes of a subtree form one block of consecutive items; in preorder and postorder the root is at an end of its block, and in inorder it stands between the blocks of its two subtrees.
 
-*Example.* In $B$, the root is $m$, the left subtree has root $f$ and five nodes, and the right subtree has root $r$ and four nodes. The preorder is $m$, then the preorder of the left subtree, $f\ c\ a\ k\ h$, then the preorder of the right subtree, $r\ p\ t\ w$. The inorder is the inorder of the left subtree, $a\ c\ f\ h\ k$, then $m$, then $p\ r\ t\ w$. The postorder is $a\ c\ h\ k\ f$, then $p\ w\ t\ r$, then $m$. Each list has ten letters.
+In $B$ the root is $m$, the left subtree has the root $f$ and five nodes, and the right subtree has the root $r$ and four. The preorder is $m$, then the preorder of the left subtree, $f\ c\ a\ k\ h$, then the preorder of the right subtree, $r\ p\ t\ w$. The inorder is the inorder of the left subtree, $a\ c\ f\ h\ k$, then $m$, then $p\ r\ t\ w$. The postorder is $a\ c\ h\ k\ f$, then $p\ w\ t\ r$, then $m$. Each list has ten letters, as the count says.
+
+The algorithms below keep asking what comes next after a given node, so it is worth giving that question a notation.
 
 **Definition C2.2.3.1.2 (successor and predecessor, TAOCP eq. 2.3.1(6)).** For a node $P$ of a binary tree, $P*$, $P\$$ and $P\#$ are the nodes after $P$ in preorder, inorder and postorder. The nodes before $P$ in the three orders are $*P$, $\$P$ and $\#P$. When the node does not exist, the value is the address of the external pointer to the tree. In a program with a list head, this is the address of the head.
 
 Node: 2.3.1-def-succ · Lean: not yet stated
 
-*Explanation.* The notation says "the next node in the order" without naming the order of the walk. The six functions come in pairs, and each pair undoes the other. For example $*(P*) = P$. The three successors are the tools of all the algorithms below.
+The notation says "the next node" without naming the order of the walk, and the six functions come in pairs that undo each other, for example $*(P*) = P$. The three successors are the tools of all the algorithms below.
 
-*Example.* From the three lists of $B$, a program built the successors. In preorder: $m* = f$, $f* = c$, $c* = a$, $a* = k$, $k* = h$, $h* = r$, $r* = p$, $p* = t$, $t* = w$, and $w*$ is the head. In inorder: $a\$ = c$, $c\$ = f$, $f\$ = h$, $h\$ = k$, $k\$ = m$, $m\$ = p$, $p\$ = r$, $r\$ = t$, $t\$ = w$, and $w\$$ is the head. In postorder: $a\# = c$, $c\# = h$, $h\# = k$, $k\# = f$, $f\# = p$, $p\# = w$, $w\# = t$, $t\# = r$, $r\# = m$, and $m\#$ is the head. The preorder successor of $a$ is $k$, and not a child of $a$: $a$ has no child, so the walk goes back up to the right subtree of $f$.
+For $B$ they are read off the three lists. In preorder: $m* = f$, $f* = c$, $c* = a$, $a* = k$, $k* = h$, $h* = r$, $r* = p$, $p* = t$, $t* = w$, and $w*$ is the head. In inorder: $a\$ = c$, $c\$ = f$, $f\$ = h$, $h\$ = k$, $k\$ = m$, $m\$ = p$, $p\$ = r$, $r\$ = t$, $t\$ = w$, and $w\$$ is the head. In postorder: $a\# = c$, $c\# = h$, $h\# = k$, $k\# = f$, $f\# = p$, $p\# = w$, $w\# = t$, $t\# = r$, $r\# = m$, and $m\#$ is the head. Note that the preorder successor of $a$ is $k$ and not a child of $a$: $a$ has no child, so the walk climbs back to the right subtree of $f$.
+
+Computing $P\$$ without a stack is the point of the threaded tree, so the next definition stores exactly this successor in the links that would otherwise be null.
 
 **Definition C2.2.3.1.3 (threaded tree, TAOCP eqs. 2.3.1(7) to (10)).** A threaded binary tree has two tag bits LTAG and RTAG in each node. If the left subtree of $P$ is not empty, then $\mathrm{LTAG}(P) = 0$ and $\mathrm{LLINK}(P)$ points to the left child. If it is empty, then $\mathrm{LTAG}(P) = 1$ and $\mathrm{LLINK}(P) = \$P$, a thread to the predecessor of $P$ in inorder. In the same way, $\mathrm{RTAG}(P) = 0$ and RLINK is the right child, or $\mathrm{RTAG}(P) = 1$ and $\mathrm{RLINK}(P) = P\$$. A list head HEAD stands above the tree, with $\mathrm{LLINK}(\mathrm{HEAD}) = T$, $\mathrm{LTAG}(\mathrm{HEAD}) = 0$, $\mathrm{RLINK}(\mathrm{HEAD}) = \mathrm{HEAD}$ and $\mathrm{RTAG}(\mathrm{HEAD}) = 0$. For an empty tree, $\mathrm{LLINK}(\mathrm{HEAD}) = \mathrm{HEAD}$ and $\mathrm{LTAG}(\mathrm{HEAD}) = 1$.
 
 Node: 2.3.1-def-threads · Lean: not yet stated
 
-*Explanation.* Each null link of the plain tree becomes a thread. The thread goes up and to the side, to a node that is higher in the tree. The first node of the inorder list has the thread HEAD on its left, and the last node has HEAD on its right. The head makes the empty tree and the full tree look alike, and the tree is a left subtree of the head. The two tag bits need two bits of the node, and in a MIX word they fit in the two signs of the link words. The programs below use a negative link word for a thread.
+Each null link of the plain tree becomes a thread, and a thread points up or sideways to a node that is higher in the tree. The first node of the inorder list has the thread HEAD on its left, and the last node has HEAD on its right. The head serves two purposes: the empty tree and the full tree look alike, because the tree hangs as the left subtree of the head, and the walk has a natural place to stop. The two tag bits cost two bits of the node; in a MIX word they fit in the signs of the two link words, and the programs below use a negative link word for a thread.
 
-*Example.* The tree $B$ with the head at the address $8$ has the threaded form of the table. The column LLINK shows the address and the node that it names. The thread of $a$ goes to the head on its left, since $a$ is the first node of the inorder list. The thread of $w$ goes to the head on its right. The threads of $h$ are $f$ on the left and $k$ on the right, the two nodes next to $h$ in the inorder list $\ldots f\ h\ k \ldots$.
+For the tree $B$ with the head at the address $8$ the threaded form is the table below. The thread of $a$ goes to the head on its left, because $a$ is the first node in inorder, and the thread of $w$ goes to the head on its right. The threads of $h$ are $f$ on the left and $k$ on the right, the two nodes next to $h$ in the inorder list $\ldots f\ h\ k \ldots$.
 
 | Node | Address | LTAG | LLINK | RTAG | RLINK |
 |---|---|---|---|---|---|
@@ -102,25 +108,25 @@ Node: 2.3.1-def-threads · Lean: not yet stated
 | t | 100 | 1 | 80 (r) | 0 | 16 (w) |
 | w | 16 | 1 | 100 (t) | 1 | 8 (HEAD) |
 
-A tag can be read from the table: the node $c$ has $\mathrm{LTAG} = 0$, since its left child is $a$, and $\mathrm{RTAG} = 1$, since the node after $c$ in inorder is $f$, which is above $c$. The rows are in the inorder of the tree.
+The rows are in the inorder of the tree, and each tag can be read from the picture. The node $c$ has $\mathrm{LTAG} = 0$ because its left child is $a$, and $\mathrm{RTAG} = 1$ because the node after $c$ in inorder is $f$, which is above $c$.
+
+A different question about two trees, whether they have the same shape, needs a definition of its own.
 
 **Definition C2.2.3.1.4 (similar and equivalent trees, TAOCP Section 2.3.1).** Two binary trees are similar when they are both empty, or when both are not empty and their left subtrees are similar and their right subtrees are similar. Two trees are equivalent when they are similar and corresponding nodes hold the same information.
 
 Node: 2.3.1-def-similar · Lean: not yet stated
 
-*Explanation.* Similar trees have the same drawing, with the letters removed. The test for equivalence is a walk of both trees at once. Theorem 2.3.1A below shows that one walk in preorder is enough, with two bits per node.
-
-*Example.* The tree with root $x$, left child $y$ and right child $z$ is similar to the tree with root $a$, left child $b$ and right child $c$, and the two are equivalent only if $x = a$, $y = b$, $z = c$. The tree with root $x$ and only a left child $y$ is not similar to the tree with root $x$ and only a right child $y$, since in one the left subtrees are not empty and in the other they are empty.
+Similar trees have the same drawing once the letters are removed. Testing for equivalence means walking both trees at once, and Theorem 2.3.1A below shows that a single walk in preorder suffices, with two bits for each node. The tree with root $x$, left child $y$ and right child $z$ is similar to the tree with root $a$, left child $b$ and right child $c$, and the two are equivalent only if $x = a$, $y = b$, $z = c$. The tree with root $x$ and only a left child $y$ is not similar to the tree with root $x$ and only a right child $y$, because the left subtree is nonempty in one and empty in the other.
 
 ### Algorithms and programs
+
+The first algorithm runs inorder with the stack that the discussion above called for.
 
 **Algorithm C2.2.3.1.5 (inorder traversal with a stack, TAOCP Algorithm 2.3.1T).** Input: a pointer $T$ to a binary tree in the form of the memory table above. Output: a visit of each node in inorder. The algorithm uses a stack $A$ of node addresses.
 
 Node: Algorithm 2.3.1T · Lean: not yet stated
 
-*The idea.* Go down the left links as far as possible and push each node on the way. When the left link is null, pop a node, visit it, and go to its right child. Then go down the left links of that right subtree. Each pushed node waits for its left subtree to finish.
-
-*The steps.* The step names are our own.
+The idea is to go down the left links as far as possible, pushing each node on the way, because each of them must wait for its left subtree to finish. When the left link is null, pop a node, visit it, and turn to its right child, whose left chain is then pushed in the same way.
 
 ```text
 T1: A := empty;  P := T.
@@ -129,11 +135,11 @@ T3: if A is empty, stop.
 T4: pop A into P;  visit P;  P := RLINK(P);  go to T2.
 ```
 
-*Invariant.* Let $x$ be the node that is next in inorder after the nodes visited so far. At each moment when T3 starts, the stack holds, from bottom to top, the nodes $u$ such that $x$ is in the left subtree of $u$, in the order of their depth, and then the node $x$ itself. The visited nodes are the first nodes of the inorder list, and no other node was visited.
+The proof rests on a statement about the stack at each moment, and the statement has to say which nodes are on it, not only how many. Let $x$ be the node that is next in inorder after the nodes visited so far. Whenever T3 starts, the stack holds, from bottom to top, the nodes $u$ such that $x$ is in the left subtree of $u$, in the order of their depth, and then the node $x$ itself, and the visited nodes are the first nodes of the inorder list.
 
-*Proof of the invariant.* At the first execution of T3, the loop of T2 has pushed the path from the root along the left links down to the first node $x$ of the inorder list, which is the leftmost node. The nodes on this path are the ancestors of $x$ with $x$ in their left subtree, and $x$. So the invariant holds. Assume it holds at some T3 with the node $x$ on top. Step T4 pops $x$ and visits it, so the visited nodes are the first nodes of the inorder list including $x$. The stack now holds the nodes $u$ with $x$ in their left subtree. There are two cases. If $x$ has a right subtree, the next node $y$ in inorder is the leftmost node of that subtree. Step T2 pushes the path from the right child of $x$ down to $y$. The nodes $u$ with $y$ in their left subtree are the old nodes on the stack and the nodes of this path above $y$, and the new stack is these nodes and then $y$. If $x$ has no right subtree, T2 pushes nothing, and the next node $y$ is the first ancestor of $x$ with $x$ in its left subtree, which is the top node of the stack. The nodes $u$ with $y$ in their left subtree are the nodes under it. So the invariant holds again. When T3 finds the stack empty, no ancestor of the last visited node has it in the left subtree, so the last node is the last of the list. The visits are in inorder. $\square$
+*Proof.* At the first execution of T3, the loop of T2 has pushed the path from the root along the left links down to the leftmost node, which is the first node $x$ of the inorder list. The nodes on this path are $x$ and the ancestors of $x$ that have $x$ in their left subtree, so the statement holds. Assume it holds at some T3 with $x$ on top. Step T4 pops $x$ and visits it, so the visited nodes are the first nodes of the inorder list including $x$, and the stack holds the nodes $u$ with $x$ in their left subtree. Two cases remain. If $x$ has a right subtree, the next node $y$ in inorder is the leftmost node of that subtree, and step T2 pushes the path from the right child of $x$ down to $y$; the nodes $u$ with $y$ in their left subtree are the old nodes on the stack and the nodes of this path above $y$, so the new stack is these nodes and then $y$. If $x$ has no right subtree, T2 pushes nothing, and the next node $y$ is the first ancestor of $x$ with $x$ in its left subtree, which is the top node of the stack; the nodes $u$ with $y$ in their left subtree are the nodes under it. So the statement holds again. When T3 finds the stack empty, no ancestor of the last visited node has it in the left subtree, so that node is the last of the list, and the visits were made in inorder. $\square$
 
-*A run.* The table shows the state at each execution of T3 on the tree $B$. A program ran the same steps, and its stack agrees with the invariant at each row.
+The run on the tree $B$ shows the stack at each execution of T4; it agrees with the statement at every row.
 
 | Pass | Stack at T4, bottom to top | Visited | Next P | Output so far |
 |---|---|---|---|---|
@@ -148,11 +154,13 @@ T4: pop A into P;  visit P;  P := RLINK(P);  go to T2.
 | 9 | t | t | w | acfhkmprt |
 | 10 | w | w | null | acfhkmprtw |
 
-The stack has $4$ entries at its largest, in the pass $1$. This size is the number of nodes on the longest path from the root, which is the height of $B$ plus one: the path $m\ f\ c\ a$. The stack can be as large as $n$, for a tree in which each node has only a left child, and as small as $1$ for a tree in which each node has only a right child.
+The stack has $4$ entries at its largest, in pass $1$, which is the number of nodes on the path $m\ f\ c\ a$, the height of $B$ plus one. In general the stack never holds more nodes than a path from the root has. It can be as large as $n$, for a tree in which each node has only a left child, and it holds a single node for a tree in which each node has only a right child.
 
-*Cost.* Step T2 tests the pointer $2n + 1$ times: $n$ times for a node that it pushes, and $n + 1$ times for a null pointer, one for each null link, since the walk meets each null link once, as the left link of a node or as the right link of a node. Step T2 pushes $n$ times. Step T3 is executed $n + 1$ times, and T4 is executed $n$ times. Each node is pushed once and popped once, so the stack is empty at the end.
+For the cost, count the tests and the pushes. Step T2 tests the pointer $2n + 1$ times: $n$ times for a node that it pushes, and $n + 1$ times for a null pointer, one for each null link, because the walk meets each null link once, as the left link of a node or as the right link of a node. Step T2 pushes $n$ times, step T3 is executed $n + 1$ times and T4 is executed $n$ times. Each node is pushed once and popped once, so the stack is empty at the end.
 
-**Variation (preorder, TAOCP exercise 2.3.1-12).** To visit the nodes in preorder, visit each node when it is met, and keep a stack of the right children that still wait. The steps are:
+Preorder needs a different stack, because the root is visited before anything is pushed.
+
+**Variation (preorder, TAOCP exercise 2.3.1-12).** To visit the nodes in preorder, visit each node when it is met, and keep a stack of the subtrees that still wait. The steps are:
 
 ```text
 P1: A := empty;  if T = null, stop;  push T on A.
@@ -162,7 +170,7 @@ P3: pop A into P;  visit P;
     if LLINK(P) != null, push LLINK(P) on A;  go to P2.
 ```
 
-The left child is pushed last, so it is popped first. The run on $B$ has one row for each visit.
+The left child is pushed last, so it is popped first, and the right child waits underneath. The run on $B$ has one row for each visit.
 
 | Pass | Stack before | Visited | Stack after | Output so far |
 |---|---|---|---|---|
@@ -177,7 +185,9 @@ The left child is pushed last, so it is popped first. The run on $B$ has one row
 | 9 | t | t | w | mfcakhrpt |
 | 10 | w | w | empty | mfcakhrptw |
 
-The invariant is: the visited nodes are the first nodes of the preorder, and the stack holds, from top to bottom, the roots of the subtrees that wait, in the order in which they come next in preorder. The visit of a node replaces the root of its subtree on top by the roots of its two subtrees, the left on top, so the rest of the list stays the same. The stack is largest when the node $f$ is visited: it holds $r$, $k$, $c$ ($3$ entries). Its size is at most the number of nodes of the longest path plus one.
+The invariant is: the visited nodes are the first nodes of the preorder, and the stack holds, from top to bottom, the roots of the subtrees that wait, in the order in which they come next in preorder. Visiting a node replaces the root of its subtree on top by the roots of its two subtrees, the left on top, so the rest of the list is unchanged. The stack is largest after the node $f$ is visited, when it holds $r$, $k$, $c$ ($3$ entries), and its size is at most the number of nodes of the longest path plus one.
+
+Now the same traversal as a MIX program, to see what the stack costs in time.
 
 **Program C2.2.3.1.6 (Algorithm T in MIX, TAOCP Program 2.3.1T).** The tree is in memory in the form above: LLINK$(P)$ is the word at $P$, and RLINK$(P)$ is the word at $P + 1$. The cell ROOT holds $T$. The stack is in the cells STK$+1$, STK$+2$, \ldots, and rI6 is its size. The register rI5 is $P$. The visit stores $P$ in the table OUT, and rI3 is the next place of OUT. The program has no test for the overflow of the stack. A safe stack area has $n$ cells.
 
@@ -202,9 +212,7 @@ UP    J6Z  DONE         stack empty?
 DONE  HLT
 ```
 
-*Registers and invariant.* At the label DOWN, rI5 is the pointer of T2, rI6 is the size of the stack, and rI3 is the number of nodes visited. At UP the stack is the stack of the invariant above.
-
-*Time.* The table has the number of executions of each line and the time in units $u$. The instructions LD and ST take $2u$, and the other instructions take $1u$.
+At the label DOWN, rI5 is the pointer of step T2, rI6 is the size of the stack, and rI3 is the number of nodes visited; at UP the stack is the one described in the statement above. The table has the number of executions of each line and the time in units $u$, where the instructions LD and ST take $2u$ and the others take $1u$.
 
 | Line | Times | Time each | Total |
 |---|---|---|---|
@@ -214,24 +222,24 @@ DONE  HLT
 | UP J6Z | $n + 1$ | 1 | $n + 1$ |
 | LD5, DEC6, ST5, INC3, LD5, JMP | $n$ | 2, 1, 2, 1, 2, 1 | $9n$ |
 
-The sum is $4 + (2n + 1) + 6n + (n + 1) + 9n = 18n + 6$. The program on the tree $B$ with $n = 10$ takes $186u$, and the stored OUT table is $a\ c\ f\ h\ k\ m\ p\ r\ t\ w$. A program that simulates MIX ran the code on $270$ random trees with $1$ to $9$ nodes, and the time was $18n + 6$ each time. For the empty tree the time is $6$.
+The sum is $4 + (2n + 1) + 6n + (n + 1) + 9n = 18n + 6$. On the tree $B$ with $n = 10$ the program takes $186u$ and leaves the table OUT equal to $a\ c\ f\ h\ k\ m\ p\ r\ t\ w$; for the empty tree the time is $6$. The time depends on $n$ alone, not on the shape.
+
+The threaded tree makes the stack unnecessary, and the next algorithm is the walk that replaces it.
 
 **Algorithm C2.2.3.1.7 (the inorder successor in a threaded tree, TAOCP Algorithm 2.3.1S).** Input: a node $P$ of a threaded tree. Output: $Q = P\$$.
 
 Node: Algorithm 2.3.1S · Lean: not yet stated
 
-*The idea.* If the right link of $P$ is a thread, it already names the successor. Otherwise the successor is the leftmost node of the right subtree of $P$: go to the right child and then follow the left links while they are not threads. No stack is needed, since the threads hold the way up.
-
-*The steps.*
+If the right link of $P$ is a thread, it already names the successor. Otherwise the successor is the leftmost node of the right subtree of $P$, which is found by going to the right child and following left links while they are not threads. No stack is needed, since the threads hold the way up.
 
 ```text
 S1: Q := RLINK(P).  If RTAG(P) = 1, stop.
 S2: while LTAG(Q) = 0:  Q := LLINK(Q).
 ```
 
-*Invariant.* After S1 with RTAG$(P) = 0$, the node $Q$ is the root of the right subtree of $P$. In each pass of S2, the node $Q$ is the root of a subtree that contains $P\$$ as its first node in inorder, and the first node of a subtree is its leftmost node. The loop stops when $Q$ has no left subtree, so $Q$ is the leftmost node of the right subtree. This is $P\$$ by the definition of inorder. If RTAG$(P) = 1$, the thread is $P\$$ by the definition of a threaded tree. The loop ends, since each pass goes down one level of a finite tree.
+The correctness is a matter of reading the definition. After S1 with $\mathrm{RTAG}(P) = 0$, the node $Q$ is the root of the right subtree of $P$. In each pass of S2, $Q$ is the root of a subtree whose first node in inorder is $P\$$, and the first node of a subtree is its leftmost node. The loop stops when $Q$ has no left subtree, so $Q$ is the leftmost node of the right subtree, and this is $P\$$ by the definition of inorder. If $\mathrm{RTAG}(P) = 1$, the thread is $P\$$ by the definition of a threaded tree. The loop ends because each pass goes down one level of a finite tree.
 
-*A run.* The traversal of the whole tree is the repeated use of the algorithm, starting with $P$ = HEAD. The head has a real right link to itself, so S1 gives $Q$ = HEAD, and S2 walks down the left links from the head to the leftmost node. The last node has the thread HEAD, and the traversal stops. The table gives, for each $P$, the tag, the first value of $Q$, the number of passes of S2 that move $Q$, and the result.
+To traverse the whole tree, apply the algorithm repeatedly, starting with $P$ = HEAD. The head has a real right link to itself, so S1 gives $Q$ = HEAD, and S2 walks down the left links from the head to the leftmost node. The last node has the thread HEAD, and the traversal stops. The table gives, for each $P$, the tag, the first value of $Q$, the number of passes of S2 that move $Q$, and the result.
 
 | P | RTAG(P) | first Q | left moves | successor |
 |---|---|---|---|---|
@@ -247,9 +255,11 @@ S2: while LTAG(Q) = 0:  Q := LLINK(Q).
 | t | 0 | w | 0 | w |
 | w | 1 | HEAD | 0 | HEAD |
 
-The total of the passes of S2 is $4 + 1 + 1 = 6$ over the $11$ calls. In this run the walk went from the head through $m$, $f$ and $c$ to $a$, which is $4$ moves, and the nodes $f$ and $m$ gave one move each, to $h$ and to $p$. The output is $a\ c\ f\ h\ k\ m\ p\ r\ t\ w$.
+The $11$ calls make $4 + 1 + 1 = 6$ left moves in all. Four of them are the descent from the head through $m$, $f$ and $c$ to $a$, and the nodes $f$ and $m$ give one move each, to $h$ and to $p$. The output is $a\ c\ f\ h\ k\ m\ p\ r\ t\ w$.
 
-*Cost.* A left move follows a left link that is not a thread. Each such link is followed exactly once in a full traversal, since the left chain that starts in a right child, or in the head, contains it and no other chain does. The links are those of the nodes with a left subtree, and the link of the head. A tree with $n$ nodes has $n + 1$ null links. Let $a$ be the number of nodes with empty right subtree and $b$ the number with empty left subtree. Then $a + b = n + 1$. The nodes with a left subtree number $n - b = a - 1$, so the whole traversal has $a$ left moves, and $a \le n$. So the left moves average less than $1$ for each call.
+The left moves explain why the walk is cheap on average. A left move follows a left link that is not a thread, and in a full traversal each such link is followed exactly once, because it lies on the left chain that starts in a right child or in the head, and on no other chain. These links are those of the nodes with a left subtree and the left link of the head. A tree with $n$ nodes has $n + 1$ null links. Let $a$ be the number of nodes with an empty right subtree and $b$ the number with an empty left subtree, so $a + b = n + 1$. The nodes with a left subtree number $n - b = a - 1$, so the whole traversal has $a$ left moves, and $a \le n$. So the left moves average less than $1$ for each call.
+
+The same walk in MIX shows the saving in time as well as in space.
 
 **Program C2.2.3.1.8 (Algorithm S in MIX, TAOCP Program 2.3.1S).** The nodes have the words LLINKT at $P$ and RLINKT at $P + 1$, where a negative word is a thread and its absolute value is an address. The cell HEAD is the address of the head. The visit stores the node address in OUT, as in the program above.
 
@@ -273,9 +283,9 @@ GOT   ENT4 -HEAD,5      rI4 <- P - HEAD
 DONE  HLT
 ```
 
-*Registers.* The register rI5 holds $P$, and rI6 holds the link word just read. After the loop at SEEK, rI5 is the leftmost node, which is $P\$$. The register rI4 tests the end.
+The register rI5 holds $P$, and rI6 holds the link word just read. After the loop at SEEK, rI5 is the leftmost node, which is $P\$$, and rI4 tests for the end.
 
-*Time.* Let $a$ be as above. The call count is $n + 1$ (one for each node, and the last for the head). The thread case occurs for the $a$ nodes with RTAG $= 1$. The line SEEK is entered $a$ times more than the calls that find a real link, as explained in the cost of the algorithm, so its three lines run $n + 1$ times in all.
+To count the executions, let $a$ be as above. There are $n + 1$ calls, one for each node and a last one for the head, and the thread case occurs for the $a$ nodes with $\mathrm{RTAG} = 1$, leaving $n + 1 - a$ calls that find a real right link. Each of these enters SEEK once, and the jump back to SEEK happens once for each of the $a$ real left links followed, as counted in the discussion of the algorithm, so SEEK runs $(n + 1 - a) + a = n + 1$ times in all.
 
 | Line | Times | Time each | Total |
 |---|---|---|---|
@@ -287,15 +297,15 @@ DONE  HLT
 | GOT ENT4, J4Z | $n + 1$ | 1, 1 | $2(n + 1)$ |
 | ST5, INC3, JMP LOOP | $n$ | 2, 1, 1 | $4n$ |
 
-The sum is $2 + 9(n + 1) + (n + 1) + 4n = 14n + 12$. The term in $a$ cancels. For the tree $B$ the program takes $14 \cdot 10 + 12 = 152u$, and the simulation gave the same number and the same OUT table. For the empty tree the time is $12$. The same simulation, on $540$ random trees of $1$ to $9$ nodes, gave $14n + 12$ every time, and the fit of the time to the form $c_1 n + c_2 a + c_3$ gave $c_1 = 14$, $c_2 = 0$ and $c_3 = 12$. So the threaded walk takes $14n + 12$ and the walk with a stack takes $18n + 6$. The threaded walk is faster for $n \ge 2$, and it needs no stack area.
+The sum is $2 + 9(n + 1) + (n + 1) + 4n = 14n + 12$, because the two terms in $a$ cancel. For the tree $B$ the program takes $14 \cdot 10 + 12 = 152u$, and for the empty tree $12u$. So the threaded walk takes $14n + 12$ and the walk with a stack takes $18n + 6$; since $14n + 12 < 18n + 6$ exactly when $n \ge 2$, the threaded walk is faster for every tree with two or more nodes, and it needs no stack area.
+
+Threads have to be maintained when the tree changes, and insertion is the operation that shows how.
 
 **Algorithm C2.2.3.1.9 (insertion into a threaded tree, TAOCP Algorithm 2.3.1I).** Input: a node $P$ of a threaded tree and a new node $Q$. Output: $Q$ is the right child of $P$. If $P$ had a right subtree, that subtree becomes the right subtree of $Q$.
 
 Node: Algorithm 2.3.1I · Lean: not yet stated
 
-*The idea.* The new node takes the place of the old right link of $P$, so the new node inherits its tag and its link. Then $Q$ points back to $P$ by a left thread, since $P$ is the predecessor of $Q$. If $Q$ now has a real right subtree, the leftmost node of that subtree had a left thread to $P$, and the thread must now point to $Q$.
-
-*The steps.*
+The new node takes the place of the old right link of $P$, so it inherits that tag and link. Then $Q$ points back to $P$ by a left thread, since $P$ is the predecessor of $Q$ in inorder. If $Q$ now has a real right subtree, the leftmost node of that subtree had a left thread to $P$, and the thread must now point to $Q$.
 
 ```text
 I1: RLINK(Q) := RLINK(P);  RTAG(Q) := RTAG(P);
@@ -304,9 +314,9 @@ I1: RLINK(Q) := RLINK(P);  RTAG(Q) := RTAG(P);
 I2: if RTAG(Q) = 0:  R := Q$ (by Algorithm S);  LLINK(R) := Q.
 ```
 
-*Invariant.* After the algorithm, the tree is threaded in the sense of the definition, and the inorder list is the old list with $Q$ inserted directly after $P$. Step I1 gives $Q$ the old right data of $P$, so the nodes after $P$ are now after $Q$. The thread of $Q$ names its predecessor $P$. If the old right link was a thread, it names the old successor of $P$, which is now the successor of $Q$, so the thread is correct for $Q$, and no other thread named $P$ as predecessor. If the old right link was real, the first node $R$ of the old right subtree had $\mathrm{LLINK}(R) = P$ as a thread, and now its predecessor is $Q$. Step I2 fixes this thread. By Algorithm S, $Q\$$ is $R$, since the left chain of the right subtree of $Q$ is unchanged and the thread of $R$ is not read. No other thread changes.
+After the algorithm, the tree is threaded in the sense of the definition, and the inorder list is the old list with $Q$ inserted directly after $P$. Step I1 gives $Q$ the old right data of $P$, so the nodes that were after $P$ are now after $Q$, and the thread of $Q$ names its predecessor $P$. If the old right link was a thread, it names the old successor of $P$, which is now the successor of $Q$, so the thread is correct for $Q$; and no other thread named $P$ as predecessor, because the old successor of $P$ has a left subtree, which contains $P$. If the old right link was real, the first node $R$ of the old right subtree had $\mathrm{LLINK}(R) = P$ as a thread, and now its predecessor is $Q$; step I2 fixes this thread. By Algorithm S, $Q\$$ is $R$, since the left chain of the right subtree of $Q$ is unchanged and the thread of $R$ is not read. No other thread changes.
 
-*Two runs.* In the first run, $P = h$ has the right thread to $k$, and the new node $Q = j$ has the address $104$. Step I1 sets $\mathrm{RLINK}(j) = -56$ (a thread to $k$) and $\mathrm{RLINK}(h) = 104$ (real), and $\mathrm{LLINK}(j) = -32$ (a thread to $h$). Step I2 does nothing, since $\mathrm{RTAG}(j) = 1$. The inorder list is now $a\ c\ f\ h\ j\ k\ m\ p\ r\ t\ w$, which a program checked by a full traversal.
+Two runs show the two cases. In the first, $P = h$ has the right thread to $k$, and the new node $Q = j$ has the address $104$. Step I1 sets $\mathrm{RLINK}(j) = -56$ (a thread to $k$), $\mathrm{RLINK}(h) = 104$ (real) and $\mathrm{LLINK}(j) = -32$ (a thread to $h$). Step I2 does nothing, since $\mathrm{RTAG}(j) = 1$. The inorder list is now $a\ c\ f\ h\ j\ k\ m\ p\ r\ t\ w$.
 
 | Field | Before | After |
 |---|---|---|
@@ -323,35 +333,39 @@ In the second run, $P = m$ has the right child $r$, and the new node $Q = n$ has
 | RLINKT($n$) | none | $80$ |
 | LLINKT($p$) | $-40$ | $-108$ |
 
-*Cost.* Step I1 takes a fixed number of operations. Step I2 follows the left chain of the right subtree, so its time is the length of that chain plus a constant. Insertion in a threaded tree is a little slower than in a plain tree, which is the price of the faster walk.
+Step I1 takes a fixed number of operations, and step I2 follows the left chain of the right subtree, so its time is the length of that chain plus a constant. Insertion in a threaded tree is thus a little slower than in a plain tree, which is the price of the faster walk.
+
+The test for similar trees needs a fact about the preorder that is easy to state with the bits $\ell$ and $r$ that say whether the subtrees of a node are present.
 
 **Lemma C2.2.3.1.10 (a sum along the preorder, TAOCP Lemma 2.3.1P).** Let a nonempty binary tree have the nodes $u_1, \ldots, u_n$ in preorder. For a node $u$ let $\ell(u) = 1$ if the left subtree of $u$ is not empty and $0$ otherwise, and $r(u) = 1$ if the right subtree is not empty and $0$ otherwise. Let $f(u) = \ell(u) + r(u) - 1$. Then $f(u_1) + \cdots + f(u_n) = -1$, and $f(u_1) + \cdots + f(u_k) \ge 0$ for $1 \le k < n$.
 
 Node: Lemma 2.3.1P · Lean: not yet stated
 
-*Explanation.* The value $f(u)$ is the number of waiting subtrees that $u$ adds to a stack of subtrees still to be read, minus the one that $u$ itself closes. So the lemma says that the stack of the preorder walk with waiting subtrees never runs empty before the end. The proof goes by induction on $n$.
+The value $f(u)$ is the number of waiting subtrees that $u$ adds to the stack of subtrees still to be read, minus the one that $u$ itself closes. So the lemma says that the preorder walk with waiting subtrees never runs out of work before the end, and it runs out exactly at the last node. The proof is an induction on $n$ that splits at the root.
 
-*Example.* For the tree $B$ the nodes in preorder are $m\ f\ c\ a\ k\ h\ r\ p\ t\ w$. The values of $\ell$ are $1,1,1,0,1,0,1,0,0,0$ and of $r$ are $1,1,0,0,0,0,1,0,1,0$. So $f$ is $1,1,0,-1,0,-1,1,-1,0,-1$, and the sums of the first $k$ values are $1,2,2,1,1,0,1,0,0,-1$. The last sum is $-1$ and the other nine are not negative. A program checked the lemma for all binary trees up to the size $7$ in the form of the count in the next result.
+For the tree $B$ the nodes in preorder are $m\ f\ c\ a\ k\ h\ r\ p\ t\ w$. The values of $\ell$ are $1,1,1,0,1,0,1,0,0,0$ and those of $r$ are $1,1,0,0,0,0,1,0,1,0$. So $f$ is $1,1,0,-1,0,-1,1,-1,0,-1$, and the sums of the first $k$ values are $1,2,2,1,1,0,1,0,0,-1$. The last sum is $-1$, and the other nine are not negative.
 
-*Proof.* For $n = 1$ the node has no subtree, so $f = -1$. Let $n > 1$. Let the root be $u_1$. There are three cases. First, the root has only one subtree. Then $f(u_1) = 0$, and $u_2, \ldots, u_n$ is the preorder of that subtree. By induction its sum is $-1$ and the proper prefix sums are not negative, and adding $f(u_1) = 0$ changes nothing. Second, the root has two subtrees, with $n_l$ and $n_r$ nodes. Then $f(u_1) = 1$. The nodes $u_2, \ldots, u_{n_l + 1}$ are the left subtree in preorder. Its sum is $-1$, and its proper prefix sums are not negative, so the prefix sums of the whole list at the positions $1, \ldots, n_l$ are at least $1$, and at the position $n_l + 1$ the sum is $1 - 1 = 0$. The next nodes are the right subtree. Its prefix sums are not negative and its total is $-1$. The sums of the whole list at these positions are not negative, and the final sum is $0 - 1 = -1$. $\square$ The first position $k$ where the prefix sum is $0$ is $n_l + 1$, the last node of the left subtree. This fact is used in the next theorem.
+*Proof.* For $n = 1$ the node has no subtree, so $f = -1$. Let $n > 1$ and let the root be $u_1$. There are two cases. First, the root has only one subtree. Then $f(u_1) = 0$, and $u_2, \ldots, u_n$ is the preorder of that subtree. By induction its sum is $-1$ and its proper prefix sums are not negative, and adding $f(u_1) = 0$ changes nothing. Second, the root has two subtrees, with $n_l$ and $n_r$ nodes. Then $f(u_1) = 1$. The nodes $u_2, \ldots, u_{n_l + 1}$ are the left subtree in preorder. Its sum is $-1$, and its proper prefix sums are not negative, so the prefix sums of the whole list at the positions $1, \ldots, n_l$ are at least $1$, and at the position $n_l + 1$ the sum is $1 - 1 = 0$. The next nodes are the right subtree. Its prefix sums are not negative and its total is $-1$, so the sums of the whole list at these positions are not negative, and the final sum is $0 - 1 = -1$. $\square$ In the second case the first position $k$ where the prefix sum is $0$ is $n_l + 1$, the last node of the left subtree. The next theorem uses this fact.
 
 **Theorem C2.2.3.1.11 (similarity by preorder, TAOCP Theorem 2.3.1A).** Let $T$ and $T'$ be binary trees with the nodes $u_1, \ldots, u_n$ and $u'_1, \ldots, u'_{n'}$ in preorder. Then $T$ and $T'$ are similar if and only if $n = n'$ and $\ell(u_j) = \ell(u'_j)$ and $r(u_j) = r(u'_j)$ for $1 \le j \le n$. The trees are equivalent if and only if in addition $\mathrm{info}(u_j) = \mathrm{info}(u'_j)$ for all $j$.
 
 Node: Theorem 2.3.1A · Lean: not yet stated
 
-*Explanation.* A binary tree is fixed, up to the labels, by two rows of bits, read in preorder. The bits $\ell$ and $r$ are the complements of the tags LTAG and RTAG of a threaded tree. So two threaded trees are tested for similarity or equivalence by one walk in preorder, that compares the tags and the info fields. The theorem also counts the shapes. The number of pairs of rows of length $n$ that satisfy the lemma is the number of binary trees with $n$ nodes.
+So a binary tree is fixed, up to its labels, by two rows of bits read in preorder. The bits $\ell$ and $r$ are the complements of the tags LTAG and RTAG of a threaded tree, so two threaded trees are tested for similarity or equivalence by one walk in preorder that compares the tags and the info fields. The rows also count the shapes. Of the $4^n$ pairs of rows of length $n$, those that satisfy the lemma number $1, 2, 5, 14, 42, 132, 429, 1430$ for $n = 1, \ldots, 8$, the numbers of binary trees with $n$ nodes.
 
-*Example.* Take the tree $B$ and a tree $B'$ with the same shape and the letters $1$ to $10$ in preorder. The rows of bits are the same for the two, so they are similar, and they are not equivalent. Change one node of $B$, for example give $a$ a right child, and the rows differ at the position $4$ of the preorder, so the trees are not similar. A program counted the pairs of rows that obey the lemma. For $n = 1, \ldots, 8$ the count is $1, 2, 5, 14, 42, 132, 429, 1430$ among the $4^n$ rows, and this agrees with the number of binary trees with $n$ nodes.
+Take $B$ and a tree $B'$ with the same shape and the letters $1$ to $10$ in preorder. The rows of bits are the same for the two, so they are similar, but they are not equivalent. Now change one node of $B$, for example by giving $a$ a right child. The rows then differ at position $4$ of the preorder, so the trees are not similar.
 
-*Proof.* If the trees are similar, then corresponding nodes stand at the same place in preorder, since the order depends only on the shape, so $n = n'$ and the bits agree. For the converse, assume the rows agree, and use induction on $n$. For $n = 0$ both trees are empty. Let $n > 0$. The roots are $u_1$ and $u'_1$. The bits of the roots are equal. If $\ell(u_1) = 0$, both left subtrees are empty. If $\ell(u_1) = 1$ and $r(u_1) = 0$, the left subtrees have $n - 1$ nodes in both trees. If $\ell(u_1) = r(u_1) = 1$, then by the proof of the lemma the left subtree has $k - 1$ nodes, where $k$ is the least positive index with $f(u_1) + \cdots + f(u_k) = 0$. This index depends only on the rows, which agree. In all three cases the left subtrees have the same number $n_l$ of nodes, and the right subtrees have $n - 1 - n_l$ nodes. The nodes of the left subtrees are the same positions $2, \ldots, n_l + 1$ in both lists, and the rows of these nodes agree. By induction the left subtrees are similar, and so are the right subtrees. So $T$ and $T'$ are similar. For equivalence the infos at the same positions give equal infos of the corresponding nodes. $\square$
+The idea of the proof is that the rows determine how a tree splits at its root: the lemma locates the end of the left subtree from the rows alone, and then induction handles the two halves.
+
+*Proof.* If the trees are similar, then corresponding nodes stand at the same place in preorder, since the order depends only on the shape, so $n = n'$ and the bits agree. For the converse, assume the rows agree, and use induction on $n$. For $n = 0$ both trees are empty. Let $n > 0$. The roots are $u_1$ and $u'_1$, and their bits are equal. If $\ell(u_1) = 0$, both left subtrees are empty. If $\ell(u_1) = 1$ and $r(u_1) = 0$, the left subtrees have $n - 1$ nodes in both trees. If $\ell(u_1) = r(u_1) = 1$, then by the proof of the lemma the left subtree has $k - 1$ nodes, where $k$ is the least positive index with $f(u_1) + \cdots + f(u_k) = 0$. This index depends only on the rows, which agree. In all three cases the left subtrees have the same number $n_l$ of nodes, and the right subtrees have $n - 1 - n_l$ nodes. The nodes of the left subtrees are at the same positions $2, \ldots, n_l + 1$ in both lists, and the rows of these nodes agree. By induction the left subtrees are similar, and so are the right subtrees. So $T$ and $T'$ are similar. For equivalence, the infos at the same positions give equal infos of the corresponding nodes. $\square$
+
+The last algorithm of the section builds a new tree equivalent to a given one, and the preorder walk of the similarity test suggests how.
 
 **Algorithm C2.2.3.1.12 (copy a binary tree, TAOCP Algorithm 2.3.1C).** Input: the pointer $T$ of a binary tree in the memory form above. Output: the root of a new tree of new nodes that is equivalent to $T$.
 
 Node: Algorithm 2.3.1C · Lean: not yet stated
 
-*The idea.* Walk the old tree in preorder with a pointer $P$ and build the new tree with a pointer $Q$ that goes with it. At each step $Q$ is the copy of $P$. The right child of $P$ cannot be copied yet if the walk goes down the left side first, so a pair (right child of $P$, $Q$) goes on a stack. The book uses the preorder successors $P*$ and $Q*$ of threaded trees. This chapter writes the same lockstep walk for the plain tree, with an explicit stack for the waiting right subtrees.
-
-*The steps.*
+The idea is to walk the old tree in preorder with a pointer $P$, and to build the new tree with a pointer $Q$ that stays one step behind: at each step $Q$ is the copy of $P$. If the walk goes down the left side first, the right child of $P$ cannot be copied yet, so the pair (right child of $P$, $Q$) goes on a stack. The version below uses a plain tree and an explicit stack for the waiting right subtrees, instead of the preorder successors $P*$ and $Q*$ of threaded trees.
 
 ```text
 C1: if T = null, return null.
@@ -368,11 +382,11 @@ C3: if A is empty, return ROOT.
 
 The new nodes start with two null links, and a link is changed only when the corresponding subtree is not empty.
 
-*Invariant.* At each entry to C2, $Q$ is the copy of $P$ with the info copied and the links null so far. The old nodes before $P$ in preorder have copies, and the new nodes are exactly these copies with $Q$, linked in the same way as the old ones, except for the right links of the stack. The stack holds a pair $(\mathrm{RLINK}(u), \text{copy of } u)$ for each ancestor $u$ of $P$ that has $P$ in its left subtree and a nonempty right subtree, with the deepest on top. A program checked the stack at each of the $10$ entries to C2 for the tree $B$.
+At each entry to C2, $Q$ is the copy of $P$ with the info copied and the links null so far. The old nodes before $P$ in preorder have copies, and the new nodes are exactly these copies together with $Q$, linked in the same way as the old ones, except for the right links of the stack. The stack holds a pair $(\mathrm{RLINK}(u), \text{copy of } u)$ for each ancestor $u$ of $P$ that has $P$ in its left subtree and a nonempty right subtree, with the deepest on top.
 
-*Proof of the invariant.* At the first entry, $P = T$ has no ancestor, and the stack is empty. The step C2 may push the pair of $P$ itself. If $P$ has a left child, the new $P$ is that child. Its ancestors with $P$ in their left subtree are the old ones and the old $P$, and the old $P$ is on the stack if it has a right child. So the invariant holds. If $P$ has no left child, step C3 pops the pair of the deepest ancestor $u$ with a waiting right subtree. The root $\mathrm{RLINK}(u)$ is the next node of the preorder, since the nodes between $P$ and it in preorder are the left subtree of $u$, which is finished, and it is the next block. Its ancestors with it in their left subtree are those under $u$ in the stack. So the invariant holds again. Each pass makes one new node and moves $P$ to the next node in preorder, so the algorithm makes $n$ nodes in $n$ passes and stops, when the stack is empty and $P$ has no left child, at the last node in preorder. $\square$
+*Proof.* At the first entry, $P = T$ has no ancestor, and the stack is empty. Step C2 may push the pair of $P$ itself. If $P$ has a left child, the new $P$ is that child. Its ancestors with the child in their left subtree are the old ones and the old $P$, and the old $P$ is on the stack if it has a right child, so the statement holds. If $P$ has no left child, step C3 pops the pair of the deepest ancestor $u$ with a waiting right subtree. The node $\mathrm{RLINK}(u)$ is the next node of the preorder, since the nodes between $P$ and it in preorder are the left subtree of $u$, which is finished. Its ancestors with it in their left subtree are those under $u$ in the stack, so the statement holds again. Each pass moves $P$ to the next node in preorder and makes one new node, apart from the root made in C1, so the algorithm makes $n$ nodes in $n$ passes and stops, when the stack is empty and $P$ has no left child, at the last node in preorder. $\square$
 
-*A run.* The new nodes come from the addresses $200, 204, 208, \ldots$ in this order. The table gives, for each pass, the pair $(P, Q)$ at the entry to C2, the action of C2 or C3, and the stack after the pass.
+The run on $B$ takes the new nodes from the addresses $200, 204, 208, \ldots$ in this order. The table gives, for each pass, the pair $(P, Q)$ at the entry to C2, the action of C2 or C3, and the stack after the pass.
 
 | Pass | P | Q | Action | Stack after the pass |
 |---|---|---|---|---|
@@ -387,13 +401,13 @@ The new nodes start with two null links, and a link is changed only when the cor
 | 9 | t | 232 | push (w, 232); pop (w, 232); new node 236 for w; RLINK(232) = 236 | empty |
 | 10 | w | 236 | stack empty, stop | empty |
 
-The ten passes made the ten new nodes $200$ to $236$. The new tree has the same links as $B$ with the new addresses, so it is equivalent to $B$, and the walk in preorder of the new tree is $m\ f\ c\ a\ k\ h\ r\ p\ t\ w$ again. The pushes are $4$, one for each of the nodes $m$, $f$, $r$ and $t$ that have a right subtree. The pops are $4$, and C3 finds an empty stack at the pass $10$. The stack held at most $2$ pairs.
+Step C1 made the node $200$ for $m$, and the first nine passes made the nine nodes $204$ to $236$. The new tree has the same links as $B$ with the new addresses, so it is equivalent to $B$, and its preorder is $m\ f\ c\ a\ k\ h\ r\ p\ t\ w$ again. There are $4$ pushes, one for each of the nodes $m$, $f$, $r$ and $t$ that have a right subtree, and $4$ pops, and C3 finds an empty stack at pass $10$. The stack held at most $2$ pairs.
 
-*Cost.* Step C2 runs $n$ times. The test for the left child succeeds for the $a - 1$ nodes with a left subtree, and C3 is reached for the other $n - a + 1$ passes. The pushes number $n - a$, the nodes with a right subtree. The pops number $n - a$, since C3 pops once on each pass but the last. Hence the time is linear in $n$. The stack holds at most one pair for each ancestor of the current node.
+The cost follows the same counts as for the walks above. Step C2 runs $n$ times. With $a$ the number of nodes with an empty right subtree, the test for the left child succeeds for the $a - 1$ nodes with a left subtree, and C3 is reached on the other $n - a + 1$ passes. The pushes number $n - a$, one for each node with a right subtree, and so do the pops, since C3 pops once on each pass but the last. Hence the time is linear in $n$, and the stack holds at most one pair for each ancestor of the current node.
 
 ### The exercises
 
-The table lists the exercises of Section 2.3.1 with their kinds.
+Start with Exercises 1 and 2, which only follow links and list the orders of a small tree, and then Exercises 4, 5 and 7, which relate the orders to one another and ask how much of the tree they determine; Exercise 8 pushes that question to trees in which two orders coincide. Exercises 9, 10 and 11 analyse Algorithm T: the count of each step, the largest stack, and its average over all trees, the last being the hardest problem of the section. Exercises 12 and 13, which turn Algorithm T into a preorder and a postorder walk, test the proof of its invariant. Exercise 14 counts null links, and Exercises 15 to 19 ask for rules and algorithms on threaded trees, among them the preorder and postorder successors. Exercises 20 to 22 change the stack of Program T into a linked list and remove it altogether, at the price of changing links during the walk. Exercises 23, 32 and 33 are variations on Algorithm I, and Exercises 30, 31 and 34 thread, erase and detach threaded trees. Exercises 24 to 27 and 36 define an order on trees that extends similarity and ask for its properties, Exercises 28 and 29 concern Algorithm C, and Exercises 35 and 37 are open ended, on trees with more branches and on representations that need fewer than $2n$ words. The solutions are in volume X1.
 
 | Exercise | Rating | Markers | Kind | Lean | Solution |
 |---|---|---|---|---|---|
@@ -435,12 +449,10 @@ The table lists the exercises of Section 2.3.1 with their kinds.
 | 2.3.1-36 | 23 | M | K2 | not yet stated | X1, Exercise 2.3.1-36 |
 | 2.3.1-37 | 24 | ▶ | K5 | not yet stated | X1, Exercise 2.3.1-37 |
 
-The exercises of this section cover the three orders on drawings, the stack of Algorithm T, the counts of null links, the rules for threads, insertion, similarity, copying and the erase of a tree. The solutions are the subject of volume X1.
-
 ### Lean
 
-The repository tamnd/taocp-lean has no declaration for Section 2.3.1, so no item here is stated in Lean. A model needs a type of binary trees, and Mathlib has a type `Tree` for this, with the empty tree and a node with two subtrees. The three orders are structural recursion on this type, and the statement that each order lists each node once is an induction on the tree. The algorithms with a stack, and the threaded forms, need a model of memory and are not stated. No other Mathlib name is claimed here.
+The Lean files do not reach Section 2.3.1, so nothing here is stated formally. A model starts from a type of binary trees, and Mathlib has the type `Tree` with the empty tree and a node with two subtrees. The three orders are then structural recursion on this type, and the statement that each order lists each node once is an induction on the tree. The algorithms with a stack and the threaded forms need a model of memory with addresses and links, which is a larger step and is left out.
 
 ### Notes and history
 
-The three orders are old, and the names are from the position of the root. The threaded tree is from 1960. The simulated MIX programs above are the code of this chapter, written with the registers of the text of Section 1.3, and the times are the exact counts of a program that runs them. The difference between $18n + 6$ and $14n + 12$ is small, and the saving of the threaded tree is mainly the stack area.
+The three orders are old, and their names come from the position of the root in the list. The threaded tree dates from 1960. The MIX programs above are written with the registers and timings of Section 1.3, and their times are exact counts. The difference between $18n + 6$ and $14n + 12$ is small, and the main saving of the threaded tree is the stack area.
