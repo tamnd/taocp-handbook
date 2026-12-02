@@ -55,7 +55,7 @@ A sequence can have perfectly even frequencies and still be predictable from one
 
 Node: 3.3.2-def-serial · Lean: not yet stated
 
-The pairs are independent because they use disjoint terms, since the pair $(Y_{2j},Y_{2j+1})$ is a function of $U_{2j},U_{2j+1}$ alone, and each of the $d^2$ values has probability $1/d\cdot1/d$ by the lemma. The test finds a dependence of a number on its successor that the frequency test cannot see. Triples would need $d^3$ classes and hence a much smaller $d$. Exercise 3.3.2-1 asks why the pairs must not overlap, and Exercise 3.3.2-2 asks for the generalization to triples.
+The pairs are independent because they use disjoint terms: the pair $(Y_{2j},Y_{2j+1})$ is a function of $U_{2j},U_{2j+1}$ alone, and each of the $d^2$ values has probability $1/d\cdot1/d$ by the lemma. The test finds a dependence of a number on its successor that the frequency test cannot see. Triples would need $d^3$ classes and hence a much smaller $d$. Exercise 3.3.2-1 asks why the pairs must not overlap, and Exercise 3.3.2-2 asks for the generalization to triples.
 
 The same generator $X_{j+1}=(77X_j+1)\bmod256$ shows both what the test finds and what it misses. Take $d=4$ and $Y=\lfloor X/64\rfloor$. The first $256$ terms give $n=128$ pairs in $k=16$ classes with expected count $8$. Each of the four pairs $(q,q)$ occurs $13$ times, four of the other pairs occur $7$ times, and the remaining eight occur $6$ times. Hence
 $$V=4\cdot\frac{25}{8}+4\cdot\frac18+8\cdot\frac48=12.5+0.5+4=17.0.$$
@@ -284,7 +284,7 @@ Node: 3.3.2-def-birthday · Lean: not yet stated
 
 For truly random input the number $R$ is nearly Poisson with mean $n^3/(4m)$ when $m$ is much larger than $n^2$. The handbook does not prove this law. The test matters because a sequence with a linear relation among a few terms makes spacings coincide. For $m=100$ and the birthdays $17,5,60,22,81$ the sorted order is $5,17,22,60,81$, the spacings are $12,5,38,21$ and, circularly, $5+100-81=24$. Sorted they read $5,12,21,24,38$, no two are equal, and $R=0$.
 
-The Poisson law can be seen in a simulation. With $m=2^{25}$ and $n=512$ the mean is $n^3/4m=1$, so $R$ should be nearly Poisson with mean $1$, with probabilities $0.3679,\ 0.3679,\ 0.1839,\ 0.0803$ for $R=0,1,2,\ge3$. Drawing $20000$ groups of $512$ numbers with Python's Mersenne twister (`random.Random(2024).randrange(2**25)`) gives the relative frequencies $0.3723,\ 0.3677,\ 0.1818,\ 0.0782$, with mean $0.987$. Each differs from the Poisson value by at most $0.0044$, and a relative frequency near $0.37$ from $20000$ groups has a standard deviation of about $0.0034$. The frequencies also agree, within $0.0035$, with the probabilities $0.3688,\ 0.3699,\ 0.1835,\ 0.0787$ that Section 3.3.2 lists for this $m$ and $n$.
+The Poisson law can be seen in a simulation. With $m=2^{25}$ and $n=512$ the mean is $n^3/4m=1$, so $R$ should be nearly Poisson with mean $1$, with probabilities $0.3679,\ 0.3679,\ 0.1839,\ 0.0803$ for $R=0,1,2,\ge3$. Drawing $20000$ groups of $512$ numbers with Python's Mersenne twister (`random.Random(2024).randrange(2**25)`) gives the relative frequencies $0.3723,\ 0.3677,\ 0.1818,\ 0.0782$, with mean $0.987$. Each differs from the Poisson value by at most $0.0044$, and a relative frequency near $0.37$ from $20000$ groups has a standard deviation of about $0.0034$, so no difference exceeds $1.3$ standard deviations and sampling error explains them all. The frequencies also agree, within $0.0035$, with the probabilities $0.3688,\ 0.3699,\ 0.1835,\ 0.0787$ that Section 3.3.2 lists for this $m$ and $n$.
 
 The relative frequencies of the simulation are not a proof, but a theorem shows why a lagged generator cannot pass the same test.
 
@@ -391,7 +391,7 @@ The tests differ in how many numbers they consume and how much memory they need,
 | 3.3.2-34 | 29 | HM | - | not yet stated | - |
 | 3.3.2-35 | 32 | ▶ HM | - | not yet stated | - |
 
-Exercises 3.3.2-1 and 3.3.2-2 come first: they ask why the serial pairs must be disjoint and how the test extends to triples. Exercises 3.3.2-3, 3.3.2-4 and 3.3.2-8 test the proofs of the gap and coupon collector theorems, and Exercise 3.3.2-15 completes the maximum test. Exercises 3.3.2-17 and 3.3.2-19 treat the serial correlation coefficient, and the last proof of the section gives a short argument for the mean of Exercise 3.3.2-19. The later exercises lead further, into the run test and its covariance matrix, the collision and birthday spacings laws, and the tests on subsequences. Exercise 3.3.2-11 has the rating 00. A dash in the last column means that the companion volume has no solution pointer for the exercise.
+Exercises 3.3.2-1 and 3.3.2-2 come first: they ask why the serial pairs must be disjoint and how the test extends to triples. Exercises 3.3.2-3, 3.3.2-4 and 3.3.2-8 test the proofs of the gap and coupon collector theorems, and Exercise 3.3.2-15 completes the maximum test. Exercises 3.3.2-17 and 3.3.2-19 treat the serial correlation coefficient, and the last proof of the section gives a short argument for the mean of Exercise 3.3.2-19. The later exercises lead further, into the run test and its covariance matrix, the collision and birthday spacings laws, and the tests on subsequences.
 
 ### Lean
 
