@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-The expression $a_1 + a_2 + \cdots + a_n$ is easy to read and hard to reason with: the dots hide a rule, and two readers may reconstruct it differently. Every manipulation in this chapter, such as moving a term, splitting a range or swapping two sums, is a statement about that hidden rule, so the first task is to give it a form with exactly one meaning. The terms $a_j$ are numbers, whether integers, rationals, reals or complex numbers; everything below holds in any commutative ring, and a reader may keep that case in mind.
+The expression $a_1 + a_2 + \cdots + a_n$ is easy to read and hard to reason with: the dots hide a rule, and two readers may reconstruct it differently. Moving a term, splitting a range and swapping two sums are statements about that rule, so the rule needs a form with exactly one meaning. The terms $a_j$ are numbers, whether integers, rationals, reals or complex numbers; everything below holds in any commutative ring, and a reader may keep that case in mind.
 
 The simplest form fixes the first and last index and builds the sum one term at a time, the way a loop would.
 
@@ -35,15 +35,15 @@ Lean: Mathlib `Finset.sum` over the Finset `Finset.filter R s` of a finite set `
 
 **Example P2.1.6.** A relation can restate a range, and it can describe no terms at all. The relation $m \le j \le n$ gives back the sum with limits, $\sum_{m \le j \le n} a_j = \sum_{j=m}^{n} a_j$. The relation $j^2 = 2$ is true for no integer, so $\sum_{j^2 = 2} a_j = 0$ for every family $a_j$.
 
-The definition names a list, so before it can be used, one must know that two lists of the same terms give the same sum. The idea is to pull one term to the end of both lists and compare what is left.
+The definition picks a list, so it is sound only if two lists of the same terms give the same sum. The idea is to pull one term to the end of both lists and compare what is left.
 
 **Lemma P2.1.7 (order of the terms).** Let $F$ be a finite set with $N$ elements and let $a_x$ be a number for each $x \in F$. Let $x_1, \dots, x_N$ and $y_1, \dots, y_N$ be two lists that each contain every element of $F$ once. Then $a_{x_1} + \cdots + a_{x_N} = a_{y_1} + \cdots + a_{y_N}$.
 
 Lean: Mathlib defines `Finset.sum` through `Multiset`, so the independence of the order is part of the definition; `Finset.sum_list_count` and `List.Perm.sum_eq` state forms of it (proved in Mathlib).
 
-*Proof.* Use induction on $N$, moving the last term of the second list to the end of the first. For $N = 0$ both lists are empty and both sums are $0$. Let $N \ge 1$. The element $y_N$ is $x_i$ for one index $i$. By the associative and commutative laws for two terms, $a_{x_1} + \cdots + a_{x_N} = (a_{x_1} + \cdots + a_{x_{i-1}} + a_{x_{i+1}} + \cdots + a_{x_N}) + a_{x_i}$. The list $x_1, \dots, x_{i-1}, x_{i+1}, \dots, x_N$ and the list $y_1, \dots, y_{N-1}$ each contain every element of $F \setminus \{y_N\}$ once. This set has $N - 1$ elements, so the induction hypothesis says that their sums are equal. So $a_{x_1} + \cdots + a_{x_N} = (a_{y_1} + \cdots + a_{y_{N-1}}) + a_{y_N}$, which is the claim. $\square$
+*Proof.* Use induction on $N$. For $N = 0$ both lists are empty and both sums are $0$. Let $N \ge 1$. The element $y_N$ is $x_i$ for one index $i$. By the associative and commutative laws for two terms, $a_{x_1} + \cdots + a_{x_N} = (a_{x_1} + \cdots + a_{x_{i-1}} + a_{x_{i+1}} + \cdots + a_{x_N}) + a_{x_i}$. The list $x_1, \dots, x_{i-1}, x_{i+1}, \dots, x_N$ and the list $y_1, \dots, y_{N-1}$ each contain every element of $F \setminus \{y_N\}$ once. This set has $N - 1$ elements, so the induction hypothesis says that their sums are equal. So $a_{x_1} + \cdots + a_{x_N} = (a_{y_1} + \cdots + a_{y_{N-1}}) + a_{y_N}$, which is the claim. $\square$
 
-Many sums have a condition built into the terms rather than into the range: count the primes up to $20$, add the odd numbers in a range, pick out the diagonal of a matrix. A device of Iverson turns each such condition into a factor of $0$ or $1$, and then the sum can run over a simple range.
+A condition can also leave the range and go into the terms. A device of Iverson turns it into a factor of $0$ or $1$, and then the sum can run over a simple range, such as all $k$ up to $20$ when only the primes are wanted.
 
 **Definition P2.1.8 (Iverson bracket).** Let $P$ be a statement that is true or false. The *Iverson bracket* $[P]$ is $1$ when $P$ is true and $0$ when $P$ is false. A term $a_j [R(j)]$ is $a_j$ when $R(j)$ is true and $0$ when it is false, also when $a_j$ has no value; the bracket is a "strong zero".
 
@@ -51,7 +51,7 @@ Lean: `TAOCP.iverson` in TAOCP/Notation (tamnd/taocp-lean main), defined as `if 
 
 **Example P2.1.9.** The bracket is $[7 \text{ is prime}] = 1$ and $[6 \text{ is prime}] = 0$, and for each integer $k$ exactly one of $[k \text{ is even}]$ and $[k \text{ is odd}]$ is $1$, so their sum is $1$. Summing the bracket counts: the number of primes up to $20$ is $\sum_{k=1}^{20} [k \text{ is prime}] = 8$.
 
-**Example P2.1.10.** Multiplying a term by a bracket selects it. In $\sum_{k=1}^{10} [k \text{ is odd}]\, k = 1 + 3 + 5 + 7 + 9 = 25$ the sum runs over a plain range and the bracket chooses the terms. The strong zero shows in $[k \ne 0] / k$, which is defined for every integer $k$: it is $1/k$ for $k \ne 0$ and $0$ for $k = 0$, although $1/0$ has no value.
+**Example P2.1.10.** In $\sum_{k=1}^{10} [k \text{ is odd}]\, k = 1 + 3 + 5 + 7 + 9 = 25$ the sum runs over a plain range and the bracket chooses the terms. The strong zero shows in $[k \ne 0] / k$, which is defined for every integer $k$: it is $1/k$ for $k \ne 0$ and $0$ for $k = 0$, although $1/0$ has no value.
 
 A bracket with an equality inside it has a name of its own.
 
@@ -75,7 +75,7 @@ Lean: rule 1 is `TAOCP.iverson_mul_iverson` in TAOCP/Notation (tamnd/taocp-lean 
 
 *Proof.* Each side of each equation depends only on the truth values of $P$ and $Q$, so it is enough to run through the four cases. If $P$ and $Q$ are both true, then rule 1 reads $1 = 1 \cdot 1$, rule 3 reads $1 = 1 + 1 - 1$, and rule 2 reads $0 = 1 - 1$. If $P$ is true and $Q$ is false, rule 1 reads $0 = 1 \cdot 0$ and rule 3 reads $1 = 1 + 0 - 0$. The case with $P$ false and $Q$ true is the same with the roles exchanged. If both are false, rule 1 reads $0 = 0$, rule 2 reads $1 = 1 - 0$ and rule 3 reads $0 = 0$. Rule 4 holds because $0^2 = 0$ and $1^2 = 1$. Rule 5 is rule 3 with $[P][Q] = [P \text{ and } Q] = 0$. $\square$
 
-With the bracket, a sum over a relation can be written as a sum over every integer, provided that all but finitely many terms vanish. This is also the cleanest way to say what a sum with no limits means.
+With the bracket, a sum over a relation can be written as a sum over every integer, provided that all but finitely many terms vanish; this is what a sum with no limits means.
 
 **Definition P2.1.15 (sum with finite support).** Let $a_j$ be a number for each integer $j$ and let $R(j)$ be a relation. Suppose that only finitely many integers $j$ have $R(j)$ true and $a_j \ne 0$. Then $\sum_{R(j)} a_j$ is the sum of $a_j$ over this finite set. The family has *finite support* on $R$. When $R(j)$ is true for all $j$ the sum is written $\sum_{j} a_j$. When $R(j)$ is true for only finitely many $j$, the new sum equals the sum of the definition above, since the terms that are left out are $0$.
 
@@ -95,7 +95,7 @@ Lean: Mathlib `Finset.prod`, `finprod` (written `∏ᶠ`), `Finset.prod_empty` a
 
 **Example P2.1.20.** For $n \ge 0$, $\prod_{k=1}^{n} (1 + 1/k) = n + 1$. The factor $1 + 1/k$ is $(k + 1)/k$, so consecutive factors cancel. For $n = 0$ the product is empty and equals $1$. If the claim holds for $n - 1$, then the product for $n$ is $n \cdot (n + 1)/n = n + 1$.
 
-The definitions make one promise that still has to be kept: splitting a set of indices into two disjoint parts splits the sum into two sums. The proof is also what forces the values $0$ and $1$ for the empty sum and product.
+Splitting a set of indices into two disjoint parts should split the sum into two sums, and this rule is what forces the values $0$ and $1$ for the empty sum and product.
 
 **Proposition P2.1.21 (disjoint relations).** Let $R$ and $S$ be relations that are never both true and that are each true for finitely many integers. Then $\sum_{R(j) \text{ or } S(j)} a_j = \sum_{R(j)} a_j + \sum_{S(j)} a_j$ and $\prod_{R(j) \text{ or } S(j)} a_j = \prod_{R(j)} a_j \prod_{S(j)} a_j$. The value $0$ for the empty sum is the only value that keeps the first rule true when $S$ is false for all $j$, and the value $1$ for the empty product is the only value that keeps the second rule true when the terms are nonzero.
 
@@ -103,7 +103,7 @@ Lean: Mathlib `Finset.sum_union` and `Finset.prod_union`, with a disjointness hy
 
 *Proof.* Concatenate the two lists. Let $F$ and $G$ be the finite sets where $R$ and $S$ are true. They are disjoint. Write $F$ as a list $x_1, \dots, x_M$ and $G$ as a list $y_1, \dots, y_N$. The list $x_1, \dots, x_M, y_1, \dots, y_N$ contains every element of $F \cup G$ once. By the associative law its sum is $(a_{x_1} + \cdots + a_{x_M}) + (a_{y_1} + \cdots + a_{y_N})$, and by the lemma on the order of the terms this is the sum over $F \cup G$. The same argument works for products. Now let $S$ be false for all $j$ and let $e$ be the value of the empty sum. The rule reads $\sum_{R(j)} a_j = \sum_{R(j)} a_j + e$, so $e = 0$. For products, let $e$ be the value of the empty product, let $R$ be true at one integer $j$ only, with $a_j \ne 0$, and let $S$ be false for all integers. The rule reads $a_j = a_j e$, and division by $a_j$ gives $e = 1$. $\square$
 
-When infinitely many terms are nonzero, a sum can only be a limit. The definition below splits the integers at $0$ so that each half is a limit of ordinary finite sums.
+When infinitely many terms are nonzero, a sum can only be a limit of finite sums, one limit for each half of the integers.
 
 **Definition P2.1.22 (infinite sum).** Let $R(j)$ be a relation and $a_j$ numbers such that infinitely many $j$ have $R(j)$ true and $a_j \ne 0$. Split the indices at $0$. The sum $\sum_{R(j)} a_j$ is the number
 $$\lim_{n \to \infty} \sum_{R(j),\ 0 \le j < n} a_j \; + \; \lim_{n \to \infty} \sum_{R(j),\ -n \le j < 0} a_j,$$
@@ -115,13 +115,13 @@ Lean: Mathlib `tsum` (written `∑'`), `HasSum` and `Summable`, which use all fi
 
 **Example P2.1.24.** A sum can also fail to exist, and the definition then says so instead of choosing an answer. The partial sums of $\sum_{k \ge 0} (-1)^k$ are $1, 0, 1, 0, \dots$, and this sequence has no limit. The grouping $(1 - 1) + (1 - 1) + \cdots$ suggests $0$ and the grouping $1 + (-1 + 1) + \cdots$ suggests $1$; the definition accepts neither, and P5 explains when a regrouping is safe.
 
-For terms that are never negative there is no such danger, because partial sums can only grow. A sum of nonnegative terms either stays bounded and has a value, or it does not exist, and in neither case does the order of the terms matter.
+For terms that are never negative there is no such danger, because partial sums can only grow.
 
 **Proposition P2.1.25 (sums of nonnegative terms).** Let $a_j \ge 0$ for all $j$ with $R(j)$. Then $\sum_{R(j)} a_j$ has a value if and only if the finite subsums $\sum_{j \in F} a_j$, over finite sets $F$ of integers with $R(j)$ true, are bounded. In that case the value is the least upper bound of the finite subsums. So for every bijection $p$ from the set where $S$ is true onto the set where $R$ is true, $\sum_{S(i)} a_{p(i)} = \sum_{R(j)} a_j$, with one side defined when the other is.
 
 Lean: Mathlib `hasSum_iff_tendsto_nat_of_nonneg` and `summable_of_sum_le` give forms of this for nonnegative real terms (proved in Mathlib); `Equiv.tsum_eq` is the change of variable.
 
-*Proof.* The idea is that monotone sequences converge exactly when they are bounded, and that every finite subsum is trapped between two partial sums. Let $P_n = \sum_{R(j),\, 0 \le j < n} a_j$ and $Q_n = \sum_{R(j),\, -n \le j < 0} a_j$. Since the terms are nonnegative, both sequences are nondecreasing. A nondecreasing sequence of reals has a finite limit if and only if it is bounded, and then the limit is its least upper bound. Each finite set $F$ lies in the interval $-n \le j < n$ for some $n$, so $\sum_{j \in F} a_j \le P_n + Q_n$. Each $P_n + Q_n$ is itself a finite subsum. So the finite subsums are bounded exactly when $P_n + Q_n$ is bounded, that is, when both $P_n$ and $Q_n$ are bounded. Then the least upper bound of the finite subsums is $\lim (P_n + Q_n) = \lim P_n + \lim Q_n$. For the last claim, $p$ maps the finite subsets where $S$ is true one to one onto the finite subsets where $R$ is true, and it keeps the value of each finite subsum. So the two sets of finite subsums are the same, with the same least upper bound. $\square$
+*Proof.* The idea is that a monotone sequence converges exactly when it is bounded, and that every finite subsum lies below some partial sum $P_n + Q_n$. Let $P_n = \sum_{R(j),\, 0 \le j < n} a_j$ and $Q_n = \sum_{R(j),\, -n \le j < 0} a_j$. Since the terms are nonnegative, both sequences are nondecreasing. A nondecreasing sequence of reals has a finite limit if and only if it is bounded, and then the limit is its least upper bound. Each finite set $F$ lies in the interval $-n \le j < n$ for some $n$, so $\sum_{j \in F} a_j \le P_n + Q_n$. Each $P_n + Q_n$ is itself a finite subsum. So the finite subsums are bounded exactly when $P_n + Q_n$ is bounded, that is, when both $P_n$ and $Q_n$ are bounded. Then the least upper bound of the finite subsums is $\lim (P_n + Q_n) = \lim P_n + \lim Q_n$. For the last claim, $p$ maps the finite subsets where $S$ is true one to one onto the finite subsets where $R$ is true, and it keeps the value of each finite subsum. So the two sets of finite subsums are the same, with the same least upper bound. $\square$
 
 ### Proof
 
@@ -131,7 +131,7 @@ The lemma on the order of the terms carries most of the weight: it makes the sum
 
 **Example P2.1.26 (counting with brackets).** The number of integers $k$ with $1 \le k \le 100$ that are divisible by $2$ or by $3$ is $\sum_{k=1}^{100} [2 \mid k \text{ or } 3 \mid k]$. Rule 3 of the algebra of brackets, together with rule 1 and $[2 \mid k][3 \mid k] = [6 \mid k]$, gives
 $$\sum_{k=1}^{100} [2 \mid k] + \sum_{k=1}^{100} [3 \mid k] - \sum_{k=1}^{100} [6 \mid k] = 50 + 33 - 16 = 67.$$
-This is inclusion and exclusion in one line: the multiples of $6$ are counted twice, once among the even numbers and once among the multiples of $3$, so one copy is subtracted. Listing the $100$ integers and counting directly gives $67$ too.
+This is inclusion and exclusion in one line: the multiples of $6$ are counted once among the even numbers and once among the multiples of $3$, so one copy is subtracted. Listing the $100$ integers and counting directly gives $67$ too.
 
 **Example P2.1.27 (divisors).** The number of positive divisors of $n \ge 1$ is $\sum_{d \mid n} 1 = \sum_{k=1}^{n} [k \mid n]$. The second form has limits, and the bracket keeps the divisors. For $n = 12$ the bracket is $1$ at $k = 1, 2, 3, 4, 6, 12$, so the sum is $6$. The sum of the divisors is $\sum_{k=1}^{n} k [k \mid n]$, which is $28$ for $n = 12$.
 
@@ -141,7 +141,7 @@ This is inclusion and exclusion in one line: the multiples of $6$ are counted tw
 
 ### Exercises
 
-The first four exercises are exercises in reading and writing the notation: evaluate sums with empty ranges, translate a condition into a bracket and use the bracket to count. Exercises 5 to 8 apply the finite-support and delta conventions, and prove two identities that are used constantly, one on products with exponents and one on a geometric sum over all integers. Exercise 9 is the one to attempt last: it shows that symmetric partial sums can vanish while the infinite sum of the definition does not exist.
+Exercises 1 to 4 drill the notation: empty ranges, conditions turned into brackets, and the algebra of brackets. Exercises 5 to 8 practise finite support and the delta, and prove two identities used constantly, one for products of powers and one for a geometric sum over all integers. Exercise 9, best tried last, shows why the infinite sum needs two separate limits.
 
 1. [10] Compute $\sum_{k=-2}^{3} k^2$, $\sum_{k=4}^{2} k^2$ and $\prod_{k=4}^{2} k$.
 2. [15] Compute $\sum_{k=1}^{30} [k \text{ is odd or } 5 \mid k]\, k$ with the algebra of brackets.

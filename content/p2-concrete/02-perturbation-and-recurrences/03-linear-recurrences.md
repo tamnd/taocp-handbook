@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Many recurrences in the analysis of algorithms give $x_n$ as a fixed linear combination of the last few values, plus a known term, and the Fibonacci numbers are the leading example. Such a recurrence can be solved by a procedure instead of a guess. Because solutions can be added and scaled, it suffices to find enough simple solutions and to match the initial values, and the simple solutions are the geometric sequences $r^n$ whose ratio $r$ is a root of a polynomial attached to the rule. This section carries out the procedure for recurrences of the first and the second order, and shows how a guessed closed form is proved by induction when the procedure does not apply. The numbers are complex numbers, so that every polynomial has its roots.
+Many recurrences in the analysis of algorithms give $x_n$ as a fixed linear combination of the last few values, plus a known term; the Fibonacci numbers are the leading example. Such a recurrence can be solved by a procedure instead of a guess: find enough geometric solutions $r^n$, with $r$ a root of a polynomial attached to the rule, and match the initial values. This section carries this out for the first and the second order, and shows how a guessed closed form is proved by induction when the procedure does not apply. The numbers are complex, so that every polynomial has its roots.
 
 **Definition P2.2.31 (linear recurrence with constant coefficients).** Let $d \ge 1$ and let $c_1, \dots, c_d$ be numbers with $c_d \ne 0$. A *linear recurrence of order $d$ with constant coefficients* is a rule
 $$x_n = c_1 x_{n-1} + c_2 x_{n-2} + \cdots + c_d x_{n-d} + f(n) \qquad (n \ge d),$$
@@ -25,13 +25,13 @@ Lean: Mathlib `LinearRecurrence` (a structure with `order` and `coeffs`), `Linea
 
 **Example P2.2.33.** A recurrence need not be homogeneous. The number of nodes of a full binary tree with levels $0$ to $n$ satisfies $N_0 = 1$ and $N_n = 2 N_{n-1} + 1$, because the tree is a root and two full trees with levels $0$ to $n - 1$. This is a recurrence of order $1$ with $c_1 = 2$ and $f(n) = 1$, so it is not homogeneous. Its characteristic polynomial is $z - 2$.
 
-Homogeneous rules have the structure that makes the method work. Solutions can be added and scaled, and each is fixed by its initial values, so the set of all solutions is a space of dimension exactly $d$.
+The procedure works because of the structure of the solutions of a homogeneous rule.
 
 **Proposition P2.2.34 (the solutions of a homogeneous recurrence).** The sequences that satisfy a fixed homogeneous linear rule of order $d$ for all $n \ge d$ form a vector space under termwise addition and multiplication by numbers. A solution is fixed by its $d$ initial values, and for every choice of initial values there is exactly one solution. So the space has dimension $d$.
 
 Lean: Mathlib `LinearRecurrence.solSpace`, `LinearRecurrence.eq_mk_of_is_sol_of_eq_init` and `LinearRecurrence.solSpace_rank` (proved in Mathlib).
 
-*Proof.* The rule is linear, so combinations of solutions are solutions, and the map from a solution to its initial values is a bijection onto the $d$-tuples. If $x$ and $y$ satisfy the rule and $\lambda$, $\mu$ are numbers, then $\lambda x_n + \mu y_n = \sum_{i=1}^{d} c_i (\lambda x_{n-i} + \mu y_{n-i})$ by the distributive law, so $\lambda x + \mu y$ satisfies the rule too. Existence and uniqueness for given initial values are the theorem on one solution of Section 2.1. So the map from a solution to its initial values $(x_0, \dots, x_{d-1})$ is linear and bijective onto the space of $d$-tuples, which has dimension $d$. $\square$
+*Proof.* If $x$ and $y$ satisfy the rule and $\lambda$, $\mu$ are numbers, then $\lambda x_n + \mu y_n = \sum_{i=1}^{d} c_i (\lambda x_{n-i} + \mu y_{n-i})$ by the distributive law, so $\lambda x + \mu y$ satisfies the rule too. Existence and uniqueness for given initial values are the theorem on one solution of Section 2.1. So the map from a solution to its initial values $(x_0, \dots, x_{d-1})$ is linear and bijective onto the space of $d$-tuples, which has dimension $d$. $\square$
 
 It remains to find $d$ independent solutions. The natural candidates are geometric sequences, and the characteristic polynomial says which ratios work.
 
@@ -39,7 +39,7 @@ It remains to find $d$ independent solutions. The natural candidates are geometr
 
 Lean: Mathlib `LinearRecurrence.geom_sol_iff_root_charPoly` (proved in Mathlib).
 
-*Proof.* Substitute $r^n$ into the rule and factor out a power of $r$. For $n \ge d$, $r^n - \sum_{i=1}^{d} c_i r^{n-i} = r^{n-d} \chi(r)$. Since $r^{n-d} \ne 0$, this is $0$ exactly when $\chi(r) = 0$. $\square$
+*Proof.* For $n \ge d$, $r^n - \sum_{i=1}^{d} c_i r^{n-i} = r^{n-d} \chi(r)$. Since $r^{n-d} \ne 0$, this is $0$ exactly when $\chi(r) = 0$. $\square$
 
 **Theorem P2.2.36 (first order).** Let $x_n = c x_{n-1} + b$ for $n \ge 1$, with constants $b$ and $c \ne 0$. If $c \ne 1$, then with $p = b/(1 - c)$,
 $$x_n = c^n (x_0 - p) + p.$$
@@ -64,16 +64,16 @@ and $F_n$ is the integer nearest to $\phi^n / \sqrt5$.
 
 Lean: Mathlib `Real.coe_fib_eq` (proved in Mathlib) states $F_n = (\phi^n - \psi^n)/\sqrt5$ with `Real.goldenRatio` and `Real.goldenConj`, and `Real.one_sub_goldenConj` relates the two roots; TAOCP/Notation (tamnd/taocp-lean main) has `TAOCP.fibInt` for $F_n$ at all integers $n$.
 
-*Proof.* Apply the previous theorem to $\chi(z) = z^2 - z - 1$, and bound the second term for the rounding claim. The roots of $z^2 - z - 1$ are $\phi$ and $\hat\phi$, and they are distinct, with $\phi - \hat\phi = \sqrt5$ and $\phi + \hat\phi = 1$. With $x_0 = 0$ and $x_1 = 1$ the theorem gives $A = \frac{1}{\sqrt5}$ and $B = -\frac{1}{\sqrt5}$. For the second claim, $|\hat\phi| = \frac{\sqrt5 - 1}{2} < 1$ since $\sqrt5 < 3$. So $\bigl|F_n - \phi^n/\sqrt5\bigr| = |\hat\phi|^n / \sqrt5 \le 1/\sqrt5 < \frac12$. $\square$
+*Proof.* The roots of $z^2 - z - 1$ are $\phi$ and $\hat\phi$, and they are distinct, with $\phi - \hat\phi = \sqrt5$ and $\phi + \hat\phi = 1$. With $x_0 = 0$ and $x_1 = 1$ the theorem gives $A = \frac{1}{\sqrt5}$ and $B = -\frac{1}{\sqrt5}$. For the second claim, $|\hat\phi| = \frac{\sqrt5 - 1}{2} < 1$ since $\sqrt5 < 3$. So $\bigl|F_n - \phi^n/\sqrt5\bigr| = |\hat\phi|^n / \sqrt5 \le 1/\sqrt5 < \frac12$. $\square$
 
-With a double root only one geometric solution exists, and a second one has to come from somewhere else. The extra factor $n$ supplies it.
+With a double root there is only one geometric solution, and an extra factor $n$ supplies a second.
 
 **Theorem P2.2.39 (second order, one double root).** Let $x_n = c_1 x_{n-1} + c_2 x_{n-2}$ for $n \ge 2$, and let $\chi(z) = (z - r)^2$ with $r \ne 0$, that is, $c_1 = 2r$ and $c_2 = -r^2$. Then
 $$x_n = (A + B n)\, r^n, \qquad A = x_0, \qquad B = \frac{x_1}{r} - x_0.$$
 
 Lean: not in Mathlib in this form; the check that $n r^n$ is a solution is a computation with `ring` after `pow_succ`.
 
-*Proof.* Show that $n r^n$ is a second solution, and then match the initial values. The sequence $r^n$ is a solution by the proposition on geometric solutions. The sequence $n r^n$ is a solution too: for $n \ge 2$,
+*Proof.* The sequence $r^n$ is a solution by the proposition on geometric solutions. The sequence $n r^n$ is a solution too: for $n \ge 2$,
 $$2r (n-1) r^{n-1} - r^2 (n-2) r^{n-2} = \bigl(2(n - 1) - (n - 2)\bigr) r^n = n r^n.$$
 So $y_n = (A + Bn) r^n$ is a solution, with $y_0 = A = x_0$ and $y_1 = (A + B) r = x_1$. By uniqueness $y = x$. $\square$
 
@@ -83,19 +83,19 @@ Recurrences with a forcing term $f(n)$ reduce to the homogeneous case once a sin
 
 Lean: not in Mathlib in this form; it is the subtraction of two instances of the rule, a proof by `sub_eq` and `ring`.
 
-*Proof.* The forcing term cancels when two instances of the rule are subtracted. Subtract the rule for $p$ from the rule for $x$: $x_n - p_n = \sum_{i=1}^{d} c_i (x_{n-i} - p_{n-i})$, since $f(n)$ cancels. Conversely, add the rule for $p$ to the homogeneous rule for $x - p$. $\square$
+*Proof.* Subtract the rule for $p$ from the rule for $x$: $x_n - p_n = \sum_{i=1}^{d} c_i (x_{n-i} - p_{n-i})$, since $f(n)$ cancels. Conversely, add the rule for $p$ to the homogeneous rule for $x - p$. $\square$
 
-Not every recurrence comes from a linear rule. The last proposition counts the calls of a recursive program for $F_n$, and it shows the method that works when no theorem applies: compute the first values, guess a closed form, and prove it by induction.
+Sometimes a guess is quicker than any theorem. The last proposition counts the calls of a recursive program for $F_n$ by the method that works for every recurrence: compute the first values, guess a closed form, and prove it by induction.
 
 **Proposition P2.2.41 (calls of a recursive program).** A program computes $F_n$ by the rule: if $n \le 1$ return $n$, else return the value for $n - 1$ plus the value for $n - 2$. Let $C_n$ be the number of calls, the first call included. Then $C_n = 2 F_{n+1} - 1$.
 
 Lean: not in Mathlib; with `Nat.fib` the statement is an induction with `Nat.fib_add_two`.
 
-*Proof.* The recurrence for $C_n$ is read off the program, the guess comes from a table of the first values, and induction confirms it. A call with $n \le 1$ makes no further call, so $C_0 = C_1 = 1$. A call with $n \ge 2$ makes one call for $n - 1$ and one for $n - 2$, so $C_n = 1 + C_{n-1} + C_{n-2}$. The first values are $1, 1, 3, 5, 9, 15$, and $F_{n+1}$ is $1, 1, 2, 3, 5, 8$, which suggests the guess $C_n = 2 F_{n+1} - 1$. Prove it by strong induction. For $n = 0$ and $n = 1$ both sides are $1$. For $n \ge 2$, the induction hypothesis and the Fibonacci rule give $C_n = 1 + (2F_n - 1) + (2F_{n-1} - 1) = 2(F_n + F_{n-1}) - 1 = 2F_{n+1} - 1$. $\square$
+*Proof.* A call with $n \le 1$ makes no further call, so $C_0 = C_1 = 1$. A call with $n \ge 2$ makes one call for $n - 1$ and one for $n - 2$, so $C_n = 1 + C_{n-1} + C_{n-2}$. The first values are $1, 1, 3, 5, 9, 15$, and $F_{n+1}$ is $1, 1, 2, 3, 5, 8$, which suggests the guess $C_n = 2 F_{n+1} - 1$. Prove it by strong induction. For $n = 0$ and $n = 1$ both sides are $1$. For $n \ge 2$, the induction hypothesis and the Fibonacci rule give $C_n = 1 + (2F_n - 1) + (2F_{n-1} - 1) = 2(F_n + F_{n-1}) - 1 = 2F_{n+1} - 1$. $\square$
 
 ### Proof
 
-Uniqueness fixes a solution of order $d$ by its $d$ initial values, and linearity makes sums and multiples of solutions of a homogeneous rule solutions. So the problem reduces to finding $d$ solutions of simple form: the geometric sequences $r^n$ with $\chi(r) = 0$ when the roots are distinct, and $n r^n$ as the second solution for a double root. A recurrence with a forcing term needs one particular solution, and the rest is homogeneous; a constant term suggests a constant when $1$ is not a root of $\chi$, and $b\,t^n$ suggests $p\,t^n$ when $t$ is not a root. The last proposition shows the method that always applies: compute the first values, guess, and prove by induction.
+Uniqueness fixes a solution of order $d$ by its $d$ initial values, and linearity makes sums and multiples of solutions of a homogeneous rule solutions. So the problem reduces to finding $d$ solutions of simple form and matching the initial values: the geometric sequences $r^n$ with $\chi(r) = 0$ when the roots are distinct, and $n r^n$ as the second solution for a double root. A recurrence with a forcing term needs one particular solution, and the rest is homogeneous; a constant term suggests a constant when $1$ is not a root of $\chi$, and $b\,t^n$ suggests $p\,t^n$ when $t$ is not a root. The last proposition shows the method that always applies: compute the first values, guess, and prove by induction.
 
 ### Examples
 
@@ -109,7 +109,7 @@ Uniqueness fixes a solution of order $d$ by its $d$ initial values, and linearit
 
 ### Exercises
 
-Exercises 1, 2 and 6 are routine applications of the distinct-root, double-root and particular-solution cases. Exercises 3, 5, 7 and 9 develop the Lucas and Fibonacci numbers from Binet's formula, and Exercise 7 gives a second route to Binet's formula through powers of $\phi$. Exercise 4 asks what the recurrence $A_n = A_{n-1} + A_{n-2} + 1$ counts in the recursive program, and Exercise 8 solves a recurrence whose characteristic roots are complex. Exercise 10 proves a determinant-like identity for every second order recurrence, with Cassini's identity as the Fibonacci case.
+Exercises 1, 2 and 6 practise the three cases: distinct roots, a double root and a particular solution. Exercises 3, 5, 7 and 9 develop the Lucas and Fibonacci numbers, and Exercise 7 reaches Binet's formula a second way, through powers of $\phi$. Exercise 4 asks what a related recurrence counts in the recursive program, Exercise 8 needs complex roots, and Exercise 10 proves an identity for every second order recurrence whose Fibonacci case is Cassini's identity.
 
 1. [M15] Solve $x_0 = 0$, $x_1 = 1$, $x_n = 5 x_{n-1} - 6 x_{n-2}$.
 2. [M15] Solve $x_0 = 1$, $x_1 = 4$, $x_n = 4 x_{n-1} - 4 x_{n-2}$.
@@ -126,7 +126,7 @@ Exercises 1, 2 and 6 are routine applications of the distinct-root, double-root 
 
 Mathlib has a general theory of homogeneous linear recurrences: a recurrence is an order with coefficients, a predicate says that a sequence satisfies it, and each choice of initial values has a solution. It proves uniqueness, the space of solutions with dimension equal to the order, and Proposition P2.2.35 as an equivalence with the roots of the characteristic polynomial. The closed forms for two distinct roots and for a double root are not stated in general, so each is a short exercise using these pieces.
 
-The Fibonacci numbers are there with their rule, also at integer indices, and Binet's formula is stated with the golden ratio and its conjugate. The project's notation file adds the Fibonacci numbers at all integers. The nearest-integer form of Binet's formula and the count of calls in Proposition P2.2.41 are not in the Lean library; the second is an induction that follows the proof above.
+Mathlib also has the Fibonacci numbers with their rule, at natural and at integer indices, and Binet's formula with the golden ratio and its conjugate; the project's notation file has its own Fibonacci numbers at all integers, with their values at $n$ and $-n$. The nearest-integer form of Binet's formula and the count of calls in Proposition P2.2.41 are not in the Lean library; the second is an induction that follows the proof above.
 
 ### Notes and history
 

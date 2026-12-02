@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Adding one more term to a sum is a step of a recurrence, and solving a first order recurrence is, more often than not, evaluating a sum. So a sum and a recurrence are two views of one object, and a method for one is a method for the other. This section makes the link exact and then gives two ways to solve a recurrence. The repertoire method handles a recurrence that has parameters, by solving it for a few simple sequences and combining the answers. The summation factor handles a linear recurrence of the first order, by changing the unknown until the recurrence becomes the rule of a sum.
+Adding one more term to a sum is a step of a recurrence, and solving a first order recurrence is, more often than not, evaluating a sum, so a method for one is a method for the other. Once the link is exact, two methods follow: the repertoire method, for a recurrence with parameters, and the summation factor, for a linear recurrence of the first order.
 
 **Definition P2.2.1 (recurrence).** A *recurrence* for a sequence $x_0, x_1, x_2, \dots$ gives some first values $x_0, \dots, x_{d-1}$, the *initial values*, and a rule that gives $x_n$ for $n \ge d$ from $n$ and the earlier values $x_0, \dots, x_{n-1}$. A *solution* is a sequence that satisfies the initial values and the rule. A *closed form* of the solution is a formula for $x_n$ that does not refer to earlier values, such as a polynomial in $n$ or a sum of powers $c^n$.
 
@@ -23,13 +23,13 @@ Lean: Mathlib defines sequences by recursion on `ℕ` with `Nat.rec` or with pat
 
 **Example P2.2.3.** The recurrence $x_0 = 1$, $x_n = 2 x_{n-1}$ has the solution $x_n = 2^n$. The recurrence $y_0 = 0$, $y_1 = 1$, $y_n = y_{n-1} + y_{n-2}$ for $n \ge 2$ has two initial values and a rule that looks two steps back; its solution is the sequence of Fibonacci numbers $0, 1, 1, 2, 3, 5, 8, \dots$, and Section 2.3 finds a closed form.
 
-A recurrence is a definition, so it should define something. The next theorem says that the initial values and the rule fix the sequence completely, and that is the fact that all later checks rest on: to show that a sequence is the solution, it is enough to show that it has the right initial values and obeys the rule.
+A recurrence is a definition, so it should define something. The initial values and the rule fix the sequence completely, and all later checks rest on this: a sequence with the right initial values that obeys the rule is the solution.
 
 **Theorem P2.2.4 (one solution).** A recurrence with initial values $x_0, \dots, x_{d-1}$ and a rule $x_n = G_n(x_0, \dots, x_{n-1})$ for $n \ge d$, where each $G_n$ is a function defined for all arguments, has exactly one solution.
 
 Lean: in Mathlib a definition by recursion on `ℕ` gives the existence, and the uniqueness is a proof by `Nat.strong_induction_on`; for linear recurrences it is `LinearRecurrence.eq_mk_of_is_sol_of_eq_init` (proved in Mathlib).
 
-*Proof.* Existence is a definition by recursion, and uniqueness is a strong induction in which each value is forced by the earlier ones. For existence, define $x_0, \dots, x_{d-1}$ as given, and for $n \ge d$ define $x_n$ by the rule, from the values already defined; P1 justifies definitions by recursion. For uniqueness, let $x$ and $y$ be two solutions, and use strong induction on $n$ to prove $x_n = y_n$. For $n < d$ both are the given initial value. For $n \ge d$, the induction hypothesis gives $x_k = y_k$ for all $k < n$, so $x_n = G_n(x_0, \dots, x_{n-1}) = G_n(y_0, \dots, y_{n-1}) = y_n$. $\square$
+*Proof.* Existence is a definition by recursion: define $x_0, \dots, x_{d-1}$ as given, and for $n \ge d$ define $x_n$ by the rule, from the values already defined; P1 justifies such definitions. For uniqueness, let $x$ and $y$ be two solutions, and use strong induction on $n$ to prove $x_n = y_n$. For $n < d$ both are the given initial value. For $n \ge d$, the induction hypothesis gives $x_k = y_k$ for all $k < n$, so $x_n = G_n(x_0, \dots, x_{n-1}) = G_n(y_0, \dots, y_{n-1}) = y_n$. $\square$
 
 **Definition P2.2.5 (factorial and termial).** For $n \ge 0$, the *factorial* is $n! = \prod_{k=1}^{n} k$ and the *termial* is $n? = \sum_{k=1}^{n} k$. By the definitions of the product and the sum with limits, they satisfy the recurrences $0! = 1$, $n! = (n-1)!\, n$ and $0? = 0$, $n? = (n-1)? + n$ for $n \ge 1$.
 
@@ -47,7 +47,7 @@ Lean: Mathlib `Finset.sum_range_induction` (proved in Mathlib), which proves a c
 
 *Proof.* One direction is the definition of the sum, and the other is a telescoping sum. Let $x_n = x_0 + \sum_{k=1}^{n} a_k$. For $n \ge 1$ the recursive definition of the sum gives $x_n = x_0 + \sum_{k=1}^{n-1} a_k + a_n = x_{n-1} + a_n$. Conversely, if $x_n = x_{n-1} + a_n$ for $n \ge 1$, then $x_k - x_{k-1} = a_k$, and the telescoping sum of Section 1.2 gives $\sum_{k=1}^{n} a_k = x_n - x_0$. $\square$
 
-Now to the methods. Suppose a recurrence has the shape $x_n = c_n x_{n-1} + (\text{an inhomogeneous part})$ and the inhomogeneous part has a few free parameters. Solving it afresh for each choice of the parameters is wasteful, since the answer depends on the parameters in a simple way. The repertoire method makes use of that: it solves the problem for a handful of easy sequences, and combines them.
+Now suppose that the added part of a recurrence $x_n = c_n x_{n-1} + \cdots$ has a few free parameters. Solving afresh for each choice of them is wasteful, since the answer depends on them in a simple way; the repertoire method solves the problem for a handful of easy sequences and combines the results.
 
 **Definition P2.2.9 (repertoire method).** Consider a recurrence with parameters $\alpha, \beta, \gamma$ of the form $x_0 = \alpha$ and $x_n = c_n x_{n-1} + \beta f(n) + \gamma g(n)$ for $n \ge 1$, where $c_n$, $f$ and $g$ are given. The *repertoire method* solves it as follows. Choose simple sequences $x_n$, the *repertoire*, such as $1$, $n$, $n^2$ or $2^n$. For each, find the values of $\alpha, \beta, \gamma$ for which it is a solution. Each choice gives one linear equation for the functions $A$, $B$, $C$ of the theorem below. Enough equations determine $A$, $B$ and $C$.
 
@@ -63,7 +63,7 @@ The reason that combining solutions is legitimate is that the recurrence is line
 
 Lean: not in Mathlib in this form; Mathlib has the linear structure of the solutions of a homogeneous recurrence as `LinearRecurrence.solSpace`.
 
-*Proof.* Check that the combination solves the recurrence, and then invoke uniqueness. Let $y_n = \alpha A(n) + \beta B(n) + \gamma C(n)$. Then $y_0 = \alpha \cdot 1 + \beta \cdot 0 + \gamma \cdot 0 = \alpha$. For $n \ge 1$,
+*Proof.* Let $y_n = \alpha A(n) + \beta B(n) + \gamma C(n)$. Then $y_0 = \alpha \cdot 1 + \beta \cdot 0 + \gamma \cdot 0 = \alpha$. For $n \ge 1$,
 $$c_n y_{n-1} + \beta f(n) + \gamma g(n) = \alpha\, c_n A(n-1) + \beta \bigl(c_n B(n-1) + f(n)\bigr) + \gamma \bigl(c_n C(n-1) + g(n)\bigr) = \alpha A(n) + \beta B(n) + \gamma C(n),$$
 since $A$, $B$ and $C$ satisfy their recurrences. So $y$ is a solution, and by the theorem on one solution it is the solution. The second claim is the first one, applied to the given values of the parameters. $\square$
 
@@ -73,7 +73,7 @@ The first payoff is the closed form for the termial, which the repertoire of Exa
 
 Lean: Mathlib `Finset.sum_range_id_mul_two` and `Finset.sum_range_id` (proved in Mathlib), in the form $\sum_{i=0}^{n-1} i = n(n-1)/2$.
 
-*Proof.* The termial is the solution of one particular case of the recurrence of Example P2.2.10. It solves $x_0 = 0$, $x_n = x_{n-1} + n$, the recurrence of that example with $(\alpha, \beta, \gamma) = (0, 0, 1)$. By the theorem on linearity in the parameters, $n? = C(n) = n(n+1)/2$. The values of $A$, $B$ and $C$ found there are correct, because each repertoire sequence was checked to be a solution, and the theorem says that every solution has the form $\alpha A + \beta B + \gamma C$. $\square$
+*Proof.* The termial solves $x_0 = 0$, $x_n = x_{n-1} + n$, the recurrence of Example P2.2.10 with $(\alpha, \beta, \gamma) = (0, 0, 1)$. By the theorem on linearity in the parameters, $n? = C(n) = n(n+1)/2$. The values of $A$, $B$ and $C$ found there are correct, because each repertoire sequence was checked to be a solution, and the theorem says that every solution has the form $\alpha A + \beta B + \gamma C$. $\square$
 
 The repertoire method needs a choice of sequences to try. For a linear recurrence of the first order there is a systematic method that needs no choice: multiply by a factor that makes the recurrence look like a sum.
 
@@ -87,7 +87,7 @@ Lean: not in Mathlib in this form; the closed form for a given recurrence is pro
 
 ### Proof
 
-The theorem on one solution turns every claim "the sequence $y$ is the solution" into a check of initial values and of the rule. The repertoire method guesses solutions of related recurrences and the theorem on linearity combines them; the summation factor changes the unknown so that the rule becomes the rule of a sum. The repertoire method needs a guess of simple sequences but not of the answer, and it succeeds whenever the sequences give as many independent equations as there are unknown functions.
+The theorem on one solution turns every claim "the sequence $y$ is the solution" into a check of initial values and of the rule. The repertoire method guesses solutions of related recurrences and the theorem on linearity combines them; the summation factor changes the unknown so that the rule becomes the rule of a sum. The repertoire method needs a guess of simple sequences but not of the answer, and it succeeds whenever the sequences give as many independent equations as there are unknown functions; if a sequence gives an equation that repeats an earlier one, add another simple sequence to the repertoire.
 
 ### Examples
 
@@ -103,7 +103,7 @@ This rule looks back at all earlier values, so no first order method applies dir
 
 ### Exercises
 
-Exercises 1 and 2 apply the repertoire method to recurrences with the shape of Examples P2.2.10 and P2.2.11, and Exercise 10 extends it to a cubic repertoire and uses it to find the sum of squares. Exercises 3, 4 and 8 ask for a summation factor, and Exercise 8 invites a comparison of the two methods on the same recurrence. Exercises 5, 6 and 9 are identities about the factorial and the termial, proved from the recurrences or by pairing factors. Exercise 7 is a descent recurrence like Example P2.2.16 and needs the same trick of subtracting two consecutive instances.
+Exercises 1 and 2 practise the repertoire method on recurrences shaped like Examples P2.2.10 and P2.2.11, and Exercise 10 takes it one degree higher. Exercises 3, 4 and 8 ask for a summation factor, and Exercise 8 compares the two methods on one recurrence. Exercises 5, 6 and 9 are identities about the factorial and the termial, and Exercise 7 is a descent recurrence like Example P2.2.16.
 
 1. [M15] Solve $R_0 = 1$, $R_n = R_{n-1} + 2n + 1$ with the repertoire functions $A$, $B$, $C$ of the first example of the repertoire method.
 2. [M20] Use the repertoire method to solve $R_0 = \alpha$, $R_n = 3 R_{n-1} + \beta + \gamma n$ for $n \ge 1$.

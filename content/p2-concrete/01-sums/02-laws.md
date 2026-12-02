@@ -13,22 +13,20 @@ reviewed_by: []
 
 ### Statement
 
-A notation earns its keep by the rules it allows: a sum can be split, scaled, reindexed, reordered or collapsed, and each move turns a hard sum into an easy one. Every such rule is a fact about finite sums, and every proof below comes down to the laws of addition and multiplication for two terms, carried to many terms by induction. The relations $R$, $S$ are true for finitely many integers, or the families have finite support in the sense of Section 1.1, so all sums are finite.
+A notation earns its keep by the rules it allows: a sum can be split, scaled, reindexed, reordered or collapsed, and each move turns a hard sum into an easy one. Every such rule is a fact about finite sums. The relations $R$, $S$ are true for finitely many integers, or the families have finite support in the sense of Section 1.1, so all sums are finite.
 
 **Theorem P2.1.30 (distributive law).** For a number $c$, $c \sum_{R(i)} a_i = \sum_{R(i)} c\, a_i$. For two families,
 $$\Bigl(\sum_{R(i)} a_i\Bigr) \Bigl(\sum_{S(j)} b_j\Bigr) = \sum_{R(i)} \Bigl(\sum_{S(j)} a_i b_j\Bigr).$$
 
 Lean: Mathlib `Finset.mul_sum`, `Finset.sum_mul` and `Finset.sum_mul_sum` (proved in Mathlib).
 
-*Proof.* The law for two terms, $c(a + b) = ca + cb$, extends to any number of terms by induction on the number of terms; the product of two sums then follows by applying the first claim twice. Let $F$ be the finite set where $R$ is true, and use induction on its size $N$. For $N = 0$ both sides of the first claim are $0$, since $c \cdot 0 = 0$. For $N \ge 1$ take one element $x$ of $F$. By the proposition on disjoint relations in Section 1.1, $\sum_{F} a_i = \sum_{F \setminus \{x\}} a_i + a_x$. So $c \sum_F a_i = c \sum_{F \setminus \{x\}} a_i + c\, a_x$ by the distributive law for two terms, and the induction hypothesis turns the first term into $\sum_{F \setminus \{x\}} c\, a_i$. The sum of the two terms is $\sum_F c\, a_i$. For the second claim let $B = \sum_{S(j)} b_j$. The first claim, used twice, gives $\bigl(\sum_{R(i)} a_i\bigr) B = \sum_{R(i)} a_i B = \sum_{R(i)} \sum_{S(j)} a_i b_j$. $\square$
-
-Next, a sum of sums: adding two families term by term and adding their totals give the same number.
+*Proof.* Carry $c(a + b) = ca + cb$ to any number of terms by induction, and use the result twice for the product of two sums. Let $F$ be the finite set where $R$ is true, and use induction on its size $N$. For $N = 0$ both sides of the first claim are $0$, since $c \cdot 0 = 0$. For $N \ge 1$ take one element $x$ of $F$. By the proposition on disjoint relations in Section 1.1, $\sum_{F} a_i = \sum_{F \setminus \{x\}} a_i + a_x$. So $c \sum_F a_i = c \sum_{F \setminus \{x\}} a_i + c\, a_x$ by the distributive law for two terms, and the induction hypothesis turns the first term into $\sum_{F \setminus \{x\}} c\, a_i$. The sum of the two terms is $\sum_F c\, a_i$. For the second claim let $B = \sum_{S(j)} b_j$. The first claim, used twice, gives $\bigl(\sum_{R(i)} a_i\bigr) B = \sum_{R(i)} a_i B = \sum_{R(i)} \sum_{S(j)} a_i b_j$. $\square$
 
 **Theorem P2.1.31 (sum of two families).** $\sum_{R(i)} (b_i + c_i) = \sum_{R(i)} b_i + \sum_{R(i)} c_i$.
 
 Lean: Mathlib `Finset.sum_add_distrib` (proved in Mathlib).
 
-*Proof.* This is the commutative and associative law of addition, regrouped term by term, and induction on the number of terms carries it to any number. Use induction on the size $N$ of the set $F$ where $R$ is true. For $N = 0$ all three sums are $0$. For $N \ge 1$ take $x \in F$ and let $G = F \setminus \{x\}$. Then $\sum_F (b_i + c_i) = \sum_G (b_i + c_i) + (b_x + c_x)$. By the induction hypothesis this is $\sum_G b_i + \sum_G c_i + b_x + c_x$. The laws of addition for two terms reorder this as $\bigl(\sum_G b_i + b_x\bigr) + \bigl(\sum_G c_i + c_x\bigr) = \sum_F b_i + \sum_F c_i$. $\square$
+*Proof.* Regroup one pair of terms at a time. Use induction on the size $N$ of the set $F$ where $R$ is true. For $N = 0$ all three sums are $0$. For $N \ge 1$ take $x \in F$ and let $G = F \setminus \{x\}$. Then $\sum_F (b_i + c_i) = \sum_G (b_i + c_i) + (b_x + c_x)$. By the induction hypothesis this is $\sum_G b_i + \sum_G c_i + b_x + c_x$. The laws of addition for two terms reorder this as $\bigl(\sum_G b_i + b_x\bigr) + \bigl(\sum_G c_i + c_x\bigr) = \sum_F b_i + \sum_F c_i$. $\square$
 
 **Theorem P2.1.32 (change of variable).** Let $p$ be a bijection from the set of integers $j$ with $S(j)$ true onto the set of integers $i$ with $R(i)$ true. Then
 $$\sum_{R(i)} a_i = \sum_{S(j)} a_{p(j)}.$$
@@ -93,9 +91,9 @@ For an integer $e \ge 0$, $\bigl(\prod_{R(j)} a_j\bigr)^e = \prod_{R(j)} a_j^e$.
 
 Lean: Mathlib `Finset.prod_mul_distrib`, `Finset.prod_nbij'`, `Finset.prod_comm`, `Finset.prod_union_inter` and `Finset.prod_pow` (proved in Mathlib).
 
-*Proof.* The earlier proofs use only the associative and commutative laws of addition, the empty sum $0$ and induction on the number of terms. Multiplication has the same laws, and the empty product is $1$. So the same proofs, with products in place of sums, give the first three equations. The proof of the change of the domain used brackets, so it needs a new form. Let $F$ and $G$ be the sets where $R$ and $S$ are true. The set $F$ is the disjoint union of $F \setminus G$ and $F \cap G$, and $F \cup G$ is the disjoint union of $F \setminus G$ and $G$. The proposition on disjoint relations of Section 1.1 gives $\prod_F a_j \prod_G a_j = \prod_{F \setminus G} a_j \prod_{F \cap G} a_j \prod_G a_j = \prod_{F \cup G} a_j \prod_{F \cap G} a_j$. The last claim is the first equation used $e - 1$ times, by induction on $e$; for $e = 0$ both sides are $1$. $\square$
+*Proof.* The proofs of the theorems on the sum of two families, the change of variable and the interchange of the order use only the associative and commutative laws of addition, the empty sum $0$ and induction on the number of terms. Multiplication has the same laws, and the empty product is $1$. So the same proofs, with products in place of sums, give the first three equations. The proof of the change of the domain used brackets, so it needs a new form. Let $F$ and $G$ be the sets where $R$ and $S$ are true. The set $F$ is the disjoint union of $F \setminus G$ and $F \cap G$, and $F \cup G$ is the disjoint union of $F \setminus G$ and $G$. The proposition on disjoint relations of Section 1.1 gives $\prod_F a_j \prod_G a_j = \prod_{F \setminus G} a_j \prod_{F \cap G} a_j \prod_G a_j = \prod_{F \cup G} a_j \prod_{F \cap G} a_j$. The last claim is the first equation used $e - 1$ times, by induction on $e$; for $e = 0$ both sides are $1$. $\square$
 
-The last law is the one that makes closed forms possible. If every term is a difference of consecutive values of a function, all the interior values cancel.
+The last law makes many closed forms possible. If every term is a difference of consecutive values of a function, all the interior values cancel.
 
 **Theorem P2.1.40 (telescoping sum).** Let $f$ be a function on the integers and let $m \le n$. Then
 $$\sum_{k=m}^{n-1} \bigl(f(k+1) - f(k)\bigr) = f(n) - f(m).$$
@@ -103,11 +101,11 @@ If $f(k) \ne 0$ for $m \le k \le n$, then $\prod_{k=m}^{n-1} f(k+1)/f(k) = f(n)/
 
 Lean: Mathlib `Finset.sum_range_sub` and `Finset.prod_range_div` (proved in Mathlib, for the range $0$ to $n - 1$).
 
-*Proof.* Each step of the induction adds one new term and one new boundary value, and the old boundary value cancels. Use induction on $n$, starting at $n = m$. For $n = m$ the sum is empty and the right side is $f(m) - f(m) = 0$. For the step from $n$ to $n + 1$, the recursive definition of the sum with limits adds the term $f(n+1) - f(n)$ to the left side. The right side becomes $f(n) - f(m) + f(n+1) - f(n) = f(n+1) - f(m)$. The proof for products is the same, with $f(n)/f(m) \cdot f(n+1)/f(n) = f(n+1)/f(m)$. $\square$
+*Proof.* Use induction on $n$, starting at $n = m$. For $n = m$ the sum is empty and the right side is $f(m) - f(m) = 0$. For the step from $n$ to $n + 1$, the recursive definition of the sum with limits adds the term $f(n+1) - f(n)$ to the left side. The right side becomes $f(n) - f(m) + f(n+1) - f(n) = f(n+1) - f(m)$. The proof for products is the same, with $f(n)/f(m) \cdot f(n+1)/f(n) = f(n+1)/f(m)$. $\square$
 
 ### Proof
 
-Each law holds for one or two terms by the axioms of a commutative ring, and induction on the number of terms carries it to all finite sums; the lemma on the order of the terms of Section 1.1 lets the induction remove any element, not only the last. The bracket is the second tool: it turns a sum over a relation into a sum over all integers, so that a rule about relations becomes a rule about the numbers $0$ and $1$. The telescoping sum is the discrete form of the fundamental theorem of calculus, and Chapter 3 builds the finite calculus on it.
+Each law holds for one or two terms by the axioms of a commutative ring, and induction on the number of terms carries it to all finite sums; the lemma on the order of the terms of Section 1.1 lets the induction remove any element, not only the last. The bracket is the second tool: it turns a sum over a relation into a sum over all integers, so that a rule about relations becomes a rule about the numbers $0$ and $1$; the change of the domain and the interchange in a triangle are proved this way, and Section 1.3 proves the general change of the order in the same way. The telescoping sum is the discrete form of the fundamental theorem of calculus, and Chapter 3 builds the finite calculus on it.
 
 ### Examples
 
@@ -127,7 +125,7 @@ The first step is the law $\prod b_k c_k = \prod b_k \prod c_k$, and each produc
 
 ### Exercises
 
-Exercises 1 to 3 and 11 are telescoping sums, in increasing difficulty: each asks for a function $f$ with a given difference, and Exercise 11 builds one from a cubic. Exercise 4 uses a reflection of the range, and Exercise 7 splits a sum into its even and odd terms. Exercise 5 is a product that telescopes after factoring, and its limit is a short step after that. Exercises 6 and 8 test the change of the domain and the change of variable, and Exercise 8 shows what a many-to-one map does to the change of variable. Exercise 9 uses the interchange in a triangle, and Exercise 10 proves that every sequence of terms has an antiderivative, which is the reason telescoping can be tried at all.
+Start with Exercises 1 to 3, telescoping sums in increasing difficulty, where the work is to find a function $f$ with the given difference; Exercise 11 does the same for polynomial terms, and Exercise 5 for a product. Exercises 4 and 7 rearrange a range by reflection and by parity. Exercises 6 and 8 test the change of the domain and the change of variable, and Exercise 8 asks what a map that is not one to one does to the change of variable. Exercise 9 uses the interchange in a triangle, and Exercise 10 shows that telescoping can always be tried, since every sequence is a difference.
 
 1. [M15] Prove that $\sum_{k=1}^{n} \frac{k}{(k+1)!} = 1 - \frac{1}{(n+1)!}$ for $n \ge 0$.
 2. [M18] Find a closed form for $\sum_{k=1}^{n} \frac{k^2 + k - 1}{k(k+1)}$.
