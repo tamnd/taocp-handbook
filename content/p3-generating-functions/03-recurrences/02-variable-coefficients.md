@@ -25,7 +25,7 @@ Lean: no statement in the project (not yet stated).
 
 **Example P3.3.20.** $n D_{n-1} + (-1)^n = D_n$, the recurrence of the number of derangements, has the coefficient $n$ in front of $D_{n-1}$.
 
-The translation needs a dictionary of what each operation on the index does to the series.
+The translation rests on a dictionary of operations on the index.
 
 **Theorem A (the dictionary).** Let $A(z) = \sum a_n z^n$. Then, as series in $z$:
 
@@ -69,11 +69,9 @@ The equation and the first term give the coefficients one by one. Hence a series
 
 Rules 1 to 4 of Theorem A are bookkeeping on the index of a power. Rule 1 is rule 6 of the derivative in Section 2.1: $z A' = \sum_{n} n a_n z^n$. Apply it again: $\theta^2 A$ has the coefficient $n^2 a_n$, and in general $\theta^k A$ has $n^k a_n$. So $q(\theta) A$ has $q(n) a_n$ for each polynomial $q$. Rule 2: $A - a_0 = \sum_{n \ge 1} a_n z^n = z \sum_{n \ge 0} a_{n+1} z^n$. Rule 3: $zA = \sum a_n z^{n+1}$. Rule 4 is the definition of the derivative. $\square$
 
-Theorem B holds because the leading coefficient $p_0$ never vanishes, so each coefficient can be solved for in terms of earlier ones. Let $p = \sum p_j z^j$, $q = \sum q_j z^j$, $r = \sum r_j z^j$. The coefficient of $z^{n-1}$ on the left is $\sum_{j=0}^{n-1} p_j (n - j) a_{n-j}$, and on the right it is $\sum_{j=0}^{n-1} q_j a_{n-1-j} + r_{n-1}$. The term of the left side with $j = 0$ is $p_0 n a_n$, and the other terms of both sides involve only $a_k$ with $k < n$. Since $p_0 \ne 0$ and $n \ge 1$, the equation gives $a_n$ from $a_0, \dots, a_{n-1}$. So $a_1, a_2, \dots$ are determined by $a_0$, and the series with these coefficients is a solution. $\square$
+Theorem B holds because $p(0) \ne 0$, so the equation can be solved for each coefficient in terms of the earlier ones. Let $p = \sum p_j z^j$, $q = \sum q_j z^j$, $r = \sum r_j z^j$. The coefficient of $z^{n-1}$ on the left is $\sum_{j=0}^{n-1} p_j (n - j) a_{n-j}$, and on the right it is $\sum_{j=0}^{n-1} q_j a_{n-1-j} + r_{n-1}$. The term of the left side with $j = 0$ is $p_0 n a_n$, and the other terms of both sides involve only $a_k$ with $k < n$. Since $p_0 \ne 0$ and $n \ge 1$, the equation gives $a_n$ from $a_0, \dots, a_{n-1}$. So $a_1, a_2, \dots$ are determined by $a_0$, and the series with these coefficients is a solution. $\square$
 
 ### Examples
-
-The first example runs the four steps, the second adds a polynomial forcing term, and the third shows where the method stops.
 
 **Example P3.3.27 (the central binomial coefficients).** Let $a_n = \binom{2n}{n}$. Step 1: $(n+1)a_{n+1} - 2(2n+1)a_n = 0$ for $n \ge 0$. Steps 2 and 3: $\sum (n+1)a_{n+1}z^n = A'$ and $\sum (4n + 2) a_n z^n = 4zA' + 2A$. So $A' = 4zA' + 2A$, that is $(1 - 4z)A' = 2A$. Step 4: the series $S$ of Section 2.3 satisfies $S' = 2S/(1-4z)$ and $S(0) = 1$, so by Theorem B it is the generating function of the recurrence, which is the sequence of $\binom{2n}{n}$. This agrees with Section 2.3, which found $S$ from the product rule.
 

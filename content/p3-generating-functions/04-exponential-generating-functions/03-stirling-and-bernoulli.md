@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-The Stirling numbers count partitions of a set and permutations by their cycles, and the Bernoulli numbers give the sums of powers. Both have exponential generating functions that the product rule and the first-block method can produce. The Stirling numbers come first, as counts.
+The Stirling numbers count the partitions of a set by blocks and the permutations by cycles, and the Bernoulli numbers give the sums of powers; exponential series handle both.
 
 **Definition P3.4.41 (Stirling numbers).** The *Stirling number of the second kind* ${n \brace k}$ is the number of partitions of an $n$-element set into $k$ non-empty blocks. The *Stirling number of the first kind* $\bigl[{n \atop k}\bigr]$ is the number of permutations of an $n$-element set with exactly $k$ cycles. Both are $0$ for $k > n$, and both are $1$ for $n = k = 0$.
 
@@ -70,7 +70,7 @@ The first identity writes a power of $x$ in the basis of the falling factorials,
 
 **Example P3.4.52.** For $n = 3$: $x(x+1)(x+2) = x^3 + 3x^2 + 2x = \sum_k \bigl[{3 \atop k}\bigr] x^k$, with the values $2, 3, 1$ of row $3$. For $x = 4$: $4 \cdot 5 \cdot 6 = 120 = 64 + 48 + 8$.
 
-The Bernoulli numbers are defined by a single series, and a product with $e^z - 1$ gives the recurrence that computes them.
+The Bernoulli numbers need no count: a single series defines them.
 
 **Definition P3.4.53 (Bernoulli numbers).** The *Bernoulli numbers* $B_n$ are the numbers with
 $$\frac{z}{e^z - 1} = \sum_{n \ge 0} B_n\frac{z^n}{n!}.$$
@@ -83,7 +83,7 @@ Lean: `bernoulli` (proved in Mathlib, with $B_1 = -\tfrac12$ as here), `bernoull
 **Example P3.4.55.** The values for $n = 0, \dots, 12$ are
 $$1,\ -\tfrac12,\ \tfrac16,\ 0,\ -\tfrac1{30},\ 0,\ \tfrac1{42},\ 0,\ -\tfrac1{30},\ 0,\ \tfrac5{66},\ 0,\ -\tfrac{691}{2730}.$$
 
-After $B_1$ every odd-indexed value is zero. That, the recurrence and the sums of powers are the content of the next theorem.
+After $B_1$ every value with odd index is $0$, and rule 2 below explains why.
 
 **Theorem P3.4.56 (properties of the Bernoulli numbers).**
 
@@ -104,7 +104,7 @@ Rule 1 is the recurrence that computes the Bernoulli numbers, and rule 3 is the 
 
 The recurrences come from removing the last element and counting the ways to put it back. For the second kind, split the partitions of $\{1, \dots, n+1\}$ into $k+1$ blocks by the block of $n+1$. If the block is $\{n+1\}$, the rest is a partition of $n$ elements into $k$ blocks, in ${n \brace k}$ ways. Otherwise remove $n+1$: the rest is a partition of $n$ elements into $k+1$ blocks, and $n+1$ is put back into one of its $k+1$ blocks. The two cases are exclusive and give each partition once. For the first kind, if $n + 1$ is a fixed point, the rest is a permutation of $n$ elements with $k$ cycles. Otherwise delete $n+1$ from its cycle: the rest is a permutation of $n$ elements with $k+1$ cycles, and $n+1$ is put back after one of the $n$ elements, in one of $n$ ways, and each way gives a different permutation. $\square$
 
-For the series of the second kind, the idea is to show that $S_k$ and $(e^z-1)^k/k!$ obey the same differential equation in $k$, and that both start at $0$. Let $S_k = \sum_n {n \brace k} z^n/n!$. The block of $n+1$ has $j$ other elements, $0 \le j \le n$, and the remaining $i = n - j$ elements form a partition into $k - 1$ blocks. Choose them in $\binom ni$ ways. So ${n+1 \brace k} = \sum_{i}\binom ni {i \brace k-1}$ for $k \ge 1$. By the product rule with the sequence $1$, this says $S_k' = e^z S_{k-1}$ for $k \ge 1$. For $k = 0$, $S_0 = 1$. Let $T_k = (e^z-1)^k/k!$. Then $T_0 = 1$, and $T_k' = \frac{k (e^z-1)^{k-1}e^z}{k!} = e^z T_{k-1}$ by the rules of the derivative. Both $S_k$ and $T_k$ have constant term $0$ for $k \ge 1$ (each has the value $0$ at $z = 0$, since ${0 \brace k} = 0$ and $e^z - 1$ has no constant term). A series with a given derivative and a given constant term is determined, and the equations $S_k' = e^zS_{k-1}$ and $T_k' = e^z T_{k-1}$ give $S_k = T_k$ by induction on $k$. $\square$
+For the series of the second kind, the idea is to show that $S_k$ and $(e^z-1)^k/k!$ obey the same differential equation linking $k$ to $k-1$, with the same constant terms. Let $S_k = \sum_n {n \brace k} z^n/n!$. The block of $n+1$ has $j$ other elements, $0 \le j \le n$, and the remaining $i = n - j$ elements form a partition into $k - 1$ blocks. Choose them in $\binom ni$ ways. So ${n+1 \brace k} = \sum_{i}\binom ni {i \brace k-1}$ for $k \ge 1$. By the product rule with the sequence $1$, this says $S_k' = e^z S_{k-1}$ for $k \ge 1$. For $k = 0$, $S_0 = 1$. Let $T_k = (e^z-1)^k/k!$. Then $T_0 = 1$, and $T_k' = \frac{k (e^z-1)^{k-1}e^z}{k!} = e^z T_{k-1}$ by the rules of the derivative. Both $S_k$ and $T_k$ have constant term $0$ for $k \ge 1$ (each has the value $0$ at $z = 0$, since ${0 \brace k} = 0$ and $e^z - 1$ has no constant term). A series with a given derivative and a given constant term is determined, and the equations $S_k' = e^zS_{k-1}$ and $T_k' = e^z T_{k-1}$ give $S_k = T_k$ by induction on $k$. $\square$
 
 The first kind goes the same way with the factor $1-z$ in place of $e^z$. Let $C_k = \sum_n \bigl[{n \atop k}\bigr] z^n/n!$ and $L = \ln\frac{1}{1-z}$. The recurrence $\bigl[{n+1 \atop k}\bigr] = n\bigl[{n \atop k}\bigr] + \bigl[{n \atop k-1}\bigr]$ says that the coefficient of $z^n/n!$ in $C_k' - zC_k'$ is $\bigl[{n \atop k-1}\bigr]$. Here $zC_k'$ has the coefficient $n\bigl[{n \atop k}\bigr]/n!$. So $(1-z)C_k' = C_{k-1}$. For $U_k = L^k/k!$, $L' = 1/(1-z)$, so $U_k' = \frac{1}{1-z}U_{k-1}$, that is $(1-z)U_k' = U_{k-1}$. The constant terms are $0$ for $k \ge 1$ and $C_0 = U_0 = 1$. Induction on $k$ gives $C_k = U_k$, since $(1-z)$ is invertible. $\square$
 
@@ -120,7 +120,7 @@ For the Bernoulli numbers, clearing the denominator gives the recurrence, a symm
 
 ### Exercises
 
-Exercises 1 to 3 compute columns of the Stirling table, 4 and 8 use the polynomial identities, and 10 combines the series with the count of Section 4.2. Exercises 5 to 7 apply the Bernoulli recurrence and the sums of powers to small cases, and 9 and 11 prove variants of rule 3.
+Exercises 1 to 3 work with the Stirling table, 4 and 8 use the polynomial identities, and 10 combines the series with the count of Section 4.2. Exercises 5 to 7 apply the Bernoulli recurrence and the sums of powers to small cases, and 9 and 11 prove variants of rule 3.
 
 1. [M15] Prove that ${n \brace 3} = (3^{n-1} - 2^n + 1)/2$ with the series, and check $n = 5$.
 2. [M20] Check $\sum_k {6 \brace k} = B_6$ and $\sum_k \bigl[{6 \atop k}\bigr] = 6!$ with the table.

@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A closed formula for $F_n$ would save computing all the earlier Fibonacci numbers. Multiply the recurrence by $z^n$ and sum, and it becomes one equation for the series, whose solution is a quotient of polynomials. The first task is to name the recurrences for which this works.
+A closed formula for $F_n$ would save computing all the earlier Fibonacci numbers, and generating functions give one for every recurrence of the following kind.
 
 **Definition P3.3.1 (linear recurrence).** A sequence $\langle a_n \rangle$ satisfies a *linear recurrence of order $d$ with constant coefficients* $c_1, \dots, c_d$, with $c_d \ne 0$, if
 $$a_n = c_1 a_{n-1} + c_2 a_{n-2} + \cdots + c_d a_{n-d} \quad \text{for all } n \ge d.$$
@@ -25,7 +25,7 @@ Lean: no statement in the project (not yet stated).
 
 **Example P3.3.3.** The recurrence $a_n = 3a_{n-1} - 2a_{n-2}$ with $a_0 = 0$ and $a_1 = 1$ has $d = 2$, $c_1 = 3$, $c_2 = -2$, $Q = 1 - 3z + 2z^2 = (1-z)(1-2z)$. Its terms are $0, 1, 3, 7, 15, 31$.
 
-The denominator $Q$ will turn out to be the denominator of the generating function too, and such quotients get a name.
+The polynomial $Q$ will turn out to be the denominator of the generating function as well.
 
 **Definition P3.3.4 (rational series).** A series is *rational* if it is $P(z)/Q(z)$ for polynomials $P$ and $Q$ with $Q(0) \ne 0$.
 
@@ -64,7 +64,7 @@ The numbers $r_i$ are the roots of the *characteristic polynomial* $z^d - c_1 z^
 
 Lean: Mathlib has `Real.coe_fib_eq` for the first formula, with `Real.goldenRatio` and `Real.goldenConj` (proved in Mathlib).
 
-This is the formula of TAOCP Section 1.2.8. The numbers $\varphi$ and $\psi$ are the roots of $x^2 - x - 1$, and $1 - z - z^2 = (1 - \varphi z)(1 - \psi z)$. Because $|\psi| < 1$, the term $\psi^n/\sqrt5$ is small, so $F_n$ is close to $\varphi^n/\sqrt5$, and the nearest integer is exact.
+This is the formula of TAOCP Section 1.2.8. The numbers $\varphi$ and $\psi$ are the roots of $x^2 - x - 1$, and $1 - z - z^2 = (1 - \varphi z)(1 - \psi z)$. Because $|\psi| < 1$, the term $\psi^n/\sqrt5$ is small, so $F_n$ is close to $\varphi^n/\sqrt5$.
 
 **Example P3.3.11.** $F_{10} = 55$ and $\varphi^{10}/\sqrt5 = 55.0036\ldots$, so rounding recovers $F_{10}$. For the Lucas numbers, $L_5 = \varphi^5 + \psi^5 = 11$.
 
@@ -92,7 +92,7 @@ Division by $1 - z$ forms partial sums, by the rule of Section 1.2, and a forcin
 
 ### Examples
 
-Counting problems produce linear recurrences by a case split on the end of the object. The third example shows what a cancellation does.
+Counting problems produce linear recurrences by a case split on the end of the object.
 
 **Example P3.3.15 (strings without three zeros in a row).** Let $t_n$ be the number of strings of $n$ bits with no three consecutive zeros. A string of length $n \ge 3$ ends with $1$, with $10$ or with $100$, and the part before is a good string of length $n-1$, $n-2$ or $n-3$. So $t_n = t_{n-1} + t_{n-2} + t_{n-3}$ for $n \ge 3$, with $t_0 = 1$, $t_1 = 2$, $t_2 = 4$. By Theorem A the numerator is $1 + (2 - 1) z + (4 - 2 - 1) z^2 = 1 + z + z^2$. So $\sum t_n z^n = (1 + z + z^2)/(1 - z - z^2 - z^3)$, and the terms are $1, 2, 4, 7, 13, 24, 44, 81, 149, 274, 504$. A direct count of the strings agrees for $n \le 10$.
 
@@ -102,7 +102,7 @@ Counting problems produce linear recurrences by a case split on the end of the o
 
 ### Exercises
 
-Exercises 1 to 5 apply Theorems A to C, with a repeated root in Exercise 5. Exercise 6 asks for a proof that a series is not rational, 7 to 9 turn a counting or summation problem into a recurrence, and 10 carries Binet's argument over to the Pell numbers.
+Exercises 1 to 5 apply Theorems A to C, with a repeated root in Exercise 5. Exercise 6 asks for a proof that a series is not rational, 7 to 9 go with the examples and Theorem D, and 10 carries Binet's argument over to the Pell numbers.
 
 1. [M12] Solve $a_n = 5a_{n-1} - 6a_{n-2}$ with $a_0 = 1$, $a_1 = 5$, and check $a_4 = 211$.
 2. [M15] Find the coefficients of $1/((1-z)(1-z^2))$ and a recurrence of order $3$ for them.

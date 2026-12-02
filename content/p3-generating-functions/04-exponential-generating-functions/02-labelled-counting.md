@@ -13,13 +13,13 @@ reviewed_by: []
 
 ### Statement
 
-The product of exponential series is a binomial convolution. This section turns that fact into a method: describe a structure as built from smaller structures on disjoint label sets, and the series of the whole follows from the series of the parts. First the objects need a definition.
+The product of exponential series is a binomial convolution, and that turns counting into algebra: describe a structure as built from smaller structures on disjoint label sets, and the series of the whole follows from the series of the parts.
 
 **Definition P3.4.21 (labelled class).** A *labelled class* $\mathcal A$ gives, for each finite set $S$ of labels, a finite set $\mathcal A[S]$ of structures built on $S$. A bijection $S \to T$ must carry the structures on $S$ to the structures on $T$, one to one. So $|\mathcal A[S]|$ depends on $|S|$ only. Write $a_n = |\mathcal A[S]|$ for $|S| = n$. The exponential generating function of $\mathcal A$ is the series $\widehat A(z) = \sum a_n z^n/n!$ of the sequence $\langle a_n \rangle$.
 
 Lean: no statement in the project (not yet stated).
 
-The size of a structure is the number of its labels, and the labels are only names of atoms. A structure may use the labels in any way, but it must not depend on the names: renaming the atoms gives another structure of the same kind. That is why the counts depend on $n$ only.
+The size of a structure is the number of its labels, and the labels are only names of atoms. A structure may use the labels in any way, but it must not depend on the names: renaming the atoms gives another structure of the same kind.
 
 **Example P3.4.22.** Let $\mathcal W_3[S]$ be the set of functions from $S$ to $\{a, b, c\}$, the words with one letter for each label. A relabelling carries a function $f$ on $S$ to $f \circ \beta^{-1}$ on $T$. Here $a_n = 3^n$, and $\widehat W_3 = e^{3z}$.
 
@@ -56,7 +56,7 @@ Lean: no statement in the project. Mathlib has the identity $x^n = \sum_k {n \br
 
 **Example P3.4.32.** Onto functions from a $5$-set to a $3$-set: $243 - 3 \cdot 32 + 3 = 150$. By the fibre sizes: the shape $3,1,1$ gives $3 \cdot 20 = 60$ and the shape $2,2,1$ gives $3 \cdot 30 = 90$.
 
-Sets of structures, such as partitions, raise a difficulty that words do not: the pieces come in no order. The smallest label removes it by naming one piece.
+Sets of structures, such as partitions, raise a difficulty that words do not: the pieces come in no order.
 
 **Theorem P3.4.33 (the method of the first block).** Let $\mathcal A$ be a labelled class with $a_0 = 0$. Let $\mathcal F$ be a labelled class such that each structure on a non-empty set $S$ is made in exactly one way of a set $T \subseteq S$ that contains the smallest label of $S$, a structure of $\mathcal A$ on $T$, and a structure of $\mathcal F$ on $S \setminus T$, and that each such triple gives a structure. Let $f_0 = 1$. Then
 $$f_{n+1} = \sum_{k=0}^{n} \binom nk a_{k+1} f_{n-k}, \qquad \widehat F\,' = \widehat A\,' \widehat F, \qquad \widehat F = e^{\widehat A}.$$

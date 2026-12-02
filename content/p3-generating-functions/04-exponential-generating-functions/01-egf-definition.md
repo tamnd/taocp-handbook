@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Split $n$ labelled cards into a set of $k$ and a set of $n-k$, and a binomial coefficient $\binom nk$ counts the splittings. The ordinary product of series knows nothing of this coefficient, but dividing each term by $n!$ absorbs it. That is the whole idea of the exponential generating function.
+Split $n$ labelled cards into a set of $k$ and a set of $n-k$, and a binomial coefficient $\binom nk$ counts the splittings. The ordinary product of series knows nothing of this coefficient, but dividing each term by $n!$ absorbs it.
 
 **Definition P3.4.1 (exponential generating function).** The *exponential generating function* of a sequence $\langle a_n \rangle$ is the series
 $$\widehat A(z) = \sum_{n \ge 0} a_n \frac{z^n}{n!}.$$
@@ -72,7 +72,7 @@ Hence $D_n = n! \sum_{k=0}^{n} (-1)^k/k!$, and $D_n = n D_{n-1} + (-1)^n$ for $n
 
 Lean: `numDerangements` and `card_derangements_eq_numDerangements` (proved in Mathlib); the sum formula is `numDerangements_sum` in another form, with ascending factorials.
 
-TAOCP Section 1.2.5 counts derangements by inclusion and exclusion, and Section 3.2 solved the recurrence with a differential equation. The exponential series gives the formula, the recurrence and the approximation in a few lines each.
+TAOCP Section 1.2.5 counts derangements by inclusion and exclusion, and Section 3.2 turned the recurrence into a differential equation without solving it. The exponential series gives the formula, the recurrence and the approximation in a few lines each.
 
 **Example P3.4.14.** The values $D_0, \dots, D_8$ are $1, 0, 1, 2, 9, 44, 265, 1854, 14833$. For $n = 6$: $6!/e = 720/e = 264.87\ldots$, and the nearest integer is $265$.
 
@@ -100,7 +100,7 @@ Multiplied by $n!$ this is $c_n$. For $m$ factors use induction on $m$ and the i
 
 Binomial inversion is the observation that $e^{-z}$ is the inverse of $e^z$. The first formula says $\widehat B = e^z\widehat A$, by the product rule with $b = 1$. By $e^z e^{-z} = 1$ (Theorem P3.2.12), $\widehat A = e^{-z}\widehat B$. The product rule with the sequence $(-1)^n$ gives $a_n = \sum_k \binom nk (-1)^{n-k} b_k$. $\square$
 
-For derangements, the relation $\sum_k \binom nk D_k = n!$ already says what $\widehat D$ is, and the rest is expansion. It says $e^z \widehat D = \sum n!\,z^n/n! = 1/(1-z)$, so $\widehat D = e^{-z}/(1-z)$. The product rule for $e^{-z}$ and $1/(1-z)$ gives $D_n = \sum_k \binom nk (-1)^{n-k}k!$, that is $D_n = n!\sum_{j=0}^{n}(-1)^j/j!$ with $j = n - k$. For the recurrence, $(1-z)\widehat D = e^{-z}$. The coefficient of $z^n$ for $n \ge 1$ gives $D_n/n! - D_{n-1}/(n-1)! = (-1)^n/n!$, and multiplication by $n!$ gives $D_n = nD_{n-1} + (-1)^n$. For the approximation, the real number $1/e$ is $\sum_{j \ge 0}(-1)^j/j!$. Then $n!/e - D_n = n!\sum_{j > n}(-1)^j/j!$. The terms of this alternating series decrease in absolute value, so the sum is smaller than the first term in absolute value: $|n!/e - D_n| < n!/(n+1)! = 1/(n+1) \le \tfrac12$ for $n \ge 1$. $\square$
+For derangements, the relation $\sum_k \binom nk D_k = n!$, which holds because a permutation is a set of $n-k$ fixed points together with a derangement of the other $k$ points, already says what $\widehat D$ is, and the rest is expansion. It says $e^z \widehat D = \sum n!\,z^n/n! = 1/(1-z)$, so $\widehat D = e^{-z}/(1-z)$. The product rule for $e^{-z}$ and $1/(1-z)$ gives $D_n = \sum_k \binom nk (-1)^{n-k}k!$, that is $D_n = n!\sum_{j=0}^{n}(-1)^j/j!$ with $j = n - k$. For the recurrence, $(1-z)\widehat D = e^{-z}$. The coefficient of $z^n$ for $n \ge 1$ gives $D_n/n! - D_{n-1}/(n-1)! = (-1)^n/n!$, and multiplication by $n!$ gives $D_n = nD_{n-1} + (-1)^n$. For the approximation, the real number $1/e$ is $\sum_{j \ge 0}(-1)^j/j!$. Then $n!/e - D_n = n!\sum_{j > n}(-1)^j/j!$. The terms of this alternating series decrease in absolute value, so the sum is smaller than the first term in absolute value: $|n!/e - D_n| < n!/(n+1)! = 1/(n+1) \le \tfrac12$ for $n \ge 1$. $\square$
 
 For the Bell numbers, the idea is to find the recurrence from the block of the last element, and then to show that $e^{e^z-1}$ obeys the same recurrence. Consider the partitions of $\{1, \dots, n+1\}$. Let $k$ be the number of elements that are not in the block of $n+1$. Choose these $k$ elements among the first $n$ in $\binom nk$ ways. They form a partition of a $k$-set in $B_k$ ways, and the rest of $\{1,\dots,n\}$ together with $n+1$ is the last block. Each partition is formed once. The sum over $k$ is the recurrence. In series: $\widehat B\,'$ is the series of $B_{n+1}$, and $e^z\widehat B$ is the series of $\sum_k \binom nk B_k$, so $\widehat B\,' = e^z\widehat B$. Let $E = e^{H}$ with $H = e^z - 1$, a series with constant term $0$. By Theorem P3.2.28, $E' = H' E = e^z E$, and $E(0) = 1$. The recurrence $c_{n+1} = \sum_k \binom nk c_k$ with $c_0 = 1$ determines the sequence of coefficients $c_n = n!\,[z^n]$ of any solution, so $\widehat B = E$. $\square$
 
@@ -112,7 +112,7 @@ For the Bell numbers, the idea is to find the recurrence from the block of the l
 
 ### Exercises
 
-Exercises 1 to 3 practise the dictionary and binomial inversion, 4 and 6 give relations among derangement numbers, and 7 and 8 solve a recurrence and a word count by series. Exercise 5 applies the product rule to the Bell numbers, and Exercise 9 links them to a real series by the identity of Section 4.3.
+Exercises 1 to 3 apply the dictionary and binomial inversion, 4 and 6 give relations among derangement numbers, and 7 and 8 solve a recurrence and a word count by series. Exercise 5 applies the product rule to the Bell numbers, and Exercise 9 links them to a real series by the identity of Section 4.3.
 
 1. [M15] Find the exponential generating functions of the sequences $n^2$ and $n^3$ with the rule for $q(\theta)$, and check the coefficients for $n = 4$.
 2. [M15] Find $a_n$ when $\widehat A = 1/(1 - 2z)$, and when $\widehat A = 1/(1 - z)^2$. Check $n = 3$ in both.
