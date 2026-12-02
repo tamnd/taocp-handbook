@@ -25,8 +25,6 @@ Raise the exponent and the picture changes. For $r > 1$ a comparison of $\sum k^
 
 Sums with $H_k$ as a factor yield to two methods, and which one to use depends on the other factor. To add the $H_k$ themselves, write each as a sum and exchange the order of summation, which gives $\sum_{k \le n} H_k = (n+1)H_n - n$. When the other factor has a simple sum and $H_k$ has a simple difference, summation by parts, the discrete integration by parts, does the work: the sum of $\binom km$ is a binomial coefficient and the difference of $H_k$ is $1/(k+1)$, and the result is eq. 1.2.7(9). The third sum, $S_n = \sum_k \binom nk x^k H_k$, needs a different idea. Pascal's rule gives a first order recursion for $S_n$; dividing by $(x+1)^{n+1}$ turns it into a telescoping sum, and the series of the logarithm then turns the closed form into an approximation, which is Theorem 1.2.7A.
 
-Eq. 1.2.7(9) is proved below by induction on $n$, with the derivation by parts as a second proof. The series (3) is proved from Euler's summation formula, and the values (6) of the zeta function by Fourier series.
-
 ### Definitions, results and proofs
 
 Everything rests on one definition, whose recursion explains why these sums behave like logarithms.
@@ -37,7 +35,7 @@ $$H_n = \sum_{k=1}^{n} \frac1k = 1 + \frac12 + \frac13 + \cdots + \frac1n.$$
 
 Node: TAJ5CTXKS5 · Lean: `TAOCP.S1_2_7.eq1`
 
-The number $H_n$ is rational, and it is the partial sum of the harmonic series, which explains the name. Its recursion $H_n = H_{n-1} + 1/n$ for $n \ge 1$ says that the differences of $H_n$ are the simple numbers $1/n$, so $H_n$ is to $1/n$ what $n^2$ is to $2n-1$. That is what makes the sums of Sections 1.2.7 and 1.2.9 work. In the literature $H_n$ also appears as $\psi(n+1) + \gamma$, where $\psi$ is the logarithmic derivative of the gamma function.
+The number $H_n$ is rational, and it is the partial sum of the harmonic series, which explains the name. Its recursion $H_n = H_{n-1} + 1/n$ for $n \ge 1$ says that the differences of $H_n$ are the simple numbers $1/n$, so $H_n$ is to $1/n$ what $n^2$ is to $2n-1$. Summation by parts needs exactly such a simple difference, and that is why the sums with $H_k$ as a factor later in this section can be done in closed form. In the literature $H_n$ also appears as $\psi(n+1) + \gamma$, where $\psi$ is the logarithmic derivative of the gamma function.
 
 The first values, in lowest terms, are these.
 
@@ -45,7 +43,7 @@ The first values, in lowest terms, are these.
 |---|---|---|---|---|---|---|---|---|---|
 | $H_n$ | $0$ | $1$ | $\frac32$ | $\frac{11}6$ | $\frac{25}{12}$ | $\frac{137}{60}$ | $\frac{49}{20}$ | $\frac{363}{140}$ | $\frac{761}{280}$ |
 
-The denominator of $H_6$ is $20$ and not $60$, because $\frac{137}{60} + \frac16 = \frac{147}{60} = \frac{49}{20}$, so cancellation must be expected when a term is added. Later values are $H_{10} = 7381/2520 \approx 2.928968$.
+The denominator of $H_6$ is $20$ and not $60$, because $\frac{137}{60} + \frac16 = \frac{147}{60} = \frac{49}{20}$, so cancellation must be expected when a term is added. The value that the examples below use most is $H_{10} = 7381/2520 \approx 2.928968$.
 
 *Proof of the recursion.* A sum over $1 \le k \le n$ is the sum over $1 \le k \le n-1$ plus the term $k = n$, which gives $H_n = H_{n-1} + 1/n$. By induction on $n$ the denominator of $H_n$ divides the least common multiple of $1, \ldots, n$, since each step adds a fraction whose denominator is $n$. $\square$
 
@@ -121,7 +119,7 @@ Because $R_6(n, \infty) \to 0$, the constant is $C = \lim (H_n - \ln n) = \gamma
 
 It remains to bound $\epsilon$, and here the remainder lemma of Section 1.2.11.2 (eq. 1.2.11.2(13)) is used with $m = 6$. Its condition is that $f^{(8)}$ and $f^{(10)}$ have the same sign, which holds because $f^{(8)}(x) = 8!/x^9$ and $f^{(10)}(x) = 10!/x^{11}$ are both positive on $[n, \infty)$. The lemma then says that the remainder has the sign of the first term left out and is smaller than it in absolute value. That term is $-B_8/(8 n^8) = +1/(240 n^8)$ in the series for $H_n$, so $0 < -R_6(n, \infty) < 1/(240 n^8)$. Hence $\epsilon < 1/(252n^6)$, and $\epsilon > 0$ as soon as $1/(240 n^8) \le 1/(252 n^6)$, that is for $n \ge 2$. For $n = 1$ arithmetic settles it: $\gamma + \frac12 - \frac1{12} + \frac1{120} - H_1 = 0.5772157 + 0.5 - 0.0833333 + 0.0083333 - 1 = 0.0022157$, which lies between $0$ and $1/252 = 0.0039683$. $\square$
 
-The proof predicts the size of $\epsilon$ more finely than the theorem states. The series for $\epsilon$ is $\frac1{252n^6} - \frac1{240n^8} + \frac1{132n^{10}} - \cdots$, and at $n = 10$ its first three terms give $3.96825 \times 10^{-9} - 0.04167 \times 10^{-9} + 0.00076 \times 10^{-9} = 3.92734 \times 10^{-9}$. The next term, $-0.00002 \times 10^{-9}$, brings it to the true error $3.92732 \times 10^{-9}$, as a series that alternates and shrinks should.
+The proof predicts the size of $\epsilon$ more finely than the theorem states. The series for $\epsilon$ is $\frac1{252n^6} - \frac1{240n^8} + \frac1{132n^{10}} - \cdots$, and at $n = 10$ its first three terms give $3.96825 \times 10^{-9} - 0.04167 \times 10^{-9} + 0.00076 \times 10^{-9} = 3.92734 \times 10^{-9}$. The next term, $-0.00002 \times 10^{-9}$, brings it to the true error $3.92732 \times 10^{-9}$. That is what the remainder lemma of the proof predicts: the true value lies between any two consecutive partial sums, so each new term moves the estimate across it by less than the term itself.
 
 The sums $H_n$ have a family: the exponent in the denominator can be changed.
 
@@ -207,7 +205,7 @@ Node: TABN8N7259 · Lean: `TAOCP.S1_2_7.eq7`
 
 The first, $\zeta(2) = \pi^2/6$, is the problem that Euler solved in 1735. These values give sharp bounds for sums that contain $H_n^{(2)}$, which appear in the average cost of several searching methods. All four are the cases $k = 1, 2, 3, 4$ of the theorem, so the proof is the arithmetic done after its statement, with $B_2 = \frac16$, $B_4 = -\frac1{30}$, $B_6 = \frac1{42}$ and $B_8 = -\frac1{30}$.
 
-To eight digits, $\pi^2/6 = 1.6449341$, $\pi^4/90 = 1.0823232$, $\pi^6/945 = 1.0173431$ and $\pi^8/9450 = 1.0040774$. These agree with the sums: $1 + \frac1{16} + \frac1{81} + \cdots$ is $1.0823232$ for $r = 4$, and for $r = 8$ the first two terms give $1 + \frac1{256} = 1.0039$ while the third adds $\frac1{6561} = 0.00015$, which brings the sum to about $1.0040$.
+To eight digits, $\pi^2/6 = 1.6449341$, $\pi^4/90 = 1.0823232$, $\pi^6/945 = 1.0173431$ and $\pi^8/9450 = 1.0040774$. These agree with the sums: $1 + \frac1{16} + \frac1{81} + \cdots$ is $1.0823232$ for $r = 4$, and for $r = 8$ the first two terms give $1 + \frac1{256} = 1.0039063$, the third adds $\frac1{6561} = 0.0001524$ to make $1.0040587$, and all the later terms together add only the last $0.0000187$. For large $r$ the sum is almost all in its first two terms, which is the fact behind the estimate $\zeta(r) - 1 \approx 2^{-r}$ used above.
 
 Back to the sums that have $H_k$ as a factor. The simplest is the sum of the $H_k$ themselves, and exchanging the order of summation does it.
 
@@ -331,7 +329,7 @@ Begin with exercises 1.2.7-1 and 4, which give a feeling for the size of $H_n$, 
 
 ### Lean
 
-The Lean file for this section states eqs. (1) to (10) and Theorem 1.2.7A, some of them in a weaker form than the book. Eq. (3) is proved as a limit, with Euler's constant, together with a lower and an upper bound on $H_n - \ln n - \gamma$, and not as the asymptotic series with its error term. The harmonic numbers of order $r$, the zeta function, the bound for $r > 1$ and the values in eq. (7) are stated for natural exponents only, and the values are those of $\zeta(2)$ and $\zeta(4)$. Eqs. (8) and (9) are identities of rational numbers, proved by induction on $n$ as above. Theorem 1.2.7A is a statement about real numbers, with the logarithm; because the book defines the error term by the equation, the Lean statement says that the difference of the two sides lies strictly between $0$ and $1/(x(n+1))$. Mathlib supplies the harmonic number, Euler's constant, the zeta function and the Bernoulli numbers, with the same sign convention $B_1 = -\frac12$ as the book, so no change of sign is needed in eq. (6). The exact identities are therefore covered completely and the asymptotic statements only in outline.
+The Lean file for this section proves eqs. (1) to (10) and Theorem 1.2.7A, and the places where it is weaker than this chapter are worth knowing. Eq. (3) appears only as the limit $H_n - \ln n \to \gamma$ together with the bounds $\ln n + \gamma < H_n < \ln(n+1) + \gamma$; the terms $\frac1{2n}$, $\frac1{12n^2}$ and $\frac1{120n^4}$ and the bound on $\epsilon$ are not there, so Theorem C1.1.2.7.3 rests on the proof above. The harmonic numbers of order $r$ and the zeta function are taken for natural numbers $r \ge 2$ only, and for these the bound is $2$, which is the bound $r/(r-1)$ at its worst case $r = 2$; the real exponents near $1$, where the bound is interesting, are left out. Eq. (6) comes from the values of the zeta function at even integers in Mathlib, whose Bernoulli numbers have the same sign convention $B_1 = -\frac12$ as the book, and not from the Fourier argument given here; eq. (7) gives all four values. The identities (8), (9) and (10) are proved by induction on $n$, as above, and Theorem 1.2.7A is proved with $\epsilon$ defined as the difference of the two sides, shown to lie strictly between $0$ and $1/(x(n+1))$.
 
 ### Notes and history
 
