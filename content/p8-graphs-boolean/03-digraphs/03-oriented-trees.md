@@ -7,14 +7,14 @@ requires: [P1]
 level: prereq
 kind: prereq
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Oriented trees and the matrix-tree theorem
 
 ### Statement
 
-An oriented tree is a tree whose edges all point the same way along the paths to one vertex, the root. The structure appears as the parent links of a data structure and as the skeleton of an Euler circuit. This section defines it, shows when a digraph has one that spans all vertices, and proves that a determinant counts these trees. The proof follows the idea of Section 2.4 but needs no product of two matrices.
+An oriented tree is a tree whose edges all point the same way along the paths to one vertex, the root. The structure appears as the parent links of a data structure and in Euler circuits. A digraph has a number of such trees, given by a determinant, and the proof follows the idea of Section 2.4 but needs no product of two matrices.
 
 **Definition P8.3.63 (arborescence).** Let $T$ be a digraph with $n$ vertices and let $r$ be a vertex. $T$ is an *arborescence with root $r$* (an *out-tree*) if $r$ has in-degree $0$, each other vertex has in-degree $1$, and each vertex is reachable from $r$. The digraph obtained by reversing all arcs of an arborescence is an *in-tree with root $r$*. A *spanning arborescence* of a digraph $G$ is a set of arcs of $G$ that forms an arborescence on all vertices of $G$.
 
@@ -53,6 +53,8 @@ Entry $L_{vu}$ is $-1$ when there is an arc $u \to v$. The sum of each row is $0
 
 ### Proof
 
+The proof expands the determinant row by row, into a sum over the ways to choose one arc into each vertex other than the root. A choice that forms an arborescence contributes $1$, and any other choice contains a cycle, which makes its rows dependent.
+
 **Theorem P8.3.72 (matrix-tree theorem for digraphs).** Let $G$ be a digraph and let $r$ be a vertex. Then $\tau(G; r)$ equals the determinant of the matrix obtained from $L$ by deleting the row $r$ and the column $r$.
 
 Lean: not yet stated in Mathlib. For simple graphs Mathlib has the Laplacian `SimpleGraph.lapMatrix`; the matrix-tree theorem is not in Lean yet.
@@ -79,6 +81,8 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.3.77.** For the directed triangle of Example P8.3.71 both counts are $1$ for each root, as the determinant of each $2 \times 2$ minor is $1$.
 
+Replacing each edge of a graph by two opposite arcs makes the theorem count spanning trees.
+
 **Corollary P8.3.78 (graphs).** Let $G$ be a graph and let $G^*$ be the digraph that replaces each edge $\{u, v\}$ by the two arcs $u \to v$ and $v \to u$. The spanning trees of $G$ and the spanning arborescences of $G^*$ with root $r$ are in bijection, by orienting each tree away from $r$. So $\tau(G^*; r)$ is the number of spanning trees of $G$.
 
 Lean: not yet stated in Mathlib.
@@ -89,11 +93,13 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.3.80.** The transitive tournament on $\{1, \dots, n\}$ has the arcs $a \to b$ for $a < b$. Then $\tau(T; 1) = (n-1)!$, since each vertex $v \ge 2$ chooses its parent among the $v - 1$ smaller vertices freely, and $\tau(T; r) = 0$ for $r \ge 2$, since $1$ is not reachable from $r$. The determinant agrees: after deleting row and column $1$ the matrix is lower triangular with the diagonal $1, 2, \dots, n - 1$. For $n = 4$ this is $6$.
 
+For a balanced digraph the count does not depend on the root, because of a property of matrices with zero row and column sums.
+
 **Lemma P8.3.81 (equal cofactors).** Let $M$ be a square matrix in which every row sum and every column sum is $0$. Then all cofactors of $M$ are equal.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* Let $n$ be the order. Each row sum is $0$, so the vector $\mathbf 1$ of ones satisfies $M\mathbf 1 = 0$, and $\det M = 0$. Let $C$ be the matrix of cofactors, so that $\mathrm{adj}(M) = C^T$ and $M\,\mathrm{adj}(M) = \mathrm{adj}(M)\,M = \det(M) I = 0$. If $\mathrm{adj}(M) = 0$, all cofactors are $0$ and the claim holds. Otherwise some $(n-1) \times (n-1)$ minor is not $0$, so $M$ has rank $n - 1$, and its kernel is spanned by $\mathbf 1$ and its left kernel by $\mathbf 1^T$. Each column of $\mathrm{adj}(M)$ lies in the kernel of $M$, so it is a multiple of $\mathbf 1$, and each row of $\mathrm{adj}(M)$ lies in the left kernel, so it is a multiple of $\mathbf 1^T$. So the entry $\mathrm{adj}(M)_{ij}$ depends only on $j$, and also only on $i$. Hence all entries are equal. $\square$
+*Proof.* The adjugate has its columns in the kernel of $M$ and its rows in the left kernel; both kernels are spanned by the ones vector when the rank is $n-1$. Let $n$ be the order. Each row sum is $0$, so the vector $\mathbf 1$ of ones satisfies $M\mathbf 1 = 0$, and $\det M = 0$. Let $C$ be the matrix of cofactors, so that $\mathrm{adj}(M) = C^T$ and $M\,\mathrm{adj}(M) = \mathrm{adj}(M)\,M = \det(M) I = 0$. If $\mathrm{adj}(M) = 0$, all cofactors are $0$ and the claim holds. Otherwise some $(n-1) \times (n-1)$ minor is not $0$, so $M$ has rank $n - 1$, and its kernel is spanned by $\mathbf 1$ and its left kernel by $\mathbf 1^T$. Each column of $\mathrm{adj}(M)$ lies in the kernel of $M$, so it is a multiple of $\mathbf 1$, and each row of $\mathrm{adj}(M)$ lies in the left kernel, so it is a multiple of $\mathbf 1^T$. So the entry $\mathrm{adj}(M)_{ij}$ depends only on $j$, and also only on $i$. Hence all entries are equal. $\square$
 
 **Example P8.3.82.** The matrix $\begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ -1 & 0 & 1 \end{pmatrix}$ is the Laplacian of the directed triangle $1\to3\to2\to1$. All nine cofactors equal $1$.
 
@@ -113,11 +119,13 @@ Lean: not yet stated in Mathlib.
 
 ### Examples
 
-**Example P8.3.88.** *A digraph with a chord.* Let $F$ have the arcs $1\to2$, $2\to3$, $3\to1$, $1\to3$. The vertex $1$ has out-degree $2$ and in-degree $1$. Then $\tau(F; 1) = 2$: the vertex $2$ takes $1\to2$ and the vertex $3$ takes $2\to3$ or $1\to3$. Also $\tau(F; 2) = 1$ and $\tau(F; 3) = 1$.
+**Example P8.3.88.** Let $F$ have the arcs $1\to2$, $2\to3$, $3\to1$, $1\to3$. The vertex $1$ has out-degree $2$ and in-degree $1$. Then $\tau(F; 1) = 2$: the vertex $2$ takes $1\to2$ and the vertex $3$ takes $2\to3$ or $1\to3$. Also $\tau(F; 2) = 1$ and $\tau(F; 3) = 1$.
 
-**Example P8.3.89.** *Directed cycles.* The directed cycle on $n$ vertices has $\tau = 1$ for each root: each vertex $v \ne r$ must take the arc from its unique predecessor, and the result is the path from $r$ around the cycle.
+**Example P8.3.89.** The directed cycle on $n$ vertices has $\tau = 1$ for each root: each vertex $v \ne r$ must take the arc from its unique predecessor, and the result is the path from $r$ around the cycle.
 
 ### Exercises
+
+Exercises 1, 3 and 7 compute counts by listing and by determinant, Exercise 4 applies Corollary P8.3.78, and Exercises 2, 5 and 6 ask for direct arguments. Exercise 8 proves a weighted form of the theorem.
 
 1. [10] List all spanning arborescences with root $1$ of the digraph with the arcs $1\to2$, $1\to3$, $2\to3$, $3\to2$, $3\to1$ and compare with the determinant.
 2. [M20] Show that $\tau(G; r) = 0$ if and only if some vertex is not reachable from $r$.
@@ -130,8 +138,8 @@ Lean: not yet stated in Mathlib.
 
 ### Lean
 
-Mathlib has the undirected tree `SimpleGraph.IsTree` and the Laplacian `SimpleGraph.lapMatrix`. The arborescence, the digraph Laplacian and the matrix-tree theorem are not in Lean yet.
+Mathlib has the undirected tree and the Laplacian of a simple graph. The arborescence, the digraph Laplacian and the matrix-tree theorem are not in Lean yet.
 
 ### Notes and history
 
-The oriented tree is the structure of TAOCP Section 2.3.4.2, which counts Euler circuits by oriented trees. The proof here expands the determinant row by row and cancels the choices that contain a cycle. `BoMu08` Chapter 4 gives the undirected case and `BoMu08` Chapter 2 the digraph case.
+The oriented tree is the structure of TAOCP Section 2.3.4.2, which counts Euler circuits by oriented trees. The proof here expands the determinant row by row and shows that each choice of arcs that contains a cycle contributes $0$. `BoMu08` Chapter 4 gives the undirected case and `BoMu08` Chapter 2 the digraph case.
