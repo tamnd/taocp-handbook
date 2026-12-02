@@ -8,7 +8,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 ---
 ## Solutions to Chapter 9: Proofs in Lean
 
-Each block of Lean below was checked with Lean 4 (core library, no Mathlib). A block that has no output closed all its goals. Definitions that an earlier block gave are not repeated unless the text says so.
+The proofs below are in Lean 4 with its core library alone, no Mathlib. A block without output closes all its goals. A definition given in an earlier block is not repeated.
 
 ### Section 9.1: First proofs
 
@@ -85,7 +85,7 @@ theorem s1_7 (P : Nat → Prop) : (¬∀ n, P n) ↔ ∃ n, ¬P n := by
     exact hn (h n)
 ```
 
-**Exercise 9.1-8.** Write the numbers as $4i + 1$ and $4j + 1$. Then $(4i+1)(4j+1) = 16ij + 4i + 4j + 1 = 4(4ij + i + j) + 1$, so the witness is `4 * i * j + i + j`. After the expansion, `omega` finishes, with the fact `i * (4 * j) = 4 * (i * j)` given as a hypothesis, since `omega` does not multiply two unknowns. For example, $5 \cdot 9 = 45 = 4 \cdot 11 + 1$.
+**Exercise 9.1-8.** Expanding the product by hand gives the witness. Write the numbers as $4i + 1$ and $4j + 1$. Then $(4i+1)(4j+1) = 16ij + 4i + 4j + 1 = 4(4ij + i + j) + 1$, so the witness is `4 * i * j + i + j`. After the expansion, `omega` finishes, with the fact `i * (4 * j) = 4 * (i * j)` given as a hypothesis, since `omega` does not multiply two unknowns. For example, $5 \cdot 9 = 45 = 4 \cdot 11 + 1$.
 ```lean
 theorem s1_8 (a b : Nat) (ha : ∃ k, a = 4 * k + 1) (hb : ∃ k, b = 4 * k + 1) :
     ∃ k, a * b = 4 * k + 1 := by
@@ -285,9 +285,9 @@ theorem s2_10 (xs : List α) : rev xs = xs.reverse := by
 
 ### Section 9.3: Algorithms and invariants
 
-The blocks of this section share the definitions of the earlier blocks of the section. The definitions `run` and `invariant_principle` first appear in Exercise 9.3-3, and Exercise 9.3-9 uses them.
+In this section the loops are functions, and a proof about a loop is a proof by induction about the function. The blocks share definitions: `run` and `invariant_principle` first appear in Exercise 9.3-3, and Exercise 9.3-9 uses them.
 
-**Exercise 9.3-1.** The output is `8` and `1024`. The first agrees with Chapter 5, where $\gcd(2024, 1024) = 8$ in five divisions, and the second with Chapter 8, where $2^{10} = 1024$.
+**Exercise 9.3-1.** Two `#eval` commands run the loops and print `8` and `1024`. The first agrees with Chapter 5, where $\gcd(2024, 1024) = 8$ in five divisions, and the second with Chapter 8, where $2^{10} = 1024$.
 ```lean
 def euclid (m n : Nat) : Nat :=
   if n = 0 then m else euclid n (m % n)
