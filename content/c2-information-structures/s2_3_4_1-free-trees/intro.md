@@ -1,7 +1,3 @@
 # Free trees
 
-Section 2.3.4.1 of TAOCP leaves the trees of Section 2.3 that have a root and an order, and studies the trees of graph theory. A free tree is a connected graph with no cycle, and it has no root. The section proves that five conditions on a graph are equivalent, and so gives the reader several ways to tell that a graph is a tree. It then uses the theory in one application: the analysis of a flow chart by the first law of Kirchhoff. A free tree inside the chart tells how many of the counts of the arrows are free to choose.
-
-The chapter has one file. It uses small graphs of six vertices. The five conditions are checked by program on all graphs with up to seven vertices, the flow chart example is checked on all walks up to a given length, and the claim of the second half of Theorem K is checked on a range of cases.
-
-Read Section 2.3 first, and Section 1.3.3 for the law of Kirchhoff. The exercises of this section have files in X1, and the exercise table links to them.
+The trees of Section 2.3 have a root and an order of the children, but a tree in graph theory has neither: a free tree is a connected graph with no cycle. Section 2.3.4.1 of TAOCP shows that several quite different conditions on a graph all say the same thing, which gives the reader many ways to tell that a graph is a tree and many ways to use one. The use that the section has in view is the analysis of a flow chart by the first law of Kirchhoff, where a free tree inside the chart tells how many of the counts of the arrows can be chosen freely and how the others follow.
