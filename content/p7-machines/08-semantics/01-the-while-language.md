@@ -40,8 +40,6 @@ A state is written as a list of the values of the variables that matter, such as
 
 **Example P7.8.6.** Two updates of the same variable leave only the second: $\sigma[x \mapsto 4][x \mapsto 9]$ is $\sigma[x \mapsto 9]$.
 
-The value of an expression or test in a state is defined by recursion on its tree.
-
 **Definition P7.8.7 (value of an expression and of a test).** The value $\llbracket e \rrbracket\sigma$, an integer, and the value $\llbracket b \rrbracket\sigma$, true or false, are given by recursion on the tree:
 
 $$\llbracket n \rrbracket\sigma = n,\quad \llbracket x \rrbracket\sigma = \sigma(x),\quad \llbracket e_1 \circ e_2 \rrbracket\sigma = \llbracket e_1 \rrbracket\sigma \circ \llbracket e_2 \rrbracket\sigma \ \text{ for } \circ \in \{+, -, \cdot\},$$
@@ -54,15 +52,13 @@ and $\neg$, $\wedge$ act as in logic, $\llbracket\text{true}\rrbracket\sigma$ is
 
 **Example P7.8.9.** Evaluating an expression has no side effect: $\llbracket x + 1 \rrbracket\sigma$ does not change $\sigma$. All the changes of a state come from the assignment.
 
-Two states give the same value to an expression if they agree on the variables it reads. The next definition names those variables, and also the ones that a statement writes.
+Two states that agree on the variables an expression reads give it the same value. To say so, name those variables, and also the ones that a statement writes.
 
 **Definition P7.8.10 (variables of an expression).** The set $\text{vars}(e)$ is the set of the variables that occur in $e$, defined by recursion: $\text{vars}(n) = \emptyset$, $\text{vars}(x) = \{x\}$, and $\text{vars}(e_1 \circ e_2) = \text{vars}(e_1) \cup \text{vars}(e_2)$. The same definition gives $\text{vars}(b)$. For a statement, $\text{change}(S)$ is the set of the variables that occur on the left of an assignment in $S$.
 
 **Example P7.8.11.** $\text{vars}(x \cdot y + 3) = \{x, y\}$. For $P_{\text{sum}}$ the set $\text{change}(P_{\text{sum}}) = \{x, y\}$, and $\text{change}(\text{while true do skip}) = \emptyset$.
 
 **Example P7.8.12.** For $S = (z := x + 1 ;\ \text{if } z < y \text{ then } w := 0 \text{ else skip})$, $\text{change}(S) = \{z, w\}$ and the variables that $S$ reads are $x, y, z$.
-
-The first lemma says that the variables an expression contains decide its value.
 
 **Theorem P7.8.13 (the value depends on the variables of the expression).** If $\sigma(x) = \tau(x)$ for each $x \in \text{vars}(e)$, then $\llbracket e \rrbracket\sigma = \llbracket e \rrbracket\tau$. The same holds for a test $b$.
 
@@ -72,15 +68,13 @@ The first lemma says that the variables an expression contains decide its value.
 
 **Example P7.8.15.** The hypothesis cannot be dropped. For $x + y$ with the same $\sigma$ and $\tau$, the variable $y$ is in the set and the states differ there, and the values are $7$ and $102$.
 
-The second lemma is needed for assignment. After $x := t$ the variable $x$ holds the value of $t$, so a later expression $e$ should be the same as $e$ with $t$ written in place of $x$. The definition first makes that rewriting precise.
+The second lemma is for assignment: after $x := t$, reading $e$ should give what reading $e$ with $t$ in place of $x$ gave before.
 
 **Definition P7.8.16 (substitution).** The expression $e[t/x]$ is $e$ with the expression $t$ written in place of each occurrence of the variable $x$. It is defined by recursion: $n[t/x] = n$, $x[t/x] = t$, $y[t/x] = y$ for $y \ne x$, and $(e_1 \circ e_2)[t/x] = e_1[t/x] \circ e_2[t/x]$.
 
 **Example P7.8.17.** $(x \cdot x + y)[y + 1 / x] = (y + 1) \cdot (y + 1) + y$.
 
 **Example P7.8.18.** $(z + 2)[y + 1 / x] = z + 2$, since $x$ does not occur.
-
-The lemma says that evaluating $e[t/x]$ in $\sigma$ is evaluating $e$ in the state that $x := t$ would produce.
 
 **Theorem P7.8.19 (the substitution lemma).** For all expressions $e$ and $t$, each variable $x$ and each state $\sigma$,
 $$\llbracket e[t/x] \rrbracket\sigma = \llbracket e \rrbracket\bigl(\sigma[x \mapsto \llbracket t \rrbracket\sigma]\bigr).$$
@@ -95,13 +89,13 @@ $$\llbracket e[t/x] \rrbracket\sigma = \llbracket e \rrbracket\bigl(\sigma[x \ma
 
 **The values of the loop test.** For $P_{\text{sum}}$ the test $\neg(x = 0)$ has the value true in the state $(x = 2, y = 0)$ and false in $(x = 0, y = 3)$.
 
-**A swap, step by step.** The statement $z := x ;\ x := y ;\ y := z$ exchanges the values of $x$ and $y$ and sets $z$ to the old $x$; From $(x = 1, y = 2, z = 0)$ the three assignments give $(x = 1, y = 2, z = 1)$, then $(x = 2, y = 2, z = 1)$ and then $(x = 2, y = 1, z = 1)$.
+**A swap, step by step.** The statement $z := x ;\ x := y ;\ y := z$ exchanges the values of $x$ and $y$ and sets $z$ to the old $x$. From $(x = 1, y = 2, z = 0)$ the three assignments give $(x = 1, y = 2, z = 1)$, then $(x = 2, y = 2, z = 1)$ and then $(x = 2, y = 1, z = 1)$.
 
 **A derived form.** The statement $\text{if } b \text{ then } S$ with no else part is a short way to write $\text{if } b \text{ then } S \text{ else skip}$, so the language needs no new rule for it.
 
 ### Exercises
 
-Exercises 1 to 3 evaluate expressions and updates, 4, 5 and 12 prove facts about states and variables, and 6 and 7 work with substitution. Exercises 9 to 11 ask what can be written with the five statements and the few tests of the language.
+Exercises 1 to 3 evaluate expressions and updates, 4, 5, 8 and 12 are about states and variables, and 6 and 7 work with substitution. Exercises 9 to 11 ask what the five statements and the few tests of the language can express.
 
 1. [10] Give $\llbracket x \cdot x - y \rrbracket\sigma$ for $\sigma = (x = -3, y = 5)$.
 2. [10] Give the value of $\neg(x < y) \wedge (y = 0)$ for $\sigma = (x = 2, y = 0)$.

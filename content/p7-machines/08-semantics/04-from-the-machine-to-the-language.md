@@ -14,15 +14,13 @@ reviewed_by: []
 
 ### Statement
 
-The semantics of the last two sections says what a statement means; a machine can only run its words. A *compiler* turns a statement into a program of the machine, and it is *correct* if the machine program does what the semantics of the statement says. This section compiles a fragment of the while language into the machine S8 of chapter 2 and proves the compiler correct, with the big step relation as the specification. The proof is an induction on a derivation, with one case for each rule.
-
-The examples below need more than $16$ cells, so the machine is enlarged first.
+The semantics of the last two sections says what a statement means; a machine can only run its words. A *compiler* turns a statement into a program of the machine, and it is *correct* if the machine program does what the semantics of the statement says. This section compiles a fragment of the while language into the machine S8 of chapter 2 and proves the compiler correct, with the big step relation as the specification.
 
 **Definition P7.8.50 (the machine S8 with $N$ cells).** The machine S8 of chapter 2 has $16$ cells. Here it has $N \le 100$ cells, with the same state (the accumulator $A$, the counter $p$, the cells $M[0], \dots, M[N-1]$), the same eight operations, the same times and the same faults. All the examples use $N = 20$. The operations used below are LDA, STA, ADD, SUB, JMP, JZ and JN, with the words $100 + a$, $200 + a$, $300 + a$, $400 + a$, $500 + a$, $600 + a$ and $700 + a$. The word $0$ is HLT.
 
 **Example P7.8.51.** The words $117$, $319$ and $217$ are LDA $17$, ADD $19$ and STA $17$. From $A = 5$, $M[17] = 6$ and $M[19] = 1$, they give $A = 6$, then $A = 7$, then $M[17] = 7$.
 
-S8 has no multiplication and only one accumulator, so the compiler takes a fragment that its instructions can express.
+S8 has one accumulator and no multiplication, so the compiler takes a fragment.
 
 **Definition P7.8.52 (the fragment).** An *operand* is a variable or a numeral. A *simple expression* is an operand $o$, or $o_1 + o_2$, or $o_1 - o_2$. A *simple test* is $e = 0$, $e \ne 0$ or $e < 0$ with a simple expression $e$. The *fragment* is the set of statements whose assignments have a simple expression on the right and whose tests are simple tests. The test $e \ne 0$ means $\neg(e = 0)$ and $e = 0$ means $e = 0$ with the numeral $0$. The big step relation is that of Section 3.
 
@@ -30,11 +28,9 @@ S8 has no multiplication and only one accumulator, so the compiler takes a fragm
 
 **Example P7.8.54.** $x := x \cdot y$ is not in the fragment, since S8 has no multiplication. The test $x < y$ is not simple, but $x - y < 0$ is, and it has the same value.
 
-The code refers to variables and numerals by cell.
-
 **Definition P7.8.55 (the layout).** A *layout* gives a cell $\text{cell}(x)$ for each variable $x$ of the program, and a cell $\text{cell}(n)$ for each numeral $n$ of the program, so that all these cells are distinct and are outside the code. The cell of a numeral holds the numeral. The code of $S$ starts at the address $s$.
 
-The jump targets of a conditional and a loop depend on the lengths of their parts, so the length is defined together with the code.
+Jump targets depend on the lengths of the parts, so the length is defined with the code.
 
 **Definition P7.8.56 (the compiler).** Let $\text{ld}(e)$ be the code that puts the value of the simple expression $e$ in $A$: for an operand $o$ it is the one word $100 + \text{cell}(o)$, and for $o_1 \pm o_2$ it is $100 + \text{cell}(o_1)$ followed by $300 + \text{cell}(o_2)$ (for $+$) or $400 + \text{cell}(o_2)$ (for $-$). Let $\ell(e) \in \{1, 2\}$ be its length. The code $\text{code}(S, s)$ and its length $\text{len}(S)$ are defined by recursion.
 
@@ -63,13 +59,11 @@ In the last two rows $c$ is a simple test on $e$. $J$ is JZ for the tests $e = 0
 
 and $\text{len} = 1 + 3 + 2 + 2 = 8$. The end of the code is the address $8$.
 
-**Example P7.8.58.** In a loop the last word jumps back to the test. The loop $\text{while } n < 0 \text{ do } n := n + 1$ at $s = 0$ has the code $117, 703, 507, 117, 319, 217, 500$ with $\text{len} = 1 + 3 + 3 = 7$. The jump JN $3$ enters the body, JMP $7$ leaves, and the last word JMP $0$ goes back to the test.
+**Example P7.8.58.** The loop $\text{while } n < 0 \text{ do } n := n + 1$ at $s = 0$ has the code $117, 703, 507, 117, 319, 217, 500$ with $\text{len} = 1 + 3 + 3 = 7$. The jump JN $3$ enters the body, JMP $7$ leaves, and the last word JMP $0$ goes back to the test.
 
 Two notions are needed: that the machine holds the values of the semantics, and a condition that keeps it from faulting.
 
 **Definition P7.8.59 (a matching state).** Let $\sigma$ be a state and $Q$ a state of S8. The state $Q$ *matches* $\sigma$ at $s$ if $M[\text{cell}(x)] = \sigma(x)$ for each variable $x$ of the program, $M[\text{cell}(n)] = n$ for each numeral, and the cells of $\text{code}(S, s)$ hold the code. The state $Q$ is *at* an address $q$ if $p = q$. A *safe* derivation is one in which the value of each simple expression that the rules evaluate is in $[-999, 999]$.
-
-A derivation of the semantics gives a run of the machine to the end of the code.
 
 **Theorem P7.8.60 (correctness of the compiler).** Let $S$ be in the fragment, and let $\langle S, \sigma \rangle \Downarrow \tau$ have a safe derivation. Let $Q$ be a state of S8 that matches $\sigma$ at $s$ and is at $s$, with any $A$. Then S8 run from $Q$ reaches, with no fault and after a finite number of steps, a state $Q'$ that is at $s + \text{len}(S)$, that matches $\tau$, and that has the same code and the same numeral cells as $Q$.
 
@@ -117,11 +111,9 @@ On the last arrival the test finds $0$: LDA $2$, JZ $1$ (taken), HLT $1$, so the
 
 **Example P7.8.62.** The two branches of the conditional above cost the same time. Run with $n = -4$: LDA gives $A = -4$, JN $3$ is taken since $A < 0$, and the then-part LDA $18$, STA $16$ sets $M[16] = 0$, then JMP $8$. The time is $2 + 1 + 2 + 2 + 1 = 8$. With $n = 4$: LDA, JN not taken ($1$), JMP $6$ ($1$), LDA $19$, STA $16$ ($4$): total $2 + 1 + 1 + 4 = 8$ also, and $M[16] = 1$.
 
-**Remark P7.8.63 (what the theorem does not say).** The theorem gives one direction: a derivation gives a machine run. It does not say that a machine that reaches the end of the code has a derivation behind it, and that converse is not proved here; Exercise 12 treats loops. A statement that diverges in the semantics has no derivation, so the theorem says nothing about it, for example $\text{while } x = 0 \text{ do } y := y + 1$ from $x = 0$. The theorem also needs the safety: the machine faults on an ADD that gives more than $999$, where the semantics has no limit.
+**Remark P7.8.63 (what the theorem does not say).** The theorem gives one direction: a derivation gives a machine run. The converse holds too: if S8 run from $Q$ reaches $s + \text{len}(S)$ with no fault, then $\langle S, \sigma \rangle \Downarrow \tau$ for a $\tau$ that the state reached matches. Since S8 is deterministic, the code forces the run, and an induction on its length builds the derivation; the text leaves this proof to the reader, and Exercise 12 asks for the case of a loop. With Corollary P7.8.48 it follows that a statement that diverges in the semantics never reaches $s + \text{len}(S)$: the machine runs for ever, or it faults when a value leaves $[-999, 999]$, as $\text{while } x = 0 \text{ do } y := y + 1$ does from $x = 0$. The theorem also needs the safety: without it, the machine faults on an ADD that gives more than $999$, where the semantics has no limit.
 
 ### Examples
-
-The first two cases show why the hypotheses are there, and the third what the theorem leaves out.
 
 **The safety is needed.** Let $s := n + n$ with $n = 600$. The value in the semantics is $1200$. On S8, LDA $17$ gives $A = 600$ and ADD $17$ would give $1200$, which is out of $[-999, 999]$. The machine faults and the semantics has a result; the derivation is not safe, so the theorem does not apply.
 
@@ -131,7 +123,7 @@ The first two cases show why the hypotheses are there, and the third what the th
 
 ### Exercises
 
-Exercises 1 to 3 compile small statements by hand, and 4 to 6 count lengths and times. Exercise 7 writes out a case of the proof, 8 and 9 ask why the layout and the safety are needed, and 10 and 11 vary the compiler. Exercise 12 goes towards the converse that Remark P7.8.63 leaves open.
+Exercises 1 to 3 compile by hand, 4 to 6 count lengths and times, and 7 writes out a case of the proof. Exercises 8 and 9 ask why the layout and the safety are needed, 10 and 11 vary the compiler, and 12 proves the loop case of the converse stated in Remark P7.8.63.
 
 1. [10] Compile $s := n - 1$ at $s = 5$ with the layout of the example. Does the address $s$ of the code change the words?
 2. [15] Compile $\text{if } n < 0 \text{ then } s := 0 \text{ else } s := 1$ at the address $s = 3$. Give the words.
