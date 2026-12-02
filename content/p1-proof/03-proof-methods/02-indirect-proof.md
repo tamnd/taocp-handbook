@@ -13,51 +13,63 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-Some statements are hard to prove from their hypotheses and easy to prove from their denial. This section gives the two methods that use this fact, the proof by contrapositive and the proof by contradiction, and the methods for statements of uniqueness and for existence statements that give no example.
+Some statements resist a direct attack. The hypothesis may give too little to start from, as with "if $n^2$ is even then $n$ is even", or the claim may be a denial, as with "there is no integer whose square is $2$". In both cases the denial of the claim is the better starting point, because it hands the proof something definite to work with. Two methods use this, the proof by contrapositive and the proof by contradiction. Two further kinds of statement need their own forms: those that assert uniqueness, and those that assert existence without naming an example.
 
 **Definition P1.3.18 (the contrapositive method).** To prove $P \to Q$, prove $\neg Q \to \neg P$: suppose $Q$ is false and show that $P$ is false. The two implications are equivalent (Chapter 1, Section 1).
 
 Lean: `not_imp_not` and the tactic `contrapose!` (Mathlib).
 
+
+
 **Example P1.3.19.** Claim: for an integer $n$, if $n^2$ is even then $n$ is even. A direct proof has no start: the hypothesis $n^2 = 2k$ does not give $n$ at once. The contrapositive says: if $n$ is odd, then $n^2$ is odd. This is rule 3 of the parity theorem, since $n^2 = n \cdot n$ is a product of two odd numbers.
 
 **Example P1.3.20.** Claim: for an integer $n$, if $3n + 2$ is even then $n$ is even. The contrapositive says that if $n$ is odd then $3n + 2$ is odd. Let $n = 2k + 1$. Then $3n + 2 = 6k + 5 = 2(3k + 2) + 1$, which is odd.
+
+
 
 **Definition P1.3.21 (the method of contradiction).** To prove a statement $P$, suppose $\neg P$ and derive a contradiction, that is, a statement and its denial. The rule is: if $\neg P \to (R \wedge \neg R)$ is true for some statement $R$, then $P$ is true. To prove $P \to Q$ by contradiction, suppose $P$ and $\neg Q$ together and derive a contradiction.
 
 Lean: `by_contra h` and `absurd`; the rule is `by_contradiction` or `Classical.byContradiction` (Lean core and Mathlib).
 
-**Example P1.3.22.** Claim: there is no integer $n$ with $n^2 = 2$. Suppose $n^2 = 2$. Then $n^2$ is even, so $n$ is even by the first example, and $n = 2k$ gives $4k^2 = 2$, so $2k^2 = 1$. But $2k^2$ is even and $1$ is odd. This is a contradiction.
+**Example P1.3.22.** Claim: there is no integer $n$ with $n^2 = 2$. Suppose $n^2 = 2$. Then $n^2$ is even, so $n$ is even by Example P1.3.19, and $n = 2k$ gives $4k^2 = 2$, so $2k^2 = 1$. But $2k^2$ is even and $1$ is odd. This is a contradiction.
 
 **Example P1.3.23.** Claim: the sum of a rational number and an irrational number is irrational. Let $r$ be rational and $x$ be irrational, and suppose $r + x$ is rational. Then $x = (r + x) - r$ is the difference of two rational numbers, so it is rational. This contradicts the choice of $x$.
+
+
 
 **Definition P1.3.24 (rational, irrational).** A real number is *rational* if it equals $p/q$ for integers $p$ and $q$ with $q \ne 0$. A real number that is not rational is *irrational*.
 
 Lean: `Rat` and the predicate `Irrational` (Mathlib); `irrational_sqrt_two` states that $\sqrt 2$ is irrational.
 
-**Example P1.3.25.** The numbers $3/4$ and $-7$ and $0.125 = 1/8$ are rational. The number $0.333\ldots = 1/3$ is rational too. The number $\sqrt 2$ is irrational, and the next theorem proves it.
+**Example P1.3.25.** The numbers $3/4$ and $-7$ and $0.125 = 1/8$ are rational, and so is $0.333\ldots = 1/3$. The number $\sqrt 2$ is irrational, and the next theorem proves it.
 
 **Example P1.3.26.** The sum and the product of two rational numbers are rational, since $p/q + r/s = (ps + qr)/(qs)$ and $(p/q)(r/s) = (pr)/(qs)$, with $qs \ne 0$. Each rational number can be written in *lowest terms*, with $p$ and $q$ having no common factor larger than $1$, by dividing out a common factor.
+
+
 
 **Theorem P1.3.27 (irrationality of $\sqrt 2$).** The real number $\sqrt 2$ is irrational.
 
 Lean: `irrational_sqrt_two` (Mathlib).
 
-*Proof.* Suppose $\sqrt 2 = p/q$ with integers $p$ and $q$, $q > 0$, in lowest terms. Squaring gives $p^2 = 2q^2$. So $p^2$ is even, and $p$ is even by the first example of this section. Write $p = 2k$. Then $4k^2 = 2q^2$ and $q^2 = 2k^2$, so $q^2$ is even and $q$ is even. Now $p$ and $q$ are both even, which contradicts the assumption that they have no common factor larger than $1$. $\square$
+*Proof.* Suppose $\sqrt 2 = p/q$ with integers $p$ and $q$, $q > 0$, in lowest terms. Squaring gives $p^2 = 2q^2$. So $p^2$ is even, and $p$ is even by Example P1.3.19. Write $p = 2k$. Then $4k^2 = 2q^2$ and $q^2 = 2k^2$, so $q^2$ is even and $q$ is even. Now $p$ and $q$ are both even, which contradicts the assumption that they have no common factor larger than $1$. $\square$
 
 **Example P1.3.28.** The same proof shows that $\sqrt 3$ is irrational, with the fact "$3 \mid p^2$ implies $3 \mid p$" in place of the fact about parity. This fact has the same proof by contrapositive: if $p = 3k \pm 1$, then $p^2 = 9k^2 \pm 6k + 1$ is not a multiple of $3$.
 
-**Example P1.3.29.** The proof does not work for $\sqrt 4$, as it must not. The step "$p^2 = 4q^2$ implies $p$ even" is true, but then $p = 2k$ gives $k^2 = q^2$, with no contradiction. Indeed $\sqrt 4 = 2$ is rational.
+**Example P1.3.29.** The argument must fail for $\sqrt 4$, since $\sqrt 4 = 2$ is rational, and it does fail. The step "$p^2 = 4q^2$ implies $p$ even" is true, but then $p = 2k$ gives $k^2 = q^2$, with no contradiction.
+
+
 
 **Theorem P1.3.30 (infinitely many primes).** For every finite list of primes $p_1, \dots, p_n$ there is a prime that is not in the list. So there are infinitely many primes.
 
 Lean: `Nat.exists_infinite_primes` (Mathlib).
 
-*Proof.* Let $N = p_1 p_2 \cdots p_n + 1$. Then $N > 1$ and $N$ has a smallest divisor $q > 1$, which is a prime: a smaller divisor of $q$ would be a smaller divisor of $N$ above $1$. Suppose $q = p_i$ for some $i$. Then $q \mid p_1 \cdots p_n$ and $q \mid N$, so $q \mid N - p_1 \cdots p_n = 1$ by rule 2 of the division theorem. This is impossible, since $q > 1$. So $q$ is a prime that is not in the list. $\square$
+*Proof.* The idea is to build from the list a number that none of the listed primes can divide, and to take a prime factor of it. Let $N = p_1 p_2 \cdots p_n + 1$. Then $N > 1$ and $N$ has a smallest divisor $q > 1$, which is a prime: a smaller divisor of $q$ would be a smaller divisor of $N$ above $1$. Suppose $q = p_i$ for some $i$. Then $q \mid p_1 \cdots p_n$ and $q \mid N$, so $q \mid N - p_1 \cdots p_n = 1$ by rule 2 of the division theorem. This is impossible, since $q > 1$. So $q$ is a prime that is not in the list. $\square$
 
-**Example P1.3.31.** For the list $2, 3, 5, 7, 11, 13$ the number $N = 30031 = 59 \cdot 509$ is not prime, but its smallest divisor $59$ is a prime outside the list. The proof gives a new prime, not that $N$ is prime.
+**Example P1.3.31.** For the list $2, 3, 5, 7, 11, 13$ the number $N = 30031 = 59 \cdot 509$ is not prime, but its smallest divisor $59$ is a prime outside the list. The proof gives a new prime, not a claim that $N$ is prime.
 
-**Example P1.3.32.** For the list $2, 3, 5$ the number $N = 31$ is prime and is new. For the list $2, 3, 5, 7$ the number is $211$, which is prime. The number $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1$ is the first such number in this sequence that is not prime.
+**Example P1.3.32.** For the list $2, 3, 5$ the number $N = 31$ is prime and is new. For the list $2, 3, 5, 7$ the number is $211$, which is prime. The number $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1$ is the first in this sequence that is not prime,.
+
+Statements of uniqueness have a form of their own, because "exactly one" is two claims in one.
 
 **Definition P1.3.33 (uniqueness).** A statement "there is exactly one $x$ with $P(x)$" is proved in two parts: *existence*, an element with $P$, and *uniqueness*: if $P(x)$ and $P(y)$ then $x = y$.
 
@@ -67,11 +79,13 @@ Lean: `∃! x, P x`, with `ExistsUnique` and the constructor `⟨a, ha, fun y hy
 
 **Example P1.3.35.** A binary operation $\ast$ on a set $S$ has at most one *identity* $e$, with $e \ast s = s = s \ast e$ for all $s$. If $e$ and $e'$ are both identities, then $e = e \ast e' = e'$, where the first equation uses that $e'$ is an identity and the second uses that $e$ is.
 
+
+
 **Theorem P1.3.36 (a nonconstructive existence).** There are irrational numbers $a$ and $b$ such that $a^b$ is rational.
 
-Lean: no name; the proof is by `by_cases` on the rationality of $\sqrt 2^{\sqrt 2}$ (the project does not state it).
+Lean: no name; the proof is by `by_cases` on the rationality of $\sqrt 2^{\sqrt 2}$.
 
-*Proof.* The number $\sqrt 2$ is irrational. Consider $c = \sqrt 2^{\sqrt 2}$. If $c$ is rational, take $a = b = \sqrt 2$. If $c$ is irrational, take $a = c$ and $b = \sqrt 2$. Then $a^b = (\sqrt 2^{\sqrt 2})^{\sqrt 2} = \sqrt 2^{\sqrt 2 \cdot \sqrt 2} = \sqrt 2^2 = 2$, which is rational. In both cases a pair exists. $\square$
+*Proof.* The idea is a case split on a number whose status is unknown, with a conclusion that holds in both cases. The number $\sqrt 2$ is irrational. Consider $c = \sqrt 2^{\sqrt 2}$. If $c$ is rational, take $a = b = \sqrt 2$. If $c$ is irrational, take $a = c$ and $b = \sqrt 2$. Then $a^b = (\sqrt 2^{\sqrt 2})^{\sqrt 2} = \sqrt 2^{\sqrt 2 \cdot \sqrt 2} = \sqrt 2^2 = 2$, which is rational. In both cases a pair exists. $\square$
 
 **Example P1.3.37.** The proof does not tell which pair works. A deeper theorem of Gelfond and Schneider shows that $\sqrt 2^{\sqrt 2}$ is irrational, so the pair is the second one. A proof that gives the element is *constructive*, and this proof is not.
 
@@ -79,11 +93,13 @@ Lean: no name; the proof is by `by_cases` on the rationality of $\sqrt 2^{\sqrt 
 
 ### Proof
 
-The choice of method is a matter of the form of the hypotheses. A statement that says "there is no" or "is not" has the form of a denial, and a proof by contradiction often starts easily: assume the object exists and examine it. A statement of the form "if $P$ then $Q$" where $Q$ is a denial is easier by contraposition. A statement where $P$ is complicated and $\neg Q$ is simple is also a candidate for the contrapositive.
+The choice of method follows the form of the statement. A statement that says "there is no" or "is not" has the form of a denial, and a proof by contradiction often starts easily: assume the object exists and examine it. A statement of the form "if $P$ then $Q$" where $Q$ is a denial is easier by contraposition, and so is one where $P$ is complicated and $\neg Q$ is simple.
 
-A proof by contradiction must derive a contradiction, and a proof by contrapositive must reach the denial of the hypothesis. A reader who finds "a contradiction" in a proof by contradiction that is not a contradiction of the assumption has found an error. The next section lists such errors. The proof of the irrationality of $\sqrt 2$ is the model: assume the claim is false, derive a statement ($p$ and $q$ even) and its denial ($p$ and $q$ with no common factor).
+Each method has a target. A proof by contradiction must derive a contradiction, and a proof by contrapositive must reach the denial of the hypothesis. A "contradiction" that does not contradict the assumption, or a contrapositive that ends somewhere else, is an error; the next section lists such errors. The proof of the irrationality of $\sqrt 2$ is the model: assume the claim is false, derive a statement ($p$ and $q$ even) and its denial ($p$ and $q$ with no common factor).
 
 ### Examples
+
+
 
 **Example P1.3.39 (a proof that cannot be direct).** Claim: there is no pair of integers $x, y$ with $x^2 - y^2 = 2$. Suppose there is a pair. Then $(x - y)(x + y) = 2$. The integers $x - y$ and $x + y$ have the same parity, since their difference is $2y$. If both are odd, the product is odd. If both are even, the product is a multiple of $4$. In neither case is the product $2$. A search over $-100 \le x, y \le 100$ finds no pair, and the proof shows that no larger values help.
 
@@ -92,6 +108,8 @@ A proof by contradiction must derive a contradiction, and a proof by contraposit
 **Example P1.3.41 (a prime above $n$).** For each $n \ge 2$, the number $n! + 1$ has a prime divisor larger than $n$. A prime divisor $q \le n$ would divide $n!$ and $n! + 1$, and so would divide $1$. For $n = 5$, $n! + 1 = 121 = 11^2$, and $11 > 5$. For $n = 4$, $n! + 1 = 25$ with the divisor $5 > 4$. For $n = 6$, $n! + 1 = 721 = 7 \cdot 103$, and $7 > 6$.
 
 ### Exercises
+
+Exercises 1 and 2 are first uses of the contrapositive and of contradiction, 3, 4, 6 and 9 are irrationality proofs, 5, 7 and 10 repeat the parity and prime arguments in new settings, and 8 is a uniqueness proof.
 
 1. [10] Prove by the contrapositive that if $5n + 3$ is odd, then $n$ is even.
 2. [12] Prove by contradiction that there is no largest integer.
@@ -106,7 +124,7 @@ A proof by contradiction must derive a contradiction, and a proof by contraposit
 
 ### Lean
 
-The tactic `contrapose!` turns a goal $P \to Q$ into $\neg Q \to \neg P$, and `by_contra h` adds the denial of the goal to the context and sets the goal to `False`. For existence and uniqueness the tactic `use` gives the element, and a proof of `∃! x, P x` is `refine ⟨a, ha, ?_⟩; intro y hy`. The statement `Irrational (Real.sqrt 2)` is `irrational_sqrt_two` in Mathlib, and `Nat.exists_infinite_primes (n : ℕ) : ∃ p, n ≤ p ∧ Nat.Prime p` is the theorem on the infinity of the primes. A proof of the theorem with a computer reads off a finite case: `example : Nat.Prime 211 := by norm_num` checks one of the numbers of the examples.
+Lean has a tactic for each method: `contrapose!` turns a goal $P \to Q$ into $\neg Q \to \neg P$, and `by_contra h` adds the denial of the goal to the context and sets the goal to `False`. A statement of exact existence is proved by giving the element and then showing that any other solution equals it. Mathlib states the irrationality of $\sqrt 2$ as `irrational_sqrt_two` and the infinity of the primes as `Nat.exists_infinite_primes`, which says that for every $n$ there is a prime $p \ge n$. A single numerical case, such as the primality of $211$ from the examples, is checked by `norm_num`; this confirms one instance and proves nothing about the general theorem.
 
 ### Notes and history
 
