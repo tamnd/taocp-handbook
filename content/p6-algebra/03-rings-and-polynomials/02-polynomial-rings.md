@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Polynomials are added and multiplied like integers, and they have a division with remainder in which the remainder is smaller than the divisor. The section makes this precise over any ring and finds when the division works. Division by $x - c$ gives the theorem of the factor, the theorem of the factor bounds the number of roots over a domain, and the bound, together with Chapter 1, shows that a finite subgroup of the multiplicative group of a field is cyclic. Horner's rule, interpolation and the formal derivative are further uses.
+Polynomials are added and multiplied like integers, and they can be divided with a remainder of smaller degree. Division by $x - c$ gives the theorem of the factor, which bounds the number of roots over a domain; with Chapter 1 the bound shows that a finite subgroup of the multiplicative group of a field is cyclic. Horner's rule, interpolation and the formal derivative are further uses.
 
 A polynomial is defined as the list of its coefficients, not as a function.
 
@@ -25,23 +25,21 @@ A polynomial is defined as the list of its coefficients, not as a function.
 
 The ring $R$ is the set of the polynomials of degree at most $0$, the constants. The ring $R[x]$ is commutative with the identity $1$.
 
-The degree of a product is the sum of the degrees whenever the top coefficients do not multiply to zero.
-
 **Proposition P6.3.42 (degrees).** Let $f, g \in R[x]$ be nonzero. Then $\deg(f + g) \le \max(\deg f, \deg g)$ and $\deg(fg) \le \deg f + \deg g$. If the product of the leading coefficients is not $0$, then $\deg(fg) = \deg f + \deg g$. If $R$ is a domain, this always holds, $R[x]$ is a domain, and $R[x]^{\times} = R^{\times}$.
 
 *Proof.* The coefficient of $x^{m + n}$ in $fg$ for $\deg f = m$ and $\deg g = n$ is $a_m b_n$, and the coefficients of higher powers are zero, since a term $a_i b_j$ with $i + j > m + n$ has $i > m$ or $j > n$. This gives the second and third statements. In a domain $a_m b_n \ne 0$, so $fg \ne 0$ and $R[x]$ is a domain. If $fg = 1$, then $\deg f + \deg g = 0$, so both are constants, and they are units of $R$. $\square$
 
 **Example P6.3.43 (the degree can drop).** In $\mathbb{Z}/6[x]$, $(2x + 1)(3x + 1) = 6x^2 + 5x + 1 = 5x + 1$ has the degree $1$, not $2$, since $2 \cdot 3 = 0$ in $\mathbb{Z}/6$.
 
-**Example P6.3.44 (a unit that is not constant).** In $\mathbb{Z}/4[x]$, $(1 + 2x)^2 = 1 + 4x + 4x^2 = 1$. So $1 + 2x$ is a unit of degree $1$. The hypothesis that $R$ is a domain is needed for the last statement of the proposition.
+**Example P6.3.44 (a unit that is not constant).** In $\mathbb{Z}/4[x]$, $(1 + 2x)^2 = 1 + 4x + 4x^2 = 1$. So $1 + 2x$ is a unit of degree $1$. The hypothesis that $R$ is a domain is needed for the last statement.
 
-Division with remainder works whenever the leading coefficient of the divisor can be inverted, because each step cancels the top term of what is left.
+Division works when the leading coefficient of the divisor is a unit, because each step cancels the top term of the rest.
 
 **Theorem P6.3.45 (division with remainder).** Let $g \in R[x]$ be a polynomial whose leading coefficient is a unit of $R$, for example a monic polynomial. For each $f \in R[x]$ there are unique polynomials $q$ and $r$ with $f = qg + r$ and $\deg r < \deg g$.
 
 Lean: for a monic divisor Mathlib has `Polynomial.modByMonic_add_div`, which states $p \bmod_m q + q (p / _m q) = p$ (proved in Mathlib).
 
-*Proof.* Existence follows by induction on $\deg f$, subtracting a multiple of $g$ that kills the leading term. If $\deg f < \deg g$, take $q = 0$ and $r = f$. Otherwise let $f$ have the leading term $a x^m$ and $g$ the leading term $b x^n$ with $m \ge n$ and $b$ a unit. The polynomial $f_1 = f - a b^{-1} x^{m - n} g$ has the degree less than $m$, since the terms of degree $m$ cancel. By induction $f_1 = q_1 g + r$ with $\deg r < n$, so $f = (q_1 + a b^{-1} x^{m - n}) g + r$. Uniqueness: let $qg + r = q'g + r'$. Then $(q - q') g = r' - r$. If $q \ne q'$, the left side has degree $\deg(q - q') + n \ge n$, since the leading coefficient of $g$ is a unit and so not a zero divisor. The right side has degree less than $n$. So $q = q'$ and $r = r'$. $\square$
+*Proof.* Existence, by induction on $\deg f$. If $\deg f < \deg g$, take $q = 0$ and $r = f$. Otherwise let $f$ have the leading term $a x^m$ and $g$ the leading term $b x^n$ with $m \ge n$ and $b$ a unit. The polynomial $f_1 = f - a b^{-1} x^{m - n} g$ has the degree less than $m$, since the terms of degree $m$ cancel. By induction $f_1 = q_1 g + r$ with $\deg r < n$, so $f = (q_1 + a b^{-1} x^{m - n}) g + r$. Uniqueness: let $qg + r = q'g + r'$. Then $(q - q') g = r' - r$. If $q \ne q'$, the left side has degree $\deg(q - q') + n \ge n$, since the leading coefficient of $g$ is a unit and so not a zero divisor. The right side has degree less than $n$. So $q = q'$ and $r = r'$. $\square$
 
 **Example P6.3.46 (division in $\mathbb{Z}[x]$).** Divide $f = x^4 + 3x^3 - x + 5$ by $g = x^2 + x - 2$. The first term of the quotient is $x^2$, and $f - x^2 g = 2x^3 + 2x^2 - x + 5$. The next term is $2x$, and $2x^3 + 2x^2 - x + 5 - 2x g = 3x + 5$. So $q = x^2 + 2x$ and $r = 3x + 5$, and the check $(x^2 + 2x)(x^2 + x - 2) + 3x + 5 = x^4 + 3x^3 - 4x + 3x + 5 = f$ holds.
 
@@ -54,8 +52,6 @@ Lean: for a monic divisor Mathlib has `Polynomial.modByMonic_add_div`, which sta
 **Example P6.3.50 (values).** For $f = x^2 - 2$ over $\mathbb{Z}/7$ the values at $0, 1, \dots, 6$ are $5, 6, 2, 0, 0, 2, 6$. The roots are $3$ and $4$.
 
 **Example P6.3.51 (no roots).** The polynomial $x^2 + 1$ over $\mathbb{Z}/3$ has the values $1, 2, 2$ at $0, 1, 2$, so no root. Over $\mathbb{Z}/5$ it has the roots $2$ and $3$.
-
-Evaluation turns identities of polynomials into identities of values.
 
 **Proposition P6.3.52 (evaluation is a homomorphism).** The map $f \mapsto f(c)$ from $R[x]$ to $R$ is a ring homomorphism, so $(f + g)(c) = f(c) + g(c)$ and $(fg)(c) = f(c) g(c)$.
 
@@ -71,7 +67,7 @@ Dividing by $x - c$ turns a root into a factor.
 
 Lean: `Polynomial.dvd_iff_isRoot` states that $X - C a$ divides $p$ if and only if $a$ is a root of $p$ (proved in Mathlib).
 
-*Proof.* Division by the monic $x - c$ leaves a constant, which evaluation identifies. Divide $f$ by $x - c$. The remainder $r$ has degree less than $1$, so it is a constant. Evaluate $f = (x - c) q + r$ at $c$ with the proposition on evaluation: $f(c) = 0 + r$. $\square$
+*Proof.* Divide $f$ by the monic polynomial $x - c$. The remainder $r$ has degree less than $1$, so it is a constant. Evaluate $f = (x - c) q + r$ at $c$ with the proposition on evaluation: $f(c) = 0 + r$. $\square$
 
 **Example P6.3.56 (the factor).** The polynomial $x^3 - 1$ has the root $1$, and $x^3 - 1 = (x - 1)(x^2 + x + 1)$. Over $\mathbb{Z}/7$ the polynomial $x^2 + x + 1$ has the roots $2$ and $4$, so $x^3 - 1 = (x - 1)(x - 2)(x - 4)$.
 
@@ -79,7 +75,7 @@ Lean: `Polynomial.dvd_iff_isRoot` states that $X - C a$ divides $p$ if and only 
 
 Horner's rule evaluates a polynomial of degree $n$ by $n$ products and $n$ sums, and it gives the quotient of the division by $x - c$ at the same time. TAOCP Section 4.6.4 studies how few operations suffice to evaluate a polynomial.
 
-Each root contributes a linear factor, so a nonzero polynomial cannot have more roots than its degree, provided a product of nonzero elements is nonzero.
+Each root splits off a linear factor, so over a domain a nonzero polynomial has no more roots than its degree.
 
 **Corollary P6.3.58 (the number of roots).** Let $R$ be a domain and $f \in R[x]$ a nonzero polynomial of degree $d$. Then $f$ has at most $d$ roots in $R$.
 
@@ -87,35 +83,33 @@ Lean: `Polynomial.card_roots'` states that the number of roots of $p$, counted w
 
 *Proof.* By induction on $d$. For $d = 0$ the polynomial is a nonzero constant and has no root. For $d \ge 1$, if $f$ has no root, there is nothing to prove. If $f(c) = 0$, write $f = (x - c) q$ with $\deg q = d - 1$. Let $c' \ne c$ be another root. Then $0 = (c' - c) q(c')$ and $c' - c \ne 0$, so $q(c') = 0$ since $R$ is a domain. So the roots of $f$ other than $c$ are roots of $q$, and there are at most $d - 1$ of them. $\square$
 
-**Example P6.3.59 (the bound over a domain).** The polynomial $x^2 - 1$ over $\mathbb{Z}/7$ has the roots $1$ and $6$ only. The polynomial $x^3 - 1$ over $\mathbb{Z}/7$ has the three roots $1, 2, 4$. The polynomial $x^3 - 1$ over $\mathbb{Z}/5$ has the one root $1$.
+**Example P6.3.59 (the bound over a domain).** The polynomial $x^2 - 1$ over $\mathbb{Z}/7$ has the roots $1$ and $6$ only. The polynomial $x^3 - 1$ has the three roots $1, 2, 4$ over $\mathbb{Z}/7$, and over $\mathbb{Z}/5$ only the root $1$.
 
 **Example P6.3.60 (the bound fails with zero divisors).** The polynomial $x^2 - 1$ over $\mathbb{Z}/8$ has the four roots $1, 3, 5, 7$, and over $\mathbb{Z}/15$ it has the four roots $1, 4, 11, 14$. The polynomial $x^2 + x = x(x + 1)$ over $\mathbb{Z}/6$ has the four roots $0, 2, 3, 5$.
-
-Over $\mathbb{Z}/p$ the polynomial $x^{p-1} - 1$ of degree $p - 1$ has all $p - 1$ nonzero residues as roots, so by the bound it has no other roots.
 
 **Theorem P6.3.61 (the fundamental relation over $\mathbb{Z}/p$).** For a prime $p$, in $\mathbb{Z}/p[x]$,
 $$x^{p-1} - 1 = \prod_{a = 1}^{p-1} (x - a).$$
 Consequently $(p - 1)! \equiv -1 \pmod p$, the theorem of Wilson.
 
-*Proof.* The idea is to compare two monic polynomials of degree $p - 1$ and read off the constant terms. By the theorem of Fermat each $a \ne 0$ is a root of $x^{p-1} - 1$. By the factor theorem and the bound on the roots, the product of the $p - 1$ different factors $x - a$ divides the polynomial. Both are monic of degree $p - 1$, so they are equal. The constant term is $-1$ on the left and $(-1)^{p-1} (p-1)!$ on the right. For odd $p$ this gives $(p-1)! = -1$. For $p = 2$, $1! = 1 = -1$ modulo $2$. $\square$
+*Proof.* Compare two monic polynomials of degree $p - 1$ and read off the constant terms. By the theorem of Fermat each $a \ne 0$ is a root of $x^{p-1} - 1$. By the factor theorem and the bound on the roots, the product of the $p - 1$ different factors $x - a$ divides the polynomial. Both are monic of degree $p - 1$, so they are equal. The constant term is $-1$ on the left and $(-1)^{p-1} (p-1)!$ on the right. For odd $p$ this gives $(p-1)! = -1$. For $p = 2$, $1! = 1 = -1$ modulo $2$. $\square$
 
-**Example P6.3.62 ($p = 7$).** The product $\prod_{a=1}^{6} (x - a)$ over $\mathbb{Z}/7$ equals $x^6 - 1$; expanding it modulo $7$ gives exactly this. Also $6! = 720 = 102 \cdot 7 + 6 \equiv -1$.
+**Example P6.3.62 ($p = 7$).** The product $\prod_{a=1}^{6} (x - a)$ over $\mathbb{Z}/7$ equals $x^6 - 1$, as expansion modulo $7$ confirms. Also $6! = 720 = 102 \cdot 7 + 6 \equiv -1$.
 
 **Example P6.3.63 ($p = 11$).** The value $10! = 3628800$ has the remainder $10$ modulo $11$, which is $-1$.
 
-The bound also settles a question about the multiplicative group of a field.
+The bound has a consequence for the group $F^{\times}$.
 
 **Theorem P6.3.64 (finite subgroups of a field).** Let $F$ be a field, or a domain. Each finite subgroup $G$ of the group $F^{\times}$ is cyclic. In particular, $F^{\times}$ is cyclic when $F$ is a finite field.
 
 Lean: `isCyclic_of_injective_ringHom` in `Mathlib/RingTheory/IntegralDomain.lean` proves that a finite group with an injective homomorphism to a domain is cyclic, and the instance `isCyclic_subgroup_units` gives the case of a finite subgroup of the units (proved in Mathlib).
 
-*Proof.* The idea is that a finite group is cyclic when no equation $x^d = e$ has more than $d$ solutions, and the root bound supplies this. Let $|G| = n$ and let $d$ divide $n$. Each element $x \in G$ with $x^d = 1$ is a root of $x^d - 1$, which has at most $d$ roots in the domain $F$. So the equation $x^d = e$ has at most $d$ solutions in $G$ for each divisor $d$. By the criterion for cyclic groups of Chapter 1, $G$ is cyclic. $\square$
+*Proof.* Let $|G| = n$ and let $d$ divide $n$. Each element $x \in G$ with $x^d = 1$ is a root of $x^d - 1$, which has at most $d$ roots in the domain $F$. So the equation $x^d = e$ has at most $d$ solutions in $G$ for each divisor $d$. By the criterion for cyclic groups of Chapter 1, $G$ is cyclic. $\square$
 
 **Example P6.3.65 (the units modulo a prime).** The group $(\mathbb{Z}/7)^{\times}$ is cyclic with the generator $3$, and $(\mathbb{Z}/13)^{\times}$ is cyclic with the generator $2$, which has the order $12$.
 
 **Example P6.3.66 (roots of unity).** The equation $x^4 = 1$ in $\mathbb{Z}/13$ has the four roots $1, 5, 8, 12$. They form a cyclic subgroup of order $4$ with the generator $5$: $5^2 = 25 = -1$, $5^3 = 125 \equiv 8$ and $5^4 \equiv 1$. The element $12 = -1$ has order $2$. The equation $x^4 = 1$ in $\mathbb{Z}/11$ has only the roots $1$ and $10$, since $4 \nmid 10$.
 
-Over a field a polynomial of degree less than $n$ is determined by its values at $n$ points, because two such polynomials would differ by one with too many roots.
+The bound also shows that $n$ values fix a polynomial of degree less than $n$.
 
 **Theorem P6.3.67 (interpolation).** Let $F$ be a field and let $c_1, \dots, c_n \in F$ be different. For each $y_1, \dots, y_n \in F$ there is exactly one polynomial $f \in F[x]$ with $\deg f < n$ and $f(c_i) = y_i$ for each $i$. It is
 $$f = \sum_{i=1}^{n} y_i \prod_{j \ne i} \frac{x - c_j}{c_i - c_j}.$$
@@ -126,7 +120,7 @@ $$f = \sum_{i=1}^{n} y_i \prod_{j \ne i} \frac{x - c_j}{c_i - c_j}.$$
 
 **Example P6.3.69 (interpolation over $\mathbb{Q}$).** The points $(0, 1)$, $(1, 2)$, $(2, 5)$ give $f = x^2 + 1$. The formula gives $1 \cdot \frac{(x-1)(x-2)}{2} + 2 \cdot \frac{x(x-2)}{-1} + 5 \cdot \frac{x(x-1)}{2}$, and the sum is $x^2 + 1$.
 
-A polynomial is not the same as the function that it defines. Over $\mathbb{Z}/p$ the polynomial $x^p - x$ is not zero, but it has the value $0$ at each point, by the theorem of Fermat. The two polynomials $x^p$ and $x$ define the same function on $\mathbb{Z}/p$.
+A polynomial is not the same as the function that it defines. Over $\mathbb{Z}/p$ the polynomial $x^p - x$ is not zero, but it has the value $0$ at each point by the theorem of Fermat, so the polynomials $x^p$ and $x$ define the same function.
 
 The formal derivative detects repeated roots without any limits.
 
@@ -144,7 +138,7 @@ Lean: `Polynomial.derivative_mul` (proved in Mathlib).
 
 **Theorem P6.3.74 (multiple roots).** Let $c$ be a root of $f$. Then $(x - c)^2$ divides $f$ if and only if $f'(c) = 0$.
 
-*Proof.* Factor out $x - c$ once and differentiate with the product rule. Write $f = (x - c) h$. Then $f' = h + (x - c) h'$, so $f'(c) = h(c)$. The polynomial $(x - c)^2$ divides $f$ if and only if $x - c$ divides $h$, which is $h(c) = 0$ by the factor theorem. $\square$
+*Proof.* Write $f = (x - c) h$. Then $f' = h + (x - c) h'$, so $f'(c) = h(c)$. The polynomial $(x - c)^2$ divides $f$ if and only if $x - c$ divides $h$, which is $h(c) = 0$ by the factor theorem. $\square$
 
 **Example P6.3.75 (a double root).** Over $\mathbb{Z}/5$ the polynomial $f = (x - 1)^2 (x + 2) = x^3 + 2x + 2$ has the derivative $f' = 3x^2 + 2$. The roots of $f$ are $1$ and $3$, and the roots of $f'$ are $1$ and $4$. Only $1$ is a root of both, and it is the double root.
 
@@ -158,7 +152,7 @@ Lean: `Polynomial.derivative_mul` (proved in Mathlib).
 
 ### Exercises
 
-Exercises 1 to 5 practise the degree rules and the division; Exercise 4 tests the hypothesis on the leading coefficient of the divisor. Exercises 6 to 8 use the root bound, with the theorem of Wilson and interpolation, and Exercises 9 and 10 the derivative and the hypothesis of a domain. Exercises 11 and 12 lead further, to roots of unity in $\mathbb{Z}/p$ and to the difference between a polynomial and its function.
+Exercises 1 to 5 practise the degree rules and the division; Exercise 4 tests the hypothesis on the divisor. Exercises 6 to 10 use the root bound and the derivative, and Exercises 6 and 10 show what fails without a domain. Exercises 11 and 12 lead further.
 
 1. [M15] Compute $(x^2 + 2x + 4)(4x + 3)$ in $\mathbb{Z}/5[x]$, and show that $1 + 3x$ is a unit of $\mathbb{Z}/9[x]$.
 2. [M20] Prove that $\deg(fg) = \deg f + \deg g$ over a domain, and that $R[x]^{\times} = R^{\times}$ then. Show by an example that the second statement fails when $R$ is not a domain.
@@ -175,8 +169,8 @@ Exercises 1 to 5 practise the degree rules and the division; Exercise 4 tests th
 
 ### Lean
 
-Mathlib has polynomials over a ring, with finitely many nonzero coefficients, and proves division by a monic polynomial, the factor theorem, the root bound over a domain, the product rule and the cyclicity of finite subgroups of the units of a domain. Wilson's theorem, interpolation and the criterion for double roots are proved here on paper.
+Mathlib defines a polynomial by its coefficients, as here, and proves division by a monic polynomial, the factor theorem, the root bound over a domain, the product rule and the cyclicity of finite groups of units of a domain. The rest is proved here on paper only.
 
 ### Notes and history
 
-Polynomials over a ring with the formal definition by sequences are from the nineteenth century, and the formal derivative is due to Kronecker and Dedekind in the study of repeated factors. The theorem of the factor is in the work of Descartes. The theorem of Wilson was stated by Waring in 1770, and Lagrange gave the first proof. TAOCP Section 4.6.1 treats the division of polynomials and the pseudo-division for the case of a leading coefficient that is not a unit, and Section 4.6.4 treats the evaluation by Horner's rule and its improvements, and interpolation. `Sho09` develops the same results in the chapter on polynomial arithmetic, and `GaGe13` gives the division with remainder with its cost in Chapter 2.
+The theorem of the factor is in the Géométrie of Descartes, of 1637. Waring published the theorem of Wilson in 1770, crediting it to Wilson, and Lagrange gave the first published proof in 1771. TAOCP Section 4.6.1 treats the division of polynomials and the pseudo-division for the case of a leading coefficient that is not a unit, and Section 4.6.4 treats the evaluation by Horner's rule and its improvements, and interpolation. `Sho09` develops the same results in the chapter on polynomial arithmetic, and `GaGe13` gives the division with remainder with its cost in Chapter 2.
