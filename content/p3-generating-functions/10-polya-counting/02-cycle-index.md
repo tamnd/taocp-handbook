@@ -56,7 +56,7 @@ Lean: no statement in the project (not yet stated). Mathlib has `Nat.sum_totient
 
 **Example P3.10.25.** For $n = 7$ and $k = 3$ the necklaces number $(3^7 + 6 \cdot 3)/7 = 2205/7 = 315$, and the bracelets $\frac12 \cdot 315 + \frac12 \cdot 3^4 = 157.5 + 40.5 = 198$. For a prime $n = p$ in general, $N_k(p) = (k^p + (p-1)k)/p$, which is the form of Fermat's little theorem that says $p \mid k^p - k$.
 
-Section 10.1 left a gap: the identity $\frac1{n!}\sum_{\sigma} k^{c(\sigma)} = \binom{n+k-1}{n}$, that the orbits of $S_n$ are the multisets, was only checked for small $n$. To use $S_n$ for trees, the whole cycle index of $S_n$ is needed, and for that one must know how many permutations have a given cycle type.
+Section 10.1 left a gap: the identity $\frac1{n!}\sum_{\sigma} k^{c(\sigma)} = \binom{n+k-1}{n}$, that the orbits of $S_n$ are the multisets, was only checked for small $n$. To use $S_n$ for trees, the whole cycle index of $S_n$ is needed, and for that one must know how many permutations have a given cycle type. Theorem P3.6.10 answers this by the symbolic method; the next theorem gives the answer again with a direct count, which shows where each factor comes from.
 
 **Theorem P3.10.26 (permutations of a given cycle type).** Let $c = (c_1, \ldots, c_n)$ with $\sum_k k\,c_k = n$. The number of permutations of $\{1, \ldots, n\}$ that have exactly $c_k$ cycles of length $k$ for each $k$ is
 $$\frac{n!}{\prod_{k=1}^n k^{c_k}\, c_k!}.$$
@@ -67,7 +67,7 @@ Lean: `Equiv.Perm.card_of_cycleType` and `Equiv.Perm.card_of_cycleType_mul_eq` c
 
 **Example P3.10.28.** For $n = 6$ the type $3^2$ has $720/(9 \cdot 2) = 40$ permutations: two disjoint $3$-cycles can be chosen in $\binom63/2 = 10$ ways, and each $3$-cycle on a given set has $2$ orientations, $10 \cdot 4 = 40$.
 
-Summing the theorem over all types gives the cycle index of the symmetric group in closed form, and then a generating function in the extra variable $u$ that collects all $n$ at once. This is the form in which $S_n$ is used for trees.
+Summing the theorem over all types gives the cycle index of the symmetric group in closed form, and then a generating function in the extra variable $u$ that collects all $n$ at once. This is the form in which $S_n$ is used for trees, and it is Theorem P3.6.8 with $u_j = x_j$ and $z = u$, because $Z(S_n) = F_n/n!$.
 
 **Theorem P3.10.29 (the cycle index of the symmetric groups).** The cycle index of $S_n$ acting on $n$ points is
 $$Z(S_n) = \sum_{\substack{c_1, \ldots, c_n \ge 0 \\ c_1 + 2c_2 + \cdots + nc_n = n}}\ \prod_{k=1}^{n} \frac{1}{c_k!}\Bigl(\frac{x_k}{k}\Bigr)^{c_k},$$
