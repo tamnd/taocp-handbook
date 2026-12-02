@@ -4,16 +4,16 @@ sources: [Knu97]
 requires: [P0.1]
 level: guide
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## The rating scale
 
-Each exercise of TAOCP has a rating, a number from 00 to 50 in square brackets before the text. The rating estimates the time that a prepared reader needs. The scale grows roughly like a logarithm: each step of ten points multiplies the time by a large factor.
+Every exercise of TAOCP carries a rating, a number from 00 to 50 printed in square brackets before its text, and the rating estimates how long a prepared reader will need. The scale is not linear. It behaves roughly like a logarithm of the time, so ten points do not add a fixed amount of work but multiply it by a large factor, and the difference between 20 and 30 is far greater than the difference between 0 and 10.
 
 ### The six bands
 
-The handbook reads the scale in six bands. The words are those of the handbook. Read Knuth's own description in the Notes on the Exercises.
+It helps to read the scale in bands of ten. The table describes the six bands in the handbook's words; Knuth's own description is in the Notes on the Exercises.
 
 | Band | What it asks of you | Time for a prepared reader |
 |---|---|---|
@@ -24,28 +24,28 @@ The handbook reads the scale in six bands. The words are those of the handbook. 
 | 40 to 49 | Do a large piece of work, of the size of a course project. | days or weeks |
 | 50 | Solve a research problem that was open when the book was printed. | unknown |
 
-A rating between two bands means something between them. A rating of 17 is a little easier than an average exercise. A rating of 23 is a little harder.
+Inside a band the rating still carries information: an exercise rated 17 should be a little easier than a typical exercise of its band, and one rated 23 a little harder than its band's typical exercise.
 
-**Example P0.2.1.** Exercise 1.2.6-1 has the rating 00. It asks for a value that you read from a definition. If you need more than a few seconds, read the definition again.
+**Example P0.2.1.** The lowest band is meant to be answered on sight. Exercise 1.2.6-1, rated 00, asks for a value that can be read off a definition; if it takes more than a few seconds, the definition has not yet been absorbed and is worth reading again.
 
-**Example P0.2.2.** Exercise 1.2.3-15 has the rating M22. It is an average exercise with a mathematical side. Plan for about twenty minutes, and expect to use one method of the section, not a new idea.
+**Example P0.2.2.** A rating in the twenties is the common case. Exercise 1.2.3-15, rated M22, is a typical exercise of that band with a mathematical side: plan for about twenty minutes, and expect to use one method that the section has just shown, not a new idea.
 
 ### The last digit
 
-The last digit of a rating carries a second message. A rating that ends in 5, such as 25, asks for more insight. A rating just below it, such as 24, asks for more routine work. So an exercise rated 24 can take longer than one rated 25, but the one rated 25 needs a better idea.
+The last digit of a rating carries a second, finer message. A rating that ends in 5, such as 25, signals an exercise that rewards insight, while a rating just below it, such as 24, signals one that asks mostly for steady work. So an exercise rated 24 can take longer than one rated 25, even though the 25 needs the better idea.
 
-**Example P0.2.3.** Two exercises in the same section have the ratings M24 and M25. The first may be a long computation with a clear plan. The second may be short once you see the trick. Give the first steady work. Give the second time to think before you write.
+**Example P0.2.3.** Suppose that one section has two exercises rated M24 and M25. The first may be a long computation whose plan is clear from the start, and the second may be short once you see the trick. They call for different habits: give the first steady work, and give the second time to think before you write anything.
 
 ### Research problems
 
-A rating of 50 marks a problem that was open when the book was printed. In Volume 1, a rating of 46 to 49 also marks an open problem, and the number grows with the number of attacks that the problem has resisted. When a reader solves a problem of this kind, its rating can fall in a later printing.
+At the top of the scale the rating stops measuring time. A rating of 50 marks a problem that was unsolved when the book was printed, and in Volume 1 ratings from 46 to 49 also mark open problems, with the number growing as the problem resists more attacks. When someone solves such a problem, its rating can fall in a later printing.
 
-The map of the project treats every exercise rated 46 to 50 as a candidate for the kind K9, research (Section 2.5). The research list of the project records the state of each one, because some were solved after the printing (spec 07.6).
+The map of the project therefore treats every exercise rated 46 to 50 as a candidate for the kind K9, research (Section 2.5). Some of these problems were solved after the printing, so the research list of the project records the current state of each one (spec 07.6).
 
-**Example P0.2.4.** Volume 1 used Fermat's Last Theorem as its sample of a problem rated HM45 (exercise V1-NE-4 in the numbering of spec 07.5). The theorem was proved in 1995. So a rating is a statement about the state of knowledge at a date, not a fixed fact.
+**Example P0.2.4.** A high rating records the state of knowledge at a date. Volume 1 used Fermat's Last Theorem as its sample of a problem rated HM45 (exercise V1-NE-4 in the numbering of spec 07.5), and the theorem was proved in 1995.
 
 ### A rating is a guess
 
-Knuth says plainly that ratings are estimates. A problem that is easy for one reader is hard for another. Also, the rating is for a reader with pencil and paper. A rating of 20 can mean a hard proof in Lean, and a rating of 40 can mean a short computation by machine (spec 03.6). Use the rating as a guide for your plan, not as a judgement of your ability.
+Knuth says plainly that ratings are estimates, and that a problem easy for one reader is hard for another. A rating also assumes pencil and paper: an exercise rated 20 can be a hard proof in Lean, and one rated 40 can be a short computation by machine (spec 03.6). Use a rating to plan your time, then, and never to judge your ability.
 
-**Example P0.2.5.** An exercise rated 20 asks for a count that you can get by a short argument. A friend writes a ten-line program, runs all cases up to $n = 10$, and guesses the formula. The guess is not a proof, but it tells your friend what to prove. The rating does not change, but the path does.
+**Example P0.2.5.** Different tools change the cost of the same exercise without changing its rating. Take an exercise rated 20 that asks for a count which a short argument gives. A friend writes a ten-line program, runs all cases up to $n = 10$ and guesses the formula. The guess is not a proof, but it tells the friend exactly what to prove; the rating is the same for both of you, and only the paths differ.

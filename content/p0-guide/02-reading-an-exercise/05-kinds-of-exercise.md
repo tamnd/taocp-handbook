@@ -4,12 +4,12 @@ sources: [Knu97]
 requires: [P0.1]
 level: guide
 status: drafted
-drafted_by: writer@claude-opus-5-5
+drafted_by: writer@claude-sonnet-5-5
 reviewed_by: []
 ---
 ## The kinds of exercise
 
-The map of the project gives each exercise a kind (spec 06.3). The kind says what the exercise asks you to produce: a proof, a value, an estimate, an algorithm, a program, an analysis, a computation, or the state of a research problem. The kind also fixes the form of the Lean statement. Chapter 4 shows these forms. This section says what each kind means for you as a reader.
+Two exercises with the same rating and the same marker can still ask for different things: one wants a proof, another a program, a third a number. It pays to know which before you start, so the map of the project gives every exercise a kind (spec 06.3). The kind says what you are to produce, whether a proof, a value, an estimate, an algorithm, a program, an analysis, a computation, or the state of a research problem. It also fixes the form of the exercise's Lean statement, which Chapter 4 shows; for the reader, it says what a finished answer looks like.
 
 ### The ten kinds
 
@@ -26,30 +26,30 @@ The map of the project gives each exercise a kind (spec 06.3). The kind says wha
 | K9 research | solve an open problem | the state of the problem | a dated survey of what is known |
 | informal | discuss, recall history, give an opinion | a short text | none |
 
-A multi-part exercise has one kind for each part. "Write a program, then find its running time" has two parts: K6 for the program and K7 for the time.
+An exercise in several parts has a kind for each part. "Write a program, then find its running time" has two: K6 for the program and K7 for the time.
 
-**Example P0.2.21.** "Prove eq. (17) of the section" is K1. You hand in a proof. You can check each line of it, and you can test the identity for small values.
+**Example P0.2.21.** The kind K1 is the most familiar. "Prove eq. (17) of the section" asks for a proof, and you can check your answer in two ways: each line must follow from the one before, and the identity must hold when you substitute small values.
 
-**Example P0.2.22.** "Find a closed form for a sum" is K3. Your answer is a formula. A closed form may use powers, factorials, binomial coefficients, harmonic and Fibonacci numbers, floors and ceilings, and logarithms. A sum of $n$ terms is not a closed form of a sum of $n$ terms. The fidelity check F4 tests this for the Lean answer (spec 06.6).
+**Example P0.2.22.** The kind K3 raises the question of what counts as an answer. "Find a closed form for a sum" wants a formula, and a closed form may use powers, factorials, binomial coefficients, harmonic and Fibonacci numbers, floors and ceilings, and logarithms. A sum of $n$ terms, however neatly rewritten, is not a closed form of a sum of $n$ terms, and the fidelity check F4 tests exactly this for the Lean answer (spec 06.6).
 
 ### What the kind means for your plan
 
-The kind tells you what a finished answer looks like. Decide this before you start.
-- For K1 and K2, the work is a proof. Start from the definitions.
-- For K3 and K7, the work is a computation and a proof. Start from small cases.
-- For K4, the work is an estimate. Find the exact value first when you can, then the main term.
-- For K5 and K6, the work is a design. Write the invariant before the code.
-- For K8, the work is a program. Plan how a second person can check its output.
-- For K9, the work is reading. Find what is known before you try anything.
+Since the kind says what the finished answer looks like, it also suggests where to begin.
+- For K1 and K2 the work is a proof. Start from the definitions.
+- For K3 and K7 the work is a computation and a proof. Start from small cases.
+- For K4 the work is an estimate. Find the exact value first when you can, then the main term.
+- For K5 and K6 the work is a design. Write the invariant before the code.
+- For K8 the work is a program. Plan how a second person can check its output.
+- For K9 the work is reading. Find what is known before you try anything.
 
-**Example P0.2.23.** An exercise asks for an algorithm that lists all subsets of a set in constant time per subset. This is K5. The cost bound is part of the task. A method that takes time $n$ for each subset does not solve it, even if it lists all subsets.
+**Example P0.2.23.** In a K5 exercise the cost is part of the question. An exercise that asks for an algorithm listing all subsets of a set in constant time per subset is not solved by a method that spends time $n$ on each subset, even though that method lists every subset correctly.
 
-**Example P0.2.24.** An exercise asks for the mean number of times a step runs, over all $n!$ orders of the input. This is K7. Compute the average for $n = 1$, 2 and 3 by listing all orders. For $n = 3$ there are only 6 orders. Your formula must give these three averages.
+**Example P0.2.24.** In a K7 exercise the small cases can be done exhaustively. For the mean number of times a step runs over all $n!$ orders of the input, compute the average for $n = 1$, 2 and 3 by listing every order, only 6 of them for $n = 3$; any formula you derive must reproduce those three averages.
 
 ### Informal exercises
 
-An exercise is informal when it has no formal content: an opinion, a question of history, or a request to run a program on your own computer. The map accepts the kind informal only when two people agree that no faithful statement exists. The handbook gives an answer in words for each one.
+A few exercises have no formal content at all: they ask for an opinion, a point of history, or a run of a program on your own computer. The map accepts the kind informal only when two people agree that no faithful formal statement exists, and the handbook answers each such exercise in words.
 
-**Example P0.2.25.** An exercise that asks which algorithm of a chapter you find most surprising is informal. The handbook gives a short discussion, and you write your own answer.
+**Example P0.2.25.** An exercise that asks which algorithm of a chapter you find most surprising is informal. The handbook offers a short discussion, but the answer that matters is your own.
 
-**Example P0.2.26.** An exercise that asks about the speed of "your computer" usually has a formal core about MIX or MMIX. The map takes that core, so the exercise is K6 or K7, not informal.
+**Example P0.2.26.** The test for informal is strict, and an exercise that sounds informal often is not. One that asks about the speed of "your computer" usually has a formal core about MIX or MMIX; the map takes that core, and the exercise becomes K6 or K7 instead of informal.
