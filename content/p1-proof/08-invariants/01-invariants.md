@@ -13,11 +13,11 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-To prove something about a loop one has to say what the loop looks like at a given moment. 
+To prove something about a loop one has to say what the loop looks like at a given moment, and the values of its variables settle that.
 
 **Definition P1.8.1 (state and pass).** The *state* of a computation is the list of the values of its variables. A loop of the form *while $B$ do $S$* tests the condition $B$ on the state. If $B$ is true, the body $S$ runs, which is one *pass*, and the test is made again on the new state. If $B$ is false, the loop *exits*. Write $s_0$ for the state before the first pass, and $s_k$ for the state after $k$ passes.
 
-What can be stated, since the passes cannot be listed, is a property of the state that survives one pass.
+The passes cannot be listed, so what can be stated is a property of the state that survives one pass.
 
 **Definition P1.8.2 (invariant).** A statement $I$ about the state is an *invariant* of the loop if two conditions hold. First, $I$ is true of $s_0$ (initialization). Second, for every state $s$ such that $I(s)$ and $B(s)$ are true, the state $s'$ after one pass has $I(s')$ true (maintenance).
 
