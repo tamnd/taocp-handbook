@@ -59,7 +59,7 @@ Lean: `Real.one_add_rpow_hasFPowerSeriesOnBall_zero` in Mathlib, which says that
 
 ### Proof
 
-**The half-integer values.** For $k \ge 0$, the numerator of $\binom{-1/2}{k}$ is
+The half-integer values of Theorem P2.6.53 come from a product of odd numbers. For $k \ge 0$, the numerator of $\binom{-1/2}{k}$ is
 $$\left( -\frac12 \right)\left( -\frac32 \right) \cdots \left( -\frac{2k - 1}{2} \right) = \left( -\frac12 \right)^{k} \cdot 1 \cdot 3 \cdots (2k - 1).$$
 The product of the odd numbers is $(2k)!/(2^k k!)$, since $(2k)!$ is the product of the odd numbers up to $2k - 1$ and the even numbers $2 \cdot 4 \cdots 2k = 2^k k!$. Divide by $k!$:
 $$\binom{-1/2}{k} = \left( -\frac12 \right)^{k} \frac{(2k)!}{2^k\,k!\,k!} = \left( -\frac14 \right)^{k} \binom{2k}{k}.$$
@@ -67,11 +67,11 @@ For $\binom{1/2}{k}$ with $k \ge 1$, use absorption at the other end (eq. 1.2.6(
 $$\binom{1/2}{k} = \frac{-1}{2k - 1} \cdot \frac{(-1)^k}{4^k}\binom{2k}{k} = \frac{(-1)^{k-1}}{4^k (2k - 1)}\binom{2k}{k}.$$
 For $k = 0$ the formula gives $\frac{-1}{-1} \cdot 1 = 1 = \binom{1/2}{0}$, so it holds for $k = 0$ too.
 
-**The series for a negative integer exponent.** Multiplying by $1 - x$ lowers the exponent by one, and that is the induction. Put $a_{n,k} = \binom{n + k - 1}{k}$ for $n \ge 1$ and $k \ge 0$, and $a_{n,-1} = 0$. For fixed $n$, $a_{n,k}$ is a polynomial in $k$ of degree $n - 1$, so the series $S_n(x) = \sum_{k \ge 0} a_{n,k} x^k$ converges for $|x| < 1$ by the ratio test (the ratio of two terms tends to $|x|$). Use induction on $n$. For $n = 1$, $a_{1,k} = 1$, and $S_1(x) = 1/(1 - x)$ is the geometric series. For the step, the addition formula gives $a_{n+1,k} - a_{n+1,k-1} = \binom{n+k}{k} - \binom{n+k-1}{k-1} = \binom{n+k-1}{k} = a_{n,k}$ for all $k \ge 0$. Two convergent series can be subtracted term by term, so
+In the series of Theorem P2.6.54, multiplying by $1 - x$ lowers the exponent by one, and that is the induction. Put $a_{n,k} = \binom{n + k - 1}{k}$ for $n \ge 1$ and $k \ge 0$, and $a_{n,-1} = 0$. For fixed $n$, $a_{n,k}$ is a polynomial in $k$ of degree $n - 1$, so the series $S_n(x) = \sum_{k \ge 0} a_{n,k} x^k$ converges for $|x| < 1$ by the ratio test (the ratio of two terms tends to $|x|$). Use induction on $n$. For $n = 1$, $a_{1,k} = 1$, and $S_1(x) = 1/(1 - x)$ is the geometric series. For the step, the addition formula gives $a_{n+1,k} - a_{n+1,k-1} = \binom{n+k}{k} - \binom{n+k-1}{k-1} = \binom{n+k-1}{k} = a_{n,k}$ for all $k \ge 0$. Two convergent series can be subtracted term by term, so
 $$(1 - x)\,S_{n+1}(x) = \sum_{k \ge 0} a_{n+1,k} x^k - \sum_{k \ge 0} a_{n+1,k-1} x^k = \sum_{k \ge 0} a_{n,k} x^k = S_n(x) = \frac{1}{(1 - x)^n}.$$
 Divide by $1 - x$. The second form follows from the first by putting $-x$ for $x$ and using the theorem on a negative integer upper index, since $\binom{n+k-1}{k}(-x)^k = \binom{-n}{k}x^k$.
 
-**The polynomial argument at work.** Section 6.3 gave a counting proof of trinomial revision for natural $r$ only, and the polynomial argument extends it. For fixed integers $m$ and $k$, both sides $\binom{r}{m}\binom{m}{k}$ and $\binom{r}{k}\binom{r-k}{m-k}$ are polynomials in $r$. They agree at each natural number $r$, so they agree for every real $r$. The same argument turns the counting proof of the addition formula into a proof for every real $r$. It cannot reach symmetry, $\binom{n}{k} = \binom{n}{n - k}$, because $n$ occurs in the lower index on the right, and that is why symmetry fails for negative $n$.
+To see the polynomial argument at work, recall that Section 6.3 gave a counting proof of trinomial revision for natural $r$ only, and the polynomial argument extends it. For fixed integers $m$ and $k$, both sides $\binom{r}{m}\binom{m}{k}$ and $\binom{r}{k}\binom{r-k}{m-k}$ are polynomials in $r$. They agree at each natural number $r$, so they agree for every real $r$. The same argument turns the counting proof of the addition formula into a proof for every real $r$. It cannot reach symmetry, $\binom{n}{k} = \binom{n}{n - k}$, because $n$ occurs in the lower index on the right, and that is why symmetry fails for negative $n$.
 
 ### Examples
 
@@ -110,7 +110,7 @@ Exercises 1 and 2 compute values from the definition and check them against the 
 
 Mathlib has the binomial series in a formal and an analytic form. The formal series has the coefficients `Ring.choose r k`, obeys the rule $(1 + x)^{r+s} = (1 + x)^r(1 + x)^s$, and reduces to the finite sum for natural $r$. The analytic form is a series of multilinear maps with radius of convergence $1$ when the exponent is not natural, and Mathlib proves that for a real exponent its sum is $(1 + x)^a$ on the unit ball and gives the series of $1/(1 - x)^a$ as well.
 
-TAOCP's own symbol is defined through a polynomial, so the polynomial argument applies to it directly: an identity between polynomials in $r$ that holds for natural $r$, where the bridge to `Nat.choose` reduces it, holds for every $r$. The half-integer values and the series of this section are not yet proved for the symbol.
+TAOCP's own symbol is defined through a polynomial, so the polynomial argument applies to it directly: an identity between polynomials in $r$ that holds for natural $r$, where the bridge to `Nat.choose` reduces it, holds for every $r$. The half-integer values and the series of this section are not yet stated for the symbol.
 
 ### Notes and history
 

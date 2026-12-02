@@ -13,9 +13,9 @@ reviewed_by: []
 
 ### Statement
 
-Every count of choices in the later volumes starts from one question: in how many ways can objects be put in a row? Answering it produces the factorial $n!$ and the falling power $n^{\underline{k}}$ of Section 3.1, which are eqs. 1.2.5(1) to 1.2.5(6) of TAOCP, and it gives a way to bound $n!$ using nothing but products and inequalities. The sharp estimate, Stirling's approximation (eq. 1.2.5(7)), needs calculus and is in P5.
+Most counts of choices in the later volumes start from one question: in how many ways can objects be put in a row? Answering it produces the factorial $n!$ and the falling power $n^{\underline{k}}$ of Section 3.1, which are eqs. 1.2.5(1) to 1.2.5(6) of TAOCP, and it gives a way to bound $n!$ using nothing but products and inequalities. The sharp estimate, Stirling's approximation (eq. 1.2.5(7)), needs calculus and is in P5.
 
-**Definition P2.6.1 (permutation).** A permutation of $n$ distinct objects is an arrangement of all of them in a row. Two permutations are equal when they have the same object in each place.
+**Definition P2.6.1 (permutation).** A permutation of $n$ distinct objects is a row in which each of them appears exactly once. Two permutations are equal when they have the same object in each place.
 
 **Example P2.6.2.** The permutations of the three letters $a$, $b$, $c$ are
 $$abc, \quad acb, \quad bac, \quad bca, \quad cab, \quad cba.$$
@@ -64,9 +64,9 @@ Lean: `Nat.factorial_le_pow` (the bound $n! \le n^n$) in Mathlib; the other thre
 
 ### Proof
 
-**Two ways to build all permutations.** The count above builds a permutation from left to right. A second construction, which builds permutations of $n$ from those of $n - 1$, pays off in later volumes. Take a permutation of $1, \dots, n - 1$, and insert the number $n$ into one of the $n$ gaps: before the first entry, between two entries, or after the last. Each permutation of $1, \dots, n$ arises exactly once: remove $n$ from it, and the rest is the permutation of $1, \dots, n - 1$ that it came from, while the place of $n$ tells which gap was used. So the number $P_n$ of permutations satisfies $P_n = n P_{n-1}$ with $P_1 = 1$, and $P_n = n!$ again. For $n = 3$, the permutation $1\,2$ gives $3\,1\,2$, $1\,3\,2$, $1\,2\,3$, and $2\,1$ gives $3\,2\,1$, $2\,3\,1$, $2\,1\,3$.
+There are two ways to build all permutations. The count above builds a permutation from left to right; a second construction, which builds permutations of $n$ from those of $n - 1$, pays off in later volumes. Take a permutation of $1, \dots, n - 1$, and insert the number $n$ into one of the $n$ gaps: before the first entry, between two entries, or after the last. Each permutation of $1, \dots, n$ arises exactly once: remove $n$ from it, and the rest is the permutation of $1, \dots, n - 1$ that it came from, while the place of $n$ tells which gap was used. So the number $P_n$ of permutations satisfies $P_n = n P_{n-1}$ with $P_1 = 1$, and $P_n = n!$ again. For $n = 3$, the permutation $1\,2$ gives $3\,1\,2$, $1\,3\,2$, $1\,2\,3$, and $2\,1$ gives $3\,2\,1$, $2\,3\,1$, $2\,1\,3$.
 
-**The bounds.** The factors of $n!$ range from $1$ to $n$, and the product of two numbers with a fixed sum is smallest when they are far apart and largest when they are equal. So pair the factors from the two ends. Write
+The bounds of Theorem P2.6.12 come from pairing factors. The factors of $n!$ range from $1$ to $n$, and the product of two numbers with a fixed sum is smallest when they are far apart and largest when they are equal. So pair the factors from the two ends. Write
 $$(n!)^2 = \prod_{k=1}^{n} k \cdot \prod_{k=1}^{n} (n + 1 - k) = \prod_{k=1}^{n} k(n + 1 - k).$$
 Each factor $k(n + 1 - k)$ lies between $n$ and $((n + 1)/2)^2$. For the lower end,
 $$k(n + 1 - k) - n = (k - 1)(n - k) \ge 0, \qquad 1 \le k \le n.$$

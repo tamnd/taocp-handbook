@@ -13,9 +13,9 @@ reviewed_by: []
 
 ### Statement
 
-A sum of binomial coefficients that looks hopeless is often one or two identities away from a closed form, and a handful of identities does most of that work: TAOCP lists them as eqs. 1.2.6(7) to 1.2.6(14) and 1.2.6(17) to 1.2.6(20). Most hold for every real upper index $r$ and every integer lower index $k$. Each proof below is algebra on the definition of Section 6.2,
+A sum of binomial coefficients that looks hopeless is often one or two identities away from a closed form. TAOCP lists the identities that do most of this work as eqs. 1.2.6(7) to 1.2.6(14) and 1.2.6(17) to 1.2.6(20). Most hold for every real upper index $r$ and every integer lower index $k$. Each proof below is algebra on the definition of Section 6.2,
 $$\binom{r}{k} = \frac{r^{\underline{k}}}{k!} \quad (k \ge 0), \qquad \binom{r}{k} = 0 \quad (k < 0),$$
-together with the rule $r^{\underline{k+1}} = r^{\underline{k}}(r - k) = r\,(r - 1)^{\underline{k}}$ of Section 3.1. Each theorem states its range, and outside that range an identity can be false.
+together with the rule $r^{\underline{k+1}} = r^{\underline{k}}(r - k) = r\,(r - 1)^{\underline{k}}$ of Section 3.1. Each theorem states its range; outside it an identity can fail.
 
 The first two identities move a factor between the upper and lower indices.
 
@@ -124,23 +124,23 @@ Lean: `Nat.choose_mul` in Mathlib, for natural numbers $s \le k$ in the form $\b
 
 ### Proof
 
-**Parallel summation.** Use induction on $n$. For $n = 0$, both sides are $\binom{r}{0} = 1$. Assume the identity for $n - 1$. Then
+For parallel summation, induct on $n$. For $n = 0$, both sides are $\binom{r}{0} = 1$. Assume the identity for $n - 1$. Then
 $$\sum_{k=0}^{n} \binom{r + k}{k} = \binom{r + n}{n - 1} + \binom{r + n}{n} = \binom{r + n + 1}{n},$$
 by the addition formula with upper index $r + n + 1$. The identity is true for every real $r$, because the addition formula is. In Pascal's triangle the sum adds the entries of a diagonal, and the result is the entry just below the last one.
 
-**Upper summation.** Use induction on $n$. For $n = 0$ the left side is $\binom{0}{m}$, which is $1$ for $m = 0$ and $0$ for $m \ge 1$, and so is $\binom{1}{m+1}$. Assume the identity for $n - 1$. Then
+Upper summation yields to the same induction. For $n = 0$ the left side is $\binom{0}{m}$, which is $1$ for $m = 0$ and $0$ for $m \ge 1$, and so is $\binom{1}{m+1}$. Assume the identity for $n - 1$. Then
 $$\sum_{k=0}^{n} \binom{k}{m} = \binom{n}{m + 1} + \binom{n}{m} = \binom{n + 1}{m + 1}.$$
 A counting proof classifies subsets by their largest element: an $(m + 1)$-subset of $\{0, 1, \dots, n\}$ has a largest element $k$, and the other $m$ elements form an $m$-subset of $\{0, \dots, k - 1\}$, of which there are $\binom{k}{m}$ for each $k$. The hypothesis $m \ge 0$ is needed: for $m = -1$ the left side is $0$ and the right side is $\binom{n+1}{0} = 1$.
 
-Upper summation also follows from parallel summation. Put $r = m$ and sum $\binom{m + j}{j} = \binom{m + j}{m}$ for $0 \le j \le n - m$; by symmetry, this is the sum of $\binom{k}{m}$ for $m \le k \le n$.
+Upper summation also follows from parallel summation with $r = m$ and $n - m$ in place of $n$, when $n \ge m$. By symmetry the terms $\binom{m + j}{j} = \binom{m + j}{m}$ for $0 \le j \le n - m$ are the $\binom{k}{m}$ for $m \le k \le n$, and the right side is $\binom{n + 1}{n - m} = \binom{n + 1}{m + 1}$. For $n < m$ both sides are $0$.
 
-**The binomial theorem.** Use induction on $n$. For $n = 0$ both sides are $1$, by the rule $x^0 = y^0 = 1$. Assume the theorem for $n - 1$. Then
+The binomial theorem also follows by induction on $n$. For $n = 0$ both sides are $1$, by the rule $x^0 = y^0 = 1$. Assume the theorem for $n - 1$. Then
 $$(x + y)^n = (x + y)\sum_{k} \binom{n - 1}{k} x^k y^{n-1-k} = \sum_{k} \binom{n - 1}{k - 1} x^k y^{n-k} + \sum_{k} \binom{n - 1}{k} x^k y^{n-k}.$$
 In the first sum the index was shifted from $k$ to $k - 1$. By the addition formula, the two coefficients of $x^k y^{n-k}$ add up to $\binom{n}{k}$. The sums run over all integers $k$; only $0 \le k \le n$ give nonzero terms, so no term $y^{-1}$ occurs. The proof uses $xy = yx$, which is why the theorem needs a commutative ring.
 
-A counting proof: expand the product of $n$ factors $(x + y)$. Each term picks $x$ from some of the factors and $y$ from the others. The terms with $x$ from exactly $k$ factors give $x^k y^{n-k}$, and there are $\binom{n}{k}$ ways to choose those $k$ factors.
+A counting proof expands the product of $n$ factors $(x + y)$. Each term picks $x$ from some of the factors and $y$ from the others. The terms with $x$ from exactly $k$ factors give $x^k y^{n-k}$, and there are $\binom{n}{k}$ ways to choose those $k$ factors.
 
-**Trinomial revision.** If $k < 0$, both sides are $0$, since $\binom{m}{k} = \binom{r}{k} = 0$. If $m < k$, then $m - k < 0$, so the right side is $0$. The left side is $0$ too: if $m < 0$, then $\binom{r}{m} = 0$; if $0 \le m < k$, then $\binom{m}{k} = 0$. Now let $0 \le k \le m$. The factors $m^{\underline{k}}$ and $k!$ give $\binom{m}{k} = m!/(k!(m - k)!)$. Also $r^{\underline{m}} = r^{\underline{k}}\,(r - k)^{\underline{m-k}}$, since the first $k$ factors of $r^{\underline{m}}$ form $r^{\underline{k}}$ and the next $m - k$ factors start at $r - k$. So
+In trinomial revision, if $k < 0$, both sides are $0$, since $\binom{m}{k} = \binom{r}{k} = 0$. If $m < k$, then $m - k < 0$, so the right side is $0$. The left side is $0$ too: if $m < 0$, then $\binom{r}{m} = 0$; if $0 \le m < k$, then $\binom{m}{k} = 0$. Now let $0 \le k \le m$. The factors $m^{\underline{k}}$ and $k!$ give $\binom{m}{k} = m!/(k!(m - k)!)$. Also $r^{\underline{m}} = r^{\underline{k}}\,(r - k)^{\underline{m-k}}$, since the first $k$ factors of $r^{\underline{m}}$ form $r^{\underline{k}}$ and the next $m - k$ factors start at $r - k$. So
 $$\binom{r}{m}\binom{m}{k} = \frac{r^{\underline{m}}}{m!}\cdot\frac{m!}{k!\,(m - k)!} = \frac{r^{\underline{k}}}{k!}\cdot\frac{(r - k)^{\underline{m-k}}}{(m - k)!} = \binom{r}{k}\binom{r - k}{m - k}.$$
 For natural $r$ there is also a counting proof. Both sides count pairs $(A, B)$ with $B \subseteq A \subseteq S$, $|S| = r$, $|A| = m$ and $|B| = k$. The left side chooses $A$ first and then $B$ inside $A$. The right side chooses $B$ first and then the $m - k$ other elements of $A$ outside $B$.
 
@@ -162,7 +162,7 @@ Directly: $0 + 5 + 20 + 30 + 20 + 5 = 80$.
 
 ### Exercises
 
-Exercises 1, 2, 3, 6 and 8 apply one identity each and can be checked directly. Exercise 4 expands $k^3$ as the proof of the sum of squares expands $k^2$. Exercise 5 combines absorption with the alternating row sum, and Exercise 7 asks for one identity by algebra and by counting, the best test of the proof of trinomial revision.
+Exercises 1, 2, 3, 6 and 8 apply one identity each, and Exercise 5 two. Exercise 4 expands $k^3$ as the proof of the sum of squares expands $k^2$. Exercise 7 asks for one identity by algebra and by counting, the best test of the proof of trinomial revision.
 
 1. [M12] Evaluate $\sum_{k} k\binom{8}{k}$ by absorption, and check the result against the direct sum.
 2. [M10] Evaluate $\sum_{k=0}^{10} \binom{k}{3}$ in closed form.
@@ -177,10 +177,10 @@ Exercises 1, 2, 3, 6 and 8 apply one identity each and can be checked directly. 
 
 For natural numbers every identity of this section is in Mathlib: absorption, the addition formula, both summations, the binomial theorem for commuting elements, both row sums, the alternating partial sums and trinomial revision. For a general upper index Mathlib covers the addition formula and the negation of the upper index, with a natural lower index.
 
-For TAOCP's own symbol, with an integer lower index, these identities are not yet proved; each needs the algebra above for $k \ge 0$, done on the defining polynomial, while $k < 0$ is immediate.
+For TAOCP's own symbol, with an integer lower index, these identities are not yet stated; for $k \ge 0$ each needs the algebra above, and $k < 0$ is immediate.
 
 ### Notes and history
 
 Upper and parallel summation are old: special cases, such as sums of triangular numbers, appear in Greek and Indian arithmetic. Pascal's treatise of 1654 proves several of them by induction, and it is one of the first texts to state induction as a method of proof. The name trinomial revision is from GKP94. The binomial theorem for natural exponents was known in the Islamic world and in China long before Isaac Newton, who extended it to fractional exponents around 1665; Section 6.4 treats that extension.
 
-The table of identities in Section 1.2.6 of TAOCP is meant to be used as a toolbox, and GKP94 Section 5.2 advises which tool to try first. A good rule is to bring the lower index to a simple form with symmetry or negation, to move factors out with absorption, and only then to sum.
+The identities of Section 1.2.6 of TAOCP form a toolbox, and GKP94 Section 5.2 advises which tool to try first. A good rule is to bring the lower index to a simple form with symmetry or negation, to move factors out with absorption, and only then to sum.
