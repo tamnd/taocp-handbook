@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.14 - 2026-12-02
+
 ### Fixed
 - C6 6.5: a formula in the proof on superimposed codes put math inside text inside math, which the site could not render.
 - X3: audit of Section 5.5 (the answer to 2 checked against the sample runs of Table 1, which show that the formula for multiple list insertion leaves out overhead; the redundant comparison of Algorithm 5.2.2Q shown on every input in 4, with the table recomputed and smallest examples for each method; the open status of 5 with exact sources, including the skewed-key rule of the Sort Benchmark; the checks of 3 rerun with exhaustive merges; copied wording removed from the tasks of 1 and 5).
