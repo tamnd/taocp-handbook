@@ -133,7 +133,7 @@ The polynomial $B_m(x)$ is the "umbral" power $(x + B)^m$, where after expansion
 
 *Proof that the two forms agree.* The series of $e^{xz}$ is $\sum_j x^j z^j/j!$. Multiply it by the series of Definition C1.1.2.11.2.4. The coefficient of $z^m/m!$ in the Cauchy product is $\sum_{j+k=m} \frac{m!}{j!\,k!} x^j B_k = \sum_k \binom mk B_k x^{m-k}$. $\square$
 
-The properties of the polynomials that the proof of Euler's formula uses are collected in one theorem.
+Everything that the proof of Euler's formula needs to know about these polynomials follows from the two definitions, by differentiating the sum or by comparing generating functions.
 
 **Theorem C1.1.2.11.2.9 (the properties of $B_m(x)$, TAOCP eq. 1.2.11.2(9)).** For every $m \ge 0$:
 
@@ -393,7 +393,7 @@ $$\ln \Gamma(x + s) = \bigl(x + s - \tfrac12\bigr)\ln x - x + \tfrac12 \ln 2\pi 
 
 Node: none
 
-For $s = 0$ the sum has the terms $k = j + 1$ of Theorem C1.1.2.11.2.21, so this is the same series, and for $s \ne 0$ the numbers $B_{j+1}$ are replaced by the polynomials $B_{j+1}(s)$. The theorem is the tool of Lemma C1.1.2.11.1.20, which turns it into the expansion of $\Gamma(x + s)/\Gamma(x)$ in powers of $1/x$. For $s = 0.3$ and $x = 10$ the errors with $m = 1, 2, 3, 5$ are $-6.9 \cdot 10^{-5}$, $1.0 \cdot 10^{-6}$, $1.1 \cdot 10^{-7}$ and $-5.6 \cdot 10^{-10}$. Multiplied by $x^{m+1}$ they are $-0.0069$, $0.0010$, $0.0011$ and $-0.00056$, and the scaled errors stay bounded, as the $O$ term requires. At $x = 40$ the scaled errors for $m = 1, 2, 3$ are $-0.0070$, $0.00093$ and $0.0011$, almost unchanged.
+For $s = 0$ the sum has the terms $k = j + 1$ of Theorem C1.1.2.11.2.21, so this is the same series, and for $s \ne 0$ the numbers $B_{j+1}$ are replaced by the polynomials $B_{j+1}(s)$. The theorem is the tool of Lemma C1.1.2.11.1.21, which turns it into the expansion of $\Gamma(x + s)/\Gamma(x)$ in powers of $1/x$. For $s = 0.3$ and $x = 10$ the errors with $m = 1, 2, 3, 5$ are $-6.9 \cdot 10^{-5}$, $1.0 \cdot 10^{-6}$, $1.1 \cdot 10^{-7}$ and $-5.6 \cdot 10^{-10}$. Multiplied by $x^{m+1}$ they are $-0.0069$, $0.0010$, $0.0011$ and $-0.00056$, and the scaled errors stay bounded, as the $O$ term requires. At $x = 40$ the scaled errors for $m = 1, 2, 3, 5$ are $-0.0070$, $0.00093$, $0.0011$ and $-0.00058$, almost unchanged.
 
 *Proof.* The idea is to substitute $y = x + s$ in Theorem C1.1.2.11.2.21 and re-expand, and then to identify the coefficients with the Bernoulli polynomials by differentiating in $s$, because both sides then satisfy the same differential relation in $s$ and agree at $s = 0$.
 
@@ -443,7 +443,7 @@ Exercises 1 and 2 are the foundation: exercise 1 is the recursion of Theorem C1.
 | 1.2.11.2-8 | 23 | M | K4 | not yet stated | X1, 1.2.11.2-8 |
 | 1.2.11.2-9 | 25 | ▶ M | K4 | not yet stated | X1, 1.2.11.2-9 |
 
-The first six can be done with results proved above, and the following remarks say how.
+For several of the exercises the results above give a direct route, and each remark below uses nothing else.
 
 For exercise 2, the derivative rule of Theorem C1.1.2.11.2.9 fixes $B_m(x)$ up to an additive constant, and the condition $B_{m+1}(1) = B_{m+1}(0)$ gives $\int_0^1 B_m(x)\, dx = \frac{B_{m+1}(1) - B_{m+1}(0)}{m+1} = 0$, which fixes the constant. The proof of Theorem C1.1.2.11.2.10 uses exactly these two properties, because the boundary terms of the integration by parts cancel only when $B_{m+1}(1) = B_{m+1}(0)$; a sequence with the first property alone gives a formula with extra terms.
 
