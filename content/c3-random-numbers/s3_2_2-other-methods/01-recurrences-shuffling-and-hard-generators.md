@@ -43,7 +43,7 @@ Node: 3.2.2-thm-quadratic · Lean: not yet stated
 
 The conditions say that $d$ and $a-1$ are even and agree modulo $4$, and that $c$ is odd; for $d=0$ they become the conditions of Theorem 3.2.1.2A for $m=2^k$. The first example above has $c=1$, $d=2$ and $a-1-d=0$, so it is covered. The second has $a-1-d=2$, which is not a multiple of $4$, so the theorem does not apply, and indeed the period is only $4$. The necessity can be tested exhaustively for small $k$: run all $m^3$ triples $(d,a,c)$ modulo $4,8,16,32$ from $X_0=0$. The period is $m$ exactly when the three conditions hold, and the numbers of triples with full period are $4,32,256,2048$.
 
-*Proof.* The conditions are the case $m=2^k$ of exercise 3.2.2-8, and the argument is the content of that exercise; its solution is in X2, Exercise 3.2.2-8. The handbook uses the statement together with the exhaustive count above.
+*Proof.* Sufficiency is the case $m=2^k$ of exercise 3.2.2-8, whose solution is in X2, Exercise 3.2.2-8. Necessity for $k=2,\ldots,5$ is the exhaustive count above.
 
 Quadratic recurrences have a notorious special case, which is also a relative of the middle-square method.
 
@@ -61,7 +61,7 @@ Section 3.2.1 had a state of one number; the next step is to let the sum of two 
 
 Node: 3.2.2-(5) · Lean: not yet stated
 
-These generators keep $2$ and $k+1$ values and are fast because they have no multiplication. The Fibonacci generator fails the tests of Chapter 3.3, so it serves as a bad example, but its period shows what a two-value state can do. For $m=10$ and $(X_0,X_1)=(0,1)$ the terms are $0,1,1,2,3,5,8,3,1,4,5,9,\ldots$ and the pair $(0,1)$ comes back after $60$ steps, six times the modulus. For $m=10$, lag $2$ and start $1,2,3$ the recurrence $X_{n+1}=X_n+X_{n-2}$ gives $1,2,3,4,6,9,3,9,8,1,0,8,9,9,7$.
+These generators keep $2$ and $k+1$ values and are fast because they have no multiplication. The Fibonacci generator fails the tests of Chapter 3.3, so it serves as a bad example, but its period shows what a two-value state can do. The state is a pair, so the period is at most $m^2$, and in practice it exceeds $m$. For $m=10$ and $(X_0,X_1)=(0,1)$ the terms are $0,1,1,2,3,5,8,3,1,4,5,9,\ldots$ and the pair $(0,1)$ comes back after $60$ steps, six times the modulus. For $m=10$, lag $2$ and start $1,2,3$ the recurrence $X_{n+1}=X_n+X_{n-2}$ gives $1,2,3,4,6,9,3,9,8,1,0,8,9,9,7$.
 
 The lag generators with two lags are the useful ones, and their analysis is the main result of the section.
 
@@ -75,7 +75,7 @@ The key is to look at the lowest bit alone. The bit sequence $b_n=X_n \bmod 2$ o
 
 Node: 3.2.2-thm-additive · Lean: not yet stated
 
-This is the reason for the lags. A polynomial of degree $k$ is primitive when $x$ generates the non-zero elements of the field with $2^k$ elements, and a lag pair is good when $P$ has this property. The tables of the book are written with the trinomial $x^k+x^l+1$; exercise 3.2.2-24 shows that the lags $(l,k)$ and $(k-l,k)$ give the same period, so either form may be tested.
+A polynomial of degree $k$ is primitive when $x$ generates the non-zero elements of the field with $2^k$ elements, and a lag pair is good when $P$ has this property. The tables of the book are written with the trinomial $x^k+x^l+1$; exercise 3.2.2-24 shows that the lags $(l,k)$ and $(k-l,k)$ give the same period, so either form may be tested.
 
 For $(l,k)=(2,5)$ the polynomial is $x^5+x^3+1$, whose powers $x^e$ first equal $1$ at $e=31$, so it is primitive. The bit sequence from $3,1,4,1,5$ begins $1,1,0,1,1$ and has period $31$. The periods of $X_n$ modulo $2,4,8,16$ are $31,62,124,248$, that is $2^{e-1}\cdot31$, which is the value that exercise 3.2.2-30 predicts. For lags $(1,4)$ the polynomial $x^4+x^3+1$ is primitive, and the period modulo $16$ is $120=8\cdot15$.
 
@@ -83,7 +83,7 @@ For the lags $(24,55)$, $(38,89)$ and $(30,127)$ of the table below, both $x^k+x
 
 *Proof.* The idea is to turn the shift of a sequence into multiplication in a field. The sequence $b$ satisfies $b_{n+k}=b_{n+k-l}+b_n$, whose characteristic polynomial is $P$. Let $V$ be the set of all sequences over $\mathbb F_2$ that satisfy this recurrence. A sequence of $V$ is determined by $k$ consecutive terms, so $V$ has $2^k$ elements. Let $T$ be the shift, $(Tb)_n=b_{n+1}$, a linear map of $V$ with $P(T)=0$. Because $P$ is primitive it is irreducible; the minimal polynomial of $T$ divides $P$ and has positive degree, so it equals $P$. Hence $F=\mathbb F_2[T]$ is a field with $2^k$ elements, isomorphic to $\mathbb F_2[x]/(P)$ by $T\mapsto x$, and $V$ is a vector space over $F$ with $2^k$ elements, so of dimension $1$. For $b\neq0$ in $V$ and $N\ge1$, $T^Nb=b$ holds iff $(T^N-1)b=0$ iff $T^N=1$ in $F$, because $F$ is a field and $b\ne0$. The order of $T$ in $F^\times$ is the order of $x$ modulo $P$, which is $2^k-1$ because $P$ is primitive. So $T^Nb=b$ iff $(2^k-1)\mid N$, and $b$ has period $2^k-1$. A start with some odd value gives $b\ne0$. Finally $X_n$ reduces to $b_n$ modulo $2$, so the period of $b_n$ divides the period of $X_n$. $\blacksquare$
 
-How far can the lags go? The next block says which pairs are known to work.
+How far can the lags go?
 
 **Table (lags that give a long period modulo 2, TAOCP Table 3.2.2-1).** The book lists pairs $(l,k)$ for which the trinomial $x^k+x^l+1$ is primitive modulo $2$, from $k=55$ up to $k$ in the tens of thousands. The handbook uses three of them, $(24,55)$, $(38,89)$ and $(30,127)$, and refers to the book for the rest.
 
@@ -141,7 +141,7 @@ Node: 3.2.2-(12) · Lean: not yet stated
 
 The point $\infty$ is added so that the map is defined everywhere. The map $x\mapsto (cx+a)/x$ is a fractional linear map with determinant $-a\ne0$, so it permutes the $p+1$ points of the projective line. Hence every inversive sequence is purely periodic, with period at most $p+1$, and a zero is followed by $\infty$ and then by $c$. Exercise 3.2.2-35 shows that many pairs $(a,c)$ give the period $p+1$, and exercise 3.2.2-37 shows that the points have no lattice structure.
 
-Take $p=7$. For $(a,c)=(1,1)$ the sequence from $0$ is $0,\infty,1,2,\ldots$, since $1^{-1}+1=2$. Of the $42$ pairs with $a\ne0$, exactly $12$ give the period $p+1=8$ from $0$, among them $(1,1)$, $(1,4)$, $(2,2)$ and $(4,1)$. For $(a,c)=(2,1)$ the sequence is $0,\infty,1,3,4,5,0$, with period $6$, so a pair can fail to reach the maximum.
+Take $p=7$. For $(a,c)=(1,1)$ the sequence from $0$ is $0,\infty,1,2,\ldots$, since $1^{-1}+1=2$. Of the $42$ pairs with $a\ne0$, exactly $12$ give the period $p+1=8$ from $0$: they are $(1,1)$, $(1,3)$, $(1,4)$, $(1,6)$, $(2,2)$, $(2,3)$, $(2,4)$, $(2,5)$, $(4,1)$, $(4,2)$, $(4,5)$ and $(4,6)$. For $(a,c)=(2,1)$ the sequence is $0,\infty,1,3,4,5,0$, with period $6$, so a pair can fail to reach the maximum.
 
 *Proof.* The map is $x\mapsto c+a/x$ on the projective line. Its inverse is $y\mapsto a/(y-c)$, again defined on the whole line with $y-c=0\mapsto\infty$ and $\infty\mapsto0$. A bijection on a finite set has only cycles, so the sequence is purely periodic. $\blacksquare$
 
@@ -263,7 +263,7 @@ The 24 first outputs are $0,3,9,5,4,8,11,10,15,2,6,13,1,14,0,5,3,7,4,6,11,12,2,9
 
 The invariant is that $V$ holds $k$ numbers produced by $\langle X_n\rangle$ and not yet output, that $Y$ is the last output, and that $0\le Y<m$. A step outputs one table value and replaces it by the next $X$, so every number of $\langle X_n\rangle$ leaves the table in the order that the indices dictate, and each is output once. The cost is one generator step per output, plus a floor and two table accesses; the program below needs four instructions on top of the generator.
 
-The state of the algorithm is the table, the value $Y$ and the phase of $\langle X_n\rangle$, so the output is eventually periodic. For the run above, $X$ has period $16$ and $k=4$, and the output has period $48$, three times the period of $\langle X_n\rangle$. No short formula for this period is known to the handbook.
+The state of the algorithm is the table, the value $Y$ and the phase of $\langle X_n\rangle$, so the output is eventually periodic. For the run above, $X$ has period $16$ and $k=4$, and the output has period $48$, three times the period of $\langle X_n\rangle$.
 
 **Program C3.3.2.2.17 (shuffling in MIX, TAOCP Program 3.2.2-(14)).** The table `V` has $B$ cells, where $B$ is the byte size, and the generator is $X\leftarrow(XB^2+X+1) \bmod w$ with $w=B^5$. The word `Y` holds the previous output. After the code the new output is in `Y`.
 
@@ -379,6 +379,6 @@ None of the results of this section has a Lean statement, so every claim above r
 
 ### Notes and history
 
-The method $X_{n+1}=X_n(X_n+1) \bmod 2^e$ is due to R. R. Coveyou, the lag-$k$ recurrence to Green, Smith and Klem (1959) and the lags $(24,55)$ to Mitchell and Moore (1958). The multiplicative form $(7')$ is due to Marsaglia (1984), the shuffle of Algorithm 3.2.2M to MacLaren and Marsaglia (1965), Algorithm 3.2.2B to Bays and Durham (1976) and the inversive generator to Eichenauer and Lehn (1986). The idea of discarding numbers goes back to J. Todd and O. Taussky Todd (1956), and the scheme that uses $55$ numbers of every $500$ is due to Martin Lüscher (1994). Rule $(16)$ is due to Blum, Blum and Shub (1986), and rule $(17)$, the muddle-square method, to Leonid Levin; the proof that their bits are hard to predict is in Section 3.5. Lagged additive generators pass most of the tests of Section 3.3.2 and fail the birthday spacings test, as exercise 3.3.2-31 shows.
+The method $X_{n+1}=X_n(X_n+1) \bmod 2^e$ is due to R. R. Coveyou, the lag-$k$ recurrence to Green, Smith and Klem (1959) and the lags $(24,55)$ to Mitchell and Moore (1958). The multiplicative form $(7')$ is due to Marsaglia (1984), the shuffle of Algorithm 3.2.2M to MacLaren and Marsaglia (1965), Algorithm 3.2.2B to Bays and Durham (1976) and the inversive generator to Eichenauer and Lehn (1986). The idea of discarding numbers goes back to J. Todd and O. Taussky Todd (1956), and the scheme that uses $55$ numbers of every $500$ is due to Martin Lüscher (1994). Rule $(16)$ is due to Blum, Blum and Shub (1986), and rule $(17)$, the muddle-square method, to Leonid Levin; the proof that their bits are hard to predict is in Section 3.5. Lagged additive generators pass most of the tests of Section 3.3.2, but with small lags such as $(24,55)$ they fail two kinds of test: the birthday spacings test of Section 3.3.2, and random walk tests such as those of Vattulainen, Ala-Nissila and Kankaala, of which exercise 3.3.2-31 analyzes a simple case.
 
 Three things are left to the exercises. The quadratic conditions and the period of Coveyou's sequence are exercises 3.2.2-8 and 3.2.2-9, and the exact period $2^{e-1}(2^k-1)$ of the additive generator is exercise 3.2.2-30, while the text proves only that it is a multiple of $2^k-1$. The criteria for the linear recurrence are proved for irreducible $f$ only.

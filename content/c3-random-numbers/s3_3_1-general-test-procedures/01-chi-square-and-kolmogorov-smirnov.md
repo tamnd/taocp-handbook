@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-A generator is judged by what it does to statistics. A test takes a sample $X_1,\ldots,X_n$ of the generator, computes one number from it, and compares that number with the values the number takes when the sample is truly random. Two statistics underlie almost every test of Section 3.3.2. The chi-square statistic $V$ compares the counts of the sample in $k$ classes with their expected counts, and the Kolmogorov-Smirnov statistics $K_n^+$ and $K_n^-$ compare the empirical distribution function of the sample with a given continuous distribution function. The chapter finds the exact mean of $V$, its limit law and the limit law of $K_n^{\pm}$, derives the formulas that compute $K_n^{\pm}$ from sorted data, and ends with a procedure that applies a test to a generator and reads the answer.
+A generator is judged by what it does to statistics. A test takes a sample $X_1,\ldots,X_n$ of the generator, computes one number from it, and compares that number with the values the number takes when the sample is truly random. Two statistics underlie almost every test of Section 3.3.2. The chi-square statistic $V$ compares the counts of the sample in $k$ classes with their expected counts, and the Kolmogorov-Smirnov statistics $K_n^+$ and $K_n^-$ compare the empirical distribution function of the sample with a given continuous distribution function. For each statistic the questions are the same: how to compute it, and what law it follows when the sample is truly random.
 
 ### The ideas
 
@@ -67,7 +67,7 @@ The mean is only one number. For a table of percentage points the whole law is n
 
 Node: 3.3.1-thm-chisq · Lean: not yet stated
 
-This is why one table of percentage points serves for every experiment with $k$ classes, whatever the $p_s$. The statement is a limit. For a finite $n$ the law of $V$ is discrete, and the approximation is good when each $np_s$ is not small; the usual rule asks for $np_s\ge5$ in every class, and the tables below measure the error of the rule in a case with two classes. For $k=2$ the statement reads $V\to\chi^2_1$. The proof gives $V=(Y_1-np_1)^2/(np_1p_2)$ in this case, the square of a standardized binomial variable, and the de Moivre-Laplace theorem says that this variable is nearly standard normal. For $n=400$ and $p_1=\frac1{20}$, where the expectations are $20$ and $380$, the exact probability that $V\ge3.841$ is $0.0498$, and the chi-square law gives $0.0500$. The table after the definition of the percentage point shows the same for other $n$.
+This is why one table of percentage points serves for every experiment with $k$ classes, whatever the $p_s$. The statement is a limit. For a finite $n$ the law of $V$ is discrete, and the approximation is good when each $np_s$ is not small; the usual rule asks for $np_s\ge5$ in every class, and the tables below measure the error of the rule in a case with two classes. For $k=2$ the statement reads $V\to\chi^2_1$. The proof gives $V=(Y_1-np_1)^2/(np_1p_2)$ in this case, the square of a standardized binomial variable, and the de Moivre-Laplace theorem says that this variable is nearly standard normal. For $n=400$ and $p_1=\frac1{20}$, where the expectations are $20$ and $380$, the exact probability that $V\ge3.841$ is $0.0498$, against $0.0500$ for the chi-square law.
 
 The proof goes through a quadratic form. Write $V$ as a quadratic form in the vector $\xi$ of the first $k-1$ scaled errors, with the inverse of their covariance matrix. The multivariate central limit theorem makes $\xi$ nearly normal with that covariance, and then the form is the squared length of a standard normal vector in $\mathbb R^{k-1}$.
 
@@ -81,9 +81,9 @@ Step 3 finds the covariance of $\xi$. The vector $(Y_1,\ldots,Y_{k-1})$ is the s
 
 Step 4 takes the limit. The function $x\mapsto x^TS^{-1}x$ is continuous, so $V=\xi^TS^{-1}\xi$ converges in distribution to $\zeta^TS^{-1}\zeta$. The matrix $S$ is symmetric positive definite, being a nonsingular covariance matrix, so $w=S^{-1/2}\zeta$ is normal with mean $0$ and covariance $S^{-1/2}SS^{-1/2}=I$. Its $k-1$ entries are therefore independent standard normal, and $\zeta^TS^{-1}\zeta=w^Tw$ has the chi-square law with $k-1$ degrees of freedom. The limit law is continuous, so the distribution functions converge at every $x$. The density is the standard one for a sum of $\nu$ squares of independent standard normal variables. $\blacksquare$
 
-To see the matrices at work, take $p=(\frac12,\frac3{10},\frac15)$. Then $S=\begin{pmatrix}\frac14&-\frac3{20}\\-\frac3{20}&\frac{21}{100}\end{pmatrix}$ and $R=\begin{pmatrix}2+5&5\\5&\frac{10}3+5\end{pmatrix}$, and the product $SR$ is the identity, as Step 2 says; the reader can multiply them out. The same identity holds for a four-class case such as $p=(0.5,0.3,0.15,0.05)$.
+To see the matrices at work, take $p=(\frac12,\frac3{10},\frac15)$. Then $S=\begin{pmatrix}\frac14&-\frac3{20}\\-\frac3{20}&\frac{21}{100}\end{pmatrix}$ and $R=\begin{pmatrix}2+5&5\\5&\frac{10}3+5\end{pmatrix}$, and multiplying them out gives the identity, as Step 2 says.
 
-A value of $V$ means little until it is placed in its law, and the next definition says how that is done.
+A value of $V$ means little until it is placed in its law.
 
 **Definition C3.3.3.1.5 (the percentage point of a statistic, TAOCP Section 3.3.1).** Let $G$ be the distribution function of a statistic $T$ under the null hypothesis. For $0<p<1$ the $p$-percentage point of $T$ is a number $t_p$ with $G(t_p)=p$ when $G$ is continuous and, in general, the least $t$ with $G(t)\ge p$. A value $T=t$ has the percentile $G(t)$.
 
@@ -150,7 +150,7 @@ $$K_n^+=\sqrt n\max_{1\le j\le n}\Bigl(\frac jn-F(X_j)\Bigr),\qquad K_n^-=\sqrt 
 
 Node: 3.3.1-thm-ks · Lean: not yet stated
 
-After the sort, the computation costs $n$ evaluations of $F$ and about $2n$ comparisons, and the sort is the expensive part, with $O(n\log n)$ comparisons. For the sorted sample $0.11,0.35,0.47,0.62,0.89$ with $F(x)=x$ and $n=5$ the terms are as follows.
+After the sort, one pass over the data finds both maxima. For the sorted sample $0.11,0.35,0.47,0.62,0.89$ with $F(x)=x$ and $n=5$ the terms are as follows.
 
 | $j$ | $X_j$ | $j/5-X_j$ | $X_j-(j-1)/5$ |
 |---|---|---|---|
@@ -172,7 +172,7 @@ Node: 3.3.1-thm-ks-law · Lean: not yet stated
 
 This gives the last row of the table of percentage points, and a reasonable approximation for large $n$: the point $x_p=\sqrt{\frac12\ln\frac1{1-p}}$. The error is of the order $n^{-1/2}$, and the shift by $\frac1{6\sqrt n}$ that the book recommends for $n>30$ removes most of it. For $p=0.99$ the limit point is $\sqrt{\frac12\ln100}=1.5174$. For $n=50$ the exact point is $1.4897$, and the shifted limit point is $1.5174-\frac1{6\sqrt{50}}=1.4939$. For $n=100$ the exact point is $1.4987$ and the shifted point $1.5008$, so the uncorrected limit overshoots by about $0.02$ and the shift cuts the error to about $0.004$ and $0.002$.
 
-The proof reduces to the uniform law by the lemma, then uses the invariance principle. Then $\sqrt n(F_n-F)$ is a process on $[0,1]$ which, by the theorem of Donsker, converges to the Brownian bridge $B$, and $K_n^+$ to $\sup B$. The law of $\sup B$ is found by the reflection principle for Brownian motion.
+The proof has two ideas: in the limit the scaled staircase becomes a Brownian bridge, and the law of the largest value of a Brownian path follows from reflecting the path at the first moment it reaches a level.
 
 *Proof.* By the lemma $K_n^+$ is the same for the sample $U_j=F(X_j)$ and the distribution function of the uniform law, so let $F(x)=x$ on $[0,1]$. The theorem of Donsker, which is quoted here and not proved, says that the process $\sqrt n(F_n(t)-t)$, $0\le t\le1$, converges in distribution to the Brownian bridge $B$, the Brownian motion $W$ on $[0,1]$ conditioned on $W(1)=0$. The supremum is a continuous function on the path space, so $K_n^+\to\sup_tB(t)$ in distribution, and $\sup B$ has a continuous law, so the distribution functions converge.
 
@@ -201,13 +201,11 @@ The values for $K_n^-$ are the same, because the two statistics have the same la
 
 ### Algorithms and programs
 
-The two statistics are now ready to be computed by a program, and the cost of each is clear from the definitions.
+The chi-square test needs only counts, so it can run while the generator produces the sample.
 
 **Algorithm C3.3.3.1.10 (the chi-square test of a sample, TAOCP Section 3.3.1).** Input: a sample of $n$ observations, a function that tells the class $c(x)\in\{1,\ldots,k\}$ of an observation, the probabilities $p_1,\ldots,p_k$, and a table of percentage points. Output: the value $V$ and its percentile.
 
 Node: 3.3.1-alg-chisq · Lean: not yet stated
-
-The algorithm counts the observations by class, forms $V$ with the calculating form, and reads the percentile from the chi-square table with $k-1$ degrees of freedom.
 
 ```text
 set Y[1..k] <- 0
@@ -219,15 +217,13 @@ return V and its percentile for nu = k-1
 
 For the die of the first example, $k=4$, $p_s=\frac14$ and $n=48$, the loop ends with $Y=(15,9,14,10)$. The sum is $15^2\cdot4+9^2\cdot4+14^2\cdot4+10^2\cdot4=2408$, which divided by $48$ is $50.1\overline6$, and minus $48$ gives $2.1\overline6=\frac{13}6$, with the percentile $0.46$.
 
-After the loop $Y[s]$ is the number of observations in class $s$, because each observation adds $1$ to the cell of its class and to no other, and $\sum Y[s]=n$. The value computed at the end is the calculating form, which equals $V$ by the first theorem. The percentile is $\Pr(\chi^2_{k-1}\le V)$ by the limit law, and the tables above show how far this can be from the exact percentile. The cost is $n$ evaluations of $c$ and $n$ increments, then $k$ squares and divisions, so the time is $O(n+k)$ and the space $O(k)$. The sample need not be stored: the loop runs as the generator produces the observations.
+After the loop $Y[s]$ is the number of observations in class $s$, because each observation adds $1$ to the cell of its class and to no other, and $\sum Y[s]=n$. The value computed at the end is the calculating form, which equals $V$ by the first theorem. The percentile is $\Pr(\chi^2_{k-1}\le V)$ by the limit law, and the tables above show how far this can be from the exact percentile. The cost is $n$ evaluations of $c$ and $n$ increments, then $k$ squares and divisions, so the time is $O(n+k)$ and the space $O(k)$.
 
 The second test needs a sort, but it uses every observation without choosing classes.
 
 **Algorithm C3.3.3.1.11 (the Kolmogorov-Smirnov test of a sample, TAOCP Section 3.3.1).** Input: a sample $X_1,\ldots,X_n$, a continuous distribution function $F$. Output: $K_n^+$ and $K_n^-$.
 
 Node: 3.3.1-alg-ks · Lean: not yet stated
-
-The algorithm sorts, then scans once and keeps the two largest gaps of the formulas of the theorem.
 
 ```text
 sort the sample into X[1] <= X[2] <= ... <= X[n]
@@ -253,7 +249,7 @@ One percentile can be unlucky: a truly random generator gives a percentile below
 
 Here is the procedure on two linear congruential generators, tested on the frequency of the leading digit. Generator 1 is $X_{j+1}=16807X_j \bmod(2^{31}-1)$ with $X_0=1$, and generator 2 is $X_{j+1}=65539X_j \bmod 2^{31}$ with $X_0=1$. The number $U_j=X_j/m$ lies in $[0,1)$ and its class is $\lfloor10U_j\rfloor$, so $k=10$ and $\nu=9$. Take $r=20$ consecutive blocks of $n=1000$, the first block being $X_1,\ldots,X_{1000}$. The values of $V$ for generator 1 are $7.66,4.70,18.50,8.18,2.46,5.98,3.10,6.22,5.94,5.54,15.44,5.56,11.02,10.08,12.60,9.38,6.76,3.74,18.88,11.70$, with the mean $8.67$. Their percentiles, from the chi-square law with $\nu=9$, tested with the KS test on the uniform law, give $K_{20}^+=0.750$ and $K_{20}^-=0.315$ with the percentiles $0.708$ and $0.215$. The values for generator 2 are $14.20,8.44,9.44,12.40,13.96,6.34,8.52,9.74,15.50,15.40,9.04,17.62,3.88,17.34,6.54,11.90,4.82,9.64,16.48,6.78$, with the mean $10.90$, and $K_{20}^+=0.178$ and $K_{20}^-=1.161$, with percentiles $0.084$ and $0.944$. Both percentiles of the second generator, a notorious one, are almost suspect, which alone is no reason to reject it: this test does not see its fault. The right reading of such a result is that the test finds no evidence against the generator, which says nothing about tests that look at other properties, such as the successive triples of Section 3.3.4.
 
-The rule $np_s\ge5$ in each class is a minimum, and when a generator is expected to fail a test only slightly, a larger $n$ is needed. That a large enough $n$ detects every fixed deviation of the true class probabilities from the assumed ones, with probability tending to $1$, is exercise 3.3.1-12; the handbook does not prove it.
+A generator that fails a test only slightly needs an $n$ far above the minimum $np_s\ge5$, but some $n$ always suffices: that a large enough $n$ detects every fixed deviation of the true class probabilities from the assumed ones, with probability tending to $1$, is exercise 3.3.1-12.
 
 The chi-square test also applies to a continuous $F$. Divide the line into $k$ intervals and count the observations in each, with $p_s=F(b_s)-F(b_{s-1})$ for the interval $(b_{s-1},b_s]$. The test then looks at less than the KS test does, which uses all the information in the sample, but it works when $F$ is discrete and when the data are counts.
 
@@ -301,10 +297,10 @@ Exercises 3 and 4 apply the chi-square test to data from loaded dice and ask wha
 
 ### Lean
 
-None of the results of this section has a Lean statement. A Lean model of the limit laws would need the multivariate central limit theorem and the Brownian bridge, and neither is a short development. The two finite statements, the formulas for $K_n^{\pm}$ from sorted data and the calculating form of $V$, are identities about real numbers and are the natural first candidates to formalize. Until then every claim above rests on the proofs in the text, with Donsker's theorem quoted without proof.
+None of the results of this section has a Lean statement. A Lean model of the limit laws would need the multivariate central limit theorem and the Brownian bridge, and neither is a short development. The two finite statements, the formulas for $K_n^{\pm}$ from sorted data and the calculating form of $V$, are identities about real numbers and are the natural first candidates to formalize.
 
 ### Notes and history
 
-The chi-square test is due to Karl Pearson (1900), the statistic $\max(K_n^+,K_n^-)$ to Kolmogorov (1933), the one-sided statistics to Smirnov (1939), their exact distribution to Smirnov (1944), and a later derivation of it to Birnbaum and Tingey (1951). The book gives the shift $\frac1{6\sqrt n}$ for the percentage points of $K_n^{\pm}$ when $n>30$, and prints two tables, of the chi-square law and of the KS law. The tables of this chapter were recomputed, so they can differ from the printed ones in the last digit.
+The chi-square test is due to Karl Pearson (1900), the statistic $\max(K_n^+,K_n^-)$ to Kolmogorov (1933), the one-sided statistics to Smirnov (1939), their exact distribution to Smirnov (1944), and a later derivation of it to Birnbaum and Tingey (1951). The tables of this chapter are computed from the formulas above, so they can differ from the printed tables of the book in the last digit.
 
-The handbook proves the exact mean of $V$ and its limit law by the multivariate central limit theorem, and the limit law of $K_n^{\pm}$ from Donsker's theorem and the reflection principle, which it quotes. It does not prove Smirnov's exact formula, which is easy to test for $n=1$ as above, and it does not prove the asymptotic form of the chi-square percentage points, which is exercise 3.3.1-16.
+Three results are quoted and not proved here: Donsker's theorem, Smirnov's exact formula for $K_n^+$, and the asymptotic form of the chi-square percentage points, which is exercise 3.3.1-16.
