@@ -2,7 +2,7 @@
 title: Euler trails and circuits
 follows: "2.3.4"
 sources: [BoMu08, Knu97]
-reads_with: [BoMu08:2]
+reads_with: [BoMu08:3]
 requires: [P1]
 level: prereq
 kind: prereq
