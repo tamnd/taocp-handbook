@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A machine word holds a number, and a program may read that number as a quantity or as the address of another word. The second reading is the origin of every linked structure, and it needs a precise vocabulary: the pointer, the null pointer, the node and the list. A program that follows links may never stop, so the section ends with a theorem on what a chain of links can look like in a finite memory.
+A machine word holds a number, and a program may read that number as a quantity or as the address of another word. The second reading is the origin of every linked structure, and it needs a precise vocabulary: the pointer, the null pointer, the node and the list. A program that follows links may never stop, so the central result is a theorem on what a chain of links can look like in a finite memory.
 
 **Definition P7.7.1 (memory and pointer).** A *memory* of this chapter is a map $M$ from the addresses $1, 2, \dots, m$ to integers. The number $0$ is not an address. A *pointer* is an integer $p$ with $0 \le p \le m$. If $p \ge 1$ the pointer *points to* the word $M[p]$. The pointer $0$ is the *null pointer*, written $\Lambda$, and it points to no word. A program must never read or write $M[\Lambda]$.
 
@@ -40,7 +40,7 @@ A machine word holds a number, and a program may read that number as a quantity 
 
 **Example P7.7.11.** Add the nodes $(30: 1, 32)$, $(32: 2, 34)$ and $(34: 3, 32)$. The chain from $30$ is $30, 32, 34, 32, 34, 32, \dots$ and it never reaches $\Lambda$. It is not a proper list.
 
-A chain can stop at $\Lambda$, or it can run for ever. The theorem says that in a finite memory there are no other behaviours, and that a chain that has not stopped within $N$ steps never will.
+The chain from $30$ runs for ever by going round a cycle. In a finite memory that is the only way to run for ever, and a chain that has not stopped within $N$ steps never will.
 
 **Theorem P7.7.12 (the shape of a chain).** Let the memory have $N$ node addresses, and let every non-null $p_i$ of the chain $p_0, p_1, \dots$ be a node address. Then one of two cases holds. (a) Some $p_i$ with $i \le N$ is $\Lambda$. The chain is then a proper list of length at most $N$, and its pointers are distinct. (b) There are indices $i < j \le N$ with $p_i = p_j$. The chain is then periodic from $i$ on, $p_{i+t} = p_{j+t}$ for every $t \ge 0$, and it never reaches $\Lambda$.
 
@@ -99,7 +99,7 @@ The head pointer of list A is $20$. The order of the addresses in memory ($12, 1
 
 ### Exercises
 
-Exercises 1, 2, 4 and 7 are hand computations. Exercises 3, 5, 6 and 9 test the proofs, and Exercise 5 tests the bound $N$. Exercises 8, 10 and 11 extend the sum program, and Exercise 12 detects a cycle without knowing $N$.
+Start with the hand computations, Exercises 1, 2, 4 and 7. Exercises 3, 6 and 9 test the proofs, and Exercise 5 asks whether the bound $N$ can be improved. Exercises 8, 10 and 11 build on the sum program, and Exercise 12 leads further, to finding a cycle when $N$ is not known.
 
 1. [10] Let $M[40] = 5$, $M[41] = 44$, $M[44] = 8$, $M[45] = 0$, with nodes of size $2$. Give the chain from $40$, its length and its items.
 2. [10] A node of size $3$ starts at $a$. Give the addresses of its three words. Give all the addresses $b$ such that a node of size $3$ at $b$ overlaps it.
@@ -116,7 +116,7 @@ Exercises 1, 2, 4 and 7 are hand computations. Exercises 3, 5, 6 and 9 test the 
 
 ### Lean
 
-No Lean file of the project proves the statements of this section. A model would take the memory as a function from the natural numbers to the integers and the chain as a recursive function with a bound on the number of steps; the pigeonhole principle on $N + 1$ values would then give the theorem on the shape of a chain. The Lean model of MIX has the registers and the memory that the sum program needs.
+The Lean model of MIX has the registers, the memory and the timing that the sum program needs, but the project has no pointers, nodes or chains, so nothing in this section is formalized. A model would take the memory as a function from the natural numbers to the integers and the chain as a recursive function with a bound on the number of steps; the pigeonhole principle on $N + 1$ values would then give the theorem on the shape of a chain.
 
 ### Notes and history
 

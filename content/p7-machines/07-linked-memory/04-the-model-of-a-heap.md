@@ -34,7 +34,7 @@ Sections 1 to 3 argued about lists with pictures and with chains of pointers. A 
 
 **Example P7.7.72.** The statement $\text{list}(20, [7, 3, 9], h)$ holds, and no other list of items $ys$ satisfies $\text{list}(20, ys, h)$. If a program reads the list from the head $20$, the answer is the same each time.
 
-The statement $\text{list}(p, xs, h)$ depends on $h$ only through the nodes of the footprint. Hence a change of $h$ outside the footprint cannot affect it.
+A program changes the heap as it runs, so the next question is which changes a list survives. The answer is every change outside its footprint.
 
 **Theorem P7.7.73 (frame property of a list).** If $\text{list}(p, xs, h)$ holds with the footprint $F$ and $h'$ is a heap with $F \subseteq \text{dom}(h')$ and $h'(a) = h(a)$ for each $a \in F$, then $\text{list}(p, xs, h')$ holds with the same footprint.
 
@@ -42,7 +42,7 @@ The statement $\text{list}(p, xs, h)$ depends on $h$ only through the nodes of t
 
 **Example P7.7.74.** Let $h'$ be $h$ with the node $44$ changed to $(2, 16)$ and the node $12$ left as it was. The footprint of the list at $20$ is $\{20, 12, 16\}$ and $h'$ agrees with $h$ there. So $\text{list}(20, [7, 3, 9], h')$ holds. The list at $40$ has the footprint $\{40, 44\}$ and $h'$ changed the node $44$, so the list at $40$ is $\text{list}(40, [1, 2], h')$ no longer: its chain goes on to $16$.
 
-Two lists can be changed independently when they use different nodes. This is what separation means.
+By the frame property, two lists on disjoint sets of nodes can be changed independently.
 
 **Definition P7.7.75 (separation).** Two lists $\text{list}(p, xs, h)$ and $\text{list}(r, ys, h)$ with the footprints $F$ and $G$ are *separated* if $F \cap G = \emptyset$.
 
@@ -64,7 +64,7 @@ $$h' = \bigl(h[q \mapsto (x, l)]\bigr)[a_i.\text{link} := q].$$
 
 Then (a) $\text{list}(p, [x_1, \dots, x_i, x, x_{i+1}, \dots, x_n], h')$ holds with the footprint $F \cup \{q\}$. (b) If $\text{list}(r, ys, h)$ is a list with a footprint $G$ with $G \cap F = \emptyset$, then $\text{list}(r, ys, h')$ holds. (c) The heaps $h$ and $h'$ differ only at the two addresses $q$ and $a_i$.
 
-*Proof.* Part (b) follows from (c) and the frame property. (c) The extension changes the heap at $q$ only, and the link update changes it at $a_i$ only, which is in $\text{dom}(h)$.
+*Proof.* Part (c) is immediate, part (a) checks the definition of $\text{list}$ address by address, and part (b) follows from (c) and the frame property. (c) The extension changes the heap at $q$ only, and the link update changes it at $a_i$ only, which is in $\text{dom}(h)$.
 
 (a) Take the sequence $a_1, \dots, a_i, q, a_{i+1}, \dots, a_n$. Its addresses are distinct, since the $a_j$ are distinct and $q \notin \text{dom}(h)$, while each $a_j \in \text{dom}(h)$. All are in $\text{dom}(h')$. The links in $h'$: for $j \ne i$ the node $a_j$ is not changed, so $\text{LINK}_{h'}(a_j) = a_{j+1}$ (or $\Lambda$ for $j = n$). For $j = i$ the link is $q$, which is the next address in the new sequence. For $q$ the link is $l$, which is $a_{i+1}$ if $i < n$ and $\Lambda$ if $i = n$, which is the next address in the new sequence. The items: $\text{INFO}_{h'}(q) = x$ and the others are unchanged. So the definition is met.
 
@@ -92,7 +92,7 @@ Then (a) $\text{list}(p, [x_1, \dots, x_i, x, x_{i+1}, \dots, x_n], h')$ holds w
 
 ### Exercises
 
-Exercises 1, 2, 6 and 9 are hand computations in the heap of the first example. Exercises 3 to 5, 7, 8, 10 and 15 test the definitions and proofs, and Exercises 11 to 14 and 16 ask for new theorems of the same kind.
+Start with the hand computations, Exercises 1, 2, 6 and 9. Exercises 3 to 5, 7, 8 and 10 test the definitions and proofs, and Exercise 15 asks why separation must mean disjoint footprints. Exercises 11 to 14 and 16 lead further, each to a theorem of the same kind for another operation.
 
 1. [10] In the heap of the first example give $\text{list}(p, xs, h)$ for each pointer $p \in \{20, 12, 16, 40, 44, 0\}$.
 2. [15] Give a heap with five addresses in which $\text{list}(10, xs, h)$ holds for no $xs$.
@@ -113,7 +113,7 @@ Exercises 1, 2, 6 and 9 are hand computations in the heap of the first example. 
 
 ### Lean
 
-No Lean file of the project contains this model. A model would take the natural numbers for the addresses, a partial map to pairs of an integer and an address for the heap, and a recursive predicate on the list of items for $\text{list}$; the frame property and the correctness of the insertion would then follow by induction on that list. Chapter 11 shows the method on the while language, and Chapter 12 shows it for a MIX program.
+The Lean project has no heap of nodes, so nothing in this section is formalized. A model would take the natural numbers for the addresses, a partial map to pairs of an integer and an address for the heap, and a recursive predicate on the list of items for $\text{list}$; the frame property and the correctness of the insertion would then follow by induction on that list. Chapter 11 shows the method on the while language, and Chapter 12 shows it for a MIX program.
 
 ### Notes and history
 

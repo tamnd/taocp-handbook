@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A list is a chain that ends at the null pointer, and an item can be inserted or removed by changing a few links, with no item moved. Each operation must leave the chain ending at $\Lambda$ and visiting every item once, and the order of the assignments decides whether it does. The singly linked list has one link in each node, the circular list has a last node that links back to the first, and the doubly linked list has two links, one in each direction. Each form gets its insertion, its deletion and a proof that the operation keeps the form. The nodes come from the pool of Section 3; here, a *fresh node* is a node that is in no list.
+A list is a chain that ends at the null pointer, and an item can be inserted or removed by changing a few links, with no item moved. Each operation must leave a list of the same form that visits every item once, and the order of the assignments decides whether it does. The singly linked list has one link in each node, the circular list has a last node that links back to the first, and the doubly linked list has two links, one in each direction; for each form the insertion and the deletion are proved to keep the form. The nodes come from the pool of Section 3; here, a *fresh node* is a node that is in no list.
 
 **Definition P7.7.19 (singly linked list).** A *singly linked list* is a proper list in the sense of Section 1, with a variable $\text{head}$ that holds its first pointer. Its picture for the items $7, 3, 9$ is
 
@@ -36,7 +36,7 @@ LINK(q) <- LINK(p)
 LINK(p) <- q
 ```
 
-The order matters: the second line copies the old link of $p$ before the third line overwrites it.
+The order matters: the second line copies the old link of $p$ before the third line overwrites it. With the two lines exchanged, the old link of $p$ is lost, and $\text{LINK}(q) = q$ would make a cycle of one node.
 
 **Theorem P7.7.23 (insertion is correct).** Let the list have the nodes $a_1, \dots, a_n$ with the items $x_1, \dots, x_n$, and let $p = a_i$ with $1 \le i \le n$. After the algorithm the list from $\text{head}$ is a proper list with the nodes $a_1, \dots, a_i, q, a_{i+1}, \dots, a_n$ and the items $x_1, \dots, x_i, x, x_{i+1}, \dots, x_n$. The algorithm makes $1$ read and $3$ writes, and its cost does not depend on $n$.
 
@@ -94,7 +94,7 @@ The final head is $22$ and the chain is $22, 18, 14, 10$ with the items $8, 7, 6
 
 **Example P7.7.33.** For $n = 1$ one pass turns $\text{LINK}(a_1)$ from $\Lambda$ to $\Lambda$ and the list does not change. For $n = 0$ no pass runs and $\text{head} = \Lambda$ stays.
 
-With a singly linked list, reaching the last node costs a walk. A circular list removes that cost by making the end meet the beginning, as the next definition says.
+With a singly linked list, reaching the last node costs a walk. A circular list removes that cost: the last node links back to the first, so one pointer to the last node reaches both ends.
 
 **Definition P7.7.34 (circular list).** A *circular list* with the nodes $a_1, \dots, a_n$ ($n \ge 1$) has $\text{LINK}(a_i) = a_{i+1}$ for $i < n$ and $\text{LINK}(a_n) = a_1$. It is kept by the pointer $t = a_n$ to its *last* node. The first node is $\text{LINK}(t)$. The empty circular list has $t = \Lambda$.
 
@@ -174,7 +174,7 @@ Deletion. Let $l = \text{LLINK}(x)$ and $r = \text{RLINK}(x)$. By the law, $\tex
 
 ### Examples
 
-**Insertion and the order of lines.** Let $p = 20$ in the list $20, 12, 16$ and apply the insertion with the two lines exchanged: $\text{LINK}(20) \leftarrow q = 24$ first and then $\text{LINK}(24) \leftarrow \text{LINK}(20)$. The second copy reads the new value, so $\text{LINK}(24) = 24$. The node $24$ is a cycle of one, and the nodes $12$ and $16$ are lost, since no pointer reaches them. This is why the algorithm copies the old link before it overwrites it.
+**Insertion and the order of lines.** Let $p = 20$ in the list $20, 12, 16$ and apply the insertion with the two lines exchanged: $\text{LINK}(20) \leftarrow q = 24$ first and then $\text{LINK}(24) \leftarrow \text{LINK}(20)$. The second copy reads the new value, so $\text{LINK}(24) = 24$. The node $24$ is a cycle of one, and the nodes $12$ and $16$ are lost, since no pointer reaches them.
 
 **Reversal in place and the cost.** The reversal of $n = 1000$ nodes takes $2000$ accesses and needs no fresh node, because the old link of a node is not needed once the loop has read it.
 
@@ -182,7 +182,7 @@ Deletion. Let $l = \text{LLINK}(x)$ and $r = \text{RLINK}(x)$. By the law, $\tex
 
 ### Exercises
 
-Exercises 1, 4, 7 and 11 are hand runs. Exercises 3, 5, 6, 8 and 12 to 14 test the proofs, above all those on reversal and on the double link law. Exercises 9, 15 to 17 compare costs and variants, and Exercise 18 is a queue.
+Start with the hand runs, Exercises 1, 4, 7, 11 and 18. Exercises 3, 5, 6 and 8 test the proofs for the singly linked and circular lists, Exercises 12 to 14 test the double link law at the empty list and the header, and Exercises 2 and 10 treat the ends. Exercises 9 and 15 compare costs, and Exercises 16 and 17 lead further.
 
 1. [10] Draw the list $20, 24, 12, 16$ after the insertion of the example above, with the addresses.
 2. [15] The insertion algorithm runs on an empty list with $\text{head} = \Lambda$. Which lines must change? Write the version that inserts at the front.
@@ -205,7 +205,7 @@ Exercises 1, 4, 7 and 11 are hand runs. Exercises 3, 5, 6, 8 and 12 to 14 test t
 
 ### Lean
 
-No Lean file of the project proves the statements of this section. A model would describe the nodes of a list by a list of addresses and a write to memory by changing a function at one point. Section 4 gives the memory model of this volume.
+The Lean project has no model of linked lists, so nothing in this section is formalized. A model would describe the nodes of a list by a list of addresses and a write to memory by changing a function at one point; Section 4 gives such a memory model on paper.
 
 ### Notes and history
 
