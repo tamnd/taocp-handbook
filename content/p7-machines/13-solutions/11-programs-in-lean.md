@@ -12,7 +12,7 @@ The code below uses the definitions of the three sections of the chapter, and Le
 
 ### Section 11.1: Definitions in Lean
 
-**Exercise 11.1-1.** Add the numbers by hand. The value is $0 + 1 + \dots + 7 = 28$. Lean prints `28`.
+**Exercise 11.1-1.** The value is $0 + 1 + \dots + 7 = 28$. Lean prints `28`.
 
 **Exercise 11.1-2.** The factorial is defined by two equations, $0! = 1$ and $(n+1)! = (n+1) \cdot n!$.
 
@@ -61,7 +61,7 @@ theorem sumList_append (xs ys : List Nat) :
   | cons x xs ih => simp [sumList, ih]; omega
 ```
 
-**Exercise 11.1-7.** The recursive call has a larger argument. Lean looks for a measure that gets smaller in each call. It finds none, and it prints the message "fail to show termination". A function that does not stop on some input could be used to prove `False`, so Lean refuses it.
+**Exercise 11.1-7.** The call `bad (n + 1)` has an argument that is larger than `n`. Lean looks for a measure that gets smaller in each call. It finds none, and it prints the message "fail to show termination". A function that does not stop on some input could be used to prove `False`, so Lean refuses it.
 
 ### Section 11.2: The while language in Lean
 
@@ -178,7 +178,7 @@ theorem dbl_body (m : Int) (k : Nat) (s s' : St) (hI : DblInv m s) (hb : 0 < s "
 
 The hypothesis `hb` gives $1 \le n$, which is what `omega` needs to show $0 \le n - 1$.
 
-**Exercise 11.3-4.** For $n = -3$ the test of the loop is $i < n$, that is $0 < -3$, and it is false. The loop does not run, and the program stops with $i = s = 0$. The run `(sumProg.exec 100 (start (-3))).map (fun s => (s "i", s "s"))` gives `some (0, 0)`. The claim $2s = n(n+1)$ would say $0 = 6$, so it is false.
+**Exercise 11.3-4.** The theorem needs $n \ge 0$, and a negative $n$ refutes it. For $n = -3$ the test of the loop is $i < n$, that is $0 < -3$, and it is false. The loop does not run, and the program stops with $i = s = 0$. The run `(sumProg.exec 100 (start (-3))).map (fun s => (s "i", s "s"))` gives `some (0, 0)`. The claim $2s = n(n+1)$ would say $0 = 6$, so it is false.
 
 **Exercise 11.3-5.** Take the invariant `fun _ => True`; the loop rule then still gives the exit test. The hypothesis of the loop rule holds for it, because `True` holds after each body. The conclusion of the rule has the second part `b.eval s' = false`.
 
@@ -240,7 +240,7 @@ example (t : Tree) (a b : Nat) :
   simp [List.foldl, Tree.size_insert]
 ```
 
-**Exercise 11.3-8.** Both assignments need little fuel. With fuel $k + 3$ the `seq` of `bodyCom` calls the first assignment with fuel $k + 2$ and the second with fuel $k + 2$. Both give a `some`, so the whole body gives a `some`. Lean computes it.
+**Exercise 11.3-8.** An assignment stops with any positive fuel. With fuel $k + 3$ the `seq` of `bodyCom` calls the first assignment with fuel $k + 2$ and the second with fuel $k + 2$. Both give a `some`, so the whole body gives a `some`. Lean computes it.
 
 ```lean
 theorem body_some (k : Nat) (s : St) : ∃ s', bodyCom.exec (k + 3) s = some s' :=
