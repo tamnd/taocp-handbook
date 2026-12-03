@@ -8,6 +8,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P3 Chapter 11, The q-analogues, is drafted.
 - P4 Chapter 7, Tail bounds, is drafted.
 - P6 Chapter 7, Finite fields, is drafted.
+- P4 Chapter 6, Occupancy, balls into bins and hashing, is drafted.
 
 ### Changed
 - The solutions to Part P7, Chapters 9 to 12, are rewritten in the voice of a mathematics text.
