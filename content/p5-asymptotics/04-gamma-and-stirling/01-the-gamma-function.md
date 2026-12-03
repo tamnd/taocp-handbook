@@ -18,6 +18,8 @@ The factorial is defined on the integers, and Stirling's formula wants to differ
 
 **Definition P5.4.1 (the gamma function).** For $x > 0$ let $\Gamma(x) = \displaystyle\int_0^\infty t^{x-1} e^{-t}\,dt$.
 
+Node: none · Lean: `Real.Gamma`, from Mathlib
+
 The integral converges. Near $t = 0$ the integrand is at most $t^{x-1}$, whose integral over $(0, 1]$ is $1/x$. For $t \ge 1$ write $t^{x-1}e^{-t} = (t^{x-1}e^{-t/2})\,e^{-t/2}$; the first factor is bounded because $t^{x-1}e^{-t/2} \to 0$ as $t \to \infty$, so the integral over $[1, \infty)$ is at most a constant times $\int_1^\infty e^{-t/2}\,dt$.
 
 **Example P5.4.2.** $\Gamma(1) = \int_0^\infty e^{-t}\,dt = 1$, and $\Gamma(2) = \int_0^\infty t e^{-t}\,dt = \bigl[-te^{-t}\bigr]_0^\infty + \int_0^\infty e^{-t}\,dt = 1$.
@@ -28,6 +30,8 @@ The integration by parts of the second example is the whole story.
 
 **Theorem P5.4.4 (the functional equation).** For $x > 0$, $\Gamma(x + 1) = x\,\Gamma(x)$. Hence $\Gamma(n + 1) = n!$ for every integer $n \ge 0$.
 
+Node: none · Lean: `Real.Gamma_add_one`, `Real.Gamma_nat_eq_factorial`, from Mathlib
+
 **Example P5.4.5.** From $\Gamma(\tfrac12) = \sqrt\pi$ (Theorem P5.4.19 below) the equation gives $\Gamma(\tfrac72) = \frac52\cdot\frac32\cdot\frac12\,\Gamma(\tfrac12) = \frac{15}{8}\sqrt\pi = 3.3233510$. So $\Gamma$ at half integers is a rational multiple of $\sqrt\pi$, and the values $\Gamma(\tfrac32) = 0.8862269$ and $\Gamma(\tfrac52) = 1.3293404$ continue the sequence $\Gamma(1) = \Gamma(2) = 1$, $\Gamma(3) = 2$ smoothly, with a dip below $1$ between $1$ and $2$.
 
 **Example P5.4.6.** The functional equation also runs backwards. Since $\Gamma(x) = \Gamma(x+1)/x$ and $\Gamma(1) = 1$, the value $\Gamma(0.1) = \Gamma(1.1)/0.1$ is large, $9.5135077$, and $\Gamma(x) \sim 1/x$ as $x \to 0^+$.
@@ -35,6 +39,8 @@ The integration by parts of the second example is the whole story.
 The recurrence does not determine $\Gamma$: if $f$ satisfies it, so does $f(x)(1 + \sin 2\pi x)$. What rules out such wiggles is a convexity property, and it holds for $\Gamma$.
 
 **Lemma P5.4.7 (log-convexity).** The function $\ln\Gamma$ is convex on $(0, \infty)$: for $x, y > 0$ and $0 < \lambda < 1$, $\Gamma(\lambda x + (1-\lambda) y) \le \Gamma(x)^\lambda\,\Gamma(y)^{1-\lambda}$.
+
+Node: none · Lean: `Real.convexOn_log_Gamma`, from Mathlib
 
 **Example P5.4.8.** With $x = 1$, $y = 2$, $\lambda = \frac12$ the lemma says $\Gamma(\frac32) \le \sqrt{\Gamma(1)\Gamma(2)} = 1$, which is true since $\Gamma(\frac32) = 0.886$. With $x = 2$, $y = 4$: $\Gamma(3) = 2 \le \sqrt{1\cdot 6} = 2.449$.
 
@@ -46,6 +52,8 @@ The next theorem says that convexity together with the recurrence leaves no free
 $$f(x) = \lim_{n \to \infty} P_n(x), \qquad P_n(x) = \frac{n!\,n^x}{x(x+1)\cdots(x+n)}.$$
 In particular $f = \Gamma$, so $\Gamma$ is the only such function, and $\Gamma(x) = \lim_{n\to\infty} P_n(x)$ for all $x > 0$.
 
+Node: none · Lean: `Real.eq_Gamma_of_log_convex`, `Real.GammaSeq_tendsto_Gamma`, from Mathlib
+
 **Example P5.4.11.** For $x = \frac12$ the sequence $P_n(\frac12)$ is $1.70928$ for $n = 10$, $1.76584$ for $n = 100$ and $1.77179$ for $n = 1000$, against $\sqrt\pi = 1.77245$. The errors $-0.0632$, $-0.00661$ and $-0.000664$ shrink like $c/n$ with $c \approx -0.66$, so the limit formula is correct but slow.
 
 **Example P5.4.12.** For $x = 1$, $P_n(1) = n!\,n/(n+1)! = n/(n+1) \to 1 = \Gamma(1)$, and for $x = 2$, $P_n(2) = n!\,n^2/\bigl(2\cdot3\cdots(n+2)\bigr) = n^2/((n+1)(n+2)) \to 1 = \Gamma(2)$.
@@ -53,6 +61,8 @@ In particular $f = \Gamma$, so $\Gamma$ is the only such function, and $\Gamma(x
 Rewriting $n^x$ as a telescoping product turns the limit into the product of Euler.
 
 **Corollary P5.4.13 (the Euler product).** For $x > 0$, $\displaystyle\Gamma(x) = \frac1x\prod_{k=1}^{\infty}\frac{(1 + 1/k)^x}{1 + x/k}$.
+
+Node: none · Lean: not yet stated
 
 **Example P5.4.14.** For $x = 1$ the factor of index $k$ is $\frac{1 + 1/k}{1 + 1/k} = 1$ and the product is $1$. For $x = 2$ it is $\frac{(1 + 1/k)^2}{(k+2)/k} = \frac{(k+1)^2}{k(k+2)}$, and the partial product to $k = n$ is $\frac{2(n+1)}{n+2}$, so $\Gamma(2) = \frac12\cdot 2 = 1$.
 
@@ -62,11 +72,15 @@ The Gamma function and the Beta integral are two views of one object.
 
 **Theorem P5.4.16 (the Beta integral).** For $x, y > 0$ let $B(x, y) = \displaystyle\int_0^1 t^{x-1}(1-t)^{y-1}\,dt$. Then $B(x, y) = \dfrac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$. Also $B(x, y) = \displaystyle\int_0^\infty \frac{u^{x-1}}{(1+u)^{x+y}}\,du$.
 
+Node: none · Lean: `Complex.Gamma_mul_Gamma_eq_betaIntegral`, from Mathlib
+
 **Example P5.4.17.** $B(2, 3) = \int_0^1 t(1-t)^2\,dt = \frac12 - \frac23 + \frac14 = \frac1{12}$, and $\Gamma(2)\Gamma(3)/\Gamma(5) = \frac{1\cdot 2}{24} = \frac1{12}$.
 
 **Example P5.4.18.** $B(\frac12, \frac12) = \int_0^1 \frac{dt}{\sqrt{t(1-t)}}$, and the value of this integral is the number that gives the next theorem.
 
 **Theorem P5.4.19 (the value at one half).** $\Gamma(\frac12) = \sqrt\pi$.
+
+Node: none · Lean: `Real.Gamma_one_half_eq`, from Mathlib
 
 **Example P5.4.20.** $\int_0^\infty e^{-s^2}\,ds = \frac12\Gamma(\frac12) = \frac{\sqrt\pi}{2} = 0.8862269$ (substitute $t = s^2$), the Gaussian integral. And $\Gamma(\frac52) = \frac34\sqrt\pi = 1.3293404$.
 
@@ -75,6 +89,8 @@ The Gamma function and the Beta integral are two views of one object.
 The Beta integral on $(0, \infty)$ with $y = 1 - x$ is the key to a formula that relates the values at $x$ and at $1-x$.
 
 **Theorem P5.4.22 (the reflection formula).** For $0 < x < 1$, $\Gamma(x)\,\Gamma(1-x) = \dfrac{\pi}{\sin \pi x}$.
+
+Node: none · Lean: `Real.Gamma_mul_Gamma_one_sub`, from Mathlib
 
 **Example P5.4.23.** At $x = \frac12$ both sides give $\pi$, since $\Gamma(\frac12)^2 = \pi$. At $x = \frac14$, $\Gamma(\frac14)\Gamma(\frac34) = \pi\sqrt2 = 4.4428829$.
 
@@ -92,6 +108,8 @@ The right side does not depend on $n$: if $x + n > 0$ then $\Gamma(x+n+1) = (x+n
 
 **Theorem P5.4.28 (reflection for all non-integers; duplication).** The reflection formula $\Gamma(x)\Gamma(1-x) = \pi/\sin\pi x$ holds for every real $x \notin \mathbb Z$. For $x > 0$,
 $$\Gamma(x)\,\Gamma\bigl(x + \tfrac12\bigr) = 2^{1-2x}\sqrt\pi\;\Gamma(2x).$$
+
+Node: none · Lean: `Real.Gamma_mul_Gamma_one_sub`, `Real.Gamma_mul_Gamma_add_half`, from Mathlib
 
 **Example P5.4.29.** At $x = -\frac12$: $\Gamma(-\frac12)\Gamma(\frac32) = -2\sqrt\pi\cdot\frac{\sqrt\pi}{2} = -\pi$, and $\pi/\sin(-\frac\pi2) = -\pi$.
 
@@ -156,14 +174,14 @@ By Theorem P5.4.16 this reads $\dfrac{\Gamma(x)^2}{\Gamma(2x)} = 2^{1-2x}\dfrac{
 
 ### Exercises
 
-Exercises 1 to 3 evaluate integrals with the definition and the Beta integral, 4 to 6 test the three characterizations of $\Gamma$, and 7 to 9 lead to the Weierstrass product, the ball volume and Gauss's multiplication formula.
+Exercises 1 to 3 evaluate integrals with the definition and the Beta integral, and 4 asks where $\Gamma$ turns. Exercise 6 is the best test of the proof of Theorem P5.4.10, since it isolates the one fact that convexity supplies. Exercises 7 to 9 lead further, to the Weierstrass product, the volume of a ball and a second proof of the duplication formula, and 10 is a Beta integral in disguise.
 
-1. [10] Find $\Gamma(\frac52)$ and $\Gamma(-\frac52)$ in terms of $\sqrt\pi$.
+1. [10] Find $\Gamma(\frac{11}2)$ and $\Gamma(-\frac72)$ in terms of $\sqrt\pi$.
 2. [M20] Show that $\int_0^\infty e^{-t^k}dt = \Gamma(1 + \frac1k)$ for $k > 0$, and find the value for $k = 4$ to seven digits.
 3. [M22] Show that $\int_0^{\pi/2}\sin^a\theta\cos^b\theta\,d\theta = \frac12B(\frac{a+1}2, \frac{b+1}2)$ for $a, b > -1$. Deduce that $\int_0^{\pi/2}\sin^{2n}\theta\,d\theta = \frac\pi2\binom{2n}{n}4^{-n}$.
 4. [M24] Show that there is a point $x_0 \in (1, 2)$ such that $\Gamma$ decreases on $(0, x_0]$ and increases on $[x_0, \infty)$. Find $x_0$ to four digits and $\Gamma(x_0)$.
 5. [M22] Prove from Theorem P5.4.10 that $\Gamma(\frac12)^2 = \lim_{n\to\infty}\dfrac{4^{n+1}(n!)^2\,n}{((2n+1)!!)^2}$, with $(2n+1)!! = 1\cdot3\cdots(2n+1)$, and evaluate the expression for $n = 100$.
-6. [M25] Show that the hypothesis "$\ln f$ is convex" in Theorem P5.4.10 cannot be weakened to "$f$ is continuous", by exhibiting a positive continuous $f \ne \Gamma$ with $f(1) = 1$ and $f(x+1) = xf(x)$.
+6. [M24] The proof of Theorem P5.4.10 uses convexity only to show that $f(n+x)/(n^xf(n)) \to 1$ for $0 < x \le 1$. Prove that $\Gamma$ is the only positive function on $(0, \infty)$ with $f(1) = 1$, $f(x+1) = xf(x)$ and this property, and show that the function of Example P5.4.9 does not have it.
 7. [M28] Let $\gamma$ be Euler's constant (Definition P5.3.35). Show that $\dfrac1{\Gamma(x)} = x\,e^{\gamma x}\prod_{k\ge1}\bigl(1 + \frac xk\bigr)e^{-x/k}$, and check the value at $x = \frac12$.
 8. [M25] The ball of radius $1$ in $\mathbb R^n$ has volume $V_n = \pi^{n/2}/\Gamma(\frac n2+1)$. Prove this by computing $\int_{\mathbb R^n}e^{-|\mathbf x|^2}d\mathbf x$ in two ways, and find $V_{10}$.
 9. [M30] Derive the duplication formula from the limit formula of Theorem P5.4.10 by computing $P_{2n+1}(2x)$ in terms of $P_n(x)$ and $P_n(x + \frac12)$.
@@ -171,9 +189,9 @@ Exercises 1 to 3 evaluate integrals with the definition and the Beta integral, 4
 
 ### Lean
 
-Mathlib has the gamma function as `Real.Gamma`, with the recurrence `Real.Gamma_add_one`, the factorial values `Real.Gamma_nat_eq_factorial` and the value $\Gamma(\frac12) = \sqrt\pi$ as `Real.Gamma_one_half_eq`. It proves the log-convexity (`Real.convexOn_log_Gamma`), the Bohr and Mollerup theorem (`Real.BohrMollerup.eq_Gamma_of_log_convex`), the limit formula in logarithmic form (`Real.BohrMollerup.tendsto_log_gamma`), the Beta relation for complex arguments (`Complex.Gamma_mul_Gamma_eq_betaIntegral`), the reflection formula (`Real.Gamma_mul_Gamma_one_sub`) and the duplication formula (`Real.Gamma_mul_Gamma_add_half`). The Euler product in the form above and the tripling formula have no Lean statement. Mathlib defines $\Gamma$ on all reals and gives it the value $0$ at the non-positive integers, so its reflection formula is stated for every real argument, with the convention that division by zero gives $0$. At the non-integers its $\Gamma$ is the continuation of the Definition above.
+Mathlib proves almost all of this section, and the Node lines name its theorems: the recurrence, the log-convexity, the Bohr and Mollerup theorem, the limit formula of Gauss, the Beta relation (for complex arguments), the value at one half, and the reflection and duplication formulas. Its proof of the Bohr and Mollerup theorem goes through the same squeeze as the proof above, in logarithmic form. The Euler product in the form above and the tripling formula have no Lean statement. Mathlib defines $\Gamma$ on all reals and gives it the value $0$ at the non-positive integers, so its reflection formula is stated for every real argument, with the convention that division by zero gives $0$. At the non-integers its $\Gamma$ is the continuation of the Definition above.
 
-Lean: no statement in the project (not yet stated) for the items of TAOCP 1.2.5 beyond these Mathlib results.
+The project restates the results that TAOCP 1.2.5 uses in the notation of the book: `TAOCP.S1_2_5.eq14` is the recurrence, `TAOCP.S1_2_5.eq15` the limit formula and `TAOCP.S1_2_5.eq16` the reflection formula, each derived from the Mathlib theorem.
 
 ### Notes and history
 
