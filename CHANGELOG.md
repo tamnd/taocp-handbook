@@ -4,6 +4,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Added
+- P3 Chapter 11, The q-analogues, is drafted.
+
 ## v0.0.16 - 2026-12-03
 
 ### Added
