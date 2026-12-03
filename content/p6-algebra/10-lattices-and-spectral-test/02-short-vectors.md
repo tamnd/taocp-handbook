@@ -27,6 +27,8 @@ Each $b_i^*$ is $b_i$ with its projection onto the span of the earlier vectors t
 
 **Theorem P6.10.28 (Gram-Schmidt).** The vectors $b_1^*, \dots, b_n^*$ are nonzero and pairwise orthogonal, and for each $k$ the span of $b_1^*, \dots, b_k^*$ equals the span of $b_1, \dots, b_k$. Further $\det L = |b_1^*| \cdots |b_n^*|$.
 
+Node: none · Lean: `InnerProductSpace.gramSchmidt_orthogonal`, from Mathlib
+
 *Proof.* The idea is that $b_i^*$ is $b_i$ minus a combination of earlier $b_j^*$, so triangular algebra gives both the spans and the determinant. Induction on $i$. Suppose $b_1^*, \dots, b_{i-1}^*$ are nonzero, pairwise orthogonal and span the same space as $b_1, \dots, b_{i-1}$. For $k < i$ the dot product $b_i^* \cdot b_k^* = b_i \cdot b_k^* - \sum_{j<i} \mu_{ij} (b_j^* \cdot b_k^*) = b_i \cdot b_k^* - \mu_{ik} |b_k^*|^2 = 0$ by orthogonality of the earlier vectors and the definition of $\mu_{ik}$. The vector $b_i^*$ is not zero, since otherwise $b_i$ would be a combination of $b_1^*, \dots, b_{i-1}^*$, so of $b_1, \dots, b_{i-1}$, against independence. The span of $b_1^*, \dots, b_i^*$ is that of $b_1, \dots, b_i$ since $b_i$ and $b_i^*$ differ by an element of the span of the earlier vectors.
 
 For the determinant, let $B^*$ be the matrix with the rows $b_i^*$. The definition says $B = M B^*$ with the lower triangular matrix $M$ whose diagonal is $1$ and whose entries below the diagonal are $\mu_{ij}$. So $\det B = \det B^*$. The product $B^* (B^*)^T$ is the diagonal matrix with the entries $|b_i^*|^2$, by orthogonality, so $(\det B^*)^2 = \prod |b_i^*|^2$. $\square$
@@ -39,6 +41,8 @@ The lengths $|b_i^*|$ bound from below the length of every nonzero vector of the
 
 **Lemma P6.10.31 (a lower bound).** Let $v \ne 0$ be a vector of $L$. Then $|v| \ge \min_i |b_i^*|$. More precisely, if $v = \sum c_i b_i$ and $k$ is the largest index with $c_k \ne 0$, then $|v| \ge |c_k| \, |b_k^*|$.
 
+Node: none · Lean: not yet stated
+
 *Proof.* Take the dot product with $b_k^*$. For $i < k$ the vector $b_i$ lies in the span of $b_1^*, \dots, b_i^*$, which is orthogonal to $b_k^*$, so $b_i \cdot b_k^* = 0$, and $b_k \cdot b_k^* = |b_k^*|^2$. So $v \cdot b_k^* = c_k |b_k^*|^2$. By the inequality of Cauchy and Schwarz, $|v| |b_k^*| \ge |c_k| |b_k^*|^2$, hence $|v| \ge |c_k| |b_k^*| \ge |b_k^*|$. $\square$
 
 **Example P6.10.32 (the bound is not sharp).** The basis $(5, 0), (2, 1)$ has $b_1^* = (5, 0)$ and $b_2^* = (0, 1)$, so the bound says that no nonzero vector is shorter than $1$. The shortest vectors are $\pm (2, 1)$ and $\pm (-1, 2)$, of squared length $5$.
@@ -46,6 +50,8 @@ The lengths $|b_i^*|$ bound from below the length of every nonzero vector of the
 **Example P6.10.33 (the bound for the plane of residues).** For $(101, 0), (-12, 1)$ the bound is $1$, while the shortest vector $(5, 8)$ has length $\sqrt{89}$. A basis that is far from orthogonal gives a poor bound, and the algorithms of this section improve the basis until the bound is close to the truth.
 
 **Corollary P6.10.34 (finitely many short vectors).** A ball of radius $R$ around the origin contains only finitely many points of $L$. So a lattice has a shortest nonzero vector, and the length $\lambda_1(L)$ of a shortest nonzero vector is a minimum.
+
+Node: none · Lean: not yet stated
 
 *Proof.* If $v = \sum c_i b_i$ has $|v| \le R$, then $v \cdot b_k^* = c_k |b_k^*|^2 + \sum_{i>k} c_i \mu_{ik} |b_k^*|^2$, since $b_i \cdot b_k^* = \mu_{ik} |b_k^*|^2$ for $i > k$ and $b_i \cdot b_k^* = 0$ for $i < k$. Hence $c_k = (v \cdot b_k^*)/|b_k^*|^2 - \sum_{i>k} c_i \mu_{ik}$ with $|v \cdot b_k^*| \le R |b_k^*|$. Take $k = n, n-1, \dots, 1$ in this order: $c_n$ lies in an interval of length $2R/|b_n^*|$, so it takes finitely many integer values, and given the values of $c_{k+1}, \dots, c_n$ the number $c_k$ lies in an interval of length $2R/|b_k^*|$. So there are finitely many integer vectors $c$. $\square$
 
@@ -57,6 +63,8 @@ How short can the shortest vector be? A counting argument bounds it in terms of 
 
 **Lemma P6.10.37 (Blichfeldt).** Let $S \subset \mathbb{R}^n$ be a measurable set of volume greater than $\det L$. Then there are two different points $x, y \in S$ with $x - y \in L$.
 
+Node: none · Lean: not yet stated
+
 *Proof.* Let $P$ be the fundamental box. By the tiling theorem $S$ is the disjoint union of the sets $S \cap (v + P)$ over $v \in L$, and $S_v = (S \cap (v + P)) - v$ is a subset of $P$. Since $L$ is countable, the volumes add: $\sum_v \operatorname{vol}(S_v) = \operatorname{vol}(S) > \operatorname{vol}(P)$. If the sets $S_v$ were pairwise disjoint subsets of $P$, the sum would be at most $\operatorname{vol}(P)$. So two of them, $S_v$ and $S_w$ with $v \ne w$, have a common point $z$. Then $x = z + v$ and $y = z + w$ lie in $S$, and $x - y = v - w \in L$ is not zero. $\square$
 
 **Example P6.10.38 (a set in the plane).** Let $L = \mathbb{Z}^2$ and let $S$ be the open disc of radius $0.6$ around $(0.5, 0.5)$, of area $\pi \cdot 0.36 \approx 1.131 > 1$. The lemma gives two points of $S$ with an integer difference. Indeed $(0.0, 0.5)$ and $(1.0, 0.5)$ are at distance $0.5$ and $0.5 < 0.6$ from the centre, so both lie in $S$, and their difference is $(-1, 0)$.
@@ -64,6 +72,8 @@ How short can the shortest vector be? A counting argument bounds it in terms of 
 **Example P6.10.39 (a set that is too small).** The open unit square $(0, 1)^2$ has volume $1 = \det \mathbb{Z}^2$, and no two of its points differ by a nonzero integer vector, since both coordinates would have to differ by an integer less than $1$ in absolute value. So the hypothesis of the lemma cannot be weakened to volume at least $\det L$.
 
 **Theorem P6.10.40 (Minkowski's convex body theorem).** Let $K \subset \mathbb{R}^n$ be convex, measurable and symmetric ($x \in K$ implies $-x \in K$). If $\operatorname{vol}(K) > 2^n \det L$, then $K$ contains a nonzero point of $L$. If $K$ is compact, then $\operatorname{vol}(K) \ge 2^n \det L$ is enough.
+
+Node: none · Lean: `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`, from Mathlib
 
 *Proof.* The set $S = \frac12 K$ has the volume $2^{-n} \operatorname{vol}(K) > \det L$. By Blichfeldt's lemma there are $x \ne y$ in $S$ with $x - y \in L$. Then $2x \in K$ and $2y \in K$, so $-2y \in K$ by symmetry, and the midpoint $\frac12 (2x - 2y) = x - y$ lies in $K$ by convexity. It is a nonzero lattice point.
 
@@ -76,6 +86,8 @@ For compact $K$ with $\operatorname{vol}(K) \ge 2^n \det L$, the body $(1 + \var
 Applied to a ball, the theorem bounds the shortest vector. Let $V_n = \pi^{n/2} / \Gamma(n/2 + 1)$ be the volume of the unit ball in $\mathbb{R}^n$, so $V_2 = \pi$ and $V_3 = 4\pi/3$.
 
 **Corollary P6.10.43 (a short vector exists).** Every lattice $L \subset \mathbb{R}^n$ has $\lambda_1(L) \le 2 (\det L / V_n)^{1/n}$, and $\lambda_1(L) \le \sqrt n \, (\det L)^{1/n}$.
+
+Node: none · Lean: not yet stated
 
 *Proof.* For $r > 2 (\det L / V_n)^{1/n}$ the open ball of radius $r$ is convex and symmetric with the volume $V_n r^n > 2^n \det L$, so it contains a nonzero lattice point, and $\lambda_1(L) < r$. Letting $r$ decrease to the bound gives the first inequality, since $\lambda_1$ is a minimum. For the second, the ball of radius $1$ contains the cube $[-1/\sqrt n, 1/\sqrt n]^n$, so $V_n \ge (2/\sqrt n)^n$ and $2 / V_n^{1/n} \le \sqrt n$. $\square$
 
@@ -93,6 +105,8 @@ In the plane an algorithm turns a basis into a good one, and the good basis show
 
 **Algorithm P6.10.49 (Lagrange and Gauss).** The input is a basis $b_1, b_2$ of a lattice of integer vectors in the plane, and the output is a reduced basis of the same lattice.
 
+Node: none · Lean: not yet stated
+
 ```text
 gauss(b1, b2):
     if |b1|^2 > |b2|^2: swap b1, b2
@@ -107,9 +121,11 @@ The step $b_2 \leftarrow b_2 - k b_1$ makes the projection of $b_2$ on $b_1$ as 
 
 **Example P6.10.50 (the run for $m = 101$ and $a = 12$).** Start with $b_1 = (101, 0)$ and $b_2 = (-12, 1)$. The first test exchanges them: $b_1 = (-12, 1)$ and $b_2 = (101, 0)$. Then $b_1 \cdot b_2 = -1212$ and $|b_1|^2 = 145$, so $-1212/145 \approx -8.36$ and $k = -8$, $b_2 = (101, 0) + 8 (-12, 1) = (5, 8)$ with $|b_2|^2 = 89 < 145$, and the vectors are exchanged: $b_1 = (5, 8)$ and $b_2 = (-12, 1)$. Now $b_1 \cdot b_2 = -52$ and $|b_1|^2 = 89$, so $-52/89 \approx -0.58$ and $k = -1$, $b_2 = (-12, 1) + (5, 8) = (-7, 9)$ with $|b_2|^2 = 130 \ge 89$, and the algorithm returns $(5, 8), (-7, 9)$. The quotient $8$ of the first step is the quotient of Euclid's algorithm in $101 = 8 \cdot 12 + 5$.
 
-**Example P6.10.51 (a longer run, $m = 256$ and $a = 101$).** Start with $(256, 0)$ and $(-101, 1)$ of squared lengths $65536$ and $10202$, and exchange. The quotient of the dot product $-25856$ by $10202$ is $-2.53$, so $k = -3$ and $b_2 = (256, 0) + 3 (-101, 1) = (-47, 3)$ of squared length $2218$, and the vectors are exchanged. Then $b_1 = (-47, 3)$, $b_2 = (-101, 1)$: the dot product is $4750$, the quotient is $2.14$, $k = 2$ and $b_2 = (-101, 1) - 2 (-47, 3) = (-7, -5)$ of squared length $74$, and the vectors are exchanged again. Then $b_1 = (-7, -5)$ and $b_2 = (-47, 3)$: the dot product is $314$, the quotient is $4.24$, $k = 4$, $b_2 = (-47, 3) - 4 (-7, -5) = (-19, 23)$ of squared length $890 \ge 74$, and the algorithm returns $(-7, -5), (-19, 23)$. Two exchanges happened, and the shortest vector has squared length $74$.
+**Example P6.10.51 (a longer run, $m = 256$ and $a = 101$).** Start with $(256, 0)$ and $(-101, 1)$ of squared lengths $65536$ and $10202$, and exchange. The quotient of the dot product $-25856$ by $10202$ is $-2.53$, so $k = -3$ and $b_2 = (256, 0) + 3 (-101, 1) = (-47, 3)$ of squared length $2218$, and the vectors are exchanged. Then $b_1 = (-47, 3)$, $b_2 = (-101, 1)$: the dot product is $4750$, the quotient is $2.14$, $k = 2$ and $b_2 = (-101, 1) - 2 (-47, 3) = (-7, -5)$ of squared length $74$, and the vectors are exchanged again. Then $b_1 = (-7, -5)$ and $b_2 = (-47, 3)$: the dot product is $314$, the quotient is $4.24$, $k = 4$, $b_2 = (-47, 3) - 4 (-7, -5) = (-19, 23)$ of squared length $890 \ge 74$, and the algorithm returns $(-7, -5), (-19, 23)$. The loop ran three times and exchanged the vectors twice, after the first exchange before the loop, and the shortest vector has squared length $74$.
 
 **Theorem P6.10.52 (Lagrange and Gauss).** The algorithm stops and returns a reduced basis of the lattice. For a reduced basis $(b_1, b_2)$ of $L$ the following hold. (a) $|b_1| = \lambda_1(L)$. (b) Every vector of $L$ that is not a multiple of $b_1$ has length at least $|b_2|$, so $|b_2|$ is the shortest length of a vector independent of $b_1$. (c) $|b_1|^2 \le \frac{2}{\sqrt3} \det L$, and equality is possible.
+
+Node: none · Lean: not yet stated
 
 *Proof.* The idea for termination is that every exchange makes $|b_1|^2$ a smaller positive integer, and the idea for (a) and (b) is to write the squared length of $x b_1 + y b_2$ as a quadratic form and bound it with the two inequalities of a reduced basis.
 
@@ -129,11 +145,13 @@ Euclid's algorithm and the algorithm above are close relatives. A vector $(s_1, 
 
 **Lemma P6.10.55 (convergents give vectors).** Let $p_i / q_i$ be the convergents of the fraction $a/m$ in the sense of Section 4.2. Then $(m p_i - a q_i, q_i)$ lies in $\{(s_1, s_2) \in \mathbb{Z}^2 : s_1 + a s_2 \equiv 0 \pmod m\}$, and $|m p_i - a q_i| = m \, |q_i (a/m) - p_i|$.
 
+Node: none · Lean: not yet stated
+
 *Proof.* The first coordinate plus $a$ times the second is $m p_i - a q_i + a q_i = m p_i$, a multiple of $m$. The second claim is the identity $m p_i - a q_i = -m (q_i (a/m) - p_i)$. $\square$
 
 **Example P6.10.56 (the vectors of the convergents of $12/101$).** The convergents of $12/101 = [0; 8, 2, 2, 2]$ are $0/1$, $1/8$, $2/17$, $5/42$ and $12/101$, and the lemma gives the vectors $(0 - 12, 1) = (-12, 1)$, $(101 - 96, 8) = (5, 8)$, $(202 - 204, 17) = (-2, 17)$, $(505 - 504, 42) = (1, 42)$ and $(1212 - 1212, 101) = (0, 101)$.
 
-**Example P6.10.57 (the shortest is a convergent vector).** Among the vectors $(-12, 1)$, $(5, 8)$, $(-2, 17)$, $(1, 42)$, $(0, 101)$ the squared lengths are $145$, $89$, $293$, $1765$ and $10201$, so the shortest is $(5, 8)$, which the algorithm found. In every case computed, this holds: for each modulus $m \in \{89, 97, 101, 127\}$ and each $a$ with $2 \le a < m$ a shortest nonzero vector of the lattice is one of the vectors of the convergents of $a/m$.
+**Example P6.10.57 (the shortest is a convergent vector).** Among the vectors $(-12, 1)$, $(5, 8)$, $(-2, 17)$, $(1, 42)$, $(0, 101)$ the squared lengths are $145$, $89$, $293$, $1765$ and $10201$, so the shortest is $(5, 8)$, which the algorithm found. The same happens much more widely: for every modulus $m$ with $3 \le m \le 299$ and every $a$ with $2 \le a < m$ and $\gcd(a, m) = 1$, a shortest nonzero vector of the lattice is one of the vectors of the convergents of $a/m$. The lemma alone does not prove this, since it only says that the convergents give vectors of the lattice, so the search of Section 10.3 remains the certificate in each case.
 
 In three or more dimensions the reduction is no longer a single loop that ends at a shortest vector. The algorithm of Lenstra, Lenstra and Lovász (LLL) keeps a basis in which the vectors are nearly orthogonal in a precise sense, it runs in polynomial time, and its first vector is within a fixed factor of the shortest.
 
@@ -143,7 +161,9 @@ In three or more dimensions the reduction is no longer a single loop that ends a
 
 **Example P6.10.60 (dimension three).** The basis $(-3, -1, -2), (-2, 5, 1), (1, 1, -5)$ has the squared lengths $14$, $30$ and $27$, the Gram-Schmidt squared lengths $14$, $\frac{419}{14}$ and $\frac{10201}{419}$, and the coefficients $\mu_{21} = -\frac1{14}$, $\mu_{31} = \frac37$ and $\mu_{32} = -\frac{22}{419}$. All are at most $\frac12$ in absolute value, and $\frac{419}{14} \ge (\frac34 - \frac1{196}) \cdot 14$ and $\frac{10201}{419} \ge (\frac34 - (\frac{22}{419})^2) \cdot \frac{419}{14}$, which is $24.35 \ge 0.7472 \cdot 29.93 \approx 22.36$. So the basis is LLL-reduced.
 
-**Algorithm P6.10.61 (LLL).** The input is a basis $b_1, \dots, b_n$ of a lattice of integer vectors. The output is an LLL-reduced basis of the same lattice.
+**Algorithm P6.10.61 (LLL).** The input is a basis $b_1, \dots, b_n$ of a lattice of integer vectors. If the algorithm stops, its output is an LLL-reduced basis of the same lattice. That it does stop is a theorem stated below without proof.
+
+Node: none · Lean: not yet stated
 
 ```text
 lll(b_1, ..., b_n):
@@ -158,9 +178,11 @@ lll(b_1, ..., b_n):
             k := max(k - 1, 2)
 ```
 
-The statement that it stops, with the number of exchanges bounded by a polynomial in $n$ and in the logarithm of the longest input vector, is not proved here. The proof tracks the product $\prod_{i} \prod_{j \le i} |b_j^*|^2$ of the Gram-Schmidt lengths, which is a positive integer for an integer basis and decreases by a factor of at least $\frac34$ with each exchange. The quality of the output is a simple consequence of the definition and is proved now.
+The two halves of the claim are of different kinds. When the loop ends, $k = n + 1$, and every $b_i$ has passed both tests, so the output is LLL-reduced; the steps are exchanges and additions of integer multiples of one vector to another, so the lattice does not change. Termination is harder. Lenstra, Lenstra and Lovász proved that the loop stops after a number of exchanges bounded by a polynomial in $n$ and in the logarithm of the longest input vector. This chapter states that theorem without proving it. It needs the theorem only to know that the computation of Section 10.3 always finishes, and each run in its examples is carried to the end, so that no number of the chapter rests on it. The proof, which `GaGe13` Chapter 16 gives in full, tracks the product $\prod_{i} \prod_{j \le i} |b_j^*|^2$ of the Gram-Schmidt lengths, a positive integer for an integer basis that each exchange multiplies by less than $\frac34$. The quality of the output needs no such theorem: it follows from the definition alone and is proved now.
 
 **Theorem P6.10.62 (the first vector of an LLL-reduced basis).** If $b_1, \dots, b_n$ is LLL-reduced, then $|b_1|^2 \le 2^{n-1} \lambda_1(L)^2$.
+
+Node: none · Lean: not yet stated
 
 *Proof.* The idea is that the second condition makes the Gram-Schmidt lengths decrease by a factor of at most $2$ at each step, so the last one is not much shorter than $|b_1|$, and the last one is a lower bound for $\lambda_1$ by the lemma on lower bounds. Since $\mu_{i,i-1}^2 \le \frac14$, the second condition gives $|b_i^*|^2 \ge (\frac34 - \frac14) |b_{i-1}^*|^2 = \frac12 |b_{i-1}^*|^2$. By induction $|b_j^*|^2 \ge 2^{-(j-1)} |b_1^*|^2 \ge 2^{-(n-1)} |b_1|^2$ for $1 \le j \le n$. By the lemma on lower bounds, $\lambda_1(L)^2 \ge \min_j |b_j^*|^2 \ge 2^{-(n-1)} |b_1|^2$. $\square$
 
@@ -170,7 +192,7 @@ The statement that it stops, with the number of exchanges bounded by a polynomia
 
 ### Examples
 
-The factor $2^{n-1}$ of the theorem is far from what happens for the lattices of Section 10.3. Take the lattice $\{s \in \mathbb{Z}^t : s_1 + a s_2 + \cdots + a^{t-1} s_t \equiv 0 \pmod m\}$ and run the algorithm above on its basis $(m, 0, \dots, 0)$, $(-a^j \bmod m)$ in the first place and a $1$ in place $j + 1$. For $m = 101$ with $a = 2, \dots, 100$ and $t = 2, \dots, 5$, for $m = 256$ with $a = 2, \dots, 255$ and $t = 2, 3, 4$, and for $m = 256$ with the $36$ values $a \le 255$ divisible by $7$ and $t = 5$, so in $1194$ cases, the first vector of the output had a squared length at most $1.86$ times the true minimum, found by a search, and equal to it in $1054$ cases. The theorem allows the factors $2$, $4$, $8$ and $16$ for $t = 2, 3, 4, 5$, and the factor $1.86 = 13/7$ is the worst that occurred.
+The factor $2^{n-1}$ of the theorem is far from what happens for the lattices of Section 10.3. Take the lattice $\{s \in \mathbb{Z}^t : s_1 + a s_2 + \cdots + a^{t-1} s_t \equiv 0 \pmod m\}$ with $\gcd(a, m) = 1$, and run the algorithm above on its basis of the vector $(m, 0, \dots, 0)$ and, for $j = 1, \dots, t - 1$, the vector with $-(a^j \bmod m)$ in the first place, $1$ in place $j + 1$ and $0$ elsewhere. Consider three families of cases: $m = 101$ with $a = 2, \dots, 100$ and $t = 2, \dots, 5$; $m = 256$ with the odd $a$ from $3$ to $255$ and $t = 2, 3, 4$; and $m = 256$ with the $18$ odd multiples of $7$ below $256$ and $t = 5$. In all $795$ of them the first vector of the output has a squared length at most $\frac{13}7 \approx 1.86$ times the true minimum, found by a search over all short vectors, and in $712$ of them the two are equal. The theorem allows the factors $2$, $4$, $8$ and $16$ for $t = 2, 3, 4, 5$. The worst ratio, $\frac{13}7$, occurs for $m = 256$, $a = 57$ and $t = 4$, where the first vector has squared length $26$ and the minimum is $14$.
 
 ### Exercises
 
@@ -187,7 +209,7 @@ Exercises 1 and 2 are hand computations with Gram-Schmidt and the algorithm of G
 
 ### Lean
 
-Mathlib has `gramSchmidt` for a family of vectors of an inner product space, with the theorem `gramSchmidt_orthogonal`, which is the orthogonality in the theorem on Gram-Schmidt vectors. It has Minkowski's theorem for a symmetric convex set in a space with a Haar measure as `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`, which is the strict form of the theorem here. The compact form, the reduction in the plane and the algorithm of Lenstra, Lenstra and Lovász are not stated in Mathlib. The algorithms of this section work on integer vectors in a finite computation, and a Lean proof of them would be a statement about lists of integer vectors, not about measure.
+Mathlib has `InnerProductSpace.gramSchmidt` for a family of vectors of an inner product space, with the theorem `InnerProductSpace.gramSchmidt_orthogonal`, which is the orthogonality in the theorem on Gram-Schmidt vectors. It has Minkowski's theorem for a symmetric convex set in a space with a Haar measure as `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`, which is the strict form of the theorem here. The compact form, the reduction in the plane and the algorithm of Lenstra, Lenstra and Lovász are not stated in Mathlib. The algorithms of this section work on integer vectors in a finite computation, and a Lean proof of them would be a statement about lists of integer vectors, not about measure.
 
 ### Notes and history
 

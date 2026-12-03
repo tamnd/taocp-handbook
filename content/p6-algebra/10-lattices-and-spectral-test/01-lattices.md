@@ -29,13 +29,15 @@ A lattice has many bases. The pair $(7, 4), (4, 3)$ also generates the lattice o
 
 **Theorem P6.10.5 (change of basis).** Let $B$ and $C$ be invertible $n \times n$ real matrices with rows $b_i$ and $c_i$. The rows of $B$ and of $C$ generate the same lattice if and only if $C = UB$ for an integer matrix $U$ with $\det U = \pm 1$. In that case $|\det C| = |\det B|$, so $\det L$ does not depend on the basis.
 
+Node: none · Lean: not yet stated
+
 *Proof.* The idea is that each basis is a set of integer combinations of the other, and the two matrices of coefficients are inverse to each other. Suppose that both bases generate $L$. Each row of $C$ lies in $L$, so it is an integer combination of the rows of $B$, which says $C = UB$ with $U$ an integer matrix. In the same way $B = VC$ with $V$ an integer matrix. Then $B = VUB$, and since $B$ is invertible, $VU = I$. So $\det V \det U = 1$ with both determinants integers, and $\det U = \pm 1$.
 
 Conversely let $C = UB$ with $\det U = \pm 1$. Every row of $C$ is an integer combination of the rows of $B$, so the lattice of $C$ lies in that of $B$. The inverse $U^{-1} = \operatorname{adj}(U) / \det U$ has integer entries, and $B = U^{-1} C$, so the rows of $B$ are integer combinations of the rows of $C$, and the two lattices are equal. Finally $\det C = \det U \det B$, so $|\det C| = |\det B|$. $\square$
 
 **Example P6.10.6 (two bases of one lattice).** For the lattice $L$ with basis $(3, 1), (1, 2)$ take $U = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, of determinant $1$. Then $UB$ has the rows $2 (3, 1) + (1, 2) = (7, 4)$ and $(3, 1) + (1, 2) = (4, 3)$, whose determinant is $21 - 16 = 5$. Both rows satisfy $x \equiv 3y \pmod 5$, since $7 - 12 = -5$ and $4 - 9 = -5$.
 
-**Example P6.10.7 (a basis of a sublattice).** With $U = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ of determinant $-2$ the rows of $UB$ are $(4, 3)$ and $(2, -1)$, and their determinant is $-4 - 6 = -10$. They generate a lattice inside $L$ with determinant $10 = 2 \cdot 5$. It is smaller than $L$, so it has another determinant, and it cannot have the same set of points.
+**Example P6.10.7 (a basis of a sublattice).** With $U = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ of determinant $-2$ the rows of $UB$ are $(4, 3)$ and $(2, -1)$, and their determinant is $-4 - 6 = -10$. They generate a lattice inside $L$ with determinant $10 = 2 \cdot 5$. Since the determinant does not depend on the basis, a lattice of determinant $10$ cannot be $L$, so the two rows generate a proper sublattice: $(3, 1)$, for one, is not an integer combination of them.
 
 Three operations on a basis are of the form $UB$ with $\det U = \pm 1$, and so they never change the lattice: exchange two vectors, change the sign of a vector, and add an integer multiple of one vector to another. Every algorithm of Section 10.2 uses only these.
 
@@ -48,6 +50,8 @@ The next result says how the lattice sits in space. Every point of $\mathbb{R}^n
 **Example P6.10.10 (a box of another basis).** The basis $(7, 4), (4, 3)$ of the same lattice has the box with corners $(0, 0)$, $(7, 4)$, $(4, 3)$ and $(11, 7)$. It is a different set, with the same area $5$.
 
 **Theorem P6.10.11 (tiling).** Every $x \in \mathbb{R}^n$ can be written in exactly one way as $x = v + w$ with $v \in L$ and $w \in P$. Hence the translates $v + P$ for $v \in L$ cover $\mathbb{R}^n$ without overlap, and $P$ has volume $\det L$.
+
+Node: none · Lean: not yet stated
 
 *Proof.* Write the coordinates of $x$ in the basis. Since $B$ is invertible, there is exactly one vector $t = (t_1, \dots, t_n)$ of reals with $x = tB$, namely $t = xB^{-1}$. Put $v = \lfloor t_1 \rfloor b_1 + \cdots + \lfloor t_n \rfloor b_n$ and $w = x - v$. The coordinates of $w$ are the fractional parts $t_i - \lfloor t_i \rfloor \in [0, 1)$, so $w \in P$ and $v \in L$. For the uniqueness, suppose $x = v + w = v' + w'$. Then $v - v' = w' - w$ lies in $L$ and its coordinates are integers, while they are differences of numbers of $[0, 1)$, so they lie in $(-1, 1)$. Hence the coordinates are zero, $v = v'$ and $w = w'$. The volume of $P$ is $|\det B|$, since $P$ is the image of the unit cube under the map $t \mapsto tB$ of determinant $\det B$. $\square$
 
@@ -65,11 +69,13 @@ Now come the dual lattice and its basis. The idea behind it is the following. A 
 
 **Theorem P6.10.17 (the dual basis).** Let $L$ have the basis matrix $B$ with rows $b_1, \dots, b_n$, and let $d_1, \dots, d_n$ be the rows of $D = (B^{-1})^T$, so that $d_j \cdot b_i = \delta_{ij}$. Then $d_1, \dots, d_n$ is a basis of $L^*$. Hence $\det L^* = 1 / \det L$, and $(L^*)^* = L$.
 
+Node: none · Lean: `LinearMap.BilinForm.dualSubmodule_span_of_basis`, from Mathlib
+
 *Proof.* The matrix $D B^T = (B^{-1})^T B^T = (B B^{-1})^T = I$, so $d_j \cdot b_i = \delta_{ij}$. Write an arbitrary $y \in \mathbb{R}^n$ as $y = \sum_j c_j d_j$, which is possible since the rows of $D$ are a basis of $\mathbb{R}^n$. Then $y \cdot b_i = c_i$. The dot product $y \cdot x$ is linear in $x$, so $y \cdot x \in \mathbb{Z}$ for all $x \in L$ if and only if $y \cdot b_i \in \mathbb{Z}$ for the basis vectors, that is, if and only if all $c_i \in \mathbb{Z}$. So $L^*$ is the set of integer combinations of $d_1, \dots, d_n$. Next $\det D = \det (B^{-1})^T = 1 / \det B$. Finally the dual basis of the rows of $D$ is the rows of $(D^{-1})^T = ((B^{-1})^T)^{-T} = B$, so $(L^*)^* = L$. $\square$
 
 **Example P6.10.18 (the dual of a lattice of residues).** For the basis $(3, 1), (1, 2)$ the inverse matrix is $\frac15 \begin{pmatrix} 2 & -1 \\ -1 & 3 \end{pmatrix}$, and the rows of $(B^{-1})^T$ are the columns of $B^{-1}$: $d_1 = \frac15 (2, -1)$ and $d_2 = \frac15 (-1, 3)$. Check: $d_1 \cdot (3, 1) = (6 - 1)/5 = 1$, $d_1 \cdot (1, 2) = (2 - 2)/5 = 0$, $d_2 \cdot (3, 1) = (-3 + 3)/5 = 0$ and $d_2 \cdot (1, 2) = (-1 + 6)/5 = 1$. The determinant of the dual is $(6 - 1)/25 = 1/5$.
 
-**Example P6.10.19 (a lattice and a sublattice).** If $L' \subseteq L$, then each $y \in L^*$ has an integer dot product with all points of $L'$, so $L^* \subseteq L'^*$. For $L = \mathbb{Z}^2$ and $L'$ the lattice $\{(x, y) : x \equiv 3y \pmod 5\}$ of the first example, the dual $\mathbb{Z}^2$ lies inside $L'^*$, and $L'^*$ has determinant $1/5$ while $\mathbb{Z}^2$ has determinant $1$: a sublattice of index $5$ has a dual with $5$ times as many points.
+**Example P6.10.19 (a lattice and a sublattice).** If $L' \subseteq L$, then each $y \in L^*$ has an integer dot product with all points of $L'$, so $L^* \subseteq L'^*$. For $L = \mathbb{Z}^2$ and $L'$ the lattice $\{(x, y) : x \equiv 3y \pmod 5\}$ of the first example, the dual $\mathbb{Z}^2$ lies inside $L'^*$, and $L'^*$ has determinant $1/5$ while $\mathbb{Z}^2$ has determinant $1$. Passing to a sublattice five times as sparse makes the dual five times as dense.
 
 ### Proof
 
@@ -77,7 +83,9 @@ A lattice of integer vectors with determinant $D$ is not far from $\mathbb{Z}^n$
 
 **Lemma P6.10.20 (a multiple of the integer lattice).** Let $L$ be a lattice generated by integer rows $b_1, \dots, b_n$ with $|\det B| = D$. Then $D \mathbb{Z}^n \subseteq L$.
 
-*Proof.* The inverse of $B$ is $\operatorname{adj}(B) / \det B$, and the adjugate of an integer matrix has integer entries. For $i = 1, \dots, n$ we have $D e_i = \pm \, e_i \operatorname{adj}(B) \, B$, because $e_i = e_i B^{-1} B$ and $B^{-1} = \operatorname{adj}(B)/\det B$. The vector $e_i \operatorname{adj}(B)$ is an integer row, so $D e_i$ is an integer combination of the rows of $B$. Then $D \mathbb{Z}^n \subseteq L$. $\square$
+Node: none · Lean: not yet stated
+
+*Proof.* The inverse of $B$ is $\operatorname{adj}(B) / \det B$, and the adjugate of an integer matrix has integer entries. For $i = 1, \dots, n$ the identity $e_i = e_i B^{-1} B = e_i \operatorname{adj}(B) B / \det B$ gives $D e_i = \pm \, e_i \operatorname{adj}(B) \, B$. The vector $e_i \operatorname{adj}(B)$ is an integer row, so $D e_i$ is an integer combination of the rows of $B$. Then $D \mathbb{Z}^n \subseteq L$. $\square$
 
 **Example P6.10.21 (the multiple $5 \mathbb{Z}^2$).** For $L$ with the basis $(3, 1), (1, 2)$ and $D = 5$: $5 e_1 = (5, 0) = 2 (3, 1) - (1, 2)$ and $5 e_2 = (0, 5) = -(3, 1) + 3 (1, 2)$. The coefficients are the entries of $5 B^{-1} = \begin{pmatrix} 2 & -1 \\ -1 & 3 \end{pmatrix}$.
 
@@ -105,8 +113,8 @@ Exercise 1 and Exercise 2 are hand computations with a basis and its dual. Exerc
 
 ### Lean
 
-Mathlib has the lattices of this section under the names `ZLattice` and `IsZLattice`: a discrete subgroup of a real vector space that spans it. The theorem `ZLattice.covolume_eq_det` states that the covolume of such a lattice equals the absolute value of the determinant of a basis, which is the determinant of this section. Mathlib has no statement of the change of basis by unimodular matrices in this form, and it has no dual lattice of a $\mathbb{Z}$-lattice. The definition of this section, by a basis of independent vectors, is narrower than a discrete subgroup, but equivalent for lattices of full rank.
+Mathlib has the lattices of this section as the class `IsZLattice`: a discrete subgroup of a real vector space that spans it. The theorem `ZLattice.covolume_eq_det` states that the covolume of such a lattice in $\mathbb{R}^n$ equals the absolute value of the determinant of a basis, which is the determinant of this section. The dual lattice appears in a more general form, as the dual submodule of a bilinear form, and `LinearMap.BilinForm.dualSubmodule_span_of_basis` says that it is spanned by the dual basis, which is the first claim of the theorem on the dual basis. Mathlib has no statement of the change of basis by unimodular matrices in the form given here. The definition of this section, by a basis of independent vectors, is narrower than a discrete subgroup, but equivalent for lattices of full rank.
 
 ### Notes and history
 
-The geometry of numbers began with Minkowski's book of 1896, and the word lattice for a discrete subgroup of $\mathbb{R}^n$ is from there. Hermite had already used the reduction of quadratic forms in 1850. The dual lattice is called the reciprocal lattice in crystallography. `GaGe13` Chapter 16 treats lattices and their reduction, and TAOCP Section 3.3.4 uses the dual lattice as the lattice of the spectral test. Here the dual basis is derived from the inverse transposed, which makes the formula for the determinant and the duality $(L^*)^* = L$ one line.
+The geometry of numbers took its name from Minkowski's book Geometrie der Zahlen, of 1896. Hermite had already used the reduction of quadratic forms in 1850. The dual lattice is called the reciprocal lattice in crystallography. `GaGe13` Chapter 16 treats lattices and their reduction, and TAOCP Section 3.3.4 uses the dual lattice as the lattice of the spectral test. Here the dual basis is derived from the inverse transposed, which makes the formula for the determinant and the duality $(L^*)^* = L$ one line.
