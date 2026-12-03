@@ -6,4 +6,4 @@ The first question is how to compute with such vectors at all. Section 8.1 sets 
 
 TAOCP uses the chapter in four places. Section 7.1.3 treats the bitwise operations on words, the notation $\lambda x$ and $\nu x$ that this chapter uses for the leading bit and the number of one bits, and the bit-matrix as a set of words. Section 3.2.2 studies shift registers and their matrices, Section 4.5.4 uses a linear system modulo $2$ to find a congruence of squares, and Section 4.6.2 factors polynomials with the help of the matrix of Berlekamp.
 
-The chapter assumes Chapter 3, the chapter of P2 on divisibility and congruences, and, for the applications of Section 8.3, the Chinese remainder theorem, the elementary factoring of integers and the finite fields $\mathbb{F}_{2^d}$ of Chapters 5 to 7.
+The chapter assumes Chapter 3, the chapter of P2 on divisibility and congruences, and, for the applications of Section 8.3, the Chinese remainder theorem of Chapter 5, the elementary factoring of integers, and the finite fields $\mathbb{F}_{2^d}$ of Chapter 7.
