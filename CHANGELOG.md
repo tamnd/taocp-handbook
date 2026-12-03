@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- P5 Chapter 4, The gamma function and Stirling's approximation, is drafted.
 - P6 Chapter 8, Linear algebra over $\mathbb{F}_2$, is drafted.
 - P6 Chapter 10, Lattices and the spectral test, is drafted.
 - P6 Chapter 5, Modular arithmetic and the Chinese remainder theorem, is drafted.
