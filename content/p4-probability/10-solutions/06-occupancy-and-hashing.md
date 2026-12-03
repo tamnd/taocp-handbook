@@ -8,7 +8,7 @@ reviewed_by: []
 ---
 ## Solutions to Chapter 6: Occupancy, balls into bins and hashing
 
-### Section 6.1: Collisions
+### Section 6.1: Collisions and empty bins
 
 **Exercise 6.1-1.** The probability of no collision is a product of conditional probabilities, and the mean and variance come from the theorem on colliding pairs. The first ball goes anywhere, the second must avoid one bin, the third must avoid two, so $P_{5,3} = \frac55 \cdot \frac45 \cdot \frac35 = \frac{12}{25}$. The theorem gives $\mathrm{E}[C] = \frac15 \binom32 = \frac35$ and $\mathrm{Var}[C] = 3 \cdot \frac15 \cdot \frac45 = \frac{12}{25}$.
 
@@ -20,7 +20,7 @@ reviewed_by: []
 
 **Exercise 6.1-5.** The first $n$ entries have a repeat exactly when $W \le n$, so the tail sum applies. Then $\Pr(W > n) = P_{m,n}$ for $n \ge 0$, which is $0$ for $n > m$. So $\mathrm{E}[W] = \sum_{n \ge 0} \Pr(W > n) = \sum_{n=0}^{m} P_{m,n}$. For $m = 3$ the terms are $1, 1, \frac23, \frac29$ and the sum is $\frac{26}9$. For $m = 4$ the terms are $1, 1, \frac34, \frac38, \frac3{32}$ and the sum is $\frac{103}{32}$. A listing of all the sequences of $m + 1$ entries gives the same two values.
 
-**Exercise 6.1-6.** Use the formula of the theorem for each $k$, then compute the two moments from the law. With $m = 3$ and $n = 4$ the numerators are $36, 42, 3$ out of $81$, so $\Pr(Z = 0) = \frac49$, $\Pr(Z = 1) = \frac{14}{27}$ and $\Pr(Z = 2) = \frac1{27}$, and these add up to $1$. The mean is $\frac{14}{27} + \frac2{27} = \frac{16}{27}$, which is $3 (\frac23)^4$. The second moment is $\frac{14}{27} + \frac4{27} = \frac23$, so the variance is $\frac23 - \frac{256}{729} = \frac{230}{729}$. The closed form gives $\frac{16}{27} + 6 \cdot \frac1{81} - 9 \cdot \frac{256}{6561} = \frac{230}{729}$ as well.
+**Exercise 6.1-6.** Use the formula of the theorem for each $k$, then compute the two moments from the law and compare. With $m = 4$ and $n = 5$ there are $4^5 = 1024$ sequences. The formula gives the numerators $4^5 - 4 \cdot 3^5 + 6 \cdot 2^5 - 4 = 240$ for $k = 0$, $4 (3^5 - 3 \cdot 2^5 + 3) = 600$ for $k = 1$, $6 (2^5 - 2) = 180$ for $k = 2$ and $4 \cdot 1 = 4$ for $k = 3$, and $0$ for $k = 4$; they add up to $1024$. The mean is $\frac{600 + 2 \cdot 180 + 3 \cdot 4}{1024} = \frac{972}{1024} = \frac{243}{256}$, which is $4 (\frac34)^5$. The second moment is $\frac{600 + 4 \cdot 180 + 9 \cdot 4}{1024} = \frac{1356}{1024}$, so the variance is $\frac{1356}{1024} - \frac{59049}{65536} = \frac{27735}{65536} = 0.4232$. The closed form gives $\frac{243}{256} + 12 \cdot \frac1{32} - 16 \cdot \frac{59049}{1048576} = \frac{62208 + 24576 - 59049}{65536} = \frac{27735}{65536}$ as well. The variance is less than half the mean, as the inequality $\mathrm{Var}[Z] \le \mathrm{E}[Z]$ allows, and the count $4$ for $k = 3$ is the four sequences that put all five balls in one bin.
 
 **Exercise 6.1-7.** Two bins are both empty with a probability that is slightly smaller than the product of the two probabilities, so the covariance is not positive. For $j \ne j'$, $\Pr(Z_j = Z_{j'} = 1) = (1 - \frac2m)^n$ and $\Pr(Z_j = 1) \Pr(Z_{j'} = 1) = (1 - \frac1m)^{2n}$. Since $(1 - \frac1m)^2 = 1 - \frac2m + \frac1{m^2} \ge 1 - \frac2m \ge 0$, the first is at most the second. So $\mathrm{Cov}[Z_j, Z_{j'}] \le 0$ and Theorem P4.3.44 gives $\mathrm{Var}[Z] \le \sum_j \mathrm{Var}[Z_j] = m u (1 - u) \le m u = \mathrm{E}[Z]$.
 
@@ -44,7 +44,7 @@ The series $\frac1{(1 - z/3)(1 - 2z/3)}$ has the coefficients $1, 1, \frac79$ at
 
 **Exercise 6.2-7.** A relabelling of the bins keeps the law of the sequence and the value of $T$, so it keeps the law of the last bin. Let $\sigma$ be a permutation of the bins. The map that replaces every entry $x_i$ by $\sigma(x_i)$ is a bijection of the sequences, it does not change $T$, and it replaces the last bin to be occupied by its image under $\sigma$. So $\Pr(\text{last bin} = b)$ is the same for every $b$, and since there are $m$ bins each has the probability $\frac1m$. For $m = 3$ the probability is $\frac13$.
 
-**Exercise 6.2-8.** Choose $c$ so that the bound is $0.01$, then solve for $n$. The first bound gives $\Pr(T > m(\ln m + c)) \le e^{-c}$, and $e^{-c} = 0.01$ for $c = \ln 100 = 4.6052$. With $m = 1024$, $m (\ln m + c) = 1024 (6.9315 + 4.6052) = 11813.5$. So $n = 11814$ keys are enough, which is $11.5$ keys per slot.
+**Exercise 6.2-8.** Choose $c$ so that the bound is $0.01$, then take the least whole number $n$ that the theorem allows. The first bound gives $\Pr(T > n) \le e^{-c}$ for every integer $n \ge m(\ln m + c)$, and $e^{-c} = 0.01$ for $c = \ln 100 = 4.6052$. With $m = 1024$, $m (\ln m + c) = 1024 (6.9315 + 4.6052) = 11813.5$. So $n = 11814$ keys are enough, which is $11.5$ keys per slot.
 
 ### Section 6.3: Hashing with chaining
 

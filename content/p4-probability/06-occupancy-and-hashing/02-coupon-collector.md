@@ -68,28 +68,29 @@ Lean: Mathlib has `Nat.stirlingSecond` and `Finset.inclusion_exclusion_card_biUn
 
 **Example P4.6.31 (three bins).** For $m = 3$ the formula gives $\Pr(T = n) = \frac{2 (2^{n-2} - 1)}{3^{n-1}}$, so $\frac29$, $\frac29$, $\frac{14}{81}$, $\frac{10}{81}$, $\frac{62}{729}$ for $n = 3, \dots, 7$.
 
-Both formulas were checked against the exact law, by a count over all sequences of length $7$ for $m = 2, 3, 4$ and by a recursion on the number of occupied bins for $m = 2, \dots, 6$ and $n \le 14$ (the tail formula for $m = 2, \dots, 7$ and $n < 30$).
+The exact law can also be computed without any formula, by following the number of occupied bins: with $k$ bins occupied the next ball keeps the number at $k$ with probability $\frac km$ and raises it to $k + 1$ with probability $\frac{m-k}m$. This recursion, and for $m = 2, 3, 4$ a count of all the sequences of length $7$, agree with the first formula for $m = 2, \dots, 7$ and $n < 30$, and with the tail formula in the same range.
 
 The tail formula is exact but hard to read. Two cruder bounds say that $T$ stays within a multiple of $m$ of $m \ln m$.
 
-**Theorem P4.6.32 (the concentration of the collecting time).** For every real $c \ge 0$ and $m \ge 2$,
-$$\Pr\bigl(T > m(\ln m + c)\bigr) \le e^{-c}, \qquad \Pr\bigl(T \le m(\ln m - c)\bigr) \le 2 e^{-c}.$$
+**Theorem P4.6.32 (the concentration of the collecting time).** Let $m \ge 2$, let $c \ge 0$ be real and let $n$ be an integer. If $n \ge m(\ln m + c)$, then $\Pr(T > n) \le e^{-c}$. If $n \le m(\ln m - c)$, then $\Pr(T \le n) \le 2 e^{-c}$.
 
-*Proof.* Let $Z_n$ be the number of empty bins after $n$ balls, so $T > n$ exactly when $Z_n \ge 1$. For the first bound, let $n \ge m(\ln m + c)$. By Markov's inequality (Theorem P4.3.56) and the theorem on empty bins of Section 6.1, $\Pr(Z_n \ge 1) \le \mathrm{E}[Z_n] = m (1 - \frac1m)^n \le m e^{-n/m} \le m e^{-\ln m - c} = e^{-c}$, and $\Pr(T > m(\ln m + c))$ is at most $\Pr(T > n)$ for the least integer $n \ge m(\ln m + c)$.
+The number $n$ must be a whole number in the first bound. For $m = 2$ and $c = 0.3$ the real number $m(\ln m + c)$ is $1.986$, and every outcome has $T \ge 2 > 1.986$, so the probability that $T$ exceeds this real number is $1$, not at most $e^{-0.3} = 0.74$.
 
-For the second bound let $n$ be the largest integer with $n \le m(\ln m - c)$; if there is none then $\Pr(T \le m(\ln m - c)) = 0$. Then $T \le n$ exactly when $Z_n = 0$. Let $\mu = \mathrm{E}[Z_n]$. Since $\mathrm{Var}[Z_n] \le \mu$ by Section 6.1, Chebyshev's inequality (Theorem P4.3.59) gives $\Pr(Z_n = 0) \le \Pr(|Z_n - \mu| \ge \mu) \le \frac{\mathrm{Var}[Z_n]}{\mu^2} \le \frac1\mu$. By the exponential estimate, $\mu \ge m e^{-n/(m-1)}$, so
+*Proof.* Let $Z_n$ be the number of empty bins after $n$ balls, so $T > n$ exactly when $Z_n \ge 1$. For the first bound, $n \ge m(\ln m + c) \ge 0$, and Markov's inequality (Theorem P4.3.56) with the theorem on empty bins of Section 6.1 and the exponential estimate give $\Pr(T > n) = \Pr(Z_n \ge 1) \le \mathrm{E}[Z_n] = m (1 - \frac1m)^n \le m e^{-n/m} \le m e^{-\ln m - c} = e^{-c}$.
+
+For the second bound, if $n < 0$ then $\Pr(T \le n) = 0$, so let $n \ge 0$. Then $T \le n$ exactly when $Z_n = 0$. Let $\mu = \mathrm{E}[Z_n]$. Since $\mathrm{Var}[Z_n] \le \mu$ by Section 6.1, Chebyshev's inequality (Theorem P4.3.59) gives $\Pr(Z_n = 0) \le \Pr(|Z_n - \mu| \ge \mu) \le \frac{\mathrm{Var}[Z_n]}{\mu^2} \le \frac1\mu$. By the exponential estimate, $\mu \ge m e^{-n/(m-1)}$, so
 $$\Pr(Z_n = 0) \le \frac{e^{n/(m-1)}}m \le \frac{e^{m(\ln m - c)/(m-1)}}{m} = m^{1/(m-1)} e^{-cm/(m-1)} \le 2 e^{-c},$$
 because $e^{-cm/(m-1)} \le e^{-c}$ and $\ln m \le (m-1) \ln 2$ for $m \ge 2$. $\square$
 
 Lean: not yet stated in the project.
 
-**Example P4.6.33 (a hundred bins).** For $m = 100$ and $n = 761 = m (\ln m + 3.0)$ rounded up, the first bound gives $\Pr(T > 761) \le e^{-3} = 0.0498$. The exact value, from the recursion, is $0.04666$. The union bound itself gives $100 (0.99)^{761} = 0.04769$, and the Bonferroni lower bound $m u - \binom m2 (1 - \frac2m)^n$ gives $0.046644$, so the exact value is trapped to within $0.00002$. The mean is $100 H_{100} = 518.74$ and the median of $T$ is $497$, a little below the mean.
+**Example P4.6.33 (a hundred bins).** For $m = 100$ and $n = 761 = m (\ln m + 3.0)$ rounded up, the first bound gives $\Pr(T > 761) \le e^{-3} = 0.0498$. The exact value, from the recursion on the number of occupied bins, is $0.04666$. The union bound itself gives $100 (0.99)^{761} = 0.04769$, and the Bonferroni lower bound $m u - \binom m2 (1 - \frac2m)^n$, with $u = (1 - \frac1m)^n$, gives $0.046644$. So the lower bound is within $0.00002$ of the exact value, and the upper bounds are too large by $0.001$ and $0.003$: at this depth in the tail two terms of inclusion and exclusion are almost the whole answer. The mean is $100 H_{100} = 518.74$ and the median of $T$ is $497$, a little below the mean.
 
 **Example P4.6.34 (a table of $1024$ slots).** To fill every slot with probability at least $0.99$, the first bound with $e^{-c} = 0.01$ asks for $n = 1024 (\ln 1024 + \ln 100) = 11814$ random keys, rounded up. The exact least $n$ with $\Pr(T > n) \le 0.01$ is $11803$ (from the recursion), so the union bound wastes eleven keys out of twelve thousand.
 
-The limit of the law is known. If $n = m (\ln m + c)$ with fixed $c$, then $\Pr(T > n)$ tends to $1 - \exp(-e^{-c})$ as $m \to \infty$. The inclusion and exclusion sums show it up to the second term: $S_1 = m (1 - \frac1m)^n \to e^{-c}$ and $S_2 = \binom m2 (1 - \frac2m)^n \to \frac{e^{-2c}}2$, and the Bonferroni inequalities of Theorem P4.1.27 give
+The law of $T$ also has a limit when $m$ grows, and it is stated here without proof. Fix a real $c$ and let $n = \lceil m (\ln m + c) \rceil$. Then $\Pr(T > n)$ tends to $1 - \exp(-e^{-c})$ as $m \to \infty$; this is the Gumbel law, and its proof, which needs the inclusion and exclusion sums $S_k$ of every order, belongs to the asymptotic analysis of the coupon collector in P5 Chapter 6. The first two sums can be handled with the tools of this chapter, and they already show most of the limit. By the exponential estimate, $S_1 = m (1 - \frac1m)^n$ lies between $m e^{-n/(m-1)}$ and $m e^{-n/m}$. Since $m(\ln m + c) \le n < m(\ln m + c) + 1$, the upper end lies between $e^{-c - 1/m}$ and $e^{-c}$, and the two ends differ by the factor $e^{-n/(m(m-1))}$, which tends to $1$ because $\frac{n}{m(m-1)} \to 0$; so $S_1 \to e^{-c}$. In the same way, for $m \ge 3$, $(1 - \frac2m)^n$ lies between $e^{-2n/(m-2)}$ and $e^{-2n/m}$, because $1 - \frac2m = 1 / (1 + \frac2{m-2})$, and with $\binom m2 / m^2 \to \frac12$ this gives $S_2 = \binom m2 (1 - \frac2m)^n \to \frac{e^{-2c}}2$. The Bonferroni inequalities of Theorem P4.1.27, $S_1 - S_2 \le \Pr(T > n) \le S_1$, then give
 $$e^{-c} - \tfrac12 e^{-2c} - o(1) \le \Pr(T > n) \le e^{-c} + o(1).$$
-For $m = 1000$ and $c = 1$, with $n = 7908$, the exact value is $0.30715$, the limit is $1 - \exp(-e^{-1}) = 0.30780$, and the Bonferroni interval of the two sums is $[0.29983, 0.36634]$. The full limit follows from all the sums $S_k$ at once. It is called the Gumbel law, and its proof is not given here.
+For $m = 1000$ and $c = 1$, with $n = 7908$, the exact value is $0.30715$, the limit is $1 - \exp(-e^{-1}) = 0.30780$, and the Bonferroni interval of the two sums is $[0.29983, 0.36634]$. The limit lies inside the interval, as it must, since $1 - e^{-x}$ lies between $x - \frac{x^2}2$ and $x$ for $x = e^{-c} \ge 0$.
 
 ### Proof
 
@@ -122,4 +123,4 @@ Mathlib has the harmonic numbers with the two logarithmic bounds, the Stirling n
 
 ### Notes and history
 
-The coupon collector's problem goes back to De Moivre, who treated the number of throws of a die needed to see every face. The limit law with the double exponential was found by Erdos and Renyi in 1961. TAOCP uses the problem in Section 3.3.2 as a test of random numbers. The text follows `MiUp17` Section 5.3, `GKP94` Section 8.5 and `SeFl13` Chapter 8, with its own examples and exercises.
+The coupon collector's problem goes back to De Moivre. The limit law with the double exponential was found by Erdos and Renyi in 1961. TAOCP uses the problem in Section 3.3.2 as a test of random numbers. `MiUp17` treats the problem in Chapters 2, 3 and 5, with the geometric phases, Chebyshev's inequality and the Poisson approximation, and `SeFl13` Chapter 9 gives its asymptotics. The text follows these sources with its own examples and exercises.

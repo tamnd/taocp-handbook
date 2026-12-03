@@ -31,7 +31,7 @@ Lean: the project proves this as `TAOCP.S6_4.probes_put_of_vacant`, which says t
 
 **Example P4.6.62 (the two tables above).** In the first table the second key was inserted at the cost $2$, and a search for it costs $2$. In the second table a search for the key with the sequence $(1,3,2)$ costs $2$, because the cell $1$ is occupied and the key is in the cell $3$.
 
-Two models of the probe sequences are analysed exactly.
+Two models of the probe sequences are standard: an idealized one that is easy to analyse, and the practical one that TAOCP Section 6.4 studies at length.
 
 **Definition P4.6.63 (uniform probing).** In uniform probing the probe sequence of each key is a uniform random permutation of the $m$ cells (Chapter 5), and the sequences of different keys are independent. In the space of the $n + 1$ sequences of a table of $n$ keys and one new key there are $(m!)^{n+1}$ equally likely outcomes.
 
@@ -55,7 +55,7 @@ With $\alpha = \frac nm$, $\mathrm{E}[U] = \frac1{1 - \alpha} - \frac{n}{(m-n)(m
 $$\Pr(U > k) = \frac{n!/(n-k)!}{m!/(m-k)!} = \frac{n! (m-k)!}{m! (n-k)!} = \binom{m-k}{m-n} \Big/ \binom mn,$$
 which is also $\binom nk / \binom mk$. By the tail sum (Theorem P4.3.30), $\mathrm{E}[U] = \sum_{k=0}^{n} \Pr(U > k)$. Put $r = m - n$. The hockey stick identity $\sum_{j=r}^{m} \binom jr = \binom{m+1}{r+1}$ gives $\sum_{k=0}^{n} \binom{m-k}{r} = \binom{m+1}{r+1}$, and $\binom{m+1}{r+1} / \binom mn = \frac{m+1}{r+1}$. So $\mathrm{E}[U] = \frac{m+1}{r+1}$.
 
-For the variance use $\mathrm{E}[U^2] = \sum_{k \ge 0} (2k+1) \Pr(U > k)$, the tail sum for $U^2$. Since $k = (m+1) - (m+1-k)$ and $(m+1-k) \binom{m-k}{r} = (r+1) \binom{m+1-k}{r+1}$,
+For the variance use $\mathrm{E}[U^2] = \sum_{k \ge 0} (2k+1) \Pr(U > k)$, the tail sum for $U^2$: it follows from $U^2 = \sum_{k=0}^{U-1} (2k+1) = \sum_{k \ge 0} (2k+1) [U > k]$ by taking the mean of each term. Since $k = (m+1) - (m+1-k)$ and $(m+1-k) \binom{m-k}{r} = (r+1) \binom{m+1-k}{r+1}$,
 $$\sum_{k=0}^{n} k \binom{m-k}{r} = (m+1) \binom{m+1}{r+1} - (r+1) \binom{m+2}{r+2},$$
 by the hockey stick identity again, and the division by $\binom mn$ gives $\sum_k k \Pr(U > k) = \frac{(m+1)^2}{r+1} - \frac{(m+1)(m+2)}{r+2}$. Hence $\mathrm{E}[U^2] = \frac{2 (m+1)^2}{r+1} - \frac{2 (m+1)(m+2)}{r+2} + \frac{m+1}{r+1}$. Subtract $\mathrm{E}[U]^2 = \frac{(m+1)^2}{(r+1)^2}$ and put everything over $(r+1)^2 (r+2)$. The numerator is $(m+1)$ times $2(m+1)(r+1)(r+2) - 2(m+2)(r+1)^2 + (r+1)(r+2) - (m+1)(r+2)$, which expands to $m r - r^2 = r (m - r) = r n$. This is the stated variance.
 
@@ -67,7 +67,7 @@ Lean: the project proves the mean as `TAOCP.S6_4.mean_uCost` and `TAOCP.S6_4.mea
 
 **Example P4.6.71 (four cells, two keys).** For $m = 4$ and $n = 2$, $\Pr(U > 1) = \frac24$, $\Pr(U > 2) = \frac{1}{6}$ and $\Pr(U > 3) = 0$, so $\mathrm{E}[U] = 1 + \frac12 + \frac16 = \frac53$, as $\frac{m+1}{m-n+1} = \frac53$. The variance is $\frac{5 \cdot 2 \cdot 2}{9 \cdot 4} = \frac59$.
 
-The theorem was checked by a listing of all the outcomes, with the exact law of $U$, its mean and variance, and the uniform law of the occupied set, for $(m, n) = (3, 1), (3, 2), (4, 2), (4, 3), (5, 2)$.
+For $(m, n) = (3, 1), (3, 2), (4, 2), (4, 3), (5, 2)$ a list of all the outcomes gives the uniform law of the occupied set and the law, the mean and the variance of $U$ of the theorem, which is a useful test of the two hockey stick computations.
 
 The average over all the keys follows from the theorem on insertion and search.
 
@@ -112,7 +112,7 @@ Lean: no statement in the project (not yet stated).
 
 **Example P4.6.80 (ten cells).** For $m = 10$ linear probing has $U_5 = 1.9536$, $U_8 = 4.0221$ and $U_9 = 5.5$, and uniform probing has $1.8333$, $3.6667$ and $5.5$. The successful searches under linear probing, which average $U_0, \dots, U_{n-1}$ by the theorem on insertion and search, cost $1.2732$ for $n = 5$ and $1.7224$ for $n = 8$, against $1.2537$ and $1.6315$ for uniform probing.
 
-For a fixed load factor $\alpha < 1$ and $m \to \infty$ the cost of linear probing is known to tend to $\frac12 (1 + \frac1{(1 - \alpha)^2})$ for an unsuccessful search and $\frac12 (1 + \frac1{1 - \alpha})$ for a successful one, by Knuth's analysis in 1962. The limits are quoted without proof, and the size of the error for finite $m$ is not claimed. For $m = 10$ and $n = 5$ the formulas give $2.5$ and $1.5$ against the exact $1.9536$ and $1.2732$, which shows that a table of ten cells is far from the limit.
+For general $n$ the mean cost of linear probing has an exact formula as a finite sum, and when $n = \alpha m$ with a fixed load factor $\alpha < 1$ and $m \to \infty$ it tends to $\frac12 (1 + \frac1{(1 - \alpha)^2})$ for an unsuccessful search and to $\frac12 (1 + \frac1{1 - \alpha})$ for a successful one. These limits are stated here and not proved. The exact formula is derived in TAOCP Section 6.4, with the companion section on linear probing in C6, and the passage to the limit, which needs the asymptotics of sums of the type of Ramanujan's $Q$ function, is in P5 Chapter 6. No claim is made here about the size of the error for finite $m$. For $m = 10$ and $n = 5$ the formulas give $2.5$ and $1.5$ against the exact $1.9536$ and $1.2732$, which shows that a table of ten cells is far from the limit.
 
 ### Proof
 
@@ -122,7 +122,7 @@ The theorem on insertion and search uses that a table never loses a key, so the 
 
 **Example P4.6.81 (an unsuccessful search of six cells).** For $m = 6$ and $n = 3$ the tail is $\Pr(U > k) = 1, \frac12, \frac15, \frac1{20}$ for $k = 0, 1, 2, 3$, so $\mathrm{E}[U] = 1 + \frac12 + \frac15 + \frac1{20} = \frac74$, which is $\frac{m+1}{m-n+1} = \frac74$.
 
-**Example P4.6.82 (the two methods compared).** For $m = 8$ and $n = 6$ the unsuccessful search costs $3$ probes on average under uniform probing and $3.2171$ under linear probing, and the successful searches cost $1.4935$ and $1.5438$. The gap in the unsuccessful search is $0$, $0.0112$, $0.0391$, $0.0896$, $0.1624$, $0.2171$, $0$ for $n = 1, \dots, 7$, so it grows with the load and vanishes again at $n = m - 1$. The gap in the successful search is smaller at every $n$.
+**Example P4.6.82 (the two methods compared).** For $m = 8$ and $n = 6$ the unsuccessful search costs $3$ probes on average under uniform probing and $3.2171$ under linear probing, and the successful searches cost $1.4935$ and $1.5438$. The gap in the unsuccessful search is $0$, $0.0112$, $0.0391$, $0.0896$, $0.1624$, $0.2171$, $0$ for $n = 1, \dots, 7$, so it grows with the load and vanishes again at $n = m - 1$. The gap in the successful search is $0$, $0$, $0.0037$, $0.0126$, $0.0280$, $0.0504$, $0.0742$ for $n = 1, \dots, 7$. It is at most the gap in the unsuccessful search for $n \le 6$, because it is the average of the earlier unsuccessful gaps, and it keeps growing at $n = 7$ for the same reason: the earlier insertions paid for the clusters, and a successful search repeats their cost.
 
 ### Exercises
 
@@ -143,4 +143,4 @@ The project has a model of open addressing in `TAOCP.S6_4`, with the statements 
 
 ### Notes and history
 
-Linear probing was first analysed by Knuth in 1962, who found the limits quoted above, and the exact mean of uniform probing is the formula of this section. The full analysis of linear probing, with the exact distribution of the cost, is not given here. The text follows `MiUp17` Section 5.4, `SeFl13` Chapter 8 and `GKP94` Section 8.5, with its own examples and exercises.
+Linear probing was first analysed by Knuth in 1962, who found the limits quoted above. Uniform probing is the idealized model of TAOCP Section 6.4, where it serves as the yardstick for the practical methods. The full analysis of linear probing, with the exact distribution of the cost, is not given here. `SeFl13` Chapter 9 treats hashing with open addressing among its applications of words and mappings; the text follows it and TAOCP Section 6.4 with its own examples and exercises.

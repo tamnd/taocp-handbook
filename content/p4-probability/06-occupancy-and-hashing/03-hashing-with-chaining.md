@@ -50,7 +50,7 @@ Lean: not yet stated in the project.
 
 **Example P4.6.45 (a full table).** For $m = n = 10$ the mean cost of a successful search is $1 + \frac9{20} = 1.45$, the variance of the average over the keys is $\frac{9}{200} \cdot \frac{9}{10} = 0.0405$, and the standard deviation is $0.2012$. For $m = n = 1000$ the mean is $1.4995$. A table that is full on average has a cost near $1.5$ per successful search, however large it is.
 
-The statement of (a) and (b) was checked by listing all the sequences, for every $m \le 4$ and $n \le 6$ with $m^n \le 20000$: for each of them the mean over all the tables of the average successful cost is $1 + \frac{n-1}{2m}$, its variance is the value above, and the mean over all the tables of the unsuccessful cost is $\frac nm$.
+Both parts are exact, so a complete list of small tables must reproduce them, and it does: for every $m \le 4$ and $n \le 6$ with $m^n \le 20000$, the mean over all the tables of the average successful cost is $1 + \frac{n-1}{2m}$, its variance is the value above, and the mean unsuccessful cost is $\frac nm$.
 
 For a fixed load factor, the load of a chain is close to a Poisson variable, with an error of order $\frac1m$ that has an explicit bound.
 
@@ -87,9 +87,9 @@ Lean: not yet stated in the project.
 
 **Example P4.6.53 (eight chains, eight keys).** For $m = n = 8$ the law of $L$ is $\Pr(L = 1) = \frac{315}{131072}$, $\Pr(L = 2) = \frac{522585}{1048576} = 0.4984$, $\Pr(L = 3) = \frac{53655}{131072} = 0.4093$, $\Pr(L = 4) = 0.0800$, $\Pr(L = 5) = 0.00916$, $\Pr(L = 6) = 0.00065$, $\Pr(L = 7) = 0.000027$ and $\Pr(L = 8) = \frac1{2097152}$. The sum $\Pr(L \ge 5) = \frac{20637}{2097152} = 0.00984$ is far below the union bound $\frac8{5!} = 0.0667$.
 
-The formula was checked against a count of all the sequences for every $m \le 5$ and $n \le 7$ with $m^n \le 80000$, a total of $40$ pairs $(m, n)$ and every $k$.
+For every $m \le 5$ and $n \le 7$ with $m^n \le 80000$, forty pairs $(m, n)$ in all, the formula gives the same law as a count of all the sequences.
 
-The table of $\mathrm{E}[L]$ and $\mathrm{Var}[L]$ for tables that are full on average ($m = n$) was computed from the formula in exact fractions.
+The formula is a polynomial computation, so it gives the law of $L$ in exact fractions for tables far too large to list. For tables that are full on average ($m = n$) the mean and the variance of $L$ are as follows, beside the quantity $\ln m / \ln \ln m$ that governs the growth of $L$ for large $m$. The mean grows slowly and the variance stays below $0.6$, so the longest chain of a full table is a nearly fixed number, about four for a hundred chains.
 
 | $m = n$ | $\mathrm{E}[L]$ | $\mathrm{Var}[L]$ | $\ln m / \ln\ln m$ |
 |---|---|---|---|
@@ -112,9 +112,9 @@ Now $g(t_0) \ge 2x$ is equivalent to $\frac y3 - \ln y \ge 1 - \ln 3$, and the f
 
 Lean: Mathlib has `Real.pow_div_factorial_le_exp`, which is $\frac{x^k}{k!} \le e^x$ for $x \ge 0$ (proved in Mathlib).
 
-**Example P4.6.55 (the bound and the truth).** For $m = 100$ the theorem gives $k = 10$, so $\Pr(L \ge 10) \le 0.01$, while the exact law has $\mathrm{E}[L] = 4.23$, $\Pr(L \ge 7) = 0.0071$ and $\Pr(L \ge 6) = 0.0524$. For $m = 1000$ the theorem gives $k = 11$ and for $m = 10^6$ it gives $k = 16$. The factor $3$ in $k$ is not sharp, and the table above shows that the quotient $\mathrm{E}[L] / (\ln m / \ln \ln m)$ is $1.40$ for $m = 100$, so the true size is reached very slowly. It is a theorem of Gonnet (1981) that $\mathrm{E}[L]$ is asymptotic to $\frac{\ln m}{\ln \ln m}$ for $n = m$. The bound above is the upper half of this statement, with the constant $3$, and the lower half is not proved here.
+**Example P4.6.55 (the bound and the truth).** For $m = 100$ the theorem gives $k = 10$, so $\Pr(L \ge 10) \le 0.01$, while the exact law has $\mathrm{E}[L] = 4.23$, $\Pr(L \ge 7) = 0.0071$ and $\Pr(L \ge 6) = 0.0524$. For $m = 1000$ the theorem gives $k = 11$ and for $m = 10^6$ it gives $k = 16$. The theorem also bounds the mean: since $L \le n$ in every outcome, $\mathrm{E}[L] \le (k - 1) + n \Pr(L \ge k) \le (k - 1) + 1 = k$, so $\mathrm{E}[L] \le \lceil 3 \ln m / \ln \ln m \rceil$ whenever $n = m \ge 3$.
 
-The inequality $k! \ge m^2$ was checked for every $m$ from $3$ to $2 \cdot 10^6$ with the logarithm of the factorial, in agreement with the proof, which covers all $m \ge 3$.
+The factor $3$ is not the truth. Gonnet proved in 1981 that $\mathrm{E}[L]$ is asymptotic to $\frac{\ln m}{\ln \ln m}$ when $n = m$; this result is stated here and not proved. Its upper half is the bound above with a better constant. Its lower half, that the longest chain is at least $(1 - \varepsilon) \frac{\ln m}{\ln \ln m}$ with a probability that tends to $1$, needs the second moment method applied to the number of chains with many keys, and it belongs to Chapter 7, whose Section 7.1 counts the heavy bins and whose Section 7.3 treats the maximum load. The table above shows how slowly the limit is reached: the quotient $\mathrm{E}[L] / (\ln m / \ln \ln m)$ is $0.91$ for $m = 8$ and $1.40$ for $m = 100$, still on its way to $1$.
 
 ### Proof
 
@@ -124,7 +124,7 @@ The three results on search costs rest on one device: a quantity that looks like
 
 **Example P4.6.56 (a table at load factor $3$).** A table with $m = 100$ chains and $n = 300$ keys has the load $\alpha = 3$. An unsuccessful search costs $3$ comparisons on average, with the variance $3 \cdot 0.99 = 2.97$, and a successful search costs $1 + \frac{299}{200} = 2.495$ on average. The load of a chain differs from the Poisson law with parameter $3$ by at most $0.03$ in total variation, by the bound $\frac n{m^2}$, and by $0.0025$ in a computation of the exact distance.
 
-**Example P4.6.57 (a table of a thousand chains).** Hash $n = 1000$ keys into $m = 1000$ chains. A successful search costs $1.4995$ comparisons on average and an unsuccessful one costs $1$. By the bound of this section the longest chain has fewer than $k = 11$ keys with probability at least $0.999$. So a search costs about one comparison on average, and no search costs more than ten comparisons except in one table out of a thousand.
+**Example P4.6.57 (a table of a thousand chains).** Hash $n = 1000$ keys into $m = 1000$ chains. A successful search costs $1.4995$ comparisons on average and an unsuccessful one costs $1$. By the bound of this section the longest chain has fewer than $k = 11$ keys with probability at least $0.999$. So a search costs one or two comparisons on average, and in at least $999$ tables out of a thousand no search, successful or not, costs more than ten.
 
 ### Exercises
 
@@ -145,4 +145,4 @@ The project has no statement on hashing with chaining. For the open addressing m
 
 ### Notes and history
 
-Hashing with chaining was analysed by Luhn and by Dumey in the 1950s, and its exact averages are treated in TAOCP Section 6.4. The longest chain was studied by Gonnet in 1981, who found the mean $\frac{\ln m}{\ln \ln m}$ to the first order. The bound on the total variation distance is due to Le Cam (1960) in the form used here. The text follows `MiUp17` Section 5.4, `SeFl13` Chapter 8 and `GKP94` Section 8.5, with its own examples and exercises.
+Hashing with chaining was proposed by H. P. Luhn in 1953, and its exact averages are treated in TAOCP Section 6.4. The longest chain was studied by Gonnet in 1981, who found the mean $\frac{\ln m}{\ln \ln m}$ to the first order. A bound of order $\sum p_a^2$ on the distance between a sum of independent indicators and the Poisson law is due to Le Cam (1960); the coupling proof given here is a later and shorter route to it. `MiUp17` Section 5.4 treats the Poisson approximation, `GKP94` Section 8.5 the costs of chaining, and `SeFl13` Chapter 9 the occupancy distributions. The text follows these sources with its own examples and exercises.

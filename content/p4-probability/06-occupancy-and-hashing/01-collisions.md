@@ -53,7 +53,7 @@ $$P_{m,n} \ge \exp(-a - b).$$
 
 Lean: not yet stated in the project. Mathlib has `Real.add_one_le_exp`, but not the two inequalities for the logarithm used here.
 
-**Example P4.6.8 (the birthday problem).** For $m = 365$ and $n = 23$, $a = 0.69315$ and $b = 0.02849$. The theorem gives $0.48596 \le P_{365, 23} \le 0.49293$, and the exact value is $0.49270$, so the true probability of a repeat is $0.50730$. The bounds trap the exact value within $0.0003$ above and $0.0007$ below.
+**Example P4.6.8 (the birthday problem).** For $m = 365$ and $n = 23$, $a = 0.69315$ and $b = 0.02849$. The theorem gives $0.48596 \le P_{365, 23} \le 0.49293$, and the exact value is $0.49270$, so the true probability of a repeat is $0.50730$. The upper bound is within $0.0003$ of the exact value and the lower bound within $0.007$, so the correction $\frac b2$ in the exponent already settles the first three digits.
 
 The probability of a collision passes the value $\frac12$ at a number of balls of order $\sqrt m$. The next theorem pins this number down to a window of width three, with no assumption on $m$.
 
@@ -70,7 +70,7 @@ since $\alpha \ge \sqrt{2 \ln 2} > 1.17$ gives $1.03 \alpha \ge 1.2 > 1$. Hence 
 
 Lean: not yet stated in the project. The proof uses only the two bounds above and the monotonicity of the product.
 
-The window has width three because $n_m$ is an integer and the proof gives away a constant in each direction. Solving $P_{m,x} = \frac12$ with the product written through the gamma function, the real root $x^*$ satisfies $x^* - \alpha = 0.2772, 0.2716, 0.2698, 0.2690$ for $m = 10^2, 10^3, 10^4, 10^6$, which approaches $\frac12 - \frac{\ln 2}3 = 0.2690$, and $n_m$ is the least integer above $x^*$. This constant is a numerical observation here, and its proof needs the expansion of the product to the second order.
+The window has width three because $n_m$ is an integer and the proof gives away a constant in each direction. The true position inside the window is finer than the theorem. Write the product through the gamma function, $P_{m,x} = \Gamma(m+1) / \bigl(\Gamma(m+1-x)\, m^x\bigr)$ for real $x$, and let $x^*$ be the root of $P_{m,x} = \frac12$ near $\alpha$. For $m = 10^2, 10^3, 10^4, 10^6$ the root satisfies $x^* - \alpha = 0.2772, 0.2716, 0.2698, 0.2690$, and in each of these four cases $n_m$ is the least integer above $x^*$. The four differences are close to $\frac12 - \frac{\ln 2}3 = 0.26895$. This is a numerical observation for these four values of $m$ only, and the text does not prove that the difference tends to this constant; a proof needs the expansion of $\ln P_{m,n}$ to the second order, which is the subject of P5 Chapter 6.
 
 The counts of empty bins have a different character. Their mean is a simple power, and their variance has a closed form that shows they are concentrated.
 
@@ -114,7 +114,7 @@ The proofs of this section use one idea in two forms. A count over bins or pairs
 
 ### Examples
 
-**Example P4.6.16 (the threshold for several tables).** The least $n$ with $P_{m,n} < \frac12$ was found from the exact product, and is compared here with the window of the threshold theorem.
+**Example P4.6.16 (the threshold for several tables).** The exact threshold, the least $n$ with $P_{m,n} < \frac12$, sits inside the window of the threshold theorem for tables of very different sizes, and its place in the window moves.
 
 | $m$ | $n_m$ | $\alpha = \sqrt{2 m \ln 2}$ | window $(\alpha - 1, \alpha + 2)$ |
 |---|---|---|---|
@@ -123,9 +123,9 @@ The proofs of this section use one idea in two forms. A count over bins or pairs
 | $1000$ | $38$ | $37.233$ | $(36.233, 39.233)$ |
 | $10^6$ | $1178$ | $1177.41$ | $(1176.41, 1179.41)$ |
 
-The theorem was also checked against the exact product, with fractions for every $m$ from $1$ to $400$ and with floating point logarithms for every $m$ from $401$ to $20000$: in each case $n_m$ lies in the window. The difference $n_m - \alpha$ is $1.226$ for $m = 100$ and $0.59$ for $m = 10^6$. It does not settle, because $n_m$ jumps by one each time the real root passes an integer.
+The exact product puts $n_m$ in the window for every $m$ from $1$ to $20000$ (in exact fractions up to $m = 400$, and with floating point logarithms beyond), as the theorem says it must. The difference $n_m - \alpha$ is $1.226$ for $m = 100$ and $0.59$ for $m = 10^6$. It does not settle, because $n_m$ jumps by one each time the real root passes an integer.
 
-**Example P4.6.17 (a table of $2^{32}$ values).** For $m = 2^{32}$ the threshold is $n_m = 77164$, from a floating point sum of logarithms, and $\alpha = 77162.74$. A hash function with $32$ bits of output has a collision with probability at least $\frac12$ among $77164$ random keys, which is about one key for every $55000$ values of the range.
+**Example P4.6.17 (a table of $2^{32}$ values).** For $m = 2^{32}$ the threshold is $n_m = 77164$, from a floating point sum of logarithms, and $\alpha = 77162.74$. A hash function with $32$ bits of output has a collision with probability more than $\frac12$ among $77164$ random keys, which is about one key for every $56000$ values of the range: thirty-two bits are far too few to name a few hundred thousand objects without a clash.
 
 **Example P4.6.18 (as many balls as bins).** For $m = n = 1000$, $u = (0.999)^{1000} = 0.36770$, so $\mathrm{E}[Z] = 367.70$, close to $\frac me = 367.88$. The variance is $97.228$, so the standard deviation is $9.86$, and the two-sided estimate of the theorem gives $97.160 \le \mathrm{Var}[Z] \le 97.22804$, which pins the variance down to five digits. By Chebyshev's inequality (Theorem P4.3.59) the probability that $Z$ differs from $367.70$ by $30$ or more is at most $\frac{97.228}{900} = 0.108$. With a thousand balls in a thousand bins, about $37\%$ of the bins stay empty, and this fraction hardly varies from one experiment to the next.
 
@@ -140,7 +140,7 @@ Exercises 1 to 4 concern colliding pairs: a small exact case, the threshold wind
 3. [M20] Let $T$ be the number of triples $i < k < l$ with $x_i = x_k = x_l$. Find $\mathrm{E}[T]$, and the least $n$ for which $\mathrm{E}[T] \ge 1$ when $m = 365$.
 4. [M25] Prove that $\Pr(C = 0) \le \frac{m-1}{\binom n2}$ using Chebyshev's inequality and the theorem on colliding pairs. For $m = 365$ and $n = 40$ compare it with the exact value of $P_{m,n}$.
 5. [M25] Let $W$ be the least $n$ for which $x_1, \dots, x_n$ has a repeat. Prove that $\mathrm{E}[W] = \sum_{n=0}^{m} P_{m,n}$ and compute it for $m = 3$ and $m = 4$.
-6. [M20] For $m = 3$ and $n = 4$, list the law of $Z$ by the formula of the theorem, and check the mean and the variance against the closed forms.
+6. [M20] For $m = 4$ and $n = 5$, find the law of $Z$ by the formula of the theorem, and check the mean and the variance against the closed forms.
 7. [M22] Prove that $\Pr(Z_j = Z_{j'} = 1) \le \Pr(Z_j = 1) \Pr(Z_{j'} = 1)$ for $j \ne j'$, and deduce that $\mathrm{Var}[Z] \le \mathrm{E}[Z]$.
 8. [M25] Let $S$ be the number of bins that hold exactly one ball. Prove that $\mathrm{E}[S] = n (1 - \frac1m)^{n-1}$ and check it for $m = 4$, $n = 3$. Show that for $n = m - 1$ it equals $\mathrm{E}[Z]$.
 
@@ -150,4 +150,4 @@ The project proves the average of a finite sum by the additivity `TAOCP.avg_add`
 
 ### Notes and history
 
-The occupancy problem and the birthday paradox are due to von Mises (1939), who found the threshold of order $\sqrt m$. The expected number of empty bins and the Poisson approximation for the loads are treated in `MiUp17` Sections 5.1 and 5.2, and the occupancy problem with its asymptotic variance in `GKP94` Section 8.5 and `SeFl13` Chapter 8. TAOCP uses the birthday problem in Section 3.3.2 as a test of a random number generator and gives its probability in Section 6.4 for hashing. The text follows these sources with its own examples and exercises.
+The birthday problem in its usual form is credited to Richard von Mises (1939). The expected number of empty bins and the Poisson approximation for the loads are treated in `MiUp17` Sections 5.1 and 5.2, hashing in `GKP94` Section 8.5, and the occupancy problem with its asymptotics in `SeFl13` Chapter 9. TAOCP uses the birthday problem in Section 3.3.2 as a test of a random number generator and gives its probability in Section 6.4 for hashing. The text follows these sources with its own examples and exercises.
