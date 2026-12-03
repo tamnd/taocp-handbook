@@ -39,7 +39,7 @@ $$c^{(n+1)}_k=c^{(n)}_1+c^{(n)}_{k+1}\qquad(1\le k\le p),\quad c^{(n)}_{p+1}=0.$
 
 Node: 5.4.2-def-perfect · Lean: not yet stated
 
-The rule is the undo step of one phase. In the state after a phase, the old first tape is the output tape and holds $c^{(n)}_1$ runs; undoing the phase puts those runs back, one on each of the $p$ tapes, in front of the counts that remained. Theorem C5.5.4.2.2 proves that a phase takes level $n+1$ to level $n$, so the level is also the number of phases left. The sum $t_n=c^{(n)}_1+\cdots+c^{(n)}_p$ is the number of initial runs of a perfect distribution of level $n$.
+The rule is the undo step of one phase. After a phase from level $n+1$, the tape that the phase wrote is the first tape of level $n$ and holds $c^{(n)}_1$ runs; undoing the phase splits each of these runs into its $p$ parts, one in front of each input tape, and the input tapes move up one place, so tape $k$ of level $n+1$ gets $c^{(n)}_1$ runs in front of the $c^{(n)}_{k+1}$ that remained. Theorem C5.5.4.2.2 proves that a phase takes level $n+1$ to level $n$, so the level is also the number of phases left. The sum $t_n=c^{(n)}_1+\cdots+c^{(n)}_p$ is the number of initial runs of a perfect distribution of level $n$.
 
 For $T=3$, so $p=2$, the levels are $(1,0)$, $(1,1)$, $(2,1)$, $(3,2)$, $(5,3)$. The step from $(3,2)$ to $(5,3)$ is $c_1=3+2=5$ and $c_2=3+0=3$. Now run level 4 forward, with the tapes holding $(5,3,0)$. A phase merges 3 pairs and leaves $(2,0,3)$; the next merges 2 pairs and leaves $(0,2,1)$, the next 1 pair and leaves $(1,1,0)$, and the last gives $(0,0,1)$. Each phase empties exactly one tape, and four phases bring five and three runs down to one.
 
@@ -130,7 +130,7 @@ Node: 5.4.2-thm-passes · Lean: not yet stated
 
 The merge phases read the data about $n/\delta$ times, and the number of runs grows by the factor $\varphi$ per level, so the passes grow like $\ln S$ with the coefficient $1/(\delta\ln\varphi)$. Table 3 lists this coefficient for $T=3$ to 10, and Table 2 shows that the constant term in $O(1)$ is small.
 
-For $p=2$, $\varphi=1.618034$ and $\delta=\varphi^{-1}+2\varphi^{-2}=0.618034+0.763932=1.381966$. So $1/\delta=0.7236$, $\ln\varphi=0.481212$, and the coefficient of $\ln S$ is $1/(\delta\ln\varphi)=1.504$. For $S=144$, $\ln S=4.9698$ and the formula gives $1.504\times4.970=7.47$, against the exact $W_{10}/t_{10}=7.465$ of Table 2; the formula is already accurate to the third digit at level 10. For $p=3$, $\varphi=1.839287$ and $\delta=1.617$, so the coefficient is $1/(1.617\times0.60942)=1.015$. For $S=17$, $n=4$ and $n/\delta=4/1.617=2.474$, against the exact $W_4/t_4=48/17=2.824$. The difference 0.350 is the term $\beta/\gamma$ of the proof, which settles near 0.358 in Table 2.
+For $p=2$, $\varphi=1.618034$ and $\delta=\varphi^{-1}+2\varphi^{-2}=0.618034+0.763932=1.381966$. So $1/\delta=0.7236$, $\ln\varphi=0.481212$, and the coefficient of $\ln S$ is $1/(\delta\ln\varphi)=1.504$. For $S=144$, $\ln S=4.9698$ and the formula gives $1.504\times4.970=7.47$, against the exact $W_{10}/t_{10}=7.465$ of Table 2. The two are this close because for $p=2$ the constant hidden in $O(1)$ happens to be small, about $-0.008$; it does not shrink with $n$. For $p=3$, $\varphi=1.839287$ and $\delta=1.617$, so the coefficient is $1/(1.617\times0.60942)=1.015$. For $S=17$, $n=4$ and $n/\delta=4/1.617=2.474$, against the exact $W_4/t_4=48/17=2.824$. The difference 0.350 is already close to the constant $\beta/\gamma$ of the proof, about 0.358, on which the column of Table 2 settles.
 
 Everything comes from the pole of the generating functions nearest to the origin. The series $1/(1-g)$ and $h/(1-g)$ have a simple pole there, and $h/(1-g)^2$ has a double pole, at $z_0=1/\varphi$; no other pole is as close to 0. The coefficients are then read off the principal parts, and the rest is a remainder that grows more slowly.
 
@@ -166,7 +166,7 @@ Table 2 sets the exact passes against the first term $n/\delta$. The difference 
 | 5 | 8 | 349 | 1736 | 4.974 | 4.531 | 0.443 |
 | 5 | 10 | 1297 | 7920 | 6.106 | 5.663 | 0.443 |
 
-Table 3 gives the constants for more tapes. The coefficient of $\ln S$ falls from $1.504$ for three tapes to $0.728$ for ten, so every added tape lowers the number of passes, though by less and less; the limit is a coefficient near $0.72$, since $\varphi$ tends to 2.
+Table 3 gives the constants for more tapes. The coefficient of $\ln S$ falls from $1.504$ for three tapes to $0.728$ for ten, so in this range every added tape lowers the number of passes, though by less and less. As $p$ grows, $\varphi$ tends to 2 and $\delta$ tends to $\sum_kk2^{-k}=2$, so the coefficient tends to $1/(2\ln2)\approx0.721$, and many tapes gain little over ten.
 
 **Table 3.** The constants of Theorem C5.5.4.2.5 for $T=3$ to $10$ tapes; the last column is $1/(\delta\ln\varphi)$, the coefficient of $\ln S$ in the number of merge passes.
 
@@ -220,7 +220,7 @@ Iteration $n$ writes $t_n$ entries, so the time and the memory of the whole proc
 
 ### The exercises
 
-Exercises 1 to 3 are the ones to start with: they ask about the dealing order of the runs and the dummy counts, which Part 2 turns into an algorithm, and they test the idea that the dummies must keep the counts in step. Exercises 4 to 6 repeat the generating-function argument and the asymptotic step of Theorem C5.5.4.2.5 in their own words, and exercise 5 supplies what Lemma C5.5.4.2.3 leaves out, that all $p$ roots are distinct. Exercises 8 to 12 explore the generalized Fibonacci numbers themselves, through counting problems, number systems and matrix powers, and exercises 14 and 15 reach the edge of what is known about the best level.
+Exercises 1 to 3 are the ones to start with: they are about the horizontal distribution of Part 2, the order in which it deals runs and the way its dummy counts stay ordered from tape to tape. Exercises 4 and 6 are the best test of the proofs of Theorems C5.5.4.2.4 and C5.5.4.2.5, since they ask for the generating functions and the asymptotic step afresh, and exercise 5 supplies what Lemma C5.5.4.2.3 leaves out, that all $p$ roots are distinct. Exercises 8 to 12 explore the generalized Fibonacci numbers themselves, through counting problems, number systems and matrix powers, and exercises 14 and 15 reach the edge of what is known about the best level.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|

@@ -99,7 +99,7 @@ Now the asymptotics. The entry $(Q^2)_{kj}$ counts the indices $i$ with $1\le i\
 
 For (d), take logarithms of $S=t_n=C\lambda^n(1+o(1))$. This gives $\ln S=\ln C+n\ln\lambda+o(1)$. By Theorem C5.5.4.3.2 the number of passes is $n$. $\square$
 
-To test the theorem numerically, evaluate the identity of (a) for $p=2$ to 11, where the two sides differ by at most $1.3\times10^{-15}$. For $T=3$ to 10 the ratio $t_{20}/t_{19}$ from the exact counts matches $\lambda$ to the four decimals of Table 2, and $t_{20}/\lambda^{20}$ matches $C$ to three decimals.
+The error term shrinks fast, because $r/\lambda$ is small: for $T=3$ to 10 the ratio $t_{20}/t_{19}$ from the exact counts matches $\lambda$ to the four decimals of Table 2, and $t_{20}/\lambda^{20}$ matches $C$ to three decimals.
 
 Table 2 compares the cascade and polyphase coefficients of $\ln S$. Both count passes, and the smaller coefficient wins for large $S$: the cascade one is smaller from $T=7$ on, and the two agree to three decimals at $T=6$.
 

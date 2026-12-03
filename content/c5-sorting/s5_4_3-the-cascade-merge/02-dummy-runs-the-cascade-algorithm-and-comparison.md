@@ -58,7 +58,7 @@ The counts do not depend on the contents of the places, so Theorem C5.5.4.3.2 gi
 
 (c) A one-way merge reads the last $c_1-c_2$ runs of the longest tape and writes them in the same order on the empty tape next to it. Skipping it leaves them on the longest tape. The next pass ranks the tapes by the counts. The longest tape now has the count that the empty tape would have had, and the empty tape stays empty. The multiset of counts is the same as with the copy, so by part (a) of the proof the later passes are the same passes, up to the ranking of equal counts. Each pass reads $S$ minus the length of the runs that it did not copy, so the total is $nS-K$. $\square$
 
-Table 3 gives the work for the perfect distributions with the copies skipped. In every row the work plus the skipped copies is $nS$, as the theorem says, and the passes with the copies skipped lie below the level.
+Table 3 gives the work for the perfect distributions with the copies skipped. In every row the work plus the skipped copies is $nS$, as the theorem says, and from level 2 on the passes with the copies skipped lie below the level.
 
 **Table 3.** The work of the cascade merge on the perfect distributions for $T=4$ and $T=5$, with the copies skipped, found by running Algorithm C5.5.4.3.7 on the perfect distribution of each level.
 
@@ -145,7 +145,7 @@ Take $T=4$ and $S=9$. The totals are $t_2=6$ and $t_3=14$, so $n=3$, $c=(6,5,3)$
 
 The invariant is that before each step $0\le d_k\le c_k$ for all $k$ and $\sum_k(c_k-d_k)=S+(\text{steps left})$. Because $S\ge2$, the sum is at least 2 before every step, so the tape with the greatest $c_k-d_k$ has at least one real place left and the step is allowed. After $D$ steps the sum is $S$ and the dummies number $D$, so the result is a padded cascade distribution of level $n$ for $S$ runs. One step takes $O(p)$ time and $D<t_n-t_{n-1}$ because $n$ is least, so the procedure takes $O(p\,t_n)$ time.
 
-The rule is not the best. For $T=4$ and $S=9$ its work is 24, and the placement $d=(1,2,2)$ gives 23. Among all numbers $d_k$ of dummies placed first on the tapes, for $T=4$ and all $S$ from 4 to 69, a better placement than the rule exists in 50 of the 66 cases, by at most 4 units, which is at most 5.6 percent of the best work. For $T=4$, 5 and 6 and all $S$ from 4 to 300, the rule does worse than filling the largest tapes with dummies first in 0, 13 and 14 of the 297 cases, and worse than filling the smallest tapes first in 0, 36 and 49 of the 297 cases. So the rule is a heuristic, and none of this proves it optimum.
+The rule is not the best. For $T=4$ and $S=9$ its work is 24, and the placement $d=(1,2,2)$ gives 23. Among all numbers $d_k$ of dummies placed first on the tapes, for $T=4$ and all $S$ from 4 to 69, a better placement than the rule exists in 50 of the 66 cases, by at most 4 units, which is at most 5.6 percent of the best work. For $T=4$, 5 and 6 and all $S$ from 4 to 300, the rule does worse than filling the largest tapes with dummies first in 0, 13 and 14 of the 297 cases, and worse than filling the smallest tapes first in 0, 36 and 49 of the 297 cases. So the rule is a heuristic: in this range it stays close to the best placement of dummies in front, but it is not optimum.
 
 ### Comparison with the polyphase merge
 
@@ -195,7 +195,7 @@ Exercises 1 and 2 are the place to begin: they compare the cascade merge with th
 
 ### Lean
 
-This part has no Lean counterpart, so its numbers rest on the proofs and the exact computations above. The project knows the Fibonacci numbers only for $p=2$, which is the case of the totals that they fit. The padded distribution, the pass with dummies and the merge are not formalized. A statement of part (b) of Theorem C5.5.4.3.6 would define the pass on queues of places with lengths and prove by induction on the passes that the total real length on the tapes is constant and that each pass reads all of it; it would count length read, not tape motion or rewinding.
+This part has no Lean counterpart, so its numbers rest on the proofs and the exact computations above. The project has the ordinary Fibonacci numbers, which are the totals for $p=2$, but not the padded distribution, the pass with dummies or the merge. A statement of part (b) of Theorem C5.5.4.3.6 would define the pass on queues of places with lengths and prove by induction on the passes that the total real length on the tapes is constant and that each pass reads all of it; it would count length read, not tape motion or rewinding.
 
 ### Notes and history
 

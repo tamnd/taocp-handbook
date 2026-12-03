@@ -26,7 +26,7 @@ The first question is what the flip does to the polyphase merge, whose tapes kee
 
 **Polyphase needs alternating tapes.** A tape that is not emptied in a polyphase phase keeps its old runs under the new ones, and the next phase reads those old runs. So the runs on one tape must alternate A and D from the bottom up, and the top runs of all tapes must carry the same label. One phase keeps this property.
 
-**The parity of the counts is forced.** If every tape alternates and ends with A on top, the first run of a tape is A when its count is odd and D when it is even. The perfect distributions have exactly one odd count, except at one level in every $T$, and the odd tape is where the last run lands. The reason is the parity of the generalised Fibonacci numbers.
+**The parity of the counts is forced.** If every tape alternates and ends with A on top, the first run of a tape is A when its count is odd and D when it is even. The perfect distributions have exactly one odd count, except at one level out of every $T$ consecutive levels, and the odd tape is where the last run lands. The reason is the parity of the generalised Fibonacci numbers.
 
 **Cascade copies.** A cascade phase leaves the last tape with runs that have not been merged. Forward, they stay where they are. Backward, they would keep their old label and spoil the next phase, so one-way merges copy them. Each phase then handles every run once, and the cost is the number of phases times the number of runs.
 

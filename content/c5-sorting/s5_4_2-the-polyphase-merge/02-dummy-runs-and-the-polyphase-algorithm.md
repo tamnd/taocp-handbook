@@ -40,13 +40,13 @@ The work counts reads of real runs only, because a dummy has length 0. A one-way
 
 Take $T=3$, level 3, with places $(3,2)$, and $S=4$, so that one place holds a dummy. If the dummy is at the front of tape 1, then tape 1 holds $(d,1,1)$ and tape 2 holds $(1,1)$. Phase 1 makes two groups: $(d,1)$ gives a run of length 1 with work 1, and $(1,1)$ gives a run of length 2 with work 2, so the output tape holds $(1,2)$ and tape 1 keeps one run of length 1. Phase 2 merges that run with the front run of the output tape, which is a group $(1,1)$ with work 2, and phase 3 merges the two runs of length 2 with work 4. The work is $1+2+2+4=9$, and the passes are $9/4=2.25$.
 
-Now put the dummy at the back of tape 1, so that tape 1 holds $(1,1,d)$ and tape 2 holds $(1,1)$. Phase 1 makes the groups $(1,1)$ and $(1,1)$, two runs of length 2, with work 4, and tape 1 keeps $(d)$. Phase 2 makes the group $(d,2)$, a run of length 2, with work 2, and phase 3 merges $(2,2)$ with work 4. The work is $4+2+4=10$, one more than before. The dummy at the front is merged away in the first phase, where it saves a read; the dummy at the back survives until the second phase and saves less.
+Now put the dummy at the back of tape 1, so that tape 1 holds $(1,1,d)$ and tape 2 holds $(1,1)$. Phase 1 makes the groups $(1,1)$ and $(1,1)$, two runs of length 2, with work 4, and tape 1 keeps $(d)$. Phase 2 makes the group $(d,2)$, a run of length 2, with work 2, and phase 3 merges $(2,2)$ with work 4. The work is $4+2+4=10$, one more than before. A real run in the front place of tape 1 would be read in all three phases, while one in the back place waits out phase 1 and is read only twice; so a dummy saves the most where a real run would be read the most often.
 
 **Theorem C5.5.4.2.8 (the cost of a placement of dummies, TAOCP Section 5.4.2).** Let a padded distribution of level $n\ge1$ for $S$ runs be given. Then (a) its work is the sum of the merge numbers, in the lists of Theorem C5.5.4.2.4, of the places that hold real runs. (b) For the given level, the least work is $\Sigma_n(S)$, the sum of the $S$ least entries of all the lists of level $n$, and the placement that puts the dummies on the $t_n-S$ greatest entries reaches it. (c) The least work over all padded distributions with $S$ runs is $\min\Sigma_n(S)$ over the levels $n$ with $t_n\ge S$.
 
 Node: 5.4.2-thm-dummy-cost · Lean: not yet stated
 
-Part (a) turns a hard question about phases into a sum over places, and parts (b) and (c) give the optimum by sorting the lists and searching over the levels. In the second example above, the lists for $p=2$ at level 3 are $(3,2,2)$ and $(3,2)$; a dummy on the front place of tape 1 removes the entry 3, a dummy on the last place removes 2, and the total $12$ becomes $9$ or $10$, as the phases showed.
+Part (a) turns a hard question about phases into a sum over places, and parts (b) and (c) give the optimum by sorting the lists and searching over the levels. In the two runs above, the lists for $p=2$ at level 3 are $(3,2,2)$ and $(3,2)$; a dummy on the front place of tape 1 removes the entry 3, a dummy on the last place removes 2, and the total $12$ becomes $9$ or $10$, as the phases showed.
 
 For $T=3$, level 4 and $S=6$, the lists are $S_1=(4,3,3,3,2)$ and $S_2=(4,3,3)$, with sum 25. The two greatest entries are the two 4's, so $\Sigma_4(6)=25-8=17$. This is also the work of the horizontal distribution of Algorithm C5.5.4.2.9, which puts one dummy on the front of each tape. At levels 5 and 6 the value is 20 and 23, so here the least level is also the best. For $T=4$, level 4 and $S=11$, the lists of the worked run of Algorithm C5.5.4.2.6 have the entries 4 (three times), 3 (eight times) and 2 (six times), with sum 48. The six greatest entries are three 4's and three 3's, with sum 21, so $\Sigma_4(11)=48-21=27$, and levels 5 and 6 give 30 and 32.
 
@@ -170,7 +170,7 @@ In phase 1 the first group is $(d,d,d)$ and makes a dummy at no cost, while each
 
 The invariant of the outer loop is that the tapes hold a padded distribution of some level $m\ge1$, one tape is empty, and the real runs on the tapes hold all $S$ initial runs. At the start this is the input. By Theorem C5.5.4.2.2 one phase takes level $m$ to level $m-1$, with a dummy counted as a run. A group with a real member outputs a run that holds the real members and a group of dummies outputs a dummy, so no real run is lost. At level 0 one run is left, and it is real because $S\ge1$.
 
-By Theorem C5.5.4.2.8 the work is the sum of the merge numbers of the real places. For $S=14$ the placement above puts the three dummies on the three entries 4, so the work is $48-12=36$. For the perfect total $S=17$ the work is $W_4=48$, which is $48/17=2.824$ passes, so adding three runs to the input of 14 raises the passes by only $0.25$. The loop makes $n$ phases, and the memory needed is $O(T)$ buffers.
+By Theorem C5.5.4.2.8 the work is the sum of the merge numbers of the real places. For $S=14$ the placement above puts the three dummies on the three entries 4, so the work is $48-12=36$. For the perfect total $S=17$ the work is $W_4=48$, which is $48/17=2.824$ passes, so adding three runs to the input of 14 raises the passes by only about $0.25$. The loop makes $n$ phases, and the memory needed is $O(T)$ buffers.
 
 Table 5 compares the two ways of placing dummies over a range of $S$, for four and five tapes.
 
@@ -201,7 +201,7 @@ Table 5 compares the two ways of placing dummies over a range of $S$, for four a
 | 5 | 80 | 6 | 289 | 7 | 282 | 3.525 |
 | 5 | 100 | 7 | 393 | 7 | 362 | 3.620 |
 
-The horizontal distribution is never better than the optimum, and it is equal to it in 10 of the 22 rows. The largest gap is at $T=5$ and $S=100$, where the horizontal work is 31 units, or 8.6 percent, above the optimum. So a rule that needs no knowledge of $S$ gives up little. Running both placements on random keys for $T=3$ to 6 and all $S<120$ always produced sorted output.
+The horizontal distribution is never better than the optimum, and it is equal to it in 10 of the 22 rows. The largest gap is at $T=5$ and $S=100$, where the horizontal work is 31 units, or 8.6 percent, above the optimum. So a rule that needs no knowledge of $S$ gives up little.
 
 ### The exercises
 
