@@ -29,9 +29,11 @@ The step is a linear map: the shift is additive and so is the choice of $x_{n-1}
 
 **Example P6.8.54 (the matrix for $c = 0011$).** The images of the unit vectors are $\sigma(e_0) = 0010$, $\sigma(e_1) = 0100$, $\sigma(e_2) = 1000$ and $\sigma(e_3) = 0011$. As rows (from the top bit $3$ down to the bit $0$), reading coordinate $i$ of each image, the matrix $M$ has the rows $0100$, $0010$, $1001$, $1000$, in the sense that bit $i$ of $Mx$ is the dot product of the row $i$ with $x$.
 
-The jump of $t$ steps is then $x_t = M^t x_0$, and the power is found by repeated squaring, using the product of matrices of Section 8.2 with $\lceil n/w \rceil$ word operations per xor of two rows.
+The jump of $t$ steps is then $x_t = M^t x_0$, and the power is found by repeated squaring, using the product of matrices with $\lceil n/w \rceil$ word operations per xor of two rows.
 
 **Proposition P6.8.55 (cost of the product).** The product $AB$ of two $n \times n$ matrices over $\mathbb{F}_2$ is found with at most $n^2$ xors of rows, that is, $n^2 \lceil n/w \rceil$ word operations, and $M^t$ with at most $2 \lfloor \lg t \rfloor$ products.
+
+Node: none · Lean: not yet stated
 
 *Proof.* Row $i$ of $AB$ is the xor of the rows $B_j$ of $B$ over the positions $j$ at which the row $A_i$ has a one, which is at most $n$ rows. The power uses the squarings $M, M^2, M^4, \dots$ up to $2^{\lfloor \lg t \rfloor}$ and the product of those among them that correspond to the one bits of $t$, in all at most $2 \lfloor \lg t \rfloor$ products. $\square$
 
@@ -41,11 +43,13 @@ The matrix is invertible exactly when the register can be run backwards.
 
 **Theorem P6.8.57 (when the step is invertible).** The matrix $M$ of the register of $n$ bits with feedback $c$ is invertible if and only if the lowest bit $c_0$ of $c$ is $1$. When $c_0 = 0$ the null space is $\{0, 2^{n-1} + c/2\}$, so exactly two states go to $0$.
 
+Node: none · Lean: not yet stated
+
 *Proof.* Suppose $\sigma(x) = 0$. If $x_{n-1} = 0$ then $\sigma(x)$ is the shift of $x$, which is zero only for $x = 0$. If $x_{n-1} = 1$ then $\sigma(x) = 0$ means $c = (x \oplus 2^{n-1}) \ll 1$, so $c$ is even and $x = 2^{n-1} + c/2$; conversely, for even $c$ this $x$ has top bit $1$ and goes to $0$. So the null space is $\{0\}$ if $c_0 = 1$ and has two elements if $c_0 = 0$. By Section 8.2 the matrix is invertible exactly in the first case. $\square$
 
 **Example P6.8.58 (the null space for $c = 0010$).** Here $c$ is even and the theorem gives the null space $\{0000, 1001\}$, as in the second example above. The image has $2^4 / 2 = 8$ elements, which agrees with the rank $3$.
 
-The order of the matrix is the length of the longest cycle. When $c_0 = 1$ the matrix lies in $GL_n(\mathbb{F}_2)$, whose order is $20160$ for $n = 4$, so by Lagrange's theorem of Chapter 1 the order of $M$ divides $20160 = 2^6 \cdot 3^2 \cdot 5 \cdot 7$. For $c = 0011$ it is $15$, which divides $20160$. For the question of which feedbacks give the longest cycle, Chapter 9 uses the polynomial of the feedback.
+When $c_0 = 1$ the step permutes the $2^n$ states, so they fall into cycles, and $M^t = I$ exactly when $t$ is a multiple of every cycle length: the order of $M$ is the least common multiple of the lengths of the cycles. The matrix lies in $GL_n(\mathbb{F}_2)$, whose order is $20160$ for $n = 4$, so by Lagrange's theorem, Theorem P6.1.42, the order of $M$ divides $20160 = 2^6 \cdot 3^2 \cdot 5 \cdot 7$. For $c = 0011$ the cycles have the lengths $1$ and $15$, so the order is $15$, which divides $20160$. For the question of which feedbacks give the longest cycle, Chapter 9 uses the polynomial of the feedback.
 
 #### The matrix of Berlekamp
 
@@ -63,6 +67,8 @@ The polynomials $g$ with $g^2 \equiv g$ are the words with $\bigoplus_i g_i (Q_i
 
 **Theorem P6.8.62 (the matrix of Berlekamp).** Let $f \in \mathbb{F}_2[x]$ be squarefree with $k$ irreducible factors. The set $\{g : \deg g < n, g^2 \equiv g \pmod f\}$ is a subspace of $\mathbb{F}_2^n$ of dimension $k$, the left null space of $Q_f \oplus I$. Consequently $f$ is irreducible if and only if the left null space of $Q_f \oplus I$ has dimension $1$, and the rank of $Q_f \oplus I$ is $n - k$.
 
+Node: none · Lean: not yet stated
+
 *Proof.* The squaring map $g \mapsto g^2$ on $R = \mathbb{F}_2[x]/(f)$ is additive, so the set $\{g : g^2 = g\}$ is the null space of the additive map $g \mapsto g^2 \oplus g$, a subspace. Let $f = f_1 \cdots f_k$ with the $f_i$ distinct irreducible. By the Chinese remainder theorem, $g \mapsto (g \bmod f_1, \dots, g \bmod f_k)$ is a ring isomorphism of $R$ with $\prod_i \mathbb{F}_2[x]/(f_i)$, and each factor is a field, by Theorem P6.3.107. In a field $g^2 = g$ means $g(g - 1) = 0$, hence $g = 0$ or $g = 1$. So the solutions are the $2^k$ elements with each component $0$ or $1$, and the dimension is $k$. The rank follows from the rank and nullity of Section 8.2. $\square$
 
 **Example P6.8.63 (an irreducible and a reducible polynomial).** For $f = x^3 + x + 1$, with $Q$ the rows $001$, $100$, $110$, the matrix $Q \oplus I$ has the rows $000$, $110$, $010$. Its rank is $2$, so the null space has dimension $1$, spanned by $g = 1$: $f$ is irreducible. For $f = x^6 + x^5 + x^4 + x^3 + x^2 + x + 1$ see Exercise 3.
@@ -71,9 +77,13 @@ The theorem counts the factors; the next one separates them.
 
 **Theorem P6.8.64 (splitting by an idempotent).** Let $f$ be squarefree, $g^2 \equiv g \pmod f$, and $g \not\equiv 0, 1 \pmod f$. Then $f = \gcd(f, g) \cdot \gcd(f, g + 1)$, and both factors are nonconstant.
 
+Node: none · Lean: not yet stated
+
 *Proof.* From $g^2 \equiv g$ the polynomial $f$ divides $g(g+1)$. The polynomials $g$ and $g + 1$ are coprime, since $1 = g + (g+1)$ in characteristic $2$, so a common divisor of $f$ with each of them is coprime to the other, and $f$, which divides the product, equals the product of its gcd with each (each irreducible factor of $f$ divides exactly one of $g$, $g+1$, and appears once in $f$ because $f$ is squarefree). If $\gcd(f, g) = 1$ then $f \mid g + 1$, so $g \equiv 1$; if $\gcd(f, g+1) = 1$ then $f \mid g$, and $g \equiv 0$. Both are excluded. $\square$
 
 **Algorithm P6.8.65 (one step of Berlekamp's method).** The input is a squarefree $f \in \mathbb{F}_2[x]$ of degree $n \ge 2$. The output is $k$ and, if $k \ge 2$, a nontrivial factorization $f = uv$.
+
+Node: none · Lean: not yet stated
 
 ```text
 berlekamp(f):
@@ -86,7 +96,7 @@ berlekamp(f):
     return (k, gcd(f, g) * gcd(f, g xor 1))
 ```
 
-*The run.* Take $f = 1001010101$, that is $x^9 + x^6 + x^4 + x^2 + 1$, which is the product of $x^2 + x + 1$ ($111$), $x^3 + x^2 + 1$ ($1101$) and $x^4 + x + 1$ ($10011$). The rows of $Q$ are $x^{2i} \bmod f$ for $i = 0, \dots, 8$:
+A run on a polynomial with three factors of different degrees shows the count and the splitting. Take $f = 1001010101$, that is $x^9 + x^6 + x^4 + x^2 + 1$, which is the product of $x^2 + x + 1$ ($111$), $x^3 + x^2 + 1$ ($1101$) and $x^4 + x + 1$ ($10011$). The rows of $Q$ are $x^{2i} \bmod f$ for $i = 0, \dots, 8$:
 
 | $i$ | $Q_i$ | $i$ | $Q_i$ |
 |---|---|---|---|
@@ -102,15 +112,19 @@ For example $x^{10} = x \cdot x^9 \equiv x(x^6 + x^4 + x^2 + 1) = x^7 + x^5 + x^
 
 **Proposition P6.8.66 (cost).** The rows of $Q$ take at most $2n$ xors of words of $n$ bits, and the null space at most $n^2 \lceil 2n / w \rceil$ word xors, by the proposition on the cost of Section 8.2.
 
+Node: none · Lean: not yet stated
+
 *Proof.* Each multiplication by $x^2$ is two shifts, and after each shift at most one xor with $f$ reduces the degree below $n$. The null space with tags uses rows of $2n$ bits. $\square$
 
-The count of the theorem was tested on all $4096$ squarefree polynomials of degree $1$ to $12$ over $\mathbb{F}_2$: for each of them the dimension of the left null space of $Q \oplus I$ equals the number of its irreducible factors. The same test on the $4094$ polynomials of that range that are not squarefree found the dimension equal to the number of different irreducible factors, as Exercise 5 asks to prove.
+For each of the $4096$ squarefree polynomials of degree $1$ to $12$ over $\mathbb{F}_2$ the dimension of the left null space of $Q \oplus I$ is the number of its irreducible factors, as the theorem says. For each of the other $4094$ polynomials of these degrees the dimension is the number of different irreducible factors, so a repeated factor is counted once; Exercise 5 proves this in general.
 
 #### The dependency step of the quadratic sieve
 
 To factor an odd integer $N$ with two different prime factors, the method of Section 4.5.4 looks for integers $X$ and $Y$ with $X^2 \equiv Y^2 \pmod N$ and $X \not\equiv \pm Y$. The quadratic sieve produces many numbers $x$ for which $x^2 - N$ is a product of small primes, and the problem is then to choose among them a set whose product is a square. That choice is a linear problem over $\mathbb{F}_2$.
 
 **Theorem P6.8.67 (the congruence of squares).** Let $N = pq$ with different odd primes $p$ and $q$, and let $X^2 \equiv Y^2 \pmod N$. If $X \not\equiv Y$ and $X \not\equiv -Y \pmod N$ then $\gcd(X - Y, N)$ is $p$ or $q$.
+
+Node: none · Lean: not yet stated
 
 *Proof.* The number $N$ divides $(X - Y)(X + Y)$, and by assumption divides neither factor. Let $d = \gcd(X - Y, N)$. If $d = 1$ then $N$ divides $X + Y$ (coprime to $X - Y$), which is excluded; if $d = N$ then $N \mid X - Y$, also excluded. So $d$ is a divisor of $N$ other than $1$ and $N$, that is, $p$ or $q$. $\square$
 
@@ -130,9 +144,13 @@ To factor an odd integer $N$ with two different prime factors, the method of Sec
 
 **Theorem P6.8.70 (a dependency gives a congruence of squares).** If $I$ is a set of relations whose exponent vectors have xor $0$, then $X = \prod_{x \in I} x$ and $Y = \prod_j p_j^{E_j / 2}$, where $E_j = \sum_{x \in I} e_j(x)$, satisfy $X^2 \equiv Y^2 \pmod N$. The sets $I$ are the nonzero words of the left null space of the matrix whose rows are the vectors $v(x)$, and with $m$ relations and rank $r$ there are $2^{m - r} - 1$ of them.
 
+Node: none · Lean: not yet stated
+
 *Proof.* The xor of the vectors is zero exactly when each $E_j$ is even, so $Y$ is an integer. Then $X^2 = \prod x^2 \equiv \prod (x^2 - N) = \prod_j p_j^{E_j} = Y^2 \pmod N$. The sets $I$ are the words $y \in \mathbb{F}_2^m$ with $\bigoplus_i y_i v(x_i) = 0$, which is the left null space, of dimension $m - r$ by Section 8.2. $\square$
 
 **Algorithm P6.8.71 (the dependency step).** The input is the exponent vectors of $m$ relations. The output is a basis of the dependencies.
+
+Node: none · Lean: not yet stated
 
 ```text
 dependencies(v_1, ..., v_m):
@@ -141,11 +159,13 @@ dependencies(v_1, ..., v_m):
     each pair whose v part becomes 0 gives the dependency tag
 ```
 
-*The run.* For the seven relations the elimination, with the tags kept as in Section 8.2, finds that the rank is $3$, so $2^{7-3} - 1 = 15$ nonzero dependencies exist; a basis of four is $\{68\}$, $\{65, 79\}$, $\{65, 71, 72\}$ and $\{65, 82, 85\}$. They are easy to verify by hand: $v(68) = 0$; $v(65) = v(79)$; $110100 \oplus 110011 \oplus 000111 = 0$; and $110100 \oplus 010100 \oplus 100000 = 0$.
+On the seven relations of the example the elimination, with the tags kept as in Section 8.2, finds that the rank is $3$, so $2^{7-3} - 1 = 15$ nonzero dependencies exist; a basis of four is $\{68\}$, $\{65, 79\}$, $\{65, 71, 72\}$ and $\{65, 82, 85\}$. They are easy to verify by hand: $v(68) = 0$; $v(65) = v(79)$; $110100 \oplus 110011 \oplus 000111 = 0$; and $110100 \oplus 010100 \oplus 100000 = 0$.
 
-The first dependency gives $X = 68$ and $Y = 21$, since $441 = 21^2$, and $\gcd(68 - 21, 4183) = \gcd(47, 4183) = 47$. The second gives $42 \cdot 2058 = 86436 = 294^2$, so $Y = 294$ and $X = 65 \cdot 79 = 5135 \equiv 952$, and $\gcd(952 - 294, 4183) = \gcd(658, 4183) = 47$. The third gives $X = 65 \cdot 71 \cdot 72 \equiv 1823$ and $Y = 2 \cdot 3 \cdot 7 \cdot 11 \cdot 13 = 6006 \equiv 1823$: so $X \equiv Y$ and the gcd is $N$, which is useless. The fourth gives $X \equiv Y \equiv 1286$ again. So two of the four dependencies of the basis factor $N = 47 \cdot 89$ and two do not, which is why a sieve collects more relations than the rank requires.
+The first dependency gives $X = 68$ and $Y = 21$, since $441 = 21^2$, and $\gcd(68 - 21, 4183) = \gcd(47, 4183) = 47$. The second gives $42 \cdot 2058 = 86436 = 294^2$, so $Y = 294$ and $X = 65 \cdot 79 = 5135 \equiv 952$, and $\gcd(952 - 294, 4183) = \gcd(658, 4183) = 47$. The third gives $X = 65 \cdot 71 \cdot 72 \equiv 1823$ and $Y = 2 \cdot 3 \cdot 7 \cdot 11 \cdot 13 = 6006 \equiv 1823$: so $X \equiv Y$ and the gcd is $N$, which is useless. The fourth gives $X \equiv Y \equiv 1286$ again. So two of the four dependencies of the basis factor $N = 47 \cdot 89$ and two do not, and among all $15$ nonzero dependencies $8$ give a factor. A single dependency is close to a coin toss, which is why a sieve collects more relations than the rank requires.
 
 **Proposition P6.8.72 (the number of relations).** With a factor base of $B$ primes, any $B + k$ relations have at least $2^k - 1$ nonzero dependencies.
+
+Node: none · Lean: not yet stated
 
 *Proof.* The rank is at most $B$, so $m - r \ge B + k - B = k$, and the count follows from the theorem. $\square$
 
@@ -159,11 +179,15 @@ A grid of $n \times n$ lamps has each lamp on or off. Pressing the lamp at $(i, 
 
 **Theorem P6.8.75 (solvability of lights out).** A board $b$ can be turned off, that is $b = A_n p$ for some $p$, if and only if $b \cdot u = 0$ for every $u$ with $A_n u = 0$. The number of presses that do it is then $2^{d_n}$, where $d_n = \dim \ker A_n$.
 
+Node: none · Lean: not yet stated
+
 *Proof.* Because $A_n$ is symmetric, $u \cdot (A_n x) = (A_n u) \cdot x$. If $A_n u = 0$ this is $0$ for each $x$, so $\operatorname{im} A_n \subseteq (\ker A_n)^{\perp}$. By Section 8.2 the left null space of a symmetric matrix is $\ker A_n$, and the theorem on solvability says the image equals the orthogonal complement of the left null space. The count is the one of Section 8.2. $\square$
 
 The vectors $u$ of $\ker A_n$ are the quiet patterns: pressing them changes no lamp.
 
 **Proposition P6.8.76 (the first row).** A set of presses $p$ with $A_n p = 0$ is determined by its first row, so $d_n \le n$.
+
+Node: none · Lean: not yet stated
 
 *Proof.* The lamp at $(i, j)$ is toggled by the presses at $(i, j)$, $(i \pm 1, j)$ and $(i, j \pm 1)$. If $A_n p = 0$ then the lamp $(0, j)$ gives $p_{1, j} = p_{0, j} \oplus p_{0, j-1} \oplus p_{0, j+1}$, so the second row is determined by the first. In the same way the lamp at $(i, j)$ gives $p_{i+1, j}$ from the rows $i$ and $i - 1$. So the first row determines all rows. $\square$
 
@@ -177,7 +201,7 @@ The vectors $u$ of $\ker A_n$ are the quiet patterns: pressing them changes no l
 
 ### Exercises
 
-Exercises 1 and 2 are about the shift register, Exercises 3, 4 and 5 about the matrix of Berlekamp, and Exercises 6 and 7 about the dependency step. Exercises 8, 9 and 10 are about lights out, and the last of them proves the bound on the nullity by an argument on the first row.
+Exercises 1 and 2 are about the shift register, Exercises 3, 4 and 5 about the matrix of Berlekamp, and Exercises 6 and 7 about the dependency step. Exercises 8, 9 and 10 are about lights out, and the last of them shows that the bound of Proposition P6.8.76 is attained for the $4 \times 4$ grid, where only one board in sixteen can be turned off.
 
 1. [M20] For the register of three bits with $c = 011$, write the matrix $M$, list the states from $001$ and find the period. Compute the state after $100$ steps from $001$ in two ways: by running the register and by $M^{100}$ found with $M^2, M^4$, and so on.
 2. [M25] For $n = 4$ and $c = 0101$ find the cycles of $\sigma$ on all $16$ states. Explain why $\sigma$ is a bijection and why no cycle has length $15$.
@@ -188,7 +212,7 @@ Exercises 1 and 2 are about the shift register, Exercises 3, 4 and 5 about the m
 7. [M15] Show that a factor base of $B$ primes and $B + 10$ relations give at least $1023$ nonzero dependencies, and say why several of them are needed in practice.
 8. [M22] Find the presses that solve the $3 \times 3$ boards $101/010/101$ and $010/100/000$.
 9. [M25] Solve the $5 \times 5$ board with only the centre lamp lit, and show that the board with only a corner lamp lit has no solution.
-10. [M30] Prove that for every $n \ge 1$ the dimension $d_n$ of the quiet patterns is at most $n$ and that, for $n = 4$, a quiet pattern exists for each first row; deduce that $d_4 = 4$ is the largest possible there.
+10. [M25] Proposition P6.8.76 gives $d_n \le n$. Show that $d_4 = 4$: find the quiet patterns of the $4 \times 4$ grid whose first rows are $1000$, $0100$, $0010$ and $0001$, and explain why every first row then extends to a quiet pattern. Deduce that exactly $2^{12}$ of the $2^{16}$ boards of the $4 \times 4$ puzzle can be turned off.
 
 ### Lean
 
