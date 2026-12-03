@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- P6 Chapter 10, Lattices and the spectral test, is drafted.
 - P6 Chapter 5, Modular arithmetic and the Chinese remainder theorem, is drafted.
 - P3 Chapter 11, The q-analogues, is drafted.
 - P4 Chapter 7, Tail bounds, is drafted.
