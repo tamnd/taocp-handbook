@@ -46,17 +46,17 @@ $$\sum_{w \in R(n_1, \dots, n_r)} q^{\operatorname{inv}(w)} = \binom{n}{n_1, \do
 In particular the right side is a polynomial with nonnegative integer coefficients, and for two letters, with $k$ ones and $n - k$ zeros,
 $$\sum_{w} q^{\operatorname{inv}(w)} = \binom nk_q.$$
 
-Lean: no statement in the project (not yet stated).
+Lean: `TAOCP.S5_1_2.genFun_mul_prod` (proved in the Lean project), in the form $\sum_w q^{\operatorname{inv}(w)}\cdot[n_1]_q!\cdots[n_r]_q! = [n]_q!$.
 
-Two consequences are worth stating before the proof. The first is the generating function of the inversions of permutations, which TAOCP Section 5.1.1 treats; here it is the special case with all $n_i = 1$.
+Two consequences come before the proof. The first is the generating function of the inversions of permutations, Theorem P3.6.34, which Chapter 6 proved with the inversion table and which TAOCP Section 5.1.1 treats; here it falls out as the special case with all $n_i = 1$.
 
 **Corollary P3.11.8 (the inversions of permutations).** Regard a permutation of $\{1, \dots, n\}$ as a word in which each of $1, \dots, n$ occurs once. Then
 $$\sum_{\pi} q^{\operatorname{inv}(\pi)} = [n]_q! = [1]_q [2]_q \cdots [n]_q,$$
 so the number of permutations with $m$ inversions is the coefficient of $q^m$ in this product.
 
-Lean: no statement in the project (not yet stated).
+Lean: `TAOCP.S5_1_1.genFun_eq_prod` (proved in the Lean project).
 
-The product form has a meaning. The polynomial $[i]_q/i$ is the generating function of a number drawn uniformly from $\{0, 1, \dots, i-1\}$, and a product of generating functions is the generating function of a sum of independent numbers. So the number of inversions of a uniformly random permutation of $n$ letters is distributed like $U_1 + U_2 + \cdots + U_n$ with $U_1, \dots, U_n$ independent and $U_i$ uniform on $\{0, \dots, i-1\}$. Chapter 6 studies this distribution for its own sake.
+The product form has a meaning. The polynomial $[i]_q/i$ is the generating function of a number drawn uniformly from $\{0, 1, \dots, i-1\}$, and a product of generating functions is the generating function of a sum of independent numbers. So the number of inversions of a uniformly random permutation of $n$ letters is distributed like $U_1 + U_2 + \cdots + U_n$ with $U_1, \dots, U_n$ independent and $U_i$ uniform on $\{0, \dots, i-1\}$. In the inversion table of Chapter 6 these numbers are the entries of the table, and Theorem P3.6.34 reads the mean and the variance of the distribution from them.
 
 The second consequence turns the $q$-binomial coefficient into a count of partitions in a box, which is how the coefficients are often tabulated. Here a partition is a sequence $\lambda_1 \ge \lambda_2 \ge \cdots \ge \lambda_k \ge 0$ of integers, and its size is $\lambda_1 + \cdots + \lambda_k$; Chapter 7 develops their theory.
 
@@ -103,7 +103,7 @@ The box theorem is a change of bookkeeping, from a word to the list of how many 
 | 4 | 2311, 3121 |
 | 5 | 3211 |
 
-The counts $1, 2, 3, 3, 2, 1$ are the coefficients of $\binom{4}{2,1,1}_q = \frac{[4]_q!}{[2]_q!} = [3]_q[4]_q = 1 + 2q + 3q^2 + 3q^3 + 2q^4 + q^5$. The coefficients read the same from both ends, a feature that Exercise 11.1-4 explains.
+The counts $1, 2, 3, 3, 2, 1$ are the coefficients of $\binom{4}{2,1,1}_q = \frac{[4]_q!}{[2]_q!} = [3]_q[4]_q = 1 + 2q + 3q^2 + 3q^3 + 2q^4 + q^5$. The coefficients read the same from both ends. Exercise 11.1-4 proves this for two letters by reversing the words, and the same reversal works for any multiset, because it exchanges inversions and non-inversions among the pairs of positions that carry different letters.
 
 **Example P3.11.13 (permutations of four letters).** The product $[4]_q! = (1+q)(1+q+q^2)(1+q+q^2+q^3)$ equals $1 + 3q + 5q^2 + 6q^3 + 5q^4 + 3q^5 + q^6$. So of the $24$ permutations of $1,2,3,4$ exactly one has no inversion, three have one, five have two, and the most frequent value is $3$, shared by $6$ permutations. The five permutations with two inversions are $1342$, $1423$, $2143$, $2314$ and $3124$. The mean number of inversions is $3 = \frac{4\cdot 3}{4}$, as the distribution of $U_1 + \cdots + U_4$ predicts: the means of the $U_i$ are $0, \frac12, 1, \frac32$.
 
@@ -118,13 +118,13 @@ The counts $1, 2, 3, 3, 2, 1$ are the coefficients of $\binom{4}{2,1,1}_q = \fra
 5. [M15] Show that $\binom nk_q\binom kj_q = \binom nj_q\binom{n-j}{k-j}_q$ for $0 \le j \le k \le n$, and check it at $n=4$, $k=2$, $j=1$.
 6. [M20] Show that for $n \ge 2$ exactly $\binom n2 - 1$ permutations of $n$ letters have two inversions, by reading the coefficient of $q^2$ in $[n]_q!$. Check it for $n = 4$ by multiplying out $[4]_q!$.
 7. [M25] Prove that $\binom nk_{-1} = 0$ if $n$ is even and $k$ is odd, and $\binom nk_{-1} = \binom{\lfloor n/2\rfloor}{\lfloor k/2\rfloor}$ otherwise. Check $n = 5$, $k = 2$.
-8. [M22] Find the mean and the variance of the number of inversions of a random permutation of $n$ letters, from the product form of the corollary.
+8. [M22] Show that the mean number of inversions of a random word of $R(n_1, \dots, n_r)$ is $\frac12\bigl(\binom n2 - \sum_i\binom{n_i}2\bigr)$, once by pairing each word with its reversal and once by differentiating the $q$-multinomial coefficient at $q = 1$. Check the value against Example P3.11.12.
 9. [M30] Show that over the words with $k$ ones and $n-k$ zeros the number of inversions has mean $\frac{k(n-k)}{2}$ and variance $\frac{k(n-k)(n+1)}{12}$. Check the variance for $n=4$, $k=2$ against the list of the six words.
 
 ### Lean
 
-The project has no statement about inversions of words or about the $q$-binomial coefficient, and Mathlib has no definition of the $q$-binomial coefficient. Mathlib has the sign of a permutation, which is the parity of its number of inversions, but it does not count permutations by inversions. A formal version of the theorem needs a definition of $\operatorname{inv}$ on lists and a definition of the quotient as a polynomial; the bijection $w \mapsto (b, w')$ of the proof would then do the work of the induction on the number of letters.
+Mathlib has no $q$-binomial coefficient and does not count permutations by inversions; it has the sign of a permutation, the parity of the number of inversions. The Lean project has the main theorem of the section. Its file on the permutations of a multiset defines the inversions of a word `Fin n → Fin m`, the $q$-integers `TAOCP.S5_1_2.qInt` and the $q$-factorials `TAOCP.S5_1_2.qFact` as polynomials with natural coefficients, and proves `TAOCP.S5_1_2.genFun_mul_prod`: the sum of $q^{\operatorname{inv}}$ over the words of a given content, times the product of the $q$-factorials of the contents, is $[n]_q!$. Written as a product it avoids the division, so it is the theorem on the inversions of words with the denominators cleared. The case of permutations is `TAOCP.S5_1_1.genFun_eq_prod`. The theorem on partitions in a box is not stated.
 
 ### Notes and history
 
-The coefficient $\binom nk_q$ is due to Gauss, who studied it in 1808 and used it for quadratic Gauss sums, and it is still called a Gaussian polynomial. The count of permutations by inversions is classical; besides the product $[n]_q!$ it has a second proof through inversion tables, in which the number of letters smaller than $i$ and to the right of $i$ ranges independently over $0, \dots, n-i$. TAOCP Section 5.1.1 treats inversions of permutations and of multisets, and the factorization of a word into a two-letter word and a shorter word is the step that the proof of the theorem takes. Section 1.7 of Stanley's *Enumerative Combinatorics*, Volume 1, develops the $q$-binomial coefficient further and is the parallel reading.
+The coefficient $\binom nk_q$ is due to Gauss, who studied it in 1808 and used it for quadratic Gauss sums, and it is still called a Gaussian polynomial. The count of permutations by inversions is classical; Chapter 6 proves it through the inversion table (Theorem P3.6.34), whose entries range independently over boxes, and the proof here obtains it instead as the case of distinct letters of the count for words. TAOCP Section 5.1.1 treats inversions of permutations and of multisets, and the factorization of a word into a two-letter word and a shorter word is the step that the proof of the theorem takes. Section 1.7 of Stanley's *Enumerative Combinatorics*, Volume 1, develops the $q$-binomial coefficient further and is the parallel reading.

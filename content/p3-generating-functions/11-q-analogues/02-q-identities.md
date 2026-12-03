@@ -13,12 +13,12 @@ reviewed_by: []
 
 ### Statement
 
-The binomial theorem expands $(1+x)^n$ in the coefficients $\binom nk$, and the identity of Vandermonde, Theorem P3.2.45, comes from comparing coefficients in $(1+x)^r(1+x)^s = (1+x)^{r+s}$. Both have versions in which $1 + x$ is replaced by a product of factors $1 + q^i x$, and the coefficients become $q$-binomial coefficients. P2 Section 7.4 proves the finite product formula by induction with the $q$-Pascal rules. The inversion theorem of Section 11.1 gives a proof by counting, which also shows what the extra power of $q$ in the formula measures.
+The binomial theorem expands $(1+x)^n$ in the coefficients $\binom nk$, and the identity of Vandermonde, Theorem P3.2.45, comes from comparing coefficients in $(1+x)^r(1+x)^s = (1+x)^{r+s}$. Both have versions in which $1 + x$ is replaced by a product of factors $1 + q^i x$, and the coefficients become $q$-binomial coefficients. Theorem P2.7.73 proves the finite product formula by induction with the $q$-Pascal rules. The inversion theorem of Section 11.1 gives a proof by counting, which also shows what the extra power of $q$ in the formula measures.
 
 **Theorem P3.11.15 (the q-binomial theorem).** For every $n \ge 0$, as polynomials in $q$ and $x$,
 $$\prod_{i=0}^{n-1}(1 + q^i x) = \sum_{k=0}^{n} q^{\binom k2}\binom nk_q\, x^k.$$
 
-Lean: no statement in the project (not yet stated).
+Lean: `TAOCP.S1_2_6.Ex58.solved` (proved in the Lean project), for complex $q$ and $x$ with $q^j \ne 1$ for $1 \le j \le n$.
 
 **Example P3.11.16.** For $n = 3$ the product $(1+x)(1+qx)(1+q^2x)$ has coefficient $1 + q + q^2$ at $x$, coefficient $q + q^2 + q^3$ at $x^2$ and $q^3$ at $x^3$. The theorem gives the same, since $\binom31_q = 1 + q + q^2$, $q^{\binom22}\binom32_q = q(1 + q + q^2)$ and $q^{\binom32} = q^3$.
 
@@ -80,7 +80,7 @@ Lean: no statement in the project (not yet stated).
 
 **Example P3.11.31.** The word $3121$ has descents at $1$ and $3$, so $\operatorname{maj}(3121) = 4$, and $\operatorname{inv}(3121) = 4$ as well. A sorted word has no descent and $\operatorname{maj} = 0$, and the decreasing word of $n$ distinct letters has all positions $1, \dots, n-1$ as descents, so $\operatorname{maj} = \binom n2 = \operatorname{inv}$.
 
-The statistics differ on single words, so the claim of the next theorem is about whole classes: summed over all words with a given number of ones, the two give the same polynomial.
+The statistics differ on single words, so the claim of the next theorem is about whole classes: summed over all words with a given number of ones, the two give the same polynomial. For permutations the same claim is MacMahon's theorem $\sum_\pi q^{\operatorname{maj}(\pi)} = [n]_q!$, proved in Exercise 6.2-10 by inserting the largest letter; binary words need a different induction, because their letters repeat.
 
 **Theorem P3.11.32 (MacMahon: the major index of binary words).** For $0 \le k \le n$,
 $$\sum_{w} q^{\operatorname{maj}(w)} = \binom nk_q,$$
@@ -108,7 +108,7 @@ For the corollary no counting is needed.
 
 Both series forms follow from the $q$-Pascal rules, the first with the second rule and the second with the first, because each multiplies the series by one factor and shifts the index.
 
-*Proof of the series forms.* For the first form let $H_n(x) = \prod_{i=0}^{n-1}(1 - q^i x)^{-1}$ and $H_n = \sum_k h_{n,k}x^k$. Each factor $1 - q^ix$ has constant term $1$, so the inverse exists (Theorem P3.1.12). Since $H_n(1 - q^{n-1}x) = H_{n-1}$ for $n \ge 2$, the coefficient of $x^k$ gives $h_{n,k} - q^{n-1}h_{n,k-1} = h_{n-1,k}$, that is
+*Proof of the series forms.* For the first form let $H_n(x) = \prod_{i=0}^{n-1}(1 - q^i x)^{-1}$ and $H_n = \sum_k h_{n,k}x^k$. Each factor $1 - q^ix$ has the inverse $\sum_{j \ge 0}q^{ij}x^j$, a geometric series, so $H_n$ is a power series in $x$ whose coefficients are polynomials in $q$. Since $H_n(1 - q^{n-1}x) = H_{n-1}$ for $n \ge 2$, the coefficient of $x^k$ gives $h_{n,k} - q^{n-1}h_{n,k-1} = h_{n-1,k}$, that is
 $$h_{n,k} = h_{n-1,k} + q^{n-1}h_{n,k-1} \qquad (n \ge 2,\ k \ge 1).$$
 The polynomials $c_{n,k} = \binom{n+k-1}{k}_q$ satisfy the same recurrence, because by the second $q$-Pascal rule with upper index $n + k - 1$, $c_{n,k} = q^{n-1}\binom{n+k-2}{k-1}_q + \binom{n+k-2}{k}_q = q^{n-1}c_{n,k-1} + c_{n-1,k}$. Both families also agree at $k = 0$, where $h_{n,0} = 1 = \binom{n-1}{0}_q$, and at $n = 1$, where $H_1 = \sum x^k$ and $c_{1,k} = \binom kk_q = 1$. The recurrence determines $h_{n,k}$ from the entries with smaller $n$ or smaller $k$, so $h_{n,k} = c_{n,k}$.
 
@@ -150,7 +150,7 @@ Both rows of values are the multiset $\{0, 1, 2, 2, 3, 4\}$, the exponents of $\
 
 **Example P3.11.34 (the recurrence for the major index).** For $n = 3$ and $k = 1$ the recurrence reads $M_{3,1} = M_{2,0} + M_{2,1} + (q^2 - 1)M_{1,0} = 1 + (1 + q) + (q^2 - 1) = 1 + q + q^2$. The three words $001$, $010$, $100$ have $\operatorname{maj} = 0, 2, 1$, and the sum of $q^{\operatorname{maj}}$ is $1 + q^2 + q$, as predicted. The term $q^2 - 1$ comes from the one word $u = 01$ that ends in $1$: appending $0$ creates a descent at position $2$ and turns the weight $q^0$ of $u$ into the weight $q^2$ of $010$, and this is the only word where the descent appears.
 
-**Example P3.11.35 (a q-Vandermonde term).** The term $j = 1$ of the example above counts the words $w = uv$ with $|u| = 3$, $|v| = 2$, two ones in all and one of them in $v$. Take $u = 010$ and $v = 10$: then $\operatorname{inv}(u) = 1$, $\operatorname{inv}(v) = 1$, and the cross pairs are the one of $u$ against the zero of $v$, so $(k-j)(m-j) = 1$. The word $01010$ has $1 + 1 + 1 = 3$ inversions, which can be checked directly: the ones at positions $2$ and $4$ have $2$ and $1$ zeros to their right.
+**Example P3.11.35 (a q-Vandermonde term).** The term $j = 1$ of Example P3.11.27 counts the words $w = uv$ with $|u| = 3$, $|v| = 2$, two ones in all and one of them in $v$. Take $u = 010$ and $v = 10$: then $\operatorname{inv}(u) = 1$, $\operatorname{inv}(v) = 1$, and the cross pairs are the one of $u$ against the zero of $v$, so $(k-j)(m-j) = 1$. The word $01010$ has $1 + 1 + 1 = 3$ inversions, which can be checked directly: the ones at positions $2$ and $4$ have $2$ and $1$ zeros to their right.
 
 ### Exercises
 
@@ -160,15 +160,15 @@ Both rows of values are the multiset $\{0, 1, 2, 2, 3, 4\}$, the exponents of $\
 4. [M22] Prove $\sum_{j}q^{j^2}\binom nj_q^2 = \binom{2n}{n}_q$ from the $q$-Vandermonde identity, and check $n = 2$.
 5. [M24] Compare the coefficients of $x^k$ in $\prod_{i=0}^{m+n-1}(1 + q^ix) = \prod_{i=0}^{n-1}(1+q^ix)\cdot\prod_{i=0}^{m-1}(1 + q^i\cdot q^nx)$ to obtain $\binom{m+n}{k}_q = \sum_j q^{j(n-k+j)}\binom{n}{k-j}_q\binom mj_q$, and show that this is the identity of the section after $j \to k - j$ and an exchange of $m$ and $n$.
 6. [M24] Prove that $\prod_{i \ge 0}(1 - q^ix)^{-1}$ has the coefficient $\dfrac{1}{(1-q)(1-q^2)\cdots(1-q^k)}$ at $x^k$, in the sense of Euler's expansions, and check the coefficient of $x^2q^4$.
-7. [M30] Prove $\sum_\pi q^{\operatorname{maj}(\pi)} = [n]_q!$ over the permutations of $\{1, \dots, n\}$ by inserting the letter $n$ into a permutation of $n-1$ letters.
+7. [M28] Let $0 \le d \le k \le n$. Prove that the sum of $q^{\operatorname{maj}(w)}$ over the binary words $w$ of length $n$ with $k$ ones and exactly $d$ descents is $q^{d^2}\binom kd_q\binom{n-k}d_q$. (Cut the word just after each descent into $d + 1$ blocks of the form $0^a1^b$, and read the descents as two sets of partial sums.) Sum over $d$ and use the $q$-Vandermonde identity to obtain a second proof of MacMahon's theorem.
 8. [M30] Prove Gauss's sum: $\sum_k (-1)^k\binom nk_q$ is $0$ for odd $n$ and $\prod_{i=1}^{n/2}(1 - q^{2i-1})$ for even $n$. Check $n = 4$. (Hint: let $f_n(x) = \sum_k\binom nk_qx^k$ and show $f_{n+1}(x) = (1+x)f_n(x) - x(1-q^n)f_{n-1}(x)$.)
 
 ### Lean
 
-The project has none of these statements and Mathlib has no $q$-binomial coefficient, so the $q$-binomial theorem, its series forms, the $q$-Vandermonde identity and the theorem on the major index are all stated nowhere in Lean. The theorem at $q = 1$ is in Mathlib as the binomial theorem and the identity of Vandermonde (`Nat.add_choose_eq`), and for the factors $1 + q^i x$ a Lean proof would start from the product over `Finset.range n` and the expansion by `Finset.prod_one_add`, whose sum over subsets is the first line of the proof above.
+Mathlib has no $q$-binomial coefficient. The Lean project proves the $q$-binomial theorem as the exercise `TAOCP.S1_2_6.Ex58.solved`, with the coefficient `TAOCP.S1_2_6.Ex58.qbinom` defined as a product of quotients of complex numbers, and the $q$-Pascal rule `TAOCP.S1_2_6.Ex58.qbinom_succ_succ` as the step of its induction; so it follows the proof of Theorem P2.7.73, not the counting proof here. The series forms, Euler's expansions, the $q$-Vandermonde identity and the theorem on the major index are not stated. The theorem at $q = 1$ is in Mathlib as the binomial theorem and the identity of Vandermonde (`Nat.add_choose_eq`), and for the factors $1 + q^i x$ a Lean proof would start from the product over `Finset.range n` and the expansion by `Finset.prod_one_add`, whose sum over subsets is the first line of the proof above.
 
 ### Notes and history
 
-The finite $q$-binomial theorem with these coefficients is due to Gauss. The infinite products and the two expansions of Euler belong to Euler's study of partitions in the eighteenth century, and the identity $\prod_{i \ge 1}(1+q^i) = \sum_k q^{\binom{k+1}2}/((1-q)\cdots(1-q^k))$ is the form in which the generating function of the partitions into distinct parts is usually written. The major index is due to MacMahon (1913), who proved that it has the distribution of the inversions on permutations; Foata (1968) found a bijection that carries one statistic to the other on words. The proof above avoids the bijection and follows the recurrence, in the manner of the proof of the first theorem. The same equality of distributions holds on the words of any multiset, with the $q$-multinomial coefficient of Section 11.1 on the right.
+The finite $q$-binomial theorem with these coefficients is due to Gauss. The infinite products and the two expansions of Euler belong to Euler's study of partitions in the eighteenth century, and the identity $\prod_{i \ge 1}(1+q^i) = \sum_k q^{\binom{k+1}2}/((1-q)\cdots(1-q^k))$ is the form in which the generating function of the partitions into distinct parts is usually written. The major index is due to MacMahon (1913), who proved that it has the distribution of the inversions on permutations, the statement of Exercise 6.2-10; Foata (1968) found a bijection that carries one statistic to the other on words. The proof above avoids the bijection and follows a recurrence, in the manner of the proof of the theorem on the inversions of words, and Exercise 7 gives a second proof that refines the count by the number of descents. The same equality of distributions holds on the words of any multiset, with the $q$-multinomial coefficient of Section 11.1 on the right.
 
 The two proofs of the $q$-binomial theorem, the induction of P2 Section 7.4 and the counting proof above, show two ways to read the same identity. The first uses only the $q$-Pascal rules. The second shows that the factor $q^{\binom k2}$ is the smallest sum of $k$ distinct nonnegative integers, and that the polynomial $\binom nk_q$ records the excess of the sum over this minimum, or equivalently over the maximum, through the number of inversions.
