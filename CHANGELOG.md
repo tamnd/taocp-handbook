@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.16 - 2026-12-03
+
 ### Added
 - P3 Chapter 8, Trees and the Catalan family, is drafted.
 - P3 Chapter 10, Pólya counting, is drafted.
