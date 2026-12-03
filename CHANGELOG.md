@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- P6 Chapter 6, Primality and factoring, is drafted.
 - P6 Chapter 9, Linear recurrences and the period of a generator, is drafted.
 - P5 Chapter 4, The gamma function and Stirling's approximation, is drafted.
 - P6 Chapter 8, Linear algebra over $\mathbb{F}_2$, is drafted.
