@@ -1,0 +1,11 @@
+# The Laplace method
+
+An integral $\int e^{nh(x)}g(x)\,dx$ with a large parameter $n$ is dominated by the neighbourhood of the point where $h$ is largest. Away from that point the integrand is smaller than the peak by a factor that decays exponentially in $n$, and near it $h$ is a downward parabola, so the integrand is a Gaussian. The integral is then the height of the peak times the area of a Gaussian, and the whole difficulty is to bound everything else.
+
+The first section states what a peak must be, with a unique maximum, a negative second derivative there and an integrable weight, and proves the leading term in two ways: with a limit argument, and with a bound whose constants are written out. The factorial, the powers of the cosine and the Beta integral are the examples, and each is checked against its exact value.
+
+The second section keeps the cubic and quartic terms of $h$ by a change of variable that makes the exponent exactly quadratic. The first correction is a closed formula in the derivatives of $g$ and $h$, and Stirling's series with four terms follows from it. The maximum at an endpoint is treated with a nonzero slope, where the integral is of size $1/n$, and with a zero slope, where it is half a Gaussian.
+
+The third section is about sums. A sum with a peak differs from the integral by at most the total variation of the summand, which is of the size of its largest term. Sums that come from a generating function are better handled as exact integrals: $\sum_k\binom nk^2x^k$ is the constant term of a product, hence an integral over a circle, and the first section applies to it. The partial sums of a row of Pascal's triangle need neither: the ratio of consecutive terms is almost constant to the left of the peak, and a geometric series gives the sum.
+
+The chapter follows TAOCP Section 1.2.11.3 and the spine texts GKP94 Section 9.6, dBr81 Chapter 4 and GrKn90 Section 2.4. It assumes Chapters 1 to 3, and uses Euler-Maclaurin summation only through the idea that a sum is an integral plus the variation of the summand. The gamma function and Stirling's approximation, which have their own chapter, are met here as examples of the method, not as prerequisites. Chapter 6 treats the sums whose peak moves with $n$.
