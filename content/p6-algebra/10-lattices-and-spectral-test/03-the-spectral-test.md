@@ -3,7 +3,7 @@ title: The spectral test
 follows: "3.3.4"
 sources: [GaGe13, Knu97b]
 reads_with: [GaGe13:16]
-requires: [P1, P6.1, P6.4, P6.7]
+requires: [P1, P6.1, P6.4, P6.5, P6.7]
 level: prereq
 kind: prereq
 status: drafted
