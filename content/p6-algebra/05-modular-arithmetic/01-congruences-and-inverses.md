@@ -29,6 +29,8 @@ How much work is one operation? The residues are less than $n$, so the sum is le
 
 **Proposition P6.5.4 (the cost of the operations).** Let $a, b \in \{0, \dots, n-1\}$. Then $a \oplus b$ takes one addition and at most one subtraction of $n$; the negative $-a \bmod n$ takes one subtraction; $a \otimes b$ takes one multiplication and one division with remainder of an integer below $n^2$ by $n$.
 
+Lean: no statement in the project (not yet stated).
+
 *Proof.* The sum satisfies $0 \le a + b \le 2n - 2$. If $a + b < n$ it is already the least residue, and otherwise $0 \le a + b - n < n$ is. The negative is $0$ for $a = 0$ and $n - a$ for $0 < a < n$. The product is an integer in $[0, (n-1)^2]$, and its least residue is the remainder of the division by $n$. $\square$
 
 The proposition counts operations on integers of the size of $n$ and $n^2$; the cost of those operations in bits depends on the machine and is not the concern of this chapter.
@@ -49,6 +51,8 @@ inverse(a, n):
     if t0 < 0: t0 := t0 + n
     return t0
 ```
+
+Lean: no statement of the algorithm in the project (not yet stated); Mathlib computes the coefficients with `Nat.xgcd`.
 
 *Proof of correctness.* The invariant is $r \equiv t a \pmod n$ for each row $(r, t)$ of the table. It holds for $(n, 0)$ because $n \equiv 0$, and for $(a, 1)$ trivially. A pass replaces the rows $(r_0, t_0)$ and $(r_1, t_1)$ by $(r_1, t_1)$ and $(r_0 - q r_1, t_0 - q t_1)$, and the invariant is preserved because it is linear in the row. The $r$ column is the remainder sequence of Euclid's algorithm on $(n, a)$, so it ends with $r_0 = \gcd(a, n)$, and the loop ends because the remainders fall (Algorithm P6.4.4). If the final $r_0$ is $1$, then $t_0 a \equiv 1$, so $t_0$ or $t_0 + n$ is the inverse, and the proposition below shows that $t_0 + n$ lies in $[1, n-1]$ when $t_0 < 0$. If $r_0 = g > 1$, then $a$ is not a unit by Theorem P6.3.17. $\square$
 
@@ -107,6 +111,8 @@ The meaning is practical: if $n$ fits in a machine word, so does every number th
 
 **Corollary P6.5.13 (the number of divisions).** The inverse algorithm makes at most $1 + \log_\varphi a$ divisions, with $\varphi = (1 + \sqrt 5)/2$.
 
+Lean: no statement in the project (not yet stated).
+
 *Proof.* The remainder sequence is that of Euclid's algorithm on $(n, a)$ with $n > a \ge 1$, so Corollary P6.4.17 applies. $\square$
 
 For $n$ near $2^{64}$ this is at most about $1 + 64 \ln 2/\ln\varphi \approx 93$ divisions; the worst case is a pair of neighbouring Fibonacci numbers, and a typical inverse needs fewer.
@@ -114,6 +120,8 @@ For $n$ near $2^{64}$ this is at most about $1 + 64 \ln 2/\ln\varphi \approx 93$
 Inverses come one at a time, but a program often needs many, for instance to normalize a list of points. One inversion is enough for all of them, because the inverse of a product is the product of the inverses.
 
 **Proposition P6.5.14 (inverting many residues at once).** Let $a_1, \dots, a_k$ be units modulo $n$. Their inverses can be computed with one inversion and $3(k-1)$ multiplications modulo $n$.
+
+Lean: no statement in the project (not yet stated).
 
 *Proof.* Form the prefix products $P_0 = 1$ and $P_i = P_{i-1} a_i$ for $i = 1, \dots, k$, which costs $k - 1$ multiplications, since $P_1 = a_1$. Invert $P_k$ once, and call the result $I_k$. Then go downwards, keeping $I_i = P_i^{-1}$. Since $P_i = P_{i-1} a_i$, the inverse is $P_i^{-1} = P_{i-1}^{-1} a_i^{-1}$, and multiplying by $a_i$ or by $P_{i-1}$ isolates either factor: $P_{i-1}^{-1} = a_i P_i^{-1}$ and $a_i^{-1} = P_{i-1} P_i^{-1}$. So each step downward makes two multiplications, $I_{i-1} = a_i I_i$ and $a_i^{-1} = P_{i-1} I_i$. The step for $i = 1$ needs no multiplication for $I_0$, and $P_0 = 1$ gives $a_1^{-1} = I_1$ at once. That is $2(k-1)$ multiplications downwards, and $(k-1) + 2(k-1) = 3(k-1)$ in all. $\square$
 
@@ -138,7 +146,7 @@ The point of the iteration is its error term, which is the square of the previou
 | 4 | $65536$ | 39531 | 1 |
 | 5 | $2^{32}$ | 2021759595 | 1 |
 
-Each value is the reduction of the next, as it must be: $11 \bmod 4 = 3$, $107 \bmod 16 = 11$, $39531 \bmod 256 = 107$. So five steps, each with two multiplications and a subtraction modulo $2^{32}$, give the inverse $2021759595$ of $1000003$, where the algorithm above would need up to $47$ divisions.
+Each value is the reduction of the next, as it must be: $11 \bmod 4 = 3$, $107 \bmod 16 = 11$, $39531 \bmod 256 = 107$. So five steps, each with two multiplications and a subtraction modulo $2^{32}$, give the inverse $2021759595$ of $1000003$ with no division at all, while the algorithm above needs $11$ divisions of $32$-bit numbers on the pair $(2^{32}, 1000003)$, and a division is slower than a multiplication on most machines.
 
 ### Examples
 
@@ -155,7 +163,7 @@ Exercises 1 to 3 are hand runs of the inverse algorithm and of the linear congru
 1. [10] Find the inverse of $29$ modulo $100$, giving the table of the algorithm, and check the result.
 2. [15] Solve $14x \equiv 21 \pmod{35}$ and $14x \equiv 20 \pmod{35}$, listing all solutions modulo $35$.
 3. [M20] Show that $a x \equiv b \pmod n$ with $\gcd(a, n) = 1$ has exactly one solution modulo $n$, and use Theorem P6.3.17 to explain why $x \mapsto ax$ permutes $\mathbb{Z}/n$ in this case. What does $x \mapsto ax$ do when $\gcd(a, n) = g > 1$?
-4. [M22] Run the inverse algorithm on $a = 1$ and on $a = n - 1$. Show that the table has two passes or one, and find the inverse in each case.
+4. [12] Run the inverse algorithm on $a = 1$ and on $a = n - 1$. Show that the table has two passes or one, and find the inverse in each case.
 5. [M20] The proposition on the size of the cofactors gives $|t_L| \le n/(2g)$. Show that for each odd $n \ge 3$ the choice $a = 2$ gives $|t_L| = (n-1)/2$, so that the bound is nearly attained, and write out the table for $n = 11$.
 6. [M22] Prove that $a^2 \equiv 1 \pmod 8$ for each odd $a$. Deduce that $x_0 = a$ is already correct modulo $8$ in Newton's iteration for the inverse modulo $2^w$, and count how many steps this saves for $w = 64$.
 7. [M25] Show that the number of divisions of the inverse algorithm for $(a, n)$ is the length of the continued fraction expansion of $n/a$ (see Chapter 4, Section 4.2), and give $t_L$ in terms of its convergents. Check with $n = 3120$ and $a = 17$.

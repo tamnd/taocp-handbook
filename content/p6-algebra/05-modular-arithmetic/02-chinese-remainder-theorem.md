@@ -62,6 +62,8 @@ crt(m[1..k], a[1..k]):
     return x mod M
 ```
 
+Lean: no statement of the algorithm in the project (not yet stated); the existence it computes is `Nat.chineseRemainder` (proved in Mathlib).
+
 **Example P6.5.29 (the system $x \equiv 4 \pmod 5$, $x \equiv 5 \pmod 7$, $x \equiv 6 \pmod{11}$).** Here $M = 385$. For $m = 5$: $M_1 = 77 \equiv 2$, inverse $3$, so $e_1 = 3 \cdot 77 = 231$. For $m = 7$: $M_2 = 55 \equiv 6$, inverse $6$, $e_2 = 330$. For $m = 11$: $M_3 = 35 \equiv 2$, inverse $6$, $e_3 = 210$. Then $x = 4 \cdot 231 + 5 \cdot 330 + 6 \cdot 210 = 3834 \equiv 369 \pmod{385}$. Check: $369 = 73 \cdot 5 + 4 = 52 \cdot 7 + 5 = 33 \cdot 11 + 6$. The three numbers $231, 330, 210$ are $1$ modulo one modulus and $0$ modulo the others, for example $231 = 46 \cdot 5 + 1 = 33 \cdot 7 = 21 \cdot 11$.
 
 **Example P6.5.30 (moduli that are not coprime).** The theorem needs coprimality. For $x \equiv 5 \pmod{12}$ and $x \equiv 11 \pmod{18}$ the only solution below $36$ is $29$, and for $x \equiv 5 \pmod{12}$ with $x \equiv 10 \pmod{18}$ there is none, since $x$ would be odd and even. With $g = \gcd(12, 18) = 6$ the system is solvable exactly when $5 \equiv 11 \pmod 6$, as Exercise 8 asks the reader to prove.
@@ -80,6 +82,8 @@ garner(m[1..k], a[1..k]):
     return v
 ```
 
+Lean: no statement in the project (not yet stated).
+
 **Example P6.5.32 (Garner on $(5, 7, 11, 13)$).** Take $a = (3, 2, 10, 7)$. Then $v_1 = 3$. For $i = 2$: $t = 2$, $(2 - 3) \cdot 5^{-1} = -1 \cdot 3 = -3 \equiv 4 \pmod 7$, so $v_2 = 4$. For $i = 3$: $t = 10$, $(10 - 3) \cdot 5^{-1} \bmod 11 = 7 \cdot 9 = 63 \equiv 8$, then $(8 - 4) \cdot 7^{-1} = 4 \cdot 8 = 32 \equiv 10$, so $v_3 = 10$. For $i = 4$: $t = 7$, $(7-3) \cdot 5^{-1} \bmod 13 = 4 \cdot 8 = 32 \equiv 6$, $(6 - 4) \cdot 7^{-1} = 2 \cdot 2 = 4$, $(4 - 10) \cdot 11^{-1} = -6 \cdot 6 = -36 \equiv 3$, so $v_4 = 3$. Hence $x = 3 + 5(4 + 7(10 + 11 \cdot 3)) = 3 + 5 \cdot 305 = 1528$, and $1528 \bmod (5, 7, 11, 13) = (3, 2, 10, 7)$.
 
 ### Proof
@@ -95,6 +99,8 @@ In $\mathbb{Z}$ the unique solution in $[0, M)$ is the least solution, and the i
 The Garner digits are correct for a different reason: the partial sums solve the system of the first $i$ equations, and one digit at a time can be chosen to fix the next equation.
 
 **Theorem P6.5.33 (correctness of Garner's algorithm).** In the notation of the algorithm, let $P_j = m_1 \cdots m_j$ with $P_0 = 1$ and $x_j = v_1 + m_1 v_2 + \cdots + P_{j-1} v_j$ with $x_0 = 0$. Then $x_j \equiv a_i \pmod{m_i}$ for $1 \le i \le j$, and $0 \le x_j < P_j$. In particular $x = x_k$ is the least nonnegative solution of the system.
+
+Lean: no statement in the project (not yet stated).
 
 *Proof.* Let $t_{i,0} = a_i \bmod m_i$ and $t_{i,j} = (t_{i,j-1} - v_j) m_j^{-1} \bmod m_i$, so that $v_i = t_{i,i-1}$. The first claim is $t_{i,j} P_j \equiv a_i - x_j \pmod {m_i}$ for $0 \le j < i$, where the left side uses the unit $P_j$ modulo $m_i$. For $j = 0$ this is $t_{i,0} \equiv a_i$. If it holds for $j - 1$, then $t_{i,j} P_j = (t_{i,j-1} - v_j) m_j^{-1} P_{j-1} m_j \equiv t_{i,j-1} P_{j-1} - v_j P_{j-1} \equiv a_i - x_{j-1} - v_j P_{j-1} = a_i - x_j$. Taking $j = i - 1$ gives $v_i P_{i-1} \equiv a_i - x_{i-1} \pmod{m_i}$, that is $x_i = x_{i-1} + P_{i-1} v_i \equiv a_i \pmod{m_i}$. For $l < i$, $P_{i-1} v_i \equiv 0 \pmod{m_l}$ because $m_l \mid P_{i-1}$, so $x_i \equiv x_{i-1} \equiv a_l \pmod{m_l}$ by induction on $i$. The bound follows from $v_j \le m_j - 1$: $x_j \le \sum_{l=1}^{j} P_{l-1}(m_l - 1) = P_j - 1$, the sum telescoping. A solution of the system in $[0, M)$ is unique by the theorem. $\square$
 
@@ -115,6 +121,8 @@ The same theorem with polynomial moduli is interpolation. In $F[x]$ the moduli $
 The third use is about units. Since the isomorphism is one of rings, it sends units to units, and by Proposition P6.3.33 it restricts to a group isomorphism.
 
 **Corollary P6.5.38 (units and Euler's function).** Let $m_1, \dots, m_k$ be pairwise coprime integers $\ge 2$. Then $(\mathbb{Z}/M)^{\times} \cong (\mathbb{Z}/m_1)^{\times} \times \cdots \times (\mathbb{Z}/m_k)^{\times}$, and $\varphi(M) = \varphi(m_1) \cdots \varphi(m_k)$. If $p_1^{e_1} \cdots p_r^{e_r}$ is the prime factorization of $n$, then $\varphi(n) = \prod p_i^{e_i - 1}(p_i - 1)$.
+
+Lean: `Nat.totient_mul`, `Nat.totient_prime_pow` and `Nat.totient_eq_prod_factorization` (proved in Mathlib).
 
 *Proof.* An element of a product ring is a unit exactly when each component is, because the inverse is computed componentwise. So the isomorphism of the theorem maps $(\mathbb{Z}/M)^{\times}$ onto the product of the unit groups, and counting gives $\varphi$. For a prime power, the residues modulo $p^e$ that are not units are the multiples of $p$, which number $p^{e-1}$, so $\varphi(p^e) = p^e - p^{e-1}$. $\square$
 
@@ -143,4 +151,4 @@ Mathlib states the theorem in the three forms named above: as a ring isomorphism
 
 ### Notes and history
 
-The theorem is named for a problem in a Chinese mathematical treatise of about the third to fifth century, and the general solution by the construction above is due to the Chinese tradition and to Gauss, who gave the form with congruences in the Disquisitiones Arithmeticae of 1801. The method of the mixed radix digits is due to Garner (1959). TAOCP Section 4.3.2 uses the theorem for modular arithmetic on large integers, with the choice of moduli of the form $2^e - 1$ near a power of the word size, and gives the reconstruction in mixed radix. Section 4.6.2 uses the polynomial form in the factoring of polynomials modulo a prime. `Sho09` proves the theorem in the same generality of rings, and `GaGe13` treats the cost of the reconstruction and its relation to fast interpolation.
+The theorem takes its name from a problem in the Sunzi Suanjing, a Chinese treatise of about the fourth century, which asks for a number with given remainders modulo $3$, $5$ and $7$. Qin Jiushao gave a general method in 1247, and Gauss stated and proved the theorem in the language of congruences in the Disquisitiones Arithmeticae of 1801. The method of the mixed radix digits is due to Garner (1959). TAOCP Section 4.3.2 uses the theorem for modular arithmetic on large integers, with moduli of the form $2^e - 1$, for which reduction is cheap, and gives the reconstruction in mixed radix. Section 4.6.2 uses the polynomial form in the factoring of polynomials modulo a prime. `Sho09` proves the theorem in the same generality of rings, and `GaGe13` treats the cost of the reconstruction and its relation to fast interpolation.
