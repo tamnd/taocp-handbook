@@ -25,19 +25,21 @@ The load of one bin has the binomial law with $n$ trials and success probability
 
 **Lemma P4.7.43 (one bin).** Let $B$ be the load of a given bin when $n$ balls are thrown into $n$ bins, and let $M \ge 2$ be an integer. Then $$\Pr(B \ge M) \le \frac{e^{M - 1}}{M^M}.$$
 
+Lean: no statement in the project (not yet stated).
+
 *Proof.* The load $B$ is the sum of $n$ independent indicators, one for each ball, each with mean $\frac1n$, so $\mathrm{E}[B] = 1$. Apply part (a) of the theorem on Chernoff bounds with $\mu_+ = \mu = 1$ and $\delta = M - 1 > 0$. Then $(1 + \delta)\mu_+ = M$ and the bound is $e^{\delta}/(1 + \delta)^{1 + \delta} = e^{M - 1}/M^M$. $\square$
 
-The bound is smaller than any inverse power of $k$ once $M$ is moderately large, because $M^M$ outgrows $e^{M}$ faster than any power. The union bound over the $n$ bins then gives the theorem.
+The bound falls faster than any power of $1/M$, because $M^M$ outgrows $e^{M}$ and every power of $M$. The union bound over the $n$ bins then gives the theorem.
 
 **Theorem P4.7.44 (maximum load).** Let $n \ge 3$ and let $M = \lceil 3\ln n/\ln\ln n \rceil$. Throw $n$ balls into $n$ bins. Then $$\Pr(L \ge M) \le n\,\frac{e^{M - 1}}{M^M} \le \frac1n.$$ That is, with probability at least $1 - \frac1n$ every bin holds fewer than $M$ balls.
+
+Lean: no statement in the project (not yet stated). Mathlib has the union bound as `MeasureTheory.measure_biUnion_finset_le` (proved in Mathlib).
 
 *Proof.* Write $\ell = \ln n$ and $\lambda = \ln\ell$. Since $n \ge 3$ one has $\ell \ge \ln 3 > 1$, so $\lambda > 0$ and $x = 3\ell/\lambda$ is positive. The function $\ell/\ln\ell$ of $\ell > 1$ has its minimum $e$ at $\ell = e$, so $x \ge 3e > 8$ and $M \ge x > 8$. In particular $M \ge 2$ is an integer and the lemma applies.
 
 The event $L \ge M$ is the union over the $n$ bins of the events that the bin has at least $M$ balls. By the union bound (Theorem P4.1.27) and the lemma, $\Pr(L \ge M) \le n\,e^{M - 1}/M^M$. This is at most $\frac1n$ when $e^{M - 1}/M^M \le n^{-2}$, which on taking logarithms reads $$M\ln M - (M - 1) \ge 2\ell.$$ It is enough to prove the stronger statement $f(M) \ge 2\ell$, where $f(y) = y(\ln y - 1)$. The derivative of $f$ is $\ln y \ge 0$ for $y \ge 1$, so $f$ is increasing there, and $M \ge x$ gives $f(M) \ge f(x)$. Now $f(x) \ge 2\ell$ means $\frac{3\ell}{\lambda}(\ln x - 1) \ge 2\ell$, or $3\ln x \ge 3 + 2\lambda$. Since $\ln x = \ln 3 + \lambda - \ln\lambda$, this is $$g(\lambda) = \lambda - 3\ln\lambda + 3\ln 3 - 3 \ge 0.$$ The derivative of $g$ is $1 - 3/\lambda$, which is negative for $0 < \lambda < 3$ and positive for $\lambda > 3$, so the minimum of $g$ on $\lambda > 0$ is at $\lambda = 3$, where $g(3) = 3 - 3\ln 3 + 3\ln 3 - 3 = 0$. Hence $g \ge 0$ and the theorem follows. $\square$
 
-Lean: no Lean statement is attached to this theorem. The analytic steps use the monotonicity and minimum of one-variable functions, which are routine in Mathlib, and the probability steps are the union bound (`MeasureTheory.measure_biUnion_finset_le`, proved in Mathlib) and the Chernoff bound of Section 7.2.
-
-The constant $3$ is chosen so that the proof is short. For large $n$ the best constant is $1$: the maximum load is $(1 + o(1))\ln n/\ln\ln n$ with high probability, and the lower half is the work of the second moment in Section 7.1. The asymptotic form is in P5.
+The constant $3$ is chosen so that the proof is short. For large $n$ the best constant is $1$: for every $\varepsilon > 0$ the probability that $(1 - \varepsilon)\ln n/\ln\ln n \le L \le (1 + \varepsilon)\ln n/\ln\ln n$ tends to $1$ as $n \to \infty$, so the maximum load is of order exactly $\ln n/\ln\ln n$. This chapter proves only the upper bound. The lower bound is stated here without proof: it needs the second moment method of Section 7.1 applied to the number of bins with load at least $(1 - \varepsilon)\ln n/\ln\ln n$, with asymptotic estimates of $b$ and of the covariance $r - b^2$ that belong to P5. For a fixed $n$ the two sides can still be compared exactly, as Example P4.7.14 does for $n = 100$.
 
 ### Proof
 
@@ -64,6 +66,8 @@ The mean of the maximum load follows from the theorem without any further estima
 
 **Theorem P4.7.47 (mean of the maximum load).** For $n \ge 3$ and $M$ as in the theorem on the maximum load, $\mathrm{E}[L] \le M$.
 
+Lean: no statement in the project (not yet stated).
+
 *Proof.* On the event $L < M$ the load is at most $M - 1$, and on the event $L \ge M$ it is at most $n$. Therefore $\mathrm{E}[L] \le (M - 1)\Pr(L < M) + n\Pr(L \ge M) \le (M - 1) + n \cdot \frac1n = M$. $\square$
 
 **Example P4.7.48.** For $n = 10^6$ the theorem gives $\mathrm{E}[L] \le 16$. For $n = 10$ it gives $\mathrm{E}[L] \le 9$, while the exact mean is $2.749$. The mean grows slowly: the exact means for $n = 3, 4, 5, 6, 8, 10, 16, 32$ are $1.889$, $2.125$, $2.286$, $2.408$, $2.597$, $2.749$, $3.078$, $3.533$.
@@ -86,4 +90,4 @@ Mathlib has the union bound for finite families of events, and the Chernoff boun
 
 ### Notes and history
 
-The question of the longest chain in a hash table, and its answer of order $\ln n/\ln\ln n$, is classical; the exact constant $1$ was found by Gonnet in 1981 for the largest bucket, and the whole subject of random allocations goes back to the occupancy problems of the 1930s and to the treatment in Feller. The proof of the theorem here is the standard union bound with a Chernoff estimate, with the constant $3$ chosen for a short verification. Exercise 3 shows that for the special case of one ball per bin the direct union bound over sets of balls is as good as the Chernoff bound. The advantage of the mgf method is that it applies without change when the balls are weighted or the number of balls is not $n$. TAOCP treats the longest chain in Section 6.4 by exact generating functions. The asymptotic study, with the Lambert function, is in P5.
+The question of the longest chain in a hash table, and its answer of order $\ln n/\ln\ln n$, is classical; Gonnet found the exact asymptotic form in 1981 for the longest probe sequence of hashing with chaining, and occupancy problems in general are treated in Feller's textbook. The proof of the theorem here is the standard union bound with a Chernoff estimate, with the constant $3$ chosen for a short verification. Exercise 3 shows that for the special case of one ball per bin the direct union bound over sets of balls is as good as the Chernoff bound. The advantage of the method of the moment generating function is that it applies without change when the balls are weighted or the number of balls is not $n$. TAOCP treats the longest chain in Section 6.4 by exact generating functions. The asymptotic study, with the Lambert function, is in P5.
