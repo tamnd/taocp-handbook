@@ -20,7 +20,7 @@ Radix exchange sorting looks at the keys one bit at a time, from the left. It sp
 
 Node: none · Lean: not yet stated
 
-**Example P5.12.20 (two keys).** For $K=\{0110\ldots,0101\ldots\}$ the first call inspects $2$ bits and puts both keys into $K_0$. The second call, on $110\ldots$ and $101\ldots$, inspects $2$ bits and puts both keys into one part. The third call has the keys $10\ldots$ and $01\ldots$ and inspects $2$ bits and splits them, and the two calls that follow have one key each and cost nothing. The total is $B(K)=2+2+2=6$: three calls with two keys each, one per internal node $\varepsilon$, $0$ and $01$ of the trie.
+**Example P5.12.20 (two keys).** For $K=\{0110\ldots,0101\ldots\}$ the first call inspects $2$ bits and puts both keys into $K_0$. The second call, on $110\ldots$ and $101\ldots$, inspects $2$ bits and puts both keys into one part. The third call has keys $10\ldots$ and $01\ldots$ and inspects $2$ bits and splits them, and the two calls that follow have one key each and cost nothing. The total is $B(K)=2+2+2=6$: three calls with two keys each, one per internal node $\varepsilon$, $0$ and $01$ of the trie.
 
 **Example P5.12.21 (three keys).** For $K=\{0001\ldots,0010\ldots,1\ldots\}$ the first call inspects $3$ bits and gives $K_0=\{001\ldots,010\ldots\}$ and $K_1=\{\ldots\}$ with one key. The next call inspects $2$ bits and keeps the two keys together, the one after it inspects $2$ bits and separates them. So $B(K)=3+2+2=7$, the sum over $\varepsilon$, $0$, $00$ of the numbers of keys $3$, $2$, $2$.
 

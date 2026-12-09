@@ -29,7 +29,7 @@ The sums of Sections 6.1 and 6.2 have their weight near the start of the range. 
 
 Node: none · Lean: not yet stated
 
-**Example P5.6.59.** For $n = 7$ the sum has the terms $1, 21, 105, 105$ for $k = 0, 1, 2, 3$, so $I(7) = 232$. The recurrence gives the same: $I(7) = I(6) + 6\,I(5) = 76 + 6\cdot 26 = 232$.
+**Example P5.6.59.** For $n = 7$ the sum has terms $1, 21, 105, 105$ for $k = 0, 1, 2, 3$, so $I(7) = 232$. The recurrence gives the same: $I(7) = I(6) + 6\,I(5) = 76 + 6\cdot 26 = 232$.
 
 **Example P5.6.60.** For $n = 5$ and $E(1+Z)^5$: the odd powers of $Z$ have mean $0$, and $E\,Z^2 = 1$, $E\,Z^4 = 3$, so $E(1+Z)^5 = 1 + 10 \cdot 1 + 5 \cdot 3 = 26 = I(5)$.
 

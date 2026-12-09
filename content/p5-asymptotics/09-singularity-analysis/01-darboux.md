@@ -32,7 +32,7 @@ For counting problems the singularity that decides the size of $a_n$ is usually 
 
 Node: none · Lean: no statement in the project (not yet stated).
 
-The idea of the proof is to expand $f$ about a point of $(0, \rho)$ close to $\rho$. If $\rho$ were regular, the expansion would converge on a disc that reaches past $\rho$, and since all its coefficients are nonnegative sums, they can be rearranged to give convergence of $\sum a_nx^n$ at a point $x > \rho$.
+For the proof, expand $f$ about a point of $(0, \rho)$ close to $\rho$. If $\rho$ were regular, the expansion would converge on a disc that reaches past $\rho$, and since all its coefficients are nonnegative sums, they can be rearranged to give convergence of $\sum a_nx^n$ at a point $x > \rho$.
 
 **Example P5.9.5.** The Fibonacci numbers have the generating function $z/(1 - z - z^2)$, whose coefficients are nonnegative. The denominator vanishes first on the positive axis at $\rho = (\sqrt5 - 1)/2 = 0.6180\ldots$, and the other zero is $-(1+\sqrt5)/2$, farther from the origin. The theorem confirms that the singularity at $\rho$ cannot be avoided, and the coefficients grow like $\rho^{-n} = ((1+\sqrt5)/2)^n$.
 
@@ -116,7 +116,7 @@ For $k \ge 1$ shift the variable by $\pi/k$. The integrand is periodic, and $e^{
 $$|c_k| = \Bigl|\frac1{4\pi}\int_0^{2\pi}\bigl(\Phi(e^{i\theta}) - \Phi(e^{i(\theta+\pi/k)})\bigr)e^{-ik\theta}\,d\theta\Bigr| \le \frac12\max_\theta\bigl|\Phi(e^{i\theta}) - \Phi(e^{i(\theta+\pi/k)})\bigr|,$$
 and the maximum tends to $0$ as $k \to \infty$ by uniform continuity. So $c_k \to 0$. Finally $[z^n]F = c_{n-r}\,(n-r)!/n!$ and $(n-r)!/n! = \bigl(n(n-1)\cdots(n-r+1)\bigr)^{-1} \sim n^{-r}$, so $[z^n]F = o(n^{-r})$. $\square$
 
-*Proof of Darboux's theorem.* The idea is to subtract from $f$ the singular parts that are known exactly, and to show that what is left has $r$ continuous derivatives on the closed disc, so that the lemma applies. For each $j$ let
+*Proof of Darboux's theorem.* Subtract from $f$ the singular parts that are known exactly, and show that what is left has $r$ continuous derivatives on the closed disc, so that the lemma applies. For each $j$ let
 $$S_j(z) = \sum_{k=0}^{m-1}g_{jk}\Bigl(1 - \frac z{\zeta_j}\Bigr)^{k-\alpha_j},$$
 with the principal branch. It is analytic on the plane with the ray $\{\zeta_jt : t \ge 1\}$ removed, because $1 - z/\zeta_j$ lies in $(-\infty, 0]$ exactly when $z/\zeta_j \in [1, \infty)$. This ray meets the circle only at $\zeta_j$. By Theorem P5.9.7 with $z$ replaced by $z/\zeta_j$ and $\alpha$ by $\alpha_j - k$, $[z^n](1 - z/\zeta_j)^{k-\alpha_j} = \zeta_j^{-n}\binom{n+\alpha_j-k-1}{n}$. So $[z^n]\sum_jS_j$ is the double sum of the theorem, and it remains to show that $F = f - \sum_jS_j$ has $[z^n]F = o(n^{-r})$.
 

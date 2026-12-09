@@ -34,7 +34,7 @@ The lemma fixes the normalisation of everything that follows: the factor $2\pi i
 
 **Example P5.8.3.** Take $c=0$, $R=1$. Then $\oint_{C(0,1)} dz/(z-\frac12) = 2\pi i$ because the point $\frac12$ lies inside, and $\oint_{C(0,1)} dz/(z-2) = 0$ because $2$ lies outside.
 
-**Example P5.8.4.** A circle need not be centred at the point. For $C(1,2)$ and $w=0$ one has $|w-c| = 1 < 2$, so $\oint_{C(1,2)} dz/z = 2\pi i$. The integral depends only on whether $w$ is inside, not on the centre.
+**Example P5.8.4.** A circle need not be centred at the point. For $C(1,2)$ and $w=0$ one has $|w-c| = 1 < 2$, so $\oint_{C(1,2)} dz/z = 2\pi i$. The integral depends only on whether $w$ is inside the circle.
 
 The next theorem is the formula itself. It says that the circle sees the whole disc.
 
@@ -43,7 +43,7 @@ $$f(w) = \frac1{2\pi i}\oint_{C(c,R)}\frac{f(z)}{z-w}\,dz.$$
 
 Node: none · Lean: `DiffContOnCl.circleIntegral_sub_inv_smul`, `Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable`, from Mathlib
 
-The idea is to subtract the value at the centre of the singularity. The quotient $\bigl(f(z)-f(w)\bigr)/(z-w)$ has no singularity at $w$, because that is the definition of the derivative, so Cauchy's theorem says its integral over the circle vanishes, and what remains is $f(w)$ times the integral of $1/(z-w)$, which the lemma gives.
+The proof subtracts the value $f(w)$ at the centre of the singularity. The quotient $\bigl(f(z)-f(w)\bigr)/(z-w)$ has no singularity at $w$, because that is the definition of the derivative, so Cauchy's theorem says its integral over the circle vanishes, and what remains is $f(w)$ times the integral of $1/(z-w)$, which the lemma gives.
 
 **Example P5.8.6.** For $f(z)=e^z$, $c=0$, $R=2$ and $w=1$, the formula says $\oint_{C(0,2)} e^z/(z-1)\,dz = 2\pi i\,e = 17.0795\,i$. The same integral with the circle $C(0,\frac12)$ is $0$, because then $1$ is outside the circle and $e^z/(z-1)$ is analytic on a disc that contains the circle, so Cauchy's theorem applies.
 
