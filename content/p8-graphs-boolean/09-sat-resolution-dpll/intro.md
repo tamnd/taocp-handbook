@@ -1,0 +1,7 @@
+# Satisfiability, resolution and DPLL
+
+A formula in conjunctive normal form is a list of constraints, each a set of literals of which one must hold. Many problems become such lists after a short translation, and the question whether some assignment meets all the constraints is the satisfiability problem. TAOCP treats it in Section 7.2.2.2, where it is the base of the search methods of the volume.
+
+Section 9.1 defines the formula, the model and the empty clause, shows how a Boolean function and a gate network become clauses, and proves the correctness of the sequential encoding of at most one and of the Tseitin encoding. Section 9.2 gives the resolution rule and proves that it is sound and that it is complete: a formula is unsatisfiable exactly when the empty clause can be derived. It also proves that a refutation of a minimal formula cannot be short. Section 9.3 treats the moves that a search never needs to try, the unit clause, the pure literal and the failed literal, and shows that Horn formulas and formulas of clauses of width two are decided by them, the second class through the strong components of a digraph. Section 9.4 states the DPLL method, proves it correct, shows that its search tree is a tree refutation of Section 9.2 and the converse, bounds the search by clause branching for clauses of width three, and ends with the pigeonhole formula, for which every resolution refutation is exponentially long.
+
+The chapter needs Chapter 3 for the strong components and the topological order, and the notation of sets and of induction from P1.
