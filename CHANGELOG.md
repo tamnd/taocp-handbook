@@ -15,6 +15,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P8 Chapter 4, Connectivity, flows and matchings, is drafted.
 - P8 Chapter 10, CDCL and proof certificates, is drafted.
 
+### Changed
+- P6 Chapter 2, Permutation groups and actions, and its solutions are rewritten in the voice of a mathematics text.
+
 ### Fixed
 - The style check now rejects "we", "us", "our" and "let us" in the prose of the handbook, and the 26 places in the solution volumes that used them are rewritten.
 - The proof of the Beta integral in P5 Section 4.1 writes its Jacobian with a matrix that the site renders, so the site builds again.
