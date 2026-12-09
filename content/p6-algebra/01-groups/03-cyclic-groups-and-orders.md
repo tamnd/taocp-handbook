@@ -13,45 +13,49 @@ reviewed_by: []
 
 ### Statement
 
-When one element reaches all others by its powers, the subgroups, the orders of the powers and the number of elements of each order follow from the order of the group alone. The harder question is how to recognize such a group when no generator is in sight.
+When one element reaches all others by its powers, the subgroups, the orders of the powers and the number of elements of each order follow from the order of the group alone. The harder question is how to tell that a group is of this kind when no generator is in sight, and the section ends with a criterion that answers it by counting solutions of equations.
 
 **Definition P6.1.65 (cyclic group).** A group $G$ is cyclic when $G = \langle a \rangle$ for some $a \in G$. The element $a$ is a generator.
 
 **Example P6.1.66 (cyclic groups).** The group $\mathbb{Z}$ is cyclic with the generators $1$ and $-1$. The group $\mathbb{Z}/12$ is cyclic, and its generators are $1, 5, 7, 11$. The group of units modulo $7$ is cyclic with the generators $3$ and $5$: the powers of $3$ are $3, 2, 6, 4, 5, 1$.
 
-**Example P6.1.67 (groups that are not cyclic).** The units modulo $15$ have order $8$, and no element has an order above $4$, so they are not cyclic. The units modulo $12$ have order $4$ and each element has order at most $2$. So is $\mathbb{Z}/2 \times \mathbb{Z}/2$.
+**Example P6.1.67 (groups that are not cyclic).** The units modulo $15$ have order $8$, and no element has an order above $4$, so they are not cyclic. The units modulo $12$ have order $4$ and each element has order at most $2$. So is $\mathbb{Z}/2 \times \mathbb{Z}/2$. In each case the order of the group is larger than every order of an element, and this is exactly what stops a generator from existing.
 
-To find the generators of a cyclic group, one must know which powers of a generator still have its order.
+Which powers of a generator are again generators? The answer comes from the order of a power.
 
 **Proposition P6.1.68 (the order of a power).** Let $a$ have a finite order $d$. Then $\operatorname{ord}(a^k) = d / \gcd(d, k)$ for each $k \ge 1$.
 
 Lean: Mathlib `orderOf_pow'` states $\operatorname{orderOf}(x^n) = \operatorname{orderOf}(x) / \gcd(\operatorname{orderOf}(x), n)$ for $n \ne 0$ (proved in Mathlib).
 
-Dividing out the gcd leaves two coprime numbers. *Proof.* Put $g = \gcd(d, k)$, $d = g d'$ and $k = g k'$ with $\gcd(d', k') = 1$. Then $(a^k)^{d'} = a^{g k' d'} = (a^d)^{k'} = e$, so $\operatorname{ord}(a^k)$ divides $d'$. Conversely suppose $(a^k)^j = e$. Then $d \mid kj$ by the lemma on powers, so $g d' \mid g k' j$ and $d' \mid k' j$. Since $\gcd(d', k') = 1$, $d' \mid j$. So $d'$ divides every such $j$ and $\operatorname{ord}(a^k) = d'$. $\square$
+The idea is to divide out the gcd, which leaves two coprime numbers. *Proof.* Put $g = \gcd(d, k)$, $d = g d'$ and $k = g k'$ with $\gcd(d', k') = 1$. Then $(a^k)^{d'} = a^{g k' d'} = (a^d)^{k'} = e$, so $\operatorname{ord}(a^k)$ divides $d'$. Conversely suppose $(a^k)^j = e$. Then $d \mid kj$ by the lemma on powers, so $g d' \mid g k' j$ and $d' \mid k' j$. Since $\gcd(d', k') = 1$, $d' \mid j$. So $d'$ divides every such $j$ and $\operatorname{ord}(a^k) = d'$. $\square$
 
 **Example P6.1.69 (orders of the powers of $3$ modulo $7$).** The element $3$ has order $6$. The powers $3^1, \dots, 3^6$ are $3, 2, 6, 4, 5, 1$, with the orders $6, 3, 2, 3, 6, 1$. The formula gives $6/\gcd(6, k)$ for $k = 1, \dots, 6$, which is $6, 3, 2, 3, 6, 1$.
 
-**Example P6.1.70 (a larger case).** In the units modulo $101$ the element $2$ has order $100$. Then $2^{10} \equiv 14$, and $\operatorname{ord}(14) = 100/\gcd(100, 10) = 10$.
+**Example P6.1.70 (a larger case).** In the units modulo $101$ the element $2$ has order $100$. Then $2^{10} \equiv 14$, and $\operatorname{ord}(14) = 100/\gcd(100, 10) = 10$. The formula gives the order without listing any power of $14$.
 
 **Corollary P6.1.71 (the generators of a cyclic group).** Let $a$ have order $d$. The power $a^k$ generates $\langle a \rangle$ if and only if $\gcd(k, d) = 1$. So a cyclic group of order $n$ has exactly $\varphi(n)$ generators.
 
 Lean: `IsCyclic.card_orderOf_eq_totient` (proved in Mathlib); it says that a cyclic group of order $n$ has exactly $\varphi(d)$ elements of order $d$, for each divisor $d$ of $n$, and the case $d = n$ is this corollary.
 
-*Proof.* The subgroup $\langle a^k \rangle$ has $\operatorname{ord}(a^k)$ elements and lies inside $\langle a \rangle$, which has $d$ elements. So they are equal if and only if $\operatorname{ord}(a^k) = d$, which is $\gcd(d, k) = 1$ by the proposition. The exponents $k$ with $0 \le k < d$ and $\gcd(k, d) = 1$ give different elements, and there are $\varphi(d)$ of them. $\square$
+*Proof.* A subgroup of $\langle a \rangle$ with the full number of elements is all of $\langle a \rangle$, so the question is about orders. The subgroup $\langle a^k \rangle$ has $\operatorname{ord}(a^k)$ elements and lies inside $\langle a \rangle$, which has $d$ elements. So they are equal if and only if $\operatorname{ord}(a^k) = d$, which is $\gcd(d, k) = 1$ by the proposition. The exponents $k$ with $0 \le k < d$ and $\gcd(k, d) = 1$ give different elements, and there are $\varphi(d)$ of them. $\square$
 
 **Example P6.1.72 (the generators of $\mathbb{Z}/12$).** The exponents $k$ in $1, \dots, 12$ with $\gcd(k, 12) = 1$ are $1, 5, 7, 11$, so $\varphi(12) = 4$, as in the example above.
 
 **Example P6.1.73 (the generators of the units modulo $17$).** The element $3$ has order $16$, so the generators are the powers $3^k$ with $k$ odd, which are $3, 10, 5, 11, 14, 7, 12, 6$. In increasing order: $3, 5, 6, 7, 10, 11, 12, 14$. There are $\varphi(16) = 8$ of them.
 
+Next, all subgroups. A subgroup of a cyclic group is generated by its smallest positive power, so there should be few of them.
+
 **Theorem P6.1.74 (the subgroups of a cyclic group).** Let $G = \langle a \rangle$ be cyclic of order $n$. Each subgroup of $G$ is cyclic. For each divisor $d$ of $n$ there is exactly one subgroup of order $d$, namely $\langle a^{n/d} \rangle$, and there is no other subgroup.
 
 Lean: Mathlib has the instance `Subgroup.isCyclic`, which says that a subgroup of a cyclic group is cyclic (proved in Mathlib).
 
-A subgroup is generated by its least positive power of $a$, because division with remainder makes every other exponent a multiple of that one. *Proof.* Let $H \le G$ with $H \ne \{e\}$ and let $m$ be the least positive exponent with $a^m \in H$. It exists, since $a^n = e \in H$ and some positive exponent works. Take $a^k \in H$ and write $k = qm + r$ with $0 \le r < m$. Then $a^r = a^k (a^m)^{-q} \in H$, so $r = 0$ by the minimality of $m$. So $H = \langle a^m \rangle$ is cyclic. Also $m \mid n$, since $a^n = e \in H$ has $n = qm + r$ with $a^r \in H$ and so $r = 0$ in the same way. Then $\operatorname{ord}(a^m) = n / \gcd(n, m) = n/m$. So $H$ has order $d = n/m$ and $H = \langle a^{n/d} \rangle$. Now let $H'$ be another subgroup of order $d$. By the first part it equals $\langle a^{m'} \rangle$ for a divisor $m'$ of $n$ with $n/m' = d$, so $m' = m$ and $H' = H$. For the divisor $d$ of $n$ the element $a^{n/d}$ has order $d$, so a subgroup of order $d$ exists. $\square$
+Division with remainder makes every other exponent of $a$ in the subgroup a multiple of the least one. *Proof.* Let $H \le G$ with $H \ne \{e\}$ and let $m$ be the least positive exponent with $a^m \in H$. It exists, since $a^n = e \in H$ and some positive exponent works. Take $a^k \in H$ and write $k = qm + r$ with $0 \le r < m$. Then $a^r = a^k (a^m)^{-q} \in H$, so $r = 0$ by the minimality of $m$. So $H = \langle a^m \rangle$ is cyclic. Also $m \mid n$, since $a^n = e \in H$ has $n = qm + r$ with $a^r \in H$ and so $r = 0$ in the same way. Then $\operatorname{ord}(a^m) = n / \gcd(n, m) = n/m$. So $H$ has order $d = n/m$ and $H = \langle a^{n/d} \rangle$. The subgroup $\{e\}$ is $\langle a^n \rangle$, the case $d = 1$. Now let $H'$ be another subgroup of order $d$. By the first part it equals $\langle a^{m'} \rangle$ for a divisor $m'$ of $n$ with $n/m' = d$, so $m' = m$ and $H' = H$. For the divisor $d$ of $n$ the element $a^{n/d}$ has order $d$, so a subgroup of order $d$ exists. $\square$
 
 **Example P6.1.75 (the subgroups of $\mathbb{Z}/12$).** The divisors of $12$ are $1, 2, 3, 4, 6, 12$, so $\mathbb{Z}/12$ has six subgroups. They are $\langle 0 \rangle = \{0\}$, $\langle 6 \rangle = \{0, 6\}$, $\langle 4 \rangle = \{0, 4, 8\}$, $\langle 3 \rangle = \{0, 3, 6, 9\}$, $\langle 2 \rangle = \{0, 2, 4, 6, 8, 10\}$ and $\langle 1 \rangle = \mathbb{Z}/12$, of the orders $1, 2, 3, 4, 6, 12$.
 
 **Example P6.1.76 (the subgroups of $\mathbb{Z}/36$).** The number $36$ has the nine divisors $1, 2, 3, 4, 6, 9, 12, 18, 36$, so the group has nine subgroups. The subgroup of order $9$ is $\langle 4 \rangle = \{0, 4, 8, \dots, 32\}$.
+
+Each subgroup of a cyclic group has its own generators, so the elements of $G$ can be sorted by the subgroup that they generate, and this gives a count.
 
 **Theorem P6.1.77 (the number of elements of each order).** Let $G$ be cyclic of order $n$. For each divisor $d$ of $n$, $G$ has exactly $\varphi(d)$ elements of order $d$. Consequently $\sum_{d \mid n} \varphi(d) = n$.
 
@@ -63,7 +67,7 @@ Lean: `IsCyclic.card_orderOf_eq_totient` and `Nat.sum_totient` (proved in Mathli
 
 **Example P6.1.79 ($n = 10$).** The units modulo $11$ form a cyclic group of order $10$. It has $\varphi(1) = 1$ element of order $1$, one of order $2$ (namely $10$), four of order $5$ and four of order $10$.
 
-The order of a product is easy to find when the factors commute and have coprime orders.
+Now products. The order of a product is easy to find when the factors commute and have coprime orders, and the hypotheses are needed.
 
 **Theorem P6.1.80 (coprime orders).** Let $a$ and $b$ commute, let $a$ have the order $m$ and $b$ the order $n$, and let $\gcd(m, n) = 1$. Then $ab$ has order $mn$.
 
@@ -75,23 +79,25 @@ The key point is that a power of $a$ equal to a power of $b$ has an order dividi
 
 **Example P6.1.82 (the hypothesis matters).** In $\mathbb{Z}/12$ the elements $a = 2$ and $b = 10 = -a$ both have order $6$, and $a + b = 0$ has order $1$, although the lcm of the orders is $6$. For commuting elements of orders that are not coprime, the order of the product divides the lcm and may be much smaller.
 
-The coprime case still yields an element whose order is the lcm, built from the right powers of $a$ and $b$.
+Even then the lcm is not out of reach: the coprime case yields an element whose order is the lcm, built from the right powers of $a$ and $b$.
 
 **Lemma P6.1.83 (an element of order lcm).** Let $a$ and $b$ commute and have the orders $m$ and $n$. Then $G$ has an element of order $\operatorname{lcm}(m, n)$.
 
 Lean: Mathlib `Commute.exists_orderOf_eq_lcm` (proved in Mathlib).
 
-*Proof.* Write $L = \operatorname{lcm}(m, n) = p_1^{e_1} \cdots p_r^{e_r}$ with distinct primes $p_i$. For each $i$, the exponent $e_i$ is the larger of the exponents of $p_i$ in $m$ and in $n$. Suppose it is the exponent in $m$, so that $p_i^{e_i}$ divides $m$ exactly. Then $x_i = a^{m / p_i^{e_i}}$ has the order $p_i^{e_i}$ by the proposition on the order of a power. In the other case put $x_i = b^{n / p_i^{e_i}}$. All $x_i$ are powers of $a$ or of $b$, so they commute. By the theorem on coprime orders, applied $r - 1$ times, $x = x_1 \cdots x_r$ has order $p_1^{e_1} \cdots p_r^{e_r} = L$. $\square$
+The construction splits the lcm into prime powers and takes each prime power from whichever of $a$ and $b$ carries it. *Proof.* Write $L = \operatorname{lcm}(m, n) = p_1^{e_1} \cdots p_r^{e_r}$ with distinct primes $p_i$. For each $i$, the exponent $e_i$ is the larger of the exponents of $p_i$ in $m$ and in $n$. Suppose it is the exponent in $m$, so that $p_i^{e_i}$ divides $m$ exactly. Then $x_i = a^{m / p_i^{e_i}}$ has the order $p_i^{e_i}$ by the proposition on the order of a power. In the other case put $x_i = b^{n / p_i^{e_i}}$. All $x_i$ are powers of $a$ or of $b$, so they commute. By the theorem on coprime orders, applied $r - 1$ times, $x = x_1 \cdots x_r$ has order $p_1^{e_1} \cdots p_r^{e_r} = L$. $\square$
 
 **Example P6.1.84 (the lcm element).** In the units modulo $15$ take $a = 2$ of order $4$ and $b = 11$ of order $2$. The lcm is $4$, and the construction returns $a$ itself.
 
 **Example P6.1.85 (an element of order 12).** In $\mathbb{Z}/36$ the elements $a = 9$ (order $4$) and $b = 6$ (order $6$) have $\operatorname{lcm}(4, 6) = 12$, which neither has as its order. By the proof, $4 = 2^2$ comes from $a$ and $3$ comes from $b$: $x_1 = 9$ of order $4$, $x_2 = 6 \cdot (6/3) = 12$ of order $3$. Then $9 + 12 = 21$ has order $36/\gcd(36, 21) = 12$.
 
+The lcm of all the orders in a group has a name.
+
 **Definition P6.1.86 (exponent).** The exponent of a finite group $G$ is the least $e \ge 1$ with $g^e = e_G$ for all $g \in G$, where $e_G$ is the identity. Equivalently it is the lcm of the orders of the elements.
 
 **Example P6.1.87 (exponents).** The exponent of $\mathbb{Z}/12$ is $12$, that of $(\mathbb{Z}/15)^{\times}$ is $4$, and that of $\mathbb{Z}/2 \times \mathbb{Z}/2$ is $2$.
 
-**Example P6.1.88 (an exponent equal to the order of a group that is not cyclic).** The exponent of $S_3$ is $6$: the elements have the orders $1, 2, 2, 2, 3, 3$ and $\operatorname{lcm} = 6$. It is not cyclic, since no element has order $6$. So a group that is not abelian can have exponent equal to its order without being cyclic; the next theorem shows that an abelian group cannot.
+**Example P6.1.88 (an exponent equal to the order of a group that is not cyclic).** The exponent of $S_3$ is $6$: the elements have the orders $1, 2, 2, 2, 3, 3$ and $\operatorname{lcm} = 6$. It is not cyclic, since no element has order $6$. So a group that is not abelian can have exponent equal to its order without being cyclic. The next theorem shows that an abelian group cannot, and the example shows where its hypothesis is needed.
 
 **Theorem P6.1.89 (an element of maximal order).** Let $G$ be a finite abelian group with exponent $e$. Then $G$ has an element of order $e$. So $G$ is cyclic if and only if its exponent equals $|G|$.
 
@@ -103,19 +109,23 @@ Run through the elements, keeping one whose order is the lcm of the orders seen 
 
 **Example P6.1.91 ($(\mathbb{Z}/17)^{\times}$).** The exponent is $16$, equal to the order, and the group is cyclic with the generator $3$. The order of each other element divides $16$, so it is $1, 2, 4, 8$ or $16$.
 
-For the units modulo a prime, what one can bound is the number of solutions of $x^d = e$.
+Computing an exponent requires knowing the order of every element. For the units modulo a prime a weaker piece of knowledge suffices, namely a bound on the number of solutions of $x^d = e$.
 
 **Theorem P6.1.92 (a criterion for cyclic groups).** Let $G$ be a finite group of order $n$. Suppose that, for each divisor $d$ of $n$, the equation $x^d = e$ has at most $d$ solutions in $G$. Then $G$ is cyclic. Conversely, in a cyclic group of order $n$ the equation $x^d = e$ has exactly $d$ solutions for each divisor $d$ of $n$.
 
 Lean: Mathlib `isCyclic_of_card_pow_eq_one_le` (proved in Mathlib).
 
-The hypothesis allows at most $\varphi(d)$ elements of order $d$, and these bounds add up to exactly $n$, so none can be strict. *Proof.* Let $\psi(d)$ be the number of elements of order $d$, for a divisor $d$ of $n$. Suppose $\psi(d) > 0$ and take $a$ of order $d$. The $d$ elements of $\langle a \rangle$ solve $x^d = e$. By the hypothesis there are no other solutions. An element of order $d$ solves the equation, so it lies in $\langle a \rangle$. The subgroup $\langle a \rangle$ is cyclic of order $d$, so it has $\varphi(d)$ elements of order $d$, and $\psi(d) = \varphi(d)$. So in all cases $\psi(d) \le \varphi(d)$. Now $n = \sum_{d \mid n} \psi(d) \le \sum_{d \mid n} \varphi(d) = n$, the last step by the previous theorem. So equality holds in each term, and $\psi(n) = \varphi(n) \ge 1$. So $G$ has an element of order $n$ and is cyclic. For the converse, in the cyclic group $\langle a \rangle$ of order $n$ the solutions of $x^d = e$ are the elements whose order divides $d$, and by the theorem on the number of elements of each order there are $\sum_{c \mid d} \varphi(c) = d$ of them. $\square$
+The hypothesis allows at most $\varphi(d)$ elements of order $d$, and these bounds add up to exactly $n$, so none can be strict. *Proof.* Let $\psi(d)$ be the number of elements of order $d$, for a divisor $d$ of $n$. Suppose $\psi(d) > 0$ and take $a$ of order $d$. The $d$ elements of $\langle a \rangle$ solve $x^d = e$. By the hypothesis there are no other solutions. An element of order $d$ solves the equation, so it lies in $\langle a \rangle$. The subgroup $\langle a \rangle$ is cyclic of order $d$, so it has $\varphi(d)$ elements of order $d$, and $\psi(d) = \varphi(d)$. So in all cases $\psi(d) \le \varphi(d)$.
+
+Now $n = \sum_{d \mid n} \psi(d) \le \sum_{d \mid n} \varphi(d) = n$, the last step by the previous theorem. So equality holds in each term, and $\psi(n) = \varphi(n) \ge 1$. So $G$ has an element of order $n$ and is cyclic. For the converse, in the cyclic group $\langle a \rangle$ of order $n$ the solutions of $x^d = e$ are the elements whose order divides $d$, and by the theorem on the number of elements of each order there are $\sum_{c \mid d} \varphi(c) = d$ of them. $\square$
 
 **Example P6.1.93 (a group that passes the test).** In the units modulo $7$ the equation $x^2 = 1$ has the solutions $1$ and $6$, $x^3 = 1$ has the solutions $1, 2, 4$, and $x^6 = 1$ has six solutions. The condition holds, and the group is cyclic.
 
 **Example P6.1.94 (a group that fails the test).** In the units modulo $15$ the equation $x^2 = 1$ has the four solutions $1, 4, 11, 14$. This is more than $2$, so by the converse part the group is not cyclic. The same holds for the units modulo $8$: $x^2 = 1$ has the four solutions $1, 3, 5, 7$.
 
-Chapter 3 proves that a polynomial of degree $d$ over a field has at most $d$ roots. The equation $x^d = 1$ is a polynomial equation of degree $d$, so the criterion proves that a finite subgroup of the multiplicative group of a field is cyclic: in particular the units modulo a prime, and the nonzero elements of a finite field.
+Chapter 3 proves that a polynomial of degree $d$ over a field has at most $d$ roots. Since $x^d = 1$ is a polynomial equation of degree $d$, the criterion proves that a finite subgroup of the multiplicative group of a field is cyclic: in particular the units modulo a prime, and the nonzero elements of a finite field.
+
+For the integers modulo $m$ the order of a residue has a notation of its own, and so has the best case.
 
 **Definition P6.1.95 (the order modulo $m$).** Let $\gcd(a, m) = 1$ and $m \ge 2$. The order of $a$ modulo $m$ is the order of the residue of $a$ in $(\mathbb{Z}/m)^{\times}$, written $\operatorname{ord}_m(a)$. An integer $a$ is a primitive root modulo $m$ when $\operatorname{ord}_m(a) = \varphi(m)$.
 
@@ -123,7 +133,7 @@ Chapter 3 proves that a polynomial of degree $d$ over a field has at most $d$ ro
 
 **Example P6.1.97 (powers of $5$ modulo powers of $2$).** The order of $5$ modulo $2^e$ is $2^{e-2}$ for $e = 3, \dots, 9$: the orders are $2, 4, 8, 16, 32, 64, 128$. Exercise 7 asks for the proof.
 
-These orders are the periods of multiplicative congruential sequences.
+These orders are the periods of multiplicative congruential sequences, which is where TAOCP needs them.
 
 **Theorem P6.1.98 (the period of a multiplicative sequence).** Let $\gcd(a, m) = 1$ and $\gcd(x_0, m) = 1$, and let $x_{k+1} = a x_k \bmod m$. Then $x_k = x_0 a^k \bmod m$, and the sequence is periodic with the least period $\operatorname{ord}_m(a)$ from the start, with no pre-period.
 
@@ -141,13 +151,13 @@ The theorem is part of TAOCP Theorem 3.2.1.2B, and Exercise 7 below treats $a = 
 
 **Example P6.1.101 (a full table of orders).** The units modulo $20$ are $1, 3, 7, 9, 11, 13, 17, 19$, with the orders $1, 4, 4, 2, 2, 4, 4, 2$. The exponent is $4$ and the order of the group is $8$, so the group is not cyclic.
 
-**Example P6.1.102 (a product group).** The group $\mathbb{Z}/4 \times \mathbb{Z}/6$ has order $24$, and the largest order of an element is $\operatorname{lcm}(4, 6) = 12$, reached by $(1, 1)$. So the group is not cyclic. The group $\mathbb{Z}/4 \times \mathbb{Z}/9$ has the element $(1, 1)$ of order $\operatorname{lcm}(4, 9) = 36 = 4 \cdot 9$, and it is cyclic.
+**Example P6.1.102 (a product group).** The group $\mathbb{Z}/4 \times \mathbb{Z}/6$ has order $24$, and the largest order of an element is $\operatorname{lcm}(4, 6) = 12$, reached by $(1, 1)$. So the group is not cyclic. The group $\mathbb{Z}/4 \times \mathbb{Z}/9$ has the element $(1, 1)$ of order $\operatorname{lcm}(4, 9) = 36 = 4 \cdot 9$, and it is cyclic. The difference between the two is the common factor $2$ of $4$ and $6$.
 
 **Example P6.1.103 (counting by order).** In $\mathbb{Z}/36$ the number of elements of order $12$ is $\varphi(12) = 4$. They are the multiples $3k$ with $k$ coprime to $12$: $3, 15, 21, 33$. A check: $\operatorname{ord}(3) = 36/\gcd(36, 3) = 12$ and $\operatorname{ord}(15) = 36/3 = 12$.
 
 ### Exercises
 
-Do Exercises 1, 2, 4 and 6 first, on orders, generators and subgroups of particular groups. Exercises 3, 5 and 8 test the theorems on products and the exponent, Exercises 9, 10 and 11 apply orders to sequences and composite moduli, Exercise 7 is an induction on the exponent of $2$, and Exercise 12 asks how a homomorphism out of a cyclic group is determined.
+Exercises 1, 2, 4 and 6 are the place to start: they ask for the orders, generators and subgroups of particular groups. Exercises 3, 5 and 8 test the theorems on products and the exponent, Exercises 9, 10 and 11 apply orders to sequences and composite moduli, Exercise 7 is an induction on the exponent of $2$, and Exercise 12 asks how a homomorphism out of a cyclic group is determined.
 
 1. [M15] Find the orders of all elements of $(\mathbb{Z}/21)^{\times}$, and decide whether the group is cyclic.
 2. [M20] Find all the generators of $(\mathbb{Z}/17)^{\times}$ and show that the number of generators is $\varphi(16)$.
@@ -164,7 +174,7 @@ Do Exercises 1, 2, 4 and 6 first, on orders, generators and subgroups of particu
 
 ### Lean
 
-The Lean lines name the Mathlib theorems behind this section; the period of a multiplicative sequence needs none of its own, since it is the lemma on powers read for residues.
+The Lean lines name the Mathlib theorems behind this section. The period of a multiplicative sequence needs no theorem of its own, since it is the lemma on powers read for residues.
 
 ### Notes and history
 
