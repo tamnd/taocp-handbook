@@ -14,17 +14,21 @@ reviewed_by: []
 
 ### Statement
 
-Which grows faster, $n^{10}$ or $1.01^n$? Small values do not tell. This section ranks the common functions of the analysis of algorithms, gives limits as a quick test, and proves four bounds that later chapters use without comment. All functions are defined for large $n$ and have real values. The letters $a$, $b$ and $c$ are real constants.
+Which grows faster, $n^{10}$ or $1.01^n$? Small values mislead: $n^{10}$ is the larger for every $n$ from $2$ to $9169$, and $1.01^n$ overtakes it only at $n = 9170$. Such questions are settled by a ranking of the common functions of the analysis of algorithms, which rests on two inequalities. All functions are defined for large $n$ and have real values. The letters $a$, $b$ and $c$ are real constants.
+
+The ranking starts at the bottom, with the logarithm.
 
 **Lemma P5.1.28 (the logarithm is below every power).** For each $\varepsilon > 0$ and each $n \ge 1$, $\ln n \le n^{\varepsilon}/\varepsilon$. So for $a > 0$ and every real $b$, $(\ln n)^b = o(n^a)$.
 
 Lean: Mathlib `Real.isLittleO_pow_log_id_atTop` gives $(\ln x)^k = o(x)$ for a natural number $k$ (proved in Mathlib); the step to $n^a$ is a change of variable.
 
-*Proof.* The idea is the inequality $\ln y \le y - 1$ for $y > 0$, which holds because $y - 1 - \ln y$ has the derivative $1 - 1/y$, which is negative for $y < 1$ and positive for $y > 1$, so the function has its minimum $0$ at $y = 1$. Put $y = n^{\varepsilon}$. Then $\varepsilon \ln n \le n^{\varepsilon} - 1 < n^{\varepsilon}$, which is the first claim. For the second claim, let $b > 0$ and take $\varepsilon = a/(2b)$. Then $(\ln n)^b \le \varepsilon^{-b} n^{a/2}$, and $n^{a/2}/n^a = n^{-a/2} \to 0$. If $b \le 0$ then $(\ln n)^b \le 1$ for $n \ge 3$ and $1 = o(n^a)$. $\square$
+*Proof.* The idea is the inequality $\ln y \le y - 1$ for $y > 0$. It holds because $y - 1 - \ln y$ has the derivative $1 - 1/y$, which is negative for $y < 1$ and positive for $y > 1$, so the function has its minimum $0$ at $y = 1$. Put $y = n^{\varepsilon}$. Then $\varepsilon \ln n \le n^{\varepsilon} - 1 < n^{\varepsilon}$, which is the first claim. For the second claim, let $b > 0$ and take $\varepsilon = a/(2b)$. Then $(\ln n)^b \le \varepsilon^{-b} n^{a/2}$, and $n^{a/2}/n^a = n^{-a/2} \to 0$. If $b \le 0$ then $(\ln n)^b \le 1$ for $n \ge 3$ and $1 = o(n^a)$. $\square$
 
 **Example P5.1.29.** With $\varepsilon = 1$ the lemma gives $\ln n \le n$. With $\varepsilon = \frac12$ it gives $\ln n \le 2\sqrt{n}$, so $n \ln n \le 2 n^{3/2}$. At $n = 100$ the two sides are $n \ln n = 460.5$ and $2n^{3/2} = 2000$.
 
 **Example P5.1.30.** The statement $(\ln n)^3 = o(n)$ is true, and the lemma proves it, but it sets in late. The numbers $(\ln n)^3$ and $n$ cross twice: $(\ln n)^3 \ge n$ for $7 \le n \le 93$, and $(\ln n)^3 < n$ for $n \le 6$ and for all $n \ge 94$ (the values at the crossings are $(\ln 93)^3 = 93.12$ and $(\ln 94)^3 = 93.78$). So the least $n_0$ in a witness $(1, n_0)$ for $(\ln n)^3 = O(n)$ is $94$.
+
+Above the powers come the exponentials.
 
 **Lemma P5.1.31 (a power is below an exponential).** For $c > 1$ and each real $a$, $n^a = o(c^n)$.
 
@@ -32,9 +36,13 @@ Lean: Mathlib `Real.isLittleO_pow_exp_atTop` gives $x^k = o(e^x)$ for a natural 
 
 *Proof.* The term $\binom{n}{k} d^k$ of $(1 + d)^n$ is a polynomial of degree $k$ in $n$, and $k$ may exceed $a$. If $a \le 0$ then $n^a \le 1$ and $c^n \to \infty$. Let $a > 0$, write $c = 1 + d$ with $d > 0$, and choose an integer $k > a$. For $n \ge k$ the binomial theorem gives $c^n \ge \binom{n}{k} d^k$, since all terms are positive. Also $\binom{n}{k} = \prod_{i=0}^{k-1} \frac{n - i}{k - i} \ge (n/k)^k$, because $(n - i)/(k - i) \ge n/k$ when $n \ge k$. So $n^a / c^n \le k^k d^{-k} n^{a - k}$, which tends to $0$ because $a - k < 0$. $\square$
 
+The lemma does not say when the exponential wins; a large base wins early and a base near $1$ late.
+
 **Example P5.1.32.** The inequality $n^3 < 2^n$ holds for all $n \ge 10$: it holds at $n = 10$ since $1000 < 1024$, and if $n^3 < 2^n$ holds for some $n \ge 10$ then $(n+1)^3 = n^3 (1 + 1/n)^3 \le n^3 (1.1)^3 < 1.332\, n^3 < 2 \cdot 2^n$. It fails for $2 \le n \le 9$, for example $9^3 = 729 > 512 = 2^9$.
 
-**Example P5.1.33.** With a base close to $1$ the crossing comes much later. $1.1^n \le n^2$ at $n = 95$ and $1.1^n > n^2$ for $96 \le n < 400$. A reader who sees a table up to $n = 90$ would think that $n^2$ wins.
+**Example P5.1.33.** With a base close to $1$ the crossing comes much later. $1.1^n \le n^2$ at $n = 95$ and $1.1^n > n^2$ for all $n \ge 96$, because from $n = 21$ on each step multiplies $n^2$ by $(1 + 1/n)^2$, which is less than the factor $1.1$ of the exponential. A reader who sees a table up to $n = 90$ would think that $n^2$ wins.
+
+At the top of the usual scale sit the factorial and $n^n$.
 
 **Lemma P5.1.34 (an exponential is below the factorial, and the factorial is below $n^n$).** For each real $c > 0$, $c^n = o(n!)$. Also $n! \le n^n$, and $n!/n^n \le 1/n$ for $n \ge 1$.
 
@@ -46,13 +54,15 @@ since each factor $c/j$ is at most $c/N \le \frac12$. The right side tends to $0
 
 **Example P5.1.36.** For $n = 10$ the ratio $n!/n^n$ is $3628800/10^{10} = 0.000363$, below the bound $1/10$ by a large factor. The true behavior $n!/n^n \approx \sqrt{2\pi n}\, e^{-n}$ is proved in Chapter 4.
 
+The three lemmas fix an order that can now be named.
+
 **Definition P5.1.37 (order of growth).** Say that $f$ *grows more slowly* than $g$ when $f = o(g)$. The functions $1$, $\ln n$, $n^a$ with $a > 0$, $c^n$ with $c > 1$, $n!$ and $n^n$ form a *scale*: in this list each function is $o$ of the next, and $(\ln n)^b$, $n^a (\ln n)^b$ and $n^a c^n$ fit between by the two lemmas.
 
 **Example P5.1.38.** $\ln\ln n = o(\ln n)$, $\ln n = o(\sqrt{n})$, $n^{10} = o(1.01^n)$, $1.01^n = o(2^n)$, $2^n = o(n!)$ and $n! = o(n^n)$. The last follows from $n!/n^n \le 1/n$.
 
-**Example P5.1.39.** The order of $n^{\ln n}$ is between the powers and the exponentials: $n^{\ln n} = e^{(\ln n)^2}$. For each $a$, $n^a = e^{a \ln n} = o(e^{(\ln n)^2})$ because $a \ln n = o((\ln n)^2)$, and $e^{(\ln n)^2} = o(c^n)$ for $c > 1$ because $(\ln n)^2 = o(n)$ and $c^n = e^{n \ln c}$. At $n = 20$ the values are $n^{\ln n} = 20^{2.996} = 7.9 \cdot 10^3$ and $2^n = 1.05 \cdot 10^6$.
+**Example P5.1.39.** A function can sit strictly between two rungs. The order of $n^{\ln n}$ is between the powers and the exponentials: $n^{\ln n} = e^{(\ln n)^2}$. For each $a$, $n^a = e^{a \ln n} = o(e^{(\ln n)^2})$ because $a \ln n = o((\ln n)^2)$, and $e^{(\ln n)^2} = o(c^n)$ for $c > 1$ because $(\ln n)^2 = o(n)$ and $c^n = e^{n \ln c}$. At $n = 20$ the values are $n^{\ln n} = 20^{2.996} = 7.9 \cdot 10^3$ and $2^n = 1.05 \cdot 10^6$.
 
-Next, which operations respect $\sim$?
+In a calculation one wants to replace a piece of a formula by a simpler piece that is asymptotic to it, and that is allowed only for operations that respect $\sim$. Which are they?
 
 **Proposition P5.1.40 (properties of $\sim$).** Let $f$, $g$, $h$, $f_1$, $g_1$ be functions. In all claims the functions have no zero for large $n$.
 
@@ -72,11 +82,15 @@ Claim 1: reflexivity is $\rho = 0$. Symmetry: $g = f/(1 + \rho) = f(1 + \rho')$ 
 
 **Example P5.1.42.** Claim 5 and $n^2 + n \sim n^2$ give $\ln(n^2 + n) \sim 2 \ln n$. In fact $\ln(n^2 + n) - 2 \ln n = \ln(1 + 1/n) \to 0$, and at $n = 100$ the two values are $9.2203$ and $9.2103$.
 
+The list leaves out sums, differences and exponentials, because each of them can fail.
+
 **Proposition P5.1.43 (what $\sim$ does not respect).** The relation $\sim$ does not respect sums, differences or exponentials. For a sum: $n + 1 \sim n$ and $-n \sim -n$, but $(n + 1) + (-n) = 1$ and $n + (-n) = 0$, and $1 \not\sim 0$. For an exponential: $n + 1 \sim n$, but $e^{n+1}/e^n = e$, so $e^{n+1} \not\sim e^n$. For an outer function: $h_1 \sim h_2$ does not give $F(h_1(n)) \sim F(h_2(n))$ for every function $F$.
 
 *Proof.* The computations in the statement are the proof: each exhibits a pair for which the conclusion fails. For the third claim take $h_1(n) = n^2 + n$, $h_2(n) = n^2$ and $F(x) = e^x$: then $h_1 \sim h_2$ but $F(h_1(n))/F(h_2(n)) = e^n \to \infty$. $\square$
 
-**Example P5.1.44.** Sums are safe when no cancellation can occur: if $f \sim f_1$ and $g \sim g_1$ with $f, g > 0$ then $f + g \sim f_1 + g_1$. Indeed $(f + g) - (f_1 + g_1) = f_1 \rho + g_1 \sigma$, and $|f_1 \rho + g_1 \sigma| \le \max(|\rho|, |\sigma|)(f_1 + g_1)$, which is $o(f_1 + g_1)$. For example $n^2 + 3 \sim n^2$ and $n + \ln n \sim n$ give $(n^2 + 3) + (n + \ln n) \sim n^2 + n$.
+The sum fails by cancellation, and the exponential magnifies an absolute difference that $\sim$ ignores. Without cancellation a sum is safe.
+
+**Example P5.1.44.** If $f \sim f_1$ and $g \sim g_1$ with $f, g > 0$ then $f + g \sim f_1 + g_1$. Indeed $(f + g) - (f_1 + g_1) = f_1 \rho + g_1 \sigma$, and $|f_1 \rho + g_1 \sigma| \le \max(|\rho|, |\sigma|)(f_1 + g_1)$, which is $o(f_1 + g_1)$. For example $n^2 + 3 \sim n^2$ and $n + \ln n \sim n$ give $(n^2 + 3) + (n + \ln n) \sim n^2 + n$.
 
 **Example P5.1.45.** Differences of nearly equal quantities are the dangerous case. Here $\sqrt{n^2 + n} \sim n$ and $n \sim n$, but $\sqrt{n^2 + n} - n \to \frac12$ and not $0$. With $n = 100$: $\sqrt{10100} - 100 = 0.49876$.
 
@@ -99,6 +113,8 @@ Lean: Mathlib `Asymptotics.isLittleO_iff_tendsto` and `Asymptotics.isEquivalent_
 
 **Example P5.1.48.** The converse of claim 1 fails. Let $f(n) = n$ for even $n$ and $f(n) = 1$ for odd $n$. Then $f(n) \le n$, so $f = O(n)$ with the witness $(1, 1)$. The ratio $f(n)/n$ is $1$ for even $n$ and $1/n$ for odd $n$, so it has no limit, and $f \ne \Omega(n)$ since $f(n)/n \to 0$ along the odd $n$. The limit test decides nothing here, and the claim $f = O(n)$ is still true.
 
+The limit test needs a ratio whose limit can be read off, and $\ln n!$, $H_n$ and $\sum k^a$ are sums of $n$ terms. The next theorem brackets each of them, and one binomial coefficient, between expressions in closed form.
+
 **Theorem P5.1.49 (four bounds).** For $n \ge 1$:
 
 1. $n \ln n - n + 1 \le \ln n! \le n \ln n$. So $\ln n! = \Theta(n \ln n)$ with the witness $L = \frac12$, $M = 1$, $n_0 = 8$, and $\ln n! \sim n \ln n$.
@@ -108,7 +124,15 @@ Lean: Mathlib `Asymptotics.isLittleO_iff_tendsto` and `Asymptotics.isEquivalent_
 
 Lean: item 2 is Mathlib `log_add_one_le_harmonic` and `harmonic_le_one_add_log` (proved in Mathlib); items 1, 3 and 4 are not yet stated.
 
-*Proof.* Items 1 to 3 squeeze each term of a sum between integrals of a monotone function over unit intervals; item 4 compares one binomial coefficient with its row sum. Item 1: $\ln n! = \sum_{k=1}^{n} \ln k$. The function $\ln x$ increases, so $\ln k \le \int_k^{k+1} \ln x\,dx$ and $\ln k \ge \int_{k-1}^{k} \ln x\,dx$ for $k \ge 2$. Adding the second one for $2 \le k \le n$ gives $\ln n! \ge \int_1^n \ln x\,dx = n \ln n - n + 1$. The upper bound is $\ln k \le \ln n$ for each of the $n$ terms. For $n \ge 8$, $\ln n \ge 2$, so $n \le \frac12 n \ln n$, and $\ln n! \ge \frac12 n \ln n + 1$. Together with $\ln n! \le n \ln n$ this gives the witness. For the equivalence, $\ln n! = n \ln n + O(n)$ and $n = o(n \ln n)$. Item 2: the function $1/x$ decreases, so $1/k \ge \int_k^{k+1} dx/x$ gives $H_n \ge \ln(n + 1)$, and $1/k \le \int_{k-1}^{k} dx/x$ for $k \ge 2$ gives $H_n \le 1 + \ln n$. For $n \ge 2$, $\ln(n+1) \ge \ln n$ and $1 + \ln n \le (1 + 1/\ln 2) \ln n$; so $H_n = \Theta(\ln n)$. Also $\ln(n+1) \sim \ln n$ and $1 + \ln n \sim \ln n$ give $H_n \sim \ln n$ by the squeeze: if $u \le H_n \le w$ with $u \sim v$ and $w \sim v$ then $H_n \sim v$. Item 3: the function $x^a$ increases, so $k^a \ge \int_{k-1}^{k} x^a\,dx$ and $k^a \le \int_k^{k+1} x^a\,dx$. Summing over $1 \le k \le n$ gives $\int_0^n x^a\,dx \le \sum k^a \le \int_1^{n+1} x^a\,dx$. The equivalence follows from $(n+1)^{a+1} \sim n^{a+1}$. Item 4: $\binom{2n}{n}$ is the largest of the $2n + 1$ terms $\binom{2n}{k}$, whose sum is $4^n$. So $4^n \le (2n+1) \binom{2n}{n}$, and $\binom{2n}{n} \le 4^n$ since it is one term of the sum. $\square$
+*Proof.* Items 1 to 3 squeeze each term of a sum between integrals of a monotone function over unit intervals; item 4 compares one binomial coefficient with its row sum.
+
+Item 1: $\ln n! = \sum_{k=1}^{n} \ln k$. The function $\ln x$ increases, so $\ln k \le \int_k^{k+1} \ln x\,dx$ and $\ln k \ge \int_{k-1}^{k} \ln x\,dx$ for $k \ge 2$. Adding the second one for $2 \le k \le n$ gives $\ln n! \ge \int_1^n \ln x\,dx = n \ln n - n + 1$. The upper bound is $\ln k \le \ln n$ for each of the $n$ terms. For $n \ge 8$, $\ln n \ge 2$, so $n \le \frac12 n \ln n$, and $\ln n! \ge \frac12 n \ln n + 1$. Together with $\ln n! \le n \ln n$ this gives the witness. For the equivalence, $\ln n! = n \ln n + O(n)$ and $n = o(n \ln n)$.
+
+Item 2: the function $1/x$ decreases, so $1/k \ge \int_k^{k+1} dx/x$ gives $H_n \ge \ln(n + 1)$, and $1/k \le \int_{k-1}^{k} dx/x$ for $k \ge 2$ gives $H_n \le 1 + \ln n$. For $n \ge 2$, $\ln(n+1) \ge \ln n$ and $1 + \ln n \le (1 + 1/\ln 2) \ln n$; so $H_n = \Theta(\ln n)$. Also $\ln(n+1) \sim \ln n$ and $1 + \ln n \sim \ln n$ give $H_n \sim \ln n$ by the squeeze: if $u \le H_n \le w$ with $u \sim v$ and $w \sim v$ then $H_n \sim v$.
+
+Item 3: the function $x^a$ increases, so $k^a \ge \int_{k-1}^{k} x^a\,dx$ and $k^a \le \int_k^{k+1} x^a\,dx$. Summing over $1 \le k \le n$ gives $\int_0^n x^a\,dx \le \sum k^a \le \int_1^{n+1} x^a\,dx$. The equivalence follows from $(n+1)^{a+1} \sim n^{a+1}$.
+
+Item 4: $\binom{2n}{n}$ is the largest of the $2n + 1$ terms $\binom{2n}{k}$, whose sum is $4^n$. So $4^n \le (2n+1) \binom{2n}{n}$, and $\binom{2n}{n} \le 4^n$ since it is one term of the sum. $\square$
 
 **Example P5.1.50.** The first bound of Theorem P5.1.49 at three values of $n$:
 
@@ -124,11 +148,11 @@ At $n = 100$ the lower bound is $2.22$ below $\ln n!$. At $n = 8$ the value $\ln
 
 ### Proof
 
-Three tools carry the proofs of this section. The first is the inequality $\ln y \le y - 1$, which gives a bound with a constant. The second is the comparison of a sum with an integral for a monotone function, which gives both sides of the bounds of the four-bounds theorem and is the first step of Euler-Maclaurin summation in Chapter 3. The third is the factorization $f = g(1 + \rho)$ with $\rho \to 0$, which turns each claim about $\sim$ into the algebra of limits.
+Three tools carry the proofs of this section. The first is the inequality $\ln y \le y - 1$, which gives a bound with a constant. The second is the comparison of a sum with an integral for a monotone function, which gives the first three bounds of the four-bounds theorem and is the first step of Euler-Maclaurin summation in Chapter 3. The third is the factorization $f = g(1 + \rho)$ with $\rho \to 0$, which turns each claim about $\sim$ into the algebra of limits.
 
 ### Examples
 
-**Example P5.1.52 (the ratio of two costs).** Equal orders of growth can hide different constants. A first sort uses $n \lg n$ comparisons and a second uses $\frac32 n \lg n - n$. For each of them $c(n)/(n \lg n)$ has a limit, $1$ and $\frac32$, so the two costs are $\Theta(n \lg n)$, and the second is not asymptotic to the first. Their ratio tends to $\frac32$: at $n = 1024$ the costs are $10240$ and $14336$ with ratio $1.4$.
+**Example P5.1.52 (the ratio of two costs).** A first sort uses $n \lg n$ comparisons and a second uses $\frac32 n \lg n - n$. For each of them $c(n)/(n \lg n)$ has a limit, $1$ and $\frac32$, so the two costs are $\Theta(n \lg n)$, and the second is not asymptotic to the first. Their ratio tends to $\frac32$: at $n = 1024$ the costs are $10240$ and $14336$ with ratio $1.4$.
 
 **Example P5.1.53 (a hidden constant).** The function $f(n) = 10^6 n$ is $O(n^2)$ with the witness $(1, 10^6)$, and it is smaller than $n^2$ only for $n > 10^6$. The notation states the behavior at infinity and says nothing about the range of $n$ that a program uses, so a claim that an algorithm is fast because its cost is $O(g(n))$ needs the witness.
 
