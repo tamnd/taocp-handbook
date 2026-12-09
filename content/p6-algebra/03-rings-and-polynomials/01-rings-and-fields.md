@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-In $\mathbb{Z}$ one cannot always divide: $3$ has no inverse. In $\mathbb{Z}/7$ one can divide by every nonzero element, and in $\mathbb{Z}/6$ a factor $2$ cannot even be cancelled, since $2 \cdot 1 = 2 \cdot 4$ and $1 \ne 4$. Units, zero divisors, domains and fields sort out these cases. The residues modulo $n$ turn out to form a field exactly when $n$ is prime, and in prime characteristic the map $x \mapsto x^p$ respects the sum, which gives a new proof of the theorem of Fermat. All rings in this volume are commutative and have an identity for the product, unless the text says otherwise.
+In $\mathbb{Z}$ one cannot always divide: $3$ has no inverse. In $\mathbb{Z}/7$ one can divide by every nonzero element, and in $\mathbb{Z}/6$ a factor $2$ cannot even be cancelled. Units, zero divisors, domains and fields sort out these cases. The residues modulo $n$ turn out to form a field exactly when $n$ is prime, and in prime characteristic the map $x \mapsto x^p$ respects the sum, which gives a new proof of the theorem of Fermat. All rings in this volume are commutative and have an identity for the product, unless the text says otherwise.
 
 **Definition P6.3.1 (ring).** A ring is a set $R$ with two operations, the sum $a + b$ and the product $ab$, and two elements $0$ and $1$, such that these rules hold. The set $R$ is a commutative group under the sum with the identity $0$. The product is associative and commutative, and $1 a = a$ for all $a$. The product distributes over the sum: $a(b + c) = ab + ac$.
 
@@ -27,11 +27,11 @@ The axioms give no rule for $0a$ or for $(-a)(-b)$, so these must be derived, an
 
 **Proposition P6.3.4 (first rules).** In each ring, $0 a = 0$, $(-1) a = -a$ and $(-a)(-b) = ab$.
 
-*Proof.* The idea is to write $0$ as $0 + 0$ and as $1 + (-1)$ and let distributivity act. From $0 a = (0 + 0) a = 0a + 0a$ and cancellation in the group $(R, +)$ follows $0a = 0$. Then $0 = (1 + (-1)) a = a + (-1) a$, so $(-1) a = -a$. Last, $(-a)(-b) = (-1) a (-1) b = (-1)(-1) ab$, and $(-1)(-1) = -(-1) = 1$. $\square$
+*Proof.* Write $0$ as $0 + 0$ and as $1 + (-1)$, and let distributivity act. From $0 a = (0 + 0) a = 0a + 0a$ and cancellation in the group $(R, +)$ follows $0a = 0$. Then $0 = (1 + (-1)) a = a + (-1) a$, so $(-1) a = -a$. Last, $(-a)(-b) = (-1) a (-1) b = (-1)(-1) ab$, and $(-1)(-1) = -(-1) = 1$. $\square$
 
 **Example P6.3.5 (the rules in $\mathbb{Z}/7$).** In $\mathbb{Z}/7$, $(-1) \cdot 3 = 6 = -3$, and $(-3)(-5) = 4 \cdot 2 = 8 = 1$, which is $3 \cdot 5 = 15 \equiv 1 \pmod 7$ as the proposition says.
 
-**Example P6.3.6 (a ring with $0 = 1$).** The rules have a degenerate case. If $0 = 1$ in a ring, then $a = 1a = 0a = 0$ for all $a$, so the ring has one element, like $\mathbb{Z}/1$. All other rings have $0 \ne 1$.
+**Example P6.3.6 (a ring with $0 = 1$).** If $0 = 1$ in a ring, then $a = 1a = 0a = 0$ for all $a$, so the ring has one element, like $\mathbb{Z}/1$. All other rings have $0 \ne 1$.
 
 Dividing by $a$ means multiplying by an inverse, so the first question about an element is whether it has one.
 
@@ -39,13 +39,13 @@ Dividing by $a$ means multiplying by an inverse, so the first question about an 
 
 **Example P6.3.8 (units of $\mathbb{Z}$ and $\mathbb{Z}[i]$).** The units of $\mathbb{Z}$ are $1$ and $-1$. The units of $\mathbb{Z}[i]$ are $1, -1, i, -i$. Exercise 7 proves this.
 
-**Example P6.3.9 (units of $\mathbb{Z}/12$).** The units of $\mathbb{Z}/12$ are $1, 5, 7, 11$, the residues coprime to $12$. This is the group $(\mathbb{Z}/12)^{\times}$ of Chapter 1,.
+**Example P6.3.9 (units of $\mathbb{Z}/12$).** The units of $\mathbb{Z}/12$ are $1, 5, 7, 11$, the residues coprime to $12$. This is the group $(\mathbb{Z}/12)^{\times}$ of Chapter 1.
 
 **Proposition P6.3.10 (the units form a group).** For each ring $R$ the set $R^{\times}$ is a commutative group under the product.
 
 *Proof.* The product of two units $a, a'$ with $ab = 1$, $a'b' = 1$ is a unit, since $(aa')(bb') = 1$. The element $1$ is a unit. If $ab = 1$, then $b$ is a unit with the inverse $a$. The product is associative and commutative in $R$. $\square$
 
-An element can also fail by killing something, and that defeats cancellation.
+An element can also fail in a second way, by multiplying a nonzero element to $0$, and that defeats cancellation.
 
 **Definition P6.3.11 (zero divisor, integral domain, field).** A nonzero element $a$ of a ring $R$ is a zero divisor when $ab = 0$ for some nonzero $b \in R$. A ring is an integral domain, or a domain, when $0 \ne 1$ and it has no zero divisors. A ring is a field when $0 \ne 1$ and each nonzero element is a unit.
 
@@ -73,11 +73,11 @@ Lean: Mathlib has `ZMod n` for the ring $\mathbb{Z}/n$; the field instance for a
 
 **Example P6.3.19 (a field with 11 elements).** The ring $\mathbb{Z}/11$ is a field. The inverse of $7$ is $8$, since $56 = 5 \cdot 11 + 1$, and the inverse of $2$ is $6$.
 
-Exercise 3 shows that in a finite ring the two ways of failing are the only ones, so excluding zero divisors should leave only units.
+By Exercise 3 a nonzero element of a finite ring is a unit or a zero divisor, so a finite ring without zero divisors should be a field.
 
 **Theorem P6.3.20 (finite domains).** A finite domain is a field.
 
-*Proof.* Multiplication by a nonzero element loses no information, and on a finite set that forces it to reach every element. Let $a \ne 0$. The map $x \mapsto ax$ of the finite set $R$ to itself is injective by cancellation, and an injective map of a finite set to itself is onto. So $ax = 1$ for some $x$. $\square$
+*Proof.* Multiplication by a nonzero element loses no information, and on a finite set that forces it to reach $1$. Let $a \ne 0$. The map $x \mapsto ax$ of the finite set $R$ to itself is injective by cancellation, and an injective map of a finite set to itself is onto. So $ax = 1$ for some $x$. $\square$
 
 **Example P6.3.21 (the necessity of finiteness).** The ring $\mathbb{Z}$ is an infinite domain that is not a field. The map $x \mapsto 2x$ is injective and not onto, which is where the proof above breaks down.
 

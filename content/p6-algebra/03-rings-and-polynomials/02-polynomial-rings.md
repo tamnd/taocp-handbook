@@ -15,17 +15,17 @@ reviewed_by: []
 
 Polynomials are added and multiplied like integers, and like integers they can be divided with a remainder. Division by $x - c$ gives the theorem of the factor, which bounds the number of roots over a domain; with Chapter 1 the bound shows that a finite subgroup of the multiplicative group of a field is cyclic. Horner's rule, interpolation and the formal derivative are further uses.
 
-A polynomial is defined as the list of its coefficients, not as a function; over $\mathbb{Z}/p$ the two differ, as the end of the section shows.
+A polynomial is defined as the list of its coefficients, not as a function; over $\mathbb{Z}/p$ the two differ, as is shown below.
 
 **Definition P6.3.39 (polynomial ring).** Let $R$ be a ring. A polynomial over $R$ is a sequence $(a_0, a_1, a_2, \dots)$ of elements of $R$ in which only finitely many entries are nonzero, written $f = a_0 + a_1 x + a_2 x^2 + \cdots$. The sum is by entries, and the product is $(fg)_k = \sum_{i + j = k} a_i b_j$. The ring of these polynomials is $R[x]$. The degree $\deg f$ of a nonzero polynomial is the largest $i$ with $a_i \ne 0$, and $a_i$ for this $i$ is the leading coefficient. A polynomial is monic when its leading coefficient is $1$. The polynomial $0$ has the degree $-\infty$.
 
-**Example P6.3.40 (a product over $\mathbb{Z}/5$).** In $\mathbb{Z}/5[x]$, $(x^2 + 2x + 3)(3x + 4) = 3x^3 + (4 + 6) x^2 + (8 + 9) x + 12$, and reduced modulo $5$ this is $3x^3 + 0 x^2 + 2x + 2$. The coefficient $10$ of $x^2$ disappears in the reduction.
+**Example P6.3.40 (a product over $\mathbb{Z}/5$).** In $\mathbb{Z}/5[x]$, $(x^2 + 2x + 3)(3x + 4) = 3x^3 + (4 + 6) x^2 + (8 + 9) x + 12$, and reduced modulo $5$ this is $3x^3 + 0 x^2 + 2x + 2$.
 
 **Example P6.3.41 (a product over $\mathbb{Z}$).** In $\mathbb{Z}[x]$, $(x + 1)(x^2 - x + 1) = x^3 + 1$. Over $\mathbb{Z}/2$ the polynomial $x^3 + 1$ equals $(x + 1)(x^2 + x + 1)$, since $-1 = 1$. Factorizations depend on the coefficient ring.
 
 The ring $R$ is the set of the polynomials of degree at most $0$, the constants. The ring $R[x]$ is commutative with the identity $1$.
 
-Over $\mathbb{Z}$ the degree of a product is the sum of the degrees. The next proposition says when this survives, and two examples show what happens when it does not.
+Over $\mathbb{Z}$ the degree of a product is the sum of the degrees, but over a ring with zero divisors the two leading coefficients can multiply to $0$.
 
 **Proposition P6.3.42 (degrees).** Let $f, g \in R[x]$ be nonzero. Then $\deg(f + g) \le \max(\deg f, \deg g)$ and $\deg(fg) \le \deg f + \deg g$. If the product of the leading coefficients is not $0$, then $\deg(fg) = \deg f + \deg g$. If $R$ is a domain, this always holds, $R[x]$ is a domain, and $R[x]^{\times} = R^{\times}$.
 
@@ -56,8 +56,6 @@ Division by a linear polynomial is the simplest case, and its remainder turns ou
 **Example P6.3.50 (values).** For $f = x^2 - 2$ over $\mathbb{Z}/7$ the values at $0, 1, \dots, 6$ are $5, 6, 2, 0, 0, 2, 6$. The roots are $3$ and $4$.
 
 **Example P6.3.51 (no roots).** The polynomial $x^2 + 1$ over $\mathbb{Z}/3$ has the values $1, 2, 2$ at $0, 1, 2$, so no root. Over $\mathbb{Z}/5$ it has the roots $2$ and $3$.
-
-Evaluation respects both operations.
 
 **Proposition P6.3.52 (evaluation is a homomorphism).** The map $f \mapsto f(c)$ from $R[x]$ to $R$ is a ring homomorphism, so $(f + g)(c) = f(c) + g(c)$ and $(fg)(c) = f(c) g(c)$.
 
@@ -115,7 +113,7 @@ Lean: `isCyclic_of_injective_ringHom` in `Mathlib/RingTheory/IntegralDomain.lean
 
 **Example P6.3.65 (the units modulo a prime).** The group $(\mathbb{Z}/7)^{\times}$ is cyclic with the generator $3$, and $(\mathbb{Z}/13)^{\times}$ is cyclic with the generator $2$, which has the order $12$.
 
-**Example P6.3.66 (roots of unity).** The equation $x^4 = 1$ in $\mathbb{Z}/13$ has the four roots $1, 5, 8, 12$. They form a cyclic subgroup of order $4$ with the generator $5$: $5^2 = 25 = -1$, $5^3 = 125 \equiv 8$ and $5^4 \equiv 1$. The element $12 = -1$ has order $2$. The equation $x^4 = 1$ in $\mathbb{Z}/11$ has only the roots $1$ and $10$, since $4 \nmid 10$. Here the group has order $10$ and $\gcd(4, 10) = 2$.
+**Example P6.3.66 (roots of unity).** The equation $x^4 = 1$ in $\mathbb{Z}/13$ has the four roots $1, 5, 8, 12$. They form a cyclic subgroup of order $4$ with the generator $5$: $5^2 = 25 = -1$, $5^3 = 125 \equiv 8$ and $5^4 \equiv 1$. The element $12 = -1$ has order $2$. The equation $x^4 = 1$ in $\mathbb{Z}/11$ has only the roots $1$ and $10$, since $4 \nmid 10$ and a cyclic group of order $10$ has only $\gcd(4, 10) = 2$ solutions of $x^4 = 1$.
 
 The root bound also shows that $n$ values fix a polynomial of degree less than $n$.
 
@@ -150,7 +148,7 @@ Lean: `Polynomial.derivative_mul` (proved in Mathlib).
 
 **Example P6.3.75 (a double root).** Over $\mathbb{Z}/5$ the polynomial $f = (x - 1)^2 (x + 2) = x^3 + 2x + 2$ has the derivative $f' = 3x^2 + 2$. The roots of $f$ are $1$ and $3$, and the roots of $f'$ are $1$ and $4$. Only $1$ is a root of both, and it is the double root.
 
-**Example P6.3.76 (a root of $x^5 - 1$ in characteristic $5$).** Over $\mathbb{Z}/5$ the derivative of $x^5 - 1$ is $0$, and $x^5 - 1 = (x - 1)^5$. The root $1$ is a root of multiplicity $5$, and the derivative vanishes at it.
+**Example P6.3.76 (a root of $x^5 - 1$ in characteristic $5$).** Over $\mathbb{Z}/5$ the derivative of $x^5 - 1$ is $0$, and $x^5 - 1 = (x - 1)^5$. The root $1$ is a root of multiplicity $5$.
 
 ### Examples
 
