@@ -93,7 +93,7 @@ $$t_n = \frac1{\sqrt2}\Bigl(\frac ne\Bigr)^{n/2}e^{\sqrt n - 1/4}\bigl(1 + O(n^{
 
 Node: none · Lean: not yet stated
 
-**Example P5.5.45.** For $n = 10$ the sum is $1 + 45 + 630 + 3150 + 4725 + 945 = 9496$. For $n = 100$ the largest term has $k = 45$, so $10$ fixed points, in accordance with $10^2 < 102 \le 12^2$, and it is $0.254$ of the sum: the sum is spread over a few terms around its peak, not concentrated in one. The ratio of $t_n$ to the formula of the theorem is $1.0833$, $1.0281$ and $1.0091$ for $n = 10$, $100$ and $1000$, so $\sqrt n$ times the excess is $0.263$, $0.281$ and $0.288$ over this range, as the error $O(n^{-1/2})$ of the theorem allows. Chapter 6 returns to the involutions and finds further terms.
+**Example P5.5.45.** For $n = 10$ the sum is $1 + 45 + 630 + 3150 + 4725 + 945 = 9496$. For $n = 100$ the largest term has $k = 45$, so $10$ fixed points, in accordance with $10^2 < 102 \le 12^2$, and it is $0.254$ of the sum: the sum is spread over a few terms around its peak, not concentrated in one. The ratio of $t_n$ to the formula of the theorem is $1.0833$, $1.0281$ and $1.0091$ for $n = 10$, $100$ and $1000$, so $\sqrt n$ times the excess is $0.263$, $0.281$ and $0.288$ over this range, as the error $O(n^{-1/2})$ of the theorem allows. Theorem P5.6.61 finds the next term, a factor $1 + \frac7{24\sqrt n} + O(n^{-1})$, and $\frac7{24} = 0.2917$.
 
 ### Proof
 
