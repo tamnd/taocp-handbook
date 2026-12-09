@@ -87,15 +87,15 @@ The central theorem says that this obstruction does not arise in a disc. It rest
 
 Node: none · Lean: not yet stated
 
-**Example P5.7.83 (a polynomial).** For $f = z^2$ and any triangle the integral is $0$ already by Theorem P5.7.79, with $F = z^3/3$. The hypothesis cannot be dropped: $\bar z$ is not holomorphic, and for the triangle with vertices $0, 1, i$ the integral is $\oint\bar z\,dz = 2i\cdot\frac12 = i$.
+**Example P5.7.83 (a polynomial).** For $f = z^2$ and any triangle the integral is $0$ already by Theorem P5.7.79, with $F = z^3/3$. The hypothesis cannot be dropped: $\bar z$ is not holomorphic, and for the triangle with vertices $0, 1, i$ the three sides contribute $\frac12$, $i$ and $-\frac12$, so $\oint\bar z\,dz = i$.
 
-**Example P5.7.84 (a function with a pole).** $f = 1/z$ is holomorphic on $U = \mathbb C\setminus\{0\}$, and $\oint_{\partial T}dz/z = 0$ for the triangle with vertices $1, 2, 1 + i$, which lies in $U$. For a triangle that contains $0$ the hypothesis $T \subset U$ fails, and the integral is $2\pi i$.
+**Example P5.7.84 (a function with a pole).** $f = 1/z$ is holomorphic on $U = \mathbb C\setminus\{0\}$, and $\oint_{\partial T}dz/z = 0$ for the triangle with vertices $1, 2, 1 + i$, which lies in $U$. For a triangle that contains $0$ the hypothesis $T \subset U$ fails, and so can the conclusion. Take the vertices $1, \omega, \omega^2$ with $\omega = e^{2\pi i/3}$. The side $[1, \omega]$ lies in the slit plane, where $\operatorname{Log}$ is a primitive of $1/z$, so by Theorem P5.7.79 it contributes $\operatorname{Log}\omega - \operatorname{Log}1 = \frac{2\pi i}3$. The substitution $z = \omega w$ carries $[1, \omega]$ to $[\omega, \omega^2]$ and then to $[\omega^2, 1]$ and leaves $dz/z = dw/w$ unchanged, so each side contributes the same, and $\oint_{\partial T}dz/z = 2\pi i$.
 
 **Theorem P5.7.85 (Cauchy, for a disc).** Let $f$ be holomorphic on an open disc $D$. Then $f$ has a primitive on $D$, and $\oint_\gamma f\,dz = 0$ for every closed path $\gamma$ in $D$.
 
-Node: none · Lean: `Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable`, from Mathlib
+Node: none · Lean: `DifferentiableOn.isExactOn_ball`, `Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable`, from Mathlib
 
-**Example P5.7.86 (an entire function).** $\oint e^{z^2}\,dz = 0$ along every closed path in $\mathbb C$, although $e^{z^2}$ has no primitive among the elementary functions, and the theorem still provides one.
+**Example P5.7.86 (an entire function).** A closed path in $\mathbb C$ is a continuous image of an interval, so it is bounded and lies in some disc $|z| < R$. Hence $\oint e^{z^2}\,dz = 0$ along every closed path. A primitive of $e^{z^2}$ cannot be written in terms of the elementary functions (a theorem of Liouville, not proved here), yet the theorem provides one on each disc, and the formula $F(z) = \int_{[0, z]}e^{w^2}\,dw$ of its proof gives the same function on all of them.
 
 **Example P5.7.87 (the limit of the disc).** The function $1/(1 - z)$ is holomorphic on $|z| < 1$, so by the theorem $\oint_{|z| = r}\frac{dz}{1 - z} = 0$ for $r < 1$. It has the primitive $-\operatorname{Log}(1 - z)$ there. For $r > 1$ the circle goes around the pole at $1$: there $\frac{1}{1 - z} = -\sum_{k \ge 0}z^{-k-1}$ uniformly on the circle, and the integral is $-2\pi i$ by the example on powers of a circle.
 
@@ -108,7 +108,7 @@ Node: none · Lean: `Complex.hasFPowerSeriesOnBall_of_differentiable_off_countab
 
 **Corollary P5.7.89 (Cauchy estimate).** With $M(r) = \max_{|z| = r}|f(z)|$, $|a_n| \le M(r)\,r^{-n}$ for $0 < r < R$ and every $n \ge 0$.
 
-Node: none · Lean: `Complex.norm_deriv_le_of_forall_mem_sphere_norm_le`, from Mathlib
+Node: none · Lean: `Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_norm_le`, from Mathlib
 
 **Corollary P5.7.90 (sampling the circle).** Let $f$ be as above, $0 < r < R$ and $N \ge 1$, and let $\omega = e^{2\pi i/N}$. For $0 \le n < N$,
 $$\frac{1}{N}\sum_{k=0}^{N-1}f(r\omega^k)\,\omega^{-kn}\,r^{-n} = a_n + a_{n+N}r^N + a_{n+2N}r^{2N} + \cdots.$$
@@ -147,7 +147,7 @@ and by the ML estimate the modulus of the right side is at most $\max_{w \in [z,
 
 ### Examples
 
-**Example P5.7.93 (the central binomial coefficient from a bound).** The function $(1 - 4z)^{-1/2} = \sum\binom{2n}nz^n$ is analytic on $|z| < \frac14$, and on $|z| = r < \frac14$ its modulus is at most $(1 - 4r)^{-1/2}$. The Cauchy estimate gives $\binom{2n}n \le r^{-n}(1 - 4r)^{-1/2}$, and with $r = \frac14(1 - \frac1n)$, $r^{-n} = 4^n(1 - \frac1n)^{-n}$ and $(1 - 4r)^{-1/2} = \sqrt n$, so $\binom{2n}n \le 4^n\sqrt n\,(1 - \frac1n)^{-n}$. Since $(1 - \frac1n)^{-n} \to e$, this shows $\binom{2n}n = O(4^n\sqrt n)$. The truth is $\binom{2n}{n} \sim 4^n/\sqrt{\pi n}$: the Cauchy estimate gives the exponential rate $4^n$ at once and loses a factor of order $n$ in the polynomial part. Recovering the exact order from the behaviour of the function near $z = \frac14$ is the subject of Chapters 9 and 10.
+**Example P5.7.93 (the central binomial coefficient from a bound).** The function $(1 - 4z)^{-1/2} = \sum\binom{2n}nz^n$ is analytic on $|z| < \frac14$, and on $|z| = r < \frac14$ its modulus is at most $(1 - 4r)^{-1/2}$. The Cauchy estimate gives $\binom{2n}n \le r^{-n}(1 - 4r)^{-1/2}$, and with $r = \frac14(1 - \frac1n)$, $r^{-n} = 4^n(1 - \frac1n)^{-n}$ and $(1 - 4r)^{-1/2} = \sqrt n$, so $\binom{2n}n \le 4^n\sqrt n\,(1 - \frac1n)^{-n}$. Since $(1 - \frac1n)^{-n} \to e$, this shows $\binom{2n}n = O(4^n\sqrt n)$. The truth is $\binom{2n}{n} \sim 4^n/\sqrt{\pi n}$: the Cauchy estimate gives the exponential rate $4^n$ at once and loses a factor of order $n$ in the polynomial part. Recovering the exact order from the behaviour of the function near $z = \frac14$ is the subject of Chapter 9.
 
 **Example P5.7.94 (the coefficients of a rational function by sampling).** Let $f = 1/(1 - z)$, $r = \frac12$, $N = 8$ and $n = 3$. The corollary says that the sample sum is $a_3 + a_{11}r^8 + a_{19}r^{16} + \cdots = \sum_{j \ge 0}2^{-8j} = \frac{256}{255} = 1.003922$, because all $a_m = 1$. The error $\frac1{255}$ is about $2^{-8} = r^N$, the size of the first neglected term.
 
@@ -160,14 +160,14 @@ and by the ML estimate the modulus of the right side is at most $\max_{w \in [z,
 5. [M23] Find a primitive of $z^2e^z$ and compute $\int_{[0, i]}z^2e^z\,dz$.
 6. [M25] Prove Goursat's theorem for $f$ continuous on $U$ and holomorphic on $U\setminus\{p\}$. Hint: subdivide $T$ so that $p$ is a vertex of every triangle that contains it, and use the ML estimate on a tiny triangle at $p$.
 7. [M25] Let $f(z) = \sum a_nz^n$ have radius $\infty$ and suppose $|f(z)| \le A(1 + |z|^k)$ for all $z$, with an integer $k \ge 0$. Prove that $a_n = 0$ for $n > k$.
-8. [M22] Prove Parseval's identity: if $f(z) = \sum a_nz^n$ for $|z| < R$ and $0 < r < R$, then $\frac1{2\pi}\int_0^{2\pi}|f(re^{it})|^2dt = \sum_n|a_n|^2r^{2n}$, and in particular $f(0) = \frac1{2\pi}\int_0^{2\pi}f(re^{it})\,dt$.
-9. [M26] For $f = 1/(1 - z)$ the Cauchy estimate gives $1 = |a_n| \le r^{-n}/(1 - r)$ for $0 < r < 1$. Find the $r$ that makes the right side smallest, and show that the best bound exceeds $1$ by a factor that is about $e\,n$ for large $n$. Then do the same for $f = e^z$ and show that the best bound exceeds $1/n!$ by a factor that is about $\sqrt{2\pi n}$, by Stirling's formula.
-10. [M25] Apply the corollary on sampling to $f(z) = e^z$ with $r = 1$, $N = 8$ and $n = 0$, and show that the average of $e^{\omega^k}$ over $k = 0, \dots, 7$ differs from $1$ by less than $2.5\cdot10^{-5}$.
+8. [M22] Prove Parseval's identity: if $f(z) = \sum a_nz^n$ for $|z| < R$ and $0 < r < R$, then $\frac1{2\pi}\int_0^{2\pi}|f(re^{it})|^2dt = \sum_n|a_n|^2r^{2n}$. Show also that $f(0) = \frac1{2\pi}\int_0^{2\pi}f(re^{it})\,dt$, so that the value at the centre is the mean over the circle.
+9. [M26] For $f = 1/(1 - z)$ the Cauchy estimate gives $1 = |a_n| \le r^{-n}/(1 - r)$ for $0 < r < 1$. Find the $r$ that makes the right side smallest, and show that the best bound exceeds $1$ by a factor that is about $e\,n$ for large $n$. Then do the same for $f = e^z$ and show that the best bound exceeds $1/n!$ by a factor that is about $\sqrt{2\pi n}$, by Stirling's formula of Chapter 4.
+10. [M18] Apply the corollary on sampling to $f(z) = e^z$ with $r = 1$, $N = 8$ and $n = 0$, and show that the average of $e^{\omega^k}$ over $k = 0, \dots, 7$ differs from $1$ by less than $2.5\cdot10^{-5}$.
 11. [M30] Let $\gamma : [a, b] \to \mathbb C\setminus\{0\}$ be a closed path. Prove that $\frac1{2\pi i}\oint_\gamma\frac{dz}z$ is an integer. Hint: put $g(t) = \int_a^t\gamma'(s)/\gamma(s)\,ds$ and differentiate $\gamma(t)e^{-g(t)}$.
 
 ### Lean
 
-Mathlib has the circle integral `circleIntegral` with its norm bound and the Cauchy theorem on a disc (in the form with finitely many exceptional points of differentiability), the power series expansion of a function that is differentiable on a disc with the coefficient given by a circle integral, and the Cauchy estimate. The triangle form of Goursat's theorem and the sampling corollary have no statement in the project, and the proofs in Mathlib go through other routes.
+Mathlib has the circle integral `circleIntegral` with its norm bound, the vanishing of the integral around a circle for a function that is continuous on the closed disc and differentiable off a countable set, the existence of a primitive on a disc, the power series expansion of a function that is differentiable on a disc with the coefficients given by circle integrals, and the Cauchy estimate for the $n$th derivative, which is the estimate here multiplied by $n!$. Its proofs go through rectangles rather than triangles, so the triangle form of Goursat's theorem has no statement of its own, and neither has the sampling corollary.
 
 ### Notes and history
 

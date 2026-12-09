@@ -55,7 +55,7 @@ Node: none · Lean: `DifferentiableOn ℂ`, from Mathlib
 
 **Example P5.7.38 (holomorphic functions).** Every polynomial is entire, and a rational function $p/q$ is holomorphic on the open set where $q \ne 0$. The function $1/(1 + z^2)$ is holomorphic off the two points $\pm i$.
 
-**Example P5.7.39 (not holomorphic anywhere).** $\bar z$, $\operatorname{Re} z$ and $|z|$ are not holomorphic on any open set. The function $\operatorname{Re} z = (z + \bar z)/2$ has $u = x$, $v = 0$, and $u_x = 1 \ne 0 = v_y$.
+**Example P5.7.39 (not holomorphic anywhere).** $\bar z$, $\operatorname{Re} z$ and $|z|$ are not holomorphic on any open set. For $\bar z$ this is the computation above. The function $\operatorname{Re} z = (z + \bar z)/2$ has $u = x$, $v = 0$, and $u_x = 1 \ne 0 = v_y$, so it fails the first equation everywhere. The function $|z|$ has $u = \sqrt{x^2 + y^2}$ and $v = 0$; off the origin $u_x = x/|z|$ and $u_y = y/|z|$ are not both $0$, while $v_x = v_y = 0$, so the equations fail at every point $z \ne 0$, and every open set has such points.
 
 A basic consequence is the analogue of "zero derivative means constant". On a set that is not joined it fails, as $f = 0$ on one disc and $1$ on a disjoint one shows, which is why the domains of Section 7.1 matter.
 
@@ -95,7 +95,7 @@ The coefficient test of item 2 is what the asymptotic analysis of the volume use
 
 **Example P5.7.49 (the Fibonacci series).** Binet's formula $F_n = (\varphi^n - \psi^n)/\sqrt5$ with $\varphi = \frac{1 + \sqrt5}2$ and $\psi = \frac{1 - \sqrt5}{2}$ gives $F_n^{1/n} \to \varphi$, since $|\psi| < \varphi$ and $\varphi^n/\sqrt 5$ has the $n$th root tending to $\varphi$. So $\sum F_nz^n$ has $R = 1/\varphi = 0.618034$. This agrees with the denominator of $z/(1 - z - z^2)$, whose roots are $1/\varphi$ and $-\varphi$; the nearest root, $1/\varphi$, is at the distance $R$. At $z = \frac12$ the sum is $\frac{1/2}{1 - 1/2 - 1/4} = 2$.
 
-The series of P3 are in the first approximation functions of $z$ near $0$, and in the second approximation they have a remainder that is of the right order. The following estimate holds under the weakest assumption, convergence at a single point, and it is the content of eq. 1.2.11.1(11).
+An asymptotic calculation rarely needs the whole sum of a series near $0$; it needs the first few terms and a bound on the rest that is of the size of the first term left out. Such a bound holds under the weakest assumption there is, convergence at a single point, and it is the content of eq. 1.2.11.1(11).
 
 **Theorem P5.7.50 (a series that converges at one point).** Let $\sum a_nz^n$ converge at $z_0 \ne 0$, so that $M = \sup_n|a_nz_0^n| < \infty$, and let $f(z)$ be its sum. Then for every $m \ge 0$ and every $z$ with $|z| \le |z_0|/2$,
 $$\Bigl|f(z) - \sum_{k < m}a_kz^k\Bigr| \le 2M\Bigl|\frac{z}{z_0}\Bigr|^m.$$
@@ -118,7 +118,7 @@ Series can be added and multiplied, differentiated term by term, and they determ
 
 Node: none · Lean: `HasFPowerSeriesAt.hasDerivAt`, from Mathlib
 
-Items 1 and 2 say that the sum, the product, the derivative of formal series in P3 agree with the sum, the product and the derivative of the functions on the disc, and item 4 says that no information is lost when a series is replaced by the function that it defines. Chapter 8 will need nothing more than this about generating functions that have a positive radius.
+Items 1 and 2 say that the sum, the product, the derivative of formal series in P3 agree with the sum, the product and the derivative of the functions on the disc, and item 4 says that no information is lost when a series is replaced by the function that it defines.
 
 **Example P5.7.54 (the product of two geometric series).** $\frac1{1 - z}\cdot\frac{1}{1-z} = \sum_n(n+1)z^n$ for $|z| < 1$, the coefficient $c_n = \sum_{k=0}^n1\cdot1 = n + 1$. By item 2 the derivative of $\sum z^n = \frac1{1-z}$ is $\sum nz^{n-1} = \frac1{(1-z)^2}$, the same series.
 
@@ -189,7 +189,7 @@ Item 4: let $f(z) = \sum\binom\alpha nz^n$. If $\alpha$ is a natural number the 
 
 **Example P5.7.62 (the generating function and its function agree).** The formal series of $F(z) = \frac{z}{1 - z - z^2}$ in P3 has the coefficients $F_n$. As a function, $F$ is holomorphic on the disc $|z| < 1/\varphi = 0.618$, where the series converges by the Fibonacci example above, and by item 1 of Theorem P5.7.53, $(1 - z - z^2)\sum F_nz^n = \sum(F_n - F_{n-1} - F_{n-2})z^n = z$ there. So the identity of formal series holds at each point of the disc. At $z = 0.5$ the sum of the terms $n < 80$ is $1.99999990$, and the series sums to $2$: the missing amount, about $10^{-7}$, is the tail $\sum_{n \ge 80}F_n2^{-n}$, of the order $(\varphi/2)^{80} = 4\cdot10^{-8}$, as the radius predicts.
 
-**Example P5.7.63 (the logarithm series and the radius).** The series $\sum(-1)^{n-1}z^n/n$ of $\operatorname{Log}(1 + z)$ has $R = 1$, and the function $\operatorname{Log}(1 + z)$ is holomorphic on $\mathbb C^- - 1$, the plane cut along $(-\infty, -1]$, which contains the disc $|z| < 1$ and nothing beyond its edge on the cut. At $z = \frac12$ the sum is $\ln\frac32 = 0.405465$ and $200$ terms give the same number to $30$ digits. The radius is the distance from $0$ to the nearest point where the function stops being holomorphic, here $-1$. This is the pattern that Chapter 8 proves in general.
+**Example P5.7.63 (the logarithm series and the radius).** The series $\sum(-1)^{n-1}z^n/n$ of $\operatorname{Log}(1 + z)$ has $R = 1$, and the function $\operatorname{Log}(1 + z)$ is holomorphic on $\mathbb C^- - 1$, the plane cut along $(-\infty, -1]$. That region contains the whole disc $|z| < 1$, and the cut touches the edge of the disc at the single point $-1$. At $z = \frac12$ the sum is $\ln\frac32 = 0.405465$ and $200$ terms give the same number to $30$ digits. The radius is the distance from $0$ to the nearest point where the function stops being holomorphic, here $-1$. This is the pattern that Chapter 8 proves in general.
 
 ### Exercises
 
@@ -202,9 +202,9 @@ Item 4: let $f(z) = \sum\binom\alpha nz^n$. If $\alpha$ is a natural number the 
 7. [M24] Let $\sum a_nz^n$ have radius $R$. Prove that $\sum a_nz^{2n}$ has radius $\sqrt R$ and that $\sum a_n^2z^n$ has radius $R^2$.
 8. [M25] Let $a_n \ge 0$ and let $\sum a_nz^n$ have radius $R$ with $0 < R < \infty$. Prove that $f(r) = \sum a_nr^n$ increases as $r$ increases through $[0, R)$, and that $f(r) \to \sum a_nR^n$ as $r \to R^-$, the limit being $\infty$ when the series diverges at $R$.
 9. [M20] Use the Cauchy product to show $e^ze^w = e^{z+w}$ again from the series, then show that the series of $\sin z\cos z$ is that of $\frac12\sin 2z$, up to $z^5$.
-10. [M23] Prove that the sum $f$ of a power series with a nonzero constant term has a reciprocal that is a power series on some disc: if $f(0) = 1$ and $|a_n| \le \rho^{-n}$ for $n \ge 1$, then $1/f$ has coefficients bounded in the same way and has a positive radius. Hint: the formal inverse and the estimate $|b_n| \le (2/\rho)^n$ by induction.
-11. [M26] Find the power series of $\operatorname{Log}\frac{1}{1 - z}$ about $0$ and its radius, and use it to evaluate $\sum_{n \ge 1}\frac{1}{n2^n}$.
-12. [M28] A function $y(z)$ with $y(0) = 1$ and a power series of positive radius satisfies $y' = y^2 + 1$ in a neighbourhood of $0$. Find its coefficients up to $z^5$ by the uniqueness theorem, and show that $y = \tan(z + \pi/4)$ is the solution. Show that the radius of its series is at most $\pi/4$.
+10. [M23] Prove that the sum $f$ of a power series with a nonzero constant term has a reciprocal that is a power series on some disc: if $f(0) = 1$ and $|a_n| \le \rho^{-n}$ for $n \ge 1$, then the formal inverse $\sum b_nz^n$ of $f$ has $|b_n| \le (2/\rho)^n$, so it has a positive radius, and its sum is $1/f(z)$ for $|z| < \rho/2$. Hint: prove the bound on $|b_n|$ by induction.
+11. [M16] Find the power series of $\operatorname{Log}\frac{1}{1 - z}$ about $0$ and its radius, and use it to evaluate $\sum_{n \ge 1}\frac{1}{n2^n}$.
+12. [M28] A function $y(z)$ with $y(0) = 1$ and a power series of positive radius satisfies $y' = y^2 + 1$ in a neighbourhood of $0$. Find its coefficients up to $z^5$ by the uniqueness theorem, and show that $y(x) = \tan(x + \pi/4)$ for every real $x$ inside the disc of convergence. Conclude that the radius of the series is at most $\pi/4$. Hint: differentiate $\arctan y(x)$.
 13. [M30] Prove that the binomial series of $(1 + z)^{\alpha}$ with real $\alpha > 0$ converges absolutely at $z = 1$ and $z = -1$, and that for $\alpha = \frac12$ the sum is $\sqrt2$ at $z = 1$. Hint: for $n > \alpha$ the quantity $n|a_n| - (n+1)|a_{n+1}|$ is a multiple of $|a_n|$.
 
 ### Lean

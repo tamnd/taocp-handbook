@@ -58,7 +58,7 @@ Node: none · Lean: `Complex.exp`, from Mathlib
 
 Node: none · Lean: `Complex.exp_add`, `Complex.exp_mul_I`, `Complex.norm_exp`, `Complex.exp_eq_one_iff`, from Mathlib
 
-In words: $e^z$ takes each horizontal line to a circle about the origin, each vertical line to a ray, covers every nonzero number, and repeats with period $2\pi i$ and no smaller one. Item 5 gives every nonzero number a polar form $w = |w|e^{i\theta}$, and the angle $\theta$ is not unique; the choice of an angle is what makes the logarithm delicate.
+In words: $e^z$ takes each horizontal line $\operatorname{Im} z = y$ to the open ray from the origin in the direction $y$, each vertical line $\operatorname{Re} z = x$ to the circle of radius $e^x$ about the origin, covers every nonzero number, and repeats with period $2\pi i$ and no smaller one. Item 5 gives every nonzero number a polar form $w = |w|e^{i\theta}$, and the angle $\theta$ is not unique; the choice of an angle is what makes the logarithm delicate.
 
 **Definition P5.7.11 (argument and logarithm).** An *argument* of $z \ne 0$ is a real number $\theta$ with $z = |z|e^{i\theta}$. By item 4 the arguments of $z$ form a class $\theta_0 + 2\pi\mathbb Z$, and exactly one of them lies in $(-\pi, \pi]$; it is the *principal argument* $\operatorname{Arg} z$. The *principal logarithm* is $\operatorname{Log} z = \ln|z| + i\operatorname{Arg} z$ for $z \ne 0$. A *logarithm* of $z$ is any $\lambda$ with $e^\lambda = z$; by items 4 and 5 these are the numbers $\operatorname{Log} z + 2\pi i k$ with $k \in \mathbb Z$.
 
@@ -145,7 +145,7 @@ For (b), $(L_1 - L_2)/(2\pi i)$ is continuous on $U$, and $e^{L_1 - L_2} = z/z =
 
 **Example P5.7.28 (the logarithm of a product along a path).** Let $z = w = e^{it}$ with $t$ running from $0$ to $\pi$. A continuous logarithm of $z$ along the path is $it$, and the law of addition says that $2it$ is a continuous logarithm of $zw = e^{2it}$. The principal values do not follow it: $\operatorname{Arg}(zw) = 2t$ for $t \le \pi/2$, but $2t - 2\pi$ for $\pi/2 < t \le \pi$, so $\operatorname{Log}(zw)$ jumps by $-2\pi i$ as $zw$ crosses the negative axis at $t = \pi/2$. A law of addition holds for logarithms that are continued continuously along the path, and fails for principal values; Exercise 11 asks for the continued logarithm in general.
 
-**Example P5.7.29 (the sums of roots of unity for $n = 6$).** The roots $\omega^k$ are the vertices of a regular hexagon, and $\omega^k + \omega^{-k} = 2\cos(k\pi/3)$ takes the values $2, 1, -1, -2, -1, 1$ for $k = 0, \dots, 5$, which add up to $0$. Theorem P5.7.22 gives the sums $\sum_k \omega^{jk}$ for $j = 1, 2, 3, 6$ as $0, 0, 0, 6$: the last is the only multiple of $6$. For $j = 3$ the terms are $(-1)^k$, which cancel in pairs.
+**Example P5.7.29 (the sums of roots of unity for $n = 6$).** For $n = 6$ the cancellation in the filter can be seen in a picture. The roots $\omega^k$ are the vertices of a regular hexagon, symmetric about the real axis, and $\omega^k + \omega^{-k} = 2\cos(k\pi/3)$ takes the values $2, 1, -1, -2, -1, 1$ for $k = 0, \dots, 5$, which add up to $0$. Theorem P5.7.22 gives the sums $\sum_k \omega^{jk}$ for $j = 1, 2, 3, 6$ as $0, 0, 0, 6$: the last is the only multiple of $6$. For $j = 3$ the terms are $(-1)^k$, which cancel in pairs.
 
 ### Exercises
 
