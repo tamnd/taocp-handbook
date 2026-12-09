@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- P1 Chapter 7, Relations and orders, and its solutions are rewritten in the voice of a mathematics text.
 - P4 Chapter 3, Random variables, expectation and variance, and its solutions are rewritten in the voice of a mathematics text.
 - P6 Chapter 1, Groups, and its solutions are rewritten in the voice of a mathematics text.
 - P6 Chapter 3, Rings, ideals and polynomial rings, and its solutions are rewritten in the voice of a mathematics text.

@@ -21,47 +21,53 @@ Lean: `PartialOrder α` and `LinearOrder α` (Mathlib), with `le_refl`, `le_anti
 
 **Example P1.7.20.** The relation $\le$ on $\mathbb Z$ is a total order. The relation "$a \mid b$" on the positive integers is a partial order that is not total, since $2 \nmid 3$ and $3 \nmid 2$. The inclusion $\subseteq$ on the subsets of a set is a partial order, and it is not total when the set has two elements or more. The relation "is a prefix of" on strings is a partial order.
 
-**Example P1.7.21 (the order on the divisors).** The divisors of $12$ are $1, 2, 3, 4, 6, 12$, ordered by divisibility. The element $4$ is not comparable to $3$, nor to $6$, and the elements $2$ and $3$ are not comparable.
+**Example P1.7.21 (the order on the divisors).** The divisors of $12$ are $1, 2, 3, 4, 6, 12$, ordered by divisibility. Here $4$ is not comparable to $3$ or to $6$, and $2$ and $3$ are not comparable, while $1$ is comparable to everything.
+
+A small poset is easiest to grasp as a picture, and the picture needs only the shortest steps up.
 
 **Definition P1.7.22 (the diagram of Hasse).** In a finite poset, $b$ *covers* $a$ if $a \prec b$ and no $c$ has $a \prec c \prec b$. The *Hasse diagram* draws each element as a point and joins $a$ to $b$ by a line, with $b$ higher, when $b$ covers $a$. The order is recovered from the diagram: $a \preceq b$ iff one can go from $a$ up to $b$ along lines.
 
 **Example P1.7.23.** For the divisors of $12$ under divisibility the covering pairs are $(1, 2)$, $(1, 3)$, $(2, 4)$, $(2, 6)$, $(3, 6)$, $(4, 12)$, $(6, 12)$, seven lines. The pair $(1, 4)$ is not drawn because $2$ lies between. For the divisors of $30$ there are $8$ elements and $12$ lines, the edges of a cube.
 
-In a poset, smallest splits in two: an element can be minimal, with nothing below it, without being least, below everything.
+In a poset, "smallest" splits in two: an element can be minimal, with nothing below it, without being least, below everything.
 
 **Definition P1.7.24 (extreme elements).** Let $S \subseteq A$ in a poset. An element $m \in S$ is *minimal* in $S$ if no $s \in S$ has $s \prec m$, and *least* in $S$ if $m \preceq s$ for all $s \in S$. *Maximal* and *greatest* are defined in the same way for the reverse order.
 
-Every least element is minimal, and a set has at most one least element. The converse fails.
+Every least element is minimal, and a set has at most one least element. The converse fails, as the next example shows.
 
-**Example P1.7.25.** Let $S = \{2, 3, 4, 6\}$ under divisibility. The minimal elements are $2$ and $3$, and there is no least element, since neither divides the other. The maximal elements are $4$ and $6$, and there is no greatest element.
+**Example P1.7.25.** Let $S = \{2, 3, 4, 6\}$ under divisibility. The minimal elements are $2$ and $3$, since nothing else in $S$ divides them, and there is no least element, since neither divides the other. The maximal elements are $4$ and $6$, and there is no greatest element.
+
+To list a finite poset in an order that respects it, the first element must be minimal. The first theorem says that one always exists, and the second builds the list.
 
 **Theorem P1.7.26 (a finite poset has a minimal element).** Every nonempty finite poset has a minimal element.
 
-*Proof.* Descend until the descent must stop. Take $a_1 \in A$. If it is not minimal, there is $a_2 \prec a_1$, and so on. The elements $a_1, a_2, \dots$ are all different, since $a_j \prec a_i$ for $j > i$ by transitivity and $a_i \prec a_i$ is false. A finite set has no infinite list of different elements, so the process stops at a minimal element. $\square$
+*Proof.* The idea is to descend until the descent must stop. Take $a_1 \in A$. If it is not minimal, there is $a_2 \prec a_1$, and so on. The elements $a_1, a_2, \dots$ are all different, since $a_j \prec a_i$ for $j > i$ by transitivity and $a_i \prec a_i$ is false. A finite set has no infinite list of different elements, so the process stops at a minimal element. $\square$
 
 **Theorem P1.7.27 (linear extension, topological sorting).** Let $\preceq$ be a partial order on a finite set $A$. There is a total order $\le$ on $A$ that *extends* it: $a \preceq b$ implies $a \le b$. Equivalently, the elements of $A$ can be listed as $a_1, a_2, \dots, a_n$ so that $a_i \preceq a_j$ implies $i \le j$.
 
-*Proof.* Induct on $n = |A|$, placing a minimal element first. For $n = 0$ the list is empty. Let $n \ge 1$. By the previous theorem, $A$ has a minimal element $m$. The set $A \setminus \{m\}$ with the restricted order has $n - 1$ elements, and by the hypothesis it has a list $a_2, \dots, a_n$ that fits the order. Put $m$ first: $a_1 = m$. Let $a_i \preceq a_j$ with $i \ne j$. If $i, j \ge 2$, then $i \le j$ by the choice of the list. If $i = 1$, then $i \le j$ at once. If $j = 1$, then $a_i \prec m$, which contradicts the minimality of $m$. So $i \le j$ in every case. $\square$
+*Proof.* The idea is induction on $n = |A|$, placing a minimal element first, because nothing is required to come before it. For $n = 0$ the list is empty. Let $n \ge 1$. By the previous theorem, $A$ has a minimal element $m$. The set $A \setminus \{m\}$ with the restricted order has $n - 1$ elements, and by the hypothesis it has a list $a_2, \dots, a_n$ that fits the order. Put $m$ first: $a_1 = m$. It remains to check that the whole list fits. Let $a_i \preceq a_j$ with $i \ne j$. If $i, j \ge 2$, then $i \le j$ by the choice of the list. If $i = 1$, then $i \le j$ at once. If $j = 1$, then $a_i \prec m$, which contradicts the minimality of $m$. So $i \le j$ in every case. $\square$
 
 The proof is an algorithm: repeat, choose a minimal element of what remains, write it down, and remove it. This is the topological sort of TAOCP Section 2.2.3, where the relation is "must come before" among the steps of a job.
 
-**Example P1.7.28.** The order of divisibility on $\{1, \dots, 6\}$ has the linear extension $1, 2, 3, 4, 5, 6$ (the usual order) and also $1, 5, 2, 3, 4, 6$. Of the $6! = 720$ orderings of the six numbers, $25$ are linear extensions. The divisors of $12$ have $5$ linear extensions, and those of $30$ have $48$.
+**Example P1.7.28.** The extension is not unique: the order of divisibility on $\{1, \dots, 6\}$ has the linear extension $1, 2, 3, 4, 5, 6$ (the usual order) and also $1, 5, 2, 3, 4, 6$. Of the $6! = 720$ orderings of the six numbers, $25$ are linear extensions. The divisors of $12$ have $5$ linear extensions, and those of $30$ have $48$.
 
-**Example P1.7.29 (a schedule).** A job has the steps $a, b, c, d, e$ with the requirements: $a$ before $c$, $b$ before $c$, $c$ before $d$, $b$ before $e$. The minimal elements at the start are $a$ and $b$. One order that fits is $a, b, c, d, e$. Another is $b, e, a, c, d$. The relation has no cycle, which is why an order exists. If $d$ had to come before $a$ as well, the requirements $a, c, d, a$ would form a cycle, and no order would fit.
+**Example P1.7.29 (a schedule).** A job has the steps $a, b, c, d, e$ with the requirements: $a$ before $c$, $b$ before $c$, $c$ before $d$, $b$ before $e$. The minimal elements at the start are $a$ and $b$. One order that fits is $a, b, c, d, e$. Another is $b, e, a, c, d$. The requirements have no cycle, which is why an order exists. If $d$ had to come before $a$ as well, the requirements $a, c, d, a$ would form a cycle, and no order would fit.
 
 **Example P1.7.30 (counting partial orders).** The number of total orders on a set with $n$ elements is $n!$, since a total order is a list of the elements. Partial orders lie in between: on the labeled sets of $1, 2, 3, 4$ elements there are $1, 3, 19, 219$ of them, against $1, 2, 6, 24$ total orders and $2, 16, 512, 65536$ relations.
+
+Orders on two sets combine into orders on pairs in two ways: both coordinates must agree, or the first coordinate decides, as the first letter does in a dictionary.
 
 **Definition P1.7.31 (product and lexicographic orders).** For posets $(A, \preceq_A)$ and $(B, \preceq_B)$, the *product order* on $A \times B$ is $(a, b) \preceq (a', b')$ iff $a \preceq_A a'$ and $b \preceq_B b'$. The *lexicographic order* is $(a, b) \preceq_{\mathrm{lex}} (a', b')$ iff $a \prec_A a'$, or $a = a'$ and $b \preceq_B b'$.
 
 **Theorem P1.7.32 (the lexicographic order).** If $A$ and $B$ are totally ordered, the lexicographic order on $A \times B$ is a total order, and it extends the product order.
 
-*Proof.* Each property splits on whether the first coordinates are equal. Reflexive: $(a, b) \preceq_{\mathrm{lex}} (a, b)$ by the second case. Antisymmetric: suppose $(a, b) \preceq_{\mathrm{lex}} (a', b')$ and the reverse. Then $a \prec a'$ and $a' \prec a$ cannot both hold, since together they give $a \prec a$, and neither can hold together with $a = a'$, so $a = a'$; then both pairs fall under the second case, and $b \preceq b'$ and $b' \preceq b$ give $b = b'$. Transitive: let $(a, b) \preceq_{\mathrm{lex}} (a', b') \preceq_{\mathrm{lex}} (a'', b'')$. If $a \prec a'$ or $a' \prec a''$, then $a \prec a''$ (when only one holds, the other pair of first coordinates is equal), so the first case of the definition applies. Otherwise $a = a' = a''$, and $b \preceq b' \preceq b''$ gives $b \preceq b''$. Total: if $a \ne a'$ one of $a \prec a'$ and $a' \prec a$ holds, and if $a = a'$ compare $b$ and $b'$. Extension: if $a \preceq a'$ and $b \preceq b'$, then either $a = a'$ and $b \preceq b'$, or $a \prec a'$. $\square$
+*Proof.* Each property splits on whether the first coordinates are equal; the totality of $A$ and $B$ is needed only to show that the order is total. Reflexive: $(a, b) \preceq_{\mathrm{lex}} (a, b)$ by the second case. Antisymmetric: suppose $(a, b) \preceq_{\mathrm{lex}} (a', b')$ and the reverse. Then $a \prec a'$ and $a' \prec a$ cannot both hold, since together they give $a \prec a$, and neither can hold together with $a = a'$, so $a = a'$; then both pairs fall under the second case, and $b \preceq b'$ and $b' \preceq b$ give $b = b'$. Transitive: let $(a, b) \preceq_{\mathrm{lex}} (a', b') \preceq_{\mathrm{lex}} (a'', b'')$. If $a \prec a'$ or $a' \prec a''$, then $a \prec a''$ (when only one holds, the other pair of first coordinates is equal), so the first case of the definition applies. Otherwise $a = a' = a''$, and $b \preceq b' \preceq b''$ gives $b \preceq b''$. Total: if $a \ne a'$ one of $a \prec a'$ and $a' \prec a$ holds, and if $a = a'$ compare $b$ and $b'$. Extension: if $a \preceq a'$ and $b \preceq b'$, then either $a = a'$ and $b \preceq b'$, or $a \prec a'$. $\square$
 
-**Example P1.7.33.** On $\{0, 1, 2, 3\} \times \{0, 1, 2, 3\}$ the product order makes $84$ of the $16 \cdot 15 / 2 = 120$ pairs of different elements comparable, and the lexicographic order makes all $120$ comparable. The words of a dictionary are ordered by the lexicographic order on strings: $\varepsilon < a < ab < abc < b < ba$.
+**Example P1.7.33.** The lexicographic order compares more pairs than the product order. On $\{0, 1, 2, 3\} \times \{0, 1, 2, 3\}$ the product order makes $84$ of the $16 \cdot 15 / 2 = 120$ pairs of different elements comparable, and the lexicographic order makes all $120$ comparable. The words of a dictionary are ordered by the lexicographic order on strings: $\varepsilon < a < ab < abc < b < ba$.
 
 ### Proof
 
-To prove that a relation is a partial order, check the three laws. To prove that it is total, take two elements and show that they are comparable, with cases. To prove that an element is minimal, assume a smaller element exists and derive a contradiction. To prove that an element is least, compare it to each element of the set.
+To prove that a relation is a partial order, check the three laws; to prove that it is total, take two elements and show by cases that they are comparable. To prove that an element is minimal, assume a smaller element exists and derive a contradiction; to prove that it is least, compare it to each element of the set.
 
 The *dual* of a poset has the reverse order, and each theorem about minimal elements has a dual for maximal elements. A proof of the second is the proof of the first with the order reversed, so that it need not be written twice.
 
@@ -77,7 +83,7 @@ The commonest mistake is to confuse minimal and least. The linear extension theo
 
 ### Exercises
 
-Exercises 1 to 3 and 6 classify, draw and sort by the method of the proof. Exercises 4 and 5 separate minimal from least and use duality. Exercise 7 retraces the case analysis for the lexicographic order, Exercises 8 and 9 turn the examples on chains and cycles into proofs, and Exercise 10 counts linear extensions.
+Exercises 1 to 3 and 6 classify, draw and sort by the method of the proof. Exercises 4 and 5 separate minimal from least and use duality. Exercise 7 retraces the case analysis for the lexicographic order, Exercises 8 and 9 prove the claims about chains and cycles that the examples only state, and Exercise 10 counts linear extensions.
 
 1. [10] Decide which of the relations are partial orders, and which are total: "$a \mid b$" on the positive integers, "$a \le b$" on the reals, "$A \subseteq B$" on subsets of $\{1, 2\}$, "$a < b$" on the integers.
 2. [12] Draw the Hasse diagram of the divisors of $12$ and list the minimal and maximal elements of the set $\{2, 3, 4, 6\}$ of them.

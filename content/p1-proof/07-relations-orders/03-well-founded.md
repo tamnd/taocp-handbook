@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-Induction on the natural numbers works because no one can descend through them for ever. Any relation with this property supports an induction of its own, and a process ends if each of its steps goes down in it.
+Induction on the natural numbers works because no one can descend through them for ever. Any relation with this property supports an induction of its own, and a process must end if each of its steps goes down in such a relation.
 
 **Definition P1.7.37 (well-founded relation).** A relation $\prec$ on a set $A$ is *well-founded* if there is no infinite sequence $a_0, a_1, a_2, \dots$ in $A$ with $a_{i+1} \prec a_i$ for all $i$. Such a sequence is an *infinite descending chain*.
 
@@ -21,19 +21,23 @@ Lean: `WellFounded r` and `WellFoundedLT α` (Lean core and Mathlib), and `WellF
 
 **Example P1.7.38.** The relation $<$ on $\mathbb N$ is well-founded: a descending chain of naturals has at most $a_0$ steps. The relation $<$ on $\mathbb Z$ and on the positive reals is not, since $0 > -1 > -2 > \cdots$ and $1 > 1/2 > 1/4 > \cdots$ go down for ever. The relation "$a$ is a proper divisor of $b$" on the positive integers is well-founded, since a proper divisor is smaller. The relation "$x$ is a proper substring of $y$" on strings is well-founded, since it makes the length smaller.
 
+Infinite chains are awkward to handle directly. A second form of the definition replaces them by a statement about subsets, which is what the proofs below use.
+
 **Theorem P1.7.39 (the minimal element form).** A relation $\prec$ on $A$ is well-founded iff every nonempty subset $S \subseteq A$ has a *minimal element*, an $m \in S$ such that no $s \in S$ has $s \prec m$.
 
-*Proof.* Each direction turns a failure of one form into a failure of the other. Let $\prec$ be well-founded, and suppose that a nonempty $S$ has no minimal element. Choose $a_0 \in S$. Since $a_0$ is not minimal, there is $a_1 \in S$ with $a_1 \prec a_0$, and so on. This is an infinite descending chain, a contradiction. (The choices are made one after the other, the step that the principle of dependent choice allows.) Conversely, let every nonempty subset have a minimal element, and let $a_0, a_1, \dots$ be a descending chain. The set $\{a_0, a_1, \dots\}$ has a minimal element $a_k$, but $a_{k+1} \prec a_k$ lies in the set, a contradiction. $\square$
+*Proof.* Each direction turns a failure of one form into a failure of the other. Let $\prec$ be well-founded, and suppose that a nonempty $S$ has no minimal element. Choose $a_0 \in S$. Since $a_0$ is not minimal, there is $a_1 \in S$ with $a_1 \prec a_0$, and so on. This is an infinite descending chain, a contradiction. (The choices are made one after the other, which the principle of dependent choice allows.) Conversely, let every nonempty subset have a minimal element, and let $a_0, a_1, \dots$ be a descending chain. The set $\{a_0, a_1, \dots\}$ has a minimal element $a_k$, but $a_{k+1} \prec a_k$ lies in the set, a contradiction. $\square$
 
-For the relation $<$ on $\mathbb N$ this is the well-ordering principle of Chapter 5.
+For the relation $<$ on $\mathbb N$ this is the well-ordering principle of Chapter 5. It gives induction at once.
 
 **Theorem P1.7.40 (well-founded induction).** Let $\prec$ be well-founded on $A$ and let $P$ be a property. If for every $a \in A$
 $$\bigl(\text{for all } b \prec a,\ P(b)\bigr) \implies P(a),$$
 then $P(a)$ holds for all $a \in A$.
 
-*Proof.* The idea is the minimal counterexample. Suppose that the set $S$ of $a$ for which $P(a)$ is false is nonempty. Let $m$ be a minimal element of $S$. Then $P(b)$ is true for all $b \prec m$, and by the hypothesis $P(m)$ is true, so $m \notin S$, a contradiction. $\square$
+*Proof.* The idea is the minimal counterexample, as in Chapter 5. Suppose that the set $S$ of $a$ for which $P(a)$ is false is nonempty. Let $m$ be a minimal element of $S$. Then $P(b)$ is true for all $b \prec m$, and by the hypothesis $P(m)$ is true, so $m \notin S$, a contradiction. $\square$
 
 Strong induction on $\mathbb N$ is the case $\prec\ = <$, and structural induction of Chapter 6 is the case where $b \prec a$ means that $b$ is a part of $a$. The induction step has no separate base case to write: an element with no $b \prec a$ is handled by the same step, with the condition on $b$ empty.
+
+Pairs raise the next question: if $A$ and $B$ are well-founded, is there a well-founded order on pairs? The dictionary order is the obvious candidate.
 
 **Definition P1.7.41 (lexicographic product).** For relations $\prec_A$ on $A$ and $\prec_B$ on $B$, define $(a, b) \prec_{\mathrm{lex}} (a', b')$ iff $a \prec_A a'$, or $a = a'$ and $b \prec_B b'$.
 
@@ -41,7 +45,7 @@ Strong induction on $\mathbb N$ is the case $\prec\ = <$, and structural inducti
 
 *Proof.* The proof uses the minimal element form twice, once for each coordinate. Let $S \subseteq A \times B$ be nonempty. The set of first coordinates of $S$ is nonempty, so it has a minimal element $a$. The set $\{b : (a, b) \in S\}$ is nonempty, so it has a minimal element $b$. Then $(a, b)$ is minimal in $S$: if $(a', b') \prec_{\mathrm{lex}} (a, b)$ lies in $S$, then either $a' \prec a$, which contradicts the choice of $a$, or $a' = a$ and $b' \prec b$, which contradicts the choice of $b$. $\square$
 
-The same proof works for the triples and for the $k$-tuples, by induction on $k$. Note that the lexicographic order does not need the descent in $b$ to be bounded: from $(1, 0)$ one can go to $(0, 1000000)$ in one step. The steps are finite in number, but there is no bound that depends on the start alone.
+The same proof works for the triples and for the $k$-tuples, by induction on $k$. Every descent is finite, but there is no bound on its length that depends on the start alone: from $(1, 0)$ one can go to $(0, 1000000)$ in one step.
 
 **Example P1.7.43.** On $\mathbb N \times \mathbb N$ the pair $(2, 5)$ is above $(2, 4)$, $(1, 100)$ and $(0, 7)$, and each descending chain is finite. The pair $(1,100)$ lies below $(2,5)$ although its second coordinate is far larger, because only the first coordinates count when they differ.
 
@@ -55,7 +59,7 @@ The same proof works for the triples and for the $k$-tuples, by induction on $k$
 
 **Example P1.7.46 (the Ackermann function).** Define $A(0, n) = n + 1$, $A(m + 1, 0) = A(m, 1)$ and $A(m + 1, n + 1) = A(m, A(m + 1, n))$. Each call is on a pair, and each recursive call is on a pair that is smaller in the lexicographic order of $\mathbb N \times \mathbb N$: $(m, 1) \prec (m + 1, 0)$ and $(m, \cdot) \prec (m + 1, n + 1)$ by the first coordinate, and $(m + 1, n) \prec (m + 1, n + 1)$ by the second. For the inner call the second argument is large, but the first coordinate fell. By the theorem of the lexicographic product, the recursion ends for every input, so $A$ is a total function. The values are $A(1, n) = n + 2$, $A(2, n) = 2n + 3$, $A(3, n) = 2^{n+3} - 3$, and $A(2, 3) = 9$, $A(3, 3) = 61$, $A(3, 4) = 125$. The evaluation of $A(2, 3)$ takes $44$ calls and that of $A(3, 3)$ takes $2432$.
 
-**Example P1.7.47 (a process with no known measure).** Collatz: replace $n$ by $n / 2$ if $n$ is even and by $3n + 1$ if $n$ is odd, and stop at $1$. No measure into a well-founded set is known that proves that this ends for all $n$. For $n = 27$ it takes $111$ steps. The process is a reminder that the existence of a measure is the whole content of a termination proof.
+**Example P1.7.47 (a process with no known measure).** In the Collatz process, replace $n$ by $n / 2$ if $n$ is even and by $3n + 1$ if $n$ is odd, and stop at $1$. No measure into a well-founded set is known that proves that this ends for all $n$. For $n = 27$ it takes $111$ steps. So the existence of a measure is the whole content of a termination proof, and a rule this simple can leave it open.
 
 ### Examples
 
