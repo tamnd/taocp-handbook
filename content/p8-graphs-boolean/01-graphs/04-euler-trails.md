@@ -24,6 +24,8 @@ Lean: `SimpleGraph.Walk.IsEulerian` for simple graphs (defined in Mathlib).
 
 **Example P8.1.87.** The triangle has the Euler circuit $1, 2, 3, 1$, and the cycle $C_n$ has the Euler circuit that goes once around. The path $P_3$ has the Euler trail $1, 2, 3$ and no Euler circuit.
 
+Which graphs have an Euler trail? An Euler circuit leaves each vertex as often as it enters it, so every degree is even; Euler's theorem says that this is also enough once the edges lie in one component, and it settles the open trails too.
+
 **Theorem P8.1.88 (Euler).** Let $G$ be a graph with at least one edge such that all edges lie in one component. Then:
 
 1. $G$ has an Euler circuit if and only if every vertex has even degree.
@@ -31,11 +33,17 @@ Lean: `SimpleGraph.Walk.IsEulerian` for simple graphs (defined in Mathlib).
 
 Lean: `SimpleGraph.Walk.IsEulerian.even_degree_iff` and `SimpleGraph.Walk.IsEulerian.card_odd_degree` give the necessary conditions for a simple graph (proved in Mathlib). The sufficiency is not in Mathlib in the form of this theorem.
 
-*Proof.* Necessity is a count of edge-ends along the trail. Sufficiency uses a longest trail: if it is not an Euler circuit, an unused edge allows a longer one. Let $T = v_0, e_1, \dots, e_k, v_k$ be an Euler trail. Each occurrence $e_i$ has an end at $v_{i-1}$ and an end at $v_i$, and since $T$ uses each edge once, every edge-end of $G$ is counted exactly once in this way. A position $j$ with $0 < j < k$ takes the two edge-ends of $e_j$ and $e_{j+1}$ at $v_j$. The positions $0$ and $k$ take one edge-end each. So for each vertex $x$, $d(x) = 2 \cdot \#\{0 < j < k : v_j = x\} + [x = v_0] + [x = v_k]$. If $T$ is closed, $v_0 = v_k$ and the last two terms are $2$ at $v_0$ and $0$ elsewhere, so each degree is even. If $T$ is not closed, the last two terms are $1$ at each of $v_0$ and $v_k$ and $0$ elsewhere, so exactly these two vertices have odd degree.
+*Proof.* Necessity is a count of edge-ends along the trail. Sufficiency in the first claim takes a longest trail and shows twice that if it were not an Euler circuit, an unused edge would extend it. The second claim reduces to the first by adding an edge.
 
-For the first claim, let all degrees be even. Among the trails of $G$ take a trail $T$ of the greatest length, from $u$ to $w$. It is closed and uses all edges, as follows. Suppose $u \ne w$. By the count of the necessity part, the number of edge-ends of $T$ at $w$ is odd, and $d(w)$ is even, so some edge $f$ at $w$ is not in $T$. Then $T$ followed by $f$ is a longer trail, which is a contradiction. So $u = w$. Suppose some edge is not in $T$. Let $S$ be the set of vertices on $T$. If no unused edge has an end in $S$, take an edge $g$ of $T$ and an unused edge $e$. The ends of $g$ and $e$ are in one component, so a walk from an end of $g$ to an end of $e$ exists. Follow it until the first edge that is not in $T$. Its first end is reached by edges of $T$, or it is the start, so it lies in $S$. This contradicts the assumption. So there is an unused edge $e$ with an end $x \in S$. The trail $T$ is closed, so it can be rotated to start and end at $x$, a closed trail $T'$ of the same length. Then $T'$ followed by $e$ is longer than $T$, a contradiction. So $T$ uses all edges, and it is an Euler circuit.
+For necessity, let $T = v_0, e_1, \dots, e_k, v_k$ be an Euler trail. Each occurrence $e_i$ has an end at $v_{i-1}$ and an end at $v_i$, and since $T$ uses each edge once, every edge-end of $G$ is counted exactly once in this way. A position $j$ with $0 < j < k$ takes the two edge-ends of $e_j$ and $e_{j+1}$ at $v_j$. The positions $0$ and $k$ take one edge-end each. So for each vertex $x$, $d(x) = 2 \cdot \#\{0 < j < k : v_j = x\} + [x = v_0] + [x = v_k]$. If $T$ is closed, $v_0 = v_k$ and the last two terms are $2$ at $v_0$ and $0$ elsewhere, so each degree is even. If $T$ is not closed, the last two terms are $1$ at each of $v_0$ and $v_k$ and $0$ elsewhere, so exactly these two vertices have odd degree.
 
-For the second claim, adding one edge reduces it to the first. Let $u$ and $v$ be the two vertices of odd degree. Add a new edge $f$ with the ends $u$ and $v$. In $G + f$ all degrees are even and all edges lie in one component, so $G + f$ has an Euler circuit by the first claim. The edge $f$ occurs once in it. Cut the circuit at $f$: the part that follows $f$ is a trail that starts at one end of $f$, ends at the other end, and contains each edge of $G$ once. It is an Euler trail of $G$ from $u$ to $v$ or from $v$ to $u$. It is not closed, since $u \ne v$. $\square$
+For sufficiency in the first claim, let all degrees be even, and among the trails of $G$ take a trail $T$ of the greatest length, from $u$ to $w$. It has at least one edge, since $G$ has an edge.
+
+First, $T$ is closed. Suppose $u \ne w$. By the count of the necessity part, the number of edge-ends of $T$ at $w$ is odd, and $d(w)$ is even, so some edge $f$ at $w$ is not in $T$. Then $T$ followed by $f$ is a longer trail, which is a contradiction. So $u = w$.
+
+Second, $T$ uses all edges. Suppose some edge is not in $T$. Let $S$ be the set of vertices on $T$. If no unused edge has an end in $S$, take an edge $g$ of $T$ and an unused edge $e$. The ends of $g$ and $e$ are in one component, so a walk from an end of $g$ to an end of $e$ exists. If all its edges are in $T$, it ends at an end of $e$ that lies in $S$, which contradicts the assumption. Otherwise follow it until the first edge that is not in $T$. Its first end is reached by edges of $T$, or it is the start, so it lies in $S$. This contradicts the assumption as well. So there is an unused edge $e$ with an end $x \in S$. The trail $T$ is closed, so it can be rotated to start and end at $x$, a closed trail $T'$ of the same length. Then $T'$ followed by $e$ is longer than $T$, a contradiction. So $T$ uses all edges, and it is an Euler circuit.
+
+For the second claim, let $u$ and $v$ be the two vertices of odd degree, and add a new edge $f$ with the ends $u$ and $v$. In $G + f$ all degrees are even and all edges lie in one component, so $G + f$ has an Euler circuit by the first claim. The edge $f$ occurs once in it. Cut the circuit at $f$: the part that follows $f$ is a trail that starts at one end of $f$, ends at the other end, and contains each edge of $G$ once. It is an Euler trail of $G$ from $u$ to $v$ or from $v$ to $u$. It is not closed, since $u \ne v$. $\square$
 
 **Example P8.1.89.** The graph $K_5$ has all degrees $4$, so it has Euler circuits. Counted as cyclic lists of edges, with a list and its reverse counted as one circuit, they number $132$.
 
@@ -50,6 +58,8 @@ The multigraph has the following table of edges.
 | $AD$ | 1 |
 | $BD$ | 1 |
 | $CD$ | 1 |
+
+The same theorem says how a graph with all degrees even is built from cycles.
 
 **Corollary P8.1.91 (cycle decomposition).** If every vertex of a graph has even degree, the edges split into edge-disjoint closed trails, and in a simple graph into edge-disjoint cycles. So each edge lies on a cycle.
 
@@ -72,17 +82,17 @@ The graph $B$ has the following table of neighbours.
 
 ### Proof
 
-The longest-trail argument proves that a circuit exists but does not say how to find one. The following method builds it in a number of steps proportional to the size of the graph.
+The longest-trail argument shows that a circuit exists but not how to find one. The method below builds it in a number of steps proportional to the size of the graph.
 
 **Algorithm P8.1.93 (Euler circuit by splicing).** Input: a graph in which every vertex has even degree and all edges lie in one component, and a vertex $s$ with an edge. Output: an Euler circuit that starts at $s$.
 
-Lean: not yet stated; the algorithm has no Lean definition in the project yet.
+Lean: not yet stated.
 
 1. Let $T$ be the list $(s)$. All edges are unused. Let $p$ be the first position of $T$.
 2. While $p$ is a position of $T$: let $x$ be the vertex at $p$. If $x$ has an unused edge, build a closed trail $C$ from $x$ to $x$ as follows: let $y = x$, and repeat: take an unused edge at $y$ to a vertex $z$ (the unused edge with the smallest $z$, to be definite), mark the edge used, and let $y = z$, until $y = x$ again. Replace the one entry $x$ at position $p$ of $T$ by the list $C$. In any case move $p$ to the next position.
 3. Output $T$.
 
-Each pass of step 2 takes a closed trail out of the unused edges and inserts it into the circuit at a vertex that the circuit already visits.
+The idea is that each pass of step 2 takes a closed trail out of the unused edges and inserts it into the circuit at a vertex that the circuit already visits.
 
 For the graph $B$ above and $s = 1$ the rule takes the smallest neighbour first, and the run is as follows.
 
@@ -96,7 +106,11 @@ For the graph $B$ above and $s = 1$ the rule takes the smallest neighbour first,
 
 At step 1 the walk from $1$ takes the edges $12$, $23$ and $31$, and it stops at $1$ for the first time. At step 3 the walk from $3$ takes $34, 45, 51, 16, 65, 53$ and stops at $3$. The result has nine edges, namely $12, 23, 34, 45, 51, 16, 65, 53, 31$, the nine edges of $B$, each once.
 
-The correctness proof rests on an invariant. After each step, every vertex has an even number of unused edges, and $T$ is a closed trail from $s$ that uses the used edges. At the start the claim holds, since all degrees are even and $T$ has no edge. In step 2 let the walk from $x$ run. Suppose it enters a vertex $y \ne x$. The edges used at $y$ by the walk so far are an odd number of edge-ends: two for each earlier pass and one for this entry. The number of unused edges at $y$ was even before the walk, so now it is odd, hence at least $1$, and the walk can leave $y$. So the walk stops only when it returns to $x$, and it stops since there are finitely many edges. It is a closed trail, so it uses an even number of edge-ends at each vertex, and the number of unused edges at each vertex stays even. Replacing one entry $x$ of $T$ by $C$, which starts and ends at $x$, keeps $T$ a closed trail. When $p$ has passed the end of $T$, the list $T$ has been scanned in full. Let $x$ be a vertex on the final $T$ and look at its last entry in $T$. When $p$ stood at this entry, $x$ had no unused edge: otherwise a closed trail $C$ would have been built, and it would have put a further entry $x$ after the position $p$, since $C$ ends with $x$, and the entry would not be the last. Unused edges never come back, so $x$ has no unused edge at the end. Now suppose an edge is unused at the end. By the argument of the proof of the theorem, some unused edge has an end on $T$, because $T$ is a closed trail and all edges lie in one component. That end has an unused edge, which contradicts the claim just shown. So all edges are used, and $T$ is an Euler circuit.
+The correctness proof rests on an invariant: after each step, every vertex has an even number of unused edges, and $T$ is a closed trail from $s$ that uses the used edges. At the start the claim holds, since all degrees are even and $T$ has no edge.
+
+In step 2 let the walk from $x$ run. Suppose it enters a vertex $y \ne x$. The edges used at $y$ by the walk so far are an odd number of edge-ends: two for each earlier pass and one for this entry. The number of unused edges at $y$ was even before the walk, so now it is odd, hence at least $1$, and the walk can leave $y$. So the walk stops only when it returns to $x$, and it stops since there are finitely many edges. It is a closed trail, so it uses an even number of edge-ends at each vertex, and the number of unused edges at each vertex stays even. Replacing one entry $x$ of $T$ by $C$, which starts and ends at $x$, keeps $T$ a closed trail.
+
+It remains to show that no edge is left. When $p$ has passed the end of $T$, the list $T$ has been scanned in full. Let $x$ be a vertex on the final $T$ and look at its last entry in $T$. When $p$ stood at this entry, $x$ had no unused edge: otherwise a closed trail $C$ would have been built, and it would have put a further entry $x$ after the position $p$, since $C$ ends with $x$, and the entry would not be the last. Unused edges never come back, so $x$ has no unused edge at the end. Now suppose an edge is unused at the end. By the argument of the proof of the theorem, some unused edge has an end on $T$, because $T$ is a closed trail and all edges lie in one component. That end has an unused edge, which contradicts the claim just shown. So all edges are used, and $T$ is an Euler circuit.
 
 The cost is linear. Each unused edge is marked once, and each entry of $T$ is visited once by $p$. The list $T$ has $m + 1$ entries at the end, so the loop of step 2 runs $m + 1$ times. With a linked list for $T$ and a pointer for each vertex into its list of neighbours, which moves only forward, the total work is $O(n + m)$.
 

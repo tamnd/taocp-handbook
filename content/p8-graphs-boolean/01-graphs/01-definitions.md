@@ -14,11 +14,13 @@ reviewed_by: []
 
 ### Statement
 
-A drawing of dots and lines leaves open what exactly is drawn: may two lines join the same pair of dots, may a line join a dot to itself? The definitions below settle this once, so that every later count has one meaning. All sets in P8 are finite.
+A drawing of dots and lines leaves open what exactly is drawn: may two lines join the same pair of dots, may a line join a dot to itself? Every later count depends on the answer, so the definition settles it. All sets in P8 are finite.
 
 **Definition P8.1.1 (graph).** A *graph* $G$ has a finite set $V$ of *vertices*, a finite set $E$ of *edges*, and for each edge $e$ a set $\operatorname{ends}(e)$ of one or two vertices, the *ends* of $e$. An edge with one end is a *loop*. Two edges with the same ends are *parallel*. A graph with no loop and no parallel edges is *simple*. In a simple graph an edge is determined by its two ends, so a simple graph is a pair $(V, E)$ where $E$ is a set of two-element subsets of $V$. The edge with ends $u$ and $v$ is written $uv$. The numbers $n = |V|$ and $m = |E|$ are the *order* and the *size* of $G$.
 
 Lean: Mathlib `SimpleGraph V` for simple graphs, with `SimpleGraph.edgeSet`; a graph with loops and parallel edges has no standard form in Mathlib (the type `Quiver` has parallel edges but directed ones).
+
+Two small graphs serve for the whole chapter: $M$ shows what the general definition allows, and $H$ is the simple graph on which most later examples run.
 
 **Example P8.1.2.** The graph $M$ has vertices $a, b, c$ and edges $e_1, e_2, e_3, e_4$ with $\operatorname{ends}(e_1) = \operatorname{ends}(e_2) = \{a, b\}$, $\operatorname{ends}(e_3) = \{b, c\}$ and $\operatorname{ends}(e_4) = \{c\}$. It is not simple: $e_1$ and $e_2$ are parallel and $e_4$ is a loop. Its order is $3$ and its size is $4$.
 
@@ -36,15 +38,19 @@ Lean: Mathlib `SimpleGraph V` for simple graphs, with `SimpleGraph.edgeSet`; a g
     2---3---4---5
 ```
 
+Local questions, such as how many edges meet a vertex, need words for the relation between a vertex and the edges and vertices near it.
+
 **Definition P8.1.4 (adjacent, incident, neighbour).** An edge $e$ is *incident* with each of its ends. Two vertices $u \ne v$ are *adjacent* when some edge has the ends $u$ and $v$. Then $v$ is a *neighbour* of $u$. The set of the neighbours of $u$ is $N(u)$.
 
 **Example P8.1.5.** In $H$ the neighbours are $N(1) = \{2, 3\}$, $N(3) = \{1, 2, 4\}$ and $N(5) = \{4\}$. The vertices $1$ and $4$ are not adjacent.
 
 **Example P8.1.6.** Adjacency ignores multiplicity and loops. In $M$ the vertex $a$ has one neighbour, $b$, although two edges join them. The vertex $c$ is not its own neighbour in the sense of this definition, because the loop $e_4$ has one end only and the definition asks for $u \ne v$.
 
-Proofs often delete part of a graph and look at what is left; subgraphs name the parts.
+Proofs often delete part of a graph and look at what is left, and the next definition names the parts that can be kept.
 
 **Definition P8.1.7 (subgraph).** A graph $G'$ is a *subgraph* of $G$ when $V(G') \subseteq V(G)$, $E(G') \subseteq E(G)$, and each edge of $G'$ has the same ends in $G'$ as in $G$. The subgraph is *spanning* when $V(G') = V(G)$. For a set $S \subseteq V$ the subgraph *induced* by $S$, written $G[S]$, has the vertex set $S$ and all the edges of $G$ whose ends are all in $S$. For a set $F \subseteq E$ of edges, $G - F$ is the spanning subgraph with the edge set $E \setminus F$. For a vertex $v$, $G - v$ is $G[V \setminus \{v\}]$.
+
+A subgraph may leave out edges that join vertices it keeps, and an induced subgraph may not; the first example shows the difference.
 
 **Example P8.1.8.** Take $S = \{1, 2, 3\}$ in $H$. The induced subgraph $H[S]$ has the edges $12, 13, 23$, a triangle. The graph with $V = \{1, 2, 3\}$ and $E = \{12, 13\}$ is a subgraph of $H$ but it is not induced, because $23$ is an edge of $H$ with both ends in $S$.
 
@@ -70,19 +76,21 @@ Lean: Mathlib `SimpleGraph.completeGraph`, written `⊤`, `SimpleGraph.pathGraph
 
 The drawing of $K_{2,3}$ shows only some of the six edges, so here is its table. The vertex $a_1$ is adjacent to $b_1, b_2, b_3$, and so is $a_2$. The edges of $K_4$ are $12, 13, 14, 23, 24, 34$, and the edges of $C_5$ are $12, 23, 34, 45, 15$.
 
-**Example P8.1.12.** $P_1$ is one vertex with no edge, $P_2$ is one edge and $P_3$ is the path $1, 2, 3$. $C_3 = K_3$ is the triangle. Each of $K_{1,n}$, called a *star*, has a centre $a_1$ joined to $n$ other vertices.
+**Example P8.1.12.** $P_1$ is one vertex with no edge, $P_2$ is one edge and $P_3$ is the path $1, 2, 3$. $C_3 = K_3$ is the triangle. Each $K_{1,n}$, called a *star*, has a centre $a_1$ joined to $n$ other vertices.
+
+The first use of these families is to count their edges, and the same kind of count gives the number of all simple graphs on a vertex set.
 
 **Proposition P8.1.13 (sizes).** The graph $K_n$ has $\binom{n}{2}$ edges, $P_n$ has $n - 1$, $C_n$ has $n$ and $K_{m,n}$ has $mn$. The number of simple graphs on the vertex set $\{1, \dots, n\}$ is $2^{\binom{n}{2}}$.
 
 Lean: `SimpleGraph.card_edgeFinset_top_eq_card_choose_two` for the first claim, and `SimpleGraph.card_edgeFinset_le_card_choose_two` for the bound $m \le \binom{n}{2}$ of a simple graph (proved in Mathlib).
 
-*Proof.* An edge of $K_n$ is a two-element subset of $\{1, \dots, n\}$, and there are $\binom{n}{2}$ of them. The path has the edges $i(i+1)$ for $i = 1, \dots, n-1$. The cycle $C_n$ has one more edge, $1n$, which is not an edge of $P_n$ when $n \ge 3$. The edges of $K_{m,n}$ are the pairs $(a_i, b_j)$, which are $m \cdot n$ in number. A simple graph on the set $\{1, \dots, n\}$ is a subset of the set of the $\binom{n}{2}$ pairs, and a set with $N$ elements has $2^N$ subsets. $\square$
+*Proof.* Each count is a count of subsets or pairs. An edge of $K_n$ is a two-element subset of $\{1, \dots, n\}$, and there are $\binom{n}{2}$ of them. The path has the edges $i(i+1)$ for $i = 1, \dots, n-1$. The cycle $C_n$ has one more edge, $1n$, which is not an edge of $P_n$ when $n \ge 3$. The edges of $K_{m,n}$ are the pairs $(a_i, b_j)$, which are $m \cdot n$ in number. A simple graph on the set $\{1, \dots, n\}$ is a subset of the set of the $\binom{n}{2}$ pairs, and a set with $N$ elements has $2^N$ subsets. $\square$
 
 **Example P8.1.14.** $K_5$ has $10$ edges. There are $2^{10} = 1024$ simple graphs on $\{1, 2, 3, 4, 5\}$.
 
 **Example P8.1.15.** $K_{3,4}$ has $12$ edges. On the set $\{1, 2, 3\}$ there are $2^3 = 8$ simple graphs: the empty graph, three graphs with one edge, three with two edges, and the triangle.
 
-Two graphs can differ only in the names of their vertices. Isomorphism makes this precise, and the complement, defined first, will help to tell graphs apart.
+The number $2^{\binom n2}$ counts graphs with named vertices, and it overcounts, since two graphs may differ only in the names of their vertices. Isomorphism makes this precise, and the complement, defined first, will help to tell graphs apart.
 
 **Definition P8.1.16 (complement).** The *complement* $\overline{G}$ of a simple graph $G$ has the same vertices as $G$, and two vertices are adjacent in $\overline{G}$ exactly when they are different and not adjacent in $G$.
 
@@ -94,7 +102,11 @@ Two graphs can differ only in the names of their vertices. Isomorphism makes thi
 
 Lean: Mathlib `SimpleGraph.Iso`, written `G ≃g G'` (defined in Mathlib).
 
+To show two graphs isomorphic, exhibit the bijection and compare edges.
+
 **Example P8.1.20.** Let $G'$ have the vertices $a, b, c, d, e$ and the edges $ab, ac, bc, ce, ed$. The map $1 \mapsto a$, $2 \mapsto b$, $3 \mapsto c$, $4 \mapsto e$, $5 \mapsto d$ takes the edges $12, 13, 23, 34, 45$ of $H$ to $ab, ac, bc, ce, ed$. So $H \cong G'$.
+
+To show two graphs not isomorphic one needs a property that isomorphic graphs must share.
 
 **Example P8.1.21.** Equal order and equal size do not make two graphs isomorphic. The graph $C_6$ and the graph $T$ with two disjoint triangles $\{1,2,3\}$ and $\{4,5,6\}$ both have $6$ vertices and $6$ edges. They are not isomorphic: $T$ has a triangle and $C_6$ has none, and an isomorphism maps triangles to triangles.
 
@@ -120,9 +132,9 @@ How many graphs are there up to isomorphism? This volume proves no formula. The 
 | 5 | 1024 | 34 |
 | 6 | 32768 | 156 |
 
-The four graphs for $n = 3$ are the empty graph, one edge, the path $P_3$ and the triangle. The columns differ because a relabelling is a permutation of the $n$ vertices, so a class holds up to $n!$ labelled graphs. The class of the empty graph has one member, and the class of $P_3$ has three members, because the middle vertex of the path may be any of the three. Check: $1 + 3 + 3 + 1 = 8$ labelled graphs.
+The columns differ because a relabelling is a permutation of the $n$ vertices, so a class holds up to $n!$ labelled graphs. For $n = 3$ the four classes are the empty graph, one edge, the path $P_3$ and the triangle. The class of the empty graph has one member, and the class of $P_3$ has three, because the middle vertex of the path may be any of the three. Check: $1 + 3 + 3 + 1 = 8$ labelled graphs.
 
-Isomorphic graphs share every property that ignores the names of the vertices; the next proposition proves the simplest ones.
+A property that ignores the names of the vertices cannot separate isomorphic graphs; the next proposition proves this for order, size and the complement.
 
 **Proposition P8.1.22 (invariants).** Isomorphic simple graphs have the same order and the same size. If $f$ is an isomorphism from $G$ to $G'$, then $f$ is also an isomorphism from $\overline{G}$ to $\overline{G'}$. So $G \cong G'$ if and only if $\overline{G} \cong \overline{G'}$.
 
@@ -130,7 +142,7 @@ Lean: not yet stated; the isomorphism is `SimpleGraph.Iso`, and the complement o
 
 *Proof.* The idea is that $f$ carries edges to edges and non-edges to non-edges. The bijection $f$ gives $|V| = |V'|$. It maps the edge $uv$ to the edge $f(u) f(v)$, and this map on edges is injective because $f$ is, and onto the edges of $G'$ because the inverse of an isomorphism is an isomorphism. So $|E| = |E'|$. For two different vertices $u$ and $v$, $uv$ is an edge of $\overline{G}$ if and only if $uv$ is not an edge of $G$, if and only if $f(u) f(v)$ is not an edge of $G'$, if and only if $f(u) f(v)$ is an edge of $\overline{G'}$ (the vertices $f(u)$ and $f(v)$ are different since $f$ is injective). The converse follows from $\overline{\overline{G}} = G$. $\square$
 
-**Example P8.1.23.** The graphs $C_6$ and $T$ above have the same order and size, so these two invariants cannot tell them apart, but the complements can. Each complement has $15 - 6 = 9$ edges. The complement of $T$ is $K_{3,3}$, which has no triangle, while the complement of $C_6$ contains the triangle $1, 3, 5$. By the proposition, this is a second proof that $C_6 \not\cong T$.
+**Example P8.1.23.** Order and size cannot tell $C_6$ and $T$ apart, but their complements can. Each complement has $15 - 6 = 9$ edges. The complement of $T$ is $K_{3,3}$, which has no triangle, while the complement of $C_6$ contains the triangle $1, 3, 5$. By the proposition, this is a second way to see that $C_6 \not\cong T$.
 
 ### Examples
 
