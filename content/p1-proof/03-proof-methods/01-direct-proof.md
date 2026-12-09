@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-The simplest proof starts from what is given and walks, one justified step at a time, to what is wanted. A student who cannot write its first line is usually stuck on the form of the statement, and the form alone says what the first line must be.
+The simplest proof starts from what is given and walks, one justified step at a time, to what is wanted. A student who cannot write its first line is usually stuck on the form of the statement rather than on its mathematics, and the form alone says what the first line must be.
 
 The integers $\mathbb{Z}$ serve as the ground. That the sum, difference and product of integers are integers, and the usual laws of arithmetic, are taken as known. Everything else has to be defined, and two notions come first: parity, which sorts integers into two classes, and divisibility, which generalises it.
 

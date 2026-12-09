@@ -71,7 +71,7 @@ In the series of Theorem P2.6.54, multiplying by $1 - x$ lowers the exponent by 
 $$(1 - x)\,S_{n+1}(x) = \sum_{k \ge 0} a_{n+1,k} x^k - \sum_{k \ge 0} a_{n+1,k-1} x^k = \sum_{k \ge 0} a_{n,k} x^k = S_n(x) = \frac{1}{(1 - x)^n}.$$
 Divide by $1 - x$. The second form follows from the first by putting $-x$ for $x$ and using the theorem on a negative integer upper index, since $\binom{n+k-1}{k}(-x)^k = \binom{-n}{k}x^k$.
 
-Recall that Section 6.3 gave a counting proof of trinomial revision for natural $r$ only, and the polynomial argument extends it. For fixed integers $m$ and $k$, both sides $\binom{r}{m}\binom{m}{k}$ and $\binom{r}{k}\binom{r-k}{m-k}$ are polynomials in $r$. They agree at each natural number $r$, so they agree for every real $r$. The same argument turns the counting proof of the addition formula into a proof for every real $r$. It cannot reach symmetry, $\binom{n}{k} = \binom{n}{n - k}$, because $n$ occurs in the lower index on the right, and that is why symmetry fails for negative $n$.
+The polynomial argument also extends proofs by counting. Section 6.3 gave a counting proof of trinomial revision for natural $r$ only. For fixed integers $m$ and $k$, both sides $\binom{r}{m}\binom{m}{k}$ and $\binom{r}{k}\binom{r-k}{m-k}$ are polynomials in $r$. They agree at each natural number $r$, so they agree for every real $r$. The same argument turns the counting proof of the addition formula into a proof for every real $r$. It cannot reach symmetry, $\binom{n}{k} = \binom{n}{n - k}$, because $n$ occurs in the lower index on the right, and that is why symmetry fails for negative $n$.
 
 ### Examples
 

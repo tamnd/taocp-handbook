@@ -37,7 +37,7 @@ Allow an hour; a prepared reader needs about half that. P2 Ch. 5, on congruences
 
 The exercise gives a formula with cosines for the sum of every $m$th binomial coefficient in a row, the terms $\binom{n}{k}$, $\binom{n}{k+m}$, $\binom{n}{k+2m}$ and so on. Its kind is K1.
 
-Here the marker HM says that the proof needs mathematics from outside the book, in this case complex numbers, and the rating 30 says that it needs both an idea and some work. Average $(1 + \omega)^n$ over the $m$th roots of unity $\omega$: the average keeps exactly the terms whose index has the right residue modulo $m$ and cancels the rest. The cosines then appear when $1 + \omega$ is written in polar form and each root is paired with its complex conjugate.
+Here the marker HM says that the proof needs mathematics from outside the book, in this case complex numbers, and the rating 30 says that it needs both an idea and some work. The idea is to average $(1 + \omega)^n$ over the $m$th roots of unity $\omega$: the average keeps exactly the terms whose index has the right residue modulo $m$ and cancels the rest. The cosines then appear when $1 + \omega$ is written in polar form and each root is paired with its complex conjugate.
 
 Start with the simplest case. With $m = 2$ and $k = 0$ the roots are $1$ and $-1$; adding $(1 + 1)^n$ and $(1 - 1)^n$ and dividing by 2 gives the sum of the even entries of row $n$, namely $2^{n-1}$ for $n \ge 1$. For $m = 3$ and $n = 4$ the three sums are $\binom{4}{0} + \binom{4}{3} = 5$, $\binom{4}{1} + \binom{4}{4} = 5$ and $\binom{4}{2} = 6$, so whatever formula you derive must give 5, 5 and 6 there.
 

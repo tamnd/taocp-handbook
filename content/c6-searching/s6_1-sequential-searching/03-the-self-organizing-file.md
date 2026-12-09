@@ -104,7 +104,7 @@ function find_and_move(K):
     return p
 ```
 
-Let the list be $(d,a,e,b,c)$ and the requests $e,c,e,a$. Request $e$ is found at position $3$ and the list becomes $(e,d,a,b,c)$. Request $c$ is at position $5$ and gives $(c,e,d,a,b)$. Request $e$ is at position $2$ and gives $(e,c,d,a,b)$, and request $a$ is at position $4$ and gives $(a,e,c,d,b)$. The positions $3,5,2,4$ cost $14$ comparisons in all, and the repeated request for $e$ was cheaper the second time, as the rule intends.
+Let the list be $(d,a,e,b,c)$ and the requests $e,c,e,a$. Request $e$ is found at position $3$ and the list becomes $(e,d,a,b,c)$. Request $c$ is at position $5$ and gives $(c,e,d,a,b)$. Request $e$ is at position $2$ and gives $(e,c,d,a,b)$, and request $a$ is at position $4$ and gives $(a,e,c,d,b)$. The positions $3,5,2,4$ cost $14$ comparisons in all, and the repeated request for $e$ was cheaper the second time, because the first one had moved $e$ to the front.
 
 The invariant in the loop is that $\mathit{prev}$ is the record just before $p$, or nil when $p$ is the first record, and that no record ahead of $p$ has the key $K$. It holds at the start, when nothing is ahead of $p$, and a pass keeps it, because the loop advances only past a record whose key differs from $K$. So when the loop stops with $p\ne\mathrm{nil}$, $p$ is the first record with the key $K$, and when it stops with $p=\mathrm{nil}$ the key is absent. The three assignments remove $p$ from its place, since the record before it now points to the one after it, and put it first, and no other record changes its order. The loop stops because $p$ moves down a finite list.
 
