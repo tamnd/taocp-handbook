@@ -3,7 +3,7 @@ title: Involutions and set partitions
 follows: "5.1.4"
 sources: [Knu98, FlSe09, dBr81, GrKn90]
 reads_with: [FlSe09:B.4, dBr81:6, GrKn90:3]
-requires: [P2, P3, P5.4, P5.6, P5.7, P5.10]
+requires: [P2, P3, P5.4, P5.5, P5.6, P5.7, P5.10]
 level: prereq
 kind: prereq
 status: drafted
@@ -18,7 +18,7 @@ An involution is a permutation $\sigma$ with $\sigma\sigma=1$, so every cycle ha
 $$\frac{I_n}{n!}=\sum_{j\ge0}\frac1{(n-2j)!}\cdot\frac1{2^jj!}=[z^n]\,e^{z}e^{z^2/2}=[z^n]\,e^{z+z^2/2}.$$
 The values are $1,1,2,4,10,26,76,232,764,2620,9496$ for $n=0,\ldots,10$, and they satisfy $I_n=I_{n-1}+(n-1)I_{n-2}$ (Theorem P5.6.58; Exercise 1 derives the recurrence from the generating function). The same numbers count the Young tableaux that can be formed with $n$ cells, by the correspondence of TAOCP Section 5.1.4 between permutations and pairs of tableaux of one shape: an involution corresponds to a pair with equal tableaux, so $I_n=\sum_\lambda f^\lambda$, where $f^\lambda$ is the number of tableaux of shape $\lambda$. For $n=4$ the shapes $(4),(3,1),(2,2),(2,1,1),(1^4)$ have $1,3,2,3,1$ tableaux, and the total is $10=I_4$.
 
-Chapter 6 found the size of $I_n$ by the Laplace method, from a real integral whose peak moves with $n$ (Theorem P5.6.61). The generating function gives a second route that needs no such integral. The function $e^{z+z^2/2}$ is $e^h$ with $h=z+\frac12z^2$, and the test for $e^h$ of Section 10.2 applies to it. The function has $a(r)=r+r^2$ and $b(r)=r+2r^2$, so the saddle radius for $n$ is the positive root of $r^2+r=n$.
+Chapters 5 and 6 found the size of $I_n$ by the Laplace method, from a real integral whose peak moves with $n$ (Theorems P5.5.44 and P5.6.61). The generating function gives a second route that needs no such integral. The function $e^{z+z^2/2}$ is $e^h$ with $h=z+\frac12z^2$, and the test for $e^h$ of Section 10.2 applies to it. The function has $a(r)=r+r^2$ and $b(r)=r+2r^2$, so the saddle radius for $n$ is the positive root of $r^2+r=n$.
 
 **Theorem P5.10.12 (involutions).** Let $r_n=\frac{\sqrt{1+4n}-1}2$. Then, as $n\to\infty$,
 $$I_n=\frac{n!\,e^{r_n+r_n^2/2}}{r_n^{\,n}\sqrt{2\pi\,(r_n+2r_n^2)}}\bigl(1+o(1)\bigr)=\frac1{\sqrt2}\Bigl(\frac ne\Bigr)^{n/2}e^{\sqrt n-\frac14}\Bigl(1+\frac7{24\sqrt n}+O\bigl(\tfrac1n\bigr)\Bigr).$$

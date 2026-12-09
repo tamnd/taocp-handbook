@@ -3,7 +3,7 @@ title: Saddle points and the Gaussian estimate
 follows: "5.1.2"
 sources: [Knu98, FlSe09, dBr81, GrKn90]
 reads_with: [FlSe09:B.4, dBr81:6, GrKn90:3]
-requires: [P2, P3, P5.4, P5.7]
+requires: [P2, P3, P5.4, P5.5, P5.7]
 level: prereq
 kind: prereq
 status: drafted
@@ -77,7 +77,7 @@ These two examples show what to look for. Periodicity of the exponents defeats c
 
 ### Proof
 
-The lemma on the mean is a differentiation of the weights, the bound is convexity in $\ln r$, and the Gaussian estimate is the Laplace method on the circle with a third-order Taylor remainder.
+The lemma on the mean is a differentiation of the weights, the bound is convexity in $\ln r$, and the Gaussian estimate is the Laplace method of Theorem P5.5.4 carried over to the circle, where the exponent is complex and its third-order Taylor remainder is bounded by hand.
 
 *Proof of the Lemma (a saddle radius is a mean).* The weights are nonnegative and add to $f(r)/f(r)=1$. Inside the disc of convergence a power series can be differentiated termwise, so $rf'(r)=\sum kf_kr^k$, and dividing by $f(r)$ gives $a=\sum kp_k$. Differentiating $p_k=f_kr^k/f(r)$ gives $rp_k'=kp_k-p_k\,rf'/f=(k-a)p_k$. Hence
 $$b=ra'=\sum_kk\,rp_k'=\sum_kk(k-a)p_k=\sum_k(k-a)^2p_k,$$
