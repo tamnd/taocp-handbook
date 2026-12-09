@@ -105,7 +105,7 @@ The proposition is proved by exhaustion, and its range is part of its statement;
 
 **Primes pass.** Let $n$ be prime, $n - 1 = 2^s d$, and $a$ not divisible by $n$. By Fermat $a^{2^s d} \equiv 1$. Let $r$ be the least index in $0, \dots, s$ with $a^{2^r d} \equiv 1$. If $r = 0$ then $a$ is a strong liar. Otherwise $x = a^{2^{r-1}d}$ has $x^2 \equiv 1$ and $x \not\equiv 1$. In the field $\mathbb{Z}/n$ the polynomial $X^2 - 1 = (X - 1)(X + 1)$ has no other roots, so $x \equiv -1$ with $r - 1 < s$, and $a$ is a strong liar. $\square$
 
-**The bound one half.** A strong liar $a$ has $a^{2^r d} \equiv \pm1$ for some $r < s$ or $a^d \equiv 1$, so some power of $a$ is $\pm1$, and $a$ is a unit. Also $a^{n-1} = (a^{2^r d})^{2^{s-r}} \equiv 1$ because $s - r \ge 1$. So the strong liars lie in the group $F$ of Fermat liars. Find a proper subgroup that contains them, because a proper subgroup has at most half of the elements. The proper subgroup depends on the shape of $n$.
+**The bound one half.** A strong liar $a$ has $a^{2^r d} \equiv \pm1$ for some $r < s$ or $a^d \equiv 1$, so some power of $a$ is $\pm1$, and $a$ is a unit. Also $a^{n-1} = (a^{2^r d})^{2^{s-r}} \equiv 1$ because $s - r \ge 1$. So the strong liars lie in the group $F$ of Fermat liars. It suffices to find a proper subgroup that contains them, since a proper subgroup has at most half of the elements. The proper subgroup depends on the shape of $n$.
 
 If $n = p^e$ with $e \ge 2$, then $b = 1 + p$ is a unit and $b^{n-1} \equiv 1 + (n-1)p \pmod{p^2}$ by the binomial theorem; since $p \nmid n - 1$, this is not $1$ modulo $p^2$, hence not modulo $n$, as $p^2 \mid n$. So $F \ne G$ and the strong liars are in the proper subgroup $F$.
 
