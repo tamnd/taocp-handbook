@@ -22,7 +22,7 @@ Lean: not yet stated in Mathlib.
 
 Parallel arcs matter in the count, as the second digraph below shows: two arcs each way between two vertices already give two circuits.
 
-**Example P8.3.91.** The digraph with the vertices $1, 2, 3$ and the arcs $1\to2$, $2\to3$, $3\to1$ has one Euler circuit, the triangle. The digraph with the vertices $1, 2$ and the arcs $1\to2$ (called $a$ and $b$) and $2\to1$ (called $c$ and $d$) has two Euler circuits: $a, c, b, d$ and $a, d, b, c$.
+**Example P8.3.91.** The digraph with vertices $1, 2, 3$ and arcs $1\to2$, $2\to3$, $3\to1$ has one Euler circuit, the triangle. The digraph with vertices $1, 2$ and arcs $1\to2$ (called $a$ and $b$) and $2\to1$ (called $c$ and $d$) has two Euler circuits: $a, c, b, d$ and $a, d, b, c$.
 
 | arc | tail | head |
 |---|---|---|
@@ -39,7 +39,7 @@ Balance is necessary, and it is nearly sufficient: a balanced digraph may still 
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The idea is to count arc ends in the set $S$ of vertices reachable from a vertex $u$. No arc leaves $S$ by the definition of $S$, and balance will show that no arc enters it either. The sum of $d^+(v)$ over $v \in S$ equals the number of arcs with the tail in $S$, which is the number of arcs inside $S$. The sum of $d^-(v)$ over $v \in S$ is the number of arcs inside $S$ plus the number of arcs that enter $S$. By balance the two sums are equal, so no arc enters $S$. With no arc leaving or entering, $S$ is a union of weak components, and as $G$ is weakly connected, $S = V$. $\square$
+*Proof.* Count arc ends in the set $S$ of vertices reachable from a vertex $u$. No arc leaves $S$ by the definition of $S$, and balance will show that no arc enters it either. The sum of $d^+(v)$ over $v \in S$ equals the number of arcs with the tail in $S$, which is the number of arcs inside $S$. The sum of $d^-(v)$ over $v \in S$ is the number of arcs inside $S$ plus the number of arcs that enter $S$. By balance the two sums are equal, so no arc enters $S$. With no arc leaving or entering, $S$ is a union of weak components, and as $G$ is weakly connected, $S = V$. $\square$
 
 **Example P8.3.94.** The directed triangle is balanced and weakly connected, and it is strongly connected. The digraph with the arcs $1\to2$, $2\to1$, $3\to4$, $4\to3$ is balanced and not weakly connected, so the hypothesis of connection cannot be dropped.
 
@@ -101,7 +101,7 @@ Words give the most important example of a balanced digraph. Fix $k \ge 2$ lette
 
 Lean: not yet stated in Mathlib.
 
-**Example P8.3.106.** The digraph $B(2, 3)$ has the vertices $00, 01, 10, 11$ and the eight arcs below. Its out-degree and in-degree are $2$ at each vertex.
+**Example P8.3.106.** The digraph $B(2, 3)$ has vertices $00, 01, 10, 11$ and the eight arcs below. Its out-degree and in-degree are $2$ at each vertex.
 
 | arc | from | to |
 |---|---|---|
@@ -114,7 +114,7 @@ Lean: not yet stated in Mathlib.
 | 110 | 11 | 10 |
 | 111 | 11 | 11 |
 
-**Example P8.3.107.** The digraph $B(3, 2)$ has the vertices $0, 1, 2$ and the nine arcs $xy$ from $x$ to $y$ for all $x, y$. It is $K_3^*$ with a loop at each vertex.
+**Example P8.3.107.** The digraph $B(3, 2)$ has vertices $0, 1, 2$ and the nine arcs $xy$ from $x$ to $y$ for all $x, y$. It is $K_3^*$ with a loop at each vertex.
 
 **Proposition P8.3.108 (Euler circuits are de Bruijn cycles).** The Euler circuits of $B(k, n)$ correspond one to one to the de Bruijn cycles for the alphabet size $k$ and the block length $n$: the circuit gives the cyclic sequence of the last letters of its arcs, read as a sequence of $k^n$ letters.
 

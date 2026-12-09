@@ -20,7 +20,7 @@ A digraph without a directed cycle describes a set of tasks in which each arc sa
 
 Lean: not yet stated in Mathlib.
 
-**Example P8.3.30.** The digraph $D$ has the vertices $1, \dots, 7$ and the arcs $3\to1$, $6\to1$, $6\to7$, $1\to2$, $7\to2$, $7\to4$, $2\to5$, $4\to5$. It is acyclic. Its sources are $3$ and $6$, and its only sink is $5$.
+**Example P8.3.30.** The digraph $D$ has vertices $1, \dots, 7$ and the arcs $3\to1$, $6\to1$, $6\to7$, $1\to2$, $7\to2$, $7\to4$, $2\to5$, $4\to5$. It is acyclic. Its sources are $3$ and $6$, and its only sink is $5$.
 
 | vertex | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|
@@ -35,7 +35,7 @@ Such a list must begin with a vertex that no arc enters, so the first fact neede
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The idea is to take a longest directed path and show that it cannot be extended. A directed path has no repeated vertex, so it has at most $n$ vertices, and a path of greatest length exists. Let $v_0, \dots, v_k$ be such a path. Suppose that $v_k$ has an out-arc to $u$. If $u = v_i$ for some $i$, the arc closes a directed cycle. Otherwise $v_0, \dots, v_k, u$ is a longer path. Both cases are impossible, so $v_k$ is a sink. The same argument applied to arcs entering $v_0$ shows that $v_0$ is a source. $\square$
+*Proof.* Take a longest directed path and show that it cannot be extended. A directed path has no repeated vertex, so it has at most $n$ vertices, and a path of greatest length exists. Let $v_0, \dots, v_k$ be such a path. Suppose that $v_k$ has an out-arc to $u$. If $u = v_i$ for some $i$, the arc closes a directed cycle. Otherwise $v_0, \dots, v_k, u$ is a longer path. Both cases are impossible, so $v_k$ is a sink. The same argument applied to arcs entering $v_0$ shows that $v_0$ is a source. $\square$
 
 **Example P8.3.33.** In $D$ the longest directed paths have the form $3, 1, 2, 5$ (length $3$) and $6, 7, 4, 5$ (length $3$). They start at a source and end at the sink $5$.
 
@@ -61,7 +61,7 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.3.39.** The proof applied to $D$ removes the source $3$, then the source $6$ of $D - 3$, then the source $1$, and so on, and it gives $3, 6, 1, 7, 2, 4, 5$.
 
-**Example P8.3.40.** A digraph may have many topological orders. The digraph with the vertices $1, 2, 3$ and no arcs has all $6$ lists. The digraph with the arcs $1\to2$, $2\to3$ has one.
+**Example P8.3.40.** A digraph may have many topological orders. The digraph with vertices $1, 2, 3$ and no arcs has all $6$ lists. The digraph with the arcs $1\to2$, $2\to3$ has one.
 
 ### Proof
 
