@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-Most Boolean functions of $n$ variables are shapeless, and the interesting ones come in classes defined by a restriction on the formula or on the set of true points. This section treats four classes. A function is *monotone* if raising an input never lowers the output. It is *Horn* if it has a CNF in which every clause has at most one positive literal, and *quadratic* if it has a CNF in which every clause has at most two literals. It is *self-dual* if complementing all inputs complements the output. Each of the last three has a second description by a closure property of the set $T(f)$ of true points, and the closure property is the form that is easy to test and to count.
+Most Boolean functions of $n$ variables are shapeless, and the interesting ones come in classes defined by a restriction on the formula or on the set of true points. Four of these classes come back again and again in the later chapters. A function is *monotone* if raising an input never lowers the output. It is *Horn* if it has a CNF in which every clause has at most one positive literal, and *quadratic* if it has a CNF in which every clause has at most two literals. It is *self-dual* if complementing all inputs complements the output. Each of the last three has a second description by a closure property of the set $T(f)$ of true points, and the closure property is the form that is easy to test and to count.
 
 Points of $\{0,1\}^n$ are compared and combined place by place. For points $a$ and $b$ write $a \le b$ if $a_i \le b_i$ for all $i$, write $a \wedge b$ for the point with places $a_i \wedge b_i$, and write $a \vee b$ and $\bar a$ in the same way. The *majority* $\langle abc \rangle$ of three points is the point whose $i$-th place is $\mathrm{maj}(a_i, b_i, c_i)$, that is, $(a \wedge b) \vee (a \wedge c) \vee (b \wedge c)$.
 
@@ -38,13 +38,11 @@ Node: none · Lean: not yet stated
 
 **Example P8.6.92.** For $n = 3$ the antichains of the subsets of $\{1,2,3\}$ number $20$, and so $D(3) = 20$. They are the empty antichain (the function $0$), the antichain $\{\emptyset\}$ (the function $1$), the $7$ singletons $\{S\}$ with $S \ne \emptyset$, which give the products $x_S$, and $11$ antichains with two or three members, such as $\{\{1\}, \{2\}\}$ for $x_1 \vee x_2$ and $\{12, 13, 23\}$ for $\mathrm{maj}$.
 
-**Example P8.6.93.** The numbers $D(0), D(1), \dots$ are the Dedekind numbers, $2, 3, 6, 20, 168, 7581, \dots$. Here $D(4) = 168$ and $D(5) = 7581$. A function is monotone exactly when its restrictions $g = f|_{x_1 = 0}$ and $h = f|_{x_1 = 1}$ are monotone with $g \le h$, which gives $D(n) = $ the number of pairs $g \le h$ of monotone functions of $n - 1$ variables and a way to compute the numbers.
+**Example P8.6.93.** The numbers $D(0), D(1), \dots$ are the Dedekind numbers, $2, 3, 6, 20, 168, 7581, \dots$. Here $D(4) = 168$ and $D(5) = 7581$. A function is monotone exactly when its restrictions $g = f|_{x_1 = 0}$ and $h = f|_{x_1 = 1}$ are monotone with $g \le h$. So $D(n)$ is the number of pairs $g \le h$ of monotone functions of $n - 1$ variables, and this gives a way to compute the numbers: the $168^2$ pairs of monotone functions of four variables contain exactly $7581$ pairs with $g \le h$.
 
 Any subset of the $\binom{n}{\lfloor n/2 \rfloor}$ points of weight $\lfloor n/2 \rfloor$ is an antichain, so $D(n) \ge 2^{\binom{n}{\lfloor n/2 \rfloor}}$ (Exercise 8), and this lower bound is close to the truth in the exponent: no simple closed formula is known for $D(n)$.
 
-### The dual
-
-Complementing every input and then the output gives a second function, with a close tie to the first.
+Monotone functions have a second symmetry, and it leads to the next class. Complementing every input and then the output turns a function into another one with a close tie to the first; for a monotone function the new function is again monotone, and the functions that come back to themselves form a class of their own.
 
 **Definition P8.6.94 (dual).** The *dual* of $f$ is $f^d(x_1, \dots, x_n) = \overline{f(\bar x_1, \dots, \bar x_n)}$. A function is *self-dual* if $f^d = f$.
 
@@ -72,7 +70,7 @@ Node: none · Lean: not yet stated
 
 **Example P8.6.100.** A self-dual function is never constant, and of each pair of complementary points exactly one is true. The numbers of monotone self-dual functions for $n = 1, \dots, 5$ are $1, 2, 4, 12, 81$; for $n = 3$ they are $x_1$, $x_2$, $x_3$ and $\mathrm{maj}$.
 
-### Horn and quadratic functions
+The two remaining classes are defined by the shape of a CNF, not by a property of the table, and they are the classes of formulas whose satisfiability is easy to decide. The work is to find the property of the true points that the shape forces, since a CNF of the right shape may be hard to see in a given formula.
 
 **Definition P8.6.101 (Horn and quadratic).** A clause is a *Horn clause* if it has at most one positive literal. A function is *Horn* if it has a CNF whose clauses are all Horn clauses. A function is *quadratic* if it has a CNF whose clauses have at most two literals each.
 
@@ -90,7 +88,7 @@ Node: none · Lean: not yet stated
 
 *Proof.* Suppose first that $f$ is a conjunction of Horn clauses and $a, b \in T(f)$. Let $c$ be a clause of $f$. If $c$ has a negated literal $\bar x_i$ with $a_i = 0$ or $b_i = 0$, then $(a \wedge b)_i = 0$ and $c$ holds at $a \wedge b$. Otherwise both $a$ and $b$ satisfy $c$ by its positive literal $x_j$, which exists, so $a_j = b_j = 1$ and $(a \wedge b)_j = 1$. So $a \wedge b$ satisfies every clause.
 
-Now suppose $T = T(f)$ is closed under $\wedge$. We show that $f$ is the conjunction of those Horn clauses that are implicates of $f$ (clauses $c$ with $f \le c$). Each such clause is implied by $f$, so $f$ lies below the conjunction. Let $q$ be a point that is not in $T$; we find an implicate of this kind that is $0$ at $q$. Let $Q = \{i : q_i = 1\}$ and let $A$ be the set of points $a \in T$ with $a \ge q$.
+Now suppose $T = T(f)$ is closed under $\wedge$. The claim is that $f$ is the conjunction of those Horn clauses that are implicates of $f$ (clauses $c$ with $f \le c$). Each such clause is implied by $f$, so $f$ lies below the conjunction. For the other inequality it is enough to find, for each point $q$ that is not in $T$, a Horn implicate that is $0$ at $q$. Let $Q = \{i : q_i = 1\}$ and let $A$ be the set of points $a \in T$ with $a \ge q$.
 
 If $A$ is empty, the clause $\bigvee_{i \in Q} \bar x_i$ is an implicate: every $a \in T$ has $a \not\ge q$, so $a_i = 0$ for some $i \in Q$. It is a Horn clause with no positive literal, and it is $0$ at $q$.
 
@@ -110,9 +108,9 @@ Node: none · Lean: not yet stated
 
 *Proof.* Suppose $f$ is a conjunction of clauses of at most two literals, and let $a, b, c \in T(f)$, $m = \langle abc \rangle$. A clause with the literals $u$ and $v$ (or one literal, and then take $v = u$): suppose $m$ falsifies it. The literal $u$ is $0$ at $m$, which means it is $0$ at two of the three points $a, b, c$, and likewise $v$ is $0$ at two of them. Two pairs out of three points share a point, and that point falsifies both $u$ and $v$ and so falsifies the clause, but the three points satisfy $f$. This is a contradiction, so $m$ satisfies every clause.
 
-Now suppose $T = T(f)$ is closed under majority. Let $q$ be a point such that every implicate of $f$ with at most two literals is satisfied at $q$; we show that $q \in T$, and then $f$ is the conjunction of its implicates of at most two literals. For a set $S$ of places, call a point $a$ an *agreement* of $q$ on $S$ if $a \in T$ and $a_i = q_i$ for $i \in S$. We prove by induction on $|S|$ that $q$ has an agreement on each set $S$ of places with $|S| \le n$. For $S = \emptyset$ we need $T \ne \emptyset$, and this holds because the empty clause would be an implicate and would be falsified at $q$ otherwise. For $|S| = 1$ and $|S| = 2$: if there were no agreement on $S = \{i, j\}$ then the clause that is false exactly when $x_i = q_i$ and $x_j = q_j$ (with $i = j$ allowed, giving one literal) would be an implicate with at most two literals falsified at $q$, contrary to the choice of $q$. Now let $|S| \ge 3$, and choose three places $i, j, l \in S$. By induction there are agreements $a$ on $S \setminus \{i\}$, $b$ on $S \setminus \{j\}$ and $c$ on $S \setminus \{l\}$. The point $m = \langle abc \rangle$ is in $T$. At a place of $S$ other than $i, j, l$ all three of $a, b, c$ equal $q$. At place $i$ the points $b$ and $c$ equal $q_i$, and the majority is $q_i$; likewise at $j$ and at $l$. So $m$ is an agreement on $S$. For $S$ equal to all places, the agreement is $q$ itself, so $q \in T$. $\square$
+Now suppose $T = T(f)$ is closed under majority. Let $q$ be a point such that every implicate of $f$ with at most two literals is satisfied at $q$. It is enough to show that $q \in T$, for then $f$ is the conjunction of its implicates of at most two literals. The idea is to find true points that agree with $q$ on more and more places, and to let the majority of three such points repair the places where each of them is wrong. For a set $S$ of places, call a point $a$ an *agreement* of $q$ on $S$ if $a \in T$ and $a_i = q_i$ for $i \in S$. The proof goes by induction on $|S|$: $q$ has an agreement on each set $S$ of places. For $S = \emptyset$ this says $T \ne \emptyset$, which holds because the empty clause would be an implicate and would be falsified at $q$ otherwise. For $|S| = 1$ and $|S| = 2$: if there were no agreement on $S = \{i, j\}$ then the clause that is false exactly when $x_i = q_i$ and $x_j = q_j$ (with $i = j$ allowed, giving one literal) would be an implicate with at most two literals falsified at $q$, contrary to the choice of $q$. Now let $|S| \ge 3$, and choose three places $i, j, l \in S$. By induction there are agreements $a$ on $S \setminus \{i\}$, $b$ on $S \setminus \{j\}$ and $c$ on $S \setminus \{l\}$. The point $m = \langle abc \rangle$ is in $T$. At a place of $S$ other than $i, j, l$ all three of $a, b, c$ equal $q$. At place $i$ the points $b$ and $c$ equal $q_i$, and the majority is $q_i$; likewise at $j$ and at $l$. So $m$ is an agreement on $S$. For $S$ equal to all places, the agreement is $q$ itself, so $q \in T$. $\square$
 
-**Example P8.6.108.** The function $\mathrm{maj}$ is quadratic, with the clauses $x_1 \vee x_2$, $x_1 \vee x_3$, $x_2 \vee x_3$; it is not Horn, as shown above. And the function $x_1 \vee x_2$ is quadratic and not Horn.
+**Example P8.6.108.** The function $\mathrm{maj}$ is quadratic, with the clauses $x_1 \vee x_2$, $x_1 \vee x_3$, $x_2 \vee x_3$; it is not Horn, as shown above. The two classes overlap without either containing the other: the function "at most one of $x_1, \dots, x_n$" of Example P8.6.105 is both Horn and quadratic, and the Horn clause $\bar x_1 \vee \bar x_2 \vee x_3$ is not quadratic, since it is true at $100$, $010$ and $111$ and false at their majority $110$.
 
 **Example P8.6.109.** The function that is $1$ when exactly one of $x_1, x_2, x_3$ is $1$ has the true points $001$, $010$, $100$. Their majority is $000$, which is false, so it is not quadratic. Likewise $x_1 \oplus x_2 \oplus x_3$ is not quadratic, since the same three points are among its true points and their majority has even weight.
 
@@ -133,7 +131,7 @@ For $n = 0$ there are $2$ functions, and all are monotone, Horn and quadratic, a
 
 **Example P8.6.110.** For $n = 3$, $256 - 166 = 90$ functions are not quadratic. A function that is not quadratic has three true points whose majority is false. So the table also says that a random function of three variables is quadratic with probability a little under two thirds, and for $n = 4$ with probability $4170 / 65536 \approx 0.064$.
 
-**Example P8.6.111.** A function that is both monotone and Horn is $0$ or a product $x_S$ of variables, since $T(f)$ is closed upward and closed under $\wedge$ and, when nonempty, equals the set of points above its least element. So there are $2^n + 1$ such functions: $3, 5, 9, 17$ for $n = 1, \dots, 4$, which agrees with a direct count. Of the $20$ monotone functions of three variables, $9$ are Horn.
+**Example P8.6.111.** A function that is both monotone and Horn is $0$ or a product $x_S$ of variables, since $T(f)$ is closed upward and closed under $\wedge$ and, when nonempty, equals the set of points above its least element. So there are $2^n + 1$ such functions: $3, 5, 9, 17$ for $n = 1, \dots, 4$. So of the $20$ monotone functions of three variables only $9$ are Horn, and of the $168$ of four variables only $17$: the two closure conditions together leave almost nothing.
 
 ### Exercises
 
@@ -142,7 +140,7 @@ Exercises 1, 2 and 3 apply the definitions to small cases, Exercises 4 and 5 cou
 1. [10] Which of the sixteen functions of two variables are not Horn? Which are not monotone?
 2. [M15] Compute the dual of $\mathrm{ite}(x_1, x_2, x_3)$ and of $x_1 \wedge (x_2 \vee x_3)$, and decide whether each is self-dual.
 3. [M20] Show that the dual of a function given by a DNF with the terms $t_1, \dots, t_m$ is given by the CNF with the clauses $c_1, \dots, c_m$, where $c_k$ is the clause on the same literals as $t_k$, and use this to find a CNF of $\mathrm{maj}$.
-4. [M20] Show that for $n \ge 1$ the number of functions with $f^d = \bar f$ is $2^{2^{n-1}}$ as well. Is there such a function? Describe its truth tables.
+4. [M20] Show that for $n \ge 1$ the number of functions with $f^d = \bar f$ is $2^{2^{n-1}}$ as well. Describe their truth tables, and name the four for $n = 2$.
 5. [M22] Find the twelve monotone self-dual functions of four variables, by describing the minimal true points of each.
 6. [M15] Show that $f$ is Horn if and only if $g(x) = f(\bar x)$ is dual Horn, and conclude that the numbers of Horn and of dual Horn functions of $n$ variables are equal.
 7. [M25] Prove that if $f$ is quadratic (Horn) then each restriction $f|_{x_i = b}$ is quadratic (Horn), and that the converse fails: give a function of three variables with all six restrictions $f|_{x_i = b}$ quadratic that is not quadratic.

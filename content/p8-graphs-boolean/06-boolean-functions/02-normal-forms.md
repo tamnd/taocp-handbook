@@ -64,7 +64,7 @@ Node: none · Lean: not yet stated
 
 *Proof.* By the theorem each function is built from $\wedge$, $\vee$ and $\bar{\ }$ applied to the variables, and a constant is $x \bar x$ or $x \vee \bar x$. It is enough to build these three operations. With $\uparrow$: $\bar x = x \uparrow x$, because $\overline{xx} = \bar x$; $xy = \overline{x \uparrow y} = (x \uparrow y) \uparrow (x \uparrow y)$; and $x \vee y = \overline{\bar x \bar y} = \bar x \uparrow \bar y = (x \uparrow x) \uparrow (y \uparrow y)$. With $\downarrow$ the roles of the two operations exchange: $\bar x = x \downarrow x$, $x \vee y = \overline{x \downarrow y} = (x \downarrow y) \downarrow (x \downarrow y)$ and $xy = \overline{\bar x \vee \bar y} = \bar x \downarrow \bar y = (x \downarrow x) \downarrow (y \downarrow y)$. $\square$
 
-**Example P8.6.38.** The exclusive or needs four nand operations. With $u = x \uparrow y$ the expression $(x \uparrow u) \uparrow (y \uparrow u)$ equals $\overline{\overline{x \bar y} \cdot \overline{\bar x y}} = x \bar y \vee \bar x y$, since $x \uparrow u = \overline{x \overline{xy}} = \overline{x \bar y}$ and in the same way $y \uparrow u = \overline{\bar x y}$.
+**Example P8.6.38.** The construction of the proof is not the cheapest one, and the exclusive or shows how much a direct formula can save: four nand operations build it. With $u = x \uparrow y$ the expression $(x \uparrow u) \uparrow (y \uparrow u)$ equals $\overline{\overline{x \bar y} \cdot \overline{\bar x y}} = x \bar y \vee \bar x y$, since $x \uparrow u = \overline{x \overline{xy}} = \overline{x \bar y}$ and in the same way $y \uparrow u = \overline{\bar x y}$.
 
 **Example P8.6.39.** Not every pair of operations suffices. The operations $\wedge$ and $\vee$ cannot make $\bar x$: a formula built from the variables with $\wedge$ and $\vee$ is $1$ at the point $11 \cdots 1$, while $\bar x$ is $0$ there. Section 6.4 gives the general reason, that these functions are monotone.
 
@@ -170,7 +170,7 @@ The invariant records which entries have been added into $a[k]$ after the bit po
 
 ### Exercises
 
-Exercises 1 to 3 are practice with the forms. Exercises 4 and 7 test the proofs of the ANF theorem and of the corollary on sufficient operations, Exercise 6 shows that the affine functions are the ones that the ANF makes visible, and Exercise 8 is the example to remember: a function with a CNF of $n$ clauses whose DNF and ANF are exponentially long.
+Exercises 1 to 3 are practice with the forms. Exercises 4 and 7 test the proofs of the ANF theorem and of the corollary on sufficient operations, Exercise 6 shows that the affine functions are the ones that the ANF makes visible, and Exercise 8 is the example to remember: a function with a CNF of $m$ clauses whose DNF and ANF are exponentially long in $m$.
 
 1. [10] Write the canonical DNF and the canonical CNF of the function with the table $11010100$.
 2. [M15] How many terms of $n$ variables are there, counting the empty term and not counting the clashing terms? How many of them have exactly $k$ literals?
@@ -179,7 +179,7 @@ Exercises 1 to 3 are practice with the forms. Exercises 4 and 7 test the proofs 
 5. [M20] Show directly, without complementing, that in every CNF of the parity $p$ that has no clause containing both $x_j$ and $\bar x_j$, each clause contains all $n$ variables.
 6. [M25] A function is *affine* when its ANF has degree at most $1$. Show that $f$ is affine if and only if $f(x \oplus y \oplus z) = f(x) \oplus f(y) \oplus f(z)$ for all points $x, y, z$, where $\oplus$ acts bit by bit, and count the affine functions of $B_n$.
 7. [M25] Show that $\{\wedge, \oplus\}$ together with the constant $1$ is enough to build every function of $B_n$, and that $\{\wedge, \oplus\}$ alone is not. Show also that no single function of $B_2$ other than $\uparrow$ and $\downarrow$ is enough.
-8. [M30] Let $f_m = (x_1 \vee x_2)(x_3 \vee x_4) \cdots (x_{2m-1} \vee x_{2m})$ in $2m$ variables. Show that $f_m$ has a CNF of $m$ clauses, that every DNF of $f_m$ has at least $2^m$ terms, and that the ANF of $f_m$ has exactly $3^m$ monomials.
+8. [M30] Split $n = km$ variables into $m$ blocks of $k$ variables each, and let $f_{m,k}$ be the conjunction of the $m$ clauses $c_1, \dots, c_m$, where $c_j$ is the disjunction of the $k$ variables of block $j$. Show that every DNF of $f_{m,k}$ has at least $k^m$ terms, and that the ANF of $f_{m,k}$ has exactly $(2^k - 1)^m$ monomials. Show also that the bound on the DNF is reached, and write the shortest DNF of $f_{2,3}$.
 
 ### Lean
 

@@ -143,12 +143,12 @@ and the inner sum is $(1 - 1)^{|S \setminus Q|}$, which is $0$ unless $Q = S$, w
 
 ### Exercises
 
-Exercises 1 and 3 practise the tables and the laws. Exercise 4 counts the operations that are associative and Exercise 7 counts the functions that treat all variables alike. Exercises 5 and 6 test the Shannon expansion and the way a count of functions is reduced to a count of cofactors, and Exercise 8 reads the count of Theorem P8.6.20 backward.
+Exercises 1 and 3 practise the tables and the laws. Exercise 4 shows that composing an operation with itself never loses a variable that the operation uses, and Exercise 7 counts the functions that treat all variables alike. Exercises 5 and 6 test the Shannon expansion and the way a count of functions is reduced to a count of cofactors, and Exercise 8 reads the count of Theorem P8.6.20 backward.
 
 1. [10] Write the truth table of $(x_1 \vee x_2) \oplus x_3$ and list its true points.
 2. [M15] Show that exactly $\binom{2^n}{2^{n-1}}$ functions of $B_n$ are true at half of the points, and find this number for $n = 2, 3, 4$.
 3. [M20] Use the arithmetic of bits to show that $f \oplus g = (f \vee g) \overline{fg}$, and show that $f \vee gh$ and $(f \vee g)(f \vee h)$ are equal while $f \oplus gh$ and $(f \oplus g)(f \oplus h)$ are not. At which values of the three bits $f$, $g$, $h$ do $f \oplus gh$ and $(f \oplus g)(f \oplus h)$ agree?
-4. [M25] An operation $\circ$ on $\mathbb{B}$ is a function in $B_2$, and it is associative when $(a \circ b) \circ c = a \circ (b \circ c)$ for all bits. Find all the associative operations among the sixteen functions of two variables.
+4. [M22] Write a function of $B_2$ as an operation, $a \circ b$. Show that if $\circ$ is one of the ten functions of two variables that depend on both variables, then $F(x, y, z) = (x \circ y) \circ z$ depends on all three of its variables. What are the essential variables of $F$ for the six other functions?
 5. [M20] Prove the form $f = (x_i \vee f|_{x_i = 0})(\bar x_i \vee f|_{x_i = 1})$ of the Shannon expansion, and show that $\mathrm{ite}(x, h, g) = (\bar x \vee h)(x \vee g)$.
 6. [M20] Show that the number of $f \in B_n$ with $f|_{x_1 = 0} \le f|_{x_1 = 1}$ at every point is $3^{2^{n-1}}$. Here $g \le h$ means $g(x) \le h(x)$ for all $x$.
 7. [M25] A function is *symmetric* when its value depends only on the number of ones in the point. Show that $B_n$ has $2^{n+1}$ symmetric functions, and that all of them except the two constants depend on every variable.
@@ -160,4 +160,4 @@ Mathlib states that the functions from a finite type to a finite type are counte
 
 ### Notes and history
 
-Boole wrote the algebra of logic as an algebra of numbers in 1847 and 1854, and the laws of the theorem are his, with De Morgan's rules of 1847 for the complement. Shannon applied the algebra to switching circuits in 1938, and the expansion bears his name although Boole had it already. The notation $f|_{x_i = b}$ and the word cofactor are common in the literature of logic design. TAOCP treats the sixteen functions of two variables and the laws of their algebra in Section 7.1.1. `CrHa11` Chapter 1 gives the same definitions.
+Boole wrote the algebra of logic as an algebra of numbers in 1847 and 1854, with the rule $x^2 = x$ that the proof of the laws rests on; his sum was defined only for terms that exclude each other, and the inclusive or of law 1 became standard with Jevons in 1864. De Morgan stated his rules for the complement in 1847. Shannon applied the algebra to switching circuits in 1938, and the expansion bears his name although Boole had it already. The notation $f|_{x_i = b}$ and the word cofactor are common in the literature of logic design. TAOCP treats the sixteen functions of two variables and the laws of their algebra in Section 7.1.1. `CrHa11` Chapter 1 gives the same definitions.
