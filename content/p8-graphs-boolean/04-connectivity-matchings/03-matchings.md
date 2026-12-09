@@ -20,7 +20,7 @@ Six workers apply for six jobs, and each worker is fit for some of the jobs. The
 
 Lean: `SimpleGraph.Subgraph.IsMatching` and `SimpleGraph.Subgraph.IsPerfectMatching` (defined in Mathlib).
 
-**Example P8.4.45.** The path with the edges $12, 23, 34, 45, 56$ has the matching $M = \{23, 45\}$, which saturates $2, 3, 4, 5$ and leaves $1$ and $6$ free. It is not maximum, because $\{12, 34, 56\}$ is a perfect matching with $3$ edges. The set $\{12, 23\}$ is not a matching, since the two edges share the vertex $2$.
+**Example P8.4.45.** The path with edges $12, 23, 34, 45, 56$ has the matching $M = \{23, 45\}$, which saturates $2, 3, 4, 5$ and leaves $1$ and $6$ free. It is not maximum, because $\{12, 34, 56\}$ is a perfect matching with $3$ edges. The set $\{12, 23\}$ is not a matching, since the two edges share the vertex $2$.
 
 **Example P8.4.46.** The complete bipartite graph $K_{3,3}$ has $6$ perfect matchings, one for each way to pair the three vertices of one side with the three of the other. The triangle $K_3$ has $3$ matchings with one edge, the empty matching, and no perfect matching, since a perfect matching needs an even number of vertices.
 
@@ -30,7 +30,7 @@ Lean: not yet defined in Mathlib in this form. `SimpleGraph.IsAlternating` state
 
 **Example P8.4.48.** Take the path $1, 2, 3, 4, 5, 6$ and $M = \{23, 45\}$. The whole path is $M$-augmenting: its edges $12, 23, 34, 45, 56$ alternate between outside and inside $M$, and $1$ and $6$ are free. The path $2, 3, 4$ is $M$-alternating, but not augmenting, since its ends are saturated.
 
-**Example P8.4.49.** In the graph with the edges $12, 13, 24, 34, 45$ and the matching $M = \{13, 24\}$ the vertex $5$ is free, and so is no other. An augmenting path needs two free ends and there is only one free vertex, so none exists, and $M$ is maximum: the graph has $5$ vertices and so no matching of $3$ edges.
+**Example P8.4.49.** In the graph with edges $12, 13, 24, 34, 45$ and the matching $M = \{13, 24\}$ the vertex $5$ is free, and so is no other. An augmenting path needs two free ends and there is only one free vertex, so none exists, and $M$ is maximum: the graph has $5$ vertices and so no matching of $3$ edges.
 
 The next theorem says that the augmenting paths are the only obstacle. Flipping the edges along an augmenting path gives a larger matching, and when no augmenting path exists the matching cannot be improved by any means at all. The proof compares two matchings through their symmetric difference.
 
@@ -68,7 +68,7 @@ Lean: not yet defined in Mathlib.
 
 **Example P8.4.57.** Take $X = \{1, 2, 3\}$, $Y = \{a, b\}$ and the edges $1a, 2a, 3a, 3b$ with $M = \{1a, 3b\}$. Then $F = \{2\}$. From $2$ the edge $2a$ is not in $M$, so $a \in Z$. The mate of $a$ is $1$, so $1 \in Z$. From $1$ the only edge is $1a$, which is in $M$. So $Z = \{2, a, 1\}$.
 
-**Example P8.4.58.** For the matching $M = \{1a, 2b\}$ of the graph with the edges $1a, 1b, 2b, 3b$ on $X = \{1, 2, 3\}$ and $Y = \{a, b\}$ the set $F$ is $\{3\}$. The edge $3b$ is not in $M$, so $b \in Z$, and the mate of $b$ is $2$, so $2 \in Z$. The vertex $2$ has no edge outside $M$, so the search ends with $Z = \{3, b, 2\}$.
+**Example P8.4.58.** For the matching $M = \{1a, 2b\}$ of the graph with edges $1a, 1b, 2b, 3b$ on $X = \{1, 2, 3\}$ and $Y = \{a, b\}$ the set $F$ is $\{3\}$. The edge $3b$ is not in $M$, so $b \in Z$, and the mate of $b$ is $2$, so $2 \in Z$. The vertex $2$ has no edge outside $M$, so the search ends with $Z = \{3, b, 2\}$.
 
 **Lemma P8.4.59 (alternating reachability).** Let $G$ be bipartite, $M$ a matching, $F$ the free vertices of $X$ and $Z$ as above.
 
@@ -94,9 +94,9 @@ Node: none · Lean: `SimpleGraph.exists_isMatching_of_forall_ncard_le`, from Mat
 
 *Proof.* Let $M$ saturate $X$ and let $A \subseteq X$. The mates of the vertices of $A$ are different and lie in $N(A)$, so $|N(A)| \ge |A|$. Conversely let $|N(A)| \ge |A|$ for each $A \subseteq X$, and let $M$ be a maximum matching. Suppose that $M$ does not saturate $X$, so $F \ne \emptyset$. By Berge's theorem there is no $M$-augmenting path, so by part 2 of the lemma no vertex of $Y \cap Z$ is free. By part 3, with $A = X \cap Z$, $N(A) = Y \cap Z$ and $|N(A)| = |A| - |F| < |A|$, which contradicts the hypothesis. So $M$ saturates $X$. $\square$
 
-**Example P8.4.63.** The graph with the edges $1a, 2a, 3a, 3b$ on $X = \{1, 2, 3\}$ and $Y = \{a, b\}$ has no matching that saturates $X$, and the set $A = \{1, 2, 3\}$ has $N(A) = \{a, b\}$ with $2 < 3$. The set $A = \{1, 2\}$, with $N(A) = \{a\}$, is a smaller violation.
+**Example P8.4.63.** The graph with edges $1a, 2a, 3a, 3b$ on $X = \{1, 2, 3\}$ and $Y = \{a, b\}$ has no matching that saturates $X$, and the set $A = \{1, 2, 3\}$ has $N(A) = \{a, b\}$ with $2 < 3$. The set $A = \{1, 2\}$, with $N(A) = \{a\}$, is a smaller violation.
 
-**Example P8.4.64.** For the graph with the edges $1a, 1b, 2b, 2c, 3c, 3a$ on $X = \{1, 2, 3\}$ and $Y = \{a, b, c\}$, a $6$-cycle, each single vertex has $2$ neighbours, each pair has $3$, and the whole set has $3$. Hall's condition holds, and $\{1a, 2b, 3c\}$ is a perfect matching.
+**Example P8.4.64.** For the graph with edges $1a, 1b, 2b, 2c, 3c, 3a$ on $X = \{1, 2, 3\}$ and $Y = \{a, b, c\}$, a $6$-cycle, each single vertex has $2$ neighbours, each pair has $3$, and the whole set has $3$. Hall's condition holds, and $\{1a, 2b, 3c\}$ is a perfect matching.
 
 **Theorem P8.4.65 (König).** Let $G$ be bipartite. The largest size of a matching equals the smallest size of a vertex cover.
 
@@ -106,7 +106,7 @@ Node: none · Lean: not yet stated
 
 **Example P8.4.66.** The path $1, 2, 3, 4, 5, 6$ is bipartite and has the maximum matching $\{12, 34, 56\}$ with $3$ edges, and the vertex cover $\{2, 4, 6\}$ with $3$ vertices.
 
-**Example P8.4.67.** The graph with the edges $1a, 1b, 2a, 3a, 4c, 4d$ on $X = \{1, 2, 3, 4\}$ and $Y = \{a, b, c, d\}$ has the maximum matching $\{1b, 2a, 4c\}$ of size $3$ and the vertex cover $\{a, 1, 4\}$ of size $3$. The pair $2, 3$ has the one neighbour $a$, so no matching saturates $X$.
+**Example P8.4.67.** The graph with edges $1a, 1b, 2a, 3a, 4c, 4d$ on $X = \{1, 2, 3, 4\}$ and $Y = \{a, b, c, d\}$ has the maximum matching $\{1b, 2a, 4c\}$ of size $3$ and the vertex cover $\{a, 1, 4\}$ of size $3$. The pair $2, 3$ has the one neighbour $a$, so no matching saturates $X$.
 
 The theorems give, almost for free, an algorithm: search for an augmenting path, and when none exists the same search gives the cover that proves the matching to be maximum.
 
