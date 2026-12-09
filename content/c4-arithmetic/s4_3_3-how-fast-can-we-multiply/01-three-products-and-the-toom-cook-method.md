@@ -57,7 +57,7 @@ Three products for two halves is the case $r=1$ of a family. The next theorem ta
 
 Node: Theorem 4.3.3A · Lean: not yet stated
 
-The idea of the proof is that $r+1$ pieces cost $2r+1$ products, so the recursion divides the length by $r+1$ and makes $2r+1$ calls, with exponent $\log_{r+1}(2r+1)$, which is less than $1+\log_{r+1}2$ and tends to $1$.
+Cutting into $r+1$ pieces costs $2r+1$ products, so the recursion divides the length by $r+1$ and makes $2r+1$ calls, with exponent $\log_{r+1}(2r+1)$, which is less than $1+\log_{r+1}2$ and tends to $1$.
 
 *Proof.* Fix $r\ge1$. Cut $u$ and $v$ into $r+1$ pieces of $n$ bits each, $u=U(2^n)$ and $v=V(2^n)$ with $U(x)=\sum_{i\le r}U_ix^i$ and $V(x)=\sum_{i\le r}V_ix^i$. The product $W=UV$ has degree $2r$, and $uv=W(2^n)$. The $2r+1$ values $W(j)=U(j)V(j)$, $j=0,\ldots,2r$, determine the coefficients of $W$ as a fixed linear combination with rational coefficients, since the Vandermonde matrix of the nodes $0,\ldots,2r$ is invertible. For fixed $r$ this combination, and the evaluation of $U(j)$ and $V(j)$, need a number of operations proportional to $n$. The values $U(j)$ and $V(j)$ have at most $n+t$ bits, where $t$ depends on $r$ only. A product of $(n+t)$-bit numbers is one product of $n$-bit numbers plus products of $t$-bit by $n$-bit numbers, which cost $O(n)$ for fixed $t$. So $T((r+1)n)\le(2r+1)T(n)+cn$ for a constant $c$ that depends on $r$.
 
@@ -166,7 +166,7 @@ If all coefficients of $W$ are nonnegative, so are all the numbers in phase 2, w
 
 Phase 1 makes $m(m-1)/2$ subtractions and exact divisions by the small number $j$. Phase 2 makes $m(m-1)/2$ multiplications by a small number $i$ and as many additions. For fixed $m$ this is $O(m^2)$ operations on numbers of the size of the values.
 
-To see the whole method at work, take $u=2718=(1010\,1001\,1110)_2$ and $v=3141=(1100\,0100\,0101)_2$, cut into pieces of $q=4$ bits, so $U(x)=10x^2+9x+14$ and $V(x)=12x^2+4x+5$. The values $U(0),\ldots,U(4)=14,33,72,131,210$ and $V(0),\ldots,V(4)=5,21,61,125,213$ give $W(0),\ldots,W(4)=70,693,4392,16375,44730$. The run above gives the coefficients, and $\sum c_i16^i=70+1616+65024+606208+7864320=8537238=2718\cdot3141$.
+For example, take $u=2718=(1010\,1001\,1110)_2$ and $v=3141=(1100\,0100\,0101)_2$, cut into pieces of $q=4$ bits, so $U(x)=10x^2+9x+14$ and $V(x)=12x^2+4x+5$. The values $U(0),\ldots,U(4)=14,33,72,131,210$ and $V(0),\ldots,V(4)=5,21,61,125,213$ give $W(0),\ldots,W(4)=70,693,4392,16375,44730$. The run above gives the coefficients, and $\sum c_i16^i=70+1616+65024+606208+7864320=8537238=2718\cdot3141$.
 
 **Algorithm C4.4.3.3.8 (the recursive Toom-Cook product with growing splitting).** Input: $n$-bit numbers $u,v$. Output: $uv$. The algorithm works with two sequences defined by $Q_0=Q_1=4$, $R_0=R_1=2$, and for $k\ge1$: $Q_{k+1}=Q_k+R_k$ and $R_k=\lfloor\sqrt{Q_k}\rfloor$ (so $R_{k+1}=\lfloor\sqrt{Q_{k+1}}\rfloor$). Put $q_k=2^{Q_k}$ and $r_k=2^{R_k}$. Then $q_{k+1}=r_kq_k$ for $k\ge1$.
 

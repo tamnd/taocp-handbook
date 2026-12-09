@@ -127,7 +127,7 @@ Each product carries a factor $1+\delta_j$ with $|\delta_j|<\tfrac12\epsilon_0$,
 
 For $b=10$ and $p=4$, $\epsilon_0=0.001$ and $2\epsilon_0/(1-\tfrac12\epsilon_0)^2=0.0020020015\ldots$, so the two products of three numbers satisfy $\approx$ with $\epsilon=0.002003$, about two units in the last place.
 
-The rest of the section is about sums, where the error is not only small but can be computed. The tool is a lemma about numbers that are close to a multiple of a power of $b$.
+The rest of the section is about sums, where the error is small and can also be computed exactly. The tool is a lemma about numbers that are close to a multiple of a power of $b$.
 
 **Lemma C4.4.2.2.10 (tails and the error of a sum, TAOCP Lemma 4.2.2T).** Call $t$ a tail of $x$ modulo $b^e$ if $t\equiv x\pmod{b^e}$ and $|t|\le\tfrac12b^e$ (eq. (44) of the book). (a) If $x\in F$ and $t$ is a tail of $x$ modulo some $b^e$, then $x-t\in F$, so $x\ominus t=x-t$. (b) If $u,v\in F$ then $u+v-(u\oplus v)\in F$.
 

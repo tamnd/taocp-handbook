@@ -41,7 +41,7 @@ Take $b=10$ and $n=3$. For $V=665$ and $U=5000$ the places of $U$ are $u_3u_2u_1
 
 Node: Theorem 4.3.1A · Lean: `TAOCP.S4_3_1.quot_le_qhat`
 
-The idea is that replacing $U$ by its leading places and $V$ by its leading place can only make the quotient larger. The proof is by contradiction, where the book bounds $u-\hat qv$ from above directly with the same two facts.
+Replacing $U$ by its leading places and $V$ by its leading place can only make the quotient larger. The proof is by contradiction, where the book bounds $u-\hat qv$ from above directly with the same two facts.
 
 *Proof.* If $\hat q=b-1$, then $q\le b-1=\hat q$. Otherwise $\hat q=\lfloor x/w\rfloor$. Suppose $q\ge\hat q+1$. Then $U\ge(\hat q+1)V\ge(\hat q+1)\,w\,b^{n-1}$. Also $U<(x+1)b^{n-1}$, since $x=\lfloor U/b^{n-1}\rfloor$. Together, $(\hat q+1)w<x+1$, so $(\hat q+1)w\le x$ and $\hat q+1\le x/w$. Since $\hat q+1$ is an integer, $\hat q+1\le\lfloor x/w\rfloor=\hat q$, a contradiction. $\square$
 
@@ -109,7 +109,7 @@ for j from m down to 0:
 r <- (u'[n-1] ... u'[0]) / d       # exact short division
 ```
 
-The first run shows the test with the second place at work. Take $b=10$, $u=10000$ and $v=133$, so $m=2$ and $n=3$. Then $d=\lfloor10/2\rfloor=5$, $u'=050000$ (places $u'_5\ldots u'_0=0,5,0,0,0,0$) and $v'=665$.
+The first run applies the test to the second place. Take $b=10$, $u=10000$ and $v=133$, so $m=2$ and $n=3$. Then $d=\lfloor10/2\rfloor=5$, $u'=050000$ (places $u'_5\ldots u'_0=0,5,0,0,0,0$) and $v'=665$.
 
 | $j$ | window | $x$ | first $\hat q$, $\hat r$ | test $\hat q\cdot6>10\hat r+u'_{j+1}$ | final $\hat q$ | window minus $\hat q\cdot665$ |
 |---|---|---|---|---|---|---|

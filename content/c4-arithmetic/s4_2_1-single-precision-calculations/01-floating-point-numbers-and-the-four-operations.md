@@ -220,7 +220,7 @@ Take $b=100$ and $q=50$. Let ACC hold $u=+\,51\,25\,00\,00\,00$, the value $25$,
 
 FMUL takes $27u$ up to the jump to NORM. FDIV takes $33u$ when $|f_u|<|f_v|$ and $36u$ otherwise. With NORM in its common case of $15u$, a product costs $42u$ and a quotient $48u$ or $51u$. A product can add $7u$ for its one shift to the left and $5u$ or $6u$ for a round-up, and a quotient never shifts in NORM. The built-in FMUL and FDIV of the floating point attachment of MIX take $9u$ and $11u$.
 
-Most errors in floating point routines are not wrong formulas but small lapses in the order of the steps. Seven of them recur, and each has a reason.
+Most errors in floating point routines are small lapses in the order of the steps. Seven of them recur, and each has a reason.
 
 *The sign gets lost.* A shift that passes the sign, or a zero result with the wrong sign, can reverse a result. Exercise 4.2.1-6 asks for the sign of a zero sum in MIX.
 
@@ -264,7 +264,7 @@ Start with the three drills: Exercise 4.2.1-1 writes two physical constants as n
 
 ### Lean
 
-Nothing in this section has a Lean statement, and no floating point number is defined in the Lean project. The results above rest on the proofs and on the exact enumeration of small formats, not on a proof assistant, so a reader who wants machine-checked floating point must look elsewhere.
+Nothing in this section has a Lean statement, and no floating point number is defined in the Lean project. The results above rest on the proofs and on the exact enumeration of small formats, so a reader who wants machine-checked floating point must look elsewhere.
 
 ### Notes and history
 
