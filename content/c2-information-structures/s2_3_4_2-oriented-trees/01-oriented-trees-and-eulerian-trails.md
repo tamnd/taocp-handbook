@@ -31,7 +31,7 @@ A game of patience gives the tree a use outside graph theory. In the game of clo
 
 ### Definitions, results and proofs
 
-The examples of this chapter use one directed graph $D$. It has the vertices $a, b, c, d$ and the seven arcs $ab$, $bc$, $ca$, $bd$, $db$, $cd$, $dc$, where $xy$ is the arc from $x$ to $y$. The out-lists are these.
+The examples of this chapter use one directed graph $D$. It has vertices $a, b, c, d$ and the seven arcs $ab$, $bc$, $ca$, $bd$, $db$, $cd$, $dc$, where $xy$ is the arc from $x$ to $y$. The out-lists are these.
 
 ```text
 a : b
@@ -72,7 +72,7 @@ Node: 2.3.4.2-res-root · Lean: not yet stated
 
 Condition (c) is not needed when the cycles are excluded, and the lemma is the tool for showing that a set of arcs is a tree; the proof of Lemma E uses it. In $D$ take the choice $bd$, $ca$, $db$ for $b, c, d$. The vertices $b$ and $d$ form the oriented cycle $(bd, db)$, so the lemma does not apply, and the graph is not a tree: from $b$ one never reaches $a$. With $bd$, $ca$, $dc$ instead there is no oriented cycle, and the lemma says that it is a tree, which agrees with the list above.
 
-*Proof.* The idea is that a finite graph with one arc out of each vertex cannot wander forever without repeating a vertex. Take a vertex $V_0 \ne R$ and put $V_{k+1} = \operatorname{fin}(e[V_k])$ as long as $V_k \ne R$. If $R$ is never met, then since the graph is finite two of the $V_k$ are equal. Take the first repetition $V_i = V_j$ with $i < j$. The arcs $e[V_i], \ldots, e[V_{j-1}]$ have different initial vertices and different final vertices, and they close up, so they form an oriented cycle. This is not possible. So some $V_k$ is $R$, and the arcs $e[V_0], \ldots, e[V_{k-1}]$ form an oriented path to $R$. $\square$
+*Proof.* A finite graph with one arc out of each vertex cannot wander forever without repeating a vertex. Take a vertex $V_0 \ne R$ and put $V_{k+1} = \operatorname{fin}(e[V_k])$ as long as $V_k \ne R$. If $R$ is never met, then since the graph is finite two of the $V_k$ are equal. Take the first repetition $V_i = V_j$ with $i < j$. The arcs $e[V_i], \ldots, e[V_{j-1}]$ have different initial vertices and different final vertices, and they close up, so they form an oriented cycle. This is not possible. So some $V_k$ is $R$, and the arcs $e[V_0], \ldots, e[V_{k-1}]$ form an oriented path to $R$. $\square$
 
 How do free trees and oriented trees relate? The next theorem says that they carry the same information, apart from the choice of a root.
 
@@ -82,7 +82,7 @@ Node: 2.3.4.2-res-orient · Lean: `SimpleGraph.IsTree`, from Mathlib; the statem
 
 Part (1) says that an oriented tree is a free tree with a mark, and part (2) says that the mark is the root and that the direction of each arc follows from it. So the free trees with $n$ vertices and the oriented trees with $n$ vertices differ by the $n$ roots to choose.
 
-Take the free tree on the vertices $1, \ldots, 7$ with the edges $13$, $23$, $37$, $24$, $25$, $56$. With the root $3$ the arcs go $1 \to 3$, $7 \to 3$, $2 \to 3$, $4 \to 2$, $5 \to 2$, $6 \to 5$. With the root $6$ the arcs of the path $3, 2, 5, 6$ turn around, and the arcs $1 \to 3$, $7 \to 3$, $4 \to 2$ stay.
+Take the free tree on the vertices $1, \ldots, 7$ with edges $13$, $23$, $37$, $24$, $25$, $56$. With the root $3$ the arcs go $1 \to 3$, $7 \to 3$, $2 \to 3$, $4 \to 2$, $5 \to 2$, $6 \to 5$. With the root $6$ the arcs of the path $3, 2, 5, 6$ turn around, and the arcs $1 \to 3$, $7 \to 3$, $4 \to 2$ stay.
 
 ```text
 root 3:           root 6:
@@ -123,7 +123,7 @@ Node: Lemma 2.3.4.2E · Lean: not yet stated
 
 The tree depends on the trail: different trails of one graph can give different trees, and by Theorem D below each tree comes from some trail. The trail $(ab, bd, dc, cd, db, bc, ca)$ of $D$ has $R = a$. The last arc out of $b$ is $bc$ in position 6, the last out of $c$ is $ca$ in position 7, and the last out of $d$ is $db$ in position 5. The tree is $\{bc, ca, db\}$, the chain of the example above.
 
-*Proof.* The idea is that along tree arcs the position in the trail only increases, which rules out a cycle. Each vertex $V \ne R$ has an arc out, since it is not isolated and the graph is balanced, so $e[V]$ exists and (a) holds. No arc of the tree leaves $R$, which is (b). Let $e[V] = e_j$ and $V' = \operatorname{fin}(e_j) \ne R$. The trail goes on after $e_j$, since $j < m$ when the final vertex is not $R$. It leaves $V'$ later, so the last exit of $V'$ is $e[V'] = e_{j'}$ with $j' > j$. Along any oriented walk of tree arcs the positions rise, so there is no oriented cycle. The lemma on cycles gives the tree. $\square$
+*Proof.* Along tree arcs the position in the trail only increases, which rules out a cycle. Each vertex $V \ne R$ has an arc out, since it is not isolated and the graph is balanced, so $e[V]$ exists and (a) holds. No arc of the tree leaves $R$, which is (b). Let $e[V] = e_j$ and $V' = \operatorname{fin}(e_j) \ne R$. The trail goes on after $e_j$, since $j < m$ when the final vertex is not $R$. It leaves $V'$ later, so the last exit of $V'$ is $e[V'] = e_{j'}$ with $j' > j$. Along any oriented walk of tree arcs the positions rise, so there is no oriented cycle. The lemma on cycles gives the tree. $\square$
 
 Conversely, every tree can be the tree of a trail, and the proof builds the trail.
 
@@ -133,7 +133,7 @@ Node: Theorem 2.3.4.2D · Lean: not yet stated
 
 Rule (ii) says that at each vertex the tree arc is used last, and rule (iii) says that the walk stops only when it is stuck. Such a walk always exists, because at a vertex with unused arcs either one of them is not the tree arc, or the tree arc is the only one left. The theorem says that it never stops early. In $D$ take the tree $\{bc, ca, db\}$ with root $a$ and the start arc $ab$. At $b$ the arcs are $bc$ (the tree arc) and $bd$, so $bd$ comes first. Then $dc$ comes at $d$, then $cd$ at $c$, and now $db$ is the only unused arc at $d$, so it is taken. The walk is $(ab, bd, dc, cd, db, bc, ca)$, and it uses all 7 arcs.
 
-*Proof.* The idea is that an unused arc would lead, along tree arcs, to an unused arc at the root, which the stopping rule forbids. The walk stops at a vertex with all arcs out of it used. By the argument of Theorem G this vertex is $\operatorname{init}(e_1) = R$, and $P$ is closed. Suppose an arc $e$ is not in $P$, and put $V = \operatorname{fin}(e)$. The closed walk $P$ uses as many arcs into $V$ as out of $V$. The arc $e$ is an unused arc into $V$, so by balance some arc out of $V$ is also unused. If $V \ne R$, then $e[V]$ is unused: if it were used as $e_j$, rule (ii) would say that all other arcs out of $V$ were used before $e_j$. So $e[V]$ is an unused arc, and its final vertex plays the part of $V$. The path of tree arcs leads to $R$ in a finite number of steps. Then $R$ has an unused arc out of it, which contradicts (iii). $\square$
+*Proof.* An unused arc would lead, along tree arcs, to an unused arc at the root, which the stopping rule forbids. The walk stops at a vertex with all arcs out of it used. By the argument of Theorem G this vertex is $\operatorname{init}(e_1) = R$, and $P$ is closed. Suppose an arc $e$ is not in $P$, and put $V = \operatorname{fin}(e)$. The closed walk $P$ uses as many arcs into $V$ as out of $V$. The arc $e$ is an unused arc into $V$, so by balance some arc out of $V$ is also unused. If $V \ne R$, then $e[V]$ is unused: if it were used as $e_j$, rule (ii) would say that all other arcs out of $V$ were used before $e_j$. So $e[V]$ is an unused arc, and its final vertex plays the part of $V$. The path of tree arcs leads to $R$ in a finite number of steps. Then $R$ has an unused arc out of it, which contradicts (iii). $\square$
 
 Lemma E and Theorem D match trails with trees, so the next question is how many trails there are.
 
@@ -141,7 +141,7 @@ Lemma E and Theorem D match trails with trees, so the next question is how many 
 
 Node: 2.3.4.2-res-count · Lean: not yet stated
 
-If a trail and its rotations are seen as one trail, the factor $m$ goes away. The factor $\prod_V (\sigma_V - 1)!$ appears for each tree: one trail for each way to order the non-tree arcs at each vertex. In $D$ there are $t = 3$ trees for each root, and the out-degrees are $1, 2, 2, 2$, so $\prod (\sigma - 1)! = 1$ and the number of trails is $7 \times 3 \times 1 = 21$. A second graph has the vertices $0, 1$ and the four arcs $00$, $01$, $10$, $11$. It has one tree for each root and $\sigma = 2, 2$, so $4 \times 1 \times 1 = 4$ trails, the four rotations of the cycle that spells $0011$. For the graph of the strings of $3$ bits (4 vertices, 8 arcs) each vertex has $\sigma = 2$ and there are $t = 2$ trees for each root, so the count is $8 \times 2 = 16$: these are the $8$ rotations of each of the two cycles of bits $00010111$ and $00011101$ in which every string of $3$ bits appears once.
+If a trail and its rotations are seen as one trail, the factor $m$ goes away. The factor $\prod_V (\sigma_V - 1)!$ appears for each tree: one trail for each way to order the non-tree arcs at each vertex. In $D$ there are $t = 3$ trees for each root, and the out-degrees are $1, 2, 2, 2$, so $\prod (\sigma - 1)! = 1$ and the number of trails is $7 \times 3 \times 1 = 21$. A second graph has vertices $0, 1$ and the four arcs $00$, $01$, $10$, $11$. It has one tree for each root and $\sigma = 2, 2$, so $4 \times 1 \times 1 = 4$ trails, the four rotations of the cycle that spells $0011$. For the graph of the strings of $3$ bits (4 vertices, 8 arcs) each vertex has $\sigma = 2$ and there are $t = 2$ trees for each root, so the count is $8 \times 2 = 16$: these are the $8$ rotations of each of the two cycles of bits $00010111$ and $00011101$ in which every string of $3$ bits appears once.
 
 *Proof.* The idea is a bijection between trails that start with a fixed arc and pairs of a tree and an order of the arcs at each vertex. Fix the arc $e_1$ with $\operatorname{init}(e_1) = R$. Take an Eulerian trail that starts with $e_1$. By Lemma E, the last exits form a tree $T$ with root $R$. For each vertex, the trail uses its arcs out in some order. At $V \ne R$ the tree arc $e[V]$ is the last in this order, and the other $\sigma_V - 1$ arcs come before it in any order. At $R$ the arc $e_1$ is first and the other $\sigma_R - 1$ arcs come in any order. So the trail gives a tree and an order at each vertex, with $\prod (\sigma_V - 1)!$ choices of the orders for a fixed tree.
 
@@ -163,7 +163,7 @@ $$
 
 This agrees with the three trees found above, and the determinants for the roots $b$, $c$ and $d$ are also $3$.
 
-*Proof.* The proof expands the determinant row by row, so that each term is a choice of one arc out of each vertex, and then shows that only the trees survive. The row $i$ of $A_0$ is the sum, over the arcs $e$ out of $V_i$ that are not loops, of a row $u_e$ with $+1$ in column $i$ and $-1$ in column $j$ where $V_j = \operatorname{fin}(e)$ (and no $-1$ if $j = 0$). The determinant is linear in each row. So $\det A_0$ is the sum, over the choices $f$ of one such arc out of each of $V_1, \ldots, V_n$, of the determinant of the matrix with the rows $u_{f(i)}$.
+*Proof.* The proof expands the determinant row by row, so that each term is a choice of one arc out of each vertex, and then shows that only the trees survive. The row $i$ of $A_0$ is the sum, over the arcs $e$ out of $V_i$ that are not loops, of a row $u_e$ with $+1$ in column $i$ and $-1$ in column $j$ where $V_j = \operatorname{fin}(e)$ (and no $-1$ if $j = 0$). The determinant is linear in each row. So $\det A_0$ is the sum, over the choices $f$ of one such arc out of each of $V_1, \ldots, V_n$, of the determinant of the matrix with rows $u_{f(i)}$.
 
 If the choice has an oriented cycle, the rows of the vertices on the cycle add up to zero, since each column of the cycle gets $+1$ and $-1$. The determinant is $0$. If the choice has no oriented cycle, it satisfies (a) and (b) with root $V_0$, so by the lemma on cycles it is an oriented tree. Then the matrix is $I - P$ where $P$ has a $1$ in the position $(i, j)$ when $f(i)$ ends at $V_j \ne V_0$. Order the vertices by the distance to the root, from the farthest. Then $P$ has only entries above the diagonal, and $\det(I - P) = 1$. Each oriented tree with root $V_0$ comes from exactly one choice, and a loop is never in a tree. So $\det A_0$ counts the trees. $\square$
 

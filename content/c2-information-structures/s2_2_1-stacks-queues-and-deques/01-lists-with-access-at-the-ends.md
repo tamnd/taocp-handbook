@@ -43,7 +43,7 @@ Node: 2.2.1-def-stack · Lean: not yet stated
 
 The words describe which operations the program may use, not how the list sits in memory. A stack kept in an array and a stack kept as a chain of nodes are the same stack, as long as the same operations give the same results. The rule on reading is weaker than the rule on changes: a program may look at an end item without removing it, and some programs look further in.
 
-To see the difference between a stack and a queue, let a list hold $5, 8, 2$ from the left. As a stack with its top at the left end, a deletion gives $5$ and leaves $8, 2$; as a queue with its front at the left end, a deletion also gives $5$. If the rear of the queue is at the right end, an insertion of $9$ gives $5, 8, 2, 9$, while the insertion of $9$ on the stack gives $9, 5, 8, 2$. So the two lists differ in the place of an insertion, not in the place of a deletion.
+To see the difference between a stack and a queue, let a list hold $5, 8, 2$ from the left. As a stack with its top at the left end, a deletion gives $5$ and leaves $8, 2$; as a queue with its front at the left end, a deletion also gives $5$. If the rear of the queue is at the right end, an insertion of $9$ gives $5, 8, 2, 9$, while the insertion of $9$ on the stack gives $9, 5, 8, 2$. So the two lists differ in the place of an insertion.
 
 Each list needs words for its ends, and the next definition supplies them.
 
@@ -98,7 +98,7 @@ By the previous theorem, $a_n$ is the number of admissible words, so the proof c
 
 For $n = 3$ the formula gives $\frac{1}{4}\binom{6}{3} = \frac{20}{4} = 5$. The five admissible words are SSSXXX, SSXSXX, SSXXSX, SXSSXX and SXSXSX, and they give the orders $321$, $231$, $213$, $132$ and $123$. The order $312$ is the only order of $1, 2, 3$ that the stack cannot make. For $n = 4$ the formula gives $\frac{70}{5} = 14$ of the $24$ orders.
 
-*Proof.* The idea is to count the words that are not admissible by a reflection. There are $\binom{2n}{n}$ words with $n$ letters S and $n$ letters X. An inadmissible word has a first place where the counter $S - X$ is $-1$. Swap S and X in all letters up to and including that place. The prefix had one more X than S, so the new prefix has one more S than X, and the whole word gets $n + 1$ letters S and $n - 1$ letters X. Conversely, take a word with $n + 1$ letters S and $n - 1$ letters X. Its counter goes from $0$ to $2$ in steps of $1$, so it has a first place where the counter is $+1$. Swap the letters up to that place, and the counter at that place becomes $-1$ for the first time. The two maps undo each other. So the number of inadmissible words is $\binom{2n}{n+1} = \binom{2n}{n} \cdot \frac{n}{n+1}$, and
+*Proof.* Count the words that are not admissible by a reflection. There are $\binom{2n}{n}$ words with $n$ letters S and $n$ letters X. An inadmissible word has a first place where the counter $S - X$ is $-1$. Swap S and X in all letters up to and including that place. The prefix had one more X than S, so the new prefix has one more S than X, and the whole word gets $n + 1$ letters S and $n - 1$ letters X. Conversely, take a word with $n + 1$ letters S and $n - 1$ letters X. Its counter goes from $0$ to $2$ in steps of $1$, so it has a first place where the counter is $+1$. Swap the letters up to that place, and the counter at that place becomes $-1$ for the first time. The two maps undo each other. So the number of inadmissible words is $\binom{2n}{n+1} = \binom{2n}{n} \cdot \frac{n}{n+1}$, and
 $$a_n = \binom{2n}{n} - \binom{2n}{n+1} = \binom{2n}{n}\left(1 - \frac{n}{n+1}\right) = \frac{1}{n+1}\binom{2n}{n}. \quad \square$$
 
 Counting says how many orders there are; the next theorem says which they are, by a pattern that the forbidden orders contain.
@@ -143,7 +143,7 @@ The orders $4132$ and $4213$ show that the two restricted deques have different 
 
 ### Algorithms and programs
 
-The theorem on the forbidden pattern says what the possible orders are; a program has to decide it for a given order without searching for a pattern among $\binom{n}{3}$ triples. The idea is to simulate the stack and make no move that is not forced.
+The theorem on the forbidden pattern says what the possible orders are; a program has to decide it for a given order without searching for a pattern among $\binom{n}{3}$ triples. Simulate the stack and make no move that is not forced.
 
 **Algorithm C2.2.2.1.10 (can a stack make this order, TAOCP Section 2.2.1, exercise 2.2.1-5).** The input is an order $p_1 \ldots p_n$ of $1, \ldots, n$. The output is "yes" with the code word of S and X, or "no".
 
@@ -225,7 +225,7 @@ Take the operations insert $a$, insert $b$, delete, insert $c$, delete, delete, 
 | insert $d$ | | $d$ | empty | 0 |
 | delete | $d$ | empty | empty | 1 |
 
-The outputs are $a, b, c, d$, the order of the insertions, as for a queue. The first deletion shows the reversal at work: $a, b$ on IN become $b, a$ on OUT, and $a$ leaves from the top.
+The outputs are $a, b, c, d$, the order of the insertions, as for a queue. The first deletion reverses the order: $a, b$ on IN become $b, a$ on OUT, and $a$ leaves from the top.
 
 The invariant holds at the start, with both stacks empty. A move of one item from IN to OUT takes the top of IN, the newest item of IN, and puts it on the top of OUT. When all items have moved, OUT holds them with the oldest on the top, and the list in the invariant is the same as before. The deletion takes the top of OUT, which is the front of the queue.
 

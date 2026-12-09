@@ -91,7 +91,7 @@ The first two terms count the free trees that have one centroid, and the last te
 
 For $n = 6$ the numbers are $a_1, \ldots, a_5 = 1, 1, 2, 4, 9$ and $a_6 = 20$. The sum over $i < 3$ is $a_1 a_5 + a_2 a_4 = 9 + 4 = 13$. For $n$ even, $a_3^2 = 4$ and $\binom{a_3 + 1}{2} = 3$. So $f_6 = 20 - 13 - 4 + 3 = 6$. Building all free trees with six vertices and merging the equal ones gives six. Of them, three have two centroids, which is the number $\binom{a_3 + 1}{2} = 3$ of unordered pairs of oriented trees with three vertices that the proof counts, and three have one.
 
-The idea of the proof is to subtract from the oriented trees those that are not rooted at a centroid, and then to restore the trees with two centroids, which have been subtracted once too often.
+Subtract from the oriented trees those that are not rooted at a centroid, and then restore the trees with two centroids, which have been subtracted once too often.
 
 *Proof.* Root each free tree at a centroid. A free tree with one centroid becomes an oriented tree in which each subtree of the root has fewer than $n/2$ vertices, by (a) of the lemma, and each such oriented tree comes from exactly one free tree. So the number of such trees is $a_n$ minus the number of oriented trees that have a subtree with at least $n/2$ vertices. Such a subtree is unique, since two would have at least $n$ vertices. Cut it off. It is an oriented tree with $s \ge n/2$ vertices, and the rest, the root with the other subtrees, is an oriented tree with $n - s$ vertices. The pair of these two trees determines the tree. So the number to subtract is $\sum_{n/2 \le s < n} a_s a_{n-s}$, which is the sum in the formula, with the term $a_{n/2}^2$ for $s = n/2$.
 
@@ -127,7 +127,7 @@ There are five ordered trees with four vertices, since $b_3 = 5$: the path, the 
 
 Labels bring a different kind of count, and its key is a way to write a labeled tree as a list.
 
-**Definition C2.2.3.4.4.5 (the code of an oriented tree, TAOCP eq. 2.3.4.4(16)).** Let an oriented tree have the vertices $1, \ldots, n$. Let a vertex be childless if no arc comes into it. The code is made in $n - 1$ steps. In each step take the smallest childless vertex that is not the root, write the vertex that its arc leads to, and delete the vertex and its arc.
+**Definition C2.2.3.4.4.5 (the code of an oriented tree, TAOCP eq. 2.3.4.4(16)).** Let an oriented tree have vertices $1, \ldots, n$. Let a vertex be childless if no arc comes into it. The code is made in $n - 1$ steps. In each step take the smallest childless vertex that is not the root, write the vertex that its arc leads to, and delete the vertex and its arc.
 
 Node: 2.3.4.4-def-code · Lean: not yet stated
 
@@ -173,7 +173,7 @@ For $q = n - 1$ the formula gives $r(n, n-1) = n^{n-2}$, the count of the trees 
 
 Listing all the maps gives $r(4, q) = 1, 3, 8, 16$ for $q = 0, 1, 2, 3$, and $r(5, q) = 1, 4, 15, 50, 125$ for $q = 0, \ldots, 4$. These agree with $(n-q)n^{q-1}$, which is $3 \cdot 1$, $2 \cdot 4$, $1 \cdot 16$ for $n = 4$ and $4, 15, 50, 125$ for $n = 5$.
 
-The idea is to turn the maps into spanning trees of a graph, so that the matrix tree theorem counts them.
+Turn the maps into spanning trees of a graph, so that the matrix tree theorem counts them.
 
 *Proof.* Make a directed graph on the vertices $1, \ldots, q$ and a new vertex $0$. For each $i \le q$ and each $j \le n$ with $j \ne i$ put one arc from $i$ to $j$ if $j \le q$, and one arc from $i$ to $0$ for each $j > q$, so that $n - q$ parallel arcs lead to $0$. A choice of one arc out of each vertex $i \le q$ is a map $f$, and it has no oriented cycle exactly when it is an oriented tree with root $0$. By the matrix tree theorem of Section 2.3.4.2, the number of these trees is the determinant of the matrix with $n - 1$ on the diagonal and $-1$ elsewhere, of size $q \times q$. This matrix is $nI - J$, where $J$ has only ones. Its eigenvalues are $n$ with multiplicity $q - 1$, and $n - q$ once. So the determinant is $n^{q-1} (n - q)$. $\square$
 

@@ -93,11 +93,11 @@ All three formulas have the split form. The first has $f_1(J) = J(J+1)/2$, which
 
 Two triangles of the same size can share one rectangle, so that no space is wasted and the ordinary rectangular address applies to both.
 
-**Result (two triangles in one rectangle, TAOCP eq. 2.2.6(10)).** Let $A[j,k]$ and $B[j,k]$ be lower triangular arrays with $0 \le k \le j \le n$. Define an array $C$ with the rows $0, \ldots, n$ and the columns $0, \ldots, n+1$, so with $(n+1)(n+2)$ places. Put $A[j,k]$ in $C[j,k]$ and $B[j,k]$ in $C[k, j+1]$. Then every place of $C$ holds exactly one element.
+**Result (two triangles in one rectangle, TAOCP eq. 2.2.6(10)).** Let $A[j,k]$ and $B[j,k]$ be lower triangular arrays with $0 \le k \le j \le n$. Define an array $C$ with rows $0, \ldots, n$ and columns $0, \ldots, n+1$, so with $(n+1)(n+2)$ places. Put $A[j,k]$ in $C[j,k]$ and $B[j,k]$ in $C[k, j+1]$. Then every place of $C$ holds exactly one element.
 
 Node: 2.2.6-(10) · Lean: not yet stated
 
-*Proof.* The idea is that the diagonal of the rectangle separates the two triangles. The element $A[j,k]$ with $k \le j$ lies in $C[j,k]$, which is a place with row index at least the column index. The element $B[j,k]$ lies in $C[k, j+1]$, whose column index $j + 1$ is larger than the row index $k$. So the places of the two families are different, and each family uses each of its places once, because $(j,k) \mapsto (j,k)$ and $(j,k) \mapsto (k, j+1)$ are injective. The first family covers the places with column $\le$ row, which are $(n+1)(n+2)/2$ places. The second covers the places with column $>$ row and column $\le n+1$, which are also $(n+1)(n+2)/2$ places. Together they fill the rectangle. $\blacksquare$
+*Proof.* The diagonal of the rectangle separates the two triangles. The element $A[j,k]$ with $k \le j$ lies in $C[j,k]$, which is a place with row index at least the column index. The element $B[j,k]$ lies in $C[k, j+1]$, whose column index $j + 1$ is larger than the row index $k$. So the places of the two families are different, and each family uses each of its places once, because $(j,k) \mapsto (j,k)$ and $(j,k) \mapsto (k, j+1)$ are injective. The first family covers the places with column $\le$ row, which are $(n+1)(n+2)/2$ places. The second covers the places with column $>$ row and column $\le n+1$, which are also $(n+1)(n+2)/2$ places. Together they fill the rectangle. $\blacksquare$
 
 Both triangles are now reached with one multiplication, and no place is left empty. For $n = 3$ the rectangle has $4$ rows and $5$ columns, with $20$ places, and the grid shows the element in each place.
 
@@ -139,7 +139,7 @@ Node: 2.2.6-(13) · Lean: not yet stated
 
 The step is one stage of Gauss-Jordan elimination and of the simplex method. If the element in the pivot column of the row $i$ is $c = A[i, j_0]$ and the element in the pivot row of the column $j$ is $b = A[i_0, j]$, then the element $d = A[i,j]$ becomes $d - bc/a$. So $d$ changes only when $c \ne 0$ and $b \ne 0$, which means that the step touches only the rows that have a nonzero in the pivot column, and in each of them only the columns that have a nonzero in the pivot row. The pivot column and row get the values $-c/a$ and $b/a$.
 
-Take the matrix above with the pivot at $(2,1)$, so $a = 2$. The pivot row is $(2, 0, 0, 5)$ and the pivot column is $(0, 2, 4, 1)^T$. The result is the matrix with the rows $(0, 3, 0, 0)$, $(1/2, 0, 0, 5/2)$, $(-2, 1, 0, 0)$ and $(-1/2, 0, 6, -5/2)$. Two elements change their status. The element $(3,4)$ was $10$ and becomes $10 - 5 \cdot 4/2 = 0$, so its node must be deleted. The element $(4,4)$ was $0$ and becomes $0 - 5 \cdot 1/2 = -5/2$, so a node must be inserted. These are the two events that an algorithm on the linked structure has to handle.
+Take the matrix above with the pivot at $(2,1)$, so $a = 2$. The pivot row is $(2, 0, 0, 5)$ and the pivot column is $(0, 2, 4, 1)^T$. The result is the matrix with rows $(0, 3, 0, 0)$, $(1/2, 0, 0, 5/2)$, $(-2, 1, 0, 0)$ and $(-1/2, 0, 6, -5/2)$. Two elements change their status. The element $(3,4)$ was $10$ and becomes $10 - 5 \cdot 4/2 = 0$, so its node must be deleted. The element $(4,4)$ was $0$ and becomes $0 - 5 \cdot 1/2 = -5/2$, so a node must be inserted. These are the two events that an algorithm on the linked structure has to handle.
 
 A second pivot step at the same place undoes the first, and that gives a test for the algorithm.
 

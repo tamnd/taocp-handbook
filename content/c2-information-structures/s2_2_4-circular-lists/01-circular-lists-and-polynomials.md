@@ -100,7 +100,7 @@ For polynomials the head does a second job: it is also the sentinel that ends ev
 
 Node: 2.2.4-(5) · Lean: not yet stated
 
-Because each of $A, B, C$ is less than $b$, the numeric order of ABC is the order of the triples $(A, B, C)$ read as words, and the sentinel's key is lower than that of every term. The zero polynomial is the sentinel alone, linked to itself, so no polynomial is empty as a structure. With $b = 100$, the polynomial $x^3 - 3x^2y + 4y^2 + 5$ has the terms with the keys $300$, $210$, $20$ and $0$ and the coefficients $1$, $-3$, $4$, $5$, and the list is: sentinel $\to (300, 1) \to (210, -3) \to (20, 4) \to (0, 5) \to$ sentinel.
+Because each of $A, B, C$ is less than $b$, the numeric order of ABC is the order of the triples $(A, B, C)$ read as words, and the sentinel's key is lower than that of every term. The zero polynomial is the sentinel alone, linked to itself, so no polynomial is empty as a structure. With $b = 100$, the polynomial $x^3 - 3x^2y + 4y^2 + 5$ has terms with keys $300$, $210$, $20$ and $0$ and the coefficients $1$, $-3$, $4$, $5$, and the list is: sentinel $\to (300, 1) \to (210, -3) \to (20, 4) \to (0, 5) \to$ sentinel.
 
 ### Algorithms and programs
 
@@ -132,7 +132,7 @@ To see why this is correct, say what the lists hold at each return to A2. Let $P
 
 At the start $P_{\text{done}}$ is empty, the first part of (ii) is empty, and $Q$ is the first term. An advance in A2 moves the node $Q$ into the first part, and the terms of $S$ above the new $Q$ are those above the old $Q$ together with the old $Q$ itself. A match in A3 adds two coefficients; if the sum is not zero the node joins the first part, and if it is zero A4 drops the node, which is right because that term of $S$ is zero. A5 puts the term of $P$, whose key is above $\mathrm{ABC}(Q)$, at the end of the first part. In every case the passed term of $P$ has a key at least as large as $\mathrm{ABC}(Q)$ at that moment, and $Q$ only moves toward smaller keys, so all passed terms of $S$ with keys above the new $Q$ are in the first part. The loop stops when both sentinels meet, with both keys equal to $-1$. Then $P_{\text{done}} = P$, and the first part holds all terms of $S = P + Q_{\text{orig}}$.
 
-For a run, let $b = 100$, let $P = 3x^2y + 2xz - 3$ with the keys $210, 101, 0$, and let $Q = x^3 - 3x^2y + 4y^2 + 5$ with the keys $300, 210, 20, 0$. The table shows each pass of A2, the terms compared, and the list $Q$ after the action; a term is written as (key, coefficient). The run meets all three possible outcomes of a comparison, and it includes a cancellation and an insertion.
+For a run, let $b = 100$, let $P = 3x^2y + 2xz - 3$ with keys $210, 101, 0$, and let $Q = x^3 - 3x^2y + 4y^2 + 5$ with keys $300, 210, 20, 0$. The table shows each pass of A2, the terms compared, and the list $Q$ after the action; a term is written as (key, coefficient). The run meets all three possible outcomes of a comparison, and it includes a cancellation and an insertion.
 
 | A2 pass | $\mathrm{ABC}(P)$ | $\mathrm{ABC}(Q)$ | Action | List $Q$ after the action |
 |---|---|---|---|---|
@@ -165,7 +165,7 @@ M2: run Algorithm A on Q and P, with
 
 After the cycles for the first $t$ terms of $M$, $Q$ is $Q_{\text{orig}}$ plus the product of $P$ with the sum of these $t$ terms. For the key of a product term to be the sum of two keys, the exponent sums must stay below $b$, so that no carry passes from one field to the next.
 
-Let $b = 100$, $M = x + y$ with the keys $100, 10$, $P = x^2 - xy + y^2$ with the keys $200, 110, 20$, and $Q = 0$. The table shows $Q$ after each cycle.
+Let $b = 100$, $M = x + y$ with keys $100, 10$, $P = x^2 - xy + y^2$ with keys $200, 110, 20$, and $Q = 0$. The table shows $Q$ after each cycle.
 
 | Cycle | Term of $M$ | Terms added | $Q$ after the cycle | Cancelled |
 |---|---|---|---|---|
@@ -229,7 +229,7 @@ Two details of the coding deserve a word. The instruction `LDA 0,4` loads the wh
 
 To get the running time, count each path once. A pass of A2 that moves $Q$ costs $8u$. A key that matches with a nonzero sum costs $3 + 12 + 4 = 19u$: the compare, step A3 with the move of $Q_1$ and $Q$, and the advance of $P$ at NEXTP. A key that matches with a zero sum costs $3 + 8 + 12 + 4 = 27u$, and a new term of $P$ costs $4 + 19 + 4 = 27u$. The entry, the first advance of $P$, the last compare of the two sentinels and the exit cost $14u$. So the time from ADD to the exit is $(27m' + 19m'' + 27p' + 8q' + 14)u$.
 
-Take the polynomials of the run of Algorithm A, with the same exponents and $b = 64$: $P = 3x^2y + 2xz - 3$ and $Q = x^3 - 3x^2y + 4y^2 + 5$. The counts are $m' = 1$, $m'' = 1$, $p' = 1$ and $q' = 2$, so the time is $27 + 19 + 27 + 16 + 14 = 103u$, and the result is the list with the terms $x^3$, $2xz$, $4y^2$ and $2$.
+Take the polynomials of the run of Algorithm A, with the same exponents and $b = 64$: $P = 3x^2y + 2xz - 3$ and $Q = x^3 - 3x^2y + 4y^2 + 5$. The counts are $m' = 1$, $m'' = 1$, $p' = 1$ and $q' = 2$, so the time is $27 + 19 + 27 + 16 + 14 = 103u$, and the result is the list with terms $x^3$, $2xz$, $4y^2$ and $2$.
 
 The time formula is the general statement behind that number.
 
