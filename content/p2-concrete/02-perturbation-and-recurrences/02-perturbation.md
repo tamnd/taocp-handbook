@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Many closed forms for sums come not from a guess but from a small trick that turns the sum into the solution of an equation. Cut one term off $S_{n+1}$ at either end. Without its last term it is $S_n$; without its first term it is a sum of the shifted terms $a_{k+1}$, and if each $a_{k+1}$ can be expressed through $a_k$, then $S_n$ appears on both sides and can be solved for. This is the perturbation method, and the section applies it to the geometric sum, the arithmetic sum, the sum $\sum k x^k$ and the sums of powers.
+Many closed forms for sums come from a small trick that turns the sum into the solution of an equation. Cut one term off $S_{n+1}$ at either end. Without its last term it is $S_n$; without its first term it is a sum of the shifted terms $a_{k+1}$, and if each $a_{k+1}$ can be expressed through $a_k$, then $S_n$ appears on both sides and can be solved for. This is the perturbation method, and the section applies it to the geometric sum, the arithmetic sum, the sum $\sum k x^k$ and the sums of powers.
 
 Throughout, $n \ge 0$ is an integer, $x$ is a real or complex number, and $0^0 = 1$.
 
@@ -51,7 +51,7 @@ $$\sum_{k=0}^{n} (a + b k) = (n+1)\Bigl(a + \frac{b n}{2}\Bigr) = a(n+1) + \frac
 
 Lean: Mathlib `Finset.sum_range_id_mul_two` (proved in Mathlib) for the case $a = 0$, $b = 1$; the general case follows with `Finset.sum_add_distrib` and `Finset.mul_sum`.
 
-*Proof.* The idea is that a term and its mirror image add up to a constant. Let $S$ be the sum. The reflection $k \mapsto n - k$ of Section 1.2 gives $S = \sum_{k=0}^{n} (a + b(n - k))$. Add the two forms term by term, with the law for the sum of two families: $2S = \sum_{k=0}^{n} (2a + b n) = (n+1)(2a + bn)$. Divide by $2$. $\square$
+*Proof.* A term and its mirror image add up to a constant. Let $S$ be the sum. The reflection $k \mapsto n - k$ of Section 1.2 gives $S = \sum_{k=0}^{n} (a + b(n - k))$. Add the two forms term by term, with the law for the sum of two families: $2S = \sum_{k=0}^{n} (2a + b n) = (n+1)(2a + bn)$. Divide by $2$. $\square$
 
 The perturbation identity does not always help, and the failure points to the right move. For $\sum_{k=0}^{n} k$ alone it gives $S_n + (n + 1) = 0 + S_n + (n + 1)$, which holds for every $S_n$ and says nothing. The way out is to perturb the sum of the next power. With $Q_n = \sum_{k=0}^{n} k^2$ the identity gives $Q_n + (n+1)^2 = \sum_{k=0}^{n} (k^2 + 2k + 1) = Q_n + 2 \sum_{k=0}^{n} k + (n + 1)$. Now $Q_n$ cancels, and what is left is a formula for $\sum_{k=0}^{n} k = \frac{(n+1)^2 - (n+1)}{2} = \frac{n(n+1)}{2}$, the case $a = 0$, $b = 1$ of the theorem. The proposition on power sums below makes this trick general.
 

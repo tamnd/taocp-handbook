@@ -41,7 +41,7 @@ Node: 6.2.2-lem-root · Lean: not yet stated
 
 Check it on $n=3$. For $r=2$ both subtrees are single nodes of probability $1$, so $P=\frac13\cdot1\cdot1=\frac13$, which is the balanced tree found above. For $r=1$ the right subtree is a random tree on $\{2,3\}$, whose two trees have probability $\frac12$ each, so each of the two trees with the root $1$ has $P=\frac13\cdot\frac12=\frac16$.
 
-The proof rests on one observation: a key smaller than the root meets only nodes of the left subtree, so the shape of the left subtree depends only on the relative order of the smaller keys, and likewise on the right.
+One observation settles it: a key smaller than the root meets only nodes of the left subtree, so the shape of the left subtree depends only on the relative order of the smaller keys, and likewise on the right.
 
 *Proof.* The root is the first key of the permutation. So the root is $r$ for exactly $(n-1)!$ permutations, which is the fraction $1/n$. Take the permutations that start with $r$. The remaining $n-1$ places hold the $r-1$ smaller keys and the $n-r$ larger keys, mixed in any way. The left subtree depends only on the order of the smaller keys, and the right subtree depends only on the order of the larger keys, because a key smaller than $r$ goes into the left subtree and meets only nodes of that subtree. A permutation of the $n-1$ places is the same as the choice of the positions of the smaller keys, an order of the smaller keys and an order of the larger keys. All $\binom{n-1}{r-1}(r-1)!(n-r)!$ choices occur once and have the same probability. So the two orders are independent and uniform, and the two subtrees are independent random trees. The formula for $P(T)$ follows, and it fixes $P(T)$ by induction on $n$. $\square$
 

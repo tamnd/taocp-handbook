@@ -103,7 +103,7 @@ xgcd(m, n):
 
 Lean: `Nat.xgcd` in Mathlib.
 
-*Proof.* The idea is that the property $r = am + bn$ is linear, so it survives subtraction of rows. The column $r$ runs exactly as $(m, n)$ runs in Euclid's algorithm, so it stops with $r_0 = \gcd(m, n)$. The new row is the old row $0$ minus $q$ times the old row $1$, so the property passes from the old rows to the new one. $\square$
+*Proof.* The property $r = am + bn$ is linear, so it survives subtraction of rows. The column $r$ runs exactly as $(m, n)$ runs in Euclid's algorithm, so it stops with $r_0 = \gcd(m, n)$. The new row is the old row $0$ minus $q$ times the old row $1$, so the property passes from the old rows to the new one. $\square$
 
 Two integers whose gcd is $1$ have no common factor at all, and this case is so common that it gets a name.
 
@@ -145,7 +145,7 @@ It holds for $j = 0$. If it holds for $j$ and $n_j \ne 0$, then the next pair is
 
 **A bound on the number of passes.** The count $n_0 + 1$ is very weak, and a much better bound comes from one fact: the remainder is less than half of the larger number. Let $m_0 \ge n_0 > 0$. If $0 < n \le m$, then $m \bmod n < m/2$. Indeed, if $n \le m/2$, then $m \bmod n < n \le m/2$. If $n > m/2$, then $\lfloor m/n \rfloor = 1$ and $m \bmod n = m - n < m/2$. Now look at two passes. They take $(m, n)$ to $(m \bmod n, \, n \bmod (m \bmod n))$, so the first entry of the pair falls from $m$ to less than $m/2$ in two passes, once $n \le m$. (After the first pass the pair always has $n < m$.) So after $2k + 1$ passes the first entry is at most $m_0 / 2^k$ or the loop has stopped. The first entry is a positive integer after each pass. So $1 \le m_0/2^k$ for each such $k$, and the number of passes is at most $2 \lg m_0 + 2$. Chapter 10 gives the exact worst case: consecutive Fibonacci numbers.
 
-**Bézout's identity without the algorithm.** The idea is to look at the smallest positive combination of $m$ and $n$ and to show that it divides both. Let $m$ and $n$ be not both $0$. Let $S$ be the set of positive integers of the form $am + bn$. The set is not empty: it holds $m^2 + n^2$. By well ordering $S$ has a least element $g = am + bn$. Divide $m$ by $g$: $m = qg + r$ with $0 \le r < g$. Then
+**Bézout's identity without the algorithm.** Look at the smallest positive combination of $m$ and $n$ and show that it divides both. Let $m$ and $n$ be not both $0$. Let $S$ be the set of positive integers of the form $am + bn$. The set is not empty: it holds $m^2 + n^2$. By well ordering $S$ has a least element $g = am + bn$. Divide $m$ by $g$: $m = qg + r$ with $0 \le r < g$. Then
 $$r = m - qg = (1 - qa)m + (-qb)n.$$
 If $r > 0$, then $r \in S$ and $r < g$, which is false. So $r = 0$ and $g \mid m$. In the same way $g \mid n$. So $g$ is a common divisor, and $g \le \gcd(m, n)$. On the other side, $\gcd(m, n)$ divides $am + bn = g$, so $\gcd(m, n) \le g$ by rule (iv). Hence $g = \gcd(m, n)$. This proves all three claims of the theorem. The case $m = n = 0$ is trivial: $\gcd(0, 0) = 0 = 1 \cdot 0 + 1 \cdot 0$.
 
@@ -153,7 +153,7 @@ If $r > 0$, then $r \in S$ and $r < g$, which is false. So $r = 0$ and $g \mid m
 $$r_0 = a_0 m + b_0 n, \qquad r_1 = a_1 m + b_1 n.$$
 It holds at the start, since $m = 1 \cdot m + 0 \cdot n$ and $n = 0 \cdot m + 1 \cdot n$. A pass replaces row $0$ by row $1$, and row $1$ by row $0$ minus $q$ times row $1$. A difference of two rows with the property has the property, since the property is linear. So the invariant holds after each pass. The column $r$ changes as $(m, n)$ changes in Euclid's algorithm, since $r_0 - q r_1 = r_0 \bmod r_1$ when $q = \lfloor r_0 / r_1 \rfloor$. So the loop stops, and at the end $r_0 = \gcd(m, n) = a_0 m + b_0 n$.
 
-**The gcd times the lcm.** The idea is to remove the gcd from both numbers and see what is left. Let $g = \gcd(m, n)$ and write $m = g m'$ and $n = g n'$. Then $m' \perp n'$: a common divisor $d > 1$ of $m'$ and $n'$ would make $gd$ a common divisor of $m$ and $n$ larger than $g$. Put $L = g m' n' = m n' = m' n$. It is a common multiple of $m$ and $n$. Let $c$ be any common multiple, $c = m u = n v$. Then $g m' u = g n' v$, so $m' u = n' v$. Hence $n' \mid m' u$, and since $n' \perp m'$, the corollary gives $n' \mid u$. Write $u = n' w$. Then $c = m n' w = L w$. So each common multiple is a multiple of $L$. In particular each positive common multiple is at least $L$, and $L = \operatorname{lcm}(m, n)$. Finally $g L = g \cdot g m' n' = mn$.
+**The gcd times the lcm.** Remove the gcd from both numbers and see what is left. Let $g = \gcd(m, n)$ and write $m = g m'$ and $n = g n'$. Then $m' \perp n'$: a common divisor $d > 1$ of $m'$ and $n'$ would make $gd$ a common divisor of $m$ and $n$ larger than $g$. Put $L = g m' n' = m n' = m' n$. It is a common multiple of $m$ and $n$. Let $c$ be any common multiple, $c = m u = n v$. Then $g m' u = g n' v$, so $m' u = n' v$. Hence $n' \mid m' u$, and since $n' \perp m'$, the corollary gives $n' \mid u$. Write $u = n' w$. Then $c = m n' w = L w$. So each common multiple is a multiple of $L$. In particular each positive common multiple is at least $L$, and $L = \operatorname{lcm}(m, n)$. Finally $g L = g \cdot g m' n' = mn$.
 
 ### Examples
 

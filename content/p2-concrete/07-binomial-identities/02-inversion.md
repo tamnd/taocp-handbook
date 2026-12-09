@@ -24,7 +24,7 @@ Lean: not in Mathlib in this form; the case $n = 0$ is `Int.alternating_sum_rang
 
 The sign $(-1)^{r-k}$ may also be written $(-1)^{k-r}$, since $r - k$ and $k - r$ have the same parity. The name comes from linear algebra. Let $P$ be the matrix with the entry $\binom{i}{j}$ in row $i$ and column $j$, for $0 \le i, j \le N$, and let $Q$ be the matrix with the entry $(-1)^{i-j}\binom{i}{j}$. The theorem says $QP = I$, the identity matrix, so $Q$ is the inverse of $P$. Multiplying by $P$ is the operation to be undone, so it gets a name.
 
-**Definition P2.7.19 (binomial transform).** Let $f(0), f(1), f(2), \dots$ be a sequence of numbers. Its *binomial transform* is the sequence $g$ with $g(n) = \sum_k \binom{n}{k} f(k)$ for each $n \ge 0$. The sum has the terms $0 \le k \le n$, so it is finite.
+**Definition P2.7.19 (binomial transform).** Let $f(0), f(1), f(2), \dots$ be a sequence of numbers. Its *binomial transform* is the sequence $g$ with $g(n) = \sum_k \binom{n}{k} f(k)$ for each $n \ge 0$. The sum runs over $0 \le k \le n$, so it is finite.
 
 **Example P2.7.20.** For $f(k) = 1$ the binomial theorem gives $g(n) = \sum_k \binom{n}{k} = 2^n$. For $f(k) = x^k$ it gives $g(n) = (1 + x)^n$. In this sense the binomial transform adds $1$ to the base of a power.
 

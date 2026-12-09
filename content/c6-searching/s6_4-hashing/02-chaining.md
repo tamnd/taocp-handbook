@@ -52,7 +52,7 @@ Both are exact for every $M\ge1$ and $N\ge0$, and both are linear in $\alpha$. A
 
 So a table with three times as many keys as cells still finds a key in about $2.5$ probes: the cost grows linearly in $\alpha$ and has no pole at $\alpha=1$, unlike the methods of the later files. A check that can be done by hand: for $M=3$ and $N=3$, summing the successful costs of all $3$ keys over the $27$ hash sequences gives $27\cdot3\cdot C_3=81\cdot\frac43=108$.
 
-*Proof.* The idea is to count by linearity of expectation. The unsuccessful search for a key with the hash value $v$ visits all the nodes of the list $v$. The list $v$ has the length $L_v$, the number of keys $K_j$ with $h(K_j)=v$. For a uniform $v$, the mean is $\frac1M\sum_vE(L_v)=\frac1M\,E(\sum_vL_v)=N/M$, because the lengths add up to $N$.
+*Proof.* Count by linearity of expectation. The unsuccessful search for a key with the hash value $v$ visits all the nodes of the list $v$. The list $v$ has the length $L_v$, the number of keys $K_j$ with $h(K_j)=v$. For a uniform $v$, the mean is $\frac1M\sum_vE(L_v)=\frac1M\,E(\sum_vL_v)=N/M$, because the lengths add up to $N$.
 
 For the successful search, take the key $K_j$ and the keys inserted before it. The list holds the keys in the order of insertion, so the probes to find $K_j$ are $1$ plus the number of keys $K_i$ with $i<j$ and $h(K_i)=h(K_j)$. For each $i<j$ the probability of this equality is $1/M$, so the mean is $1+(j-1)/M$. The mean over the $N$ keys is $1+\frac{1}{NM}\sum_{j=1}^N(j-1)=1+\frac{N-1}{2M}$. $\square$
 
@@ -82,7 +82,7 @@ For a large table the limits are close to the exact values. For $M=1000$ the exa
 
 Listing all hash sequences for small tables gives the same values as the formulas. With $M=5$ and $N=4$ (625 sequences) the listing gives $C'_4=819/625$ and $C_4=168/125$; with $M=4$ and $N=3$, $C'_3=39/32$; with $M=4$ and $N=4$, $C_4=185/128$; with $M=6$ and $N=3$, $C'_3=59/54$ and $C_3=127/108$.
 
-The idea of the proof is to watch the total cost of unsuccessful searches over all $M$ starting cells. An insertion changes this total only when the new key hits a used cell, and then it changes by the length of the path that the key joins. A path of length $s$ is hit with probability $s/M$, so the change has a mean that depends on the sum of $s^2$ over the paths, and this sum can be written back in terms of the total itself. That yields a recurrence of order one.
+Watch the total cost of unsuccessful searches over all $M$ starting cells. An insertion changes this total only when the new key hits a used cell, and then it changes by the length of the path that the key joins. A path of length $s$ is hit with probability $s/M$, so the change has a mean that depends on the sum of $s^2$ over the paths, and this sum can be written back in terms of the total itself. That yields a recurrence of order one.
 
 *Proof.* Every non-empty cell has one link, and a cell is the target of at most one link, because a link is made only from the end of a path to the empty cell $R$. So after $n$ keys the $n$ used cells form disjoint *paths*, and each path ends in a cell with link $0$. A search that starts in an empty cell costs $1$ probe. A search that starts in a used cell $c$ costs the number of cells from $c$ to the end of its path. A path of $s$ cells gives the costs $s,s-1,\ldots,1$, so
 $$T_n=(M-n)+\sum_{\text{paths}}\frac{s(s+1)}2,\qquad C'_n=\frac{E(T_n)}M,$$
@@ -183,7 +183,7 @@ The final table is
 | key | 55 | 34 | 13 | | | | 62 | 46 | 77 | 21 | 89 |
 | link | 9 | 11 | 8 | | | | 0 | 7 | 0 | 0 | 10 |
 
-The three chains are $1\to9$ (keys $55,77$), $2\to11\to10$ (keys $34,89,21$) and $3\to8\to7$ (keys $13,46,62$). The run shows coalescing at work: the key $21$ has the hash cell $11$, which already belongs to the chain of $34$, so the two chains are one; likewise $62$ has the hash cell $8$, which is on the chain of $13$. The successful searches cost $1,2,2,1,1,2,2,2$ probes for the keys in the order of insertion, so $C=13/8=1.625$. The cells $4,5,6$ are free, and $R=7$ is the cell of $62$.
+The three chains are $1\to9$ (keys $55,77$), $2\to11\to10$ (keys $34,89,21$) and $3\to8\to7$ (keys $13,46,62$). The run shows coalescing: the key $21$ has the hash cell $11$, which already belongs to the chain of $34$, so the two chains are one; likewise $62$ has the hash cell $8$, which is on the chain of $13$. The successful searches cost $1,2,2,1,1,2,2,2$ probes for the keys in the order of insertion, so $C=13/8=1.625$. The cells $4,5,6$ are free, and $R=7$ is the cell of $62$.
 
 A search probes the cells of one chain. An insertion adds the work for $R$, which moves down over the table once in total, so the $N$ insertions together make at most $M$ moves of $R$.
 

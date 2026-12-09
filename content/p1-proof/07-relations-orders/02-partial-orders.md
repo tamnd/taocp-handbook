@@ -41,7 +41,7 @@ To list a finite poset in an order that respects it, the first element must be m
 
 **Theorem P1.7.26 (a finite poset has a minimal element).** Every nonempty finite poset has a minimal element.
 
-*Proof.* The idea is to descend until the descent must stop. Take $a_1 \in A$. If it is not minimal, there is $a_2 \prec a_1$, and so on. The elements $a_1, a_2, \dots$ are all different, since $a_j \prec a_i$ for $j > i$ by transitivity and $a_i \prec a_i$ is false. A finite set has no infinite list of different elements, so the process stops at a minimal element. $\square$
+*Proof.* Descend until the descent must stop. Take $a_1 \in A$. If it is not minimal, there is $a_2 \prec a_1$, and so on. The elements $a_1, a_2, \dots$ are all different, since $a_j \prec a_i$ for $j > i$ by transitivity and $a_i \prec a_i$ is false. A finite set has no infinite list of different elements, so the process stops at a minimal element. $\square$
 
 **Theorem P1.7.27 (linear extension, topological sorting).** Let $\preceq$ be a partial order on a finite set $A$. There is a total order $\le$ on $A$ that *extends* it: $a \preceq b$ implies $a \le b$. Equivalently, the elements of $A$ can be listed as $a_1, a_2, \dots, a_n$ so that $a_i \preceq a_j$ implies $i \le j$.
 

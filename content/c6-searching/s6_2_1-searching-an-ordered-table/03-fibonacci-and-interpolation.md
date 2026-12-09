@@ -98,7 +98,7 @@ function fibonacci_search(K, key[1..N], k):
 
 The loop stands at a node $i$ whose subtree has the order $r\ge2$, with $p=F_{r-1}$ and $q=F_{r-2}$. The subtree covers the positions $i-F_r+1,\ldots,i-F_r+F_{r+1}-1$, and $i-F_r$ is the number of the node above the subtree on the left, or $0$. If $K$ is in the table, it is in this range, and the moves keep that true. The left child has the order $r-1$ and the number $i-F_r+F_{r-1}=i-F_{r-2}=i-q$, and the new pair is $(F_{r-2},F_{r-3})=(q,p-q)$. The right child has the order $r-2$, and the base of its numbers is $i$, so its number is $i+F_{r-2}=i+q$. The new $p$ is $F_{r-3}=p-q$, and the new $q$ is $F_{r-4}=F_{r-2}-F_{r-3}=q-(p-q)$, which is $q-p$ with the new $p$. The left subtree is empty exactly when $r=2$, that is $q=F_0=0$, and the right subtree is empty exactly when $r\le3$, that is $p=F_1=F_2=1$. In both cases $K$ is not in the table, because the range has no position left.
 
-A run on $k=6$, so $N=12$, with the keys $7,15,22,31,38,44,53,60,68,75,83,91$, starts at $i=F_6=8$, $p=F_5=5$, $q=F_4=3$. For $K=53$:
+A run on $k=6$, so $N=12$, with keys $7,15,22,31,38,44,53,60,68,75,83,91$, starts at $i=F_6=8$, $p=F_5=5$, $q=F_4=3$. For $K=53$:
 
 | step | $i$ | $K_i$ | $K$ | outcome | next $(i,p,q)$ |
 |---|---|---|---|---|---|
@@ -106,7 +106,7 @@ A run on $k=6$, so $N=12$, with the keys $7,15,22,31,38,44,53,60,68,75,83,91$, s
 | 2 | 5 | 38 | 53 | greater | (7, 1, 1) |
 | 3 | 7 | 53 | 53 | found | |
 
-For $K=31$ the steps are: $i=8$, less, to $(5,3,2)$; $i=5$ with $K_5=38$, less, to $(3,2,1)$; $i=3$ with $K_3=22$, greater, to $(4,1,0)$; $i=4$ with $K_4=31$, found, in $4$ comparisons. A failure shows the test $q=0$ at work. For $K=40$ the steps are: $i=8$, less, to $(5,3,2)$; $i=5$, greater, to $(7,1,1)$; $i=7$ with $K_7=53$, less, to $(6,1,0)$; $i=6$ with $K_6=44$, less, and $q=0$, so the search fails after $4$ comparisons.
+For $K=31$ the steps are: $i=8$, less, to $(5,3,2)$; $i=5$ with $K_5=38$, less, to $(3,2,1)$; $i=3$ with $K_3=22$, greater, to $(4,1,0)$; $i=4$ with $K_4=31$, found, in $4$ comparisons. A failure ends on the test $q=0$. For $K=40$ the steps are: $i=8$, less, to $(5,3,2)$; $i=5$, greater, to $(7,1,1)$; $i=7$ with $K_7=53$, less, to $(6,1,0)$; $i=6$ with $K_6=44$, less, and $q=0$, so the search fails after $4$ comparisons.
 
 The cost is one comparison per node on the path. By the theorem on the path length, the mean over the $N$ keys is $1+I_k/N$ and the largest number is $k-1$. A failed search ends at an external node, so its mean is $(I_k+2N)/(N+1)$. For $N=12$ the success mean is $19/6$ and the failure mean is $50/13$.
 

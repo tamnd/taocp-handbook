@@ -59,7 +59,7 @@ and $c_d = a$.
 
 Lean: not yet stated in this form; Mathlib proves that `descPochhammer R j` is monic of degree $j$ (`monic_descPochhammer`, `descPochhammer_natDegree`).
 
-*Proof.* The idea is to remove the top term with a multiple of a falling power, as in the division of polynomials. Use induction on $d$. For $d = 0$, $f = a = a \, x^{\underline{0}}$. For $d \ge 1$, the polynomial $x^{\underline{d}}$ has degree $d$ and leading coefficient $1$. So $f - a \, x^{\underline{d}}$ has degree less than $d$ (or is $0$), and the induction hypothesis writes it in falling powers of degree less than $d$. For uniqueness, suppose $\sum_{j \le d} c_j x^{\underline{j}} = 0$ with some $c_j \ne 0$, and let $j_0$ be the largest such $j$. The left side has degree $j_0$ and leading coefficient $c_{j_0} \ne 0$, which is impossible. $\square$
+*Proof.* Remove the top term with a multiple of a falling power, as in the division of polynomials. Use induction on $d$. For $d = 0$, $f = a = a \, x^{\underline{0}}$. For $d \ge 1$, the polynomial $x^{\underline{d}}$ has degree $d$ and leading coefficient $1$. So $f - a \, x^{\underline{d}}$ has degree less than $d$ (or is $0$), and the induction hypothesis writes it in falling powers of degree less than $d$. For uniqueness, suppose $\sum_{j \le d} c_j x^{\underline{j}} = 0$ with some $c_j \ne 0$, and let $j_0$ be the largest such $j$. The left side has degree $j_0$ and leading coefficient $c_{j_0} \ne 0$, which is impossible. $\square$
 
 **Theorem P2.3.50 ($n$th difference of a polynomial).** Let $f$ be a polynomial of degree $d \ge 1$ with leading coefficient $a$. Then $\Delta f$ is a polynomial of degree $d - 1$ with leading coefficient $d a$. So $\Delta^d f$ is the constant $d! \, a$, and $\Delta^n f = 0$ for $n > d$.
 

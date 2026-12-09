@@ -112,7 +112,7 @@ $$\sum_{0 \le k < n} a_k b_k = a_{n-1} B_n - \sum_{0 \le k < n-1} B_{k+1} (a_{k+
 
 ### Section 3.3: Difference tables and Newton's formula
 
-**Exercise 3.3-1.** The table of $x^4$ for $0 \le x \le 5$ has the rows $0, 1, 16, 81, 256, 625$; then $1, 15, 65, 175, 369$; then $14, 50, 110, 194$; then $36, 60, 84$; then $24, 24$; then $0$. The left edge is $0, 1, 14, 36, 24$, and Newton's formula gives $x^4 = \binom{x}{1} + 14\binom{x}{2} + 36\binom{x}{3} + 24\binom{x}{4}$. Divide by the factorials: $x^4 = x^{\underline{1}} + 7 x^{\underline{2}} + 6 x^{\underline{3}} + x^{\underline{4}}$. The fourth row is $4! = 24$, as the theorem on the $n$th difference says.
+**Exercise 3.3-1.** The table of $x^4$ for $0 \le x \le 5$ has rows $0, 1, 16, 81, 256, 625$; then $1, 15, 65, 175, 369$; then $14, 50, 110, 194$; then $36, 60, 84$; then $24, 24$; then $0$. The left edge is $0, 1, 14, 36, 24$, and Newton's formula gives $x^4 = \binom{x}{1} + 14\binom{x}{2} + 36\binom{x}{3} + 24\binom{x}{4}$. Divide by the factorials: $x^4 = x^{\underline{1}} + 7 x^{\underline{2}} + 6 x^{\underline{3}} + x^{\underline{4}}$. The fourth row is $4! = 24$, as the theorem on the $n$th difference says.
 
 **Exercise 3.3-2.** By Exercise 3.3-1 and the corollary on sums of falling powers,
 

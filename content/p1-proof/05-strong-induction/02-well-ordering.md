@@ -51,7 +51,7 @@ The next theorem uses the plan on a loop: why does it stop?
 
 **Theorem P1.5.17 (Euclid's algorithm ends).** Let $m$ and $n$ be natural numbers with $n > 0$. Consider the repeated step: let $r$ be the remainder of $m$ divided by $n$; if $r = 0$ stop; otherwise replace $(m, n)$ by $(n, r)$. The steps cannot go on forever.
 
-*Proof.* The idea is to look at the sequence of second numbers, which decreases, and to apply well ordering to its set of values. Suppose the steps go on forever, with the values $n = n_0 > n_1 > n_2 > \cdots$ of the second number before each step. Each $n_{i+1}$ is a remainder of a division by $n_i$, so $0 < n_{i+1} < n_i$ (it is not $0$, since the algorithm did not stop). The set $\{n_0, n_1, \dots\}$ of natural numbers is nonempty, so it has a least element $n_t$. But $n_{t+1} < n_t$ is in the set, a contradiction. $\square$
+*Proof.* Look at the sequence of second numbers, which decreases, and apply well ordering to its set of values. Suppose the steps go on forever, with the values $n = n_0 > n_1 > n_2 > \cdots$ of the second number before each step. Each $n_{i+1}$ is a remainder of a division by $n_i$, so $0 < n_{i+1} < n_i$ (it is not $0$, since the algorithm did not stop). The set $\{n_0, n_1, \dots\}$ of natural numbers is nonempty, so it has a least element $n_t$. But $n_{t+1} < n_t$ is in the set, a contradiction. $\square$
 
 The proof also gives a bound: the number of steps is at most $n$, since each step lowers the second number by at least $1$ and it stays positive. The bound is poor, and Section 3 gives a good one.
 

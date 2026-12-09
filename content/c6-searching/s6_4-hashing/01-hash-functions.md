@@ -49,7 +49,7 @@ The first claim says that if keys come in an arithmetic progression, a modulus t
 
 Take the ten keys $8,16,\ldots,80$, so $d=8$ and $K_0=8$. For $M=16$ the gcd is $g=8$ and $M/g=2$; the cells are $8,0,8,0,\ldots$ and only two of the sixteen are used. For $M=17$ the gcd is $g=1$, and the ten keys go to ten different cells, $8,16,7,15,6,14,5,13,4,12$. For the second claim, let $r=256$ and $M=17$, so $r\equiv1\pmod{17}$. The two-letter keys AB and BA have the codes $65\cdot256+66=16706$ and $66\cdot256+65=16961$, and both leave the remainder $12$. With $r=100$ and $M=101$, $r\equiv-1$, and the keys $1234$ and $2345$, with digit pairs $12\,34$ and $23\,45$, both have the remainder $22$, because $34-12=45-23$.
 
-*Proof.* The idea is to turn the question about remainders into one about divisibility. For $j,j'\ge0$, $K_j\equiv K_{j'}\pmod M$ iff $M$ divides $(j-j')d$ iff $M/g$ divides $(j-j')\,d/g$. Since $\gcd(M/g,d/g)=1$, this holds iff $M/g$ divides $j-j'$. So the values repeat with period $M/g$ and are different inside a period. Each value is $\equiv K_0\pmod g$ because $g$ divides both $M$ and $d$. There are exactly $M/g$ numbers in $\{0,\ldots,M-1\}$ with this property, and a period has $M/g$ different values, so a period holds all of them. For the digits: if $r\equiv1$ then $r^i\equiv1$, and if $r\equiv-1$ then $r^i\equiv(-1)^i$; sum the congruences. $\square$
+*Proof.* The question about remainders becomes one about divisibility. For $j,j'\ge0$, $K_j\equiv K_{j'}\pmod M$ iff $M$ divides $(j-j')d$ iff $M/g$ divides $(j-j')\,d/g$. Since $\gcd(M/g,d/g)=1$, this holds iff $M/g$ divides $j-j'$. So the values repeat with period $M/g$ and are different inside a period. Each value is $\equiv K_0\pmod g$ because $g$ divides both $M$ and $d$. There are exactly $M/g$ numbers in $\{0,\ldots,M-1\}$ with this property, and a period has $M/g$ different values, so a period holds all of them. For the digits: if $r\equiv1$ then $r^i\equiv1$, and if $r\equiv-1$ then $r^i\equiv(-1)^i$; sum the congruences. $\square$
 
 The remainder costs a division instruction, the slowest arithmetic operation on most machines, MIX among them. Multiplication is the alternative, and it needs a little care with the multiplier.
 
@@ -160,7 +160,7 @@ The probability is over the choice of the tables and holds for every pair of key
 
 For $M=5$, $s=3$, $l=2$ there are $5^6=15625$ choices of the tables, and each of the $\binom92=36$ pairs of different keys collides for exactly $3125=15625/5$ of them, as a count over all $36$ pairs shows. A pair that is easy to follow by hand is $x=bc$ and $y=bb$, which differ in the second position only. Fix $T_1$ and the entry $T_2[1]$; the keys collide iff $T_2[2]\equiv T_2[1]\pmod5$, which holds for one of the five values of $T_2[2]$.
 
-*Proof.* The idea is to let one entry of the tables move while all the others stay fixed. The keys differ in some position $j$. Fix all the entries of the tables except $T_j[x_j]$. This entry appears in $h(x)$ and not in $h(y)$, since $y_j\ne x_j$ and the other positions use other tables. So $h(x)-h(y)\equiv T_j[x_j]-c\pmod M$, where $c$ is a constant made of the fixed entries. The entry $T_j[x_j]$ is uniform and independent of the fixed ones, and exactly one of its $M$ values gives $T_j[x_j]\equiv c$. So the probability is $1/M$ for each fixed choice of the other entries, and hence in total. $\square$
+*Proof.* Let one entry of the tables move while all the others stay fixed. The keys differ in some position $j$. Fix all the entries of the tables except $T_j[x_j]$. This entry appears in $h(x)$ and not in $h(y)$, since $y_j\ne x_j$ and the other positions use other tables. So $h(x)-h(y)\equiv T_j[x_j]-c\pmod M$, where $c$ is a constant made of the fixed entries. The entry $T_j[x_j]$ is uniform and independent of the fixed ones, and exactly one of its $M$ values gives $T_j[x_j]\equiv c$. So the probability is $1/M$ for each fixed choice of the other entries, and hence in total. $\square$
 
 Tables are the software way. Hardware has another natural operation, the remainder of a polynomial over the field of two elements, and it gives a guarantee that no remainder by an integer can give.
 
@@ -178,7 +178,7 @@ Node: TADVF8YT03 · Lean: not yet stated
 
 No division by an integer can promise this for every pair of keys that differ in a few bits, such as the keys that a noisy line produces. The price is that the function suits hardware better than software. The two keys above differ in $3$ bits and have the values $219\ne436$. The bound $6$ cannot be raised, because $K\oplus P$ differs from $K$ in exactly $7$ bits, as $P$ has $7$ terms, and $h(K\oplus P)=h(K)$.
 
-The proof rests on the roots of $P$. Over the field of $16$ elements, $P$ vanishes at $\alpha,\alpha^2,\ldots,\alpha^6$, where $\alpha$ has order $15$. A nonzero polynomial with at most six terms, each of degree below $15$, cannot vanish at all six points, by a Vandermonde determinant.
+Look at the roots of $P$. Over the field of $16$ elements, $P$ vanishes at $\alpha,\alpha^2,\ldots,\alpha^6$, where $\alpha$ has order $15$. A nonzero polynomial with at most six terms, each of degree below $15$, cannot vanish at all six points, by a Vandermonde determinant.
 
 *Proof.* Let $m_1=x^4+x+1$, which is irreducible and primitive, and let $\alpha$ be a root of $m_1$ in the field with $16$ elements, so that $\alpha$ has order $15$. Let $m_3=x^4+x^3+x^2+x+1$ and $m_5=x^2+x+1$. A direct multiplication over the field of two elements gives $m_1m_3m_5=P$. The roots of $m_1$ are $\alpha^j$ for $j\in\{1,2,4,8\}$, those of $m_3$ are $\alpha^j$ for $j\in\{3,6,12,9\}$ and those of $m_5$ are $\alpha^j$ for $j\in\{5,10\}$, because the map $z\mapsto z^2$ permutes the roots of an irreducible polynomial over the field of two elements. So $P(\alpha^j)=0$ for $j=1,\ldots,6$.
 
@@ -206,7 +206,7 @@ function hash_string(x, l, r, M):
 
 After step $i$, $h=(x_1r^{i-1}+\cdots+x_i)\bmod M$. This holds for $i=0$ with $h=0$, and the step keeps it, because $(h\,r+x_{i+1})\bmod M$ is the reduction of $x_1r^{i}+\cdots+x_{i+1}$ when $h$ is the reduction of the earlier sum.
 
-Take $r=32$, $M=13$ and the three letters D, E, C with the numbers $4,5,3$. The values of $h$ are $4$, then $(4\cdot32+5)\bmod13=133\bmod13=3$, then $(3\cdot32+3)\bmod13=99\bmod13=8$. The direct computation agrees: $4\cdot1024+5\cdot32+3=4259=327\cdot13+8$. The cost is $l$ multiplications and $l$ reductions; in MIX one step is a multiplication (10 units) and a division (12 units), plus the additions.
+Take $r=32$, $M=13$ and the three letters D, E, C with numbers $4,5,3$. The values of $h$ are $4$, then $(4\cdot32+5)\bmod13=133\bmod13=3$, then $(3\cdot32+3)\bmod13=99\bmod13=8$. The direct computation agrees: $4\cdot1024+5\cdot32+3=4259=327\cdot13+8$. The cost is $l$ multiplications and $l$ reductions; in MIX one step is a multiplication (10 units) and a division (12 units), plus the additions.
 
 **Algorithm C6.6.4.12 (the hash by multiplication, TAOCP eq. 6.4(5)).** Input: a key $K$, a multiplier $A$ coprime to $w=2^b$, and $m\le b$. Output: the $m$ leading bits of $AK\bmod2^b$.
 

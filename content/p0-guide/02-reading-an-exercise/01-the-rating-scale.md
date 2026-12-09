@@ -28,7 +28,7 @@ Inside a band the rating still carries information: an exercise rated 17 should 
 
 **Example P0.2.1.** The lowest band is meant to be answered on sight. Exercise 1.2.6-1, rated 00, asks for a value that can be read off a definition; if it takes more than a few seconds, the definition has not yet been absorbed and is worth reading again.
 
-**Example P0.2.2.** A rating in the twenties is the common case. Exercise 1.2.3-15, rated M22, is a typical exercise of that band with a mathematical side: plan for about twenty minutes, and expect to use one method that the section has just shown, not a new idea.
+**Example P0.2.2.** A rating in the twenties is the common case. Exercise 1.2.3-15, rated M22, is a typical exercise of that band with a mathematical side: plan for about twenty minutes, and expect to use one method that the section has just shown.
 
 ### The last digit
 

@@ -82,7 +82,7 @@ Both examples follow one recipe, and the recipe works for every form that is tru
 
 Lean: no name; for a given form the tactic `tauto` proves the equivalence of the form and its DNF (Mathlib).
 
-*Proof.* The idea is to read the table as a recipe, with one minterm for each row where the form is true. Let the form $A$ have the variables $P_1, \dots, P_n$. For each row where $A$ is T, write the minterm that is T in this row and F in every other row: take the literal $P_i$ when the row has T for $P_i$, and $\neg P_i$ when it has F. The disjunction of these minterms is T exactly in the rows where $A$ is T, so it is equivalent to $A$. For the second claim, a form with no row of value T is a contradiction, and $P_1 \wedge \neg P_1$ is equivalent to it. $\square$
+*Proof.* Read the table as a recipe, with one minterm for each row where the form is true. Let the form $A$ have the variables $P_1, \dots, P_n$. For each row where $A$ is T, write the minterm that is T in this row and F in every other row: take the literal $P_i$ when the row has T for $P_i$, and $\neg P_i$ when it has F. The disjunction of these minterms is T exactly in the rows where $A$ is T, so it is equivalent to $A$. For the second claim, a form with no row of value T is a contradiction, and $P_1 \wedge \neg P_1$ is equivalent to it. $\square$
 
 ### Proof
 

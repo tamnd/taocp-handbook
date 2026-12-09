@@ -47,7 +47,7 @@ Lean: `Finset.sum_range_succ` is the lemma that peels the last term of a sum ove
 
 ### Proof
 
-The idea is to suppose that the property fails somewhere, look at the first failure, and see that the step contradicts it.
+Suppose that the property fails somewhere, look at the first failure, and see that the step contradicts it.
 
 *Proof of the principle from the definition of $\mathbb N$.* Suppose $P(0)$ and all $P(k) \to P(k + 1)$ hold, and suppose $P(n)$ fails for some $n$. The proof is by the well-ordering principle of Chapter 5: let $m$ be the least $n$ with $P(n)$ false. Then $m \ne 0$, so $m = k + 1$ for a natural number $k$, and $P(k)$ is true since $k < m$. The step gives $P(k + 1) = P(m)$, a contradiction. $\square$
 

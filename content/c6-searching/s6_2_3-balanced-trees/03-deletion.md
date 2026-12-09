@@ -109,7 +109,7 @@ function avl_delete(H, K):
 
 At the top of each pass of the last loop, the subtree that hangs on the side $a$ of $A$ is balanced, has correct factors, and is one level lower than before the deletion, and all the nodes off the path are unchanged.
 
-For a hand run, take the Fibonacci tree $T_5$ with the keys $1,\ldots,12$:
+For a hand run, take the Fibonacci tree $T_5$ with keys $1,\ldots,12$:
 
 `8[-](5[-](3[-](2[-](1,.),4),7[-](6,.)),11[-](10[-](9,.),12))`.
 

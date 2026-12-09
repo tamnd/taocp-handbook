@@ -165,7 +165,7 @@ function avl_insert(H, K):
 
 At the start of each pass of the first loop, $S$ is the lowest node on the path from the root to $P$ whose factor is nonzero, or the root if there is none, and $T$ is the parent of $S$, or $H$. The loop that sets the factors changes only nodes whose factor was $0$ before, because they lie strictly below $S$. The first loop follows one path and ends at a missing link or at $K$, the second loop follows the same path from the child of $S$ to $Q$, and the theorem above shows that the three rules leave a balanced tree.
 
-The next run shows each of the rules at work.
+The next run exercises each of the rules.
 
 **Example C6.6.2.3.14 (a run of eleven insertions, added by C6).** Insert the keys $50,30,70,20,40,10,25,45,42,47,60$ in this order into the empty tree with the algorithm above.
 
@@ -323,7 +323,7 @@ The counts in the right column are those of an insertion. Here $C=C_1+C_2$ is th
 
 The program follows the algorithm in order. The lines up to `DOWN` are the first loop, with $T$, $S$ and $P$ in $\mathrm{rI4}$, $\mathrm{rI3}$ and $\mathrm{rI1}$. The lines from `ADJ` to `DONE` are the loop that sets the factors, and the lines from `DONE` to `GROW` are rules 1 and 2. The single and the double rotation follow the function `rotate_heavy` for the cases $B(R)=a$ and $B(R)=-a$, and `FIXT` puts the new root of the subtree on the correct link of $T$.
 
-To see the counts at work, take the tree `20[+](.,30)` with the height $2$ and $K=40$. The search compares with $20$ and $30$ and goes right twice, so $C=C_2=2$, $C_1=0$ and $D=0$, since $30$ has the factor $0$. The new node is a right child, so $A=0$, and $L=0$. The node $30$ is between $S=20$ and $Q$, so $F=F_2=1$. The factor of $30$ becomes $+1=a$, so a single rotation is made, and $U=1$ because $S$ is the root, the right link of the header. The result is `30(20,40)`, and the formula below gives $12\cdot2+12\cdot1+41+27-1=103$ units.
+Take the tree `20[+](.,30)` with the height $2$ and $K=40$. The search compares with $20$ and $30$ and goes right twice, so $C=C_2=2$, $C_1=0$ and $D=0$, since $30$ has the factor $0$. The new node is a right child, so $A=0$, and $L=0$. The node $30$ is between $S=20$ and $Q$, so $F=F_2=1$. The factor of $30$ becomes $+1=a$, so a single rotation is made, and $U=1$ because $S$ is the root, the right link of the header. The result is `30(20,40)`, and the formula below gives $12\cdot2+12\cdot1+41+27-1=103$ units.
 
 Summing the times by the counts gives
 $$12C+2D+12F+A-L+41$$

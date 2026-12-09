@@ -28,7 +28,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 **Exercise 3.1-9.** For $n = 0, \dots, 39$ the numbers $41, 43, 47, 53, \dots$ are prime (a computer check), and for $n = 40$ the value is $1681 = 41^2$. The statement is false, so no proof of it can exist, direct or otherwise; forty true cases are a check, not an argument for every $n$.
 
-**Exercise 3.1-10.** The idea is to find a multiple of $3$ among the factors of $n^3 - n = (n - 1) n (n + 1)$. If $n = 3k$, then $3 \mid n$. If $n = 3k + 1$, then $n - 1 = 3k$. If $n = 3k + 2$, then $n + 1 = 3(k + 1)$. In each case one factor is a multiple of $3$, so $3 \mid n^3 - n$. The product of three consecutive integers is divisible by $6$ (Exercise 3.1-6), so $n^3 - n$ is divisible by $6$.
+**Exercise 3.1-10.** Find a multiple of $3$ among the factors of $n^3 - n = (n - 1) n (n + 1)$. If $n = 3k$, then $3 \mid n$. If $n = 3k + 1$, then $n - 1 = 3k$. If $n = 3k + 2$, then $n + 1 = 3(k + 1)$. In each case one factor is a multiple of $3$, so $3 \mid n^3 - n$. The product of three consecutive integers is divisible by $6$ (Exercise 3.1-6), so $n^3 - n$ is divisible by $6$.
 
 ### Section 3.2: Indirect proof
 

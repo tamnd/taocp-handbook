@@ -35,7 +35,7 @@ Node: 6.2.4-lem-split · Lean: not yet stated
 
 The node $x$ is one too large, because the rule allows only $m-1$ keys. The lemma shows that the cut is possible without breaking the lower bound on the size of the two parts. The key $K_c$ separates the two halves, so it goes to the parent.
 
-Take $m=5$, $c=3$ and the node with the keys $17,29,44,62,83$. The halves are $[17\ 29]$ and $[62\ 83]$, and the key $44$ goes up. Each half has $2=c-1$ keys, which is the least that the rule allows. Take $m=6$, $c=3$ and the node with the keys $1,2,3,4,5,6$. The left half is $[1\ 2]$ with $2$ keys, the right half is $[4\ 5\ 6]$ with $3$ keys, and the key $3$ goes up. The halves are not equal, because $m-1=5$ is odd.
+Take $m=5$, $c=3$ and the node with keys $17,29,44,62,83$. The halves are $[17\ 29]$ and $[62\ 83]$, and the key $44$ goes up. Each half has $2=c-1$ keys, which is the least that the rule allows. Take $m=6$, $c=3$ and the node with keys $1,2,3,4,5,6$. The left half is $[1\ 2]$ with $2$ keys, the right half is $[4\ 5\ 6]$ with $3$ keys, and the key $3$ goes up. The halves are not equal, because $m-1=5$ is odd.
 
 *Proof.* The left half has $c-1$ keys and $c$ children. The right half has $m-c$ keys and $m-c+1$ children. The rules need $c\le c$, which is clear, and $m-c+1\ge c$, that is $m+1\ge2c$. This holds because $c=\lceil m/2\rceil\le(m+1)/2$. Both halves have at most $m-1$ keys, since $c-1\le m-1$ and $m-c\le m-1$. The keys of $x'$ are smaller than $K_c$ and the keys of $y$ are larger, so the symmetric order does not change. $\square$
 

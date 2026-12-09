@@ -9,7 +9,7 @@ reviewed_by: []
 ---
 ## Where the handbook fits
 
-The handbook is a companion to TAOCP, not a substitute for it, and it is of little use without the book open next to it. What it adds falls into three jobs: teaching the background that the book assumes, explaining the book section by section, and solving its exercises. Each job has its own series of volumes.
+The handbook is a companion to TAOCP, and it is of little use without the book open next to it. What it adds falls into three jobs: teaching the background that the book assumes, explaining the book section by section, and solving its exercises. Each job has its own series of volumes.
 
 ### The three series
 

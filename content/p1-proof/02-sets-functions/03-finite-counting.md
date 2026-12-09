@@ -29,7 +29,7 @@ Size is defined through one bijection, so the first thing to check is that any o
 
 Lean: `Finset.card_bij` and `Finset.card_nbij` (Mathlib).
 
-*Proof.* The idea is to follow the bijection from $\{1, \dots, n\}$ to $A$ by $f$. Let $|A| = n$ with the bijection $h : \{1, \dots, n\} \to A$. Then $f \circ h$ is a bijection from $\{1, \dots, n\}$ onto $B$, by the theorem on composition of maps in Section 2. So $|B| = n$. $\square$
+*Proof.* Follow the bijection from $\{1, \dots, n\}$ to $A$ by $f$. Let $|A| = n$ with the bijection $h : \{1, \dots, n\} \to A$. Then $f \circ h$ is a bijection from $\{1, \dots, n\}$ onto $B$, by the theorem on composition of maps in Section 2. So $|B| = n$. $\square$
 
 **Example P1.2.50.** The bijection $n \mapsto n + 4$ maps $\{1, \dots, 6\}$ onto $\{5, \dots, 10\}$, so the second set has $6$ elements. The map $S \mapsto \{1, \dots, 4\} \setminus S$ is a bijection from the set of subsets of $\{1, 2, 3, 4\}$ of size $1$ onto those of size $3$, so there are as many of one as of the other.
 
@@ -41,7 +41,7 @@ The bijection rule lets a hard count be replaced by an easy one. The sum rule is
 
 Lean: `Finset.card_union_of_disjoint` and `Finset.card_biUnion` (Mathlib).
 
-*Proof.* The idea is to number the elements of $A$ first and then those of $B$. Let $h : \{1, \dots, m\} \to A$ and $g : \{1, \dots, n\} \to B$ be bijections. Define $u : \{1, \dots, m + n\} \to A \cup B$ by $u(i) = h(i)$ for $i \le m$ and $u(i) = g(i - m)$ for $i > m$.
+*Proof.* Number the elements of $A$ first and then those of $B$. Let $h : \{1, \dots, m\} \to A$ and $g : \{1, \dots, n\} \to B$ be bijections. Define $u : \{1, \dots, m + n\} \to A \cup B$ by $u(i) = h(i)$ for $i \le m$ and $u(i) = g(i - m)$ for $i > m$.
 
 The function $u$ is injective: two values from the same part are different since $h$ and $g$ are injective, and a value of $A$ never equals a value of $B$, since $A$ and $B$ are disjoint. It is surjective, since each element of $A \cup B$ is in $A$ or in $B$. So $|A \cup B| = m + n$.
 
