@@ -96,7 +96,7 @@ The coefficient $\binom{n+m-1}{m-1}$ is the number of lists $(j_1, \dots, j_m)$ 
 
 ### Proof
 
-The ring laws of Theorem P3.1.7 come first. The idea is to compare coefficients: each law for series becomes the same law for the numbers, applied to a finite sum.
+The ring laws of Theorem P3.1.7 come first. Compare coefficients: each law for series becomes the same law for the numbers, applied to a finite sum.
 
 *Proof.* The sum is a sum of sequences term by term, so its laws follow from the laws of the numbers. For the product, the coefficient of $z^n$ in $GH$ is $\sum_{i+j=n} a_i b_j$, and the coefficient in $HG$ is $\sum_{i+j=n} b_i a_j$. Renaming $i \leftrightarrow j$ in the sum shows that they are equal, so the product is commutative. For the unit, $[z^n](G \cdot 1) = \sum_{i+j=n} a_i [j = 0] = a_n$.
 
