@@ -11,6 +11,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P8 Chapter 2, Trees and their counts, and its solutions are rewritten in the voice of a mathematics text.
 - The solutions of Sections 5.4.5 to 5.4.9 state their computations as mathematics.
 - The sections of Chapter 5, Sorting, state their computations as mathematics.
+- The solutions of Sections 5.4 to 5.4.4 state their computations as mathematics.
 - P5 Chapter 1, Orders of growth and the $O$-notation, and its solutions are rewritten in the voice of a mathematics text.
 - P3 Chapter 3, Solving recurrences, and its solutions are rewritten in the voice of a mathematics text.
 - P7 Chapter 7, Linked memory and pointers, and its solutions are rewritten in the voice of a mathematics text.
