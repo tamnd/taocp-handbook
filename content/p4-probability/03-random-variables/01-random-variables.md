@@ -13,21 +13,23 @@ reviewed_by: []
 
 ### Statement
 
-A cost is a function of the input, so when the input is an outcome of a probability space, the cost is a function on that space, a random variable. What matters is its distribution, how likely each value is; the indicator makes a yes or no question into such a variable, and independence of two variables is what later makes the variance of a sum simple.
+A cost is a function of the input, so when the input is an outcome of a probability space, the cost is a function on that space: a random variable. What matters about it is its distribution, how likely each value is. The indicator turns a yes or no question into such a variable, and independence of two variables is what later makes the variance of a sum simple.
 
 **Definition P4.3.1 (random variable).** A random variable on a finite probability space $(\Omega, \Pr)$ is a function $X : \Omega \to \mathbb{R}$. For a real number $v$, the event $\{X = v\}$ is the set $\{\omega : X(\omega) = v\}$, and $\Pr(X = v)$ is its probability. The distribution of $X$ is the table of the numbers $\Pr(X = v)$ for the values $v$ that $X$ takes.
+
+The sets $\{X = v\}$ cut $\Omega$ into disjoint cells, and the distribution lists the weight of each cell.
 
 **Example P4.3.2.** Throw two dice and let $S$ be the sum. The values $2, 3, \dots, 12$ have the probabilities $\frac1{36}, \frac2{36}, \frac3{36}, \frac4{36}, \frac5{36}, \frac6{36}, \frac5{36}, \frac4{36}, \frac3{36}, \frac2{36}, \frac1{36}$. They add to $1$, because the events $\{S = v\}$ are disjoint and cover $\Omega$.
 
 **Example P4.3.3.** Let $\sigma$ be a uniform permutation of $\{1, 2, 3\}$ and let $L$ be the number of left-to-right maxima: the positions $k$ with $\sigma_k > \sigma_j$ for all $j < k$. The permutations $123, 132, 213, 231, 312, 321$ have $L = 3, 2, 2, 2, 1, 1$. So $\Pr(L = 1) = \frac26$, $\Pr(L = 2) = \frac36$ and $\Pr(L = 3) = \frac16$.
 
-The distribution of a function of $X$ follows from that of $X$: add the probabilities of the values with the same image.
+Often the quantity of interest is a function of a variable with a known distribution, such as the square of a deviation, and its distribution follows by merging cells.
 
 **Theorem P4.3.4 (the law of a function).** Let $X$ be a random variable and let $f : \mathbb{R} \to \mathbb{R}$. Then $f(X)$ is a random variable and $\Pr(f(X) = w) = \sum_{v : f(v) = w} \Pr(X = v)$.
 
-*Proof.* The event $\{f(X) = w\}$ is the disjoint union of the events $\{X = v\}$ over the values $v$ with $f(v) = w$. The sum rule for disjoint events gives the formula. $\square$
+*Proof.* The event $\{f(X) = w\}$ is a union of cells of $X$, namely those with $f(v) = w$, and the cells are disjoint. The sum rule for disjoint events gives the formula. $\square$
 
-**Example P4.3.5.** Let $X$ be uniform on $\{-1, 0, 1\}$ and $f(v) = v^2$. Then $\Pr(f(X) = 1) = \Pr(X = -1) + \Pr(X = 1) = \frac23$ and $\Pr(f(X) = 0) = \frac13$.
+**Example P4.3.5.** Let $X$ be uniform on $\{-1, 0, 1\}$ and $f(v) = v^2$. The function is not injective, so two cells merge: $\Pr(f(X) = 1) = \Pr(X = -1) + \Pr(X = 1) = \frac23$, and $\Pr(f(X) = 0) = \frac13$. So $X$ is uniform but $X^2$ is not.
 
 **Example P4.3.6.** Throw two dice. The minimum of the two numbers is $1, 2, \dots, 6$ with the probabilities $\frac{11}{36}, \frac9{36}, \frac7{36}, \frac5{36}, \frac3{36}, \frac1{36}$. The reason is that the minimum is at least $k$ exactly when both numbers are at least $k$, which has $(7 - k)^2$ outcomes, and the difference $(7 - k)^2 - (6 - k)^2 = 13 - 2k$ counts the outcomes with minimum $k$. The maximum has the probabilities $\frac1{36}, \frac3{36}, \dots, \frac{11}{36}$ in the reverse order.
 
@@ -37,13 +39,15 @@ The simplest random variables answer a yes or no question.
 
 **Example P4.3.8.** For the event "the sum of two dice is $7$" the indicator takes the value $1$ with probability $\frac16$ and the value $0$ with probability $\frac56$.
 
-**Example P4.3.9.** In the space of the permutations of $\{1, \dots, n\}$, let $A_i$ be "$\sigma_i = i$". The number of fixed points is the sum $I_{A_1} + \cdots + I_{A_n}$ of indicators. Writing a count as a sum of indicators is the main tool of Section 3.2.
+**Example P4.3.9.** A count is a sum of indicators. In the space of the permutations of $\{1, \dots, n\}$, let $A_i$ be "$\sigma_i = i$". The number of fixed points is the sum $I_{A_1} + \cdots + I_{A_n}$, which Section 3.2 studies one term at a time.
+
+Events combine by intersection, complement and union, and their indicators follow by arithmetic.
 
 **Theorem P4.3.10 (rules for indicators).** For events $A$ and $B$: $I_{A \cap B} = I_A I_B$, $I_{\overline{A}} = 1 - I_A$ and $I_{A \cup B} = I_A + I_B - I_A I_B$.
 
-*Proof.* Compare the two sides at each outcome $\omega$. The product $[\omega \in A][\omega \in B]$ is $1$ exactly when both brackets are $1$. The complement rule is $[\omega \notin A] = 1 - [\omega \in A]$. The third formula follows from the first two: $I_{A \cup B} = 1 - (1 - I_A)(1 - I_B)$. $\square$
+*Proof.* An identity between functions need only be checked at each outcome $\omega$, where every indicator is $0$ or $1$. The product $[\omega \in A][\omega \in B]$ is $1$ exactly when both brackets are $1$. The complement rule is $[\omega \notin A] = 1 - [\omega \in A]$. The third formula follows from the first two by De Morgan's law: $I_{A \cup B} = 1 - (1 - I_A)(1 - I_B)$. $\square$
 
-Independence of variables asks that probabilities multiply for every pair of values.
+The sums of Sections 3.2 and 3.3 simplify when two variables do not influence each other, which means that the weights of their cells multiply.
 
 **Definition P4.3.11 (independent variables).** Random variables $X$ and $Y$ on the same space are independent if $\Pr(X = a, Y = b) = \Pr(X = a) \Pr(Y = b)$ for all real numbers $a$ and $b$. Here $\Pr(X = a, Y = b)$ is the probability of the event $\{X = a\} \cap \{Y = b\}$.
 
@@ -51,9 +55,11 @@ Independence of variables asks that probabilities multiply for every pair of val
 
 **Example P4.3.13.** The number $R$ of the red die and the sum $S$ are not independent. The event $\{R = 1, S = 12\}$ is empty, so its probability is $0$, while $\Pr(R = 1) \Pr(S = 12) = \frac16 \cdot \frac1{36} \ne 0$.
 
+Independence is a property of cells, so it should survive any recoding of the values.
+
 **Theorem P4.3.14 (functions of independent variables).** If $X$ and $Y$ are independent, then $f(X)$ and $g(Y)$ are independent for all functions $f$ and $g$.
 
-*Proof.* For numbers $c$ and $e$, the event $\{f(X) = c\}$ is the disjoint union of the events $\{X = a\}$ over the $a$ with $f(a) = c$, and the same holds for $g(Y)$ with $e$. So $\Pr(f(X) = c, g(Y) = e) = \sum_{a, b} \Pr(X = a, Y = b)$ over the pairs with $f(a) = c$ and $g(b) = e$. By independence each term is $\Pr(X = a) \Pr(Y = b)$, and the double sum factors into $\Pr(f(X) = c) \Pr(g(Y) = e)$. $\square$
+*Proof.* The idea is that a function merges cells, and merging cells that multiply gives cells that multiply. For numbers $c$ and $e$, the event $\{f(X) = c\}$ is the disjoint union of the events $\{X = a\}$ over the $a$ with $f(a) = c$, and the same holds for $g(Y)$ with $e$. So $\Pr(f(X) = c, g(Y) = e) = \sum_{a, b} \Pr(X = a, Y = b)$ over the pairs with $f(a) = c$ and $g(b) = e$. By independence each term is $\Pr(X = a) \Pr(Y = b)$, and the double sum factors into $\Pr(f(X) = c) \Pr(g(Y) = e)$. $\square$
 
 **Example P4.3.15.** The indicator of "the red die is even" is a function of $R$, and the indicator of "the blue die is odd" is a function of $B$. Since $R$ and $B$ are independent, the two indicators are independent. Each has the value $1$ with probability $\frac12$, and both have the value $1$ with probability $\frac14$.
 
@@ -61,17 +67,17 @@ Independence of variables asks that probabilities multiply for every pair of val
 
 ### Proof
 
-Each proof here reads a statement about a random variable as one about the partition of $\Omega$ into the sets $\{X = v\}$, and the sum rule for disjoint events turns a sum over values into a sum over outcomes and back. Independence of two variables is a product rule on the cells of the two partitions. The proof of Theorem P4.3.14 shows that merging cells keeps the product rule, which is why independence survives a function.
+Each proof reads a statement about a random variable as one about the partition of $\Omega$ into the sets $\{X = v\}$; the sum rule for disjoint events turns a sum over values into a sum over outcomes and back. Independence is a product rule on the cells of two partitions, and Theorem P4.3.14 shows that merging cells keeps it.
 
 ### Examples
 
 **Example P4.3.17 (the product of two dice).** The product $R B$ of two dice takes $18$ different values. The value $12$ has the pairs $(2, 6)$, $(3, 4)$, $(4, 3)$, $(6, 2)$, so $\Pr(R B = 12) = \frac4{36} = \frac19$.
 
-**Example P4.3.18 (minimum and maximum).** The minimum $M_1$ and the maximum $M_2$ of two dice are not independent. The pair $(M_1, M_2) = (2, 5)$ has the two outcomes $(2, 5)$ and $(5, 2)$, so its probability is $\frac2{36} = \frac1{18}$. The product $\Pr(M_1 = 2) \Pr(M_2 = 5) = \frac9{36} \cdot \frac9{36} = \frac1{16}$ is different.
+**Example P4.3.18 (minimum and maximum).** The minimum $M_1$ and the maximum $M_2$ of two dice are not independent. The pair $(M_1, M_2) = (2, 5)$ has the two outcomes $(2, 5)$ and $(5, 2)$, so its probability is $\frac2{36} = \frac1{18}$. The product $\Pr(M_1 = 2) \Pr(M_2 = 5) = \frac9{36} \cdot \frac9{36} = \frac1{16}$ is different. The inequality $M_1 \le M_2$ ties the two together.
 
 ### Exercises
 
-Exercises 1, 2, 5, 6 and 8 compute distributions. Exercise 3 extends the rules for indicators, Exercise 4 restates independence with sets of values, and Exercise 7 generalizes Example P4.3.16.
+Start with Exercises 1 and 8, which count outcomes of dice, and Exercise 5, which tests independence on one pair of values. Exercises 2 and 6 count permutations, and Sections 3.2 and 3.3 use their tables as checks. Exercise 3 extends the rules for indicators to three events, Exercise 4 restates independence with sets of values, and Exercise 7 generalizes Example P4.3.16.
 
 1. [M10] Find $\Pr(R B = 12)$ for two dice and the number of different values of $R B$.
 2. [M20] Find the distribution of the number of inversions of a uniform permutation of $\{1, 2, 3, 4\}$, and check that the probabilities add to $1$.
@@ -84,7 +90,7 @@ Exercises 1, 2, 5, 6 and 8 compute distributions. Exercise 3 extends the rules f
 
 ### Lean
 
-In the Lean files a finite probability space is a finite type with uniform weights, a random variable is a function to the rationals, its average is the plain mean of its values, and the probability of an event is the average of its indicator. For a general measure, Mathlib defines independence of two random variables. The law of a function, Theorem P4.3.4, is not stated in Lean.
+The Lean files use the simplest model: a finite probability space is a finite type with uniform weights, a random variable is a function to the rationals, its average is the plain mean of its values, and the probability of an event is the average of its indicator. For a general measure, Mathlib defines independence of two random variables. The law of a function, Theorem P4.3.4, has no statement in Lean.
 
 ### Notes and history
 
