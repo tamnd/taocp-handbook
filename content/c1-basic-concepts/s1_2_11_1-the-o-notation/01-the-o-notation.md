@@ -76,7 +76,7 @@ The sum $H_n = 1 + 1/2 + \cdots + 1/n$ grows like $\ln n$, and the difference te
 
 The product $n\,e_n$ stays below $1$, as the theorem says, and it climbs toward $1/2$, so the constant $M=1$ is about twice what large $n$ need.
 
-*Proof.* The idea is to compare the steps of $d_n = H_n - \ln n$ with the steps of the telescoping series $\sum 1/(k(k+1))$. Two facts about the logarithm are needed. First, $\ln(1 + x) \le x$ for $x > -1$, with equality only at $x=0$, so $\ln(1 + 1/n) < 1/n$. Second, $\ln(1 + 1/n) = \int_n^{n+1} dt/t > 1/(n+1)$, since the integrand exceeds $1/(n+1)$ on the interval. Because $d_n - d_{n+1} = \ln(1 + 1/n) - 1/(n+1)$, these give
+*Proof.* Compare the steps of $d_n = H_n - \ln n$ with the steps of the telescoping series $\sum 1/(k(k+1))$. Two facts about the logarithm are needed. First, $\ln(1 + x) \le x$ for $x > -1$, with equality only at $x=0$, so $\ln(1 + 1/n) < 1/n$. Second, $\ln(1 + 1/n) = \int_n^{n+1} dt/t > 1/(n+1)$, since the integrand exceeds $1/(n+1)$ on the interval. Because $d_n - d_{n+1} = \ln(1 + 1/n) - 1/(n+1)$, these give
 
 $$0 < d_n - d_{n+1} < \frac{1}{n} - \frac{1}{n+1} = \frac{1}{n(n+1)}.$$
 
@@ -206,7 +206,7 @@ Node: TAXX69HR0S · Lean: `TAOCP.S1_2_11.eq11`
 
 Convergence at $z_0$ makes the terms $a_k z_0^k$ bounded, and that bound controls the tail inside the disc of radius $|z_0|/2$; if the series converges at a point far from $0$, the radius $r$ can be large. Take $g(z) = e^z$, $m = 2$ and $z_0 = 1$. Then $a_k z_0^k = 1/k! \le 1 = B$, and the proof below gives $M = 2B/|z_0|^3 = 2$ and $r = 1/2$. At $z = 0.1$ the value is $e^{0.1} = 1.10517092$, the partial sum $1 + 0.1 + 0.005$ is $1.105$, the tail is $0.00017092$, and the bound is $2 \cdot 0.1^3 = 0.002$, so the guaranteed error is about eleven times the actual one.
 
-*Proof.* The idea is to dominate the tail by a geometric series. The terms $a_k z_0^k$ of a convergent series tend to $0$, so there is a number $B$ with $|a_k z_0^k| \le B$ for all $k$. Let $|z| \le |z_0|/2$ and put $q = |z/z_0| \le 1/2$. Then
+*Proof.* Dominate the tail by a geometric series. The terms $a_k z_0^k$ of a convergent series tend to $0$, so there is a number $B$ with $|a_k z_0^k| \le B$ for all $k$. Let $|z| \le |z_0|/2$ and put $q = |z/z_0| \le 1/2$. Then
 
 $$\left|\sum_{k > m} a_k z^k\right| \le \sum_{k > m} |a_k z_0^k|\, q^k \le B \sum_{k > m} q^k = \frac{B\, q^{m+1}}{1 - q} \le 2B\, q^{m+1} = \frac{2B}{|z_0|^{m+1}}\, |z|^{m+1}.$$
 
@@ -252,7 +252,7 @@ Node: TAC9CS23R1 · Lean: not yet stated
 
 The left side is the generating function of the harmonic numbers (Section 1.2.9), and the statement is that its first $m$ coefficients are $H_1,\ldots,H_m$, with an error of the order of the next power. The first term is $z$ because $H_1 = 1$. For $m = 3$ and $z = 0.1$ the partial sum is $0.1 + 1.5 \cdot 0.01 + (11/6) \cdot 0.001 = 0.116833333$ against $\ln(1/0.9)/0.9 = 0.117067240$. The error is $2.339 \cdot 10^{-4}$, the same size as the next term $H_4 z^4 = (25/12) \cdot 10^{-4} = 2.083 \cdot 10^{-4}$.
 
-*Proof.* The idea is to multiply two series whose coefficients are known. The coefficient of $z^n$ in the product of $1/(1-z) = \sum_{j \ge 0} z^j$ and $\ln(1/(1-z)) = \sum_{k \ge 1} z^k/k$ is $\sum_{k=1}^{n} 1/k = H_n$, since $z^k/k$ pairs with $z^{n-k}$. Both series converge for $|z| < 1$, so the product converges there and equals the left side. At $z_0 = 1/2$ the terms $H_n 2^{-n}$ tend to $0$ because $H_n \le n$. Theorem C1.1.2.11.1.15 gives the claim. $\square$
+*Proof.* Multiply two series whose coefficients are known. The coefficient of $z^n$ in the product of $1/(1-z) = \sum_{j \ge 0} z^j$ and $\ln(1/(1-z)) = \sum_{k \ge 1} z^k/k$ is $\sum_{k=1}^{n} 1/k = H_n$, since $z^k/k$ pairs with $z^{n-k}$. Both series converge for $|z| < 1$, so the product converges there and equals the left side. At $z_0 = 1/2$ the terms $H_n 2^{-n}$ tend to $0$ because $H_n \le n$. Theorem C1.1.2.11.1.15 gives the claim. $\square$
 
 Series in powers of $z$ are not the only expansions the section needs. For the factorial powers with real exponent, the Stirling numbers must first be given a meaning for a real upper index, and polynomials provide it.
 
@@ -266,7 +266,7 @@ Node: none
 
 The Stirling numbers are defined for integers only. But when the lower index is the upper index minus a fixed $k$, the number is a polynomial in the upper index, and this is the natural meaning for real $r$. The polynomials are unique, since a polynomial is fixed by its values at infinitely many integers. Note that $\sigma_k(n) = 0$ for integers $0 \le n < k$, and the polynomial takes the value $0$ there too. A check against Section 1.2.6 at $n = 4$: $\sigma_2(4) = 4 \cdot 3 \cdot 2 \cdot 11/24 = 11 = \left[{4 \atop 2}\right]$, $\sigma_3(4) = 16 \cdot 9 \cdot 2 \cdot 1/48 = 6 = \left[{4 \atop 1}\right]$, $\tau_2(4) = 4 \cdot 3 \cdot 2 \cdot 7/24 = 7 = \left\{{4 \atop 2}\right\}$ and $\tau_3(4) = 4 \cdot 3 \cdot 4 \cdot 1/48 = 1 = \left\{{4 \atop 1}\right\}$. At $r = 1/2$, where no integer meaning exists, the values are $\sigma_1 = \tau_1 = -1/8$, $\sigma_2 = 1/128$, $\tau_2 = -7/128$, $\sigma_3 = 5/1024$ and $\tau_3 = -75/1024$.
 
-*Proof.* The idea is to express each number as a symmetric function of $n$ values, apply Newton's identities, and count degrees.
+*Proof.* Express each number as a symmetric function of $n$ values, apply Newton's identities, and count degrees.
 
 First kind. The product $x(x+1)\cdots(x+n-1) = x^n \prod_{i=0}^{n-1}(1 + i/x)$ has the coefficient of $x^{n-k}$ equal to the elementary symmetric sum $e_k(0, 1, \ldots, n-1)$, and by Section 1.2.6 this coefficient is $\left[{n \atop n-k}\right]$. Newton's identities $k\,e_k = \sum_{i=1}^{k} (-1)^{i-1} e_{k-i}\, p_i$, with the power sums $p_i = 0^i + 1^i + \cdots + (n-1)^i$, express $e_k$ as a polynomial in $p_1, \ldots, p_k$, each term of which has the form $\prod p_{i_t}$ with $\sum i_t = k$. The sum $p_i$ is a polynomial in $n$ of degree $i + 1$ (Section 1.2.11.2, or induction on $i$ with the difference of $n^{i+1}$). A product of $t \le k$ of them has degree $\sum (i_t + 1) \le 2k$. So $e_k$ is a polynomial $\sigma_k(n)$ of degree at most $2k$, and the identity holds for all integers $n \ge 0$, including those with fewer than $k$ variables, because Newton's identities are identities of polynomials in the variables and give $e_k = 0$ there.
 
@@ -308,7 +308,7 @@ For a nonnegative integer $r$ the rising power $n(n+1)\cdots(n+r-1)$ is a polyno
 
 For other $r$ the series does not converge. At $r = 1/2$ the coefficients $\sigma_k(1/2)$ become large. Computed in exact fractions, the terms $|\sigma_k(1/2)|\,2^{-k}$ (the series at $n = 2$) are $0.0625$ for $k = 1$, $0.00061$ for $k = 3$, $2.1 \cdot 10^{-7}$ for $k = 10$ and $9.9 \cdot 10^{-8}$ for $k = 14$, which is the smallest of all. After that the terms rise: $303$ for $k = 44$ and $47620$ for $k = 48$. So the series diverges for each $n$, as exercise 1.2.11.1-12 proves, and each truncation is nevertheless right.
 
-For $r = 3$ and $n = 4$ the formula is the identity $4 \cdot 5 \cdot 6 = 120 = 4^3 + 3 \cdot 4^2 + 2 \cdot 4 = 64 + 48 + 8$, with $\sigma_1(3) = 3$ and $\sigma_2(3) = 2$. The case $r = 1/2$ and $n = 100$ shows the error term at work. The exact value is $\Gamma(100.5)/\Gamma(100) = 9.98750786126$, and the partial sums and their errors are
+For $r = 3$ and $n = 4$ the formula is the identity $4 \cdot 5 \cdot 6 = 120 = 4^3 + 3 \cdot 4^2 + 2 \cdot 4 = 64 + 48 + 8$, with $\sigma_1(3) = 3$ and $\sigma_2(3) = 2$. The case $r = 1/2$ and $n = 100$ shows the size of the error term. The exact value is $\Gamma(100.5)/\Gamma(100) = 9.98750786126$, and the partial sums and their errors are
 
 | $m$ | partial sum | exact minus sum | error $/\ n^{r-m-1}$ |
 |---|---|---|---|
@@ -342,7 +342,7 @@ For $r = 3$ and $n = 4$ the formula reads $4 \cdot 3 \cdot 2 = 24 = 4^3 - 3 \cdo
 
 The last column tends to the next coefficient $(-1)^{m+1}\sigma_{m+1}(1/2)$, which is $0.125$, $0.00781$, $-0.00488$ and $-0.00064$ for $m = 0, 1, 2, 3$.
 
-*Proof.* The idea is to reduce to Lemma C1.1.2.11.1.21 with $x = n + 1 - r$ and then re-expand in powers of $n$. Put $x = n + 1 - r$. Then $n^{\underline{r}} = \Gamma(x + r)/\Gamma(x)$, and Lemma C1.1.2.11.1.21 gives $n^{\underline{r}} = \sum_{k \le m} \sigma_k(r)\, x^{r-k} + O(x^{r-m-1})$. Write $x^{r-k} = n^{r-k}(1 + (1-r)/n)^{r-k}$ and expand by eq. (14): $x^{r-k} = n^{r-k} \sum_{l \le m-k} \binom{r-k}{l}(1-r)^l n^{-l} + O(n^{r-m-1})$. Collect the powers of $n$. This gives $n^{\underline{r}} = \sum_{i \le m} d_i(r)\, n^{r-i} + O(n^{r-m-1})$ with $d_i(r) = \sum_{k+l=i} \sigma_k(r) \binom{r-k}{l}(1-r)^l$, a polynomial in $r$. For an integer $r \ge 0$ the falling power is the polynomial $\sum_i (-1)^i \sigma_i(r)\, n^{r-i}$ by eq. 1.2.6(44), so $d_i(r) = (-1)^i \sigma_i(r)$ at all integers $r \ge 0$, by the uniqueness of the coefficients (see the proof of Lemma C1.1.2.11.1.21). Two polynomials that agree at all nonnegative integers are equal, so $d_i = (-1)^i \sigma_i$ for all real $r$. $\square$
+*Proof.* Reduce to Lemma C1.1.2.11.1.21 with $x = n + 1 - r$ and then re-expand in powers of $n$. Put $x = n + 1 - r$. Then $n^{\underline{r}} = \Gamma(x + r)/\Gamma(x)$, and Lemma C1.1.2.11.1.21 gives $n^{\underline{r}} = \sum_{k \le m} \sigma_k(r)\, x^{r-k} + O(x^{r-m-1})$. Write $x^{r-k} = n^{r-k}(1 + (1-r)/n)^{r-k}$ and expand by eq. (14): $x^{r-k} = n^{r-k} \sum_{l \le m-k} \binom{r-k}{l}(1-r)^l n^{-l} + O(n^{r-m-1})$. Collect the powers of $n$. This gives $n^{\underline{r}} = \sum_{i \le m} d_i(r)\, n^{r-i} + O(n^{r-m-1})$ with $d_i(r) = \sum_{k+l=i} \sigma_k(r) \binom{r-k}{l}(1-r)^l$, a polynomial in $r$. For an integer $r \ge 0$ the falling power is the polynomial $\sum_i (-1)^i \sigma_i(r)\, n^{r-i}$ by eq. 1.2.6(44), so $d_i(r) = (-1)^i \sigma_i(r)$ at all integers $r \ge 0$, by the uniqueness of the coefficients (see the proof of Lemma C1.1.2.11.1.21). Two polynomials that agree at all nonnegative integers are equal, so $d_i = (-1)^i \sigma_i$ for all real $r$. $\square$
 
 The same method inverts the expansion, writing a power in falling powers, and the result is the second-kind analogue.
 
@@ -352,7 +352,7 @@ $$n^{r} = \sum_{k=0}^{m} \left\{{r \atop r-k}\right\} n^{\underline{r-k}} + O\!\
 
 For a nonnegative integer $r$ this is eq. 1.2.6(45). At $r = 3$ and $n = 4$ it reads $64 = 4 \cdot 3 \cdot 2 + 3 \cdot 4 \cdot 3 + 1 \cdot 4 = 24 + 36 + 4$, with $\tau_1(3) = 3$ and $\tau_2(3) = 1$. At $r = 1/2$ and $n = 100$, with $n^{\underline{1/2-k}} = \Gamma(101)/\Gamma(100.5 + k)$, the partial sums are $10.0125078$, $10.0000544$, $10.00000072$ and $10.0000000161$ for $m = 0, 1, 2, 3$. The errors $10 - \text{sum}$ divided by $n^{r-m-1}$ are $-0.1251$, $-0.0544$, $-0.0717$ and $-0.161$, and they tend to $\tau_{m+1}(1/2)$, which is $-1/8$, $-7/128 = -0.0547$, $-75/1024 = -0.0732$ and $-5509/32768 = -0.168$.
 
-*Proof.* The idea is that composing the two expansions must give the identity, and a polynomial identity can be checked at integers. Insert the theorem with $r - k$ in place of $r$ into the right side:
+*Proof.* Composing the two expansions must give the identity, and a polynomial identity can be checked at integers. Insert the theorem with $r - k$ in place of $r$ into the right side:
 
 $$\sum_{k \le m} \tau_k(r)\, n^{\underline{r-k}} = \sum_{k \le m} \tau_k(r) \sum_{i \le m-k} (-1)^i \sigma_i(r-k)\, n^{r-k-i} + O(n^{r-m-1}) = \sum_{j \le m} w_j(r)\, n^{r-j} + O(n^{r-m-1}),$$
 
@@ -374,7 +374,7 @@ Taking the $n$th root pushes a number toward $1$, but the number $n$ grows, and 
 
 so the sequence has its maximum at $n = 3$ and decreases to $1$ from there on. At $n = 1000$ one has $x = 0.006907755$, $e^x = 1.006931669$ and $1 + x = 1.006907755$, so the error is $2.391 \cdot 10^{-5}$, below $x^2 = 4.772 \cdot 10^{-5}$. The ratio of the error to $x^2$ is $0.501$, so the best constant for large $n$ is close to $1/2$.
 
-*Proof.* The idea is to bound the tail of the exponential series by its first term, using $x\le1$. For $0 \le x \le 1$ the series gives $e^x - 1 - x = \sum_{k \ge 2} x^k/k! \le x^2 \sum_{k \ge 2} 1/k! = x^2 (e - 2) < x^2$, because $x^k \le x^2$ for $k \ge 2$. The function $\ln t/t$ has the derivative $(1 - \ln t)/t^2$, so its maximum is $1/e$, at $t = e$. Hence $0 \le \ln n/n \le 1/e < 1$ for $n \ge 1$, and the bound applies with $x = \ln n / n$; so $M = 1$ and $n_0 = 1$. The same derivative is negative for $t > e$, so $\ln n/n$ decreases for $n \ge 3$, and so does $\sqrt[n]{n} = e^{\ln n/n}$. It tends to $e^0 = 1$ because $\ln n/n \to 0$ (exercise 1.2.11.1-8). $\square$
+*Proof.* Bound the tail of the exponential series by its first term, using $x\le1$. For $0 \le x \le 1$ the series gives $e^x - 1 - x = \sum_{k \ge 2} x^k/k! \le x^2 \sum_{k \ge 2} 1/k! = x^2 (e - 2) < x^2$, because $x^k \le x^2$ for $k \ge 2$. The function $\ln t/t$ has the derivative $(1 - \ln t)/t^2$, so its maximum is $1/e$, at $t = e$. Hence $0 \le \ln n/n \le 1/e < 1$ for $n \ge 1$, and the bound applies with $x = \ln n / n$; so $M = 1$ and $n_0 = 1$. The same derivative is negative for $t > e$, so $\ln n/n$ decreases for $n \ge 3$, and so does $\sqrt[n]{n} = e^{\ln n/n}$. It tends to $e^0 = 1$ because $\ln n/n \to 0$ (exercise 1.2.11.1-8). $\square$
 
 Multiplying by $n$ turns this into a statement about a difference quotient.
 
@@ -398,7 +398,7 @@ A reader who sees $g = O(f)$ may take $f$ for the true order of $g$, but $g$ can
 
 For $g(n) = (n^2 + n)/2$ one has $g = \Omega(n^2)$ with $L = 1/2$ and $n_0 = 1$, since $(n^2 + n)/2 \ge n^2/2$, and $g = O(n^2)$ with $M = 1$, since $n \le n^2$. So $g = \Theta(n^2)$. It is not $\Omega(n^3)$, since $g(n)/n^3 \to 0$. A less obvious pair is the harmonic numbers against the logarithm: $H_n = \Theta(\ln n)$ with $L = 1$, $M = 1 + 1/\ln 2 = 2.4427$ and $n_0 = 2$. At $n = 2$ the ratio $H_n/\ln n$ is $1.5/0.6931 = 2.164$, and at $n = 1000$ it is $7.4855/6.9078 = 1.084$, so the upper constant is needed only for the smallest $n$.
 
-*Proof.* The idea is to compare $H_n$ with the integral of $1/t$ from both sides. For $n \ge 2$, $H_n = \sum_{k \le n} 1/k \ge \sum_{k \le n} \int_k^{k+1} dt/t = \ln(n+1) > \ln n$. Also $H_n - 1 = \sum_{k=2}^{n} 1/k \le \sum_{k=2}^{n} \int_{k-1}^{k} dt/t = \ln n$, so $H_n \le 1 + \ln n$. (Theorem C1.1.2.11.1.3 alone gives only $H_n < \ln n + \gamma + 1/n$, which at $n = 2$ is already larger than $1 + \ln n$.) Finally $1 \le \ln n/\ln 2$ for $n \ge 2$, so $H_n \le (1/\ln 2 + 1) \ln n$. $\square$
+*Proof.* Compare $H_n$ with the integral of $1/t$ from both sides. For $n \ge 2$, $H_n = \sum_{k \le n} 1/k \ge \sum_{k \le n} \int_k^{k+1} dt/t = \ln(n+1) > \ln n$. Also $H_n - 1 = \sum_{k=2}^{n} 1/k \le \sum_{k=2}^{n} \int_{k-1}^{k} dt/t = \ln n$, so $H_n \le 1 + \ln n$. (Theorem C1.1.2.11.1.3 alone gives only $H_n < \ln n + \gamma + 1/n$, which at $n = 2$ is already larger than $1 + \ln n$.) Finally $1 \le \ln n/\ln 2$ for $n \ge 2$, so $H_n \le (1/\ln 2 + 1) \ln n$. $\square$
 
 **Theorem C1.1.2.11.1.27 (the lower bound, TAOCP eq. 1.2.11.1(20)).** Let $f$ and $g$ be functions of $n$. The statement below is true exactly when some $L > 0$ and some $n_0$ give $|g(n)| \ge L|f(n)|$ from $n = n_0$ on:
 
