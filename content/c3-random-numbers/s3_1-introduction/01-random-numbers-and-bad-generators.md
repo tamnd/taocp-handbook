@@ -73,7 +73,7 @@ Von Neumann proposed the rule about 1946. It is easy to code and it is poor, as 
 
 A start can also fall into a loop of length $1$. From $X_0=1329$ the squares are $1329^2=01766241$, $7662^2=58706244$, $7062^2=49871844$ and $8718^2=76003524$, so the sequence is $1329, 7662, 7062, 8718, 35, 12, 1, 0, 0, \ldots$. Here $35^2=1225 \to 00001225$ has the middle $0012$, $12^2=144 \to 00000144$ has the middle $0001$, and $1^2=1$ has the middle $0000$. Zero maps to zero, so the sequence has dropped to zero after seven steps and stays there.
 
-How common are the bad endings? A program that follows the rule from each of the $10000$ starts finds that every sequence ends in one of eight loops. The table gives each loop, its length, and the number of starts that end in it.
+How common are the bad endings? Followed from each of the $10000$ starts, the rule ends every sequence in one of eight loops. The table gives each loop, its length, and the number of starts that end in it.
 
 | Loop | Length | Starts that end in it |
 |---|---|---|
