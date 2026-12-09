@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-The recurrence $(n+1)a_{n+1} = 2(2n+1)a_n$ for $\binom{2n}{n}$ has coefficients that depend on $n$, so the method of Section 3.1 no longer applies. But multiplying the coefficient of $z^n$ by $n$ is differentiation followed by multiplication by $z$, so a recurrence with polynomial coefficients becomes a differential equation for the generating function.
+The recurrence $(n+1)a_{n+1} = 2(2n+1)a_n$ for $\binom{2n}{n}$ has coefficients that depend on $n$, so partial fractions no longer apply. But multiplying the coefficient of $z^n$ by $n$ is differentiation followed by multiplication by $z$, so a recurrence with polynomial coefficients becomes a differential equation for the generating function.
 
 **Definition P3.3.18 (polynomial coefficients).** A recurrence has *polynomial coefficients* if it has the form
 $$p_0(n)\, a_{n+d} + p_1(n)\, a_{n+d-1} + \cdots + p_d(n)\, a_n = g_n \quad (n \ge 0)$$
@@ -25,7 +25,7 @@ Lean: no statement in the project (not yet stated).
 
 **Example P3.3.20.** $n D_{n-1} + (-1)^n = D_n$, the recurrence of the number of derangements, has the coefficient $n$ in front of $D_{n-1}$.
 
-The translation rests on a dictionary of operations on the index.
+To turn such a recurrence into an equation, each operation on the index needs its counterpart for the series.
 
 **Theorem A (the dictionary).** Let $A(z) = \sum a_n z^n$. Then, as series in $z$:
 
@@ -42,17 +42,19 @@ Rule 1 turns a factor $n$ into the operator $\theta$, and rules 2 and 3 turn a s
 
 **Example P3.3.22.** For $a_n = 2^n$ the rule 2 gives $(A - 1)/z = \frac{1}{z}\bigl(\frac{1}{1-2z} - 1\bigr) = \frac{2}{1-2z}$, the generating function of $2^{n+1}$.
 
-A differential equation has many solutions in general; here the first coefficient settles which one is wanted.
+The differential equation is only useful if it determines the series. In general it has many solutions, but here the first coefficient settles which one is wanted.
 
 **Theorem B (uniqueness).** Let $p$, $q$, $r$ be polynomials with $p(0) \ne 0$ and let $\alpha$ be a number. The differential equation $p(z) A' = q(z) A + r(z)$ has exactly one series solution with $a_0 = \alpha$.
 
 Lean: no statement in the project (not yet stated).
 
-The equation and the first term give the coefficients one by one. Hence a series that one guesses, for example a binomial series, is the generating function of the recurrence as soon as it satisfies the equation and has the right $a_0$.
+The equation and the first term give the coefficients one by one. Hence a series that one guesses is the generating function of the recurrence as soon as it satisfies the equation and has the right $a_0$. The hypothesis $p(0) \ne 0$ cannot be dropped. The equation $zA' = A$ has $p = z$, and its coefficients satisfy $n a_n = a_n$, so $a_n = 0$ for $n \ne 1$: every series $\alpha z$ is a solution with $a_0 = 0$, and there is none with $a_0 = 1$.
 
 **Example P3.3.23.** $(1 - 4z) A' = 2A$ has $p(0) = 1$. With $a_0 = 1$ the coefficient of $z^{n-1}$ gives $n a_n - 4(n-1) a_{n-1} = 2 a_{n-1}$, so $a_n = \frac{2(2n-1)}{n} a_{n-1}$. The terms are $1, 2, 6, 20, 70$, the central binomial coefficients.
 
 **Example P3.3.24.** $A' = aA$ with $A(0) = 1$ has $p = 1$ and $q = a$. Write $A = \sum \alpha_n z^n$. The coefficient of $z^{n-1}$ gives $n \alpha_n = a \alpha_{n-1}$, so $\alpha_n = a^n/n!$. The solution is $E(az)$, so the equation $A' = aA$ characterizes the exponential.
+
+The dictionary and uniqueness together give a routine.
 
 **The method of four steps.** To solve a recurrence with polynomial coefficients:
 
@@ -61,17 +63,21 @@ The equation and the first term give the coefficients one by one. Hence a series
 3. Use Theorem A to turn each sum into $A$ or its derivative. The result is a differential equation.
 4. Solve the equation, and read the coefficients.
 
+The harmonic numbers give a recurrence with polynomial coefficients once the denominator $n$ is cleared.
+
 **Example P3.3.25.** The harmonic numbers satisfy $H_n = H_{n-1} + 1/n$ for $n \ge 1$, with $H_0 = 0$. Step 1: $n H_n - n H_{n-1} = 1$ for $n \ge 1$. Steps 2 and 3: $\sum n H_n z^n = z A'$ and $\sum n H_{n-1} z^n = z (zA)' = zA + z^2 A'$ by Theorem A, and the right side is $z/(1-z)$. So $z A' - zA - z^2 A' = z/(1-z)$, which gives $(1 - z)A' - A = 1/(1-z)$. Step 4: the series $A = L(z)/(1-z)$ with $L = \ln\frac{1}{1-z}$ solves it, since $A' = \frac{1 + L}{(1-z)^2}$ and $(1-z)A' - A = \frac{1 + L}{1-z} - \frac{L}{1-z} = \frac{1}{1-z}$. By Theorem B, it is the generating function of $H_n$, as Section 2.1 found.
 
 **Example P3.3.26.** A guessed solution can also be a power of a known series. The numbers $b_n = (2n+1)\binom{2n}{n}$ satisfy $(n+1)b_{n+1} = 2(2n+3) b_n$, because $\frac{(2n+3)\binom{2n+2}{n+1}}{(2n+1)\binom{2n}{n}} = \frac{2(2n+3)}{n+1}$. The dictionary gives $B' = 4zB' + 6B$, that is $(1 - 4z)B' = 6B$. The series $S^3$ solves it, where $S$ is the series of Section 2.3: $(S^3)' = 3S^2 S' = 6S^3/(1-4z)$. So $B = S^3$. The first terms $1, 6, 30, 140, 630$ are $(2n+1)\binom{2n}{n}$: for example $5 \cdot 6 = 30$ and $7 \cdot 20 = 140$.
 
 ### Proof
 
-Rules 1 to 4 of Theorem A are bookkeeping on the index of a power. Rule 1 is rule 6 of the derivative in Section 2.1: $z A' = \sum_{n} n a_n z^n$. Apply it again: $\theta^2 A$ has the coefficient $n^2 a_n$, and in general $\theta^k A$ has $n^k a_n$. So $q(\theta) A$ has $q(n) a_n$ for each polynomial $q$. Rule 2: $A - a_0 = \sum_{n \ge 1} a_n z^n = z \sum_{n \ge 0} a_{n+1} z^n$. Rule 3: $zA = \sum a_n z^{n+1}$. Rule 4 is the definition of the derivative. $\square$
+Theorem A is bookkeeping on the index of a power. Rule 1 is rule 6 of the derivative in Section 2.1: $z A' = \sum_{n} n a_n z^n$. Apply it again: $\theta^2 A$ has the coefficient $n^2 a_n$, and in general $\theta^k A$ has $n^k a_n$. So $q(\theta) A$ has $q(n) a_n$ for each polynomial $q$. Rule 2: $A - a_0 = \sum_{n \ge 1} a_n z^n = z \sum_{n \ge 0} a_{n+1} z^n$. Rule 3: $zA = \sum a_n z^{n+1}$. Rule 4 is the definition of the derivative. $\square$
 
-Theorem B holds because $p(0) \ne 0$, so the equation can be solved for each coefficient in terms of the earlier ones. Let $p = \sum p_j z^j$, $q = \sum q_j z^j$, $r = \sum r_j z^j$. The coefficient of $z^{n-1}$ on the left is $\sum_{j=0}^{n-1} p_j (n - j) a_{n-j}$, and on the right it is $\sum_{j=0}^{n-1} q_j a_{n-1-j} + r_{n-1}$. The term of the left side with $j = 0$ is $p_0 n a_n$, and the other terms of both sides involve only $a_k$ with $k < n$. Since $p_0 \ne 0$ and $n \ge 1$, the equation gives $a_n$ from $a_0, \dots, a_{n-1}$. So $a_1, a_2, \dots$ are determined by $a_0$, and the series with these coefficients is a solution. $\square$
+Theorem B holds because $p(0) \ne 0$: each coefficient of the equation then involves one new unknown, the one to be found, and so the equation can be solved for the coefficients in turn. Let $p = \sum p_j z^j$, $q = \sum q_j z^j$, $r = \sum r_j z^j$. The coefficient of $z^{n-1}$ on the left is $\sum_{j=0}^{n-1} p_j (n - j) a_{n-j}$, and on the right it is $\sum_{j=0}^{n-1} q_j a_{n-1-j} + r_{n-1}$. The term of the left side with $j = 0$ is $p_0 n a_n$, and the other terms of both sides involve only $a_k$ with $k < n$. Since $p_0 \ne 0$ and $n \ge 1$, the equation gives $a_n$ from $a_0, \dots, a_{n-1}$. So $a_1, a_2, \dots$ are determined by $a_0$, and the series with these coefficients is a solution. $\square$
 
 ### Examples
+
+The four steps recover the central binomial coefficients, sum the squares, and meet a recurrence where uniqueness fails.
 
 **Example P3.3.27 (the central binomial coefficients).** Let $a_n = \binom{2n}{n}$. Step 1: $(n+1)a_{n+1} - 2(2n+1)a_n = 0$ for $n \ge 0$. Steps 2 and 3: $\sum (n+1)a_{n+1}z^n = A'$ and $\sum (4n + 2) a_n z^n = 4zA' + 2A$. So $A' = 4zA' + 2A$, that is $(1 - 4z)A' = 2A$. Step 4: the series $S$ of Section 2.3 satisfies $S' = 2S/(1-4z)$ and $S(0) = 1$, so by Theorem B it is the generating function of the recurrence, which is the sequence of $\binom{2n}{n}$. This agrees with Section 2.3, which found $S$ from the product rule.
 

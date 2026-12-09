@@ -24,6 +24,8 @@ Lean: Mathlib has `catalan` with `catalan_succ` and `catalan_eq_centralBinom_div
 
 **Example P3.3.32.** $C_5 = C_0C_4 + C_1C_3 + C_2C_2 + C_3C_1 + C_4C_0 = 14 + 5 + 4 + 5 + 14 = 42$.
 
+Computing $C_n$ this way takes about $n$ products for each term, so a formula is worth having. The generating function supplies it.
+
 **Theorem A (the Catalan numbers).** Let $C(z) = \sum C_n z^n$. Then $C = 1 + zC^2$, and
 $$C(z) = \frac{1 - \sqrt{1 - 4z}}{2z} = \frac{2}{1 + \sqrt{1 - 4z}}, \qquad C_n = \frac{1}{n+1}\binom{2n}{n},$$
 where $\sqrt{1 - 4z}$ is the series with constant term $1$ whose square is $1 - 4z$.
@@ -35,6 +37,8 @@ The recurrence says that $C_{n+1}$ is the coefficient of $z^n$ in $C^2$, so $C$ 
 **Example P3.3.33.** $\binom{2n}{n}/(n+1)$ for $n = 0, \dots, 6$: $1, 1, 2, 5, 14, 42, 132$. For $n = 4$ it is $70/5 = 14$.
 
 **Example P3.3.34.** The coefficient of $z^2$ of $\frac{1 - \sqrt{1-4z}}{2z}$ comes from the series $\sqrt{1-4z} = 1 - 2z - 2z^2 - 4z^3 - 10 z^4 - \cdots$, so $1 - \sqrt{1-4z} = 2z + 2z^2 + 4z^3 + 10z^4 + \cdots$, and division by $2z$ gives $1 + z + 2z^2 + 5z^3$.
+
+The recurrence was found for bracketed products, but the same numbers count other things, and that is why they turn up so often.
 
 **Theorem B (three counts).** Each of the following counts is $C_n$:
 
@@ -50,7 +54,7 @@ In each case an object decomposes into two smaller objects of the same kind, wit
 
 **Example P3.3.36.** A hexagon has $14$ triangulations, and there are $14$ Dyck paths of length $8$, which agrees with $C_4$. There are $5$ binary trees with $3$ internal nodes and $4$ leaves, and $C_3 = 5$.
 
-The same algebra solves the equations of other path-counting problems.
+The algebra of Theorem A does not depend on the particular coefficients, so it solves other path-counting problems too.
 
 **Theorem C (the quadratic method).** Let $p$, $q$ be numbers with $q \ne 0$ and $m \ge 1$ an integer. The equation
 $$A = 1 + p z A + q z^m A^2$$
@@ -66,6 +70,8 @@ This is the formula for the roots of a quadratic, with a series for the square r
 
 **Example P3.3.39.** The *large Schröder numbers* $S_n$ satisfy $S = 1 + zS + zS^2$, with $p = q = 1$, $m = 1$ and $R^2 = (1-z)^2 - 4z = 1 - 6z + z^2$. The terms are $1, 2, 6, 22, 90, 394, 1806$.
 
+The closed form also shows how fast the numbers grow.
+
 **Theorem D (growth of the Catalan numbers).** For $n \ge 1$,
 $$\frac{4^n}{(n+1)(2n+1)} \le C_n \le \frac{4^n}{n+1}, \qquad \frac{C_{n+1}}{C_n} = \frac{2(2n+1)}{n+2}.$$
 In particular $C_{n+1}/C_n \to 4$.
@@ -80,11 +86,19 @@ The coefficients grow like $4^n$ up to a power of $n$. The number $4$ is the rec
 
 ### Proof
 
-The equation $C = 1 + zC^2$ is the recurrence read coefficient by coefficient, and the closed form follows because $(1-R)/(2z)$ satisfies the same equation, which has only one solution. The coefficient of $z^n$ in $zC^2$ is $\sum_{k=0}^{n-1} C_k C_{n-1-k} = C_n$ for $n \ge 1$, and $0$ for $n = 0$. So $C = 1 + zC^2$. For the closed form, use the series $S = \sum \binom{2n}{n} z^n$ of Section 2.3 with $S^2 = 1/(1-4z)$, and let $R = (1 - 4z)S$. Then $R^2 = (1-4z)^2/(1-4z) = 1 - 4z$ and $R$ has constant term $1$, so $R = \sqrt{1-4z}$. The coefficient of $z^n$ in $R$ is $\binom{2n}{n} - 4\binom{2n-2}{n-1}$ for $n \ge 1$. Let $C^* = (1 - R)/(2z)$; the numerator has no constant term, so $C^*$ is a series. Since $R^2 = 1 - 4z$, $zC^{*2} = \frac{(1-R)^2}{4z} = \frac{1 - 2R + R^2}{4z} = \frac{2 - 2R - 4z}{4z} = C^* - 1$. So $C^*$ satisfies the equation $X = 1 + zX^2$. The equation has only one solution: the coefficient of $z^n$ on the right uses only $X_k$ with $k < n$, and so it determines $X_n$. So $C = C^*$. The coefficient of $z^n$ in $C^*$ is $-\frac12[z^{n+1}]R = \frac12\bigl(4\binom{2n}{n} - \binom{2n+2}{n+1}\bigr)$. Since $\binom{2n+2}{n+1} = \frac{2(2n+1)}{n+1}\binom{2n}{n}$, this is $\frac12\binom{2n}{n}\bigl(4 - \frac{4n+2}{n+1}\bigr) = \frac12\binom{2n}{n}\cdot\frac{2}{n+1} = \frac{1}{n+1}\binom{2n}{n}$. The second form of $C$ follows from $(1 - R)(1 + R) = 1 - R^2 = 4z$. $\square$
+Theorem A has two halves. The equation $C = 1 + zC^2$ is the recurrence read coefficient by coefficient. The closed form then follows because $(1-R)/(2z)$ satisfies the same equation, and the equation has only one solution.
 
-Each of the three counts satisfies the Catalan recurrence with the same start. Let $c_n$ be the count of an object. For Dyck paths, the path has the form $+\,P_1\,-\,P_2$ with Dyck paths $P_1$ and $P_2$, where the step $-$ is the first return to $0$. The lengths add to $2n - 2$, so $c_n = \sum_k c_k c_{n-1-k}$. For triangulations of the polygon with the vertices $0, 1, \dots, n+1$ ($n+2$ vertices), the edge from $0$ to $n+1$ lies in exactly one triangle with a third vertex $k+1$, $0 \le k \le n-1$. The vertices $0, \dots, k+1$ form a polygon with $k + 2$ vertices, and the vertices $k+1, \dots, n+1$ form one with $n - k + 1$ vertices, and the triangulation is a pair of triangulations. So $c_n = \sum_k c_k c_{n-1-k}$. For binary trees where every node has $0$ or $2$ children: a tree with $n \ge 1$ internal nodes is a root with a left and a right subtree, and the numbers of internal nodes of the subtrees add to $n - 1$. In each case $c_0 = 1$ (the empty path, the polygon with two vertices that is a segment, the tree with one leaf). The recurrence and $c_0$ determine the sequence. $\square$
+First the equation. The coefficient of $z^n$ in $zC^2$ is $\sum_{k=0}^{n-1} C_k C_{n-1-k} = C_n$ for $n \ge 1$, and $0$ for $n = 0$. So $C = 1 + zC^2$.
 
-Theorem C repeats the argument of Theorem A with general coefficients: construct a series that solves the equation, and show that the solution is unique. Put $B = (1 - pz)$ for short. The series $R$ exists: $B^2 - 4qz^m$ has constant term $1$, and a series with constant term $1$ has a square root with constant term $1$, by Exercise P3.1.1-8, which is unique. Since $(B - R)(B + R) = B^2 - R^2 = 4qz^m$, and $B + R$ has constant term $2$ and an inverse, $B - R = 4qz^m/(B + R)$. Let $A = 2/(B + R) = (B - R)/(2qz^m)$. This is a series. Then $qz^mA^2 = \frac{(B - R)^2}{4qz^m} = \frac{B^2 - 2BR + R^2}{4qz^m} = \frac{2B^2 - 2BR - 4qz^m}{4qz^m} = BA - 1$, so $A = 1 + pzA + qz^mA^2$ since $B A = A - pzA$. For uniqueness, the coefficient of $z^n$ on the right uses only $a_k$ with $k < n$ (because $m \ge 1$). $\square$
+Next the square root. Use the series $S = \sum \binom{2n}{n} z^n$ of Section 2.3 with $S^2 = 1/(1-4z)$, and let $R = (1 - 4z)S$. Then $R^2 = (1-4z)^2/(1-4z) = 1 - 4z$ and $R$ has constant term $1$, so $R = \sqrt{1-4z}$. The coefficient of $z^n$ in $R$ is $\binom{2n}{n} - 4\binom{2n-2}{n-1}$ for $n \ge 1$.
+
+Then the solution. Let $C^* = (1 - R)/(2z)$; the numerator has no constant term, so $C^*$ is a series. Since $R^2 = 1 - 4z$, $zC^{*2} = \frac{(1-R)^2}{4z} = \frac{1 - 2R + R^2}{4z} = \frac{2 - 2R - 4z}{4z} = C^* - 1$. So $C^*$ satisfies the equation $X = 1 + zX^2$. The equation has only one solution: the coefficient of $z^n$ on the right uses only $X_k$ with $k < n$, and so it determines $X_n$. So $C = C^*$.
+
+Last the coefficients. The coefficient of $z^n$ in $C^*$ is $-\frac12[z^{n+1}]R = \frac12\bigl(4\binom{2n}{n} - \binom{2n+2}{n+1}\bigr)$. Since $\binom{2n+2}{n+1} = \frac{2(2n+1)}{n+1}\binom{2n}{n}$, this is $\frac12\binom{2n}{n}\bigl(4 - \frac{4n+2}{n+1}\bigr) = \frac12\binom{2n}{n}\cdot\frac{2}{n+1} = \frac{1}{n+1}\binom{2n}{n}$. The second form of $C$ follows from $(1 - R)(1 + R) = 1 - R^2 = 4z$. $\square$
+
+For Theorem B the idea is that each of the three counts satisfies the Catalan recurrence with the same start, so the sequences agree. Let $c_n$ be the count of an object. For Dyck paths, the path has the form $+\,P_1\,-\,P_2$ with Dyck paths $P_1$ and $P_2$, where the step $-$ is the first return to $0$. The lengths add to $2n - 2$, so $c_n = \sum_k c_k c_{n-1-k}$. For triangulations of the polygon with the vertices $0, 1, \dots, n+1$ ($n+2$ vertices), the edge from $0$ to $n+1$ lies in exactly one triangle with a third vertex $k+1$, $0 \le k \le n-1$. The vertices $0, \dots, k+1$ form a polygon with $k + 2$ vertices, and the vertices $k+1, \dots, n+1$ form one with $n - k + 1$ vertices, and the triangulation is a pair of triangulations. So $c_n = \sum_k c_k c_{n-1-k}$. For binary trees where every node has $0$ or $2$ children: a tree with $n \ge 1$ internal nodes is a root with a left and a right subtree, and the numbers of internal nodes of the subtrees add to $n - 1$. In each case $c_0 = 1$ (the empty path, the polygon with two vertices that is a segment, the tree with one leaf). The recurrence and $c_0$ determine the sequence. $\square$
+
+Theorem C repeats the argument of Theorem A with general coefficients: construct a series that solves the equation, and show that the solution is unique. Put $B = (1 - pz)$ for short. The series $R$ exists: $B^2 - 4qz^m$ has constant term $1$, and a series with constant term $1$ has a square root with constant term $1$, by Exercise P3.1.1-8, which is unique. Since $(B - R)(B + R) = B^2 - R^2 = 4qz^m$, and $B + R$ has constant term $2$ and an inverse, $B - R = 4qz^m/(B + R)$. Let $A = 2/(B + R) = (B - R)/(2qz^m)$. This is a series. Then $qz^mA^2 = \frac{(B - R)^2}{4qz^m} = \frac{B^2 - 2BR + R^2}{4qz^m} = \frac{2B^2 - 2BR - 4qz^m}{4qz^m} = BA - 1$, so $A = 1 + pzA + qz^mA^2$ since $B A = A - pzA$. For uniqueness, the coefficient of $z^n$ on the right uses only $a_k$ with $k < n$ (because $m \ge 1$), so the equation determines each $a_n$ from the earlier ones. $\square$
 
 Theorem D needs no series: the ratio comes from the formula for $C_n$, and the bounds from the size of the central binomial coefficient in its row. The ratio is $C_{n+1}/C_n = \frac{\binom{2n+2}{n+1}}{\binom{2n}{n}}\cdot\frac{n+1}{n+2} = \frac{2(2n+1)}{n+1}\cdot\frac{n+1}{n+2}$. The upper bound is $\binom{2n}{n} \le \sum_k \binom{2n}{k} = 4^n$. The lower bound: the largest of the $2n+1$ numbers $\binom{2n}{k}$ is $\binom{2n}{n}$ and their sum is $4^n$, so $\binom{2n}{n} \ge 4^n/(2n+1)$. Divide by $n+1$. For the limit, $2(2n+1)/(n+2) \to 4$. $\square$
 
