@@ -33,7 +33,7 @@ Node: none · Lean: not yet stated
 
 **Example P8.8.47 (the carries from the bits).** The carry into position $k + 1$ is the majority of $x_k$, $y_k$ and $c_k$, and the sum bit is $z_k = x_k \oplus y_k \oplus c_k$. For $X = 7$, $Y = 1$ the carries $c_1, c_2, c_3$ are all $1$ and the sum bits are $z = (0, 0, 0, 1)$.
 
-**Definition P8.8.48 (multiplexer).** The *multiplexer* $\mathrm{mux}(s; y, z)$ is the function of three variables with value $y$ if $s = 0$ and value $z$ if $s = 1$. For $k \ge 1$ the *$k$-selector multiplexer* has $k$ selector inputs $s_0, \dots, s_{k-1}$ and $2^k$ data inputs $d_0, \dots, d_{2^k - 1}$, and its value is $d_m$ where $m = \sum_j s_j 2^j$.
+**Definition P8.8.48 (multiplexer).** The *multiplexer* $\mathrm{mux}(s; y, z)$ is the function of three variables with value $y$ if $s = 0$ and value $z$ if $s = 1$, that is $\mathrm{ite}(s, z, y)$ in the notation of Example P8.6.15. For $k \ge 1$ the *$k$-selector multiplexer* has $k$ selector inputs $s_0, \dots, s_{k-1}$ and $2^k$ data inputs $d_0, \dots, d_{2^k - 1}$, and its value is $d_m$ where $m = \sum_j s_j 2^j$.
 
 Node: none · Lean: not yet stated
 
