@@ -23,13 +23,15 @@ Lean: a predicate on `α` is a function `α → Prop` (Lean core).
 
 **Example P1.1.37.** "$x + y = 10$" is a predicate on pairs of integers. $P(3, 7)$ is true and $P(3, 8)$ is false. If $x$ is held fixed, the sentence is a predicate in $y$ alone.
 
+A predicate becomes a statement in two ways: give its variable a value, or say for how many values it holds.
+
 **Definition P1.1.38 (quantifiers).** The statement $\forall x \in D\ P(x)$ (for all $x$ in $D$, $P(x)$) is true when $P(a)$ is true for every $a \in D$. The statement $\exists x \in D\ P(x)$ (there exists $x$ in $D$ with $P(x)$) is true when $P(a)$ is true for at least one $a \in D$. The symbol $\forall$ is the *universal quantifier* and $\exists$ is the *existential quantifier*. The statement $\exists! x \in D\ P(x)$ (there is exactly one $x$) is true when $P(a)$ is true for exactly one $a \in D$.
 
 Lean: `∀ x : α, P x`, `∃ x : α, P x` and `∃! x : α, P x` (Lean core and Mathlib).
 
 **Example P1.1.39.** Over the integers, $\forall x\ (x^2 \ge x)$ is true, since $x^2 - x = x(x-1)$ is the product of two consecutive integers, and that is never negative. For the same reason $\exists x\ (x^2 < x)$ is false. Over the real numbers $x = 1/2$ has $x^2 < x$, so the second statement is true there and the first is false. The formula is the same and the truth value is not, because the domain is part of the statement.
 
-**Example P1.1.40.** The statement $\forall n \in \mathbb{N}\ (1 + 3 + \cdots + (2n - 1) = n^2)$, with the empty sum $0$ for $n = 0$, has a universal quantifier over an infinite domain, so no table can check it; Chapter 4 proves it by induction. The statement $\exists! x \in \mathbb{N}\ (x^2 = 4)$ is true, since only $x = 2$ works, but over $\mathbb{Z}$ it is false, since $x = -2$ also works.
+**Example P1.1.40.** The statement $\forall n \in \mathbb{N}\ (1 + 3 + \cdots + (2n - 1) = n^2)$, with the empty sum $0$ for $n = 0$, has a universal quantifier over an infinite domain, so no table can check it; Chapter 4 proves it by induction. The statement $\exists! x \in \mathbb{N}\ (x^2 = 4)$ is true, since only $x = 2$ works, but over $\mathbb{Z}$ it is false, since $x = -2$ also works; the domain decides again.
 
 A quantifier uses up its variable, and the difference between a variable that is used up and one that is not decides whether a sentence is a statement.
 
@@ -37,7 +39,7 @@ A quantifier uses up its variable, and the difference between a variable that is
 
 **Example P1.1.42.** In $\exists k\ (n = 2k)$ over the integers, $k$ is bound and $n$ is free. For $n = 10$ the sentence is true and for $n = 7$ it is false, so it is a predicate in $n$ that says "$n$ is even".
 
-**Example P1.1.43.** In $\forall x\ \exists y\ (y > x)$ over $\mathbb{N}$ there are two bound variables and no free one, so it is a statement, and it is true.
+**Example P1.1.43.** In $\forall x\ \exists y\ (y > x)$ over $\mathbb{N}$ there are two bound variables and no free one, so it is a statement, and it is true: for each $x$ the number $y = x + 1$ is larger.
 
 To prove a statement false, a proof must deny it, and with nested quantifiers the denial is easy to get wrong unless it follows a rule.
 
@@ -50,7 +52,13 @@ The same laws hold for each quantifier in front of a longer statement, so $\neg\
 
 Lean: `not_forall` and `not_exists` (Mathlib); `not_forall` needs classical logic, which Mathlib uses everywhere.
 
-*Proof.* The proof reads each quantifier as a statement about the elements of $D$ and negates it. Rule 1. The statement $\forall x\ P(x)$ is false exactly when $P(a)$ is false for at least one $a \in D$. That is the same as saying that $\neg P(a)$ is true for at least one $a$, which is $\exists x\ \neg P(x)$. Rule 2. The statement $\exists x\ P(x)$ is false exactly when no element $a$ has $P(a)$ true, so $P(a)$ is false for every $a$, which is $\forall x\ \neg P(x)$. For nested quantifiers apply the rule one quantifier at a time, from the outside. $\square$
+*Proof.* The idea is to read each quantifier as a statement about the elements of $D$ and to negate it.
+
+Rule 1. The statement $\forall x\ P(x)$ is false exactly when $P(a)$ is false for at least one $a \in D$. That is the same as saying that $\neg P(a)$ is true for at least one $a$, which is $\exists x\ \neg P(x)$.
+
+Rule 2. The statement $\exists x\ P(x)$ is false exactly when no element $a$ has $P(a)$ true, so $P(a)$ is false for every $a$, which is $\forall x\ \neg P(x)$.
+
+For nested quantifiers apply the rule one quantifier at a time, from the outside. $\square$
 
 **Example P1.1.45.** The denial of "every integer $n > 1$ has a divisor $d$ with $1 < d < n$" is "some integer $n > 1$ has no such divisor". The integer $n = 5$ shows that the original is false, so the denial is true: it says that a prime exists.
 
@@ -66,7 +74,13 @@ Next, what happens when the quantifiers of one statement are written in the othe
 
 Lean: `forall_comm` and `exists_comm` for rule 3 (Mathlib); rule 1 is `fun ⟨y, h⟩ x => ⟨y, h x⟩`, which is a term of the type (Lean core).
 
-*Proof.* In rule 1 one witness serves every $x$, and so it serves each $x$ separately; in the other order the witness may change with $x$, and that freedom is all that rule 2 needs. Rule 1. Let $b \in E$ be such that $P(a, b)$ holds for all $a \in D$. Take any $a \in D$. The element $b$ is a witness for $\exists y\ P(a, y)$, and $b$ does not depend on $a$. Rule 2. Take $D = E = \{1, 2\}$ and $P(x, y)$ equal to "$x = y$". For each $x$ the element $y = x$ works, so $\forall x\, \exists y\, P$ is true. No single $y$ equals both $1$ and $2$, so $\exists y\, \forall x\, P$ is false. Rule 3. Both sides of each equivalence say that $P(a, b)$ holds for all pairs, or for some pair, and the order of the pair is not part of the claim. $\square$
+*Proof.* In rule 1 one witness serves every $x$, and so it serves each $x$ separately; in the other order the witness may change with $x$, and that freedom is all that rule 2 needs.
+
+Rule 1. Let $b \in E$ be such that $P(a, b)$ holds for all $a \in D$. Take any $a \in D$. The element $b$ is a witness for $\exists y\ P(a, y)$, and $b$ does not depend on $a$.
+
+Rule 2. Take $D = E = \{1, 2\}$ and $P(x, y)$ equal to "$x = y$". For each $x$ the element $y = x$ works, so $\forall x\, \exists y\, P$ is true. No single $y$ equals both $1$ and $2$, so $\exists y\, \forall x\, P$ is false.
+
+Rule 3. Both sides of each equivalence say that $P(a, b)$ holds for all pairs, or for some pair, and the order of the pair is not part of the claim. $\square$
 
 **Example P1.1.48.** Let $D = E = \{1, \dots, 6\}$ and $P(x, y)$ be "$x + y = 7$". For each $x$ the value $y = 7 - x$ lies in the domain, so $\forall x\, \exists y\, P$ is true. No single $y$ gives $x + y = 7$ for every $x$, so $\exists y\, \forall x\, P$ is false.
 
@@ -84,9 +98,19 @@ Last, the quantifiers meet the connectives of Section 1. Some combinations are e
 
 Lean: `forall_and` (rule 1), `exists_or` (rule 2) and `exists_imp` (rule 5), in Mathlib or Lean core.
 
-*Proof.* Each rule compares what the two sides require of one element or of several. Rule 1. Both sides say that for every $a$ both $P(a)$ and $Q(a)$ hold. Rule 2. If $P(a) \vee Q(a)$ holds for some $a$, then $P(a)$ holds or $Q(a)$ holds, so one of the two existential statements is true. Conversely, the witness of a true existential statement on the right is a witness for the left side. Rule 3. If $P$ holds for all $a$, then $P(a) \vee Q(a)$ holds for all $a$. The same holds for $Q$. For the converse, take $D = \mathbb{Z}$, $P(x)$ equal to "$x$ is even" and $Q(x)$ equal to "$x$ is odd": every integer is even or odd, but not every integer is even and not every integer is odd. Rule 4. A witness for the conjunction is a witness for each part. For the converse take $P(x)$ equal to "$x$ is even", $Q(x)$ equal to "$x$ is odd": both parts of the right side hold, and no integer makes both true. Rule 5. If the left side holds and some $a$ has $P(a)$, then $R$ holds, since $P(a) \to R$ is true. Conversely, if $(\exists x\, P(x)) \to R$ holds, then for each $a$ with $P(a)$ the hypothesis of the implication is true, so $R$ is true, and so $P(a) \to R$ is true for all $a$. $\square$
+*Proof.* Each rule compares what the two sides require of one element and what they require of several. A $\forall$ passes through $\wedge$ and an $\exists$ through $\vee$, but $\forall$ does not distribute over $\vee$, nor $\exists$ over $\wedge$, and one example shows each failure.
 
-**Example P1.1.51.** Over the integers, let $P(x)$ be "$x^2 = 9$" and $R$ be "$9$ is a perfect square". Both $\forall x\, (x^2 = 9 \to R)$ and $(\exists x\, x^2 = 9) \to R$ are true. Rule 5 explains why a proof of "if some $x$ has $P(x)$ then $R$" may begin with "let $x$ be given with $P(x)$": that is how a proof uses an existential hypothesis.
+Rule 1. Both sides say that for every $a$ both $P(a)$ and $Q(a)$ hold.
+
+Rule 2. If $P(a) \vee Q(a)$ holds for some $a$, then $P(a)$ holds or $Q(a)$ holds, so one of the two existential statements is true. Conversely, the witness of a true existential statement on the right is a witness for the left side.
+
+Rule 3. If $P$ holds for all $a$, then $P(a) \vee Q(a)$ holds for all $a$. The same holds for $Q$. For the converse, take $D = \mathbb{Z}$, $P(x)$ equal to "$x$ is even" and $Q(x)$ equal to "$x$ is odd": every integer is even or odd, but not every integer is even and not every integer is odd.
+
+Rule 4. A witness for the conjunction is a witness for each part. For the converse take the same $D$, $P$ and $Q$: both parts of the right side hold, and no integer makes both true.
+
+Rule 5. If the left side holds and some $a$ has $P(a)$, then $R$ holds, since $P(a) \to R$ is true. Conversely, if $(\exists x\, P(x)) \to R$ holds, then for each $a$ with $P(a)$ the hypothesis of the implication is true, so $R$ is true, and so $P(a) \to R$ is true for all $a$. $\square$
+
+**Example P1.1.51.** Over the integers, let $P(x)$ be "$x^2 = 9$" and $R$ be "$9$ is a perfect square". Both $\forall x\, (x^2 = 9 \to R)$ and $(\exists x\, x^2 = 9) \to R$ are true. Rule 5, which needs $x$ not free in $R$ (Exercise 5), explains why a proof of "if some $x$ has $P(x)$ then $R$" may begin with "let $x$ be given with $P(x)$": that is how a proof uses an existential hypothesis.
 
 **Example P1.1.52.** On $D = \{1, \dots, 10\}$, $\forall x\, (x \text{ is even} \vee x \text{ is odd})$ is true, and each of $\forall x\, (x \text{ is even})$ and $\forall x\, (x \text{ is odd})$ is false. This is the counterexample of rule 3 on a domain small enough to check by hand.
 
@@ -108,7 +132,7 @@ A domain can be empty, and then the two quantifiers behave in a way that needs c
 
 ### Exercises
 
-Exercise 1 reads nested quantifiers over $\mathbb{Z}$, and Exercises 2 and 3 translate between English and quantifiers. Exercises 4 to 7 prove rules of Theorem P1.1.50 and of the denial theorem from the meaning of the quantifiers, including the empty domain. Exercise 8 counts predicates as in Example P1.1.55, with four elements in place of three. Exercises 9 and 10 write statements about sequences and algorithms with quantifiers and deny them.
+Exercise 1 reads nested quantifiers over $\mathbb{Z}$, and Exercises 2 and 3 translate between English and quantifiers. Exercises 4 and 5 prove rules of Theorem P1.1.50 from the meaning of the quantifiers, Exercise 6 tests the denial theorem on the empty domain, and Exercise 7 writes "exactly one" with the other quantifiers. Exercise 8 counts predicates as in Example P1.1.55, with four elements in place of three. Exercises 9 and 10 write statements about sequences and algorithms with quantifiers and deny them.
 
 1. [10] Decide the truth value of each statement over $\mathbb{Z}$: (a) $\forall x\, \exists y\, (x + y = 0)$; (b) $\exists y\, \forall x\, (x + y = 0)$; (c) $\forall x\, \exists y\, (xy = 1)$; (d) $\exists x\, \forall y\, (xy = y)$.
 2. [12] Write the denial of "every even integer greater than $2$ is the sum of two primes", with a quantifier in front, and say which element would be a counterexample.
@@ -129,4 +153,4 @@ Lean treats a predicate as a function `α → Prop` and writes the quantifiers a
 
 Frege introduced the quantifiers in 1879 in a notation that is hard to read, and Peirce and Mitchell gave the form with $\Sigma$ and $\Pi$ in 1883. Peano wrote the symbol $\exists$ in 1897, and Gentzen wrote $\forall$ in 1935 by analogy with it. The definition of a limit with $\varepsilon$ and $N$ was fixed by Weierstrass in the 1860s.
 
-TAOCP Section 1.2.1 uses a statement with a single universal quantifier, "for all $n \ge 1$, $P(n)$", for every result that it proves by induction. TAOCP Section 1.1 states the finiteness property of an algorithm as the statement of Example P1.1.53. The reader of the later chapters of TAOCP meets the order of quantifiers again in the definition of the O-notation in Section 1.2.11.1, where the constant $M$ may depend on the function but not on $n$.
+Beyond Sections 1.1 and 1.2.1, whose statements Examples P1.1.53 and P1.1.56 write out, the reader of TAOCP meets the order of quantifiers again in the definition of the O-notation in Section 1.2.11.1, where the constant $M$ may depend on the function but not on $n$.

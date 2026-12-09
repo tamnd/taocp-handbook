@@ -19,11 +19,11 @@ A proof often replaces a statement by another that says the same thing and is ea
 
 Lean: for `Prop` the relation `Iff`; a law is a theorem `A ↔ B` (Lean core).
 
-**Example P1.1.20.** $P \to Q \equiv \neg P \vee Q$ by Rule 1 of the theorem of Section 1. By contrast $P \wedge Q$ and $P \vee Q$ are not equivalent, because they differ in the rows TF and FT.
+**Example P1.1.20.** $P \to Q \equiv \neg P \vee Q$ by Rule 1 of Theorem P1.1.10. By contrast $P \wedge Q$ and $P \vee Q$ are not equivalent, because they differ in the rows TF and FT.
 
-**Example P1.1.21.** The forms $P \to (Q \to R)$ and $(P \wedge Q) \to R$ are equivalent. Each is F in exactly one row of the eight, the row with $P$ = T, $Q$ = T and $R$ = F, and each is T in the other seven.
+**Example P1.1.21.** The forms $P \to (Q \to R)$ and $(P \wedge Q) \to R$ are equivalent. Each is F in exactly one row of the eight, the row with $P$ = T, $Q$ = T and $R$ = F, and each is T in the other seven. This is the first instance of the exportation law below.
 
-The laws that follow are used without comment in every later chapter.
+A proof cannot stop for a table at every step, so every later chapter uses the ten laws below without comment.
 
 **Theorem P1.1.22 (the laws of logic).** For all statement forms $P$, $Q$ and $R$:
 
@@ -40,13 +40,15 @@ The laws that follow are used without comment in every later chapter.
 
 Lean: `not_not`, `and_comm`, `or_comm`, `and_assoc`, `or_assoc`, `and_or_left`, `or_and_left`, `not_and_or`, `not_or`, `and_self`, `or_self`, `and_imp` (rule 10); each is in Mathlib or Lean core.
 
-*Proof.* Every law is a comparison of two columns of a table with at most eight rows, so the proof is mechanical. Four cases with less obvious tables are written out: the first De Morgan law, the second distributive law, absorption and exportation. For the distributive law and absorption the idea is to split on the value of $P$ instead of listing rows, so that one case is settled at once.
+*Proof.* Every law is a comparison of two columns of a table with at most eight rows, so the proof is mechanical. Four cases with less obvious tables are written out: the first De Morgan law, the second distributive law, absorption and exportation. For the distributive law and absorption the idea is to split on the value of $P$ instead of listing rows, so that one case settles several rows at once.
 
-De Morgan, first law. The form $\neg(P \wedge Q)$ has the values F, T, T, T in the rows TT, TF, FT, FF. The form $\neg P \vee \neg Q$ has the values F or F, F or T, T or F, T or T, which are F, T, T, T. The columns agree.
+For the first De Morgan law the four rows are enough. The form $\neg(P \wedge Q)$ has the values F, T, T, T in the rows TT, TF, FT, FF. The form $\neg P \vee \neg Q$ has the values F or F, F or T, T or F, T or T, which are F, T, T, T. The columns agree.
 
-Second distributive law. The form $P \vee (Q \wedge R)$ is T when $P$ is T. When $P$ is F, it has the value of $Q \wedge R$. The form $(P \vee Q) \wedge (P \vee R)$ is T when $P$ is T, since both parts are T. When $P$ is F, it equals $Q \wedge R$. So the two forms agree in every row. The first distributive law has the same argument with the roles of T and F, and of $\wedge$ and $\vee$, exchanged.
+For the second distributive law, split on $P$. The form $P \vee (Q \wedge R)$ is T when $P$ is T, and when $P$ is F it has the value of $Q \wedge R$. The form $(P \vee Q) \wedge (P \vee R)$ is T when $P$ is T, since both parts are T, and when $P$ is F it equals $Q \wedge R$. So the two forms agree in every row. The first distributive law has the same argument with the roles of T and F, and of $\wedge$ and $\vee$, exchanged.
 
-Absorption. When $P$ is T, $P \vee (P \wedge Q)$ is T. When $P$ is F, then $P \wedge Q$ is F, and the form is F. So the form has the value of $P$. The second law is the same. Exportation: both forms are F in exactly the row $P$ = T, $Q$ = T, $R$ = F. In this row $(P \wedge Q) \to R$ has T hypothesis and F conclusion, and $P \to (Q \to R)$ has T hypothesis and the conclusion $T \to F$, which is F. In every other row both forms are T, since a false hypothesis anywhere in the chain gives T, and a true conclusion gives T. The remaining laws follow from the table in the same way. $\square$
+For absorption, split on $P$ again. When $P$ is T, $P \vee (P \wedge Q)$ is T. When $P$ is F, then $P \wedge Q$ is F, and the form is F. So the form has the value of $P$, and the second law is the same.
+
+For exportation, look for the rows where a form can be false. Both forms are F in exactly the row $P$ = T, $Q$ = T, $R$ = F. In this row $(P \wedge Q) \to R$ has T hypothesis and F conclusion, and $P \to (Q \to R)$ has T hypothesis and the conclusion $T \to F$, which is F. In every other row both forms are T, since a false hypothesis anywhere in the chain gives T, and a true conclusion gives T. $\square$
 
 **Example P1.1.23.** The De Morgan laws are the rules for denying a compound statement. The first law gives the denial of "$x > 0$ and $x < 10$" as "$x \le 0$ or $x \ge 10$", and the second gives the denial of "$n$ is even or $n > 100$" as "$n$ is odd and $n \le 100$".
 
@@ -62,9 +64,9 @@ Lean: the tactic `rw` with a theorem of the form `A ↔ B` replaces `A` by `B` i
 
 **Example P1.1.26.** To simplify $(P \to Q) \wedge (P \to \neg Q)$, remove the implications first. The rule $P \to Q \equiv \neg P \vee Q$ gives $(\neg P \vee Q) \wedge (\neg P \vee \neg Q)$. The second distributive law, read from right to left with $\neg P$ in the role of $P$, gives $\neg P \vee (Q \wedge \neg Q)$. The complement law gives $\neg P \vee \bot$, and the identity law gives $\neg P$. A table with four rows confirms it: both sides are F in the rows TT and TF, and T in the rows FT and FF.
 
-**Example P1.1.27.** The form $\neg (P \to Q)$ is $\neg(\neg P \vee Q)$, which is $\neg\neg P \wedge \neg Q$ by the second De Morgan law, and so $P \wedge \neg Q$. This is Rule 3 of the theorem in Section 1, now obtained from the laws with no table.
+**Example P1.1.27.** The form $\neg (P \to Q)$ is $\neg(\neg P \vee Q)$, which is $\neg\neg P \wedge \neg Q$ by the second De Morgan law, and so $P \wedge \neg Q$. This is Rule 3 of Theorem P1.1.10, now obtained from the laws with no table.
 
-Every form can be brought to one standard shape, built directly from its table, and the shape shows that three connectives are enough.
+The laws rewrite one form into another by hand. A different question is whether every form can be brought to one standard shape, and the answer is yes: the shape is read directly from the table, and it shows that three connectives are enough.
 
 **Definition P1.1.28 (disjunctive normal form).** A *literal* is a variable or the negation of a variable. A *conjunction of literals* with each variable once is a *minterm*. A form is in *disjunctive normal form* (DNF) when it is a disjunction of minterms.
 
@@ -74,6 +76,8 @@ Lean: no name; the form is built by hand, or by `Decidable` evaluation of a `Boo
 
 **Example P1.1.30.** The majority of three statements, true when at least two of $P$, $Q$ and $R$ are true, holds in the rows TTF, TFT, FTT and TTT. Its DNF therefore has four minterms: $(P \wedge Q \wedge \neg R) \vee (P \wedge \neg Q \wedge R) \vee (\neg P \wedge Q \wedge R) \vee (P \wedge Q \wedge R)$.
 
+Both examples follow one recipe, and the recipe works for every form that is true somewhere.
+
 **Theorem P1.1.31 (normal form).** Every statement form with at least one row of value T is equivalent to a form in DNF. Every statement form is equivalent to a form built from $\neg$, $\wedge$ and $\vee$ alone.
 
 Lean: no name; for a given form the tactic `tauto` proves the equivalence of the form and its DNF (Mathlib).
@@ -82,21 +86,21 @@ Lean: no name; for a given form the tactic `tauto` proves the equivalence of the
 
 ### Proof
 
-All the laws of this section have the same proof, a table with at most eight rows, and the list need not be memorized. Three groups cover it. Some laws leave the structure alone: commutative, associative, idempotent and double negation. The De Morgan and distributive laws move a negation or a connective inside a bracket. A third group removes an implication. A proof then reads as a calculation, each line equivalent to the line before, with the law named at each step.
+The list need not be memorized, since a table proves any law; it is better to see what each law does. The commutative, associative, idempotent and double negation laws only rearrange a form. The De Morgan and distributive laws move a negation or a connective across a bracket. Absorption, identity, domination and complement remove a part whose value is already known, and exportation, with Rule 1 of Theorem P1.1.10, handles the implication. A proof then reads as a calculation, each line equivalent to the line before, with the law named at each step.
 
-A calculation by laws is short for small forms, and a table is safer when the pattern of the form is unclear. Replacement lets a calculation change a part of a form without looking at the whole.
+A table is the safer check when the form shows no pattern, but its length doubles with each variable. A calculation by laws stays short when the form has structure, because replacement lets it change one part without looking at the whole.
 
 ### Examples
 
-**Example P1.1.32 (a calculation).** Show that $(P \vee Q) \wedge (\neg P \vee R) \to (Q \vee R)$ is a tautology. The eight rows each give T. A short argument by cases on $P$ gives the same: if $P$ is T, then $\neg P \vee R$ gives $R$, and $Q \vee R$ is T; if $P$ is F, then $P \vee Q$ gives $Q$, and $Q \vee R$ is T. This is the *resolution rule*; many programs that prove statements are built on it.
+**Example P1.1.32 (a calculation).** Show that $(P \vee Q) \wedge (\neg P \vee R) \to (Q \vee R)$ is a tautology. The eight rows each give T, but cases on $P$ are shorter. Suppose the hypothesis is true. If $P$ is T, then $\neg P$ is F, so the part $\neg P \vee R$ forces $R$ to be T, and $Q \vee R$ is T; if $P$ is F, then the part $P \vee Q$ forces $Q$ to be T, and again $Q \vee R$ is T. This is the *resolution rule*; many programs that prove statements are built on it.
 
 **Example P1.1.33 (the number of rows).** A DNF of a form with $n$ variables has at most $2^n$ minterms, one for each row. The form $P_1 \oplus P_2 \oplus P_3$ is T when an odd number of the three variables is T, which is the rows TFF, FTF, FFT and TTT, so $4$ of $8$ rows, and its DNF has four minterms.
 
-**Example P1.1.34 (a form that does not simplify as expected).** The forms $(P \to Q) \to R$ and $P \to (Q \to R)$ are not equivalent: in the rows with $P$ = F, $Q$ = F, $R$ = F and with $P$ = F, $Q$ = T, $R$ = F the first form is F and the second is T. So an expression with two implications needs brackets. Mathlib and Lean read $P \to Q \to R$ as $P \to (Q \to R)$.
+**Example P1.1.34 (a form that does not simplify as expected).** Exportation does not extend to a left bracket. The forms $(P \to Q) \to R$ and $P \to (Q \to R)$ are not equivalent: in the rows with $P$ = F, $Q$ = F, $R$ = F and with $P$ = F, $Q$ = T, $R$ = F the first form is F and the second is T. So an expression with two implications needs brackets. Mathlib and Lean read $P \to Q \to R$ as $P \to (Q \to R)$.
 
 ### Exercises
 
-Exercises 1 to 3 practice the rewriting of the implication, De Morgan and the normal form. Exercises 4 and 5 prove the rules of inference that every proof uses, modus ponens, the disjunctive syllogism and modus tollens; Exercise 4 asks for the proof with and without a table. Exercise 6 derives two laws from the others, Exercises 7 and 8 ask for equivalences to be proved and tested on an example, and Exercise 9 counts the forms without negation.
+Exercises 1 to 3 practise the rewriting of the implication, De Morgan and the normal form. Exercises 4 and 5 prove the rules of inference that every proof uses, modus ponens, the disjunctive syllogism and modus tollens; Exercise 4 asks for the proof with and without a table. Exercise 6 derives two laws from the others, Exercises 7 and 8 ask for equivalences to be proved and tested on an example, and Exercise 9 counts the forms without negation.
 
 1. [10] Use the laws to show $\neg(P \to Q) \equiv P \wedge \neg Q$ and $\neg (P \wedge \neg Q) \equiv P \to Q$.
 2. [12] Write the denial of each statement with no negation sign left in front of a bracket: (a) $x \ge 3$ and $y < 2$; (b) $n$ is prime or $n$ is a square; (c) if $a > 0$ then $a^2 > 0$.
@@ -110,7 +114,7 @@ Exercises 1 to 3 practice the rewriting of the implication, De Morgan and the no
 
 ### Lean
 
-The laws of the theorem are already theorems of Mathlib or Lean core, so a Lean proof cites them instead of proving them again. Double negation, the commutative and associative laws, the two distributive laws, the two laws of De Morgan and exportation each have a lemma, listed on the lines under Theorem P1.1.22, and the theorem of replacement is the tactic `rw`. For a form of two or three variables over `Bool`, `decide` checks the table, and for a statement of `Prop`, `tauto` proves every propositional tautology.
+Most laws of Theorem P1.1.22 are already lemmas of Mathlib or Lean core, listed under the theorem, so a Lean proof cites them instead of proving them again, and the theorem of replacement is the tactic `rw`. For a form of two or three variables over `Bool`, `decide` checks the table, and for a statement of `Prop`, `tauto` proves every propositional tautology.
 
 ### Notes and history
 

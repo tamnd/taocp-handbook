@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- P1 Chapter 1, Logic and quantifiers, and its solutions are rewritten in the voice of a mathematics text.
 - P4 Chapter 1, Finite probability spaces and events, and its solutions are rewritten in the voice of a mathematics text.
 - The sections of Chapters 1, 3 and 6 state their computations as mathematics.
 - The solutions of Sections 3.4.2, 3.5, 3.6, 4.2.1, 4.2.2, 4.2.4, 4.3.1, 4.3.2 and 4.3.3 state their computations as mathematics.
