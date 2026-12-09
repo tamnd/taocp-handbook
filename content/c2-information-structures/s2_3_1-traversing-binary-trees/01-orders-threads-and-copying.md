@@ -126,7 +126,7 @@ The first algorithm runs inorder with the stack that the discussion above called
 
 Node: Algorithm 2.3.1T · Lean: not yet stated
 
-The idea is to go down the left links as far as possible, pushing each node on the way, because each of them must wait for its left subtree to finish. When the left link is null, pop a node, visit it, and turn to its right child, whose left chain is then pushed in the same way.
+Go down the left links as far as possible, pushing each node on the way, because each of them must wait for its left subtree to finish. When the left link is null, pop a node, visit it, and turn to its right child, whose left chain is then pushed in the same way.
 
 ```text
 T1: A := empty;  P := T.
@@ -135,7 +135,7 @@ T3: if A is empty, stop.
 T4: pop A into P;  visit P;  P := RLINK(P);  go to T2.
 ```
 
-The proof rests on a statement about the stack at each moment, and the statement has to say which nodes are on it, not only how many. Let $x$ be the node that is next in inorder after the nodes visited so far. Whenever T3 starts, the stack holds, from bottom to top, the nodes $u$ such that $x$ is in the left subtree of $u$, in the order of their depth, and then the node $x$ itself, and the visited nodes are the first nodes of the inorder list.
+The proof needs a statement about the stack at each moment, and the statement has to say which nodes are on it, not only how many. Let $x$ be the node that is next in inorder after the nodes visited so far. Whenever T3 starts, the stack holds, from bottom to top, the nodes $u$ such that $x$ is in the left subtree of $u$, in the order of their depth, and then the node $x$ itself, and the visited nodes are the first nodes of the inorder list.
 
 *Proof.* At the first execution of T3, the loop of T2 has pushed the path from the root along the left links down to the leftmost node, which is the first node $x$ of the inorder list. The nodes on this path are $x$ and the ancestors of $x$ that have $x$ in their left subtree, so the statement holds. Assume it holds at some T3 with $x$ on top. Step T4 pops $x$ and visits it, so the visited nodes are the first nodes of the inorder list including $x$, and the stack holds the nodes $u$ with $x$ in their left subtree. Two cases remain. If $x$ has a right subtree, the next node $y$ in inorder is the leftmost node of that subtree, and step T2 pushes the path from the right child of $x$ down to $y$; the nodes $u$ with $y$ in their left subtree are the old nodes on the stack and the nodes of this path above $y$, so the new stack is these nodes and then $y$. If $x$ has no right subtree, T2 pushes nothing, and the next node $y$ is the lowest ancestor of $x$ with $x$ in its left subtree, which is the top node of the stack; the nodes $u$ with $y$ in their left subtree are the nodes under it. So the statement holds again. When T3 finds the stack empty, no ancestor of the last visited node has it in the left subtree, so that node is the last of the list, and the visits were made in inorder. $\square$
 
@@ -355,7 +355,7 @@ So a binary tree is fixed, up to its labels, by two rows of bits read in preorde
 
 Take $B$ and a tree $B'$ with the same shape and the letters $1$ to $10$ in preorder. The rows of bits are the same for the two, so they are similar, but they are not equivalent. Now change one node of $B$, for example by giving $a$ a right child. The rows then differ at position $4$ of the preorder, so the trees are not similar.
 
-The idea of the proof is that the rows determine how a tree splits at its root: the lemma locates the end of the left subtree from the rows alone, and then induction handles the two halves.
+The rows determine how a tree splits at its root: the lemma locates the end of the left subtree from the rows alone, and then induction handles the two halves.
 
 *Proof.* If the trees are similar, then corresponding nodes stand at the same place in preorder, since the order depends only on the shape, so $n = n'$ and the bits agree. For the converse, assume the rows agree, and use induction on $n$. For $n = 0$ both trees are empty. Let $n > 0$. The roots are $u_1$ and $u'_1$, and their bits are equal. If $\ell(u_1) = 0$, both left subtrees are empty. If $\ell(u_1) = 1$ and $r(u_1) = 0$, the left subtrees have $n - 1$ nodes in both trees. If $\ell(u_1) = r(u_1) = 1$, then by the proof of the lemma the left subtree has $k - 1$ nodes, where $k$ is the least positive index with $f(u_1) + \cdots + f(u_k) = 0$. This index depends only on the rows, which agree. In all three cases the left subtrees have the same number $n_l$ of nodes, and the right subtrees have $n - 1 - n_l$ nodes. The nodes of the left subtrees are at the same positions $2, \ldots, n_l + 1$ in both lists, and the rows of these nodes agree. By induction the left subtrees are similar, and so are the right subtrees. So $T$ and $T'$ are similar. For equivalence, the infos at the same positions give equal infos of the corresponding nodes. $\square$
 
@@ -365,7 +365,7 @@ The last algorithm of the section builds a new tree equivalent to a given one, a
 
 Node: Algorithm 2.3.1C · Lean: not yet stated
 
-The idea is to walk the old tree in preorder with a pointer $P$, and to build the new tree with a pointer $Q$ that stays one step behind: at each step $Q$ is the copy of $P$. If the walk goes down the left side first, the right child of $P$ cannot be copied yet, so the pair (right child of $P$, $Q$) goes on a stack. The version below uses a plain tree and an explicit stack for the waiting right subtrees, instead of the preorder successors $P*$ and $Q*$ of threaded trees.
+Walk the old tree in preorder with a pointer $P$, and build the new tree with a pointer $Q$ that stays one step behind: at each step $Q$ is the copy of $P$. If the walk goes down the left side first, the right child of $P$ cannot be copied yet, so the pair (right child of $P$, $Q$) goes on a stack. The version below uses a plain tree and an explicit stack for the waiting right subtrees, instead of the preorder successors $P*$ and $Q*$ of threaded trees.
 
 ```text
 C1: if T = null, return null.

@@ -98,7 +98,7 @@ The number $\mu$ is the length of the tail and $\lambda$ the length of the loop,
 
 Take $S=\{0,\ldots,9\}$ and $f(x) = (x^2+1) \bmod 10$, and start at $X_0=3$. The values are $3, 0, 1, 2, 5, 6, 7, 0$, so $X_7=X_1$, which gives $\mu=1$, $\lambda=6$, and $\mu+\lambda=7\le10$. Here the sequence meets seven of the ten values before it closes.
 
-The idea of the proof is that the first repeat decides everything: the first index whose value occurred before cuts the sequence into a tail and a loop, and determinism makes the loop repeat for ever.
+The first repeat decides everything: the first index whose value occurred before cuts the sequence into a tail and a loop, and determinism makes the loop repeat for ever.
 
 *Proof.* Among $X_0, \ldots, X_m$ there are $m+1$ values in a set of $m$ elements, so two are equal. Let $j$ be the least index such that $X_j$ equals some earlier $X_i$. Then $X_0, \ldots, X_{j-1}$ are different, $i$ is the one earlier index with $X_i=X_j$, and $j\le m$. Put $\mu=i$ and $\lambda=j-i\ge1$. Then $\mu+\lambda=j\le m$, and the values $X_0, \ldots, X_{\mu+\lambda-1}=X_{j-1}$ are different. From $X_{\mu+\lambda}=X_\mu$ and the rule, induction on $t$ gives $X_{\mu+\lambda+t}=X_{\mu+t}$ for all $t\ge0$: the step is $X_{\mu+\lambda+t+1}=f(X_{\mu+\lambda+t})=f(X_{\mu+t})=X_{\mu+t+1}$. This is the claim for $n=\mu+t$. Last, a period $\lambda'<\lambda$ from the place $\mu$ would give $X_{\mu+\lambda'}=X_\mu$, and then $j$ would not be the least index with a repeat, because $\mu+\lambda'<j$. $\blacksquare$
 

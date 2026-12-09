@@ -43,7 +43,7 @@ The inversion of the transform needs the sums of powers of $\omega$, and the nex
 
 Node: 4.3.3-lem-orthogonality · Lean: not yet stated
 
-The idea of the proof is to pair each exponent $s$ with $s+K/2$, which differ by a factor $(-1)^j$, and to halve $K$ when $j$ is even.
+Pair each exponent $s$ with $s+K/2$, which differ by a factor $(-1)^j$, and halve $K$ when $j$ is even.
 
 *Proof.* For $j=0$ every term is $1$. Take $0<j<K$ and induct on $k$. Pair $s$ with $s+K/2$: $\omega^{(s+K/2)j}=\omega^{sj}(-1)^j$. If $j$ is odd the two terms of each pair cancel. If $j=2j'$ is even, the two terms are equal, so the sum is $2\sum_{0\le s<K/2}(\omega^2)^{sj'}$ with $0<j'<K/2$, and $(\omega^2)^{K/4}=-1$, so the sum is $0$ by the case $K/2$. For $K=2$ only $j=1$ occurs, which is odd. $\square$
 

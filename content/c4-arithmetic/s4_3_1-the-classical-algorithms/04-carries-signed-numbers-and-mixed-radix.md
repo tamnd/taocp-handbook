@@ -35,7 +35,7 @@ $$\mathbb E\,K=\frac12\Bigl(n-\frac{1-b^{-n}}{b-1}\Bigr).$$
 
 Node: 4.3.1-(6) · Lean: not yet stated
 
-*Proof.* The idea is to follow the chance of a carry from one place to the next. Let $e_j$ be the probability of a carry into the place $j$, so $e_0=0$. By the two counts of pairs, $e_{j+1}=e_jp_1+(1-e_j)p_0=p_0+e_j(p_1-p_0)=\frac{b-1}{2b}+\frac{e_j}{b}$. The solution is $e_j=\frac12(1-b^{-j})$: it holds for $j=0$, and if it holds for $j$ then $e_{j+1}=\frac{b-1+1-b^{-j}}{2b}=\frac12(1-b^{-j-1})$. The number $K$ is the sum of the carries into the places $1,\ldots,n$, so $\mathbb EK=\sum_{j=1}^ne_j=\frac12\bigl(n-\sum_{j=1}^nb^{-j}\bigr)$, and $\sum_{j=1}^nb^{-j}=(1-b^{-n})/(b-1)$. $\square$
+*Proof.* Follow the chance of a carry from one place to the next. Let $e_j$ be the probability of a carry into the place $j$, so $e_0=0$. By the two counts of pairs, $e_{j+1}=e_jp_1+(1-e_j)p_0=p_0+e_j(p_1-p_0)=\frac{b-1}{2b}+\frac{e_j}{b}$. The solution is $e_j=\frac12(1-b^{-j})$: it holds for $j=0$, and if it holds for $j$ then $e_{j+1}=\frac{b-1+1-b^{-j}}{2b}=\frac12(1-b^{-j-1})$. The number $K$ is the sum of the carries into the places $1,\ldots,n$, so $\mathbb EK=\sum_{j=1}^ne_j=\frac12\bigl(n-\sum_{j=1}^nb^{-j}\bigr)$, and $\sum_{j=1}^nb^{-j}=(1-b^{-n})/(b-1)$. $\square$
 
 The book reaches the same mean through the generating function of eq. 4.3.1-(5) and partial fractions; the proof here uses the chance of a carry at each place instead.
 

@@ -37,7 +37,7 @@ The sides of the polygon are taken as distinct, so a rotation of a triangulation
 
 Listing all sets of non-crossing diagonals of the $r$-gons for $r = 3, \ldots, 9$ and counting those with $r - 3$ diagonals gives the counts $1, 2, 5, 14, 42, 132, 429$, which are $C_{r-2}$: a triangle has one, with no diagonals, a square has two, a pentagon has five.
 
-*Proof.* The idea is to look at the triangle on the base side. The base lies in one triangle, whose third corner is one of the other $r - 2$ corners. This splits the rest into two polygons with $a + 2$ and $b + 2$ sides, where $a + b = r - 3$ and an "empty polygon" is a single side. So the counts $T_r$ satisfy $T_{a+b+3} = \sum T_{a+2} T_{b+2}$ with the value $1$ for a side, which is the recursion of $C_n$ with $n = r - 2$. $\square$
+*Proof.* Look at the triangle on the base side. The base lies in one triangle, whose third corner is one of the other $r - 2$ corners. This splits the rest into two polygons with $a + 2$ and $b + 2$ sides, where $a + b = r - 3$ and an "empty polygon" is a single side. So the counts $T_r$ satisfy $T_{a+b+3} = \sum T_{a+2} T_{b+2}$ with the value $1$ for a side, which is the recursion of $C_n$ with $n = r - 2$. $\square$
 
 Euler's count is the case of the most diagonals, and the same question can be asked for any number.
 

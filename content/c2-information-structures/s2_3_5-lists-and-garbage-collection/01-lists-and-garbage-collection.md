@@ -130,7 +130,7 @@ The function grows without bound as $\rho \to 1$, because the collector then wor
 
 Three values of $\rho$ show the growth. For $\rho = \tfrac14$ the cost is $\dfrac{c_1/4 + c_2}{3/4} = \tfrac13 c_1 + \tfrac43 c_2$. For $\rho = \tfrac12$ it is $c_1 + 2 c_2$. For $\rho = \tfrac34$ it is $\dfrac{3c_1/4 + c_2}{1/4} = 3 c_1 + 4 c_2$. With $c_1 = c_2 = c$ the three costs are $\tfrac53 c$, $3c$ and $7c$, so going from half full to three quarters full multiplies the cost for each freed node by $7/3$. For the memory of twelve nodes below, with $M = 12$ and $N = 7$, $\rho = \tfrac{7}{12}$ and the cost for each freed node is $\dfrac{7 c_1 + 12 c_2}{5}$.
 
-*Proof.* The idea is to count what each phase touches. The marking phase handles each of the $N$ marked nodes a bounded number of times, so it costs $c_1 N$. The sweep visits each of the $M$ nodes once, so it costs $c_2 M$. The collection frees exactly the $M - N$ unmarked nodes. Dividing the total by $M - N$ and putting $N = \rho M$ gives the form on the right. $\square$
+*Proof.* Count what each phase touches. The marking phase handles each of the $N$ marked nodes a bounded number of times, so it costs $c_1 N$. The sweep visits each of the $M$ nodes once, so it costs $c_2 M$. The collection frees exactly the $M - N$ unmarked nodes. Dividing the total by $M - N$ and putting $N = \rho M$ gives the form on the right. $\square$
 
 ### Algorithms and programs
 

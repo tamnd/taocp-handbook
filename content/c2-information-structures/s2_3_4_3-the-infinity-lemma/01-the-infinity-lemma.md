@@ -37,7 +37,7 @@ Node: 2.3.4.3-def-infinite-tree · Lean: not yet stated
 
 Since each vertex has one arc out, its degree is its number of children, plus one if it is not the root; so "finite degree" and "finitely many children" are the same condition. The path is listed from the root outward, while each arc of the tree points the other way, toward the root.
 
-To see the definition at work, let the vertices be the finite lists of $0$ and $1$ in which $1$ never follows $1$, with the empty list as the root, and let the arc of a list lead to the list without its last digit. A list has at most two children, because $0$ can always be added and $1$ only when the list does not end with $1$. The tree is infinite, and the lists $\varepsilon, 0, 00, 000, \ldots$ form an infinite path.
+As an example, let the vertices be the finite lists of $0$ and $1$ in which $1$ never follows $1$, with the empty list as the root, and let the arc of a list lead to the list without its last digit. A list has at most two children, because $0$ can always be added and $1$ only when the list does not end with $1$. The tree is infinite, and the lists $\varepsilon, 0, 00, 000, \ldots$ form an infinite path.
 
 The lemma itself is now a matter of making the argument of the ideas precise.
 
@@ -93,7 +93,7 @@ For set B the square of side $2n$ has $4^n$ tilings, because each of its $2n$ co
 
 The proof builds the tree of tilings of squares, and the main point is that the central part of a tiling is again a tiling.
 
-*Proof.* Put the square of side $2n$ at the centre, with the cells $(i, j)$ for $-n \le i, j < n$. Let the vertices of a tree be the tilings of these squares for $n \ge 0$, where the only tiling for $n = 0$ is the empty one and is the root. The arc of a tiling of side $2n + 2$ goes to its restriction to the central square of side $2n$, which is a tiling. So the graph is an oriented tree. A tiling of side $2n$ has at most $k^{8n+4}$ children, where $k$ is the number of types, since a child adds a ring of $8n + 4$ cells. So each vertex has finitely many children. By the hypothesis, each level has a vertex, so the tree is infinite.
+*Proof.* Put the square of side $2n$ at the centre, with cells $(i, j)$ for $-n \le i, j < n$. Let the vertices of a tree be the tilings of these squares for $n \ge 0$, where the only tiling for $n = 0$ is the empty one and is the root. The arc of a tiling of side $2n + 2$ goes to its restriction to the central square of side $2n$, which is a tiling. So the graph is an oriented tree. A tiling of side $2n$ has at most $k^{8n+4}$ children, where $k$ is the number of types, since a child adds a ring of $8n + 4$ cells. So each vertex has finitely many children. By the hypothesis, each level has a vertex, so the tree is infinite.
 
 By Theorem K there is an infinite path $t_0, t_1, t_2, \ldots$, where $t_n$ is the restriction of $t_{n+1}$ to its central square. Give to the cell $(i, j)$ the type that it has in $t_n$ for any $n$ with the cell inside the square of $t_n$. This does not depend on $n$, since the later tilings agree on it. Two cells that touch are both in one $t_n$, so they obey the rule. This is a tiling of the plane. For the quadrant: a tiling of the quadrant gives a tiling of each square inside it, and a square can be moved to the centre by a shift, since the rule does not depend on the position. $\square$
 

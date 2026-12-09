@@ -117,7 +117,7 @@ The earlier example with $m=12$ had a tail. The last theorem of the section says
 
 Node: 3.2.1-thm-pure · Lean: not yet stated
 
-The case $\gcd(a,m)=1$ is the one that matters for two reasons. The sequence never has a tail, so no start is wasted, and, as exercise 3.2.1-3 argues, the values are handicapped when $a$ and $m$ share a factor. The proof rests on one fact: the step $g(x)=(ax+c) \bmod m$ is a bijection of $\{0,\ldots,m-1\}$ when $a$ is a unit mod $m$, and a bijection cannot lead into a loop from outside.
+The case $\gcd(a,m)=1$ is the one that matters for two reasons. The sequence never has a tail, so no start is wasted, and, as exercise 3.2.1-3 argues, the values are handicapped when $a$ and $m$ share a factor. One fact carries the proof: the step $g(x)=(ax+c) \bmod m$ is a bijection of $\{0,\ldots,m-1\}$ when $a$ is a unit mod $m$, and a bijection cannot lead into a loop from outside.
 
 For $m=10$, $a=3$, $c=1$, $X_0=2$ the sequence $2, 7, 2, \ldots$ has $\mu=0$ and $\lambda=2$. The sequence $m=12$, $a=2$, $c=1$, $X_0=0$ of Definition C3.3.2.1.4 has $\gcd(2,12)=2$ and the tail $0, 1$, so the hypothesis cannot be dropped.
 

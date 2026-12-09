@@ -42,7 +42,7 @@ Trial division needs a rule for when to stop. The next lemma gives one that neve
 
 Node: 4.5.4-lem-stop · Lean: not yet stated
 
-*Proof.* The idea is to squeeze $n$ between two bounds that cannot both hold. Suppose $n$ is not prime and let $p_1$ be its smallest prime factor. Then $n\ge p_1^2$ and, by hypothesis, $p_1\ge d$. Because $d\nmid n$, $p_1\ne d$ (otherwise $d=p_1$ would divide $n$), so $p_1\ge d+1$ and $n\ge(d+1)^2=d^2+2d+1$. On the other hand $\lfloor n/d\rfloor\le d$ gives $n<(d+1)d=d^2+d$. The two bounds contradict each other. $\square$
+*Proof.* Squeeze $n$ between two bounds that cannot both hold. Suppose $n$ is not prime and let $p_1$ be its smallest prime factor. Then $n\ge p_1^2$ and, by hypothesis, $p_1\ge d$. Because $d\nmid n$, $p_1\ne d$ (otherwise $d=p_1$ would divide $n$), so $p_1\ge d+1$ and $n\ge(d+1)^2=d^2+2d+1$. On the other hand $\lfloor n/d\rfloor\le d$ gives $n<(d+1)d=d^2+d$. The two bounds contradict each other. $\square$
 
 Only the hypothesis "no prime factor less than $d$" enters the proof, so the lemma holds even when $d$ is not itself prime. That is what allows the wheel of Algorithm C4.4.5.4.22 to skip the work of keeping a table of primes.
 
@@ -84,7 +84,7 @@ Node: 4.5.4-alg-rho-lemma · Lean: not yet stated
 
 *Proof.* The rho method keeps one checkpoint, $y_{\ell(m)-1}$, and compares each new term with it, so the lemma has to show that the checkpoint falls on the cycle and that the new term is a full period past it. Take $m=2^e-1+\lambda$. Since $\lambda\le M\le2^e$, $m\le2^{e+1}-1<2^{e+1}$, and $2^e\le m$ because $\lambda\ge1$. Hence $\ell(m)=2^e$ and the checkpoint is $y_{2^e-1}$. The index $2^e-1\ge M-1\ge\mu$, so $y_{2^e-1}$ lies on the cycle. Also $m-(2^e-1)=\lambda$, so $y_m=y_{2^e-1}$. Finally $2^e<2M$, because the least power of $2$ that is at least $M$ is less than $2M$, and $\lambda\le M$, so $m<2M+M=3M$. $\square$
 
-The first repeat of the sequence is $y_{\mu+\lambda}=y_\mu$, and $M\le\mu+\lambda$, so one stored value finds a repeat within three times as many steps as a table of all the values would. The run of Algorithm C4.4.5.4.23 on $N=2021$ shows the lemma at work.
+The first repeat of the sequence is $y_{\mu+\lambda}=y_\mu$, and $M\le\mu+\lambda$, so one stored value finds a repeat within three times as many steps as a table of all the values would. The run of Algorithm C4.4.5.4.23 on $N=2021$ illustrates the lemma.
 
 Pollard's method looks for a factor by chance. Fermat's method looks for it by structure, and its idea is a different way to write $N$.
 
@@ -112,7 +112,7 @@ Now to primality. Fermat's theorem gives a necessary condition for it, and the f
 
 Node: 4.5.4-(16) · Lean: `lucas_primality`, `reverse_lucas_primality`, `lucas_primality_iff`
 
-*Proof.* The idea is that such an $x$ has the largest order that any unit modulo $n$ can have, so there are as many units as there are nonzero residues. The congruence $x^{n-1}\equiv1$ shows that $x$ is a unit modulo $n$. Let $d$ be its order. Then $d\mid n-1$. If $d<n-1$, then $d$ divides $(n-1)/p$ for some prime $p\mid n-1$ (take $p$ a prime factor of $(n-1)/d$), so $x^{(n-1)/p}\equiv1$, contrary to hypothesis. So $d=n-1$, and the powers $x^0,\dots,x^{n-2}$ are $n-1$ distinct units modulo $n$. Hence $\varphi(n)\ge n-1$. The residues $1,\dots,n-1$ are the only candidates for units, so $\varphi(n)=n-1$, every $1\le k<n$ is coprime to $n$, and $n$ is prime. $\square$
+*Proof.* Such an $x$ has the largest order that any unit modulo $n$ can have, so there are as many units as there are nonzero residues. The congruence $x^{n-1}\equiv1$ shows that $x$ is a unit modulo $n$. Let $d$ be its order. Then $d\mid n-1$. If $d<n-1$, then $d$ divides $(n-1)/p$ for some prime $p\mid n-1$ (take $p$ a prime factor of $(n-1)/d$), so $x^{(n-1)/p}\equiv1$, contrary to hypothesis. So $d=n-1$, and the powers $x^0,\dots,x^{n-2}$ are $n-1$ distinct units modulo $n$. Hence $\varphi(n)\ge n-1$. The residues $1,\dots,n-1$ are the only candidates for units, so $\varphi(n)=n-1$, every $1\le k<n$ is coprime to $n$, and $n$ is prime. $\square$
 
 The converse holds in the other direction too, since a prime $n$ has a primitive root, so the test is exact. Its price is the factorization of $n-1$, and that leads to the recursive certificate of Algorithm C4.4.5.4.27. Exercise 4.5.4-17 bounds the size of such a certificate.
 
@@ -144,7 +144,7 @@ Node: Theorem 4.5.4A · Lean: not yet stated
 
 Its proof is too long to give here. Two small cases show how the condition on $r$ is used and what a failure looks like.
 
-For the prime $n=31$, $\lg^2 31=24.54$. Take $r=29$: the order of $31\equiv2$ modulo $29$ is $28>24.54$, and the range is $a\le\sqrt{29}\cdot\lg31=26.7$, so $a\le26$. The congruence holds for all $0\le a\le26$, as the theorem says it must for a prime.
+For the prime $n=31$, $\lg^2 31=24.54$. Take $r=29$: the order of $31\equiv2$ modulo $29$ is $28>24.54$, and the range is $a\le\sqrt{29}\cdot\lg31=26.7$, so $a\le26$. The congruence holds for all $0\le a\le26$, as it must for a prime.
 
 For $n=33$ take $r=43$, where the order of $33$ modulo $43$ is $42>\lg^233=25.45$. The congruence fails already at $a=1$: the coefficient of $z^3$ in $(z+1)^{33}$ is $\binom{33}3=5456=165\cdot33+11\equiv11\pmod{33}$, and $11\ne0$. So $33$ is composite, which agrees with $33=3\cdot11$.
 
@@ -196,7 +196,7 @@ Take $p=11$, $q=17$, $N=187$ and $(p-1)(q-1)=160$. Then $\gcd(3,160)=1$ and $3\c
 
 Node: 4.5.4-thm-cube-scheme · Lean: `Nat.ModEq.pow_totient`, `Nat.pow_totient_mod_eq_one`, `Int.ModEq.pow_card_sub_one_eq_one` (Fermat and Euler only; the correctness of the scheme is not yet stated)
 
-*Proof.* The key idea is to check $x^{3d}\equiv x$ separately modulo $p$ and modulo $q$ and then combine the two by the Chinese remainder theorem. Write $3d=1+k\lambda$ with $k\ge0$ and take a prime $r\in\{p,q\}$. If $r\mid x$, both $x^{3d}$ and $x$ are $\equiv0\pmod r$. Otherwise $x^{r-1}\equiv1\pmod r$ by Fermat's theorem, and $r-1\mid\lambda$, so $x^{3d}=x\cdot(x^{\lambda})^k\equiv x\pmod r$. By the Chinese remainder theorem $x^{3d}\equiv x\pmod N$. So $x\mapsto x^3$ has the left inverse $y\mapsto y^d$ on a finite set, and hence it is a bijection. $\square$
+*Proof.* Check $x^{3d}\equiv x$ separately modulo $p$ and modulo $q$, then combine the two by the Chinese remainder theorem. Write $3d=1+k\lambda$ with $k\ge0$ and take a prime $r\in\{p,q\}$. If $r\mid x$, both $x^{3d}$ and $x$ are $\equiv0\pmod r$. Otherwise $x^{r-1}\equiv1\pmod r$ by Fermat's theorem, and $r-1\mid\lambda$, so $x^{3d}=x\cdot(x^{\lambda})^k\equiv x\pmod r$. By the Chinese remainder theorem $x^{3d}\equiv x\pmod N$. So $x\mapsto x^3$ has the left inverse $y\mapsto y^d$ on a finite set, and hence it is a bijection. $\square$
 
 An enemy who knows $N$ and the code must find $d$, and this is as hard as factoring $N$ in the following sense: knowing $\lambda=(p-1)(q-1)$ together with $N$ gives $p$ and $q$ as the roots of $t^2-(N+1-(p-1)(q-1))t+N$. For $N=187$ and $160$ the sum is $187+1-160=28=11+17$ and the product is $187$.
 

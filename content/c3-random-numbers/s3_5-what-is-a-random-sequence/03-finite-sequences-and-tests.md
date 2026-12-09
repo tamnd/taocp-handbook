@@ -51,7 +51,7 @@ Take $b=2$, $N=16$, and let $\mathbf A$ consist of three algorithms: the whole s
 
 Node: none · Lean: not yet stated
 
-This is an existence result of the kind that Kolmogorov (Sankhyā A25, 1963) proved and the section quotes, with a different bound, which depends on $N$; Kolmogorov's own bound is not repeated here. The proof rests on two quoted facts: Hoeffding's inequality (1963), and the independence and fairness of the bits that an algorithm selects from a uniformly random string when it never looks at a term before deciding about it.
+This is an existence result of the kind that Kolmogorov (Sankhyā A25, 1963) proved and the section quotes, with a different bound, which depends on $N$; Kolmogorov's own bound is not repeated here. The proof draws on two quoted facts: Hoeffding's inequality (1963), and the independence and fairness of the bits that an algorithm selects from a uniformly random string when it never looks at a term before deciding about it.
 
 For $N=1000$, $s=10$ and $\epsilon=0.1$ the quantity $2sNe^{-2n\epsilon^2}$ is $6.7$ at $n=400$ and $0.0166$ at $n=700$, and $n=496$ is the smallest $n$ for which it is below $1$. So some string of length $1000$ is $(496,0.1)$-random with respect to any $10$ selection algorithms.
 

@@ -37,7 +37,7 @@ Node: 2.2.3-(1) · Lean: not yet stated
 
 The address $\Lambda$ is a value that no node has, in a program often $0$. The list is the chain of links, and the position of each node in memory has no meaning. To insert a node $P$ after the node $Q$, the program sets $\mathrm{LINK}(P) \leftarrow \mathrm{LINK}(Q)$ and then $\mathrm{LINK}(Q) \leftarrow P$. The order matters, because the first assignment reads the old link of $Q$, which the second destroys.
 
-To see this at work, let FIRST $= 120$ and let the nodes be $120 \to 40 \to 85 \to \Lambda$ with items $a, b, c$, so the list is $a, b, c$. Insert a new node at $60$ with item $x$ after the node at $40$: set $\mathrm{LINK}(60) \leftarrow \mathrm{LINK}(40) = 85$, then $\mathrm{LINK}(40) \leftarrow 60$. The chain is now $120 \to 40 \to 60 \to 85 \to \Lambda$ and the list is $a, b, x, c$. No other node changed, which is the point of links.
+For example, let FIRST $= 120$ and let the nodes be $120 \to 40 \to 85 \to \Lambda$ with items $a, b, c$, so the list is $a, b, c$. Insert a new node at $60$ with item $x$ after the node at $40$: set $\mathrm{LINK}(60) \leftarrow \mathrm{LINK}(40) = 85$, then $\mathrm{LINK}(40) \leftarrow 60$. The chain is now $120 \to 40 \to 60 \to 85 \to \Lambda$ and the list is $a, b, x, c$. No other node changed, which is the point of links.
 
 Nodes have to come from somewhere, and the free nodes are kept as a stack.
 
@@ -182,7 +182,7 @@ To write a partial order in a line, the first element must be one that nothing p
 
 Node: 2.2.3-lem-minimal · Lean: not yet stated
 
-*Proof.* The idea is that an element without a predecessor must exist because a chain of predecessors cannot go on for ever in a finite set without a repetition, and a repetition is a loop. Suppose that every element has a predecessor. Pick $x_0$, then choose $x_1 \prec x_0$, then $x_2 \prec x_1$, and so on. The set is finite, so two of the chosen elements are equal: $x_j = x_i$ with $j > i$. By transitivity $x_j \prec x_i$, since $x_j \prec x_{j-1} \prec \cdots \prec x_i$. Hence $x_i \prec x_i$, which the hypothesis excludes. $\square$
+*Proof.* An element without a predecessor must exist, because a chain of predecessors cannot go on for ever in a finite set without a repetition, and a repetition is a loop. Suppose that every element has a predecessor. Pick $x_0$, then choose $x_1 \prec x_0$, then $x_2 \prec x_1$, and so on. The set is finite, so two of the chosen elements are equal: $x_j = x_i$ with $j > i$. By transitivity $x_j \prec x_i$, since $x_j \prec x_{j-1} \prec \cdots \prec x_i$. Hence $x_i \prec x_i$, which the hypothesis excludes. $\square$
 
 With the lemma, the embedding follows by taking such an element first and repeating.
 
@@ -190,7 +190,7 @@ With the lemma, the embedding follows by taking such an element first and repeat
 
 Node: 2.2.3-thm-embedding · Lean: not yet stated
 
-*Proof.* The idea is to peel off an element with no predecessor and use induction on what is left. Induct on $n = |S|$. For $n = 0$ the empty row works. Let $n \ge 1$. By the Lemma, some $a$ has no predecessor. The set $S' = S \setminus \{a\}$ with the same relation satisfies the hypothesis, and it has $n - 1$ elements. By induction, $S'$ has a row $a_2, \ldots, a_n$. Put $a_1 = a$ in front. A pair $a_i \prec a_j$ has $j \ne 1$, since $a_1$ has no predecessor. If $i = 1$ then $i < j$. If $i \ge 2$, both are in $S'$, and $i < j$ by the choice of the row. $\square$
+*Proof.* Peel off an element with no predecessor and use induction on what is left. Induct on $n = |S|$. For $n = 0$ the empty row works. Let $n \ge 1$. By the Lemma, some $a$ has no predecessor. The set $S' = S \setminus \{a\}$ with the same relation satisfies the hypothesis, and it has $n - 1$ elements. By induction, $S'$ has a row $a_2, \ldots, a_n$. Put $a_1 = a$ in front. A pair $a_i \prec a_j$ has $j \ne 1$, since $a_1$ has no predecessor. If $i = 1$ then $i < j$. If $i \ge 2$, both are in $S'$, and $i < j$ by the choice of the row. $\square$
 
 The proof is also an algorithm: remove an element with no predecessor, write it, and repeat. The cost lies in finding such an element each time, and Algorithm T does this in total time linear in the size of the input. The divisibility order above shows how much freedom the choices leave. Every row starts with $1$ and ends with $12$, since $1$ divides all and $12$ is divisible by all, so only the middle four elements $2, 3, 4, 6$ can move, with $2$ before $4$ and $6$ and with $3$ before $6$. If $3$ comes first among them, $2$ must follow, and $4$ and $6$ come in either order: $2$ rows. If $2$ comes first, then $3$, $4$, $6$ follow in any order with $3$ before $6$: $3$ rows. So of the $720$ orders of the six elements exactly $5$ are rows, namely $1\,2\,3\,4\,6\,12$, $1\,2\,3\,6\,4\,12$, $1\,2\,4\,3\,6\,12$, $1\,3\,2\,4\,6\,12$ and $1\,3\,2\,6\,4\,12$.
 

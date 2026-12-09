@@ -162,7 +162,7 @@ Sorting the numbers of a short group by size gives yet another class, the order 
 
 Node: Algorithm 3.3.2P · Lean: not yet stated
 
-The idea is to find the largest of the first $r$ numbers, note its position, send it to place $r$, and go on with the first $r-1$. The positions are the digits of a number in the factorial number system.
+Find the largest of the first $r$ numbers, note its position, send it to place $r$, and go on with the first $r-1$. The positions are the digits of a number in the factorial number system.
 
 ```text
 f <- 0
@@ -215,7 +215,7 @@ For $n=8$ the formula gives $\mathrm ER'_1=4.5$, the mean number of runs, then $
 $$C=\begin{pmatrix}\frac{89}{60}&-\frac{19}{60}&-\frac14\\-\frac{19}{60}&\frac{7073}{6720}&-\frac{1191}{2240}\\-\frac14&-\frac{1191}{2240}&\frac{2761}{6720}\end{pmatrix}.$$
 The off-diagonal entries are all negative, as the dependence of the runs suggests: more runs of one length leave less room for the others. For $n=6$ the formula gives $\frac72,\frac{11}6,\frac{13}{24}$ for $p=1,2,3$, and the enumeration of the $720$ orders agrees.
 
-*Proof.* The idea is to write $R'_p$ as a sum of indicators and to use linearity. Let $Z_{p,i}=1$ when position $i$ begins a run of length $\ge p$, so that $R'_p=\sum_iZ_{p,i}$ and $\mathrm ER'_p=\sum_i\Pr(Z_{p,i}=1)$, with $i$ from $1$ to $n-p+1$, since a run of length $\ge p$ needs $p$ positions. For $i=1$ the event is $U_1<\cdots<U_p$, of probability $1/p!$. For $i\ge2$ the event is $U_{i-1}>U_i<U_{i+1}<\cdots<U_{i+p-1}$, which involves $p+1$ numbers with $(p+1)!$ equally likely orders. The orders in which the last $p$ numbers increase are fixed by the rank of the first number among the $p+1$, so there are $p+1$ of them. Exactly $p$ of these have the first number not the smallest, and these are the orders of the event. So the probability is $p/(p+1)!$. Hence
+*Proof.* Write $R'_p$ as a sum of indicators and use linearity. Let $Z_{p,i}=1$ when position $i$ begins a run of length $\ge p$, so that $R'_p=\sum_iZ_{p,i}$ and $\mathrm ER'_p=\sum_i\Pr(Z_{p,i}=1)$, with $i$ from $1$ to $n-p+1$, since a run of length $\ge p$ needs $p$ positions. For $i=1$ the event is $U_1<\cdots<U_p$, of probability $1/p!$. For $i\ge2$ the event is $U_{i-1}>U_i<U_{i+1}<\cdots<U_{i+p-1}$, which involves $p+1$ numbers with $(p+1)!$ equally likely orders. The orders in which the last $p$ numbers increase are fixed by the rank of the first number among the $p+1$, so there are $p+1$ of them. Exactly $p$ of these have the first number not the smallest, and these are the orders of the event. So the probability is $p/(p+1)!$. Hence
 $$\mathrm ER'_p=\frac1{p!}+(n-p)\frac p{(p+1)!}=\frac{(p+1)+np-p^2}{(p+1)!}=\frac{(n+1)p-(p-1)(p+1)}{(p+1)!},$$
 which is the stated value because $\frac{p-1}{p!}=\frac{(p-1)(p+1)}{(p+1)!}$. $\square$
 

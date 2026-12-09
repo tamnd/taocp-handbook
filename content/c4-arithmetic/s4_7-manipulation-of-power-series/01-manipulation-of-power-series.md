@@ -49,7 +49,7 @@ This is the rule of Section 4.6 for the product of polynomials with the bound on
 
 Let $U=3+z-2z^2+4z^3+z^4$ and $V=2+z+3z^2-z^3+z^4$. Then $W_0=3\cdot2=6$, $W_1=3\cdot1+1\cdot2=5$, $W_2=3\cdot3+1\cdot1+(-2)\cdot2=6$, $W_3=3\cdot(-1)+1\cdot3+(-2)\cdot1+4\cdot2=6$ and $W_4=3\cdot1+1\cdot(-1)+(-2)\cdot3+4\cdot1+1\cdot2=2$. So $UV=6+5z+6z^2+6z^3+2z^4+O(z^5)$, and each coefficient used no entry of index above its own.
 
-*Proof.* The idea is to multiply term by term and collect by degree. The product of $U_jz^j$ and $V_kz^k$ contributes $U_jV_kz^{j+k}$, so the coefficient of $z^n$ is the sum of $U_jV_k$ over $j+k=n$, which is the sum of eq. (2) once the index $j$ is called $k$, so that the other index becomes $n-k$. Since $j+k=n$ forces $j,k\le n$, no coefficient of index above $n$ enters. $\blacksquare$
+*Proof.* Multiply term by term and collect by degree. The product of $U_jz^j$ and $V_kz^k$ contributes $U_jV_kz^{j+k}$, so the coefficient of $z^n$ is the sum of $U_jV_k$ over $j+k=n$, which is the sum of eq. (2) once the index $j$ is called $k$, so that the other index becomes $n-k$. Since $j+k=n$ forces $j,k\le n$, no coefficient of index above $n$ enters. $\blacksquare$
 
 Division is the inverse of this operation, and the triangular shape of eq. (2) is what makes it easy.
 

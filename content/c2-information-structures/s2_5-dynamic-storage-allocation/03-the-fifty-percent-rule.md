@@ -61,7 +61,7 @@ The equation expresses $M$ through the types, but the types themselves are unkno
 
 Node: 2.5-anal-fifty · Lean: not yet stated
 
-*Proof.* The idea is that in a steady state a liberation and a reservation must change $M$ by amounts that cancel on the average. Take a steady state with a constant number $N$ of reserved blocks. A liberation of a random reserved block changes $M$ by $-1$, $0$ or $+1$ with the chances $A/N$, $B/N$ and $C/N$, so the average change is $(C - A)/N$. A reservation that uses a whole area removes one area, and a cut that leaves a remainder removes none, so a reservation changes $M$ by $-1$ with the chance $1 - p$ and by $0$ with the chance $p$; the average change is $-(1 - p) = p - 1$. In a steady state the two changes add to 0 on average:
+*Proof.* In a steady state a liberation and a reservation must change $M$ by amounts that cancel on the average. Take a steady state with a constant number $N$ of reserved blocks. A liberation of a random reserved block changes $M$ by $-1$, $0$ or $+1$ with the chances $A/N$, $B/N$ and $C/N$, so the average change is $(C - A)/N$. A reservation that uses a whole area removes one area, and a cut that leaves a remainder removes none, so a reservation changes $M$ by $-1$ with the chance $1 - p$ and by $0$ with the chance $p$; the average change is $-(1 - p) = p - 1$. In a steady state the two changes add to 0 on average:
 
 $$
 \frac{C - A}{N} + (p - 1) = 0, \qquad\text{so}\qquad C - A = (1 - p)N.
@@ -102,7 +102,7 @@ The rule also limits the use of the pool. If the average free area were smaller 
 
 Node: 2.5-thm-fraction · Lean: not yet stated
 
-*Proof.* The idea is to measure the pool in units of the mean reserved block. If $f < r$, a request of the mean size is likely to fail, unless a large area is kept for emergencies. A system that does not overflow therefore has $f \ge r$. The pool is full of reserved blocks and free areas, so $C = fM + rN \ge rM + rN \approx (p/2 + 1) rN$, by the rule. So $rN \le C / (p/2 + 1)$, and with $p = 1$ this is $\frac23 C$. $\square$
+*Proof.* Measure the pool in units of the mean reserved block. If $f < r$, a request of the mean size is likely to fail, unless a large area is kept for emergencies. A system that does not overflow therefore has $f \ge r$. The pool is full of reserved blocks and free areas, so $C = fM + rN \ge rM + rN \approx (p/2 + 1) rN$, by the rule. So $rN \le C / (p/2 + 1)$, and with $p = 1$ this is $\frac23 C$. $\square$
 
 For a sense of scale, take a pool of $C = 3000$ words and $p = 1$. The system can hold about $2000$ words of reserved blocks when it works at the edge. If the mean reserved block has 40 words, then $N$ is about 50 and $M$ about 25, so the free words are about $1000$ words in 25 areas of 40 words each. The runs above have a pool of 3000 words with $N = 50$ and a bound of 40 on the size, a mean size of 20.5 words, so 1025 reserved words, well below the limit, and they never overflowed.
 

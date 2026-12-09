@@ -80,7 +80,7 @@ The second argument for the law asks what a law of leading parts must satisfy if
 
 Node: 4.2.4-(2) · Lean: not yet stated
 
-The idea is that multiplying by a constant slides $X$ around the circle $[0,1)$, so invariance says that the probability of an arc depends only on its length; an additive equation then forces a linear function.
+Multiplying by a constant slides $X$ around the circle $[0,1)$, so invariance says that the probability of an arc depends only on its length; an additive equation then forces a linear function.
 
 *Proof.* Multiplying $u$ by $c=10^t$ with $0\le t<1$ replaces $X$ by $(X+t)\bmod 1$. Fix $a$ and $b$ with $a+b\le1$ and take $t=1-a$. Then $(X+t)\bmod 1\in[0,b)$ holds when $X\in[a,a+b)$ and only then, so $\Pr(a\le X<a+b)=\Pr(X'<b)$ with $X'$ distributed as $X$. So $G(a+b)-G(a)=G(b)$. Also $G(0)=0$ and $G(1)=1$, and $G$ does not decrease. A nondecreasing solution of $G(a+b)=G(a)+G(b)$ on $[0,1]$ is linear: by induction $G(k/q)=kG(1/q)$ and $G(1/q)=1/q$, which fixes $G$ at the rationals, and monotony fixes it everywhere. So $G(a)=a$. $\square$
 
