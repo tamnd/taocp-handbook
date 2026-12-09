@@ -14,13 +14,13 @@ reviewed_by: []
 
 ### Statement
 
-A satisfiability problem asks for truth values that make a condition true. The conditions that arise in practice (a timetable, a circuit, the colouring of a map) are written in many forms, but a solver wants one: a list of short alternatives, all of which must hold. This section fixes that form, shows that no generality is lost by it, and shows what it costs, because the cost explains why practical encodings introduce new variables.
+A satisfiability problem asks for truth values that make a condition true. The conditions that arise in practice (a timetable, a circuit, the colouring of a map) are written in many forms, but a solver wants one: a list of short alternatives, all of which must hold. Nothing is lost by insisting on that form, since every condition can be written in it, but the price can be high, and the price is what makes practical encodings introduce new variables.
 
-The vocabulary comes first. A Boolean variable takes the value $0$ (false) or $1$ (true). A literal is a variable or its negation, and a clause is a set of literals that is to be read as their disjunction.
+A Boolean variable takes the value $0$ (false) or $1$ (true). The alternatives are built from literals, a variable or its negation, and a clause is a set of literals that is to be read as their disjunction.
 
 **Definition P8.9.1 (literal, clause, formula, assignment).** Let $x_1,\dots,x_n$ be variables. A *literal* is a variable $x_i$ or its negation $\bar x_i$, and the literals $x_i$ and $\bar x_i$ are *complementary*; write $\bar{\bar x}_i=x_i$ and $\bar\ell$ for the complement of a literal $\ell$. A *clause* is a finite set of literals, read as their disjunction, and its *width* is the number of its literals. The clause with no literal is the *empty clause* $\square$. A clause that contains a literal and its complement is a *tautology*. A *formula* is a finite set of clauses, read as their conjunction, and it has the *empty formula* $\emptyset$ when it has no clause. An *assignment* gives each variable a value in $\{0,1\}$. It *satisfies* a literal $x_i$ if $x_i=1$, a literal $\bar x_i$ if $x_i=0$, a clause if it satisfies one of its literals, and a formula if it satisfies each of its clauses. A formula is *satisfiable* if some assignment, then called a *model*, satisfies it, and *unsatisfiable* otherwise.
 
-Node: none · Lean: `Sat.Literal`, `Sat.Clause`, `Sat.Fmla`, `Sat.Valuation`, `Sat.Valuation.satisfies_fmla`, from Mathlib
+Node: none · Lean: not yet stated
 
 Because a clause is a set, repeated literals do not occur, and the order of the literals and of the clauses does not matter. The edge cases are forced by this reading and are worth knowing. No assignment satisfies $\square$, since it has no literal to satisfy, so a formula that contains $\square$ is unsatisfiable. Every assignment satisfies the empty formula, since it has no clause to fail. A tautology is satisfied by every assignment, so deleting it changes no model.
 
@@ -30,7 +30,7 @@ Because a clause is a set, repeated literals do not occur, and the order of the 
 
 Two formulas are *equivalent* if they have the same models. A formula $F$ *implies* a clause $C$, written $F\models C$, if every model of $F$ satisfies $C$. Hence $F\models\square$ exactly when $F$ is unsatisfiable, and the question whether $F$ implies $C$ is a satisfiability question: $F\models C$ holds if and only if $F$ together with the unit clauses $\{\bar\ell\}$, one for each $\ell\in C$, is unsatisfiable (Exercise 9.1-7).
 
-The clause form looks restrictive, so the first question is whether any function can be written in it. It can, and the proof is the same as the one for the disjunctive normal form that Chapter 6 treats, turned upside down.
+The clause form looks restrictive, so the first question is whether any function can be written in it. It can: the theorem below is the conjunctive canonical form of Theorem P8.6.34, a product of maxterms, repeated here in the language of clauses because its proof shows exactly which point each clause excludes.
 
 **Theorem P8.9.4 (every Boolean function has a formula).** For each function $f:\{0,1\}^n\to\{0,1\}$ there is a formula $F_f$ over $x_1,\dots,x_n$ with at most $2^n$ clauses, each of width $n$, whose models are exactly the points $a$ with $f(a)=1$.
 
@@ -72,7 +72,7 @@ The two simplest constraints show the idea. The constraint *at least one* of $x_
 
 **Example P8.9.11.** The pairwise encoding of at most one of $x_1,\dots,x_n$ consists of the clauses $\bar x_i\lor\bar x_j$ for all $i<j$. It forbids each pair, so a point with two ones violates a clause, and a point with at most one $1$ violates none. It has $\binom n2$ clauses.
 
-**Example P8.9.12.** Together with the clause $x_1\lor\dots\lor x_n$ the pairwise clauses encode *exactly one*. For $n=4$ this is one clause of width $4$ and six clauses of width $2$.
+**Example P8.9.12.** Together with the clause $x_1\lor\dots\lor x_n$ the pairwise clauses encode *exactly one*. For $n=4$ this is one clause of width $4$ and six clauses of width $2$. The direct encoding of colouring in Section 5.4 is built from this pattern: an exactly-one constraint on the colours of each vertex, and one clause for each edge and each colour.
 
 The pairwise encoding grows with the square of $n$. A chain of new variables brings the growth down to a multiple of $n$. Let $s_i$ say "some $x_j$ with $j\le i$ is true".
 
@@ -130,11 +130,11 @@ An encoding is easiest to trust when its models can be counted. The next two exa
 
 ### Exercises
 
-Exercises 1 and 2 use the definitions and the first theorem, and Exercise 2 is a counting fact that Section 9.2 puts to use. Exercises 3, 4 and 6 test the proof of the sequential encoding and ask for two other encodings of at-most-one and one of at-most-two. Exercises 5 and 8 test the Tseitin theorem, and Exercise 9 asks the reader to design a small encoding.
+Exercises 1 and 2 use the definitions and the first theorem, and Exercise 2 is a counting fact that Section 9.2 puts to use. Exercise 3 is the best test of the proof of the sequential encoding: it makes the new variables exact, so that the count of models comes out as in the Tseitin theorem. Exercises 4 and 6 give another encoding of at-most-one and one of at-most-two. Exercises 5 and 8 test the Tseitin theorem, and Exercise 9 asks the reader to design a small encoding.
 
 1. [10] Write the formula $F_f$ of the theorem for $f(a_1,a_2)=1$ exactly when $a_1\ne a_2$, and compare it with the formula for $a_1=a_2$.
-2. [M20] Show that a clause of width $k$ over $n$ variables is false at exactly $2^{n-k}$ assignments. Deduce that a formula over $n$ variables with all clauses of width $k$ and fewer than $2^k$ clauses is satisfiable.
-3. [M25] The product encoding of at most one of the $pq$ variables $x_{ab}$ ($1\le a\le p$, $1\le b\le q$) uses new variables $r_1,\dots,r_p$ and $c_1,\dots,c_q$, the clauses $\bar x_{ab}\lor r_a$ and $\bar x_{ab}\lor c_b$, and the pairwise at-most-one clauses on the $r_a$ and on the $c_b$. Show that it encodes at most one and count its clauses.
+2. [M20] Show that a nontautological clause of width $k$ over $n$ variables is false at exactly $2^{n-k}$ assignments. Deduce that a formula over $n$ variables with all clauses nontautological of width $k$ and fewer than $2^k$ clauses is satisfiable.
+3. [M22] Add to the $3n-4$ clauses of the sequential encoding the clauses $\bar s_1\lor x_1$, $\bar s_i\lor s_{i-1}\lor x_i$ for $2\le i\le n-1$, and $s_{n-1}\lor x_n$. Show that in every model $s_i=1$ exactly when one of $x_1,\dots,x_i$ is true, that the $4n-4$ clauses encode exactly one of $x_1,\dots,x_n$ with clauses of width at most $3$, and that they have exactly $n$ models.
 4. [M20] The bitwise encoding of at most one of $x_1,\dots,x_n$ uses $k=\lceil\log_2n\rceil$ new variables $b_1,\dots,b_k$ and the clauses $\bar x_i\lor b_t$ if bit $t$ of $i-1$ is $1$, and $\bar x_i\lor\bar b_t$ if it is $0$, for all $i$ and $t$. Show that it encodes at most one and count its clauses.
 5. [M20] Check that the four gate clauses of $g=u\oplus v$ are satisfied exactly when $g=u\oplus v$, and show that no formula over $g,u,v$ with three clauses has the same models.
 6. [M30] The counter encoding of at most two of $x_1,\dots,x_n$ uses variables $s_{i,j}$ for $1\le i\le n-1$ and $j=1,2$, where $s_{i,j}$ stands for "at least $j$ of $x_1,\dots,x_i$ are true". Write down clauses that make this precise, count them, and prove that they encode at most two.
@@ -144,7 +144,7 @@ Exercises 1 and 2 use the definitions and the first theorem, and Exercise 2 is a
 
 ### Lean
 
-Mathlib defines literals as `Sat.Literal` with the two constructors for a positive and a negative occurrence of a variable number, a clause as a list of literals, and a formula as a list of clauses, together with valuations, the satisfaction of a clause and of a formula, and the consequence relation `Sat.Fmla.proof`. These definitions belong to the checker of proofs for unsatisfiability that Mathlib uses to import the answers of an external solver, so they are closer to the vocabulary of Chapter 10 than to this section, and they use lists where this section uses sets: a clause there may repeat a literal and has an order. The theorems of this section, the normal form, the lower bound for parity, the sequential encoding and the Tseitin encoding, are not stated in Lean yet.
+Neither Mathlib nor the project has a library of formulas in clause form. The file `Mathlib/Tactic/Sat/FromLRAT.lean` does contain literals, clauses as lists of literals and formulas as lists of clauses, but only as the internal machinery of the `lrat_proof` command, which turns a certificate from an external solver into a Lean proof; they are meta definitions of a tactic, not statements that a reader can cite, and they belong to the subject of Chapter 10 rather than to this section. The definitions of this section, the normal form, the lower bound for parity, the sequential encoding and the Tseitin encoding are not stated in Lean yet.
 
 ### Notes and history
 

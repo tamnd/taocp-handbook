@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A search for a model spends most of its time on moves that were never a choice. If a clause has one literal left, that literal must be true; if a literal occurs only with one sign, setting it true costs nothing. This section studies these forced moves, proves that they are safe, and shows that two natural classes of formulas, the Horn formulas and the formulas with clauses of width at most $2$, are decided by forced moves and one more simple device.
+A search for a model spends most of its time on moves that were never a choice. If a clause has one literal left, that literal must be true; if a literal occurs only with one sign, setting it true costs nothing. Such moves never lose a model, and for two natural classes of formulas, the Horn formulas and the formulas with clauses of width at most $2$, they are nearly the whole story: forced moves and one more simple device decide them in linear time.
 
 Everything rests on the operation of fixing a literal and simplifying.
 
@@ -185,7 +185,9 @@ The proof of the theorem on two-satisfiability uses a global construction, but t
 
 Node: none · Lean: not yet stated
 
-*Proof.* Take a clause $C$ of $F$ that contains a variable of $S$. If a literal of $C$ is in $S$, the clause is deleted by the restriction. Otherwise a literal of $C$ is false for $S$, so $C$ becomes a unit clause or $\square$ in $F|S$ unless $C$ has width $2$ and the other literal is the one that it leaves; in that case propagation would have recorded that literal and the clause would be deleted. Hence each clause of $F$ that is touched by $S$ is deleted: with width at most $2$ a clause with one literal falsified is a unit clause at that moment and its other literal is recorded. So $G$ consists of the clauses of $F$ that contain no variable of $S$, which gives $G\subseteq F$. If $F$ is satisfiable, so is its subset $G$. If $G$ is satisfiable, then a model of $G$ together with the literals of $S$ satisfies $F$, because the clauses touched by $S$ are satisfied by $S$ and the others are in $G$. $\square$
+The whole point is that a clause of width $2$ with one literal made false is a unit clause, so propagation cannot leave it behind half used.
+
+*Proof.* Take a clause $C$ of $F$ that contains a variable of $S$, and suppose that no literal of $C$ is in $S$. Then $C$ contains the complement $\bar a$ of some $a\in S$. If $C=\{\bar a\}$, then $C|S=\square$. If $C=\{\bar a,b\}$, then $b\notin S$ by assumption, so $C|S=\square$ when $\bar b\in S$ and $C|S=\{b\}$ otherwise. Both are impossible, because the final formula of a propagation without conflict has neither $\square$ nor a unit clause. Hence each clause of $F$ that contains a variable of $S$ contains a literal of $S$ and is deleted, and so is the added clause $\{\ell\}$, since $\ell\in S$. So $G$ consists of the clauses of $F$ that contain no variable of $S$, which gives $G\subseteq F$. If $F$ is satisfiable, so is its subset $G$. If $G$ is satisfiable, then a model of $G$ together with the literals of $S$ satisfies $F$, because the clauses touched by $S$ are satisfied by $S$ and the others are in $G$. $\square$
 
 **Example P8.9.81.** Take $F=\{x_1\lor x_2,\ \bar x_1\lor x_3,\ \bar x_2\lor x_4,\ x_5\lor\bar x_6\}$ and $\ell=x_1$. Propagation records $x_1$ and then $x_3$, with no conflict, and the clauses $x_1\lor x_2$ and $\bar x_1\lor x_3$ go. The rest is $\{\bar x_2\lor x_4,\ x_5\lor\bar x_6\}$, a subset of $F$. No clause touched by $S$ remains, so the choice of $x_1$ can be kept and nothing needs to be undone.
 
@@ -197,22 +199,22 @@ The formula $\{x_1\lor x_2,\ x_1\lor\bar x_2,\ \bar x_1\lor x_3,\ \bar x_1\lor\b
 
 ### Exercises
 
-Exercises 1 to 3 run the rules on small formulas by hand. Exercises 4, 5 and 7 concern Horn formulas, Exercise 6 the models of formulas of width at most $2$, and Exercises 8 and 9 the commit rule.
+Exercises 1 to 3 run the rules on small formulas by hand. Exercises 4, 5 and 7 concern Horn formulas, and Exercise 5 shows that unit propagation alone decides them. Exercise 6 ties the failed literals of a formula of width $2$ to the paths of its implication digraph, and Exercises 8 and 9 test the commit rule.
 
 1. [10] Run unit propagation on $\{x_1,\ \bar x_1\lor x_2,\ \bar x_2\lor\bar x_3\lor x_4,\ x_3,\ \bar x_4\lor x_5,\ x_5\lor x_6\}$ and give the recorded literals and the final formula.
 2. [M15] Apply the pure literal rule as often as possible to $\{x_1\lor x_2,\ \bar x_2\lor x_3,\ \bar x_3\lor x_4,\ x_1\lor\bar x_4\}$ and say what the rule decides.
 3. [M20] Find a formula with no unit clause and no pure literal in which a failed literal exists, and a formula with no unit clause, no pure literal and no failed literal.
 4. [M20] Run `HornSat` on $\{x_1,\ x_2,\ \bar x_1\lor\bar x_2\lor x_3,\ \bar x_3\lor x_4,\ \bar x_4\lor\bar x_5\lor x_6,\ \bar x_6\}$ and give $T$ at the end.
-5. [M20] Show that if $\alpha$ and $\beta$ are models of a Horn formula, so is the assignment that makes a variable true if and only if it is true in both. Show that this fails for $x_1\lor x_2$.
-6. [M25] Show that if $\alpha,\beta,\gamma$ are models of a formula with clauses of width at most $2$, then the assignment that gives each variable the majority value among the three is a model.
+5. [M20] Show that a Horn formula with no unit clause and no empty clause is satisfied by the assignment that makes every variable false. Deduce that a Horn formula is unsatisfiable if and only if unit propagation on it ends in a conflict.
+6. [M22] Let $F$ have clauses of width exactly $2$. Show that a literal $\ell$ is failed for $F$ if and only if the implication digraph of $F$ has a directed path from $\ell$ to $\bar\ell$. Deduce that $F$ is unsatisfiable if and only if some variable $x$ has both $x$ and $\bar x$ failed.
 7. [M20] A formula is *dual Horn* if each clause has at most one negative literal. Show how to decide the satisfiability of a dual Horn formula by `HornSat`.
 8. [M30] Let $F$ have clauses of width at most $2$. Give an algorithm that picks a variable $x$, propagates $x$, and on a conflict propagates $\bar x$, and otherwise commits as in the commit rule. Prove that it decides satisfiability and runs in time $O(nm)$ for $n$ variables and $m$ clauses.
 9. [M25] Give a formula with clauses of width $3$ and a literal $\ell$ such that unit propagation on $F\cup\{\{\ell\}\}$ ends without a conflict but $F$ is satisfiable and the resulting formula is not. Explain which step of the proof of the commit rule fails.
 
 ### Lean
 
-Mathlib has the clauses, the valuations and the consequence relation of Section 9.1 under the names `Sat.Clause`, `Sat.Valuation` and `Sat.Fmla.proof`, in `Mathlib/Tactic/Sat/FromLRAT.lean`. The restriction, the confluence of unit propagation, the pure literal rule, the failed literal rule and the theorems on Horn formulas are not stated in Lean yet. The digraph results that the proof of the theorem on two-satisfiability uses, the strong components and the topological order, are also not stated in Mathlib for digraphs in general.
+As Section 9.1 explains, Mathlib has no library of clauses outside the implementation of one tactic, so the restriction, the confluence of unit propagation, the pure literal rule, the failed literal rule and the theorems on Horn formulas and on two-satisfiability are not stated in Lean yet. The Horn functions and the quadratic functions themselves, with their closure properties of Section 6.4, are not stated in Lean either.
 
 ### Notes and history
 
-The unit rule and the pure literal rule are the two simplifications in the paper of Davis and Putnam (1960). The procedure for Horn clauses that counts the unsatisfied premises is due to Dowling and Gallier (1984), and the linear algorithm for $2$-satisfiability by strong components is due to Aspvall, Plass and Tarjan (1979). The failed literal rule is a one-step lookahead. TAOCP Section 7.2.2.2 treats these rules and the digraph of implications. `BoMu08` Chapter 2 treats strong components, and `BHvMW21` the complete algorithms.
+The unit rule and the pure literal rule are the two simplifications in the paper of Davis and Putnam (1960). The procedure for Horn clauses that counts the unsatisfied premises is due to Dowling and Gallier (1984), and the linear algorithm for $2$-satisfiability by strong components is due to Aspvall, Plass and Tarjan (1979). The failed literal rule is a one-step lookahead. TAOCP Section 7.2.2.2 treats these rules and the digraph of implications. The closure of the models of a Horn formula under the meet, and of a formula of width $2$ under the majority, are Theorems P8.6.104 and P8.6.107. `BHvMW21` treats the complete algorithms.

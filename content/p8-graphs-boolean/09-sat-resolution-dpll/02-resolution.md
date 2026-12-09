@@ -84,7 +84,7 @@ Node: none · Lean: not yet stated
 
 **Example P8.9.36.** In the refutation of the first example, $F$ has three variables and the proof first removes one of them. Removing $x_3$ gives $F'=\{x_1\lor x_2,\ x_1\lor\bar x_2,\ \bar x_1\}$, then removing $x_2$ gives $\{x_1,\ \bar x_1\}$, and removing $x_1$ gives $\{\square\}$. The refutation read from these steps is the one with the three resolutions on $x_3$, $x_2$ and $x_1$.
 
-**Example P8.9.37.** The order of elimination changes the size of the refutation that the proof builds. For the same $F$, eliminating $x_1$ first pairs each of the two clauses with $x_1$ against each of the two with $\bar x_1$, which gives the four clauses $x_2\lor x_3$, $x_2\lor\bar x_3$, $\bar x_2\lor x_3$, $\bar x_2\lor\bar x_3$, that is $W_2$ in the notation of the next example. Then $x_2$ gives $\{x_3,\bar x_3\}$ and $x_3$ gives $\square$. The refutation read from this order has $4+2+1=7$ steps, against the $3$ steps of the first order.
+**Example P8.9.37.** The order of elimination changes the size of the refutation that the proof builds. For the same $F$, eliminating $x_1$ first pairs each of the two clauses with $x_1$ against each of the two with $\bar x_1$, which gives the four clauses $x_2\lor x_3$, $x_2\lor\bar x_3$, $\bar x_2\lor x_3$, $\bar x_2\lor\bar x_3$, that is the formula $W_2$ of Example P8.9.40 below. Then $x_2$ gives $\{x_3,\bar x_3\}$ and $x_3$ gives $\square$. The refutation read from this order has $4+2+1=7$ steps, against the $3$ steps of the first order.
 
 Soundness and completeness together say that resolution is a complete proof system for unsatisfiability, but they say nothing about the length of the proof. The next result shows that for some formulas every refutation is long, for a plain reason.
 
@@ -134,13 +134,13 @@ Exercise 1 computes resolvents and an elimination, and Exercise 2 shows why the 
 3. [M20] Let $F$ consist of $x\lor a_i$ and $\bar x\lor b_i$ for $1\le i\le k$, with $2k+1$ distinct variables. Compute $F'$ for the elimination of $x$, and show that $F$ has $2k$ clauses while $F'$ has $k^2$.
 4. [M25] Let $C$ be a nontautological clause with $F\models C$. Show that some clause $C'\subseteq C$ has a derivation from $F$. Is it true that $C$ itself has one?
 5. [M20] Show that the closure of a formula under nontautological resolvents has at most $3^n$ clauses, and that $F$ is unsatisfiable if and only if $\square$ is in the closure.
-6. [M28] Take the formulas of the Tseitin chain for the parity of $x_1,\dots,x_n$ without the unit clause, and eliminate $g_1,g_2,\dots,g_{n-2}$ in this order. Show that after eliminating $g_1,\dots,g_k$ the clauses that contain $g_{k+1}$ are the $2^{k+2}$ clauses of width $k+3$ that say that $g_{k+1}$ is the parity of $x_1,\dots,x_{k+2}$.
+6. [M28] Take the formulas of the Tseitin chain for the parity of $x_1,\dots,x_n$ without the unit clause, and eliminate $g_1,g_2,\dots,g_{n-2}$ in this order. Show that after eliminating $g_1,\dots,g_k$ the clauses that contain $g_{k+1}$ are the four gate clauses of $g_{k+2}$ (when $k+2\le n-1$) and the $2^{k+2}$ clauses of width $k+3$ that say that $g_{k+1}$ is the parity of $x_1,\dots,x_{k+2}$.
 7. [M20] An *input resolution* uses in each step at least one clause of $F$. Show that $\{x_1\lor x_2,\ x_1\lor\bar x_2,\ \bar x_1\lor x_3,\ \bar x_1\lor\bar x_3\}$ is unsatisfiable but has no input resolution refutation.
 8. [M25] In the proof of the elimination theorem, case two, find a formula in which $R$ is a tautology for some pair $C_0,D$, and check that the proof still produces a model.
 
 ### Lean
 
-Mathlib has no resolution rule, but it has the relation that makes soundness precise: `Sat.Fmla.proof f c` says that each valuation that satisfies the formula `f` satisfies the clause `c`, which is the consequence relation $F\models C$ of this section. Mathlib uses it to check the steps of a certificate produced by an external solver, so the objects there are clauses as lists of literals and the steps are those of Chapter 10. The soundness and the completeness of resolution, and the elimination of a variable, are not stated in Lean yet.
+Mathlib has no resolution rule for clauses and no statement of soundness or completeness. Inside the `lrat_proof` tactic of Mathlib there is a consequence relation between a formula and a clause, used to replay the steps of a certificate from an external solver, but it is part of the implementation of the tactic and not a theorem of propositional logic that a reader can use. The resolvent, the soundness and the completeness of resolution, and the elimination of a variable are not stated in Lean yet.
 
 ### Notes and history
 
