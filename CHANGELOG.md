@@ -10,6 +10,10 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P8 Chapter 7, Binary decision diagrams, is drafted.
 - P5 Chapter 8, Cauchy's formula, residues and coefficients, is drafted.
 
+### Fixed
+- The proof of the Beta integral in P5 Section 4.1 writes its Jacobian with a matrix that the site renders, so the site builds again.
+
+
 ## v0.0.17 - 2026-12-09
 
 ### Added
