@@ -92,7 +92,7 @@ At step $i$ the variable $x$ holds $x_i$ and $y$ holds $x_{2i}$. The run for $n 
 
 At $i = 3$ one has $871 - 677 = 194 = 2 \cdot 97$, so the gcd is $97$. Modulo $97$ the values are $x_3 = 677 \equiv 95$ and $x_6 = 871 \equiv 95$, a collision after $3$ steps, while modulo $83$ there is none yet. The run for $n = 10403 = 101 \cdot 103$ finds $101$ at $i = 9$ and the run for $n = 455839 = 599 \cdot 761$ finds $761$ at $i = 23$.
 
-The cost depends on how fast the sequence modulo $p$ repeats. The map $x^2 + c$ is not random, but it behaves like a random map in experiments, and the analysis uses that as a model.
+The cost depends on how fast the sequence modulo $p$ repeats. In experiments the map $x^2 + c$ behaves like a random map, and the analysis uses that as a model.
 
 **Theorem P6.6.58 (expected cost of rho).** Let $p$ be a prime and suppose that each $x_{i+1}$ is uniform on $\mathbb{Z}/p$ and independent of $x_0, \dots, x_i$. Then the expected value of $T$ is
 $$E[T] = \sum_{k \ge 0} \prod_{i=1}^{k} \left(1 - \frac ip\right) \le 1 + \sqrt{\frac{\pi p}{2}}.$$
@@ -137,7 +137,7 @@ The run for $n = 213743 = 211 \cdot 1013$ with $a = 2$ is below.
 
 Here $211 - 1 = 210 = 2 \cdot 3 \cdot 5 \cdot 7$ and the order of $2$ modulo $211$ is $210$, which divides $7! = 5040$ and not $6! = 720$. The prime $1013$ has $1012 = 4 \cdot 11 \cdot 23$ and the order of $2$ modulo $1013$ is $92 = 4 \cdot 23$, which needs $k = 23$. So the method splits $n$ at $k = 7$ and would find $1013$ only at $k = 23$.
 
-All the methods so far need a special feature of $n$. The last idea needs none, and it is the base of the quadratic sieve. It starts from a different goal, not a factor but two numbers with equal squares.
+All the methods so far need a special feature of $n$. The last idea needs none, and it is the base of the quadratic sieve. It starts from a different goal: two numbers with equal squares.
 
 **Theorem P6.6.61 (congruence of squares).** Let $n$ be odd and let $x^2 \equiv y^2 \pmod n$ with $n \nmid x - y$ and $n \nmid x + y$. Then $\gcd(x - y, n)$ is a divisor of $n$ with $1 < \gcd(x - y, n) < n$.
 
