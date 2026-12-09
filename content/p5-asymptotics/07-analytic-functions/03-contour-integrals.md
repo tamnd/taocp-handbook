@@ -16,13 +16,13 @@ reviewed_by: []
 
 The coefficient $a_n$ of a power series is a number, and the series is a function. To go from the function back to the number without differentiating $n$ times, integrate along a circle: the integral $\frac1{2\pi i}\oint f(z)z^{-n-1}\,dz$ picks out $a_n$, and a bound on the integrand bounds $a_n$. This formula is where the asymptotic analysis of the later chapters starts, and its proof needs only the integral along a path, one estimate for it, and the fact that the integral of $z^k$ around a circle vanishes except for $k = -1$.
 
-The integral needs a curve to run along, and the curves that suffice are those with a derivative on pieces. Such a path has a length, and its integral is a sum of ordinary integrals of a function of $t$.
+The curves that suffice are those with a continuous derivative on finitely many pieces: such a path has a length, and an integral along it is a sum of ordinary integrals in $t$.
 
 **Definition P5.7.64 (path, length).** A *path* is a continuous map $\gamma : [a, b] \to \mathbb C$ that has a continuous derivative $\gamma'$ on each of finitely many closed subintervals that cover $[a, b]$. It is *closed* if $\gamma(b) = \gamma(a)$. Its *length* is $L(\gamma) = \int_a^b|\gamma'(t)|\,dt$. The *reverse* path is $\gamma^-(t) = \gamma(a + b - t)$.
 
 Node: none · Lean: `intervalIntegral`, `circleMap`, from Mathlib
 
-**Example P5.7.65 (segments).** For $p, q \in \mathbb C$ the segment $[p, q]$ is $\gamma(t) = p + t(q - p)$ for $t \in [0, 1]$. Then $\gamma' = q - p$ and $L = |q - p|$. A triangle with vertices $p, q, s$ is the closed path $[p, q]$, $[q, s]$, $[s, p]$ in turn, and its length is the perimeter. These are the paths of Goursat's theorem below, and the circles are the paths of the coefficient formula.
+**Example P5.7.65 (segments).** For $p, q \in \mathbb C$ the segment $[p, q]$ is $\gamma(t) = p + t(q - p)$ for $t \in [0, 1]$. Then $\gamma' = q - p$ and $L = |q - p|$. A triangle with vertices $p, q, s$ is the closed path $[p, q]$, $[q, s]$, $[s, p]$ in turn, and its length is the perimeter. These are the paths of Goursat's theorem below.
 
 **Example P5.7.66 (circles).** For a centre $c$ and a radius $r > 0$ the circle is $\gamma(t) = c + re^{it}$ for $t \in [0, 2\pi]$, a closed path with $\gamma' = ire^{it}$ and $L = 2\pi r$. Taken with $t \in [0, \pi]$ it is a half circle of length $\pi r$.
 
@@ -38,7 +38,7 @@ Node: none · Lean: `circleIntegral`, from Mathlib
 $$\oint_{|z| = r}z^k\,dz = \begin{cases}2\pi i,&k = -1,\\0,&k \ne -1.\end{cases}$$
 Every integral along a circle in this chapter reduces to this one, which says that $1/z$ is the one power that the circle can detect.
 
-Before the integral is used, it needs the rules of the ordinary integral, including that the value does not change when the path is traversed at another speed.
+The rules of the ordinary integral carry over, and the value does not change when the path is traversed at another speed.
 
 **Theorem P5.7.70 (rules for contour integrals).** Let $f, g$ be continuous on the image of $\gamma$.
 
@@ -53,7 +53,7 @@ Node: none · Lean: `intervalIntegral.integral_comp_mul_deriv`, from Mathlib
 
 **Example P5.7.72 (two speeds).** The circle with $t \in [0, 2\pi]$ and the circle $\gamma(\varphi(s)) = e^{i s^2}$, $s \in [0, \sqrt{2\pi}]$, with $\varphi(s) = s^2$, give the same value $2\pi i$ for $\oint dz/z$: the second is $\int_0^{\sqrt{2\pi}}i\cdot2s\,ds = 2\pi i$.
 
-The next estimate is the only way in which the size of an integral is controlled in the chapter, and the later chapters use it again and again.
+The next estimate is the only way in which the size of an integral is controlled in the chapter.
 
 **Theorem P5.7.73 (the ML estimate).** If $f$ is continuous on the image of $\gamma$ and $|f| \le M$ there, then $\bigl|\int_\gamma f\,dz\bigr| \le M\,L(\gamma)$. More generally $\bigl|\int_a^bg\,dt\bigr| \le \int_a^b|g|\,dt$ for every continuous complex $g$.
 
@@ -63,7 +63,7 @@ Node: none · Lean: `intervalIntegral.norm_integral_le_integral_norm`, `circleIn
 
 **Example P5.7.75 (a segment).** On $[0, i]$, $|e^z| = e^{\operatorname{Re}z} = 1$, so $|\int e^z\,dz| \le 1$. The integral is $e^i - 1$, whose modulus is $0.9589$.
 
-When the integrand is the derivative of another function, the integral needs no parametrisation at all, and that gives the tool for deciding when an integral vanishes.
+When the integrand is a derivative, the integral needs no parametrisation, and around a closed path it vanishes.
 
 **Definition P5.7.76 (primitive).** Let $f$ be defined on an open set $U$. A function $F$ holomorphic on $U$ with $F' = f$ is a *primitive* of $f$ on $U$.
 
@@ -81,7 +81,7 @@ Node: none · Lean: `intervalIntegral.integral_eq_sub_of_hasDerivAt`, from Mathl
 
 **Example P5.7.81 (no primitive of $1/z$).** By the example on powers of a circle, $\oint_{|z|=1}dz/z = 2\pi i \ne 0$. If $1/z$ had a primitive on $\mathbb C\setminus\{0\}$, the theorem would give $0$. A primitive of $1/z$ would be a logarithm, and the obstruction is the one of Section 7.1: a closed path that goes around the missing point.
 
-The central theorem says that this obstruction does not arise in a disc. It rests on a statement about triangles, which is true for every holomorphic function with no assumption on $f'$; the examples after it show the hypothesis at work, one with a function that is not holomorphic and one with a triangle that surrounds a pole.
+The central theorem says that this obstruction does not arise in a disc. It rests on a statement about triangles, which needs only that $f$ be holomorphic on an open set containing the triangle, with no assumption that $f'$ is continuous; the examples after it show what fails when $f$ is not holomorphic or when the triangle surrounds a pole.
 
 **Theorem P5.7.82 (Goursat).** Let $f$ be holomorphic on an open set $U$ and let $T \subset U$ be a closed triangle, that is, the set of convex combinations of three points $p, q, s$. Then $\oint_{\partial T}f\,dz = 0$, where $\partial T$ is the path $[p, q], [q, s], [s, p]$.
 
@@ -95,11 +95,11 @@ Node: none · Lean: not yet stated
 
 Node: none · Lean: `DifferentiableOn.isExactOn_ball`, `Complex.circleIntegral_eq_zero_of_differentiable_on_off_countable`, from Mathlib
 
-**Example P5.7.86 (an entire function).** A closed path in $\mathbb C$ is a continuous image of an interval, so it is bounded and lies in some disc $|z| < R$. Hence $\oint e^{z^2}\,dz = 0$ along every closed path. A primitive of $e^{z^2}$ cannot be written in terms of the elementary functions (a theorem of Liouville, not proved here), yet the theorem provides one on each disc, and the formula $F(z) = \int_{[0, z]}e^{w^2}\,dw$ of its proof gives the same function on all of them.
+**Example P5.7.86 (an entire function).** A closed path in $\mathbb C$ is a continuous image of an interval, so it is bounded and lies in some disc $|z| < R$. Hence $\oint e^{z^2}\,dz = 0$ along every closed path. A primitive of $e^{z^2}$ cannot be written in terms of the elementary functions (a theorem of Liouville, not proved here), yet the theorem provides one on each disc $|z| < R$, and the formula $F(z) = \int_{[0, z]}e^{w^2}\,dw$ of its proof gives the same function on all of them.
 
 **Example P5.7.87 (the limit of the disc).** The function $1/(1 - z)$ is holomorphic on $|z| < 1$, so by the theorem $\oint_{|z| = r}\frac{dz}{1 - z} = 0$ for $r < 1$. It has the primitive $-\operatorname{Log}(1 - z)$ there. For $r > 1$ the circle goes around the pole at $1$: there $\frac{1}{1 - z} = -\sum_{k \ge 0}z^{-k-1}$ uniformly on the circle, and the integral is $-2\pi i$ by the example on powers of a circle.
 
-The coefficient formula is what the whole section was for, and it follows from the integral of $z^k$ alone. It needs no Cauchy theorem, only a series that converges on the circle.
+The coefficient formula follows from the integral of $z^k$ alone. It needs no Cauchy theorem, only a series that converges on a disc larger than the circle.
 
 **Theorem P5.7.88 (coefficient formula).** Let $f(z) = \sum_{n \ge 0}a_nz^n$ for $|z| < R$. For $0 < r < R$ and every integer $n \ge 0$,
 $$a_n = \frac1{2\pi i}\oint_{|z| = r}\frac{f(z)}{z^{n+1}}\,dz = \frac{1}{2\pi r^n}\int_0^{2\pi}f(re^{it})e^{-int}\,dt.$$
@@ -141,7 +141,7 @@ and by the ML estimate the modulus of the right side is at most $\max_{w \in [z,
 
 *Proof of the coefficient formula.* The idea is to integrate the series term by term, which the uniform convergence of Section 7.2 allows, and to apply the integral of $z^k$. Fix $0 < r < R$ and $n \ge 0$. On $|z| = r$ the partial sums $s_N(z) = \sum_{k \le N}a_kz^k$ converge to $f$ uniformly, so $g_N = s_N/z^{n+1}$ converges uniformly to $g = f/z^{n+1}$, and by the ML estimate $\bigl|\oint g\,dz - \oint g_N\,dz\bigr| \le 2\pi r\max_{|z| = r}|g - g_N| \to 0$. Now $\oint g_N\,dz = \sum_{k \le N}a_k\oint z^{k-n-1}\,dz$, and by the example on powers of a circle each integral is $0$ except $k = n$, where it is $2\pi i$. So $\oint g_N\,dz = 2\pi ia_n$ for $N \ge n$, and $\oint g\,dz = 2\pi ia_n$. The second form comes from $z = re^{it}$, $dz = ire^{it}\,dt$: $\frac1{2\pi i}\int_0^{2\pi}\frac{f(re^{it})}{r^{n+1}e^{i(n+1)t}}ire^{it}\,dt = \frac1{2\pi r^n}\int_0^{2\pi}f(re^{it})e^{-int}\,dt$. $\square$
 
-*Proof of the Cauchy estimate.* Apply the ML estimate to the second form of the coefficient. The modulus of the second form is at most $\frac1{2\pi r^n}\cdot2\pi M(r)$ by the ML estimate. $\square$
+*Proof of the Cauchy estimate.* Apply the ML estimate to the second form of the coefficient formula: the integrand has modulus at most $M(r)$ on an interval of length $2\pi$, so $|a_n| \le \frac1{2\pi r^n}\cdot2\pi M(r) = M(r)\,r^{-n}$. $\square$
 
 *Proof of sampling the circle.* The idea is to insert the series and let the filter act on each term. The sum equals $\frac1N\sum_{k}\sum_{m \ge 0}a_mr^{m-n}\omega^{k(m-n)}$, and the double series converges absolutely, so the order may be changed. For each $m$, $\frac1N\sum_{k=0}^{N-1}\omega^{k(m-n)}$ is $1$ when $N$ divides $m - n$ and $0$ otherwise, by the roots of unity filter. The $m$ with $N \mid m - n$ and $m \ge 0$ are $m = n + jN$ for $j \ge 0$ (as $0 \le n < N$), and they give $\sum_ja_{n+jN}r^{jN}$. $\square$
 
@@ -153,7 +153,7 @@ and by the ML estimate the modulus of the right side is at most $\max_{w \in [z,
 
 ### Exercises
 
-Exercises 1 to 5 compute integrals, by parametrising, by a primitive or by the ML estimate, and Exercise 4 is the quickest route to the fact that $1/z$ has no primitive on the punctured plane. Exercise 6 extends Goursat's theorem, Exercise 7 uses the Cauchy estimate, and Exercise 8 uses the coefficient formula with the series inserted; Exercises 9 and 10 measure how much the Cauchy estimate and the sampling corollary lose, and Exercise 11 leads to the winding number of Chapter 8.
+Exercises 1 to 5 compute integrals by parametrising, by a primitive or by the ML estimate, and Exercise 4 is the quickest proof that $1/z$ has no primitive on the punctured plane. Exercise 6 extends Goursat's theorem, Exercises 7 and 8 use the Cauchy estimate and the coefficient formula, 9 and 10 measure what the estimate and the sampling corollary lose, and 11 leads to the winding number of Chapter 8.
 
 1. [10] Compute $\int_\gamma\bar z\,dz$ for $\gamma = [0, 1 + i]$ and for the unit circle.
 2. [M15] Compute $\oint z^2\,dz$ and $\oint\bar z\,dz$ around the boundary of the square with vertices $0, 1, 1 + i, i$, taken in this order.

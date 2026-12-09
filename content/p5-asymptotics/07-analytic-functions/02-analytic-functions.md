@@ -23,11 +23,11 @@ exists. Here $h$ tends to $0$ through all complex values, from every direction.
 
 Node: none · Lean: `HasDerivAt`, `DifferentiableAt ℂ`, from Mathlib
 
-The limit must be the same whichever way $h$ approaches $0$, and that is what makes the condition strong: a real function of two variables has a different derivative in each direction, and complex differentiability says that all of them are one number times the direction. Two examples show how much this demands, one function that passes and two that fail.
+The limit must be the same whichever way $h$ approaches $0$, and that is what makes the condition strong: a real function of two variables has a different derivative in each direction, and complex differentiability says that all of them are one number times the direction.
 
 **Example P5.7.31 (a function that is differentiable).** For $f(z) = z^2$, $\frac{(z_0 + h)^2 - z_0^2}{h} = 2z_0 + h \to 2z_0$. The same computation as for real variables gives $(z^n)' = nz^{n-1}$ for every integer $n \ge 0$, with $\frac{(z_0+h)^n - z_0^n}{h} = \sum_{j<n}(z_0 + h)^jz_0^{n-1-j} \to nz_0^{n-1}$.
 
-**Example P5.7.32 (two functions that are not).** Conjugation is the simplest function that looks harmless. For $f(z) = \bar z$ the quotient is $\bar h/h$, which is $1$ for real $h$ and $-1$ for $h = it$ with real $t$, so there is no limit at any point. For $f(z) = |z|^2 = z\bar z$ the quotient at $z_0$ is $\bar z_0 + z_0\bar h/h + \bar h$. At $z_0 = 0$ it is $\bar h \to 0$, so $f'(0) = 0$, but at $z_0 \ne 0$ the term $z_0\bar h/h$ takes every value of modulus $|z_0|$, so there is no limit. So $|z|^2$ has a complex derivative at one point only, and a function can be smooth in the real sense and still be nowhere differentiable in the complex one.
+**Example P5.7.32 (two functions that are not).** For $f(z) = \bar z$ the quotient is $\bar h/h$, which is $1$ for real $h$ and $-1$ for $h = it$ with real $t$, so there is no limit at any point. For $f(z) = |z|^2 = z\bar z$ the quotient at $z_0$ is $\bar z_0 + z_0\bar h/h + \bar h$. At $z_0 = 0$ it is $\bar h \to 0$, so $f'(0) = 0$, but at $z_0 \ne 0$ the term $z_0\bar h/h$ takes every value of modulus $|z_0|$, so there is no limit. So $|z|^2$, a polynomial in $x$ and $y$, has a complex derivative at one point only.
 
 **Theorem P5.7.33 (rules of differentiation).** Let $f$ and $g$ be differentiable at $z_0$. Then $f$ is continuous at $z_0$, and $f + g$, $fg$ and, when $g(z_0) \ne 0$, $f/g$ are differentiable at $z_0$ with
 $$(f + g)' = f' + g',\qquad (fg)' = f'g + fg',\qquad (f/g)' = \frac{f'g - fg'}{g^2}.$$
@@ -43,7 +43,7 @@ and $f'(z_0) = u_x + iv_x$. (b) If $u$ and $v$ have continuous partial derivativ
 
 Node: none · Lean: not yet stated
 
-The equations say that the real derivative of $f$, a real $2 \times 2$ matrix, is multiplication by a complex number: it must be a rotation combined with a scaling, with no shear. The two examples apply the test to a function that passes and to two that fail.
+The equations say that the real derivative of $f$, a real $2 \times 2$ matrix, is multiplication by a complex number: it must be a rotation combined with a scaling, with no shear.
 
 **Example P5.7.35 (the exponential).** For $f = e^z$, $u = e^x\cos y$ and $v = e^x\sin y$. Then $u_x = e^x\cos y = v_y$ and $u_y = -e^x\sin y = -v_x$, so the equations hold, and $f' = u_x + iv_x = e^x(\cos y + i\sin y) = e^z$.
 
@@ -107,7 +107,7 @@ Node: TAXX69HR0S · Lean: `TAOCP.S1_2_11.eq11`
 
 **Example P5.7.52 (a series that converges at the boundary).** $\sum_{n \ge 1}z^n/n$ converges at $z_0 = -1$ with $M = 1$. For $m = 4$ and $z = \frac12$, the sum $-\operatorname{Log}(1 - z) = \ln 2$ differs from $\frac12 + \frac18 + \frac1{24}$ by $0.693147 - 0.666667 = 0.026481$, and the bound is $2/16 = 0.125$.
 
-The remaining question is whether the operations of P3 on formal series, which are addition, multiplication, differentiation and the reading of coefficients, still mean the same thing on the functions. They do, inside the disc, and this theorem makes the correspondence between the two exact.
+The remaining question is whether the operations of P3 on formal series, addition, multiplication, differentiation and the reading of coefficients, mean the same thing for the functions. They do, inside the disc of convergence.
 
 **Theorem P5.7.53 (algebra and calculus of power series).** Let $f(z) = \sum a_nz^n$ and $g(z) = \sum b_nz^n$ have radii at least $\rho > 0$.
 
@@ -134,7 +134,7 @@ By item 2 of the last theorem an analytic function is holomorphic. The converse 
 
 **Example P5.7.58 (a series is analytic inside its disc).** The function $\sum z^n$ is analytic on $|z| < 1$, and equals $1/(1 - z)$ there. Its series about $c = \frac12$ is $\frac{1}{1 - z} = \frac{2}{1 - 2(z - \frac12)} = 2\sum 2^n(z - \frac12)^n$, valid for $|z - \frac12| < \frac12$: the new disc reaches to the pole at $1$ and stays inside the first disc.
 
-The functions that the rest of the book uses all come from series, and the last theorem of the section collects their derivatives and expansions.
+The functions that the rest of the book uses all come from series, and the termwise calculus gives their derivatives and expansions.
 
 **Theorem P5.7.59 (the elementary functions).**
 
@@ -145,7 +145,7 @@ The functions that the rest of the book uses all come from series, and the last 
 
 Node: none · Lean: `Complex.hasDerivAt_exp`, `Complex.hasStrictDerivAt_log`, `Complex.hasSum_taylorSeries_neg_log`, from Mathlib
 
-Item 4 with $\alpha$ a natural number is the binomial theorem; for other $\alpha$ it is the series that P3 uses for generating functions of the type $(1 - 4z)^{-1/2}$, and the two examples below are the ones that matter most.
+Item 4 with $\alpha$ a natural number is the binomial theorem; for other $\alpha$ it is the series that P3 uses for generating functions of the type $(1 - 4z)^{-1/2}$.
 
 **Example P5.7.60 (the central binomial series).** $\binom{-1/2}{n}(-4)^n = \binom{2n}n$: $\binom{-1/2}1(-4) = 2$ and $\binom{-1/2}{2}\cdot16 = \frac{(-\frac12)(-\frac32)}{2}\cdot16 = 6$. So $(1 - 4z)^{-1/2} = \sum_n\binom{2n}nz^n = 1 + 2z + 6z^2 + 20z^3 + \cdots$ for $|z| < \frac14$. At $z = 0.1$ both sides equal $1.290994$.
 
@@ -159,7 +159,7 @@ Item 4 with $\alpha$ a natural number is the binomial theorem; for other $\alpha
 
 (b) Continuous partial derivatives make $u$ and $v$ differentiable in the real sense (a standard fact of real analysis), so for $h = h_1 + ih_2$, $f(z_0 + h) - f(z_0) = (u_xh_1 + u_yh_2) + i(v_xh_1 + v_yh_2) + o(|h|)$. Substitute $u_y = -v_x$ and $v_y = u_x$: the main part is $u_xh_1 - v_xh_2 + i(v_xh_1 + u_xh_2) = (u_x + iv_x)(h_1 + ih_2)$. Dividing by $h$ gives $f(z_0 + h) - f(z_0) = h(u_x + iv_x) + o(|h|)$, so $f'(z_0) = u_x + iv_x$. $\square$
 
-*Proof of Theorem P5.7.40.* The idea is to reduce to a real variable along segments. Let $p, q \in U$ with the segment $[p, q] \subset U$, and put $g(t) = f(p + t(q - p))$ for $t \in [0, 1]$. By the chain rule $g'(t) = f'(p + t(q-p))(q - p) = 0$, so $\operatorname{Re} g$ and $\operatorname{Im} g$ are real functions with derivative $0$ on $[0, 1]$, hence constant by the mean value theorem, and $f(q) = f(p)$. Along a polygonal path in $U$ this gives the same value of $f$ at every vertex, and two points of the domain $U$ are joined by such a path. For the last statement, if $f$ is real valued then $v = 0$ and $f' = u_x + iv_x = u_x$ is real; by the second Cauchy-Riemann equation $u_x = v_y = 0$, so $f' = 0$. $\square$
+*Proof of Theorem P5.7.40.* The idea is to reduce to a real variable along segments. Let $p, q \in U$ with the segment $[p, q] \subset U$, and put $g(t) = f(p + t(q - p))$ for $t \in [0, 1]$. By the chain rule $g'(t) = f'(p + t(q-p))(q - p) = 0$, so $\operatorname{Re} g$ and $\operatorname{Im} g$ are real functions with derivative $0$ on $[0, 1]$, hence constant by the mean value theorem, and $f(q) = f(p)$. Along a polygonal path in $U$ this gives the same value of $f$ at every vertex, and two points of the domain $U$ are joined by such a path. For the last statement, if $f$ is real valued then $v = 0$ and $f' = u_x + iv_x = u_x$ is real; by the first Cauchy-Riemann equation $u_x = v_y = 0$, so $f' = 0$. $\square$
 
 *Proof of Theorem P5.7.46.* The idea is to compare with a geometric series for item 1, and to read the definition of $R$ against the $n$th roots for item 2. Item 1: pick $r < R$. By the definition of $R$ there is $r' \in (r, R]$ with $M = \sup_n|a_n|r'^n < \infty$ (otherwise $r$ would be an upper bound of the set whose supremum is $R$). Then $|a_n|r^n \le M(r/r')^n$, which is summable, and $|a_n(z - c)^n| \le |a_n|r^n$ for $|z - c| \le r$; the Weierstrass test gives absolute and uniform convergence, and the tail is bounded by $\sum_{n > N}M(r/r')^n \to 0$ independently of $z$. If $|z - c| > R$ then $|a_n||z-c|^n$ is unbounded, by the definition of $R$, so the terms do not tend to $0$.
 
@@ -211,7 +211,7 @@ Exercises 1 to 4 apply the Cauchy-Riemann equations and the zero-derivative theo
 
 ### Lean
 
-Mathlib has the complex derivative, the radius of convergence with the formula by the $n$th roots, termwise differentiation of power series, the derivatives of the exponential and of the principal logarithm on the slit plane, and the series of $-\operatorname{Log}(1 - z)$. The project proves eq. 1.2.11.1(11) as a big-$O$ statement as $z \to 0$, not with the explicit constant $2M/|z_0|^m$ of the proof above, which is the version the asymptotic chapters need. The Cauchy-Riemann equations and the general binomial series have no Lean statement.
+Mathlib has the complex derivative, the radius of convergence with the formula by the $n$th roots, termwise differentiation of power series, the derivatives of the exponential and of the principal logarithm on the slit plane, and the series of $-\operatorname{Log}(1 - z)$. The project proves eq. 1.2.11.1(11) as a big-$O$ statement as $z \to 0$, not with the explicit constant $2M/|z_0|^m$ of the proof above. The Cauchy-Riemann equations and the general binomial series have no Lean statement.
 
 ### Notes and history
 

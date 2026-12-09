@@ -22,11 +22,11 @@ From real analysis the section takes the functions $\cos$, $\sin$, $\ln$ and $\a
 
 Node: none · Lean: `Complex`, from Mathlib
 
-The definition buys one thing, a solution of $z^2 = -1$, and loses nothing: the associative, commutative and distributive laws are checked on pairs by expanding both sides. Two small computations show the working rules, which are to multiply out and replace $i^2$ by $-1$, and to divide by multiplying numerator and denominator by the conjugate.
+The definition buys one thing, a solution of $z^2 = -1$, and loses nothing: the associative, commutative and distributive laws are checked on pairs by expanding both sides. The working rules are to multiply out with $i^2 = -1$, and to divide by multiplying numerator and denominator by the conjugate.
 
 **Example P5.7.2 (a product and a quotient).** $(2 + 3i)(1 - 2i) = 2 - 4i + 3i - 6i^2 = 8 - i$, and $\dfrac{1}{3 + 4i} = \dfrac{3 - 4i}{25} = 0.12 - 0.16\,i$.
 
-**Example P5.7.3 (the powers of $1 + i$).** $(1+i)^2 = 2i$, so $(1+i)^4 = -4$ and $(1+i)^8 = 16$. The modulus of $1 + i$ is $\sqrt 2$ and $(\sqrt 2)^8 = 16$ as well, so repeated squaring seems to square the modulus too; the theorem below says why.
+**Example P5.7.3 (the powers of $1 + i$).** $(1+i)^2 = 2i$, so $(1+i)^4 = -4$ and $(1+i)^8 = 16$. The modulus of $1 + i$ is $\sqrt 2$ and $(\sqrt 2)^8 = 16$ as well: the modulus of the power is the power of the modulus, and the theorem below says why.
 
 Every later estimate is about the size of a complex number, so the modulus comes first.
 
@@ -46,7 +46,7 @@ The next object has to turn sums into products, and it has to contain $\cos$ and
 
 Node: none · Lean: `Complex.exp`, from Mathlib
 
-**Example P5.7.8 (a partial sum at $z = i$).** The ten terms $n < 10$ of the series for $e^{i}$ add up to $0.540302579 + 0.841471010\,i$, while $\cos 1 = 0.540302306$ and $\sin 1 = 0.841470985$. The two agree to six places, the size $1/10!\approx2.8\cdot10^{-7}$ of the first term left out, because the real parts, $1, 0, -\frac12, 0, \frac1{24}, \dots$, are the Taylor terms of $\cos 1$, and the imaginary parts are those of $\sin 1$; item 2 below makes this a theorem.
+**Example P5.7.8 (a partial sum at $z = i$).** The ten terms $n < 10$ of the series for $e^{i}$ add up to $0.540302579 + 0.841471010\,i$, while $\cos 1 = 0.540302306$ and $\sin 1 = 0.841470985$. They agree to six places, within the first term left out, $1/10!\approx2.8\cdot10^{-7}$, because the real parts, $1, 0, -\frac12, 0, \frac1{24}, \dots$, are the Taylor terms of $\cos 1$, and the imaginary parts are those of $\sin 1$; item 2 below makes this a theorem.
 
 **Example P5.7.9 (a value on the line $\operatorname{Im} z = \pi/3$).** $e^{1 + i\pi/3} = e\,(\cos\frac\pi3 + i\sin\frac\pi3) = e\,(\frac12 + \frac{\sqrt3}{2}i) = 1.35914 + 2.35410\,i$, a point at distance $e$ from the origin in the direction $60^\circ$: the real part of the exponent sets the distance and the imaginary part sets the direction.
 
@@ -60,7 +60,7 @@ Node: none · Lean: `Complex.exp`, from Mathlib
 
 Node: none · Lean: `Complex.exp_add`, `Complex.exp_mul_I`, `Complex.norm_exp`, `Complex.exp_eq_one_iff`, from Mathlib
 
-In words: $e^z$ takes each horizontal line $\operatorname{Im} z = y$ to the open ray from the origin in the direction $y$, each vertical line $\operatorname{Re} z = x$ to the circle of radius $e^x$ about the origin, covers every nonzero number, and repeats with period $2\pi i$ and no smaller one. Item 5 gives every nonzero number a polar form $w = |w|e^{i\theta}$, and item 4 says the angle $\theta$ is not unique. A logarithm should undo the exponential, so it has to pick one angle among many, and that choice is what makes the logarithm delicate.
+In words: $e^z$ takes each horizontal line $\operatorname{Im} z = y$ to the open ray from the origin in the direction $y$, each vertical line $\operatorname{Re} z = x$ to the circle of radius $e^x$ about the origin, covers every nonzero number, and repeats with period $2\pi i$ and no smaller one. Item 5 gives every nonzero number a polar form $w = |w|e^{i\theta}$, and by item 4 the angle $\theta$ is not unique: a logarithm, which should undo the exponential, has to pick one angle among many, and that choice is what makes it delicate.
 
 **Definition P5.7.11 (argument and logarithm).** An *argument* of $z \ne 0$ is a real number $\theta$ with $z = |z|e^{i\theta}$. By item 4 the arguments of $z$ form a class $\theta_0 + 2\pi\mathbb Z$, and exactly one of them lies in $(-\pi, \pi]$; it is the *principal argument* $\operatorname{Arg} z$. The *principal logarithm* is $\operatorname{Log} z = \ln|z| + i\operatorname{Arg} z$ for $z \ne 0$. A *logarithm* of $z$ is any $\lambda$ with $e^\lambda = z$; by items 4 and 5 these are the numbers $\operatorname{Log} z + 2\pi i k$ with $k \in \mathbb Z$.
 
@@ -70,7 +70,7 @@ Node: none · Lean: `Complex.arg`, `Complex.log`, from Mathlib
 
 **Example P5.7.13 (the logarithm is not additive).** Take $z = w = -1 + i$, with $\operatorname{Arg} z = 3\pi/4$. Then $zw = -2i$ and $\operatorname{Log}(zw) = \ln 2 - i\pi/2$, while $\operatorname{Log} z + \operatorname{Log} w = \ln 2 + 3\pi i/2$; the two differ by $2\pi i$. In general $\operatorname{Log}(zw) - \operatorname{Log} z - \operatorname{Log} w$ is $2\pi i k$ with $k \in \{-1, 0, 1\}$, since both are logarithms of $zw$ and the imaginary part of the second lies in $(-2\pi, 2\pi]$.
 
-The examples show what the freedom costs: the logarithm of a product is not the sum of the logarithms. A logarithm used inside a calculation must at least be continuous, and the principal one is continuous except along a ray.
+A logarithm used inside a calculation must at least be continuous, and the principal one is continuous except along a ray.
 
 **Theorem P5.7.14 (continuity of the principal logarithm).** Let $\mathbb C^- = \mathbb C \setminus (-\infty, 0]$ be the *slit plane*. For $z = x + iy \in \mathbb C^-$, $\operatorname{Arg} z = 2\arctan\dfrac{y}{|z| + x}$. Hence $\operatorname{Arg}$ and $\operatorname{Log}$ are continuous on $\mathbb C^-$. Also $e^{\operatorname{Log} z} = z$ for all $z \ne 0$, and $\operatorname{Log}(e^z) = z$ when $-\pi < \operatorname{Im} z \le \pi$. At a point $-r < 0$, $\operatorname{Arg}$ tends to $\pi$ from above and to $-\pi$ from below, so $\operatorname{Log}$ is not continuous there.
 
@@ -82,7 +82,7 @@ The jump along the negative axis cannot be removed by a cleverer definition; to 
 
 Node: none · Lean: not yet stated
 
-**Example P5.7.16 (branches on cut planes).** A branch depends on where the cut is made and on an added multiple of $2\pi i$. $\operatorname{Log}$, $\operatorname{Log} + 2\pi i$ and $\operatorname{Log} - 4\pi i$ are three branches on $\mathbb C^-$. A different cut gives a different family: $\ln|z| + i\theta(z)$, with $\theta(z) \in (0, 2\pi)$ the argument of $z$ in that interval, is a branch on the plane without the nonnegative real axis. It takes the value $i\pi$ at $-1$ and $3\pi i/2$ at $-i$, whereas $\operatorname{Log}(-i) = -i\pi/2$.
+**Example P5.7.16 (branches on cut planes).** A branch depends on where the cut is made and on an added multiple of $2\pi i$: $\operatorname{Log}$, $\operatorname{Log} + 2\pi i$ and $\operatorname{Log} - 4\pi i$ are three branches on $\mathbb C^-$. A different cut gives a different family: $\ln|z| + i\theta(z)$, with $\theta(z) \in (0, 2\pi)$ the argument of $z$ in that interval, is a branch on the plane without the nonnegative real axis. It takes the value $i\pi$ at $-1$ and $3\pi i/2$ at $-i$, whereas $\operatorname{Log}(-i) = -i\pi/2$.
 
 **Example P5.7.17 (a branch cut along the negative imaginary axis).** $L(z) = \operatorname{Log}(z/i) + i\pi/2$ is a branch on the plane without the ray $\{-it : t \ge 0\}$: $z/i \in \mathbb C^-$ exactly off that ray, and $e^{L(z)} = (z/i)\cdot i = z$. It equals $\operatorname{Log} z$ everywhere except in the open third quadrant, where it is $\operatorname{Log} z + 2\pi i$; at $z = -1 - i$ its value is $\frac12\ln2 + \frac{5\pi i}{4}$.
 
@@ -90,7 +90,7 @@ Node: none · Lean: not yet stated
 
 Node: none · Lean: not yet stated
 
-Part (a) is the reason that the integral of $1/z$ around the origin is not zero (Section 7.3), and that a winding number enters the formulas of Chapter 8. Part (b) says that a branch is fixed by one value.
+Part (a) is the reason that the integral of $1/z$ around the origin is not zero (Section 7.3), and that a winding number enters the formulas of Chapter 8. Part (b) says that on a domain a branch is fixed by its value at one point.
 
 Powers and roots come from the logarithm, and the book needs them: the square root in the generating function of the Catalan numbers, and the $n$ roots of unity that filter the coefficients of a series.
 
@@ -107,7 +107,7 @@ $$\sum_{k=0}^{n-1}\omega^{jk} = \begin{cases} n & \text{if } n \mid j,\\ 0 & \te
 
 Node: none · Lean: `IsPrimitiveRoot.geom_sum_eq_zero`, `Complex.isPrimitiveRoot_exp`, from Mathlib
 
-The second statement is the *roots of unity filter* of eq. 1.2.9(13): averaging a power over the $n$ roots keeps the exponents that are multiples of $n$ and removes the others. The first example below adds up every third binomial coefficient with it; the second finds $\cos72^\circ$ from the fact that the fifth roots of unity add up to zero.
+The second statement is the *roots of unity filter* of eq. 1.2.9(13): averaging a power over the $n$ roots keeps the exponents that are multiples of $n$ and removes the others. It adds up every third binomial coefficient below, and the case $j = 1$, that the $n$ roots add up to zero, gives $\cos72^\circ$.
 
 **Example P5.7.23 (every third binomial coefficient).** Let $\omega = e^{2\pi i/3}$, so $1 + \omega + \omega^2 = 0$ and $1 + \omega = -\omega^2$. The filter gives $\sum_{j}\binom{12}{3j} = \frac13\bigl(2^{12} + (1 + \omega)^{12} + (1 + \omega^2)^{12}\bigr)$, and $(1 + \omega)^{12} = \omega^{24} = 1$, likewise for $\omega^2$. So the sum is $\frac{4096 + 2}{3} = 1366$, which agrees with $1 + 220 + 924 + 220 + 1$. For $n = 10$ the same filter gives $\frac{1024 - 1}{3} = 341$, since $(1+\omega)^{10} = \omega^{20} = \omega^2$.
 
@@ -151,7 +151,7 @@ For (b), $(L_1 - L_2)/(2\pi i)$ is continuous on $U$, and $e^{L_1 - L_2} = z/z =
 
 ### Exercises
 
-Exercises 1 to 6 are computations with the modulus, the exponential and the principal logarithm. Exercises 7 to 9 use the roots of unity filter. Exercises 10 and 11 repeat the argument of Theorem P5.7.18 for a square root and for an arbitrary path, and test that proof best.
+Exercises 1 to 6 are computations with the modulus, the exponential and the principal logarithm. Exercises 7 to 9 use the roots of unity filter. Exercises 10 and 11 carry the argument of Theorem P5.7.18 over to a square root and to an arbitrary path, and test that proof best.
 
 1. [10] Compute $(3 - 2i)/(1 + i)$ and $(1 - i\sqrt 3)^6$.
 2. [M15] Show that $|z - 1| = |z + 1|$ holds exactly when $\operatorname{Re} z = 0$, and describe the set $\{z : |z - 1| = 2|z + 1|\}$.
