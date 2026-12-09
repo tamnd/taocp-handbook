@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- The solutions of Sections 5 to 5.4.3 open their paragraphs with sentences instead of labels.
 - The solutions of Sections 6.1 to 6.5 open their paragraphs with sentences instead of labels.
 - The solutions of Sections 2.2 to 2.5 open their paragraphs with sentences instead of labels.
 - The solutions of Sections 5.4.4 to 5.5 open their paragraphs with sentences instead of labels.
