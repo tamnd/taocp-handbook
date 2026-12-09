@@ -14,29 +14,29 @@ reviewed_by: []
 
 ### Statement
 
-The factorial is defined on the integers, and Stirling's formula wants to differentiate it, integrate it and evaluate it between the integers. The cure is a function of a real variable that equals $(n-1)!$ at $n$ and that has the same recurrence. Such functions are plentiful, since any values between the integers can be joined smoothly, so the question is which one is right. The answer is the integral below, and a second answer, Theorem P5.4.10, says why no other choice with a reasonable shape exists.
+The factorial is defined on the integers, but Stirling's formula needs to differentiate it, integrate it and evaluate it between the integers. The cure is a function of a real variable that equals $(n-1)!$ at $n$ and obeys the same recurrence. Such functions are plentiful, since any values between the integers can be joined smoothly, so the question is which one is right. The integral below is the answer, and Theorem P5.4.10 says why no other choice with a reasonable shape exists.
 
 **Definition P5.4.1 (the gamma function).** For $x > 0$ let $\Gamma(x) = \displaystyle\int_0^\infty t^{x-1} e^{-t}\,dt$.
 
 Node: none · Lean: `Real.Gamma`, from Mathlib
 
-The integral converges. Near $t = 0$ the integrand is at most $t^{x-1}$, whose integral over $(0, 1]$ is $1/x$. For $t \ge 1$ write $t^{x-1}e^{-t} = (t^{x-1}e^{-t/2})\,e^{-t/2}$; the first factor is bounded because $t^{x-1}e^{-t/2} \to 0$ as $t \to \infty$, so the integral over $[1, \infty)$ is at most a constant times $\int_1^\infty e^{-t/2}\,dt$.
+The integral converges, and the two ends of the range need different arguments. Near $t = 0$ the integrand is at most $t^{x-1}$, whose integral over $(0, 1]$ is $1/x$. For $t \ge 1$ write $t^{x-1}e^{-t} = (t^{x-1}e^{-t/2})\,e^{-t/2}$; the first factor is bounded because $t^{x-1}e^{-t/2} \to 0$ as $t \to \infty$, so the integral over $[1, \infty)$ is at most a constant times $\int_1^\infty e^{-t/2}\,dt$.
 
-**Example P5.4.2.** $\Gamma(1) = \int_0^\infty e^{-t}\,dt = 1$, and $\Gamma(2) = \int_0^\infty t e^{-t}\,dt = \bigl[-te^{-t}\bigr]_0^\infty + \int_0^\infty e^{-t}\,dt = 1$.
+**Example P5.4.2.** The first two values come straight from the definition: $\Gamma(1) = \int_0^\infty e^{-t}\,dt = 1$, and $\Gamma(2) = \int_0^\infty t e^{-t}\,dt = \bigl[-te^{-t}\bigr]_0^\infty + \int_0^\infty e^{-t}\,dt = 1$.
 
 **Example P5.4.3.** Replacing $t$ by $at$ with $a > 0$ gives $\int_0^\infty t^{x-1}e^{-at}\,dt = \Gamma(x)/a^x$. For $x = 7$ and $a = 2$ this is $\Gamma(7)/2^7 = 720/128 = 5.625$, and numerical integration of $t^6 e^{-2t}$ gives $5.625$ as well.
 
-The integration by parts of the second example is the whole story.
+The integration by parts in the second example works for every $x > 0$, and it is the whole story.
 
 **Theorem P5.4.4 (the functional equation).** For $x > 0$, $\Gamma(x + 1) = x\,\Gamma(x)$. Hence $\Gamma(n + 1) = n!$ for every integer $n \ge 0$.
 
 Node: none · Lean: `Real.Gamma_add_one`, `Real.Gamma_nat_eq_factorial`, from Mathlib
 
-**Example P5.4.5.** From $\Gamma(\tfrac12) = \sqrt\pi$ (Theorem P5.4.19 below) the equation gives $\Gamma(\tfrac72) = \frac52\cdot\frac32\cdot\frac12\,\Gamma(\tfrac12) = \frac{15}{8}\sqrt\pi = 3.3233510$. So $\Gamma$ at half integers is a rational multiple of $\sqrt\pi$, and the values $\Gamma(\tfrac32) = 0.8862269$ and $\Gamma(\tfrac52) = 1.3293404$ continue the sequence $\Gamma(1) = \Gamma(2) = 1$, $\Gamma(3) = 2$ smoothly, with a dip below $1$ between $1$ and $2$.
+**Example P5.4.5.** The equation reduces $\Gamma$ at a half integer to $\Gamma(\frac12) = \sqrt\pi$ (Theorem P5.4.19 below): $\Gamma(\tfrac72) = \frac52\cdot\frac32\cdot\frac12\,\Gamma(\tfrac12) = \frac{15}{8}\sqrt\pi = 3.3233510$. So $\Gamma$ at half integers is a rational multiple of $\sqrt\pi$, and the values $\Gamma(\tfrac32) = 0.8862269$ and $\Gamma(\tfrac52) = 1.3293404$ continue the sequence $\Gamma(1) = \Gamma(2) = 1$, $\Gamma(3) = 2$ smoothly, with a dip below $1$ between $1$ and $2$.
 
 **Example P5.4.6.** The functional equation also runs backwards. Since $\Gamma(x) = \Gamma(x+1)/x$ and $\Gamma(1) = 1$, the value $\Gamma(0.1) = \Gamma(1.1)/0.1$ is large, $9.5135077$, and $\Gamma(x) \sim 1/x$ as $x \to 0^+$.
 
-The recurrence does not determine $\Gamma$: if $f$ satisfies it, so does $f(x)(1 + \sin 2\pi x)$. What rules out such wiggles is a convexity property, and it holds for $\Gamma$.
+The recurrence does not determine $\Gamma$: if $f$ satisfies it, so does $f(x)(1 + \sin 2\pi x)$. Wiggles of this kind are ruled out by a convexity property, which $\Gamma$ has.
 
 **Lemma P5.4.7 (log-convexity).** The function $\ln\Gamma$ is convex on $(0, \infty)$: for $x, y > 0$ and $0 < \lambda < 1$, $\Gamma(\lambda x + (1-\lambda) y) \le \Gamma(x)^\lambda\,\Gamma(y)^{1-\lambda}$.
 
@@ -44,9 +44,7 @@ Node: none · Lean: `Real.convexOn_log_Gamma`, from Mathlib
 
 **Example P5.4.8.** With $x = 1$, $y = 2$, $\lambda = \frac12$ the lemma says $\Gamma(\frac32) \le \sqrt{\Gamma(1)\Gamma(2)} = 1$, which is true since $\Gamma(\frac32) = 0.886$. With $x = 2$, $y = 4$: $\Gamma(3) = 2 \le \sqrt{1\cdot 6} = 2.449$.
 
-**Example P5.4.9.** The function $f(x) = \Gamma(x)(1 + \frac12\sin 2\pi x)$ has $f(1) = 1$ and $f(x+1) = xf(x)$, but it is not log-convex: $f(\frac32) = \Gamma(\frac32)\cdot 1 = 0.886$ while $f(\frac54) = \Gamma(\frac54)\cdot\frac32 = 1.3596$ and $f(\frac74) = \Gamma(\frac74)\cdot\frac12 = 0.4595$, and $\ln f(\frac32) = -0.121$ exceeds $\frac12(\ln f(\frac54) + \ln f(\frac74)) = \frac12(0.3068 - 0.7777) = -0.2354$. So the lemma is a real restriction.
-
-The next theorem says that convexity together with the recurrence leaves no freedom at all, and it gives $\Gamma$ as a limit that needs no integral.
+**Example P5.4.9.** The lemma is a real restriction, because a function can satisfy the recurrence and still fail it. The function $f(x) = \Gamma(x)(1 + \frac12\sin 2\pi x)$ has $f(1) = 1$ and $f(x+1) = xf(x)$, but it is not log-convex: $f(\frac32) = \Gamma(\frac32)\cdot 1 = 0.886$ while $f(\frac54) = \Gamma(\frac54)\cdot\frac32 = 1.3596$ and $f(\frac74) = \Gamma(\frac74)\cdot\frac12 = 0.4595$, and $\ln f(\frac32) = -0.121$ exceeds $\frac12(\ln f(\frac54) + \ln f(\frac74)) = \frac12(0.3072 - 0.7775) = -0.2352$. This $f$ is not $\Gamma$, since $\Gamma(\frac54) = 0.9064$, and the next theorem shows that log-convexity is what separates the two.
 
 **Theorem P5.4.10 (Bohr and Mollerup; Gauss's limit formula).** Let $f : (0, \infty) \to (0, \infty)$ satisfy $f(1) = 1$, $f(x+1) = xf(x)$ and let $\ln f$ be convex. Then for every $x > 0$
 $$f(x) = \lim_{n \to \infty} P_n(x), \qquad P_n(x) = \frac{n!\,n^x}{x(x+1)\cdots(x+n)}.$$
@@ -56,7 +54,7 @@ Node: none · Lean: `Real.eq_Gamma_of_log_convex`, `Real.GammaSeq_tendsto_Gamma`
 
 **Example P5.4.11.** For $x = \frac12$ the sequence $P_n(\frac12)$ is $1.70928$ for $n = 10$, $1.76584$ for $n = 100$ and $1.77179$ for $n = 1000$, against $\sqrt\pi = 1.77245$. The errors $-0.0632$, $-0.00661$ and $-0.000664$ shrink like $c/n$ with $c \approx -0.66$, so the limit formula is correct but slow.
 
-**Example P5.4.12.** For $x = 1$, $P_n(1) = n!\,n/(n+1)! = n/(n+1) \to 1 = \Gamma(1)$, and for $x = 2$, $P_n(2) = n!\,n^2/\bigl(2\cdot3\cdots(n+2)\bigr) = n^2/((n+1)(n+2)) \to 1 = \Gamma(2)$.
+**Example P5.4.12.** For $x = 1$ and $x = 2$ the products telescope and the limit can be seen exactly: $P_n(1) = n!\,n/(n+1)! = n/(n+1) \to 1 = \Gamma(1)$, and $P_n(2) = n!\,n^2/\bigl(2\cdot3\cdots(n+2)\bigr) = n^2/((n+1)(n+2)) \to 1 = \Gamma(2)$.
 
 Rewriting $n^x$ as a telescoping product turns the limit into the product of Euler.
 
@@ -66,9 +64,9 @@ Node: none · Lean: not yet stated
 
 **Example P5.4.14.** For $x = 1$ the factor of index $k$ is $\frac{1 + 1/k}{1 + 1/k} = 1$ and the product is $1$. For $x = 2$ it is $\frac{(1 + 1/k)^2}{(k+2)/k} = \frac{(k+1)^2}{k(k+2)}$, and the partial product to $k = n$ is $\frac{2(n+1)}{n+2}$, so $\Gamma(2) = \frac12\cdot 2 = 1$.
 
-**Example P5.4.15.** For $x = \frac12$ the first three factors are $\frac{\sqrt{2}}{1.5}$, $\frac{\sqrt{1.5}}{1.25}$ and $\frac{\sqrt{4/3}}{7/6}$, that is $0.9428$, $0.9798$ and $0.9897$; the product of all of them is $\sqrt\pi/2 = 0.8862$, since $\frac1x = 2$.
+**Example P5.4.15.** For $x = \frac12$ the first three factors, $\frac{\sqrt{2}}{1.5}$, $\frac{\sqrt{1.5}}{1.25}$ and $\frac{\sqrt{4/3}}{7/6}$, that is $0.9428$, $0.9798$ and $0.9897$, approach $1$ quickly. The product of all of them is $\sqrt\pi/2 = 0.8862$, since $\frac1x = 2$.
 
-The Gamma function and the Beta integral are two views of one object.
+The integrals $\int_0^1 t^{x-1}(1-t)^{y-1}dt$ turn up as often as $\Gamma$ itself, and they reduce to it.
 
 **Theorem P5.4.16 (the Beta integral).** For $x, y > 0$ let $B(x, y) = \displaystyle\int_0^1 t^{x-1}(1-t)^{y-1}\,dt$. Then $B(x, y) = \dfrac{\Gamma(x)\Gamma(y)}{\Gamma(x+y)}$. Also $B(x, y) = \displaystyle\int_0^\infty \frac{u^{x-1}}{(1+u)^{x+y}}\,du$.
 
@@ -76,17 +74,17 @@ Node: none · Lean: `Complex.Gamma_mul_Gamma_eq_betaIntegral`, from Mathlib
 
 **Example P5.4.17.** $B(2, 3) = \int_0^1 t(1-t)^2\,dt = \frac12 - \frac23 + \frac14 = \frac1{12}$, and $\Gamma(2)\Gamma(3)/\Gamma(5) = \frac{1\cdot 2}{24} = \frac1{12}$.
 
-**Example P5.4.18.** $B(\frac12, \frac12) = \int_0^1 \frac{dt}{\sqrt{t(1-t)}}$, and the value of this integral is the number that gives the next theorem.
+**Example P5.4.18.** The case $x = y = \frac12$ gives $B(\frac12, \frac12) = \int_0^1 \frac{dt}{\sqrt{t(1-t)}}$, and the value of this integral is the number that the next theorem needs.
 
 **Theorem P5.4.19 (the value at one half).** $\Gamma(\frac12) = \sqrt\pi$.
 
 Node: none · Lean: `Real.Gamma_one_half_eq`, from Mathlib
 
-**Example P5.4.20.** $\int_0^\infty e^{-s^2}\,ds = \frac12\Gamma(\frac12) = \frac{\sqrt\pi}{2} = 0.8862269$ (substitute $t = s^2$), the Gaussian integral. And $\Gamma(\frac52) = \frac34\sqrt\pi = 1.3293404$.
+**Example P5.4.20.** The value gives the Gaussian integral: $\int_0^\infty e^{-s^2}\,ds = \frac12\Gamma(\frac12) = \frac{\sqrt\pi}{2} = 0.8862269$ (substitute $t = s^2$). And $\Gamma(\frac52) = \frac34\sqrt\pi = 1.3293404$.
 
 **Example P5.4.21.** The volume of the unit ball in $\mathbb R^3$ is $\pi^{3/2}/\Gamma(\frac52) = \pi^{3/2}\cdot\frac{4}{3\sqrt\pi} = \frac{4\pi}{3}$, as it should be. The same formula $\pi^{n/2}/\Gamma(\frac n2 + 1)$ gives $\pi$ for $n = 2$ and $5.2637890$ for $n = 5$.
 
-The Beta integral on $(0, \infty)$ with $y = 1 - x$ is the key to a formula that relates the values at $x$ and at $1-x$.
+The second form of the Beta integral, with $y = 1 - x$, relates the values of $\Gamma$ at $x$ and at $1-x$.
 
 **Theorem P5.4.22 (the reflection formula).** For $0 < x < 1$, $\Gamma(x)\,\Gamma(1-x) = \dfrac{\pi}{\sin \pi x}$.
 
@@ -96,11 +94,11 @@ Node: none · Lean: `Real.Gamma_mul_Gamma_one_sub`, from Mathlib
 
 **Example P5.4.24.** At $x = \frac13$, $\Gamma(\frac13)\Gamma(\frac23) = 2.6789385 \cdot 1.3541179 = 3.6275987 = \frac{2\pi}{\sqrt3}$. The formula gives one of the two values once the other is known, but not either by itself.
 
-The functional equation lets $\Gamma$ be continued to negative arguments, which the reflection formula needs in order to hold for all non-integers.
+So far $\Gamma(x)$ and $\Gamma(1-x)$ are both defined only for $0 < x < 1$. The functional equation, run backwards, removes the restriction by continuing $\Gamma$ to negative arguments.
 
 **Definition P5.4.25 (continuation to negative arguments).** For real $x \notin \{0, -1, -2, \dots\}$ choose an integer $n \ge 0$ with $x + n > 0$ and put $\Gamma(x) = \dfrac{\Gamma(x+n)}{x(x+1)\cdots(x+n-1)}$.
 
-The right side does not depend on $n$: if $x + n > 0$ then $\Gamma(x+n+1) = (x+n)\Gamma(x+n)$ turns the expression for $n+1$ into the one for $n$. The functional equation $\Gamma(x+1) = x\Gamma(x)$ then holds for every real $x \notin \{0, -1, \dots\}$.
+The exclusion is needed because at $0, -1, -2, \dots$ one factor of the denominator vanishes. The right side does not depend on $n$: if $x + n > 0$ then $\Gamma(x+n+1) = (x+n)\Gamma(x+n)$ turns the expression for $n+1$ into the one for $n$. The functional equation $\Gamma(x+1) = x\Gamma(x)$ then holds for every real $x \notin \{0, -1, \dots\}$.
 
 **Example P5.4.26.** $\Gamma(-\frac12) = \Gamma(\frac12)/(-\frac12) = -2\sqrt\pi = -3.5449077$, negative because there is one negative factor in the denominator.
 
@@ -111,45 +109,55 @@ $$\Gamma(x)\,\Gamma\bigl(x + \tfrac12\bigr) = 2^{1-2x}\sqrt\pi\;\Gamma(2x).$$
 
 Node: none · Lean: `Real.Gamma_mul_Gamma_one_sub`, `Real.Gamma_mul_Gamma_add_half`, from Mathlib
 
-**Example P5.4.29.** At $x = -\frac12$: $\Gamma(-\frac12)\Gamma(\frac32) = -2\sqrt\pi\cdot\frac{\sqrt\pi}{2} = -\pi$, and $\pi/\sin(-\frac\pi2) = -\pi$.
+**Example P5.4.29.** At $x = -\frac12$, outside $(0, 1)$: $\Gamma(-\frac12)\Gamma(\frac32) = -2\sqrt\pi\cdot\frac{\sqrt\pi}{2} = -\pi$, and $\pi/\sin(-\frac\pi2) = -\pi$.
 
 **Example P5.4.30.** Duplication at $x = 3$: $\Gamma(3)\Gamma(\frac72) = 2\cdot\frac{15\sqrt\pi}{8} = \frac{15\sqrt\pi}{4}$, and $2^{-5}\sqrt\pi\,\Gamma(6) = \frac{120}{32}\sqrt\pi = \frac{15\sqrt\pi}{4}$.
 
 ### Proof
 
-The proofs of the first three results are short; the real work is in the limit formula and in the reflection formula.
+The functional equation is one integration by parts, with care over the boundary term.
 
-*Proof of the functional equation.* For $0 < \varepsilon < A$ integrate by parts with $u = t^x$ and $dv = e^{-t}dt$:
+*Proof.* For $0 < \varepsilon < A$ integrate by parts with $u = t^x$ and $dv = e^{-t}dt$:
 $$\int_\varepsilon^A t^x e^{-t}\,dt = \bigl[-t^x e^{-t}\bigr]_\varepsilon^A + x\int_\varepsilon^A t^{x-1}e^{-t}\,dt.$$
 As $\varepsilon \to 0$ and $A \to \infty$, the boundary term tends to $0$, because $x > 0$ and $t^xe^{-t} \to 0$ at $\infty$. The integrals tend to $\Gamma(x+1)$ and $\Gamma(x)$. So $\Gamma(x+1) = x\Gamma(x)$. With $\Gamma(1) = 1$, induction on $n$ gives $\Gamma(n+1) = n\Gamma(n) = n\cdot(n-1)! = n!$. $\square$
 
-*Proof of the lemma.* Put $p = 1/\lambda$ and $q = 1/(1-\lambda)$, so $1/p + 1/q = 1$. Write the integrand of $\Gamma(\lambda x + (1-\lambda)y)$ as a product of two factors,
+Log-convexity is Hölder's inequality: the integrand of $\Gamma$ at a weighted mean of $x$ and $y$ is a weighted geometric mean of the two integrands.
+
+*Proof.* Put $p = 1/\lambda$ and $q = 1/(1-\lambda)$, so $1/p + 1/q = 1$. Write the integrand of $\Gamma(\lambda x + (1-\lambda)y)$ as a product of two factors,
 $$t^{\lambda x + (1-\lambda) y - 1}e^{-t} = \bigl(t^{x-1}e^{-t}\bigr)^{\lambda}\bigl(t^{y-1}e^{-t}\bigr)^{1-\lambda}.$$
 Hölder's inequality $\int gh \le (\int g^p)^{1/p}(\int h^q)^{1/q}$, applied to $g = (t^{x-1}e^{-t})^\lambda$ and $h = (t^{y-1}e^{-t})^{1-\lambda}$, gives $\Gamma(\lambda x + (1-\lambda)y) \le \Gamma(x)^\lambda\Gamma(y)^{1-\lambda}$. Taking logarithms, $\ln\Gamma$ is convex. $\square$
 
-The proof of the limit formula squeezes $f(x)$ between two expressions that differ by a factor near $1$, using the convexity at the three integer spacings $n-1$, $n$, $n+1$.
+The proof of the limit formula squeezes $f(x)$ between two expressions that differ by a factor near $1$. Convexity supplies the squeeze, through chords at the integer spacings $n-1$, $n$, $n+1$, and the recurrence turns it into the product $P_{n-1}(x)$.
 
-*Proof of Theorem P5.4.10.* Put $g = \ln f$, convex. The slope $\bigl(g(b) - g(a)\bigr)/(b - a)$ of a chord of a convex function does not decrease when $a$ or $b$ increases. Fix $0 < x \le 1$ and an integer $n \ge 2$. Compare the chords from $n-1$ to $n$, from $n$ to $n+x$ and from $n$ to $n+1$. From $f(n) = (n-1)f(n-1)$ the first has slope $\ln(n-1)$ and the last has slope $\ln n$. So
+*Proof.* Put $g = \ln f$, convex. The slope $\bigl(g(b) - g(a)\bigr)/(b - a)$ of a chord of a convex function does not decrease when $a$ or $b$ increases. Fix $0 < x \le 1$ and an integer $n \ge 2$, and compare the chords from $n-1$ to $n$, from $n$ to $n+x$ and from $n$ to $n+1$. From $f(n) = (n-1)f(n-1)$ the first has slope $\ln(n-1)$ and the last has slope $\ln n$. So
 $$\ln(n-1) \le \frac{g(n+x) - g(n)}{x} \le \ln n, \qquad\text{that is}\qquad (n-1)^x f(n) \le f(n+x) \le n^x f(n).$$
-Apply the recurrence $n$ times: $f(n+x) = (x+n-1)(x+n-2)\cdots x\,f(x)$, and $f(n) = (n-1)!$. Then
+Next apply the recurrence $n$ times: $f(n+x) = (x+n-1)(x+n-2)\cdots x\,f(x)$, and $f(n) = (n-1)!$. Then
 $$\frac{(n-1)^x\,(n-1)!}{x(x+1)\cdots(x+n-1)} \le f(x) \le \frac{n^x\,(n-1)!}{x(x+1)\cdots(x+n-1)}.$$
-The left side is $P_{n-1}(x)$, and the right side is $P_{n-1}(x)\,\bigl(n/(n-1)\bigr)^x$. The factor $(n/(n-1))^x \to 1$, so $f(x) = \lim P_{n-1}(x)$ for $0 < x \le 1$. For larger $x$ use $P_n(x+1) = x\,P_n(x)\cdot\frac{n}{n+x+1}$, which is checked by cancelling common factors in the definition. If $f(x) = \lim P_n(x)$, then $\lim P_n(x+1) = xf(x) = f(x+1)$. By induction the limit formula holds for all $x > 0$.
+The left side is $P_{n-1}(x)$, and the right side is $P_{n-1}(x)\,\bigl(n/(n-1)\bigr)^x$. The factor $(n/(n-1))^x \to 1$, so $f(x) = \lim P_{n-1}(x)$ for $0 < x \le 1$.
 
-The function $\Gamma$ itself satisfies the three hypotheses (Definition, the functional equation, the lemma), so $\Gamma(x) = \lim P_n(x)$ as well. Hence $f = \Gamma$. $\square$
+Finally pass to larger $x$. Use $P_n(x+1) = x\,P_n(x)\cdot\frac{n}{n+x+1}$, which is checked by cancelling common factors in the definition. If $f(x) = \lim P_n(x)$, then $\lim P_n(x+1) = xf(x) = f(x+1)$. By induction the limit formula holds for all $x > 0$.
 
-*Proof of the Euler product.* Write $x(x+1)\cdots(x+n) = x\,n!\,\prod_{k=1}^n(1 + x/k)$, so $P_n(x) = n^x\big/\bigl(x\prod_{k=1}^n(1 + x/k)\bigr)$. The product $\prod_{k=1}^{n-1}(1 + 1/k) = \prod_{k=1}^{n-1}\frac{k+1}{k} = n$ telescopes, so $n^x = \prod_{k=1}^{n-1}(1+1/k)^x$. Hence
+The function $\Gamma$ itself satisfies the three hypotheses (Definition P5.4.1, the functional equation, the lemma), so $\Gamma(x) = \lim P_n(x)$ as well. Hence $f = \Gamma$. $\square$
+
+The product of Euler is the same limit with $n^x$ written as a product.
+
+*Proof.* Write $x(x+1)\cdots(x+n) = x\,n!\,\prod_{k=1}^n(1 + x/k)$, so $P_n(x) = n^x\big/\bigl(x\prod_{k=1}^n(1 + x/k)\bigr)$. The product $\prod_{k=1}^{n-1}(1 + 1/k) = \prod_{k=1}^{n-1}\frac{k+1}{k} = n$ telescopes, so $n^x = \prod_{k=1}^{n-1}(1+1/k)^x$. Hence
 $$P_n(x) = \frac{1}{x}\prod_{k=1}^{n-1}\frac{(1+1/k)^x}{1 + x/k}\cdot\frac{1}{1 + x/n},$$
 and the last factor tends to $1$. Let $n \to \infty$ and use Theorem P5.4.10. $\square$
 
-*Proof of the Beta integral.* By the definition and positivity of the integrands (Tonelli's theorem), $\Gamma(x)\Gamma(y) = \iint_{s, t > 0} s^{x-1}t^{y-1}e^{-s-t}\,ds\,dt$. Substitute $s = uv$, $t = u(1-v)$ with $u \in (0, \infty)$ and $v \in (0, 1)$. This is a bijection onto the quadrant, and its Jacobian is $\bigl|\det\begin{pmatrix} v & u \\ 1-v & -u\end{pmatrix}\bigr| = u$. So
+For the Beta integral, multiply two gamma integrals and change variables from $(s, t)$ to (sum, proportion); the product separates into a gamma integral and a Beta integral.
+
+*Proof.* By the definition and positivity of the integrands (Tonelli's theorem), $\Gamma(x)\Gamma(y) = \iint_{s, t > 0} s^{x-1}t^{y-1}e^{-s-t}\,ds\,dt$. Substitute $s = uv$, $t = u(1-v)$ with $u \in (0, \infty)$ and $v \in (0, 1)$. This is a bijection onto the quadrant, and its Jacobian is $\bigl|\det\begin{pmatrix} v & u \\ 1-v & -u\end{pmatrix}\bigr| = u$. So
 $$\Gamma(x)\Gamma(y) = \int_0^\infty\!\!\int_0^1 u^{x-1}v^{x-1}u^{y-1}(1-v)^{y-1}e^{-u}\,u\,dv\,du = \int_0^\infty u^{x+y-1}e^{-u}\,du\int_0^1 v^{x-1}(1-v)^{y-1}\,dv,$$
 that is $\Gamma(x)\Gamma(y) = \Gamma(x+y)B(x, y)$. For the second form substitute $t = u/(1+u)$, so $1 - t = 1/(1+u)$ and $dt = du/(1+u)^2$; the integrand becomes $u^{x-1}(1+u)^{-(x-1)-(y-1)-2} = u^{x-1}(1+u)^{-x-y}$. $\square$
 
-*Proof of the value at one half.* Put $x = y = \frac12$ in the Beta integral: $\Gamma(\frac12)^2 = \Gamma(1)B(\frac12, \frac12)$. In $B(\frac12, \frac12) = \int_0^1 dt/\sqrt{t(1-t)}$ substitute $t = \sin^2\theta$, $dt = 2\sin\theta\cos\theta\,d\theta$, and $\sqrt{t(1-t)} = \sin\theta\cos\theta$ on $0 < \theta < \frac\pi2$. The integral is $\int_0^{\pi/2}2\,d\theta = \pi$. Since $\Gamma(\frac12) > 0$, $\Gamma(\frac12) = \sqrt\pi$. $\square$
+At $x = y = \frac12$ the Beta integral is an arcsine integral that a trigonometric substitution evaluates.
 
-The reflection formula needs one more input, a partial fraction series for $1/\sin\pi x$, which comes from a Fourier series, the tool of Section 3.1.
+*Proof.* Put $x = y = \frac12$ in the Beta integral: $\Gamma(\frac12)^2 = \Gamma(1)B(\frac12, \frac12)$. In $B(\frac12, \frac12) = \int_0^1 dt/\sqrt{t(1-t)}$ substitute $t = \sin^2\theta$, $dt = 2\sin\theta\cos\theta\,d\theta$, and $\sqrt{t(1-t)} = \sin\theta\cos\theta$ on $0 < \theta < \frac\pi2$. The integral is $\int_0^{\pi/2}2\,d\theta = \pi$. Since $\Gamma(\frac12) > 0$, $\Gamma(\frac12) = \sqrt\pi$. $\square$
 
-*Proof of the reflection formula.* Step 1, a series for $\pi/\sin\pi x$. For $0 < a < 1$ expand $\cos ax$ on $[-\pi, \pi]$. Its Fourier coefficients are $\frac1\pi\int_{-\pi}^{\pi}\cos ax\cos kx\,dx$, and the product-to-sum formula gives
+The reflection formula needs a partial fraction series for $1/\sin\pi x$, which comes from a Fourier series, the tool of Section 3.1; the integral $\int_0^\infty u^{x-1}/(1+u)\,du$ is then expanded to meet it.
+
+*Proof.* Step 1, a series for $\pi/\sin\pi x$. For $0 < a < 1$ expand $\cos ax$ on $[-\pi, \pi]$. Its Fourier coefficients are $\frac1\pi\int_{-\pi}^{\pi}\cos ax\cos kx\,dx$, and the product-to-sum formula gives
 $$\frac1\pi\int_{-\pi}^{\pi}\cos ax\cos kx\,dx = \frac1\pi\Bigl[\frac{\sin(a+k)\pi}{a+k} + \frac{\sin(a-k)\pi}{a-k}\Bigr] = \frac{(-1)^k\sin\pi a}{\pi}\cdot\frac{2a}{a^2 - k^2},$$
 since $\sin(a \pm k)\pi = (-1)^k\sin\pi a$; for $k = 0$ the constant term is $\frac{\sin \pi a}{\pi a}$. The periodic extension of $\cos ax$ is continuous, because $\cos a\pi = \cos(-a\pi)$, and the coefficients are $O(1/k^2)$, hence absolutely summable. As in the proof of Theorem P5.3.13, the Fourier series converges to the function everywhere. At $x = 0$ the value is $1$, so
 $$\frac{\pi}{\sin\pi a} = \frac1a + \sum_{k \ge 1}(-1)^k\,\frac{2a}{a^2 - k^2}.\tag{1}$$
@@ -158,9 +166,13 @@ Step 2, the integral. The second form of the Beta integral with $y = 1 - x$ give
 $$\int_0^1\frac{u^{x-1}}{1+u}du + \int_0^1\frac{u^{-x}}{1+u}du = \sum_{k\ge0}\frac{(-1)^k}{k + x} + \sum_{k\ge0}\frac{(-1)^k}{k + 1 - x}.$$
 Reindex the second sum by $k \to k - 1$: it is $-\sum_{k \ge 1}(-1)^k/(k - x)$. The total is $\frac1x + \sum_{k\ge1}(-1)^k\bigl(\frac{1}{k+x} - \frac1{k-x}\bigr) = \frac1x + \sum_{k\ge1}(-1)^k\frac{2x}{x^2 - k^2}$, which is (1) with $a = x$. $\square$
 
-*Proof of the continuation of reflection.* Suppose $\Gamma(x)\Gamma(1-x) = \pi/\sin\pi x$ holds for some non-integer $x$. By the functional equation $\Gamma(x-1) = \Gamma(x)/(x-1)$ and $\Gamma(2-x) = (1-x)\Gamma(1-x)$, so $\Gamma(x-1)\Gamma(2-x) = -\Gamma(x)\Gamma(1-x) = -\pi/\sin\pi x = \pi/\sin\pi(x-1)$. Hence the formula passes from $x$ to $x - 1$, and likewise from $x$ to $x+1$ (the same computation read backwards). Every non-integer is reached from $(0, 1)$ by such steps. $\square$
+Extending reflection to all non-integers means stepping by $1$.
 
-*Proof of duplication.* The integral $B(x, x) = \int_0^1(t(1-t))^{x-1}dt$ is symmetric about $t = \frac12$, so it equals $2\int_0^{1/2}(t(1-t))^{x-1}dt$. On $[0, \frac12]$ substitute $s = 4t(1-t)$, which increases from $0$ to $1$, with $ds = 4(1-2t)\,dt = 4\sqrt{1-s}\,dt$ (since $(1-2t)^2 = 1 - s$) and $t(1-t) = s/4$. Then
+*Proof.* Suppose $\Gamma(x)\Gamma(1-x) = \pi/\sin\pi x$ holds for some non-integer $x$. By the functional equation $\Gamma(x-1) = \Gamma(x)/(x-1)$ and $\Gamma(2-x) = (1-x)\Gamma(1-x)$, so $\Gamma(x-1)\Gamma(2-x) = -\Gamma(x)\Gamma(1-x) = -\pi/\sin\pi x = \pi/\sin\pi(x-1)$. Hence the formula passes from $x$ to $x - 1$, and likewise from $x$ to $x+1$ (the same computation read backwards). Every non-integer is reached from $(0, 1)$ by such steps. $\square$
+
+Duplication is a Beta integral again: the symmetry of $B(x, x)$ about $t = \frac12$ lets a substitution turn it into $B(x, \frac12)$.
+
+*Proof.* The integral $B(x, x) = \int_0^1(t(1-t))^{x-1}dt$ is symmetric about $t = \frac12$, so it equals $2\int_0^{1/2}(t(1-t))^{x-1}dt$. On $[0, \frac12]$ substitute $s = 4t(1-t)$, which increases from $0$ to $1$, with $ds = 4(1-2t)\,dt = 4\sqrt{1-s}\,dt$ (since $(1-2t)^2 = 1 - s$) and $t(1-t) = s/4$. Then
 $$B(x, x) = 2\int_0^1\Bigl(\frac s4\Bigr)^{x-1}\frac{ds}{4\sqrt{1-s}} = 2^{1-2x}B\bigl(x, \tfrac12\bigr).$$
 By Theorem P5.4.16 this reads $\dfrac{\Gamma(x)^2}{\Gamma(2x)} = 2^{1-2x}\dfrac{\Gamma(x)\Gamma(\frac12)}{\Gamma(x+\frac12)}$. Cancel $\Gamma(x)$, cross-multiply and use $\Gamma(\frac12) = \sqrt\pi$. $\square$
 
@@ -170,11 +182,11 @@ By Theorem P5.4.16 this reads $\dfrac{\Gamma(x)^2}{\Gamma(2x)} = 2^{1-2x}\dfrac{
 
 **Example P5.4.32 (a value at one sixth).** Duplication at $x = \frac16$ gives $\Gamma(\frac16)\Gamma(\frac23) = 2^{2/3}\sqrt\pi\,\Gamma(\frac13)$, so $\Gamma(\frac16) = 2^{2/3}\sqrt\pi\,\Gamma(\frac13)/\Gamma(\frac23) = 5.5663160$. The same value comes from $\Gamma(\frac16)\Gamma(\frac56) = 2\pi$ and $\Gamma(\frac56) = 1.1287870$.
 
-**Example P5.4.33 (the tripling of the argument).** The function $F(x) = 3^x\,\Gamma(\frac x3)\Gamma(\frac{x+1}{3})\Gamma(\frac{x+2}{3})$ satisfies $F(x+1) = xF(x)$, because the three arguments shift to $\frac{x+1}3, \frac{x+2}3, \frac{x+3}3$ and $\Gamma(\frac{x+3}3) = \frac x3\Gamma(\frac x3)$ while $3^{x+1} = 3\cdot3^x$. It is log-convex as a product of log-convex functions. By Theorem P5.4.10, $F(x) = F(1)\,\Gamma(x)$, and $F(1) = 3\,\Gamma(\frac13)\Gamma(\frac23)\Gamma(1) = 2\pi\sqrt3$. So $\Gamma(\frac x3)\Gamma(\frac{x+1}3)\Gamma(\frac{x+2}3) = 2\pi\sqrt3\,3^{-x}\Gamma(x)$. At $x = 2.5$ both sides equal $0.9280547$.
+**Example P5.4.33 (the tripling of the argument).** Theorem P5.4.10 yields a new functional equation with no integral. The function $F(x) = 3^x\,\Gamma(\frac x3)\Gamma(\frac{x+1}{3})\Gamma(\frac{x+2}{3})$ satisfies $F(x+1) = xF(x)$, because the three arguments shift to $\frac{x+1}3, \frac{x+2}3, \frac{x+3}3$ and $\Gamma(\frac{x+3}3) = \frac x3\Gamma(\frac x3)$ while $3^{x+1} = 3\cdot3^x$. It is log-convex as a product of log-convex functions. By Theorem P5.4.10, $F(x) = F(1)\,\Gamma(x)$, and $F(1) = 3\,\Gamma(\frac13)\Gamma(\frac23)\Gamma(1) = 2\pi\sqrt3$. So $\Gamma(\frac x3)\Gamma(\frac{x+1}3)\Gamma(\frac{x+2}3) = 2\pi\sqrt3\,3^{-x}\Gamma(x)$. At $x = 2.5$ both sides equal $0.9280547$.
 
 ### Exercises
 
-Exercises 1 to 3 evaluate integrals with the definition and the Beta integral, and 4 asks where $\Gamma$ turns. Exercise 6 is the best test of the proof of Theorem P5.4.10, since it isolates the one fact that convexity supplies. Exercises 7 to 9 lead further, to the Weierstrass product, the volume of a ball and a second proof of the duplication formula, and 10 is a Beta integral in disguise.
+Exercises 1 to 3 evaluate integrals with the definition and the Beta integral, and Exercise 4 asks where $\Gamma$ turns. Exercise 6 is the best test of the proof of Theorem P5.4.10, since it isolates the one fact that convexity supplies. Exercises 7 to 9 lead further, to the Weierstrass product, the volume of a ball and a second proof of duplication, and Exercise 10 is a Beta integral in disguise.
 
 1. [10] Find $\Gamma(\frac{11}2)$ and $\Gamma(-\frac72)$ in terms of $\sqrt\pi$.
 2. [M20] Show that $\int_0^\infty e^{-t^k}dt = \Gamma(1 + \frac1k)$ for $k > 0$, and find the value for $k = 4$ to seven digits.
@@ -189,9 +201,9 @@ Exercises 1 to 3 evaluate integrals with the definition and the Beta integral, a
 
 ### Lean
 
-Mathlib proves almost all of this section, and the Node lines name its theorems: the recurrence, the log-convexity, the Bohr and Mollerup theorem, the limit formula of Gauss, the Beta relation (for complex arguments), the value at one half, and the reflection and duplication formulas. Its proof of the Bohr and Mollerup theorem goes through the same squeeze as the proof above, in logarithmic form. The Euler product in the form above and the tripling formula have no Lean statement. Mathlib defines $\Gamma$ on all reals and gives it the value $0$ at the non-positive integers, so its reflection formula is stated for every real argument, with the convention that division by zero gives $0$. At the non-integers its $\Gamma$ is the continuation of the Definition above.
+Mathlib proves almost all of this section: the recurrence, the log-convexity, the theorem of Bohr and Mollerup, Gauss's limit formula, the Beta relation (for complex arguments), the value at one half, and the reflection and duplication formulas. Its proof of the Bohr and Mollerup theorem goes through the same squeeze as the proof above, in logarithmic form. The Euler product in the form above and the tripling formula have no Lean statement. Mathlib defines $\Gamma$ on all reals and gives it the value $0$ at the non-positive integers, so its reflection formula is stated for every real argument, with the convention that division by zero gives $0$; at the non-integers its $\Gamma$ is the continuation of Definition P5.4.25.
 
-The project restates the results that TAOCP 1.2.5 uses in the notation of the book: `TAOCP.S1_2_5.eq14` is the recurrence, `TAOCP.S1_2_5.eq15` the limit formula and `TAOCP.S1_2_5.eq16` the reflection formula, each derived from the Mathlib theorem.
+The project restates the results that TAOCP 1.2.5 uses, each derived from the Mathlib theorem: `TAOCP.S1_2_5.eq14` is the recurrence, `TAOCP.S1_2_5.eq15` the limit formula and `TAOCP.S1_2_5.eq16` the reflection formula.
 
 ### Notes and history
 

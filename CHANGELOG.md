@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- P5 Chapter 4, The gamma function and Stirling's approximation, and its solutions are rewritten in the voice of a mathematics text.
 - P1 Chapter 1, Logic and quantifiers, and its solutions are rewritten in the voice of a mathematics text.
 - P4 Chapter 1, Finite probability spaces and events, and its solutions are rewritten in the voice of a mathematics text.
 - The sections of Chapters 1, 3 and 6 state their computations as mathematics.
