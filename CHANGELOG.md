@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.18 - 2026-12-09
+
 ### Added
 - P5 Chapter 9, Singularity analysis and transfer theorems, is drafted.
 - P5 Chapter 12, Digital trees and partitions, is drafted.
