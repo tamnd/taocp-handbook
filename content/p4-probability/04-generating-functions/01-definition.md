@@ -13,21 +13,23 @@ reviewed_by: []
 
 ### Statement
 
-A random variable that counts something, such as the number of comparisons or the number of swaps, has values in $\{0, 1, 2, \dots\}$, and its distribution is the list $p_k = \Pr(X = k)$. A sum of two independent variables convolves the two lists, which is awkward; written as the coefficients of power series, the lists turn the convolution into a product and lose no information.
+A random variable that counts something, such as the number of comparisons or the number of swaps, has values in $\{0, 1, 2, \dots\}$, and its distribution is the list $p_k = \Pr(X = k)$. The sum of two independent variables convolves the two lists, which is awkward. Written as the coefficients of power series, the lists turn the convolution into a product, and the question is whether the series lose anything. They do not, as Theorem P4.4.4 shows.
 
 **Definition P4.4.1 (the probability generating function).** Let $X$ be a random variable with values in $\{0, 1, 2, \dots\}$ and let $p_k = \Pr(X = k)$. The probability generating function of $X$ is
 $$G_X(z) = \sum_{k \ge 0} p_k z^k = \mathrm{E}[z^X].$$
 When $X$ takes finitely many values, $G_X$ is a polynomial. In general it is a power series that converges for $|z| \le 1$, because $\sum p_k = 1$.
 
-The two forms agree: $\mathrm{E}[z^X]$ is the sum of $\Pr(\omega) z^{X(\omega)}$ over the outcomes, and those with $X(\omega) = k$ add up to $p_k z^k$.
+The two forms agree: $\mathrm{E}[z^X]$ sums $\Pr(\omega) z^{X(\omega)}$ over the outcomes, and those with $X(\omega) = k$ add up to $p_k z^k$.
 
 **Example P4.4.2 (the sum of two coins).** Let $X$ be the number of heads in two tosses of a coin with head probability $\frac13$. Then $p_0 = \frac49$, $p_1 = \frac49$, $p_2 = \frac19$, and $G_X(z) = \frac{4 + 4z + z^2}{9} = \left(\frac{2 + z}{3}\right)^2$.
 
 **Example P4.4.3 (the larger of two three-sided dice).** Let $M$ be the larger number on two fair dice with faces $1, 2, 3$. Of the nine pairs, $1$, $3$ and $5$ have the maximum $1$, $2$ and $3$. So $G_M(z) = \frac{z + 3z^2 + 5z^3}{9}$, and $G_M(1) = 1$.
 
+Before the series can replace the distribution, it must determine it; three basic facts say so.
+
 **Theorem P4.4.4 (the basic properties).** (a) $G_X(1) = 1$ and $0 \le G_X(z) \le 1$ for $0 \le z \le 1$. (b) If $X$ and $Y$ have the same series $G_X(z) = G_Y(z)$ for all $z$ in $[0, 1)$, then $X$ and $Y$ have the same distribution. (c) For an integer $b \ge 0$, $G_{X + b}(z) = z^b G_X(z)$.
 
-Part (b) makes the series a faithful copy of the distribution; its proof shrinks $z$ until the lowest differing coefficient dominates.
+Part (b) makes the series a faithful copy of the distribution, and later proofs use it to identify a law from its series. Its proof lets $z$ shrink to $0$, so that the lowest differing coefficient dominates.
 
 *Proof.* (a) $G_X(1) = \sum p_k = 1$. For $0 \le z \le 1$ each term satisfies $0 \le p_k z^k \le p_k$, so the sum lies between $0$ and $1$. (c) The variable $X + b$ takes the value $k + b$ with probability $p_k$, so $G_{X+b}(z) = \sum p_k z^{k + b}$.
 
@@ -43,6 +45,8 @@ Now the main use of the series: when independent variables add, their series mul
 
 **Theorem P4.4.7 (the sum of independent variables).** Let $X$ and $Y$ be independent variables with values in $\{0, 1, 2, \dots\}$. Then $G_{X + Y}(z) = G_X(z) \, G_Y(z)$. For independent $X_1, \dots, X_n$, $G_{X_1 + \cdots + X_n} = G_{X_1} \cdots G_{X_n}$. If the $X_i$ have the same law as $X$, then $G_{X_1 + \cdots + X_n} = G_X^n$.
 
+Independence turns the probability of a sum into a convolution, and the product of two series is built from exactly that convolution.
+
 *Proof.* For $n \ge 0$ the event $X + Y = n$ is the disjoint union of the events $X = j, Y = n - j$ for $j = 0, \dots, n$. By independence, $\Pr(X + Y = n) = \sum_{j=0}^{n} p_j q_{n-j}$. This is the coefficient of $z^n$ in the product of the two series, since the product of $\sum p_j z^j$ and $\sum q_k z^k$ collects the terms with $j + k = n$. For the product of $n$ variables, use induction: $X_1 + \cdots + X_{n-1}$ is a function of $X_1, \dots, X_{n-1}$, so it is independent of $X_n$ (Theorem P4.3.14). The last claim is the case of equal factors. $\square$
 
 Lean: the project proves the product rule for the combination of two series with the mean and variance as `TAOCP.S1_2_10.theoremA_mean` and `TAOCP.S1_2_10.theoremA_var`. Mathlib has the multiplication of polynomials as `Polynomial.coeff_mul`.
@@ -51,7 +55,7 @@ Lean: the project proves the product rule for the combination of two series with
 
 **Example P4.4.9 (three digits).** Let $S$ be the sum of three independent digits, each uniform on $\{0, \dots, 9\}$. Then $G_S(z) = \frac{(1 + z + \cdots + z^9)^3}{1000}$. The coefficient of $z^{13}$ is $75$, so $\Pr(S = 13) = \frac{75}{1000}$. A list of the $1000$ triples confirms the $75$, and Example P4.4.12 finds it without a list.
 
-The main special case is a sum of identical coin tosses.
+The most used special case is a sum of identical coin tosses.
 
 **Theorem P4.4.10 (the binomial law).** The number of heads $X$ in $n$ independent tosses of a coin with head probability $p$ and tail probability $q = 1 - p$ has $G_X(z) = (q + pz)^n$, and $\Pr(X = k) = \binom nk p^k q^{n-k}$.
 
@@ -59,9 +63,9 @@ The main special case is a sum of identical coin tosses.
 
 **Example P4.4.11 (four tosses).** For $n = 4$ and $p = \frac13$, $(q + pz)^4 = \frac{(2 + z)^4}{81} = \frac{16 + 32z + 24z^2 + 8z^3 + z^4}{81}$. So $\Pr(X = 2) = \frac{24}{81} = \frac8{27}$.
 
-**Example P4.4.12 (the coefficient by a closed form).** The series of the sum of three digits is $\frac{1}{1000} \left(\frac{1 - z^{10}}{1 - z}\right)^3$. Expand $(1 - z^{10})^3 = 1 - 3z^{10} + \cdots$ and $(1 - z)^{-3} = \sum_m \binom{m + 2}{2} z^m$. The coefficient of $z^{13}$ in the product is $\binom{15}{2} - 3 \binom{5}{2} = 105 - 30 = 75$. The first term counts the solutions of $a + b + c = 13$ in non-negative integers, and the second removes those with a digit of at least $10$.
+**Example P4.4.12 (the coefficient by a closed form).** A single coefficient is often wanted without expanding the whole product. The series of the sum of three digits is $\frac{1}{1000} \left(\frac{1 - z^{10}}{1 - z}\right)^3$. Expand $(1 - z^{10})^3 = 1 - 3z^{10} + \cdots$ and $(1 - z)^{-3} = \sum_m \binom{m + 2}{2} z^m$. The coefficient of $z^{13}$ in the product is $\binom{15}{2} - 3 \binom{5}{2} = 105 - 30 = 75$. The first term counts the solutions of $a + b + c = 13$ in non-negative integers, and the second removes those with a digit of at least $10$.
 
-One division by $1 - z$ gives the series of the tail probabilities.
+Tail probabilities $\Pr(X > k)$ are often easier to find than the probabilities themselves, and one division by $1 - z$ links them to the series.
 
 **Theorem P4.4.13 (the tail series).** For a variable $X$ with finitely many values, $\sum_{k \ge 0} \Pr(X > k) z^k = \dfrac{1 - G_X(z)}{1 - z}$.
 
@@ -71,11 +75,11 @@ One division by $1 - z$ gives the series of the tail probabilities.
 
 **Example P4.4.15 (the number of heads in three fair tosses).** The tail probabilities for $k = 0, 1, 2$ are $\frac78$, $\frac12$, $\frac18$. The series $\frac78 + \frac12 z + \frac18 z^2$ times $1 - z$ is $\frac78 + \left(\frac12 - \frac78\right) z + \left(\frac18 - \frac12\right) z^2 - \frac18 z^3 = \frac78 - \frac38 z - \frac38 z^2 - \frac18 z^3$. This is $1 - G(z)$ with $G(z) = \frac{1 + 3z + 3z^2 + z^3}{8}$.
 
-Evaluated at roots of unity, the series tells how often a variable lands in a residue class.
+Whether a count is even, or divisible by $3$, asks for the sum of the $p_k$ over a residue class, and evaluating the series at roots of unity picks out that class.
 
 **Theorem P4.4.16 (the parity and the residue of a variable).** For a variable $X$ with finitely many values, $\Pr(X \text{ is even}) = \frac{G_X(1) + G_X(-1)}{2}$. More generally, let $\omega = e^{2\pi i / m}$. Then $\Pr(X \equiv r \pmod m) = \frac1m \sum_{s=0}^{m-1} \omega^{-rs} G_X(\omega^s)$.
 
-*Proof.* A sum of powers of a root of unity over a full period vanishes unless the root is $1$: for an integer $k$, $\sum_{s=0}^{m-1} \omega^{(k - r) s}$ equals $m$ if $k \equiv r \pmod m$, and $0$ otherwise. In the second case $\omega^{k-r} \ne 1$ and the sum is $\frac{\omega^{(k-r)m} - 1}{\omega^{k-r} - 1} = 0$. Multiply by $p_k$ and sum over $k$: $\sum_s \omega^{-rs} G_X(\omega^s) = \sum_k p_k \sum_s \omega^{(k-r)s} = m \Pr(X \equiv r)$. For $m = 2$ and $r = 0$ this is the first formula. $\square$
+*Proof.* The idea is that the powers of a root of unity cancel over a full period, except when the exponent is a multiple of $m$. For an integer $k$, $\sum_{s=0}^{m-1} \omega^{(k - r) s}$ equals $m$ if $k \equiv r \pmod m$, and $0$ otherwise. In the second case $\omega^{k-r} \ne 1$ and the sum is $\frac{\omega^{(k-r)m} - 1}{\omega^{k-r} - 1} = 0$. Multiply by $p_k$ and sum over $k$: $\sum_s \omega^{-rs} G_X(\omega^s) = \sum_k p_k \sum_s \omega^{(k-r)s} = m \Pr(X \equiv r)$. For $m = 2$ and $r = 0$ this is the first formula. $\square$
 
 **Example P4.4.17 (even numbers of heads).** For $5$ tosses with head probability $\frac13$, $G(z) = \left(\frac{2 + z}{3}\right)^5$. Then $G(1) = 1$ and $G(-1) = \frac1{243}$, so $\Pr(\text{even}) = \frac{1 + 1/243}{2} = \frac{122}{243}$. Direct summation of $\binom5k 2^{5-k}/243$ over $k = 0, 2, 4$ gives $\frac{32 + 80 + 10}{243} = \frac{122}{243}$.
 
@@ -83,19 +87,21 @@ Evaluated at roots of unity, the series tells how often a variable lands in a re
 
 ### Proof
 
-The series turns the convolution of a sum of independent variables into a product, and Theorem P4.4.4 (b) says that nothing is lost.
+The series turns the convolution of a sum of independent variables into a product, and Theorem P4.4.4 (b) says that nothing is lost. The product rule has a hypothesis, and two cases show what it does.
 
-The product rule can also hold without independence. Let $X$ and $Y$ have the joint table, in ninths, $\Pr(X = a, Y = b) = \frac19 n_{ab}$ with $n_{00} = 1$, $n_{02} = 2$, $n_{10} = 2$, $n_{11} = 1$, $n_{21} = 2$, $n_{22} = 1$ and $n_{ab} = 0$ for the other three pairs. Each variable is uniform on $\{0, 1, 2\}$, and the sum has the probabilities $\frac19 (1, 2, 3, 2, 1)$ for $0, \dots, 4$, which are the coefficients of $\left(\frac{1 + z + z^2}{3}\right)^2$. So $G_{X+Y} = G_X G_Y$. The variables are not independent, since $\Pr(X = 0, Y = 1) = 0$ and $\Pr(X = 0) \Pr(Y = 1) = \frac19$. The product rule is a consequence of independence, and the converse fails.
+Independence is needed. If $X$ is $0$ or $1$ with probability $\frac12$ each and $Y = X$, then $X + Y = 2X$ has the series $\frac{1 + z^2}{2}$, while $G_X G_Y = \frac{1 + 2z + z^2}{4}$.
+
+Independence is not necessary for the product rule to hold in a particular case. Let $X$ and $Y$ have the joint table, in ninths, $\Pr(X = a, Y = b) = \frac19 n_{ab}$ with $n_{00} = 1$, $n_{02} = 2$, $n_{10} = 2$, $n_{11} = 1$, $n_{21} = 2$, $n_{22} = 1$ and $n_{ab} = 0$ for the other three pairs. Each variable is uniform on $\{0, 1, 2\}$, and the sum has the probabilities $\frac19 (1, 2, 3, 2, 1)$ for $0, \dots, 4$, which are the coefficients of $\left(\frac{1 + z + z^2}{3}\right)^2$. So $G_{X+Y} = G_X G_Y$. The variables are not independent, since $\Pr(X = 0, Y = 1) = 0$ and $\Pr(X = 0) \Pr(Y = 1) = \frac19$. The product rule is a consequence of independence, and the converse fails.
 
 ### Examples
 
-**Example P4.4.19 (a sum of indicators with different probabilities).** Three independent indicators have the probabilities $\frac12$, $\frac13$ and $\frac14$ of the value $1$. The series of their sum is $\frac{1 + z}{2} \cdot \frac{2 + z}{3} \cdot \frac{3 + z}{4} = \frac{6 + 11 z + 6 z^2 + z^3}{24}$. So the sum is $0, 1, 2, 3$ with the probabilities $\frac14$, $\frac{11}{24}$, $\frac14$, $\frac1{24}$. These add to $1$. The factors need not be equal.
+**Example P4.4.19 (a sum of indicators with different probabilities).** Three independent indicators have the probabilities $\frac12$, $\frac13$ and $\frac14$ of the value $1$. The series of their sum is $\frac{1 + z}{2} \cdot \frac{2 + z}{3} \cdot \frac{3 + z}{4} = \frac{6 + 11 z + 6 z^2 + z^3}{24}$. So the sum is $0, 1, 2, 3$ with the probabilities $\frac14$, $\frac{11}{24}$, $\frac14$, $\frac1{24}$. These add to $1$.
 
 **Example P4.4.20 (the symmetry of a sum).** Let $S$ be the sum of $3$ independent variables, each uniform on $\{0, 1, 2, 3\}$. The series of $1 + z + z^2 + z^3$ cubed has the coefficients $1, 3, 6, 10, 12, 12, 10, 6, 3, 1$. They read the same from both ends, because $P(z) = (1 + z + z^2 + z^3)^3$ satisfies $z^9 P(1/z) = P(z)$, as each factor does with the exponent $3$ in place of $9$. So $\Pr(S = k) = \Pr(S = 9 - k)$.
 
 ### Exercises
 
-Exercises 1, 2 and 7 practise the product rule and the tail series. Exercises 3, 4 and 6 use roots of unity and closed forms, checked by a count. Exercise 5 extends Example P4.4.20, and Exercise 8 asks for the shape of $G_X$ on $[0, 1)$.
+Exercises 1, 2 and 7 practise the product rule and the tail series. Exercises 3, 4 and 6 use roots of unity and closed forms, each checked by a count. Exercise 5 generalizes Example P4.4.20, and Exercise 8 asks for the shape of $G_X$ on $[0, 1)$.
 
 1. [10] Find the series of the number of heads in $3$ tosses of a coin with head probability $\frac14$, and the probability of at least two heads.
 2. [M15] Let $X$ be the absolute difference of the numbers on two fair dice with faces $1, 2, 3, 4$. Find $G_X$ and the series of the tail probabilities $\Pr(X > k)$, and check the tail theorem on it.
@@ -112,4 +118,4 @@ Mathlib has polynomials and power series, with the coefficients of a product. Fo
 
 ### Notes and history
 
-De Moivre and Laplace used such series to count the ways of throwing a given total with dice, and the systematic use for sums of independent variables belongs to the nineteenth century. TAOCP Section 1.2.10 uses the series to find the mean and the variance of the number of changes in the maximum search, and Section 5.1.1 uses it for the inversions. The text follows `GKP94` Section 8.3 and `SeFl13` Section 3.1, with own examples.
+De Moivre and Laplace used such series to count the ways of throwing a given total with dice, and the systematic use for sums of independent variables belongs to the nineteenth century. TAOCP Section 1.2.10 uses the series to find the mean and the variance of the number of changes in the maximum search, and Section 5.1.1 uses it for the inversions. The text follows `GKP94` Section 8.3 and `SeFl13` Section 3.1.
