@@ -17,7 +17,7 @@ Two events are independent when knowing one does not change the probability of t
 
 **Definition P4.2.15 (independent events).** Two events $A$ and $B$ are independent if $\Pr(A \cap B) = \Pr(A) \Pr(B)$.
 
-If $\Pr(B) > 0$, the condition says $\Pr(A \mid B) = \Pr(A)$: the information that $B$ occurred has no effect on $A$. Two examples show the condition holding and failing.
+If $\Pr(B) > 0$, the condition says $\Pr(A \mid B) = \Pr(A)$: the information that $B$ occurred has no effect on $A$.
 
 **Example P4.2.16.** Throw two dice. Let $A$ be "the red die is even" and $B$ be "the sum is even". Then $\Pr(A) = \Pr(B) = \frac12$. The event $A \cap B$ has the outcomes with both dice even, and $9$ of them, so $\Pr(A \cap B) = \frac{9}{36} = \frac14$. The events are independent, although $B$ depends on the red die.
 
@@ -50,13 +50,13 @@ Whether at least one of several independent trials succeeds is a question about 
 **Theorem P4.2.24 (at least one).** Let $A_1, \dots, A_n$ be mutually independent with $\Pr(A_i) = p_i$. Then
 $$\Pr(A_1 \cup \cdots \cup A_n) = 1 - \prod_{i=1}^{n} (1 - p_i), \qquad \Pr(\overline{A_1} \cap \cdots \cap \overline{A_n}) \le e^{-(p_1 + \cdots + p_n)}.$$
 
-The second formula trades the exact product for a bound in which the probabilities simply add.
+The second formula trades the exact product for a bound in which the probabilities add.
 
 *Proof.* The complements are mutually independent by Theorem P4.2.21, so the probability that none occurs is $\prod (1 - p_i)$. The union is the complement of this event. For the inequality, the key is $1 - p \le e^{-p}$ for every real $p$. The function $e^{-p} - 1 + p$ has the derivative $1 - e^{-p}$, which is negative for $p < 0$ and positive for $p > 0$, so the function has its minimum $0$ at $p = 0$. Each factor $1 - p_i$ is not negative and at most $e^{-p_i}$, so the product is at most $\prod e^{-p_i}$. $\square$
 
 Lean: Mathlib proves `Real.add_one_le_exp`, which says $x + 1 \le e^x$ (proved in Mathlib). Put $x = -p$ for the inequality used above.
 
-**Example P4.2.25.** Ten independent events have the probability $\frac1{20}$ each. The probability that at least one occurs is $1 - (\frac{19}{20})^{10} \approx 0.4013$. The union bound of Chapter 1 gives $\frac12$, valid without independence, and the bound $1 - e^{-1/2} \approx 0.3935$ from the theorem is a lower bound for the probability of the union. The exact value lies between the two bounds.
+**Example P4.2.25.** Ten independent events have the probability $\frac1{20}$ each. The probability that at least one occurs is $1 - (\frac{19}{20})^{10} \approx 0.4013$. The union bound of Chapter 1 gives $\frac12$, valid without independence, and the bound $1 - e^{-1/2} \approx 0.3935$ from the theorem is a lower bound for the probability of the union.
 
 **Example P4.2.26.** Three fair coins are tossed. The probability of at least one head is $1 - (\frac12)^3 = \frac78$.
 
@@ -76,7 +76,7 @@ The proof of Theorem P4.2.21 shows the method for a family: split the event alon
 
 ### Examples
 
-The first example below is a symmetric form of Example P4.2.19; the second asks which events in a fixed pair of questions about dice are independent.
+The first example is a symmetric family of the kind of Example P4.2.19; the second shows that independence can hold for one value of a sum and fail for all others.
 
 **Example P4.2.30 (three equalities).** Choose three bits uniformly. Let $A$ be "$x_1 = x_2$", $B$ be "$x_2 = x_3$" and $C$ be "$x_1 = x_3$". Each event has probability $\frac12$ and each pair has probability $\frac14$, since two equalities among three bits fix all three bits up to a common flip. So the events are pairwise independent. The triple has probability $\frac14$, because $A \cap B$ implies $C$. The product is $\frac18$, so the events are not mutually independent.
 
@@ -92,7 +92,7 @@ Exercises 1 and 3 test the definition. Exercises 2, 5 and 6 are checks by listin
 4. [M20] Let $A$, $B$, $C$ be mutually independent. Prove that $A \cup B$ is independent of $C$.
 5. [M22] Let $\sigma$ be a uniform permutation of $\{1, 2, 3, 4\}$. Show by a list of the $24$ permutations that "$\sigma_1 < \sigma_2$" and "$\sigma_3 < \sigma_4$" are independent.
 6. [M25] Throw two dice. Find all sums $s$ for which "the sum is $s$" is independent of "the red die shows $3$".
-7. [M25] Let $A_1, \dots, A_n$ be mutually independent with $\Pr(A_i) = \frac1{n}$. Prove that the probability that at least one occurs is at least $1 - e^{-1}$ and less than $1$, and give the value for $n = 10$ to four places.
+7. [M25] Let $A_1, \dots, A_n$ be mutually independent with $\Pr(A_i) = \frac1{n}$. Prove that the probability that at least one occurs is at least $1 - e^{-1}$ and, for $n \ge 2$, less than $1$, and give the value for $n = 10$ to four places.
 8. [M25] In the coin example P4.2.28, find the probability of coin $G$ after three heads, and the probability of a fourth head given three heads.
 
 ### Lean

@@ -30,7 +30,7 @@ reviewed_by: []
 
 **Exercise 2.2-1.** Pass to complements. By independence, $\Pr(A \cup B) = 1 - \frac23 \cdot \frac34 = \frac12$. The probability of the exclusive union is $\Pr(A) + \Pr(B) - 2 \Pr(A \cap B) = \frac13 + \frac14 - \frac16 = \frac5{12}$.
 
-**Exercise 2.2-2.** The words with $x_1 = x_2$ are $000$, $001$, $110$, $111$. The words with $x_2 = x_3$ are $000$, $100$, $011$, $111$. The words with $x_1 = x_3$ are $000$, $010$, $101$, $111$. Each event has probability $\frac48 = \frac12$. The pair of the first two events has the words $000$ and $111$, which gives $\frac28 = \frac14$, and the other pairs give the same. All three events together have the words $000$ and $111$, so the probability is $\frac14$ and not $\frac18$.
+**Exercise 2.2-2.** Three events can be pairwise independent without being mutually independent. The words with $x_1 = x_2$ are $000$, $001$, $110$, $111$. The words with $x_2 = x_3$ are $000$, $100$, $011$, $111$. The words with $x_1 = x_3$ are $000$, $010$, $101$, $111$. Each event has probability $\frac48 = \frac12$. The pair of the first two events has the words $000$ and $111$, which gives $\frac28 = \frac14$, and the other pairs give the same. All three events together have the words $000$ and $111$, so the probability is $\frac14$ and not $\frac18$.
 
 **Exercise 2.2-3.** If $\Pr(A) = 0$, then $0 \le \Pr(A \cap B) \le \Pr(A) = 0$, so $\Pr(A \cap B) = 0 = \Pr(A) \Pr(B)$. If $\Pr(A) = 1$, then $\Pr(\overline{A}) = 0$, so $\Pr(\overline{A} \cap B) = 0$, and $\Pr(A \cap B) = \Pr(B) - 0 = \Pr(A) \Pr(B)$. An event is independent of itself when $\Pr(A) = \Pr(A)^2$. The roots of $p = p^2$ are $0$ and $1$.
 

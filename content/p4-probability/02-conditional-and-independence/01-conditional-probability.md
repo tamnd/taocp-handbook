@@ -22,7 +22,7 @@ $$\Pr(A \mid B) = \frac{\Pr(A \cap B)}{\Pr(B)}.$$
 
 **Example P4.2.3.** Let $\sigma$ be a uniform permutation of $\{1, 2, 3\}$ and let $B$ be "$\sigma_1 > \sigma_2$". The permutations in $B$ are $213$, $312$ and $321$, so $\Pr(B) = \frac12$. Of these, $312$ and $321$ have $\sigma_1 = 3$. So $\Pr(\sigma_1 = 3 \mid B) = \frac{2/6}{3/6} = \frac23$, while $\Pr(\sigma_1 = 3) = \frac13$. The information raises the probability.
 
-When the space is uniform, the definition reduces to $\Pr(A \mid B) = |A \cap B| / |B|$: the conditional probability counts inside $B$ only. The ratio is a probability in its own right, so everything proved in Chapter 1 may be used once a condition is fixed.
+When the space is uniform, the definition reduces to $\Pr(A \mid B) = |A \cap B| / |B|$: the conditional probability counts inside $B$ only, as if $B$ were the whole space.
 
 **Theorem P4.2.4 (the conditional space).** Let $\Pr(B) > 0$. The numbers $\Pr_B(\omega) = \Pr(\{\omega\} \mid B)$ are the weights of a probability space on $B$. For every event $A$, the sum of $\Pr_B(\omega)$ over $\omega \in A \cap B$ is $\Pr(A \mid B)$. So all rules of Chapter 1 hold for $\Pr(\cdot \mid B)$.
 
@@ -36,7 +36,7 @@ Lean: Mathlib defines the conditional measure `ProbabilityTheory.cond` with nota
 
 **Example P4.2.6.** Throw two dice and let $B$ be "the red die is even". The conditional space has $18$ outcomes with weight $\frac1{18}$ each. The probability that the sum is $8$ is $\frac{3}{18} = \frac16$, from $(2, 6)$, $(4, 4)$ and $(6, 2)$. The unconditional probability of sum $8$ is $\frac{5}{36}$.
 
-Most often the definition is used the other way round, to build a joint event one step at a time,.
+Most often the definition is used the other way round, to build a joint event one step at a time.
 
 **Theorem P4.2.7 (the multiplication rule).** For events $A_1, \dots, A_n$ with $\Pr(A_1 \cap \cdots \cap A_{n-1}) > 0$,
 $$\Pr(A_1 \cap \cdots \cap A_n) = \Pr(A_1) \Pr(A_2 \mid A_1) \Pr(A_3 \mid A_1 \cap A_2) \cdots \Pr(A_n \mid A_1 \cap \cdots \cap A_{n-1}).$$
@@ -64,9 +64,7 @@ Lean: the exchange of the two conditions is `ProbabilityTheory.cond_eq_inv_mul_c
 
 The data give the chance of the evidence under each cause; the question asks for the chance of each cause under the evidence.
 
-**Example P4.2.11.** Three machines make parts. Machine $1$ makes $50\%$ of the parts and $2\%$ of them are bad. Machine $2$ makes $30\%$ and $3\%$ are bad. Machine $3$ makes $20\%$ and $5\%$ are bad. A part is bad with probability $\frac12 \cdot \frac{2}{100} + \frac3{10} \cdot \frac{3}{100} + \frac15 \cdot \frac{5}{100} = \frac{29}{1000}$. Given that a part is bad, it came from machine $3$ with probability $\frac{1/100}{29/1000} = \frac{10}{29}$, although that machine makes only a fifth of the parts.
-
-The next reversal depends on the base rate as much as on the quality of the test.
+**Example P4.2.11.** Three machines make parts. Machine $1$ makes $50\%$ of the parts and $2\%$ of them are bad. Machine $2$ makes $30\%$ and $3\%$ are bad. Machine $3$ makes $20\%$ and $5\%$ are bad. A part is bad with probability $\frac12 \cdot \frac{2}{100} + \frac3{10} \cdot \frac{3}{100} + \frac15 \cdot \frac{5}{100} = \frac{29}{1000}$. Given that a part is bad, it came from machine $3$ with probability $\frac{1/100}{29/1000} = \frac{10}{29}$, although that machine makes only a fifth of the parts, because its parts are bad most often.
 
 **Example P4.2.12.** A test for a fault has the true positive rate $\frac9{10}$ and the false positive rate $\frac1{20}$. If $\frac1{100}$ of the items have the fault, a positive test means a fault with probability $\frac{0.01 \cdot 0.9}{0.01 \cdot 0.9 + 0.99 \cdot 0.05} = \frac{2}{13}$. If $\frac1{10}$ of the items have the fault, the same test gives $\frac23$. When the fault is rare, a positive result is more likely wrong than right, because the false positives of the many sound items outnumber the true positives.
 
@@ -82,7 +80,7 @@ Everything in this section comes from one product, $\Pr(A \cap B) = \Pr(B) \Pr(A
 
 ### Exercises
 
-Exercises 1 to 3 check the definition by listing cases; Exercise 3 asks why two similar conditions differ. Exercises 5 to 7 use the multiplication rule and the rule of Bayes, and Exercise 7 compares the two directions of a conditional probability. Exercise 4 extends Theorem P4.2.4, and Exercise 8 carries Example P4.2.13 to $k$ tosses.
+Exercises 1 to 3 check the definition by listing cases, and Exercises 5 to 7 use the multiplication rule and the rule of Bayes. Exercise 4 extends Theorem P4.2.4, and Exercise 8 carries Example P4.2.13 to $k$ tosses.
 
 1. [M10] Throw two dice. Find the probability that the sum is $8$ given that the red die is even, and check it by a list.
 2. [M15] Let $\sigma$ be a uniform permutation of $\{1, 2, 3\}$. Find $\Pr(\sigma_2 < \sigma_3 \mid \sigma_1 < \sigma_2)$.
@@ -95,7 +93,7 @@ Exercises 1 to 3 check the definition by listing cases; Exercise 3 asks why two 
 
 ### Lean
 
-Mathlib has the conditional measure for general measures. For a measurable set $s$ the value $\mu[t \mid s]$ is $(\mu\, s)^{-1} \cdot \mu(s \cap t)$, which is Definition P4.2.1 for measures, and the rule of Bayes for two events is proved there too (proved in Mathlib). The rule of Bayes for a partition of a finite uniform space is not stated in Lean.
+Mathlib has the conditional measure for general measures. For a measurable set $s$ the value $\mu[t \mid s]$ is $(\mu\, s)^{-1} \cdot \mu(s \cap t)$, which is Definition P4.2.1 for measures, and it proves the rule of Bayes for two events (proved in Mathlib). The rule of Bayes for a partition of a finite uniform space is not stated in Lean.
 
 ### Notes and history
 

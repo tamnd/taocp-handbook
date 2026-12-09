@@ -17,8 +17,6 @@ Many analyses draw a sample from a finite set without putting items back: the fi
 
 An urn holds $n$ balls with distinct labels $1, \dots, n$. Of them, $r$ are red and $b = n - r$ are black. A sample of size $m \le n$ is drawn without replacement. Write $n^{\underline m} = n (n - 1) \cdots (n - m + 1)$.
 
-Drawing one ball after another gives sequences, so the space is a space of sequences.
-
 **Definition P4.2.48 (ordered sample).** The ordered sample space is the set of sequences $(u_1, \dots, u_m)$ of distinct labels, with the uniform weights. It has $n^{\underline m}$ outcomes. An unordered sample is the set $\{u_1, \dots, u_m\}$.
 
 **Example P4.2.49.** For $n = 4$ and $m = 2$ there are $4 \cdot 3 = 12$ ordered samples and $\binom42 = 6$ unordered samples. Each unordered sample, for example $\{1, 3\}$, comes from the two ordered samples $(1, 3)$ and $(3, 1)$.
@@ -35,7 +33,7 @@ The first ball is red with probability $\frac rn$. Is the second also, though th
 
 **Theorem P4.2.52 (the position does not matter).** For each position $j$ with $1 \le j \le m$, the probability that the $j$-th ball is red is $\frac rn$.
 
-*Proof.* The idea is to count the samples with a fixed ball at position $j$; the count depends on neither. Fix a ball $u$. The ordered samples with $u_j = u$ are the sequences of $m - 1$ distinct labels chosen from the other $n - 1$ balls, and there are $(n - 1)^{\underline{m-1}}$ of them. There are $r$ red balls, so the number of ordered samples with a red ball at $j$ is $r (n - 1)^{\underline{m-1}}$. Divide by $n^{\underline m} = n (n - 1)^{\underline{m-1}}$ to get $\frac rn$. $\square$
+*Proof.* The idea is to count the samples with a fixed ball at position $j$: the count is the same for every ball and every position. Fix a ball $u$. The ordered samples with $u_j = u$ are the sequences of $m - 1$ distinct labels chosen from the other $n - 1$ balls, and there are $(n - 1)^{\underline{m-1}}$ of them. This count does not depend on $j$ or on $u$. There are $r$ red balls, so the number of ordered samples with a red ball at $j$ is $r (n - 1)^{\underline{m-1}}$. Divide by $n^{\underline m} = n (n - 1)^{\underline{m-1}}$ to get $\frac rn$. $\square$
 
 **Example P4.2.53.** An urn holds $5$ red and $3$ black balls. A list of the $8 \cdot 7 \cdot 6 = 336$ ordered samples of size $3$ shows that the first, second and third balls are red in $210$ of them each, which is $\frac{210}{336} = \frac58$. Yet the events "the first ball is red" and "the second ball is red" are not independent: the probability that the first two are red is $\frac58 \cdot \frac47 = \frac5{14}$, and not $\frac{25}{64}$.
 

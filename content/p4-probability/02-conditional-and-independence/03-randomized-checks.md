@@ -13,13 +13,13 @@ reviewed_by: []
 
 ### Statement
 
-A check that uses random bits can be much cheaper than a full computation, at the price of a small probability of a wrong answer, and Sections 2.1 and 2.2 are what bound that probability. Two checks show the idea. The first tests whether $AB = C$ for three $n \times n$ matrices without computing $AB$; the second tests whether two polynomials are equal by evaluating them at a random point. Neither ever rejects a true statement, and independent repetition makes the chance of accepting a false one as small as needed.
+A check that uses random bits can be much cheaper than a full computation, at the price of a small probability of a wrong answer, and Sections 2.1 and 2.2 are what bound that probability. The first of two such checks tests whether $AB = C$ for three $n \times n$ matrices without computing $AB$; the second tests whether two polynomials are equal by evaluating them at a random point. Neither ever rejects a true statement, and independent repetition makes the chance of accepting a false one as small as needed.
 
 Both checks make errors of one kind only.
 
 **Definition P4.2.32 (one-sided error).** A randomized check of a statement has one-sided error at most $\varepsilon$ if it always accepts when the statement is true, and accepts with probability at most $\varepsilon$ when the statement is false.
 
-The definition says little unless $\varepsilon$ is well below $1$.
+A check can meet the definition and still be of no use.
 
 **Example P4.2.33.** The statement is "$n$ is even". A check draws a random bit and accepts when $n$ is even, or when the bit is $1$. It accepts every true statement. On a false statement it accepts with probability $\frac12$. It has one-sided error at most $\frac12$, and it is useless.
 
