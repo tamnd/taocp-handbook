@@ -47,7 +47,7 @@ Limits that are conditions are more useful still, since the range of a sum then 
 
 Node: TA229MTBV7 · Lean: not yet stated
 
-The relation can be any statement about $j$: $1 \le j \le n$, "$j$ is even", $0 \le j^2 \le 10$, or a mix. Each integer is counted once, so the sum depends only on the set $\{j : R(j)\}$ and on the function $j \mapsto a_j$, not on how the set is described. In particular $\sum_{1 \le j \le n} a_j$ equals $\sum_{j=1}^n a_j$ for an integer $n$, and it still makes sense when $n$ is not an integer: for $n = 3.14$ it is $a_1 + a_2 + a_3$.
+The relation can be any statement about $j$: $1 \le j \le n$, "$j$ is even", $0 \le j^2 \le 10$, or a mix. Each integer is counted once, so the sum depends only on the set $\{j : R(j)\}$ and on the function $j \mapsto a_j$, however the set is described. In particular $\sum_{1 \le j \le n} a_j$ equals $\sum_{j=1}^n a_j$ for an integer $n$, and it still makes sense when $n$ is not an integer: for $n = 3.14$ it is $a_1 + a_2 + a_3$.
 
 Three examples show how the condition does the work. First, $\sum_{0 \le j \le 10,\ j \text{ even}} j = 0 + 2 + 4 + 6 + 8 + 10 = 30$. Second, the relation $0 \le j^2 \le 10$ holds for $j = -3, -2, \ldots, 3$, so $\sum_{0 \le j^2 \le 10} j^2 = 9 + 4 + 1 + 0 + 1 + 4 + 9 = 28$, and negative integers are included because the condition is on $j^2$. Third, "$0 \le j \le 5$ and $j$ odd" is satisfied by $1, 3, 5$ only, so the two conditions together cut the range down.
 
