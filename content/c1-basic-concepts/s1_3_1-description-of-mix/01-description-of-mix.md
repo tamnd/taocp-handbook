@@ -99,7 +99,7 @@ Node: 1.3.1-thm-field-code · Lean: `TAOCP.MIX.Field.code`, `TAOCP.MIX.Field.dec
 
 For example, $F = 5 = 8 \cdot 0 + 5$ is the whole word $(0:5)$, and it is the value that the assembler of Section 1.3.2 supplies for most instructions when no field is written. The field $(3:4)$ has $F = 8 \cdot 3 + 4 = 28$, the field $(0:2)$ has $F = 2$, and the code $F = 29$ decodes to $L = 3$, $R = 5$. In an instruction where F is not a field, such as a shift or a jump, it has the other meaning of that instruction.
 
-*Proof.* Now $R$ is too small to disturb the multiple of 8, so $L$ and $R$ are the quotient and the remainder of $F$. Since $0 \le R \le 5 < 8$, the number $8L + R$ has $R$ as its remainder on division by $8$ and $L$ as its quotient, by the uniqueness of the division with remainder (Section 1.2.4). Two different pairs therefore give different codes. The largest code is $8 \cdot 5 + 5 = 45 < 64 \le b$. $\square$
+*Proof.* The number $R$ is too small to disturb the multiple of 8, so $L$ and $R$ are the quotient and the remainder of $F$. Since $0 \le R \le 5 < 8$, the number $8L + R$ has $R$ as its remainder on division by $8$ and $L$ as its quotient, by the uniqueness of the division with remainder (Section 1.2.4). Two different pairs therefore give different codes. The largest code is $8 \cdot 5 + 5 = 45 < 64 \le b$. $\square$
 
 Now the whole instruction can be defined, and with it the effective address, the number that tells an instruction which memory word to use.
 
