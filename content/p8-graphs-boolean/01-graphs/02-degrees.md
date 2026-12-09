@@ -22,9 +22,9 @@ Lean: Mathlib `SimpleGraph.degree`, `SimpleGraph.minDegree` and `SimpleGraph.max
 
 A loop counts twice so that the double count of the next theorem holds without exception, as the second example shows.
 
-**Example P8.1.28.** In $H$ of Section 1.1, with the edges $12, 13, 23, 34, 45$, the degrees are $d(1) = 2$, $d(2) = 2$, $d(3) = 3$, $d(4) = 2$ and $d(5) = 1$. So $\delta(H) = 1$ and $\Delta(H) = 3$, and $5$ is a leaf.
+**Example P8.1.28.** In $H$ of Section 1.1, with edges $12, 13, 23, 34, 45$, the degrees are $d(1) = 2$, $d(2) = 2$, $d(3) = 3$, $d(4) = 2$ and $d(5) = 1$. So $\delta(H) = 1$ and $\Delta(H) = 3$, and $5$ is a leaf.
 
-**Example P8.1.29.** In the graph $M$ of Section 1.1, the vertex $a$ has the edges $e_1, e_2$, so $d(a) = 2$. The vertex $b$ has $e_1, e_2, e_3$, so $d(b) = 3$. The vertex $c$ has $e_3$ and the loop $e_4$, which counts twice, so $d(c) = 3$. The sum is $8 = 2 \cdot 4$.
+**Example P8.1.29.** In the graph $M$ of Section 1.1, the vertex $a$ has edges $e_1, e_2$, so $d(a) = 2$. The vertex $b$ has $e_1, e_2, e_3$, so $d(b) = 3$. The vertex $c$ has $e_3$ and the loop $e_4$, which counts twice, so $d(c) = 3$. The sum is $8 = 2 \cdot 4$.
 
 In both graphs the degrees add up to twice the number of edges, and this holds for every graph.
 
@@ -32,13 +32,13 @@ In both graphs the degrees add up to twice the number of edges, and this holds f
 
 Lean: `SimpleGraph.sum_degrees_eq_twice_card_edges` and `SimpleGraph.even_card_odd_degree_vertices` (proved in Mathlib).
 
-*Proof.* The idea is to count the pairs $(v, e)$ with $v$ an end of $e$, where a loop is counted with multiplicity two, in two ways. For a fixed vertex $v$ the number of pairs is $d(v)$ by the definition, so the total is $\sum_v d(v)$. For a fixed edge $e$ the number is $2$: an edge with two ends has two pairs, and a loop has one end with multiplicity two. So the total is $2m$. For the second claim let $A$ be the set of vertices of odd degree and $B$ the others. Then $\sum_{v \in A} d(v) = 2m - \sum_{v \in B} d(v)$ is even. A sum of $|A|$ odd numbers has the parity of $|A|$, so $|A|$ is even. $\square$
+*Proof.* Count the pairs $(v, e)$ with $v$ an end of $e$, where a loop is counted with multiplicity two, in two ways. For a fixed vertex $v$ the number of pairs is $d(v)$ by the definition, so the total is $\sum_v d(v)$. For a fixed edge $e$ the number is $2$: an edge with two ends has two pairs, and a loop has one end with multiplicity two. So the total is $2m$. For the second claim let $A$ be the set of vertices of odd degree and $B$ the others. Then $\sum_{v \in A} d(v) = 2m - \sum_{v \in B} d(v)$ is even. A sum of $|A|$ odd numbers has the parity of $|A|$, so $|A|$ is even. $\square$
 
-**Example P8.1.31.** The graph $K_{2,3}$ has the degrees $3, 3$ on the side of two and $2, 2, 2$ on the side of three. The sum is $12 = 2 \cdot 6$, and the six edges agree with $mn = 6$. No vertex has odd degree except the two of degree $3$, an even number.
+**Example P8.1.31.** The graph $K_{2,3}$ has degrees $3, 3$ on the side of two and $2, 2, 2$ on the side of three. The sum is $12 = 2 \cdot 6$, and the six edges agree with $mn = 6$. No vertex has odd degree except the two of degree $3$, an even number.
 
 The lemma is a necessary condition on a list of degrees, but not a sufficient one.
 
-**Example P8.1.32.** No simple graph has the degrees $(3, 3, 3, 1)$. The sum is $10$, even, so the lemma allows it, but three vertices of degree $3$ in a graph of four vertices are adjacent to all others, so the fourth vertex has degree at least $3$. A graph with degrees $(3, 2, 2)$ does not exist, since the sum is $7$, odd.
+**Example P8.1.32.** No simple graph has degrees $(3, 3, 3, 1)$. The sum is $10$, even, so the lemma allows it, but three vertices of degree $3$ in a graph of four vertices are adjacent to all others, so the fourth vertex has degree at least $3$. A graph with degrees $(3, 2, 2)$ does not exist, since the sum is $7$, odd.
 
 To speak of the list of degrees of a graph without regard to the order of its vertices, sort it.
 
@@ -58,7 +58,7 @@ Lean: not yet stated in this form. The nearest result in Mathlib is `SimpleGraph
 
 **Example P8.1.37.** In $H$ the vertices $1$, $2$ and $4$ all have degree $2$. The proposition promises one pair, and here three vertices share a degree.
 
-**Example P8.1.38.** One equal pair can be all there is. For $n = 2, \dots, 6$, listing all graphs shows that exactly two classes have only one pair of equal degrees. For $n = 4$ one class is the triangle with a pendant edge, with the degrees $(3, 2, 2, 1)$, and the other is its complement, a path with two edges and an isolated vertex, with the degrees $(2, 1, 1, 0)$. Exercise 1.2-5 asks for a proof.
+**Example P8.1.38.** One equal pair can be all there is. For $n = 2, \dots, 6$, listing all graphs shows that exactly two classes have only one pair of equal degrees. For $n = 4$ one class is the triangle with a pendant edge, with degrees $(3, 2, 2, 1)$, and the other is its complement, a path with two edges and an isolated vertex, with degrees $(2, 1, 1, 0)$. Exercise 1.2-5 asks for a proof.
 
 ### Proof
 
@@ -82,7 +82,7 @@ Now delete the edges $v_1 v_j$ and $v_i w$ and add the edges $v_1 v_i$ and $v_j 
 
 The theorem is an algorithm: sort, delete $d_1$, subtract $1$ from the next $d_1$ entries, repeat. The list is graphical if and only if the process ends with the empty list or a list of zeros, and it is not graphical if an entry becomes negative or if some $d_1 > n - 1$.
 
-**Example P8.1.40.** Take $(3, 3, 2, 2, 2)$. Delete the first $3$ and subtract from the next three: $(2, 1, 1, 2)$, sorted $(2, 2, 1, 1)$. Delete $2$: $(1, 0, 1)$, sorted $(1, 1, 0)$. Delete $1$: $(0, 0)$. The list is graphical. Reading the steps backward builds a graph on the vertices $1, \dots, 5$, named in the order of the list: the first step joins $1$ to $2, 3, 4$, the second joins $2$ to $5$ and $3$, and the third joins $5$ to $4$. The graph has the edges $12, 13, 14, 23, 25, 45$. It has a triangle, so it is not $K_{2,3}$, which also has the degrees $(3, 3, 2, 2, 2)$. A list can have several graphs.
+**Example P8.1.40.** Take $(3, 3, 2, 2, 2)$. Delete the first $3$ and subtract from the next three: $(2, 1, 1, 2)$, sorted $(2, 2, 1, 1)$. Delete $2$: $(1, 0, 1)$, sorted $(1, 1, 0)$. Delete $1$: $(0, 0)$. The list is graphical. Reading the steps backward builds a graph on the vertices $1, \dots, 5$, named in the order of the list: the first step joins $1$ to $2, 3, 4$, the second joins $2$ to $5$ and $3$, and the third joins $5$ to $4$. The graph has edges $12, 13, 14, 23, 25, 45$. It has a triangle, so it is not $K_{2,3}$, which also has degrees $(3, 3, 2, 2, 2)$. A list can have several graphs.
 
 **Example P8.1.41.** Take $(4, 4, 3, 2, 1)$, whose sum $14$ is even, so the parity test passes. Delete $4$ and subtract from the next four: $(3, 2, 1, 0)$. Delete $3$ and subtract from the next three: $(1, 0, -1)$. An entry is negative, so the list is not graphical. Among the non-increasing lists of $n$ entries between $0$ and $n - 1$, for $n = 1, \dots, 7$, the test accepts $1, 2, 4, 11, 31, 102, 342$ lists, and these are exactly the numbers of different degree sequences of simple graphs found by listing all graphs on $n$ vertices.
 

@@ -40,7 +40,7 @@ Two small graphs serve for the whole chapter: $M$ shows what the general definit
 
 Local questions, such as how many edges meet a vertex, need words for the relation between a vertex and the edges and vertices near it.
 
-**Definition P8.1.4 (adjacent, incident, neighbour).** An edge $e$ is *incident* with each of its ends. Two vertices $u \ne v$ are *adjacent* when some edge has the ends $u$ and $v$. Then $v$ is a *neighbour* of $u$. The set of the neighbours of $u$ is $N(u)$.
+**Definition P8.1.4 (adjacent, incident, neighbour).** An edge $e$ is *incident* with each of its ends. Two vertices $u \ne v$ are *adjacent* when some edge has ends $u$ and $v$. Then $v$ is a *neighbour* of $u$. The set of the neighbours of $u$ is $N(u)$.
 
 **Example P8.1.5.** In $H$ the neighbours are $N(1) = \{2, 3\}$, $N(3) = \{1, 2, 4\}$ and $N(5) = \{4\}$. The vertices $1$ and $4$ are not adjacent.
 
@@ -52,13 +52,13 @@ Proofs often delete part of a graph and look at what is left, and the next defin
 
 A subgraph may leave out edges that join vertices it keeps, and an induced subgraph may not; the first example shows the difference.
 
-**Example P8.1.8.** Take $S = \{1, 2, 3\}$ in $H$. The induced subgraph $H[S]$ has the edges $12, 13, 23$, a triangle. The graph with $V = \{1, 2, 3\}$ and $E = \{12, 13\}$ is a subgraph of $H$ but it is not induced, because $23$ is an edge of $H$ with both ends in $S$.
+**Example P8.1.8.** Take $S = \{1, 2, 3\}$ in $H$. The induced subgraph $H[S]$ has edges $12, 13, 23$, a triangle. The graph with $V = \{1, 2, 3\}$ and $E = \{12, 13\}$ is a subgraph of $H$ but it is not induced, because $23$ is an edge of $H$ with both ends in $S$.
 
-**Example P8.1.9.** $H - 3$ has the vertices $1, 2, 4, 5$ and the edges $12$ and $45$. $H - \{13, 23\}$ is a spanning subgraph with the edges $12, 34, 45$. It is a path $3, 4, 5$ and an edge $12$.
+**Example P8.1.9.** $H - 3$ has vertices $1, 2, 4, 5$ and edges $12$ and $45$. $H - \{13, 23\}$ is a spanning subgraph with edges $12, 34, 45$. It is a path $3, 4, 5$ and an edge $12$.
 
 Four families of simple graphs serve as test cases throughout.
 
-**Definition P8.1.10 (some families of simple graphs).** For $n \ge 1$ let $K_n$, the *complete graph*, have the vertices $1, \dots, n$ and all the $\binom{n}{2}$ edges $ij$ with $i < j$. For $n \ge 1$ let the *path* $P_n$ have the vertices $1, \dots, n$ and the edges $i(i+1)$ for $1 \le i < n$. For $n \ge 3$ let the *cycle* $C_n$ have the edges of $P_n$ and the edge $1n$. For $m, n \ge 1$ let the *complete bipartite graph* $K_{m,n}$ have the vertices $a_1, \dots, a_m, b_1, \dots, b_n$ and all the edges $a_i b_j$.
+**Definition P8.1.10 (some families of simple graphs).** For $n \ge 1$ let $K_n$, the *complete graph*, have vertices $1, \dots, n$ and all the $\binom{n}{2}$ edges $ij$ with $i < j$. For $n \ge 1$ let the *path* $P_n$ have vertices $1, \dots, n$ and edges $i(i+1)$ for $1 \le i < n$. For $n \ge 3$ let the *cycle* $C_n$ have the edges of $P_n$ and the edge $1n$. For $m, n \ge 1$ let the *complete bipartite graph* $K_{m,n}$ have vertices $a_1, \dots, a_m, b_1, \dots, b_n$ and all the edges $a_i b_j$.
 
 Lean: Mathlib `SimpleGraph.completeGraph`, written `⊤`, `SimpleGraph.pathGraph n`, `SimpleGraph.cycleGraph n` and `SimpleGraph.completeBipartiteGraph V W` (defined in Mathlib).
 
@@ -84,7 +84,7 @@ The first use of these families is to count their edges, and the same kind of co
 
 Lean: `SimpleGraph.card_edgeFinset_top_eq_card_choose_two` for the first claim, and `SimpleGraph.card_edgeFinset_le_card_choose_two` for the bound $m \le \binom{n}{2}$ of a simple graph (proved in Mathlib).
 
-*Proof.* Each count is a count of subsets or pairs. An edge of $K_n$ is a two-element subset of $\{1, \dots, n\}$, and there are $\binom{n}{2}$ of them. The path has the edges $i(i+1)$ for $i = 1, \dots, n-1$. The cycle $C_n$ has one more edge, $1n$, which is not an edge of $P_n$ when $n \ge 3$. The edges of $K_{m,n}$ are the pairs $(a_i, b_j)$, which are $m \cdot n$ in number. A simple graph on the set $\{1, \dots, n\}$ is a subset of the set of the $\binom{n}{2}$ pairs, and a set with $N$ elements has $2^N$ subsets. $\square$
+*Proof.* Each count is a count of subsets or pairs. An edge of $K_n$ is a two-element subset of $\{1, \dots, n\}$, and there are $\binom{n}{2}$ of them. The path has edges $i(i+1)$ for $i = 1, \dots, n-1$. The cycle $C_n$ has one more edge, $1n$, which is not an edge of $P_n$ when $n \ge 3$. The edges of $K_{m,n}$ are the pairs $(a_i, b_j)$, which are $m \cdot n$ in number. A simple graph on the set $\{1, \dots, n\}$ is a subset of the set of the $\binom{n}{2}$ pairs, and a set with $N$ elements has $2^N$ subsets. $\square$
 
 **Example P8.1.14.** $K_5$ has $10$ edges. There are $2^{10} = 1024$ simple graphs on $\{1, 2, 3, 4, 5\}$.
 
@@ -104,7 +104,7 @@ Lean: Mathlib `SimpleGraph.Iso`, written `G ≃g G'` (defined in Mathlib).
 
 To show two graphs isomorphic, exhibit the bijection and compare edges.
 
-**Example P8.1.20.** Let $G'$ have the vertices $a, b, c, d, e$ and the edges $ab, ac, bc, ce, ed$. The map $1 \mapsto a$, $2 \mapsto b$, $3 \mapsto c$, $4 \mapsto e$, $5 \mapsto d$ takes the edges $12, 13, 23, 34, 45$ of $H$ to $ab, ac, bc, ce, ed$. So $H \cong G'$.
+**Example P8.1.20.** Let $G'$ have vertices $a, b, c, d, e$ and edges $ab, ac, bc, ce, ed$. The map $1 \mapsto a$, $2 \mapsto b$, $3 \mapsto c$, $4 \mapsto e$, $5 \mapsto d$ takes the edges $12, 13, 23, 34, 45$ of $H$ to $ab, ac, bc, ce, ed$. So $H \cong G'$.
 
 To show two graphs not isomorphic one needs a property that isomorphic graphs must share.
 
@@ -140,7 +140,7 @@ A property that ignores the names of the vertices cannot separate isomorphic gra
 
 Lean: not yet stated; the isomorphism is `SimpleGraph.Iso`, and the complement of a graph is `Gᶜ` (defined in Mathlib).
 
-*Proof.* The idea is that $f$ carries edges to edges and non-edges to non-edges. The bijection $f$ gives $|V| = |V'|$. It maps the edge $uv$ to the edge $f(u) f(v)$, and this map on edges is injective because $f$ is, and onto the edges of $G'$ because the inverse of an isomorphism is an isomorphism. So $|E| = |E'|$. For two different vertices $u$ and $v$, $uv$ is an edge of $\overline{G}$ if and only if $uv$ is not an edge of $G$, if and only if $f(u) f(v)$ is not an edge of $G'$, if and only if $f(u) f(v)$ is an edge of $\overline{G'}$ (the vertices $f(u)$ and $f(v)$ are different since $f$ is injective). The converse follows from $\overline{\overline{G}} = G$. $\square$
+*Proof.* An isomorphism carries edges to edges and non-edges to non-edges. The bijection $f$ gives $|V| = |V'|$. It maps the edge $uv$ to the edge $f(u) f(v)$, and this map on edges is injective because $f$ is, and onto the edges of $G'$ because the inverse of an isomorphism is an isomorphism. So $|E| = |E'|$. For two different vertices $u$ and $v$, $uv$ is an edge of $\overline{G}$ if and only if $uv$ is not an edge of $G$, if and only if $f(u) f(v)$ is not an edge of $G'$, if and only if $f(u) f(v)$ is an edge of $\overline{G'}$ (the vertices $f(u)$ and $f(v)$ are different since $f$ is injective). The converse follows from $\overline{\overline{G}} = G$. $\square$
 
 **Example P8.1.23.** Order and size cannot tell $C_6$ and $T$ apart, but their complements can. Each complement has $15 - 6 = 9$ edges. The complement of $T$ is $K_{3,3}$, which has no triangle, while the complement of $C_6$ contains the triangle $1, 3, 5$. By the proposition, this is a second way to see that $C_6 \not\cong T$.
 

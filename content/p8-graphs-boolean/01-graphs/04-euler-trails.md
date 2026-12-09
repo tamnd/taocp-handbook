@@ -14,13 +14,13 @@ reviewed_by: []
 
 ### Statement
 
-Can the edges of a graph be traced in one pass, each exactly once? This is the oldest question of graph theory, and Euler answered it with a test on the degrees alone. Here a graph may have loops and parallel edges, so a walk is a list $v_0, e_1, v_1, \dots, e_k, v_k$ in which the edge $e_i$ has the ends $v_{i-1}$ and $v_i$. A *trail* is a walk in which no edge occurs twice. The results of Sections 1.1 and 1.3 on trails carry over to this form with the same proofs.
+Can the edges of a graph be traced in one pass, each exactly once? This is the oldest question of graph theory, and Euler answered it with a test on the degrees alone. Here a graph may have loops and parallel edges, so a walk is a list $v_0, e_1, v_1, \dots, e_k, v_k$ in which the edge $e_i$ has ends $v_{i-1}$ and $v_i$. A *trail* is a walk in which no edge occurs twice. The results of Sections 1.1 and 1.3 on trails carry over to this form with the same proofs.
 
 **Definition P8.1.85 (Euler trail, Euler circuit).** An *Euler trail* of a graph $G$ is a trail that contains each edge of $G$ exactly once. An *Euler circuit* is a closed Euler trail. A graph with an Euler circuit is *Eulerian*.
 
 Lean: `SimpleGraph.Walk.IsEulerian` for simple graphs (defined in Mathlib).
 
-**Example P8.1.86.** The graph $K_{2,3}$ with the parts $\{a_1, a_2\}$ and $\{b_1, b_2, b_3\}$ has the Euler trail $a_1, b_1, a_2, b_2, a_1, b_3, a_2$. It uses the six edges $a_1b_1, b_1a_2, a_2b_2, b_2a_1, a_1b_3, b_3a_2$, each once. The trail is not closed.
+**Example P8.1.86.** The graph $K_{2,3}$, with parts $\{a_1, a_2\}$ and $\{b_1, b_2, b_3\}$, has the Euler trail $a_1, b_1, a_2, b_2, a_1, b_3, a_2$. It uses the six edges $a_1b_1, b_1a_2, a_2b_2, b_2a_1, a_1b_3, b_3a_2$, each once. The trail is not closed.
 
 **Example P8.1.87.** The triangle has the Euler circuit $1, 2, 3, 1$, and the cycle $C_n$ has the Euler circuit that goes once around. The path $P_3$ has the Euler trail $1, 2, 3$ and no Euler circuit.
 
@@ -43,11 +43,11 @@ First, $T$ is closed. Suppose $u \ne w$. By the count of the necessity part, the
 
 Second, $T$ uses all edges. Suppose some edge is not in $T$. Let $S$ be the set of vertices on $T$. If no unused edge has an end in $S$, take an edge $g$ of $T$ and an unused edge $e$. The ends of $g$ and $e$ are in one component, so a walk from an end of $g$ to an end of $e$ exists. If all its edges are in $T$, it ends at an end of $e$ that lies in $S$, which contradicts the assumption. Otherwise follow it until the first edge that is not in $T$. Its first end is reached by edges of $T$, or it is the start, so it lies in $S$. This contradicts the assumption as well. So there is an unused edge $e$ with an end $x \in S$. The trail $T$ is closed, so it can be rotated to start and end at $x$, a closed trail $T'$ of the same length. Then $T'$ followed by $e$ is longer than $T$, a contradiction. So $T$ uses all edges, and it is an Euler circuit.
 
-For the second claim, let $u$ and $v$ be the two vertices of odd degree, and add a new edge $f$ with the ends $u$ and $v$. In $G + f$ all degrees are even and all edges lie in one component, so $G + f$ has an Euler circuit by the first claim. The edge $f$ occurs once in it. Cut the circuit at $f$: the part that follows $f$ is a trail that starts at one end of $f$, ends at the other end, and contains each edge of $G$ once. It is an Euler trail of $G$ from $u$ to $v$ or from $v$ to $u$. It is not closed, since $u \ne v$. $\square$
+For the second claim, let $u$ and $v$ be the two vertices of odd degree, and add a new edge $f$ with ends $u$ and $v$. In $G + f$ all degrees are even and all edges lie in one component, so $G + f$ has an Euler circuit by the first claim. The edge $f$ occurs once in it. Cut the circuit at $f$: the part that follows $f$ is a trail that starts at one end of $f$, ends at the other end, and contains each edge of $G$ once. It is an Euler trail of $G$ from $u$ to $v$ or from $v$ to $u$. It is not closed, since $u \ne v$. $\square$
 
 **Example P8.1.89.** The graph $K_5$ has all degrees $4$, so it has Euler circuits. Counted as cyclic lists of edges, with a list and its reverse counted as one circuit, they number $132$.
 
-**Example P8.1.90.** The graph of Königsberg, in the form of a multigraph with the four land areas $A, B, C, D$ and the seven bridges $AB, AB, AC, AC, AD, BD, CD$, has the degrees $d(A) = 5$, $d(B) = d(C) = d(D) = 3$. Four vertices have odd degree, so it has no Euler trail, closed or not.
+**Example P8.1.90.** The graph of Königsberg, in the form of a multigraph with the four land areas $A, B, C, D$ and the seven bridges $AB, AB, AC, AC, AD, BD, CD$, has degrees $d(A) = 5$, $d(B) = d(C) = d(D) = 3$. Four vertices have odd degree, so it has no Euler trail, closed or not.
 
 The multigraph has the following table of edges.
 
@@ -67,7 +67,7 @@ Lean: not yet stated in Mathlib.
 
 *Proof.* Apply the theorem to each component that has an edge: each has an Euler circuit, a closed trail. For a simple graph, split a closed trail at a repeated vertex into two shorter closed trails, as in the lemma on odd closed walks of Section 1.3, until no vertex repeats. A closed trail of a simple graph has length at least $3$, since it has no loop and uses no edge twice, so a closed trail with distinct vertices is a cycle. $\square$
 
-**Example P8.1.92.** The graph $B$ with the edges $12, 13, 23, 34, 35, 45, 15, 16, 56$ has the degrees $4, 2, 4, 2, 4, 2$. It splits into the cycles $1, 2, 3, 1$ and $3, 4, 5, 3$ and $1, 5, 6, 1$.
+**Example P8.1.92.** The graph $B$ with edges $12, 13, 23, 34, 35, 45, 15, 16, 56$ has degrees $4, 2, 4, 2, 4, 2$. It splits into the cycles $1, 2, 3, 1$ and $3, 4, 5, 3$ and $1, 5, 6, 1$.
 
 The graph $B$ has the following table of neighbours.
 
@@ -92,7 +92,7 @@ Lean: not yet stated.
 2. While $p$ is a position of $T$: let $x$ be the vertex at $p$. If $x$ has an unused edge, build a closed trail $C$ from $x$ to $x$ as follows: let $y = x$, and repeat: take an unused edge at $y$ to a vertex $z$ (the unused edge with the smallest $z$, to be definite), mark the edge used, and let $y = z$, until $y = x$ again. Replace the one entry $x$ at position $p$ of $T$ by the list $C$. In any case move $p$ to the next position.
 3. Output $T$.
 
-The idea is that each pass of step 2 takes a closed trail out of the unused edges and inserts it into the circuit at a vertex that the circuit already visits.
+Each pass of step 2 takes a closed trail out of the unused edges and inserts it into the circuit at a vertex that the circuit already visits.
 
 For the graph $B$ above and $s = 1$ the rule takes the smallest neighbour first, and the run is as follows.
 

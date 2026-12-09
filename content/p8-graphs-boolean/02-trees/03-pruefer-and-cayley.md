@@ -22,7 +22,7 @@ The code deletes leaves one at a time and writes down only their neighbours; the
 
 Lean: not yet defined in Mathlib.
 
-**Example P8.2.42.** The tree $T$ of Section 2.1 has the edges $14, 24, 34, 45, 56, 67, 68$. The code is computed as follows.
+**Example P8.2.42.** The tree $T$ of Section 2.1 has edges $14, 24, 34, 45, 56, 67, 68$. The code is computed as follows.
 
 | step | smallest leaf | neighbour written | tree left |
 |---|---|---|---|
@@ -95,7 +95,7 @@ D3. Two vertices have $c = 1$. Output the edge between them.
 | 5 | 7 | 7 5 | $c(5) = 1$ |
 | 6 | 5 | 5 2 | $c(2) = 1$ |
 
-At the end $c(2) = c(8) = 1$ and the last edge is $28$. The tree has the edges $34, 36, 13, 15, 57, 25, 28$. Encoding this tree again gives $3, 3, 1, 5, 5, 2$.
+At the end $c(2) = c(8) = 1$ and the last edge is $28$. The tree has edges $34, 36, 13, 15, 57, 25, 28$. Encoding this tree again gives $3, 3, 1, 5, 5, 2$.
 
 Algorithm D takes $O(n^2)$ steps if each smallest vertex is searched from the start. A single pointer $p$ that moves up gives $O(n)$: when the decrease makes $c(w_i) = 1$ for a vertex $w_i < p$, that vertex is smaller than all other vertices with $c = 1$, since the vertices below $p$ with $c = 1$ were used already, so it is the next vertex taken without a search. The same trick makes the encoding take $O(n)$ steps.
 

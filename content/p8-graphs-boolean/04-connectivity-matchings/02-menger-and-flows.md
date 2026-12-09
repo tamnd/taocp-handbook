@@ -20,7 +20,7 @@ Two towns are joined by roads. A closed road or a closed town breaks one route, 
 
 Lean: not yet defined in Mathlib.
 
-**Example P8.4.17.** The network $N$ has the vertices $s, a, b, c, t$ and the seven arcs below. The list gives each arc with its capacity.
+**Example P8.4.17.** The network $N$ has vertices $s, a, b, c, t$ and the seven arcs below. The list gives each arc with its capacity.
 
 | arc | $sa$ | $sb$ | $sc$ | $at$ | $bt$ | $ca$ | $ct$ |
 |---|---|---|---|---|---|---|---|
@@ -28,7 +28,7 @@ Lean: not yet defined in Mathlib.
 
 The function with $f(sb) = f(bt) = 3$ and $0$ on the other arcs is a flow of value $3$: the vertex $b$ has $3$ in and $3$ out, and $a$ and $c$ have nothing. The function with $f(sc) = f(ca) = f(at) = 1$ and $0$ elsewhere is a flow of value $1$. The function with $f(sa) = 2$ and $f(at) = 1$ and $0$ elsewhere is not a flow, since $a$ has $2$ in and $1$ out.
 
-**Example P8.4.18.** The network $M$ has the vertices $s, a, b, t$ and the arcs $sa$ with capacity $2$, $sb$ with $1$, $ab$ with $1$, $at$ with $1$ and $bt$ with $2$. The flow with $f(sa) = 2$, $f(sb) = 1$, $f(ab) = 1$, $f(at) = 1$, $f(bt) = 2$ carries the full capacity on each of the five arcs. Its value is $2 + 1 = 3$.
+**Example P8.4.18.** The network $M$ has vertices $s, a, b, t$ and arcs $sa$ with capacity $2$, $sb$ with $1$, $ab$ with $1$, $at$ with $1$ and $bt$ with $2$. The flow with $f(sa) = 2$, $f(sb) = 1$, $f(ab) = 1$, $f(at) = 1$, $f(bt) = 2$ carries the full capacity on each of the five arcs. Its value is $2 + 1 = 3$.
 
 A flow splits a network into two sides at any place where the sink is cut off from the source.
 
@@ -164,7 +164,7 @@ First, $f$ has only the values $0$ and $1$. Each arc from an edge has at least o
 
 By the theorem of max-flow min-cut there is a cut $S$ with $c(S) = k$. The set $S_0 = \{x\} \cup \{v^- : v \ne x, y\}$ is a cut. The arcs that start at $x$ end at vertices $v^-$ in $S_0$, since $x$ is not adjacent to $y$, and the only arc that starts at $v^-$ is its vertex arc, which ends at $v^+ \notin S_0$. So exactly the $n - 2$ vertex arcs leave $S_0$, and $c(S_0) = n - 2$. So the least cut has $k \le n - 2 < n$. A cut of capacity below $n$ contains no edge arc. So the arcs that leave $S$ are vertex arcs, those of the $k$ vertices of a set $W$. Suppose that $G - W$ has a path $x, v_1, \dots, v_m, y$. In $N$ it gives the path $x, v_1^-, v_1^+, \dots, v_m^-, v_m^+, y$, which starts in $S$ and ends outside $S$, so it has an arc that leaves $S$. This arc is a vertex arc of a vertex of $W$ and it lies on the path, which contradicts that the $v_i$ are not in $W$. So $W$ meets every path, and the least size of a separating set is at most $k$. As $G$ has $k$ paths without common inner vertices, the first paragraph closes the chain of inequalities, and the two numbers are equal. $\square$
 
-**Example P8.4.40.** Let $G$ have the vertices $x, y, 1, 2, 3, 4$ and the edges $x1, x2, 12, 13, 23, 24, 3y, 4y$. It has $7$ paths from $x$ to $y$. The paths $x, 1, 3, y$ and $x, 2, 4, y$ share no inner vertex, and no three paths can, since each path ends with the edge $3y$ or $4y$. The set $W = \{3, 4\}$ meets every path, so the largest number of paths and the least size of a set $W$ are both $2$. For edges the same two paths are edge-disjoint, and the two edges $3y$ and $4y$ separate $y$, so the number is $2$ again.
+**Example P8.4.40.** Let $G$ have vertices $x, y, 1, 2, 3, 4$ and edges $x1, x2, 12, 13, 23, 24, 3y, 4y$. It has $7$ paths from $x$ to $y$. The paths $x, 1, 3, y$ and $x, 2, 4, y$ share no inner vertex, and no three paths can, since each path ends with the edge $3y$ or $4y$. The set $W = \{3, 4\}$ meets every path, so the largest number of paths and the least size of a set $W$ are both $2$. For edges the same two paths are edge-disjoint, and the two edges $3y$ and $4y$ separate $y$, so the number is $2$ again.
 
 **Example P8.4.41.** In $K_{3,3}$ with the sides $\{a_1, a_2, a_3\}$ and $\{b_1, b_2, b_3\}$ the vertices $a_1$ and $a_2$ are not adjacent. The three paths $a_1, b_i, a_2$ for $i = 1, 2, 3$ share no inner vertex, and the set $\{b_1, b_2, b_3\}$ meets all paths, so both numbers are $3$.
 
