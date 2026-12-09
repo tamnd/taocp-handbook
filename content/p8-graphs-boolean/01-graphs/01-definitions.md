@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A drawing of dots and lines leaves open what exactly is drawn: may two lines join the same pair of dots, may a line join a dot to itself? Every later count depends on the answer, so the definition settles it once. All sets in P8 are finite.
+A drawing of dots and lines leaves open what exactly is drawn: may two lines join the same pair of dots, may a line join a dot to itself? Every later count depends on the answer, so the definition settles it. All sets in P8 are finite.
 
 **Definition P8.1.1 (graph).** A *graph* $G$ has a finite set $V$ of *vertices*, a finite set $E$ of *edges*, and for each edge $e$ a set $\operatorname{ends}(e)$ of one or two vertices, the *ends* of $e$. An edge with one end is a *loop*. Two edges with the same ends are *parallel*. A graph with no loop and no parallel edges is *simple*. In a simple graph an edge is determined by its two ends, so a simple graph is a pair $(V, E)$ where $E$ is a set of two-element subsets of $V$. The edge with ends $u$ and $v$ is written $uv$. The numbers $n = |V|$ and $m = |E|$ are the *order* and the *size* of $G$.
 
@@ -78,7 +78,7 @@ The drawing of $K_{2,3}$ shows only some of the six edges, so here is its table.
 
 **Example P8.1.12.** $P_1$ is one vertex with no edge, $P_2$ is one edge and $P_3$ is the path $1, 2, 3$. $C_3 = K_3$ is the triangle. Each $K_{1,n}$, called a *star*, has a centre $a_1$ joined to $n$ other vertices.
 
-The first use of these families is to count their edges; the last count, of all simple graphs on a vertex set, leads to the question of isomorphism.
+The first use of these families is to count their edges, and the same kind of count gives the number of all simple graphs on a vertex set.
 
 **Proposition P8.1.13 (sizes).** The graph $K_n$ has $\binom{n}{2}$ edges, $P_n$ has $n - 1$, $C_n$ has $n$ and $K_{m,n}$ has $mn$. The number of simple graphs on the vertex set $\{1, \dots, n\}$ is $2^{\binom{n}{2}}$.
 
@@ -90,7 +90,7 @@ Lean: `SimpleGraph.card_edgeFinset_top_eq_card_choose_two` for the first claim, 
 
 **Example P8.1.15.** $K_{3,4}$ has $12$ edges. On the set $\{1, 2, 3\}$ there are $2^3 = 8$ simple graphs: the empty graph, three graphs with one edge, three with two edges, and the triangle.
 
-The number $2^{\binom n2}$ counts graphs with named vertices, and it overcounts: two graphs may differ only in the names of their vertices. Isomorphism makes this precise. The complement, defined first, will help to tell graphs apart.
+The number $2^{\binom n2}$ counts graphs with named vertices, and it overcounts, since two graphs may differ only in the names of their vertices. Isomorphism makes this precise, and the complement, defined first, will help to tell graphs apart.
 
 **Definition P8.1.16 (complement).** The *complement* $\overline{G}$ of a simple graph $G$ has the same vertices as $G$, and two vertices are adjacent in $\overline{G}$ exactly when they are different and not adjacent in $G$.
 
@@ -106,7 +106,7 @@ To show two graphs isomorphic, exhibit the bijection and compare edges.
 
 **Example P8.1.20.** Let $G'$ have the vertices $a, b, c, d, e$ and the edges $ab, ac, bc, ce, ed$. The map $1 \mapsto a$, $2 \mapsto b$, $3 \mapsto c$, $4 \mapsto e$, $5 \mapsto d$ takes the edges $12, 13, 23, 34, 45$ of $H$ to $ab, ac, bc, ce, ed$. So $H \cong G'$.
 
-To show two graphs not isomorphic one needs a property that isomorphic graphs must share. Order and size are the first candidates, but they are not enough.
+To show two graphs not isomorphic one needs a property that isomorphic graphs must share.
 
 **Example P8.1.21.** Equal order and equal size do not make two graphs isomorphic. The graph $C_6$ and the graph $T$ with two disjoint triangles $\{1,2,3\}$ and $\{4,5,6\}$ both have $6$ vertices and $6$ edges. They are not isomorphic: $T$ has a triangle and $C_6$ has none, and an isomorphism maps triangles to triangles.
 
@@ -142,7 +142,7 @@ Lean: not yet stated; the isomorphism is `SimpleGraph.Iso`, and the complement o
 
 *Proof.* The idea is that $f$ carries edges to edges and non-edges to non-edges. The bijection $f$ gives $|V| = |V'|$. It maps the edge $uv$ to the edge $f(u) f(v)$, and this map on edges is injective because $f$ is, and onto the edges of $G'$ because the inverse of an isomorphism is an isomorphism. So $|E| = |E'|$. For two different vertices $u$ and $v$, $uv$ is an edge of $\overline{G}$ if and only if $uv$ is not an edge of $G$, if and only if $f(u) f(v)$ is not an edge of $G'$, if and only if $f(u) f(v)$ is an edge of $\overline{G'}$ (the vertices $f(u)$ and $f(v)$ are different since $f$ is injective). The converse follows from $\overline{\overline{G}} = G$. $\square$
 
-**Example P8.1.23.** The graphs $C_6$ and $T$ above have the same order and size, so these two invariants cannot tell them apart, but the complements can. Each complement has $15 - 6 = 9$ edges. The complement of $T$ is $K_{3,3}$, which has no triangle, while the complement of $C_6$ contains the triangle $1, 3, 5$. By the proposition, this is a second way to see that $C_6 \not\cong T$.
+**Example P8.1.23.** Order and size cannot tell $C_6$ and $T$ apart, but their complements can. Each complement has $15 - 6 = 9$ edges. The complement of $T$ is $K_{3,3}$, which has no triangle, while the complement of $C_6$ contains the triangle $1, 3, 5$. By the proposition, this is a second way to see that $C_6 \not\cong T$.
 
 ### Examples
 

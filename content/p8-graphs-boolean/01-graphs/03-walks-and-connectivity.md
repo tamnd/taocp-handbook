@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-Many questions on graphs ask whether one can get from one vertex to another along edges, how short the way can be, or how many ways there are. In a simple graph such a way, a walk, is a list of vertices, and this section follows what walks tell about a graph: they split it into components, force a connected graph on $n$ vertices to have at least $n - 1$ edges, decide when the vertices fall into two groups, and are counted by the powers of a matrix.
+Many questions on graphs ask whether one can get from one vertex to another along edges, how short the way can be, or how many ways there are. In a simple graph such a way, a walk, is a list of vertices. Walks split a graph into components, force a connected graph on $n$ vertices to have at least $n - 1$ edges, decide when the vertices fall into two groups, and are counted by the powers of a matrix.
 
 **Definition P8.1.52 (walk, trail, path, cycle).** A *walk* of length $k \ge 0$ from $u$ to $v$ in a simple graph is a list of vertices $v_0, v_1, \dots, v_k$ with $v_0 = u$, $v_k = v$, and $v_{i-1} v_i$ an edge for $1 \le i \le k$. A walk is *closed* when $u = v$. A *trail* is a walk in which no edge occurs twice. A *path* is a walk in which no vertex occurs twice. A *cycle* is a closed walk of length $k \ge 3$ in which the vertices $v_0, \dots, v_{k-1}$ are different. A cycle of odd length is *odd*.
 
@@ -66,7 +66,7 @@ Lean: `SimpleGraph.Reachable.refl`, `SimpleGraph.Reachable.symm` and `SimpleGrap
 
 **Example P8.1.61.** The graph with $V = \{1, 2, 3, 4, 5, 6\}$ and $E = \{12, 23, 45\}$ has the classes $\{1, 2, 3\}$, $\{4, 5\}$ and $\{6\}$, so $c = 3$. The vertex $6$ is a component of its own.
 
-Joining vertices into pieces costs edges, and the next theorem counts the cost.
+Holding vertices together costs edges, and the next theorem counts the cost.
 
 **Theorem P8.1.62 (edges and components).** A simple graph with $n$ vertices, $m$ edges and $c$ components satisfies $m \ge n - c$. In particular a connected graph has at least $n - 1$ edges.
 
@@ -89,7 +89,7 @@ Lean: `SimpleGraph.Connected.card_vert_le_card_edgeSet_add_one` for the connecte
 
 For $n = 3$ the four connected graphs are the three labelled paths $P_3$ (the middle vertex may be $1$, $2$ or $3$) and the triangle. Each of them has at least $n - 1 = 2$ edges, as the theorem says.
 
-A path has a leaf at each end, so a graph in which every vertex has two edges must contain a cycle. The next proposition bounds its length.
+A graph in which every vertex has at least two neighbours must contain a cycle, and a larger minimum degree forces a longer one.
 
 **Proposition P8.1.65 (a cycle from the minimum degree).** A simple graph with $\delta(G) \ge 2$ has a cycle of length at least $\delta(G) + 1$.
 
@@ -156,7 +156,7 @@ Lean: `SimpleGraph.adjMatrix_pow_apply_eq_card_walk` (proved in Mathlib).
 
 *Proof.* Induction on $k$ works because a walk of length $k$ is a walk of length $k - 1$ followed by an edge. For $k = 0$ the power $A^0$ is the identity matrix, and there is exactly one walk of length $0$ from $u$ to $u$ and none from $u$ to another vertex. For $k \ge 1$ the matrix product gives $(A^k)_{uv} = \sum_w (A^{k-1})_{uw} A_{wv}$. A walk of length $k$ from $u$ to $v$ is a walk of length $k - 1$ from $u$ to some vertex $w$, followed by the edge $wv$. The term $(A^{k-1})_{uw} A_{wv}$ counts the walks of length $k - 1$ from $u$ to $w$ when $wv$ is an edge and $0$ otherwise. Summing over $w$ counts each walk of length $k$ once, by its last but one vertex. $\square$
 
-Closed walks of length $3$ are the shortest closed walks of a simple graph, so the matrix also counts triangles.
+In a simple graph a closed walk of length $3$ can only run around a triangle, so the matrix also counts triangles.
 
 **Corollary P8.1.79 (triangles).** The number of triangles, that is of subgraphs isomorphic to $K_3$, of a simple graph is $\operatorname{tr}(A^3) / 6$.
 

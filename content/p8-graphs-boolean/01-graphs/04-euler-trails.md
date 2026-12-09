@@ -24,7 +24,7 @@ Lean: `SimpleGraph.Walk.IsEulerian` for simple graphs (defined in Mathlib).
 
 **Example P8.1.87.** The triangle has the Euler circuit $1, 2, 3, 1$, and the cycle $C_n$ has the Euler circuit that goes once around. The path $P_3$ has the Euler trail $1, 2, 3$ and no Euler circuit.
 
-Which graphs have an Euler trail? A closed trail enters each vertex as often as it leaves it, so every degree is even; Euler's theorem says that this is also enough once the edges lie in one component.
+Which graphs have an Euler trail? An Euler circuit leaves each vertex as often as it enters it, so every degree is even; Euler's theorem says that this is also enough once the edges lie in one component, and it settles the open trails too.
 
 **Theorem P8.1.88 (Euler).** Let $G$ be a graph with at least one edge such that all edges lie in one component. Then:
 
@@ -33,17 +33,17 @@ Which graphs have an Euler trail? A closed trail enters each vertex as often as 
 
 Lean: `SimpleGraph.Walk.IsEulerian.even_degree_iff` and `SimpleGraph.Walk.IsEulerian.card_odd_degree` give the necessary conditions for a simple graph (proved in Mathlib). The sufficiency is not in Mathlib in the form of this theorem.
 
-*Proof.* The proof has three parts. Necessity is a count of edge-ends along a trail, sufficiency in the first claim uses a longest trail, and the second claim reduces to the first by adding an edge.
+*Proof.* Necessity is a count of edge-ends along the trail. Sufficiency in the first claim takes a longest trail and shows twice that if it were not an Euler circuit, an unused edge would extend it. The second claim reduces to the first by adding an edge.
 
-Necessity. Let $T = v_0, e_1, \dots, e_k, v_k$ be an Euler trail. Each occurrence $e_i$ has an end at $v_{i-1}$ and an end at $v_i$, and since $T$ uses each edge once, every edge-end of $G$ is counted exactly once in this way. A position $j$ with $0 < j < k$ takes the two edge-ends of $e_j$ and $e_{j+1}$ at $v_j$. The positions $0$ and $k$ take one edge-end each. So for each vertex $x$, $d(x) = 2 \cdot \#\{0 < j < k : v_j = x\} + [x = v_0] + [x = v_k]$. If $T$ is closed, $v_0 = v_k$ and the last two terms are $2$ at $v_0$ and $0$ elsewhere, so each degree is even. If $T$ is not closed, the last two terms are $1$ at each of $v_0$ and $v_k$ and $0$ elsewhere, so exactly these two vertices have odd degree.
+For necessity, let $T = v_0, e_1, \dots, e_k, v_k$ be an Euler trail. Each occurrence $e_i$ has an end at $v_{i-1}$ and an end at $v_i$, and since $T$ uses each edge once, every edge-end of $G$ is counted exactly once in this way. A position $j$ with $0 < j < k$ takes the two edge-ends of $e_j$ and $e_{j+1}$ at $v_j$. The positions $0$ and $k$ take one edge-end each. So for each vertex $x$, $d(x) = 2 \cdot \#\{0 < j < k : v_j = x\} + [x = v_0] + [x = v_k]$. If $T$ is closed, $v_0 = v_k$ and the last two terms are $2$ at $v_0$ and $0$ elsewhere, so each degree is even. If $T$ is not closed, the last two terms are $1$ at each of $v_0$ and $v_k$ and $0$ elsewhere, so exactly these two vertices have odd degree.
 
-Sufficiency in the first claim. A trail of greatest length cannot stop early, because an unused edge would extend it; this is the idea, and it is used twice. Let all degrees be even, and among the trails of $G$ take a trail $T$ of the greatest length, from $u$ to $w$. It has at least one edge, since $G$ has an edge.
+For sufficiency in the first claim, let all degrees be even, and among the trails of $G$ take a trail $T$ of the greatest length, from $u$ to $w$. It has at least one edge, since $G$ has an edge.
 
 First, $T$ is closed. Suppose $u \ne w$. By the count of the necessity part, the number of edge-ends of $T$ at $w$ is odd, and $d(w)$ is even, so some edge $f$ at $w$ is not in $T$. Then $T$ followed by $f$ is a longer trail, which is a contradiction. So $u = w$.
 
 Second, $T$ uses all edges. Suppose some edge is not in $T$. Let $S$ be the set of vertices on $T$. If no unused edge has an end in $S$, take an edge $g$ of $T$ and an unused edge $e$. The ends of $g$ and $e$ are in one component, so a walk from an end of $g$ to an end of $e$ exists. If all its edges are in $T$, it ends at an end of $e$ that lies in $S$, which contradicts the assumption. Otherwise follow it until the first edge that is not in $T$. Its first end is reached by edges of $T$, or it is the start, so it lies in $S$. This contradicts the assumption as well. So there is an unused edge $e$ with an end $x \in S$. The trail $T$ is closed, so it can be rotated to start and end at $x$, a closed trail $T'$ of the same length. Then $T'$ followed by $e$ is longer than $T$, a contradiction. So $T$ uses all edges, and it is an Euler circuit.
 
-The second claim. Adding one edge reduces it to the first. Let $u$ and $v$ be the two vertices of odd degree. Add a new edge $f$ with the ends $u$ and $v$. In $G + f$ all degrees are even and all edges lie in one component, so $G + f$ has an Euler circuit by the first claim. The edge $f$ occurs once in it. Cut the circuit at $f$: the part that follows $f$ is a trail that starts at one end of $f$, ends at the other end, and contains each edge of $G$ once. It is an Euler trail of $G$ from $u$ to $v$ or from $v$ to $u$. It is not closed, since $u \ne v$. $\square$
+For the second claim, let $u$ and $v$ be the two vertices of odd degree, and add a new edge $f$ with the ends $u$ and $v$. In $G + f$ all degrees are even and all edges lie in one component, so $G + f$ has an Euler circuit by the first claim. The edge $f$ occurs once in it. Cut the circuit at $f$: the part that follows $f$ is a trail that starts at one end of $f$, ends at the other end, and contains each edge of $G$ once. It is an Euler trail of $G$ from $u$ to $v$ or from $v$ to $u$. It is not closed, since $u \ne v$. $\square$
 
 **Example P8.1.89.** The graph $K_5$ has all degrees $4$, so it has Euler circuits. Counted as cyclic lists of edges, with a list and its reverse counted as one circuit, they number $132$.
 

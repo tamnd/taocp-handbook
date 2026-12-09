@@ -26,7 +26,7 @@ A loop counts twice so that the double count of the next theorem holds without e
 
 **Example P8.1.29.** In the graph $M$ of Section 1.1, the vertex $a$ has the edges $e_1, e_2$, so $d(a) = 2$. The vertex $b$ has $e_1, e_2, e_3$, so $d(b) = 3$. The vertex $c$ has $e_3$ and the loop $e_4$, which counts twice, so $d(c) = 3$. The sum is $8 = 2 \cdot 4$.
 
-In both graphs the degrees add up to twice the number of edges. This holds for every graph, and it has a consequence about parity that restricts which lists can be degree lists.
+In both graphs the degrees add up to twice the number of edges, and this holds for every graph.
 
 **Theorem P8.1.30 (the handshake lemma).** For each graph $G$ with $m$ edges, $\sum_{v \in V} d(v) = 2m$. So the number of vertices of odd degree is even.
 
@@ -36,7 +36,7 @@ Lean: `SimpleGraph.sum_degrees_eq_twice_card_edges` and `SimpleGraph.even_card_o
 
 **Example P8.1.31.** The graph $K_{2,3}$ has the degrees $3, 3$ on the side of two and $2, 2, 2$ on the side of three. The sum is $12 = 2 \cdot 6$, and the six edges agree with $mn = 6$. No vertex has odd degree except the two of degree $3$, an even number.
 
-The lemma is a necessary condition on a list of degrees. The next example shows that it is not sufficient.
+The lemma is a necessary condition on a list of degrees, but not a sufficient one.
 
 **Example P8.1.32.** No simple graph has the degrees $(3, 3, 3, 1)$. The sum is $10$, even, so the lemma allows it, but three vertices of degree $3$ in a graph of four vertices are adjacent to all others, so the fourth vertex has degree at least $3$. A graph with degrees $(3, 2, 2)$ does not exist, since the sum is $7$, odd.
 
@@ -56,19 +56,19 @@ Lean: not yet stated in this form. The nearest result in Mathlib is `SimpleGraph
 
 *Proof.* Fewer degrees are possible than it first seems, because $0$ and $n - 1$ cannot both occur. In a simple graph with $n$ vertices each degree is in $\{0, 1, \dots, n-1\}$. A vertex of degree $0$ and a vertex of degree $n - 1$ cannot both be present: the second is adjacent to all others, including the first. So $n$ vertices have degrees in a set of $n - 1$ values, and by the pigeonhole principle two of them agree. $\square$
 
-**Example P8.1.37.** In $H$ the vertices $1$, $2$ and $4$ all have degree $2$. The proposition promises one pair, and here three vertices coincide.
+**Example P8.1.37.** In $H$ the vertices $1$, $2$ and $4$ all have degree $2$. The proposition promises one pair, and here three vertices share a degree.
 
 **Example P8.1.38.** One equal pair can be all there is. For $n = 2, \dots, 6$, listing all graphs shows that exactly two classes have only one pair of equal degrees. For $n = 4$ one class is the triangle with a pendant edge, with the degrees $(3, 2, 2, 1)$, and the other is its complement, a path with two edges and an isolated vertex, with the degrees $(2, 1, 1, 0)$. Exercise 1.2-5 asks for a proof.
 
 ### Proof
 
-Which lists are graphical? The parity condition is not enough, so a test is needed that decides each list. The one below removes the vertex of largest degree, and so reduces a list of $n$ numbers to a list of $n - 1$ numbers.
+Which lists are graphical? The test below removes the vertex of largest degree, and so reduces a list of $n$ numbers to a list of $n - 1$ numbers.
 
 **Theorem P8.1.39 (Havel and Hakimi).** Let $n \ge 2$ and let $d_1 \ge \dots \ge d_n \ge 0$ be integers. Let $d_1 \le n - 1$. Let $d'$ be the list of $n - 1$ numbers $d_2 - 1, \dots, d_{d_1 + 1} - 1, d_{d_1 + 2}, \dots, d_n$. Then $(d_1, \dots, d_n)$ is graphical if and only if $d'$ is graphical. If $d_1 > n - 1$ the list is not graphical.
 
 Lean: not yet stated in Mathlib. The nearest result in Mathlib is `SimpleGraph.sum_degrees_eq_twice_card_edges`, which gives the necessary condition of an even sum.
 
-The proof has one idea: a vertex of largest degree may always be joined to the $d_1$ vertices of next largest degree. If a graph with the given degrees lacks this property, an exchange of two edges repairs it, so a graph that comes closest to the property must have it.
+The proof has one idea: a vertex of largest degree may always be joined to the $d_1$ vertices of next largest degree. If a graph with the given degrees lacks this property, an exchange of two edges brings it one step closer, so a graph that comes closest to the property must have it.
 
 *Proof.* If $d_1 > n - 1$ the vertex of degree $d_1$ needs more neighbours than the other $n - 1$ vertices, so the list is not graphical. Let $d_1 \le n - 1$ and let the vertices be $v_1, \dots, v_n$. Put $S = \{v_2, \dots, v_{d_1 + 1}\}$, the $d_1$ vertices of largest degree after $v_1$.
 
@@ -103,7 +103,7 @@ Graphs in which all degrees are equal have the simplest degree sequence and get 
 
 **Example P8.1.44.** $K_n$ is $(n-1)$-regular, $C_n$ is $2$-regular and $K_{n,n}$ is $n$-regular. The graph $Q_3$ is $3$-regular.
 
-**Example P8.1.45.** The numbers of labelled $k$-regular graphs on $\{1, \dots, n\}$ are $3$ for $(n, k) = (4, 2)$, $12$ for $(5, 2)$, $70$ for $(6, 2)$, $1$ for $(4, 3)$, $0$ for $(5, 3)$ and $70$ for $(6, 3)$, found by listing all graphs. The zero for $(5, 3)$ is the one that needs an explanation, and the theorem below gives it: $nk = 15$ is odd.
+**Example P8.1.45.** The numbers of labelled $k$-regular graphs on $\{1, \dots, n\}$ are $3$ for $(n, k) = (4, 2)$, $12$ for $(5, 2)$, $70$ for $(6, 2)$, $1$ for $(4, 3)$, $0$ for $(5, 3)$ and $70$ for $(6, 3)$, found by listing all graphs. The zero for $(5, 3)$ comes from parity, since $nk = 15$ is odd, and the theorem below shows that parity and the bound $k \le n - 1$ are the only obstacles.
 
 **Theorem P8.1.46 (existence of regular graphs).** A simple $k$-regular graph on $n$ vertices exists if and only if $0 \le k \le n - 1$ and $nk$ is even.
 
