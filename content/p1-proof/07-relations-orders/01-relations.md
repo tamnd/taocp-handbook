@@ -21,6 +21,8 @@ Lean: `Set (α × β)` or the type `α → β → Prop`; `SetRel α β` in Mathl
 
 **Example P1.7.2.** On $\{1, 2, 3, 4, 5, 6\}$ the relation "divides" is the set of pairs $(a, b)$ with $a \mid b$, and it has $14$ pairs: six with $a=1$, three with $a=2$, two with $a=3$ and one each for $4$, $5$ and $6$. The relation "$<$" on the same set has $15$ pairs. The relation "has the same parity" has $18$ pairs, nine on the odd numbers and nine on the even ones.
 
+A few properties, each a rule about pairs, tell relations apart.
+
 **Definition P1.7.3 (properties).** A relation $R$ on $A$ is
 
 - *reflexive* if $a \mathrel{R} a$ for every $a \in A$;
@@ -31,21 +33,25 @@ Lean: `Set (α × β)` or the type `α → β → Prop`; `SetRel α β` in Mathl
 
 Lean: the classes `Std.Refl`, `Std.Irrefl`, `Std.Symm` and `Std.Antisymm` (Lean core) and `IsTrans` (Mathlib), each a predicate on a relation `r : α → α → Prop`.
 
-**Example P1.7.4.** Equality is reflexive, symmetric, antisymmetric and transitive. The relation $\le$ on numbers is reflexive, antisymmetric and transitive, and it is not symmetric. The relation $<$ is irreflexive and transitive. The relation "is a divisor of" on the positive integers is reflexive, antisymmetric and transitive. On the integers (with $0$ and negatives) it is not antisymmetric, since $2 \mid -2$ and $-2 \mid 2$. The relation "differs by exactly $1$" on integers is symmetric and not transitive, since $1 \sim 2 \sim 3$ but $1 \not\sim 3$.
+**Example P1.7.4.** Equality is reflexive, symmetric, antisymmetric and transitive. The relation $\le$ on numbers is reflexive, antisymmetric and transitive, and it is not symmetric. The relation $<$ is irreflexive and transitive. The relation "is a divisor of" on the positive integers is reflexive, antisymmetric and transitive. On the integers (with $0$ and negatives) it is not antisymmetric, since $2 \mid -2$ and $-2 \mid 2$ while $2 \ne -2$. The relation "differs by exactly $1$" on integers is symmetric and not transitive, since $1 \sim 2 \sim 3$ but $1 \not\sim 3$.
 
-Antisymmetric is not the opposite of symmetric. The relation $=$ is both. The empty relation is both symmetric and antisymmetric, and it is not reflexive on a nonempty set.
+Antisymmetric is not the opposite of symmetric. The relation $=$ is both, and the empty relation is both, though on a nonempty set it is not reflexive.
 
-How many relations are there? Each pair is a yes-or-no choice, and a property such as reflexivity fixes some of the choices or ties them together.
+How many relations are there? Each pair is a yes-or-no choice, and a property such as reflexivity fixes some choices or ties them together; the count is the number of free choices.
 
 **Theorem P1.7.5 (counting relations).** On a set with $n$ elements there are $2^{n^2}$ relations, $2^{n^2 - n}$ reflexive relations and $2^{n(n+1)/2}$ symmetric relations.
 
-*Proof.* A relation is a subset of the $n^2$ pairs, and a set with $n^2$ elements has $2^{n^2}$ subsets (Chapter 4). A reflexive relation contains the $n$ pairs $(a, a)$ and is free on the other $n^2 - n$. A symmetric relation is determined by the choice, for each of the $n$ pairs $(a, a)$ and each of the $n(n - 1)/2$ unordered pairs $\{a, b\}$ with $a \ne b$, of whether it is in. These are $n + n(n - 1)/2 = n(n + 1)/2$ choices. $\square$
+*Proof.* A relation is a subset of the $n^2$ pairs, and a set with $n^2$ elements has $2^{n^2}$ subsets (Chapter 4). A reflexive relation contains the $n$ pairs $(a, a)$ and is free on the other $n^2 - n$. A symmetric relation is determined by one choice for each of the $n$ pairs $(a, a)$ and one for each of the $n(n - 1)/2$ unordered pairs $\{a, b\}$ with $a \ne b$, namely whether it is in. These are $n + n(n - 1)/2 = n(n + 1)/2$ choices. $\square$
 
 For $n = 1, 2, 3, 4$ the numbers of relations are $2, 16, 512, 65536$, of reflexive relations $1, 4, 64, 4096$, and of symmetric relations $2, 8, 64, 1024$.
 
+Relations can be turned round and chained, and chaining says what transitivity means without mentioning elements.
+
 **Definition P1.7.6 (inverse and composition).** The *inverse* of $R \subseteq A \times B$ is $R^{-1} = \{(b, a) : (a, b) \in R\}$. The *composition* of $R \subseteq A \times B$ and $S \subseteq B \times C$ is $S \circ R = \{(a, c) : \text{there is } b \text{ with } a \mathrel{R} b \text{ and } b \mathrel{S} c\}$.
 
-**Example P1.7.7.** Let $R = \{(1, 2), (2, 3)\}$ on $\{1, 2, 3\}$. Then $R \circ R = \{(1, 3)\}$ and $R^{-1} = \{(2, 1), (3, 2)\}$. Composition gives a way to say transitivity without elements: a relation $R$ is transitive iff $R \circ R \subseteq R$, because if $a \mathrel{R} b \mathrel{R} c$ then $(a, c) \in R \circ R$ and must be in $R$.
+**Example P1.7.7.** Let $R = \{(1, 2), (2, 3)\}$ on $\{1, 2, 3\}$. The only chain of two steps is $1 \to 2 \to 3$, so $R \circ R = \{(1, 3)\}$, and turning the pairs round gives $R^{-1} = \{(2, 1), (3, 2)\}$. A relation $R$ is transitive iff $R \circ R \subseteq R$, because if $a \mathrel{R} b \mathrel{R} c$ then $(a, c) \in R \circ R$ and must be in $R$.
+
+Congruence and "has the same parity" both say that two objects count as the same, and they share three properties.
 
 **Definition P1.7.8 (equivalence relation).** A relation on $A$ is an *equivalence relation* if it is reflexive, symmetric and transitive. The *class* of $a$ is $[a] = \{x \in A : x \mathrel{R} a\}$.
 
@@ -55,15 +61,21 @@ Lean: `Int.ModEq n a b` with the notation `a ≡ b [ZMOD n]`, and `Int.ModEq.ref
 
 **Example P1.7.10 (same gcd).** On $\{1, \dots, 12\}$ let $a \sim b$ iff $\gcd(a, 12) = \gcd(b, 12)$. The classes are $\{1, 5, 7, 11\}$, $\{2, 10\}$, $\{3, 9\}$, $\{4, 8\}$, $\{6\}$ and $\{12\}$, six classes, one for each divisor of $12$.
 
+The classes in both examples cover the set without overlapping, which is no accident.
+
 **Definition P1.7.11 (partition).** A *partition* of $A$ is a set of nonempty subsets of $A$, the *blocks*, that are pairwise disjoint and have union $A$.
 
 **Theorem P1.7.12 (equivalence relations and partitions).** If $R$ is an equivalence relation on $A$, the classes of $R$ form a partition of $A$. If $\mathcal P$ is a partition of $A$, then "$a$ and $b$ lie in the same block" is an equivalence relation whose classes are the blocks.
 
-*Proof.* The key point is that two classes cannot overlap without being equal, and that is where symmetry and transitivity enter. Let $R$ be an equivalence relation. Each class $[a]$ is nonempty since $a \in [a]$ by reflexivity, and the union of the classes is $A$. Two classes $[a]$ and $[b]$ are equal or disjoint. Suppose $c \in [a] \cap [b]$. Then $c \mathrel{R} a$ and $c \mathrel{R} b$, so $a \mathrel{R} b$ by symmetry and transitivity. For $x \in [a]$, $x \mathrel{R} a \mathrel{R} b$ gives $x \in [b]$, so $[a] \subseteq [b]$, and symmetrically $[b] \subseteq [a]$.
+*Proof.* The idea is that two classes cannot overlap without being equal, and that is where symmetry and transitivity enter. Let $R$ be an equivalence relation. Each class $[a]$ is nonempty since $a \in [a]$ by reflexivity, and so the union of the classes is $A$. It remains to show that two classes $[a]$ and $[b]$ are equal or disjoint. Suppose $c \in [a] \cap [b]$. Then $c \mathrel{R} a$ and $c \mathrel{R} b$, so $a \mathrel{R} b$ by symmetry and transitivity. For $x \in [a]$, $x \mathrel{R} a \mathrel{R} b$ gives $x \in [b]$, so $[a] \subseteq [b]$, and symmetrically $[b] \subseteq [a]$.
 
-Conversely let $\mathcal P$ be a partition and define $a \sim b$ iff some block contains both. It is reflexive, since each $a$ lies in a block (the union is $A$), symmetric by the definition, and transitive: if $a, b \in X$ and $b, c \in Y$ for blocks $X$ and $Y$, then $b \in X \cap Y$, so $X = Y$ (blocks are disjoint or equal), and $a, c \in X$. The class of $a$ is the block that contains $a$. $\square$
+Conversely let $\mathcal P$ be a partition and define $a \sim b$ iff some block contains both. It is reflexive, since each $a$ lies in a block (the union is $A$), and symmetric by the definition. For transitivity let $a, b \in X$ and $b, c \in Y$ for blocks $X$ and $Y$. Then $b \in X \cap Y$, so $X = Y$ (blocks are disjoint or equal), and $a, c \in X$. The class of $a$ is the block that contains $a$. $\square$
 
-**Example P1.7.13.** The number of partitions of an $n$-element set is the *Bell number* $B_n$, with $B_0, \dots, B_6 = 1, 1, 2, 5, 15, 52, 203$. So $\{1, 2, 3\}$ has $5$ equivalence relations: the three with one block of size $2$, the one with all in one block, and equality.
+So an equivalence relation and a partition are the same data, and counting one counts the other.
+
+**Example P1.7.13.** The number of partitions of an $n$-element set is the *Bell number* $B_n$, with $B_0, \dots, B_6 = 1, 1, 2, 5, 15, 52, 203$. For $\{1, 2, 3\}$ the five partitions are three with one block of size $2$, one with all in one block, and one with three singletons, which is equality. So $\{1, 2, 3\}$ has $5$ equivalence relations.
+
+A relation that is not transitive can be repaired by adding the missing pairs, and adding no more than needed gives its closure.
 
 **Definition P1.7.14 (transitive closure).** The *transitive closure* of a relation $R$ on $A$ is the smallest transitive relation $R^+$ that contains $R$. It is $R^+ = R \cup R^2 \cup R^3 \cup \cdots$ with $R^{k+1} = R \circ R^k$, and $a \mathrel{R^+} b$ iff there is a path $a = x_0 \mathrel{R} x_1 \mathrel{R} \cdots \mathrel{R} x_k = b$ with $k \ge 1$.
 
@@ -71,11 +83,13 @@ Conversely let $\mathcal P$ be a partition and define $a \sim b$ iff some block 
 
 ### Proof
 
-Proofs about relations are mostly checks of the properties of Definition P1.7.3, each with its own opening move. For reflexivity take $a$ and show $a \mathrel{R} a$; for symmetry take $a \mathrel{R} b$ and show $b \mathrel{R} a$; for transitivity take $a \mathrel{R} b$ and $b \mathrel{R} c$ and show $a \mathrel{R} c$. To prove that a relation is not an equivalence relation, give a counterexample to one of the three.
+Proofs about relations mostly check the properties of Definition P1.7.3, each with its own opening move. For reflexivity take $a$ and show $a \mathrel{R} a$; for symmetry take $a \mathrel{R} b$ and show $b \mathrel{R} a$; for transitivity take $a \mathrel{R} b$ and $b \mathrel{R} c$ and show $a \mathrel{R} c$. To prove that a relation is not an equivalence relation, give a counterexample to one of the three.
 
-A function defined on classes needs a further check. A rule that takes the class $[a]$ and computes with a representative $a$ defines a function of the class only if the value does not depend on the representative. For congruence mod $n$ the rule $[a] + [b] = [a + b]$ is well defined: if $a \equiv a'$ and $b \equiv b'$ then $a + b \equiv a' + b'$, since $n \mid (a - a') + (b - b')$. The rule "$[a]^2$" is well defined, and so is the rule "$[a]$ is the number $a \bmod n$". The rule that sends $[a]$ to the number of digits of $a$ is not, since $a$ and $a+n$ are in the same class and can have different numbers of digits.
+A function defined on classes needs a further check. A rule that takes the class $[a]$ and computes with a representative $a$ defines a function of the class only if the value does not depend on the representative. For congruence mod $n$ the rule $[a] + [b] = [a + b]$ is well defined: if $a \equiv a'$ and $b \equiv b'$ then $a + b \equiv a' + b'$, since $n \mid (a - a') + (b - b')$. So is the rule "$[a]^2$". The rule that sends $[a]$ to the number of digits of $a$ is not, since $a$ and $a+n$ are in the same class and can have different numbers of digits.
 
 ### Examples
+
+The first example shows a hypothesis that cannot be dropped.
 
 **Example P1.7.16 (a false proof).** A tempting argument claims that symmetry and transitivity imply reflexivity: $a \mathrel{R} b$ gives $b \mathrel{R} a$, and then $a \mathrel{R} b \mathrel{R} a$ gives $a \mathrel{R} a$. The error is that some $a$ may have no $b$ with $a \mathrel{R} b$, and then the argument never starts. The empty relation on a nonempty set is symmetric and transitive and not reflexive. The argument is right for each $a$ that is related to something.
 
@@ -85,7 +99,7 @@ A function defined on classes needs a further check. A rule that takes the class
 
 ### Exercises
 
-Exercises 1 and 2 are warm-ups on the properties and on the divisibility relation. Exercises 3 and 8 prove that given relations are equivalence relations, and Exercises 4 and 6 count relations on three elements. Exercises 5 and 7 are about composition and closure, and Exercises 9 and 10 ask what can be defined on classes.
+Exercises 1 and 2 are warm-ups on the properties and on the divisibility relation. Exercises 3 and 8 check the three laws for given relations, and Exercises 4 and 6 count relations on three elements by properties and by partitions. Exercises 5 and 7 are about composition and closure, and Exercises 9 and 10 ask what can be defined on classes.
 
 1. [10] Decide which of reflexive, symmetric, antisymmetric and transitive hold for the relation "$a \mid b$" on the positive integers, on the nonzero integers, and the relation "$a < b$" on the real numbers.
 2. [12] List the pairs of the relation "$a \mid b$" on $\{1, \dots, 6\}$ and check that it has $14$ pairs.
