@@ -37,7 +37,7 @@ Node: 2.3.4.3-def-infinite-tree · Lean: not yet stated
 
 Since each vertex has one arc out, its degree is its number of children, plus one if it is not the root; so "finite degree" and "finitely many children" are the same condition. The path is listed from the root outward, while each arc of the tree points the other way, toward the root.
 
-For example, let the vertices be the finite lists of $0$ and $1$ in which $1$ never follows $1$, with the empty list as the root, and let the arc of a list lead to the list without its last digit. A list has at most two children, because $0$ can always be added and $1$ only when the list does not end with $1$. The tree is infinite, and the lists $\varepsilon, 0, 00, 000, \ldots$ form an infinite path.
+As an example, let the vertices be the finite lists of $0$ and $1$ in which $1$ never follows $1$, with the empty list as the root, and let the arc of a list lead to the list without its last digit. A list has at most two children, because $0$ can always be added and $1$ only when the list does not end with $1$. The tree is infinite, and the lists $\varepsilon, 0, 00, 000, \ldots$ form an infinite path.
 
 The lemma itself is now a matter of making the argument of the ideas precise.
 

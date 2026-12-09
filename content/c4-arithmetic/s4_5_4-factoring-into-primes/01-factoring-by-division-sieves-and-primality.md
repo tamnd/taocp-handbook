@@ -196,7 +196,7 @@ Take $p=11$, $q=17$, $N=187$ and $(p-1)(q-1)=160$. Then $\gcd(3,160)=1$ and $3\c
 
 Node: 4.5.4-thm-cube-scheme · Lean: `Nat.ModEq.pow_totient`, `Nat.pow_totient_mod_eq_one`, `Int.ModEq.pow_card_sub_one_eq_one` (Fermat and Euler only; the correctness of the scheme is not yet stated)
 
-*Proof.* The key idea is to check $x^{3d}\equiv x$ separately modulo $p$ and modulo $q$ and then combine the two by the Chinese remainder theorem. Write $3d=1+k\lambda$ with $k\ge0$ and take a prime $r\in\{p,q\}$. If $r\mid x$, both $x^{3d}$ and $x$ are $\equiv0\pmod r$. Otherwise $x^{r-1}\equiv1\pmod r$ by Fermat's theorem, and $r-1\mid\lambda$, so $x^{3d}=x\cdot(x^{\lambda})^k\equiv x\pmod r$. By the Chinese remainder theorem $x^{3d}\equiv x\pmod N$. So $x\mapsto x^3$ has the left inverse $y\mapsto y^d$ on a finite set, and hence it is a bijection. $\square$
+*Proof.* Check $x^{3d}\equiv x$ separately modulo $p$ and modulo $q$, then combine the two by the Chinese remainder theorem. Write $3d=1+k\lambda$ with $k\ge0$ and take a prime $r\in\{p,q\}$. If $r\mid x$, both $x^{3d}$ and $x$ are $\equiv0\pmod r$. Otherwise $x^{r-1}\equiv1\pmod r$ by Fermat's theorem, and $r-1\mid\lambda$, so $x^{3d}=x\cdot(x^{\lambda})^k\equiv x\pmod r$. By the Chinese remainder theorem $x^{3d}\equiv x\pmod N$. So $x\mapsto x^3$ has the left inverse $y\mapsto y^d$ on a finite set, and hence it is a bijection. $\square$
 
 An enemy who knows $N$ and the code must find $d$, and this is as hard as factoring $N$ in the following sense: knowing $\lambda=(p-1)(q-1)$ together with $N$ gives $p$ and $q$ as the roots of $t^2-(N+1-(p-1)(q-1))t+N$. For $N=187$ and $160$ the sum is $187+1-160=28=11+17$ and the product is $187$.
 

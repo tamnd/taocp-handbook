@@ -109,7 +109,7 @@ Existence comes from the algorithm of the next part, so the proof must show that
 
 For the uniqueness, take two strings with the same value $n$, and pad the shorter one with zeros on the left. Every power $b^k$ with $k\ge1$ is a multiple of $|b|$, so $n\equiv a_0\pmod{|b|}$ for each string. As $0\le a_0<|b|$ the last digit is $n\bmod|b|$ and is the same in both. The strings without the last digit have the value $(n-a_0)/b$ and are shorter by one digit, so they are equal by induction on the length. If $b\ge2$ and $n<0$, every term of the sum is $\ge0$, so no string exists. $\square$
 
-For example, in the radix $-2$ the $256$ strings of $8$ digits have $256$ distinct values, from $-(2+8+32+128)=-170$ to $1+4+16+64=85$, and that interval holds exactly $256$ integers, so each of them has exactly one $8$-digit string.
+In the radix $-2$, for instance, the $256$ strings of $8$ digits have $256$ distinct values, from $-(2+8+32+128)=-170$ to $1+4+16+64=85$, and that interval holds exactly $256$ integers, so each of them has exactly one $8$-digit string.
 
 **Definition C4.4.1.9 (a negative radix).** The system of radix $-10$, the negadecimal system, writes the integers with the digits $0$ to $9$ and the weights $\ldots,-1000,100,-10,1$. The radix $-2$ is the negabinary system.
 
@@ -161,7 +161,7 @@ Two facts make the system work: $S$ is a union of two scaled copies of itself, a
 
 Node: 4.1-thm-twindragon-cover · Lean: not yet stated
 
-For (a) multiplying by the radix shifts the digits, and the digit that crosses the point is $0$ or $1$. For (b) the idea is the one of the last-digit argument: the digit is a parity, and dividing by $i-1$ shrinks the number as soon as it is not small.
+For (a) multiplying by the radix shifts the digits, and the digit that crosses the point is $0$ or $1$. For (b) the last-digit argument works again: the digit is a parity, and dividing by $i-1$ shrinks the number as soon as it is not small.
 
 *Proof of (a).* A point of $(i-1)S$ is $(i-1)\sum_{k\ge1}a_k(i-1)^{-k}=a_1+\sum_{k\ge1}a_{k+1}(i-1)^{-k}$. The sum is any point of $S$, and $a_1$ is $0$ or $1$. So the point is in $S$ or in $S+1$, and each point of $S\cup(S+1)$ is reached.
 

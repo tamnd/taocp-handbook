@@ -87,7 +87,7 @@ So a beta deviate costs two gamma deviates, which Algorithm C3.3.4.1.12 supplies
 
 For $a=2$, $b=3$ take the uniform numbers $0.5,0.8$ for $X=-\ln(0.5\cdot0.8)=0.9163$ and $0.9,0.4,0.7$ for $Y=-\ln(0.9\cdot0.4\cdot0.7)=1.3783$. The beta deviate is $0.9163/2.2946=0.3993$. A run of $300\,000$ values against the exact beta$(2,3)$ law, $F(x)=\sum_{j=2}^4\binom4jx^j(1-x)^{4-j}$, in $20$ cells gave chi-square $11.3$ on $19$ degrees of freedom, $p=0.914$.
 
-*Proof.* The key is that the joint density factors once $x$ and $y$ are replaced by their sum and their ratio. Change variables $(x,y)\mapsto(s,w)$ with $s=x+y$ and $w=x/(x+y)$, so $x=sw$, $y=s(1-w)$, with the Jacobian $s$. The joint density becomes $\frac{(sw)^{a-1}(s(1-w))^{b-1}e^{-s}}{\Gamma(a)\Gamma(b)}s=\frac{s^{a+b-1}e^{-s}}{\Gamma(a)\Gamma(b)}\,w^{a-1}(1-w)^{b-1}$. This is a product of a function of $s$ and a function of $w$, so $s$ and $w$ are independent, and the factor in $w$ is the beta density with the constant $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$. $\blacksquare$
+*Proof.* The joint density factors once $x$ and $y$ are replaced by their sum and their ratio. Change variables $(x,y)\mapsto(s,w)$ with $s=x+y$ and $w=x/(x+y)$, so $x=sw$, $y=s(1-w)$, with the Jacobian $s$. The joint density becomes $\frac{(sw)^{a-1}(s(1-w))^{b-1}e^{-s}}{\Gamma(a)\Gamma(b)}s=\frac{s^{a+b-1}e^{-s}}{\Gamma(a)\Gamma(b)}\,w^{a-1}(1-w)^{b-1}$. This is a product of a function of $s$ and a function of $w$, so $s$ and $w$ are independent, and the factor in $w$ is the beta density with the constant $B(a,b)=\Gamma(a)\Gamma(b)/\Gamma(a+b)$. $\blacksquare$
 
 ### Algorithms and programs
 

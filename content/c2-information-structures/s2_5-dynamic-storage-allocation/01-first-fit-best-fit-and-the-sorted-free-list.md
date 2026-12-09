@@ -15,7 +15,7 @@ reviewed_by: []
 
 ### Overview
 
-With nodes of one size, a free node is as good as any other. A request for $N$ words side by side is different: the free words may lie in many pieces, none of them large enough, and which piece to cut from becomes a question with consequences. Every allocator must answer two questions. Which free area serves a request? And when a block comes back, how does the allocator avoid leaving two free areas side by side that could have been one? Algorithm A answers the first with the first-fit rule, and best fit is its rival; Algorithm B answers the second by gluing the returned block to its free neighbours. A pool of 32 words is enough to watch both operations, and to see that neither rule of choice is always the better one.
+With nodes of one size, a free node is as good as any other. A request for $N$ words side by side is different: the free words may lie in many pieces, none of them large enough, and which piece to cut from becomes a question with consequences. Every allocator must answer two questions. Which free area serves a request? And when a block comes back, how does the allocator avoid leaving two free areas side by side that could have been one? Algorithm A answers the first with the first-fit rule, and best fit is its rival; Algorithm B answers the second by gluing the returned block to its free neighbours. A pool of 32 words is enough to watch both algorithms run, and to see that neither rule of choice is always the better one.
 
 ### The ideas
 

@@ -59,7 +59,7 @@ Node: 3.3.1-thm-mean · Lean: not yet stated
 
 The result holds for every $n$ and every $p$. It is the reason that the number of degrees of freedom of the chi-square test is $k-1$ and not $k$: a statistic made of $k$ free squared terms would have mean $k$, and the single relation $\sum Y_s=n$ removes one. It also gives a first check of every program that computes $V$, since the mean of many values of $V$ must be near $k-1$. For $k=3$, $p=(\frac12,\frac3{10},\frac15)$ and $n=12$, summing $V$ over all $91$ count vectors $(Y_1,Y_2,Y_3)$ with the multinomial weights gives exactly $2=k-1$.
 
-*Proof.* The idea is linearity of expectation, class by class. The count $Y_s$ is binomial with parameters $n$ and $p_s$, so $\mathrm E Y_s=np_s$ and $\mathrm E(Y_s-np_s)^2=\mathrm{Var}\,Y_s=np_s(1-p_s)$. Hence $\mathrm E\,V=\sum_s np_s(1-p_s)/(np_s)=\sum_s(1-p_s)=k-1$. $\blacksquare$
+*Proof.* Work class by class and add, by linearity of expectation. The count $Y_s$ is binomial with parameters $n$ and $p_s$, so $\mathrm E Y_s=np_s$ and $\mathrm E(Y_s-np_s)^2=\mathrm{Var}\,Y_s=np_s(1-p_s)$. Hence $\mathrm E\,V=\sum_s np_s(1-p_s)/(np_s)=\sum_s(1-p_s)=k-1$. $\blacksquare$
 
 The mean is only one number. For a table of percentage points the whole law is needed, and for large $n$ it does not depend on the $p_s$.
 
@@ -81,7 +81,7 @@ Step 3 finds the covariance of $\xi$. The vector $(Y_1,\ldots,Y_{k-1})$ is the s
 
 Step 4 takes the limit. The function $x\mapsto x^TS^{-1}x$ is continuous, so $V=\xi^TS^{-1}\xi$ converges in distribution to $\zeta^TS^{-1}\zeta$. The matrix $S$ is symmetric positive definite, being a nonsingular covariance matrix, so $w=S^{-1/2}\zeta$ is normal with mean $0$ and covariance $S^{-1/2}SS^{-1/2}=I$. Its $k-1$ entries are therefore independent standard normal, and $\zeta^TS^{-1}\zeta=w^Tw$ has the chi-square law with $k-1$ degrees of freedom. The limit law is continuous, so the distribution functions converge at every $x$. The density is the standard one for a sum of $\nu$ squares of independent standard normal variables. $\blacksquare$
 
-For example, take $p=(\frac12,\frac3{10},\frac15)$. Then $S=\begin{pmatrix}\frac14&-\frac3{20}\\-\frac3{20}&\frac{21}{100}\end{pmatrix}$ and $R=\begin{pmatrix}2+5&5\\5&\frac{10}3+5\end{pmatrix}$, and multiplying them out gives the identity, as Step 2 says.
+A numerical check of the matrices: take $p=(\frac12,\frac3{10},\frac15)$. Then $S=\begin{pmatrix}\frac14&-\frac3{20}\\-\frac3{20}&\frac{21}{100}\end{pmatrix}$ and $R=\begin{pmatrix}2+5&5\\5&\frac{10}3+5\end{pmatrix}$, and multiplying them out gives the identity, as Step 2 says.
 
 A value of $V$ means little until it is placed in its law.
 

@@ -97,7 +97,7 @@ Now the solutions of $v^p\equiv v$ can be described completely.
 
 Node: 4.6.2-(8) · Lean: not yet stated
 
-Berlekamp's method works in this space. The $p$ constants are the trivial solutions, and any other solution carries information about the factors. Because the solutions form a space with $p^r$ elements, its dimension is $r$.
+Berlekamp's method is built on this theorem. The $p$ constants are the trivial solutions, and any other solution carries information about the factors. Because the solutions form a space with $p^r$ elements, its dimension is $r$.
 
 *Proof.* If $v\equiv s_j\pmod{p_j}$ with $s_j\in\mathbb F_p$, then $v^p\equiv s_j^p=s_j\equiv v\pmod{p_j}$ for each $j$. The $p_j$ are pairwise coprime, so $v^p\equiv v\pmod u$. Conversely suppose $v^p\equiv v\pmod u$. Then $u$ divides $v^p-v=\prod_s(v-s)$. Each $p_j$ is irreducible, hence prime in $\mathbb F_p[x]$, so it divides some factor $v-s_j$. That is $v\equiv s_j\pmod{p_j}$. By the Chinese remainder theorem each tuple $(s_1,\dots,s_r)\in\mathbb F_p^r$ gives exactly one $v$ of degree below $\deg u$, so there are $p^r$ solutions. The set of solutions is closed under addition and under multiplication by constants, because $(v_1+v_2)^p=v_1^p+v_2^p$ and $(cv)^p=c^pv^p=cv^p$. $\square$
 
