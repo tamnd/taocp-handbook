@@ -91,7 +91,7 @@ Not every word of integers is a degree word, and the partial sums of the degrees
 
 Lean: no statement in the project (not yet stated).
 
-The idea is that a degree word is read like a program for a stack. The number $S_j + 1$ counts the nodes that have been announced as children and not yet visited, so the word must run out of announced nodes exactly when it ends.
+A degree word can be read like a program for a stack. The number $S_j + 1$ counts the nodes that have been announced as children and not yet visited, so the word must run out of announced nodes exactly when it ends.
 
 **Example P3.8.23.** For $(2, 0, 1, 0)$ the sums $S_j$ are $1, 0, 0, -1$, so it is a degree word. The word $(1, 0, 0)$ has the sums $0, -1, -2$, so it is not one: after $1, 0$ every announced node has been visited, and a third node would have no parent.
 
@@ -103,7 +103,7 @@ The count of trees has become a count of words, and the words can be counted by 
 
 Lean: no statement in the project (not yet stated).
 
-The idea is to follow the partial sums around a circle. After one round they have come back lower by exactly $1$, and the rotation that starts at the first lowest point never goes below its start.
+Follow the partial sums around a circle. After one round they have come back lower by exactly $1$, and the rotation that starts at the first lowest point never goes below its start.
 
 **Example P3.8.26.** Take $x = (-2, 1, 0)$. The proper sums of the rotation $(-2, 1, 0)$ are $-2, -1$; those of $(1, 0, -2)$ are $1, 1$; those of $(0, -2, 1)$ are $0, -2$. Only the middle one qualifies.
 
