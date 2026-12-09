@@ -84,7 +84,7 @@ Fix a colouring of $G - uv$ with the colours $1, \dots, \Delta + 1$. For a verte
 
 Lean: not yet stated in Mathlib.
 
-Colour one edge $uv$ at a time without ever using more than $\Delta + 1$ colours. The fan at $u$ gives some freedom to rotate; and if the colour that would finish the rotation is blocked, one path of two colours is exchanged to unblock it.
+The proof colours one edge $uv$ at a time without ever using more than $\Delta + 1$ colours. The fan at $u$ gives some freedom to rotate; and if the colour that would finish the rotation is blocked, one path of two colours is exchanged to unblock it.
 
 *Proof.* The lower bound was shown above. For the upper bound let $\Delta = \Delta(G)$ and use induction on the number of edges. Let $uv$ be an edge and let $c$ be an edge colouring of $G - uv$ with the colours $1, \dots, \Delta + 1$. It has to be changed so that $uv$ is coloured too.
 

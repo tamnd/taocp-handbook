@@ -79,7 +79,7 @@ Now suppose that $F$ is a spanning tree. Induction on $n$. For $n = 1$ the matri
 
 **Example P8.2.70.** For $K_3$ and $r = 3$, delete the row $3$ of the $N$ of Example P8.2.62 and take the columns $\{e_1, e_2\}$, a spanning tree: $\det\begin{pmatrix}1&1\\-1&0\end{pmatrix} = 1$. The columns $\{e_1, e_3\}$ give $\det\begin{pmatrix}1&0\\-1&1\end{pmatrix} = 1$, and $\{e_2, e_3\}$ gives $\det\begin{pmatrix}1&0\\0&1\end{pmatrix} = 1$. All three pairs are spanning trees of the triangle.
 
-**Example P8.2.71.** For the other case, take the graph with edges $e_1 = (1 \to 2)$ and $e_2 = (1 \to 2)$ in parallel, and a third vertex $3$ joined by $e_3 = (2 \to 3)$, with $r = 3$. The set $F = \{e_1, e_2\}$ is not a tree. The matrix $N_3[F]$ has rows $(1, 1)$ and $(-1, -1)$ and the determinant $0$.
+**Example P8.2.71.** For the other case, take the graph with edges $e_1 = (1 \to 2)$ and $e_2 = (1 \to 2)$ in parallel, and a third vertex $3$ joined by $e_3 = (2 \to 3)$, with $r = 3$. The set $F = \{e_1, e_2\}$ is not a tree. The matrix $N_3[F]$ has rows $(1, 1)$ and $(-1, -1)$ and determinant $0$.
 
 The three ingredients now combine.
 

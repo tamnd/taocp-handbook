@@ -34,7 +34,7 @@ Two small digraphs, each given by its table of out-neighbours, carry the example
 | 6 | 4, 7 | 2 | 1 |
 | 7 | none | 0 | 2 |
 
-**Example P8.3.3.** The digraph $G$ has vertices $1, 2, 3, 4$ and the arcs $1\to2$, $1\to3$, $2\to3$, $3\to2$, $2\to4$, $3\to4$, $4\to1$. The arcs $2\to3$ and $3\to2$ are antiparallel, which is allowed.
+**Example P8.3.3.** The digraph $G$ has vertices $1, 2, 3, 4$ and arcs $1\to2$, $1\to3$, $2\to3$, $3\to2$, $2\to4$, $3\to4$, $4\to1$. The arcs $2\to3$ and $3\to2$ are antiparallel, which is allowed.
 
 | vertex | out-neighbours | $d^+$ | $d^-$ |
 |---|---|---|---|

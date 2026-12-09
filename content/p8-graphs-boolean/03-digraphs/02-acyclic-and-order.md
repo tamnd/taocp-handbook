@@ -20,7 +20,7 @@ A digraph without a directed cycle describes a set of tasks in which each arc sa
 
 Lean: not yet stated in Mathlib.
 
-**Example P8.3.30.** The digraph $D$ has vertices $1, \dots, 7$ and the arcs $3\to1$, $6\to1$, $6\to7$, $1\to2$, $7\to2$, $7\to4$, $2\to5$, $4\to5$. It is acyclic. Its sources are $3$ and $6$, and its only sink is $5$.
+**Example P8.3.30.** The digraph $D$ has vertices $1, \dots, 7$ and arcs $3\to1$, $6\to1$, $6\to7$, $1\to2$, $7\to2$, $7\to4$, $2\to5$, $4\to5$. It is acyclic. Its sources are $3$ and $6$, and its only sink is $5$.
 
 | vertex | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 |---|---|---|---|---|---|---|---|
