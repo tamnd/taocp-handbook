@@ -18,7 +18,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 A comparison tree chooses each comparison after it has seen the answers to the earlier ones. A comparator network gives that freedom up: its comparisons are fixed in advance, and each one puts the smaller of two values on one line and the larger on another. What is lost in flexibility is regained in speed, since comparisons that touch different lines can all be made at the same moment, and this is why sorting hardware and parallel sorting take the form of networks. Section 5.3.4 asks how many comparators, and how many levels of them, are needed to sort $n$ numbers. The reader needs the merging of Section 5.2.4 and the comparison trees of Section 5.3.1.
 
-The zero-one principle reduces the test of a network from all inputs to the $2^n$ vectors of zeros and ones. With it, Batcher's odd-even merge is proved correct, its comparators are counted by a recurrence that solves exactly for powers of two, and its delay is bounded. Batcher's sorting network follows from the merge, and the bitonic sorter gives a second way to merge. By the same principle, each network in the tables below sorts all its zero-one inputs.
+The zero-one principle reduces the test of a network from all inputs to the $2^n$ vectors of zeros and ones. With it, Batcher's odd-even merge is proved correct, its comparators are counted by a recurrence that solves exactly for powers of two, and its delay is bounded. Batcher's sorting network follows from the merge, and the bitonic sorter gives a second way to merge. By the same principle, the tables below test each network on zero-one inputs only.
 
 ### The ideas
 

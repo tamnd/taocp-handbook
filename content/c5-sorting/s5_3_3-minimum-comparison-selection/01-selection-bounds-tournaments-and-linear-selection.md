@@ -429,7 +429,7 @@ The column "counting bound" is the exact value of $n-t+\lceil\lg\binom{n}{t-1}\r
 | 2000 | 11156 | 29837 |
 | 4000 | 22063 | 59837 |
 
-Each row shows the largest cost of LinearSelect with $b=60$ over six random permutations, each with a random $t$, so it is a typical cost and not a worst case. In every run the output is the $t$th largest key of the sorted input. The costs lie far below the bound of Theorem L, which is a worst-case guarantee proved with generous constants.
+Each row shows the largest cost of LinearSelect with $b=60$ over six random permutations, each with a random $t$, so it is a typical cost and not a worst case. In each of these cases the output is the $t$th largest input key. The costs lie far below the bound of Theorem L, which is a worst-case guarantee proved with generous constants.
 
 The counting bound for the median can be read off asymptotically. The exact value is $n-t+\lceil\lg\binom{n}{t-1}\rceil$. For $n=2m+1$ and $t=m+1$ this is $m+\lceil\lg\binom{2m+1}{m}\rceil$. Stirling's formula gives $\lg\binom{2m}{m}=2m-\tfrac12\lg(\pi m)+O(1/m)$, and $\binom{2m+1}{m}=\binom{2m}{m}\frac{2m+1}{m+1}$ adds $\lg\frac{2m+1}{m+1}=1+O(1/m)$. With $n=2m+1$ this gives $V_{m+1}(n)\ge\tfrac32n-\tfrac12\lg n+O(1)$. So the median needs at least $\tfrac32n-\tfrac12\lg n+O(1)$ comparisons, and Theorem L shows $15n$ suffice, so $V_{\lceil n/2\rceil}(n)=\Theta(n)$ and the constant lies between $1.5$ and $15$. Replacement selection (11) gives about $\tfrac12n\lg n$, which is larger than $15n$ once $n$ exceeds about $2^{30}$.
 

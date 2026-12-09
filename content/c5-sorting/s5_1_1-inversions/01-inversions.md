@@ -111,7 +111,7 @@ Below the zigzag line of Table 1, each entry is the sum of the entry to its left
 
 *Proof.* The idea is to multiply the first form of Theorem C5.5.1.1.5 by $1-z$, which clears the denominators of the geometric sums. From that form, $G_n(z)=(1+z+\cdots+z^{n-1})G_{n-1}(z)$, so $(1-z)G_n(z)=(1-z^n)G_{n-1}(z)$. The coefficient of $z^k$ on the left is $I_n(k)-I_n(k-1)$, and on the right it is $I_{n-1}(k)-I_{n-1}(k-n)$. For $k<n$ the last term is zero, because the index is negative. $\blacksquare$
 
-Table 1 lists $I_n(k)$ for $n\le8$, from the product of Theorem C5.5.1.1.5; each row agrees with a listing of all $n!$ permutations. Each row lists $I_n(0),I_n(1),\ldots,I_n\!\left(\binom n2\right)$.
+Table 1 lists $I_n(k)$ for $n\le8$. The rows come from the product of Theorem C5.5.1.1.5, and each agrees with a count over all $n!$ permutations. Each row lists $I_n(0),I_n(1),\ldots,I_n\!\left(\binom n2\right)$.
 
 | $n$ | $I_n(0),I_n(1),\ldots$ | total |
 |---|---|---|
@@ -267,7 +267,7 @@ Step 1. Let $a$ be a permutation and $a'$ its inverse. The position $j$ is a des
 
 Step 2. Let $D$ be the multiset of the pairs $(\operatorname{inv}(a),\operatorname{ind}(a))$ over all $a$, and let $S$ be the multiset of the pairs $(\operatorname{ind}(b),\operatorname{ind}(b'))$ over all $b$. Step 1 says that the multiset of the pairs $(\operatorname{inv}(a),\operatorname{ind}(a'))$ is $S$. Now change the summation variable from $a$ to $a'$. This is a one-to-one onto change, so the same multiset is the multiset of the pairs $(\operatorname{inv}(a'),\operatorname{ind}(a))$. By Theorem C5.5.1.1.4, $\operatorname{inv}(a')=\operatorname{inv}(a)$, so this multiset is $D$. Hence $D=S$. The multiset $S$ is symmetric, because the map $b\mapsto b'$ is one to one and onto and it exchanges the two entries of $(\operatorname{ind}(b),\operatorname{ind}(b'))$. So $D$ is symmetric, which is the claim. $\blacksquare$
 
-For $n\le8$ a listing of all permutations shows the statement, and the equality $D=S$, to hold.
+For $n\le8$ the statement and the equality $D=S$ hold on every permutation, as a listing of all of them shows.
 
 The last theorem of the section is about graphs: it says that the inversions are a distance.
 

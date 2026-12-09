@@ -167,7 +167,7 @@ The first value is $L_1=\sum_{m\ge1}1/m!=e-1\approx1.71828$, since $\left\langle
 
 #### Table 2: the exact values and the asymptotic series
 
-The values of $L_n=\sum_{m\ge1}\left\langle{m\atop n-1}\right\rangle/m!$ are summed with exact fractions for $m$ up to 89 (the neglected tail is below $10^{-40}$, since $\left\langle{m\atop n-1}\right\rangle\le n^m$ and $n\le12$) and rounded to 10 decimals. The other columns come from Theorem C5.5.1.3.9.
+The series $L_n=\sum_{m\ge1}\left\langle{m\atop n-1}\right\rangle/m!$ is summed with exact fractions for $m$ up to 89 (the neglected tail is below $10^{-40}$, since $\left\langle{m\atop n-1}\right\rangle\le n^m$ and $n\le12$) and rounded to 10 decimals. The other columns come from Theorem C5.5.1.3.9.
 
 | $n$ | $L_n$ | one pair of roots | four pairs of roots |
 |---|---|---|---|
@@ -251,7 +251,7 @@ The first algorithm finds the runs of a file in one pass.
 
 Node: 5.1.3-alg-runs · Lean: not yet stated
 
-The program keeps the length of the open run. When the next key is smaller than the last key, it closes the run and starts a new one of length 1.
+The algorithm keeps the length of the open run. When the next key is smaller than the last key, it closes the run and starts a new one of length 1.
 
 ```text
 procedure RunLengths(a, n):
@@ -297,7 +297,7 @@ The invariant is that after the pass for $n$ the array $row$ is row $n$ of Table
 
 #### Table 4: runs of three multisets
 
-Each row counts, over every arrangement of the multiset, the arrangements with each number of runs. The last column is the mean of Theorem C5.5.1.3.10.
+Each row counts the arrangements of its multiset with each number of runs, over all the arrangements. The last column is the mean of Theorem C5.5.1.3.10.
 
 | Multiset | Arrangements | Runs: 1 | 2 | 3 | 4 | 5 | Mean |
 |---|---|---|---|---|---|---|---|

@@ -142,7 +142,7 @@ procedure build(n):                       # the optimal tree for n leaves
 
 Run it with $\alpha=1$, $\beta=2$ and $N=8$. The table of $A_1(n)$ for $n=1,\ldots,8$ is $0,8,15,24,35,48,63,78$, and $M(n)=n$ for $n\le7$. For $n=8$ the minimum $78$ is reached by $m=3$ and by $m=4$, and the program keeps the first, $m=3$. Then $K[3][8]=2$ (the first minimum, $8+A_2(6)=38$), so the first subtree has $2$ leaves. The rest is $6$ and $K[2][6]$ is the first $k$ with $A_1(k)+A_1(6-k)=A_2(6)=30$, which is $k=3$, because $A_1(1)+A_1(5)=35$ and $A_1(2)+A_1(4)=32$ are larger and $A_1(3)+A_1(3)=30$. The sizes are $2,3,3$. The tree has a root of degree $3$ and three stars below it with $2$, $3$ and $3$ leaves. Its degree path length is $3\cdot8+2\cdot2+2\cdot3\cdot3=46$ and its external path length is $8+8=16$, so $D+2E=46+32=78$, as the table says.
 
-Correctness is Theorem C5.5.4.9.7: $A_1(n)$ is the least value, and the saved arguments give a tree that reaches it. The program runs three nested loops over $n$, $m$ and $k$, so it takes $O(N^3)$ steps and $O(N^2)$ cells. Theorem C5.5.4.9.10 shows that $m$ needs to run only up to a bound $d$, which cuts the work to $O(dN^2)$ steps and $O(dN)$ cells.
+Correctness is Theorem C5.5.4.9.7: $A_1(n)$ is the least value, and the saved arguments give a tree that reaches it. The algorithm runs three nested loops over $n$, $m$ and $k$, so it takes $O(N^3)$ steps and $O(N^2)$ cells. Theorem C5.5.4.9.10 shows that $m$ needs to run only up to a bound $d$, which cuts the work to $O(dN^2)$ steps and $O(dN)$ cells.
 
 ### Tables
 

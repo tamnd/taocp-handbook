@@ -107,7 +107,7 @@ Table 2 lists the exact $E[R]$ for all permutations of $N=1,\ldots,9$ keys, foun
 
 *Table 2: the exact mean number of runs $E[R]$ for random permutations.* The column $P=1$ equals $(N+1)/2$, part (c). In every cell, $N/(2P)-1\le E[R]\le N/(2P)+2$. For $N=9$ the decimals are 5, 2.918, 2.204 and 1.939, and the bounds are $[3.5,6.5]$, $[1.25,4.25]$, $[0.5,3.5]$ and $[0.125,3.125]$.
 
-For large $N$ enumeration is out of reach, and random files show how the runs settle. Each row below is one file of $N=10^6$ independent uniform keys. Replacement selection with a heap gives the same runs as the tree. The column "middle" is the mean of all runs except the first two and the last two.
+For large $N$ enumeration is out of reach, and random files show how the runs settle. Each row below is one file of $N=10^6$ independent keys, uniform on $(0,1)$, a new file for each $P$. Replacement selection with a heap gives the same runs as the tree. The column "middle" is the mean of all runs except the first two and the last two.
 
 | $P$ | runs $R$ | first run $/P$ | second run $/P$ | third run $/P$ | mean middle run $/P$ | $N/(RP)$ |
 |---|---|---|---|---|---|---|
@@ -149,7 +149,7 @@ The run length follows. At time $T$ the plow stops at $x(T)=L(1-1/e)$. The part 
 
 It remains to check that the model is consistent, that is, the tree holds the same $P$ units at every time $t$. At the time $t=\tau T$ the snow ahead of the plow on $[x(t),L]$ has two parts. For positions that the plow passes at the time $s\in(t,T)$ in this run, the previous passage was at $s-T$, so the height is $K(T+t-s)$. For positions beyond $x(T)$ the last clearing was at the start of the run, so the height is $Kt$. The sum is $KLT\bigl[\int_\tau^1(1+\tau-u)e^{-u}\,du+\tau/e\bigr]$ with $u=s/T$. The integral is $(1-\tau)/e$, so the sum is $KLT/e=P$ for every $\tau$.
 
-Table 4 gives the mean run length of natural selection with $P'=P$ on one random file for each $P$. The keys are independent and uniform, $N=10^6$ for $P=10$ and $P=1000$, and $N=2\cdot10^6$ for $P=100$. The mean is over all runs except the first two and the last two.
+Table 4 gives the mean run length of natural selection with $P'=P$ on one random file for each $P$. The keys are independent and uniform on $(0,1)$, $N=10^6$ for $P=10$ and $P=1000$, and $N=2\cdot10^6$ for $P=100$. The mean is over all runs except the first two and the last two.
 
 | $P$ | runs | first run $/P$ | mean middle run $/P$ | $e$ |
 |---|---|---|---|---|

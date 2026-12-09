@@ -120,7 +120,7 @@ For a given chronological order, layout and window, the model gives an exact cou
 
 #### Table 1: rounds against the lower bound for random chronological orders
 
-The model of Algorithm C5.5.4.9.16 with $D=4$ disks and $P=8$ runs of $50$ blocks each, $n=400$ blocks, lower bound $n/D=100$ rounds. The chronological order starts with block $0$ of each run, and then each next block is of a run drawn uniformly among the runs that have blocks left. Block $j$ of run $k$ is on disk $(o_k+j)\bmod4$, where the offset $o_k$ is $0$ for all runs ("zero"), $k\bmod4$ ("cyclic"), or a random number in $0..3$ ("random"). The entries are the mean number of rounds divided by $100$, over $200$ random orders. In each of the $200$ trials the $8$ random offsets are independent and uniform on $0..3$, and the order is drawn as described. All three columns use the same order in each trial.
+The model of Algorithm C5.5.4.9.16 with $D=4$ disks and $P=8$ runs of $50$ blocks each, $n=400$ blocks, lower bound $n/D=100$ rounds. The chronological order starts with block $0$ of each run, and then each next block is of a run drawn uniformly among the runs that have blocks left. Block $j$ of run $k$ is on disk $(o_k+j)\bmod4$, where the offset $o_k$ is $0$ for all runs ("zero"), $k\bmod4$ ("cyclic"), or a random number in $0..3$ ("random"). The entries are the mean number of rounds divided by $100$, over $200$ random orders. In each of the $200$ trials the $8$ random offsets are independent and uniform on $0..3$, independent of the order, which is drawn as described. All three columns use the same order in each trial.
 
 | $W$ | zero | cyclic | random |
 |---|---|---|---|
