@@ -38,7 +38,7 @@ Lean: no statement in the project (not yet stated). Mathlib has the coprimality 
 
 **Example P6.5.26 (the lemma in $\mathbb{Q}[x]$).** The polynomial $x - 1$ divides $x^3 - x$ and $x^2 + 1$ does not; both $x - 1$ and $x + 1$ divide $x^3 - x$ and are coprime, so $x^2 - 1 \mid x^3 - x$, which is $x^3 - x = x(x^2 - 1)$.
 
-Now the theorem. The construction is the heart of it; the uniqueness is a divisibility argument with the lemma.
+Now the theorem. The construction does the work; the uniqueness is a divisibility argument with the lemma.
 
 **Theorem P6.5.27 (the Chinese remainder theorem).** Let $m_1, \dots, m_k \in R$ be pairwise coprime with product $M$, and let $a_1, \dots, a_k \in R$. Then:
 1. The system $x \equiv a_i \pmod{m_i}$ for $i = 1, \dots, k$ has a solution $x \in R$.
