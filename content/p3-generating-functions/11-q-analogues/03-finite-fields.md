@@ -49,7 +49,7 @@ So the polynomial of Section 11.1 is not only a formal device: its exponents are
 | $\operatorname{inv}$ | 0 | 1 | 2 | 2 | 3 | 4 |
 | matrices | 1 | $q$ | $q^2$ | $q^2$ | $q^3$ | $q^4$ |
 
-The word $1100$ gives the matrices $\begin{pmatrix}1&0&a&b\\0&1&c&d\end{pmatrix}$, with four free entries, and the word $0011$ gives the single matrix with the rows $(0,0,1,0)$ and $(0,0,0,1)$.
+The word $1100$ gives the matrices $\begin{pmatrix}1&0&a&b\\0&1&c&d\end{pmatrix}$, with four free entries, and the word $0011$ gives the single matrix with rows $(0,0,1,0)$ and $(0,0,0,1)$.
 
 **Example P3.11.44.** For $q = 3$ the six classes have $1, 3, 9, 9, 27, 81$ members, and the total is $130 = \binom42_3$.
 
@@ -94,7 +94,7 @@ For the flags, induct on $n$; for $n = 1$ there is one flag and $[1]_q! = 1$. A 
 
 **Example P3.11.49 (the planes of $\mathbb{F}_2^4$).** The $35$ planes split as $1 + 2 + 4 + 4 + 8 + 16$ over the six classes of the table. The word $0110$ has the pivot columns $2$ and $3$, so its matrices are $\begin{pmatrix}0&1&0&a\\0&0&1&b\end{pmatrix}$ with the free entries $a$ and $b$ in column $4$, which gives $q^2 = 4$ matrices, in agreement with $\operatorname{inv}(0110) = 2$.
 
-**Example P3.11.50 (the Galois numbers).** The number of all subspaces of $\mathbb{F}_2^n$ is $G_n = \sum_k\binom nk_2$, and it takes the values $1, 2, 5, 16, 67, 374, 2825$ for $n = 0, \dots, 6$. The count $67$ for $n = 4$ is $1 + 15 + 35 + 15 + 1$, with the entries $15$ and $35$ from the theorem.
+**Example P3.11.50 (the Galois numbers).** The number of all subspaces of $\mathbb{F}_2^n$ is $G_n = \sum_k\binom nk_2$, and it takes the values $1, 2, 5, 16, 67, 374, 2825$ for $n = 0, \dots, 6$. The count $67$ for $n = 4$ is $1 + 15 + 35 + 15 + 1$, where the $15$ and the $35$ come from the theorem.
 
 ### Exercises
 
