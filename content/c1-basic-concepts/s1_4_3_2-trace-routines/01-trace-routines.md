@@ -184,7 +184,7 @@ TGT    CON  0
 LOGP   CON  3000         the first word of the log
 ```
 
-To see all the cases at work, the traced program below has a loop, a subroutine call and a return. It has the instructions at the locations $2001$ to $2006$ and a subroutine at $2010$. The call at $2000$ is the call of the trace routine. The subroutine adds $7$ to the register A and returns through its last word by the linkage of Section 1.4.1, which is exactly the use of STJ that the routine has to get right.
+To cover all the cases, the traced program below has a loop, a subroutine call and a return. It has the instructions at the locations $2001$ to $2006$ and a subroutine at $2010$. The call at $2000$ is the call of the trace routine. The subroutine adds $7$ to the register A and returns through its last word by the linkage of Section 1.4.1, which is exactly the use of STJ that the routine has to get right.
 
 | Loc | Instruction | Meaning |
 |---|---|---|
