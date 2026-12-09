@@ -53,7 +53,7 @@ Complements first, because they would otherwise clutter every count.
 
 Node: none · Lean: not yet stated
 
-The idea is that the last step of a chain may be replaced by its opposite operation, and that is all.
+The last step of a chain may be replaced by its opposite operation, and that is all.
 
 *Proof.* Let $f$ be no variable, and let any chain compute $f = x_i$, so that $i > n$. Nodes after $x_i$ are not needed, so assume that $x_i$ is the last step, $x_i = x_j \circ x_k$. Replace $\circ$ by $\bar\circ$, defined by $p \mathbin{\bar\circ} q = 1 - (p \circ q)$. The new chain has the same shape, hence the same length and the same depth at every node, and it computes $\bar f$ at node $i$, while the nodes before $i$ are unchanged. Applied to a chain of $C(f)$ steps and to a chain in which $f$ has depth $D(f)$, this gives $C(\bar f) \le C(f)$ and $D(\bar f) \le D(f)$ whenever $f$ is not a variable. If $\bar f$ is not a variable either, the same argument with $\bar f$ in place of $f$ gives the reverse inequalities. If $f = x_t$ is a variable, then $\bar f$ is not a variable, since no variable is the complement of another, so it needs at least one step, and one step suffices by the second example above. $\square$
 

@@ -106,7 +106,7 @@ Node: none · Lean: not yet stated
 
 *Proof.* Let $\ell$ be a leaf at depth $d < n$. Its cube $C(\ell)$ has a free coordinate $j$. Two inputs of $C(\ell)$ that differ only in $x_j$ have different parity, but $f$ is constant on $C(\ell)$ by the theorem, a contradiction. So $d = n$ for each leaf, and the $2^n$ cubes are single inputs, one per leaf. A binary tree with $2^n$ leaves has $2^n - 1$ internal nodes. $\square$
 
-So for parity the complete tree is the smallest tree there is, and the only way to make the description shorter is not to describe the tree but a graph in which equal subtrees are written once. The same theorem also counts the number of true inputs, which gives a quick test.
+So for parity the complete tree is the smallest tree there is, and the only way to shorten the description is to describe a graph in which equal subtrees are written once. The same theorem also counts the number of true inputs, which gives a quick test.
 
 **Corollary P8.7.15 (an odd number of true inputs).** If $f$ has an odd number of inputs with value $1$, then every decision tree for $f$ has a leaf at depth $n$ with value $1$, so some path asks about all the variables.
 

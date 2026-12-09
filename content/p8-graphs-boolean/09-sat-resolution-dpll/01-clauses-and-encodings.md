@@ -36,7 +36,7 @@ The clause form looks restrictive, so the first question is whether any function
 
 Node: none · Lean: not yet stated
 
-The idea is to forbid every point where $f$ is false, one point per clause. A clause is false at exactly one assignment if it mentions every variable, and that assignment is easy to read off.
+Forbid every point where $f$ is false, one point per clause. A clause is false at exactly one assignment if it mentions every variable, and that assignment is easy to read off.
 
 *Proof.* For a point $a\in\{0,1\}^n$ let $C_a$ be the clause that contains $x_i$ if $a_i=0$ and $\bar x_i$ if $a_i=1$. Then $C_a$ is false at $a$, because each of its literals is false there. At any other point $b\ne a$ some coordinate has $b_i\ne a_i$, and the literal of $C_a$ on $x_i$ is then true. So $a$ is the only point at which $C_a$ is false. Put $F_f=\{C_a : f(a)=0\}$. A point $b$ with $f(b)=0$ falsifies $C_b\in F_f$, so it is not a model. A point $b$ with $f(b)=1$ is different from every $a$ with $f(a)=0$, so it satisfies every clause of $F_f$. There are at most $2^n$ points, hence at most $2^n$ clauses. $\square$
 
