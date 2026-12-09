@@ -96,7 +96,7 @@ Node: none · Lean: not yet stated
 
 Node: none · Lean: not yet stated
 
-The point is the count of solutions: the auxiliary variables do not add any, because each of them is a function of the inputs.
+The point is the count of solutions: the auxiliary variables do not add any, because each of them is a function of the inputs. Theorem P8.9.19 is the same statement for circuits whose gates are conjunctions, disjunctions and exclusive ors of literals; a chain may use any of the sixteen operations, and the four clauses of the definition describe each of them.
 
 *Proof.* The four clauses of a step exclude, for each pair $(a, b)$, the assignments with $v_j = a$, $v_k = b$ and $v_i \ne a \circ b$. So together they hold exactly when $v_i = v_j \circ v_k$. An assignment satisfies $T$ if and only if this holds for every step. Such an assignment is determined by its values on the inputs, since each $v_i$ is computed from earlier values, and each choice of the input values $a$ gives one: $v_i = x_i(a)$. That is $2^n$ assignments. The unit clause selects those with $x_o(a) = f(a) = 1$. $\square$
 
