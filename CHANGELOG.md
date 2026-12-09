@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.17 - 2026-12-09
+
 ### Added
 - P6 Chapter 11, Polynomial factoring and fast multiplication, is drafted.
 - P6 Chapter 6, Primality and factoring, is drafted.
