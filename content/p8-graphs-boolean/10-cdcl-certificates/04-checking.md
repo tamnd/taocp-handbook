@@ -37,13 +37,13 @@ A proof file is a list of lines that say how the numbered set $D$ changes.
 - An *addition* line "$i\ C\ 0\ h_1 \dots h_k\ 0$" with a number $i$ larger than every number used so far, a clause $C$ and a list $h_1, \dots, h_k$.
 - A *deletion* line "$j\ d\ i_1 \dots i_r\ 0$", in which $i_1, \dots, i_r$ are numbers of clauses of the current set. The checker ignores $j$, and by custom it is the number of the last clause added.
 
-Starting with $D_0 = F$, an addition line adds the clause $C$ under the number $i$ and a deletion line removes the clauses with the numbers $i_1, \dots, i_r$. The line is *valid* if the list of an addition is a hint chain for $C$ in the set before the line, and if the numbers of a deletion are present. The proof is a *refutation* if all lines are valid and some line adds the empty clause.
+Starting with $D_0 = F$, an addition line adds the clause $C$ under the number $i$ and a deletion line removes the clauses numbered $i_1, \dots, i_r$. The line is *valid* if the list of an addition is a hint chain for $C$ in the set before the line, and if the numbers of a deletion are present. The proof is a *refutation* if all lines are valid and some line adds the empty clause.
 
 Node: none · Lean: not yet stated
 
 In this definition the numbers are what a hint chain names, so that a hint that refers to a deleted clause or to a number that has not been used is an error.
 
-**Example P8.10.76 (the proof of the running formula).** The formula $F$ of Section 10.1 has the numbers $1, \dots, 10$ for $c_1, \dots, c_{10}$, and the four learned clauses of Section 10.2 are numbered $11, \dots, 14$.
+**Example P8.10.76 (the proof of the running formula).** The formula $F$ of Section 10.1 has numbers $1, \dots, 10$ for $c_1, \dots, c_{10}$, and the four learned clauses of Section 10.2 are numbered $11, \dots, 14$.
 
 ```text
 11 -1 -4 -9 0 4 5 6 7 0

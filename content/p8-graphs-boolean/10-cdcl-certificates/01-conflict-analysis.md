@@ -194,7 +194,7 @@ Node: none · Lean: not yet stated
 
 Node: none · Lean: not yet stated
 
-The idea is to follow the set $S$ of true literals whose complements make up the current clause. It is a cut of the graph, so each resolution step moves the cut backwards, and the loop stops at the first moment at which the cut has one vertex at level $d$. That vertex is passed by every path. A vertex after it was removed from the cut at some moment, and at that moment the rest of the cut gave a way around it.
+Follow the set $S$ of true literals whose complements make up the current clause. It is a cut of the graph, so each resolution step moves the cut backwards, and the loop stops at the first moment at which the cut has one vertex at level $d$. That vertex is passed by every path. A vertex after it was removed from the cut at some moment, and at that moment the rest of the cut gave a way around it.
 
 *Proof.* For a clause $C$ of the run let $S(C) = \{\bar q : q \in C\}$, a set of literals of $\tau$. Let $C_0, C_1, \dots, C_s$ be the clauses of the run, $S_i = S(C_i)$, and let $w_i$ be the literal removed at step $i + 1$, that is, the complement of the chosen $q$. A step replaces $S_i$ by $S_{i+1} = (S_i \setminus \{w_i\}) \cup N(w_i)$, because the complements of the literals of $R \setminus \{w_i\}$ are exactly the in-neighbours of $w_i$. Also $S_0 = N(\kappa)$. By the proof of Theorem P8.10.21, each $w_i$ is propagated and has level $d$.
 

@@ -74,7 +74,7 @@ Node: none · Lean: not yet stated
 
 Node: none · Lean: not yet stated
 
-Watched literals come next. The test "is some clause unit?" in the loop cannot afford to look at every clause, and a clause with many literals can change its state only when one of its literals becomes false. The idea is to watch two literals of each clause and to look at the clause only when one of the two becomes false.
+Watched literals come next. The test "is some clause unit?" in the loop cannot afford to look at every clause, and a clause with many literals can change its state only when one of its literals becomes false. Watch two literals of each clause and look at the clause only when one of the two becomes false.
 
 **Definition P8.10.38 (watches).** A *watch assignment* for a formula $F$ chooses for each clause of $F$ with at least two literals two distinct literals of the clause, its *watches*. The assignment is *sound* for a trail $\tau$ if for each clause with watches $w_1, w_2$ and for each $i \in \{1, 2\}$: if $w_i$ is false under $A_\tau$, then the other watch $w_{3-i}$ is true under $A_\tau$ and $\lambda(w_{3-i}) \le \lambda(w_i)$.
 
