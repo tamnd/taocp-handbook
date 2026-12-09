@@ -59,7 +59,7 @@ The order of a polynomial of degree $k$ cannot exceed the number of states, and 
 
 Node: none · Lean: not yet stated
 
-The idea is that the period of a sequence is the order of a unit of the ring $F[x]/(m)$, that this ring has $q^{\deg m}$ elements of which $0$ is not a unit, and that the order can reach this bound only when every nonzero element is a power of $x$, which makes the ring a field.
+The period of a sequence is the order of a unit of the ring $F[x]/(m)$; this ring has $q^{\deg m}$ elements of which $0$ is not a unit, and the order can reach this bound only when every nonzero element is a power of $x$, which makes the ring a field.
 
 *Proof.* Put $R = F[x]/(f)$, which has $q^k$ elements by Theorem P6.3.107. The powers $x^0, \dots, x^{t-1}$ with $t = \operatorname{ord}(f)$ are $t$ different units, because $x^i = x^j$ with $i < j < t$ gives $x^{j-i} = 1$ with $0 < j - i < t$. Since $0$ is not a unit of $R$, $t \le q^k - 1$.
 

@@ -28,7 +28,7 @@ $$X_n - X_0 \equiv (a^n - 1)X_0 + cS_n = S_n\,(bX_0 + c) \pmod m. \tag{1}$$
 
 Node: none · Lean: `TAOCP.S3_2_1_2.geomS_pow_dvd_iff`
 
-The idea is to cut $n$ into a power of $p$ and a part prime to $p$, and to see that each multiplication by $p$ in the exponent multiplies $S_n$ by exactly one more factor $p$.
+Cut $n$ into a power of $p$ and a part prime to $p$, and see that each multiplication by $p$ in the exponent multiplies $S_n$ by exactly one more factor $p$.
 
 *Proof.* Since $a \equiv 1 \pmod p$, each term of $S_n$ is $\equiv 1$, so $S_n \equiv n \pmod p$; this is the last claim, and it gives the lemma for $p \nmid n$. Next, for each $n \ge 1$ the identity $S_{pn} = S_n \cdot Q$ holds with $Q = 1 + A + \cdots + A^{p-1}$ and $A = a^n$: the exponents $0, \dots, pn - 1$ are written as $i n + j$ with $0 \le i < p$ and $0 \le j < n$. Write $A = 1 + u$. By the assumption on $a$, $p \mid u$, and for $p = 2$ even $4 \mid u$, because $a^n - 1 = (a-1)S_n$. Expanding $(1 + u)^i = 1 + iu + u^2(\cdots)$ gives
 $$Q = \sum_{i=0}^{p-1} (1+u)^i \equiv p + u\,\frac{p(p-1)}{2} \pmod{u^2}.$$
@@ -121,7 +121,7 @@ Node: none · Lean: not yet stated
 
 Node: none · Lean: not yet stated
 
-The idea is that $B$ is the recurrence as it stood just before the last change of length, $b$ is its discrepancy at that moment, and $z^m B$ is a correction that removes the current discrepancy without disturbing the earlier terms.
+Here $B$ is the recurrence as it stood just before the last change of length, $b$ is its discrepancy at that moment, and $z^m B$ is a correction that removes the current discrepancy without disturbing the earlier terms.
 
 *Proof.* The following statements hold at the start of the pass with index $n$, and the proof is by induction on $n$. Let $n_B$ be the index of the pass in which $B$ was last set, with $n_B = -1$ at the start, and let $L_B$ be the length of $B$ ($L_B = 0$ at the start). (1) $C$ has constant term $1$, length $L = L_n$ and generates $s_0, \dots, s_{n-1}$. (2) $B$ has length $L_B$, generates $s_0, \dots, s_{n_B - 1}$, and $d_B(n_B) = b \ne 0$ when $n_B \ge 0$. (3) $L = n_B + 1 - L_B$ and $m = n - n_B$. At the start, $n = 0$, $L = 0 = -1 + 1 - 0$ and $m = 1$, and all of (1) to (3) hold.
 

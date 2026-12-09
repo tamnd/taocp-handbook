@@ -74,7 +74,7 @@ Node: none · Lean: `frobenius`, from Mathlib
 
 Node: none · Lean: `FiniteField.frobeniusAlgEquiv`, `FiniteField.pow_card`, from Mathlib
 
-*Proof.* The idea is to count: on a finite set an injective map is a bijection, and a nonzero polynomial has no more roots than its degree. For (1), the map $\sigma$ respects sums by Theorem P6.3.27, and products and $1$ because $K$ is commutative. It is a ring homomorphism from a field, hence injective by Proposition P6.3.33, and so bijective since $K$ is finite.
+*Proof.* Two counting facts do the work: on a finite set an injective map is a bijection, and a nonzero polynomial has no more roots than its degree. For (1), the map $\sigma$ respects sums by Theorem P6.3.27, and products and $1$ because $K$ is commutative. It is a ring homomorphism from a field, hence injective by Proposition P6.3.33, and so bijective since $K$ is finite.
 
 For (2), the group $K^{\times}$ has $p^n - 1$ elements, so $a^{p^n - 1} = 1$ for $a \ne 0$ by Corollary P6.1.49, and $a^{p^n} = a$ for all $a$, including $0$. The prime field $P$ has $p$ elements, and the same argument for $P$ gives $a^p = a$ for $a \in P$. So the $p$ elements of $P$ are roots of $x^p - x$. This polynomial is nonzero of degree $p$ and has at most $p$ roots by Corollary P6.3.58. So its roots are exactly the elements of $P$.
 

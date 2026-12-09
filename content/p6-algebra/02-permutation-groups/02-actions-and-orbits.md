@@ -97,7 +97,7 @@ $$\frac{1}{|G|} \sum_{g \in G} |X^g|.$$
 
 Lean: `MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group` states that the sum of the sizes of the fixed sets equals the number of orbits times $|G|$ (proved in Mathlib).
 
-*Proof.* The idea is that each orbit contributes exactly $|G|$ to the sum of the stabilizer sizes, because a large orbit has small stabilizers. By the lemma the sum equals $\sum_{x} |G_x|$. By the theorem on orbit and stabilizer, $|G_x| = |G| / |G \cdot x|$. Group the points by orbit. An orbit $O$ has $|O|$ points, each with $|G_x| = |G|/|O|$, so the points of $O$ add $|G|$ to the sum. So the sum is $|G|$ times the number of orbits. $\square$
+*Proof.* Each orbit contributes exactly $|G|$ to the sum of the stabilizer sizes, because a large orbit has small stabilizers. By the lemma the sum equals $\sum_{x} |G_x|$. By the theorem on orbit and stabilizer, $|G_x| = |G| / |G \cdot x|$. Group the points by orbit. An orbit $O$ has $|O|$ points, each with $|G_x| = |G|/|O|$, so the points of $O$ add $|G|$ to the sum. So the sum is $|G|$ times the number of orbits. $\square$
 
 **Example P6.2.75 (necklaces of four beads, two colors).** The group $\mathbb{Z}/4$ of the rotations acts on the $16$ colorings. The sizes of the fixed sets are $16, 2, 4, 2$, as above. The number of orbits is $(16 + 2 + 4 + 2) / 4 = 6$, which agrees with the list of the six orbits. A coloring is fixed by a rotation if and only if it is constant on the cycles of the rotation, so the fixed set of a rotation with $c$ cycles has $k^c$ elements for $k$ colors.
 

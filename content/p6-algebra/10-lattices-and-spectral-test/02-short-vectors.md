@@ -29,11 +29,11 @@ Each $b_i^*$ is $b_i$ with its projection onto the span of the earlier vectors t
 
 Node: none · Lean: `InnerProductSpace.gramSchmidt_orthogonal`, from Mathlib
 
-*Proof.* The idea is that $b_i^*$ is $b_i$ minus a combination of earlier $b_j^*$, so triangular algebra gives both the spans and the determinant. Induction on $i$. Suppose $b_1^*, \dots, b_{i-1}^*$ are nonzero, pairwise orthogonal and span the same space as $b_1, \dots, b_{i-1}$. For $k < i$ the dot product $b_i^* \cdot b_k^* = b_i \cdot b_k^* - \sum_{j<i} \mu_{ij} (b_j^* \cdot b_k^*) = b_i \cdot b_k^* - \mu_{ik} |b_k^*|^2 = 0$ by orthogonality of the earlier vectors and the definition of $\mu_{ik}$. The vector $b_i^*$ is not zero, since otherwise $b_i$ would be a combination of $b_1^*, \dots, b_{i-1}^*$, so of $b_1, \dots, b_{i-1}$, against independence. The span of $b_1^*, \dots, b_i^*$ is that of $b_1, \dots, b_i$ since $b_i$ and $b_i^*$ differ by an element of the span of the earlier vectors.
+*Proof.* Since $b_i^*$ is $b_i$ minus a combination of earlier $b_j^*$, triangular algebra gives both the spans and the determinant. Induction on $i$. Suppose $b_1^*, \dots, b_{i-1}^*$ are nonzero, pairwise orthogonal and span the same space as $b_1, \dots, b_{i-1}$. For $k < i$ the dot product $b_i^* \cdot b_k^* = b_i \cdot b_k^* - \sum_{j<i} \mu_{ij} (b_j^* \cdot b_k^*) = b_i \cdot b_k^* - \mu_{ik} |b_k^*|^2 = 0$ by orthogonality of the earlier vectors and the definition of $\mu_{ik}$. The vector $b_i^*$ is not zero, since otherwise $b_i$ would be a combination of $b_1^*, \dots, b_{i-1}^*$, so of $b_1, \dots, b_{i-1}$, against independence. The span of $b_1^*, \dots, b_i^*$ is that of $b_1, \dots, b_i$ since $b_i$ and $b_i^*$ differ by an element of the span of the earlier vectors.
 
-For the determinant, let $B^*$ be the matrix with the rows $b_i^*$. The definition says $B = M B^*$ with the lower triangular matrix $M$ whose diagonal is $1$ and whose entries below the diagonal are $\mu_{ij}$. So $\det B = \det B^*$. The product $B^* (B^*)^T$ is the diagonal matrix with the entries $|b_i^*|^2$, by orthogonality, so $(\det B^*)^2 = \prod |b_i^*|^2$. $\square$
+For the determinant, let $B^*$ be the matrix with rows $b_i^*$. The definition says $B = M B^*$ with the lower triangular matrix $M$ whose diagonal is $1$ and whose entries below the diagonal are $\mu_{ij}$. So $\det B = \det B^*$. The product $B^* (B^*)^T$ is the diagonal matrix with entries $|b_i^*|^2$, by orthogonality, so $(\det B^*)^2 = \prod |b_i^*|^2$. $\square$
 
-**Example P6.10.29 (the determinant in three dimensions).** For the basis above, $5 \cdot \frac{14}5 \cdot \frac72 = 49$, so $\det L = 7$. The matrix with the rows $(2, 1, 0), (1, 2, 1), (0, 1, 3)$ has the determinant $2 (6 - 1) - 1 (3 - 0) + 0 = 7$.
+**Example P6.10.29 (the determinant in three dimensions).** For the basis above, $5 \cdot \frac{14}5 \cdot \frac72 = 49$, so $\det L = 7$. The matrix with rows $(2, 1, 0), (1, 2, 1), (0, 1, 3)$ has the determinant $2 (6 - 1) - 1 (3 - 0) + 0 = 7$.
 
 **Example P6.10.30 (a plane again).** For the basis $(101, 0), (-12, 1)$ the lengths $|b_1^*| = 101$ and $|b_2^*| = 1$ multiply to $101$, and the determinant of the matrix is $101$.
 
@@ -184,7 +184,7 @@ The two halves of the claim are of different kinds. When the loop ends, $k = n +
 
 Node: none · Lean: not yet stated
 
-*Proof.* The idea is that the second condition makes the Gram-Schmidt lengths decrease by a factor of at most $2$ at each step, so the last one is not much shorter than $|b_1|$, and the last one is a lower bound for $\lambda_1$ by the lemma on lower bounds. Since $\mu_{i,i-1}^2 \le \frac14$, the second condition gives $|b_i^*|^2 \ge (\frac34 - \frac14) |b_{i-1}^*|^2 = \frac12 |b_{i-1}^*|^2$. By induction $|b_j^*|^2 \ge 2^{-(j-1)} |b_1^*|^2 \ge 2^{-(n-1)} |b_1|^2$ for $1 \le j \le n$. By the lemma on lower bounds, $\lambda_1(L)^2 \ge \min_j |b_j^*|^2 \ge 2^{-(n-1)} |b_1|^2$. $\square$
+*Proof.* The second condition makes the Gram-Schmidt lengths decrease by a factor of at most $2$ at each step, so the last one is not much shorter than $|b_1|$, and the last one is a lower bound for $\lambda_1$ by the lemma on lower bounds. Since $\mu_{i,i-1}^2 \le \frac14$, the second condition gives $|b_i^*|^2 \ge (\frac34 - \frac14) |b_{i-1}^*|^2 = \frac12 |b_{i-1}^*|^2$. By induction $|b_j^*|^2 \ge 2^{-(j-1)} |b_1^*|^2 \ge 2^{-(n-1)} |b_1|^2$ for $1 \le j \le n$. By the lemma on lower bounds, $\lambda_1(L)^2 \ge \min_j |b_j^*|^2 \ge 2^{-(n-1)} |b_1|^2$. $\square$
 
 **Example P6.10.63 (a run in three dimensions, $m = 101$ and $a = 12$).** The lattice of integer vectors $(s_1, s_2, s_3)$ with $s_1 + 12 s_2 + 144 s_3 \equiv 0 \pmod{101}$ has the basis $(101, 0, 0), (-12, 1, 0), (-43, 0, 1)$, since $144 = 101 + 43$. The algorithm performs $6$ exchanges and returns $(-3, -1, -2), (-2, 5, 1), (1, 1, -5)$, the basis of the example of dimension three above. The shortest vector is the first one, as the next example shows.
 
@@ -209,7 +209,7 @@ Exercises 1 and 2 are hand computations with Gram-Schmidt and the algorithm of G
 
 ### Lean
 
-Mathlib has `InnerProductSpace.gramSchmidt` for a family of vectors of an inner product space, with the theorem `InnerProductSpace.gramSchmidt_orthogonal`, which is the orthogonality in the theorem on Gram-Schmidt vectors. It has Minkowski's theorem for a symmetric convex set in a space with a Haar measure as `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`, which is the strict form of the theorem here. The compact form, the reduction in the plane and the algorithm of Lenstra, Lenstra and Lovász are not stated in Mathlib. The algorithms of this section work on integer vectors in a finite computation, and a Lean proof of them would be a statement about lists of integer vectors, not about measure.
+Mathlib has `InnerProductSpace.gramSchmidt` for a family of vectors of an inner product space, with the theorem `InnerProductSpace.gramSchmidt_orthogonal`, which is the orthogonality in the theorem on Gram-Schmidt vectors. It has Minkowski's theorem for a symmetric convex set in a space with a Haar measure as `MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`, which is the strict form of the theorem here. The compact form, the reduction in the plane and the algorithm of Lenstra, Lenstra and Lovász are not stated in Mathlib. The algorithms of this section work on integer vectors in a finite computation, and a Lean proof of them would be a statement about lists of integer vectors.
 
 ### Notes and history
 

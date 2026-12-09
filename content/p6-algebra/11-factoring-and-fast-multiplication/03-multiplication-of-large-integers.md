@@ -29,7 +29,7 @@ The cost of the transform as it stands is limited by the multiplications in $\ma
 
 Node: none · Lean: not yet stated
 
-The idea is to work in $\mathbb{Z}/(2^t + 1)$, in which $2^t = -1$. By the lemma on powers of $2$ in Section 11.2, $\omega = 2^{2t/n}$ is a principal $n$-th root of unity there whenever $n$ is a power of $2$ dividing $2t$ (Exercise 8). A multiplication by a power of $\omega$ is a shift of the binary representation and a reduction, so the transform needs no true multiplications, only the $n$ pointwise products, and these are products of numbers of about $\sqrt n$ bits, to which the method is applied again. The recursion has depth $O(\log\log n)$, and this gives the bound. A full proof, with the choice of the parameters, is in Section 4.3.3 of TAOCP, and the handbook takes it up in C4, Section 4.3.3.
+Work in $\mathbb{Z}/(2^t + 1)$, in which $2^t = -1$. By the lemma on powers of $2$ in Section 11.2, $\omega = 2^{2t/n}$ is a principal $n$-th root of unity there whenever $n$ is a power of $2$ dividing $2t$ (Exercise 8). A multiplication by a power of $\omega$ is a shift of the binary representation and a reduction, so the transform needs no true multiplications, only the $n$ pointwise products, and these are products of numbers of about $\sqrt n$ bits, to which the method is applied again. The recursion has depth $O(\log\log n)$, and this gives the bound. A full proof, with the choice of the parameters, is in Section 4.3.3 of TAOCP, and the handbook takes it up in C4, Section 4.3.3.
 
 Division is not harder than multiplication, up to a constant. The key is Newton's method for the reciprocal.
 

@@ -47,7 +47,7 @@ Node: none · Lean: `ArithmeticFunction.moebius`, from Mathlib
 
 Node: none · Lean: `ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq`, from Mathlib
 
-*Proof.* The idea is that $\mu$ is an inverse of the sum over divisors, because of one identity: $\sum_{d \mid m} \mu(d) = 1$ for $m = 1$ and $0$ for $m > 1$. For $m > 1$ let $r_1, \dots, r_s$ be its different prime divisors, $s \ge 1$. Only squarefree divisors count, and they correspond to the subsets of $\{r_1, \dots, r_s\}$, so the sum is $\sum_{j=0}^{s} \binom{s}{j} (-1)^j = (1 - 1)^s = 0$.
+*Proof.* The function $\mu$ is an inverse of the sum over divisors, because of one identity: $\sum_{d \mid m} \mu(d) = 1$ for $m = 1$ and $0$ for $m > 1$. For $m > 1$ let $r_1, \dots, r_s$ be its different prime divisors, $s \ge 1$. Only squarefree divisors count, and they correspond to the subsets of $\{r_1, \dots, r_s\}$, so the sum is $\sum_{j=0}^{s} \binom{s}{j} (-1)^j = (1 - 1)^s = 0$.
 
 Suppose now $g(n) = \sum_{d \mid n} f(d)$ for all $n$. Then
 $$\sum_{d \mid n} \mu(n/d) g(d) = \sum_{d \mid n} \mu(n/d) \sum_{e \mid d} f(e) = \sum_{e \mid n} f(e) \sum_{e \mid d \mid n} \mu(n/d).$$
@@ -185,7 +185,7 @@ Exercises 1 to 3 count and factor in small cases. Exercises 4 to 6 compute minim
 
 ### Lean
 
-Mathlib has the Möbius function and the inversion formula (`ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq`), the splitting field of $x^{p^n} - x$ (`GaloisField`) and the cyclic Galois group of an extension of finite fields, and it proves the heart of Theorem P6.7.41, that an irreducible $f$ over $\mathbb{F}_q$ divides $x^{q^n} - x$ exactly when its degree divides $n$ (`Irreducible.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X`). It does not state Gauss's formula for the number of irreducible polynomials, nor the count of primitive polynomials, so these two theorems are not stated in the project yet. The tables of this section come from a search over all polynomials of small degree, which the reader can repeat with a short program, and not from Lean.
+Mathlib has the Möbius function and the inversion formula (`ArithmeticFunction.sum_eq_iff_sum_mul_moebius_eq`), the splitting field of $x^{p^n} - x$ (`GaloisField`) and the cyclic Galois group of an extension of finite fields, and it proves the main step of Theorem P6.7.41, that an irreducible $f$ over $\mathbb{F}_q$ divides $x^{q^n} - x$ exactly when its degree divides $n$ (`Irreducible.natDegree_dvd_iff_dvd_X_pow_card_pow_sub_X`). It does not state Gauss's formula for the number of irreducible polynomials, nor the count of primitive polynomials, so these two theorems are not stated in the project yet. The tables of this section come from a search over all polynomials of small degree, which the reader can repeat with a short program, and not from Lean.
 
 ### Notes and history
 

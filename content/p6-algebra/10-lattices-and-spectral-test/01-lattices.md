@@ -15,7 +15,7 @@ reviewed_by: []
 
 The pairs $(x, 5x \bmod 17)$ for $x = 1, \dots, 16$ are sixteen points of the plane. Whatever they look like, they are all of the form $(x, y)$ with $y \equiv 5x \pmod{17}$, and the set of all integer pairs with this property is closed under addition and subtraction and has a basis of two vectors. Sets of this kind are the subject of the section, and the first task is to say which subgroups of $\mathbb{R}^n$ deserve the name.
 
-**Definition P6.10.1 (lattice).** Let $b_1, \dots, b_n$ be linearly independent vectors of $\mathbb{R}^n$. The lattice with basis $b_1, \dots, b_n$ is the set $L = \{x_1 b_1 + \cdots + x_n b_n : x_1, \dots, x_n \in \mathbb{Z}\}$. Let $B$ be the matrix with the rows $b_1, \dots, b_n$. The determinant of the lattice is $\det L = |\det B|$.
+**Definition P6.10.1 (lattice).** Let $b_1, \dots, b_n$ be linearly independent vectors of $\mathbb{R}^n$. The lattice with basis $b_1, \dots, b_n$ is the set $L = \{x_1 b_1 + \cdots + x_n b_n : x_1, \dots, x_n \in \mathbb{Z}\}$. Let $B$ be the matrix with rows $b_1, \dots, b_n$. The determinant of the lattice is $\det L = |\det B|$.
 
 The determinant is the volume of the box spanned by the basis, so it measures how sparse the lattice is: a lattice of determinant $D$ has about one point in each region of volume $D$. That the number does not depend on the basis chosen is the first theorem of the section.
 
@@ -31,11 +31,11 @@ A lattice has many bases. The pair $(7, 4), (4, 3)$ also generates the lattice o
 
 Node: none · Lean: not yet stated
 
-*Proof.* The idea is that each basis is a set of integer combinations of the other, and the two matrices of coefficients are inverse to each other. Suppose that both bases generate $L$. Each row of $C$ lies in $L$, so it is an integer combination of the rows of $B$, which says $C = UB$ with $U$ an integer matrix. In the same way $B = VC$ with $V$ an integer matrix. Then $B = VUB$, and since $B$ is invertible, $VU = I$. So $\det V \det U = 1$ with both determinants integers, and $\det U = \pm 1$.
+*Proof.* Each basis is a set of integer combinations of the other, and the two matrices of coefficients are inverse to each other. Suppose that both bases generate $L$. Each row of $C$ lies in $L$, so it is an integer combination of the rows of $B$, which says $C = UB$ with $U$ an integer matrix. In the same way $B = VC$ with $V$ an integer matrix. Then $B = VUB$, and since $B$ is invertible, $VU = I$. So $\det V \det U = 1$ with both determinants integers, and $\det U = \pm 1$.
 
 Conversely let $C = UB$ with $\det U = \pm 1$. Every row of $C$ is an integer combination of the rows of $B$, so the lattice of $C$ lies in that of $B$. The inverse $U^{-1} = \operatorname{adj}(U) / \det U$ has integer entries, and $B = U^{-1} C$, so the rows of $B$ are integer combinations of the rows of $C$, and the two lattices are equal. Finally $\det C = \det U \det B$, so $|\det C| = |\det B|$. $\square$
 
-**Example P6.10.6 (two bases of one lattice).** For the lattice $L$ with basis $(3, 1), (1, 2)$ take $U = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, of determinant $1$. Then $UB$ has the rows $2 (3, 1) + (1, 2) = (7, 4)$ and $(3, 1) + (1, 2) = (4, 3)$, whose determinant is $21 - 16 = 5$. Both rows satisfy $x \equiv 3y \pmod 5$, since $7 - 12 = -5$ and $4 - 9 = -5$.
+**Example P6.10.6 (two bases of one lattice).** For the lattice $L$ with basis $(3, 1), (1, 2)$ take $U = \begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}$, of determinant $1$. Then $UB$ has rows $2 (3, 1) + (1, 2) = (7, 4)$ and $(3, 1) + (1, 2) = (4, 3)$, whose determinant is $21 - 16 = 5$. Both rows satisfy $x \equiv 3y \pmod 5$, since $7 - 12 = -5$ and $4 - 9 = -5$.
 
 **Example P6.10.7 (a basis of a sublattice).** With $U = \begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$ of determinant $-2$ the rows of $UB$ are $(4, 3)$ and $(2, -1)$, and their determinant is $-4 - 6 = -10$. They generate a lattice inside $L$ with determinant $10 = 2 \cdot 5$. Since the determinant does not depend on the basis, a lattice of determinant $10$ cannot be $L$, so the two rows generate a proper sublattice: $(3, 1)$, for one, is not an integer combination of them.
 

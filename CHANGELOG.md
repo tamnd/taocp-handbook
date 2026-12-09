@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- Part 6 states its ideas directly, without stock openers and straw-man contrasts.
 - Part 8, Chapters 1 to 5 states its ideas directly, without stock openers and straw-man contrasts.
 - Chapter 6 and Parts 0 to 2 state their ideas directly, without stock openers and straw-man contrasts.
 - P5 Chapter 3, Euler-Maclaurin summation, is rewritten in the voice of a mathematics text.

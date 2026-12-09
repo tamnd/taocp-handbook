@@ -152,7 +152,7 @@ Each of the $\binom{n}{k}_2$ is an integer, and $\binom{n}{k}_2 = \binom{n}{n-k}
 
 Node: none · Lean: not yet stated
 
-The idea is to count in two ways the ordered lists of $k$ independent vectors of $\mathbb{F}_2^n$: once as a whole, and once as a choice of a subspace followed by a choice of a basis of it.
+Count in two ways the ordered lists of $k$ independent vectors of $\mathbb{F}_2^n$: once as a whole, and once as a choice of a subspace followed by a choice of a basis of it.
 
 *Proof.* Choose the vectors $v_1, v_2, \dots, v_k$ one at a time. The vector $v_{i+1}$ must lie outside $\langle v_1, \dots, v_i \rangle$, which has $2^i$ elements, so there are $2^n - 2^i$ choices, and $v_1, \dots, v_{i+1}$ stay independent by the argument in the proof of the dimension theorem. So there are $\prod_{i=0}^{k-1} (2^n - 2^i)$ independent lists of length $k$. Each such list is a basis of exactly one $k$-dimensional subspace, its span, and a subspace of dimension $k$ has, by the same count with $n$ replaced by $k$ (the vectors of a basis lie in the subspace, which behaves like $\mathbb{F}_2^k$ for counting), exactly $\prod_{i=0}^{k-1} (2^k - 2^i)$ ordered bases: the vector $v_{i+1}$ must avoid the $2^i$ elements of the span so far, and it ranges over the $2^k$ elements of the subspace. Dividing the two counts gives the first form of the formula. Dividing numerator and denominator of each factor by $2^i$ gives $(2^{n-i} - 1)/(2^{k-i} - 1)$. The symmetry follows from $\prod_{i=0}^{k-1}(2^{n-i}-1) / \prod_{j=1}^{k}(2^j - 1)$, which is $\dfrac{[n]!}{[k]! \, [n-k]!}$ in the notation $[m]! = \prod_{j=1}^{m}(2^j - 1)$, and this expression is unchanged when $k$ is replaced by $n - k$. $\square$
 

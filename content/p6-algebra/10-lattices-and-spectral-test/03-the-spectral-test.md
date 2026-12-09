@@ -22,7 +22,7 @@ For $t \ge 2$ let $L_t$ be the lattice of Section 10.1: the integer vectors $(x_
 
 Node: none · Lean: not yet stated
 
-*Proof.* The idea is that each coordinate of $p_n$ is determined modulo $m$ by the first, and the lattice $L_t$ is the set of integer vectors with this property. Induction on $j$ gives $x_{n+j-1} \equiv a^{j-1} x_n + c (1 + a + \cdots + a^{j-2}) \pmod m$: this holds for $j = 1$, and if it holds for $j$ then $x_{n+j} \equiv a x_{n+j-1} + c \equiv a^j x_n + c (a + \cdots + a^{j-1}) + c$, which is the formula for $j + 1$. So the $j$-th coordinate of $p_n - w$ is $x_{n+j-1} - w_j \equiv a^{j-1} x_n = a^{j-1} (p_n - w)_1 \pmod m$, since $w_1 = 0$. Hence $p_n - w \in L_t$.
+*Proof.* Each coordinate of $p_n$ is determined modulo $m$ by the first, and the lattice $L_t$ is the set of integer vectors with this property. Induction on $j$ gives $x_{n+j-1} \equiv a^{j-1} x_n + c (1 + a + \cdots + a^{j-2}) \pmod m$: this holds for $j = 1$, and if it holds for $j$ then $x_{n+j} \equiv a x_{n+j-1} + c \equiv a^j x_n + c (a + \cdots + a^{j-1}) + c$, which is the formula for $j + 1$. So the $j$-th coordinate of $p_n - w$ is $x_{n+j-1} - w_j \equiv a^{j-1} x_n = a^{j-1} (p_n - w)_1 \pmod m$, since $w_1 = 0$. Hence $p_n - w \in L_t$.
 
 For the second claim let $S = (w + L_t) \cap \{0, \dots, m-1\}^t$. A point of $S$ is determined by its first coordinate $y \in \{0, \dots, m-1\}$, since the $j$-th coordinate is the residue of $w_j + a^{j-1} y$ modulo $m$. Each first coordinate occurs, so $|S| = m$. The points $p_0, \dots, p_{m-1}$ lie in $w + L_t$ by the first claim and have their coordinates in $\{0, \dots, m-1\}$, so they lie in $S$, and their first coordinates $x_0, \dots, x_{m-1}$ are all different, so they are $m$ different points of $S$. Hence they are all of $S$. $\square$
 
@@ -76,7 +76,7 @@ Node: none · Lean: not yet stated
 
 **Example P6.10.75 (the lines of the sixteen points).** Let $\Lambda = L_2$ for $m = 17$ and $a = 5$, and take the dual vector $\frac1{17} (2, 3)$, which lies in $\Lambda^*$ by the lemma. Its hyperplanes $H_c$ are the lines $2x + 3y = 17c$, and by (b) their distance is $17/\sqrt{13} \approx 4.71$. All sixteen points lie on the lines with $c = 1, 2, 3, 4$, and the numbers of points on them are $3, 5, 5, 3$.
 
-**Example P6.10.76 (another family).** The vector $\frac1{17} (-3, 4)$ also lies in the dual, and it gives the lines $-3x + 4y = 17c$ at the distance $17/5 = 3.4$. The sixteen points occupy six of them, $c = -2, \dots, 3$, with the numbers $1, 3, 4, 4, 3, 1$ of points. The first family has fewer lines and a larger distance between them, so it is the worse family for the generator.
+**Example P6.10.76 (another family).** The vector $\frac1{17} (-3, 4)$ also lies in the dual, and it gives the lines $-3x + 4y = 17c$ at the distance $17/5 = 3.4$. The sixteen points occupy six of them, $c = -2, \dots, 3$, with $1, 3, 4, 4, 3, 1$ points. The first family has fewer lines and a larger distance between them, so it is the worse family for the generator.
 
 The quantity that controls the worst family is the length of the shortest vector. Let $\Lambda = \frac1m L_t$, the lattice of the points scaled to the unit cube. Its dual is $m L_t^* = M_t$, by the lemma. By the theorem a vector $s \in M_t$ gives the family of the hyperplanes $s \cdot x = c$ in the unit cube, at the distance $1/|s|$. The largest distance is the reciprocal of the shortest vector.
 
@@ -94,7 +94,7 @@ The reciprocal $1/\nu_t$ is then the number to estimate for a given generator. O
 
 Node: none · Lean: not yet stated
 
-*Proof.* The idea is to apply the theorem on the distance to the lattice $\Lambda = \frac1m L_t$, whose dual is $M_t$. First the description of $G$. The lattice $L_t$ contains $m \mathbb{Z}^t$, so each $p_n/m + z$ lies in $G$. Conversely, for $x \in w + L_t$ let $x'$ be the vector of the residues of its coordinates modulo $m$. Then $x - x' \in m \mathbb{Z}^t \subseteq L_t$, so $x' \in (w + L_t) \cap \{0, \dots, m-1\}^t$, and $x'$ is one of the points $p_n$. Hence $x/m = p_n/m + (x - x')/m$ with $(x - x')/m \in \mathbb{Z}^t$.
+*Proof.* Apply the theorem on the distance to the lattice $\Lambda = \frac1m L_t$, whose dual is $M_t$. First the description of $G$. The lattice $L_t$ contains $m \mathbb{Z}^t$, so each $p_n/m + z$ lies in $G$. Conversely, for $x \in w + L_t$ let $x'$ be the vector of the residues of its coordinates modulo $m$. Then $x - x' \in m \mathbb{Z}^t \subseteq L_t$, so $x' \in (w + L_t) \cap \{0, \dots, m-1\}^t$, and $x'$ is one of the points $p_n$. Hence $x/m = p_n/m + (x - x')/m$ with $(x - x')/m \in \mathbb{Z}^t$.
 
 Next $G = \frac wm + \Lambda$, and $\Lambda^* = m L_t^* = M_t$, since $(c\Lambda)^* = \frac1c \Lambda^*$ for $c \ne 0$, which is immediate from the definition, and since $m L_t^* = M_t$ by the lemma on the dual of $L_t$. By parts (a) and (b) of the theorem on the distance, each nonzero $s \in M_t$ gives a family that contains $G$, with the spacing $1/|s|$. By part (d), a family with unit normal $u$ and spacing $d$ that contains all of $G$ has $u/d \in M_t$, and the family is the family of $s = u/d$, so $d = 1/|s| \le 1/\nu_t$. Finally a shortest nonzero vector $s_0$ of $M_t$ is not $\ell z$ with $z \in M_t$ and $|\ell| \ge 2$, since then $z \ne 0$ and $|z| < |s_0|$. By part (c) each hyperplane of its family meets $G$. $\square$
 
