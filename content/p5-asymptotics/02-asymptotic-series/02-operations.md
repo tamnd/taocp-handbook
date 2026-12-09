@@ -16,9 +16,9 @@ reviewed_by: []
 
 Expansions are useful only if they can be combined: the expansion of $1/E(x)$ should follow from that of $E(x)$ without going back to an integral.
 
-The scale is $x^{-k}$ as $x \to \infty$. A *power expansion* is a statement $f(x) \sim \sum_{k \ge 0} a_k x^{-k}$, and the formal series $A(z) = \sum a_k z^k$, with $z = 1/x$, stands for it. Sums, products and compositions of expansions are then those of the series $A(z)$ in P3, and integration term by term is allowed. Differentiation needs a hypothesis, and the last two theorems show why.
+The scale is $x^{-k}$ as $x \to \infty$. A *power expansion* is a statement $f(x) \sim \sum_{k \ge 0} a_k x^{-k}$, and the formal series $A(z) = \sum a_k z^k$, with $z = 1/x$, stands for it. Sums, products and compositions of expansions are then those of the series $A(z)$ in P3.
 
-Do the rules of power series carry over to expansions that need not converge? For sums and products they do, because the error of each factor is a known power of $1/x$.
+For sums and products the rules of power series carry over to divergent expansions, because each partial sum has an error of a known order.
 
 **Theorem P5.2.25 (sum and product).** Let $f \sim \sum a_k x^{-k}$ and $g \sim \sum b_k x^{-k}$, and let $\lambda$ be a real number. Then $f + g \sim \sum (a_k + b_k) x^{-k}$, $\lambda f \sim \sum \lambda a_k x^{-k}$ and $f g \sim \sum c_k x^{-k}$ with $c_k = \sum_{j=0}^{k} a_j b_{k-j}$.
 
@@ -26,9 +26,9 @@ Lean: no statement. Mathlib has `Asymptotics.IsBigO.add` and `Asymptotics.IsBigO
 
 **Example P5.2.26.** Let $f(x) = 1/(x - 1) \sim \sum_{k \ge 1} x^{-k}$ and $g(x) = \sqrt{x^2+1} - x \sim \frac{1}{2x} - \frac{1}{8x^3} + \cdots$. The product has the coefficients of $x^{-2}$, $x^{-3}$, $x^{-4}$: $\frac12$, $\frac12$ and $\frac12 - \frac18 = \frac38$. At $x = 20$ the exact value of $f g$ is $0.00131497$, and the three-term sum is $\frac{1}{2 \cdot 400} + \frac{1}{2 \cdot 8000} + \frac{3}{8 \cdot 160000} = 0.00125 + 0.0000625 + 0.00000234 = 0.00131484$, a relative error of about $10^{-4}$.
 
-**Example P5.2.27.** For $f(x) = 1 + 1/x$ and $g(x) = 1 - 1/x$ the product is $1 - 1/x^2$ exactly. The expansion theorem gives $c_0 = 1$, $c_1 = 1 - 1 = 0$, $c_2 = -1$ and $c_k = 0$ for $k \ge 3$.
+**Example P5.2.27.** When the product is known exactly, the rule must give it back. For $f(x) = 1 + 1/x$ and $g(x) = 1 - 1/x$ the product is $1 - 1/x^2$ exactly. The expansion theorem gives $c_0 = 1$, $c_1 = 1 - 1 = 0$, $c_2 = -1$ and $c_k = 0$ for $k \ge 3$.
 
-Quotients, exponentials and logarithms are compositions with a convergent power series, so one theorem covers them all. It asks that $h$ be analytic at $a_0$, since $f(x) \to a_0$ and $h$ is evaluated only near that point.
+Quotients, exponentials and logarithms are compositions with a convergent power series, so one theorem covers them all. Since $f(x) \to a_0$, the function $h$ need be analytic only near $a_0$.
 
 **Theorem P5.2.28 (composition with an analytic function).** Let $f \sim \sum a_k x^{-k}$ and let $h(y) = \sum_{j \ge 0} h_j (y - a_0)^j$ converge for $|y - a_0| < \rho$ with $\rho > 0$. Then $h(f(x)) \sim \sum c_k x^{-k}$, where $\sum c_k z^k$ is the formal series $h_0 + h_1 (a_1 z + a_2 z^2 + \cdots) + h_2 (a_1 z + a_2 z^2 + \cdots)^2 + \cdots$.
 
@@ -42,15 +42,17 @@ The hypothesis $a_0 \ne 0$ is needed: $f(x) = 1/x$ has $a_0 = 0$, and $1/f = x$ 
 
 **Example P5.2.31.** The exponential of $E$ has the expansion $e^{E(x)} \sim 1 + \frac1x - \frac{1}{2x^2} + \frac{7}{6x^3} - \frac{95}{24 x^4} + \frac{2081}{120 x^5} + \cdots$. At $x = 100$ the exact value is $e^{E(100)} = 1.0099511287$, and the sums up to $x^{-2}$, $x^{-3}$, $x^{-4}$ and $x^{-5}$ have the errors $1.1 \cdot 10^{-6}$, $-3.8 \cdot 10^{-8}$, $1.6 \cdot 10^{-9}$ and $-8.7 \cdot 10^{-11}$. The errors alternate and fall by a factor of $19$ to $30$ at each step.
 
+Composition on the inside, as in $E(x + 1)$, needs a shift that has an expansion starting with $x$.
+
 **Theorem P5.2.32 (composition with a shift).** Let $f \sim \sum a_k x^{-k}$ and let $g(x) \sim x + b_0 + b_1/x + b_2/x^2 + \cdots$. Then $f(g(x)) \sim \sum c_k x^{-k}$, where $\sum c_k z^k$ is the series $\sum_k a_k \bigl(z/(1 + b_0 z + b_1 z^2 + \cdots)\bigr)^k$.
 
 Lean: no statement.
 
 **Example P5.2.33.** For $E(x + 1)$ the series of $g(x) = x + 1$ is $1/g = z/(1 + z)$. The expansion is $E(x+1) \sim \frac{z}{1+z} - \frac{z^2}{(1+z)^2} + \frac{2 z^3}{(1+z)^3} - \cdots = z - 2z^2 + 5z^3 - 16 z^4 + 65 z^5 - \cdots$. At $x = 100$ the exact value is $E(101) = 0.00980484619$ and the partial sums through $z$, $z^2$, $z^3$ and $z^4$ have the errors $-1.95 \cdot 10^{-4}$, $4.8 \cdot 10^{-6}$, $-1.5 \cdot 10^{-7}$ and $6.2 \cdot 10^{-9}$.
 
-**Example P5.2.34 (a shift that is not $x + O(1)$).** For $g(x) = x + \ln x$ the function $1/g(x) = 1/x - \ln x/x^2 + (\ln x)^2/x^3 - \cdots$ has no expansion in the scale $x^{-k}$, since the term $\ln x/x^2$ is not a multiple of a power of $x$. The theorem needs the form $x + O(1)$ and the series of $g$ in powers of $1/x$.
+**Example P5.2.34 (a shift that is not $x + O(1)$).** For $g(x) = x + \ln x$ the function $1/g(x) = 1/x - \ln x/x^2 + (\ln x)^2/x^3 - \cdots$ has no expansion in the scale $x^{-k}$, since the term $\ln x/x^2$ is not a multiple of a power of $x$.
 
-Integration is the safe operation: it improves the error by one power of $x$, since the integral of $x^{-m-1}$ over $[x, \infty)$ is $x^{-m}/m$.
+Integration is the safe operation: an error $O(t^{-m-1})$ integrates over $[x, \infty)$ to $O(x^{-m})$, still one power below the last term kept.
 
 **Theorem P5.2.35 (termwise integration).** Let $f$ be continuous for $x \ge x_0$ with $f(x) \sim \sum_{k \ge 2} a_k x^{-k}$. Then $F(x) = \int_x^\infty f(t)\,dt$ exists and $F(x) \sim \sum_{k \ge 2} \frac{a_k}{k - 1} x^{1-k}$. If $f(x) \sim \sum_{k \ge 1} a_k x^{-k}$ has the term $a_1/x$, then $\int_{x_0}^x f(t)\,dt = a_1 \ln x + C + G(x)$ for large $x_0$, where $C = \int_{x_0}^\infty (f(t) - a_1/t)\,dt - a_1 \ln x_0$ and $G(x) \sim -\sum_{k \ge 2} \frac{a_k}{k-1} x^{1-k}$.
 
@@ -63,6 +65,8 @@ Lean: no statement. Mathlib has the fundamental theorem of calculus for improper
 Differentiation fails for the reason seen in Example P5.2.9: an expansion cannot see a function smaller than every power of $1/x$, and such a function can oscillate so fast that its derivative is large.
 
 **Example P5.2.38 (differentiation fails).** Let $f(x) = e^{-x} \sin(e^x)$. Then $|f(x)| \le e^{-x}$, so $f \sim 0$. The derivative is $f'(x) = \cos(e^x) - e^{-x}\sin(e^x)$. At $x_k = \ln(k\pi)$, $e^{x_k} = k\pi$ and $f'(x_k) = (-1)^k$. So $f'$ does not tend to a limit and has no power expansion, although $f$ has one.
+
+So the expansion of $f'$ must be assumed to exist; once it does, its coefficients are forced.
 
 **Theorem P5.2.39 (differentiation with a hypothesis).** Let $f \sim \sum a_k x^{-k}$, let $f'$ be continuous, and let $f'$ have a power expansion $f' \sim \sum b_k x^{-k}$. Then $b_0 = b_1 = 0$ and $b_{k+1} = -k\,a_k$ for $k \ge 1$. That is, the expansion of $f'$ is the derivative of the expansion of $f$, term by term.
 
@@ -100,7 +104,7 @@ For the derivative, the boundedness of $f$ forces $b_0 = b_1 = 0$; then $f'$ can
 
 ### Exercises
 
-Exercises 1 to 4 apply the rules for quotients, composition and shifts to numbers, each with a numerical test. Exercises 5 and 6 concern differentiation: a counterexample, then the theorem for $f''$. Exercises 7 and 8 treat integration and the logarithm.
+Exercises 1 to 4 apply the rules for quotients, compositions and shifts, each with a numerical test. Exercises 5 and 6 concern differentiation: a counterexample, then the theorem for $f''$. Exercises 7 and 8 treat integration and the logarithm.
 
 1. [M15] Find the first four terms of the expansion of $1/(1 + x^{-1} + 2x^{-2})$ and of $\sqrt{x^2 + 3x} - x$.
 2. [M20] Find the expansion of $e^{E(x)}$ to the term $x^{-4}$ by the rule of the composition, and test it at $x = 50$.

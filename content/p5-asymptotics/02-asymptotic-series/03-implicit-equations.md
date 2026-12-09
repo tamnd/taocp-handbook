@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A cost formula is often given implicitly. A table of size $n$ is chosen as the least $x$ with $x \ln x \ge n$, or a recurrence such as $a_{n+1} = a_n + 1/a_n$ has no closed form, and yet its size is wanted to several terms with a proved error. The method has two steps. A crude bound is proved from the equation; then the bound is put back into the equation, which returns a better one, and this is repeated. Each round gains a factor that is small for large $n$, so a few rounds give several terms.
+A cost formula is often given implicitly. The size of a table may be chosen as the least $x$ with $x \ln x \ge n$, or a recurrence such as $a_{n+1} = a_n + 1/a_n$ has no closed form, and yet its size is wanted to several terms with a proved error. The method proves a crude bound from the equation and puts it back into the equation, which returns a better one. Each round gains a factor that is small for large $n$, so a few rounds give several terms.
 
 **Definition P5.2.43 (bootstrapping).** *Bootstrapping* is the method that solves an equation $x = \Phi(x, n)$ for $x = x(n)$ as $n \to \infty$ as follows. First prove a crude estimate $x = x_0(n) + O(\delta_0(n))$ from the equation, for example by monotonicity. Then put $x_0 + O(\delta_0)$ in place of $x$ on the right side. If $\Phi$ is smooth, the right side is $x_1(n) + O(\delta_1(n))$ with $\delta_1$ smaller than $\delta_0$. Repeat until the error is as small as the problem needs.
 
@@ -26,7 +26,7 @@ A cubic shows the method at its plainest, since the crude bounds come from monot
 
 With a logarithm in the equation the same steps give terms in $\ln n$.
 
-**Example P5.2.45.** Solve $x + \ln x = n$ for $x \ge 1$. The left side increases, so the solution is unique, and $x \le n$ since $\ln x \ge 0$. Then $\ln x \le \ln n$ and $x \ge n - \ln n$. Put the bound in $\ln x = \ln n + \ln(1 - \frac{\ln x}{n})$. The second term is $-\frac{\ln x}{n} + O(\frac{\ln^2 n}{n^2})$, so $\ln x = \ln n - \frac{\ln n}{n} + O(\frac{\ln^2 n}{n^2})$, and $x = n - \ln n + \frac{\ln n}{n} + O\!\left(\frac{\ln^2 n}{n^2}\right)$. At $n = 1000$ the root is $993.0991695$. The two-term sum is $993.0922447$ and the three-term sum is $993.0991525$, with errors $6.9 \cdot 10^{-3}$ and $1.7 \cdot 10^{-5}$.
+**Example P5.2.45.** Solve $x + \ln x = n$ for $x \ge 1$. The left side increases, so the solution is unique, and $x \le n$ since $\ln x \ge 0$. Then $\ln x \le \ln n$ and $x \ge n - \ln n$, so $\ln x = \ln n + O(\ln n/n)$. Put the bound in $\ln x = \ln n + \ln(1 - \frac{\ln x}{n})$. The second term is $-\frac{\ln x}{n} + O(\frac{\ln^2 n}{n^2})$, so $\ln x = \ln n - \frac{\ln n}{n} + O(\frac{\ln^2 n}{n^2})$, and $x = n - \ln n + \frac{\ln n}{n} + O\!\left(\frac{\ln^2 n}{n^2}\right)$. At $n = 1000$ the root is $993.0991695$. The two-term sum is $993.0922447$ and the three-term sum is $993.0991525$, with errors $6.9 \cdot 10^{-3}$ and $1.7 \cdot 10^{-5}$.
 
 The equation $x e^x = n$ comes up so often, and has no solution in elementary functions, that its solution gets a name.
 
@@ -38,7 +38,7 @@ Lean: the project has no definition of $W$, and Mathlib has none.
 
 **Example P5.2.48.** $W(2e^2) = 2$ since $2 e^2$ is the value of $x e^x$ at $x = 2$. The function $x e^x$ increases for $x \ge 0$ from $0$ to $\infty$, so $W$ is well defined and increasing.
 
-For $x = W(n)$ the equation is $x + \ln x = \ln n$, that of Example P5.2.45 with $\ln n$ in place of $n$, so bootstrapping applies. The terms are powers of $L_2/L_1$, and the theorem below states how many of them the method gives.
+For $x = W(n)$ the equation is $x + \ln x = \ln n$, that of Example P5.2.45 with $\ln n$ in place of $n$, so bootstrapping applies.
 
 **Theorem P5.2.49 (the Lambert function for large $n$).** Let $L_1 = \ln n$ and $L_2 = \ln\ln n$. As $n \to \infty$
 $$W(n) = L_1 - L_2 + \frac{L_2}{L_1} + \frac{L_2(L_2 - 2)}{2 L_1^2} + O\!\left(\frac{L_2^3}{L_1^3}\right).$$
@@ -48,7 +48,7 @@ Lean: no statement.
 
 **Example P5.2.50.** For $n = 10^6$ the values are $L_1 = 13.8155$ and $L_2 = 2.6258$, and $W(n) = 11.383358$. The sums with $1, 2, 3$ terms are $11.189719$, $11.379780$ and $11.384084$, with errors $0.19364$, $0.00358$ and $-0.00073$. The fourth term brings the error to $-8.9 \cdot 10^{-5}$. For $n = 10^{12}$ the value is $W = 24.435004$ and the errors are $0.12292$, $0.00281$ and $-6.1 \cdot 10^{-5}$ for the sums of $1, 2, 3$ terms. For $n = 10^{30}$ they are $0.0623$, $0.00100$ and $7.6 \cdot 10^{-6}$.
 
-**Example P5.2.51.** The expansion is in powers of $L_2/L_1$, and this ratio falls very slowly with $n$: it is $0.19$ at $n = 10^6$ and $0.061$ at $n = 10^{30}$. At $n = 10^6$ the three-term sum has a relative error of about $6 \cdot 10^{-5}$.
+**Example P5.2.51.** The expansion is in powers of $L_2/L_1$, and this ratio falls slowly with $n$: it is $0.19$ at $n = 10^6$ and $0.061$ at $n = 10^{30}$. At $n = 10^6$ the three-term sum has a relative error of about $6 \cdot 10^{-5}$.
 
 The root of $x \ln x = n$ is the size of the table at the head of this section, and it reduces to $W$.
 
@@ -61,7 +61,7 @@ Lean: no statement.
 
 **Example P5.2.54.** The size of a table with $x$ entries that must satisfy $x \ln x \ge 10^6$ is $87\,848$. The estimate $n/\ln n = 72\,382$ is $17.6\%$ low, and with the second term the estimate is $n(1 + L_2/L_1)/L_1 = 86\,139$, which is $1.9\%$ low.
 
-A recurrence with no closed form can be handled in the same spirit, after squaring.
+The recurrence $a_{n+1} = a_n + 1/a_n$ yields to the same method once it is squared, since $s_n = a_n^2$ grows by almost exactly $2$ at each step.
 
 **Theorem P5.2.55 (a recurrence).** Let $a_1 = 1$ and $a_{n+1} = a_n + 1/a_n$, and let $s_n = a_n^2$. Then there is a constant $C$ with
 $$s_n = 2n + \tfrac12 \ln n + C + O\!\left(\frac{\ln n}{n}\right),$$
@@ -85,6 +85,8 @@ For $W$, the crude bound $L_1 - L_2 \le W \le L_1$ makes $u = \ln W/L_1$ small, 
 
 For the second round use $\ln(1 - u) = -u - \frac{u^2}{2} + O(u^3)$ and the new value of $\ell$. Now $u = \ell/L_1 = \frac{L_2}{L_1} - \frac{L_2}{L_1^2} + O\bigl(\frac{L_2^2}{L_1^3}\bigr)$ and $u^2 = \frac{L_2^2}{L_1^2} + O\bigl(\frac{L_2^2}{L_1^3}\bigr)$. Then $\ell = L_2 - \frac{L_2}{L_1} + \frac{L_2}{L_1^2} - \frac{L_2^2}{2L_1^2} + O\bigl(\frac{L_2^3}{L_1^3}\bigr)$, and $x = L_1 - \ell = L_1 - L_2 + \frac{L_2}{L_1} - \frac{L_2}{L_1^2} + \frac{L_2^2}{2L_1^2} + O\bigl(\frac{L_2^3}{L_1^3}\bigr)$. The two terms of order $L_1^{-2}$ combine to $\frac{L_2^2 - 2L_2}{2L_1^2}$. $\square$
 
+Since the root is $n/W(n)$, the next proof only inverts the expansion of $W$.
+
 *Proof of the root of $x\ln x = n$.* Put $\ell = \ln x$. Then $x = e^\ell$ and the equation is $\ell e^\ell = n$, so $\ell = W(n)$ and $x = e^{W(n)} = n/W(n)$. Write $W = L_1(1 - v)$. The theorem on $W$ gives $v = \frac{L_2}{L_1} - \frac{L_2}{L_1^2} + O(L_2^2/L_1^3)$. Then $\frac{1}{1 - v} = 1 + v + v^2 + O(v^3) = 1 + \frac{L_2}{L_1} - \frac{L_2}{L_1^2} + \frac{L_2^2}{L_1^2} + O\bigl(\frac{L_2^3}{L_1^3}\bigr)$, which gives the stated terms after multiplication by $n/L_1$. $\square$
 
 For the recurrence, $s_n$ grows by $2$ at each step plus a correction $1/s_n$, and the corrections sum to a logarithm plus a convergent series.
@@ -95,7 +97,7 @@ For the recurrence, $s_n$ grows by $2$ at each step plus a correction $1/s_n$, a
 
 **Example P5.2.58 (a loop with a floor).** A loop doubles $x$, from $x = 1$, until $x \ln x \ge n$. The number of doublings is $\lceil \log_2 x(n) \rceil$, and $\log_2 x(n) = \log_2 n - \log_2 \ln n + \frac{L_2}{L_1 \ln 2} + \cdots$. For $n = 10^6$ the value is $\log_2 87\,847.5 = 16.42$. The first two terms give $19.93 - 3.79 = 16.14$, and the third term $\frac{L_2}{L_1 \ln 2} = 0.27$ gives $16.42$.
 
-**Example P5.2.59 (a root of $\tan$).** The $k$-th positive root of $\tan x = x$ is near $q = (k + \frac12)\pi$. Put $x = q - \varepsilon$. Then $\tan x = \cot \varepsilon$ and $\cot\varepsilon = q - \varepsilon$, so $\varepsilon \approx 1/q$. A second round gives $x_k = q - \frac1q - \frac{2}{3q^3} - \frac{13}{15 q^5} - \cdots$. For $k = 5$ the root is $17.2207553$ and the three-term sum is $17.2207553$, with error $-3.0 \cdot 10^{-9}$.
+**Example P5.2.59 (a root of $\tan$).** The $k$-th positive root of $\tan x = x$ is near $q = (k + \frac12)\pi$. Put $x = q - \varepsilon$. Then $\tan x = \cot \varepsilon$ and $\cot\varepsilon = q - \varepsilon$, so $\varepsilon \approx 1/q$. A second round gives $x_k = q - \frac1q - \frac{2}{3q^3} - \frac{13}{15 q^5} - \cdots$. For $k = 5$ the root is $17.2207553$, and the sum through the term in $q^{-5}$ is $17.2207553$, with error $-3.0 \cdot 10^{-9}$.
 
 ### Exercises
 
