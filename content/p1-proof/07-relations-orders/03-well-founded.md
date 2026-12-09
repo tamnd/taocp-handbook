@@ -37,7 +37,7 @@ then $P(a)$ holds for all $a \in A$.
 
 Strong induction on $\mathbb N$ is the case $\prec\ = <$, and structural induction of Chapter 6 is the case where $b \prec a$ means that $b$ is a part of $a$. The induction step has no separate base case to write: an element with no $b \prec a$ is handled by the same step, with the condition on $b$ empty.
 
-Pairs raise the next question: if $A$ and $B$ are well-founded, is there a natural well-founded order on pairs? The dictionary order is the natural candidate.
+Pairs raise the next question: if $A$ and $B$ are well-founded, is there a well-founded order on pairs? The dictionary order is the obvious candidate.
 
 **Definition P1.7.41 (lexicographic product).** For relations $\prec_A$ on $A$ and $\prec_B$ on $B$, define $(a, b) \prec_{\mathrm{lex}} (a', b')$ iff $a \prec_A a'$, or $a = a'$ and $b \prec_B b'$.
 
@@ -45,13 +45,13 @@ Pairs raise the next question: if $A$ and $B$ are well-founded, is there a natur
 
 *Proof.* The proof uses the minimal element form twice, once for each coordinate. Let $S \subseteq A \times B$ be nonempty. The set of first coordinates of $S$ is nonempty, so it has a minimal element $a$. The set $\{b : (a, b) \in S\}$ is nonempty, so it has a minimal element $b$. Then $(a, b)$ is minimal in $S$: if $(a', b') \prec_{\mathrm{lex}} (a, b)$ lies in $S$, then either $a' \prec a$, which contradicts the choice of $a$, or $a' = a$ and $b' \prec b$, which contradicts the choice of $b$. $\square$
 
-The same proof works for the triples and for the $k$-tuples, by induction on $k$. Note that every descent is finite, but there is no bound on its length that depends on the start alone: from $(1, 0)$ one can go to $(0, 1000000)$ in one step.
+The same proof works for the triples and for the $k$-tuples, by induction on $k$. Every descent is finite, but there is no bound on its length that depends on the start alone: from $(1, 0)$ one can go to $(0, 1000000)$ in one step.
 
 **Example P1.7.43.** On $\mathbb N \times \mathbb N$ the pair $(2, 5)$ is above $(2, 4)$, $(1, 100)$ and $(0, 7)$, and each descending chain is finite. The pair $(1,100)$ lies below $(2,5)$ although its second coordinate is far larger, because only the first coordinates count when they differ.
 
 ### Proof
 
-**Termination by a measure.** The use of all this is to prove that processes end. To prove that a process ends, find a well-founded set $(A, \prec)$ and a *measure* $\mu$ that maps each state of the process to an element of $A$, so that each step takes a state $s$ to a state $s'$ with $\mu(s') \prec \mu(s)$. An infinite run would give an infinite descending chain, so the process ends. For many processes the set is $(\mathbb N, <)$, and the measure is a quantity that is a natural number and falls at each step. The variant of a loop in Chapter 8 is this measure.
+**Termination by a measure.** To prove that a process ends, find a well-founded set $(A, \prec)$ and a *measure* $\mu$ that maps each state of the process to an element of $A$, so that each step takes a state $s$ to a state $s'$ with $\mu(s') \prec \mu(s)$. An infinite run would give an infinite descending chain, so the process ends. For many processes the set is $(\mathbb N, <)$, and the measure is a quantity that is a natural number and falls at each step. The variant of a loop in Chapter 8 is this measure.
 
 **Example P1.7.44 (Euclid).** For Algorithm 1.1E on $(m, n)$ the measure is $n$. A pass takes $(m, n)$ with $n \ge 1$ to $(n, m \bmod n)$, and $m \bmod n < n$.
 
@@ -59,7 +59,7 @@ The same proof works for the triples and for the $k$-tuples, by induction on $k$
 
 **Example P1.7.46 (the Ackermann function).** Define $A(0, n) = n + 1$, $A(m + 1, 0) = A(m, 1)$ and $A(m + 1, n + 1) = A(m, A(m + 1, n))$. Each call is on a pair, and each recursive call is on a pair that is smaller in the lexicographic order of $\mathbb N \times \mathbb N$: $(m, 1) \prec (m + 1, 0)$ and $(m, \cdot) \prec (m + 1, n + 1)$ by the first coordinate, and $(m + 1, n) \prec (m + 1, n + 1)$ by the second. For the inner call the second argument is large, but the first coordinate fell. By the theorem of the lexicographic product, the recursion ends for every input, so $A$ is a total function. The values are $A(1, n) = n + 2$, $A(2, n) = 2n + 3$, $A(3, n) = 2^{n+3} - 3$, and $A(2, 3) = 9$, $A(3, 3) = 61$, $A(3, 4) = 125$. The evaluation of $A(2, 3)$ takes $44$ calls and that of $A(3, 3)$ takes $2432$.
 
-**Example P1.7.47 (a process with no known measure).** In the Collatz process, replace $n$ by $n / 2$ if $n$ is even and by $3n + 1$ if $n$ is odd, and stop at $1$. No measure into a well-founded set is known that proves that this ends for all $n$. For $n = 27$ it takes $111$ steps. Even a process this short shows that finding the measure is the whole content of a termination proof.
+**Example P1.7.47 (a process with no known measure).** In the Collatz process, replace $n$ by $n / 2$ if $n$ is even and by $3n + 1$ if $n$ is odd, and stop at $1$. No measure into a well-founded set is known that proves that this ends for all $n$. For $n = 27$ it takes $111$ steps. So the existence of a measure is the whole content of a termination proof, and a rule this simple can leave it open.
 
 ### Examples
 

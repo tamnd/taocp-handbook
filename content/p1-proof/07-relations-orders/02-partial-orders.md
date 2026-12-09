@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-Of the divisors $2$ and $3$ of $12$ neither divides the other, and of two tasks neither may need to precede the other, so the order of $\le$ is too strict for them. A partial order keeps the three laws of $\le$ and drops the demand that any two elements be compared.
+Of the divisors $2$ and $3$ of $12$ neither divides the other, and of two tasks neither may need to precede the other. A partial order keeps the three laws of $\le$ and drops the demand that any two elements be compared.
 
 **Definition P1.7.19 (partial order).** A relation $\preceq$ on a set $A$ is a *partial order* if it is reflexive, antisymmetric and transitive. The pair $(A, \preceq)$ is a *partially ordered set*, or *poset*. Write $a \prec b$ for $a \preceq b$ and $a \ne b$. A partial order is a *total order* (or *linear order*) if any two elements are comparable: $a \preceq b$ or $b \preceq a$ for all $a, b$.
 
@@ -61,7 +61,7 @@ Orders on two sets combine into orders on pairs in two ways: both coordinates mu
 
 **Theorem P1.7.32 (the lexicographic order).** If $A$ and $B$ are totally ordered, the lexicographic order on $A \times B$ is a total order, and it extends the product order.
 
-*Proof.* Each property splits on whether the first coordinates are equal, and that is where the totality of $A$ is used. Reflexive: $(a, b) \preceq_{\mathrm{lex}} (a, b)$ by the second case. Antisymmetric: suppose $(a, b) \preceq_{\mathrm{lex}} (a', b')$ and the reverse. Then $a \prec a'$ and $a' \prec a$ cannot both hold, since together they give $a \prec a$, and neither can hold together with $a = a'$, so $a = a'$; then both pairs fall under the second case, and $b \preceq b'$ and $b' \preceq b$ give $b = b'$. Transitive: let $(a, b) \preceq_{\mathrm{lex}} (a', b') \preceq_{\mathrm{lex}} (a'', b'')$. If $a \prec a'$ or $a' \prec a''$, then $a \prec a''$ (when only one holds, the other pair of first coordinates is equal), so the first case of the definition applies. Otherwise $a = a' = a''$, and $b \preceq b' \preceq b''$ gives $b \preceq b''$. Total: if $a \ne a'$ one of $a \prec a'$ and $a' \prec a$ holds, and if $a = a'$ compare $b$ and $b'$. Extension: if $a \preceq a'$ and $b \preceq b'$, then either $a = a'$ and $b \preceq b'$, or $a \prec a'$. $\square$
+*Proof.* Each property splits on whether the first coordinates are equal; the totality of $A$ and $B$ is needed only to show that the order is total. Reflexive: $(a, b) \preceq_{\mathrm{lex}} (a, b)$ by the second case. Antisymmetric: suppose $(a, b) \preceq_{\mathrm{lex}} (a', b')$ and the reverse. Then $a \prec a'$ and $a' \prec a$ cannot both hold, since together they give $a \prec a$, and neither can hold together with $a = a'$, so $a = a'$; then both pairs fall under the second case, and $b \preceq b'$ and $b' \preceq b$ give $b = b'$. Transitive: let $(a, b) \preceq_{\mathrm{lex}} (a', b') \preceq_{\mathrm{lex}} (a'', b'')$. If $a \prec a'$ or $a' \prec a''$, then $a \prec a''$ (when only one holds, the other pair of first coordinates is equal), so the first case of the definition applies. Otherwise $a = a' = a''$, and $b \preceq b' \preceq b''$ gives $b \preceq b''$. Total: if $a \ne a'$ one of $a \prec a'$ and $a' \prec a$ holds, and if $a = a'$ compare $b$ and $b'$. Extension: if $a \preceq a'$ and $b \preceq b'$, then either $a = a'$ and $b \preceq b'$, or $a \prec a'$. $\square$
 
 **Example P1.7.33.** The lexicographic order compares more pairs than the product order. On $\{0, 1, 2, 3\} \times \{0, 1, 2, 3\}$ the product order makes $84$ of the $16 \cdot 15 / 2 = 120$ pairs of different elements comparable, and the lexicographic order makes all $120$ comparable. The words of a dictionary are ordered by the lexicographic order on strings: $\varepsilon < a < ab < abc < b < ba$.
 
@@ -71,7 +71,7 @@ To prove that a relation is a partial order, check the three laws; to prove that
 
 The *dual* of a poset has the reverse order, and each theorem about minimal elements has a dual for maximal elements. A proof of the second is the proof of the first with the order reversed, so that it need not be written twice.
 
-The commonest mistake is to confuse minimal and least. The linear extension theorem needs only a minimal element, and the set $\{2, 3, 4, 6\}$, with two minimal elements and no least one, has the five linear extensions $2, 3, 4, 6$, $2, 3, 6, 4$, $2, 4, 3, 6$, $3, 2, 4, 6$ and $3, 2, 6, 4$.
+The commonest mistake is to confuse minimal and least. The linear extension theorem needs a minimal element, not a least one, and the set $\{2, 3, 4, 6\}$, with two minimal elements and no least one, has the five linear extensions $2, 3, 4, 6$, $2, 3, 6, 4$, $2, 4, 3, 6$, $3, 2, 4, 6$ and $3, 2, 6, 4$.
 
 ### Examples
 

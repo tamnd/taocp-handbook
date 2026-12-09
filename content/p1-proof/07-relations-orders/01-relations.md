@@ -37,11 +37,11 @@ Lean: the classes `Std.Refl`, `Std.Irrefl`, `Std.Symm` and `Std.Antisymm` (Lean 
 
 Antisymmetric is not the opposite of symmetric. The relation $=$ is both, and the empty relation is both, though on a nonempty set it is not reflexive.
 
-How many relations are there? Each pair is a yes-or-no choice, and a property such as reflexivity fixes some choices or ties them together; the count is the number of free choices.
+How many relations are there? Each pair is a yes-or-no choice, and a property such as reflexivity fixes some choices or ties them together, so each count is $2$ to the number of free choices.
 
 **Theorem P1.7.5 (counting relations).** On a set with $n$ elements there are $2^{n^2}$ relations, $2^{n^2 - n}$ reflexive relations and $2^{n(n+1)/2}$ symmetric relations.
 
-*Proof.* A relation is a subset of the $n^2$ pairs, and a set with $n^2$ elements has $2^{n^2}$ subsets (Chapter 4). A reflexive relation contains the $n$ pairs $(a, a)$ and is free on the other $n^2 - n$. A symmetric relation is determined by one choice for each of the $n$ pairs $(a, a)$ and one for each of the $n(n - 1)/2$ unordered pairs $\{a, b\}$ with $a \ne b$, namely whether it is in. These are $n + n(n - 1)/2 = n(n + 1)/2$ choices. $\square$
+*Proof.* A relation is a subset of the $n^2$ pairs, and a set with $n^2$ elements has $2^{n^2}$ subsets (Chapter 4). A reflexive relation contains the $n$ pairs $(a, a)$ and is free on the other $n^2 - n$. A symmetric relation is determined by the choice, for each of the $n$ pairs $(a, a)$ and each of the $n(n - 1)/2$ unordered pairs $\{a, b\}$ with $a \ne b$, of whether it is in. These are $n + n(n - 1)/2 = n(n + 1)/2$ choices. $\square$
 
 For $n = 1, 2, 3, 4$ the numbers of relations are $2, 16, 512, 65536$, of reflexive relations $1, 4, 64, 4096$, and of symmetric relations $2, 8, 64, 1024$.
 
@@ -73,9 +73,9 @@ Conversely let $\mathcal P$ be a partition and define $a \sim b$ iff some block 
 
 So an equivalence relation and a partition are the same data, and counting one counts the other.
 
-**Example P1.7.13.** The number of partitions of an $n$-element set is the *Bell number* $B_n$, with $B_0, \dots, B_6 = 1, 1, 2, 5, 15, 52, 203$. For $\{1, 2, 3\}$ the five partitions are three with one block of size $2$, one with all in one block, and one with three singletons, which is equality. So $\{1, 2, 3\}$ has $5$ equivalence relations.
+**Example P1.7.13.** The number of partitions of an $n$-element set is the *Bell number* $B_n$, with $B_0, \dots, B_6 = 1, 1, 2, 5, 15, 52, 203$. So $\{1, 2, 3\}$ has $5$ equivalence relations: the three with one block of size $2$, the one with all in one block, and equality, whose blocks are singletons.
 
-A relation that is not transitive can be repaired by adding the missing pairs, and adding no more than needed gives its closure.
+A relation that is not transitive can be repaired by adding the missing pairs.
 
 **Definition P1.7.14 (transitive closure).** The *transitive closure* of a relation $R$ on $A$ is the smallest transitive relation $R^+$ that contains $R$. It is $R^+ = R \cup R^2 \cup R^3 \cup \cdots$ with $R^{k+1} = R \circ R^k$, and $a \mathrel{R^+} b$ iff there is a path $a = x_0 \mathrel{R} x_1 \mathrel{R} \cdots \mathrel{R} x_k = b$ with $k \ge 1$.
 
@@ -85,7 +85,7 @@ A relation that is not transitive can be repaired by adding the missing pairs, a
 
 Proofs about relations mostly check the properties of Definition P1.7.3, each with its own opening move. For reflexivity take $a$ and show $a \mathrel{R} a$; for symmetry take $a \mathrel{R} b$ and show $b \mathrel{R} a$; for transitivity take $a \mathrel{R} b$ and $b \mathrel{R} c$ and show $a \mathrel{R} c$. To prove that a relation is not an equivalence relation, give a counterexample to one of the three.
 
-A function defined on classes needs a further check. A rule that takes the class $[a]$ and computes with a representative $a$ defines a function of the class only if the value does not depend on the representative. For congruence mod $n$ the rule $[a] + [b] = [a + b]$ is well defined: if $a \equiv a'$ and $b \equiv b'$ then $a + b \equiv a' + b'$, since $n \mid (a - a') + (b - b')$. So is the rule "$[a]^2$". The rule that sends $[a]$ to the number of digits of $a$ is not, since $a$ and $a+n$ are in the same class and can have different numbers of digits.
+A function defined on classes needs a further check. A rule that takes the class $[a]$ and computes with a representative $a$ defines a function of the class only if the value does not depend on the representative. For congruence mod $n$ the rule $[a] + [b] = [a + b]$ is well defined: if $a \equiv a'$ and $b \equiv b'$ then $a + b \equiv a' + b'$, since $n \mid (a - a') + (b - b')$. So are the rule "$[a]^2$" and the rule "$[a]$ is the number $a \bmod n$". The rule that sends $[a]$ to the number of digits of $a$ is not, since $a$ and $a+n$ are in the same class and can have different numbers of digits.
 
 ### Examples
 
