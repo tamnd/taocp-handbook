@@ -31,7 +31,7 @@ The first example is a hitting time problem. The second is a stationary distribu
 
 *Proof.* Let $h_j$ be the expected number of tosses still to come when the run has length $j$, so $h_k = 0$. The chain reaches state $k$ from every state, so Theorem P4.9.29 gives that $h_0, \dots, h_{k-1}$ are the unique solution of the one-step equations. A toss either extends the run or sets it to $0$, so
 $$h_j = 1 + \tfrac12 h_{j+1} + \tfrac12 h_0 \qquad (0 \le j < k).$$
-The idea is to look at the differences $e_j = h_j - h_{j+1}$ for $0 \le j < k$, because the term $h_0$ drops out of them. Subtract the equation for $j + 1$ from the equation for $j$, where $0 \le j \le k - 2$:
+Look at the differences $e_j = h_j - h_{j+1}$ for $0 \le j < k$, because the term $h_0$ drops out of them. Subtract the equation for $j + 1$ from the equation for $j$, where $0 \le j \le k - 2$:
 $$h_j - h_{j+1} = \tfrac12 (h_{j+1} - h_{j+2}), \qquad\text{that is, } e_j = \tfrac12 e_{j+1}.$$
 So $e_{j+1} = 2 e_j$. For $j = 0$, the equation $h_0 = 1 + \frac12 h_1 + \frac12 h_0$ gives $h_0 - h_1 = 2$, so $e_0 = 2$ and $e_j = 2^{j+1}$. Since $h_k = 0$, $h_0 = \sum_{j<k} e_j = 2 + 4 + \cdots + 2^k = 2^{k+1} - 2$. $\square$
 

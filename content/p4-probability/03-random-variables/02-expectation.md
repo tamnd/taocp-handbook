@@ -21,7 +21,7 @@ The definition sums over outcomes, but usually the distribution is what is known
 
 **Theorem P4.3.20 (the expectation by values).** $\mathrm{E}[X] = \sum_{v} v \Pr(X = v)$, where $v$ runs over the values of $X$. More generally, $\mathrm{E}[f(X)] = \sum_v f(v) \Pr(X = v)$.
 
-*Proof.* The idea is to regroup a finite sum by cells. The outcomes of the cell $\{X = v\}$ all contribute $\Pr(\omega) f(v)$, and the weights of the cell add to $\Pr(X = v)$. $\square$
+*Proof.* Regroup the finite sum by cells. The outcomes of the cell $\{X = v\}$ all contribute $\Pr(\omega) f(v)$, and the weights of the cell add to $\Pr(X = v)$. $\square$
 
 **Example P4.3.21.** For one die, $\mathrm{E}[R] = \frac{1 + 2 + \cdots + 6}{6} = \frac72$. For the indicator of an event $A$, $\mathrm{E}[I_A] = \Pr(A)$, because the sum has the weight of $A$ only.
 
@@ -57,7 +57,7 @@ For integer values the probabilities $\Pr(X \ge k)$ also give the mean, and they
 
 **Theorem P4.3.30 (tail sums).** Let $X$ take values in $\{0, 1, \dots, N\}$. Then $\mathrm{E}[X] = \sum_{k=1}^{N} \Pr(X \ge k)$.
 
-*Proof.* The idea is that an integer counts the thresholds that it reaches: for an integer $x$ with $0 \le x \le N$, $x = \sum_{k=1}^{N} [x \ge k]$. Apply this to $X(\omega)$, multiply by $\Pr(\omega)$ and add over $\omega$. The order of the two sums can be exchanged, since both are finite. The sum over $\omega$ of $\Pr(\omega) [X(\omega) \ge k]$ is $\Pr(X \ge k)$. $\square$
+*Proof.* An integer counts the thresholds that it reaches: for an integer $x$ with $0 \le x \le N$, $x = \sum_{k=1}^{N} [x \ge k]$. Apply this to $X(\omega)$, multiply by $\Pr(\omega)$ and add over $\omega$. The order of the two sums can be exchanged, since both are finite. The sum over $\omega$ of $\Pr(\omega) [X(\omega) \ge k]$ is $\Pr(X \ge k)$. $\square$
 
 **Example P4.3.31.** For the maximum of two dice, $\Pr(M_2 \ge k) = 1 - \left(\frac{k-1}{6}\right)^2$. The sum for $k = 1, \dots, 6$ is $1 + \frac{35}{36} + \frac{32}{36} + \frac{27}{36} + \frac{20}{36} + \frac{11}{36} = \frac{161}{36}$, the same as in Example P4.3.22.
 

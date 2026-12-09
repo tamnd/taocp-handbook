@@ -68,7 +68,7 @@ The table shows as many choice sequences as rearrangements, and no rearrangement
 
 **Theorem P4.1.70 (the shuffle is uniform).** The descending shuffle gives each of the $n!$ rearrangements of its input with the probability $\frac1{n!}$.
 
-The idea is to show that different choice sequences give different results; then a count finishes the proof.
+First show that different choice sequences give different results; then a count finishes the proof.
 
 *Proof.* Call the result $R(j_n, \dots, j_2)$. The proof shows that $R$ is injective from the set of choice sequences, which has $n!$ elements, to the set of rearrangements of the input, which also has $n!$ elements. Then $R$ is a bijection, and the theorem on equal fibres finishes the proof.
 
@@ -125,7 +125,7 @@ The probability $\frac{k-m}{n-t+1}$ must lie between $0$ and $1$, and the output
 
 **Theorem P4.1.77 (selection sampling is uniform).** Selection sampling gives each $k$-subset of $\{1, \dots, n\}$ with the probability $1 / \binom nk$.
 
-The idea is that a subset determines the whole run, so its probability is a product of $n$ known factors, and the factors telescope into factorials.
+A subset determines the whole run, so its probability is a product of $n$ known factors, and the factors telescope into factorials.
 
 *Proof.* Fix a subset $S$ with $k$ elements. The run that gives $S$ has a fixed state at each step, because $m$ is the number of elements of $S$ below $t$, so the probability of the run is a product of $n$ factors, one for each $t$. For $t \in S$ the factor is $\frac{k - m}{n - t + 1}$, and the values $k - m$ at the $k$ elements of $S$ are $k, k-1, \dots, 1$, so the numerators multiply to $k!$. For $t \notin S$ the factor is $1 - \frac{k - m}{n - t + 1} = \frac{n - t + 1 - k + m}{n - t + 1}$. Let $u$ be the number of elements outside $S$ below $t$. Then $t - 1 = m + u$, and the numerator is $n - k - u$. Over the $n - k$ elements outside $S$, the value of $u$ runs through $0, 1, \dots, n - k - 1$, so the numerators multiply to $(n - k)!$. The denominators $n - t + 1$ for $t = 1, \dots, n$ multiply to $n!$. So $\Pr(S) = \frac{k! (n-k)!}{n!} = 1 / \binom nk$. $\square$
 
