@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Groups usually appear as the symmetries of something, such as the rotations of a necklace. To count the objects that such a group cannot tell apart, one needs a language for "the group moves the points", and that is an action. The size of an orbit is the index of a stabilizer, and from this Burnside's lemma counts the orbits by counting fixed points.
+How many different necklaces can be made from four beads in two colors? There are $16$ colorings of the four positions, but turning a necklace does not make a new one, so some colorings must be counted as one. Listing the classes is easy here and hopeless for ten beads and five colors. The way out is to see the rotations as a group that moves the colorings about, and to count the classes, called orbits, with a formula. That needs a language for "the group moves the points", which is an action. The size of an orbit turns out to be the index of a stabilizer, and from this Burnside's lemma counts the orbits by counting fixed points.
 
 **Definition P6.2.49 (action).** Let $G$ be a group and $X$ a set. An action of $G$ on $X$ is a rule that sends each pair $(g, x)$ to an element $g \cdot x$ of $X$, such that $e \cdot x = x$ and $(gh) \cdot x = g \cdot (h \cdot x)$ for all $g, h \in G$ and $x \in X$.
 
@@ -22,6 +22,8 @@ Groups usually appear as the symmetries of something, such as the rotations of a
 **Example P6.2.51 (rotation of colorings).** Let $X$ be the set of the $16$ words of length $4$ over the letters $0$ and $1$, and let $G = \mathbb{Z}/4$. Let $r \cdot w$ move each letter of $w$ by $r$ places to the right, with a wrap around at the end. For example $1 \cdot 0011 = 1001$ and $2 \cdot 0011 = 1100$. Then $0 \cdot w = w$, and the shift by $r$ followed by the shift by $s$ is the shift by $r + s$. The rule is an action.
 
 **Example P6.2.52 (the action of a group on itself).** Every group $G$ acts on the set $G$ by the left product $g \cdot x = gx$, and by the conjugation $g \cdot x = gxg^{-1}$. For the conjugation, $(gh) \cdot x = ghx h^{-1} g^{-1} = g \cdot (h \cdot x)$. The map $x \mapsto xg$ is not an action in this form, since it reverses the order of the product. The map $x \mapsto x g^{-1}$ is one.
+
+An action is a group of permutations in disguise, which is why it belongs in this chapter.
 
 **Proposition P6.2.53 (an action is a homomorphism).** Let $G$ act on $X$. For each $g$ the map $x \mapsto g \cdot x$ is a permutation of $X$, and the map $G \to \operatorname{Sym}(X)$ that sends $g$ to this permutation is a homomorphism. Conversely, each homomorphism $G \to \operatorname{Sym}(X)$ defines an action.
 
@@ -39,6 +41,8 @@ Two questions can be asked about a point: where the group sends it, and what fix
 
 **Example P6.2.58 (the action on pairs).** The group $S_4$ acts on the six $2$-element subsets of $\{1, 2, 3, 4\}$ by $\sigma \cdot \{a, b\} = \{\sigma(a), \sigma(b)\}$. The orbit of $\{1, 2\}$ is all six subsets. Its stabilizer is $\{e, (1\ 2), (3\ 4), (1\ 2)(3\ 4)\}$, with four elements. The fixed set of $(1\ 2)$ is $\{\{1, 2\}, \{3, 4\}\}$.
 
+Orbits are the classes of the necklace question, so they had better split the set cleanly.
+
 **Proposition P6.2.59 (orbits partition the set).** The orbits of an action are the classes of an equivalence relation, so they split $X$ into disjoint sets. Each stabilizer $G_x$ is a subgroup of $G$.
 
 *Proof.* Write $x \sim y$ when $y = g \cdot x$ for some $g$. The relation is reflexive with $g = e$, symmetric with $g^{-1}$, and transitive with the product, by the second rule of an action. The classes are the orbits. For the stabilizer, $e \in G_x$. If $g, h \in G_x$, then $(gh) \cdot x = g \cdot (h \cdot x) = g \cdot x = x$. Also $g^{-1} \cdot x = g^{-1} \cdot (g \cdot x) = x$. $\square$
@@ -47,7 +51,7 @@ Two questions can be asked about a point: where the group sends it, and what fix
 
 **Example P6.2.61 (orbits of conjugation).** The orbits of the conjugation action of $G$ on itself are the conjugacy classes. For $G = S_3$ they are $\{e\}$, the three transpositions and the two $3$-cycles, by the theorem on cycle types. The stabilizer of $x$ is the centralizer $C(x) = \{g : gx = xg\}$.
 
-The cosets of the stabilizer link the two questions.
+How large is an orbit? The orbit of $0011$ has $4$ words, and its stabilizer has $1$ element; the orbit of $0101$ has $2$ words and a stabilizer with $2$. In both cases the product is $|G| = 4$. The reason is that two group elements send $x$ to the same place exactly when they differ by an element of the stabilizer, so the cosets of the stabilizer, which are counted by the index, correspond to the points of the orbit.
 
 **Theorem P6.2.62 (orbit and stabilizer).** Let $G$ act on $X$ and $x \in X$. The map $g G_x \mapsto g \cdot x$ is a well defined bijection from the set of left cosets of $G_x$ onto the orbit $G \cdot x$. So $|G \cdot x| = [G : G_x]$, and if $G$ is finite, $|G| = |G \cdot x| \cdot |G_x|$.
 
@@ -57,7 +61,7 @@ Lean: `MulAction.card_orbit_mul_card_stabilizer_eq_card_group` states $|\text{or
 
 **Example P6.2.63 (the orbit of a pair).** In the action of $S_4$ on pairs, the orbit of $\{1, 2\}$ has $6$ elements and the stabilizer has $4$, and $6 \cdot 4 = 24 = |S_4|$.
 
-**Example P6.2.64 (the 3-subsets of 5 letters).** The group $S_5$ acts on the $\binom{5}{3} = 10$ subsets of three letters. The orbit of $\{1, 2, 3\}$ is all of them. So the stabilizer has $120 / 10 = 12$ elements. It is the group of the permutations that permute $\{1, 2, 3\}$ among themselves and $\{4, 5\}$ among themselves, which has $3! \cdot 2! = 12$ elements.
+**Example P6.2.64 (the 3-subsets of 5 letters).** The theorem finds the size of a stabilizer without listing it. The group $S_5$ acts on the $\binom{5}{3} = 10$ subsets of three letters. The orbit of $\{1, 2, 3\}$ is all of them. So the stabilizer has $120 / 10 = 12$ elements. It is the group of the permutations that permute $\{1, 2, 3\}$ among themselves and $\{4, 5\}$ among themselves, which has $3! \cdot 2! = 12$ elements.
 
 **Proposition P6.2.65 (stabilizers in an orbit).** If $y = g \cdot x$, then $G_y = g G_x g^{-1}$. So the stabilizers of the points of one orbit are conjugate subgroups and have the same size.
 
@@ -78,7 +82,7 @@ $$|G| = |Z(G)| + \sum_{i = 1}^{r} [G : C(x_i)].$$
 
 **Example P6.2.70 (the class equation of $A_4$).** Conjugation by the elements of $A_4$ alone gives the classes of the sizes $1, 3, 4, 4$: the identity, the three products of two transpositions, and two classes of four $3$-cycles each. So $12 = 1 + 3 + 4 + 4$. The $3$-cycles $(1\ 2\ 3)$ and $(1\ 3\ 2)$ are conjugate in $S_4$ but not in $A_4$, so a class of $S_4$ can split in a subgroup.
 
-Counting orbits starts from a double count.
+Back to the necklaces. A coloring is counted once for each rotation that leaves it alone, so the number of orbits should come from the total number of pairs (rotation, coloring) with the rotation fixing the coloring. That total can be counted in two ways, by rotation or by coloring.
 
 **Lemma P6.2.71 (counting fixed points).** Let $G$ be finite and act on the finite set $X$. Then $\sum_{g \in G} |X^g| = \sum_{x \in X} |G_x|$.
 
@@ -87,6 +91,8 @@ Counting orbits starts from a double count.
 **Example P6.2.72 (the lemma for $S_3$ on $\{1, 2, 3\}$).** The fixed sets have the sizes $3$ for $e$, $1$ for each of the three transpositions and $0$ for the two $3$-cycles, so the sum is $3 + 3 + 0 = 6$. The stabilizers have the size $2$ for each of the three points, so the sum is $6$.
 
 **Example P6.2.73 (the lemma for the rotation of words).** The fixed sets of the rotations $0, 1, 2, 3$ on words of length $4$ have the sizes $16, 2, 4, 2$, so the sum is $24$. The stabilizers have the sizes $4$ for the two constant words, $2$ for the two words $0101$ and $1010$, and $1$ for the twelve other words, so the sum is $8 + 4 + 12 = 24$.
+
+The right-hand side of the lemma is where the theorem on orbit and stabilizer enters: an orbit of size $m$ has $|G|/m$ in each of its $m$ stabilizers, so every orbit contributes the same amount, $|G|$. Hence the total divided by $|G|$ is the number of orbits.
 
 **Theorem P6.2.74 (Burnside's counting lemma).** Let a finite group $G$ act on a finite set $X$. The number of orbits is
 $$\frac{1}{|G|} \sum_{g \in G} |X^g|.$$
@@ -115,7 +121,7 @@ By the lemma of Burnside the number of colorings with $k$ colors, up to rotation
 $$\frac{k^6 + 3 k^4 + 12 k^3 + 8 k^2}{24}.$$
 For $k = 2, 3, 4$ the values are $10$, $57$ and $240$. A direct count of the orbits of the $2^6$ and the $3^6$ colorings under the $24$ rotations gives $10$ and $57$ again.
 
-When $|G|$ is a power of a prime $p$, so is every orbit size, and fixed points can be counted modulo $p$.
+A second use of orbit counting needs the sizes of orbits to be restricted. When $|G|$ is a power of a prime $p$, so is every orbit size, and fixed points can be counted modulo $p$.
 
 **Definition P6.2.79 (p-group).** Let $p$ be a prime. A finite group is a $p$-group when its order is a power of $p$.
 
@@ -131,7 +137,7 @@ When $|G|$ is a power of a prime $p$, so is every orbit size, and fixed points c
 
 **Example P6.2.84 (a group of order 4 on 6 points).** A group of order $4$ acts on $6$ points. Then $|X^G| \equiv 0 \pmod 2$, and the action can indeed have no fixed point: let $\mathbb{Z}/4$ act with the generator as the permutation $(1\ 2\ 3\ 4)(5\ 6)$. The orbits have the sizes $4$ and $2$.
 
-For Cauchy's theorem, let a cyclic group of order $p$ permute a set of tuples whose size is divisible by $p$, and count the fixed points modulo $p$.
+The congruence has a famous use: a group of order divisible by $p$ must contain an element of order $p$. The trick is to let a cyclic group of order $p$ permute a set of tuples whose size is divisible by $p$, and count the fixed points modulo $p$.
 
 **Theorem P6.2.85 (Cauchy).** Let $G$ be a finite group and $p$ a prime that divides $|G|$. Then $G$ has an element of order $p$. More exactly, the number of solutions of $x^p = e$ is divisible by $p$.
 
@@ -153,7 +159,7 @@ Lean: `exists_prime_orderOf_dvd_card` states that a prime that divides the order
 
 ### Exercises
 
-Do Exercises 1 to 3 first, on the definitions. Exercises 4 to 6 apply Burnside's lemma, 7 and 8 the congruence for $p$-groups, and 9 and 10 ask about subgroups and elements of small order; 11 and 12 lead further, to the action on cosets and the orbits of a cyclic subgroup.
+Exercises 1 to 3 work with the definitions: which rules are actions, what the orbits and stabilizers are, how stabilizers move along an orbit. Exercises 4 to 6 apply Burnside's lemma to necklaces, cubes and words. Exercises 7 and 8 apply the congruence for $p$-groups. Exercise 9 shows that Lagrange's theorem has no converse, and Exercise 10 finds an element of order $2$ in a group of even order. Exercises 11 and 12 lead further, to the action on cosets and the orbits of a cyclic subgroup.
 
 1. [M15] Prove that the rule $g \cdot x = x g^{-1}$ is an action of $G$ on $G$, and that the rule $g \cdot x = xg$ is an action only if $G$ is commutative.
 2. [M15] List the orbits and the stabilizers of the action of $(\mathbb{Z}/7)^{\times}$ on $\mathbb{Z}/7$ by $g \cdot x = gx$.
