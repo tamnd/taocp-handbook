@@ -57,7 +57,7 @@ Node: 1.1-def-method · Lean: `TAOCP.CompMethod`, `TAOCP.CompMethod.IsAlgorithm`
 
 A state holds all that the method needs to know at one moment: the values of the variables and the step that comes next. The function $f$ is one step. The condition $f(q) = q$ on $\Omega$ says that an output state does not change, so "the computation has stopped" and "the computation is at an output" mean the same thing. The definition has properties 1 to 4 of the five: the inputs are $I$, the outputs are $\Omega$, each step is the value of a function (definiteness), and finiteness is the condition that every computation reaches $\Omega$. Effectiveness is missing, because $f$ can be any function, for example one that knows the answer to an open problem; eq. 1.1(3) below adds it.
 
-To see the definition at work, take $Q = \{1, 2, 3, \ldots\}$, $I = Q$, $\Omega = \{1\}$, and let $f(1) = 1$, $f(q) = q/2$ for an even $q$, and $f(q) = 3q + 1$ for an odd $q > 1$. Then $f$ leaves the one output state fixed, so $(Q, I, \Omega, f)$ is a computational method. From the input $6$ the states are $6, 3, 10, 5, 16, 8, 4, 2, 1$, so the computation stops after $8$ steps with the output $1$. Whether this method is an algorithm is the Collatz problem, and it is open: nobody has proved that each input reaches $1$, and nobody has found an input that does not.
+For a small example, take $Q = \{1, 2, 3, \ldots\}$, $I = Q$, $\Omega = \{1\}$, and let $f(1) = 1$, $f(q) = q/2$ for an even $q$, and $f(q) = 3q + 1$ for an odd $q > 1$. Then $f$ leaves the one output state fixed, so $(Q, I, \Omega, f)$ is a computational method. From the input $6$ the states are $6, 3, 10, 5, 16, 8, 4, 2, 1$, so the computation stops after $8$ steps with the output $1$. Whether this method is an algorithm is the Collatz problem, and it is open: nobody has proved that each input reaches $1$, and nobody has found an input that does not.
 
 What "stops" means for a computational method is the next definition, which also fixes the number of steps.
 
@@ -162,7 +162,7 @@ Why is the answer right? The run shows the pair shrinking while its greatest com
 
 *Lemma.* If $n \ge 1$ and $r = m \bmod n$, then $\gcd(m, n) = \gcd(n, r)$.
 
-*Proof.* The idea is that $r$ differs from $m$ by a multiple of $n$, so a divisor of $n$ cannot tell them apart. Write $m = qn + r$ with $q = \lfloor m/n \rfloor$. If $d$ divides $m$ and $n$, then $d$ divides $m - qn = r$. If $d$ divides $n$ and $r$, then $d$ divides $qn + r = m$. So the pairs $(m, n)$ and $(n, r)$ have the same common divisors, and hence the same greatest common divisor. When $r = 0$, read $\gcd(n, 0)$ as $n$. $\square$
+*Proof.* Since $r$ differs from $m$ by a multiple of $n$, a divisor of $n$ cannot tell them apart. Write $m = qn + r$ with $q = \lfloor m/n \rfloor$. If $d$ divides $m$ and $n$, then $d$ divides $m - qn = r$. If $d$ divides $n$ and $r$, then $d$ divides $qn + r = m$. So the pairs $(m, n)$ and $(n, r)$ have the same common divisors, and hence the same greatest common divisor. When $r = 0$, read $\gcd(n, 0)$ as $n$. $\square$
 
 Let $m_0$ and $n_0$ be the inputs. The invariant is
 
