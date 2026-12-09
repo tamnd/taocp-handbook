@@ -43,7 +43,7 @@ CDCL(F):
 
 The choice of the variable and of the sign is not specified, because the proofs below hold for every choice. A real solver chooses by a score that rises for variables seen in recent conflicts, and the choice affects the speed enormously and the correctness not at all. The same holds for the order in which unit clauses are found.
 
-**Example P8.10.33 (the loop on the formula $F$ of Section 10.1).** Let the choice be the lowest unassigned variable, positive first, and let the unit clauses be found in the order of the trail and then of the clause numbers. The run has three conflicts.
+**Example P8.10.33 (the loop on the formula $F$ of Section 10.1).** Let the choice be the lowest unassigned variable, positive first, and let the unit clauses be found in the order of the trail and then of the clause numbers. The run has four conflicts: three at positive levels, each of which teaches a clause, and a last one at level 0, which ends the run.
 
 | step | event | learned clause | jump to |
 |---|---|---|---|
@@ -76,13 +76,15 @@ Node: none · Lean: not yet stated
 
 Watched literals come next. The test "is some clause unit?" in the loop cannot afford to look at every clause, and a clause with many literals can change its state only when one of its literals becomes false. The idea is to watch two literals of each clause and to look at the clause only when one of the two becomes false.
 
-**Definition P8.10.38 (watches).** A *watch assignment* for a formula $F$ chooses for each clause of $F$ with at least two literals two distinct literals of the clause, its *watches*. The assignment is *sound* for a trail $\tau$ if for each clause with watches $w_1, w_2$ and for each $i \in \{1, 2\}$ with the other index $\bar\imath$: if $w_i$ is false under $A_\tau$, then $w_{\bar\imath}$ is true under $A_\tau$ and $\lambda(w_{\bar\imath}) \le \lambda(w_i)$.
+**Definition P8.10.38 (watches).** A *watch assignment* for a formula $F$ chooses for each clause of $F$ with at least two literals two distinct literals of the clause, its *watches*. The assignment is *sound* for a trail $\tau$ if for each clause with watches $w_1, w_2$ and for each $i \in \{1, 2\}$: if $w_i$ is false under $A_\tau$, then the other watch $w_{3-i}$ is true under $A_\tau$ and $\lambda(w_{3-i}) \le \lambda(w_i)$.
 
 Node: none · Lean: not yet stated
 
 **Example P8.10.39 (a sound assignment).** Let the clause be $(1 \vee \bar 2 \vee 3)$ with the watches $1$ and $\bar 2$. On the trail with $\bar 1$ and $\bar 2$ both at level 1, the watch $1$ is false and the other watch $\bar 2$ is true at the same level, and the other watch is not false, so the assignment is sound. On the trail that has only $3$ at level 1 no watch is false, so it is sound as well.
 
 **Example P8.10.40 (an unsound assignment).** Let the same clause and watches meet the trail with $\bar 1$ at level 1 and $2$ at level 2. The watch $1$ is false and the other watch $\bar 2$ is false too, so the assignment is unsound. The trail is not closed either, since the clause is unit with the literal $3$. The theorem below says that this is no accident: a sound assignment certifies closure.
+
+A solver that uses watches keeps, besides the trail, a *queue*: the literals of the trail whose consequences have not been looked at yet. A literal enters the queue when it enters the trail, and it leaves the queue when the clauses that watch its complement have been visited.
 
 **Theorem P8.10.41 (watched literals).** Let $F$ be a formula all of whose clauses have at least two literals, with a watch assignment that is sound for the trail $\tau$ of current level $d$.
 
@@ -99,7 +101,7 @@ A visit of a clause with the watches $\bar l'$ and $w$, when $l'$ is the literal
 3. Otherwise, if $w$ is unassigned, $w$ is added to the trail and to the queue at the current level, with this clause as its reason.
 4. Otherwise $w$ is false and the clause is falsified: a conflict is reported.
 
-Only the clauses that watch $\bar l'$ are visited, and a clause that contains $\bar l'$ without watching it is never looked at. A formula may also contain unit clauses, which have no watches. A solver puts their literals on the trail at level 0 when it reads them, and the theorem concerns the other clauses.
+Only the clauses that watch $\bar l'$ are visited, and a clause that contains $\bar l'$ without watching it is never looked at. A formula may also contain unit clauses, which have no watches. A solver puts their literals on the trail at level 0 when it reads them, and the theorem concerns the other clauses. A learned clause $C$ with at least two literals needs watches too, and the right choice is its asserting literal $\bar u$ and a literal of level $b$. After the jump the first is true at level $b$ and the second is false at level $b$, so the condition of soundness holds for $C$, and the other literals of $C$ are never looked at until a later jump unassigns them.
 
 Restarts are the second device, and the third is forgetting. Both throw away work, one the trail and the other clauses, to escape a bad region of the search, and both need a proof that the loop still stops.
 
@@ -107,11 +109,11 @@ Restarts are the second device, and the third is forgetting. Both throw away wor
 
 Node: none · Lean: not yet stated
 
-**Example P8.10.43 (a restart).** With $r_i = 2$ the run of $F$ above restarts when its second conflict has been analysed. The restart deletes every literal of level at least 1, so the trail becomes empty, and $c_{11}$ and $c_{12}$ stay in $F$. The loop decides $1$ again, and $4, 5, 6$ follow at once at level 1 by $c_{12}, c_4, c_5$.
+**Example P8.10.43 (a restart).** With $r_i = 2$ the run of $F$ above restarts when its second conflict has been analysed. The restart deletes every literal of level at least 1, so the trail becomes empty, and $c_{11}$ and $c_{12}$ stay in $F$. The loop decides $1$ again, and now $8$ and $4$ follow at once at level 1 by $c_1$ and $c_{12}$, and then $5$ and $6$ by $c_4$ and $c_5$. The restart lost the decision $2$ and the literal $9$, but nothing that was learned.
 
 **Example P8.10.44 (a schedule).** The schedule $r_i = 100$ for all $i$ is the simplest. The schedule $r_i = 100 \cdot 2^i$ grows geometrically.
 
-A schedule that is popular because it is as good as the best fixed interval up to a constant factor is the Luby sequence.
+Neither schedule suits every formula: a fixed interval that is too short never lets a hard search finish, and a geometric one soon stops restarting at all. The Luby sequence mixes short and long intervals in a fixed pattern. For the randomised search that it was made for, it is never worse than the best fixed interval by more than a logarithmic factor, without knowing that interval in advance.
 
 **Definition P8.10.45 (Luby sequence).** The *Luby sequence* is $u_1, u_2, \dots$ with $u_i = 2^{k-1}$ if $i = 2^k - 1$ and $u_i = u_{i - 2^{k-1} + 1}$ if $2^{k-1} \le i < 2^k - 1$.
 
@@ -119,7 +121,7 @@ Node: none · Lean: not yet stated
 
 **Example P8.10.46 (the first terms).** The first fifteen terms are $1, 1, 2, 1, 1, 2, 4, 1, 1, 2, 1, 1, 2, 4, 8$, with the sum $32$.
 
-**Example P8.10.47 (the self-similar structure).** The terms $u_1, \dots, u_{2^k - 2}$ are two copies of the terms $u_1, \dots, u_{2^{k-1} - 1}$ and the next term is $2^{k-1}$, the sequence being $1$ and then, after every block, a block of doubled length. A restart interval $r_i = 32 u_i$ gives the intervals $32, 32, 64, 32, 32, 64, 128$.
+**Example P8.10.47 (the self-similar structure).** The terms $u_1, \dots, u_{2^k - 2}$ are two copies of the terms $u_1, \dots, u_{2^{k-1} - 1}$, and the next term is $2^{k-1}$. So the sequence is built by repeating everything so far and then appending a term twice as large as any before, and a long interval comes only after the shorter ones have all been tried again. A restart interval $r_i = 32 u_i$ gives the intervals $32, 32, 64, 32, 32, 64, 128$.
 
 **Theorem P8.10.48 (restarts and forgetting).** Suppose that the loop restarts only after a conflict, and that it deletes from $F$ only learned clauses that are not the reason of a literal on the trail. Then its answers are still correct, every run with finitely many deletions is finite, and a run with no deletions has at most $3^n$ restarts.
 
@@ -147,11 +149,11 @@ The count is crude, and real runs have far fewer conflicts than $3^n$. Its value
 
 *Proof.* (Theorem P8.10.41.) (1) Fix $j \le d$ and a clause with the watches $w_1, w_2$. Suppose that a watch, say $w_1$, is false under $A_{\tau \le j}$. Then $w_1$ is false under $A_\tau$ with $\lambda(w_1) \le j$, so by soundness $w_2$ is true with $\lambda(w_2) \le \lambda(w_1) \le j$, and the clause is satisfied under $A_{\tau \le j}$. Otherwise no watch is false under $A_{\tau \le j}$. If one is true the clause is satisfied, and if both are unassigned the clause has two unassigned literals. In no case is the clause unit or falsified.
 
-(2) Let $w_i$ be false under $A_{\tau \le b}$. It is false under $A_\tau$ with the same level, so $w_{\bar\imath}$ is true under $A_\tau$ with a level at most $\lambda(w_i) \le b$, and so true under $A_{\tau \le b}$.
+(2) Let $w_i$ be false under $A_{\tau \le b}$. It is false under $A_\tau$ with the same level, so $w_{3-i}$ is true under $A_\tau$ with a level at most $\lambda(w_i) \le b$, and so true under $A_{\tau \le b}$.
 
 (3) All literals in the queue have the current level $d$, because the queue is empty when a level is left and each literal enters the queue when it enters the trail. Let $Q$ be the set of literals still in the queue. The claim to prove by induction over the visits is the following.
 
-(*) For each clause with watches $w_1, w_2$ and each $i$ such that $w_i$ is false: either $\bar w_i \in Q$, or $w_{\bar\imath}$ is true with $\lambda(w_{\bar\imath}) \le \lambda(w_i)$.
+(*) For each clause with watches $w_1, w_2$ and each $i$ such that $w_i$ is false: either $\bar w_i \in Q$, or $w_{3-i}$ is true with $\lambda(w_{3-i}) \le \lambda(w_i)$.
 
 Before $l$ is added, soundness gives (*) with the empty $Q$. Adding $l$ to the trail and to $Q$ makes false only the literal $\bar l$, and the watches that become false are then $\bar l$, whose complement $l$ is in $Q$, so (*) holds. Now let $l'$ be taken from $Q$ and let a clause have the watches $\bar l'$ and $w$. Only clauses of this kind need to be considered, since the visit changes only them and (*) held for all others before it. In case 1 the watch $w$ is true, and $\lambda(w) \le d = \lambda(\bar l')$ since all levels on the trail are at most $d$ and $l'$ has level $d$. In case 2 the watch $\bar l'$ is replaced by a literal that is not false, so the new watches can violate (*) only through $w$, if $w$ is false. In that case $\bar w \in Q$. Suppose the contrary: then $\bar w$ was taken from $Q$ earlier, and the clause, which watched $w$ at that moment (a literal that is false is never made a watch), was visited. Case 2 would have removed the watch $w$, and case 4 would have stopped the run, so it was case 1 or case 3, and in both the other watch $p$ was true afterwards. A true watch stays a watch while the trail only grows, so $p$ is still the other watch of the clause, but the other watch is now $\bar l'$, which is false. This contradiction gives $\bar w \in Q$, and (*) holds. In case 3 the literal $w$ is added at level $d$, so $\lambda(w) = d = \lambda(\bar l')$, and (*) holds for $\bar l'$; the new members of $Q$ and the clauses that watch the complement of $w$ are treated as for $l$ above. In case 4 the run stops. When $Q$ is empty, (*) says that the watch assignment is sound. $\square$
 
@@ -176,11 +178,11 @@ Consider a run with finitely many deletions that is infinite. Let $t$ be the mom
 Exercise 1 asks for a run on a small unsatisfiable formula. Exercises 2 and 3 are about the Luby sequence and the correctness. Exercise 4 shows why reasons are kept. Exercise 5 is a hand run of the watches. Exercises 6 and 7 count restarts and literals.
 
 1. [15] Let $P$ have the six variables $1, \dots, 6$, where the variable $2(p-1)+h$ means that pigeon $p \in \{1,2,3\}$ sits in hole $h \in \{1,2\}$. Its clauses are, numbered $1, \dots, 9$, $(1 \vee 2)$, $(3 \vee 4)$, $(5 \vee 6)$, $(\bar 1 \vee \bar 3)$, $(\bar 1 \vee \bar 5)$, $(\bar 3 \vee \bar 5)$, $(\bar 2 \vee \bar 4)$, $(\bar 2 \vee \bar 6)$, $(\bar 4 \vee \bar 6)$. Run the loop with the lowest unassigned variable chosen positive first, with the literals of the trail taken from the queue in order, and with the clauses scanned in the order of their numbers. How many conflicts occur, and what is learned?
-2. [M15] Show that the sum of the first $2^k - 1$ terms of the Luby sequence is $k \cdot 2^{k-1}$, and that $u_i \le (i+1)/2$ for all $i$, with equality exactly when $i = 2^k - 1$.
+2. [M15] Show that among the first $2^k - 1$ terms of the Luby sequence the value $2^j$ occurs exactly $2^{k-1-j}$ times, for $0 \le j < k$, and deduce the sum of these terms. Show also that $u_i \le (i+1)/2$ for all $i$, with equality exactly when $i = 2^k - 1$.
 3. [M10] Show that if $F_0$ has a satisfying assignment $\alpha$, then $\alpha$ satisfies every clause that the loop learns, and deduce that the loop never reaches a conflict at level 0.
 4. [M15] In the run of $F$ in the text, say which clause is the reason of $\bar 4$ at level 2 in step 4, and show that deleting this clause at that moment makes the trail fail to be a trail for the remaining formula.
 5. [10] The clause $(1 \vee \bar 2 \vee 3 \vee \bar 4)$ has the watches $1$ and $\bar 2$. The literals $2$, $4$ and $\bar 1$ become true in this order, at levels 1, 2 and 3, all three as decisions. Give the watches after each of them and the literal that is propagated, taking as the replacement the first non-false literal in the order of the clause, and say what a jump to level 2 does to the watches.
-6. [M20] Show that if the loop restarts only after conflicts and deletes nothing, then it restarts at most $3^n$ times, and give a loop that restarts after every decision, deletes nothing and does not stop on the formula $\{(1 \vee 2)\}$.
+6. [M20] Give a loop that restarts after every decision, deletes nothing and never stops on the formula $\{(1 \vee 2)\}$, and say which step of the proof of Theorem P8.10.48 breaks down. Then show that a loop that restarts after every conflict ($r_i = 1$ for all $i$) and deletes nothing still stops on every formula, and that the number of decisions it makes in a whole run is at most $n(3^n + 1)$.
 7. [M20] Show that the loop adds at most $n(3^n + 1)$ literals to the trail in a whole run, counting a literal each time it is added.
 
 ### Lean
