@@ -96,7 +96,7 @@ The coefficient $\binom{n+m-1}{m-1}$ is the number of lists $(j_1, \dots, j_m)$ 
 
 ### Proof
 
-The ring laws of Theorem P3.1.7 come first. The idea is to compare coefficients: each law for series becomes the same law for the numbers, applied to a finite sum.
+The ring laws of Theorem P3.1.7 come first. Compare coefficients: each law for series becomes the same law for the numbers, applied to a finite sum.
 
 *Proof.* The sum is a sum of sequences term by term, so its laws follow from the laws of the numbers. For the product, the coefficient of $z^n$ in $GH$ is $\sum_{i+j=n} a_i b_j$, and the coefficient in $HG$ is $\sum_{i+j=n} b_i a_j$. Renaming $i \leftrightarrow j$ in the sum shows that they are equal, so the product is commutative. For the unit, $[z^n](G \cdot 1) = \sum_{i+j=n} a_i [j = 0] = a_n$.
 
@@ -104,7 +104,7 @@ The associative law is the only step that needs care, because two brackets must 
 
 For the distributive law, the coefficient of $z^n$ in $F(G + H)$ is $\sum_{i+j=n} f_i (a_j + b_j) = \sum_{i+j=n} f_i a_j + \sum_{i+j=n} f_i b_j$, which is the coefficient in $FG + FH$. $\square$
 
-For the inverse of a series, Theorem P3.1.12, the idea is that the equation $GH = 1$ is one equation per coefficient, and the equation for $z^n$ contains $b_n$ only once, multiplied by $a_0$. Necessity comes at once from the constant terms; for sufficiency, each $b_n$ is forced in turn.
+The inverse of a series, Theorem P3.1.12, comes from reading $GH = 1$ as one equation per coefficient; the equation for $z^n$ contains $b_n$ only once, multiplied by $a_0$. Necessity comes at once from the constant terms; for sufficiency, each $b_n$ is forced in turn.
 
 *Proof.* Suppose $GH = 1$. The constant term of $GH$ is $a_0 b_0$, so $a_0 b_0 = 1$ and $a_0 \ne 0$.
 
@@ -114,7 +114,7 @@ The geometric series, Theorem P3.1.15, needs no new idea: guess the inverse, mul
 
 *Proof.* Let $H = \sum c^n z^n$. Then $[z^n] (1 - cz) H = c^n - c \cdot c^{n-1} = 0$ for $n \ge 1$, and the constant term is $c^0 = 1$. So $(1 - cz) H = 1$. The inverse is unique, so $H = (1 - cz)^{-1}$. $\square$
 
-For the negative powers of $1-z$, Theorem P3.1.18, the key is that multiplying by $1/(1-z)$ adds up coefficients, so the formula follows by induction on $m$ from parallel summation.
+For the negative powers of $1-z$, Theorem P3.1.18, multiplying by $1/(1-z)$ adds up coefficients, so the formula follows by induction on $m$ from parallel summation.
 
 *Proof.* Let $c_m(n) = [z^n] (1-z)^{-m}$. For $m = 1$ the coefficients are all $1 = \binom{n}{0}$. Let $m \ge 2$. Then $(1-z)^{-m} = (1-z)^{-(m-1)} \cdot (1-z)^{-1}$, and the product rule gives $c_m(n) = \sum_{k=0}^{n} c_{m-1}(k) \cdot 1$. By induction on $m$, $c_{m-1}(k) = \binom{k+m-2}{m-2}$. The rule of parallel summation of P2 Chapter 6 says $\sum_{k=0}^{n} \binom{k + m - 2}{m - 2} = \binom{n + m - 1}{m - 1}$. This is the claim for $m$. $\square$
 

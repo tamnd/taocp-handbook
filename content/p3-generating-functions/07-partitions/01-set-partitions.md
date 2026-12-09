@@ -102,7 +102,7 @@ $$B_{n+p} \equiv B_n + B_{n+1} \pmod p.$$
 
 Lean: no statement in the project (not yet stated).
 
-The idea is to replace $B_n$ by a linear functional $L$ on polynomials, $L(x^n) = B_n$, which the Stirling expansion of Theorem P3.4.50 provides, and to use two facts about $L$: it ignores a shift in the presence of a falling factorial, and modulo $p$ the falling factorial $x^{\underline p}$ is $x^p - x$.
+Replace $B_n$ by a linear functional $L$ on polynomials, $L(x^n) = B_n$, which the Stirling expansion of Theorem P3.4.50 provides, and use two facts about $L$: it ignores a shift in the presence of a falling factorial, and modulo $p$ the falling factorial $x^{\underline p}$ is $x^p - x$.
 
 **Example P3.7.24.** For $p = 3$ the congruence says $B_{n+3} \equiv B_n + B_{n+1}$. With $B_0, \dots, B_6 = 1, 1, 2, 5, 15, 52, 203$: $B_3 = 5 \equiv 2 = B_0 + B_1$, $B_4 = 15 \equiv 0 \equiv 1 + 2 = B_1 + B_2 \pmod 3$ and $B_5 = 52 \equiv 1 \equiv 2 + 5 \pmod 3$.
 
@@ -114,7 +114,7 @@ The theorem on types is a double count of rows of elements. Fix $n$ and the numb
 
 The corollary is a regrouping of the partitions of an $n$-set by type, and the number of blocks of a partition of type $(m_j)$ is $\sum_j m_j$. The sum of the counts over all types is the number of all partitions, $B_n$, and the sum over the types with $\sum_j m_j = k$ is ${n \brace k}$. $\square$
 
-For the series of the types, the idea is to split the exponential into a product with one factor for each size $j$, and to read the coefficient of $z^n$ as a sum over types. Only finitely many sizes matter for a fixed $n$, so the proof works with a finite sum.
+For the series of the types, split the exponential into a product with one factor for each size $j$, and read the coefficient of $z^n$ as a sum over types. Only finitely many sizes matter for a fixed $n$, so the proof works with a finite sum.
 
 *Proof.* Fix $n$ and let $\equiv$ mean equality of the coefficients of $z^0, \dots, z^n$. Put $H = \sum_{j \ge 1} x_j z^j/j!$ and $H_n = \sum_{j=1}^{n} x_j z^j/j!$. Then $H - H_n$ has no term of degree below $n + 1$, so $H^k \equiv H_n^k$ for every $k$, and $e^H = \sum_k H^k/k! \equiv e^{H_n}$. The exponential of a sum of two series is the product of the exponentials (Theorem P3.2.28; its proof uses only the ring operations and division by integers, so it holds for coefficients in $\mathbb Q[x_1, x_2, \dots]$), and $n - 1$ uses of it give
 $$e^{H_n} = \prod_{j=1}^{n}\exp\Bigl(x_j\frac{z^j}{j!}\Bigr) = \prod_{j=1}^{n}\sum_{m \ge 0}\frac{x_j^m z^{jm}}{(j!)^m m!}.$$
@@ -122,7 +122,7 @@ A term of degree $n$ in this finite product picks a power $m_j$ from each factor
 
 The two special cases follow by substitution. For $x_j = u$ the series becomes $\exp(u\sum_{j \ge 1} z^j/j!) = e^{u(e^z - 1)}$, and the coefficient of $u^k$ in $e^{u H} = \sum_k u^k H^k/k!$ is $H^k/k!$ with $H = e^z - 1$, the series of Theorem P3.4.47. $\square$
 
-For the strings, the idea is that the order of the minima fixes the numbering of the blocks, and a string that grows slowly numbers its values in the order of their first appearance.
+For the strings, the order of the minima fixes the numbering of the blocks, and a string that grows slowly numbers its values in the order of their first appearance.
 
 *Proof.* Let $\pi$ be a partition and $a_1 \cdots a_n$ its string. First $a_1 = 0$, since $1$ is the smallest element of its block, which has the smallest minimum. Now fix $i < n$, let $M = \max(a_1, \dots, a_i)$ and $t = a_{i+1}$. If $i + 1$ is not the smallest element of its block, then the block has a smaller element, which is at most $i$, so $t \le M$. If $i + 1$ is the smallest element of the block $t$, then each of the blocks $0, \dots, t - 1$ has a smaller minimum, hence an element at most $i$, so the values $0, \dots, t-1$ all occur among $a_1, \dots, a_i$ and $M \ge t - 1$. In both cases $t \le M + 1$, so the string is a restricted growth string.
 
@@ -157,7 +157,7 @@ Now let $\equiv$ mean congruence mod $p$ of the coefficients. From step 3, $x^{n
 3. [M20] Use the types of $6$ to compute $B_6$ as a sum of eleven terms, and the number of partitions of a $6$-set into $3$ blocks as a sum over types.
 4. [M20] List the restricted growth strings of length $5$ with largest digit $2$, and check that there are ${5 \brace 3} = 25$ of them. Prove that the number of restricted growth strings of length $n+1$ and largest digit $k$ is $(k+1)$ times the number of length $n$ and largest digit $k$, plus the number of length $n$ and largest digit $k-1$.
 5. [M22] Prove that $T_n(x)$ satisfies $T_{n+1}(x) = x\bigl(T_n(x) + T_n'(x)\bigr)$. Check $T_4$ from $T_3$.
-6. [M25] The *Bell triangle* has the rows $r_0 = (1)$ and, for $n \ge 1$, $r_n(0) = r_{n-1}(n-1)$ and $r_n(k) = r_n(k-1) + r_{n-1}(k-1)$. Prove that $r_n(k) = \sum_j \binom kj B_{n-k+j}$ for $0 \le k \le n$, and conclude that row $n$ begins with $B_n$ and ends with $B_{n+1}$. Write rows $0$ to $4$.
+6. [M25] The *Bell triangle* has rows $r_0 = (1)$ and, for $n \ge 1$, $r_n(0) = r_{n-1}(n-1)$ and $r_n(k) = r_n(k-1) + r_{n-1}(k-1)$. Prove that $r_n(k) = \sum_j \binom kj B_{n-k+j}$ for $0 \le k \le n$, and conclude that row $n$ begins with $B_n$ and ends with $B_{n+1}$. Write rows $0$ to $4$.
 7. [M20] Use Touchard's congruence to find the period of $B_n \bmod 2$. Then check the case $p = 3$, $B_{n+3} \equiv B_n + B_{n+1} \pmod 3$, for $n = 0, \dots, 4$ against the values $B_0, \dots, B_7 = 1, 1, 2, 5, 15, 52, 203, 877$.
 8. [M28] Prove that $L(x^p f) \equiv L((x+1)f) \pmod p$ for every integer polynomial $f$, and deduce that $B_{n+p^m} \equiv m B_n + B_{n+1} \pmod p$ for $m \ge 1$. Check $p = 3$, $m = 2$, $n = 0, 1$ with $B_9 = 21147$ and $B_{10} = 115975$.
 9. [M25] Let $s_n$ be the number of partitions of an $n$-set with no block of size $1$. Prove that $s_n + s_{n+1} = B_n$ for $n \ge 0$ by differentiating $e^{e^z - 1 - z}$, and check it for $n = 4, 5$.

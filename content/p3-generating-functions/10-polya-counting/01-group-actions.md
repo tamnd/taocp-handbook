@@ -86,7 +86,7 @@ because $(gh)^{-1} = h^{-1} g^{-1}$ and the second rule of an action on $D$. On 
 $$\bigl(g \cdot (h \cdot f)\bigr)(d) = f'(g^{-1} \cdot d) = f\bigl(h^{-1} \cdot (g^{-1} \cdot d)\bigr).$$
 The two sides agree. $\square$
 
-For the fixed colourings, the idea is that the condition $g \cdot f = f$ relates the colour at $d$ to the colour at one neighbour in the cycle, and the relations chain round the cycle.
+For the fixed colourings, the condition $g \cdot f = f$ relates the colour at $d$ to the colour at one neighbour in the cycle, and the relations chain round the cycle.
 
 *Proof of the lemma on fixed colourings.* Suppose $g \cdot f = f$. Then $f(g^{-1} \cdot d) = f(d)$ for every position $d$; replacing $d$ by $g \cdot d$ gives $f(d) = f(g \cdot d)$. By induction $f(d) = f(g^j \cdot d)$ for all $j \ge 0$, and since $g$ has finite order, every negative power is a positive one as well. So $f$ is constant on the cycle of $d$. Conversely, if $f$ is constant on cycles, then $d$ and $g^{-1} \cdot d$ are in the same cycle, so $f(g^{-1} \cdot d) = f(d)$ and $g \cdot f = f$. A colouring that is constant on the $c(g)$ cycles is given by choosing one colour for each cycle, independently, which can be done in $|R|^{c(g)}$ ways. $\square$
 
