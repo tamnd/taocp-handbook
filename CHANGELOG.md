@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- P3 Chapter 3, Solving recurrences, and its solutions are rewritten in the voice of a mathematics text.
 - P7 Chapter 7, Linked memory and pointers, and its solutions are rewritten in the voice of a mathematics text.
 - P3 Chapter 2, The operations and their meaning, and its solutions are rewritten in the voice of a mathematics text.
 - P1 Chapter 2, Sets, functions and finite counting, and its solutions are rewritten in the voice of a mathematics text.
