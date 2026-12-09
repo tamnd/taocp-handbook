@@ -13,39 +13,43 @@ reviewed_by: []
 
 ### Statement
 
-Polynomials are added and multiplied like integers, and they can be divided with a remainder of smaller degree. Division by $x - c$ gives the theorem of the factor, which bounds the number of roots over a domain; with Chapter 1 the bound shows that a finite subgroup of the multiplicative group of a field is cyclic. Horner's rule, interpolation and the formal derivative are further uses.
+Polynomials are added and multiplied like integers, and like integers they can be divided with a remainder. Division by $x - c$ gives the theorem of the factor, which bounds the number of roots over a domain; with Chapter 1 the bound shows that a finite subgroup of the multiplicative group of a field is cyclic. Horner's rule, interpolation and the formal derivative are further uses.
 
-A polynomial is defined as the list of its coefficients, not as a function.
+A polynomial is defined as the list of its coefficients, not as a function; over $\mathbb{Z}/p$ the two differ, as is shown below.
 
 **Definition P6.3.39 (polynomial ring).** Let $R$ be a ring. A polynomial over $R$ is a sequence $(a_0, a_1, a_2, \dots)$ of elements of $R$ in which only finitely many entries are nonzero, written $f = a_0 + a_1 x + a_2 x^2 + \cdots$. The sum is by entries, and the product is $(fg)_k = \sum_{i + j = k} a_i b_j$. The ring of these polynomials is $R[x]$. The degree $\deg f$ of a nonzero polynomial is the largest $i$ with $a_i \ne 0$, and $a_i$ for this $i$ is the leading coefficient. A polynomial is monic when its leading coefficient is $1$. The polynomial $0$ has the degree $-\infty$.
 
 **Example P6.3.40 (a product over $\mathbb{Z}/5$).** In $\mathbb{Z}/5[x]$, $(x^2 + 2x + 3)(3x + 4) = 3x^3 + (4 + 6) x^2 + (8 + 9) x + 12$, and reduced modulo $5$ this is $3x^3 + 0 x^2 + 2x + 2$.
 
-**Example P6.3.41 (a product over $\mathbb{Z}$).** In $\mathbb{Z}[x]$, $(x + 1)(x^2 - x + 1) = x^3 + 1$. Over $\mathbb{Z}/2$ the polynomial $x^3 + 1$ equals $(x + 1)(x^2 + x + 1)$, since $-1 = 1$.
+**Example P6.3.41 (a product over $\mathbb{Z}$).** In $\mathbb{Z}[x]$, $(x + 1)(x^2 - x + 1) = x^3 + 1$. Over $\mathbb{Z}/2$ the polynomial $x^3 + 1$ equals $(x + 1)(x^2 + x + 1)$, since $-1 = 1$. Factorizations depend on the coefficient ring.
 
 The ring $R$ is the set of the polynomials of degree at most $0$, the constants. The ring $R[x]$ is commutative with the identity $1$.
 
+Over $\mathbb{Z}$ the degree of a product is the sum of the degrees, but over a ring with zero divisors the two leading coefficients can multiply to $0$.
+
 **Proposition P6.3.42 (degrees).** Let $f, g \in R[x]$ be nonzero. Then $\deg(f + g) \le \max(\deg f, \deg g)$ and $\deg(fg) \le \deg f + \deg g$. If the product of the leading coefficients is not $0$, then $\deg(fg) = \deg f + \deg g$. If $R$ is a domain, this always holds, $R[x]$ is a domain, and $R[x]^{\times} = R^{\times}$.
 
-*Proof.* The coefficient of $x^{m + n}$ in $fg$ for $\deg f = m$ and $\deg g = n$ is $a_m b_n$, and the coefficients of higher powers are zero, since a term $a_i b_j$ with $i + j > m + n$ has $i > m$ or $j > n$. This gives the second and third statements. In a domain $a_m b_n \ne 0$, so $fg \ne 0$ and $R[x]$ is a domain. If $fg = 1$, then $\deg f + \deg g = 0$, so both are constants, and they are units of $R$. $\square$
+*Proof.* Everything comes from the top coefficient of the product. For $\deg f = m$ and $\deg g = n$ the coefficient of $x^{m + n}$ in $fg$ is $a_m b_n$, and the coefficients of higher powers are zero, since a term $a_i b_j$ with $i + j > m + n$ has $i > m$ or $j > n$. This gives the second and third statements. In a domain $a_m b_n \ne 0$, so $fg \ne 0$ and $R[x]$ is a domain. If $fg = 1$, then $\deg f + \deg g = 0$, so both are constants, and they are units of $R$. $\square$
 
 **Example P6.3.43 (the degree can drop).** In $\mathbb{Z}/6[x]$, $(2x + 1)(3x + 1) = 6x^2 + 5x + 1 = 5x + 1$ has the degree $1$, not $2$, since $2 \cdot 3 = 0$ in $\mathbb{Z}/6$.
 
-**Example P6.3.44 (a unit that is not constant).** In $\mathbb{Z}/4[x]$, $(1 + 2x)^2 = 1 + 4x + 4x^2 = 1$. So $1 + 2x$ is a unit of degree $1$. The hypothesis that $R$ is a domain is needed for the last statement.
+**Example P6.3.44 (a unit that is not constant).** In $\mathbb{Z}/4[x]$, $(1 + 2x)^2 = 1 + 4x + 4x^2 = 1$. So $1 + 2x$ is a unit of degree $1$. The hypothesis that $R$ is a domain is needed for the last statement of the proposition.
 
-Division works when the leading coefficient of the divisor is a unit, because each step cancels the top term of the rest.
+Division of integers subtracts multiples of the divisor until the remainder is small. For polynomials the same works when the leading coefficient of the divisor is invertible, because each step then cancels the top term of what is left.
 
 **Theorem P6.3.45 (division with remainder).** Let $g \in R[x]$ be a polynomial whose leading coefficient is a unit of $R$, for example a monic polynomial. For each $f \in R[x]$ there are unique polynomials $q$ and $r$ with $f = qg + r$ and $\deg r < \deg g$.
 
 Lean: for a monic divisor Mathlib has `Polynomial.modByMonic_add_div`, which states $p \bmod_m q + q (p / _m q) = p$ (proved in Mathlib).
 
-*Proof.* Existence, by induction on $\deg f$. If $\deg f < \deg g$, take $q = 0$ and $r = f$. Otherwise let $f$ have the leading term $a x^m$ and $g$ the leading term $b x^n$ with $m \ge n$ and $b$ a unit. The polynomial $f_1 = f - a b^{-1} x^{m - n} g$ has the degree less than $m$, since the terms of degree $m$ cancel. By induction $f_1 = q_1 g + r$ with $\deg r < n$, so $f = (q_1 + a b^{-1} x^{m - n}) g + r$. Uniqueness: let $qg + r = q'g + r'$. Then $(q - q') g = r' - r$. If $q \ne q'$, the left side has degree $\deg(q - q') + n \ge n$, since the leading coefficient of $g$ is a unit and so not a zero divisor. The right side has degree less than $n$. So $q = q'$ and $r = r'$. $\square$
+*Proof.* For existence, use induction on $\deg f$. If $\deg f < \deg g$, take $q = 0$ and $r = f$. Otherwise let $f$ have the leading term $a x^m$ and $g$ the leading term $b x^n$ with $m \ge n$ and $b$ a unit. The polynomial $f_1 = f - a b^{-1} x^{m - n} g$ has the degree less than $m$, since the terms of degree $m$ cancel. By induction $f_1 = q_1 g + r$ with $\deg r < n$, so $f = (q_1 + a b^{-1} x^{m - n}) g + r$. For uniqueness, let $qg + r = q'g + r'$. Then $(q - q') g = r' - r$. If $q \ne q'$, the left side has degree $\deg(q - q') + n \ge n$, since the leading coefficient of $g$ is a unit and so not a zero divisor. The right side has degree less than $n$. So $q = q'$ and $r = r'$. $\square$
 
-**Example P6.3.46 (division in $\mathbb{Z}[x]$).** Divide $f = x^4 + 3x^3 - x + 5$ by $g = x^2 + x - 2$. The first term of the quotient is $x^2$, and $f - x^2 g = 2x^3 + 2x^2 - x + 5$. The next term is $2x$, and $2x^3 + 2x^2 - x + 5 - 2x g = 3x + 5$. So $q = x^2 + 2x$ and $r = 3x + 5$, and the check $(x^2 + 2x)(x^2 + x - 2) + 3x + 5 = x^4 + 3x^3 - 4x + 3x + 5 = f$ holds.
+**Example P6.3.46 (division in $\mathbb{Z}[x]$).** Divide $f = x^4 + 3x^3 - x + 5$ by $g = x^2 + x - 2$. The first term of the quotient is $x^2$, and $f - x^2 g = 2x^3 + 2x^2 - x + 5$. The next term is $2x$, and $2x^3 + 2x^2 - x + 5 - 2x g = 3x + 5$. Now the degree $1$ is below $\deg g = 2$, so the division stops with $q = x^2 + 2x$ and $r = 3x + 5$, and the check $(x^2 + 2x)(x^2 + x - 2) + 3x + 5 = x^4 + 3x^3 - 4x + 3x + 5 = f$ holds.
 
 **Example P6.3.47 (division in $\mathbb{Z}/7[x]$).** Divide $f = 3x^4 + 2x^3 + x + 6$ by $g = x^2 + 5$. The quotient is $3x^2 + 2x + 6$ and the remainder is $5x + 4$. The check: $(3x^2 + 2x + 6)(x^2 + 5) = 3x^4 + 2x^3 + 21 x^2 + 10 x + 30 = 3x^4 + 2x^3 + 3x + 2$ modulo $7$, and adding $5x + 4$ gives $3x^4 + 2x^3 + 8x + 6 = 3x^4 + 2x^3 + x + 6$.
 
 **Example P6.3.48 (a divisor that is not monic).** In $\mathbb{Z}/7[x]$ the leading coefficient $3$ of $g = 3x + 1$ is a unit, with the inverse $5$. Dividing $f = 2x^3 + x^2 + 4x + 1$ by $g$ gives $q = 3x^2 + 4x$ and $r = 1$. In $\mathbb{Z}[x]$ the divisor $3x + 1$ does not divide $2x + 1$ in this way, since $3$ is not a unit of $\mathbb{Z}$.
+
+Division by a linear polynomial is the simplest case, and its remainder turns out to be a value.
 
 **Definition P6.3.49 (evaluation, root).** For $f = \sum a_i x^i \in R[x]$ and $c \in R$, the value of $f$ at $c$ is $f(c) = \sum a_i c^i$. An element $c$ is a root of $f$ when $f(c) = 0$.
 
@@ -67,7 +71,7 @@ Dividing by $x - c$ turns a root into a factor.
 
 Lean: `Polynomial.dvd_iff_isRoot` states that $X - C a$ divides $p$ if and only if $a$ is a root of $p$ (proved in Mathlib).
 
-*Proof.* Divide $f$ by the monic polynomial $x - c$. The remainder $r$ has degree less than $1$, so it is a constant. Evaluate $f = (x - c) q + r$ at $c$ with the proposition on evaluation: $f(c) = 0 + r$. $\square$
+*Proof.* Divide $f$ by $x - c$. The remainder $r$ has degree less than $1$, so it is a constant. Evaluate $f = (x - c) q + r$ at $c$ with the proposition on evaluation: $f(c) = 0 + r$. $\square$
 
 **Example P6.3.56 (the factor).** The polynomial $x^3 - 1$ has the root $1$, and $x^3 - 1 = (x - 1)(x^2 + x + 1)$. Over $\mathbb{Z}/7$ the polynomial $x^2 + x + 1$ has the roots $2$ and $4$, so $x^3 - 1 = (x - 1)(x - 2)(x - 4)$.
 
@@ -81,11 +85,13 @@ Each root splits off a linear factor, so over a domain a nonzero polynomial has 
 
 Lean: `Polynomial.card_roots'` states that the number of roots of $p$, counted with multiplicity, is at most the degree of $p$ (proved in Mathlib).
 
-*Proof.* By induction on $d$. For $d = 0$ the polynomial is a nonzero constant and has no root. For $d \ge 1$, if $f$ has no root, there is nothing to prove. If $f(c) = 0$, write $f = (x - c) q$ with $\deg q = d - 1$. Let $c' \ne c$ be another root. Then $0 = (c' - c) q(c')$ and $c' - c \ne 0$, so $q(c') = 0$ since $R$ is a domain. So the roots of $f$ other than $c$ are roots of $q$, and there are at most $d - 1$ of them. $\square$
+*Proof.* Split off one root and count the others in the quotient, by induction on $d$. For $d = 0$ the polynomial is a nonzero constant and has no root. For $d \ge 1$, if $f$ has no root, there is nothing to prove. If $f(c) = 0$, write $f = (x - c) q$ with $\deg q = d - 1$. Let $c' \ne c$ be another root. Then $0 = (c' - c) q(c')$ and $c' - c \ne 0$, so $q(c') = 0$ since $R$ is a domain. So the roots of $f$ other than $c$ are roots of $q$, and by induction there are at most $d - 1$ of them. $\square$
 
-**Example P6.3.59 (the bound over a domain).** The polynomial $x^2 - 1$ over $\mathbb{Z}/7$ has the roots $1$ and $6$ only. The polynomial $x^3 - 1$ has the three roots $1, 2, 4$ over $\mathbb{Z}/7$, and over $\mathbb{Z}/5$ only the root $1$.
+**Example P6.3.59 (the bound over a domain).** The polynomial $x^2 - 1$ over $\mathbb{Z}/7$ has the roots $1$ and $6$ only. The polynomial $x^3 - 1$ has the three roots $1, 2, 4$ over $\mathbb{Z}/7$, and over $\mathbb{Z}/5$ only the root $1$. The bound is attained in the first two cases.
 
-**Example P6.3.60 (the bound fails with zero divisors).** The polynomial $x^2 - 1$ over $\mathbb{Z}/8$ has the four roots $1, 3, 5, 7$, and over $\mathbb{Z}/15$ it has the four roots $1, 4, 11, 14$. The polynomial $x^2 + x = x(x + 1)$ over $\mathbb{Z}/6$ has the four roots $0, 2, 3, 5$.
+**Example P6.3.60 (the bound fails with zero divisors).** The polynomial $x^2 - 1$ over $\mathbb{Z}/8$ has the four roots $1, 3, 5, 7$, and over $\mathbb{Z}/15$ it has the four roots $1, 4, 11, 14$. The polynomial $x^2 + x = x(x + 1)$ over $\mathbb{Z}/6$ has the four roots $0, 2, 3, 5$. In each ring the step from $(c' - c) q(c') = 0$ to $q(c') = 0$ breaks.
+
+In $\mathbb{Z}/p$ the polynomial $x^{p-1} - 1$ has $p - 1$ roots, the largest number the bound allows, so it must factor completely.
 
 **Theorem P6.3.61 (the fundamental relation over $\mathbb{Z}/p$).** For a prime $p$, in $\mathbb{Z}/p[x]$,
 $$x^{p-1} - 1 = \prod_{a = 1}^{p-1} (x - a).$$
@@ -97,7 +103,7 @@ Consequently $(p - 1)! \equiv -1 \pmod p$, the theorem of Wilson.
 
 **Example P6.3.63 ($p = 11$).** The value $10! = 3628800$ has the remainder $10$ modulo $11$, which is $-1$.
 
-The bound has a consequence for the group $F^{\times}$.
+The bound has a consequence for the group $F^{\times}$: few solutions of $x^d = 1$ for each $d$ make a group cyclic.
 
 **Theorem P6.3.64 (finite subgroups of a field).** Let $F$ be a field, or a domain. Each finite subgroup $G$ of the group $F^{\times}$ is cyclic. In particular, $F^{\times}$ is cyclic when $F$ is a finite field.
 
@@ -107,14 +113,14 @@ Lean: `isCyclic_of_injective_ringHom` in `Mathlib/RingTheory/IntegralDomain.lean
 
 **Example P6.3.65 (the units modulo a prime).** The group $(\mathbb{Z}/7)^{\times}$ is cyclic with the generator $3$, and $(\mathbb{Z}/13)^{\times}$ is cyclic with the generator $2$, which has the order $12$.
 
-**Example P6.3.66 (roots of unity).** The equation $x^4 = 1$ in $\mathbb{Z}/13$ has the four roots $1, 5, 8, 12$. They form a cyclic subgroup of order $4$ with the generator $5$: $5^2 = 25 = -1$, $5^3 = 125 \equiv 8$ and $5^4 \equiv 1$. The element $12 = -1$ has order $2$. The equation $x^4 = 1$ in $\mathbb{Z}/11$ has only the roots $1$ and $10$, since $4 \nmid 10$.
+**Example P6.3.66 (roots of unity).** The equation $x^4 = 1$ in $\mathbb{Z}/13$ has the four roots $1, 5, 8, 12$. They form a cyclic subgroup of order $4$ with the generator $5$: $5^2 = 25 = -1$, $5^3 = 125 \equiv 8$ and $5^4 \equiv 1$. The element $12 = -1$ has order $2$. The equation $x^4 = 1$ in $\mathbb{Z}/11$ has only the roots $1$ and $10$, since $4 \nmid 10$ and a cyclic group of order $10$ has only $\gcd(4, 10) = 2$ solutions of $x^4 = 1$.
 
-The bound also shows that $n$ values fix a polynomial of degree less than $n$.
+The root bound also shows that $n$ values fix a polynomial of degree less than $n$.
 
 **Theorem P6.3.67 (interpolation).** Let $F$ be a field and let $c_1, \dots, c_n \in F$ be different. For each $y_1, \dots, y_n \in F$ there is exactly one polynomial $f \in F[x]$ with $\deg f < n$ and $f(c_i) = y_i$ for each $i$. It is
 $$f = \sum_{i=1}^{n} y_i \prod_{j \ne i} \frac{x - c_j}{c_i - c_j}.$$
 
-*Proof.* The product for $i$ has the value $1$ at $c_i$ and $0$ at each $c_j$ with $j \ne i$, and it has degree $n - 1$. So the sum has the values $y_i$. If $f$ and $f'$ both fit, then $f - f'$ has degree less than $n$ and the $n$ roots $c_1, \dots, c_n$, so it is $0$ by the bound on the roots. $\square$
+*Proof.* Existence is the formula, built from polynomials that are $1$ at one point and $0$ at the others, and uniqueness is the root bound. Each product for $i$ has the value $1$ at $c_i$ and $0$ at each $c_j$ with $j \ne i$, and it has degree $n - 1$. So the sum has the values $y_i$. If $f$ and $f'$ both fit, then $f - f'$ has degree less than $n$ and the $n$ roots $c_1, \dots, c_n$, so it is $0$ by the bound on the roots. $\square$
 
 **Example P6.3.68 (interpolation over $\mathbb{Z}/7$).** The points $(0, 1)$, $(1, 3)$, $(2, 2)$ give the polynomial $f = 1 + 2x^2$: $f(0) = 1$, $f(1) = 3$, $f(2) = 9 = 2$. No other polynomial of degree at most $2$ fits these three values.
 
@@ -128,7 +134,7 @@ The formal derivative detects repeated roots without any limits.
 
 **Example P6.3.71 (derivatives).** In $\mathbb{Z}[x]$, $(x^4 + 3x^3 - x + 5)' = 4x^3 + 9x^2 - 1$. In $\mathbb{Z}/5[x]$, $(x^5 + 1)' = 5x^4 = 0$.
 
-**Example P6.3.72 (the derivative of a power).** For each $n$, $(x^n)' = n x^{n-1}$. In characteristic $p$ the derivative of $x^{p}$ is $0$, and the derivative of $x^{p+1}$ is $x^p$.
+**Example P6.3.72 (the derivative of a power).** For each $n$, $(x^n)' = n x^{n-1}$. In characteristic $p$ the derivative of $x^{p}$ is $0$, and the derivative of $x^{p+1}$ is $x^p$. So in positive characteristic a nonconstant polynomial can have derivative $0$.
 
 **Proposition P6.3.73 (the product rule).** $(f + g)' = f' + g'$ and $(fg)' = f' g + f g'$.
 
@@ -148,7 +154,7 @@ Lean: `Polynomial.derivative_mul` (proved in Mathlib).
 
 **Example P6.3.77 (the roots of a quartic).** Over $\mathbb{Z}/13$ the polynomial $x^4 - 1$ has the four roots $1, 5, 8, 12$, so $x^4 - 1 = (x - 1)(x - 5)(x - 8)(x - 12)$. Over $\mathbb{Z}/7$ it has the two roots $1$ and $6$, and the factor $x^2 + 1$ has no root, since $-1$ is not a square modulo $7$.
 
-**Example P6.3.78 (one root only).** Let $f = x^3 - 2x + 5$ over $\mathbb{Z}/11$. The values at $0, 1, \dots, 10$ are $5, 4, 9, 4, 6, 10, 0, 4, 6, 1, 6$, so $6$ is the only root. Division by $x - 6$ gives $f = (x - 6)(x^2 + 6x + 1)$. The quadratic factor has the discriminant $36 - 4 = 32 \equiv 10$, and $10$ is not a square modulo $11$, since the squares are $1, 3, 4, 5, 9$. So the quadratic has no root.
+**Example P6.3.78 (one root only).** Let $f = x^3 - 2x + 5$ over $\mathbb{Z}/11$. The values at $0, 1, \dots, 10$ are $5, 4, 9, 4, 6, 10, 0, 4, 6, 1, 6$, so $6$ is the only root. Division by $x - 6$ gives $f = (x - 6)(x^2 + 6x + 1)$. The quadratic factor has the discriminant $36 - 4 = 32 \equiv 10$, and $10$ is not a square modulo $11$, since the squares are $1, 3, 4, 5, 9$. So the quadratic has no root, and $f$ has exactly one.
 
 ### Exercises
 
@@ -169,7 +175,7 @@ Exercises 1 to 5 practise the degree rules and the division; Exercise 4 tests th
 
 ### Lean
 
-Mathlib defines a polynomial by its coefficients, as here, and proves division by a monic polynomial, the factor theorem, the root bound over a domain, the product rule and the cyclicity of finite groups of units of a domain. The rest is proved here on paper only.
+Mathlib defines a polynomial by its coefficients, as here, and proves division by a monic polynomial, the factor theorem, the root bound over a domain, the product rule and the cyclicity of finite groups of units of a domain. The rest is proved on paper only.
 
 ### Notes and history
 
