@@ -44,6 +44,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P1 Chapter 3, Methods of proof, and its solutions are rewritten in the voice of a mathematics text.
 - P4 Chapter 2, Conditional probability and independence, and its solutions are rewritten in the voice of a mathematics text.
 - The solutions of Section 6.4 state their computations as mathematics.
+- The solutions of Sections 1.2 to 1.2.11.3 open their paragraphs with sentences instead of labels.
 
 ## v0.0.18 - 2026-12-09
 
