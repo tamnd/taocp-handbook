@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- P5 Chapter 7, Complex numbers and analytic functions, is drafted.
 - P6 Chapter 11, Polynomial factoring and fast multiplication, is drafted.
 - P6 Chapter 6, Primality and factoring, is drafted.
 - P6 Chapter 9, Linear recurrences and the period of a generator, is drafted.
