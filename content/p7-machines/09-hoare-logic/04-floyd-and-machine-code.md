@@ -28,11 +28,11 @@ An assertion at every cell would be tedious; it is enough to cut each cycle once
 
 **Example P7.9.40.** The program T has the cut points $0$ and $8$. The first is the start and the head of the loop, the second the HLT. The paths are: the path from $0$ to $0$ through the cells $0, 1, 2, \dots, 7$ with JZ not taken, and the path from $0$ to $8$ with JZ taken.
 
-**Example P7.9.41.** The program G below has the cut points $0$ and $10$. It has three paths: $0 \to 10$, and two paths $0 \to 0$, one with the cells $0, 1, 2, 3, 4, 5$ and one with $0, 1, 2, 3, 6, 7, 8, 9$.
+**Example P7.9.41.** The program G below has the cut points $0$ and $10$. It has three paths: $0 \to 10$, and two paths $0 \to 0$, one with cells $0, 1, 2, 3, 4, 5$ and one with $0, 1, 2, 3, 6, 7, 8, 9$.
 
 **Theorem P7.9.42 (Floyd).** Let $C$ be a set of cut points with an assertion $Q_c$ for each $c \in C$, and let all verification conditions hold. Take a run from the first cell with $Q_{\text{first}}$ true. Whenever the run visits a cell $c \in C$, the assertion $Q_c$ is true at that visit.
 
-*Proof.* The idea is that a run is a chain of paths, and each verification condition passes the truth of one assertion to the next. The run visits the cut points in some order $c_1, c_2, \dots$, with $c_1$ the first cell. Induct on $j$. For $j = 1$, $Q_{c_1}$ is true by the assumption. Take $j \ge 1$. The part of the run between the visit $j$ and the visit $j + 1$ is a path, since it starts and ends at a cut point and passes none between. The assertion $Q_{c_j}$ is true at the visit $j$, by the hypothesis of the induction, and the run takes the branches that the path lists. The verification condition of the path gives that $Q_{c_{j+1}}$ is true at the visit $j + 1$. $\square$
+*Proof.* A run is a chain of paths, and each verification condition passes the truth of one assertion to the next. The run visits the cut points in some order $c_1, c_2, \dots$, with $c_1$ the first cell. Induct on $j$. For $j = 1$, $Q_{c_1}$ is true by the assumption. Take $j \ge 1$. The part of the run between the visit $j$ and the visit $j + 1$ is a path, since it starts and ends at a cut point and passes none between. The assertion $Q_{c_j}$ is true at the visit $j$, by the hypothesis of the induction, and the run takes the branches that the path lists. The verification condition of the path gives that $Q_{c_{j+1}}$ is true at the visit $j + 1$. $\square$
 
 In particular, if the run reaches a halting cell, its assertion is true there. This is partial correctness again: the theorem does not say that the run halts. A run that never halts visits cut points forever, since each cycle holds one, and the theorem still holds at each visit.
 
@@ -55,7 +55,7 @@ The cells $10, 11, 14, 15$ hold $0$. G takes two positive integers $a$ and $b$, 
 
 **Theorem P7.9.44 (G).** Let the cells $12$ and $13$ hold $m_0 > 0$ and $n_0 > 0$ at the start. If G halts, both cells hold $g = \gcd(m_0, n_0)$.
 
-*Proof.* The idea is to give every cell an assertion, so that each verification condition is the effect of one instruction. Put $K$ for the assertion $M[12] > 0 \wedge M[13] > 0 \wedge \gcd(M[12], M[13]) = g$. At each cell the assertion below holds. Write $a$ for $M[12]$ and $b$ for $M[13]$.
+*Proof.* Give every cell an assertion, so that each verification condition is the effect of one instruction. Put $K$ for the assertion $M[12] > 0 \wedge M[13] > 0 \wedge \gcd(M[12], M[13]) = g$. At each cell the assertion below holds. Write $a$ for $M[12]$ and $b$ for $M[13]$.
 
 | cell | assertion | cell | assertion |
 |---|---|---|---|

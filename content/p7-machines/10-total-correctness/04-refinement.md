@@ -27,7 +27,7 @@ A good program is not written in one step. The writer starts with a statement of
 3. $\langle P, Q \rangle \leadsto x := e$ when $P \Rightarrow Q[e/x]$.
 4. $\langle P, Q \rangle \leadsto \texttt{while } B \texttt{ do } \langle I \wedge B \wedge t = t_0,\ I \wedge 0 \le t < t_0 \rangle \texttt{ od}$ when $P \Rightarrow I$, when $I \wedge \neg B \Rightarrow Q$, and when $I \wedge B \Rightarrow t \ge 0$. Here $t_0$ is a logical variable.
 
-*Proof.* The idea is to read a proof rule from its conclusion to its premises. Each step is a rule of chapter 9 or of Section 1 read in this way. Step 1 is the rule of composition. Step 2 is the rule of the conditional. Step 3 is the rule of assignment with the rule of consequence. Step 4 is the rule of total correctness for the loop. $\square$
+*Proof.* Read a proof rule from its conclusion to its premises. Each step is a rule of chapter 9 or of Section 1 read in this way. Step 1 is the rule of composition. Step 2 is the rule of the conditional. Step 3 is the rule of assignment with the rule of consequence. Step 4 is the rule of total correctness for the loop. $\square$
 
 Step 4 has the three checks on the invariant $I$ and the variant $t$ in its side conditions. The refinement of a loop is the choice of $I$ and $t$ from $Q$. This is the work of Section 3 of chapter 9 and of Section 1 of this chapter.
 
@@ -44,7 +44,7 @@ od
 
 The side conditions of step 4: $n \ge 0$ gives $0^2 \le n$ after $r := 0$; the exit gives the postcondition; the body $r := r + 1$ from $I \wedge B$ gives $(r+1)^2 \le n$, which is $I$ for the new $r$, and $t$ falls by $1$. So the program is totally correct. It makes $\lfloor \sqrt n \rfloor$ passes and takes $2p + 2$ units of time, with $p = \lfloor \sqrt n \rfloor$. For $n = 100$ the number of passes is $10$ and the time is $22$. For $n = 1000$ it is $31$ passes and $64$ units. The loop tries each $r$ in turn, which is correct but slow for large $n$.
 
-**Example P7.10.47 (the integer square root, second development).** The same specification can be refined in another way. The idea is to replace the constant $r + 1$ in the postcondition by a variable $h$ and to bracket the root between a lower bound $l$ and an upper bound $h$. Take
+**Example P7.10.47 (the integer square root, second development).** The same specification can be refined in another way. Replace the constant $r + 1$ in the postcondition by a variable $h$ and bracket the root between a lower bound $l$ and an upper bound $h$. Take
 $$I = (0 \le l < h \wedge l^2 \le n < h^2).$$
 The initial values are $l = 0$ and $h = n + 1$: they give $0 \le n < (n+1)^2$. The loop runs while $h - l > 1$. At the exit $h = l + 1$, so $I$ is the postcondition with $r = l$. The variant is $t = h - l - 1$. Choose $m = \lfloor (l + h)/2 \rfloor$. If $h - l > 1$, then $l < m < h$. If $m^2 \le n$, then $l := m$ keeps $I$, and if not, then $n < m^2$ and $h := m$ keeps $I$. In both cases $h - l$ falls. The program is
 

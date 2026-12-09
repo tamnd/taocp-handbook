@@ -38,7 +38,7 @@ reviewed_by: []
 
 **Exercise 3.2-5.** Here the product rule holds because odd moments of a symmetric variable vanish, not because of independence. For $X$ uniform on $\{-1, 0, 1\}$, $\mathrm{E}[X \cdot X^2] = \mathrm{E}[X^3] = \frac{-1 + 0 + 1}{3} = 0$, and $\mathrm{E}[X] \mathrm{E}[X^2] = 0 \cdot \frac23 = 0$. So the product rule holds. The variables are not independent: $\Pr(X = 1, X^2 = 0) = 0$ and $\Pr(X = 1) \Pr(X^2 = 0) = \frac13 \cdot \frac13$.
 
-**Exercise 3.2-6.** The idea is a symmetry that turns minima into maxima. The map $x \mapsto 6 - x$ on the entries is a bijection of the permutations of $\{1, \dots, 5\}$ that turns left-to-right minima into left-to-right maxima. So the mean is $H_5 = \frac{137}{60}$. The permutations with $1, \dots, 5$ left-to-right maxima number $24, 50, 35, 10, 1$, which gives $\frac{24 + 100 + 105 + 40 + 5}{120} = \frac{274}{120} = \frac{137}{60}$.
+**Exercise 3.2-6.** A symmetry turns minima into maxima. The map $x \mapsto 6 - x$ on the entries is a bijection of the permutations of $\{1, \dots, 5\}$ that turns left-to-right minima into left-to-right maxima. So the mean is $H_5 = \frac{137}{60}$. The permutations with $1, \dots, 5$ left-to-right maxima number $24, 50, 35, 10, 1$, which gives $\frac{24 + 100 + 105 + 40 + 5}{120} = \frac{274}{120} = \frac{137}{60}$.
 
 **Exercise 3.2-7.** By Theorem P4.3.32 with $p = \frac13$ and $n = 6$, the mean is $3 \left(1 - \left(\frac23\right)^6\right) = 3 \cdot \frac{665}{729} = \frac{665}{243} \approx 2.737$. The limit is $\frac1p = 3$.
 
