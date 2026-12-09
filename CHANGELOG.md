@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- P5 Chapter 6, Asymptotic calculations for algorithms, is drafted.
 - P4 Chapter 8, Random trees and recursive structures, is drafted.
 - P8 Chapter 5, Colouring and planar graphs, is drafted.
 - P8 Chapter 6, Boolean functions and normal forms, is drafted.
