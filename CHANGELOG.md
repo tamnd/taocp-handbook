@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- The solutions of Section 6.2.2 state their computations as mathematics.
 - P8 Chapter 2, Trees and their counts, and its solutions are rewritten in the voice of a mathematics text.
 - P5 Chapter 1, Orders of growth and the $O$-notation, and its solutions are rewritten in the voice of a mathematics text.
 - P3 Chapter 3, Solving recurrences, and its solutions are rewritten in the voice of a mathematics text.
