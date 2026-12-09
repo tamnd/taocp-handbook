@@ -13,17 +13,17 @@ reviewed_by: []
 
 ### Statement
 
-A permutation written as a list of images hides two things: how often it must be repeated to return to the start, and which other permutations differ from it only in the names of the letters. Its cycles show both, and that is why cycle notation is worth the effort. Every computation below depends on the order of the factors. A product is a composition of maps, so in $\sigma\tau$ the permutation $\tau$ acts first, and $(\sigma\tau)(x) = \sigma(\tau(x))$.
+A permutation written as a list of images hides two things: how often it must be repeated to return to the start, and which other permutations differ from it only in the names of the letters. Its cycles show both. Every computation below depends on the order of the factors. A product is a composition of maps, so in $\sigma\tau$ the permutation $\tau$ acts first, and $(\sigma\tau)(x) = \sigma(\tau(x))$.
 
 **Definition P6.2.1 (permutation, symmetric group).** A permutation of a set $X$ is a bijection $X \to X$. The permutations of $X$ form a group under composition, the symmetric group on $X$. For $X = \{1, \dots, n\}$ the group is written $S_n$.
 
 The identity of $S_n$ is the map $x \mapsto x$ and the inverse of $\sigma$ is the inverse map. The group $S_n$ has $n!$ elements, since a permutation chooses the image of $1$ in $n$ ways, the image of $2$ in $n - 1$ ways, and so on.
 
-**Example P6.2.2 (the group $S_3$).** The smallest group in which the order of the factors matters has six elements. Write $e$ for the identity, $a$ for the map $1 \to 2 \to 3 \to 1$, $a^2$ for its square, and $s_{12}$, $s_{13}$, $s_{23}$ for the maps that exchange two letters and fix the third. To multiply, follow each letter through the right factor first. Then $s_{12} s_{13}$ sends $1 \to 3 \to 3$, $3 \to 1 \to 2$ and $2 \to 2 \to 1$, so it is $1 \to 3 \to 2 \to 1$, which is $a^2$. The product $s_{13} s_{12}$ sends $1 \to 2 \to 2$, $2 \to 1 \to 3$ and $3 \to 3 \to 1$, which is $a$. So $s_{12} s_{13} \ne s_{13} s_{12}$, and $S_3$ is not commutative. For $n \ge 3$ the group $S_n$ is never commutative, since $s_{12}$ and $s_{13}$ are in it.
+**Example P6.2.2 (the group $S_3$).** The group $S_3$, the smallest group in which the order of the factors matters, has six elements. Write $e$ for the identity, $a$ for the map $1 \to 2 \to 3 \to 1$, $a^2$ for its square, and $s_{12}$, $s_{13}$, $s_{23}$ for the maps that exchange two letters and fix the third. To multiply, follow each letter through the right factor first. Then $s_{12} s_{13}$ sends $1 \to 3 \to 3$, $3 \to 1 \to 2$ and $2 \to 2 \to 1$, so it is $1 \to 3 \to 2 \to 1$, which is $a^2$. The product $s_{13} s_{12}$ sends $1 \to 2 \to 2$, $2 \to 1 \to 3$ and $3 \to 3 \to 1$, which is $a$. So $s_{12} s_{13} \ne s_{13} s_{12}$, and $S_3$ is not commutative. For $n \ge 3$ the group $S_n$ is never commutative, since $s_{12}$ and $s_{13}$ are in it.
 
 **Example P6.2.3 (the group $S_2$ and the group $S_1$).** The group $S_2$ has two elements, the identity and the exchange of $1$ and $2$, and it is commutative; $S_1$ has one element. The groups grow fast: $S_4$ has $24$ elements and $S_8$ has $40320$.
 
-Tracing letters one at a time is reliable but slow; cycles organise it.
+Tracing letters one at a time is reliable but slow; cycles organize the work.
 
 **Definition P6.2.4 (cycle).** Let $a_1, \dots, a_k$ be distinct elements of $\{1, \dots, n\}$ with $k \ge 2$. The cycle $(a_1\ a_2\ \dots\ a_k)$ is the permutation that sends $a_1 \to a_2 \to \dots \to a_k \to a_1$ and fixes every other element. The number $k$ is the length of the cycle. A cycle of length $2$ is a transposition. Two cycles are disjoint when they have no element in common.
 
@@ -35,7 +35,7 @@ Disjoint cycles move different letters, so neither can disturb the other.
 
 **Proposition P6.2.7 (disjoint cycles commute).** If $\gamma$ and $\delta$ are disjoint cycles, then $\gamma\delta = \delta\gamma$.
 
-*Proof.* The idea is to follow one letter and see which factor touches it. Let $x$ be an element. If $x$ is in $\gamma$, then $\gamma(x)$ is in $\gamma$ also, so $\delta$ fixes both $x$ and $\gamma(x)$, and $\gamma\delta(x) = \gamma(x) = \delta\gamma(x)$. The case of $x$ in $\delta$ is the same. If $x$ is in neither cycle, both products fix $x$. $\square$
+*Proof.* Follow one letter and see which factor touches it. Let $x$ be an element. If $x$ is in $\gamma$, then $\gamma(x)$ is in $\gamma$ also, so $\delta$ fixes both $x$ and $\gamma(x)$, and $\gamma\delta(x) = \gamma(x) = \delta\gamma(x)$. The case of $x$ in $\delta$ is the same. If $x$ is in neither cycle, both products fix $x$. $\square$
 
 **Example P6.2.8 (the product of two disjoint cycles).** In $S_6$ the product $(1\ 3\ 5)(2\ 6)$ sends $1 \to 3$, $3 \to 5$, $5 \to 1$, $2 \to 6$, $6 \to 2$ and fixes $4$. The product $(2\ 6)(1\ 3\ 5)$ is the same permutation.
 
@@ -55,7 +55,7 @@ Let $\gamma_C$ be this cycle when $k \ge 2$. The classes with $k = 1$ are the fi
 
 For the uniqueness, let $\sigma = \delta_1 \cdots \delta_r$ be any product of disjoint cycles. An element $x$ in $\delta_i$ is moved only by $\delta_i$, so $\sigma(x) = \delta_i(x)$. So the set of the elements of $\delta_i$ is the class of $x$ under $\sim$, and $\delta_i$ is the cycle that $\sigma$ induces on this class. This is $\gamma_C$ for $C$ the class, and the list of the $\delta_i$ is the list of the $\gamma_C$ in some order. $\square$
 
-The identity is the empty product. This is the cycle form that Section 1.3.3 of TAOCP uses. By hand, start at the smallest letter not yet used, follow it until it returns, and repeat.
+The identity is the empty product. This is the cycle form that Section 1.3.3 of TAOCP uses.
 
 **Example P6.2.11 (decomposition by hand).** Let $\sigma \in S_6$ be given in one-line form by $\sigma = [3, 5, 1, 4, 2, 6]$, which means $\sigma(1) = 3$, $\sigma(2) = 5$, and so on. Start at $1$ and follow the images: $1 \to 3 \to 1$, which is the cycle $(1\ 3)$. The first element not used is $2$: $2 \to 5 \to 2$, which is $(2\ 5)$. Then $4$ and $6$ are fixed. So $\sigma = (1\ 3)(2\ 5)$.
 
@@ -124,13 +124,13 @@ Cycles can be broken down further, into transpositions.
 
 **Proposition P6.2.28 (transpositions generate).** A cycle $(a_1\ a_2\ \dots\ a_k)$ equals the product $(a_1\ a_2)(a_2\ a_3) \cdots (a_{k-1}\ a_k)$ of $k - 1$ transpositions. So each permutation of $S_n$ is a product of transpositions, and $S_n$ is generated by its transpositions.
 
-*Proof.* The idea is to follow each letter through the factors from right to left. Apply the product to $a_j$ with $1 \le j < k$. The factors to the right of $(a_j\ a_{j+1})$ do not move $a_j$, since they are $(a_{j+1}\ a_{j+2}), \dots$ . The factor $(a_j\ a_{j+1})$ sends $a_j$ to $a_{j+1}$. The factors to the left, $(a_{j-1}\ a_j), \dots$, do not move $a_{j+1}$. So $a_j \to a_{j+1}$. The element $a_k$ moves through all the factors: $(a_{k-1}\ a_k)$ sends it to $a_{k-1}$, the next factor sends $a_{k-1}$ to $a_{k-2}$, and so on, down to $a_1$. Elements outside the cycle are fixed. The second statement follows from the theorem on the cycle decomposition. $\square$
+*Proof.* The right factor acts first, so follow each letter through the factors from right to left. Apply the product to $a_j$ with $1 \le j < k$. The factors to the right of $(a_j\ a_{j+1})$ do not move $a_j$, since they are $(a_{j+1}\ a_{j+2}), \dots$ . The factor $(a_j\ a_{j+1})$ sends $a_j$ to $a_{j+1}$. The factors to the left, $(a_{j-1}\ a_j), \dots$, do not move $a_{j+1}$. So $a_j \to a_{j+1}$. The element $a_k$ moves through all the factors: $(a_{k-1}\ a_k)$ sends it to $a_{k-1}$, the next factor sends $a_{k-1}$ to $a_{k-2}$, and so on, down to $a_1$. Elements outside the cycle are fixed. The second statement follows from the theorem on the cycle decomposition. $\square$
 
 **Example P6.2.29 (a 4-cycle).** In $S_4$ the product $(1\ 2)(2\ 3)(3\ 4)$ sends $4 \to 3 \to 2 \to 1$, $1 \to 1 \to 1 \to 2$, $2 \to 2 \to 3 \to 3$ and $3 \to 4 \to 4 \to 4$. It is the cycle $(1\ 2\ 3\ 4)$.
 
 **Example P6.2.30 (a permutation as swaps).** The permutation $(1\ 3)(2\ 5)$ is already a product of two transpositions. The permutation $(1\ 4\ 2)(3\ 6) = (1\ 4)(4\ 2)(3\ 6)$ is a product of three.
 
-The factorisation into transpositions is not unique, and not even its length is fixed. Its parity is fixed, but this is not obvious: for all that the definition shows, a product of $3$ transpositions might equal a product of $4$. Inversions give a direct handle on the parity.
+A factorization into transpositions is not unique, and even its length can change. Its parity cannot, but nothing so far shows this: for all the definitions say, a product of $3$ transpositions might equal a product of $4$. Inversions give a direct handle on the parity.
 
 **Definition P6.2.31 (inversion, sign).** Let $\sigma \in S_n$. A pair $i < j$ is an inversion of $\sigma$ when $\sigma(i) > \sigma(j)$. Write $\operatorname{inv}(\sigma)$ for the number of inversions. The sign of $\sigma$ is $\operatorname{sgn}(\sigma) = (-1)^{\operatorname{inv}(\sigma)}$. A permutation is even when its sign is $1$ and odd when its sign is $-1$.
 
@@ -156,7 +156,7 @@ The second product is $\Delta(\tau)$. The ratio $(\sigma(b) - \sigma(a))/(b - a)
 
 **Example P6.2.36 (a check with the formula).** In $S_4$ the permutation $(1\ 2\ 3\ 4)$ is $[2, 3, 4, 1]$, with the three inversions $(1, 4)$, $(2, 4)$ and $(3, 4)$, so its sign is $-1$. By the proposition on transpositions it is a product of three transpositions, and $(-1)^3 = -1$.
 
-The sign can also be read from the cycle lengths, which is the quickest way to compute it.
+The sign can also be read from the cycle lengths, and that is the quickest way to compute it.
 
 **Corollary P6.2.37 (the sign from the cycles).** A transposition has the sign $-1$. A cycle of length $k$ has the sign $(-1)^{k-1}$. A permutation with $c$ cycles, counting the fixed points, has the sign $(-1)^{n - c}$.
 
@@ -164,9 +164,9 @@ The sign can also be read from the cycle lengths, which is the quickest way to c
 
 **Example P6.2.38 (signs by cycle type).** In $S_4$ the types $1^4$, $2\,2$ and $3\,1$ have $4$, $2$ and $2$ cycles, so they are even, and there are $1 + 3 + 8 = 12$ even permutations. The types $2\,1\,1$ and $4$ have $3$ and $1$ cycles, so they are odd, and there are $6 + 6 = 12$ odd permutations.
 
-**Example P6.2.39 (the sign of a long permutation).** The same permutation can be tested three ways. Take $[4, 1, 6, 2, 5, 3]$ in $S_6$. By cycles it is $(1\ 4\ 2)(3\ 6)$ with the cycle lengths $3$, $2$ and $1$, so $c = 3$ and the sign is $(-1)^{6 - 3} = -1$. By transpositions it is $(1\ 4)(4\ 2)(3\ 6)$, a product of three, so the sign is $(-1)^3 = -1$. By inversions the one-line form has $(1, 2)$, $(1, 4)$, $(1, 6)$, $(3, 4)$, $(3, 5)$, $(3, 6)$ and $(5, 6)$, which makes seven, an odd number. The cycle count is the quicker, since the inversion count checks all $15$ pairs.
+**Example P6.2.39 (the sign of a long permutation).** The permutation $[4, 1, 6, 2, 5, 3]$ of $S_6$ from Example P6.2.12 shows the three ways to compute a sign side by side. By cycles it is $(1\ 4\ 2)(3\ 6)$ with the cycle lengths $3$, $2$ and $1$, so $c = 3$ and the sign is $(-1)^{6 - 3} = -1$. By transpositions it is $(1\ 4)(4\ 2)(3\ 6)$, a product of three, so the sign is $(-1)^3 = -1$. By inversions the one-line form has $(1, 2)$, $(1, 4)$, $(1, 6)$, $(3, 4)$, $(3, 5)$, $(3, 6)$ and $(5, 6)$, which makes seven, an odd number, found only after checking all $15$ pairs.
 
-The even permutations form a subgroup worth a name.
+Since the sign is a homomorphism, the even permutations form a subgroup, its kernel.
 
 **Definition P6.2.40 (alternating group).** The alternating group $A_n$ is the kernel of the sign: the set of the even permutations of $S_n$.
 
@@ -194,7 +194,7 @@ Lean: Mathlib `two_mul_card_alternatingGroup` states that $2 |A_n| = |S_n|$ (pro
 
 ### Exercises
 
-Exercises 1, 2, 3, 5 and 11 drill the cycle form: decomposing, multiplying, orders and counting by type. Exercises 4, 8 and 12 test the conjugacy theorem. Exercises 6 and 9 concern sorting by exchanges, by adjacent ones with $\operatorname{inv}$ and by arbitrary ones with the number of cycles. Exercises 7 and 10 ask for small generating sets of $S_n$ and $A_n$.
+Exercises 1, 2, 3, 5 and 11 drill the cycle form: decomposing, multiplying, orders and counting by type. Exercises 4, 8 and 12 test the conjugacy theorem. Exercises 6 and 9 measure how far a permutation is from sorted, by exchanges of adjacent entries and by arbitrary exchanges. Exercises 7 and 10 ask for small generating sets of $S_n$ and $A_n$.
 
 1. [M15] Write the permutation $[4, 1, 6, 2, 5, 3, 7]$ of $S_7$ as a product of disjoint cycles. Give its cycle type, its order and its sign.
 2. [M15] Let $\sigma = (1\ 3\ 5)(2\ 4)$ and $\tau = (1\ 2\ 3\ 4\ 5)$ in $S_5$. Compute $\sigma\tau$ and $\tau\sigma$ as products of disjoint cycles.

@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A homomorphism usually forgets something: the sign keeps only the parity of a permutation, and reduction modulo $n$ cannot tell $x$ from $x + n$. What is forgotten is the kernel, and what remains, the image, is the group obtained by dividing the kernel out. The sign of Section 2.1 is the example to keep in mind: it sends $S_n$ onto $\{1, -1\}$, forgets everything but the parity, and has the kernel $A_n$. The section shows that every homomorphism follows this pattern.
+A homomorphism usually forgets something: the sign keeps only the parity of a permutation, and reduction modulo $n$ cannot tell $x$ from $x + n$. What is forgotten is the kernel, and what remains, the image, is the group obtained by dividing the kernel out. The sign of Section 2.1, onto $\{1, -1\}$ with the kernel $A_n$, is the example to keep in mind.
 
 **Definition P6.2.91 (kernel and image).** Let $f: G \to H$ be a homomorphism. The kernel of $f$ is $\ker f = \{g \in G : f(g) = e_H\}$. The image of $f$ is $\operatorname{im} f = \{f(g) : g \in G\}$.
 
@@ -37,9 +37,9 @@ Not every subgroup is a kernel. A kernel contains with each element all its conj
 
 **Example P6.2.98 (normal and not normal in $S_3$).** In $S_3$ the subgroup $A_3 = \{e, (1\ 2\ 3), (1\ 3\ 2)\}$ is normal: a conjugate of a $3$-cycle is a $3$-cycle, by the proposition on conjugation, and $A_3$ holds both $3$-cycles. The subgroup $\{e, (1\ 2)\}$ is not normal: the conjugate of $(1\ 2)$ by $(2\ 3)$ is $(1\ 3)$, which is not in the subgroup.
 
-**Example P6.2.99 (the subgroups of $S_4$).** The subgroup $V$ of the last example is normal in $S_4$. A conjugate of a permutation of the type $2, 2$ has the type $2, 2$, and $V$ holds all three of them. The subgroup $\langle (1\ 2\ 3) \rangle$ is not normal: its conjugate by $(3\ 4)$ is $\langle (1\ 2\ 4) \rangle$, a different subgroup.
+**Example P6.2.99 (the subgroups of $S_4$).** The subgroup $V$ of Example P6.2.95 is normal in $S_4$. A conjugate of a permutation of the type $2, 2$ has the type $2, 2$, and $V$ holds all three of them. The subgroup $\langle (1\ 2\ 3) \rangle$ is not normal: its conjugate by $(3\ 4)$ is $\langle (1\ 2\ 4) \rangle$, a different subgroup.
 
-The definition has two other forms, which are the ones used in practice.
+The definition has two other forms, and they are the ones used in practice.
 
 **Proposition P6.2.100 (equivalent forms).** For a subgroup $N$ of $G$ these statements are equivalent. (a) $N$ is normal. (b) $gNg^{-1} = N$ for all $g$. (c) $gN = Ng$ for all $g$, that is, each left coset is a right coset. In a commutative group each subgroup is normal. A kernel is a normal subgroup. A subgroup of index $2$ is normal.
 
@@ -63,7 +63,7 @@ Lean: the quotient group is `G ⧸ N` for a normal subgroup `N`, and `QuotientGr
 
 **Example P6.2.105 ($S_n$ modulo $A_n$).** The quotient $S_n/A_n$ has the two elements $A_n$ and $(1\ 2)A_n$, and the product of the odd coset with itself is the even coset. The quotient is the group of order $2$, which is the image of the sign.
 
-That last remark is the general fact. The quotient by the kernel is the image, so the sign and $\mathbb{Z}/12 \to \mathbb{Z}/4$ are two cases of one theorem. The proof checks that a coset of the kernel is exactly a fibre of the map.
+In both examples the quotient by a kernel is a copy of the image: $\mathbb{Z}/12$ modulo $\langle 4 \rangle$ is the image of the reduction $\mathbb{Z}/12 \to \mathbb{Z}/4$, and $S_n/A_n$ is the image of the sign. This always happens, and the proof checks that a coset of the kernel is exactly the set of the elements with one value.
 
 **Theorem P6.2.106 (the first isomorphism theorem).** Let $f: G \to H$ be a homomorphism. The map $\bar f: G/\ker f \to \operatorname{im} f$, $\bar f(g \ker f) = f(g)$, is a well defined isomorphism. So $G/\ker f \cong \operatorname{im} f$ and $|G| = |\ker f| \cdot |\operatorname{im} f|$ for a finite $G$.
 
@@ -85,7 +85,7 @@ The permutation groups of this chapter are not special cases: they contain every
 
 Lean: `MulAction.toPermHom` is the homomorphism of an action to the permutations of the set; the action of $G$ on itself by the left product gives $\lambda$ (proved in Mathlib).
 
-*Proof.* The idea is to let $G$ act on itself and apply the proposition that an action is a homomorphism. The action of $G$ on itself by the left product is an action, so $\lambda$ is a homomorphism, by the proposition on actions. If $\lambda_g$ is the identity map, then $g = \lambda_g(e) = e$. So $\ker \lambda = \{e\}$. For the second statement, number the elements of $G$ as $1, \dots, n$. $\square$
+*Proof.* The group acts on itself by the left product, so $\lambda$ is a homomorphism by the proposition that an action is a homomorphism, and only the kernel is left to find. If $\lambda_g$ is the identity map, then $g = \lambda_g(e) = e$. So $\ker \lambda = \{e\}$. For the second statement, number the elements of $G$ as $1, \dots, n$. $\square$
 
 **Example P6.2.111 ($\mathbb{Z}/4$ in $S_4$).** The element $1$ of $\mathbb{Z}/4$ acts on $\mathbb{Z}/4$ as $x \mapsto x + 1$, which is the cycle $(0\ 1\ 2\ 3)$, and the element $2$ acts as $(0\ 2)(1\ 3)$. The group $\mathbb{Z}/4$ is the subgroup $\{e, (0\ 1\ 2\ 3), (0\ 2)(1\ 3), (0\ 3\ 2\ 1)\}$ of $S_4$.
 

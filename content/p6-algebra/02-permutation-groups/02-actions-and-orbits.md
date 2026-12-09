@@ -23,7 +23,7 @@ How many different necklaces can be made from four beads in two colors? There ar
 
 **Example P6.2.52 (the action of a group on itself).** Every group $G$ acts on the set $G$ by the left product $g \cdot x = gx$, and by the conjugation $g \cdot x = gxg^{-1}$. For the conjugation, $(gh) \cdot x = ghx h^{-1} g^{-1} = g \cdot (h \cdot x)$. The map $x \mapsto xg$ is not an action in this form, since it reverses the order of the product. The map $x \mapsto x g^{-1}$ is one.
 
-An action is a group of permutations in disguise, which is why it belongs in this chapter.
+An action turns each element of $G$ into a permutation of $X$, so it is a group of permutations in another form.
 
 **Proposition P6.2.53 (an action is a homomorphism).** Let $G$ act on $X$. For each $g$ the map $x \mapsto g \cdot x$ is a permutation of $X$, and the map $G \to \operatorname{Sym}(X)$ that sends $g$ to this permutation is a homomorphism. Conversely, each homomorphism $G \to \operatorname{Sym}(X)$ defines an action.
 
@@ -41,7 +41,7 @@ Two questions can be asked about a point: where the group sends it, and what fix
 
 **Example P6.2.58 (the action on pairs).** The group $S_4$ acts on the six $2$-element subsets of $\{1, 2, 3, 4\}$ by $\sigma \cdot \{a, b\} = \{\sigma(a), \sigma(b)\}$. The orbit of $\{1, 2\}$ is all six subsets. Its stabilizer is $\{e, (1\ 2), (3\ 4), (1\ 2)(3\ 4)\}$, with four elements. The fixed set of $(1\ 2)$ is $\{\{1, 2\}, \{3, 4\}\}$.
 
-Orbits are the classes of the necklace question, so they had better split the set cleanly.
+The necklaces are to be the orbits, so each coloring must lie in exactly one orbit.
 
 **Proposition P6.2.59 (orbits partition the set).** The orbits of an action are the classes of an equivalence relation, so they split $X$ into disjoint sets. Each stabilizer $G_x$ is a subgroup of $G$.
 
@@ -82,7 +82,7 @@ $$|G| = |Z(G)| + \sum_{i = 1}^{r} [G : C(x_i)].$$
 
 **Example P6.2.70 (the class equation of $A_4$).** Conjugation by the elements of $A_4$ alone gives the classes of the sizes $1, 3, 4, 4$: the identity, the three products of two transpositions, and two classes of four $3$-cycles each. So $12 = 1 + 3 + 4 + 4$. The $3$-cycles $(1\ 2\ 3)$ and $(1\ 3\ 2)$ are conjugate in $S_4$ but not in $A_4$, so a class of $S_4$ can split in a subgroup.
 
-Back to the necklaces. A coloring is counted once for each rotation that leaves it alone, so the number of orbits should come from the total number of pairs (rotation, coloring) with the rotation fixing the coloring. That total can be counted in two ways, by rotation or by coloring.
+Back to the necklaces. Orbits are hard to list, but fixed points are easy to count: a rotation fixes a coloring exactly when the coloring is constant on each cycle of the rotation. The bridge from fixed points to orbits is the number of pairs (rotation, coloring) with the rotation fixing the coloring, counted once by rotation and once by coloring.
 
 **Lemma P6.2.71 (counting fixed points).** Let $G$ be finite and act on the finite set $X$. Then $\sum_{g \in G} |X^g| = \sum_{x \in X} |G_x|$.
 
@@ -92,14 +92,12 @@ Back to the necklaces. A coloring is counted once for each rotation that leaves 
 
 **Example P6.2.73 (the lemma for the rotation of words).** The fixed sets of the rotations $0, 1, 2, 3$ on words of length $4$ have the sizes $16, 2, 4, 2$, so the sum is $24$. The stabilizers have the sizes $4$ for the two constant words, $2$ for the two words $0101$ and $1010$, and $1$ for the twelve other words, so the sum is $8 + 4 + 12 = 24$.
 
-The right-hand side of the lemma is where the theorem on orbit and stabilizer enters: an orbit of size $m$ has $|G|/m$ in each of its $m$ stabilizers, so every orbit contributes the same amount, $|G|$. Hence the total divided by $|G|$ is the number of orbits.
-
 **Theorem P6.2.74 (Burnside's counting lemma).** Let a finite group $G$ act on a finite set $X$. The number of orbits is
 $$\frac{1}{|G|} \sum_{g \in G} |X^g|.$$
 
 Lean: `MulAction.sum_card_fixedBy_eq_card_orbits_mul_card_group` states that the sum of the sizes of the fixed sets equals the number of orbits times $|G|$ (proved in Mathlib).
 
-*Proof.* Each orbit contributes exactly $|G|$ to the sum of the stabilizer sizes. By the lemma the sum equals $\sum_{x} |G_x|$. By the theorem on orbit and stabilizer, $|G_x| = |G| / |G \cdot x|$. Group the points by orbit. An orbit $O$ has $|O|$ points, each with $|G_x| = |G|/|O|$, so the points of $O$ add $|G|$ to the sum. So the sum is $|G|$ times the number of orbits. $\square$
+*Proof.* The idea is that each orbit contributes exactly $|G|$ to the sum of the stabilizer sizes, because a large orbit has small stabilizers. By the lemma the sum equals $\sum_{x} |G_x|$. By the theorem on orbit and stabilizer, $|G_x| = |G| / |G \cdot x|$. Group the points by orbit. An orbit $O$ has $|O|$ points, each with $|G_x| = |G|/|O|$, so the points of $O$ add $|G|$ to the sum. So the sum is $|G|$ times the number of orbits. $\square$
 
 **Example P6.2.75 (necklaces of four beads, two colors).** The group $\mathbb{Z}/4$ of the rotations acts on the $16$ colorings. The sizes of the fixed sets are $16, 2, 4, 2$, as above. The number of orbits is $(16 + 2 + 4 + 2) / 4 = 6$, which agrees with the list of the six orbits. A coloring is fixed by a rotation if and only if it is constant on the cycles of the rotation, so the fixed set of a rotation with $c$ cycles has $k^c$ elements for $k$ colors.
 
@@ -137,7 +135,7 @@ A second use of orbit counting needs the sizes of orbits to be restricted. When 
 
 **Example P6.2.84 (a group of order 4 on 6 points).** A group of order $4$ acts on $6$ points. Then $|X^G| \equiv 0 \pmod 2$, and the action can indeed have no fixed point: let $\mathbb{Z}/4$ act with the generator as the permutation $(1\ 2\ 3\ 4)(5\ 6)$. The orbits have the sizes $4$ and $2$.
 
-The congruence has a famous use: a group of order divisible by $p$ must contain an element of order $p$. The trick is to let a cyclic group of order $p$ permute a set of tuples whose size is divisible by $p$, and count the fixed points modulo $p$.
+The congruence also proves a converse of the theorem of Lagrange for primes: a group of order divisible by $p$ contains an element of order $p$. The trick is to let a cyclic group of order $p$ permute a set of tuples whose size is divisible by $p$, and count the fixed points modulo $p$.
 
 **Theorem P6.2.85 (Cauchy).** Let $G$ be a finite group and $p$ a prime that divides $|G|$. Then $G$ has an element of order $p$. More exactly, the number of solutions of $x^p = e$ is divisible by $p$.
 
