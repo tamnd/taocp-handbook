@@ -99,7 +99,7 @@ The signs of the non-zero numbers $B_{2i}$ alternate, and their size first falls
 
 Node: TA0NZSEGE3 · Lean: `TAOCP.S1_2_11.eq6_bernoulli`
 
-Apart from $B_1$ there are no odd Bernoulli numbers to compute, and this is why the formulas of the section contain only even powers of $1/n$ after the first term. The idea of the proof is a symmetry: once the term $B_1 z = -z/2$ is moved to the other side, the generating function is even. The recursion confirms the first case: for $n = 4$ it gives $1 + 4(-\frac12) + 6 \cdot \frac16 + 4 B_3 = 0$, the first three terms add to $0$, and $B_3 = 0$.
+Apart from $B_1$ there are no odd Bernoulli numbers to compute, and this is why the formulas of the section contain only even powers of $1/n$ after the first term. A symmetry gives the result: once the term $B_1 z = -z/2$ is moved to the other side, the generating function is even. The recursion confirms the first case: for $n = 4$ it gives $1 + 4(-\frac12) + 6 \cdot \frac16 + 4 B_3 = 0$, the first three terms add to $0$, and $B_3 = 0$.
 
 *Proof.* Let $g(z) = z/(e^z - 1) + z/2$. Then
 
@@ -115,7 +115,7 @@ Node: TAJ8XDASNC · Lean: `TAOCP.S1_2_11.eq7_bernoulli`
 
 The relation gives $B_{n-1}$ from $B_0, \ldots, B_{n-2}$, because the coefficient of $B_{n-1}$ is $\binom n{n-1} = n$. For $n = 1$ the sum over $k < n$ is $B_0 = 1$ and not $0$, and the term $\delta_{n1}$ records this one exception. For $n = 6$: $\binom60 B_0 + \binom61 B_1 + \binom62 B_2 + \binom64 B_4 = 1 - 3 + \frac{15}6 - \frac{15}{30} = 0$, with the terms for $k = 3$ and $k = 5$ vanishing. For $n = 7$ the sum is $1 - \frac72 + \frac{21}6 - \frac{35}{30} + 7 B_6 = -\frac16 + 7 B_6$, which is $0$ for $B_6 = \frac1{42}$.
 
-*Proof.* The idea is to clear the denominator in the definition and compare coefficients. Multiply the series of Definition C1.1.2.11.2.4 by $e^z - 1 = \sum_{j \ge 1} z^j/j!$:
+*Proof.* Clear the denominator in the definition and compare coefficients. Multiply the series of Definition C1.1.2.11.2.4 by $e^z - 1 = \sum_{j \ge 1} z^j/j!$:
 
 $$z = (e^z - 1) \sum_{k \ge 0} B_k \frac{z^k}{k!} = \sum_{n \ge 1} \frac{z^n}{n!} \sum_{k=0}^{n-1} \binom nk B_k.$$
 
@@ -243,7 +243,7 @@ Node: TAXBHY0X7D · Lean: not yet stated
 
 The error of the formula after the correction with index $m$ lies between $0$ and the next correction, so the best place to stop a series of this kind is just before its smallest term, and the error is then at most that term. The hypothesis holds for $1/x$, for $\ln x$ and for any function whose derivatives of order $m + 2$ and $m + 4$ have one common sign on the interval. For $f(x) = 1/x$ and $n = 10$ the derivatives alternate in sign with the order, so the condition holds for even $m$, and the ratios $R_{m,10}/C_{m+2}$ are $0.734$ for $m = 2$, $0.558$ for $m = 4$ and $0.421$ for $m = 6$, all in $[0, 1]$ and falling as the series is cut later.
 
-*Proof.* The idea is to write the remainder as an integral of $B_k(\{x\}) - B_k$ against $f^{(k)}$, a weight of one sign by Theorem C1.1.2.11.2.12, and to compare two such integrals whose weights have opposite signs.
+*Proof.* Write the remainder as an integral of $B_k(\{x\}) - B_k$ against $f^{(k)}$, a weight of one sign by Theorem C1.1.2.11.2.12, and compare two such integrals whose weights have opposite signs.
 
 Step 1: a formula for $R_{k-1}$ with even $k \ge 2$. From $(*)$ with $m = k - 1$, $R_{k-1} = C_k + R_k$. The definition gives $R_k = -\frac1{k!} \int B_k(\{x\}) f^{(k)}\, dx$ for even $k$, and $C_k = \frac{B_k}{k!} \int_a^b f^{(k)}\, dx$. So
 
@@ -279,7 +279,7 @@ Node: TAC48KZF81 · Lean: not yet stated
 
 The series $\frac12 + \frac1{12} - \frac1{120} + \frac1{252} - \frac1{240} + \cdots$ does not converge, since its terms fall at first and then grow. Each partial sum after an even index estimates $\gamma$ with an error between $0$ and the next term, so the accuracy is limited by the smallest term; a better value comes from the formula at a larger $n$, which Theorem C1.1.2.11.2.16 gives. The partial sums with $m = 2, 4, 6, 8$ are $0.583333$, $0.575000$, $0.578968$ and $0.574802$, against $\gamma = 0.5772157$. The errors $-0.0061$, $+0.0022$, $-0.0018$ and $+0.0024$ alternate in sign and do not shrink, since the series has been used past its smallest term. For $m = 4$, $\gamma - 0.575 = 0.0022157 = \theta \cdot \frac1{252}$ with $\theta = 0.558$.
 
-*Proof.* The idea is to let $n \to \infty$ in Theorem C1.1.2.11.2.14, where everything depending on $n$ except the remainder disappears. For $m \ge 2$ Theorem C1.1.2.11.2.12 bounds $|B_m(\{x\})|$ by a constant, and $|f^{(m)}(x)| = m!\, x^{-m-1}$ is integrable on $[1, \infty)$. For $m = 1$ use $|B_1(\{x\})| \le \frac12$. So $R_{mn} \to R_{m\infty}$. In Theorem C1.1.2.11.2.14 let $n \to \infty$. The terms $n^{-k}$ go to $0$. So $H_{n-1} - \ln n \to -\sum_{k=1}^m (-1)^{k-1} \frac{B_k}k + R_{m\infty} = \sum_{k=1}^{m} (-1)^k \frac{B_k}{k} + R_{m\infty}$. Since $H_n - \ln n = H_{n-1} - \ln n + 1/n$, the limit of $H_n - \ln n$ exists and has the same value. For the formula with $\theta$ use $m = 2j$. The term $k = 1$ is $-B_1 = \frac12$, and the terms with odd $k \ge 3$ vanish. Theorem C1.1.2.11.2.13 with $a = 1$ and the tail form gives $R_{m\infty} = -\theta \frac{B_{m+2}}{(m+2)!} f^{(m+1)}(1)$. Here $f^{(m+1)}(1) = -(m+1)!$, so $R_{m\infty} = \theta B_{m+2}/(m+2)$. $\square$
+*Proof.* Let $n \to \infty$ in Theorem C1.1.2.11.2.14, where everything depending on $n$ except the remainder disappears. For $m \ge 2$ Theorem C1.1.2.11.2.12 bounds $|B_m(\{x\})|$ by a constant, and $|f^{(m)}(x)| = m!\, x^{-m-1}$ is integrable on $[1, \infty)$. For $m = 1$ use $|B_1(\{x\})| \le \frac12$. So $R_{mn} \to R_{m\infty}$. In Theorem C1.1.2.11.2.14 let $n \to \infty$. The terms $n^{-k}$ go to $0$. So $H_{n-1} - \ln n \to -\sum_{k=1}^m (-1)^{k-1} \frac{B_k}k + R_{m\infty} = \sum_{k=1}^{m} (-1)^k \frac{B_k}{k} + R_{m\infty}$. Since $H_n - \ln n = H_{n-1} - \ln n + 1/n$, the limit of $H_n - \ln n$ exists and has the same value. For the formula with $\theta$ use $m = 2j$. The term $k = 1$ is $-B_1 = \frac12$, and the terms with odd $k \ge 3$ vanish. Theorem C1.1.2.11.2.13 with $a = 1$ and the tail form gives $R_{m\infty} = -\theta \frac{B_{m+2}}{(m+2)!} f^{(m+1)}(1)$. Here $f^{(m+1)}(1) = -(m+1)!$, so $R_{m\infty} = \theta B_{m+2}/(m+2)$. $\square$
 
 Subtracting $\gamma$ from the formula for $H_{n-1}$ leaves a series in $1/n$ alone, which is the useful form for computing.
 
@@ -339,7 +339,7 @@ Node: TA7RWZC321 · Lean: `TAOCP.S1_2_11.eq19_stirling`
 
 This is the exponential of eq. (18) with $\sigma = \frac12 \ln 2\pi$, and the coefficients are those of $\exp\bigl(\frac t{12} - \frac{t^3}{360} + \cdots\bigr)$ with $t = 1/n$. The next coefficient is $\frac{163879}{209018880} \approx 0.00078$, and the proof below can be pushed one step further with one more term of the exponent. For $n = 10$ the exact ratio $n!/(\sqrt{2\pi n} (n/e)^n)$ is $1.00836535913$, while the polynomial gives $1 + 0.008333333 + 0.000347222 - 0.000002681 - 0.000000229 = 1.00836535128$. The difference $7.85 \cdot 10^{-9}$ times $n^5$ is $0.000785$, close to the next coefficient $0.00078$. For $n = 5$ the ratio is $1.01678398583$ and the polynomial gives $1.01678373778$. Even for $n = 1$ the series gives $1.0839$ against the true ratio $1.0844$.
 
-*Proof.* The idea is to exponentiate the series of eq. (18) and multiply out. Let $t = 1/n$. By Theorem C1.1.2.11.2.18 with $m = 5$ and Theorem C1.1.2.11.2.20, $\ln n! - \ln(\sqrt{2\pi n} (n/e)^n) = S(t) = \frac t{12} - \frac{t^3}{360} + O(t^5)$. Exponentiate. Since $e^{O(t^5)} = 1 + O(t^5)$,
+*Proof.* Multiply out the exponential of the series of eq. (18). Let $t = 1/n$. By Theorem C1.1.2.11.2.18 with $m = 5$ and Theorem C1.1.2.11.2.20, $\ln n! - \ln(\sqrt{2\pi n} (n/e)^n) = S(t) = \frac t{12} - \frac{t^3}{360} + O(t^5)$. Exponentiate. Since $e^{O(t^5)} = 1 + O(t^5)$,
 
 $$e^{S(t)} = e^{t/12}\, e^{-t^3/360} \bigl(1 + O(t^5)\bigr).$$
 
@@ -373,7 +373,7 @@ Node: none
 
 At an integer $y = n$ the left side is $\ln (n-1)! = \ln n! - \ln n$, and the right side is the series of Theorem C1.1.2.11.2.18 minus $\ln n$, so the theorem extends that series from the integers to all large real $y$. The integer case cannot reach non-integer $y$ by itself, and the proof adds two ingredients: the difference $\Gamma(y+1)/\Gamma(y) = y$, and the behaviour of $\Gamma(x + s)/\Gamma(x)$ for $0 < s < 1$, which convexity controls. For $y = 5.5$ the value is $\ln \Gamma(5.5) = 3.9578139676$, and the series gives $3.9578305095$ with $M = 2$, $3.9578138137$ with $M = 4$ and $3.9578139714$ with $M = 6$. The last error is $-3.7 \cdot 10^{-9}$, and the first omitted term for $M = 6$ is $-\frac1{1680\, y^7} = -3.9 \cdot 10^{-9}$.
 
-*Proof.* Let $A_M(y)$ be the right side without the $O$ term, and let $D_M(y) = \ln \Gamma(y) - A_M(y)$. The idea is to know $D_M$ on the integers from Theorem C1.1.2.11.2.18, to show that it changes slowly from $y$ to $y+1$, and to move from the integers to any real $y$ by summing these small changes.
+*Proof.* Let $A_M(y)$ be the right side without the $O$ term, and let $D_M(y) = \ln \Gamma(y) - A_M(y)$. Theorem C1.1.2.11.2.18 gives $D_M$ on the integers; show that it changes slowly from $y$ to $y+1$, and move from the integers to any real $y$ by summing these small changes.
 
 Step 1: the difference of $A_M$. Put $e_M(y) = A_M(y + 1) - A_M(y) - \ln y$. Since $\Gamma(n) = (n-1)!$, Theorem C1.1.2.11.2.18 gives $D_M(n) = O(n^{-M})$ on the integers, and $e_M(n) = D_M(n) - D_M(n+1) = O(n^{-M})$. The function $e_M(y)$ has a Taylor expansion $\sum_{j \le J} e_j y^{-j} + O(y^{-J-1})$ for each $J$. A series whose values on the integers are $O(n^{-M})$ has no term below $y^{-M}$. So $e_M(y) = O(y^{-M})$ for real $y$. Apply this with $M + 1$ in place of $M$: $e_{M+1}(y) = O(y^{-M-1})$, and $D_{M+1}(y + 1) - D_{M+1}(y) = -e_{M+1}(y) = O(y^{-M-1})$.
 
@@ -395,7 +395,7 @@ Node: none
 
 For $s = 0$ the sum has the terms $k = j + 1$ of Theorem C1.1.2.11.2.21, so this is the same series, and for $s \ne 0$ the numbers $B_{j+1}$ are replaced by the polynomials $B_{j+1}(s)$. The theorem is the tool of Lemma C1.1.2.11.1.21, which turns it into the expansion of $\Gamma(x + s)/\Gamma(x)$ in powers of $1/x$. For $s = 0.3$ and $x = 10$ the errors with $m = 1, 2, 3, 5$ are $-6.9 \cdot 10^{-5}$, $1.0 \cdot 10^{-6}$, $1.1 \cdot 10^{-7}$ and $-5.6 \cdot 10^{-10}$. Multiplied by $x^{m+1}$ they are $-0.0069$, $0.0010$, $0.0011$ and $-0.00056$, and the scaled errors stay bounded, as the $O$ term requires. At $x = 40$ the scaled errors for $m = 1, 2, 3, 5$ are $-0.0070$, $0.00093$, $0.0011$ and $-0.00058$, almost unchanged.
 
-*Proof.* The idea is to substitute $y = x + s$ in Theorem C1.1.2.11.2.21 and re-expand, and then to identify the coefficients with the Bernoulli polynomials by differentiating in $s$, because both sides then satisfy the same differential relation in $s$ and agree at $s = 0$.
+*Proof.* Substitute $y = x + s$ in Theorem C1.1.2.11.2.21 and re-expand, and then identify the coefficients with the Bernoulli polynomials by differentiating in $s$, because both sides then satisfy the same differential relation in $s$ and agree at $s = 0$.
 
 Step 1: change of variable. Put $y = x + s$ in Theorem C1.1.2.11.2.21 with $M = m + 1$:
 
