@@ -39,7 +39,7 @@ The triple is a statement about a run from `e` to an arrival at `x`, and it says
 
 **Example P7.12.25.** The program `ENT1 5` at the cell $200$, with the exit $201$, has the triple `Triple c ∅ (fun _ => True) 200 1 201 (fun s => s.rI 0 = 5)`. The time is $1$ and the postcondition says that rI1 has the value $5$. The proof of such a triple for one instruction is the rule `Triple.instr`, below.
 
-Now the rules by which triples are combined. The simplest is the program that does nothing.
+The first rule is for the program that does nothing.
 
 **Theorem P7.12.26 (the empty program, `Triple.refl`).** For every `c`, `W`, `P` and `e`, `Triple c W P e 0 e P`.
 
@@ -59,7 +59,7 @@ The middle assertion `R` is the hand-over: the first run ends in a state that sa
 
 **Example P7.12.30.** A sequence of the four instructions of the start of the program of section 3 has the times $1, 1, 2, 1$, so the triple of the whole has time $5$. The project writes it as three uses of `Triple.seq`.
 
-A triple proved for one place is often too specific for the next step, where the precondition is weaker or the postcondition is wanted in another form. The consequence rule adjusts it.
+A triple as proved is often not the one that the next step needs: the precondition at hand is stronger, or the postcondition is wanted in a weaker form. The consequence rule adjusts it.
 
 **Theorem P7.12.31 (consequence, `Triple.conseq`).** If `Triple c W P e t x Q`, and `P'` implies `P`, and `Q` implies `Q'`, and `W ⊆ W'`, then `Triple c W' P' e t x Q'`.
 
@@ -109,11 +109,11 @@ Gathered into one system, the rules raise the question whether it proves only tr
 
 **Example P7.12.45.** The soundness theorem is proved by induction on the derivation. Each case uses one theorem of this section: `seq` uses `Triple.seq`, `refl` uses `Triple.refl`, `conseq` uses `Triple.conseq` with `W ⊆ W`, `cases` uses `Triple.cases`, `ex` uses `Triple.exists`, `instr` uses `Triple.instr`, `loop` uses `Triple.loop` and `frame` uses `Triple.frame`.
 
-*Proof of `Derives.sound`.* Each constructor was built from one theorem above, so the induction on the derivation has only to quote it. In each case the hypotheses of the rule are triples that the induction hypothesis gives, and the corresponding theorem gives the triple of the conclusion. For `refl` and `instr` there is no hypothesis triple. The eight cases agree with the eight theorems. $\blacksquare$
+*Proof of `Derives.sound`.* Each constructor matches one theorem above, so the induction on the derivation has only to quote it. In each case the hypotheses of the rule are triples that the induction hypothesis gives, and the corresponding theorem gives the triple of the conclusion. For `refl` and `instr` there is no hypothesis triple. The eight cases agree with the eight theorems. $\blacksquare$
 
 ### Examples
 
-A time that does not depend on the data still allows a result that does. The three instructions `LDA 1000`, `ADD 1000` and `STA 1000` at the cells $3000$ to $3002$ double the content of the cell $1000$, and they take $2 + 2 + 2 = 6$ units for every content. Let `v` be the value of the cell, with $2|v|$ below $b^5$ so that the sum does not overflow. The triple has the form `Triple c W (fun s => s.cell 1000 = v) 3000 6 3003 (fun s => s.cell 1000 = 2 * v)` with `W = {1000}`, for each `v`. The statement is this family of triples, a theorem with the parameter `v`. The rule `Triple.exists` does not merge them into one triple with the precondition `∃ v, s.cell 1000 = v`, since it needs one postcondition for all witnesses and this postcondition names `v`. The time $6$ does not depend on `v`, so one number serves for all `v`. A time that depends on `v` is a function of `v`, and then the statement is a family of triples, one for each `v`.
+A time that does not depend on the data still allows a result that does. The three instructions `LDA 1000`, `ADD 1000` and `STA 1000` at the cells $3000$ to $3002$ double the content of the cell $1000$, and they take $2 + 2 + 2 = 6$ units for every content. Let `v` be the value of the cell, with $2|v|$ below $b^5$ so that the sum does not overflow. The triple has the form `Triple c W (fun s => s.cell 1000 = v) 3000 6 3003 (fun s => s.cell 1000 = 2 * v)` with `W = {1000}`, for each `v`. The statement is this family of triples, a theorem with the parameter `v`. The rule `Triple.exists` does not merge them into one triple with the precondition `∃ v, s.cell 1000 = v`, since it needs one postcondition for all witnesses and this postcondition names `v`. A time that depends on `v` is a function of `v`, and then the statement is a family of triples, one for each `v`.
 
 For a concrete count, suppose a loop takes $4$ units per round and $2$ units to leave. The rule `Triple.loop` with `tb k = 4` and `te = 2` gives the time $4n + 2$ for `n` rounds. For $n = 0$ the time is $2$ and for $n = 3$ it is $14$.
 

@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-The rules of section 2 are worth only what they prove, so this section puts them to work on a whole program, with the exact time. The file `TAOCP/MIX/Logic/Example.lean` has the proof. The program is not a listing of the book, and it is in the namespace `TAOCP.MIX.MaxExample`. The order here is the order of the file: the program, what it is to do, the loop invariant, the proof of each piece, and the final theorem.
+The rules of section 2 are tested here on a whole program, down to its exact time. The file `TAOCP/MIX/Logic/Example.lean` has the proof. The program is not a listing of the book, and it is in the namespace `TAOCP.MIX.MaxExample`.
 
 **Definition P7.12.46 (the program).** The program finds the largest of the words $X_1, \dots, X_n$ in the cells $1001$ to $1000 + n$. On entry rI1 holds $n$ with $1 \le n < 2000$. The code is in the cells $3000$ to $3011$. At the end rA holds the largest value and rI2 holds its place. The program scans from $X_n$ down to $X_1$.
 
@@ -67,7 +67,7 @@ The proof splits the program at the loop: the setup, one round, and the exit are
 3. `exit`: from `Inv n X 0` at $3004$ to `Post n X` at $3011$, in time $1$.
 4. `maxSpec`: from `Pre n X` at $3000$ to `Post n X` at $3011$, in time `6 * n + 3 * changes X n`.
 
-Each piece is a short run of instructions, so its triple is a sequence of one-instruction triples, and only the body has two cases. The invariant makes the pieces fit: `init` establishes it, `body` preserves it, and `exit` turns it into the postcondition.
+The invariant is what makes the pieces fit: `init` establishes it, `body` preserves it, with one case for each outcome of the comparison, and `exit` turns it into the postcondition.
 
 *Proof.* Each piece is a sequence of the one-instruction triples (`t3000`, `t3001`, and so on in the file), glued by `Triple.seq`.
 
@@ -75,17 +75,17 @@ Step 1, `init`. The four instructions at $3000$ to $3003$ take $1 + 1 + 2 + 1 = 
 
 Step 2, `body`, first case. Take `j` with `Best X n (k+1) j` and rI3 $= k + 1$, rI2 $= j$, rA $= X_j$. The instruction `J3Z` does not jump because $k + 1 \ne 0$ (time $1$). `CMPA 1000,3` compares $X_j$ with $X_{k+1}$ (time $2$). Suppose there is no change: `Change X n (k+1)` is false. By `best_keep`, `Best X n k j` holds and $X_{k+1}$ is at most $X_j$ in value. So the comparison does not give `less`, `JGE` jumps to $3009$ (time $1$), `DEC3 1` gives rI3 $= k$ (time $1$), and `JMP 3004` returns (time $1$). The time is $1 + 2 + 1 + 1 + 1 = 6$, and the state satisfies `Inv n X k` with the same `j`.
 
-Step 3, `body`, second case. Suppose there is a change: `Change X n (k+1)` is true. By `best_change`, `Best X n k (k+1)` holds and $X_j < X_{k+1}$ in value. The comparison gives `less`, so `JGE` does not jump. The instructions at $3007$ and $3008$ take $1 + 2$ units and give rI2 $= k + 1$ and rA $= X_{k+1}$. Then `DEC3` and `JMP` take $2$. The time is $1 + 2 + 1 + 1 + 2 + 1 + 1 = 9 = 6 + 3$, and the state satisfies `Inv n X k` with `j = k + 1`.
+Step 3, `body`, second case. Start as in Step 2, with the same `j`, `J3Z` and `CMPA`, and suppose there is a change: `Change X n (k+1)` is true. By `best_change`, `Best X n k (k+1)` holds and $X_j < X_{k+1}$ in value. The comparison gives `less`, so `JGE` does not jump. The instructions at $3007$ and $3008$ take $1 + 2$ units and give rI2 $= k + 1$ and rA $= X_{k+1}$. Then `DEC3` and `JMP` take $2$. The time is $1 + 2 + 1 + 1 + 2 + 1 + 1 = 9 = 6 + 3$, and the state satisfies `Inv n X k` with `j = k + 1`.
 
 Step 4, `exit`. From `Inv n X 0` with `j`, rI3 is $0$, so `J3Z` jumps to $3011$ in time $1$. The state satisfies `Post`, with `Best X n 0 j`.
 
-Step 5, `maxSpec`. Write $n = m + 1$. The rule `Triple.loop` with the family `Inv n X`, the body and the exit gives the triple from `Inv n X m` at $3004$ to `Post` at $3011$ in time `(∑ k ∈ range m, tb k) + 1`, with `tb k = 6 + 3 * (if Change X n (k+1) then 1 else 0)`. The lemma `sum_body` says that the sum is $6m + 3\,\mathrm{changes}\,X\,n$. The sequence with `init` gives the time $5 + 6m + 3A + 1 = 6(m + 1) + 3A = 6n + 3A$. $\blacksquare$
+Step 5, `maxSpec`. Since `Pre n X` gives $n \ge 1$, write $n = m + 1$; then `Pre n X` is the precondition of `init`. The rule `Triple.loop` with the family `Inv n X`, the body and the exit gives the triple from `Inv n X m` at $3004$ to `Post` at $3011$ in time `(∑ k ∈ range m, tb k) + 1`, with `tb k = 6 + 3 * (if Change X n (k+1) then 1 else 0)`. The lemma `sum_body` says that the sum is $6m + 3\,\mathrm{changes}\,X\,n$. The sequence with `init` gives the time $5 + 6m + 3A + 1 = 6(m + 1) + 3A = 6n + 3A$. $\blacksquare$
 
 The formula can be checked on the tables above.
 
 **Example P7.12.56.** For $X = (3, 9, 4, 9, 2)$ and $n = 5$ the formula gives $6 \cdot 5 + 3 \cdot 1 = 33$. A run by hand agrees: the setup takes $5$, four rounds of $6$ give $24$, one change adds $3$, and the exit takes $1$, in total $5 + 24 + 3 + 1 = 33$.
 
-**Example P7.12.57.** For $X = (5, 4, 3, 2, 1)$ the formula gives $6 \cdot 5 + 3 \cdot 4 = 42$, and for $X = (1, 2, 3, 4, 5)$ it gives $30$. These are the extremes: every round is a change, or none is.
+**Example P7.12.57.** For $X = (5, 4, 3, 2, 1)$ the formula gives $6 \cdot 5 + 3 \cdot 4 = 42$, and for $X = (1, 2, 3, 4, 5)$ it gives $30$.
 
 The time of `maxSpec` stops at the arrival at $3011$, but the machine still executes the HLT.
 

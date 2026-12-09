@@ -24,7 +24,7 @@ The times below add the times of the instructions, from the table of `Instr.time
 
 **Exercise 12.1-6.** A word has a sign and five bytes, so there are $2 \cdot 100^5 = 20000000000$ words. Plus zero and minus zero have the same value, and every other word has its own value, so there are $20000000000 - 1 = 19999999999$ values.
 
-**Exercise 12.1-7.** Follow the step function through the end of the memory. After one step: the instruction `NOP` ($c = 0$) runs with `exec` giving `ok s`. The state `s0` has `pc = 4000` and `time = s.time + 1`, and the status is `running`. So the fields `pc` and `time` change and the others do not. After the second step: `pc = 4000` is not below `memSize`, so the step gives the status `fault .fetch`. The time stays `s.time + 1` and `pc` stays $4000$. Only the status changes in the second step.
+**Exercise 12.1-7.** Follow the step function through the end of the memory. After one step: the instruction `NOP` ($c = 0$) runs, and `s0.exec` gives `ok s0`, where `s0` has `pc = 4000` and `time = s.time + 1`, and the status is `running`. So the fields `pc` and `time` change and the others do not. After the second step: `pc = 4000` is not below `memSize`, so the step gives the status `fault .fetch`. The time stays `s.time + 1` and `pc` stays $4000$. Only the status changes in the second step.
 
 ### Section 12.2: The triple and its rules
 

@@ -43,15 +43,15 @@ Everything the machine does is one function applied again and again, and the nex
 
 **Example P7.12.11.** Let a machine run the three instructions `LDA 1000`, `INCA 1` and `STA 1000` from `pc = 3000`, with the cell $1000$ holding $41$. After `run 1` the register rA is $41$, `pc` is $3001$ and `time` is $2$. After `run 2` the register rA is $42$, `pc` is $3002$ and `time` is $3$. After `run 3` the cell $1000$ holds $42$, `pc` is $3003$ and `time` is $5$. The project checks the last state in `TAOCP/MIX/Examples.lean` by `decide +kernel`.
 
-The step is also defined where the book leaves the machine undefined, and the definition says what happens there.
+Where the book leaves the machine undefined, the step still has a value.
 
-**Example P7.12.12.** A machine with `pc = 4000` is running, and `step` gives the status `fault .fetch` with the same time. A machine that has halted stays as it is, since `State.step_of_ne_running` says `s.step = s` when the status is not `running`. So `State.run n s = s` for every `n` once the machine has halted, and the clock stops. The project proves this as `State.run_of_ne_running`, in `TAOCP/MIX/Logic/Hoare.lean`: if the status is not `running`, then `State.run n s = s` for every `n`.
+**Example P7.12.12.** A machine with `pc = 4000` is running, and `step` gives the status `fault .fetch` with the same time. A machine that has halted stays as it is, since `State.step_of_ne_running` says `s.step = s` when the status is not `running`. So once the status is not `running`, `State.run n s = s` for every `n` and the clock stops; the project proves this as `State.run_of_ne_running`, in `TAOCP/MIX/Logic/Hoare.lean`.
 
-The first theorem about the model says that a run can be cut anywhere. Every later proof about a sequence of instructions rests on it.
+The first theorem about the model says that a run can be cut anywhere.
 
 **Theorem P7.12.13 (the run is additive).** The project states it as `State.run_add`: for all `m`, `n` and `s`, `State.run (m + n) s = State.run n (State.run m s)`.
 
-The proof peels off the first step and applies the claim for $m$ to the state after it, so the induction must hold for all states at once.
+The proof peels off the first step and applies the claim for $m$ to the state after it, so the claim is proved for all states at once.
 
 *Proof.* Induct on `m`, for all `s`. For `m = 0` the left side is `State.run n s` and the right side is `State.run n (State.run 0 s) = State.run n s`. For the step, `run (m + 1 + n) s = run (m + n) s.step` by the equation of `run`, which is `run n (run m s.step)` by the hypothesis applied to the state `s.step`, which is `run n (run (m+1) s)`. $\blacksquare$
 
@@ -73,7 +73,7 @@ A run can end in a fault in the same way, and then it cannot go on. The memory h
 
 ### Exercises
 
-Exercises 1, 2, 3 and 6 compute from the definitions and should come first. Exercise 4 tests the induction of the theorem, and Exercise 7 follows the step function to the end of the memory.
+Exercises 1, 2, 3, 5 and 6 compute from the definitions and should come first. Exercise 4 tests the induction of the theorem, and Exercise 7 follows the step function to the end of the memory.
 
 1. [10] Give the times of `LDA 1000,1`, `ENT1 0`, `CMPA 1000`, `JMP 3004`, `MOVE 1000(3)`, `MUL 1000` and `HLT`, from the table of `Instr.time`.
 2. [15] Give the word of `LDA 2000,4(1:5)` for $b = 64$ and for $b = 100$, as the sign and five bytes.
@@ -85,7 +85,7 @@ Exercises 1, 2, 3 and 6 compute from the definitions and should come first. Exer
 
 ### Lean
 
-The model is spread over five files of `TAOCP/MIX`, none of which contains `sorry`: the words and halves with their magnitude and value, the instructions with the encoding and the two theorems that encoding and decoding undo each other, the state, the memory and the programs, the step and the run with the additivity theorem, and the time of an instruction. The model does not run the input and output instructions, nor the floating point operations with $F = 6$; they stop the machine with a fault. A theorem about a program that uses only the other instructions is therefore complete.
+The model is spread over five files of `TAOCP/MIX`, none of which contains `sorry`. They hold the words and halves with their magnitude and value, the instructions with the encoding and the two theorems that encoding and decoding undo each other, the state, the memory and the programs, the step and the run with the additivity theorem, and the time of an instruction. The model does not run the input and output instructions, nor the floating point operations with $F = 6$; they stop the machine with a fault. A theorem about a program that uses only the other instructions is therefore complete.
 
 ### Notes and history
 
