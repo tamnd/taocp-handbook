@@ -27,7 +27,7 @@ The limit must be the same whichever way $h$ approaches $0$, and that is what ma
 
 **Example P5.7.31 (a function that is differentiable).** For $f(z) = z^2$, $\frac{(z_0 + h)^2 - z_0^2}{h} = 2z_0 + h \to 2z_0$. The same computation as for real variables gives $(z^n)' = nz^{n-1}$ for every integer $n \ge 0$, with $\frac{(z_0+h)^n - z_0^n}{h} = \sum_{j<n}(z_0 + h)^jz_0^{n-1-j} \to nz_0^{n-1}$.
 
-**Example P5.7.32 (two functions that are not).** For $f(z) = \bar z$ the quotient is $\bar h/h$, which is $1$ for real $h$ and $-1$ for $h = it$ with real $t$, so there is no limit at any point. For $f(z) = |z|^2 = z\bar z$ the quotient at $z_0$ is $\bar z_0 + z_0\bar h/h + \bar h$. At $z_0 = 0$ it is $\bar h \to 0$, so $f'(0) = 0$, but at $z_0 \ne 0$ the term $z_0\bar h/h$ takes every value of modulus $|z_0|$, so there is no limit. The function $|z|^2$ has a complex derivative at one point only.
+**Example P5.7.32 (two functions that are not).** For $f(z) = \bar z$ the quotient is $\bar h/h$, which is $1$ for real $h$ and $-1$ for $h = it$ with real $t$, so there is no limit at any point. For $f(z) = |z|^2 = z\bar z$ the quotient at $z_0$ is $\bar z_0 + z_0\bar h/h + \bar h$. At $z_0 = 0$ it is $\bar h \to 0$, so $f'(0) = 0$, but at $z_0 \ne 0$ the term $z_0\bar h/h$ takes every value of modulus $|z_0|$, so there is no limit. So $|z|^2$, a polynomial in $x$ and $y$, has a complex derivative at one point only.
 
 **Theorem P5.7.33 (rules of differentiation).** Let $f$ and $g$ be differentiable at $z_0$. Then $f$ is continuous at $z_0$, and $f + g$, $fg$ and, when $g(z_0) \ne 0$, $f/g$ are differentiable at $z_0$ with
 $$(f + g)' = f' + g',\qquad (fg)' = f'g + fg',\qquad (f/g)' = \frac{f'g - fg'}{g^2}.$$
@@ -35,7 +35,7 @@ If $g$ is differentiable at $z_0$ and $f$ is differentiable at $g(z_0)$, then $(
 
 Node: none · Lean: `HasDerivAt.mul`, `HasDerivAt.div`, `HasDerivAt.comp`, from Mathlib
 
-So polynomials and rational functions are differentiable wherever they are defined, with the rules of the first course. What is new in the complex plane is the connection between the derivative and the two real variables.
+So polynomials and rational functions are differentiable wherever they are defined, with the rules of the first course. What is new in the complex plane is the connection between the derivative and the two real variables, and it gives a test that needs no limits.
 
 **Theorem P5.7.34 (the Cauchy-Riemann equations).** Write $f = u + iv$ with real $u$, $v$ and $z = x + iy$. (a) If $f$ is differentiable at $z_0 = x_0 + iy_0$, then $u$ and $v$ have partial derivatives there with
 $$u_x = v_y,\qquad u_y = -v_x,$$
@@ -57,7 +57,7 @@ Node: none · Lean: `DifferentiableOn ℂ`, from Mathlib
 
 **Example P5.7.39 (not holomorphic anywhere).** $\bar z$, $\operatorname{Re} z$ and $|z|$ are not holomorphic on any open set. For $\bar z$ this is the computation above. The function $\operatorname{Re} z = (z + \bar z)/2$ has $u = x$, $v = 0$, and $u_x = 1 \ne 0 = v_y$, so it fails the first equation everywhere. The function $|z|$ has $u = \sqrt{x^2 + y^2}$ and $v = 0$; off the origin $u_x = x/|z|$ and $u_y = y/|z|$ are not both $0$, while $v_x = v_y = 0$, so the equations fail at every point $z \ne 0$, and every open set has such points.
 
-A basic consequence is the analogue of "zero derivative means constant". On a set that is not joined it fails, as $f = 0$ on one disc and $1$ on a disjoint one shows, which is why the domains of Section 7.1 matter.
+The first consequence of differentiability on an open set is the analogue of "zero derivative means constant". On a set that falls into pieces it fails, as $f = 0$ on one disc and $1$ on a disjoint one shows, which is why the domains of Section 7.1 matter.
 
 **Theorem P5.7.40 (zero derivative).** If $f$ is holomorphic on a domain $U$ and $f' = 0$ on $U$, then $f$ is constant. In particular two holomorphic functions on a domain with the same derivative differ by a constant, and a holomorphic function with real values on a domain is constant.
 
@@ -67,7 +67,7 @@ Node: none · Lean: `IsOpen.is_const_of_deriv_eq_zero`, from Mathlib
 
 **Example P5.7.42 (what fails without a domain).** Let $U$ be the union of $D(0, 1)$ and $D(5, 1)$ and $f = 0$ on the first, $1$ on the second. Then $f$ is holomorphic on $U$ with $f' = 0$, and it is not constant.
 
-Now the power series. A series $\sum a_n (z - c)^n$ that converges at one point converges at every nearer point, and this single fact produces a disc.
+Now the power series, which are the link to P3. A series $\sum a_n (z - c)^n$ that converges at one point converges at every nearer point, and this single fact produces a disc; the definition below names its radius.
 
 **Definition P5.7.43 (power series, radius of convergence).** A *power series* about $c$ is $\sum_{n \ge 0}a_n(z - c)^n$ with $a_n \in \mathbb C$. Its *radius of convergence* is $R = \sup\{r \ge 0 : (|a_n|r^n)_n \text{ is bounded}\} \in [0, \infty]$.
 
@@ -85,17 +85,17 @@ Node: none · Lean: `FormalMultilinearSeries.radius`, from Mathlib
 
 Node: none · Lean: `FormalMultilinearSeries.radius_eq_liminf`, `FormalMultilinearSeries.le_radius_of_bound`, from Mathlib
 
-Nothing is said about $|z - c| = R$, and nothing can be said in general: the next examples show a series that diverges at a point of the circle and converges at another.
+Nothing is said about $|z - c| = R$, and nothing can be said in general: the next example shows a series that diverges at one point of the circle and converges at another, and the one after it shows the radius of a function that is smooth on the whole real line.
 
 **Example P5.7.47 (the boundary).** $\sum z^n/n$ has $R = 1$ by item 3. At $z = 1$ it is the harmonic series and diverges; at $z = -1$ it is $-\ln 2 = -0.693147$ and converges, though not absolutely. The sum $\sum z^n/n^2$ has $R = 1$ and converges absolutely at every point of the circle.
 
 **Example P5.7.48 (the radius of $1/(1+z^2)$).** The series $1 - z^2 + z^4 - \cdots$ has $|a_n| = 1$ for even $n$ and $0$ for odd $n$, so $\limsup|a_n|^{1/n} = 1$ and $R = 1$. At $z = 1$ the real function $1/(1 + z^2)$ is smooth, yet the series diverges there: its terms alternate between $1$ and $-1$. The function has the poles $\pm i$ at distance $1$ from $0$, and Chapter 8 shows that this is no accident.
 
-The coefficient test of item 2 is what the asymptotic analysis of the volume uses in reverse: from the growth of $a_n$ it gives the size of the disc, and the later chapters give the growth of $a_n$ from the size of the disc.
+The coefficient test of item 2 runs from the growth of $a_n$ to the size of the disc, and the asymptotic analysis of the volume uses it in reverse: the later chapters find the growth of $a_n$ from the size of the disc. The Fibonacci series, whose growth is known from Binet's formula, shows the test at work.
 
 **Example P5.7.49 (the Fibonacci series).** Binet's formula $F_n = (\varphi^n - \psi^n)/\sqrt5$ with $\varphi = \frac{1 + \sqrt5}2$ and $\psi = \frac{1 - \sqrt5}{2}$ gives $F_n^{1/n} \to \varphi$, since $|\psi| < \varphi$ and $\varphi^n/\sqrt 5$ has the $n$th root tending to $\varphi$. So $\sum F_nz^n$ has $R = 1/\varphi = 0.618034$. This agrees with the denominator of $z/(1 - z - z^2)$, whose roots are $1/\varphi$ and $-\varphi$; the nearest root, $1/\varphi$, is at the distance $R$. At $z = \frac12$ the sum is $\frac{1/2}{1 - 1/2 - 1/4} = 2$.
 
-An asymptotic calculation rarely needs the whole sum of a series near $0$; it needs the first few terms and a bound on the rest that is of the size of the first term left out. Such a bound holds under the weakest assumption there is, convergence at a single point, and it is the content of eq. 1.2.11.1(11).
+An asymptotic calculation rarely needs the whole sum of a series near $0$; it needs the first few terms and a bound on the rest that is of the size of the first term left out. Such a bound holds under the weakest assumption there is, convergence at a single point, and it is the content of eq. 1.2.11.1(11). Convergence gives only that the terms $a_nz_0^n$ are bounded, and the proof uses nothing else.
 
 **Theorem P5.7.50 (a series that converges at one point).** Let $\sum a_nz^n$ converge at $z_0 \ne 0$, so that $M = \sup_n|a_nz_0^n| < \infty$, and let $f(z)$ be its sum. Then for every $m \ge 0$ and every $z$ with $|z| \le |z_0|/2$,
 $$\Bigl|f(z) - \sum_{k < m}a_kz^k\Bigr| \le 2M\Bigl|\frac{z}{z_0}\Bigr|^m.$$
@@ -107,7 +107,7 @@ Node: TAXX69HR0S · Lean: `TAOCP.S1_2_11.eq11`
 
 **Example P5.7.52 (a series that converges at the boundary).** $\sum_{n \ge 1}z^n/n$ converges at $z_0 = -1$ with $M = 1$. For $m = 4$ and $z = \frac12$, the sum $-\operatorname{Log}(1 - z) = \ln 2$ differs from $\frac12 + \frac18 + \frac1{24}$ by $0.693147 - 0.666667 = 0.026481$, and the bound is $2/16 = 0.125$.
 
-Series can be added and multiplied, differentiated term by term, and they determine their coefficients. These facts make the correspondence between the formal series of P3 and the functions of this chapter exact.
+The remaining question is whether the operations of P3 on formal series, addition, multiplication, differentiation and the reading of coefficients, mean the same thing for the functions. They do, inside the disc of convergence.
 
 **Theorem P5.7.53 (algebra and calculus of power series).** Let $f(z) = \sum a_nz^n$ and $g(z) = \sum b_nz^n$ have radii at least $\rho > 0$.
 
@@ -128,13 +128,13 @@ Items 1 and 2 say that the sum, the product, the derivative of formal series in 
 
 Node: none · Lean: `AnalyticOnNhd ℂ`, from Mathlib
 
-By item 2 of the last theorem an analytic function is holomorphic; the converse is Chapter 8, and it is the reason that the two words are used for the same functions from then on. It is not obvious, because a derivative at every point is a condition about limits of quotients, and a power series is a condition about all derivatives at once.
+By item 2 of the last theorem an analytic function is holomorphic. The converse is Chapter 8, and it is the reason that the two words are used for the same functions from then on; it is not obvious, because a derivative at every point is a condition about limits of quotients, and a power series is a condition about all derivatives at once.
 
 **Example P5.7.57 (a polynomial).** A polynomial $p$ is analytic on $\mathbb C$, and its series about $c$ is the finite expansion $p(z) = \sum_k\frac{p^{(k)}(c)}{k!}(z - c)^k$, by item 3 with the series of finite length. For $p(z) = z^3$ and $c = 1$: $z^3 = 1 + 3(z - 1) + 3(z - 1)^2 + (z - 1)^3$.
 
 **Example P5.7.58 (a series is analytic inside its disc).** The function $\sum z^n$ is analytic on $|z| < 1$, and equals $1/(1 - z)$ there. Its series about $c = \frac12$ is $\frac{1}{1 - z} = \frac{2}{1 - 2(z - \frac12)} = 2\sum 2^n(z - \frac12)^n$, valid for $|z - \frac12| < \frac12$: the new disc reaches to the pole at $1$ and stays inside the first disc.
 
-The functions that the rest of the book uses all come from the series.
+The functions that the rest of the book uses all come from series, and the termwise calculus gives their derivatives and expansions.
 
 **Theorem P5.7.59 (the elementary functions).**
 
@@ -159,17 +159,17 @@ Item 4 with $\alpha$ a natural number is the binomial theorem; for other $\alpha
 
 (b) Continuous partial derivatives make $u$ and $v$ differentiable in the real sense (a standard fact of real analysis), so for $h = h_1 + ih_2$, $f(z_0 + h) - f(z_0) = (u_xh_1 + u_yh_2) + i(v_xh_1 + v_yh_2) + o(|h|)$. Substitute $u_y = -v_x$ and $v_y = u_x$: the main part is $u_xh_1 - v_xh_2 + i(v_xh_1 + u_xh_2) = (u_x + iv_x)(h_1 + ih_2)$. Dividing by $h$ gives $f(z_0 + h) - f(z_0) = h(u_x + iv_x) + o(|h|)$, so $f'(z_0) = u_x + iv_x$. $\square$
 
-*Proof of Theorem P5.7.40.* The idea is to reduce to a real variable along segments. Let $p, q \in U$ with the segment $[p, q] \subset U$, and put $g(t) = f(p + t(q - p))$ for $t \in [0, 1]$. By the chain rule $g'(t) = f'(p + t(q-p))(q - p) = 0$, so $\operatorname{Re} g$ and $\operatorname{Im} g$ are real functions with derivative $0$ on $[0, 1]$, hence constant by the mean value theorem, and $f(q) = f(p)$. Along a polygonal path in $U$ this gives the same value of $f$ at every vertex, and two points of the domain $U$ are joined by such a path. For the last statement, if $f$ is real valued then $v = 0$ and $f' = u_x + iv_x = u_x$ is real; by the second Cauchy-Riemann equation $u_x = v_y = 0$, so $f' = 0$. $\square$
+*Proof of Theorem P5.7.40.* The idea is to reduce to a real variable along segments. Let $p, q \in U$ with the segment $[p, q] \subset U$, and put $g(t) = f(p + t(q - p))$ for $t \in [0, 1]$. By the chain rule $g'(t) = f'(p + t(q-p))(q - p) = 0$, so $\operatorname{Re} g$ and $\operatorname{Im} g$ are real functions with derivative $0$ on $[0, 1]$, hence constant by the mean value theorem, and $f(q) = f(p)$. Along a polygonal path in $U$ this gives the same value of $f$ at every vertex, and two points of the domain $U$ are joined by such a path. For the last statement, if $f$ is real valued then $v = 0$ and $f' = u_x + iv_x = u_x$ is real; by the first Cauchy-Riemann equation $u_x = v_y = 0$, so $f' = 0$. $\square$
 
-*Proof of Theorem P5.7.46.* Item 1: pick $r < R$. By the definition of $R$ there is $r' \in (r, R]$ with $M = \sup_n|a_n|r'^n < \infty$ (otherwise $r$ would be an upper bound of the set whose supremum is $R$). Then $|a_n|r^n \le M(r/r')^n$, which is summable, and $|a_n(z - c)^n| \le |a_n|r^n$ for $|z - c| \le r$; the Weierstrass test gives absolute and uniform convergence, and the tail is bounded by $\sum_{n > N}M(r/r')^n \to 0$ independently of $z$. If $|z - c| > R$ then $|a_n||z-c|^n$ is unbounded, by the definition of $R$, so the terms do not tend to $0$.
+*Proof of Theorem P5.7.46.* The idea is to compare with a geometric series for item 1, and to read the definition of $R$ against the $n$th roots for item 2. Item 1: pick $r < R$. By the definition of $R$ there is $r' \in (r, R]$ with $M = \sup_n|a_n|r'^n < \infty$ (otherwise $r$ would be an upper bound of the set whose supremum is $R$). Then $|a_n|r^n \le M(r/r')^n$, which is summable, and $|a_n(z - c)^n| \le |a_n|r^n$ for $|z - c| \le r$; the Weierstrass test gives absolute and uniform convergence, and the tail is bounded by $\sum_{n > N}M(r/r')^n \to 0$ independently of $z$. If $|z - c| > R$ then $|a_n||z-c|^n$ is unbounded, by the definition of $R$, so the terms do not tend to $0$.
 
 Item 2: let $\lambda = \limsup|a_n|^{1/n}$ and $\rho = 1/\lambda$. If $r < \rho$, choose $r < s < \rho$; then $|a_n|^{1/n} < 1/s$ for all large $n$, so $|a_n|s^n < 1$ for large $n$, and the sequence $|a_n|s^n$ is bounded, whence $R \ge s > r$. So $R \ge \rho$. If $r > \rho$, choose $\rho < s < r$; then $|a_n|^{1/n} > 1/s$ for infinitely many $n$, and for those $n$, $|a_n|r^n > (r/s)^n \to \infty$, so the sequence is unbounded and $R \le r$. So $R \le \rho$.
 
 Item 3: the ratio of consecutive terms is $|a_{n+1}z^{n+1}|/|a_nz^n| \to L|z|$. If $L|z| < 1$ the terms eventually decrease geometrically, so they are bounded and $R \ge |z|$; if $L|z| > 1$ the terms eventually increase, so they are unbounded and $R \le |z|$. Hence $R = 1/L$. $\square$
 
-*Proof of Theorem P5.7.50.* Convergence at $z_0$ forces $a_nz_0^n \to 0$, so $M$ is finite. With $q = |z/z_0| \le \frac12$, $|a_kz^k| = |a_kz_0^k|q^k \le Mq^k$. The remainder is at most $M\sum_{k \ge m}q^k = Mq^m/(1 - q) \le 2Mq^m$. The $O$-form follows: $|f(z) - \sum_{k<m}a_kz^k| \le (2M/|z_0|^m)|z|^m$ for $|z| \le |z_0|/2$. $\square$
+*Proof of Theorem P5.7.50.* The idea is to dominate the remainder by a geometric series. Convergence at $z_0$ forces $a_nz_0^n \to 0$, so $M$ is finite. With $q = |z/z_0| \le \frac12$, $|a_kz^k| = |a_kz_0^k|q^k \le Mq^k$. The remainder is at most $M\sum_{k \ge m}q^k = Mq^m/(1 - q) \le 2Mq^m$. The $O$-form follows: $|f(z) - \sum_{k<m}a_kz^k| \le (2M/|z_0|^m)|z|^m$ for $|z| \le |z_0|/2$. $\square$
 
-*Proof of Theorem P5.7.53.* Item 1: for $|z| < \rho$ both $\sum|a_nz^n|$ and $\sum|b_nz^n|$ converge, so the double series $\sum_{j,k}a_jb_kz^{j+k}$ converges absolutely and may be summed by the diagonals $j + k = n$, which gives $\sum c_nz^n$, or as a product of two sums.
+*Proof of Theorem P5.7.53.* Item 1 is a rearrangement of an absolutely convergent double series, and item 2 is a bound on the error in the difference quotient of each term. Item 1: for $|z| < \rho$ both $\sum|a_nz^n|$ and $\sum|b_nz^n|$ converge, so the double series $\sum_{j,k}a_jb_kz^{j+k}$ converges absolutely and may be summed by the diagonals $j + k = n$, which gives $\sum c_nz^n$, or as a product of two sums.
 
 Item 2: the radius. Since $n^{1/n} \to 1$, $\limsup|na_n|^{1/n} = \limsup|a_n|^{1/n}$, so by Cauchy-Hadamard $\sum na_nz^{n-1}$ and $\sum n(n-1)a_nz^{n-2}$ have the radius $R$ of $f$. The derivative: fix $z_0$ with $|z_0| < R$, choose $r$ with $|z_0| < r < R$, and take $0 < |h|$ so small that $|z_0 + h| \le r$. For $n \ge 1$, $\frac{(z_0 + h)^n - z_0^n}{h} = \sum_{j<n}(z_0 + h)^jz_0^{n-1-j}$, so
 $$\frac{(z_0 + h)^n - z_0^n}{h} - nz_0^{n-1} = \sum_{j<n}\bigl[(z_0 + h)^j - z_0^j\bigr]z_0^{n-1-j}.$$
@@ -177,7 +177,7 @@ Each bracket is $h\sum_{i<j}(z_0 + h)^iz_0^{j-1-i}$ and has modulus at most $|h|
 
 Item 3: apply item 2 repeatedly; the $k$th derivative of $\sum a_nz^n$ is $\sum_{n \ge k}n(n-1)\cdots(n-k+1)a_nz^{n-k}$, which equals $k!\,a_k$ at $z = 0$. Item 4: both sides are power series with radius at least $r$, so the $k$th derivatives at $0$ agree, and by item 3 $a_k = b_k$. $\square$
 
-*Proof of Theorem P5.7.59.* Item 1: the series of $\exp$ has $R = \infty$ by the ratio test, and termwise differentiation gives $\sum nz^{n-1}/n! = \sum z^{n-1}/(n-1)! = \exp z$. The series for $\cos$ and $\sin$ are the even and the odd parts of the series of $e^{iz}$, divided by the factors $i^n$, so $e^{iz} = \cos z + i\sin z$ for all complex $z$, as in item 2 of Theorem P5.7.10; with $-z$ in place of $z$ this gives $e^{-iz} = \cos z - i\sin z$, which proves the formulas for $\cos$ and $\sin$ in terms of $\exp$, and multiplying the two gives $\cos^2z + \sin^2z = e^{iz}e^{-iz} = 1$. Termwise differentiation gives the derivatives, and $\cos(iy) = \sum y^{2n}/(2n)! = \cosh y$.
+*Proof of Theorem P5.7.59.* Each item is derived from the termwise calculus of the last theorem, except the binomial series, which is identified by a differential equation. Item 1: the series of $\exp$ has $R = \infty$ by the ratio test, and termwise differentiation gives $\sum nz^{n-1}/n! = \sum z^{n-1}/(n-1)! = \exp z$. The series for $\cos$ and $\sin$ are the even and the odd parts of the series of $e^{iz}$, divided by the factors $i^n$, so $e^{iz} = \cos z + i\sin z$ for all complex $z$, as in item 2 of Theorem P5.7.10; with $-z$ in place of $z$ this gives $e^{-iz} = \cos z - i\sin z$, which proves the formulas for $\cos$ and $\sin$ in terms of $\exp$, and multiplying the two gives $\cos^2z + \sin^2z = e^{iz}e^{-iz} = 1$. Termwise differentiation gives the derivatives, and $\cos(iy) = \sum y^{2n}/(2n)! = \cosh y$.
 
 Item 2: let $z \in \mathbb C^-$, put $w = \operatorname{Log}z$, and let $h \to 0$ with $z + h \in \mathbb C^-$ and $w' = \operatorname{Log}(z + h)$. By continuity of $\operatorname{Log}$, $w' \to w$, and $w' \ne w$ because $e^{w'} = z + h \ne z$. So $\frac{\operatorname{Log}(z + h) - \operatorname{Log}z}{h} = \frac{w' - w}{e^{w'} - e^w} \to \frac1{e^w} = \frac1z$. For the power, the chain rule gives $(e^{\alpha\operatorname{Log}z})' = e^{\alpha\operatorname{Log}z}\cdot\alpha/z = \alpha z^{\alpha - 1}$, because $z^{\alpha-1} = e^{(\alpha - 1)\operatorname{Log}z} = z^\alpha/z$.
 
@@ -192,6 +192,8 @@ Item 4: let $f(z) = \sum\binom\alpha nz^n$. If $\alpha$ is a natural number the 
 **Example P5.7.63 (the logarithm series and the radius).** The series $\sum(-1)^{n-1}z^n/n$ of $\operatorname{Log}(1 + z)$ has $R = 1$, and the function $\operatorname{Log}(1 + z)$ is holomorphic on $\mathbb C^- - 1$, the plane cut along $(-\infty, -1]$. That region contains the whole disc $|z| < 1$, and the cut touches the edge of the disc at the single point $-1$. At $z = \frac12$ the sum is $\ln\frac32 = 0.405465$ and $200$ terms give the same number to $30$ digits. The radius is the distance from $0$ to the nearest point where the function stops being holomorphic, here $-1$. This is the pattern that Chapter 8 proves in general.
 
 ### Exercises
+
+Exercises 1 to 4 apply the Cauchy-Riemann equations and the zero-derivative theorem. Exercises 5 to 8 are about radii of convergence, and 8 shows what happens at the boundary when the coefficients are positive. Exercises 9 and 10 test the algebra of series, 10 by building the reciprocal; 11 to 13 use the elementary series, and 12 gives a radius from a differential equation.
 
 1. [10] Using the Cauchy-Riemann equations, show that $f(z) = z^3$ has $f' = 3z^2$, and decide at which points $f(z) = x^2 + iy^2$ is differentiable.
 2. [M20] Show that $f(z) = z\operatorname{Re}z$ is differentiable at $0$ only, and find its derivative there.
@@ -209,7 +211,7 @@ Item 4: let $f(z) = \sum\binom\alpha nz^n$. If $\alpha$ is a natural number the 
 
 ### Lean
 
-Mathlib has the complex derivative `HasDerivAt`, the radius `FormalMultilinearSeries.radius` with the formula by the $n$th roots, termwise differentiation of power series, the derivative of the exponential and of the principal logarithm on the slit plane, and the series of $-\operatorname{Log}(1 - z)$. The project proves eq. 1.2.11.1(11) as `TAOCP.S1_2_11.eq11`, with the conclusion stated with `IsBigO` at $z \to 0$ and not with the explicit constant $2M/|z_0|^m$ of the proof here. The Cauchy-Riemann equations and the general binomial series have no statement in the project.
+Mathlib has the complex derivative, the radius of convergence with the formula by the $n$th roots, termwise differentiation of power series, the derivatives of the exponential and of the principal logarithm on the slit plane, and the series of $-\operatorname{Log}(1 - z)$. The project proves eq. 1.2.11.1(11) as a big-$O$ statement as $z \to 0$, not with the explicit constant $2M/|z_0|^m$ of the proof above. The Cauchy-Riemann equations and the general binomial series have no Lean statement.
 
 ### Notes and history
 
