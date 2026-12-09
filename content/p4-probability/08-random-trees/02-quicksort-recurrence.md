@@ -28,11 +28,9 @@ The recursion of the definition is the recursion of the tree $T(\sigma)$ of Sect
 
 **Theorem P4.8.37 (comparisons and the path length).** For every sequence $\sigma$ of distinct keys, $C(\sigma) = I(T(\sigma))$, the internal path length of the binary search tree of $\sigma$.
 
-Node: none · Lean: not yet stated
+Lean: the project defines quicksort with the first element as the pivot as `TAOCP.S5_2_2.quicksort` and proves that it sorts, as `TAOCP.S5_2_2.quicksort_perm` and `TAOCP.S5_2_2.quicksort_sorted`. It does not count the comparisons, so this identity is not stated.
 
 *Proof.* The proof is by induction on the length $n$. For $n \le 1$ both sides are $0$. For $n \ge 2$ the tree $T(\sigma)$ has the subtrees $T(\sigma^-)$ and $T(\sigma^+)$, and each of the other $n - 1$ nodes is one level deeper in $T(\sigma)$ than in its own subtree. So $I(T(\sigma)) = (n - 1) + I(T(\sigma^-)) + I(T(\sigma^+))$, and by induction this is $(n - 1) + C(\sigma^-) + C(\sigma^+) = C(\sigma)$. $\square$
-
-Lean: no statement in the project (not yet stated).
 
 **Example P4.8.38 (five keys).** The tree of $3\,1\,4\,2\,5$ has the depths $0, 1, 1, 2, 2$, so $I = 6 = C(\sigma)$, the value found above.
 
@@ -43,7 +41,7 @@ When $\sigma$ is a uniform permutation, the mean cost is the mean path length of
 **Theorem P4.8.40 (the mean number of comparisons).** Let $a_n = \mathrm{E}[C(\sigma)]$ for a uniform permutation $\sigma$ of $\{1, \dots, n\}$. Then $a_0 = a_1 = 0$ and
 $$a_n = (n - 1) + \frac2n \sum_{k=0}^{n-1} a_k \quad (n \ge 1), \qquad a_n = 2(n+1)H_n - 4n.$$
 
-Node: none · Lean: not yet stated
+Lean: the project states the recurrence as `TAOCP.S5_2_2.QuickRecurrence` and proves as `TAOCP.S5_2_2.quickRecurrence_iff` that it holds for exactly one sequence, the closed form `TAOCP.S5_2_2.quickMean`. The link between the recurrence and the comparisons of a random input is made for the search tree, as `TAOCP.S6_2_2.BTree.meanIpl_recurrence`.
 
 *Proof.* By the theorem on the root in Section 8.1, given $\sigma_1 = r$ the sequences $\sigma^-$ and $\sigma^+$ have patterns that are uniform permutations of $r - 1$ and $n - r$ keys, and the cost depends only on the pattern. So $\mathrm{E}[C \mid \sigma_1 = r] = (n - 1) + a_{r-1} + a_{n-r}$, and averaging over the $n$ equally likely values of $r$, with $\sum_r a_{r-1} = \sum_r a_{n-r}$, gives the recurrence.
 
@@ -54,8 +52,6 @@ $$a_n = (n+1) \sum_{k=1}^n \frac{2(k-1)}{k(k+1)}.$$
 The partial fractions are $\frac{2(k-1)}{k(k+1)} = \frac{4}{k+1} - \frac2k$. So the sum is $4(H_{n+1} - 1) - 2H_n = 2H_n + \frac{4}{n+1} - 4$, and
 $$a_n = 2(n+1)H_n + 4 - 4(n+1) = 2(n+1)H_n - 4n. \qquad \square$$
 
-Lean: no statement in the project (not yet stated).
-
 **Example P4.8.41 (small files).** The values of $a_n$ for $n = 0, \dots, 6$ are $0, 0, 1, \frac83, \frac{29}{6}, \frac{37}{5}, \frac{103}{10}$. For $n = 5$ the recurrence gives $4 + \frac25 \bigl(0 + 0 + 1 + \frac83 + \frac{29}{6}\bigr) = 4 + \frac25 \cdot \frac{49}{6} = \frac{37}{5}$, and the closed form $12 H_5 - 20 = \frac{137}{5} - 20$ agrees.
 
 **Example P4.8.42 (a thousand keys).** $a_{1000} = 2002 H_{1000} - 4000 \approx 10985.91$ comparisons, which is $10.99$ per key. A sorted file of the same size takes $499500$.
@@ -64,11 +60,9 @@ The same number comes from counting pairs, and this is a way to see why quicksor
 
 **Theorem P4.8.43 (the pairs that are compared).** In quicksort of a uniform permutation of $\{1, \dots, n\}$ the keys $i < j$ are compared with each other with probability $\frac{2}{j - i + 1}$, and the comparison is made at most once.
 
-Node: none · Lean: not yet stated
+Lean: no statement in the project (not yet stated).
 
 *Proof.* A comparison is made between a pivot and a key in its subfile, and a key is in the subfile of the pivot exactly when the pivot is an ancestor of it. So $i$ and $j$ are compared exactly when one is an ancestor of the other. These two events are disjoint, and by the ancestor rule of Section 8.1 their probabilities are both $\frac{1}{j-i+1}$. A pair is compared at most once, since after the comparison the pivot is no longer in any subfile. $\square$
-
-Lean: no statement in the project (not yet stated).
 
 **Example P4.8.44 (neighbours and extremes).** Two keys $i$ and $i + 1$ that are neighbours in the sorted order are compared with probability $1$. They must be compared, because no other key can separate them. The keys $1$ and $n$ are compared with probability $\frac{2}{n}$, only if one of them is the first key.
 
@@ -76,18 +70,16 @@ Lean: no statement in the project (not yet stated).
 
 The variance needs another idea. The root decomposition gives $\mathrm{Var}[C]$ in terms of the variances of the two parts and of the toll $n - 1$, which is a constant, but it also needs the covariances of the two parts' costs with the sizes of the parts, and these lead to a convolution of harmonic sums that is long to solve. The alternative is to build the tree by adding one key at a time. The last key $\sigma_n$ of $\sigma$ is inserted into the tree of the first $n - 1$ keys as a new leaf, and no other depth changes. So with $D_n$ the depth of $\sigma_n$ in $T(\sigma)$,
 $$I(T(\sigma)) = I(T(\sigma_1 \cdots \sigma_{n-1})) + D_n.$$
-The tree of $\sigma_1 \cdots \sigma_{n-1}$ is that of its pattern $\pi$, a uniform permutation of $\{1, \dots, n-1\}$, and the rank $r$ of $\sigma_n$ among all $n$ keys is uniform on $\{1, \dots, n\}$ and independent of $\pi$, by Theorem P4.3.51 (the relative ranks $r_1, \dots, r_n$ are independent, $\pi$ is a function of $r_1, \dots, r_{n-1}$, and $r = r_n$). The new key falls into the gap $g = r - 1$ between the keys $g$ and $g + 1$ of the tree of $\pi$, which has $n$ gaps (the external nodes). Thus $D_n$ is the depth of the external node of the gap $r - 1$ in $T(\pi)$.
+The project proves this step as `TAOCP.S6_2_2.BTree.ipl_insert`. The tree of $\sigma_1 \cdots \sigma_{n-1}$ is that of its pattern $\pi$, a uniform permutation of $\{1, \dots, n-1\}$, and the rank $r$ of $\sigma_n$ among all $n$ keys is uniform on $\{1, \dots, n\}$ and independent of $\pi$, by Theorem P4.3.51 (the relative ranks $r_1, \dots, r_n$ are independent, $\pi$ is a function of $r_1, \dots, r_{n-1}$, and $r = r_n$). The new key falls into the gap $g = r - 1$ between the keys $g$ and $g + 1$ of the tree of $\pi$, which has $n$ gaps (the external nodes). Thus $D_n$ is the depth of the external node of the gap $r - 1$ in $T(\pi)$.
 
 **Theorem P4.8.46 (the toll recurrence for the variance).** Let $v_n = \mathrm{Var}[I_n]$ for the random binary search tree of $n$ keys and let $s_n = \mathrm{Var}[D_n]$. Then $v_0 = v_1 = 0$ and for $n \ge 2$
 $$v_n = \Bigl(1 + \frac2n\Bigr) v_{n-1} + s_n.$$
 
-Node: none · Lean: not yet stated
+Lean: no statement in the project (not yet stated).
 
 *Proof.* Write $I_n = I' + D_n$ with $I' = I(T(\pi))$, which has the law of $I_{n-1}$. Then $v_n = \mathrm{Var}[I'] + \mathrm{Var}[D_n] + 2\,\mathrm{Cov}[I', D_n]$. The conditional mean of $D_n$ given $\pi$ is the mean depth of an external node of $T(\pi)$ when the $n$ gaps are equally likely, and this is $\frac{E(T(\pi))}{n} = \frac{I' + 2(n-1)}{n}$ by the relation $E = I + 2m$ between the external and the internal path length of a tree with $m = n - 1$ nodes, which was proved in Section 8.1. So
 $$\mathrm{Cov}[I', D_n] = \mathrm{Cov}\Bigl[I', \mathrm{E}[D_n \mid \pi]\Bigr] = \mathrm{Cov}\Bigl[I', \frac{I'}{n}\Bigr] = \frac{v_{n-1}}{n},$$
 because $\mathrm{E}[I' D_n] = \mathrm{E}[I'\,\mathrm{E}[D_n \mid \pi]]$ and a constant added to one argument does not change a covariance. Therefore $v_n = v_{n-1} + s_n + \frac{2}{n} v_{n-1}$. $\square$
-
-Lean: no statement in the project (not yet stated).
 
 **Example P4.8.47 (four keys).** The values $v_2 = 0$ and $v_3 = \frac29$ follow from the trees: $I = 1$ always for $n = 2$, and for $n = 3$ the four paths have $I = 3$ and the two balanced trees have $I = 2$, so $\mathrm{E}[I^2] = \frac{4 \cdot 9 + 2 \cdot 4}{6} = \frac{22}{3}$ and $v_3 = \frac{22}{3} - \frac{64}{9} = \frac29$. The recurrence for $n = 4$ needs $s_4$, which is found in the next theorem.
 
@@ -99,7 +91,7 @@ The toll $s_n$ is the variance of one depth, and the depth of the last key has a
 $$\prod_{k=1}^{n-1} \frac{k - 1 + 2z}{k + 1}.$$
 So $D_n$ is the sum of $n - 1$ independent indicators with the probabilities $\frac{2}{k+1}$, $k = 1, \dots, n-1$. Its mean is $2H_n - 2$ and its variance is $s_n = 2H_n - 4H_n^{(2)} + 2$.
 
-Node: none · Lean: not yet stated
+Lean: no statement in the project (not yet stated).
 
 *Proof.* The idea is to condition on the value $r = \sigma_n$ of the last key, find a product for the two sides of $r$, and add over $r$ by Vandermonde's convolution. Given $\sigma_n = r$, the first $n - 1$ entries are the other keys in a uniform order, and by the ancestor rule the key $i < r$ is an ancestor of $r$ exactly when $i$ comes first among $i, \dots, r$. Since $r$ comes last, this means that $i$ comes first among $i, \dots, r-1$. Put $a = r - i$, $1 \le a \le r-1$. Reading the keys $r - 1, r - 2, \dots, 1$ in this order, the key $r - a$ is an ancestor exactly when it is smaller, in the order of arrival, than the $a - 1$ keys read before it. This is the event that it has relative rank $1$ among the first $a$ keys read, which has probability $\frac1a$, and by Theorem P4.3.51 these events are independent for $a = 1, \dots, r-1$. For the keys above $r$ the same argument gives independent events with the probabilities $\frac1b$, $b = 1, \dots, n - r$. The order of the keys below $r$ and the order of the keys above $r$ are independent, as in the proof of the theorem on the root in Section 8.1. So given $r$ the depth is a sum of independent indicators, with the generating function
 $$\prod_{a=1}^{r-1} \frac{a - 1 + z}{a} \cdot \prod_{b=1}^{n-r} \frac{b - 1 + z}{b} = \binom{z + r - 2}{r - 1} \binom{z + n - r - 1}{n - r},$$
@@ -108,8 +100,6 @@ because $\prod_{a=1}^m \frac{a - 1 + z}{a} = \frac{z (z+1) \cdots (z + m - 1)}{m
 Average over the $n$ equally likely values of $r$ and put $m = r - 1$. By the upper negation $\binom{z + m - 1}{m} = (-1)^m \binom{-z}{m}$, and Vandermonde's convolution (Theorem P2.7.5), which holds for real upper arguments,
 $$\frac1n \sum_{m=0}^{n-1} \binom{z+m-1}{m} \binom{z + n - m - 2}{n - 1 - m} = \frac{(-1)^{n-1}}{n} \sum_{m=0}^{n-1} \binom{-z}{m}\binom{-z}{n-1-m} = \frac{(-1)^{n-1}}{n} \binom{-2z}{n-1}.$$
 The upper negation again gives $(-1)^{n-1}\binom{-2z}{n-1} = \binom{2z + n - 2}{n - 1} = \frac{2z (2z + 1) \cdots (2z + n - 2)}{(n-1)!}$. With the factor $\frac1n$ the denominator is $n! = \prod_{k=1}^{n-1}(k+1)$, so the generating function is $\prod_{k=1}^{n-1}\frac{k - 1 + 2z}{k+1}$. Each factor is $\frac{k-1}{k+1} + \frac{2}{k+1} z$, the generating function of an indicator with the probability $\frac{2}{k+1}$. The mean is $\sum_{k=1}^{n-1}\frac{2}{k+1} = 2(H_n - 1)$, and the variance is $\sum_{k=1}^{n-1} \frac{2}{k+1}\bigl(1 - \frac{2}{k+1}\bigr) = 2(H_n - 1) - 4(H_n^{(2)} - 1)$. $\square$
-
-Lean: no statement in the project (not yet stated).
 
 **Example P4.8.50 (four and five keys).** For $n = 4$ the product is $\frac{2z}{2} \cdot \frac{1 + 2z}{3} \cdot \frac{2 + 2z}{4} = \frac{z + 3z^2 + 2z^3}{6}$, so the last key has the depth $1, 2, 3$ with the probabilities $\frac16, \frac12, \frac13$. A list of the $24$ permutations gives $4, 12, 8$ out of $24$. The mean is $\frac{13}{6} = 2H_4 - 2$ and $s_4 = \frac{31}{6} - \frac{169}{36} = \frac{17}{36}$. For $n = 5$ the probabilities of the depths $1, 2, 3, 4$ are $\frac1{10}, \frac{11}{30}, \frac25, \frac2{15}$, which are the counts $12, 44, 48, 16$ out of $120$.
 
@@ -120,7 +110,7 @@ The recurrence of the toll theorem is of the first order, and the summation fact
 **Theorem P4.8.52 (the variance of the number of comparisons).** For every $n \ge 0$,
 $$\mathrm{Var}[C_n] = 7n^2 + 13n - 2(n+1) H_n - 4(n+1)^2 H_n^{(2)}.$$
 
-Node: none · Lean: not yet stated
+Lean: no statement in the project (not yet stated).
 
 *Proof.* The recurrence $v_n = \frac{n+2}{n} v_{n-1} + s_n$ has the multiplier $r_n = \frac{n+2}{n}$, and $P_n = \prod_{k=1}^n \frac{k+2}{k} = \frac{(n+1)(n+2)}{2}$, so Theorem P2.2.14 gives $v_n = (n+1)(n+2) \sum_{k=1}^n \frac{s_k}{(k+1)(k+2)}$. The sum can be evaluated with harmonic sums, but it is shorter to check that the right side of the theorem satisfies the recurrence and the initial value, since these determine $v_n$.
 
@@ -134,8 +124,6 @@ The polynomial part: $P(n - 1) = 7n^2 - n - 6$, and $\frac{n+2}{n}(7n^2 - n - 6)
 
 The sum of the three parts is $2H_n - 4H_n^{(2)} + (-2 - 4 + 8) + \frac{-4 - 8 + 12}{n} = 2H_n - 4H_n^{(2)} + 2 = s_n$. So $w_n$ satisfies the recurrence and $w_0 = v_0$, hence $w_n = v_n$ for all $n$. $\square$
 
-Lean: no statement in the project (not yet stated).
-
 **Example P4.8.53 (exact values).** The values of $\mathrm{Var}[C_n]$ for $n = 2, \dots, 9$ are $0, \frac29, \frac{29}{36}, \frac{46}{25}, \frac{3049}{900}, \frac{60574}{11025}, \frac{160599}{19600}, \frac{182789}{15876}$. For $n = 5$ the formula gives $175 + 65 - 12 H_5 - 144 H_5^{(2)} = 240 - \frac{137}{5} - \frac{5269}{25} = \frac{46}{25}$. A list of all permutations for each $n \le 9$ gives the same means $0, 1, \frac83, \frac{29}{6}, \frac{37}{5}, \frac{103}{10}, \frac{472}{35}, \frac{2369}{140}, \frac{2593}{126}$ and the same variances.
 
 **Example P4.8.54 (a thousand keys).** $\mathrm{Var}[C_{1000}] \approx 409117.77$, a standard deviation of $639.6$, which is $5.8$ percent of the mean $10985.91$. By Chebyshev's inequality (Theorem P4.3.59), the cost differs from the mean by $1000$ or more with probability at most $0.409$, and by $2000$ or more with probability at most $0.103$. So the mean depth of a node is within $2$ of $10.99$ with probability at least $0.897$.
@@ -146,13 +134,11 @@ The closed form has an asymptotic form that needs two limits quoted from other v
 $$\mathrm{E}[C_n] = 2n \ln n + (2\gamma - 4) n + 2 \ln n + O(1), \qquad \mathrm{Var}[C_n] = \Bigl(7 - \frac{2\pi^2}{3}\Bigr) n^2 - 2n \ln n + \Bigl(17 - \frac{4\pi^2}{3} - 2\gamma\Bigr) n + O(\log n).$$
 The standard deviation is $\sqrt{7 - 2\pi^2/3}\; n + O(\log n) \approx 0.648\,n$. Hence $C_n / \mathrm{E}[C_n] \to 1$ in probability.
 
-Node: none · Lean: not yet stated
+Lean: no statement in the project (not yet stated).
 
 *Proof.* In $\mathrm{E}[C_n] = 2(n+1)H_n - 4n$ substitute the expansion of $H_n$ and collect $2(n+1)(\ln n + \gamma) - 4n + O(1)$. For the variance, $-2(n+1)H_n = -2n \ln n - 2\gamma n + O(\log n)$, and $-4(n+1)^2 H_n^{(2)} = -4(n+1)^2\bigl(\frac{\pi^2}{6} - \frac1n + O(n^{-2})\bigr) = -\frac{2\pi^2}{3} (n^2 + 2n) + 4n + O(1)$. Adding $7n^2 + 13n$ gives the stated form, with the error of the order of the term $2 \ln n$ that was dropped. Since $7 - \frac{2\pi^2}{3} \approx 0.4203$ is positive, the standard deviation is of the order $n$, and the mean is of the order $n \ln n$. By Chebyshev's inequality $\Pr(|C_n - \mathrm{E}[C_n]| \ge \varepsilon\,\mathrm{E}[C_n]) \le \frac{\mathrm{Var}[C_n]}{\varepsilon^2 \mathrm{E}[C_n]^2} = O\bigl(\frac{1}{\varepsilon^2 \ln^2 n}\bigr) \to 0$. $\square$
 
-Lean: no statement in the project (not yet stated).
-
-**Example P4.8.56 (the error of the three terms).** For $n = 100$, $1000$ and $10000$ the three terms $\bigl(7 - \frac{2\pi^2}{3}\bigr)n^2 - 2n\ln n + \bigl(17 - \frac{4\pi^2}{3} - 2\gamma\bigr) n$ differ from $\mathrm{Var}[C_n]$ by $-11.9$, $-16.5$ and $-21.2$. The errors grow by about $4.6 = 2 \ln 10$ for each factor of $10$, as the term $-2 \ln n$ that was dropped predicts.
+**Example P4.8.56 (the error of the three terms).** For $n = 100$, $1000$ and $10000$ the three terms $\bigl(7 - \frac{2\pi^2}{3}\bigr)n^2 - 2n\ln n + \bigl(17 - \frac{4\pi^2}{3} - 2\gamma\bigr) n$ exceed $\mathrm{Var}[C_n]$ by $11.9$, $16.5$ and $21.2$. The excess grows by about $4.6 = 2 \ln 10$ for each factor of $10$, as the term $-2 \ln n$ that was dropped predicts.
 
 **Example P4.8.57 (the relative fluctuation).** The ratio of the standard deviation to the mean is $0.058$ for $n = 1000$. By the corollary it is about $\frac{0.648}{2 \ln n + 2\gamma - 4}$, which is $0.059$ for $n = 1000$ and $0.026$ for $n = 10^6$. It falls slowly, since it is of the order $\frac1{\ln n}$.
 
@@ -170,7 +156,7 @@ The solution of the first recurrence by a summation factor is the method of P2 C
 
 ### Exercises
 
-Exercises 1 to 3 use the recurrence, the pairs of compared keys and a random pivot. Exercise 4 counts the calls and Exercise 5 the whole distribution of a toll. Exercise 6 uses the variance recurrence, Exercise 7 the covariances of the compared pairs, and Exercise 8 a bound for the variance.
+Exercise 1 is a hand run, and its tree gives a second count of the same comparisons. In Exercise 2 exact fractions keep the check honest. Exercise 3 asks why a random pivot removes the assumption on the input, and the key is that each choice of pivot plays the role of the first key of a uniform order. In Exercise 4 a call on a subfile of two or more keys is a node that is not a leaf, so the leaves of Exercise 8.1-3 do the work. Exercises 5 and 6 rerun the two theorems on the variance at $n = 5$, and Exercise 7 is the covariance computation of the pair indicators at $n = 4$, a different route to the same $\frac{29}{36}$. Exercise 8 needs only the closed form and two inequalities for the harmonic numbers.
 
 1. [10] Run quicksort with the first key as the pivot on $6\,2\,9\,4\,1\,8\,3\,7\,5$. Give the number of comparisons from the recursion of the definition, and again as the path length of the tree.
 2. [M15] Compute $a_n = 2(n+1)H_n - 4n$ and $\mathrm{Var}[C_n]$ from the closed form for $n = 5$ and check them against the values in the table of the examples. Then compute the mean for $n = 10$.
@@ -183,7 +169,7 @@ Exercises 1 to 3 use the recurrence, the pairs of compared keys and a random piv
 
 ### Lean
 
-The project has no statement about quicksort, the random binary search tree, the toll recurrence or the variance of the number of comparisons. Mathlib has the harmonic numbers `harmonic` with `harmonic_succ`, and the variance of a real random variable as `ProbabilityTheory.variance`. The solution of a recurrence by a summation factor is not in Mathlib in this form.
+The project defines quicksort as `TAOCP.S5_2_2.quicksort` and proves that it returns a sorted rearrangement of its input (`TAOCP.S5_2_2.quicksort_perm`, `TAOCP.S5_2_2.quicksort_sorted`). It states the recurrence for the mean as `TAOCP.S5_2_2.QuickRecurrence`, with the closed form `TAOCP.S5_2_2.quickMean`, and proves `TAOCP.S5_2_2.quickRecurrence_iff`, which says that the closed form is the only solution. For the random search tree it finds the mean path length by the decomposition by the last key, `TAOCP.S6_2_2.BTree.ipl_insert`, which is the decomposition of the toll theorem, and deduces that the mean satisfies the recurrence, `TAOCP.S6_2_2.BTree.meanIpl_recurrence`. The pairs that are compared, the depth of the last key, the toll recurrence and the variance are not stated. Mathlib has the harmonic numbers `harmonic` with `harmonic_succ`, and the variance of a real random variable as `ProbabilityTheory.variance`. The solution of a recurrence by a summation factor is not in Mathlib in this form.
 
 ### Notes and history
 
