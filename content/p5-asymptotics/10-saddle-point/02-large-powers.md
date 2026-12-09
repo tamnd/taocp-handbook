@@ -3,7 +3,7 @@ title: Large powers and the Hayman conditions
 follows: "1.2.5"
 sources: [Knu97, FlSe09, dBr81, GrKn90]
 reads_with: [FlSe09:B.4, dBr81:6, GrKn90:3]
-requires: [P2, P3, P5.4, P5.5, P5.8, P5.10]
+requires: [P2, P3, P5.4, P5.7, P5.10]
 level: prereq
 kind: prereq
 status: drafted
@@ -18,7 +18,7 @@ The Gaussian estimate of Section 10.1 comes with three conditions that have to b
 
 The second peak is the one that $e^{z^2}$ showed: if $f(z)=g(z^2)$, the circle has two equal maxima, at $z=\pm r$. Only this can go wrong, and it goes wrong exactly when all exponents of $f$ share a divisor.
 
-**Lemma P5.10.9 (aperiodicity).** Let $f(z)=\sum f_kz^k$ have $f_k\ge0$ and $f_0>0$, let the greatest common divisor of the exponents $k$ with $f_k>0$ be $1$, and let $0<r<R$. Then $|f(re^{i\theta})|<f(r)$ for $0<|\theta|\le\pi$.
+**Lemma P5.10.8 (aperiodicity).** Let $f(z)=\sum f_kz^k$ have $f_k\ge0$ and $f_0>0$, let the greatest common divisor of the exponents $k$ with $f_k>0$ be $1$, and let $0<r<R$. Then $|f(re^{i\theta})|<f(r)$ for $0<|\theta|\le\pi$.
 
 Node: none · Lean: not yet stated
 
@@ -26,24 +26,24 @@ For $f=(1+z)^2$ the exponents are $0,1,2$ with gcd $1$, and $|1+re^{i\theta}|^2<
 
 Now the large power itself.
 
-**Theorem P5.10.10 (large powers).** Let $f(z)=\sum f_kz^k$ have $f_k\ge0$, $f_0>0$, radius of convergence $R$ and exponents with greatest common divisor $1$. Suppose there is $\zeta\in(0,R)$ with $\zeta f'(\zeta)=f(\zeta)$. Then $\zeta$ is the only such number, $b=\zeta^2f''(\zeta)/f(\zeta)$ is positive, and as $n\to\infty$
+**Theorem P5.10.9 (large powers).** Let $f(z)=\sum f_kz^k$ have $f_k\ge0$, $f_0>0$, radius of convergence $R$ and exponents with greatest common divisor $1$. Suppose there is $\zeta\in(0,R)$ with $\zeta f'(\zeta)=f(\zeta)$. Then $\zeta$ is the only such number, $b=\zeta^2f''(\zeta)/f(\zeta)$ is positive, and as $n\to\infty$
 $$[z^n]f(z)^n=\frac{1}{\sqrt{2\pi nb}}\Bigl(\frac{f(\zeta)}{\zeta}\Bigr)^n\bigl(1+o(1)\bigr).$$
 
 Node: none · Lean: not yet stated
 
-The growth rate $f(\zeta)/\zeta$ is the minimum of $f(r)/r$ over $0<r<R$, since $\zeta$ is the saddle radius of $f$ for $n=1$, and the factor $n^{-1/2}$ comes from the Gaussian window. Take $f=(1+z)^2$. The equation $\zeta f'=f$ reads $2\zeta(1+\zeta)=(1+\zeta)^2$, so $\zeta=1$; then $f(\zeta)/\zeta=4$ and $b=\zeta^2f''/f=2/4=\frac12$. The theorem gives $\binom{2n}n\sim4^n/\sqrt{\pi n}$, which is the estimate of Chapter 4. The ratio of the exact value to the estimate is $0.98758$ at $n=10$ and $0.99875$ at $n=100$, which is $1-\frac1{8n}$ to the digits shown.
+The growth rate $f(\zeta)/\zeta$ is the minimum of $f(r)/r$ over $0<r<R$, since $\zeta$ is the saddle radius of $f$ for $n=1$, and the factor $n^{-1/2}$ comes from the Gaussian window. Take $f=(1+z)^2$. The equation $\zeta f'=f$ reads $2\zeta(1+\zeta)=(1+\zeta)^2$, so $\zeta=1$; then $f(\zeta)/\zeta=4$ and $b=\zeta^2f''/f=2/4=\frac12$. The theorem gives $\binom{2n}n\sim4^n/\sqrt{\pi n}$, which is the estimate of Chapter 4. The ratio of the exact value to the estimate is $0.98758$ at $n=10$ and $0.99875$ at $n=100$, close to $1-\frac1{8n}$, which is $0.98750$ and $0.99875$; Exercise 7 finds this correction from the integral.
 
 For $f=1+z+z^2$ the equation $\zeta f'=f$ gives $\zeta+2\zeta^2=1+\zeta+\zeta^2$, so $\zeta=1$, $f(\zeta)=3$ and $b=2/3$. The central trinomial coefficient $[z^n](1+z+z^2)^n$ is $\sim3^n/\sqrt{4\pi n/3}$. At $n=10$ the coefficient is $8953$ and the estimate is $9123.6$, and at $n=100$ the ratio is $0.998125=1-\frac3{16n}$. For $f=1/(1-z)$ one finds $\zeta=\frac12$, $f(\zeta)/\zeta=4$ and $b=2$, so $[z^n](1-z)^{-n}=\binom{2n-1}n\sim4^n/\sqrt{4\pi n}$, half of the central binomial coefficient, as it should be.
 
 The hypotheses are all used. If $f=1+z$, then $a(r)=\frac r{1+r}<1$ for every $r$, no $\zeta$ exists, and $[z^n](1+z)^n=1$ has no estimate of the form $c^n/\sqrt n$. If $f=1+z^2$, the exponents have the divisor $2$ and the estimate fails by the factor $2$. In this case $\zeta=1$, $f(\zeta)/\zeta=2$, $b=1$, and the formula gives $2^n/\sqrt{2\pi n}$; the true coefficient is $[z^n](1+z^2)^n=\binom n{n/2}$ for even $n$, which is twice that in the limit (the ratio is $1.9950$ at $n=100$), and $0$ for odd $n$.
 
-For $f=e^z$ the equation gives $\zeta=1$, $f(\zeta)/\zeta=e$ and $b=1$, so $[z^n]e^{nz}=n^n/n!\sim e^n/\sqrt{2\pi n}$, and Stirling's formula appears a second time, now with a fixed circle. It is the first form of the formula with $z$ replaced by $nz$.
+For $f=e^z$ the equation gives $\zeta=1$, $f(\zeta)/\zeta=e$ and $b=1$, so $[z^n]e^{nz}=n^n/n!\sim e^n/\sqrt{2\pi n}$, and Stirling's formula appears a second time. In Section 10.1 the circle for $e^z$ had radius $n$; replacing $z$ by $nz$ shrinks it to the fixed radius $1$, and the growth of the radius has turned into the growth of the power.
 
 The function $e^h$ with a polynomial or entire exponent $h$ does not fit this pattern, because the saddle radius moves. A second test covers these functions. It asks for three numbers computed from the coefficients of $h$, namely
 $$B(r)=\sum_kk^2h_kr^k,\qquad M(r)=\sum_kk^3h_kr^k,\qquad D(r,\theta)=\sum_kh_kr^k(1-\cos k\theta).$$
 Here $B$ is the variance of $e^h$, $M$ bounds the third derivative of the exponent along the circle, and $D$ is the depth by which $\ln|e^h|$ falls below its peak at the angle $\theta$.
 
-**Lemma P5.10.11 (a test for $e^{h}$).** Let $h(z)=\sum h_kz^k$ be entire with $h_k\ge0$ and not constant, and let $r_n$ be the saddle radius of $e^h$ for $n$. Suppose that, as $r\to\infty$,
+**Lemma P5.10.10 (a test for $e^{h}$).** Let $h(z)=\sum h_kz^k$ be entire with $h_k\ge0$ and not constant, and let $r_n$ be the saddle radius of $e^h$ for $n$. Suppose that, as $r\to\infty$,
 $$M(r)=o\bigl(B(r)^{5/4}\bigr)\qquad\text{and}\qquad\min_{B(r)^{-5/12}\le|\theta|\le\pi}D(r,\theta)-\tfrac12\ln B(r)\to\infty.$$
 Then the three conditions of the Gaussian estimate hold for $F_n=e^h$ with $\theta_n=B(r_n)^{-5/12}$, and
 $$[z^n]e^{h(z)}=\frac{e^{h(r_n)}}{r_n^{\,n}\sqrt{2\pi B(r_n)}}\bigl(1+o(1)\bigr).$$
@@ -56,7 +56,7 @@ The exponents $5/4$ and $5/12$ have no meaning of their own. The window $\theta_
 
 Stirling's formula carries more than its leading term, and the saddle point integral carries the next term as well. The correction is an exercise in moments of the Gaussian.
 
-**Example P5.10.12.** For $[z^n]e^z$ with $r=n$ the integral $\frac1{2\pi}\int e^{n(e^{i\theta}-1-i\theta)}d\theta$ is, near $\theta=0$,
+**Example P5.10.11.** For $[z^n]e^z$ with $r=n$ the integral $\frac1{2\pi}\int e^{n(e^{i\theta}-1-i\theta)}d\theta$ is, near $\theta=0$,
 $$e^{-n\theta^2/2}\Bigl(1-\frac{in\theta^3}6+\frac{n\theta^4}{24}-\frac{n^2\theta^6}{72}+\cdots\Bigr),$$
 where the cubic term in the exponent has been expanded and its square contributes $\frac12(\frac{-in\theta^3}6)^2=-\frac{n^2\theta^6}{72}$. The Gaussian density with variance $1/n$ has the moments $\langle\theta^4\rangle=3/n^2$ and $\langle\theta^6\rangle=15/n^3$, and the odd terms integrate to $0$. The correction is therefore $\frac n{24}\cdot\frac3{n^2}-\frac{n^2}{72}\cdot\frac{15}{n^3}=\frac1{8n}-\frac5{24n}=-\frac1{12n}$, so
 $$\frac1{n!}=\frac{e^n}{n^n\sqrt{2\pi n}}\Bigl(1-\frac1{12n}+O(n^{-2})\Bigr).$$
@@ -86,7 +86,7 @@ For $m=2$ this is $4^n/\sqrt{\pi n}$ again, and for $m=3$ it is $\sqrt{\frac{3}{
 
 The next example shows the method on a function with a singularity. For $f=1/(1-z-z^2)$ one has $a(r)=\frac{r(1+2r)}{1-r-r^2}$, so $a=1$ gives $3\zeta^2+2\zeta=1$ and $\zeta=\frac13$, which is inside the disc of convergence $|z|<\frac{\sqrt5-1}2=0.618$. Then $f(\zeta)=\frac95$, the growth rate is $\frac{27}5$, and $b=\zeta^2f''(\zeta)/f(\zeta)=\frac{12}5$. So $[z^n](1-z-z^2)^{-n}\sim\bigl(\frac{27}5\bigr)^n/\sqrt{4.8\pi n}$, and the exact coefficient divided by this is $0.98324$ at $n=10$ and $0.99832$ at $n=100$. The coefficients of $f$ are Fibonacci numbers, $1/(1-z-z^2)=\sum F_{k+1}z^k$, and the exponents $0,1,2,\ldots$ all occur, so the theorem applies.
 
-The nearest singularity of $f$ is at $0.618$ and the saddle point is at $\frac13$, well inside, which is what the method needs: the saddle point of a large power lies inside the disc of convergence whenever $a$ takes the value $1$ there, and the singularities then play no role in the leading term.
+The nearest singularity of $f$ is at $0.618$ and the saddle point is at $\frac13$, well inside. Compare Example P5.10.6, where the saddle radius $\frac n{n+1}$ crept up to the pole as $n$ grew and spoiled the estimate. In a large power the saddle radius does not move, so a singularity outside it stays at a fixed distance, and it plays no role in the leading term.
 
 ### Exercises
 
@@ -100,7 +100,7 @@ Exercises 1, 2 and 8 apply the theorem, and Exercise 3 proves a weighted form of
 6. [M30] Show that the test for $e^h$ applies to $h(z)=z^2+z^3$, which has no linear term, and compute the resulting estimate of $[z^{40}]e^{z^2+z^3}$.
 7. [M26] Prove that $\binom{2n}n=\frac1{2\pi}\int_{-\pi}^{\pi}\bigl(2\cos\frac\theta2\bigr)^{2n}d\theta$. Expand $2n\ln\cos\frac\theta2$ to the fourth order and find the relative correction $-\frac1{8n}$ of the central binomial coefficient by moments.
 8. [M24] The saddle point may be irrational and the growth rate still exact. For $f=1+z+\frac12z^2$ find $\zeta$, $f(\zeta)/\zeta$ and $b$ in closed form, and compare the estimate of $[z^n]f^n$ with the exact value at $n=10$ and $n=100$.
-9. [M30] Let $f$ satisfy the hypotheses of the theorem except that $\zeta f'(\zeta)=\alpha f(\zeta)$ with $0<\alpha$, and let $\alpha n$ be an integer. Prove $[z^{\alpha n}]f^n\sim\dfrac{(f(\zeta)\zeta^{-\alpha})^n}{\sqrt{2\pi nb}}$ with $b=\zeta a'(\zeta)$, and deduce $\binom n{\alpha n}\sim\dfrac{\alpha^{-\alpha n}(1-\alpha)^{-(1-\alpha)n}}{\sqrt{2\pi n\alpha(1-\alpha)}}$.
+9. [M30] Let $f$ satisfy the hypotheses of the theorem except that $\zeta f'(\zeta)=\alpha f(\zeta)$ with $0<\alpha$, and let $n\to\infty$ through the integers for which $\alpha n$ is an integer. Prove $[z^{\alpha n}]f^n\sim\dfrac{(f(\zeta)\zeta^{-\alpha})^n}{\sqrt{2\pi nb}}$ with $b=\zeta a'(\zeta)$, and deduce for $0<\alpha<1$ that $\binom n{\alpha n}\sim\dfrac{\alpha^{-\alpha n}(1-\alpha)^{-(1-\alpha)n}}{\sqrt{2\pi n\alpha(1-\alpha)}}$.
 
 ### Lean
 
@@ -108,4 +108,4 @@ Nothing in the project or in Mathlib states a saddle point estimate, so the theo
 
 ### Notes and history
 
-The conditions that make a Gaussian estimate hold for $e^h$ are Hayman's, and Hayman called a function with such properties admissible. His own conditions concern the behavior of $f(re^{i\theta})$ near $\theta=0$ and away from it, and the third-derivative condition used here implies them in each example of this chapter. The saddle point estimate of $[z^n]f^n$ with a fixed circle appears in the theory of large deviations as the local limit theorem for sums of independent variables, with the weights $f_kr^k/f(r)$ as the law of each summand.
+Hayman's paper of 1956 gave general conditions under which the Gaussian estimate holds for a function with nonnegative coefficients, and he called the functions that meet them admissible. His conditions ask for Gaussian behavior of $f(re^{i\theta})$ near $\theta=0$ and for smallness away from it, as here, and the functions $e^h$ of this chapter are admissible in his sense; the test for $e^h$ given above is a simpler sufficient condition, enough for the examples. The estimate of $[z^n]f^n$ with a fixed circle is, in the language of probability, the local limit theorem for a sum of $n$ independent variables, each with the law $f_k\zeta^k/f(\zeta)$, whose mean is $1$ at the saddle radius.

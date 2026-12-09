@@ -3,7 +3,7 @@ title: Saddle points and the Gaussian estimate
 follows: "5.1.2"
 sources: [Knu98, FlSe09, dBr81, GrKn90]
 reads_with: [FlSe09:B.4, dBr81:6, GrKn90:3]
-requires: [P2, P3, P5.4, P5.5, P5.8]
+requires: [P2, P3, P5.4, P5.7]
 level: prereq
 kind: prereq
 status: drafted
@@ -14,20 +14,15 @@ reviewed_by: []
 
 ### Statement
 
-Take the series $e^z=\sum z^k/k!$. Its coefficient of $z^n$ is $1/n!$, and no singularity says anything about it, because there is none. The information is in the size of the function on circles, and the integral that turns the size of a function on a circle into a coefficient is Cauchy's. For a power series it can be proved in two lines, so the proof is given here instead of quoted.
-
-**Lemma P5.10.1 (the coefficient integral).** Let $f(z)=\sum_{k\ge0}f_kz^k$ converge for $|z|<R$. For $0<r<R$ and every integer $n\ge0$,
-$$f_n=\frac1{2\pi r^n}\int_{-\pi}^{\pi}f(re^{i\theta})\,e^{-in\theta}\,d\theta.$$
-
-Node: none · Lean: not yet stated
-
-The formula is Cauchy's formula $f_n=\frac1{2\pi i}\oint f(z)z^{-n-1}\,dz$ of Chapter 8 on the circle $z=re^{i\theta}$, where $dz=iz\,d\theta$. For $f(z)=(1+z)^2$ and $n=1$ the integrand is $(1+2re^{i\theta}+r^2e^{2i\theta})e^{-i\theta}$, only the middle term has a nonzero mean, and the right side is $\frac1{2\pi r}\cdot2\pi\cdot2r=2$ for every $r$. For $f=e^z$ with $r=1$ the imaginary part of the integral vanishes by symmetry, and $f_1=1$ becomes $\frac1{2\pi}\int_{-\pi}^{\pi}e^{\cos\theta}\cos(\sin\theta-\theta)\,d\theta=1$.
+Take the series $e^z=\sum z^k/k!$. Its coefficient of $z^n$ is $1/n!$, and no singularity says anything about it, because there is none. The information is in the size of the function on circles, and the coefficient formula, Theorem P5.7.88, turns that size into a coefficient. For $f(z)=\sum_{k\ge0}f_kz^k$ convergent in $|z|<R$, for $0<r<R$ and every integer $n\ge0$, it reads
+$$f_n=\frac1{2\pi r^n}\int_{-\pi}^{\pi}f(re^{i\theta})\,e^{-in\theta}\,d\theta,$$
+where the interval $[0,2\pi]$ of that theorem has been moved to $[-\pi,\pi]$, which changes nothing because the integrand has period $2\pi$. The symmetric interval puts the point $z=r$ in the middle, and the integrand will turn out to be concentrated near that point. For $f(z)=(1+z)^2$ and $n=1$ the integrand is $(1+2re^{i\theta}+r^2e^{2i\theta})e^{-i\theta}$, only the middle term has a nonzero mean, and the right side is $\frac1{2\pi r}\cdot2\pi\cdot2r=2$ for every $r$. For $f=e^z$ with $r=1$ the imaginary part of the integral vanishes by symmetry, and $f_1=1$ becomes $\frac1{2\pi}\int_{-\pi}^{\pi}e^{\cos\theta}\cos(\sin\theta-\theta)\,d\theta=1$.
 
 The radius $r$ is free, and the whole method is a way of choosing it. Two facts guide the choice. If the coefficients are nonnegative, then $|f(re^{i\theta})|\le f(r)$, so no point of the circle gives more than $f(r)$, and the point $\theta=0$ gives exactly that. And the phase $e^{-in\theta}$ makes the integrand oscillate, so only a thin neighbourhood of $\theta=0$ can contribute much; how thin depends on $r$, and the right $r$ is the one that makes the oscillation cancel to first order.
 
 Both facts are statements about a probability distribution that every series with nonnegative coefficients carries. The weights $f_kr^k/f(r)$ add up to $1$, and the radius that is wanted is the one at which this distribution has mean $n$.
 
-**Definition P5.10.2 (the saddle radius).** Let $f(z)=\sum f_kz^k$ have $f_k\ge0$, not all zero, and radius of convergence $R$. For $0<r<R$ put
+**Definition P5.10.1 (the saddle radius).** Let $f(z)=\sum f_kz^k$ have $f_k\ge0$, not all zero, and radius of convergence $R$. For $0<r<R$ put
 $$a(r)=\frac{rf'(r)}{f(r)},\qquad b(r)=r\,a'(r).$$
 A number $r\in(0,R)$ with $a(r)=n$ is a saddle radius of $f$ for $n$.
 
@@ -37,17 +32,17 @@ For $f=e^z$ one finds $a(r)=r$ and $b(r)=r$, so the saddle radius for $n$ is $r=
 
 The names $a$ and $b$ stand for the mean and the variance, and the next lemma says so.
 
-**Lemma P5.10.3 (a saddle radius is a mean).** Let $f$ be as in the Definition and put $p_k(r)=f_kr^k/f(r)$ for $0<r<R$. Then $\sum_kp_k(r)=1$, and
+**Lemma P5.10.2 (a saddle radius is a mean).** Let $f$ be as in the Definition and put $p_k(r)=f_kr^k/f(r)$ for $0<r<R$. Then $\sum_kp_k(r)=1$, and
 $$a(r)=\sum_kk\,p_k(r),\qquad b(r)=\sum_k\bigl(k-a(r)\bigr)^2p_k(r).$$
 So $a$ and $b$ are the mean and the variance of the distribution $p_k(r)$. If $f$ has two nonzero coefficients, then $b(r)>0$ and $a$ is strictly increasing on $(0,R)$. If $R=\infty$, $f_0>0$ and $f$ is not a polynomial, then $a$ maps $(0,\infty)$ onto $(0,\infty)$, so that each $n>0$ has exactly one saddle radius.
 
 Node: none · Lean: not yet stated
 
-For $f=e^z$ the distribution is the Poisson law with mean $r$, whose variance is also $r$. For $f=1/(1-z)$ it is the geometric law $p_k=(1-r)r^k$, whose mean is $\frac r{1-r}$ and whose variance is $\frac r{(1-r)^2}$; both agree with $a$ and $rb'$ computed from the definition, and the saddle radius for $n$ is $r=\frac n{n+1}$.
+For $f=e^z$ the distribution is the Poisson law with mean $r$, whose variance is also $r$. For $f=1/(1-z)$ it is the geometric law $p_k=(1-r)r^k$, whose mean is $\frac r{1-r}$ and whose variance is $\frac r{(1-r)^2}$; both agree with $a$ and $b=ra'$ computed from the definition, and the saddle radius for $n$ is $r=\frac n{n+1}$.
 
 The mean and the variance give the best bound for the coefficient that the radius can give, and they say why it is the best.
 
-**Theorem P5.10.4 (the saddle point bound).** Let $f$ have nonnegative coefficients and two nonzero ones at least. For every $r\in(0,R)$ and every $n\ge0$,
+**Theorem P5.10.3 (the saddle point bound).** Let $f$ have nonnegative coefficients and two nonzero ones at least. For every $r\in(0,R)$ and every $n\ge0$,
 $$f_n\le\frac{f(r)}{r^n}.$$
 The function $r\mapsto f(r)/r^n$ has at most one minimum on $(0,R)$, and it is attained exactly at the saddle radius for $n$ when there is one.
 
@@ -57,7 +52,7 @@ Take $f=e^z$, $n=10$, where $1/10!=2.7557\cdot10^{-7}$. The bound $e^r/r^{10}$ i
 
 The name has a reason. The function $F(z)=f(z)z^{-n}$ is analytic in $0<|z|<R$, so $|F|$ has neither a local maximum nor a local minimum there, and a critical point of $F$ is a saddle of the surface $|F|$. At the saddle radius the modulus is smallest along the real axis, by the theorem, and largest along the circle, by $|f(re^{i\theta})|\le f(r)$. The circle goes over the pass: the modulus rises to its peak at the saddle and falls away on both sides, so the mass of the integral sits near one point. When the integrand has this shape the coefficient is a Gaussian integral.
 
-**Theorem P5.10.5 (the Gaussian estimate).** For $n=1,2,\ldots$ let $F_n(z)=\sum_kF_{n,k}z^k$ have nonnegative coefficients and radius of convergence $R_n$, and let $r_n\in(0,R_n)$ be a saddle radius of $F_n$ for $n$. Write $b_n=b_{F_n}(r_n)$ and assume $b_n>0$. Suppose there are numbers $\theta_n\in(0,\pi]$ with the following three properties.
+**Theorem P5.10.4 (the Gaussian estimate).** For $n=1,2,\ldots$ let $F_n(z)=\sum_kF_{n,k}z^k$ have nonnegative coefficients and radius of convergence $R_n$, and let $r_n\in(0,R_n)$ be a saddle radius of $F_n$ for $n$. Write $b_n=b_{F_n}(r_n)$ and assume $b_n>0$. Suppose there are numbers $\theta_n\in(0,\pi]$ with the following three properties.
 
 1. $b_n\theta_n^2\to\infty$.
 2. $F_n(r_ne^{i\theta})\ne0$ for $|\theta|\le\theta_n$, and if $g_n(\theta)$ is the continuous logarithm of $F_n(r_ne^{i\theta})$ on $|\theta|\le\theta_n$ that is real at $\theta=0$, then $M_n=\max_{|\theta|\le\theta_n}|g_n'''(\theta)|$ satisfies $M_n\theta_n^3\to0$.
@@ -70,29 +65,29 @@ Node: none · Lean: not yet stated
 
 For a single function, $F_n=f$ for all $n$ and the theorem reads $f_n\sim f(r_n)r_n^{-n}/\sqrt{2\pi b(r_n)}$. The three conditions say, in order, that the Gaussian window is wide compared with its own width, that inside the window the exponent is a quadratic up to a small error, and that outside the window the integrand is negligible. In the language of the Lemma, the estimate says that $\Pr(K=n)\sim1/\sqrt{2\pi\operatorname{Var}K}$ for a variable $K$ with mean $n$: the mass at the mean of a smooth distribution is the height of its Gaussian.
 
+The index $n$ does two jobs in the theorem: it numbers the functions, and it is the exponent of the coefficient. The proof never uses that the two are the same, and it works for each index separately, with limits taken only at the end. So the theorem holds for any sequence of indices: if $F_j$ has a saddle radius $r_j$ for an integer $n_j$, and the three conditions hold as $j\to\infty$ with $b_j=b_{F_j}(r_j)$, then $[z^{n_j}]F_j=F_j(r_j)\,r_j^{-n_j}(2\pi b_j)^{-1/2}(1+o(1))$. This form handles the coefficients $[z^{\alpha j}]f^j$ of Exercise 10.2-9, and the estimates along the even $n$ only, where the odd coefficients vanish.
+
 The conditions hold for $e^z$, and the estimate is then Stirling's formula; the three conditions are checked in the Examples below. They can also fail, and the failures are instructive.
 
-**Example P5.10.6.** The function $e^{z^2}$ has $a(r)=2r^2$ and $b(r)=ra'(r)=4r^2$, so the saddle radius for $n$ is $r=\sqrt{n/2}$ and $b=2n$. The Gaussian formula gives $e^{n/2}\,(n/2)^{-n/2}/\sqrt{4\pi n}$. For $n=2m$ the true coefficient is $1/m!$, and by Stirling's formula $1/m!\sim e^m m^{-m}/\sqrt{2\pi m}$, which is twice the formula; for odd $n$ the coefficient is $0$. At $n=100$ the ratio of the true coefficient to the estimate is $1.9967$, and at $n=101$ it is $0$. Condition 3 fails, because $|e^{z^2}|$ takes the value $f(r)$ at $z=-r$ as well as at $z=r$: the circle has two peaks of equal height, and the factor $e^{-in\theta}=\pm1$ at the second peak makes the two contributions add for even $n$ and cancel for odd $n$.
+**Example P5.10.5.** The function $e^{z^2}$ has $a(r)=2r^2$ and $b(r)=ra'(r)=4r^2$, so the saddle radius for $n$ is $r=\sqrt{n/2}$ and $b=2n$. The Gaussian formula gives $e^{n/2}\,(n/2)^{-n/2}/\sqrt{4\pi n}$. For $n=2m$ the true coefficient is $1/m!$, and by Stirling's formula $1/m!\sim e^m m^{-m}/\sqrt{2\pi m}$, which is twice the formula; for odd $n$ the coefficient is $0$. At $n=100$ the ratio of the true coefficient to the estimate is $1.9967$, and at $n=101$ it is $0$. Condition 3 fails, because $|e^{z^2}|$ takes the value $f(r)$ at $z=-r$ as well as at $z=r$: the circle has two peaks of equal height, and the factor $e^{-in\theta}=\pm1$ at the second peak makes the two contributions add for even $n$ and cancel for odd $n$.
 
-**Example P5.10.7.** For $f=1/(1-z)$ the saddle radius for $n$ is $r=\frac n{n+1}$, and $b=n(n+1)$. Then $f(r)r^{-n}=(n+1)(1+\frac1n)^n$, and the Gaussian formula gives $(1+\frac1n)^n\sqrt{\frac{n+1}{2\pi n}}\to\frac e{\sqrt{2\pi}}=1.0844$, whereas the coefficient is $1$. The estimate is wrong by a constant factor, and the reason is that conditions 1 and 2 cannot both hold. For $g(\theta)=-\ln(1-re^{i\theta})$ one has $|g'''(0)|=\frac{r(1+r)}{(1-r)^3}\approx2n^3$, so condition 2 needs $\theta_n\ll1/n$, while condition 1 needs $\theta_n\gg b_n^{-1/2}\approx1/n$. The pole at $z=1$ is at distance $1/(n+1)$ from the saddle point, which is as close as the width of the Gaussian window itself.
+**Example P5.10.6.** For $f=1/(1-z)$ the saddle radius for $n$ is $r=\frac n{n+1}$, and $b=n(n+1)$. Then $f(r)r^{-n}=(n+1)(1+\frac1n)^n$, and the Gaussian formula gives $(1+\frac1n)^n\sqrt{\frac{n+1}{2\pi n}}\to\frac e{\sqrt{2\pi}}=1.0844$, whereas the coefficient is $1$. The estimate is wrong by a constant factor, and the reason is that conditions 1 and 2 cannot both hold. For $g(\theta)=-\ln(1-re^{i\theta})$ one has $|g'''(0)|=\frac{r(1+r)}{(1-r)^3}\approx2n^3$, so condition 2 needs $\theta_n\ll1/n$, while condition 1 needs $\theta_n\gg b_n^{-1/2}\approx1/n$. The pole at $z=1$ is at distance $1/(n+1)$ from the saddle point, which is as close as the width of the Gaussian window itself.
 
 These two examples show what to look for. Periodicity of the exponents defeats condition 3, and a singularity near the saddle point defeats conditions 1 and 2. The next section proves that for large powers $[z^n]f^n$ neither happens when $f$ has nonnegative coefficients and the exponents are coprime.
 
 ### Proof
 
-The proof of the lemma on the coefficient integral is a termwise integration, the lemma on the mean is a differentiation of the weights, the bound is convexity in $\ln r$, and the Gaussian estimate is the Laplace method on the circle with a third-order Taylor remainder.
-
-*Proof of the Lemma (the coefficient integral).* For $r<R$ the series $\sum f_kr^ke^{ik\theta}$ converges uniformly in $\theta$, because $\sum f_kr^k$ converges absolutely. So $f(re^{i\theta})e^{-in\theta}=\sum_kf_kr^ke^{i(k-n)\theta}$ can be integrated term by term over $[-\pi,\pi]$. Since $\int_{-\pi}^{\pi}e^{im\theta}d\theta$ is $2\pi$ for $m=0$ and $0$ for every other integer $m$, only the term $k=n$ survives, and it gives $2\pi f_nr^n$. $\square$
+The lemma on the mean is a differentiation of the weights, the bound is convexity in $\ln r$, and the Gaussian estimate is the Laplace method on the circle with a third-order Taylor remainder.
 
 *Proof of the Lemma (a saddle radius is a mean).* The weights are nonnegative and add to $f(r)/f(r)=1$. Inside the disc of convergence a power series can be differentiated termwise, so $rf'(r)=\sum kf_kr^k$, and dividing by $f(r)$ gives $a=\sum kp_k$. Differentiating $p_k=f_kr^k/f(r)$ gives $rp_k'=kp_k-p_k\,rf'/f=(k-a)p_k$. Hence
 $$b=ra'=\sum_kk\,rp_k'=\sum_kk(k-a)p_k=\sum_k(k-a)^2p_k,$$
 because $\sum(k-a)p_k=a-a=0$ allows the subtraction of $a\sum(k-a)p_k$. A sum of squares with nonnegative weights is $0$ only if the whole weight sits at the single point $a$, and two nonzero coefficients put weight on two different integers. So $b>0$, and $a$ is strictly increasing because $a'=b/r>0$.
 
-Now let $R=\infty$, $f_0>0$ and $f$ not a polynomial. As $r\to0$, $p_0=f_0/f(r)\to1$, so $a(r)=\sum kp_k\to0$. For each $m$ the polynomial $\sum_{k<m}f_kr^k$ is $o(f(r))$ as $r\to\infty$, since $f$ has infinitely many nonzero coefficients and so $f(r)/r^m\to\infty$ for every $m$; hence $\Pr(K\ge m)\to1$, and $a(r)\ge m\Pr(K\ge m)$ gives $\liminf a(r)\ge m$ for every $m$. So $a$ is a continuous increasing function from $(0,\infty)$ onto $(0,\infty)$. $\square$
+Now let $R=\infty$, $f_0>0$ and $f$ not a polynomial. As $r\to0$, $p_0=f_0/f(r)\to1$, so $a(r)=rf'(r)/f(r)\to0$. Let $K$ be a random variable with $\Pr(K=k)=p_k(r)$. For each $m$ the polynomial $\sum_{k<m}f_kr^k$ is $o(f(r))$ as $r\to\infty$, since $f$ has infinitely many nonzero coefficients and so $f(r)/r^m\to\infty$ for every $m$; hence $\Pr(K\ge m)\to1$, and $a(r)\ge m\Pr(K\ge m)$ gives $\liminf a(r)\ge m$ for every $m$. So $a$ is a continuous increasing function from $(0,\infty)$ onto $(0,\infty)$. $\square$
 
 *Proof of the Theorem (the saddle point bound).* The series $f(r)=\sum f_kr^k$ has nonnegative terms, so each term is at most the sum, $f_nr^n\le f(r)$. For the second statement put $r=e^s$ and $\varphi(s)=\ln f(e^s)-ns$. Then $\varphi'(s)=a(e^s)-n$ and $\varphi''(s)=e^sa'(e^s)=b(e^s)>0$. So $\varphi$ is strictly convex, and it has at most one minimum, which is where $\varphi'=0$, that is, where $a(r)=n$. Since $\varphi$ is convex and $\varphi'=0$ there, the point is the global minimum of $\varphi$, and $f(r)/r^n=e^{\varphi}$. $\square$
 
-*Proof of the Theorem (the Gaussian estimate).* Fix $n$ and drop the index. By the Lemma on the coefficient integral,
+*Proof of the Theorem (the Gaussian estimate).* Fix $n$ and drop the index. By the coefficient formula,
 $$[z^n]F=\frac{F(r)}{2\pi r^n}\bigl(I_1+I_2\bigr),\qquad I_1=\int_{|\theta|\le\theta_n}\frac{F(re^{i\theta})}{F(r)}e^{-in\theta}d\theta,$$
 and $I_2$ is the same integral over $\theta_n<|\theta|\le\pi$. By condition 3, $|I_2|\le2\pi\max|F(re^{i\theta})|/F(r)=o(b^{-1/2})$.
 
@@ -102,7 +97,7 @@ The linear term is exactly $in\theta$, and it cancels the factor $e^{-in\theta}$
 $$I_1=\int_{|\theta|\le\theta_n}e^{-b\theta^2/2}\,e^{\varepsilon(\theta)}\,d\theta.$$
 For $\delta\le1$ one has $|e^{\varepsilon}-1|\le e^{\delta}-1\le(e-1)\delta\le2\delta$, by the convexity of $e^x$ on $[0,1]$. Therefore
 $$I_1=(1+O(\delta))\int_{|\theta|\le\theta_n}e^{-b\theta^2/2}\,d\theta.$$
-The Gaussian integral over the whole line is $\sqrt{2\pi/b}$, and the tail is small: with $x=\sqrt b\,\theta_n$ and $\int_x^\infty e^{-t^2/2}dt\le\int_x^\infty\frac tx e^{-t^2/2}dt=\frac{e^{-x^2/2}}x$,
+The Gaussian integral over the whole line is $\sqrt{2\pi/b}$, by Example P5.4.20 and the substitution $s=\theta\sqrt{b/2}$, and the tail is small: with $x=\sqrt b\,\theta_n$ and $\int_x^\infty e^{-t^2/2}dt\le\int_x^\infty\frac tx e^{-t^2/2}dt=\frac{e^{-x^2/2}}x$,
 $$\int_{|\theta|\le\theta_n}e^{-b\theta^2/2}d\theta=\sqrt{\frac{2\pi}b}\Bigl(1-O\bigl(\tfrac{e^{-x^2/2}}{x}\bigr)\Bigr)=\sqrt{\frac{2\pi}b}\,(1+o(1)),$$
 because $x^2=b\theta_n^2\to\infty$ by condition 1. So $I_1=\sqrt{2\pi/b}\,(1+o(1))$, and $I_1+I_2=\sqrt{2\pi/b}\,(1+o(1))$, since $I_2=o(b^{-1/2})$. Multiplying by $F(r)/(2\pi r^n)$ gives the claim. $\square$
 
@@ -112,13 +107,13 @@ Now the checks promised above. For $f=e^z$ take $r_n=n$, $b_n=n$ and $\theta_n=n
 
 The three conditions were checked for $e^z$ at the end of the proof, and the theorem gives
 $$\frac1{n!}=\frac{e^n}{n^n\sqrt{2\pi n}}\bigl(1+o(1)\bigr),$$
-which is Stirling's formula, with the constant $\sqrt{2\pi}$ now coming from the Gaussian integral, not from Wallis' product. The ratio of the exact coefficient to the estimate is $0.99170$ at $n=10$, $0.99584$ at $n=20$ and $0.99917$ at $n=100$, which are $1-\frac1{12n}$ to the digits shown, so the error is exactly the one that Stirling's series of Chapter 4 predicts. It decays like $1/n$, and that is the speed that the proof explains: the cubic and quartic terms of the exponent contribute at relative order $1/n$.
+which is Stirling's formula, with the constant $\sqrt{2\pi}$ now coming from the Gaussian integral, not from Wallis' product. The ratio of the exact coefficient to the estimate is $0.99170$ at $n=10$, $0.99584$ at $n=20$ and $0.99917$ at $n=100$, against $1-\frac1{12n}=0.99167$, $0.99583$ and $0.99917$. The two rows differ by about $\frac1{288n^2}$, so the error is the one that Stirling's series of Chapter 4 predicts, $e^{-\mu(n)}=1-\frac1{12n}+O(n^{-2})$. It decays like $1/n$, and that is the speed that the proof explains: the cubic and quartic terms of the exponent contribute at relative order $1/n$.
 
 The distribution view gives a second reading of the same computation. For the Poisson law with mean $n$ the probability of the value $n$ is $e^{-n}n^n/n!$, and the theorem says that it is $\sim1/\sqrt{2\pi n}$. At $n=100$ the exact probability is $0.039861$ against $1/\sqrt{200\pi}=0.039894$. A Poisson variable of large mean is close to a Gaussian, so the probability of its exact mean is the height of the Gaussian density at its center times the spacing $1$ of the values.
 
 The next example shows that the radius must be the saddle radius to the accuracy of the Gaussian width, and no more.
 
-**Example P5.10.8.** For $f=e^z$ and $r=n+d$ the linear term of the exponent is $id\theta$ and not $0$. The same proof gives $[z^n]e^z\approx\frac{e^r}{r^n\sqrt{2\pi r}}\,e^{-d^2/(2r)}$ for $d=O(\sqrt n)$, a Gaussian in the distance from the saddle point (Exercise 8). At $n=10000$ and $d=\sqrt n=100$ the formula, multiplied by $n!$, is $0.99668$, and at $d=2\sqrt n$ it is $1.00305$. A radius off by a few times $\sqrt n$ in $n$ therefore still gives the right order of magnitude, with a factor $e^{-d^2/2n}$ to correct, and the saddle radius makes the factor $1$.
+**Example P5.10.7.** For $f=e^z$ and $r=n+d$ the linear term of the exponent is $id\theta$ and not $0$. The same proof gives $[z^n]e^z\approx\frac{e^r}{r^n\sqrt{2\pi r}}\,e^{-d^2/(2r)}$ for $d=O(\sqrt n)$, a Gaussian in the distance from the saddle point (Exercise 8). At $n=10000$ and $d=\sqrt n=100$ the formula, multiplied by $n!$, is $0.99668$, and at $d=2\sqrt n$ it is $1.00305$. A radius off by a few times $\sqrt n$ in $n$ therefore still gives the right order of magnitude, with a factor $e^{-d^2/2n}$ to correct, and the saddle radius makes the factor $1$.
 
 ### Exercises
 
