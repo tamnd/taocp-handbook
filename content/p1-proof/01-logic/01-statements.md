@@ -36,7 +36,7 @@ A connective must fix the truth value of the compound from the truth values of i
 
 Lean: `Not`, `And` (written `∧`), `Or` (`∨`), implication as the arrow `→`, and `Iff` (`↔`) (Lean core).
 
-**Example P1.1.5.** Let $P$ be "$5 > 3$" (true) and $Q$ be "$5$ is even" (false). Reading the table row TF gives $P \wedge Q$ false, $P \vee Q$ true and $P \to Q$ false, while the reversed implication $Q \to P$ is true, because its hypothesis is false. The statement $\neg Q$ is T, so $P \wedge \neg Q$ is T.
+**Example P1.1.5.** Let $P$ be "$5 > 3$" (true) and $Q$ be "$5$ is even" (false). Row TF of the table gives $P \wedge Q$ false, $P \vee Q$ true and $P \to Q$ false, while the reversed implication $Q \to P$ is true, because its hypothesis is false. So one pair of statements gives an implication and its converse opposite truth values. The statement $\neg Q$ is T, so $P \wedge \neg Q$ is T.
 
 **Example P1.1.6.** In daily speech "or" often means "one or the other, but not both". The connective $\vee$ does not: it is the *inclusive* or, true also when both parts are true, so "$3 < 5$ or $4 < 6$" is true. The exclusive or $P \oplus Q$ is the statement $(P \vee Q) \wedge \neg (P \wedge Q)$, and it is true exactly when $P$ and $Q$ have different truth values.
 
@@ -46,9 +46,9 @@ Proofs constantly turn an implication around, so the three statements that can b
 
 **Example P1.1.8.** Take "if $n$ is divisible by $4$, then $n$ is even". Its converse is "if $n$ is even, then $n$ is divisible by $4$", and its contrapositive is "if $n$ is odd, then $n$ is not divisible by $4$". The original and the contrapositive are true for every integer $n$. The converse is false: $n = 6$ is even and $4 \nmid 6$. So one true implication can have a false converse, and a proof must never swap the two.
 
-**Example P1.1.9.** Take "if $x > 2$, then $x^2 > 4$" for real $x$. The contrapositive is "if $x^2 \le 4$, then $x \le 2$", which is true. The converse is "if $x^2 > 4$, then $x > 2$", which is false for $x = -3$.
+**Example P1.1.9.** Take "if $x > 2$, then $x^2 > 4$" for real $x$. The contrapositive is "if $x^2 \le 4$, then $x \le 2$", which is true. The converse is "if $x^2 > 4$, then $x > 2$", which is false for $x = -3$. Again the contrapositive, and not the converse, is the statement that can stand in for the original.
 
-Rules 1 to 4 below let a proof replace $P \to Q$ by a statement of another shape, and rule 5 warns against the one replacement that is not allowed.
+The examples show that an implication, its contrapositive and its converse behave differently. The next theorem says exactly how: rules 1 to 4 let a proof replace $P \to Q$ by a statement of another shape, and rule 5 warns against the one replacement that is not allowed.
 
 **Theorem P1.1.10 (the implication).** For all statements $P$ and $Q$:
 
@@ -60,9 +60,19 @@ Rules 1 to 4 below let a proof replace $P \to Q$ by a statement of another shape
 
 Lean: `imp_iff_not_or` (rule 1), `not_imp_not` (rule 2), `Classical.not_imp` or `not_imp` (rule 3) and `iff_def` (rule 4); each is in Mathlib or Lean core.
 
-*Proof.* The truth value of a statement built from $P$ and $Q$ is fixed by the values of $P$ and $Q$, so four rows settle everything, and the proof compares columns. Rule 1: in the rows TT, TF, FT, FF the statement $P \to Q$ is T, F, T, T, while $\neg P \vee Q$ is F or T, F or F, T or T, T or F, that is T, F, T, T. The two columns agree. Rule 2: in the four rows the pair $(\neg Q, \neg P)$ is (F, F), (T, F), (F, T), (T, T), so $\neg Q \to \neg P$ is T, F, T, T, and again the columns agree. Rule 3: $\neg(P \to Q)$ is F, T, F, F in the four rows, and so is $P \wedge \neg Q$. Rule 4: $(P \to Q) \wedge (Q \to P)$ is T, F, F, T, which is the column of $P \leftrightarrow Q$. Rule 5 needs only one row where the two differ: for $P$ = F and $Q$ = T the implication $P \to Q$ is T and the converse $Q \to P$ is F. $\square$
+*Proof.* The truth value of a statement built from $P$ and $Q$ is fixed by the values of $P$ and $Q$, so four rows settle everything, and each rule is a comparison of two columns. Take the rows in the order TT, TF, FT, FF.
 
-**Example P1.1.11.** Rule 3 says how to deny an implication: the denial of "if $n$ is prime, then $n$ is odd" is "$n$ is prime and $n$ is even". The number $n = 2$ makes the denial true, so $n = 2$ is a counterexample and the implication is false.
+Rule 1. The statement $P \to Q$ is T, F, T, T. The form $\neg P \vee Q$ is F or T, F or F, T or T, T or F, that is T, F, T, T. The two columns agree.
+
+Rule 2. The pair $(\neg Q, \neg P)$ is (F, F), (T, F), (F, T), (T, T), so $\neg Q \to \neg P$ is T, F, T, T, and again the columns agree.
+
+Rule 3. The statement $\neg(P \to Q)$ is F, T, F, F, and so is $P \wedge \neg Q$.
+
+Rule 4. The form $(P \to Q) \wedge (Q \to P)$ is T, F, F, T, which is the column of $P \leftrightarrow Q$.
+
+Rule 5 needs only one row where the two differ, since a claim that something does not always hold is refuted by a single case: for $P$ = F and $Q$ = T the implication $P \to Q$ is T and the converse $Q \to P$ is F. $\square$
+
+**Example P1.1.11.** Rule 3 says how to deny an implication, and a denial tells what a counterexample must look like: the denial of "if $n$ is prime, then $n$ is odd" is "$n$ is prime and $n$ is even". The number $n = 2$ makes the denial true, so $n = 2$ is a counterexample and the implication is false.
 
 **Example P1.1.12.** Rule 1 turns a hypothesis into a case distinction. "If $x \ne 0$ then $x^2 > 0$" says the same as "$x = 0$ or $x^2 > 0$", and the second form is plainly true for every real $x$: either $x = 0$, or $x \ne 0$ and the square is positive.
 
@@ -70,27 +80,27 @@ A statement form that is true in every row is true whatever its parts say, so it
 
 **Definition P1.1.13 (tautology and contradiction).** A statement form is a *tautology* when it is true in every row of its truth table, and a *contradiction* when it is false in every row.
 
-**Example P1.1.14.** $P \vee \neg P$ is a tautology: the row with $P$ = T gives T, and the row with $P$ = F gives T. In the same way $P \wedge \neg P$ is a contradiction.
+**Example P1.1.14.** $P \vee \neg P$ is a tautology: the row with $P$ = T gives T, and the row with $P$ = F gives T, so the form is true whatever $P$ says. In the same way $P \wedge \neg P$ is a contradiction.
 
 **Example P1.1.15.** The form $(P \to Q) \wedge (Q \to R) \to (P \to R)$ has three variables and so eight rows, but a short argument avoids the table. A row can make the whole form false only if $P \to R$ is false, that is $P$ = T and $R$ = F. Then $Q$ is T or F. If $Q$ = T, then $Q \to R$ is F, and if $Q$ = F, then $P \to Q$ is F. In both cases the hypothesis of the whole form is F, so the whole implication is T and the form is a tautology.
 
 ### Proof
 
-Every proof in this section checks all the rows of a table. The method is complete, since a form with $n$ variables has $2^n$ rows and it is a tautology exactly when no row gives F. It is also slow as $n$ grows, which is why the next section replaces the table by laws that change one form into another step by step.
+Every proof in this section checks all the rows of a table, and the method is complete: since a form with $n$ variables has $2^n$ rows and it is a tautology exactly when no row gives F. But it is slow as $n$ grows, which is why the next section replaces the table by laws that change one form into another step by step.
 
 The rows of the implication that surprise a beginner are the two with a false hypothesis, where it is true. The reason lies in what an implication is for. "If $P$ then $Q$" is a promise about the case where $P$ holds, and when $P$ does not hold the promise cannot be broken. Consider "for all $n$, if $n > 3$ then $n^2 > 9$". It must be true at $n = 1$, where the hypothesis is false, or it would not be a statement about all $n$; the table gives exactly that value.
 
 ### Examples
 
-**Example P1.1.16 (a puzzle with a table).** Three people $A$, $B$ and $C$ each say one sentence. $A$ says "$B$ lies", $B$ says "$C$ lies", and $C$ says "$A$ and $B$ both lie". Let $a$, $b$ and $c$ be T when the person tells the truth. The sentences give $a \leftrightarrow \neg b$, $b \leftrightarrow \neg c$ and $c \leftrightarrow (\neg a \wedge \neg b)$. The second equation gives $b = \neg c$ and the first gives $a = \neg b = c$. The third becomes $c \leftrightarrow (\neg c \wedge c)$, and the right side is F, so $c$ = F. Then $b$ = T and $a$ = F, and a check of the three sentences with these values confirms them. $B$ tells the truth, and $A$ and $C$ lie.
+**Example P1.1.16 (a puzzle with a table).** Three people $A$, $B$ and $C$ each say one sentence. $A$ says "$B$ lies", $B$ says "$C$ lies", and $C$ says "$A$ and $B$ both lie". Let $a$, $b$ and $c$ be T when the person tells the truth. The idea is to turn each sentence into an equation between truth values and to solve the equations. The sentences give $a \leftrightarrow \neg b$, $b \leftrightarrow \neg c$ and $c \leftrightarrow (\neg a \wedge \neg b)$. The second equation gives $b = \neg c$ and the first gives $a = \neg b = c$. The third becomes $c \leftrightarrow (\neg c \wedge c)$, and the right side is F, so $c$ = F. Then $b$ = T and $a$ = F, and a check of the three sentences with these values confirms them. $B$ tells the truth, and $A$ and $C$ lie.
 
-**Example P1.1.17 (counting rows).** Two statements $P$ and $Q$ give four rows. A *connective* of two variables is a choice of T or F for each row, so there are $2^4 = 16$ of them, and the five of the definition are only five of the sixteen. Among the sixteen, exactly $\binom{4}{3} = 4$ are true in exactly three rows, because the three rows can be chosen in $\binom{4}{3}$ ways: they are $P \to Q$, $Q \to P$, $P \vee Q$ and $\neg(P \wedge Q)$. For $n$ statements there are $2^{2^n}$ connectives, which is $256$ for $n = 3$.
+**Example P1.1.17 (counting rows).** Two statements $P$ and $Q$ give four rows. The table can also be counted. A *connective* of two variables is a choice of T or F for each row, so there are $2^4 = 16$ of them, and the five of the definition are only five of the sixteen. Among the sixteen, exactly $\binom{4}{3} = 4$ are true in exactly three rows, because the three rows can be chosen in $\binom{4}{3}$ ways: they are $P \to Q$, $Q \to P$, $P \vee Q$ and $\neg(P \wedge Q)$. For $n$ statements there are $2^{2^n}$ connectives, which is $256$ for $n = 3$.
 
 **Example P1.1.18 (a chain of implications).** Let $P$ be "$n > 5$", $Q$ be "$n > 3$" and $R$ be "$n > 0$" for an integer $n$. The statements $P \to Q$ and $Q \to R$ are true for all integers $n$, so Example P1.1.15 gives that $P \to R$ is true, that is "$n > 5$ implies $n > 0$". A proof often passes through a chain with many links in this way.
 
 ### Exercises
 
-Exercises 1 to 4 practice the tables and the vocabulary of the implication. Exercises 5 to 7 ask how much the connectives can express: a connective true in one row, a single connective that generates the others, and the implication with a constant. Exercises 8 and 9 apply the tables to a puzzle and to a statement about proofs of $P$.
+Exercises 1 to 4 practice the tables and the vocabulary of the implication. Exercises 5 to 7 ask how much the connectives can express: the connectives true in one row, a single connective that generates the others, and the implication with a constant. Exercises 8 and 9 apply the tables to a puzzle and to a statement about proofs of $P$.
 
 1. [10] Write the truth table of $P \wedge \neg Q$ and of $\neg (P \vee Q)$.
 2. [10] Decide the truth value of each statement: (a) if $3$ is even then $4$ is odd; (b) if $4$ is even then $3$ is odd; (c) $7 < 5$ or $5 < 7$; (d) $2 + 2 = 5$ if and only if $3 + 3 = 7$.
