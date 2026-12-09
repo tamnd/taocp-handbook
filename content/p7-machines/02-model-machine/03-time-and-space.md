@@ -49,7 +49,7 @@ The flow law is the *Kirchhoff law* of the program: the flow into a node is the 
 
 ### Examples
 
-The frequencies of T show the theorem on time at work. For an input $y \ge 0$, the frequencies are $N_0 = N_1 = y + 1$, $N_2 = \dots = N_7 = y$ and $N_8 = 1$. The costs are $2, 1, 2, 2, 2, 2, 2, 1, 1$ for the cells $0$ to $8$. The time is
+For an input $y \ge 0$, the frequencies of T are $N_0 = N_1 = y + 1$, $N_2 = \dots = N_7 = y$ and $N_8 = 1$. The costs are $2, 1, 2, 2, 2, 2, 2, 1, 1$ for the cells $0$ to $8$. The time is
 $$2(y+1) + (y+1) + y(2 + 2 + 2 + 2 + 2 + 1) + 1 = 14 y + 4.$$
 The number of steps is $2(y + 1) + 6y + 1 = 8y + 3$. For $y = 2$ this is $19$, as many rows as the trace of the last section.
 

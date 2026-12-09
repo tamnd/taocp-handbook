@@ -36,7 +36,7 @@ The formula is of use only if the pointer and the heap fix the items, and they d
 
 **Theorem P7.7.71 (a pointer determines its list).** If $\text{list}(p, xs, h)$ and $\text{list}(p, ys, h)$ hold, then $xs = ys$ and the two footprints are equal.
 
-*Proof.* The idea is that the links of $h$ leave no choice, so an induction on the length of $xs$ can compare the two lists node by node. If $xs$ is empty, then $p = \Lambda$, and $ys$ is empty too, since $p = a_1$ would be an address for a nonempty list. If $xs$ is not empty, then $p = a_1 \ne \Lambda$, so $ys$ is not empty and $p = b_1$ for the addresses $b_i$ of the second statement. The item $x_1 = \text{INFO}_h(p) = y_1$. The rest of the list is $\text{list}(\text{LINK}_h(p), [x_2, \dots], h)$ and $\text{list}(\text{LINK}_h(p), [y_2, \dots], h)$, with the footprints without $a_1 = b_1 = p$. By the hypothesis of the induction the two rests are equal, with the same footprints. $\square$
+*Proof.* The links of $h$ leave no choice, so an induction on the length of $xs$ can compare the two lists node by node. If $xs$ is empty, then $p = \Lambda$, and $ys$ is empty too, since $p = a_1$ would be an address for a nonempty list. If $xs$ is not empty, then $p = a_1 \ne \Lambda$, so $ys$ is not empty and $p = b_1$ for the addresses $b_i$ of the second statement. The item $x_1 = \text{INFO}_h(p) = y_1$. The rest of the list is $\text{list}(\text{LINK}_h(p), [x_2, \dots], h)$ and $\text{list}(\text{LINK}_h(p), [y_2, \dots], h)$, with the footprints without $a_1 = b_1 = p$. By the hypothesis of the induction the two rests are equal, with the same footprints. $\square$
 
 **Example P7.7.72.** The statement $\text{list}(20, [7, 3, 9], h)$ holds, and no other list of items $ys$ satisfies $\text{list}(20, ys, h)$. If a program reads the list from the head $20$, the answer is the same each time.
 
@@ -44,7 +44,7 @@ A program changes the heap as it runs, so the next question is which changes a l
 
 **Theorem P7.7.73 (frame property of a list).** If $\text{list}(p, xs, h)$ holds with the footprint $F$ and $h'$ is a heap with $F \subseteq \text{dom}(h')$ and $h'(a) = h(a)$ for each $a \in F$, then $\text{list}(p, xs, h')$ holds with the same footprint.
 
-*Proof.* The idea is that a statement about a list reads the heap only on its footprint. The definition of $\text{list}$ mentions $h$ only through $\text{INFO}_h(a_i)$ and $\text{LINK}_h(a_i)$ for the $a_i$ in $F$ and through $a_i \in \text{dom}(h)$. All of these are the same in $h'$. $\square$
+*Proof.* A statement about a list reads the heap only on its footprint. The definition of $\text{list}$ mentions $h$ only through $\text{INFO}_h(a_i)$ and $\text{LINK}_h(a_i)$ for the $a_i$ in $F$ and through $a_i \in \text{dom}(h)$. All of these are the same in $h'$. $\square$
 
 **Example P7.7.74.** Let $h'$ be $h$ with the node $44$ changed to $(2, 16)$ and the node $12$ left as it was. The footprint of the list at $20$ is $\{20, 12, 16\}$ and $h'$ agrees with $h$ there. So $\text{list}(20, [7, 3, 9], h')$ holds. The list at $40$ has the footprint $\{40, 44\}$ and $h'$ changed the node $44$, so the list at $40$ is $\text{list}(40, [1, 2], h')$ no longer: its chain goes on to $16$.
 
@@ -58,7 +58,7 @@ By the frame property, two lists on disjoint sets of nodes can be changed indepe
 
 **Theorem P7.7.78 (shared nodes mean a shared tail).** If $\text{list}(p, xs, h)$ and $\text{list}(r, ys, h)$ have a common node $a$ in their footprints, then the chains from $p$ and from $r$ both pass through $a$ and are the same from $a$ on, so the two lists end in the same tail.
 
-*Proof.* The idea is again that the links of $h$ leave no choice. The chain of a list from $a$ is given by the links of $h$ only: $a, \text{LINK}_h(a), \dots$ up to $\Lambda$. Both chains contain $a$, and from $a$ on each is this one chain. So the tails are the same, and so are their items. $\square$
+*Proof.* Again the links of $h$ leave no choice. The chain of a list from $a$ is given by the links of $h$ only: $a, \text{LINK}_h(a), \dots$ up to $\Lambda$. Both chains contain $a$, and from $a$ on each is this one chain. So the tails are the same, and so are their items. $\square$
 
 **Example P7.7.79.** The lists at $20$ and $40$ of the second example of Section 1 share the nodes $12$ and $16$. In the heap this is $h(40) = (1, 12)$ with the chains $40, 12, 16$ and $20, 12, 16$. The common tail is $12, 16$ with the items $3, 9$.
 
@@ -86,7 +86,7 @@ Deletion is proved in the same way, with one link update and no extension.
 
 **Theorem P7.7.83 (deletion is correct in the heap).** Let $\text{list}(p, [x_1, \dots, x_n], h)$ hold with the addresses $a_1, \dots, a_n$, and let $1 \le i < n$. Let $h' = h[a_i.\text{link} := \text{LINK}_h(a_{i+1})]$. Then $\text{list}(p, [x_1, \dots, x_i, x_{i+2}, \dots, x_n], h')$ holds with the footprint $F \setminus \{a_{i+1}\}$, and a list that is separated from the first one is not changed.
 
-*Proof.* The idea is that one link update lets $a_i$ skip $a_{i+1}$ and touches nothing else. The sequence $a_1, \dots, a_i, a_{i+2}, \dots, a_n$ has distinct addresses in $\text{dom}(h')$. In $h'$ the link of $a_i$ is $\text{LINK}_h(a_{i+1}) = a_{i+2}$ (or $\Lambda$), and the other links and items are the same. So the definition is met. The heap $h'$ differs from $h$ only at $a_i \in F$, so the frame property gives the second claim. $\square$
+*Proof.* One link update lets $a_i$ skip $a_{i+1}$ and touches nothing else. The sequence $a_1, \dots, a_i, a_{i+2}, \dots, a_n$ has distinct addresses in $\text{dom}(h')$. In $h'$ the link of $a_i$ is $\text{LINK}_h(a_{i+1}) = a_{i+2}$ (or $\Lambda$), and the other links and items are the same. So the definition is met. The heap $h'$ differs from $h$ only at $a_i \in F$, so the frame property gives the second claim. $\square$
 
 **Example P7.7.84.** In the heap $h'$ of the last insertion, delete after $a_2 = 12$, whose successor is $24$. Then $\text{LINK}_{h'}(24) = 16$, and the new link of $12$ is $16$. The list at $20$ is $[7, 3, 9]$ again, with the footprint $\{20, 12, 16\}$. The node $24$ is still in $\text{dom}(h')$ with its old content, and a program that frees it removes $24$ from the domain.
 

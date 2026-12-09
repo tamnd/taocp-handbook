@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-The instructions of the last sections are tools; three small programs show them at work. Each is given as a list of cells with its registers, a proof that it computes what it should, a trace and its time. The proofs use the method of chapter 2: an invariant at the head of the loop, a variant that falls, and a count of the executions of each cell. In each trace the clock at the halt equals the time that the theorem gives. All numbers are for $b = 64$.
+The instructions of the last sections are tools; three small programs use them. Each is given as a list of cells with its registers, a proof that it computes what it should, a trace and its time. The proofs use the method of chapter 2: an invariant at the head of the loop, a variant that falls, and a count of the executions of each cell. In each trace the clock at the halt equals the time that the theorem gives. All numbers are for $b = 64$.
 
 A listing has one row for each cell: the address, the instruction, and the time of the instruction. The code is at $3000$ and the data are at $1000$ and $1999$. The instruction names are those of the tables of the last two sections.
 
@@ -43,7 +43,7 @@ The variant is I1: it falls by one in each pass and the loop leaves when it reac
 
 Lean: the project has no theorem on this program. Its example program `TAOCP.MIX.Examples.sumProgram` adds three words in a similar loop with the time $17u$, and `TAOCP.MIX.MaxExample.maxSpec` is a proved statement of the same shape (chapter 12).
 
-**Example P7.3.63 (a trace of S).** The trace shows the invariant at work. Take $n = 4$ and the table $4, -7, 10, 3$. The table is read from the top: $3$, then $10$, then $-7$, then $4$. The state after each step is:
+**Example P7.3.63 (a trace of S).** Take $n = 4$ and the table $4, -7, 10, 3$. The table is read from the top: $3$, then $10$, then $-7$, then $4$. The state after each step is:
 
 | step | cell | instruction | A | I1 | clock |
 |---|---|---|---|---|---|

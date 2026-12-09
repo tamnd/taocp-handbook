@@ -50,7 +50,7 @@ The chain from $30$ runs for ever by going round a cycle. In a finite memory tha
 
 **Theorem P7.7.12 (the shape of a chain).** Let the memory have $N$ node addresses, and let every non-null $p_i$ of the chain $p_0, p_1, \dots$ be a node address. Then one of two cases holds. (a) Some $p_i$ with $i \le N$ is $\Lambda$. The chain is then a proper list of length at most $N$, and its pointers are distinct. (b) There are indices $i < j \le N$ with $p_i = p_j$. The chain is then periodic from $i$ on, $p_{i+t} = p_{j+t}$ for every $t \ge 0$, and it never reaches $\Lambda$.
 
-The proof rests on two facts: the next pointer depends only on the present one, so a repeated pointer repeats everything after it, and $N+1$ pointers cannot all differ when there are only $N$ node addresses.
+Two facts do the work: the next pointer depends only on the present one, so a repeated pointer repeats everything after it, and $N+1$ pointers cannot all differ when there are only $N$ node addresses.
 
 *Proof.* Step 1, a repeat gives a period. If $p_s = p_t$ with $s < t$, then $p_{s+1} = \text{LINK}(p_s) = \text{LINK}(p_t) = p_{t+1}$, and by induction on $u$, $p_{s+u} = p_{t+u}$ for all $u \ge 0$.
 
