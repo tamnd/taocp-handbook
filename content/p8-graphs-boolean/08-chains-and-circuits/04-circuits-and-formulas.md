@@ -2,7 +2,7 @@
 title: Circuits and formulas
 follows: "7.1.2"
 sources: [CrHa11, Knu11]
-requires: [P1, P2, P8.1, P8.2, P8.3]
+requires: [P1, P2, P8.1, P8.2, P8.3, P8.6]
 level: prereq
 kind: prereq
 status: drafted
@@ -13,11 +13,11 @@ reviewed_by: []
 
 ### Statement
 
-A chain may use a value many times, and a formula may not. This section compares the two by the number of copies that unfolding creates, shows how fast unfolding can make a circuit grow, and proves that a formula can always be rebuilt with a depth proportional to the logarithm of its size. The last theorems turn a chain into a set of clauses of the kind that satisfiability programs read.
+A chain may use a value many times, and a formula may not. Unfolding a chain of $r$ steps into a formula gives at most the Fibonacci number $F_{r+2}$ of leaves, and conversely a formula with $L$ leaves can be rebuilt with depth at most $2\lceil \log_{3/2} L \rceil + 1$. A chain also becomes a set of clauses with one new variable for each step, whose solutions correspond one to one to the points of the cube.
 
 A chain is a directed graph. Its vertices are the nodes $x_1, \dots, x_{n+r}$, and each step $x_i = x_j \circ x_k$ contributes two arcs, from $x_j$ to $x_i$ and from $x_k$ to $x_i$. Every arc goes from a smaller index to a larger one, so there is no directed cycle, and each step has in-degree $2$.
 
-**Definition P8.8.68 (circuit).** A *circuit* is a Boolean chain together with a list of *output* nodes. Its *size* is the number $r$ of steps, its *fan-out* of a node is the number of steps that have the node as an argument, and its *depth* is the largest depth of an output. A circuit with one output is a chain whose last step is the output, after dropping the steps that nothing uses.
+**Definition P8.8.68 (circuit).** A *circuit* is a Boolean chain together with a list of *output* nodes. Its *size* is the number $r$ of steps, the *fan-out* of a node is the number of steps that have the node as an argument, and its *depth* is the largest depth of an output. A circuit with one output is a chain whose last step is the output, after dropping the steps that nothing uses.
 
 Node: none · Lean: not yet stated
 
@@ -53,7 +53,7 @@ For the Fibonacci bound call the step $x_{n+s}$ the node of rank $s$ and an inpu
 
 **Example P8.8.76 (the bound is attained).** Let $n \ge 2$ and $x_{n+1} = x_1 \wedge x_2$, and $x_{n+s} = x_{n+s-1} \vee x_{n+s-2}$ for $s \ge 2$, where $x_n$ is an input. Then $\ell(n + s) = F_{s+2}$ for all $s$: for $s = 2$ the sum is $\ell(n+1) + \ell(n) = 2 + 1 = 3 = F_4$, and the recursion is the one of the Fibonacci numbers. For $s = 10$ the chain has $10$ steps and its unfolding $144$ leaves.
 
-The theorem says that a circuit can be turned into a formula, and the price is at most exponential. Whether the price can be avoided is a question about each function. For $n = 3$ it cannot be avoided to any extent: an exhaustive computation of the formula sizes of all $256$ functions of three variables shows $L(f) = C(f) + 1$ for each of them, and the largest value is $L = 5$ for the $24$ functions of cost $4$.
+The theorem turns a chain into a formula at a price that is at most exponential in the number of steps. For functions of three variables there is no price: $L(f) = C(f) + 1$ for each of the $256$ functions, so the largest value is $L = 5$, for the $24$ functions of cost $4$. The inequality $L(f) \ge C(f) + 1$ is part of the theorem. For the converse, take a shortest chain for $f$, so that every step is an ancestor of the last one. If $C(f) \le 2$ the chain is a formula. If $C(f) = 3$, the only arrangement in which a step has fan-out $2$ is $x_5 = x_4 \circ x_c$ and $x_6 = x_4 \circ' x_5$ with an input $x_c$, and then $x_6$ is a function of $x_4$ and $x_c$ alone, which one step $x_4 \circ'' x_c$ computes, against the choice of a shortest chain; so the chain is a formula with $4$ leaves. If $C(f) = 4$, then by Example P8.8.21 the function comes from the majority or from "exactly one is $1$" by complementing some inputs or the output. A formula absorbs these complements into the operations at the leaves and at the root, and the two functions have the formulas $(x_1 \wedge x_2) \vee (x_3 \wedge (x_1 \vee x_2))$ and $((x_1 \oplus x_2) \oplus x_3) \wedge \overline{(x_1 \wedge x_2)}$ with $5$ leaves. A reader can also compute all formula sizes directly: the functions of formula size $m \ge 2$ are the $g \circ h$ with $L(g) = a$, $L(h) = m - a$ and one of the $16$ operations, except that $g$ and $h$ may not be the same variable, and the values $L = 1, 2, 3, 4, 5$ occur for $3, 35, 114, 80, 24$ functions, the numbers of Proposition P8.8.20 for $C = 0, \dots, 4$.
 
 Conversely, a formula can be made shallow.
 
@@ -76,11 +76,11 @@ where $f_b$ is the function of $T_b$, since $f$ equals $f_b$ at the points where
 
 Now let $f$ have a formula with $L = L(f) \ge 2$ leaves. It is a tree of weight $L$ without constants, so it has an equivalent tree of depth at most $2\lceil \log_{3/2} L \rceil + 1$, and the removal of the constants gives a chain of depth at most the larger of this number and $1$. Since $L \ge 2$ it is at least $5$. $\square$
 
-**Example P8.8.78 (a long chain of conjunctions).** The formula $x_1 \wedge (x_2 \wedge (\dots \wedge x_L))$ has depth $L - 1$. For $L = 32$ the balancing of the proof gives an equivalent tree of depth $14$, against the bound $2\lceil \log_{3/2} 32 \rceil + 1 = 19$, and for $L = 100$ the depth is $20$ against $99$ and the bound $25$. The construction was also run on $300$ random trees with up to $60$ leaves, and the depth stayed below the bound each time.
+**Example P8.8.78 (a long chain of conjunctions).** The formula $x_1 \wedge (x_2 \wedge (\dots \wedge x_L))$ has depth $L - 1$. Apply the cut and the recursion of the proof to it, and take a subtree of weight at most $1$, which here computes a variable or a constant, as a tree of depth $0$. For $L = 32$ the result is an equivalent tree of depth $14$, against the bound $2\lceil \log_{3/2} 32 \rceil + 1 = 19$, and for $L = 100$ it has depth $20$, against the original $99$ and the bound $25$. The construction does not look at the operations, and for this function the balanced tree of conjunctions does better, with the depth $\lceil \log_2 L \rceil$, that is $5$ and $7$, which is the least possible by the lower bound of the theorem.
 
 **Example P8.8.79 (the constant).** The bound $2\lceil \log_{3/2} L \rceil + 1$ is about $3.42 \log_2 L$ plus a constant, since $2/\log_2(3/2) \approx 3.42$, against the lower bound $\log_2 L$. So depth and the logarithm of the formula size differ by a constant factor.
 
-A circuit is also the natural input for a satisfiability program, which expects a set of clauses. A *clause* is a set of literals, and an assignment satisfies it if it makes one of them true.
+A circuit is also the natural input for a satisfiability program, which expects a set of clauses. A *clause* is a disjunction of literals, as in Definition P8.6.25, and an assignment satisfies it if it makes one of them true.
 
 **Definition P8.8.80 (the clauses of a chain).** Let a chain have the variables $v_1, \dots, v_{n+r}$, one for each node. A step $x_i = x_j \circ x_k$ contributes the four clauses
 $$(\,v_j \ne a\,) \vee (\,v_k \ne b\,) \vee (\,v_i = a \circ b\,), \qquad a, b \in \{0, 1\},$$
@@ -100,7 +100,7 @@ The point is the count of solutions: the auxiliary variables do not add any, bec
 
 *Proof.* The four clauses of a step exclude, for each pair $(a, b)$, the assignments with $v_j = a$, $v_k = b$ and $v_i \ne a \circ b$. So together they hold exactly when $v_i = v_j \circ v_k$. An assignment satisfies $T$ if and only if this holds for every step. Such an assignment is determined by its values on the inputs, since each $v_i$ is computed from earlier values, and each choice of the input values $a$ gives one: $v_i = x_i(a)$. That is $2^n$ assignments. The unit clause selects those with $x_o(a) = f(a) = 1$. $\square$
 
-**Example P8.8.84 (parity).** The chain for $x_1 \oplus x_2 \oplus x_3$ with $2$ steps gives $8$ clauses and, with the unit clause, $9$. A count over all $2^5$ assignments of the five variables finds $4$ models, the number of odd points. For the parity of $n = 3, 4, 5$ the clauses of the chain number $8, 12, 16$ and the models $4, 8, 16$.
+**Example P8.8.84 (parity).** The chain for $x_1 \oplus x_2 \oplus x_3$ with $2$ steps gives $8$ clauses and, with the unit clause, $9$. By the theorem these $9$ clauses over five variables have $4$ models, one for each odd point. For the parity of $n = 3, 4, 5$ the clauses of the chain number $8, 12, 16$ and the models $4, 8, 16$.
 
 How much do the auxiliary variables buy? For parity they buy a lot.
 
@@ -108,20 +108,20 @@ How much do the auxiliary variables buy? For parity they buy a lot.
 
 Node: none · Lean: not yet stated
 
-*Proof.* A clause that contains a variable and its complement is falsified by no assignment and can be removed, so let every clause be falsified by some assignment. Let a clause $K$ miss the variable $x_i$ and let $a$ be an assignment that falsifies $K$. The assignment $a'$ that differs from $a$ only at $x_i$ also falsifies $K$, because $K$ does not look at $x_i$. One of $a, a'$ is odd, and it violates the clause, which is impossible. So every clause contains all $n$ variables and is falsified by exactly one assignment. Every even point, there are $2^{n-1}$, must be falsified by some clause, and a clause falsifies only one of them, so there are at least $2^{n-1}$ clauses. For the chain, $n - 1$ steps give $4(n-1)$ clauses, the unit clause adds one, and the variables are the $n$ inputs and the $n - 1$ steps. The comparison is $2^{n-1} > 4n - 3$, which is false for $n \le 5$ (values $16$ and $17$ at $n = 5$) and true for $n \ge 6$ (values $32$ and $21$ at $n = 6$), and it persists since the left side more than doubles when $n$ grows by one while the right side grows by $4$. $\square$
+*Proof.* Such a set of clauses is a CNF of the parity, so it has at least $2^{n-1}$ clauses by Theorem P8.6.40. For the chain, $n - 1$ steps give $4(n-1)$ clauses, the unit clause adds one, and the variables are the $n$ inputs and the $n - 1$ steps. The comparison is $2^{n-1} > 4n - 3$, which is false for $n \le 5$ (values $16$ and $17$ at $n = 5$) and true for $n \ge 6$ (values $32$ and $21$ at $n = 6$), and it persists, since $2^{n-1} > 4n - 3$ gives $2^n > 8n - 6 \ge 4(n + 1) - 3$. $\square$
 
 ### Examples
 
-**Example P8.8.86 (the three views).** The function $f = x_1 x_2 \vee x_3 x_4$ has the formula $(x_1 \wedge x_2) \vee (x_3 \wedge x_4)$ with $4$ leaves and $3$ steps, depth $2$, and the clause set of this chain has $12$ clauses over $7$ variables, $13$ with the unit clause. Since $f$ depends on $4$ variables, $L(f) = 4$ and $D(f) \ge \lceil \log_2 4 \rceil = 2$, so the depth $2$ is the least possible.
+**Example P8.8.86 (the three views).** The function $f = x_1 x_2 \vee x_3 x_4$ has the formula $(x_1 \wedge x_2) \vee (x_3 \wedge x_4)$ with $4$ leaves and $3$ steps, depth $2$, and the clause set of this chain has $12$ clauses over $7$ variables, $13$ with the unit clause. Its cost is $3$ and its depth $2$ by Exercise 5 of Section 8.1, and the theorem on unfolding gives $L(f) \ge C(f) + 1 = 4$, so $L(f) = 4$.
 
 **Example P8.8.87 (sharing pays).** The functions $s$ and $c$ of the full adder have formula sizes $3$ and $5$, that is $2$ and $4$ steps as formulas, so as separate formulas they need $2 + 4 = 6$ steps, and the shared circuit of Section 8.3 has $5$.
 
 ### Exercises
 
-Exercises 1 and 2 compute unfoldings, Exercises 3 and 4 are about clauses, Exercise 5 runs the cut of the balancing proof once, and Exercises 6 and 7 are proofs about formula size.
+Exercises 1 and 2 are about unfoldings, Exercises 3 and 4 are about clauses, Exercise 5 runs the cut of the balancing proof once, and Exercises 6 and 7 are proofs about formula size.
 
 1. [10] For the chain $x_4 = x_1 \oplus x_2$, $x_5 = x_4 \wedge x_3$, $x_6 = x_4 \vee x_5$ list the directed paths that end at $x_6$ and start at an input, and check that their number is $\ell(6)$.
-2. [M20] Show that the chain of the example in the text, with $x_{n+s} = x_{n+s-1} \vee x_{n+s-2}$, gives $\ell(n + s) = F_{s+2}$ for all $s \ge 1$, and compute $\ell$ for $s = 8$.
+2. [M25] Let a chain have $r \ge 2$ steps and $\ell(n + r) = F_{r+2}$. Show that its first step joins two inputs, its second step joins the first step and an input, and each step $s \ge 3$ joins the steps $s - 1$ and $s - 2$, so that the chain has the shape of Example P8.8.76.
 3. [M20] Write the four clauses for $v_i = v_j \wedge \bar v_k$ and list the assignments of $(v_j, v_k, v_i)$ that satisfy all four.
 4. [M20] For the majority of three variables give a clause set over $x_1, x_2, x_3$ alone whose satisfying assignments are the points where the majority is $1$, and compare its size with the $17$ clauses given by the $4$-step chain and the unit clause.
 5. [M15] Apply the cut of the balancing proof once to the formula $((((x_1 \wedge x_2) \wedge x_3) \wedge x_4) \wedge x_5)$, find $v$, $g$, $f_0$ and $f_1$ and give the depth of the resulting formula after the constants are removed.
@@ -130,7 +130,7 @@ Exercises 1 and 2 compute unfoldings, Exercises 3 and 4 are about clauses, Exerc
 
 ### Lean
 
-Neither Mathlib nor the project has Boolean chains, formulas or the clause sets of a chain, so the theorems of this section are not stated.
+The Fibonacci numbers of the theorem on unfolding are `Nat.fib` in Mathlib, with `Nat.fib_one`, `Nat.fib_two` and the recursion `Nat.fib_add_two`, so the bound reads $\ell(n + s) \le$ `Nat.fib (s + 2)`. Neither Mathlib nor the project has Boolean chains, formulas or the clause sets of a chain, so the theorems of this section are not stated.
 
 ### Notes and history
 
