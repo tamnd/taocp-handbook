@@ -113,7 +113,7 @@ By condition 2 of the definition of a trail, each arc goes from an earlier liter
               +--> 6 --------+
 ```
 
-Every path from the decision $3$ to $\kappa$ goes through $4$, a fact that {{Theorem:the first unique implication point}} turns into the learned clause.
+Every path from the decision $3$ to $\kappa$ goes through $4$, a fact that Theorem P8.10.27 turns into the learned clause.
 
 **Example P8.10.18 (a conflict with a decision as its cause).** Let $H$ have the clauses $(\bar 1 \vee \bar 2 \vee \bar 3 \vee 7)$, $(\bar 4 \vee 5)$, $(\bar 4 \vee 6)$ and $(\bar 5 \vee \bar 6)$. Decide $1, 2, 3$ at levels 1, 2, 3, and $7$ is propagated at level 3. Decide $4$ at level 4; then $5$ and $6$ are propagated, and the last clause is falsified. The graph has the arcs $1, 2, 3 \to 7$, $4 \to 5$, $4 \to 6$, $5 \to \kappa$ and $6 \to \kappa$, and at level 4 it is the diamond $4 \to \{5, 6\} \to \kappa$.
 
@@ -149,7 +149,7 @@ The test of a literal's level and the latest complement are cheap if the trail i
 | 2 | $\bar 4 \vee \bar 5 \vee \bar 9$ | $\bar 4, \bar 5$ | $5$ | $c_4 = \bar 4 \vee \bar 1 \vee 5$ |
 | 3 | $\bar 1 \vee \bar 4 \vee \bar 9$ | $\bar 4$ | stop | none |
 
-The result is $C = (\bar 1 \vee \bar 4 \vee \bar 9)$. The literal $\bar 9$ has level 2 and $\bar 1$ has level 1, so $b = 2$. After a jump back to level 2 the clause is unit and says $\bar 4$, a consequence that no amount of work at level 3 had shown.
+The result is $C = (\bar 1 \vee \bar 4 \vee \bar 9)$. The literal $\bar 9$ has level 2 and $\bar 1$ has level 1, so $b = 2$. After a jump back to level 2 the clause is unit and says $\bar 4$, a consequence that propagation at level 2 had not found.
 
 The next claim lists what the output is good for, and the proof must verify each part at each step of the loop, since the loop changes the clause.
 
@@ -190,13 +190,13 @@ Node: none · Lean: not yet stated
 
 **Example P8.10.26 (the diamond of $H$).** In the conflict state of $H$ the only unique implication point is the decision $4$, because the paths $4, 5, \kappa$ and $4, 6, \kappa$ have no further vertex in common.
 
-**Theorem P8.10.27 (the first unique implication point).** In a conflict state, the literal $u$ of {{Theorem:conflict analysis}} is a unique implication point, and it is the last one on $\tau$: no literal of $\tau$ after $u$ is a unique implication point.
+**Theorem P8.10.27 (the first unique implication point).** In a conflict state, the literal $u$ of Theorem P8.10.21 is a unique implication point, and it is the last one on $\tau$: no literal of $\tau$ after $u$ is a unique implication point.
 
 Node: none · Lean: not yet stated
 
 The idea is to follow the set $S$ of true literals whose complements make up the current clause. It is a cut of the graph, so each resolution step moves the cut backwards, and the loop stops at the first moment at which the cut has one vertex at level $d$. That vertex is passed by every path. A vertex after it was removed from the cut at some moment, and at that moment the rest of the cut gave a way around it.
 
-*Proof.* For a clause $C$ of the run let $S(C) = \{\bar q : q \in C\}$, a set of literals of $\tau$. Let $C_0, C_1, \dots, C_s$ be the clauses of the run, $S_i = S(C_i)$, and let $w_i$ be the literal removed at step $i + 1$, that is, the complement of the chosen $q$. A step replaces $S_i$ by $S_{i+1} = (S_i \setminus \{w_i\}) \cup N(w_i)$, because the complements of the literals of $R \setminus \{w_i\}$ are exactly the in-neighbours of $w_i$. Also $S_0 = N(\kappa)$. By the proof of {{Theorem:conflict analysis}}, each $w_i$ is propagated and has level $d$.
+*Proof.* For a clause $C$ of the run let $S(C) = \{\bar q : q \in C\}$, a set of literals of $\tau$. Let $C_0, C_1, \dots, C_s$ be the clauses of the run, $S_i = S(C_i)$, and let $w_i$ be the literal removed at step $i + 1$, that is, the complement of the chosen $q$. A step replaces $S_i$ by $S_{i+1} = (S_i \setminus \{w_i\}) \cup N(w_i)$, because the complements of the literals of $R \setminus \{w_i\}$ are exactly the in-neighbours of $w_i$. Also $S_0 = N(\kappa)$. By the proof of Theorem P8.10.21, each $w_i$ is propagated and has level $d$.
 
 (a) *Every path from $\delta$ to $\kappa$ meets $S_i$ for each $i$.* For $i = 0$ the vertex before $\kappa$ on the path is in $N(\kappa)$. Suppose that the path meets $S_i$. If it meets $S_i \setminus \{w_i\}$, it meets $S_{i+1}$. Otherwise it meets $S_i$ only in $w_i$, which is not the first vertex $\delta$ of the path, so the vertex before $w_i$ lies in $N(w_i) \subseteq S_{i+1}$. At the end, $S_s$ has the single member $u$ at level $d$ and its other members have level less than $d$. Every vertex of a path from $\delta$ has level $d$, because arcs go forward on $\tau$ and $\delta$ is the first literal of level $d$. So the member of $S_s$ on the path is $u$, and $u$ is a unique implication point.
 
@@ -224,7 +224,7 @@ Exercise 1 runs the loop on a small conflict and Exercise 2 counts its steps. Ex
 2. [M15] Show that the loop of Analyze performs at most $m - 1$ steps, and give a conflict state in which it performs exactly $m - 1$ steps for $m = 3$.
 3. [M20] Continue the loop after it has stopped, resolving each time on the literal of $C$ whose complement is latest on $\tau$, until every literal of $C$ is the complement of a decision. Show that this happens, that the result is entailed by $F$, and carry it out for the first conflict of $F$.
 4. [M22] Let $C$ be the clause returned by Analyze, let $l \in C$ with $l \ne \bar u$, and suppose that $\bar l$ is propagated with a reason $R$ such that $R \setminus \{\bar l\} \subseteq C$. Show that $C \setminus \{l\}$ is entailed by $F$, falsified, and unit under $A_{\tau \le b}$ with the same unit literal. Give a conflict state in which this removes a literal.
-5. [M20] Give a trail for a formula that satisfies all conditions of a conflict state except closure up to level $d - 1$, in which the loop of Analyze returns a clause with no literal of level $d$, and show which part of {{Theorem:conflict analysis}} fails.
+5. [M20] Give a trail for a formula that satisfies all conditions of a conflict state except closure up to level $d - 1$, in which the loop of Analyze returns a clause with no literal of level $d$, and show which part of Theorem P8.10.21 fails.
 6. [M25] Let $(C, b)$ be the result of Analyze at current level $d$. Show that $C$ is unit under $A_{\tau \le c}$ for each $c$ with $b \le c \le d - 1$, and that it is not unit under $A_{\tau \le c}$ for $1 \le c < b$. Which level should the solver choose?
 7. [M25] Give a conflict state with $d = 2$ in which the learned clause has four literals while the clause $(\bar\delta_1 \vee \bar\delta_2)$ of the decisions has two.
 
