@@ -51,7 +51,7 @@ Their sum is $24163571680850$. Adding $1, 1024, 59049, \dots, 10240000000000$ gi
 
 **Exercise 11.2-8.** Use Faulhaber's formula. For $m = 3$: $\sum_{k=1}^nk^3 = \frac14\bigl(n^4 + 4 \cdot\frac12n^3 + 6 \cdot\frac16n^2 + 0\bigr) = \frac{n^4 + 2n^3 + n^2}{4} = \frac{n^2(n+1)^2}{4}$. For $m = 4$: $\frac15\bigl(n^5 + 5 \cdot\frac12n^4 + 10 \cdot\frac16n^3 + 0 + 5(-\frac1{30})n\bigr) = \frac{n^5}{5} + \frac{n^4}{2} + \frac{n^3}{3} - \frac n{30}$. For $n = 3$: $\frac{9 \cdot 16}{4} = 36 = 1 + 8 + 27$, and $\frac{243}{5} + \frac{81}{2} + 9 - \frac1{10} = 48.6 + 40.5 + 9 - 0.1 = 98 = 1 + 16 + 81$.
 
-**Exercise 11.2-9.** Compare with Faulhaber's sum, which has the terms $j = 0, \dots, m$. Now $B_{m+1}(x) = \sum_{j=0}^{m+1}\binom{m+1}{j}B_jx^{m+1-j}$ has the extra term $B_{m+1}$ for $j = m + 1$. So $B_{m+1}(n) - B_{m+1} = \sum_{j=0}^{m}\binom{m+1}{j}B_jn^{m+1-j} = (m+1)S_m(n)$. For the second claim, let $m \ge 1$. By the first claim with $m - 1$, $S_{m-1}(x) = \frac{B_m(x) - B_m}{m}$ as polynomials, and $S_{m-1}(x+1) - S_{m-1}(x) = x^{m-1}$. So $\frac{B_m(x+1) - B_m(x)}{m} = x^{m-1}$.
+**Exercise 11.2-9.** Compare with Faulhaber's sum, which has terms $j = 0, \dots, m$. Now $B_{m+1}(x) = \sum_{j=0}^{m+1}\binom{m+1}{j}B_jx^{m+1-j}$ has the extra term $B_{m+1}$ for $j = m + 1$. So $B_{m+1}(n) - B_{m+1} = \sum_{j=0}^{m}\binom{m+1}{j}B_jn^{m+1-j} = (m+1)S_m(n)$. For the second claim, let $m \ge 1$. By the first claim with $m - 1$, $S_{m-1}(x) = \frac{B_m(x) - B_m}{m}$ as polynomials, and $S_{m-1}(x+1) - S_{m-1}(x) = x^{m-1}$. So $\frac{B_m(x+1) - B_m(x)}{m} = x^{m-1}$.
 
 ### Section 11.3: Zeta values and Euler's summation formula
 

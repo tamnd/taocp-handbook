@@ -67,7 +67,7 @@ $$\sum_k \binom{r}{k}\binom{s+k}{n}(-1)^{r-k} = \binom{s}{n-r}.$$
 
 Lean: not in Mathlib in this form; the case $s = 0$, $n = 0$ is close to `Int.alternating_sum_range_choose` (proved in Mathlib).
 
-*Proof.* The idea is to expand $\binom{s+k}{n}$ by the convolution, swap the two finite sums, and let the binomial theorem kill all but one term of the inner sum. Vandermonde's convolution with upper indices $k$ and $s$ gives $\binom{s+k}{n} = \sum_j \binom{k}{j}\binom{s}{n-j}$. Put this into the left side. The index $k$ runs from $0$ to $r$ and $j$ runs from $0$ to $k$, so both sums are finite and they may change places (Section 1.2):
+*Proof.* Expand $\binom{s+k}{n}$ by the convolution, swap the two finite sums, and let the binomial theorem kill all but one term of the inner sum. Vandermonde's convolution with upper indices $k$ and $s$ gives $\binom{s+k}{n} = \sum_j \binom{k}{j}\binom{s}{n-j}$. Put this into the left side. The index $k$ runs from $0$ to $r$ and $j$ runs from $0$ to $k$, so both sums are finite and they may change places (Section 1.2):
 $$\sum_k \binom{r}{k}\binom{s+k}{n}(-1)^{r-k} = \sum_j \binom{s}{n-j} \sum_k \binom{r}{k}\binom{k}{j}(-1)^{r-k}.$$
 Call the inner sum $I_j$. If $j < 0$, each $\binom{k}{j}$ is zero, so $I_j = 0$. If $j > r$, trinomial revision (Section 6.3) gives $\binom{r}{k}\binom{k}{j} = \binom{r}{j}\binom{r-j}{k-j}$, and $\binom{r}{j} = 0$, so $I_j = 0$. If $0 \le j \le r$, the same revision and the index $i = k - j$ give
 $$I_j = \binom{r}{j}\sum_i \binom{r-j}{i}(-1)^{r-j-i} = \binom{r}{j}(1 - 1)^{r-j}$$

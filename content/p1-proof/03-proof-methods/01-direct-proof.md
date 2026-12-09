@@ -13,7 +13,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-The simplest proof starts from what is given and walks, one justified step at a time, to what is wanted. A student who cannot write its first line is usually stuck on the form of the statement, not on its mathematics, and the form alone says what the first line must be.
+The simplest proof starts from what is given and walks, one justified step at a time, to what is wanted. A student who cannot write its first line is usually stuck on the form of the statement, and the form alone says what the first line must be.
 
 The integers $\mathbb{Z}$ serve as the ground. That the sum, difference and product of integers are integers, and the usual laws of arithmetic, are taken as known. Everything else has to be defined, and two notions come first: parity, which sorts integers into two classes, and divisibility, which generalises it.
 
@@ -27,7 +27,7 @@ Both definitions say "there is an integer $k$ such that", so a proof that an int
 
 **Example P1.3.3.** Every integer divides $0$, since $0 = a \cdot 0$. The integer $0$ divides only $0$, since $0 \cdot k = 0$. This is why the sentence "$a \mid b$" keeps its meaning for $a = 0$, while "$b / a$" does not.
 
-With the definitions in hand, the question is how a proof that uses them begins, and the answer comes from logic, not from arithmetic.
+With the definitions in hand, the question is how a proof that uses them begins, and the answer comes from logic.
 
 **The forms of a direct proof.** The shape of the statement decides the first line of the proof.
 
@@ -87,7 +87,7 @@ When the hypothesis offers an "or", or the claim concerns a quantity such as $|t
 
 Lean: `abs_add_le` (Mathlib).
 
-*Proof.* The idea is to bound $x + y$ from both sides at once, and then to let the two cases of the absolute value pick the side that is needed. Recall that $|t| = t$ for $t \ge 0$ and $|t| = -t$ for $t < 0$, and that $-|t| \le t \le |t|$ for all $t$. Add the two inequalities for $x$ and for $y$: $-(|x| + |y|) \le x + y \le |x| + |y|$. For $x + y \ge 0$ the value $|x + y|$ is $x + y$, and the right inequality is the claim. For $x + y < 0$ the value is $-(x + y)$, and the left inequality gives $-(x + y) \le |x| + |y|$. $\square$
+*Proof.* Bound $x + y$ from both sides at once, and then let the two cases of the absolute value pick the side that is needed. Recall that $|t| = t$ for $t \ge 0$ and $|t| = -t$ for $t < 0$, and that $-|t| \le t \le |t|$ for all $t$. Add the two inequalities for $x$ and for $y$: $-(|x| + |y|) \le x + y \le |x| + |y|$. For $x + y \ge 0$ the value $|x + y|$ is $x + y$, and the right inequality is the claim. For $x + y < 0$ the value is $-(x + y)$, and the left inequality gives $-(x + y) \le |x| + |y|$. $\square$
 
 **Example P1.3.13.** For $x = 3$ and $y = -5$ the inequality is strict: $|x + y| = 2 \le 8 = |x| + |y|$, because the two numbers pull in opposite directions. For $x = 4$ and $y = 9$ the two sides are equal, $13$, because the signs agree.
 

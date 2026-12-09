@@ -35,7 +35,7 @@ Node: 6.2.4-def-b-tree · Lean: not yet stated
 
 A tree with one leaf and no key is also a B-tree, the empty tree. The root is at level $0$. If the leaves are at level $l$, the number $l$ is the height, which is the number of levels of branch nodes. A node holds at most $m-1$ keys, a branch node that is not the root holds at least $c-1$ keys, and the root holds at least one key unless the tree is empty. Read in symmetric order, the keys of the whole tree increase from left to right.
 
-Take $m=5$, so $c=3$. The tree below has the height $2$. The root has the keys $44$ and $71$ and three children. The three nodes of level $1$ have $4$, $2$ and $2$ keys, which lie between $c-1=2$ and $m-1=4$. A node with $k-1$ keys has $k$ leaves under it, not drawn. Symmetric order gives $9,17,29,38,44,51,62,71,83,95$.
+Take $m=5$, so $c=3$. The tree below has the height $2$. The root has keys $44$ and $71$ and three children. The three nodes of level $1$ have $4$, $2$ and $2$ keys, which lie between $c-1=2$ and $m-1=4$. A node with $k-1$ keys has $k$ leaves under it, not drawn. Symmetric order gives $9,17,29,38,44,51,62,71,83,95$.
 
 ```text
 level 0:                  [ 44   71 ]

@@ -9,7 +9,7 @@ reviewed_by: []
 ---
 ## Three exercises at three ratings
 
-Signs read in the abstract are soon forgotten, so it pays to watch them at work. Section 1.2.6 of Volume 1 has three exercises that span the scale: 1.2.6-5, rated 05, 1.2.6-10, rated M25, and 1.2.6-38, rated HM30. Open your copy at the exercises of that section and read each one before its plan below. Each plan stops where the solution would begin; the solutions are in X1.
+Signs read in the abstract are soon forgotten, so it pays to meet them on real exercises. Section 1.2.6 of Volume 1 has three exercises that span the scale: 1.2.6-5, rated 05, 1.2.6-10, rated M25, and 1.2.6-38, rated HM30. Open your copy at the exercises of that section and read each one before its plan below. Each plan stops where the solution would begin; the solutions are in X1.
 
 ### Exercise 1.2.6-5, rated 05, recommended
 
@@ -37,9 +37,9 @@ Allow an hour; a prepared reader needs about half that. P2 Ch. 5, on congruences
 
 The exercise gives a formula with cosines for the sum of every $m$th binomial coefficient in a row, the terms $\binom{n}{k}$, $\binom{n}{k+m}$, $\binom{n}{k+2m}$ and so on. Its kind is K1.
 
-Here the marker HM says that the proof needs mathematics from outside the book, in this case complex numbers, and the rating 30 says that it needs both an idea and some work. The idea is to average $(1 + \omega)^n$ over the $m$th roots of unity $\omega$: the average keeps exactly the terms whose index has the right residue modulo $m$ and cancels the rest. The cosines then appear when $1 + \omega$ is written in polar form and each root is paired with its complex conjugate.
+Here the marker HM says that the proof needs mathematics from outside the book, in this case complex numbers, and the rating 30 says that it needs both an idea and some work. Average $(1 + \omega)^n$ over the $m$th roots of unity $\omega$: the average keeps exactly the terms whose index has the right residue modulo $m$ and cancels the rest. The cosines then appear when $1 + \omega$ is written in polar form and each root is paired with its complex conjugate.
 
-The simplest case shows the averaging at work. With $m = 2$ and $k = 0$ the roots are $1$ and $-1$; adding $(1 + 1)^n$ and $(1 - 1)^n$ and dividing by 2 gives the sum of the even entries of row $n$, namely $2^{n-1}$ for $n \ge 1$. For $m = 3$ and $n = 4$ the three sums are $\binom{4}{0} + \binom{4}{3} = 5$, $\binom{4}{1} + \binom{4}{4} = 5$ and $\binom{4}{2} = 6$, so whatever formula you derive must give 5, 5 and 6 there.
+Start with the simplest case. With $m = 2$ and $k = 0$ the roots are $1$ and $-1$; adding $(1 + 1)^n$ and $(1 - 1)^n$ and dividing by 2 gives the sum of the even entries of row $n$, namely $2^{n-1}$ for $n \ge 1$. For $m = 3$ and $n = 4$ the three sums are $\binom{4}{0} + \binom{4}{3} = 5$, $\binom{4}{1} + \binom{4}{4} = 5$ and $\binom{4}{2} = 6$, so whatever formula you derive must give 5, 5 and 6 there.
 
 **Example P0.2.29.** The averaging reproduces the first of those values. For $n = 4$, $m = 3$ and $k = 0$ the cube roots of unity are $1$, $\omega$ and $\bar\omega$, with $1 + \omega = e^{i\pi/3}$. So $(1 + \omega)^4 + (1 + \bar\omega)^4 = 2\cos(4\pi/3) = -1$, and the average is $(16 - 1)/3 = 5$, as the direct count says.
 

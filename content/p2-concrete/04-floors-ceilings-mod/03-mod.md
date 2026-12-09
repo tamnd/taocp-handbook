@@ -35,7 +35,7 @@ In particular $x \bmod y = x$ when $0 \le x < y$, and $|x \bmod y| < |y|$.
 
 Lean: `TAOCP.floor_mul_add_kmod` states $y \lfloor x/y \rfloor + x \bmod y = x$; for $y > 0$ the range is `Int.sub_floor_div_mul_nonneg` and `Int.sub_floor_div_mul_lt` (proved in Mathlib). The range for $y < 0$ is not yet stated for `TAOCP.kmod`.
 
-*Proof.* The idea is to multiply the bracket for $x/y$ by $y$. The first claim is the definition. Let $q = \lfloor x/y \rfloor$, so $0 \le x/y - q < 1$. If $y > 0$, multiply by $y$: $0 \le x - qy < y$. If $y < 0$, multiplication by $y$ reverses the inequalities: $y < x - qy \le 0$. If $0 \le x < y$, then $\lfloor x/y \rfloor = 0$ and $x \bmod y = x$. $\square$
+*Proof.* Multiply the bracket for $x/y$ by $y$. The first claim is the definition. Let $q = \lfloor x/y \rfloor$, so $0 \le x/y - q < 1$. If $y > 0$, multiply by $y$: $0 \le x - qy < y$. If $y < 0$, multiplication by $y$ reverses the inequalities: $y < x - qy \le 0$. If $0 \le x < y$, then $\lfloor x/y \rfloor = 0$ and $x \bmod y = x$. $\square$
 
 The range and the multiple of $y$ pin the remainder down, and this is the form to use in proofs.
 

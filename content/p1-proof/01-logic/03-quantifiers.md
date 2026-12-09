@@ -52,7 +52,7 @@ The same laws hold for each quantifier in front of a longer statement, so $\neg\
 
 Lean: `not_forall` and `not_exists` (Mathlib); `not_forall` needs classical logic, which Mathlib uses everywhere.
 
-*Proof.* The idea is to read each quantifier as a statement about the elements of $D$ and to negate it.
+*Proof.* Read each quantifier as a statement about the elements of $D$ and negate it.
 
 Rule 1. The statement $\forall x\ P(x)$ is false exactly when $P(a)$ is false for at least one $a \in D$. That is the same as saying that $\neg P(a)$ is true for at least one $a$, which is $\exists x\ \neg P(x)$.
 

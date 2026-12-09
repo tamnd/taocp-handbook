@@ -36,7 +36,7 @@ Lean: not stated.
 
 The matrix form captures the recurrence once, and later identities follow from the rules for products and determinants.
 
-**Theorem P2.10.6 (the matrix form, TAOCP eq. 1.2.8(5)).** Let $Q$ be the matrix with the rows $(1, 1)$ and $(1, 0)$. For every $n \ge 1$,
+**Theorem P2.10.6 (the matrix form, TAOCP eq. 1.2.8(5)).** Let $Q$ be the matrix with rows $(1, 1)$ and $(1, 0)$. For every $n \ge 1$,
 $$Q^n = \begin{pmatrix}F_{n+1} & F_n \\ F_n & F_{n-1}\end{pmatrix}.$$
 
 Lean: not stated.
@@ -92,7 +92,7 @@ The recurrence needs $n - 1$ additions for $F_n$; the doubling formulas double t
 
 **Method (fast doubling).** Given an integer $n \ge 0$, it computes the pair $(F_n, F_{n+1})$ with $O(\log n)$ multiplications.
 
-The idea is to read the bits of $n$ from the left and to keep the pair $(a, b) = (F_k, F_{k+1})$, where $k$ is the number that the bits read so far form. Reading one more bit turns $k$ into $2k$ or $2k+1$, and the doubling formulas give the new pair.
+Read the bits of $n$ from the left and keep the pair $(a, b) = (F_k, F_{k+1})$, where $k$ is the number that the bits read so far form. Reading one more bit turns $k$ into $2k$ or $2k+1$, and the doubling formulas give the new pair.
 
 ```
 fast_doubling(n):

@@ -51,7 +51,7 @@ A trie with one key is a bare leaf and the search reads no digit, which is why t
 
 In the binary example, $000$ and $001$ share the prefix $00$ of length $2$, so each costs $3$ digits. The key $011$ shares only $0$ with the others, so it costs $2$, and $110$ shares nothing and costs $1$. The total is $9$. In the $M=4$ example the key $120$ shares nothing and costs $1$, the keys $012$, $013$, $301$ and $303$ share two digits with a partner and cost $3$ each, and $322$ shares only $3$ and costs $2$, so the total over the six keys is $1+3+3+3+3+2=15$.
 
-The idea of the proof is that the structure of the trie is built from the shared prefixes, level by level, so that induction on the definition reads the lemma off.
+The trie is built from the shared prefixes, level by level, so induction on the definition reads the lemma off.
 
 *Proof.* A node of $T(S,l)$ with $|S|\ge2$ exists exactly when the $|S|\ge2$ keys share a prefix of length $l$, and its subtree for the digit $d$ is $T(S_d,l+1)$, so the internal nodes below it correspond to the shared prefixes that extend the prefix of the node. A key $x$ goes through the internal nodes of levels $0,1,\ldots$ as long as its prefix of that length is shared. The prefix of length $\sigma$ is shared and the prefix of length $\sigma+1$ is not, so the nodes of levels $0,\ldots,\sigma$ are internal and the cell of $x$ in the node of level $\sigma$ holds $x$ itself. The search reads one digit at each of the $\sigma+1$ nodes. $\square$
 

@@ -21,7 +21,7 @@ When the keys are not equally likely, the best tree is not the balanced one: a k
 
 The key $k$ is asked for with the weight $p_k$. A search that fails in the gap $j$, between the keys $j$ and $j+1$, has the weight $q_j$. The weights are not forced to add up to $1$. The cost of a tree is the sum of the weights times the number of comparisons: a key on level $l$ takes $l+1$ comparisons, and a gap on level $l$ takes $l$.
 
-The tree of a range of the table, from the gap $i$ to the gap $j$ with the keys $i+1,\ldots,j$ between them, has a root $k$ and two subtrees on the smaller ranges $i..k-1$ and $k..j$. If the whole tree is best, so is each subtree, because the two choices do not interact; this is the recurrence that makes dynamic programming possible.
+The tree of a range of the table, from the gap $i$ to the gap $j$ with keys $i+1,\ldots,j$ between them, has a root $k$ and two subtrees on the smaller ranges $i..k-1$ and $k..j$. If the whole tree is best, so is each subtree, because the two choices do not interact; this is the recurrence that makes dynamic programming possible.
 
 Looking at all roots of every range costs too much. But if a range grows by a gap on the right, a best root does not move to the left, and likewise for a gap added on the left it does not move right. So the roots to test in a range lie between the best roots of the two ranges that are one shorter.
 

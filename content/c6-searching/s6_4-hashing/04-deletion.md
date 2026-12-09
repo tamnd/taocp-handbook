@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Deleting a key from an open-addressing table looks like the easiest operation: empty its cell. It is not, because an empty cell tells every later search that its key cannot be farther on, and keys that were placed beyond the cell now become unreachable. There are two cures. A marker can keep the cell in use as a dead cell, which works with any probe sequence at the price of slower failures. For linear probing there is a better one, a rule that moves keys back into the hole and leaves a table that no insertion order of the remaining keys could tell apart from a table that never held the deleted key. The second cure is the main result here, and a hand run shows it at work.
+Deleting a key from an open-addressing table looks like the easiest operation: empty its cell. It is not, because an empty cell tells every later search that its key cannot be farther on, and keys that were placed beyond the cell now become unreachable. There are two cures. A marker can keep the cell in use as a dead cell, which works with any probe sequence at the price of slower failures. For linear probing there is a better one, a rule that moves keys back into the hole and leaves a table that no insertion order of the remaining keys could tell apart from a table that never held the deleted key. The second cure is the main result here, and a hand run follows.
 
 ### The ideas
 

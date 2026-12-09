@@ -35,7 +35,7 @@ Lean: Mathlib `Finset.sum` over the Finset `Finset.filter R s` of a finite set `
 
 **Example P2.1.6.** A relation can restate a range, and it can describe no terms at all. The relation $m \le j \le n$ gives back the sum with limits, $\sum_{m \le j \le n} a_j = \sum_{j=m}^{n} a_j$. The relation $j^2 = 2$ is true for no integer, so $\sum_{j^2 = 2} a_j = 0$ for every family $a_j$.
 
-The definition picks a list, so it is sound only if two lists of the same terms give the same sum. The idea is to pull one term to the end of both lists and compare what is left.
+The definition picks a list, so it is sound only if two lists of the same terms give the same sum. Pull one term to the end of both lists and compare what is left.
 
 **Lemma P2.1.7 (order of the terms).** Let $F$ be a finite set with $N$ elements and let $a_x$ be a number for each $x \in F$. Let $x_1, \dots, x_N$ and $y_1, \dots, y_N$ be two lists that each contain every element of $F$ once. Then $a_{x_1} + \cdots + a_{x_N} = a_{y_1} + \cdots + a_{y_N}$.
 
@@ -61,7 +61,7 @@ Lean: Mathlib writes `if i = j then 1 else 0`, and `Pi.single` and `Finsupp.sing
 
 **Example P2.1.12.** The delta picks one term out of a sum. For each integer $i$ the family $j \mapsto \delta_{ij} a_j$ has one term that can be nonzero, the term with $j = i$, so $\sum_{j} \delta_{ij} a_j = a_i$, where the sum is over all integers in the sense of the definition of finite support below.
 
-**Example P2.1.13.** In matrix language the delta is the identity. The $n \times n$ identity matrix has the entries $\delta_{ij}$ for $1 \le i, j \le n$, and its trace is $\sum_{i=1}^{n} \delta_{ii} = n$. The product of two matrices $A$ and $B$ has the entries $\sum_{k=1}^{n} a_{ik} b_{kj}$, and with $B$ the identity this sum is $\sum_{k} a_{ik} \delta_{kj} = a_{ij}$.
+**Example P2.1.13.** In matrix language the delta is the identity. The $n \times n$ identity matrix has entries $\delta_{ij}$ for $1 \le i, j \le n$, and its trace is $\sum_{i=1}^{n} \delta_{ii} = n$. The product of two matrices $A$ and $B$ has entries $\sum_{k=1}^{n} a_{ik} b_{kj}$, and with $B$ the identity this sum is $\sum_{k} a_{ik} \delta_{kj} = a_{ij}$.
 
 **Proposition P2.1.14 (algebra of brackets).** For statements $P$ and $Q$:
 
@@ -121,7 +121,7 @@ For terms that are never negative there is no such danger, because partial sums 
 
 Lean: Mathlib `hasSum_iff_tendsto_nat_of_nonneg` and `summable_of_sum_le` give forms of this for nonnegative real terms (proved in Mathlib); `Equiv.tsum_eq` is the change of variable.
 
-*Proof.* The idea is that a monotone sequence converges exactly when it is bounded, and that every finite subsum lies below some partial sum $P_n + Q_n$. Let $P_n = \sum_{R(j),\, 0 \le j < n} a_j$ and $Q_n = \sum_{R(j),\, -n \le j < 0} a_j$. Since the terms are nonnegative, both sequences are nondecreasing. A nondecreasing sequence of reals has a finite limit if and only if it is bounded, and then the limit is its least upper bound. Each finite set $F$ lies in the interval $-n \le j < n$ for some $n$, so $\sum_{j \in F} a_j \le P_n + Q_n$. Each $P_n + Q_n$ is itself a finite subsum. So the finite subsums are bounded exactly when $P_n + Q_n$ is bounded, that is, when both $P_n$ and $Q_n$ are bounded. Then the least upper bound of the finite subsums is $\lim (P_n + Q_n) = \lim P_n + \lim Q_n$. For the last claim, $p$ maps the finite subsets where $S$ is true one to one onto the finite subsets where $R$ is true, and it keeps the value of each finite subsum. So the two sets of finite subsums are the same, with the same least upper bound. $\square$
+*Proof.* A monotone sequence converges exactly when it is bounded, and every finite subsum lies below some partial sum $P_n + Q_n$. Let $P_n = \sum_{R(j),\, 0 \le j < n} a_j$ and $Q_n = \sum_{R(j),\, -n \le j < 0} a_j$. Since the terms are nonnegative, both sequences are nondecreasing. A nondecreasing sequence of reals has a finite limit if and only if it is bounded, and then the limit is its least upper bound. Each finite set $F$ lies in the interval $-n \le j < n$ for some $n$, so $\sum_{j \in F} a_j \le P_n + Q_n$. Each $P_n + Q_n$ is itself a finite subsum. So the finite subsums are bounded exactly when $P_n + Q_n$ is bounded, that is, when both $P_n$ and $Q_n$ are bounded. Then the least upper bound of the finite subsums is $\lim (P_n + Q_n) = \lim P_n + \lim Q_n$. For the last claim, $p$ maps the finite subsets where $S$ is true one to one onto the finite subsets where $R$ is true, and it keeps the value of each finite subsum. So the two sets of finite subsums are the same, with the same least upper bound. $\square$
 
 ### Proof
 

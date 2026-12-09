@@ -67,7 +67,7 @@ Node: 6.2.3-lemma-minimum-tree · Lean: `TAOCP.S6_2_3.theorem_A`
 
 A balanced tree of height $5$ has at least $F_7-1=12$ nodes, so a balanced tree with $11$ nodes has height $4$ at most. The tree `50(30(20,.),70)` has height $3$ and $4=F_5-1$ nodes, the least possible, and its shape is that of $T_3$.
 
-*Proof.* The idea is that in the thinnest tree one subtree must have the height $h-1$, and the other can be only slightly lower. Induct on $h$. The cases $h=0$ and $h=1$ are clear, as in the last lemma. Let $h\ge2$. One subtree of the root has height $h-1$; the second one's height is $h-1$ or $h-2$, because the heights differ by at most $1$ and neither exceeds $h-1$. Both subtrees are balanced. By the induction hypothesis the number of nodes is at least $1+(F_{h+1}-1)+(F_{h'+2}-1)$ with $h'\in\{h-1,h-2\}$. Since $F_{h'+2}\ge F_h$, this is at least $F_{h+1}+F_h-1=F_{h+2}-1$. The last lemma shows that $T_h$ reaches the value. $\square$
+*Proof.* In the thinnest tree one subtree must have the height $h-1$, and the other can be only slightly lower. Induct on $h$. The cases $h=0$ and $h=1$ are clear, as in the last lemma. Let $h\ge2$. One subtree of the root has height $h-1$; the second one's height is $h-1$ or $h-2$, because the heights differ by at most $1$ and neither exceeds $h-1$. Both subtrees are balanced. By the induction hypothesis the number of nodes is at least $1+(F_{h+1}-1)+(F_{h'+2}-1)$ with $h'\in\{h-1,h-2\}$. Since $F_{h'+2}\ge F_h$, this is at least $F_{h+1}+F_h-1=F_{h+2}-1$. The last lemma shows that $T_h$ reaches the value. $\square$
 
 Now the bound on the height follows by inverting $N\ge F_{h+2}-1$.
 
@@ -121,7 +121,7 @@ The number $B_h=B_h(1)$ of balanced trees of height $h$ satisfies $B_0=B_1=1$ an
 
 For instance $B_2(z)=z\cdot z\,(z+2)=2z^2+z^3$, which lists the trees `b(a,.)`, `a(.,b)` and `b(a,c)`, so $B_2=3$. Next, $B_3(z)=z\,B_2\,(B_2+2z)=4z^4+6z^5+4z^6+z^7$, and $B_3=15$. The coefficient of $z^7$ is the complete tree. The coefficient $4$ of $z^4$ counts the trees of height $3$ with four nodes: such a tree has a subtree of one node on one side and a subtree of two nodes on the other, the two-node subtree has $2$ shapes and the two sides give $2$ choices, so there are $4$ trees.
 
-*Proof.* The idea is to classify a tree by the heights of its two subtrees and multiply, since the subtrees are chosen independently. A tree of height $h+1\ge2$ has a root with two balanced subtrees. The height of the tree is one more than the larger subtree height, so the pair of subtree heights is $(h,h)$, $(h,h-1)$ or $(h-1,h)$, and no other pair is allowed. A tree of $n$ nodes in total has $n-1$ nodes in the subtrees. Summing the products of the generating functions gives $B_{h+1}=z\bigl(B_h^2+2B_hB_{h-1}\bigr)$. Setting $z=1$ gives the recurrence of the numbers. $\square$
+*Proof.* Classify a tree by the heights of its two subtrees and multiply, since the subtrees are chosen independently. A tree of height $h+1\ge2$ has a root with two balanced subtrees. The height of the tree is one more than the larger subtree height, so the pair of subtree heights is $(h,h)$, $(h,h-1)$ or $(h-1,h)$, and no other pair is allowed. A tree of $n$ nodes in total has $n-1$ nodes in the subtrees. Summing the products of the generating functions gives $B_{h+1}=z\bigl(B_h^2+2B_hB_{h-1}\bigr)$. Setting $z=1$ gives the recurrence of the numbers. $\square$
 
 At height $4$ the counts by size are spread over nine sizes:
 $$B_4(z)=16z^7+32z^8+44z^9+60z^{10}+70z^{11}+56z^{12}+28z^{13}+8z^{14}+z^{15},$$

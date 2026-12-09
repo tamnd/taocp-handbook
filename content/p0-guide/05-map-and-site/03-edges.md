@@ -19,7 +19,7 @@ The edges carry status from node to node. A node is `proved` only when every nod
 
 **Example P0.5.9.** A complete proof of its own does not make a node `proved`. Take three nodes with invented links: a K3 exercise of Section 1.2.6 uses equation 1.2.6(21), and that equation uses the definition of the binomial coefficient. If the definition is `defined` and the equation is `proved`, the exercise can be `proved`. If the equation is only `stated`, the exercise is at most `proved-mod`, even with a complete proof of its own.
 
-**Example P0.5.10.** A change at the bottom of the map travels up every path at once. Take four nodes $A$, $B$, $C$ and $D$ with the edges $A \to B$, $A \to C$, $B \to D$ and $C \to D$. Every other node depends on $D$, directly or not. If $D$ loses its proof, then $B$, $C$ and $A$ all become `proved-mod`; when $D$ is proved again, all three return to `proved`, and nobody has to touch their files.
+**Example P0.5.10.** A change at the bottom of the map travels up every path at once. Take four nodes $A$, $B$, $C$ and $D$ with edges $A \to B$, $A \to C$, $B \to D$ and $C \to D$. Every other node depends on $D$, directly or not. If $D$ loses its proof, then $B$, $C$ and $A$ all become `proved-mod`; when $D$ is proved again, all three return to `proved`, and nobody has to touch their files.
 
 ### How the site draws the edges
 

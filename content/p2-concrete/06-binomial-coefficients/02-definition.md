@@ -29,7 +29,7 @@ $k$-combinations. This is eq. 1.2.6(2). The number is written $\binom{n}{k}$, re
 
 Lean: `Finset.card_powersetCard` in Mathlib, which gives the number of subsets of size $k$ of a finite set $s$ as `s.card.choose k`.
 
-*Proof.* The idea is to count the $k$-arrangements of $S$ in two ways, and to forget the order. By Section 6.1 there are $n^{\underline{k}}$ of them. Each is a row of $k$ different elements, so it determines the set $A$ of its elements, a $k$-combination; conversely, each $k$-combination $A$ comes from exactly $k!$ rows, the permutations of $A$. So $n^{\underline{k}} = k! \cdot c$, where $c$ is the number of $k$-combinations. Divide by $k!$. $\square$
+*Proof.* Count the $k$-arrangements of $S$ in two ways, and forget the order. By Section 6.1 there are $n^{\underline{k}}$ of them. Each is a row of $k$ different elements, so it determines the set $A$ of its elements, a $k$-combination; conversely, each $k$-combination $A$ comes from exactly $k!$ rows, the permutations of $A$. So $n^{\underline{k}} = k! \cdot c$, where $c$ is the number of $k$-combinations. Divide by $k!$. $\square$
 
 The quotient $n^{\underline{k}}/k!$ is an integer because it counts something; the formula alone does not show this. The Proof part gives a second reason, through the addition formula of Section 6.3.
 

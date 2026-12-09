@@ -62,7 +62,7 @@ ExtEuclid(m, n):                         -- m >= 1, n >= 1
 
 The names $a'$ and $b'$ are two more variables. Each assignment to a tuple is simultaneous, so the right side uses the old values. The three assignments after the test form one box, the update.
 
-The idea of the proof is that $a$ and $b$ are kept so that $d$ is always a combination of $m$ and $n$, and $a'$, $b'$ do the same for $c$. When the update replaces $(c, d)$ by $(d, r)$ it must find the combination for $r = c - qd$, and that is the combination for $c$ minus $q$ times the combination for $d$, which is the recurrence in the last two lines.
+The variables $a$ and $b$ are kept so that $d$ is always a combination of $m$ and $n$, and $a'$, $b'$ do the same for $c$. When the update replaces $(c, d)$ by $(d, r)$ it must find the combination for $r = c - qd$, and that is the combination for $c$ minus $q$ times the combination for $d$, which is the recurrence in the last two lines.
 
 **Theorem P1.8.29 (the extended algorithm is totally correct).** For positive integers $m$ and $n$ the algorithm stops, with $d = \gcd(m, n)$ and $am + bn = d$.
 

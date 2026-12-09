@@ -39,7 +39,7 @@ The two definitions fit together in the theorem that most of this chapter uses. 
 
 Lean: `Set.Subset.antisymm` and `Set.ext_iff` (Mathlib).
 
-*Proof.* The idea is that the biconditional in the definition of equality splits into its two implications, and each implication is one inclusion. If $A = B$, then each element of $A$ is an element of $B$ and each element of $B$ is an element of $A$. Conversely, let $A \subseteq B$ and $B \subseteq A$. Take any $x$. If $x \in A$, then $x \in B$. If $x \in B$, then $x \in A$. So $x \in A \leftrightarrow x \in B$ for every $x$. $\square$
+*Proof.* The biconditional in the definition of equality splits into its two implications, and each implication is one inclusion. If $A = B$, then each element of $A$ is an element of $B$ and each element of $B$ is an element of $A$. Conversely, let $A \subseteq B$ and $B \subseteq A$. Take any $x$. If $x \in A$, then $x \in B$. If $x \in B$, then $x \in A$. So $x \in A \leftrightarrow x \in B$ for every $x$. $\square$
 
 **Example P1.2.8.** To show $\{x \in \mathbb{Z} : x^2 = 4\} = \{-2, 2\}$, take an $x$ with $x^2 = 4$. Then $(x - 2)(x + 2) = 0$, so $x = 2$ or $x = -2$, which proves the inclusion $\subseteq$. For the other, $(-2)^2 = 4$ and $2^2 = 4$.
 

@@ -130,9 +130,9 @@ Node: 6.5-thm-colex · Lean: not yet stated
 
 This is the combinatorial number system of exercise 1.2.6-56, which the book cites for this step. The number of a subset is its position when the subsets are ordered by the largest element first, then by the next largest, and so on. For $n=4$ and $k=2$ the six subsets $\{0,1\},\{0,2\},\{1,2\},\{0,3\},\{1,3\},\{2,3\}$ get $0,1,2,3,4,5$, and for $n=12$ and $k=4$ the $495$ subsets get each of $0,\dots,494$ once, so the list number $252$ above is one of $495$.
 
-The idea of the proof is that the subsets with a given largest element form one block of consecutive numbers, and the blocks follow each other without a gap.
+The subsets with a given largest element form one block of consecutive numbers, and the blocks follow each other without a gap.
 
-*Proof.* Induction on $k$. For $k=1$ the map is $p_1\mapsto p_1$. Let $k\ge2$. The subsets with the largest element $p_k=p$ have the numbers $\binom pk+m$, where $m$ is the number of the $(k-1)$-subset $\{p_1,\dots,p_{k-1}\}$ of $\{0,\dots,p-1\}$. By induction $m$ runs once through $0,\dots,\binom p{k-1}-1$, so these subsets fill $\binom pk,\dots,\binom pk+\binom p{k-1}-1=\binom{p+1}k-1$ once each. The blocks for $p=k-1,k,\dots,n-1$ start at $\binom{k-1}k=0$ and each starts where the previous one ends, so together they fill $0,\dots,\binom nk-1$ once each. $\square$
+*Proof.* Induction on $k$. For $k=1$ the map is $p_1\mapsto p_1$. Let $k\ge2$. The subsets with the largest element $p_k=p$ have numbers $\binom pk+m$, where $m$ is the number of the $(k-1)$-subset $\{p_1,\dots,p_{k-1}\}$ of $\{0,\dots,p-1\}$. By induction $m$ runs once through $0,\dots,\binom p{k-1}-1$, so these subsets fill $\binom pk,\dots,\binom pk+\binom p{k-1}-1=\binom{p+1}k-1$ once each. The blocks for $p=k-1,k,\dots,n-1$ start at $\binom{k-1}k=0$ and each starts where the previous one ends, so together they fill $0,\dots,\binom nk-1$ once each. $\square$
 
 A more flexible scheme builds the address from pieces of the record.
 

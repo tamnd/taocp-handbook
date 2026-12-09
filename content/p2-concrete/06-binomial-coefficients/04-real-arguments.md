@@ -19,7 +19,7 @@ Defining $\binom{r}{k}$ for every real $r$ pays off in three ways. An identity p
 
 Lean: `Polynomial.eq_of_infinite_eval_eq` in Mathlib, and `Polynomial.funext` for an infinite ring of coefficients.
 
-*Proof.* The idea is that the difference $p - q$ has too many roots to be nonzero. It has infinitely many, and a nonzero polynomial of degree $d$ has at most $d$ roots, since each root $a$ splits off a factor $x - a$ and lowers the degree by one. So $p - q$ is the zero polynomial. $\square$
+*Proof.* The difference $p - q$ has too many roots to be nonzero. It has infinitely many, and a nonzero polynomial of degree $d$ has at most $d$ roots, since each root $a$ splits off a factor $x - a$ and lowers the degree by one. So $p - q$ is the zero polynomial. $\square$
 
 The argument applies to an identity in $r$ when, for fixed integer indices, both sides are polynomials in $r$. That holds for $\binom{r}{k}$, for $\binom{r + a}{k}$ with a fixed $a$, and for finite sums and products of such terms. It fails when $r$ appears in a lower index or in the number of terms of a sum.
 
@@ -71,7 +71,7 @@ In the series of Theorem P2.6.54, multiplying by $1 - x$ lowers the exponent by 
 $$(1 - x)\,S_{n+1}(x) = \sum_{k \ge 0} a_{n+1,k} x^k - \sum_{k \ge 0} a_{n+1,k-1} x^k = \sum_{k \ge 0} a_{n,k} x^k = S_n(x) = \frac{1}{(1 - x)^n}.$$
 Divide by $1 - x$. The second form follows from the first by putting $-x$ for $x$ and using the theorem on a negative integer upper index, since $\binom{n+k-1}{k}(-x)^k = \binom{-n}{k}x^k$.
 
-To see the polynomial argument at work, recall that Section 6.3 gave a counting proof of trinomial revision for natural $r$ only, and the polynomial argument extends it. For fixed integers $m$ and $k$, both sides $\binom{r}{m}\binom{m}{k}$ and $\binom{r}{k}\binom{r-k}{m-k}$ are polynomials in $r$. They agree at each natural number $r$, so they agree for every real $r$. The same argument turns the counting proof of the addition formula into a proof for every real $r$. It cannot reach symmetry, $\binom{n}{k} = \binom{n}{n - k}$, because $n$ occurs in the lower index on the right, and that is why symmetry fails for negative $n$.
+Recall that Section 6.3 gave a counting proof of trinomial revision for natural $r$ only, and the polynomial argument extends it. For fixed integers $m$ and $k$, both sides $\binom{r}{m}\binom{m}{k}$ and $\binom{r}{k}\binom{r-k}{m-k}$ are polynomials in $r$. They agree at each natural number $r$, so they agree for every real $r$. The same argument turns the counting proof of the addition formula into a proof for every real $r$. It cannot reach symmetry, $\binom{n}{k} = \binom{n}{n - k}$, because $n$ occurs in the lower index on the right, and that is why symmetry fails for negative $n$.
 
 ### Examples
 

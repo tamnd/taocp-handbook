@@ -53,7 +53,7 @@ Irrationality says that no fraction exists, so assume a fraction in lowest terms
 
 Lean: `irrational_sqrt_two` (Mathlib).
 
-*Proof.* The idea is that squaring turns the fraction into a statement about parity, which Example P1.3.19 pulls back to $p$ and then to $q$. Suppose $\sqrt 2 = p/q$ with integers $p$ and $q$, $q > 0$, in lowest terms. Squaring gives $p^2 = 2q^2$. So $p^2$ is even, and $p$ is even by Example P1.3.19. Write $p = 2k$. Then $4k^2 = 2q^2$ and $q^2 = 2k^2$, so $q^2$ is even and $q$ is even. Now $p$ and $q$ are both even, which contradicts the assumption that they have no common factor larger than $1$. $\square$
+*Proof.* Squaring turns the fraction into a statement about parity, which Example P1.3.19 pulls back to $p$ and then to $q$. Suppose $\sqrt 2 = p/q$ with integers $p$ and $q$, $q > 0$, in lowest terms. Squaring gives $p^2 = 2q^2$. So $p^2$ is even, and $p$ is even by Example P1.3.19. Write $p = 2k$. Then $4k^2 = 2q^2$ and $q^2 = 2k^2$, so $q^2$ is even and $q$ is even. Now $p$ and $q$ are both even, which contradicts the assumption that they have no common factor larger than $1$. $\square$
 
 Where does the proof use the number $2$, and where does it fail for a square?
 
@@ -67,7 +67,7 @@ The second classical result asks for a prime that any finite list of primes miss
 
 Lean: `Nat.exists_infinite_primes` (Mathlib).
 
-*Proof.* The idea is to build from the list a number that none of the listed primes can divide, and to take a prime factor of it. Let $N = p_1 p_2 \cdots p_n + 1$. Then $N > 1$, and $N$ has a smallest divisor $q > 1$, which is a prime: a smaller divisor of $q$ would be a smaller divisor of $N$ above $1$. Suppose $q = p_i$ for some $i$. Then $q \mid p_1 \cdots p_n$ and $q \mid N$, so $q \mid N - p_1 \cdots p_n = 1$ by rule 2 of the division theorem. This is impossible, since $q > 1$. So $q$ is a prime that is not in the list. $\square$
+*Proof.* Build from the list a number that none of the listed primes can divide, and take a prime factor of it. Let $N = p_1 p_2 \cdots p_n + 1$. Then $N > 1$, and $N$ has a smallest divisor $q > 1$, which is a prime: a smaller divisor of $q$ would be a smaller divisor of $N$ above $1$. Suppose $q = p_i$ for some $i$. Then $q \mid p_1 \cdots p_n$ and $q \mid N$, so $q \mid N - p_1 \cdots p_n = 1$ by rule 2 of the division theorem. This is impossible, since $q > 1$. So $q$ is a prime that is not in the list. $\square$
 
 **Example P1.3.31.** For the list $2, 3, 5, 7, 11, 13$ the number $N = 30031 = 59 \cdot 509$ is not prime, but its smallest divisor $59$ is a prime outside the list. The proof gives a new prime, not a proof that $N$ is prime.
 

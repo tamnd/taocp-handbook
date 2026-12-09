@@ -25,9 +25,9 @@ $$\Delta(uv) = u \, \Delta v + E v \, \Delta u = v \, \Delta u + E u \, \Delta v
 
 Lean: Mathlib `fwdDiff_smul` (the third form, proved in Mathlib).
 
-*Proof.* The idea is to change one factor at a time: from $u'v' - uv$, pass first to $uv'$ and then to $uv$. Write $u = u(x)$, $v = v(x)$, $u' = u(x+1)$ and $v' = v(x+1)$. Then $\Delta(uv)(x) = u'v' - uv$. Add and subtract $uv'$: $u'v' - uv = u(v' - v) + v'(u' - u) = u \Delta v + E v \Delta u$. The second form is the first with $u$ and $v$ exchanged. For the third form, write $E v = v + \Delta v$ in the first. $\square$
+*Proof.* Change one factor at a time: from $u'v' - uv$, pass first to $uv'$ and then to $uv$. Write $u = u(x)$, $v = v(x)$, $u' = u(x+1)$ and $v' = v(x+1)$. Then $\Delta(uv)(x) = u'v' - uv$. Add and subtract $uv'$: $u'v' - uv = u(v' - v) + v'(u' - u) = u \Delta v + E v \Delta u$. The second form is the first with $u$ and $v$ exchanged. For the third form, write $E v = v + \Delta v$ in the first. $\square$
 
-**Example P2.3.30.** A product of a polynomial and an exponential shows the rule at work, and how the shift enters. Let $u(x) = x$ and $v(x) = 2^x$. Then $\Delta u = 1$ and $\Delta v = 2^x$, so the theorem gives $\Delta(x 2^x) = x 2^x + 2^{x+1} = (x+2) 2^x$. Directly: $(x+1)2^{x+1} - x 2^x = 2^x (2x + 2 - x) = (x+2) 2^x$.
+**Example P2.3.30.** A product of a polynomial and an exponential shows how the shift enters. Let $u(x) = x$ and $v(x) = 2^x$. Then $\Delta u = 1$ and $\Delta v = 2^x$, so the theorem gives $\Delta(x 2^x) = x 2^x + 2^{x+1} = (x+2) 2^x$. Directly: $(x+1)2^{x+1} - x 2^x = 2^x (2x + 2 - x) = (x+2) 2^x$.
 
 The derivative of a product is $u v' + v u'$ with no shift. The shift in $E v$ is the price of a finite step: the term $\Delta u \Delta v$ of the third form is the discrete version of $du \, dv$, which calculus neglects.
 
@@ -125,7 +125,7 @@ Lean: not yet stated.
 
 Summation by parts is the product rule summed with the fundamental theorem, and every result of the section is one application of it with a good choice of $u$ and $\Delta v$. The rule moves a difference from one factor to the other, at the cost of a shift. The choice is right when the new sum $\sum E v \, \Delta u$ is one that Section 3.1 can do directly.
 
-For $k x^k$ the factor $k$ is differenced to $1$, and the new sum is geometric. For $H_k$ times a polynomial, the harmonic number is differenced to $\frac{1}{k+1}$, and this cancels one factor of the indefinite sum of the polynomial. The cancellation $\binom{k+1}{m+1} \frac{1}{k+1} = \frac{1}{m+1}\binom{k}{m}$ is the heart of the proof of equation 1.2.7(9). It works because the indefinite sum of $\binom{k}{m}$ is $\binom{k}{m+1}$, and the shift $E$ turns this into $\binom{k+1}{m+1}$, which contains the factor $k + 1$. That is why the sum is taken for $\binom{k}{m} H_k$ and not for $k^m H_k$: binomial coefficients are the functions for which the method closes.
+For $k x^k$ the factor $k$ is differenced to $1$, and the new sum is geometric. For $H_k$ times a polynomial, the harmonic number is differenced to $\frac{1}{k+1}$, and this cancels one factor of the indefinite sum of the polynomial. The cancellation $\binom{k+1}{m+1} \frac{1}{k+1} = \frac{1}{m+1}\binom{k}{m}$ carries the proof of equation 1.2.7(9). It works because the indefinite sum of $\binom{k}{m}$ is $\binom{k}{m+1}$, and the shift $E$ turns this into $\binom{k+1}{m+1}$, which contains the factor $k + 1$. That is why the sum is taken for $\binom{k}{m} H_k$ and not for $k^m H_k$: binomial coefficients are the functions for which the method closes.
 
 ### Examples
 

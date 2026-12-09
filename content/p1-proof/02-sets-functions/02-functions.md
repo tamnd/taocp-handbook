@@ -74,7 +74,7 @@ The central fact is that the functions that can be undone are exactly the biject
 
 Lean: `Function.bijective_iff_has_inverse` and `Equiv.ofBijective` (Mathlib).
 
-*Proof.* The idea is to build the inverse from the two properties: surjectivity says that each $b$ has a preimage, and injectivity says that the preimage is unique, so that choosing it defines a function.
+*Proof.* Build the inverse from the two properties: surjectivity says that each $b$ has a preimage, and injectivity says that the preimage is unique, so that choosing it defines a function.
 
 First, let $f$ be bijective and construct $g$. For each $b \in B$ there is an $a$ with $f(a) = b$, by surjectivity, and this $a$ is unique, by injectivity. Define $g(b)$ to be this $a$. Then $f(g(b)) = b$ for all $b$. For $a \in A$, $f(g(f(a))) = f(a)$, and injectivity of $f$ gives $g(f(a)) = a$.
 

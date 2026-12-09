@@ -112,7 +112,7 @@ $$\nu_p(n!) = \sum_{i=0}^{r} d_i \frac{p^i - 1}{p - 1} = \frac{\sum_i d_i p^i - 
 
 ### Examples
 
-**Example P2.5.39.** The exponents of the small primes in $100!$ show Legendre's formula at work. For $p = 2$ the terms are
+**Example P2.5.39.** Legendre's formula gives the exponents of the small primes in $100!$. For $p = 2$ the terms are
 $$\lfloor 100/2 \rfloor + \lfloor 100/4 \rfloor + \lfloor 100/8 \rfloor + \lfloor 100/16 \rfloor + \lfloor 100/32 \rfloor + \lfloor 100/64 \rfloor = 50 + 25 + 12 + 6 + 3 + 1 = 97.$$
 For $p = 3$: $33 + 11 + 3 + 1 = 48$. For $p = 5$: $20 + 4 = 24$. For $p = 7$: $14 + 2 = 16$. The digit form checks the first value: $100 = 1100100_2$ has three $1$ digits, and $(100 - 3)/1 = 97$. It also checks the value for $p = 3$: $100 = 10201_3$ has digit sum $4$, and $(100 - 4)/2 = 48$.
 
