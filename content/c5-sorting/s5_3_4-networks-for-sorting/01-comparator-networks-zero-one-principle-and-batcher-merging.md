@@ -22,7 +22,7 @@ The zero-one principle reduces the test of a network from all inputs to the $2^n
 
 ### The ideas
 
-A network is a list $[i_1:j_1],[i_2:j_2],\dots$ of pairs of lines. The comparator $[i:j]$ with $i<j$ leaves the smaller value on line $i$ and the larger on line $j$. The same list serves for every input, so a network is a picture to be read from left to right, not a program with tests in it.
+A network is a list $[i_1:j_1],[i_2:j_2],\dots$ of pairs of lines. The comparator $[i:j]$ with $i<j$ leaves the smaller value on line $i$ and the larger on line $j$. The same list serves for every input, so a network is a picture to be read from left to right, with no tests in it.
 
 The first question is how to know that a given network sorts. Trying all $n!$ orderings is hopeless, but a comparator commutes with every nondecreasing map $f$ of the values, because $\min(f(a),f(b))=f(\min(a,b))$. So if a network fails on some input, it also fails on the zero-one vector obtained by sending the small values to $0$ and the large ones to $1$ with a suitable threshold. To test a network, run the $2^n$ vectors of zeros and ones. The same argument works for any class of inputs that nondecreasing maps keep inside the class, and that is what makes the next two ideas provable.
 
@@ -62,7 +62,7 @@ The hat marks the network form of a quantity that is also defined for comparison
 
 The network $[1:2],[2:3],[1:2]$ sorts three lines; Table 1 shows its run on all eight zero-one inputs, and the zero-one principle below turns that table into a proof. The network $[1:3],[2:3]$ is a $(2,1)$-merging network: lines $1,2$ hold $x_1\le x_2$ and line $3$ holds $y_1$. The input $(2,3,1)$ gives $(1,3,2)$ after $[1:3]$ and $(1,2,3)$ after $[2:3]$. The six zero-one inputs with sorted first two entries, $(0,0,0)$, $(0,0,1)$, $(0,1,0)$, $(0,1,1)$, $(1,1,0)$, $(1,1,1)$, also come out in order. For $(0,1,0)$ the run is $(0,1,0)$ and then $(0,0,1)$; for $(1,1,0)$ it is $(0,1,1)$ and then $(0,1,1)$. The theorem on the odd-even merge below proves the claim for all inputs.
 
-Now the test that makes such checks conclusive. The idea is that a comparator cannot tell the difference between a vector and its image under a nondecreasing map, so the zero-one vectors already contain every way in which a network can fail.
+Now the test that makes such checks conclusive: a comparator cannot tell the difference between a vector and its image under a nondecreasing map, so the zero-one vectors already contain every way in which a network can fail.
 
 **Theorem C5.5.3.4.4 (zero-one principle, TAOCP Section 5.3.4).** (a) If $f$ is nondecreasing, a network applied to $f(x)=(f(x_1),\dots,f(x_n))$ gives $f(y)$, where $y$ is its output on $x$. (b) Let $K$ be a set of vectors that is closed under every nondecreasing map $f$ of the reals to the reals. A network sorts all vectors of $K$ if and only if it sorts all vectors of $K$ that have only the entries $0$ and $1$. (c) A network sorts all inputs if and only if it sorts the $2^n$ zero-one vectors. (d) A network sorts all inputs of distinct numbers if and only if it sorts the $2^n$ zero-one vectors.
 
@@ -78,7 +78,7 @@ Part (a) is an induction over the comparators, resting on the identity $f(\min(a
 
 (d) The set of vectors with distinct entries is not closed under $f$, so (b) does not apply to it directly. If the network sorts all inputs, it sorts the distinct ones. Conversely, let it sort all distinct inputs and let $z$ be a zero-one vector. Choose distinct numbers $x_k$ that keep the order of $z$: give the entries equal to $0$ the values $1,2,\dots$ in the order of their lines, and the entries equal to $1$ the values $n+1,n+2,\dots$. Then $z=f(x)$ for $f(u)=[u>n]$, which is nondecreasing. The output of $x$ is in order, so by (a) the output of $z$ is $f$ of an ordered vector, which is in order. By (c) the network sorts every input. $\square$
 
-The proof is constructive, and a small case shows the threshold map at work. The network $[1:2],[2:3]$ on three lines sends the real input $(5,5,3)$ to $(5,3,5)$, which is out of order at the first two lines. The map of the proof is $f(u)=[u\ge5]$, and it sends the input to the zero-one vector $(1,1,0)$, which the network turns into $(1,1,0)$ after the first comparator and $(1,0,1)$ after the second, again out of order. In the other direction, the network $[1:2],[2:3],[1:2]$ sorts all eight zero-one vectors (Table 1), so by part (c) it sorts every input of three numbers, ties included.
+The proof is constructive, and its threshold map can be followed on a small case. The network $[1:2],[2:3]$ on three lines sends the real input $(5,5,3)$ to $(5,3,5)$, which is out of order at the first two lines. The map of the proof is $f(u)=[u\ge5]$, and it sends the input to the zero-one vector $(1,1,0)$, which the network turns into $(1,1,0)$ after the first comparator and $(1,0,1)$ after the second, again out of order. In the other direction, the network $[1:2],[2:3],[1:2]$ sorts all eight zero-one vectors (Table 1), so by part (c) it sorts every input of three numbers, ties included.
 
 With the principle in hand, the first real construction can be checked: merging by odd and even entries.
 
@@ -102,7 +102,7 @@ For the delay, let $D(m,n)$ be the delay of the network. For $m=n=1$ it is $1=1+
 
 Table 2 lists $C(m,n)$ for small $m$ and $n$. For all $m,n\le24$ the network $M(m,n)$ has delay exactly $1+\lceil\lg\max(m,n)\rceil$ (Table 4), so the bound of the theorem is an equality in this range.
 
-To see the recurrence at work, take $m=3$ and $n=2$. Then $C(3,2)=C(2,1)+C(1,1)+\lfloor4/2\rfloor$, where $C(2,1)=C(1,1)+C(1,0)+\lfloor2/2\rfloor=1+0+1=2$ and $C(1,1)=1$, so $C(3,2)=2+1+2=5$. For equal lengths the recurrence is simpler: $C(4,4)=2C(2,2)+3$ with $C(2,2)=2C(1,1)+1=3$ gives $C(4,4)=9$, which is $t2^t+1$ for $t=2$, as the next theorem says in general.
+For example, take $m=3$ and $n=2$. Then $C(3,2)=C(2,1)+C(1,1)+\lfloor4/2\rfloor$, where $C(2,1)=C(1,1)+C(1,0)+\lfloor2/2\rfloor=1+0+1=2$ and $C(1,1)=1$, so $C(3,2)=2+1+2=5$. For equal lengths the recurrence is simpler: $C(4,4)=2C(2,2)+3$ with $C(2,2)=2C(1,1)+1=3$ gives $C(4,4)=9$, which is $t2^t+1$ for $t=2$, as the next theorem says in general.
 
 **Theorem C5.5.3.4.6 (counts for powers of two, TAOCP Section 5.3.4, eqs. (8) and (10)).** For $t\ge0$, $C(2^t,2^t)=t2^t+1$. The sorting network $B(n)$ made from the merge has size $c(1)=0$, $c(n)=c(\lceil n/2\rceil)+c(\lfloor n/2\rfloor)+C(\lceil n/2\rceil,\lfloor n/2\rfloor)$, and $c(2^t)=(t^2-t+4)2^{t-2}-1$ for $t\ge1$. Its delay is at most $\binom{1+\lceil\lg n\rceil}{2}$.
 
@@ -136,7 +136,7 @@ After the sub-networks, line $2i-1$ holds the $i$th smallest odd entry and line 
 
 The size recurrence counts the sub-networks and the $\lfloor p/2\rfloor$ comparators of the last level. The two sub-networks work in parallel and the last level has delay one, so the delay $d(p)$ obeys $d(p)=d(\lceil p/2\rceil)+1$ and $d(p)=\lceil\lg p\rceil$.
 
-For $p=2^t$, $C'(2^t)=2C'(2^{t-1})+2^{t-1}$ gives $t2^{t-1}$ by induction. For the bits, number the lines from $0$. The last level joins lines $2s$ and $2s+1$, which differ in bit 0. The odd lines $1,3,5,\dots$ have the numbers $2s$ from $0$, and the even lines $2,4,\dots$ have the numbers $2s+1$. So the sub-network on the odd lines treats the line $2s$ as its line $s$, and the one on the even lines treats $2s+1$ as its line $s$. So a comparator of a sub-network that joins lines $s$ and $s'$ differing in bit $e$ joins two lines that differ in bit $e+1$. Induction on $t$ finishes the proof. $\square$
+For $p=2^t$, $C'(2^t)=2C'(2^{t-1})+2^{t-1}$ gives $t2^{t-1}$ by induction. For the bits, number the lines from $0$. The last level joins lines $2s$ and $2s+1$, which differ in bit 0. The odd lines $1,3,5,\dots$ have numbers $2s$ from $0$, and the even lines $2,4,\dots$ have numbers $2s+1$. So the sub-network on the odd lines treats the line $2s$ as its line $s$, and the one on the even lines treats $2s+1$ as its line $s$. So a comparator of a sub-network that joins lines $s$ and $s'$ differing in bit $e$ joins two lines that differ in bit $e+1$. Induction on $t$ finishes the proof. $\square$
 
 To merge $x_1\le\dots\le x_m$ with $y_1\le\dots\le y_n$, feed $x_m,\dots,x_1,y_1,\dots,y_n$ to $\mathrm{Bit}(m+n)$: the vector falls and then rises. The merge has delay $\lceil\lg(m+n)\rceil$, which is never above the delay $1+\lceil\lg\max(m,n)\rceil$ of the odd-even merge and is smaller for lopsided inputs, for instance $4$ against $5$ when $m=1$ and $n=9$. The price is in size: in Table 6 the odd-even merge has no more comparators than the bitonic sorter for $p\le16$. The comparators of the bitonic network are all standard, so only the order in which the inputs enter changes.
 

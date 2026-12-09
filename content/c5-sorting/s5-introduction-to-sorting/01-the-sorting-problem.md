@@ -37,7 +37,7 @@ Node: 5-def-record · Lean: not yet stated
 
 Here "file" means the whole list of records that one sort handles, not a file of an operating system, and $N$ is its size. A key may be a number, a word or a pair of values, since only the order of the keys matters to a sort.
 
-An airline keeps a record for each flight, with the flight number as key and the origin, destination and time as satellite data. The file of $N=3$ records $R_1=(412,\text{Oslo},\text{Rome},\text{07:40})$, $R_2=(108,\text{Lima},\text{Quito},\text{11:05})$ and $R_3=(255,\text{Rome},\text{Oslo},\text{16:20})$ has the keys $K_1=412$, $K_2=108$ and $K_3=255$. When the key is chosen differently the same words give a different sorting problem: sorting $R=(\text{pear},\text{fig},\text{plum},\text{kiwi})$ by the length of the word has keys $K=(4,3,4,4)$, three of them equal, and the letters of a word are data, not key.
+An airline keeps a record for each flight, with the flight number as key and the origin, destination and time as satellite data. The file of $N=3$ records $R_1=(412,\text{Oslo},\text{Rome},\text{07:40})$, $R_2=(108,\text{Lima},\text{Quito},\text{11:05})$ and $R_3=(255,\text{Rome},\text{Oslo},\text{16:20})$ has keys $K_1=412$, $K_2=108$ and $K_3=255$. When the key is chosen differently the same words give a different sorting problem: sorting $R=(\text{pear},\text{fig},\text{plum},\text{kiwi})$ by the length of the word has keys $K=(4,3,4,4)$, three of them equal, and the letters of a word are data, not key.
 
 To speak of sorted keys, the keys need an order, and the next definition says how little is asked of it.
 
@@ -101,7 +101,7 @@ The number $\mathrm{pos}(j)-1$ counts the records that must stand before $R_j$: 
 
 For $K=(4,2,4,1)$ the counts are as follows. For $j=1$ the keys $2$ and $1$ are smaller and no earlier record is equal, so $\mathrm{pos}(1)=1+2+0=3$. For $j=2$ only the key $1$ is smaller, so $\mathrm{pos}(2)=2$. For $j=3$ the keys $2$ and $1$ are smaller and $K_1=4$ is an equal earlier key, so $\mathrm{pos}(3)=1+2+1=4$. For $j=4$ nothing is smaller, so $\mathrm{pos}(4)=1$. The inverse is $p=(4,2,1,3)$, the stable permutation found above. When all keys are equal, $\mathrm{pos}(j)=1+0+(j-1)=j$, so the stable sort leaves the file as it is.
 
-The idea of the proof is to break every tie by the position in the input. Then the records form a linear order $\prec$, and the stable sorting permutation is nothing but the list of the records in that order.
+For the proof, break every tie by the position in the input. Then the records form a linear order $\prec$, and the stable sorting permutation is nothing but the list of the records in that order.
 
 *Proof.* Write $i\prec j$ when $K_i<K_j$, or $K_i=K_j$ and $i<j$. First, $\prec$ is a linear order on the indices. Trichotomy: for $i\ne j$ the keys satisfy exactly one of $K_i<K_j$, $K_i=K_j$, $K_j<K_i$. In the first and third case exactly one of $i\prec j$, $j\prec i$ holds. In the middle case it is decided by $i<j$ or $j<i$. For $i=j$ neither holds. Transitivity: let $i\prec j$ and $j\prec k$. If one of the two key relations is strict, then $K_i<K_k$ by transitivity of the keys (two equal keys count as equal). If both are equalities, then $K_i=K_k$ and $i<j<k$. In all cases $i\prec k$.
 

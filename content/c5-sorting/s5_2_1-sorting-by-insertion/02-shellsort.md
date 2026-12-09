@@ -33,7 +33,7 @@ Node: 5.2.1-def-hsorted · Lean: not yet stated
 
 A $1$-ordered file is sorted. An $h$-sorted file is $h$-ordered, and $h$-sorting an $h$-ordered file moves nothing. The file $3,9,4,10,8,12,5$ is not $2$-ordered, since its first chain $3,4,8,5$ has $8>5$. Changing the last key gives the file $3,9,4,10,8,12,9$, which is $2$-ordered, with the chains $3,4,8,9$ and $9,10,12$. The file $2,1,4,3$ is $2$-ordered, with the chains $2,4$ and $1,3$, but it is not $1$-ordered. So an $h$-ordered file can be far from sorted when $h>1$.
 
-That orders keep is the heart of the method, and its proof rests on a lemma about sorting two lists.
+The method works because an order, once obtained, survives later sorts, and the proof of that needs a lemma about sorting two lists.
 
 **Lemma C5.5.2.1.10 (merging order, TAOCP Section 5.2.1, Lemma L).** Let $x_1,\ldots,x_{m+r}$ and $y_1,\ldots,y_{n+r}$ be numbers with $y_i\le x_{m+i}$ for $1\le i\le r$. Let $x'_1\le\cdots\le x'_{m+r}$ and $y'_1\le\cdots\le y'_{n+r}$ be the same numbers in sorted order. Then $y'_j\le x'_{m+j}$ for $1\le j\le r$.
 
@@ -41,7 +41,7 @@ Node: 5.2.1-lem-merge-order · Lean: not yet stated
 
 In words, if each $y_i$ is at most the element of $x$ that stands $m$ places further on, the same holds after both lists are sorted. Take $m=1$, $r=2$, $x=(9,2,5)$, $y=(1,4)$. Then $y_1\le x_2$ and $y_2\le x_3$ hold, and after sorting $x'=(2,5,9)$ and $y'=(1,4)$, with $1\le5$ and $4\le9$.
 
-*Proof.* The idea is to count how many $x$ lie below a given value. Fix $j\le r$ and let $v=y'_j$. At most $j-1$ of the $y$ are below $v$. For $i\le r$, if $x_{m+i}<v$ then $y_i\le x_{m+i}<v$, so the index $i$ is one of at most $j-1$. So at most $j-1$ of the $x_{m+1},\ldots,x_{m+r}$ are below $v$. Also at most $m$ of $x_1,\ldots,x_m$ are below $v$. So at most $m+j-1$ of the $x$ are below $v$. The $(m+j)$-th smallest, $x'_{m+j}$, is therefore not below $v$. $\square$
+*Proof.* Count how many $x$ lie below a given value. Fix $j\le r$ and let $v=y'_j$. At most $j-1$ of the $y$ are below $v$. For $i\le r$, if $x_{m+i}<v$ then $y_i\le x_{m+i}<v$, so the index $i$ is one of at most $j-1$. So at most $j-1$ of the $x_{m+1},\ldots,x_{m+r}$ are below $v$. Also at most $m$ of $x_1,\ldots,x_m$ are below $v$. So at most $m+j-1$ of the $x$ are below $v$. The $(m+j)$-th smallest, $x'_{m+j}$, is therefore not below $v$. $\square$
 
 With the lemma the statement that orders keep can be proved by comparing two chains.
 
@@ -51,7 +51,7 @@ Node: 5.2.1-thm-keep-ordered · Lean: not yet stated
 
 The order for the gap $k$ survives every later pass, so a file in the course of Shellsort is ordered for all earlier gaps. For the $2$-ordered file $3,9,4,10,8,12,9$, the $3$-sort has the chains $(3,10,9)$, $(9,8)$, $(4,12)$, which sort to $(3,9,10)$, $(8,9)$, $(4,12)$. The file becomes $3,8,4,9,9,12,10$, and it is still $2$-ordered: $3\le4\le9\le10$ and $8\le9\le12$.
 
-*Proof.* The idea is that a $k$-order relates two chains, and the lemma says that sorting the chains keeps the relation. Let $k>0$ and take a position $i$ with $i+k\le N$. Let $a$ and $b$ in $1..h$ be the residues of $i$ and $i+k$ modulo $h$, and let $x=(x_1,x_2,\ldots)$ be the chain of residue $a$ and $z=(z_1,z_2,\ldots)$ the chain of residue $b$, before the sort. Put $c=(a+k-b)/h$, an integer. Since $k>0$ and $a-b>-h$, $c\ge0$. Position $a+(t-1)h$ of $x_t$ plus $k$ is $b+(t-1+c)h$, the position of $z_{t+c}$. So $k$-order gives $x_t\le z_{t+c}$ whenever $z_{t+c}$ exists.
+*Proof.* A $k$-order relates two chains, and by the lemma sorting the chains keeps the relation. Let $k>0$ and take a position $i$ with $i+k\le N$. Let $a$ and $b$ in $1..h$ be the residues of $i$ and $i+k$ modulo $h$, and let $x=(x_1,x_2,\ldots)$ be the chain of residue $a$ and $z=(z_1,z_2,\ldots)$ the chain of residue $b$, before the sort. Put $c=(a+k-b)/h$, an integer. Since $k>0$ and $a-b>-h$, $c\ge0$. Position $a+(t-1)h$ of $x_t$ plus $k$ is $b+(t-1+c)h$, the position of $z_{t+c}$. So $k$-order gives $x_t\le z_{t+c}$ whenever $z_{t+c}$ exists.
 
 Every $z_u$ with $u>c$ is of this form. Indeed its position $b+(u-1)h\le N$, and minus $k$ it is $a+(u-c-1)h$, which is at least $a$ and below $N$, so $x_{u-c}$ exists. Let $r$ be the length of $z$ minus $c$. Then $x_t\le z_{t+c}$ for $t\le r$, and $x$ may have more elements than $r$. By the Lemma, with the roles $y=x$, $x=z$ and $m=c$, the sorted chains obey $x'_j\le z'_{c+j}$ for $j\le r$. The position $i$ is the position of some $x'_j$ after the sort, and $i+k$ is the position of $z'_{j+c}$ in the other chain, with the same $j$ by the computation above. So the new file has $K'_i\le K'_{i+k}$. $\square$
 

@@ -38,7 +38,7 @@ Node: 5.4.1-def-pway · Lean: `TAOCP.S5_4_1.pmerge`
 
 The rule for ties makes the merge stable. Records with equal keys leave in the order of the run index, and records of one run leave in the order of that run. The merge of $P=1$ run is a copy of it, and the merge of runs with $n_0,\ldots,n_{P-1}$ records has $n_0+\cdots+n_{P-1}$ records.
 
-Take three runs with the keys $(2,9,9)$, $(4,5)$ and $(1,9)$ in the slots $0,1,2$. The output is $1,2,4,5,9,9,9$. The three keys 9 leave in this order: the first 9 of slot 0, the second 9 of slot 0, the 9 of slot 2. Slot 1 is already empty when the 9s start. If one run is empty, as with $\rho_0=()$ and $\rho_1=(3,8)$, the merge is a copy of the other run.
+Take three runs with keys $(2,9,9)$, $(4,5)$ and $(1,9)$ in the slots $0,1,2$. The output is $1,2,4,5,9,9,9$. The three keys 9 leave in this order: the first 9 of slot 0, the second 9 of slot 0, the 9 of slot 2. Slot 1 is already empty when the 9s start. If one run is empty, as with $\rho_0=()$ and $\rho_1=(3,8)$, the merge is a copy of the other run.
 
 A scan of the fronts finds this least record with $P-1$ comparisons. The tournament of the ideas does it with far fewer, and its state is small enough to write down exactly.
 
@@ -64,7 +64,7 @@ In the tree of Definition C5.5.4.1.2 with front keys $14,22,9,35$, replace the k
 
 In the tree with three equal keys 6 and $c=0$, replace the key of slot 0 by 7. The path consists of node $\lfloor3/2\rfloor=1$ alone, so there is one comparison. Slot 0 (key 7) meets $L[1]=1$ (key 6). Slot 1 is smaller, so $L[1]=0$ and $q=1$. The new champion is slot 1, and $\lfloor\lg3\rfloor=1$. The tie between slots 1 and 2 stays at node 2, where slot 2 is the loser, so slot 1 is correctly the champion.
 
-*Proof.* The idea is to show that every node on the path stores the winner of its sibling subtree, and then to replay the matches of the path from the bottom.
+*Proof.* Show that every node on the path stores the winner of its sibling subtree, then replay the matches of the path from the bottom.
 
 Let $c$ be the champion, the winner of node 1. The winner of a node wins every match above that node up to the root, so slot $c$ won the match at every node $t$ on the path from the leaf $P+c$ to the root. At such a node the match was played between the winner of the child on the path and the winner of the other child. The loser is the winner of the other child, which is the winner of the sibling subtree of the path. Hence $L[t]$ is the winner $w_t$ of the sibling subtree, for every path node $t$.
 

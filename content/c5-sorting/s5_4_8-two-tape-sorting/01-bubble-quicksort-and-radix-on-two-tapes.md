@@ -34,7 +34,7 @@ The order-$P$ pass is the basic operation, and everything about the bubble sort 
 
 Node: 5.4.8-def-pass · Lean: not yet stated
 
-For $P=1$ the set $Q$ holds one record, and the pass is a pass of the ordinary bubble sort; for larger $P$ the memory acts as a small priority queue. The first example shows the queue at work with $P=2$ on the file $5,2,7,1,6,3,4,0$. The set $Q$ is $\{5\}$, $\{2,5\}$, then $\{2,5,7\}$ with the write of 2, then $\{1,5,7\}$ with the write of 1, then $\{5,6,7\}$ with the write of 5, then $\{3,6,7\}$ with the write of 3, then $\{4,6,7\}$ with the write of 4, then $\{0,6,7\}$ with the write of 0. At the end the pass writes 6 and 7, and the output is $2,1,5,3,4,0,6,7$. The large keys 6 and 7 stay in memory almost to the end, and the small key 0 is written late, so it has moved only a little to the left.
+For $P=1$ the set $Q$ holds one record, and the pass is a pass of the ordinary bubble sort; for larger $P$ the memory acts as a small priority queue. The first example takes $P=2$ and the file $5,2,7,1,6,3,4,0$. The set $Q$ is $\{5\}$, $\{2,5\}$, then $\{2,5,7\}$ with the write of 2, then $\{1,5,7\}$ with the write of 1, then $\{5,6,7\}$ with the write of 5, then $\{3,6,7\}$ with the write of 3, then $\{4,6,7\}$ with the write of 4, then $\{0,6,7\}$ with the write of 0. At the end the pass writes 6 and 7, and the output is $2,1,5,3,4,0,6,7$. The large keys 6 and 7 stay in memory almost to the end, and the small key 0 is written late, so it has moved only a little to the left.
 
 The edge case is a file shorter than the memory. For $P=3$ and the file $3,1,2$ the set $Q$ is $\{3\},\{1,3\},\{1,2,3\}$, nothing is written until the end, and the final write gives $1,2,3$. One pass sorts any file of at most $P$ records.
 
@@ -100,7 +100,7 @@ The last result of this part leaves the world of exact formulas. It says what tw
 
 Node: 5.4.8-thm-zones · Lean: not yet stated
 
-The idea is that a block near the front of a track is cheap to reach, and a zone is refilled only after all smaller zones are empty, so an expensive fetch from a big zone is paid for by many cheap fetches before it. Zone $k$ is used again only after the zones $0,\ldots,k-1$ are empty, which takes $2^k-1$ fetches, so at most $F/2^k+1$ fetches use a zone of index $k$ or more, and the total is at most $c\sum_k(F/2^k+1)2^k=O(F\log F)$ with $k$ up to $\lg F$. Multiplying by the $\lceil\lg N\rceil$ passes gives the bound. The details of the simulation, with writing in the middle of tape 1, are in the paper of Hennie and Stearns (J. ACM 13, 1966) and in Section 5.4.8, and are not repeated here.
+A block near the front of a track is cheap to reach, and a zone is refilled only after all smaller zones are empty, so an expensive fetch from a big zone is paid for by many cheap fetches before it. Zone $k$ is used again only after the zones $0,\ldots,k-1$ are empty, which takes $2^k-1$ fetches, so at most $F/2^k+1$ fetches use a zone of index $k$ or more, and the total is at most $c\sum_k(F/2^k+1)2^k=O(F\log F)$ with $k$ up to $\lg F$. Multiplying by the $\lceil\lg N\rceil$ passes gives the bound. The details of the simulation, with writing in the middle of tape 1, are in the paper of Hennie and Stearns (J. ACM 13, 1966) and in Section 5.4.8, and are not repeated here.
 
 ### Algorithms and programs
 

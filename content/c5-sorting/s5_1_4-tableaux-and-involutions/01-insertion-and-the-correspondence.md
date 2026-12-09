@@ -30,7 +30,7 @@ A procedure that adds a cell can be undone if the cell is known. Run the steps b
 
 Now insert $a_1,a_2,\ldots,a_n$ into an empty tableau in this order, and record in a second tableau the number $k$ in the cell that the insertion of $a_k$ added. The two tableaux have the same shape, and the process can be undone, because the cell that holds the largest recorded number is the cell to delete from. This is the correspondence.
 
-Why does exchanging the two tableaux invert the permutation? The number that an element finds in row 1 depends only on the longest increasing chain that ends at it, and that chain length is symmetric in the two lines of the two-line array of the permutation. That is the heart of the symmetry, and it settles row 1; the other rows then follow because they are the same construction applied to the numbers that were bumped.
+Why does exchanging the two tableaux invert the permutation? The number that an element finds in row 1 depends only on the longest increasing chain that ends at it, and that chain length is symmetric in the two lines of the two-line array of the permutation. That settles row 1; the other rows then follow because they are the same construction applied to the numbers that were bumped.
 
 ### Definitions, results and proofs
 
@@ -48,7 +48,7 @@ How many tableaux does a shape have? The largest entry has to sit in a corner, a
 
 Node: 5.1.4-thm-count-recurrence · Lean: not yet stated
 
-The recurrence builds a table of all the numbers $f(\lambda)$, one size at a time. The idea of the proof is to sort the tableaux of shape $\lambda$ by the position of the entry $n$.
+The recurrence builds a table of all the numbers $f(\lambda)$, one size at a time. It comes from sorting the tableaux of shape $\lambda$ by the position of the entry $n$.
 
 *Proof.* In a tableau on $\{1,\ldots,n\}$ the entry $n$ has no larger entry to its right or below it, so no cell lies to its right or below it, and it sits in a corner $c$. Removing it leaves a tableau of shape $\lambda-c$ on $\{1,\ldots,n-1\}$. Conversely, putting $n$ in the cell $c$ of a tableau of shape $\lambda-c$ gives a tableau of shape $\lambda$, because $n$ is larger than all other entries. These two maps are inverses of each other, so tableaux of shape $\lambda$ with $n$ in the corner $c$ are in one-to-one correspondence with the tableaux of shape $\lambda-c$. Summing over the corners gives the claim. $\square$
 
@@ -62,7 +62,7 @@ The recurrence counts tableaux but does not connect them to permutations. For th
 
 Node: 5.1.4-alg-insert · Lean: `TAOCP.S5_1_4.bump`, `TAOCP.S5_1_4.insertAt`
 
-The idea is to put $x$ in row 1 in place of the smallest entry that is larger than $x$, and to send that entry to row 2 in the same way; the number bumped from a row is always larger than the number that bumped it.
+Put $x$ in row 1 in place of the smallest entry that is larger than $x$, and send that entry to row 2 in the same way; the number bumped from a row is always larger than the number that bumped it.
 
 ```text
 procedure Insert(P, x):
@@ -78,7 +78,7 @@ procedure Insert(P, x):
             return (i, length of row i)
 ```
 
-Let $P$ have the rows $1\,4\,7$, $3\,6$ and $8$, and insert $x=2$. Row 1 has the entries $1,4,7$, and the smallest entry larger than 2 is 4 in column 2. So 2 replaces 4: row 1 is $1\,2\,7$, and $y=4$. Row 2 is $3\,6$, and the smallest entry larger than 4 is 6 in column 2: row 2 becomes $3\,4$, and $y=6$. Row 3 is $8$, and 8 is larger than 6 in column 1: row 3 becomes $6$, and $y=8$. Row 4 does not exist, so it is started empty, it has no larger entry, and 8 is appended. The result has the rows $1\,2\,7$, $3\,4$, $6$, $8$, and the new cell is $(4,1)$. The inserted 2 and the bumped 4, 6, 8 moved, in the columns $2,2,1,1$; the bumped entries grow while the columns shrink, and both facts matter below.
+Let $P$ have rows $1\,4\,7$, $3\,6$ and $8$, and insert $x=2$. Row 1 has entries $1,4,7$, and the smallest entry larger than 2 is 4 in column 2. So 2 replaces 4: row 1 is $1\,2\,7$, and $y=4$. Row 2 is $3\,6$, and the smallest entry larger than 4 is 6 in column 2: row 2 becomes $3\,4$, and $y=6$. Row 3 is $8$, and 8 is larger than 6 in column 1: row 3 becomes $6$, and $y=8$. Row 4 does not exist, so it is started empty, it has no larger entry, and 8 is appended. The result has rows $1\,2\,7$, $3\,4$, $6$, $8$, and the new cell is $(4,1)$. The inserted 2 and the bumped 4, 6, 8 moved, in the columns $2,2,1,1$; the bumped entries grow while the columns shrink, and both facts matter below.
 
 The invariant is that, when the loop starts for row $i\ge2$, the number $y$ is larger than the entry above the column where it will land, and rows $1,\ldots,i-1$ are in their final form. Lemma C5.5.1.4.5 proves that the result is a tableau and that $(s,t)$ is a corner. The cost is one search of a row for each row visited: by scanning, the total length of the visited rows, and with binary search in each row at most $s\lceil\log_2(n+1)\rceil$ comparisons, where $s$ is the number of rows visited and $n$ the size of $P$.
 
@@ -97,7 +97,7 @@ procedure Delete(P, s, t):
     return y
 ```
 
-Take the result of the run above, with the rows $1\,2\,7$, $3\,4$, $6$, $8$, and delete the corner $(4,1)$. The entry 8 leaves, and $y=8$. In row 3, which is $6$, the largest entry smaller than 8 is 6: it is replaced by 8, and $y=6$. In row 2, which is $3\,4$, the largest entry smaller than 6 is 4: row 2 becomes $3\,6$, and $y=4$. In row 1, which is $1\,2\,7$, the largest entry smaller than 4 is 2: row 1 becomes $1\,4\,7$, and $y=2$. The result is the original tableau with the rows $1\,4\,7$, $3\,6$, $8$, and $x=2$, so the deletion has retraced the insertion step by step.
+Take the result of the run above, with rows $1\,2\,7$, $3\,4$, $6$, $8$, and delete the corner $(4,1)$. The entry 8 leaves, and $y=8$. In row 3, which is $6$, the largest entry smaller than 8 is 6: it is replaced by 8, and $y=6$. In row 2, which is $3\,4$, the largest entry smaller than 6 is 4: row 2 becomes $3\,6$, and $y=4$. In row 1, which is $1\,2\,7$, the largest entry smaller than 4 is 2: row 1 becomes $1\,4\,7$, and $y=2$. The result is the original tableau with rows $1\,4\,7$, $3\,6$, $8$, and $x=2$, so the deletion has retraced the insertion step by step.
 
 The invariant mirrors that of insertion: when the loop starts for row $i$, the entry $y$ is larger than the entry of $P$ above the cell where it will be placed, and the part below is already in its final form. The cost is one search per row above the corner, at most $s\lceil\log_2(n+1)\rceil$ comparisons with binary search. That the result is a tableau, and that the two procedures undo each other, is the content of the next lemma.
 
@@ -105,7 +105,7 @@ The invariant mirrors that of insertion: when the loop starts for row $i$, the e
 
 Node: 5.1.4-lem-inverse · Lean: not yet stated
 
-The proof turns on two facts about a run of insertion: the bumped numbers increase, $x=x_1<x_2<\cdots<x_s$, and the columns where they land do not increase, $c_1\ge c_2\ge\cdots\ge c_s=t$. The first makes each replacement respect the columns, and the second makes each respect the rows, so together they make the result a tableau, and they are also what lets deletion find its way back.
+Two facts about a run of insertion carry the proof: the bumped numbers increase, $x=x_1<x_2<\cdots<x_s$, and the columns where they land do not increase, $c_1\ge c_2\ge\cdots\ge c_s=t$. The first makes each replacement respect the columns, and the second makes each respect the rows, so together they make the result a tableau, and they are also what lets deletion find its way back.
 
 *Proof.* (a) Write $x_1=x$. In row $i$, if some entry is larger than $x_i$, let $c_i$ be the column of the smallest such entry, call that entry $x_{i+1}$, and replace it by $x_i$. Otherwise append $x_i$ to row $i$ (an empty row if row $i$ does not exist yet), and stop with $s=i$ and $t=c_s=$ the new length of row $s$. So $x_1<x_2<\cdots<x_s$.
 
@@ -119,11 +119,11 @@ For the appended cell $(s,t)$: all entries of row $s$ are smaller than $x_s$. If
 
 (c) Take an insertion with the numbers $x_i$ and columns $c_i$ of part (a). After the replacement in row $i$, the largest entry smaller than $x_{i+1}$ is $x_i$ in column $c_i$: the entries to its left are smaller than $x_i$, and the entries to its right are larger than $x_{i+1}$. So a deletion at $(s,t)$ starts with $y_s=x_s$, finds $y_{s-1}=x_{s-1}$ in column $c_{s-1}$, and in general $y_i=x_i$ in column $c_i$, and it puts $x_{i+1}$ back in place. At the end the row $s$ is its old self and $y_1=x$. Conversely take a deletion with the numbers $y_i$ and columns $d_i$ of part (b). After it, the smallest entry of row 1 larger than $y_1$ is $y_2$ in column $d_1$, since the entries to its left are smaller than $y_1$ and $y_2>y_1$. So insertion of $y_1$ bumps $y_2$, then $y_3$ from row 2 in the same way, and so on, and $y_s$ is larger than every entry of the shortened row $s$, so it is appended in column $t$. The result is $P'$. $\square$
 
-The run of Algorithm C5.5.1.4.3 above is an instance of the two facts: its bumped numbers $x_1,\ldots,x_4=2,4,6,8$ increase and its columns $2,2,1,1$ do not. A case where the process stops early shows the other ending. Insert 5 into the tableau with the rows $1\,4\,7$, $3\,6$, $8$. In row 1 the smallest entry larger than 5 is 7 in column 3, so row 1 becomes $1\,4\,5$ and 7 is bumped. Row 2 is $3\,6$ and has no entry larger than 7, so 7 is appended: row 2 is $3\,6\,7$, and the new cell $(2,3)$ is a corner. Deleting at $(2,3)$ takes 7 up; in row 1 the largest entry smaller than 7 is 5, which leaves and is the inserted number.
+The run of Algorithm C5.5.1.4.3 above is an instance of the two facts: its bumped numbers $x_1,\ldots,x_4=2,4,6,8$ increase and its columns $2,2,1,1$ do not. A case where the process stops early shows the other ending. Insert 5 into the tableau with rows $1\,4\,7$, $3\,6$, $8$. In row 1 the smallest entry larger than 5 is 7 in column 3, so row 1 becomes $1\,4\,5$ and 7 is bumped. Row 2 is $3\,6$ and has no entry larger than 7, so 7 is appended: row 2 is $3\,6\,7$, and the new cell $(2,3)$ is a corner. Deleting at $(2,3)$ takes 7 up; in row 1 the largest entry smaller than 7 is 5, which leaves and is the inserted number.
 
 The two procedures give what is wanted: a way to pass from a permutation to a pair of tableaux and back.
 
-**Theorem C5.5.1.4.6 (the correspondence between permutations and pairs of tableaux, TAOCP Section 5.1.4, Theorem A).** Consider the two-line arrays $\begin{pmatrix}q_1&\cdots&q_n\\p_1&\cdots&p_n\end{pmatrix}$ with $q_1<\cdots<q_n$ and with $p_1,\ldots,p_n$ different. These arrays are in one-to-one correspondence with the pairs $(P,Q)$ of tableaux of the same shape, where $P$ has the entries $\{p_i\}$ and $Q$ has the entries $\{q_i\}$. In particular (with $q_i=i$) the permutations of $\{1,\ldots,n\}$ are in one-to-one correspondence with the pairs of tableaux of the same shape on $\{1,\ldots,n\}$.
+**Theorem C5.5.1.4.6 (the correspondence between permutations and pairs of tableaux, TAOCP Section 5.1.4, Theorem A).** Consider the two-line arrays $\begin{pmatrix}q_1&\cdots&q_n\\p_1&\cdots&p_n\end{pmatrix}$ with $q_1<\cdots<q_n$ and with $p_1,\ldots,p_n$ different. These arrays are in one-to-one correspondence with the pairs $(P,Q)$ of tableaux of the same shape, where $P$ has entries $\{p_i\}$ and $Q$ has entries $\{q_i\}$. In particular (with $q_i=i$) the permutations of $\{1,\ldots,n\}$ are in one-to-one correspondence with the pairs of tableaux of the same shape on $\{1,\ldots,n\}$.
 
 Node: 5.1.4-thm-correspondence · Lean: `TAOCP.S5_1_4.RSBijection` (stated only)
 
@@ -146,9 +146,9 @@ Take $\pi=3\,6\,1\,5\,2\,4$. Each row of the table gives the number inserted, th
 | 5 | 2 | (3,1) | 5, 6 | 1 2 \| 3 5 \| 6 |
 | 6 | 4 | (1,3) | none | 1 2 4 \| 3 5 \| 6 |
 
-The result is $P$ with rows $1\,2\,4$, $3\,5$, $6$. In $Q$ the number $k$ is in the new cell of step $k$, so $Q$ has the rows $1\,2\,6$, $3\,4$, $5$. Both tableaux have the shape $(3,2,1)$, as the theorem says they must.
+The result is $P$ with rows $1\,2\,4$, $3\,5$, $6$. In $Q$ the number $k$ is in the new cell of step $k$, so $Q$ has rows $1\,2\,6$, $3\,4$, $5$. Both tableaux have the shape $(3,2,1)$, as Theorem C5.5.1.4.6 requires.
 
-To see the backward direction work, start from $P=\begin{smallmatrix}1&3\\2&4\end{smallmatrix}$ and $Q=\begin{smallmatrix}1&2\\3&4\end{smallmatrix}$. The largest entry of $Q$ is 4 in the cell $(2,2)$. Deleting at $(2,2)$ from $P$ gives $y=4$, and in row 1 the largest entry smaller than 4 is 3, so row 1 is $1\,4$ and $p_4=3$. Now $P$ has the rows $1\,4$ and $2$, and $Q$ has $1\,2$ and $3$. The largest entry of $Q$ is 3 in $(2,1)$: $y=2$, and in row 1 the largest entry smaller than 2 is 1, so row 1 is $2\,4$ and $p_3=1$. Now $P$ is $2\,4$ and $Q$ is $1\,2$. The largest entry of $Q$ is 2 in $(1,2)$, which gives $p_2=4$, and the last entry is $p_1=2$. So the permutation is $2\,4\,1\,3$.
+In the backward direction, start from $P=\begin{smallmatrix}1&3\\2&4\end{smallmatrix}$ and $Q=\begin{smallmatrix}1&2\\3&4\end{smallmatrix}$. The largest entry of $Q$ is 4 in the cell $(2,2)$. Deleting at $(2,2)$ from $P$ gives $y=4$, and in row 1 the largest entry smaller than 4 is 3, so row 1 is $1\,4$ and $p_4=3$. Now $P$ has rows $1\,4$ and $2$, and $Q$ has $1\,2$ and $3$. The largest entry of $Q$ is 3 in $(2,1)$: $y=2$, and in row 1 the largest entry smaller than 2 is 1, so row 1 is $2\,4$ and $p_3=1$. Now $P$ is $2\,4$ and $Q$ is $1\,2$. The largest entry of $Q$ is 2 in $(1,2)$, which gives $p_2=4$, and the last entry is $p_1=2$. So the permutation is $2\,4\,1\,3$.
 
 #### The first row and the classes
 
@@ -158,7 +158,7 @@ The correspondence is a bijection, but it is not yet clear why the two tableaux 
 
 Node: 5.1.4-lem-classes · Lean: not yet stated
 
-The chain form is what matters. It depends on the columns of the array only through the relation "$q_j<q_i$ and $p_j<p_i$", and that relation does not change when the two lines of the array are exchanged; this is the fact that Theorem C5.5.1.4.9 uses. The number of classes is the length of row 1, so it is also the length of the longest increasing chain of $p$.
+The chain form depends on the columns of the array only through the relation "$q_j<q_i$ and $p_j<p_i$", and that relation does not change when the two lines of the array are exchanged; this is the fact that Theorem C5.5.1.4.9 uses. The number of classes is the length of row 1, so it is also the length of the longest increasing chain of $p$.
 
 *Proof.* Induction on $i$. Suppose that after the insertions $1,\ldots,i-1$ the entry in column $c$ of row 1 is $R_c$, the latest inserted element of class $c$, and $R_1<\cdots<R_m$. A later element of a class lands in an occupied column and replaces a larger entry, so the elements of a class decrease in time. Now insert $p_i$. Let $m'$ be the number of entries $R_c$ smaller than $p_i$. Then $p_i$ lands in column $m'+1$, so $c_i=m'+1$. Let $j<i$ with $p_j<p_i$. Then $R_{c_j}\le p_j<p_i$, because $R_{c_j}$ is $p_j$ or a later, smaller element of its class. So $c_j\le m'$. If $m'\ge1$, then $R_{m'}$ is an element $j<i$ with $p_j<p_i$ and $c_j=m'$. So $\max\{c_j\}=m'$. The chain form follows by induction from the same recurrence. For the last claim: the first element of class $t$ appends a cell to row 1 and records its $q$ there, and later elements of the class add no cell to row 1. The entry that remains in column $t$ is the last element of the class, the smallest. $\square$
 
@@ -174,7 +174,7 @@ The bumped array lists the numbers that leave row 1, each with the $q$ of the in
 
 *Proof.* Insertion of $p_i$ into row 1 either appends it (the first element of a class, nothing leaves), or it replaces the previous element $p_{i_j}$ of its class, and that element is then inserted into row 2 by the same rule. Algorithm C5.5.1.4.3 treats row 2 and the rows below in the same way as row 1, and a cell added at row 2 or below is recorded in $Q$ with the number $q_i$ of the step. The numbers arrive in row 2 in the order of the steps, which is the order of $q$. So rows $2,3,\ldots$ of the pair are built by the construction from the columns $(q_i,\text{number bumped})$, which are the columns of the bumped array. $\square$
 
-For $\pi=3\,6\,1\,5\,2\,4$ the bumped array has the columns $(3,3)$, $(4,6)$ and $(5,5)$: class 1 gives $(q_3,p_1)$, class 2 gives $(q_4,p_2)$ and $(q_5,p_4)$. Inserting 3, 6, 5 in this order gives the rows $3\,5$ and $6$, with $Q$ rows $3\,4$ and $5$, and these are rows 2 and 3 of the pair found above for the same permutation.
+For $\pi=3\,6\,1\,5\,2\,4$ the bumped array has columns $(3,3)$, $(4,6)$ and $(5,5)$: class 1 gives $(q_3,p_1)$, class 2 gives $(q_4,p_2)$ and $(q_5,p_4)$. Inserting 3, 6, 5 in this order gives the rows $3\,5$ and $6$, with $Q$ rows $3\,4$ and $5$, and these are rows 2 and 3 of the pair found above for the same permutation.
 
 A longer permutation, $\pi=2\,7\,4\,1\,6\,3\,5$, shows a bumped array that is not already in order. Its classes are $1,2,2,1,3,2,3$ for the entries $2,7,4,1,6,3,5$: class 1 is $\{2,1\}$, class 2 is $\{7,4,3\}$ and class 3 is $\{6,5\}$. The bumped columns are $(4,2)$, $(3,7)$, $(6,4)$ and $(7,6)$ before sorting, so the array is $\begin{pmatrix}3&4&6&7\\7&2&4&6\end{pmatrix}$. Its pair has $P$ rows $2\,4\,6$ and $7$, and $Q$ rows $3\,6\,7$ and $4$, which are rows 2 and 3 of the pair of $\pi$, namely $2\,4\,6$, $7$ for $P$ and $3\,6\,7$, $4$ for $Q$.
 
@@ -190,7 +190,7 @@ The two tableaux are made by very different processes, $P$ by bumping and $Q$ by
 
 For the other rows, use Lemma C5.5.1.4.8. In $A$, a class with indices $i_1<\cdots<i_k$ has $q$ increasing and $p$ decreasing along the indices. It contributes the columns $(q_{i_{j+1}},p_{i_j})$ to the bumped array, $1\le j<k$. In $A^-$ the same class is ordered by the new top line, which is $p$, so its columns come in the order $i_k,i_{k-1},\ldots,i_1$. Consecutive columns are $i_{j+1}$ then $i_j$, and the rule of the lemma gives the column (top of the later one, bottom of the earlier one) $=(p_{i_j},q_{i_{j+1}})$. So the bumped array of $A^-$ is the bumped array of $A$ with its lines exchanged. It has fewer columns than $A$ (at least one class exists when $n\ge1$), so by the induction assumption its pair is the exchanged pair. By Lemma C5.5.1.4.8 the rows $2,3,\ldots$ of the pair for $A^-$ are the rows $2,3,\ldots$ of $(Q,P)$. $\square$
 
-For $\pi=2\,7\,4\,1\,6\,3\,5$ the pair has $P$ with rows $1\,3\,5$, $2\,4\,6$, $7$ and $Q$ with rows $1\,2\,5$, $3\,6\,7$, $4$. The inverse permutation is $4\,1\,6\,3\,7\,5\,2$, and its pair is $(Q,P)$. The same holds for $\pi=3\,6\,1\,5\,2\,4$, whose pair is $P$ with the rows $1\,2\,4$, $3\,5$, $6$ and $Q$ with the rows $1\,2\,6$, $3\,4$, $5$: its inverse $3\,5\,1\,6\,4\,2$ has the tableau $P'$ with the rows $1\,2\,6$, $3\,4$, $5$ and $Q'$ with the rows $1\,2\,4$, $3\,5$, $6$, which is $(Q,P)$.
+For $\pi=2\,7\,4\,1\,6\,3\,5$ the pair has $P$ with rows $1\,3\,5$, $2\,4\,6$, $7$ and $Q$ with rows $1\,2\,5$, $3\,6\,7$, $4$. The inverse permutation is $4\,1\,6\,3\,7\,5\,2$, and its pair is $(Q,P)$. The same holds for $\pi=3\,6\,1\,5\,2\,4$, whose pair is $P$ with rows $1\,2\,4$, $3\,5$, $6$ and $Q$ with rows $1\,2\,6$, $3\,4$, $5$: its inverse $3\,5\,1\,6\,4\,2$ has the tableau $P'$ with rows $1\,2\,6$, $3\,4$, $5$ and $Q'$ with rows $1\,2\,4$, $3\,5$, $6$, which is $(Q,P)$.
 
 The symmetry has two immediate counting consequences, one from the bijection alone and one from the symmetry.
 
@@ -206,7 +206,7 @@ Part (a) counts the permutations in two ways, and it is a first check on the num
 
 (c) Let $n\ge2$. An involution of $\{1,\ldots,n\}$ either fixes $n$, and the rest is an involution of $\{1,\ldots,n-1\}$: $t_{n-1}$ of them. Or it exchanges $n$ with some $j<n$ ($n-1$ choices), and the rest is an involution of the other $n-2$ numbers: $t_{n-2}$ of each. $\square$
 
-For $n=4$ the shapes and their counts are $(4)$: 1, $(3,1)$: 3, $(2,2)$: 2, $(2,1,1)$: 3, $(1,1,1,1)$: 1. The squares add to $1+9+4+9+1=24=4!$, and the counts themselves add to $10=t_4$, which agrees with $t_4=t_3+3t_2=4+3\cdot2=10$. Three involutions show the equal pairs. The involution $3\,2\,1\,5\,4$ corresponds to the pair of equal tableaux with the rows $1\,4$, $2\,5$, $3$; the involution $2\,1\,4\,3$ to the pair with the rows $1\,3$, $2\,4$ twice; and the involution $1\,4\,3\,2$ to the pair with the rows $1\,2$, $3$, $4$ twice.
+For $n=4$ the shapes and their counts are $(4)$: 1, $(3,1)$: 3, $(2,2)$: 2, $(2,1,1)$: 3, $(1,1,1,1)$: 1. The squares add to $1+9+4+9+1=24=4!$, and the counts themselves add to $10=t_4$, which agrees with $t_4=t_3+3t_2=4+3\cdot2=10$. Three involutions show the equal pairs. The involution $3\,2\,1\,5\,4$ corresponds to the pair of equal tableaux with rows $1\,4$, $2\,5$, $3$; the involution $2\,1\,4\,3$ to the pair with rows $1\,3$, $2\,4$ twice; and the involution $1\,4\,3\,2$ to the pair with rows $1\,2$, $3$, $4$ twice.
 
 ### Algorithms and programs
 
@@ -216,7 +216,7 @@ The two directions of the correspondence are now algorithms in their own right, 
 
 Node: 5.1.4-alg-forward · Lean: `TAOCP.S5_1_4.rs`
 
-The idea is to run Algorithm C5.5.1.4.3 for each number and to write the position $k$ in the cell that it adds.
+Run Algorithm C5.5.1.4.3 for each number and write the position $k$ in the cell that it adds.
 
 ```text
 procedure PairOfTableaux(a, n):

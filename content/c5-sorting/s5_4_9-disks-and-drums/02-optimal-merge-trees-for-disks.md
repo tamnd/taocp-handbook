@@ -68,7 +68,7 @@ The dynamic program takes cubic time, and for $\beta=0$ a fact about convex func
 
 Node: 5.4.9-lem-convex-split · Lean: not yet stated
 
-The idea is to push two unequal parts toward each other. Convexity says that the gain from lowering the larger part is at least the loss from raising the smaller one, so the sum cannot rise. Conversely, a place where the differences of $g$ fall gives a split of an even number that beats the equal one.
+The argument pushes two unequal parts toward each other. Convexity says that the gain from lowering the larger part is at least the loss from raising the smaller one, so the sum cannot rise. Conversely, a place where the differences of $g$ fall gives a split of an even number that beats the equal one.
 
 *Proof.* Let $g$ be convex. For two parts $a\le b-2$, replace $(a,b)$ by $(a+1,b-1)$. The change is $\bigl(g(a+1)-g(a)\bigr)-\bigl(g(b)-g(b-1)\bigr)$. Convexity says the differences $g(j+1)-g(j)$ do not decrease with $j$, and $a<b-1$, so the change is at most $0$. Repeat while two parts differ by $2$ or more. The sum of squares of the parts falls at each step, so the process stops, with parts that differ by at most $1$. Such parts are $\lfloor(n+j)/m\rfloor$ for $j=0,\ldots,m-1$ in some order, and each step did not raise the sum. So the balanced split is a minimum. For $m=2$ this is the first equation. Conversely let $g(n+1)-g(n)<g(n)-g(n-1)$ for some $n\ge2$. Then $g(n+1)+g(n-1)<2g(n)$, so for $N=2n$ the split $(n-1,n+1)$ is cheaper than the balanced split $(n,n)$, and the first equation fails for $N$. $\square$
 

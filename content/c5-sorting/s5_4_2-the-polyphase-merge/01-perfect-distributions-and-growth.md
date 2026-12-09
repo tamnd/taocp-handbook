@@ -90,7 +90,7 @@ One root dominates all the others, so the numbers $a_n$ grow like $\varphi^n$ wi
 
 For $p=2$, $f_2(z)=z^2-z-1$ has the roots $\varphi=1.618034$ and $-0.618034$, and the second has modulus less than $\varphi$. For $p=3$, $f_3(z)=z^3-z^2-z-1$ has the real root $\varphi=1.839287$ and the complex pair $-0.419643\pm0.606291\,i$, whose modulus is $0.7374$. The product of the three roots is 1, and $1.839287\times0.7374^2=1.000$, which confirms the modulus of the pair.
 
-The idea of the proof is to locate the positive root by the sign of $f_p$, and then to show by the triangle inequality that a root of the same modulus must be the positive root itself.
+The proof has two steps: locate the positive root by the sign of $f_p$, then show by the triangle inequality that a root of the same modulus must be the positive root itself.
 
 *Proof.* The coefficients of $f_p$ have one sign change, so by Descartes' rule of signs $f_p$ has exactly one positive root counted with multiplicity. Call it $\varphi$. It is simple. Since $f_p(1)=1-p<0$ and $f_p(2)=2^p-(2^p-1)=1>0$, the root satisfies $1<\varphi<2$. Also $f_p(x)<0$ for $0<x<\varphi$ and $f_p(x)>0$ for $x>\varphi$.
 

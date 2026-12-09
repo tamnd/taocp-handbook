@@ -46,7 +46,7 @@ Before improving on straight selection, it is worth knowing how much room there 
 
 Node: Lemma 5.2.3M · Lean: not yet stated
 
-The idea is that every key except the largest must lose at least once, and a comparison has only one loser. A key that has not yet lost a comparison is called undefeated.
+Every key except the largest must lose at least once, and a comparison has only one loser. A key that has not yet lost a comparison is called undefeated.
 
 *Proof.* At the start all $n$ keys are undefeated, and a comparison removes at most one key from the undefeated set. Suppose that a method stops with two undefeated keys $x$ and $y$, and let $z$ be the key that it gives as the largest on some input. If $z\ne x$, raise the value of $x$ above all other keys and leave the order of the other keys as it was. Every comparison in which $x$ took part was won by $x$, and it is still won. Every other comparison has the same result. So the method makes the same comparisons and gives the same answer $z$, but now $x$ is the largest, and the answer is wrong. If $z=x$, raise $y$ in the same way. So a correct method cannot stop with two undefeated keys. It stops with one, since the largest key never loses. The undefeated set went from $n$ keys to one, and each comparison removes at most one, so at least $n-1$ comparisons were made. $\square$
 
@@ -122,7 +122,7 @@ Conversely take a heap $T$ and a position $p$ with the path $\pi_0,\ldots,\pi_d=
 
 Take the subtree that is a root with two leaves, and the keys $1,2,3$. All 6 arrangements are inputs, and there are 2 heaps, $3\,2\,1$ and $3\,1\,2$, each with 3 preimages. The heap $3\,1\,2$ comes from $3\,1\,2$ itself (the key stays at the root); from $1\,3\,2$, where the sift promotes 3 and stops at the left leaf; and from $2\,1\,3$, where the sift promotes 3 and stops at the right leaf. The other heap has the other three inputs, and $3+3=6$.
 
-A larger case shows the inverse map at work. The heap $T=4\,2\,3\,1$ has four preimages, one for each position $p$. For $p=1$ the input is $T$. For $p=2$ it is $2\,4\,3\,1$, and for $p=3$ it is $3\,2\,4\,1$. For $p=4$ the path runs through the positions 1, 2, 4 and the input is $1\,4\,3\,2$; the sift of this input promotes 4, then 2, and puts 1 at position 4, giving $4\,2\,3\,1$ with 2 promotions, and the depth of position 4 is 2.
+For a larger case, the heap $T=4\,2\,3\,1$ has four preimages, one for each position $p$. For $p=1$ the input is $T$. For $p=2$ it is $2\,4\,3\,1$, and for $p=3$ it is $3\,2\,4\,1$. For $p=4$ the path runs through the positions 1, 2, 4 and the input is $1\,4\,3\,2$; the sift of this input promotes 4, then 2, and puts 1 at position 4, giving $4\,2\,3\,1$ with 2 promotions, and the depth of position 4 is 2.
 
 Theorem C5.5.2.3.7 turns the mean cost of the build into an average over positions.
 
@@ -140,7 +140,7 @@ The corollary gives a mean; the next theorem gives a bound that holds for every 
 
 Node: 5.2.3-thm-build · Lean: `TAOCP.S5_2_3.heapify_heap`, `TAOCP.S5_2_3.heapifyAux_cmp_le`
 
-The idea is to bound one sift by the height of its position, and then to add the bounds with Lemma C5.5.2.3.4.
+The proof bounds one sift by the height of its position, then adds the bounds with Lemma C5.5.2.3.4.
 
 *Proof.* In the sift at $l$ with $r=N$, each time the loop starts at a position $j$ with a child, it makes one comparison between the two children (if there are two) and one comparison of the moving key with the larger child. So it makes at most 2 comparisons. The loop starts at positions along a downward path from $l$, and every position where it starts has a child. A path from $l$ has at most $\mathrm{height}(l)$ edges, so at most $\mathrm{height}(l)$ of its positions have a child below them on the path, so the loop starts at most $\mathrm{height}(l)$ times. The sift costs at most $2\,\mathrm{height}(l)$ comparisons and makes at most $\mathrm{height}(l)$ promotions. A position with no child has height 0 and is not sifted. The sum over $l=1,\ldots,\lfloor N/2\rfloor$ of the heights is the sum over all positions, which is $N-\nu(N)$ by Lemma C5.5.2.3.4. $\square$
 
@@ -208,7 +208,7 @@ Node: Program 5.2.3S · Lean: not yet stated
 | updates of $m$ | mean $(N+1)H_N-2N$, at most $N(N-1)/2$ |
 | steps of the inner loop | $N(N-1)/2$ |
 
-The mean number of updates grows like $N\ln N$, so the time of order $N^2$ comes from the scans, not from the updates. A heap or a tournament removes the scans.
+The mean number of updates grows like $N\ln N$, so the time of order $N^2$ comes from the scans alone. A heap or a tournament removes the scans.
 
 **Algorithm C5.5.2.3.15 (tournament selection sort for N a power of 2, TAOCP Section 5.2.3).** Input: $N=2^k$ keys. Output: the keys in decreasing order. The tree is in an array $T_1,\ldots,T_{2N-1}$ with the leaves at $T_N,\ldots,T_{2N-1}$.
 

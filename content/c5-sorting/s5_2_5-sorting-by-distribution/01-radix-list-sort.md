@@ -86,7 +86,7 @@ procedure RadixListSort(H, p, M):
     return H
 ```
 
-Take $M=10$, $p=3$ and the keys $472,305,918,261,573,305',840,127$, where $305'$ is a second record with the key 305, put in to watch stability at work. The table lists the non-empty piles of each pass, front first, and the list after the join.
+Take $M=10$, $p=3$ and the keys $472,305,918,261,573,305',840,127$, where $305'$ is a second record with the key 305, put in to test stability. The table lists the non-empty piles of each pass, front first, and the list after the join.
 
 | Pass | Digit | Non-empty piles | Empty piles | List after the join |
 |---|---|---|---|---|
@@ -214,7 +214,7 @@ Exercises 2 and 3 are quick and fix the two facts the algorithms rest on: stabil
 
 ### Lean
 
-The Lean file `TAOCP/V3/S5_2_5.lean` proves the heart of this chapter, Theorem C5.5.2.5.2, in a model a little different from the one above: a key is a natural number read in base $M$, least significant digit first, and a pile is a list, not a chain of links. In that model it proves that $p$ passes sort every list whose keys are below $M^p$, that the output is a permutation of the input, and that records with equal keys keep their order. The key step is the same as in the proof above: a stable pass on one digit, applied to a list sorted on the lower digits, gives a list sorted on the lower digits together with that one (`TAOCP.S5_2_5.distribute_pairwise`). The file also runs the sort on the sixteen keys of Table 1 of Section 5.2.5 and checks each pass. Because piles are lists, the cost it proves, $p(N+M)$ steps, counts appends and visits to piles rather than link changes or memory references, so it supports Theorem C5.5.2.5.3 in outline and says nothing about the timing of Program 5.2.5R. The other half of the chapter, the empty piles, the choice of the radix, MacLaren's method and Tamminen's theorem, has no Lean statement, so the numbers there rest on the proofs and the exact computations given here. Exercises 5.2.5-2, 4, 8 and 11 are proved in Lean.
+The Lean file `TAOCP/V3/S5_2_5.lean` proves the main result of this chapter, Theorem C5.5.2.5.2, in a model a little different from the one above: a key is a natural number read in base $M$, least significant digit first, and a pile is a list, not a chain of links. In that model it proves that $p$ passes sort every list whose keys are below $M^p$, that the output is a permutation of the input, and that records with equal keys keep their order. The key step is the same as in the proof above: a stable pass on one digit, applied to a list sorted on the lower digits, gives a list sorted on the lower digits together with that one (`TAOCP.S5_2_5.distribute_pairwise`). The file also runs the sort on the sixteen keys of Table 1 of Section 5.2.5 and checks each pass. Because piles are lists, the cost it proves, $p(N+M)$ steps, counts appends and visits to piles rather than link changes or memory references, so it supports Theorem C5.5.2.5.3 in outline and says nothing about the timing of Program 5.2.5R. The other half of the chapter, the empty piles, the choice of the radix, MacLaren's method and Tamminen's theorem, has no Lean statement, so the numbers there rest on the proofs and the exact computations given here. Exercises 5.2.5-2, 4, 8 and 11 are proved in Lean.
 
 ### Notes and history
 

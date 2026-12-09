@@ -118,7 +118,7 @@ procedure BackPolyphase(n, x0):
 
 At the head of the loop the input tapes hold $a_i(k)$ runs each, every tape alternates, all tops have the same label, and the output tape is empty. At the start this is the distribution. A phase keeps it by Lemma C5.5.4.4.3 and by the rank rule in the proof of Theorem C5.5.4.4.4, so when $k=0$ one run remains, with label A by part (d) of the theorem.
 
-A small run on real keys shows the labels at work. Take $T=4$ and level $n=2$, which has the counts $(1,2,2)$ for the tapes T1, T2, T3 and $S=5$ runs. The top label is A, a tape with an odd count starts with A at the bottom and a tape with an even count starts with D, and the runs are written bottom to top.
+For a small run on real keys, take $T=4$ and level $n=2$, which has the counts $(1,2,2)$ for the tapes T1, T2, T3 and $S=5$ runs. The top label is A, a tape with an odd count starts with A at the bottom and a tape with an even count starts with D, and the runs are written bottom to top.
 
 | Moment | T1 | T2 | T3 | T4 |
 |---|---|---|---|---|
