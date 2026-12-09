@@ -47,7 +47,7 @@ Every permutation is a product of disjoint cycles, in only one way.
 
 Lean: Mathlib has the cycles of a permutation as `Equiv.Perm.cycleFactorsFinset` (proved in Mathlib).
 
-*Proof.* The idea is to follow each letter under $\sigma$ until it returns; the loops that appear are the cycles. Write $x \sim y$ when $y = \sigma^j(x)$ for some integer $j$. This is an equivalence relation, since the identity, the inverse and the product of powers are powers. The classes are the orbits of $\langle \sigma \rangle$.
+*Proof.* Follow each letter under $\sigma$ until it returns; the loops that appear are the cycles. Write $x \sim y$ when $y = \sigma^j(x)$ for some integer $j$. This is an equivalence relation, since the identity, the inverse and the product of powers are powers. The classes are the orbits of $\langle \sigma \rangle$.
 
 Take a class $C$ and an element $x \in C$. The elements $x, \sigma(x), \sigma^2(x), \dots$ in $C$ cannot all be different, since $C$ is finite. Let $k$ be the least positive number with $\sigma^k(x) = x$. This exists, since $\sigma^i(x) = \sigma^j(x)$ with $i < j$ gives $\sigma^{j-i}(x) = x$. The elements $x, \sigma(x), \dots, \sigma^{k-1}(x)$ are different, since an equality $\sigma^i(x) = \sigma^j(x)$ with $0 \le i < j < k$ would give $\sigma^{j-i}(x) = x$ with $0 < j - i < k$. They form the whole class $C$, since each power $\sigma^j(x)$ equals $\sigma^r(x)$ for the remainder $r$ of $j$ divided by $k$. On $C$ the permutation $\sigma$ acts as the cycle $(x\ \sigma(x)\ \dots\ \sigma^{k-1}(x))$.
 
@@ -83,7 +83,7 @@ Conjugation is a renaming of letters.
 
 **Proposition P6.2.19 (conjugation changes the names).** Let $\sigma \in S_n$ and $h \in S_n$. If $\sigma$ has the cycle decomposition with the cycles $(a_1\ \dots\ a_k)$, then $h\sigma h^{-1}$ has the decomposition with the cycles $(h(a_1)\ \dots\ h(a_k))$.
 
-*Proof.* The idea is to rename by $h$, run $\sigma$, and rename back. Take $y = h(x)$. Then $h\sigma h^{-1}(y) = h(\sigma(x))$. So $h\sigma h^{-1}$ sends $h(x)$ to $h(\sigma(x))$ for each $x$, which is the statement. $\square$
+*Proof.* Rename by $h$, run $\sigma$, and rename back. Take $y = h(x)$. Then $h\sigma h^{-1}(y) = h(\sigma(x))$. So $h\sigma h^{-1}$ sends $h(x)$ to $h(\sigma(x))$ for each $x$, which is the statement. $\square$
 
 **Example P6.2.20 (conjugating a 3-cycle).** Let $\sigma = (1\ 2\ 3)$ and $h = (2\ 4)$ in $S_6$. Then $h\sigma h^{-1} = (h(1)\ h(2)\ h(3)) = (1\ 4\ 3)$.
 
