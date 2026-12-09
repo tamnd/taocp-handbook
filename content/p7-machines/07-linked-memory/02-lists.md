@@ -28,6 +28,8 @@ where $[x|*]$ is a node with $\text{INFO} = x$ and the arrow is the link.
 
 **Example P7.7.21.** The empty list has $\text{head} = \Lambda$. A list of one node has a node whose link is $\Lambda$.
 
+The first operation is insertion after a given node, and already here the order of two assignments decides whether the list survives.
+
 **Algorithm P7.7.22 (insert after).** Input: a node $p$ of a singly linked list, a fresh node $q$ and an item $x$. Output: the list with $x$ inserted after $p$.
 
 ```
@@ -36,17 +38,17 @@ LINK(q) <- LINK(p)
 LINK(p) <- q
 ```
 
-The order matters: the second line copies the old link of $p$ before the third line overwrites it. With the two lines exchanged, the old link of $p$ is lost, and $\text{LINK}(q) = q$ would make a cycle of one node.
+The second line copies the old link of $p$ before the third line overwrites it. With the two lines exchanged, the old link of $p$ is lost, and $\text{LINK}(q) = q$ would make a cycle of one node.
 
 **Theorem P7.7.23 (insertion is correct).** Let the list have the nodes $a_1, \dots, a_n$ with the items $x_1, \dots, x_n$, and let $p = a_i$ with $1 \le i \le n$. After the algorithm the list from $\text{head}$ is a proper list with the nodes $a_1, \dots, a_i, q, a_{i+1}, \dots, a_n$ and the items $x_1, \dots, x_i, x, x_{i+1}, \dots, x_n$. The algorithm makes $1$ read and $3$ writes, and its cost does not depend on $n$.
 
-*Proof.* The fresh node is written while nothing points to it, and one assignment then connects it. Before the algorithm, $\text{LINK}(a_i) = a_{i+1}$ (or $\Lambda$ if $i = n$). The first two lines write the fresh node $q$, which no chain reaches, so they change no chain. After the second line, $\text{LINK}(q) = a_{i+1}$. The third line sets $\text{LINK}(a_i) = q$. The links of the other nodes did not change. So the chain from $\text{head}$ goes through $a_1, \dots, a_i$ as before, then $q$, then $\text{LINK}(q) = a_{i+1}$ and on as before, to $\Lambda$. The node $q$ is not in the old list, so the nodes are distinct. The reads and writes are one read in the second line and three writes (one in each line, counting the fresh node's INFO). $\square$
+*Proof.* The idea is to finish the fresh node while nothing points to it, and then connect it with one assignment. Before the algorithm, $\text{LINK}(a_i) = a_{i+1}$ (or $\Lambda$ if $i = n$). The first two lines write only the fresh node $q$, which no chain reaches, so they change no chain; after the second line $\text{LINK}(q) = a_{i+1}$. The third line sets $\text{LINK}(a_i) = q$, and no other link changes. So the chain from $\text{head}$ goes through $a_1, \dots, a_i$ as before, then $q$, then $\text{LINK}(q) = a_{i+1}$ and on as before, to $\Lambda$. The node $q$ is not in the old list, so the nodes are distinct. The one read is the $\text{LINK}(p)$ of the second line, and the three writes are one for each line, the first of them to the $\text{INFO}$ of the fresh node. $\square$
 
 **Example P7.7.24.** Start from the list $20, 12, 16$ with the items $7, 3, 9$. Let $q = 24$ and $x = 5$, and insert after $p = 20$. Line 1 gives $\text{INFO}(24) = 5$. Line 2 gives $\text{LINK}(24) = \text{LINK}(20) = 12$. Line 3 gives $\text{LINK}(20) = 24$. The chain from $20$ is $20, 24, 12, 16$ with the items $7, 5, 3, 9$.
 
 **Example P7.7.25.** Insert after the last node $p = 16$ with $q = 26$ and $x = 8$. Line 2 gives $\text{LINK}(26) = \Lambda$, and line 3 gives $\text{LINK}(16) = 26$. The chain is $20, 12, 16, 26$ with the items $7, 3, 9, 8$. To insert *before* the first node, the program changes $\text{head}$ instead: $\text{LINK}(q) \leftarrow \text{head}$ and $\text{head} \leftarrow q$.
 
-A singly linked node knows only its successor, so the node that can be deleted is the one after a given node.
+A singly linked node knows only its successor, so the node that can be deleted is the one after a given node. One assignment suffices, and the node removed must be remembered if the program wants to use it again.
 
 **Algorithm P7.7.26 (delete after).** Input: a node $p$ of a singly linked list that has a successor. Output: the list without the successor $r = \text{LINK}(p)$, and the node $r$, free to use again.
 
@@ -57,13 +59,13 @@ LINK(p) <- LINK(r)
 
 **Theorem P7.7.27 (deletion is correct).** Let the list have the nodes $a_1, \dots, a_n$, and let $p = a_i$ with $1 \le i < n$. After the algorithm the list has the nodes $a_1, \dots, a_i, a_{i+2}, \dots, a_n$, and $r = a_{i+1}$ is in no chain from $\text{head}$. The cost is $2$ reads and $1$ write.
 
-*Proof.* One assignment makes $a_i$ skip $a_{i+1}$. The first line gives $r = a_{i+1}$, and $\text{LINK}(r) = a_{i+2}$ (or $\Lambda$). The second line sets $\text{LINK}(a_i) = a_{i+2}$. The chain from $\text{head}$ now goes from $a_i$ to $a_{i+2}$, so $a_{i+1}$ is skipped. No other link changed, and no other chain passes through $a_{i+1}$ if the list has no sharing. $\square$
+*Proof.* One assignment makes $a_i$ skip $a_{i+1}$. The first line gives $r = a_{i+1}$, and $\text{LINK}(r) = a_{i+2}$ (or $\Lambda$). The second line sets $\text{LINK}(a_i) = a_{i+2}$. The chain from $\text{head}$ now goes from $a_i$ to $a_{i+2}$, and no other link changed, so the chain is $a_1, \dots, a_i, a_{i+2}, \dots, a_n$. The nodes of a proper list are distinct, so $a_{i+1}$ is not among them and is in no chain from $\text{head}$. The two reads are $\text{LINK}(p)$ and $\text{LINK}(r)$, and the one write is the second line. Another list could still reach $a_{i+1}$ only by sharing it, in the sense of Section 1, and the node is free to use again only when there is no such sharing. $\square$
 
 **Example P7.7.28.** From the list $20, 24, 12, 16$ of the last example, delete after $p = 20$. Then $r = 24$ and $\text{LINK}(20) \leftarrow \text{LINK}(24) = 12$. The chain is $20, 12, 16$ again, and $24$ is free.
 
 **Example P7.7.29.** A program cannot delete the node $p$ itself from a singly linked list when it knows only $p$, because the node before $p$ holds the link to it. It must find that node by a walk from $\text{head}$, which costs $i - 1$ steps for the node $a_i$. The doubly linked list below removes this cost.
 
-Reversal rewrites every link, and each old link must be read before it is overwritten.
+Reversal is the next test of the order of assignments, since it rewrites every link, and each old link must be read before it is overwritten.
 
 **Algorithm P7.7.30 (reversal).** Input: a proper singly linked list. Output: the same nodes with each link turned around, so that $\text{head}$ points to the old last node.
 
@@ -78,7 +80,7 @@ head <- r
 
 **Theorem P7.7.31 (reversal is correct).** Let the input have the nodes $a_1, \dots, a_n$. After $k$ passes, with $0 \le k \le n$, the pointer $r$ heads the proper list $a_k, a_{k-1}, \dots, a_1$ and $p$ heads the list $a_{k+1}, \dots, a_n$ (so $p = \Lambda$ if $k = n$). The algorithm stops after $n$ passes with $\text{head} = a_n$ and the list $a_n, \dots, a_1$. It makes $2n$ accesses to memory, one read and one write for each node.
 
-*Proof.* The claim is a loop invariant, proved by induction on $k$. For $k = 0$ it says $r = \Lambda$ (the empty list) and $p = a_1$, which is the start. Suppose it holds for a $k < n$. Then $p = a_{k+1}$, so $q = \text{LINK}(a_{k+1}) = a_{k+2}$ (or $\Lambda$). The write $\text{LINK}(a_{k+1}) \leftarrow r$ makes $a_{k+1}$ point to $a_k$ (or $\Lambda$ if $k = 0$), so the list from $a_{k+1}$ is now $a_{k+1}, a_k, \dots, a_1$. Then $r \leftarrow a_{k+1}$ and $p \leftarrow a_{k+2}$, and the invariant holds for $k + 1$. The loop stops when $p = \Lambda$, which is $k = n$. The measure $n - k$ falls by $1$ in each pass, so the loop stops. $\square$
+*Proof.* The claim is a loop invariant, and the proof is an induction on $k$: at every moment the list splits into a reversed part and a part still to do. For $k = 0$ it says $r = \Lambda$ (the empty list) and $p = a_1$, which is the start. Suppose it holds for a $k < n$. Then $p = a_{k+1}$, so $q = \text{LINK}(a_{k+1}) = a_{k+2}$ (or $\Lambda$). The write $\text{LINK}(a_{k+1}) \leftarrow r$ makes $a_{k+1}$ point to $a_k$ (or $\Lambda$ if $k = 0$), so the list from $a_{k+1}$ is now $a_{k+1}, a_k, \dots, a_1$. Then $r \leftarrow a_{k+1}$ and $p \leftarrow a_{k+2}$, and the invariant holds for $k + 1$. The loop stops when $p = \Lambda$, which is $k = n$. The measure $n - k$ falls by $1$ in each pass, so the loop does stop. $\square$
 
 **Example P7.7.32.** Take the list at $10, 14, 18, 22$ with the items $5, 6, 7, 8$.
 
@@ -105,6 +107,8 @@ t -> [a_n] -> [a_1] -> [a_2] -> ... -> [a_n]   (back to the start)
 **Example P7.7.35.** The circular list of the items $4, 5, 6$ on the nodes $30, 32, 34$ has $\text{LINK}(30) = 32$, $\text{LINK}(32) = 34$, $\text{LINK}(34) = 30$ and $t = 34$. The first node is $\text{LINK}(34) = 30$.
 
 **Example P7.7.36.** A circular list of one node has $\text{LINK}(a) = a$ and $t = a$.
+
+From $t$ both ends are one link away, so insertion at either end and the join of two lists need no walk.
 
 **Algorithm P7.7.37 (circular insertion and splice).** To insert a fresh node $q$ at the *front* of the circular list with the last node $t \ne \Lambda$:
 
@@ -144,6 +148,8 @@ h <-> [a_1] <-> [a_2] <-> ... <-> [a_n] <-> h
 
 **Example P7.7.43.** The empty list has $\text{RLINK}(50) = \text{LLINK}(50) = 50$, and the law holds for the node $50$.
 
+A program with two links may update one and forget the other, so the four writes of an insertion and the two of a deletion must leave the law true.
+
 **Algorithm P7.7.44 (doubly linked insertion and deletion).** To insert a fresh node $q$ to the right of the node $p$ of the list (the header counts as a node):
 
 ```
@@ -160,13 +166,11 @@ RLINK(LLINK(x)) <- RLINK(x)
 LLINK(RLINK(x)) <- LLINK(x)
 ```
 
-A program with two links may update one and forget the other, so the double link law must be kept by every operation.
-
 **Theorem P7.7.45 (the double link law is kept).** If the list obeys the double link law and $p$ is a node of it, the insertion gives a list that obeys the law, with $q$ the right neighbour of $p$. If $x$ is a node other than the header, the deletion gives a list that obeys the law and does not contain $x$. Each costs a number of accesses that does not depend on $n$: $4$ writes and at most $2$ reads for the insertion, and $2$ writes and at most $4$ reads for the deletion.
 
-*Proof.* The proof names the neighbours involved and checks the law at each node whose link changed. Insertion. Let $s = \text{RLINK}(p)$ before the operation. The first two lines make $\text{LLINK}(q) = p$ and $\text{RLINK}(q) = s$. Line 3 sets $\text{LLINK}(s) = q$, and line 4 sets $\text{RLINK}(p) = q$. The line 3 must come before line 4, since it needs $\text{RLINK}(p) = s$. Now $\text{RLINK}(p) = q$ and $\text{LLINK}(q) = p$, and $\text{RLINK}(q) = s$ and $\text{LLINK}(s) = q$. The other nodes are untouched, and for them the law held and still holds, since neither of their links changed, and the neighbours that they point to point back as before. If $s = p$ (a list of the header only, with $p = h$), the lines 3 and 4 both write to $h$: $\text{LLINK}(h) = q$ and $\text{RLINK}(h) = q$, and the law holds for $h$ and $q$.
+*Proof.* The proof names the neighbours involved and checks the law at each node whose link changed. For the insertion let $s = \text{RLINK}(p)$ before the operation. The first two lines make $\text{LLINK}(q) = p$ and $\text{RLINK}(q) = s$. Line 3 sets $\text{LLINK}(s) = q$, and line 4 sets $\text{RLINK}(p) = q$. Line 3 must come before line 4, since it needs $\text{RLINK}(p) = s$. Now $\text{RLINK}(p) = q$ and $\text{LLINK}(q) = p$, and $\text{RLINK}(q) = s$ and $\text{LLINK}(s) = q$. The other nodes are untouched, and for them the law held and still holds, since neither of their links changed, and the neighbours that they point to point back as before. If $s = p$ (a list of the header only, with $p = h$), the lines 3 and 4 both write to $h$: $\text{LLINK}(h) = q$ and $\text{RLINK}(h) = q$, and the law holds for $h$ and $q$.
 
-Deletion. Let $l = \text{LLINK}(x)$ and $r = \text{RLINK}(x)$. By the law, $\text{RLINK}(l) = x$ and $\text{LLINK}(r) = x$. The two lines set $\text{RLINK}(l) = r$ and $\text{LLINK}(r) = l$. Now $l$ and $r$ point to each other. If $l = r$ the node $x$ was the only item, and both are the header with $\text{RLINK}(h) = \text{LLINK}(h) = h$. No node points to $x$ any more. $\square$
+For the deletion let $l = \text{LLINK}(x)$ and $r = \text{RLINK}(x)$. By the law, $\text{RLINK}(l) = x$ and $\text{LLINK}(r) = x$. The two lines set $\text{RLINK}(l) = r$ and $\text{LLINK}(r) = l$. Now $l$ and $r$ point to each other. If $l = r$ the node $x$ was the only item, and both are the header with $\text{RLINK}(h) = \text{LLINK}(h) = h$. No node points to $x$ any more. $\square$
 
 **Example P7.7.46.** Take $h = 50$ with the nodes $52, 54$ above and insert $q = 56$ to the right of $p = 52$. Then $\text{LLINK}(56) = 52$, $\text{RLINK}(56) = 54$, $\text{LLINK}(54) = 56$, $\text{RLINK}(52) = 56$. The list is $52, 56, 54$, and from the left, $54 \to 56 \to 52$.
 
@@ -175,6 +179,8 @@ Deletion. Let $l = \text{LLINK}(x)$ and $r = \text{RLINK}(x)$. By the law, $\tex
 ### Examples
 
 **Insertion and the order of lines.** Let $p = 20$ in the list $20, 12, 16$ and apply the insertion with the two lines exchanged: $\text{LINK}(20) \leftarrow q = 24$ first and then $\text{LINK}(24) \leftarrow \text{LINK}(20)$. The second copy reads the new value, so $\text{LINK}(24) = 24$. The node $24$ is a cycle of one, and the nodes $12$ and $16$ are lost, since no pointer reaches them.
+
+**Reversal without the saved link.** If the loop wrote $\text{LINK}(p) \leftarrow r$ before saving the old link in $q$, the first pass on the list $10, 14, 18, 22$ would set $\text{LINK}(10) = \Lambda$, and no pointer would hold $14$ any more: three nodes lost.
 
 **Reversal in place and the cost.** The reversal of $n = 1000$ nodes takes $2000$ accesses and needs no fresh node, because the old link of a node is not needed once the loop has read it.
 
@@ -205,7 +211,7 @@ Start with the hand runs, Exercises 1, 4, 7, 11 and 18. Exercises 3, 5, 6 and 8 
 
 ### Lean
 
-The Lean project has no model of linked lists, so nothing in this section is formalized. A model would describe the nodes of a list by a list of addresses and a write to memory by changing a function at one point; Section 4 gives such a memory model on paper.
+The Lean project has no model of linked lists, so nothing in this section is formalised. A model would describe the nodes of a list by a list of addresses and a write to memory by changing a function at one point; Section 4 gives such a memory model on paper.
 
 ### Notes and history
 
