@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-The sums of Sections 6.1 and 6.2 have their weight near the start of the range. Here are three calculations of another kind. The number of involutions is a sum whose largest term moves to the right as $n$ grows, so its asymptotic form needs a peak that follows $n$. The average cost of quicksort is the solution of a recurrence, and the answer is a harmonic number. The cost of merge sort is also known exactly, but its asymptotic form has a term that never settles. The last part of the section says which method was used where, and why.
+The sums of Sections 6.1 and 6.2 have their weight near the start of the range. Here are three calculations of another kind. The number of involutions is a sum whose largest term moves to the right as $n$ grows, so its asymptotic form needs a peak that follows $n$. The average cost of quicksort is the solution of a recurrence, and the answer is a harmonic number. The cost of merge sort is also known exactly, but its asymptotic form has a term that never settles. Each shape of sum calls for its own method, and a table in the examples matches the sums of the whole chapter with their methods.
 
 **Definition P5.6.55 (involution).** An *involution* of $\{1, \dots, n\}$ is a permutation $\pi$ with $\pi(\pi(i)) = i$ for all $i$, that is, a permutation whose cycles all have length $1$ or $2$. Let $I(n)$ be their number.
 
@@ -27,7 +27,7 @@ The sums of Sections 6.1 and 6.2 have their weight near the start of the range. 
 1. $I(n) = \displaystyle\sum_{k=0}^{\lfloor n/2\rfloor}\frac{n!}{2^k\,k!\,(n-2k)!}$, and $I(n) = I(n-1) + (n-1)I(n-2)$ for $n \ge 2$.
 2. $I(n) = E\,(1 + Z)^n = \dfrac1{\sqrt{2\pi}}\displaystyle\int_{-\infty}^{\infty}(1+t)^n e^{-t^2/2}\,dt$, where $Z$ is a standard normal variable.
 
-Lean: the statement that the number of involutions of $n$ letters is the number of standard Young tableaux with $n$ cells is `TAOCP.S5_1_4.InvolutionCount`, which the project states as a proposition (`def ... : Prop`) without a proof. The formula of this theorem has no Lean statement.
+Node: none · Lean: not yet stated
 
 **Example P5.6.59.** For $n = 7$ the sum has the terms $1, 21, 105, 105$ for $k = 0, 1, 2, 3$, so $I(7) = 232$. The recurrence gives the same: $I(7) = I(6) + 6\,I(5) = 76 + 6\cdot 26 = 232$.
 
@@ -39,7 +39,7 @@ $$a = \frac{\sqrt{4n+1} - 1}2 = \sqrt n - \frac12 + \frac1{8\sqrt n} + O(n^{-3/2
 **Theorem P5.6.61 (the asymptotic number of involutions).** With $a$, $b$ as above and $\kappa = \dfrac{2a+1}{a+1}$,
 $$I(n) = \frac{b^n e^{-a^2/2}}{\sqrt\kappa}\,\bigl(1 + O(1/n)\bigr) = \frac{n^{n/2}e^{-n/2+\sqrt n-1/4}}{\sqrt2}\Bigl(1 + \frac{7}{24\sqrt n} + O\Bigl(\frac1n\Bigr)\Bigr).$$
 
-Lean: no statement in the project (not yet stated).
+Node: none · Lean: not yet stated
 
 **Example P5.6.62.** For $n = 100$: $a = 9.5124922$, and the second form without the correction gives $I(100)/(\text{leading factor}) = 1.02811908$, while $1 + \frac{7}{24 \cdot 10} = 1.02916667$. The difference times $n$ is $-0.10476$.
 
@@ -67,7 +67,7 @@ $$M(n) = M(\lceil n/2\rceil) + M(\lfloor n/2\rfloor) + n - 1\qquad(n \ge 2).$$
 **Theorem P5.6.71 (quicksort).** For $n \ge 0$, $A(n) = 2(n+1)H_n - 4n$, and for $n \ge 1$
 $$A(n) = 2n\ln n + (2\gamma - 4)n + 2\ln n + 2\gamma + 1 + \frac5{6n} - \frac1{6n^2} + O(n^{-3}).$$
 
-Lean: no statement in the project (not yet stated).
+Node: none · Lean: not yet stated
 
 **Example P5.6.72.** For $n = 10$: $A(10) = 24.437301587$. The five terms of the expansion are $46.0517019$, $-28.4556867$, $4.6051702$, $2.1544313$ and $0.0833333$, which add to $24.4389500$. The error is $-0.0016484$, which is $-0.165/n^2$. The term $-\frac1{6n^2}$ of the theorem is not among the five terms, and it accounts for this error.
 
@@ -75,7 +75,7 @@ Lean: no statement in the project (not yet stated).
 $$M(n) = n\lg n - n\,\varphi(x) + 1,\qquad \varphi(x) = \lg x + \frac1x\,,$$
 where $\varphi(1) = \varphi(\frac12) = 1$ and $\varphi$ has its minimum $\varphi(\ln 2) = 0.9139287$ on $(\frac12, 1]$. In particular $n\lg n - n + 1 \le M(n) \le n\lg n - 0.9139\,n + 1$, and $M(n)/n - \lg n$ has no limit: it tends to $-1$ along the powers of $2$ and to $-0.9139$ along the sequence $n = \lceil 2^m \ln 2\rceil$.
 
-Lean: the worst-case bound `TAOCP.S5_2_4.mcost_le_clog` says that top-down merge sort makes at most $n\lceil\lg n\rceil - 2^{\lceil \lg n\rceil} + 1$ comparisons, which is the value of $M(n)$ here as an upper bound. The project does not prove that the bound is attained, and the function $\varphi$ has no Lean statement.
+Node: none · Lean: `TAOCP.S5_2_4.mcost_le_clog`
 
 **Example P5.6.74.** For $n = 1024$: $M = 9217$ and $M/n - \lg n = -0.99902$. For $n = 1448$ ($x = 0.707$, near $\ln 2$): $M = 13881$ and $M/n - \lg n = -0.91352$. For $n = 2048$: $M = 20481$ and the difference is $-0.99951$. The sequence swings between about $-1$ and $-0.91$, whatever the size of $n$.
 
@@ -89,28 +89,28 @@ Item 2. A standard normal variable has $E\,Z^{2k} = (2k-1)!! = \frac{(2k)!}{2^kk
 
 *Proof of Theorem P5.6.61.* The proof follows the peak: expand the logarithm around $t = a$, not around $0$.
 
-*Step 1: the exact form after the shift.* In $I(n) = (2\pi)^{-1/2}\int(1+t)^ne^{-t^2/2}\,dt$ put $t = a + y$. The part $t > -1$ is $y > -b$. Since $n = ab$,
+Step 1 is the exact form after the shift. In $I(n) = (2\pi)^{-1/2}\int(1+t)^ne^{-t^2/2}\,dt$ put $t = a + y$. The part $t > -1$ is $y > -b$. Since $n = ab$,
 $$n\ln(1 + a + y) - \frac{(a+y)^2}2 = n\ln b - \frac{a^2}2 + n\ln(1+z) - ay - \frac{y^2}2,\qquad z = \frac yb,$$
 and $ay = nz$, because $n z = ab\,y/b = ay$. So with
 $$F(y) = n\bigl(\ln(1+z) - z\bigr) - \frac{y^2}2$$
-we have
+the integral is
 $$I(n) = \frac{b^ne^{-a^2/2}}{\sqrt{2\pi}}\bigl(J + J_-\bigr),\quad J = \int_{-b}^\infty e^{F(y)}\,dy,\quad J_- = \frac{1}{b^ne^{-a^2/2}}\int_{-\infty}^{-1}(1+t)^ne^{-t^2/2}\,dt.$$
-The linear term of $F$ is absent by the choice of $a$, which is the whole point of the shift.
+The linear term of $F$ is absent by the choice of $a$, and that is the reason for the shift.
 
-*Step 2: the quadratic part.* For $|z| < 1$, $\ln(1+z) - z = -\frac{z^2}2 + \frac{z^3}3 - \cdots$. So $F(y) = -\frac\kappa2y^2 + R(y)$, with $\kappa = 1 + \frac n{b^2} = 1 + \frac ab = \frac{2a+1}{a+1}$, and $R(y) = n\bigl(\ln(1+z) - z + \frac{z^2}2\bigr)$. Note that $1 \le \kappa < 2$. For $|z| \le \frac14$: $|\ln(1+z) - z + \frac{z^2}2| \le \frac{|z|^3}{3(1 - |z|)} \le \frac49|z|^3 \le \frac{z^2}9$. So $|R(y)| \le \frac{n z^2}9 \le \frac29\cdot\frac{\kappa y^2}2$, since $\kappa y^2/2 \ge nz^2/2$. Hence for $|y| \le b/4$,
+Step 2 is the quadratic part. For $|z| < 1$, $\ln(1+z) - z = -\frac{z^2}2 + \frac{z^3}3 - \cdots$. So $F(y) = -\frac\kappa2y^2 + R(y)$, with $\kappa = 1 + \frac n{b^2} = 1 + \frac ab = \frac{2a+1}{a+1}$, and $R(y) = n\bigl(\ln(1+z) - z + \frac{z^2}2\bigr)$. Note that $1 \le \kappa < 2$. For $|z| \le \frac14$: $|\ln(1+z) - z + \frac{z^2}2| \le \frac{|z|^3}{3(1 - |z|)} \le \frac49|z|^3 \le \frac{z^2}9$. So $|R(y)| \le \frac{n z^2}9 \le \frac29\cdot\frac{\kappa y^2}2$, since $\kappa y^2/2 \ge nz^2/2$. Hence for $|y| \le b/4$,
 $$e^{F(y)} \le e^{-\frac79\kappa y^2/2}.\tag{1}$$
 
-*Step 3: the two tails.* $F$ is concave: $F''(y) = -\frac n{b^2(1+z)^2} - 1 < 0$. For $y_1 = b/4$, $F'(y_1) = -\frac{nz_1}{b(1+z_1)} - y_1 \le -y_1$ and $F'(-y_1) = \frac{n}{b}\cdot\frac{1/4}{3/4} + y_1 \ge y_1$. By concavity $F(y) \le F(y_1) + F'(y_1)(y - y_1) \le F(y_1) - y_1(y - y_1)$ for $y \ge y_1$, so $\int_{y_1}^\infty e^F \le e^{F(y_1)}/y_1$, and in the same way $\int_{-b}^{-y_1}e^F \le e^{F(-y_1)}/y_1$. By (1) both are at most $\frac4b\exp\bigl(-\frac{7}{18}\cdot\frac{b^2}{16}\bigr)$, since $\kappa \ge 1$. This is $O(e^{-cn})$ with a constant $c > 0$ (we have $b^2 \ge n$).
+Step 3 bounds the two tails. The function $F$ is concave: $F''(y) = -\frac n{b^2(1+z)^2} - 1 < 0$. For $y_1 = b/4$, $F'(y_1) = -\frac{nz_1}{b(1+z_1)} - y_1 \le -y_1$ and $F'(-y_1) = \frac{n}{b}\cdot\frac{1/4}{3/4} + y_1 \ge y_1$. By concavity $F(y) \le F(y_1) + F'(y_1)(y - y_1) \le F(y_1) - y_1(y - y_1)$ for $y \ge y_1$, so $\int_{y_1}^\infty e^F \le e^{F(y_1)}/y_1$, and in the same way $\int_{-b}^{-y_1}e^F \le e^{F(-y_1)}/y_1$. By (1) both are at most $\frac4b\exp\bigl(-\frac{7}{18}\cdot\frac{b^2}{16}\bigr)$, since $\kappa \ge 1$. This is $O(e^{-cn})$ with a constant $c > 0$, since $b^2 \ge n$.
 
-*Step 4: the part $t < -1$.* Put $t = -1 - s$ with $s > 0$. The integrand is $e^{g(s)}$, $g(s) = n\ln s - \frac{(1+s)^2}2$, and $g''(s) = -\frac n{s^2} - 1 \le -1$. The maximum of $g$ is at $s = a$, because $g'(s) = \frac ns - (1 + s) = 0$ means $s(s+1) = n$. Then $g(a) - \bigl(n\ln b - \frac{a^2}2\bigr) = n\ln\frac ab - \frac{1+2a}2 \le -a - \frac{1+2a}2 = -2a - \frac12$, using $\ln\frac ab = \ln(1 - \frac1b) \le -\frac1b$ and $n/b = a$. By concavity with $g'' \le -1$, $\int_0^\infty e^{g} \le \sqrt{2\pi}\,e^{g(a)}$. So $|J_-| \le \sqrt{2\pi}\,e^{-2a-1/2} = O(e^{-2\sqrt n})$, which is $O(1/n)$.
+Step 4 bounds the part $t < -1$. Put $t = -1 - s$ with $s > 0$. The integrand is $e^{g(s)}$, $g(s) = n\ln s - \frac{(1+s)^2}2$, and $g''(s) = -\frac n{s^2} - 1 \le -1$. The maximum of $g$ is at $s = a$, because $g'(s) = \frac ns - (1 + s) = 0$ means $s(s+1) = n$. Then $g(a) - \bigl(n\ln b - \frac{a^2}2\bigr) = n\ln\frac ab - \frac{1+2a}2 \le -a - \frac{1+2a}2 = -2a - \frac12$, using $\ln\frac ab = \ln(1 - \frac1b) \le -\frac1b$ and $n/b = a$. By concavity with $g'' \le -1$, $\int_0^\infty e^{g} \le \sqrt{2\pi}\,e^{g(a)}$. So $|J_-| \le \sqrt{2\pi}\,e^{-2a-1/2} = O(e^{-2\sqrt n})$, which is $O(1/n)$.
 
-*Step 5: the middle.* For $|y| \le b/4$ write $R(y) = \lambda y^3 + R_4(y)$ with $\lambda = \frac n{3b^3} = \frac a{3b^2}$ and $R_4 = n\bigl(\ln(1+z) - z + \frac{z^2}2 - \frac{z^3}3\bigr)$. We have $0 < \lambda \le \frac1{3b}$ and, for $|z| \le \frac14$, $|R_4| \le \frac{nz^4}{4(1 - |z|)} \le \frac{nz^4}3 \le \frac{y^4}{3b^2}$ because $n/b^2 < 1$. Then $e^R = 1 + \lambda y^3 + R_4 + \rho$ with $|\rho| \le \frac12R^2e^{|R|}$, and $R^2 \le 2\lambda^2y^6 + 2R_4^2 \le \frac{2y^6}{9b^2} + \frac{2y^8}{9b^4}$. Multiply by $e^{-\kappa y^2/2}$ and integrate over $|y| \le b/4$. By (1), $e^{|R|}e^{-\kappa y^2/2} \le e^{-\frac79\kappa y^2/2} \le e^{-\frac7{18}y^2}$, so the integrals of $|R_4|\,e^{-\kappa y^2/2}$ and of $|\rho|\,e^{-\kappa y^2/2}$ are bounded by the finite Gaussian integrals $\int y^k e^{-7y^2/18}\,dy$ times $\frac1{b^2}$ (for $|y|^4$, $|y|^6$) and $\frac1{b^2}$, $\frac1{b^4}$ (for $|y|^6, |y|^8$). They are $O(1/b^2) = O(1/n)$. The term $\lambda\int_{-b/4}^{b/4}y^3e^{-\kappa y^2/2}\,dy$ is $0$, because the integrand is odd. Therefore
+Step 5 is the middle. For $|y| \le b/4$ write $R(y) = \lambda y^3 + R_4(y)$ with $\lambda = \frac n{3b^3} = \frac a{3b^2}$ and $R_4 = n\bigl(\ln(1+z) - z + \frac{z^2}2 - \frac{z^3}3\bigr)$. Here $0 < \lambda \le \frac1{3b}$ and, for $|z| \le \frac14$, $|R_4| \le \frac{nz^4}{4(1 - |z|)} \le \frac{nz^4}3 \le \frac{y^4}{3b^2}$ because $n/b^2 < 1$. Then $e^R = 1 + \lambda y^3 + R_4 + \rho$ with $|\rho| \le \frac12R^2e^{|R|}$, and $R^2 \le 2\lambda^2y^6 + 2R_4^2 \le \frac{2y^6}{9b^2} + \frac{2y^8}{9b^4}$, so $|\rho| \le \bigl(\frac{y^6}{9b^2} + \frac{y^8}{9b^4}\bigr)e^{|R|}$. Multiply by $e^{-\kappa y^2/2}$ and integrate over $|y| \le b/4$. Since $\kappa \ge 1$, $\int|R_4|\,e^{-\kappa y^2/2}\,dy \le \frac1{3b^2}\int_{-\infty}^\infty y^4e^{-y^2/2}\,dy$. By Step 2, $|R| \le \frac29\cdot\frac{\kappa y^2}2$, so $e^{|R|}e^{-\kappa y^2/2} \le e^{-\frac79\kappa y^2/2} \le e^{-\frac7{18}y^2}$, and $\int|\rho|\,e^{-\kappa y^2/2}\,dy \le \frac1{9b^2}\int_{-\infty}^\infty y^6e^{-7y^2/18}\,dy + \frac1{9b^4}\int_{-\infty}^\infty y^8e^{-7y^2/18}\,dy$. The Gaussian integrals are finite constants, so both bounds are $O(1/b^2) = O(1/n)$. The term $\lambda\int_{-b/4}^{b/4}y^3e^{-\kappa y^2/2}\,dy$ is $0$, because the integrand is odd. Therefore
 $$\int_{-b/4}^{b/4}e^{F(y)}\,dy = \int_{-b/4}^{b/4}e^{-\kappa y^2/2}\,dy + O\Bigl(\frac1n\Bigr) = \sqrt{\frac{2\pi}\kappa} + O\Bigl(\frac1n\Bigr),$$
 the tail of the normal integral being $O(e^{-cn})$ as before.
 
-*Step 6: assembling.* From steps 3 to 5, $J = \sqrt{2\pi/\kappa}\,(1 + O(1/n))$ and $|J_-| = O(1/n)$ times a constant, so $I(n) = \frac{b^ne^{-a^2/2}}{\sqrt\kappa}\bigl(1 + O(1/n)\bigr)$. This is the first form.
+Step 6 assembles the pieces. By Steps 3 and 5, $J = \sqrt{2\pi/\kappa}\,(1 + O(1/n))$, and by Step 4, $J_- = O(e^{-2\sqrt n})$, which is $O(1/n)$. So $I(n) = \frac{b^ne^{-a^2/2}}{\sqrt\kappa}\bigl(1 + O(1/n)\bigr)$. This is the first form.
 
-*Step 7: the second form.* Write $s = n^{-1/2}$. From $a = \frac1s - \frac12 + \frac s8 + O(s^3)$ we get $b = \frac1s + \frac12 + \frac s8 + O(s^3)$, so $bs = 1 + \frac s2 + \frac{s^2}8 + O(s^4)$ and
+Step 7 derives the second form. Write $s = n^{-1/2}$. From $a = \frac1s - \frac12 + \frac s8 + O(s^3)$ it follows that $b = \frac1s + \frac12 + \frac s8 + O(s^3)$, so $bs = 1 + \frac s2 + \frac{s^2}8 + O(s^4)$ and
 $$\ln b = \tfrac12\ln n + \ln(1 + u),\quad u = \frac s2 + \frac{s^2}8 + O(s^4),\qquad \ln(1+u) = \frac s2 - \frac{s^3}{48} + O(s^4).$$
 (The $s^2$ terms cancel: $\frac18 - \frac12\cdot\frac14 = 0$; the $s^3$ terms are $-\frac12\cdot\frac18 + \frac13\cdot\frac18 = -\frac1{48}$.) Then $n\ln b = \frac n2\ln n + \frac{\sqrt n}2 - \frac s{48} + O(s^2)$. Also $a^2 = n - a$, so $\frac{a^2}2 = \frac n2 - \frac a2 = \frac n2 - \frac{\sqrt n}2 + \frac14 - \frac s{16} + O(s^3)$. Finally $\kappa = 2 - \frac1b = 2\bigl(1 - \frac1{2b}\bigr)$, so $\ln\kappa = \ln 2 - \frac s2 + O(s^2)$. Altogether
 $$n\ln b - \frac{a^2}2 - \frac12\ln\kappa = \frac n2\ln n - \frac n2 + \sqrt n - \frac14 - \frac12\ln 2 + \Bigl(\frac1{16} - \frac1{48} + \frac14\Bigr)s + O(s^2),$$
@@ -120,27 +120,27 @@ and $\frac1{16} - \frac1{48} + \frac14 = \frac{7}{24}$. Exponentiating, $e^{7s/2
 $$2(n+1)H_n = 2n\ln n + 2\gamma n + 1 - \frac1{6n} + \frac{1}{60n^3} + 2\ln n + 2\gamma + \frac1n - \frac1{6n^2} + O(n^{-3}).$$
 Subtracting $4n$ and adding up the terms in $1/n$ gives $-\frac16 + 1 = \frac56$. $\square$
 
-*Proof of Theorem P5.6.73.* Let $f(n) = n\lceil\lg n\rceil - 2^{\lceil\lg n\rceil} + 1$. Then $f(1) = 0$. The formula is valid with $m = \lceil \lg n\rceil$ replaced by $m + 1$ when $n = 2^m$: indeed $2^m(m+1) - 2^{m+1} + 1 = 2^mm - 2^m + 1$. Take $n \ge 2$ with $2^{m-1} < n \le 2^m$, so that $m = \lceil\lg n\rceil \ge 1$, and assume the formula for smaller arguments. Then $\lceil n/2\rceil \in (2^{m-2}, 2^{m-1}]$ has $\lceil\lg\rceil = m - 1$ and $\lfloor n/2\rfloor \in [2^{m-2}, 2^{m-1})$ is given by the formula with the exponent $m - 1$ (also when it is the power $2^{m-2}$, by the remark above). So
+*Proof of Theorem P5.6.73.* Let $f(n) = n\lceil\lg n\rceil - 2^{\lceil\lg n\rceil} + 1$. Then $f(1) = 0$. The formula is valid with $m = \lceil \lg n\rceil$ replaced by $m + 1$ when $n = 2^m$: indeed $2^m(m+1) - 2^{m+1} + 1 = 2^mm - 2^m + 1$. Take $n \ge 2$ with $2^{m-1} < n \le 2^m$, so that $m = \lceil\lg n\rceil \ge 1$, and assume the formula for smaller arguments. Then $\lceil n/2\rceil \in (2^{m-2}, 2^{m-1}]$ has $\lceil\lg\rceil = m - 1$ and $\lfloor n/2\rfloor \in [2^{m-2}, 2^{m-1}]$ is given by the formula with the exponent $m - 1$ (also when it is the power $2^{m-2}$, by the remark above). So
 $$M(n) = (\lceil n/2\rceil + \lfloor n/2\rfloor)(m-1) - 2\cdot2^{m-1} + 2 + n - 1 = n(m-1) - 2^m + 1 + n = nm - 2^m + 1.$$
 For the form with $\varphi$: $n = 2^mx$ gives $m = \lg n - \lg x$ and $2^m = n/x$, so $M(n) = nm - 2^m + 1 = n(\lg n - \lg x) - \frac nx + 1 = n\lg n - n\bigl(\lg x + \frac1x\bigr) + 1$, which is the form with $\varphi(x) = \lg x + \frac1x$. For the range of $\varphi$: $\varphi'(x) = \frac1{x\ln 2} - \frac1{x^2}$ is negative for $x < \ln 2$ and positive for $x > \ln 2$, so the minimum on $(\frac12, 1]$ is at $x = \ln 2 = 0.6931$, with $\varphi(\ln 2) = \frac1{\ln 2} + \frac{\ln\ln 2}{\ln 2} = 0.9139287$. At the end points, $\varphi(1) = 1$ and $\varphi\to 2 - 1 = 1$ as $x \to \frac12$. So $0.9139 \le \varphi \le 1$, which gives the two bounds. The powers $n = 2^m$ have $x = 1$ and $M(n)/n - \lg n = -1 + \frac1n \to -1$; the integers $n_m = \lceil 2^m\ln 2\rceil$ have $x \to \ln 2$ and so $M(n_m)/n_m - \lg n_m = -\varphi(x_m) + \frac1{n_m} \to -0.9139$. $\square$
 
 ### Examples
 
-Theorem P5.6.71 deserves a second look at the numbers, and the choice of the method a short summary.
+The expansion of Theorem P5.6.71 gets sharper quickly as $n$ grows, and the methods of the chapter fit in one table.
 
-**Example P5.6.76 (quicksort at $n = 10$ and $n = 100$).** At $n = 10$: $A(10) = 24.4373016$. The terms of the expansion are $2n\ln n = 46.0517019$, $(2\gamma - 4)n = -28.4556867$, $2\ln n = 4.6051702$, $2\gamma + 1 = 2.1544313$ and $\frac5{6n} = 0.0833333$. Their sum is $24.4389500$ and the error is $-0.0016484$. At $n = 100$: $A(100) = 647.8502586$, the five terms are $921.0340372$, $-284.556867$, $9.2103404$, $2.1544313$ and $0.0083333$, and the error is $-1.66498\cdot 10^{-5} = -0.1665/n^2$, in agreement with the neglected term $-\frac1{6n^2}$.
+**Example P5.6.76 (quicksort at $n = 100$).** Example P5.6.72 took $n = 10$. At $n = 100$: $A(100) = 647.8502586$, the five terms are $921.0340372$, $-284.556867$, $9.2103404$, $2.1544313$ and $0.0083333$, and the error is $-1.66498\cdot 10^{-5} = -0.1665/n^2$, in agreement with the neglected term $-\frac1{6n^2}$.
 
-**Example P5.6.77 (the method that was used).** The calculations of this chapter used three methods, and each was forced by the shape of the sum.
+**Example P5.6.77 (the method that was used).** Each calculation of this chapter used the method that the shape of its sum called for.
 
 | Calculation | Shape | Method |
 |---|---|---|
-| $H_n$, $\ln n!$, $A(n)$ | smooth terms, no peak | Euler-Maclaurin, Theorem P5.3.38 and P5.3.44 |
+| $H_n$, $\ln n!$, $A(n)$ | smooth terms, no peak | Euler-Maclaurin, Theorems P5.3.38 and P5.3.44 |
 | $Q(n)$, $R(n)$ | terms $e^{-k^2/2n}$, peak at one end | substitution that makes the Gaussian exact, Gaussian moments |
 | $I(n)$ | peak at $t \approx \sqrt n$, moving | shift by the peak $a(n)$, then Gaussian moments |
 | $P(W > m)$ | alternating inclusion-exclusion sum | Bonferroni bounds, two terms |
 | $M(n)$ | exact formula, periodic term | analyse the function $\varphi$ |
 
-The other row that deserves an example is a wrong choice. To expand $Q(n) = \sum_k n!/((n-k)!n^k)$ by Euler-Maclaurin one needs a smooth function $f$ with $f(k) = $ the term. The gamma function gives one, but the derivatives $f^{(2p)}$ grow with $n$ and the remainder of Theorem P5.3.30 is no longer small. The remainder is small only after the sum is written in the form $e^{-k^2/(2n)}\cdot\text{(smooth)}$, which is what the integral of Section 6.1 does.
+A wrong choice shows why the shape matters. To expand $Q(n) = \sum_k n!/((n-k)!n^k)$ by Euler-Maclaurin one needs a smooth function $f$ with $f(k) = $ the term. The gamma function gives one, but the derivatives $f^{(2p)}$ grow with $n$ and the remainder of Theorem P5.3.30 is no longer small. The remainder is small only after the sum is written in the form $e^{-k^2/(2n)}\cdot\text{(smooth)}$, which is what the integral of Section 6.1 does.
 
 ### Exercises
 
@@ -158,8 +158,8 @@ Exercises 1 to 5 are about involutions, 6 and 8 about quicksort, and 7 and 9 abo
 
 ### Lean
 
-The project states, but does not prove, that the number of involutions of $n$ letters equals the number of standard Young tableaux with $n$ cells: `TAOCP.S5_1_4.InvolutionCount`. For merge sort it proves the upper bound `TAOCP.S5_2_4.mcost_le_clog` for the number of comparisons of the top-down sort. Nothing else of this section is stated in Lean.
+The project states, but does not prove, that the number of involutions of $n$ letters equals the number of standard Young tableaux with $n$ cells: `TAOCP.S5_1_4.InvolutionCount`. This is a statement about tableaux, not the formula of Theorem P5.6.58, which has no Lean statement. For merge sort it proves the upper bound `TAOCP.S5_2_4.mcost_le_clog`: top-down merge sort makes at most $n\lceil\lg n\rceil - 2^{\lceil \lg n\rceil} + 1$ comparisons, the value of $M(n)$ in Theorem P5.6.73. It does not prove that the bound is attained, and the function $\varphi$ has no Lean statement. Nothing else of this section is stated in Lean.
 
 ### Notes and history
 
-The count of involutions and the integral for it by a Gaussian variable are classical; the asymptotic form $I(n) \sim (n/e)^{n/2}e^{\sqrt n - 1/4}/\sqrt2$ is in TAOCP 5.1.4 as an exercise with a proof that moves the saddle point. The quicksort recurrence and its harmonic solution are due to Hoare; Section 5.2.2 of TAOCP gives them with the refinement for the median of three. The periodic term of merge sort is a typical example of the fluctuation that Chapter 11 will describe with the Mellin transform, which is the tool for "divide and conquer" recurrences in general.
+The count of involutions and the integral for it by a Gaussian variable are classical; the asymptotic form $I(n) \sim (n/e)^{n/2}e^{\sqrt n - 1/4}/\sqrt2$ is derived in TAOCP Section 5.1.4. The quicksort recurrence and its harmonic solution are due to Hoare; Section 5.2.2 of TAOCP gives them with the refinement for the median of three. The periodic term of merge sort is a typical example of the fluctuation that Chapter 11 will describe with the Mellin transform, which is the tool for "divide and conquer" recurrences in general.
