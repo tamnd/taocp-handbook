@@ -10,7 +10,7 @@ reviewed_by: []
 
 ### Section 9.1: Linear recurrences
 
-**Exercise 9.1-1.** Read the coefficients off the recurrence and run it. Here $s_{n+3} = 0 \cdot s_{n+2} + 2 s_{n+1} + 1 \cdot s_n$, so $c_2 = 0$, $c_1 = 2$, $c_0 = 1$. The characteristic polynomial is $x^3 - 2x - 1 = x^3 + x + 2$ over $\mathbb{Z}/3$, and the companion matrix has the rows $(0, 1, 0)$, $(0, 0, 1)$ and $(1, 2, 0)$. From $1, 0, 1$ the terms $s_3, \dots, s_{12}$ are $1, 2, 0, 2, 2, 1, 0, 1, 1, 2$; for instance $s_3 = 2 \cdot 0 + 1 = 1$ and $s_4 = 2 \cdot 1 + 0 = 2$.
+**Exercise 9.1-1.** Read the coefficients off the recurrence and run it. Here $s_{n+3} = 0 \cdot s_{n+2} + 2 s_{n+1} + 1 \cdot s_n$, so $c_2 = 0$, $c_1 = 2$, $c_0 = 1$. The characteristic polynomial is $x^3 - 2x - 1 = x^3 + x + 2$ over $\mathbb{Z}/3$, and the companion matrix has rows $(0, 1, 0)$, $(0, 0, 1)$ and $(1, 2, 0)$. From $1, 0, 1$ the terms $s_3, \dots, s_{12}$ are $1, 2, 0, 2, 2, 1, 0, 1, 1, 2$; for instance $s_3 = 2 \cdot 0 + 1 = 1$ and $s_4 = 2 \cdot 1 + 0 = 2$.
 
 **Exercise 9.1-2.** The roots of the characteristic polynomial are the bases of the powers. The sequence $2^n - (-1)^n$ combines the geometric sequences with ratios $2$ and $-1$, so the characteristic polynomial is $(x - 2)(x + 1) = x^2 - x - 2$, that is, $s_{n+2} = s_{n+1} + 2s_n$. The first six terms of the closed form are $0, 3, 3, 9, 15, 33$, and the recurrence gives the same: $s_2 = 3 + 0$, $s_3 = 3 + 6$, $s_4 = 9 + 6$, $s_5 = 15 + 18$. A recurrence of order $1$ would be $s_{n+1} = c s_n$; since $s_0 = 0$ it would force $s_1 = 0$, but $s_1 = 3$.
 
