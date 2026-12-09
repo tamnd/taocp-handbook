@@ -7,6 +7,7 @@ The rules are:
 3. No page break (a form feed or a LaTeX page break command).
 4. No control character (a backspace or another control byte written by a program, for example "\\b" in a Python string that should give \\bmod).
 5. No merge conflict marker (a line that starts with "<<<<<<< " or ">>>>>>> ", or a line "=======").
+6. No first person plural ("we", "us", "our", "ours", "ourselves", "let us", "let's") in the prose of a file under content/. Headings, table rows, code, mathematics and text in double quotes are not checked, since a heading, a table of sample data or a quotation may give words as published.
 
 The YAML front matter of a Markdown file is checked for rules 1, 3, 4 and 5 only.
 
@@ -21,6 +22,8 @@ DASHES = {"\u2014": "em dash", "\u2013": "en dash"}
 PAGEBREAK = re.compile(r"\\(newpage|clearpage|pagebreak)\b|\f")
 CONTROL = re.compile(r"[\x00-\x08\x0b\x0e-\x1f\x7f]")
 CONFLICT = re.compile(r"^(<<<<<<<|>>>>>>>)( |$)|^=======$")
+WE = re.compile(r"\b([Ww]e|[Uu]s|[Oo]urs?|[Oo]urselves|[Ll]et us|[Ll]et's)\b")
+SKIP = re.compile(r"`[^`]*`|\$\$.*?\$\$|\$[^$]*\$|\\\(.*?\\\)|\"[^\"]*\"|\u201c[^\u201d]*\u201d")
 BLOCK = re.compile(r"^\s*(#|[-*+] |\d+\. |\||>|<|```|~~~|\$\$|---$|- \[|!\[|:::)")
 
 
@@ -46,7 +49,13 @@ def check(path: pathlib.Path) -> list[str]:
         if line.lstrip().startswith(("```", "~~~")):
             fence = not fence
             continue
-        if fence or not line.strip() or BLOCK.match(line) or line.startswith("    "):
+        if fence:
+            continue
+        if "content" in path.parts and not line.lstrip().startswith(("#", "|")):
+            m = WE.search(SKIP.sub(" ", line))
+            if m:
+                faults.append(f"{path}:{i}: first person plural \"{m.group(0)}\"")
+        if not line.strip() or BLOCK.match(line) or line.startswith("    "):
             continue
         if i < len(lines):
             nxt = lines[i]
