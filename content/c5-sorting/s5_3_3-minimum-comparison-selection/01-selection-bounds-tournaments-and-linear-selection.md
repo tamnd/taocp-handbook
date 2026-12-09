@@ -258,7 +258,7 @@ procedure LinearSelect(X, t, b):
     return LinearSelect(below, t - 1 - r, b)
 ```
 
-The input $X=3,17,9,21,5,12,14,1,19,7,15,10,20,4,18,6,13,2,11,8,16$ with $n=21$, $t=6$ and $b=10$ is far too small for the theorem, since $21=7\cdot3$ gives $q=1$ and the theorem needs $q\ge73$, but it shows each step. The comparison counts come from a program that counts every comparison between real keys.
+The input $X=3,17,9,21,5,12,14,1,19,7,15,10,20,4,18,6,13,2,11,8,16$ with $n=21$, $t=6$ and $b=10$ is far too small for the theorem, since $21=7\cdot3$ gives $q=1$ and the theorem needs $q\ge73$, but it shows each step. The comparison counts include every comparison between real keys.
 
 | Step | Result | Cost |
 |---|---|---|
@@ -273,7 +273,7 @@ The invariant is that the $t$th largest of the current list is the answer. After
 
 ### Tables
 
-The values below are computed by python3. The exact values come from an exhaustive search over all comparison trees, with the states stored as partial orders up to relabelling; the search for $V_t(n)$ ran for $n\le8$ and for $W_t(n)$ for $n\le7$.
+The exact values below come from an exhaustive search over all comparison trees, with the states stored as partial orders up to relabelling; the search covers $n\le8$ for $V_t(n)$ and $n\le7$ for $W_t(n)$.
 
 #### Table 1: exact values of V_t(n)
 
@@ -429,7 +429,7 @@ The column "counting bound" is the exact value of $n-t+\lceil\lg\binom{n}{t-1}\r
 | 2000 | 11156 | 29837 |
 | 4000 | 22063 | 59837 |
 
-Each row shows the largest cost of LinearSelect with $b=60$ over six random permutations with random $t$ (seed 5, python3), so it is a typical cost and not a worst case. Every output was checked against the sorted input. The costs lie far below the bound of Theorem L, which is a worst-case guarantee proved with generous constants.
+Each row shows the largest cost of LinearSelect with $b=60$ over six random permutations, each with a random $t$, so it is a typical cost and not a worst case. In every run the output is the $t$th largest key of the sorted input. The costs lie far below the bound of Theorem L, which is a worst-case guarantee proved with generous constants.
 
 The counting bound for the median can be read off asymptotically. The exact value is $n-t+\lceil\lg\binom{n}{t-1}\rceil$. For $n=2m+1$ and $t=m+1$ this is $m+\lceil\lg\binom{2m+1}{m}\rceil$. Stirling's formula gives $\lg\binom{2m}{m}=2m-\tfrac12\lg(\pi m)+O(1/m)$, and $\binom{2m+1}{m}=\binom{2m}{m}\frac{2m+1}{m+1}$ adds $\lg\frac{2m+1}{m+1}=1+O(1/m)$. With $n=2m+1$ this gives $V_{m+1}(n)\ge\tfrac32n-\tfrac12\lg n+O(1)$. So the median needs at least $\tfrac32n-\tfrac12\lg n+O(1)$ comparisons, and Theorem L shows $15n$ suffice, so $V_{\lceil n/2\rceil}(n)=\Theta(n)$ and the constant lies between $1.5$ and $15$. Replacement selection (11) gives about $\tfrac12n\lg n$, which is larger than $15n$ once $n$ exceeds about $2^{30}$.
 

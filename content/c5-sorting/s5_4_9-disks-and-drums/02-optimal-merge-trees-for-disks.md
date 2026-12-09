@@ -148,7 +148,7 @@ Correctness is Theorem C5.5.4.9.7: $A_1(n)$ is the least value, and the saved ar
 
 #### Table 1: optimal trees for $\alpha=2$, $\beta=17$
 
-The program of Algorithm C5.5.4.9.11, run with $\alpha=2$, $\beta=17$ and $N=60$ in exact integers, gives these values. The column "degrees" lists every root degree $m$ that gives the minimum $A_1(n)$. Up to $n=16$ the best tree is the star, and from $n=17$ on the root degree drops.
+Algorithm C5.5.4.9.11 with $\alpha=2$, $\beta=17$ and $N=60$, in exact integers, gives these values. The column "degrees" lists every root degree $m$ that gives the minimum $A_1(n)$. Up to $n=16$ the best tree is the star, and from $n=17$ on the root degree drops.
 
 | $n$ | $A_1(n)$ | degrees |
 |---|---|---|
@@ -166,7 +166,7 @@ The program of Algorithm C5.5.4.9.11, run with $\alpha=2$, $\beta=17$ and $N=60$
 
 #### Table 2: the best tree with a limit on the degree, $n=40$
 
-The same program with $m\le P$ in the loop. The root of the best tree for $P\ge7$ has degree $6$, with subtrees of $6,6,7,7,7,7$ leaves, each a star, and $D=508$, $E=80$, $2D+17E=2376$. The cost stops falling at $P=7$, the size of the largest star in the best tree, so a limit on the fan-in costs nothing once it reaches that size.
+The same algorithm with $m\le P$ in the loop gives the following. The root of the best tree for $P\ge7$ has degree $6$, with subtrees of $6,6,7,7,7,7$ leaves, each a star, and $D=508$, $E=80$, $2D+17E=2376$. The cost stops falling at $P=7$, the size of the largest star in the best tree, so a limit on the fan-in costs nothing once it reaches that size.
 
 | $P$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 12 | 40 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -174,7 +174,7 @@ The same program with $m\le P$ in the loop. The root of the best tree for $P\ge7
 
 #### Table 3: the least degree path length, $\beta=0$
 
-The values $f(n)$ of Theorem C5.5.4.9.9 for $n=1,\ldots,30$, which the program of Algorithm C5.5.4.9.11 with $\alpha=1$, $\beta=0$ reproduces for every $n\le100$.
+The values $f(n)$ of Theorem C5.5.4.9.9 for $n=1,\ldots,30$, which Algorithm C5.5.4.9.11 with $\alpha=1$, $\beta=0$ reproduces for every $n\le100$.
 
 | $n$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -190,7 +190,7 @@ The values $f(n)$ of Theorem C5.5.4.9.9 for $n=1,\ldots,30$, which the program o
 
 #### Table 4: the bound of Theorem C5.5.4.9.10 and the degree that is needed
 
-For each pair, $\lfloor X\rfloor$ and the least $P$ such that the program with $m\le P$ gives the same $A_1(n)$ as the full program for all $n\le45$.
+For each pair, $\lfloor X\rfloor$ and the least $P$ such that the algorithm with $m\le P$ gives the same $A_1(n)$ as the full algorithm for all $n\le45$.
 
 | $\alpha$ | $\beta$ | $X$ | $\lfloor X\rfloor$ | least $P$ for $n\le45$ |
 |---|---|---|---|---|

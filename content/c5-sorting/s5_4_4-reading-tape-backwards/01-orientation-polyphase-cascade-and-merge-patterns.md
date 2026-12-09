@@ -292,7 +292,7 @@ For $T=3$ and $n=5$ the bound is 12, and the exact search below gives $K_3(5)=12
 
 #### Table 3: the exact least cost $K_T(n)$ against the bound
 
-The value $K_T(n)$ is the length of a shortest path in the reverse run. A state is the stack of run weights on each tape, and the start state is one run of weight $n$ on the first tape. A step takes the top run of weight $w$ of one tape, cuts it into $k$ parts of positive weights with $1\le k\le\min(T-1,w)$, and puts the parts on top of $k$ other tapes, at the cost $w$. The goal is a state in which all weights are 1. The model does not check the labels of the runs, only the stack order. The paths are searched up to the cost 60, which covers every entry.
+The value $K_T(n)$ is the length of a shortest path in the reverse run. A state is the stack of run weights on each tape, and the start state is one run of weight $n$ on the first tape. A step takes the top run of weight $w$ of one tape, cuts it into $k$ parts of positive weights with $1\le k\le\min(T-1,w)$, and puts the parts on top of $k$ other tapes, at the cost $w$. The goal is a state in which all weights are 1. The model does not check the labels of the runs, only the stack order. The search covers every path of cost at most 60, which includes every entry.
 
 | $n$ | $K_3(n)$ | bound | $K_4(n)$ | bound | $K_5(n)$ | bound |
 |---|---|---|---|---|---|---|

@@ -102,7 +102,7 @@ The running time is fixed, which is a virtue where a predictable time matters an
 
 *Proof.* The double loop runs over the $\binom N2$ pairs $j<i$ and each pair does one comparison. The first branch runs when $K_i<K_j$, that is, for an inversion. For the mean, pair each permutation with the one obtained by exchanging the entries at positions $j$ and $i$. If the keys are distinct, exactly one permutation of the pair has the inversion at $(j,i)$. So each pair of positions is inverted in half of the $N!$ orders, and the mean of $B$ is $\binom N2/2=N(N-1)/4$. $\square$
 
-A short program that runs over all $N!$ orders confirms the formula for small $N$.
+Averaging $B$ over all $N!$ orders for $2\le N\le8$ gives the values below, as the formula says.
 
 | $N$ | $\binom N2$ | mean of $B$ |
 |---|---|---|

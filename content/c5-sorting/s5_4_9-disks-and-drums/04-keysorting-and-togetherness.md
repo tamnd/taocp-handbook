@@ -99,7 +99,7 @@ The two sorts of the first stage handle only short records, so they run at the s
 
 #### Table 1: the function $F$
 
-The values $F(n)=nq-2^q+n$ with $q=\lceil\lg n\rceil$, computed by python3 for $n=0,\ldots,16$, with $F(0)=F(1)=0$. The differences grow by $1$ at each power of $2$, which is the slow growth of $n\lg n$.
+The values $F(n)=nq-2^q+n$ with $q=\lceil\lg n\rceil$ for $n=0,\ldots,16$, with $F(0)=F(1)=0$. The differences grow by $1$ at each power of $2$, which is the slow growth of $n\lg n$.
 
 | $n$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -107,7 +107,7 @@ The values $F(n)=nq-2^q+n$ with $q=\lceil\lg n\rceil$, computed by python3 for $
 
 #### Table 2: the bound against the true least number of stops
 
-A python3 program searched all configurations of the model of Definition C5.5.4.9.17 for $n$ floors, $b$ people per floor and an elevator of $m$ seats, by a breadth-first search from the final configuration. The moves are reversible, so the search gives the least number of stops from every start configuration. A start configuration is a choice of the multiset of destinations on each floor, with the elevator empty. The bound is $\max(0,\lceil(nF(b)-t)/(b+m)\rceil)$. The column "configurations" counts the start configurations. The last two columns give the largest bound and the largest least number of stops over all start configurations. In every case the bound was at most the true minimum, and equal to it only for the finished configuration.
+For $n$ floors, $b$ people per floor and an elevator of $m$ seats, a breadth-first search from the final configuration through all configurations of the model of Definition C5.5.4.9.17 gives the least number of stops from every start configuration, because the moves are reversible. A start configuration is a choice of the multiset of destinations on each floor, with the elevator empty. The bound is $\max(0,\lceil(nF(b)-t)/(b+m)\rceil)$. The column "configurations" counts the start configurations. The last two columns give the largest bound and the largest least number of stops over all start configurations. In every case the bound was at most the true minimum, and equal to it only for the finished configuration.
 
 | $n$ | $b$ | $m$ | configurations | largest bound | largest least stops |
 |---|---|---|---|---|---|

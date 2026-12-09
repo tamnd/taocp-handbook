@@ -82,7 +82,7 @@ If $j\le i$, the adversary answers $A_i>B_j$ and splits the input into the merge
 
 If $j>i$, the adversary answers $A_i<B_j$ and splits the input into the merge of $A_1,\ldots,A_i$ with $B_1,\ldots,B_i$ and the merge of $A_{i+1},\ldots,A_m$ with $B_{i+1},\ldots,B_{m+d}$. The sizes are $(i,i)$ and $(m-i,m-i+d)$, so the bound is $1+(2i-1)+(2(m-i)+d-1)=2m+d-1$, by Theorem C5.5.3.2.3 and induction on $m$.
 
-The induction needs $m-i\ge2d-2$ in the second case and $m'\ge2d-4$ in the first. Both hold when $m\ge4d-4$, since $m-i\ge\lfloor m/2\rfloor$. The cases $2d-2\le m\le4d-5$ are settled by computing $L$ by machine; Stockmeyer and Yao proved the form $M(m,m+d)=2m+d-1$ for every $d$ and $m\ge2d-2$, and Exercise 5.3.2-6 asks how to reduce the machine check. $\square$
+The induction needs $m-i\ge2d-2$ in the second case and $m'\ge2d-4$ in the first. Both hold when $m\ge4d-4$, since $m-i\ge\lfloor m/2\rfloor$. The cases $2d-2\le m\le4d-5$ are settled by computing $L$ directly; Stockmeyer and Yao proved the form $M(m,m+d)=2m+d-1$ for every $d$ and $m\ge2d-2$, and Exercise 5.3.2-6 asks how to reduce that computation. $\square$
 
 The exhaustive search of Table 1 below confirms the values: $M(m,m+2)=2m+1$ for $m=2,\ldots,6$, which is 5, 7, 9, 11, 13, and $M(m,m+3)=2m+2$ for $m=4,5,6$, which is 10, 12, 14. It also shows that the lower limits on $m$ are needed, since $M(1,3)=2<3$, $M(3,6)=7<8$ and $M(5,9)=12<13$. In each of these three cases the shorter file is too short for the adversary, and a cleverer method saves a comparison.
 
@@ -92,7 +92,7 @@ At the other extreme, when one file is very short, exact formulas exist, and the
 
 Node: 5.3.2-(16) · Lean: not yet stated
 
-Merging one key is binary search, which explains the first formula; its proof is Exercise 5.3.2-7. The formula for $M(2,n)$ comes from the recurrence of Exercise 5.3.2-12, which counts the comparisons that sort two keys with chains of known bounds, and from the solution of that recurrence, which is not proved here. A short program finds $M(2,n)$ for $2\le n\le30$ by searching all comparison trees: for each set of interleavings still possible it tries every comparison $A_i:B_j$ and asks whether both answers can be finished in the number of comparisons that remain. For $m=1$ and $n\le10$ it finds $1,2,2,3,3,3,3,4,4,4$, which equals $\lceil\lg(n+1)\rceil$, and for $m=2$ it finds the values of Table 4 below, which agree with the formula for every $n$ from 2 to 30.
+Merging one key is binary search, which explains the first formula; its proof is Exercise 5.3.2-7. The formula for $M(2,n)$ comes from the recurrence of Exercise 5.3.2-12, which counts the comparisons that sort two keys with chains of known bounds, and from the solution of that recurrence, which is not proved here. A search of all comparison trees finds $M(2,n)$ for $2\le n\le30$: for each set of interleavings still possible it tries every comparison $A_i:B_j$ and asks whether both answers can be finished in the number of comparisons that remain. For $m=1$ and $n\le10$ it finds $1,2,2,3,3,3,3,4,4,4$, which equals $\lceil\lg(n+1)\rceil$, and for $m=2$ it finds the values of Table 4 below, which agree with the formula for every $n$ from 2 to 30.
 
 ### Algorithms and programs
 
@@ -140,7 +140,7 @@ The invariant at the head of the loop is that `out` holds the largest keys of th
 
 It remains to count the comparisons. Write $H(m,n)$ for the largest number of comparisons that BlockMerge makes on files of sizes $m\le n$. The proof of its closed form is an induction on one round of the loop: a round either discards $2^t$ keys of $B$ at cost 1, and then the new $t$ is the old $t$ or one less, or removes $A_m$ at cost $1+t$, and then the new $t$ is the old $t$ or more, so each case comes down to an inequality between values of $H$.
 
-**Theorem C5.5.3.2.7 (cost of the binary merge, TAOCP eqs. 5.3.2(17) to (19)).** For $1\le m\le n$ and $t=\lfloor\lg(n/m)\rfloor$, BlockMerge makes at most $H(m,n)=m+\lfloor n/2^t\rfloor-1+tm$ comparisons. The worst case equals this value in all 84 cases $m\le8$, $m\le n\le14$ that the program ran over all $\binom{m+n}{m}$ interleavings. Also $H(m,2n+\epsilon)=H(m,n)+m$ for $m\le n$ and $\epsilon\in\{0,1\}$.
+**Theorem C5.5.3.2.7 (cost of the binary merge, TAOCP eqs. 5.3.2(17) to (19)).** For $1\le m\le n$ and $t=\lfloor\lg(n/m)\rfloor$, BlockMerge makes at most $H(m,n)=m+\lfloor n/2^t\rfloor-1+tm$ comparisons. The worst case equals this value in all 84 cases $m\le8$, $m\le n\le14$, over all $\binom{m+n}{m}$ interleavings. Also $H(m,2n+\epsilon)=H(m,n)+m$ for $m\le n$ and $\epsilon\in\{0,1\}$.
 
 Node: 5.3.2-(19) · Lean: not yet stated
 
@@ -170,7 +170,7 @@ How does this compare with the information bound? The function $2^\theta-\theta$
 
 Node: 5.3.2-(21) · Lean: not yet stated
 
-The proof is Exercise 5.3.2-17. A program checked the inequality for $1\le m\le39$ and $m\le n<200$ and found no counterexample. The largest value of $(H-\lceil\lg\binom{m+n}{m}\rceil)/m$ in that range is $0.8$, reached at $m=5$ for $n=80$ and for $n=160,161,162,163$, so the bound with $\min(m,n)$ has some room but not much.
+The proof is Exercise 5.3.2-17. The inequality holds for $1\le m\le39$ and $m\le n<200$. The largest value of $(H-\lceil\lg\binom{m+n}{m}\rceil)/m$ in that range is $0.8$, reached at $m=5$ for $n=80$ and for $n=160,161,162,163$, so the bound with $\min(m,n)$ has some room but not much.
 
 ### Tables
 

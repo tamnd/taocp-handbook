@@ -99,7 +99,7 @@ The eight methods are used in the following forms, and the exact counts depend o
 
 #### Table 1: average counts on random keys
 
-The inputs are $r=40$ files for $N=16$, $r=20$ for $N=256$ and $r=5$ for $N=4096$, with the generator of Algorithm C5.5.5.3 and the seeds $20250101+i$ for $i=0,\ldots,r-1$. Each entry is the mean of $C$ or of $M$, from a python3 program.
+The inputs are $r=40$ files for $N=16$, $r=20$ for $N=256$ and $r=5$ for $N=4096$, with the generator of Algorithm C5.5.5.3 and the seeds $20250101+i$ for $i=0,\ldots,r-1$. Each entry is the mean of $C$ or of $M$ over the $r$ files.
 
 | Method | $C$ at 16 | $M$ at 16 | $C$ at 256 | $M$ at 256 | $C$ at 4096 | $M$ at 4096 |
 |---|---|---|---|---|---|---|
