@@ -20,17 +20,17 @@ for every circle inside the disc of convergence. This section turns the formula 
 
 The first fact needs no integral. A power series with nonnegative coefficients has each coefficient bounded by the value of the function.
 
-**Lemma P5.8.49 (nonnegative coefficients).** Let $f(z)=\sum a_nz^n$ with all $a_n\ge0$, and let $r>0$ be a point where the series converges. Then $a_n\le f(r)/r^n$ for every $n\ge0$.
+**Lemma P5.8.57 (nonnegative coefficients).** Let $f(z)=\sum a_nz^n$ with all $a_n\ge0$, and let $r>0$ be a point where the series converges. Then $a_n\le f(r)/r^n$ for every $n\ge0$.
 
 Node: none · Lean: not yet stated
 
-**Example P5.8.50.** For $f=(1+z)^{2n}$ one has $a_n=\binom{2n}n$ and $f(r)/r^n=(1+r)^{2n}/r^n$. Taking $r=1$ gives $\binom{2n}n\le4^n$, and this is the minimum over $r>0$ of the bound, since $(1+r)^2/r=r+2+1/r$ has its least value $4$ at $r=1$. The true size is $4^n/\sqrt{\pi n}$ by Stirling's formula of Chapter 4, so the bound has the right exponential growth and loses only the factor $\sqrt{\pi n}$.
+**Example P5.8.58.** For $f=(1+z)^{2n}$ one has $a_n=\binom{2n}n$ and $f(r)/r^n=(1+r)^{2n}/r^n$. Taking $r=1$ gives $\binom{2n}n\le4^n$, and this is the minimum over $r>0$ of the bound, since $(1+r)^2/r=r+2+1/r$ has its least value $4$ at $r=1$. The true size is $4^n/\sqrt{\pi n}$ by Stirling's formula of Chapter 4, so the bound has the right exponential growth and loses only the factor $\sqrt{\pi n}$.
 
-**Example P5.8.51.** The Bell numbers $B_n$ satisfy $\sum B_nz^n/n!=\exp(e^z-1)$ (Chapter 2). Hence $B_n\le n!\,\exp(e^r-1)/r^n$ for each $r>0$. With $r=1$ this is $B_n\le e^{e-1}n!<5.6\,n!$, and with $r$ near the root of $re^r=n$ it gives the right order of growth for $\ln B_n$.
+**Example P5.8.59.** The Bell numbers $B_n$ satisfy $\sum B_nz^n/n!=\exp(e^z-1)$ (Theorem P3.4.16 and Example P3.4.34). Hence $B_n\le n!\,\exp(e^r-1)/r^n$ for each $r>0$. With $r=1$ this is $B_n\le e^{e-1}n!<5.6\,n!$, and with $r$ near the root of $re^r=n$ it gives the right order of growth for $\ln B_n$.
 
 For the sharper statement the circle is enlarged. Let $f$ be analytic at $0$ and analytic on the disc $|z|<R_2$ except at finitely many poles $\rho_1,\dots,\rho_k$, none at $0$. Let $0<R_1<R_2$ be such that no pole lies on $|z|=R_1$, and let $M=\max_{|z|=R_1}|f(z)|$.
 
-**Theorem P5.8.52 (coefficients from poles).** For all $n\ge0$
+**Theorem P5.8.60 (coefficients from poles).** For all $n\ge0$
 $$[z^n]f=-\sum_{|\rho_j|<R_1}\operatorname{Res}_{z=\rho_j}\frac{f(z)}{z^{n+1}}+E_n,\qquad|E_n|\le\frac M{R_1^n}.$$
 
 Node: none · Lean: not yet stated
@@ -39,7 +39,7 @@ For a simple pole $\rho$ of $f$ the residue is $\operatorname{Res}_{\rho}(f)\,\r
 
 If $f=P/Q$ is rational the circle can be enlarged without limit.
 
-**Corollary P5.8.53 (rational functions).** Let $P$ and $Q$ be polynomials with $Q(0)\ne0$ and $\deg P<\deg Q$, and let $\rho_1,\dots,\rho_k$ be the distinct roots of $Q$. Then for every $n\ge0$
+**Corollary P5.8.61 (rational functions).** Let $P$ and $Q$ be polynomials with $Q(0)\ne0$ and $\deg P<\deg Q$, and let $\rho_1,\dots,\rho_k$ be the distinct roots of $Q$. Then for every $n\ge0$
 $$[z^n]\frac PQ=-\sum_{j=1}^k\operatorname{Res}_{z=\rho_j}\frac{P(z)}{Q(z)z^{n+1}}.$$
 If $\deg P\ge\deg Q$ the same holds for $n>\deg P-\deg Q$, and in general $P/Q$ is a polynomial plus a quotient of this kind.
 
@@ -47,21 +47,21 @@ Node: none · Lean: not yet stated
 
 When all roots are simple the right side is $-\sum_jP(\rho_j)/\bigl(Q'(\rho_j)\rho_j^{n+1}\bigr)$.
 
-**Example P5.8.54 (Fibonacci numbers).** For $f=z/(1-z-z^2)$ the roots of $Q=1-z-z^2$ are $\rho_1=1/\varphi$ and $\rho_2=-\varphi$, where $\varphi=(1+\sqrt5)/2$, and $Q'(z)=-1-2z$, with $Q'(\rho_1)=-\sqrt5$ and $Q'(\rho_2)=\sqrt5$. The corollary gives $F_n=\varphi^n/\sqrt5-(-1/\varphi)^n/\sqrt5$, which is the formula of Binet. The second term has modulus below $1/2$ for $n\ge1$, so $F_n$ is the nearest integer to $\varphi^n/\sqrt5$.
+**Example P5.8.62 (Fibonacci numbers).** For $f=z/(1-z-z^2)$ the roots of $Q=1-z-z^2$ are $\rho_1=1/\varphi$ and $\rho_2=-\varphi$, where $\varphi=(1+\sqrt5)/2$, and $Q'(z)=-1-2z$, with $Q'(\rho_1)=-\sqrt5$ and $Q'(\rho_2)=\sqrt5$. The corollary gives $F_n=\varphi^n/\sqrt5-(-1/\varphi)^n/\sqrt5$, which is the formula of Binet. The second term has modulus below $1/2$ for $n\ge1$, so $F_n$ is the nearest integer to $\varphi^n/\sqrt5$.
 
-**Example P5.8.55.** For $f=1/\bigl((1-2z)(1-z)^2\bigr)$ the pole at $z=\frac12$ is simple and the pole at $z=1$ is double. Near $\frac12$ one has $1-2z=-2(z-\frac12)$, so the residue of $fz^{-n-1}$ there is $\frac1{-2}\cdot4\cdot2^{n+1}=-2^{n+2}$. At $z=1$ the residue is the derivative at $1$ of $(1-2z)^{-1}z^{-n-1}$, which is $2+(n+1)=n+3$. The corollary gives $[z^n]f=2^{n+2}-n-3$, and the values $1,4,11,26$ for $n=0,1,2,3$ agree with the product of the series $1+2z+4z^2+\cdots$ and $1+2z+3z^2+\cdots$ for small $n$.
+**Example P5.8.63.** For $f=1/\bigl((1-2z)(1-z)^2\bigr)$ the pole at $z=\frac12$ is simple and the pole at $z=1$ is double. Near $\frac12$ one has $1-2z=-2(z-\frac12)$, so the residue of $fz^{-n-1}$ there is $\frac1{-2}\cdot4\cdot2^{n+1}=-2^{n+2}$. At $z=1$ the residue is the derivative at $1$ of $(1-2z)^{-1}z^{-n-1}$, which is $2+(n+1)=n+3$. The corollary gives $[z^n]f=2^{n+2}-n-3$, that is $1,4,11,26$ for $n=0,1,2,3$, the coefficients of the product of $1+2z+4z^2+\cdots$ and $1+2z+3z^2+\cdots$.
 
-**Example P5.8.56 (partitions into parts 1, 2 and 3).** The number $p_3(n)$ of partitions of $n$ into parts of size at most $3$ has the generating function $1/\bigl((1-z)(1-z^2)(1-z^3)\bigr)$. It has a triple pole at $z=1$, a simple pole at $z=-1$ and simple poles at the two primitive cube roots of unity. The corollary gives
+**Example P5.8.64 (partitions into parts 1, 2 and 3).** The number $p_3(n)$ of partitions of $n$ into parts of size at most $3$ has the generating function $1/\bigl((1-z)(1-z^2)(1-z^3)\bigr)$. It has a triple pole at $z=1$, a simple pole at $z=-1$ and simple poles at the two primitive cube roots of unity. The corollary gives
 $$p_3(n)=\frac{(n+3)^2}{12}-\frac7{72}+\frac{(-1)^n}8+\frac29\cos\frac{2\pi n}3.$$
 The triple pole supplies the quadratic polynomial, the pole at $-1$ supplies $(-1)^n/8$, and the cube roots of unity supply the term of period $3$. This formula agrees with the numbers $p_3(n)$ for every $n\le80$, and since the three non-polynomial parts add up to less than $\frac12$ in size, $p_3(n)$ is the integer nearest to $(n+3)^2/12$.
 
-**Example P5.8.57 (derangements).** The function $f=e^{-z}/(1-z)$ has coefficients $D_n/n!$, where $D_n$ is the number of derangements of $n$ objects. It has a single pole, at $z=1$, and $f(z)z^{-n-1}=-g(z)/(z-1)$ with $g(z)=e^{-z}z^{-n-1}$, so that the residue is $-g(1)=-e^{-1}$. The theorem with a circle of radius $R_1=R>1$ gives
+**Example P5.8.65 (derangements).** The function $f=e^{-z}/(1-z)$ has coefficients $D_n/n!$, where $D_n$ is the number of derangements of $n$ objects (Theorem P3.4.13). It has a single pole, at $z=1$, and $f(z)z^{-n-1}=-g(z)/(z-1)$ with $g(z)=e^{-z}z^{-n-1}$, so that the residue is $-g(1)=-e^{-1}$. The theorem with a circle of radius $R_1=R>1$ gives
 $$\frac{D_n}{n!}=\frac1e+E_n,\qquad|E_n|\le\frac{e^R}{(R-1)R^n}.$$
 The choice $R=n$ gives $|E_n|\le e^n/\bigl((n-1)n^n\bigr)$, which for $n=10$ is $2.4\times10^{-7}$. The true difference $D_{10}/10!-1/e$ is $2.3\times10^{-8}$, so the bound is correct and loses about a factor $10$.
 
 The next result concerns a function whose poles are not all explicit. It gives the size of the coefficients from the nearest pole alone.
 
-**Corollary P5.8.58 (dominant pole).** Let $f$ be analytic on $|z|<R_2$ except for poles, with exactly one pole $\rho$ of smallest modulus $r_1=|\rho|$, of order $m$, so that $f(z)=h(z)/(z-\rho)^m$ with $h$ analytic near $\rho$ and $h(\rho)\ne0$. Let $r_1<R_1<R_2$ be such that $f$ has no pole on $|z|=R_1$ and no pole $\rho'$ of modulus $|\rho'|<R_1$ other than $\rho$. Then
+**Corollary P5.8.66 (dominant pole).** Let $f$ be analytic at $0$ and on $|z|<R_2$ except for finitely many poles, with exactly one pole $\rho$ of smallest modulus $r_1=|\rho|$, of order $m$, so that $f(z)=h(z)/(z-\rho)^m$ with $h$ analytic near $\rho$ and $h(\rho)\ne0$. Let $r_1<R_1<R_2$ be such that $f$ has no pole on $|z|=R_1$ and no pole $\rho'$ of modulus $|\rho'|<R_1$ other than $\rho$. Then
 $$[z^n]f=(-1)^mh(\rho)\,\rho^{-n-m}\binom{n+m-1}{m-1}+O\bigl(n^{m-2}r_1^{-n}\bigr)+O\bigl(R_1^{-n}\bigr)\qquad(n\to\infty),$$
 the first term being of the size $n^{m-1}r_1^{-n}$.
 
@@ -69,23 +69,29 @@ Node: none · Lean: not yet stated
 
 The meaning is that the coefficients grow like $r_1^{-n}$ times a power of $n$, with an explicit constant, and a pole of order $m$ gives a power $n^{m-1}$. When the dominant pole is simple the corollary says $[z^n]f=-h(\rho)\rho^{-n-1}+O(R_1^{-n})$, with an exponentially smaller error.
 
-**Example P5.8.59 (Fubini numbers).** The ordered set partitions of an $n$-set are counted by the Fubini numbers $a_n$, with $\sum a_nz^n/n!=1/(2-e^z)$ (Chapter 2). The poles of $f=1/(2-e^z)$ are the roots of $e^z=2$, namely $z=\ln2+2\pi ik$ for integer $k$. The nearest is $\rho=\ln2$, with $|\rho|=0.693$; the next are $\ln2\pm2\pi i$, of modulus $6.32$. Since $\frac d{dz}(2-e^z)=-e^z=-2$ at $\rho$, the pole is simple with residue $-\frac12$ for $f$. Take $R_1=6$. On $|z|=6$ write $z=x+iy$. If $e^x\ge\frac52$ or $e^x\le\frac32$ then $|2-e^z|\ge\bigl|\,|e^z|-2\bigr|\ge\frac12$. Otherwise $0.40<x<0.92$, so $5.92<|y|\le6$, which puts $y$ between $0.28$ and $0.37$ away from $\pm2\pi$ and gives $|\sin y|\ge0.27$. Since $|2-e^z|^2=(e^x-2\cos y)^2+4\sin^2y\ge4\sin^2y$, $|2-e^z|\ge0.54$ there. In either case $|f|\le2$ on the circle, so $M\le2$ and the theorem gives
+**Example P5.8.67 (Fubini numbers).** The ordered set partitions of an $n$-set are counted by the Fubini numbers $a_n$, with $\sum a_nz^n/n!=1/(2-e^z)$ (Example P3.4.37). The poles of $f=1/(2-e^z)$ are the roots of $e^z=2$, namely $z=\ln2+2\pi ik$ for integer $k$. The nearest is $\rho=\ln2$, with $|\rho|=0.693$; the next are $\ln2\pm2\pi i$, of modulus $6.32$. Since $\frac d{dz}(2-e^z)=-e^z=-2$ at $\rho$, the pole is simple with residue $-\frac12$ for $f$. Take $R_1=6$. On $|z|=6$ write $z=x+iy$. If $e^x\ge\frac52$ or $e^x\le\frac32$ then $|2-e^z|\ge\bigl|\,|e^z|-2\bigr|\ge\frac12$. Otherwise $0.40<x<0.92$, so $5.92<|y|\le6$, which puts $y$ between $0.28$ and $0.37$ away from $\pm2\pi$ and gives $|\sin y|\ge0.27$. Since $|2-e^z|^2=(e^x-2\cos y)^2+4\sin^2y\ge4\sin^2y$, $|2-e^z|\ge0.54$ there. In either case $|f|\le2$ on the circle, so $M\le2$ and the theorem gives
 $$\frac{a_n}{n!}=\frac1{2(\ln2)^{n+1}}+E_n,\qquad|E_n|\le2\cdot6^{-n}.$$
 For $n=10$ the main term is $28.176687336109$ and the exact coefficient is $28.176687334656$, a difference of $1.5\times10^{-9}$, well within the bound $3.3\times10^{-8}$. Multiplying by $10!$ shows that $a_{10}=102247563$ is the integer nearest to $10!/\bigl(2(\ln2)^{11}\bigr)$. So the Fubini numbers grow like $n!/\bigl(2(\ln2)^{n+1}\bigr)$, with relative error below $3(\ln2/6)^{n}$.
 
-**Example P5.8.60 (tangent numbers).** The function $\tan z$ has simple poles at $\pm\pi/2,\pm3\pi/2,\dots$ with residue $-1$ at each. On $|z|=4$ it is bounded by $1.6$: with $z=x+iy$ one has $|\tan z|^2=(\sin^2x+\sinh^2y)/(\cos^2x+\sinh^2y)$. If $|y|\ge1$ this is at most $1+1/\sinh^21<1.73$. If $|y|<1$ then $3.87<|x|\le4$, where $\cos^2x\ge\cos^24>0.42$, and the quotient is at most $0.58/0.42<1.4$. By the theorem with $R_1=4$, the poles being $\pm\pi/2$ and the next ones at distance $4.71$,
+**Example P5.8.68 (tangent numbers).** The function $\tan z$ has simple poles at $\pm\pi/2,\pm3\pi/2,\dots$ with residue $-1$ at each. On $|z|=4$ it is bounded by $1.6$: with $z=x+iy$ one has $|\tan z|^2=(\sin^2x+\sinh^2y)/(\cos^2x+\sinh^2y)$. If $|y|\ge1$ this is at most $1+1/\sinh^21<1.73$. If $|y|<1$ then $3.87<|x|\le4$, where $\cos^2x\ge\cos^24>0.42$, and the quotient is at most $0.58/0.42<1.4$. By the theorem with $R_1=4$, the poles being $\pm\pi/2$ and the next ones at distance $4.71$,
 $$[z^n]\tan z=\Bigl(\frac2\pi\Bigr)^{n+1}\bigl(1+(-1)^{n+1}\bigr)+E_n,\qquad|E_n|\le1.6\cdot4^{-n}.$$
 For even $n$ the two poles cancel and the coefficient is $0$ (which is correct); for odd $n$ it is $2(2/\pi)^{n+1}+E_n$. The tangent number $T_9=9![z^9]\tan z=7936$ differs by $0.14$ from $9!\cdot2(2/\pi)^{10}$, so the main term has a relative error of $1.7\times10^{-5}$ already at $n=9$.
 
-Many generating functions are defined by an equation rather than a formula, as when $T=ze^T$ counts rooted trees. The equation $w=z\varphi(w)$, with $\varphi(0)\ne0$, has a unique power series solution $w(z)$ with $w(0)=0$, and its coefficients have a closed form in terms of $\varphi$. The proof uses residues of formal Laurent series, the series $\sum_{k\ge-N}c_kz^k$ with finitely many negative powers. For such a series $G$ write $\operatorname{Res}G=c_{-1}$ and $[z^n]G=c_n$.
+Many generating functions are defined by an equation rather than a formula, as when $T=ze^T$ counts rooted trees. Theorem P3.9.11 settles the formal side: the equation $w=z\varphi(w)$, with $\varphi(0)\ne0$, has exactly one power series solution $w(z)$ with $w(0)=0$, and $[z^n]H(w)=\frac1n[w^{n-1}]H'(w)\varphi(w)^n$ for every power series $H$ and every $n\ge1$. Its proof rests on Lemma P3.9.8, a residue of $H^kH'$ computed by formal rules. For analytic functions that residue is a contour integral, Lagrange's formula becomes a change of variable in the coefficient integral, and the same estimate that bounds the coefficients shows where $w(z)$ converges.
 
-**Theorem P5.8.61 (Lagrange inversion).** Let $\varphi(w)$ be a power series with $\varphi(0)\ne0$, and let $w(z)$ be the power series with $w(0)=0$ and $w=z\varphi(w)$. For every power series $H$ and every $n\ge1$,
-$$[z^n]H\bigl(w(z)\bigr)=\frac1n[w^{n-1}]\,H'(w)\varphi(w)^n.$$
-If $\varphi$ is analytic on $|w|<r$ and $M=\max_{|w|=r}|\varphi|$, then $w(z)$ converges for $|z|<r/M$.
+**Lemma P5.8.69 (the residue of $h^kh'$).** Let $h$ be analytic on a disc $|z|<\delta$ with $h(0)=0$ and $h'(0)\ne0$. There is a $\rho_0>0$ such that for $0<\rho<\rho_0$ and every integer $k$
+$$\frac1{2\pi i}\oint_{C(0,\rho)}h(z)^kh'(z)\,dz=\begin{cases}1,&k=-1,\\0,&k\ne-1.\end{cases}$$
 
 Node: none · Lean: not yet stated
 
-For $H(w)=w$ this reads $[z^n]w=\frac1n[w^{n-1}]\varphi(w)^n$.
+For $h(z)=z$ this is Lemma P5.8.2 again. The point of the lemma is that the answer does not depend on $h$: a change of variable $w=h(z)$ near $0$ carries the integral of $w^k$ around a small circle to the integral of $h^kh'$.
+
+**Theorem P5.8.70 (Lagrange inversion, analytic form).** Let $\varphi$ be analytic on a neighbourhood of the closed disc $|w|\le r$, with $\varphi(0)\ne0$ and $M=\max_{|w|=r}|\varphi(w)|$, and let $w(z)$ be the power series with $w(0)=0$ and $w=z\varphi(w)$. Then $w(z)$ converges for $|z|<r/M$, its sum satisfies $w(z)=z\varphi\bigl(w(z)\bigr)$ near $0$, and for every function $H$ analytic at $0$, every $n\ge1$ and every small $\rho>0$
+$$[z^n]H\bigl(w(z)\bigr)=\frac1{2\pi i}\oint_{C(0,\rho)}\frac{H(w(z))}{z^{n+1}}\,dz=\frac1n[w^{n-1}]\,H'(w)\varphi(w)^n.$$
+
+Node: none · Lean: not yet stated
+
+For $H(w)=w$ the formula reads $[z^n]w=\frac1n[w^{n-1}]\varphi(w)^n$. The value of the coefficients is already in Theorem P3.9.11; what the analytic form adds is the radius of convergence, which turns the formal series into functions that the estimates of this section can be applied to, and a proof in which the formal residue of P3 is seen to be an integral.
 
 ### Proof
 
@@ -101,34 +107,33 @@ Because $f$ is analytic at $0$, its Taylor series gives $\operatorname{Res}_{z=0
 $$\frac1{(m-1)!}\frac{d^{m-1}}{dz^{m-1}}\bigl[h(z)z^{-n-1}\bigr]_{z=\rho}.$$
 By Leibniz's rule this is a sum over $j$ of terms with $h^{(m-1-j)}(\rho)$ times the $j$th derivative of $z^{-n-1}$, which is $(-1)^j(n+1)(n+2)\cdots(n+j)\,\rho^{-n-1-j}$. The term $j=m-1$ is $(-1)^{m-1}h(\rho)\frac{(n+1)\cdots(n+m-1)}{(m-1)!}\rho^{-n-m}=(-1)^{m-1}h(\rho)\binom{n+m-1}{m-1}\rho^{-n-m}$. The terms with $j<m-1$ are $O(n^{m-2}r_1^{-n})$. The theorem has a minus sign in front of the residue, which gives the factor $(-1)^m$. $\square$
 
-*Proof of Lagrange inversion.* Work in the field of formal Laurent series in $z$. Three facts hold.
+*Proof of the lemma on the residue of $h^kh'$.* The idea is that $h^kh'$ is a derivative unless $k=-1$, and that $h'/h$ differs from $1/z$ by an analytic function. By the Taylor theorem, Theorem P5.8.8, $h(z)=zu(z)$ with $u$ analytic on $|z|<\delta$ and $u(0)=h'(0)\ne0$. Since $u$ is continuous there is a $\rho_0\le\delta$ with $u\ne0$ on $|z|<\rho_0$, so $h\ne0$ on $0<|z|<\rho_0$. For $k\ne-1$ the function $h^{k+1}/(k+1)$ is analytic on this punctured disc, with derivative $h^kh'$ by the chain rule (Theorem P5.7.33), so its integral around $C(0,\rho)$ is $0$ by Theorem P5.7.79. For $k=-1$,
+$$\frac{h'}h=\frac{u+zu'}{zu}=\frac1z+\frac{u'}u,$$
+where $u'/u$ is analytic on $|z|<\rho_0$, so its integral is $0$ by Theorem P5.7.85, while the integral of $1/z$ is $2\pi i$ by Lemma P5.8.2. $\square$
 
-First, $\operatorname{Res}G'=0$ for every Laurent series $G$, since the derivative of $c_kz^k$ has no term in $z^{-1}$.
+*Proof of Lagrange inversion.* The radius comes from the formal formula and the Cauchy estimate. The formula comes from an integration by parts, which moves the power $z^{-n-1}$ onto $H'$, and the substitution $z=w/\varphi(w)$, which the lemma turns into a residue in $w$.
 
-Second, let $w(z)=a_1z+a_2z^2+\cdots$ with $a_1\ne0$, and let $F$ be a Laurent series in $w$. Then $\operatorname{Res}_z\bigl(F(w(z))\,w'(z)\bigr)=\operatorname{Res}_wF$. It suffices to take $F=w^k$. For $k\ne-1$ the product is $w^kw'=\bigl(w^{k+1}\bigr)'/(k+1)$, with residue $0$ by the first fact, which agrees with $\operatorname{Res}_ww^k=0$. For $k=-1$ write $w=a_1zu(z)$ with $u(0)=1$; then $w'/w=1/z+u'/u$, and $u'/u$ is a power series, so the residue is $1=\operatorname{Res}_ww^{-1}$. The general case follows by adding up the terms, because only finitely many terms with $k$ below any bound are present and the terms with large $k$ have no effect on the coefficient of $z^{-1}$.
+For the radius, Theorem P3.9.11 gives $[z^n]w=\frac1n[w^{n-1}]\varphi^n$. The function $\varphi^n$ is analytic on a disc of radius larger than $r$, where it equals its Taylor series by Theorem P5.8.8, and it is bounded by $M^n$ on $|w|=r$. The Cauchy estimate, Corollary P5.7.89, gives $|[w^{n-1}]\varphi^n|\le M^nr^{1-n}$, so $|[z^n]w|\le\frac rn(M/r)^n$, and the series $\sum_n[z^n]w\,z^n$ converges for $|z|<r/M$ by comparison with a geometric series.
 
-Third, since $w=z\varphi(w)$ one has $z=w/\varphi(w)$ and $z^{-n}=\varphi(w)^nw^{-n}$.
+Next, the sum of the series solves the equation. Let $\varphi(w)=\sum_kc_kw^k$ for $|w|<r'$, with $r'>r$, and let $|z|$ be so small that $\sum_n|[z^n]w|\,|z|^n<r'$. Then the double series obtained by expanding $\sum_kc_k\bigl(\sum_n[z^n]w\,z^n\bigr)^k$ converges absolutely, so it may be summed in any order. Summed over $k$ first it is $\varphi\bigl(w(z)\bigr)$; collected by powers of $z$ it is the formal composition of the two series. So the function $z\varphi(w(z))$ has the coefficients of the formal series $z\varphi(w)$, which are those of $w$. The same argument shows that $H(w(z))$, for $H$ analytic at $0$, has the coefficients of the formal composition, and the first equality of the theorem is the coefficient formula, Theorem P5.7.88.
 
-Now compute with $n\ge1$. The product rule gives $\bigl(z^{-n}H(w)\bigr)'=z^{-n}\bigl(H(w)\bigr)'-nz^{-n-1}H(w)$, and its residue is $0$. Hence
-$$n[z^n]H(w)=n\operatorname{Res}\bigl(z^{-n-1}H(w)\bigr)=\operatorname{Res}\bigl(z^{-n}\,(H(w(z)))'\bigr)=\operatorname{Res}_z\bigl(z^{-n}H'(w)w'(z)\bigr).$$
-Replacing $z^{-n}$ by $\varphi(w)^nw^{-n}$ and applying the second fact with $F(w)=\varphi(w)^nw^{-n}H'(w)$,
-$$n[z^n]H(w)=\operatorname{Res}_w\bigl(\varphi(w)^nH'(w)w^{-n}\bigr)=[w^{n-1}]H'(w)\varphi(w)^n.$$
+Now fix $n\ge1$. The function $w(z)$ is analytic near $0$ with $w(0)=0$ and $w'(0)=\varphi(0)\ne0$, so the lemma applies to $h=w$; take $\rho$ smaller than its $\rho_0$, and so small that $H$ and $\varphi$ are analytic on a disc containing all the values $w(z)$ for $|z|\le\rho$ and $\varphi(w(z))\ne0$ there. The function $z^{-n}H(w(z))$ is analytic on $0<|z|<\rho_0$ with derivative $-nz^{-n-1}H(w(z))+z^{-n}H'(w(z))w'(z)$, so by Theorem P5.7.79
+$$\frac n{2\pi i}\oint_{C(0,\rho)}\frac{H(w(z))}{z^{n+1}}\,dz=\frac1{2\pi i}\oint_{C(0,\rho)}z^{-n}H'(w(z))\,w'(z)\,dz.$$
+For $0<|z|\le\rho$ the equation gives $z=w(z)/\varphi(w(z))$, hence $z^{-n}=\varphi(w)^nw^{-n}$ with $w=w(z)$, and the integrand is $G(w(z))w'(z)$ with $G(w)=H'(w)\varphi(w)^nw^{-n}=\sum_{k\ge-n}g_kw^k$. Here $g_k$ is the coefficient of $w^{k+n}$ in the Taylor series of $H'\varphi^n$, and $g_{-1}=[w^{n-1}]H'(w)\varphi(w)^n$. The values $w(z)$ on the circle stay inside a closed disc where the Taylor series converges uniformly, so the series for $G(w(z))w'(z)$ may be integrated termwise. By the lemma every term but $k=-1$ contributes $0$, and that term contributes $g_{-1}$. Dividing by $n$ gives the theorem. $\square$
 
-For the radius, take $H(w)=w$. By the Cauchy estimate of Section 8.1 applied to $\varphi^n$ on $|w|=r$, the coefficient $[w^{n-1}]\varphi^n$ is at most $M^nr^{-(n-1)}$ in modulus. So $|[z^n]w|\le\frac1nM^nr^{1-n}$, and the series $\sum[z^n]w\,z^n$ converges for $|z|<r/M$. $\square$
+In this proof the lemma on $h^kh'$ plays the part of Lemma P3.9.8, and Theorem P5.7.79 plays the part of the formal rule that a derivative has no residue.
 
 ### Examples
 
-**Example P5.8.62 (the tree function).** With $\varphi(w)=e^w$ the equation is $T=ze^T$ and
+**Example P5.8.71 (the tree function).** With $\varphi(w)=e^w$ the equation is $T=ze^T$ and
 $$[z^n]T=\frac1n[w^{n-1}]e^{nw}=\frac{n^{n-1}}{n!}.$$
-So $T(z)=\sum_{n\ge1}n^{n-1}z^n/n!$, the exponential generating function of rooted labelled trees. By Stirling's formula $n^{n-1}/n!\sim e^n/(\sqrt{2\pi}\,n^{3/2})$, so the radius of convergence is exactly $1/e$. The convergence statement of the theorem with $r=1$ and $M=e$ gives the radius at least $1/e$, so it is sharp here.
+So $T(z)=\sum_{n\ge1}n^{n-1}z^n/n!$, the exponential generating function of rooted labelled trees, whose number $n^{n-1}$ is Theorem P3.9.30. By Stirling's formula $n^{n-1}/n!\sim e^n/(\sqrt{2\pi}\,n^{3/2})$, so the radius of convergence is exactly $1/e$. The convergence statement of the theorem with $r=1$ and $M=e$ gives the radius at least $1/e$, so it is sharp here.
 
-**Example P5.8.63 (Catalan numbers).** Let $C=1+zC^2$ and $w=C-1$, so $w=z(1+w)^2$ and $\varphi=(1+w)^2$. Then $[z^n]w=\frac1n[w^{n-1}](1+w)^{2n}=\frac1n\binom{2n}{n-1}=\frac1{n+1}\binom{2n}n$, the Catalan number.
-
-**Example P5.8.64 (trees with $t$ children).** Let $B=1+zB^t$ for an integer $t\ge2$, $w=B-1$ and $\varphi=(1+w)^t$. For any $s$, taking $H=(1+w)^s$ gives
+**Example P5.8.72 (trees with $t$ children).** Let $B=1+zB^t$ for an integer $t\ge2$, $w=B-1$ and $\varphi=(1+w)^t$. For any $s$, taking $H=(1+w)^s$ gives
 $$[z^n]B^s=\frac1n[w^{n-1}]\,s(1+w)^{s-1+tn}=\frac sn\binom{tn+s-1}{n-1}=\frac s{tn+s}\binom{tn+s}n.$$
-For $t=3$, $s=1$ this is $\binom{3n}n/(2n+1)$, the number of ternary trees: $1,1,3,12,55$ for $n=0,\dots,4$.
+This is Theorem P3.9.21 again. For $t=2$, $s=1$ it is the Catalan number $\frac1{n+1}\binom{2n}n$, and for $t=3$, $s=1$ it is $\binom{3n}n/(2n+1)$, the number of ternary trees: $1,1,3,12,55$ for $n=0,\dots,4$. The analytic form adds the radius. With $M=(1+r)^t$ the theorem gives the radius at least $r/(1+r)^t$, which is largest at $r=1/(t-1)$, where it equals $(t-1)^{t-1}/t^t$: this is $\frac14$ for the Catalan numbers and $\frac4{27}$ for ternary trees. Stirling's formula shows that $\binom{tn}n^{1/n}\to t^t/(t-1)^{t-1}$, so here too the bound of the theorem is the exact radius.
 
-**Example P5.8.65 (Abel's identity).** With $H=e^{aw}$ and $\varphi=e^w$ one gets $[z^n]e^{aT}=\frac an\cdot\frac{(a+n)^{n-1}}{(n-1)!}=\frac{a(a+n)^{n-1}}{n!}$ for $n\ge1$. Since $e^{aT}e^{bT}=e^{(a+b)T}$, comparing coefficients of $z^n$ gives
+**Example P5.8.73 (Abel's identity).** With $H=e^{aw}$ and $\varphi=e^w$ one gets $[z^n]e^{aT}=\frac an\cdot\frac{(a+n)^{n-1}}{(n-1)!}=\frac{a(a+n)^{n-1}}{n!}$ for $n\ge1$. Since $e^{aT}e^{bT}=e^{(a+b)T}$, comparing coefficients of $z^n$ gives
 $$\sum_{k=0}^n\binom nk\,a(a+k)^{k-1}\,b(b+n-k)^{n-k-1}=(a+b)(a+b+n)^{n-1}$$
 for $n\ge1$ and $a$, $b$, $a+b$ nonzero, where the terms $k=0$ and $k=n$ are read with the convention that $a(a+0)^{-1}=1$ and $b(b+0)^{-1}=1$. For $a=2$, $b=3$, $n=6$ both sides are $805255$.
 
