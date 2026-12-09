@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A tree is a connected graph without a cycle, and checking both conditions on a large graph is tedious. A count of edges can replace either one: a graph with $n$ vertices is a tree exactly when it is connected and has $n - 1$ edges, and also exactly when it has no cycle and has $n - 1$ edges. The section proves this, then shows that a tree has two leaves, that two vertices are joined by a unique path, and that every tree has a centre of one or two vertices. In this chapter all graphs are simple, except in Sections 2.2 and 2.4, and $n$ is the number of vertices.
+A tree is a connected graph without a cycle, and a count of edges can replace either condition: a graph with $n$ vertices is a tree exactly when it is connected and has $n - 1$ edges, and also exactly when it has no cycle and has $n - 1$ edges. The section proves this, then shows that a tree has two leaves, that two vertices are joined by a unique path, and that every tree has a centre of one or two vertices. In this chapter all graphs are simple, except in Sections 2.2 and 2.4, and $n$ is the number of vertices.
 
 **Definition P8.2.1 (tree and forest).** A *forest* is a graph without a cycle. A *tree* is a connected forest. A *leaf* of a tree is a vertex of degree $1$. A *bridge* of a graph is an edge whose removal increases the number of components.
 
@@ -105,8 +105,6 @@ Lean: `SimpleGraph.IsAcyclic.ncard_edgeSet_add_card_connectedComponent` (proved 
 
 **Example P8.2.9.** A forest with $20$ vertices and $14$ edges has $20 - 14 = 6$ components. A tree with $8$ vertices has $7$ edges: in $T$ the degrees $1, 1, 1, 4, 2, 3, 1, 1$ sum to $14$.
 
-Both halves of statements (b) and (c) are needed, as the next example shows.
-
 **Example P8.2.10.** Take $5$ vertices and the $4$ edges $12, 23, 31, 45$. The graph has $n - 1$ edges and is not a tree: it is not connected, and it has a cycle. So (b) cannot drop "connected", and (c) cannot drop "no cycle".
 
 ### Proof
@@ -129,7 +127,7 @@ Lean: not yet stated in Mathlib.
 
 First, $e_T(v) \le e_{T'}(v) + 1$. A vertex $w$ farthest from $v$ in $T$ is a leaf: otherwise $w$ has a neighbour off the shortest path to $v$, and that neighbour is farther. Its only neighbour $p$ is not a leaf, since $T$ is not a single edge, so $p$ lies in $T'$, and $d(v, w) = d(v, p) + 1 \le e_{T'}(v) + 1$.
 
-Second, $e_T(v) \ge e_{T'}(v) + 1$. Let $q$ be a vertex of $T'$ with $d(v, q) = e_{T'}(v)$. If $T'$ has one vertex, then $q = v$ and $T$ is a star, so $v$ has a leaf neighbour. If $T'$ has at least two vertices, the argument of the first step inside $T'$ lets $q$ be a leaf of $T'$. Then $q$ has degree at least $2$ in $T$ and degree $1$ in $T'$, so $q$ has a neighbour that was deleted, a leaf $\ell$ of $T$. The path from $v$ to $q$ and the edge $q\ell$ give $d(v, \ell) = e_{T'}(v) + 1$.
+Second, $e_T(v) \ge e_{T'}(v) + 1$. Let $q$ be a vertex of $T'$ with $d(v, q) = e_{T'}(v)$. If $T'$ has one vertex, then $q = v$ and $T$ is a star, so $v$ has a leaf neighbour at distance $1 = e_{T'}(v) + 1$. If $T'$ has at least two vertices, the argument of the first step inside $T'$ lets $q$ be a leaf of $T'$. Then $q$ has degree at least $2$ in $T$ and degree $1$ in $T'$, so $q$ has a neighbour that was deleted, a leaf $\ell$ of $T$. The path from $v$ to $q$ and the edge $q\ell$ give $d(v, \ell) = e_{T'}(v) + 1$.
 
 Finally, no leaf is in the centre. A leaf $\ell$ of $T$ with neighbour $p$ has $e_T(\ell) = e_T(p) + 1$, since each path from $\ell$ goes through $p$, and $p$ has another neighbour, so $\ell$ is not in the centre. So the centre of $T$ is the centre of $T'$, and induction gives the claim. $\square$
 
@@ -158,7 +156,7 @@ Exercises 1 to 3 apply the theorem and its corollary to small cases. Exercises 4
 
 ### Lean
 
-Mathlib proves the equivalent forms of Theorem P8.2.7 for simple graphs, including the edge count $n - 1$ of a tree, so the heart of this section is available to a formal proof. Three results are missing in this form: the existence of two leaves, Jordan's theorem on the centre and the count of trees up to isomorphism.
+Mathlib proves the equivalent forms of Theorem P8.2.7 for simple graphs, including the edge count $n - 1$ of a tree. Three results are missing in this form: the existence of two leaves, Jordan's theorem on the centre and the count of trees up to isomorphism.
 
 ### Notes and history
 

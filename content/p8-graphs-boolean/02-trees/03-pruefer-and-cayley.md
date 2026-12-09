@@ -16,7 +16,7 @@ reviewed_by: []
 
 How many trees are there on the vertex set $\{1, \dots, n\}$? The vertices carry names, so two trees with the same shape and different names are different trees. For $n = 3$ there are $3$: the path with the middle vertex $1$, $2$ or $3$. For $n = 4$ there are $16$, for $n = 5$ there are $125$. The pattern is $n^{n-2}$, and this section proves it by a code that turns a tree into a word of $n - 2$ letters and back, so that trees can be counted as words.
 
-The code strips the tree one leaf at a time and records, at each step, the neighbour of the leaf that goes. The neighbour is what the word remembers, because the leaf itself is determined by the rule of taking the smallest.
+The code deletes leaves one at a time and writes down only their neighbours; the rule of always taking the smallest leaf is what makes the deleted leaves recoverable.
 
 **Definition P8.2.41 (Prüfer code).** Let $T$ be a tree on the vertices $\{1, \dots, n\}$ with $n \ge 2$. Its *Prüfer code* is the word $w_1 w_2 \cdots w_{n-2}$ built as follows. For $i = 1, \dots, n - 2$ take the leaf of the current tree with the smallest label, let $w_i$ be its neighbour, and delete the leaf. After $n - 2$ steps two vertices and one edge are left, and the code does not record them.
 
@@ -33,7 +33,7 @@ Lean: not yet defined in Mathlib.
 | 5 | 5 | 6 | vertices 6, 7, 8 |
 | 6 | 7 | 6 | vertices 6, 8 |
 
-The code is $4, 4, 4, 5, 6, 6$. The two vertices that remain, $6$ and $8$, form the last edge. Note that $4$ was a leaf by step $4$, since its three leaf neighbours were gone, and so it was deleted then.
+The code is $4, 4, 4, 5, 6, 6$. The two vertices that remain, $6$ and $8$, form the last edge. At step $4$ the vertex $4$ has lost its three leaf neighbours and is itself the smallest leaf.
 
 **Example P8.2.43.** Computing the code of all $16$ trees on $\{1, 2, 3, 4\}$ gives each of the $16$ words of length $2$ over $\{1, 2, 3, 4\}$ exactly once, which is the theorem below for $n = 4$. The table lists each word with its tree.
 
@@ -50,7 +50,7 @@ The code is $4, 4, 4, 5, 6, 6$. The two vertices that remain, $6$ and $8$, form 
 
 The four words $11, 22, 33, 44$ give the four stars, and the other $12$ words give paths.
 
-To decode a word one must know which vertices were leaves at the start, and the code tells this by the number of occurrences of each vertex.
+To decode a word one must find the leaves of the tree, and the code shows them.
 
 **Lemma P8.2.44 (degrees from the code).** In the Prüfer code of a tree $T$ on $\{1, \dots, n\}$ each vertex $v$ occurs $d(v) - 1$ times. So the leaves are the vertices that do not occur.
 
@@ -62,7 +62,7 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.2.46.** In the path $1, 2, 3, 4$ the code is $2, 3$. The vertices $1$ and $4$ do not occur, and $2$ and $3$, of degree $2$, occur once.
 
-The lemma is what lets the code be undone, which is the main claim.
+With the lemma the code can be undone.
 
 **Theorem P8.2.47 (Prüfer).** For $n \ge 2$ the Prüfer code is a bijection from the trees on $\{1, \dots, n\}$ onto the words of length $n - 2$ over $\{1, \dots, n\}$.
 
@@ -107,7 +107,7 @@ Lean: not yet stated in Mathlib.
 
 *Proof.* There are $n^{n-2}$ words of length $n - 2$ over an alphabet of $n$ letters. $\square$
 
-The lemma on degrees refines the count: trees with prescribed degrees correspond to words with prescribed letter counts.
+The lemma on degrees refines the count.
 
 **Corollary P8.2.50 (trees with given degrees).** Let $d_1, \dots, d_n \ge 1$ with $\sum d_i = 2n - 2$. The number of trees on $\{1, \dots, n\}$ in which vertex $i$ has degree $d_i$ is $\dfrac{(n-2)!}{(d_1 - 1)! \cdots (d_n - 1)!}$.
 

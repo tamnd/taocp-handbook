@@ -14,9 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-The Prüfer code counts the spanning trees of $K_n$ and no others. The number of spanning trees of any graph is the value of a determinant. The determinant is built from the degrees and the adjacencies, so a combinatorial count becomes linear algebra. Once the theorem is proved, the eigenvalues of the matrix count the spanning trees of the complete graph, of the complete bipartite graph, and of the cycle. The graphs of this section may have parallel edges but no loop. A loop lies in no spanning tree and does not matter. Theorem P8.2.7 holds for such graphs with the same proof, where a pair of parallel edges counts as a cycle.
-
-The matrix is the Laplacian, which records every vertex against its neighbours.
+The Prüfer code counts the spanning trees of $K_n$ only, but for any graph the number of spanning trees is the value of a determinant. The determinant is built from the degrees and the adjacencies, so a combinatorial count becomes linear algebra. Once the theorem is proved, the eigenvalues of the matrix count the spanning trees of the complete graph, of the complete bipartite graph, and of the cycle. The graphs of this section may have parallel edges but no loop. A loop lies in no spanning tree and does not matter. Theorem P8.2.7 holds for such graphs with the same proof, where a pair of parallel edges counts as a cycle.
 
 **Definition P8.2.58 (Laplacian matrix).** Let $G$ be a loopless graph on the vertices $1, \dots, n$. Its *Laplacian matrix* is the $n \times n$ matrix $L = D - A$, where $D$ is the diagonal matrix of the degrees and $A$ is the adjacency matrix, with $A_{uv}$ the number of edges between $u$ and $v$.
 
@@ -58,7 +56,7 @@ The sum is empty and the determinant is $0$ if $m < k$.
 
 Lean: not yet stated in Mathlib. The multiplicativity of the determinant is `Matrix.det_mul`.
 
-*Proof.* The idea is to expand the product in the definition of the determinant, and to see that only injective choices of the middle index survive. By the definition of the determinant and the product,
+*Proof.* When the determinant of the product is expanded, only the injective choices of the middle index survive. By the definition of the determinant and the product,
 $$\det(AB) = \sum_{\sigma} \operatorname{sgn}\sigma \prod_{i=1}^k \sum_{j=1}^m A_{ij} B_{j\sigma(i)} = \sum_{f} \Bigl(\prod_{i} A_{i f(i)}\Bigr) \sum_{\sigma} \operatorname{sgn}\sigma \prod_i B_{f(i)\sigma(i)},$$
 where $\sigma$ runs over the permutations of $\{1, \dots, k\}$ and $f$ over all maps from $\{1, \dots, k\}$ to $\{1, \dots, m\}$. The inner sum is the determinant of the matrix $B_f$ whose row $i$ is row $f(i)$ of $B$. If $f$ is not injective, $B_f$ has two equal rows and its determinant is $0$. An injective $f$ is written in a unique way as $f(i) = s_{\tau(i)}$, where $s_1 < \dots < s_k$ are the elements of $S = f(\{1,\dots,k\})$ and $\tau$ is a permutation. Then $B_f$ is $B^S$ with its rows permuted by $\tau$, so $\det B_f = \operatorname{sgn}\tau \det B^S$. Group the injective $f$ by their image $S$:
 $$\det(AB) = \sum_S \det B^S \sum_\tau \operatorname{sgn}\tau \prod_i A_{i s_{\tau(i)}} = \sum_S \det B^S \det A_S. \quad\square$$
@@ -67,7 +65,7 @@ $$\det(AB) = \sum_S \det B^S \sum_\tau \operatorname{sgn}\tau \prod_i A_{i s_{\t
 
 **Example P8.2.68.** Let $A = \begin{pmatrix} 1 & 0 & 1 \\ 0 & 1 & 1 \end{pmatrix}$ and $B = A^T$. Then $AB = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ has the determinant $3$. The three sets give the minors $\det\begin{pmatrix}1&0\\0&1\end{pmatrix} = 1$, $\det\begin{pmatrix}1&1\\0&1\end{pmatrix} = 1$ and $\det\begin{pmatrix}0&1\\1&1\end{pmatrix} = -1$, and the sum of the squares is $3$.
 
-For $A = N_r$ the minors in the sum are determinants of $n - 1$ columns of the incidence matrix, and they are simple.
+For $L = NN^T$ with a row of $N$ deleted, the minors in the sum are determinants of $n - 1$ columns of the incidence matrix, and these are simple.
 
 **Lemma P8.2.69 (minors of the incidence matrix).** Let $r$ be a vertex and let $N_r$ be $N$ without the row $r$. Let $F$ be a set of $n - 1$ edges and let $N_r[F]$ be the square matrix of the columns of $F$. Then $\det N_r[F] = \pm 1$ if $F$ is a spanning tree, and $\det N_r[F] = 0$ otherwise.
 

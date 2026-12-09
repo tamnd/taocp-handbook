@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A connected network with no road to spare is a tree on all the vertices. A spanning tree of a graph is a tree that uses all vertices and some of the edges. A graph has a spanning tree exactly when it is connected, and a connected graph usually has many. How are they related, how many are there, and which one is cheapest? The answers are an exchange of one edge, a recurrence that deletes or contracts an edge, and two greedy methods. In this section a graph may have parallel edges, because contraction creates them. A loop lies in no tree.
+A spanning tree of a graph is a tree that uses all vertices and some of the edges. A graph has a spanning tree exactly when it is connected, and a connected graph usually has many. How are they related, how many are there, and which one is cheapest? The answers are an exchange of one edge, a recurrence that deletes or contracts an edge, and two greedy methods. In this section a graph may have parallel edges, because contraction creates them. A loop lies in no tree.
 
 **Definition P8.2.19 (spanning tree).** A *spanning tree* of a graph $G$ is a subgraph of $G$ that has all vertices of $G$ and is a tree. The number of spanning trees of $G$ is $\tau(G)$. Two spanning trees are different when their edge sets are different, so parallel edges give different trees.
 
@@ -48,7 +48,7 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.2.27.** The edge $f$ of the theorem need not be unique. In $D$ take $T = \{12, 13, 14\}$ and $T' = \{13, 23, 24\}$ and $e = 12$. The graph $T - 12$ has the components $\{1, 3, 4\}$ and $\{2\}$. The edges of $T'$ between them are $23$ and $24$. Both are not in $T$, and both work: $\{13, 14, 23\}$ and $\{13, 14, 24\}$ are trees.
 
-To count trees, fix one edge and split them by whether they contain it; the count becomes two counts in smaller graphs.
+To count spanning trees, fix one edge: the count splits into two counts in smaller graphs.
 
 **Theorem P8.2.28 (deletion and contraction).** Let $e$ be an edge of $G$ that is not a loop. The graph $G / e$ is obtained by joining the ends of $e$ into one vertex, deleting $e$, and deleting each loop that this creates, with the other edges kept. Then $\tau(G) = \tau(G - e) + \tau(G / e)$.
 
@@ -66,7 +66,7 @@ Conversely, let $S$ be a spanning tree of $G / e$. Then $S + e$ is a subgraph of
 
 ### Proof
 
-Now let each edge carry a number, its weight. The weight of a subgraph is the sum of the weights of its edges. A *minimum spanning tree* is a spanning tree of least weight. Both greedy algorithms below rest on one lemma: a lightest edge leaving a set of vertices can safely be added.
+Now let each edge carry a number, its weight. The weight of a subgraph is the sum of the weights of its edges. A *minimum spanning tree* is a spanning tree of least weight. Both greedy algorithms below rest on one lemma: a lightest edge leaving a set of vertices that no chosen edge leaves can safely be added.
 
 **Lemma P8.2.31 (the cut lemma).** Let $G$ be connected with edge weights. Let $F$ be a set of edges that lies in some minimum spanning tree. Let $S$ be a set of vertices such that no edge of $F$ has exactly one end in $S$, and let $e$ be an edge of least weight among the edges with exactly one end in $S$. Then $F \cup \{e\}$ lies in some minimum spanning tree.
 
@@ -76,7 +76,7 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.2.32.** Let $G$ be a triangle with $w(12) = 1$, $w(23) = 2$, $w(13) = 3$. Take $F = \emptyset$ and $S = \{1\}$. The edges that leave $S$ are $12$ and $13$, and the lightest is $12$. So $12$ lies in a minimum spanning tree, and indeed $\{12, 23\}$ with weight $3$ is the only one.
 
-**Example P8.2.33.** In the same triangle take $F = \{12\}$ and $S = \{1, 2\}$. The edges that leave $S$ are $23$ and $13$, and $23$ is the lighter, so $\{12, 23\}$ lies in a minimum spanning tree. The hypothesis on $F$ matters: with $F = \{13\}$ and $S = \{1, 2\}$ the lightest leaving edge is $23$ again, but $F$ has an edge leaving $S$, and $\{13, 23\}$ of weight $5$ is not minimum.
+**Example P8.2.33.** In the same triangle take $F = \{12\}$ and $S = \{1, 2\}$. The edges that leave $S$ are $23$ and $13$, and $23$ is the lighter, so $\{12, 23\}$ lies in a minimum spanning tree. The condition that no edge of $F$ leaves $S$ matters once weights tie. If all three edges weigh $1$, then $F = \{12, 23\}$ is a minimum spanning tree, its edge $12$ leaves $S = \{1\}$, and the lightest leaving edge $13$ closes a triangle with $F$.
 
 The graph $W$ below is the example for the two algorithms. It has $6$ vertices and $9$ edges with distinct weights.
 
@@ -86,7 +86,7 @@ The graph $W$ below is the example for the two algorithms. It has $6$ vertices a
 
 Listing the spanning trees of $W$ gives $55$ of them. The least weight is $22$, reached by one tree only.
 
-Kruskal's algorithm considers the edges from the lightest on and keeps each edge that does not close a cycle.
+Kruskal's algorithm keeps each edge, lightest first, that does not close a cycle.
 
 **Algorithm K (Kruskal).** Input: a connected graph with weights. Output: a minimum spanning tree $F$.
 
@@ -100,7 +100,7 @@ The proof of correctness keeps the invariant that $F$ lies in some minimum spann
 
 As for the cost, the sort takes $O(m \log m)$ steps. The test in K2 asks whether $u$ and $v$ have the same label in a table of component labels. With the standard union-find structure the $m$ tests and the $n - 1$ merges take $O(m \log n)$ steps in total. So the cost is $O(m \log m)$.
 
-**Example P8.2.34.** On $W$, Algorithm K rejects only the edge $23$, whose ends $2$ and $3$ were joined by the edges $12$ and $13$ two steps earlier.
+**Example P8.2.34.** On $W$, Algorithm K rejects only the edge $23$, whose ends are already joined through $1$ when it comes up.
 
 | step | edge | weight | action | components after |
 |---|---|---|---|---|
@@ -135,7 +135,7 @@ The cost lies in finding the lightest leaving edge. A naive search takes $O(m)$ 
 | 4 | {1,2,3,4} | 35:8, 45:7, 46:6 | 46 |
 | 5 | {1,2,3,4,6} | 35:8, 45:7, 56:9 | 45 |
 
-The result is the same tree of weight $22$. The edges are added in a different order, but the tree is the same, as Example P8.2.36 explains.
+The result is the same tree of weight $22$, built in another order; Example P8.2.36 explains why the two algorithms must agree on $W$.
 
 ### Examples
 
@@ -143,7 +143,7 @@ The result is the same tree of weight $22$. The edges are added in a different o
 
 **Example P8.2.37.** Equal weights break uniqueness. In a triangle with three edges of weight $1$ each of the three spanning trees is minimum. Algorithm K returns the one that depends on the sort order of equal edges, and the proof of correctness holds for any order.
 
-A spanning tree also organises the cycles of the graph, since each edge outside the tree closes one cycle.
+A spanning tree also organises the cycles of the graph.
 
 **Definition P8.2.38 (fundamental cycle).** Let $T$ be a spanning tree of a connected graph $G$ and let $e$ be an edge of $G$ that is not in $T$. The graph $T + e$ is connected with $n$ edges, so by Exercise 2.1-8 it has exactly one cycle. This is the *fundamental cycle* of $e$ with respect to $T$. It consists of $e$ and the path of $T$ between the ends of $e$. The graph $G$ has $m - n + 1$ fundamental cycles for $T$.
 
