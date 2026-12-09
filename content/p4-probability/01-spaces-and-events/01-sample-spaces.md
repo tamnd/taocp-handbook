@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-To say how likely something is, one first has to say what can happen and how much weight each possibility carries. A random experiment has a set of possible outcomes, and a weight on each outcome says how likely it is. Everything in this volume rests on two facts about the weights: they are not negative, and they add to $1$. All sets in this chapter are finite.
+To say how likely something is, one first has to say what can happen and how much weight each possibility carries. Everything in this volume rests on two facts about the weights: they are not negative, and they add to $1$. All sets in this chapter are finite.
 
 **Definition P4.1.1 (probability space).** A probability space is a pair $(\Omega, \Pr)$. The set $\Omega$ is finite and not empty, and it is the sample space. Its elements are the outcomes. The function $\Pr$ gives each outcome $\omega$ a real number $\Pr(\omega) \ge 0$, and $\sum_{\omega \in \Omega} \Pr(\omega) = 1$. An event is a subset $A$ of $\Omega$. Its probability is $\Pr(A) = \sum_{\omega \in A} \Pr(\omega)$.
 
@@ -23,7 +23,7 @@ To say how likely something is, one first has to say what can happen and how muc
 
 Events are sets, so the operations on sets have a meaning for events. The set of all events of $\Omega$ is the power set of $\Omega$, and it has $2^{|\Omega|}$ elements. The empty set is the impossible event and $\Omega$ is the certain event. For events $A$ and $B$, the event $A \cup B$ is "$A$ or $B$ occurs", the event $A \cap B$ is "both occur", and the event $\overline{A} = \Omega \setminus A$ is "$A$ does not occur". Two events are disjoint when $A \cap B = \emptyset$.
 
-The simplest case, and the one in which probability reduces to counting, is the case of equal weights.
+Dice, fair coins and well shuffled cards have a common feature: nothing favours one outcome over another. In that case probability reduces to counting.
 
 **Definition P4.1.4 (uniform space).** A probability space is uniform when all outcomes have the same weight. Then $\Pr(\omega) = 1/|\Omega|$ for each $\omega$.
 
@@ -33,17 +33,15 @@ The simplest case, and the one in which probability reduces to counting, is the 
 
 **Theorem P4.1.7 (counting rule).** In a uniform space, $\Pr(A) = |A| / |\Omega|$ for each event $A$.
 
-The theorem holds because every outcome of $A$ contributes the same amount.
-
-*Proof.* Each outcome of $A$ has the weight $1/|\Omega|$, and $A$ has $|A|$ outcomes. The sum of $|A|$ equal terms is $|A| / |\Omega|$. $\square$
+*Proof.* Every outcome of $A$ contributes the same weight $1/|\Omega|$, and $A$ has $|A|$ outcomes, so the sum of their weights is $|A| / |\Omega|$. $\square$
 
 Lean: `TAOCP.prob` is defined as the average of the indicator of the property, so the counting rule is its definition. For the uniform law on a finite type, Mathlib has `PMF.uniformOfFintype`, which later versions of Mathlib rename `PMF.uniformOfFinset` and keep as a deprecated alias.
 
-The counting rule turns a question about probability into a question about counting. In a uniform space most of the work is counting the outcomes of an event, and P2 Chapters 6 and 7 supply the tools for it.
+So in a uniform space a question about probability is a question about counting, and P2 Chapters 6 and 7 supply the tools.
 
 **Example P4.1.8.** Choose a $2$-subset of $\{1, \dots, 10\}$ with equal probability from the $\binom{10}{2} = 45$ subsets. It has two consecutive elements $\{k, k+1\}$ for nine values of $k$, so the probability of consecutive elements is $\frac{9}{45} = \frac15$. The sum is even exactly when the two elements have the same parity, which happens for $\binom52 + \binom52 = 20$ pairs, so that probability is $\frac{20}{45} = \frac49$.
 
-Five rules hold in every probability space, uniform or not, and all five come from three facts: the weights are not negative, they add to $1$, and the probability is additive over disjoint sets.
+Adding up weights is not always the shortest way to $\Pr(A)$, because the probability of a related event is often known already: the complement, a larger event, an overlapping one. Five rules connect them. They hold in every probability space, uniform or not, because they use only three facts: the weights are not negative, they add to $1$, and the probability is additive over disjoint sets.
 
 **Theorem P4.1.9 (the rules of probability).** Let $(\Omega, \Pr)$ be a probability space and let $A$ and $B$ be events.
 
@@ -55,37 +53,43 @@ Five rules hold in every probability space, uniform or not, and all five come fr
 
 Lean: `TAOCP.avg_add` for the additivity of the finite average, and Mathlib `Finset.card_union_add_card_inter` for the counting form of rule 5 (proved).
 
-*Proof.* Rule 1: the sum over the empty set is $0$, the sum over $\Omega$ is $1$ by definition, and a sum of non-negative terms that is part of a sum equal to $1$ lies between $0$ and $1$. Rule 2: for disjoint sets, the sum over $A \cup B$ is the sum over $A$ plus the sum over $B$, by the law for disjoint relations in P2 Chapter 1. Rule 3: $A$ and $\overline{A}$ are disjoint with union $\Omega$, so $\Pr(A) + \Pr(\overline{A}) = 1$ by rules 1 and 2. Rule 4: $A$ and $B \setminus A$ are disjoint with union $B$, so $\Pr(B) = \Pr(A) + \Pr(B \setminus A)$. The last term is not negative, which gives the inequality. Rule 5: the sets $A \setminus B$, $A \cap B$ and $B \setminus A$ are disjoint, and their unions are $A$, $B$ and $A \cup B$ in the obvious way. By rule 2, $\Pr(A \cup B) = \Pr(A \setminus B) + \Pr(A \cap B) + \Pr(B \setminus A)$, while $\Pr(A) + \Pr(B) = \Pr(A \setminus B) + 2\Pr(A \cap B) + \Pr(B \setminus A)$. The difference of the two is $\Pr(A \cap B)$. $\square$
+Every rule is proved by cutting the events into disjoint pieces and adding the weights of the pieces, so the first step is rules 1 and 2, which carry the others.
+
+*Proof.* Rule 1: the sum over the empty set is $0$, the sum over $\Omega$ is $1$ by definition, and a sum of non-negative terms that is part of a sum equal to $1$ lies between $0$ and $1$. Rule 2: for disjoint sets, the sum over $A \cup B$ is the sum over $A$ plus the sum over $B$, by the law for disjoint relations in P2 Chapter 1.
+
+Now rules 3 and 4 cut a set into two disjoint pieces. Rule 3: $A$ and $\overline{A}$ are disjoint with union $\Omega$, so $\Pr(A) + \Pr(\overline{A}) = 1$ by rules 1 and 2. Rule 4: $A$ and $B \setminus A$ are disjoint with union $B$, so $\Pr(B) = \Pr(A) + \Pr(B \setminus A)$. The last term is not negative, which gives the inequality.
+
+Rule 5 cuts the union into three pieces. The sets $A \setminus B$, $A \cap B$ and $B \setminus A$ are disjoint; the first two make up $A$, the last two make up $B$, and all three make up $A \cup B$. By rule 2, $\Pr(A \cup B) = \Pr(A \setminus B) + \Pr(A \cap B) + \Pr(B \setminus A)$, while $\Pr(A) + \Pr(B) = \Pr(A \setminus B) + 2\Pr(A \cap B) + \Pr(B \setminus A)$. The difference of the two is $\Pr(A \cap B)$. $\square$
 
 **Example P4.1.10.** Rule 5 corrects for outcomes counted twice. In the space of the two dice, let $A$ be "the red die shows $6$" and $B$ be "the sum is at least $10$". Then $\Pr(A) = \frac{6}{36}$, $\Pr(B) = \frac{6}{36}$ and $A \cap B = \{(6,4), (6,5), (6,6)\}$ has the probability $\frac{3}{36}$. Rule 5 gives $\Pr(A \cup B) = \frac{6 + 6 - 3}{36} = \frac14$. Counting the union directly gives $6 + 3 = 9$ outcomes, the six of $A$ and the three of $B$ that are not in $A$, and $\frac{9}{36} = \frac14$.
 
 **Example P4.1.11.** Rule 3 is useful when the complement is easier to count. Take the event "the product of the two dice is odd". Both dice must show an odd number, so there are $3 \cdot 3 = 9$ outcomes and the probability is $\frac14$. The product is even with probability $1 - \frac14 = \frac34$, and no direct count of the $27$ outcomes with an even product is needed.
 
-Two models of random input occur throughout the volume: $n$ distinct keys in random order, and a sequence of coin tosses.
+With the rules in hand, two spaces deserve names, because nearly every later chapter works in one of them: $n$ distinct keys in random order, and a sequence of coin tosses.
 
 **Definition P4.1.12 (the space of permutations).** For $n \ge 1$, the space $\mathfrak{S}_n$ has as outcomes the $n!$ permutations $\sigma = (\sigma_1, \dots, \sigma_n)$ of the numbers $1, \dots, n$, each with the weight $\frac{1}{n!}$. This is the model of TAOCP Section 1.2.10, in which $n$ distinct keys arrive in random order. Only the relative order of the keys matters, so the keys are the numbers $1, \dots, n$.
 
 **Example P4.1.13.** For $n = 3$ the six outcomes are $123, 132, 213, 231, 312, 321$. The event "$\sigma_1 < \sigma_2$" holds for $123, 132, 231$, so its probability is $\frac36 = \frac12$. The event "$\sigma_1 = 3$" holds for $312$ and $321$, so its probability is $\frac13$.
 
-**Example P4.1.14.** For $n = 4$ the space has $24$ outcomes. The event "$\sigma_1 < \sigma_2 < \sigma_3$" asks that the first three entries be in increasing order. Once the set of the first three entries is chosen, in one of $\binom43 = 4$ ways, their order is forced and the last entry is determined, so the event has $4$ outcomes and probability $\frac16$.
+**Example P4.1.14.** Listing outcomes stops being practical as $n$ grows, so count by structure instead. For $n = 4$ the space has $24$ outcomes. The event "$\sigma_1 < \sigma_2 < \sigma_3$" asks that the first three entries be in increasing order. Once the set of the first three entries is chosen, in one of $\binom43 = 4$ ways, their order is forced and the last entry is determined, so the event has $4$ outcomes and probability $\frac16$.
 
 **Definition P4.1.15 (the space of tosses).** For $n \ge 0$ and $0 < p < 1$, the space of $n$ tosses of a coin with success probability $p$ has as outcomes the $2^n$ words $x_1 \dots x_n$ over $\{H, T\}$. The weight of a word is $p^{h} (1-p)^{n-h}$, where $h$ is its number of letters $H$. For $p = \frac12$ the space is uniform. Section 1.3 shows that the weights add to $1$.
 
-**Example P4.1.16.** For $n = 4$ and $p = \frac12$, consider the event "no two consecutive letters are $H$", the words that avoid $HH$. Listing the $16$ words shows that $8$ of them avoid $HH$, so the probability is $\frac12$.
+**Example P4.1.16.** For $n = 4$ and $p = \frac12$, the words with no two consecutive letters $H$ are $TTTT$, $HTTT$, $THTT$, $TTHT$, $TTTH$, $HTHT$, $HTTH$ and $THTH$, which makes $8$ of the $16$, so the probability is $\frac12$.
 
-**Example P4.1.17.** For $n = 2$ and $p = \frac13$ the weights are $\Pr(HH) = \frac19$, $\Pr(HT) = \Pr(TH) = \frac29$ and $\Pr(TT) = \frac49$, and they add to $1$. The probability that the first toss is $H$ is $\frac19 + \frac29 = \frac13$, which is $p$.
+**Example P4.1.17.** With unequal weights a single toss still keeps its own law. For $n = 2$ and $p = \frac13$ the weights are $\Pr(HH) = \frac19$, $\Pr(HT) = \Pr(TH) = \frac29$ and $\Pr(TT) = \frac49$, and they add to $1$. The probability that the first toss is $H$ is $\frac19 + \frac29 = \frac13$, which is $p$.
 
 ### Proof
 
-Every proof in this section is a statement about sums over subsets, and it uses only two laws of P2 Chapter 1: a sum over two disjoint sets is the sum of the two sums, and the order of the terms does not matter. All later rules of the chapter follow from non-negativity, additivity over disjoint sets and the total $1$.
+Every proof in this section is a statement about sums over subsets and uses only two laws of P2 Chapter 1: a sum over two disjoint sets is the sum of the two sums, and the order of the terms does not matter. All later rules of the chapter follow from non-negativity, additivity over disjoint sets and the total $1$.
 
 ### Examples
 
-**Example P4.1.18 (a probability from a table).** A program reads one of the keys $\{10, 20, 30\}$ with the weights $\frac12$, $\frac13$ and $\frac16$. The weights add to $1$. The probability that the key is at most $20$ is $\frac12 + \frac13 = \frac56$, and the probability that it is $30$ is $\frac16 = 1 - \frac56$, as the rule of the complement requires.
+**Example P4.1.18 (a probability from a table).** The definition applies to any list of weights, not only to dice. A program reads one of the keys $\{10, 20, 30\}$ with the weights $\frac12$, $\frac13$ and $\frac16$. The weights add to $1$. The probability that the key is at most $20$ is $\frac12 + \frac13 = \frac56$, and the probability that it is $30$ is $\frac16 = 1 - \frac56$, as rule 3 requires.
 
-**Example P4.1.19 (events in the space of permutations).** Take $\mathfrak{S}_3$. Let $A$ be "$\sigma_1 < \sigma_2$" and $B$ be "$\sigma_2 < \sigma_3$". The event $A$ holds for $123, 132, 231$, and $B$ holds for $123, 213, 312$, so $A \cap B = \{123\}$. Each of $A$ and $B$ has probability $\frac12$ and $\Pr(A \cap B) = \frac16$, so $\Pr(A \cup B) = \frac12 + \frac12 - \frac16 = \frac56$. The only permutation outside the union is $321$.
+**Example P4.1.19 (events in the space of permutations).** Rule 5 also works in $\mathfrak{S}_3$, where the overlap must be found by listing. Let $A$ be "$\sigma_1 < \sigma_2$" and $B$ be "$\sigma_2 < \sigma_3$". The event $A$ holds for $123, 132, 231$, and $B$ holds for $123, 213, 312$, so $A \cap B = \{123\}$. Each of $A$ and $B$ has probability $\frac12$ and $\Pr(A \cap B) = \frac16$, so $\Pr(A \cup B) = \frac12 + \frac12 - \frac16 = \frac56$. The only permutation outside the union is $321$.
 
-**Example P4.1.20 (a count by complement).** In the space of three fair dice, with $216$ outcomes, the event "at least one die shows $6$" is awkward to count, but its complement "no die shows $6$" has $5^3 = 125$ outcomes. So the probability is $1 - \bigl(\frac56\bigr)^3 = \frac{91}{216}$, and listing all outcomes confirms the count $91$.
+**Example P4.1.20 (a count by complement).** In the space of three fair dice, with $216$ outcomes, the event "at least one die shows $6$" is awkward to count, because one, two or three dice may show a six, but its complement "no die shows $6$" has $5^3 = 125$ outcomes. So the probability is $1 - \bigl(\frac56\bigr)^3 = \frac{216-125}{216} = \frac{91}{216}$.
 
 ### Exercises
 
@@ -104,7 +108,7 @@ Exercises 1 and 3 apply the definitions to dice and to a weighted space, and Exe
 
 The finite probability of the project is defined for a property on a finite type as the average of its indicator, and the average is the sum of the values divided by the number of elements. So it models exactly the uniform space of this section.
 
-A space with unequal weights, such as $\Pr(k) = k/21$ above, is a probability mass function in Mathlib, which also has the uniform one under the name the project uses (see the note above for the later name). The rules of the theorem hold for any such function, and Mathlib proves them in the language of measures, as the union rule with the intersection and the rule of the complement; both need the set to be measurable, which is automatic for every set when the space is finite with the discrete structure. The handbook proves them here for finite sums, which is the form in which an analysis in TAOCP uses them.
+A space with unequal weights, such as $\Pr(k) = k/21$ above, is a probability mass function in Mathlib, which also has the uniform one. The rules of the theorem hold for any such function, and Mathlib proves them in the language of measures, as the union rule with the intersection and the rule of the complement; both need the set to be measurable, which is automatic for every set when the space is finite with the discrete structure. The handbook proves them here for finite sums, which is the form in which an analysis in TAOCP uses them.
 
 ### Notes and history
 
