@@ -33,9 +33,9 @@ With $A = \Omega_1$ and $B = \Omega_2$ the right side is $1 \cdot 1 = 1$, so the
 
 **Example P4.1.41.** In the product of the coin and the three-faced die, the event "heads and the face $2$" is the rectangle $\{H\} \times \{2\}$, with probability $\frac13 \cdot \frac13 = \frac19$. The event "tails" is $\{T\} \times \Omega_2$, with probability $\frac23$, the same as in the coin alone, as the last statement of the theorem says.
 
-**Example P4.1.42.** Not every event is a rectangle. The event "the sum of two fair dice is $7$" is a union of six disjoint rectangles $\{r\} \times \{7 - r\}$, each with probability $\frac1{36}$, so its probability is $\frac16$.
+**Example P4.1.42.** The theorem gives the probability of a rectangle at once, but not every event is a rectangle. The event "the sum of two fair dice is $7$" is a union of six disjoint rectangles $\{r\} \times \{7 - r\}$, each with probability $\frac1{36}$, so its probability is $\frac16$.
 
-Repeating one experiment $n$ times is the case in which all the factors are equal.
+Repeating one experiment $n$ times is the case in which all the factors are equal, and it is the case that the rest of the volume uses.
 
 **Definition P4.1.43 (independent trials).** Let $(\Omega, \Pr)$ be a probability space and $n \ge 1$. The space of $n$ independent trials is the product of $n$ copies of $\Omega$. Its outcomes are the sequences $(\omega_1, \dots, \omega_n)$, and the weight of a sequence is $\Pr(\omega_1) \cdots \Pr(\omega_n)$. The case with two outcomes, called success with probability $p$ and failure with probability $q = 1 - p$, is the space of tosses of Section 1.1.
 
@@ -57,9 +57,9 @@ The weight of a sequence depends only on how many successes it has, not on where
 
 **Example P4.1.47.** For $n = 4$ and $p = \frac13$, the numbers $b(4, k; \frac13)$ for $k = 0, \dots, 4$ are
 $$\frac{16}{81}, \quad \frac{32}{81}, \quad \frac{24}{81}, \quad \frac{8}{81}, \quad \frac{1}{81},$$
-and they add to $\frac{81}{81} = 1$. For instance $b(4, 2; \frac13) = 6 \cdot \frac19 \cdot \frac49 = \frac{24}{81} = \frac{8}{27}$. Listing the $16$ sequences with their weights gives the same table.
+and they add to $\frac{81}{81} = 1$. For instance $b(4, 2; \frac13) = 6 \cdot \frac19 \cdot \frac49 = \frac{24}{81} = \frac{8}{27}$. The table can be checked by hand: each sequence with $k$ successes has the weight $2^{4-k}/81$, and there are $1, 4, 6, 4, 1$ sequences with $k = 0, \dots, 4$ successes.
 
-**Example P4.1.48.** For $n = 6$ and $p = \frac12$, the probability of exactly three heads is $\binom63 / 2^6 = \frac{20}{64} = \frac5{16}$. It is the largest of the seven values, and yet the probability that the number of heads equals the number of tails is only about $0.31$.
+**Example P4.1.48.** For $n = 6$ and $p = \frac12$, the probability of exactly three heads is $\binom63 / 2^6 = \frac{20}{64} = \frac5{16}$. It is the largest of the seven values, and yet it is only $0.3125$: even the most likely number of heads is far from certain.
 
 A second use of independent trials is to draw $n$ items from a set of $m$, as keys are hashed into slots.
 
@@ -75,13 +75,15 @@ This is $0$ for $n > m$.
 
 Lean: the numerator is `Nat.descFactorial m n` in Mathlib, and `Fintype.card_embedding_eq` counts the injective maps (proved in Mathlib).
 
+The count is by choices made one position at a time, each choice limited by those already made.
+
 *Proof.* A sample with no repeat has $m$ choices for $x_1$, then $m - 1$ choices for $x_2$ since $x_2 \ne x_1$, and so on, with $m - i$ choices for $x_{i+1}$. By the product rule the count is $m (m-1) \cdots (m - n + 1)$. If $n > m$ the factor $m - m = 0$ occurs. Divide by $m^n$ by the counting rule. $\square$
 
 **Example P4.1.53.** For $m = 10$ and $n = 4$ the probability of no repeat is $\frac{10 \cdot 9 \cdot 8 \cdot 7}{10^4} = \frac{5040}{10000} = \frac{63}{125}$, so the probability of a repeat is $\frac{62}{125} = 0.496$.
 
-**Example P4.1.54 (the birthday problem).** For $m = 365$ the probability of a repeat among $n$ birthdays is $0.4757$ for $n = 22$ and $0.5073$ for $n = 23$, from an exact product of fractions. So $23$ is the least $n$ for which a repeat is more likely than not.
+**Example P4.1.54 (the birthday problem).** For $m = 365$ the probability of a repeat among $n$ birthdays is $0.4757$ for $n = 22$ and $0.5073$ for $n = 23$, from the product of Theorem P4.1.52. So $23$ is the least $n$ for which a repeat is more likely than not.
 
-The product is hard to read as a function of $n$ and $m$, but two simple bounds show how it behaves.
+The product is hard to read as a function of $n$ and $m$. Two simple bounds show how it behaves, and in particular how large $n$ must be, relative to $m$, before a repeat is likely.
 
 **Theorem P4.1.55 (a bound for the birthday problem).** For $n \ge 1$, the probability of no repeat satisfies
 $$1 - \frac{n(n-1)}{2m} \le P_{m,n} \le \exp\Bigl(-\frac{n(n-1)}{2m}\Bigr).$$
@@ -93,11 +95,13 @@ The left bound is the union bound of Section 1.2 applied to the events "two give
 
 *Proof.* The left bound is the union bound. Let $A_{ij}$, for $i < j$, be the event $x_i = x_j$, so $\Pr(A_{ij}) = \frac1m$ by the product rule: after $x_i$ is fixed, $x_j$ has one value out of $m$. A repeat is the union of the $\binom n2$ events, so the probability of a repeat is at most $\binom n2 \frac1m = \frac{n(n-1)}{2m}$.
 
-The right bound uses $1 - x \le e^{-x}$ for all real $x$. To prove it, let $g(x) = e^{-x} - 1 + x$. Then $g(0) = 0$ and $g'(x) = 1 - e^{-x}$, which is at least $0$ for $x \ge 0$ and at most $0$ for $x \le 0$. So $g$ has its minimum $0$ at $x = 0$. Apply the inequality to each factor of the product, with $x = \frac im$, which lies in $[0, 1]$ for $i < m$, so each factor is not negative: $P_{m,n} \le \prod_{i=0}^{n-1} e^{-i/m} = \exp\bigl(-\frac{1}{m}\sum_{i=0}^{n-1} i\bigr) = \exp\bigl(-\frac{n(n-1)}{2m}\bigr)$. For $n > m$ the product is $0$ and the claim is clear. If $n(n-1) \ge 2m \ln 2$, the exponent is at most $-\ln 2$, so $P_{m,n} \le \frac12$. $\square$
+The right bound needs one inequality, $1 - x \le e^{-x}$ for all real $x$, which says that the tangent line at $0$ lies below the curve. To prove it, let $g(x) = e^{-x} - 1 + x$. Then $g(0) = 0$ and $g'(x) = 1 - e^{-x}$, which is at least $0$ for $x \ge 0$ and at most $0$ for $x \le 0$. So $g$ has its minimum $0$ at $x = 0$.
+
+Now apply the inequality to each factor of the product, with $x = \frac im$, which lies in $[0, 1]$ for $i < m$, so each factor is not negative: $P_{m,n} \le \prod_{i=0}^{n-1} e^{-i/m} = \exp\bigl(-\frac{1}{m}\sum_{i=0}^{n-1} i\bigr) = \exp\bigl(-\frac{n(n-1)}{2m}\bigr)$. For $n > m$ the product is $0$ and the claim is clear. If $n(n-1) \ge 2m \ln 2$, the exponent is at most $-\ln 2$, so $P_{m,n} \le \frac12$. $\square$
 
 **Example P4.1.56.** For $m = 365$ and $n = 23$ the upper bound is $\exp(-\frac{506}{730}) \approx 0.499998$, and the exact value is $P_{365,23} \approx 0.4927$, so the exact value obeys the bound. The product $23 \cdot 22 = 506$ is just above $2 \cdot 365 \ln 2 \approx 505.997$, so the theorem proves the threshold $23$ without a table.
 
-**Example P4.1.57.** For $m = 100$ the exact probability of a repeat is $0.4968$ for $n = 12$ and $0.5572$ for $n = 13$. The theorem needs $n(n-1) \ge 200 \ln 2 \approx 138.6$, which holds for $13 \cdot 12 = 156$ and not for $12 \cdot 11 = 132$. So the theorem proves that $13$ keys suffice, and the exact values show that $12$ do not.
+**Example P4.1.57.** For $m = 100$ the exact probability of a repeat is $0.4968$ for $n = 12$ and $0.5572$ for $n = 13$. The theorem needs $n(n-1) \ge 200 \ln 2 \approx 138.6$, which holds for $13 \cdot 12 = 156$ and not for $12 \cdot 11 = 132$. So the theorem proves that $13$ keys suffice, and the exact values show that $12$ do not: the bound gives a sufficient condition, not the exact threshold.
 
 ### Proof
 
@@ -107,7 +111,7 @@ Every proof of this section uses one idea: a weight that is a product splits a s
 
 **Example P4.1.58 (the product of three spaces).** A byte is eight independent fair bits. The probability that the first bit is $1$ and the last two bits are $0$ is $\frac12 \cdot \frac14 = \frac18$ by the rectangle rule, since the middle five bits are free.
 
-**Example P4.1.59 (a weighted count).** Let each of $5$ independent bits be $1$ with probability $\frac13$. The probability that at least one bit is $1$ is $1 - \bigl(\frac23\bigr)^5 = \frac{211}{243}$. The binomial law gives the same, as the sum of $b(5, k; \frac13)$ over $k \ge 1$.
+**Example P4.1.59 (a weighted count).** Independence does not need equal weights. Let each of $5$ independent bits be $1$ with probability $\frac13$. The probability that at least one bit is $1$ is $1 - \bigl(\frac23\bigr)^5 = \frac{211}{243}$. The binomial law gives the same, as the sum of $b(5, k; \frac13)$ over $k \ge 1$.
 
 **Example P4.1.60 (the even number of successes).** The sum of $b(n, k; p)$ over even $k$ is $\frac12 \bigl(1 + (q - p)^n\bigr)$. The reason is that $(q + p)^n + (q - p)^n$ expands to twice the sum of the terms with even $k$ in $\binom nk p^k q^{n-k}$, in which the sign of $p^k$ is changed. For $n = 4$ and $p = \frac13$ the value is $\frac12 \bigl(1 + \frac{1}{81}\bigr) = \frac{41}{81}$, and the table above gives $\frac{16 + 24 + 1}{81} = \frac{41}{81}$.
 

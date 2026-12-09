@@ -14,7 +14,7 @@ reviewed_by: []
 
 **Exercise 1.1-2.** Split the two events into the disjoint parts $A \setminus B$, $A \cap B$ and $B \setminus A$. Then $A \mathbin{\triangle} B = (A \setminus B) \cup (B \setminus A)$, and the two parts are disjoint, so $\Pr(A \mathbin{\triangle} B) = \Pr(A \setminus B) + \Pr(B \setminus A)$. Rule 4 of the rules of probability gives $\Pr(A \setminus B) = \Pr(A) - \Pr(A \cap B)$, because $A \cap B \subseteq A$, and the same for $B$. Add the two: $\Pr(A) + \Pr(B) - 2\Pr(A \cap B)$. For the two dice, with $A$ "red is $6$" and $B$ "sum at least $10$", the value is $\frac{6 + 6 - 6}{36} = \frac16$, the $3 + 3 = 6$ outcomes that lie in exactly one event.
 
-**Exercise 1.1-3.** The event $k \ge 5$ is $\{5, 6\}$, with probability $\frac{5 + 6}{21} = \frac{11}{21}$. The multiples of $3$ are $3$ and $6$, with probability $\frac{3 + 6}{21} = \frac{9}{21} = \frac37$.
+**Exercise 1.1-3.** The weights are unequal, so the counting rule does not apply; add the weights of the outcomes of each event. The event $k \ge 5$ is $\{5, 6\}$, with probability $\frac{5 + 6}{21} = \frac{11}{21}$. The multiples of $3$ are $3$ and $6$, with probability $\frac{3 + 6}{21} = \frac{9}{21} = \frac37$.
 
 **Exercise 1.1-4.** Of the $16$ words, exactly $8$ have no $HH$, so the probability is $\frac{8}{16} = \frac12$. For the recurrence, sort the words by their last letter: let $a_n$ count the words of length $n$ without $HH$. A word of length $n \ge 2$ ends in $T$ or in $H$. If it ends in $T$, the first $n - 1$ letters form any word without $HH$, which gives $a_{n-1}$ words. If it ends in $H$, the letter before it must be $T$, and the first $n - 2$ letters form any word without $HH$, which gives $a_{n-2}$ words. So $a_n = a_{n-1} + a_{n-2}$. With $a_0 = 1$ and $a_1 = 2$ the values are $1, 2, 3, 5, 8$, and $a_4 = 8$ agrees with the count.
 
@@ -28,7 +28,7 @@ reviewed_by: []
 
 ### Section 1.2: Inclusion and exclusion
 
-**Exercise 1.2-1.** Inclusion and exclusion gives the count $40 + 30 + 25 - 12 - 10 - 8 + 5 = 70$, so the probability is $\frac{70}{100} = \frac{7}{10}$.
+**Exercise 1.2-1.** The space is uniform, so count outcomes. Inclusion and exclusion gives the count $40 + 30 + 25 - 12 - 10 - 8 + 5 = 70$, so the probability is $\frac{70}{100} = \frac{7}{10}$.
 
 **Exercise 1.2-2.** The probability of no fixed point is $p_5 = 1 - 1 + \frac12 - \frac16 + \frac1{24} - \frac1{120} = \frac{44}{120} = \frac{11}{30}$. For exactly one fixed point, choose the fixed position in $5$ ways. The other four positions must have no fixed point, which is true for $9$ permutations of the four. So there are $45$ permutations, and the probability is $\frac{45}{120} = \frac38$. Counting the $120$ permutations gives $44$ and $45$.
 
@@ -52,7 +52,7 @@ reviewed_by: []
 
 **Exercise 1.3-3.** Adding $(q + p)^n$ and $(q - p)^n$ cancels the odd terms. Expand $(q + p)^n = \sum_k \binom nk p^k q^{n-k}$ and $(q - p)^n = \sum_k \binom nk (-p)^k q^{n-k}$. The terms with even $k$ are equal in the two sums, and the terms with odd $k$ have opposite signs. The sum of the two is twice the sum of the even terms. Since $(q + p)^n = 1$, the probability of an even number of successes is $\frac12 (1 + (q - p)^n)$. For $n = 7$ and $p = \frac14$, $q - p = \frac12$ and the probability is $\frac12 (1 + \frac1{128}) = \frac{129}{256}$. Summing the terms with $k = 0, 2, 4, 6$ gives the same value.
 
-**Exercise 1.3-4.** There are $2^{2n}$ sequences, and $\binom{2n}{n}$ of them have $n$ heads, so the probability is $\binom{2n}{n} / 4^n$. Call it $u_n$. Then $u_{n+1} / u_n = \frac{(2n+2)(2n+1)}{(n+1)^2 \cdot 4} = \frac{2n+1}{2n+2} < 1$, so $u_n$ decreases. For $n = 3$ it is $\frac{20}{64} = \frac5{16}$. The first values for $n = 1, \dots, 5$ are $\frac12, \frac38, \frac5{16}, \frac{35}{128}, \frac{63}{256}$.
+**Exercise 1.3-4.** There are $2^{2n}$ sequences, and $\binom{2n}{n}$ of them have $n$ heads, so the probability is $\binom{2n}{n} / 4^n$. Call it $u_n$. To see that it decreases, compare consecutive values. Then $u_{n+1} / u_n = \frac{(2n+2)(2n+1)}{(n+1)^2 \cdot 4} = \frac{2n+1}{2n+2} < 1$, so $u_n$ decreases. For $n = 3$ it is $\frac{20}{64} = \frac5{16}$. The first values for $n = 1, \dots, 5$ are $\frac12, \frac38, \frac5{16}, \frac{35}{128}, \frac{63}{256}$.
 
 **Exercise 1.3-5.** The exact probability of a repeat is $0.4968$ for $n = 12$ and $0.5572$ for $n = 13$, so the least $n$ is $13$. The bound proves a repeat probability of at least $\frac12$ when $n(n-1) \ge 200 \ln 2 \approx 138.6$. This holds for $n = 13$ (as $156$) and fails for $n = 12$ (as $132$), so the bound gives the same $13$.
 

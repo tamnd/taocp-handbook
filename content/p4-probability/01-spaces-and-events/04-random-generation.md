@@ -17,7 +17,7 @@ An analysis of an algorithm starts from a probability space for its input, often
 
 **Definition P4.1.61 (the law of a function).** Let $(\Omega, \Pr)$ be a probability space and let $f$ be a function from $\Omega$ to a finite set $Y$. The law of $f$ gives each $y \in Y$ the number $\Pr(f = y) = \Pr(\{\omega : f(\omega) = y\})$. The set $f^{-1}(y) = \{\omega : f(\omega) = y\}$ is the fibre of $y$.
 
-**Example P4.1.62.** Let $\Omega$ be the space of two fair dice and let $f(r, b) = r + b$. The fibres of the values $2, 3, \dots, 12$ have $1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1$ outcomes. So the law of $f$ is this list of counts divided by $36$. The probabilities add to $1$ because the fibres partition $\Omega$.
+**Example P4.1.62.** The law is a table of counts when $\Omega$ is uniform. Let $\Omega$ be the space of two fair dice and let $f(r, b) = r + b$. The fibres of the values $2, 3, \dots, 12$ have $1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1$ outcomes. So the law of $f$ is this list of counts divided by $36$. The probabilities add to $1$ because the fibres partition $\Omega$.
 
 **Example P4.1.63.** Let $\Omega$ be the space of three fair coins and let $f$ be the number of heads. The fibres of $0, 1, 2, 3$ have $1, 3, 3, 1$ outcomes, and the law is $\frac18, \frac38, \frac38, \frac18$.
 
@@ -94,7 +94,7 @@ There are $n^n$ equally likely choice sequences.
 |---|---|---|---|---|---|---|
 | count | 4 | 5 | 5 | 5 | 4 | 4 |
 
-The counts add to $27$. The probability of the identity arrangement is $\frac{4}{27} \approx 0.148$, not $\frac16 \approx 0.167$, and the probability of $\mathsf{acb}$ is $\frac5{27} \approx 0.185$.
+The counts add to $27$, and $\frac{27}{6}$ is not an integer, so the six counts cannot all be equal. The probability of the identity arrangement is $\frac{4}{27} \approx 0.148$, not $\frac16 \approx 0.167$, and the probability of $\mathsf{acb}$ is $\frac5{27} \approx 0.185$.
 
 **Example P4.1.73 ($n = 4$).** The $256$ choice sequences give the $24$ rearrangements with counts from $8$ to $15$. A uniform count would be $256 / 24 = 10 \frac23$, which is not an integer, so the counts cannot be equal; the next theorem makes this argument for all $n \ge 3$.
 
@@ -121,7 +121,7 @@ for t from 1 to n:
         select t; m := m + 1
 ```
 
-At each step, $m$ is the number of items selected before $t$. The invariant is $0 \le k - m \le n - t + 1$ at the start of step $t$. At $t = 1$ it reads $0 \le k \le n$. If $t$ is selected, which has a positive probability only when $k - m \ge 1$, then $k - m$ and $n - t + 1$ both fall by $1$, so the invariant holds at step $t + 1$. If $t$ is not selected, which has a positive probability only when $k - m < n - t + 1$, then $n - t + 1$ falls by $1$ and $k - m$ stays, and the invariant holds again. At the end $t = n + 1$, so $0 \le k - m \le 0$, and exactly $k$ items are selected.
+The probability $\frac{k-m}{n-t+1}$ must lie between $0$ and $1$, and the output must have exactly $k$ items; both follow from an invariant. Let $m$ be the number of items selected before $t$. The invariant is $0 \le k - m \le n - t + 1$ at the start of step $t$. At $t = 1$ it reads $0 \le k \le n$. If $t$ is selected, which has a positive probability only when $k - m \ge 1$, then $k - m$ and $n - t + 1$ both fall by $1$, so the invariant holds at step $t + 1$. If $t$ is not selected, which has a positive probability only when $k - m < n - t + 1$, then $n - t + 1$ falls by $1$ and $k - m$ stays, and the invariant holds again. At the end $t = n + 1$, so $0 \le k - m \le 0$, and exactly $k$ items are selected.
 
 **Theorem P4.1.77 (selection sampling is uniform).** Selection sampling gives each $k$-subset of $\{1, \dots, n\}$ with the probability $1 / \binom nk$.
 
@@ -131,7 +131,7 @@ The idea is that a subset determines the whole run, so its probability is a prod
 
 **Example P4.1.78.** Take $n = 5$ and $k = 2$ and the subset $S = \{2, 4\}$. At $t = 1$ ($m = 0$), the item is not selected with probability $1 - \frac25 = \frac35$. At $t = 2$ it is selected with probability $\frac24 = \frac12$. At $t = 3$ ($m = 1$) it is not selected with probability $1 - \frac13 = \frac23$. At $t = 4$ it is selected with probability $\frac12$. At $t = 5$ ($m = 2$) it is not selected with probability $1$. The product is $\frac35 \cdot \frac12 \cdot \frac23 \cdot \frac12 \cdot 1 = \frac{1}{10} = 1 / \binom52$.
 
-**Example P4.1.79.** The product of the five factors is $\frac1{10}$ for each of the ten $2$-subsets of $\{1, \dots, 5\}$, as the theorem predicts. Each is found as in the example above.
+**Example P4.1.79.** The factors depend on the subset, but their product does not. For $S = \{1, 2\}$ the item $1$ is selected with probability $\frac25$ and the item $2$ with probability $\frac14$; then $k - m = 0$, so each of the items $3, 4, 5$ is rejected with probability $1$, and the product is $\frac25 \cdot \frac14 = \frac1{10}$ again.
 
 ### Examples
 
