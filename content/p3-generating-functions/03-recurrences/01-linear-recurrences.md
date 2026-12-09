@@ -25,7 +25,7 @@ Lean: no statement in the project (not yet stated).
 
 **Example P3.3.3.** The recurrence $a_n = 3a_{n-1} - 2a_{n-2}$ with $a_0 = 0$ and $a_1 = 1$ has $d = 2$, $c_1 = 3$, $c_2 = -2$, $Q = 1 - 3z + 2z^2 = (1-z)(1-2z)$. Its terms are $0, 1, 3, 7, 15, 31$.
 
-The name "denominator" anticipates Theorem A below; to state it, the generating functions in question need a name too.
+The polynomial $Q$ will turn out to be the denominator of the generating function as well, and to say so the generating functions in question need a name.
 
 **Definition P3.3.4 (rational series).** A series is *rational* if it is $P(z)/Q(z)$ for polynomials $P$ and $Q$ with $Q(0) \ne 0$.
 
@@ -33,7 +33,7 @@ The name "denominator" anticipates Theorem A below; to state it, the generating 
 
 **Example P3.3.6.** The series $1 + z + 2z^2 + 3z^3 + 5z^4 + \cdots$ of the Fibonacci numbers, shifted by one place, is $1/(1 - z - z^2)$, which is rational.
 
-A linear recurrence and a rational series describe the same sequences, and the theorem also says where the first terms go.
+A linear recurrence and a rational series describe the same sequences.
 
 **Theorem A (the rational generating function).** Let $Q$ be a polynomial of degree $d$ with $Q(0) = 1$. A series $A(z) = \sum a_n z^n$ satisfies $Q(z) A(z) = P(z)$ for a polynomial $P$ of degree less than $d$ if and only if $\langle a_n \rangle$ satisfies the recurrence with the denominator $Q$ for all $n \ge d$. In this case
 $$P(z) = \sum_{n=0}^{d-1} \Bigl(a_n - \sum_{k=1}^{n} c_k a_{n-k}\Bigr) z^n.$$
@@ -46,15 +46,15 @@ So the first $d$ terms together with the recurrence carry exactly the informatio
 
 **Example P3.3.8.** For the Fibonacci numbers with $F_0 = 0$, $F_1 = 1$: $P = z$ and $A = z/(1 - z - z^2)$. Keeping the recurrence and changing the initial terms to $a_0 = 2$, $a_1 = 1$ changes only the numerator: $P = 2 + (1 - 2)z = 2 - z$, and $A = (2-z)/(1-z-z^2)$ is the generating function of the Lucas numbers $2, 1, 3, 4, 7, 11, 18, 29$.
 
-A quotient of polynomials is not yet a formula for $a_n$. Partial fractions supply one, because $1/(1-rz)$ has the coefficients $r^n$.
+Partial fractions turn the quotient into a formula for $a_n$, because $1/(1-rz)$ has the coefficients $r^n$.
 
-**Theorem B (partial fractions).** Let $P$ and $Q$ be polynomials with $\deg P < \deg Q = d$, and $Q(0) = 1$. Let $Q(z) = \prod_{i=1}^{s} (1 - r_i z)^{m_i}$ with distinct nonzero complex numbers $r_i$ (this is the factorization of $Q$ over $\mathbb{C}$, and $\sum m_i = d$). Then there are polynomials $p_i$ with $\deg p_i < m_i$ such that
+**Theorem B (partial fractions).** Let $P$ and $Q$ be polynomials with $\deg P < \deg Q = d$, and $Q(0) = 1$. Let $Q(z) = \prod_{i=1}^{s} (1 - r_i z)^{m_i}$ with distinct nonzero complex numbers $r_i$ (this is the factorization of $Q$ over $\mathbb{C}$, and $\sum m_i = d$). Then there are polynomials $p_i$ with $\deg p_i < m_i$ such that the coefficients $a_n$ of $P/Q$ satisfy
 $$a_n = \sum_{i=1}^{s} p_i(n)\, r_i^{\,n} \quad \text{for all } n \ge 0.$$
 If all $m_i = 1$, then $a_n = \sum_i A_i r_i^n$ with $A_i = \dfrac{P(1/r_i)}{\prod_{j \ne i} (1 - r_j / r_i)}$.
 
 Lean: no statement in the project (not yet stated).
 
-The numbers $r_i$ are the roots of the *characteristic polynomial* $z^d - c_1 z^{d-1} - \cdots - c_d = z^d Q(1/z)$. A simple root $r$ contributes a constant multiple of $r^n$, a double root contributes $(\alpha + \beta n) r^n$, and so on; the constants are fixed by the first $d$ terms. The hypothesis $\deg P < \deg Q$ is needed for the formula to hold from $n = 0$. For $A = 1/(1-z) + z$ it fails: the coefficients are $1, 2, 1, 1, \ldots$, but the formula for the fraction alone gives $1$ for every $n$, and the polynomial part $z$ spoils the term $n = 1$.
+The numbers $r_i$ are the roots of the *characteristic polynomial* $z^d - c_1 z^{d-1} - \cdots - c_d = z^d Q(1/z)$. A simple root $r$ contributes a constant multiple of $r^n$, a double root contributes $(\alpha + \beta n) r^n$, and so on; the constants are fixed by the first $d$ terms. The hypothesis $\deg P < \deg Q$ is needed for the formula to hold from $n = 0$. The series $1/(1-z) + z = (1 + z - z^2)/(1 - z)$, with $\deg P = 2$, has the coefficients $1, 2, 1, 1, \ldots$, which no constant $p_1$ gives: the polynomial part $z$ spoils the term $n = 1$.
 
 **Example P3.3.9.** For $A = z/((1-z)(1-2z))$ the roots are $r_1 = 1$, $r_2 = 2$. Partial fractions give $A = \frac{1}{1-2z} - \frac{1}{1-z}$, so $a_n = 2^n - 1$. This agrees with the terms $0, 1, 3, 7, 15, 31$.
 
@@ -72,13 +72,13 @@ This is the formula of TAOCP Section 1.2.8. The numbers $\varphi$ and $\psi$ are
 
 **Example P3.3.12.** The method is not special to $\varphi$. The *Pell numbers* $0, 1, 2, 5, 12, 29, 70$ satisfy $p_n = 2p_{n-1} + p_{n-2}$. The denominator is $1 - 2z - z^2 = (1 - (1 + \sqrt2) z)(1 - (1 - \sqrt2) z)$, and Theorem B gives $p_n = \frac{(1+\sqrt2)^n - (1 - \sqrt2)^n}{2\sqrt2}$. For $n = 5$: $(1+\sqrt2)^5 = 41 + 29\sqrt2$, $(1-\sqrt2)^5 = 41 - 29\sqrt2$, and the quotient is $58\sqrt2/(2\sqrt2) = 29$.
 
-Real recurrences often have a term added on the right, and a sum of terms is such a case, so the next theorem covers both.
+The recurrences of the analysis of algorithms often carry an extra term on the right, and a running sum $s_n = s_{n-1} + a_n$ is one of them; the next theorem covers both.
 
 **Theorem D (sums and forcing terms).** If $\langle a_n \rangle$ has the rational generating function $P/Q$, then the sequence of partial sums $\sum_{k \le n} a_k$ has the generating function $P/(Q (1-z))$. If $a_n = c_1 a_{n-1} + \cdots + c_d a_{n-d} + g_n$ for $n \ge d$, where $G(z) = \sum g_n z^n$ is rational, then $A$ is rational.
 
 Lean: no statement in the project (not yet stated).
 
-A forcing term $g_n$ with a rational generating function (a polynomial in $n$, a power $\beta^n$, or a product of the two) keeps $A$ rational, and the denominator of $A$ is $Q$ times the denominator of $G$.
+A forcing term $g_n$ with a rational generating function (a polynomial in $n$, a power $\beta^n$, or a product of the two) keeps $A$ rational, and $Q$ times the denominator of $G$ serves as a denominator of $A$.
 
 **Example P3.3.13.** $a_n = 2a_{n-1} + n$ with $a_0 = 0$. For $n \ge 1$ multiply by $z^n$ and sum: $A = 2zA + z/(1-z)^2$. So $A = z/((1-z)^2(1-2z))$. Partial fractions give $A = \frac{2}{1-2z} - \frac{1}{1-z} - \frac{1}{(1-z)^2}$, so $a_n = 2 \cdot 2^n - 1 - (n+1) = 2^{n+1} - n - 2$. Check: $0, 1, 4, 11, 26, 57$, and $2 \cdot 11 + 4 = 26$.
 
@@ -86,11 +86,9 @@ A forcing term $g_n$ with a rational generating function (a polynomial in $n$, a
 
 ### Proof
 
-Theorem A is a comparison of coefficients. The recurrence says that the coefficient of $z^n$ in $QA$ vanishes for every $n \ge d$. Write $Q = 1 - c_1 z - \cdots - c_d z^d$. The coefficient of $z^n$ in $QA$ is $a_n - \sum_{k=1}^{\min(n,d)} c_k a_{n-k}$. This is $0$ for all $n \ge d$ if and only if the recurrence holds. So $QA$ is a polynomial of degree less than $d$ if and only if the recurrence holds, and the coefficients of that polynomial, for $n < d$, are the ones in the formula. $\square$
+Theorem A is a comparison of coefficients. The recurrence says that the coefficient of $z^n$ in $QA$ vanishes for every $n \ge d$. Write $Q = 1 - c_1 z - \cdots - c_d z^d$. The coefficient of $z^n$ in $QA$ is $a_n - \sum_{k=1}^{\min(n,d)} c_k a_{n-k}$. This is $0$ for all $n \ge d$, that is, $QA$ is a polynomial of degree less than $d$, if and only if the recurrence holds, and the coefficients of that polynomial, for $n < d$, are the ones in the formula. $\square$
 
-For Theorem B the idea is to split $P/Q$ into one fraction per factor of $Q$, and then to expand each fraction by the binomial series.
-
-**Lemma.** Let $U$ and $V$ be polynomials with no common root, with $U(0) = V(0) = 1$, and let $\deg P < \deg U + \deg V$. Then $P/(UV) = P_1/U + P_2/V$ with $\deg P_1 < \deg U$ and $\deg P_2 < \deg V$. To prove it, note that polynomials with no common root have no common factor. By the algorithm of Euclid there are polynomials $a$ and $b$ with $aU + bV = 1$. Then $P = PaU + PbV$, so $P/(UV) = Pa/V + Pb/U$. Divide $Pa$ by $V$: $Pa = qV + P_2$ with $\deg P_2 < \deg V$. Then $P/(UV) = P_2/V + (q + Pb/U) = P_2/V + P_1/U$ with $P_1 = qU + Pb$. From $P_1 V = P - P_2 U$ and $\deg(P - P_2 U) < \deg U + \deg V$ this gives $\deg P_1 < \deg U$. $\square$
+For Theorem B the idea is to split $P/Q$ into one fraction per factor of $Q$, and then to expand each fraction by the binomial series. The splitting rests on a lemma. **Lemma.** Let $U$ and $V$ be polynomials with no common root, with $U(0) = V(0) = 1$, and let $\deg P < \deg U + \deg V$. Then $P/(UV) = P_1/U + P_2/V$ with $\deg P_1 < \deg U$ and $\deg P_2 < \deg V$. To prove the lemma, note that polynomials with no common root have no common factor. By the algorithm of Euclid there are polynomials $a$ and $b$ with $aU + bV = 1$. Then $P = PaU + PbV$, so $P/(UV) = Pa/V + Pb/U$. Divide $Pa$ by $V$: $Pa = qV + P_2$ with $\deg P_2 < \deg V$. Then $P/(UV) = P_2/V + (q + Pb/U) = P_2/V + P_1/U$ with $P_1 = qU + Pb$. From $P_1 V = P - P_2 U$ and $\deg(P - P_2 U) < \deg U + \deg V$ this gives $\deg P_1 < \deg U$. $\square$
 
 Repeating the lemma, by induction on the number $s$ of factors, $P/Q = \sum_i P_i/(1 - r_i z)^{m_i}$ with $\deg P_i < m_i$.
 
@@ -98,7 +96,7 @@ It remains to expand one term $P_i/(1 - rz)^m$ with $\deg P_i < m$. Write $P_i$ 
 
 Theorem C is Theorem B applied to the two Fibonacci-type numerators. The polynomial $1 - z - z^2$ equals $(1 - \varphi z)(1 - \psi z)$ since $\varphi + \psi = 1$ and $\varphi\psi = -1$. For $A = z/(1-z-z^2)$ the formula of Theorem B gives $A_1 = P(1/\varphi)/(1 - \psi/\varphi) = (1/\varphi)/((\varphi - \psi)/\varphi) = 1/\sqrt5$ and likewise $A_2 = -1/\sqrt5$, because $\varphi - \psi = \sqrt5$. So $F_n = (\varphi^n - \psi^n)/\sqrt5$. The same method for $(2 - z)/(1-z-z^2)$ gives $L_n = \varphi^n + \psi^n$. For the rounding, $|\psi| = 0.618\ldots < 1$, so $|\psi^n/\sqrt5| \le 1/\sqrt5 < \frac12$ for $n \ge 0$, and $F_n$ differs from $\varphi^n/\sqrt5$ by less than $\frac12$. So $F_n$ is the integer nearest to $\varphi^n/\sqrt5$. $\square$
 
-For Theorem D, division by $1 - z$ forms partial sums, by the rule of Section 1.2, and a forcing term only adds a known series to the equation. For the latter, multiply the recurrence by $z^n$ and sum over $n \ge d$. The left side is $A$ minus a polynomial, the sum of the terms with $c_k$ is $\sum_k c_k z^k A$ minus a polynomial, and the last one is $G$ minus a polynomial. So $QA = G + $ a polynomial, and $A = (G + \text{polynomial})/Q$ is rational. $\square$
+For Theorem D, division by $1 - z$ forms partial sums, by rule 5 of Theorem P3.1.27, and a forcing term only adds a known series to the equation. For the latter, multiply the recurrence by $z^n$ and sum over $n \ge d$. The left side is $A$ minus a polynomial, the sum of the terms with $c_k$ is $\sum_k c_k z^k A$ minus a polynomial, and the last one is $G$ minus a polynomial. So $QA = G + $ a polynomial, and $A = (G + \text{polynomial})/Q$ is rational. $\square$
 
 ### Examples
 

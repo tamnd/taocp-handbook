@@ -42,7 +42,7 @@ Rule 1 turns a factor $n$ into the operator $\theta$, and rules 2 and 3 turn a s
 
 **Example P3.3.22.** For $a_n = 2^n$ the rule 2 gives $(A - 1)/z = \frac{1}{z}\bigl(\frac{1}{1-2z} - 1\bigr) = \frac{2}{1-2z}$, the generating function of $2^{n+1}$.
 
-The differential equation is only useful if it determines the series. In general it has many solutions, but here the first coefficient settles which one is wanted.
+A differential equation has many solutions in general; here the first coefficient settles which one is wanted.
 
 **Theorem B (uniqueness).** Let $p$, $q$, $r$ be polynomials with $p(0) \ne 0$ and let $\alpha$ be a number. The differential equation $p(z) A' = q(z) A + r(z)$ has exactly one series solution with $a_0 = \alpha$.
 
@@ -77,13 +77,13 @@ Theorem B holds because $p(0) \ne 0$: each coefficient of the equation then invo
 
 ### Examples
 
-The four steps recover the central binomial coefficients, sum the squares, and meet a recurrence where uniqueness fails.
+The four steps recover the central binomial coefficients, sum the squares, and meet a recurrence where Theorem B does not apply.
 
 **Example P3.3.27 (the central binomial coefficients).** Let $a_n = \binom{2n}{n}$. Step 1: $(n+1)a_{n+1} - 2(2n+1)a_n = 0$ for $n \ge 0$. Steps 2 and 3: $\sum (n+1)a_{n+1}z^n = A'$ and $\sum (4n + 2) a_n z^n = 4zA' + 2A$. So $A' = 4zA' + 2A$, that is $(1 - 4z)A' = 2A$. Step 4: the series $S$ of Section 2.3 satisfies $S' = 2S/(1-4z)$ and $S(0) = 1$, so by Theorem B it is the generating function of the recurrence, which is the sequence of $\binom{2n}{n}$. This agrees with Section 2.3, which found $S$ from the product rule.
 
 **Example P3.3.28 (a polynomial forcing term).** Let $s_n = \sum_{k=1}^{n} k^2$. Step 1: $s_n - s_{n-1} = n^2$ for $n \ge 1$. Steps 2 and 3: $A - zA = \theta^2 \frac{1}{1-z} = \frac{z(1+z)}{(1-z)^3}$, where $\theta^2 \frac{1}{1-z}$ is the generating function of $n^2$. So $A = z(1+z)/(1-z)^4$. The coefficient of $z^n$ is $\binom{n+2}{3} + \binom{n+1}{3} = \frac{n(n+1)(2n+1)}{6}$, with the terms $0, 1, 5, 14, 30, 55, 91$.
 
-**Example P3.3.29 (derangements).** Let $D_n = n D_{n-1} + (-1)^n$ for $n \ge 1$, with $D_0 = 1$. Then $A - 1 = z(zA)' + \bigl(\frac{1}{1+z} - 1\bigr)$, that is $z^2 A' = (1 - z) A - \frac{1}{1+z}$. The coefficient of $A'$ vanishes at $z = 0$, so Theorem B does not apply, and the equation does not give the coefficients one by one in this form. The terms $1, 0, 1, 2, 9, 44, 265$ satisfy the equation up to the order $z^6$. The generating function has no simple closed form. Chapter 4 finds the exponential generating function $e^{-z}/(1-z)$ of the same numbers.
+**Example P3.3.29 (derangements).** Let $D_n = n D_{n-1} + (-1)^n$ for $n \ge 1$, with $D_0 = 1$. Then $A - 1 = z(zA)' + \bigl(\frac{1}{1+z} - 1\bigr)$, that is $z^2 A' = (1 - z) A - \frac{1}{1+z}$. The coefficient of $A'$ vanishes at $z = 0$, so Theorem B does not apply. The coefficients are still determined, but only because the coefficient of $z^n$ gives back $D_n = nD_{n-1} + (-1)^n$ (Exercise 7): the equation restates the recurrence and does not solve it. The terms $1, 0, 1, 2, 9, 44, 265$ satisfy the equation up to the order $z^6$. The generating function has no simple closed form. Chapter 4 finds the exponential generating function $e^{-z}/(1-z)$ of the same numbers.
 
 ### Exercises
 
@@ -107,4 +107,4 @@ Mathlib has the derivative of a formal power series, and the project states the 
 
 TAOCP uses the method of this section in Sections 1.2.9 and 1.2.10 for the analysis of algorithms, where a recurrence for an average cost becomes a differential equation for a generating function. The class of the sequences whose generating functions satisfy a linear differential equation with polynomial coefficients is called *holonomic* or *D-finite*. The central binomial coefficients, the Catalan numbers and every sequence of this section are in this class, and the rational series of Section 3.1 are the case where the order is $0$.
 
-The method does not always give a closed form. For $D_n$ the equation is a restatement of the recurrence, and for sequences with fast growth, such as $n!$, the series is not a useful object: the exponential generating function of Chapter 4 is the right tool.
+The method does not always give a closed form: for $D_n$ the equation only restates the recurrence, and for sequences with fast growth, such as $n!$, the series is not a useful object: the exponential generating function of Chapter 4 is the right tool.

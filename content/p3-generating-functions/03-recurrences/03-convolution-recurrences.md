@@ -24,7 +24,7 @@ Lean: Mathlib has `catalan` with `catalan_succ` and `catalan_eq_centralBinom_div
 
 **Example P3.3.32.** $C_5 = C_0C_4 + C_1C_3 + C_2C_2 + C_3C_1 + C_4C_0 = 14 + 5 + 4 + 5 + 14 = 42$.
 
-Computing $C_n$ this way takes about $n$ products for each term, so a formula is worth having. The generating function supplies it.
+Computing $C_n$ this way takes about $n$ products for each term, so a closed formula is worth having, and the generating function supplies one.
 
 **Theorem A (the Catalan numbers).** Let $C(z) = \sum C_n z^n$. Then $C = 1 + zC^2$, and
 $$C(z) = \frac{1 - \sqrt{1 - 4z}}{2z} = \frac{2}{1 + \sqrt{1 - 4z}}, \qquad C_n = \frac{1}{n+1}\binom{2n}{n},$$
@@ -38,7 +38,7 @@ The recurrence says that $C_{n+1}$ is the coefficient of $z^n$ in $C^2$, so $C$ 
 
 **Example P3.3.34.** The coefficient of $z^2$ of $\frac{1 - \sqrt{1-4z}}{2z}$ comes from the series $\sqrt{1-4z} = 1 - 2z - 2z^2 - 4z^3 - 10 z^4 - \cdots$, so $1 - \sqrt{1-4z} = 2z + 2z^2 + 4z^3 + 10z^4 + \cdots$, and division by $2z$ gives $1 + z + 2z^2 + 5z^3$.
 
-The recurrence was found for bracketed products, but the same numbers count other things, and that is why they turn up so often.
+The recurrence came from bracketed products, but the same numbers count many other objects.
 
 **Theorem B (three counts).** Each of the following counts is $C_n$:
 
