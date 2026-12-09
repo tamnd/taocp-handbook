@@ -256,7 +256,7 @@ $$n! = \lim_{m\to\infty}\frac{m^n\,m!}{(n+1)(n+2)\cdots(n+m)}.$$
 
 Node: TAXD28BRRQ · Lean: `TAOCP.S1_2_5.eq13`
 
-The idea is that $(n+m)!/m!$ is a product of $n$ factors that are each about $m$ when $m$ is large, so $(n+m)!/m! \approx m^n$ for integer $n$, and solving for $n!$ gives the form of the limit. For an integer $n \ge 0$ the product $(n+1)\cdots(n+m)$ is $(n+m)!/n!$ and the limit reduces to $n!$ by an exact calculation. For a non-integer $n$ the same formula is used as the definition, and the convergence has to be proved. Exercises 8 and 22 of the book explain why (13) is a reasonable choice.
+The quotient $(n+m)!/m!$ is a product of $n$ factors that are each about $m$ when $m$ is large, so $(n+m)!/m! \approx m^n$ for integer $n$, and solving for $n!$ gives the form of the limit. For an integer $n \ge 0$ the product $(n+1)\cdots(n+m)$ is $(n+m)!/n!$ and the limit reduces to $n!$ by an exact calculation. For a non-integer $n$ the same formula is used as the definition, and the convergence has to be proved. Exercises 8 and 22 of the book explain why (13) is a reasonable choice.
 
 For $n = 3$ the quotient is $\frac{6\,m^3}{(m+1)(m+2)(m+3)}$, which is $0.5828\cdot 6$ for $m = 10$, $0.9424\cdot 6$ for $m = 100$ and $0.9940\cdot 6$ for $m = 1000$, so it tends to $6 = 3!$. For $n = \tfrac12$ the quotient for $m = 10^5$ is $0.886224$, against $\sqrt\pi/2 = 0.886227$.
 
