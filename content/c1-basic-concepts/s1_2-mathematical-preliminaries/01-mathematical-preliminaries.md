@@ -61,7 +61,7 @@ Section 1.2 has no algorithm and no program. Of the sections it introduces, Sect
 
 ### The exercises
 
-Section 1.2 has no exercise. The advice of the page is to try a few exercises from each later section on the first reading. The exercises of Section 1.2.1 make the best start, because they train the proof of an algorithm that all later chapters use; those of Sections 1.2.3 and 1.2.4 come next, since they drill the notation, and those of Section 1.2.10 show the mathematics at work on a real running time. The tables of the later chapters of C1 give the rating and the kind of each exercise, so that the reader can pick the easy ones first.
+Section 1.2 has no exercise. The advice of the page is to try a few exercises from each later section on the first reading. The exercises of Section 1.2.1 make the best start, because they train the proof of an algorithm that all later chapters use; those of Sections 1.2.3 and 1.2.4 come next, since they drill the notation, and those of Section 1.2.10 apply the mathematics to a real running time. The tables of the later chapters of C1 give the rating and the kind of each exercise, so that the reader can pick the easy ones first.
 
 ### Lean
 
