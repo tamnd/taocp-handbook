@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- P8 Chapter 5, Colouring and planar graphs, is drafted.
 - P8 Chapter 6, Boolean functions and normal forms, is drafted.
 - P5 Chapter 7, Complex numbers and analytic functions, is drafted.
 - P6 Chapter 11, Polynomial factoring and fast multiplication, is drafted.
