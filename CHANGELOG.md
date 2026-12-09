@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- The solutions of Sections 5.4.4 to 5.5 open their paragraphs with sentences instead of labels.
 - The solutions of Sections 1.4 to 2.1 open their paragraphs with sentences instead of labels.
 - P5 Chapter 4, The gamma function and Stirling's approximation, and its solutions are rewritten in the voice of a mathematics text.
 - P1 Chapter 1, Logic and quantifiers, and its solutions are rewritten in the voice of a mathematics text.
