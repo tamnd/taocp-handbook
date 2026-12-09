@@ -29,7 +29,7 @@ $$\Pr(F_n = k) = \frac{1}{n!}\binom nk D_{n-k} = \frac1{k!}\sum_{j=0}^{n-k} \fra
 
 Lean: Mathlib counts the derangements as `card_derangements_eq_numDerangements`; the law of the number of fixed points is not stated in the project.
 
-The idea is to split the permutations with exactly $k$ fixed points by the set of fixed points. What is left is a permutation of the other $n - k$ elements with no fixed point.
+Split the permutations with exactly $k$ fixed points by the set of fixed points. What is left is a permutation of the other $n - k$ elements with no fixed point.
 
 *Proof.* A permutation with exactly $k$ fixed points determines the set $S$ of its fixed points, which has $k$ elements, and the restriction of $\sigma$ to the other $n - k$ positions is a permutation of the other $n - k$ values without fixed points. Conversely each choice of a $k$-set $S$ and a derangement of the complement gives such a permutation. So the number of permutations with $k$ fixed points is $\binom nk D_{n-k}$. With $D_{n-k} = (n-k)!\sum_{j=0}^{n-k}\frac{(-1)^j}{j!}$ and $\binom nk (n-k)! = \frac{n!}{k!}$, dividing by $n!$ gives the second form. $\square$
 

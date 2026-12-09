@@ -43,7 +43,7 @@ The covariances are exactly what the variance of a sum needs.
 $$\mathrm{Var}[X_1 + \cdots + X_n] = \sum_{i} \mathrm{Var}[X_i] + 2 \sum_{i < j} \mathrm{Cov}[X_i, X_j].$$
 If the variables are pairwise independent, the covariances are $0$, and the variance of the sum is the sum of the variances.
 
-*Proof.* The idea is to centre every variable first, so that the variance of the sum is the mean of a square. Let $Y_i = X_i - \mathrm{E}[X_i]$. The mean of $\sum Y_i$ is $0$, so the variance of $\sum X_i$ is $\mathrm{E}[(\sum Y_i)^2] = \sum_i \mathrm{E}[Y_i^2] + 2 \sum_{i < j} \mathrm{E}[Y_i Y_j]$. The term $\mathrm{E}[Y_i^2]$ is $\mathrm{Var}[X_i]$. The term $\mathrm{E}[Y_i Y_j] = \mathrm{E}[X_i X_j] - \mathrm{E}[X_i] \mathrm{E}[X_j]$ is the covariance. For independent $X_i, X_j$ it is $0$ by Theorem P4.3.27. $\square$
+*Proof.* Centre every variable first, so that the variance of the sum is the mean of a square. Let $Y_i = X_i - \mathrm{E}[X_i]$. The mean of $\sum Y_i$ is $0$, so the variance of $\sum X_i$ is $\mathrm{E}[(\sum Y_i)^2] = \sum_i \mathrm{E}[Y_i^2] + 2 \sum_{i < j} \mathrm{E}[Y_i Y_j]$. The term $\mathrm{E}[Y_i^2]$ is $\mathrm{Var}[X_i]$. The term $\mathrm{E}[Y_i Y_j] = \mathrm{E}[X_i X_j] - \mathrm{E}[X_i] \mathrm{E}[X_j]$ is the covariance. For independent $X_i, X_j$ it is $0$ by Theorem P4.3.27. $\square$
 
 Lean: Mathlib proves the case of two independent variables as `ProbabilityTheory.IndepFun.variance_add` (proved in Mathlib).
 

@@ -34,7 +34,7 @@ The mean of $T_A$ is a sum over all times, but each step can be handled by looki
 3. the numbers $h(s) = E_s[T_A]$ are the only solution of
 $$h(s) = 0 \ (s \in A), \qquad h(s) = 1 + \sum_{t} P(s,t) \, h(t) \ (s \notin A).$$
 
-*Proof.* The idea is that if $A$ can always be reached within $m$ steps with some fixed positive probability, then the chance of still waiting after $jm$ steps shrinks like a geometric sequence. A shortest path from $s \notin A$ to $A$ visits distinct states, so it has fewer than $m$ steps, and it has positive probability. Let $c$ be the least of these probabilities over the finitely many $s \notin A$. Then $\Pr_s(T_A \le m) \ge c$ for every $s \notin A$. Put $a_n(s) = \Pr_s(T_A > n) = \sum_{t \notin A} Q^n(s,t)$. Since $Q^{n+m} = Q^n Q^m$,
+*Proof.* If $A$ can always be reached within $m$ steps with some fixed positive probability, then the chance of still waiting after $jm$ steps shrinks like a geometric sequence. A shortest path from $s \notin A$ to $A$ visits distinct states, so it has fewer than $m$ steps, and it has positive probability. Let $c$ be the least of these probabilities over the finitely many $s \notin A$. Then $\Pr_s(T_A \le m) \ge c$ for every $s \notin A$. Put $a_n(s) = \Pr_s(T_A > n) = \sum_{t \notin A} Q^n(s,t)$. Since $Q^{n+m} = Q^n Q^m$,
 $$a_{n+m}(s) = \sum_{t \notin A} Q^n(s,t) \, a_m(t) \le (1 - c) \, a_n(s).$$
 So $a_{jm}(s) \le (1-c)^j$, and since $a_n(s)$ does not increase with $n$, $a_n(s) \le (1-c)^{\lfloor n/m \rfloor}$. Summing, $E_s[T_A] \le m \sum_j (1-c)^j = m/c$. This is part 1.
 
@@ -89,7 +89,7 @@ The path walk is the cost model of a well known algorithm. A formula in which ev
 
 **Theorem P4.9.41 (the cost of the walk for two-literal clauses).** If the formula is satisfiable, then the expected number of flips of the walk is at most $n^2$, from every starting assignment.
 
-*Proof.* Fix a satisfying assignment $a^*$. The plan is to compare the walk with the walk on a path: the number $k(x)$ of variables on which $x$ and $a^*$ agree moves up with probability at least $\frac12$, and the function $n^2 - k^2$ of the path walk is large enough to bound the time.
+*Proof.* Fix a satisfying assignment $a^*$ and compare the walk with the walk on a path: the number $k(x)$ of variables on which $x$ and $a^*$ agree moves up with probability at least $\frac12$, and the function $n^2 - k^2$ of the path walk is large enough to bound the time.
 
 Let $g(x) = n^2 - k(x)^2 \ge 0$. Take an assignment $x$ that is not satisfying, so $k(x) < n$, and let $u$ be the false clause chosen at $x$. The assignment $a^*$ satisfies $u$ and $x$ does not, so some literal of $u$ is true under $a^*$ and false under $x$, and the variable of that literal has different values in $x$ and $a^*$. The walk picks that literal with probability at least $\frac12$, and flipping the variable raises $k$ by $1$. Any other flip lowers $k$ by $1$. Write $k = k(x)$ and let $p_x \ge \frac12$ be the probability that $k$ goes up. If $k = 0$ every variable disagrees, so $p_x = 1$, and the next value of $g$ is $g(1) = n^2 - 1 = g(x) - 1$. If $k \ge 1$, the mean of $g$ after one step is $p_x g(k+1) + (1 - p_x) g(k-1)$, where $g$ is now read as a function of $k$. Since $g(k+1) \le g(k-1)$ and $p_x \ge \frac12$, this is at most $\frac12 (g(k+1) + g(k-1)) = n^2 - k^2 - 1 = g(x) - 1$. In both cases, because $g \ge 0$ also at the satisfying assignments,
 $$g(x) \ge 1 + \sum_y P(x,y) \, g(y) \ge 1 + \sum_{y \notin A} Q(x,y) \, g(y) \quad (x \notin A).$$
@@ -109,7 +109,7 @@ Theorem P4.9.29 is the one proof that all the results of the section use. Its co
 
 **Example P4.9.44 (restarting the walk).** For the two-literal walk, Markov's inequality (Theorem P4.3.56) with the mean at most $n^2$ gives $\Pr_x(T_A \ge 2 n^2) \le \frac12$ for every starting $x$. For $n = 10$, the probability that the walk has not found a solution after $200$ flips is at most $\frac12$, and if it is restarted from its current state, which Theorem P4.9.41 allows because its bound holds from every state, the probability of failing after $200 j$ flips is at most $2^{-j}$.
 
-**Example P4.9.45 (expected visits).** For the fair gambler's ruin with $N = 4$ the matrix $Q$ on the states $1, 2, 3$ has $\frac12$ in the entries next to the diagonal, and $(I - Q)^{-1}$ has the rows $\left(\frac32, 1, \frac12\right)$, $(1, 2, 1)$, $\left(\frac12, 1, \frac32\right)$. From capital $2$ the game visits state $2$ twice on average, including the first visit, and visits $1$ and $3$ once each. The row sum $4 = 2 \cdot 2$ is $D(2)$.
+**Example P4.9.45 (expected visits).** For the fair gambler's ruin with $N = 4$ the matrix $Q$ on the states $1, 2, 3$ has $\frac12$ in the entries next to the diagonal, and $(I - Q)^{-1}$ has rows $\left(\frac32, 1, \frac12\right)$, $(1, 2, 1)$, $\left(\frac12, 1, \frac32\right)$. From capital $2$ the game visits state $2$ twice on average, including the first visit, and visits $1$ and $3$ once each. The row sum $4 = 2 \cdot 2$ is $D(2)$.
 
 ### Exercises
 

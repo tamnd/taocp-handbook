@@ -16,6 +16,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P4 Chapter 4, Generating functions in probability, and its solutions are rewritten in the voice of a mathematics text.
 - Volume 1 Chapter 1 states its ideas directly, without stock openers and straw-man contrasts.
 - Chapters 2 to 4 state their ideas directly, without stock openers and straw-man contrasts.
+- Parts 4 and 7 state their ideas directly, without stock openers and straw-man contrasts.
 
 ## v0.0.19 - 2026-12-09
 

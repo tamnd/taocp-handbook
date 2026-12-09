@@ -96,7 +96,7 @@ Here $\text{LAST}$ is the address of the last node of the pool. Free is the same
 
 **Theorem P7.7.64 (the lazy pool is exact).** The lazy pool returns the nodes of the pool in a valid way, and an overflow occurs only if all $N$ nodes are in use.
 
-*Proof.* The idea is to sort the nodes into three kinds by address and by membership in the available list, and to check that each operation keeps the sorting. At each moment each node of the pool is of one of three kinds. A node with an address $a \ge \text{POOLMAX}$ was never used. A node with $a < \text{POOLMAX}$ that is on the available list is free. A node with $a < \text{POOLMAX}$ that is not on the list is in use. The allocation takes from the available list first and then from the never used nodes, and it moves $\text{POOLMAX}$ past the node that it takes; a free moves a node from the third kind to the second. So the three kinds stay as described. An overflow occurs when $\text{AVAIL} = \Lambda$ and $\text{POOLMAX} > \text{LAST}$. Then no node is free and no node is never used, so all $N$ nodes are in use. $\square$
+*Proof.* Sort the nodes into three kinds by address and by membership in the available list, and check that each operation keeps the sorting. At each moment each node of the pool is of one of three kinds. A node with an address $a \ge \text{POOLMAX}$ was never used. A node with $a < \text{POOLMAX}$ that is on the available list is free. A node with $a < \text{POOLMAX}$ that is not on the list is in use. The allocation takes from the available list first and then from the never used nodes, and it moves $\text{POOLMAX}$ past the node that it takes; a free moves a node from the third kind to the second. So the three kinds stay as described. An overflow occurs when $\text{AVAIL} = \Lambda$ and $\text{POOLMAX} > \text{LAST}$. Then no node is free and no node is never used, so all $N$ nodes are in use. $\square$
 
 ### Examples
 
@@ -121,7 +121,7 @@ The count of free nodes is $6 - 4 + 3 = 5$ at the end, as the theorem says, with
 
 ### Exercises
 
-Start with the hand computations, Exercises 1, 2, 4, 7, 10 and 11; the last three show the errors of a program at work. Exercises 3, 5, 6 and 12 test the proofs, Exercises 8, 9 and 13 ask what a program may assume about the order of the available list, and Exercises 14 to 16 lead to costs.
+Start with the hand computations, Exercises 1, 2, 4, 7, 10 and 11; the last three show the errors that a program can make. Exercises 3, 5, 6 and 12 test the proofs, Exercises 8, 9 and 13 ask what a program may assume about the order of the available list, and Exercises 14 to 16 lead to costs.
 
 1. [10] Give the available space list of the pool $2, 4, 6, 8, 10, 12$ after four allocations.
 2. [10] Run the sequence allocate, allocate, free(first), allocate on the pool of six nodes. Give the three results and the list after each step.

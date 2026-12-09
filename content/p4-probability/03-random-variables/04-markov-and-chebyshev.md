@@ -17,7 +17,7 @@ Often only the mean and the variance of a cost are known, and the question is ho
 
 **Theorem P4.3.56 (Markov).** Let $X \ge 0$ be a random variable and let $a > 0$. Then $\Pr(X \ge a) \le \dfrac{\mathrm{E}[X]}{a}$.
 
-*Proof.* The idea is to put below $X$ a variable whose mean is $a$ times the probability in question. At each outcome, $a [X \ge a] \le X$: if $X < a$ the left side is $0$ and $X \ge 0$, and if $X \ge a$ the left side is $a \le X$. Take the mean of both sides. By monotonicity (Theorem P4.3.24) and linearity, $a \Pr(X \ge a) \le \mathrm{E}[X]$. $\square$
+*Proof.* Put below $X$ a variable whose mean is $a$ times the probability in question. At each outcome, $a [X \ge a] \le X$: if $X < a$ the left side is $0$ and $X \ge 0$, and if $X \ge a$ the left side is $a \le X$. Take the mean of both sides. By monotonicity (Theorem P4.3.24) and linearity, $a \Pr(X \ge a) \le \mathrm{E}[X]$. $\square$
 
 Lean: Mathlib proves the form $\varepsilon \cdot \mu\{ \varepsilon \le f \} \le \int f$ for a nonnegative integrable $f$ as `MeasureTheory.mul_meas_ge_le_integral_of_nonneg` (proved in Mathlib).
 

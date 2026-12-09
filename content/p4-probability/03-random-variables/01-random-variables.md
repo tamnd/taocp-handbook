@@ -59,7 +59,7 @@ Independence is a property of cells, so it should survive any recoding of the va
 
 **Theorem P4.3.14 (functions of independent variables).** If $X$ and $Y$ are independent, then $f(X)$ and $g(Y)$ are independent for all functions $f$ and $g$.
 
-*Proof.* The idea is that a function merges cells, and merging cells that multiply gives cells that multiply. For numbers $c$ and $e$, the event $\{f(X) = c\}$ is the disjoint union of the events $\{X = a\}$ over the $a$ with $f(a) = c$, and the same holds for $g(Y)$ with $e$. So $\Pr(f(X) = c, g(Y) = e) = \sum_{a, b} \Pr(X = a, Y = b)$ over the pairs with $f(a) = c$ and $g(b) = e$. By independence each term is $\Pr(X = a) \Pr(Y = b)$, and the double sum factors into $\Pr(f(X) = c) \Pr(g(Y) = e)$. $\square$
+*Proof.* A function merges cells, and merging cells that multiply gives cells that multiply. For numbers $c$ and $e$, the event $\{f(X) = c\}$ is the disjoint union of the events $\{X = a\}$ over the $a$ with $f(a) = c$, and the same holds for $g(Y)$ with $e$. So $\Pr(f(X) = c, g(Y) = e) = \sum_{a, b} \Pr(X = a, Y = b)$ over the pairs with $f(a) = c$ and $g(b) = e$. By independence each term is $\Pr(X = a) \Pr(Y = b)$, and the double sum factors into $\Pr(f(X) = c) \Pr(g(Y) = e)$. $\square$
 
 **Example P4.3.15.** The indicator of "the red die is even" is a function of $R$, and the indicator of "the blue die is odd" is a function of $B$. Since $R$ and $B$ are independent, the two indicators are independent. Each has the value $1$ with probability $\frac12$, and both have the value $1$ with probability $\frac14$.
 

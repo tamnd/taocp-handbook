@@ -32,7 +32,7 @@ with $p_{n-1}(-1) = 0$. So the number of permutations with $k$ descents is $A(n,
 
 Lean: the project defines the Eulerian number as the number of permutations of `Fin n` with $k$ descents, as `TAOCP.S5_1_3.eulerian`, and proves the symmetry `TAOCP.S5_1_3.eulerian_symm` and the row sum `TAOCP.S5_1_3.sum_eulerian`; the recurrence is stated there as a proposition and not proved.
 
-The idea is the one of Theorem P2.8.47, in the language of a random experiment: a uniform permutation of $n$ keys can be made by taking a uniform permutation of $n - 1$ keys and putting the new largest key in one of the $n$ gaps, chosen uniformly and independently. Then only the number of gaps of each kind matters.
+The argument is that of Theorem P2.8.47, in the language of a random experiment: a uniform permutation of $n$ keys can be made by taking a uniform permutation of $n - 1$ keys and putting the new largest key in one of the $n$ gaps, chosen uniformly and independently. Then only the number of gaps of each kind matters.
 
 *Proof.* Every permutation $\sigma$ of $\{1, \dots, n\}$ arises exactly once from a permutation $b$ of $\{1, \dots, n-1\}$ (delete the entry $n$) and a gap, one of the $n$ places before $b_1$, between two neighbours, or after $b_{n-1}$ (the place where $n$ stood). So the pairs (permutation, gap) correspond one to one to the permutations of $n$ keys, and if $b$ and the gap are uniform and independent then $\sigma$ is uniform. Suppose $b$ has $j$ descents, and so $n - 2 - j$ ascents. Put $n$ in a gap and see how the number of descents changes.
 

@@ -26,7 +26,7 @@ When the space is uniform, the definition reduces to $\Pr(A \mid B) = |A \cap B|
 
 **Theorem P4.2.4 (the conditional space).** Let $\Pr(B) > 0$. The numbers $\Pr_B(\omega) = \Pr(\{\omega\} \mid B)$ are the weights of a probability space on $B$. For every event $A$, the sum of $\Pr_B(\omega)$ over $\omega \in A \cap B$ is $\Pr(A \mid B)$. So all rules of Chapter 1 hold for $\Pr(\cdot \mid B)$.
 
-The idea is to divide every weight in $B$ by $\Pr(B)$: all ratios stay and the total becomes $1$.
+Divide every weight in $B$ by $\Pr(B)$: all ratios stay and the total becomes $1$.
 
 *Proof.* For $\omega \in B$ the weight is $\Pr_B(\omega) = \Pr(\omega) / \Pr(B)$, which is not negative, and the sum over $\omega \in B$ is $\Pr(B) / \Pr(B) = 1$. So the weights define a probability space on $B$. For an event $A$, the sum of $\Pr(\omega) / \Pr(B)$ over $\omega \in A \cap B$ is $\Pr(A \cap B) / \Pr(B)$, which is $\Pr(A \mid B)$. Finally a function that is defined by weights on a finite set obeys the rules of probability, so $\Pr(\overline{A} \mid B) = 1 - \Pr(A \mid B)$, and $\Pr(A \cup C \mid B) = \Pr(A \mid B) + \Pr(C \mid B) - \Pr(A \cap C \mid B)$. $\square$
 
@@ -56,7 +56,7 @@ $$\Pr(A) = \sum_{i=1}^{m} \Pr(B_i) \Pr(A \mid B_i).$$
 If $\Pr(A) > 0$, then for each $i$
 $$\Pr(B_i \mid A) = \frac{\Pr(B_i) \Pr(A \mid B_i)}{\sum_{j} \Pr(B_j) \Pr(A \mid B_j)}.$$
 
-The idea is to cut $A$ into the pieces $A \cap B_i$, one for each case, and to price each piece by the product $\Pr(B_i) \Pr(A \mid B_i)$.
+Cut $A$ into the pieces $A \cap B_i$, one for each case, and price each piece by the product $\Pr(B_i) \Pr(A \mid B_i)$.
 
 *Proof.* The events $A \cap B_i$ are disjoint and their union is $A$, so $\Pr(A) = \sum_i \Pr(A \cap B_i)$. By the definition, $\Pr(A \cap B_i) = \Pr(B_i) \Pr(A \mid B_i)$, and this is the first formula. For the second, $\Pr(B_i \mid A) = \Pr(A \cap B_i) / \Pr(A)$. The numerator is $\Pr(B_i) \Pr(A \mid B_i)$, and the first formula gives the denominator. $\square$
 

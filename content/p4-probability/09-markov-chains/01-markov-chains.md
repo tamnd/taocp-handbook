@@ -35,7 +35,7 @@ The Markov property says that the past enters only through the present. It follo
 2. $\Pr(X_n = t) = (\mu_0 P^n)(t)$ for every $t$.
 3. If $\Pr(X_n = s) > 0$ and $k \ge 0$, then $\Pr(X_{n+k} = t \mid X_n = s) = P^k(s,t)$.
 
-*Proof.* The idea is that summing the weight of a path over its free coordinates is exactly the expansion of a matrix product. For part 1 the conditional probability is a ratio of weights. The numerator is the weight of $(s_0, \dots, s_n, t)$ and the denominator is the weight of $(s_0, \dots, s_n)$, so the ratio is the extra factor $P(s_n, t)$. For part 2, add the weights of all paths that end in $t$:
+*Proof.* Summing the weight of a path over its free coordinates is exactly the expansion of a matrix product. For part 1 the conditional probability is a ratio of weights. The numerator is the weight of $(s_0, \dots, s_n, t)$ and the denominator is the weight of $(s_0, \dots, s_n)$, so the ratio is the extra factor $P(s_n, t)$. For part 2, add the weights of all paths that end in $t$:
 $$\Pr(X_n = t) = \sum_{s_0, \dots, s_{n-1}} \mu_0(s_0) P(s_0, s_1) \cdots P(s_{n-1}, t).$$
 Summing over $s_0$ first gives the row vector $\mu_0 P$, then summing over $s_1$ gives $\mu_0 P^2$, and the last sum gives $\mu_0 P^n$. For part 3, the paths with $X_n = s$ and $X_{n+k} = t$ have weights that split into a part up to time $n$ and a part after it. The first parts add up to $\Pr(X_n = s)$, and the second parts add up to $\sum P(s, s_{n+1}) \cdots P(s_{n+k-1}, t) = P^k(s,t)$. So $\Pr(X_n = s, X_{n+k} = t) = \Pr(X_n = s) P^k(s,t)$, and dividing by $\Pr(X_n = s)$ gives the claim. $\square$
 
@@ -89,7 +89,7 @@ Halve both sides. $\square$
 $$\|\mu_0 P^n - \pi\| \le c^{\lfloor n/k \rfloor}.$$
 In particular $\Pr(X_n = t) \to \pi(t)$ for every start.
 
-*Proof.* The idea is to apply Lemma P4.9.14 to the matrix $P^k$ and use that a further step of $P$ never moves two distributions apart. Write $n = jk + r$ with $0 \le r < k$. Then $P^n = (P^k)^j P^r$. Applying Lemma P4.9.14 $j$ times with $R = P^k$ and once more with $R = P^r$ and $\delta = 0$ gives, for any two distributions,
+*Proof.* Apply Lemma P4.9.14 to the matrix $P^k$ and use that a further step of $P$ never moves two distributions apart. Write $n = jk + r$ with $0 \le r < k$. Then $P^n = (P^k)^j P^r$. Applying Lemma P4.9.14 $j$ times with $R = P^k$ and once more with $R = P^r$ and $\delta = 0$ gives, for any two distributions,
 $$\|\mu P^n - \nu P^n\| \le c^j \|\mu - \nu\| \le c^j.$$
 Since $0 < m \delta \le \sum_t P^k(s,t) = 1$, the factor satisfies $0 \le c < 1$. Take $\nu = \mu P$: the distances $\|\mu P^n - \mu P^{n+1}\|$ are at most $c^{\lfloor n/k \rfloor}$, a series with finite sum. So for each $t$ the numbers $(\mu P^n)(t)$ form a Cauchy sequence, and there is a limit $\pi(t)$. The limit is a distribution, and $\pi P = \lim \mu P^{n+1} = \pi$. If $\rho$ is any stationary distribution, then $\rho = \rho P^n \to \pi$, so $\rho = \pi$, which is the uniqueness. Finally $\pi = \pi P^k$ gives $\pi(t) = \sum_s \pi(s) P^k(s,t) \ge \delta \sum_s \pi(s) = \delta > 0$. The bound is the displayed estimate with $\nu = \pi$, since $\pi P^n = \pi$. $\square$
 
@@ -105,7 +105,7 @@ Theorem P4.9.15 identifies the long run law of a chain but not yet the probabili
 
 **Definition P4.9.18 (gambler's ruin).** Fix an integer $N \ge 2$ and $0 < p < 1$, and put $q = 1 - p$. The gambler's ruin chain has states $0, 1, \dots, N$ and the transition matrix with $P(0,0) = P(N,N) = 1$ and, for $0 < i < N$, $P(i, i+1) = p$ and $P(i, i-1) = q$, all other entries $0$. The capital is $i$, each round wins a unit with probability $p$ and loses one with probability $q$, and the states $0$ and $N$ are absorbing.
 
-**Example P4.9.19 (a fair game).** For $p = q = \frac12$ and $N = 4$, the rows of $P$ for states $1, 2, 3$ have the entries $\frac12$ on both sides of the diagonal. The gambler with capital $2$ reaches $4$ in two rounds with probability $\frac14$.
+**Example P4.9.19 (a fair game).** For $p = q = \frac12$ and $N = 4$, the rows of $P$ for states $1, 2, 3$ have entries $\frac12$ on both sides of the diagonal. The gambler with capital $2$ reaches $4$ in two rounds with probability $\frac14$.
 
 **Example P4.9.20 (an unfair game).** For $p = \frac35$ and $N = 10$ the gambler wins a round more often than not. Starting with capital $5$, the next two rounds both win with probability $\frac9{25}$.
 

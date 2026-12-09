@@ -158,7 +158,7 @@ theorem sumProg_correct (n : Int) (fuel : Nat) (s' : St) (h0 : 0 ≤ n)
     rw [h1, h6]
 ```
 
-The idea is to run the two assignments, which establish the invariant, and then apply the loop rule; when the loop ends, the false test and the bound $i \le n$ force $i = n$.
+Run the two assignments, which establish the invariant, and then apply the loop rule; when the loop ends, the false test and the bound $i \le n$ force $i = n$.
 
 *Proof.* With fuel $0$, $1$ or $2$ the program returns `none` before the loop, so the hypothesis is false. With fuel $k + 3$, the two assignments run and leave the state `i = 0`, `s = 0`, `n` unchanged. This state satisfies `SumInv n` because $0 = 0 \cdot 1$, $0 \le 0 \le n$ and `n` is `n`. The loop rule with the invariant `SumInv n` gives `SumInv n s'` and a false test in `s'`, that is $\neg (i < n)$. With $i \le n$ from the invariant this gives $i = n$. Then $2s = i(i+1) = n(n+1)$. $\blacksquare$
 
@@ -166,7 +166,7 @@ The theorem has the hypothesis $n \ge 0$. For $n = -3$ the loop does not run, an
 
 ### Examples
 
-A run shows the invariant at work. Take $n = 4$. The values of `(i, s)` at the head of the loop are $(0,0), (1,1), (2,3), (3,6), (4,10)$. The check $2s = i(i+1)$ gives $0 = 0$, $2 = 2$, $6 = 6$, $12 = 12$ and $20 = 20$. The last state has $i = n = 4$ and $2s = 20 = 4 \cdot 5$.
+Take $n = 4$. The values of `(i, s)` at the head of the loop are $(0,0), (1,1), (2,3), (3,6), (4,10)$. The check $2s = i(i+1)$ gives $0 = 0$, $2 = 2$, $6 = 6$, $12 = 12$ and $20 = 20$. The last state has $i = n = 4$ and $2s = 20 = 4 \cdot 5$.
 
 A test is not a proof. A test by `#eval` for $n = 0, \dots, 100$ of the claim of the theorem can pass, and it still proves nothing for $n = 101$. The proof by the loop rule covers all $n$ at once.
 

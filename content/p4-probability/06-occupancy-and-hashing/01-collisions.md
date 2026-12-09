@@ -123,7 +123,7 @@ The proofs of this section use one idea in two forms. A count over bins or pairs
 | $1000$ | $38$ | $37.233$ | $(36.233, 39.233)$ |
 | $10^6$ | $1178$ | $1177.41$ | $(1176.41, 1179.41)$ |
 
-The exact product puts $n_m$ in the window for every $m$ from $1$ to $20000$ (in exact fractions up to $m = 400$, and with floating point logarithms beyond), as the theorem says it must. The difference $n_m - \alpha$ is $1.226$ for $m = 100$ and $0.59$ for $m = 10^6$. It does not settle, because $n_m$ jumps by one each time the real root passes an integer.
+The exact product puts $n_m$ in the window for every $m$ from $1$ to $20000$ (in exact fractions up to $m = 400$, and with floating point logarithms beyond), as Theorem P4.6.9 predicts. The difference $n_m - \alpha$ is $1.226$ for $m = 100$ and $0.59$ for $m = 10^6$. It does not settle, because $n_m$ jumps by one each time the real root passes an integer.
 
 **Example P4.6.17 (a table of $2^{32}$ values).** For $m = 2^{32}$ the threshold is $n_m = 77164$, from a floating point sum of logarithms, and $\alpha = 77162.74$. A hash function with $32$ bits of output has a collision with probability more than $\frac12$ among $77164$ random keys, which is about one key for every $56000$ values of the range: thirty-two bits are far too few to name a few hundred thousand objects without a clash.
 

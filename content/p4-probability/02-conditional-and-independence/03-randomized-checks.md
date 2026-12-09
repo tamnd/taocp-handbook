@@ -29,7 +29,7 @@ The matrix check below has the same bound for every input. It reduces to one row
 
 **Lemma P4.2.35 (a nonzero row).** Let $d = (d_1, \dots, d_n)$ be a row of integers and not all zero. Let $x$ be a uniform vector in $\{0, 1\}^n$. Then $\Pr(d_1 x_1 + \cdots + d_n x_n = 0) \le \frac12$.
 
-*Proof.* The idea is that flipping a coordinate with $d_j \ne 0$ changes the sum, so a vector and its partner cannot both give $0$. Choose an index $j$ with $d_j \ne 0$. Pair each vector $x$ with the vector $x'$ that differs from $x$ only in the position $j$. The pairs, of two members each, cover all $2^n$ vectors. The sums $d \cdot x$ and $d \cdot x'$ differ by $\pm d_j \ne 0$, so at most one of them is $0$. So at most half of the vectors give the sum $0$. $\square$
+*Proof.* Flipping a coordinate with $d_j \ne 0$ changes the sum, so a vector and its partner cannot both give $0$. Choose an index $j$ with $d_j \ne 0$. Pair each vector $x$ with the vector $x'$ that differs from $x$ only in the position $j$. The pairs, of two members each, cover all $2^n$ vectors. The sums $d \cdot x$ and $d \cdot x'$ differ by $\pm d_j \ne 0$, so at most one of them is $0$. So at most half of the vectors give the sum $0$. $\square$
 
 **Theorem P4.2.36 (the check of a matrix product).** Let $A$, $B$, $C$ be $n \times n$ integer matrices with $AB \ne C$. Let $x$ be a uniform vector in $\{0, 1\}^n$. Then $\Pr(A(Bx) = Cx) \le \frac12$. If $AB = C$, the equation holds for every $x$.
 

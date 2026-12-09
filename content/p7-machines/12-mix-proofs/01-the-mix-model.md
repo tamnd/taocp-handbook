@@ -67,7 +67,7 @@ The time of `HLT` is $1$ in the model. The table of the book gives $10$ to the w
 
 ### Examples
 
-To see the step function at work, read one step by hand. Let `s.pc = 3002`, let the cell $3002$ hold `LDA 1000,1` and let rI1 be $7$. The step reads the word, decodes it to $c = 8$, $f = 5$, address $1000$, index $1$. It adds $2$ to the time and sets `pc` to $3003$. The address is $M = 1000 + 7 = 1007$, so rA gets the word of the cell $1007$. If rI1 were $3000$, then $M = 4000$ is not a cell, and the step returns the status `fault .address`, with the time already increased by $2$ and with `pc = 3003`.
+Read one step by hand. Let `s.pc = 3002`, let the cell $3002$ hold `LDA 1000,1` and let rI1 be $7$. The step reads the word, decodes it to $c = 8$, $f = 5$, address $1000$, index $1$. It adds $2$ to the time and sets `pc` to $3003$. The address is $M = 1000 + 7 = 1007$, so rA gets the word of the cell $1007$. If rI1 were $3000$, then $M = 4000$ is not a cell, and the step returns the status `fault .address`, with the time already increased by $2$ and with `pc = 3003`.
 
 A run can end in a fault in the same way, and then it cannot go on. The memory has the word `LDA 4000` at the cell $0$ and `pc = 0`. One step gives `fault .address`. The project has this as an example with `decide +kernel`. The status is then not `running`, so every later step leaves the state alone.
 
