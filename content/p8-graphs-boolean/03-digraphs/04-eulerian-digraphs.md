@@ -14,7 +14,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-For a graph, an Euler circuit exists when every degree is even; for a digraph the condition is a balance: a circuit enters each vertex as often as it leaves it. Balance settles whether a circuit exists. How many there are is a deeper question, and its answer ties this section to the last one: the number of Euler circuits is a product of the number of oriented trees and some factorials, so the matrix-tree theorem counts circuits. Applied to the digraph of words of a fixed length, the count gives the cycles of de Bruijn.
+Section 1.4 showed that a graph whose edges lie in one component has an Euler circuit exactly when every degree is even. For a digraph the condition is a balance: a circuit enters each vertex as often as it leaves it. How many circuits there are is a deeper question, and its answer ties this section to the last one: the number of Euler circuits is a product of the number of oriented trees and some factorials, so the matrix-tree theorem counts circuits. Applied to the digraph of words of a fixed length, the count gives the cycles of de Bruijn.
 
 **Definition P8.3.90 (Euler circuit).** An *Euler circuit* of a digraph is a closed directed walk that uses each arc exactly once. Two circuits are the same if one is a rotation of the other, that is, if they have the same cyclic sequence of arcs. Parallel arcs are different arcs. Let $\mathrm{ec}(G)$ be the number of Euler circuits of $G$.
 
@@ -45,7 +45,7 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.3.95.** The digraph with the arcs $1\to2$, $1\to3$, $2\to3$ is weakly connected and not strongly connected, and it is not balanced, so balance cannot be dropped either.
 
-The count also needs a first in-tree, so that the formula is not a product with a zero factor.
+The count will be a number of in-trees times factorials, so it is positive only if an in-tree exists, and strong connection provides one.
 
 **Lemma P8.3.96 (in-trees exist).** Let $G$ be strongly connected and let $w$ be a vertex. Then $G$ has a spanning in-tree with root $w$.
 
@@ -65,17 +65,17 @@ Lean: not yet stated in Mathlib.
 
 ### Proof
 
-Euler circuits correspond to pairs: an in-tree, and an order of the out-arcs at each vertex. The last arc by which a circuit leaves each vertex other than the root forms the in-tree, and conversely an in-tree with such orders tells which arc to take next. The proof builds the two maps in turn and then counts.
+Euler circuits correspond to pairs: an in-tree, and an order of the out-arcs at each vertex. The last arc by which a circuit leaves each vertex other than the root forms the in-tree, and conversely an in-tree with such orders tells which arc to take next.
 
 *Proof of Theorem P8.3.99.* Fix an arc $e_0$ with the tail $w$. Each Euler circuit has one rotation that starts with $e_0$, so $\mathrm{ec}(G)$ is the number of arc sequences $e_0, e_1, \dots, e_{m-1}$ that are closed directed walks using each arc once. Such a walk starts and ends at $w$. For a vertex $v$, the *exit order* of the walk at $v$ is the list of the arcs with the tail $v$ in the order in which the walk uses them. For $v = w$ it starts with $e_0$.
 
-Step 1, from a walk to a pair. Let $a_v$ be, for $v \ne w$, the last arc of the exit order at $v$. The arcs $a_v$ form a spanning in-tree with root $w$, as follows. Let $s_v$ be the time of the last exit from $v$, that is, the step that uses $a_v$. Let $u$ be the head of $a_v$. If $u \ne w$, the walk is at $u$ after the step $s_v$ and ends at $w \ne u$, so it leaves $u$ later, and $s_u > s_v$. So along $v, u, \dots$ the times strictly increase, the chain cannot repeat a vertex, and it ends at the only vertex without a chosen arc, which is $w$. So each $v$ reaches $w$ along the arcs $a_v$, and these arcs form an in-tree. The exit order at $v \ne w$ has the tree arc last. The other $d(v) - 1$ arcs are in any order, and at $w$ the arcs other than $e_0$ are in any order after $e_0$.
+To pass from the walk to a pair, let $a_v$ be, for $v \ne w$, the last arc of the exit order at $v$. The arcs $a_v$ form a spanning in-tree with root $w$, as follows. Let $s_v$ be the time of the last exit from $v$, that is, the step that uses $a_v$. Let $u$ be the head of $a_v$. If $u \ne w$, the walk is at $u$ after the step $s_v$ and ends at $w \ne u$, so it leaves $u$ later, and $s_u > s_v$. So along $v, u, \dots$ the times strictly increase, the chain cannot repeat a vertex, and it ends at the only vertex without a chosen arc, which is $w$. So each $v$ reaches $w$ along the arcs $a_v$, and these arcs form an in-tree. The exit order at $v \ne w$ has the tree arc last. The other $d(v) - 1$ arcs are in any order, and at $w$ the arcs other than $e_0$ are in any order after $e_0$.
 
-Step 2, from a pair to a walk. Let $T$ be a spanning in-tree with root $w$, and give each vertex an order of its out-arcs, with $e_0$ first at $w$ and the tree arc last at each $v \ne w$. Start at $w$ and repeat: at the current vertex, take the first out-arc that is not yet used, in its order, and move along it. Stop when no such arc exists. Suppose that the walk is stuck at $v \ne w$. Then it has entered $v$ one more time than it left it, so the number of entries is at most $d^-(v) = d^+(v)$ and the number of exits is at most $d^+(v) - 1$, which leaves an unused out-arc. So the walk stops only at $w$, and then all out-arcs of $w$ are used. Since the walk starts and ends at $w$ it entered $w$ as often as it left it, that is $d^+(w) = d^-(w)$ times, so all arcs into $w$ are used.
+To pass from a pair to a walk, let $T$ be a spanning in-tree with root $w$, and give each vertex an order of its out-arcs, with $e_0$ first at $w$ and the tree arc last at each $v \ne w$. Start at $w$ and repeat: at the current vertex, take the first out-arc that is not yet used, in its order, and move along it. Stop when no such arc exists. Suppose that the walk is stuck at $v \ne w$. Then it has entered $v$ one more time than it left it, so the number of entries is at most $d^-(v) = d^+(v)$ and the number of exits is at most $d^+(v) - 1$, which leaves an unused out-arc. So the walk stops only at $w$, and then all out-arcs of $w$ are used. Since the walk starts and ends at $w$ it entered $w$ as often as it left it, that is $d^+(w) = d^-(w)$ times, so all arcs into $w$ are used.
 
 The claim is that all arcs are used. Suppose that a vertex has an unused out-arc, and choose such a vertex $v$. It is not $w$. In its exit order the tree arc is last, so the tree arc $a_v$ is unused. Its head $u$ then has an unused in-arc. If $u = w$ this contradicts the use of all arcs into $w$. Otherwise $u \ne w$ was entered fewer than $d^-(u)$ times and, as the walk is closed at $w$, it was left as often as entered, so $u$ has an unused out-arc, and the argument repeats at $u$. By the in-tree, the repetition ends at $w$ in a contradiction. So the walk is an Euler circuit starting with $e_0$ and its exit orders are the given ones, and its tree is $T$.
 
-Step 3, the count. The two maps are inverse to each other, since a walk is determined by its exit orders. So the circuits correspond to the choices of $T$ and of the orders: the number of trees is $t_w$, each $v \ne w$ has $(d(v) - 1)!$ orders of its non-tree arcs, and $w$ has $(d(w) - 1)!$ orders of the arcs after $e_0$. Hence $\mathrm{ec}(G) = t_w \prod_v (d(v) - 1)!$.
+The two maps are inverse to each other, since a walk is determined by its exit orders. So the circuits correspond to the choices of $T$ and of the orders: the number of trees is $t_w$, each $v \ne w$ has $(d(v) - 1)!$ orders of its non-tree arcs, and $w$ has $(d(w) - 1)!$ orders of the arcs after $e_0$. Hence $\mathrm{ec}(G) = t_w \prod_v (d(v) - 1)!$.
 
 For the last claim, a circuit uses all arcs, so $G$ is weakly connected. Conversely let $G$ be weakly connected. By Lemma P8.3.93 it is strongly connected and by Lemma P8.3.96 it has an in-tree, so $t_w \ge 1$ and $\mathrm{ec}(G) \ge 1$. $\square$
 
@@ -95,7 +95,7 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.3.104.** For $a = 1$ the value is $1$: the two arcs form one circuit.
 
-The most useful balanced digraphs are those of words. Fix $k \ge 2$ letters $0, 1, \dots, k-1$ and $n \ge 2$. A cyclic sequence in which every word of length $n$ appears once as a block is an Euler circuit in disguise, in the digraph defined next.
+Words give the most important example of a balanced digraph. Fix $k \ge 2$ letters $0, 1, \dots, k-1$ and $n \ge 2$. A cyclic sequence in which every word of length $n$ appears once as a block is an Euler circuit in disguise, in the digraph defined next.
 
 **Definition P8.3.105 (de Bruijn digraph).** The digraph $B(k, n)$ has the $k^{n-1}$ words of length $n - 1$ as vertices. Each word $x_1 x_2 \dots x_n$ of length $n$ is an arc from the vertex $x_1 \dots x_{n-1}$ to the vertex $x_2 \dots x_n$. A *de Bruijn cycle* is a cyclic sequence of $k^n$ letters in which each word of length $n$ occurs exactly once as a block of $n$ consecutive letters.
 
@@ -134,11 +134,11 @@ Lean: not yet stated in Mathlib.
 
 *Proof.* The key is that $A^{n-1}$ is the matrix of ones: this fixes the eigenvalues of $A$, hence of the Laplacian, whose characteristic polynomial contains the number of in-trees. Let $N = k^{n-1}$ be the number of vertices. Each vertex of $B(k, n)$ has $d = k$, and the digraph is balanced. Let $t$ be the number of spanning in-trees, and let $A$ be the matrix with $A_{uv}$ the number of arcs from $u$ to $v$.
 
-Step 1, the eigenvalues. A walk of length $n - 1$ from the word $u$ to the word $v$ shifts in one letter at a time, and after $n - 1$ steps the current vertex is $v$ exactly when the letters shifted in are those of $v$. So exactly one such walk exists, and $A^{n-1} = J$, the matrix of ones. The matrix $J$ has the eigenvalue $N$ once and $0$ with multiplicity $N - 1$. The eigenvalues of $A^{n-1}$ are the $(n-1)$-th powers of those of $A$, counted with multiplicity. So $N - 1$ eigenvalues of $A$ are $0$, and the last one $\lambda$ has $\lambda^{n-1} = N = k^{n-1}$. The all-ones vector satisfies $A \mathbf 1 = k \mathbf 1$, so $k$ is an eigenvalue and it is not $0$, hence $\lambda = k$.
+A walk of length $n - 1$ from the word $u$ to the word $v$ shifts in one letter at a time, and after $n - 1$ steps the current vertex is $v$ exactly when the letters shifted in are those of $v$. So exactly one such walk exists, and $A^{n-1} = J$, the matrix of ones. The matrix $J$ has the eigenvalue $N$ once and $0$ with multiplicity $N - 1$. The eigenvalues of $A^{n-1}$ are the $(n-1)$-th powers of those of $A$, counted with multiplicity. So $N - 1$ eigenvalues of $A$ are $0$, and the last one $\lambda$ has $\lambda^{n-1} = N = k^{n-1}$. The all-ones vector satisfies $A \mathbf 1 = k \mathbf 1$, so $k$ is an eigenvalue and it is not $0$, hence $\lambda = k$.
 
-Step 2, the number of in-trees. The Laplacian is $L = kI - A^T$ (a loop adds $1$ to $A_{vv}$ and is excluded from $L_{vv}$ in the same way), and $A^T$ has the same eigenvalues as $A$, and $$\det(xI - L) = \det((x - k)I + A^T) = x\,(x - k)^{N-1}.$$ The coefficient of $x$ on the right is $(-k)^{N-1}$. On the left the coefficient of $x$ in $\det(xI - L)$ is $(-1)^{N-1}$ times the sum of the $N$ principal $(N-1) \times (N-1)$ minors of $L$. By Lemma P8.3.81 and Corollary P8.3.85 each of these minors is $t$. So $(-1)^{N-1} N t = (-k)^{N-1}$, and $t = k^{N-1}/N = k^{N - 1 - (n-1)}$. This is an integer, since $N = k^{n-1} \ge 2^{n-1} \ge n$.
+The Laplacian is $L = kI - A^T$ (a loop adds $1$ to $A_{vv}$ and is excluded from $L_{vv}$ in the same way), and $A^T$ has the same eigenvalues as $A$, and $$\det(xI - L) = \det((x - k)I + A^T) = x\,(x - k)^{N-1}.$$ The coefficient of $x$ on the right is $(-k)^{N-1}$. On the left the coefficient of $x$ in $\det(xI - L)$ is $(-1)^{N-1}$ times the sum of the $N$ principal $(N-1) \times (N-1)$ minors of $L$. By Lemma P8.3.81 and Corollary P8.3.85 each of these minors is $t$. So $(-1)^{N-1} N t = (-k)^{N-1}$, and $t = k^{N-1}/N = k^{N - 1 - (n-1)}$. This is an integer, since $N = k^{n-1} \ge 2^{n-1} \ge n$.
 
-Step 3, the circuits. Theorem P8.3.99 gives $\mathrm{ec} = t\,((k-1)!)^N = k^{N-n}\,((k-1)!)^N = (k!)^N / k^n$, since $(k!)^N = k^N ((k-1)!)^N$. The balanced digraph $B(k, n)$ is weakly connected, since the vertex $u$ reaches the vertex $v$ in $n - 1$ steps. Proposition P8.3.108 turns circuits into de Bruijn cycles. $\square$
+Theorem P8.3.99 gives $\mathrm{ec} = t\,((k-1)!)^N = k^{N-n}\,((k-1)!)^N = (k!)^N / k^n$, since $(k!)^N = k^N ((k-1)!)^N$. The balanced digraph $B(k, n)$ is weakly connected, since the vertex $u$ reaches the vertex $v$ in $n - 1$ steps. Proposition P8.3.108 turns circuits into de Bruijn cycles. $\square$
 
 **Example P8.3.112.** For $k = 2$, $n = 3$ the count is $2^4/8 = 2$. The two cycles are $00010111$ and $00011101$. For $k = 2$, $n = 4$ the count is $2^8/16 = 16$, and $0000100110101111$ is one of them.
 
@@ -170,7 +170,7 @@ Exercises 1 and 8 check the balance test and Theorem P8.3.99 by hand, and Exerci
 
 ### Lean
 
-Mathlib has walks and the Euler trail results for simple graphs, so the undirected criterion of Section 1.4 is available in Lean. The Euler circuits of a digraph, the BEST theorem and the de Bruijn cycles have no Lean statement yet.
+Mathlib has walks and the Euler trail results for simple graphs. The Euler circuits of a digraph, the BEST theorem and the de Bruijn cycles have no Lean statement yet.
 
 ### Notes and history
 

@@ -20,7 +20,7 @@ Once the edges of a graph carry directions, the questions of Chapter 1 return in
 
 Lean: Mathlib `Digraph` (defined in Mathlib) is a digraph without parallel arcs; `Quiver` allows parallel arcs.
 
-Two digraphs serve throughout the chapter. The first is not strongly connected, and its table of out-neighbours is the form in which the algorithms of Section 3.2 read a digraph.
+Two small digraphs, each given by its table of out-neighbours, carry the examples of this section; the second returns in Sections 3.3 and 3.4.
 
 **Example P8.3.2.** The digraph $E$ has the vertices $1, \dots, 7$ and the nine arcs $1\to2$, $2\to3$, $3\to1$, $3\to4$, $4\to5$, $5\to6$, $6\to4$, $6\to7$, $1\to7$.
 
@@ -53,7 +53,7 @@ Lean: not yet stated in Mathlib in this form.
 
 **Example P8.3.5.** In $E$ the out-degrees $2, 1, 2, 1, 1, 2, 0$ and the in-degrees $1, 1, 1, 2, 1, 1, 2$ both sum to $9$, the number of arcs.
 
-**Example P8.3.6.** In $G$ both sums are $7$, the number of arcs.
+**Example P8.3.6.** In $G$ both sums are $7$.
 
 Degrees see only the neighbourhood of a vertex, but the questions of this chapter are about travelling along arcs.
 
@@ -61,23 +61,23 @@ Degrees see only the neighbourhood of a vertex, but the questions of this chapte
 
 Lean: Mathlib has strong connectivity of a quiver as `Quiver.IsStronglyConnected`.
 
-The two kinds of connectivity differ when directions matter, and $E$ and $G$ fall on opposite sides.
+The digraphs $E$ and $G$ fall on opposite sides of the definition.
 
 **Example P8.3.8.** In $E$ the vertex $7$ is reachable from $1$ by $1, 7$ and by $1, 2, 3, 4, 5, 6, 7$. The vertex $1$ is not reachable from $7$, since $7$ has no out-arc. So $E$ is weakly connected and not strongly connected.
 
 **Example P8.3.9.** The digraph $G$ is strongly connected: $1\to2\to4\to1$ reaches $1, 2, 4$ in a cycle, and $1\to3$, $3\to 4$ add $3$. The directed cycle on $n$ vertices is strongly connected, and the directed path on $n \ge 2$ vertices is not.
 
-Proving strong connectivity directly means exhibiting $n(n-1)$ walks. A test on subsets looks for a way out of each set instead, and the same proposition shows that mutual reachability cuts the vertices into classes.
+Mutual reachability cuts the vertices into classes, and strong connectivity has a test that lists no walks at all: it asks for a way out of each set of vertices.
 
 **Proposition P8.3.10 (strong components).** The relation "$u$ is reachable from $v$ and $v$ is reachable from $u$" is an equivalence relation on the vertices. Its classes are the *strong components*. A digraph is strongly connected if and only if each non-empty proper subset $S$ of the vertices has an arc that leaves $S$, that is, with the tail in $S$ and the head outside.
 
 Lean: Mathlib has this relation as `Quiver.stronglyConnectedSetoid` and its classes as `Quiver.StronglyConnectedComponent`. The test by leaving arcs is not in Lean yet.
 
-*Proof.* The relation is reflexive by the walk of length $0$, symmetric by its definition, and transitive since two walks join. For the second claim, a walk from inside $S$ to outside must cross the boundary, and the set of vertices reachable from $u$ has no arc leaving it. Let $G$ be strongly connected and $S$ a proper non-empty subset. Take $u \in S$ and $v \notin S$. A directed walk from $u$ to $v$ starts in $S$ and ends outside, so some arc of it leaves $S$. Conversely, suppose that every such $S$ has a leaving arc and fix a vertex $u$. Let $S$ be the set of vertices reachable from $u$. No arc leaves $S$, since its head would be reachable too. So $S$ is not a proper subset, and $S = V$. So $u$ reaches all vertices, and this holds for each $u$. $\square$
+*Proof.* The relation is reflexive by the walk of length $0$, symmetric by its definition, and transitive since two walks join. The second claim rests on two observations: a walk that starts in a set and ends outside it must leave the set by some arc, and no arc leaves the set of vertices reachable from a fixed vertex. Let $G$ be strongly connected and $S$ a proper non-empty subset. Take $u \in S$ and $v \notin S$; a directed walk from $u$ to $v$ starts in $S$ and ends outside, so some arc of it leaves $S$. Conversely, suppose that every such $S$ has a leaving arc and fix a vertex $u$. Let $S$ be the set of vertices reachable from $u$. No arc leaves $S$, since its head would be reachable too. So $S$ is not a proper subset, and $S = V$. So $u$ reaches all vertices, and this holds for each $u$. $\square$
 
-**Example P8.3.11.** The strong components of $E$ are $\{1, 2, 3\}$, $\{4, 5, 6\}$ and $\{7\}$. In the first two sets the vertices lie on a directed cycle,.
+**Example P8.3.11.** The strong components of $E$ are $\{1, 2, 3\}$, $\{4, 5, 6\}$ and $\{7\}$. In the first two sets the vertices lie on a directed cycle.
 
-**Example P8.3.12.** In $G$ take $S = \{4\}$: the arc $4\to1$ leaves it. Take $S = \{1, 2, 3\}$: the arcs $2\to4$ and $3\to4$ leave it. For each proper subset a leaving arc exists, and so $G$ is strongly connected. In $E$ the test fails for $S = \{7\}$, which has no arc out,.
+**Example P8.3.12.** In $G$ take $S = \{4\}$: the arc $4\to1$ leaves it. Take $S = \{1, 2, 3\}$: the arcs $2\to4$ and $3\to4$ leave it. For each proper subset a leaving arc exists, and so $G$ is strongly connected. In $E$ the test fails for $S = \{7\}$, which has no arc out.
 
 ### Proof
 
@@ -92,8 +92,6 @@ Shrink each strong component to a point. The arcs between the points can never l
 **Theorem P8.3.16 (condensation).** The condensation of a digraph has no directed cycle.
 
 Lean: not yet stated in Mathlib.
-
-The proof turns a cycle of components into a cycle of vertices; inside a component the vertices can be joined freely.
 
 *Proof.* Suppose that $C_0 \to C_1 \to \dots \to C_k = C_0$ is a directed cycle of the condensation, with $k \ge 2$ since the definition has no loops. For each $i$ some arc of $G$ goes from a vertex $x_i \in C_i$ to a vertex $y_{i+1} \in C_{i+1}$, with indices taken modulo $k$. Inside one component each vertex reaches each other. So from $y_1$ one reaches $x_1$, then $y_2$ by the arc, then $x_2$, and so on, around the cycle, and back to $x_0$ and $y_1$. Hence $y_1 \in C_1$ reaches $x_0 \in C_0$, and $x_0$ reaches $y_1$ by the arc $x_0 \to y_1$. So $C_0$ and $C_1$ contain mutually reachable vertices, they are one strong component, and this contradicts $C_0 \ne C_1$. $\square$
 
@@ -111,7 +109,7 @@ Lean: not yet defined in Mathlib.
 
 **Example P8.3.21.** The tournament on $\{1, 2, 3\}$ with the arcs $1\to2$, $2\to3$, $3\to1$ is the directed triangle. Its scores are $1, 1, 1$, and it is strongly connected. There are $2^{\binom{n}{2}}$ tournaments on $n$ labelled vertices, which is $8$ for $n = 3$: six of them are transitive and two are directed triangles.
 
-Rédei's theorem says that a path through all vertices never fails to exist. It needs the tournament property: in the digraph with the two arcs $1\to3$ and $2\to3$ no path contains all of $1,2,3$.
+A path through all the vertices needs the tournament property: in the digraph with the two arcs $1\to3$ and $2\to3$ no directed path contains all of $1, 2, 3$.
 
 **Theorem P8.3.22 (Rédei).** Each tournament has a directed path through all its vertices.
 
@@ -131,15 +129,15 @@ Scores sum to a fixed number, and the vertex with the largest score reaches furt
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The sum is the count of the arcs, which are one for each of the $\binom n2$ pairs. For the second claim, the idea is to compare scores: a vertex that failed to reach some $y$ in two steps would be beaten by $y$ together with all its own out-neighbours, so $y$ would score more. Let $x$ have the largest score $s$ and let $y \ne x$ be a vertex. If $x \to y$, the claim holds with length $1$. Otherwise $y \to x$. Suppose that no out-neighbour $z$ of $x$ has $z \to y$. Then $y \to z$ for each of the $s$ out-neighbours $z$ of $x$, and also $y \to x$, so the score of $y$ is at least $s + 1$. This contradicts the choice of $x$. So some out-neighbour $z$ of $x$ has $z \to y$, and $x \to z \to y$. $\square$
+*Proof.* The sum is the count of the arcs, which are one for each of the $\binom n2$ pairs. For the second claim, compare scores: if $x$ failed to reach some $y$ in two steps, then $y$ would beat $x$ and every vertex that $x$ beats, and so score more than $x$. Let $x$ have the largest score $s$ and let $y \ne x$ be a vertex. If $x \to y$, the claim holds with length $1$. Otherwise $y \to x$. Suppose that no out-neighbour $z$ of $x$ has $z \to y$. Then $y \to z$ for each of the $s$ out-neighbours $z$ of $x$, and also $y \to x$, so the score of $y$ is at least $s + 1$. This contradicts the choice of $x$. So some out-neighbour $z$ of $x$ has $z \to y$, and $x \to z \to y$. $\square$
 
 **Example P8.3.26.** In the tournament of Example P8.3.23 the scores of the vertices $1, 2, 3, 4$ are $1, 2, 2, 1$: vertex $2$ beats $3$ and $4$, vertex $3$ beats $1$ and $4$, vertex $1$ beats $2$, vertex $4$ beats $1$. The sum is $6 = \binom42$. Vertex $2$ has the largest score and reaches $1$ by $2 \to 3 \to 1$ in two steps.
 
 ### Examples
 
-**Example P8.3.27.** For $n = 3$ a tournament is either transitive, with the scores $0, 1, 2$, or a directed triangle, with the scores $1, 1, 1$. So there are $2$ tournaments on $3$ vertices up to isomorphism, and $2$ sorted score sequences. For $n = 1, \dots, 5$ the numbers of tournaments up to isomorphism are $1, 1, 2, 4, 12$, and for $n = 1, \dots, 6$ the numbers of sorted score sequences are $1, 1, 2, 4, 9, 22$.
+**Example P8.3.27.** For $n = 3$ a tournament is either transitive, with the scores $0, 1, 2$, or a directed triangle, with the scores $1, 1, 1$. So there are $2$ tournaments on $3$ vertices up to isomorphism, and $2$ sorted score sequences. For $n = 1, \dots, 5$ the numbers of tournaments up to isomorphism are $1, 1, 2, 4, 12$, and for $n = 1, \dots, 6$ the numbers of sorted score sequences are $1, 1, 2, 4, 9, 22$. So up to $n = 4$ the scores determine a tournament up to isomorphism, and from $n = 5$ on they do not.
 
-**Example P8.3.28.** The number of strongly connected digraphs without loops and parallel arcs on $n$ labelled vertices is $1, 1, 18, 1606$ for $n = 1, 2, 3, 4$. For $n = 3$ there are $2^6 = 64$ digraphs, of which $18$ are strongly connected.
+**Example P8.3.28.** The number of strongly connected digraphs without loops and parallel arcs on $n$ labelled vertices is $1, 1, 18, 1606$ for $n = 1, 2, 3, 4$. For $n = 3$ there are $2^6 = 64$ digraphs, of which $18$ are strongly connected, and for $n = 4$ the share rises to $1606$ of $2^{12} = 4096$.
 
 ### Exercises
 
@@ -156,7 +154,7 @@ Exercise 1 uses every definition on one small digraph and is the place to start.
 
 ### Lean
 
-Mathlib defines digraphs, with and without parallel arcs, and for quivers it has strong connectivity and the strong components, so the basic vocabulary can be used in Lean as it stands. The condensation, the theorem of Rédei and the facts about scores have no Lean statement yet.
+Mathlib defines digraphs, with and without parallel arcs, and for quivers it has strong connectivity and the strong components. The condensation, the theorem of Rédei and the facts about scores have no Lean statement yet.
 
 ### Notes and history
 

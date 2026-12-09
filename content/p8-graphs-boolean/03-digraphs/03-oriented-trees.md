@@ -14,9 +14,9 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Statement
 
-An oriented tree is a tree whose edges all point the same way along the paths to one vertex, the root. It appears as the parent links of a data structure and as the skeleton of an Euler circuit, so counting the oriented trees that span a digraph is a natural question. The answer is a determinant, and its proof follows the idea of Section 2.4 but needs no product of two matrices.
+An oriented tree is a tree whose edges all point the same way along the paths to one vertex, the root. It appears as the parent links of a data structure and as the skeleton of an Euler circuit. The number of oriented trees that span a digraph is a determinant, and the proof follows the idea of Section 2.4 but needs no product of two matrices.
 
-The first task is to say what such a tree is in terms of degrees and reachability, which are the things an algorithm can test.
+The definition says what such a tree is in terms of in-degrees and reachability, two things that are easy to test.
 
 **Definition P8.3.63 (arborescence).** Let $T$ be a digraph with $n$ vertices and let $r$ be a vertex. $T$ is an *arborescence with root $r$* (an *out-tree*) if $r$ has in-degree $0$, each other vertex has in-degree $1$, and each vertex is reachable from $r$. The digraph obtained by reversing all arcs of an arborescence is an *in-tree with root $r$*. A *spanning arborescence* of a digraph $G$ is a set of arcs of $G$ that forms an arborescence on all vertices of $G$.
 
@@ -55,7 +55,7 @@ $$L = \begin{pmatrix} 1 & 0 & 0 & -1 \\ -1 & 2 & -1 & 0 \\ -1 & -1 & 2 & 0 \\ 0 
 
 Entry $L_{vu}$ is $-1$ when there is an arc $u \to v$. The sum of each row is $0$, since each arc into $v$ adds $1$ to the diagonal entry and $-1$ to an entry off it.
 
-**Example P8.3.71.** The directed triangle $1\to2\to3\to1$ has $L = \begin{pmatrix} 1 & 0 & -1 \\ -1 & 1 & 0 \\ 0 & -1 & 1 \end{pmatrix}$. Here the columns sum to $0$ as well, which is a special feature of balanced digraphs (Corollary P8.3.85).
+**Example P8.3.71.** The directed triangle $1\to2\to3\to1$ has $L = \begin{pmatrix} 1 & 0 & -1 \\ -1 & 1 & 0 \\ 0 & -1 & 1 \end{pmatrix}$. Here the columns sum to $0$ as well, because each vertex has as many arcs out as in; Definition P8.3.84 names this property.
 
 ### Proof
 
@@ -65,19 +65,17 @@ Because every row of $L$ sums to $0$, its determinant is $0$, and the count has 
 
 Lean: not yet stated in Mathlib. For simple graphs Mathlib has the Laplacian `SimpleGraph.lapMatrix`; the matrix-tree theorem is not in Lean yet.
 
-*Proof.* The determinant splits by linearity, and then an arborescence contributes $1$ and any other choice $0$.
+*Proof.* Let $V'$ be the set of vertices other than $r$ and let $M$ be the matrix in the claim, with rows and columns indexed by $V'$. For an arc $a$ with the head $v \in V'$ and the tail $t$, let $x_a$ be the row vector in $\mathbb{Z}^{V'}$ that has $1$ at $v$ and $-1$ at $t$, where an entry at $r$ is dropped, and where $x_a = 0$ if $a$ is a loop. Row $v$ of $M$ is the sum of $x_a$ over all arcs $a$ with the head $v$. By linearity of the determinant in each row, $\det M$ is the sum, over all choices of one arc $a_v$ into $v$ for each $v \in V'$, of $\det M_f$, where $M_f$ has the rows $x_{a_v}$. A vertex without in-arcs gives an empty sum and then $\det M = 0 = \tau(G; r)$, which is the claim. Fix a choice $f = (a_v)_{v \in V'}$ and let $p(v)$ be the tail of $a_v$. It remains to show that $\det M_f = 1$ if the arcs $a_v$ form a spanning arborescence with the root $r$, and $\det M_f = 0$ otherwise.
 
-Step 1, the expansion. Let $V'$ be the set of vertices other than $r$ and let $M$ be the matrix in the claim, with rows and columns indexed by $V'$. For an arc $a$ with the head $v \in V'$ and the tail $t$, let $x_a$ be the row vector in $\mathbb{Z}^{V'}$ that has $1$ at $v$ and $-1$ at $t$, where an entry at $r$ is dropped, and where $x_a = 0$ if $a$ is a loop. Row $v$ of $M$ is the sum of $x_a$ over all arcs $a$ with the head $v$. By linearity of the determinant in each row, $\det M$ is the sum, over all choices of one arc $a_v$ into $v$ for each $v \in V'$, of $\det M_f$, where $M_f$ has the rows $x_{a_v}$. A vertex without in-arcs gives an empty sum and then $\det M = 0 = \tau(G; r)$, which is the claim. Fix a choice $f = (a_v)_{v \in V'}$ and let $p(v)$ be the tail of $a_v$. The next two steps show that $\det M_f = 1$ if the arcs $a_v$ form a spanning arborescence with the root $r$, and $\det M_f = 0$ otherwise.
+First, let the arcs $a_v$ form an arborescence. Each vertex has a depth, the length of the path from $r$. The parent $p(v)$ has depth one less than $v$. Order the vertices of $V'$ by depth. In this order, row $v$ of $M_f$ has $1$ at the column $v$, it may have $-1$ at the column $p(v)$, which comes earlier, and it has no other entry. So $M_f$ is lower triangular with the diagonal $1$ and $\det M_f = 1$. (Listing rows and columns in the same order does not change the determinant.)
 
-Step 2, an arborescence gives $1$. Let the arcs $a_v$ form an arborescence. Each vertex has a depth, the length of the path from $r$. The parent $p(v)$ has depth one less than $v$. Order the vertices of $V'$ by depth. In this order, row $v$ of $M_f$ has $1$ at the column $v$, it may have $-1$ at the column $p(v)$, which comes earlier, and it has no other entry. So $M_f$ is lower triangular with the diagonal $1$ and $\det M_f = 1$. (Listing rows and columns in the same order does not change the determinant.)
-
-Step 3, any other choice gives $0$. Let the arcs not form an arborescence. The function $p$ on $V'$ maps a vertex to a vertex of $V' \cup \{r\}$. If following $p$ from each vertex of $V'$ reached $r$, the arcs $a_v$ would have in-degree $1$ at each vertex of $V'$, in-degree $0$ at $r$, and each vertex would be reachable from $r$ backward along $p$, so they would form an arborescence. So some vertex $v_1$ never reaches $r$. Then the sequence $v_1, p(v_1), p(p(v_1)), \dots$ stays in $V'$ and so repeats, and it contains a cycle $u_1, \dots, u_k$ with $p(u_i) = u_{i+1}$ and $p(u_k) = u_1$, where $k \ge 1$ and $k = 1$ is a loop. The sum of the rows $x_{a_{u_i}}$ for $i = 1, \dots, k$ is $\sum_i (e_{u_i} - e_{u_{i+1}}) = 0$. The rows are dependent and $\det M_f = 0$.
+Second, let the arcs not form an arborescence. The function $p$ on $V'$ maps a vertex to a vertex of $V' \cup \{r\}$. If following $p$ from each vertex of $V'$ reached $r$, the arcs $a_v$ would have in-degree $1$ at each vertex of $V'$, in-degree $0$ at $r$, and each vertex would be reachable from $r$ backward along $p$, so they would form an arborescence. So some vertex $v_1$ never reaches $r$. Then the sequence $v_1, p(v_1), p(p(v_1)), \dots$ stays in $V'$ and so repeats, and it contains a cycle $u_1, \dots, u_k$ with $p(u_i) = u_{i+1}$ and $p(u_k) = u_1$, where $k \ge 1$ and $k = 1$ is a loop. The sum of the rows $x_{a_{u_i}}$ for $i = 1, \dots, k$ is $\sum_i (e_{u_i} - e_{u_{i+1}}) = 0$. The rows are dependent and $\det M_f = 0$.
 
 Each spanning arborescence with root $r$ has exactly one arc into each vertex of $V'$, so it comes from exactly one choice $f$. Hence $\det M = \tau(G; r)$. $\square$
 
 **Example P8.3.73.** For $G$ of Example P8.3.70, delete the row and column $1$: the matrix $\begin{pmatrix} 2 & -1 & 0 \\ -1 & 2 & 0 \\ -1 & -1 & 2 \end{pmatrix}$ has the determinant $2 \cdot (4 - 1) = 6$. So $\tau(G; 1) = 6$. Delete the row and column $4$: the matrix $\begin{pmatrix} 1 & 0 & 0 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{pmatrix}$ has the determinant $1 \cdot (4 - 1) = 3$, so $\tau(G; 4) = 3$. Also $\tau(G; 2) = \tau(G; 3) = 3$. The numbers depend on the root, since $G$ is not balanced: the vertex $1$ has out-degree $2$ and in-degree $1$.
 
-Parallel arcs are counted separately.
+With parallel arcs the expansion chooses among them, so each one counts.
 
 **Example P8.3.74.** The digraph $H$ has the arcs $1\to2$ twice, $2\to3$, $3\to1$, and it has the Laplacian $\begin{pmatrix} 1 & 0 & -1 \\ -2 & 2 & 0 \\ 0 & -1 & 1 \end{pmatrix}$. Deleting row and column $1$, $2$, $3$ in turn gives the determinants $2, 1, 2$. The root $1$ has the two arborescences $\{1\to2, 2\to3\}$ with either of the parallel arcs. The root $2$ has the one arborescence $\{2\to3, 3\to1\}$. The root $3$ has $\{3\to1\}$ with one of two parallel arcs $1\to2$.
 
@@ -111,7 +109,7 @@ Examples P8.3.73 and P8.3.80 show that the count depends on the root. For a bala
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The adjugate $\mathrm{adj}(M)$ is annihilated by $M$ on both sides, and the kernels of $M$ on both sides are spanned by the vector of ones, so every row and every column of the adjugate is constant. Let $n$ be the order. Each row sum is $0$, so the vector $\mathbf 1$ of ones satisfies $M\mathbf 1 = 0$, and $\det M = 0$. Hence $M\,\mathrm{adj}(M) = \mathrm{adj}(M)\,M = \det(M) I = 0$, where $\mathrm{adj}(M)$ is the transpose of the matrix of cofactors. If $\mathrm{adj}(M) = 0$, all cofactors are $0$ and the claim holds. Otherwise some $(n-1) \times (n-1)$ minor is not $0$, so $M$ has rank $n - 1$, and its kernel is spanned by $\mathbf 1$ and its left kernel by $\mathbf 1^T$. Each column of $\mathrm{adj}(M)$ lies in the kernel of $M$, so it is a multiple of $\mathbf 1$, and each row of $\mathrm{adj}(M)$ lies in the left kernel, so it is a multiple of $\mathbf 1^T$. So the entry $\mathrm{adj}(M)_{ij}$ depends only on $j$, and also only on $i$. Hence all entries are equal. $\square$
+*Proof.* The adjugate $\mathrm{adj}(M)$ is annihilated by $M$ on both sides, and when it is not $0$ the kernels of $M$ on both sides are spanned by the vector of ones, so every row and every column of the adjugate is constant. Let $n$ be the order. Each row sum is $0$, so the vector $\mathbf 1$ of ones satisfies $M\mathbf 1 = 0$, and $\det M = 0$. Hence $M\,\mathrm{adj}(M) = \mathrm{adj}(M)\,M = \det(M) I = 0$, where $\mathrm{adj}(M)$ is the transpose of the matrix of cofactors. If $\mathrm{adj}(M) = 0$, all cofactors are $0$ and the claim holds. Otherwise some $(n-1) \times (n-1)$ minor is not $0$, so $M$ has rank $n - 1$, and its kernel is spanned by $\mathbf 1$ and its left kernel by $\mathbf 1^T$. Each column of $\mathrm{adj}(M)$ lies in the kernel of $M$, so it is a multiple of $\mathbf 1$, and each row of $\mathrm{adj}(M)$ lies in the left kernel, so it is a multiple of $\mathbf 1^T$. So the entry $\mathrm{adj}(M)_{ij}$ depends only on $j$, and also only on $i$. Hence all entries are equal. $\square$
 
 **Example P8.3.82.** The matrix $\begin{pmatrix} 1 & -1 & 0 \\ 0 & 1 & -1 \\ -1 & 0 & 1 \end{pmatrix}$ is the Laplacian of the directed triangle $1\to3\to2\to1$. All nine cofactors equal $1$.
 
@@ -152,7 +150,7 @@ Begin with Exercise 1, which sets a list of arborescences against the determinan
 
 ### Lean
 
-Mathlib has the undirected tree and the Laplacian of a simple graph, which is the right setting for the undirected case of Corollary P8.3.78. The arborescence, the digraph Laplacian and the matrix-tree theorem have no Lean statement yet.
+Mathlib has the undirected tree and the Laplacian of a simple graph. The arborescence, the digraph Laplacian and the matrix-tree theorem have no Lean statement yet.
 
 ### Notes and history
 

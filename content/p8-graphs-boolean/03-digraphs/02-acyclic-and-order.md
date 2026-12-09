@@ -41,7 +41,7 @@ Lean: not yet stated in Mathlib.
 
 **Example P8.3.34.** In a directed path $1\to2\to3$ the only longest path is the whole digraph, with the source $1$ and the sink $3$.
 
-The list of tasks has a name.
+The list sought at the start of the section has a name.
 
 **Definition P8.3.35 (topological order).** A *topological order* of a digraph is a list of all its vertices, each once, such that every arc goes from an earlier vertex to a later one.
 
@@ -102,9 +102,9 @@ The output is $3, 6, 1, 7, 2, 4, 5$ and $k = 7 = n$. Vertex $1$ waits in the fir
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* There are two things to show, the cost and the correctness, and the second rests on an invariant for the counters.
+*Proof.* The cost is one visit per vertex and per arc, and the correctness rests on an invariant for the counters.
 
-The cost is one visit per vertex and per arc. Each vertex enters $Q$ at most once, since it enters when $c$ reaches $0$ or at the start, and $c$ only decreases. Each arc is examined once, when its tail is removed. So the cost is the set-up of the counters, which reads each list once in $O(n + m)$ steps, plus at most $n$ removals plus $m$ examinations.
+Each vertex enters $Q$ at most once, since it enters when $c$ reaches $0$ or at the start, and $c$ only decreases. Each arc is examined once, when its tail is removed. So the cost is the set-up of the counters, which reads each list once in $O(n + m)$ steps, plus at most $n$ removals plus $m$ examinations.
 
 For correctness the claim is that at each moment $c_u$ equals the number of arcs into $u$ whose tail has not yet been output. This holds at the start and each examination keeps it. When $v$ is output, $c_v = 0$, so all tails of arcs into $v$ were output before $v$. Hence in the output, each arc between two output vertices goes forward. Let the algorithm stop with $k = n$. Then every vertex is output, every arc goes forward, and the output is a topological order. By Theorem P8.3.38 the digraph is acyclic.
 
@@ -189,7 +189,7 @@ Lean: Mathlib has an order form, `exists_seq_covby_of_forall_covby_finite` in `M
 
 ### Examples
 
-Counting acyclic digraphs by hand for three vertices uses the number of edges of the underlying graph.
+How many digraphs are acyclic? For three vertices the count is short enough to do by hand.
 
 **Example P8.3.61.** Take the digraphs without loops and parallel arcs on the labelled vertices $1, 2, 3$. For $n = 3$ there are $25$ acyclic ones. By the number of edges of the underlying graph: $0$ edges give $1$ digraph. One edge can be chosen in $3$ ways and oriented in $2$, so $6$ digraphs. Two edges can be chosen in $3$ ways and oriented in $4$, so $12$ digraphs. All three edges can be oriented in $8$ ways, and $2$ of these are directed triangles, so $6$ digraphs. Antiparallel pairs are cycles, so they do not occur. The total is $1 + 6 + 12 + 6 = 25$. The numbers for $n = 1, 2, 3, 4$ are $1, 3, 25, 543$.
 
