@@ -20,7 +20,7 @@ Many questions on graphs ask whether one can get from one vertex to another alon
 
 Lean: Mathlib `SimpleGraph.Walk`, `SimpleGraph.Walk.IsTrail`, `SimpleGraph.Walk.IsPath` and `SimpleGraph.Walk.IsCycle` (defined in Mathlib; the Mathlib walk is a sequence of darts, so a vertex list is its image).
 
-**Example P8.1.53.** In $H$ with the edges $12, 13, 23, 34, 45$ the list $1, 2, 3, 4, 5$ is a path of length $4$. The list $1, 2, 3, 1, 3, 4$ is a walk of length $5$ in which the edge $13$ occurs twice, so it is not a trail. The list $1, 2, 3, 1$ is a cycle of length $3$.
+**Example P8.1.53.** In $H$ with edges $12, 13, 23, 34, 45$ the list $1, 2, 3, 4, 5$ is a path of length $4$. The list $1, 2, 3, 1, 3, 4$ is a walk of length $5$ in which the edge $13$ occurs twice, so it is not a trail. The list $1, 2, 3, 1$ is a cycle of length $3$.
 
 ```
       1
@@ -28,7 +28,7 @@ Lean: Mathlib `SimpleGraph.Walk`, `SimpleGraph.Walk.IsTrail`, `SimpleGraph.Walk.
     2---3---4---5
 ```
 
-**Example P8.1.54.** In $C_5$ with the edges $12, 23, 34, 45, 15$ the list $1, 2, 3, 4, 5, 1$ is a cycle of length $5$, which is odd. The list $1, 2, 1$ is a closed walk of length $2$ and not a cycle.
+**Example P8.1.54.** In $C_5$ with edges $12, 23, 34, 45, 15$ the list $1, 2, 3, 4, 5, 1$ is a cycle of length $5$, which is odd. The list $1, 2, 1$ is a closed walk of length $2$ and not a cycle.
 
 Most arguments want a walk without detours, and the next lemma shows that cutting them out loses nothing.
 
@@ -72,7 +72,7 @@ Holding vertices together costs edges, and the next theorem counts the cost.
 
 Lean: `SimpleGraph.Connected.card_vert_le_card_edgeSet_add_one` for the connected case (proved in Mathlib).
 
-*Proof.* The idea is to build $G$ edge by edge, starting from the graph on $V$ with no edge, which has $c = n$, and to watch the number of components. Adding one edge $uv$ lowers it by at most $1$. If $u \sim v$ before, no walk is new: a walk in the new graph that uses $uv$ can use the old walk from $u$ to $v$ instead, so the classes stay the same. If $u \not\sim v$ before, the classes of $u$ and of $v$ merge into one class, since each vertex of one class is linked to $u$ and each of the other to $v$, and no other classes change. So $c$ drops by $1$. After $m$ edges, $c \ge n - m$. $\square$
+*Proof.* Build $G$ edge by edge, starting from the graph on $V$ with no edge, which has $c = n$, and watch the number of components. Adding one edge $uv$ lowers it by at most $1$. If $u \sim v$ before, no walk is new: a walk in the new graph that uses $uv$ can use the old walk from $u$ to $v$ instead, so the classes stay the same. If $u \not\sim v$ before, the classes of $u$ and of $v$ merge into one class, since each vertex of one class is linked to $u$ and each of the other to $v$, and no other classes change. So $c$ drops by $1$. After $m$ edges, $c \ge n - m$. $\square$
 
 **Example P8.1.63.** $H$ has $n = 5$, $m = 5$ and $c = 1$, and $5 \ge 5 - 1$. Here the bound is slack, but a path $P_5$ has $m = 4 = n - 1$ and meets it.
 
@@ -95,7 +95,7 @@ A graph in which every vertex has at least two neighbours must contain a cycle, 
 
 Lean: not yet stated in Mathlib in this form.
 
-*Proof.* The idea is that a longest path has all neighbours of its end on the path, and the farthest of them closes a long cycle. Let $P = v_0, v_1, \dots, v_k$ be a path of the largest length in $G$. All neighbours of $v_0$ lie on $P$: a neighbour $w$ not on $P$ would give the longer path $w, v_0, \dots, v_k$. The vertex $v_0$ has at least $\delta$ neighbours among $v_1, \dots, v_k$. Let $v_i$ be the neighbour with the largest index $i$. Then $i \ge \delta$, since $v_0$ has $\delta$ different neighbours with indices in $\{1, \dots, i\}$. The list $v_0, v_1, \dots, v_i, v_0$ is a closed walk with the distinct vertices $v_0, \dots, v_i$ and length $i + 1 \ge \delta + 1 \ge 3$. So it is a cycle of length at least $\delta + 1$. $\square$
+*Proof.* Take a longest path; the farthest neighbour of its end closes a long cycle. Let $P = v_0, v_1, \dots, v_k$ be a path of the largest length in $G$. All neighbours of $v_0$ lie on $P$: a neighbour $w$ not on $P$ would give the longer path $w, v_0, \dots, v_k$. The vertex $v_0$ has at least $\delta$ neighbours among $v_1, \dots, v_k$. Let $v_i$ be the neighbour with the largest index $i$. Then $i \ge \delta$, since $v_0$ has $\delta$ different neighbours with indices in $\{1, \dots, i\}$. The list $v_0, v_1, \dots, v_i, v_0$ is a closed walk with the distinct vertices $v_0, \dots, v_i$ and length $i + 1 \ge \delta + 1 \ge 3$. So it is a cycle of length at least $\delta + 1$. $\square$
 
 **Example P8.1.66.** In $K_4$ the minimum degree is $3$, and the proposition gives a cycle of length at least $4$: the cycle $1, 2, 3, 4, 1$.
 
@@ -134,7 +134,7 @@ For the converse, let $G$ have no odd cycle. By the lemma it has no closed walk 
 
 **Example P8.1.73.** The graph $C_6$ is bipartite, and the shortest walks from $r = 1$ have the lengths $0, 1, 2, 3, 2, 1$ to $1, 2, 3, 4, 5, 6$. The even vertices $1, 3, 5$ form $A$ and the others $B$, as in the picture.
 
-**Example P8.1.74.** The graph $H$ has the triangle $1, 2, 3$, an odd cycle, so it is not bipartite. Delete the edge $23$ and the graph $H - 23$ with the edges $12, 13, 34, 45$ is the path $2, 1, 3, 4, 5$ and is bipartite, with $A = \{2, 3, 5\}$ and $B = \{1, 4\}$.
+**Example P8.1.74.** The graph $H$ has the triangle $1, 2, 3$, an odd cycle, so it is not bipartite. Delete the edge $23$ and the graph $H - 23$ with edges $12, 13, 34, 45$ is the path $2, 1, 3, 4, 5$ and is bipartite, with $A = \{2, 3, 5\}$ and $B = \{1, 4\}$.
 
 The shortest walks used in the proof deserve a name.
 
@@ -181,11 +181,11 @@ The entry $(A^3)_{13} = 4$ counts the walks $1, 2, 1, 3$ and $1, 3, 1, 3$ and $1
 
 ### Examples
 
-**Example P8.1.82.** The graph with the edges $12, 23, 34, 45, 56, 25$ has the walk $1, 2, 3, 4, 5, 2, 5, 6$ of length $7$. The vertex $2$ occurs at the positions $1$ and $5$, so the cut of the shortening lemma removes the part $2, 3, 4, 5, 2$ and leaves the walk $1, 2, 5, 6$. No vertex repeats in it, so it is a path, of length $3$.
+**Example P8.1.82.** The graph with edges $12, 23, 34, 45, 56, 25$ has the walk $1, 2, 3, 4, 5, 2, 5, 6$ of length $7$. The vertex $2$ occurs at the positions $1$ and $5$, so the cut of the shortening lemma removes the part $2, 3, 4, 5, 2$ and leaves the walk $1, 2, 5, 6$. No vertex repeats in it, so it is a path, of length $3$.
 
 **Example P8.1.83.** A graph on $6$ vertices with $c = 2$ components has at least $4$ edges. The graph with the two components $P_3$ and $P_3$ has exactly $4$.
 
-**Example P8.1.84.** Take the graph with the edges $12, 23, 34, 14, 45, 25$ and the root $r = 1$.
+**Example P8.1.84.** Take the graph with edges $12, 23, 34, 14, 45, 25$ and the root $r = 1$.
 
 ```
  vertex    1  2  3  4  5
@@ -193,7 +193,7 @@ The entry $(A^3)_{13} = 4$ counts the walks $1, 2, 1, 3$ and $1, 3, 1, 3$ and $1
  part      A  B  A  B  A
 ```
 
-The edges $12, 14$ join $A$ to $B$, the edges $23, 25, 34, 45$ join $B$ to $A$. So the graph is bipartite, and it is $K_{2,3}$ with the parts $\{2, 4\}$ and $\{1, 3, 5\}$.
+The edges $12, 14$ join $A$ to $B$, the edges $23, 25, 34, 45$ join $B$ to $A$. So the graph is bipartite, and it is $K_{2,3}$, with parts $\{2, 4\}$ and $\{1, 3, 5\}$.
 
 ### Exercises
 
