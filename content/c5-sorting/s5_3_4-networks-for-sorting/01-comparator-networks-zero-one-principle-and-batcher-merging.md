@@ -18,7 +18,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 A comparison tree chooses each comparison after it has seen the answers to the earlier ones. A comparator network gives that freedom up: its comparisons are fixed in advance, and each one puts the smaller of two values on one line and the larger on another. What is lost in flexibility is regained in speed, since comparisons that touch different lines can all be made at the same moment, and this is why sorting hardware and parallel sorting take the form of networks. Section 5.3.4 asks how many comparators, and how many levels of them, are needed to sort $n$ numbers. The reader needs the merging of Section 5.2.4 and the comparison trees of Section 5.3.1.
 
-This part builds the tools and the first examples. The zero-one principle reduces the test of a network from all inputs to the $2^n$ vectors of zeros and ones. With it, Batcher's odd-even merge is proved correct, its comparators are counted by a recurrence that solves exactly for powers of two, and its delay is bounded. Batcher's sorting network follows from the merge, and the bitonic sorter gives a second way to merge. Every network below was also run on all zero-one inputs by a program, and the runs are in the tables.
+The zero-one principle reduces the test of a network from all inputs to the $2^n$ vectors of zeros and ones. With it, Batcher's odd-even merge is proved correct, its comparators are counted by a recurrence that solves exactly for powers of two, and its delay is bounded. Batcher's sorting network follows from the merge, and the bitonic sorter gives a second way to merge. By the same principle, each network below is checked on all its zero-one inputs.
 
 ### The ideas
 
@@ -28,7 +28,7 @@ The first question is how to know that a given network sorts. Trying all $n!$ or
 
 To merge two sorted lists, merge separately their odd-numbered entries and their even-numbered entries. The two results are nearly interleaved in order: only neighbouring pairs of the interleaved list can be out of order, and one level of comparators repairs them. Why so few errors? Count zeros. On a zero-one input the odd merge has at least as many zeros as the even merge and at most two more, and that bounds the disorder to one adjacent pair.
 
-The size of the resulting network satisfies a recurrence that follows the construction. For two lists of length $2^t$ it solves to $t2^t+1$, and the sorting network that merges halves recursively has $(t^2-t+4)2^{t-2}-1$ comparators on $2^t$ lines. Solving the recurrence and seeing how the formula grows are two separate steps, and each has its own table.
+The size of the resulting network satisfies a recurrence that follows the construction. For two lists of length $2^t$ it solves to $t2^t+1$, and the sorting network that merges halves recursively has $(t^2-t+4)2^{t-2}-1$ comparators on $2^t$ lines.
 
 Finally, a sequence that falls and then rises is bitonic. The same trick sorts it: sort the odd-numbered entries and the even-numbered entries by the same method, then compare the neighbouring pairs of lines $1{:}2$, $3{:}4$, and so on. Counting zeros again shows that at most one pair is out of order. Merging two sorted lists is a special case, since reversing the first list and appending the second gives a bitonic sequence.
 
@@ -78,7 +78,7 @@ Part (a) is an induction over the comparators, resting on the identity $f(\min(a
 
 (d) The set of vectors with distinct entries is not closed under $f$, so (b) does not apply to it directly. If the network sorts all inputs, it sorts the distinct ones. Conversely, let it sort all distinct inputs and let $z$ be a zero-one vector. Choose distinct numbers $x_k$ that keep the order of $z$: give the entries equal to $0$ the values $1,2,\dots$ in the order of their lines, and the entries equal to $1$ the values $n+1,n+2,\dots$. Then $z=f(x)$ for $f(u)=[u>n]$, which is nondecreasing. The output of $x$ is in order, so by (a) the output of $z$ is $f$ of an ordered vector, which is in order. By (c) the network sorts every input. $\square$
 
-The proof is constructive, and the threshold map shows what a zero-one failure looks like in real numbers. The network $[1:2],[2:3]$ on three lines fails on the zero-one vector $(1,1,0)$: it gives $(1,1,0)$ after the first comparator and $(1,0,1)$ after the second. The map of the proof sends this to the real input $(5,5,3)$, whose output $(5,3,5)$ is out of order. In the other direction, the network $[1:2],[2:3],[1:2]$ sorts all eight zero-one vectors (Table 1), so by part (c) it sorts every input of three numbers, ties included.
+The proof is constructive, and a small case shows the threshold map at work. The network $[1:2],[2:3]$ on three lines sends the real input $(5,5,3)$ to $(5,3,5)$, which is out of order at the first two lines. The map of the proof is $f(u)=[u\ge5]$, and it sends the input to the zero-one vector $(1,1,0)$, which the network turns into $(1,1,0)$ after the first comparator and $(1,0,1)$ after the second, again out of order. In the other direction, the network $[1:2],[2:3],[1:2]$ sorts all eight zero-one vectors (Table 1), so by part (c) it sorts every input of three numbers, ties included.
 
 With the principle in hand, the first real construction can be checked: merging by odd and even entries.
 
@@ -100,7 +100,7 @@ The size follows from the construction. The two sub-merges have the sizes of the
 
 For the delay, let $D(m,n)$ be the delay of the network. For $m=n=1$ it is $1=1+\lceil\lg1\rceil$. Let $mn\ge2$ and $M=\max(m,n)\ge2$. The two sub-merges run side by side, and the comparators of step (ii) come after both, on one level. So $D(m,n)\le1+\max(D(\lceil m/2\rceil,\lceil n/2\rceil),D(\lfloor m/2\rfloor,\lfloor n/2\rfloor))$, where $D=0$ if a list is empty. By induction both terms are at most $1+\lceil\lg\lceil M/2\rceil\rceil$, because the second pair has the smaller maximum. For $M\ge2$ the identity $\lceil\lg\lceil M/2\rceil\rceil=\lceil\lg M\rceil-1$ holds, so $D(m,n)\le1+\lceil\lg M\rceil$. $\square$
 
-Table 2 lists $C(m,n)$ for small $m$ and $n$. A program that builds $M(m,n)$ for all $m,n\le24$ finds the delay $1+\lceil\lg\max(m,n)\rceil$ exactly (Table 4), so the bound of the theorem is an equality in this range.
+Table 2 lists $C(m,n)$ for small $m$ and $n$. For all $m,n\le24$ the network $M(m,n)$ has delay exactly $1+\lceil\lg\max(m,n)\rceil$ (Table 4), so the bound of the theorem is an equality in this range.
 
 To see the recurrence at work, take $m=3$ and $n=2$. Then $C(3,2)=C(2,1)+C(1,1)+\lfloor4/2\rfloor$, where $C(2,1)=C(1,1)+C(1,0)+\lfloor2/2\rfloor=1+0+1=2$ and $C(1,1)=1$, so $C(3,2)=2+1+2=5$. For equal lengths the recurrence is simpler: $C(4,4)=2C(2,2)+3$ with $C(2,2)=2C(1,1)+1=3$ gives $C(4,4)=9$, which is $t2^t+1$ for $t=2$, as the next theorem says in general.
 
@@ -196,11 +196,11 @@ procedure SortNet(W):
     return (L1 followed by L2 followed by L3, out)
 ```
 
-For $n=6$ the call splits the lines into $\{1,2,3\}$ and $\{4,5,6\}$. Each three-line sort is $[1:2],[1:3],[2:3]$ on its own lines, which is the merge of $(1)$ with $(1)$ and then of $(2)$ with $(1)$. The merge of the two sorted halves has $C(3,3)=6$ comparators $[1:4],[3:6],[3:4],[2:5],[2:3],[4:5]$, so the network has size $12=c(6)$. Table 8 shows the vector after each comparator for the input $(5,2,9,1,7,3)$, and the output is in order.
+For $n=6$ the call splits the lines into $\{1,2,3\}$ and $\{4,5,6\}$. Each three-line sort is $[1:2],[1:3],[2:3]$ on its own lines, which merges two single lines and then merges the sorted pair with the third line. The merge of the two sorted halves has $C(3,3)=6$ comparators $[1:4],[3:6],[3:4],[2:5],[2:3],[4:5]$, so the network has size $12=c(6)$. Table 8 shows the vector after each comparator for the input $(5,2,9,1,7,3)$, and the output is in order.
 
 The invariant has two stages. After the comparators of $L_1$ and $L_2$, the lines of $A$ hold the first half in order and the lines of $B$ hold the second half in order; after $L_3$ the lines of `out` hold all $n$ values in order. The size is $c(n)$ and the delay is at most $\binom{1+\lceil\lg n\rceil}{2}$.
 
-The zero-one principle is itself an algorithm for testing a network, and it is the one that produced the checks reported in the tables. The only trick is to pack all $2^n$ inputs into bit strings, so that one logical operation does the work of $2^n$ comparisons.
+The zero-one principle is itself an algorithm for testing a network, and it gives the checks in the tables. The only trick is to pack all $2^n$ inputs into bit strings, so that one logical operation does the work of $2^n$ comparisons.
 
 **Algorithm C5.5.3.4.10 (test a network on all zero-one inputs).** Input: a comparator list $L$ on $n$ lines. Output: the number of zero-one inputs that the network does not sort.
 
@@ -436,7 +436,7 @@ The input $(8,5,3,4,6,9)$ falls and then rises. The first four comparators sort 
 
 ### The exercises
 
-Exercises 1 to 16 of Section 5.3.4 are the ones that belong with this part. Exercise 1, the diagram of the odd-even merge for $m=3$ and $n=5$, is the quickest test of Theorem C5.5.3.4.5, and Exercise 5 reads off the delay of Batcher's sorting network. Exercises 10 to 12 take the bitonic sorter further: they ask for its validity, for sequences that rise and then fall, and for what happens to the join and meet of two bitonic sequences. Exercises 3 and 9 are about the exact size of merging networks and use the recurrence for $C(m,n)$. Exercises 4 and 6 concern delay, and 13 to 16 reach towards Stone's shuffle network, Alekseev's conjugates and nonstandard comparators. None of them has a solution in X3 yet.
+Exercises 1 to 16 of Section 5.3.4 belong with this part. Exercise 1, the diagram of the odd-even merge for $m=3$ and $n=5$, is the quickest test of Theorem C5.5.3.4.5, and Exercise 5 reads off the delay of Batcher's sorting network. Exercises 10 to 12 take the bitonic sorter further: they ask for its validity, for sequences that rise and then fall, and for what happens to the join and meet of two bitonic sequences. Exercises 3 and 9 are about the exact size of merging networks and use the recurrence for $C(m,n)$. Exercises 4 and 6 concern delay, and 13 to 16 reach towards Stone's shuffle network, Alekseev's conjugates and nonstandard comparators.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -463,4 +463,4 @@ Nothing in this part is formalized in Lean. The zero-one principle, the merging 
 
 ### Notes and history
 
-K. E. Batcher published the odd-even merge and the bitonic sorter in 1968 and patented the bitonic sorter in 1969. The zero-one principle was used for networks from the 1950s, and its proof by threshold maps is the standard one. The sizes of Table 5 agree with the table of $c(n)$ in TAOCP, eq. (11). The program runs, the zero-one runs of every network and the check of the bit structure of the bitonic network for orders up to 32 were made for this handbook.
+K. E. Batcher published the odd-even merge and the bitonic sorter in 1968 and patented the bitonic sorter in 1969. The zero-one principle was used for networks from the 1950s, and its proof by threshold maps is the standard one. The sizes of Table 5 agree with the table of $c(n)$ in TAOCP, eq. (11). The zero-one checks of every network and of the bit structure of the bitonic network for orders up to 32 are new in this handbook.

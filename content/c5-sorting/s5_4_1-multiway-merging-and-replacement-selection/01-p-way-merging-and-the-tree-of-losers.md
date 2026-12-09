@@ -18,19 +18,19 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 A two-way merge compares the front records of two runs and writes the smaller. With $P$ runs the same step needs the smallest of $P$ front records, and a plain scan of the fronts costs $P-1$ comparisons for every record written. A binary tree of matches does much better. After a record leaves, only the matches on one path from a leaf to the root can change, and so the cost falls to at most $\lceil\lg P\rceil$ comparisons per record.
 
-The part defines the $P$-way merge and the tree of losers, proves that one update of the tree is correct and costs $\lfloor\lg(P+q)\rfloor$ comparisons, and bounds the whole merge of $n$ records by $(P-1)+n\lceil\lg P\rceil$ comparisons. A hand run on four runs shows the tree after every output, and a table gives the mean path length for $P=2,\ldots,10$.
+The update from the leaf of slot $q$ costs exactly $\lfloor\lg(P+q)\rfloor$ comparisons, so a whole merge of $n$ records costs at most $(P-1)+n\lceil\lg P\rceil$, the first term paying for building the tree once.
 
 ### The ideas
 
-**Fronts.** A $P$-way merge keeps one front record for each run. The next output is the smallest front record, and after it leaves, its place is taken by the following record of the same run. Nothing else changes.
+A $P$-way merge keeps one front record for each run. The next output is the smallest front, and when it leaves, the following record of the same run takes its place; nothing else changes. So the problem is to find the least of $P$ keys again and again when only one of them changes at a time.
 
-**A tournament.** Picture the $P$ fronts as the players of a knockout tournament in which the smaller key wins a match. The champion is the next output. A match must be replayed only when one of its two players has changed.
+Picture the fronts as the players of a knockout tournament in which the smaller key wins each match. The champion is the next output, and a match needs to be replayed only when one of its two players has changed. When the champion leaves, a newcomer takes its seat, and on the way up it meets exactly the players that the old champion met and beat. Hence if every internal node remembers the loser of its match, the newcomer finds all its opponents along one path to the root, and the rest of the tree is never touched.
 
-**Store the loser.** The old champion has left and a newcomer has taken its seat. On the way up, the newcomer meets exactly the players that the old champion met and beat. If every internal node remembers the loser of its match, the newcomer finds all of these opponents along the path to the root, and the other half of the tree is never touched.
-
-**Ties.** A key may occur in several runs. The tree compares the pair (key, slot), so equal keys leave in the order of their slots, and the merge is stable.
+One detail remains. A key may occur in several runs, and the tree must still give a definite answer, so it compares the pair (key, slot); equal keys then leave in the order of their slots, and the merge is stable.
 
 ### Definitions, results and proofs
+
+The merge itself comes first, with the rule for ties made explicit, since the tree has to reproduce it exactly.
 
 **Definition C5.5.4.1.1 (P-way merge, TAOCP Section 5.4.1).** Let $\rho_0,\ldots,\rho_{P-1}$ be $P\ge1$ runs, each sorted in ascending order. The $P$-way merge of them is the run that holds every record of every $\rho_q$ once, produced by this rule: output the front record of the run whose front key is least, and break a tie in favour of the run with the smaller index $q$. A run that is empty has no front record.
 
@@ -39,6 +39,8 @@ Node: 5.4.1-def-pway · Lean: `TAOCP.S5_4_1.pmerge`
 The rule for ties makes the merge stable. Records with equal keys leave in the order of the run index, and records of one run leave in the order of that run. The merge of $P=1$ run is a copy of it, and the merge of runs with $n_0,\ldots,n_{P-1}$ records has $n_0+\cdots+n_{P-1}$ records.
 
 Take three runs with the keys $(2,9,9)$, $(4,5)$ and $(1,9)$ in the slots $0,1,2$. The output is $1,2,4,5,9,9,9$. The three keys 9 leave in this order: the first 9 of slot 0, the second 9 of slot 0, the 9 of slot 2. Slot 1 is already empty when the 9s start. If one run is empty, as with $\rho_0=()$ and $\rho_1=(3,8)$, the merge is a copy of the other run.
+
+A scan of the fronts finds this least record with $P-1$ comparisons. The tournament of the ideas does it with far fewer, and its state is small enough to write down exactly.
 
 **Definition C5.5.4.1.2 (tree of losers, TAOCP Section 5.4.1).** Let $P\ge2$. Number the leaves $P,P+1,\ldots,2P-1$ and the internal nodes $1,\ldots,P-1$. Node $t$ has the children $2t$ and $2t+1$, and the parent of node $m\ge2$ is $\lfloor m/2\rfloor$. Leaf $P+q$ belongs to slot $q$ and holds the front key $k_q$ of run $\rho_q$, or $\infty$ if the run is empty. Compare slots by the pair $(k_q,q)$ in lexicographic order, written $a\prec b$, with $\infty$ above every real key. The winner of a leaf is its slot. The winner of an internal node is the $\prec$-least of the winners of its two children, and the other one is the loser of the node. The tree of losers stores the loser $L[t]$ of each internal node $t=1,\ldots,P-1$ and the champion $c$, which is the winner of node 1.
 
@@ -49,6 +51,8 @@ The tree has $P-1$ internal nodes, each holding one slot number, and so the whol
 Let $P=4$ and the front keys be $14,22,9,35$ in the slots $0,1,2,3$. Node 2 has the leaves of slots 0 and 1, where 14 beats 22, so $L[2]=1$. Node 3 has the slots 2 and 3, where 9 beats 35, so $L[3]=3$. Node 1 plays slot 0 (14) against slot 2 (9). Slot 2 wins, so $L[1]=0$ and the champion is $c=2$.
 
 The number of leaves need not be a power of 2. For $P=3$ with all three front keys equal to 6, the leaves are $3,4,5$. Node 2 has the leaves 4 and 5, which are the slots 1 and 2. The keys tie and slot 1 is smaller, so slot 1 wins and $L[2]=2$. Node 1 has the child node 2, with winner slot 1, and the leaf 3, which is slot 0. The keys tie again and slot 0 wins, so $L[1]=1$ and $c=0$.
+
+The point of storing losers is that the tree can be repaired along a single path when the champion's key changes.
 
 **Lemma C5.5.4.1.3 (replacing the champion, TAOCP Section 5.4.1).** Let $(L,c)$ be the tree of losers for the front keys $k_0,\ldots,k_{P-1}$. Change the key of the champion slot $c$ to a new value. Then run the update: put $q\leftarrow c$ and $t\leftarrow\lfloor(P+c)/2\rfloor$. While $t\ge1$, compare $L[t]$ with $q$ in the order $\prec$ with the new key of slot $c$. If $L[t]\prec q$, swap $L[t]$ and $q$. Then put $t\leftarrow\lfloor t/2\rfloor$. At the end put $c\leftarrow q$. Then $(L,c)$ is the tree of losers for the new keys. The loop runs $\lfloor\lg(P+c)\rfloor$ times, with one comparison each, and $\lfloor\lg(P+c)\rfloor\le\lceil\lg P\rceil$.
 
@@ -70,7 +74,7 @@ Now go up the path. Before the first iteration, $q=c$ is the winner of the leaf.
 
 The number of iterations is the number of nodes on the path from leaf $P+c$ to node 1. The node numbers on the path are $\lfloor(P+c)/2^j\rfloor$ for $j=1,2,\ldots$ down to 1, which are $\lfloor\lg(P+c)\rfloor$ values. Since $P+c\le2P-1$, the count is at most $\lfloor\lg(2P-1)\rfloor$. Let $2^m<P\le2^{m+1}$, so $\lceil\lg P\rceil=m+1$. Then $2P-1<2^{m+2}$, so $\lfloor\lg(2P-1)\rfloor\le m+1$. Every $P\ge2$ has such an $m\ge0$, so the count is at most $\lceil\lg P\rceil$.
 
-As a check, the count formula gives $\lfloor\lg6\rfloor=2$ comparisons for $P+c=6$ and $\lfloor\lg3\rfloor=1$ for $P+c=3$, in agreement with the two updates above.
+One update per output record, plus the cost of building the tree, gives the cost of the whole merge.
 
 **Theorem C5.5.4.1.4 (cost of a P-way merge with the tree, TAOCP Section 5.4.1).** Merge $P\ge2$ runs with $n$ records in all, using the tree of losers. The tree is built with $P-1$ comparisons. Each output record is followed by one update of Lemma C5.5.4.1.3 that costs at most $\lceil\lg P\rceil$ comparisons. So the merge costs at most $(P-1)+n\lceil\lg P\rceil$ comparisons of pairs. If $P$ is a power of 2, the cost is exactly $(P-1)+n\lg P$.
 
@@ -86,7 +90,7 @@ Build the tree bottom up. For $t=P-1,P-2,\ldots,1$, play one match between the w
 
 If $P=2^m$, the leaves are $2^m,\ldots,2^{m+1}-1$, all of depth $m$, so each update costs exactly $\lfloor\lg(P+c)\rfloor=m=\lg P$. A merge of $n=0$ records never starts the loop and costs only the $P-1$ of the build.
 
-**The mean path length.** When $P$ is not a power of 2 the leaves lie at two depths, $\lfloor\lg P\rfloor$ and $\lceil\lg P\rceil$. If the outputs are spread evenly over the slots, the mean cost of an update is $\frac1P\sum_{q=0}^{P-1}\lfloor\lg(P+q)\rfloor$. Summing this for $P=2,\ldots,10$ and setting it beside $\lceil\lg P\rceil$ gives the table.
+When $P$ is not a power of 2 the leaves lie at two depths, $\lfloor\lg P\rfloor$ and $\lceil\lg P\rceil$. If the outputs are spread evenly over the slots, the mean cost of an update is $\frac1P\sum_{q=0}^{P-1}\lfloor\lg(P+q)\rfloor$. Summing this for $P=2,\ldots,10$ and setting it beside $\lceil\lg P\rceil$ gives the table.
 
 | $P$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 |---|---|---|---|---|---|---|---|---|---|

@@ -18,19 +18,19 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 The first phase of an external sort turns the file into runs. The simplest way fills the memory, sorts it and writes one run per load, so every run has $P$ records if the memory holds $P$. Replacement selection does better. It keeps $P$ records in memory, writes the least one that can still extend the current run, and reads a new record in its place. A record that is too small for the current run waits in memory for the next one. On random data the runs come out about $2P$ records long.
 
-The part defines the method with run tags, proves that it writes ascending runs and that every run except the last has at least $P$ records, and states it as a program on the tree of losers of Part 1. A hand run with $P=3$ and 14 keys shows the memory after every step. The lengths of the runs are studied in Part 3.
+Even in the worst case the method is no worse than sorting memory loads: every run except the last has at least $P$ records. Why the runs are about twice as long on random data is the subject of Part 3.
 
 ### The ideas
 
-**A tag for every record.** Each record in memory carries the number of the run it will join. The record that leaves is the one with the least pair (tag, key), and so all records of run 1 leave before the first record of run 2.
+The bookkeeping is simplest if each record in memory carries the number of the run it will join, its tag. The record that leaves is then the one with the least pair (tag, key), so all records of run 1 leave before the first record of run 2, and no separate test for the end of a run is needed.
 
-**The new record.** The record that comes in takes the place of the one that left. If its key is at least the key that just left, it can still extend the current run and gets the same tag. If its key is smaller it would break the order, so it gets the next tag and waits.
+The record that comes in takes the place of the one that left. If its key is at least the key just written, it can still extend the current run and gets the same tag; if its key is smaller it would break the order, so it gets the next tag and waits. The memory thus acts as a filter: it passes large keys on to the current run and holds small ones back for the next, and the current run goes on growing as long as large keys keep arriving.
 
-**Why runs grow.** An incoming key smaller than the last output has to wait, but a larger key joins the run at once. The memory is a filter: it passes large keys to the current run and holds small ones back for the next, and the current run keeps growing as long as some large key arrives.
-
-**The tree.** The pair (tag, key) serves as the key of the tree of losers of Part 1. One update of the tree per record costs at most $\lceil\lg P\rceil$ comparisons.
+Since the pair (tag, key) is just a key with a richer order, the tree of losers of Part 1 does the selection unchanged, at a cost of at most $\lceil\lg P\rceil$ comparisons per record.
 
 ### Definitions, results and proofs
+
+The ideas become a precise rule once the start and the end are fixed: the memory starts full with tag 1, and it drains when the input runs out.
 
 **Definition C5.5.4.1.6 (replacement selection, TAOCP Section 5.4.1).** Let $K_1,K_2,\ldots,K_N$ be the input keys, $N\ge1$, and let $P\ge1$ be the number of slots in memory. Replacement selection of capacity $P$ starts with the first $\min(P,N)$ keys in memory, each with the tag 1. It then repeats the following step. Take the pair $(r,K)$ of least (tag, key) from memory, breaking ties by slot, and write $K$ to the output as a member of run $r$. If input remains, read the next key $x$ into the slot of the written pair, with the tag $r$ if $x\ge K$ and the tag $r+1$ if $x<K$. If no input remains, the slot becomes empty. The method stops when the memory is empty. The runs are the groups of output keys with equal tag.
 
@@ -41,6 +41,8 @@ The tag $r+1$ marks a key that cannot join run $r$. The rule $x\ge K$, rather th
 Take $P=2$ and the keys $5,3,8,1,9$. The memory starts as $(1,5),(1,3)$. Step 1 writes 3 and reads 8, which is at least 3, so the memory is $(1,5),(1,8)$. Step 2 writes 5 and reads 1, which is smaller than 5, so the new pair is $(2,1)$ and the memory is $(1,8),(2,1)$. Step 3 writes 8 and reads 9, so the memory is $(1,9),(2,1)$. Step 4 writes 9 and the input is empty. Step 5 writes 1. The runs are $(3,5,8,9)$ and $(1)$.
 
 With one slot, a run is a maximal ascending block of the input. Take $P=1$ and the keys $4,4,2,7$. The memory starts as $(1,4)$. Step 1 writes 4 and reads 4, and since $4\ge4$ the pair is $(1,4)$. Step 2 writes 4 and reads 2, which is smaller, so the pair is $(2,2)$. Step 3 writes 2 and reads 7, so the pair is $(2,7)$, and step 4 writes 7. The runs are $(4,4)$ and $(2,7)$.
+
+The examples suggest three things that hold in general: the tags never skip a value, each run comes out sorted, and no run but the last is short.
 
 **Lemma C5.5.4.1.7 (the runs of replacement selection, TAOCP Section 5.4.1).** Let replacement selection of capacity $P$ run on $N\ge1$ keys. Then the following four facts hold. (a) Every input key is written exactly once. (b) The pairs written form a nondecreasing sequence in the order (tag, key). So the keys of each run are in ascending order, and the tags of the written pairs run through $1,2,\ldots,R$ without a gap, where $R$ is the number of runs. (c) Every run except the last has at least $P$ keys. (d) The number of runs satisfies $1\le R\le\lfloor(N-1)/P\rfloor+1$.
 
@@ -58,7 +60,7 @@ Let $m$ be the least tag in memory. Claim: every tag in memory is $m$ or $m+1$, 
 
 (b) Each written pair is the least in memory, and every pair in memory is at least the last written pair. So the next written pair is at least the last one. The tag of the written pair is the least tag $m$ in memory, and $m$ increases by at most 1 from step to step, by the claim. So the tags written are $1,2,\ldots,R$ with no gap, and inside one tag the keys are in ascending order.
 
-(c) Let run $r$ be a run that is not the last. Then some key gets the tag $r+1$. Look at the first step $s$ at which a pair with the tag $r+1$ is created. At step $s$ the written pair has the tag $r$, because a pair gets the tag $r+1$ only when the written key has the tag $r$ and the new key is smaller. Input was available at step $s$, so the memory holds $P$ pairs after the step, and by the claim their tags are $r$ or $r+1$. Let $a$ be the number of pairs with the tag $r+1$ in memory after step $s$, and $b=P-a$ the number with the tag $r$. No pair with the tag $r+1$ was written before step $s$, since the tags written before step $s$ are at most $r$ and the first tag $r+1$ pair is created at step $s$. So the $a$ pairs were all created at steps up to $s$, each at a step where a pair of the tag $r$ was written. Thus at least $a$ pairs of the tag $r$ were written up to step $s$. The $b$ pairs of the tag $r$ in memory are written later in run $r$. So run $r$ has at least $a+b=P$ keys.
+(c) The idea is to look at the moment when run $r+1$ is first seeded: at that moment the memory is full, and all but one of its records still belong to run $r$. Let run $r$ be a run that is not the last. Then some key gets the tag $r+1$; let $s$ be the first step at which a pair with the tag $r+1$ is created. A pair gets the tag $r+1$ only when the written pair has the tag $r$ and the new key is smaller, so step $s$ writes a key of run $r$. Input was available at step $s$, so the memory holds $P$ pairs after the step, and by the claim their tags are $r$ or $r+1$. Exactly one of them has the tag $r+1$, the pair just created, because $s$ is the first step that creates such a pair and the tags $r+1$ cannot come from the start, where all tags are 1 and $r+1\ge2$. So the other $P-1$ pairs have the tag $r$, and they are written later in run $r$. Together with the key written at step $s$, run $r$ has at least $P$ keys.
 
 (d) The runs $1,\ldots,R-1$ have at least $P$ keys each and the last run has at least 1, so $N\ge(R-1)P+1$, which gives $R\le(N-1)/P+1$. Since $R$ is an integer, $R\le\lfloor(N-1)/P\rfloor+1$. Also $R\ge1$ because $N\ge1$.
 
@@ -120,7 +122,7 @@ The tree build costs $P-1$ comparisons of pairs. Each of the $N$ written pairs c
 
 ### The exercises
 
-Exercises 11 to 18 of Section 5.4.1 belong to this part. Exercises 13 and 17 are the quickest: one asks why the second run tends to be longer than the first, and the other asks for the output on input in decreasing order, which shows the worst case of the method. Exercise 15 is a true or false question that is settled in Lean, with the answer false. Exercise 18 asks what a second pass over the output does, and Exercise 14 uses the snowplow picture of Part 3 for the last two runs. Exercise 16, on sorting a file in a single pass, and Exercise 12, a detailed operation count rated 46, need the most work and are best left for last.
+Exercises 11 to 18 of Section 5.4.1 belong to this part. Exercises 13 and 17 are the quickest: one asks why the second run tends to be longer than the first, and the other asks for the output on input in decreasing order. Exercise 15, a true or false question about the length of the final run, is a good test of part (c) of Lemma C5.5.4.1.7 and of what it leaves open. Exercise 18 asks what a second pass over the output does, and Exercise 14 uses the snowplow picture of Part 3 for the last two runs. Exercise 16, on sorting a file in a single pass, and Exercise 12, a detailed operation count rated 46, need the most work and are best left for last.
 
 | Exercise | Rating | Markers | Topic | Lean | Solution |
 |---|---|---|---|---|---|
@@ -135,7 +137,7 @@ Exercises 11 to 18 of Section 5.4.1 belong to this part. Exercises 13 and 17 are
 
 ### Lean
 
-The Lean development has a function for replacement selection with memory for $P$ records. It works on a state that holds the records of the current run and those that wait for the next run, and it picks the smallest key by a plain search. There is no tree of losers and there are no run numbers in it, so it models the method of Definition C5.5.4.1.6 rather than the program of Algorithm C5.5.4.1.8. For $P\ge1$ it is proved that every run is increasing, that the runs together are a permutation of the input, and that every run but the last has at least $P$ records, which are parts (a) to (c) of Lemma C5.5.4.1.7. The empty input gives no run. Exercise 5.4.1-15 is stated and proved: the statement says that the final run never has more than $P$ records, and the Lean result is the denial of that claim. The run numbers of the algorithm and the other exercises are not formalized.
+The Lean development has a function for replacement selection with memory for $P$ records. It works on a state that holds the records of the current run and those that wait for the next run, and it picks the smallest key by a plain search. There is no tree of losers and there are no run numbers in it, so it models the method of Definition C5.5.4.1.6 rather than the program of Algorithm C5.5.4.1.8. For $P\ge1$ it is proved that every run is increasing, that the runs together are a permutation of the input, and that every run but the last has at least $P$ records, which are parts (a) to (c) of Lemma C5.5.4.1.7. The empty input gives no run. Exercise 5.4.1-15, on whether the final run can have more than $P$ records, is stated and settled there, so a reader who has answered it can compare with a checked proof. The run numbers of the algorithm and the other exercises are not formalized.
 
 ### Notes and history
 
