@@ -14,27 +14,33 @@ reviewed_by: []
 
 ### Statement
 
-Count, at each vertex, the edges that meet it. Adding these numbers over all vertices counts every edge twice, once at each end, and many of the first results of graph theory follow from this. It raises a converse: given a list of numbers, is there a simple graph with exactly these degrees?
+Count, at each vertex, the edges that meet it. Adding these numbers over all vertices counts every edge twice, once at each end, and many of the first results of graph theory follow from this. The count also raises a converse: given a list of numbers, is there a simple graph with exactly these degrees?
 
 **Definition P8.1.27 (degree).** The *degree* $d(v)$ of a vertex $v$ of a graph is the number of edges incident with $v$, where a loop counts twice. A vertex of degree $0$ is *isolated*, and a vertex of degree $1$ is a *leaf*. The *minimum degree* is $\delta(G)$ and the *maximum degree* is $\Delta(G)$. In a simple graph $d(v) = |N(v)|$.
 
 Lean: Mathlib `SimpleGraph.degree`, `SimpleGraph.minDegree` and `SimpleGraph.maxDegree` (defined in Mathlib).
 
+A loop counts twice so that the double count of the next theorem holds without exception, as the second example shows.
+
 **Example P8.1.28.** In $H$ of Section 1.1, with the edges $12, 13, 23, 34, 45$, the degrees are $d(1) = 2$, $d(2) = 2$, $d(3) = 3$, $d(4) = 2$ and $d(5) = 1$. So $\delta(H) = 1$ and $\Delta(H) = 3$, and $5$ is a leaf.
 
 **Example P8.1.29.** In the graph $M$ of Section 1.1, the vertex $a$ has the edges $e_1, e_2$, so $d(a) = 2$. The vertex $b$ has $e_1, e_2, e_3$, so $d(b) = 3$. The vertex $c$ has $e_3$ and the loop $e_4$, which counts twice, so $d(c) = 3$. The sum is $8 = 2 \cdot 4$.
+
+In both graphs the degrees add up to twice the number of edges. This holds for every graph, and it has a consequence about parity that restricts which lists can be degree lists.
 
 **Theorem P8.1.30 (the handshake lemma).** For each graph $G$ with $m$ edges, $\sum_{v \in V} d(v) = 2m$. So the number of vertices of odd degree is even.
 
 Lean: `SimpleGraph.sum_degrees_eq_twice_card_edges` and `SimpleGraph.even_card_odd_degree_vertices` (proved in Mathlib).
 
-*Proof.* Count the pairs $(v, e)$ with $v$ an end of $e$, where a loop is counted with multiplicity two, in two ways. For a fixed vertex $v$ the number of pairs is $d(v)$ by the definition, so the total is $\sum_v d(v)$. For a fixed edge $e$ the number is $2$: an edge with two ends has two pairs, and a loop has one end with multiplicity two. So the total is $2m$. For the second claim let $A$ be the set of vertices of odd degree and $B$ the others. Then $\sum_{v \in A} d(v) = 2m - \sum_{v \in B} d(v)$ is even. A sum of $|A|$ odd numbers has the parity of $|A|$, so $|A|$ is even. $\square$
+*Proof.* The idea is to count the pairs $(v, e)$ with $v$ an end of $e$, where a loop is counted with multiplicity two, in two ways. For a fixed vertex $v$ the number of pairs is $d(v)$ by the definition, so the total is $\sum_v d(v)$. For a fixed edge $e$ the number is $2$: an edge with two ends has two pairs, and a loop has one end with multiplicity two. So the total is $2m$. For the second claim let $A$ be the set of vertices of odd degree and $B$ the others. Then $\sum_{v \in A} d(v) = 2m - \sum_{v \in B} d(v)$ is even. A sum of $|A|$ odd numbers has the parity of $|A|$, so $|A|$ is even. $\square$
 
 **Example P8.1.31.** The graph $K_{2,3}$ has the degrees $3, 3$ on the side of two and $2, 2, 2$ on the side of three. The sum is $12 = 2 \cdot 6$, and the six edges agree with $mn = 6$. No vertex has odd degree except the two of degree $3$, an even number.
 
-The lemma is a necessary condition on a list of degrees; the next example shows that it is not sufficient.
+The lemma is a necessary condition on a list of degrees. The next example shows that it is not sufficient.
 
 **Example P8.1.32.** No simple graph has the degrees $(3, 3, 3, 1)$. The sum is $10$, even, so the lemma allows it, but three vertices of degree $3$ in a graph of four vertices are adjacent to all others, so the fourth vertex has degree at least $3$. A graph with degrees $(3, 2, 2)$ does not exist, since the sum is $7$, odd.
+
+To speak of the list of degrees of a graph without regard to the order of its vertices, sort it.
 
 **Definition P8.1.33 (degree sequence).** The *degree sequence* of a graph with $n$ vertices is the list of its degrees in non-increasing order, $d_1 \ge d_2 \ge \dots \ge d_n$. A list of non-negative integers is *graphical* when it is the degree sequence of a simple graph.
 
@@ -42,7 +48,7 @@ The lemma is a necessary condition on a list of degrees; the next example shows 
 
 **Example P8.1.35.** The list $(3, 3, 2, 2, 2)$ is graphical, and $K_{2,3}$ shows it. The list $(2, 2, 1)$ is not graphical, since its sum is odd. The list $(4, 1, 1, 1, 1)$ is graphical, with the star $K_{1,4}$.
 
-Even a graphical list is constrained: degrees cannot all be different.
+A graphical list is constrained further: the degrees cannot all be different.
 
 **Proposition P8.1.36 (two equal degrees).** A simple graph with at least two vertices has two vertices of the same degree.
 
@@ -56,23 +62,29 @@ Lean: not yet stated in this form. The nearest result in Mathlib is `SimpleGraph
 
 ### Proof
 
-Which lists are graphical? The test below reduces a list of $n$ numbers to a list of $n - 1$ numbers.
+Which lists are graphical? The parity condition is not enough, so a test is needed that decides each list. The one below removes the vertex of largest degree, and so reduces a list of $n$ numbers to a list of $n - 1$ numbers.
 
 **Theorem P8.1.39 (Havel and Hakimi).** Let $n \ge 2$ and let $d_1 \ge \dots \ge d_n \ge 0$ be integers. Let $d_1 \le n - 1$. Let $d'$ be the list of $n - 1$ numbers $d_2 - 1, \dots, d_{d_1 + 1} - 1, d_{d_1 + 2}, \dots, d_n$. Then $(d_1, \dots, d_n)$ is graphical if and only if $d'$ is graphical. If $d_1 > n - 1$ the list is not graphical.
 
 Lean: not yet stated in Mathlib. The nearest result in Mathlib is `SimpleGraph.sum_degrees_eq_twice_card_edges`, which gives the necessary condition of an even sum.
 
-*Proof.* The point is that a vertex of largest degree may always be joined to the $d_1$ vertices of next largest degree: if a realisation that comes as close to this as possible fell short, an exchange of two edges would come closer. If $d_1 > n - 1$ the vertex of degree $d_1$ needs more neighbours than the other $n - 1$ vertices, so the list is not graphical. Let $d_1 \le n - 1$ and let the vertices be $v_1, \dots, v_n$. Put $S = \{v_2, \dots, v_{d_1 + 1}\}$, the $d_1$ vertices of largest degree after $v_1$.
+The proof has one idea: a vertex of largest degree may always be joined to the $d_1$ vertices of next largest degree. If a graph with the given degrees lacks this property, an exchange of two edges repairs it, so a graph that comes closest to the property must have it.
+
+*Proof.* If $d_1 > n - 1$ the vertex of degree $d_1$ needs more neighbours than the other $n - 1$ vertices, so the list is not graphical. Let $d_1 \le n - 1$ and let the vertices be $v_1, \dots, v_n$. Put $S = \{v_2, \dots, v_{d_1 + 1}\}$, the $d_1$ vertices of largest degree after $v_1$.
 
 Suppose first that $d'$ is graphical. Let $G'$ be a simple graph on $v_2, \dots, v_n$ with degrees $d'$, so that $v_i$ has degree $d_i - 1$ for $v_i \in S$ and $d_i$ for the others. Add the vertex $v_1$ and the $d_1$ edges from $v_1$ to $S$. The new graph is simple, $v_1$ has degree $d_1$, and each vertex of $S$ has degree $d_i$ again.
 
-Now suppose that the list is graphical. Among all simple graphs on $v_1, \dots, v_n$ with $d(v_i) = d_i$, choose a graph $G$ in which $v_1$ has the most neighbours in $S$. Suppose $N(v_1) \ne S$. Since $|N(v_1)| = d_1 = |S|$, there is a vertex $v_i \in S$ that is not adjacent to $v_1$, and a vertex $v_j \notin S$, $j > d_1 + 1$, that is adjacent to $v_1$. Since $i \le d_1 + 1 < j$, $d_i \ge d_j$. The swap needs a vertex $w$ outside $\{v_1, v_i, v_j\}$ that is adjacent to $v_i$ and not to $v_j$. If $v_i$ and $v_j$ are adjacent, then $v_i$ has $d_i - 1$ neighbours other than $v_j$, and $v_j$ has $d_j - 2$ neighbours other than $v_1$ and $v_i$. Since $d_i - 1 > d_j - 2$, some neighbour $w$ of $v_i$ other than $v_j$ is not a neighbour of $v_j$, and $w \ne v_1$ because $v_1$ is not adjacent to $v_i$. If $v_i$ and $v_j$ are not adjacent, then $v_i$ has $d_i$ neighbours, none of them $v_1$, and $v_j$ has $d_j - 1$ neighbours other than $v_1$. Since $d_i > d_j - 1$ again some neighbour $w$ of $v_i$ is not a neighbour of $v_j$, and $w \ne v_j$ since they are not adjacent. Now delete the edges $v_1 v_j$ and $v_i w$ and add the edges $v_1 v_i$ and $v_j w$. These two edges are new, since $v_1 v_i$ was absent by choice and $v_j w$ was absent by choice of $w$. Each of the four vertices loses one edge and gains one edge, so all degrees stay the same, and the graph stays simple. But now $v_1$ has one more neighbour in $S$, which contradicts the choice of $G$. So $N(v_1) = S$. Delete $v_1$. The remaining graph is simple on $v_2, \dots, v_n$ and its degrees are $d'$. $\square$
+Now suppose that the list is graphical. Among all simple graphs on $v_1, \dots, v_n$ with $d(v_i) = d_i$, choose a graph $G$ in which $v_1$ has the most neighbours in $S$. Suppose $N(v_1) \ne S$. Since $|N(v_1)| = d_1 = |S|$, there is a vertex $v_i \in S$ that is not adjacent to $v_1$, and a vertex $v_j \notin S$, $j > d_1 + 1$, that is adjacent to $v_1$. Since $i \le d_1 + 1 < j$, $d_i \ge d_j$.
 
-The theorem gives an algorithm: sort, delete $d_1$, subtract $1$ from the next $d_1$ entries, repeat. The list is graphical if and only if the process ends with the empty list or a list of zeros, and it is not graphical if an entry becomes negative or if some $d_1 > n - 1$.
+The exchange needs a vertex $w$ outside $\{v_1, v_i, v_j\}$ that is adjacent to $v_i$ and not to $v_j$. If $v_i$ and $v_j$ are adjacent, then $v_i$ has $d_i - 1$ neighbours other than $v_j$, and $v_j$ has $d_j - 2$ neighbours other than $v_1$ and $v_i$. Since $d_i - 1 > d_j - 2$, some neighbour $w$ of $v_i$ other than $v_j$ is not a neighbour of $v_j$, and $w \ne v_1$ because $v_1$ is not adjacent to $v_i$. If $v_i$ and $v_j$ are not adjacent, then $v_i$ has $d_i$ neighbours, none of them $v_1$, and $v_j$ has $d_j - 1$ neighbours other than $v_1$. Since $d_i > d_j - 1$ again some neighbour $w$ of $v_i$ is not a neighbour of $v_j$, and $w \ne v_j$ since they are not adjacent.
+
+Now delete the edges $v_1 v_j$ and $v_i w$ and add the edges $v_1 v_i$ and $v_j w$. These two edges are new, since $v_1 v_i$ was absent by choice and $v_j w$ was absent by choice of $w$. Each of the four vertices loses one edge and gains one edge, so all degrees stay the same, and the graph stays simple. But now $v_1$ has one more neighbour in $S$, which contradicts the choice of $G$. So $N(v_1) = S$. Delete $v_1$. The remaining graph is simple on $v_2, \dots, v_n$ and its degrees are $d'$. $\square$
+
+The theorem is an algorithm: sort, delete $d_1$, subtract $1$ from the next $d_1$ entries, repeat. The list is graphical if and only if the process ends with the empty list or a list of zeros, and it is not graphical if an entry becomes negative or if some $d_1 > n - 1$.
 
 **Example P8.1.40.** Take $(3, 3, 2, 2, 2)$. Delete the first $3$ and subtract from the next three: $(2, 1, 1, 2)$, sorted $(2, 2, 1, 1)$. Delete $2$: $(1, 0, 1)$, sorted $(1, 1, 0)$. Delete $1$: $(0, 0)$. The list is graphical. Reading the steps backward builds a graph on the vertices $1, \dots, 5$, named in the order of the list: the first step joins $1$ to $2, 3, 4$, the second joins $2$ to $5$ and $3$, and the third joins $5$ to $4$. The graph has the edges $12, 13, 14, 23, 25, 45$. It has a triangle, so it is not $K_{2,3}$, which also has the degrees $(3, 3, 2, 2, 2)$. A list can have several graphs.
 
-**Example P8.1.41.** Take $(4, 4, 3, 2, 1)$, whose sum $14$ is even. Delete $4$ and subtract from the next four: $(3, 2, 1, 0)$. Delete $3$ and subtract from the next three: $(1, 0, -1)$. An entry is negative, so the list is not graphical. For $n = 1, \dots, 7$ entries the test accepts $1, 2, 4, 11, 31, 102, 342$ lists, and these are exactly the numbers of different degree sequences of simple graphs found by listing all graphs on $n$ vertices.
+**Example P8.1.41.** Take $(4, 4, 3, 2, 1)$, whose sum $14$ is even, so the parity test passes. Delete $4$ and subtract from the next four: $(3, 2, 1, 0)$. Delete $3$ and subtract from the next three: $(1, 0, -1)$. An entry is negative, so the list is not graphical. Among the non-increasing lists of $n$ entries between $0$ and $n - 1$, for $n = 1, \dots, 7$, the test accepts $1, 2, 4, 11, 31, 102, 342$ lists, and these are exactly the numbers of different degree sequences of simple graphs found by listing all graphs on $n$ vertices.
 
 **Example P8.1.42.** A graph with the degree sequence $(5, 4, 3, 2, 2, 2)$ has the adjacency table below.
 
@@ -85,11 +97,13 @@ The theorem gives an algorithm: sort, delete $d_1$, subtract $1$ from the next $
 | 5 | 1, 2 | 2 |
 | 6 | 1, 2 | 2 |
 
+Graphs in which all degrees are equal have the simplest degree sequence and get a name.
+
 **Definition P8.1.43 (regular graph).** A graph is *$k$-regular* when each vertex has degree $k$. A $2$-regular graph is a disjoint union of cycles, which Exercise 1.3-7 proves.
 
 **Example P8.1.44.** $K_n$ is $(n-1)$-regular, $C_n$ is $2$-regular and $K_{n,n}$ is $n$-regular. The graph $Q_3$ is $3$-regular.
 
-**Example P8.1.45.** The numbers of labelled $k$-regular graphs on $\{1, \dots, n\}$ are $3$ for $(n, k) = (4, 2)$, $12$ for $(5, 2)$, $70$ for $(6, 2)$, $1$ for $(4, 3)$, $0$ for $(5, 3)$ and $70$ for $(6, 3)$, found by listing all graphs.
+**Example P8.1.45.** The numbers of labelled $k$-regular graphs on $\{1, \dots, n\}$ are $3$ for $(n, k) = (4, 2)$, $12$ for $(5, 2)$, $70$ for $(6, 2)$, $1$ for $(4, 3)$, $0$ for $(5, 3)$ and $70$ for $(6, 3)$, found by listing all graphs. The zero for $(5, 3)$ is the one that needs an explanation, and the theorem below gives it: $nk = 15$ is odd.
 
 **Theorem P8.1.46 (existence of regular graphs).** A simple $k$-regular graph on $n$ vertices exists if and only if $0 \le k \le n - 1$ and $nk$ is even.
 
