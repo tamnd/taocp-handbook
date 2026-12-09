@@ -56,9 +56,9 @@ Step $i$ fixes the entry that ends in position $i$, and no later step touches th
 | 2 | 3 | 1 | $\mathsf d\, \mathsf b\, \mathsf a\, \mathsf c$ |
 | 3 | 2 | 2 | $\mathsf d\, \mathsf b\, \mathsf a\, \mathsf c$ |
 
-The result is $\mathsf d\, \mathsf b\, \mathsf a\, \mathsf c$. Running all $24$ choice sequences for $n = 4$ gives $24$ different results.
+The result is $\mathsf d\, \mathsf b\, \mathsf a\, \mathsf c$. The $24$ choice sequences for $n = 4$ give $24$ different results.
 
-**Example P4.1.69 (all runs for $n = 3$).** The six choice pairs $(j_3, j_2)$ give the results in the table, which has each of the six permutations of $\mathsf{abc}$ once.
+**Example P4.1.69 (all runs for $n = 3$).** The six choice pairs $(j_3, j_2)$ give the results in the table.
 
 | $(j_3, j_2)$ | $(1,1)$ | $(1,2)$ | $(2,1)$ | $(2,2)$ | $(3,1)$ | $(3,2)$ |
 |---|---|---|---|---|---|---|
@@ -88,7 +88,7 @@ for i from 1 to n:
 
 There are $n^n$ equally likely choice sequences.
 
-**Example P4.1.72 ($n = 3$).** Running all $27$ choice sequences gives the six rearrangements of $\mathsf{abc}$ with these counts.
+**Example P4.1.72 ($n = 3$).** The $27$ choice sequences give the six rearrangements of $\mathsf{abc}$ with these counts.
 
 | result | $\mathsf{abc}$ | $\mathsf{acb}$ | $\mathsf{bac}$ | $\mathsf{bca}$ | $\mathsf{cab}$ | $\mathsf{cba}$ |
 |---|---|---|---|---|---|---|
@@ -131,13 +131,13 @@ The idea is that a subset determines the whole run, so its probability is a prod
 
 **Example P4.1.78.** Take $n = 5$ and $k = 2$ and the subset $S = \{2, 4\}$. At $t = 1$ ($m = 0$), the item is not selected with probability $1 - \frac25 = \frac35$. At $t = 2$ it is selected with probability $\frac24 = \frac12$. At $t = 3$ ($m = 1$) it is not selected with probability $1 - \frac13 = \frac23$. At $t = 4$ it is selected with probability $\frac12$. At $t = 5$ ($m = 2$) it is not selected with probability $1$. The product is $\frac35 \cdot \frac12 \cdot \frac23 \cdot \frac12 \cdot 1 = \frac{1}{10} = 1 / \binom52$.
 
-**Example P4.1.79.** The factors depend on the subset, but their product does not. For $S = \{1, 2\}$ the item $1$ is selected with probability $\frac25$ and the item $2$ with probability $\frac14$; then $k - m = 0$, so each of the items $3, 4, 5$ is rejected with probability $1$, and the product is $\frac25 \cdot \frac14 = \frac1{10}$ again.
+**Example P4.1.79.** The factors depend on the subset, but their product does not. For $S = \{1, 2\}$ the item $1$ is selected with probability $\frac25$ and the item $2$ with probability $\frac14$; then $k - m = 0$, so each of the items $3, 4, 5$ is rejected with probability $1$, and the product is $\frac25 \cdot \frac14 = \frac1{10}$ again. The same product $\frac1{10}$ comes out for each of the ten $2$-subsets of $\{1, \dots, 5\}$.
 
 ### Examples
 
 **Example P4.1.80 (the input model).** TAOCP Section 1.2.10 analyses an algorithm on all $n!$ arrangements of its input, each with the same weight. In the language of this chapter, the average of a quantity $Q$ is $\frac{1}{n!}\sum_{\sigma \in \mathfrak{S}_n} Q(\sigma)$, which is the finite average of the project over the permutations. For $n = 3$ and $Q$ the number of inversions (pairs $i < j$ with $\sigma_i > \sigma_j$), the six permutations $123, 132, 213, 231, 312, 321$ have $0, 1, 1, 2, 2, 3$ inversions. The sum is $9$ and the average is $\frac96 = \frac32$.
 
-**Example P4.1.81 (a random key for a table).** A table has $m$ slots, and the program chooses a slot by `choose j in {1..m}`. If $m$ is not a power of $2$, a fixed number of random bits cannot give a uniform slot: $s$ fair bits give outcomes with probabilities that are multiples of $2^{-s}$, and $\frac1m$ is not one for $m = 3$. Rejection repairs this: draw $3$ bits and start again when the value is $6$ or $7$. The result is uniform in $\{0, \dots, 5\}$, and each round ends with probability $\frac34$.
+**Example P4.1.81 (a random key for a table).** A table has $m$ slots, and the program chooses a slot by `choose j in {1..m}`. If $m$ is not a power of $2$, a fixed number of random bits cannot give a uniform slot: $s$ fair bits give outcomes with probabilities that are multiples of $2^{-s}$, and $\frac1m$ is one only when $m$ divides $2^s$. Rejection repairs this. For $m = 6$, draw $3$ bits and start again when the value is $6$ or $7$; the value is uniform in $\{0, \dots, 5\}$, so adding $1$ gives a uniform slot, and each round ends with probability $\frac34$.
 
 ### Exercises
 
