@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.17 - 2026-12-09
+
 ### Added
 - P5 Chapter 6, Asymptotic calculations for algorithms, is drafted.
 - P4 Chapter 8, Random trees and recursive structures, is drafted.
