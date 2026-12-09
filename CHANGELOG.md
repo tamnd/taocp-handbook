@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- The solutions of Sections 6.2.4, 6.3 and 6.5 state their computations as mathematics.
 - The solutions of Sections 5.2.3 to 5.3.3 state their computations as mathematics.
 - The solutions of Section 6.2.2 state their computations as mathematics.
 - P8 Chapter 2, Trees and their counts, and its solutions are rewritten in the voice of a mathematics text.
