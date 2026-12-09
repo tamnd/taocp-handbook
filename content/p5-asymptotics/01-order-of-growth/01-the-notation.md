@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-To say that $3n^2 + 5n + 2$ "grows like $n^2$" one has to decide what may be ignored: a constant factor, and a finite initial stretch of $n$. The definitions below make this exact, so that every estimate carries its constants with it. The functions of this section have real or complex values and are defined for all integers $n \ge n_1$, for some $n_1$. A statement about "large $n$" means a statement that holds for all $n$ from some point on. The constants $M$, $L$ and $n_0$ are real numbers with $M > 0$, $L > 0$ and $n_0 \ge n_1$.
+To say that $3n^2 + 5n + 2$ "grows like $n^2$" one has to decide what may be ignored: a constant factor, and a finite initial stretch of $n$. The functions of this section have real or complex values and are defined for all integers $n \ge n_1$, for some $n_1$. A statement about "large $n$" means a statement that holds for all $n$ from some point on. The constants $M$, $L$ and $n_0$ are real numbers with $M > 0$, $L > 0$ and $n_0 \ge n_1$.
 
 **Definition P5.1.1 (big oh).** Write $f(n) = O(g(n))$ when there are constants $M$ and $n_0$ such that $|f(n)| \le M\,|g(n)|$ for all $n \ge n_0$. The pair $(M, n_0)$ is a *witness* of the statement. A statement that has a witness has many: a larger $M$ and a larger $n_0$ give another witness.
 
@@ -42,7 +42,7 @@ Lean: Mathlib `Asymptotics.IsLittleO`, written `f =o[atTop] g`, and `Asymptotics
 
 **Example P5.1.8.** $n = o(n^2)$: given $\varepsilon > 0$ take $n_0 \ge 1/\varepsilon$, so that $n = n^2/n \le \varepsilon n^2$ for $n \ge n_0$. Also $n^2 + n \sim n^2$, since $(n^2 + n) - n^2 = n = o(n^2)$.
 
-**Example P5.1.9.** Here both symbols fail, and the failure shows what they demand. $\frac{1}{n} \ne o\!\left(\frac{1}{n}\right)$, since $\varepsilon = \frac12$ fails for every $n$. Likewise $3n^2 + 5n + 2 \not\sim n^2$, but $3n^2 + 5n + 2 \sim 3n^2$. The factor $3$ matters for $\sim$ and does not matter for $O$.
+**Example P5.1.9.** Both symbols are stricter than $\Theta$. $\frac{1}{n} \ne o\!\left(\frac{1}{n}\right)$, since $\varepsilon = \frac12$ fails for every $n$. Likewise $3n^2 + 5n + 2 \not\sim n^2$, but $3n^2 + 5n + 2 \sim 3n^2$. The factor $3$ matters for $\sim$ and does not matter for $O$.
 
 **Proposition P5.1.10 (the four relations).** Let $f$ and $g$ be functions as above.
 
@@ -82,7 +82,7 @@ Rule 7 needs a small argument, because it divides by $f$, and $f$ may vanish. Fi
 
 **Example P5.1.16.** The sum $\sum_{k=1}^{n} k^2 = \frac13 n^3 + \frac12 n^2 + \frac16 n$. For $n \ge 1$, the last two terms are at most $\frac12 n^2 + \frac16 n^2 = \frac23 n^2$ in size. So $\sum_{k=1}^n k^2 = \frac13 n^3 + O(n^2)$ with the witness $(\frac23, 1)$. At $n = 10$ the exact sum is $385$ and $n^3/3 = 333.33$; the difference $51.67$ is below $\frac23 \cdot 100 = 66.67$.
 
-Polynomials are the case that occurs most often. Their order is that of the top term, and the proof shows both why and how large $n$ must be.
+Polynomials are the case that occurs most often. Their order is that of the top term when its coefficient is not zero, and the proof shows both why and how large $n$ must be.
 
 **Proposition P5.1.17 (a polynomial).** Let $P(n) = a_0 + a_1 n + \cdots + a_m n^m$. Then $P(n) = O(n^m)$ with the witness $(|a_0| + |a_1| + \cdots + |a_m|, 1)$. If $a_m \ne 0$ then $P(n) = \Theta(n^m)$.
 
@@ -104,7 +104,7 @@ Lean: `Asymptotics.IsBigO` with the filter `nhds 0`, written `f =O[𝓝 0] g` (p
 
 **Example P5.1.22.** $z^2 = o(z)$ near $0$: for $\varepsilon > 0$ take $r = \min(1, \varepsilon)$. The function $\sin z$ is not $o(z)$, and $\sin z \sim z$ near $0$.
 
-The main use of this local $O$ is the remainder of a power series. A series that converges at one point $z_0$ can be cut after any term, and the error is controlled by a constant that the theorem makes explicit.
+The main use of this local $O$ is to bound the error of a power series cut after any term, with a constant that the next theorem makes explicit.
 
 **Theorem P5.1.23 (a series that converges at one point).** Let $\sum_{k \ge 0} a_k z_0^k$ converge for some $z_0 \ne 0$, and let $C$ be an upper bound for $|a_k z_0^k|$. Then for each $m \ge 0$ and each $z$ with $|z| \le |z_0|/2$, the series $g(z) = \sum_{k \ge 0} a_k z^k$ converges and
 $$\Bigl| g(z) - \sum_{k=0}^{m} a_k z^k \Bigr| \le \frac{2C}{|z_0|^{m+1}}\,|z|^{m+1}.$$
@@ -116,19 +116,19 @@ Lean: `TAOCP.S1_2_11.eq11` (proved in tamnd/taocp-lean, without explicit constan
 
 The hypothesis $|z| \le |z_0|/2$ keeps $q$ away from $1$, where the factor $1/(1-q)$ would blow up. The bound is far from sharp, as the series of the exponential and of the logarithm show.
 
-**Example P5.1.24.** The exponential series $\sum z^k/k!$ converges at $z_0 = 1$ with $C = 1$. So for $|z| \le \frac12$ the error of the partial sum with $m = 2$ obeys $|e^z - 1 - z - z^2/2| \le 2|z|^3$. In 2000 random complex points with $|z| \le \frac12$, the largest ratio $|e^z - 1 - z - z^2/2|/|z|^3$ is $0.19$, well inside the bound $2$. The ratio at $z = \frac12$ is $(e^{1/2} - \frac{13}{8})/\frac18 = 0.1898$.
+**Example P5.1.24.** The exponential series $\sum z^k/k!$ converges at $z_0 = 1$ with $C = 1$. So for $|z| \le \frac12$ the error of the partial sum with $m = 2$ obeys $|e^z - 1 - z - z^2/2| \le 2|z|^3$. Every coefficient is positive, so the ratio $|e^z - 1 - z - z^2/2|/|z|^3$ is at most $\sum_{k \ge 3} |z|^{k-3}/k!$, with equality at the real point $z = |z|$, and this sum increases with $|z|$. So the largest ratio on the disc is the one at $z = \frac12$, namely $(e^{1/2} - \frac{13}{8})/\frac18 = 0.1898$, less than a tenth of the bound.
 
-**Example P5.1.25.** The series of $\ln(1 + z) = z - z^2/2 + z^3/3 - \cdots$ converges at $z_0 = 1$ with $C = 1$. So for $|z| \le \frac12$, $|\ln(1 + z) - z + z^2/2 - z^3/3| \le 2|z|^4$. In 2000 random points the largest ratio is $0.42$. At $z = 0.1$ the left side is $|0.0953101798 - 0.1 + 0.005 - 0.000333333| = 2.3 \cdot 10^{-5}$, and the bound is $2 \cdot 10^{-4}$.
+**Example P5.1.25.** The series of $\ln(1 + z) = z - z^2/2 + z^3/3 - \cdots$ converges at $z_0 = 1$ with $C = 1$. So for $|z| \le \frac12$, $|\ln(1 + z) - z + z^2/2 - z^3/3| \le 2|z|^4$. The same comparison bounds the ratio by $\sum_{k \ge 4} |z|^{k-4}/k$, which increases with $|z|$ and is reached at $z = -\frac12$, where every omitted term $-|z|^k/k$ has the same sign; so the largest ratio is $16(\ln 2 - \frac23) = 0.4237$. At $z = 0.1$ the left side is $|0.0953101798 - 0.1 + 0.005 - 0.000333333| = 2.3 \cdot 10^{-5}$, and the bound is $2 \cdot 10^{-4}$.
 
 ### Proof
 
-Each proof comes down to a witness that works for all large $n$ at once: $(M_1 + M_2, \max(n_0, n_0'))$ for a sum and $(M_1 M_2, \max(n_0, n_0'))$ for a product. Rule 7 needs more, because the quotient $z/f$ must be defined where $f$ is zero, and a zero of $f$ forces a zero of $z$.
+Each proof comes down to a witness that works for all large $n$ at once: $(M_1 + M_2, \max(n_0, n_0'))$ for a sum and $(M_1 M_2, \max(n_0, n_0'))$ for a product.
 
 The one-way convention exists because $O(g)$ names a class of functions and not one function. A formula such as $f = O(g)$ reads "$f$ belongs to the class", and the sign "$=$" between two classes means "is contained in".
 
 ### Examples
 
-**Example P5.1.26 (the test of a witness by computer).** In exact integer arithmetic, $3n^2 + 5n + 2 \le 4n^2$ holds for every $n$ with $6 \le n < 10^6$ and fails for $1 \le n \le 5$, and the witness $(10, 1)$ works for every $n$ with $1 \le n < 10^6$. Only the algebra above proves the statements for all $n$.
+**Example P5.1.26 (the test of a witness by computer).** A program can test a witness only at finitely many $n$; an identity tests it at all of them. For $(4, 6)$ the margin $n^2 - 5n - 2$ of the first example is $(n - 6)(n + 1) + 4$, at least $4$ for $n \ge 6$ and negative for $1 \le n \le 5$. For $(10, 1)$ the margin is $7n^2 - 5n - 2 = (n - 1)(7n + 2) \ge 0$ for $n \ge 1$.
 
 **Example P5.1.27 (a cost formula).** A program does $f(n) = n(n+1)/2 + 4n + 7$ steps. Then $f(n) = \frac12 n^2 + \frac92 n + 7$. For $n \ge 1$, $7 \le 7n$, so $\frac92 n + 7 \le \frac{23}{2} n$. So $f(n) = \frac12 n^2 + O(n)$ with the witness $(\frac{23}{2}, 1)$. At $n = 100$ the exact value is $f(100) = 5050 + 407 = 5457$, and $\frac12 n^2 = 5000$, with a difference of $457 \le \frac{23}{2} \cdot 100 = 1150$.
 

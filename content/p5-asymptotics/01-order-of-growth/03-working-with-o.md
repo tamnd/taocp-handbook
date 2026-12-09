@@ -36,7 +36,7 @@ So $\sum_{k=1}^{n} O(g(n, k)) = O\bigl(\sum_{k=1}^{n} g(n, k)\bigr)$ when the $O
 
 **Example P5.1.59.** Bounded errors add up linearly. Let $f(n, k) = k + \theta_k$ with $|\theta_k| \le 1$. Then $\sum_{k=1}^{n} (k + \theta_k) = \frac12 n^2 + \frac12 n + \sum \theta_k$ and $|\sum \theta_k| \le n$. So the sum is $\frac12 n^2 + O(n)$ with the witness $(\frac32, 1)$: $\frac12 n + n \le \frac32 n$.
 
-The proposition needs one constant for all terms. When the constant is allowed to move, a proof can establish something false, and the next two examples show how.
+The proposition needs one constant for all terms, and a proof that lets the constant move can establish something false.
 
 **Example P5.1.60 (a false proof).** An induction can lose its constant. Claim: $n = O(1)$. "Proof by induction: $1 = O(1)$, and if $n = O(1)$ then $n + 1 = O(1) + 1 = O(1)$." The conclusion is false, since $n \le M$ fails for $n > M$. The error is in the induction step: each step uses the rule $O(1) + 1 = O(1)$, and each use hides a new witness, the new $M$ being the old $M$ plus $1$. After $n$ steps the constant is $n$. An induction proof of a statement with $O$ must carry the constant in the hypothesis, as in "$f(n) \le M\,g(n)$ with the same $M$ for all $n$", and the step must reproduce that $M$.
 
@@ -56,7 +56,7 @@ Lean: not yet stated; Mathlib has `Real.add_one_le_exp` and `Real.log_le_sub_one
 
 *Proof.* Each claim bounds the tail of a power series after its linear term by a geometric or exponential series. Claim 1: $|e^x - 1 - x| = |\sum_{k \ge 2} x^k/k!| \le x^2 \sum_{k \ge 2} |x|^{k-2}/k! \le x^2 \sum_{k \ge 2} 1/k! = x^2 (e - 2) \le x^2$ for $|x| \le 1$. For the last claim, $|e^x - 1| \le |x| \sum_{k \ge 1} |x|^{k-1}/k! \le |x| (e - 1) \le 2|x|$. Claim 2: $|\ln(1 + x) - x| = |\sum_{k \ge 2} (-1)^{k+1} x^k/k| \le \frac{x^2}{2} \sum_{j \ge 0} |x|^j = \frac{x^2}{2(1 - |x|)} \le x^2$ for $|x| \le \frac12$. Claim 3: $\frac{1}{1 + x} - 1 + x = \frac{x^2}{1 + x}$, and $|1 + x| \ge \frac12$. $\square$
 
-**Example P5.1.63.** At $x = 0.1$: $e^{0.1} - 1.1 = 0.0051709$, below $x^2 = 0.01$; $\ln 1.1 - 0.1 = -0.0046898$, in absolute value below $0.01$; and $1/1.1 - 0.9 = 0.0090909 \le 0.02$. On the grid of step $0.005$, the three ratios $|\cdot|/x^2$ have the maxima $0.72$ (over $0 < |x| \le 1$), $0.77$ and $2$ (over $0 < |x| \le \frac12$), the last one reached at $x = -\frac12$.
+**Example P5.1.63.** At $x = 0.1$: $e^{0.1} - 1.1 = 0.0051709$, below $x^2 = 0.01$; $\ln 1.1 - 0.1 = -0.0046898$, in absolute value below $0.01$; and $1/1.1 - 0.9 = 0.0090909 \le 0.02$. The constants are close to the truth. The proof of claim 1 shows that the ratio $|e^x - 1 - x|/x^2$ is at most $e - 2 = 0.718$ for $0 < |x| \le 1$, with equality at $x = 1$. For claim 2 the ratio is at most $\sum_{k \ge 2} |x|^{k-2}/k$, which increases with $|x|$ and is reached at $x = -\frac12$, where the omitted terms all have the same sign; so the largest ratio is $4(\ln 2 - \frac12) = 0.773$; and the ratio of claim 3 is $1/|1 + x|$, which reaches $2$ at $x = -\frac12$.
 
 **Example P5.1.64.** The third estimate has a restricted range. With $x = 3/n$ it applies only for $n \ge 6$, where $|x| \le \frac12$. An exact identity covers every $n \ge 1$: $\frac{1}{n + 3} = \frac1n - \frac{3}{n^2} + \frac{9}{n^2 (n + 3)}$, so $\frac{1}{n+3} = \frac1n - \frac{3}{n^2} + O(n^{-3})$ with the witness $(9, 1)$. At $n = 10$ the numbers are $0.0769231$ and $0.07$, with difference $0.00692 \le 9/1000$.
 
@@ -69,7 +69,7 @@ For $x_n = O(1/n)$ the lemma controls a power with a growing exponent and a quot
 3. If $x_n = a/n + O(1/n^2)$ then $(1 + x_n)^n = e^{a}\bigl(1 + O(1/n)\bigr)$.
 4. $\dfrac{1}{1 + x_n} = 1 - x_n + O(1/n^2)$.
 
-*Proof.* Taking the logarithm turns the power into a product that the lemma controls. Take $n$ so large that $M/n \le \frac12$ and $M/n \le 1$. Claim 1 is the lemma: $|e^{x_n} - 1| \le 2|x_n| \le 2M/n$ and $|\ln(1 + x_n)| \le |x_n| + x_n^2 \le \frac32 |x_n|$. Claim 2: $(1 + x_n)^n = \exp(n \ln(1 + x_n))$ and $|n \ln(1 + x_n)| \le \frac32 M$, so $|(1 + x_n)^n| \le e^{3M/2}$. Claim 3: write $x_n = a/n + y_n$ with $|y_n| \le K/n^2$. Then $n \ln(1 + x_n) = n x_n + n\,O(x_n^2) = a + n y_n + O(1/n) = a + O(1/n)$, so the power is $e^{a + O(1/n)} = e^a (1 + O(1/n))$ by the last claim of the lemma. Claim 4 is the third estimate. $\square$
+*Proof.* Taking the logarithm turns the power into a product that the lemma controls. Take $n$ so large that $M/n \le \frac12$. Claim 1 is the lemma: $|e^{x_n} - 1| \le 2|x_n| \le 2M/n$ and $|\ln(1 + x_n)| \le |x_n| + x_n^2 \le \frac32 |x_n|$. Claim 2: $(1 + x_n)^n = \exp(n \ln(1 + x_n))$ and $|n \ln(1 + x_n)| \le \frac32 M$, so $|(1 + x_n)^n| \le e^{3M/2}$. Claim 3: write $x_n = a/n + y_n$ with $|y_n| \le K/n^2$. Then $n \ln(1 + x_n) = n x_n + n\,O(x_n^2) = a + n y_n + O(1/n) = a + O(1/n)$, so the power is $e^{a + O(1/n)} = e^a (1 + O(1/n))$ by the last claim of the lemma. Claim 4 is the third estimate. $\square$
 
 **Example P5.1.66.** Claim 3 with $a = 1$ and $x_n = 1/n$ gives $(1 + 1/n)^n = e\,(1 + O(1/n))$. At $n = 100$ the exact value is $2.704814$ and $e = 2.718282$: the relative difference is $0.00495$, and $1/(2n) = 0.005$.
 
@@ -85,7 +85,7 @@ Estimates of this kind often end with a main term and a smaller error, and the q
 
 **Example P5.1.70.** The statement $f \sim g$ bounds the difference only relative to $g$. Here $n + \sqrt{n} \sim n$, but the difference $\sqrt{n}$ is unbounded, so $n + \sqrt n = n + O(1)$ is false. At $n = 10^4$ the value of $n + \sqrt{n}$ is $10100$ and the relative difference from $n$ is $1\%$.
 
-The tools are now enough for two expansions that go beyond the first term. In the first the logarithm is expanded before the exponential, which keeps the error under control; in the second the binomial series does the work.
+The tools are now enough for two expansions that go beyond the first term.
 
 **Theorem P5.1.71 (two expansions).** For $n \ge 2$:
 
@@ -100,7 +100,7 @@ Item 2. $\sqrt{n^2 + n} = n \sqrt{1 + x}$ with $x = 1/n \le \frac12$. The binomi
 
 Lean: not yet stated.
 
-The two tables below show the coefficients emerging from exact values, which is a check that no term was lost in the algebra.
+Exact values show the coefficients emerging, a check that no term was lost in the algebra.
 
 **Example P5.1.72.** Values of $v_n = (1 + 1/n)^n$ and of its two scaled remainders, to $40$ digits:
 
@@ -121,8 +121,6 @@ The third column tends to $\frac{11}{24} = 0.45833$ and the fourth to $-\frac{7}
 Uniformity is a condition on the witness: it must not depend on the index of the sum, and a proof by induction must reproduce it at each step. The estimates $|e^x - 1 - x| \le x^2$ and $|\ln(1 + x) - x| \le x^2$ replace a Taylor expansion with a remainder, and they turn an expansion of $(1 + 1/n)^n$ into the series of $n \ln(1 + 1/n)$ followed by one exponential. Chapter 2 builds the full calculus of expansions on this plan.
 
 ### Examples
-
-Two further examples extend the series of Theorem P5.1.71 and put the size of an error in perspective.
 
 **Example P5.1.75 (further coefficients).** Carried further, the series of the logarithm and then of the exponential give, in the variable $x = 1/n$, $(1 + x)^{1/x} = e - \frac{e x}{2} + \frac{11 e x^2}{24} - \frac{7 e x^3}{16} + \cdots$ and $(1 - x)^{1/x} = e^{-1}\bigl(1 - \frac{x}{2} - \frac{5x^2}{24} - \frac{5x^3}{48} - \cdots\bigr)$. Only the first terms of the first series are proved above.
 

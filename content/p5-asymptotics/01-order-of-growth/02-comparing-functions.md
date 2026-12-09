@@ -14,9 +14,9 @@ reviewed_by: []
 
 ### Statement
 
-Which grows faster, $n^{10}$ or $1.01^n$? Small values do not tell. The answer comes from a ranking of the common functions of the analysis of algorithms, and this section builds the ranking from two inequalities, then asks which operations preserve the relation $\sim$, and ends with limits as a quick test and four bounds that later chapters use without comment. All functions are defined for large $n$ and have real values. The letters $a$, $b$ and $c$ are real constants.
+Which grows faster, $n^{10}$ or $1.01^n$? Small values mislead: $n^{10}$ is the larger for every $n$ from $2$ to $9169$, and $1.01^n$ overtakes it only at $n = 9170$. Such questions are settled by a ranking of the common functions of the analysis of algorithms, which rests on two inequalities. All functions are defined for large $n$ and have real values. The letters $a$, $b$ and $c$ are real constants.
 
-The ranking starts at the bottom, with the logarithm, which is smaller than every positive power of $n$.
+The ranking starts at the bottom, with the logarithm.
 
 **Lemma P5.1.28 (the logarithm is below every power).** For each $\varepsilon > 0$ and each $n \ge 1$, $\ln n \le n^{\varepsilon}/\varepsilon$. So for $a > 0$ and every real $b$, $(\ln n)^b = o(n^a)$.
 
@@ -28,7 +28,7 @@ Lean: Mathlib `Real.isLittleO_pow_log_id_atTop` gives $(\ln x)^k = o(x)$ for a n
 
 **Example P5.1.30.** The statement $(\ln n)^3 = o(n)$ is true, and the lemma proves it, but it sets in late. The numbers $(\ln n)^3$ and $n$ cross twice: $(\ln n)^3 \ge n$ for $7 \le n \le 93$, and $(\ln n)^3 < n$ for $n \le 6$ and for all $n \ge 94$ (the values at the crossings are $(\ln 93)^3 = 93.12$ and $(\ln 94)^3 = 93.78$). So the least $n_0$ in a witness $(1, n_0)$ for $(\ln n)^3 = O(n)$ is $94$.
 
-Above the powers come the exponentials. The proof of the next lemma turns an exponential into a polynomial of high degree by the binomial theorem.
+Above the powers come the exponentials.
 
 **Lemma P5.1.31 (a power is below an exponential).** For $c > 1$ and each real $a$, $n^a = o(c^n)$.
 
@@ -40,7 +40,7 @@ The lemma does not say when the exponential wins; a large base wins early and a 
 
 **Example P5.1.32.** The inequality $n^3 < 2^n$ holds for all $n \ge 10$: it holds at $n = 10$ since $1000 < 1024$, and if $n^3 < 2^n$ holds for some $n \ge 10$ then $(n+1)^3 = n^3 (1 + 1/n)^3 \le n^3 (1.1)^3 < 1.332\, n^3 < 2 \cdot 2^n$. It fails for $2 \le n \le 9$, for example $9^3 = 729 > 512 = 2^9$.
 
-**Example P5.1.33.** With a base close to $1$ the crossing comes much later. $1.1^n \le n^2$ at $n = 95$ and $1.1^n > n^2$ for $96 \le n < 400$. A reader who sees a table up to $n = 90$ would think that $n^2$ wins.
+**Example P5.1.33.** With a base close to $1$ the crossing comes much later. $1.1^n \le n^2$ at $n = 95$ and $1.1^n > n^2$ for all $n \ge 96$, because from $n = 21$ on each step multiplies $n^2$ by $(1 + 1/n)^2$, which is less than the factor $1.1$ of the exponential. A reader who sees a table up to $n = 90$ would think that $n^2$ wins.
 
 At the top of the usual scale sit the factorial and $n^n$.
 
@@ -113,7 +113,7 @@ Lean: Mathlib `Asymptotics.isLittleO_iff_tendsto` and `Asymptotics.isEquivalent_
 
 **Example P5.1.48.** The converse of claim 1 fails. Let $f(n) = n$ for even $n$ and $f(n) = 1$ for odd $n$. Then $f(n) \le n$, so $f = O(n)$ with the witness $(1, 1)$. The ratio $f(n)/n$ is $1$ for even $n$ and $1/n$ for odd $n$, so it has no limit, and $f \ne \Omega(n)$ since $f(n)/n \to 0$ along the odd $n$. The limit test decides nothing here, and the claim $f = O(n)$ is still true.
 
-The limit test needs a closed form for $f/g$, and the factorial, the harmonic number and the power sum have none. The next theorem brackets each of them, and one binomial coefficient, between explicit expressions.
+The limit test needs a ratio whose limit can be read off, and $\ln n!$, $H_n$ and $\sum k^a$ are sums of $n$ terms. The next theorem brackets each of them, and one binomial coefficient, between expressions in closed form.
 
 **Theorem P5.1.49 (four bounds).** For $n \ge 1$:
 
