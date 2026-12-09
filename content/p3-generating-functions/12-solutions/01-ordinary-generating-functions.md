@@ -16,7 +16,7 @@ reviewed_by: []
 
 **Exercise 1.1-3.** The lowest terms multiply to the lowest term, and a field has no zero divisors. Let $G$ have order $r$ and $H$ have order $s$. Then $G = z^r G_1$ and $H = z^s H_1$, where $G_1$ and $H_1$ are series with the nonzero constant terms $a_r$ and $b_s$. The product is $GH = z^{r+s} G_1 H_1$. The constant term of $G_1 H_1$ is $a_r b_s$, which is not $0$. So $[z^{r+s}] GH = a_r b_s \ne 0$, and all lower coefficients are $0$. Hence $GH \ne 0$ and its order is $r + s$.
 
-**Exercise 1.1-4.** Exercise 1.1-3 applied $k - 1$ times gives the order $r + \cdots + r = kr$ for $G^k$. The coefficients below the order are $0$ by the definition of the order.
+**Exercise 1.1-4.** Orders add in a product (Exercise 1.1-3), so induct on $k$: $G^1$ has order $r$, and if $G^{k-1}$ has order $(k-1)r$, then $G^k = G^{k-1} G$ has order $(k-1)r + r = kr$. The coefficients below the order are $0$ by the definition of the order.
 
 **Exercise 1.1-5.** The recurrence for the inverse divides only by $a_0 = \pm 1$, so everything stays in $\mathbb{Z}$. Let $G = \sum a_n z^n$ with $a_n \in \mathbb{Z}$ and $a_0 = \pm 1$. Then $1/a_0 = a_0$ is an integer. The recurrence of the inverse is $b_0 = a_0$ and $b_n = -a_0 \sum_{k=1}^{n} a_k b_{n-k}$. Use strong induction on $n$: if $b_0, \dots, b_{n-1}$ are integers, then $b_n$ is an integer, because it is a product and a sum of integers.
 
@@ -48,11 +48,11 @@ reviewed_by: []
 
 ### Section 1.3: Counting with series
 
-**Exercise 1.3-1.** The count is $[z^{12}] (z + \cdots + z^6)^3 = [z^9] (1 - z^6)^3 (1 - z)^{-3}$. Only $1$ and $-3z^6$ of the first factor matter, so the count is $\binom{11}{2} - 3\binom{5}{2} = 55 - 30 = 25$, and listing the $216$ throws gives $25$ too. The count is the same for the sum $9$, because $x \mapsto 7 - x$ on each die maps the sum $s$ to the sum $21 - s$.
+**Exercise 1.3-1.** Shift each die to the values $0$ to $5$, and the factor $1 - z^6$ cuts off the excess. The count is $[z^{12}] (z + \cdots + z^6)^3 = [z^9] (1 - z^6)^3 (1 - z)^{-3}$. Only $1$ and $-3z^6$ of the first factor matter, so the count is $\binom{11}{2} - 3\binom{5}{2} = 55 - 30 = 25$, and listing the $216$ throws gives $25$ too. The count is the same for the sum $9$, because $x \mapsto 7 - x$ on each die maps the sum $s$ to the sum $21 - s$.
 
 **Exercise 1.3-2.** Each of the three parts has the generating function $z/(1-z)$, so the generating function is $(z/(1-z))^3$, and the count is $[z^3] (1-z)^{-3} = \binom{5}{2} = 10$. Four of the compositions are $1 + 1 + 4$, $1 + 4 + 1$, $2 + 2 + 2$ and $1 + 2 + 3$. The ten compositions are the three arrangements of $\{1, 1, 4\}$, the six of $\{1, 2, 3\}$ and the single $2 + 2 + 2$.
 
-**Exercise 1.3-3.** The generating function is $1/(1 - z^2 - z^3)$, which gives a recurrence. The recurrence $c_n = c_{n-2} + c_{n-3}$ for $n \ge 3$, with $c_0 = 1$, $c_1 = 0$, $c_2 = 1$, gives for $n = 0, \dots, 11$: $1, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9$. Hence for $n = 1, \dots, 11$ the counts are $0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9$. For $n = 5$ the compositions are $2 + 3$ and $3 + 2$.
+**Exercise 1.3-3.** The parts $2$ and $3$ give $A(z) = z^2 + z^3$, so the generating function is $1/(1 - z^2 - z^3)$. Multiplying out $(1 - z^2 - z^3) \sum c_n z^n = 1$ and reading the coefficient of $z^n$ gives the recurrence $c_n = c_{n-2} + c_{n-3}$ for $n \ge 3$, and with $c_0 = 1$, $c_1 = 0$, $c_2 = 1$ it gives for $n = 0, \dots, 11$: $1, 0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9$. Hence for $n = 1, \dots, 11$ the counts are $0, 1, 1, 1, 2, 2, 3, 4, 5, 7, 9$. For $n = 5$ the compositions are $2 + 3$ and $3 + 2$.
 
 **Exercise 1.3-4.** Each coin value $c$ contributes the factor $1/(1 - z^c)$. The series is $1/((1-z)(1-z^2)(1-z^5)(1-z^{10}))$. Its coefficient of $z^{50}$ is $341$. The dynamic program that adds one kind of coin at a time, $w[i] \mathrel{+}= w[i - c]$ for $i = c, \dots, 50$, gives $341$.
 
