@@ -126,13 +126,13 @@ For $k=1$ the quadtree is the binary search tree, and the formula becomes $2\ln 
 
 The first case that differs from the k-d tree is the third insertion, and it can be done exactly. The second and third points fall in the same quadrant of the root $p$ with probability $\sum_{\text{quadrants}}E[\text{volume}^2]=\prod_{i=1}^kE[p_i^2+(1-p_i)^2]=\left(\frac13+\frac13\right)^k=\left(\frac23\right)^k$. So the third point has depth $2$ with that probability and depth $1$ otherwise, and its mean depth is $1+(2/3)^k$: $5/3$ for $k=1$, $13/9$ for $k=2$ and $35/27$ for $k=3$. In the k-d tree the value is $5/3$ for every $k$, so the quadtree is already shallower for $k\ge2$.
 
-For $k=1$ the mean depth of the $N$-th insertion is exactly $2(H_N-1)$, so the difference from $2\ln N$ is $2H_N-2-2\ln N$, which tends to $2\gamma-2\approx-0.8456$. The table gives this difference for $k=1$ exactly, and for $k=2$ and $k=3$ from a simulation (4000 random trees for each $k$, seed $20261202$; the standard error is about $0.05$). The simulated differences hardly change between $N=100$ and $N=1000$, within the error, which is what a constant term $O(1)$ looks like.
+For $k=1$ the mean depth of the $N$-th insertion is exactly $2(H_N-1)$, so the difference from $2\ln N$ is $2H_N-2-2\ln N$, which tends to $2\gamma-2\approx-0.8456$. The table gives this difference for $k=1$ exactly, and for $k=2$ and $k=3$ from a sample (4000 random trees for each $k$; the standard error is about $0.05$). The sampled differences hardly change between $N=100$ and $N=1000$, within the error, which is what a constant term $O(1)$ looks like.
 
 | $k$ | $N=100$ | $N=1000$ | source |
 |---|---|---|---|
 | 1 | $-0.836$ | $-0.845$ | exact |
-| 2 | $0.396$ | $0.397$ | simulated |
-| 3 | $0.661$ | $0.645$ | simulated |
+| 2 | $0.396$ | $0.397$ | sampled |
+| 3 | $0.661$ | $0.645$ | sampled |
 
 ### Algorithms and programs
 
