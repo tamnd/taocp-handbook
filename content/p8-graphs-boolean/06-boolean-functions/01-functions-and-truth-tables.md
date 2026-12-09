@@ -125,7 +125,7 @@ The values for $n = 0, \dots, 5$ are $2, 2, 10, 218, 64594, 4294642034$.
 
 Node: none · Lean: not yet stated
 
-The idea is that functions which use only some of the variables are easy to count, and that a function is sorted by the set of variables that it uses.
+Functions which use only some of the variables are easy to count, and a function is sorted by the set of variables that it uses.
 
 *Proof.* For a subset $S \subseteq \{1, \dots, n\}$ let $g(S)$ be the number of $f \in B_n$ whose essential variables are exactly those of $S$, and let $G(S)$ be the number of $f$ whose essential variables lie in $S$. A function that does not depend on $x_j$ for $j \notin S$ is unchanged when these variables are flipped, so it takes the same value at all points that agree on $S$, and it is determined by its values on $\mathbb{B}^S$. Conversely each function of the variables in $S$ is such a function. So $G(S) = 2^{2^{|S|}}$. Also $G(S) = \sum_{R \subseteq S} g(R)$, because a function with essential variables in $S$ has its set of essential variables equal to exactly one $R \subseteq S$. Now
 $$\sum_{R \subseteq S} (-1)^{|S| - |R|} G(R) = \sum_{Q \subseteq S} g(Q) \sum_{Q \subseteq R \subseteq S} (-1)^{|S| - |R|},$$
