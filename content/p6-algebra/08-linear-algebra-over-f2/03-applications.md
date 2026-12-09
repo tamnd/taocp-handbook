@@ -27,7 +27,7 @@ A register of $n$ bits holds a word $x = (x_{n-1} \dots x_0)_2$. One step shifts
 
 The step is a linear map: the shift is additive and so is the choice of $x_{n-1} c$, which is the product of the scalar $x_{n-1}$ by the fixed vector $c$. So $\sigma(x) = Mx$ for a matrix $M$ whose columns are $\sigma(e_{n-1}), \dots, \sigma(e_0)$.
 
-**Example P6.8.54 (the matrix for $c = 0011$).** The images of the unit vectors are $\sigma(e_0) = 0010$, $\sigma(e_1) = 0100$, $\sigma(e_2) = 1000$ and $\sigma(e_3) = 0011$. As rows (from the top bit $3$ down to the bit $0$), reading coordinate $i$ of each image, the matrix $M$ has the rows $0100$, $0010$, $1001$, $1000$, in the sense that bit $i$ of $Mx$ is the dot product of the row $i$ with $x$.
+**Example P6.8.54 (the matrix for $c = 0011$).** The images of the unit vectors are $\sigma(e_0) = 0010$, $\sigma(e_1) = 0100$, $\sigma(e_2) = 1000$ and $\sigma(e_3) = 0011$. As rows (from the top bit $3$ down to the bit $0$), reading coordinate $i$ of each image, the matrix $M$ has rows $0100$, $0010$, $1001$, $1000$, in the sense that bit $i$ of $Mx$ is the dot product of the row $i$ with $x$.
 
 The jump of $t$ steps is then $x_t = M^t x_0$, and the power is found by repeated squaring, using the product of matrices with $\lceil n/w \rceil$ word operations per xor of two rows.
 
@@ -57,11 +57,11 @@ A polynomial over $\mathbb{F}_2$ is a word, with bit $i$ the coefficient of $x^i
 
 The squaring map is linear. In characteristic $2$ the map $g \mapsto g^2$ respects the sum, by Theorem P6.3.27, and $g^2 = \sum g_i x^{2i}$ when $g = \sum g_i x^i$, since $g_i^2 = g_i$.
 
-**Definition P6.8.59 (the matrix of Berlekamp).** Let $f \in \mathbb{F}_2[x]$ have degree $n \ge 1$. The matrix $Q_f$ has the rows $Q_i = x^{2i} \bmod f$ for $i = 0, \dots, n-1$, as words of $n$ bits. For $g = \sum g_i x^i$ with $g_i$ the bit $i$ of the word $g$, the residue of $g^2$ modulo $f$ is $\bigoplus_{i : g_i = 1} Q_i$.
+**Definition P6.8.59 (the matrix of Berlekamp).** Let $f \in \mathbb{F}_2[x]$ have degree $n \ge 1$. The matrix $Q_f$ has rows $Q_i = x^{2i} \bmod f$ for $i = 0, \dots, n-1$, as words of $n$ bits. For $g = \sum g_i x^i$ with $g_i$ the bit $i$ of the word $g$, the residue of $g^2$ modulo $f$ is $\bigoplus_{i : g_i = 1} Q_i$.
 
-**Example P6.8.60 ($f = x^2 + x + 1$).** The rows are $x^0 = 01$ and $x^2 \bmod f = x + 1 = 11$, so $Q$ has the rows $01$, $11$. The residue of $g = x$ squared is $Q_1 = 11$, that is $x^2 \equiv x + 1$, correct.
+**Example P6.8.60 ($f = x^2 + x + 1$).** The rows are $x^0 = 01$ and $x^2 \bmod f = x + 1 = 11$, so $Q$ has rows $01$, $11$. The residue of $g = x$ squared is $Q_1 = 11$, that is $x^2 \equiv x + 1$, correct.
 
-**Example P6.8.61 ($f = x^3 + x + 1$).** The rows are $x^0 = 001$, $x^2 = 100$, $x^4 = x \cdot x^3 \equiv x(x + 1) = x^2 + x = 110$. So $Q$ has the rows $001, 100, 110$. For $g = x^2 + 1$, the word $101$, the residue of $g^2 = x^4 + 1$ is $Q_0 \oplus Q_2 = 001 \oplus 110 = 111$, that is $x^2 + x + 1$, and indeed $x^4 + 1 = (x + 1)(x^3 + x + 1) + x^2 + x + 1$.
+**Example P6.8.61 ($f = x^3 + x + 1$).** The rows are $x^0 = 001$, $x^2 = 100$, $x^4 = x \cdot x^3 \equiv x(x + 1) = x^2 + x = 110$. So $Q$ has rows $001, 100, 110$. For $g = x^2 + 1$, the word $101$, the residue of $g^2 = x^4 + 1$ is $Q_0 \oplus Q_2 = 001 \oplus 110 = 111$, that is $x^2 + x + 1$, and indeed $x^4 + 1 = (x + 1)(x^3 + x + 1) + x^2 + x + 1$.
 
 The polynomials $g$ with $g^2 \equiv g$ are the words with $\bigoplus_i g_i (Q_i \oplus e_i) = 0$: the left null space of $Q_f \oplus I$, which Section 8.2 computes by elimination with tags.
 
@@ -71,7 +71,7 @@ Node: none · Lean: not yet stated
 
 *Proof.* The squaring map $g \mapsto g^2$ on $R = \mathbb{F}_2[x]/(f)$ is additive, so the set $\{g : g^2 = g\}$ is the null space of the additive map $g \mapsto g^2 \oplus g$, a subspace. Let $f = f_1 \cdots f_k$ with the $f_i$ distinct irreducible. By the Chinese remainder theorem, Theorem P6.5.27, $g \mapsto (g \bmod f_1, \dots, g \bmod f_k)$ is a ring isomorphism of $R$ with $\prod_i \mathbb{F}_2[x]/(f_i)$, and each factor is a field, by Theorem P6.3.107 or Theorem P6.7.7. In a field $g^2 = g$ means $g(g - 1) = 0$, hence $g = 0$ or $g = 1$. So the solutions are the $2^k$ elements with each component $0$ or $1$, and the dimension is $k$. The rank follows from the rank and nullity of Section 8.2. $\square$
 
-**Example P6.8.63 (an irreducible and a reducible polynomial).** For $f = x^3 + x + 1$, with $Q$ the rows $001$, $100$, $110$, the matrix $Q \oplus I$ has the rows $000$, $110$, $010$. Its rank is $2$, so the null space has dimension $1$, spanned by $g = 1$: $f$ is irreducible. For $f = x^6 + x^5 + x^4 + x^3 + x^2 + x + 1$ see Exercise 3.
+**Example P6.8.63 (an irreducible and a reducible polynomial).** For $f = x^3 + x + 1$, with $Q$ the rows $001$, $100$, $110$, the matrix $Q \oplus I$ has rows $000$, $110$, $010$. Its rank is $2$, so the null space has dimension $1$, spanned by $g = 1$: $f$ is irreducible. For $f = x^6 + x^5 + x^4 + x^3 + x^2 + x + 1$ see Exercise 3.
 
 The theorem counts the factors; the next one separates them.
 
