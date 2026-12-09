@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- Part 8, Chapters 1 to 5 states its ideas directly, without stock openers and straw-man contrasts.
 - P5 Chapter 3, Euler-Maclaurin summation, is rewritten in the voice of a mathematics text.
 - P4 Chapter 4, Generating functions in probability, and its solutions are rewritten in the voice of a mathematics text.
 
