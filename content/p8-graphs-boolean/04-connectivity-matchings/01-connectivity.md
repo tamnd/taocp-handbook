@@ -16,7 +16,7 @@ reviewed_by: []
 
 A path falls into two pieces when one inner vertex is removed, a tree when one edge is removed, but a cycle survives the loss of any single vertex or edge. Being connected is therefore a yes or no property that hides a measure: how much of the graph must fail before it breaks. This section finds the vertices that break a graph, the pieces, called blocks, that are left when such vertices are taken as joints, and the two numbers that measure the damage needed, one counting vertices and one counting edges. All graphs in this section are simple. For a set $S$ of vertices, $G - S$ is the graph $G[V \setminus S]$, and for a set $F$ of edges, $G - F$ keeps all vertices and removes the edges of $F$, as in Definition P8.1.7.
 
-**Definition P8.4.1 (cut vertex).** A vertex $v$ of a graph $G$ is a *cut vertex* when $G - v$ has more components than $G$. In a connected graph this says that $G - v$ is disconnected. An edge with the same property, whose removal increases the number of components, is a bridge (Section 2.2).
+**Definition P8.4.1 (cut vertex).** A vertex $v$ of a graph $G$ is a *cut vertex* when $G - v$ has more components than $G$. In a connected graph this says that $G - v$ is disconnected. An edge with the same property, whose removal increases the number of components, is a bridge (Definition P8.2.1).
 
 Lean: not yet stated in Mathlib for vertices. For edges Mathlib has `SimpleGraph.IsBridge`.
 
@@ -80,7 +80,7 @@ For claim 3, take $G$ connected with at least two vertices. Each vertex lies on 
 
 Conversely, let $v$ be a cut vertex, and let $C_1$ and $C_2$ be two different components of $G - v$. As $G$ is connected, $v$ has a neighbour $x_1$ in $C_1$ and a neighbour $x_2$ in $C_2$. The edges $vx_1$ and $vx_2$ lie in blocks $B_1$ and $B_2$ by claim 2. If $B_1 = B_2 = B$, then $B$ has at least three vertices $v, x_1, x_2$, so $B - v$ is connected, it lies in $G - v$, and it contains $x_1$ and $x_2$ from different components of $G - v$. That is impossible, so $B_1 \ne B_2$ and $v$ lies in two blocks. $\square$
 
-**Example P8.4.10.** For the graph $B$ the theorem gives the blocks listed above. The cut vertex $3$ lies in the blocks $\{1,2,3\}$ and $\{3,4\}$, the cut vertex $4$ in $\{3,4\}$ and $\{4,5,6,7\}$, and the cut vertex $6$ in $\{4,5,6,7\}$ and $\{6,8,9\}$. The vertices $1, 2, 5, 7, 8, 9$ each lie in exactly one block. The three claims were checked on all $33867$ labelled graphs with at most $6$ vertices.
+**Example P8.4.10.** For the graph $B$ the theorem gives the blocks listed above. The cut vertex $3$ lies in the blocks $\{1,2,3\}$ and $\{3,4\}$, the cut vertex $4$ in $\{3,4\}$ and $\{4,5,6,7\}$, and the cut vertex $6$ in $\{4,5,6,7\}$ and $\{6,8,9\}$. The vertices $1, 2, 5, 7, 8, 9$ each lie in exactly one block.
 
 The blocks of a connected graph are arranged like the edges of a tree, with the cut vertices as the joints; Exercise 4.1-4 asks for the proof. Blocks describe where a graph can break. The numbers below describe how hard it is to break.
 
@@ -90,9 +90,9 @@ Lean: Mathlib has `SimpleGraph.IsEdgeConnected`, which says that two vertices st
 
 The clause "or has exactly one vertex" makes $\kappa(K_n) = n - 1$, which is the largest value that a graph on $n$ vertices can have, because $n - 1$ vertices can always be removed. With it, a graph is connected exactly when $\kappa \ge 1$ and $\lambda \ge 1$, and a disconnected graph has $\kappa = \lambda = 0$.
 
-**Example P8.4.12.** The complete graph $K_n$ has $\kappa = n - 1$ and $\lambda = n - 1$: each vertex has degree $n - 1$, and a set of fewer than $n - 1$ vertices or edges cannot cut off any vertex from the others, since each other vertex $w$ is joined to the cut-off vertex $v$ by the edge $vw$ and by the $n - 2$ paths $v, u, w$ that have different inner vertices $u$. The cycle $C_n$ has $\kappa = \lambda = 2$ for $n \ge 3$, and each tree with at least two vertices has $\lambda = 1$ and $\kappa = 1$.
+**Example P8.4.12.** The complete graph $K_n$ has $\kappa = \lambda = n - 1$. Removing fewer than $n - 1$ vertices leaves at least two vertices, all adjacent, so $\kappa = n - 1$. Removing fewer than $n - 1$ edges cannot separate two vertices $v$ and $w$, because they are joined by the edge $vw$ and by the $n - 2$ paths $v, u, w$, and these $n - 1$ paths have no edge in common; the $n - 1$ edges at one vertex do separate it, so $\lambda = n - 1$. The cycle $C_n$ has $\kappa = \lambda = 2$ for $n \ge 3$, and each tree with at least two vertices has $\lambda = 1$ and $\kappa = 1$.
 
-**Example P8.4.13.** For $1 \le m \le n$ the complete bipartite graph $K_{m,n}$ has $\kappa = \lambda = m$. Removing the $m$ vertices of the smaller side leaves $n$ vertices with no edge between them, which is disconnected for $n \ge 2$ and a single vertex for $m = n = 1$, so $\kappa \le m$. Removing fewer than $m$ vertices leaves a vertex on each side, and these two sides are completely joined, so the rest is connected.
+**Example P8.4.13.** For $1 \le m \le n$ the complete bipartite graph $K_{m,n}$ has $\kappa = \lambda = m$. Removing the $m$ vertices of the smaller side leaves $n$ vertices with no edge between them, which is disconnected for $n \ge 2$ and a single vertex for $m = n = 1$, so $\kappa \le m$. Removing fewer than $m$ vertices leaves a vertex on each side, and these two sides are completely joined, so the rest is connected and $\kappa = m$. The value $\lambda = m$ then follows from Whitney's theorem below, which gives $m = \kappa \le \lambda \le \delta = m$.
 
 Both numbers are at most the smallest degree, and the vertex number is at most the edge number.
 
@@ -112,7 +112,7 @@ Suppose first that each vertex of $X$ is adjacent to each vertex of $Y$. Then $\
 
 Now suppose that $x \in X$ and $y \in Y$ are not adjacent. Build a set $S$ with one vertex for each edge $ab$ of $F$, where $a \in X$ and $b \in Y$: take $a$ if $a \ne x$, and take $b$ if $a = x$. Then $|S| \le |F|$. The set $S$ does not contain $x$ or $y$: a chosen $a$ differs from $x$ by the rule, and a chosen $b$ is a neighbour of $x$, so it differs from $y$. Each path from $x$ to $y$ starts in $X$ and ends in $Y$, so it has a first edge $ab$ with $a \in X$ and $b \in Y$, and this edge is in $F$. If $a \ne x$ the path contains $a \in S$, and if $a = x$ it contains $b \in S$. So $G - S$ has no path from $x$ to $y$ and is disconnected, and $\kappa \le |S| \le |F| = \lambda$. $\square$
 
-**Example P8.4.15.** For the graph $B$ above, $\kappa = 1$, $\lambda = 1$ and $\delta = 2$. The two inequalities can both be strict, though not on few vertices. Take two disjoint copies of $K_4$ on $\{1,2,3,4\}$ and $\{5,6,7,8\}$ and a ninth vertex $0$ adjacent to $1, 2, 5, 6$. Then $\delta = 3$ because each vertex of a $K_4$ has three neighbours in it, $\lambda = 2$ because the two edges $01$ and $02$ cut off the first copy, and $\kappa = 1$ because removing the vertex $0$ disconnects the graph. No graph with at most $7$ vertices has $\kappa < \lambda < \delta$, and the example has $9$.
+**Example P8.4.15.** For the graph $B$ above, $\kappa = 1$, $\lambda = 1$ and $\delta = 2$. The two inequalities can both be strict, though not on few vertices. Take two disjoint copies of $K_4$ on $\{1,2,3,4\}$ and $\{5,6,7,8\}$ and a ninth vertex $0$ adjacent to $1, 2, 5, 6$. Then $\delta = 3$ because each vertex of a $K_4$ has three neighbours in it, $\lambda = 2$ because the two edges $01$ and $02$ cut off the first copy, and $\kappa = 1$ because removing the vertex $0$ disconnects the graph. No graph on at most seven vertices has $\kappa < \lambda < \delta$, so an example needs at least eight.
 
 ### Examples
 
@@ -124,9 +124,7 @@ The numbers $\kappa$ of all labelled graphs on a few vertices show how quickly h
 | 5 | 296 | 490 | 212 | 25 | 1 | | 1024 |
 | 6 | 6064 | 15336 | 9600 | 1692 | 75 | 1 | 32768 |
 
-The last entry of each row is the complete graph, the only graph with $\kappa = n - 1$. The first entries are the disconnected graphs: of the $64$ labelled graphs on four vertices, $38$ are connected, so $64 - 38 = 26$ are not. The graphs with $\kappa \ge 2$ are the $2$-connected ones, and their numbers $10$, $238$, $11368$ for $n = 4, 5, 6$ are the sums of the last entries of each row. By Whitney's theorem each of these graphs is also $2$-edge-connected, and by Exercise 4.1-3 it has no bridge.
-
-Whitney's inequalities were checked on all $1251$ graphs with $2$ to $7$ vertices, listed up to isomorphism. All satisfy $\kappa \le \lambda \le \delta$, and none has $\kappa < \lambda < \delta$.
+The last entry of each row is the complete graph, the only graph with $\kappa = n - 1$. The first entries are the disconnected graphs: of the $64$ labelled graphs on four vertices, $38$ are connected, so $64 - 38 = 26$ are not. The graphs with $\kappa \ge 2$ are the $2$-connected ones, and their numbers $10$, $238$, $11368$ for $n = 4, 5, 6$ are the sums of the entries with $\kappa \ge 2$ in each row. By Whitney's theorem each of these graphs is also $2$-edge-connected, and by Exercise 4.1-3 it has no bridge.
 
 ### Exercises
 
@@ -134,15 +132,15 @@ Whitney's inequalities were checked on all $1251$ graphs with $2$ to $7$ vertice
 2. [M15] Show that each vertex of degree at least $2$ in a tree is a cut vertex, and that a connected graph all of whose blocks are copies of $K_2$ is a tree.
 3. [M20] Let $e$ be an edge of a connected graph $G$. Show that $e$ is a bridge if and only if $e$ lies on no cycle, and if and only if the block of $G$ that contains $e$ is a copy of $K_2$.
 4. [M25] Let $G$ be connected, let $\mathcal{B}$ be its set of blocks and $\mathcal{C}$ its set of cut vertices. Form the bipartite graph $T$ with the vertex set $\mathcal{B} \cup \mathcal{C}$ in which a block is adjacent to the cut vertices that it contains. Show that $T$ is a tree.
-5. [M20] Compute $\kappa$ and $\lambda$ for $K_{m,n}$ with $1 \le m \le n$ and for the cube $Q_3$, whose vertices are the eight words of three bits and whose edges join words that differ in one place.
+5. [M20] The cube $Q_3$ has the eight words of three bits as vertices, and its edges join words that differ in one place. Show that $\kappa(Q_3) = \lambda(Q_3) = 3$, and find all sets of three vertices whose removal disconnects $Q_3$.
 6. [M20] Show that a simple graph with $\delta(G) \ge (n - 1)/2$ is connected, and that the bound cannot be lowered for any even $n$.
 7. [M15] Show that a connected graph with $n \ge 2$ vertices has at least two vertices that are not cut vertices. Hint: use a spanning tree.
 8. [M30] Show that a connected simple graph in which any two vertices are at distance at most $2$ has $\lambda(G) = \delta(G)$.
 
 ### Lean
 
-Mathlib defines bridges of a simple graph and $k$-edge-connectivity, and proves that a $k$-edge-connected graph has minimum degree at least $k$, which is the inequality $\lambda \le \delta$ of Whitney's theorem in one direction. It also proves that a graph is $2$-edge-connected if and only if it has no bridge. Cut vertices, blocks and the vertex connectivity are not defined in Lean, and neither is the inequality $\kappa \le \lambda$. The reader who formalises them will find that the definition of $\kappa$ needs the clause for a graph with one vertex that is written above, because the complete graphs are the one case where no set of vertices disconnects the graph.
+Mathlib defines bridges of a simple graph and $k$-edge-connectivity, and proves that a $k$-edge-connected graph has minimum degree at least $k$, which is the inequality $\lambda \le \delta$ of Whitney's theorem in one direction. It also proves, as `SimpleGraph.isEdgeConnected_two_iff_forall_not_isBridge`, that a graph is $2$-edge-connected if and only if it has no bridge. Cut vertices, blocks and the vertex connectivity are not defined in Mathlib, and the inequality $\kappa \le \lambda$ is not stated. The reader who formalises them will find that the definition of $\kappa$ needs the clause for a graph with one vertex that is written above, because the complete graphs are the one case where no set of vertices disconnects the graph.
 
 ### Notes and history
 
-The inequality of the theorem is due to Whitney, from 1932, who introduced the two numbers. The decomposition of a graph into blocks is a classical tool in the study of networks and is described in `BoMu08` Chapter 5, and the tree of blocks and cut vertices of Exercise 4.1-4 is the form in which programs for finding blocks, the algorithms of Hopcroft and Tarjan from the 1970s that use one depth-first search, represent the result. TAOCP Section 2.3.4.2 uses the cuts and cycles of a graph as a basis for the study of networks.
+The inequality of the theorem is due to Whitney (1932). The decomposition of a graph into blocks is described in `BoMu08` Chapter 5, and the tree of blocks and cut vertices of Exercise 4.1-4 is the form in which the algorithm of Hopcroft and Tarjan (1973), which finds all blocks with one depth-first search, returns its result.

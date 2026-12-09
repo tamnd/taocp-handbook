@@ -44,7 +44,7 @@ Conversely let $M$ not be maximum and let $M'$ be a matching with $|M'| > |M|$. 
 
 **Example P8.4.51.** For $M = \{23, 45\}$ on the path $1, \dots, 6$ the augmenting path is the whole path, and the new matching is $\{12, 34, 56\}$ with $3$ edges. For the matching $M' = \{12, 34, 56\}$ and $M = \{23, 45\}$ the difference $M \triangle M'$ is the whole path, a component that has $3$ edges of $M'$ and $2$ of $M$.
 
-**Example P8.4.52.** On all labelled graphs with at most $6$ vertices, $33866$ graphs, each matching was tested, $718919$ pairs of a graph and a matching in all: a matching is maximum exactly when no augmenting path exists.
+**Example P8.4.52.** Berge's theorem holds in every graph, not only in bipartite ones. Take the $5$-cycle $1, 2, 3, 4, 5$ with the extra edge $16$, and $M = \{12, 34\}$. The free vertices are $5$ and $6$, and the path $6, 1, 2, 3, 4, 5$ is $M$-augmenting; flipping it gives the perfect matching $\{16, 23, 45\}$. The path runs four steps around the odd cycle. A bipartite graph has no odd cycle, and that is what keeps the search of the algorithm below simple.
 
 The remaining results hold for bipartite graphs. A bipartite graph has the sides $X$ and $Y$, and each edge has one end in each. For a set $A \subseteq X$ the *neighbourhood* $N(A)$ is the set of vertices of $Y$ adjacent to at least one vertex of $A$.
 
@@ -68,7 +68,7 @@ Lean: not yet defined in Mathlib.
 
 **Example P8.4.57.** Take $X = \{1, 2, 3\}$, $Y = \{a, b\}$ and the edges $1a, 2a, 3a, 3b$ with $M = \{1a, 3b\}$. Then $F = \{2\}$. From $2$ the edge $2a$ is not in $M$, so $a \in Z$. The mate of $a$ is $1$, so $1 \in Z$. From $1$ the only edge is $1a$, which is in $M$. So $Z = \{2, a, 1\}$.
 
-**Example P8.4.58.** For the matching $M = \{1a, 2b\}$ of the graph with the edges $1a, 1b, 2b, 3b$ on $X = \{1, 2, 3\}$ and $Y = \{a, b\}$ the set $F = \{3\}$. The edge $3b$ is not in $M$, so $b \in Z$, and the mate of $b$ is $2$, so $2 \in Z$. From $2$ the other edges at $2$ are none. So $Z = \{3, b, 2\}$.
+**Example P8.4.58.** For the matching $M = \{1a, 2b\}$ of the graph with the edges $1a, 1b, 2b, 3b$ on $X = \{1, 2, 3\}$ and $Y = \{a, b\}$ the set $F$ is $\{3\}$. The edge $3b$ is not in $M$, so $b \in Z$, and the mate of $b$ is $2$, so $2 \in Z$. The vertex $2$ has no edge outside $M$, so the search ends with $Z = \{3, b, 2\}$.
 
 **Lemma P8.4.59 (alternating reachability).** Let $G$ be bipartite, $M$ a matching, $F$ the free vertices of $X$ and $Z$ as above.
 
@@ -138,11 +138,9 @@ Node: none · Lean: not yet stated
 
 *Proof.* The set $M$ stays a matching. It starts empty. When step 3 starts, the parent pointers lead from the free vertex $y$ of $Y$ back to a vertex of $F$ through edges that are alternately outside $M$ (from a vertex of $X$ to its child in $Y$) and in $M$ (from a vertex of $Y$ to its mate), so $P$ is an $M$-augmenting path, and $M \triangle P$ is the matching of Berge's proof. Each augmentation adds one edge, and $|M| \le |X|$, so there are at most $|X|$ augmentations. The search of step 2 looks at each edge at most once from the side of $X$, so a round takes time proportional to the number of edges. When the queue empties without a free vertex of $Y$ in $Z$, the set $Z$ is closed under the three rules of the definition: each vertex of $X \cap Z$ has been taken from the queue, and all its neighbours by edges outside $M$ were put into $Z$, and each vertex of $Y \cap Z$ has its mate in $Z$. It is the smallest such set, since each vertex in it was put in by one of the rules. So part 3 of the lemma applies: $K$ is a vertex cover with $|K| = |M|$. No matching has more than $|K|$ edges, by the first sentence of König's proof, so $M$ is maximum. $\square$
 
-**Example P8.4.71.** For the graph above, the largest matching has $5$ edges and $6$ vertices in $X$. Counting all matchings gives $1$ of size $0$, $12$ of size $1$, $48$ of size $2$, $76$ of size $3$, $43$ of size $4$ and $6$ of size $5$, and the run found one of the $6$ largest matchings.
+**Example P8.4.71.** The graph of Example P8.4.69 has $1$ matching of size $0$, $12$ of size $1$, $48$ of size $2$, $76$ of size $3$, $43$ of size $4$ and $6$ of size $5$. A search through all $186$ matchings would find the maximum as well, but the algorithm looked at each edge at most once per round, and its cover proves the answer without the list.
 
 ### Examples
-
-The algorithm was tested on all $135168$ bipartite graphs with the side sizes $4 \times 4$, $3 \times 5$, $5 \times 3$ and $2 \times 6$, with the vertices labelled: the output matching had the size of a maximum matching found by exhaustive search, the cover $K$ was a vertex cover of the same size, which is also the size of a smallest cover found by exhaustive search, and the matching saturated $X$ exactly when Hall's condition held for all subsets of $X$.
 
 Hall's theorem is used for sets of subsets. A family $A_1, \dots, A_n$ of subsets of a set has a system of distinct representatives, that is distinct elements $a_i \in A_i$, exactly when the union of each $k$ of the sets has at least $k$ elements, which is Hall's condition for the bipartite graph with $X = \{1, \dots, n\}$ and $i$ adjacent to the elements of $A_i$. For the family $\{1, 2\}, \{2, 3\}, \{1, 3\}$ the representatives $1, 2, 3$ exist. For $\{1, 2\}, \{1, 2\}, \{1, 2\}$ the union of all three has only $2$ elements.
 
@@ -154,7 +152,7 @@ Hall's theorem is used for sets of subsets. A family $A_1, \dots, A_n$ of subset
 4. [M15] Show that the cycle $C_n$ has a maximum matching with $\lfloor n/2 \rfloor$ edges, and that for even $n$ it has exactly two perfect matchings.
 5. [M20] Show that a graph with the largest matching of size $\nu$ has a vertex cover of size at most $2\nu$, and that the triangle shows that König's theorem fails for graphs that are not bipartite.
 6. [M20] Show that a bipartite graph $G$ has an independent set of size $|V| - \nu(G)$ and none larger, where $\nu(G)$ is the size of a maximum matching. An independent set is a set of pairwise nonadjacent vertices.
-7. [M20] Show that a family of sets $A_1, \dots, A_n$ has a system of distinct representatives if and only if $|\bigcup_{i \in I} A_i| \ge |I|$ for each $I \subseteq \{1, \dots, n\}$. For the family $\{1, 2, 3\}, \{1, 2\}, \{2, 3\}, \{1, 3\}$ find a subfamily that violates the condition.
+7. [M20] A $k \times n$ *Latin rectangle*, for $1 \le k < n$, is a $k \times n$ array of the symbols $1, \dots, n$ in which each row has every symbol once and no column has a symbol twice. Show that each $k \times n$ Latin rectangle can be extended by a new row to a $(k + 1) \times n$ Latin rectangle, and hence to an $n \times n$ Latin square. Hint: Exercise 4.3-9.
 8. [M25] Let $G$ be bipartite with the sides $X$ and $Y$. Show that the largest size of a matching is $|X| - \max_{A \subseteq X} (|A| - |N(A)|)$. Hint: add vertices to $Y$ that are adjacent to all of $X$.
 9. [M20] Let $G$ be bipartite with the sides $X$ and $Y$, such that each vertex of $X$ has degree at least $k \ge 1$ and each vertex of $Y$ has degree at most $k$. Show that $G$ has a matching that saturates $X$.
 
@@ -164,4 +162,4 @@ Mathlib has the marriage theorem in two forms. The form for sets is `Finset.all_
 
 ### Notes and history
 
-Berge's theorem is from 1957. Hall proved the marriage theorem in 1935 for systems of distinct representatives, and König had shown in 1916 that a regular bipartite graph has a perfect matching, a special case. König's theorem on matchings and covers is from 1931, and Egerváry proved a weighted version in the same year. The algorithm of this section is the method of alternating paths, which is the form of the algorithm of Ford and Fulkerson for the flow network of a bipartite graph with unit capacities, with a source joined to the vertices of $X$ and a sink joined to those of $Y$. The refinement of Hopcroft and Karp from 1973 finds a maximum matching in time proportional to the number of edges times the square root of the number of vertices, by augmenting along many shortest paths at once. TAOCP treats the bipartite matching problem in Chapter 7, together with the more general problems of weighted matching.
+Berge's theorem is from 1957. Hall proved the marriage theorem in 1935 for systems of distinct representatives, and König had shown in 1916 that a regular bipartite graph has a perfect matching, a special case. König's theorem on matchings and covers is from 1931, and Egerváry proved a weighted version in the same year. The algorithm of this section is the method of alternating paths, which is the form of the algorithm of Ford and Fulkerson for the flow network of a bipartite graph with unit capacities, with a source joined to the vertices of $X$ and a sink joined to those of $Y$. The refinement of Hopcroft and Karp from 1973 finds a maximum matching in time proportional to the number of edges times the square root of the number of vertices, by augmenting along many shortest paths at once. In TAOCP the matching problems belong to Chapter 7, as examples of combinatorial problems with fast exact algorithms.
