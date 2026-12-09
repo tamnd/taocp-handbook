@@ -2,7 +2,7 @@
 title: Edge colouring
 follows: "7.2.2"
 sources: [BoMu08, Knu23]
-reads_with: [BoMu08:11]
+reads_with: [BoMu08:17]
 requires: [P1]
 level: prereq
 kind: prereq
@@ -20,7 +20,7 @@ Vertices of a graph can be coloured so that adjacent ones differ, and the same c
 
 Lean: not yet stated in Mathlib.
 
-An edge colour class is a set of edges no two of which share an end, that is, a matching, and an edge colouring is a partition of $E$ into matchings. The chapter on matchings studies these sets in their own right. The *line graph* $L(G)$ has the edges of $G$ as vertices, with two of them adjacent when they share an end in $G$, and then an edge colouring of $G$ is a vertex colouring of $L(G)$, so $\chi'(G) = \chi(L(G))$.
+An edge colour class is a set of edges no two of which share an end, that is, a matching, and an edge colouring is a partition of $E$ into matchings. Chapter 4 studies these sets in their own right. The *line graph* $L(G)$ has the edges of $G$ as vertices, with two of them adjacent when they share an end in $G$, and then an edge colouring of $G$ is a vertex colouring of $L(G)$, so $\chi'(G) = \chi(L(G))$.
 
 **Example P8.5.42.** The star $K_{1,3}$ has three edges at one vertex, so all three need different colours and $\chi' = 3$. Its line graph is $K_3$. The cycle $C_4$ has $\chi' = 2$: colour the edges $12, 23, 34, 41$ with $1, 2, 1, 2$.
 
@@ -38,7 +38,7 @@ The even case is a schedule in which each of $n - 1$ rounds pairs up all the tea
 
 Let $n \ge 3$ be odd. The graph $K_n$ is a subgraph of $K_{n+1}$, so $\chi'(K_n) \le n$. Each colour class is a matching, which has at most $(n-1)/2$ edges, since each edge uses two of the $n$ vertices and $n$ is odd. A colouring with $k$ colours has at most $k(n-1)/2$ edges, so $\binom n2 = n(n-1)/2 \le k(n-1)/2$ and $k \ge n$. $\square$
 
-**Example P8.5.45.** For $n = 6$ the proof gives $N = 5$ and the colouring of the $15$ edges in the table, in which the entry of row $i$ and column $j$ is $i + j \bmod 5$, and the entry of $\infty$ is $2i \bmod 5$:
+**Example P8.5.45.** For $n = 6$ the proof gives $N = 5$ and the colouring of the $15$ edges in the table, with the residues $0, \dots, 4$ as the colours, in which the entry of row $i$ and column $j$ is $i + j \bmod 5$, and the entry of $\infty$ is $2i \bmod 5$:
 
 | | $0$ | $1$ | $2$ | $3$ | $4$ | $\infty$ |
 |---|---|---|---|---|---|---|
@@ -50,7 +50,7 @@ Let $n \ge 3$ be odd. The graph $K_n$ is a subgraph of $K_{n+1}$, so $\chi'(K_n)
 
 Each row holds the five colours $0, \dots, 4$ once, so each of the six teams plays in each of the five rounds exactly once.
 
-**Example P8.5.46.** The graph $K_5$ has $10$ edges and a matching has at most $2$ of them, so $5$ colours are needed, and $\chi'(K_5) = 5$ while $\Delta = 4$. A regular graph with an odd number of vertices needs one colour more than its degree, for the same reason (Exercise 2).
+**Example P8.5.46.** The graph $K_5$ has $10$ edges and a matching has at most $2$ of them, so $5$ colours are needed, and $\chi'(K_5) = 5$ while $\Delta = 4$. A regular graph of positive degree with an odd number of vertices needs one colour more than its degree, for the same reason (Exercise 2).
 
 ### Bipartite graphs
 
@@ -88,7 +88,7 @@ The idea is to colour one edge $uv$ at a time without ever using more than $\Del
 
 *Proof.* The lower bound was shown above. For the upper bound let $\Delta = \Delta(G)$ and use induction on the number of edges. Let $uv$ be an edge and let $c$ be an edge colouring of $G - uv$ with the colours $1, \dots, \Delta + 1$. It has to be changed so that $uv$ is coloured too.
 
-Take a fan $x_0 = v, x_1, \dots, x_k$ at $u$ that cannot be made longer; the fan with $k = 0$ exists. Let $\gamma \in M(u)$, which is possible because $u$ has at most $\Delta - 1$ coloured edges, and let $\delta \in M(x_k)$. If $\delta$ is also missing at $u$, give each of $ux_{i-1}$ the colour of $ux_i$ for $i = 1, \dots, k$ and give $ux_k$ the colour $\delta$, which is free at $u$ and at $x_k$. The result is proper. At $x_{i-1}$ the new colour is one that was missing there. At $u$ the colours are the old ones moved around, and the new colour $\delta$ was missing. So assume that $\delta \notin M(u)$ in the rest of the proof, and also $\gamma \ne \delta$.
+Take a fan $x_0 = v, x_1, \dots, x_k$ at $u$ that cannot be made longer; the fan with $k = 0$ exists. Let $\gamma \in M(u)$, which is possible because $u$ has at most $\Delta - 1$ coloured edges, and let $\delta \in M(x_k)$. If $\delta$ is also missing at $u$, give each of $ux_{i-1}$ the colour of $ux_i$ for $i = 1, \dots, k$ and give $ux_k$ the colour $\delta$, which is free at $u$ and at $x_k$. The result is proper. At $x_{i-1}$ the new colour is one that was missing there. At $u$ the colours are the old ones moved around, and the new colour $\delta$ was missing. So assume that $\delta \notin M(u)$ in the rest of the proof; then $\gamma \ne \delta$, since $\gamma \in M(u)$.
 
 Since $\delta$ is not missing at $u$, there is an edge $ux_j$ with the colour $\delta$, for some neighbour $x_j$. It is not $x_0$, since $uv$ is not coloured. It is not outside the fan, because then the list $x_0, \dots, x_k, x_j$ would be a longer fan, as $\delta \in M(x_k)$. It is not $x_k$, since $\delta$ is missing at $x_k$. So $1 \le j \le k - 1$ (and $k \ge 2$), and $\delta \in M(x_{j-1})$ by the definition of a fan.
 
@@ -102,13 +102,13 @@ If $x_{j-1}$ is on $Q$, then $x_k$ is not. Then $\delta$ is still missing at $x_
 
 In each case the edge $uv$ is now coloured and the colouring is proper with $\Delta + 1$ colours. $\square$
 
-**Example P8.5.52.** Let $G$ have the edges $23, 13, 14, 34$, a triangle $1, 3, 4$ with the pendant edge $23$, so $\Delta = 3$ and there are $4$ colours. Colour $G - 34$ by $c(23) = 1$, $c(13) = 2$, $c(14) = 3$, and add the edge $34$ with $u = 3$ and $v = 4$. The vertex $4$ misses $\{1, 2, 4\}$ and $c(31) = 2$ is among these, so $x_1 = 1$. The vertex $1$ misses $\{1, 4\}$ and $c(32) = 1$ is among these, so $x_2 = 2$, and the fan $4, 1, 2$ contains all neighbours of $3$. Take $\gamma = 3 \in M(3) = \{3, 4\}$ and $\delta = 2 \in M(2) = \{2, 3, 4\}$. The colour $2$ is present at $3$, on the edge $31$, so $j = 1$. The component $Q$ of the edges coloured $3$ or $2$ that contains $3$ is the path $3, 1, 4$, and its other end is $x_{j-1} = 4$. Exchanging the two colours on $Q$ gives $c(13) = 3$ and $c(14) = 2$. The list $4, 1, 2$ is still a fan, since $c(31) = 3$ is missing at $4$ and $c(32) = 1$ is missing at $1$. Rotating gives $c(34) = 3$ and $c(31) = 1$, and the edge $32$ receives the colour $2$, which is missing at $3$ and at $2$. The final colours of $34, 13, 23, 14$ are $3, 1, 2, 2$, and the two edges of colour $2$, namely $23$ and $14$, have no common end.
+**Example P8.5.52.** Let $G$ have the edges $23, 13, 14, 34$, a triangle $1, 3, 4$ with the pendant edge $23$, so $\Delta = 3$ and there are $4$ colours. Colour $G - 34$ by $c(23) = 1$, $c(13) = 2$, $c(14) = 3$, and add the edge $34$ with $u = 3$ and $v = 4$. The vertex $4$ misses $\{1, 2, 4\}$ and $c(31) = 2$ is among these, so $x_1 = 1$. The vertex $1$ misses $\{1, 4\}$ and $c(32) = 1$ is among these, so $x_2 = 2$, and the fan $4, 1, 2$ contains all neighbours of $3$. Take $\gamma = 3 \in M(3) = \{3, 4\}$ and $\delta = 2 \in M(2) = \{2, 3, 4\}$. The colour $2$ is present at $3$, on the edge $31$, so $j = 1$. The component $Q$ of the edges coloured $3$ or $2$ that contains $3$ is the path $3, 1, 4$, and its other end is $x_{j-1} = 4$, so the second case of the proof applies. Exchanging the two colours on $Q$ gives $c(13) = 3$ and $c(14) = 2$. The list $4, 1, 2$ is still a fan, since $c(31) = 3$ is missing at $4$ and $c(32) = 1$ is missing at $1$. Rotating gives $c(34) = 3$ and $c(31) = 1$, and the edge $32$ receives the colour $2$, which is missing at $3$ and at $2$. The final colours of $34, 13, 23, 14$ are $3, 1, 2, 2$, and the two edges of colour $2$, namely $23$ and $14$, have no common end.
 
 A graph with $\chi' = \Delta$ is *of class 1* and one with $\chi' = \Delta + 1$ is *of class 2*. All bipartite graphs, and by Proposition P8.5.44 $K_n$ for even $n$, are of class 1; $C_5$ and $K_n$ for odd $n$ are of class 2. The Petersen graph is of class 2 as well (Exercise 6). Deciding the class of a graph is not easy in general: the problem is NP-complete, already for graphs with all degrees $3$.
 
 ### Examples
 
-A computer check of all graphs with at most seven vertices and at least one edge confirms $\Delta \le \chi' \le \Delta + 1$ for each of them, and $\chi' = \Delta$ for each bipartite one. Among the connected graphs on $5$, $6$ and $7$ vertices, of which there are $21$, $112$ and $853$, the numbers of class 2 are $4$, $3$ and $32$. So class 2 is rare at this size, and for $5$ vertices the four graphs are $C_5$, $K_5$, $K_5$ minus an edge, and the graph of the next example.
+Class 2 is rare among small graphs: of the $21$, $112$ and $853$ connected graphs on $5$, $6$ and $7$ vertices, exactly $4$, $3$ and $32$ are of class 2, a count that an exhaustive search over these graphs settles. For $5$ vertices the four graphs are $C_5$, $K_5$, $K_5$ minus an edge, and the graph of the next example.
 
 **Example P8.5.53.** Let $G$ be the graph on $\{0, 1, 2, 3, 4\}$ obtained from $K_{2,3}$ with parts $\{0, 1\}$ and $\{2, 3, 4\}$ by adding the edge $24$. It has $7$ edges and $\Delta = 3$. A matching of $G$ has at most $2$ edges, since $5$ vertices hold at most two disjoint edges, so $3$ colours cover at most $6$ edges and $\chi'(G) = 4$. This is the counting argument used for $K_5$, and it applies to every graph with $\lfloor n/2 \rfloor \Delta < m$.
 
@@ -116,7 +116,7 @@ A computer check of all graphs with at most seven vertices and at least one edge
 
 ### Exercises
 
-Exercises 1 to 3 practise the definitions and the bounds, and Exercises 4 and 6 show that some graphs need $\Delta + 1$ colours. Exercises 5, 7 and 8 use the theorem of König.
+Exercises 1 to 3 practise the definitions and the bounds, and Exercises 4 and 6 show that some graphs need $\Delta + 1$ colours. Exercises 5 and 7 use the theorem of König, and Exercise 8 shows that its regular case already contains the general one.
 
 1. [10] Find $\chi'$ for $P_n$, $C_n$ and $K_{2,3}$, and say which of these graphs are of class 2.
 2. [M20] Let $G$ be a $\Delta$-regular graph with an odd number $n$ of vertices. Prove that $\chi'(G) = \Delta + 1$.
@@ -125,7 +125,7 @@ Exercises 1 to 3 practise the definitions and the bounds, and Exercises 4 and 6 
 5. [M20] Show that the proof of König's theorem works for bipartite graphs with parallel edges, and find the chromatic index of the bipartite multigraph with two vertices joined by $r$ parallel edges.
 6. [M25] The Petersen graph has exactly $6$ perfect matchings, and two of them always have a common edge. Use this to show that $\chi'(\text{Petersen}) = 4$.
 7. [M15] Prove that a bipartite graph has a matching that covers every vertex of maximum degree.
-8. [M25] Let $G$ be a bipartite graph with parts $A$ and $B$ in which each vertex of $A$ has degree $d$ and each vertex of $B$ has degree at most $d$. Prove that $E(G)$ is a union of $d$ matchings that each cover all of $A$.
+8. [M22] Prove that every simple bipartite graph $G$ with $\Delta(G) = \Delta$ is a subgraph of a simple $\Delta$-regular bipartite graph. (Hint: take two copies of $G$ and join each vertex of degree less than $\Delta$ to its copy.) Explain why this reduces Theorem P8.5.47 to the case of regular graphs.
 
 ### Lean
 
@@ -133,4 +133,4 @@ Mathlib has colourings of vertices but none of edges, so the chromatic index is 
 
 ### Notes and history
 
-Vizing's theorem is from 1964, and Gupta found it independently in 1966. König proved the bipartite case in 1916. Shannon had shown in 1949 that a multigraph needs at most $\lfloor 3\Delta/2 \rfloor$ colours, and Vizing's argument for simple graphs extends to multigraphs with the bound $\Delta + \mu$, where $\mu$ is the largest number of parallel edges. The question of class 1 or 2 is NP-complete, as Holyer proved in 1981. The colouring of the complete graph in the proof above is the round robin schedule of the early literature on tournaments. `BoMu08` Chapter 6 treats edge colourings.
+Vizing's theorem is from 1964, and Gupta found it independently in 1966. König proved the bipartite case in 1916. Shannon had shown in 1949 that a multigraph needs at most $\lfloor 3\Delta/2 \rfloor$ colours, and Vizing's argument for simple graphs extends to multigraphs with the bound $\Delta + \mu$, where $\mu$ is the largest number of parallel edges. The question of class 1 or 2 is NP-complete, as Holyer proved in 1981. The colouring of the complete graph in the proof above is the round robin schedule of the early literature on tournaments. `BoMu08` Chapter 17 treats edge colourings.

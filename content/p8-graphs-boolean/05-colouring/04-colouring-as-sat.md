@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A programme that decides whether a graph can be coloured with $k$ colours does not need its own search. The question can be written as a set of clauses, each a disjunction of variables and negated variables, and handed to a solver for the satisfiability problem, which is the subject of the chapters that follow. The graph and the number $k$ become a formula that has a satisfying assignment if and only if the colouring exists. The way the clauses are written decides how much of the work the solver can do by itself, and two points in particular matter: the number of satisfying assignments, and the symmetry of the colours.
+A program that decides whether a graph can be coloured with $k$ colours does not need its own search. The question can be written as a set of clauses, each a disjunction of variables and negated variables, and handed to a solver for the satisfiability problem, which is the subject of Chapters 9 and 10. The graph and the number $k$ become a formula that has a satisfying assignment if and only if the colouring exists. The way the clauses are written decides how much of the work the solver can do by itself, and two points in particular matter: the number of satisfying assignments, and the symmetry of the colours.
 
 **Definition P8.5.55 (direct encoding).** Let $G$ be a graph with vertices $1, \dots, n$ and let $k \ge 1$. The *direct encoding* $F(G, k)$ has the $nk$ variables $x_{v,c}$ with $v \in V$ and $1 \le c \le k$, where $x_{v,c}$ is to mean that $v$ has the colour $c$, and three groups of clauses:
 
@@ -58,11 +58,11 @@ The factor is $1/(k(k-1)\cdots(k-r+1))$, the number of ways to choose the colour
 
 **Example P8.5.62.** For $C_5$ and $k = 3$ the clique $\{0, 1\}$ has $r = 2$, and the two unit clauses $x_{0,1}$ and $x_{1,2}$ leave $30 / 6 = 5$ models; the unit clause $x_{0,1}$ alone leaves $30/3 = 10$. A count of the assignments confirms $10$ and $5$. For $K_4$ and $k = 4$ the unit clauses of the whole clique leave $24/24 = 1$ model, which is the identity colouring.
 
-**Example P8.5.63.** For $K_4$ and $k = 3$ the clique has $4 > 3$ vertices, so use a triangle $\{1, 2, 3\}$ with the units $x_{1,1}$, $x_{2,2}$ and $x_{3,3}$. The third group gives the clauses $\lnot x_{1,1} \lor \lnot x_{4,1}$, $\lnot x_{2,2} \lor \lnot x_{4,2}$ and $\lnot x_{3,3} \lor \lnot x_{4,3}$, and *unit propagation*, the rule that a clause whose other literals are false forces the remaining literal to be true, turns them into $\lnot x_{4,1}$, $\lnot x_{4,2}$ and $\lnot x_{4,3}$. The clause $x_{4,1} \lor x_{4,2} \lor x_{4,3}$ is then empty, so the formula is refuted without any branching. Without the units a solver would have to branch.
+**Example P8.5.63.** For $K_4$ and $k = 3$ the clique has $4 > 3$ vertices, so use a triangle $\{1, 2, 3\}$ with the units $x_{1,1}$, $x_{2,2}$ and $x_{3,3}$. The third group gives the clauses $\lnot x_{1,1} \lor \lnot x_{4,1}$, $\lnot x_{2,2} \lor \lnot x_{4,2}$ and $\lnot x_{3,3} \lor \lnot x_{4,3}$, and *unit propagation*, the rule that a clause whose other literals are false forces the remaining literal to be true, turns them into $\lnot x_{4,1}$, $\lnot x_{4,2}$ and $\lnot x_{4,3}$. The clause $x_{4,1} \lor x_{4,2} \lor x_{4,3}$ is then empty, so the formula is refuted without any branching. Without the units, unit propagation finds nothing at all (Exercise 7), and a solver would have to branch.
 
 ### Other encodings
 
-The direct encoding uses $nk$ variables. Other choices are possible, and each trades the number of clauses against the strength of propagation. The *support encoding* replaces the clauses of the third group by the clauses $\lnot x_{u,c} \lor \bigvee_{d \ne c} x_{v,d}$ for each edge and each colour, which say that if $u$ has the colour $c$ then $v$ has one of the others; they follow from the direct clauses together with the first two groups, and unit propagation on them detects some conflicts earlier. The *order encoding* uses the variables $y_{v,c}$ for the statement that the colour of $v$ is at most $c$, and it suits colours that are numbers with an order, as when intervals are coloured. For graphs with a small chromatic number the direct encoding is usually the one to try first.
+The direct encoding uses $nk$ variables. Other choices are possible, and each trades the number of clauses against the strength of propagation. The *support encoding* replaces the clauses of the third group by the clauses $\lnot x_{u,c} \lor \bigvee_{d \ne c} x_{v,d}$, one for each colour $c$ and each ordered pair $(u, v)$ with $uv$ an edge, which say that if $u$ has the colour $c$ then $v$ has one of the others. They follow from the third group together with the first (Exercise 3). For a general constraint between two variables the support clauses let unit propagation remove more values than the direct clauses do; for the constraint that two colours differ the two encodings propagate alike once the first two groups are present, so for colouring the support encoding only costs longer clauses. The *order encoding* uses the variables $y_{v,c}$ for the statement that the colour of $v$ is at most $c$, and it suits colours that are numbers with an order, as when intervals are coloured.
 
 **Example P8.5.64.** For $n = 100$, $m = 300$ and $k = 4$ the direct encoding has $400$ variables and $100 + 100 \cdot 6 + 300 \cdot 4 = 1900$ clauses. The number of variables grows with $k$, the number of clauses of the second group with $k^2$.
 
@@ -76,13 +76,15 @@ The graph $K_{3,3}$ with $k = 2$ has $6 \cdot 2 = 12$ variables, and its models 
 
 ### Exercises
 
+Exercises 1 and 2 write out the encoding and count its clauses, and Exercise 3 relates the direct clauses to the support clauses by resolution. Exercises 4, 5 and 6 test Proposition P8.5.61 on unions, single vertices and cycles, and Exercise 7 shows in general what Example P8.5.63 shows for $K_4$: the units of a clique turn an unsatisfiable formula into one that unit propagation refutes.
+
 1. [10] Write down all clauses of $F(P_3, 2)$ for the path with the vertices $1, 2, 3$, and list its models.
 2. [M20] Show that $F(G, k)$ has $nk$ variables and $n + n\binom k2 + mk$ clauses, and find the number of clauses of the encoding with the second group dropped.
 3. [M22] Prove that the support clauses follow from the direct clauses by one step of resolution, and that the direct clauses follow from the support clauses together with the second group.
 4. [M25] Let $G$ be the disjoint union of $G_1$ and $G_2$. Find the number of models of $F(G, k)$ in terms of those of $F(G_1, k)$ and $F(G_2, k)$, and explain the effect on the symmetry clauses of fixing a clique in each part.
 5. [M20] Show that for $k \ge 2$ and a graph with an edge, fixing the colours of one edge by two units divides the number of models by $k(k-1)$, and find a graph for which fixing one vertex by the unit $x_{v,1}$ is not enough to remove all symmetry.
 6. [M25] For the cycle $C_n$ with $k = 3$ give a formula for the number of models, and for the number that remain after fixing an edge. Check it for $n = 3, 4, 5$.
-7. [M28] Prove that unit propagation on $F(K_{k+1}, k)$ with the units of a $k$-clique refutes the formula, and show that without the units unit propagation alone does not refute it for $k \ge 2$.
+7. [M20] Prove that unit propagation on $F(K_{k+1}, k)$ with the units of a $k$-clique refutes the formula, and show that without the units unit propagation alone does not refute it for $k \ge 2$.
 
 ### Lean
 

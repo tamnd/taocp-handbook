@@ -44,7 +44,17 @@ Lean: `SimpleGraph.IsClique.card_le_chromaticNumber` for (a) (proved in Mathlib)
 
 **Example P8.5.5.** Let $G$ be $C_5$. Here $\omega = 2$ and $\alpha = 2$, so (a) gives $\chi \ge \max(2, 5/2)$, that is $\chi \ge 3$, in agreement with the direct argument above. Both bounds in (a) can be far from the truth, and the Mycielski graph of $C_5$ on $11$ vertices is a small witness: it has $\omega = 2$ but $\chi = 4$ (Exercise 7).
 
-**Example P8.5.6.** The Petersen graph has $n = 10$ vertices and $\alpha = 4$, so $\chi \ge 10/4$, that is $\chi \ge 3$. Theorem P8.5.15 (Brooks) shows that $3$ colours suffice, so $\chi = 3$.
+**Example P8.5.6.** The *Petersen graph* will serve as a test case in every section of this chapter. Its vertices are the ten $2$-element subsets of $\{1, \dots, 5\}$, written $12, 13, \dots, 45$, and two of them are adjacent when they are disjoint. Each pair is disjoint from exactly the three pairs of the other three elements, so the graph is $3$-regular with $15$ edges:
+
+| vertex | neighbours | vertex | neighbours |
+|---|---|---|---|
+| $12$ | $34, 35, 45$ | $24$ | $13, 15, 35$ |
+| $13$ | $24, 25, 45$ | $25$ | $13, 14, 34$ |
+| $14$ | $23, 25, 35$ | $34$ | $12, 15, 25$ |
+| $15$ | $23, 24, 34$ | $35$ | $12, 14, 24$ |
+| $23$ | $14, 15, 45$ | $45$ | $12, 13, 23$ |
+
+An independent set is a family of pairs that meet each other. Such a family either has an element common to all its pairs, and then it has at most $4$ pairs, or it is a triangle $ab, ac, bc$ with $3$ pairs. So $\alpha = 4$, and (a) gives $\chi \ge 10/4$, that is $\chi \ge 3$. Theorem P8.5.15 (Brooks) shows that $3$ colours suffice, so $\chi = 3$.
 
 ### The greedy bound
 
@@ -114,7 +124,7 @@ Let $\Delta \ge 3$. If $G$ is not regular, a vertex of degree less than $\Delta$
 
 Finally let $G$ be regular without a cut vertex. Take $x, y, z$ from Lemma P8.5.14 and give $y$ and $z$ the colour $1$. List the vertices of $H = G - y - z$ by non-increasing distance from $x$ in $H$, with $x$ last, and colour them greedily in this order after $y$ and $z$. A vertex $u \ne x$ of $H$ has a neighbour closer to $x$, which is not yet coloured when $u$ is reached, so at most $\Delta - 1$ neighbours of $u$ are coloured, and a colour among $1, \dots, \Delta$ is free. When $x$ is reached, its neighbours $y$ and $z$ have the same colour, so $x$ sees at most $\Delta - 1$ colours, and a colour among $1, \dots, \Delta$ is free. The result is a colouring with $\Delta$ colours. $\square$
 
-**Example P8.5.16.** The Petersen graph is connected, $3$-regular and not complete, so $\chi \le 3$ by Brooks, and $\chi \ge 3$ since it contains the odd cycle $0, 1, 2, 3, 4$ on its outer pentagon. So $\chi = 3$. The bound is far from sharp in general: $K_{n,n}$ has $\Delta = n$ and $\chi = 2$.
+**Example P8.5.16.** The Petersen graph of Example P8.5.6 is connected, $3$-regular and not complete, so Brooks gives the bound $\chi \le 3$ that was promised there; the odd cycle $12, 34, 15, 23, 45$ gives the lower bound a second time. Here the theorem is exact, but it can be far from sharp: $K_{n,n}$ has $\Delta = n$ and $\chi = 2$, so the gap between $\Delta$ and $\chi$ can be as large as one likes.
 
 **Example P8.5.17.** The theorem needs both exceptions. The graph $K_4$ has $\Delta = 3$ and $\chi = 4$, and $C_5$ has $\Delta = 2$ and $\chi = 3$. The wheel with a hub and a $C_5$ is neither complete nor an odd cycle, and indeed $\chi = 4 \le \Delta = 5$.
 
@@ -137,7 +147,7 @@ Lean: not yet stated in Mathlib.
 
 *Proof.* Let $e = uv$. A map $c : V \to \{1, \dots, k\}$ that is a colouring of $G - e$ is a colouring of $G$ if $c(u) \ne c(v)$, and not if $c(u) = c(v)$. So $P(G, k) = P(G - e, k) - N$, where $N$ is the number of colourings of $G - e$ with $c(u) = c(v)$. Such a colouring is the same thing as a colouring of $G / e$: give the merged vertex the common colour of $u$ and $v$. This is a bijection, because a neighbour of $u$ or $v$ in $G - e$ differs from $c(u) = c(v)$ exactly when the merged vertex, which is adjacent to it in $G / e$, differs from it. So $N = P(G / e, k)$. $\square$
 
-**Example P8.5.22.** Take the roof graph with the edges $12, 23, 34, 41, 15, 25$ and delete the edge $12$. The graph $G - 12$ is the cycle $1, 5, 2, 3, 4$ of length $5$, and $G / 12$ is two triangles... more precisely, merging $1$ and $2$ into one vertex $s$ leaves the edges $s3, 34, 4s, s5$, a triangle $s, 3, 4$ with a pendant edge $s5$. So
+**Example P8.5.22.** Take the roof graph with the edges $12, 23, 34, 41, 15, 25$ and delete the edge $12$. The graph $G - 12$ is the cycle $1, 5, 2, 3, 4$ of length $5$, and in $G / 12$, merging $1$ and $2$ into one vertex $s$ leaves the edges $s3, 34, 4s, s5$, a triangle $s, 3, 4$ with a pendant edge $s5$. So
 $$P(G, k) = P(C_5, k) - k(k-1)(k-2)(k-1),$$
 with $P(C_5, k) = (k-1)^5 - (k-1)$ from Corollary P8.5.23, and the result is $k(k-1)(k-2)(k^2 - 3k + 3)$. At $k = 3$ it gives $3 \cdot 2 \cdot 1 \cdot 3 = 18$, and at $k = 2$ it gives $0$, so the roof graph has $\chi = 3$.
 
@@ -160,7 +170,7 @@ $$k(k-1)^{n-1} - (k-1)^{n-1} - (-1)^{n-1}(k-1) = (k-1)^n + (-1)^n (k-1). \quad \
 
 **Example P8.5.24.** The cycle $C_4$ gives $(k-1)^4 + (k-1) = k(k-1)(k^2 - 3k + 3)$, which is $18$ at $k = 3$ and $2$ at $k = 2$, the two colourings of a $4$-cycle by two colours. The cycle $C_5$ gives $30$ at $k = 3$ and $0$ at $k = 2$.
 
-The polynomial says more than the chromatic number. Two graphs with the same polynomial need not be isomorphic: all trees on $n$ vertices have $k(k-1)^{n-1}$. But the coefficient $-m$ shows that the polynomial remembers the number of edges, and Exercise 6 shows that it recognises trees.
+The polynomial says more than the chromatic number. Two graphs with the same polynomial need not be isomorphic: all trees on $n$ vertices have $k(k-1)^{n-1}$. But the coefficient $-m$ shows that the polynomial remembers the number of edges, and Exercise 6 shows that among connected graphs it recognises the trees.
 
 ### Examples
 
