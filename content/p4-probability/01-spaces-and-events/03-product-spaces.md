@@ -25,7 +25,7 @@ A random experiment often has stages that do not influence each other: two dice,
 
 Lean: for the finite average, `Finset.sum_product` and `Finset.sum_mul_sum` in Mathlib give the identity of the proof (proved in Mathlib); Mathlib's `PMF` has the product as `PMF.bind` and `PMF.map`, and the project does not use them here.
 
-The distributive law does the work: a sum of products over a rectangle is a product of two sums.
+Only the distributive law is needed: a sum of products over a rectangle is a product of two sums.
 
 *Proof.* The weights are not negative, because they are products of non-negative numbers. For the rectangle, the distributive law of P2 Chapter 1 gives
 $$\sum_{(\omega_1, \omega_2) \in A \times B} \Pr_1(\omega_1) \Pr_2(\omega_2) = \Bigl(\sum_{\omega_1 \in A} \Pr_1(\omega_1)\Bigr) \Bigl(\sum_{\omega_2 \in B} \Pr_2(\omega_2)\Bigr).$$
