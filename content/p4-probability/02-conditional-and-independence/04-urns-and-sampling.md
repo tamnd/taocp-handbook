@@ -17,31 +17,39 @@ Many analyses draw a sample from a finite set without putting items back: the fi
 
 An urn holds $n$ balls with distinct labels $1, \dots, n$. Of them, $r$ are red and $b = n - r$ are black. A sample of size $m \le n$ is drawn without replacement. Write $n^{\underline m} = n (n - 1) \cdots (n - m + 1)$.
 
+Drawing one ball after another gives sequences, so the space is a space of sequences.
+
 **Definition P4.2.48 (ordered sample).** The ordered sample space is the set of sequences $(u_1, \dots, u_m)$ of distinct labels, with the uniform weights. It has $n^{\underline m}$ outcomes. An unordered sample is the set $\{u_1, \dots, u_m\}$.
 
 **Example P4.2.49.** For $n = 4$ and $m = 2$ there are $4 \cdot 3 = 12$ ordered samples and $\binom42 = 6$ unordered samples. Each unordered sample, for example $\{1, 3\}$, comes from the two ordered samples $(1, 3)$ and $(3, 1)$.
 
 **Example P4.2.50.** A deck of $52$ cards and $m = 5$ give $52^{\underline 5} = 311\,875\,200$ ordered hands and $\binom{52}{5} = 2\,598\,960$ unordered hands. The ratio is $5! = 120$.
 
+Every unordered sample arises from the same number of ordered ones, so forgetting the order costs nothing.
+
 **Theorem P4.2.51 (the unordered sample is uniform).** Each of the $\binom nm$ subsets of size $m$ is the unordered sample with probability $1 / \binom nm$.
 
 *Proof.* A subset of size $m$ comes from exactly $m!$ ordered samples, which are its orderings. So its probability is $m! / n^{\underline m}$. The relation $n^{\underline m} = m! \binom nm$ gives $1 / \binom nm$. $\square$
 
-By symmetry, every draw is red with the same probability.
+The first ball is red with probability $\frac rn$. Is the second also, though the first draw has changed the urn? By symmetry it is.
 
 **Theorem P4.2.52 (the position does not matter).** For each position $j$ with $1 \le j \le m$, the probability that the $j$-th ball is red is $\frac rn$.
 
-*Proof.* Fix a ball $u$. The ordered samples with $u_j = u$ are the sequences of $m - 1$ distinct labels chosen from the other $n - 1$ balls, and there are $(n - 1)^{\underline{m-1}}$ of them. This count does not depend on $j$ or on $u$. There are $r$ red balls, so the number of ordered samples with a red ball at $j$ is $r (n - 1)^{\underline{m-1}}$. Divide by $n^{\underline m} = n (n - 1)^{\underline{m-1}}$ to get $\frac rn$. $\square$
+*Proof.* The idea is to count the samples with a fixed ball at position $j$; the count depends on neither. Fix a ball $u$. The ordered samples with $u_j = u$ are the sequences of $m - 1$ distinct labels chosen from the other $n - 1$ balls, and there are $(n - 1)^{\underline{m-1}}$ of them. There are $r$ red balls, so the number of ordered samples with a red ball at $j$ is $r (n - 1)^{\underline{m-1}}$. Divide by $n^{\underline m} = n (n - 1)^{\underline{m-1}}$ to get $\frac rn$. $\square$
 
 **Example P4.2.53.** An urn holds $5$ red and $3$ black balls. A list of the $8 \cdot 7 \cdot 6 = 336$ ordered samples of size $3$ shows that the first, second and third balls are red in $210$ of them each, which is $\frac{210}{336} = \frac58$. Yet the events "the first ball is red" and "the second ball is red" are not independent: the probability that the first two are red is $\frac58 \cdot \frac47 = \frac5{14}$, and not $\frac{25}{64}$.
 
 **Example P4.2.54.** A shuffled deck has the ace of spades at each of the $52$ positions with probability $\frac1{52}$. The probability that the $20$-th card is an ace of some suit is $\frac{4}{52} = \frac1{13}$.
+
+The number of red balls in a sample does not depend on order, so the uniform space of subsets answers it.
 
 **Theorem P4.2.55 (the hypergeometric law).** Let $X$ be the number of red balls in an unordered sample of size $m$. Then for $0 \le k \le m$,
 $$\Pr(X = k) = \frac{\binom rk \binom b{m-k}}{\binom nm}.$$
 These numbers add to $1$ over $k$.
 
 *Proof.* By Theorem P4.2.51 the sample is a uniform subset of size $m$. A subset with exactly $k$ red balls is a choice of $k$ of the $r$ red balls and of $m - k$ of the $b$ black balls, independent of each other, so there are $\binom rk \binom b{m-k}$ of them. The sets for different $k$ are disjoint and cover all subsets, so the sum is $1$. $\square$
+
+That the probabilities add to $1$ is a counting identity.
 
 **Corollary P4.2.56 (Vandermonde).** $\sum_k \binom rk \binom b{m-k} = \binom{r + b}{m}$.
 
@@ -53,11 +61,15 @@ P2 Chapter 7 proves this identity by generating functions; here it comes from co
 
 **Example P4.2.58 (a lottery).** A lottery draws $6$ numbers out of $49$. A player holds $6$ numbers. The probability that exactly $3$ of them are drawn is $\binom63 \binom{43}{3} / \binom{49}{6} = \frac{20 \cdot 12341}{13\,983\,816} = \frac{8815}{499\,422} \approx 0.0177$, about once in $57$ tickets.
 
+Counting subsets also answers questions about the labels.
+
 **Theorem P4.2.59 (the largest label of a sample).** Draw an unordered sample of size $m$ from the labels $1, \dots, n$. For $m \le t \le n$, the probability that its largest label is $t$ equals $\binom{t-1}{m-1} / \binom nm$. Hence $\sum_{t=m}^{n} \binom{t-1}{m-1} = \binom nm$.
 
 *Proof.* The subsets with largest element $t$ consist of $t$ and a subset of size $m - 1$ of $\{1, \dots, t - 1\}$, which gives $\binom{t-1}{m-1}$ subsets. Divide by $\binom nm$. The largest label takes one of the values $m, \dots, n$, so the probabilities add to $1$. $\square$
 
 **Example P4.2.60.** For $n = 10$ and $m = 4$ the probabilities of the largest label $t = 4, \dots, 10$ are $\frac1{210}$, $\frac4{210}$, $\frac{10}{210}$, $\frac{20}{210}$, $\frac{35}{210}$, $\frac{56}{210}$ and $\frac{84}{210}$. They add to $\frac{210}{210}$. The most likely largest label is $10$, with probability $\frac25$, since $\binom{t-1}{3}$ grows with $t$.
+
+A sample can also be evidence about the urn, which brings back the rule of Bayes.
 
 **Example P4.2.61 (a sample from one of two urns).** Urn $U_1$ holds $5$ red and $3$ black balls. Urn $U_2$ holds $2$ red and $6$ black balls. An urn is chosen with equal probability and $3$ balls are drawn from it. The probability of exactly $2$ red balls is $\frac{\binom52 \binom31}{56} = \frac{30}{56} = \frac{15}{28}$ for $U_1$ and $\frac{\binom22 \binom61}{56} = \frac{6}{56} = \frac3{28}$ for $U_2$. By the rule of Bayes, the probability of $U_1$ given the sample is $\frac{15/28}{15/28 + 3/28} = \frac56$.
 
