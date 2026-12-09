@@ -23,13 +23,15 @@ Lean: a predicate on `α` is a function `α → Prop` (Lean core).
 
 **Example P1.1.37.** "$x + y = 10$" is a predicate on pairs of integers. $P(3, 7)$ is true and $P(3, 8)$ is false. If $x$ is held fixed, the sentence is a predicate in $y$ alone.
 
+A predicate becomes a statement in two ways: give its variable a value, or say for how many values it holds.
+
 **Definition P1.1.38 (quantifiers).** The statement $\forall x \in D\ P(x)$ (for all $x$ in $D$, $P(x)$) is true when $P(a)$ is true for every $a \in D$. The statement $\exists x \in D\ P(x)$ (there exists $x$ in $D$ with $P(x)$) is true when $P(a)$ is true for at least one $a \in D$. The symbol $\forall$ is the *universal quantifier* and $\exists$ is the *existential quantifier*. The statement $\exists! x \in D\ P(x)$ (there is exactly one $x$) is true when $P(a)$ is true for exactly one $a \in D$.
 
 Lean: `∀ x : α, P x`, `∃ x : α, P x` and `∃! x : α, P x` (Lean core and Mathlib).
 
 **Example P1.1.39.** Over the integers, $\forall x\ (x^2 \ge x)$ is true, since $x^2 - x = x(x-1)$ is the product of two consecutive integers, and that is never negative. For the same reason $\exists x\ (x^2 < x)$ is false. Over the real numbers $x = 1/2$ has $x^2 < x$, so the second statement is true there and the first is false. The formula is the same and the truth value is not, because the domain is part of the statement.
 
-**Example P1.1.40.** Not every quantified statement can be checked by listing cases. The statement $\forall n \in \mathbb{N}\ (1 + 3 + \cdots + (2n - 1) = n^2)$, with the empty sum $0$ for $n = 0$, has a universal quantifier over an infinite domain, so no table can check it; Chapter 4 proves it by induction. The statement $\exists! x \in \mathbb{N}\ (x^2 = 4)$ is true, since only $x = 2$ works, but over $\mathbb{Z}$ it is false, since $x = -2$ also works; the domain decides again.
+**Example P1.1.40.** The statement $\forall n \in \mathbb{N}\ (1 + 3 + \cdots + (2n - 1) = n^2)$, with the empty sum $0$ for $n = 0$, has a universal quantifier over an infinite domain, so no table can check it; Chapter 4 proves it by induction. The statement $\exists! x \in \mathbb{N}\ (x^2 = 4)$ is true, since only $x = 2$ works, but over $\mathbb{Z}$ it is false, since $x = -2$ also works; the domain decides again.
 
 A quantifier uses up its variable, and the difference between a variable that is used up and one that is not decides whether a sentence is a statement.
 
@@ -96,7 +98,7 @@ Last, the quantifiers meet the connectives of Section 1. Some combinations are e
 
 Lean: `forall_and` (rule 1), `exists_or` (rule 2) and `exists_imp` (rule 5), in Mathlib or Lean core.
 
-*Proof.* Each rule compares what the two sides require of one element and what they require of several. The two failures in rules 3 and 4 are shown by one example each, in which the quantifier of the left side cannot be moved.
+*Proof.* Each rule compares what the two sides require of one element and what they require of several. A $\forall$ passes through $\wedge$ and an $\exists$ through $\vee$, but $\forall$ does not distribute over $\vee$, nor $\exists$ over $\wedge$, and one example shows each failure.
 
 Rule 1. Both sides say that for every $a$ both $P(a)$ and $Q(a)$ hold.
 
@@ -104,7 +106,7 @@ Rule 2. If $P(a) \vee Q(a)$ holds for some $a$, then $P(a)$ holds or $Q(a)$ hold
 
 Rule 3. If $P$ holds for all $a$, then $P(a) \vee Q(a)$ holds for all $a$. The same holds for $Q$. For the converse, take $D = \mathbb{Z}$, $P(x)$ equal to "$x$ is even" and $Q(x)$ equal to "$x$ is odd": every integer is even or odd, but not every integer is even and not every integer is odd.
 
-Rule 4. A witness for the conjunction is a witness for each part. For the converse take $P(x)$ equal to "$x$ is even", $Q(x)$ equal to "$x$ is odd": both parts of the right side hold, and no integer makes both true.
+Rule 4. A witness for the conjunction is a witness for each part. For the converse take the same $D$, $P$ and $Q$: both parts of the right side hold, and no integer makes both true.
 
 Rule 5. If the left side holds and some $a$ has $P(a)$, then $R$ holds, since $P(a) \to R$ is true. Conversely, if $(\exists x\, P(x)) \to R$ holds, then for each $a$ with $P(a)$ the hypothesis of the implication is true, so $R$ is true, and so $P(a) \to R$ is true for all $a$. $\square$
 
@@ -130,7 +132,7 @@ A domain can be empty, and then the two quantifiers behave in a way that needs c
 
 ### Exercises
 
-Exercise 1 reads nested quantifiers over $\mathbb{Z}$, and Exercises 2 and 3 translate between English and quantifiers. Exercises 4 to 7 prove rules of Theorem P1.1.50 and of the denial theorem from the meaning of the quantifiers, including the empty domain. Exercise 8 counts predicates as in Example P1.1.55, with four elements in place of three. Exercises 9 and 10 write statements about sequences and algorithms with quantifiers and deny them.
+Exercise 1 reads nested quantifiers over $\mathbb{Z}$, and Exercises 2 and 3 translate between English and quantifiers. Exercises 4 and 5 prove rules of Theorem P1.1.50 from the meaning of the quantifiers, Exercise 6 tests the denial theorem on the empty domain, and Exercise 7 writes "exactly one" with the other quantifiers. Exercise 8 counts predicates as in Example P1.1.55, with four elements in place of three. Exercises 9 and 10 write statements about sequences and algorithms with quantifiers and deny them.
 
 1. [10] Decide the truth value of each statement over $\mathbb{Z}$: (a) $\forall x\, \exists y\, (x + y = 0)$; (b) $\exists y\, \forall x\, (x + y = 0)$; (c) $\forall x\, \exists y\, (xy = 1)$; (d) $\exists x\, \forall y\, (xy = y)$.
 2. [12] Write the denial of "every even integer greater than $2$ is the sum of two primes", with a quantifier in front, and say which element would be a counterexample.
@@ -151,4 +153,4 @@ Lean treats a predicate as a function `α → Prop` and writes the quantifiers a
 
 Frege introduced the quantifiers in 1879 in a notation that is hard to read, and Peirce and Mitchell gave the form with $\Sigma$ and $\Pi$ in 1883. Peano wrote the symbol $\exists$ in 1897, and Gentzen wrote $\forall$ in 1935 by analogy with it. The definition of a limit with $\varepsilon$ and $N$ was fixed by Weierstrass in the 1860s.
 
-TAOCP Section 1.2.1 uses a statement with a single universal quantifier, "for all $n \ge 1$, $P(n)$", for every result that it proves by induction. TAOCP Section 1.1 states the finiteness property of an algorithm as the statement of Example P1.1.53. The reader of the later chapters of TAOCP meets the order of quantifiers again in the definition of the O-notation in Section 1.2.11.1, where the constant $M$ may depend on the function but not on $n$.
+Beyond Sections 1.1 and 1.2.1, whose statements Examples P1.1.53 and P1.1.56 write out, the reader of TAOCP meets the order of quantifiers again in the definition of the O-notation in Section 1.2.11.1, where the constant $M$ may depend on the function but not on $n$.
