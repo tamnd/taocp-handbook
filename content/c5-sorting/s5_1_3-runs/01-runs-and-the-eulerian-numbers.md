@@ -66,7 +66,7 @@ Row 3 of Table 1 is 1, 4, 1, and part (a) gives row 4: $k=0$ gives $1\cdot1=1$, 
 
 #### Table 1: the Eulerian numbers
 
-Table 1 is the output of Algorithm C5.5.1.3.13 (given at the end of the section), checked against a brute-force count of the permutations with $k$ descents for $n\le7$. Each row sums to $n!$ and is symmetric (Theorem C5.5.1.3.2). The same program checked Theorem C5.5.1.3.3 for $n\le7$ and $m\le6$ and Theorem C5.5.1.3.4(b) for $n\le8$.
+Table 1 comes from Algorithm C5.5.1.3.13 (given at the end of the section), and for $n\le7$ it agrees with a direct count of the permutations with $k$ descents. Each row sums to $n!$ and is symmetric (Theorem C5.5.1.3.2). The same numbers satisfy Theorem C5.5.1.3.3 for $n\le7$ and $m\le6$ and Theorem C5.5.1.3.4(b) for $n\le8$.
 
 | $n$ | $k=0$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | $n!$ |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -94,7 +94,7 @@ Fix $\iota$ with $d$ descents. Let $c_j=b_j-s_j$, where $s_j$ is the number of d
 
 Summing over the permutations, $m^n=\sum_d\left\langle{n\atop d}\right\rangle\binom{m+n-1-d}{n}$. By Theorem C5.5.1.3.2(b) replace $d$ by $n-1-k$: $\left\langle{n\atop d}\right\rangle=\left\langle{n\atop k}\right\rangle$ and $m+n-1-d=m+k$. $\square$
 
-For $n=3$ and $m=4$ the identity reads $\binom43+4\binom53+\binom63=4+40+20=64=4^3$. A finer check follows the proof itself. For $n=4$ and $m=3$ the 81 sequences split by the number $d$ of descents of their stable sorting permutation as $\left\langle{4\atop d}\right\rangle\binom{6-d}{4}$, which is $1\cdot15$, $11\cdot5$, $11\cdot1$ and $1\cdot0$ for $d=0,1,2,3$. The sum is $15+55+11=81$, and a direct count of the 81 sequences by program gives 15, 55 and 11. The permutation 2 4 1 3 has one descent, and exactly $\binom{5}{4}=5$ of the 81 sequences sort to it.
+For $n=3$ and $m=4$ the identity reads $\binom43+4\binom53+\binom63=4+40+20=64=4^3$. A finer check follows the proof itself. For $n=4$ and $m=3$ the 81 sequences split by the number $d$ of descents of their stable sorting permutation as $\left\langle{4\atop d}\right\rangle\binom{6-d}{4}$, which is $1\cdot15$, $11\cdot5$, $11\cdot1$ and $1\cdot0$ for $d=0,1,2,3$. The sum is $15+55+11=81$, and a direct count of the 81 sequences gives 15, 55 and 11. The permutation 2 4 1 3 has one descent, and exactly $\binom{5}{4}=5$ of the 81 sequences sort to it.
 
 Two consequences follow at once: a polynomial identity, and the formula of Euler.
 
@@ -167,7 +167,7 @@ The first value is $L_1=\sum_{m\ge1}1/m!=e-1\approx1.71828$, since $\left\langle
 
 #### Table 2: the exact values and the asymptotic series
 
-The program computes $L_n=\sum_{m\ge1}\left\langle{m\atop n-1}\right\rangle/m!$ with exact fractions, for $m$ up to 89 (the neglected tail is below $10^{-40}$, since $\left\langle{m\atop n-1}\right\rangle\le n^m$ and $n\le12$), and rounds to 10 decimals. The other columns come from Theorem C5.5.1.3.9.
+The series $L_n=\sum_{m\ge1}\left\langle{m\atop n-1}\right\rangle/m!$ is summed with exact fractions for $m$ up to 89 (the neglected tail is below $10^{-40}$, since $\left\langle{m\atop n-1}\right\rangle\le n^m$ and $n\le12$) and rounded to 10 decimals. The other columns come from Theorem C5.5.1.3.9.
 
 | $n$ | $L_n$ | one pair of roots | four pairs of roots |
 |---|---|---|---|
@@ -194,7 +194,7 @@ By Theorem C5.5.1.3.8(c) the series $L(z)=\sum L_kz^k$ is a quotient of two enti
 
 Node: 5.1.3-thm-asymptotic · Lean: not yet stated
 
-Table 3 below gives the first four pairs of roots. The main term of $L_n-2$ is $2r_1^{-n}\cos n\theta_1$ with $r_1\approx8.0756$, so the error shrinks by a factor of about 8 at each step, and its sign changes in a pattern set by the angle $\theta_1\approx1.1783$ radians. The roots are simple, as the proof shows. That these are all the roots, with distinct moduli, was checked by computer and by plotting the curves $e^{x-1}\cos y=x$, $e^{x-1}\sin y=y$ for $z=x+iy$, but it is not proved here.
+Table 3 below gives the first four pairs of roots. The main term of $L_n-2$ is $2r_1^{-n}\cos n\theta_1$ with $r_1\approx8.0756$, so the error shrinks by a factor of about 8 at each step, and its sign changes in a pattern set by the angle $\theta_1\approx1.1783$ radians. The roots are simple, as the proof shows. That these are all the roots, with distinct moduli, is supported by a numerical search and by plotting the curves $e^{x-1}\cos y=x$, $e^{x-1}\sin y=y$ for $z=x+iy$, but it is not proved here.
 
 *Proof.* The idea is to subtract the principal part at each pole and to bound the remainder by the distance to the next pole. The residues come first. Bringing the two terms of Theorem C5.5.1.3.8(c) over a common denominator gives $L(z)=z(1-e^{z-1})/(e^{z-1}-z)$. Put $w=z-1$. At $z=1$ the denominator is $e^w-1-w=w^2/2+w^3/6+\cdots$ and the numerator $z(1-e^{z-1})=-(1+w)(w+w^2/2+\cdots)$, so $L(z)\sim-2/w$: a simple pole with the principal part $-2/(z-1)$. At a root $z_k\ne1$ the denominator has the derivative $e^{z_k-1}-1=z_k-1\ne0$ and the numerator is $z_k(1-z_k)$, so $L(z)\sim-z_k/(z-z_k)$. The functions $2z/(1-z)$ and $z/(z_k-z)$ have the same principal parts, and their coefficients of $z^n$ for $n\ge1$ are $2$ and $z_k^{-n}$. The conjugate root gives $\bar z_k^{-n}$, and $z_k^{-n}+\bar z_k^{-n}=2r_k^{-n}\cos n\theta_k$.
 
@@ -251,7 +251,7 @@ The first algorithm finds the runs of a file in one pass.
 
 Node: 5.1.3-alg-runs · Lean: not yet stated
 
-The program keeps the length of the open run. When the next key is smaller than the last key, it closes the run and starts a new one of length 1.
+The algorithm keeps the length of the open run. When the next key is smaller than the last key, it closes the run and starts a new one of length 1.
 
 ```text
 procedure RunLengths(a, n):
@@ -297,7 +297,7 @@ The invariant is that after the pass for $n$ the array $row$ is row $n$ of Table
 
 #### Table 4: runs of three multisets
 
-The program lists every arrangement of each multiset, counts its runs, and counts the arrangements with each number of runs. The last column is the mean of Theorem C5.5.1.3.10.
+Each row counts the arrangements of its multiset with each number of runs, over all the arrangements. The last column is the mean of Theorem C5.5.1.3.10.
 
 | Multiset | Arrangements | Runs: 1 | 2 | 3 | 4 | 5 | Mean |
 |---|---|---|---|---|---|---|---|

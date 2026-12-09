@@ -18,7 +18,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 A comparison tree chooses each comparison after it has seen the answers to the earlier ones. A comparator network gives that freedom up: its comparisons are fixed in advance, and each one puts the smaller of two values on one line and the larger on another. What is lost in flexibility is regained in speed, since comparisons that touch different lines can all be made at the same moment, and this is why sorting hardware and parallel sorting take the form of networks. Section 5.3.4 asks how many comparators, and how many levels of them, are needed to sort $n$ numbers. The reader needs the merging of Section 5.2.4 and the comparison trees of Section 5.3.1.
 
-The zero-one principle reduces the test of a network from all inputs to the $2^n$ vectors of zeros and ones. With it, Batcher's odd-even merge is proved correct, its comparators are counted by a recurrence that solves exactly for powers of two, and its delay is bounded. Batcher's sorting network follows from the merge, and the bitonic sorter gives a second way to merge. By the same principle, each network below is checked on all its zero-one inputs.
+The zero-one principle reduces the test of a network from all inputs to the $2^n$ vectors of zeros and ones. With it, Batcher's odd-even merge is proved correct, its comparators are counted by a recurrence that solves exactly for powers of two, and its delay is bounded. Batcher's sorting network follows from the merge, and the bitonic sorter gives a second way to merge. By the same principle, the tables below test each network on zero-one inputs only.
 
 ### The ideas
 
@@ -120,7 +120,7 @@ For the delay, let $L=\lceil\lg n\rceil$. The network sorts the first $\lceil n/
 
 With $n=2^t$ the first formula reads $C(n,n)=n\lg n+1$, and the second gives $c(n)=\frac14n\lg^2n-\frac14n\lg n+n-1$. The leading term $\frac14n\lg^2n$ is what the network costs for large $n$, but the lower terms matter for the sizes that occur in practice, and Table 3 puts the exact numbers next to the main term. The ratio starts at $2$, dips to $0.937$ at $n=256$ and then creeps back up towards $1$.
 
-For $t=3$ the formulas give $C(8,8)=3\cdot8+1=25$ and $c(8)=(9-3+4)\cdot2-1=19$, and Table 5 confirms $c(8)=19$ by running the recurrence. For $t=4$, $c(16)=(16-4+4)\cdot4-1=63$ and the delay is at most $\binom52=10$; the network built for $n=16$ has size $63$ and delay $10$ (Table 5).
+For $t=3$ the formulas give $C(8,8)=3\cdot8+1=25$ and $c(8)=(9-3+4)\cdot2-1=19$, and Table 5 lists $c(8)=19$ from the recurrence. For $t=4$, $c(16)=(16-4+4)\cdot4-1=63$ and the delay is at most $\binom52=10$; the network built for $n=16$ has size $63$ and delay $10$ (Table 5).
 
 The odd-even merge is not the only way to merge with logarithmic delay. A second idea works on sequences that fall and then rise.
 
@@ -273,7 +273,7 @@ All $8$ outputs are in order, so $0$ vectors fail.
 
 #### Table 2: the size C(m,n) of the odd-even merge
 
-The entry in row $m$ and column $n$ is $C(m,n)$ from the recurrence. A program that builds each network and counts its comparators gets the same number for all $0\le m,n\le12$.
+The entry in row $m$ and column $n$ is $C(m,n)$ from the recurrence. Counting the comparators of the network built for each pair gives the same number for all $0\le m,n\le12$.
 
 | m \ n | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -307,7 +307,7 @@ The formula $c(2^t)=(t^2-t+4)2^{t-2}-1$ is exact. The last column shows the rati
 
 #### Table 4: the delay of the odd-even merge
 
-For every $1\le m,n\le24$ with $mn\ge2$ the program builds $M(m,n)$ and counts its levels. The count is $1+\lceil\lg\max(m,n)\rceil$ in all 575 cases. A sample of the values follows.
+For each of the 575 pairs $1\le m,n\le24$ with $mn\ge2$, the network $M(m,n)$ has exactly $1+\lceil\lg\max(m,n)\rceil$ levels. A sample of the values follows.
 
 | m | n | size C(m,n) | delay found | 1+ceil(lg max) | ceil(lg(m+n)) |
 |---|---|---|---|---|---|
@@ -326,7 +326,7 @@ For every $1\le m,n\le24$ with $mn\ge2$ the program builds $M(m,n)$ and counts i
 
 #### Table 5: Batcher's sorting network for n up to 16
 
-The size is $c(n)$ from the recurrence, and the program builds each network and finds the same size. Each network is run on all $2^n$ zero-one inputs. The column "fail" counts the inputs that are not sorted. The delay is the measured number of levels, and the last column is the bound $\binom{1+\lceil\lg n\rceil}{2}$.
+The size is $c(n)$ from the recurrence, and the network built for each $n$ has the same size. Each network is applied to all $2^n$ zero-one inputs, and the column "fail" counts the inputs that are not sorted. The delay is the number of levels of the network, and the last column is the bound $\binom{1+\lceil\lg n\rceil}{2}$.
 
 | n | size c(n) | delay found | bound L(L+1)/2 | inputs tested | fail |
 |---|---|---|---|---|---|
@@ -347,11 +347,11 @@ The size is $c(n)$ from the recurrence, and the program builds each network and 
 | 15 | 59 | 10 | 10 | 32768 | 0 |
 | 16 | 63 | 10 | 10 | 65536 | 0 |
 
-The measured delay equals the bound except for $n=5,9,10$, where the levels of the two merging stages overlap and the delay is smaller.
+The delay equals the bound except for $n=5,9,10$, where the levels of the two merging stages overlap and the delay is smaller.
 
 #### Table 6: the bitonic sorter
 
-The columns are $p$, the size $C'(p)$, the delay $\lceil\lg p\rceil$ (also measured), and the size $C(\lceil p/2\rceil,\lfloor p/2\rfloor)$ of the odd-even merge of two lists of sizes $\lceil p/2\rceil$ and $\lfloor p/2\rfloor$. The program ran every network on all vectors $1^k0^l1^r$ with $k+l+r=p$, with no failure, for $p\le20$.
+The columns are $p$, the size $C'(p)$, the delay $\lceil\lg p\rceil$ (also the number of levels found), and the size $C(\lceil p/2\rceil,\lfloor p/2\rfloor)$ of the odd-even merge of two lists of sizes $\lceil p/2\rceil$ and $\lfloor p/2\rfloor$. For $p\le20$ every network sorts all vectors $1^k0^l1^r$ with $k+l+r=p$.
 
 | p | C'(p) | delay found | ceil(lg p) | C(ceil(p/2), floor(p/2)) |
 |---|---|---|---|---|
@@ -459,7 +459,7 @@ Exercises 1 to 16 of Section 5.3.4 belong with this part. Exercise 1, the diagra
 
 ### Lean
 
-Nothing in this part is formalized in Lean. The zero-one principle, the merging and sorting networks and their counts rest on the proofs above and on the exhaustive zero-one runs in the tables. A Lean version would model a network as a list of pairs of indices acting on functions from `Fin n` to a linear order, which makes part (a) of the zero-one principle the induction over the list that the proof describes. The only library ingredient needed is the ceiling of the logarithm, which Mathlib provides as `Nat.clog 2 n` for $\lceil\lg n\rceil$.
+Nothing in this part is formalized in Lean. The zero-one principle, the merging and sorting networks and their counts rest on the proofs above and on the exhaustive zero-one tests in the tables. A Lean version would model a network as a list of pairs of indices acting on functions from `Fin n` to a linear order, which makes part (a) of the zero-one principle the induction over the list that the proof describes. The only library ingredient needed is the ceiling of the logarithm, which Mathlib provides as `Nat.clog 2 n` for $\lceil\lg n\rceil$.
 
 ### Notes and history
 

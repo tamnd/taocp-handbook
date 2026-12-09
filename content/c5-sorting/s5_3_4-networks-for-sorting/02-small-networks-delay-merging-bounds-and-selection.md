@@ -16,7 +16,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Batcher's networks are good, but for small $n$ other networks have fewer comparators, and it is natural to ask how far the improvement can go. For every $n$ from 1 to 16 a sorting network of the least known size is given, each checked on all $2^n$ zero-one inputs, and a lemma on deleting a line cuts the networks for 14 and 15 lines out of the one for 16. For $n\le7$ a search over sets of zero-one vectors finds the exact least size, and for $n\le6$ the same search over levels finds the exact least delay.
+Batcher's networks are good, but for small $n$ other networks have fewer comparators, and it is natural to ask how far the improvement can go. For every $n$ from 1 to 16 a sorting network of the least known size is given, each sorting all $2^n$ zero-one inputs, and a lemma on deleting a line cuts the networks for 14 and 15 lines out of the one for 16. For $n\le7$ a search over sets of zero-one vectors finds the exact least size, and for $n\le6$ the same search over levels finds the exact least delay.
 
 Lower bounds are harder than constructions, and the part proves two. Floyd's bound for merging networks says that the odd-even merge is within a factor of two of the best possible, for lists that enter on alternate lines. Alekseev's bound $(n-t)\lceil\lg(t+1)\rceil$ limits selection networks, which find the $t$ largest of $n$ values and need far fewer comparators than a full sort. The constructions that go with it, Alekseev's selector for the $t$ largest of $2t$ lines and its chain over $nt$ lines, are proved here too, and the exact sizes for $n\le6$ are tabulated against the bound. The part uses the zero-one principle and the networks of Part 1.
 
@@ -100,7 +100,7 @@ Constructions give upper bounds only. For a lower bound on merging, the objects 
 
 Node: 5.3.4-def-interleaved · Lean: not yet stated
 
-The two lists enter on the odd and the even lines. TAOCP states Floyd's bound as $\hat M(2n,2n)\ge2\hat M(n,n)+n$, where $\hat M(m,n)$ counts the comparators of a network that merges two lists, and its proof also takes the two lists on alternate lines. The handbook puts this placement into the definition, so that the theorem below and its proof speak of one class of networks. The odd-even merge of Part 1, run with the two lists on alternate lines, is a standard network of size $C(n,n)$, so $\hat M_{\mathrm i}(n)\le C(n,n)$ (for $n\le8$ a check on all zero-one inputs confirms that the network merges in this placement).
+The two lists enter on the odd and the even lines. TAOCP states Floyd's bound as $\hat M(2n,2n)\ge2\hat M(n,n)+n$, where $\hat M(m,n)$ counts the comparators of a network that merges two lists, and its proof also takes the two lists on alternate lines. The handbook puts this placement into the definition, so that the theorem below and its proof speak of one class of networks. The odd-even merge of Part 1, run with the two lists on alternate lines, is a standard network of size $C(n,n)$, so $\hat M_{\mathrm i}(n)\le C(n,n)$ (for $n\le8$ the network, in this placement, merges every pair of sorted zero-one lists).
 
 For $n=1$ the input is an arbitrary pair $(z_1,z_2)$, which $[1:2]$ sorts, so $\hat M_{\mathrm i}(1)=1$. For $n=2$ the network $[1:2],[3:4],[2:3]$ works. After $[1:2]$ and $[3:4]$ the smallest entry is on line $1$ and the largest on line $4$, because $z_1\le z_3$ and $z_2\le z_4$, and $[2:3]$ then orders the middle two, so $\hat M_{\mathrm i}(2)\le3$. The network $[1:3],[2:4],[2:3]$ looks similar but fails: the input $(5,1,6,2)$ is left unchanged by all three comparators and line $1$ holds $5$, not the minimum.
 
@@ -410,7 +410,7 @@ The search over sets, in the form of the algorithm of this part with the start s
 
 #### Table 6b: the three classes of the proof
 
-The odd-even merge on $4n$ lines (two lists of $2n$ on alternate lines) is split into the classes of the proof. The program checks that the class A comparators merge on lines $1,\dots,2n$, that the class B comparators merge on lines $2n+1,\dots,4n$ and that class C has at least $n$ members. The last column is $2\hat M_{\mathrm i}(n)+n$.
+The odd-even merge on $4n$ lines (two lists of $2n$ on alternate lines) is split into the classes of the proof. For $n\le4$ the class A comparators merge on lines $1,\dots,2n$, the class B comparators merge on lines $2n+1,\dots,4n$ and class C has at least $n$ members. The last column is $2\hat M_{\mathrm i}(n)+n$.
 
 | n | size of the merge on 4n lines | class A | class B | class C | 2M(n)+n |
 |---|---|---|---|---|---|
@@ -442,7 +442,7 @@ The rows give $\hat U_t(n)$, $\hat V_t(n)$, $\hat W_t(n)$ for $3\le n\le6$ found
 
 #### Table 8: the chain selection network
 
-For each $t$ and $n$ with $nt\le16$ the program builds the network of the chain theorem with the sorters of Table 1 and runs it on all $2^{nt}$ zero-one inputs, with no failure. The columns are the number of lines $nt$, the size, the bound $(n-1)(2\hat S(t)+t)$ and the lower bound $(nt-t)\lceil\lg(t+1)\rceil$.
+For each $t$ and $n$ with $nt\le16$ the network of the chain theorem built with the sorters of Table 1 sorts all $2^{nt}$ zero-one inputs. The columns are the number of lines $nt$, the size, the bound $(n-1)(2\hat S(t)+t)$ and the lower bound $(nt-t)\lceil\lg(t+1)\rceil$.
 
 | t | n | lines nt | size | (n-1)(2S(t)+t) | lower bound (nt-t)ceil(lg(t+1)) |
 |---|---|---|---|---|---|
@@ -527,8 +527,8 @@ Exercises 17 to 68 of Section 5.3.4 range from routine to research. For this par
 
 ### Lean
 
-Nothing in this part is formalized in Lean. The networks, the zero-one principle and the bounds rest on the proofs above and on the exhaustive runs reported in the tables, and the searches for exact sizes and delays are programs whose output is quoted, not Lean proofs. A Lean version would model a network as a list of pairs of indices acting on functions from `Fin n` to a linear order, and the zero-one principle for output properties would then follow from the same induction as in Part 1. The ceiling of the logarithm that appears throughout is `Nat.clog 2 n` in Mathlib.
+Nothing in this part is formalized in Lean. The networks, the zero-one principle and the bounds rest on the proofs above and on the exhaustive tests reported in the tables, and the searches for exact sizes and delays are computations, not Lean proofs. A Lean version would model a network as a list of pairs of indices acting on functions from `Fin n` to a linear order, and the zero-one principle for output properties would then follow from the same induction as in Part 1. The ceiling of the logarithm that appears throughout is `Nat.clog 2 n` in Mathlib.
 
 ### Notes and history
 
-TAOCP traces the study of sorting networks to P. N. Armstrong, R. J. Nelson and D. G. O'Connor, about 1954. For the sizes of eq. (11) it credits its own network for 9 lines to R. W. Floyd (1964), its network for 10 lines to A. Waksman (1969), its network for 13 lines to a computer search by H. Juillé (1995), and its networks for 12 and 16 lines to G. Shapiro and M. W. Green; it obtains good networks for 11, 14 and 15 lines by deleting the bottom line of the next larger one. The networks for 9 and 10 lines in Table 2 have delays 7 and 8, so they are not the networks that TAOCP draws for these sizes, and Table 2 makes no claim of authorship; each list is checked by the zero-one run of Table 1. TAOCP credits the selection construction of eq. (17) and Theorem A to V. E. Alekseev, and Theorem F to R. W. Floyd. The exact sizes for $n\le7$, the exact delays for $n\le6$, the table of selection networks and the interleaved form of Floyd's bound with its class check were computed for this handbook.
+TAOCP traces the study of sorting networks to P. N. Armstrong, R. J. Nelson and D. G. O'Connor, about 1954. For the sizes of eq. (11) it credits its own network for 9 lines to R. W. Floyd (1964), its network for 10 lines to A. Waksman (1969), its network for 13 lines to a computer search by H. Juillé (1995), and its networks for 12 and 16 lines to G. Shapiro and M. W. Green; it obtains good networks for 11, 14 and 15 lines by deleting the bottom line of the next larger one. The networks for 9 and 10 lines in Table 2 have delays 7 and 8, so they are not the networks that TAOCP draws for these sizes, and Table 2 makes no claim of authorship; each list sorts every zero-one input, as Table 1 shows. TAOCP credits the selection construction of eq. (17) and Theorem A to V. E. Alekseev, and Theorem F to R. W. Floyd. The exact sizes for $n\le7$, the exact delays for $n\le6$, the table of selection networks and the interleaved form of Floyd's bound with its class check were computed for this handbook.

@@ -107,7 +107,7 @@ Table 2 lists the exact $E[R]$ for all permutations of $N=1,\ldots,9$ keys, foun
 
 *Table 2: the exact mean number of runs $E[R]$ for random permutations.* The column $P=1$ equals $(N+1)/2$, part (c). In every cell, $N/(2P)-1\le E[R]\le N/(2P)+2$. For $N=9$ the decimals are 5, 2.918, 2.204 and 1.939, and the bounds are $[3.5,6.5]$, $[1.25,4.25]$, $[0.5,3.5]$ and $[0.125,3.125]$.
 
-For large $N$ enumeration is out of reach, and random files show how the runs settle. The input is $N=10^6$ independent uniform keys, with the seed $2026+P$ of python3's `random.Random`. The runs of replacement selection are written with a heap, which gives the same runs as the tree. The column "middle" is the mean of all runs except the first two and the last two.
+For large $N$ enumeration is out of reach, and random files show how the runs settle. Each row below is one file of $N=10^6$ independent keys, uniform on $(0,1)$, a new file for each $P$. Replacement selection with a heap gives the same runs as the tree. The column "middle" is the mean of all runs except the first two and the last two.
 
 | $P$ | runs $R$ | first run $/P$ | second run $/P$ | third run $/P$ | mean middle run $/P$ | $N/(RP)$ |
 |---|---|---|---|---|---|---|
@@ -115,7 +115,7 @@ For large $N$ enumeration is out of reach, and random files show how the runs se
 | 100 | 5002 | 1.75 | 1.96 | 1.88 | 1.9995 | 1.9992 |
 | 1000 | 501 | 1.729 | 1.964 | 1.993 | 2.0001 | 1.996 |
 
-*Table 3: simulated run lengths of replacement selection.* Each row is one random file, so the first three columns are single samples with a spread of order $1/\sqrt P$ (the third value for $P=10$ is far from 2 for that reason). The column of means over the middle runs is close to 2 for every $P$, which agrees with part (b). For $P=100$ part (b) gives the interval $[4999,5002]$ for $E[R]$, and the observed $R=5002$ is one sample.
+*Table 3: run lengths of replacement selection on random files.* Each row is one random file, so the first three columns are single samples with a spread of order $1/\sqrt P$ (the third value for $P=10$ is far from 2 for that reason). The column of means over the middle runs is close to 2 for every $P$, which agrees with part (b). For $P=100$ part (b) gives the interval $[4999,5002]$ for $E[R]$, and the observed $R=5002$ is one sample.
 
 A run of replacement selection fills up with deferred keys that sit in memory and do nothing for the current run. Moving them out of the tree lets the tree serve the current run longer.
 
@@ -135,7 +135,7 @@ How much longer the runs become is a question about the steady state, and the sn
 
 Node: 5.4.1-thm-natural · Lean: not yet stated
 
-This is a model and not a proof for the discrete method. It treats keys as a continuum and assumes a periodic steady state. The simulation below supports the result. In the model the tree holds the same $P$ units at all times, which the proof checks.
+This is a model and not a proof for the discrete method. It treats keys as a continuum and assumes a periodic steady state. The sample below supports the result. In the model the tree holds the same $P$ units at all times, which the proof checks.
 
 For $P=100$ the model gives the run length $271.8$, and the replacement selection of Part 2 gives 200. So natural selection writes runs about $e/2=1.359$ times as long, at the price of the reservoir traffic. If a pass over the file needs $S$ runs with replacement selection, natural selection needs about $2S/e=0.736S$ runs, so for $S=1000$ the numbers are 1000 and 736.
 
@@ -149,7 +149,7 @@ The run length follows. At time $T$ the plow stops at $x(T)=L(1-1/e)$. The part 
 
 It remains to check that the model is consistent, that is, the tree holds the same $P$ units at every time $t$. At the time $t=\tau T$ the snow ahead of the plow on $[x(t),L]$ has two parts. For positions that the plow passes at the time $s\in(t,T)$ in this run, the previous passage was at $s-T$, so the height is $K(T+t-s)$. For positions beyond $x(T)$ the last clearing was at the start of the run, so the height is $Kt$. The sum is $KLT\bigl[\int_\tau^1(1+\tau-u)e^{-u}\,du+\tau/e\bigr]$ with $u=s/T$. The integral is $(1-\tau)/e$, so the sum is $KLT/e=P$ for every $\tau$.
 
-Table 4 gives the simulated mean run length of natural selection with $P'=P$. The input is independent uniform keys, $N=10^6$ for $P=10$ and $P=1000$, and $N=2\cdot10^6$ for $P=100$, with the seed $31+P$. The mean is over all runs except the first two and the last two.
+Table 4 gives the mean run length of natural selection with $P'=P$ on one random file for each $P$. The keys are independent and uniform on $(0,1)$, $N=10^6$ for $P=10$ and $P=1000$, and $N=2\cdot10^6$ for $P=100$. The mean is over all runs except the first two and the last two.
 
 | $P$ | runs | first run $/P$ | mean middle run $/P$ | $e$ |
 |---|---|---|---|---|
@@ -157,7 +157,7 @@ Table 4 gives the simulated mean run length of natural selection with $P'=P$. Th
 | 100 | 7393 | 1.96 | 2.706 | 2.718 |
 | 1000 | 369 | 2.138 | 2.717 | 2.718 |
 
-*Table 4: simulated run lengths of natural selection with $P'=P$.* The mean tends to $e$ as $P$ grows, as the model says. The shortfall at $P=10$ is a finite-$P$ effect that the continuous model does not describe.
+*Table 4: run lengths of natural selection with $P'=P$ on random files.* The mean tends to $e$ as $P$ grows, as the model says. The shortfall at $P=10$ is a finite-$P$ effect that the continuous model does not describe.
 
 ### Algorithms and programs
 

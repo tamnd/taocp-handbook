@@ -111,7 +111,7 @@ Below the zigzag line of Table 1, each entry is the sum of the entry to its left
 
 *Proof.* The idea is to multiply the first form of Theorem C5.5.1.1.5 by $1-z$, which clears the denominators of the geometric sums. From that form, $G_n(z)=(1+z+\cdots+z^{n-1})G_{n-1}(z)$, so $(1-z)G_n(z)=(1-z^n)G_{n-1}(z)$. The coefficient of $z^k$ on the left is $I_n(k)-I_n(k-1)$, and on the right it is $I_{n-1}(k)-I_{n-1}(k-n)$. For $k<n$ the last term is zero, because the index is negative. $\blacksquare$
 
-Table 1 lists $I_n(k)$ for $n\le8$, computed from the product of Theorem C5.5.1.1.5 and checked by listing all permutations. Each row lists $I_n(0),I_n(1),\ldots,I_n\!\left(\binom n2\right)$.
+Table 1 lists $I_n(k)$ for $n\le8$. The rows come from the product of Theorem C5.5.1.1.5, and each agrees with a count over all $n!$ permutations. Each row lists $I_n(0),I_n(1),\ldots,I_n\!\left(\binom n2\right)$.
 
 | $n$ | $I_n(0),I_n(1),\ldots$ | total |
 |---|---|---|
@@ -124,7 +124,7 @@ Table 1 lists $I_n(k)$ for $n\le8$, computed from the product of Theorem C5.5.1.
 | 7 | 1, 6, 20, 49, 98, 169, 259, 359, 455, 531, 573, 573, 531, 455, 359, 259, 169, 98, 49, 20, 6, 1 | 5040 |
 | 8 | 1, 7, 27, 76, 174, 343, 602, 961, 1415, 1940, 2493, 3017, 3450, 3736, 3836, 3736, 3450, 3017, 2493, 1940, 1415, 961, 602, 343, 174, 76, 27, 7, 1 | 40320 |
 
-The recurrence is cheap but leads to no closed form. One comes from a classical series. Euler found that $\prod_{m\ge1}(1-z^m)=\sum_{j\in\mathbb Z}(-1)^jz^{j(3j-1)/2}=1-z-z^2+z^5+z^7-z^{12}-z^{15}+z^{22}+z^{26}-\cdots$. The exponents $0,1,2,5,7,12,15,22,26,\ldots$ are the generalized pentagonal numbers $g_j=j(3j-1)/2$ for $j=0,1,-1,2,-2,\ldots$. Franklin's proof pairs off the partitions of $m$ into distinct parts by the parity of the number of parts; only the partitions of the numbers $m=g_j$ stay unpaired. That proof is long, and it is the hint of exercise 14 of Section 5.1.1, so the series is used here as a known fact. Expanding the product by computer to degree $60$ shows nonzero coefficients $\pm1$ at exactly $13$ exponents, namely $0,1,2,5,7,12,15,22,26,35,40,51,57$, with the signs $+,-,-,+,+,-,-,+,+,-,-,+,+$.
+The recurrence is cheap but leads to no closed form. One comes from a classical series. Euler found that $\prod_{m\ge1}(1-z^m)=\sum_{j\in\mathbb Z}(-1)^jz^{j(3j-1)/2}=1-z-z^2+z^5+z^7-z^{12}-z^{15}+z^{22}+z^{26}-\cdots$. The exponents $0,1,2,5,7,12,15,22,26,\ldots$ are the generalized pentagonal numbers $g_j=j(3j-1)/2$ for $j=0,1,-1,2,-2,\ldots$. Franklin's proof pairs off the partitions of $m$ into distinct parts by the parity of the number of parts; only the partitions of the numbers $m=g_j$ stay unpaired. That proof is long, and it is the hint of exercise 14 of Section 5.1.1, so the series is used here as a known fact. Expanding the product to degree $60$ shows nonzero coefficients $\pm1$ at exactly $13$ exponents, namely $0,1,2,5,7,12,15,22,26,35,40,51,57$, with the signs $+,-,-,+,+,-,-,+,+,-,-,+,+$.
 
 Table 2 shows the pairing at work for three values of $m$. Let $f_k(m)$ be the number of partitions of $m$ into $k$ distinct parts. The signed sum $\sum_k(-1)^kf_k(m)$ is $0$ unless $m$ is a generalized pentagonal number $g_j$, and then it is $(-1)^j$. For $m=10$ the unpaired partitions are absent and the sum vanishes; for $m=12$ and $m=15$ exactly one partition is left over.
 
@@ -267,7 +267,7 @@ Step 1. Let $a$ be a permutation and $a'$ its inverse. The position $j$ is a des
 
 Step 2. Let $D$ be the multiset of the pairs $(\operatorname{inv}(a),\operatorname{ind}(a))$ over all $a$, and let $S$ be the multiset of the pairs $(\operatorname{ind}(b),\operatorname{ind}(b'))$ over all $b$. Step 1 says that the multiset of the pairs $(\operatorname{inv}(a),\operatorname{ind}(a'))$ is $S$. Now change the summation variable from $a$ to $a'$. This is a one-to-one onto change, so the same multiset is the multiset of the pairs $(\operatorname{inv}(a'),\operatorname{ind}(a))$. By Theorem C5.5.1.1.4, $\operatorname{inv}(a')=\operatorname{inv}(a)$, so this multiset is $D$. Hence $D=S$. The multiset $S$ is symmetric, because the map $b\mapsto b'$ is one to one and onto and it exchanges the two entries of $(\operatorname{ind}(b),\operatorname{ind}(b'))$. So $D$ is symmetric, which is the claim. $\blacksquare$
 
-Listing all permutations confirms the statement, and the equality $D=S$, for $n\le8$.
+For $n\le8$ the statement and the equality $D=S$ hold on every permutation, as a listing of all of them shows.
 
 The last theorem of the section is about graphs: it says that the inversions are a distance.
 

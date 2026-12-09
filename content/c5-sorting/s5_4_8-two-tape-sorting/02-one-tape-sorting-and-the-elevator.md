@@ -156,7 +156,7 @@ It holds with $k=1$ at the start. Each exchange moves people between the car and
 
 #### Table 1: the schedule against the lower bound
 
-To test the schedule on many states, run a short program: `random.seed(7)`, then 3000 times choose $n$ uniform in $2..7$, $b$ in $1..3$ and $m$ in $1..4$, shuffle the list of $b$ copies of each floor number with `random.shuffle` and cut it into floors of $b$ people. States with some $u_k=0$ for $k<n$ are skipped, which happened for 532 of the 3000. In each of the other 2468 states the schedule delivered everybody, ended with the car on floor 1 holding the imaginary people, and made exactly $2\sum\lceil u_k/m\rceil$ moves. These are the first seven of them.
+The schedule was tested on 3000 random states. In each, $n$, $b$ and $m$ are independent and uniform in $2..7$, $1..3$ and $1..4$; the $nb$ destinations, $b$ copies of each floor number $1,\ldots,n$, are put in a uniformly random order, and the list is cut into floors $1,\ldots,n$ of $b$ people each, in turn. States with some $u_k=0$ for $k<n$ are skipped, which happened for 532 of the 3000. In each of the other 2468 states the schedule delivered everybody, ended with the car on floor 1 holding the imaginary people, and made exactly $2\sum\lceil u_k/m\rceil$ moves. These are the first seven of them.
 
 | $n$ | $b$ | $m$ | floors (destinations) | $u_1,\ldots,u_{n-1}$ | bound | moves |
 |---|---|---|---|---|---|---|

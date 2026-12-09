@@ -120,7 +120,7 @@ For a given chronological order, layout and window, the model gives an exact cou
 
 #### Table 1: rounds against the lower bound for random chronological orders
 
-The model of Algorithm C5.5.4.9.16 with $D=4$ disks and $P=8$ runs of $50$ blocks each, $n=400$ blocks, lower bound $n/D=100$ rounds. The chronological order starts with block $0$ of each run, and then each next block is of a run drawn uniformly among the runs that have blocks left. Block $j$ of run $k$ is on disk $(o_k+j)\bmod4$, where the offset $o_k$ is $0$ for all runs ("zero"), $k\bmod4$ ("cyclic"), or a random number in $0..3$ ("random"). The entries are the mean number of rounds divided by $100$, over $200$ random orders. Generator: `random.seed(11)` of Python, then for each of the $200$ trials, first the $8$ random offsets by `random.randrange(4)` for runs $0,\ldots,7$, then the order, each next run by `random.choice` from the list of the runs with blocks left, in increasing run number. All three columns use the same order in each trial.
+The model of Algorithm C5.5.4.9.16 with $D=4$ disks and $P=8$ runs of $50$ blocks each, $n=400$ blocks, lower bound $n/D=100$ rounds. The chronological order starts with block $0$ of each run, and then each next block is of a run drawn uniformly among the runs that have blocks left. Block $j$ of run $k$ is on disk $(o_k+j)\bmod4$, where the offset $o_k$ is $0$ for all runs ("zero"), $k\bmod4$ ("cyclic"), or a random number in $0..3$ ("random"). The entries are the mean number of rounds divided by $100$, over $200$ random orders. In each of the $200$ trials the $8$ random offsets are independent and uniform on $0..3$, independent of the order, which is drawn as described. All three columns use the same order in each trial.
 
 | $W$ | zero | cyclic | random |
 |---|---|---|---|
@@ -132,7 +132,7 @@ The model of Algorithm C5.5.4.9.16 with $D=4$ disks and $P=8$ runs of $50$ block
 
 #### Table 2: rounds for the lockstep order
 
-The chronological order is block $j$ of run $0,1,\ldots,7$, for $j=0,1,\ldots,49$ in turn. The entries are as in Table 1. The "random" entries are the mean over $300$ random choices of the offsets, drawn after `random.seed(11)` as $300$ lists of $8$ values of `random.randrange(4)`.
+The chronological order is block $j$ of run $0,1,\ldots,7$, for $j=0,1,\ldots,49$ in turn. The entries are as in Table 1. The "random" entries are the mean over $300$ random choices of the offsets, each choice being $8$ independent values uniform on $0..3$.
 
 | $W$ | zero | cyclic | random |
 |---|---|---|---|
