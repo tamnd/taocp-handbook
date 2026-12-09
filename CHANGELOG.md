@@ -4,6 +4,9 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+### Changed
+- P5 Chapter 3, Euler-Maclaurin summation, is rewritten in the voice of a mathematics text.
+
 ## v0.0.19 - 2026-12-09
 
 ### Changed
