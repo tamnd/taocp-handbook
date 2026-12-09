@@ -26,7 +26,7 @@ It has $n + n\binom k2 + mk$ clauses, where $m = |E|$.
 
 Lean: no statement in the project (not yet stated).
 
-**Example P8.5.56.** For the cycle $C_5$ with the vertices $0, \dots, 4$ and $k = 3$ the encoding has $15$ variables and $5 + 5 \cdot 3 + 5 \cdot 3 = 35$ clauses. The clause $x_{0,1} \lor x_{0,2} \lor x_{0,3}$ says that vertex $0$ has a colour, the clause $\lnot x_{0,1} \lor \lnot x_{0,2}$ says that it does not have both of the first two, and $\lnot x_{0,3} \lor \lnot x_{1,3}$ says that the edge $01$ does not have the colour $3$ at both ends.
+**Example P8.5.56.** For the cycle $C_5$ with vertices $0, \dots, 4$ and $k = 3$ the encoding has $15$ variables and $5 + 5 \cdot 3 + 5 \cdot 3 = 35$ clauses. The clause $x_{0,1} \lor x_{0,2} \lor x_{0,3}$ says that vertex $0$ has a colour, the clause $\lnot x_{0,1} \lor \lnot x_{0,2}$ says that it does not have both of the first two, and $\lnot x_{0,3} \lor \lnot x_{1,3}$ says that the edge $01$ does not have the colour $3$ at both ends.
 
 **Example P8.5.57.** For $K_4$ and $k = 3$ there are $12$ variables and $4 + 4 \cdot 3 + 6 \cdot 3 = 34$ clauses, and no assignment satisfies all of them, since $\chi(K_4) = 4$.
 
