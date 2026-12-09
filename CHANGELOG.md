@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.19 - 2026-12-09
+
 ### Changed
 - The solutions of Volumes 1 and 2 drop their remaining colon labels.
 - The solutions of Sections 5 to 5.4.3 open their paragraphs with sentences instead of labels.
