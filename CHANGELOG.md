@@ -4,6 +4,8 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ## Unreleased
 
+## v0.0.20 - 2026-12-10
+
 ### Changed
 - Part 6 states its ideas directly, without stock openers and straw-man contrasts.
 - Part 8, Chapters 1 to 5 states its ideas directly, without stock openers and straw-man contrasts.
