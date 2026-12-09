@@ -28,7 +28,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 **Exercise 3.1-9.** For $n = 0, \dots, 39$ the numbers $41, 43, 47, 53, \dots$ are prime (a computer check), and for $n = 40$ the value is $1681 = 41^2$. The statement is false, so no proof of it can exist, direct or otherwise; forty true cases are a check, not an argument for every $n$.
 
-**Exercise 3.1-10.** The idea is to find a multiple of $3$ among the factors of $n^3 - n = (n - 1) n (n + 1)$. If $n = 3k$, then $3 \mid n$. If $n = 3k + 1$, then $n - 1 = 3k$. If $n = 3k + 2$, then $n + 1 = 3(k + 1)$. The product of three consecutive integers is divisible by $6$ (Exercise 3.1-6), so $n^3 - n$ is divisible by $6$.
+**Exercise 3.1-10.** The idea is to find a multiple of $3$ among the factors of $n^3 - n = (n - 1) n (n + 1)$. If $n = 3k$, then $3 \mid n$. If $n = 3k + 1$, then $n - 1 = 3k$. If $n = 3k + 2$, then $n + 1 = 3(k + 1)$. In each case one factor is a multiple of $3$, so $3 \mid n^3 - n$. The product of three consecutive integers is divisible by $6$ (Exercise 3.1-6), so $n^3 - n$ is divisible by $6$.
 
 ### Section 3.2: Indirect proof
 
@@ -38,13 +38,13 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 **Exercise 3.2-3.** The proof of Theorem P1.3.27 for $\sqrt 2$ works again once the fact about $p^2$ is proved. If $3 \nmid p$, then $p = 3k + 1$ or $p = 3k + 2$, and $p^2 = 9k^2 + 6k + 1$ or $p^2 = 9k^2 + 12k + 4$, with remainder $1$ in both cases. So $3 \mid p^2$ implies $3 \mid p$. Suppose $\sqrt 3 = p/q$ in lowest terms. Then $p^2 = 3q^2$, so $3 \mid p$, $p = 3k$, and $9k^2 = 3q^2$ gives $q^2 = 3k^2$, so $3 \mid q$. Both are multiples of $3$, a contradiction.
 
-**Exercise 3.2-4.** Suppose $rx$ is rational, $rx = u/v$, and write $r = s/t$ with $s \ne 0$, which is possible because $r \ne 0$. Then $x = (rx)/r = ut/(vs)$ is rational, which contradicts the choice of $x$.
+**Exercise 3.2-4.** If $rx$ were rational, dividing by $r$ would make $x$ rational. Suppose $rx$ is rational, $rx = u/v$, and write $r = s/t$ with $s \ne 0$, which is possible because $r \ne 0$. Then $x = (rx)/r = ut/(vs)$ is rational, which contradicts the choice of $x$.
 
 **Exercise 3.2-5.** Suppose $x^2 - y^2 = 2$. Then $(x - y)(x + y) = 2$ with $x - y$ and $x + y$ of the same parity, because their difference is $2y$. If both are odd, the product is odd. If both are even, the product is a multiple of $4$. Neither gives $2$. The same argument shows that $x^2 - y^2 = 4k + 2$ has no solution for any $k$: the product is $2$ more than a multiple of $4$, so it is even but not a multiple of $4$.
 
 **Exercise 3.2-6.** The two sides of $10^p = 2^q$ have different prime factors. Suppose $\log_{10} 2 = p/q$ with positive integers $p$ and $q$ (the number is positive). Then $10^p = 2^q$, that is, $2^p 5^p = 2^q$. If $p \le q$, divide by $2^p$ to get $5^p = 2^{q - p}$. The left side is odd, so $q > p$ is impossible, because then the right side is even. If $q = p$, the equation reads $5^p = 1$, which is false for $p \ge 1$. If $p > q$, divide by $2^q$ to get $2^{p - q} 5^p = 1$, which is false since the left side is larger than $1$.
 
-**Exercise 3.2-7.** The prime to look for is the smallest divisor of $n! + 1$ above $1$. Let $N = n! + 1 \ge 3$, and let $q$ be its smallest divisor larger than $1$. The number $q$ is a prime. Suppose $q \le n$. Then $q \mid n!$ and $q \mid N$, so $q \mid N - n! = 1$, which is false. So $q > n$.
+**Exercise 3.2-7.** A prime divisor $q \le n$ would divide both $n!$ and $n! + 1$. Let $N = n! + 1 \ge 3$, and let $q$ be its smallest divisor larger than $1$. The number $q$ is a prime, as in the proof of Theorem P1.3.30. Suppose $q \le n$. Then $q \mid n!$ and $q \mid N$, so $q \mid N - n! = 1$, which is false. So $q > n$.
 
 **Exercise 3.2-8.** Let $ab = e = ba$ and $ac = e = ca$. Then $b = be = b(ac) = (ba)c = ec = c$.
 

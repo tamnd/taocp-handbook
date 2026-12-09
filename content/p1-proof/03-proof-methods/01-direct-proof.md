@@ -27,7 +27,7 @@ Both definitions say "there is an integer $k$ such that", so a proof that an int
 
 **Example P1.3.3.** Every integer divides $0$, since $0 = a \cdot 0$. The integer $0$ divides only $0$, since $0 \cdot k = 0$. This is why the sentence "$a \mid b$" keeps its meaning for $a = 0$, while "$b / a$" does not.
 
-How does a proof begin? The answer depends only on the shape of the statement, and the list below pairs each shape, to be proved or to be used, with its line.
+With the definitions in hand, the question is how a proof that uses them begins, and the answer comes from logic, not from arithmetic.
 
 **The forms of a direct proof.** The shape of the statement decides the first line of the proof.
 
@@ -43,11 +43,7 @@ How does a proof begin? The answer depends only on the shape of the statement, a
 
 Lean: the forms are the tactics `intro` (forms 1 and 3), `use` or `exact ⟨a, h⟩` (form 2), `constructor` (forms 4 and 5), `left` and `right` (form 6), `obtain ⟨a, h⟩ := h` (form 8) and `rcases h with h | h` (form 9).
 
-The labels in brackets show which form each sentence of the first example is.
-
 **Example P1.3.4.** Claim: for all integers $n$, if $n$ is even then $n^2$ is even. The proof reads off the forms. Let $n$ be an arbitrary integer (form 1). Suppose $n$ is even (form 3). By the definition, $n = 2k$ for an integer $k$ (form 8). Then $n^2 = 4k^2 = 2(2k^2)$, and $2k^2$ is an integer, so $n^2$ is even.
-
-An existence claim works differently: the work is in finding the witness.
 
 **Example P1.3.5.** Claim: there is an integer $n$ with $n > 1$ and $n^2 = n + 6$. Form 2 asks for an element, so the work is to find one. Try $n = 3$: $3^2 = 9$ and $3 + 6 = 9$. So $n = 3$ works. The other solution of the equation, $n = -2$, fails the condition $n > 1$, so the condition matters.
 
@@ -63,11 +59,11 @@ Lean: `Even.add`, `Even.mul_right`, `Odd.add_odd` and `Odd.mul` (Mathlib).
 
 *Proof.* Write each number in the form its parity gives, and the result is visibly $2m$ or $2m + 1$ with $m$ an integer. Let $a = 2s$ or $2s + 1$ and $b = 2t$ or $2t + 1$, as the case needs. For rule 1, $a + b = 2(s + t)$ and $ab = 2(2st)$. For rule 2, let $a = 2s$ and $b = 2t + 1$; then $a + b = 2(s + t) + 1$ and $ab = 2(2st + s)$. For rule 3, let $a = 2s + 1$ and $b = 2t + 1$; then $a + b = 2(s + t + 1)$ and $ab = 4st + 2s + 2t + 1 = 2(2st + s + t) + 1$. In each case the number in brackets is an integer. $\square$
 
-**Example P1.3.7.** For $a = 14$ and $b = 9$ rule 2 gives $a + b = 23 = 2 \cdot 11 + 1$ and $ab = 126 = 2 \cdot 63$. For $a = 7$ and $b = 5$ rule 3 gives $a + b = 12$ and $ab = 35 = 2 \cdot 17 + 1$, so two odd numbers add to an even number but multiply to an odd one. Oddness survives a product of odd numbers but not a sum.
+**Example P1.3.7.** For $a = 14$ and $b = 9$ rule 2 gives $a + b = 23 = 2 \cdot 11 + 1$ and $ab = 126 = 2 \cdot 63$. For $a = 7$ and $b = 5$ rule 3 gives $a + b = 12$ and $ab = 35 = 2 \cdot 17 + 1$, so two odd numbers add to an even number but multiply to an odd one.
 
 **Example P1.3.8.** Two consequences follow with no new computation. The sum of two integers has the same parity as their difference, since $a - b = a + (-b)$ and $-b$ has the same parity as $b$. And $a + b$ is odd if and only if exactly one of $a$ and $b$ is odd, which is the exclusive or of Chapter 1.
 
-Divisibility has its own rules: $\mid$ is transitive, it survives integer combinations, and a nonzero number has no divisor larger than itself in absolute value.
+Divisibility obeys rules of the same kind, and the second of them is the one on which Euclid's algorithm runs.
 
 **Theorem P1.3.9 (properties of division).** For integers $a$, $b$, $c$:
 
@@ -87,15 +83,13 @@ When the hypothesis offers an "or", or the claim concerns a quantity such as $|t
 
 **Proof by cases.** To prove $R$ from $P \vee Q$ a proof treats the case $P$ and the case $Q$ apart. The cases must cover all possibilities. They need not be disjoint.
 
-The triangle inequality is the standard example: two cases, but one pair of bounds serves both.
-
 **Theorem P1.3.12 (the triangle inequality).** For real numbers $x$ and $y$, $|x + y| \le |x| + |y|$.
 
 Lean: `abs_add_le` (Mathlib).
 
 *Proof.* The idea is to bound $x + y$ from both sides at once, and then to let the two cases of the absolute value pick the side that is needed. Recall that $|t| = t$ for $t \ge 0$ and $|t| = -t$ for $t < 0$, and that $-|t| \le t \le |t|$ for all $t$. Add the two inequalities for $x$ and for $y$: $-(|x| + |y|) \le x + y \le |x| + |y|$. For $x + y \ge 0$ the value $|x + y|$ is $x + y$, and the right inequality is the claim. For $x + y < 0$ the value is $-(x + y)$, and the left inequality gives $-(x + y) \le |x| + |y|$. $\square$
 
-**Example P1.3.13.** For $x = 3$ and $y = -5$ the inequality is strict: $|x + y| = 2 \le 8 = |x| + |y|$, because the two numbers pull in opposite directions. For $x = 4$ and $y = 9$ the two sides are equal, $13$, because the signs agree. So it is neither always strict nor always an equation.
+**Example P1.3.13.** For $x = 3$ and $y = -5$ the inequality is strict: $|x + y| = 2 \le 8 = |x| + |y|$, because the two numbers pull in opposite directions. For $x = 4$ and $y = 9$ the two sides are equal, $13$, because the signs agree.
 
 **Example P1.3.14.** Cases also settle statements about integers. For all $n$, $n^2 + n$ is even. If $n$ is even, then $n^2$ and $n$ are even and the sum is even by rule 1. If $n$ is odd, then $n^2$ is odd by rule 3 of the parity theorem, so $n^2 + n$ is a sum of two odd numbers and is even. For $n = 0, \dots, 7$ the values of $n^2 + n$ are $0, 2, 6, 12, 20, 30, 42, 56$, all even, as the proof says they must be.
 
@@ -106,8 +100,6 @@ The forms of a direct proof are not tricks. They come from the meaning of the qu
 The proof of "$n$ even implies $n^2$ even" also shows what a universal proof must not do: it never chooses a value for $n$. If a proof of a universal statement says "take $n = 4$" and checks the claim for $4$, it has proved a case, not the statement. Section 3 returns to this error.
 
 ### Examples
-
-Three more examples combine the forms with the theorems above.
 
 **Example P1.3.15 (a chain of divisors).** Prove that if $a \mid b$ and $a \mid (b + 1)$, then $a = \pm 1$. By rule 2 of the division theorem, $a \mid (b + 1) - b = 1$. By rule 3, $|a| \le 1$, and $a \ne 0$ since $0 \nmid 1$. So $a = 1$ or $a = -1$.
 
@@ -132,7 +124,7 @@ Start with Exercises 1, 2 and 8, which need only the definitions and the first f
 
 ### Lean
 
-In Lean a proof of a universal implication is a function: it takes an arbitrary $n$ and a proof of the hypothesis and returns a proof of the conclusion. So the even-square statement of Example P1.3.4 is two lines, one that unpacks the witness $k$ and one that supplies $2k^2$, the same two steps as on paper. A claim about a bounded range, such as the values of $n^2 + n$ for $n = 0, \dots, 7$, is checked by evaluation, which verifies those cases and nothing more; linear claims about integers, such as $2023 \bmod 4 = 3$, are decided by the tactic `omega`.
+In Lean a proof of a universal implication is a function: it takes an arbitrary $n$ and a proof of the hypothesis and returns a proof of the conclusion. So the even-square statement of Example P1.3.4 is two lines, one that unpacks the witness $k$ and one that supplies $2k^2$, the same two steps as on paper. Mathlib supplies the case split on parity and the lemmas about remainders. A claim about a bounded range, such as the values of $n^2 + n$ for $n = 0, \dots, 7$, is checked by evaluation, which verifies those cases and nothing more; linear claims about integers, such as $2023 \bmod 4 = 3$, are decided by the tactic `omega`.
 
 ### Notes and history
 

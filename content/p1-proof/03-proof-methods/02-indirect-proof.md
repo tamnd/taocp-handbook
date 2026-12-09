@@ -21,11 +21,11 @@ The contrapositive is the gentler method: it replaces the statement by an equiva
 
 Lean: `not_imp_not` and the tactic `contrapose!` (Mathlib).
 
-It pays when the conclusion is easier to use than the hypothesis.
+It pays when $\neg Q$ gives more to work with than $P$.
 
 **Example P1.3.19.** Claim: for an integer $n$, if $n^2$ is even then $n$ is even. A direct proof is stuck: the hypothesis $n^2 = 2k$ does not give $n$ at once. The contrapositive says: if $n$ is odd, then $n^2$ is odd. This is rule 3 of the parity theorem, since $n^2 = n \cdot n$ is a product of two odd numbers.
 
-**Example P1.3.20.** Claim: for an integer $n$, if $3n + 2$ is even then $n$ is even. Here the hypothesis can be used directly but leads nowhere, whereas the contrapositive, that if $n$ is odd then $3n + 2$ is odd, is a computation. Let $n = 2k + 1$. Then $3n + 2 = 6k + 5 = 2(3k + 2) + 1$, which is odd.
+**Example P1.3.20.** Claim: for an integer $n$, if $3n + 2$ is even then $n$ is even. A direct proof exists, since $n = (3n + 2) - 2(n + 1)$, but the contrapositive, that if $n$ is odd then $3n + 2$ is odd, needs no such trick. Let $n = 2k + 1$. Then $3n + 2 = 6k + 5 = 2(3k + 2) + 1$, which is odd.
 
 Contradiction works for a statement of any form, by showing that its denial cannot be true.
 
@@ -33,13 +33,11 @@ Contradiction works for a statement of any form, by showing that its denial cann
 
 Lean: `by_contra h` and `absurd`; the rule is `by_contradiction` or `Classical.byContradiction` (Lean core and Mathlib).
 
-The statement $R$ is not fixed in advance; it appears when the computation reaches it.
-
 **Example P1.3.22.** Claim: there is no integer $n$ with $n^2 = 2$. Suppose $n^2 = 2$. Then $n^2$ is even, so $n$ is even by Example P1.3.19, and $n = 2k$ gives $4k^2 = 2$, so $2k^2 = 1$. But $2k^2$ is even and $1$ is odd. This is a contradiction.
 
 **Example P1.3.23.** Claim: the sum of a rational number and an irrational number is irrational. Let $r$ be rational and $x$ be irrational, and suppose $r + x$ is rational. Then $x = (r + x) - r$ is the difference of two rational numbers, so it is rational. This contradicts the choice of $x$.
 
-The next definition fixes the words rational and irrational.
+Example P1.3.23 used the words rational and irrational loosely, and the theorem on $\sqrt 2$ needs them exact.
 
 **Definition P1.3.24 (rational, irrational).** A real number is *rational* if it equals $p/q$ for integers $p$ and $q$ with $q \ne 0$. A real number that is not rational is *irrational*.
 
@@ -71,13 +69,11 @@ Lean: `Nat.exists_infinite_primes` (Mathlib).
 
 *Proof.* The idea is to build from the list a number that none of the listed primes can divide, and to take a prime factor of it. Let $N = p_1 p_2 \cdots p_n + 1$. Then $N > 1$, and $N$ has a smallest divisor $q > 1$, which is a prime: a smaller divisor of $q$ would be a smaller divisor of $N$ above $1$. Suppose $q = p_i$ for some $i$. Then $q \mid p_1 \cdots p_n$ and $q \mid N$, so $q \mid N - p_1 \cdots p_n = 1$ by rule 2 of the division theorem. This is impossible, since $q > 1$. So $q$ is a prime that is not in the list. $\square$
 
-The number $N$ need not itself be prime.
-
 **Example P1.3.31.** For the list $2, 3, 5, 7, 11, 13$ the number $N = 30031 = 59 \cdot 509$ is not prime, but its smallest divisor $59$ is a prime outside the list. The proof gives a new prime, not a proof that $N$ is prime.
 
 **Example P1.3.32.** For the list $2, 3, 5$ the number $N = 31$ is prime and is new. For the list $2, 3, 5, 7$ the number is $211$, which is prime. The number $2 \cdot 3 \cdot 5 \cdot 7 \cdot 11 \cdot 13 + 1$ is the first in this sequence that is not prime.
 
-A different kind of statement says that exactly one object has a property. Such a statement is two claims.
+Statements of uniqueness have a form of their own, because "exactly one" is two claims in one.
 
 **Definition P1.3.33 (uniqueness).** A statement "there is exactly one $x$ with $P(x)$" is proved in two parts: *existence*, an element with $P$, and *uniqueness*: if $P(x)$ and $P(y)$ then $x = y$.
 
@@ -103,11 +99,9 @@ Lean: no name; the proof is by `by_cases` on the rationality of $\sqrt 2^{\sqrt 
 
 The form of the statement chooses the method. A statement that says "there is no" or "is not" has the form of a denial, and a proof by contradiction often starts easily: assume the object exists and examine it. A statement "if $P$ then $Q$" where $Q$ is a denial is easier by contraposition, and so is one where $P$ is complicated and $\neg Q$ is simple.
 
-Each method has a target. A proof by contradiction must derive a contradiction, and a proof by contrapositive must reach the denial of the hypothesis. A "contradiction" that does not contradict the assumption, or a contrapositive that ends somewhere else, is an error; the next section lists such errors. The proof for $\sqrt 2$ is the model: derive a statement ($p$ and $q$ even) and its denial ($p$ and $q$ with no common factor).
+Each method has a target. A proof by contradiction must derive a contradiction, and a proof by contrapositive must reach the denial of the hypothesis. A "contradiction" that does not contradict the assumption, or a contrapositive that ends somewhere else, is an error; the next section lists such errors. The proof for $\sqrt 2$ is the model: assume the claim is false, then derive a statement ($p$ and $q$ even) and its denial ($p$ and $q$ with no common factor).
 
 ### Examples
-
-Three further examples use contradiction where no direct argument is in sight.
 
 **Example P1.3.39 (a proof that cannot be direct).** Claim: there is no pair of integers $x, y$ with $x^2 - y^2 = 2$. Suppose there is a pair. Then $(x - y)(x + y) = 2$. The integers $x - y$ and $x + y$ have the same parity, since their difference is $2y$. If both are odd, the product is odd. If both are even, the product is a multiple of $4$. In neither case is the product $2$. A search over $-100 \le x, y \le 100$ finds no pair, and the proof shows that no larger values help.
 
