@@ -3,7 +3,7 @@ title: Radix exchange sorting and digital search trees
 follows: "5.2.5"
 sources: [Knu98, FlSe09, GrKn90, dBr81]
 reads_with: [FlSe09:B.7, GrKn90:3, dBr81:6]
-requires: [P3, P5.4, P5.7, P5.8, P5.11]
+requires: [P3, P4.8, P5.4, P5.7, P5.8, P5.11]
 level: prereq
 kind: prereq
 status: drafted
@@ -61,6 +61,8 @@ Node: none · Lean: `TAOCP.S6_3.Dst`
 
 **Example P5.12.29 (two orders).** The keys $01\ldots,00\ldots,1\ldots$ give $T=0+1+1=2$, since the three keys occupy the root and its two children. The mean of $T$ over all the possibilities for $n=3$ is $T_3=\frac52$: the second and third keys go to different sides with probability $\frac12$, and then $T=2$, and to the same side with probability $\frac12$, and then $T=3$.
 
+The exact mean is known from P4 Chapter 8, where $T_n$ is called $L_n$: the recurrence at the root and the alternating sum below are Theorem P4.8.114. The alternating sum is useless for large $n$, since its terms are of the size $\binom nk$, and the third form below, which has only positive terms, is the one that the Mellin transform can take.
+
 **Theorem P5.12.30 (the mean path length of a digital search tree).** Let $Q_m=\prod_{i=1}^m(1-2^{-i})$ and $Q_\infty=\prod_{i\ge1}(1-2^{-i})=0.2887881$. Then $T_0=T_1=0$,
 $$T_{n+1}=n+2^{1-n}\sum_{k=0}^n\binom nkT_k\qquad(n\ge0),$$
 $$T_n=\sum_{k=2}^n(-1)^k\binom nkQ_{k-2}=Q_\infty\sum_{m\ge0}\frac{2^m}{Q_m}\Bigl((1-2^{-m})^n-1+n2^{-m}\Bigr).$$
@@ -71,11 +73,11 @@ Node: none · Lean: not yet stated
 $$\delta_T(u)=\frac1{\ln2}\sum_{k\ne0}\Gamma(-1+\chi_k)e^{-2\pi iku}.$$
 Then $\delta_T$ is real, continuous, of period $1$, mean $0$ and $|\delta_T|<1.8\cdot10^{-7}$, and as $n\to\infty$
 $$T_n=n\log_2n+n\Bigl(\frac{\gamma-1}{\ln2}+\frac12-\alpha+\delta_T(\log_2n)\Bigr)+\log_2n+O(1).$$
-The constant is $\frac{\gamma-1}{\ln 2}+\frac12-\alpha=-1.7166440$.
+The constant is $\frac{\gamma-1}{\ln 2}+\frac12-\alpha=-1.7166440$. The theorem does not determine the term $O(1)$: it is bounded, but its constant part is not found here.
 
 Node: none · Lean: not yet stated
 
-So a successful search in a digital search tree visits $\log_2n-0.7166$ nodes, plus a term of order $\log n/n$.
+So a successful search in a digital search tree visits $\log_2n-0.7166$ nodes, plus a term of order $\log n/n$. This agrees with the form of $L_n/n$ quoted without proof in P4 Chapter 8, with the error $O(\log n/n)$.
 
 ### Proof
 
@@ -87,15 +89,13 @@ Write $\tilde X(z)=\sum_k\tilde x_kz^k/k!$. The coefficient of $z^k/k!$ gives $\
 
 *Proof of the theorem for large $n$.* By the first theorem, $B_n=nD_n$, and by Section 12.1, $D_n=\log_2n+\gamma/\ln2+\frac12+\delta_D(\log_2n)+O(1/n)$. Multiply by $n$. The bound on $\delta_D$ is the one of Section 12.1. $\square$
 
-*Proof of the formulas for $T_n$.* The recursion: the first key sits at the root, and the other $n$ keys of a tree with $n+1$ keys each have a first bit that is $0$ or $1$ with probability $\frac12$, independently. A key goes to the left subtree when its first bit is $0$, and the keys of the left subtree are inserted in the same order into a digital search tree in which the first bit is removed, so that they form a random digital search tree again. If $k$ of them go to the left, the path length is $n$ (each of the $n$ keys pays $1$ for the root) plus the path lengths of the two subtrees, with means $T_k$ and $T_{n-k}$. Hence $T_{n+1}=n+\sum_k\binom nk2^{-n}(T_k+T_{n-k})=n+2^{1-n}\sum_k\binom nkT_k$.
+*Proof of the formulas for $T_n$.* The recurrence and the first closed form are Theorem P4.8.114, whose proof conditions on the number $k$ of keys that go to the left of the root and solves the recurrence through the exponential generating function, exactly as in the proof of the binary recurrence above but with a derivative on the left, since the tree with $n+1$ keys has $n$ keys below the root. The value $T_1=0$ is the recurrence at $n=0$.
 
-For the closed form let $T(z)=\sum T_nz^n/n!$. Since $\sum_n nz^n/n!=ze^z$ and $\sum_n\frac{z^n}{n!}2^{1-n}\sum_k\binom nkT_k=2e^{z/2}T(z/2)$, the recurrence gives $T'(z)=ze^z+2e^{z/2}T(z/2)$. Put $\tilde T=e^{-z}T$. Then $\tilde T'=e^{-z}(T'-T)=z+2\tilde T(z/2)-\tilde T(z)$, that is, $\tilde T'(z)+\tilde T(z)=z+2\tilde T(z/2)$. Write $\tau_k=k![z^k]\tilde T$. The coefficient of $z^k/k!$ gives $\tau_{k+1}+\tau_k=[k=1]+2^{1-k}\tau_k$. The values are $\tau_0=T_0=0$ and $\tau_1=T_1-T_0=0$, then $\tau_2=1$ from $k=1$, and for $k\ge2$, $\tau_{k+1}=-(1-2^{1-k})\tau_k$. So $\tau_k=(-1)^k\prod_{j=2}^{k-1}(1-2^{1-j})=(-1)^kQ_{k-2}$ for $k\ge2$, and $T_n=\sum_k\binom nk\tau_k$ is the first closed form.
-
-For the second, expand $Q_{k-2}$ by Euler's identity. For $|x|<1$ and $q=\frac12$,
+For the second closed form, the idea is to expand each $Q_{k-2}$ as a power series in $2^{-(k-1)}$, so that the alternating sum over $k$ becomes a binomial expansion that can be summed in closed form, as the level sums of Section 12.1 were. The expansion is Euler's identity. For $|x|<1$ and $q=\frac12$,
 $$\prod_{i\ge0}\frac1{1-xq^i}=\sum_{m\ge0}\frac{x^m}{Q_m}.$$
 Indeed, the left side $f(x)$ is analytic in $|x|<1$ and satisfies $(1-x)f(x)=f(qx)$, so its coefficients $c_m$ satisfy $c_m-c_{m-1}=q^mc_m$, that is, $c_m=c_{m-1}/(1-q^m)$ with $c_0=1$. With $x=2^{-(k-1)}\le\frac12$ the left side is the reciprocal of $\prod_{i\ge0}(1-2^{-(k-1)-i})=\prod_{i\ge k-1}(1-2^{-i})=Q_\infty/Q_{k-2}$, so $Q_{k-2}=Q_\infty\sum_m2^{-(k-1)m}/Q_m$. Insert this into the sum over $k$. The sum over $k$ is finite, so it commutes with the sum over $m$, and with $p=2^{-m}$ one has $\sum_{k=2}^n(-1)^k\binom nkp^{k-1}=\bigl((1-p)^n-1+np\bigr)/p$. This is the second form. $\square$
 
-*Proof of the theorem on digital search trees for large $n$.* Four steps: the Poisson function, its transform, the residues, and the return to $n$.
+*Proof of the theorem on digital search trees for large $n$.* The idea is the one of Section 12.1: replace $(1-2^{-m})^n$ by $e^{-n2^{-m}}$, which costs $O(1)$, and read the asymptotics of the resulting harmonic sum off the poles of its Mellin transform. The new feature is that the transform has a product in the denominator, whose zeros give poles beyond those of $\Gamma$.
 
 The Poisson function is $\Phi(x)=Q_\infty\sum_{m\ge0}Q_m^{-1}2^m\,g_2(x2^{-m})$ with $g_2(y)=e^{-y}-1+y$, which satisfies $0\le g_2(y)\le\min(y^2/2,y)$. The terms are nonnegative, and $Q_m^{-1}\le Q_\infty^{-1}$, so $\Phi$ converges, is continuous and $\Phi(x)=O(x^2)$ at $0$.
 
@@ -121,15 +121,15 @@ and for large $n$, $B_{100}=796.937$, $B_{1000}=11297.81$, $T_{100}=500.3805$ an
 
 **Example P5.12.33 (radix exchange against its formula).** At $n=100$ the formula without $\delta_D$ gives $664.386+133.275=797.661$ against $B_{100}=796.937$. At $n=1000$ it gives $9965.784+1332.746=11298.530$ against $11297.810$. In both cases the difference is $-0.72$, which is the $O(1)$ of the theorem, in fact $n$ times the $-0.72/n$ of Section 12.1. The inspections per key are $7.969$ at $n=100$ and $11.298$ at $n=1000$, against $\log_2n=6.644$ and $9.966$.
 
-**Example P5.12.34 (digital search tree against its formula).** At $n=100$ the main terms $n\log_2n+n(-1.716644)$ give $664.386-171.664=492.722$, adding $\log_2n=6.644$ gives $499.366$, against $T_{100}=500.3805$: the difference is $1.015$. At $n=200$ it is $1.010$. Both are close to the constant $1$, which the proof does not determine but the numbers suggest. The mean number of nodes visited by a successful search is $1+T_n/n=6.0038$ at $n=100$ and $9.2601$ at $n=1000$, against $\log_2n-0.7166=5.927$ and $9.249$.
+**Example P5.12.34 (digital search tree against its formula).** At $n=100$ the main terms $n\log_2n+n(-1.716644)$ give $664.386-171.664=492.722$, adding $\log_2n=6.644$ gives $499.366$, against $T_{100}=500.3805$: the difference is $1.015$. The theorem only says that the difference $T_n-n\log_2n-n(-1.716644+\delta_T(\log_2n))-\log_2n$ stays bounded. Computed from the second closed form, it is $1.0155$ at $n=100$, $1.0058$ at $n=1000$, $1.0048$ at $n=10^4$, $1.00471$ at $n=10^5$ and $1.00470$ at $n=10^6$, so it decreases along these values. This is an observation over $100\le n\le10^6$, not a theorem: the numbers suggest the limit $\frac\gamma{\ln2}+\frac52-\alpha-\frac1{2\ln2}=1.00470$, which Exercise 10 explains in part, but the proof above does not determine it. The mean number of nodes visited by a successful search is $1+T_n/n=6.0038$ at $n=100$ and $9.2601$ at $n=1000$, against $\log_2n-0.7166=5.927$ and $9.249$.
 
 ### Exercises
 
-Exercises 1 and 2 are drill. Exercise 3 is the first formula of the general theorem for another cost, and 4 is the Poisson form for the cost of this section. Exercises 5 and 6 are about Euler's identity and $T_4$. Exercises 7 and 8 are about the constants, and 9 and 10 go back to the details of the proofs.
+The first two exercises check the cost of radix exchange on small files. Exercise 3 uses the binary recurrence for a cost that counts triples of keys, and Exercise 4 finds the Poisson form of $B_n$ from the trie. Exercises 5 and 6 test Euler's identity and the closed form of $T_n$. Exercises 7 and 8 compute the constants, Exercise 9 fills in the inequality behind the return to fixed $n$, and Exercise 10 finds the constant of the Poisson model, which is the closest that this section comes to the term $O(1)$ of the digital search tree.
 
 1. [10] Compute $B_4$ from $B_4=4D_4$ and from the recurrence.
 2. [M20] Verify that $B_3=8$ satisfies the recurrence of the cost of radix exchange.
-3. [M22] Solve $x_n=n(n-1)+2^{1-n}\sum_k\binom nkx_k$ with $x_0=x_1=0$ by the first formula of the binary recurrence, and check $x_3$ from the recurrence.
+3. [M22] Solve $x_n=\binom n3+2^{1-n}\sum_k\binom nkx_k$ ($n\ge2$) with $x_0=x_1=0$ by the first formula of the binary recurrence, check $x_3$ and $x_4$ from the recurrence, and explain the answer as a count of the triples of keys and the internal nodes above them.
 4. [M24] Show that the Poisson form of the sequence $B_n$ is $\sum_nB_ne^{-z}z^n/n!=zU(z)$ with $U(z)=\sum_{d\ge0}(1-e^{-z/2^d})$.
 5. [M20] Use Euler's identity at $x=\frac12$ to show $Q_\infty\sum_{m\ge0}2^{-m}/Q_m=1$, and verify it numerically to $4$ places.
 6. [M20] Compute $T_4$ from the first closed form of $T_n$ and check it against $T_4=\frac{35}8$ from the recurrence.
@@ -140,7 +140,7 @@ Exercises 1 and 2 are drill. Exercise 3 is the first formula of the general theo
 
 ### Lean
 
-The project states the digital search tree as `TAOCP.S6_3.Dst`, with the proof `TAOCP.S6_3.Dst.search_iff` that the search finds a key if and only if it is present, the bound `TAOCP.S6_3.Dst.cost_le` on the cost of a search by the depth plus one, and the internal path length `TAOCP.S6_3.Dst.ipl`. The radix distribution sorts of TAOCP Section 5.2.5 are in `TAOCP.S5_2_5` (`radix`, `radix_perm`), but the project has no statement about radix exchange sorting or about any average case of this section. In Mathlib the Mellin transform is `mellin`, its inversion is `mellinInv_mellin_eq`, and the gamma function has `Complex.Gamma_eq_integral` and the reflection formula `Complex.Gamma_mul_Gamma_one_sub`. The identity of Euler for $\prod_i(1-xq^i)^{-1}$ and the shift of contour are not in Mathlib in these forms.
+The project states the digital search tree as `TAOCP.S6_3.Dst`, with the proof `TAOCP.S6_3.Dst.search_iff` that the search finds a key if and only if it is present, the bound `TAOCP.S6_3.Dst.cost_le` of the number of nodes visited by a search by the length of the key plus one, and the internal path length `TAOCP.S6_3.Dst.ipl`. The radix distribution sorts of TAOCP Section 5.2.5 are in `TAOCP.S5_2_5` (`radix`, `radix_perm`), but the project has no statement about radix exchange sorting or about any average case of this section. In Mathlib the Mellin transform is `mellin`, its inversion is `mellinInv_mellin_eq`, and the gamma function has `Complex.Gamma_eq_integral` and the reflection formula `Complex.Gamma_mul_Gamma_one_sub`. The identity of Euler for $\prod_i(1-xq^i)^{-1}$ and the shift of contour are not in Mathlib in these forms.
 
 ### Notes and history
 
