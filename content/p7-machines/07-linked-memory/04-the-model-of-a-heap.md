@@ -32,7 +32,7 @@ With a heap in hand, the statement that a pointer heads a list of given items ca
 
 **Example P7.7.70.** The statement $\text{list}(20, [7, 3], h)$ does not hold, since the chain does not stop at $\Lambda$ after $12$. The statement $\text{list}(12, [3, 9], h)$ holds, with the footprint $\{12, 16\}$: a list may be a tail of a longer one.
 
-Before anything is proved about operations, the formula must say the same thing each time it is read, and it does.
+The formula is of use only if the pointer and the heap fix the items, and they do.
 
 **Theorem P7.7.71 (a pointer determines its list).** If $\text{list}(p, xs, h)$ and $\text{list}(p, ys, h)$ hold, then $xs = ys$ and the two footprints are equal.
 
@@ -48,7 +48,7 @@ A program changes the heap as it runs, so the next question is which changes a l
 
 **Example P7.7.74.** Let $h'$ be $h$ with the node $44$ changed to $(2, 16)$ and the node $12$ left as it was. The footprint of the list at $20$ is $\{20, 12, 16\}$ and $h'$ agrees with $h$ there. So $\text{list}(20, [7, 3, 9], h')$ holds. The list at $40$ has the footprint $\{40, 44\}$ and $h'$ changed the node $44$, so the list at $40$ is $\text{list}(40, [1, 2], h')$ no longer: its chain goes on to $16$.
 
-By the frame property, two lists on disjoint sets of nodes can be changed independently. The definition below gives that situation a name, and the examples after it show what happens when it fails.
+By the frame property, two lists on disjoint sets of nodes can be changed independently.
 
 **Definition P7.7.75 (separation).** Two lists $\text{list}(p, xs, h)$ and $\text{list}(r, ys, h)$ with the footprints $F$ and $G$ are *separated* if $F \cap G = \emptyset$.
 
@@ -70,7 +70,7 @@ $$h' = \bigl(h[q \mapsto (x, l)]\bigr)[a_i.\text{link} := q].$$
 
 Then (a) $\text{list}(p, [x_1, \dots, x_i, x, x_{i+1}, \dots, x_n], h')$ holds with the footprint $F \cup \{q\}$. (b) If $\text{list}(r, ys, h)$ is a list with a footprint $G$ with $G \cap F = \emptyset$, then $\text{list}(r, ys, h')$ holds. (c) The heaps $h$ and $h'$ differ only at the two addresses $q$ and $a_i$.
 
-*Proof.* The three parts are proved in the order (c), (a), (b): part (c) is immediate, part (a) checks the definition of $\text{list}$ address by address, and part (b) follows from (c) and the frame property.
+*Proof.* Part (c) is immediate, part (a) checks the definition of $\text{list}$ address by address, and part (b) follows from (c) and the frame property.
 
 (c) The extension changes the heap at $q$ only, and the link update changes it at $a_i$ only, which is in $\text{dom}(h)$.
 
@@ -90,7 +90,7 @@ Deletion is proved in the same way, with one link update and no extension.
 
 **Example P7.7.84.** In the heap $h'$ of the last insertion, delete after $a_2 = 12$, whose successor is $24$. Then $\text{LINK}_{h'}(24) = 16$, and the new link of $12$ is $16$. The list at $20$ is $[7, 3, 9]$ again, with the footprint $\{20, 12, 16\}$. The node $24$ is still in $\text{dom}(h')$ with its old content, and a program that frees it removes $24$ from the domain.
 
-**Example P7.7.85.** The hypotheses of the theorem on insertion are needed. An insertion in which the new node $q$ is already on the list breaks (a). Let $q = 16 \in \text{dom}(h)$ and insert after $a_1 = 20$: $h'(16) = (x, \text{LINK}(20)) = (x, 12)$ and $h'(20) = (7, 16)$. The chain is $20, 16, 12, 16, \dots$, a cycle. The condition $q \notin \text{dom}(h)$ cannot be dropped.
+**Example P7.7.85.** An insertion in which the new node $q$ is already on the list breaks (a). Let $q = 16 \in \text{dom}(h)$ and insert after $a_1 = 20$: $h'(16) = (x, \text{LINK}(20)) = (x, 12)$ and $h'(20) = (7, 16)$. The chain is $20, 16, 12, 16, \dots$, a cycle. The condition $q \notin \text{dom}(h)$ cannot be dropped.
 
 ### Examples
 

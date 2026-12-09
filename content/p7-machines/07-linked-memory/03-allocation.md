@@ -57,7 +57,7 @@ The time of ALLOC is $2 + 1 + 2 + 2 = 7u$ and the time of FREE is $2 + 2 + 2 = 6
 
 **Theorem P7.7.54 (last in, first out).** If free($x$) is followed at once by an allocation, the allocation returns $x$. In general, the available space list behaves like a stack: the allocation pops it and free pushes it.
 
-*Proof.* Free followed by allocation undoes itself, because the two operations are inverse at the front of the list. After free($x$), $\text{AVAIL} = x$ by the last line of free. The allocation returns $\text{AVAIL} = x$ and sets $\text{AVAIL} = \text{LINK}(x)$, which is the old $\text{AVAIL}$ by the first line of free. So the list is the same as before the free. $\square$
+*Proof.* Allocation undoes free at the front of the list. After free($x$), $\text{AVAIL} = x$ by the last line of free. The allocation returns $\text{AVAIL} = x$ and sets $\text{AVAIL} = \text{LINK}(x)$, which is the old $\text{AVAIL}$ by the first line of free. So the list is the same as before the free. $\square$
 
 **Example P7.7.55.** This is the case of the example above: free($4$) then allocate returns $4$ and the list $8, 10, 12$ is back.
 
@@ -71,7 +71,7 @@ A stack of free nodes is useful only if it stays a proper list whose length can 
 
 **Example P7.7.58.** If the program frees a node twice, the rule of use is broken and the theorem does not apply. Free($4$) twice in a row: the first call gives $\text{LINK}(4) = 8$ and $\text{AVAIL} = 4$. The second call gives $\text{LINK}(4) = \text{AVAIL} = 4$ and $\text{AVAIL} = 4$. The node $4$ links to itself, and the nodes $8, 10, 12$ are lost.
 
-The theorem speaks only of the free nodes, and the two classic errors occur among the nodes in use. One loses a node, the other keeps a pointer to a node that is no longer the program's.
+The theorem speaks only of the free nodes, and the two classic errors occur among the nodes in use.
 
 **Definition P7.7.59 (lost node and dangling pointer).** A node is *lost*, or *garbage*, if it is not free and no pointer that the program holds reaches it by a chain. A pointer is *dangling* if it points to a free node.
 
@@ -79,9 +79,9 @@ The theorem speaks only of the free nodes, and the two classic errors occur amon
 
 **Example P7.7.61.** The program allocates the node $4$ and copies the pointer: $v \leftarrow 4$, $w \leftarrow 4$. It calls free($v$). The pointer $w$ is now dangling. The next allocation returns $4$ for another use, and a write through $w$ changes the data of that other use.
 
-The initial linking of the $N$ nodes costs $N$ writes, 
+The initial linking of the $N$ nodes costs $N$ writes, and a program can avoid it by handing out the nodes that were never used in the order of their addresses.
 
-**Algorithm P7.7.62 (the lazy pool).** A program can avoid this cost. It keeps a variable $\text{POOLMAX}$ with the address of the first node that was never used, and the available space list holds only the nodes that were freed.
+**Algorithm P7.7.62 (the lazy pool).** The program keeps a variable $\text{POOLMAX}$ with the address of the first node that was never used, and the available space list holds only the nodes that were freed.
 
 ```
 allocate:
@@ -121,7 +121,7 @@ The count of free nodes is $6 - 4 + 3 = 5$ at the end, as the theorem says, with
 
 ### Exercises
 
-Start with the hand computations, Exercises 1, 2, 4, 7, 10 and 11; Exercises 7, 10 and 11 show the errors of a program at work. Exercises 3, 5, 6 and 12 test the proofs, Exercises 8, 9 and 13 ask what a program may assume about the order of the available list, and Exercises 14 to 16 lead to costs.
+Start with the hand computations, Exercises 1, 2, 4, 7, 10 and 11; the last three show the errors of a program at work. Exercises 3, 5, 6 and 12 test the proofs, Exercises 8, 9 and 13 ask what a program may assume about the order of the available list, and Exercises 14 to 16 lead to costs.
 
 1. [10] Give the available space list of the pool $2, 4, 6, 8, 10, 12$ after four allocations.
 2. [10] Run the sequence allocate, allocate, free(first), allocate on the pool of six nodes. Give the three results and the list after each step.

@@ -28,7 +28,7 @@ where $[x|*]$ is a node with $\text{INFO} = x$ and the arrow is the link.
 
 **Example P7.7.21.** The empty list has $\text{head} = \Lambda$. A list of one node has a node whose link is $\Lambda$.
 
-The first operation is insertion after a given node. It has to do two things, point the new node at the rest of the list and point the old node at the new one, and the order of the two matters.
+The first operation is insertion after a given node, and already here the order of two assignments decides whether the list survives.
 
 **Algorithm P7.7.22 (insert after).** Input: a node $p$ of a singly linked list, a fresh node $q$ and an item $x$. Output: the list with $x$ inserted after $p$.
 
@@ -59,7 +59,7 @@ LINK(p) <- LINK(r)
 
 **Theorem P7.7.27 (deletion is correct).** Let the list have the nodes $a_1, \dots, a_n$, and let $p = a_i$ with $1 \le i < n$. After the algorithm the list has the nodes $a_1, \dots, a_i, a_{i+2}, \dots, a_n$, and $r = a_{i+1}$ is in no chain from $\text{head}$. The cost is $2$ reads and $1$ write.
 
-*Proof.* One assignment makes $a_i$ skip $a_{i+1}$. The first line gives $r = a_{i+1}$, and $\text{LINK}(r) = a_{i+2}$ (or $\Lambda$). The second line sets $\text{LINK}(a_i) = a_{i+2}$. The chain from $\text{head}$ now goes from $a_i$ to $a_{i+2}$, so $a_{i+1}$ is skipped. No other link changed. The node $a_{i+1}$ can still be reached from outside only if some other list shares it, so the claim assumes a list with no sharing, in the sense of Section 1. $\square$
+*Proof.* One assignment makes $a_i$ skip $a_{i+1}$. The first line gives $r = a_{i+1}$, and $\text{LINK}(r) = a_{i+2}$ (or $\Lambda$). The second line sets $\text{LINK}(a_i) = a_{i+2}$. The chain from $\text{head}$ now goes from $a_i$ to $a_{i+2}$, and no other link changed, so the chain is $a_1, \dots, a_i, a_{i+2}, \dots, a_n$. The nodes of a proper list are distinct, so $a_{i+1}$ is not among them and is in no chain from $\text{head}$. The two reads are $\text{LINK}(p)$ and $\text{LINK}(r)$, and the one write is the second line. Another list could still reach $a_{i+1}$ only by sharing it, in the sense of Section 1, and the node is free to use again only when there is no such sharing. $\square$
 
 **Example P7.7.28.** From the list $20, 24, 12, 16$ of the last example, delete after $p = 20$. Then $r = 24$ and $\text{LINK}(20) \leftarrow \text{LINK}(24) = 12$. The chain is $20, 12, 16$ again, and $24$ is free.
 
@@ -108,7 +108,7 @@ t -> [a_n] -> [a_1] -> [a_2] -> ... -> [a_n]   (back to the start)
 
 **Example P7.7.36.** A circular list of one node has $\text{LINK}(a) = a$ and $t = a$.
 
-Insertion at the front is the same two assignments as insertion after $t$, and insertion at the back differs from it only in moving $t$. Joining two circular lists takes four assignments and no walk.
+From $t$ both ends are one link away, so insertion at either end and the join of two lists need no walk.
 
 **Algorithm P7.7.37 (circular insertion and splice).** To insert a fresh node $q$ at the *front* of the circular list with the last node $t \ne \Lambda$:
 
@@ -136,7 +136,7 @@ t <- t2
 
 **Example P7.7.40.** The splice of a list with itself does nothing useful. Take $t_1 = t_2 = 34$: $u = 30$, then $\text{LINK}(34) \leftarrow \text{LINK}(34) = 30$, then $\text{LINK}(34) \leftarrow u = 30$, and no link changed. The theorem needs two lists with no node in common.
 
-Deleting a node $x$ from a singly linked list needs the node before $x$; if each node also links to its predecessor, $x$ alone suffices. A header node keeps the ends of the list from being special cases. The price of the second link is a new rule to keep, the double link law, which every operation must respect.
+Deleting a node $x$ from a singly linked list needs the node before $x$; if each node also links to its predecessor, $x$ alone suffices. A header node keeps the ends of the list from being special cases.
 
 **Definition P7.7.41 (doubly linked list).** A *doubly linked list* has nodes with two links, $\text{LLINK}$ and $\text{RLINK}$. A *header node* $h$ is a node without an item. The list with the nodes $a_1, \dots, a_n$ and the header $h$ is *circular and doubly linked* if $\text{RLINK}(h) = a_1$, $\text{RLINK}(a_i) = a_{i+1}$, $\text{RLINK}(a_n) = h$ and $\text{LLINK}$ is the reverse: $\text{LLINK}(h) = a_n$, $\text{LLINK}(a_{i+1}) = a_i$, $\text{LLINK}(a_1) = h$. The *double link law* is: for every node $x$ of the list, $\text{LLINK}(\text{RLINK}(x)) = x$ and $\text{RLINK}(\text{LLINK}(x)) = x$. The empty list has $\text{RLINK}(h) = \text{LLINK}(h) = h$.
 
@@ -177,8 +177,6 @@ For the deletion let $l = \text{LLINK}(x)$ and $r = \text{RLINK}(x)$. By the law
 **Example P7.7.47.** Delete $x = 56$ from this list: $\text{RLINK}(\text{LLINK}(56)) = \text{RLINK}(52) \leftarrow \text{RLINK}(56) = 54$ and $\text{LLINK}(54) \leftarrow \text{LLINK}(56) = 52$. The list is $52, 54$ again. Only $x$ was needed, not the list head, so the deletion costs the same for each position.
 
 ### Examples
-
-The examples below show two failures that the order of assignments excludes, the cost of the reversal, and a use of the circular list.
 
 **Insertion and the order of lines.** Let $p = 20$ in the list $20, 12, 16$ and apply the insertion with the two lines exchanged: $\text{LINK}(20) \leftarrow q = 24$ first and then $\text{LINK}(24) \leftarrow \text{LINK}(20)$. The second copy reads the new value, so $\text{LINK}(24) = 24$. The node $24$ is a cycle of one, and the nodes $12$ and $16$ are lost, since no pointer reaches them.
 

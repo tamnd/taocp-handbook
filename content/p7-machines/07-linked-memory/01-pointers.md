@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A machine word holds a number, and a program may read that number as a quantity or as the address of another word. The second reading is the origin of every linked structure, and it needs a precise vocabulary: the pointer, the null pointer, the node and the list. A program that follows links may never stop, so the question that matters most is what a chain of links can look like in a finite memory; the answer is Theorem P7.7.12. A pointer must be a number that a program can test, so that it can tell a link that leads somewhere from one that ends the chain.
+A machine word holds a number, and a program may read that number as a quantity or as the address of another word. The second reading is the origin of every linked structure, and it needs a precise vocabulary: the pointer, the null pointer, the node and the list. A program that follows links may never stop, so the question that matters most is what a chain of links can look like in a finite memory; the answer is Theorem P7.7.12.
 
 **Definition P7.7.1 (memory and pointer).** A *memory* of this chapter is a map $M$ from the addresses $1, 2, \dots, m$ to integers. The number $0$ is not an address. A *pointer* is an integer $p$ with $0 \le p \le m$. If $p \ge 1$ the pointer *points to* the word $M[p]$. The pointer $0$ is the *null pointer*, written $\Lambda$, and it points to no word. A program must never read or write $M[\Lambda]$.
 
@@ -38,7 +38,7 @@ Two nodes that share a word would corrupt each other, and a one-line lemma tests
 
 **Example P7.7.8.** Two nodes of size $2$ at $20$ and $21$ share the word $M[21]$, since $21 - 20 = 1 < 2$. The nodes at $20$ and $22$ share nothing. A pool of nodes of size $k$ that starts at the address $s$ therefore uses the addresses $s, s + k, s + 2k, \dots$ as node addresses, so that no two nodes overlap.
 
-Following links is what a program does with them, and the definition names what that produces.
+A program uses a link by following it, and following links over and over gives a chain.
 
 **Definition P7.7.9 (chain and list).** Let $p_0$ be a pointer. The *chain* from $p_0$ is the sequence $p_0, p_1, p_2, \dots$ with $p_{i+1} = \text{LINK}(p_i)$, which stops at the first $p_i = \Lambda$. A chain that has a stop is a *proper list*. Its *length* is the number $n$ of pointers before the stop, and its *items* are $\text{INFO}(p_0), \dots, \text{INFO}(p_{n-1})$. A proper list of length $0$ is the *empty list*, and its pointer is $\Lambda$.
 
@@ -50,7 +50,7 @@ The chain from $30$ runs for ever by going round a cycle. In a finite memory tha
 
 **Theorem P7.7.12 (the shape of a chain).** Let the memory have $N$ node addresses, and let every non-null $p_i$ of the chain $p_0, p_1, \dots$ be a node address. Then one of two cases holds. (a) Some $p_i$ with $i \le N$ is $\Lambda$. The chain is then a proper list of length at most $N$, and its pointers are distinct. (b) There are indices $i < j \le N$ with $p_i = p_j$. The chain is then periodic from $i$ on, $p_{i+t} = p_{j+t}$ for every $t \ge 0$, and it never reaches $\Lambda$.
 
-The proof rests on two facts: the next pointer depends only on the present one, so a repeated pointer repeats everything after it, and $N+1$ pointers cannot all differ when there are only $N$ node addresses. It goes in three steps.
+The proof rests on two facts: the next pointer depends only on the present one, so a repeated pointer repeats everything after it, and $N+1$ pointers cannot all differ when there are only $N$ node addresses.
 
 *Proof.* Step 1, a repeat gives a period. If $p_s = p_t$ with $s < t$, then $p_{s+1} = \text{LINK}(p_s) = \text{LINK}(p_t) = p_{t+1}$, and by induction on $u$, $p_{s+u} = p_{t+u}$ for all $u \ge 0$.
 
