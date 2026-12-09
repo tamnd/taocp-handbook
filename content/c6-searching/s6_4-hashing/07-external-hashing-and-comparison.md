@@ -106,9 +106,9 @@ Each step costs one bucket read, and the mean costs are those of the stationary 
 
 Node: 6.4-def-compare · Lean: not yet stated
 
-The conventions differ by one probe for the separate chaining column, so it is compared with the others by adding the one probe at the head. Brent's rule has no exact formula, so its column comes from the simulation of the previous file: the mean over $100000$ random tables of $M=1009$ cells at the same load factors, with standard error at most $0.0002$. The columns follow, with $\alpha=N/M$.
+The conventions differ by one probe for the separate chaining column, so it is compared with the others by adding the one probe at the head. Brent's rule has no exact formula, so its column comes from the random tables of the previous file: the mean over $100000$ random tables of $M=1009$ cells at the same load factors, with standard error at most $0.0002$. The columns follow, with $\alpha=N/M$.
 
-| $N$ | separate $C$ | separate $C'$ | coalesced $C$ | coalesced $C'$ | linear $C$ | linear $C'$ | uniform $C$ | uniform $C'$ | Brent $C$ (simulated) |
+| $N$ | separate $C$ | separate $C'$ | coalesced $C$ | coalesced $C'$ | linear $C$ | linear $C'$ | uniform $C$ | uniform $C'$ | Brent $C$ (sample) |
 |---|---|---|---|---|---|---|---|---|---|
 | 500 | 1.2495 | 0.500 | 1.3036 | 1.1789 | 1.4960 | 2.4882 | 1.3847 | 1.9980 | 1.2854 |
 | 800 | 1.3995 | 0.800 | 1.5662 | 1.5863 | 2.9414 | 12.3236 | 2.0063 | 4.9801 | 1.5975 |

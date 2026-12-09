@@ -184,9 +184,9 @@ Node: 6.4-(28) · Lean: not yet stated
 
 The derivation is in the book, and the numbers below test the formulas. A key that finds a key with the same $h_1$ on its way follows the same path, so the keys with the same $h_1$ form a train along one sequence. This is the secondary clustering. It is weaker than the primary clustering of linear probing, where keys with different $h_1$ also join.
 
-For small tables the costs can be listed exactly over all the functions $h_2$ of $h_1$, each function equally likely. For $M=7$ the exact costs of the insertion of the key number $N+1$ are $1,\ 8/7,\ 397/294,\ 6809/4116=1.65428$ for $N=0,\ldots,3$, against $1.60091$ for independent $h_2$ and $1.60000$ for uniform probing. For $M=5$ the values are $1,\ 6/5,\ 153/100,\ 4179/2000=2.0895$, against $2$ for independent $h_2$. For large tables only simulation is practical. The next table is a simulation with $M=10007$ (a prime) and $4000$ random tables for each model; in each table $N=\alpha M$ keys were inserted, $C$ is the mean cost of their insertions and $C'$ the mean cost of $2000$ unsuccessful searches with random hash values. The standard errors are at most $0.0006$ for $C$ and at most $0.004$ for $C'$, and the formula stands next to each simulated value.
+For small tables the costs can be listed exactly over all the functions $h_2$ of $h_1$, each function equally likely. For $M=7$ the exact costs of the insertion of the key number $N+1$ are $1,\ 8/7,\ 397/294,\ 6809/4116=1.65428$ for $N=0,\ldots,3$, against $1.60091$ for independent $h_2$ and $1.60000$ for uniform probing. For $M=5$ the values are $1,\ 6/5,\ 153/100,\ 4179/2000=2.0895$, against $2$ for independent $h_2$. For large tables only a random sample is practical. The next table comes from $4000$ random tables for each model, with $M=10007$ (a prime); in each table $N=\alpha M$ keys were inserted, $C$ is the mean cost of their insertions and $C'$ the mean cost of $2000$ unsuccessful searches with random hash values. The standard errors are at most $0.0006$ for $C$ and at most $0.004$ for $C'$, and the formula stands next to each sample value.
 
-| $\alpha$ | model | $C'$ simulated | $C'$ formula | $C$ simulated | $C$ formula |
+| $\alpha$ | model | $C'$ sample | $C'$ formula | $C$ sample | $C$ formula |
 |---|---|---|---|---|---|
 | 0.5 | independent $h_2$ | 1.9993 | 2.0000 | 1.3865 | 1.3863 |
 | 0.5 | $h_2$ from $h_1$ | 2.1927 | 2.1931 | 1.4431 | 1.4431 |
@@ -195,7 +195,7 @@ For small tables the costs can be listed exactly over all the functions $h_2$ of
 | 0.9 | independent $h_2$ | 9.9855 | 10.0000 | 2.5575 | 2.5584 |
 | 0.9 | $h_2$ from $h_1$ | 11.3885 | 11.4026 | 2.8509 | 2.8526 |
 
-The formulas are limits as $M\to\infty$, and the simulated values agree with them to within $0.015$; the largest gap, at $\alpha=0.9$ with independent $h_2$, is the finite size of the table, since the exact uniform value for $M=10007$ and $N=9006$ is $10008/1002=9.988$. Agreement of this kind supports the formulas but does not prove them. The secondary clustering is plain to see: at $\alpha=0.9$ a failure costs about $11.4$ probes instead of $10$.
+The formulas are limits as $M\to\infty$, and the sample values agree with them to within $0.015$; the largest gap, at $\alpha=0.9$ with independent $h_2$, is the finite size of the table, since the exact uniform value for $M=10007$ and $N=9006$ is $10008/1002=9.988$. Agreement of this kind supports the formulas but does not prove them. The secondary clustering is plain to see: at $\alpha=0.9$ a failure costs about $11.4$ probes instead of $10$.
 
 ### The exercises
 
