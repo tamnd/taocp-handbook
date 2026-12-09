@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Changed
 - P5 Chapter 3, Euler-Maclaurin summation, is rewritten in the voice of a mathematics text.
+- P4 Chapter 4, Generating functions in probability, and its solutions are rewritten in the voice of a mathematics text.
 
 ## v0.0.19 - 2026-12-09
 

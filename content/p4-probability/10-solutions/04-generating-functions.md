@@ -46,7 +46,7 @@ reviewed_by: []
 
 **Exercise 4.2-9.** Splitting off one factor gives the recurrence. Let $P_n(z) = z (z + 1) \cdots (z + n - 1) = n! \, G_{L_n}(z) = \sum_k {n \brack k} z^k$. Then $P_{n+1}(z) = (z + n) P_n(z)$. The coefficient of $z^k$ on the left is ${n+1 \brack k}$, and on the right it is ${n \brack k-1} + n {n \brack k}$. This is the recurrence. At $z = 1$, $\sum_k {n \brack k} = P_n(1) = 1 \cdot 2 \cdots n = n!$.
 
-**Exercise 4.2-10.** For $n = 9$ the mean is $\frac{9 \cdot 8}{4} = 18$ and the variance is $\frac{9 \cdot 8 \cdot 23}{72} = 23$. The number of permutations with $18$ inversions is the coefficient of $z^{18}$ in $\prod_{k=1}^{9} (1 + z + \cdots + z^{k-1})$, which is $29228$ (the product of the nine factors, expanded by the same window sums as in Exercise 4.2-3). The probability is $\frac{29228}{362880} = \frac{7307}{90720} = 0.0805$.
+**Exercise 4.2-10.** The mean and the variance come from Theorem P4.4.34, and the probability needs one coefficient of the product. For $n = 9$ the mean is $\frac{9 \cdot 8}{4} = 18$ and the variance is $\frac{9 \cdot 8 \cdot 23}{72} = 23$. The number of permutations with $18$ inversions is the coefficient of $z^{18}$ in $\prod_{k=1}^{9} (1 + z + \cdots + z^{k-1})$, which is $29228$ (the product of the nine factors, expanded by the same window sums as in Exercise 4.2-3). The probability is $\frac{29228}{362880} = \frac{7307}{90720} = 0.0805$.
 
 ### Section 4.3: Random sums and branching
 
@@ -82,7 +82,7 @@ reviewed_by: []
 
 **Exercise 4.4-5.** Symmetry between heads and tails settles the race. Exchanging $\mathsf H$ and $\mathsf T$ in every toss maps the sequences of tosses one to one and keeps the probabilities. It maps the sequences in which $A$ occurs first to the sequences in which $B$ occurs first. So $p_A = p_B$, and $p_A + p_B = 1$ since the race ends with probability $1$ (Section 4.4). Hence $p_A = p_B = \frac12$. For $A = \mathsf{HHT}$ and $B = \mathsf{TTH}$: $c_{AA} = c_{BB} = 1$, and $c_{AB} = c_{BA} = \frac14$ (the single tail letter matches the single head letter). The mean is $8 \left(\frac12 \cdot 1 + \frac12 \cdot \frac14\right) = 5$.
 
-**Exercise 4.4-6.** Here $c_A = 1$ and $Q_A(z) = \frac{z^2/4}{1 - z + z^2/4} = \frac{z^2}{(2 - z)^2} = \left(\frac{z}{2 - z}\right)^2$. This is the square of the series of a geometric law with parameter $\frac12$. So $T_A$ is the sum of two independent geometric variables, each with the mean $2$ and the variance $2$. The mean is $4$, which agrees with $2^2 c_A(\frac12)$, and the variance is $4$. Summing the exact probabilities over the first $600$ tosses gives the same mean and variance.
+**Exercise 4.4-6.** Here $c_A = 1$ and $Q_A(z) = \frac{z^2/4}{1 - z + z^2/4} = \frac{z^2}{(2 - z)^2} = \left(\frac{z}{2 - z}\right)^2$. This is the square of the series of a geometric law with parameter $\frac12$. So $T_A$ is the sum of two independent geometric variables, each with the mean $2$ and the variance $2$. The mean is $4$, which agrees with $2^2 c_A(\frac12)$, and the variance is $4$.
 
 **Exercise 4.4-7.** Let $r = \lfloor n/m \rfloor$. The tosses $1, \dots, rm$ form $r$ disjoint blocks of $m$ tosses. If $T_A > n$, no block equals $A$, since a block equal to $A$ is an occurrence that ends at a toss at most $rm \le n$. The blocks are independent and each equals $A$ with probability $2^{-m}$. So $P_n \le (1 - 2^{-m})^{r}$.
 
@@ -114,6 +114,6 @@ By the theorem, $p_A = \frac12$ exactly when $c_{AA} - c_{AB} = c_{BB} - c_{BA}$
 | THH, THT | 4 | 5 |
 | TTH, TTT | 4 | 7 |
 
-The difference is in quarters.
+The common difference is counted in quarters, so that the entries of the table are integers.
 
 **Exercise 4.4-9.** By the theorem $\mathrm{E}[T_A] = \sum 2^{m - j}$ over the shifts $j$ with a matching tail, and $0 \le j \le m - 1$. Every exponent $m - j$ is at least $1$, so every term is an even integer.
