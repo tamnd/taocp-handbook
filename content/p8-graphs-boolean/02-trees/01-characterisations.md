@@ -20,9 +20,9 @@ A tree is a connected graph without a cycle, and a count of edges can replace ei
 
 Lean: Mathlib `SimpleGraph.IsAcyclic` and `SimpleGraph.IsTree` (defined in Mathlib).
 
-**Example P8.2.2.** The path $P_5$ with the edges $12, 23, 34, 45$ is a tree. Its leaves are $1$ and $5$. The star $K_{1,4}$ with centre $0$ and the edges $01, 02, 03, 04$ is a tree with four leaves.
+**Example P8.2.2.** The path $P_5$ with edges $12, 23, 34, 45$ is a tree. Its leaves are $1$ and $5$. The star $K_{1,4}$ with centre $0$ and edges $01, 02, 03, 04$ is a tree with four leaves.
 
-**Example P8.2.3.** The cycle $C_4$ is connected but has a cycle, so it is not a tree. The graph on $\{1, \dots, 5\}$ with the edges $12, 23, 45$ has no cycle, so it is a forest, but $\{1, 2, 3\}$ and $\{4, 5\}$ are its two components, so it is not a tree.
+**Example P8.2.3.** The cycle $C_4$ is connected but has a cycle, so it is not a tree. The graph on $\{1, \dots, 5\}$ with edges $12, 23, 45$ has no cycle, so it is a forest, but $\{1, 2, 3\}$ and $\{4, 5\}$ are its two components, so it is not a tree.
 
 The tree $T$ below on eight vertices returns in every section of this chapter.
 
@@ -117,7 +117,7 @@ Lean: Mathlib `SimpleGraph.dist` and `SimpleGraph.diam`; the eccentricity and th
 
 **Example P8.2.12.** In the path $P_5$ the eccentricities of $1, \dots, 5$ are $4, 3, 2, 3, 4$. The centre is $\{3\}$ and the radius is $2$.
 
-**Example P8.2.13.** In $P_6$ with the vertices $1, \dots, 6$ the eccentricities are $5, 4, 3, 3, 4, 5$. The centre is $\{3, 4\}$, two adjacent vertices.
+**Example P8.2.13.** In $P_6$ with vertices $1, \dots, 6$ the eccentricities are $5, 4, 3, 3, 4, 5$. The centre is $\{3, 4\}$, two adjacent vertices.
 
 **Theorem P8.2.14 (Jordan).** The centre of a tree is a single vertex or two adjacent vertices.
 
@@ -137,7 +137,7 @@ Finally, no leaf is in the centre. A leaf $\ell$ of $T$ with neighbour $p$ has $
 
 ### Examples
 
-**Example P8.2.17.** Listing all trees on $n$ labelled vertices and sorting them into isomorphism classes gives $1, 1, 1, 2, 3, 6, 11$ classes for $n = 1, \dots, 7$. For $n = 5$ the three classes are the path, the star and the tree with the degrees $(3, 2, 1, 1, 1)$. For $n = 6$ the six classes have the degree sequences $(2,2,2,2,1,1)$, $(3,2,2,1,1,1)$ twice, $(3,3,1,1,1,1)$, $(4,2,1,1,1,1)$ and $(5,1,1,1,1,1)$.
+**Example P8.2.17.** Listing all trees on $n$ labelled vertices and sorting them into isomorphism classes gives $1, 1, 1, 2, 3, 6, 11$ classes for $n = 1, \dots, 7$. For $n = 5$ the three classes are the path, the star and the tree with degrees $(3, 2, 1, 1, 1)$. For $n = 6$ the six classes have the degree sequences $(2,2,2,2,1,1)$, $(3,2,2,1,1,1)$ twice, $(3,3,1,1,1,1)$, $(4,2,1,1,1,1)$ and $(5,1,1,1,1,1)$.
 
 **Example P8.2.18.** A connected graph with $n$ vertices and $n$ edges has exactly one cycle; Exercise 2.1-8 asks for a proof. The triangle with a pendant edge, which has $4$ vertices and $4$ edges, is an example.
 

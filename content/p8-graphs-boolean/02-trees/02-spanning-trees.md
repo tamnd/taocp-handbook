@@ -20,7 +20,7 @@ A spanning tree of a graph is a tree that uses all vertices and some of the edge
 
 Lean: the spanning tree is not defined in Mathlib in this form. Mathlib has `SimpleGraph.IsTree` for the tree itself.
 
-**Example P8.2.20.** The cycle $C_4$ with the vertices $1, 2, 3, 4$ has $4$ spanning trees, one for each deleted edge. The graph $D = K_4 - \{34\}$ has the edges $12, 13, 14, 23, 24$. A spanning tree has $3$ edges, so it is a $3$-subset of the $5$ edges, and the only subsets that are not trees are the two triangles $\{12, 13, 23\}$ and $\{12, 14, 24\}$. So $\tau(D) = \binom{5}{3} - 2 = 8$.
+**Example P8.2.20.** The cycle $C_4$ with vertices $1, 2, 3, 4$ has $4$ spanning trees, one for each deleted edge. The graph $D = K_4 - \{34\}$ has edges $12, 13, 14, 23, 24$. A spanning tree has $3$ edges, so it is a $3$-subset of the $5$ edges, and the only subsets that are not trees are the two triangles $\{12, 13, 23\}$ and $\{12, 14, 24\}$. So $\tau(D) = \binom{5}{3} - 2 = 8$.
 
 **Example P8.2.21.** The star $K_{1,4}$ has one spanning tree, itself. A tree has $\tau = 1$. A disconnected graph has no spanning tree, and $\tau = 0$.
 
@@ -62,7 +62,7 @@ Conversely, let $S$ be a spanning tree of $G / e$. Then $S + e$ is a subgraph of
 
 **Example P8.2.29.** For $C_4$ with $e = 12$: $C_4 - e$ is a path with $\tau = 1$, and $C_4 / e$ is a triangle with $\tau = 3$. So $\tau(C_4) = 4$.
 
-**Example P8.2.30.** For $K_4$ with $e = 34$: $K_4 - e = D$ has $\tau = 8$, and $K_4 / e$ has the vertices $1, 2, w$ with the edge $12$ and the double edges $1w$ and $2w$. A spanning tree has $2$ of these $5$ edges. The pairs that are not trees are the two pairs of parallel edges, so $\tau(K_4 / e) = \binom{5}{2} - 2 = 8$. So $\tau(K_4) = 16$.
+**Example P8.2.30.** For $K_4$ with $e = 34$: $K_4 - e = D$ has $\tau = 8$, and $K_4 / e$ has vertices $1, 2, w$ with the edge $12$ and the double edges $1w$ and $2w$. A spanning tree has $2$ of these $5$ edges. The pairs that are not trees are the two pairs of parallel edges, so $\tau(K_4 / e) = \binom{5}{2} - 2 = 8$. So $\tau(K_4) = 16$.
 
 ### Proof
 
@@ -72,7 +72,7 @@ Now let each edge carry a number, its weight. The weight of a subgraph is the su
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The idea is to swap $e$ into a minimum spanning tree that lacks it, at no extra cost. Let $T$ be a minimum spanning tree with $F \subseteq T$. If $e \in T$ the claim holds. Otherwise $T + e$ has a cycle $Z$ through $e$. The cycle crosses between $S$ and its complement at $e$, so it crosses at a second edge $f$, and $f \in T$. Since $f$ crosses, $f \notin F$, and $w(f) \ge w(e)$ by the choice of $e$. The graph $T - f + e$ is a spanning tree, as in the exchange theorem, and its weight is $w(T) - w(f) + w(e) \le w(T)$. So it is a minimum spanning tree, and it contains $F \cup \{e\}$. $\square$
+*Proof.* Swap $e$ into a minimum spanning tree that lacks it, at no extra cost. Let $T$ be a minimum spanning tree with $F \subseteq T$. If $e \in T$ the claim holds. Otherwise $T + e$ has a cycle $Z$ through $e$. The cycle crosses between $S$ and its complement at $e$, so it crosses at a second edge $f$, and $f \in T$. Since $f$ crosses, $f \notin F$, and $w(f) \ge w(e)$ by the choice of $e$. The graph $T - f + e$ is a spanning tree, as in the exchange theorem, and its weight is $w(T) - w(f) + w(e) \le w(T)$. So it is a minimum spanning tree, and it contains $F \cup \{e\}$. $\square$
 
 **Example P8.2.32.** Let $G$ be a triangle with $w(12) = 1$, $w(23) = 2$, $w(13) = 3$. Take $F = \emptyset$ and $S = \{1\}$. The edges that leave $S$ are $12$ and $13$, and the lightest is $12$. So $12$ lies in a minimum spanning tree, and indeed $\{12, 23\}$ with weight $3$ is the only one.
 

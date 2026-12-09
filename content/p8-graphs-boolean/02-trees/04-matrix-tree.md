@@ -24,7 +24,7 @@ Lean: Mathlib `SimpleGraph.lapMatrix` is the Laplacian of a simple graph; the de
 $$L = \begin{pmatrix} 2 & -1 & -1 \\ -1 & 2 & -1 \\ -1 & -1 & 2 \end{pmatrix}.$$
 Each row and each column sums to $0$.
 
-**Example P8.2.60.** The graph $D = K_4 - \{34\}$ of Section 2.2 with the edges $12, 13, 14, 23, 24$ has the degrees $3, 3, 2, 2$ and
+**Example P8.2.60.** The graph $D = K_4 - \{34\}$ of Section 2.2 with edges $12, 13, 14, 23, 24$ has degrees $3, 3, 2, 2$ and
 $$L = \begin{pmatrix} 3 & -1 & -1 & -1 \\ -1 & 3 & -1 & -1 \\ -1 & -1 & 2 & 0 \\ -1 & -1 & 0 & 2 \end{pmatrix}.$$
 
 To see why the Laplacian knows about trees, factor it through a matrix that records which edge meets which vertex.
@@ -33,10 +33,10 @@ To see why the Laplacian knows about trees, factor it through a matrix that reco
 
 Lean: Mathlib `SimpleGraph.incMatrix` is the unoriented incidence matrix; the oriented form is not defined in Mathlib.
 
-**Example P8.2.62.** For the triangle $K_3$ with the edges $e_1 = (1 \to 2)$, $e_2 = (1 \to 3)$, $e_3 = (2 \to 3)$,
+**Example P8.2.62.** For the triangle $K_3$ with edges $e_1 = (1 \to 2)$, $e_2 = (1 \to 3)$, $e_3 = (2 \to 3)$,
 $$N = \begin{pmatrix} 1 & 1 & 0 \\ -1 & 0 & 1 \\ 0 & -1 & -1 \end{pmatrix}.$$
 
-**Example P8.2.63.** For the path $1 - 2 - 3$ with $e_1 = (1 \to 2)$ and $e_2 = (2 \to 3)$, $N$ has the rows $(1, 0)$, $(-1, 1)$, $(0, -1)$.
+**Example P8.2.63.** For the path $1 - 2 - 3$ with $e_1 = (1 \to 2)$ and $e_2 = (2 \to 3)$, $N$ has rows $(1, 0)$, $(-1, 1)$, $(0, -1)$.
 
 **Lemma P8.2.64.** $L = N N^{T}$ for each orientation.
 
@@ -79,7 +79,7 @@ Now suppose that $F$ is a spanning tree. Induction on $n$. For $n = 1$ the matri
 
 **Example P8.2.70.** For $K_3$ and $r = 3$, delete the row $3$ of the $N$ of Example P8.2.62 and take the columns $\{e_1, e_2\}$, a spanning tree: $\det\begin{pmatrix}1&1\\-1&0\end{pmatrix} = 1$. The columns $\{e_1, e_3\}$ give $\det\begin{pmatrix}1&0\\-1&1\end{pmatrix} = 1$, and $\{e_2, e_3\}$ gives $\det\begin{pmatrix}1&0\\0&1\end{pmatrix} = 1$. All three pairs are spanning trees of the triangle.
 
-**Example P8.2.71.** For the other case, take the graph with the edges $e_1 = (1 \to 2)$ and $e_2 = (1 \to 2)$ in parallel, and a third vertex $3$ joined by $e_3 = (2 \to 3)$, with $r = 3$. The set $F = \{e_1, e_2\}$ is not a tree. The matrix $N_3[F]$ has the rows $(1, 1)$ and $(-1, -1)$ and the determinant $0$.
+**Example P8.2.71.** For the other case, take the graph with edges $e_1 = (1 \to 2)$ and $e_2 = (1 \to 2)$ in parallel, and a third vertex $3$ joined by $e_3 = (2 \to 3)$, with $r = 3$. The set $F = \{e_1, e_2\}$ is not a tree. The matrix $N_3[F]$ has rows $(1, 1)$ and $(-1, -1)$ and the determinant $0$.
 
 The three ingredients now combine.
 
@@ -87,7 +87,7 @@ The three ingredients now combine.
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The idea is to write $L_r$ as $N_rN_r^T$ and to apply Cauchy and Binet, so that each term is the square of a minor that is $\pm 1$ or $0$. Orient the edges. By Lemma P8.2.64, $L_r = N_r N_r^T$, since deleting the row and the column $r$ of $NN^T$ gives the product of $N_r$ and its transpose. Apply Theorem P8.2.66 with $k = n - 1$:
+*Proof.* Write $L_r$ as $N_rN_r^T$ and apply Cauchy and Binet, so that each term is the square of a minor that is $\pm 1$ or $0$. Orient the edges. By Lemma P8.2.64, $L_r = N_r N_r^T$, since deleting the row and the column $r$ of $NN^T$ gives the product of $N_r$ and its transpose. Apply Theorem P8.2.66 with $k = n - 1$:
 $$\det L_r = \sum_{|F| = n-1} \det N_r[F] \det\bigl(N_r[F]^T\bigr) = \sum_F \bigl(\det N_r[F]\bigr)^2.$$
 By Lemma P8.2.69 each term is $1$ if $F$ is a spanning tree and $0$ otherwise. So the sum is $\tau(G)$. If $m < n - 1$ the sum is empty, $\det L_r = 0$, and $\tau(G) = 0$, as it should be. $\square$
 
@@ -101,7 +101,7 @@ The theorem depends on the choice of $r$ only in appearance, and the eigenvalues
 
 Lean: not yet stated in Mathlib.
 
-*Proof.* The idea is to read the coefficient of $x$ in the characteristic polynomial in two ways. The characteristic polynomial is $\det(xI - L) = \prod (x - \lambda_i)$. The coefficient of $x$ is $(-1)^{n-1}$ times the sum of the principal minors of size $n - 1$ of $L$, and also $(-1)^{n-1}$ times the sum of the products of $n - 1$ of the eigenvalues. The principal minors of size $n - 1$ are the $n$ determinants $\det L_r$, each equal to $\tau(G)$ by the theorem. So $n\tau(G) = \sum_{|I| = n-1} \prod_{i \in I} \lambda_i$. Since $L$ has the eigenvalue $0$ (the all-ones vector has $L\mathbf{1} = 0$), all products that contain $\lambda_n$ vanish and one product remains. $\square$
+*Proof.* Read the coefficient of $x$ in the characteristic polynomial in two ways. The characteristic polynomial is $\det(xI - L) = \prod (x - \lambda_i)$. The coefficient of $x$ is $(-1)^{n-1}$ times the sum of the principal minors of size $n - 1$ of $L$, and also $(-1)^{n-1}$ times the sum of the products of $n - 1$ of the eigenvalues. The principal minors of size $n - 1$ are the $n$ determinants $\det L_r$, each equal to $\tau(G)$ by the theorem. So $n\tau(G) = \sum_{|I| = n-1} \prod_{i \in I} \lambda_i$. Since $L$ has the eigenvalue $0$ (the all-ones vector has $L\mathbf{1} = 0$), all products that contain $\lambda_n$ vanish and one product remains. $\square$
 
 ### Examples
 
