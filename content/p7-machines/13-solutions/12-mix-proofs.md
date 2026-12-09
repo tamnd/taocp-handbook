@@ -18,13 +18,13 @@ The times below add the times of the instructions, from the table of `Instr.time
 
 **Exercise 12.1-3.** For $b = 64$ the magnitude is $3 \cdot 64 + 5 = 197$, so the value is $-197$. For $b = 100$ it is $3 \cdot 100 + 5 = 305$, so the value is $-305$.
 
-**Exercise 12.1-4.** The claim is `State.run (m + n) s = State.run n (State.run m s)`, and `run` recurses on its first argument, so induct on `m`, for all `s`. For `m = 0` both sides are `State.run n s`, since `State.run 0 s = s`. For `m + 1`, `run (m + 1 + n) s` equals `run (m + n) s.step` by the equation of `run` (after the rewrite of `m + 1 + n` as `(m + n) + 1`). By the hypothesis for the state `s.step` this is `run n (run m s.step)`, and `run (m + 1) s = run m s.step` by the equation again, so it is `run n (run (m+1) s)`. For the second claim, `run 1 s = run 0 s.step = s.step`.
+**Exercise 12.1-4.** The function `run` recurses on its first argument, so the claim `State.run (m + n) s = State.run n (State.run m s)` is proved by induction on `m`, for all `s`. For `m = 0` both sides are `State.run n s`, since `State.run 0 s = s`. For `m + 1`, `run (m + 1 + n) s` equals `run (m + n) s.step` by the equation of `run` (after the rewrite of `m + 1 + n` as `(m + n) + 1`). By the hypothesis for the state `s.step` this is `run n (run m s.step)`, and `run (m + 1) s = run m s.step` by the equation again, so it is `run n (run (m+1) s)`. For the second claim, `run 1 s = run 0 s.step = s.step`.
 
 **Exercise 12.1-5.** `ENT1 0` takes $1$, `LDA 1000,1` takes $2$, `ADD 1001,1` takes $2$, `STA 1002` takes $2$ and `MUL 1003` takes $10$. The sum is $17$.
 
 **Exercise 12.1-6.** A word has a sign and five bytes, so there are $2 \cdot 100^5 = 20000000000$ words. Plus zero and minus zero have the same value, and every other word has its own value, so there are $20000000000 - 1 = 19999999999$ values.
 
-**Exercise 12.1-7.** After one step: the instruction `NOP` ($c = 0$) runs with `exec` giving `ok s`. The state `s0` has `pc = 4000` and `time = s.time + 1`, and the status is `running`. So the fields `pc` and `time` change and the others do not. After the second step: `pc = 4000` is not below `memSize`, so the step gives the status `fault .fetch`. The time stays `s.time + 1` and `pc` stays $4000$. Only the status changes in the second step.
+**Exercise 12.1-7.** Follow the step function through the end of the memory. After one step: the instruction `NOP` ($c = 0$) runs, and `s0.exec` gives `ok s0`, where `s0` has `pc = 4000` and `time = s.time + 1`, and the status is `running`. So the fields `pc` and `time` change and the others do not. After the second step: `pc = 4000` is not below `memSize`, so the step gives the status `fault .fetch`. The time stays `s.time + 1` and `pc` stays $4000$. Only the status changes in the second step.
 
 ### Section 12.2: The triple and its rules
 
@@ -40,7 +40,7 @@ The times below add the times of the instructions, from the table of `Instr.time
 
 **Exercise 12.2-6.** With an empty write set no cell changes. Let `W = ∅`, and let `Mem.Agree ∅ m m'` and `R m`, that is `m ⟨1001, h⟩ = w`. The agreement with `W = ∅` says that `m' k = m k` for every cell `k`, since each cell is outside the empty set. In particular `m' ⟨1001, h⟩ = m ⟨1001, h⟩ = w`, so `R m'` holds. This is the hypothesis of `Triple.frame` for this `R`, and the rule gives the triple with `R` added to the precondition and the postcondition.
 
-**Exercise 12.2-7.**
+**Exercise 12.2-7.** Each case of the soundness proof quotes the theorem of the rule that the constructor names.
 
 | constructor | theorem |
 |---|---|
@@ -61,7 +61,7 @@ The times below add the times of the instructions, from the table of `Instr.time
 
 **Exercise 12.3-2.** For $(5, 4, 3, 2, 1)$ each $k = 1, \dots, 4$ is a change, so the time is $30 + 12 = 42$. For $(1, 2, 3, 4, 5)$ there is no change, so the time is $30$.
 
-**Exercise 12.3-3.** The count `changes X n` is a number of $k$ in $1, \dots, n - 1$, so $0 \le A \le n - 1$. The smallest time is $6n$ and the largest is $6n + 3(n-1) = 9n - 3$. The largest time is reached when every $k$ from $1$ to $n - 1$ is a change, which is the case of a strictly decreasing table by Exercise 12.3-4. The smallest time is reached when $X_n$ is a largest word: then no $X_k$ is larger than all later words, since $X_n$ is among them. Conversely, if $A = 0$ then $X_{n-1} \le X_n$, and by induction downward each $X_k$ is at most the maximum of $X_{k+1}, \dots, X_n$, which is $X_n$. For $n = 5$ the two times are $30$ and $42$.
+**Exercise 12.3-3.** The time is $6n + 3A$, so the question is the range of $A$. The count `changes X n` is a number of $k$ in $1, \dots, n - 1$, so $0 \le A \le n - 1$. The smallest time is $6n$ and the largest is $6n + 3(n-1) = 9n - 3$. The largest time is reached when every $k$ from $1$ to $n - 1$ is a change, which is the case of a strictly decreasing table by Exercise 12.3-4. The smallest time is reached when $X_n$ is a largest word: then no $X_k$ is larger than all later words, since $X_n$ is among them. Conversely, if $A = 0$ then $X_{n-1} \le X_n$, and by induction downward each $X_k$ is at most the maximum of $X_{k+1}, \dots, X_n$, which is $X_n$. For $n = 5$ the two times are $30$ and $42$.
 
 **Exercise 12.3-4.** A change at $k$ needs $X_k > X_{k+1}$, and in a decreasing table that is enough. The change set is a subset of $\{1, \dots, n - 1\}$, so $A \le n - 1$. If $A = n - 1$ then $X_k > \max(X_{k+1}, \dots, X_n)$ for each $k < n$, and in particular $X_k > X_{k+1}$, so the table is strictly decreasing. Conversely, if $X_1 > \dots > X_n$, then $X_k > X_{k+1}$ and $X_{k+1}$ is the maximum of the later words, so $X_k$ is larger than all of them, and every $k < n$ is a change.
 

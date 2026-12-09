@@ -11,6 +11,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - The solutions of Sections 3.1 to 3.4.1 state their computations as mathematics.
 - The solutions of Section 5.3.4 state their computations as mathematics.
 - The solutions of Sections 5 to 5.2.2 state their computations as mathematics.
+- P7 Chapter 12, Proofs about MIX programs, and its solutions are rewritten in the voice of a mathematics text.
 - P5 Chapter 2, Asymptotic series and expansions, and its solutions are rewritten in the voice of a mathematics text.
 - The solutions of Sections 5.5, 6.1, 6.2.1 and 6.2.3 state their computations as mathematics.
 - The solutions of Sections 1.3.3 to 2.5 (1.3.3, 1.4.2, 1.4.3.1, 2.2.2 to 2.2.5, 2.3.2, 2.3.3, 2.3.4.4, 2.3.5 and 2.5) state their computations as mathematics.
