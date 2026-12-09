@@ -16,7 +16,7 @@ reviewed_by: []
 
 **Exercise 1.1-3.** The lowest terms multiply to the lowest term, and a field has no zero divisors. Let $G$ have order $r$ and $H$ have order $s$. Then $G = z^r G_1$ and $H = z^s H_1$, where $G_1$ and $H_1$ are series with the nonzero constant terms $a_r$ and $b_s$. The product is $GH = z^{r+s} G_1 H_1$. The constant term of $G_1 H_1$ is $a_r b_s$, which is not $0$. So $[z^{r+s}] GH = a_r b_s \ne 0$, and all lower coefficients are $0$. Hence $GH \ne 0$ and its order is $r + s$.
 
-**Exercise 1.1-4.** The orders add under multiplication (Exercise 1.1-3), so powers multiply the order. Induct on $k$: $G^1$ has order $r$, and if $G^{k-1}$ has order $(k-1)r$, then $G^k = G^{k-1} G$ has order $(k-1)r + r = kr$. The coefficients below the order are $0$ by the definition of the order.
+**Exercise 1.1-4.** Orders add in a product (Exercise 1.1-3), so induct on $k$: $G^1$ has order $r$, and if $G^{k-1}$ has order $(k-1)r$, then $G^k = G^{k-1} G$ has order $(k-1)r + r = kr$. The coefficients below the order are $0$ by the definition of the order.
 
 **Exercise 1.1-5.** The recurrence for the inverse divides only by $a_0 = \pm 1$, so everything stays in $\mathbb{Z}$. Let $G = \sum a_n z^n$ with $a_n \in \mathbb{Z}$ and $a_0 = \pm 1$. Then $1/a_0 = a_0$ is an integer. The recurrence of the inverse is $b_0 = a_0$ and $b_n = -a_0 \sum_{k=1}^{n} a_k b_{n-k}$. Use strong induction on $n$: if $b_0, \dots, b_{n-1}$ are integers, then $b_n$ is an integer, because it is a product and a sum of integers.
 

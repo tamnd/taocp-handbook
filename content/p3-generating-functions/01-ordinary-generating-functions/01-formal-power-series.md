@@ -35,7 +35,7 @@ Lean: the instances of `Mul` and `Add` on `PowerSeries R`; the coefficient of a 
 
 **Example P3.1.6.** For two polynomials the sums are finite and the product is a polynomial. Let $G = 1 + 2z + 3z^2$ and $H = 2 - z + z^2$. The coefficients of $GH$ are $c_0 = 2$, $c_1 = 1 \cdot (-1) + 2 \cdot 2 = 3$, $c_2 = 1 \cdot 1 + 2 \cdot (-1) + 3 \cdot 2 = 5$, $c_3 = 2 \cdot 1 + 3 \cdot (-1) = -1$, $c_4 = 3 \cdot 1 = 3$, and $c_n = 0$ for $n \ge 5$. So $GH = 2 + 3z + 5z^2 - z^3 + 3z^4$.
 
-A product is useful only if the usual rules of algebra survive it; otherwise no equation could be rearranged with confidence.
+A product is useful only if the usual rules of algebra survive it.
 
 **Theorem P3.1.7 (the ring of series).** The series form a commutative ring with unit. That is, for series $F$, $G$, $H$: the sum and the product are associative and commutative, $F(G + H) = FG + FH$, the series $0 = (0, 0, \dots)$ is neutral for the sum, the series $1 = (1, 0, 0, \dots)$ is neutral for the product, and each $G$ has a negative $-G$.
 
@@ -53,7 +53,7 @@ Lean: `PowerSeries.coeff` (proved in Mathlib).
 
 **Example P3.1.10.** For $G = 1 + z + z^2 + \cdots$ the rule for a product gives $[z^n] G^2 = \sum_{i + j = n} 1 = n + 1$, because the pairs $(i, j)$ with $i + j = n$ are $n + 1$ in number. So $G^2 = 1 + 2z + 3z^2 + 4z^3 + \cdots$.
 
-Division is the next question. Among polynomials only the nonzero constants have inverses; $1+z$ has none, since a product of nonconstant polynomials over a field has positive degree and so is never $1$. Among series far more have inverses, and the next theorem says exactly which.
+Division is the next question. Among polynomials only the nonzero constants have inverses, because over a field $\deg PQ = \deg P + \deg Q$, so even $1+z$ has none. Among series far more have inverses, and the next theorem says exactly which.
 
 **Definition P3.1.11 (inverse).** A series $H$ is an *inverse* of $G$ if $GH = 1$. It is written $1/G$ or $G^{-1}$, and $F/G$ means $F \cdot G^{-1}$. The *order* of a nonzero series is the least $n$ with $a_n \ne 0$.
 
@@ -67,7 +67,7 @@ A series with zero constant term behaves like the number $0$ or like $z$ among p
 
 **Example P3.1.13.** The series $G = 1 - z - z^2$ has $a_0 = 1$, $a_1 = a_2 = -1$. The recurrence gives $b_0 = 1$, $b_1 = b_0 = 1$, $b_2 = b_1 + b_0 = 2$, $b_3 = b_2 + b_1 = 3$, $b_4 = 5$, $b_5 = 8$. These are the Fibonacci numbers $F_{n+1}$ of P2 Chapter 10, so $1/(1 - z - z^2) = 1 + z + 2z^2 + 3z^3 + 5z^4 + 8z^5 + \cdots$.
 
-**Example P3.1.14.** The series $2 + z$ has the inverse $\tfrac12 - \tfrac14 z + \tfrac18 z^2 - \tfrac1{16} z^3 + \cdots$, with $b_n = (-1)^n / 2^{n+1}$. The series $z + z^2$ has constant term $0$ and no inverse. The ring hypothesis matters too: $b_0 = 1/2$, so over the integers the series $2 + z$ has no inverse, because $2$ is not invertible there.
+**Example P3.1.14.** The series $2 + z$ has the inverse $\tfrac12 - \tfrac14 z + \tfrac18 z^2 - \tfrac1{16} z^3 + \cdots$, with $b_n = (-1)^n / 2^{n+1}$. The series $z + z^2$ has constant term $0$ and no inverse. Over the integers even $2 + z$ has no inverse, since $b_0$ would have to be $1/2$.
 
 The most important inverse is the simplest one, and the recurrence solves it at sight.
 
@@ -119,8 +119,6 @@ For the negative powers of $1-z$, Theorem P3.1.18, the key is that multiplying b
 *Proof.* Let $c_m(n) = [z^n] (1-z)^{-m}$. For $m = 1$ the coefficients are all $1 = \binom{n}{0}$. Let $m \ge 2$. Then $(1-z)^{-m} = (1-z)^{-(m-1)} \cdot (1-z)^{-1}$, and the product rule gives $c_m(n) = \sum_{k=0}^{n} c_{m-1}(k) \cdot 1$. By induction on $m$, $c_{m-1}(k) = \binom{k+m-2}{m-2}$. The rule of parallel summation of P2 Chapter 6 says $\sum_{k=0}^{n} \binom{k + m - 2}{m - 2} = \binom{n + m - 1}{m - 1}$. This is the claim for $m$. $\square$
 
 ### Examples
-
-The three examples below exercise the three tools of the section: the ring laws, the recurrence of the inverse, and a recurrence of a different kind.
 
 **Example P3.1.21 (a product checked in full).** To test the associative law on a case, take $F = 1 + z$, $G = 1 - z$, $H = 1 + z + z^2 + \cdots$. First $FG = 1 - z^2$. Then $(FG)H = (1 - z^2) / (1 - z) = 1 + z$, because $(1 + z)(1 - z) = 1 - z^2$ and the inverse is unique. The other bracket: $GH = 1$, so $F(GH) = 1 + z$. Both agree.
 

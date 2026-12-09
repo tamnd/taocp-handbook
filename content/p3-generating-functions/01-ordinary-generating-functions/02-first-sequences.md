@@ -37,7 +37,7 @@ These two examples built a series by hand from a known one. To do that systemati
 
 Lean: `TAOCP.S1_2_9.eq2` (addition), `TAOCP.S1_2_9.eq3` and `TAOCP.S1_2_9.eq4` (the shifts), `TAOCP.S1_2_9.opD` (scaling), `TAOCP.S1_2_9.eq7` (partial sums), `TAOCP.S1_2_9.eq6` (convolution) (proved in the Lean project).
 
-Rule 5 is why generating functions solve problems about sums: the sum $\sum_{k \le n} a_k$ becomes a division by $1 - z$. Rule 6 undoes it, so summation and differencing are inverse operations on series, just as in the finite calculus of P2 Chapter 3. In rule 3 the first $m$ terms must be subtracted before the division, because $G(z)/z$ is not a series when $a_0 \ne 0$: for $G = 1/(1-z)$ the division by $z$ would leave the term $1/z$.
+Rule 5 is why generating functions solve problems about sums: the sum $\sum_{k \le n} a_k$ becomes a division by $1 - z$. Rule 6 undoes it, so summation and differencing are inverse operations on series, just as in the finite calculus of P2 Chapter 3. Rule 3 subtracts the first $m$ terms before it divides, because otherwise the quotient is not a series: $1/\bigl(z(1-z)\bigr)$ has the term $1/z$.
 
 **Example P3.1.28.** Take $a_n = 1$. Rule 5 gives the partial sums $1, 2, 3, \dots$, with the generating function $1/(1-z)^2$, as in the previous section. Now take $a_n = 2^n$, with $G = 1/(1 - 2z)$. Rule 6 gives $2^n - 2^{n-1} = 2^{n-1}$ for $n \ge 1$ and $1$ for $n = 0$, and $(1 - z)/(1 - 2z) = 1 + z + 2z^2 + 4z^3 + \cdots$.
 
@@ -70,13 +70,13 @@ This is the list of known series of TAOCP Section 1.2.9. The row for $z^k / (1-z
 
 ### Proof
 
-Every rule of Theorem P3.1.27 is checked on the coefficient of $z^n$. Rules 1 to 4 and 7 come straight from the definitions, and rules 5 and 6 are rule 7 and rule 2 applied to $1/(1-z)$ and $1-z$.
+Every rule of Theorem P3.1.27 is checked on the coefficient of $z^n$. Rules 1 to 4 and 7 come straight from the definitions, rule 5 is rule 7 with the factor $1/(1-z)$, and rule 6 is rules 1 and 2 applied to $G - zG$.
 
 *Proof.* Rules 1 and 4 follow from the definitions: the coefficient of $z^n$ in $G(cz) = \sum a_k c^k z^k$ is $c^n a_n$. For rule 2, $z^m G(z) = \sum a_k z^{k+m}$, and the coefficient of $z^n$ is $a_{n-m}$ for $n \ge m$ and $0$ below. For rule 3, the numerator is $\sum_{k \ge m} a_k z^k$, and division by $z^m$ removes $m$ from each exponent, so the coefficient of $z^n$ is $a_{n+m}$. The division is exact, because the numerator has the factor $z^m$. Rule 7 is the definition of the product.
 
 For rule 5, use rule 7 with $H = 1/(1-z)$, whose coefficients are all $1$: the coefficient of $z^n$ in $G H$ is $\sum_{k=0}^{n} a_k \cdot 1$. For rule 6, $(1 - z) G = G - zG$, and rule 2 gives the coefficient $a_n - a_{n-1}$. $\square$
 
-The table of Theorem P3.1.30 is assembled, row by row, from the theorems of Section 1.1, the binomial theorem of P2 and the rules just proved, so no row needs a new computation.
+The table of Theorem P3.1.30 is assembled, row by row, from the theorems of Section 1.1, the binomial theorem of P2 and the rules just proved.
 
 *Proof.* The first row is the theorem on the geometric series of Section 1.1. The second row is the theorem on negative powers there. The third row is the binomial theorem $(1 + z)^r = \sum_n \binom{r}{n} z^n$, which is proved in P2 Chapter 6 and which has $\binom{r}{n} = 0$ for $n > r$. The fourth row follows from the second by rule 4 with $c = -1$.
 
@@ -85,8 +85,6 @@ For the fifth row, the second row with $m = k+1$ has the coefficient $\binom{n +
 The sixth and seventh rows are definitions. The eighth row is the geometric series for the series $z^k$: $1/(1 - z^k) = \sum_j z^{kj}$, which has the coefficient $1$ at the multiples of $k$. $\square$
 
 ### Examples
-
-The examples run the dictionary in both directions, from a sequence to a closed form and back, and then use partial sums and differences.
 
 **Example P3.1.33 (a closed form for a sequence).** Find the generating function of $\langle 3^n n \rangle$. Start from $n = \binom{n}{1}$ with the generating function $z/(1-z)^2$. By rule 4 with $c = 3$, the sequence $3^n n$ has the generating function $3z/(1 - 3z)^2$. To check, expand directly: $3z (1 + 6z + 27z^2 + \cdots) = 3z + 18z^2 + 81z^3 + \cdots$, and $3 \cdot 1 = 3$, $9 \cdot 2 = 18$, $27 \cdot 3 = 81$.
 
