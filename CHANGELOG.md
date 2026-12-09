@@ -21,6 +21,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P8 Chapter 3, Digraphs, oriented trees and acyclic graphs, and its solutions are rewritten in the voice of a mathematics text.
 - P1 Chapter 3, Methods of proof, and its solutions are rewritten in the voice of a mathematics text.
 - P4 Chapter 2, Conditional probability and independence, and its solutions are rewritten in the voice of a mathematics text.
+- The solutions of Section 6.4 state their computations as mathematics.
 
 ## v0.0.18 - 2026-12-09
 
