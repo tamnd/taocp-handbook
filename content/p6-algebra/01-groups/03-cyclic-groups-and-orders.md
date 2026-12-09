@@ -27,7 +27,7 @@ Which powers of a generator are again generators? The answer comes from the orde
 
 Lean: Mathlib `orderOf_pow'` states $\operatorname{orderOf}(x^n) = \operatorname{orderOf}(x) / \gcd(\operatorname{orderOf}(x), n)$ for $n \ne 0$ (proved in Mathlib).
 
-The idea is to divide out the gcd, which leaves two coprime numbers. *Proof.* Put $g = \gcd(d, k)$, $d = g d'$ and $k = g k'$ with $\gcd(d', k') = 1$. Then $(a^k)^{d'} = a^{g k' d'} = (a^d)^{k'} = e$, so $\operatorname{ord}(a^k)$ divides $d'$. Conversely suppose $(a^k)^j = e$. Then $d \mid kj$ by the lemma on powers, so $g d' \mid g k' j$ and $d' \mid k' j$. Since $\gcd(d', k') = 1$, $d' \mid j$. So $d'$ divides every such $j$ and $\operatorname{ord}(a^k) = d'$. $\square$
+Divide out the gcd, which leaves two coprime numbers. *Proof.* Put $g = \gcd(d, k)$, $d = g d'$ and $k = g k'$ with $\gcd(d', k') = 1$. Then $(a^k)^{d'} = a^{g k' d'} = (a^d)^{k'} = e$, so $\operatorname{ord}(a^k)$ divides $d'$. Conversely suppose $(a^k)^j = e$. Then $d \mid kj$ by the lemma on powers, so $g d' \mid g k' j$ and $d' \mid k' j$. Since $\gcd(d', k') = 1$, $d' \mid j$. So $d'$ divides every such $j$ and $\operatorname{ord}(a^k) = d'$. $\square$
 
 **Example P6.1.69 (orders of the powers of $3$ modulo $7$).** The element $3$ has order $6$. The powers $3^1, \dots, 3^6$ are $3, 2, 6, 4, 5, 1$, with the orders $6, 3, 2, 3, 6, 1$. The formula gives $6/\gcd(6, k)$ for $k = 1, \dots, 6$, which is $6, 3, 2, 3, 6, 1$.
 
