@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A subgroup cuts its group into pieces of equal size, so the order of a subgroup divides the order of the group. This one counting rule, applied to the units modulo $n$, gives the theorems of Fermat and Euler. The pieces come first.
+A subgroup cuts its group into pieces of equal size, so the order of a subgroup divides the order of the group. This one counting rule, applied to the units modulo $n$, gives the theorems of Fermat and Euler.
 
 **Definition P6.1.35 (coset).** Let $H$ be a subgroup of a group $G$ and let $a \in G$. The left coset of $H$ with representative $a$ is $aH = \{ah : h \in H\}$. In an additive group the coset is written $a + H$.
 
@@ -21,7 +21,7 @@ A subgroup cuts its group into pieces of equal size, so the order of a subgroup 
 
 **Example P6.1.37 (cosets in the units modulo 15).** Let $H = \{1, 4\}$ in $(\mathbb{Z}/15)^{\times}$. It is a subgroup, since $4 \cdot 4 = 16 \equiv 1$. The cosets are $1H = \{1, 4\}$, $2H = \{2, 8\}$, $7H = \{7, 13\}$ and $11H = \{11, 14\}$, because $2 \cdot 4 = 8$, $7 \cdot 4 = 28 \equiv 13$ and $11 \cdot 4 = 44 \equiv 14$. The group has eight elements and the four cosets have two each.
 
-In both examples each element lies in exactly one coset, and all cosets have the size of $H$. The lemma shows that this is no accident, and that equality of cosets can be tested by one element of $H$.
+In both examples each element lies in exactly one coset, and all cosets have the size of $H$. This always happens, and equality of two cosets can be tested by one element of $H$.
 
 **Lemma P6.1.38 (the cosets partition the group).** Let $H \le G$.
 
@@ -34,21 +34,19 @@ Lean: Mathlib `QuotientGroup.leftRel_apply` gives the relation $x^{-1}y \in H$, 
 
 Part (ii) carries the rest: once equality of cosets is a membership test, disjointness follows from one common element. *Proof.* (i) $a = ae$ and $e \in H$. (ii) Suppose $aH = bH$. Then $b \in bH = aH$, so $b = ah$ for some $h \in H$, and $a^{-1}b = h \in H$. Conversely let $a^{-1}b = h_0 \in H$. Each element $bh$ of $bH$ equals $a(h_0 h)$, and $h_0 h \in H$, so $bH \subseteq aH$. Also $a = b h_0^{-1}$, so in the same way $aH \subseteq bH$. (iii) Suppose $x \in aH \cap bH$. Then $x = ah = bh'$ for some $h, h' \in H$, so $a^{-1}b = h h'^{-1} \in H$, and $aH = bH$ by (ii). (iv) The map is onto by the definition of $aH$. If $ah = ah'$, then $h = h'$ by cancellation. $\square$
 
-The number of cosets gets a name.
-
 **Definition P6.1.39 (index).** The number of different left cosets of $H$ in $G$ is the index $[G : H]$.
 
 **Example P6.1.40 (indices).** In $\mathbb{Z}/12$, $[\mathbb{Z}/12 : \{0, 4, 8\}] = 4$. In $\mathbb{Z}$, the index of $n\mathbb{Z}$ is $n$, since the cosets are the classes $k + n\mathbb{Z}$ for $k = 0, \dots, n-1$.
 
 **Example P6.1.41 (an index in a unit group).** In $(\mathbb{Z}/15)^{\times}$ the subgroup $\{1, 4\}$ has index $4$, by the example above.
 
-Counting the elements of $G$ coset by coset now gives the main theorem of the section.
+Counting the elements of $G$ coset by coset gives the main theorem.
 
 **Theorem P6.1.42 (Lagrange).** Let $G$ be a finite group and $H \le G$. Then $|G| = [G : H] \cdot |H|$. In particular $|H|$ divides $|G|$.
 
 Lean: `Subgroup.card_subgroup_dvd_card` for the divisibility, and `Subgroup.index_mul_card` for the equation $[G : H] \cdot |H| = |G|$ (both proved in Mathlib).
 
-*Proof.* The lemma gives all that the count needs. The cosets of $H$ cover $G$, they are pairwise disjoint, and each has $|H|$ elements. So $|G|$ is the number of cosets times $|H|$. $\square$
+*Proof.* By the lemma, the cosets of $H$ cover $G$, they are pairwise disjoint, and each has $|H|$ elements. So $|G|$ is the number of cosets times $|H|$. $\square$
 
 The theorem rules out most orders of subgroups, but it does not say that every divisor occurs.
 
@@ -56,7 +54,7 @@ The theorem rules out most orders of subgroups, but it does not say that every d
 
 **Example P6.1.44 (a group with no subgroup of a given order).** The group $(\mathbb{Z}/15)^{\times}$ has order $8$. A subgroup of order $3$ or $5$ cannot exist. The group $\mathbb{Z}/12$ has a subgroup for each divisor of $12$, as Section 1.3 shows, but a group of order $n$ need not have a subgroup of each order that divides $n$. The group $A_4$ of order $12$ has no subgroup of order $6$.
 
-Applied to the powers of one element, the theorem says even more. For that, the size of the subgroup $\langle a \rangle$ needs a name of its own.
+Applied to the powers of one element, the theorem says more, once the size of $\langle a \rangle$ has a name.
 
 **Definition P6.1.45 (order of an element).** The order of $a \in G$ is the least integer $d \ge 1$ with $a^d = e$, written $\operatorname{ord}(a)$, or $\infty$ if no such integer exists.
 
@@ -64,7 +62,7 @@ Applied to the powers of one element, the theorem says even more. For that, the 
 
 **Example P6.1.47 (orders in $\mathbb{Z}/12$).** In the additive group $\mathbb{Z}/12$ the order of $a$ is the least $d \ge 1$ with $da \equiv 0 \pmod{12}$, which is $12/\gcd(a, 12)$. So $0, 1, 2, 3, 4, 6$ have the orders $1, 12, 6, 4, 3, 2$, and $5$ has order $12$.
 
-The next lemma shows that the order is the number of elements of $\langle a \rangle$, and that the powers of $a$ repeat with that period.
+The order is indeed the number of elements of $\langle a \rangle$, and the powers of $a$ repeat with that period.
 
 **Lemma P6.1.48 (powers and the order).** Let $a$ have a finite order $d$. Then $a^k = e$ if and only if $d \mid k$. The elements $e, a, \dots, a^{d-1}$ are distinct, and $\langle a \rangle$ has exactly $d$ elements. If $G$ is finite, the order of each element is finite.
 
@@ -106,7 +104,7 @@ Lagrange's theorem also counts products of two subgroups.
 
 **Example P6.1.58 ($HK$ is all of the group).** Let $H = \{0, 4, 8\}$ and $K = \{0, 3, 6, 9\}$. Then $H \cap K = \{0\}$ and $H + K$ has $12$ elements, so it is $\mathbb{Z}/12$.
 
-In both examples $|HK| = |H||K|$, because $H \cap K = \{0\}$ and no two pairs give the same sum. A larger intersection makes pairs collide, and the loss is exactly the size of the intersection.
+In both examples $|HK| = |H||K|$, because $H \cap K = \{0\}$ and no two pairs give the same sum. A larger intersection makes pairs collide, and the loss is a factor of exactly its size.
 
 **Proposition P6.1.59 (the product formula).** Let $H$ and $K$ be subgroups of a finite group $G$. Then $|HK| \cdot |H \cap K| = |H| \cdot |K|$.
 
@@ -134,7 +132,7 @@ Lean: `Subgroup.relIndex_mul_index` states $K.\mathrm{relIndex}\ H \cdot H.\math
 
 ### Exercises
 
-Exercise 1 lists cosets by hand, and Exercises 2, 3 and 7 work on small groups. Exercises 4, 5, 6 and 12 apply the theorems of Fermat and Euler, and Exercise 9 needs only Lagrange's theorem. Exercises 8, 10 and 11 go further: subgroups of index $2$, Wilson's theorem and the index of an intersection.
+Exercise 1 lists cosets by hand, and Exercises 2, 3 and 7 study small groups. Exercises 4, 5, 6 and 12 apply the theorems of Fermat and Euler, and Exercise 9 needs only Lagrange's theorem. Exercises 8, 10 and 11 go further: subgroups of index $2$, Wilson's theorem and the index of an intersection.
 
 1. [M15] List the left cosets of $H = \{1, 11\}$ in $(\mathbb{Z}/12)^{\times}$, and then the cosets of $H = \{1, 4\}$ in $(\mathbb{Z}/15)^{\times}$ and check that the four cosets partition the group.
 2. [M20] Prove that a group of order $4$ is either cyclic or has $a^2 = e$ for all $a$.
