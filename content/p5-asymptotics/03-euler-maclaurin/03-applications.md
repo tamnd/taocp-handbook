@@ -33,7 +33,7 @@ $$H_n = \ln n + \gamma + \frac{1}{2n} - \frac{1}{12 n^2} + \frac{1}{120 n^4} - \
 
 **Example P5.3.40.** For $n = 100$ and $m = 1$: $\ln 100 + \gamma + \frac{1}{200} - \frac{1}{120000} = 5.1873775176$, and $H_{100} = 5.1873775176$. The error is $8.33 \cdot 10^{-11}$, and the next term is $\frac{1}{120 \cdot 100^4} = 8.33 \cdot 10^{-11}$.
 
-For the tail of a convergent series no constant is left over, because letting $N \to \infty$ in the formula removes it.
+For the tail of a convergent series nothing stays unknown: with $N_0 = n$ and $N \to \infty$, the constant of Theorem P5.3.30 is the tail itself, and its definition gives the expansion.
 
 **Theorem P5.3.41 (the tail of $\sum 1/k^2$).** For $m \ge 1$ and $n \ge 1$,
 $$\sum_{k=n}^{\infty} \frac{1}{k^2} = \frac1n + \frac{1}{2n^2} + \sum_{j=1}^{m} \frac{B_{2j}}{n^{2j+1}} + E_n,$$
@@ -43,7 +43,7 @@ where $E_n$ has the sign of the first omitted term $B_{2m+2}/n^{2m+3}$ and is no
 
 **Example P5.3.43.** For $n = 1$ the series is $1 + \frac12 + \frac16 - \frac1{30} + \frac1{42} - \frac1{30} + \frac{5}{66} - \cdots$. Its terms grow in the end, so it diverges, but the partial sums $1.6667$ and $1.6333$ lie on the two sides of $\zeta(2) = 1.6449$.
 
-For $\ln n!$ the constant is not obvious at all, and it comes from a different source, the Wallis integrals.
+For $\ln n!$ the formula cannot find the constant, and it comes from outside, from the Wallis integrals.
 
 **Theorem P5.3.44 (Stirling's series).** For $m \ge 1$ and $n \ge 1$,
 $$\ln n! = \Bigl(n + \tfrac12\Bigr)\ln n - n + \tfrac12 \ln(2\pi) + \sum_{j=1}^{m} \frac{B_{2j}}{2j(2j-1)\,n^{2j-1}} + E_n,$$
@@ -55,9 +55,9 @@ Lean: the leading term, $n! \sim \sqrt{2\pi n}\,(n/e)^n$, is `TAOCP.S1_2_11.eq19
 
 **Example P5.3.45.** For $n = 10$: $\ln 10! = 15.1044126$ and $(10.5)\ln 10 - 10 + \frac12\ln 2\pi = 15.0960820$. The error of the sum with $m = 1, 2, 3$ terms of the series is $-2.7699 \cdot 10^{-6}$, $7.878 \cdot 10^{-9}$ and $-5.870 \cdot 10^{-11}$. The first omitted terms are $-2.7778 \cdot 10^{-6}$, $7.9365 \cdot 10^{-9}$ and $-5.952 \cdot 10^{-11}$. The errors alternate in sign, as the signs of $B_4, B_6, B_8$ require.
 
-**Example P5.3.46.** For $n = 10$ the ratio $n!/(\sqrt{2\pi n}\,(n/e)^n)$ is $1.0083654$. The bracket $1 + \frac{1}{120} + \frac{1}{28800} - \frac{139}{51840000}$ is $1.0083333 + 0.0000347 - 0.0000027 = 1.0083654$.
+**Example P5.3.46.** For $n = 10$ the ratio $n!/(\sqrt{2\pi n}\,(n/e)^n)$ is $1.0083654$. The bracket $1 + \frac{1}{120} + \frac{1}{28800} - \frac{139}{51840000}$ is $1.00833333 + 0.00003472 - 0.00000268 = 1.00836537$, which differs from the ratio only in the eighth decimal.
 
-The method also covers $\sqrt k$ and $k \ln k$; the shape of the expansion is proved, and the constants $C_1$ and $C_2$ are identified numerically.
+The method also covers $\sqrt k$ and $k \ln k$, but there the constants are only computed.
 
 **Theorem P5.3.47 (a sum of square roots and a sum with logarithms).**
 
@@ -84,7 +84,7 @@ The same statements hold for the series of Theorems P5.3.41 and P5.3.44 with the
 
 ### Proof
 
-Each proof checks the hypotheses of Theorem P5.3.30, and the new work is the constant.
+The proofs of Theorems P5.3.38 to P5.3.47 check the hypotheses of Theorem P5.3.30, and the new work in each is the constant.
 
 *Proof of Theorem P5.3.38 and of the existence of $\gamma$.* The sequence $d_n = H_n - \ln n$ has $d_n - d_{n+1} = \ln(1 + 1/n) - \frac{1}{n+1} > 0$, because $\ln(1 + 1/n) > \frac{1}{n+1}$ (the area under $1/x$ on $[n, n+1]$ is larger than the rectangle of height $1/(n+1)$). It is bounded below by $0$ since $H_n > \int_1^{n+1} dx/x > \ln n$. So $\gamma = \lim d_n$ exists.
 
@@ -96,9 +96,9 @@ For the expansion take $f(x) = 1/x$, $N_0 = 1$ in Theorem P5.3.30. The derivativ
 
 It remains to show $\sigma = \frac12 \ln 2\pi$. The idea is to compute $\binom{2n}{n}$ twice for large $n$, once from the Wallis integrals, which involve no unknown constant, and once from the expansion with $\sigma$, and to compare.
 
-First, the Wallis integrals. Let $I_k = \int_0^{\pi/2} \sin^k x\,dx$. Integration by parts gives $I_k = \frac{k-1}{k} I_{k-2}$ for $k \ge 2$, with $I_0 = \frac\pi2$ and $I_1 = 1$. Induction gives $I_{2n} = \frac{\pi}{2}\binom{2n}{n}4^{-n}$ and $I_{2n+1} = \dfrac{4^n}{(2n+1)\binom{2n}{n}}$. Since $0 \le \sin x \le 1$, $I_{2n+1} \le I_{2n} \le I_{2n-1}$, and $I_{2n-1}/I_{2n+1} = (2n+1)/(2n) \to 1$. So $I_{2n}/I_{2n+1} \to 1$, that is $\frac{\pi}{2}(2n+1)\binom{2n}{n}^2 4^{-2n} \to 1$, and $\binom{2n}{n} \sim 4^n/\sqrt{\pi n}$.
+First the Wallis integrals. Let $I_k = \int_0^{\pi/2} \sin^k x\,dx$. Integration by parts gives $I_k = \frac{k-1}{k} I_{k-2}$ for $k \ge 2$, with $I_0 = \frac\pi2$ and $I_1 = 1$. Induction gives $I_{2n} = \frac{\pi}{2}\binom{2n}{n}4^{-n}$ and $I_{2n+1} = \dfrac{4^n}{(2n+1)\binom{2n}{n}}$. Since $0 \le \sin x \le 1$, $I_{2n+1} \le I_{2n} \le I_{2n-1}$, and $I_{2n-1}/I_{2n+1} = (2n+1)/(2n) \to 1$. So $I_{2n}/I_{2n+1} \to 1$, that is $\frac{\pi}{2}(2n+1)\binom{2n}{n}^2 4^{-2n} \to 1$, and $\binom{2n}{n} \sim 4^n/\sqrt{\pi n}$.
 
-Second, the expansion. The expansion $\ln m! = (m + \frac12)\ln m - m + \sigma + o(1)$ gives $\ln\binom{2n}{n} = \ln (2n)! - 2\ln n! = 2n\ln 2 + \frac12 \ln 2 - \frac12 \ln n - \sigma + o(1)$. So $\binom{2n}{n} \sim 4^n \sqrt2\,e^{-\sigma}/\sqrt n$. The two forms agree only if $\sqrt 2\,e^{-\sigma} = 1/\sqrt\pi$, that is $\sigma = \frac12 \ln (2\pi)$.
+Second, the expansion $\ln m! = (m + \frac12)\ln m - m + \sigma + o(1)$ gives $\ln\binom{2n}{n} = \ln (2n)! - 2\ln n! = 2n\ln 2 + \frac12 \ln 2 - \frac12 \ln n - \sigma + o(1)$. So $\binom{2n}{n} \sim 4^n \sqrt2\,e^{-\sigma}/\sqrt n$. The two forms agree only if $\sqrt 2\,e^{-\sigma} = 1/\sqrt\pi$, that is $\sigma = \frac12 \ln (2\pi)$.
 
 Finally, the form with $n!$ follows by exponentiating the series: $\exp\bigl(\frac{1}{12n} - \frac{1}{360n^3} + \dots\bigr) = 1 + \frac{1}{12n} + \frac{1}{288n^2} + \bigl(\frac{1}{6 \cdot 1728} - \frac{1}{360}\bigr)n^{-3} + \cdots$, and $\frac{1}{10368} - \frac{1}{360} = -\frac{139}{51840}$. $\square$
 
@@ -106,7 +106,7 @@ Finally, the form with $n!$ follows by exponentiating the series: $\exp\bigl(\fr
 
 Item 2: take $f(x) = x\ln x$ and $m = 2$. Then $f'' = 1/x$, $f''' = -x^{-2}$, $f^{(4)} = 2x^{-3}$ (integrable), $f^{(5)} = -6x^{-4} \to 0$, $f^{(6)} = 24x^{-5} > 0$ and $f^{(8)} = 720 x^{-7} > 0$. The integral is $\frac{n^2}{2}\ln n - \frac{n^2}{4} + \frac14$ and $\frac{f(n)}{2} = \frac{n \ln n}{2}$. The end terms are $\frac{B_2}{2}f'(n) = \frac{\ln n + 1}{12}$ and $\frac{B_4}{24}f'''(n) = \frac{1}{720 n^2}$, and the first omitted term is $\frac{B_6}{720}f^{(5)}(n) = \frac{1}{30240}\cdot(-6 n^{-4}) = -\frac{1}{5040 n^4}$. The constant $C_2$ collects the terms that do not depend on $n$. Its value and the value of $C_1$ are read from the formulas at $n = 100$ with the error bounds, and they agree with $\zeta(-\frac12)$ and with $\ln A$ for the Glaisher-Kinkelin constant $A = 1.2824271291$ to every digit shown. $\square$
 
-The idea of Theorem P5.3.50 is that the ratio of consecutive terms is a rational function of $j$ times a ratio of zeta values near $1$.
+Theorem P5.3.13 gives $|B_{2j}|$ exactly through $\zeta(2j)$, which lies between $1$ and $1.65$, so the ratio of consecutive terms is about $(2j)^2/(2\pi n)^2$: the terms fall while $2j < 2\pi n$ and grow after.
 
 *Proof of Theorem P5.3.50.* Item 1: by Theorem P5.3.13, $|B_{2j}| = c_j \zeta(2j)$ with $c_j = 2(2j)!/(2\pi)^{2j}$, so $u_{j+1}/u_j = \frac{2j(2j+1)}{(2\pi n)^2}\cdot\frac{\zeta(2j+2)}{\zeta(2j)}$. Here $\zeta(2j+2) \ge 1$ and $\zeta(2j) \le \zeta(2) < 1.65$. This is the ratio of item 1, and it tends to $\infty$ with $j$.
 
@@ -139,4 +139,4 @@ The Lean file proves the leading term of Stirling's formula, that $n!$ is asympt
 
 ### Notes and history
 
-The constant $\sqrt{2\pi}$ in Stirling's formula is due to Stirling, who found it with the Wallis product, and the series in $1/n$ goes back to de Moivre. The value $A = 1.2824271291$ in the proof of Theorem P5.3.47 is the Glaisher-Kinkelin constant. The identification of $C_1$ with $\zeta(-\frac12)$ and of $C_2$ with $\ln A$ rests on numerical agreement and is not proved here.
+The constant $\sqrt{2\pi}$ in Stirling's formula is due to Stirling, who found it with the Wallis product, and the series in $1/n$ goes back to de Moivre. The identification of $C_1$ with $\zeta(-\frac12)$ and of $C_2$ with $\ln A$ rests on numerical agreement and is not proved here.

@@ -26,7 +26,7 @@ Lean: the project proves `TAOCP.S1_2_11.eq4_bernoulli`, the series of $B_m/m!$ t
 
 **Example P5.3.3.** The first are $B_0(x) = 1$, $B_1(x) = x - \frac12$, $B_2(x) = x^2 - x + \frac16$, $B_3(x) = x^3 - \frac32 x^2 + \frac12 x$ and $B_4(x) = x^4 - 2x^3 + x^2 - \frac1{30}$. Also $B_5(x) = x^5 - \frac52 x^4 + \frac53 x^3 - \frac16 x$.
 
-Each rule is read off from the generating function. Item 2 lets integration by parts go on, and item 5 makes the boundary terms of Section 3.2 collapse.
+Of the six rules below, item 2 lets integration by parts go on, and item 5 makes the boundary terms of Section 3.2 collapse.
 
 **Theorem P5.3.4 (rules of the Bernoulli polynomials).** For $m \ge 0$:
 
@@ -41,7 +41,7 @@ Lean: item 2 is `TAOCP.S1_2_11.eq9_bernoulli`, and item 5 for $m \ge 2$ is `TAOC
 
 **Example P5.3.5.** Item 3 with $m = 3$ and $x = 4$ predicts $3 \cdot 16 = 48$, and indeed $B_3(5) - B_3(4) = (125 - 37.5 + 2.5) - (64 - 24 + 2) = 90 - 42 = 48$.
 
-**Example P5.3.6.** Item 4 with $m = 2$ and $x = \frac14$ says that $B_2(\frac34) = B_2(\frac14)$, and both are $-\frac{1}{48}$.
+**Example P5.3.6.** Item 4 with $m = 2$ and $x = \frac14$ says that $B_2(\frac34) = B_2(\frac14)$, and indeed $B_2(\frac34) = \frac9{16} - \frac34 + \frac16 = -\frac{1}{48}$ and $B_2(\frac14) = \frac1{16} - \frac14 + \frac16 = -\frac1{48}$.
 
 Item 3 is a difference equation, so adding it over consecutive $x$ telescopes.
 
@@ -59,7 +59,7 @@ Section 3.2 integrates over many unit intervals in a row, so the values of $B_m$
 
 **Example P5.3.12.** $\bar B_2(x) = \{x\}^2 - \{x\} + \frac16$ is continuous since $B_2(1) = B_2(0)$, with the values $\frac16$ at the integers and $-\frac1{12}$ at the half integers, for example $\bar B_2(2.5) = 0.25 - 0.5 + 0.1667 = -\frac{1}{12}$.
 
-The Fourier series of $\bar B_m$ is simple, since each integration by parts lowers $m$ by one and brings a factor $1/(2\pi i k)$.
+A periodic function has a Fourier series, and the derivative rule makes the one of $\bar B_m$ simple.
 
 **Theorem P5.3.13 (Fourier series).** For $m \ge 2$ and all real $x$,
 $$\bar B_m(x) = -\frac{m!}{(2\pi i)^m} \sum_{k \ne 0} \frac{e^{2\pi i k x}}{k^m}.$$
@@ -87,7 +87,7 @@ Every remainder in Section 3.2 is an integral against some $\bar B_m$, so its si
 
 ### Proof
 
-Each rule comes from a substitution in the defining series and a comparison of coefficients.
+Items 1 to 4 each come from one operation on the defining series and a comparison of coefficients, and items 5 and 6 follow from them.
 
 *Proof of Theorem P5.3.4.* Item 1: the series $t e^{xt}/(e^t-1)$ is the product of $t/(e^t-1) = \sum B_k t^k/k!$ and $e^{xt} = \sum x^j t^j/j!$. The coefficient of $t^m/m!$ in the product is $\sum_{k+j=m} \binom{m}{k} B_k x^j$. So $B_m(x)$ is a polynomial of degree $m$ with leading coefficient $1$.
 
@@ -103,7 +103,7 @@ Item 6: by item 2 and item 5, $\int_0^1 B_m(x)\,dx = (B_{m+1}(1) - B_{m+1}(0))/(
 
 *Proof of Theorem P5.3.7.* Item 3 of Theorem P5.3.4 with $x = 0, 1, \dots, n-1$ gives $B_m(k+1) - B_m(k) = m k^{m-1}$ for $k = 0, \dots, n-1$. Add these equations. The left sides cancel in pairs and leave $B_m(n) - B_m(0)$. $\square$
 
-The idea is to find the coefficients by induction on $m$ with the derivative rule, and to let their decay give convergence.
+Each integration by parts lowers $m$ by one and brings a factor $m/(2\pi i k)$, so the coefficients follow by induction on $m$, and their decay gives convergence.
 
 *Proof of Theorem P5.3.13.* Let $c_k^{(m)} = \int_0^1 B_m(x) e^{-2\pi i k x}\,dx$ be the Fourier coefficient of $\bar B_m$. For $m = 1$ and $k \ne 0$ integration by parts gives $\int_0^1 x e^{-2\pi i k x}\,dx = -1/(2\pi i k)$, because $\int_0^1 e^{-2\pi i k x}\,dx = 0$, so $c_k^{(1)} = -1/(2\pi i k)$. For $m \ge 2$ and $k \ne 0$ integrate by parts with $B_m' = m B_{m-1}$:
 $$c_k^{(m)} = \left[\frac{B_m(x) e^{-2\pi i k x}}{-2\pi i k}\right]_0^1 + \frac{m}{2\pi i k}\,c_k^{(m-1)} = \frac{m}{2\pi i k}\,c_k^{(m-1)}.$$
@@ -111,7 +111,7 @@ The bracket is $0$ since $B_m(1) = B_m(0)$ (Theorem P5.3.4 item 5) and $e^{-2\pi
 
 For $m \ge 2$ the function $\bar B_m$ is continuous (Theorem P5.3.4 item 5) and has period $1$, and $\sum_k |c_k^{(m)}| < \infty$ since $\sum 1/k^m < \infty$. A continuous periodic function whose Fourier coefficients are absolutely summable is the uniform limit of its Fourier series. This gives the first formula. For the second, pair the terms $k$ and $-k$: $e^{2\pi i k x} + e^{-2\pi i k x} = 2\cos 2\pi k x$, and $(2\pi i)^{2r} = (-1)^r (2\pi)^{2r}$. Put $x = 0$ for $B_{2r}$. $\square$
 
-Items 1, 2 and 4 bound the cosine series termwise. Item 3 needs the minimum of its sum $S$, which an induction on the power of $k$ locates at $\frac12$.
+Items 1, 2 and 4 bound the series of Theorem P5.3.13 term by term. Item 3 needs the minimum of the cosine sum $S$, and an induction on the odd power of $k$ in a sine series puts it at $x = \frac12$.
 
 *Proof of Theorem P5.3.16.* Write $c_r = 2\,(2r)!/(2\pi)^{2r}$ and $S(x) = \sum_{k \ge 1} \cos(2\pi k x)/k^{2r}$.
 
@@ -133,7 +133,7 @@ Item 4: the same estimate as item 2, applied to the first formula of Theorem P5.
 
 ### Exercises
 
-Exercises 1 and 3 compute with the rules and check by hand, 2 and 4 prove facts about $x = \frac12$, and 6 and 7 test the proofs of Theorems P5.3.13 and P5.3.16.
+Exercises 1, 3, 5 and 8 compute with the rules and formulas of the section, 2 and 4 prove facts about $x = \frac12$, and 6 and 7 test the proofs of Theorems P5.3.13 and P5.3.16.
 
 1. [M20] Find $B_6(x)$ from item 1 of Theorem P5.3.4 and check that $B_6(\frac12) = -\frac{31}{1344}$.
 2. [M22] Prove that $B_m(\frac12) = -(1 - 2^{1-m}) B_m$ for $m \ge 0$, by comparing the series of $B_m(x)$ and $B_m(x + \frac12)$ with the series of $B_m(2x)$. Check $m = 4$.

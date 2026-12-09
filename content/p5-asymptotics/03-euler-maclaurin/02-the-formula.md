@@ -36,7 +36,7 @@ Lean: the case $p = 1$ in the form for $\sum_{k=a}^{b-1}$ is `TAOCP.S1_2_11.eq3_
 
 **Example P5.3.26.** For $f(x) = 1/x$ on $[1, 10]$ the integral is $\ln 10 = 2.3025851$, the end values give $0.55$, and $T_1 = 0.0825$. With $p = 2$ the sum of these three is $2.9350851$, and $H_{10} = 2.9289683$, so $R_2 = -0.0061168$. With $p = 4$ the sum is $2.9350851 - 0.0083325 = 2.9267526$, so $R_4 = 0.0022157$. The remainder is smaller by the factor $2.8$ and has changed sign.
 
-This is no accident: $R_2 = T_2 + R_4$, and the next theorem shows that the two pieces have opposite signs whenever two derivatives of $f$ keep their sign.
+The change of sign is no accident: $R_2 = T_2 + R_4$, and the next theorem shows that $T_2$ and $R_4$ have opposite signs, so that $R_2$ lies between $0$ and $T_2$, whenever $f^{(4)}$ and $f^{(6)}$ have one constant sign.
 
 **Theorem P5.3.27 (size of the remainder).** Let $m \ge 1$ and let $f$ have $2m + 2$ continuous derivatives on $[a, b]$. Then:
 
@@ -49,7 +49,7 @@ This is no accident: $R_2 = T_2 + R_4$, and the next theorem shows that the two 
 
 **Example P5.3.29.** For $f(x) = x^{-2}$ on $[1, 10]$, $f^{(4)} = 120x^{-6} > 0$ and $f^{(6)} > 0$, so $s = +1$. With $m = 1$: $R_2 = -0.0217323$ and $T_2 = -0.0333330$, so $\theta = 0.6520$, and both have the sign $(-1)^1 = -1$. Item 4 with $p = 2$ gives only $|R_2| \le \frac{2\zeta(2)}{4\pi^2}\int_1^{10} 6x^{-4}\,dx = 0.0833 \cdot 1.998 = 0.1665$, which is true but about eight times the actual size.
 
-The sign hypothesis of item 3 cannot be dropped. For $f(x) = \cos 2\pi x$ on $[0, 7]$ every odd derivative is a multiple of $\sin 2\pi x$, so every end term is $0$, while $\sum_{k=0}^{7} f(k) = 8$, the integral is $0$ and the end values give $1$. Hence $R_{2m} = 7$ for every $m$, although $T_{m+1} = 0$; the sign of $f^{(2m+2)}$ alternates. Item 4 allows this, since it gives $|R_2| \le \frac{1}{12}\int_0^7 |f''|\,dx = \frac{14\pi}{3} = 14.66$.
+The sign hypothesis of item 3 cannot be dropped. For $f(x) = \cos 2\pi x$ on $[0, 7]$ every odd derivative is a multiple of $\sin 2\pi x$, which vanishes at the integers, so every end term is $0$. But $\sum_{k=0}^{7} f(k) = 8$, the integral is $0$ and the end values give $1$, so $R_{2m} = 7$ for every $m$, where item 3 would give $R_{2m} = \theta \cdot 0$. The hypothesis fails because $f^{(2m+2)} = \pm(2\pi)^{2m+2}\cos 2\pi x$ changes sign. Item 4 needs no sign, and with $\int_0^7 |\cos 2\pi x|\,dx = \frac{14}{\pi}$ it gives $|R_2| \le \frac{1}{12} \cdot 4\pi^2 \cdot \frac{14}{\pi} = \frac{14\pi}{3} = 14.66$.
 
 For sums such as $H_N$ the interval has no right end, and the left end contributes a constant.
 
