@@ -82,7 +82,7 @@ The absolute value is the distance of the point $(x, y)$ from the origin of the 
 
 For $z = 3 + 4i$ the definition gives $|z| = \sqrt{9 + 16} = 5$ and $z \bar z = 25$. For $z = 1 + 2i$ and $w = 3 - i$ the product is $zw = 3 - i + 6i - 2i^2 = 5 + 5i$, so $|zw| = \sqrt{50} = 5\sqrt2$, and indeed $|z| = \sqrt5$, $|w| = \sqrt{10}$ and $\sqrt5 \cdot \sqrt{10} = \sqrt{50}$.
 
-*Proof of the product rule.* The idea is to pass through the conjugate, which turns the square root into a product. The conjugate of a product is the product of the conjugates: $\overline{zw} = \bar z \bar w$, by a direct expansion of $(x + iy)(u + iv) = (xu - yv) + i(xv + yu)$ and of $(x - iy)(u - iv) = (xu - yv) - i(xv + yu)$. Then $|zw|^2 = zw\,\overline{zw} = z \bar z\, w \bar w = |z|^2 |w|^2$. Both sides are nonnegative, so the square roots agree: $|zw| = |z||w|$. $\square$
+*Proof of the product rule.* Pass through the conjugate, which turns the square root into a product. The conjugate of a product is the product of the conjugates: $\overline{zw} = \bar z \bar w$, by a direct expansion of $(x + iy)(u + iv) = (xu - yv) + i(xv + yu)$ and of $(x - iy)(u - iv) = (xu - yv) - i(xv + yu)$. Then $|zw|^2 = zw\,\overline{zw} = z \bar z\, w \bar w = |z|^2 |w|^2$. Both sides are nonnegative, so the square roots agree: $|zw| = |z||w|$. $\square$
 
 With the numbers in place, powers come next. The recursion below is the starting point, and the rest of the section extends it step by step.
 
@@ -137,7 +137,7 @@ Node: TA5VGG8ZP8 · Lean: `TAOCP.S1_2_2.eq7`, `TAOCP.S1_2_2.eq7_digits`, `TAOCP.
 
 The numbers $t_k$ and $t_k + 10^{-k}$ are rational, so both bounds are rational powers, which are already defined. The lower bounds rise with $k$ and the upper bounds fall with $k$. The definition claims that exactly one real number lies in all these intervals, and that it deserves to be called $b^x$. That claim has two parts: the widths of the intervals go to zero, which needs a bound, and nested intervals with vanishing widths have a common point, which is the completeness of the real numbers.
 
-To see the squeeze at work, take $b = 2$ and $x = \pi = 3.14159265\ldots$. The intervals for the first values of $k$ are, to five decimals,
+As an example, take $b = 2$ and $x = \pi = 3.14159265\ldots$. The intervals for the first values of $k$ are, to five decimals,
 
 | $k$ | $t_k$ | lower bound $2^{t_k}$ | upper bound $2^{t_k + 10^{-k}}$ |
 |---|---|---|---|
@@ -273,7 +273,7 @@ This is the simplest method to find a logarithm, and it needs only exact powers:
 
 Take $y = 2$ and $b = 10$. For $k = 1$, $2^{10} = 1024$ lies between $10^3$ and $10^4$, so $m = 3$ and $\log_{10} 2 \in [0.3, 0.4)$. For $k = 2$, $2^{100} = 1.2676\ldots \times 10^{30}$, so $m = 30$ and $\log_{10} 2 \in [0.30, 0.31)$. For $k = 3$, $2^{1000} = 1.0715\ldots \times 10^{301}$, so $m = 301$ and $\log_{10} 2 \in [0.301, 0.302)$. The same procedure for $y = 3$ uses $3^{10} = 59049$, which gives $m = 4$, then $3^{100} = 5.15\ldots \times 10^{47}$, which gives $m = 47$, and $3^{1000} = 1.32\ldots \times 10^{477}$, which gives $m = 477$, and so $\log_{10} 3 = 0.477\ldots$.
 
-*Proof.* The idea is that taking logarithms turns the two inequalities into the definition of a floor. Put $x = \log_b y$. By the rule for a power, $\log_b(y^{10^k}) = 10^k x$. Since $b > 1$, the function $s \mapsto b^s$ is strictly increasing, and so is its inverse. An integer $m$ satisfies $b^m \le y^{10^k} < b^{m+1}$ if and only if $m \le 10^k x < m + 1$, that is $m = \lfloor 10^k x \rfloor$. $\square$
+*Proof.* Taking logarithms turns the two inequalities into the definition of a floor. Put $x = \log_b y$. By the rule for a power, $\log_b(y^{10^k}) = 10^k x$. Since $b > 1$, the function $s \mapsto b^s$ is strictly increasing, and so is its inverse. An integer $m$ satisfies $b^m \le y^{10^k} < b^{m+1}$ if and only if $m \le 10^k x < m + 1$, that is $m = \lfloor 10^k x \rfloor$. $\square$
 
 A logarithm can be expanded in binary instead of decimal, and that expansion is what the squaring method produces.
 

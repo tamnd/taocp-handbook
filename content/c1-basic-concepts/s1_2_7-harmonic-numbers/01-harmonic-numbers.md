@@ -69,7 +69,7 @@ The theorem says that the harmonic series diverges and says how fast: after $2^m
 
 The lower bound is exact at $m = 0$ and $m = 1$. In practice the sum is slow: the first $n$ with $H_n > 3$ is $11$, the first with $H_n > 4$ is $31$, and the first with $H_n > 10$ is $12367$. The theorem alone guarantees only $n \le 2^{19} = 524288$ for the last case, since $1 + 19/2 > 10$, so the bound is correct in kind but wasteful by a factor of about forty in the count of terms.
 
-The idea of the proof is that doubling the index adds at least one half, because the added block has many terms and each is no smaller than the last.
+Doubling the index adds at least one half, because the added block has many terms and each is no smaller than the last.
 
 *Proof.* Induct on $m$. For $m = 0$ the claim is $H_1 = 1 \ge 1$. Let $m \ge 0$ and suppose that $H_{2^m} \ge 1 + m/2$. The difference of two harmonic numbers is a sum of terms:
 
@@ -177,7 +177,7 @@ So $\zeta(2k)$ is a rational number times $\pi^{2k}$, and the rational number co
 
 Four cases show the arithmetic. For $k = 1$ the value is $\frac12 \cdot \frac16 \cdot \frac{4\pi^2}{2} = \frac{\pi^2}6$. For $k = 2$ it is $\frac12 \cdot \frac1{30} \cdot \frac{16\pi^4}{24} = \frac{\pi^4}{90}$. For $k = 3$ it is $\frac12 \cdot \frac1{42} \cdot \frac{64\pi^6}{720} = \frac{\pi^6}{945}$. For $k = 4$ it is $\frac12 \cdot \frac1{30} \cdot \frac{256\pi^8}{40320} = \frac{\pi^8}{9450}$, since $\frac{256}{2 \cdot 30 \cdot 40320} = \frac{256}{2419200} = \frac1{9450}$.
 
-The idea of the proof is to expand the Bernoulli polynomials in Fourier series. Their Fourier coefficients are simple powers of $1/q$, and the value of the series at $x = 0$ is a Bernoulli number, so it equals a multiple of $\sum q^{-2k}$. This proof is not the one of TAOCP, which quotes the result.
+The proof expands the Bernoulli polynomials in Fourier series. Their Fourier coefficients are simple powers of $1/q$, and the value of the series at $x = 0$ is a Bernoulli number, so it equals a multiple of $\sum q^{-2k}$. This proof is not the one of TAOCP, which quotes the result.
 
 *Proof.* Define the polynomials $B_n(x)$ by $B_0(x) = 1$, $B_n'(x) = n B_{n-1}(x)$ and $\int_0^1 B_n(x)\,dx = 0$ for $n \ge 1$. These conditions fix each $B_n(x)$: the first fixes it up to a constant and the second fixes the constant. So $B_1(x) = x - \frac12$ and $B_2(x) = x^2 - x + \frac16$. For $n \ge 2$, $B_n(1) - B_n(0) = \int_0^1 n B_{n-1}(x)\,dx = 0$, so $B_n(1) = B_n(0)$. Write $B_n = B_n(0)$. The rule for the derivative gives the Taylor expansion $B_n(x) = \sum_{j=0}^{n} \binom nj B_j x^{n-j}$, and putting $x = 1$ with $B_n(1) = B_n(0)$ for $n \ge 2$ gives $\sum_{j=0}^{n-1} \binom nj B_j = 0$. This is the recursion above with $m = n - 1$, so these $B_n$ are the Bernoulli numbers.
 

@@ -61,7 +61,7 @@ Node: TAEPGHJ1Y5 · Lean: `TAOCP.S1_2_9.eq3`
 
 A product with $z^m$ puts $m$ zeros in front of the sequence; reading $a_n$ as $0$ for $n < 0$, the right side becomes a sum over all $n \ge 0$. For the constant sequence, $z^2/(1-z) = z^2 + z^3 + z^4 + \cdots$ is the series of $0, 0, 1, 1, 1, \ldots$.
 
-*Proof.* The idea is only a renaming of the index. The term $a_k z^k$ becomes $a_k z^{k+m}$. With $n = k + m$, which ranges over $n \ge m$, the term is $a_{n-m} z^n$. $\square$
+*Proof.* This is only a renaming of the index. The term $a_k z^k$ becomes $a_k z^{k+m}$. With $n = k + m$, which ranges over $n \ge m$, the term is $a_{n-m} z^n$. $\square$
 
 **Theorem C1.1.2.9.4 (shift to the left, TAOCP eq. 1.2.9(4)).** For each integer $m \ge 0$, the series $(G(z) - a_0 - \cdots - a_{m-1} z^{m-1})/z^m$ generates $a_m, a_{m+1}, \ldots$, that is,
 
@@ -83,9 +83,9 @@ Node: TAT7S423VY · Lean: `TAOCP.S1_2_9.eq5`
 
 This is the series of the constant sequence $1, 1, 1, \ldots$ and the most used entry of the table. The change $z \to cz$ turns it into the series $1/(1 - cz)$ of $1, c, c^2, \ldots$; for $c = 3$ it is $1/(1 - 3z) = 1 + 3z + 9z^2 + \cdots$. Where the series converges the formal identity is also one between numbers: at $z = \frac12$ the partial sums of $1 + \frac12 + \frac14 + \cdots$ approach $2 = 1/(1 - \frac12)$.
 
-*Proof.* The idea is to shift the series and subtract it from itself. Let $G$ be the series of $1, 1, 1, \ldots$. By eq. (3), $zG$ is the series of $0, 1, 1, \ldots$, so $(1 - z)G$ has the coefficients $1, 0, 0, \ldots$ and $(1 - z)G = 1$. The series $1 - z$ has constant term $1$, so it has an inverse, and that inverse is $G$. $\square$
+*Proof.* Shift the series and subtract it from itself. Let $G$ be the series of $1, 1, 1, \ldots$. By eq. (3), $zG$ is the series of $0, 1, 1, \ldots$, so $(1 - z)G$ has the coefficients $1, 0, 0, \ldots$ and $(1 - z)G = 1$. The series $1 - z$ has constant term $1$, so it has an inverse, and that inverse is $G$. $\square$
 
-Products are the heart of the matter, because they turn the interplay of several sequences into one series.
+Products are the central case, because they turn the interplay of several sequences into one series.
 
 **Theorem C1.1.2.9.6 (the product of two series, TAOCP eq. 1.2.9(6)).** The product $G(z)H(z)$ of the generating functions of $\langle a_n \rangle$ and $\langle b_n \rangle$ is the generating function of $\langle c_n \rangle$ with
 
@@ -129,7 +129,7 @@ Node: TA54TKPC2N · Lean: `TAOCP.S1_2_9.eq9`
 
 The rule is that of three factors: choose a term from each factor so that the degrees add to $n$. The condition makes each coefficient a finite sum, since factor $j$ differs from $1$ only from degree $j$ on. As an example, the product $\prod_{j \ge 1} (1 + z^j)$ has $a_{j0} = a_{jj} = 1$ and all other $a_{jk} = 0$, so the coefficient of $z^n$ counts the ways to write $n$ as a sum of distinct positive integers. For $n = 6$ they are $6$, $5+1$, $4+2$ and $3+2+1$, four in all, and the expansion begins $1 + z + z^2 + 2z^3 + 2z^4 + 3z^5 + 4z^6 + 5z^7 + \cdots$.
 
-*Proof.* The idea is that for a fixed $n$ the infinite product is really a finite one. Only the factors with $j \le n$ can contribute to the coefficient of $z^n$ by a term other than $a_{j0} = 1$, so the infinite product has the same coefficient of $z^n$ as the product of the first $n + 1$ factors. For a finite product, the formula follows from the proof of eq. (8) by induction on the number of factors. $\square$
+*Proof.* For a fixed $n$ the infinite product is really a finite one. Only the factors with $j \le n$ can contribute to the coefficient of $z^n$ by a term other than $a_{j0} = 1$, so the infinite product has the same coefficient of $z^n$ as the product of the first $n + 1$ factors. For a finite product, the formula follows from the proof of eq. (8) by induction on the number of factors. $\square$
 
 Binomial coefficients enter when a recurrence carries them, and the series to use then is not the ordinary one.
 
@@ -149,7 +149,7 @@ Node: TARXNJTW3G · Lean: `TAOCP.S1_2_9.eq11`
 
 The series $\sum a_n z^n/n!$ is the exponential generating function of $\langle a_n \rangle$, and the theorem says that the product of two such series is the exponential generating function of the binomial convolution (exercise 1.2.9-2). With $a_n = b_n = 1$ both series are $e^z$, and $e^z e^z = e^{2z} = \sum 2^n z^n/n!$, so $c_n = 2^n$, as computed above.
 
-*Proof.* The idea is that the factorials in the definition absorb the binomial coefficient. By eq. (6) the coefficient of $z^n$ in the product is $\sum_{k=0}^n \frac{a_k}{k!} \frac{b_{n-k}}{(n-k)!}$. Since $\frac{1}{k!(n-k)!} = \frac1{n!} \binom nk$, the sum equals $\frac1{n!} \sum_k \binom nk a_k b_{n-k} = c_n / n!$. $\square$
+*Proof.* The factorials in the definition absorb the binomial coefficient. By eq. (6) the coefficient of $z^n$ in the product is $\sum_{k=0}^n \frac{a_k}{k!} \frac{b_{n-k}}{(n-k)!}$. Since $\frac{1}{k!(n-k)!} = \frac1{n!} \binom nk$, the sum equals $\frac1{n!} \sum_k \binom nk a_k b_{n-k} = c_n / n!$. $\square$
 
 Substituting $-z$ for $z$ multiplies the term of degree $n$ by $(-1)^n$, and this can be used to separate even and odd terms.
 
@@ -193,7 +193,7 @@ $$\int_0^z G(t)\,dt = a_0 z + \tfrac12 a_1 z^2 + \tfrac13 a_2 z^3 + \cdots = \su
 
 Node: TATED5YGAF · Lean: `TAOCP.S1_2_9.eq15`, `TAOCP.S1_2_9.integral`, `TAOCP.S1_2_9.derivative_integral`
 
-The integral is again taken term by term; it has constant term $0$ and divides the coefficient of $z^k$ by $k$. The derivative of the integral of $G$ is $G$, and the integral of $G'$ is $G - a_0$, so integration undoes differentiation on series with constant term $0$. The integral of $1/(1-z)$ has the terms $z + \frac12 z^2 + \frac13 z^3 + \cdots$, which is eq. (17).
+The integral is again taken term by term; it has constant term $0$ and divides the coefficient of $z^k$ by $k$. The derivative of the integral of $G$ is $G$, and the integral of $G'$ is $G - a_0$, so integration undoes differentiation on series with constant term $0$. The integral of $1/(1-z)$ has terms $z + \frac12 z^2 + \frac13 z^3 + \cdots$, which is eq. (17).
 
 *Proof.* The integral of $t^{n}$ from $0$ to $z$ is $z^{n+1}/(n+1)$. With $k = n + 1$ the term $a_{k-1} t^{k-1}$ becomes $a_{k-1} z^k / k$. $\square$
 
@@ -219,7 +219,7 @@ Node: TAXVG6PSGJ · Lean: `TAOCP.S1_2_9.lnInvOneSub`, `TAOCP.S1_2_9.eq17`, `TAOC
 
 The logarithm of a series with constant term $1$ is the series with constant term $0$ whose derivative is $G'/G$. At $z = \frac12$ the value is $\ln 2 = 0.693147$, and the first four terms of the series already give $0.6823$.
 
-*Proof.* The idea is that two series with the same constant term and the same derivative are equal. Since $\ln \frac1{1-z} = -\ln (1-z)$ and the derivative of $\ln (1-z)$ is $-1/(1-z)$, the left side has derivative $\frac{1}{1-z}$. By eq. (15) the integral of $\sum z^n$ is $\sum z^{k}/k$, which also has derivative $1/(1-z)$. Both sides have constant term $0$, so they are equal. $\square$
+*Proof.* Two series with the same constant term and the same derivative are equal. Since $\ln \frac1{1-z} = -\ln (1-z)$ and the derivative of $\ln (1-z)$ is $-1/(1-z)$, the left side has derivative $\frac{1}{1-z}$. By eq. (15) the integral of $\sum z^n$ is $\sum z^{k}/k$, which also has derivative $1/(1-z)$. Both sides have constant term $0$, so they are equal. $\square$
 
 **Theorem C1.1.2.9.18 (the harmonic numbers, TAOCP eq. 1.2.9(18)).**
 
@@ -241,7 +241,7 @@ Node: TARVM5FZ9C · Lean: `TAOCP.S1_2_9.eq19`, `TAOCP.S1_2_9.eq19_real`
 
 For a nonnegative integer $r$ the series is the polynomial of the binomial theorem. For other $r$ it is infinite and defines $(1+z)^r$ as a series, with $\binom rk = r(r-1) \cdots (r-k+1)/k!$ as in Section 1.2.6, and it converges for $|z| < 1$. With $r = \frac12$ one gets $\sqrt{1 + z} = 1 + \frac12 z - \frac18 z^2 + \frac1{16} z^3 - \cdots$; at $z = 0.21$ the first four terms give $1 + 0.105 - 0.0055125 + 0.000579 = 1.100066$, which is close to $\sqrt{1.21} = 1.1$.
 
-*Proof.* The idea is to show that the series satisfies the differential equation that $(1+z)^r$ satisfies, and that this fixes it. Let $B(z) = \sum \binom rk z^k$. By eq. (14) the coefficient of $z^k$ in $(1 + z) B'(z)$ is $(k+1) \binom r{k+1} + k \binom rk$. Since $(k+1) \binom r{k+1} = (r - k) \binom rk$, this equals $r \binom rk$, so $(1+z) B' = r B$. For $|z| < 1$ the function $f(z) = (1 + z)^{-r} B(z)$ has derivative $-r (1+z)^{-r-1} B + (1+z)^{-r} B' = (1+z)^{-r-1} ((1+z) B' - r B) = 0$, so $f(z) = f(0) = 1$, that is $B(z) = (1+z)^r$. $\square$
+*Proof.* Show that the series satisfies the differential equation that $(1+z)^r$ satisfies, and that this fixes it. Let $B(z) = \sum \binom rk z^k$. By eq. (14) the coefficient of $z^k$ in $(1 + z) B'(z)$ is $(k+1) \binom r{k+1} + k \binom rk$. Since $(k+1) \binom r{k+1} = (r - k) \binom rk$, this equals $r \binom rk$, so $(1+z) B' = r B$. For $|z| < 1$ the function $f(z) = (1 + z)^{-r} B(z)$ has derivative $-r (1+z)^{-r-1} B + (1+z)^{-r} B' = (1+z)^{-r-1} ((1+z) B' - r B) = 0$, so $f(z) = f(0) = 1$, that is $B(z) = (1+z)^r$. $\square$
 
 When $r$ is a negative integer the coefficients can be written with positive entries, and this form is the one used in counting.
 
@@ -265,7 +265,7 @@ Node: TA4DCTDG01 · Lean: not yet stated
 
 For $t = 0$ the series is eq. (19). For $k \ge 1$ the coefficient is read as $\frac rk \binom{r - kt - 1}{k - 1}$, which is the same number when $r \ne kt$ and the correct value when $r = kt$. The book proves the identity in exercise 1.2.6-25; the proof below is a different one, through Lagrange's theorem, which in turn rests on Cauchy's formula, eq. (32). As an example, take $t = 1$, so that $x^2 = x + z$ and $x = \frac12 (1 + \sqrt{1 + 4z})$. For $r = 3$ one finds $x^3 = x \cdot x^2 = x^2 + zx = x + z + zx$, and expanding gives $1 + 3z + 0 z^2 + z^3 - 3z^4 + 9z^5 - \cdots$. The formula gives the coefficients $\frac3k \binom{2 - k}{k-1}$: $k = 1$ gives $3 \binom 10 = 3$; $k = 2$ gives $\frac32 \binom 01 = 0$; $k = 3$ gives $1 \cdot \binom{-1}2 = 1$; and $k = 4$ gives $\frac34 \binom{-2}3 = \frac34 \cdot (-4) = -3$. The case $k = 3$ has $r = kt$, where the quotient $r/(r - kt)$ is undefined, and the form $\frac rk \binom{r - kt - 1}{k-1}$ still gives the right coefficient $1$.
 
-*Proof.* The idea is to move the equation for $x$ into the form $w = z \varphi(w)$, to which Lagrange's theorem applies. Put $x = 1 + w$. The equation becomes $(1 + w)^t w = z$, that is $w = z \varphi(w)$ with $\varphi(w) = (1 + w)^{-t}$. Lagrange's theorem, proved below, says that for each series $H(w)$ and each $k \ge 1$, $[z^k] H(w(z)) = \frac1k [w^{k-1}] H'(w) \varphi(w)^k$. Take $H(w) = (1+w)^r$. Then $H' \varphi^k = r (1+w)^{r - 1 - tk}$, and by eq. (19), $[w^{k-1}] (1+w)^{r-1-tk} = \binom{r - 1 - tk}{k-1}$. So $[z^k] x^r = \frac rk \binom{r - kt - 1}{k-1}$. For $r \ne kt$ the identity $\binom{s}{k} = \frac sk \binom{s-1}{k-1}$ with $s = r - kt$ turns this into $\binom{r-kt}k \frac r{r-kt}$.
+*Proof.* Move the equation for $x$ into the form $w = z \varphi(w)$, to which Lagrange's theorem applies. Put $x = 1 + w$. The equation becomes $(1 + w)^t w = z$, that is $w = z \varphi(w)$ with $\varphi(w) = (1 + w)^{-t}$. Lagrange's theorem, proved below, says that for each series $H(w)$ and each $k \ge 1$, $[z^k] H(w(z)) = \frac1k [w^{k-1}] H'(w) \varphi(w)^k$. Take $H(w) = (1+w)^r$. Then $H' \varphi^k = r (1+w)^{r - 1 - tk}$, and by eq. (19), $[w^{k-1}] (1+w)^{r-1-tk} = \binom{r - 1 - tk}{k-1}$. So $[z^k] x^r = \frac rk \binom{r - kt - 1}{k-1}$. For $r \ne kt$ the identity $\binom{s}{k} = \frac sk \binom{s-1}{k-1}$ with $s = r - kt$ turns this into $\binom{r-kt}k \frac r{r-kt}$.
 
 It remains to prove Lagrange's theorem. Let $w(z)$ be the series with $w = z \varphi(w)$ and $\varphi(0) \ne 0$; it exists and is unique, because the coefficients can be solved for one at a time. For $z$ small, the map $z \mapsto w$ has $w(z) = z \varphi(0) + \cdots$ and is one to one near $0$. By eq. (32), $[z^k] H(w(z)) = \frac1{2\pi i} \oint H(w(z)) z^{-k-1} dz$. Change the variable to $w$, with $z = w/\varphi(w)$ and $dz = (1/\varphi - w \varphi'/\varphi^2) dw$. The integral becomes $\frac1{2\pi i} \oint H \varphi^k w^{-k-1} dw - \frac1{2\pi i} \oint H w^{-k} \varphi^{k-1} \varphi' dw$ over a small circle in $w$. In the second integral $\varphi^{k-1} \varphi' dw = \frac1k d(\varphi^k)$, and an integration by parts on a closed curve gives $-\frac1k \oint H w^{-k} d(\varphi^k) = \frac1k \oint \varphi^k (H' w^{-k} - k H w^{-k-1}) dw$. The term with $H w^{-k-1}$ cancels the first integral. What remains is $\frac1{2\pi i} \cdot \frac1k \oint H' \varphi^k w^{-k} dw = \frac1k [w^{k-1}] H' \varphi^k$. $\square$
 
@@ -291,7 +291,7 @@ Node: TAZVKN94SN · Lean: `TAOCP.S1_2_9.eq23`, `TAOCP.S1_2_9.coeff_exp_sub_one_p
 
 The numbers $\{k, n\}$ are the Stirling numbers of the second kind, the numbers of partitions of a $k$-element set into $n$ nonempty subsets. The theorem says that $(e^z-1)^n / n!$ is their exponential generating function in $k$, and the first two terms displayed are the start of the sum (exercise 1.2.9-5). For $n = 2$ one finds $(e^z - 1)^2 = z^2 + z^3 + \frac7{12} z^4 + \cdots$, since $\{2, 2\} = 1$, $\{3, 2\} = 3$ and $\{4, 2\} = 7$ give $2! \cdot \{k, 2\} / k!$ equal to $1$, $\frac66 = 1$ and $\frac{14}{24} = \frac7{12}$.
 
-*Proof.* The idea is that both sides satisfy the same first order differential equation in $z$ with the same starting value, which determines them step by step in $n$. Let $M_n(z) = \sum_k \{k, n\} z^k / k!$. The recurrence $\{k+1, n\} = n \{k, n\} + \{k, n-1\}$ and eq. (14) give $M_n' = \sum_k \{k+1, n\} z^k/k! = n M_n + M_{n-1}$. Put $N_n = (e^z - 1)^n / n!$. Its derivative is $e^z (e^z - 1)^{n-1} / (n-1)! = ((e^z - 1) + 1)(e^z-1)^{n-1}/(n-1)! = n N_n + N_{n-1}$. So both sequences obey the same equation. For $n = 0$, $M_0 = 1 = N_0$ since $\{k, 0\} = 0$ for $k > 0$. Suppose $M_{n-1} = N_{n-1}$ for some $n \ge 1$. Then $M_n$ and $N_n$ both solve $y' = n y + N_{n-1}$ with $y(0) = 0$. Their difference $D$ has $D' = nD$ and $D(0) = 0$, so each coefficient of $D$ is $0$ by induction on the degree. Hence $M_n = N_n$, which is the claim. $\square$
+*Proof.* Both sides satisfy the same first order differential equation in $z$ with the same starting value, which determines them step by step in $n$. Let $M_n(z) = \sum_k \{k, n\} z^k / k!$. The recurrence $\{k+1, n\} = n \{k, n\} + \{k, n-1\}$ and eq. (14) give $M_n' = \sum_k \{k+1, n\} z^k/k! = n M_n + M_{n-1}$. Put $N_n = (e^z - 1)^n / n!$. Its derivative is $e^z (e^z - 1)^{n-1} / (n-1)! = ((e^z - 1) + 1)(e^z-1)^{n-1}/(n-1)! = n N_n + N_{n-1}$. So both sequences obey the same equation. For $n = 0$, $M_0 = 1 = N_0$ since $\{k, 0\} = 0$ for $k > 0$. Suppose $M_{n-1} = N_{n-1}$ for some $n \ge 1$. Then $M_n$ and $N_n$ both solve $y' = n y + N_{n-1}$ with $y(0) = 0$. Their difference $D$ has $D' = nD$ and $D(0) = 0$, so each coefficient of $D$ is $0$ by induction on the degree. Hence $M_n = N_n$, which is the claim. $\square$
 
 **Theorem C1.1.2.9.24 (the series of $\ln (1 + z)$, TAOCP eq. 1.2.9(24)).**
 
@@ -313,7 +313,7 @@ Node: TAXQBKD1NT · Lean: `TAOCP.S1_2_9.eq25`
 
 For $m = 0$ this is eq. (18). In general the coefficient is a binomial coefficient times a difference of harmonic numbers. Take $m = 1$, so that the series is $\frac1{(1-z)^2} \ln \frac1{1-z} = z + \frac52 z^2 + \frac{13}3 z^3 + \cdots$. The formula gives $(H_2 - H_1) \binom21 = \frac12 \cdot 2 = 1$ for $k = 1$, $(H_3 - H_1) \binom32 = \frac56 \cdot 3 = \frac52$ for $k = 2$, and $(H_4 - H_1) \binom43 = \frac{13}{12} \cdot 4 = \frac{13}3$ for $k = 3$. A direct product confirms the middle value: in $(1 + 2z + 3z^2)(z + \frac12 z^2 + \frac13 z^3)$ the coefficient of $z^2$ is $\frac12 + 2 = \frac52$.
 
-*Proof.* The idea is to differentiate eq. (20) with respect to the exponent, which brings down the logarithm. Let $s$ be a variable. By eq. (19), $(1 - z)^{-s} = \sum_k \binom{s + k - 1}k z^k$, where $\binom{s+k-1}k = s(s+1) \cdots (s+k-1)/k!$ is a polynomial in $s$. The derivative of the left side with respect to $s$ is $-\ln(1-z) (1-z)^{-s} = (1-z)^{-s} \ln \frac1{1-z}$. The derivative of the right side is, by the product rule for $s(s+1)\cdots(s+k-1)$, $\sum_k \frac{s(s+1)\cdots(s+k-1)}{k!} \sum_{j=0}^{k-1} \frac1{s + j} z^k$. Put $s = m + 1$: the product becomes $\binom{m+k}k$, and $\sum_{j=0}^{k-1} \frac1{m+1+j} = H_{m+k} - H_m$. $\square$
+*Proof.* Differentiate eq. (20) with respect to the exponent, which brings down the logarithm. Let $s$ be a variable. By eq. (19), $(1 - z)^{-s} = \sum_k \binom{s + k - 1}k z^k$, where $\binom{s+k-1}k = s(s+1) \cdots (s+k-1)/k!$ is a polynomial in $s$. The derivative of the left side with respect to $s$ is $-\ln(1-z) (1-z)^{-s} = (1-z)^{-s} \ln \frac1{1-z}$. The derivative of the right side is, by the product rule for $s(s+1)\cdots(s+k-1)$, $\sum_k \frac{s(s+1)\cdots(s+k-1)}{k!} \sum_{j=0}^{k-1} \frac1{s + j} z^k$. Put $s = m + 1$: the product becomes $\binom{m+k}k$, and $\sum_{j=0}^{k-1} \frac1{m+1+j} = H_{m+k} - H_m$. $\square$
 
 **Theorem C1.1.2.9.26 (the powers of the logarithm, TAOCP eq. 1.2.9(26)).** For each integer $n \ge 0$,
 
@@ -323,7 +323,7 @@ Node: TAGPCNSJ3Z · Lean: `TAOCP.S1_2_9.eq26`, `TAOCP.S1_2_9.coeff_lnInvOneSub_p
 
 The numbers $[k, n]$ are the Stirling numbers of the first kind, the numbers of permutations of $k$ objects with $n$ cycles, and the theorem is the partner of eq. (23). For $n = 2$ one finds $(\ln \frac1{1-z})^2 = z^2 + z^3 + \frac{11}{12} z^4 + \cdots$, with $[2, 2] = 1$, $[3, 2] = 3$ and $[4, 2] = 11$, so that $2 \cdot 3/3! = 1$ and $2 \cdot 11/4! = \frac{11}{12}$. Squaring directly confirms this: $(z + \frac12 z^2 + \frac13 z^3)^2$ has the $z^4$ coefficient $2 \cdot \frac13 + \frac14 = \frac{11}{12}$.
 
-*Proof.* The idea is again to compare two sequences with the same differential recurrence, this time $(1 - z)y' = g$. Let $L_n(z) = \sum_k [k, n] z^k / k!$. The recurrence is $[k+1, n] = k [k, n] + [k, n-1]$. By eq. (14), $L_n' = \sum_k [k+1, n] z^k / k! = \sum_k k [k, n] z^k / k! + L_{n-1} = z L_n' + L_{n-1}$, so $(1 - z) L_n' = L_{n-1}$, and $L_n(0) = 0$ for $n \ge 1$. Let $\ell = \ln \frac1{1-z}$, so that $\ell' = 1/(1-z)$. Then $(\ell^n / n!)' = \ell^{n-1}\ell'/(n-1)! = \frac{1}{1 - z} \cdot \ell^{n-1}/(n-1)!$, so $\ell^n/n!$ satisfies the same equation with the same value $0$ at $z = 0$. A series $y$ with $(1-z) y' = g$ and given $y(0)$ is unique, since the coefficients are found one by one from $(k+1) y_{k+1} - k y_k = g_k$. By induction on $n$ from $L_0 = 1 = \ell^0$, $L_n = \ell^n / n!$. $\square$
+*Proof.* As for the numbers $\{k, n\}$, compare two sequences with the same differential recurrence, this time $(1 - z)y' = g$. Let $L_n(z) = \sum_k [k, n] z^k / k!$. The recurrence is $[k+1, n] = k [k, n] + [k, n-1]$. By eq. (14), $L_n' = \sum_k [k+1, n] z^k / k! = \sum_k k [k, n] z^k / k! + L_{n-1} = z L_n' + L_{n-1}$, so $(1 - z) L_n' = L_{n-1}$, and $L_n(0) = 0$ for $n \ge 1$. Let $\ell = \ln \frac1{1-z}$, so that $\ell' = 1/(1-z)$. Then $(\ell^n / n!)' = \ell^{n-1}\ell'/(n-1)! = \frac{1}{1 - z} \cdot \ell^{n-1}/(n-1)!$, so $\ell^n/n!$ satisfies the same equation with the same value $0$ at $z = 0$. A series $y$ with $(1-z) y' = g$ and given $y(0)$ is unique, since the coefficients are found one by one from $(k+1) y_{k+1} - k y_k = g_k$. By induction on $n$ from $L_0 = 1 = \ell^0$, $L_n = \ell^n / n!$. $\square$
 
 The first kind also has a polynomial identity, which says that the Stirling numbers are the coefficients of a rising power.
 
@@ -345,7 +345,7 @@ Node: TAYPTWYHRJ · Lean: `TAOCP.S1_2_9.eq28`
 
 For fixed $n$ the ordinary generating function of $\{k, n\}$ in $k$ is a rational function, the counterpart of eq. (23) with $z^k$ in place of $z^k/k!$. For $n = 2$, $z^2 / ((1-z)(1-2z)) = z^2 + 3z^3 + 7z^4 + 15z^5 + 31z^6 + \cdots$, and indeed $\{k, 2\} = 2^{k-1} - 1$ for $k = 2, \ldots, 6$ is $1, 3, 7, 15, 31$.
 
-*Proof.* The idea is to read the factor $(1 - nz)$ as a recurrence in $k$. Let $Q_n$ be the left side, so that $Q_0 = 1$ and $(1 - nz) Q_n = z Q_{n-1}$. In the coefficient of $z^k$ this reads $q_{n,k} - n q_{n,k-1} = q_{n-1,k-1}$, that is $q_{n,k} = n q_{n,k-1} + q_{n-1,k-1}$. This is the recurrence $\{k, n\} = n \{k-1, n\} + \{k-1, n-1\}$ of the second kind. The initial values agree: $q_{0,k} = [k = 0] = \{k, 0\}$ and $q_{n,0} = 0 = \{0, n\}$ for $n \ge 1$. By induction on $k$ and $n$, $q_{n,k} = \{k, n\}$. $\square$
+*Proof.* Read the factor $(1 - nz)$ as a recurrence in $k$. Let $Q_n$ be the left side, so that $Q_0 = 1$ and $(1 - nz) Q_n = z Q_{n-1}$. In the coefficient of $z^k$ this reads $q_{n,k} - n q_{n,k-1} = q_{n-1,k-1}$, that is $q_{n,k} = n q_{n,k-1} + q_{n-1,k-1}$. This is the recurrence $\{k, n\} = n \{k-1, n\} + \{k-1, n-1\}$ of the second kind. The initial values agree: $q_{0,k} = [k = 0] = \{k, 0\}$ and $q_{n,0} = 0 = \{0, n\}$ for $n \ge 1$. By induction on $k$ and $n$, $q_{n,k} = \{k, n\}$. $\square$
 
 The last numbers of the table are defined by an inverse, and the definition needs to be turned into a recurrence before it can be used.
 
@@ -369,7 +369,7 @@ Node: TAHZ4TRZBF · Lean: not yet stated
 
 The method is Lagrange's theorem again (see exercise 2.3.4.4-29). With $t = 1$ and $r = 1$ the coefficients are $(1 + k)^{k-1}/k! = 1, 1, \frac32, \frac83, \frac{125}{24}, \frac{54}5$ for $k = 0, \ldots, 5$, and a direct iteration of $x = e^{zx}$ starting from $x = 1$ gives the same series $1 + z + \frac32 z^2 + \frac83 z^3 + \frac{125}{24} z^4 + \frac{54}5 z^5$.
 
-*Proof.* The idea is to take the logarithm, which puts the equation into the form that Lagrange's theorem needs. Let $u = \ln x$. Then $u = z x^t = z e^{tu}$, so $u = z \varphi(u)$ with $\varphi(u) = e^{tu}$. By Lagrange's theorem (in the proof of eq. (21)), with $H(u) = e^{ru}$: $[z^k] x^r = \frac1k [u^{k-1}] r e^{ru} e^{tku} = \frac rk \cdot \frac{(r + tk)^{k-1}}{(k-1)!} = \frac{r (r+kt)^{k-1}}{k!}$. $\square$
+*Proof.* Take the logarithm, which puts the equation into the form that Lagrange's theorem needs. Let $u = \ln x$. Then $u = z x^t = z e^{tu}$, so $u = z \varphi(u)$ with $\varphi(u) = e^{tu}$. By Lagrange's theorem (in the proof of eq. (21)), with $H(u) = e^{ru}$: $[z^k] x^r = \frac1k [u^{k-1}] r e^{ru} e^{tku} = \frac rk \cdot \frac{(r + tk)^{k-1}}{(k-1)!} = \frac{r (r+kt)^{k-1}}{k!}$. $\square$
 
 One more piece of notation, which the rest of the section uses constantly, names the coefficient that a series carries at a given degree.
 
@@ -389,7 +389,7 @@ Node: TA5HXMXEAY · Lean: not yet stated
 
 An integral over a circle picks one coefficient out of the function, which is why it is used mostly to estimate coefficients. For a numerical test let $G = 1/(1 - z - z^2)$ and $n = 3$, and take $r = 0.4$, which is smaller than the radius of convergence $1/\phi = 0.618$. The average of $G(z) z^{-3}$ over $4000$ equally spaced points of the circle is $3.000000$ to six places, and $[z^3] G = F_4 = 3$; the agreement is so close because such an average differs from $a_3$ only by the terms $a_{3 + 4000j} r^{4000j}$ with $j \ge 1$.
 
-*Proof.* The idea is that the integral of a power of $z$ over a circle around $0$ vanishes unless the power is $-1$. For $|z| = r < |z_0|$ the series converges uniformly, so the integral of the sum is the sum of the integrals. The integral of $z^m$ over the circle is $0$ for each integer $m \ne -1$, since $z^m$ has the antiderivative $z^{m+1}/(m+1)$. For $m = -1$ the parametrization $z = r e^{i\theta}$ gives $\int_{-\pi}^{\pi} (r e^{i\theta})^{-1} d(r e^{i\theta}) = i \int_{-\pi}^{\pi} d\theta = 2\pi i$. Hence $\oint G(z) z^{-n-1} dz = \sum_k a_k \oint z^{k - n - 1} dz = 2\pi i \, a_n$. $\square$
+*Proof.* The integral of a power of $z$ over a circle around $0$ vanishes unless the power is $-1$. For $|z| = r < |z_0|$ the series converges uniformly, so the integral of the sum is the sum of the integrals. The integral of $z^m$ over the circle is $0$ for each integer $m \ne -1$, since $z^m$ has the antiderivative $z^{m+1}/(m+1)$. For $m = -1$ the parametrization $z = r e^{i\theta}$ gives $\int_{-\pi}^{\pi} (r e^{i\theta})^{-1} d(r e^{i\theta}) = i \int_{-\pi}^{\pi} d\theta = 2\pi i$. Hence $\oint G(z) z^{-n-1} dz = \sum_k a_k \oint z^{k - n - 1} dz = 2\pi i \, a_n$. $\square$
 
 The rest of the section applies this machinery to one problem: the sums of products of numbers with repeats allowed, which have no closed form in $n$ but which can be expressed through the power sums. The first step is to name the objects.
 
@@ -429,7 +429,7 @@ Node: TAZRSZ59NG · Lean: `TAOCP.S1_2_9.eq36`
 
 The product form shows that $G$ is $1$ over a polynomial in $z$ of degree at most $n$. For $x = (1, 2, 3)$ the product $1/((1-z)(1-2z)(1-3z)) = 1 + 6z + 25z^2 + 90z^3 + \cdots$ agrees with the series above.
 
-*Proof.* The idea is that choosing a power of $x_k$ from each factor is the same as choosing a monomial. By eq. (5) with $z \to x_k z$, $1/(1 - x_k z) = \sum_{e \ge 0} x_k^e z^e$. By eq. (9) for a finite product, the coefficient of $z^m$ in the product of the $n$ series is the sum of $x_1^{e_1} \cdots x_n^{e_n}$ over all $e_1 + \cdots + e_n = m$, so it contains each monomial of degree $m$ once. A product $x_{j_1} \cdots x_{j_m}$ with $j_1 \le \cdots \le j_m$ is the monomial with exponents $e_i$ equal to the number of $j$'s equal to $i$, so the sum is $h_m$. $\square$
+*Proof.* Choosing a power of $x_k$ from each factor is the same as choosing a monomial. By eq. (5) with $z \to x_k z$, $1/(1 - x_k z) = \sum_{e \ge 0} x_k^e z^e$. By eq. (9) for a finite product, the coefficient of $z^m$ in the product of the $n$ series is the sum of $x_1^{e_1} \cdots x_n^{e_n}$ over all $e_1 + \cdots + e_n = m$, so it contains each monomial of degree $m$ once. A product $x_{j_1} \cdots x_{j_m}$ with $j_1 \le \cdots \le j_m$ is the monomial with exponents $e_i$ equal to the number of $j$'s equal to $i$, so the sum is $h_m$. $\square$
 
 Taking the logarithm turns the product into a sum of simple series, and the power sums appear at once.
 
@@ -453,7 +453,7 @@ Node: TAYSX7K3S7 · Lean: not yet stated
 
 This answers the question of the section. There is one term for each partition of $m$, a way to write $m$ as an unordered sum of positive integers, with $k_j$ the number of parts equal to $j$, so the number of terms is $p(m)$, and the formula does not depend on the number $n$ of variables. For the partition $10 = 3 + 3 + 2 + 1 + 1$ one has $k_1 = 2$, $k_2 = 1$, $k_3 = 2$ and all other $k_j = 0$, so the term of $h_{10}$ is $\frac{S_1^2}{1^2 \cdot 2!} \cdot \frac{S_2}{2 \cdot 1!} \cdot \frac{S_3^2}{3^2 \cdot 2!} = \frac1{72} S_1^2 S_2 S_3^2$. Since $10$ has $42$ partitions, $h_{10}$ has $42$ terms. For $m = 4$ the five terms give $h_4 = \frac1{24} S_1^4 + \frac14 S_1^2 S_2 + \frac18 S_2^2 + \frac13 S_1 S_3 + \frac14 S_4$. For $x = (1, 2, 3)$, with $S = 6, 14, 36, 98$, the five terms are $54$, $126$, $24.5$, $72$ and $24.5$, and they sum to $301 = h_4$, the value found directly above.
 
-*Proof.* The idea is to exponentiate eq. (37) and expand each exponential factor separately. By eq. (37), $G(z) = e^{\ln G(z)} = \exp \bigl( \sum_{k \ge 1} S_k z^k / k \bigr)$. The exponential of a sum is the product of the exponentials, so $G = \prod_{k \ge 1} e^{S_k z^k/k}$. By eq. (22), the factor with index $j$ is $e^{S_j z^j / j} = \sum_{k_j \ge 0} \frac{S_j^{k_j} z^{j k_j}}{j^{k_j} k_j!}$. By eq. (9), the coefficient of $z^m$ in the product is the sum, over all sequences $k_1, k_2, \ldots$ with $k_1 + 2k_2 + 3k_3 + \cdots = m$, of the product of the coefficients. Such a sequence has $k_j = 0$ for $j > m$, which is the stated formula. $\square$
+*Proof.* Exponentiate eq. (37) and expand each exponential factor separately. By eq. (37), $G(z) = e^{\ln G(z)} = \exp \bigl( \sum_{k \ge 1} S_k z^k / k \bigr)$. The exponential of a sum is the product of the exponentials, so $G = \prod_{k \ge 1} e^{S_k z^k/k}$. By eq. (22), the factor with index $j$ is $e^{S_j z^j / j} = \sum_{k_j \ge 0} \frac{S_j^{k_j} z^{j k_j}}{j^{k_j} k_j!}$. By eq. (9), the coefficient of $z^m$ in the product is the sum, over all sequences $k_1, k_2, \ldots$ with $k_1 + 2k_2 + 3k_3 + \cdots = m$, of the product of the coefficients. Such a sequence has $k_j = 0$ for $j > m$, which is the stated formula. $\square$
 
 The sum over partitions grows quickly with $m$, so a recurrence that computes each $h_n$ from the earlier ones is worth having; it comes from differentiating instead of exponentiating.
 
@@ -465,7 +465,7 @@ Node: TA27DQ7W0M · Lean: `TAOCP.S1_2_9.eq39`
 
 The recurrence also works in the other direction, giving $S_n$ from the $h$'s: $S_1 = h_1$, $S_2 = 2h_2 - h_1^2$ and $S_3 = 3h_3 - 3h_1 h_2 + h_1^3$ (exercise 1.2.9-11). It is one form of Newton's identities between power sums and symmetric functions. For $x = (1, 2, 3)$ with $S = 6, 14, 36, 98$ one finds $h_1 = 6$, $h_2 = \frac12 (6 \cdot 6 + 14) = 25$, $h_3 = \frac13 (6 \cdot 25 + 14 \cdot 6 + 36) = \frac{270}3 = 90$, $h_4 = \frac14 (6 \cdot 90 + 14 \cdot 25 + 36 \cdot 6 + 98) = \frac{1204}4 = 301$ and $h_5 = 966$. The values agree with those from the product form.
 
-*Proof.* The idea is to differentiate the logarithm of eq. (37), which removes the logarithm and leaves a product with $G$. From eq. (37), $\ln G(z) = \sum S_k z^k / k$, and differentiating gives $G'(z)/G(z) = \sum_{k \ge 1} S_k z^{k-1}$, so $G'(z) = G(z) \sum_{k \ge 1} S_k z^{k-1}$. The coefficient of $z^{n-1}$ on the left is $n h_n$ by eq. (14). On the right it is $\sum_{k=1}^n S_k h_{n-k}$ by eq. (6). Divide by $n$. $\square$
+*Proof.* Differentiate the logarithm of eq. (37), which removes the logarithm and leaves a product with $G$. From eq. (37), $\ln G(z) = \sum S_k z^k / k$, and differentiating gives $G'(z)/G(z) = \sum_{k \ge 1} S_k z^{k-1}$, so $G'(z) = G(z) \sum_{k \ge 1} S_k z^{k-1}$. The coefficient of $z^{n-1}$ on the left is $n h_n$ by eq. (14). On the right it is $\sum_{k=1}^n S_k h_{n-k}$ by eq. (6). Divide by $n$. $\square$
 
 ### Algorithms and programs
 

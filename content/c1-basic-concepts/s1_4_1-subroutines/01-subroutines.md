@@ -51,7 +51,7 @@ Node: 1.4.1-thm-linkage · Lean: not yet stated
 
 The proof also gives the cost of the linkage: the call, the instruction STJ and the exit jump take $1$, $2$ and $1$ u.
 
-To see the theorem at work, let a caller have JMP ABS at the address $101$, where ABS is the subroutine of the specification example below. At the entrance rJ is $102$, and the first instruction of ABS, STJ EXIT, turns the cell EXIT into a jump to $102$, so after the return the next instruction to run is the one at $102$, the instruction after the call.
+As an example, let a caller have JMP ABS at the address $101$, where ABS is the subroutine of the specification example below. At the entrance rJ is $102$, and the first instruction of ABS, STJ EXIT, turns the cell EXIT into a jump to $102$, so after the return the next instruction to run is the one at $102$, the instruction after the call.
 
 With the mechanism settled, the first question of the section is what a subroutine saves. The answer depends on three numbers, the length $k$ of the code, the number $m$ of places that use it, and the length of a call.
 
@@ -74,7 +74,7 @@ The form of the answer shows when a subroutine pays. The saving is positive if a
 
 A two-word block needs five places before it gains anything, while a block of five words or more gains already at the second place. For a concrete case take $k = 3$ and $m = 6$. The three words LDA A, ADD B and STA C in six places take $18$ words. With a subroutine they take $6$ call words, $3$ words of code, one STJ and one exit, which is $11$ words, and $18 - 11 = 7 = 5 \cdot 2 - 3$.
 
-Space is bought with time, and the next theorem prices it. The idea is that the body of the subroutine is the very code that the copy would have contained, so only the linkage adds time.
+Space is bought with time, and the next theorem prices it. The body of the subroutine is the very code that the copy would have contained, so only the linkage adds time.
 
 **Theorem C1.1.4.1.4 (the cost of time, TAOCP Section 1.4.1).** If the subroutine is called $t$ times in a run, then the program with the subroutine takes $4t$ more cycles than the program without it, in the model of the previous theorem.
 
@@ -122,7 +122,7 @@ A specification promises that the other registers are unchanged, and a subroutin
 
 Node: 1.4.1-thm-save-register · Lean: not yet stated
 
-*Proof.* The idea is to turn the instruction ENT3 * into a constant: the store writes the old rI3 into its address part, and when control reaches it, it loads that value back. The instruction ST3 3F(0:2) stores the sign and the two bytes of rI3 in the sign and address bytes of the cell 3H. In the text that cell is the instruction ENT3 *, whose address is its own location. After the store, the cell is ENT3 with the old value $v$ of rI3 as address, and the instruction at 3H loads $v$ in rI3 again. The instruction ST3 takes $2$ u and ENT3 takes $1$ u, so the cost is $3$ u. The two instructions are two words. $\square$
+*Proof.* Turn the instruction ENT3 * into a constant: the store writes the old rI3 into its address part, and when control reaches it, it loads that value back. The instruction ST3 3F(0:2) stores the sign and the two bytes of rI3 in the sign and address bytes of the cell 3H. In the text that cell is the instruction ENT3 *, whose address is its own location. After the store, the cell is ENT3 with the old value $v$ of rI3 as address, and the instruction at 3H loads $v$ in rI3 again. The instruction ST3 takes $2$ u and ENT3 takes $1$ u, so the cost is $3$ u. The two instructions are two words. $\square$
 
 Take the subroutine MAXN of the next part, add the two lines, and change its line J3Z EXIT to J3Z 3F, so that the scan leaves through 3H. Run on $n = 3$ and the data $3, 8, 5$, it leaves rI3 $= 3$ at the exit and takes $28$ u, which is $3$ u more than the $25$ u of the version without the two lines. In that version rI3 is $0$ at the exit.
 

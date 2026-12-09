@@ -75,7 +75,7 @@ Node: TA6QETC2S6 · Lean: not yet stated
 
 The product of the two neighbours of $F_n$ differs from $F_n^2$ by only $1$, with alternating sign. For $n \ge 2$ divide by $F_n F_{n-1}$: the ratios $F_{n+1}/F_n$ and $F_n/F_{n-1}$ differ by exactly $(-1)^n/(F_n F_{n-1})$, so successive ratios jump back and forth by amounts that shrink fast, and that is why they close in on a limit from both sides. The identity has an immediate consequence: $F_n$ and $F_{n+1}$ have no common factor greater than $1$, because a common divisor divides $(-1)^n$. Kepler noticed the identity in 1608 and Cassini published it in 1680. For $n = 5$, $F_6 F_4 - F_5^2 = 8 \cdot 3 - 25 = -1 = (-1)^5$, and for $n = 10$, $F_{11} F_9 - F_{10}^2 = 89 \cdot 34 - 55^2 = 3026 - 3025 = 1 = (-1)^{10}$. For $n = 1, \ldots, 8$ the differences are $-1, 1, -1, 1, -1, 1, -1, 1$.
 
-The idea of the proof is that the quantity $D_n = F_{n+1} F_{n-1} - F_n^2$ changes sign and keeps its size when $n$ increases by one.
+The quantity $D_n = F_{n+1} F_{n-1} - F_n^2$ changes sign and keeps its size when $n$ increases by one.
 
 *Proof by induction on $n$.* For $n = 1$, $F_2 F_0 - F_1^2 = 0 - 1 = -1 = (-1)^1$. Suppose that the identity holds for some $n \ge 1$ and write $D_n = F_{n+1} F_{n-1} - F_n^2$. Replace $F_{n+2}$ by $F_{n+1} + F_n$ in $D_{n+1}$:
 
@@ -195,7 +195,7 @@ $$G(z) = \frac{z}{1 - z - z^2}.$$
 
 Node: TAG6CC9W9B · Lean: not yet stated
 
-The quotient is a rational function, so the whole sequence $F_0, F_1, F_2, \ldots$ is described by one fraction with a quadratic denominator. The denominator $1 - z - z^2$ is the rule $F_{n+2} - F_{n+1} - F_n = 0$ written as a polynomial, and the numerator $z$ comes from the starting values. Every sequence with a linear recursion with constant coefficients has a generating function of this form, a polynomial divided by a polynomial, which is the general method of Section 1.2.9 and goes back to de Moivre (1722). To see the closed form at work, expand $z/(1 - z - z^2) = z(1 + (z + z^2) + (z + z^2)^2 + \cdots)$ and collect the terms with $z^1$ to $z^5$: they are $z$, then $z \cdot z = z^2$, then $z(z^2 + z^2) = 2z^3$, then $z(z^3 + 2z^3) = 3z^4$, then $5z^5$, which are $F_1, \ldots, F_5$.
+The quotient is a rational function, so the whole sequence $F_0, F_1, F_2, \ldots$ is described by one fraction with a quadratic denominator. The denominator $1 - z - z^2$ is the rule $F_{n+2} - F_{n+1} - F_n = 0$ written as a polynomial, and the numerator $z$ comes from the starting values. Every sequence with a linear recursion with constant coefficients has a generating function of this form, a polynomial divided by a polynomial, which is the general method of Section 1.2.9 and goes back to de Moivre (1722). To check the closed form, expand $z/(1 - z - z^2) = z(1 + (z + z^2) + (z + z^2)^2 + \cdots)$ and collect the terms with $z^1$ to $z^5$: they are $z$, then $z \cdot z = z^2$, then $z(z^2 + z^2) = 2z^3$, then $z(z^3 + 2z^3) = 3z^4$, then $5z^5$, which are $F_1, \ldots, F_5$.
 
 *Proof.* Multiply $G(z)$ by $1 - z - z^2$ in the ring of formal power series. The coefficient of $z^n$ in the product is $F_n - F_{n-1} - F_{n-2}$, where terms with a negative index are $0$. For $n = 0$ it is $F_0 = 0$, for $n = 1$ it is $F_1 - F_0 = 1$, and for $n \ge 2$ it is $F_n - F_{n-1} - F_{n-2} = 0$. So $(1 - z - z^2)G(z) = z$. The polynomial $1 - z - z^2$ has constant term $1$, so it has an inverse in the ring of formal power series, and $G(z) = z/(1 - z - z^2)$. $\square$
 
