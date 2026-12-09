@@ -23,7 +23,7 @@ Lean: the type `Set α`, with membership `x ∈ A`, and the lemma `Set.ext` for 
 
 **Example P1.2.3.** Braces inside braces change the set, and the difference is easy to miss. The sets $\{1, 2\}$ and $\{\{1\}, 2\}$ are different: the first has the elements $1$ and $2$, and the second has the elements $\{1\}$ and $2$. An element of a set may be a set, which is why $\{\emptyset\}$ has one element while $\emptyset$ has none.
 
-Equality of sets is a statement about elements, so comparing two sets takes inclusion in each direction. The next definition names the inclusion.
+Equality of sets is a statement about elements, so comparing two sets takes inclusion in each direction.
 
 **Definition P1.2.4 (subset, empty set).** The set $A$ is a *subset* of $B$, written $A \subseteq B$, when every element of $A$ is an element of $B$: $\forall x\ (x \in A \to x \in B)$. The *empty set* $\emptyset$ has no element. The set $A$ is a *proper subset* of $B$ when $A \subseteq B$ and $A \ne B$.
 
@@ -33,7 +33,7 @@ Lean: `A ⊆ B` and `∅` for `Set α`; `Set.Subset.antisymm` proves $A = B$ fro
 
 **Example P1.2.6.** The empty set is a subset of every set $A$. The statement $\forall x\ (x \in \emptyset \to x \in A)$ is true, since the hypothesis is false for every $x$ (Chapter 1, Section 1). The sets $\emptyset$ and $\{\emptyset\}$ are different: $\emptyset \subseteq \{\emptyset\}$ is true, $\emptyset \in \{\emptyset\}$ is true, and $\{\emptyset\} \subseteq \emptyset$ is false.
 
-The two definitions fit together in the theorem that most of this chapter uses. It turns a proof of equality into two proofs of inclusion, each of which starts from "let $x \in A$".
+The two definitions fit together in the theorem that most of this chapter uses. It turns a proof of equality into two proofs of inclusion, each of which starts from an arbitrary element of one side.
 
 **Theorem P1.2.7 (equality by two inclusions).** For sets $A$ and $B$, $A = B$ if and only if $A \subseteq B$ and $B \subseteq A$.
 
@@ -45,7 +45,7 @@ Lean: `Set.Subset.antisymm` and `Set.ext_iff` (Mathlib).
 
 **Example P1.2.9.** The two inclusions can need different ideas. Over the integers let $A = \{n : 6 \mid n\}$ and $B = \{n : 2 \mid n \wedge 3 \mid n\}$. For $A \subseteq B$, $6 \mid n$ gives $n = 6k = 2(3k) = 3(2k)$. For $B \subseteq A$ let $n = 2a = 3b$. Then $n = 3n - 2n = 3(2a) - 2(3b) = 6(a - b)$, so $6 \mid n$.
 
-Now the operations that build new sets from given ones. Each is defined by a connective of logic, which is what makes the laws of the next theorem easy to prove.
+Now the operations that build new sets from given ones.
 
 **Definition P1.2.10 (operations).** For sets $A$ and $B$ inside a universe $U$:
 
@@ -75,7 +75,7 @@ Each operation is defined by a connective of logic, so each law of sets is a law
 
 Lean: `Set.union_comm`, `Set.inter_comm`, `Set.inter_union_distrib_left`, `Set.union_inter_distrib_left`, `Set.compl_union`, `Set.compl_inter` (Mathlib).
 
-*Proof.* The method turns a statement about sets into a statement about an element $x$, and then applies the laws of logic of Chapter 1; every step is an equivalence, so the two sets have the same elements. Four of the rules show the pattern, and the others are the same proof with a different law of logic.
+*Proof.* The method turns a statement about sets into a statement about an element $x$, and then applies the laws of logic of Chapter 1; every step is an equivalence, so the two sets have the same elements.
 
 Rule 2, first part: $x \in A \cap (B \cup C)$ means $x \in A \wedge (x \in B \vee x \in C)$. The first distributive law of logic gives $(x \in A \wedge x \in B) \vee (x \in A \wedge x \in C)$, which means $x \in (A \cap B) \cup (A \cap C)$.
 
@@ -83,11 +83,9 @@ Rule 3, first part: $x \in \overline{A \cup B}$ means $\neg (x \in A \vee x \in 
 
 Rule 4: $x \in A \setminus (B \cup C)$ means $x \in A \wedge \neg (x \in B \vee x \in C)$, which is $x \in A \wedge x \notin B \wedge x \notin C$. This is the same as $(x \in A \wedge x \notin B) \wedge (x \in A \wedge x \notin C)$, since $x \in A$ may be said twice.
 
-Rule 5: here the elements are sets, so take $S$. $S \in \mathcal{P}(A) \cap \mathcal{P}(B)$ means $S \subseteq A$ and $S \subseteq B$. This says that every element of $S$ is in $A$ and in $B$, which is $S \subseteq A \cap B$, that is $S \in \mathcal{P}(A \cap B)$.
+Rule 5: here the elements are sets, so follow a set $S$. Then $S \in \mathcal{P}(A) \cap \mathcal{P}(B)$ means $S \subseteq A$ and $S \subseteq B$. This says that every element of $S$ is in $A$ and in $B$, which is $S \subseteq A \cap B$, that is $S \in \mathcal{P}(A \cap B)$.
 
 Rule 1, the second part of rule 2 and the second part of rule 3 have the same proof, with the commutative laws, the second distributive law and the first De Morgan law of logic. $\square$
-
-Two examples check rules 2 and 4 on data.
 
 **Example P1.2.14.** For $A = \{1, \dots, 6\}$, $B = \{4, 5, 6, 7, 8\}$ and $C = \{2, 4, 6, 8\}$ the set $A \cap (B \cup C)$ is $A \cap \{2, 4, 5, 6, 7, 8\} = \{2, 4, 5, 6\}$, and $(A \cap B) \cup (A \cap C) = \{4, 5, 6\} \cup \{2, 4, 6\} = \{2, 4, 5, 6\}$. The two agree, as the distributive law says.
 

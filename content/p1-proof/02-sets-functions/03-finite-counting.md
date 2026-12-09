@@ -47,11 +47,11 @@ The function $u$ is injective: two values from the same part are different since
 
 The case of $k$ sets follows by repeated use of the case of two sets, since $A_1 \cup \dots \cup A_{k-1}$ is disjoint from $A_k$ (Chapter 4 makes this induction precise). $\square$
 
-**Example P1.2.53.** The integers from $1$ to $20$ split into three disjoint parts: the primes $\{2, 3, 5, 7, 11, 13, 17, 19\}$ with $8$ elements, the number $1$, and the composites, which are $20 - 8 - 1 = 11$ in number: $4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20$. Counting the parts that are easy to list gives the one that is not.
+**Example P1.2.53.** The integers from $1$ to $20$ split into three disjoint parts: the primes $\{2, 3, 5, 7, 11, 13, 17, 19\}$ with $8$ elements, the number $1$, and the composites, which are $20 - 8 - 1 = 11$ in number: $4, 6, 8, 9, 10, 12, 14, 15, 16, 18, 20$.
 
 **Example P1.2.54.** The bit strings of length $4$ with at most one $1$ are the string $0000$ and the four strings with one $1$. By the sum rule there are $1 + 4 = 5$.
 
-The sum rule adds counts when a choice is made once. When a choice is made at each of two stages, the counts multiply, and the product rule says so.
+The sum rule counts a choice of one part or another. A choice from $A$ followed by a choice from $B$ is a pair, and the product rule says that such counts multiply.
 
 **Theorem P1.2.55 (the product rule).** If $A$ and $B$ are finite, then $|A \times B| = |A| \cdot |B|$. If $|A| = m$, then $|A^n| = m^n$.
 
