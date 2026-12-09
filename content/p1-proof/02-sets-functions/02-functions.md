@@ -21,7 +21,7 @@ Lean: a function is a term of the type `α → β`, and `funext` proves the equa
 
 **Example P1.2.23.** The rule $n \mapsto n \bmod 5$ is a function from $\{0, \dots, 19\}$ to $\{0, 1, 2, 3, 4\}$. The rule $n \mapsto \lfloor n / 3 \rfloor$ is a function from $\{0, \dots, 9\}$ to $\{0, 1, 2, 3\}$, with the values $0, 0, 0, 1, 1, 1, 2, 2, 2, 3$ for $n = 0, \dots, 9$.
 
-**Example P1.2.24.** The rule "$x \mapsto$ a number whose square is $x$" is not a function from $\mathbb{R}$ to $\mathbb{R}$, because $x = 4$ has two values and $x = -1$ has none, and a function needs exactly one. The rule "$x \mapsto \sqrt{x}$ for $x \ge 0$", with $\sqrt{x}$ the nonnegative root, repairs both faults: it is a function from $\{x \in \mathbb{R} : x \ge 0\}$ to $\mathbb{R}$.
+**Example P1.2.24.** The words "exactly one" in the definition exclude two kinds of rule. The rule "$x \mapsto$ a number whose square is $x$" is not a function from $\mathbb{R}$ to $\mathbb{R}$, because $x = 4$ has two values and $x = -1$ has none. The rule "$x \mapsto \sqrt{x}$ for $x \ge 0$", with $\sqrt{x}$ the nonnegative root, repairs both faults: it is a function from $\{x \in \mathbb{R} : x \ge 0\}$ to $\mathbb{R}$.
 
 Functions are useful because they can be chained, so the first operation is the composition of two of them.
 
@@ -40,10 +40,9 @@ The two questions of the introduction now get names.
 Lean: `Function.Injective`, `Function.Surjective` and `Function.Bijective` (Mathlib).
 
 **Example P1.2.29.** The function $n \mapsto 2n + 1$ from $\mathbb{N}$ to $\mathbb{N}$ is injective, since $2n + 1 = 2n' + 1$ gives $n = n'$, but it is not surjective, since no $n$ gives the value $0$. The function $x \mapsto x^2$ on $\mathbb{Z}$ fails both tests: it is not injective, since $f(-3) = f(3)$, and not surjective, since its values are $0, 1, 4, 9, \dots$ only.
-
 **Example P1.2.30.** The function $n \mapsto n \bmod 5$ from $\{0, \dots, 19\}$ to $\{0, \dots, 4\}$ is surjective, since $r \bmod 5 = r$ for each $r < 5$, but not injective, since $0$ and $5$ have the same image. The function $x \mapsto 3x + 2 \bmod 7$ on $\{0, \dots, 6\}$ takes the values $2, 5, 1, 4, 0, 3, 6$ for $x = 0, \dots, 6$. They are all different, so it is injective, and since all seven elements of the codomain appear, it is a bijection.
 
-Next, what survives composition, and what can be read backward from a composite?
+Next, what survives composition, and what can be read backward from a composite? The answer is needed at once, because the size of a set is defined through a bijection and has to survive composing two of them.
 
 **Theorem P1.2.31 (composition of maps).** Let $f : A \to B$ and $g : B \to C$.
 
@@ -54,7 +53,17 @@ Next, what survives composition, and what can be read backward from a composite?
 
 Lean: `Function.Injective.comp`, `Function.Surjective.comp`, `Function.Injective.of_comp` and `Function.Surjective.of_comp` (Mathlib).
 
-*Proof.* Each rule unwinds the definition one function at a time. Rule 1. Let $g(f(a)) = g(f(a'))$. Since $g$ is injective, $f(a) = f(a')$, and since $f$ is injective, $a = a'$. Rule 2. Let $c \in C$. Since $g$ is surjective there is $b \in B$ with $g(b) = c$, and since $f$ is surjective there is $a \in A$ with $f(a) = b$. Then $g(f(a)) = c$. Rule 3. Let $f(a) = f(a')$. Apply $g$ to get $g(f(a)) = g(f(a'))$, and the injectivity of $g \circ f$ gives $a = a'$. Rule 4. Let $c \in C$. Some $a \in A$ has $g(f(a)) = c$, so $b = f(a)$ is an element of $B$ with $g(b) = c$. $\square$
+*Proof.* Each rule unwinds the definition one function at a time: the first function is peeled off from the inside, the second from the outside.
+
+Rule 1. Let $g(f(a)) = g(f(a'))$. Since $g$ is injective, $f(a) = f(a')$, and since $f$ is injective, $a = a'$.
+
+Rule 2. Let $c \in C$. Since $g$ is surjective there is $b \in B$ with $g(b) = c$, and since $f$ is surjective there is $a \in A$ with $f(a) = b$. Then $g(f(a)) = c$.
+
+Rule 3. Let $f(a) = f(a')$. Apply $g$ to get $g(f(a)) = g(f(a'))$, and the injectivity of $g \circ f$ gives $a = a'$.
+
+Rule 4. Let $c \in C$. Some $a \in A$ has $g(f(a)) = c$, so $b = f(a)$ is an element of $B$ with $g(b) = c$. $\square$
+
+Rules 3 and 4 say nothing about the other function, and the example shows that nothing more can be said.
 
 **Example P1.2.32.** Let $A = \{1\}$, $B = \{1, 2\}$, $C = \{1\}$, with $f(1) = 1$ and $g(1) = g(2) = 1$. Then $g \circ f$ is injective and surjective, $f$ is injective, and $g$ is surjective, in agreement with rules 3 and 4. But $g$ is not injective, and $f$ is not surjective, so the rules cannot be strengthened: from $g \circ f$ injective one cannot conclude that $g$ is injective, and from $g \circ f$ surjective one cannot conclude that $f$ is surjective.
 
@@ -66,13 +75,19 @@ The central fact is that the functions that can be undone are exactly the biject
 
 Lean: `Function.bijective_iff_has_inverse` and `Equiv.ofBijective` (Mathlib).
 
-*Proof.* The idea is to build the inverse from the two properties: surjectivity says that each $b$ has a preimage, and injectivity says that the preimage is unique, so that choosing it defines a function. Let $f$ be bijective. For each $b \in B$ there is an $a$ with $f(a) = b$, by surjectivity, and this $a$ is unique, by injectivity. Define $g(b)$ to be this $a$. Then $f(g(b)) = b$ for all $b$. For $a \in A$, $f(g(f(a))) = f(a)$, and injectivity of $f$ gives $g(f(a)) = a$. Conversely, let $g$ exist. If $f(a) = f(a')$, then $a = g(f(a)) = g(f(a')) = a'$, so $f$ is injective. For $b \in B$, $f(g(b)) = b$, so $f$ is surjective. For the uniqueness, if $g$ and $g'$ are both inverses, then $g = g \circ (f \circ g') = (g \circ f) \circ g' = g'$. $\square$
+*Proof.* The idea is to build the inverse from the two properties: surjectivity says that each $b$ has a preimage, and injectivity says that the preimage is unique, so that choosing it defines a function. There are three parts.
 
-**Example P1.2.35.** The function $f(x) = 3x + 2 \bmod 7$ is a bijection of $\{0, \dots, 6\}$. Its inverse is $g(y) = 5(y - 2) \bmod 7$, since $3 \cdot 5 = 15 \equiv 1 \pmod 7$. Check: $g(f(4)) = g(0) = 5 \cdot (-2) \bmod 7 = 4$.
+First, let $f$ be bijective and construct $g$. For each $b \in B$ there is an $a$ with $f(a) = b$, by surjectivity, and this $a$ is unique, by injectivity. Define $g(b)$ to be this $a$. Then $f(g(b)) = b$ for all $b$. For $a \in A$, $f(g(f(a))) = f(a)$, and injectivity of $f$ gives $g(f(a)) = a$.
+
+Second, let $g$ exist. If $f(a) = f(a')$, then $a = g(f(a)) = g(f(a')) = a'$, so $f$ is injective. For $b \in B$, $f(g(b)) = b$, so $f$ is surjective.
+
+Third, for the uniqueness, if $g$ and $g'$ are both inverses, then $g = g \circ (f \circ g') = (g \circ f) \circ g' = g'$. $\square$
+
+**Example P1.2.35.** The function $f(x) = 3x + 2 \bmod 7$ is a bijection of $\{0, \dots, 6\}$. Its inverse is $g(y) = 5(y - 2) \bmod 7$, since $3 \cdot 5 = 15 \equiv 1 \pmod 7$, so multiplying by $5$ undoes multiplying by $3$. Check: $g(f(4)) = g(0) = 5 \cdot (-2) \bmod 7 = 4$.
 
 **Example P1.2.36.** The function $n \mapsto n + 1$ from $\mathbb{N}$ to $\{1, 2, 3, \dots\}$ is a bijection with inverse $m \mapsto m - 1$. It is the bijection behind a change of the index of a sum from $n = 0$ to $n = 1$, used in P2.
 
-A function can also be applied to a whole set at once, even when it has no inverse.
+An inverse function exists only for a bijection, but a function can still be applied to a whole set at once, and the preimage can be read backward even when no inverse exists.
 
 **Definition P1.2.37 (image and preimage).** For $f : A \to B$, $S \subseteq A$ and $T \subseteq B$, the *image* of $S$ is $f(S) = \{f(a) : a \in S\}$, and the *preimage* of $T$ is $f^{-1}(T) = \{a \in A : f(a) \in T\}$. The preimage is defined for every function, also when no inverse function exists.
 
@@ -80,9 +95,9 @@ Lean: `Set.image f S` (written `f '' S`) and `Set.preimage f T` (written `f ⁻�
 
 **Example P1.2.38.** For $f(n) = \lfloor n / 3 \rfloor$ on $\{0, \dots, 9\}$, the image of $\{3, 4, 9\}$ is $\{1, 3\}$ and the preimage of $\{1, 2\}$ is $\{3, 4, 5, 6, 7, 8\}$.
 
-**Example P1.2.39.** For $f(x) = x^2$ on $\mathbb{Z}$, the preimage of $\{4\}$ is $\{-2, 2\}$, the preimage of $\{2\}$ is $\emptyset$, and the image of $\{-3, \dots, 3\}$ is $\{0, 1, 4, 9\}$.
+**Example P1.2.39.** For $f(x) = x^2$ on $\mathbb{Z}$, the preimage of $\{4\}$ is $\{-2, 2\}$, the preimage of $\{2\}$ is $\emptyset$, and the image of $\{-3, \dots, 3\}$ is $\{0, 1, 4, 9\}$. Here $f$ has no inverse, yet its preimages are all defined.
 
-The preimage respects all the set operations, while the image respects unions and only part of the intersection; the missing half is where injectivity enters.
+How do image and preimage treat the operations of Section 1? The preimage respects all of them, while the image respects unions and only part of the intersection; the missing half is where injectivity enters.
 
 **Theorem P1.2.40 (image and preimage of sets).** For $f : A \to B$:
 
@@ -92,9 +107,15 @@ The preimage respects all the set operations, while the image respects unions an
 
 Lean: `Set.image_union`, `Set.preimage_union`, `Set.preimage_inter`, `Set.image_inter_subset` and `Set.image_inter` for injective `f` (Mathlib).
 
-*Proof.* All rules are proofs by elements. Rule 1 for images: $b \in f(S \cup S')$ if and only if $b = f(a)$ for some $a \in S$ or $a \in S'$, which says that $b \in f(S)$ or $b \in f(S')$. Rule 1 for preimages and rule 2: $a \in f^{-1}(T \cup T')$ if and only if $f(a) \in T$ or $f(a) \in T'$, and the same with "and" for the intersection. Rule 3: if $b = f(a)$ with $a \in S \cap S'$, then $b \in f(S)$ and $b \in f(S')$. Now let $f$ be injective and $b \in f(S) \cap f(S')$. Then $b = f(a) = f(a')$ with $a \in S$ and $a' \in S'$, and injectivity gives $a = a'$, so $a \in S \cap S'$ and $b \in f(S \cap S')$. $\square$
+*Proof.* All rules are proofs by elements. Rules 1 and 2 are logic, and rule 3 is where a hypothesis does real work.
 
-**Example P1.2.41.** The inclusion in rule 3 may be proper. For $f(x) = x^2$, $S = \{-1\}$ and $S' = \{1\}$, the sets satisfy $S \cap S' = \emptyset$ and $f(S \cap S') = \emptyset$, but $f(S) \cap f(S') = \{1\}$.
+Rule 1 for images: $b \in f(S \cup S')$ if and only if $b = f(a)$ for some $a \in S$ or $a \in S'$, which says that $b \in f(S)$ or $b \in f(S')$. Rule 1 for preimages and rule 2: $a \in f^{-1}(T \cup T')$ if and only if $f(a) \in T$ or $f(a) \in T'$, and the same with "and" for the intersection.
+
+Rule 3: if $b = f(a)$ with $a \in S \cap S'$, then $b \in f(S)$ and $b \in f(S')$. Now let $f$ be injective and $b \in f(S) \cap f(S')$. Then $b = f(a) = f(a')$ with $a \in S$ and $a' \in S'$, and injectivity gives $a = a'$, so $a \in S \cap S'$ and $b \in f(S \cap S')$. $\square$
+
+The first example shows that the hypothesis of rule 3 cannot be dropped, and the second that rule 2 needs no such hypothesis.
+
+**Example P1.2.41.** The inclusion in rule 3 may be proper. For $f(x) = x^2$, $S = \{-1\}$ and $S' = \{1\}$, the sets satisfy $S \cap S' = \emptyset$ and $f(S \cap S') = \emptyset$, but $f(S) \cap f(S') = \{1\}$. The proof breaks exactly where it used injectivity: $b = 1$ has two preimages, $-1 \in S$ and $1 \in S'$, which are not equal.
 
 **Example P1.2.42.** For $f(n) = \lfloor n / 3 \rfloor$, $T = \{0, 1\}$ and $T' = \{1, 2\}$: $f^{-1}(T \cap T') = f^{-1}(\{1\}) = \{3, 4, 5\}$, and $f^{-1}(T) \cap f^{-1}(T') = \{0, \dots, 5\} \cap \{3, \dots, 8\} = \{3, 4, 5\}$. Rule 2 needs no injectivity, although this function is not injective.
 
@@ -110,7 +131,7 @@ The theorem on the inverse is the first place where a proof *builds* a function:
 
 **Example P1.2.44 (the floor function).** The function $x \mapsto \lfloor x \rfloor$ from $\mathbb{R}$ to $\mathbb{Z}$ is surjective, since $\lfloor m \rfloor = m$ for an integer $m$, but not injective, since $\lfloor 1.2 \rfloor = \lfloor 1.7 \rfloor = 1$. The preimage of $\{3\}$ is the interval $[3, 4)$ and TAOCP Section 1.2.4 studies this function.
 
-**Example P1.2.45 (a count of functions).** The number of functions from a set with $m$ elements to a set with $n$ elements is $n^m$, since each of the $m$ elements has $n$ choices. For $m = 4$ and $n = 6$ this is $6^4 = 1296$. Of these, $6 \cdot 5 \cdot 4 \cdot 3 = 360$ are injective: the first element has $6$ values, the second has $5$ that differ from the first, and so on. A short program that lists all $1296$ functions and tests each for injectivity finds the same $360$. The number of surjections from $5$ elements onto $3$ is $150$, which Section 3 derives with the rule of inclusion and exclusion.
+**Example P1.2.45 (a count of functions).** The number of functions from a set with $m$ elements to a set with $n$ elements is $n^m$, since each of the $m$ elements has $n$ choices. For $m = 4$ and $n = 6$ this is $6^4 = 1296$. Of these, $6 \cdot 5 \cdot 4 \cdot 3 = 360$ are injective: the first element has $6$ values, the second has $5$ that differ from the first, and so on. Listing all $1296$ functions and testing each for injectivity gives the same $360$. The number of surjections from $5$ elements onto $3$ is $150$, which Section 3 derives with the rule of inclusion and exclusion.
 
 ### Exercises
 
@@ -128,7 +149,7 @@ Exercises 1 to 3 apply the definitions to concrete functions. Exercises 4 and 5 
 
 ### Lean
 
-In Lean a function `f : α → β` is a term, and a proof about it follows the definitions. To show that `f` is injective, start with `intro a a' h`; to show that it is surjective, start with `intro b` and give a witness with `exact ⟨a, ha⟩`. For `Finset` and `Fin n`, `decide` checks a concrete claim, for example `example : Function.Injective (fun x : Fin 7 => 3 * x + 2) := by decide`, where the arithmetic on `Fin 7` is the arithmetic mod $7$ of the type.
+In Lean a function is a term, and a proof about it follows the definitions. To show that a function is injective, introduce two arguments and the hypothesis that their values agree; to show that it is surjective, introduce a value and give a witness. For finite types a concrete claim can be settled by computation, for example `example : Function.Injective (fun x : Fin 7 => 3 * x + 2) := by decide`, where the arithmetic on `Fin 7` is the arithmetic mod $7$ of the type.
 
 ### Notes and history
 

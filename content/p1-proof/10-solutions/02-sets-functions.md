@@ -22,9 +22,9 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 **Exercise 2.1-6.** Let $S \in \mathcal{P}(A) \cup \mathcal{P}(B)$. Then $S \subseteq A$ or $S \subseteq B$. In both cases $S \subseteq A \cup B$. The inclusion is proper for $A = \{1\}$ and $B = \{2\}$: the set $\{1, 2\}$ is a subset of $A \cup B$, and it is a subset of neither $A$ nor $B$.
 
-**Exercise 2.1-7.** $A \triangle B = \emptyset$ iff $A \setminus B = \emptyset$ and $B \setminus A = \emptyset$ iff $A \subseteq B$ and $B \subseteq A$ iff $A = B$. For the second claim take $x$. If $x \in A$, then $x \in A \triangle (A \triangle B)$ iff $x \notin A \triangle B$ iff $x \in B$, since $x \in A$ and $x \in A \triangle B$ means $x \notin B$. If $x \notin A$, then $x \in A \triangle (A \triangle B)$ iff $x \in A \triangle B$ iff $x \in B$. In both cases the condition is $x \in B$.
+**Exercise 2.1-7.** The first claim is a restatement in terms of differences, and the second is an element chase in two cases, according as $x \in A$ or not. $A \triangle B = \emptyset$ iff $A \setminus B = \emptyset$ and $B \setminus A = \emptyset$ iff $A \subseteq B$ and $B \subseteq A$ iff $A = B$. For the second claim take $x$. If $x \in A$, then $x \in A \triangle (A \triangle B)$ iff $x \notin A \triangle B$ iff $x \in B$, since $x \in A$ and $x \in A \triangle B$ means $x \notin B$. If $x \notin A$, then $x \in A \triangle (A \triangle B)$ iff $x \in A \triangle B$ iff $x \in B$. In both cases the condition is $x \in B$.
 
-**Exercise 2.1-8.** Pairs are compared coordinate by coordinate. The point $(a, b)$ lies in $(A \times B) \cap (C \times D)$ iff $a \in A$, $b \in B$, $a \in C$ and $b \in D$. This holds iff $a \in A \cap C$ and $b \in B \cap D$, which says $(a, b) \in (A \cap C) \times (B \cap D)$. For the union, take $A = B = \{1\}$ and $C = D = \{2\}$. The left side is $\{(1, 1), (2, 2)\}$ and the right side is $\{1, 2\} \times \{1, 2\}$, with four elements.
+**Exercise 2.1-8.** Pairs are compared coordinate by coordinate, and that is the whole proof of the first claim. The point $(a, b)$ lies in $(A \times B) \cap (C \times D)$ iff $a \in A$, $b \in B$, $a \in C$ and $b \in D$. This holds iff $a \in A \cap C$ and $b \in B \cap D$, which says $(a, b) \in (A \cap C) \times (B \cap D)$. For the union, take $A = B = \{1\}$ and $C = D = \{2\}$. The left side is $\{(1, 1), (2, 2)\}$ and the right side is $\{1, 2\} \times \{1, 2\}$, with four elements, because the right side also contains the mixed pairs $(1, 2)$ and $(2, 1)$.
 
 **Exercise 2.1-9.** Ask whether $R$ belongs to itself. Suppose $R = \{x : x \notin x\}$ is a set. Then $R \in R$ iff $R \notin R$, by the definition of $R$ applied to $x = R$. A statement is never equivalent to its own denial, so no such set exists.
 
@@ -54,7 +54,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 **Exercise 2.3-2.** There are $\lfloor 200 / 3 \rfloor = 66$ multiples of $3$, $28$ multiples of $7$ and $9$ multiples of $21$. By inclusion and exclusion $66 + 28 - 9 = 85$ are multiples of $3$ or $7$. The other $200 - 85 = 115$ are multiples of neither.
 
-**Exercise 2.3-3.** There are $26 \cdot 25 \cdot 24 = 15600$ ways to choose three different letters in order, and $10^3$ choices of digits. The product rule gives $15{,}600{,}000$.
+**Exercise 2.3-3.** The letters must be different, so each choice removes one possibility from the next. There are $26 \cdot 25 \cdot 24 = 15600$ ways to choose three different letters in order, and $10^3$ choices of digits. The product rule gives $15{,}600{,}000$.
 
 **Exercise 2.3-4.** The sets $A \setminus B$ and $A \cap B$ are disjoint and their union is $A$. By the sum rule $|A| = |A \setminus B| + |A \cap B|$.
 
