@@ -34,7 +34,7 @@ Node: none · Lean: `Real.tendsto_prod_pi_div_two`, from Mathlib
 
 **Example P5.4.39.** Each factor $\frac{(2k)^2}{(2k)^2 - 1}$ exceeds $1$, so $W_n$ increases with $n$ and therefore $W_n < \frac\pi2$ for every $n$. So $\pi > 2W_n$ gives rational lower bounds for $\pi$, for instance $\pi > 2W_{10} = 3.0677$ and $\pi > 2W_{1000} = 3.14081$, and the convergence is slow.
 
-The next theorem is the main result of the section. It says how large the error is when Stirling's series is cut off, and not only that the error is small: the error has the sign of the first term omitted and is smaller than it.
+The main theorem of the section says more than that a truncated Stirling series is accurate: it gives the sign of the error and a bound for it.
 
 **Theorem P5.4.40 (Stirling's series for $\Gamma$).** For real $x > 0$ and integer $m \ge 1$,
 $$\ln\Gamma(x) = \Bigl(x - \frac12\Bigr)\ln x - x + \frac12\ln 2\pi + \sum_{j=1}^{m}\frac{B_{2j}}{2j(2j-1)\,x^{2j-1}} + E_m(x),$$
@@ -59,7 +59,7 @@ Node: none · Lean: not yet stated
 
 **Example P5.4.45.** The corollary at $n = 10$: $3598695.62 \cdot e^{1/120 - 1/360000} = 3628799.97$ and $3598695.62\cdot e^{1/120} = 3628810.05$ enclose $10! = 3628800$. The interval has a relative width of $2.8\cdot10^{-6}$, and $10!$ lies very near its lower end.
 
-Often the series for $\Gamma$ itself is wanted, not for its logarithm, and exponentiating the series for $\ln\Gamma$ gives it.
+Exponentiating the series for $\ln\Gamma$ gives a series for $\Gamma$ itself, which is often the form wanted.
 
 **Theorem P5.4.46 (the series for $\Gamma$).** As $x \to \infty$,
 $$\Gamma(x) = \sqrt{\frac{2\pi}{x}}\Bigl(\frac xe\Bigr)^x\Bigl(1 + \frac1{12x} + \frac1{288x^2} - \frac{139}{51840x^3} - \frac{571}{2488320x^4} + O\bigl(x^{-5}\bigr)\Bigr).$$
@@ -88,7 +88,7 @@ The proof of Wallis' product is the quickest, because Gauss's formula at $x = \f
 $$P_n(\tfrac12) = \frac{n!\sqrt n}{\frac12\cdot\frac32\cdots(n+\frac12)} = \frac{n!\sqrt n\,2^{n+1}}{(2n+1)!!},\qquad P_n(\tfrac12)^2 = \frac{4n\,4^{n}(n!)^2}{((2n+1)!!)^2} = W_n\,\frac{4n}{2n+1}.$$
 By Theorem P5.4.10 and the value $\Gamma(\frac12) = \sqrt\pi$ (Theorem P5.4.19), $P_n(\frac12)^2 \to \pi$. Since $\frac{4n}{2n+1} \to 2$, $W_n \to \frac\pi2$. $\square$
 
-The proof of the series has three parts: Euler-Maclaurin summation for $\ln(x + t)$ on a finite interval, the limit formula of Gauss to bring in $\Gamma$, and Wallis' product to find the constant. The sum is taken from $0$ and its remainder is kept as a whole, so the only unknown constant is the $\sigma$ that $\ln N!$ brings in, and Wallis' product determines it. The proof first gets the series with $\sigma$ in place of $\frac12\ln2\pi$, then bounds the error, and last finds $\sigma$.
+The proof of the series has three parts: Euler-Maclaurin summation for $\ln(x + t)$ on a finite interval, the limit formula of Gauss to bring in $\Gamma$, and Wallis' product to find the constant. The sum is taken from $0$ and its remainder is kept as a whole, so the only unknown constant is the $\sigma$ that $\ln N!$ brings in, and Wallis' product determines it.
 
 *Proof.* Fix $x > 0$ and put $f(t) = \ln(x+t)$ on $[0, \infty)$. Its derivatives are $f^{(k)}(t) = (-1)^{k-1}(k-1)!\,(x+t)^{-k}$. For an integer $N$, Theorem P5.3.24 with $p = 2m$ gives
 $$\sum_{k=0}^{N}\ln(x+k) = \int_0^N\ln(x+t)\,dt + \frac{\ln x + \ln(x+N)}{2} + \sum_{j=1}^m\frac{B_{2j}}{2j(2j-1)}\Bigl[(x+N)^{1-2j} - x^{1-2j}\Bigr] + R_{2m}[0, N],$$
@@ -125,7 +125,7 @@ The size of the smallest term is an estimate, not a bound: the computation treat
 
 **Example P5.4.52 (the digits of $100!$).** The series gives the number of digits of a factorial and its leading digits at once. Take the logarithm of $n!$ for $n = 100$ with Theorem P5.4.40: $\ln 100! = 100.5\ln 100 - 100 + \frac12\ln 2\pi + \frac1{1200} + E$. The leading terms give $\log_{10}100! = 157.969642$, and adding $\frac1{12n}$ gives $157.970004$; with one more term $-\frac1{360n^3}$ the value is $157.9700036547$, correct to the digits shown. So $100!$ has $158$ digits and begins with $10^{0.9700037} = 9.3326\ldots$, and indeed $100! = 9.3326\ldots\times10^{157}$.
 
-**Example P5.4.53 (a small $n$).** The bounds are useful even at $n = 4$. The leading term is $\sqrt{8\pi}\,(4/e)^4 = 23.5062$ against $4! = 24$, a ratio of $1.021008$. The Corollary encloses the ratio between $e^{1/48 - 1/23040} = 1.0210075$ and $e^{1/48} = 1.0210519$, and the actual value lies inside, close to the lower end. So even at $n = 4$ the bounds fix the second digit after the decimal point of the error: the leading term is low by $2.1\%$, close to $\frac1{12n} = 2.08\%$.
+**Example P5.4.53 (a small $n$).** The bounds are useful even at $n = 4$. The leading term is $\sqrt{8\pi}\,(4/e)^4 = 23.5062$ against $4! = 24$, a ratio of $1.021008$. The Corollary encloses the ratio between $e^{1/48 - 1/23040} = 1.0210075$ and $e^{1/48} = 1.0210519$, and the actual value lies inside, close to the lower end. So the bounds fix the second digit after the decimal point of the error: the leading term is low by $2.1\%$, close to $\frac1{12n} = 2.08\%$.
 
 ### Exercises
 

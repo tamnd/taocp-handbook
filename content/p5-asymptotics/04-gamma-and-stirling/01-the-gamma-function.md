@@ -26,7 +26,7 @@ The integral converges, and the two ends of the range need different arguments. 
 
 **Example P5.4.3.** Replacing $t$ by $at$ with $a > 0$ gives $\int_0^\infty t^{x-1}e^{-at}\,dt = \Gamma(x)/a^x$. For $x = 7$ and $a = 2$ this is $\Gamma(7)/2^7 = 720/128 = 5.625$, and numerical integration of $t^6 e^{-2t}$ gives $5.625$ as well.
 
-The integration by parts in the second example works for every $x$, and it is the whole story.
+The integration by parts in the second example works for every $x > 0$, and it is the whole story.
 
 **Theorem P5.4.4 (the functional equation).** For $x > 0$, $\Gamma(x + 1) = x\,\Gamma(x)$. Hence $\Gamma(n + 1) = n!$ for every integer $n \ge 0$.
 
@@ -44,7 +44,7 @@ Node: none · Lean: `Real.convexOn_log_Gamma`, from Mathlib
 
 **Example P5.4.8.** With $x = 1$, $y = 2$, $\lambda = \frac12$ the lemma says $\Gamma(\frac32) \le \sqrt{\Gamma(1)\Gamma(2)} = 1$, which is true since $\Gamma(\frac32) = 0.886$. With $x = 2$, $y = 4$: $\Gamma(3) = 2 \le \sqrt{1\cdot 6} = 2.449$.
 
-**Example P5.4.9.** The lemma is a real restriction, because a function can satisfy the recurrence and still fail it. The function $f(x) = \Gamma(x)(1 + \frac12\sin 2\pi x)$ has $f(1) = 1$ and $f(x+1) = xf(x)$, but it is not log-convex: $f(\frac32) = \Gamma(\frac32)\cdot 1 = 0.886$ while $f(\frac54) = \Gamma(\frac54)\cdot\frac32 = 1.3596$ and $f(\frac74) = \Gamma(\frac74)\cdot\frac12 = 0.4595$, and $\ln f(\frac32) = -0.121$ exceeds $\frac12(\ln f(\frac54) + \ln f(\frac74)) = \frac12(0.3068 - 0.7777) = -0.2354$. This $f$ is not $\Gamma$, since $\Gamma(\frac54) = 0.9064$, and the next theorem shows that log-convexity is what separates the two.
+**Example P5.4.9.** The lemma is a real restriction, because a function can satisfy the recurrence and still fail it. The function $f(x) = \Gamma(x)(1 + \frac12\sin 2\pi x)$ has $f(1) = 1$ and $f(x+1) = xf(x)$, but it is not log-convex: $f(\frac32) = \Gamma(\frac32)\cdot 1 = 0.886$ while $f(\frac54) = \Gamma(\frac54)\cdot\frac32 = 1.3596$ and $f(\frac74) = \Gamma(\frac74)\cdot\frac12 = 0.4595$, and $\ln f(\frac32) = -0.121$ exceeds $\frac12(\ln f(\frac54) + \ln f(\frac74)) = \frac12(0.3072 - 0.7775) = -0.2352$. This $f$ is not $\Gamma$, since $\Gamma(\frac54) = 0.9064$, and the next theorem shows that log-convexity is what separates the two.
 
 **Theorem P5.4.10 (Bohr and Mollerup; Gauss's limit formula).** Let $f : (0, \infty) \to (0, \infty)$ satisfy $f(1) = 1$, $f(x+1) = xf(x)$ and let $\ln f$ be convex. Then for every $x > 0$
 $$f(x) = \lim_{n \to \infty} P_n(x), \qquad P_n(x) = \frac{n!\,n^x}{x(x+1)\cdots(x+n)}.$$
@@ -115,13 +115,11 @@ Node: none · Lean: `Real.Gamma_mul_Gamma_one_sub`, `Real.Gamma_mul_Gamma_add_ha
 
 ### Proof
 
-The proofs of the first three results are short; the real work is in the limit formula and in the reflection formula.
-
 The functional equation is one integration by parts, with care over the boundary term.
 
 *Proof.* For $0 < \varepsilon < A$ integrate by parts with $u = t^x$ and $dv = e^{-t}dt$:
 $$\int_\varepsilon^A t^x e^{-t}\,dt = \bigl[-t^x e^{-t}\bigr]_\varepsilon^A + x\int_\varepsilon^A t^{x-1}e^{-t}\,dt.$$
-As $\varepsilon \to 0$ and $A \to \infty$, the boundary term tends to $0$, because $x > 0$ and $t^xe^{-t} \to 0$ at $\infty$. (For $x = 0$ the term would tend to $1$, which is why the equation starts at $x > 0$.) The integrals tend to $\Gamma(x+1)$ and $\Gamma(x)$. So $\Gamma(x+1) = x\Gamma(x)$. With $\Gamma(1) = 1$, induction on $n$ gives $\Gamma(n+1) = n\Gamma(n) = n\cdot(n-1)! = n!$. $\square$
+As $\varepsilon \to 0$ and $A \to \infty$, the boundary term tends to $0$, because $x > 0$ and $t^xe^{-t} \to 0$ at $\infty$. The integrals tend to $\Gamma(x+1)$ and $\Gamma(x)$. So $\Gamma(x+1) = x\Gamma(x)$. With $\Gamma(1) = 1$, induction on $n$ gives $\Gamma(n+1) = n\Gamma(n) = n\cdot(n-1)! = n!$. $\square$
 
 Log-convexity is Hölder's inequality: the integrand of $\Gamma$ at a weighted mean of $x$ and $y$ is a weighted geometric mean of the two integrands.
 
