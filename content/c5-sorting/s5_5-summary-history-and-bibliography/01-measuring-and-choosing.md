@@ -79,7 +79,7 @@ procedure Measure(A, N, r, s0):
     return (totalC / r, totalM / r)
 ```
 
-To see the counters at work, take the seed $20250101$ and $N=6$. The generator gives $x_1=69069\cdot20250101+1\bmod2^{32}=2789854770$ and $x_1\gg12=681116$, and the next two steps give $748618$ and $225$. The six keys are $681116,\ 748618,\ 225,\ 928720,\ 214752,\ 624774$, and the method is straight insertion.
+To run the counters, take the seed $20250101$ and $N=6$. The generator gives $x_1=69069\cdot20250101+1\bmod2^{32}=2789854770$ and $x_1\gg12=681116$, and the next two steps give $748618$ and $225$. The six keys are $681116,\ 748618,\ 225,\ 928720,\ 214752,\ 624774$, and the method is straight insertion.
 
 | Step | Key loaded | Comparisons | Moves | Array after the step |
 |---|---|---|---|---|

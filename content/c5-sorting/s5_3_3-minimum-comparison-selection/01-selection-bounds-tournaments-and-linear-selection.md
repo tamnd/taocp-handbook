@@ -56,7 +56,7 @@ Each part is a one-line observation. Part (a) says that turning a tree upside do
 
 (d) By definition $W_n(n)=S(n)$. A tree that sorts all $n$ keys ranks the top $n-1$ keys, so $W_{n-1}(n)\le W_n(n)$. A tree that ranks the top $n-1$ keys in order leaves one key, which must be the smallest, so it also sorts all $n$ keys, and $W_{n-1}(n)\ge W_n(n)$. Hence $W_{n-1}(n)=W_n(n)=S(n)$. $\square$
 
-The exact tables below show the facts at work: $V_1(6)=5$, $V_2(5)=V_4(5)=6$ and $W_6(6)=W_5(6)=S(6)=10$.
+The exact tables below confirm these facts for small cases: $V_1(6)=5$, $V_2(5)=V_4(5)=6$ and $W_6(6)=W_5(6)=S(6)=10$.
 
 To bound $V_t(n)$ from below one needs to know what a leaf of a selection tree has learned. It has learned a good deal more than the answer.
 
@@ -64,7 +64,7 @@ To bound $V_t(n)$ from below one needs to know what a leaf of a selection tree h
 
 Node: none · Lean: not yet stated
 
-*Proof.* The idea is that a key left unrelated to $x$ gives two inputs that reach the same leaf and put $x$ at different ranks. The answers on the path define a partial order $P$ on the keys, and the inputs that reach the leaf are the linear extensions of $P$. Let $U=\{u:u>x\text{ in }P\}$, $D=\{d:d<x\text{ in }P\}$ and $N$ the set of the keys other than $x$ that are in neither set. Three facts follow from transitivity. No key of $N$ lies below a key of $D\cup\{x\}$, because it would then be below $x$. No key of $N$ lies above a key of $U\cup\{x\}$, because it would then be above $x$. And no key of $U\cup\{x\}$ lies below a key of $D$.
+*Proof.* A key left unrelated to $x$ gives two inputs that reach the same leaf and put $x$ at different ranks. The answers on the path define a partial order $P$ on the keys, and the inputs that reach the leaf are the linear extensions of $P$. Let $U=\{u:u>x\text{ in }P\}$, $D=\{d:d<x\text{ in }P\}$ and $N$ the set of the keys other than $x$ that are in neither set. Three facts follow from transitivity. No key of $N$ lies below a key of $D\cup\{x\}$, because it would then be below $x$. No key of $N$ lies above a key of $U\cup\{x\}$, because it would then be above $x$. And no key of $U\cup\{x\}$ lies below a key of $D$.
 
 Make a list of all keys in two ways, from the smallest key to the largest. In the first list put $D\cup N$ first, then $x$, then $U$, each block in an order that extends $P$. In the second list put $D$ first, then $x$, then $N\cup U$ in an order that extends $P$. A relation $a<b$ of $P$ that goes against a list would need $a$ in a later block than $b$. By the facts above no such relation exists, so both lists are linear extensions of $P$, that is, both are inputs that reach the leaf. In the first input $x$ has rank $|U|+1$ from the top, and in the second input it has rank $|U|+|N|+1$. The leaf names $x$ as the $t$th largest for both inputs, so $|U|+1=t=|U|+|N|+1$. So $N$ is empty and $|U|=t-1$. $\square$
 

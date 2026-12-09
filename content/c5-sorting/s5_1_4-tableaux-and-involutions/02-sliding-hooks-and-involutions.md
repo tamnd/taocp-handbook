@@ -38,7 +38,7 @@ Deleting from a corner needs the corner to be known in advance. The deletion of 
 
 Node: 5.1.4-alg-slide · Lean: not yet stated
 
-The idea is to keep a hole that starts in the cell $(1,1)$. Fill the hole with the smaller of the entry to its right and the entry below it, which moves the hole to the cell the entry came from. When the hole has no neighbour to the right or below, it is a corner, and it leaves the shape.
+Keep a hole that starts in the cell $(1,1)$. Fill the hole with the smaller of the entry to its right and the entry below it, which moves the hole to the cell the entry came from. When the hole has no neighbour to the right or below, it is a corner, and it leaves the shape.
 
 ```text
 procedure SlideDelete(P):
@@ -53,7 +53,7 @@ procedure SlideDelete(P):
     return (x, r, s)
 ```
 
-Let $P$ have the rows $1\,2\,6\,9$, $3\,5\,7$ and $4\,8$. The hole starts at $(1,1)$ with $x=1$. The entry to the right is 2 and the entry below is 3, so 2 moves left and the hole is at $(1,2)$. There the entry to the right is 6 and the entry below is 5, so 5 moves up and the hole is at $(2,2)$. There the entry to the right is 7 and the entry below is 8, so 7 moves left and the hole is at $(2,3)$. This cell has no neighbour to the right or below, so it leaves the shape. The result has the rows $2\,5\,6\,9$, $3\,7$ and $4\,8$, and $(r,s)=(2,3)$.
+Let $P$ have rows $1\,2\,6\,9$, $3\,5\,7$ and $4\,8$. The hole starts at $(1,1)$ with $x=1$. The entry to the right is 2 and the entry below is 3, so 2 moves left and the hole is at $(1,2)$. There the entry to the right is 6 and the entry below is 5, so 5 moves up and the hole is at $(2,2)$. There the entry to the right is 7 and the entry below is 8, so 7 moves left and the hole is at $(2,3)$. This cell has no neighbour to the right or below, so it leaves the shape. The result has rows $2\,5\,6\,9$, $3\,7$ and $4\,8$, and $(r,s)=(2,3)$.
 
 The invariant is that at each time the entries outside the hole form a tableau of the shape with the hole as an ordinary cell, except that the hole is smaller than its right and lower neighbours and larger than nothing. Moving the smaller neighbour into the hole keeps the order of the row and the column of the hole, and the hole lands in a corner. Exercise 5.1.4-10 proves that the result is a tableau (X3, Exercise 5.1.4-10). Each step moves the hole one cell to the right or down, so there are at most $n_1+m-2$ steps, with $n_1$ the length of row 1 and $m$ the number of rows.
 
@@ -65,7 +65,7 @@ Node: 5.1.4-def-dual · Lean: not yet stated
 
 The cells $(r,s)$ that leave the shape are the cells of the original shape in some order, since the shape loses one cell each time, so each cell is filled exactly once. The tableau $P$ is recovered from $P^S$ by the same procedure, with the order of the numbers reversed; this is part (c) of Theorem D of TAOCP Section 5.1.4, and Exercise 5.1.4-14 asks for a more direct proof of it.
 
-For the tableau with the rows $1\,2\,6\,9$, $3\,5\,7$, $4\,8$, the nine deletions are in the table. The dual tableau $P^S$ has the rows $9\,8\,5\,4$, $7\,3\,1$ and $6\,2$.
+For the tableau with rows $1\,2\,6\,9$, $3\,5\,7$, $4\,8$, the nine deletions are in the table. The dual tableau $P^S$ has rows $9\,8\,5\,4$, $7\,3\,1$ and $6\,2$.
 
 | Deletion | Entry removed | Cell that left | Tableau after the deletion |
 |---|---|---|---|
@@ -79,7 +79,7 @@ For the tableau with the rows $1\,2\,6\,9$, $3\,5\,7$, $4\,8$, the nine deletion
 | 8 | 8 | (1,2) | 9 |
 | 9 | 9 | (1,1) | empty |
 
-For a smaller case, the tableau with the rows $1\,3$ and $2\,4$ loses the entry 1 at $(2,2)$, then 2 at $(1,2)$, then 3 at $(2,1)$ and 4 at $(1,1)$, so $P^S$ has the rows $4\,2$ and $3\,1$.
+For a smaller case, the tableau with rows $1\,3$ and $2\,4$ loses the entry 1 at $(2,2)$, then 2 at $(1,2)$, then 3 at $(2,1)$ and 4 at $(1,1)$, so $P^S$ has rows $4\,2$ and $3\,1$.
 
 What is the use of sliding for permutations? The next theorem says that sliding out the smallest entry of $P$ is the same as deleting that entry from the permutation, so that no bumping order is involved.
 
@@ -89,7 +89,7 @@ Node: 5.1.4-thm-slide · Lean: not yet stated
 
 *Proof.* The proof is long, because it needs a close study of the bumping paths of the permutation with and without its smallest entry; Exercise 5.1.4-13 carries it out, and X3 has the solution (X3, Exercise 5.1.4-13). $\square$
 
-For $a=3\,1\,5\,2\,4$ the tableau is $P$ with the rows $1\,2\,4$ and $3\,5$. The hole moves right twice, and the sliding deletion gives the rows $2\,4$ and $3\,5$. This is the tableau of $3\,5\,2\,4$: insert 3 and 5, then 2 bumps 3, then 4 bumps 5, and the rows are $2\,4$ and $3\,5$. For $a=2\,4\,1\,3$ the tableau has the rows $1\,3$ and $2\,4$, and here the hole moves down first, because 2 below it is smaller than 3 to its right, and then right, so the sliding deletion gives the rows $2\,3$ and $4$. This is the tableau of $2\,4\,3$: insert 2 and 4, and then 3 bumps 4.
+For $a=3\,1\,5\,2\,4$ the tableau is $P$ with rows $1\,2\,4$ and $3\,5$. The hole moves right twice, and the sliding deletion gives the rows $2\,4$ and $3\,5$. This is the tableau of $3\,5\,2\,4$: insert 3 and 5, then 2 bumps 3, then 4 bumps 5, and the rows are $2\,4$ and $3\,5$. For $a=2\,4\,1\,3$ the tableau has rows $1\,3$ and $2\,4$, and here the hole moves down first, because 2 below it is smaller than 3 to its right, and then right, so the sliding deletion gives the rows $2\,3$ and $4$. This is the tableau of $2\,4\,3$: insert 2 and 4, and then 3 bumps 4.
 
 **Theorem C5.5.1.4.16 (reading a permutation backwards, TAOCP Section 5.1.4, Theorem D(a)).** Let the permutation $a_1\ldots a_n$ of $\{1,\ldots,n\}$ correspond to $(P,Q)$. Then the reversed permutation $a_n\ldots a_1$ corresponds to $(P^T,Q')$, where $Q'$ is the transpose of the tableau that comes from $Q^S$ by replacing each entry $k$ by $n+1-k$.
 
@@ -99,7 +99,7 @@ The part that concerns $P$ is the older half, due to Schensted, and the part tha
 
 *Proof.* No short proof is known. Exercise 5.1.4-5 proves that $P$ is transposed (X3, Exercise 5.1.4-5), and the other tableau then comes from the symmetry of Theorem C5.5.1.4.9 and Theorem C5.5.1.4.15 by induction on $n$. $\square$
 
-The permutation $3\,1\,5\,2\,4$ has $P$ with the rows $1\,2\,4$, $3\,5$ and $Q$ with the rows $1\,3\,5$, $2\,4$. Then $Q^S$ has the rows $5\,4\,2$ and $3\,1$. Replacing $k$ by $6-k$ gives the rows $1\,2\,4$ and $3\,5$, and the transpose has the rows $1\,3$, $2\,5$ and $4$. The reversed permutation $4\,2\,5\,1\,3$ has the pair $P^T$ and $Q'$, both with the rows $1\,3$, $2\,5$, $4$. A second case where $P$ and $Q$ differ shows the roles of the two tableaux: the permutation $3\,6\,1\,5\,2\,4$ has $P$ with the rows $1\,2\,4$, $3\,5$, $6$ and $Q$ with the rows $1\,2\,6$, $3\,4$, $5$, and then $Q^S$ has the rows $6\,5\,3$, $4\,1$, $2$. Replacing $k$ by $7-k$ gives the rows $1\,2\,4$, $3\,6$, $5$, and the transpose has the rows $1\,3\,5$, $2\,6$, $4$. The reversed permutation $4\,2\,5\,1\,6\,3$ has the pair $P^T$ with the rows $1\,3\,6$, $2\,5$, $4$ and $Q'$ with the rows $1\,3\,5$, $2\,6$, $4$.
+The permutation $3\,1\,5\,2\,4$ has $P$ with rows $1\,2\,4$, $3\,5$ and $Q$ with rows $1\,3\,5$, $2\,4$. Then $Q^S$ has rows $5\,4\,2$ and $3\,1$. Replacing $k$ by $6-k$ gives the rows $1\,2\,4$ and $3\,5$, and the transpose has rows $1\,3$, $2\,5$ and $4$. The reversed permutation $4\,2\,5\,1\,3$ has the pair $P^T$ and $Q'$, both with rows $1\,3$, $2\,5$, $4$. A second case where $P$ and $Q$ differ shows the roles of the two tableaux: the permutation $3\,6\,1\,5\,2\,4$ has $P$ with rows $1\,2\,4$, $3\,5$, $6$ and $Q$ with rows $1\,2\,6$, $3\,4$, $5$, and then $Q^S$ has rows $6\,5\,3$, $4\,1$, $2$. Replacing $k$ by $7-k$ gives the rows $1\,2\,4$, $3\,6$, $5$, and the transpose has rows $1\,3\,5$, $2\,6$, $4$. The reversed permutation $4\,2\,5\,1\,6\,3$ has the pair $P^T$ with rows $1\,3\,6$, $2\,5$, $4$ and $Q'$ with rows $1\,3\,5$, $2\,6$, $4$.
 
 #### The number of tableaux of a shape
 

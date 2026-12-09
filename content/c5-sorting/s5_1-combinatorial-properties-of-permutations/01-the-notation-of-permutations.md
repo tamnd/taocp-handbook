@@ -43,7 +43,7 @@ Node: 5.1-def-inverse-product · Lean: not yet stated
 
 The product applies $b$ first and then $a$, as in the composition of functions, and the order matters: in general $a\circ b\ne b\circ a$. The cycles are found by following $i,a(i),a(a(i)),\ldots$ until the start returns. A cycle of length $2$ or more is a loop, and an involution is exactly a permutation whose cycles all have length $1$ or $2$.
 
-Take $a=3\,1\,4\,5\,2$ and $b=2\,1\,4\,5\,3$. To invert $a$, read the definition backwards: $a(2)=1$ puts $a^{-1}(1)=2$, $a(5)=2$ puts $a^{-1}(2)=5$, $a(1)=3$ puts $a^{-1}(3)=1$, $a(3)=4$ puts $a^{-1}(4)=3$ and $a(4)=5$ puts $a^{-1}(5)=4$, so $a^{-1}=2\,5\,1\,3\,4$. The product $a\circ b$ has the entries $a(b(1))=a(2)=1$, $a(b(2))=a(1)=3$, $a(b(3))=a(4)=5$, $a(b(4))=a(5)=2$, $a(b(5))=a(3)=4$, so it is $1\,3\,5\,2\,4$. The product $b\circ a$ is $4\,2\,5\,3\,1$, and the two products differ.
+Take $a=3\,1\,4\,5\,2$ and $b=2\,1\,4\,5\,3$. To invert $a$, read the definition backwards: $a(2)=1$ puts $a^{-1}(1)=2$, $a(5)=2$ puts $a^{-1}(2)=5$, $a(1)=3$ puts $a^{-1}(3)=1$, $a(3)=4$ puts $a^{-1}(4)=3$ and $a(4)=5$ puts $a^{-1}(5)=4$, so $a^{-1}=2\,5\,1\,3\,4$. The product $a\circ b$ has entries $a(b(1))=a(2)=1$, $a(b(2))=a(1)=3$, $a(b(3))=a(4)=5$, $a(b(4))=a(5)=2$, $a(b(5))=a(3)=4$, so it is $1\,3\,5\,2\,4$. The product $b\circ a$ is $4\,2\,5\,3\,1$, and the two products differ.
 
 The cycles show how the sign behaves. For $a$ the path is $1\to3\to4\to5\to2\to1$, one cycle $(1\,3\,4\,5\,2)$ of length $5$, so $c=1$ and $\operatorname{sgn}(a)=(-1)^{4}=+1$. The permutation $b$ has the cycles $(1\,2)(3\,4\,5)$, so $c=2$ and $\operatorname{sgn}(b)=(-1)^{3}=-1$. The permutation $4\,3\,2\,1\,5\,6$ has the cycles $(1\,4)(2\,3)(5)(6)$; it is an involution, and its sign is $(-1)^{6-4}=+1$.
 
@@ -57,7 +57,7 @@ So the parity of the inversions can be read from the cycles, and conversely, whi
 
 The products of the example give a test of a different kind. The permutation $a\circ b=1\,3\,5\,2\,4$ has the inversions $(3,2)$, $(5,2)$ and $(5,4)$, so $\operatorname{inv}=3$, and its cycles $(1)(2\,3\,5\,4)$ give $c=2$ and $n-c=3$; both parities are odd. The permutation $b\circ a=4\,2\,5\,3\,1$ has $\operatorname{inv}=7$ (the pairs $(4,2)$, $(4,3)$, $(4,1)$, $(2,1)$, $(5,3)$, $(5,1)$, $(3,1)$) and the cycles $(1\,4\,3\,5)(2)$, so $n-c=3$ again. Both products have sign $-1$, which is $\operatorname{sgn}(a)\operatorname{sgn}(b)=(+1)(-1)$, as it must be when signs multiply.
 
-*Proof.* The idea is to watch both numbers while two neighbouring entries of the one-line form are exchanged. Let $a'$ be $a$ with $a_i$ and $a_{i+1}$ exchanged. Then $a'=a\circ t$, where $t$ exchanges the two numbers $i$ and $i+1$.
+*Proof.* Watch both numbers while two neighbouring entries of the one-line form are exchanged. Let $a'$ be $a$ with $a_i$ and $a_{i+1}$ exchanged. Then $a'=a\circ t$, where $t$ exchanges the two numbers $i$ and $i+1$.
 
 First, $\operatorname{inv}(a')=\operatorname{inv}(a)\pm1$. The two entries swap places next to each other, so no third entry lies between them, and the relative order of every other pair of entries is unchanged. Only the pair $(a_i,a_{i+1})$ changes its relative order, so it adds one inversion or removes one.
 
@@ -73,7 +73,7 @@ The cycles are cheap to find, and doing it once by hand gives the sign without c
 
 Node: 5.1-alg-cycles · Lean: not yet stated
 
-The idea is to mark each element when it is placed in a cycle; then, for each unmarked element, start a new cycle and follow $a$ until the start is met again.
+Mark each element when it is placed in a cycle; then, for each unmarked element, start a new cycle and follow $a$ until the start is met again.
 
 ```text
 for i <- 1 to n:  seen[i] <- false

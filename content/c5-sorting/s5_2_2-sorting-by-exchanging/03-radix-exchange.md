@@ -15,7 +15,7 @@ reviewed_by: [auditor@claude-opus-5-5]
 
 ### Overview
 
-Radix exchange partitions a file by the bits of its keys, not by comparing keys. It splits the file into the keys that have a $0$ in the leading bit and those with a $1$, using the same two scans as quicksort, and then repeats on each part with the next bit. Where quicksort picks a pivot from the data, radix exchange uses a pivot that is fixed by the binary form of the keys.
+Radix exchange partitions a file by the bits of its keys. It splits the file into the keys that have a $0$ in the leading bit and those with a $1$, using the same two scans as quicksort, and then repeats on each part with the next bit. Where quicksort picks a pivot from the data, radix exchange uses a pivot that is fixed by the binary form of the keys.
 
 The method is for binary computers. If the keys are the numbers $0,\ldots,2^n-1$ in any order, the number of partitioning steps is exactly $N-1$, the mean number of exchanges is exactly $\frac14N\lg N$, and the number of bit inspections lies between $N\lg N$ and $N\lg N+N-1$. For random keys with many bits the mean costs involve sums with binomial coefficients, and their asymptotic form needs the gamma function. The number of steps is then about $N/\ln2=1.44N$.
 

@@ -58,7 +58,7 @@ With these two properties the change of the rating at one stop can be bounded, w
 
 Node: 5.4.9-thm-floyd · Lean: not yet stated
 
-The idea is that the rating is a potential: it starts at $t$, it ends at $nF(b)$, and by the two inequalities of the lemma a stop raises it by at most $b+m$.
+The rating is a potential: it starts at $t$, it ends at $nF(b)$, and by the two inequalities of the lemma a stop raises it by at most $b+m$.
 
 *Proof.* At a stop only two places change, the floor $x$ and the elevator $y$. Let $a_j$ and $e_j$ be the numbers of people with destination $j$ in these two places before the stop, and $a'_j$ and $e'_j$ after. People are only exchanged between the two places, so $a'_j+e'_j=a_j+e_j=z_j$. The change of the rating is $\sum_j\bigl(F(a'_j)+F(e'_j)-F(a_j)-F(e_j)\bigr)$. By Lemma C5.5.4.9.18(b), $F(a'_j)+F(e'_j)\le F(z_j)$. By part (c), $F(z_j)\le F(a_j)+F(e_j)+z_j$. So the change is at most $\sum_jz_j$, which is the number of people in the two places, at most $b+m$. At the end each floor $j$ holds $b$ people with destination $j$ and the elevator is empty, so the rating is $nF(b)$. The rating rises from $t$ to $nF(b)$ in steps of at most $b+m$, so the number of stops is at least $(nF(b)-t)/(b+m)$, and it is an integer. $\square$
 
@@ -89,7 +89,7 @@ procedure KeySort(R[1..N], K[1..N]):
     return R
 ```
 
-Take $N=8$ and the keys $K_1,\ldots,K_8=41,17,90,17,63,05,72,30$. The key file is $(41,1)(17,2)(90,3)(17,4)(63,5)(05,6)(72,7)(30,8)$, and the stable sort gives $(05,6)(17,2)(17,4)(30,8)(41,1)(63,5)(72,7)(90,3)$, so $p=(6,2,4,8,1,5,7,3)$. The edited pairs are $(6,1)(2,2)(4,3)(8,4)(1,5)(5,6)(7,7)(3,8)$, and sorted by the first component they are $(1,5)(2,2)(3,8)(4,3)(5,6)(6,1)(7,7)(8,4)$, so $q=(5,2,8,3,6,1,7,4)$. Attach: $R_1$ gets $5$, $R_2$ gets $2$, $R_3$ gets $8$, $R_4$ gets $3$, $R_5$ gets $6$, $R_6$ gets $1$, $R_7$ gets $7$, $R_8$ gets $4$. The distribution sort on $q$ gives $R_6,R_2,R_4,R_8,R_1,R_5,R_7,R_3$, with the keys $05,17,17,30,41,63,72,90$. The two records with key $17$ stay in their original order, because the first sort was stable.
+Take $N=8$ and the keys $K_1,\ldots,K_8=41,17,90,17,63,05,72,30$. The key file is $(41,1)(17,2)(90,3)(17,4)(63,5)(05,6)(72,7)(30,8)$, and the stable sort gives $(05,6)(17,2)(17,4)(30,8)(41,1)(63,5)(72,7)(90,3)$, so $p=(6,2,4,8,1,5,7,3)$. The edited pairs are $(6,1)(2,2)(4,3)(8,4)(1,5)(5,6)(7,7)(3,8)$, and sorted by the first component they are $(1,5)(2,2)(3,8)(4,3)(5,6)(6,1)(7,7)(8,4)$, so $q=(5,2,8,3,6,1,7,4)$. Attach: $R_1$ gets $5$, $R_2$ gets $2$, $R_3$ gets $8$, $R_4$ gets $3$, $R_5$ gets $6$, $R_6$ gets $1$, $R_7$ gets $7$, $R_8$ gets $4$. The distribution sort on $q$ gives $R_6,R_2,R_4,R_8,R_1,R_5,R_7,R_3$, with keys $05,17,17,30,41,63,72,90$. The two records with key $17$ stay in their original order, because the first sort was stable.
 
 The invariant is $q_{p_k}=k$ for all $k$, that is, $p$ and $q$ are inverse permutations. The edited pairs are $(p_k,k)$, and sorting them by the first component puts the pair with first component $j$ at place $j$, with second component $k$ such that $p_k=j$, so $q_j=k$ where $p_k=j$. The stable sort puts $R_{p_k}$ at place $k$ in the order of the keys, with equal keys in the original order. The record $R_j$ gets the number $q_j$, and $q_j=k$ is the place of $R_j$ in the output, so the final sort puts each record in its place. In the run, $q_{p_1}=q_6=1$, $q_{p_2}=q_2=2$, and so on to $q_{p_8}=q_3=8$.
 
