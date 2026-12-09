@@ -25,11 +25,9 @@ The assumptions about the exponent are the ones that make the top a single, shar
 1. $h$ is twice differentiable at $x_0$ (so $h'$ exists near $x_0$), and $h''(x_0) < 0$;
 2. $h(x) < h(x_0)$ for every $x \ne x_0$ in $J$, and for each $\delta > 0$ the number $\eta(\delta) = h(x_0) - \sup\{h(x) : x \in J,\ |x - x_0| \ge \delta\}$ is positive.
 
-Write $h_0 = h(x_0)$ and $c = -h''(x_0) > 0$.
+Node: none · Lean: not yet stated
 
-Lean: no statement in the project (not yet stated).
-
-The second condition asks for more than a unique maximum. If $J$ is bounded and closed, or if $h \to -\infty$ at the infinite ends of $J$, then a unique maximum already gives it, because the supremum over the part of $J$ at distance at least $\delta$ from $x_0$ is attained. If $h$ comes back up to $h_0$ at an end of $J$ that is not in $J$, the supremum is $h_0$ and the condition fails.
+Throughout the chapter $h_0 = h(x_0)$ and $c = -h''(x_0) > 0$. The second condition asks for more than a unique maximum. If $J$ is bounded and closed, or if $h \to -\infty$ at the infinite ends of $J$, then a unique maximum already gives it, because the supremum over the part of $J$ at distance at least $\delta$ from $x_0$ is attained. If $h$ comes back up to $h_0$ at an end of $J$ that is not in $J$, the supremum is $h_0$ and the condition fails.
 
 **Example P5.5.2.** On $J = (0, \infty)$ let $h(t) = \ln t - t$. Then $h'(t) = 1/t - 1$ vanishes only at $t = 1$, and $h''(t) = -1/t^2$, so $h''(1) = -1 < 0$. Also $h \to -\infty$ at both ends, so $h$ has a nondegenerate peak at $x_0 = 1$, with $h_0 = -1$ and $c = 1$.
 
@@ -39,28 +37,29 @@ The first theorem says that the integral is asymptotic to the Gaussian area. The
 
 **Theorem P5.5.4 (leading term).** Let $h$ have a nondegenerate peak at $x_0 \in J$, let $g : J \to \mathbb R$ be continuous, and assume that for some $n_0 \ge 0$ the integral $\int_J |g(x)|\,e^{n_0 h(x)}\,dx$ is finite. Then $I(n) = \int_J g(x)\,e^{n h(x)}\,dx$ exists for every $n \ge n_0$, and
 $$I(n)\,e^{-n h_0}\,\sqrt{\frac{n c}{2\pi}} \longrightarrow g(x_0) \qquad (n \to \infty).$$
-In words, $I(n) \sim g(x_0)\,e^{n h_0}\sqrt{2\pi/(n c)}$ when $g(x_0) \ne 0$, and $I(n) = o\bigl(e^{n h_0}/\sqrt n\bigr)$ when $g(x_0) = 0$.
 
-Lean: no statement in the project (not yet stated).
+Node: none · Lean: not yet stated
 
-The theorem has an $o$ and no rate. The next theorem pays for a rate by asking for a third derivative of $h$, a Lipschitz bound on $g$, and a window in which both are controlled, and it states every constant.
+In words, $I(n) \sim g(x_0)\,e^{n h_0}\sqrt{2\pi/(n c)}$ when $g(x_0) \ne 0$, and $I(n) = o\bigl(e^{n h_0}/\sqrt n\bigr)$ when $g(x_0) = 0$. The theorem has an $o$ and no rate. The next theorem pays for a rate by asking for a third derivative of $h$, a Lipschitz bound on $g$, and a window in which both are controlled, and it states every constant.
 
 **Theorem P5.5.5 (explicit error).** Keep the hypotheses of the theorem on the leading term, and suppose in addition that there are $\delta > 0$ and constants $K$, $L$ such that $[x_0 - \delta, x_0 + \delta] \subset J$ and on this interval
 
 1. $h$ has a continuous third derivative with $|h'''| \le K$, and $\delta \le 3c/(2K)$;
 2. $|g(x) - g(x_0)| \le L\,|x - x_0|$.
 
-Put $g_0 = g(x_0)$, $\eta = \eta(\delta)$ and $A = \int_J |g|\,e^{n_0(h - h_0)}\,dx$. Then for every $n \ge n_0$, $n \ge 1$,
+Put $g_0 = g(x_0)$, $\eta = \eta(\delta)$ and $A = \int_J |g|\,e^{n_0(h - h_0)}\,dx$. Then for every $n \ge \max(n_0, 1)$,
 $$\Bigl|\,I(n)\,e^{-n h_0} - g_0\sqrt{\frac{2\pi}{n c}}\,\Bigr| \le \frac{4L}{nc} + \frac{8K|g_0|}{3\,n c^2} + \frac{2|g_0|\,e^{-n c\delta^2/2}}{n c\,\delta} + A\,e^{-(n - n_0)\eta}.$$
-The right side is $O(1/n)$, while the main term $g_0\sqrt{2\pi/(nc)}$ has the order $n^{-1/2}$, so the relative error is $O(n^{-1/2})$. Since the two exponentially small terms are below $1/n$ from some $n$ on, and every constant is given, this is a statement $I(n)e^{-nh_0} = g_0\sqrt{2\pi/(nc)} + O(n^{-1})$ with an explicit witness $(M, n_1)$.
+In particular $I(n)e^{-nh_0} = g_0\sqrt{2\pi/(nc)} + O(n^{-1})$, with the constants $n_1 = \max(n_0, 1)$ and $M = \dfrac{4L}{c} + \dfrac{8K|g_0|}{3c^2} + \dfrac{2|g_0|}{c\,\delta} + \dfrac{A\,e^{n_0\eta}}{e\,\eta}$ in the $O$.
 
-Lean: no statement in the project (not yet stated). The witness form is `TAOCP.BigOWith M n₀ f g`, with the constants that the right side gives.
+Node: none · Lean: not yet stated
+
+The constant $M$ comes from the display term by term. The third term is at most $2|g_0|/(nc\delta)$ because the exponential is at most $1$, and the fourth is $Ae^{n_0\eta}e^{-n\eta} \le Ae^{n_0\eta}/(e\,\eta\,n)$ because $te^{-t} \le 1/e$ for $t = n\eta$. So the error is $O(1/n)$, while the main term $g_0\sqrt{2\pi/(nc)}$ has the order $n^{-1/2}$; when $g_0 \ne 0$ the relative error is $O(n^{-1/2})$. A Lean statement of the theorem would take the form `TAOCP.BigOWith M n₀ f g` with these constants.
 
 **Example P5.5.6 (the factorial).** Substitute $x = nt$ in $n! = \int_0^\infty x^n e^{-x}\,dx$: $n! = n^{n+1}\int_0^\infty t^n e^{-nt}\,dt = n^{n+1}\int_0^\infty e^{n(\ln t - t)}\,dt$. Here $h(t) = \ln t - t$ and $g = 1$, with $x_0 = 1$, $h_0 = -1$ and $c = 1$. The integrability hypothesis fails for $n_0 = 0$, since $\int_0^\infty 1\,dt$ is infinite, but it holds for $n_0 = 1$, because $\int_0^\infty e^{\ln t - t}\,dt = 1$. The theorem gives
 $$n! \sim n^{n+1} e^{-n} \sqrt{2\pi/n} = \sqrt{2\pi n}\,(n/e)^n,$$
 which is Stirling's approximation (the gamma function and its approximation are the subject of Chapter 4, and Theorem P5.3.44 proves the series by Euler-Maclaurin summation). The ratio of $n!$ to the right side is $1.0167840$ for $n = 5$, $1.0083654$ for $n = 10$ and $1.0016680$ for $n = 50$. It tends to $1$ like $1 + 1/(12n)$, and the next section explains why.
 
-**Example P5.5.7 (powers of the cosine).** With $h = \ln\cos$, $g = 1$ and $J = (-\pi/2, \pi/2)$ we have $x_0 = 0$, $h_0 = 0$, $c = 1$ and $n_0 = 0$ ($\int_J 1\,dx = \pi$). So $\int_{-\pi/2}^{\pi/2}\cos^n x\,dx \sim \sqrt{2\pi/n}$. The integral is $\sqrt\pi\,\Gamma(\frac{n+1}2)/\Gamma(\frac n2 + 1)$ exactly. For $n = 10$ it is $0.7731263$ against $\sqrt{2\pi/10} = 0.7926654$, and for $n = 100$ it is $0.2500370$ against $0.2506628$. The ratios are $0.97535$ and $0.99750$, so the relative error is about $1/(4n)$, much smaller than the $n^{-1/2}$ that the explicit theorem proves.
+**Example P5.5.7 (powers of the cosine).** With $h = \ln\cos$, $g = 1$ and $J = (-\pi/2, \pi/2)$ the constants are $x_0 = 0$, $h_0 = 0$, $c = 1$ and $n_0 = 0$ ($\int_J 1\,dx = \pi$). So $\int_{-\pi/2}^{\pi/2}\cos^n x\,dx \sim \sqrt{2\pi/n}$. The integral is $\sqrt\pi\,\Gamma(\frac{n+1}2)/\Gamma(\frac n2 + 1)$ exactly. For $n = 10$ it is $0.7731263$ against $\sqrt{2\pi/10} = 0.7926654$, and for $n = 100$ it is $0.2500370$ against $0.2506628$. The ratios are $0.97535$ and $0.99750$. At these two values of $n$ the relative errors $0.02465$ and $0.00250$ are within $2$ percent of $1/(4n)$, far below the $n^{-1/2}$ that the explicit theorem proves, and Section 5.2 shows that $-1/(4n)$ is the true first correction.
 
 **Example P5.5.8 (a double peak).** For $h(x) = -(x^2-1)^2$ on $\mathbb R$ the maximum is not unique, and the Gaussian formula for one peak gives half of the integral. The peaks at $x = \pm 1$ each have $h'' = -8$, so $c = 8$ and each contributes $\sqrt{2\pi/(8n)} = \sqrt{\pi/(4n)}$, together $\sqrt{\pi/n}$. The computed values of $\int_{\mathbb R} e^{-n(x^2-1)^2}dx / \sqrt{\pi/n}$ are $1.0215$ for $n = 10$, $1.0019$ for $n = 100$ and $1.00047$ for $n = 400$. The method applies to each peak after a split of the interval.
 
@@ -86,7 +85,7 @@ This also shows that $I(n)$ exists for $n \ge n_0$, since the window is compact 
 
 *Proof of the theorem on the leading term.* Write $s_n = \sqrt{2\pi/(nc)}$ and $g_0 = g(x_0)$. Fix $\varepsilon$ with $0 < \varepsilon < \frac12$.
 
-Step 1, the window. Since $h$ is twice differentiable at $x_0$ with $h'(x_0) = 0$ (an interior maximum of a differentiable function), the Taylor formula with Peano's remainder gives $h(x_0 + y) = h_0 - \frac c2 y^2 + o(y^2)$ as $y \to 0$. Because $g$ is continuous, we can choose $\delta > 0$ with $[x_0 - \delta, x_0 + \delta] \subset J$ such that for $|y| \le \delta$
+Step 1, the window. Since $h$ is twice differentiable at $x_0$ with $h'(x_0) = 0$ (an interior maximum of a differentiable function), the Taylor formula with Peano's remainder gives $h(x_0 + y) = h_0 - \frac c2 y^2 + o(y^2)$ as $y \to 0$. Because $g$ is continuous, there is a $\delta > 0$ with $[x_0 - \delta, x_0 + \delta] \subset J$ such that for $|y| \le \delta$
 $$\bigl|h(x_0 + y) - h_0 + \tfrac c2 y^2\bigr| \le \varepsilon\,\tfrac c2\,y^2,\qquad |g(x_0 + y) - g_0| \le \varepsilon.$$
 Then for $|y| \le \delta$,
 $$-(1+\varepsilon)\tfrac{c}{2}y^2 \le h(x_0 + y) - h_0 \le -(1-\varepsilon)\tfrac{c}{2}y^2.\tag{4}$$
@@ -128,9 +127,9 @@ The explicit theorem is pessimistic, and the table shows by how much.
 | 100 | $6.2586 \cdot 10^{-4}$ | $0.037839$ | $60$ |
 | 1000 | $1.9814 \cdot 10^{-5}$ | $0.0037832$ | $191$ |
 
-The bound is true but loose, and it gets looser. The true error is of the order $n^{-3/2}$, because the cubic term of $h$ is odd and integrates to zero against the Gaussian, whereas the proof of Step 3 takes absolute values and only gets $n^{-1}$. The proof cannot see cancellation, and the next section sees it.
+The bound is true but loose, and the last column shows it getting looser. The true error is of the order $n^{-3/2}$ (by Section 5.2, $n^{3/2}$ times the error tends to $\sqrt{2\pi}/4 = 0.6267$, and at $n = 1000$ it is already $0.6266$), because the cubic term of $h$ is odd and its first-order effect integrates to zero against the Gaussian. Step 3 of the proof takes absolute values, so it cannot see this cancellation and gets only $n^{-1}$; the next section keeps the cancellation.
 
-**Example P5.5.11 (the Beta integral).** Let $B_n = \int_0^1 x^{2n}(1-x)^n\,dx = \dfrac{(2n)!\,n!}{(3n+1)!}$. Here $h(x) = 2\ln x + \ln(1-x)$ and $g = 1$. Then $h'(x) = 2/x - 1/(1-x)$ vanishes at $x_0 = \frac23$, $h''(x) = -2/x^2 - 1/(1-x)^2$ gives $c = \frac92 + 9 = \frac{27}{2}$, and $h_0 = 2\ln\frac23 + \ln\frac13 = \ln\frac{4}{27}$. So $B_n \sim (4/27)^n\sqrt{2\pi/(13.5\,n)} = (4/27)^n\sqrt{4\pi/(27n)}$. For $n = 10$ the ratio of the two sides is $0.97719$ and for $n = 100$ it is $0.99765$, which for the second case is $1 - 0.2353/n$. The exponential $(4/27)^n$ is the value of the largest part of the integrand, and $\sqrt{4\pi/(27 n)}$ is the width of the bump. Stirling's formula (Theorem P5.3.44) applied to the three factorials gives the same asymptotic value, as it must.
+**Example P5.5.11 (the Beta integral).** Let $B_n = \int_0^1 x^{2n}(1-x)^n\,dx = \dfrac{(2n)!\,n!}{(3n+1)!}$. Here $h(x) = 2\ln x + \ln(1-x)$ and $g = 1$. Then $h'(x) = 2/x - 1/(1-x)$ vanishes at $x_0 = \frac23$, $h''(x) = -2/x^2 - 1/(1-x)^2$ gives $c = \frac92 + 9 = \frac{27}{2}$, and $h_0 = 2\ln\frac23 + \ln\frac13 = \ln\frac{4}{27}$. So $B_n \sim (4/27)^n\sqrt{2\pi/(13.5\,n)} = (4/27)^n\sqrt{4\pi/(27n)}$. For $n = 10$ the ratio of the two sides is $0.97719$ and for $n = 100$ it is $0.99765$, so a tenfold $n$ makes the relative error ten times smaller, as for the factorial. The exponential $(4/27)^n$ is the value of the largest part of the integrand, and $\sqrt{4\pi/(27 n)}$ is the width of the bump. Stirling's formula (Theorem P5.3.44) applied to the three factorials gives the same asymptotic value, as it must.
 
 **Example P5.5.12 (a weight that vanishes at the top).** The theorem gives only $o(\cdot)$ when $g(x_0) = 0$. For $g(x) = x^2$ and $h(x) = 1 - \cosh x$ on $\mathbb R$, the leading term is zero, and the true size is $\sqrt{2\pi/n}\cdot\frac1n$ by the next section. The computed ratio of $\int x^2 e^{n(1-\cosh x)}dx$ to $\sqrt{2\pi/n}/n$ is $0.94337$ for $n = 10$, $0.99382$ for $n = 100$ and $0.99938$ for $n = 1000$.
 
@@ -138,7 +137,7 @@ The bound is true but loose, and it gets looser. The true error is of the order 
 
 1. [10] Which of the following functions have a nondegenerate peak at $0$ on the interval $J$ named? (a) $-x^2/(1+x^2)$ on $\mathbb R$; (b) $-x^4$ on $\mathbb R$; (c) $-|x|$ on $\mathbb R$; (d) $\cos x - 1$ on $(-\pi, \pi)$; (e) $-x^2/(1+x^4)$ on $\mathbb R$.
 2. [M20] Find the leading term of $\int_{-1}^{1}(1-x^2)^n\,dx$, and compare it for $n = 10$ and $n = 100$ with the exact value $\sqrt\pi\,\Gamma(n+1)/\Gamma(n + \frac32)$.
-3. [M22] Find the leading term of $\int_0^\infty e^{-n(x + 1/x)}\,dx$ and test it for $n = 10$ and $n = 100$ with the exact value $2K_0(2n)$, where $K_0$ is the modified Bessel function.
+3. [M22] Find the leading term of $\int_0^\infty e^{-n(x + 1/x)}\,dx$ and test it for $n = 10$ and $n = 100$ with the exact value $2K_1(2n)$, where $K_1$ is the modified Bessel function of order $1$.
 4. [M22] For $a, b > 0$ find the leading term of $\int_0^1 x^{an}(1-x)^{bn}\,dx$. Take $a = 2$, $b = 1$ and compare with $\frac{(2n)!\,n!}{(3n+1)!}$ for $n = 10$.
 5. [M24] Let $h(x) = -(x^2-1)^2$ on $\mathbb R$. Split $\mathbb R$ at $0$ and use the leading term on each half to prove $\int_{\mathbb R}e^{nh} \sim \sqrt{\pi/n}$. What changes in the theorem when the peak is at an endpoint of $J$ with $h'' < 0$?
 6. [M25] Let $g(x) = 1$ for $x < 0$ and $g(x) = 3$ for $x \ge 0$, and $h = \ln\cos$ on $(-\pi/2, \pi/2)$. Find the leading term of $\int g\,e^{nh}$, and say what replaces $g(x_0)$ in the theorem when $g$ has a jump at $x_0$.
@@ -150,4 +149,4 @@ The project has no statement about the Laplace method. The leading term of Stirl
 
 ### Notes and history
 
-Laplace used the method in the 1770s to approximate integrals of the form $\int x^n e^{-x}\,dx$ and the integrals that arise in his study of probabilities of causes, and he developed it in his treatise on probability of 1812. The estimate of the integral by the behaviour near the maximum is the real-variable half of the saddle point method of Chapter 10, in which the integration path in the complex plane is bent to pass through the maximum. The weakness of the proof above is the use of absolute values in the cubic term. It is removed in the next section by a change of variable that makes the exponent exactly quadratic.
+Laplace introduced the method in his memoir of 1774 on the probability of causes, where the integrals are of the Beta type of the example above, and he developed it in his treatise on probability of 1812. The estimate of the integral by the behaviour near the maximum is the real-variable half of the saddle point method of Chapter 10, in which the integration path in the complex plane is bent to pass through the maximum. The weakness of the proof above is the use of absolute values in the cubic term. It is removed in the next section by a change of variable that makes the exponent exactly quadratic.
