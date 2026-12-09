@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Added
+- P8 Chapter 9, Satisfiability, resolution and DPLL, is drafted.
 - P5 Chapter 11, Mellin transforms and harmonic sums, is drafted.
 - P5 Chapter 10, The saddle point method, is drafted.
 - P5 Chapter 5, The Laplace method, is drafted.
