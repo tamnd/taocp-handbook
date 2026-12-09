@@ -136,7 +136,7 @@ Node: none · Lean: not yet stated
 
 Uniform probing is an idealisation. The method in common use, linear probing, tries the slot $h$, then $h+1$, $h+2$, and so on around the table. The averages are given by sums of the same type as $Q$.
 
-**Definition P5.6.47 (the sums $Q_r$).** For $r = 0, 1$ and integers $0 \le N \le M$, $Q_r(M, N) = \sum_{k \ge 0}\binom{r+k}{k}\dfrac{N(N-1)\cdots(N-k+1)}{M^k}$. The sum has the terms $k = 0, \dots, N$.
+**Definition P5.6.47 (the sums $Q_r$).** For $r = 0, 1$ and integers $0 \le N \le M$, $Q_r(M, N) = \sum_{k \ge 0}\binom{r+k}{k}\dfrac{N(N-1)\cdots(N-k+1)}{M^k}$. The sum has $N+1$ terms, $k = 0, \dots, N$.
 
 **Example P5.6.48.** $Q_0(3, 1) = 1 + \frac13 = \frac43$ and $Q_1(3, 2) = 1 + 2\cdot\frac23 + 3 \cdot \frac{2}{9} = 3$.
 

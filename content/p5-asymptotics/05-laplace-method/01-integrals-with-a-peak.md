@@ -118,7 +118,7 @@ Step 4, adding. The window contributes $g_0 s_n$ up to $4L/(nc) + 8K|g_0|/(3nc^2
 
 The explicit theorem is pessimistic, and the table shows by how much.
 
-**Example P5.5.10 (the bound at work).** Take $\int_{-\pi/2}^{\pi/2}\cos^n x\,dx$ again, with $g = 1$ (so $L = 0$, $g_0 = 1$, $n_0 = 0$, $A = \pi$) and $\delta = \frac12$. On $[-\frac12, \frac12]$, $h''' = -2\sec^2 x\tan x$ has absolute value at most $K = 2\sec^2(\frac12)\tan(\frac12) = 1.418689$, and $3c/(2K) = 1.0573 \ge \delta$. Also $\eta = -\ln\cos\frac12 = 0.130584$. The bound is $\frac{8K}{3n} + \frac{4e^{-n/8}}{n} + \pi e^{-0.130584\,n}$. The exact error is $|I(n) - \sqrt{2\pi/n}|$:
+**Example P5.5.10 (the bound on the cosine integral).** Take $\int_{-\pi/2}^{\pi/2}\cos^n x\,dx$ again, with $g = 1$ (so $L = 0$, $g_0 = 1$, $n_0 = 0$, $A = \pi$) and $\delta = \frac12$. On $[-\frac12, \frac12]$, $h''' = -2\sec^2 x\tan x$ has absolute value at most $K = 2\sec^2(\frac12)\tan(\frac12) = 1.418689$, and $3c/(2K) = 1.0573 \ge \delta$. Also $\eta = -\ln\cos\frac12 = 0.130584$. The bound is $\frac{8K}{3n} + \frac{4e^{-n/8}}{n} + \pi e^{-0.130584\,n}$. The exact error is $|I(n) - \sqrt{2\pi/n}|$:
 
 | $n$ | exact error | bound | bound over error |
 |---|---|---|---|

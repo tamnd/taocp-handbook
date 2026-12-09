@@ -71,7 +71,7 @@ $$\frac1{2\pi i}\oint_{C(c,R)}f(z)\,dz=\sum_{j=1}^k\operatorname{Res}_{z=z_j}f.$
 
 Node: none · Lean: not yet stated
 
-The idea is to subtract from $f$ its principal parts: what is left has no singularities, and the principal parts can be integrated one term at a time, which the lemma of Section 8.1 does.
+To prove it, subtract from $f$ its principal parts: what is left has no singularities, and the principal parts can be integrated one term at a time, which the lemma of Section 8.1 does.
 
 **Example P5.8.40.** For $f(z)=e^z/(z^2(z-1))$ and $R=2$ the singularities are $0$ (a double pole) and $1$ (a simple pole). At $1$ the residue is $e^1/1^2=e$. At $0$ take $h=e^z/(z-1)$, with $h'=\bigl(e^z(z-1)-e^z\bigr)/(z-1)^2$, so the residue is $h'(0)=-2$. Hence $\oint_{C(0,2)}f\,dz=2\pi i(e-2)=4.5131\,i$.
 

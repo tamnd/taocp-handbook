@@ -14,7 +14,7 @@ reviewed_by: []
 
 ### Statement
 
-A cost that depends on a digit structure is often a sum of copies of one function at geometrically spaced scales, $\sum_{k\ge0}2^k g(x/2^k)$ for instance, and such a sum has no integral that Euler-Maclaurin summation could compare it with: the terms change by a factor $2$ from one index to the next, not by a small amount. What helps is a change of variable that turns dilation into translation. Put $x=e^u$; then $f(\mu x)$ becomes $f(e^{u+\ln\mu})$, a shifted function of $u$, and the Fourier transform of a shifted function is the Fourier transform of the function times a simple factor. Written in the variable $x$, that transform is the Mellin transform, and the factor it produces for a dilation is $\mu^{-s}$.
+A cost that depends on a digit structure is often a sum of copies of one function at geometrically spaced scales, $\sum_{k\ge0}2^k g(x/2^k)$ for instance, and such a sum has no integral that Euler-Maclaurin summation could compare it with: the terms change by a factor $2$ from one index to the next, far too much for a comparison. What helps is a change of variable that turns dilation into translation. Put $x=e^u$; then $f(\mu x)$ becomes $f(e^{u+\ln\mu})$, a shifted function of $u$, and the Fourier transform of a shifted function is the Fourier transform of the function times a simple factor. Written in the variable $x$, that transform is the Mellin transform, and the factor it produces for a dilation is $\mu^{-s}$.
 
 The transform is an analytic function on a vertical strip, dilations and sums of dilations act on it by simple rules, and $f$ is recovered from it by an integral along a vertical line. The gamma function for complex arguments is the first transform computed, and every other transform of this chapter is built from it.
 
@@ -40,7 +40,7 @@ The first question about a transform is whether it can be differentiated, since 
 
 Node: none · Lean: `mellin_differentiableAt_of_isBigO_rpow`, `mellin_hasDerivAt_of_isBigO_rpow`, from Mathlib
 
-The idea of the proof is to expand $x^{s-1}$ around a point $s_0$ as a power series in $s-s_0$ and to integrate term by term; the strip leaves room to dominate the series by $x^{\sigma_0-1\pm\delta}$.
+The proof expands $x^{s-1}$ around a point $s_0$ as a power series in $s-s_0$ and integrates term by term; the strip leaves room to dominate the series by $x^{\sigma_0-1\pm\delta}$.
 
 **Example P5.11.5.** For $f(x)=e^{-x}$ the theorem gives $\Gamma'(s)=\int_0^\infty x^{s-1}e^{-x}\ln x\,dx$ for $\operatorname{Re}s>0$. At $s=1$ this is $\Gamma'(1)=\int_0^\infty e^{-x}\ln x\,dx$, which Theorem P5.11.14 below shows to be $-\gamma$.
 

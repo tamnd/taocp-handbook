@@ -94,7 +94,7 @@ For the expansion take $f(x) = 1/x$, $N_0 = 1$ in Theorem P5.3.30. The derivativ
 
 *Proof of Theorem P5.3.44.* Take $f(x) = \ln x$, $N_0 = 1$ in Theorem P5.3.30. Here $f^{(k)}(x) = (-1)^{k-1}(k-1)!\,x^{-k}$, so $f^{(2m)} = -(2m-1)!\,x^{-2m}$ is integrable for $m \ge 1$, $f^{(2m+1)} \to 0$, and $f^{(2m+2)}, f^{(2m+4)}$ are negative. Also $f^{(2j-1)}(n) = (2j-2)!\,n^{-(2j-1)}$, so $\frac{B_{2j}}{(2j)!}f^{(2j-1)}(n) = \frac{B_{2j}}{2j(2j-1)n^{2j-1}}$. The theorem gives $\ln n! = n \ln n - n + 1 + \frac12\ln n + \sum_j \frac{B_{2j}}{2j(2j-1)n^{2j-1}} + K + E_n$, so $\ln n! = (n+\frac12)\ln n - n + \sigma + \sum_j (\dots) + E_n$ with a constant $\sigma = 1 + K$. The bound on $E_n$ is that of the theorem.
 
-It remains to show $\sigma = \frac12 \ln 2\pi$. The idea is to compute $\binom{2n}{n}$ twice for large $n$, once from the Wallis integrals, which involve no unknown constant, and once from the expansion with $\sigma$, and to compare.
+It remains to show $\sigma = \frac12 \ln 2\pi$. For this, compute $\binom{2n}{n}$ twice for large $n$, once from the Wallis integrals, which involve no unknown constant, and once from the expansion with $\sigma$, and compare.
 
 First the Wallis integrals. Let $I_k = \int_0^{\pi/2} \sin^k x\,dx$. Integration by parts gives $I_k = \frac{k-1}{k} I_{k-2}$ for $k \ge 2$, with $I_0 = \frac\pi2$ and $I_1 = 1$. Induction gives $I_{2n} = \frac{\pi}{2}\binom{2n}{n}4^{-n}$ and $I_{2n+1} = \dfrac{4^n}{(2n+1)\binom{2n}{n}}$. Since $0 \le \sin x \le 1$, $I_{2n+1} \le I_{2n} \le I_{2n-1}$, and $I_{2n-1}/I_{2n+1} = (2n+1)/(2n) \to 1$. So $I_{2n}/I_{2n+1} \to 1$, that is $\frac{\pi}{2}(2n+1)\binom{2n}{n}^2 4^{-2n} \to 1$, and $\binom{2n}{n} \sim 4^n/\sqrt{\pi n}$.
 
