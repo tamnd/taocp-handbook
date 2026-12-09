@@ -141,7 +141,7 @@ The function $\Gamma$ itself satisfies the three hypotheses (Definition, the fun
 $$P_n(x) = \frac{1}{x}\prod_{k=1}^{n-1}\frac{(1+1/k)^x}{1 + x/k}\cdot\frac{1}{1 + x/n},$$
 and the last factor tends to $1$. Let $n \to \infty$ and use Theorem P5.4.10. $\square$
 
-*Proof of the Beta integral.* By the definition and positivity of the integrands (Tonelli's theorem), $\Gamma(x)\Gamma(y) = \iint_{s, t > 0} s^{x-1}t^{y-1}e^{-s-t}\,ds\,dt$. Substitute $s = uv$, $t = u(1-v)$ with $u \in (0, \infty)$ and $v \in (0, 1)$. This is a bijection onto the quadrant, and its Jacobian is $\bigl|\det\begin{psmallmatrix} v & u \\ 1-v & -u\end{psmallmatrix}\bigr| = u$. So
+*Proof of the Beta integral.* By the definition and positivity of the integrands (Tonelli's theorem), $\Gamma(x)\Gamma(y) = \iint_{s, t > 0} s^{x-1}t^{y-1}e^{-s-t}\,ds\,dt$. Substitute $s = uv$, $t = u(1-v)$ with $u \in (0, \infty)$ and $v \in (0, 1)$. This is a bijection onto the quadrant, and its Jacobian is $\bigl|\det\begin{pmatrix} v & u \\ 1-v & -u\end{pmatrix}\bigr| = u$. So
 $$\Gamma(x)\Gamma(y) = \int_0^\infty\!\!\int_0^1 u^{x-1}v^{x-1}u^{y-1}(1-v)^{y-1}e^{-u}\,u\,dv\,du = \int_0^\infty u^{x+y-1}e^{-u}\,du\int_0^1 v^{x-1}(1-v)^{y-1}\,dv,$$
 that is $\Gamma(x)\Gamma(y) = \Gamma(x+y)B(x, y)$. For the second form substitute $t = u/(1+u)$, so $1 - t = 1/(1+u)$ and $dt = du/(1+u)^2$; the integrand becomes $u^{x-1}(1+u)^{-(x-1)-(y-1)-2} = u^{x-1}(1+u)^{-x-y}$. $\square$
 
