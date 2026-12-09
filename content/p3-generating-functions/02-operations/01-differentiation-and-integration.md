@@ -42,7 +42,7 @@ Rule 6 is the one that matters for sequences: the operator $z\,d/dz$ multiplies 
 
 **Example P3.2.6.** The rule for the inverse needs $G$ to be invertible, and $G = 1 - z - z^2$ is, since its constant term is $1$. With $G' = -1 - 2z$ it gives $(1/G)' = -G'/G^2 = (1 + 2z)/(1 - z - z^2)^2$. Since $1/G$ has the coefficients $F_{n+1}$, the coefficient of $z^n$ in $(1/G)'$ is $(n+1)F_{n+2}$; for $n = 3$ it is $4 \cdot 5 = 20$.
 
-The integral goes the other way, and it is needed because a coefficient divided by its index, as in $\sum z^n/n$, cannot be reached by the derivative alone. It moves a coefficient up one place and divides by the new index.
+The integral goes the other way: it moves a coefficient up one place and divides by the new index, and so reaches series such as $\sum z^n/n$ that the derivative alone cannot.
 
 **Definition P3.2.7 (integral).** The *integral* of $G(z) = \sum a_n z^n$ is $\int G = \sum_{n \ge 1} \frac{a_{n-1}}{n} z^n$.
 
@@ -56,7 +56,7 @@ Lean: `TAOCP.S1_2_9.integral`, with `TAOCP.S1_2_9.eq15` and `TAOCP.S1_2_9.deriva
 
 So the integral and the derivative undo each other up to the constant term. With rule 5 this gives a method used repeatedly below: to prove that two series are equal, show that they have the same derivative and the same constant term.
 
-The two operations also define the exponential and the logarithm: the exponential is the series that is its own derivative, and the logarithm is the integral of a logarithmic derivative. The condition $g_0 = 1$ is needed so that $G'/G$ exists and so that $\ln G$ has constant term $0$; for $G = z$ the quotient $G'/G = 1/z$ is not a series.
+The two operations also define the exponential and the logarithm: the exponential is the series that is its own derivative, and the logarithm is the integral of a logarithmic derivative. The condition $g_0 = 1$ makes $G'/G$ a series, which fails for $G = z$ since $1/z$ is not one, and it matches $\ln 1 = 0$, since an integral has constant term $0$.
 
 **Definition P3.2.11 (the series $e^z$ and $\ln$).** Let $E(z) = \sum_{n \ge 0} z^n / n!$, written also $e^z$ or $\exp z$. For a series $G$ with $g_0 = 1$ let $\ln G = \int (G'/G)$. In particular $\ln \frac{1}{1 - z} = \sum_{n \ge 1} z^n / n$.
 
@@ -77,7 +77,7 @@ Lean: `TAOCP.S1_2_9.eq22` for $E$, `TAOCP.S1_2_9.eq24` for $\ln(1+z)$ (proved in
 
 **Example P3.2.14.** Rule 3 with $G = H = 1/(1-z)$ gives $\ln \frac{1}{(1-z)^2} = 2 \sum z^n/n$. With $G = 1 - z^2$ and $H = 1/(1-z)$ it gives $\ln(1 + z) = \ln(1 - z^2) + \ln \frac{1}{1-z}$, and the coefficient of $z^n$ is $-\frac{[2 \mid n]}{n/2} + \frac1n$. For $n$ odd it is $1/n$, and for $n$ even it is $\frac1n - \frac2n = -\frac1n$, which agrees with rule 4.
 
-The logarithm $L = \ln\frac1{1-z}$ has the coefficients $1/n$, so it leads to the harmonic numbers $H_n = 1 + \frac12 + \cdots + \frac1n$, and dividing it by powers of $1-z$ leads to weighted sums of them.
+The logarithm $L = \ln\frac1{1-z}$ has the coefficients $1/n$, and dividing it by powers of $1-z$ leads to the harmonic numbers $H_n = 1 + \frac12 + \cdots + \frac1n$ and to weighted sums of them.
 
 **Theorem P3.2.15 (harmonic numbers).** Let $L(z) = \ln \frac{1}{1-z}$. Then for each integer $m \ge 0$
 $$\frac{L(z)}{(1 - z)^{m+1}} = \sum_{n \ge 0} \binom{n + m}{m} \bigl(H_{n+m} - H_m\bigr) z^n.$$
@@ -85,7 +85,7 @@ In particular, for $m = 0$, $\sum_n H_n z^n = L(z)/(1-z)$.
 
 Lean: `TAOCP.S1_2_9.eq18` for $m = 0$ and `TAOCP.S1_2_9.eq25` (proved in the Lean project).
 
-For $m = 0$ this is the generating function of $\langle H_n \rangle$, because division by $1 - z$ forms partial sums of the coefficients $1/n$ of $L$. The general case gives a closed form for each sum $\sum_k \binom{k}{m} H_k$.
+For $m = 0$ division by $1 - z$ forms the partial sums $H_n$ of the coefficients of $L$. The general case gives a closed form for each sum $\sum_k \binom{k}{m} H_k$.
 
 **Example P3.2.16.** For $m = 1$ the coefficients are $(n + 1)(H_{n+1} - 1)$: the values for $n = 0, \dots, 4$ are $0, 1, \frac52, \frac{13}{3}, \frac{77}{12}$. The partial sums $\sum_{k=0}^{n} H_k$ have the same coefficients, so $\sum_{k=0}^{4} H_k = 5 (H_5 - 1) = \frac{77}{12}$, which agrees with $0 + 1 + \frac32 + \frac{11}{6} + \frac{25}{12} = \frac{77}{12}$.
 
@@ -137,7 +137,7 @@ Exercises 1, 2 and 3 are short and test the rules of the derivative and of $E$. 
 
 ### Lean
 
-Mathlib has the derivative of a power series, which is a derivation, and the exponential series. The project adds the integral and its relation to the derivative, the series of $\ln\frac1{1-z}$ and of $\ln(1+z)$, and the generating functions of the harmonic numbers. The law $E(az)E(bz)=E((a+b)z)$ has no statement of its own, and, since Mathlib has no logarithm of a general series, the rule $\ln(GH)=\ln G+\ln H$ is not stated in Lean either.
+Mathlib has the derivative of a power series, which is a derivation, and the exponential series. The project adds the integral and its relation to the derivative, the series of $\ln\frac1{1-z}$ and of $\ln(1+z)$, and the generating functions of the harmonic numbers. The law $E(az)E(bz)=E((a+b)z)$ has no statement of its own. Since Mathlib has no logarithm of a general series, the rule $\ln(GH)=\ln G+\ln H$ is not stated in Lean either.
 
 ### Notes and history
 

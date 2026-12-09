@@ -54,7 +54,7 @@ Vandermonde with $r = s = n$ sums the squares of a row of Pascal's triangle.
 
 **Example P3.2.53.** For $n = 3$: $1 + 9 + 9 + 1 = 20 = \binom63$.
 
-The value $\binom{2n}{n}$ is the middle entry of row $2n$ of Pascal's triangle. The next question is what the series of these middle entries looks like, and the answer is that its square is simple.
+The value $\binom{2n}{n}$ is the middle entry of row $2n$ of Pascal's triangle. Their generating function has a simple square.
 
 **Theorem P3.2.54 (the central binomial coefficients).** Let $S(z) = \sum_{n \ge 0} \binom{2n}{n} z^n$. Then
 
@@ -69,7 +69,7 @@ The series $S$ behaves like $(1 - 4z)^{-1/2}$: rule 1 says that its square is th
 
 **Example P3.2.56.** Rule 2 for $n = 2$: $\binom00 \cdot 16 + \binom21 \cdot 4 + \binom42 \cdot 1 = 16 + 8 + 6 = 30 = 5 \cdot \binom42$.
 
-The last topic is a transformation of sequences that weights each term with a binomial coefficient, and it is a convolution of $\langle a_k \rangle$ with a row of Pascal's triangle.
+The last topic is a transformation of sequences that weights each term with a binomial coefficient.
 
 **Definition P3.2.57 (binomial transform).** The *binomial transform* of a sequence $\langle a_n \rangle$ is the sequence $b_n = \sum_{k=0}^{n} \binom{n}{k} a_k$.
 
@@ -145,4 +145,4 @@ The identity of Vandermonde is proved in the Lean project for a commutative ring
 
 TAOCP uses the identity of Vandermonde in Section 1.2.6, eq. 1.2.6(21), and the series of $(1 - 4z)^{-1/2}$ for the central binomial coefficients in Section 1.2.6 and in Section 2.3.4.4.
 
-Some texts call the relation $B(z) = \frac{1}{1-z} A\bigl(\frac{z}{1-z}\bigr)$ the Euler transform, after a narrower result: Euler's transformation of an alternating series, $\sum_n (-1)^n a_n = \sum_n (-1)^n \Delta^n a_0 / 2^{n+1}$ with the differences $\Delta$ of P2 Chapter 3, is this relation for $\langle a_n \rangle$ read at $z = -1$, an identity between numbers rather than formal series. The exponential generating function of Chapter 4 handles the same transform with a product: if $\hat A(z)$ and $\hat B(z)$ are the exponential generating functions then $\hat B(z) = e^z \hat A(z)$.
+Some texts call the relation $B(z) = \frac{1}{1-z} A\bigl(\frac{z}{1-z}\bigr)$ the Euler transform, after a narrower result: Euler's transformation of an alternating series, $\sum_n (-1)^n a_n = \sum_n (-1)^n \Delta^n a_0 / 2^{n+1}$ with the differences $\Delta$ of P2 Chapter 3, is this relation for $\langle (-1)^n a_n \rangle$ read at $z = \frac12$, an identity between numbers rather than formal series. The exponential generating function of Chapter 4 handles the same transform with a product: if $\hat A(z)$ and $\hat B(z)$ are the exponential generating functions then $\hat B(z) = e^z \hat A(z)$.

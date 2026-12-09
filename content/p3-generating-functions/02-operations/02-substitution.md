@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-Replacing $z$ by $cz$, as in Chapter 1, is a special case of a more general step: put a series $H(z)$ in place of $z$ in a series $G$. This is how a known series is turned into a new one, and it is the step behind $z \to -z$, $z \to z^2$ and $z \to z/(1-z)$ below. For formal series it is not always possible, because $\sum a_k H(z)^k$ is an infinite sum of series, and such a sum has a meaning only when finitely many terms contribute to each coefficient. That happens when $H$ has constant term $0$. For $G = 1/(1-z)$ and $H = 1 + z$ the constant term of $\sum_k (1+z)^k$ would be $1 + 1 + 1 + \cdots$, which is no number.
+Replacing $z$ by $cz$, as in Chapter 1, is a special case of a more general step: put a series $H(z)$ in place of $z$ in a series $G$. It is the step behind $z \to -z$, $z \to z^2$ and $z \to z/(1-z)$ below. For formal series it is not always possible, because $\sum a_k H(z)^k$ is an infinite sum of series, and such a sum has a meaning only when finitely many terms contribute to each coefficient. That happens when $H$ has constant term $0$. For $G = 1/(1-z)$ and $H = 1 + z$ the constant term of $\sum_k (1+z)^k$ would be $1 + 1 + 1 + \cdots$, which is no number.
 
 **Definition P3.2.22 (composition).** Let $G(z) = \sum a_k z^k$ and let $H(z) = \sum_{n \ge 1} h_n z^n$ be a series with constant term $0$. The *composition* of $G$ and $H$ is the series
 $$G(H(z)) = \sum_{k \ge 0} a_k H(z)^k, \qquad [z^n]\, G(H(z)) = \sum_{k=0}^{n} a_k\, [z^n] H(z)^k.$$
@@ -59,7 +59,7 @@ Lean: no statement in the project, because Mathlib has no logarithm of a general
 
 **Example P3.2.30.** The series $e^{z/(1-z)}$ has the coefficients $1, 1, \frac32, \frac{13}{6}, \frac{73}{24}, \dots$ and $n!$ times them are the integers $1, 1, 3, 13, 73, 501, 4051$. Chapter 4 shows that these numbers count the ways to split $n$ labelled things into ordered lists.
 
-Substitution can also cut a series into pieces by the residue of the index, and the simplest cut is into even and odd terms. The two parts come from the substitution $z \to -z$.
+Substitution can also cut a series into pieces by the residue of the index, and the simplest cut is into even and odd terms.
 
 **Definition P3.2.31 (even and odd parts).** For $G(z) = \sum a_n z^n$ the *even part* is $G_{\mathrm{ev}}(z) = \sum a_{2n} z^{2n}$ and the *odd part* is $G_{\mathrm{odd}}(z) = \sum a_{2n+1} z^{2n+1}$.
 
@@ -104,7 +104,7 @@ The filter, Theorem P3.2.35, and with it the bisection, rest on one fact: the $d
 
 ### Examples
 
-The filter gives a recurrence for the subsequences of a sequence with a linear recurrence, as two cases for the Fibonacci numbers show.
+Every other and every third Fibonacci number again have rational generating functions, and so linear recurrences.
 
 **Example P3.2.38 (every other Fibonacci number).** From $\sum F_{2n} w^n = w/(1 - 3w + w^2)$ the coefficients obey $F_{2n} = 3 F_{2n-2} - F_{2n-4}$. The values are $F_0, F_2, F_4, \dots = 0, 1, 3, 8, 21, 55, 144$, and $3 \cdot 21 - 8 = 55$.
 
