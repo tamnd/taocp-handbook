@@ -5,6 +5,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 ## Unreleased
 
 ### Changed
+- The solutions of Sections 3.1 to 3.4.1 state their computations as mathematics.
 - The solutions of Section 5.3.4 state their computations as mathematics.
 - The solutions of Sections 5 to 5.2.2 state their computations as mathematics.
 - P5 Chapter 2, Asymptotic series and expansions, and its solutions are rewritten in the voice of a mathematics text.
