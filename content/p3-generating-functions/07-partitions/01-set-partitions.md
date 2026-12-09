@@ -114,7 +114,7 @@ The theorem on types is a double count of rows of elements. Fix $n$ and the numb
 
 The corollary is a regrouping of the partitions of an $n$-set by type, and the number of blocks of a partition of type $(m_j)$ is $\sum_j m_j$. The sum of the counts over all types is the number of all partitions, $B_n$, and the sum over the types with $\sum_j m_j = k$ is ${n \brace k}$. $\square$
 
-For the series of the types, the idea is to split the exponential into a product with one factor for each size $j$, and to read the coefficient of $z^n$ as a sum over types. Only finitely many sizes matter for a fixed $n$, so the proof works with a finite sum.
+For the series of the types, split the exponential into a product with one factor for each size $j$, and read the coefficient of $z^n$ as a sum over types. Only finitely many sizes matter for a fixed $n$, so the proof works with a finite sum.
 
 *Proof.* Fix $n$ and let $\equiv$ mean equality of the coefficients of $z^0, \dots, z^n$. Put $H = \sum_{j \ge 1} x_j z^j/j!$ and $H_n = \sum_{j=1}^{n} x_j z^j/j!$. Then $H - H_n$ has no term of degree below $n + 1$, so $H^k \equiv H_n^k$ for every $k$, and $e^H = \sum_k H^k/k! \equiv e^{H_n}$. The exponential of a sum of two series is the product of the exponentials (Theorem P3.2.28; its proof uses only the ring operations and division by integers, so it holds for coefficients in $\mathbb Q[x_1, x_2, \dots]$), and $n - 1$ uses of it give
 $$e^{H_n} = \prod_{j=1}^{n}\exp\Bigl(x_j\frac{z^j}{j!}\Bigr) = \prod_{j=1}^{n}\sum_{m \ge 0}\frac{x_j^m z^{jm}}{(j!)^m m!}.$$
@@ -122,7 +122,7 @@ A term of degree $n$ in this finite product picks a power $m_j$ from each factor
 
 The two special cases follow by substitution. For $x_j = u$ the series becomes $\exp(u\sum_{j \ge 1} z^j/j!) = e^{u(e^z - 1)}$, and the coefficient of $u^k$ in $e^{u H} = \sum_k u^k H^k/k!$ is $H^k/k!$ with $H = e^z - 1$, the series of Theorem P3.4.47. $\square$
 
-For the strings, the idea is that the order of the minima fixes the numbering of the blocks, and a string that grows slowly numbers its values in the order of their first appearance.
+For the strings, the order of the minima fixes the numbering of the blocks, and a string that grows slowly numbers its values in the order of their first appearance.
 
 *Proof.* Let $\pi$ be a partition and $a_1 \cdots a_n$ its string. First $a_1 = 0$, since $1$ is the smallest element of its block, which has the smallest minimum. Now fix $i < n$, let $M = \max(a_1, \dots, a_i)$ and $t = a_{i+1}$. If $i + 1$ is not the smallest element of its block, then the block has a smaller element, which is at most $i$, so $t \le M$. If $i + 1$ is the smallest element of the block $t$, then each of the blocks $0, \dots, t - 1$ has a smaller minimum, hence an element at most $i$, so the values $0, \dots, t-1$ all occur among $a_1, \dots, a_i$ and $M \ge t - 1$. In both cases $t \le M + 1$, so the string is a restricted growth string.
 
