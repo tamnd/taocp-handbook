@@ -102,7 +102,7 @@ $$B_{n+p} \equiv B_n + B_{n+1} \pmod p.$$
 
 Lean: no statement in the project (not yet stated).
 
-The idea is to replace $B_n$ by a linear functional $L$ on polynomials, $L(x^n) = B_n$, which the Stirling expansion of Theorem P3.4.50 provides, and to use two facts about $L$: it ignores a shift in the presence of a falling factorial, and modulo $p$ the falling factorial $x^{\underline p}$ is $x^p - x$.
+Replace $B_n$ by a linear functional $L$ on polynomials, $L(x^n) = B_n$, which the Stirling expansion of Theorem P3.4.50 provides, and use two facts about $L$: it ignores a shift in the presence of a falling factorial, and modulo $p$ the falling factorial $x^{\underline p}$ is $x^p - x$.
 
 **Example P3.7.24.** For $p = 3$ the congruence says $B_{n+3} \equiv B_n + B_{n+1}$. With $B_0, \dots, B_6 = 1, 1, 2, 5, 15, 52, 203$: $B_3 = 5 \equiv 2 = B_0 + B_1$, $B_4 = 15 \equiv 0 \equiv 1 + 2 = B_1 + B_2 \pmod 3$ and $B_5 = 52 \equiv 1 \equiv 2 + 5 \pmod 3$.
 
@@ -157,7 +157,7 @@ Now let $\equiv$ mean congruence mod $p$ of the coefficients. From step 3, $x^{n
 3. [M20] Use the types of $6$ to compute $B_6$ as a sum of eleven terms, and the number of partitions of a $6$-set into $3$ blocks as a sum over types.
 4. [M20] List the restricted growth strings of length $5$ with largest digit $2$, and check that there are ${5 \brace 3} = 25$ of them. Prove that the number of restricted growth strings of length $n+1$ and largest digit $k$ is $(k+1)$ times the number of length $n$ and largest digit $k$, plus the number of length $n$ and largest digit $k-1$.
 5. [M22] Prove that $T_n(x)$ satisfies $T_{n+1}(x) = x\bigl(T_n(x) + T_n'(x)\bigr)$. Check $T_4$ from $T_3$.
-6. [M25] The *Bell triangle* has the rows $r_0 = (1)$ and, for $n \ge 1$, $r_n(0) = r_{n-1}(n-1)$ and $r_n(k) = r_n(k-1) + r_{n-1}(k-1)$. Prove that $r_n(k) = \sum_j \binom kj B_{n-k+j}$ for $0 \le k \le n$, and conclude that row $n$ begins with $B_n$ and ends with $B_{n+1}$. Write rows $0$ to $4$.
+6. [M25] The *Bell triangle* has rows $r_0 = (1)$ and, for $n \ge 1$, $r_n(0) = r_{n-1}(n-1)$ and $r_n(k) = r_n(k-1) + r_{n-1}(k-1)$. Prove that $r_n(k) = \sum_j \binom kj B_{n-k+j}$ for $0 \le k \le n$, and conclude that row $n$ begins with $B_n$ and ends with $B_{n+1}$. Write rows $0$ to $4$.
 7. [M20] Use Touchard's congruence to find the period of $B_n \bmod 2$. Then check the case $p = 3$, $B_{n+3} \equiv B_n + B_{n+1} \pmod 3$, for $n = 0, \dots, 4$ against the values $B_0, \dots, B_7 = 1, 1, 2, 5, 15, 52, 203, 877$.
 8. [M28] Prove that $L(x^p f) \equiv L((x+1)f) \pmod p$ for every integer polynomial $f$, and deduce that $B_{n+p^m} \equiv m B_n + B_{n+1} \pmod p$ for $m \ge 1$. Check $p = 3$, $m = 2$, $n = 0, 1$ with $B_9 = 21147$ and $B_{10} = 115975$.
 9. [M25] Let $s_n$ be the number of partitions of an $n$-set with no block of size $1$. Prove that $s_n + s_{n+1} = B_n$ for $n \ge 0$ by differentiating $e^{e^z - 1 - z}$, and check it for $n = 4, 5$.

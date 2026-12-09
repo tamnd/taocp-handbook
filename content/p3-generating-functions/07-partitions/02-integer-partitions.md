@@ -134,7 +134,7 @@ The pentagonal numbers up to $n$ are about $2\sqrt{2n/3}$ in number, so the sum 
 
 The diagrams lead in a different direction, too: filling them with numbers gives the Young tableaux that TAOCP Section 5.1.4 uses to count permutations.
 
-**Definition P3.7.59 (standard Young tableau).** A *standard Young tableau* of shape $\lambda \vdash n$ is a filling of the cells of the Ferrers diagram of $\lambda$ with the numbers $1, 2, \dots, n$, each once, so that the entries increase along each row from left to right and down each column. Let $f^\lambda$ be the number of them. The *hook* of the cell in row $i$ and column $j$ consists of that cell, the cells to its right in its row, and the cells below it in its column. Its length is $h(i,j) = (\lambda_i - j) + (\lambda'_j - i) + 1$.
+**Definition P3.7.59 (standard Young tableau).** A *standard Young tableau* of shape $\lambda \vdash n$ is a filling of the cells of the Ferrers diagram of $\lambda$ with $1, 2, \dots, n$, each used once, so that the entries increase along each row from left to right and down each column. Let $f^\lambda$ be the number of them. The *hook* of the cell in row $i$ and column $j$ consists of that cell, the cells to its right in its row, and the cells below it in its column. Its length is $h(i,j) = (\lambda_i - j) + (\lambda'_j - i) + 1$.
 
 Lean: `TAOCP.S5_1_4.numSYT` and `TAOCP.S5_1_4.hook` (defined in the project; the project proves the counts for shapes with one row, one column and the shape $(2,1)$).
 
