@@ -18,37 +18,37 @@ A search for a satisfying assignment makes choices and draws consequences, and a
 
 The words come first. They are the usual ones, and a reader of Chapter 9 on satisfiability and resolution knows them, but the proofs below use them in exactly this form.
 
-**Definition (clause, formula, assignment, entailment).** A *literal* is a variable $x_i$ or its complement $\bar x_i$; the complement of a literal $l$ is written $\bar l$. A *clause* is a finite set of literals, read as their disjunction, and the *empty clause* $\Box$ is false. A *formula* is a finite set of clauses, read as their conjunction. A *partial assignment* is a set $A$ of literals that contains no literal together with its complement. A literal $l$ is *true* under $A$ if $l \in A$, *false* if $\bar l \in A$, and *unassigned* otherwise. A clause is *satisfied* by $A$ if some literal of it is true, *falsified* if all its literals are false (so $\Box$ is falsified by every $A$), and *unit* if exactly one of its literals is unassigned and all the others are false. A *total* assignment decides every variable. A formula $F$ *entails* a clause $C$, written $F \models C$, if every total assignment that satisfies all clauses of $F$ satisfies $C$.
+**Definition P8.10.1 (clause, formula, assignment, entailment).** A *literal* is a variable $x_i$ or its complement $\bar x_i$; the complement of a literal $l$ is written $\bar l$. A *clause* is a finite set of literals, read as their disjunction, and the *empty clause* $\Box$ is false. A *formula* is a finite set of clauses, read as their conjunction. A *partial assignment* is a set $A$ of literals that contains no literal together with its complement. A literal $l$ is *true* under $A$ if $l \in A$, *false* if $\bar l \in A$, and *unassigned* otherwise. A clause is *satisfied* by $A$ if some literal of it is true, *falsified* if all its literals are false (so $\Box$ is falsified by every $A$), and *unit* if exactly one of its literals is unassigned and all the others are false. A *total* assignment decides every variable. A formula $F$ *entails* a clause $C$, written $F \models C$, if every total assignment that satisfies all clauses of $F$ satisfies $C$.
 
 Node: none · Lean: not yet stated
 
 In the examples the variable $x_i$ is written $i$ and its complement $\bar x_i$ is written $\bar\imath$.
 
-**Example (the three states of a clause).** Let $C = (\bar 1 \vee 2 \vee 3)$. Under $A = \{1, \bar 2\}$ the literals $\bar 1$ and $2$ are false and $3$ is unassigned, so $C$ is unit, and making $3$ true would satisfy it. Under $A = \{1, \bar 2, \bar 3\}$ the clause is falsified, and under $A = \{1, 2\}$ it is satisfied.
+**Example P8.10.2 (the three states of a clause).** Let $C = (\bar 1 \vee 2 \vee 3)$. Under $A = \{1, \bar 2\}$ the literals $\bar 1$ and $2$ are false and $3$ is unassigned, so $C$ is unit, and making $3$ true would satisfy it. Under $A = \{1, \bar 2, \bar 3\}$ the clause is falsified, and under $A = \{1, 2\}$ it is satisfied.
 
-**Example (entailment).** The formula $\{(1), (\bar 1 \vee 2)\}$ entails $(2)$, because a total assignment that satisfies the first clause makes $1$ true, which falsifies $\bar 1$ in the second clause and leaves $2$ to satisfy it. It does not entail $(\bar 2)$. A formula entails $\Box$ exactly when no total assignment satisfies it, that is, when it is unsatisfiable.
+**Example P8.10.3 (entailment).** The formula $\{(1), (\bar 1 \vee 2)\}$ entails $(2)$, because a total assignment that satisfies the first clause makes $1$ true, which falsifies $\bar 1$ in the second clause and leaves $2$ to satisfy it. It does not entail $(\bar 2)$. A formula entails $\Box$ exactly when no total assignment satisfies it, that is, when it is unsatisfiable.
 
 Resolution is the one rule of inference that the chapter uses.
 
-**Definition (resolvent).** Let $A = A' \cup \{l\}$ and $B = B' \cup \{\bar l\}$ be clauses with $l \notin A'$ and $\bar l \notin B'$. The *resolvent* of $A$ and $B$ on $l$ is $A' \cup B'$.
+**Definition P8.10.4 (resolvent).** Let $A = A' \cup \{l\}$ and $B = B' \cup \{\bar l\}$ be clauses with $l \notin A'$ and $\bar l \notin B'$. The *resolvent* of $A$ and $B$ on $l$ is $A' \cup B'$.
 
 Node: none · Lean: not yet stated
 
-**Example (a resolvent).** The clauses $(1 \vee 2)$ and $(\bar 1 \vee 3)$ have the resolvent $(2 \vee 3)$ on $1$.
+**Example P8.10.5 (a resolvent).** The clauses $(1 \vee 2)$ and $(\bar 1 \vee 3)$ have the resolvent $(2 \vee 3)$ on $1$.
 
-**Example (two special cases).** The clauses $(1)$ and $(\bar 1)$ have the resolvent $\Box$. The clauses $(1 \vee 2)$ and $(\bar 1 \vee \bar 2)$ have the resolvent $(2 \vee \bar 2)$ on $1$, a clause that every assignment satisfies.
+**Example P8.10.6 (two special cases).** The clauses $(1)$ and $(\bar 1)$ have the resolvent $\Box$. The clauses $(1 \vee 2)$ and $(\bar 1 \vee \bar 2)$ have the resolvent $(2 \vee \bar 2)$ on $1$, a clause that every assignment satisfies.
 
-**Lemma (resolution is sound).** The resolvent $A' \cup B'$ of $A$ and $B$ is entailed by $\{A, B\}$.
+**Lemma P8.10.7 (resolution is sound).** The resolvent $A' \cup B'$ of $A$ and $B$ is entailed by $\{A, B\}$.
 
 Node: none · Lean: not yet stated
 
 *Proof.* Let a total assignment $\alpha$ satisfy $A$ and $B$. If $l$ is true under $\alpha$, then $\bar l$ is false, so $B$ is satisfied by a literal of $B'$. If $l$ is false, then $A$ is satisfied by a literal of $A'$. In both cases $A' \cup B'$ is satisfied. $\square$
 
-**Example (using the lemma).** From $(1 \vee 2)$ and $(\bar 1 \vee 3)$ the lemma gives $(2 \vee 3)$. The assignment $\{1, \bar 2, 3\}$ satisfies both premises and the resolvent, through the literal $3$, and no assignment satisfies both premises and falsifies the resolvent.
+**Example P8.10.8 (using the lemma).** From $(1 \vee 2)$ and $(\bar 1 \vee 3)$ the lemma gives $(2 \vee 3)$. The assignment $\{1, \bar 2, 3\}$ satisfies both premises and the resolvent, through the literal $3$, and no assignment satisfies both premises and falsifies the resolvent.
 
 One formula serves as the running example of the whole chapter. It has nine variables and ten clauses, and it was built so that its first conflict has a short and instructive explanation.
 
-**Example (the running formula $F$).** The clauses are numbered for reference.
+**Example P8.10.9 (the running formula $F$).** The clauses are numbered for reference.
 
 | clause | literals | clause | literals |
 |---|---|---|---|
@@ -62,7 +62,7 @@ The formula $F$ is unsatisfiable. Clauses $c_7$ and $c_9$ together force $\bar 6
 
 A search keeps its state in a trail. The trail lists the literals made true in the order in which they were made true, and with each literal the reason that made it true. A *decision* is a free choice. A literal that is *propagated* was forced by a clause all of whose other literals were already false, and that clause is its reason. The *level* of a literal counts the decisions made up to and including the one that opened its stretch of the trail.
 
-**Definition (trail).** Let $F$ be a formula. A *trail* for $F$ is a sequence $\tau = (t_1, \dots, t_k)$ of literals on distinct variables, each with a *level* $\lambda(t_i) \in \{0, 1, \dots, d\}$ and a *reason*, which is either "decision" or a clause of $F$, such that:
+**Definition P8.10.10 (trail).** Let $F$ be a formula. A *trail* for $F$ is a sequence $\tau = (t_1, \dots, t_k)$ of literals on distinct variables, each with a *level* $\lambda(t_i) \in \{0, 1, \dots, d\}$ and a *reason*, which is either "decision" or a clause of $F$, such that:
 
 1. the levels do not decrease along $\tau$, every level $1, \dots, d$ occurs, the first literal of each level $j \ge 1$ is a decision, and every other literal has a clause as its reason;
 2. if the reason of $t_i$ is a clause $R$, then $t_i \in R$, and for every other literal $q \in R$ the complement $\bar q$ is one of $t_1, \dots, t_{i-1}$.
@@ -73,7 +73,7 @@ Node: none · Lean: not yet stated
 
 Closure up to level $j$ says that unit propagation had run to the end when the search left level $j$: nothing was left to propagate, and no conflict had been overlooked. A solver that works as Section 10.2 describes keeps this property, and the proofs below need it.
 
-**Example (a trail of $F$).** Decide $1$ at level 1. Clause $c_1$ is then unit, and $8$ is propagated with the reason $c_1$. Decide $2$ at level 2, and $c_2$ propagates $9$. Decide $3$ at level 3, and $c_3, c_4, c_5, c_6$ propagate $4, 5, 6, 7$ in this order.
+**Example P8.10.11 (a trail of $F$).** Decide $1$ at level 1. Clause $c_1$ is then unit, and $8$ is propagated with the reason $c_1$. Decide $2$ at level 2, and $c_2$ propagates $9$. Decide $3$ at level 3, and $c_3, c_4, c_5, c_6$ propagate $4, 5, 6, 7$ in this order.
 
 | position | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -83,29 +83,29 @@ Closure up to level $j$ says that unit propagation had run to the end when the s
 
 This is a trail for $F$ with $d = 3$ and $\delta = 3$. It is closed up to levels $0$, $1$ and $2$, because under $\{1, 8\}$ and under $\{1, 8, 2, 9\}$ every clause has two unassigned literals or a true one. It is not closed up to level 3, because $c_7 = (\bar 6 \vee \bar 7)$ is falsified.
 
-**Example (two sequences that are not trails).** Exchange positions 6 and 7 in the table. Then $5$ stands before $4$ although its reason $c_4 = (\bar 4 \vee \bar 1 \vee 5)$ needs $4$ to come earlier, so condition 2 fails. The sequence consisting of the single decision $2$ at level 2 is not a trail either, since the level 1 does not occur.
+**Example P8.10.12 (two sequences that are not trails).** Exchange positions 6 and 7 in the table. Then $5$ stands before $4$ although its reason $c_4 = (\bar 4 \vee \bar 1 \vee 5)$ needs $4$ to come earlier, so condition 2 fails. The sequence consisting of the single decision $2$ at level 2 is not a trail either, since the level 1 does not occur.
 
 A propagated literal is not an independent fact. It depends on the decisions that came before it, and the next lemma says exactly on which.
 
-**Lemma (what the trail implies).** Let $\tau$ be a trail for $F$. For every literal $t$ of $\tau$, the formula $F$ together with the unit clauses of the decisions of level at most $\lambda(t)$ entails $t$.
+**Lemma P8.10.13 (what the trail implies).** Let $\tau$ be a trail for $F$. For every literal $t$ of $\tau$, the formula $F$ together with the unit clauses of the decisions of level at most $\lambda(t)$ entails $t$.
 
 Node: none · Lean: not yet stated
 
 *Proof.* Induct on the position of $t$. If $t$ is a decision, it is one of the unit clauses. Let $t$ have the reason $R \in F$ and let a total assignment $\alpha$ satisfy $F$ and the decisions of level at most $\lambda(t)$. For every other literal $q \in R$ the complement $\bar q$ stands earlier on $\tau$, so $\lambda(\bar q) \le \lambda(t)$ by condition 1, and $\alpha$ satisfies the decisions of level at most $\lambda(\bar q)$. By the induction hypothesis $\bar q$ is true under $\alpha$, so $q$ is false. Since $\alpha$ satisfies $R$, the remaining literal $t$ is true. $\square$
 
-**Example (what a level depends on).** Let $G = \{(\bar 1 \vee 2), (\bar 2 \vee \bar 3 \vee 4), (\bar 4 \vee 5)\}$ and decide $1$ at level 1, which propagates $2$, then $3$ at level 2, which propagates $4$ and $5$. The lemma says that $G$ with the decisions $1$ and $3$ entails $5$. The decision $1$ alone does not: the assignment $\{1, 2, \bar 3, \bar 4, \bar 5\}$ satisfies $G$.
+**Example P8.10.14 (what a level depends on).** Let $G = \{(\bar 1 \vee 2), (\bar 2 \vee \bar 3 \vee 4), (\bar 4 \vee 5)\}$ and decide $1$ at level 1, which propagates $2$, then $3$ at level 2, which propagates $4$ and $5$. The lemma says that $G$ with the decisions $1$ and $3$ entails $5$. The decision $1$ alone does not: the assignment $\{1, 2, \bar 3, \bar 4, \bar 5\}$ satisfies $G$.
 
-**Example (level 0).** A literal of level 0 depends on no decision, so $F$ alone entails it. If a formula has the clause $(\bar 1 \vee 2)$ and the unit clause $(1)$, the trail starts with $1$ and $2$ at level 0, and both are entailed by the formula.
+**Example P8.10.15 (level 0).** A literal of level 0 depends on no decision, so $F$ alone entails it. If a formula has the clause $(\bar 1 \vee 2)$ and the unit clause $(1)$, the trail starts with $1$ and $2$ at level 0, and both are entailed by the formula.
 
 The conflict itself is a falsified clause, and the arcs of the implication graph record which literals forced which.
 
-**Definition (conflict state, implication graph).** A *conflict state* is a trail $\tau$ for $F$ with current level $d \ge 1$, closed up to level $j$ for every $j < d$, together with a clause $C_0 \in F$ that is falsified under $A_\tau$, the *conflict clause*. Its *implication graph* has the literals of $\tau$ and one more vertex $\kappa$, the conflict, as vertices. For each propagated literal $t$ with the reason $R$ and each $q \in R \setminus \{t\}$ it has an arc from $\bar q$ to $t$, and for each $q \in C_0$ an arc from $\bar q$ to $\kappa$. The vertices that have an arc to a vertex $w$ are the *in-neighbours* of $w$, in a set $N(w)$.
+**Definition P8.10.16 (conflict state, implication graph).** A *conflict state* is a trail $\tau$ for $F$ with current level $d \ge 1$, closed up to level $j$ for every $j < d$, together with a clause $C_0 \in F$ that is falsified under $A_\tau$, the *conflict clause*. Its *implication graph* has the literals of $\tau$ and one more vertex $\kappa$, the conflict, as vertices. For each propagated literal $t$ with the reason $R$ and each $q \in R \setminus \{t\}$ it has an arc from $\bar q$ to $t$, and for each $q \in C_0$ an arc from $\bar q$ to $\kappa$. The vertices that have an arc to a vertex $w$ are the *in-neighbours* of $w$, in a set $N(w)$.
 
 Node: none · Lean: not yet stated
 
 By condition 2 of the definition of a trail, each arc goes from an earlier literal of $\tau$ to a later one, and every arc into $\kappa$ comes from a literal of $\tau$, so a path never repeats a vertex.
 
-**Example (the first conflict of $F$).** Extend the trail of $F$ above by the conflict clause $C_0 = c_7$. The arcs are $1 \to 8$ ($c_1$), $8 \to 9$ and $2 \to 9$ ($c_2$), $3 \to 4$ ($c_3$), $4 \to 5$ and $1 \to 5$ ($c_4$), $4 \to 6$ ($c_5$), $5 \to 7$ and $9 \to 7$ ($c_6$), and $6 \to \kappa$ and $7 \to \kappa$ ($c_7$). The part at level 3 looks like this, with the arcs $1 \to 5$ and $9 \to 7$ entering from the lower levels.
+**Example P8.10.17 (the first conflict of $F$).** Extend the trail of $F$ above by the conflict clause $C_0 = c_7$. The arcs are $1 \to 8$ ($c_1$), $8 \to 9$ and $2 \to 9$ ($c_2$), $3 \to 4$ ($c_3$), $4 \to 5$ and $1 \to 5$ ($c_4$), $4 \to 6$ ($c_5$), $5 \to 7$ and $9 \to 7$ ($c_6$), and $6 \to \kappa$ and $7 \to \kappa$ ($c_7$). The part at level 3 looks like this, with the arcs $1 \to 5$ and $9 \to 7$ entering from the lower levels.
 
 ```text
               +--> 5 --> 7 --+
@@ -113,15 +113,15 @@ By condition 2 of the definition of a trail, each arc goes from an earlier liter
               +--> 6 --------+
 ```
 
-Every path from the decision $3$ to $\kappa$ goes through $4$, a fact that Theorem 10.1.2 turns into the learned clause.
+Every path from the decision $3$ to $\kappa$ goes through $4$, a fact that {{Theorem:the first unique implication point}} turns into the learned clause.
 
-**Example (a conflict with a decision as its cause).** Let $H$ have the clauses $(\bar 1 \vee \bar 2 \vee \bar 3 \vee 7)$, $(\bar 4 \vee 5)$, $(\bar 4 \vee 6)$ and $(\bar 5 \vee \bar 6)$. Decide $1, 2, 3$ at levels 1, 2, 3, and $7$ is propagated at level 3. Decide $4$ at level 4; then $5$ and $6$ are propagated, and the last clause is falsified. The graph has the arcs $1, 2, 3 \to 7$, $4 \to 5$, $4 \to 6$, $5 \to \kappa$ and $6 \to \kappa$, and at level 4 it is the diamond $4 \to \{5, 6\} \to \kappa$.
+**Example P8.10.18 (a conflict with a decision as its cause).** Let $H$ have the clauses $(\bar 1 \vee \bar 2 \vee \bar 3 \vee 7)$, $(\bar 4 \vee 5)$, $(\bar 4 \vee 6)$ and $(\bar 5 \vee \bar 6)$. Decide $1, 2, 3$ at levels 1, 2, 3, and $7$ is propagated at level 3. Decide $4$ at level 4; then $5$ and $6$ are propagated, and the last clause is falsified. The graph has the arcs $1, 2, 3 \to 7$, $4 \to 5$, $4 \to 6$, $5 \to \kappa$ and $6 \to \kappa$, and at level 4 it is the diamond $4 \to \{5, 6\} \to \kappa$.
 
 ### Proof
 
 The conflict clause says that some assignment of the trail is impossible, and the graph says how the trail reached it. Reading the graph backwards from $\kappa$ means replacing a false literal of the clause by the reasons that made it false, which is a resolution step, and the only question is where to stop.
 
-**Algorithm (conflict analysis).** The input is a conflict state $(\tau, C_0)$ with current level $d$. The output is a clause $C$ and a level $b < d$.
+**Algorithm P8.10.19 (conflict analysis).** The input is a conflict state $(\tau, C_0)$ with current level $d$. The output is a clause $C$ and a level $b < d$.
 
 Node: none · Lean: not yet stated
 
@@ -140,7 +140,7 @@ Analyze(tau, C0):                       -- d is the current level
 
 The test of a literal's level and the latest complement are cheap if the trail is stored as an array with the position of each literal, and each step reads one reason clause.
 
-**Example (a run on the first conflict of $F$).** The trail has $d = 3$, and five of its literals, $3, 4, 5, 6, 7$, have level 3.
+**Example P8.10.20 (a run on the first conflict of $F$).** The trail has $d = 3$, and five of its literals, $3, 4, 5, 6, 7$, have level 3.
 
 | step | clause $C$ | literals of level 3 | latest complement | reason used |
 |---|---|---|---|---|
@@ -153,7 +153,7 @@ The result is $C = (\bar 1 \vee \bar 4 \vee \bar 9)$. The literal $\bar 9$ has l
 
 The next claim lists what the output is good for, and the proof must verify each part at each step of the loop, since the loop changes the clause.
 
-**Theorem (conflict analysis).** Let $(\tau, C_0)$ be a conflict state of $F$ with current level $d$, and let $m$ be the number of literals of level $d$ on $\tau$. Then Analyze stops after at most $m - 1$ steps and returns $(C, b)$ with these properties.
+**Theorem P8.10.21 (conflict analysis).** Let $(\tau, C_0)$ be a conflict state of $F$ with current level $d$, and let $m$ be the number of literals of level $d$ on $\tau$. Then Analyze stops after at most $m - 1$ steps and returns $(C, b)$ with these properties.
 
 1. $F \models C$.
 2. $C$ is falsified under $A_\tau$.
@@ -172,31 +172,31 @@ The same argument shows that all complements of the literals of $C'$ stand stric
 
 At the end $C$ is good and has fewer than two literals of level $d$, hence exactly one, which gives properties 1, 2 and 3, because levels never exceed $d$. For property 4, all literals of $C$ other than $\bar u$ are false with levels at most $b$, so they are false under $A_{\tau \le b}$. The variable of $u$ has level $d > b$, so $\bar u$ is unassigned under $A_{\tau \le b}$, which makes $C$ unit with the unit literal $\bar u$. $\square$
 
-**Example (the bound on the steps).** On the first conflict of $F$ the number $m$ is $5$, so at most four steps are possible, and the run above took three. The bound is the number of propagated literals of level $d$, and it is reached when every reason in turn leaves two literals at level $d$.
+**Example P8.10.22 (the bound on the steps).** On the first conflict of $F$ the number $m$ is $5$, so at most four steps are possible, and the run above took three. The bound is the number of propagated literals of level $d$, and it is reached when every reason in turn leaves two literals at level $d$.
 
 The clause $C$ is asserting, and that is the whole point: the solver learns a fact that tells it a literal to set at a lower level. The meaning of the stopping literal $u$ is a statement about paths in the graph. First, a fact about reachability, which uses closure up to level $d - 1$ once more.
 
-**Lemma (reachability).** In a conflict state with current level $d$, every literal of level $d$ on $\tau$ can be reached from $\delta$ by a path in the implication graph, the clause $C_0$ has a literal of level $d$, and $\kappa$ can be reached from $\delta$.
+**Lemma P8.10.23 (reachability).** In a conflict state with current level $d$, every literal of level $d$ on $\tau$ can be reached from $\delta$ by a path in the implication graph, the clause $C_0$ has a literal of level $d$, and $\kappa$ can be reached from $\delta$.
 
 Node: none · Lean: not yet stated
 
 *Proof.* Let $t$ be a propagated literal of level $d$ with the reason $R$. If every other literal of $R$ had a level at most $d - 1$, then $R$ would be unit under $A_{\tau \le d-1}$, since $t$ is unassigned there, and this contradicts closure. So $t$ has an in-neighbour of level $d$, standing earlier on $\tau$. Induction along $\tau$ from $\delta$ shows that every literal of level $d$ is reachable. The conflict clause $C_0$ has a literal of level $d$ by property (c) in the proof above, and its complement has an arc to $\kappa$. $\square$
 
-**Definition (unique implication point).** A *unique implication point* of a conflict state is a literal of level $d$ on $\tau$ through which every path from $\delta$ to $\kappa$ passes. The decision $\delta$ is always one.
+**Definition P8.10.24 (unique implication point).** A *unique implication point* of a conflict state is a literal of level $d$ on $\tau$ through which every path from $\delta$ to $\kappa$ passes. The decision $\delta$ is always one.
 
 Node: none · Lean: not yet stated
 
-**Example (the unique implication points of $F$).** In the graph of the first conflict the points are $3$ and $4$. The literal $5$ is passed by the path $3, 4, 6, \kappa$ and so is not a point, and $6$ is avoided by $3, 4, 5, 7, \kappa$, and $7$ by $3, 4, 6, \kappa$.
+**Example P8.10.25 (the unique implication points of $F$).** In the graph of the first conflict the points are $3$ and $4$. The literal $5$ is passed by the path $3, 4, 6, \kappa$ and so is not a point, and $6$ is avoided by $3, 4, 5, 7, \kappa$, and $7$ by $3, 4, 6, \kappa$.
 
-**Example (the diamond of $H$).** In the conflict state of $H$ the only unique implication point is the decision $4$, because the paths $4, 5, \kappa$ and $4, 6, \kappa$ have no further vertex in common.
+**Example P8.10.26 (the diamond of $H$).** In the conflict state of $H$ the only unique implication point is the decision $4$, because the paths $4, 5, \kappa$ and $4, 6, \kappa$ have no further vertex in common.
 
-**Theorem (the first unique implication point).** In a conflict state, the literal $u$ of Theorem 10.1.1 is a unique implication point, and it is the last one on $\tau$: no literal of $\tau$ after $u$ is a unique implication point.
+**Theorem P8.10.27 (the first unique implication point).** In a conflict state, the literal $u$ of {{Theorem:conflict analysis}} is a unique implication point, and it is the last one on $\tau$: no literal of $\tau$ after $u$ is a unique implication point.
 
 Node: none · Lean: not yet stated
 
 The idea is to follow the set $S$ of true literals whose complements make up the current clause. It is a cut of the graph, so each resolution step moves the cut backwards, and the loop stops at the first moment at which the cut has one vertex at level $d$. That vertex is passed by every path. A vertex after it was removed from the cut at some moment, and at that moment the rest of the cut gave a way around it.
 
-*Proof.* For a clause $C$ of the run let $S(C) = \{\bar q : q \in C\}$, a set of literals of $\tau$. Let $C_0, C_1, \dots, C_s$ be the clauses of the run, $S_i = S(C_i)$, and let $w_i$ be the literal removed at step $i + 1$, that is, the complement of the chosen $q$. A step replaces $S_i$ by $S_{i+1} = (S_i \setminus \{w_i\}) \cup N(w_i)$, because the complements of the literals of $R \setminus \{w_i\}$ are exactly the in-neighbours of $w_i$. Also $S_0 = N(\kappa)$. By the proof of Theorem 10.1.1, each $w_i$ is propagated and has level $d$.
+*Proof.* For a clause $C$ of the run let $S(C) = \{\bar q : q \in C\}$, a set of literals of $\tau$. Let $C_0, C_1, \dots, C_s$ be the clauses of the run, $S_i = S(C_i)$, and let $w_i$ be the literal removed at step $i + 1$, that is, the complement of the chosen $q$. A step replaces $S_i$ by $S_{i+1} = (S_i \setminus \{w_i\}) \cup N(w_i)$, because the complements of the literals of $R \setminus \{w_i\}$ are exactly the in-neighbours of $w_i$. Also $S_0 = N(\kappa)$. By the proof of {{Theorem:conflict analysis}}, each $w_i$ is propagated and has level $d$.
 
 (a) *Every path from $\delta$ to $\kappa$ meets $S_i$ for each $i$.* For $i = 0$ the vertex before $\kappa$ on the path is in $N(\kappa)$. Suppose that the path meets $S_i$. If it meets $S_i \setminus \{w_i\}$, it meets $S_{i+1}$. Otherwise it meets $S_i$ only in $w_i$, which is not the first vertex $\delta$ of the path, so the vertex before $w_i$ lies in $N(w_i) \subseteq S_{i+1}$. At the end, $S_s$ has the single member $u$ at level $d$ and its other members have level less than $d$. Every vertex of a path from $\delta$ has level $d$, because arcs go forward on $\tau$ and $\delta$ is the first literal of level $d$. So the member of $S_s$ on the path is $u$, and $u$ is a unique implication point.
 
@@ -206,15 +206,15 @@ Now let $v$ be a literal after $u$ on $\tau$, so $v$ has level $d$. Suppose that
 
 At step $i$ the set $S_i$ has at least two members of level $d$, so it has a member $m \ne v$ of level $d$, and $m$ stands before $v$. By the Lemma on reachability there is a path from $\delta$ to $m$, and every vertex of it stands at or before $m$, so none is $v$. By the second fact of (b) there is a path from $m$ to $\kappa$ with all its vertices after $m$ in $W_i \cup \{\kappa\}$, and $v = w_i \notin W_i$. Joined, the two give a walk from $\delta$ to $\kappa$ that avoids $v$, and a walk contains a path. So $v$ is not a unique implication point. If no path from $\delta$ to $\kappa$ passes through $v$ at all, $v$ is not a point either, since such a path exists by the Lemma. $\square$
 
-**Example (the point found for $F$).** For the first conflict the loop stopped at the literal $4$, which is the later of the two points $3$ and $4$. Every path from $3$ to $\kappa$ passes through $4$, and the paths from $4$ that leave level 3 through other literals do not exist, because the only arcs that enter level 3 from below are $1 \to 5$ and $9 \to 7$. The clause $(\bar 1 \vee \bar 4 \vee \bar 9)$ therefore names the point $4$ together with the two lower literals that feed the conflict.
+**Example P8.10.28 (the point found for $F$).** For the first conflict the loop stopped at the literal $4$, which is the later of the two points $3$ and $4$. Every path from $3$ to $\kappa$ passes through $4$, and the paths from $4$ that leave level 3 through other literals do not exist, because the only arcs that enter level 3 from below are $1 \to 5$ and $9 \to 7$. The clause $(\bar 1 \vee \bar 4 \vee \bar 9)$ therefore names the point $4$ together with the two lower literals that feed the conflict.
 
 ### Examples
 
-**Example (a unit clause from a decision).** In the conflict state of $H$ above, $C_0 = (\bar 5 \vee \bar 6)$ has two literals of level 4. The latest complement is $6$ with the reason $(\bar 4 \vee 6)$, which gives $(\bar 4 \vee \bar 5)$, and the latest complement is now $5$ with the reason $(\bar 4 \vee 5)$, which gives $(\bar 4)$. The learned clause is the unit clause $(\bar 4)$, the unique implication point is the decision itself, and $b = 0$. The solver jumps back to level 0, past the levels $1, 2, 3$ that had nothing to do with the conflict, and sets $4$ false there for good.
+**Example P8.10.29 (a unit clause from a decision).** In the conflict state of $H$ above, $C_0 = (\bar 5 \vee \bar 6)$ has two literals of level 4. The latest complement is $6$ with the reason $(\bar 4 \vee 6)$, which gives $(\bar 4 \vee \bar 5)$, and the latest complement is now $5$ with the reason $(\bar 4 \vee 5)$, which gives $(\bar 4)$. The learned clause is the unit clause $(\bar 4)$, the unique implication point is the decision itself, and $b = 0$. The solver jumps back to level 0, past the levels $1, 2, 3$ that had nothing to do with the conflict, and sets $4$ false there for good.
 
-**Example (the clause of the decisions).** Another clause that a conflict state entails is the clause of the decisions. By the lemma on what the trail implies with $\lambda(t) = d$, the decisions of all levels together entail every literal of $\tau$, and $C_0$ is falsified by these literals, so the decisions are jointly inconsistent with $F$, and $F \models (\bar\delta_1 \vee \dots \vee \bar\delta_d)$. For $H$ this is $(\bar 1 \vee \bar 2 \vee \bar 3 \vee \bar 4)$, which says much less than $(\bar 4)$, and for $F$ it is $(\bar 1 \vee \bar 2 \vee \bar 3)$, whereas the learned clause $(\bar 1 \vee \bar 4 \vee \bar 9)$ already forces $\bar 4$ after the jump to level 2. The jump is also further than the clause of the decisions allows, which is unit only at level $d - 1$.
+**Example P8.10.30 (the clause of the decisions).** Another clause that a conflict state entails is the clause of the decisions. By the lemma on what the trail implies with $\lambda(t) = d$, the decisions of all levels together entail every literal of $\tau$, and $C_0$ is falsified by these literals, so the decisions are jointly inconsistent with $F$, and $F \models (\bar\delta_1 \vee \dots \vee \bar\delta_d)$. For $H$ this is $(\bar 1 \vee \bar 2 \vee \bar 3 \vee \bar 4)$, which says much less than $(\bar 4)$, and for $F$ it is $(\bar 1 \vee \bar 2 \vee \bar 3)$, whereas the learned clause $(\bar 1 \vee \bar 4 \vee \bar 9)$ already forces $\bar 4$ after the jump to level 2. The jump is also further than the clause of the decisions allows, which is unit only at level $d - 1$.
 
-**Example (why the loop must not stop earlier).** The clause $C_0 = (\bar 6 \vee \bar 7)$ of the first conflict of $F$ is falsified and entailed, and it is unit at no earlier level, since it contains the two literals of level 3. It is true that it could be added, but it would not tell the solver anything at level 2, where both its literals are unassigned. The loop of the algorithm continues until the clause has a single literal of the last level, which is exactly when the clause says something at a lower level.
+**Example P8.10.31 (why the loop must not stop earlier).** The clause $C_0 = (\bar 6 \vee \bar 7)$ of the first conflict of $F$ is falsified and entailed, and it is unit at no earlier level, since it contains the two literals of level 3. It is true that it could be added, but it would not tell the solver anything at level 2, where both its literals are unassigned. The loop of the algorithm continues until the clause has a single literal of the last level, which is exactly when the clause says something at a lower level.
 
 ### Exercises
 
@@ -224,7 +224,7 @@ Exercise 1 runs the loop on a small conflict and Exercise 2 counts its steps. Ex
 2. [M15] Show that the loop of Analyze performs at most $m - 1$ steps, and give a conflict state in which it performs exactly $m - 1$ steps for $m = 3$.
 3. [M20] Continue the loop after it has stopped, resolving each time on the literal of $C$ whose complement is latest on $\tau$, until every literal of $C$ is the complement of a decision. Show that this happens, that the result is entailed by $F$, and carry it out for the first conflict of $F$.
 4. [M22] Let $C$ be the clause returned by Analyze, let $l \in C$ with $l \ne \bar u$, and suppose that $\bar l$ is propagated with a reason $R$ such that $R \setminus \{\bar l\} \subseteq C$. Show that $C \setminus \{l\}$ is entailed by $F$, falsified, and unit under $A_{\tau \le b}$ with the same unit literal. Give a conflict state in which this removes a literal.
-5. [M20] Give a trail for a formula that satisfies all conditions of a conflict state except closure up to level $d - 1$, in which the loop of Analyze returns a clause with no literal of level $d$, and show which part of Theorem 10.1.1 fails.
+5. [M20] Give a trail for a formula that satisfies all conditions of a conflict state except closure up to level $d - 1$, in which the loop of Analyze returns a clause with no literal of level $d$, and show which part of {{Theorem:conflict analysis}} fails.
 6. [M25] Let $(C, b)$ be the result of Analyze at current level $d$. Show that $C$ is unit under $A_{\tau \le c}$ for each $c$ with $b \le c \le d - 1$, and that it is not unit under $A_{\tau \le c}$ for $1 \le c < b$. Which level should the solver choose?
 7. [M25] Give a conflict state with $d = 2$ in which the learned clause has four literals while the clause $(\bar\delta_1 \vee \bar\delta_2)$ of the decisions has two.
 
