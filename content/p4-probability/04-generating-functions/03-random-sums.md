@@ -21,7 +21,7 @@ Many costs are sums with a random number of terms: a loop runs a random number o
 
 **Example P4.4.55 (dice and a coin).** Toss a fair coin twice to get $N$, the number of heads, and then roll a die $N$ times. Let $S$ be the total of the dice, with $S = 0$ when $N = 0$.
 
-Both examples ask for the series of $S$ and neither is a sum with a fixed number of terms; the next theorem supplies the series and solves them.
+Neither $S$ is a sum with a fixed number of terms; the next theorem gives the series of both.
 
 **Theorem P4.4.56 (the series of a random sum).** The series of $S$ is $G_S(z) = F(G(z))$. If $\nu = \mathrm{E}[N]$, $\mu = \mathrm{E}[X_1]$, $\sigma^2 = \mathrm{Var}[X_1]$ and $\tau^2 = \mathrm{Var}[N]$ are finite, then
 $$\mathrm{E}[S] = \nu \mu, \qquad \mathrm{Var}[S] = \nu \sigma^2 + \tau^2 \mu^2.$$
@@ -38,7 +38,7 @@ Lean: the project has the rule for the mean and the variance of the product of t
 
 **Example P4.4.58 (dice and a coin, solved).** Here $F(z) = \left(\frac{1 + z}{2}\right)^2$ and $G(z) = \frac{z + \cdots + z^6}{6}$, so $\nu = 1$, $\tau^2 = \frac12$, $\mu = \frac72$ and $\sigma^2 = \frac{35}{12}$. The mean is $\frac72$ and the variance is $\frac{35}{12} + \frac12 \cdot \frac{49}4 = \frac{70 + 147}{24} = \frac{217}{24}$. A sum over the $1 + 6 + 36 = 43$ cases (no die, one die, two dice) with their weights gives the same.
 
-The geometric law of Section 4.2 counts the trials up to the first success; its shifted cousin counts the heads that come before the first tail, and has an even simpler series.
+The geometric law of Section 4.2 counts the trials up to the first success; a shifted form counts the heads that come before the first tail.
 
 **Definition P4.4.59 (the number of heads before the first tail).** Toss a coin with head probability $p$ and tail probability $q = 1 - p$ until the first tail. Let $W$ be the number of heads before it, so $\Pr(W = k) = p^k q$ for $k \ge 0$.
 
@@ -86,7 +86,7 @@ Composition also governs a population in which each individual has a random numb
 
 **Example P4.4.74 (offspring $0$ or $3$, solved).** The probability that generation $2$ is empty is $G(G(0)) = G\left(\frac14\right) = \frac{1 + 3/64}{4} = \frac{67}{256}$. The mean size of generation $2$ is $\left(\frac94\right)^2 = \frac{81}{16}$.
 
-The mean $\mu^n$ leaves open whether the population dies out, and a mean of $1$ can hide either outcome. The series decides the question.
+The mean $\mu^n$ leaves open whether the population dies out: in Example P4.4.77 the mean stays $1$ and yet extinction is certain. The series decides the question.
 
 **Theorem P4.4.75 (extinction).** Let $G(0) > 0$. The probability $q_n = \Pr(Z_n = 0)$ increases with $n$, and its limit $\pi$ is the smallest root of $s = G(s)$ in $[0, 1]$. If the mean of the offspring is at most $1$, then $\pi = 1$.
 

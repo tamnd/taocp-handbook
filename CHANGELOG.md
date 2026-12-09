@@ -6,6 +6,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 
 ### Changed
 - P5 Chapter 3, Euler-Maclaurin summation, is rewritten in the voice of a mathematics text.
+- P4 Chapter 4, Generating functions in probability, and its solutions are rewritten in the voice of a mathematics text.
 
 ## v0.0.19 - 2026-12-09
 
@@ -49,7 +50,6 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - P1 Chapter 2, Sets, functions and finite counting, and its solutions are rewritten in the voice of a mathematics text.
 - P1 Chapter 7, Relations and orders, and its solutions are rewritten in the voice of a mathematics text.
 - P4 Chapter 3, Random variables, expectation and variance, and its solutions are rewritten in the voice of a mathematics text.
-- P4 Chapter 4, Generating functions in probability, and its solutions are rewritten in the voice of a mathematics text.
 - P6 Chapter 1, Groups, and its solutions are rewritten in the voice of a mathematics text.
 - P6 Chapter 3, Rings, ideals and polynomial rings, and its solutions are rewritten in the voice of a mathematics text.
 - P8 Chapter 1, Graphs and their first properties, and its solutions are rewritten in the voice of a mathematics text.

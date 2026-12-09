@@ -61,7 +61,7 @@ $$\frac{p_A}{p_B} = \frac{c_{BB} - c_{BA}}{c_{AA} - c_{AB}}, \qquad \mathrm{E}[T
 
 The proofs use one idea: a word of length $\ell$ has the weight $(z/2)^\ell$, and a bijection relates the total weights of two sets of words. The bijection cuts a word at the end of the first occurrence of the pattern, and the overlap of the pattern with itself gives the factor $c_A$.
 
-*Proof of the series theorem.* The proof has four steps: the wait is finite; the series of the words that avoid $A$ is tied to $Q_A$ by a difference; a bijection gives a second relation between the two; algebra then eliminates one of them. Let $P_n = \Pr(T_A > n)$ and $P(z) = \sum_{n \ge 0} P_n z^n$. Split the first $n$ tosses into blocks of $m$ tosses. Each block differs from $A$ with probability $1 - 2^{-m}$, independently, and a word with no occurrence of $A$ has no block equal to $A$. So $P_n \le (1 - 2^{-m})^{\lfloor n/m \rfloor}$. Hence $P_n \to 0$ geometrically, $T_A$ is finite with probability $1$, so $Q_A(1) = 1$, and $P(z)$ converges for $|z| \le 1$.
+*Proof of the series theorem.* Once a bound shows that the wait is finite, two relations between $Q_A$ and the series $P$ of the tail probabilities, one from differences and one from the bijection, determine $Q_A$. Let $P_n = \Pr(T_A > n)$ and $P(z) = \sum_{n \ge 0} P_n z^n$. Split the first $n$ tosses into blocks of $m$ tosses. Each block differs from $A$ with probability $1 - 2^{-m}$, independently, and a word with no occurrence of $A$ has no block equal to $A$. So $P_n \le (1 - 2^{-m})^{\lfloor n/m \rfloor}$. Hence $P_n \to 0$ geometrically, $T_A$ is finite with probability $1$, so $Q_A(1) = 1$, and $P(z)$ converges for $|z| \le 1$.
 
 The first relation is about differences. Since $P_{n-1} - P_n = \Pr(T_A = n)$ for $n \ge 1$ and $P_0 = 1$, it follows that $(1 - z) P(z) = 1 - Q_A(z)$.
 
@@ -83,7 +83,7 @@ The same argument with $u = wB$ gives
 $$P(z) (z/2)^m = Q_A(z) \, c_{A,B}(z/2) + Q_B(z) \, c_{B,B}(z/2).$$
 At $z = 1$ the right sides are equal: $p_A c_{AA} + p_B c_{BA} = p_A c_{AB} + p_B c_{BB}$. This gives $p_A (c_{AA} - c_{AB}) = p_B (c_{BB} - c_{BA})$, which is the ratio. The factor $c_{AA} - c_{AB}$ is positive, since $c_{AA} \ge 1$ and $c_{AB}$ has no term $w^0$ (because $A \ne B$), so $c_{AB} \le \frac12 + \cdots + 2^{-(m-1)} < 1$. The same holds for $c_{BB} - c_{BA}$. The ratio is therefore well defined. The mean is $\mathrm{E}[T] = P(1) = 2^m (p_A c_{AA} + p_B c_{BA})$. $\square$
 
-The means alone do not decide a race, and the theorem is needed for it. For $\mathsf{HHT}$ and $\mathsf{HTH}$ the means are $8$ and $10$, and $\mathsf{HHT}$ wins with probability $\frac23$. For $\mathsf{HHH}$ and $\mathsf{HHT}$ the means are $14$ and $8$, and each wins with probability $\frac12$: the first occurrence of $\mathsf{HH}$ is followed by $\mathsf H$ or $\mathsf T$ with equal chance. In the formula, $c_{AA} = \frac74$, $c_{AB} = \frac34$, $c_{BA} = 0$ and $c_{BB} = 1$ give the ratio $\frac{1 - 0}{7/4 - 3/4} = 1$.
+The means alone do not decide a race. For $\mathsf{HHT}$ and $\mathsf{HTH}$ the means are $8$ and $10$, and $\mathsf{HHT}$ wins with probability $\frac23$. For $\mathsf{HHH}$ and $\mathsf{HHT}$ the means are $14$ and $8$, and each wins with probability $\frac12$: the first occurrence of $\mathsf{HH}$ is followed by $\mathsf H$ or $\mathsf T$ with equal chance. In the formula, $c_{AA} = \frac74$, $c_{AB} = \frac34$, $c_{BA} = 0$ and $c_{BB} = 1$ give the ratio $\frac{1 - 0}{7/4 - 3/4} = 1$.
 
 ### Examples
 

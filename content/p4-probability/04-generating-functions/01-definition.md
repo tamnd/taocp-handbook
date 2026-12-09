@@ -25,11 +25,11 @@ The two forms agree: $\mathrm{E}[z^X]$ sums $\Pr(\omega) z^{X(\omega)}$ over the
 
 **Example P4.4.3 (the larger of two three-sided dice).** Let $M$ be the larger number on two fair dice with faces $1, 2, 3$. Of the nine pairs, $1$, $3$ and $5$ have the maximum $1$, $2$ and $3$. So $G_M(z) = \frac{z + 3z^2 + 5z^3}{9}$, and $G_M(1) = 1$.
 
-Before the series can replace the distribution, it must determine it; three basic facts say so.
+Before the series can replace the distribution, it must determine it, and that is part (b) of the next theorem.
 
 **Theorem P4.4.4 (the basic properties).** (a) $G_X(1) = 1$ and $0 \le G_X(z) \le 1$ for $0 \le z \le 1$. (b) If $X$ and $Y$ have the same series $G_X(z) = G_Y(z)$ for all $z$ in $[0, 1)$, then $X$ and $Y$ have the same distribution. (c) For an integer $b \ge 0$, $G_{X + b}(z) = z^b G_X(z)$.
 
-Part (b) makes the series a faithful copy of the distribution, and later proofs use it to identify a law from its series. Its proof lets $z$ shrink to $0$, so that the lowest differing coefficient dominates.
+Later proofs use (b) to identify a law from its series. Its proof lets $z$ shrink to $0$, so that the lowest differing coefficient dominates.
 
 *Proof.* (a) $G_X(1) = \sum p_k = 1$. For $0 \le z \le 1$ each term satisfies $0 \le p_k z^k \le p_k$, so the sum lies between $0$ and $1$. (c) The variable $X + b$ takes the value $k + b$ with probability $p_k$, so $G_{X+b}(z) = \sum p_k z^{k + b}$.
 
@@ -87,11 +87,9 @@ Whether a count is even, or divisible by $3$, asks for the sum of the $p_k$ over
 
 ### Proof
 
-The series turns the convolution of a sum of independent variables into a product, and Theorem P4.4.4 (b) says that nothing is lost. The product rule has a hypothesis, and two cases show what it does.
+The series turns the convolution of a sum of independent variables into a product, and Theorem P4.4.4 (b) says that nothing is lost. The hypothesis of independence in the product rule cannot be dropped: if $X$ is $0$ or $1$ with probability $\frac12$ each and $Y = X$, then $X + Y = 2X$ has the series $\frac{1 + z^2}{2}$, while $G_X G_Y = \frac{1 + 2z + z^2}{4}$.
 
-Independence is needed. If $X$ is $0$ or $1$ with probability $\frac12$ each and $Y = X$, then $X + Y = 2X$ has the series $\frac{1 + z^2}{2}$, while $G_X G_Y = \frac{1 + 2z + z^2}{4}$.
-
-Independence is not necessary for the product rule to hold in a particular case. Let $X$ and $Y$ have the joint table, in ninths, $\Pr(X = a, Y = b) = \frac19 n_{ab}$ with $n_{00} = 1$, $n_{02} = 2$, $n_{10} = 2$, $n_{11} = 1$, $n_{21} = 2$, $n_{22} = 1$ and $n_{ab} = 0$ for the other three pairs. Each variable is uniform on $\{0, 1, 2\}$, and the sum has the probabilities $\frac19 (1, 2, 3, 2, 1)$ for $0, \dots, 4$, which are the coefficients of $\left(\frac{1 + z + z^2}{3}\right)^2$. So $G_{X+Y} = G_X G_Y$. The variables are not independent, since $\Pr(X = 0, Y = 1) = 0$ and $\Pr(X = 0) \Pr(Y = 1) = \frac19$. The product rule is a consequence of independence, and the converse fails.
+Nor does the product rule imply independence. Let $X$ and $Y$ have the joint table, in ninths, $\Pr(X = a, Y = b) = \frac19 n_{ab}$ with $n_{00} = 1$, $n_{02} = 2$, $n_{10} = 2$, $n_{11} = 1$, $n_{21} = 2$, $n_{22} = 1$ and $n_{ab} = 0$ for the other three pairs. Each variable is uniform on $\{0, 1, 2\}$, and the sum has the probabilities $\frac19 (1, 2, 3, 2, 1)$ for $0, \dots, 4$, which are the coefficients of $\left(\frac{1 + z + z^2}{3}\right)^2$. So $G_{X+Y} = G_X G_Y$, yet the variables are not independent, since $\Pr(X = 0, Y = 1) = 0$ and $\Pr(X = 0) \Pr(Y = 1) = \frac19$.
 
 ### Examples
 
@@ -101,7 +99,7 @@ Independence is not necessary for the product rule to hold in a particular case.
 
 ### Exercises
 
-Exercises 1, 2 and 7 practise the product rule and the tail series. Exercises 3, 4 and 6 use roots of unity and closed forms, each checked by a count. Exercise 5 generalizes Example P4.4.20, and Exercise 8 asks for the shape of $G_X$ on $[0, 1)$.
+Exercises 1, 2 and 7 practise the product rule and the tail series. Exercises 3, 4 and 6 use roots of unity and closed forms, each checked by a count. Exercise 5 extends Example P4.4.20, and Exercise 8 asks for the shape of $G_X$ on $[0, 1)$.
 
 1. [10] Find the series of the number of heads in $3$ tosses of a coin with head probability $\frac14$, and the probability of at least two heads.
 2. [M15] Let $X$ be the absolute difference of the numbers on two fair dice with faces $1, 2, 3, 4$. Find $G_X$ and the series of the tail probabilities $\Pr(X > k)$, and check the tail theorem on it.

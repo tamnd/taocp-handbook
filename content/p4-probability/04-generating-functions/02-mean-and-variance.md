@@ -33,7 +33,7 @@ The series of a sum is a product, so the next question is what the product does 
 
 **Theorem P4.4.24 (a product of series).** Let $X$ and $Y$ be independent with series $G$ and $H$. Then the mean of $X + Y$ is $G'(1) + H'(1)$, and the variance is the sum of the two variances.
 
-The proof differentiates a product twice and watches the cross terms. Without independence the cross term survives: for $Y = X$ a fair indicator, $\mathrm{Var}[2X] = 1$, not $\frac14 + \frac14$.
+The proof differentiates the product $GH$ twice and watches the cross terms $2G'(1)H'(1)$ cancel. Independence enters only through Theorem P4.4.7, and it cannot be dropped: for $Y = X$ a fair indicator, $\mathrm{Var}[2X] = 1$, not $\frac14 + \frac14$.
 
 *Proof.* By Theorem P4.4.7 the series of $X + Y$ is $GH$. Differentiate: $(GH)' = G'H + GH'$, and at $z = 1$ with $G(1) = H(1) = 1$ the value is $G'(1) + H'(1)$. For the variance, differentiate again: $(GH)'' = G''H + 2G'H' + GH''$, so $(GH)''(1) = G''(1) + 2G'(1)H'(1) + H''(1)$. Then $(GH)''(1) + (GH)'(1) - (GH)'(1)^2 = G''(1) + 2 G'(1) H'(1) + H''(1) + G'(1) + H'(1) - (G'(1) + H'(1))^2$. The squared sum is $G'(1)^2 + 2 G'(1) H'(1) + H'(1)^2$. The cross terms cancel and the rest is $\mathrm{Var}[X] + \mathrm{Var}[Y]$. $\square$
 
@@ -41,7 +41,7 @@ The proof differentiates a product twice and watches the cross terms. Without in
 
 **Example P4.4.26 (three indicators).** The indicators of probability $\frac12$, $\frac13$, $\frac14$ have the product series $\frac{6 + 11z + 6z^2 + z^3}{24}$ (Example P4.4.19). The mean is $\frac{11 + 12 + 3}{24} = \frac{13}{12}$, which is also $\frac12 + \frac13 + \frac14$, as the theorem says. The variance is $\frac14 + \frac29 + \frac3{16} = \frac{36 + 32 + 27}{144} = \frac{95}{144}$.
 
-The logarithm turns a product of series into a sum, so the coefficients of the logarithm of the series add for independent variables. With $z = e^t$ they are a whole sequence of additive quantities, of which the variance is the second.
+The logarithm turns a product of series into a sum, so with $z = e^t$ the coefficients of $\ln G_X(e^t)$ form a whole sequence of quantities that add for independent variables, of which the mean is the first and the variance the second.
 
 **Definition P4.4.27 (the cumulants).** Let $X$ have finitely many values. The function $M(t) = G_X(e^t) = \mathrm{E}[e^{tX}]$ has $M(0) = 1$, so $\ln M(t)$ is a power series in $t$. Its coefficients define the cumulants $\kappa_r$ by
 $$\ln G_X(e^t) = \sum_{r \ge 1} \kappa_r \frac{t^r}{r!}.$$
@@ -60,7 +60,7 @@ Two statistics of a permutation now show the method. In each the work is to find
 $$G_{L_n}(z) = \prod_{k=1}^{n} \frac{z + k - 1}{k} = \frac{z (z + 1) \cdots (z + n - 1)}{n!}.$$
 The coefficient of $z^k$ is $\frac1{n!} {n \brack k}$, where ${n \brack k}$ is the number of permutations with $k$ maxima. The mean is $H_n$ and the variance is $H_n - H_n^{(2)}$.
 
-*Proof.* The relative ranks make each position a maximum independently. By Theorem P4.3.52 the number of maxima is the sum of independent indicators $J_1, \dots, J_n$ with $\Pr(J_k = 1) = \frac1k$. The series of $J_k$ is $\frac{k - 1}{k} + \frac1k z$. The product rule gives the formula. By the theorem on products, the mean is $\sum \frac1k = H_n$ and the variance is $\sum \frac1k \left(1 - \frac1k\right) = H_n - H_n^{(2)}$. $\square$
+*Proof.* Whether position $k$ holds a maximum depends only on the relative rank of the $k$th key among the first $k$, and the relative ranks are independent. By Theorem P4.3.52 the number of maxima is the sum of independent indicators $J_1, \dots, J_n$ with $\Pr(J_k = 1) = \frac1k$. The series of $J_k$ is $\frac{k - 1}{k} + \frac1k z$. The product rule gives the formula. By the theorem on products, the mean is $\sum \frac1k = H_n$ and the variance is $\sum \frac1k \left(1 - \frac1k\right) = H_n - H_n^{(2)}$. $\square$
 
 Lean: the project has the series of the number of changes of the maximum in Algorithm 1.2.10M, which is one less than the number of left-to-right maxima, as `TAOCP.S1_2_10.pgf`. It proves the mean $H_n - 1$ of the number of changes as `TAOCP.S1_2_10.eq14` and the variance $H_n - H_n^{(2)}$ as `TAOCP.S1_2_10.eq16_var`. Mathlib has `harmonic`, and `Nat.stirlingFirst` for the Stirling numbers of the first kind.
 
@@ -80,7 +80,7 @@ The mean is $\frac{n(n-1)}{4}$, the variance is $\frac{n(n-1)(2n+5)}{72}$, and $
 
 **Example P4.4.36 (descents, statement only).** The number of descents of a permutation of $\{1, \dots, n\}$ is the number of positions $i$ with $\sigma_i > \sigma_{i+1}$. A list of the permutations gives, for $n = 4$, the counts $1, 11, 11, 1$ for $0, 1, 2, 3$ descents, and for $n = 5$ the counts $1, 26, 66, 26, 1$ for $0, \dots, 4$. The series for $n = 4$ is $\frac{1 + 11 z + 11 z^2 + z^3}{24}$, with the mean $\frac32$. The series are not derived here; TAOCP Section 5.1.3 treats these counts as the runs of a permutation.
 
-Two laws answer how long one waits and how many events occur. The wait for a first success comes first, since the later sections use it again and again.
+Waiting times and counts of rare events give three more laws. The wait for a first success comes first, since Section 4.3 uses it again.
 
 **Definition P4.4.37 (the geometric law).** A variable $T$ has the geometric law with parameter $p$, $0 < p \le 1$, if $\Pr(T = k) = q^{k-1} p$ for $k = 1, 2, 3, \dots$, with $q = 1 - p$. It is the number of independent trials up to and including the first success, when each trial succeeds with probability $p$.
 
@@ -100,7 +100,7 @@ Two laws answer how long one waits and how many events occur. The wait for a fir
 
 **Example P4.4.43 (a count of words).** The number of binary words of length $7$ with exactly $3$ ones and a one at the end is $\binom{6}{2} = 15$. This is the coefficient in the series of $T_3$ for $k = 7$, $p = \frac12$, multiplied by $2^7$.
 
-The third law counts rare events: a huge number of trials, each with a tiny chance of success. It is a limit of the binomial law.
+The Poisson law counts rare events: many trials, each with a small chance of success. It is a limit of the binomial law.
 
 **Definition P4.4.44 (the Poisson law).** A variable $N$ has the Poisson law with parameter $\mu > 0$ if $\Pr(N = k) = e^{-\mu} \frac{\mu^k}{k!}$ for $k = 0, 1, 2, \dots$.
 
@@ -124,7 +124,7 @@ The third law counts rare events: a huge number of trials, each with a tiny chan
 
 The proofs for the number of maxima and the number of inversions both rest on a bijection (the relative ranks, Theorem P4.3.51) that turns a statistic of a permutation into a sum of independent variables, whose series is then a product. The method is to look for a coding of the objects by independent coordinates in which the statistic is a sum.
 
-The third central moment adds for independent variables, as do all the cumulants, but the fourth central moment does not: the quantity that adds is the fourth cumulant $\kappa_4 = \mathrm{E}[(X - \mu)^4] - 3 \mathrm{Var}[X]^2$. For one fair indicator the fourth central moment is $\frac1{16}$, and for the sum of two independent ones it is $\frac12$, not $\frac18$; the cumulants are $-\frac18$ and $-\frac14$, which do add.
+The third central moment adds for independent variables, as do all the cumulants, but the fourth central moment does not: the quantity that adds is the fourth cumulant $\kappa_4 = \mathrm{E}[(X - \mu)^4] - 3 \mathrm{Var}[X]^2$. For one fair indicator the fourth central moment is $\frac1{16}$, and for the sum of two independent ones it is $\frac12$, not $\frac18$.
 
 ### Examples
 
