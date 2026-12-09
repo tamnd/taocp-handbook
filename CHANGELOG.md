@@ -23,6 +23,7 @@ All changes that a reader can see are in this file. The format follows Keep a Ch
 - The solutions to Part P7, Chapters 9 to 12, are rewritten in the voice of a mathematics text.
 - Sections 5.4.2 to 5.4.6 are rewritten in the voice of a mathematics text.
 - Section 1.3.1 is rewritten in the voice of a mathematics text.
+- Sections 5.3.4 to 5.4.1 are rewritten in the voice of a mathematics text.
 
 ## v0.0.16 - 2026-12-03
 
