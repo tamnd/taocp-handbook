@@ -148,7 +148,7 @@ Take $\pi=3\,6\,1\,5\,2\,4$. Each row of the table gives the number inserted, th
 
 The result is $P$ with rows $1\,2\,4$, $3\,5$, $6$. In $Q$ the number $k$ is in the new cell of step $k$, so $Q$ has rows $1\,2\,6$, $3\,4$, $5$. Both tableaux have the shape $(3,2,1)$, as Theorem C5.5.1.4.6 requires.
 
-To run the backward direction, start from $P=\begin{smallmatrix}1&3\\2&4\end{smallmatrix}$ and $Q=\begin{smallmatrix}1&2\\3&4\end{smallmatrix}$. The largest entry of $Q$ is 4 in the cell $(2,2)$. Deleting at $(2,2)$ from $P$ gives $y=4$, and in row 1 the largest entry smaller than 4 is 3, so row 1 is $1\,4$ and $p_4=3$. Now $P$ has rows $1\,4$ and $2$, and $Q$ has $1\,2$ and $3$. The largest entry of $Q$ is 3 in $(2,1)$: $y=2$, and in row 1 the largest entry smaller than 2 is 1, so row 1 is $2\,4$ and $p_3=1$. Now $P$ is $2\,4$ and $Q$ is $1\,2$. The largest entry of $Q$ is 2 in $(1,2)$, which gives $p_2=4$, and the last entry is $p_1=2$. So the permutation is $2\,4\,1\,3$.
+In the backward direction, start from $P=\begin{smallmatrix}1&3\\2&4\end{smallmatrix}$ and $Q=\begin{smallmatrix}1&2\\3&4\end{smallmatrix}$. The largest entry of $Q$ is 4 in the cell $(2,2)$. Deleting at $(2,2)$ from $P$ gives $y=4$, and in row 1 the largest entry smaller than 4 is 3, so row 1 is $1\,4$ and $p_4=3$. Now $P$ has rows $1\,4$ and $2$, and $Q$ has $1\,2$ and $3$. The largest entry of $Q$ is 3 in $(2,1)$: $y=2$, and in row 1 the largest entry smaller than 2 is 1, so row 1 is $2\,4$ and $p_3=1$. Now $P$ is $2\,4$ and $Q$ is $1\,2$. The largest entry of $Q$ is 2 in $(1,2)$, which gives $p_2=4$, and the last entry is $p_1=2$. So the permutation is $2\,4\,1\,3$.
 
 #### The first row and the classes
 

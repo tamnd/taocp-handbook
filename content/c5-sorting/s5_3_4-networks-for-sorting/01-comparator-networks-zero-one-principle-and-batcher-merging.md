@@ -78,7 +78,7 @@ Part (a) is an induction over the comparators, resting on the identity $f(\min(a
 
 (d) The set of vectors with distinct entries is not closed under $f$, so (b) does not apply to it directly. If the network sorts all inputs, it sorts the distinct ones. Conversely, let it sort all distinct inputs and let $z$ be a zero-one vector. Choose distinct numbers $x_k$ that keep the order of $z$: give the entries equal to $0$ the values $1,2,\dots$ in the order of their lines, and the entries equal to $1$ the values $n+1,n+2,\dots$. Then $z=f(x)$ for $f(u)=[u>n]$, which is nondecreasing. The output of $x$ is in order, so by (a) the output of $z$ is $f$ of an ordered vector, which is in order. By (c) the network sorts every input. $\square$
 
-The proof is constructive, and a small case runs the threshold map. The network $[1:2],[2:3]$ on three lines sends the real input $(5,5,3)$ to $(5,3,5)$, which is out of order at the first two lines. The map of the proof is $f(u)=[u\ge5]$, and it sends the input to the zero-one vector $(1,1,0)$, which the network turns into $(1,1,0)$ after the first comparator and $(1,0,1)$ after the second, again out of order. In the other direction, the network $[1:2],[2:3],[1:2]$ sorts all eight zero-one vectors (Table 1), so by part (c) it sorts every input of three numbers, ties included.
+The proof is constructive, and its threshold map can be followed on a small case. The network $[1:2],[2:3]$ on three lines sends the real input $(5,5,3)$ to $(5,3,5)$, which is out of order at the first two lines. The map of the proof is $f(u)=[u\ge5]$, and it sends the input to the zero-one vector $(1,1,0)$, which the network turns into $(1,1,0)$ after the first comparator and $(1,0,1)$ after the second, again out of order. In the other direction, the network $[1:2],[2:3],[1:2]$ sorts all eight zero-one vectors (Table 1), so by part (c) it sorts every input of three numbers, ties included.
 
 With the principle in hand, the first real construction can be checked: merging by odd and even entries.
 
@@ -102,7 +102,7 @@ For the delay, let $D(m,n)$ be the delay of the network. For $m=n=1$ it is $1=1+
 
 Table 2 lists $C(m,n)$ for small $m$ and $n$. For all $m,n\le24$ the network $M(m,n)$ has delay exactly $1+\lceil\lg\max(m,n)\rceil$ (Table 4), so the bound of the theorem is an equality in this range.
 
-To run the recurrence, take $m=3$ and $n=2$. Then $C(3,2)=C(2,1)+C(1,1)+\lfloor4/2\rfloor$, where $C(2,1)=C(1,1)+C(1,0)+\lfloor2/2\rfloor=1+0+1=2$ and $C(1,1)=1$, so $C(3,2)=2+1+2=5$. For equal lengths the recurrence is simpler: $C(4,4)=2C(2,2)+3$ with $C(2,2)=2C(1,1)+1=3$ gives $C(4,4)=9$, which is $t2^t+1$ for $t=2$, as the next theorem says in general.
+For example, take $m=3$ and $n=2$. Then $C(3,2)=C(2,1)+C(1,1)+\lfloor4/2\rfloor$, where $C(2,1)=C(1,1)+C(1,0)+\lfloor2/2\rfloor=1+0+1=2$ and $C(1,1)=1$, so $C(3,2)=2+1+2=5$. For equal lengths the recurrence is simpler: $C(4,4)=2C(2,2)+3$ with $C(2,2)=2C(1,1)+1=3$ gives $C(4,4)=9$, which is $t2^t+1$ for $t=2$, as the next theorem says in general.
 
 **Theorem C5.5.3.4.6 (counts for powers of two, TAOCP Section 5.3.4, eqs. (8) and (10)).** For $t\ge0$, $C(2^t,2^t)=t2^t+1$. The sorting network $B(n)$ made from the merge has size $c(1)=0$, $c(n)=c(\lceil n/2\rceil)+c(\lfloor n/2\rfloor)+C(\lceil n/2\rceil,\lfloor n/2\rfloor)$, and $c(2^t)=(t^2-t+4)2^{t-2}-1$ for $t\ge1$. Its delay is at most $\binom{1+\lceil\lg n\rceil}{2}$.
 
