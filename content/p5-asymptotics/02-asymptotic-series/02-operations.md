@@ -16,7 +16,9 @@ reviewed_by: []
 
 Expansions are useful only if they can be combined: the expansion of $1/E(x)$ should follow from that of $E(x)$ without going back to an integral.
 
-The scale is $x^{-k}$ as $x \to \infty$. A *power expansion* is a statement $f(x) \sim \sum_{k \ge 0} a_k x^{-k}$, and the formal series $A(z) = \sum a_k z^k$, with $z = 1/x$, stands for it. The sum, the product and the composition of expansions are then those of the series $A(z)$ in P3, and integration term by term is allowed, but differentiation needs a hypothesis.
+The scale is $x^{-k}$ as $x \to \infty$. A *power expansion* is a statement $f(x) \sim \sum_{k \ge 0} a_k x^{-k}$, and the formal series $A(z) = \sum a_k z^k$, with $z = 1/x$, stands for it. Sums, products and compositions of expansions are then those of the series $A(z)$ in P3, and integration term by term is allowed. Differentiation needs a hypothesis, and the last two theorems show why.
+
+Do the rules of power series carry over to expansions that need not converge? For sums and products they do, because the error of each factor is a known power of $1/x$.
 
 **Theorem P5.2.25 (sum and product).** Let $f \sim \sum a_k x^{-k}$ and $g \sim \sum b_k x^{-k}$, and let $\lambda$ be a real number. Then $f + g \sim \sum (a_k + b_k) x^{-k}$, $\lambda f \sim \sum \lambda a_k x^{-k}$ and $f g \sim \sum c_k x^{-k}$ with $c_k = \sum_{j=0}^{k} a_j b_{k-j}$.
 
@@ -26,13 +28,15 @@ Lean: no statement. Mathlib has `Asymptotics.IsBigO.add` and `Asymptotics.IsBigO
 
 **Example P5.2.27.** For $f(x) = 1 + 1/x$ and $g(x) = 1 - 1/x$ the product is $1 - 1/x^2$ exactly. The expansion theorem gives $c_0 = 1$, $c_1 = 1 - 1 = 0$, $c_2 = -1$ and $c_k = 0$ for $k \ge 3$.
 
-Quotients, exponentials and logarithms are compositions with a convergent power series.
+Quotients, exponentials and logarithms are compositions with a convergent power series, so one theorem covers them all. It asks that $h$ be analytic at $a_0$, since $f(x) \to a_0$ and $h$ is evaluated only near that point.
 
 **Theorem P5.2.28 (composition with an analytic function).** Let $f \sim \sum a_k x^{-k}$ and let $h(y) = \sum_{j \ge 0} h_j (y - a_0)^j$ converge for $|y - a_0| < \rho$ with $\rho > 0$. Then $h(f(x)) \sim \sum c_k x^{-k}$, where $\sum c_k z^k$ is the formal series $h_0 + h_1 (a_1 z + a_2 z^2 + \cdots) + h_2 (a_1 z + a_2 z^2 + \cdots)^2 + \cdots$.
 
 Lean: no statement.
 
 **Corollary P5.2.29 (quotient, exponential, logarithm).** Let $f \sim \sum a_k x^{-k}$. If $a_0 \ne 0$ then $1/f$ has a power expansion, with $h(y) = 1/y$. The function $e^{f}$ has one for every $a_0$, and $\ln f$ has one if $a_0 > 0$.
+
+The hypothesis $a_0 \ne 0$ is needed: $f(x) = 1/x$ has $a_0 = 0$, and $1/f = x$ begins with a positive power, so it has no expansion in the scale $x^{-k}$.
 
 **Example P5.2.30.** Let $E(x) = e^x \int_x^\infty e^{-t}\,dt/t \sim \frac1x - \frac1{x^2} + \frac{2}{x^3} - \frac{6}{x^4} + \cdots$ of Section 2.1. Then $x E(x) \sim 1 - z + 2z^2 - 6z^3 + \cdots$ with $z = 1/x$, and the quotient is $\frac{1}{x E(x)} \sim 1 + z - z^2 + 3z^3 - 13 z^4 + 71 z^5 - 461 z^6 + \cdots$. So $1/E(x) \sim x + 1 - \frac1x + \frac{3}{x^2} - \frac{13}{x^3} + \frac{71}{x^4} - \cdots$. At $x = 10$ the exact value is $1/E(10) = 10.9214022$, and the partial sums through the terms in $x^0$, $x^{-1}$, $x^{-2}$, $x^{-3}$ and $x^{-4}$ are $11$, $10.9$, $10.93$, $10.917$ and $10.9241$. The errors, function minus sum, are $-0.079$, $+0.021$, $-0.0086$, $+0.0044$ and $-0.0027$; they alternate and shrink.
 
@@ -46,7 +50,7 @@ Lean: no statement.
 
 **Example P5.2.34 (a shift that is not $x + O(1)$).** For $g(x) = x + \ln x$ the function $1/g(x) = 1/x - \ln x/x^2 + (\ln x)^2/x^3 - \cdots$ has no expansion in the scale $x^{-k}$, since the term $\ln x/x^2$ is not a multiple of a power of $x$. The theorem needs the form $x + O(1)$ and the series of $g$ in powers of $1/x$.
 
-Integration is the safe operation.
+Integration is the safe operation: it improves the error by one power of $x$, since the integral of $x^{-m-1}$ over $[x, \infty)$ is $x^{-m}/m$.
 
 **Theorem P5.2.35 (termwise integration).** Let $f$ be continuous for $x \ge x_0$ with $f(x) \sim \sum_{k \ge 2} a_k x^{-k}$. Then $F(x) = \int_x^\infty f(t)\,dt$ exists and $F(x) \sim \sum_{k \ge 2} \frac{a_k}{k - 1} x^{1-k}$. If $f(x) \sim \sum_{k \ge 1} a_k x^{-k}$ has the term $a_1/x$, then $\int_{x_0}^x f(t)\,dt = a_1 \ln x + C + G(x)$ for large $x_0$, where $C = \int_{x_0}^\infty (f(t) - a_1/t)\,dt - a_1 \ln x_0$ and $G(x) \sim -\sum_{k \ge 2} \frac{a_k}{k-1} x^{1-k}$.
 
@@ -56,7 +60,7 @@ Lean: no statement. Mathlib has the fundamental theorem of calculus for improper
 
 **Example P5.2.37.** The function $\frac{1}{t^2 + t} \sim t^{-2} - t^{-3} + t^{-4} - \cdots$ has the integral $\int_x^\infty \frac{dt}{t^2 + t} = \ln(1 + 1/x)$, with the expansion $\frac1x - \frac{1}{2x^2} + \frac{1}{3x^3} - \cdots$ of the theorem. For $f(t) = 1/(t+1)$ with $x_0 = 1$ the second part of the theorem gives $\int_1^x dt/(t+1) = \ln x - \ln 2 + \ln(1 + 1/x)$, and the constant is $C = \int_1^\infty (\frac1{t+1} - \frac1t)\,dt = -\ln 2$.
 
-Differentiation fails because an expansion cannot see a function smaller than every power of $1/x$, and such a function can oscillate fast.
+Differentiation fails for the reason seen in Example P5.2.9: an expansion cannot see a function smaller than every power of $1/x$, and such a function can oscillate so fast that its derivative is large.
 
 **Example P5.2.38 (differentiation fails).** Let $f(x) = e^{-x} \sin(e^x)$. Then $|f(x)| \le e^{-x}$, so $f \sim 0$. The derivative is $f'(x) = \cos(e^x) - e^{-x}\sin(e^x)$. At $x_k = \ln(k\pi)$, $e^{x_k} = k\pi$ and $f'(x_k) = (-1)^k$. So $f'$ does not tend to a limit and has no power expansion, although $f$ has one.
 
@@ -70,29 +74,33 @@ Lean: no statement.
 
 ### Proof
 
+For the product, cut each factor at order $m$, multiply the polynomials, and bound everything else by $O(x^{-m-1})$.
+
 *Proof of the sum and the product.* Let $P_m(x) = \sum_{k \le m} a_k x^{-k}$ and $Q_m(x) = \sum_{k \le m} b_k x^{-k}$. By definition $f = P_m + O(x^{-m-1})$ and $g = Q_m + O(x^{-m-1})$. The functions $P_m$ and $Q_m$ are bounded for $x \ge 1$. So $fg = P_m Q_m + P_m\,O(x^{-m-1}) + Q_m\,O(x^{-m-1}) + O(x^{-2m-2}) = P_m Q_m + O(x^{-m-1})$. The product $P_m Q_m$ is a polynomial in $1/x$ of degree $2m$. Its terms of degree $k \le m$ have the coefficients $c_k$, and its terms of degree above $m$ are $O(x^{-m-1})$ for $x \ge 1$. So $fg - \sum_{k \le m} c_k x^{-k} = O(x^{-m-1})$ for each $m$. The sum and the scalar multiple are the same argument and simpler. $\square$
 
-For $h(f)$, the tail of the series of $h$ after $m$ terms is already of the order of the error.
+For $h(f)$, the idea is that the tail of the series of $h$ after $m$ terms is already of the order of the error, since $u = f - a_0$ is $O(1/x)$.
 
 *Proof of the composition with an analytic function.* Put $u = f - a_0$. Then $u = O(1/x)$ and $u \sim \sum_{k \ge 1} a_k x^{-k}$. Choose $x_1$ so that $|u(x)| \le \rho/2$ for $x \ge x_1$. The series of $h$ converges absolutely for $|u| \le \rho/2$, so its tail satisfies $\bigl|\sum_{j > m} h_j u^j\bigr| \le |u|^{m+1} \sum_{j > m} |h_j| (\rho/2)^{j-m-1} = O(|u|^{m+1}) = O(x^{-m-1})$. So $h(f) = \sum_{j \le m} h_j u^j + O(x^{-m-1})$. By the product theorem each power $u^j$ has a power expansion, which starts at $x^{-j}$, namely the $j$-th power of the series $a_1 z + a_2 z^2 + \cdots$. Hence only $j \le m$ contribute to the coefficients of degree at most $m$, and the coefficients are those of the formal composition. $\square$
+
+The shift reduces to the quotient and the product, because $f(g) = \sum a_k g^{-k}$ up to the error and $1/g$ is a quotient.
 
 *Proof of the composition with a shift.* Let $g \sim x + b_0 + b_1/x + \cdots$. For large $x$, $g(x) \ge x/2$. Then $f(g) = \sum_{k \le m} a_k g^{-k} + O(g^{-m-1}) = \sum_{k \le m} a_k g^{-k} + O(x^{-m-1})$. The function $1/g = z/(1 + b_0 z + b_1 z^2 + \cdots)$ has a power expansion by the quotient corollary, and $g^{-k}$ has the $k$-th power of it by the product theorem. The coefficients follow. $\square$
 
 *Proof of the termwise integration.* For $m \ge 2$ there is $C$ with $\bigl|f(t) - \sum_{k=2}^{m} a_k t^{-k}\bigr| \le C t^{-m-1}$ for $t \ge x_1$. The integrals $\int_x^\infty t^{-k}\,dt = x^{1-k}/(k-1)$ and $\int_x^\infty C t^{-m-1}\,dt = C x^{-m}/m$ converge. So $F$ exists and $F(x) = \sum_{k=2}^m \frac{a_k}{k-1} x^{1-k} + O(x^{-m})$. This is the definition with the highest power $x^{-(m-1)}$ and the error $O(x^{-m})$. For the second part, $f(t) - a_1/t$ has an expansion that starts at $t^{-2}$, so $\int_{x_0}^x (f - a_1/t)\,dt = \int_{x_0}^\infty (f - a_1/t)\,dt - \int_x^\infty (f - a_1/t)\,dt$. The first term is a constant, and the second has the expansion of the first part. Add $a_1 \ln(x/x_0)$. $\square$
 
-For the derivative, the boundedness of $f$ forces $b_0 = b_1 = 0$; then $f'$ can be integrated from $x$ to infinity and compared with $f$ by uniqueness.
+For the derivative, the boundedness of $f$ forces $b_0 = b_1 = 0$; then $f'$ can be integrated from $x$ to infinity by the theorem on integration, and the result compared with $f$ by uniqueness.
 
 *Proof of the differentiation with a hypothesis.* Suppose $b_0 \ne 0$. Then $f'(t)$ has the sign of $b_0$ and absolute value at least $|b_0|/2$ for large $t$, and $|f(x)| \to \infty$. This contradicts $f \sim a_0 + \cdots$, since $f$ is bounded. So $b_0 = 0$. Suppose $b_1 \ne 0$. Then $f'(t) = b_1/t + O(t^{-2})$ and $f(x) = b_1 \ln x + O(1)$ is unbounded, again a contradiction. So $b_1 = 0$ and $f' \sim \sum_{k \ge 2} b_k x^{-k}$. Since $f(x) \to a_0$, $f(x) = a_0 - \int_x^\infty f'(t)\,dt$. The theorem on integration gives $f(x) - a_0 \sim -\sum_{k \ge 2} \frac{b_k}{k-1} x^{1-k}$. The uniqueness theorem compares this with $\sum_{k \ge 1} a_k x^{-k}$: $a_{k-1} = -b_k/(k-1)$, that is $b_k = -(k-1) a_{k-1}$. $\square$
 
 ### Examples
 
-**Example (the expansion of $\ln(x E(x))$).** The series of $x E(x)$ is $1 - z + 2z^2 - 6 z^3 + 24 z^4 - \cdots$, and the logarithm is $-z + \frac32 z^2 - \frac{13}{3} z^3 + \frac{71}{4} z^4 - \frac{461}{5} z^5 + \cdots$. The coefficients $1, 3, 13, 71, 461$ are those of $1/(xE)$, up to the sign and the factor $1/k$. At $x = 100$ the exact value is $\ln(100\,E(100)) = -0.00985416452$ and the partial sums leave the errors $1.46 \cdot 10^{-4}$, $-4.2 \cdot 10^{-6}$, $1.7 \cdot 10^{-7}$, $-8.7 \cdot 10^{-9}$ and $5.4 \cdot 10^{-10}$ after the terms $z$, $z^2$, $z^3$, $z^4$ and $z^5$. The reason is that, since $E' = E - 1/x$, the derivative is $(\ln(xE))' = \frac1x + \frac{E'}{E} = 1 + \frac1x - \frac{1}{xE}$, and the series of $1/(xE)$ gives that of the derivative, which the theorem on integration turns into the series of the logarithm.
+**Example (the expansion of $\ln(x E(x))$).** The series of $x E(x)$ is $1 - z + 2z^2 - 6 z^3 + 24 z^4 - \cdots$, and the logarithm is $-z + \frac32 z^2 - \frac{13}{3} z^3 + \frac{71}{4} z^4 - \frac{461}{5} z^5 + \cdots$. The coefficients $1, 3, 13, 71, 461$ are those of $1/(xE)$, up to the sign and the factor $1/k$. At $x = 100$ the exact value is $\ln(100\,E(100)) = -0.00985416452$ and the partial sums leave the errors $1.46 \cdot 10^{-4}$, $-4.2 \cdot 10^{-6}$, $1.7 \cdot 10^{-7}$, $-8.7 \cdot 10^{-9}$ and $5.4 \cdot 10^{-10}$ after the terms $z$, $z^2$, $z^3$, $z^4$ and $z^5$. The coefficients come from a derivative: since $E' = E - 1/x$, $(\ln(xE))' = \frac1x + \frac{E'}{E} = 1 + \frac1x - \frac{1}{xE}$, so the series of $1/(xE)$ gives that of the derivative, and the theorem on integration turns it into the series of the logarithm.
 
 **Example P5.2.42 (a root by expansion).** Let $y(x)$ solve $y^2 = x^2 + x$ for $y > 0$. Then $y = x\sqrt{1 + z}$ with $z = 1/x$, and $\sqrt{1+z} = 1 + \frac z2 - \frac{z^2}{8} + \frac{z^3}{16} - \cdots$ is an analytic function of $z$ at $z = 0$. So $y \sim x + \frac12 - \frac{1}{8x} + \frac{1}{16x^2} - \cdots$, the series of Chapter 1, Section 1.3. At $x = 10$ the value is $10.48808848$.
 
 ### Exercises
 
-Exercises 1 to 4 test the rules for quotients, composition and shifts on numbers, Exercises 5 and 6 concern differentiation, and Exercises 7 and 8 integration and the logarithm.
+Exercises 1 to 4 apply the rules for quotients, composition and shifts to numbers, each with a numerical test. Exercises 5 and 6 concern differentiation: a counterexample, then the theorem for $f''$. Exercises 7 and 8 treat integration and the logarithm.
 
 1. [M15] Find the first four terms of the expansion of $1/(1 + x^{-1} + 2x^{-2})$ and of $\sqrt{x^2 + 3x} - x$.
 2. [M20] Find the expansion of $e^{E(x)}$ to the term $x^{-4}$ by the rule of the composition, and test it at $x = 50$.
@@ -105,7 +113,7 @@ Exercises 1 to 4 test the rules for quotients, composition and shifts on numbers
 
 ### Lean
 
-Lean has the one-term rules for $O$ of TAOCP Section 1.2.11.1 that stand behind these proofs, but no statement about whole expansions.
+The proofs rest on the one-term rules for $O$ of TAOCP Section 1.2.11.1, which Lean has; no theorem about whole expansions is stated.
 
 ### Notes and history
 
