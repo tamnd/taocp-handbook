@@ -75,7 +75,7 @@ Node: none · Lean: not yet stated
 
 *Proof.* Fix $i$. Choose $x_j = 1$ and $y_j = 0$ for all $j \ne i$. If $y_i = 0$ the sum is $2^n - 1$ and the carry out is $0$. If $y_i = 1$ the sum is $2^n - 1 + 2^i \ge 2^n$ and the carry out is $1$. Hence $z_n$ depends on $y_i$, and by the symmetry of $X$ and $Y$ in the sum it depends on $x_i$ as well. So the function depends on $s = 2n$ variables. By the support theorem a chain needs at least $s - 1 = 2n - 1$ steps and the depth is at least $\lceil \log_2 2n \rceil = 1 + \lceil \log_2 n \rceil$. $\square$
 
-The gap between the depths, $2n - 1$ and about $\log_2 n$, is large for large $n$, and a different bracketing of the same carry rule closes most of it. The idea is to compute the carry of a block of adjacent positions, from two numbers in the block, as a pair that does not depend on what comes into the block from below.
+The gap between the depths, $2n - 1$ and about $\log_2 n$, is large for large $n$, and a different bracketing of the same carry rule closes most of it. It does so by computing the carry of a block of adjacent positions, from two numbers in the block, as a pair that does not depend on what comes into the block from below.
 
 For positions $i, \dots, j$ let $m = j - i + 1$ and let $X, Y$ be the numbers formed by the bits there. The *block generate* is $G = 1$ if $X + Y \ge 2^m$ and the *block propagate* is $P = 1$ if $X + Y = 2^m - 1$, and both are $0$ otherwise. For a single position these are $G = x \wedge y$ and $P = x \oplus y$.
 
@@ -121,7 +121,7 @@ Node: none · Lean: not yet stated
 
 *Proof.* For bits $a, b$ one has $a + b = (a \oplus b) + 2(a \wedge b)$, as the four cases show: $0 + 0 = 0 + 0$, $0 + 1 = 1 + 0$, $1 + 0 = 1 + 0$ and $1 + 1 = 0 + 2$. Multiply by $2^k$ for the bits at position $k$ and add over all $k$, and the first identity follows. Also $a + b = (a \vee b) + (a \wedge b)$ in the same four cases, and the second identity follows in the same way. $\square$
 
-**Example P8.8.64 (the identity at work).** For $X = 11 = 1011_2$ and $Y = 6 = 0110_2$ one has $X \oplus Y = 1101_2 = 13$ and $X \wedge Y = 0010_2 = 2$, and $13 + 4 = 17 = 11 + 6$. Repeating the replacement $(X, Y) \to (X \oplus Y, 2(X \wedge Y))$ gives $(11, 6) \to (13, 4) \to (9, 8) \to (1, 16) \to (17, 0)$.
+**Example P8.8.64 (the replacement on 11 and 6).** For $X = 11 = 1011_2$ and $Y = 6 = 0110_2$ one has $X \oplus Y = 1101_2 = 13$ and $X \wedge Y = 0010_2 = 2$, and $13 + 4 = 17 = 11 + 6$. Repeating the replacement $(X, Y) \to (X \oplus Y, 2(X \wedge Y))$ gives $(11, 6) \to (13, 4) \to (9, 8) \to (1, 16) \to (17, 0)$.
 
 **Example P8.8.65 (the average of two words).** Halving the first identity gives $\lfloor (X + Y)/2 \rfloor = (X \wedge Y) + \lfloor (X \oplus Y)/2 \rfloor$, because $2(X \wedge Y)$ is even. For $X, Y < 2^w$ the right side is at most $2^w - 1$, as the left side is, so the average of two $w$-bit words is computed in $w$-bit arithmetic without the carry out of $X + Y$. For $X = 11$ and $Y = 6$ it gives $2 + \lfloor 13/2 \rfloor = 8 = \lfloor 17/2 \rfloor$.
 
