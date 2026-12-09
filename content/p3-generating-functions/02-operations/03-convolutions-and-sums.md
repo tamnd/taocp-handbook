@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-A sum of the form $\sum_{k} a_k b_{n-k}$ is the coefficient of a product. When $a_k$ and $b_k$ are binomial coefficients, that product is a product of two known series, and the product rule gives the sum in closed form at once. The results below are instances of this one trick, and it leads at the end to the binomial transform of sequences.
+A sum of the form $\sum_{k} a_k b_{n-k}$ is the coefficient of a product. When $a_k$ and $b_k$ are binomial coefficients, both series are known, and the product rule gives the sum in closed form at once. The results below are instances of this one trick, and it leads at the end to the binomial transform of sequences. The first step is a series for $(1+z)^r$ with an exponent that need not be a natural number.
 
 **Definition P3.2.42 (binomial series).** For a rational number $r$ let $B_r(z) = \sum_{n \ge 0} \binom{r}{n} z^n$, with $\binom{r}{n} = r(r-1)\cdots(r-n+1)/n!$. For a natural number $r$ this is the polynomial $(1 + z)^r$.
 
@@ -23,7 +23,7 @@ Lean: no statement of the formal series in the project (not yet stated).
 
 **Example P3.2.44.** $B_{1/2}(z) = 1 + \tfrac12 z - \tfrac18 z^2 + \tfrac1{16} z^3 - \tfrac{5}{128} z^4 + \cdots$, which is the square root of $1 + z$ of Exercise 1.1-8, as the theorem below shows.
 
-The theorem says that $B_r$ multiplies like the power $(1+z)^r$.
+The theorem says that $B_r$ multiplies like the power $(1+z)^r$, and it gives most of the identities of the section.
 
 **Theorem P3.2.45 (the identity of Vandermonde).** For rational numbers $r$, $s$ and each integer $n \ge 0$,
 $$\sum_{k=0}^{n} \binom{r}{k}\binom{s}{n-k} = \binom{r+s}{n}.$$
@@ -35,9 +35,9 @@ P2 Section 7.1 proves the identity by a count of subsets, and here it comes from
 
 **Example P3.2.46.** For $r = 5$, $s = 4$ and $n = 3$: $\binom50\binom43 + \binom51\binom42 + \binom52\binom41 + \binom53\binom40 = 4 + 30 + 40 + 10 = 84 = \binom93$.
 
-**Example P3.2.47.** For $r = s = \frac12$: $B_{1/2}^2 = B_1 = 1 + z$. The coefficient of $z^2$ on the left is $2 \cdot \binom{1/2}{0}\binom{1/2}{2} + \binom{1/2}{1}^2 = 2 \cdot (-\tfrac18) + \tfrac14 = 0$, as the right side says.
+**Example P3.2.47.** For $r = s = \frac12$ the exponents are not natural numbers, so the subset count does not apply, but the theorem still gives $B_{1/2}^2 = B_1 = 1 + z$. The coefficient of $z^2$ on the left is $2 \cdot \binom{1/2}{0}\binom{1/2}{2} + \binom{1/2}{1}^2 = 2 \cdot (-\tfrac18) + \tfrac14 = 0$, as the right side says.
 
-Negative powers of $1-z$ give a second family of convolutions.
+Negative powers of $1-z$ give a second family of convolutions, with the same proof.
 
 **Theorem P3.2.48 (convolution of negative powers).** For integers $a, b \ge 0$ and $n \ge 0$,
 $$\sum_{k=0}^{n} \binom{k + a}{a}\binom{n - k + b}{b} = \binom{n + a + b + 1}{a + b + 1}.$$
@@ -46,7 +46,7 @@ $$\sum_{k=0}^{n} \binom{k + a}{a}\binom{n - k + b}{b} = \binom{n + a + b + 1}{a 
 
 **Example P3.2.50.** For $a = 1$, $b = 2$, $n = 3$: $\sum_{k=0}^{3} (k+1)\binom{5-k}{2} = 1 \cdot 10 + 2 \cdot 6 + 3 \cdot 3 + 4 \cdot 1 = 35 = \binom74$.
 
-With $r = s = n$, Vandermonde sums the squares of a row of Pascal's triangle.
+Vandermonde with $r = s = n$ sums the squares of a row of Pascal's triangle.
 
 **Corollary P3.2.51 (sums of squares).** For $n \ge 0$, $\sum_{k} \binom{n}{k}^2 = \binom{2n}{n}$, and $\sum_{k} \binom{n}{k}\binom{n}{k+1} = \binom{2n}{n+1}$.
 
@@ -54,7 +54,7 @@ With $r = s = n$, Vandermonde sums the squares of a row of Pascal's triangle.
 
 **Example P3.2.53.** For $n = 3$: $1 + 9 + 9 + 1 = 20 = \binom63$.
 
-The value $\binom{2n}{n}$ is the middle entry of row $2n$ of Pascal's triangle, and the generating function of these middle entries has a simple square.
+The value $\binom{2n}{n}$ is the middle entry of row $2n$ of Pascal's triangle. Their generating function has a simple square.
 
 **Theorem P3.2.54 (the central binomial coefficients).** Let $S(z) = \sum_{n \ge 0} \binom{2n}{n} z^n$. Then
 
@@ -83,13 +83,15 @@ On generating functions the transform is the substitution $z \to z/(1-z)$, the s
 
 **Example P3.2.60.** The Fibonacci numbers have the binomial transform $\sum_k \binom{n}{k} F_k = F_{2n}$. For $n = 4$: $0 + 4 \cdot 1 + 6 \cdot 1 + 4 \cdot 2 + 3 = 21 = F_8$. The inverse formula gives back $F_3 = 3\cdot 1 - 3 \cdot 3 + 8 = 2$ from $F_0, F_2, F_4, F_6 = 0, 1, 3, 8$.
 
+A partial sum of a row of Pascal's triangle has no closed form in general, but with alternating signs it has one.
+
 **Theorem P3.2.61 (alternating partial sums of a row).** For $n \ge 1$ and $m \ge 0$, $\sum_{k=0}^{m} (-1)^k \binom{n}{k} = (-1)^m \binom{n-1}{m}$.
 
 **Example P3.2.62.** For $n = 5$, $m = 2$: $1 - 5 + 10 = 6 = \binom42$. For $n = 6$, $m = 3$: $1 - 6 + 15 - 20 = -10 = -\binom53$.
 
 ### Proof
 
-For the identity of Vandermonde, Theorem P3.2.45, start with natural exponents.
+The identity of Vandermonde, Theorem P3.2.45, is proved for natural exponents by the binomial theorem, and then extended to rational exponents by the fact that a polynomial in one variable that vanishes at all natural numbers is zero.
 
 *Proof.* Fix integers $r, s \ge 0$. By the binomial theorem $(1 + z)^r (1 + z)^s = (1 + z)^{r+s}$, and the coefficient of $z^n$ gives the identity. Fix $n$ and $s \ge 0$. Both sides are polynomials in $r$ of degree at most $n$, and they agree at each natural number $r$. By the polynomial argument of P2 Section 7.1 they agree for every rational $r$. Now fix $n$ and rational $r$. Both sides are polynomials in $s$ that agree at the natural numbers, so they agree for every rational $s$. $\square$
 
@@ -97,11 +99,11 @@ Theorem P3.2.48 is the same comparison of coefficients for negative powers of $1
 
 *Proof.* The series $(1 - z)^{-(a+1)}$ has the coefficient $\binom{k + a}{a}$. The product $(1 - z)^{-(a+1)}(1-z)^{-(b+1)} = (1 - z)^{-(a+b+2)}$ has the coefficient $\binom{n + a + b + 1}{a + b + 1}$ at $z^n$. The rule for the product gives the sum. $\square$
 
-Corollary P3.2.51 reads Vandermonde at two coefficients.
+Corollary P3.2.51 reads Vandermonde at two coefficients, $n$ and $n+1$.
 
 *Proof.* Vandermonde with $r = s = n$ and the symmetry $\binom{n}{n-k} = \binom{n}{k}$ gives $\binom{2n}{n} = \sum_k \binom{n}{k}\binom{n}{n-k} = \sum_k \binom{n}{k}^2$. For the second sum use the coefficient $n + 1$ of Vandermonde: $\binom{2n}{n+1} = \sum_k \binom{n}{k}\binom{n}{n+1-k} = \sum_k \binom{n}{k}\binom{n}{k-1}$, which is the second sum after the shift $k \to k + 1$. $\square$
 
-In Theorem P3.2.54 the series $S$ is a substitution into $B_{-1/2}$, so its square follows from Vandermonde, and rule 2 from the derivative of the square.
+In Theorem P3.2.54 the series $S$ is a substitution into $B_{-1/2}$, so its square follows from Vandermonde, and rule 2 follows from the derivative of the square.
 
 *Proof.* The relation $\binom{-1/2}{n} (-4)^n = \binom{2n}{n}$ holds for all $n$ (P2 Section 7.1, Example P2.7.15). So $S(z) = B_{-1/2}(-4z)$, the series $B_{-1/2}$ with $z$ replaced by $-4z$. By Vandermonde $B_{-1/2}^2 = B_{-1}$, and the substitution $z \to -4z$ gives $S^2 = B_{-1}(-4z) = 1/(1 + (-4z)) = 1/(1 - 4z)$. The coefficient of $z^n$ is rule 1. For rule 2, differentiate $S^2 = 1/(1-4z)$: $2 S S' = 4/(1 - 4z)^2 = 4 S^4$, so $S' = 2 S^3$ after division by $2S$ (the series $S$ has the inverse since its constant term is $1$). Also $S^3 = S/(1 - 4z)$. So $S' = 2S/(1 - 4z)$. The coefficient of $z^n$ on the left is $(n+1)\binom{2n+2}{n+1}$, and on the right it is $2 \sum_{k=0}^{n} \binom{2k}{k} 4^{n-k}$. Since $\binom{2n+2}{n+1} = \frac{2(2n+1)}{n+1}\binom{2n}{n}$, one gets $\sum_k \binom{2k}{k}4^{n-k} = (2n+1)\binom{2n}{n}$. $\square$
 
@@ -109,7 +111,7 @@ In Theorem P3.2.58 the forward formula comes from the known series $z^k/(1-z)^{k
 
 *Proof.* By the known series, $\frac{z^k}{(1-z)^{k+1}}$ has the coefficient $\binom{n}{k}$ at $z^n$. Then $\frac{1}{1-z}A\bigl(\frac{z}{1-z}\bigr) = \sum_k a_k \frac{z^k}{(1-z)^{k+1}}$ has the coefficient $\sum_k a_k \binom{n}{k} = b_n$. Let $\varphi(z) = z/(1-z)$ and $\psi(w) = w/(1+w)$. Then $\varphi(\psi(w)) = \frac{w/(1+w)}{1 - w/(1+w)} = w$, and $1/(1 - \psi(w)) = 1 + w$. By the rules for the composition (Section 2.2) $B(\psi(w)) = \frac{1}{1 - \psi(w)} A(\varphi(\psi(w))) = (1 + w) A(w)$, which is the second formula. For the coefficients, $A(w) = \sum_k b_k \frac{w^k}{(1+w)^{k+1}}$, and $[w^n]\frac{w^k}{(1+w)^{k+1}} = (-1)^{n-k}\binom{n}{k}$ by the substitution $z \to -z$. $\square$
 
-Theorem P3.2.61 needs only the rule for partial sums.
+Theorem P3.2.61 needs only the rule for partial sums: division by $1-z$ adds up the coefficients.
 
 *Proof.* The generating function of $\langle \binom{n}{k}(-1)^k \rangle_k$ is $(1-z)^n$. Division by $1 - z$ is a partial sum, and $(1-z)^n / (1-z) = (1 - z)^{n-1}$ has the coefficient $(-1)^m\binom{n-1}{m}$ at $z^m$. $\square$
 
