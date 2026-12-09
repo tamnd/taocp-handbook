@@ -13,19 +13,23 @@ reviewed_by: []
 
 ### Statement
 
-A check that uses random bits can be much cheaper than a full computation, at the price of a small probability of a wrong answer, which Sections 2.1 and 2.2 can bound. The first tests whether $AB = C$ for three $n \times n$ matrices without computing $AB$; the second tests whether two polynomials are equal by evaluating them at a random point. Neither ever rejects a true statement, and independent repetition makes the bounded chance of accepting a false one as small as needed.
+A check that uses random bits can be much cheaper than a full computation, at the price of a small probability of a wrong answer, and Sections 2.1 and 2.2 are what bound that probability. The first of two such checks tests whether $AB = C$ for three $n \times n$ matrices without computing $AB$; the second tests whether two polynomials are equal by evaluating them at a random point. Neither ever rejects a true statement, and independent repetition makes the chance of accepting a false one as small as needed.
+
+Both checks make errors of one kind only.
 
 **Definition P4.2.32 (one-sided error).** A randomized check of a statement has one-sided error at most $\varepsilon$ if it always accepts when the statement is true, and accepts with probability at most $\varepsilon$ when the statement is false.
+
+A check can meet the definition and still be of no use.
 
 **Example P4.2.33.** The statement is "$n$ is even". A check draws a random bit and accepts when $n$ is even, or when the bit is $1$. It accepts every true statement. On a false statement it accepts with probability $\frac12$. It has one-sided error at most $\frac12$, and it is useless.
 
 **Example P4.2.34.** The statement is "the list $a_1, \dots, a_n$ is sorted". A check picks a random index $i < n$ and accepts when $a_i \le a_{i+1}$. It accepts every sorted list. On the list $2, 1$ it accepts with probability $0$. On a list with one descent among $n - 1$ pairs it accepts with probability $\frac{n-2}{n-1}$, so this check has a large error and needs many repetitions.
 
-The matrix check reduces to one row: if $d$ is not zero, a random $0/1$ vector rarely satisfies $d \cdot x = 0$, and the proof pairs each vector with its partner in one coordinate.
+The matrix check below has the same bound for every input. It reduces to one row: if $d$ is not zero, a random $0/1$ vector rarely satisfies $d \cdot x = 0$, and the proof pairs each vector with its partner in one coordinate.
 
 **Lemma P4.2.35 (a nonzero row).** Let $d = (d_1, \dots, d_n)$ be a row of integers and not all zero. Let $x$ be a uniform vector in $\{0, 1\}^n$. Then $\Pr(d_1 x_1 + \cdots + d_n x_n = 0) \le \frac12$.
 
-*Proof.* Choose an index $j$ with $d_j \ne 0$. Pair each vector $x$ with the vector $x'$ that differs from $x$ only in the position $j$. The pairs, of two members each, cover all $2^n$ vectors. The sums $d \cdot x$ and $d \cdot x'$ differ by $\pm d_j \ne 0$, so at most one of them is $0$. So at most half of the vectors give the sum $0$. $\square$
+*Proof.* The idea is that flipping a coordinate with $d_j \ne 0$ changes the sum, so a vector and its partner cannot both give $0$. Choose an index $j$ with $d_j \ne 0$. Pair each vector $x$ with the vector $x'$ that differs from $x$ only in the position $j$. The pairs, of two members each, cover all $2^n$ vectors. The sums $d \cdot x$ and $d \cdot x'$ differ by $\pm d_j \ne 0$, so at most one of them is $0$. So at most half of the vectors give the sum $0$. $\square$
 
 **Theorem P4.2.36 (the check of a matrix product).** Let $A$, $B$, $C$ be $n \times n$ integer matrices with $AB \ne C$. Let $x$ be a uniform vector in $\{0, 1\}^n$. Then $\Pr(A(Bx) = Cx) \le \frac12$. If $AB = C$, the equation holds for every $x$.
 
@@ -35,7 +39,11 @@ The check needs three products of a matrix by a vector, $Bx$, then $A(Bx)$, and 
 
 **Example P4.2.37.** Let $A = \begin{pmatrix} 1 & 2 \\ 3 & 4 \end{pmatrix}$, $B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ and $C = \begin{pmatrix} 2 & 1 \\ 4 & 4 \end{pmatrix}$. The product is $AB = \begin{pmatrix} 2 & 1 \\ 4 & 3 \end{pmatrix}$, so $D = \begin{pmatrix} 0 & 0 \\ 0 & -1 \end{pmatrix}$ and $Dx = (0, -x_2)$. The four vectors $x$ give: $(0, 0)$ and $(1, 0)$ accept, and $(0, 1)$ and $(1, 1)$ reject. The error probability is $\frac12$, so the bound of the theorem is reached.
 
+The bound $\frac12$ is a worst case over rows.
+
 **Example P4.2.38.** If a row of $D$ is $(1, 1)$, then $d \cdot x = 0$ only for $x = (0, 0)$, so the error probability for this row is $\frac14$. If the row is $(1, -1)$, then $d \cdot x = 0$ for $(0, 0)$ and $(1, 1)$, so the probability is $\frac12$. For a row of $n$ ones the probability is $2^{-n}$, since only $x = 0$ gives a zero sum.
+
+One check may err half the time, so repeat it; independence makes the errors multiply.
 
 **Corollary P4.2.39 (repetition).** Let $x^{(1)}, \dots, x^{(k)}$ be independent uniform vectors in $\{0, 1\}^n$. If $AB \ne C$, the probability that all $k$ checks accept is at most $2^{-k}$.
 
@@ -45,7 +53,7 @@ The check needs three products of a matrix by a vector, $Bx$, then $A(Bx)$, and 
 
 **Example P4.2.41.** For $A$, $B$, $C$ of Example P4.2.37, two independent checks accept a false product with probability $\frac12 \cdot \frac12 = \frac14$, so the bound $\left(\frac12\right)^2$ is reached.
 
-The second check rests on a nonzero polynomial having few roots, which the proof divides out one at a time.
+The second check has the same shape. The difference of two different polynomials is a nonzero polynomial, and a nonzero polynomial has few roots, which the proof divides out one at a time.
 
 **Lemma P4.2.42 (roots of a polynomial).** A nonzero polynomial $f$ of degree $d$ with real or integer coefficients has at most $d$ roots.
 
@@ -54,6 +62,8 @@ The second check rests on a nonzero polynomial having few roots, which the proof
 **Theorem P4.2.43 (the check of a polynomial identity).** Let $f$ and $g$ be different polynomials with integer coefficients and degree at most $d$. Let $S$ be a finite set of $s$ integers and let $r$ be uniform in $S$. Then $\Pr(f(r) = g(r)) \le \frac{d}{s}$.
 
 *Proof.* The polynomial $f - g$ is not zero and has degree at most $d$. By Lemma P4.2.42 it has at most $d$ roots. The event $f(r) = g(r)$ means that $r$ is a root of $f - g$ in $S$, so at most $d$ of the $s$ values of $r$ give it. $\square$
+
+The bound is attained when the difference has $d$ roots in $S$, and not otherwise.
 
 **Example P4.2.44.** Let $f = (x - 1)(x - 2)(x - 3)$, which equals $x^3 - 6x^2 + 11x - 6$, and let $h = x^3 - 6x^2 + 10x - 6$. Then $f - h = x$, with the one root $0$. For $S = \{0, \dots, 9\}$ the check accepts the false identity $f = h$ only for $r = 0$, with probability $\frac1{10}$. The bound is $\frac3{10}$.
 

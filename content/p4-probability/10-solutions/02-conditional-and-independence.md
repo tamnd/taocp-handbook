@@ -28,13 +28,13 @@ reviewed_by: []
 
 ### Section 2.2: Independence
 
-**Exercise 2.2-1.** By independence, $\Pr(A \cup B) = 1 - \frac23 \cdot \frac34 = \frac12$. The probability of the exclusive union is $\Pr(A) + \Pr(B) - 2 \Pr(A \cap B) = \frac13 + \frac14 - \frac16 = \frac5{12}$.
+**Exercise 2.2-1.** Pass to complements. By independence, $\Pr(A \cup B) = 1 - \frac23 \cdot \frac34 = \frac12$. The probability of the exclusive union is $\Pr(A) + \Pr(B) - 2 \Pr(A \cap B) = \frac13 + \frac14 - \frac16 = \frac5{12}$.
 
-**Exercise 2.2-2.** Three events can be pairwise independent without being independent. The words with $x_1 = x_2$ are $000$, $001$, $110$, $111$. The words with $x_2 = x_3$ are $000$, $100$, $011$, $111$. The words with $x_1 = x_3$ are $000$, $010$, $101$, $111$. Each event has probability $\frac48 = \frac12$. The pair of the first two events has the words $000$ and $111$, which gives $\frac28 = \frac14$, and the other pairs give the same. All three events together have the words $000$ and $111$, so the probability is $\frac14$ and not $\frac18$.
+**Exercise 2.2-2.** Three events can be pairwise independent without being mutually independent. The words with $x_1 = x_2$ are $000$, $001$, $110$, $111$. The words with $x_2 = x_3$ are $000$, $100$, $011$, $111$. The words with $x_1 = x_3$ are $000$, $010$, $101$, $111$. Each event has probability $\frac48 = \frac12$. The pair of the first two events has the words $000$ and $111$, which gives $\frac28 = \frac14$, and the other pairs give the same. All three events together have the words $000$ and $111$, so the probability is $\frac14$ and not $\frac18$.
 
 **Exercise 2.2-3.** If $\Pr(A) = 0$, then $0 \le \Pr(A \cap B) \le \Pr(A) = 0$, so $\Pr(A \cap B) = 0 = \Pr(A) \Pr(B)$. If $\Pr(A) = 1$, then $\Pr(\overline{A}) = 0$, so $\Pr(\overline{A} \cap B) = 0$, and $\Pr(A \cap B) = \Pr(B) - 0 = \Pr(A) \Pr(B)$. An event is independent of itself when $\Pr(A) = \Pr(A)^2$. The roots of $p = p^2$ are $0$ and $1$.
 
-**Exercise 2.2-4.** Distribute the intersection with $C$ over the union. Write $p_A$, $p_B$, $p_C$ for the three probabilities. Then $\Pr((A \cup B) \cap C) = \Pr(A \cap C) + \Pr(B \cap C) - \Pr(A \cap B \cap C) = p_C (p_A + p_B - p_A p_B)$. The factor in brackets is $\Pr(A \cup B)$, because $\Pr(A \cap B) = p_A p_B$. So $\Pr((A \cup B) \cap C) = \Pr(A \cup B) \Pr(C)$.
+**Exercise 2.2-4.** Distribute the intersection with $C$ over the union, and use the product rule on each piece. Write $p_A$, $p_B$, $p_C$ for the three probabilities. Then $\Pr((A \cup B) \cap C) = \Pr(A \cap C) + \Pr(B \cap C) - \Pr(A \cap B \cap C) = p_C (p_A + p_B - p_A p_B)$. The factor in brackets is $\Pr(A \cup B)$, because $\Pr(A \cap B) = p_A p_B$. So $\Pr((A \cup B) \cap C) = \Pr(A \cup B) \Pr(C)$.
 
 **Exercise 2.2-5.** Each of $\sigma_1 < \sigma_2$ and $\sigma_3 < \sigma_4$ holds for $12$ of the $24$ permutations, and both hold for the $6$ permutations $1234$, $1324$, $1423$, $2314$, $2413$, $3412$. So $\Pr(A \cap B) = \frac14 = \frac12 \cdot \frac12$. The reason is that exchanging $\sigma_1$ with $\sigma_2$, or $\sigma_3$ with $\sigma_4$, permutes the four combinations of the two orders, so all four are equally likely.
 
@@ -50,7 +50,7 @@ reviewed_by: []
 
 **Exercise 2.3-2.** The error after $k$ vectors is at most $2^{-k}$. Now $2^{-29} \approx 1.86 \cdot 10^{-9}$ is too large and $2^{-30} \approx 9.3 \cdot 10^{-10}$ is below $10^{-9}$. So $k = 30$.
 
-**Exercise 2.3-3.** One wrong entry reaches the bound $\frac12$. Let $A = B = I$ be the identity matrix and let $C = I + E$, where $E$ has the entry $1$ at the place $(1, 1)$ and zeros elsewhere. Then $D = AB - C = -E$ and $Dx = (-x_1, 0, \dots, 0)$. The check accepts exactly when $x_1 = 0$, which holds for $2^{n-1}$ vectors, half of all.
+**Exercise 2.3-3.** One wrong entry is enough to reach the bound $\frac12$. Let $A = B = I$ be the identity matrix and let $C = I + E$, where $E$ has the entry $1$ at the place $(1, 1)$ and zeros elsewhere. Then $D = AB - C = -E$ and $Dx = (-x_1, 0, \dots, 0)$. The check accepts exactly when $x_1 = 0$, which holds for $2^{n-1}$ vectors, half of all.
 
 **Exercise 2.3-4.** Choose $j$ with $d_j \ne 0$ and fix all coordinates of $x$ except $x_j$. As $x_j$ runs through $0, 1, \dots, s - 1$, the sum $d \cdot x$ takes $s$ different values, because the values differ by multiples of $d_j \ne 0$. At most one of them is $0$. So for each choice of the other $n - 1$ coordinates, at most one of the $s$ values of $x_j$ gives a zero sum, and the probability is at most $\frac1s$. For $s = 2$ this is Lemma P4.2.35.
 
@@ -60,7 +60,7 @@ reviewed_by: []
 
 **Exercise 2.3-7.** The sum $x_1 - x_2 + x_3 - x_4$ is $0$ when $x_1 + x_3 = x_2 + x_4$. The sum $x_1 + x_3$ takes the values $0, 1, 2$ in $1, 2, 1$ ways, and the same holds for $x_2 + x_4$. The number of vectors is $1 \cdot 1 + 2 \cdot 2 + 1 \cdot 1 = 6$ of $16$, so the probability is $\frac38$. For $n = 2m$ the sums of the $m$ odd places and of the $m$ even places must be equal. Each sum equals $k$ in $\binom mk$ ways, so the count is $\sum_k \binom mk^2 = \binom{2m}{m}$ by Vandermonde's convolution. The probability is $\binom{2m}{m} / 4^m$. For $m = 2$ it is $\frac6{16}$.
 
-**Exercise 2.3-8.** Let $S = \{0, 1, \dots, s - 1\}$ and let $f = \prod_{i=0}^{d-1} (x - i)$ and $g = 0$. Both have degree at most $d$ and $f \ne g$. Since $d \le s$, the numbers $0, \dots, d - 1$ lie in $S$. They are $d$ roots of $f$, so $f(r) = g(r)$ for $d$ values of $r$ in $S$, and the probability is $\frac ds$.
+**Exercise 2.3-8.** A polynomial with $d$ roots in $S$ attains the bound. Let $S = \{0, 1, \dots, s - 1\}$ and let $f = \prod_{i=0}^{d-1} (x - i)$ and $g = 0$. Both have degree at most $d$ and $f \ne g$. Since $d \le s$, the numbers $0, \dots, d - 1$ lie in $S$. They are $d$ roots of $f$, so $f(r) = g(r)$ for $d$ values of $r$ in $S$, and the probability is $\frac ds$.
 
 ### Section 2.4: Urns and sampling
 
@@ -78,4 +78,4 @@ reviewed_by: []
 
 **Exercise 2.4-7.** With replacement the probability is $\left(\frac{40}{100}\right)^3 = \frac8{125} = 0.064$. Without replacement it is $\frac{40 \cdot 39 \cdot 38}{100 \cdot 99 \cdot 98} = \frac{494}{8085} \approx 0.0611$. The value without replacement is smaller, and the two are close because the urn is large compared with the sample.
 
-**Exercise 2.4-8.** For two red balls without replacement, urn $A$ gives $\frac34 \cdot \frac23 = \frac12$ and urn $B$ gives $\frac14 \cdot \frac03 = 0$. By the rule of Bayes the probability of $A$ is $\frac{\frac12 \cdot \frac12}{\frac12 \cdot \frac12 + 0} = 1$. For one red ball, urn $A$ gives $\frac34$ and urn $B$ gives $\frac14$, so the probability of $A$ is $\frac{3/4}{3/4 + 1/4} = \frac34$.
+**Exercise 2.4-8.** For two red balls without replacement, urn $A$ gives $\frac34 \cdot \frac23 = \frac12$ and urn $B$ gives $\frac14 \cdot \frac03 = 0$. By the rule of Bayes the probability of $A$ is $\frac{\frac12 \cdot \frac12}{\frac12 \cdot \frac12 + 0} = 1$, because urn $B$ cannot show two red balls. For one red ball, urn $A$ gives $\frac34$ and urn $B$ gives $\frac14$, so the probability of $A$ is $\frac{3/4}{3/4 + 1/4} = \frac34$.
