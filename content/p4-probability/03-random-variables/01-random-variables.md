@@ -13,7 +13,7 @@ reviewed_by: []
 
 ### Statement
 
-When the input of an algorithm is an outcome of a probability space, the cost of a run is a function on that space, and the questions one asks about it are questions about a function, not about events. This section names that function, the random variable, and gives three tools: the distribution, which records how likely each value is; the indicator, which turns a yes or no question into a variable; and independence, which later makes the variance of a sum simple.
+A cost is a function of the input, so when the input is an outcome of a probability space, the cost is a function on that space: a random variable. What matters about it is its distribution, how likely each value is. The indicator turns a yes or no question into such a variable, and independence of two variables is what later makes the variance of a sum simple.
 
 **Definition P4.3.1 (random variable).** A random variable on a finite probability space $(\Omega, \Pr)$ is a function $X : \Omega \to \mathbb{R}$. For a real number $v$, the event $\{X = v\}$ is the set $\{\omega : X(\omega) = v\}$, and $\Pr(X = v)$ is its probability. The distribution of $X$ is the table of the numbers $\Pr(X = v)$ for the values $v$ that $X$ takes.
 
@@ -23,7 +23,7 @@ The sets $\{X = v\}$ cut $\Omega$ into disjoint cells, and the distribution list
 
 **Example P4.3.3.** Let $\sigma$ be a uniform permutation of $\{1, 2, 3\}$ and let $L$ be the number of left-to-right maxima: the positions $k$ with $\sigma_k > \sigma_j$ for all $j < k$. The permutations $123, 132, 213, 231, 312, 321$ have $L = 3, 2, 2, 2, 1, 1$. So $\Pr(L = 1) = \frac26$, $\Pr(L = 2) = \frac36$ and $\Pr(L = 3) = \frac16$.
 
-Often the quantity of interest is a function of a variable whose distribution is known, such as the square of a deviation, and its distribution follows by merging cells.
+Often the quantity of interest is a function of a variable with a known distribution, such as the square of a deviation, and its distribution follows by merging cells.
 
 **Theorem P4.3.4 (the law of a function).** Let $X$ be a random variable and let $f : \mathbb{R} \to \mathbb{R}$. Then $f(X)$ is a random variable and $\Pr(f(X) = w) = \sum_{v : f(v) = w} \Pr(X = v)$.
 
@@ -41,19 +41,19 @@ The simplest random variables answer a yes or no question.
 
 **Example P4.3.9.** A count is a sum of indicators. In the space of the permutations of $\{1, \dots, n\}$, let $A_i$ be "$\sigma_i = i$". The number of fixed points is the sum $I_{A_1} + \cdots + I_{A_n}$, which Section 3.2 studies one term at a time.
 
-Next, how indicators combine under the operations on events.
+Events combine by intersection, complement and union, and their indicators follow by arithmetic.
 
 **Theorem P4.3.10 (rules for indicators).** For events $A$ and $B$: $I_{A \cap B} = I_A I_B$, $I_{\overline{A}} = 1 - I_A$ and $I_{A \cup B} = I_A + I_B - I_A I_B$.
 
-*Proof.* Indicators are functions, so an identity between them need only be checked at each outcome $\omega$, where every indicator is $0$ or $1$. The product $[\omega \in A][\omega \in B]$ is $1$ exactly when both brackets are $1$. The complement rule is $[\omega \notin A] = 1 - [\omega \in A]$. The third formula follows from the first two by De Morgan's law: $I_{A \cup B} = 1 - (1 - I_A)(1 - I_B)$. $\square$
+*Proof.* An identity between functions need only be checked at each outcome $\omega$, where every indicator is $0$ or $1$. The product $[\omega \in A][\omega \in B]$ is $1$ exactly when both brackets are $1$. The complement rule is $[\omega \notin A] = 1 - [\omega \in A]$. The third formula follows from the first two by De Morgan's law: $I_{A \cup B} = 1 - (1 - I_A)(1 - I_B)$. $\square$
 
-The sums of Sections 3.2 and 3.3 simplify when two variables do not influence each other. The definition asks that their cells multiply.
+The sums of Sections 3.2 and 3.3 simplify when two variables do not influence each other, which means that the weights of their cells multiply.
 
 **Definition P4.3.11 (independent variables).** Random variables $X$ and $Y$ on the same space are independent if $\Pr(X = a, Y = b) = \Pr(X = a) \Pr(Y = b)$ for all real numbers $a$ and $b$. Here $\Pr(X = a, Y = b)$ is the probability of the event $\{X = a\} \cap \{Y = b\}$.
 
 **Example P4.3.12.** The numbers $R$ and $B$ on the red die and the blue die are independent, because $\Pr(R = a, B = b) = \frac1{36} = \frac16 \cdot \frac16$ for all $a, b \in \{1, \dots, 6\}$.
 
-**Example P4.3.13.** The number $R$ of the red die and the sum $S$ are not independent, and a single pair of values shows it. The event $\{R = 1, S = 12\}$ is empty, so its probability is $0$, while $\Pr(R = 1) \Pr(S = 12) = \frac16 \cdot \frac1{36} \ne 0$. Knowing $R$ changes what $S$ can be.
+**Example P4.3.13.** The number $R$ of the red die and the sum $S$ are not independent. The event $\{R = 1, S = 12\}$ is empty, so its probability is $0$, while $\Pr(R = 1) \Pr(S = 12) = \frac16 \cdot \frac1{36} \ne 0$.
 
 Independence is a property of cells, so it should survive any recoding of the values.
 
@@ -77,7 +77,7 @@ Each proof reads a statement about a random variable as one about the partition 
 
 ### Exercises
 
-Start with Exercises 1, 5 and 8, which find distributions of dice by counting outcomes; Exercises 2 and 6 do the same for permutations, and Sections 3.2 and 3.3 use their data as checks. Exercise 3 extends the rules for indicators to three events, Exercise 4 restates independence with sets of values and tests the idea behind Theorem P4.3.14, and Exercise 7 generalizes Example P4.3.16.
+Start with Exercises 1 and 8, which count outcomes of dice, and Exercise 5, which tests independence on one pair of values. Exercises 2 and 6 count permutations, and Sections 3.2 and 3.3 use their tables as checks. Exercise 3 extends the rules for indicators to three events, Exercise 4 restates independence with sets of values, and Exercise 7 generalizes Example P4.3.16.
 
 1. [M10] Find $\Pr(R B = 12)$ for two dice and the number of different values of $R B$.
 2. [M20] Find the distribution of the number of inversions of a uniform permutation of $\{1, 2, 3, 4\}$, and check that the probabilities add to $1$.

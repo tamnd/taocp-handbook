@@ -13,11 +13,11 @@ reviewed_by: []
 
 ### Statement
 
-The first number an analysis of an algorithm reports is the average cost, and for a random variable that is the expectation: the values weighted by their probabilities. Its main property is linearity, the mean of a sum is the sum of the means, with no assumption of independence. The consequence is that a count written as a sum of indicators has a mean that can be found without its distribution, as three counts of a random permutation will show.
+The first number an analysis of an algorithm reports is the average cost, and for a random variable that is the expectation, the values weighted by their probabilities. Its main property is linearity: the mean of a sum is the sum of the means, with no assumption of independence. So a count written as a sum of indicators has a mean that can be found without its distribution, as three counts of a random permutation will show.
 
 **Definition P4.3.19 (expectation).** For a random variable $X$ on a finite probability space, $\mathrm{E}[X] = \sum_{\omega \in \Omega} \Pr(\omega) X(\omega)$.
 
-The definition sums over outcomes, but the distribution is usually what is known, so the first task is to sum over values instead.
+The definition sums over outcomes, but usually the distribution is what is known, so the sum has to be taken over values instead.
 
 **Theorem P4.3.20 (the expectation by values).** $\mathrm{E}[X] = \sum_{v} v \Pr(X = v)$, where $v$ runs over the values of $X$. More generally, $\mathrm{E}[f(X)] = \sum_v f(v) \Pr(X = v)$.
 
@@ -41,7 +41,7 @@ Lean: the project proves the additivity of the finite average as `TAOCP.avg_add`
 
 **Example P4.3.26 (inversions).** An inversion is a pair $i < j$ with $\sigma_i > \sigma_j$. For a fixed pair, exchanging the entries at the positions $i$ and $j$ is a bijection between the permutations with an inversion at $(i, j)$ and those without one, so the probability of an inversion is $\frac12$. There are $\binom n2$ pairs, so the mean number of inversions is $\frac{n(n-1)}{4}$. For $n = 4$ the distribution $1, 3, 5, 6, 5, 3, 1$ for $0, \dots, 6$ inversions gives $\frac{72}{24} = 3$, and the formula gives $\frac{4 \cdot 3}{4} = 3$.
 
-Linearity says nothing about a product, and in general $\mathrm{E}[XY] \ne \mathrm{E}[X] \mathrm{E}[Y]$, as Example P4.3.28 will show; independence is what repairs it.
+Linearity says nothing about a product, and in general $\mathrm{E}[XY] \ne \mathrm{E}[X] \mathrm{E}[Y]$; independence is what repairs it.
 
 **Theorem P4.3.27 (the product rule).** If $X$ and $Y$ are independent, then $\mathrm{E}[XY] = \mathrm{E}[X] \mathrm{E}[Y]$.
 
@@ -53,7 +53,7 @@ Lean: Mathlib proves this as `ProbabilityTheory.IndepFun.integral_mul_eq_mul_int
 
 **Example P4.3.29 (the converse is false).** Does the product rule imply independence? No. Let $X$ be uniform on $\{-1, 0, 1\}$ and $Y = X^2$. Then $\mathrm{E}[X Y] = \mathrm{E}[X^3] = 0$ and $\mathrm{E}[X] \mathrm{E}[Y] = 0$, but $X$ and $Y$ are not independent: $\Pr(X = 1, Y = 0) = 0$ while $\Pr(X = 1) \Pr(Y = 0) = \frac19$.
 
-For integer values there is a second way to the mean: the probabilities $\Pr(X \ge k)$ are often simpler to find than those of $X = k$, and they suffice.
+For integer values the probabilities $\Pr(X \ge k)$ also give the mean, and they are often simpler to find than those of $X = k$.
 
 **Theorem P4.3.30 (tail sums).** Let $X$ take values in $\{0, 1, \dots, N\}$. Then $\mathrm{E}[X] = \sum_{k=1}^{N} \Pr(X \ge k)$.
 
@@ -67,7 +67,7 @@ For integer values there is a second way to the mean: the probabilities $\Pr(X \
 
 The limit $\frac1p$ is the mean of the waiting time with no limit on the number of tosses, the geometric law with $\Pr(T = k) = q^{k-1} p$.
 
-**Example P4.3.33.** For $p = \frac16$ and $n = 10$ the mean is $6 \left(1 - \left(\frac56\right)^{10}\right) \approx 5.031$, and the limit is $6$. For $p = \frac13$ and $n = 6$ the mean is $3 \left(1 - \left(\frac23\right)^6\right) = \frac{665}{243} \approx 2.737$, and the limit is $3$. The cap on the number of tosses lowers the mean by less than $1$ in the first case and by about $0.26$ in the second.
+**Example P4.3.33.** For $p = \frac16$ and $n = 10$ the mean is $6 \left(1 - \left(\frac56\right)^{10}\right) \approx 5.031$, and the limit is $6$. For $p = \frac13$ and $n = 6$ the mean is $3 \left(1 - \left(\frac23\right)^6\right) = \frac{665}{243} \approx 2.737$, and the limit is $3$.
 
 **Example P4.3.34 (hashing).** Hash $n$ keys into $m$ slots with all $m^n$ assignments equally likely. Let $C$ be the number of pairs $i < j$ with the same slot. The probability that a given pair collides is $\frac1m$, since the second key must fall in the slot of the first. So $\mathrm{E}[C] = \binom n2 \frac1m$. For $n = 3$ and $m = 4$ the value is $\frac34$, and a list of the $64$ assignments agrees. For $n = 23$ and $m = 365$ it is $\frac{253}{365} \approx 0.693$, so $23$ keys in $365$ slots already average more than one half of a collision.
 
@@ -83,7 +83,7 @@ Two moves carry the section. The first writes the variable as a sum over outcome
 
 ### Exercises
 
-Exercises 1 to 3 compute a mean in two ways. Exercises 4 and 6 apply indicators to new counts, and Exercise 8 proves the general formula behind Example P4.3.36. Exercise 5 revisits Example P4.3.29, and Exercise 7 repeats Example P4.3.33 with other numbers.
+Exercises 1 to 3 compute a mean in two ways. Exercises 4 and 6 apply indicators to new counts, and Exercise 8 proves the general formula behind Example P4.3.36. Exercise 5 revisits Example P4.3.29, and Exercise 7 checks the second case of Example P4.3.33.
 
 1. [M15] Find $\mathrm{E}[M_2]$ for the maximum of two dice by values, and by tail sums.
 2. [M20] Find the mean number of fixed points of a permutation of $5$ elements by a list of the $120$ permutations, and by linearity.
